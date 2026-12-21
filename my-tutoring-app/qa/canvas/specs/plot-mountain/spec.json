@@ -1,0 +1,605 @@
+{
+ "id": "plot-mountain",
+ "title": "Plot Mountain",
+ "request": {
+  "topic": "Story structure",
+  "grade": "4",
+  "objective": "Show how a story builds by setting how tense each event is (a problem, rising tension to a turning point, then a resolution), find the peak, and tag the beginning, problem, turning point and ending."
+ },
+ "from": "qa/canvas/hopper/entries/curriculum-literacy-4-5.json plot-mountain (literacy roadmap LR-28)",
+ "program": "program.tsx",
+ "polish": [
+  "Every point starts flat at calm, so a child who does nothing, or gives every event the same height, has not met the goal",
+  "Heights are compared by rank only (a higher rank must sit higher), so any mountain with the right shape passes",
+  "The shuffled-cards step of the hopper ladder is left out; the cards stay in story order"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order",
+   "place"
+  ],
+  "mechanism": "tension rises to a turning point",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child raises or lowers a point above each story event to show how tense it is, drawing the story's mountain (rising to a turning point, then falling), and tags the beginning, problem, turning point and ending, including a story whose peak comes late, which shows they can describe how a plot's events build and resolve."
+ },
+ "problems": [
+  {
+   "params": {
+    "events": [
+     {
+      "id": "e1",
+      "text": "Ana gets a new kite."
+     },
+     {
+      "id": "e2",
+      "text": "The wind pulls it into a tall tree."
+     },
+     {
+      "id": "e3",
+      "text": "She climbs up, and a branch cracks!"
+     },
+     {
+      "id": "e4",
+      "text": "Ana flies her kite in the park."
+     }
+    ],
+    "tension": [
+     1,
+     3,
+     4,
+     1
+    ],
+    "check": "peak"
+   },
+   "ask": "Which moment of the story is the most tense? Raise the points so that moment is the highest.",
+   "goal": "The branch cracking is the peak, higher than every other point. A line that keeps rising to the last event is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "events": [
+     {
+      "id": "e1",
+      "text": "Ben walks his dog Max to the park."
+     },
+     {
+      "id": "e2",
+      "text": "Max slips out of his leash."
+     },
+     {
+      "id": "e3",
+      "text": "Ben chases Max across the field."
+     },
+     {
+      "id": "e4",
+      "text": "Max runs right up to the busy road."
+     },
+     {
+      "id": "e5",
+      "text": "Ben whistles, and Max runs back."
+     },
+     {
+      "id": "e6",
+      "text": "They walk home together."
+     }
+    ],
+    "tension": [
+     1,
+     2,
+     3,
+     4,
+     2,
+     1
+    ],
+    "check": "order"
+   },
+   "ask": "Set the height of every moment to show how tense it is. The calm moments stay low.",
+   "goal": "The points climb from the walk to Max at the busy road, then fall to the walk home. Giving every event the same height, or rising to the end, is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#up-e1"
+    },
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e6"
+    }
+   ]
+  },
+  {
+   "params": {
+    "events": [
+     {
+      "id": "e1",
+      "text": "Zoe moves to a new town."
+     },
+     {
+      "id": "e2",
+      "text": "No one sits with her at lunch."
+     },
+     {
+      "id": "e3",
+      "text": "She feels more alone each day."
+     },
+     {
+      "id": "e4",
+      "text": "A girl asks to borrow her pens."
+     },
+     {
+      "id": "e5",
+      "text": "They draw together every lunch."
+     }
+    ],
+    "tension": [
+     1,
+     2,
+     3,
+     4,
+     1
+    ],
+    "check": "order",
+    "labels": {
+     "beginning": "e1",
+     "problem": "e2",
+     "turning": "e4",
+     "ending": "e5"
+    },
+    "heights": [
+     0,
+     2,
+     3,
+     4,
+     0
+    ],
+    "fixed": true
+   },
+   "ask": "The story's mountain is drawn. Tag the beginning, the problem, the turning point and the ending.",
+   "goal": "beginning on moving, problem on no one sitting with her, turning point on the girl asking, ending on drawing together. Putting turning point on the loneliest day is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#label-beginning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e1"
+    },
+    {
+     "do": "click",
+     "target": "#label-problem"
+    },
+    {
+     "do": "click",
+     "target": "#card-e2"
+    },
+    {
+     "do": "click",
+     "target": "#label-turning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e4"
+    },
+    {
+     "do": "click",
+     "target": "#label-ending"
+    },
+    {
+     "do": "click",
+     "target": "#card-e5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#label-beginning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e1"
+    },
+    {
+     "do": "click",
+     "target": "#label-problem"
+    },
+    {
+     "do": "click",
+     "target": "#card-e2"
+    },
+    {
+     "do": "click",
+     "target": "#label-turning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e3"
+    },
+    {
+     "do": "click",
+     "target": "#label-ending"
+    },
+    {
+     "do": "click",
+     "target": "#card-e5"
+    }
+   ]
+  },
+  {
+   "params": {
+    "events": [
+     {
+      "id": "e1",
+      "text": "Raj's class visits the museum."
+     },
+     {
+      "id": "e2",
+      "text": "Raj looks up: his class is gone."
+     },
+     {
+      "id": "e3",
+      "text": "He searches room after room."
+     },
+     {
+      "id": "e4",
+      "text": "The lights dim. The museum is closing!"
+     },
+     {
+      "id": "e5",
+      "text": "He spots his teacher's red hat."
+     }
+    ],
+    "tension": [
+     1,
+     2,
+     3,
+     4,
+     1
+    ],
+    "check": "order",
+    "labels": {
+     "beginning": "e1",
+     "problem": "e2",
+     "turning": "e4",
+     "ending": "e5"
+    }
+   },
+   "ask": "Shape the mountain, then tag the beginning, the problem, the turning point and the ending.",
+   "goal": "The points rise to the lights going dim and fall at the red hat; beginning, problem, turning point (lights dim) and ending (red hat) on their events. Tagging the red hat as the turning point is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#label-beginning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e1"
+    },
+    {
+     "do": "click",
+     "target": "#label-problem"
+    },
+    {
+     "do": "click",
+     "target": "#card-e2"
+    },
+    {
+     "do": "click",
+     "target": "#label-turning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e4"
+    },
+    {
+     "do": "click",
+     "target": "#label-ending"
+    },
+    {
+     "do": "click",
+     "target": "#card-e5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#label-beginning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e1"
+    },
+    {
+     "do": "click",
+     "target": "#label-problem"
+    },
+    {
+     "do": "click",
+     "target": "#card-e2"
+    },
+    {
+     "do": "click",
+     "target": "#label-turning"
+    },
+    {
+     "do": "click",
+     "target": "#card-e5"
+    }
+   ]
+  },
+  {
+   "params": {
+    "events": [
+     {
+      "id": "e1",
+      "text": "Theo bakes a cake for Mom."
+     },
+     {
+      "id": "e2",
+      "text": "It comes out of the oven just right."
+     },
+     {
+      "id": "e3",
+      "text": "He hides it on a high shelf."
+     },
+     {
+      "id": "e4",
+      "text": "At the party he opens the cupboard."
+     },
+     {
+      "id": "e5",
+      "text": "The cake is gone!"
+     },
+     {
+      "id": "e6",
+      "text": "The dog is under the table, covered in frosting."
+     }
+    ],
+    "tension": [
+     1,
+     1,
+     2,
+     3,
+     5,
+     4
+    ],
+    "check": "order"
+   },
+   "ask": "This story has a surprise near the end. Set every moment's height to show how tense it is.",
+   "goal": "The points stay low through baking and rise to the cake being gone near the end; the dog with frosting is still tense but less. A mountain with its top in the middle is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e6"
+    },
+    {
+     "do": "click",
+     "target": "#up-e6"
+    },
+    {
+     "do": "click",
+     "target": "#up-e6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#up-e2"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e3"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e4"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e5"
+    },
+    {
+     "do": "click",
+     "target": "#up-e6"
+    }
+   ]
+  }
+ ]
+}

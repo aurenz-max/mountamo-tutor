@@ -1,0 +1,303 @@
+{
+ "id": "prove-it",
+ "title": "Prove It",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "sentences that prove a claim",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child highlights the sentence or sentences in a short passage that prove a claim (a stated event, a feeling shown by actions, a claim that needs two sentences), skipping sentences that only share the claim's words, or tags a claim the passage does not prove, which shows they can cite text evidence for a claim."
+ },
+ "request": {
+  "topic": "Text evidence",
+  "grade": "4",
+  "objective": "Find the sentence or sentences in a passage that prove a claim (including a feeling shown by actions and a claim that needs two sentences), leave out sentences that only share the claim's words, and say when the passage does not prove a claim."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Prove It: a claim about a text needs the words in the text that show it. A sentence can share the claim's words\n  // without proving it, and some claims need two sentences together; some claims the passage does not prove at all.\n  // A claim card sits above a short passage of numbered sentences. The child taps sentences to highlight the proof\n  // (tap again to clear), or taps No proof here when no sentence proves the claim. Nothing on screen says whether the\n  // highlights prove it: the lesson's Check does that. Tapping the claim reads it aloud.\n  // params.claim: the claim. params.sentences: [{ id, text }] in passage order. params.proof: the ids that prove the\n  //   claim, [] for none (read by the goal only).\n  const sentences = (Array.isArray(params.sentences) && params.sentences.length ? params.sentences : [\n    { id: 's1', text: 'Rex is a big brown dog.' }, { id: 's2', text: 'Rex dug up all of Mom\\'s tulips.' },\n  ]).slice(0, 6);\n  const proof = Array.isArray(params.proof) ? params.proof : [];\n  const claim = params.claim || 'The dog dug up the garden.';\n\n  const [lit, setLit] = useState([]);\n  const [none, setNone] = useState(false);\n  const goalMet = proof.length === 0\n    ? none && lit.length === 0\n    : !none && lit.length === proof.length && proof.every(id => lit.includes(id));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      claim,\n      highlighted: lit.length ? sentences.filter(s => lit.includes(s.id)).map(s => sentences.indexOf(s) + 1 + ': ' + s.text).join(' ') : 'none',\n      noProofTag: none ? 'on' : 'off',\n    });\n  }, [lit, none, goalMet]);\n\n  const tap = id => setLit(o => (o.includes(id) ? o.filter(v => v !== id) : [...o, id]));\n  const W = 700, FS = 20, TOP = 14;\n  const wrap = (t, max) => {\n    const out = []; let line = '';\n    t.split(' ').forEach(w => { if ((line + ' ' + w).trim().length > max && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); });\n    if (line) out.push(line);\n    return out;\n  };\n  const claimLines = wrap(claim, 52);\n  const CH = 22 + claimLines.length * 28;\n  let y = TOP + CH + 24;\n  const rows = sentences.map(s => { const lines = wrap(s.text, 54); const r = { s, y, lines, h: 24 + lines.length * 27 }; y += r.h + 10; return r; });\n  const NY = y + 8, H = NY + 70;\n\n  return (\n    <Panel title=\"Prove It\" caption=\"Highlight the sentence or sentences that prove the claim, and nothing else. If no sentence proves it, tap No proof here.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <g id=\"claim\" onClick={() => lumina.say(claim)} style={{ cursor: 'pointer' }}>\n          <rect x=\"14\" y={TOP} width={W - 28} height={CH} rx=\"14\" fill=\"#312e81\" stroke=\"#a5b4fc\" strokeWidth=\"2.5\" />\n          <text x=\"32\" y={TOP + 31} fontSize=\"15\" fontWeight=\"800\" fill=\"#c7d2fe\">CLAIM</text>\n          {claimLines.map((l, k) => <text key={k} x=\"104\" y={TOP + 32 + k * 28} fontSize=\"22\" fontWeight=\"700\" fill=\"#f8fafc\">{l}</text>)}\n        </g>\n        {rows.map((r, i) => {\n          const on = lit.includes(r.s.id);\n          return <g key={r.s.id} id={'sent-' + r.s.id} onClick={() => tap(r.s.id)} style={{ cursor: 'pointer' }}>\n            <rect x=\"14\" y={r.y} width={W - 28} height={r.h} rx=\"10\" fill={on ? '#fde047' : '#f8fafc'} stroke={on ? '#a16207' : '#cbd5e1'} strokeWidth={on ? 3 : 1.5} />\n            <circle cx=\"40\" cy={r.y + r.h / 2} r=\"14\" fill=\"#334155\" />\n            <text x=\"40\" y={r.y + r.h / 2 + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"15\" fontWeight=\"800\" fill=\"#f8fafc\">{i + 1}</text>\n            {r.lines.map((l, k) => <text key={k} x=\"66\" y={r.y + 30 + k * 27} fontSize={FS} fill=\"#0f172a\">{l}</text>)}\n          </g>;\n        })}\n        <g id=\"no-proof\" onClick={() => setNone(v => !v)} style={{ cursor: 'pointer' }}>\n          <rect x={W / 2 - 120} y={NY} width=\"240\" height=\"54\" rx=\"27\" fill={none ? '#7c3aed' : '#1e293b'} stroke={none ? '#ddd6fe' : '#64748b'} strokeWidth={none ? 4 : 2} />\n          <text x={W / 2} y={NY + 28} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"800\" fill=\"#f1f5f9\">No proof here</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "claim": "Rex dug up the garden.",
+    "sentences": [
+     {
+      "id": "s1",
+      "text": "Rex is a big brown dog who loves the garden."
+     },
+     {
+      "id": "s2",
+      "text": "On Saturday, Mom planted tulips by the fence."
+     },
+     {
+      "id": "s3",
+      "text": "That night, Rex dug up every tulip and left holes all over the garden."
+     },
+     {
+      "id": "s4",
+      "text": "Mom sighed and planted the tulips again."
+     }
+    ],
+    "proof": [
+     "s3"
+    ]
+   },
+   "ask": "Read the claim. Highlight the sentence that proves it.",
+   "goal": "Sentence 3 says Rex dug up the tulips and left holes. Sentence 1 has the words Rex and garden but proves nothing, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sent-s3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sent-s1"
+    }
+   ],
+   "scene": {
+    "claim": "Rex dug up the garden.",
+    "highlighted": "none",
+    "noProofTag": "off"
+   },
+   "proofScene": {
+    "claim": "Rex dug up the garden.",
+    "highlighted": "3: That night, Rex dug up every tulip and left holes all over the garden.",
+    "noProofTag": "off"
+   },
+   "missScene": {
+    "claim": "Rex dug up the garden.",
+    "highlighted": "1: Rex is a big brown dog who loves the garden.",
+    "noProofTag": "off"
+   }
+  },
+  {
+   "params": {
+    "claim": "Maya was nervous about the spelling bee.",
+    "sentences": [
+     {
+      "id": "s1",
+      "text": "The spelling bee was on Friday afternoon."
+     },
+     {
+      "id": "s2",
+      "text": "Maya's hands shook as she walked up to the stage."
+     },
+     {
+      "id": "s3",
+      "text": "She had practiced her words every night."
+     },
+     {
+      "id": "s4",
+      "text": "The first word was island."
+     }
+    ],
+    "proof": [
+     "s2"
+    ]
+   },
+   "ask": "The passage never says nervous. Highlight the sentence that shows how Maya felt.",
+   "goal": "Sentence 2: her hands shook. Sentence 1 repeats spelling bee but says nothing about Maya's feelings, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sent-s2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sent-s1"
+    }
+   ],
+   "scene": {
+    "claim": "Maya was nervous about the spelling bee.",
+    "highlighted": "none",
+    "noProofTag": "off"
+   },
+   "proofScene": {
+    "claim": "Maya was nervous about the spelling bee.",
+    "highlighted": "2: Maya's hands shook as she walked up to the stage.",
+    "noProofTag": "off"
+   },
+   "missScene": {
+    "claim": "Maya was nervous about the spelling bee.",
+    "highlighted": "1: The spelling bee was on Friday afternoon.",
+    "noProofTag": "off"
+   }
+  },
+  {
+   "params": {
+    "claim": "Owls can see well in the dark.",
+    "sentences": [
+     {
+      "id": "s1",
+      "text": "Some owls live in old barns."
+     },
+     {
+      "id": "s2",
+      "text": "An owl can spot a mouse in a field on a night with no moon."
+     },
+     {
+      "id": "s3",
+      "text": "Owls have big round eyes that many people think are cute."
+     },
+     {
+      "id": "s4",
+      "text": "Owls sleep through most of the day."
+     }
+    ],
+    "proof": [
+     "s2"
+    ]
+   },
+   "ask": "Two sentences talk about owls' eyes or seeing. Highlight only the one that proves the claim.",
+   "goal": "Sentence 2 shows an owl seeing a mouse with no moonlight. Sentence 3 mentions eyes but only says they look cute, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sent-s2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sent-s3"
+    }
+   ],
+   "scene": {
+    "claim": "Owls can see well in the dark.",
+    "highlighted": "none",
+    "noProofTag": "off"
+   },
+   "proofScene": {
+    "claim": "Owls can see well in the dark.",
+    "highlighted": "2: An owl can spot a mouse in a field on a night with no moon.",
+    "noProofTag": "off"
+   },
+   "missScene": {
+    "claim": "Owls can see well in the dark.",
+    "highlighted": "3: Owls have big round eyes that many people think are cute.",
+    "noProofTag": "off"
+   }
+  },
+  {
+   "params": {
+    "claim": "Sam missed the bus and was late to school.",
+    "sentences": [
+     {
+      "id": "s1",
+      "text": "Sam's alarm clock did not ring."
+     },
+     {
+      "id": "s2",
+      "text": "When he reached the corner, the bus was pulling away."
+     },
+     {
+      "id": "s3",
+      "text": "He had to walk the long way to school."
+     },
+     {
+      "id": "s4",
+      "text": "The bell had already rung when he came into class."
+     }
+    ],
+    "proof": [
+     "s2",
+     "s4"
+    ]
+   },
+   "ask": "This claim has two parts. Highlight every sentence it needs, and nothing more.",
+   "goal": "Sentence 2 proves he missed the bus and sentence 4 proves he was late. Highlighting only one of them, or adding sentence 1, is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sent-s2"
+    },
+    {
+     "do": "click",
+     "target": "#sent-s4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sent-s2"
+    }
+   ],
+   "scene": {
+    "claim": "Sam missed the bus and was late to school.",
+    "highlighted": "none",
+    "noProofTag": "off"
+   },
+   "proofScene": {
+    "claim": "Sam missed the bus and was late to school.",
+    "highlighted": "2: When he reached the corner, the bus was pulling away. 4: The bell had already rung when he came into class.",
+    "noProofTag": "off"
+   },
+   "missScene": {
+    "claim": "Sam missed the bus and was late to school.",
+    "highlighted": "2: When he reached the corner, the bus was pulling away.",
+    "noProofTag": "off"
+   }
+  },
+  {
+   "params": {
+    "claim": "Lena's team won the game.",
+    "sentences": [
+     {
+      "id": "s1",
+      "text": "Lena's team played hard from start to finish."
+     },
+     {
+      "id": "s2",
+      "text": "Lena kicked one goal in the first half."
+     },
+     {
+      "id": "s3",
+      "text": "The game stayed close until the very end."
+     },
+     {
+      "id": "s4",
+      "text": "After the game, both teams shook hands."
+     }
+    ],
+    "proof": []
+   },
+   "ask": "Does the passage prove this claim? Highlight the proof, or tap No proof here.",
+   "goal": "No sentence says who won, so the answer is No proof here. Highlighting Lena's goal is the miss: a goal does not mean a win.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#no-proof"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sent-s2"
+    }
+   ],
+   "scene": {
+    "claim": "Lena's team won the game.",
+    "highlighted": "none",
+    "noProofTag": "off"
+   },
+   "proofScene": {
+    "claim": "Lena's team won the game.",
+    "highlighted": "none",
+    "noProofTag": "on"
+   },
+   "missScene": {
+    "claim": "Lena's team won the game.",
+    "highlighted": "2: Lena kicked one goal in the first half.",
+    "noProofTag": "off"
+   }
+  }
+ ]
+}
