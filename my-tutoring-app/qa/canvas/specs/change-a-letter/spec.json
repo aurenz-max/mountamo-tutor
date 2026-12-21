@@ -1,0 +1,198 @@
+{
+  "id": "change-a-letter",
+  "title": "Change a Letter",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "kindergarten to grade 1",
+    "objective": "Change one letter of a word on the mat to make the picture's word: the first, the last, or the middle letter."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "The word starts built; the child finds which sound differs from the picture's name and changes only that letter.",
+    "Problem 4 draws every tile the same colour."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "one new letter makes a new word",
+    "summary": "A word is on the mat; take one letter off and put in another to make the picture's word, changing the first, then the last, then the middle letter. Step 7 of the word ladder."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "hat"
+          ]
+        },
+        "letters": "hb",
+        "start": "cat"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Change one letter to make the picture's word.",
+      "goal": "The mat reads hat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c0-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c2-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Changes the last letter (cah) when the first sound is the one that differs."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "can"
+          ]
+        },
+        "letters": "nt",
+        "start": "cap"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Change one letter to make the picture's word.",
+      "goal": "The mat reads can.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c2-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c0-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Changes the first letter (nap), the habit from the last problem."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "pan"
+          ]
+        },
+        "letters": "ae",
+        "start": "pin"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Change one letter to make this picture's word.",
+      "goal": "The mat reads pan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c1-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c1-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Puts in e (pen): short a and short e are close."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "log"
+          ]
+        },
+        "letters": "lt",
+        "start": "dog",
+        "vowels": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Change one letter to make this picture's word.",
+      "goal": "The mat reads log.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c0-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-l",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c2-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Changes the last letter (dot) when the first sound is the one that differs."
+    }
+  ]
+}
