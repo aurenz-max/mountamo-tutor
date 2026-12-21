@@ -206,6 +206,10 @@ them, they are promoted, and `canvas-manifest-bench` places them on its objectiv
 `case-jars` (PK-K) is built on the same mailbox program, drawn as jars: small letters (printed parcels) go into the
 jar of their capital, one letter group per problem (all 26 pairs), with a d that has no jar on the G O U L F B round
 and a b d p q round last. `canvas-check` 5/5, pilot tier; in play days through `SESSION_NEW` on Birthday Day.
-With it, Letter Spotter's `match_it` has a full-alphabet canvas. Still to build: `trace-every-letter` (needs stroke
-templates for all 26 letters; Letter Trails has 5), `long-or-short`, `pick-the-path`, `three-beat-word`,
-`blend-tiles`, `ed-press`.
+With it, Letter Spotter's `match_it` has a full-alphabet canvas. `long-or-short` (K-1) posts pictures into a Short or Long box (cap and cape, kit and kite, tub and tube, then go, me
+and bed). `blend-tiles` (K-1) builds a picture's word from onset and rime cards (st + op, sh + ip, l + amp, fr + og,
+ch + i + ck). `three-beat-word` (Beat Builder, K-1) builds a word one syllable card per beat, up to four beats
+(wa ter mel on); its card bin wraps into two rows. All three pass `canvas-check` 5/5, pilot tier.
+
+Still to build: `ed-press`, `pick-the-path`, `trace-every-letter`. The rest of this catalog is now a queue:
+`LITERACY_ROADMAP.md`, worked one row per run by `/loop /literacy-roadmap`.
