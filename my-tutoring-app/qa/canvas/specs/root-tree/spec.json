@@ -1,0 +1,593 @@
+{
+ "id": "root-tree",
+ "title": "Word Tree",
+ "request": {
+  "topic": "Roots and affixes",
+  "grade": "3",
+  "objective": "Use a root's meaning with prefixes and suffixes to build words that match their meanings (player, replay; export, portable, transport, import; photographer, autograph, paragraph), and pick the root a word family shares."
+ },
+ "from": "qa/canvas/hopper/entries/fundamentals-literacy.json root-tree (literacy roadmap LR-23)",
+ "program": "program.tsx",
+ "polish": [
+  "Leaves are never used up, so the tray does not shrink toward the answer and one suffix can serve two branches",
+  "Grade 3 gets help (-ful, -less, -er) between play and port, so the first Latin root comes after two familiar base words",
+  "Pick mode offers sport (port plus a letter, another meaning) as the hopper's named miss"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "root meaning with prefixes and suffixes",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "summary": "The child grafts prefix and suffix leaves onto a root so each branch makes the word its clue describes (helpless, helper, helpful; export, portable, transport, import; photographer, autograph, paragraph), and picks the root a family of words shares, which shows they use a root's meaning and affixes to work out word meanings."
+ },
+ "problems": [
+  {
+   "params": {
+    "root": "play",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "someone who plays",
+      "pre": "",
+      "suf": "er"
+     },
+     {
+      "id": "b",
+      "clue": "to play again",
+      "pre": "re",
+      "suf": ""
+     },
+     {
+      "id": "c",
+      "clue": "full of play and fun",
+      "pre": "",
+      "suf": "ful"
+     }
+    ],
+    "leaves": [
+     {
+      "id": "un",
+      "text": "un",
+      "side": "pre"
+     },
+     {
+      "id": "re",
+      "text": "re",
+      "side": "pre"
+     },
+     {
+      "id": "less",
+      "text": "less",
+      "side": "suf"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     },
+     {
+      "id": "ful",
+      "text": "ful",
+      "side": "suf"
+     }
+    ]
+   },
+   "ask": "Graft leaves onto the play tree so each branch makes the word on its clue.",
+   "goal": "player, replay, playful. Unplay on the play-again branch is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-re"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-un"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ]
+  },
+  {
+   "params": {
+    "root": "help",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "without help",
+      "pre": "",
+      "suf": "less"
+     },
+     {
+      "id": "b",
+      "clue": "someone who helps",
+      "pre": "",
+      "suf": "er"
+     },
+     {
+      "id": "c",
+      "clue": "full of help",
+      "pre": "",
+      "suf": "ful"
+     }
+    ],
+    "leaves": [
+     {
+      "id": "re",
+      "text": "re",
+      "side": "pre"
+     },
+     {
+      "id": "un",
+      "text": "un",
+      "side": "pre"
+     },
+     {
+      "id": "ful",
+      "text": "ful",
+      "side": "suf"
+     },
+     {
+      "id": "ing",
+      "text": "ing",
+      "side": "suf"
+     },
+     {
+      "id": "less",
+      "text": "less",
+      "side": "suf"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     }
+    ]
+   },
+   "ask": "Graft leaves onto the help tree so each branch makes the word on its clue.",
+   "goal": "helpless, helper, helpful. Putting -ful on the without-help branch is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-less"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-less"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ]
+  },
+  {
+   "params": {
+    "root": "port",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "to carry goods out of a country",
+      "pre": "ex",
+      "suf": ""
+     },
+     {
+      "id": "b",
+      "clue": "able to be carried",
+      "pre": "",
+      "suf": "able"
+     },
+     {
+      "id": "c",
+      "clue": "to carry from one place to another",
+      "pre": "trans",
+      "suf": ""
+     },
+     {
+      "id": "d",
+      "clue": "to carry goods into a country",
+      "pre": "im",
+      "suf": ""
+     }
+    ],
+    "leaves": [
+     {
+      "id": "im",
+      "text": "im",
+      "side": "pre"
+     },
+     {
+      "id": "trans",
+      "text": "trans",
+      "side": "pre"
+     },
+     {
+      "id": "re",
+      "text": "re",
+      "side": "pre"
+     },
+     {
+      "id": "ex",
+      "text": "ex",
+      "side": "pre"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     },
+     {
+      "id": "able",
+      "text": "able",
+      "side": "suf"
+     }
+    ],
+    "meaning": "carry"
+   },
+   "ask": "Port means carry. Graft leaves so each branch makes the word on its clue.",
+   "goal": "export, portable, transport, import. Swapping ex- and im- (in for out) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-ex"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-able"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-trans"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-im"
+    },
+    {
+     "do": "click",
+     "target": "#pre-d"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-im"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-able"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-trans"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ex"
+    },
+    {
+     "do": "click",
+     "target": "#pre-d"
+    }
+   ]
+  },
+  {
+   "params": {
+    "root": "graph",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "a person who takes photos",
+      "pre": "photo",
+      "suf": "er"
+     },
+     {
+      "id": "b",
+      "clue": "your name, written by you",
+      "pre": "auto",
+      "suf": ""
+     },
+     {
+      "id": "c",
+      "clue": "a group of sentences written together",
+      "pre": "para",
+      "suf": ""
+     }
+    ],
+    "leaves": [
+     {
+      "id": "tele",
+      "text": "tele",
+      "side": "pre"
+     },
+     {
+      "id": "photo",
+      "text": "photo",
+      "side": "pre"
+     },
+     {
+      "id": "para",
+      "text": "para",
+      "side": "pre"
+     },
+     {
+      "id": "auto",
+      "text": "auto",
+      "side": "pre"
+     },
+     {
+      "id": "ic",
+      "text": "ic",
+      "side": "suf"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     },
+     {
+      "id": "s",
+      "text": "s",
+      "side": "suf"
+     }
+    ],
+    "meaning": "write"
+   },
+   "ask": "Graph means write or draw. Graft leaves so each branch makes the word on its clue. One branch needs two leaves.",
+   "goal": "photographer, autograph, paragraph. Photograph without -er names the picture, not the person, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-photo"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-auto"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-para"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-photo"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-auto"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-para"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    }
+   ]
+  },
+  {
+   "params": {
+    "meaning": "carry",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "to carry goods out",
+      "pre": "ex",
+      "suf": ""
+     },
+     {
+      "id": "b",
+      "clue": "able to be carried",
+      "pre": "",
+      "suf": "able"
+     },
+     {
+      "id": "c",
+      "clue": "to carry across",
+      "pre": "trans",
+      "suf": ""
+     },
+     {
+      "id": "d",
+      "clue": "to carry goods in",
+      "pre": "im",
+      "suf": ""
+     }
+    ],
+    "leaves": [
+     {
+      "id": "ex",
+      "text": "ex",
+      "side": "pre"
+     },
+     {
+      "id": "trans",
+      "text": "trans",
+      "side": "pre"
+     },
+     {
+      "id": "im",
+      "text": "im",
+      "side": "pre"
+     },
+     {
+      "id": "able",
+      "text": "able",
+      "side": "suf"
+     }
+    ],
+    "pick": [
+     {
+      "id": "sport",
+      "text": "sport"
+     },
+     {
+      "id": "form",
+      "text": "form"
+     },
+     {
+      "id": "port",
+      "text": "port"
+     },
+     {
+      "id": "play",
+      "text": "play"
+     }
+    ],
+    "wantRoot": "port"
+   },
+   "ask": "Every word on this tree has the root that means carry. Tap the root that grows all four words.",
+   "goal": "port: export, portable, transport, import. Sport has the same letters plus s but means a game, and form makes transform but not exform, so both are the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#root-port"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#root-sport"
+    }
+   ]
+  }
+ ]
+}
