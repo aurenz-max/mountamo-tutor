@@ -1,0 +1,296 @@
+{
+ "id": "sheep-wall",
+ "title": "Sheep Wall",
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "a wall must be taller than the jump",
+  "summary": "Build any wall from wooden blocks that keeps a sheep, then a goat, then both out of the flower bed; an animal climbs any step no taller than its jump."
+ },
+ "request": {
+  "topic": "Engineering design: walls and fences",
+  "grade": "preschool to kindergarten",
+  "objective": "Build a wall that keeps an animal out of the flowers: it has to be taller than the animal can jump, all the way up, and a goat jumps higher than a sheep."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Sheep Wall (PK-K, engineering design): an open build. Hungry animals want the flowers; the child builds anything\n  // that keeps them out. An animal walks along the tops and climbs a step no taller than its jump, so a wall must be\n  // taller than the jump all the way up (a pile shaped like stairs lets it climb over). The kit's useBuild (board and\n  // bin), settleBlocks (gravity) and buildTop (path: can the animal get from its field to the flowers) judge the build.\n  // params.animals: who is in the field, each { kind: 'sheep' | 'goat', side: 'left' | 'right' }. A sheep jumps one\n  // block, a goat two. params.flowers: the column the flower bed starts at (2 columns wide).\n  const COLS = 14, ROWS = 6, CELL = 44, BX = 32, BY = 40, W = 680, H = 430;\n  const JUMP = { sheep: 1, goat: 2 }, FACE = { sheep: '🐑', goat: '🐐' };\n  const animals = (Array.isArray(params.animals) && params.animals.length ? params.animals : [{ kind: 'sheep', side: 'left' }]).slice(0, 2);\n  const bed = Math.max(3, Math.min(COLS - 5, Number(params.flowers) || 11));\n  const home = (a) => (a.side === 'right' ? COLS - 1 : 0);\n  const KINDS = { small: { w: 1, h: 1 }, plank: { w: 2, h: 1 }, tall: { w: 1, h: 2, turn: true } };\n  const svgRef = useRef(null);\n  const b = useBuild({ svgRef, board: { x: BX, y: BY, cols: COLS, rows: ROWS, cell: CELL }, parts: KINDS, ground: 0, settle: (ps) => settleBlocks(ps, { ground: 0, cols: COLS }) });\n  const t = buildTop(b.pieces, { ground: 0, cols: COLS });\n  const bedClear = t.built[bed] === 0 && t.built[bed + 1] === 0;\n  const homeClear = animals.every((a) => t.built[home(a)] === 0);\n  // An animal reaches the flowers when it can walk from its corner to the bed, never climbing more than its jump.\n  const gets = (a) => t.path(home(a), a.side === 'right' ? bed + 1 : bed, JUMP[a.kind]);\n  const keptOut = bedClear && homeClear && animals.every((a) => !gets(a));\n  const side = (s) => t.built.filter((_, c) => (s === 'left' ? c < bed : c > bed + 1));\n  const fell = b.pieces.filter((p) => p.fell).length;\n\n  useEffect(() => {\n    lumina.goal(keptOut);\n    lumina.scene({\n      animals: animals.map((a) => `${a.kind} on the ${a.side}, jumps ${JUMP[a.kind]} block${JUMP[a.kind] > 1 ? 's' : ''} high`),\n      tallestPileLeftOfFlowersBlocks: Math.max(0, ...side('left')), tallestPileRightOfFlowersBlocks: Math.max(0, ...side('right')),\n      blocksStanding: b.standing.length, blocksFellOver: fell,\n      standingByKind: Object.fromEntries(Object.keys(KINDS).map((k) => [k, b.standing.filter((p) => p.kind === k).length]).filter((e) => e[1])),\n      flowersCovered: !bedClear,\n    });\n  }, [b.pieces]);\n\n  // Let them go: each animal walks toward the flowers along the tops until a step is taller than its jump.\n  const [walk, setWalk] = useState(null);\n  const raf = useRef(0);\n  const go = () => {\n    cancelAnimationFrame(raf.current);\n    const plan = animals.map((a) => {\n      const d = a.side === 'right' ? -1 : 1, goal = a.side === 'right' ? bed + 1 : bed;\n      let c = home(a);\n      while (c !== goal && Math.abs(t.top[c + d] - t.top[c]) <= JUMP[a.kind]) c += d;\n      return { from: home(a), to: c };\n    });\n    const steps = Math.max(1, ...plan.map((p) => Math.abs(p.to - p.from))), t0 = performance.now(), ms = 380 * steps;\n    const tick = (now) => {\n      const k = Math.min(1, (now - t0) / ms);\n      setWalk(plan.map((p) => ({ x: p.from + (p.to - p.from) * k, done: k >= 1 })));\n      if (k < 1) raf.current = requestAnimationFrame(tick); else playSound('boing');\n    };\n    playSound('whoosh');\n    raf.current = requestAnimationFrame(tick);\n  };\n  useEffect(() => { setWalk(null); }, [b.pieces]);\n  useEffect(() => () => cancelAnimationFrame(raf.current), []);\n\n  const bottom = BY + ROWS * CELL, yOf = (row) => bottom - row * CELL;\n  const WOOD = { plank: ['#a16207', '#ca8a04'], small: ['#9a3412', '#c2410c'], tall: ['#78350f', '#a16207'] };\n  const D = 6;\n  const block = (kind, x, y, w, h) => (\n    <g>\n      <path d={`M ${x} ${y} l ${D} ${-D} h ${w} v ${h} l ${-D} ${D} Z`} fill={WOOD[kind][1]} opacity=\"0.75\" />\n      <rect x={x} y={y} width={w} height={h} rx=\"4\" fill={WOOD[kind][0]} stroke=\"#451a03\" strokeWidth=\"2\" />\n      <path d={`M ${x + 6} ${y + h / 2} H ${x + w - 6}`} stroke=\"#fde68a\" strokeOpacity=\"0.25\" strokeWidth=\"3\" />\n    </g>\n  );\n  const binKinds = Object.keys(KINDS);\n  const binX = (i) => 40 + binKinds.slice(0, i).reduce((s, k) => s + KINDS[k].w * CELL * 0.8 + 46, 0);\n\n  return (\n    <Panel title=\"Sheep Wall\" caption=\"Drag blocks from the bin onto the grass. Drag a block back to the bin to take it off. Tap a tall block to turn it.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 26} rx=\"14\" fill=\"#bae6fd\" />\n        <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill=\"transparent\" />\n        <rect x={BX} y={bottom} width={COLS * CELL} height=\"14\" fill=\"#65a30d\" style={{ pointerEvents: 'none' }} />\n        {/* the flower bed */}\n        <g style={{ pointerEvents: 'none' }}>\n          <rect x={BX + bed * CELL + 2} y={bottom - 6} width={2 * CELL - 4} height=\"12\" rx=\"4\" fill=\"#92400e\" />\n          {[0, 1, 2].map((i) => <text key={i} x={BX + bed * CELL + 4 + i * 28} y={bottom - 6} fontSize=\"30\">🌷</text>)}\n        </g>\n        {/* the animals, each with a dashed mark at how high it jumps */}\n        {animals.map((a, i) => {\n          const x = walk ? walk[i].x : home(a), cx = BX + x * CELL + CELL / 2;\n          const top = t.top[Math.max(0, Math.min(COLS - 1, Math.round(x)))];\n          const mx = BX + home(a) * CELL + (a.side === 'right' ? -10 : CELL + 10);\n          return <g key={i} style={{ pointerEvents: 'none' }}>\n            {!walk && <path d={`M ${mx} ${bottom} V ${yOf(JUMP[a.kind])} M ${mx - 12} ${yOf(JUMP[a.kind])} H ${mx + 12}`} stroke=\"#475569\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />}\n            <text x={cx} y={yOf(top) - 4} textAnchor=\"middle\" fontSize=\"40\" transform={a.side === 'left' ? `translate(${2 * cx} 0) scale(-1 1)` : undefined}>{FACE[a.kind]}</text>\n          </g>;\n        })}\n        {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill=\"none\" style={{ pointerEvents: 'none' }} />; })}\n        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx=\"4\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"3\" strokeDasharray=\"6 5\" style={{ pointerEvents: 'none' }} />}\n        {b.pieces.map((p) => {\n          if (b.held && b.held.id === p.id) return null;\n          const r = b.rect(p);\n          const tilt = p.fell ? `rotate(${(p.side || 1) * 24} ${r.x + r.w / 2} ${r.y + r.h})` : undefined;\n          return <g key={p.id} {...b.piece(p.id)} transform={tilt}>{block(p.kind, r.x, r.y, r.w, r.h)}</g>;\n        })}\n        <g id=\"go\" onClick={go} style={{ cursor: 'pointer' }}>\n          <rect x={W / 2 - 80} y={20} width={160} height={46} rx=\"12\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x={W / 2} y={50} textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">Let them go</text>\n        </g>\n        <rect x={20} y={bottom + 30} width={W - 40} height={H - bottom - 40} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {binKinds.map((k, i) => {\n          const s = 0.8, w = KINDS[k].w * CELL * s, h = KINDS[k].h * CELL * s, x = binX(i), y = bottom + 40 + (2 * CELL * s - h) / 2;\n          return <g key={k} {...b.bin(k)}>\n            <rect x={x - 8} y={bottom + 34} width={w + 16} height={2 * CELL * s + 14} fill=\"transparent\" />\n            {b.picked === k && <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx=\"8\" fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />}\n            {block(k, x, y, w, h)}\n          </g>;\n        })}\n        {b.held && <g style={{ pointerEvents: 'none' }} opacity=\"0.9\">{block(b.held.kind, b.held.x - b.held.w / 2, b.held.y - b.held.h / 2, b.held.w, b.held.h)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "animals": [
+     {
+      "kind": "sheep",
+      "side": "left"
+     }
+    ],
+    "flowers": 11
+   },
+   "ask": "The sheep wants to eat the flowers. Build something to keep the sheep out.",
+   "goal": "No way from the sheep to the flowers with a step of one block or less.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c6-0",
+     "shot": "wall"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-small",
+     "to": "#c6-0"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "animals": [
+     "sheep on the left, jumps 1 block high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 0,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 0,
+    "blocksFellOver": 0,
+    "standingByKind": {},
+    "flowersCovered": false
+   },
+   "proofScene": {
+    "animals": [
+     "sheep on the left, jumps 1 block high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 2,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 1,
+    "blocksFellOver": 0,
+    "standingByKind": {
+     "tall": 1
+    },
+    "flowersCovered": false
+   },
+   "missScene": {
+    "animals": [
+     "sheep on the left, jumps 1 block high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 1,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 1,
+    "blocksFellOver": 0,
+    "standingByKind": {
+     "small": 1
+    },
+    "flowersCovered": false
+   }
+  },
+  {
+   "params": {
+    "animals": [
+     {
+      "kind": "goat",
+      "side": "left"
+     }
+    ],
+    "flowers": 11
+   },
+   "ask": "A goat lives here now. Build something to keep the goat out of the flowers.",
+   "goal": "No way from the goat to the flowers with a step of two blocks or less.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c6-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-small",
+     "to": "#c6-2",
+     "ox": "shot"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c6-0"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "animals": [
+     "goat on the left, jumps 2 blocks high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 0,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 0,
+    "blocksFellOver": 0,
+    "standingByKind": {},
+    "flowersCovered": false
+   },
+   "proofScene": {
+    "animals": [
+     "goat on the left, jumps 2 blocks high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 3,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 2,
+    "blocksFellOver": 0,
+    "standingByKind": {
+     "small": 1,
+     "tall": 1
+    },
+    "flowersCovered": false
+   },
+   "missScene": {
+    "animals": [
+     "goat on the left, jumps 2 blocks high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 2,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 1,
+    "blocksFellOver": 0,
+    "standingByKind": {
+     "tall": 1
+    },
+    "flowersCovered": false
+   }
+  },
+  {
+   "params": {
+    "animals": [
+     {
+      "kind": "sheep",
+      "side": "left"
+     },
+     {
+      "kind": "goat",
+      "side": "right"
+     }
+    ],
+    "flowers": 6
+   },
+   "ask": "The sheep and the goat both want the flowers. Keep them both out.",
+   "goal": "Neither animal can reach the flowers: a wall of two or more on the sheep's side and three or more on the goat's.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c10-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-small",
+     "to": "#c10-2"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-tall",
+     "to": "#c10-0"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1500
+    }
+   ],
+   "scene": {
+    "animals": [
+     "sheep on the left, jumps 1 block high",
+     "goat on the right, jumps 2 blocks high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 0,
+    "tallestPileRightOfFlowersBlocks": 0,
+    "blocksStanding": 0,
+    "blocksFellOver": 0,
+    "standingByKind": {},
+    "flowersCovered": false
+   },
+   "proofScene": {
+    "animals": [
+     "sheep on the left, jumps 1 block high",
+     "goat on the right, jumps 2 blocks high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 2,
+    "tallestPileRightOfFlowersBlocks": 3,
+    "blocksStanding": 3,
+    "blocksFellOver": 0,
+    "standingByKind": {
+     "small": 1,
+     "tall": 2
+    },
+    "flowersCovered": false
+   },
+   "missScene": {
+    "animals": [
+     "sheep on the left, jumps 1 block high",
+     "goat on the right, jumps 2 blocks high"
+    ],
+    "tallestPileLeftOfFlowersBlocks": 2,
+    "tallestPileRightOfFlowersBlocks": 2,
+    "blocksStanding": 2,
+    "blocksFellOver": 0,
+    "standingByKind": {
+     "tall": 2
+    },
+    "flowersCovered": false
+   }
+  }
+ ]
+}
