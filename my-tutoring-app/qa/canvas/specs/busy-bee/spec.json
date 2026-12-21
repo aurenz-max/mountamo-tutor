@@ -1,0 +1,250 @@
+{
+ "id": "busy-bee",
+ "title": "Busy Bee",
+ "request": {
+  "topic": "Pollination: animals move pollen so plants can make fruit and seeds",
+  "grade": "grade 2",
+  "objective": "Fly a bee between flowers so plants make fruit, finding that a flower grows fruit only from pollen carried from another flower of its own kind."
+ },
+ "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17; drawn on the shared art kit (Art.Scene garden)",
+ "program": "program.tsx",
+ "polish": [
+  "The child is the pollinator: each landing loads the bee's legs with that flower's pollen (yellow for strawberry, orange for pumpkin) and leaves the pollen it brought, so the pollen is drawn and travels on screen.",
+  "One rule for every flower: pollen from another flower of the same kind drops the petals and grows the fruit; pollen from another kind, or the flower's own, does nothing. A puff of pollen answers every landing, right or wrong.",
+  "Grade 2 science (plants depend on animals for pollination) as cause and effect, not a fact to pick: the nearest simpler activity is matching a bee to a flower; here the order of visits decides which plants fruit.",
+  "Each miss is a real idea: one visit is enough, any pollen will do, and a bee just has to visit every flower once."
+ ],
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "order"
+  ],
+  "mechanism": "animals carry pollen between flowers of one kind",
+  "summary": "Fly a bee between strawberry and pumpkin flowers; a flower grows its fruit only when the bee brings pollen from another flower of the same kind. Make one strawberry, grow a strawberry beside a pumpkin flower, get every flower to fruit, and say whether pumpkin pollen can make a strawberry. Pollination by animals, for grade 2."
+ },
+ "problems": [
+  {
+   "params": {
+    "flowers": [
+     "strawberry",
+     "strawberry"
+    ],
+    "want": "strawberry"
+   },
+   "ask": "Help the strawberry plants grow a strawberry.",
+   "goal": "One strawberry flower got pollen from the other and grew a strawberry.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0",
+     "shot": "first-flower"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-1",
+     "shot": "fruit"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "flowers": [
+     "strawberry",
+     "pumpkin",
+     "strawberry"
+    ],
+    "want": "strawberry"
+   },
+   "ask": "The bee wants to help a strawberry grow. Which flowers should it visit?",
+   "goal": "A strawberry flower got pollen from the other strawberry flower.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-2",
+     "shot": "fruit"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "flowers": [
+     "strawberry",
+     "pumpkin",
+     "strawberry",
+     "pumpkin"
+    ],
+    "want": "all"
+   },
+   "ask": "Get every plant in the garden to grow its fruit.",
+   "goal": "All four flowers grew fruit: each got pollen from another flower of its own kind.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0",
+     "shot": "strawberries"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-1",
+     "shot": "all-fruit"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-3"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "flowers": [
+     "pumpkin",
+     "strawberry",
+     "pumpkin",
+     "strawberry"
+    ],
+    "want": "pumpkin",
+    "say": true
+   },
+   "ask": "Can pollen from a strawberry flower make a pumpkin grow, yes or no? Then grow a pumpkin.",
+   "goal": "A pumpkin flower got pollen from the other pumpkin flower and grew a pumpkin.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-2",
+     "shot": "pumpkin"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#flower-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ]
+}
