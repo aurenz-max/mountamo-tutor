@@ -9,7 +9,8 @@
   "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry blend-tiles, written by Claude Code (no model call), USER 2026-12-21",
   "program": "program.tsx",
   "polish": [
-    "Built on the word ladder's letter mat, extended so a tile can hold several letters (params.tiles) and the mat can have up to four places; a picture word is then judged whole."
+    "Built on the word ladder's letter mat, extended so a tile can hold several letters (params.tiles) and the mat can have up to four places; a picture word is then judged whole.",
+    "12-21 device look: lamp (an oil lamp picture a child may not know) became hand; tile print shrinks with length so whale fits its card."
   ],
   "serves": {
     "grades": [
@@ -74,7 +75,7 @@
       "params": {
         "want": {
           "pictures": [
-            "lamp"
+            "hand"
           ]
         },
         "tiles": [
@@ -90,23 +91,11 @@
         "case": "varied"
       },
       "ask": "Make the picture's word.",
-      "goal": "The mat reads l + amp: lamp.",
+      "goal": "The mat reads h + and: hand.",
       "proof": [
         {
           "do": "drag",
-          "target": "#bin-l",
-          "to": "#c0-0"
-        },
-        {
-          "do": "drag",
-          "target": "#bin-amp",
-          "to": "#c1-0"
-        }
-      ],
-      "miss": [
-        {
-          "do": "drag",
-          "target": "#bin-l",
+          "target": "#bin-h",
           "to": "#c0-0"
         },
         {
@@ -115,7 +104,19 @@
           "to": "#c1-0"
         }
       ],
-      "missIs": "Makes land: the blend at the end is mp, not nd."
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-amp",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes hamp: the blend at the end is nd, not mp."
     },
     {
       "params": {

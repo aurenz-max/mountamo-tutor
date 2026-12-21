@@ -94,7 +94,7 @@ function Display({ params, lumina }) {
     return <g>
       <rect x={x + 3} y={y + 5} width={s - 6} height={s - 6} rx={s * 0.16} fill="#0b1220" opacity="0.6" />
       <rect x={x + 3} y={y + 2} width={s - 6} height={s - 6} rx={s * 0.16} fill="#fef3c7" stroke={v ? '#dc2626' : '#92400e'} strokeWidth="3" />
-      <text x={x + s / 2} y={y + s / 2 + 2} textAnchor="middle" dominantBaseline="central" fontSize={s * (l.length > 2 ? 0.34 : l.length > 1 ? 0.46 : 0.6)} fontWeight="700"
+      <text x={x + s / 2} y={y + s / 2 + 2} textAnchor="middle" dominantBaseline="central" fontSize={s * Math.min(l.length > 2 ? 0.34 : l.length > 1 ? 0.46 : 0.6, 1.3 / l.length)} fontWeight="700"
         fill={v ? '#dc2626' : '#1e293b'} style={{ fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{l}</text>
     </g>;
   };
