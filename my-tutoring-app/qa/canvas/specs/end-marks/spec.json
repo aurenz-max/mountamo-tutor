@@ -1,0 +1,380 @@
+{
+  "id": "end-marks",
+  "title": "Sign Painter",
+  "request": {
+    "topic": "End marks: period, question mark, exclamation mark",
+    "grade": "grade 1 to grade 2",
+    "objective": "Use the end mark that matches the kind of sentence: a period for telling, a question mark for asking, an exclamation mark for a strong feeling"
+  },
+  "from": "qa/canvas/hopper/entries/fundamentals-literacy.json entry end-marks, written by Claude Code (no model call), LITERACY_ROADMAP LR-16",
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1",
+      "2"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "the end mark shows the kind of sentence",
+    "summary": "Paint a period, question mark or exclamation mark on the signs people hold: telling against asking, an asking sentence with no asking word, a scared shout, What a big dog against What is your dog called, then all three."
+  },
+  "polish": [
+    "Built from the hopper entry. Faces carry the meaning (a thinking face asks, a scared face shouts), so the mark comes from meaning, not from a first word: problem 2 asks with no asking word, problem 4 starts both signs with What.",
+    "Every problem has signs that need different marks, so one mark everywhere misses.",
+    "Tapping a person reads their sign with the mark as painted, so a child can hear the sentence.",
+    "Shown only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "signs": [
+          {
+            "id": "a",
+            "who": "🧒",
+            "text": "I have a red ball",
+            "want": "."
+          },
+          {
+            "id": "b",
+            "who": "🙋",
+            "text": "Can I have a turn",
+            "want": "?"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Paint the end mark on each sign. Tap a person to hear what they say.",
+      "goal": "The signs read \"I have a red ball.\" \"Can I have a turn?\".",
+      "missIs": "Paints a period on the asking sign: every sentence ends with a period.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "signs": [
+          {
+            "id": "a",
+            "who": "🤔",
+            "text": "You are coming to my party",
+            "want": "?"
+          },
+          {
+            "id": "b",
+            "who": "👧",
+            "text": "My party is on Sunday",
+            "want": "."
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Look at each face. Is the person telling or asking? Paint the end mark.",
+      "goal": "The signs read \"You are coming to my party?\" \"My party is on Sunday.\".",
+      "missIs": "Paints a period on the asking sign because it does not start with an asking word.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "signs": [
+          {
+            "id": "a",
+            "who": "😱",
+            "text": "A snake is in my boot",
+            "want": "!"
+          },
+          {
+            "id": "b",
+            "who": "🧑‍🌾",
+            "text": "The cows are in the barn",
+            "want": "."
+          },
+          {
+            "id": "c",
+            "who": "🙋",
+            "text": "Where is my hat",
+            "want": "?"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "One person is very scared. Paint the end mark on each sign.",
+      "goal": "The signs read \"A snake is in my boot!\" \"The cows are in the barn.\" \"Where is my hat?\".",
+      "missIs": "Paints a period on the scared sign: misses the strong feeling.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-exclaim"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        },
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        },
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-c"
+        }
+      ]
+    },
+    {
+      "params": {
+        "signs": [
+          {
+            "id": "a",
+            "who": "😲",
+            "text": "What a big dog",
+            "want": "!"
+          },
+          {
+            "id": "b",
+            "who": "🤔",
+            "text": "What is your dog called",
+            "want": "?"
+          }
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Both signs start with What. Paint the mark each one needs.",
+      "goal": "The signs read \"What a big dog!\" \"What is your dog called?\".",
+      "missIs": "Paints a question mark on What a big dog: goes by the first word, not the meaning.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-exclaim"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "signs": [
+          {
+            "id": "a",
+            "who": "🥳",
+            "text": "We won the game",
+            "want": "!"
+          },
+          {
+            "id": "b",
+            "who": "🤔",
+            "text": "Did you see the goal",
+            "want": "?"
+          },
+          {
+            "id": "c",
+            "who": "🙂",
+            "text": "The game is over now",
+            "want": "."
+          }
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Paint the end mark on each sign.",
+      "goal": "The signs read \"We won the game!\" \"Did you see the goal?\" \"The game is over now.\".",
+      "missIs": "Paints an exclamation mark on the asking sign because the game was exciting.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pot-exclaim"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-question"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pot-exclaim"
+        },
+        {
+          "do": "click",
+          "target": "#end-a"
+        },
+        {
+          "do": "click",
+          "target": "#pot-exclaim"
+        },
+        {
+          "do": "click",
+          "target": "#end-b"
+        },
+        {
+          "do": "click",
+          "target": "#pot-period"
+        },
+        {
+          "do": "click",
+          "target": "#end-c"
+        }
+      ]
+    }
+  ]
+}
