@@ -1,0 +1,422 @@
+{
+  "id": "ed-press",
+  "title": "Then and Now Press",
+  "request": {
+    "topic": "Inflectional endings: -s, -ing, -ed",
+    "grade": "kindergarten to grade 1",
+    "objective": "Use the endings -s, -ing and -ed to change a word so it fits the sentence: more than one, happening now, already happened (LA001-03-G)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry ed-press, written by Claude Code (no model call), LITERACY_ROADMAP LR-1",
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "which ending (-s, -ing, -ed or none) fits the sentence",
+    "summary": "Stamp -s, -ing, -ed or no ending onto a word in a sentence so it fits: two dogs and one cat, the frog is jumping now, yesterday I kicked, one ending taken off, then paint three ways (paints, painted, painting)."
+  },
+  "polish": [
+    "Built from the hopper entry. Pictures cannot show past against present for a K child, so the cue is the sentence (yesterday, now, is, two), read aloud by tapping the picture with the word as it is now, so a wrong ending can be heard.",
+    "Every problem has one card that must not take the same stamp as another, so stamping one ending everywhere misses.",
+    "Words need no doubled letter or dropped e (dog, cat, jump, frog, kick, rain, paint).",
+    "Shown only. The tutor may ask the child to read a sentence they made."
+  ],
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          {
+            "id": "a",
+            "pic": "🐶🐶",
+            "before": "Look at the two",
+            "after": ".",
+            "root": "dog",
+            "end": "",
+            "want": "dogs"
+          },
+          {
+            "id": "b",
+            "pic": "🐱",
+            "before": "I see one",
+            "after": ".",
+            "root": "cat",
+            "end": "",
+            "want": "cat"
+          }
+        ],
+        "ends": [
+          "s"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Look at each picture. Stamp an ending where the word needs one.",
+      "goal": "Look at the two dogs. I see one cat.",
+      "missIs": "Puts -s on every word, even on one cat.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "id": "a",
+            "pic": "🐸",
+            "before": "The frog is",
+            "after": "now.",
+            "root": "jump",
+            "end": "",
+            "want": "jumping"
+          },
+          {
+            "id": "b",
+            "pic": "🐸🐸",
+            "before": "I see two",
+            "after": ".",
+            "root": "frog",
+            "end": "",
+            "want": "frogs"
+          }
+        ],
+        "ends": [
+          "s",
+          "ing"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Tap a picture to hear its sentence. Stamp the ending that makes each sentence right.",
+      "goal": "The frog is jumping now. I see two frogs.",
+      "missIs": "Uses -s for both: the frog is jumps now.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "id": "a",
+            "pic": "⚽",
+            "before": "Yesterday I",
+            "after": "the ball.",
+            "root": "kick",
+            "end": "",
+            "want": "kicked"
+          },
+          {
+            "id": "b",
+            "pic": "⚽",
+            "before": "Now I am",
+            "after": "the ball.",
+            "root": "kick",
+            "end": "",
+            "want": "kicking"
+          }
+        ],
+        "ends": [
+          "s",
+          "ing",
+          "ed"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "One sentence already happened and one is happening now. Stamp the ending each one needs.",
+      "goal": "Yesterday I kicked the ball. Now I am kicking the ball.",
+      "missIs": "Uses -ing for something that already happened: yesterday I kicking.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stamp-ed"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "id": "a",
+            "pic": "🌧️",
+            "before": "Yesterday it",
+            "after": "all day.",
+            "root": "rain",
+            "end": "",
+            "want": "rained"
+          },
+          {
+            "id": "b",
+            "pic": "☔",
+            "before": "Look, it is",
+            "after": "now!",
+            "root": "rain",
+            "end": "",
+            "want": "raining"
+          },
+          {
+            "id": "c",
+            "pic": "🐶",
+            "before": "One",
+            "after": "is wet.",
+            "root": "dog",
+            "end": "s",
+            "want": "dog"
+          }
+        ],
+        "ends": [
+          "s",
+          "ing",
+          "ed"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Make every sentence right. One word may need its ending taken off.",
+      "goal": "Yesterday it rained all day. Look, it is raining now! One dog is wet.",
+      "missIs": "Leaves one dogs: misses that a word can have an ending it should not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stamp-ed"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-none"
+        },
+        {
+          "do": "click",
+          "target": "#word-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stamp-ed"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          {
+            "id": "a",
+            "pic": "🎨",
+            "before": "Tom",
+            "after": "every day.",
+            "root": "paint",
+            "end": "",
+            "want": "paints"
+          },
+          {
+            "id": "b",
+            "pic": "🐱",
+            "before": "Tom",
+            "after": "a cat last week.",
+            "root": "paint",
+            "end": "",
+            "want": "painted"
+          },
+          {
+            "id": "c",
+            "pic": "🐶",
+            "before": "Tom is",
+            "after": "a dog now.",
+            "root": "paint",
+            "end": "",
+            "want": "painting"
+          }
+        ],
+        "ends": [
+          "s",
+          "ing",
+          "ed"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "The same word needs a different ending in each sentence. Stamp each one.",
+      "goal": "Tom paints every day. Tom painted a cat last week. Tom is painting a dog now.",
+      "missIs": "Uses -ing for every day: Tom painting every day.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#stamp-s"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ed"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-a"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ed"
+        },
+        {
+          "do": "click",
+          "target": "#word-b"
+        },
+        {
+          "do": "click",
+          "target": "#stamp-ing"
+        },
+        {
+          "do": "click",
+          "target": "#word-c"
+        }
+      ]
+    }
+  ]
+}
