@@ -4,6 +4,8 @@ function Display({ params, lumina }) {
   // not settle and rocks on top. It stays where the child put it and can be moved.
   // params.trucks: the two samples. params.things: what lies on the ground. Kinds: 'rock', 'pebble', 'log', 'stick',
   // 'red', 'yellow' (bricks), 'big', 'small' (the same rock in two sizes).
+  // It stands in the kit's Art.Scene (a meadow by day, its ground dug to dirt); every thing let go lands with a squash
+  // and a puff of dust, in a truck or on the ground.
 //ART
   const W = 680, H = 440, G = 258, S = 1.06, BW = 160;
   const FAMILY = { rock: 'rock', pebble: 'rock', log: 'log', stick: 'log', red: 'red', yellow: 'yellow', big: 'big', small: 'small' };
@@ -12,6 +14,7 @@ function Display({ params, lumina }) {
   const things = (Array.isArray(params.things) && params.things.length ? params.things : ['rock', 'log']).filter(k => FAMILY[k]).slice(0, 4);
   const [beds, setBeds] = useState([[], []]);
   const [drag, setDrag] = useState(null);
+  const [lands, setLands] = useState({ n: 0, id: 0 });
   const svgRef = useRef(null);
   const where = id => beds.findIndex(b => b.includes(id));
   const fits = (id, j) => FAMILY[things[id]] === FAMILY[trucks[j]];
@@ -36,6 +39,7 @@ function Display({ params, lumina }) {
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
     const j = p.y < G + 46 ? (p.x < (xs[0] + LEN + xs[1]) / 2 ? 0 : 1) : -1;
     if (j >= 0 && j === where(id)) return;
+    setLands(q => ({ n: q.n + 1, id }));
     setBeds(bs => bs.map((b, i) => (i === j ? [...b, id] : b.filter(x => x !== id))));
   };
 
@@ -52,14 +56,15 @@ function Display({ params, lumina }) {
   const brick = c => <g transform="translate(-30 -13)">{MA.slab(0, 0, 56, 32, c, 2, 0.9)}{[9, 22, 35].map(x => <ellipse key={x} cx={x + 4} cy="-3" rx="4.2" ry="1.9" fill="#000" opacity="0.4" />)}<path d="M 4 9 H 46 M 4 18 H 46" stroke="#000" strokeOpacity="0.12" strokeWidth="2" /></g>;
   const draw = k => ({ rock: () => rock(29), pebble: () => rock(19), big: () => rock(35), small: () => rock(17), log: () => log(17, 72), stick: () => log(13, 50), red: () => brick('#dc2626'), yellow: () => brick('#facc15') })[k]();
 
+  const restAt = id => { const j = where(id); return j >= 0 ? slot(j, 1 + beds[j].indexOf(id), things[id]) : home(id); };
   const thingEl = id => {
     const held = drag && drag.id === id, j = where(id), kind = things[id];
     const odd = j >= 0 && !held && !fits(id, j);
-    const q = held ? drag : j >= 0 ? slot(j, 1 + beds[j].indexOf(id), kind) : home(id), p = odd ? { x: q.x, y: q.y - (beds[j].indexOf(id) > 1 ? 4 : 16) } : q;
+    const q = restAt(id), p = held ? drag : odd ? { x: q.x, y: q.y - (beds[j].indexOf(id) > 1 ? 4 : 16) } : q;
     return <g key={id} id={'thing-' + id} onPointerDown={e => grab(id, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}>
       <circle r="46" fill="transparent" />
       {!held && j < 0 && <ellipse cy={SIZE[kind] * S} rx="36" ry="7" fill="#000" opacity="0.28" />}
-      <g className={odd ? 'rlRock' : ''}><g transform={`scale(${held ? S * 1.12 : S})`}>{draw(kind)}</g></g>
+      <Art.Bounce play={lands.id === id ? lands.n : 0} kind="squash"><g className={odd ? 'rlRock' : ''}><g transform={`scale(${held ? S * 1.12 : S})`}>{draw(kind)}</g></g></Art.Bounce>
     </g>;
   };
   const look = j => ({ bw: BW, bh: 48, lip: 6, color: ['#2563eb', '#dc2626'][j], bed: '#64748b' });
@@ -71,12 +76,21 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         {MA.defs()}
         <defs><linearGradient id="rlBark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient><style>{`.rlRock{animation:rlRock .55s ease-in-out infinite alternate;transform-origin:0 24px}@keyframes rlRock{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}`}</style></defs>
-        {MA.site(W, H, G)}
+        <Art.Scene w={W} h={H} place="meadow" ground={G} decor={false} sun={{ x: 600, y: 60 }}>
+        <g style={{ pointerEvents: 'none' }}>
+          <path d={`M 0 ${G} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G} T ${W} ${G} V ${H} H 0 Z`} fill="url(#maDirt)" />
+          <path d={`M 0 ${G} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G} T ${W} ${G} V ${H} H 0 Z`} fill={Art.fill.shade} opacity="0.6" />
+          <path d={`M 0 ${G} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G} T ${W} ${G}`} fill="none" stroke="#86efac" strokeWidth="6" opacity="0.8" />
+          {Array.from({ length: 22 }, (_, i) => { const y = G + 18 + ((i * 53) % Math.max(20, H - G - 34)); return <ellipse key={i} cx={(i * 137) % W} cy={y} rx={3 + (i % 3) * 2} ry={2 + (i % 2)} fill={i % 2 ? '#8a5a30' : '#b98351'} opacity="0.8" />; })}
+          {[0, 1].map(j => <Art.Shadow key={j} x={xs[j] + LEN / 2} y={G + 16} w={LEN * 0.95} h={9} />)}
+        </g>
         {[0, 1].map(j => <g key={j} id={'truck-' + j} style={{ pointerEvents: 'none' }}>{at(j, <g>{MA.truckBase(look(j))}{MA.bedAt(0, MA.bedBack(look(j)))}</g>)}
           {(() => { const q = slot(j, 0, trucks[j]); return <g transform={`translate(${q.x} ${q.y}) scale(${S})`}>{draw(trucks[j])}</g>; })()}</g>)}
         {ids.filter(i => !(drag && drag.id === i)).map(thingEl)}
         {[0, 1].map(j => <g key={'f' + j} style={{ pointerEvents: 'none' }}>{at(j, MA.bedAt(0, MA.bedFront(look(j))))}</g>)}
         {drag && thingEl(drag.id)}
+        {lands.n > 0 && <Art.Burst x={restAt(lands.id).x} y={restAt(lands.id).y + SIZE[things[lands.id]] * S} kind="dust" play={lands.n} />}
+        </Art.Scene>
       </svg>
     </Panel>
   );

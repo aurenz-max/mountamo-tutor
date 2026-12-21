@@ -4,6 +4,7 @@ function Display({ params, lumina }) {
   // tutor to say its name. Nothing tells right from wrong: Check judges whether the beads equal the word's beats.
   // params.word: the word; params.emoji: its picture; params.beats: its syllables (1-5);
   // params.size: 'big' or 'tiny' when the thing's size tempts a wrong count (a big animal, a tiny bug), else absent.
+  // It stands in the kit's Art.Scene (a playroom by day); every drum tap throws notes and a lifted bead pops.
   const word = String(params.word || 'apple');
   const emoji = String(params.emoji || '🍎');
   const beats = Math.max(1, Math.min(5, Number(params.beats) || 2));
@@ -60,33 +61,26 @@ function Display({ params, lumina }) {
           <linearGradient id="cwShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></linearGradient>
           <linearGradient id="cwSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.35" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.25" /><stop offset="0.6" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></linearGradient>
           <radialGradient id="cwBall" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.6" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></radialGradient>
-          <linearGradient id="cwWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dbeafe" /><stop offset="1" stopColor="#bfdbfe" /></linearGradient>
-          <linearGradient id="cwFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9783f" /><stop offset="1" stopColor="#8a5426" /></linearGradient>
           <style>{`.cwHit{animation:cwHit .3s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes cwHit{30%{transform:scale(1.06,.9)}65%{transform:scale(.97,1.05)}}
 .cwDrop{animation:cwDrop .45s cubic-bezier(.3,1.4,.6,1)}@keyframes cwDrop{from{transform:translateY(-150px);opacity:.3}to{transform:translateY(0);opacity:1}}
 .cwLift{animation:cwLift .45s ease-in forwards}@keyframes cwLift{to{transform:translateY(-90px);opacity:0}}
 .cwRing{animation:cwRing .4s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes cwRing{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="room" ground={FLOOR} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#cwWall)" />
-          {Array.from({ length: 6 }, (_, r) => Array.from({ length: 11 }, (_, c) => <circle key={r + '-' + c} cx={c * 66 + (r % 2 ? 33 : 0) + 10} cy={r * 48 + 22} r="4" fill="#93c5fd" opacity="0.55" />))}
-          <rect y={FLOOR - 12} width={W} height="12" fill="#fffaf0" />
-          <path d={`M 0 ${FLOOR} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#cwFloor)" />
-          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} ${FLOOR} L ${(i - 4) * 150 + 340} ${H}`} stroke="#6b3f1a" strokeOpacity="0.4" strokeWidth="2" />)}
           {/* the bead string between two posts */}
-          {[70, 610].map(x => <g key={x}><rect x={x - 8} y={SY - 40} width="16" height="64" rx="5" fill="#92400e" /><rect x={x - 8} y={SY - 40} width="16" height="64" rx="5" fill="url(#cwSide)" /><circle cx={x} cy={SY - 42} r="11" fill="#b45309" /><circle cx={x} cy={SY - 42} r="11" fill="url(#cwBall)" /></g>)}
+          {[70, 610].map(x => <g key={x}><Art.Shadow x={x} y={SY + 24} w={40} /><rect x={x - 8} y={SY - 40} width="16" height="64" rx="5" fill="#92400e" /><rect x={x - 8} y={SY - 40} width="16" height="64" rx="5" fill="url(#cwSide)" /><circle cx={x} cy={SY - 42} r="11" fill="#b45309" /><circle cx={x} cy={SY - 42} r="11" fill="url(#cwBall)" /></g>)}
           <path d={`M 70 ${SY - 30} Q 340 ${SY - 18} 610 ${SY - 30}`} fill="none" stroke="#f8fafc" strokeWidth="4" />
         </g>
         {/* the picture card, an easel on the wall */}
         <g id="picture" onClick={() => lumina.say(word)} style={{ cursor: 'pointer' }}>
-          <rect x="44" y="34" width="232" height="226" rx="16" fill="#000" opacity="0.18" transform="translate(6 8)" />
+          <rect x="44" y="34" width="232" height="226" rx="16" fill="#000" opacity="0.18" transform="translate(6 8)" filter={Art.filter.soft} />
           <rect x="44" y="34" width="232" height="226" rx="16" fill="#fffbeb" stroke="#92400e" strokeWidth="8" />
           <text x="160" y="150" textAnchor="middle" dominantBaseline="middle" fontSize="120">{emoji}</text>
         </g>
         {/* the drum */}
         <g id="drum" onClick={drum} style={{ cursor: 'pointer' }}>
-          <ellipse cx={DX} cy={DY + 100} rx="110" ry="16" fill="#000" opacity="0.3" />
+          <Art.Shadow x={DX} y={DY + 98} w={240} />
           <rect x={DX - 120} y={DY - 100} width="240" height="210" fill="transparent" />
           <g key={hit} className={hit ? 'cwHit' : ''}>
             <path d={`M ${DX - 100} ${DY - 40} V ${DY + 70} A 100 26 0 0 0 ${DX + 100} ${DY + 70} V ${DY - 40} Z`} fill="#dc2626" />
@@ -97,6 +91,7 @@ function Display({ params, lumina }) {
             <ellipse cx={DX} cy={DY - 44} rx="92" ry="23" fill="#fef3c7" />
             <ellipse cx={DX - 20} cy={DY - 48} rx="40" ry="8" fill="#fff" opacity="0.6" />
           </g>
+          <Art.Burst x={DX} y={DY - 70} kind="notes" play={hit || null} color="#7c3aed" />
           {hit > 0 && <ellipse key={'r' + hit} className="cwRing" cx={DX} cy={DY - 44} rx="96" ry="26" fill="none" stroke="#fde68a" strokeWidth="5" />}
           {/* a drumstick resting on the drum */}
           <g style={{ pointerEvents: 'none' }}>
@@ -108,7 +103,7 @@ function Display({ params, lumina }) {
           const last = i === beads - 1;
           return <g key={i} id={'bead-' + i} onClick={last ? unbead : undefined} className="cwDrop" style={{ cursor: last ? 'pointer' : 'default' }}>
             <circle cx={beadX(i)} cy={SY - 26} r="38" fill="transparent" />
-            <ellipse cx={beadX(i) + 4} cy={SY + 12} rx="24" ry="6" fill="#000" opacity="0.22" />
+            <Art.Shadow x={beadX(i) + 4} y={SY + 12} w={52} />
             <circle cx={beadX(i)} cy={SY - 26} r="28" fill={BEAD[i % BEAD.length]} />
             <circle cx={beadX(i)} cy={SY - 26} r="28" fill="url(#cwBall)" stroke="#0f172a" strokeOpacity="0.35" strokeWidth="2" />
             <ellipse cx={beadX(i)} cy={SY - 30} rx="28" ry="4" fill="#f8fafc" opacity="0.9" />
@@ -117,6 +112,8 @@ function Display({ params, lumina }) {
         {lift && <g key={lift.k} className="cwLift" style={{ pointerEvents: 'none' }}>
           <circle cx={beadX(lift.n)} cy={SY - 26} r="28" fill={BEAD[lift.n % BEAD.length]} /><circle cx={beadX(lift.n)} cy={SY - 26} r="28" fill="url(#cwBall)" />
         </g>}
+        {lift && <Art.Burst x={beadX(lift.n)} y={SY - 26} kind="pop" play={lift.k} size={0.7} />}
+        </Art.Scene>
       </svg>
     </Panel>
   );

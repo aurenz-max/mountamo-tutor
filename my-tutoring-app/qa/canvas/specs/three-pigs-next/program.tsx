@@ -2,6 +2,7 @@ function Display({ params, lumina }) {
   // Three pigs: what comes next (preschool, age 4). A picture book lies open: the left page shows what just happened in the
   // story, the right page is empty. Three loose pictures lie below. The child taps the one that comes next and it slides
   // onto the empty page; another tap swaps it. Every picture goes onto the page alike.
+  // It lies on the kit's Art.Scene tabletop seen from above; a tapped picture hops and lands on the page in a puff.
   // params.now: the picture on the left page. params.next: the right one. params.cards: three pictures, left to right.
   // Pictures: strawBlow, sticksBlow, bricksBlow (the wolf blows), strawDown, sticksDown (the house is down, the pig runs),
   // bricksStand (the house stands, the wolf is worn out), roof (the wolf climbs to the chimney), pot (the wolf lands in the pot).
@@ -10,6 +11,7 @@ function Display({ params, lumina }) {
   const cards = Array.isArray(params.cards) && params.cards.length === 3 ? params.cards : ['sticksDown', 'strawDown', 'pot'];
   const now = params.now || 'strawBlow', next = params.next || 'strawDown';
   const [pick, setPick] = useState(null);
+  const [taps, setTaps] = useState(0), [landed, setLanded] = useState(0);
   const home = i => ({ x: 122 + i * 218, y: 374 }), PAGE = { x: 478, y: 142 };
 
   useEffect(() => {
@@ -46,18 +48,18 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <clipPath id="tpCard"><rect x="-98" y="-75" width="196" height="150" rx="7" /></clipPath>
-          <linearGradient id="tpWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8aa7c9" /><stop offset="1" stopColor="#5c7ba1" /></linearGradient>
           <linearGradient id="tpPage" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fffbeb" /><stop offset="1" stopColor="#f3e3bd" /></linearGradient>
         </defs>
+        <Art.Scene w={W} h={H} place="table">
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#tpWood)" />
-          {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M 0 ${i * 60 + 24} H ${W}`} stroke="#fff" strokeOpacity="0.12" strokeWidth="14" />)}
-          <rect x="62" y="26" width="572" height="256" rx="14" fill="#000" opacity="0.25" /><rect x="54" y="16" width="572" height="256" rx="14" fill="#9f1239" />
+          <rect x="64" y="28" width="572" height="256" rx="14" fill="#000" opacity="0.3" filter={Art.filter.soft} /><rect x="54" y="16" width="572" height="256" rx="14" fill="#9f1239" /><rect x="54" y="16" width="572" height="256" rx="14" fill={Art.fill.shade} />
           <path d="M 340 36 Q 200 14 68 28 V 258 Q 200 246 340 264 Z" fill="url(#tpPage)" /><path d="M 340 36 Q 480 14 612 28 V 258 Q 480 246 340 264 Z" fill="url(#tpPage)" /><path d="M 340 36 V 264" stroke="#b08d57" strokeWidth="3" />
           <g id="now" transform="translate(202 142)">{card(now)}</g>
           <rect id="page" x={PAGE.x - 102} y={PAGE.y - 79} width="204" height="158" rx="10" fill="#fff" fillOpacity="0.5" stroke="#b08d57" strokeWidth="3" strokeDasharray="12 9" />
         </g>
-        {cards.map((c, i) => { const p = pick === i ? PAGE : home(i); return <g key={c} id={'card-' + c} onClick={() => setPick(i)} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform .45s ease-out' }}><rect x="-102" y="-79" width="204" height="158" fill="transparent" /><g style={{ pointerEvents: 'none' }}>{card(c)}</g></g>; })}
+        {cards.map((c, i) => { const p = pick === i ? PAGE : home(i); return <g key={c} id={'card-' + c} onClick={() => { setPick(i); setTaps(t => t + 1); setTimeout(() => setLanded(n => n + 1), 420); }} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform .45s ease-out' }}><rect x="-102" y="-79" width="204" height="158" fill="transparent" /><g style={{ pointerEvents: 'none' }}><Art.Bounce play={pick === i ? taps : 0} kind="hop">{card(c)}</Art.Bounce></g></g>; })}
+        <Art.Burst x={PAGE.x} y={PAGE.y + 70} kind="dust" play={landed || null} />
+        </Art.Scene>
       </svg>
     </Panel>
   );
