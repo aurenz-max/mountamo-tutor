@@ -25,7 +25,7 @@ import PhaseSummaryPanel from '../../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { CanvasFrame, acceptsParams, type CanvasAct } from '../../../../service/agent-kit/canvas/CanvasFrame';
-import { canvasHearRequest, canvasPage, isPreschoolBand, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
+import { canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
 import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
@@ -51,10 +51,10 @@ export interface AgentCanvasData {
   /** The library canvas this lesson serves, when it came from the library or the pilot. */
   canvasId?: string;
   /**
-   * Check itself when the goal is met (preschool, USER 2026-12-13): a three-year-old who posts the circle is done, and
+   * Check itself when the goal is met (preschool USER 2026-12-13, every grade USER 2026-12-19): a child who finishes
    * should not have to find and press Check. A goal that turns true after the child worked on the canvas, and stays true
    * a moment, is checked as if Check were pressed. A wrong canvas is never checked by itself: the child keeps trying.
-   * Absent: on for a preschool grade band, off otherwise.
+   * Absent: on. `false` brings back the Check button as the only way to check.
    */
   autoCheck?: boolean;
   /** Which run of a long canvas this lesson shows (`pickSet`): a play day asks for it by how the child did last time. */
@@ -113,7 +113,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const finish = useRef<(result: TeachingEvaluationResult) => void>(() => {});
   /** Load the page fresh: nothing it reported before holds. */
   const reload = () => { setRun(n => n + 1); setGoal(null); setScene(null); setPageError(null); setActs(0); sawUnmet.current = false; };
-  const autoCheck = data.autoCheck ?? isPreschoolBand(gradeBand);
+  const autoCheck = data.autoCheck ?? true;
   /** The page reported the goal unmet on this item: a met goal after it is the child's work, not where the page began. */
   const sawUnmet = useRef(false);
 

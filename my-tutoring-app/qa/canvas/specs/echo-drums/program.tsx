@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // on their drums on the right. Each tap on a child's drum sounds it and adds a dot under the drums, big or small, in
   // order. Tapping the bear plays its pattern again and clears the dots.
   // params.drums: ['big'] or ['little', 'big'] (the little drum is first on the page). params.pattern: drum keys, at most 3.
+  // Stands in the kit's Art.Scene (a room with its own bunting); every tap on a child's drum puffs notes (Art.Burst).
   // params.curtain: true hides the bear's drums behind a curtain, so the pattern is only heard. params.rug: rug colour.
   const W = 680, H = 430;
   const drums = (Array.isArray(params.drums) && params.drums.length ? params.drums : ['big']).filter(d => d === 'big' || d === 'little').slice(0, 2);
@@ -123,24 +124,18 @@ function Display({ params, lumina }) {
         <defs>
           <linearGradient id="edCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.35" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></linearGradient>
           <radialGradient id="edBall" cx="0.35" cy="0.28" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></radialGradient>
-          <linearGradient id="edWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde9c8" /><stop offset="1" stopColor="#f6d19c" /></linearGradient>
-          <linearGradient id="edFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9783f" /><stop offset="1" stopColor="#7c4a21" /></linearGradient>
           <linearGradient id="edVelvet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#7f1d1d" /><stop offset="0.25" stopColor="#dc2626" /><stop offset="0.5" stopColor="#991b1b" /><stop offset="0.75" stopColor="#dc2626" /><stop offset="1" stopColor="#7f1d1d" /></linearGradient>
           <style>{`.edBounce{animation:edB .32s ease-out}@keyframes edB{0%{transform:translateY(0) scaleY(1)}30%{transform:translateY(5px) scaleY(.92)}65%{transform:translateY(-8px) scaleY(1.03)}100%{transform:translateY(0) scaleY(1)}}.edWob{animation:edW .3s ease-in-out}@keyframes edW{30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}.edDot{animation:edD .3s cubic-bezier(.3,1.6,.6,1)}@keyframes edD{0%{opacity:0}100%{opacity:1}}.edPaw{animation:edP .32s ease-out}@keyframes edP{40%{transform:translateY(16px)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="room" ground={224} wall="#fde9c8" window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#edWall)" />
-          {Array.from({ length: 11 }, (_, i) => <rect key={i} x={i * 64 + 14} width="30" height="214" fill="#f5c98a" opacity="0.25" />)}
+          {Array.from({ length: 11 }, (_, i) => <rect key={i} x={i * 64 + 14} width="30" height="216" fill="#f5c98a" opacity="0.3" />)}
           {/* bunting across the wall */}
           <path d="M 20 34 Q 340 86 660 34" fill="none" stroke="#92400e" strokeWidth="2" />
           {Array.from({ length: 11 }, (_, i) => { const x = 50 + i * 58, y = 34 + 52 * (1 - Math.pow((x - 340) / 320, 2)) * 0.98; return <path key={i} d={`M ${x - 14} ${y - 2} L ${x + 14} ${y - 2} L ${x} ${y + 24} Z`} fill={['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7'][i % 5]} />; })}
-          <rect y="214" width={W} height="12" fill="#fffaf0" /><rect y="224" width={W} height="4" fill="#c9a36a" />
-          <path d={`M 0 228 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#edFloor)" />
-          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} 228 L ${(i - 4) * 150 + 340} ${H}`} stroke="#6b3f1a" strokeOpacity="0.45" strokeWidth="2" />)}
           {/* the bear's mat and the child's rug */}
-          <ellipse cx="168" cy="340" rx="150" ry="42" fill="#000" opacity="0.15" /><ellipse cx="168" cy="336" rx="146" ry="40" fill="#0d9488" /><ellipse cx="168" cy="336" rx="128" ry="32" fill="none" stroke="#99f6e4" strokeWidth="4" strokeDasharray="10 8" />
-          <rect x="358" y="262" width="300" height="156" rx="20" fill="#000" opacity="0.15" /><rect x="354" y="256" width="300" height="156" rx="20" fill={rug} /><rect x="368" y="270" width="272" height="128" rx="14" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="10 8" />
+          <Art.Shadow x={168} y={342} w={300} h={40} opacity={0.2} /><ellipse cx="168" cy="336" rx="146" ry="40" fill="#0d9488" /><ellipse cx="168" cy="336" rx="146" ry="40" fill={Art.fill.shade} opacity="0.5" /><ellipse cx="168" cy="336" rx="128" ry="32" fill="none" stroke="#99f6e4" strokeWidth="4" strokeDasharray="10 8" />
+          <rect x="358" y="262" width="300" height="156" rx="20" fill="#000" opacity="0.15" /><rect x="354" y="256" width="300" height="156" rx="20" fill={rug} /><rect x="354" y="256" width="300" height="156" rx="20" fill={Art.fill.shade} opacity="0.5" /><rect x="368" y="270" width="272" height="128" rx="14" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="10 8" />
         </g>
 
         {/* the bear and its drums: one target */}
@@ -183,6 +178,8 @@ function Display({ params, lumina }) {
           </g>); })}
 
         <g style={{ pointerEvents: 'none' }}>{dots()}</g>
+        {drums.map(d => <Art.Burst key={'n' + d} x={spots[d].x} y={spots[d].y - (d === 'big' ? 100 : 80)} kind="notes" color="#7c3aed" play={hit && hit.d === d ? hit.n : 0} />)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

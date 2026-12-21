@@ -1,0 +1,240 @@
+{
+  "id": "word-family",
+  "title": "Word Family",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "kindergarten to grade 1",
+    "objective": "Make any real word in a word family by changing the first letter (_at: hat, mat, sat), or say one."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: many first letters make a real word, and the goal reads the word, so every one is met.",
+    "Each problem takes a said answer through the say-any rhyme rule; the misrule is a word that starts like the family word.",
+    "Problem 4 draws every tile the same colour (USER 2026-12-21: no step jumps to an empty mat before Make a Word)."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "words that end the same rhyme",
+    "summary": "The end of a word family is on the mat (_at, _ug, _en); drag in any first letter that makes a real word, or say any word that rhymes. Step 8 of the word ladder, before Make a Word."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "rhymes": "cat"
+        },
+        "letters": "mshcj",
+        "frame": "_at",
+        "misrules": [
+          {
+            "says": "cap",
+            "because": "starts like cat but does not end the same"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make a new word that rhymes with cat, or say one.",
+      "goal": "A real word that rhymes with cat, other than cat, is on the mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-m",
+          "to": "#c0-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-h",
+            "to": "#c0-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-s",
+            "to": "#c0-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Puts c back: cat itself is not a new word in the family."
+    },
+    {
+      "params": {
+        "want": {
+          "rhymes": "bug"
+        },
+        "letters": "mhrnt",
+        "frame": "_ug",
+        "misrules": [
+          {
+            "says": "bus",
+            "because": "starts like bug but does not end the same"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make a new word that rhymes with bug, or say one.",
+      "goal": "A real word that rhymes with bug, other than bug, is on the mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c0-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-r",
+            "to": "#c0-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-m",
+            "to": "#c0-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Makes nug: rhymes but is not a real word."
+    },
+    {
+      "params": {
+        "want": {
+          "rhymes": "hen"
+        },
+        "letters": "tpdhz",
+        "frame": "_en",
+        "misrules": [
+          {
+            "says": "hat",
+            "because": "starts like hen but does not end the same"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Make a new word that rhymes with hen, or say one.",
+      "goal": "A real word that rhymes with hen, other than hen, is on the mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c0-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-p",
+            "to": "#c0-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-d",
+            "to": "#c0-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-z",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Makes zen: rhymes but is not a word a child knows."
+    },
+    {
+      "params": {
+        "want": {
+          "rhymes": "sun"
+        },
+        "letters": "rfbsz",
+        "frame": "_un",
+        "misrules": [
+          {
+            "says": "fan",
+            "because": "ends with the same last sound but not the same middle"
+          }
+        ],
+        "vowels": false
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Make a new word that rhymes with sun, or say one.",
+      "goal": "A real word that rhymes with sun, other than sun, is on the mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-r",
+          "to": "#c0-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-f",
+            "to": "#c0-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-b",
+            "to": "#c0-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Puts s back: sun itself is not a new word in the family."
+    }
+  ]
+}
