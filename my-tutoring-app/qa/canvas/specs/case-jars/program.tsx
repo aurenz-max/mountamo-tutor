@@ -64,7 +64,7 @@ function Display({ params, lumina }) {
   const drop = e => {
     if (!drag || e.pointerId !== drag.id) return;
     const q = svgPoint(svgRef.current, e), k = drag.k; setDrag(null);
-    if (Math.abs(q.x - drag.x0) + Math.abs(q.y - drag.y0) < 12) { const p = parcels.find(r => r.k === k); if (p) lumina.say(p.name); return; }
+    if (Math.abs(q.x - drag.x0) + Math.abs(q.y - drag.y0) < 12) { const p = parcels.find(r => r.k === k); if (p) lumina.say(p.name); choose(k); return; }
     const i = spots.findIndex((_, j) => q.x >= bx(j) - GAP / 2 && q.x <= bx(j) + BW + GAP / 2 && q.y >= BY - 10 && q.y <= BY + BH);
     if (i >= 0) setWhere(Wh => ({ ...Wh, [k]: spots[i] }));
   };

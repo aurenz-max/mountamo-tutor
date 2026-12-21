@@ -10,7 +10,7 @@
  "program": "program.tsx",
  "polish": [
   "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant but q and y (qu is left to all-letter-post: the mat holds one letter per place).",
-  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, ram, hat, bat, dog, hot, ten and lip; bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
+  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, hat, can, bat, red, dog, hot and lip (round 2: ram, read as a sheep, became can; ten became red to keep r; hut, a word many K children do not know, became bus; the bin letters are mixed so the answer is never the first three tiles); bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
  ],
  "serves": {
   "grades": [
@@ -126,7 +126,7 @@
       "log"
      ]
     },
-    "letters": "glouai",
+    "letters": "oailug",
     "frame": "___"
    },
    "demand": {
@@ -178,7 +178,7 @@
       "box"
      ]
     },
-    "letters": "xboae",
+    "letters": "boaex",
     "frame": "___",
     "vowels": false
    },
@@ -231,7 +231,7 @@
       "hot"
      ]
     },
-    "letters": "thoaeu",
+    "letters": "eoahtu",
     "frame": "___",
     "vowels": false
    },

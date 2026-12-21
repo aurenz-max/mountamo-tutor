@@ -18,7 +18,7 @@
   "grade": "preschool to kindergarten",
   "objective": "Post picture parcels into the mailbox of the letter that makes each word's first sound, one whole letter group per problem (Letter-Sound Groups 1-4, LA001-03-B)"
  },
- "source": "function Display({ params, lumina }) {\n  // All-Letter Post: every letter of the alphabet, one letter group per problem, so each letter sound gets a mailbox.\n  // A row of mailboxes, each with a letter on its door. Parcels in a sack each carry one picture (or, with\n  // params.words, one printed word). The child posts each parcel in the box where it belongs (tap a parcel, then a box;\n  // tap a posted parcel, then the sack, to take it back). Built from Letter Post, widened to a whole letter group.\n  // params.boxes: the letters on the boxes, 2 to 7 ('s', 'qu'). params.parcels: [{ k, e, name }], up to 14.\n  // params.goes: { parcel: letter | [letters] } where each parcel belongs (read by the goal only; a list when more than\n  // one box is right, as for a /k/ picture and the c and k boxes).\n  // params.basket: true adds a \"not here\" basket. params.words: true prints the word on each parcel, no picture.\n  // Nothing shows whether a parcel is in the right box: the lesson's Check does that.\n  const boxes = (Array.isArray(params.boxes) && params.boxes.length ? params.boxes : ['s', 'a', 't']).map(String).slice(0, 7);\n  const parcels = (Array.isArray(params.parcels) && params.parcels.length ? params.parcels : [{ k: 'sun', e: '☀️', name: 'sun' }, { k: 'tent', e: '⛺', name: 'tent' }]).slice(0, 14);\n  const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};\n  const basket = params.basket === true;\n  const words = params.words === true;\n  // params.pk: true is the preschool form: drag a parcel onto a box (a tap says its name), bigger parcels, no title or\n  // caption, and a posted parcel stays put (the lesson's Start over undoes).\n  const pk = params.pk === true;\n  const svgRef = useRef(null);\n  const [drag, setDrag] = useState(null);\n\n  const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = k => { picked.current = k; setPick(k); };\n  const fits = (p, b) => { const g = goes[p.k] ?? 'none'; return Array.isArray(g) ? g.includes(b) : g === b; };\n\n  const goalMet = parcels.every(p => where[p.k] !== null && fits(p, where[p.k]));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      boxes: boxes.map(b => `box ${b}: ${parcels.filter(p => where[p.k] === b).map(p => p.name).join(', ') || 'empty'}`).join('; '),\n      ...(basket ? { notHereBasket: parcels.filter(p => where[p.k] === 'none').map(p => p.name).join(', ') || 'empty' } : {}),\n      inTheSack: parcels.filter(p => where[p.k] === null).map(p => p.name).join(', ') || 'nothing',\n      parcelsShow: words ? 'printed words' : 'pictures',\n    });\n  }, [where, goalMet]);\n\n  const tapParcel = k => { choose(picked.current === k ? null : k); const p = parcels.find(q => q.k === k); if (p && !words && picked.current === k) lumina.say(p.name); };\n  const post = to => { const k = picked.current; if (!k) return; setWhere(W => ({ ...W, [k]: to })); choose(null); };\n\n  const W = 700;\n  const spots = [...boxes, ...(basket ? ['none'] : [])];\n  const n = spots.length, GAP = 10;\n  const BW = Math.min(118, Math.floor((W - 20 - (n - 1) * GAP) / n));\n  const bx = i => (W - (n * BW + (n - 1) * GAP)) / 2 + i * (BW + GAP);\n  const BY = 16, BH = 250;\n  const PS0 = words ? 74 : pk ? 72 : 64, PITCH = words ? PS0 * 1.25 + 12 : PS0 + 18;\n  const PC = Math.max(1, Math.floor((W - 48) / PITCH));\n  const sack = parcels.filter(p => where[p.k] === null);\n  const rows = Math.max(1, Math.ceil(parcels.length / PC));\n  const PS = PS0;\n  const SACK_Y = BY + BH + 20, SACK_H = 30 + rows * (PS + 14);\n  const H = SACK_Y + SACK_H + 12;\n  const sackX = j => { const row = Math.floor(j / PC), inRow = Math.min(PC, sack.length - row * PC); return W / 2 + ((j % PC) - (inRow - 1) / 2) * PITCH; };\n  const sackY = j => SACK_Y + 15 + PS / 2 + Math.floor(j / PC) * (PS + 14);\n  // Inside a box: 2 across up to 4 parcels, then 3 across and smaller, so all stay inside.\n  const fit = cnt => { const cols = cnt <= 4 ? 2 : 3; const s = Math.min(cols === 2 ? 46 : 32, (BW - 10) / cols - 4); return { cols, s, step: s + 4, row: s + 6, top: BY + 120 }; };\n  const inX = (i, j, f) => bx(i) + BW / 2 + ((j % f.cols) - (f.cols - 1) / 2) * f.step;\n  const inY = (i, j, f) => f.top + f.s / 2 + Math.floor(j / f.cols) * f.row;\n\n  const grab = (k, e) => { if (drag) return; e.preventDefault(); e.stopPropagation(); svgRef.current.setPointerCapture(e.pointerId); const q = svgPoint(svgRef.current, e); setDrag({ k, id: e.pointerId, x: q.x, y: q.y, x0: q.x, y0: q.y }); };\n  const dragMove = e => { if (!drag || e.pointerId !== drag.id) return; const q = svgPoint(svgRef.current, e); setDrag(d => (d ? { ...d, x: q.x, y: q.y } : null)); };\n  const drop = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const q = svgPoint(svgRef.current, e), k = drag.k; setDrag(null);\n    if (Math.abs(q.x - drag.x0) + Math.abs(q.y - drag.y0) < 12) { const p = parcels.find(r => r.k === k); if (p) lumina.say(p.name); return; }\n    const i = spots.findIndex((_, j) => q.x >= bx(j) - GAP / 2 && q.x <= bx(j) + BW + GAP / 2 && q.y >= BY - 10 && q.y <= BY + BH);\n    if (i >= 0) setWhere(Wh => ({ ...Wh, [k]: spots[i] }));\n  };\n  const parcel = (p, x, y, s) => {\n    const on = pick === p.k;\n    const wide = words && !nameBig ? s * 1.25 : s;\n    const posted = where[p.k] !== null, held = drag && drag.k === p.k;\n    if (held) { x = drag.x; y = drag.y; }\n    const hands = !pk ? { onClick: e => { e.stopPropagation(); tapParcel(p.k); } } : posted ? { style: { pointerEvents: 'none' } } : { onPointerDown: e => grab(p.k, e), style: { touchAction: 'none' } };\n    return <g key={p.k} {...hands}>\n      <rect style={{ cursor: pk ? (posted ? 'default' : 'grab') : 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx=\"8\" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />\n      {words\n        ? <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={nameBig ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight=\"700\" fill=\"#fef3c7\" style={{ pointerEvents: 'none', fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{p.name}</text>\n        : <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}\n    </g>;\n  };\n\n  // One print size for every printed parcel in a problem, so a short word never stands out by size.\n  const nameBig = parcels.every((q) => !q.name || q.name.length <= 2);\n  return (\n    <Panel {...(pk ? {} : { title: \"All-Letter Post\", caption: words ? 'Tap a word, then a mailbox. Tap a posted word, then the sack, to take it back.' : 'Tap a parcel to hear it, then tap a mailbox. Tap a posted parcel, then the sack, to take it back.' })}>\n      <svg ref={svgRef} onPointerMove={dragMove} onPointerUp={drop} onPointerCancel={() => setDrag(null)} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {boxes.map((b, i) => {\n          const x = bx(i);\n          return <g key={b} onClick={() => post(b)}>\n            <rect x={x + BW / 2 - 6} y={BY + BH - 30} width=\"12\" height=\"30\" fill=\"#475569\" />\n            <rect style={{ cursor: 'pointer' }} id={'box-' + b} x={x} y={BY} width={BW} height={BH - 30} rx=\"14\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" />\n            <rect x={x + 8} y={BY + 10} width={BW - 16} height=\"64\" rx=\"10\" fill=\"#f8fafc\" />\n            <text x={x + BW / 2} y={BY + 44} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={Math.min(50, (BW - 16) * (b.length > 1 ? 0.5 : 0.8))} fontWeight=\"700\" fill=\"#0f172a\" style={{ fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{b}</text>\n            <rect x={x + 14} y={BY + 86} width={BW - 28} height=\"7\" rx=\"3.5\" fill=\"#0f172a\" />\n          </g>;\n        })}\n        {basket && <g onClick={() => post('none')}>\n          <path style={{ cursor: 'pointer' }} id=\"basket\" d={`M${bx(n - 1)} ${BY + 90} h${BW} l-10 ${BH - 120} h${-(BW - 20)} z`} fill=\"#3f2a14\" stroke=\"#d97706\" strokeWidth=\"2.5\" />\n          <text x={bx(n - 1) + BW / 2} y={BY + 58} textAnchor=\"middle\" fontSize=\"36\">🚫</text>\n        </g>}\n        {spots.map((b, i) => { const inside = parcels.filter(p => where[p.k] === b), f = fit(inside.length); return inside.map((p, j) => parcel(p, inX(i, j, f), inY(i, j, f), f.s)); })}\n        <g id=\"sack\" onClick={() => post(null)} style={{ cursor: pick ? 'pointer' : 'default' }}>\n          <rect x=\"16\" y={SACK_Y} width={W - 32} height={SACK_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {sack.map((p, j) => (drag && drag.k === p.k ? null : parcel(p, sackX(j), sackY(j), PS)))}\n        {drag && (() => { const j = sack.findIndex(p => p.k === drag.k); return j >= 0 ? parcel(sack[j], 0, 0, PS) : null; })()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "source": "function Display({ params, lumina }) {\n  // All-Letter Post: every letter of the alphabet, one letter group per problem, so each letter sound gets a mailbox.\n  // A row of mailboxes, each with a letter on its door. Parcels in a sack each carry one picture (or, with\n  // params.words, one printed word). The child posts each parcel in the box where it belongs (tap a parcel, then a box;\n  // tap a posted parcel, then the sack, to take it back). Built from Letter Post, widened to a whole letter group.\n  // params.boxes: the letters on the boxes, 2 to 7 ('s', 'qu'). params.parcels: [{ k, e, name }], up to 14.\n  // params.goes: { parcel: letter | [letters] } where each parcel belongs (read by the goal only; a list when more than\n  // one box is right, as for a /k/ picture and the c and k boxes).\n  // params.basket: true adds a \"not here\" basket. params.words: true prints the word on each parcel, no picture.\n  // Nothing shows whether a parcel is in the right box: the lesson's Check does that.\n  const boxes = (Array.isArray(params.boxes) && params.boxes.length ? params.boxes : ['s', 'a', 't']).map(String).slice(0, 7);\n  const parcels = (Array.isArray(params.parcels) && params.parcels.length ? params.parcels : [{ k: 'sun', e: '☀️', name: 'sun' }, { k: 'tent', e: '⛺', name: 'tent' }]).slice(0, 14);\n  const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};\n  const basket = params.basket === true;\n  const words = params.words === true;\n  // params.pk: true is the preschool form: drag a parcel onto a box (a tap says its name), bigger parcels, no title or\n  // caption, and a posted parcel stays put (the lesson's Start over undoes).\n  const pk = params.pk === true;\n  const svgRef = useRef(null);\n  const [drag, setDrag] = useState(null);\n\n  const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = k => { picked.current = k; setPick(k); };\n  const fits = (p, b) => { const g = goes[p.k] ?? 'none'; return Array.isArray(g) ? g.includes(b) : g === b; };\n\n  const goalMet = parcels.every(p => where[p.k] !== null && fits(p, where[p.k]));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      boxes: boxes.map(b => `box ${b}: ${parcels.filter(p => where[p.k] === b).map(p => p.name).join(', ') || 'empty'}`).join('; '),\n      ...(basket ? { notHereBasket: parcels.filter(p => where[p.k] === 'none').map(p => p.name).join(', ') || 'empty' } : {}),\n      inTheSack: parcels.filter(p => where[p.k] === null).map(p => p.name).join(', ') || 'nothing',\n      parcelsShow: words ? 'printed words' : 'pictures',\n    });\n  }, [where, goalMet]);\n\n  const tapParcel = k => { choose(picked.current === k ? null : k); const p = parcels.find(q => q.k === k); if (p && !words && picked.current === k) lumina.say(p.name); };\n  const post = to => { const k = picked.current; if (!k) return; setWhere(W => ({ ...W, [k]: to })); choose(null); };\n\n  const W = 700;\n  const spots = [...boxes, ...(basket ? ['none'] : [])];\n  const n = spots.length, GAP = 10;\n  const BW = Math.min(118, Math.floor((W - 20 - (n - 1) * GAP) / n));\n  const bx = i => (W - (n * BW + (n - 1) * GAP)) / 2 + i * (BW + GAP);\n  const BY = 16, BH = 250;\n  const PS0 = words ? 74 : pk ? 72 : 64, PITCH = words ? PS0 * 1.25 + 12 : PS0 + 18;\n  const PC = Math.max(1, Math.floor((W - 48) / PITCH));\n  const sack = parcels.filter(p => where[p.k] === null);\n  const rows = Math.max(1, Math.ceil(parcels.length / PC));\n  const PS = PS0;\n  const SACK_Y = BY + BH + 20, SACK_H = 30 + rows * (PS + 14);\n  const H = SACK_Y + SACK_H + 12;\n  const sackX = j => { const row = Math.floor(j / PC), inRow = Math.min(PC, sack.length - row * PC); return W / 2 + ((j % PC) - (inRow - 1) / 2) * PITCH; };\n  const sackY = j => SACK_Y + 15 + PS / 2 + Math.floor(j / PC) * (PS + 14);\n  // Inside a box: 2 across up to 4 parcels, then 3 across and smaller, so all stay inside.\n  const fit = cnt => { const cols = cnt <= 4 ? 2 : 3; const s = Math.min(cols === 2 ? 46 : 32, (BW - 10) / cols - 4); return { cols, s, step: s + 4, row: s + 6, top: BY + 120 }; };\n  const inX = (i, j, f) => bx(i) + BW / 2 + ((j % f.cols) - (f.cols - 1) / 2) * f.step;\n  const inY = (i, j, f) => f.top + f.s / 2 + Math.floor(j / f.cols) * f.row;\n\n  const grab = (k, e) => { if (drag) return; e.preventDefault(); e.stopPropagation(); svgRef.current.setPointerCapture(e.pointerId); const q = svgPoint(svgRef.current, e); setDrag({ k, id: e.pointerId, x: q.x, y: q.y, x0: q.x, y0: q.y }); };\n  const dragMove = e => { if (!drag || e.pointerId !== drag.id) return; const q = svgPoint(svgRef.current, e); setDrag(d => (d ? { ...d, x: q.x, y: q.y } : null)); };\n  const drop = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const q = svgPoint(svgRef.current, e), k = drag.k; setDrag(null);\n    if (Math.abs(q.x - drag.x0) + Math.abs(q.y - drag.y0) < 12) { const p = parcels.find(r => r.k === k); if (p) lumina.say(p.name); choose(k); return; }\n    const i = spots.findIndex((_, j) => q.x >= bx(j) - GAP / 2 && q.x <= bx(j) + BW + GAP / 2 && q.y >= BY - 10 && q.y <= BY + BH);\n    if (i >= 0) setWhere(Wh => ({ ...Wh, [k]: spots[i] }));\n  };\n  const parcel = (p, x, y, s) => {\n    const on = pick === p.k;\n    const wide = words && !nameBig ? s * 1.25 : s;\n    const posted = where[p.k] !== null, held = drag && drag.k === p.k;\n    if (held) { x = drag.x; y = drag.y; }\n    const hands = !pk ? { onClick: e => { e.stopPropagation(); tapParcel(p.k); } } : posted ? { style: { pointerEvents: 'none' } } : { onPointerDown: e => grab(p.k, e), style: { touchAction: 'none' } };\n    return <g key={p.k} {...hands}>\n      <rect style={{ cursor: pk ? (posted ? 'default' : 'grab') : 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx=\"8\" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />\n      {words\n        ? <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={nameBig ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight=\"700\" fill=\"#fef3c7\" style={{ pointerEvents: 'none', fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{p.name}</text>\n        : <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}\n    </g>;\n  };\n\n  // One print size for every printed parcel in a problem, so a short word never stands out by size.\n  const nameBig = parcels.every((q) => !q.name || q.name.length <= 2);\n  return (\n    <Panel {...(pk ? {} : { title: \"All-Letter Post\", caption: words ? 'Tap a word, then a mailbox. Tap a posted word, then the sack, to take it back.' : 'Tap a parcel to hear it, then tap a mailbox. Tap a posted parcel, then the sack, to take it back.' })}>\n      <svg ref={svgRef} onPointerMove={dragMove} onPointerUp={drop} onPointerCancel={() => setDrag(null)} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {boxes.map((b, i) => {\n          const x = bx(i);\n          return <g key={b} onClick={() => post(b)}>\n            <rect x={x + BW / 2 - 6} y={BY + BH - 30} width=\"12\" height=\"30\" fill=\"#475569\" />\n            <rect style={{ cursor: 'pointer' }} id={'box-' + b} x={x} y={BY} width={BW} height={BH - 30} rx=\"14\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" />\n            <rect x={x + 8} y={BY + 10} width={BW - 16} height=\"64\" rx=\"10\" fill=\"#f8fafc\" />\n            <text x={x + BW / 2} y={BY + 44} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={Math.min(50, (BW - 16) * (b.length > 1 ? 0.5 : 0.8))} fontWeight=\"700\" fill=\"#0f172a\" style={{ fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{b}</text>\n            <rect x={x + 14} y={BY + 86} width={BW - 28} height=\"7\" rx=\"3.5\" fill=\"#0f172a\" />\n          </g>;\n        })}\n        {basket && <g onClick={() => post('none')}>\n          <path style={{ cursor: 'pointer' }} id=\"basket\" d={`M${bx(n - 1)} ${BY + 90} h${BW} l-10 ${BH - 120} h${-(BW - 20)} z`} fill=\"#3f2a14\" stroke=\"#d97706\" strokeWidth=\"2.5\" />\n          <text x={bx(n - 1) + BW / 2} y={BY + 58} textAnchor=\"middle\" fontSize=\"36\">🚫</text>\n        </g>}\n        {spots.map((b, i) => { const inside = parcels.filter(p => where[p.k] === b), f = fit(inside.length); return inside.map((p, j) => parcel(p, inX(i, j, f), inY(i, j, f), f.s)); })}\n        <g id=\"sack\" onClick={() => post(null)} style={{ cursor: pick ? 'pointer' : 'default' }}>\n          <rect x=\"16\" y={SACK_Y} width={W - 32} height={SACK_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {sack.map((p, j) => (drag && drag.k === p.k ? null : parcel(p, sackX(j), sackY(j), PS)))}\n        {drag && (() => { const j = sack.findIndex(p => p.k === drag.k); return j >= 0 ? parcel(sack[j], 0, 0, PS) : null; })()}\n      </svg>\n    </Panel>\n  );\n}\n",
  "problems": [
   {
    "params": {
@@ -37,9 +37,9 @@
       "name": "ant"
      },
      {
-      "k": "igloo",
-      "e": "🛖",
-      "name": "igloo"
+      "k": "iguana",
+      "e": "🦎",
+      "name": "iguana"
      },
      {
       "k": "sun",
@@ -66,14 +66,14 @@
      "sun": "s",
      "ant": "a",
      "tent": "t",
-     "igloo": "i",
+     "iguana": "i",
      "pig": "p",
      "nest": "n"
     },
     "pk": true
    },
    "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "Each picture is in the box of its first letter: sun s, ant a, tent t, igloo i, pig p, nest n.",
+   "goal": "Each picture is in the box of its first letter: sun s, ant a, tent t, iguana i, pig p, nest n.",
    "proof": [
     {
      "do": "drag",
@@ -82,7 +82,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-igloo",
+     "target": "#parcel-iguana",
      "to": "#box-i"
     },
     {
@@ -114,7 +114,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-igloo",
+     "target": "#parcel-iguana",
      "to": "#box-i"
     },
     {
@@ -140,16 +140,16 @@
    ],
    "scene": {
     "boxes": "box s: empty; box a: empty; box t: empty; box i: empty; box p: empty; box n: empty",
-    "inTheSack": "ant, igloo, sun, nest, tent, pig",
+    "inTheSack": "ant, iguana, sun, nest, tent, pig",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box s: sun; box a: ant; box t: tent; box i: igloo; box p: pig; box n: nest",
+    "boxes": "box s: sun; box a: ant; box t: tent; box i: iguana; box p: pig; box n: nest",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box s: sun; box a: ant; box t: empty; box i: igloo; box p: pig; box n: nest, tent",
+    "boxes": "box s: sun; box a: ant; box t: empty; box i: iguana; box p: pig; box n: nest, tent",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -178,9 +178,9 @@
     ],
     "parcels": [
      {
-      "k": "rabbit",
-      "e": "🐰",
-      "name": "rabbit"
+      "k": "rainbow",
+      "e": "🌈",
+      "name": "rainbow"
      },
      {
       "k": "egg",
@@ -224,18 +224,18 @@
      ],
      "egg": "e",
      "hat": "h",
-     "rabbit": "r",
+     "rainbow": "r",
      "moon": "m",
      "duck": "d"
     },
     "pk": true
    },
    "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "egg e, hat h, rabbit r, moon m, duck d; cat and kite in c or k (both make the /k/ sound).",
+   "goal": "egg e, hat h, rainbow r, moon m, duck d; cat and kite in c or k (both make the /k/ sound).",
    "proof": [
     {
      "do": "drag",
-     "target": "#parcel-rabbit",
+     "target": "#parcel-rainbow",
      "to": "#box-r"
     },
     {
@@ -272,7 +272,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#parcel-rabbit",
+     "target": "#parcel-rainbow",
      "to": "#box-r"
     },
     {
@@ -308,16 +308,16 @@
    ],
    "scene": {
     "boxes": "box c: empty; box k: empty; box e: empty; box h: empty; box r: empty; box m: empty; box d: empty",
-    "inTheSack": "rabbit, egg, moon, cat, duck, kite, hat",
+    "inTheSack": "rainbow, egg, moon, cat, duck, kite, hat",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box c: cat; box k: kite; box e: egg; box h: hat; box r: rabbit; box m: moon; box d: duck",
+    "boxes": "box c: cat; box k: kite; box e: egg; box h: hat; box r: rainbow; box m: moon; box d: duck",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box c: cat; box k: kite; box e: egg, hat; box h: empty; box r: rabbit; box m: moon; box d: duck",
+    "boxes": "box c: cat; box k: kite; box e: egg, hat; box h: empty; box r: rainbow; box m: moon; box d: duck",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -497,9 +497,9 @@
       "name": "zebra"
      },
      {
-      "k": "van",
-      "e": "🚐",
-      "name": "van"
+      "k": "volcano",
+      "e": "🌋",
+      "name": "volcano"
      },
      {
       "k": "queen",
@@ -507,14 +507,14 @@
       "name": "queen"
      },
      {
-      "k": "web",
-      "e": "🕸️",
-      "name": "web"
+      "k": "worm",
+      "e": "🪱",
+      "name": "worm"
      },
      {
-      "k": "jam",
-      "e": "🍓",
-      "name": "jam"
+      "k": "jellyfish",
+      "e": "🪼",
+      "name": "jellyfish"
      },
      {
       "k": "yoyo",
@@ -523,17 +523,17 @@
      }
     ],
     "goes": {
-     "jam": "j",
+     "jellyfish": "j",
      "zebra": "z",
-     "web": "w",
-     "van": "v",
+     "worm": "w",
+     "volcano": "v",
      "yoyo": "y",
      "queen": "qu"
     },
     "pk": true
    },
    "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "jam j, zebra z, web w, van v, yo-yo y, queen qu.",
+   "goal": "jellyfish j, zebra z, worm w, volcano v, yo-yo y, queen qu.",
    "proof": [
     {
      "do": "drag",
@@ -542,7 +542,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-van",
+     "target": "#parcel-volcano",
      "to": "#box-v"
     },
     {
@@ -552,12 +552,12 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-web",
+     "target": "#parcel-worm",
      "to": "#box-w"
     },
     {
      "do": "drag",
-     "target": "#parcel-jam",
+     "target": "#parcel-jellyfish",
      "to": "#box-j"
     },
     {
@@ -574,7 +574,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-van",
+     "target": "#parcel-volcano",
      "to": "#box-v"
     },
     {
@@ -584,12 +584,12 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-web",
+     "target": "#parcel-worm",
      "to": "#box-y"
     },
     {
      "do": "drag",
-     "target": "#parcel-jam",
+     "target": "#parcel-jellyfish",
      "to": "#box-j"
     },
     {
@@ -600,16 +600,16 @@
    ],
    "scene": {
     "boxes": "box j: empty; box z: empty; box w: empty; box v: empty; box y: empty; box qu: empty",
-    "inTheSack": "zebra, van, queen, web, jam, yo-yo",
+    "inTheSack": "zebra, volcano, queen, worm, jellyfish, yo-yo",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box j: jam; box z: zebra; box w: web; box v: van; box y: yo-yo; box qu: queen",
+    "boxes": "box j: jellyfish; box z: zebra; box w: worm; box v: volcano; box y: yo-yo; box qu: queen",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box j: jam; box z: zebra; box w: empty; box v: van; box y: web, yo-yo; box qu: queen",
+    "boxes": "box j: jellyfish; box z: zebra; box w: empty; box v: volcano; box y: worm, yo-yo; box qu: queen",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -656,9 +656,9 @@
       "name": "bee"
      },
      {
-      "k": "gum",
-      "e": "🍬",
-      "name": "gum"
+      "k": "guitar",
+      "e": "🎸",
+      "name": "guitar"
      },
      {
       "k": "dog",
@@ -666,9 +666,9 @@
       "name": "dog"
      },
      {
-      "k": "gift",
-      "e": "🎁",
-      "name": "gift"
+      "k": "grapes",
+      "e": "🍇",
+      "name": "grapes"
      },
      {
       "k": "door",
@@ -680,16 +680,16 @@
      "bed": "b",
      "dog": "d",
      "pen": "p",
-     "gum": "g",
+     "guitar": "g",
      "bee": "b",
      "door": "d",
      "pear": "p",
-     "gift": "g"
+     "grapes": "g"
     },
     "pk": true
    },
    "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "bed and bee in b, dog and door in d, pen and pear in p, gum and gift in g.",
+   "goal": "bed and bee in b, dog and door in d, pen and pear in p, guitar and grapes in g.",
    "proof": [
     {
      "do": "drag",
@@ -713,7 +713,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-gum",
+     "target": "#parcel-guitar",
      "to": "#box-g"
     },
     {
@@ -723,7 +723,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-gift",
+     "target": "#parcel-grapes",
      "to": "#box-g"
     },
     {
@@ -755,7 +755,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-gum",
+     "target": "#parcel-guitar",
      "to": "#box-g"
     },
     {
@@ -765,7 +765,7 @@
     },
     {
      "do": "drag",
-     "target": "#parcel-gift",
+     "target": "#parcel-grapes",
      "to": "#box-g"
     },
     {
@@ -776,16 +776,16 @@
    ],
    "scene": {
     "boxes": "box b: empty; box d: empty; box p: empty; box g: empty",
-    "inTheSack": "pen, pear, bed, bee, gum, dog, gift, door",
+    "inTheSack": "pen, pear, bed, bee, guitar, dog, grapes, door",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box b: bed, bee; box d: dog, door; box p: pen, pear; box g: gum, gift",
+    "boxes": "box b: bed, bee; box d: dog, door; box p: pen, pear; box g: guitar, grapes",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box b: bed, bee, door; box d: dog; box p: pen, pear; box g: gum, gift",
+    "boxes": "box b: bed, bee, door; box d: dog; box p: pen, pear; box g: guitar, grapes",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },

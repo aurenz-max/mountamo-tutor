@@ -1,0 +1,418 @@
+{
+ "id": "word-thermometer",
+ "title": "Word Thermometer",
+ "request": {
+  "topic": "Shades of meaning",
+  "grade": "2",
+  "objective": "Order words that name one idea by how strong they are (cold, warm, hot; crawl, walk, jog, sprint), leave out a word that names a different idea, and fit a new word between two already in order."
+ },
+ "from": "qa/canvas/hopper/entries/fundamentals-literacy.json word-thermometer (literacy roadmap LR-21)",
+ "program": "program.tsx",
+ "polish": [
+  "The hopper ladder's four eating words became four moving words (crawl, walk, jog, sprint): nibble, eat, munch and gobble have no order a grade 2 child or a teacher would agree on",
+  "Problem 4 opens with three tags hung and one new word; dropping on a full hook slides the others up, so the child places the word between two instead of re-hanging all four",
+  "Each set is chosen so that ordering by word length gives a wrong order"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "shades of meaning by strength",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "summary": "The child hangs word tags on a meter from weakest at the bottom to strongest at the top (cold to hot, crawl to sprint, tiny to gigantic, whisper to scream, dry to soaked), leaves off a word that names a different idea, and slides a new word in between two already hung, which shows they can tell shades of meaning among related words."
+ },
+ "problems": [
+  {
+   "params": {
+    "scale": "coldest to hottest",
+    "low": "🧊",
+    "high": "🔥",
+    "items": [
+     {
+      "id": "c",
+      "word": "cold"
+     },
+     {
+      "id": "w",
+      "word": "warm"
+     },
+     {
+      "id": "h",
+      "word": "hot"
+     }
+    ],
+    "tray": [
+     "w",
+     "h",
+     "c"
+    ]
+   },
+   "ask": "Hang the words on the thermometer from the coldest at the bottom to the hottest at the top.",
+   "goal": "cold, warm, hot from the bottom up. Copying the tray (warm, hot, cold) is the miss.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-c",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-w",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-h",
+     "to": "#box-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-w",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-h",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-c",
+     "to": "#box-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "scale": "slowest to fastest",
+    "low": "🐢",
+    "high": "🐇",
+    "items": [
+     {
+      "id": "cr",
+      "word": "crawl"
+     },
+     {
+      "id": "wa",
+      "word": "walk"
+     },
+     {
+      "id": "jo",
+      "word": "jog"
+     },
+     {
+      "id": "sp",
+      "word": "sprint"
+     }
+    ],
+    "tray": [
+     "sp",
+     "wa",
+     "cr",
+     "jo"
+    ],
+    "lowColor": "#a3e635",
+    "highColor": "#f97316"
+   },
+   "ask": "Hang the words from the slowest way to move at the bottom to the fastest at the top.",
+   "goal": "crawl, walk, jog, sprint from the bottom up. Ordering by length (jog, walk, crawl, sprint) is the miss.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-cr",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-wa",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-jo",
+     "to": "#box-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-sp",
+     "to": "#box-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-jo",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-wa",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-cr",
+     "to": "#box-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-sp",
+     "to": "#box-3"
+    }
+   ]
+  },
+  {
+   "params": {
+    "scale": "smallest to biggest",
+    "low": "🐜",
+    "high": "🐘",
+    "items": [
+     {
+      "id": "ti",
+      "word": "tiny"
+     },
+     {
+      "id": "sm",
+      "word": "small"
+     },
+     {
+      "id": "bi",
+      "word": "big"
+     },
+     {
+      "id": "hu",
+      "word": "huge"
+     },
+     {
+      "id": "gi",
+      "word": "gigantic"
+     }
+    ],
+    "tray": [
+     "hu",
+     "fa",
+     "sm",
+     "gi",
+     "ti",
+     "bi"
+    ],
+    "extra": [
+     {
+      "id": "fa",
+      "word": "fast"
+     }
+    ],
+    "lowColor": "#a78bfa",
+    "highColor": "#f472b6"
+   },
+   "ask": "Hang the size words from the smallest at the bottom to the biggest at the top. One word is not a size word: leave it in the tray.",
+   "goal": "tiny, small, big, huge, gigantic from the bottom up, with fast left in the tray. Hanging by length (big, tiny, huge, small, gigantic) is the miss.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-ti",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-sm",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-bi",
+     "to": "#box-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-hu",
+     "to": "#box-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-gi",
+     "to": "#box-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-bi",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-ti",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-hu",
+     "to": "#box-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-sm",
+     "to": "#box-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-gi",
+     "to": "#box-4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "scale": "quietest to loudest",
+    "low": "🤫",
+    "high": "📣",
+    "items": [
+     {
+      "id": "wh",
+      "word": "whisper"
+     },
+     {
+      "id": "ta",
+      "word": "talk"
+     },
+     {
+      "id": "sh",
+      "word": "shout"
+     },
+     {
+      "id": "sc",
+      "word": "scream"
+     }
+    ],
+    "tray": [
+     "ta"
+    ],
+    "hung": [
+     {
+      "id": "wh",
+      "at": 0
+     },
+     {
+      "id": "sh",
+      "at": 1
+     },
+     {
+      "id": "sc",
+      "at": 2
+     }
+    ],
+    "lowColor": "#93c5fd",
+    "highColor": "#facc15"
+   },
+   "ask": "Whisper, shout and scream are already hung from the quietest up. Put talk where it belongs.",
+   "goal": "talk goes between whisper and shout, so the meter reads whisper, talk, shout, scream. Putting talk on the empty top hook is the miss.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-ta",
+     "to": "#box-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-ta",
+     "to": "#box-3"
+    }
+   ]
+  },
+  {
+   "params": {
+    "scale": "driest to wettest",
+    "low": "☀️",
+    "high": "🌧️",
+    "items": [
+     {
+      "id": "dr",
+      "word": "dry"
+     },
+     {
+      "id": "da",
+      "word": "damp"
+     },
+     {
+      "id": "we",
+      "word": "wet"
+     },
+     {
+      "id": "so",
+      "word": "soaked"
+     }
+    ],
+    "tray": [
+     "we",
+     "wi",
+     "so",
+     "dr",
+     "da"
+    ],
+    "extra": [
+     {
+      "id": "wi",
+      "word": "windy"
+     }
+    ],
+    "lowColor": "#fbbf24",
+    "highColor": "#3b82f6"
+   },
+   "ask": "Hang the words from the driest at the bottom to the wettest at the top. One word does not tell how wet something is: leave it in the tray.",
+   "goal": "dry, damp, wet, soaked from the bottom up, with windy left in the tray. Hanging windy, or ordering dry, wet, damp, soaked, is the miss.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-dr",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-da",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-we",
+     "to": "#box-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-so",
+     "to": "#box-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-dr",
+     "to": "#box-0"
+    },
+    {
+     "do": "drag",
+     "target": "#card-we",
+     "to": "#box-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-da",
+     "to": "#box-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-so",
+     "to": "#box-3"
+    }
+   ]
+  }
+ ]
+}
