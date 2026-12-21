@@ -56,7 +56,7 @@ function Display({ params, lumina }) {
 
   const parcel = (p, x, y, s) => {
     const on = pick === p.k;
-    const wide = words ? s * 1.25 : s;
+    const wide = words && p.name.length > 2 ? s * 1.25 : s;
     return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>
       <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx="8" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />
       {words
