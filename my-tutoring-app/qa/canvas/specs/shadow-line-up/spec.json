@@ -1,0 +1,160 @@
+{
+ "id": "shadow-line-up",
+ "title": "Eclipse Line-Up",
+ "request": {
+  "topic": "Solar and lunar eclipses: what has to line up",
+  "grade": "grade 4",
+  "objective": "Place the Sun, Earth and Moon to make a solar and a lunar eclipse, and explain why most new and full Moons make none"
+ },
+ "from": "qa/canvas/hopper interest-solar-system shadow-line-up",
+ "program": "program.tsx",
+ "polish": [
+  "The hopper idea dragged the Moon's height on the side view. The child picks a month instead, so the height comes from the tilted path and the Moon cannot be put at an impossible height.",
+  "Blind play: the Moon never looked dark. In Earth's shadow it is now coppery in both views, and the first lunar problem shows the night sky.",
+  "Blind play: the top view showed a Moon above or below the shadow as if inside it. Its name now says (high) or (low) when the side view is on screen.",
+  "Blind play: the side view was unexplained. One line names the dashed path; 'not to scale' removed.",
+  "Judge: a shadow the Moon misses is faint and broken in the top view; the night sky draws no wrong phase; asks name the Sun; the last problem shows the full Moon in the sky; the tilt is called extra big."
+ ],
+ "problems": [
+  {
+   "params": {
+    "angle": 90,
+    "month": 1,
+    "want": "sun",
+    "showSide": false,
+    "showMonths": false
+   },
+   "ask": "Make the Sun go dark for some people on Earth.",
+   "goal": "The Moon is between the Sun and Earth, so its shadow reaches Earth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    }
+   ]
+  },
+  {
+   "params": {
+    "angle": 300,
+    "month": 1,
+    "want": "moon",
+    "showSide": false,
+    "showMonths": false
+   },
+   "ask": "Now make the full Moon go dark.",
+   "goal": "The Moon is on the far side of Earth, inside Earth's shadow.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-0"
+    }
+   ]
+  },
+  {
+   "params": {
+    "angle": 0,
+    "month": 4,
+    "want": "sun"
+   },
+   "ask": "The Moon is in between, but the Sun still shines. Make the Sun go dark.",
+   "goal": "The Moon is between the Sun and Earth and level with the line of sunlight (month 1 or 7).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#month-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#month-3"
+    }
+   ]
+  },
+  {
+   "params": {
+    "angle": 90,
+    "month": 10,
+    "want": "moon",
+    "showSky": false
+   },
+   "ask": "Make a lunar eclipse: the full Moon goes dark.",
+   "goal": "The Moon is behind Earth and level with the line of sunlight (month 1 or 7).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    },
+    {
+     "do": "click",
+     "target": "#month-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    }
+   ]
+  },
+  {
+   "params": {
+    "angle": 0,
+    "month": 1,
+    "want": "full"
+   },
+   "ask": "Show a full Moon that stays bright, with no eclipse.",
+   "goal": "The Moon is behind Earth but above or below Earth's shadow.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    },
+    {
+     "do": "click",
+     "target": "#month-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#spot-6"
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "eclipses are shadows of three bodies in line",
+  "summary": "Put the Moon where an eclipse happens: solar or lunar, and see why the tilted path makes eclipses rare"
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "tree-through-the-year",
+  "title": "Tree Through the Year",
+  "request": {
+    "topic": "The four seasons: how a tree and the weather change through the year",
+    "grade": "preschool (age 4 to 5, ready for kindergarten)",
+    "objective": "Turn a year dial and watch one apple tree change through winter, spring, summer and fall; find the time of year a friend wants by what the tree and the weather show, and say which season comes next."
+  },
+  "from": "written by Claude Code (no model call) for the earth and weather series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "One hand action: drag the marker round the year ring (a tap on the ring rolls the year forward to that place, for a child who cannot hold a drag). The tree, the sky, the ground and the weather follow the dial live and the same way on every problem.",
+    "The ring shows the four seasons as pictures only (snowflake, blossom, sun, leaf), no words. The friend's wish is about what the world looks like (leaves to jump in, snow, red apples), so the child reads the tree, not a label.",
+    "Ripe red apples come at the end of summer into fall, so the apple problem's answer sits across two seasons: a child who only learned 'apples are summer' has to look.",
+    "Strong look: the tree's crown is drawn from clumps that grow, colour and drop with the year, pink blossoms, apples that swell and redden, snow on the branches, a leaf pile, falling leaves, snowflakes, spring rain, a sun that rides high in summer and low and pale in winter.",
+    "Every miss is a real idea: overshoot into winter looking for fallen leaves, cold fall taken for snow time, blossoms taken for apples, and summer named as what comes after winter."
+  ],
+  "serves": {
+    "grades": ["PK"],
+    "subject": "SCIENCE",
+    "action": ["experiment", "order"],
+    "mechanism": "the seasons change a tree in order",
+    "summary": "Turn a year dial and watch one apple tree go through the seasons: find fall for a leaf pile to jump in, winter for snow, the end of summer for ripe red apples, and say and show which season comes after winter. The four seasons in order and what each does to a tree and the weather, ready for kindergarten."
+  },
+  "problems": [
+    {
+      "params": { "start": 165, "want": "leaf-pile", "friend": "bunny" },
+      "ask": "Bunny wants to jump in a big pile of leaves. Turn the year!",
+      "goal": "The dial points to fall, when the leaves have fallen into a pile under the tree.",
+      "proof": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-9" },
+        { "do": "wait", "ms": 900 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-0" },
+        { "do": "wait", "ms": 900 }
+      ]
+    },
+    {
+      "params": { "start": 100, "want": "snow", "friend": "bear" },
+      "ask": "Bear wants to play in the snow. Turn the year to snow time!",
+      "goal": "The dial points to winter, when snow covers the ground.",
+      "proof": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-0" },
+        { "do": "wait", "ms": 900 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-9" },
+        { "do": "wait", "ms": 900 }
+      ]
+    },
+    {
+      "params": { "start": 60, "want": "apples", "friend": "dog" },
+      "ask": "Puppy wants to pick red apples. Turn the year until they are ready!",
+      "goal": "The dial points to the end of summer or early fall, when the apples on the tree are ripe and red.",
+      "proof": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-8" },
+        { "do": "wait", "ms": 900 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-3" },
+        { "do": "wait", "ms": 900 }
+      ]
+    },
+    {
+      "params": { "start": 10, "want": "spring", "friend": "cat", "say": true },
+      "ask": "It is winter. What comes next: spring, summer or fall? Turn to it.",
+      "goal": "The dial points to spring, the season after winter.",
+      "proof": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-3" },
+        { "do": "wait", "ms": 900 }
+      ],
+      "miss": [
+        { "do": "drag", "target": "#year-handle", "to": "#month-6" },
+        { "do": "wait", "ms": 900 }
+      ]
+    }
+  ]
+}
