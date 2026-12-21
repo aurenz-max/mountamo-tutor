@@ -4,7 +4,11 @@
   "title": "Table Top",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["3", "4", "5"],
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
   "modality": "build-read",
   "idea": "A paragraph's main idea is the sentence the others hold up: each detail supports it, and a sentence that is on the topic but supports nothing does not belong.",
   "hands": "The sentences of a short paragraph are loose cards. The child drags one onto a table top and the others onto legs beneath it, or into a bin. The table stands, wobbles or falls depending on what was chosen for the top and what was used as legs.",
@@ -29,7 +33,10 @@
   "title": "Who Is Telling It?",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["4", "5"],
+  "grades": [
+   "4",
+   "5"
+  ],
   "modality": "place",
   "idea": "A story is told from somewhere: inside one character who says 'I', beside one character whose thoughts we hear, or above everyone. Where the narrator stands decides what the story can and cannot tell.",
   "hands": "A scene with three characters and thought bubbles that are open or closed. A camera stands for the narrator. The child drags it inside a character, beside one, or above the scene; bubbles open only for those the narrator can know. Sentence cards are then sorted into 'this narrator can say it' and 'cannot'.",
@@ -54,7 +61,11 @@
   "title": "Couple the Clauses",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["3", "4", "5"],
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
   "modality": "build-read",
   "idea": "Two complete thoughts can be joined into one sentence with a linking word that says how they relate, and, but, so, because, and the comma belongs before some links and not others. Two thoughts pushed together with nothing between them is a run-on.",
   "hands": "Complete thoughts are train cars and linking words are couplers. The child drags two cars together and chooses a coupler from a tray, plus a comma tile where one is needed. An arrow between the cars shows the meaning the pair should have (adds, contrasts, causes).",
@@ -79,7 +90,10 @@
   "title": "When Did It Happen?",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["4", "5"],
+  "grades": [
+   "4",
+   "5"
+  ],
   "modality": "place",
   "idea": "Verb forms place events in time against each other: 'had eaten' is before another past event, 'was eating' is going on while something else happens, 'will have finished' is done before a future moment.",
   "hands": "A timeline with a 'now' marker. A sentence with two verbs is shown and each event is a draggable bar. The child places the bars on the line: a short dot for a single moment, a stretched bar for something ongoing, and their order and overlap must match the sentence.",
@@ -104,7 +118,10 @@
   "title": "Prove It",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["4", "5"],
+  "grades": [
+   "4",
+   "5"
+  ],
   "modality": "build-read",
   "idea": "A claim about a text needs the words in the text that show it. A sentence can be about the same thing as a claim without being evidence for it, and good evidence is the sentence that would make a doubter agree.",
   "hands": "A short passage with numbered sentences and a claim card beside it. The child drags a highlighter over the sentence, or two, that prove the claim. A doubter character beside the claim stays unconvinced or nods depending on what is highlighted.",
@@ -129,7 +146,11 @@
   "title": "Story Mountain",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["3", "4", "5"],
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
   "modality": "place",
   "idea": "A story builds: a problem appears, things get harder step by step to a turning point, and then the problem is settled. Placing events by how tense they are draws the story's shape.",
   "hands": "A short story is given as six event cards in order along the bottom. Above them is a blank graph of tension. The child drags each event's point up or down to show how tense that moment is, the points join into a line, and labels (beginning, problem, turning point, ending) are dropped onto it.",
@@ -154,7 +175,11 @@
   "title": "Clue Hunt",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["3", "4", "5"],
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
   "modality": "build-read",
   "idea": "The meaning of an unknown word can often be worked out from the words around it: a definition that follows it, an example, an opposite set against it, or what happens next.",
   "hands": "A short passage contains a made-up word in bold. The child drags a magnifying glass onto the words that give its meaning away, then builds a meaning from picture or word tiles. The clue's type (says what it is, gives an example, gives the opposite) is dropped on last.",
@@ -179,7 +204,10 @@
   "title": "Shrink It",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["4", "5"],
+  "grades": [
+   "4",
+   "5"
+  ],
   "modality": "make",
   "idea": "A summary keeps what matters and drops the rest: the who, what and outcome stay, and repeated points, small details and opinions go, until the passage fits in a sentence or two.",
   "hands": "A paragraph is shown as tiles, one per phrase. The child taps tiles to strike them out, and a word counter falls toward a limit. What remains is read back as the summary. A second pass lets two tiles be merged into one shorter phrase from a small tray.",
@@ -204,7 +232,11 @@
   "title": "Pattern of a Poem",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["3", "4", "5"],
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
   "modality": "build-read",
   "idea": "Poems are built on patterns you can see in print: line endings that rhyme are given the same letter, and a pattern such as ABAB or AABB is a plan the poet followed and a reader can find.",
   "hands": "A poem's lines are cards with the last word in bold. The child tags each line's ending with a letter tile so rhyming lines share a letter. Later the lines are loose and the child arranges them to fit a given pattern, and a beat counter under each line shows its syllables.",
@@ -229,7 +261,11 @@
   "title": "Ending Press",
   "lane": "curriculum",
   "subject": "literacy",
-  "grades": ["3", "4", "5"],
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
   "modality": "machine",
   "idea": "Adding an ending to a word follows a few rules decided by how the word ends: drop a final e before a vowel ending, double a final consonant after one short vowel, change y to i after a consonant.",
   "hands": "A base word rides into a press and an ending (-ing, -ed, -er, -est, -ful, -ness) waits on the other side. Three levers sit on the press: drop the e, double the last letter, change y to i. The child pulls none or one of them and presses; the word comes out spelled as the levers made it.",
@@ -247,6 +283,9 @@
   "nearest": "contraction-press, compound-workshop (hopper), word-build-affix (native)",
   "size": "M",
   "added": "2026-11-22",
-  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='0' y='100' width='240' height='10' fill='#475569' stroke='none'/><rect x='84' y='20' width='72' height='20' fill='#64748b' stroke='none'/><path d='M108 40 v30 M132 40 v30' stroke='#94a3b8' stroke-width='5'/><rect x='84' y='70' width='72' height='12' fill='#94a3b8' stroke='none'/><rect x='18' y='78' width='54' height='22' rx='4' fill='#f8fafc' stroke='none'/><rect x='170' y='78' width='44' height='22' rx='4' fill='#fde047' stroke='none'/><g fill='#0f172a' stroke='none' font-size='12'><text x='28' y='94'>hope</text><text x='178' y='94'>-ing</text></g><g stroke='#94a3b8' stroke-width='3'><path d='M30 150 v-22 M110 150 v-22 M190 150 v-22'/></g><g fill='#38bdf8' stroke='none'><circle cx='30' cy='126' r='7'/><circle cx='110' cy='126' r='7'/><circle cx='190' cy='126' r='7'/></g><g fill='#94a3b8' stroke='none' font-size='8'><text x='42' y='136'>drop the e</text><text x='122' y='136'>double it</text><text x='202' y='136'>y to i</text></g></svg>"
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='0' y='100' width='240' height='10' fill='#475569' stroke='none'/><rect x='84' y='20' width='72' height='20' fill='#64748b' stroke='none'/><path d='M108 40 v30 M132 40 v30' stroke='#94a3b8' stroke-width='5'/><rect x='84' y='70' width='72' height='12' fill='#94a3b8' stroke='none'/><rect x='18' y='78' width='54' height='22' rx='4' fill='#f8fafc' stroke='none'/><rect x='170' y='78' width='44' height='22' rx='4' fill='#fde047' stroke='none'/><g fill='#0f172a' stroke='none' font-size='12'><text x='28' y='94'>hope</text><text x='178' y='94'>-ing</text></g><g stroke='#94a3b8' stroke-width='3'><path d='M30 150 v-22 M110 150 v-22 M190 150 v-22'/></g><g fill='#38bdf8' stroke='none'><circle cx='30' cy='126' r='7'/><circle cx='110' cy='126' r='7'/><circle cx='190' cy='126' r='7'/></g><g fill='#94a3b8' stroke='none' font-size='8'><text x='42' y='136'>drop the e</text><text x='122' y='136'>double it</text><text x='202' y='136'>y to i</text></g></svg>",
+  "covers": [
+   "la-g1:LA001-04-b"
+  ]
  }
 ]

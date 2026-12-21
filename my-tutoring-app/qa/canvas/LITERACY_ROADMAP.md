@@ -71,8 +71,8 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 
 | Row | Item | Status |
 |---|---|---|
-| LR-30 | `/curriculum-lumina-audit` Language Arts grade 1 (only `la-k` is audited), then `/canvas-backlog` on its open subskills | open |
-| LR-31 | The same for grade 2 | open |
+| LR-30 | `/curriculum-lumina-audit` Language Arts grade 1 (only `la-k` is audited), then `/canvas-backlog` on its open subskills | done 12-21 |
+| LR-31 | The same for grade 2 | done 12-21 |
 
 ## Log
 
@@ -97,3 +97,4 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-28: `plot-mountain` (Plot Mountain, 3-5) new program: raise or lower a point above each story event to draw the tension mountain (find the peak, set all heights, a late-peak story), and tag beginning, problem, turning point and ending. Shuffled-cards step left out. `canvas-check` 5/5, pilot tier.
 - 12-21 LR-29: `prove-it` (Prove It, 3-5) new program: highlight exactly the sentences that prove a claim (stated event, feeling shown by actions, one of two topic sentences, a two-part claim) or tap No proof here. The doubter character is left out because its reaction would be the canvas's own verdict. `canvas-check` 5/5, pilot tier.
 - 12-21 LR-19: `crossword-build` (Picture Crossword, 2-3) new program: spell picture-clued words on a full keyboard into a small crossword (cat and ant; fish, pig, hen, nut; bell, leg, egg; knife, knot, fish; cake, kite, hat); clues speak the word. `canvas-check` 5/5, pilot tier.
+- 12-21 LR-30, LR-31: grade 1 and 2 Language Arts audits (`qa/curriculum-coverage/la-g1`, `la-g2`; snapshots fetched on Chris's PC). G1 9 of 65 subskills at level 2+, G2 3 of 62; every specialist route is level 1 until a generator read or `/eval-test`. 7 new hopper entries (`curriculum-literacy-1-2.json`: noun-sort, capital-fix, pronoun-swap, collective-corral, mirror-words, two-views, feature-finder) plus covers on built canvases. Not built: 14 canvases still wait on Chris's play. Phonics, sight words and spelling converge on the existing specialists (CV1). $0 model spend.
