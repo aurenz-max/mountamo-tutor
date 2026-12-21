@@ -59,8 +59,10 @@ function Display({ params, lumina }) {
   // A flag sits where this route is unlike every other route, so each flag is its own place to tap.
   const flagAt = (r, k) => {
     const key = (q, i) => q.via[i];
-    for (let i = 0; i < things.length; i++) if (routes.every((q, j) => j === k || key(q, i) !== key(r, i))) return points(r)[2 + i * 3];
-    return points(r)[2];
+    // At the point just before the thing, so the paw never covers the thing itself.
+    const at = i => (view === 'side' && r.via[i] !== 'through' ? points(r)[2 + i * 3] : points(r)[1 + i * 3]);
+    for (let i = 0; i < things.length; i++) if (routes.every((q, j) => j === k || key(q, i) !== key(r, i))) return at(i);
+    return at(0);
   };
 
   const say = r => r.via.map((v, i) => `${rel(v)} the ${things[i]}`).join(', then ');
@@ -98,6 +100,8 @@ function Display({ params, lumina }) {
         <rect x={x - 100} y={GY - 78} width={200} height={50} rx="25" fill="#92400e" stroke="#451a03" strokeWidth="3" />
         <ellipse cx={x + 100} cy={GY - 53} rx="10" ry="25" fill="#d6b37a" stroke="#451a03" strokeWidth="3" />
         <ellipse cx={x + 100} cy={GY - 53} rx="5" ry="15" fill="#1c1917" />
+        <ellipse cx={x - 100} cy={GY - 53} rx="10" ry="25" fill="#d6b37a" stroke="#451a03" strokeWidth="3" />
+        <ellipse cx={x - 100} cy={GY - 53} rx="5" ry="15" fill="#1c1917" />
       </g>;
     }
     if (t === 'pond') return <g key={i}>
@@ -105,18 +109,19 @@ function Display({ params, lumina }) {
       {[-45, -15, 15, 45].map(dx => <ellipse key={dx} cx={x + dx} cy={GY + (dx % 30 ? 8 : -8)} rx="12" ry="8" fill="#94a3b8" />)}
     </g>;
     if (t === 'hill') return <g key={i}>
-      <ellipse cx={x} cy={GY} rx="70" ry="90" fill="#15803d" stroke="#14532d" strokeWidth="3" />
-      <rect x={x - 70} y={GY - 16} width={140} height={32} fill="#1c1917" opacity="0.85" />
+      <ellipse cx={x} cy={GY} rx="70" ry="90" fill="#a16207" stroke="#fde68a" strokeWidth="3" />
+      <rect x={x - 70} y={GY - 18} width={140} height={36} fill="#1c1917" />
     </g>;
     return <g key={i}>
-      <rect x={x - 28} y={GY - 90} width={56} height={180} rx="26" fill="#92400e" stroke="#451a03" strokeWidth="3" />
-      <rect x={x - 28} y={GY - 18} width={56} height={36} fill="#1c1917" opacity="0.85" />
+      <rect x={x - 75} y={GY - 30} width={150} height={60} rx="28" fill="#92400e" stroke="#451a03" strokeWidth="3" />
+      <ellipse cx={x - 75} cy={GY} rx="12" ry="26" fill="#d6b37a" stroke="#451a03" strokeWidth="3" /><ellipse cx={x - 75} cy={GY} rx="6" ry="16" fill="#1c1917" />
+      <ellipse cx={x + 75} cy={GY} rx="12" ry="26" fill="#d6b37a" stroke="#451a03" strokeWidth="3" /><ellipse cx={x + 75} cy={GY} rx="6" ry="16" fill="#1c1917" />
     </g>;
   };
 
   const rabbit = hop || [SX, GY];
   return (
-    <Panel title="Pick the Path" caption="Tap a flag to pick that path. The rabbit hops along it.">
+    <Panel title="Pick the Path" caption="Tap a paw to pick that path. The rabbit hops along it.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <rect width={W} height={H} fill={view === 'side' ? '#0c4a6e' : '#166534'} />
         {view === 'side' && <rect x="0" y={GY} width={W} height={H - GY} fill="#3f6212" />}
@@ -127,6 +132,7 @@ function Display({ params, lumina }) {
             <path ref={el => { pathRefs.current[r.id] = el; }} d={d} fill="none" stroke={COLORS[k]} strokeWidth={on ? 9 : 6} strokeDasharray={on ? undefined : '12 9'} strokeLinecap="round" opacity={chosen && !on ? 0.45 : 1} />
           </g>;
         })}
+        {view === 'side' && things.map((t, i) => (t === 'log' ? <g key={'front' + i} style={{ pointerEvents: 'none' }}>{thing(t, i)}</g> : null))}
         {routes.map((r, k) => {
           const [fx, fy] = flagAt(r, k), on = chosen === r.id;
           return <g key={'f' + r.id} id={'route-' + r.id} onClick={() => choose(r.id)} style={{ cursor: 'pointer' }}>

@@ -11,7 +11,7 @@
    "sort"
   ],
   "mechanism": "short vowel sound or long (its own name)",
-  "summary": "Post pictures into a Short box or a Long box by the vowel sound: pairs like cap and cape, can and cane, pin and pine, tub and tube, then long vowels with no e on the end (bee, tree, goat)."
+  "summary": "Post pictures into a Short box or a Long box by the vowel sound: cat and cake, pig and kite, then rope, nose and bee against short words, six and ten against nine and five, and long vowels with no e (bee, tree, goat)."
  },
  "request": {
   "topic": "Phonics: long and short vowel sounds",
@@ -28,39 +28,39 @@
     ],
     "parcels": [
      {
-      "k": "cape",
-      "e": "🦸",
-      "name": "cape"
+      "k": "cake",
+      "e": "🎂",
+      "name": "cake"
      },
      {
-      "k": "cap",
-      "e": "🧢",
-      "name": "cap"
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
      },
      {
-      "k": "can",
-      "e": "🥫",
-      "name": "can"
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
      },
      {
-      "k": "cane",
-      "e": "🦯",
-      "name": "cane"
+      "k": "kite",
+      "e": "🪁",
+      "name": "kite"
      }
     ],
     "goes": {
-     "cape": "long",
-     "cap": "short",
-     "can": "short",
-     "cane": "long"
+     "cake": "long",
+     "cat": "short",
+     "pig": "short",
+     "kite": "long"
     }
    },
    "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
-   "goal": "short: cap, can; long: cape, cane.",
+   "goal": "short: cat, pig; long: cake, kite.",
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-cape"
+     "target": "#parcel-cake"
     },
     {
      "do": "click",
@@ -68,7 +68,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cap"
+     "target": "#parcel-cat"
     },
     {
      "do": "click",
@@ -76,7 +76,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-can"
+     "target": "#parcel-pig"
     },
     {
      "do": "click",
@@ -84,7 +84,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cane"
+     "target": "#parcel-kite"
     },
     {
      "do": "click",
@@ -94,7 +94,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-cape"
+     "target": "#parcel-cake"
     },
     {
      "do": "click",
@@ -102,7 +102,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cap"
+     "target": "#parcel-cat"
     },
     {
      "do": "click",
@@ -110,7 +110,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-can"
+     "target": "#parcel-pig"
     },
     {
      "do": "click",
@@ -118,7 +118,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cane"
+     "target": "#parcel-kite"
     },
     {
      "do": "click",
@@ -127,16 +127,16 @@
    ],
    "scene": {
     "boxes": "box short: empty; box long: empty",
-    "inTheSack": "cape, cap, can, cane",
+    "inTheSack": "cake, cat, pig, kite",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box short: cap, can; box long: cape, cane",
+    "boxes": "box short: cat, pig; box long: cake, kite",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box short: cape, cap, can; box long: cane",
+    "boxes": "box short: cake, cat, pig; box long: kite",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -180,27 +180,27 @@
       "name": "cat"
      },
      {
-      "k": "bike",
-      "e": "🚲",
-      "name": "bike"
+      "k": "nose",
+      "e": "👃",
+      "name": "nose"
      },
      {
-      "k": "cake",
-      "e": "🎂",
-      "name": "cake"
+      "k": "bee",
+      "e": "🐝",
+      "name": "bee"
      }
     ],
     "goes": {
-     "cake": "long",
+     "bee": "long",
      "cat": "short",
-     "bike": "long",
+     "nose": "long",
      "pig": "short",
      "rope": "long",
      "dog": "short"
     }
    },
    "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
-   "goal": "Short: cat, pig, dog. Long: cake, bike, rope.",
+   "goal": "Short: cat, pig, dog. Long: bee, nose, rope.",
    "proof": [
     {
      "do": "click",
@@ -236,7 +236,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-bike"
+     "target": "#parcel-nose"
     },
     {
      "do": "click",
@@ -244,7 +244,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cake"
+     "target": "#parcel-bee"
     },
     {
      "do": "click",
@@ -286,7 +286,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-bike"
+     "target": "#parcel-nose"
     },
     {
      "do": "click",
@@ -294,7 +294,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cake"
+     "target": "#parcel-bee"
     },
     {
      "do": "click",
@@ -303,16 +303,16 @@
    ],
    "scene": {
     "boxes": "box short: empty; box long: empty",
-    "inTheSack": "rope, pig, dog, cat, bike, cake",
+    "inTheSack": "rope, pig, dog, cat, nose, bee",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box short: pig, dog, cat; box long: rope, bike, cake",
+    "boxes": "box short: pig, dog, cat; box long: rope, nose, bee",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box short: rope, pig, dog, cat; box long: bike, cake",
+    "boxes": "box short: rope, pig, dog, cat; box long: nose, bee",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -362,9 +362,9 @@
       "name": "bone"
      },
      {
-      "k": "kite",
-      "e": "🪁",
-      "name": "kite"
+      "k": "bike",
+      "e": "🚲",
+      "name": "bike"
      }
     ],
     "goes": {
@@ -373,11 +373,11 @@
      "pig": "short",
      "fox": "short",
      "bone": "long",
-     "kite": "long"
+     "bike": "long"
     }
    },
    "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
-   "goal": "short: bus, pig, fox; long: cube, bone, kite.",
+   "goal": "short: bus, pig, fox; long: cube, bone, bike.",
    "proof": [
     {
      "do": "click",
@@ -421,7 +421,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-kite"
+     "target": "#parcel-bike"
     },
     {
      "do": "click",
@@ -471,7 +471,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-kite"
+     "target": "#parcel-bike"
     },
     {
      "do": "click",
@@ -480,16 +480,16 @@
    ],
    "scene": {
     "boxes": "box short: empty; box long: empty",
-    "inTheSack": "cube, bus, pig, fox, bone, kite",
+    "inTheSack": "cube, bus, pig, fox, bone, bike",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box short: bus, pig, fox; box long: cube, bone, kite",
+    "boxes": "box short: bus, pig, fox; box long: cube, bone, bike",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box short: bus, pig, fox, bone; box long: cube, kite",
+    "boxes": "box short: bus, pig, fox, bone; box long: cube, bike",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -514,51 +514,51 @@
     ],
     "parcels": [
      {
-      "k": "pine",
-      "e": "🌲",
-      "name": "pine"
+      "k": "rose",
+      "e": "🌹",
+      "name": "rose"
      },
      {
-      "k": "pin",
-      "e": "📌",
-      "name": "pin"
+      "k": "six",
+      "e": "6️⃣",
+      "name": "six"
      },
      {
-      "k": "tub",
-      "e": "🛁",
-      "name": "tub"
+      "k": "nine",
+      "e": "9️⃣",
+      "name": "nine"
      },
      {
-      "k": "tube",
-      "e": "🧪",
-      "name": "tube"
+      "k": "ten",
+      "e": "🔟",
+      "name": "ten"
      },
      {
-      "k": "cone",
-      "e": "🍦",
-      "name": "cone"
+      "k": "five",
+      "e": "5️⃣",
+      "name": "five"
      },
      {
-      "k": "sock",
-      "e": "🧦",
-      "name": "sock"
+      "k": "rock",
+      "e": "🪨",
+      "name": "rock"
      }
     ],
     "goes": {
-     "pine": "long",
-     "pin": "short",
-     "tub": "short",
-     "tube": "long",
-     "cone": "long",
-     "sock": "short"
+     "rose": "long",
+     "six": "short",
+     "nine": "long",
+     "ten": "short",
+     "five": "long",
+     "rock": "short"
     }
    },
    "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
-   "goal": "short: pin, tub, sock; long: pine, tube, cone.",
+   "goal": "short: six, ten, rock; long: rose, nine, five.",
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-pine"
+     "target": "#parcel-rose"
     },
     {
      "do": "click",
@@ -566,7 +566,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-six"
     },
     {
      "do": "click",
@@ -574,7 +574,15 @@
     },
     {
      "do": "click",
-     "target": "#parcel-tub"
+     "target": "#parcel-nine"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-ten"
     },
     {
      "do": "click",
@@ -582,7 +590,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-tube"
+     "target": "#parcel-five"
     },
     {
      "do": "click",
@@ -590,15 +598,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cone"
-    },
-    {
-     "do": "click",
-     "target": "#box-long"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-sock"
+     "target": "#parcel-rock"
     },
     {
      "do": "click",
@@ -608,7 +608,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-pine"
+     "target": "#parcel-rose"
     },
     {
      "do": "click",
@@ -616,7 +616,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-six"
     },
     {
      "do": "click",
@@ -624,7 +624,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-tub"
+     "target": "#parcel-nine"
     },
     {
      "do": "click",
@@ -632,7 +632,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-tube"
+     "target": "#parcel-ten"
     },
     {
      "do": "click",
@@ -640,7 +640,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cone"
+     "target": "#parcel-five"
     },
     {
      "do": "click",
@@ -648,7 +648,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-sock"
+     "target": "#parcel-rock"
     },
     {
      "do": "click",
@@ -657,16 +657,16 @@
    ],
    "scene": {
     "boxes": "box short: empty; box long: empty",
-    "inTheSack": "pine, pin, tub, tube, cone, sock",
+    "inTheSack": "rose, six, nine, ten, five, rock",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box short: pin, tub, sock; box long: pine, tube, cone",
+    "boxes": "box short: six, ten, rock; box long: rose, nine, five",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box short: pin, tub, tube, sock; box long: pine, cone",
+    "boxes": "box short: six, nine, ten, rock; box long: rose, five",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
