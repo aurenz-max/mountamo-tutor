@@ -54,6 +54,10 @@ export const SESSION_NEW: Record<string, string> = {
   // The word ladder (USER 2026-12-21): its two preschool rungs, after big and little letters and the letter keys.
   'first-letter': 'play-which-is-heavier',
   'finish-the-word': 'play-shape-hunt',
+  // All-Letter Post (12-21): every letter sound, one group per problem, after Letter Board.
+  'all-letter-post': 'play-letter-board',
+  // Case Jars (12-21): all 26 capital and small pairs, on Birthday Day.
+  'case-jars': 'play-birthday-candles',
 };
 
 /** A session is at most this many canvases, like a day used to be. */
