@@ -4,9 +4,11 @@ function Display({ params, lumina }) {
   // friend, soap cleans a dirty one, a blanket warms a cold one; anywhere else the thing just lies there.
   // params.friends: 3 of 'kind:state', left to right; state is 'wet' | 'dirty' | 'cold' | 'fine'.
   // params.thing: 'towel' | 'soap' | 'blanket' | 'flower'. params.who: the state that was asked for.
+  // It stands in the kit's Art.Scene meadow; every drop lands in a puff of dust and a friend it reaches hops.
   const W = 680, H = 460, friends = (Array.isArray(params.friends) && params.friends.length ? params.friends : ['bear:fine', 'dog:wet', 'cat:fine']).slice(0, 3).map(s => s.split(':')), thing = params.thing || 'towel';
+  const [drops, setDrops] = useState(0);
   const svgRef = useRef(null), X = [124, 340, 556], FIX = { towel: 'wet', soap: 'dirty', blanket: 'cold' };
-  const dnd = useDragDrop({ svgRef, zones: Object.fromEntries(friends.map((_, i) => ['friend-' + i, { x: X[i] - 98, y: 92, w: 196, h: 226 }])), reach: 40, onDrop: (_, z) => { if (z) playSound('pop'); } });
+  const dnd = useDragDrop({ svgRef, zones: Object.fromEntries(friends.map((_, i) => ['friend-' + i, { x: X[i] - 98, y: 92, w: 196, h: 226 }])), reach: 40, onDrop: (_, z) => { if (z) playSound('pop'); setDrops(d => d + 1); } });
   const z = dnd.at.thing, at = z ? Number(z.slice(7)) : -1, now = (st, i) => (i === at && FIX[thing] === st ? 'fine' : st);
   const SAY = { wet: 'wet', dirty: 'dirty', cold: 'cold', fine: 'clean and dry' };
 
@@ -22,19 +24,22 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...dnd.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="wnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a5d8f3" /><stop offset="1" stopColor="#f1faff" /></linearGradient></defs>
+        <Art.Scene w={W} h={H} place="meadow" ground={262} decor={false} sun={{ x: 610, y: 62 }}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#wnSky)" /><path d="M 40 70 q -4 -22 18 -20 q 7 -22 30 -13 q 24 -6 26 16 q 19 2 13 17 Z M 470 60 q -4 -22 18 -20 q 7 -22 30 -13 q 24 -6 26 16 q 19 2 13 17 Z" fill="#fff" />
-          <path d="M 0 232 Q 120 176 250 222 T 480 212 T 680 222 V 300 H 0 Z" fill="#a9d88a" /><path d={`M 0 270 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#8ecb6c" /><path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill="#ecd9ac" />
+          <path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill="#ecd9ac" /><path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill={Art.fill.soil} opacity="0.2" />
+          <path d="M 0 362 Q 170 346 340 358 T 680 352" fill="none" stroke="#c9b27e" strokeWidth="3" />
         </g>
         {friends.map(([k, st0], i) => { const st = now(st0, i), s = k === 'bunny' ? 0.94 : 1.1, top = 310 - 146 * s; return <g key={i} {...dnd.zone('friend-' + i)} style={{ cursor: dnd.picked ? 'pointer' : 'default' }}><rect x={X[i] - 98} y="92" width="196" height="226" fill="transparent" /><g style={{ pointerEvents: 'none' }}>
           {st === 'wet' && <ellipse cx={X[i]} cy="316" rx="88" ry="15" fill="#60b8ee" stroke="#2f7fb8" strokeWidth="3" />}{st === 'dirty' && <ellipse cx={X[i]} cy="316" rx="80" ry="13" fill="#7a4a22" />}{st === 'cold' && <ellipse cx={X[i]} cy="316" rx="92" ry="17" fill="#fff" stroke="#b6cfe2" strokeWidth="3" />}
-          <Buddy kind={k} x={X[i]} y={310} size={s} mood={st === 'fine' ? (st0 === 'fine' ? 'calm' : 'happy') : 'sad'} act={at === i ? 'nod' : null} actKey={i} />
+          <Art.Bounce play={at === i ? drops : null} kind="hop"><Buddy kind={k} x={X[i]} y={310} size={s} mood={st === 'fine' ? (st0 === 'fine' ? 'calm' : 'happy') : 'sad'} act={at === i ? 'nod' : null} actKey={i} /></Art.Bounce>
           {st === 'wet' && [[-56, -118], [-34, -70], [30, -84], [54, -130], [-20, -152], [14, -40], [-48, -34], [58, -50]].map(([x, y], j) => drop(X[i] + x, 310 + y, j))}
           {st === 'dirty' && [[-24, -132, 13], [26, -92, 11], [-14, -52, 17], [22, -30, 12], [-38, -78, 9], [12, -150, 9], [36, -60, 8]].map(([x, y, r], j) => <path key={j} transform={`translate(${X[i] + x * s} ${310 + y * s})`} d={`M ${-r} 0 Q ${-r} ${-r} 0 ${-r * 0.8} Q ${r * 1.2} ${-r} ${r} 2 Q ${r} ${r} 0 ${r * 0.8} Q ${-r * 1.2} ${r} ${-r} 0 Z`} fill="#6b3d17" />)}
           {st === 'cold' && <g><path d={`M ${X[i] - 34} ${top + 10} q 6 -22 34 -22 q 28 0 34 22 q -14 -8 -22 2 q -12 -10 -24 0 q -10 -10 -22 -2 Z`} fill="#fff" stroke="#b6cfe2" strokeWidth="3" />{[[-78, 130], [74, 112], [-64, 210], [80, 190], [-86, 268], [66, 262]].map(([x, y], j) => <g key={j} stroke="#5d9fd0" strokeWidth="3.5" strokeLinecap="round" transform={`translate(${X[i] + x} ${y})`}><path d="M -9 0 H 9 M -4.5 -8 L 4.5 8 M 4.5 -8 L -4.5 8" /></g>)}</g>}
         </g></g>; })}
+        {at < 0 && !dnd.dragging && <Art.Shadow x={596} y={436} w={110} />}
         <g {...it} style={{ ...it.style, transform: `translate(${p.x}px, ${p.y}px)`, transition: dnd.dragging ? 'none' : 'transform .25s ease-out' }}><rect x="-54" y="-52" width="108" height="104" fill="transparent" />{held && !dnd.dragging && <circle r="62" fill="none" stroke="#fff" strokeWidth="5" strokeDasharray="8 6" />}{pic}</g>
+        <Art.Burst x={at < 0 ? 596 : X[at]} y={at < 0 ? 420 : 300} kind="dust" play={drops || null} />
+        </Art.Scene>
       </svg>
     </Panel>
   );

@@ -25,6 +25,8 @@ export const CANVAS_COLORS = {
 export const CANVAS_STYLE = `## How a Lumina canvas looks
 All Lumina canvases share one look, so a child moving between them sees one world. Follow it unless the objective needs otherwise.
 - <Panel title caption> holding one <svg> with a viewBox about 680 wide (style width 100%, height auto) whose first shape is a rect filling it with the stage colour ${CANVAS_COLORS.stage}. Do not wrap the picture in your own boxes, borders or extra backgrounds.
+- A canvas set in a place (USER 2026-12-17: a garden, a farm, a beach, the snow, a bedroom, a kitchen, space; every preschool canvas, and any story or science world) stands in the kit's Art.Scene: one painted world with lit sky, sun or moon, hills in haze, ground, a little life that moves and a soft vignette, the same in every canvas. Make Art.Scene the svg's first child (it draws the stage rect itself), set its ground to where your things stand, and draw your things inside it. Never paint your own sky gradient, sun, clouds, hills or floor. Give your things depth with the kit's materials: draw a flat shape in its colour, then again with fill Art.fill.shade (light top, dark bottom), Art.fill.sheen on round things, Art.fill.cylinder on pipes, trunks and cans, and a soft Art.Shadow where each thing meets the ground. A dark stage with flat cards stays right for abstract math (a number line, a graph, base ten blocks).
+- Every action gets a reply from the world (juice), the same for a right and a wrong try: a tapped thing bounces (Art.Bounce), a bubble pops, a block lands in dust, water splashes, a fed friend shows hearts (Art.Burst), with a kit sound. Nothing stays still that would move in life: a balloon floats (Art.Float), a flower sways (Art.Sway).
 - Surfaces: cards, trays and shelves ${CANVAS_COLORS.card} with a ${CANVAS_COLORS.line} border (rounded, rx 10-16); a card the child is holding or has picked ${CANVAS_COLORS.cardRaised}; a thing the child can grab has a ${CANVAS_COLORS.lineStrong} border.
 - A place where something can go is a dashed outline (${CANVAS_COLORS.line}, strokeDasharray "6 5"), empty until the child fills it.
 - Words: ${CANVAS_COLORS.text} for what the child must read, ${CANVAS_COLORS.textSoft} for labels, ${CANVAS_COLORS.textMuted} for small marks. Labels 14px or more, never under 12px.
@@ -111,6 +113,7 @@ export function styleNotes(source: string): string[] {
   if (gradients > 10) notes.push(`it defines ${gradients} gradients: define a few shared overlays (shade, cylinder, glow) in <defs> and reuse them`);
   if (/\bTip:/.test(source)) notes.push('it has a "Tip:" line: at most one short line on how to operate a control');
   if (/(Correct|Well done|Great job|You did it)/i.test(source)) notes.push('it has praise or a verdict in its words: the lesson\'s Check gives the verdict');
+  if (/id=["'][A-Za-z]*Sky["']/.test(source) && !/\bArt\.Scene\b/.test(source)) notes.push('it paints its own sky: stand the picture in Art.Scene (place and time), so every canvas shares one sky, one light and one ground');
   if (/\bAudioContext\b/.test(source)) notes.push('it builds its own AudioContext: use the kit\'s playNote, playDrum, playSound or useBeat, so every canvas sounds alike and stays silent where there is no sound device');
   return notes;
 }

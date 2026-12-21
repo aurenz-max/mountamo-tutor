@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // drives it. The car only goes ALONG the road: it moves to the nearest road point ahead of it that is near the finger,
   // and never more than a short way at once, so a finger that cuts across the grass leaves the car where the road turns.
   // Lifting the finger leaves the car where it is. params.road: 'straight' | 'bend' | 'zigzag' | 'pond'.
+  // It lies on the kit's Art.Scene lawn (seen from above); a finger on the car squashes it and puffs dust.
   const W = 680, H = 450;
   const ROAD = ['straight', 'bend', 'zigzag', 'pond'].includes(params.road) ? params.road : 'straight';
   const NEAR = 45, AHEAD = 80, END = 24; // the finger must be within NEAR of the road; the car moves at most AHEAD along it at once; within END of the house it rolls in
@@ -24,6 +25,7 @@ function Display({ params, lumina }) {
 
   const [prog, setProg] = useState(0);   // how far along the road the car is
   const [drag, setDrag] = useState(null); // { finger, off }
+  const [puff, setPuff] = useState({ n: 0, x: 0, y: 0 }); // juice: each touch on the car, where it was touched
   const svgRef = useRef(null);
   const atLen = s => { const { pts, cum } = road; let i = 0; while (i < cum.length - 1 && cum[i] < s) i++; return i; };
   const idx = atLen(prog);
@@ -42,7 +44,7 @@ function Display({ params, lumina }) {
   }, [prog, !!drag]);
 
   const point = e => svgPoint(svgRef.current, e);
-  const grab = e => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); setDrag({ finger: e.pointerId, off: false }); };
+  const grab = e => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); setDrag({ finger: e.pointerId, off: false }); setPuff(f => ({ n: f.n + 1, x: car[0], y: car[1] })); };
   const onMove = e => {
     if (!drag || e.pointerId !== drag.finger) return;
     const p = point(e), { pts, cum } = road;
@@ -64,22 +66,20 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="trGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#65a30d" /><stop offset="1" stopColor="#3f6212" /></linearGradient>
-          <linearGradient id="trShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></linearGradient>
           <radialGradient id="trWater" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#0369a1" /></radialGradient>
           <style>{`.trWait{animation:trWait .5s ease-in-out infinite}@keyframes trWait{50%{transform:translate(0,-2px)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="lawn" decor={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#trGrass)" />
-          {Array.from({ length: 40 }, (_, i) => <path key={i} d={`M ${(i * 97) % W} ${(i * 53) % H + 8} l 3 -9 l 3 9`} stroke="#84cc16" strokeWidth="2" fill="none" opacity="0.55" />)}
           {flowers.map(([x, y, c], i) => <g key={i} transform={`translate(${x} ${y})`}>{[0, 72, 144, 216, 288].map(a => <ellipse key={a} cx="0" cy="-7" rx="5" ry="7" fill={c} transform={`rotate(${a})`} />)}<circle r="4.5" fill="#fef08a" /></g>)}
           {/* a hedge along the top */}
           {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 60 + 10} cy="6" r="34" fill="#365314" />)}
+          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 60 + 10} cy="6" r="34" fill={Art.fill.sheen} />)}
           {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 60 + 22} cy="0" r="18" fill="#4d7c0f" opacity="0.7" />)}
+          <rect y="36" width={W} height="14" fill="#000" opacity="0.1" filter={Art.filter.soft} />
           {ROAD === 'pond' && <g>
             <ellipse cx="320" cy="246" rx="100" ry="90" fill="#000" opacity="0.18" />
-            <ellipse cx="320" cy="240" rx="98" ry="88" fill="url(#trWater)" stroke="#a3e635" strokeWidth="5" />
+            <ellipse cx="320" cy="240" rx="98" ry="88" fill="url(#trWater)" stroke="#a3e635" strokeWidth="5" /><ellipse cx="320" cy="240" rx="95" ry="85" fill={Art.fill.water} opacity="0.6" />
             <ellipse cx="290" cy="215" rx="26" ry="16" fill="#16a34a" /><path d="M 290 215 L 314 207 L 312 221 Z" fill="#0369a1" />
             <ellipse cx="355" cy="275" rx="20" ry="13" fill="#16a34a" /><circle cx="350" cy="270" r="6" fill="#f9a8d4" />
             <path d="M 250 260 q 16 -6 32 0 M 330 200 q 14 -5 28 0" stroke="#e0f2fe" strokeWidth="2.5" fill="none" opacity="0.7" />
@@ -93,9 +93,9 @@ function Display({ params, lumina }) {
           <path d={road.d} fill="none" stroke="#fef3c7" strokeWidth="3.5" strokeDasharray="12 12" strokeLinecap="round" />
           {/* the house at the end of the road */}
           <g id="house" transform={`translate(${HOUSE.x} ${HOUSE.y})`}>
-            <ellipse cx="0" cy="44" rx="54" ry="10" fill="#000" opacity="0.3" />
-            <rect x="-42" y="-14" width="84" height="58" fill="#fde68a" stroke="#92400e" strokeWidth="2" /><rect x="-42" y="-14" width="84" height="58" fill="url(#trShade)" />
-            <path d="M -54 -12 L 0 -58 L 54 -12 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2.5" strokeLinejoin="round" /><path d="M -54 -12 L 0 -58 L 54 -12 Z" fill="url(#trShade)" />
+            <Art.Shadow x={0} y={44} w={120} />
+            <rect x="-42" y="-14" width="84" height="58" fill="#fde68a" stroke="#92400e" strokeWidth="2" /><rect x="-42" y="-14" width="84" height="58" fill={Art.fill.shade} />
+            <path d="M -54 -12 L 0 -58 L 54 -12 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2.5" strokeLinejoin="round" /><path d="M -54 -12 L 0 -58 L 54 -12 Z" fill={Art.fill.shade} />
             <rect x="22" y="-52" width="12" height="22" fill="#78350f" />
             <rect x="-12" y="10" width="24" height="34" rx="3" fill="#7c2d12" /><circle cx="6" cy="28" r="2.5" fill="#fbbf24" />
             <rect x="-34" y="0" width="16" height="16" fill="#bae6fd" stroke="#92400e" strokeWidth="2" /><rect x="18" y="0" width="16" height="16" fill="#bae6fd" stroke="#92400e" strokeWidth="2" />
@@ -106,17 +106,19 @@ function Display({ params, lumina }) {
         {/* the car, seen from above, turned the way the road goes */}
         <g id="car" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none' }} transform={`translate(${car[0]} ${car[1]})`}>
           <circle r="40" fill="transparent" />
-          <g transform={`rotate(${heading})`}><g className={drag && drag.off ? 'trWait' : ''}>
+          <g transform={`rotate(${heading})`}><g className={drag && drag.off ? 'trWait' : ''}><Art.Bounce play={puff.n || null} kind="squash">
             <rect x="-29" y="-15" width="60" height="34" rx="10" fill="#000" opacity="0.3" />
             {[[-17, -17], [17, -17], [-17, 17], [17, 17]].map(([x, y]) => <rect key={x + ',' + y} x={x - 7} y={y - 4} width="14" height="8" rx="3" fill="#111827" />)}
             <rect x="-30" y="-16" width="60" height="32" rx="10" fill="#2563eb" stroke="#1e3a8a" strokeWidth="2" />
-            <rect x="-30" y="-16" width="60" height="32" rx="10" fill="url(#trShade)" />
+            <rect x="-30" y="-16" width="60" height="32" rx="10" fill={Art.fill.sheen} />
             <path d="M 6 -12 Q 16 0 6 12 L -2 11 Q 4 0 -2 -11 Z" fill="#bae6fd" stroke="#1e3a8a" strokeWidth="1.5" />
             <path d="M -14 -11 Q -20 0 -14 11 L -19 10 Q -24 0 -19 -10 Z" fill="#93c5fd" />
             <circle cx="28" cy="-10" r="3" fill="#fef9c3" /><circle cx="28" cy="10" r="3" fill="#fef9c3" />
             <rect x="-28" y="-12" width="3" height="5" fill="#ef4444" /><rect x="-28" y="7" width="3" height="5" fill="#ef4444" />
-          </g></g>
+          </Art.Bounce></g></g>
         </g>
+        {puff.n > 0 && <Art.Burst x={puff.x} y={puff.y} kind="dust" play={puff.n} size={0.8} />}
+        </Art.Scene>
       </svg>
     </Panel>
   );

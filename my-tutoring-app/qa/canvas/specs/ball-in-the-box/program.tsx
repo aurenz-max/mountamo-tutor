@@ -1,6 +1,7 @@
 function Display({ params, lumina }) {
   // Preschool starter: the drag itself. A playroom, a big toy box and one or two toys on the floor. The child drags each
   // toy into the box. A tap makes the toy hop towards the box and back, which shows the way; let go half way and it stays.
+  // It stands in the kit's Art.Scene playroom; every toy let go lands in a puff of dust, in the box or on the floor.
   // params.toys: [{ kind: 'ball' | 'car' | 'bear', x, y }] where each toy starts. params.box: 'left' or 'right'.
   const W = 680, H = 430, FLOOR = 236;
   const toys = (Array.isArray(params.toys) && params.toys.length ? params.toys : [{ kind: 'ball', x: 250, y: 350 }]).slice(0, 3);
@@ -10,6 +11,7 @@ function Display({ params, lumina }) {
   const [drag, setDrag] = useState(null); // { i, finger, x, y, x0, y0 }
   const [hop, setHop] = useState(null);   // { i, n }
   const [thump, setThump] = useState(0);
+  const [land, setLand] = useState(null); // { x, y, n }: where the last toy was let go, for its puff of dust
   const svgRef = useRef(null);
 
   useEffect(() => {
@@ -29,6 +31,7 @@ function Display({ params, lumina }) {
     setHop(null);
     const inside = p.x > BX - 30 && p.x < BX + BW + 30 && p.y > 90;
     if (inside) setThump(n => n + 1);
+    setLand(l => ({ ...(inside ? spot(i) : { x: Math.max(50, Math.min(W - 50, p.x)), y: Math.max(300, Math.min(376, p.y)) + 40 }), n: (l ? l.n : 0) + 1 }));
     setAt(a => a.map((o, k) => (k === i ? (inside ? { ...o, in: true } : { x: Math.max(50, Math.min(W - 50, p.x)), y: Math.max(300, Math.min(376, p.y)), in: false }) : o)));
   };
 
@@ -75,28 +78,13 @@ function Display({ params, lumina }) {
           <radialGradient id="bbBall" cx="0.35" cy="0.28" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.45" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.42" /></radialGradient>
           <linearGradient id="bbShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></linearGradient>
           <linearGradient id="bbGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0f9ff" /><stop offset="1" stopColor="#38bdf8" /></linearGradient>
-          <linearGradient id="bbWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde9c8" /><stop offset="1" stopColor="#f9d9a6" /></linearGradient>
-          <linearGradient id="bbFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9783f" /><stop offset="1" stopColor="#8a5426" /></linearGradient>
-          <linearGradient id="bbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#60a5fa" /><stop offset="1" stopColor="#dbeafe" /></linearGradient>
-          <linearGradient id="bbSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff7d6" stopOpacity="0.5" /><stop offset="1" stopColor="#fff7d6" stopOpacity="0" /></linearGradient>
           <style>{`.bbHop{animation:bbHop .9s ease-in-out}@keyframes bbHop{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--go)*.5),-44px)}50%{transform:translate(var(--go),0)}75%{transform:translate(calc(var(--go)*.5),-30px)}100%{transform:translate(0,0)}}.bbThump{animation:bbThump .4s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes bbThump{35%{transform:scale(1.05,.93)}70%{transform:scale(.98,1.04)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="room" ground={FLOOR} window={324}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#bbWall)" />
-          {Array.from({ length: 11 }, (_, i) => <rect key={i} x={i * 64 + 14} width="30" height={FLOOR - 14} fill="#f5c98a" opacity="0.28" />)}
-          <g transform="translate(250 26)">
-            <rect x="-6" y="-6" width="172" height="136" rx="6" fill="#000" opacity="0.14" /><rect x="-12" y="-12" width="172" height="136" rx="6" fill="#fff" /><rect width="148" height="112" fill="url(#bbSky)" />
-            <circle cx="118" cy="26" r="15" fill="#fde047" /><path d="M 0 112 V 84 Q 36 60 76 84 T 148 78 V 112 Z" fill="#65a30d" /><path d="M 30 112 V 78" stroke="#78350f" strokeWidth="7" /><circle cx="30" cy="64" r="22" fill="#4d7c0f" /><circle cx="22" cy="56" r="10" fill="#84cc16" opacity="0.6" />
-            <path d="M 74 0 V 112 M 0 56 H 148" stroke="#fff" strokeWidth="6" /><path d="M -18 -18 C -6 30 -8 80 -26 128 H 4 C 12 80 10 30 16 -18 Z M 166 -18 C 154 30 156 80 174 128 H 144 C 136 80 138 30 132 -18 Z" fill="#fb7185" stroke="#be123c" strokeOpacity="0.35" strokeWidth="2" /><rect x="-32" y="-24" width="212" height="10" rx="5" fill="#92400e" />
-          </g>
           <g transform={`translate(${left ? 470 : 40} 96)`}><rect x="4" y="10" width="160" height="12" rx="2" fill="#000" opacity="0.16" /><path d="M 0 0 l 8 -6 h 152 l -8 6 Z" fill="#d9a066" /><rect width="152" height="12" rx="2" fill="#b5763a" />
             {[[14, 40, '#ef4444'], [30, 48, '#3b82f6'], [46, 36, '#f59e0b'], [60, 44, '#10b981']].map(([x, h, c]) => <g key={x}><rect x={x} y={-h} width="13" height={h} rx="2" fill={c} /><rect x={x} y={-h} width="13" height={h} rx="2" fill="url(#bbShade)" /><rect x={x + 2} y={-h + 7} width="9" height="3" fill="#fff" opacity="0.7" /></g>)}
             <path d="M 104 0 V -20 H 132 V 0 Z" fill="#ea580c" /><path d="M 100 -20 H 136 V -26 H 100 Z" fill="#c2410c" />{[-30, 0, 30].map(r => <path key={r} d="M 118 -26 q -8 -18 0 -34 q 8 16 0 34" fill="#16a34a" transform={`rotate(${r} 118 -26)`} />)}</g>
-          <rect y={FLOOR - 14} width={W} height="14" fill="#fffaf0" /><rect y={FLOOR - 3} width={W} height="4" fill="#c9a36a" />
-          <path d={`M 0 ${FLOOR} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#bbFloor)" />
-          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} ${FLOOR} L ${(i - 4) * 150 + 340} ${H}`} stroke="#6b3f1a" strokeOpacity="0.45" strokeWidth="2" />)}
-          <path d="M 250 236 L 398 236 L 470 430 L 180 430 Z" fill="url(#bbSun)" />
           <ellipse cx="330" cy="352" rx="304" ry="62" fill="#000" opacity="0.15" /><ellipse cx="330" cy="348" rx="300" ry="60" fill="#0d9488" /><ellipse cx="330" cy="348" rx="268" ry="50" fill="none" stroke="#99f6e4" strokeWidth="7" /><ellipse cx="330" cy="348" rx="226" ry="39" fill="#14b8a6" />
           {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={330 + Math.cos(i * 0.524) * 190} cy={348 + Math.sin(i * 0.524) * 30} r="5" fill="#ccfbf1" opacity="0.8" />)}
         </g>
@@ -104,6 +92,7 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }}>
           <ellipse cx={BX + BW / 2} cy={BB + 4} rx={BW * 0.56} ry="14" fill="#000" opacity="0.35" />
           <path d={`M ${BX + 10} ${BT - 26} L ${BX + 2} ${BT - 104} Q ${BX + 2} ${BT - 112} ${BX + 12} ${BT - 112} H ${BX + BW - 12} Q ${BX + BW - 2} ${BT - 112} ${BX + BW - 2} ${BT - 104} L ${BX + BW - 10} ${BT - 26} Z`} fill="#b45309" stroke="#451a03" strokeWidth="2.5" />
+          <path d={`M ${BX + 10} ${BT - 26} L ${BX + 2} ${BT - 104} Q ${BX + 2} ${BT - 112} ${BX + 12} ${BT - 112} H ${BX + BW - 12} Q ${BX + BW - 2} ${BT - 112} ${BX + BW - 2} ${BT - 104} L ${BX + BW - 10} ${BT - 26} Z`} fill={Art.fill.shade} />
           <path d={`M ${BX + 24} ${BT - 34} L ${BX + 18} ${BT - 98} H ${BX + BW - 18} L ${BX + BW - 24} ${BT - 34} Z`} fill="#92400e" />
           <path d={`M ${BX} ${BT} L ${BX + 10} ${BT - 28} H ${BX + BW - 10} L ${BX + BW} ${BT} Z`} fill="#3b1d06" />
           <path d={`M ${BX + 10} ${BT - 28} H ${BX + BW - 10}`} stroke="#d97706" strokeWidth="4" />
@@ -117,6 +106,8 @@ function Display({ params, lumina }) {
           <rect x={BX - 5} y={BT - 6} width={BW + 10} height="13" rx="5" fill="#f59e0b" stroke="#451a03" strokeWidth="2" /><rect x={BX} y={BT - 4} width={BW} height="3" rx="1.5" fill="#fef3c7" opacity="0.8" />
         </g>
         {order.filter(i => !at[i].in || (drag && drag.i === i)).map(toyEl)}
+        {land && <Art.Burst x={land.x} y={land.y} kind="dust" play={land.n} size={1.3} />}
+        </Art.Scene>
       </svg>
     </Panel>
   );

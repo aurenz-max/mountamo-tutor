@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // mud. Whichever it is, it stamps beside the print and steps aside, so its own print lies next to the first one.
   // params.print: whose print is in the mud. params.animals: who can be dragged. Kinds: 'rex' (three long toes), 'baby'
   // (the same foot, small), 'neck' (a long-neck, big round foot), 'duck' (a small webbed foot).
+  // It stands in the kit's Art.Scene (a meadow by day, a volcano behind); every stamp splashes mud, whoever stamps.
   const W = 680, H = 456, HZ = 112, MUD = 286;
   const NAMES = { rex: 'big T. rex', baby: 'baby T. rex', neck: 'long-neck dinosaur', duck: 'duck' };
   const MARK = { rex: 'a big print with three long toes', baby: 'a small print with three long toes', neck: 'a big round print', duck: 'a small webbed print' };
@@ -81,23 +82,23 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="wfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f0a35e" /><stop offset="1" stopColor="#fdeac0" /></linearGradient>
           <linearGradient id="wfMud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d5430" /><stop offset="1" stopColor="#9c6c40" /></linearGradient>
           <linearGradient id="wfShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.3" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.36" /></linearGradient>
-          <linearGradient id="wfJungle" x1="0" y1="0" x2="0" y2="1"><stop offset="0.6" stopColor="#6f9a4e" /><stop offset="1" stopColor="#34552c" /></linearGradient><linearGradient id="wfRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8d9a6b" /><stop offset="1" stopColor="#55603f" /></linearGradient>
+<linearGradient id="wfRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8d9a6b" /><stop offset="1" stopColor="#55603f" /></linearGradient>
           <clipPath id="wfClip"><rect width={W} height={MUD + 4} rx="14" /></clipPath>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#wfJungle)" />
+        <Art.Scene w={W} h={H} place="meadow" ground={HZ + 4} decor={false} life={false} sun={{ x: 150, y: 52 }} clouds={1}>
+        <rect y={MUD} width={W} height={H - MUD} fill="#14532d" opacity="0.5" style={{ pointerEvents: 'none' }} />
         <g clipPath="url(#wfClip)" style={{ pointerEvents: 'none' }} transform={`translate(0 ${shake})`}>
-          <rect width={W} height={HZ + 30} fill="url(#wfSky)" /><circle cx="150" cy="54" r="26" fill="#fff7d6" opacity="0.9" />
-          <path d="M 380 118 L 470 34 H 510 L 606 118 Z" fill="#7c5a56" /><path d="M 470 34 H 510 L 530 56 L 506 50 L 494 66 L 482 50 L 456 48 Z" fill="#dc2626" /><g fill="#6b6460" opacity="0.8"><circle cx="486" cy="20" r="14" /><circle cx="506" cy="8" r="18" /><circle cx="532" cy="4" r="14" /></g>
-          <path d="M 0 118 Q 90 78 190 108 T 400 104 T 680 98 V 150 H 0 Z" fill="#5d8a45" />
-          <rect y={HZ} width={W} height={MUD - HZ + 10} fill="url(#wfMud)" /><path d={`M 0 ${HZ} Q 60 ${HZ - 12} 120 ${HZ} T 240 ${HZ} T 360 ${HZ} T 480 ${HZ} T 600 ${HZ} T 720 ${HZ} V ${HZ + 8} H 0 Z`} fill="#4d7a38" />
+          <path d="M 380 118 L 470 34 H 510 L 606 118 Z" fill="#7c5a56" /><path d="M 380 118 L 470 34 H 510 L 606 118 Z" fill={Art.fill.shade} /><path d="M 470 34 L 440 118 H 400 Z" fill="#000" opacity="0.12" /><path d="M 470 34 H 510 L 530 56 L 506 50 L 494 66 L 482 50 L 456 48 Z" fill="#dc2626" /><g fill="#6b6460" opacity="0.8"><circle cx="486" cy="20" r="14" /><circle cx="506" cy="8" r="18" /><circle cx="532" cy="4" r="14" /></g>
+          <rect y={HZ} width={W} height={MUD - HZ + 10} fill="url(#wfMud)" /><rect y={HZ} width={W} height={MUD - HZ + 10} fill={Art.fill.soil} opacity="0.35" /><rect y={MUD + 4} width={W} height="8" fill="#000" opacity="0.18" filter={Art.filter.soft} /><path d={`M 0 ${HZ} Q 60 ${HZ - 12} 120 ${HZ} T 240 ${HZ} T 360 ${HZ} T 480 ${HZ} T 600 ${HZ} T 720 ${HZ} V ${HZ + 8} H 0 Z`} fill="#4d7a38" />
           {[[90, 250, 70, 10], [430, 150, 80, 9], [610, 262, 66, 9], [300, 270, 60, 7]].map(([x, y, rx, ry]) => <g key={x}><ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#6a4525" /><ellipse cx={x - 8} cy={y - 2} rx={rx * 0.6} ry={ry * 0.4} fill="#d8b98c" opacity="0.4" /></g>)}
           {[34, 640].map((x, i) => <g key={x}><path d={`M ${x - 9} ${HZ + 14} Q ${x - 2 + i * 6} 60 ${x - 4} 6 H ${x + 10} Q ${x + 6} 60 ${x + 13} ${HZ + 14} Z`} fill="#7a4f2a" stroke="#422a14" strokeWidth="1.500" />{[20, 44, 68, 92].map(y => <path key={y} d={`M ${x - 5} ${y} q 8 5 15 0`} stroke="#422a14" strokeWidth="2" fill="none" />)}{[-150, -115, -75, -35, 0].map(r => <path key={r} transform={`translate(${x + 3} 8) rotate(${r})`} d="M 0 0 Q 44 -24 78 6 Q 40 -8 0 0 Z" fill={r % 2 ? '#15803d' : '#22a04f'} />)}</g>)}
           {printAt(print, 168, PY, 1)}
           {on && t > 420 && printAt(on.k, OWN, PY, 1)}
+          {on && <Art.Shadow x={ax} y={MUD - 24} w={110 - Math.min(60, -up)} />}
           {on && <g transform={`translate(${ax} ${MUD - 26 + up})`}>{body(on.k)}</g>}
+          <Art.Burst x={OWN} y={PY + 10} kind="splash" color="#6a4525" play={on && t > 420 ? on.t0 : null} />
         </g>
         <rect id="mud" y={HZ} width={W} height={MUD - HZ} fill="transparent" style={{ pointerEvents: 'none' }} />
         {animals.map((k, i) => { const a = ANIMAL[k], away = (on && on.k === k) || (drag && drag.k === k), s = k === 'baby' ? 1 : Math.min(1, 150 / (a.w * a.s), 124 / (a.h * a.s)); return <g key={k} id={'animal-' + k} onPointerDown={e => grab(k, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
@@ -105,7 +106,9 @@ function Display({ params, lumina }) {
           <g style={{ pointerEvents: 'none' }}>{fern(tx(i) - TW / 2 + 30, H - 18, 0.8, 1)}{fern(tx(i) + TW / 2 - 30, H - 16, 0.8, -1)}<path d={`M ${tx(i) - TW / 2 + 12} ${H - 4} Q ${tx(i) - TW / 2 + 8} ${H - 34} ${tx(i) - TW / 2 + 46} ${H - 36} H ${tx(i) + TW / 2 - 46} Q ${tx(i) + TW / 2 - 8} ${H - 34} ${tx(i) + TW / 2 - 12} ${H - 4} Z`} fill="url(#wfRock)" stroke="#2c3520" strokeWidth="2" /><path d={`M ${tx(i) - TW / 2 + 34} ${H - 32} H ${tx(i) + TW / 2 - 34}`} stroke="#b9c78f" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
             {!away && <g transform={`translate(${tx(i)} ${H - 30}) scale(${s})`}>{body(k)}</g>}</g>
         </g>; })}
+        {drag && <Art.Shadow x={drag.x} y={drag.y + ANIMAL[drag.k].h * ANIMAL[drag.k].s * 0.45 + 6} w={90} />}
         {drag && <g style={{ pointerEvents: 'none' }} transform={`translate(${drag.x} ${drag.y + ANIMAL[drag.k].h * ANIMAL[drag.k].s * 0.45}) scale(${ANIMAL[drag.k].s < 0.7 ? 1 : 0.8})`}>{body(drag.k)}</g>}
+        </Art.Scene>
       </svg>
     </Panel>
   );
