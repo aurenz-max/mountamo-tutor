@@ -160,11 +160,11 @@ audit (la-k):
 
 | Entry | Covers | Fills |
 |---|---|---|
-| `short-a-words` (van jam yak wag cab) | Encode CVC short a | CVC Speller, per vowel |
-| `short-e-words` (web jet vet ten leg) | Encode CVC short e | same |
-| `short-i-words` (zip wig kid six quiz) | Encode CVC short i | same |
-| `short-o-words` (fox mop hog jog cot) | Encode CVC short o | same |
-| `short-u-words` (bug cup mud rug hut) | Encode CVC short u | same |
+| `short-a-words` (van jam cab rat yam) | Encode CVC short a | CVC Speller, per vowel |
+| `short-e-words` (web jet leg bed pen) | Encode CVC short e | same |
+| `short-i-words` (zip kid six pig pin) | Encode CVC short i | same |
+| `short-o-words` (fox mop log box pot) | Encode CVC short o | same |
+| `short-u-words` (sun bug cup hut nut) | Encode CVC short u | same |
 | `vowel-sort` | medial sound | CVC Speller `word_sort` |
 | `long-or-short` | LA001-03-C | the audit's open long/short family |
 | `case-jars` | Letter Groups 1-4, LA001-03-A | Letter Spotter `match_it`, all 26 letters |
@@ -177,3 +177,15 @@ audit (la-k):
 
 The five short-vowel canvases together spell every consonant and qu (b c d f g h j k l m n p qu r s t v w x y z). The
 three letter canvases each give one problem per curriculum letter group, so each covers all 26 letters.
+
+## Built (12-21)
+
+`short-a-words` to `short-u-words` are built on the word ladder's letter mat (5 problems each: vowel given, exact
+letters, a wrong vowel in the bin, red vowels taken away, a bigger bin). All five pass `canvas-check` 5/5 and sit in
+the pilot tier. Words were changed from the hopper draft to ones with a clear picture: together they spell every
+consonant except q (qu needs two letters in one place; `all-letter-post` carries it). `zip` is drawn as the
+zipper-mouth face, the weakest picture; a tap says its name.
+
+Not in play days: play days take only canvases that serve PK (`isPreschoolCanvas`), and spelling a whole CVC word is a
+K skill, like the ladder rungs after Finish the Word. `case-jars`, `all-letter-post` and `trace-every-letter` are the
+hopper entries that could serve PK and go into play days once built.

@@ -1,0 +1,280 @@
+{
+ "id": "short-e-words",
+ "title": "Short E Words",
+ "request": {
+  "topic": "Phonics: spelling CVC words with one short vowel",
+  "grade": "kindergarten to grade 1",
+  "objective": "Encode CVC words with short 'e': hear (or see) the picture's word and spell it with letter tiles"
+ },
+ "from": "qa/canvas/hopper entry short-e-words (la-k:...zmdv6z9zk), written by Claude Code (no model call) on the word ladder's shared letter mat, USER 2026-12-21",
+ "program": "program.tsx",
+ "polish": [
+  "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant (qu is left to all-letter-post: the mat holds one letter per place)."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "short e in the middle of a CVC word",
+  "summary": "Spell three-letter words with the short e sound (web, jet, leg, bed, pen) by dragging letter tiles onto a word mat: first the middle e is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
+ },
+ "problems": [
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "web"
+     ]
+    },
+    "letters": "wb",
+    "frame": "_e_"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "ask": "Finish the picture's word.",
+   "goal": "The mat reads web.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-w",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-b",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-b",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-w",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes bew: the letters in the wrong order, last sound first."
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "jet"
+     ]
+    },
+    "letters": "tje",
+    "frame": "___"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "ask": "Make the picture's word.",
+   "goal": "The mat reads jet.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-j",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-e",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-t",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-t",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-e",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-j",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes tej: the letters in the wrong order, last sound first."
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "leg"
+     ]
+    },
+    "letters": "gleai",
+    "frame": "___"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "ask": "Make the picture's word.",
+   "goal": "The mat reads leg.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-l",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-e",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-g",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-l",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-i",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-g",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes lig: the middle sound wrong."
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "bed"
+     ]
+    },
+    "letters": "dbeau",
+    "frame": "___",
+    "vowels": false
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "ask": "Make the word for this picture.",
+   "goal": "The mat reads bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-b",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-e",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-d",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-b",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-d",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes bad: the middle sound wrong."
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "pen"
+     ]
+    },
+    "letters": "npeaib",
+    "frame": "___",
+    "vowels": false
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "ask": "Make the word for this picture.",
+   "goal": "The mat reads pen.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-p",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-e",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-n",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-p",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-i",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-n",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes pin: the middle sound wrong."
+  }
+ ]
+}
