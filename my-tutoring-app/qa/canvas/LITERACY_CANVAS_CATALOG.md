@@ -193,7 +193,7 @@ hopper entries that could serve PK and go into play days once built.
 `vowel-sort` and `all-letter-post` are built on one mailbox program widened from Letter Post (up to 7 boxes and 14
 parcels; a box can accept a list, so cat and kite go in c or k). Both pass `canvas-check` 5/5, pilot tier.
 
-- `vowel-sort` (K-1): two boxes up to all five vowels, words sharing first or last sounds, then printed words only.
+- `vowel-sort` (K-1): two boxes up to all five vowels, words sharing first or last sounds, then 8 pictures across all five with the close e and i pair. (A printed-words last problem was dropped: a child could match the letter by sight without hearing the vowel.)
 - `all-letter-post` (PK-K): one problem per letter group (s a t i p n; c k e h r m d; g o u l f b; j z w v y qu),
   then b d p g look-alikes. Every letter sound except x, which no common picture word starts with; x is spelled in
   six, fox and box. It is in play days through `SESSION_NEW` on Letter Board Day; a play day shows 4 problems, which
@@ -202,3 +202,10 @@ parcels; a box can accept a list, so cat and kite go in c or k). Both pass `canv
 With these, CVC Speller's four modes all have canvases (spell_word and fill_vowel: the short-vowel canvases and the
 ladder; make_word: make-a-word; word_sort: vowel-sort). Its retirement still runs the queue's gates: Chris plays
 them, they are promoted, and `canvas-manifest-bench` places them on its objectives.
+
+`case-jars` (PK-K) is built on the same mailbox program, drawn as jars: small letters (printed parcels) go into the
+jar of their capital, one letter group per problem (all 26 pairs), with a d that has no jar on the G O U L F B round
+and a b d p q round last. `canvas-check` 5/5, pilot tier; in play days through `SESSION_NEW` on Birthday Day.
+With it, Letter Spotter's `match_it` has a full-alphabet canvas. Still to build: `trace-every-letter` (needs stroke
+templates for all 26 letters; Letter Trails has 5), `long-or-short`, `pick-the-path`, `three-beat-word`,
+`blend-tiles`, `ed-press`.
