@@ -56,15 +56,17 @@ function Display({ params, lumina }) {
 
   const parcel = (p, x, y, s) => {
     const on = pick === p.k;
-    const wide = words && p.name.length > 2 ? s * 1.25 : s;
+    const wide = words && !nameBig ? s * 1.25 : s;
     return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>
       <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx="8" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />
       {words
-        ? <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={p.name.length <= 2 ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight="700" fill="#fef3c7" style={{ pointerEvents: 'none', fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{p.name}</text>
+        ? <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={nameBig ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight="700" fill="#fef3c7" style={{ pointerEvents: 'none', fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{p.name}</text>
         : <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}
     </g>;
   };
 
+  // One print size for every printed parcel in a problem, so a short word never stands out by size.
+  const nameBig = parcels.every((q) => !q.name || q.name.length <= 2);
   return (
     <Panel title="Long or Short" caption={words ? 'Tap a word, then a mailbox. Tap a posted word, then the sack, to take it back.' : 'Tap a parcel to hear it, then tap a mailbox. Tap a posted parcel, then the sack, to take it back.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
