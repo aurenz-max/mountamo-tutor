@@ -12,6 +12,7 @@ import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, getPlayDay, oneCanvasPl
 import { buildPlayDayBrief, buildPlayDayManifest } from './play-day-manifest';
 import { BAR, CANVAS_MOTOR, MOTOR_LADDER, type MotorStep } from './playMotor';
 import { CANVAS_NUMBER, NUMBER_LADDER, type NumberStep } from './playSteps';
+import { SESSION_NEW } from './playSessions';
 import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDayProgress';
 
 const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention', 'Building'];
@@ -44,7 +45,8 @@ describe('play days', () => {
       expect(met.has(d.canvases[1]), `${d.title}: the middle canvas is new`).toBe(false);
       d.canvases.forEach(id => met.add(id));
     }
-    expect(Object.keys(PLAY_CANVASES).filter(id => !met.has(id))).toEqual([]);
+    // A session brings in the rest (`playSessions.test.ts`).
+    expect(Object.keys(PLAY_CANVASES).filter(id => !met.has(id) && !SESSION_NEW[id])).toEqual([]);
   });
 
   it('rests a canvas before it comes back', () => {
