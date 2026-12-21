@@ -13,6 +13,7 @@ function Display({ params, lumina }) {
   const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};
   const basket = params.basket === true;
   const words = params.words === true;
+  const boxLen = Math.max(...boxes.map(x => x.length)); // one label size for every box
 
   const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));
   const [pick, setPick] = useState(null);
@@ -77,7 +78,7 @@ function Display({ params, lumina }) {
             <rect x={x + BW / 2 - 6} y={BY + BH - 30} width="12" height="30" fill="#475569" />
             <rect style={{ cursor: 'pointer' }} id={'box-' + b} x={x} y={BY} width={BW} height={BH - 30} rx="14" fill="#1d4ed8" stroke="#93c5fd" strokeWidth="2.5" />
             <rect x={x + 8} y={BY + 10} width={BW - 16} height="64" rx="10" fill="#f8fafc" />
-            <text x={x + BW / 2} y={BY + 44} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(50, (BW - 16) * (b.length > 1 ? Math.min(0.5, 1.5 / b.length) : 0.8))} fontWeight="700" fill="#0f172a" style={{ fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{b}</text>
+            <text x={x + BW / 2} y={BY + 44} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(50, (BW - 16) * (boxLen > 1 ? Math.min(0.5, 1.5 / boxLen) : 0.8))} fontWeight="700" fill="#0f172a" style={{ fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{b}</text>
             <rect x={x + 14} y={BY + 86} width={BW - 28} height="7" rx="3.5" fill="#0f172a" />
           </g>;
         })}

@@ -21,9 +21,10 @@
   },
   "polish": [
     "Built from the hopper entry to give Spatial Path a canvas (substitution queue R3). Every route ends at the same tree, so only the way it passes each thing can be right.",
-    "Side view for over and under, a map from above for through, across and around (around on either side counts).",
-    "Each route has a paw flag where it differs from every other route, so each flag is its own tap target.",
-    "Shown only. The ask says the position word: understanding it is the skill."
+    "Side view for over, under and through a hollow log, a map from above for through, across and around (around on either side counts).",
+    "Each route has a paw flag (the only thing to tap) where it differs from every other route, so each flag is its own tap target.",
+    "Shown only. The ask says the position word: understanding it is the skill.",
+    "Eval heal 12-21: the wide invisible tap line on each trail was removed (flags are the controls); every problem now has 3 routes or more (through a hollow log added; the bridge problem became over the log, then under the bridge)."
   ],
   "problems": [
     {
@@ -44,6 +45,12 @@
             "via": [
               "over"
             ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "through"
+            ]
           }
         ],
         "want": [
@@ -56,7 +63,7 @@
       },
       "ask": "The rabbit wants to hop over the log to get to the tree. Tap the path that goes over the log.",
       "goal": "The path that goes over the log is chosen.",
-      "missIs": "Picks the path under the log.",
+      "missIs": "Picks the path through the hollow log.",
       "proof": [
         {
           "do": "click",
@@ -66,7 +73,7 @@
       "miss": [
         {
           "do": "click",
-          "target": "#route-a"
+          "target": "#route-c"
         }
       ]
     },
@@ -174,23 +181,34 @@
       "params": {
         "view": "side",
         "things": [
+          "log",
           "bridge"
         ],
         "routes": [
           {
             "id": "a",
             "via": [
-              "over"
+              "over",
+              "under"
             ]
           },
           {
             "id": "b",
             "via": [
-              "under"
+              "under",
+              "over"
+            ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "through",
+              "over"
             ]
           }
         ],
         "want": [
+          "over",
           "under"
         ]
       },
@@ -198,19 +216,19 @@
         "support": "none",
         "case": "tempting"
       },
-      "ask": "The rabbit wants to go under the bridge. Tap the path that goes under it.",
-      "goal": "The path under the bridge is chosen.",
-      "missIs": "Picks the path over the bridge, the usual way across.",
+      "ask": "The rabbit hops over the log, then goes under the bridge. Tap that path.",
+      "goal": "The path over the log and then under the bridge is chosen.",
+      "missIs": "Picks under the log and over the bridge: swaps the two words.",
       "proof": [
         {
           "do": "click",
-          "target": "#route-b"
+          "target": "#route-a"
         }
       ],
       "miss": [
         {
           "do": "click",
-          "target": "#route-a"
+          "target": "#route-b"
         }
       ]
     },
