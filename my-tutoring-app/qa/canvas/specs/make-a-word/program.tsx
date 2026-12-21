@@ -8,13 +8,17 @@ function Display({ params, lumina }) {
   //   { starts: 'sun' }              any real word that starts with the first sound of sun, not sun itself
   //   { real: true }                 any real word
   // params.letters: the bin, one tile per letter written (a letter written twice gives two tiles).
+  // params.frame: the mat, one character per place: '_' is an open place, a letter is fixed there and cannot move
+  //   ('_at': only the first letter is the child's; '_': one place, the first letter of a picture). Default '___'.
+  //   With fewer than three places, a picture's name is matched from its start (one place: its first letter).
   // params.start: a word already on the mat (the child changes it).
   // params.vowels: false draws every tile the same colour (by default the vowels are red, the class's own support).
   // Nothing on screen shows whether the word is right: no picture appears for a real word. The lesson's Check judges.
   const PIC = {
+    mug: '☕', pen: '🖊️', ten: '🔟', mop: '🧹', log: '🪵', jet: '✈️', bed: '🛏️', hen: '🐔', cup: '🥤', pig: '🐷',
     cat: '🐱', hat: '🎩', bat: '🦇', rat: '🐀', cap: '🧢', can: '🥫', pan: '🍳', fan: '🪭', van: '🚐',
-    sun: '☀️', bun: '🍞', bus: '🚌', bug: '🐛', cup: '🥤', pig: '🐷', dog: '🐶', fox: '🦊', box: '📦', bed: '🛏️',
-    hen: '🐔', net: '🥅', web: '🕸️', pot: '🍲', log: '🪵', mop: '🧹', jam: '🍓', map: '🗺️', pin: '📌', six: '6️⃣',
+    sun: '☀️', bun: '🍞', bus: '🚌', bug: '🐛', dog: '🐶', fox: '🦊', box: '📦',
+    net: '🥅', web: '🕸️', pot: '🍲', jam: '🍓', map: '🗺️', pin: '📌', six: '6️⃣',
   };
   // Real three-letter words a K to 1 child might make from a small bin. Used only to judge { rhymes, starts, real }.
   const WORDS = new Set((
@@ -33,25 +37,28 @@ function Display({ params, lumina }) {
   const vowels = params.vowels !== false;
   const letters = String(params.letters || 'chbat').toLowerCase().replace(/[^a-z]/g, '').slice(0, 10).split('');
   const start = String(params.start || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
+  const frame = String(params.frame || '___').toLowerCase().replace(/[^a-z_]/g, '').slice(0, 3) || '___';
 
-  const SLOTS = 3, CELL = 104, W = 680;
+  const SLOTS = frame.length, CELL = 104, W = 680;
+  const fixed = frame.split('').map((ch) => (ch === '_' ? '' : ch));
   const BX = (W - SLOTS * CELL) / 2, BY = 196;
   const parts = {};
   for (const l of letters) parts[l] = { w: 1, h: 1, count: (parts[l] ? parts[l].count : 0) + 1 };
   for (const l of start) if (!parts[l]) parts[l] = { w: 1, h: 1, count: 1 };
   const svgRef = useRef(null);
   const b = useBuild({
-    svgRef, board: { x: BX, y: BY, cols: SLOTS, rows: 1, cell: CELL }, parts, ground: 0, max: SLOTS, reach: 0.6,
-    start: start.split('').map((l, i) => ({ kind: l, col: i, row: 0 })),
+    svgRef, board: { x: BX, y: BY, cols: SLOTS, rows: 1, cell: CELL }, parts, ground: fixed.map((f) => (f ? 1 : 0)),
+    max: fixed.filter((f) => !f).length, reach: 0.6,
+    start: start.split('').map((l, i) => ({ kind: l, col: i, row: 0 })).filter((p) => !fixed[p.col]),
   });
-  const at = (c) => { const p = b.pieces.find((q) => q.col === c); return p ? p.kind : ''; };
+  const at = (c) => { if (fixed[c]) return fixed[c]; const p = b.pieces.find((q) => q.col === c); return p ? p.kind : ''; };
   const slots = Array.from({ length: SLOTS }, (_, c) => at(c));
   const word = slots.every(Boolean) ? slots.join('') : '';
   const VOWEL = /[aeiou]/;
 
   let met = false;
   if (word) {
-    if (pictures.length) met = pictures.includes(word);
+    if (pictures.length) met = pictures.some((p) => p.slice(0, SLOTS) === word);
     else if (want.rhymes) met = WORDS.has(word) && word !== ref && word.slice(1) === String(ref).slice(1);
     else if (want.starts) met = WORDS.has(word) && word !== ref && word[0] === String(ref)[0];
     else met = WORDS.has(word);
@@ -67,6 +74,7 @@ function Display({ params, lumina }) {
     lumina.scene({
       onTheMat: slots.map((l) => l || '_').join(' '),
       emptyPlaces: slots.filter((l) => !l).length,
+      ...(fixed.some(Boolean) ? { fixedOnTheMat: frame.split('').join(' ') } : {}),
       ...(pictures.length ? { pictures: pictures.join(', ') } : {}),
       ...(ref ? { wordShown: ref } : {}),
       ...(start ? { startedAs: start } : {}),
@@ -107,6 +115,7 @@ function Display({ params, lumina }) {
         {/* the word mat */}
         <rect x={BX - 18} y={BY - 16} width={SLOTS * CELL + 36} height={CELL + 32} rx="18" fill="#1e3a5f" stroke="#38bdf8" strokeWidth="2" />
         <rect {...b.board()} x={BX} y={BY} width={SLOTS * CELL} height={CELL} fill="transparent" />
+        {fixed.map((f, c) => f && <g key={'f' + c} style={{ pointerEvents: 'none' }}>{tile(f, BX + c * CELL + 6, BY + 6, CELL - 12)}</g>)}
         {slots.map((l, c) => (
           <rect key={c} id={`c${c}-0`} x={BX + c * CELL + 6} y={BY + 6} width={CELL - 12} height={CELL - 12} rx="14" fill="none"
             stroke="#7dd3fc" strokeWidth="3" strokeDasharray="8 6" opacity={l ? 0 : 0.8} style={{ pointerEvents: 'none' }} />
