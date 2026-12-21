@@ -1,0 +1,236 @@
+{
+  "id": "word-in-order",
+  "title": "Word in Order",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "kindergarten to grade 1",
+    "objective": "Build a picture's whole word from exactly its three letters, putting the sounds in order first to last."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "The bin holds only the word's own letters, mixed up, so the task is only the order of the sounds.",
+    "Each miss is a real ordering mistake: the word backwards, or first and last swapped."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "letters go in the order of the sounds",
+    "summary": "Only the three letters of the picture's word are in the bin, mixed up; drag them onto the mat in the order of the sounds. Step 5 of the word ladder: the first whole word."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "cat"
+          ]
+        },
+        "letters": "tac",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the picture's word with these letters.",
+      "goal": "The mat reads cat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Puts the letters in backwards: the sounds heard but not placed first to last."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "dog"
+          ]
+        },
+        "letters": "gdo",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the picture's word with these letters.",
+      "goal": "The mat reads dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-o",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-g",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-g",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-o",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Swaps the first and last letters."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "sun"
+          ]
+        },
+        "letters": "nus",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Make the word for this picture.",
+      "goal": "The mat reads sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-u",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-u",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Puts the letters in backwards."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "bed"
+          ]
+        },
+        "letters": "deb",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Make the word for this picture.",
+      "goal": "The mat reads bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-b",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-b",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Swaps b and d, the mirror letters, so the word reads backwards."
+    }
+  ]
+}
