@@ -1,0 +1,270 @@
+{
+  "id": "compound-workshop",
+  "title": "Word Workshop",
+  "request": {
+    "topic": "Compound words",
+    "grade": "grade 1 to grade 2",
+    "objective": "Make a compound word from two smaller words in the right order, and see that the parts carry the meaning (a sunflower is a flower; a toothbrush is a brush)"
+  },
+  "from": "qa/canvas/hopper/entries/fundamentals-literacy.json entry compound-workshop, written by Claude Code (no model call), LITERACY_ROADMAP LR-18",
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "1",
+      "2"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "two words join, the last names the thing",
+    "summary": "Join two word cards to make the word for a picture: sunflower, snowman, starfish, toothbrush, ladybug, with decoy words that fit one part."
+  },
+  "polish": [
+    "Built on Beat Builder's chunky letter mat (whole-word cards, two places). The hopper's saw-a-compound-apart step was left out: one program, one action.",
+    "Every decoy fits one part (rain for snow, hair for tooth, gold for lady), so the meaning of both parts decides.",
+    "Shown only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "sunflower"
+          ]
+        },
+        "tiles": [
+          "flower",
+          "fish",
+          "sun"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Join two word cards to make the word for the picture.",
+      "goal": "The mat reads sun + flower: sunflower.",
+      "missIs": "Puts the parts in the wrong order: flowersun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-sun",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-flower",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-flower",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-sun",
+          "to": "#c1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "snowman"
+          ]
+        },
+        "tiles": [
+          "rain",
+          "man",
+          "snow",
+          "ball"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Join two word cards to make the word for the picture.",
+      "goal": "The mat reads snow + man: snowman.",
+      "missIs": "Picks rain: any weather word for the first part.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-snow",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-man",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-rain",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-man",
+          "to": "#c1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "starfish"
+          ]
+        },
+        "tiles": [
+          "fish",
+          "sun",
+          "star",
+          "cake"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Join two word cards to make the word for the picture.",
+      "goal": "The mat reads star + fish: starfish.",
+      "missIs": "Puts the thing first: fishstar. The last word names what it is.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-star",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-fish",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-fish",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-star",
+          "to": "#c1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "toothbrush"
+          ]
+        },
+        "tiles": [
+          "brush",
+          "hair",
+          "tooth",
+          "paint"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "What is this? Join two word cards to make its name.",
+      "goal": "The mat reads tooth + brush: toothbrush.",
+      "missIs": "Picks hair: a brush, but not for teeth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tooth",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-brush",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-hair",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-brush",
+          "to": "#c1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "ladybug"
+          ]
+        },
+        "tiles": [
+          "bug",
+          "bee",
+          "lady",
+          "gold",
+          "fish"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Join two word cards to make the word for the picture.",
+      "goal": "The mat reads lady + bug: ladybug.",
+      "missIs": "Picks gold for the first part because the bug is shiny.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-lady",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bug",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-gold",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bug",
+          "to": "#c1-0"
+        }
+      ]
+    }
+  ]
+}
