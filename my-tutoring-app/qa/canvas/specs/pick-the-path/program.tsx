@@ -1,11 +1,11 @@
 function Display({ params, lumina }) {
   // Pick the Path: a position word names the shape of a route, not where it ends. Every route starts at the rabbit
   // and ends at the same tree, so only the way it passes each thing (over, under, through, around, across) can be
-  // right. The child taps a route's flag (or the trail itself); the rabbit hops along it.
+  // right. The child taps a route's paw flag; the rabbit hops along it.
   // params.view: 'side' (a ground line: over or under one thing) or 'top' (a map: through, across or around, one or
   //   two things in a row).
   // params.things: the things on the way, left to right: 'log', 'bridge' (side view); 'log', 'hill', 'pond' (top view).
-  // params.routes: [{ id, via: [one relation per thing] }]. Side: 'over', 'under'. Top: 'through' (log, hill),
+  // params.routes: [{ id, via: [one relation per thing] }]. Side: 'over', 'under', 'through' (a hollow log). Top: 'through' (log, hill),
   //   'across' (pond), 'around-n' or 'around-s' (around it, on the top or bottom side of the map).
   // params.want: the relations the sentence names, one per thing ('around' matches both around sides). Read by the
   //   goal only; never drawn or put in the scene.
@@ -26,7 +26,7 @@ function Display({ params, lumina }) {
 
   const W = 700, H = 400, SX = 70, EX = 630;
   const GY = view === 'side' ? 300 : 200;
-  const thingX = i => (things.length === 1 ? 350 : i === 0 ? 260 : 450);
+  const thingX = i => (things.length === 1 ? 350 : view === 'side' ? (i === 0 ? 230 : 480) : i === 0 ? 260 : 450);
   const COLORS = ['#f59e0b', '#ec4899', '#84cc16', '#a78bfa'];
 
   // Waypoints for one route, then a smooth curve through them.
@@ -36,6 +36,7 @@ function Display({ params, lumina }) {
       const x = thingX(i), v = r.via[i];
       if (view === 'side') {
         if (v === 'over') pts.push([x - 70, GY - 70], [x, t === 'bridge' ? 205 : 160], [x + 70, GY - 70]);
+        else if (v === 'through') pts.push([x - 120, GY - 53], [x, GY - 53], [x + 120, GY - 53]);
         else pts.push([x - 70, GY + 10], [x, GY + (t === 'bridge' ? 50 : 12)], [x + 70, GY + 10]);
       } else {
         if (v === 'around-n') pts.push([x - 60, 120], [x, 72], [x + 60, 120]);
@@ -96,6 +97,7 @@ function Display({ params, lumina }) {
         <circle cx={x - 60} cy={GY - 12} r="16" fill="#64748b" /><circle cx={x + 60} cy={GY - 12} r="16" fill="#64748b" />
         <rect x={x - 100} y={GY - 78} width={200} height={50} rx="25" fill="#92400e" stroke="#451a03" strokeWidth="3" />
         <ellipse cx={x + 100} cy={GY - 53} rx="10" ry="25" fill="#d6b37a" stroke="#451a03" strokeWidth="3" />
+        <ellipse cx={x + 100} cy={GY - 53} rx="5" ry="15" fill="#1c1917" />
       </g>;
     }
     if (t === 'pond') return <g key={i}>
@@ -123,7 +125,6 @@ function Display({ params, lumina }) {
           const d = curve(points(r)), on = chosen === r.id;
           return <g key={r.id}>
             <path ref={el => { pathRefs.current[r.id] = el; }} d={d} fill="none" stroke={COLORS[k]} strokeWidth={on ? 9 : 6} strokeDasharray={on ? undefined : '12 9'} strokeLinecap="round" opacity={chosen && !on ? 0.45 : 1} />
-            <path d={d} fill="none" stroke="transparent" strokeWidth="26" style={{ cursor: 'pointer' }} onClick={() => choose(r.id)} />
           </g>;
         })}
         {routes.map((r, k) => {
