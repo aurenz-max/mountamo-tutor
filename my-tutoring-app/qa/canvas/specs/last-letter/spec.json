@@ -1,0 +1,155 @@
+{
+  "id": "last-letter",
+  "title": "Last Letter",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "kindergarten to grade 1",
+    "objective": "Hear the last sound of a picture's name and add the letter for it to finish the word."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "The first two letters are fixed; the child adds the last one. Each bin makes other real words (cat, bug, dot, sub), so the miss is a real word that is not the picture."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "the last letter changes the word",
+    "summary": "The start of a word is on the mat (ca_, bu_, do_, su_); hear the picture's name and drag in the last letter. Step 3 of the word ladder: the last sound, which children hear less well than the first."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "cap"
+          ]
+        },
+        "letters": "tpn",
+        "frame": "ca_"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Add the last letter to make the picture's word.",
+      "goal": "The mat reads cap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes cat: the last sound not listened for."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "bus"
+          ]
+        },
+        "letters": "gsn",
+        "frame": "bu_"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Add the last letter to make the picture's word.",
+      "goal": "The mat reads bus.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-g",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes bug, another picture word that starts the same."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "dog"
+          ]
+        },
+        "letters": "tgl",
+        "frame": "do_"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Finish the word for this picture.",
+      "goal": "The mat reads dog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-g",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes dot: the last sound not listened for."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "sun"
+          ]
+        },
+        "letters": "bmn",
+        "frame": "su_"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Finish the word for this picture.",
+      "goal": "The mat reads sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-m",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes sum: m and n sound alike at the end."
+    }
+  ]
+}
