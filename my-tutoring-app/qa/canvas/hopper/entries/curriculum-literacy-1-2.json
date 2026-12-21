@@ -1,0 +1,199 @@
+[
+ {
+  "id": "noun-sort",
+  "title": "Noun Sort",
+  "modality": "place",
+  "grades": [
+   "1"
+  ],
+  "idea": "A noun names a person, a place or a thing, and a proper noun names one particular one with a capital letter.",
+  "hands": "Drag word cards (each with a small picture) into person, place and thing bins; a later problem sorts common against proper nouns.",
+  "draws": "Nearest is word-sorter, where the child says the group aloud and taps nothing. Here the cards are read and moved, so a non-speaker can do it and the sort stays on screen.",
+  "ladder": [
+   "Three bins with picture support: girl, park, kite",
+   "The same bins with no pictures",
+   "Common or proper: dog and Rex, city and Paris",
+   "Mixed: a place that is also proper (school, Lake Street)"
+  ],
+  "miss": "Puts a place where people are (school) under person, or a capitalised word under thing because it starts the sentence.",
+  "goal": "Every card in the bin its key names.",
+  "covers": [
+   "la-g1:G01"
+  ],
+  "nearest": "word-sorter (native), sentence-analyzer (native)",
+  "size": "S",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='70' width='66' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='43.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>person</text><rect x='87' y='70' width='66' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='120.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>place</text><rect x='164' y='70' width='66' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='197.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>thing</text><rect x='20' y='15' width='56' height='20' rx='4' fill='#f8fafc' stroke='#38bdf8' stroke-width='2'/><text x='48.0' y='29' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>girl</text><rect x='92' y='15' width='56' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='120.0' y='29' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>park</text><rect x='164' y='15' width='56' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='192.0' y='29' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>kite</text><rect x='56' y='40' width='56' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='84.0' y='54' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>Sam</text><rect x='128' y='40' width='56' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='156.0' y='54' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>school</text></svg>"
+ },
+ {
+  "id": "capital-fix",
+  "title": "Capital Fix",
+  "modality": "make",
+  "grades": [
+   "1",
+   "2"
+  ],
+  "idea": "A capital letter starts a sentence, a name, a day or month, and the word I.",
+  "hands": "Tap a small letter in a sentence to make it a capital; tap again to undo. Some small letters must stay small.",
+  "draws": "Nearest is case-jars (sorts letters by case). Here case depends on the word's job in a sentence.",
+  "ladder": [
+   "One sentence: start and I",
+   "Names of people and pets",
+   "Days and months",
+   "A short paragraph with a capital that must not be added (the dog, not The dog mid-sentence)"
+  ],
+  "miss": "Capitalises every noun, or misses the capital after a period.",
+  "goal": "The set of capitalised letters equals the key.",
+  "covers": [
+   "la-g1:G08"
+  ],
+  "nearest": "revision-workshop (native), case-jars (canvas)",
+  "size": "S",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='30' width='220' height='34' rx='6' fill='#f8fafc' stroke='none'/><text x='18' y='52' font-size='12' fill='#0f172a' stroke='none'>on monday i saw max.</text><rect x='16' y='38' width='14' height='18' rx='3' stroke='#38bdf8' stroke-width='2'/><rect x='70' y='100' width='100' height='30' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='120.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>tap a letter to make it a capital</text></svg>"
+ },
+ {
+  "id": "pronoun-swap",
+  "title": "Pronoun Swap",
+  "modality": "choose",
+  "grades": [
+   "1"
+  ],
+  "idea": "A pronoun stands for a noun and must match it: one or more, a boy, a girl or a thing.",
+  "hands": "A sentence with a named noun group outlined; drag the pronoun card onto it to replace it, and the sentence reads with the pronoun.",
+  "draws": "Nearest is sentence-builder (arranges tiles). Here one noun group is replaced, so number and gender are the whole task.",
+  "ladder": [
+   "One person: Sam to he, Mia to she",
+   "A thing: the ball to it",
+   "Two people: Mia and Ben to they",
+   "The speaker and a friend: Tom and I to we"
+  ],
+  "miss": "Uses he for Mia and Ben because Ben is a boy.",
+  "goal": "Each outlined noun group holds the pronoun the key names.",
+  "covers": [
+   "la-g1:G04"
+  ],
+  "nearest": "sentence-builder (native)",
+  "size": "S",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='25' width='220' height='34' rx='6' fill='#f8fafc' stroke='none'/><text x='18' y='47' font-size='12' fill='#0f172a' stroke='none'>Mia and Ben ran home.</text><rect x='16' y='32' width='76' height='20' rx='3' stroke='#94a3b8' stroke-dasharray='3 2'/><rect x='20' y='100' width='40' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='40.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>he</text><rect x='66' y='100' width='40' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='86.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>she</text><rect x='112' y='100' width='40' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='132.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>it</text><rect x='158' y='100' width='44' height='20' rx='4' fill='#f8fafc' stroke='#38bdf8' stroke-width='2'/><text x='180.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>they</text></svg>"
+ },
+ {
+  "id": "collective-corral",
+  "title": "Group Names",
+  "modality": "place",
+  "grades": [
+   "2"
+  ],
+  "idea": "A collective noun names a group as one: a flock of birds, a herd of cows, a school of fish.",
+  "hands": "Drag animal and thing cards into pens labelled with group names.",
+  "draws": "No catalog mode or canvas teaches collective nouns.",
+  "ladder": [
+   "Three groups with pictures",
+   "Four groups including a bunch of flowers",
+   "A group word used in a sentence: The ___ of fish swam away",
+   "One card that fits no pen"
+  ],
+  "miss": "Puts fish in the herd pen because they come in a group.",
+  "goal": "Every card in the pen its key names; the odd card left out.",
+  "covers": [
+   "la-g2:G01"
+  ],
+  "nearest": "word-sorter (native)",
+  "size": "S",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='70' width='66' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='43.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>a flock</text><rect x='87' y='70' width='66' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='120.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>a herd</text><rect x='164' y='70' width='66' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='197.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>a school</text><rect x='20' y='15' width='56' height='20' rx='4' fill='#f8fafc' stroke='#38bdf8' stroke-width='2'/><text x='48.0' y='29' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>birds</text><rect x='92' y='15' width='56' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='120.0' y='29' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>fish</text><rect x='164' y='15' width='56' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='192.0' y='29' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>cows</text></svg>"
+ },
+ {
+  "id": "mirror-words",
+  "title": "Mirror Words",
+  "modality": "choose",
+  "grades": [
+   "2"
+  ],
+  "idea": "A reflexive pronoun (myself, herself, themselves) points back to whoever did the action.",
+  "hands": "Finish each sentence by dragging the reflexive pronoun that matches who did it; a picture shows the person or people.",
+  "draws": "No mode or canvas for reflexive pronouns.",
+  "ladder": [
+   "I and myself",
+   "She and herself; he and himself",
+   "They and themselves",
+   "Mixed, with a sentence whose subject is two people"
+  ],
+  "miss": "Uses himself for a group of boys.",
+  "goal": "Each blank holds the pronoun that matches its subject.",
+  "covers": [
+   "la-g2:G03"
+  ],
+  "nearest": "sentence-builder (native)",
+  "size": "S",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='25' width='220' height='34' rx='6' fill='#f8fafc' stroke='none'/><text x='18' y='47' font-size='11' fill='#0f172a' stroke='none'>The girls painted ______.</text><rect x='14' y='100' width='50' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='39.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>myself</text><rect x='68' y='100' width='52' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='94.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>herself</text><rect x='124' y='100' width='48' height='20' rx='4' fill='#f8fafc' stroke='none' stroke-width='2'/><text x='148.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>himself</text><rect x='176' y='100' width='56' height='20' rx='4' fill='#f8fafc' stroke='#38bdf8' stroke-width='2'/><text x='204.0' y='114' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>themselves</text></svg>"
+ },
+ {
+  "id": "two-views",
+  "title": "Two Views",
+  "modality": "place",
+  "grades": [
+   "2"
+  ],
+  "idea": "Two characters can see the same event differently, and each thinks what fits who they are.",
+  "hands": "After a short story told from two sides, drag thought cards into each character's thought cloud.",
+  "draws": "character-web has no point-of-view mode; thought-bubble (K) shows one character's thought.",
+  "ladder": [
+   "Rain: the duck is glad, the cat is not",
+   "A race: winner and loser",
+   "A move to a new town: child and grandparent",
+   "A card both would think"
+  ],
+  "miss": "Gives both characters the same feeling as the narrator.",
+  "goal": "Each thought card is in the cloud its key names; a shared card sits between.",
+  "covers": [
+   "la-g2:T03"
+  ],
+  "nearest": "character-web (native), thought-bubble (canvas)",
+  "size": "S",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='45' cy='40' r='18' stroke='#e2e8f0'/><circle cx='195' cy='40' r='18' stroke='#e2e8f0'/><rect x='10' y='70' width='90' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='55.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>Fox thinks</text><rect x='140' y='70' width='90' height='60' rx='6' stroke='#e2e8f0' stroke-dasharray='4 3'/><text x='185.0' y='142' text-anchor='middle' font-size='9' fill='#94a3b8' stroke='none'>Crow thinks</text><rect x='80' y='10' width='80' height='20' rx='4' fill='#f8fafc' stroke='#38bdf8' stroke-width='2'/><text x='120.0' y='24' text-anchor='middle' font-size='10' fill='#0f172a' stroke='none'>the rain is great</text></svg>"
+ },
+ {
+  "id": "feature-finder",
+  "title": "Feature Finder",
+  "modality": "choose",
+  "grades": [
+   "2"
+  ],
+  "idea": "Text features (captions, bold words, headings, an index) tell a reader where a fact is without reading every word.",
+  "hands": "A question card and a page of an informational book; tap the feature that answers it, then the fact.",
+  "draws": "text-structure-analyzer names structures, not features; find-the-page uses page numbers only.",
+  "ladder": [
+   "A caption under a photo",
+   "A bold word and its meaning",
+   "A heading to pick the section",
+   "The index to find the page"
+  ],
+  "miss": "Reads from the top of the page and taps the first sentence with a matching word.",
+  "goal": "The tapped feature and fact equal the key.",
+  "covers": [
+   "la-g2:I02"
+  ],
+  "nearest": "text-structure-analyzer (native), find-the-page (canvas)",
+  "size": "M",
+  "subject": "literacy",
+  "lane": "curriculum",
+  "added": "2026-12-21",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='10' width='140' height='140' rx='6' stroke='#e2e8f0'/><rect x='20' y='20' width='60' height='40' stroke='#94a3b8'/><text x='20' y='72' font-size='8' fill='#94a3b8' stroke='none'>caption</text><text x='20' y='90' font-size='9' fill='#e2e8f0' stroke='none' font-weight='700'>bold word</text><text x='20' y='140' font-size='8' fill='#94a3b8' stroke='none'>index</text><rect x='160' y='40' width='70' height='36' rx='6' stroke='#38bdf8' stroke-width='2'/><text x='195' y='62' text-anchor='middle' font-size='9' fill='#e2e8f0' stroke='none'>question</text></svg>"
+ }
+]
