@@ -90,7 +90,8 @@ export interface PlayPlan {
 
 /** Today's canvases and runs for a play day, from the child's results. With no results it is the day as written. */
 export function planPlayDay(day: PlayDay, results: PlayResults, today: string): PlayPlan {
-  const review = day.canvases.length === 3 ? reviewFor(day, results, today) : undefined;
+  // Only a whole day, or its Numbers session, swaps its warm-up for a Number review.
+  const review = day.canvases.length === 3 && (!day.track || day.track === 'numbers') ? reviewFor(day, results, today) : undefined;
   const canvases = review ? [review, ...day.canvases.slice(1)] : [...day.canvases];
   const sets = Object.fromEntries(canvases.map(id => [id, id === review ? 'easy' as const : setFor(id, results)]));
   return { canvases, sets, ...(review ? { review } : {}) };
