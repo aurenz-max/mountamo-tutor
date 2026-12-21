@@ -4,5 +4,5 @@
  {"strand": "Gears and motion", "standard": "3-5-ETS1, 4-PS3", "1": [], "2": [["low-gear", "a big gear turns slowly but pulls hard"]], "3": [["gear-train", "each mesh turns the other way; teeth set the speed"]], "4": [], "5": []},
  {"strand": "Floating and materials", "standard": "2-PS1, 5-PS1", "1": [], "2": [["cargo-boat", "a boat floats when the water it pushes aside weighs as much as it; balance the load"]], "3": [], "4": [], "5": []},
  {"strand": "Electricity", "standard": "4-PS3-2, 4-PS3-4", "1": [], "2": [["bulb-board", "a closed loop lights a bulb; parallel bulbs stay bright; a switch on one branch"]], "3": [], "4": [["circuit-loop", "a switch opens and closes the one loop"], ["circuit-lab", "each bulb needs a complete loop; a bypass wire skips the switch"]], "5": []},
- {"strand": "Light and heat", "standard": "K-PS3-2, 1-PS4-3", "1": [["shade-shelter", "light travels straight, so shade moves with the sun"]], "2": [], "3": [], "4": [], "5": []}
+ {"strand": "Light and heat", "standard": "K-PS3-2, 1-PS4-3, 4-PS4-2", "1": [["shade-shelter", "light travels straight, so shade moves with the sun"]], "2": [], "3": [], "4": [["mirror-maze", "light leaves a mirror at the angle it came in at; plan the bounces"]], "5": []}
 ]

@@ -84,6 +84,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'leave-some': 'drag-to-one', 'fill-the-dump-truck': 'drag-to-one', 'pack-for-grandma': 'drag-to-one',
   'load-the-truck': 'drag-to-one', 'silly-soup': 'drag-to-one',
   // drag to the right one of a few places
+  'ice-pops': 'drag-to-choice', 'tree-through-the-year': 'drag-to-choice',
   'hungry-chicks': 'drag-to-choice', 'puppy-needs': 'drag-to-choice', 'bear-senses': 'drag-to-one',
   'puddle-jump': 'drag-to-choice', 'octopus-hide': 'drag-to-choice', 'where-is-kitty': 'drag-to-choice',
   'behind-the-tree': 'drag-to-choice', 'lunch-line': 'drag-to-choice', 'up-and-down': 'drag-to-choice',
@@ -99,7 +100,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-is-alone': 'drag-to-choice', 'make-it-right': 'drag-to-choice', 'toy-map': 'drag-to-choice',
   'hide-by-color': 'drag-to-choice',
   // drag to a choice of places, several times over (sorting)
-  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice',
+  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice', 'all-letter-post': 'tap', 'case-jars': 'tap',
   'first-sound-basket': 'drag-to-choice', 'big-and-little-letters': 'drag-to-choice', 'letter-board': 'drag-to-choice', 'fire-truck-each': 'drag-to-choice',
   'bone-for-each-dog': 'drag-to-choice', 'hard-hats': 'drag-to-choice', 'big-bed-small-bed': 'drag-to-choice', 'three-bears-beds': 'drag-to-choice',
   'boat-or-truck': 'drag-to-choice', 'oops-move-it': 'drag-to-choice', 'dino-bedtime': 'drag-to-choice', 'sock-baskets': 'drag-to-choice',
