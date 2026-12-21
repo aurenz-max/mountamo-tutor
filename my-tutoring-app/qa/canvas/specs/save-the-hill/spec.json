@@ -1,0 +1,482 @@
+{
+  "id": "save-the-hill",
+  "title": "Save the Hill",
+  "build": "open",
+  "request": {
+    "topic": "Erosion: how water and wind change the land, and ways to slow it",
+    "grade": "grade 2",
+    "objective": "Build something that keeps rain from washing a hill away and wind from blowing a dune onto a road, compare more than one solution (plants, rocks, logs laid as flat steps, a windbreak), and see why a solution fails."
+  },
+  "from": "written by Claude Code (no model call) for the earth and weather series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "An open build on the kit's useBuild: plants, rocks, logs and fences come from a bin, go anywhere on the land, and many builds are right. The goal reads what the build does: every step of the slope that faces the weather has something on its soil, or a windbreak two squares tall stands between the dune and the road. Never one layout.",
+    "Gravity is the kit's settleBlocks: a log laid across a step has nothing under its middle and slides off, so logs only hold as flat terraces. That is the third problem's lesson and the second problem's miss.",
+    "Rain and Wind are tests the child may skip (bar 11): rain cuts gullies in bare steps, washes mud to the bottom and tips the house when the step beside it is bare; wind carries sand past a low wall onto the road.",
+    "Strong look: layered soil with stones, grass on the hill, plants with roots, rocks with a shine, logs with end grain, a little house, a dune and a road with a bus, rain and blowing sand.",
+    "Each miss is a real idea: plant only at the bottom to catch the mud, a big log covers more, logs laid anywhere hold, and any wall stops the wind."
+  ],
+  "serves": {
+    "grades": [
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "covering land slows erosion",
+    "summary": "Build anything that saves the land from the weather: cover a hill's slope with plants and rocks so rain cannot wash it from under a house, work with only a few of each, lay logs as flat terraces on a long hill, and stop wind from blowing a dune onto a road with a fence or plants. Many builds are right. Comparing solutions that slow erosion by water and wind."
+  },
+  "problems": [
+    {
+      "params": {
+        "world": "hill",
+        "ground": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "parts": {
+          "plant": null,
+          "rock": null
+        }
+      },
+      "ask": "Rain is coming! Keep the hill under the house from washing away.",
+      "goal": "Every step of the slope has a plant or a rock on its soil, so no bare soil faces the rain.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c3-1",
+          "shot": "planted"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c1-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c2-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c3-1"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c1-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c2-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c3-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c4-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c5-0"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "hill",
+        "ground": [
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "parts": {
+          "plant": 2,
+          "rock": 2,
+          "log": null
+        }
+      },
+      "ask": "This hill is taller and the bin has only a few plants and rocks. Save the hill.",
+      "goal": "All four steps of the slope are covered by plants or rocks; a log laid across a step falls off.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-rock",
+          "to": "#c3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-rock",
+          "to": "#c4-1",
+          "shot": "covered"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c1-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c2-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c3-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c4-1"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c1-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c2-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c3-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c4-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c1-4",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plant",
+          "to": "#c4-1"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "hill",
+        "ground": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "parts": {
+          "log": 4,
+          "plant": 1
+        }
+      },
+      "ask": "Farmers lay logs as flat steps on a long hill. Use logs to save this one.",
+      "goal": "Each step edge is covered: logs lie flat on the terraces (or a plant holds one edge).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c1-4",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c3-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c5-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c7-1",
+          "ox": 22,
+          "shot": "terraced"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c2-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-log",
+            "to": "#c3-3",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-log",
+            "to": "#c5-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-log",
+            "to": "#c7-1",
+            "ox": 22
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-log",
+            "to": "#c1-4",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-log",
+            "to": "#c3-3",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-log",
+            "to": "#c5-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c8-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c2-4",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c4-3",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c6-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-log",
+          "to": "#c8-1",
+          "ox": 22
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    },
+    {
+      "params": {
+        "world": "dune",
+        "ground": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "parts": {
+          "fence": 2,
+          "plant": 2,
+          "rock": null
+        }
+      },
+      "ask": "Wind blows sand off the dune onto the road. Build something to stop it.",
+      "goal": "Either a windbreak at least two squares tall stands between the dune and the road, or plants and rocks cover every step of the dune.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-fence",
+          "to": "#c6-0",
+          "shot": "fence"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c1-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plant",
+            "to": "#c2-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c3-1"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-rock",
+            "to": "#c6-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-rock",
+          "to": "#c6-0"
+        },
+        {
+          "do": "click",
+          "target": "#test"
+        },
+        {
+          "do": "wait",
+          "ms": 2400
+        }
+      ]
+    }
+  ]
+}
