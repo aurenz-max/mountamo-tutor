@@ -2,6 +2,7 @@ function Display({ params, lumina }) {
   // What makes Bear jump? (preschool, age 3): try things and find out what each one does. A friend stands on a small
   // stage with three instruments in front. Each plays its own sound and makes the friend do one thing: jump, dance, spin
   // or sleep. The child tries them, then goes back to the one that was asked for. Every instrument always does the same.
+  // The stage stands in the kit's Art.Scene room at night; every instrument tapped sends up the same notes (Art.Burst).
   // params.friend: a Buddy kind. params.band: 3 of { toy: 'drum' | 'bell' | 'horn' | 'shaker', act: 'jump' | 'dance' |
   // 'spin' | 'sleep' | 'wave' }, left to right. params.want: the act asked for.
   const W = 680, H = 460, band = (Array.isArray(params.band) && params.band.length ? params.band : [{ toy: 'drum', act: 'jump' }, { toy: 'bell', act: 'sleep' }]).slice(0, 3);
@@ -21,14 +22,16 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="wjBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2c3a86" /><stop offset="1" stopColor="#7a5cb8" /></linearGradient><linearGradient id="wjCurtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e11d48" /><stop offset="1" stopColor="#9f1239" /></linearGradient><style>{'.wjHit{animation:wjHit .35s ease-out;transform-box:fill-box;transform-origin:50% 60%}@keyframes wjHit{0%{transform:scale(.86) rotate(-7deg)}50%{transform:scale(1.1) rotate(6deg)}100%{transform:none}}'}</style></defs>
+        <defs><linearGradient id="wjCurtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e11d48" /><stop offset="1" stopColor="#9f1239" /></linearGradient><style>{'.wjHit{animation:wjHit .35s ease-out;transform-box:fill-box;transform-origin:50% 60%}@keyframes wjHit{0%{transform:scale(.86) rotate(-7deg)}50%{transform:scale(1.1) rotate(6deg)}100%{transform:none}}'}</style></defs>
+        <Art.Scene w={W} h={H} place="room" time="night" ground={288} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#wjBack)" />{[[190, 70], [250, 120], [300, 52], [400, 60], [452, 124], [494, 74]].map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`} d="M 0 -11 L 3 -3 L 11 0 L 3 3 L 0 11 L -3 3 L -11 0 L -3 -3 Z" fill="#fde68a" opacity="0.75" />)}<path d="M 340 -10 L 190 292 H 490 Z" fill="#fff" opacity="0.13" />
+          {[[190, 70], [250, 120], [300, 52], [400, 60], [452, 124], [494, 74]].map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`} d="M 0 -11 L 3 -3 L 11 0 L 3 3 L 0 11 L -3 3 L -11 0 L -3 -3 Z" fill="#fde68a" opacity="0.75" />)}<path d="M 340 -10 L 190 292 H 490 Z" fill="#fff" opacity="0.13" />
           <path d="M 0 0 H 150 Q 138 130 84 170 Q 112 220 96 290 H 0 Z" fill="url(#wjCurtain)" /><path d="M 680 0 H 530 Q 542 130 596 170 Q 568 220 584 290 H 680 Z" fill="url(#wjCurtain)" />{[30, 66, 102, 578, 614, 650].map(x => <path key={x} d={`M ${x} 22 Q ${x + (x < 340 ? -4 : 4)} 160 ${x + (x < 340 ? -10 : 10)} 286`} stroke="#7a0b2b" strokeWidth="4" fill="none" opacity="0.5" />)}<path d="M 0 0 H 680 V 26 Q 637 50 595 26 T 510 26 T 425 26 T 340 26 T 255 26 T 170 26 T 85 26 T 0 26 Z" fill="#f43f5e" stroke="#9f1239" strokeWidth="3" />
-          <path d={`M 0 288 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#b87a42" /><path d="M 0 288 H 680" stroke="#7a4a1e" strokeWidth="5" />{[320, 356, 396, 434].map(y => <path key={y} d={`M 0 ${y} H 680`} stroke="#8f5c2c" strokeWidth="3" opacity="0.5" />)}<ellipse cx="340" cy="284" rx="118" ry="20" fill="#fde68a" opacity="0.55" />
+          <rect y="288" width={W} height={H - 288} fill={Art.fill.wood} opacity="0.55" /><path d="M 0 288 H 680" stroke="#7a4a1e" strokeWidth="5" /><Art.Glow x={340} y={292} r={96} color="#fde68a" /><ellipse cx="340" cy="290" rx="118" ry="20" fill="#fde68a" opacity="0.55" />
           <Buddy kind={params.friend} x={340} y={286} size={1.12} mood={hit.n ? 'happy' : 'calm'} act={last ? last.act : null} actKey={hit.n} />
         </g>
-        {band.map((b, i) => <g key={i} id={'toy-' + i} onClick={() => play(i)} style={{ cursor: 'pointer' }} transform={`translate(${W / 2 + (i - (band.length - 1) / 2) * 190} 380)`}><rect x="-84" y="-64" width="168" height="136" fill="transparent" /><ellipse cy="58" rx="62" ry="9" fill="#000" opacity="0.25" /><g key={hit.i === i ? hit.n : 'still'} className={hit.i === i ? 'wjHit' : ''}>{TOY[b.toy] || TOY.drum}</g></g>)}
+        {band.map((b, i) => <g key={i} id={'toy-' + i} onClick={() => play(i)} style={{ cursor: 'pointer' }} transform={`translate(${W / 2 + (i - (band.length - 1) / 2) * 190} 380)`}><rect x="-84" y="-64" width="168" height="136" fill="transparent" /><Art.Shadow x={0} y={58} w={128} /><g key={hit.i === i ? hit.n : 'still'} className={hit.i === i ? 'wjHit' : ''}>{TOY[b.toy] || TOY.drum}</g><Art.Burst x={0} y={-50} kind="notes" play={hit.i === i ? hit.n : 0} /></g>)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

@@ -1,7 +1,8 @@
 function Display({ params, lumina }) {
   // Who is sleeping (preschool, age 3): action words. Three friends on three rugs, each doing one thing. The child taps
   // the one who is doing what the tutor says; a lamp swings over and lights that rug. Another tap moves the lamp. The
-  // friends differ only in what they do (problem 4 also mixes the animals), so nothing but the action answers.
+  // friends differ only in what they do (problem 4 also mixes the animals), so nothing but the action answers. It stands
+  // in the kit's Art.Scene room at dusk; every tap wobbles the tapped friend (Art.Bounce), whoever it is.
   // params.friends: [{ does: 'sleep' | 'eat' | 'jump' | 'read' | 'wash' | 'cry', who: 'bunny' | 'bear' | 'cat' }].
   // params.ask: the action asked for.
   const W = 680, H = 440;
@@ -10,6 +11,7 @@ function Display({ params, lumina }) {
   const friends = (Array.isArray(params.friends) && params.friends.length ? params.friends : [{ does: 'eat' }, { does: 'sleep' }, { does: 'jump' }]).slice(0, 3).map(f => ({ does: SAY[f.does] ? f.does : 'sleep', who: COAT[f.who] ? f.who : 'bunny' }));
   const ask = params.ask || 'sleep';
   const [lit, setLit] = useState(null);
+  const [taps, setTaps] = useState(0);
   const X = i => 120 + i * 220, RUG = 360;
 
   useEffect(() => {
@@ -61,28 +63,24 @@ function Display({ params, lumina }) {
         <defs>
           <radialGradient id="wzBall" cx="0.38" cy="0.28" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient>
           <linearGradient id="wzShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.25" /></linearGradient>
-          <linearGradient id="wzWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c7d2fe" /><stop offset="1" stopColor="#dbe4ff" /></linearGradient>
           <linearGradient id="wzBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.9" /><stop offset="1" stopColor="#fef9c3" stopOpacity="0.25" /></linearGradient>
           <style>{`.wzJump{animation:wzJ 1.1s ease-in-out infinite}@keyframes wzJ{0%,100%{transform:translateY(8px)}50%{transform:translateY(-12px)}}.wzDream{animation:wzD 2.4s ease-in-out infinite}@keyframes wzD{0%,100%{transform:translateY(5px)}50%{transform:translateY(-5px)}}.wzDrop{animation:wzT 1.3s ease-in infinite}@keyframes wzT{0%{transform:translateY(-4px)}100%{transform:translateY(26px)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="room" time="dusk" ground={306} window={{ x: 414, y: 74, w: 74, h: 74 }}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#wzWall)" />
-          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={i * 60 + 22} cy={(i % 2) * 60 + 74} r="7" fill="#fff" opacity="0.45" />)}
-          <rect y="296" width={W} height="12" fill="#f8fafc" />
-          <path d={`M 0 306 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#b98a5a" />
-          {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} 306 L ${(i - 4) * 130 + 340} ${H}`} stroke="#6b3f1a" strokeOpacity="0.35" strokeWidth="2" />)}
-          {friends.map((_, i) => <g key={i}><ellipse cx={X(i)} cy={RUG + 4} rx="104" ry="30" fill="#000" opacity="0.18" /><ellipse cx={X(i)} cy={RUG} rx="102" ry="29" fill={RUGS[i]} /><ellipse cx={X(i)} cy={RUG} rx="84" ry="22" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="4" /></g>)}
+          {friends.map((_, i) => <Art.Rug key={i} x={X(i)} y={RUG} rx={102} ry={29} color={RUGS[i]} />)}
           {/* the lamp on its rail: the beam shows only over a chosen rug */}
-          <rect x="60" y="10" width="560" height="8" rx="4" fill="#64748b" />
+          <rect x="60" y="10" width="560" height="8" rx="4" fill="#64748b" /><rect x="60" y="10" width="560" height="8" rx="4" fill={Art.fill.metal} opacity="0.6" />
           <g style={{ transform: `translateX(${lit === null ? 230 : X(lit)}px)`, transition: 'transform .4s ease-out' }}>
             {lit !== null && <path d={`M -26 48 H 26 L 100 ${RUG} Q 0 ${RUG + 34} -100 ${RUG} Z`} fill="url(#wzBeam)" />}
+            {lit !== null && <Art.Glow x={0} y={54} r={50} color="#fde047" />}
             <path d="M 0 16 V 30" stroke="#334155" strokeWidth="6" /><path d="M -14 28 H 14 L 32 52 H -32 Z" fill="#334155" /><ellipse cy="52" rx="30" ry="6" fill={lit === null ? '#94a3b8' : '#fde047'} />
           </g>
         </g>
-        {friends.map((f, i) => <g key={i} id={'friend-' + i} onClick={() => setLit(i)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} ${RUG})`}>
-          <rect x="-104" y="-240" width="208" height="266" fill="transparent" /><g style={{ pointerEvents: 'none' }}>{scene(f)}</g>
+        {friends.map((f, i) => <g key={i} id={'friend-' + i} onClick={() => { setLit(i); setTaps(t => t + 1); }} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} ${RUG})`}>
+          <rect x="-104" y="-240" width="208" height="266" fill="transparent" /><g style={{ pointerEvents: 'none' }}><Art.Bounce play={lit === i ? taps : 0} kind="wobble">{scene(f)}</Art.Bounce></g>
         </g>)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

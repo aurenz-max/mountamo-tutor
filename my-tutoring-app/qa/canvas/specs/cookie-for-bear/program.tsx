@@ -37,13 +37,11 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...dnd.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Scene w={W} h={H} place="kitchen" ground={300} window={friends.some(f => f.y < 280 && Math.abs(f.x - 340) < 230) ? 110 : 340}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="#fde9c8" />
-          {Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 70 + 16} width="32" height="300" fill="#f5c98a" opacity="0.3" />)}
-          <path d={`M 0 300 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#c08552" />
-          {friends.filter(f => f.y < 280).map((f, i) => <rect key={i} x={f.x - 130} y={f.y} width="260" height="18" rx="6" fill="#92400e" />)}
+          {friends.filter(f => f.y < 280).map((f, i) => <g key={i}><Art.Shadow x={f.x} y={f.y + 24} w={240} h={6} /><rect x={f.x - 130} y={f.y} width="260" height="18" rx="6" fill={Art.fill.wood} /><rect x={f.x - 130} y={f.y} width="260" height="6" rx="3" fill="#fff" opacity="0.25" /></g>)}
           {friends.map((f, i) => <Buddy key={i} id={fids[i] + '-face'} kind={f.kind} x={f.x} y={f.y} size={0.85} mood={munch[fids[i]] ? 'happy' : 'calm'} act={munch[fids[i]] ? 'eat' : null} actKey={munch[fids[i]] || 0} />)}
+          {friends.map((f, i) => <Art.Burst key={'h' + i} x={f.x} y={f.y - 150} kind="hearts" play={munch[fids[i]] || 0} />)}
         </g>
         {friends.map((f, i) => <ellipse key={i} {...dnd.zone(fids[i])} id={fids[i] + "-plate"} cx={f.x} cy={f.y + 4} rx="92" ry="22" fill="#f8fafc" stroke={dnd.hover === fids[i] ? '#22d3ee' : '#94a3b8'} strokeWidth={dnd.hover === fids[i] ? 5 : 3} />)}
         {friends.map((f, i) => <rect key={'hit' + i} {...dnd.zone(fids[i])} id={fids[i]} x={f.x - 100} y={f.y - 170} width="200" height="160" fill="transparent" />)}
@@ -55,6 +53,7 @@ function Display({ params, lumina }) {
             {cookie()}
           </g>;
         })}
+        </Art.Scene>
       </svg>
     </Panel>
   );

@@ -3,7 +3,7 @@ function Display({ params, lumina }) {
   // song; tap the dance mat to make your friend dance. When the music stops (or, last, when Bear holds up the freeze
   // sign while the music goes on) the friend must stand still: a tap then makes the friend wobble. Listening, and
   // stopping on a signal (self-control); the tutor asks the child to dance and freeze too. The kit's useBeat,
-  // playNote and Buddy.
+  // playNote and Buddy, standing in the kit's Art.Scene (a room); the footprints hop and dust puffs on every dance tap.
   // params.parts: the song, in order: { play: ms } (music on) and { freeze: ms } (music off), or { sign: ms } (music on,
   // Bear shows the freeze sign). params.need: dance taps wanted in each part with music. params.friend: a Buddy kind.
   const W = 680, H = 450;
@@ -49,19 +49,30 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Freeze Dance" caption="Tap the radio to start. Tap the mat to dance.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="#fbcfe8" />
-        <rect y="330" width={W} height="120" rx="14" fill="#c084fc" />
+        <Art.Scene w={W} h={H} place="room" ground={330} wall="#fbcfe8" window={380}>
         {music && [0, 1, 2].map(k => <text key={k} x={120 + k * 30} y={80 - ((beat.count + k) % 3) * 14} fontSize="30" fill="#7c3aed" style={{ pointerEvents: 'none' }}>♪</text>)}
+        <g style={{ pointerEvents: 'none' }}>
+          <Art.Shadow x={125} y={244} w={210} h={6} />
+          <rect x="22" y="216" width="206" height="20" rx="6" fill={Art.fill.wood} />
+          <rect x="22" y="216" width="206" height="6" rx="3" fill="#fff" opacity="0.25" />
+          <rect x="40" y="236" width="14" height="94" fill={Art.fill.wood} /><rect x="196" y="236" width="14" height="94" fill={Art.fill.wood} />
+          <Art.Shadow x={125} y={332} w={200} />
+          <Art.Shadow x={380} y={334} w={170} />
+        </g>
         <g id="radio" onClick={start} style={{ cursor: 'pointer' }}>
-          <rect x="40" y="96" width="170" height="120" rx="18" fill="#f97316" stroke="#7c2d12" strokeWidth="5" />
-          <circle cx="90" cy="156" r="34" fill="#1e293b" /><circle cx="90" cy="156" r={music ? 16 + (beat.count % 2) * 6 : 14} fill="#475569" />
-          <rect x="140" y="126" width="50" height="16" rx="6" fill="#fde68a" /><rect x="140" y="160" width="50" height="34" rx="8" fill="#22c55e" stroke="#14532d" strokeWidth="3" />
-          <path d="M 70 96 L 110 60" stroke="#7c2d12" strokeWidth="5" strokeLinecap="round" />
+          <Art.Bounce play={phase === 0 ? 1 : 0} kind="hop">
+            <rect x="40" y="96" width="170" height="120" rx="18" fill="#f97316" stroke="#7c2d12" strokeWidth="5" />
+            <rect x="40" y="96" width="170" height="120" rx="18" fill={Art.fill.shade} />
+            <circle cx="90" cy="156" r="34" fill="#1e293b" /><circle cx="90" cy="156" r={music ? 16 + (beat.count % 2) * 6 : 14} fill="#475569" />
+            <circle cx="90" cy="156" r="34" fill={Art.fill.sheen} />
+            <rect x="140" y="126" width="50" height="16" rx="6" fill="#fde68a" /><rect x="140" y="160" width="50" height="34" rx="8" fill="#22c55e" stroke="#14532d" strokeWidth="3" />
+            <path d="M 70 96 L 110 60" stroke="#7c2d12" strokeWidth="5" strokeLinecap="round" />
+          </Art.Bounce>
         </g>
         <Buddy kind={friend} x={380} y={330} size={1.1} mood={wobbles && still ? 'surprised' : music ? 'happy' : 'calm'}
           act={still && wobbles ? 'shake' : music && n ? 'dance' : null} actKey={n} />
         <g style={{ pointerEvents: 'none', opacity: showSign ? 1 : 0, transition: 'opacity .2s' }}>
+          <Art.Shadow x={590} y={332} w={110} />
           <Buddy kind="bear" x={590} y={330} size={0.7} mood="calm" />
           <path d="M 548 250 V 170" stroke="#475569" strokeWidth="6" />
           <polygon points="548,96 572,106 582,130 572,154 548,164 524,154 514,130 524,106" fill="#3b82f6" stroke="#fff" strokeWidth="4" />
@@ -69,9 +80,16 @@ function Display({ params, lumina }) {
         </g>
         <g id="mat" onClick={dance} style={{ cursor: 'pointer' }}>
           <rect x="250" y="350" width="260" height="88" rx="18" fill="#fde047" stroke="#a16207" strokeWidth="5" />
-          <text x="330" y="410" fontSize="44" textAnchor="middle" style={{ pointerEvents: 'none' }}>👣</text>
-          <text x="430" y="410" fontSize="44" textAnchor="middle" style={{ pointerEvents: 'none' }}>👣</text>
+          <rect x="250" y="350" width="260" height="88" rx="18" fill={Art.fill.shade} />
         </g>
+        <g style={{ pointerEvents: 'none' }}>
+          <Art.Bounce play={n} kind="hop">
+            <text x="330" y="410" fontSize="44" textAnchor="middle">👣</text>
+            <text x="430" y="410" fontSize="44" textAnchor="middle">👣</text>
+          </Art.Bounce>
+        </g>
+        <Art.Burst x={380} y={420} kind="dust" play={n} />
+        </Art.Scene>
       </svg>
     </Panel>
   );

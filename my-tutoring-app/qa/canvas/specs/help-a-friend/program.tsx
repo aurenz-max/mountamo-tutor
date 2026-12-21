@@ -3,14 +3,15 @@ function Display({ params, lumina }) {
   // pictures show things Bear could do. The child taps one and Bear does it, large, beside Bunny; another tap changes it.
   // Bunny's face stays as it is whatever Bear does, so the child decides, not the screen.
   // params.why: 'knee' | 'cookie' | 'tower' | 'lost'. params.deeds: three of 'bandage' | 'share' | 'build' | 'hug' | 'laugh' |
-  // 'leave' | 'eat' | 'drum', left to right. params.helps: the one that helps.
+  // 'leave' | 'eat' | 'drum', left to right. params.helps: the one that helps. It stands in the kit's Art.Scene (a
+  // meadow with one tree); each card tap makes Bear hop and the card pop, the same for any card.
   const W = 680, H = 460;
   const SAY = { bandage: 'brings a bandage', share: 'gives half of the cookie', build: 'builds the tower again with Bunny', hug: 'gives a hug', laugh: 'points and laughs', leave: 'walks away', eat: 'eats all the cookies', drum: 'bangs a drum' };
   const WHY = { knee: 'Bunny fell and has a hurt knee', cookie: 'Bunny dropped a cookie in the mud', tower: "Bunny's block tower fell down", lost: "Bunny is crying because Mama went to work" };
   const why = WHY[params.why] ? params.why : 'knee';
   const deeds = Array.isArray(params.deeds) && params.deeds.length === 3 ? params.deeds : ['laugh', 'bandage', 'leave'];
   const helps = params.helps || 'bandage';
-  const [pick, setPick] = useState(null);
+  const [pick, setPick] = useState(null), [taps, setTaps] = useState(0);
 
   useEffect(() => {
     lumina.goal(pick !== null && deeds[pick] === helps);
@@ -53,23 +54,23 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <radialGradient id="hfBall" cx="0.38" cy="0.28" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient>
-          <linearGradient id="hfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9bd5f5" /><stop offset="1" stopColor="#e8f7ff" /></linearGradient>
         </defs>
+        <Art.Scene w={W} h={H} place="meadow" ground={204} decor={false} sun={{ x: 520, y: 60 }}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#hfSky)" />
-          <path d="M 0 176 Q 160 136 330 168 T 680 160 V 240 H 0 Z" fill="#b4dba0" /><g transform="translate(606 78)"><rect x="-9" y="40" width="18" height="66" fill="#92400e" /><circle cy="20" r="42" fill="#5fa052" /><circle cx="-28" cy="36" r="27" fill="#6cb05e" /><circle cx="28" cy="38" r="26" fill="#549547" /></g>
-          <path d={`M 0 204 H ${W} V 290 H 0 Z`} fill="#83bb6a" /><path d={`M 0 282 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#fde68a" /><path d={`M 0 282 H ${W}`} stroke="#d97706" strokeWidth="4" />
+          <Art.Tree x={612} y={228} s={0.8} kind="round" /><Art.Bush x={540} y={236} s={0.6} />
+          <path d={`M 0 282 H ${W} V ${H} H 0 Z`} fill="#fde68a" /><rect y="282" width={W} height={H - 282} fill={Art.fill.shade} opacity="0.5" /><path d={`M 0 282 H ${W}`} stroke="#d97706" strokeWidth="4" />
           {why === 'tower' && <g transform="translate(96 262)" stroke="#1e293b" strokeOpacity="0.5" strokeWidth="2"><rect x="-44" y="-30" width="34" height="34" rx="3" fill="#3b82f6" /><rect x="-2" y="-22" width="34" height="34" rx="3" fill="#facc15" transform="rotate(24 14 -6)" /><rect x="-66" y="-2" width="34" height="34" rx="3" fill="#ef4444" transform="rotate(-18 -50 14)" /></g>}
           {why === 'cookie' && <g transform="translate(112 264)"><ellipse rx="56" ry="13" fill="#78502c" /><ellipse cx="-12" cy="-3" rx="22" ry="5" fill="#a0744a" />{E('🍪', 6, -10, 44, 24)}</g>}
           {why === 'knee' && <g transform="translate(92 260)"><ellipse cy="10" rx="46" ry="8" fill="#000" opacity="0.2" /><path d="M -40 10 Q -42 -24 -10 -28 Q 34 -30 38 10 Z" fill="#94a3b8" stroke="#475569" strokeWidth="2.5" /></g>}
           {why === 'lost' && <g transform="translate(92 196)"><g transform="scale(.5)"><ellipse cy="-46" rx="38" ry="42" fill="#d6d3d1" stroke={grey} strokeWidth="4" /><circle cy="-116" r="43" fill="#d6d3d1" stroke={grey} strokeWidth="4" />{[-1, 1].map(s => <ellipse key={s} cx={s * 18} cy="-180" rx="13" ry="38" fill="#d6d3d1" stroke={grey} strokeWidth="4" transform={`rotate(${s * 10} ${s * 18} -150)`} />)}<circle cy="-24" r="13" fill="#fff" /></g>{E('👜', 30, -14, 34)}</g>}
-          <ellipse cx="232" cy="262" rx="62" ry="10" fill="#000" opacity="0.22" /><g id="bunny" transform="translate(232 262)">{bunny}</g>
-          <ellipse cx="408" cy="262" rx="66" ry="10" fill="#000" opacity="0.22" /><g id="bear" transform="translate(408 262)">{bear(pick === null ? null : deeds[pick])}</g>
+          <Art.Shadow x={232} y={262} w={130} /><g id="bunny" transform="translate(232 262)">{bunny}</g>
+          <Art.Shadow x={408} y={262} w={140} /><g id="bear" transform="translate(408 262)"><Art.Bounce play={taps} kind="hop">{bear(pick === null ? null : deeds[pick])}</Art.Bounce></g>
         </g>
-        {deeds.map((d, i) => <g key={d} id={'deed-' + d} onClick={() => setPick(i)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 372)`}>
-          <rect x="-98" y="-70" width="202" height="148" rx="16" fill="#000" opacity="0.2" /><rect x="-101" y="-76" width="202" height="148" rx="16" fill={pick === i ? '#e0e7ff' : '#fffdf5'} stroke={pick === i ? '#4338ca' : '#b45309'} strokeWidth={pick === i ? 7 : 3} />
-          <g style={{ pointerEvents: 'none' }} transform="translate(14 64) scale(.66)">{bear(d)}</g>
+        {deeds.map((d, i) => <g key={d} id={'deed-' + d} onClick={() => { setPick(i); setTaps(n => n + 1); }} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 372)`}>
+          <rect x="-98" y="-70" width="202" height="148" rx="16" fill="#000" opacity="0.2" /><Art.Bounce play={pick === i ? taps : 0} kind="pop-in"><rect x="-101" y="-76" width="202" height="148" rx="16" fill={pick === i ? '#e0e7ff' : '#fffdf5'} stroke={pick === i ? '#4338ca' : '#b45309'} strokeWidth={pick === i ? 7 : 3} />
+          <g style={{ pointerEvents: 'none' }} transform="translate(14 64) scale(.66)">{bear(d)}</g></Art.Bounce>
         </g>)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

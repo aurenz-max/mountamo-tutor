@@ -1,0 +1,729 @@
+{
+  "id": "mirror-maze",
+  "title": "Mirror Maze",
+  "request": {
+    "topic": "Light and reflection",
+    "grade": "grade 4",
+    "objective": "Place and turn flat mirrors so a beam of light, which travels in straight lines and leaves a mirror at the angle it came in at, reaches a target it cannot reach directly."
+  },
+  "from": "written by Claude Code (Claude Opus 5.6, no model call), from the hopper entry mirror-maze",
+  "program": "program.tsx",
+  "polish": [
+    "The beam is traced square by square with whole numbers: 8 beam directions 45 degrees apart and mirror steps of 22.5 degrees, so a beam going d leaves a mirror at tilt m going (m - d) mod 8. Nothing is rounded and the picture and the goal use the same trace.",
+    "The light goes off when a mirror moves, so after problem 1 the child predicts the path and then tests it. Problem 1 keeps the light on and draws the two equal angles, because it teaches the relation.",
+    "Check judges the build, never whether Light was tapped. In problem 5 the two flashes limit testing only: a build changed after the last flash is still judged.",
+    "The last problem of the hopper ladder (eye and toy) was left to light-to-eye, which already teaches it. The stuck mirror takes its place: the child must work back from the crystal.",
+    "Misses: 1 the mirror is turned flat, facing the crystal, and the beam runs along it and on; 2 the second mirror leans the wrong way and sends the beam away from the gap; 3 the square turn is repeated into the rock; 4 the beam is sent straight up instead of toward the stuck mirror; 5 the third mirror sends the beam down, away from the second crystal.",
+    "After a blind play: a spent battery says so and that mirrors still move; the two-mirror wall comes before the slanting beam, which was harder; every mirror shows its gold knob, in the tray too.",
+    "After an independent judge: the help lever says to try other squares (one square works in problems 3 and 4) and draws the angles; tapping Light again with nothing moved replays the beam without using a flash; the gap in problem 4 is two squares, so the slanting beam is clearly open."
+  ],
+  "serves": {
+    "grades": [
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "predict"
+    ],
+    "mechanism": "light leaves a mirror at the angle it came in at",
+    "summary": "Place and turn mirrors in a dark cave so a flashlight beam bounces around rocks to a crystal, which shows that light travels in straight lines and reflects off a mirror at the same angle it arrived."
+  },
+  "problems": [
+    {
+      "params": {
+        "map": [
+          "...........",
+          "T..........",
+          "...........",
+          "...........",
+          "...........",
+          ".......C...",
+          "..........."
+        ],
+        "aim": 0,
+        "mirrors": 1,
+        "live": true,
+        "angles": true
+      },
+      "ask": "The flashlight shines straight across the cave. Use one mirror to light the crystal.",
+      "goal": "The traced beam passes through the crystal. The mirror leaves the beam at the angle it came in at.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c7-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#mirror-1",
+            "to": "#c3-1"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -40,
+            "dy": 27
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c7-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -43,
+          "dy": 43
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          ".....#.....",
+          "T....#.....",
+          ".....#.....",
+          ".....#.....",
+          ".....#.....",
+          "........C..",
+          ".....#....."
+        ],
+        "aim": 0,
+        "mirrors": 2,
+        "angles": true
+      },
+      "ask": "The crystal is behind a wall of rock with one gap. Use two mirrors to light it.",
+      "goal": "Two bounces take the beam down and through the gap in the wall to the crystal.",
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "drag",
+          "target": "#mirror-2",
+          "to": "#c2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13,
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#mirror-1",
+            "to": "#c1-1"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -40,
+            "dy": 27
+          },
+          {
+            "do": "drag",
+            "target": "#mirror-2",
+            "to": "#c5-5"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -40,
+            "dy": 27
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#mirror-1",
+            "to": "#c4-1"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -30,
+            "dy": 13
+          },
+          {
+            "do": "drag",
+            "target": "#mirror-2",
+            "to": "#c4-5"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -30,
+            "dy": 13
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "drag",
+          "target": "#mirror-2",
+          "to": "#c2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": 30,
+          "dy": 13
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "The child has tested twice and the beam still ends in the wrong place.",
+          "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+          "params": {
+            "live": true,
+            "angles": true,
+            "flashes": null
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c2-1"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            },
+            {
+              "do": "drag",
+              "target": "#mirror-2",
+              "to": "#c2-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13,
+              "shot": "built"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c2-1"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            },
+            {
+              "do": "drag",
+              "target": "#mirror-2",
+              "to": "#c2-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": 30,
+              "dy": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          "...........",
+          "T..........",
+          "...........",
+          ".......#...",
+          "...........",
+          ".......C...",
+          "..........."
+        ],
+        "aim": 0,
+        "mirrors": 1,
+        "angles": true
+      },
+      "ask": "A rock sits above the crystal. Use one mirror to light the crystal.",
+      "goal": "The rock blocks the square turn, so the mirror needs a smaller tilt further back that sends the beam slanting past the rock to the crystal.",
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -40,
+          "dy": 27
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c7-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "The child has tested twice and the beam still ends in the wrong place.",
+          "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+          "params": {
+            "live": true,
+            "angles": true,
+            "flashes": null
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c3-1"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -40,
+              "dy": 27
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c7-1"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          ".....#.....",
+          ".....#..1..",
+          ".....#.....",
+          "...........",
+          ".......#...",
+          "T....#..C..",
+          ".....###..."
+        ],
+        "aim": 0,
+        "mirrors": 1
+      },
+      "ask": "One mirror is stuck in the stone and cannot turn. Use it and your own mirror to light the crystal.",
+      "goal": "Only a beam that reaches the stuck mirror going up and right leaves it straight down to the crystal, so the child works back from the crystal to place one mirror.",
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": 40,
+          "dy": 27
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c4-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": 30,
+          "dy": 13
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "The child has tested twice and the beam still ends in the wrong place.",
+          "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+          "params": {
+            "live": true,
+            "angles": true,
+            "flashes": null
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c4-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": 40,
+              "dy": 27
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c4-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": 30,
+              "dy": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "map": [
+          ".....#.....",
+          "T....#.....",
+          ".....#..C..",
+          ".....#.....",
+          ".....#.....",
+          "...C.......",
+          ".....#....."
+        ],
+        "aim": 0,
+        "mirrors": 3,
+        "flashes": 2
+      },
+      "ask": "Light both crystals with one beam. The battery has two flashes, so plan the path first.",
+      "goal": "One beam passes through both crystals. The build is judged whether or not a flash was used.",
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "drag",
+          "target": "#mirror-2",
+          "to": "#c2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "drag",
+          "target": "#mirror-3",
+          "to": "#c8-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": 30,
+          "dy": 13,
+          "shot": "built"
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#mirror-1",
+            "to": "#c1-1"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -30,
+            "dy": 13
+          },
+          {
+            "do": "drag",
+            "target": "#mirror-2",
+            "to": "#c1-5"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": -30,
+            "dy": 13
+          },
+          {
+            "do": "drag",
+            "target": "#mirror-3",
+            "to": "#c5-5"
+          },
+          {
+            "do": "drag",
+            "target": "#knob",
+            "dx": 40,
+            "dy": 27
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mirror-1",
+          "to": "#c2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "drag",
+          "target": "#mirror-2",
+          "to": "#c2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "drag",
+          "target": "#mirror-3",
+          "to": "#c8-5"
+        },
+        {
+          "do": "drag",
+          "target": "#knob",
+          "dx": -30,
+          "dy": 13
+        },
+        {
+          "do": "click",
+          "target": "#light"
+        },
+        {
+          "do": "wait",
+          "ms": 2200
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "The child has tested twice and the beam still ends in the wrong place.",
+          "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+          "params": {
+            "live": true,
+            "angles": true,
+            "flashes": null
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c2-1"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            },
+            {
+              "do": "drag",
+              "target": "#mirror-2",
+              "to": "#c2-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            },
+            {
+              "do": "drag",
+              "target": "#mirror-3",
+              "to": "#c8-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": 30,
+              "dy": 13,
+              "shot": "built"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#mirror-1",
+              "to": "#c2-1"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            },
+            {
+              "do": "drag",
+              "target": "#mirror-2",
+              "to": "#c2-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            },
+            {
+              "do": "drag",
+              "target": "#mirror-3",
+              "to": "#c8-5"
+            },
+            {
+              "do": "drag",
+              "target": "#knob",
+              "dx": -30,
+              "dy": 13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

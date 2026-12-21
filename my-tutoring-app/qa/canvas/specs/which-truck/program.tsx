@@ -3,6 +3,8 @@ function Display({ params, lumina }) {
   // for the job does it; another one tries its own move, changes nothing and drives home to be parked again.
   // params.job: 'dig' (a spot for a tree), 'carry' (a bin of dirt to take away), 'lift' (a beam for the top of a tower),
   // 'flatten' (a bumpy road). params.machines: three of 'excavator', 'truck', 'crane', 'roller', in parking order.
+  // It stands in the kit's Art.Scene (a meadow by day, the site dug to dirt, a paved lot for the parked machines); a tap
+  // on a parking place puffs dust.
   // ---- machine art: written in qa/canvas/specs/digger-scoops/machine-art.tsx and copied into each PK program; edit it there ----
   // Every machine faces right and is drawn in its own units: x from 0 at its back, y = 0 is the ground, up is negative.
   const MA = (() => {
@@ -199,6 +201,7 @@ function Display({ params, lumina }) {
   const [run, setRun] = useState(null); // { m, t0 }: the machine on the site
   const [now, setNow] = useState(0);
   const [tried, setTried] = useState([]);
+  const [tapN, setTapN] = useState({ n: 0, m: null }); // juice: any tap on a parking place, the same for any machine
   const first = useRef(null); // the first machine tapped on this problem
   const IN = 900, TRY = 1300, OUT = 800, WORK = { dig: 2900, carry: 2600, lift: 3200, flatten: 2600 }[job];
 
@@ -222,6 +225,7 @@ function Display({ params, lumina }) {
   }, [run]);
 
   const tap = m => {
+    setTapN(q => ({ n: q.n + 1, m }));
     if (run && (run.m === m || (run.m === who && performance.now() - run.t0 > IN))) return; // already on the site, or the job is under way and stays done
     if (run && run.m !== who) setTried(a => (a.includes(run.m) ? a : [...a, run.m]));
     if (!first.current) {
@@ -326,22 +330,32 @@ function Display({ params, lumina }) {
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
         {MA.defs()}
-        <defs><clipPath id="siteClip"><rect width={W} height="290" rx="14" /></clipPath></defs>
-        <rect width={W} height={H} fill="#0f172a" />
+        <defs><clipPath id="siteClip"><rect width={W} height="290" /></clipPath></defs>
+        <Art.Scene w={W} h={H} place="meadow" ground={G} decor={false} sun={{ x: 92, y: 66 }} clouds={2}>
+        <g style={{ pointerEvents: 'none' }}>
+          <path d={`M 0 ${G - 2} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G - 2} T ${W} ${G - 2} V 290 H 0 Z`} fill="url(#maDirt)" />
+          <path d={`M 0 ${G - 2} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G - 2} T ${W} ${G - 2}`} fill="none" stroke="#c08a52" strokeWidth="6" />
+          {Array.from({ length: 14 }, (_, i) => <ellipse key={i} cx={(i * 137) % W} cy={G + 14 + ((i * 53) % 26)} rx={3 + (i % 3) * 2} ry={2 + (i % 2)} fill={i % 2 ? '#8a5a30' : '#b98351'} opacity="0.8" />)}
+          <rect y="290" width={W} height={H - 290} fill="#64748b" /><rect y="290" width={W} height={H - 290} fill={Art.fill.shade} opacity="0.7" />
+          <rect y="286" width={W} height="8" fill="#cbd5e1" /><rect y="294" width={W} height="3" fill="#0f172a" opacity="0.25" />
+        </g>
         <g clipPath="url(#siteClip)" style={{ pointerEvents: 'none' }}>
-          {MA.site(W, 290, G)}
           {behind}
-          {run && x < W && <g transform={`translate(${x} ${G + 14}) scale(${S})`}>{draw(run.m, { ...pose, rot: x * 2.2 })}</g>}
+          {run && x < W && <g><Art.Shadow x={x + WIDTH[run.m] * S / 2} y={G + 16} w={WIDTH[run.m] * S * 0.9} h={8} /><g transform={`translate(${x} ${G + 14}) scale(${S})`}>{draw(run.m, { ...pose, rot: x * 2.2 })}</g></g>}
           {front}
         </g>
         {park.map((m, i) => {
           const s = { excavator: 0.56, truck: 0.76, crane: 0.8, roller: 0.82 }[m], away = run && run.m === m;
           return <g key={m} id={'park-' + m} style={{ cursor: 'pointer' }} onClick={() => tap(m)}>
-            <rect x={cx(i)} y={CY} width={CW} height={CH} rx="16" fill="#334155" stroke="#64748b" strokeWidth="2.5" />
+            <rect x={cx(i)} y={CY} width={CW} height={CH} rx="16" fill="#334155" stroke="#94a3b8" strokeWidth="2.5" />
+            <rect x={cx(i)} y={CY} width={CW} height={CH} rx="16" fill={Art.fill.shade} opacity="0.6" />
             <path d={`M ${cx(i) + 14} ${CY + CH - 20} H ${cx(i) + CW - 14}`} stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+            {!away && <Art.Shadow x={cx(i) + CW / 2} y={CY + CH - 18} w={WIDTH[m] * s * 0.9} h={6} />}
             {!away && <g transform={`translate(${cx(i) + (CW - WIDTH[m] * s) / 2} ${CY + CH - 20}) scale(${s})`} style={{ pointerEvents: 'none' }}>{draw(m, m === 'excavator' ? { wx: 232, wy: -96, ba: 36 } : m === 'crane' ? { tx: 196, ty: -140, rope: 30 } : {})}</g>}
           </g>;
         })}
+        {park.map((m, i) => <Art.Burst key={'d' + m} x={cx(i) + CW / 2} y={CY + CH - 22} kind="dust" play={tapN.m === m ? tapN.n : 0} />)}
+        </Art.Scene>
       </svg>
     </Panel>
   );
