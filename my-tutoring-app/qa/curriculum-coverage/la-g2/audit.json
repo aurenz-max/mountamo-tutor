@@ -1,0 +1,1279 @@
+{
+ "scope": "la-g2",
+ "subject": "LANGUAGE_ARTS",
+ "grade": "2",
+ "auditedAt": "2026-12-21",
+ "snapshotSha256": "ca7f0bfeb97d873429651f1c6b6f71cf1b5cc642d6271a23dcc48e9e7fc968d7",
+ "modelSpendUSD": 0,
+ "subskills": [
+  {
+   "id": "LA001-01-a",
+   "unit": "Reading Foundations",
+   "skill": "LA001-01 Vowel Teams",
+   "family": "P01",
+   "route": "specialist",
+   "target": "spelling-pattern-explorer long_vowel, r_controlled; phonics-blender advanced",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "LA001-01-b",
+   "unit": "Reading Foundations",
+   "skill": "LA001-01 Vowel Teams",
+   "family": "P01",
+   "route": "specialist",
+   "target": "spelling-pattern-explorer long_vowel, r_controlled; phonics-blender advanced",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "LA001-01-c",
+   "unit": "Reading Foundations",
+   "skill": "LA001-01 Vowel Teams",
+   "family": "P01",
+   "route": "specialist",
+   "target": "spelling-pattern-explorer long_vowel, r_controlled; phonics-blender advanced",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "LA001-02-a",
+   "unit": "Reading Foundations",
+   "skill": "LA001-02 Digraphs and Blends",
+   "family": "P02",
+   "route": "specialist",
+   "target": "phonics-blender digraph, build_blend",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA001-02-b",
+   "unit": "Reading Foundations",
+   "skill": "LA001-02 Digraphs and Blends",
+   "family": "P02",
+   "route": "specialist",
+   "target": "phonics-blender digraph, build_blend",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA001-03-a",
+   "unit": "Reading Foundations",
+   "skill": "LA001-03 Multi-Syllable Words",
+   "family": "P03",
+   "route": "canvas-existing",
+   "target": "syllable-clapper build_parts; three-beat-word (built)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: syllable-clapper build_parts. three-beat-word (Beat Builder) passed canvas-check, but serves grade 1 after the LR-4 heal; long-vowel syllable rules are not in its problems."
+  },
+  {
+   "id": "LA001-03-b",
+   "unit": "Reading Foundations",
+   "skill": "LA001-03 Multi-Syllable Words",
+   "family": "P03",
+   "route": "canvas-existing",
+   "target": "syllable-clapper build_parts; three-beat-word (built)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: syllable-clapper build_parts. three-beat-word (Beat Builder) passed canvas-check, but serves grade 1 after the LR-4 heal; long-vowel syllable rules are not in its problems."
+  },
+  {
+   "id": "LA001-03-c",
+   "unit": "Reading Foundations",
+   "skill": "LA001-03 Multi-Syllable Words",
+   "family": "P04",
+   "route": "specialist",
+   "target": "word-builder simple_affix, build_affix",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-builder simple_affix. root-tree grafts prefixes and suffixes to match clues (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-4 with Latin roots; a grade 2 problem set (un-, re-, -ful, -less on play and help) is the cheap extension."
+  },
+  {
+   "id": "LA005-02-b",
+   "unit": "Vocabulary",
+   "skill": "LA005-02 Word Parts",
+   "family": "P04",
+   "route": "specialist",
+   "target": "word-builder simple_affix, build_affix",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-builder simple_affix. root-tree grafts prefixes and suffixes to match clues (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-4 with Latin roots; a grade 2 problem set (un-, re-, -ful, -less on play and help) is the cheap extension."
+  },
+  {
+   "id": "LA005-02-c",
+   "unit": "Vocabulary",
+   "skill": "LA005-02 Word Parts",
+   "family": "P04",
+   "route": "specialist",
+   "target": "word-builder simple_affix, build_affix",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-builder simple_affix. root-tree grafts prefixes and suffixes to match clues (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-4 with Latin roots; a grade 2 problem set (un-, re-, -ful, -less on play and help) is the cheap extension."
+  },
+  {
+   "id": "LA001-04-a",
+   "unit": "Reading Foundations",
+   "skill": "LA001-04 Irregular Words",
+   "family": "P05",
+   "route": "specialist",
+   "target": "decodable-reader read_along; word-workout sentence_reading",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "LA001-05-a",
+   "unit": "Reading Foundations",
+   "skill": "LA001-05 Reading Fluency",
+   "family": "P05",
+   "route": "specialist",
+   "target": "decodable-reader read_along; word-workout sentence_reading",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "LA001-05-b",
+   "unit": "Reading Foundations",
+   "skill": "LA001-05 Reading Fluency",
+   "family": "P06",
+   "route": "specialist",
+   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA001-05-c",
+   "unit": "Reading Foundations",
+   "skill": "LA001-05 Reading Fluency",
+   "family": "P06",
+   "route": "specialist",
+   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA003-03-b",
+   "unit": "Listening Comprehension and Oral Language",
+   "skill": "LA003-03 Oral Language Proficiency",
+   "family": "P06",
+   "route": "specialist",
+   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-01-a",
+   "unit": "Writing",
+   "skill": "LA002-01 Opinion Writing",
+   "family": "W01",
+   "route": "specialist",
+   "target": "opinion-builder oreo, build_opinion",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-01-b",
+   "unit": "Writing",
+   "skill": "LA002-01 Opinion Writing",
+   "family": "W01",
+   "route": "specialist",
+   "target": "opinion-builder oreo, build_opinion",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-01-c",
+   "unit": "Writing",
+   "skill": "LA002-01 Opinion Writing",
+   "family": "W01",
+   "route": "specialist",
+   "target": "opinion-builder oreo, build_opinion",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-02-a",
+   "unit": "Writing",
+   "skill": "LA002-02 Informative Writing",
+   "family": "W02",
+   "route": "specialist",
+   "target": "paragraph-architect informational, build_paragraph",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-02-b",
+   "unit": "Writing",
+   "skill": "LA002-02 Informative Writing",
+   "family": "W02",
+   "route": "specialist",
+   "target": "paragraph-architect informational, build_paragraph",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-02-c",
+   "unit": "Writing",
+   "skill": "LA002-02 Informative Writing",
+   "family": "W02",
+   "route": "specialist",
+   "target": "paragraph-architect informational, build_paragraph",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-03-a",
+   "unit": "Writing",
+   "skill": "LA002-03 Narrative Writing",
+   "family": "W03",
+   "route": "specialist",
+   "target": "story-planner story_structure; paragraph-architect narrative",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-03-b",
+   "unit": "Writing",
+   "skill": "LA002-03 Narrative Writing",
+   "family": "W03",
+   "route": "specialist",
+   "target": "story-planner story_structure; paragraph-architect narrative",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-03-c",
+   "unit": "Writing",
+   "skill": "LA002-03 Narrative Writing",
+   "family": "W03",
+   "route": "specialist",
+   "target": "story-planner story_structure; paragraph-architect narrative",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA002-04-a",
+   "unit": "Writing",
+   "skill": "LA002-04 Revising Drafts",
+   "family": "W04",
+   "route": "specialist",
+   "target": "revision-workshop word_choice, add_details, combine_sentences",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. join-the-clauses fixes run-ons two ways (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-5."
+  },
+  {
+   "id": "LA002-04-b",
+   "unit": "Writing",
+   "skill": "LA002-04 Revising Drafts",
+   "family": "W04",
+   "route": "specialist",
+   "target": "revision-workshop word_choice, add_details, combine_sentences",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. join-the-clauses fixes run-ons two ways (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-5."
+  },
+  {
+   "id": "LA003-01-a",
+   "unit": "Listening Comprehension and Oral Language",
+   "skill": "LA003-01 Recounting Key Details",
+   "family": "L01",
+   "route": "specialist",
+   "target": "passage-studio",
+   "level": 1,
+   "why": "core.ts passage-studio explore, recall, apply, analyze."
+  },
+  {
+   "id": "LA003-01-b",
+   "unit": "Listening Comprehension and Oral Language",
+   "skill": "LA003-01 Recounting Key Details",
+   "family": "L01",
+   "route": "specialist",
+   "target": "passage-studio",
+   "level": 1,
+   "why": "core.ts passage-studio explore, recall, apply, analyze."
+  },
+  {
+   "id": "LA003-02-a",
+   "unit": "Listening Comprehension and Oral Language",
+   "skill": "LA003-02 Questions About Messages",
+   "family": "L01",
+   "route": "specialist",
+   "target": "passage-studio",
+   "level": 1,
+   "why": "core.ts passage-studio explore, recall, apply, analyze."
+  },
+  {
+   "id": "LA003-02-b",
+   "unit": "Listening Comprehension and Oral Language",
+   "skill": "LA003-02 Questions About Messages",
+   "family": "L02",
+   "route": "specialist",
+   "target": "oral-sentence-studio ask_question",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA003-03-a",
+   "unit": "Listening Comprehension and Oral Language",
+   "skill": "LA003-03 Oral Language Proficiency",
+   "family": "L03",
+   "route": "specialist",
+   "target": "sentence-builder simple, compound",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA004-01-a",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-01 Collective and Irregular Nouns",
+   "family": "G01",
+   "route": "canvas-new",
+   "target": "collective-corral (new)",
+   "level": 0,
+   "why": "No mode or canvas for collective nouns (searched catalog and specs)."
+  },
+  {
+   "id": "LA004-01-b",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-01 Collective and Irregular Nouns",
+   "family": "G02",
+   "route": "specialist",
+   "target": "word-flip irregulars, past_irregular",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-flip irregulars and past_irregular."
+  },
+  {
+   "id": "LA004-02-b",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-02 Pronouns and Verbs",
+   "family": "G02",
+   "route": "specialist",
+   "target": "word-flip irregulars, past_irregular",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-flip irregulars and past_irregular."
+  },
+  {
+   "id": "LA004-02-a",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-02 Pronouns and Verbs",
+   "family": "G03",
+   "route": "canvas-new",
+   "target": "mirror-words (new)",
+   "level": 0,
+   "why": "No mode or canvas for reflexive pronouns."
+  },
+  {
+   "id": "LA004-03-a",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-03 Adjectives and Adverbs",
+   "family": "G04",
+   "route": "specialist",
+   "target": "sentence-analyzer identify_pos, label_all",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA004-03-b",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-03 Adjectives and Adverbs",
+   "family": "G04",
+   "route": "specialist",
+   "target": "sentence-analyzer identify_pos, label_all",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA004-04-a",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-04 Punctuation Skills",
+   "family": "G05",
+   "route": "canvas-new",
+   "target": "grocery-commas (hopper; add a letter problem)",
+   "level": 0,
+   "why": "No comma canvas or mode for letters or dates."
+  },
+  {
+   "id": "LA004-04-b",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-04 Punctuation Skills",
+   "family": "G06",
+   "route": "canvas-existing",
+   "target": "contraction-press (built); possessive problems to add",
+   "level": 2,
+   "why": "contraction-press (Word Press, grades 1-2): don't, I'm, it's, she'll, can't; canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)."
+  },
+  {
+   "id": "LA004-04-c",
+   "unit": "Grammar and Conventions",
+   "skill": "LA004-04 Punctuation Skills",
+   "family": "G06",
+   "route": "canvas-existing",
+   "target": "contraction-press (built); possessive problems to add",
+   "level": 0,
+   "why": "No possessive problems in contraction-press or any mode; add problems to contraction-press (dog's bone, kids' room)."
+  },
+  {
+   "id": "LA005-01-a",
+   "unit": "Vocabulary",
+   "skill": "LA005-01 Context Clues",
+   "family": "V01",
+   "route": "specialist",
+   "target": "context-clues-detective definition, inference; clue-words (built)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. clue-words (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) serves 3-5; problems 1-2 fit grade 2."
+  },
+  {
+   "id": "LA005-01-b",
+   "unit": "Vocabulary",
+   "skill": "LA005-01 Context Clues",
+   "family": "V01",
+   "route": "specialist",
+   "target": "context-clues-detective definition, inference; clue-words (built)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. clue-words (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) serves 3-5; problems 1-2 fit grade 2."
+  },
+  {
+   "id": "LA005-02-a",
+   "unit": "Vocabulary",
+   "skill": "LA005-02 Word Parts",
+   "family": "V02",
+   "route": "canvas-new",
+   "target": "compound-workshop (built)",
+   "level": 2,
+   "why": "compound-workshop (Word Workshop, grades 1-2); canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)."
+  },
+  {
+   "id": "LA005-03-a",
+   "unit": "Vocabulary",
+   "skill": "LA005-03 Reference Tools",
+   "family": "V03",
+   "route": "canvas-new",
+   "target": "guide-words (new)",
+   "level": 0,
+   "why": "No primitive navigates an alphabetical reference (vocabulary-explorer shows a word, not a list to search)."
+  },
+  {
+   "id": "LA005-04-a",
+   "unit": "Vocabulary",
+   "skill": "LA005-04 Word Relationships",
+   "family": "V04",
+   "route": "specialist",
+   "target": "word-sorter ternary_sort (spoken); picture-vocabulary association",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA005-04-b",
+   "unit": "Vocabulary",
+   "skill": "LA005-04 Word Relationships",
+   "family": "V05",
+   "route": "canvas-new",
+   "target": "word-thermometer (built)",
+   "level": 2,
+   "why": "word-thermometer (grades 2-3); canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap). picture-vocabulary gradable_scale is the specialist."
+  },
+  {
+   "id": "LA006-01-a",
+   "unit": "Reading Literature",
+   "skill": "LA006-01 Recounting Stories",
+   "family": "T01",
+   "route": "specialist",
+   "target": "story-map bme; decodable-reader main_idea",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA006-01-b",
+   "unit": "Reading Literature",
+   "skill": "LA006-01 Recounting Stories",
+   "family": "T01",
+   "route": "specialist",
+   "target": "story-map bme; decodable-reader main_idea",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA006-02-a",
+   "unit": "Reading Literature",
+   "skill": "LA006-02 Character Analysis",
+   "family": "T02",
+   "route": "specialist",
+   "target": "character-web trait_id, trait_evidence",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA006-02-b",
+   "unit": "Reading Literature",
+   "skill": "LA006-02 Character Analysis",
+   "family": "T02",
+   "route": "specialist",
+   "target": "character-web trait_id, trait_evidence",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA006-03-a",
+   "unit": "Reading Literature",
+   "skill": "LA006-03 Point of View",
+   "family": "T03",
+   "route": "canvas-new",
+   "target": "two-views (new)",
+   "level": 0,
+   "why": "character-web has no point-of-view mode (service/manifest/catalog/literacy.ts); thought-bubble is a K canvas for one character."
+  },
+  {
+   "id": "LA006-04-a",
+   "unit": "Reading Literature",
+   "skill": "LA006-04 Story Structure and Genre",
+   "family": "T04",
+   "route": "specialist",
+   "target": "story-map story_mountain; plot-mountain (built, 3-5)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. plot-mountain canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap) serves 3-5."
+  },
+  {
+   "id": "LA006-04-c",
+   "unit": "Reading Literature",
+   "skill": "LA006-04 Story Structure and Genre",
+   "family": "T04",
+   "route": "specialist",
+   "target": "story-map story_mountain; plot-mountain (built, 3-5)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. plot-mountain canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap) serves 3-5."
+  },
+  {
+   "id": "LA006-04-b",
+   "unit": "Reading Literature",
+   "skill": "LA006-04 Story Structure and Genre",
+   "family": "T05",
+   "route": "specialist",
+   "target": "genre-explorer identify_basic, classify_genre",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA007-01-a",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-01 Identifying Main Topic",
+   "family": "I01",
+   "route": "specialist",
+   "target": "passage-studio; main-idea-nest (built, K)",
+   "level": 1,
+   "why": "core.ts passage-studio. A knowledge-check family."
+  },
+  {
+   "id": "LA007-01-b",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-01 Identifying Main Topic",
+   "family": "I01",
+   "route": "specialist",
+   "target": "passage-studio; main-idea-nest (built, K)",
+   "level": 1,
+   "why": "core.ts passage-studio. A knowledge-check family."
+  },
+  {
+   "id": "LA007-02-a",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-02 Text Features and Facts",
+   "family": "I02",
+   "route": "canvas-new",
+   "target": "feature-finder (new)",
+   "level": 0,
+   "why": "text-structure-analyzer is about structure, not features; find-the-page (K canvas) uses page numbers only."
+  },
+  {
+   "id": "LA007-02-b",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-02 Text Features and Facts",
+   "family": "I03",
+   "route": "specialist",
+   "target": "evidence-finder locate_evidence; prove-it (built, 3-5)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. prove-it canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap) serves 3-5."
+  },
+  {
+   "id": "LA007-04-c",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-04 Comparing Informational Texts",
+   "family": "I03",
+   "route": "specialist",
+   "target": "evidence-finder locate_evidence; prove-it (built, 3-5)",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. prove-it canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap) serves 3-5."
+  },
+  {
+   "id": "LA007-03-a",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-03 Connection of Ideas",
+   "family": "I04",
+   "route": "specialist",
+   "target": "text-structure-analyzer chronological_description, cause_effect, compare_contrast",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA007-04-a",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-04 Comparing Informational Texts",
+   "family": "I04",
+   "route": "specialist",
+   "target": "text-structure-analyzer chronological_description, cause_effect, compare_contrast",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "LA007-04-b",
+   "unit": "Reading Informational Text",
+   "skill": "LA007-04 Comparing Informational Texts",
+   "family": "I05",
+   "route": "specialist",
+   "target": "story-bridge venn_place",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: story-bridge venn_place (stories); informational texts not read."
+  }
+ ],
+ "families": [
+  {
+   "id": "P01",
+   "name": "Read vowel teams, diphthongs, r-controlled vowels",
+   "members": [
+    "LA001-01-a",
+    "LA001-01-b",
+    "LA001-01-c"
+   ],
+   "action": "Read or build words with ai, ee, oa, ow, oi, ar, er and sort them by pattern",
+   "evidence": "The word read or built is right; the sort follows the sound",
+   "access": "spoken; open value space",
+   "route": "specialist",
+   "target": "spelling-pattern-explorer long_vowel, r_controlled; phonics-blender advanced",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "P02",
+   "name": "Read digraph and cluster words",
+   "members": [
+    "LA001-02-a",
+    "LA001-02-b"
+   ],
+   "action": "Blend a word with sh, ch, th, wh or a two-sided cluster and read it",
+   "evidence": "The word read is the word shown",
+   "access": "spoken; open value space",
+   "route": "specialist",
+   "target": "phonics-blender digraph, build_blend",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "P03",
+   "name": "Split and build two-syllable words",
+   "members": [
+    "LA001-03-a",
+    "LA001-03-b"
+   ],
+   "action": "Cut a word into its syllables, or join two syllables into a word",
+   "evidence": "The cuts fall between syllables; the word built is real",
+   "access": "audio stimulus",
+   "route": "canvas-existing",
+   "target": "syllable-clapper build_parts; three-beat-word (built)",
+   "executor": "/canvas-primitive",
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: syllable-clapper build_parts. three-beat-word (Beat Builder) passed canvas-check, but serves grade 1 after the LR-4 heal; long-vowel syllable rules are not in its problems."
+  },
+  {
+   "id": "P04",
+   "name": "Read and build words with prefixes and suffixes",
+   "members": [
+    "LA001-03-c",
+    "LA005-02-b",
+    "LA005-02-c"
+   ],
+   "action": "Attach un-, re-, pre-, -ful, -less, -ly to a base word so it means what the clue says",
+   "evidence": "The word built matches its clue",
+   "access": "reader",
+   "route": "specialist",
+   "target": "word-builder simple_affix, build_affix",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-builder simple_affix. root-tree grafts prefixes and suffixes to match clues (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-4 with Latin roots; a grade 2 problem set (un-, re-, -ful, -less on play and help) is the cheap extension."
+  },
+  {
+   "id": "P05",
+   "name": "Read irregular and high-frequency words in text",
+   "members": [
+    "LA001-04-a",
+    "LA001-05-a"
+   ],
+   "action": "Read a passage with irregular high-frequency words",
+   "evidence": "Words read correctly",
+   "access": "spoken; open value space",
+   "route": "specialist",
+   "target": "decodable-reader read_along; word-workout sentence_reading",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. See CV1."
+  },
+  {
+   "id": "P06",
+   "name": "Read aloud with expression and self-correct",
+   "members": [
+    "LA001-05-b",
+    "LA001-05-c",
+    "LA003-03-b"
+   ],
+   "action": "Record a reading or retelling and fix miscues",
+   "evidence": "Accuracy, rate and prosody from the recording",
+   "access": "spoken",
+   "route": "specialist",
+   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "W01",
+   "name": "Opinion with reason, link word and close",
+   "members": [
+    "LA002-01-a",
+    "LA002-01-b",
+    "LA002-01-c"
+   ],
+   "action": "State an opinion, give a reason joined by because or also, and close",
+   "evidence": "Opinion, reason, link and close all present",
+   "access": "reader; open text",
+   "route": "specialist",
+   "target": "opinion-builder oreo, build_opinion",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "W02",
+   "name": "Informative paragraph: topic, facts, close",
+   "members": [
+    "LA002-02-a",
+    "LA002-02-b",
+    "LA002-02-c"
+   ],
+   "action": "Build a paragraph with a topic sentence, grouped facts and a closing sentence",
+   "evidence": "Each part present and on the topic",
+   "access": "reader; open text",
+   "route": "specialist",
+   "target": "paragraph-architect informational, build_paragraph",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "W03",
+   "name": "Plan and write a narrative in order",
+   "members": [
+    "LA002-03-a",
+    "LA002-03-b",
+    "LA002-03-c"
+   ],
+   "action": "Plan characters, setting and events, write them in order with time words, and close",
+   "evidence": "Plan parts present, events in order with transitions",
+   "access": "reader; open text",
+   "route": "specialist",
+   "target": "story-planner story_structure; paragraph-architect narrative",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "W04",
+   "name": "Revise: word choice, details, combine, run-ons",
+   "members": [
+    "LA002-04-a",
+    "LA002-04-b"
+   ],
+   "action": "Swap weak words, add details, combine choppy sentences and fix run-ons",
+   "evidence": "The revised draft holds the change",
+   "access": "reader",
+   "route": "specialist",
+   "target": "revision-workshop word_choice, add_details, combine_sentences",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. join-the-clauses fixes run-ons two ways (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) but serves 3-5."
+  },
+  {
+   "id": "L01",
+   "name": "Listen and pick key details or the main idea",
+   "members": [
+    "LA003-01-a",
+    "LA003-01-b",
+    "LA003-02-a"
+   ],
+   "action": "Hear a passage and pick the key facts, main idea or answers",
+   "evidence": "Picks match the passage",
+   "access": "audio stimulus",
+   "route": "specialist",
+   "target": "passage-studio",
+   "executor": null,
+   "level": 1,
+   "why": "core.ts passage-studio explore, recall, apply, analyze."
+  },
+  {
+   "id": "L02",
+   "name": "Spot what is missing and ask a question",
+   "members": [
+    "LA003-02-b"
+   ],
+   "action": "Find the gap in a passage and ask the question that would fill it",
+   "evidence": "The question asks for the missing fact",
+   "access": "spoken",
+   "route": "specialist",
+   "target": "oral-sentence-studio ask_question",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "L03",
+   "name": "Build a complete sentence",
+   "members": [
+    "LA003-03-a"
+   ],
+   "action": "Build a complete sentence from parts",
+   "evidence": "The sentence is complete and grammatical",
+   "access": "reader",
+   "route": "specialist",
+   "target": "sentence-builder simple, compound",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "G01",
+   "name": "Collective nouns",
+   "members": [
+    "LA004-01-a"
+   ],
+   "action": "Drag animals or things into the group they are called (a flock of birds)",
+   "evidence": "Every card in its group",
+   "access": "needs a picture",
+   "route": "canvas-new",
+   "target": "collective-corral (new)",
+   "executor": "/canvas-primitive",
+   "level": 0,
+   "why": "No mode or canvas for collective nouns (searched catalog and specs)."
+  },
+  {
+   "id": "G02",
+   "name": "Irregular plurals and past tense",
+   "members": [
+    "LA004-01-b",
+    "LA004-02-b"
+   ],
+   "action": "Change a word to its irregular plural or past form so the sentence is right",
+   "evidence": "The form made is the right irregular one",
+   "access": "reader; open value space",
+   "route": "specialist",
+   "target": "word-flip irregulars, past_irregular",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: word-flip irregulars and past_irregular."
+  },
+  {
+   "id": "G03",
+   "name": "Reflexive pronouns",
+   "members": [
+    "LA004-02-a"
+   ],
+   "action": "Finish a sentence with myself, himself, herself, themselves to match who did it",
+   "evidence": "The pronoun matches the subject",
+   "access": "needs a picture",
+   "route": "canvas-new",
+   "target": "mirror-words (new)",
+   "executor": "/canvas-primitive",
+   "level": 0,
+   "why": "No mode or canvas for reflexive pronouns."
+  },
+  {
+   "id": "G04",
+   "name": "Adjectives and adverbs",
+   "members": [
+    "LA004-03-a",
+    "LA004-03-b"
+   ],
+   "action": "Tag the adjective and its noun, or the adverb and its verb; or pick ones that fit",
+   "evidence": "Tags link each modifier to the word it describes",
+   "access": "reader",
+   "route": "specialist",
+   "target": "sentence-analyzer identify_pos, label_all",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "G05",
+   "name": "Commas in letters",
+   "members": [
+    "LA004-04-a"
+   ],
+   "action": "Put commas after the greeting and the closing of a letter",
+   "evidence": "Commas exactly there",
+   "access": "reader",
+   "route": "canvas-new",
+   "target": "grocery-commas (hopper; add a letter problem)",
+   "executor": "/canvas-primitive",
+   "level": 0,
+   "why": "No comma canvas or mode for letters or dates."
+  },
+  {
+   "id": "G06",
+   "name": "Apostrophes: contractions and possessives",
+   "members": [
+    "LA004-04-b",
+    "LA004-04-c"
+   ],
+   "action": "Press letters out and set the apostrophe, or add 's / s' to show who owns it",
+   "evidence": "The word made is the right contraction or possessive",
+   "access": "reader",
+   "route": "canvas-existing",
+   "target": "contraction-press (built); possessive problems to add",
+   "executor": "/canvas-primitive",
+   "level": 2,
+   "why": "contraction-press (Word Press, grades 1-2): don't, I'm, it's, she'll, can't; canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)."
+  },
+  {
+   "id": "V01",
+   "name": "Context clues",
+   "members": [
+    "LA005-01-a",
+    "LA005-01-b"
+   ],
+   "action": "Find the clue words around an unknown word and pick its meaning",
+   "evidence": "Clue span marked; meaning picked",
+   "access": "reader",
+   "route": "specialist",
+   "target": "context-clues-detective definition, inference; clue-words (built)",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. clue-words (canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)) serves 3-5; problems 1-2 fit grade 2."
+  },
+  {
+   "id": "V02",
+   "name": "Compound word meaning",
+   "members": [
+    "LA005-02-a"
+   ],
+   "action": "Join two words into a compound that matches a picture",
+   "evidence": "The compound built names the picture",
+   "access": "needs a picture",
+   "route": "canvas-new",
+   "target": "compound-workshop (built)",
+   "executor": "/canvas-primitive",
+   "level": 2,
+   "why": "compound-workshop (Word Workshop, grades 1-2); canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap)."
+  },
+  {
+   "id": "V03",
+   "name": "Look up a word in a glossary",
+   "members": [
+    "LA005-03-a"
+   ],
+   "action": "Find a word in an alphabetical list using first and second letters",
+   "evidence": "The right entry found",
+   "access": "reader",
+   "route": "canvas-new",
+   "target": "guide-words (new)",
+   "executor": "/canvas-primitive",
+   "level": 0,
+   "why": "No primitive navigates an alphabetical reference (vocabulary-explorer shows a word, not a list to search)."
+  },
+  {
+   "id": "V04",
+   "name": "Sort words into real-life groups",
+   "members": [
+    "LA005-04-a"
+   ],
+   "action": "Sort words into everyday groups",
+   "evidence": "Every word in its group",
+   "access": "reader",
+   "route": "specialist",
+   "target": "word-sorter ternary_sort (spoken); picture-vocabulary association",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "V05",
+   "name": "Shades of meaning",
+   "members": [
+    "LA005-04-b"
+   ],
+   "action": "Order related words by strength",
+   "evidence": "Tags in the order of strength, off-idea word left off",
+   "access": "reader",
+   "route": "canvas-new",
+   "target": "word-thermometer (built)",
+   "executor": "/canvas-primitive",
+   "level": 2,
+   "why": "word-thermometer (grades 2-3); canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap). picture-vocabulary gradable_scale is the specialist."
+  },
+  {
+   "id": "T01",
+   "name": "Recount a fable and its lesson",
+   "members": [
+    "LA006-01-a",
+    "LA006-01-b"
+   ],
+   "action": "Order a fable's events into beginning, middle, end and pick its lesson",
+   "evidence": "Events in order; lesson fits",
+   "access": "reader",
+   "route": "specialist",
+   "target": "story-map bme; decodable-reader main_idea",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "T02",
+   "name": "Character traits and reactions with evidence",
+   "members": [
+    "LA006-02-a",
+    "LA006-02-b"
+   ],
+   "action": "Name a trait or reaction and point to the text that shows it",
+   "evidence": "Trait matches; cited sentence shows it",
+   "access": "reader",
+   "route": "specialist",
+   "target": "character-web trait_id, trait_evidence",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "T03",
+   "name": "Two characters, one event, two views",
+   "members": [
+    "LA006-03-a"
+   ],
+   "action": "Sort what each character thinks about the same event",
+   "evidence": "Each view under its character",
+   "access": "reader",
+   "route": "canvas-new",
+   "target": "two-views (new)",
+   "executor": "/canvas-primitive",
+   "level": 0,
+   "why": "character-web has no point-of-view mode (service/manifest/catalog/literacy.ts); thought-bubble is a K canvas for one character."
+  },
+  {
+   "id": "T04",
+   "name": "Story structure and plot diagram",
+   "members": [
+    "LA006-04-a",
+    "LA006-04-c"
+   ],
+   "action": "Place events on a story mountain and tag the parts",
+   "evidence": "Parts on the right events",
+   "access": "reader",
+   "route": "specialist",
+   "target": "story-map story_mountain; plot-mountain (built, 3-5)",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. plot-mountain canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap) serves 3-5."
+  },
+  {
+   "id": "T05",
+   "name": "Sort texts by genre",
+   "members": [
+    "LA006-04-b"
+   ],
+   "action": "Sort short texts into genres by their features",
+   "evidence": "Each text in its genre",
+   "access": "reader",
+   "route": "specialist",
+   "target": "genre-explorer identify_basic, classify_genre",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "I01",
+   "name": "Main topic of a text and of each paragraph",
+   "members": [
+    "LA007-01-a",
+    "LA007-01-b"
+   ],
+   "action": "Pick the main topic of a text, then of each paragraph",
+   "evidence": "Picks match",
+   "access": "reader",
+   "route": "specialist",
+   "target": "passage-studio; main-idea-nest (built, K)",
+   "executor": null,
+   "level": 1,
+   "why": "core.ts passage-studio. A knowledge-check family."
+  },
+  {
+   "id": "I02",
+   "name": "Use text features to find information",
+   "members": [
+    "LA007-02-a"
+   ],
+   "action": "Use a caption, bold word or index entry to find a fact",
+   "evidence": "The feature used leads to the right fact",
+   "access": "reader",
+   "route": "canvas-new",
+   "target": "feature-finder (new)",
+   "executor": "/canvas-primitive",
+   "level": 0,
+   "why": "text-structure-analyzer is about structure, not features; find-the-page (K canvas) uses page numbers only."
+  },
+  {
+   "id": "I03",
+   "name": "Find facts and evidence in a passage",
+   "members": [
+    "LA007-02-b",
+    "LA007-04-c"
+   ],
+   "action": "Highlight the sentences that answer the question or prove the claim",
+   "evidence": "The highlighted set equals the evidence",
+   "access": "reader",
+   "route": "specialist",
+   "target": "evidence-finder locate_evidence; prove-it (built, 3-5)",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts. prove-it canvas-check 5/5 and screenshots read on 12-21 (literacy roadmap) serves 3-5."
+  },
+  {
+   "id": "I04",
+   "name": "Text structure and connections",
+   "members": [
+    "LA007-03-a",
+    "LA007-04-a"
+   ],
+   "action": "Name how steps or ideas connect and the passage structure",
+   "evidence": "The structure named matches",
+   "access": "spoken",
+   "route": "specialist",
+   "target": "text-structure-analyzer chronological_description, cause_effect, compare_contrast",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts."
+  },
+  {
+   "id": "I05",
+   "name": "Compare two texts",
+   "members": [
+    "LA007-04-b"
+   ],
+   "action": "Sort facts into only-in-A, only-in-B and both",
+   "evidence": "Every fact in its region",
+   "access": "reader",
+   "route": "specialist",
+   "target": "story-bridge venn_place",
+   "executor": null,
+   "level": 1,
+   "why": "service/manifest/catalog/literacy.ts: story-bridge venn_place (stories); informational texts not read."
+  }
+ ],
+ "convergence": [
+  {
+   "strand": "Vowel teams, digraphs, irregular words (LA001-01, -02, -04, -05-a)",
+   "subskills": [
+    "LA001-01-a",
+    "LA001-01-b",
+    "LA001-01-c",
+    "LA001-02-a",
+    "LA001-02-b",
+    "LA001-04-a",
+    "LA001-05-a"
+   ],
+   "families": [
+    "P01",
+    "P02",
+    "P05"
+   ],
+   "absorbs": [],
+   "signals": [
+    "open value space",
+    "voice",
+    "tracked below the subskill",
+    "frequency"
+   ],
+   "target": "existing specialists: spelling-pattern-explorer, phonics-blender, decodable-reader",
+   "executor": "/eval-test (verify grade 2 range); no new canvases",
+   "acceptance": "Grade 2 vowel-team and diphthong items generated with keys from the word library."
+  },
+  {
+   "strand": "Writing process (LA002)",
+   "subskills": [
+    "LA002-01-a",
+    "LA002-01-b",
+    "LA002-01-c",
+    "LA002-02-a",
+    "LA002-02-b",
+    "LA002-02-c",
+    "LA002-03-a",
+    "LA002-03-b",
+    "LA002-03-c",
+    "LA002-04-a",
+    "LA002-04-b"
+   ],
+   "families": [
+    "W01",
+    "W02",
+    "W03",
+    "W04"
+   ],
+   "absorbs": [],
+   "signals": [
+    "open value space (free text)",
+    "levers and named misses"
+   ],
+   "target": "existing specialists: opinion-builder, paragraph-architect, story-planner, revision-workshop",
+   "executor": "/eval-test at grade 2",
+   "acceptance": "Each mode run at grade 2 with the curriculum example as topic."
+  }
+ ],
+ "canvasesToBuild": [
+  {
+   "rank": 1,
+   "canvas": "contraction-press (possessive problems)",
+   "family": "G06",
+   "action": "add 's or s' to show ownership",
+   "subskills": 1,
+   "how": "new params on a built canvas"
+  },
+  {
+   "rank": 2,
+   "canvas": "collective-corral",
+   "family": "G01",
+   "action": "drag animals into their group names",
+   "subskills": 1,
+   "how": "new program on a sort"
+  },
+  {
+   "rank": 3,
+   "canvas": "mirror-words",
+   "family": "G03",
+   "action": "match reflexive pronoun to who did it",
+   "subskills": 1,
+   "how": "new program"
+  },
+  {
+   "rank": 4,
+   "canvas": "guide-words",
+   "family": "V03",
+   "action": "find a word in alphabetical order",
+   "subskills": 1,
+   "how": "new program"
+  },
+  {
+   "rank": 5,
+   "canvas": "two-views",
+   "family": "T03",
+   "action": "sort each character's view of one event",
+   "subskills": 1,
+   "how": "new program"
+  },
+  {
+   "rank": 6,
+   "canvas": "feature-finder",
+   "family": "I02",
+   "action": "use caption, bold, index to find a fact",
+   "subskills": 1,
+   "how": "new program"
+  }
+ ]
+}
