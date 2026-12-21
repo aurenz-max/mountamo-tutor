@@ -12,7 +12,8 @@
     "Shares All-Letter Post's mailbox program.",
     "The last problem was printed words; a child could match the letter they see to the box letter without hearing the vowel, so it is pictures again, 8 of them across all five boxes.",
     "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order.",
-    "Eval heal 12-21 (blind play): pictures a child names differently were swapped (purse bag, taxi cab, boy kid, tack pin, frying pan, broom mop, saxophone, dim web): now bat, ram, lip, six, map, van, ten, box, net, leg, cup (a mug); bug is a ladybug."
+    "Eval heal 12-21 (blind play): pictures a child names differently were swapped (purse bag, taxi cab, boy kid, tack pin, frying pan, broom mop, saxophone, dim web): now bat, ram, lip, six, map, van, ten, box, net, leg, cup (a mug); bug is a ladybug.",
+    "Eval heal 12-21 round 2: ram (read as a sheep) became van; the last problem has 6 pictures, not 8 (too long for K)."
   ],
   "serves": {
     "grades": [
@@ -161,16 +162,16 @@
             "name": "lip"
           },
           {
-            "k": "ram",
-            "e": "🐏",
-            "name": "ram"
+            "k": "van",
+            "e": "🚐",
+            "name": "van"
           }
         ],
         "goes": {
           "pig": "i",
           "bat": "a",
           "lip": "i",
-          "ram": "a"
+          "van": "a"
         }
       },
       "demand": {
@@ -178,8 +179,8 @@
         "case": "varied"
       },
       "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-      "goal": "a: bat, ram; i: pig, lip.",
-      "missIs": "Posts lip in a: hears the first sound, not the middle one.",
+      "goal": "a: bat, van; i: pig, lip.",
+      "missIs": "Posts bat in i: hears the short a as short i (bat, bit).",
       "proof": [
         {
           "do": "click",
@@ -207,7 +208,7 @@
         },
         {
           "do": "click",
-          "target": "#parcel-ram"
+          "target": "#parcel-van"
         },
         {
           "do": "click",
@@ -229,7 +230,7 @@
         },
         {
           "do": "click",
-          "target": "#box-a"
+          "target": "#box-i"
         },
         {
           "do": "click",
@@ -237,11 +238,11 @@
         },
         {
           "do": "click",
-          "target": "#box-a"
+          "target": "#box-i"
         },
         {
           "do": "click",
-          "target": "#parcel-ram"
+          "target": "#parcel-van"
         },
         {
           "do": "click",
@@ -596,11 +597,6 @@
         ],
         "parcels": [
           {
-            "k": "net",
-            "e": "🥅",
-            "name": "net"
-          },
-          {
             "k": "leg",
             "e": "🦵",
             "name": "leg"
@@ -621,11 +617,6 @@
             "name": "sun"
           },
           {
-            "k": "cup",
-            "e": "☕",
-            "name": "cup"
-          },
-          {
             "k": "map",
             "e": "🗺️",
             "name": "map"
@@ -637,12 +628,10 @@
           }
         ],
         "goes": {
-          "net": "e",
           "leg": "e",
           "lip": "i",
           "six": "i",
           "sun": "u",
-          "cup": "u",
           "map": "a",
           "fox": "o"
         }
@@ -652,17 +641,9 @@
         "case": "tempting"
       },
       "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-      "goal": "a: map; e: net, leg; i: lip, six; o: fox; u: sun, cup.",
+      "goal": "a: map; e: leg; i: lip, six; o: fox; u: sun.",
       "missIs": "Posts leg in i: mixes the close short e and short i.",
       "proof": [
-        {
-          "do": "click",
-          "target": "#parcel-net"
-        },
-        {
-          "do": "click",
-          "target": "#box-e"
-        },
         {
           "do": "click",
           "target": "#parcel-leg"
@@ -690,14 +671,6 @@
         {
           "do": "click",
           "target": "#parcel-sun"
-        },
-        {
-          "do": "click",
-          "target": "#box-u"
-        },
-        {
-          "do": "click",
-          "target": "#parcel-cup"
         },
         {
           "do": "click",
@@ -723,14 +696,6 @@
       "miss": [
         {
           "do": "click",
-          "target": "#parcel-net"
-        },
-        {
-          "do": "click",
-          "target": "#box-e"
-        },
-        {
-          "do": "click",
           "target": "#parcel-leg"
         },
         {
@@ -756,14 +721,6 @@
         {
           "do": "click",
           "target": "#parcel-sun"
-        },
-        {
-          "do": "click",
-          "target": "#box-u"
-        },
-        {
-          "do": "click",
-          "target": "#parcel-cup"
         },
         {
           "do": "click",
