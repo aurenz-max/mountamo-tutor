@@ -1,0 +1,284 @@
+{
+  "id": "dress-for-the-day",
+  "title": "Dress for the Day",
+  "request": {
+    "topic": "Weather: reading the sky and a thermometer to dress for the day",
+    "grade": "kindergarten to grade 1",
+    "objective": "Use what the sky shows (sun, rain, snow) and what a thermometer shows (hot, in between, cold) to choose clothes that keep you warm enough, not too hot, and dry; a sunny day can still be cold."
+  },
+  "from": "written by Claude Code (no model call) for the earth and weather series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "An open choice, not a single answer: many outfits are right (a raincoat or a sweater and an umbrella in the rain, sandals or sneakers on a hot day, mittens or not in the snow). The goal reads what the outfit does for Bear (warm enough, not too hot, dry, the right shoes), never one list.",
+    "Two kinds of weather evidence: the sky (sun, rain, snow) and the thermometer on the porch post, with a red line, numbers every 20 and a hot, in-between and cold band. The last problem has a bright sun and a cold thermometer, so the child has to read the thermometer.",
+    "Clothes go on Bear in their place (a new top sends the old one back to the rack), drawn on the kit's Bear so the child sees him dressed. Nothing changes colour or says anything when the outfit is right.",
+    "Strong look: weather behind the porch that changes with the problem (sun with turning rays, grey rain clouds with falling rain and puddles, snow falling on white ground, frost and Bear's breath on a cold sunny day), a wooden porch, a thermometer with a glass tube.",
+    "Every miss is a real idea: a coat because you always wear a coat outside, forgetting to stay dry, a raincoat taken for a warm coat, and shorts on a sunny day that is cold."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "choose",
+      "place"
+    ],
+    "mechanism": "weather and temperature decide what to wear",
+    "summary": "Read the sky and a porch thermometer, then dress Bear from a rack so he is warm enough, not too hot and dry: a hot sunny day, a rainy in-between day, a snowy cold day, and a bright sunny day that the thermometer shows is cold. Many outfits are right. Observing weather and temperature and using them to plan."
+  },
+  "problems": [
+    {
+      "params": {
+        "temp": "hot",
+        "sky": "sun",
+        "rack": [
+          "tshirt",
+          "coat",
+          "shorts",
+          "pants",
+          "sandals",
+          "snowboots",
+          "sunhat",
+          "woolhat"
+        ]
+      },
+      "ask": "It is a hot, sunny day. Dress Bear to play outside.",
+      "goal": "Bear wears a T-shirt, shorts and sandals (a sun hat is fine too): cool clothes for a hot day.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wear-tshirt",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-shorts",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sandals",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sunhat",
+          "to": "#bear",
+          "shot": "dressed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wear-coat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-pants",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sandals",
+          "to": "#bear"
+        }
+      ]
+    },
+    {
+      "params": {
+        "temp": "mild",
+        "sky": "rain",
+        "rack": [
+          "tshirt",
+          "sweater",
+          "raincoat",
+          "shorts",
+          "pants",
+          "sneakers",
+          "rainboots",
+          "umbrella"
+        ]
+      },
+      "ask": "Look outside. Dress Bear for the walk to school.",
+      "goal": "Bear is warm enough for an in-between day and stays dry: a raincoat (or a sweater and the umbrella), long pants and rain boots.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wear-raincoat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-pants",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-rainboots",
+          "to": "#bear",
+          "shot": "dressed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wear-sweater",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-pants",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sneakers",
+          "to": "#bear"
+        }
+      ]
+    },
+    {
+      "params": {
+        "temp": "cold",
+        "sky": "snow",
+        "rack": [
+          "sweater",
+          "coat",
+          "raincoat",
+          "shorts",
+          "pants",
+          "rainboots",
+          "snowboots",
+          "sunhat",
+          "woolhat",
+          "mittens"
+        ]
+      },
+      "ask": "Bear is going sledding. Dress him for the weather.",
+      "goal": "Bear wears a warm winter coat, long pants, snow boots and a wool hat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wear-coat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-pants",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-snowboots",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-woolhat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-mittens",
+          "to": "#bear",
+          "shot": "dressed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wear-raincoat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-pants",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-snowboots",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-woolhat",
+          "to": "#bear"
+        }
+      ]
+    },
+    {
+      "params": {
+        "temp": "cold",
+        "sky": "sun",
+        "rack": [
+          "tshirt",
+          "coat",
+          "shorts",
+          "pants",
+          "sandals",
+          "sneakers",
+          "sunhat",
+          "woolhat",
+          "sunglasses"
+        ],
+        "say": true
+      },
+      "ask": "The sun is shining. Is it hot or cold out? Dress Bear for it.",
+      "goal": "Bear is dressed for the cold the thermometer shows, not for the bright sun: a warm coat, long pants, sneakers or boots and a wool hat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wear-coat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-pants",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sneakers",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-woolhat",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sunglasses",
+          "to": "#bear",
+          "shot": "dressed"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wear-tshirt",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-shorts",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sandals",
+          "to": "#bear"
+        },
+        {
+          "do": "drag",
+          "target": "#wear-sunglasses",
+          "to": "#bear"
+        }
+      ]
+    }
+  ]
+}
