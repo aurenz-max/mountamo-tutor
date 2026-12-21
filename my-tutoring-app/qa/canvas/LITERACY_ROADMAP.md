@@ -62,7 +62,7 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 | LR-23 | `root-tree` (3-4, fundamentals-literacy) | done 12-21 |
 | LR-24 | `suffix-press` (3-5, curriculum-literacy-4-5): add grade 1 problems (-s, -ing, -ed, -er) beside `ed-press` | done 12-21 |
 | LR-25 | `join-the-clauses` (3-5, curriculum-literacy-4-5) | done 12-21 |
-| LR-26 | `rhyme-scheme` (3-5, curriculum-literacy-4-5) | open |
+| LR-26 | `rhyme-scheme` (3-5, curriculum-literacy-4-5) | done 12-21 |
 | LR-27 | `clue-words` (3-5, curriculum-literacy-4-5) | open |
 | LR-28 | `plot-mountain` (3-5, curriculum-literacy-4-5) | open |
 | LR-29 | `prove-it` (4-5, curriculum-literacy-4-5) | open |
@@ -92,3 +92,4 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-23: `root-tree` (Word Tree, 3-4) new program: graft prefix and suffix leaves onto a fixed root so each branch makes the word on its clue (player replay playful; helpless helper helpful; export portable transport import; photographer autograph paragraph), then pick the root a family shares (port, with sport as the miss). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-24: `suffix-press` (Ending Press, 1-4) new program: pull one lever (drop e, double, y to i) or none so base plus ending is spelled right; the rule is derived by code from the word's last letters. Problem 1 is the grade 1 step (jumping, helper, kicked, with hoping the only change). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-25: `join-the-clauses` (Clause Train, 3-5) new program: couple two thought cars with and, but, so or because plus a comma hook (comma before and, but, so; none before because in the middle); fix a run-on two different ways. `canvas-check` 5/5, pilot tier.
+- 12-21 LR-26: `rhyme-scheme` (Rhyme Scheme, 3-5) new program: tag each poem line's ending with a letter so rhyming lines share one (AABB, ABAB, AABB with the rough/though trap, ABABCC, ABCB); lines read aloud on tap. The hopper's arrange-lines and beat-counter steps are left for a later program. `canvas-check` 5/5, pilot tier.
