@@ -15,8 +15,8 @@ next run then removes the native modes. Nothing is removed from a native before 
 
 | Row | Item | After | Status |
 |---|---|---|---|
-| LR-1 | Build `ed-press` (Then and Now Press: -s, -ing, -ed by a sentence cue; LA001-03-G) | | open |
-| LR-2 | Build `pick-the-path` (over, under, through, around, across routes to one finish; LA004-05-H) | | open |
+| LR-1 | Build `ed-press` (Then and Now Press: -s, -ing, -ed by a sentence cue; LA001-03-G) | | done 12-21 |
+| LR-2 | Build `pick-the-path` (over, under, through, around, across routes to one finish; LA004-05-H) | | done 12-21 |
 | LR-3 | Build `trace-every-letter` (stroke templates for all 26 letters, one letter group per problem; extend `letter-trails`'s stroke format). PK-K, so also a play-day line in `SESSION_NEW` | | open |
 
 ## 2. Check what was built (`/canvas-eval`, free)
@@ -77,3 +77,6 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 ## Log
 
 One line per run: date, row, what changed, PR.
+
+- 12-21 LR-1: `ed-press` built (5 problems: dogs and one cat; jumping and frogs; kicked and kicking; rained, raining and an -s taken off; paints, painted, painting). `canvas-check` 5/5, pilot tier.
+- 12-21 LR-2: `pick-the-path` built (over or under a log, through a tunnel or around the hill, across or around a pond, under a bridge, through a log then around a pond). `canvas-check` 5/5, pilot tier.
