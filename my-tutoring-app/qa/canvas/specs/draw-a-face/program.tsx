@@ -5,6 +5,7 @@ function Display({ params, lumina }) {
   // eyes: drawing with a plan, and the parts of a face. The kit's useDraw, shapeOf and encloses read the marks.
   // params.given: what is drawn already: 'body' | 'head' | 'eyes'. params.want: what makes the picture finished:
   // 'head' | 'eyes' | 'mouth' | 'face'. params.crayon: the crayon colour.
+  // The paper lies on the kit's Art.Scene table; every finished mark puffs a little crayon dust where it ends.
   const W = 680, H = 450, HC = { x: 340, y: 160 }, HR = 92, NECK = 262;
   const given = ['body', 'head', 'eyes'].includes(params.given) ? params.given : 'body';
   const want = ['head', 'eyes', 'mouth', 'face'].includes(params.want) ? params.want : 'head';
@@ -39,17 +40,22 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Draw a Friend" caption="Draw with one finger.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Scene w={W} h={H} place="table">
+        <rect x="14" y="18" width={W - 20} height={H - 20} rx="12" fill="#000" opacity="0.3" filter={Art.filter.soft} style={{ pointerEvents: 'none' }} />
         <rect id="paper" x="10" y="10" width={W - 20} height={H - 20} rx="12" fill="#fffbeb" stroke="#e7e5e4" strokeWidth="3" />
+        <rect x="10" y="10" width={W - 20} height={H - 20} rx="12" fill="url(#dfLight)" style={{ pointerEvents: 'none' }} />
+        <defs><radialGradient id="dfLight" cx="0.3" cy="0.2" r="0.9"><stop offset="0" stopColor="#fff" stopOpacity="0.5" /><stop offset="1" stopColor="#d6b98c" stopOpacity="0.18" /></radialGradient></defs>
         <g style={{ pointerEvents: 'none' }} fill="none" stroke="#57534e" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
           <path d={`M 340 ${NECK} V 274 M 290 274 H 390 L 400 370 H 280 Z M 290 286 L 230 340 M 390 286 L 450 340 M 310 370 V 425 M 370 370 V 425`} fill="#fde68a" />
           {given !== 'body' && <circle cx={HC.x} cy={HC.y} r={HR} fill="#fef3c7" />}
           {given === 'eyes' && [-30, 30].map(dx => <circle key={dx} cx={HC.x + dx} cy={HC.y - 22} r="7" fill="#57534e" />)}
         </g>
-        <g transform="translate(590 380) rotate(-35)" style={{ pointerEvents: 'none' }}><rect x="-14" y="-60" width="28" height="100" rx="5" fill={crayon} stroke="#1c1917" strokeWidth="3" /><path d="M -14 -60 L 0 -88 L 14 -60 Z" fill={crayon} stroke="#1c1917" strokeWidth="3" /><rect x="-14" y="-30" width="28" height="30" fill="#fff" opacity="0.35" /></g>
+        <Art.Shadow x={596} y={400} w={90} /><g transform="translate(590 380) rotate(-35)" style={{ pointerEvents: 'none' }}><rect x="-14" y="-60" width="28" height="100" rx="5" fill={crayon} stroke="#1c1917" strokeWidth="3" /><rect x="-14" y="-60" width="28" height="100" rx="5" fill={Art.fill.cylinder} /><path d="M -14 -60 L 0 -88 L 14 -60 Z" fill={crayon} stroke="#1c1917" strokeWidth="3" /><rect x="-14" y="-30" width="28" height="30" fill="#fff" opacity="0.35" /></g>
         <g style={{ pointerEvents: 'none' }} fill="none" stroke={crayon} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
           {draw.strokes.map((s, i) => (s.length < 3 ? <circle key={i} cx={s[0].x} cy={s[0].y} r="9" fill={crayon} /> : <path key={i} d={draw.path(s)} />))}
         </g>
+        {done.length > 0 && (() => { const last = done[done.length - 1], e = last[last.length - 1]; return <Art.Burst x={e.x} y={e.y} kind="dust" color={crayon} play={done.length} size={0.5} />; })()}
+        </Art.Scene>
       </svg>
     </Panel>
   );

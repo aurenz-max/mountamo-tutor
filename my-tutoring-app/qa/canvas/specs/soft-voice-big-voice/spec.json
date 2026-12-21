@@ -12,7 +12,8 @@
     "Worked by the child's voice alone. How the child used their voice is the lesson's reading of each turn (useVoiceHeard: the decisions model, gemini-decision-1, hears the turn's clip blind and says soft, ordinary, loud or none), never the mic level, which the mic's automatic gain control flattens. Offline, the tester's stand-in buttons play both.",
     "The mic level only draws the voice: rings at the child's spot grow with it and the bunny's ears come up while it hears something. They look the same for a right and a wrong voice.",
     "An ordinary voice does nothing: the shy bunny stays down and the lion sleeps on, so the child has to choose soft or loud.",
-    "The last problem needs both at once: a soft voice for the bunny and never a loud one, since a big voice wakes the lion and sends the bunny back down."
+    "The last problem needs both at once: a soft voice for the bunny and never a loud one, since a big voice wakes the lion and sends the bunny back down.",
+    "12-17: restyled onto the art kit (12-17: restyled onto the art kit (Art.Scene meadow by day or dusk without loose decor, two Art.Flower at the edges, Art.Shadow, shade and sheen fills; grass leaves Art.Burst whenever the bunny pops up or ducks, dust when Lion wakes); goals and plays unchanged.); goals and plays unchanged."
   ],
   "problems": [
     {

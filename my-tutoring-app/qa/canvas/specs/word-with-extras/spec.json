@@ -1,0 +1,236 @@
+{
+  "id": "word-with-extras",
+  "title": "Word with Extras",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "kindergarten to grade 1",
+    "objective": "Build a picture's whole word from a bin that also holds letters it does not need."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "Two extra letters in the bin, each one that makes a near word (fix, pit, cap, ten), so the miss is one sound wrong."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "choose the letters the sounds need",
+    "summary": "Build the picture's three-letter word from a bin with extra letters, choosing each letter by its sound. Step 6 of the word ladder."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "fox"
+          ]
+        },
+        "letters": "fxobi",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads fox.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-f",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-o",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-x",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-f",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-x",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes fix: the middle vowel wrong."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "pig"
+          ]
+        },
+        "letters": "gpiat",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads pig.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-g",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes pit: the last sound wrong."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "cup"
+          ]
+        },
+        "letters": "pcuat",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Make the word for this picture.",
+      "goal": "The mat reads cup.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-u",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes cap: the middle vowel wrong."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "hen"
+          ]
+        },
+        "letters": "nhetb",
+        "frame": "___"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Make the word for this picture.",
+      "goal": "The mat reads hen.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes ten: the first sound wrong."
+    }
+  ]
+}

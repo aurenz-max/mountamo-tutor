@@ -9,8 +9,12 @@
  *   3. a finisher (listening, words, stories, feelings).
  * The middle canvas is always one the child has not met. Days climb from age 3 to ready for kindergarten, and a canvas
  * that comes back has rested at least `REST_DAYS` days. `playDays.test.ts` holds all of this.
+ *
+ * A child plays a day as three sessions, one per track (`playSessions.ts`, USER 2026-12-21): these three canvases go
+ * to the sessions of their tracks, and each session is filled with old friends from its track.
  */
 import { PLAY_CANVASES, type PlayTier } from './playCanvases';
+import { getPlaySession, sessionAsDay, type PlayTrack } from './playSessions';
 
 export interface PlayDay {
   id: string;
@@ -19,6 +23,8 @@ export interface PlayDay {
   title: string;
   tier: PlayTier;
   canvases: readonly string[];
+  /** Set when this is one session of a day (`playSessions.ts`), not the hand-written day. */
+  track?: PlayTrack;
 }
 
 /** How many days later a canvas may come back. */
@@ -86,6 +92,7 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🖼️', 'Jigsaw Day', 'age-4', 'paint-pots', 'picture-puzzle', 'who-is-sleeping'],
   ['🥕', 'Bunny Maze Day', 'age-4', 'string-the-beads', 'bunny-maze', 'wake-the-puppy'],
   ['🧁', 'Cupcake Day', 'age-4', 'draw-a-face', 'give-the-same', 'bedtime-bear'],
+  ['🧊', 'Ice Pop Day', 'age-4', 'echo-drums', 'ice-pops', 'what-happened'],
   ['🪺', 'Tower to the Nest Day', 'age-4', 'chalk-shapes', 'tower-to-the-nest', 'simon-bear'],
   ['🔠', 'Letter Maker Day', 'age-4', 'sound-boxes', 'letter-maker', 'smell-the-flower'],
   ['✏️', 'Is It Writing Day', 'age-4', 'fence-the-sheep', 'is-it-writing', 'what-could-help'],
@@ -99,6 +106,7 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🔤', 'Letter Hunt Day', 'ready-for-k', 'rainbow-gap', 'letter-hunt', 'silly-picture'],
   ['🐸', 'Froggy Day', 'ready-for-k', 'word-steps', 'frogs-under-the-log', 'what-made-that'],
   ['🌙', 'Sun and Moon Day', 'ready-for-k', 'copy-the-tune', 'day-or-night', 'load-the-truck'],
+  ['🍂', 'Seasons Day', 'ready-for-k', 'letter-trails', 'tree-through-the-year', 'tell-the-tale'],
   ['🐍', 'Long Snake, Long Train Day', 'ready-for-k', 'robot-talk', 'longer-snake', 'story-train'],
   ['🐔', 'Mother Hen Day', 'ready-for-k', 'first-sound-basket', 'big-and-little-letters', 'ask-a-grown-up'],
   ['⌨️', 'Keyboard Day', 'ready-for-k', 'sound-spy', 'key-letters', 'make-it-right'],
@@ -144,8 +152,10 @@ export const PLAY_DAYS: readonly PlayDay[] = DAYS.map(([emoji, title, tier, ...c
 const ONE_CANVAS = 'canvas-';
 export const oneCanvasPlayId = (canvasId: string): string => `${ONE_CANVAS}${canvasId}`;
 
-/** A play day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
+/** A play day, one session of a day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
 export const getPlayDay = (id: string | undefined): PlayDay | undefined => {
+  const session = getPlaySession(id);
+  if (session) return sessionAsDay(session);
   const canvasId = id?.startsWith(ONE_CANVAS) ? id.slice(ONE_CANVAS.length) : undefined;
   const canvas = canvasId ? PLAY_CANVASES[canvasId] : undefined;
   return canvas ? { id: id!, emoji: '🧸', title: canvas.title, tier: canvas.tier, canvases: [canvasId!] } : PLAY_DAYS.find(d => d.id === id);

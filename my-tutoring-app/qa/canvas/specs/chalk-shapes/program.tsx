@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // needs one thing drawn: rain falling down from a cloud, a road across to a house, a ball for a seal, a ribbon
   // down and across a present, a window on a house. The child draws with a finger in chalk; the chalk stays as drawn.
   // The kit's useDraw keeps the strokes and shapeOf and crossOf say what each one is.
+  // The board hangs on a wall in the kit's Art.Scene (a room), with a chalk ledge; each stroke ends in a puff of chalk dust.
   // params.make: 'rain' | 'road' | 'ball' | 'ribbon' | 'window'. params.chalk: the chalk colour.
   const W = 680, H = 450;
   const make = ['rain', 'road', 'ball', 'ribbon', 'window'].includes(params.make) ? params.make : 'rain';
@@ -11,6 +12,9 @@ function Display({ params, lumina }) {
   const draw = useDraw({ svgRef, max: 16 });
   const done = draw.strokes.filter((s, i) => !(draw.drawing && i === draw.strokes.length - 1));
   const shapes = done.map(shapeOf);
+  const [ends, setEnds] = useState(0);
+  useEffect(() => { if (!draw.drawing && draw.strokes.length) setEnds(n => n + 1); }, [draw.drawing]);
+  const lastStroke = draw.strokes[draw.strokes.length - 1], tip = lastStroke ? lastStroke[lastStroke.length - 1] : { x: 0, y: 0 };
 
   const BOX = { x: 240, y: 170, w: 200, h: 150 }, WALL = { x: 220, y: 180, w: 240, h: 200 };
   const inside = (p, r) => p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h;
@@ -30,8 +34,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="The Chalkboard" caption="Draw with your finger.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Scene w={W} h={H} place="room" ground={424} window={false} wall="#fcd9a8">
+        <rect x="20" y="24" width={W - 32} height={H - 34} rx="12" fill="#000" opacity="0.3" filter={Art.filter.soft} style={{ pointerEvents: 'none' }} />
         <rect id="board" x="10" y="10" width={W - 20} height={H - 20} rx="14" fill="#1f3b2d" stroke="#92400e" strokeWidth="12" />
+        <g style={{ pointerEvents: 'none' }}>
+          <rect x="10" y="10" width={W - 20} height={H - 20} rx="14" fill="none" stroke={Art.fill.wood} strokeWidth="12" />
+          <rect x="16" y="16" width={W - 32} height={H - 32} rx="9" fill={Art.fill.shade} opacity="0.35" />
+          <rect x="70" y={H - 22} width={W - 140} height="14" rx="4" fill="#b45309" /><rect x="70" y={H - 22} width={W - 140} height="14" rx="4" fill={Art.fill.wood} opacity="0.6" />
+          {[['#f8fafc', 110], ['#fde68a', 140], ['#f9a8d4', 168]].map(([c, x]) => <rect key={x} x={x} y={H - 30} width="22" height="9" rx="4" fill={c} />)}
+          <rect x="520" y={H - 36} width="58" height="18" rx="5" fill="#475569" /><rect x="520" y={H - 26} width="58" height="8" rx="3" fill="#cbd5e1" />
+        </g>
         <g style={{ pointerEvents: 'none' }} fill="none" stroke="#cbd5e1" strokeOpacity="0.75" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
           {make === 'rain' && <g><path d="M 250 120 Q 230 80 270 72 Q 290 34 340 48 Q 380 28 410 62 Q 450 66 440 104 Q 450 124 420 124 H 270 Q 248 126 250 120 Z" />
             <path d="M 40 400 Q 200 380 340 396 T 640 392" /><path d="M 120 400 v -22 M 128 400 l 8 -18 M 560 396 v -24 M 568 396 l 8 -16" /></g>}
@@ -45,6 +57,8 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }} fill="none" stroke={chalk} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" opacity="0.95">
           {draw.strokes.map((s, i) => <path key={i} d={draw.path(s)} />)}
         </g>
+        <Art.Burst x={tip.x} y={tip.y} kind="dust" color={chalk} play={ends || null} size={0.8} />
+        </Art.Scene>
       </svg>
     </Panel>
   );

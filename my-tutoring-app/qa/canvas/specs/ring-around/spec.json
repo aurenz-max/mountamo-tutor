@@ -15,7 +15,8 @@
     "The rope does not go over an animal: the animal ducks and the line skips it, so scribbling over it is not a ring.",
     "Problem 1 has pale stones to follow; then no stones; then a frog to leave outside; then two animals in one ring.",
     "Invisible #mark points are for plays only.",
-    "Preschool play test (12-12): random scribbles met the old goal (rope in 11 of 12 slices round the duck) on up to 9 plays in 10, and a line above plus a line below the duck counted as a ring. The goal is now that the rope shuts the animal in: a flood from the animal cannot reach the edge, with gaps up to about 40 px forgiven."
+    "Preschool play test (12-12): random scribbles met the old goal (rope in 11 of 12 slices round the duck) on up to 9 plays in 10, and a line above plus a line below the duck counted as a ring. The goal is now that the rope shuts the animal in: a flood from the animal cannot reach the edge, with gaps up to about 40 px forgiven.",
+    "12-17: restyled onto the art kit (Art.Scene lawn with the pond on it, Art.Float on the animals, Art.Burst splash on every touch of the water and over an animal); goals and plays unchanged."
   ],
   "problems": [
     {
