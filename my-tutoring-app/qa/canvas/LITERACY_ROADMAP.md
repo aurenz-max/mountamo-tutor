@@ -56,7 +56,7 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 | LR-17 | `contraction-press` (1-2, fundamentals-literacy) | done 12-21 |
 | LR-18 | `compound-workshop` (1-2, fundamentals-literacy) | done 12-21 |
 | LR-19 | `crossword-build` (2-3, fundamentals-literacy) | open |
-| LR-20 | `homophone-bakery` (2-3, fundamentals-literacy) | open |
+| LR-20 | `homophone-bakery` (2-3, fundamentals-literacy) | done 12-21 |
 | LR-21 | `word-thermometer` (2-3, fundamentals-literacy) | open |
 | LR-22 | `sentence-telescope` (2-3, fundamentals-literacy) | open |
 | LR-23 | `root-tree` (3-4, fundamentals-literacy) | open |
@@ -86,3 +86,4 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-16: `end-marks` (Sign Painter, 1-2) built: paint . ? ! on signs people hold; faces carry the meaning (asking with no asking word; What a big dog against What is your dog called). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-17: `contraction-press` (Word Press, 1-2) built: pop out the letters that leave and set the apostrophe (don't, I'm, it's, she'll, can't). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-18: `compound-workshop` (Word Workshop, 1-2) built on Beat Builder's mat: join two word cards for sunflower, snowman, starfish, toothbrush, ladybug, with decoys that fit one part. `canvas-check` 5/5, pilot tier.
+- 12-21 LR-20: `homophone-bakery` (Sound-Alike Post, 2-3) built on the mailbox program: post each picture in the box with its spelling (sun son, pear pair, sea see, night knight, meat meet, hair hare). `canvas-check` 5/5, pilot tier.

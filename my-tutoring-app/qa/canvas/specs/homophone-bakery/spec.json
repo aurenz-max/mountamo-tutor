@@ -1,0 +1,689 @@
+{
+  "id": "homophone-bakery",
+  "title": "Sound-Alike Post",
+  "request": {
+    "topic": "Homophones: words that sound the same and are spelled differently",
+    "grade": "grade 2 to grade 3",
+    "objective": "Match each meaning to its spelling for homophone pairs (sun and son, pear and pair, sea and see, night and knight, meat and meet, hair and hare)"
+  },
+  "from": "qa/canvas/hopper/entries/fundamentals-literacy.json entry homophone-bakery, written by Claude Code (no model call), LITERACY_ROADMAP LR-20",
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "2",
+      "3"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the spelling tells which meaning",
+    "summary": "Post pictures into boxes labelled with homophone spellings: sun and son, pear and pair, sea and see, night and knight, meat and meet, hair and hare, mixed, with one box left empty."
+  },
+  "polish": [
+    "Built on the mailbox program (Long or Short) instead of the hopper's bakery slips: the picture carries the meaning and the box carries the spelling, so the match is meaning to spelling.",
+    "A tap on a picture says a short phrase (a pair of socks), not just the word, since the word alone sounds like its pair.",
+    "The last problem has a box that gets nothing (sun), so filling every box misses.",
+    "Shown only."
+  ],
+  "problems": [
+    {
+      "params": {
+        "boxes": [
+          "sun",
+          "son",
+          "pear",
+          "pair"
+        ],
+        "parcels": [
+          {
+            "k": "p-sun",
+            "e": "☀️",
+            "name": "the sun in the sky"
+          },
+          {
+            "k": "p-son",
+            "e": "👦",
+            "name": "a son, a boy in a family"
+          },
+          {
+            "k": "p-pear",
+            "e": "🍐",
+            "name": "a pear to eat"
+          },
+          {
+            "k": "p-pair",
+            "e": "🧦",
+            "name": "a pair of socks"
+          }
+        ],
+        "goes": {
+          "p-sun": "sun",
+          "p-son": "son",
+          "p-pear": "pear",
+          "p-pair": "pair"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Each picture goes in the box with its spelling. Tap a picture to hear it.",
+      "goal": "sun: p-sun; son: p-son; pear: p-pear; pair: p-pair.",
+      "missIs": "Posts the socks in pear: knows the sound, not which spelling.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-p-sun"
+        },
+        {
+          "do": "click",
+          "target": "#box-sun"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-son"
+        },
+        {
+          "do": "click",
+          "target": "#box-son"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pear"
+        },
+        {
+          "do": "click",
+          "target": "#box-pear"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pair"
+        },
+        {
+          "do": "click",
+          "target": "#box-pair"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-p-sun"
+        },
+        {
+          "do": "click",
+          "target": "#box-sun"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-son"
+        },
+        {
+          "do": "click",
+          "target": "#box-son"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pear"
+        },
+        {
+          "do": "click",
+          "target": "#box-pear"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pair"
+        },
+        {
+          "do": "click",
+          "target": "#box-pear"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "sea",
+          "see",
+          "night",
+          "knight"
+        ],
+        "parcels": [
+          {
+            "k": "p-sea",
+            "e": "🌊",
+            "name": "the sea"
+          },
+          {
+            "k": "p-see",
+            "e": "👀",
+            "name": "eyes that see"
+          },
+          {
+            "k": "p-night",
+            "e": "🌙",
+            "name": "the night sky"
+          },
+          {
+            "k": "p-knight",
+            "e": "🛡️",
+            "name": "a knight with a shield"
+          }
+        ],
+        "goes": {
+          "p-sea": "sea",
+          "p-see": "see",
+          "p-night": "night",
+          "p-knight": "knight"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Each picture goes in the box with its spelling.",
+      "goal": "sea: p-sea; see: p-see; night: p-night; knight: p-knight.",
+      "missIs": "Posts the knight in night: the k is silent, so the word looks wrong.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-p-sea"
+        },
+        {
+          "do": "click",
+          "target": "#box-sea"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-see"
+        },
+        {
+          "do": "click",
+          "target": "#box-see"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-night"
+        },
+        {
+          "do": "click",
+          "target": "#box-night"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-knight"
+        },
+        {
+          "do": "click",
+          "target": "#box-knight"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-p-sea"
+        },
+        {
+          "do": "click",
+          "target": "#box-sea"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-see"
+        },
+        {
+          "do": "click",
+          "target": "#box-see"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-night"
+        },
+        {
+          "do": "click",
+          "target": "#box-night"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-knight"
+        },
+        {
+          "do": "click",
+          "target": "#box-night"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "meat",
+          "meet",
+          "hair",
+          "hare"
+        ],
+        "parcels": [
+          {
+            "k": "p-meat",
+            "e": "🥩",
+            "name": "meat to eat"
+          },
+          {
+            "k": "p-meet",
+            "e": "🤝",
+            "name": "two people meet"
+          },
+          {
+            "k": "p-hair",
+            "e": "💇",
+            "name": "hair on a head"
+          },
+          {
+            "k": "p-hare",
+            "e": "🐇",
+            "name": "a hare, like a big rabbit"
+          }
+        ],
+        "goes": {
+          "p-meat": "meat",
+          "p-meet": "meet",
+          "p-hair": "hair",
+          "p-hare": "hare"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Each picture goes in the box with its spelling.",
+      "goal": "meat: p-meat; meet: p-meet; hair: p-hair; hare: p-hare.",
+      "missIs": "Posts the hare in hair: picks the spelling seen more often.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-p-meat"
+        },
+        {
+          "do": "click",
+          "target": "#box-meat"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-meet"
+        },
+        {
+          "do": "click",
+          "target": "#box-meet"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hair"
+        },
+        {
+          "do": "click",
+          "target": "#box-hair"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hare"
+        },
+        {
+          "do": "click",
+          "target": "#box-hare"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-p-meat"
+        },
+        {
+          "do": "click",
+          "target": "#box-meat"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-meet"
+        },
+        {
+          "do": "click",
+          "target": "#box-meet"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hair"
+        },
+        {
+          "do": "click",
+          "target": "#box-hair"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hare"
+        },
+        {
+          "do": "click",
+          "target": "#box-hair"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "sun",
+          "son",
+          "sea",
+          "see",
+          "pear",
+          "pair"
+        ],
+        "parcels": [
+          {
+            "k": "p-sun",
+            "e": "☀️",
+            "name": "the sun"
+          },
+          {
+            "k": "p-see",
+            "e": "👀",
+            "name": "eyes that see"
+          },
+          {
+            "k": "p-pear",
+            "e": "🍐",
+            "name": "a pear"
+          },
+          {
+            "k": "p-son",
+            "e": "👦",
+            "name": "a son"
+          },
+          {
+            "k": "p-sea",
+            "e": "🌊",
+            "name": "the sea"
+          },
+          {
+            "k": "p-pair",
+            "e": "🧦",
+            "name": "a pair of socks"
+          }
+        ],
+        "goes": {
+          "p-sun": "sun",
+          "p-see": "see",
+          "p-pear": "pear",
+          "p-son": "son",
+          "p-sea": "sea",
+          "p-pair": "pair"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Post every picture in the box with its spelling.",
+      "goal": "sun: p-sun; son: p-son; sea: p-sea; see: p-see; pear: p-pear; pair: p-pair.",
+      "missIs": "Posts the eyes in sea: mixes the two spellings of one sound.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-p-sun"
+        },
+        {
+          "do": "click",
+          "target": "#box-sun"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-see"
+        },
+        {
+          "do": "click",
+          "target": "#box-see"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pear"
+        },
+        {
+          "do": "click",
+          "target": "#box-pear"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-son"
+        },
+        {
+          "do": "click",
+          "target": "#box-son"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-sea"
+        },
+        {
+          "do": "click",
+          "target": "#box-sea"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pair"
+        },
+        {
+          "do": "click",
+          "target": "#box-pair"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-p-sun"
+        },
+        {
+          "do": "click",
+          "target": "#box-sun"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-see"
+        },
+        {
+          "do": "click",
+          "target": "#box-sea"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pear"
+        },
+        {
+          "do": "click",
+          "target": "#box-pear"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-son"
+        },
+        {
+          "do": "click",
+          "target": "#box-son"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-sea"
+        },
+        {
+          "do": "click",
+          "target": "#box-sea"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-pair"
+        },
+        {
+          "do": "click",
+          "target": "#box-pair"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "night",
+          "knight",
+          "hair",
+          "hare",
+          "meat",
+          "meet",
+          "sun"
+        ],
+        "parcels": [
+          {
+            "k": "p-knight",
+            "e": "🛡️",
+            "name": "a knight"
+          },
+          {
+            "k": "p-meet",
+            "e": "🤝",
+            "name": "two people meet"
+          },
+          {
+            "k": "p-hair",
+            "e": "💇",
+            "name": "hair"
+          },
+          {
+            "k": "p-night",
+            "e": "🌙",
+            "name": "night"
+          },
+          {
+            "k": "p-hare",
+            "e": "🐇",
+            "name": "a hare"
+          },
+          {
+            "k": "p-meat",
+            "e": "🥩",
+            "name": "meat"
+          }
+        ],
+        "goes": {
+          "p-knight": "knight",
+          "p-meet": "meet",
+          "p-hair": "hair",
+          "p-night": "night",
+          "p-hare": "hare",
+          "p-meat": "meat"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Post every picture in the box with its spelling. One box gets nothing.",
+      "goal": "night: p-night; knight: p-knight; hair: p-hair; hare: p-hare; meat: p-meat; meet: p-meet.",
+      "missIs": "Posts the handshake in meat: one spelling for both meanings.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-p-knight"
+        },
+        {
+          "do": "click",
+          "target": "#box-knight"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-meet"
+        },
+        {
+          "do": "click",
+          "target": "#box-meet"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hair"
+        },
+        {
+          "do": "click",
+          "target": "#box-hair"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-night"
+        },
+        {
+          "do": "click",
+          "target": "#box-night"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hare"
+        },
+        {
+          "do": "click",
+          "target": "#box-hare"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-meat"
+        },
+        {
+          "do": "click",
+          "target": "#box-meat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-p-knight"
+        },
+        {
+          "do": "click",
+          "target": "#box-knight"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-meet"
+        },
+        {
+          "do": "click",
+          "target": "#box-meat"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hair"
+        },
+        {
+          "do": "click",
+          "target": "#box-hair"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-night"
+        },
+        {
+          "do": "click",
+          "target": "#box-night"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-hare"
+        },
+        {
+          "do": "click",
+          "target": "#box-hare"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-p-meat"
+        },
+        {
+          "do": "click",
+          "target": "#box-meat"
+        }
+      ]
+    }
+  ]
+}
