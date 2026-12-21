@@ -219,5 +219,9 @@ stands). With it, Word Flip's `build_inflect` has canvases for all three endings
 under, through, around, across) can be right; side view for over and under, a map for the rest, and two things in a
 row last. It gives Spatial Path its canvas. `canvas-check` 5/5, pilot tier.
 
-Still to build: `trace-every-letter`. The rest of this catalog is now a queue:
+`trace-every-letter` (K): Letter Trails' ladybug with stroke templates for all 26 small letters; one curriculum letter
+group per problem (numbered start dots first, faint outlines from problem 3), then b d p q. With it, Letter
+Workshop's `trace` has a full-alphabet canvas. `canvas-check` 5/5, pilot tier.
+
+Every hopper entry from 12-21 is now built. The rest of this catalog is now a queue:
 `LITERACY_ROADMAP.md`, worked one row per run by `/loop /literacy-roadmap`.
