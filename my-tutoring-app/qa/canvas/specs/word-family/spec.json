@@ -12,7 +12,7 @@
   "polish": [
     "An open build: many first letters make a real word, and the goal reads the word, so every one is met.",
     "Each problem takes a said answer through the say-any rhyme rule; the misrule is a word that starts like the family word.",
-    "Problem 4 fixes nothing: the child builds the whole rhyme of sun."
+    "Problem 4 draws every tile the same colour (USER 2026-12-21: no step jumps to an empty mat before Make a Word)."
   ],
   "serves": {
     "grades": [
@@ -24,7 +24,7 @@
       "build"
     ],
     "mechanism": "words that end the same rhyme",
-    "summary": "The end of a word family is on the mat (_at, _ug, _en); drag in any first letter that makes a real word, or say any word that rhymes. Then a whole rhyming word with nothing fixed. Step 8 of the word ladder, before Make a Word."
+    "summary": "The end of a word family is on the mat (_at, _ug, _en); drag in any first letter that makes a real word, or say any word that rhymes. Step 8 of the word ladder, before Make a Word."
   },
   "problems": [
     {
@@ -188,36 +188,27 @@
         "want": {
           "rhymes": "sun"
         },
-        "letters": "rfbuant",
-        "frame": "___",
+        "letters": "rfbsz",
+        "frame": "_un",
         "misrules": [
           {
             "says": "fan",
             "because": "ends with the same last sound but not the same middle"
           }
-        ]
+        ],
+        "vowels": false
       },
       "demand": {
-        "support": "none",
-        "case": "tempting"
+        "support": "partial",
+        "case": "varied"
       },
-      "ask": "Make a word that rhymes with sun, or say one.",
+      "ask": "Make a new word that rhymes with sun, or say one.",
       "goal": "A real word that rhymes with sun, other than sun, is on the mat.",
       "proof": [
         {
           "do": "drag",
           "target": "#bin-r",
           "to": "#c0-0"
-        },
-        {
-          "do": "drag",
-          "target": "#bin-u",
-          "to": "#c1-0"
-        },
-        {
-          "do": "drag",
-          "target": "#bin-n",
-          "to": "#c2-0"
         }
       ],
       "also": [
@@ -226,16 +217,6 @@
             "do": "drag",
             "target": "#bin-f",
             "to": "#c0-0"
-          },
-          {
-            "do": "drag",
-            "target": "#bin-u",
-            "to": "#c1-0"
-          },
-          {
-            "do": "drag",
-            "target": "#bin-n",
-            "to": "#c2-0"
           }
         ],
         [
@@ -243,37 +224,17 @@
             "do": "drag",
             "target": "#bin-b",
             "to": "#c0-0"
-          },
-          {
-            "do": "drag",
-            "target": "#bin-u",
-            "to": "#c1-0"
-          },
-          {
-            "do": "drag",
-            "target": "#bin-n",
-            "to": "#c2-0"
           }
         ]
       ],
       "miss": [
         {
           "do": "drag",
-          "target": "#bin-f",
+          "target": "#bin-s",
           "to": "#c0-0"
-        },
-        {
-          "do": "drag",
-          "target": "#bin-a",
-          "to": "#c1-0"
-        },
-        {
-          "do": "drag",
-          "target": "#bin-n",
-          "to": "#c2-0"
         }
       ],
-      "missIs": "Keeps the last sound only (fan): an end sound taken for a rhyme."
+      "missIs": "Puts s back: sun itself is not a new word in the family."
     }
   ]
 }
