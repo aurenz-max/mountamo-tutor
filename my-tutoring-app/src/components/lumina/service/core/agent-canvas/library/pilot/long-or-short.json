@@ -1,0 +1,868 @@
+{
+ "id": "long-or-short",
+ "title": "Long or Short",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "short vowel sound or long (its own name)",
+  "summary": "Post pictures, then printed words, into a Short box or a Long box by the vowel sound: pairs like cap and cape, kit and kite, tub and tube, then long vowels with no e (go, me) and a short word with an e (bed)."
+ },
+ "request": {
+  "topic": "Phonics: long and short vowel sounds",
+  "grade": "kindergarten to grade 1",
+  "objective": "Distinguish between long and short vowel sounds in single-syllable words (LA001-03-C)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Long or Short: a vowel says its short sound (cap, kit) or its long sound, its own name (cape, kite). Each picture or word is posted in the Short box or the Long box.\n  // A row of mailboxes, each with a letter on its door. Parcels in a sack each carry one picture (or, with\n  // params.words, one printed word). The child posts each parcel in the box where it belongs (tap a parcel, then a box;\n  // tap a posted parcel, then the sack, to take it back). Built from Letter Post, widened to a whole letter group.\n  // params.boxes: the letters on the boxes, 2 to 7 ('s', 'qu'). params.parcels: [{ k, e, name }], up to 14.\n  // params.goes: { parcel: letter | [letters] } where each parcel belongs (read by the goal only; a list when more than\n  // one box is right, as for a /k/ picture and the c and k boxes).\n  // params.basket: true adds a \"not here\" basket. params.words: true prints the word on each parcel, no picture.\n  // Nothing shows whether a parcel is in the right box: the lesson's Check does that.\n  const boxes = (Array.isArray(params.boxes) && params.boxes.length ? params.boxes : ['s', 'a', 't']).map(String).slice(0, 7);\n  const parcels = (Array.isArray(params.parcels) && params.parcels.length ? params.parcels : [{ k: 'sun', e: '☀️', name: 'sun' }, { k: 'tent', e: '⛺', name: 'tent' }]).slice(0, 14);\n  const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};\n  const basket = params.basket === true;\n  const words = params.words === true;\n\n  const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = k => { picked.current = k; setPick(k); };\n  const fits = (p, b) => { const g = goes[p.k] ?? 'none'; return Array.isArray(g) ? g.includes(b) : g === b; };\n\n  const goalMet = parcels.every(p => where[p.k] !== null && fits(p, where[p.k]));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      boxes: boxes.map(b => `box ${b}: ${parcels.filter(p => where[p.k] === b).map(p => p.name).join(', ') || 'empty'}`).join('; '),\n      ...(basket ? { notHereBasket: parcels.filter(p => where[p.k] === 'none').map(p => p.name).join(', ') || 'empty' } : {}),\n      inTheSack: parcels.filter(p => where[p.k] === null).map(p => p.name).join(', ') || 'nothing',\n      parcelsShow: words ? 'printed words' : 'pictures',\n    });\n  }, [where, goalMet]);\n\n  const tapParcel = k => { choose(picked.current === k ? null : k); const p = parcels.find(q => q.k === k); if (p && !words && picked.current === k) lumina.say(p.name); };\n  const post = to => { const k = picked.current; if (!k) return; setWhere(W => ({ ...W, [k]: to })); choose(null); };\n\n  const W = 700;\n  const spots = [...boxes, ...(basket ? ['none'] : [])];\n  const n = spots.length, GAP = 10;\n  const BW = Math.min(118, Math.floor((W - 20 - (n - 1) * GAP) / n));\n  const bx = i => (W - (n * BW + (n - 1) * GAP)) / 2 + i * (BW + GAP);\n  const BY = 16, BH = 250;\n  const PS0 = words ? 74 : 64, PITCH = words ? PS0 * 1.25 + 12 : PS0 + 18;\n  const PC = Math.max(1, Math.floor((W - 48) / PITCH));\n  const sack = parcels.filter(p => where[p.k] === null);\n  const rows = Math.max(1, Math.ceil(parcels.length / PC));\n  const PS = PS0;\n  const SACK_Y = BY + BH + 20, SACK_H = 30 + rows * (PS + 14);\n  const H = SACK_Y + SACK_H + 12;\n  const sackX = j => { const row = Math.floor(j / PC), inRow = Math.min(PC, sack.length - row * PC); return W / 2 + ((j % PC) - (inRow - 1) / 2) * PITCH; };\n  const sackY = j => SACK_Y + 15 + PS / 2 + Math.floor(j / PC) * (PS + 14);\n  // Inside a box: 2 across up to 4 parcels, then 3 across and smaller, so all stay inside.\n  const fit = cnt => { const cols = cnt <= 4 ? 2 : 3; const s = Math.min(cols === 2 ? 46 : 32, (BW - 10) / cols - 4); return { cols, s, step: s + 4, row: s + 6, top: BY + 120 }; };\n  const inX = (i, j, f) => bx(i) + BW / 2 + ((j % f.cols) - (f.cols - 1) / 2) * f.step;\n  const inY = (i, j, f) => f.top + f.s / 2 + Math.floor(j / f.cols) * f.row;\n\n  const parcel = (p, x, y, s) => {\n    const on = pick === p.k;\n    const wide = words && p.name.length > 2 ? s * 1.25 : s;\n    return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>\n      <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx=\"8\" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />\n      {words\n        ? <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={p.name.length <= 2 ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight=\"700\" fill=\"#fef3c7\" style={{ pointerEvents: 'none', fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{p.name}</text>\n        : <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Long or Short\" caption={words ? 'Tap a word, then a mailbox. Tap a posted word, then the sack, to take it back.' : 'Tap a parcel to hear it, then tap a mailbox. Tap a posted parcel, then the sack, to take it back.'}>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {boxes.map((b, i) => {\n          const x = bx(i);\n          return <g key={b} onClick={() => post(b)}>\n            <rect x={x + BW / 2 - 6} y={BY + BH - 30} width=\"12\" height=\"30\" fill=\"#475569\" />\n            <rect style={{ cursor: 'pointer' }} id={'box-' + b} x={x} y={BY} width={BW} height={BH - 30} rx=\"14\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" />\n            <rect x={x + 8} y={BY + 10} width={BW - 16} height=\"64\" rx=\"10\" fill=\"#f8fafc\" />\n            <text x={x + BW / 2} y={BY + 44} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={Math.min(50, (BW - 16) * (b.length > 1 ? Math.min(0.5, 1.5 / b.length) : 0.8))} fontWeight=\"700\" fill=\"#0f172a\" style={{ fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{b}</text>\n            <rect x={x + 14} y={BY + 86} width={BW - 28} height=\"7\" rx=\"3.5\" fill=\"#0f172a\" />\n          </g>;\n        })}\n        {basket && <g onClick={() => post('none')}>\n          <path style={{ cursor: 'pointer' }} id=\"basket\" d={`M${bx(n - 1)} ${BY + 90} h${BW} l-10 ${BH - 120} h${-(BW - 20)} z`} fill=\"#3f2a14\" stroke=\"#d97706\" strokeWidth=\"2.5\" />\n          <text x={bx(n - 1) + BW / 2} y={BY + 58} textAnchor=\"middle\" fontSize=\"36\">🚫</text>\n        </g>}\n        {spots.map((b, i) => { const inside = parcels.filter(p => where[p.k] === b), f = fit(inside.length); return inside.map((p, j) => parcel(p, inX(i, j, f), inY(i, j, f), f.s)); })}\n        <g id=\"sack\" onClick={() => post(null)} style={{ cursor: pick ? 'pointer' : 'default' }}>\n          <rect x=\"16\" y={SACK_Y} width={W - 32} height={SACK_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {sack.map((p, j) => parcel(p, sackX(j), sackY(j), PS))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "boxes": [
+     "short",
+     "long"
+    ],
+    "parcels": [
+     {
+      "k": "kite",
+      "e": "🪁",
+      "name": "kite"
+     },
+     {
+      "k": "cap",
+      "e": "🧢",
+      "name": "cap"
+     },
+     {
+      "k": "kit",
+      "e": "🧰",
+      "name": "kit"
+     },
+     {
+      "k": "cape",
+      "e": "🦸",
+      "name": "cape"
+     }
+    ],
+    "goes": {
+     "cap": "short",
+     "cape": "long",
+     "kit": "short",
+     "kite": "long"
+    }
+   },
+   "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+   "goal": "Short: cap, kit. Long: cape, kite.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-kite"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cap"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kit"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cape"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-kite"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cap"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kit"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cape"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    }
+   ],
+   "scene": {
+    "boxes": "box short: empty; box long: empty",
+    "inTheSack": "kite, cap, kit, cape",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box short: cap, kit; box long: kite, cape",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box short: cap, kit, cape; box long: kite",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "short",
+     "long"
+    ],
+    "parcels": [
+     {
+      "k": "rope",
+      "e": "🪢",
+      "name": "rope"
+     },
+     {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
+     },
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
+     },
+     {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     },
+     {
+      "k": "bike",
+      "e": "🚲",
+      "name": "bike"
+     },
+     {
+      "k": "cake",
+      "e": "🎂",
+      "name": "cake"
+     }
+    ],
+    "goes": {
+     "cake": "long",
+     "cat": "short",
+     "bike": "long",
+     "pig": "short",
+     "rope": "long",
+     "dog": "short"
+    }
+   },
+   "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+   "goal": "Short: cat, pig, dog. Long: cake, bike, rope.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-rope"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bike"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cake"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-rope"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bike"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cake"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "scene": {
+    "boxes": "box short: empty; box long: empty",
+    "inTheSack": "rope, pig, dog, cat, bike, cake",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box short: pig, dog, cat; box long: rope, bike, cake",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box short: rope, pig, dog, cat; box long: bike, cake",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "short",
+     "long"
+    ],
+    "parcels": [
+     {
+      "k": "cube",
+      "e": "🧊",
+      "name": "cube"
+     },
+     {
+      "k": "bus",
+      "e": "🚌",
+      "name": "bus"
+     },
+     {
+      "k": "kit",
+      "e": "🧰",
+      "name": "kit"
+     },
+     {
+      "k": "fox",
+      "e": "🦊",
+      "name": "fox"
+     },
+     {
+      "k": "bone",
+      "e": "🦴",
+      "name": "bone"
+     },
+     {
+      "k": "kite",
+      "e": "🪁",
+      "name": "kite"
+     }
+    ],
+    "goes": {
+     "cube": "long",
+     "bus": "short",
+     "bone": "long",
+     "fox": "short",
+     "kite": "long",
+     "kit": "short"
+    }
+   },
+   "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+   "goal": "Short: bus, fox, kit. Long: cube, bone, kite.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-cube"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bus"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kit"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bone"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kite"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-cube"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bus"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kit"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bone"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kite"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "scene": {
+    "boxes": "box short: empty; box long: empty",
+    "inTheSack": "cube, bus, kit, fox, bone, kite",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box short: bus, kit, fox; box long: cube, bone, kite",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box short: kit, fox; box long: cube, bus, bone, kite",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "short",
+     "long"
+    ],
+    "parcels": [
+     {
+      "k": "hope",
+      "e": "",
+      "name": "hope"
+     },
+     {
+      "k": "hop",
+      "e": "",
+      "name": "hop"
+     },
+     {
+      "k": "tub",
+      "e": "",
+      "name": "tub"
+     },
+     {
+      "k": "pin",
+      "e": "",
+      "name": "pin"
+     },
+     {
+      "k": "tube",
+      "e": "",
+      "name": "tube"
+     },
+     {
+      "k": "pine",
+      "e": "",
+      "name": "pine"
+     }
+    ],
+    "goes": {
+     "tub": "short",
+     "tube": "long",
+     "pin": "short",
+     "pine": "long",
+     "hop": "short",
+     "hope": "long"
+    },
+    "words": true
+   },
+   "ask": "Read each word. Is its vowel short or long? Post it in that box.",
+   "goal": "Short: tub, pin, hop. Long: tube, pine, hope.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-hope"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hop"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tub"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pin"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tube"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pine"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-hope"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hop"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tub"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pin"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-tube"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pine"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "scene": {
+    "boxes": "box short: empty; box long: empty",
+    "inTheSack": "hope, hop, tub, pin, tube, pine",
+    "parcelsShow": "printed words"
+   },
+   "proofScene": {
+    "boxes": "box short: hop, tub, pin; box long: hope, tube, pine",
+    "inTheSack": "nothing",
+    "parcelsShow": "printed words"
+   },
+   "missScene": {
+    "boxes": "box short: hop, tub, pin, tube; box long: hope, pine",
+    "inTheSack": "nothing",
+    "parcelsShow": "printed words"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "short",
+     "long"
+    ],
+    "parcels": [
+     {
+      "k": "me",
+      "e": "",
+      "name": "me"
+     },
+     {
+      "k": "bed",
+      "e": "",
+      "name": "bed"
+     },
+     {
+      "k": "sit",
+      "e": "",
+      "name": "sit"
+     },
+     {
+      "k": "hi",
+      "e": "",
+      "name": "hi"
+     },
+     {
+      "k": "go",
+      "e": "",
+      "name": "go"
+     },
+     {
+      "k": "note",
+      "e": "",
+      "name": "note"
+     }
+    ],
+    "goes": {
+     "go": "long",
+     "me": "long",
+     "bed": "short",
+     "hi": "long",
+     "sit": "short",
+     "note": "long"
+    },
+    "words": true
+   },
+   "ask": "Read each word. Is its vowel short or long? Post it in that box.",
+   "goal": "Short: bed, sit. Long: go, me, hi, note.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-me"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-sit"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hi"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-go"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-note"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-me"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-sit"
+    },
+    {
+     "do": "click",
+     "target": "#box-short"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hi"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-go"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-note"
+    },
+    {
+     "do": "click",
+     "target": "#box-long"
+    }
+   ],
+   "scene": {
+    "boxes": "box short: empty; box long: empty",
+    "inTheSack": "me, bed, sit, hi, go, note",
+    "parcelsShow": "printed words"
+   },
+   "proofScene": {
+    "boxes": "box short: bed, sit; box long: me, hi, go, note",
+    "inTheSack": "nothing",
+    "parcelsShow": "printed words"
+   },
+   "missScene": {
+    "boxes": "box short: sit; box long: me, bed, hi, go, note",
+    "inTheSack": "nothing",
+    "parcelsShow": "printed words"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 3.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  }
+ ]
+}
