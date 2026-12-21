@@ -1,0 +1,190 @@
+{
+  "id": "rain-for-the-farm",
+  "title": "Rain for the Farm",
+  "request": {
+    "topic": "The water cycle: evaporation, clouds, rain and snow, and water flowing back down",
+    "grade": "grade 1 to grade 2",
+    "objective": "Run the water cycle to fill a farm pond: the sun lifts water from a lake into a cloud, a cloud rains when it cools over a mountain (or when it is full), rain runs down a river, snow stays until it melts, and the same water goes round again."
+  },
+  "from": "written by Claude Code (no model call) for the earth and weather series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "Cause and effect in one running world, with two actions: hold the sun (it warms the lake, vapour rises and gathers into a cloud, snow on the mountain melts) and drag the cloud. Everything else follows by the same rules on every problem: a cloud rains when it rises over the cold mountain or when it is full, rain on the mountain runs down the river, in winter it falls as snow and stays until it melts.",
+    "The pond shows how full it is by its water and nothing else; no tick, colour or word changes when it is full.",
+    "A full dark cloud left over the lake rains straight back into the lake, so holding the sun too long shows the loop closing on itself.",
+    "Strong look: a turning sun that spins faster while held, vapour curling up off the lake, clouds that grow and darken as they fill, rain and snow falling, a snow cap that grows and melts, a river that runs, a red barn and a cracked dry pond.",
+    "Each miss is a common idea: a cloud over the farm must rain on the farm, the sun alone fills the pond, more snow on the mountain fills the pond, and one cloudful is always enough."
+  ],
+  "serves": {
+    "grades": [
+      "1",
+      "2"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "the water cycle moves water round",
+    "summary": "Run the water cycle to fill a farm pond: hold the sun so water rises from a lake into a cloud, drag the cloud over a cold mountain so it rains, watch the river carry the water down, melt winter snow with the sun, and go round twice for a big pond. Evaporation, rain and snow, and water flowing back down."
+  },
+  "problems": [
+    {
+      "params": {
+        "cloud": 0.9,
+        "pond": "small"
+      },
+      "ask": "The farm pond is dry. Get rain from the cloud to fill it.",
+      "goal": "The pond is full: the cloud was moved over the cold mountain, where it rained, and the river carried the water down.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-mountain",
+          "shot": "raining"
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-farm"
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ]
+    },
+    {
+      "params": {
+        "cloud": 0,
+        "pond": "small"
+      },
+      "ask": "There are no clouds today. Make one and fill the farm pond.",
+      "goal": "The pond is full: the sun lifted water from the lake into a cloud, and the cloud rained on the mountain.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#sun",
+          "ms": 2300,
+          "shot": "cloud-made"
+        },
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-mountain",
+          "shot": "raining"
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#sun",
+          "ms": 3400
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ]
+    },
+    {
+      "params": {
+        "cloud": 0.5,
+        "snow": 1,
+        "winter": true,
+        "pond": "small",
+        "say": true
+      },
+      "ask": "Snow covers the mountain. Must it melt or freeze to fill the pond? Fill it.",
+      "goal": "The pond is full: the sun melted the snow and the meltwater ran down the river.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#sun",
+          "ms": 3000,
+          "shot": "melting"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-mountain"
+        },
+        {
+          "do": "wait",
+          "ms": 4200
+        }
+      ]
+    },
+    {
+      "params": {
+        "cloud": 0,
+        "pond": "big"
+      },
+      "ask": "This pond is big. Fill it to the top.",
+      "goal": "The big pond is full: the water went round twice, lake to cloud to mountain to river to pond.",
+      "proof": [
+        {
+          "do": "hold",
+          "target": "#sun",
+          "ms": 2300
+        },
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-mountain",
+          "shot": "first-rain"
+        },
+        {
+          "do": "wait",
+          "ms": 4000
+        },
+        {
+          "do": "hold",
+          "target": "#sun",
+          "ms": 2300
+        },
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-mountain",
+          "shot": "second-rain"
+        },
+        {
+          "do": "wait",
+          "ms": 4500
+        }
+      ],
+      "miss": [
+        {
+          "do": "hold",
+          "target": "#sun",
+          "ms": 2300
+        },
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#over-mountain"
+        },
+        {
+          "do": "wait",
+          "ms": 4500
+        }
+      ]
+    }
+  ]
+}
