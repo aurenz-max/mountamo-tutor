@@ -41,7 +41,7 @@ function Display({ params, lumina }) {
 
   const card = (c, i) => {
     const y = TOP + i * (CH + GAP), mid = y + CH / 2;
-    const bw = c.before.length * FS * 0.6, rootW = c.root.length * CW, endW = Math.max(on[c.id].length, 1) * CW;
+    const bw = c.before.length * FS * 0.6 + 8, rootW = c.root.length * CW, endW = Math.max(on[c.id].length, 1) * CW;
     const boxW = rootW + endW + 34, boxX = 150 + bw + 12;
     const afterX = boxX + boxW + (/^[.,!?]/.test(c.after) ? 4 : 12);
     return <g key={c.id}>

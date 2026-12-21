@@ -186,6 +186,15 @@ the pilot tier. Words were changed from the hopper draft to ones with a clear pi
 consonant except q (qu needs two letters in one place; `all-letter-post` carries it). `zip` is drawn as the
 zipper-mouth face, the weakest picture; a tap says its name.
 
+**Quality sweep (12-21, LR-4).** A blind play of every new literacy canvas found pictures a child names another way
+(mop drawn as a broom, rat read as mouse, pot as soup, kit as a toolbox) and printed-word problems too hard for K.
+Healed: the short-vowel words are now van map hat ram bat / web jet leg bed ten / zip kid six pig lip / fox dog log
+box hot / sun bug cup hut nut (every consonant but q and y; `all-letter-post` posts both); Vowel Sort and Long or
+Short use only clear pictures (Long or Short's word problems became pin pine tub tube and bee tree goat); Beat
+Builder's last two problems show one picture with 5 and 6 cards; Then and Now Press serves grade 1 only (every
+problem rests on reading a sentence); Pick the Path has three routes or more per problem; Case Jars and All-Letter
+Post have a preschool form (drag, bigger parcels, no title or caption), as in Letter Board.
+
 Not in play days: play days take only canvases that serve PK (`isPreschoolCanvas`), and spelling a whole CVC word is a
 K skill, like the ladder rungs after Finish the Word. `case-jars`, `all-letter-post` and `trace-every-letter` are the
 hopper entries that could serve PK and go into play days once built.

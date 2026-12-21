@@ -81,3 +81,4 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-1: `ed-press` built (5 problems: dogs and one cat; jumping and frogs; kicked and kicking; rained, raining and an -s taken off; paints, painted, painting). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-2: `pick-the-path` built (over or under a log, through a tunnel or around the hill, across or around a pond, under a bridge, through a log then around a pond). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-3: `trace-every-letter` built: stroke templates for all 26 small letters (ball-and-stick, checked on one contact sheet), one letter group per problem, then b d p q. `canvas-check` 5/5, pilot tier.
+- 12-21 LR-4 (first round): probes on all 14, blind play on 11. Heals: short-vowel pictures, Vowel Sort and Long or Short pictures, Beat Builder card counts, Then and Now Press to grade 1, Pick the Path routes, preschool drag form for Case Jars and All-Letter Post. Judge and second blind round still to run.
