@@ -10,7 +10,7 @@
  "program": "program.tsx",
  "polish": [
   "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant but q and y (qu is left to all-letter-post: the mat holds one letter per place).",
-  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, ram, hat, bat, dog, hot, ten and lip; bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
+  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, hat, can, bat, red, dog, hot and lip (round 2: ram, read as a sheep, became can; ten became red to keep r; hut, a word many K children do not know, became bus; the bin letters are mixed so the answer is never the first three tiles); bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
  ],
  "serves": {
   "grades": [
@@ -22,7 +22,7 @@
    "build"
   ],
   "mechanism": "short e in the middle of a CVC word",
-  "summary": "Spell three-letter words with the short e sound (web, jet, leg, bed, ten) by dragging letter tiles onto a word mat: first the middle e is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
+  "summary": "Spell three-letter words with the short e sound (web, jet, leg, bed, red) by dragging letter tiles onto a word mat: first the middle e is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
  },
  "problems": [
   {
@@ -126,7 +126,7 @@
       "leg"
      ]
     },
-    "letters": "gleai",
+    "letters": "glaei",
     "frame": "___"
    },
    "demand": {
@@ -178,7 +178,7 @@
       "bed"
      ]
     },
-    "letters": "dbeau",
+    "letters": "eduba",
     "frame": "___",
     "vowels": false
    },
@@ -228,10 +228,10 @@
    "params": {
     "want": {
      "pictures": [
-      "ten"
+      "red"
      ]
     },
-    "letters": "ntieab",
+    "letters": "ebidra",
     "frame": "___",
     "vowels": false
    },
@@ -240,11 +240,11 @@
     "case": "tempting"
    },
    "ask": "Make the word for this picture.",
-   "goal": "The mat reads ten.",
+   "goal": "The mat reads red.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-t",
+     "target": "#bin-r",
      "to": "#c0-0"
     },
     {
@@ -254,14 +254,14 @@
     },
     {
      "do": "drag",
-     "target": "#bin-n",
+     "target": "#bin-d",
      "to": "#c2-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-t",
+     "target": "#bin-r",
      "to": "#c0-0"
     },
     {
@@ -271,11 +271,11 @@
     },
     {
      "do": "drag",
-     "target": "#bin-n",
+     "target": "#bin-d",
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes tin: the middle sound wrong."
+   "missIs": "Makes rid: the middle sound wrong."
   }
  ]
 }
