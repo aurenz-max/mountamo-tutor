@@ -13,7 +13,8 @@
     "The friend walks in by itself when the problem opens, then all doors shut; a door answers a tap only after that.",
     "The first door opened is the first try: a wrong one opens on an empty house and sends wrong-try, so opening every door is not remembering.",
     "The scene tells the tutor the friend is out of sight, never which house.",
-    "Problem 3 waits three seconds with the doors shut while a cloud drifts by; problem 4 hides two friends."
+    "Problem 3 waits three seconds with the doors shut while a cloud drifts by; problem 4 hides two friends.",
+    "12-17: restyled onto the art kit (Art.Scene meadow without the butterfly, its own drifting cloud kept as the wait timer, a dust puff at each door tapped open); goals and plays unchanged."
   ],
   "problems": [
     {

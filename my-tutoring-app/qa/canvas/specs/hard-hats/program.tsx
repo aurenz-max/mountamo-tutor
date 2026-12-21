@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // each builder. A second hat on a head slides off and rolls back to the rack; a builder with no hat pats their head.
   // params.builders: [{ x, hat }] where each stands and whether they wear a hat already. params.hats: hats on the rack.
   // params.digger: x of an excavator parked behind them, or 0 for none.
+  // It stands in the kit's Art.Scene (a meadow by day, its ground dug to dirt); every drop lands with a puff.
   // ---- machine art: written in qa/canvas/specs/digger-scoops/machine-art.tsx and copied into each PK program; edit it there ----
   // Every machine faces right and is drawn in its own units: x from 0 at its back, y = 0 is the ground, up is negative.
   const MA = (() => {
@@ -192,6 +193,7 @@ function Display({ params, lumina }) {
   // head[h]: the builder wearing hat h, or -1 on the rack.
   const [head, setHead] = useState(() => { const a = Array(onRack).fill(-1); crew.forEach((b, i) => { if (b.hat) a.push(i); }); return a; });
   const [drag, setDrag] = useState(null), [slide, setSlide] = useState(null), [now, setNow] = useState(0), [slid, setSlid] = useState(0);
+  const [land, setLand] = useState({ n: 0, x: 0, y: 0, head: false });
   const svgRef = useRef(null);
   const wears = i => head.indexOf(i);
 
@@ -221,6 +223,7 @@ function Display({ params, lumina }) {
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
     let i = -1, best = 84;
     if (p.y < FEET + 10) crew.forEach((b, k) => { const d = Math.abs(p.x - b.x); if (d < best) { best = d; i = k; } });
+    setLand(l => (i >= 0 ? { n: l.n + 1, x: crew[i].x, y: HEAD - 10, head: true } : { n: l.n + 1, x: home(h).x, y: home(h).y + 16, head: false }));
     if (i >= 0 && head.some((b, k) => b === i && k !== h)) {
       setHead(a => a.map((b, k) => (k === h ? -1 : b)));
       const t = performance.now(); setNow(t); setSlide({ h, i, t0: t }); setSlid(n => n + 1);
@@ -275,12 +278,20 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         {MA.defs()}
         <defs><radialGradient id="hhDome" cx="0.36" cy="0.25" r="0.9"><stop offset="0" stopColor="#fff" stopOpacity="0.55" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></radialGradient><style>{`.hhPat{animation:hhPat .8s ease-in-out infinite alternate}@keyframes hhPat{from{transform:rotate(-7deg)}to{transform:rotate(4deg)}}`}</style></defs>
-        {MA.site(W, H, G)}
+        <Art.Scene w={W} h={H} place="meadow" ground={G} decor={false} sun={{ x: 600, y: 62 }}>
+        <g style={{ pointerEvents: 'none' }}>
+          <path d={`M 0 ${G} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G} T ${W} ${G} V ${H} H 0 Z`} fill="url(#maDirt)" />
+          <path d={`M 0 ${G} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G} T ${W} ${G} V ${H} H 0 Z`} fill={Art.fill.shade} opacity="0.6" />
+          <path d={`M 0 ${G} Q ${W * 0.25} ${G - 8} ${W * 0.5} ${G} T ${W} ${G}`} fill="none" stroke="#86efac" strokeWidth="6" opacity="0.8" />
+          {Array.from({ length: 22 }, (_, i) => { const y = G + 18 + ((i * 53) % Math.max(20, H - G - 34)); return <ellipse key={i} cx={(i * 137) % W} cy={y} rx={3 + (i % 3) * 2} ry={2 + (i % 2)} fill={i % 2 ? '#8a5a30' : '#b98351'} opacity="0.8" />; })}
+          {[[300, G + 8, 0.5], [W - 30, G + 14, 0.6]].map(([x, y, sc]) => <Art.Rock key={x} x={x} y={y} s={sc} />)}
+        </g>
         <g style={{ pointerEvents: 'none' }}>
           {!digger && <g>{[40, 150].map(x => <g key={x}>{MA.slab(x, 120, 10, 184, '#94a3b8', 2, 0.6)}</g>)}{[150, 220].map(y => <g key={y}>{MA.slab(22, y, 152, 10, '#d9a066', 2)}</g>)}<path d="M 48 156 L 148 218 M 148 156 L 48 218" stroke="#94a3b8" strokeWidth="5" />{[[40, 132], [76, 132], [112, 132], [58, 114], [94, 114]].map(([x, y]) => <g key={x + ' ' + y}>{MA.slab(x, y, 32, 16, '#b4532a', 1, 0.7)}</g>)}</g>}
           {digger > 0 && <g transform={`translate(${digger} ${G + 8}) scale(.92)`}>{MA.excavator({ wx: 232, wy: -96, ba: 40 })}</g>}
         </g>
         {crew.map(builder)}
+        <Art.Burst x={land.x} y={land.y} kind={land.head ? 'pop' : 'dust'} play={land.n || null} color={land.head ? '#fde047' : undefined} />
         <g style={{ pointerEvents: 'none' }}>
           <ellipse cx={W / 2} cy="444" rx={Math.min(320, total * 62 + 26)} ry="9" fill="#000" opacity="0.35" />
           <g transform={`translate(${W / 2 - Math.min(310, total * 58 + 14)} 0)`}>{MA.slab(0, 416, Math.min(620, total * 116 + 28), 24, '#a9713f', 4)}{[0.12, 0.5, 0.88].map(u => <path key={u} d={`M ${u * Math.min(620, total * 116 + 28) - 30} 428 q 30 -6 60 0`} stroke="#6b4423" strokeWidth="2" fill="none" />)}</g>
@@ -288,6 +299,7 @@ function Display({ params, lumina }) {
         {ids.filter(h => !(drag && drag.h === h) && !(slide && slide.h === h)).map(hatEl)}
         {slide && !(drag && drag.h === slide.h) && hatEl(slide.h)}
         {drag && hatEl(drag.h)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

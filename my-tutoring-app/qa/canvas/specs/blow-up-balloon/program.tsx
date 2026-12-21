@@ -52,9 +52,11 @@ function Display({ params, lumina }) {
     return <g key={'b' + i} style={{ pointerEvents: 'none' }}>
       <path d={`M ${x} ${knotY} Q ${x - 10} ${knotY + 20} ${x} ${knotY + 38}`} fill="none" stroke="#e2e8f0" strokeWidth="3" />
       <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" />
+      <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={Art.fill.sheen} />
       <ellipse cx={x - r * 0.35} cy={cy - r * 0.45} rx={r * 0.18} ry={r * 0.3} fill="#fff" opacity="0.45" transform={`rotate(-25 ${x - r * 0.35} ${cy - r * 0.45})`} />
       <path d={`M ${x - 7} ${knotY + 4} L ${x} ${knotY - 4} L ${x + 7} ${knotY + 4} Z`} fill={c} />
       {burst && burst.i === i && <g key={burst.k}>{Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return <path key={k} d={`M ${x + Math.cos(a) * 40} ${150 + Math.sin(a) * 40} L ${x + Math.cos(a) * 90} ${150 + Math.sin(a) * 90}`} stroke="#fde047" strokeWidth="6" strokeLinecap="round" />; })}</g>}
+      <Art.Burst x={x} y={150} kind="pop" play={burst && burst.i === i ? burst.k : 0} color={c} size={1.6} />
     </g>;
   };
   const pump = (i) => {
@@ -62,9 +64,13 @@ function Display({ params, lumina }) {
     return <g key={'p' + i} {...hold.bind('pump-' + i)} aria-label="pump">
       <rect x={x - 70} y="330" width="140" height="112" fill="transparent" />
       <g style={{ pointerEvents: 'none' }}>
-        <rect x={x - 14} y={down ? 352 : 340} width="28" height="40" fill="#94a3b8" />
+        <Art.Shadow x={x} y={438} w={100} />
+        <rect x={x - 14} y={down ? 352 : 340} width="28" height="40" fill={Art.fill.metal} />
         <rect x={x - 62} y={down ? 336 : 322} width="124" height="30" rx="15" fill="#f97316" stroke="#7c2d12" strokeWidth="4" />
+        <rect x={x - 62} y={down ? 336 : 322} width="124" height="30" rx="15" fill={Art.fill.shade} />
         <rect x={x - 34} y="384" width="68" height="56" rx="8" fill="#64748b" stroke="#1e293b" strokeWidth="4" />
+        <rect x={x - 34} y="384" width="68" height="56" rx="8" fill={Art.fill.cylinder} />
+        {down && <Art.Burst x={x} y={390} kind="dust" play={1} size={0.7} />}
       </g>
     </g>;
   };
@@ -78,13 +84,11 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Balloon Day" caption="Hold the orange pump. Let go to stop.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="#bae6fd" />
-        <path d={`M 0 400 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#86efac" />
-        {[[80, 70], [560, 50]].map(([x, y]) => <g key={x} fill="#fff" opacity="0.9"><circle cx={x} cy={y} r="18" /><circle cx={x + 24} cy={y - 8} r="22" /><circle cx={x + 50} cy={y} r="16" /></g>)}
+        <Art.Scene w={W} h={H} place="park" ground={392} sun={{ x: 610, y: 64 }}>
         {want.map((_, i) => friend(i))}
         {want.map((_, i) => balloon(i))}
         {want.map((_, i) => pump(i))}
+        </Art.Scene>
       </svg>
     </Panel>
   );

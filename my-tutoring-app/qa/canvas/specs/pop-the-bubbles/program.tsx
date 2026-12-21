@@ -2,7 +2,8 @@ function Display({ params, lumina }) {
   // Pop the Bubbles (preschool, age 3): the first rung of the mouse ladder, a click and nothing else. Frog blows
   // bubbles; a tap on a bubble pops it. No choosing, no holding, no dragging: one giant bubble first, then more and
   // smaller ones, then bubbles that bob about, so the child learns to put the pointer on a thing and click.
-  // A tap that misses does nothing at all. The kit's Buddy and playSound.
+  // A tap that misses does nothing at all. The kit's Buddy and playSound, standing in the kit's Art.Scene; a popped
+  // bubble bursts (Art.Burst) and Frog hops (Art.Bounce) on every pop.
   // params.bubbles: [{ x, y, r }] where each bubble floats (viewBox units). params.bob: true makes them bob gently.
   const W = 680, H = 440;
   const bubbles = (Array.isArray(params.bubbles) && params.bubbles.length ? params.bubbles : [{ x: 380, y: 200, r: 120 }]).slice(0, 6)
@@ -36,27 +37,29 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <radialGradient id="pbSheen" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stopColor="#fff" stopOpacity="0.85" /><stop offset="0.35" stopColor="#fff" stopOpacity="0.15" /><stop offset="1" stopColor="#fff" stopOpacity="0.35" /></radialGradient>
-          <linearGradient id="pbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#bae6fd" /></linearGradient>
         </defs>
-        <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#pbSky)" />
-          <path d={`M 0 360 Q 170 330 340 352 T ${W} 344 V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#4ade80" />
-          <circle cx="600" cy="62" r="34" fill="#fde047" />
-          <Buddy id="frog" kind="frog" x={78} y={420} size={0.62} mood={left < bubbles.length ? 'happy' : 'calm'} act={left < bubbles.length ? 'jump' : null} actKey={bubbles.length - left} />
-        </g>
-        {bubbles.map((b, i) => {
-          const p = at(b, i), c = HUES[i % HUES.length];
-          if (popped[i]) return <g key={i} transform={`translate(${p.x} ${p.y})`} style={{ pointerEvents: 'none' }}>
-            {Array.from({ length: 8 }, (_, k) => <circle key={k} cx={Math.cos(k * 0.785) * b.r * 0.9} cy={Math.sin(k * 0.785) * b.r * 0.9} r="6" fill={c} opacity="0.8">
-              <animate attributeName="opacity" from="0.9" to="0" dur="0.6s" fill="freeze" /></circle>)}
-          </g>;
-          return <g key={i} id={'bubble-' + i} onClick={() => pop(i)} aria-label="bubble" style={{ cursor: 'pointer' }} transform={`translate(${p.x} ${p.y})`}>
-            <circle r={b.r} fill={c} fillOpacity="0.35" stroke={c} strokeWidth="5" />
-            <circle r={b.r} fill="url(#pbSheen)" />
-            <ellipse cx={-b.r * 0.38} cy={-b.r * 0.42} rx={b.r * 0.2} ry={b.r * 0.12} fill="#fff" opacity="0.9" transform={`rotate(-35 ${-b.r * 0.38} ${-b.r * 0.42})`} />
-          </g>;
-        })}
+        <Art.Scene w={W} h={H} place="meadow" ground={352} front>
+          <g style={{ pointerEvents: 'none' }}>
+            <Art.Tree x={612} y={380} s={0.75} kind="round" />
+            <Art.Bush x={196} y={404} s={0.7} />
+            <Art.Bounce play={bubbles.length - left} kind="hop">
+              <Buddy id="frog" kind="frog" x={78} y={420} size={0.62} mood={left < bubbles.length ? 'happy' : 'calm'} />
+            </Art.Bounce>
+          </g>
+          {bubbles.map((b, i) => {
+            const p = at(b, i), c = HUES[i % HUES.length];
+            if (popped[i]) return <Art.Burst key={i} x={p.x} y={p.y} kind="pop" play={popped[i]} color={c} size={Math.max(0.8, b.r / 80)} />;
+            const bubble = <g id={'bubble-' + i} onClick={() => pop(i)} aria-label="bubble" style={{ cursor: 'pointer' }} transform={`translate(${p.x} ${p.y})`}>
+              <circle r={b.r} fill={c} fillOpacity="0.3" stroke={c} strokeWidth="5" />
+              <circle r={b.r} fill="url(#pbSheen)" />
+              <path d={`M ${-b.r * 0.75} ${b.r * 0.2} A ${b.r * 0.78} ${b.r * 0.78} 0 0 0 ${b.r * 0.2} ${b.r * 0.75}`} fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth={Math.max(3, b.r * 0.06)} strokeLinecap="round" />
+              <ellipse cx={-b.r * 0.38} cy={-b.r * 0.42} rx={b.r * 0.2} ry={b.r * 0.12} fill="#fff" opacity="0.9" transform={`rotate(-35 ${-b.r * 0.38} ${-b.r * 0.42})`} />
+            </g>;
+            return <g key={i}>
+              {bob ? bubble : <Art.Float amp={10} s={2.6 + (i % 3) * 0.5} delay={-i * 0.7}>{bubble}</Art.Float>}
+            </g>;
+          })}
+        </Art.Scene>
       </svg>
     </Panel>
   );
