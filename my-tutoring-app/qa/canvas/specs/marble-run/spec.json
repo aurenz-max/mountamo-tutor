@@ -1,0 +1,333 @@
+{
+  "id": "marble-run",
+  "title": "Marble Run",
+  "request": {
+    "topic": "Engineering design: ramps and runs; pushes and pulls",
+    "grade": "preschool (age 4) to kindergarten",
+    "objective": "Build a run that takes a marble from a shelf into a cup: a marble rolls along and drops down but never rolls up, so the run stays level or goes down, and it has to reach the cup above its rim."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, settleBlocks, buildTop), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: the goal rolls the marble along the tops from the shelf: it drops down any step and stops at any step up, and it is met when the marble reaches the column beside the cup no lower than the rim. A level road, stairs going down, or a high road on posts all pass.",
+    "Let go is a test the child may skip: the marble rolls and stops where it would. Nothing before it shows whether the run works; Check judges the build.",
+    "Problem 1: a cup on the floor, far from the shelf (the miss is one block by the cup, as if the marble could roll up onto it); problem 2: the cup on a stool, so the run must stay high (the miss is a road along the floor); problem 3: a toy box in the way, so the run must stay above the box before it (the miss is a road only after the box)."
+  ],
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "a marble rolls down, never up",
+    "summary": "Build any run from blocks that takes a marble from a shelf into a cup on the floor, on a stool, and past a toy box; a marble drops down steps but never rolls up."
+  },
+  "problems": [
+    {
+      "params": {
+        "shelf": 3,
+        "cup": {
+          "col": 11,
+          "stool": 0
+        }
+      },
+      "ask": "Build a run so the marble rolls from the shelf into the cup.",
+      "goal": "A run from the shelf to the cup that never goes up and reaches the cup above its rim.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c4-0",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c8-0",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c10-0",
+          "shot": "run"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3200
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c5-0",
+            "ox": -21
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c9-0",
+            "ox": -21
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c6-0",
+            "ox": -21
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c9-0",
+            "ox": -21
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c10-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c10-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3200
+        }
+      ]
+    },
+    {
+      "params": {
+        "shelf": 3,
+        "cup": {
+          "col": 7,
+          "stool": 1
+        }
+      },
+      "ask": "Now the cup is up on a stool. Build a run that gets the marble into the cup.",
+      "goal": "A run that stays two blocks high or more all the way to the cup on its stool.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c4-3",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c6-0",
+          "shot": "run"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3200
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c6-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c4-0",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c6-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3200
+        }
+      ]
+    },
+    {
+      "params": {
+        "shelf": 4,
+        "cup": {
+          "col": 10,
+          "stool": 0
+        },
+        "box": {
+          "col": 5,
+          "w": 2,
+          "h": 2
+        }
+      },
+      "ask": "A toy box is in the way. Build a run that gets the marble past it into the cup.",
+      "goal": "A run that stays as high as the toy box before it, then goes down to the cup, never going up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-long",
+          "to": "#c4-3",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-plank",
+          "to": "#c8-0",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c9-0",
+          "shot": "run"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3200
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c2-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c9-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-plank",
+          "to": "#c8-0",
+          "ox": -21
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c9-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 3200
+        }
+      ]
+    }
+  ]
+}
