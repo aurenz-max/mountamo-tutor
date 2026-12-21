@@ -13,7 +13,8 @@
   "Stopping is the skill: a tap when it is time to freeze makes the friend wobble. Nothing says right or wrong, and the friend dances to any tap while the music plays.",
   "The song has to finish: Check before the end is not met, because a freeze still to come could be broken.",
   "The last problem keeps the music on and freezes on Bear's sign instead, so the child stops on what they see, not on silence.",
-  "12-17: restyled onto the art kit (Art.Scene room, footprints Art.Bounce hop and dust Art.Burst on every mat tap, radio hops on start); goals and plays unchanged."
+  "12-17: restyled onto the art kit (Art.Scene room, footprints Art.Bounce hop and dust Art.Burst on every mat tap, radio hops on start); goals and plays unchanged.",
+  "Problem 3: music stretches 2.5s to 3.5s, the last stop 2s to 3s, and taps placed early in each stretch, so the gate's per-step delay on a slower PC no longer pushes the last dance tap into the freeze (it failed 4 of 4 on Chris's PC; a 400 ms delay reproduced it here)."
  ],
  "serves": {
   "grades": [
@@ -222,16 +223,16 @@
    "params": {
     "parts": [
      {
-      "play": 2500
+      "play": 3500
      },
      {
       "freeze": 2000
      },
      {
-      "play": 2500
+      "play": 3500
      },
      {
-      "freeze": 2000
+      "freeze": 3000
      }
     ],
     "need": 2,
@@ -270,16 +271,12 @@
     },
     {
      "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "wait",
-     "ms": 1300,
+     "ms": 3000,
      "shot": "first-freeze"
     },
     {
      "do": "wait",
-     "ms": 2000
+     "ms": 1250
     },
     {
      "do": "click",
@@ -303,15 +300,7 @@
     },
     {
      "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "wait",
-     "ms": 1300
-    },
-    {
-     "do": "wait",
-     "ms": 2100
+     "ms": 5600
     }
    ],
    "miss": [
@@ -345,15 +334,11 @@
     },
     {
      "do": "wait",
-     "ms": 350
+     "ms": 3000
     },
     {
      "do": "wait",
-     "ms": 1300
-    },
-    {
-     "do": "wait",
-     "ms": 2000
+     "ms": 1250
     },
     {
      "do": "click",
@@ -377,11 +362,7 @@
     },
     {
      "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "wait",
-     "ms": 1300
+     "ms": 2600
     },
     {
      "do": "click",
@@ -389,7 +370,7 @@
     },
     {
      "do": "wait",
-     "ms": 2100
+     "ms": 3000
     }
    ]
   },
