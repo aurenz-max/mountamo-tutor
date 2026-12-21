@@ -189,3 +189,16 @@ zipper-mouth face, the weakest picture; a tap says its name.
 Not in play days: play days take only canvases that serve PK (`isPreschoolCanvas`), and spelling a whole CVC word is a
 K skill, like the ladder rungs after Finish the Word. `case-jars`, `all-letter-post` and `trace-every-letter` are the
 hopper entries that could serve PK and go into play days once built.
+
+`vowel-sort` and `all-letter-post` are built on one mailbox program widened from Letter Post (up to 7 boxes and 14
+parcels; a box can accept a list, so cat and kite go in c or k). Both pass `canvas-check` 5/5, pilot tier.
+
+- `vowel-sort` (K-1): two boxes up to all five vowels, words sharing first or last sounds, then printed words only.
+- `all-letter-post` (PK-K): one problem per letter group (s a t i p n; c k e h r m d; g o u l f b; j z w v y qu),
+  then b d p g look-alikes. Every letter sound except x, which no common picture word starts with; x is spelled in
+  six, fox and box. It is in play days through `SESSION_NEW` on Letter Board Day; a play day shows 4 problems, which
+  are exactly the four letter groups.
+
+With these, CVC Speller's four modes all have canvases (spell_word and fill_vowel: the short-vowel canvases and the
+ladder; make_word: make-a-word; word_sort: vowel-sort). Its retirement still runs the queue's gates: Chris plays
+them, they are promoted, and `canvas-manifest-bench` places them on its objectives.
