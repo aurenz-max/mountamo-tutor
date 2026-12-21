@@ -56,6 +56,8 @@ export const SESSION_NEW: Record<string, string> = {
   'finish-the-word': 'play-shape-hunt',
   // All-Letter Post (12-21): every letter sound, one group per problem, after Letter Board.
   'all-letter-post': 'play-letter-board',
+  // Case Jars (12-21): all 26 capital and small pairs, on Birthday Day.
+  'case-jars': 'play-birthday-candles',
 };
 
 /** A session is at most this many canvases, like a day used to be. */
