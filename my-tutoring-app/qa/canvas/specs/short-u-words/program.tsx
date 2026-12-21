@@ -18,7 +18,7 @@ function Display({ params, lumina }) {
     mug: '☕', pen: '🖊️', ten: '🔟', mop: '🧹', log: '🪵', jet: '✈️', bed: '🛏️', hen: '🐔', cup: '🥤', pig: '🐷',
     cat: '🐱', hat: '🎩', bat: '🦇', rat: '🐀', cap: '🧢', can: '🥫', pan: '🍳', fan: '🪭', van: '🚐',
     sun: '☀️', bun: '🍞', bus: '🚌', bug: '🐛', dog: '🐶', fox: '🦊', box: '📦',
-    ram: '🐏', lip: '👄', hot: '🥵', kid: '🧒', zip: '🤐', leg: '🦵', nut: '🥜', hut: '🛖', bug: '🐞', cup: '☕',
+    red: '🔴', lip: '👄', hot: '🥵', kid: '🧒', zip: '🤐', leg: '🦵', nut: '🥜', hut: '🛖', bug: '🐞', cup: '☕',
     net: '🥅', web: '🕸️', pot: '🍲', jam: '🍓', map: '🗺️', pin: '📌', six: '6️⃣',
   };
   // Real three-letter words a K to 1 child might make from a small bin. Used only to judge { rhymes, starts, real }.

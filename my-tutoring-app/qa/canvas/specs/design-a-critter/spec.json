@@ -1,0 +1,300 @@
+{
+ "id": "design-a-critter",
+ "title": "Design a Critter",
+ "build": "open",
+ "request": {
+  "topic": "Animal body parts and how they help an animal live in its place",
+  "grade": "grade 1",
+  "objective": "Design a critter that can live on the ice, in a pond, in tall trees or in the desert by choosing its coat, feet, mouth and one extra part, and see how each part helps it keep warm or cool, move and eat."
+ },
+ "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17; drawn on the shared art kit",
+ "program": "program.tsx",
+ "polish": [
+  "An open build (USER 2026-12-17, PR 37): the child makes the animal, and the goal judges what the body can do in the place (keep warm, not sink, swim, climb, eat its food), never one layout. Each problem has a second right build in also.",
+  "The place answers the body live, by one rule for every build: it shivers with frost, sinks in snow, sand or water, stays on the ground under the nuts, or the food swims and buzzes away; with the right part it stands, swims, sits on the branch or eats.",
+  "Structure and function as cause and effect (grade 1): the nearest simpler activity matches an animal to a habitat; here the child decides which part does which job and sees it work.",
+  "Each miss is a real idea: ice is water so give it fins and webbed feet, a fur coat is all a cold animal needs, a long tongue reaches nuts, a hump alone makes a desert animal."
+ ],
+ "serves": {
+  "grades": [
+   "1",
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "body parts help an animal live in its place",
+  "summary": "Build a critter from a coat, feet, a mouth and an extra part so it can live on the ice, in a pond, up in tall trees or in the desert: keep warm or cool, walk on snow or sand, swim, climb or fly, and catch its food. Many builds work. Animal structures and their jobs, for grades 1 and 2."
+ },
+ "problems": [
+  {
+   "params": {
+    "place": "ice"
+   },
+   "ask": "Design a critter that can live on the ice.",
+   "goal": "It keeps warm (fur or feathers), walks on the snow (wide feet) and can catch fish (sharp teeth or a beak).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#part-fur",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-wide",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-sharp",
+     "to": "#critter",
+     "shot": "built"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#part-feathers",
+      "to": "#critter"
+     },
+     {
+      "do": "drag",
+      "target": "#part-wide",
+      "to": "#critter"
+     },
+     {
+      "do": "drag",
+      "target": "#part-beak",
+      "to": "#critter"
+     },
+     {
+      "do": "wait",
+      "ms": 1000
+     }
+    ]
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#part-scales",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-webbed",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-sharp",
+     "to": "#critter"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "pond"
+   },
+   "ask": "Now design a critter that lives in the pond.",
+   "goal": "It swims (webbed feet or fins) and catches flies (a long tongue or a beak).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#part-webbed",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-tongue",
+     "to": "#critter",
+     "shot": "built"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#part-fins",
+      "to": "#critter"
+     },
+     {
+      "do": "drag",
+      "target": "#part-beak",
+      "to": "#critter"
+     },
+     {
+      "do": "wait",
+      "ms": 1000
+     }
+    ]
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#part-fur",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-claws",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-tongue",
+     "to": "#critter"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "trees"
+   },
+   "ask": "The nuts are high up in the trees. Design a critter that can eat them.",
+   "goal": "It gets up the tree (claws or wings) and opens nuts (flat teeth or a beak).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#part-claws",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-flat",
+     "to": "#critter",
+     "shot": "built"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#part-wings",
+      "to": "#critter"
+     },
+     {
+      "do": "drag",
+      "target": "#part-beak",
+      "to": "#critter"
+     },
+     {
+      "do": "wait",
+      "ms": 1000
+     }
+    ]
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#part-wide",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-tongue",
+     "to": "#critter"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "desert"
+   },
+   "ask": "Design a critter that can live in the hot desert.",
+   "goal": "It keeps cool and keeps its water (scales or a hump), walks on sand (wide feet) and eats dry seeds or beetles (flat teeth or a long tongue).",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#part-scales",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-wide",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-tongue",
+     "to": "#critter",
+     "shot": "built"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#part-hump",
+      "to": "#critter"
+     },
+     {
+      "do": "drag",
+      "target": "#part-wide",
+      "to": "#critter"
+     },
+     {
+      "do": "drag",
+      "target": "#part-flat",
+      "to": "#critter"
+     },
+     {
+      "do": "wait",
+      "ms": 1000
+     }
+    ]
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#part-hump",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-webbed",
+     "to": "#critter"
+    },
+    {
+     "do": "drag",
+     "target": "#part-flat",
+     "to": "#critter"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ]
+  }
+ ]
+}

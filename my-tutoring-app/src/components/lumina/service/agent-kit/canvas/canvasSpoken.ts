@@ -7,7 +7,7 @@
  *
  * One pure module for both authors' gates (`canvasAuthor.ts`, `scripts/canvas-check.mjs`), the boss and the tests.
  */
-import { askLeaks, containsPhrase, type SpokenKey } from '../../../components/live-activity/spokenKey';
+import { askLeaks, containsPhrase, tokenize, type SpokenKey } from '../../../components/live-activity/spokenKey';
 import { spokenNumber, type KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
 import { sayAnyAnswer, sayAnyRuleText, useInSentenceMeaning, type SayAnyRule, type UseInSentence } from '../sayAny';
 
@@ -255,4 +255,51 @@ export function ruleIssues(problems: ReadonlyArray<CanvasSpoken | null>): string
   const run = said.findIndex((a, i) => a !== null && a === said[i + 1] && a === said[i + 2]);
   if (run >= 0) e.push(`problems ${run + 1} to ${run + 3} have the same answer (${said[run]}): a child can repeat it without using the rule`);
   return e;
+}
+
+/**
+ * A blind player's answer to one problem's said question (USER 2026-12-18, from Speedrun's blind solver): a fresh
+ * subagent that never saw the key reads the ask and the first screen, says its answer, names any other answer it
+ * thinks is also right, and says what on screen or in the ask states the answer outright. `/canvas-eval` records it
+ * with the blind play.
+ */
+export interface BlindSaid { said?: string | number | null; alsoRight?: ReadonlyArray<string | number> | null; givenAway?: string | null }
+export type BlindSaidVerdict = 'right' | 'misrule' | 'wrong' | 'missing' | 'not-compared';
+
+/** Whether `said` is one of `accepted`, as a child would say it: word tokens equal, or the same fraction. */
+const saysOneOf = (said: string | number, accepted: ReadonlyArray<string | number>) => {
+  const t = tokenize(String(said)).join(' ');
+  return !!t && accepted.some(a => tokenize(String(a)).join(' ') === t || sameValue(said, a));
+};
+
+/**
+ * The blind answer checked against the key the page reported. `right`: an answer the tutor accepts. `misrule`: the
+ * wrong answer of a misrule the program named. `wrong`: any other answer. `missing`: none given. `not-compared`: an
+ * open answer with no library examples, or a sentence judged on meaning, which the judge reads instead. `issues` are
+ * the reasons the blind play does not pass, as sentences an author can act on: a wrong answer, a second right
+ * answer (the question is ambiguous), or an answer the screen or the ask states outright.
+ */
+export function blindSaidIssues(key: CanvasSpoken, blind: BlindSaid): { verdict: BlindSaidVerdict; issues: string[] } {
+  const k = canvasSpokenKey(key), accepted = [k.answer, ...k.alsoAccept];
+  const said = blind.said == null || String(blind.said).trim() === '' ? null : blind.said;
+  const issues: string[] = [];
+  let verdict: BlindSaidVerdict;
+  if (said == null) verdict = 'missing';
+  else if (key.open && 'use' in key.open) verdict = 'not-compared';
+  else if (saysOneOf(said, key.open ? k.alsoAccept : accepted)) verdict = 'right';
+  else if ((key.misrules ?? []).some(m => saysOneOf(said, forms(m.says)))) verdict = 'misrule';
+  // An open answer holds for words past the library's examples, so another word is for the judge to read.
+  else verdict = key.open ? 'not-compared' : 'wrong';
+  if (verdict === 'missing') issues.push('the blind player gave no answer to the said question: brief it to say one from the ask and the first screen, before acting');
+  if (verdict === 'misrule') {
+    const m = (key.misrules ?? []).find(x => saysOneOf(said!, forms(x.says)))!;
+    issues.push(`the blind player said ${String(said)}, the answer of a child who ${m.because}: the first screen or the ask leads there (an unclear ask, a picture that draws the wrong case, or a key that answers another question)`);
+  }
+  if (verdict === 'wrong') issues.push(`the blind player said ${String(said)}, which the key does not accept: the ask or the first screen does not lead to the answer (unclear wording, something hidden, or a key that answers another question)`);
+  // A second answer the player thinks is right is a fault only when the key does not accept it too ("four" beside "4").
+  // An open answer has many right words by design.
+  const others = key.open ? [] : (blind.alsoRight ?? []).filter(a => String(a).trim() && !saysOneOf(a, accepted));
+  if (others.length) issues.push(`the blind player found another right answer (${others.map(String).join(', ')}): the question can be read two ways, so rewrite the ask or the picture until one answer is right`);
+  if (blind.givenAway?.trim()) issues.push(`the blind player says the answer is given away: ${blind.givenAway.trim()}`);
+  return { verdict, issues };
 }

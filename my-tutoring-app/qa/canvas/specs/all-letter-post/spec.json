@@ -12,7 +12,8 @@
     "Built on Letter Post's program, widened to 7 boxes and 14 parcels so a whole letter group fits on one screen; a box takes a list when two letters are right (c and k for cat and kite); a tap on a parcel says its name.",
     "x is not posted: no common picture word starts with the x sound. The short-vowel canvases spell six, fox and box.",
     "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order.",
-    "Eval heal 12-21 (PK probes): the preschool form (params.pk): drag a parcel onto a box, a tap says its name, parcels 72px, no title or caption, a posted parcel stays put (Start over undoes), as in Letter Board."
+    "Eval heal 12-21 (PK probes): the preschool form (params.pk): drag a parcel onto a box, a tap says its name, parcels 72px, no title or caption, a posted parcel stays put (Start over undoes), as in Letter Board.",
+    "Eval heal 12-21 round 2 (blind play): pictures a child names another way swapped: igloo (drawn as a hut) to iguana, rabbit (bunny) to rainbow, jam (a strawberry) to jellyfish, van to volcano, web (faint) to worm, gum (a sweet) to guitar, gift (present, a p word) to grapes. In the preschool form a tap on a parcel also picks it, so tap then box posts it, as in the K form."
   ],
   "serves": {
     "grades": [
@@ -44,9 +45,9 @@
             "name": "ant"
           },
           {
-            "k": "igloo",
-            "e": "🛖",
-            "name": "igloo"
+            "k": "iguana",
+            "e": "🦎",
+            "name": "iguana"
           },
           {
             "k": "sun",
@@ -73,7 +74,7 @@
           "sun": "s",
           "ant": "a",
           "tent": "t",
-          "igloo": "i",
+          "iguana": "i",
           "pig": "p",
           "nest": "n"
         },
@@ -84,7 +85,7 @@
         "case": "familiar"
       },
       "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-      "goal": "Each picture is in the box of its first letter: sun s, ant a, tent t, igloo i, pig p, nest n.",
+      "goal": "Each picture is in the box of its first letter: sun s, ant a, tent t, iguana i, pig p, nest n.",
       "missIs": "Posts tent in n: goes by the last sound, not the first.",
       "proof": [
         {
@@ -94,7 +95,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-igloo",
+          "target": "#parcel-iguana",
           "to": "#box-i"
         },
         {
@@ -126,7 +127,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-igloo",
+          "target": "#parcel-iguana",
           "to": "#box-i"
         },
         {
@@ -164,9 +165,9 @@
         ],
         "parcels": [
           {
-            "k": "rabbit",
-            "e": "🐰",
-            "name": "rabbit"
+            "k": "rainbow",
+            "e": "🌈",
+            "name": "rainbow"
           },
           {
             "k": "egg",
@@ -210,7 +211,7 @@
           ],
           "egg": "e",
           "hat": "h",
-          "rabbit": "r",
+          "rainbow": "r",
           "moon": "m",
           "duck": "d"
         },
@@ -221,12 +222,12 @@
         "case": "varied"
       },
       "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-      "goal": "egg e, hat h, rabbit r, moon m, duck d; cat and kite in c or k (both make the /k/ sound).",
+      "goal": "egg e, hat h, rainbow r, moon m, duck d; cat and kite in c or k (both make the /k/ sound).",
       "missIs": "Posts hat in e: hears the letter name \"aitch\" and not its sound.",
       "proof": [
         {
           "do": "drag",
-          "target": "#parcel-rabbit",
+          "target": "#parcel-rainbow",
           "to": "#box-r"
         },
         {
@@ -263,7 +264,7 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#parcel-rabbit",
+          "target": "#parcel-rainbow",
           "to": "#box-r"
         },
         {
@@ -439,9 +440,9 @@
             "name": "zebra"
           },
           {
-            "k": "van",
-            "e": "🚐",
-            "name": "van"
+            "k": "volcano",
+            "e": "🌋",
+            "name": "volcano"
           },
           {
             "k": "queen",
@@ -449,14 +450,14 @@
             "name": "queen"
           },
           {
-            "k": "web",
-            "e": "🕸️",
-            "name": "web"
+            "k": "worm",
+            "e": "🪱",
+            "name": "worm"
           },
           {
-            "k": "jam",
-            "e": "🍓",
-            "name": "jam"
+            "k": "jellyfish",
+            "e": "🪼",
+            "name": "jellyfish"
           },
           {
             "k": "yoyo",
@@ -465,10 +466,10 @@
           }
         ],
         "goes": {
-          "jam": "j",
+          "jellyfish": "j",
           "zebra": "z",
-          "web": "w",
-          "van": "v",
+          "worm": "w",
+          "volcano": "v",
           "yoyo": "y",
           "queen": "qu"
         },
@@ -479,8 +480,8 @@
         "case": "tempting"
       },
       "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-      "goal": "jam j, zebra z, web w, van v, yo-yo y, queen qu.",
-      "missIs": "Posts web in y: the name of w (\"double-u\") starts like yo-yo, so it goes by the letter name.",
+      "goal": "jellyfish j, zebra z, worm w, volcano v, yo-yo y, queen qu.",
+      "missIs": "Posts worm in y: the name of w (\"double-u\") starts like yo-yo, so it goes by the letter name.",
       "proof": [
         {
           "do": "drag",
@@ -489,7 +490,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-van",
+          "target": "#parcel-volcano",
           "to": "#box-v"
         },
         {
@@ -499,12 +500,12 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-web",
+          "target": "#parcel-worm",
           "to": "#box-w"
         },
         {
           "do": "drag",
-          "target": "#parcel-jam",
+          "target": "#parcel-jellyfish",
           "to": "#box-j"
         },
         {
@@ -521,7 +522,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-van",
+          "target": "#parcel-volcano",
           "to": "#box-v"
         },
         {
@@ -531,12 +532,12 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-web",
+          "target": "#parcel-worm",
           "to": "#box-y"
         },
         {
           "do": "drag",
-          "target": "#parcel-jam",
+          "target": "#parcel-jellyfish",
           "to": "#box-j"
         },
         {
@@ -576,9 +577,9 @@
             "name": "bee"
           },
           {
-            "k": "gum",
-            "e": "🍬",
-            "name": "gum"
+            "k": "guitar",
+            "e": "🎸",
+            "name": "guitar"
           },
           {
             "k": "dog",
@@ -586,9 +587,9 @@
             "name": "dog"
           },
           {
-            "k": "gift",
-            "e": "🎁",
-            "name": "gift"
+            "k": "grapes",
+            "e": "🍇",
+            "name": "grapes"
           },
           {
             "k": "door",
@@ -600,11 +601,11 @@
           "bed": "b",
           "dog": "d",
           "pen": "p",
-          "gum": "g",
+          "guitar": "g",
           "bee": "b",
           "door": "d",
           "pear": "p",
-          "gift": "g"
+          "grapes": "g"
         },
         "pk": true
       },
@@ -613,7 +614,7 @@
         "case": "tempting"
       },
       "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-      "goal": "bed and bee in b, dog and door in d, pen and pear in p, gum and gift in g.",
+      "goal": "bed and bee in b, dog and door in d, pen and pear in p, guitar and grapes in g.",
       "missIs": "Posts door in b: b and d are one shape turned, and it picks by the look of the letter.",
       "proof": [
         {
@@ -638,7 +639,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-gum",
+          "target": "#parcel-guitar",
           "to": "#box-g"
         },
         {
@@ -648,7 +649,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-gift",
+          "target": "#parcel-grapes",
           "to": "#box-g"
         },
         {
@@ -680,7 +681,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-gum",
+          "target": "#parcel-guitar",
           "to": "#box-g"
         },
         {
@@ -690,7 +691,7 @@
         },
         {
           "do": "drag",
-          "target": "#parcel-gift",
+          "target": "#parcel-grapes",
           "to": "#box-g"
         },
         {
