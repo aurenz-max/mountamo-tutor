@@ -53,7 +53,7 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 | Row | Entry (grades, hopper file) | Status |
 |---|---|---|
 | LR-16 | `end-marks` (1-2, fundamentals-literacy) | done 12-21 |
-| LR-17 | `contraction-press` (1-2, fundamentals-literacy) | open |
+| LR-17 | `contraction-press` (1-2, fundamentals-literacy) | done 12-21 |
 | LR-18 | `compound-workshop` (1-2, fundamentals-literacy) | open |
 | LR-19 | `crossword-build` (2-3, fundamentals-literacy) | open |
 | LR-20 | `homophone-bakery` (2-3, fundamentals-literacy) | open |
@@ -84,3 +84,4 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-4 (first round): probes on all 14, blind play on 11. Heals: short-vowel pictures, Vowel Sort and Long or Short pictures, Beat Builder card counts, Then and Now Press to grade 1, Pick the Path routes, preschool drag form for Case Jars and All-Letter Post. Judge and second blind round still to run.
 - 12-21 LR-4 done: two blind rounds and a judge on all 14; heals merged. LR-5 to LR-15 packets written (bench on Chris's PC, 29 of 30 placed, $1.74); all wait on Chris's play.
 - 12-21 LR-16: `end-marks` (Sign Painter, 1-2) built: paint . ? ! on signs people hold; faces carry the meaning (asking with no asking word; What a big dog against What is your dog called). `canvas-check` 5/5, pilot tier.
+- 12-21 LR-17: `contraction-press` (Word Press, 1-2) built: pop out the letters that leave and set the apostrophe (don't, I'm, it's, she'll, can't). `canvas-check` 5/5, pilot tier.
