@@ -15,7 +15,7 @@ import { CANVAS_NUMBER, NUMBER_LADDER, type NumberStep } from './playSteps';
 import { SESSION_NEW } from './playSessions';
 import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDayProgress';
 
-const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention'];
+const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention', 'Building'];
 const FINISHERS = ['Listening and doing', 'Words', 'Stories', 'Feelings and friends'];
 const TIERS = ['age-3', 'age-4', 'ready-for-k'] as const;
 const rank = (t: (typeof TIERS)[number]) => TIERS.indexOf(t);
