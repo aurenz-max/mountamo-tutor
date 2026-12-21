@@ -55,7 +55,7 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 | LR-16 | `end-marks` (1-2, fundamentals-literacy) | done 12-21 |
 | LR-17 | `contraction-press` (1-2, fundamentals-literacy) | done 12-21 |
 | LR-18 | `compound-workshop` (1-2, fundamentals-literacy) | done 12-21 |
-| LR-19 | `crossword-build` (2-3, fundamentals-literacy) | open |
+| LR-19 | `crossword-build` (2-3, fundamentals-literacy) | done 12-21 |
 | LR-20 | `homophone-bakery` (2-3, fundamentals-literacy) | done 12-21 |
 | LR-21 | `word-thermometer` (2-3, fundamentals-literacy) | done 12-21 |
 | LR-22 | `sentence-telescope` (2-3, fundamentals-literacy) | done 12-21 |
@@ -64,8 +64,8 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 | LR-25 | `join-the-clauses` (3-5, curriculum-literacy-4-5) | done 12-21 |
 | LR-26 | `rhyme-scheme` (3-5, curriculum-literacy-4-5) | done 12-21 |
 | LR-27 | `clue-words` (3-5, curriculum-literacy-4-5) | done 12-21 |
-| LR-28 | `plot-mountain` (3-5, curriculum-literacy-4-5) | open |
-| LR-29 | `prove-it` (4-5, curriculum-literacy-4-5) | open |
+| LR-28 | `plot-mountain` (3-5, curriculum-literacy-4-5) | done 12-21 |
+| LR-29 | `prove-it` (4-5, curriculum-literacy-4-5) | done 12-21 |
 
 ## 6. Grow the hopper where no audit exists
 
@@ -94,3 +94,6 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-25: `join-the-clauses` (Clause Train, 3-5) new program: couple two thought cars with and, but, so or because plus a comma hook (comma before and, but, so; none before because in the middle); fix a run-on two different ways. `canvas-check` 5/5, pilot tier.
 - 12-21 LR-26: `rhyme-scheme` (Rhyme Scheme, 3-5) new program: tag each poem line's ending with a letter so rhyming lines share one (AABB, ABAB, AABB with the rough/though trap, ABABCC, ABCB); lines read aloud on tap. The hopper's arrange-lines and beat-counter steps are left for a later program. `canvas-check` 5/5, pilot tier.
 - 12-21 LR-27: `clue-words` (Clue Words, 3-5) new program: light up the words around a made-up word that give its meaning away, pick the meaning, and name the clue (says what it is, examples, opposite, what happens, no clue here). `canvas-check` 5/5, pilot tier.
+- 12-21 LR-28: `plot-mountain` (Plot Mountain, 3-5) new program: raise or lower a point above each story event to draw the tension mountain (find the peak, set all heights, a late-peak story), and tag beginning, problem, turning point and ending. Shuffled-cards step left out. `canvas-check` 5/5, pilot tier.
+- 12-21 LR-29: `prove-it` (Prove It, 3-5) new program: highlight exactly the sentences that prove a claim (stated event, feeling shown by actions, one of two topic sentences, a two-part claim) or tap No proof here. The doubter character is left out because its reaction would be the canvas's own verdict. `canvas-check` 5/5, pilot tier.
+- 12-21 LR-19: `crossword-build` (Picture Crossword, 2-3) new program: spell picture-clued words on a full keyboard into a small crossword (cat and ant; fish, pig, hen, nut; bell, leg, egg; knife, knot, fish; cake, kite, hat); clues speak the word. `canvas-check` 5/5, pilot tier.
