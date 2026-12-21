@@ -1,0 +1,576 @@
+{
+ "id": "rhyme-scheme",
+ "title": "Rhyme Scheme",
+ "request": {
+  "topic": "Rhyme scheme in poems",
+  "grade": "4",
+  "objective": "Find a poem's rhyme scheme by giving lines whose endings rhyme the same letter (AABB, ABAB, ABCB, ABABCC), judging rhyme by sound, not spelling."
+ },
+ "from": "qa/canvas/hopper/entries/curriculum-literacy-4-5.json rhyme-scheme (literacy roadmap LR-26)",
+ "program": "program.tsx",
+ "polish": [
+  "The arrange-the-loose-lines and beat-counter steps from the hopper ladder are left for a second program; this one is the tagging step on five poems",
+  "Tapping a line reads it aloud, because the rough and though problem turns on sound",
+  "The goal asks for the standard lettering (first ending A, next new sound B), which the ask states"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort",
+   "choose"
+  ],
+  "mechanism": "rhyming line endings share a letter",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child tags each line of a short poem with a letter so lines whose endings rhyme share a letter (AABB, ABAB, ABCB, ABABCC), hearing the lines to judge rhyme by sound rather than spelling (rough and though), which shows they can find and name a poem's rhyme scheme."
+ },
+ "problems": [
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The cat sat by the open",
+      "last": "door,",
+      "rhyme": "or"
+     },
+     {
+      "id": "l2",
+      "text": "Then curled up on the kitchen",
+      "last": "floor.",
+      "rhyme": "or"
+     },
+     {
+      "id": "l3",
+      "text": "She dreamed about a bowl of",
+      "last": "cream",
+      "rhyme": "eam"
+     },
+     {
+      "id": "l4",
+      "text": "And purred inside her happy",
+      "last": "dream.",
+      "rhyme": "eam"
+     }
+    ]
+   },
+   "ask": "Tag each line's last word so lines that rhyme share a letter. Start with A.",
+   "goal": "AABB: door and floor rhyme, cream and dream rhyme. A new letter on every line (ABCD) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-D"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The wind went racing through the",
+      "last": "trees,",
+      "rhyme": "ees"
+     },
+     {
+      "id": "l2",
+      "text": "It pulled my kite up",
+      "last": "high,",
+      "rhyme": "igh"
+     },
+     {
+      "id": "l3",
+      "text": "It shook the flowers, chased the",
+      "last": "bees,",
+      "rhyme": "ees"
+     },
+     {
+      "id": "l4",
+      "text": "And sent my kite across the",
+      "last": "sky.",
+      "rhyme": "igh"
+     }
+    ]
+   },
+   "ask": "Tag each line's last word so lines that rhyme share a letter. Start with A.",
+   "goal": "ABAB: trees and bees, high and sky. Tagging the first two lines alike (AABB) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The wind was cold, the climb was",
+      "last": "rough,",
+      "rhyme": "uff"
+     },
+     {
+      "id": "l2",
+      "text": "My boots were wet, the path was",
+      "last": "tough.",
+      "rhyme": "uff"
+     },
+     {
+      "id": "l3",
+      "text": "I almost turned around, and",
+      "last": "though",
+      "rhyme": "oh"
+     },
+     {
+      "id": "l4",
+      "text": "my nose was red, I loved the",
+      "last": "snow.",
+      "rhyme": "oh"
+     }
+    ]
+   },
+   "ask": "Tap each line to hear it, then tag the endings. Look out: some words look alike but do not sound alike.",
+   "goal": "AABB: rough and tough sound alike; though sounds like snow, not like rough. Tagging though with A because it looks like rough is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ]
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The sun came up on",
+      "last": "Saturday,",
+      "rhyme": "ay"
+     },
+     {
+      "id": "l2",
+      "text": "The garden woke in",
+      "last": "gold,",
+      "rhyme": "old"
+     },
+     {
+      "id": "l3",
+      "text": "The robins came outside to",
+      "last": "play,",
+      "rhyme": "ay"
+     },
+     {
+      "id": "l4",
+      "text": "The morning air was",
+      "last": "cold.",
+      "rhyme": "old"
+     },
+     {
+      "id": "l5",
+      "text": "I grabbed my coat and ran",
+      "last": "outside",
+      "rhyme": "ide"
+     },
+     {
+      "id": "l6",
+      "text": "To see the whole yard open",
+      "last": "wide.",
+      "rhyme": "ide"
+     }
+    ]
+   },
+   "ask": "This poem has six lines. Tag each ending. Start with A.",
+   "goal": "ABABCC: Saturday and play, gold and cold, outside and wide. Reusing A for the last two lines is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l5"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l5"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l6"
+    }
+   ]
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "I found a shell beside the",
+      "last": "sea,",
+      "rhyme": "ee"
+     },
+     {
+      "id": "l2",
+      "text": "Its inside pink and",
+      "last": "white.",
+      "rhyme": "ite"
+     },
+     {
+      "id": "l3",
+      "text": "I held it up against my",
+      "last": "ear",
+      "rhyme": "ear"
+     },
+     {
+      "id": "l4",
+      "text": "And heard the waves all",
+      "last": "night.",
+      "rhyme": "ite"
+     }
+    ]
+   },
+   "ask": "Tag each ending. Not every line has a partner.",
+   "goal": "ABCB: only white and night rhyme; sea and ear do not. Tagging sea and ear alike (ABAB) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ]
+  }
+ ]
+}

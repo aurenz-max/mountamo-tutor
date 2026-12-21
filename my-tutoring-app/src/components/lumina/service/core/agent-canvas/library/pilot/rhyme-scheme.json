@@ -1,0 +1,645 @@
+{
+ "id": "rhyme-scheme",
+ "title": "Rhyme Scheme",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort",
+   "choose"
+  ],
+  "mechanism": "rhyming line endings share a letter",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child tags each line of a short poem with a letter so lines whose endings rhyme share a letter (AABB, ABAB, ABCB, ABABCC), hearing the lines to judge rhyme by sound rather than spelling (rough and though), which shows they can find and name a poem's rhyme scheme."
+ },
+ "request": {
+  "topic": "Rhyme scheme in poems",
+  "grade": "4",
+  "objective": "Find a poem's rhyme scheme by giving lines whose endings rhyme the same letter (AABB, ABAB, ABCB, ABABCC), judging rhyme by sound, not spelling."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Rhyme Scheme: a poem's line endings that rhyme get the same letter. The first ending is A, the next new sound is B,\n  // and so on, so a poem's plan reads AABB, ABAB, ABCB. Each line is a card with its last word in bold and a tag spot\n  // at its end. The child taps a letter tile and then a tag spot; tapping a spot with the letter it already holds clears it.\n  // Tapping a line reads it aloud, because rhyme is a matter of sound: rough and though look alike and do not rhyme.\n  // params.lines: [{ id, text, last (the line's last word, drawn bold), rhyme (a class key; read by the goal only) }].\n  // params.letters: the tiles offered (default A to D).\n  const lines = (Array.isArray(params.lines) && params.lines.length ? params.lines : [\n    { id: 'a', text: 'The cat sat by the open', last: 'door,', rhyme: 'or' },\n    { id: 'b', text: 'Then curled up on the kitchen', last: 'floor.', rhyme: 'or' },\n  ]).slice(0, 6);\n  const letters = Array.isArray(params.letters) && params.letters.length ? params.letters : ['A', 'B', 'C', 'D'];\n\n  const [tag, setTag] = useState(() => Object.fromEntries(lines.map(l => [l.id, ''])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = t => { picked.current = t; setPick(t); };\n\n  const want = (() => { const seen = {}; let n = 0; return lines.map(l => { if (!(l.rhyme in seen)) seen[l.rhyme] = String.fromCharCode(65 + n++); return seen[l.rhyme]; }); })();\n  const goalMet = lines.every((l, i) => tag[l.id] === want[i]);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      poem: lines.map((l, i) => `line ${i + 1} ends \"${l.last.replace(/[.,!?;]/g, '')}\": tag ${tag[l.id] || 'none'}`).join('; '),\n      scheme: lines.map(l => tag[l.id] || '_').join(''),\n      tilePicked: pick || 'none',\n    });\n  }, [tag, pick, goalMet]);\n\n  const tapSpot = id => {\n    const t = picked.current;\n    setTag(o => ({ ...o, [id]: t === null || o[id] === t ? '' : t }));\n  };\n\n  const W = 700, RH = 64, TOP = 14, FS = 21;\n  const H = TOP + lines.length * RH + 100;\n  const colors = { A: '#fca5a5', B: '#93c5fd', C: '#86efac', D: '#fde68a', E: '#d8b4fe', F: '#fdba74' };\n  return (\n    <Panel title=\"Rhyme Scheme\" caption=\"Tap a line to hear it. Tap a letter, then the spot at the end of a line (tap it again with the same letter to clear it). Start with A; give lines that rhyme the same letter.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {lines.map((l, i) => {\n          const y = TOP + i * RH, t = tag[l.id];\n          const fs = Math.min(FS, 540 / ((l.text.length + l.last.length + 1) * 0.52));\n          return <g key={l.id}>\n            <g id={'line-' + l.id} onClick={() => lumina.say(l.text + ' ' + l.last)} style={{ cursor: 'pointer' }}>\n              <rect x=\"14\" y={y + 4} width=\"580\" height={RH - 10} rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" strokeWidth=\"1.5\" />\n              <text x=\"30\" y={y + RH / 2} dominantBaseline=\"middle\" fontSize={fs} fill=\"#1e293b\">{l.text + ' '}<tspan fontWeight=\"800\" fill=\"#0f172a\">{l.last}</tspan></text>\n            </g>\n            <g id={'tag-' + l.id} onClick={() => tapSpot(l.id)} style={{ cursor: 'pointer' }}>\n              <rect x=\"606\" y={y + 4} width=\"78\" height={RH - 10} rx=\"12\" fill={t ? colors[t] || '#e2e8f0' : '#0f172a'} stroke={t ? '#0f172a' : '#64748b'}\n                strokeWidth=\"2.5\" strokeDasharray={t ? '' : '7 6'} />\n              {t ? <text x=\"645\" y={y + RH / 2 + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"30\" fontWeight=\"800\" fill=\"#0f172a\">{t}</text> : null}\n            </g>\n          </g>;\n        })}\n        {letters.map((t, k) => {\n          const x = (W - letters.length * 96) / 2 + k * 96 + 8, y = H - 80, on = pick === t;\n          return <g key={t} id={'tile-' + t} onClick={() => choose(t)} style={{ cursor: 'pointer' }}>\n            <rect x={x} y={y} width=\"80\" height=\"62\" rx=\"14\" fill={colors[t] || '#e2e8f0'} stroke={on ? '#38bdf8' : '#0f172a'} strokeWidth={on ? 6 : 2} />\n            <text x={x + 40} y={y + 33} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"32\" fontWeight=\"800\" fill=\"#0f172a\">{t}</text>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The cat sat by the open",
+      "last": "door,",
+      "rhyme": "or"
+     },
+     {
+      "id": "l2",
+      "text": "Then curled up on the kitchen",
+      "last": "floor.",
+      "rhyme": "or"
+     },
+     {
+      "id": "l3",
+      "text": "She dreamed about a bowl of",
+      "last": "cream",
+      "rhyme": "eam"
+     },
+     {
+      "id": "l4",
+      "text": "And purred inside her happy",
+      "last": "dream.",
+      "rhyme": "eam"
+     }
+    ]
+   },
+   "ask": "Tag each line's last word so lines that rhyme share a letter. Start with A.",
+   "goal": "AABB: door and floor rhyme, cream and dream rhyme. A new letter on every line (ABCD) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-D"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "scene": {
+    "poem": "line 1 ends \"door\": tag none; line 2 ends \"floor\": tag none; line 3 ends \"cream\": tag none; line 4 ends \"dream\": tag none",
+    "scheme": "____",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "poem": "line 1 ends \"door\": tag A; line 2 ends \"floor\": tag A; line 3 ends \"cream\": tag B; line 4 ends \"dream\": tag B",
+    "scheme": "AABB",
+    "tilePicked": "B"
+   },
+   "missScene": {
+    "poem": "line 1 ends \"door\": tag A; line 2 ends \"floor\": tag B; line 3 ends \"cream\": tag C; line 4 ends \"dream\": tag D",
+    "scheme": "ABCD",
+    "tilePicked": "D"
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The wind went racing through the",
+      "last": "trees,",
+      "rhyme": "ees"
+     },
+     {
+      "id": "l2",
+      "text": "It pulled my kite up",
+      "last": "high,",
+      "rhyme": "igh"
+     },
+     {
+      "id": "l3",
+      "text": "It shook the flowers, chased the",
+      "last": "bees,",
+      "rhyme": "ees"
+     },
+     {
+      "id": "l4",
+      "text": "And sent my kite across the",
+      "last": "sky.",
+      "rhyme": "igh"
+     }
+    ]
+   },
+   "ask": "Tag each line's last word so lines that rhyme share a letter. Start with A.",
+   "goal": "ABAB: trees and bees, high and sky. Tagging the first two lines alike (AABB) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "scene": {
+    "poem": "line 1 ends \"trees\": tag none; line 2 ends \"high\": tag none; line 3 ends \"bees\": tag none; line 4 ends \"sky\": tag none",
+    "scheme": "____",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "poem": "line 1 ends \"trees\": tag A; line 2 ends \"high\": tag B; line 3 ends \"bees\": tag A; line 4 ends \"sky\": tag B",
+    "scheme": "ABAB",
+    "tilePicked": "B"
+   },
+   "missScene": {
+    "poem": "line 1 ends \"trees\": tag A; line 2 ends \"high\": tag A; line 3 ends \"bees\": tag B; line 4 ends \"sky\": tag B",
+    "scheme": "AABB",
+    "tilePicked": "B"
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The wind was cold, the climb was",
+      "last": "rough,",
+      "rhyme": "uff"
+     },
+     {
+      "id": "l2",
+      "text": "My boots were wet, the path was",
+      "last": "tough.",
+      "rhyme": "uff"
+     },
+     {
+      "id": "l3",
+      "text": "I almost turned around, and",
+      "last": "though",
+      "rhyme": "oh"
+     },
+     {
+      "id": "l4",
+      "text": "my nose was red, I loved the",
+      "last": "snow.",
+      "rhyme": "oh"
+     }
+    ]
+   },
+   "ask": "Tap each line to hear it, then tag the endings. Look out: some words look alike but do not sound alike.",
+   "goal": "AABB: rough and tough sound alike; though sounds like snow, not like rough. Tagging though with A because it looks like rough is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "scene": {
+    "poem": "line 1 ends \"rough\": tag none; line 2 ends \"tough\": tag none; line 3 ends \"though\": tag none; line 4 ends \"snow\": tag none",
+    "scheme": "____",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "poem": "line 1 ends \"rough\": tag A; line 2 ends \"tough\": tag A; line 3 ends \"though\": tag B; line 4 ends \"snow\": tag B",
+    "scheme": "AABB",
+    "tilePicked": "B"
+   },
+   "missScene": {
+    "poem": "line 1 ends \"rough\": tag A; line 2 ends \"tough\": tag A; line 3 ends \"though\": tag A; line 4 ends \"snow\": tag B",
+    "scheme": "AAAB",
+    "tilePicked": "B"
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "The sun came up on",
+      "last": "Saturday,",
+      "rhyme": "ay"
+     },
+     {
+      "id": "l2",
+      "text": "The garden woke in",
+      "last": "gold,",
+      "rhyme": "old"
+     },
+     {
+      "id": "l3",
+      "text": "The robins came outside to",
+      "last": "play,",
+      "rhyme": "ay"
+     },
+     {
+      "id": "l4",
+      "text": "The morning air was",
+      "last": "cold.",
+      "rhyme": "old"
+     },
+     {
+      "id": "l5",
+      "text": "I grabbed my coat and ran",
+      "last": "outside",
+      "rhyme": "ide"
+     },
+     {
+      "id": "l6",
+      "text": "To see the whole yard open",
+      "last": "wide.",
+      "rhyme": "ide"
+     }
+    ]
+   },
+   "ask": "This poem has six lines. Tag each ending. Start with A.",
+   "goal": "ABABCC: Saturday and play, gold and cold, outside and wide. Reusing A for the last two lines is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l5"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l5"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l6"
+    }
+   ],
+   "scene": {
+    "poem": "line 1 ends \"Saturday\": tag none; line 2 ends \"gold\": tag none; line 3 ends \"play\": tag none; line 4 ends \"cold\": tag none; line 5 ends \"outside\": tag none; line 6 ends \"wide\": tag none",
+    "scheme": "______",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "poem": "line 1 ends \"Saturday\": tag A; line 2 ends \"gold\": tag B; line 3 ends \"play\": tag A; line 4 ends \"cold\": tag B; line 5 ends \"outside\": tag C; line 6 ends \"wide\": tag C",
+    "scheme": "ABABCC",
+    "tilePicked": "C"
+   },
+   "missScene": {
+    "poem": "line 1 ends \"Saturday\": tag A; line 2 ends \"gold\": tag B; line 3 ends \"play\": tag A; line 4 ends \"cold\": tag B; line 5 ends \"outside\": tag A; line 6 ends \"wide\": tag A",
+    "scheme": "ABABAA",
+    "tilePicked": "A"
+   }
+  },
+  {
+   "params": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "I found a shell beside the",
+      "last": "sea,",
+      "rhyme": "ee"
+     },
+     {
+      "id": "l2",
+      "text": "Its inside pink and",
+      "last": "white.",
+      "rhyme": "ite"
+     },
+     {
+      "id": "l3",
+      "text": "I held it up against my",
+      "last": "ear",
+      "rhyme": "ear"
+     },
+     {
+      "id": "l4",
+      "text": "And heard the waves all",
+      "last": "night.",
+      "rhyme": "ite"
+     }
+    ]
+   },
+   "ask": "Tag each ending. Not every line has a partner.",
+   "goal": "ABCB: only white and night rhyme; sea and ear do not. Tagging sea and ear alike (ABAB) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-C"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l1"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l2"
+    },
+    {
+     "do": "click",
+     "target": "#tile-A"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l3"
+    },
+    {
+     "do": "click",
+     "target": "#tile-B"
+    },
+    {
+     "do": "click",
+     "target": "#tag-l4"
+    }
+   ],
+   "scene": {
+    "poem": "line 1 ends \"sea\": tag none; line 2 ends \"white\": tag none; line 3 ends \"ear\": tag none; line 4 ends \"night\": tag none",
+    "scheme": "____",
+    "tilePicked": "none"
+   },
+   "proofScene": {
+    "poem": "line 1 ends \"sea\": tag A; line 2 ends \"white\": tag B; line 3 ends \"ear\": tag C; line 4 ends \"night\": tag B",
+    "scheme": "ABCB",
+    "tilePicked": "B"
+   },
+   "missScene": {
+    "poem": "line 1 ends \"sea\": tag A; line 2 ends \"white\": tag B; line 3 ends \"ear\": tag A; line 4 ends \"night\": tag B",
+    "scheme": "ABAB",
+    "tilePicked": "B"
+   }
+  }
+ ]
+}
