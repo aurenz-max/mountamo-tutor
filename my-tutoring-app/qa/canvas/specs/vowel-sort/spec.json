@@ -9,7 +9,8 @@
  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry vowel-sort, written by Claude Code (no model call), USER 2026-12-21",
  "program": "program.tsx",
  "polish": [
-  "Shares All-Letter Post's mailbox program; the last problem prints words instead of pictures (params.words)."
+  "Shares All-Letter Post's mailbox program.",
+  "The last problem was printed words; a child could match the letter they see to the box letter without hearing the vowel, so it is pictures again, 8 of them across all five boxes."
  ],
  "serves": {
   "grades": [
@@ -21,7 +22,7 @@
    "sort"
   ],
   "mechanism": "the middle sound of a CVC word",
-  "summary": "Post CVC pictures, then printed words, into short a, e, i, o and u mailboxes by their middle vowel sound, from two boxes up to all five, with words that share their first or last sounds."
+  "summary": "Post CVC pictures into short a, e, i, o and u mailboxes by their middle vowel sound, from two boxes up to all five, with words that share their first or last sounds and the close e and i pair."
  },
  "problems": [
   {
@@ -593,9 +594,9 @@
     ],
     "parcels": [
      {
-      "k": "jam",
-      "e": "🍓",
-      "name": "jam"
+      "k": "cab",
+      "e": "🚕",
+      "name": "cab"
      },
      {
       "k": "web",
@@ -603,59 +604,58 @@
       "name": "web"
      },
      {
-      "k": "zip",
-      "e": "",
-      "name": "zip"
-     },
-     {
-      "k": "mop",
-      "e": "🧹",
-      "name": "mop"
-     },
-     {
-      "k": "nut",
-      "e": "",
-      "name": "nut"
-     },
-     {
-      "k": "leg",
-      "e": "",
-      "name": "leg"
-     },
-     {
       "k": "kid",
       "e": "🧒",
       "name": "kid"
      },
      {
-      "k": "hut",
-      "e": "",
-      "name": "hut"
+      "k": "fox",
+      "e": "🦊",
+      "name": "fox"
+     },
+     {
+      "k": "nut",
+      "e": "🥜",
+      "name": "nut"
+     },
+     {
+      "k": "leg",
+      "e": "🦵",
+      "name": "leg"
+     },
+     {
+      "k": "sax",
+      "e": "🎷",
+      "name": "sax"
+     },
+     {
+      "k": "pin",
+      "e": "📌",
+      "name": "pin"
      }
     ],
     "goes": {
-     "jam": "a",
+     "cab": "a",
      "web": "e",
-     "zip": "i",
-     "mop": "o",
+     "kid": "i",
+     "fox": "o",
      "nut": "u",
      "leg": "e",
-     "kid": "i",
-     "hut": "u"
-    },
-    "words": true
+     "sax": "a",
+     "pin": "i"
+    }
    },
    "demand": {
     "support": "none",
-    "case": "varied"
+    "case": "tempting"
    },
-   "ask": "Read each word. Post it in the box of its middle sound.",
-   "goal": "jam a; web and leg e; zip and kid i; mop o; nut and hut u.",
-   "missIs": "Posts hut in o: reads the u as o.",
+   "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
+   "goal": "cab and sax in a; web and leg in e; kid and pin in i; fox o; nut u.",
+   "missIs": "Posts pin in e: mixes up short i and short e, the closest pair.",
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-jam"
+     "target": "#parcel-cab"
     },
     {
      "do": "click",
@@ -671,7 +671,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-zip"
+     "target": "#parcel-kid"
     },
     {
      "do": "click",
@@ -679,7 +679,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-mop"
+     "target": "#parcel-fox"
     },
     {
      "do": "click",
@@ -703,25 +703,25 @@
     },
     {
      "do": "click",
-     "target": "#parcel-kid"
+     "target": "#parcel-sax"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pin"
     },
     {
      "do": "click",
      "target": "#box-i"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-hut"
-    },
-    {
-     "do": "click",
-     "target": "#box-u"
     }
    ],
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-jam"
+     "target": "#parcel-cab"
     },
     {
      "do": "click",
@@ -737,7 +737,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-zip"
+     "target": "#parcel-kid"
     },
     {
      "do": "click",
@@ -745,7 +745,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-mop"
+     "target": "#parcel-fox"
     },
     {
      "do": "click",
@@ -769,19 +769,19 @@
     },
     {
      "do": "click",
-     "target": "#parcel-kid"
+     "target": "#parcel-sax"
     },
     {
      "do": "click",
-     "target": "#box-i"
+     "target": "#box-a"
     },
     {
      "do": "click",
-     "target": "#parcel-hut"
+     "target": "#parcel-pin"
     },
     {
      "do": "click",
-     "target": "#box-o"
+     "target": "#box-e"
     }
    ]
   }

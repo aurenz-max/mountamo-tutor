@@ -56,11 +56,11 @@ function Display({ params, lumina }) {
 
   const parcel = (p, x, y, s) => {
     const on = pick === p.k;
-    const wide = words ? s * 1.25 : s;
+    const wide = words && p.name.length > 2 ? s * 1.25 : s;
     return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>
       <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx="8" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />
       {words
-        ? <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={Math.max(13, s * 0.36)} fontWeight="700" fill="#fef3c7" style={{ pointerEvents: 'none', fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{p.name}</text>
+        ? <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={p.name.length <= 2 ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight="700" fill="#fef3c7" style={{ pointerEvents: 'none', fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{p.name}</text>
         : <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}
     </g>;
   };
