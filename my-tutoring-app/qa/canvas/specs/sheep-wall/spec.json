@@ -1,0 +1,256 @@
+{
+  "id": "sheep-wall",
+  "title": "Sheep Wall",
+  "request": {
+    "topic": "Engineering design: walls and fences",
+    "grade": "preschool to kindergarten",
+    "objective": "Build a wall that keeps an animal out of the flowers: it has to be taller than the animal can jump, all the way up, and a goat jumps higher than a sheep."
+  },
+  "from": "written by Claude Code (no model call) as the second open-build world on the build kit (useBuild, settleBlocks, buildTop), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: blocks from a bin with no limit, anywhere on the grass. The goal reads what the build does (the animal cannot walk to the flowers climbing no more than its jump), so a tall block, a stack, or a long wall all pass.",
+    "A pile shaped like stairs lets the animal climb over it one step at a time, the same rule as a real fence.",
+    "The dashed mark beside each animal is part of the world: how high it can jump. Nothing changes when the wall is tall enough.",
+    "Problem 1 is a sheep (jumps 1), problem 2 a goat (jumps 2), problem 3 both from opposite sides, so each side needs its own wall at its own height."
+  ],
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "a wall must be taller than the jump",
+    "summary": "Build any wall from wooden blocks that keeps a sheep, then a goat, then both out of the flower bed; an animal climbs any step no taller than its jump."
+  },
+  "problems": [
+    {
+      "params": {
+        "animals": [
+          {
+            "kind": "sheep",
+            "side": "left"
+          }
+        ],
+        "flowers": 11
+      },
+      "ask": "The sheep wants to eat the flowers. Build something to keep the sheep out.",
+      "goal": "No way from the sheep to the flowers with a step of one block or less.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c6-0",
+          "shot": "wall"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c7-1"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c6-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          {
+            "kind": "goat",
+            "side": "left"
+          }
+        ],
+        "flowers": 11
+      },
+      "ask": "A goat lives here now. Build something to keep the goat out of the flowers.",
+      "goal": "No way from the goat to the flowers with a step of two blocks or less.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c6-2",
+          "ox": "shot"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c6-0",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c6-1",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c6-2",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c6-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "animals": [
+          {
+            "kind": "sheep",
+            "side": "left"
+          },
+          {
+            "kind": "goat",
+            "side": "right"
+          }
+        ],
+        "flowers": 6
+      },
+      "ask": "The sheep and the goat both want the flowers. Keep them both out.",
+      "goal": "Neither animal can reach the flowers: a wall of two or more on the sheep's side and three or more on the goat's.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c10-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c10-2"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c4-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c4-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c9-0",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c9-1",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-plank",
+            "to": "#c9-2",
+            "ox": 22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c10-0"
+        },
+        {
+          "do": "click",
+          "target": "#go"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    }
+  ]
+}

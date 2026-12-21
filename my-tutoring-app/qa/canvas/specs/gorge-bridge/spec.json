@@ -6,7 +6,7 @@
     "grade": "grade 4",
     "objective": "Design a bridge that meets a load requirement within a budget, and test it (3-5-ETS1)"
   },
-  "from": "2026-11-10-bridge",
+  "from": "2026-11-10-bridge; rebuilt as an open build by Claude Code on the build kit, USER 2026-12-17",
   "program": "program.tsx",
   "polish": [
     "The saved run had no wrong attempt, which is why the tester refused it: each problem now has a played miss.",
@@ -20,7 +20,11 @@
     "budget and canTest params: a cost limit, a heavier truck, and no test drive.",
     "The truck weight is written once, on the truck at 14px (it was 10px there and repeated in a Truck readout above the picture).",
     "The sag label during a test drive is 14px (was 11px).",
-    "Judge heal 11-22: problem 4 gives one test drive (new tests param; Drive the Truck hides once it is used) instead of none, so the child has evidence for the one design within $7 that holds 30 T; the goal still judges the build, not the drive."
+    "Judge heal 11-22: problem 4 gives one test drive (new tests param; Drive the Truck hides once it is used) instead of none, so the child has evidence for the one design within $7 that holds 30 T; the goal still judges the build, not the drive.",
+    "Rebuilt 12-17 as an open build (USER: move gorge-bridge onto real building): the three menus (material, thickness, support) are gone. The child places wood beams, steel beams and concrete piers; many bridges pass.",
+    "One strength rule for the goal and the drive: a beam holds when its longest stretch with nothing under it is short enough for its material and the truck (wood 2 squares at 12 t, 1 at 20 t, none at 30 t; steel 2 at any weight); a beam hanging past its last support counts double.",
+    "Prices are on the pieces in the yard and the budget is a sign; there is no running total, so adding up the cost is the child's work.",
+    "Problem 3 has two right bridges at the same cost (steel on two piers, or wood on four), so the trade-off is real; problem 4's truck is too heavy for any wood within the budget."
   ],
   "problems": [
     {
@@ -31,12 +35,27 @@
       "goal": "The bridge holds the truck.",
       "proof": [
         {
-          "do": "click",
-          "target": "#thickness-2"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
         },
         {
-          "do": "click",
-          "target": "#support-truss"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c4-2",
+          "ox": 22,
+          "shot": "bridge"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c8-2",
+          "ox": 22
         },
         {
           "do": "click",
@@ -44,13 +63,21 @@
         },
         {
           "do": "wait",
-          "ms": 2200
+          "ms": 2500
         }
       ],
       "miss": [
         {
-          "do": "click",
-          "target": "#thickness-3"
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c8-2",
+          "ox": 22
         },
         {
           "do": "click",
@@ -58,8 +85,34 @@
         },
         {
           "do": "wait",
-          "ms": 2200
+          "ms": 2500
         }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c4-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wood",
+            "to": "#c8-2",
+            "ox": 22
+          }
+        ]
       ]
     },
     {
@@ -71,27 +124,97 @@
       "goal": "The bridge holds the truck and costs at most $6.",
       "proof": [
         {
-          "do": "click",
-          "target": "#thickness-2"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
         },
         {
-          "do": "click",
-          "target": "#support-truss"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c8-2",
+          "ox": 22
         }
       ],
       "miss": [
         {
-          "do": "click",
-          "target": "#mat-steel"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c4-0"
         },
         {
-          "do": "click",
-          "target": "#thickness-3"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c5-0"
         },
         {
-          "do": "click",
-          "target": "#support-center-pier"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c8-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c9-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c8-2",
+          "ox": 22
         }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c4-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c8-2",
+            "ox": 22
+          }
+        ]
       ]
     },
     {
@@ -100,30 +223,98 @@
         "budget": 8
       },
       "ask": "A heavier truck is coming. Design a bridge that can carry it and stays within the budget.",
-      "goal": "The bridge holds the truck and costs at most $8.",
+      "goal": "The bridge holds the 20-ton truck and costs at most $8.",
       "proof": [
         {
-          "do": "click",
-          "target": "#mat-hardwood"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
         },
         {
-          "do": "click",
-          "target": "#thickness-2"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
         },
         {
-          "do": "click",
-          "target": "#support-truss"
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c8-2",
+          "ox": 22
         }
       ],
       "miss": [
         {
-          "do": "click",
-          "target": "#thickness-2"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c8-2",
+          "ox": 22
         },
         {
           "do": "click",
-          "target": "#support-truss"
+          "target": "#test-btn"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
         }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c6-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c9-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wood",
+            "to": "#c4-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-wood",
+            "to": "#c8-2",
+            "ox": 22
+          }
+        ]
       ]
     },
     {
@@ -133,22 +324,90 @@
         "tests": 1
       },
       "ask": "You get one test drive this time. Design a bridge that can carry this truck and stays within the budget.",
-      "goal": "The bridge holds the truck and costs at most $7.",
+      "goal": "The bridge holds the 30-ton truck and costs at most $7.",
       "proof": [
         {
-          "do": "click",
-          "target": "#thickness-3"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
         },
         {
-          "do": "click",
-          "target": "#support-truss"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-steel",
+          "to": "#c8-2",
+          "ox": 22
         }
       ],
       "miss": [
         {
-          "do": "click",
-          "target": "#mat-steel"
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c6-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pier",
+          "to": "#c9-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c4-2",
+          "ox": 22
+        },
+        {
+          "do": "drag",
+          "target": "#bin-wood",
+          "to": "#c8-2",
+          "ox": 22
         }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-pier",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c4-2",
+            "ox": 22
+          },
+          {
+            "do": "drag",
+            "target": "#bin-steel",
+            "to": "#c8-2",
+            "ox": 22
+          }
+        ]
       ]
     }
   ],
@@ -160,8 +419,11 @@
     ],
     "mechanism": "design to a requirement and a budget",
     "grades": [
-      "4"
+      "3",
+      "4",
+      "5"
     ],
-    "summary": "The learner designs a bridge that carries a truck of a given weight across a gorge within a budget and tests it, practising engineering design against a requirement and a constraint."
-  }
+    "summary": "Build a bridge from wood beams, steel beams and concrete piers that carries a truck of a given weight across a gorge within a budget; trade piers against stronger beams, and test it with a drive."
+  },
+  "build": "open"
 }
