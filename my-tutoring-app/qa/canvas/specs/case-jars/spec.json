@@ -9,7 +9,8 @@
  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry case-jars, written by Claude Code (no model call), USER 2026-12-21",
  "program": "program.tsx",
  "polish": [
-  "Built on the mailbox program shared with All-Letter Post and Vowel Sort, drawn as jars with the capital on the lid; small letters are printed parcels (params.words) and a basket takes a letter that has no jar on that problem."
+  "Built on the mailbox program shared with All-Letter Post and Vowel Sort, drawn as jars with the capital on the lid; small letters are printed parcels (params.words) and a basket takes a letter that has no jar on that problem.",
+  "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order."
  ],
  "serves": {
   "grades": [
@@ -36,19 +37,9 @@
     ],
     "parcels": [
      {
-      "k": "l-s",
-      "e": "",
-      "name": "s"
-     },
-     {
       "k": "l-a",
       "e": "",
       "name": "a"
-     },
-     {
-      "k": "l-t",
-      "e": "",
-      "name": "t"
      },
      {
       "k": "l-i",
@@ -56,23 +47,33 @@
       "name": "i"
      },
      {
-      "k": "l-p",
+      "k": "l-s",
       "e": "",
-      "name": "p"
+      "name": "s"
      },
      {
       "k": "l-n",
       "e": "",
       "name": "n"
+     },
+     {
+      "k": "l-t",
+      "e": "",
+      "name": "t"
+     },
+     {
+      "k": "l-p",
+      "e": "",
+      "name": "p"
      }
     ],
     "goes": {
-     "l-s": "S",
      "l-a": "A",
-     "l-t": "T",
      "l-i": "I",
-     "l-p": "P",
-     "l-n": "N"
+     "l-s": "S",
+     "l-n": "N",
+     "l-t": "T",
+     "l-p": "P"
     },
     "words": true
    },
@@ -86,27 +87,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-l-s"
-    },
-    {
-     "do": "click",
-     "target": "#box-S"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-a"
     },
     {
      "do": "click",
      "target": "#box-A"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-t"
-    },
-    {
-     "do": "click",
-     "target": "#box-T"
     },
     {
      "do": "click",
@@ -118,11 +103,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-p"
+     "target": "#parcel-l-s"
     },
     {
      "do": "click",
-     "target": "#box-P"
+     "target": "#box-S"
     },
     {
      "do": "click",
@@ -131,24 +116,6 @@
     {
      "do": "click",
      "target": "#box-N"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-l-s"
-    },
-    {
-     "do": "click",
-     "target": "#box-S"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-a"
-    },
-    {
-     "do": "click",
-     "target": "#box-A"
     },
     {
      "do": "click",
@@ -160,6 +127,24 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-a"
+    },
+    {
+     "do": "click",
+     "target": "#box-A"
+    },
+    {
+     "do": "click",
      "target": "#parcel-l-i"
     },
     {
@@ -168,11 +153,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-p"
+     "target": "#parcel-l-s"
     },
     {
      "do": "click",
-     "target": "#box-P"
+     "target": "#box-S"
     },
     {
      "do": "click",
@@ -181,6 +166,22 @@
     {
      "do": "click",
      "target": "#box-I"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-t"
+    },
+    {
+     "do": "click",
+     "target": "#box-T"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
     }
    ]
   },
@@ -197,29 +198,9 @@
     ],
     "parcels": [
      {
-      "k": "l-c",
-      "e": "",
-      "name": "c"
-     },
-     {
-      "k": "l-k",
-      "e": "",
-      "name": "k"
-     },
-     {
-      "k": "l-e",
-      "e": "",
-      "name": "e"
-     },
-     {
       "k": "l-h",
       "e": "",
       "name": "h"
-     },
-     {
-      "k": "l-r",
-      "e": "",
-      "name": "r"
      },
      {
       "k": "l-m",
@@ -227,19 +208,39 @@
       "name": "m"
      },
      {
+      "k": "l-k",
+      "e": "",
+      "name": "k"
+     },
+     {
       "k": "l-d",
       "e": "",
       "name": "d"
+     },
+     {
+      "k": "l-e",
+      "e": "",
+      "name": "e"
+     },
+     {
+      "k": "l-r",
+      "e": "",
+      "name": "r"
+     },
+     {
+      "k": "l-c",
+      "e": "",
+      "name": "c"
      }
     ],
     "goes": {
-     "l-c": "C",
-     "l-k": "K",
-     "l-e": "E",
      "l-h": "H",
-     "l-r": "R",
      "l-m": "M",
-     "l-d": "D"
+     "l-k": "K",
+     "l-d": "D",
+     "l-e": "E",
+     "l-r": "R",
+     "l-c": "C"
     },
     "words": true
    },
@@ -253,30 +254,6 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-l-c"
-    },
-    {
-     "do": "click",
-     "target": "#box-C"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-k"
-    },
-    {
-     "do": "click",
-     "target": "#box-K"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-e"
-    },
-    {
-     "do": "click",
-     "target": "#box-E"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-h"
     },
     {
@@ -285,37 +262,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-r"
-    },
-    {
-     "do": "click",
-     "target": "#box-R"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-m"
     },
     {
      "do": "click",
      "target": "#box-M"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-d"
-    },
-    {
-     "do": "click",
-     "target": "#box-D"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-l-c"
-    },
-    {
-     "do": "click",
-     "target": "#box-C"
     },
     {
      "do": "click",
@@ -327,19 +278,19 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-D"
+    },
+    {
+     "do": "click",
      "target": "#parcel-l-e"
     },
     {
      "do": "click",
      "target": "#box-E"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-h"
-    },
-    {
-     "do": "click",
-     "target": "#box-K"
     },
     {
      "do": "click",
@@ -351,6 +302,24 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-c"
+    },
+    {
+     "do": "click",
+     "target": "#box-C"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-h"
+    },
+    {
+     "do": "click",
+     "target": "#box-K"
+    },
+    {
+     "do": "click",
      "target": "#parcel-l-m"
     },
     {
@@ -359,11 +328,43 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-k"
+    },
+    {
+     "do": "click",
+     "target": "#box-K"
+    },
+    {
+     "do": "click",
      "target": "#parcel-l-d"
     },
     {
      "do": "click",
      "target": "#box-D"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-e"
+    },
+    {
+     "do": "click",
+     "target": "#box-E"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-r"
+    },
+    {
+     "do": "click",
+     "target": "#box-R"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-c"
+    },
+    {
+     "do": "click",
+     "target": "#box-C"
     }
    ]
   },
@@ -379,9 +380,14 @@
     ],
     "parcels": [
      {
-      "k": "l-g",
+      "k": "l-u",
       "e": "",
-      "name": "g"
+      "name": "u"
+     },
+     {
+      "k": "l-d",
+      "e": "",
+      "name": "d"
      },
      {
       "k": "l-o",
@@ -389,9 +395,9 @@
       "name": "o"
      },
      {
-      "k": "l-u",
+      "k": "l-b",
       "e": "",
-      "name": "u"
+      "name": "b"
      },
      {
       "k": "l-l",
@@ -399,29 +405,24 @@
       "name": "l"
      },
      {
+      "k": "l-g",
+      "e": "",
+      "name": "g"
+     },
+     {
       "k": "l-f",
       "e": "",
       "name": "f"
-     },
-     {
-      "k": "l-b",
-      "e": "",
-      "name": "b"
-     },
-     {
-      "k": "l-d",
-      "e": "",
-      "name": "d"
      }
     ],
     "goes": {
-     "l-g": "G",
-     "l-o": "O",
      "l-u": "U",
-     "l-l": "L",
-     "l-f": "F",
+     "l-d": "none",
+     "l-o": "O",
      "l-b": "B",
-     "l-d": "none"
+     "l-l": "L",
+     "l-g": "G",
+     "l-f": "F"
     },
     "words": true,
     "basket": true
@@ -436,51 +437,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-l-g"
-    },
-    {
-     "do": "click",
-     "target": "#box-G"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-o"
-    },
-    {
-     "do": "click",
-     "target": "#box-O"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-u"
     },
     {
      "do": "click",
      "target": "#box-U"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-l"
-    },
-    {
-     "do": "click",
-     "target": "#box-L"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-f"
-    },
-    {
-     "do": "click",
-     "target": "#box-F"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-b"
-    },
-    {
-     "do": "click",
-     "target": "#box-B"
     },
     {
      "do": "click",
@@ -489,16 +450,6 @@
     {
      "do": "click",
      "target": "#basket"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-l-g"
-    },
-    {
-     "do": "click",
-     "target": "#box-G"
     },
     {
      "do": "click",
@@ -510,11 +461,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-u"
+     "target": "#parcel-l-b"
     },
     {
      "do": "click",
-     "target": "#box-U"
+     "target": "#box-B"
     },
     {
      "do": "click",
@@ -526,11 +477,45 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-g"
+    },
+    {
+     "do": "click",
+     "target": "#box-G"
+    },
+    {
+     "do": "click",
      "target": "#parcel-l-f"
     },
     {
      "do": "click",
      "target": "#box-F"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-u"
+    },
+    {
+     "do": "click",
+     "target": "#box-U"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-o"
+    },
+    {
+     "do": "click",
+     "target": "#box-O"
     },
     {
      "do": "click",
@@ -542,11 +527,27 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-d"
+     "target": "#parcel-l-l"
     },
     {
      "do": "click",
-     "target": "#box-B"
+     "target": "#box-L"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-g"
+    },
+    {
+     "do": "click",
+     "target": "#box-G"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-f"
+    },
+    {
+     "do": "click",
+     "target": "#box-F"
     }
    ]
   },
@@ -563,19 +564,9 @@
     ],
     "parcels": [
      {
-      "k": "l-j",
+      "k": "l-x",
       "e": "",
-      "name": "j"
-     },
-     {
-      "k": "l-z",
-      "e": "",
-      "name": "z"
-     },
-     {
-      "k": "l-w",
-      "e": "",
-      "name": "w"
+      "name": "x"
      },
      {
       "k": "l-v",
@@ -583,29 +574,39 @@
       "name": "v"
      },
      {
+      "k": "l-q",
+      "e": "",
+      "name": "q"
+     },
+     {
+      "k": "l-w",
+      "e": "",
+      "name": "w"
+     },
+     {
+      "k": "l-j",
+      "e": "",
+      "name": "j"
+     },
+     {
       "k": "l-y",
       "e": "",
       "name": "y"
      },
      {
-      "k": "l-x",
+      "k": "l-z",
       "e": "",
-      "name": "x"
-     },
-     {
-      "k": "l-q",
-      "e": "",
-      "name": "q"
+      "name": "z"
      }
     ],
     "goes": {
-     "l-j": "J",
-     "l-z": "Z",
-     "l-w": "W",
-     "l-v": "V",
-     "l-y": "Y",
      "l-x": "X",
-     "l-q": "Q"
+     "l-v": "V",
+     "l-q": "Q",
+     "l-w": "W",
+     "l-j": "J",
+     "l-y": "Y",
+     "l-z": "Z"
     },
     "words": true
    },
@@ -619,27 +620,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-l-j"
+     "target": "#parcel-l-x"
     },
     {
      "do": "click",
-     "target": "#box-J"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-z"
-    },
-    {
-     "do": "click",
-     "target": "#box-Z"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-w"
-    },
-    {
-     "do": "click",
-     "target": "#box-W"
+     "target": "#box-X"
     },
     {
      "do": "click",
@@ -648,22 +633,6 @@
     {
      "do": "click",
      "target": "#box-V"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-y"
-    },
-    {
-     "do": "click",
-     "target": "#box-Y"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-x"
-    },
-    {
-     "do": "click",
-     "target": "#box-X"
     },
     {
      "do": "click",
@@ -672,24 +641,6 @@
     {
      "do": "click",
      "target": "#box-Q"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-l-j"
-    },
-    {
-     "do": "click",
-     "target": "#box-J"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-l-z"
-    },
-    {
-     "do": "click",
-     "target": "#box-Z"
     },
     {
      "do": "click",
@@ -701,11 +652,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-v"
+     "target": "#parcel-l-j"
     },
     {
      "do": "click",
-     "target": "#box-V"
+     "target": "#box-J"
     },
     {
      "do": "click",
@@ -717,6 +668,16 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-z"
+    },
+    {
+     "do": "click",
+     "target": "#box-Z"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
      "target": "#parcel-l-x"
     },
     {
@@ -725,11 +686,51 @@
     },
     {
      "do": "click",
+     "target": "#parcel-l-v"
+    },
+    {
+     "do": "click",
+     "target": "#box-V"
+    },
+    {
+     "do": "click",
      "target": "#parcel-l-q"
     },
     {
      "do": "click",
      "target": "#box-Y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-w"
+    },
+    {
+     "do": "click",
+     "target": "#box-W"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-j"
+    },
+    {
+     "do": "click",
+     "target": "#box-J"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-y"
+    },
+    {
+     "do": "click",
+     "target": "#box-Y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-z"
+    },
+    {
+     "do": "click",
+     "target": "#box-Z"
     }
    ]
   },
@@ -743,24 +744,24 @@
     ],
     "parcels": [
      {
-      "k": "l-b",
-      "e": "",
-      "name": "b"
-     },
-     {
       "k": "l-d",
       "e": "",
       "name": "d"
      },
      {
-      "k": "l-p",
-      "e": "",
-      "name": "p"
-     },
-     {
       "k": "l-q",
       "e": "",
       "name": "q"
+     },
+     {
+      "k": "l-b",
+      "e": "",
+      "name": "b"
+     },
+     {
+      "k": "l-p",
+      "e": "",
+      "name": "p"
      },
      {
       "k": "l-g",
@@ -769,10 +770,10 @@
      }
     ],
     "goes": {
-     "l-b": "B",
      "l-d": "D",
-     "l-p": "P",
      "l-q": "Q",
+     "l-b": "B",
+     "l-p": "P",
      "l-g": "none"
     },
     "words": true,
@@ -788,14 +789,6 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-l-b"
-    },
-    {
-     "do": "click",
-     "target": "#box-B"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-d"
     },
     {
@@ -804,19 +797,27 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-p"
-    },
-    {
-     "do": "click",
-     "target": "#box-P"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-q"
     },
     {
      "do": "click",
      "target": "#box-Q"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-b"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
     },
     {
      "do": "click",
@@ -830,14 +831,6 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-l-b"
-    },
-    {
-     "do": "click",
-     "target": "#box-D"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-d"
     },
     {
@@ -846,19 +839,27 @@
     },
     {
      "do": "click",
-     "target": "#parcel-l-p"
-    },
-    {
-     "do": "click",
-     "target": "#box-P"
-    },
-    {
-     "do": "click",
      "target": "#parcel-l-q"
     },
     {
      "do": "click",
      "target": "#box-Q"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-b"
+    },
+    {
+     "do": "click",
+     "target": "#box-D"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
     },
     {
      "do": "click",
