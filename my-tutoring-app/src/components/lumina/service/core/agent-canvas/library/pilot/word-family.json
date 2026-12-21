@@ -11,7 +11,7 @@
    "build"
   ],
   "mechanism": "words that end the same rhyme",
-  "summary": "The end of a word family is on the mat (_at, _ug, _en); drag in any first letter that makes a real word, or say any word that rhymes. Then a whole rhyming word with nothing fixed. Step 8 of the word ladder, before Make a Word."
+  "summary": "The end of a word family is on the mat (_at, _ug, _en); drag in any first letter that makes a real word, or say any word that rhymes. Step 8 of the word ladder, before Make a Word."
  },
  "request": {
   "topic": "Phonics: building three-letter words, one step at a time",
@@ -279,68 +279,52 @@
     "want": {
      "rhymes": "sun"
     },
-    "letters": "rfbuant",
-    "frame": "___",
+    "letters": "rfbsz",
+    "frame": "_un",
     "misrules": [
      {
       "says": "fan",
       "because": "ends with the same last sound but not the same middle"
      }
-    ]
+    ],
+    "vowels": false
    },
-   "ask": "Make a word that rhymes with sun, or say one.",
+   "ask": "Make a new word that rhymes with sun, or say one.",
    "goal": "A real word that rhymes with sun, other than sun, is on the mat.",
    "proof": [
     {
      "do": "drag",
      "target": "#bin-r",
      "to": "#c0-0"
-    },
-    {
-     "do": "drag",
-     "target": "#bin-u",
-     "to": "#c1-0"
-    },
-    {
-     "do": "drag",
-     "target": "#bin-n",
-     "to": "#c2-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-f",
+     "target": "#bin-s",
      "to": "#c0-0"
-    },
-    {
-     "do": "drag",
-     "target": "#bin-a",
-     "to": "#c1-0"
-    },
-    {
-     "do": "drag",
-     "target": "#bin-n",
-     "to": "#c2-0"
     }
    ],
    "scene": {
-    "onTheMat": "_ _ _",
-    "emptyPlaces": 3,
+    "onTheMat": "_ u n",
+    "emptyPlaces": 1,
+    "fixedOnTheMat": "_ u n",
     "wordShown": "sun",
-    "lettersInTheBin": "r f b u a n t"
+    "lettersInTheBin": "r f b s z"
    },
    "proofScene": {
     "onTheMat": "r u n",
     "emptyPlaces": 0,
+    "fixedOnTheMat": "_ u n",
     "wordShown": "sun",
-    "lettersInTheBin": "f b a t"
+    "lettersInTheBin": "f b s z"
    },
    "missScene": {
-    "onTheMat": "f a n",
+    "onTheMat": "s u n",
     "emptyPlaces": 0,
+    "fixedOnTheMat": "_ u n",
     "wordShown": "sun",
-    "lettersInTheBin": "r b u t"
+    "lettersInTheBin": "r f b z"
    },
    "spoken": {
     "answer": "any real word that rhymes with sun",
@@ -364,16 +348,15 @@
     ]
    },
    "demand": {
-    "support": "none",
-    "case": "tempting"
+    "support": "partial",
+    "case": "varied"
    },
    "difficulty": {
-    "band": "hard",
-    "score": 2.5,
+    "band": "easy",
+    "score": 1.2,
     "reasons": [
-     "the structure is not drawn +1.2",
-     "a neighbouring rule fits the screen +1",
-     "3 actions to build the answer +0.3"
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6"
     ]
    }
   }
