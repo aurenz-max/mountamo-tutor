@@ -215,5 +215,9 @@ ch + i + ck). `three-beat-word` (Beat Builder, K-1) builds a word one syllable c
 no ending so the word fits (yesterday, now, is, two are the cues; tapping the picture reads the sentence as it
 stands). With it, Word Flip's `build_inflect` has canvases for all three endings. `canvas-check` 5/5, pilot tier.
 
-Still to build: `pick-the-path`, `trace-every-letter`. The rest of this catalog is now a queue:
+`pick-the-path` (K): every route runs from the rabbit to the same tree, so only the way it passes each thing (over,
+under, through, around, across) can be right; side view for over and under, a map for the rest, and two things in a
+row last. It gives Spatial Path its canvas. `canvas-check` 5/5, pilot tier.
+
+Still to build: `trace-every-letter`. The rest of this catalog is now a queue:
 `LITERACY_ROADMAP.md`, worked one row per run by `/loop /literacy-roadmap`.
