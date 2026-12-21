@@ -175,20 +175,20 @@
       "name": "lip"
      },
      {
-      "k": "ram",
-      "e": "🐏",
-      "name": "ram"
+      "k": "van",
+      "e": "🚐",
+      "name": "van"
      }
     ],
     "goes": {
      "pig": "i",
      "bat": "a",
      "lip": "i",
-     "ram": "a"
+     "van": "a"
     }
    },
    "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-   "goal": "a: bat, ram; i: pig, lip.",
+   "goal": "a: bat, van; i: pig, lip.",
    "proof": [
     {
      "do": "click",
@@ -216,7 +216,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-ram"
+     "target": "#parcel-van"
     },
     {
      "do": "click",
@@ -238,7 +238,7 @@
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-i"
     },
     {
      "do": "click",
@@ -246,11 +246,11 @@
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-i"
     },
     {
      "do": "click",
-     "target": "#parcel-ram"
+     "target": "#parcel-van"
     },
     {
      "do": "click",
@@ -259,16 +259,16 @@
    ],
    "scene": {
     "boxes": "box a: empty; box i: empty",
-    "inTheSack": "pig, bat, lip, ram",
+    "inTheSack": "pig, bat, lip, van",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box a: bat, ram; box i: pig, lip",
+    "boxes": "box a: bat, van; box i: pig, lip",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box a: bat, lip, ram; box i: pig",
+    "boxes": "box a: van; box i: pig, bat, lip",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -676,11 +676,6 @@
     ],
     "parcels": [
      {
-      "k": "net",
-      "e": "🥅",
-      "name": "net"
-     },
-     {
       "k": "leg",
       "e": "🦵",
       "name": "leg"
@@ -701,11 +696,6 @@
       "name": "sun"
      },
      {
-      "k": "cup",
-      "e": "☕",
-      "name": "cup"
-     },
-     {
       "k": "map",
       "e": "🗺️",
       "name": "map"
@@ -717,27 +707,17 @@
      }
     ],
     "goes": {
-     "net": "e",
      "leg": "e",
      "lip": "i",
      "six": "i",
      "sun": "u",
-     "cup": "u",
      "map": "a",
      "fox": "o"
     }
    },
    "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-   "goal": "a: map; e: net, leg; i: lip, six; o: fox; u: sun, cup.",
+   "goal": "a: map; e: leg; i: lip, six; o: fox; u: sun.",
    "proof": [
-    {
-     "do": "click",
-     "target": "#parcel-net"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
     {
      "do": "click",
      "target": "#parcel-leg"
@@ -765,14 +745,6 @@
     {
      "do": "click",
      "target": "#parcel-sun"
-    },
-    {
-     "do": "click",
-     "target": "#box-u"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-cup"
     },
     {
      "do": "click",
@@ -798,14 +770,6 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-net"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
      "target": "#parcel-leg"
     },
     {
@@ -838,14 +802,6 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cup"
-    },
-    {
-     "do": "click",
-     "target": "#box-u"
-    },
-    {
-     "do": "click",
      "target": "#parcel-map"
     },
     {
@@ -863,16 +819,16 @@
    ],
    "scene": {
     "boxes": "box a: empty; box e: empty; box i: empty; box o: empty; box u: empty",
-    "inTheSack": "net, leg, lip, six, sun, cup, map, fox",
+    "inTheSack": "leg, lip, six, sun, map, fox",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box a: map; box e: net, leg; box i: lip, six; box o: fox; box u: sun, cup",
+    "boxes": "box a: map; box e: leg; box i: lip, six; box o: fox; box u: sun",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box a: map; box e: net; box i: leg, lip, six; box o: fox; box u: sun, cup",
+    "boxes": "box a: map; box e: empty; box i: leg, lip, six; box o: fox; box u: sun",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -886,7 +842,7 @@
     "reasons": [
      "the structure is not drawn +1.2",
      "a neighbouring rule fits the screen +1",
-     "16 actions to build the answer +0.9"
+     "12 actions to build the answer +0.9"
     ]
    }
   }
