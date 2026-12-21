@@ -4,12 +4,15 @@ function Display({ params, lumina }) {
   // can go on from anywhere, so a ring may take several strokes. The canvas asks only that the rope goes all the way round.
   // params.animals: [{ who: 'duck' | 'frog' | 'fish' | 'turtle', x, y, ring }]; ring: true for those that must be inside.
   // params.guide: true draws pale stones round the first animal to follow.
+  // It stands in the kit's Art.Scene (a lawn seen from above, with the pond on it); every touch of the water splashes, and
+  // the finger going over an animal splashes there too. The animals bob gently on the water.
   const W = 680, H = 450, CLEAR = 46, SECTORS = 12; // SECTORS: slices round an animal, for the tutor's 'most of the way'
   const PIC = { duck: '🦆', frog: '🐸', fish: '🐠', turtle: '🐢' };
   const animals = (Array.isArray(params.animals) && params.animals.length ? params.animals : [{ who: 'duck', x: 340, y: 225, ring: true }]).slice(0, 3);
   const [strokes, setStrokes] = useState([]); // each a list of [x, y]
   const [finger, setFinger] = useState(null); // { id, skip } skip: the finger is over an animal, so the next point starts a new piece
   const [dive, setDive] = useState(null);     // { i, n } the animal the finger went over
+  const [touch, setTouch] = useState(null);   // { n, x, y }: where the finger last came down, for a splash
   const svgRef = useRef(null);
 
   // How far round an animal the rope goes: the slices of the circle about it that hold some rope.
@@ -65,7 +68,7 @@ function Display({ params, lumina }) {
     });
     return false;
   };
-  const down = e => { if (finger) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const skip = add(point(e), true); setFinger({ id: e.pointerId, skip }); };
+  const down = e => { if (finger) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e), skip = add(p, true); setFinger({ id: e.pointerId, skip }); if (!skip) setTouch(t => ({ n: (t ? t.n : 0) + 1, x: p.x, y: p.y })); };
   const move = e => { if (!finger || e.pointerId !== finger.id) return; const skip = add(point(e), finger.skip); if (skip !== finger.skip) setFinger({ id: finger.id, skip }); };
   const up = e => {
     if (!finger || e.pointerId !== finger.id) return;
@@ -84,23 +87,24 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none', cursor: 'pointer' }}>
         <defs>
           <radialGradient id="raWater" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#67c9ea" /><stop offset="1" stopColor="#1f7fb5" /></radialGradient>
-          <linearGradient id="raGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc04b" /><stop offset="1" stopColor="#4d8f27" /></linearGradient>
-          <style>{`.raDive{animation:raDive .6s ease-in-out}@keyframes raDive{40%{transform:translateY(12px) scale(.82)}100%{transform:translateY(0) scale(1)}}`}</style>
+                    <style>{`.raDive{animation:raDive .6s ease-in-out}@keyframes raDive{40%{transform:translateY(12px) scale(.82)}100%{transform:translateY(0) scale(1)}}`}</style>
         </defs>
+        <Art.Scene w={W} h={H} place="lawn">
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect width={W} height={H} rx="14" fill="url(#raGrass)" />
-          <path d="M 60 34 Q 340 -18 618 34 Q 690 220 622 414 Q 340 470 58 416 Q -10 220 60 34 Z" fill="#b08a52" /><path d="M 70 44 Q 340 -6 608 44 Q 676 220 612 404 Q 340 458 68 406 Q 4 220 70 44 Z" fill="url(#raWater)" />
+          <path d="M 60 34 Q 340 -18 618 34 Q 690 220 622 414 Q 340 470 58 416 Q -10 220 60 34 Z" fill="#0f172a" opacity="0.25" filter={Art.filter.soft} transform="translate(4 8)" />
+          <path d="M 60 34 Q 340 -18 618 34 Q 690 220 622 414 Q 340 470 58 416 Q -10 220 60 34 Z" fill="#b08a52" /><path d="M 60 34 Q 340 -18 618 34 Q 690 220 622 414 Q 340 470 58 416 Q -10 220 60 34 Z" fill={Art.fill.shade} /><path d="M 70 44 Q 340 -6 608 44 Q 676 220 612 404 Q 340 458 68 406 Q 4 220 70 44 Z" fill="url(#raWater)" /><ellipse cx="240" cy="110" rx="170" ry="50" fill="#fff" opacity="0.08" filter={Art.filter.soft} />
           {[[130, 90], [520, 80], [570, 330], [100, 350], [330, 50], [350, 410]].map(([x, y], i) => <path key={i} d={`M ${x - 30} ${y} q 15 -9 30 0 t 30 0`} fill="none" stroke="#e0f2fe" strokeOpacity="0.55" strokeWidth="4" strokeLinecap="round" />)}
-          {[[36, 60], [654, 130], [30, 400], [648, 424]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="11" fill={i % 2 ? '#f472b6' : '#fde047'} /><circle cx={x} cy={y} r="4.5" fill="#7c2d12" /></g>)}
           {params.guide && animals[0] && Array.from({ length: 20 }, (_, k) => { const a = k * Math.PI / 10; return <ellipse key={k} cx={animals[0].x + Math.cos(a) * 112} cy={animals[0].y + Math.sin(a) * 124} rx="11" ry="8" fill="#e0f2fe" opacity="0.7" />; })}
           {marks.map(([x, y], k) => <circle key={k} id={'mark-' + k} cx={x} cy={y} r="3" fill="#fff" fillOpacity="0.01" />)}
           {strokes.map((s, i) => { const d = 'M ' + s.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L '); return <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke="#0c4a6e" strokeOpacity="0.35" strokeWidth="18" transform="translate(3 6)" /><path d={d} stroke="#fff7ed" strokeWidth="17" /><path d={d} stroke="#f97316" strokeWidth="17" strokeDasharray="22 26" strokeLinecap="butt" /></g>; })}
           {animals.map((a, i) => <g key={i} id={'animal-' + i} transform={`translate(${a.x} ${a.y})`}>
             <ellipse cy="30" rx="46" ry="13" fill="#0c4a6e" opacity="0.28" /><ellipse cy="28" rx="56" ry="17" fill="none" stroke="#e0f2fe" strokeOpacity="0.5" strokeWidth="3" />
-            <g key={dive && dive.i === i ? 'd' + dive.n : 's'} className={dive && dive.i === i ? 'raDive' : ''}><text textAnchor="middle" dominantBaseline="central" fontSize="80">{PIC[a.who] || PIC.duck}</text></g>
+            <Art.Float amp={3} s={3 + i * 0.4}><g key={dive && dive.i === i ? 'd' + dive.n : 's'} className={dive && dive.i === i ? 'raDive' : ''}><text textAnchor="middle" dominantBaseline="central" fontSize="80">{PIC[a.who] || PIC.duck}</text></g></Art.Float>
+            <Art.Burst x={0} y={20} kind="splash" play={dive && dive.i === i ? dive.n : null} />
           </g>)}
+          {touch && <Art.Burst x={touch.x} y={touch.y} kind="splash" play={touch.n} size={0.7} />}
         </g>
+        </Art.Scene>
       </svg>
     </Panel>
   );

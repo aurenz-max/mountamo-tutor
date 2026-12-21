@@ -18,7 +18,8 @@
     "Pairs come from params (`pair`), not identical pictures: problem 3 has a standing dog, a dog face and a poodle that pair only with their own copy; problem 4 pairs a mother with her baby (hen and chick, a big and a small cow, a big and a small sheep).",
     "Six cards are never counted: the scene says 'two rows of three' and 'all of them', never a number over five.",
     "The card backs change colour between problems so no two problems share a first screen.",
-    "Only the first board has four cards: on four, half of all random turns finish it without a memory miss, so it is the warm-up and the look-alike dogs moved to a six-card board (12-11)."
+    "Only the first board has four cards: on four, half of all random turns finish it without a memory miss, so it is the warm-up and the look-alike dogs moved to a six-card board (12-11).",
+    "12-17: restyled onto the art kit (Art.Scene table under the felt mat, Art.Burst pop on every card turned); goals and plays unchanged."
   ],
   "problems": [
     {

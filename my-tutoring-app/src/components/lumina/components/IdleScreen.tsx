@@ -9,7 +9,8 @@ import { useStudent } from '../contexts/StudentContext';
 import { analyticsApi } from '@/lib/studentAnalyticsAPI';
 import type { GenerateOptions } from '../hooks/useExhibitSession';
 import { PLAY_DAYS, getPlayDay, playDayNumber } from '../service/manifest/preschool-play/playDays';
-import { loadPlayLog, todaysPlayDay, type PlayLog } from '../service/manifest/preschool-play/playDayProgress';
+import { loadPlayLog, nextSession, todaysPlayDay, type PlayLog } from '../service/manifest/preschool-play/playDayProgress';
+import { PLAY_TRACKS, sessionsOf } from '../service/manifest/preschool-play/playSessions';
 import { PlayPanel } from './PlayPanel';
 import { maxObjectivesForGrade } from '../service/curator-brief/objectiveBudget';
 
@@ -202,6 +203,8 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
     return () => { cancelled = true; };
   }, [isPreschool, studentReady, studentId]);
   const playDay = playLog ? todaysPlayDay(playLog) : null;
+  // Today's next session: the first of the day's three not played yet.
+  const playSession = playLog && playDay ? nextSession(playLog, playDay) : undefined;
   const handlePlay = useCallback((playDayId: string) => {
     const day = getPlayDay(playDayId);
     if (day) onGenerate({ topic: day.title, gradeLevel: 'preschool', sessionShape: 'play', playDayId });
@@ -363,13 +366,16 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
             <div className="space-y-2">
               <button
                 type="button"
-                onClick={() => handlePlay(playDay.id)}
+                onClick={() => handlePlay(playSession?.id ?? playDay.id)}
                 className="inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-10 py-6 text-2xl font-bold text-slate-900 shadow-2xl shadow-orange-500/30 transition-transform hover:scale-105 active:scale-95"
               >
                 <span aria-hidden="true">{playDay.emoji}</span>
                 Play today: {playDay.title}
               </button>
-              <p className="text-sm text-slate-500">Day {playDayNumber(playDay)} of {PLAY_DAYS.length}</p>
+              <p className="text-sm text-slate-500">
+                {playSession && <>{PLAY_TRACKS[playSession.track].emoji} {PLAY_TRACKS[playSession.track].label}, session {sessionsOf(playDay).indexOf(playSession) + 1} of {sessionsOf(playDay).length} · </>}
+                Day {playDayNumber(playDay)} of {PLAY_DAYS.length}
+              </p>
             </div>
           )}
 

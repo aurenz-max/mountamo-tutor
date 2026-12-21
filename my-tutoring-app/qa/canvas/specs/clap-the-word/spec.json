@@ -16,7 +16,8 @@
     "The said answer is the number of beats; misrules are computed from params: one for the one thing pictured, the letter count when it is 5 or less, and the size rule (a big animal is a long word, a tiny bug a short one).",
     "At most 5 beads; the drum still bounces and sounds when the string is full.",
     "Hippo (big, 2) and ladybug (tiny, 3) set the size of the thing against the length of the word.",
-    "Beads are all one colour: a colour that first appears at the fourth bead would read as a signal, and counting is by beads, not colours."
+    "Beads are all one colour: a colour that first appears at the fourth bead would read as a signal, and counting is by beads, not colours.",
+    "12-17: restyled onto the art kit (Art.Scene room by day, notes fly from every drum tap, a lifted bead pops); goals and plays unchanged."
   ],
   "problems": [
     {

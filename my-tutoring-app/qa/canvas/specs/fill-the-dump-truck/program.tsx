@@ -3,6 +3,7 @@ function Display({ params, lumina }) {
   // until no more fit. A lump too many sits on top, rolls off the back and goes home; nothing is lost and nothing says wrong.
   // params.trucks: [{ size, has }] size = how many lumps the bed holds (2-5), has = lumps already in it. One or two trucks.
   // params.dirt: lumps on the ground.
+  // It stands in the kit's Art.Scene (a meadow by day, a patch of dug earth under the trucks); every drop puffs dust.
   // ---- machine art: written in qa/canvas/specs/digger-scoops/machine-art.tsx and copied into each PK program; edit it there ----
   // Every machine faces right and is drawn in its own units: x from 0 at its back, y = 0 is the ground, up is negative.
   const MA = (() => {
@@ -198,6 +199,7 @@ function Display({ params, lumina }) {
   const [roll, setRoll] = useState(null); // { id, truck, t0 }: a lump rolling off a full bed
   const [now, setNow] = useState(0);
   const [rolledOff, setRolledOff] = useState(0);
+  const [puff, setPuff] = useState({ n: 0, x: 0, y: 0 }); // juice: every drop, in a bed, on top or on the ground
   const svgRef = useRef(null);
 
   useEffect(() => {
@@ -238,6 +240,7 @@ function Display({ params, lumina }) {
     if (!drag || e.pointerId !== drag.finger) return; // another finger or a palm
     const p = point(e), id = drag.id;
     setDrag(null);
+    setPuff(f => ({ n: f.n + 1, x: p.x, y: p.y + r * 0.6 }));
     let j = -1;
     if (p.y < G + 34) trucks.forEach((k, i) => { const x0 = xs[i] - 24, x1 = xs[i] + MA.truckLen(bedW(k)) * S + 24; if (p.x >= x0 && p.x <= x1) j = i; });
     const cur = beds.findIndex(b => b.includes(id));
@@ -262,7 +265,7 @@ function Display({ params, lumina }) {
     return <g key={id} id={'lump-' + id} onPointerDown={e => grab(id, e)}
       style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: mv || held ? 'none' : 'transform 0.28s ease-out' }}>
       <circle r={Math.max(r + 6, 38)} fill="transparent" />
-      {!held && !mv && !beds.some(b => b.includes(id)) && <ellipse cy={r * 0.9} rx={r * 1.05} ry={r * 0.24} fill="#000" opacity="0.25" />}
+      {!held && !mv && !beds.some(b => b.includes(id)) && <Art.Shadow x={0} y={r * 0.9} w={r * 2.2} />}
       <g transform={`rotate(${mv ? mv.a : 0})`}>{MA.lump(held ? r * 1.1 : r, id * 47)}</g>
     </g>;
   };
@@ -274,12 +277,20 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Scene w={W} h={H} place="meadow" ground={G} decor={false}>
         {MA.defs()}
-        {MA.site(W, H, G)}
+        <g style={{ pointerEvents: 'none' }}>
+          <path d={`M 0 ${G + 12} Q ${W * 0.3} ${G - 6} ${W * 0.55} ${G + 6} T ${W} ${G + 4} V ${H} H 0 Z`} fill="url(#maDirt)" />
+          <path d={`M 0 ${G + 12} Q ${W * 0.3} ${G - 6} ${W * 0.55} ${G + 6} T ${W} ${G + 4} V ${H} H 0 Z`} fill={Art.fill.soil} opacity="0.5" />
+          <path d={`M 0 ${G + 12} Q ${W * 0.3} ${G - 6} ${W * 0.55} ${G + 6} T ${W} ${G + 4}`} fill="none" stroke="#c08a52" strokeWidth="5" />
+          {Array.from({ length: 22 }, (_, i) => <ellipse key={i} cx={(i * 137) % W} cy={G + 30 + ((i * 53) % Math.max(20, H - G - 44))} rx={3 + (i % 3) * 2} ry={2 + (i % 2)} fill={i % 2 ? '#8a5a30' : '#b98351'} opacity="0.8" />)}
+        </g>
         {trucks.map((k, j) => <g key={j} id={'truck-' + j} style={{ pointerEvents: 'none' }}>{place(j, <g>{MA.truckBase(look(j))}{MA.bedAt(0, MA.bedBack(look(j)))}</g>)}</g>)}
         {ids.map(lumpEl)}
         {trucks.map((k, j) => <g key={'f' + j} style={{ pointerEvents: 'none' }}>{place(j, MA.bedAt(0, MA.bedFront(look(j))))}</g>)}
         {drag && <g style={{ pointerEvents: 'none' }} transform={`translate(${drag.x} ${drag.y})`}>{MA.lump(r * 1.1, drag.id * 47)}</g>}
+        {puff.n > 0 && <Art.Burst x={puff.x} y={puff.y} kind="dust" play={puff.n} size={0.8} />}
+        </Art.Scene>
       </svg>
     </Panel>
   );
