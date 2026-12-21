@@ -1,0 +1,789 @@
+{
+ "id": "vowel-sort",
+ "title": "Vowel Sort",
+ "request": {
+  "topic": "Phonics: the middle (short vowel) sound of CVC words",
+  "grade": "kindergarten to grade 1",
+  "objective": "Sort CVC pictures and words into short a, e, i, o and u boxes by their middle sound"
+ },
+ "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry vowel-sort, written by Claude Code (no model call), USER 2026-12-21",
+ "program": "program.tsx",
+ "polish": [
+  "Shares All-Letter Post's mailbox program; the last problem prints words instead of pictures (params.words)."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "the middle sound of a CVC word",
+  "summary": "Post CVC pictures, then printed words, into short a, e, i, o and u mailboxes by their middle vowel sound, from two boxes up to all five, with words that share their first or last sounds."
+ },
+ "problems": [
+  {
+   "params": {
+    "boxes": [
+     "a",
+     "o"
+    ],
+    "parcels": [
+     {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     },
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
+     },
+     {
+      "k": "hat",
+      "e": "🎩",
+      "name": "hat"
+     },
+     {
+      "k": "fox",
+      "e": "🦊",
+      "name": "fox"
+     }
+    ],
+    "goes": {
+     "cat": "a",
+     "dog": "o",
+     "hat": "a",
+     "fox": "o"
+    }
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
+   "goal": "cat and hat in a, dog and fox in o.",
+   "missIs": "Posts fox in a: hears the short o as a.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "a",
+     "i"
+    ],
+    "parcels": [
+     {
+      "k": "cab",
+      "e": "🚕",
+      "name": "cab"
+     },
+     {
+      "k": "kid",
+      "e": "🧒",
+      "name": "kid"
+     },
+     {
+      "k": "bag",
+      "e": "👜",
+      "name": "bag"
+     },
+     {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
+     }
+    ],
+    "goes": {
+     "cab": "a",
+     "kid": "i",
+     "bag": "a",
+     "pig": "i"
+    }
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
+   "goal": "cab and bag in a, kid and pig in i.",
+   "missIs": "Posts kid with cab: goes by the first sound (/k/), not the middle.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-cab"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kid"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-cab"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kid"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "a",
+     "i",
+     "u"
+    ],
+    "parcels": [
+     {
+      "k": "bag",
+      "e": "👜",
+      "name": "bag"
+     },
+     {
+      "k": "bug",
+      "e": "🐛",
+      "name": "bug"
+     },
+     {
+      "k": "pin",
+      "e": "📌",
+      "name": "pin"
+     },
+     {
+      "k": "pan",
+      "e": "🍳",
+      "name": "pan"
+     },
+     {
+      "k": "bus",
+      "e": "🚌",
+      "name": "bus"
+     },
+     {
+      "k": "hat",
+      "e": "🎩",
+      "name": "hat"
+     }
+    ],
+    "goes": {
+     "bag": "a",
+     "bug": "u",
+     "pin": "i",
+     "pan": "a",
+     "bus": "u",
+     "hat": "a"
+    }
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
+   "goal": "bag, pan and hat in a; pin in i; bug and bus in u.",
+   "missIs": "Posts bug with bag: they share the first and last sounds, so it hears only the ends.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bug"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pin"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pan"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bus"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bug"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pin"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pan"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bus"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "a",
+     "e",
+     "i",
+     "o",
+     "u"
+    ],
+    "parcels": [
+     {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     },
+     {
+      "k": "bed",
+      "e": "🛏️",
+      "name": "bed"
+     },
+     {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
+     },
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
+     },
+     {
+      "k": "bug",
+      "e": "🐛",
+      "name": "bug"
+     },
+     {
+      "k": "hen",
+      "e": "🐔",
+      "name": "hen"
+     },
+     {
+      "k": "mop",
+      "e": "🧹",
+      "name": "mop"
+     }
+    ],
+    "goes": {
+     "cat": "a",
+     "bed": "e",
+     "pig": "i",
+     "dog": "o",
+     "bug": "u",
+     "hen": "e",
+     "mop": "o"
+    }
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
+   "goal": "cat a; bed and hen e; pig i; dog and mop o; bug u.",
+   "missIs": "Posts bed in i: mixes up short e and short i.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bug"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hen"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-mop"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bug"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hen"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-mop"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "a",
+     "e",
+     "i",
+     "o",
+     "u"
+    ],
+    "parcels": [
+     {
+      "k": "jam",
+      "e": "🍓",
+      "name": "jam"
+     },
+     {
+      "k": "web",
+      "e": "🕸️",
+      "name": "web"
+     },
+     {
+      "k": "zip",
+      "e": "",
+      "name": "zip"
+     },
+     {
+      "k": "mop",
+      "e": "🧹",
+      "name": "mop"
+     },
+     {
+      "k": "nut",
+      "e": "",
+      "name": "nut"
+     },
+     {
+      "k": "leg",
+      "e": "",
+      "name": "leg"
+     },
+     {
+      "k": "kid",
+      "e": "🧒",
+      "name": "kid"
+     },
+     {
+      "k": "hut",
+      "e": "",
+      "name": "hut"
+     }
+    ],
+    "goes": {
+     "jam": "a",
+     "web": "e",
+     "zip": "i",
+     "mop": "o",
+     "nut": "u",
+     "leg": "e",
+     "kid": "i",
+     "hut": "u"
+    },
+    "words": true
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "ask": "Read each word. Post it in the box of its middle sound.",
+   "goal": "jam a; web and leg e; zip and kid i; mop o; nut and hut u.",
+   "missIs": "Posts hut in o: reads the u as o.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-jam"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-web"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-zip"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-mop"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-nut"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-leg"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kid"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hut"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-jam"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-web"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-zip"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-mop"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-nut"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-leg"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kid"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hut"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    }
+   ]
+  }
+ ]
+}

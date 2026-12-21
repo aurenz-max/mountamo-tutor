@@ -190,6 +190,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Tap a picture to hear its name, then drag the letter for its first sound onto a one-place mat, choosing from two, then three letters. The first step of the word ladder, ready for kindergarten." },
   "finish-the-word": { title: "Finish the Word", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "The end of a word is already on the mat (_at, _ug, _en, _ig); hear the picture's name and drag in the first letter that makes it. Step 2 of the word ladder, ready for kindergarten." },
+  "all-letter-post": { title: "All-Letter Post", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
+    skill: "Tap a picture parcel to hear it, then post it in the mailbox of the letter for its first sound, one whole letter group at a time (s a t i p n, then c k e h r m d, g o u l f b, j z w v y qu), then b d p g look-alikes. Every letter sound, ready for kindergarten." },
   // Number
   "give-the-same": { title: "Give the Same", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Give Bunny as many cookies, strawberries and cupcakes as Bear has. Making an equal group, for age 4." },
