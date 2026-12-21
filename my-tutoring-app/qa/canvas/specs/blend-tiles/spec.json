@@ -3,18 +3,18 @@
   "title": "Blend Tiles",
   "request": {
     "topic": "Phonics: consonant blends and digraphs",
-    "grade": "kindergarten to grade 1",
+    "grade": "grade 1",
     "objective": "Read and build one-syllable words with consonant blends and digraphs (LA001-03-F)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry blend-tiles, written by Claude Code (no model call), USER 2026-12-21",
   "program": "program.tsx",
   "polish": [
     "Built on the word ladder's letter mat, extended so a tile can hold several letters (params.tiles) and the mat can have up to four places; a picture word is then judged whole.",
-    "12-21 device look: lamp (an oil lamp picture a child may not know) became hand; tile print shrinks with length so whale fits its card."
+    "12-21 device look: lamp (an oil lamp picture a child may not know) became hand; tile print shrinks with length so whale fits its card.",
+    "Eval judge 12-21: grades raised to 1 only: consonant blends and the digraphs sh, ch and ck are grade 1 phonics, and the printed chunks do not speak."
   ],
   "serves": {
     "grades": [
-      "K",
       "1"
     ],
     "subject": "LANGUAGE_ARTS",
