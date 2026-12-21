@@ -60,7 +60,7 @@ Each is a hopper entry already; build it with `/canvas-primitive`. Lowest grade 
 | LR-21 | `word-thermometer` (2-3, fundamentals-literacy) | done 12-21 |
 | LR-22 | `sentence-telescope` (2-3, fundamentals-literacy) | done 12-21 |
 | LR-23 | `root-tree` (3-4, fundamentals-literacy) | done 12-21 |
-| LR-24 | `suffix-press` (3-5, curriculum-literacy-4-5): add grade 1 problems (-s, -ing, -ed, -er) beside `ed-press` | open |
+| LR-24 | `suffix-press` (3-5, curriculum-literacy-4-5): add grade 1 problems (-s, -ing, -ed, -er) beside `ed-press` | done 12-21 |
 | LR-25 | `join-the-clauses` (3-5, curriculum-literacy-4-5) | open |
 | LR-26 | `rhyme-scheme` (3-5, curriculum-literacy-4-5) | open |
 | LR-27 | `clue-words` (3-5, curriculum-literacy-4-5) | open |
@@ -90,3 +90,4 @@ One line per run: date, row, what changed, PR.
 - 12-21 LR-21: `word-thermometer` (Word Thermometer, 2-3) new program: hang word tags on a meter weakest to strongest (cold warm hot; crawl walk jog sprint; tiny to gigantic with fast left off; talk slid between whisper and shout; dry damp wet soaked with windy left off). Dropping on a full hook slides the others. `canvas-check` 5/5, pilot tier.
 - 12-21 LR-22: `sentence-telescope` (Sentence Telescope, 2-3) new program: a fixed kernel grows with phrase cards slotted into sections labeled where? when? how?, chosen by what the picture shows (on the bed at night, slowly on the sand, happily in the snow in the morning, loudly in a tree after the rain). `canvas-check` 5/5, pilot tier.
 - 12-21 LR-23: `root-tree` (Word Tree, 3-4) new program: graft prefix and suffix leaves onto a fixed root so each branch makes the word on its clue (player replay playful; helpless helper helpful; export portable transport import; photographer autograph paragraph), then pick the root a family shares (port, with sport as the miss). `canvas-check` 5/5, pilot tier.
+- 12-21 LR-24: `suffix-press` (Ending Press, 1-4) new program: pull one lever (drop e, double, y to i) or none so base plus ending is spelled right; the rule is derived by code from the word's last letters. Problem 1 is the grade 1 step (jumping, helper, kicked, with hoping the only change). `canvas-check` 5/5, pilot tier.
