@@ -1,0 +1,590 @@
+{
+ "id": "sentence-telescope",
+ "title": "Sentence Telescope",
+ "request": {
+  "topic": "Expanding sentences",
+  "grade": "2",
+  "objective": "Expand a short sentence with phrases that tell where, when and how, choosing the phrases the picture shows and putting each where it answers its question."
+ },
+ "from": "qa/canvas/hopper/entries/fundamentals-literacy.json sentence-telescope (literacy roadmap LR-22)",
+ "program": "program.tsx",
+ "polish": [
+  "Each section is labeled with the question it answers (where? when? how?), so a phrase that answers another question is a miss, not only a phrase the picture does not show",
+  "A Read my sentence button reads the whole sentence as built, so the child can hear whether it makes sense"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "phrases that tell where, when, how",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "summary": "The child grows a short sentence by slotting phrase cards into telescope sections that ask where, when and how, choosing the phrases the picture shows (across the park, not in the house; at night, not at lunch), which shows they can expand a simple sentence with adverbial phrases that add detail."
+ },
+ "problems": [
+  {
+   "params": {
+    "kernel": "The dog ran",
+    "scene": [
+     {
+      "pic": "🌳",
+      "x": 90,
+      "y": 70,
+      "size": 70
+     },
+     {
+      "pic": "🌳",
+      "x": 550,
+      "y": 70,
+      "size": 70
+     },
+     {
+      "pic": "🐕",
+      "x": 320,
+      "y": 100,
+      "size": 60
+     },
+     {
+      "pic": "🌼",
+      "x": 200,
+      "y": 125,
+      "size": 28
+     },
+     {
+      "pic": "🌼",
+      "x": 450,
+      "y": 125,
+      "size": 28
+     }
+    ],
+    "sections": [
+     {
+      "q": "where",
+      "want": "a"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "b",
+      "text": "in the house"
+     },
+     {
+      "id": "a",
+      "text": "across the park"
+     },
+     {
+      "id": "c",
+      "text": "into the pond"
+     }
+    ]
+   },
+   "ask": "Look at the picture. Make the sentence tell where the dog ran.",
+   "goal": "The dog ran across the park. In the house and into the pond are not in the picture.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-b"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    }
+   ]
+  },
+  {
+   "params": {
+    "kernel": "The cat slept",
+    "scene": [
+     {
+      "pic": "🛏️",
+      "x": 300,
+      "y": 100,
+      "size": 90
+     },
+     {
+      "pic": "🐈",
+      "x": 300,
+      "y": 62,
+      "size": 44
+     },
+     {
+      "pic": "🌙",
+      "x": 560,
+      "y": 40,
+      "size": 48
+     },
+     {
+      "pic": "⭐",
+      "x": 470,
+      "y": 30,
+      "size": 24
+     },
+     {
+      "pic": "⭐",
+      "x": 610,
+      "y": 95,
+      "size": 24
+     }
+    ],
+    "sections": [
+     {
+      "q": "where",
+      "want": "a"
+     },
+     {
+      "q": "when",
+      "want": "c"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "d",
+      "text": "at lunch"
+     },
+     {
+      "id": "a",
+      "text": "on the bed"
+     },
+     {
+      "id": "c",
+      "text": "at night"
+     },
+     {
+      "id": "b",
+      "text": "in the garden"
+     }
+    ],
+    "sky": "#1e293b"
+   },
+   "ask": "Make the sentence tell where the cat slept and when.",
+   "goal": "The cat slept on the bed at night. Putting at night in the where section, or in the garden, is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "kernel": "The turtle walked",
+    "scene": [
+     {
+      "pic": "🏖️",
+      "x": 110,
+      "y": 80,
+      "size": 72
+     },
+     {
+      "pic": "🐢",
+      "x": 330,
+      "y": 100,
+      "size": 56
+     },
+     {
+      "pic": "🌊",
+      "x": 540,
+      "y": 95,
+      "size": 64
+     }
+    ],
+    "sections": [
+     {
+      "q": "how",
+      "want": "a"
+     },
+     {
+      "q": "where",
+      "want": "c"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "c",
+      "text": "on the sand"
+     },
+     {
+      "id": "b",
+      "text": "quickly"
+     },
+     {
+      "id": "d",
+      "text": "in the snow"
+     },
+     {
+      "id": "a",
+      "text": "slowly"
+     }
+    ]
+   },
+   "ask": "Make the sentence tell how the turtle walked and where.",
+   "goal": "The turtle walked slowly on the sand. Quickly, or in the snow, is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-b"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-d"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ]
+  },
+  {
+   "params": {
+    "kernel": "The children played",
+    "scene": [
+     {
+      "pic": "☃️",
+      "x": 110,
+      "y": 85,
+      "size": 66
+     },
+     {
+      "pic": "🧒",
+      "x": 290,
+      "y": 100,
+      "size": 54
+     },
+     {
+      "pic": "👧",
+      "x": 370,
+      "y": 100,
+      "size": 54
+     },
+     {
+      "pic": "😄",
+      "x": 330,
+      "y": 40,
+      "size": 34
+     },
+     {
+      "pic": "🌅",
+      "x": 560,
+      "y": 70,
+      "size": 64
+     },
+     {
+      "pic": "❄️",
+      "x": 200,
+      "y": 30,
+      "size": 26
+     },
+     {
+      "pic": "❄️",
+      "x": 460,
+      "y": 35,
+      "size": 26
+     }
+    ],
+    "sections": [
+     {
+      "q": "how",
+      "want": "e"
+     },
+     {
+      "q": "where",
+      "want": "a"
+     },
+     {
+      "q": "when",
+      "want": "d"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "b",
+      "text": "at the beach"
+     },
+     {
+      "id": "e",
+      "text": "happily"
+     },
+     {
+      "id": "c",
+      "text": "at night"
+     },
+     {
+      "id": "a",
+      "text": "in the snow"
+     },
+     {
+      "id": "f",
+      "text": "sadly"
+     },
+     {
+      "id": "d",
+      "text": "in the morning"
+     }
+    ]
+   },
+   "ask": "Use the picture to make the sentence tell how the children played, where, and when.",
+   "goal": "The children played happily in the snow in the morning. At the beach, at night and sadly are not what the picture shows.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-e"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-d"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-e"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ]
+  },
+  {
+   "params": {
+    "kernel": "The bird sang",
+    "scene": [
+     {
+      "pic": "🌳",
+      "x": 290,
+      "y": 88,
+      "size": 110
+     },
+     {
+      "pic": "🐦",
+      "x": 320,
+      "y": 44,
+      "size": 40
+     },
+     {
+      "pic": "🎶",
+      "x": 400,
+      "y": 30,
+      "size": 44
+     },
+     {
+      "pic": "🎶",
+      "x": 450,
+      "y": 70,
+      "size": 40
+     },
+     {
+      "pic": "🌈",
+      "x": 565,
+      "y": 70,
+      "size": 72
+     },
+     {
+      "pic": "💧",
+      "x": 140,
+      "y": 120,
+      "size": 26
+     },
+     {
+      "pic": "💧",
+      "x": 200,
+      "y": 130,
+      "size": 22
+     }
+    ],
+    "sections": [
+     {
+      "q": "how",
+      "want": "a"
+     },
+     {
+      "q": "where",
+      "want": "c"
+     },
+     {
+      "q": "when",
+      "want": "e"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "c",
+      "text": "in a tree"
+     },
+     {
+      "id": "f",
+      "text": "before the rain"
+     },
+     {
+      "id": "a",
+      "text": "loudly"
+     },
+     {
+      "id": "d",
+      "text": "in a cage"
+     },
+     {
+      "id": "b",
+      "text": "softly"
+     },
+     {
+      "id": "e",
+      "text": "after the rain"
+     }
+    ]
+   },
+   "ask": "Use the picture to make the sentence tell how the bird sang, where, and when.",
+   "goal": "The bird sang loudly in a tree after the rain. The rainbow and puddles show the rain is over, so before the rain is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-e"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-f"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ]
+  }
+ ]
+}
