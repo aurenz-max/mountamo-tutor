@@ -14,7 +14,7 @@
     ],
     "subject": "LANGUAGE_ARTS",
     "action": [
-      "trace"
+      "build"
     ],
     "mechanism": "stroke order and direction from the start dot",
     "summary": "Trace every small letter with a ladybug that only moves forward along the stroke from its green dot: one curriculum letter group per problem (s a t i p n; c k e h r m d; g o u l f b; j z w v y x q), then b d p q."
