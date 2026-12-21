@@ -32,19 +32,9 @@
     ],
     "parcels": [
      {
-      "k": "sun",
-      "e": "☀️",
-      "name": "sun"
-     },
-     {
       "k": "ant",
       "e": "🐜",
       "name": "ant"
-     },
-     {
-      "k": "tent",
-      "e": "⛺",
-      "name": "tent"
      },
      {
       "k": "igloo",
@@ -52,14 +42,24 @@
       "name": "igloo"
      },
      {
-      "k": "pig",
-      "e": "🐷",
-      "name": "pig"
+      "k": "sun",
+      "e": "☀️",
+      "name": "sun"
      },
      {
       "k": "nest",
       "e": "🪺",
       "name": "nest"
+     },
+     {
+      "k": "tent",
+      "e": "⛺",
+      "name": "tent"
+     },
+     {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
      }
     ],
     "goes": {
@@ -76,6 +76,22 @@
    "proof": [
     {
      "do": "click",
+     "target": "#parcel-ant"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-igloo"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
      "target": "#parcel-sun"
     },
     {
@@ -84,11 +100,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-ant"
+     "target": "#parcel-nest"
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-n"
     },
     {
      "do": "click",
@@ -100,30 +116,30 @@
     },
     {
      "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-p"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-ant"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
      "target": "#parcel-igloo"
     },
     {
      "do": "click",
      "target": "#box-i"
     },
-    {
-     "do": "click",
-     "target": "#parcel-pig"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-nest"
-    },
-    {
-     "do": "click",
-     "target": "#box-n"
-    }
-   ],
-   "miss": [
     {
      "do": "click",
      "target": "#parcel-sun"
@@ -134,11 +150,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-ant"
+     "target": "#parcel-nest"
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-n"
     },
     {
      "do": "click",
@@ -150,32 +166,16 @@
     },
     {
      "do": "click",
-     "target": "#parcel-igloo"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
      "target": "#parcel-pig"
     },
     {
      "do": "click",
      "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-nest"
-    },
-    {
-     "do": "click",
-     "target": "#box-n"
     }
    ],
    "scene": {
     "boxes": "box s: empty; box a: empty; box t: empty; box i: empty; box p: empty; box n: empty",
-    "inTheSack": "sun, ant, tent, igloo, pig, nest",
+    "inTheSack": "ant, igloo, sun, nest, tent, pig",
     "parcelsShow": "pictures"
    },
    "proofScene": {
@@ -184,7 +184,7 @@
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box s: sun; box a: ant; box t: empty; box i: igloo; box p: pig; box n: tent, nest",
+    "boxes": "box s: sun; box a: ant; box t: empty; box i: igloo; box p: pig; box n: nest, tent",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -213,14 +213,9 @@
     ],
     "parcels": [
      {
-      "k": "cat",
-      "e": "🐱",
-      "name": "cat"
-     },
-     {
-      "k": "kite",
-      "e": "🪁",
-      "name": "kite"
+      "k": "rabbit",
+      "e": "🐰",
+      "name": "rabbit"
      },
      {
       "k": "egg",
@@ -228,24 +223,29 @@
       "name": "egg"
      },
      {
-      "k": "hat",
-      "e": "🎩",
-      "name": "hat"
-     },
-     {
-      "k": "rabbit",
-      "e": "🐰",
-      "name": "rabbit"
-     },
-     {
       "k": "moon",
       "e": "🌙",
       "name": "moon"
      },
      {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     },
+     {
       "k": "duck",
       "e": "🦆",
       "name": "duck"
+     },
+     {
+      "k": "kite",
+      "e": "🪁",
+      "name": "kite"
+     },
+     {
+      "k": "hat",
+      "e": "🎩",
+      "name": "hat"
      }
     ],
     "goes": {
@@ -269,19 +269,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-cat"
+     "target": "#parcel-rabbit"
     },
     {
      "do": "click",
-     "target": "#box-c"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kite"
-    },
-    {
-     "do": "click",
-     "target": "#box-k"
+     "target": "#box-r"
     },
     {
      "do": "click",
@@ -290,6 +282,38 @@
     {
      "do": "click",
      "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-moon"
+    },
+    {
+     "do": "click",
+     "target": "#box-m"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-duck"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kite"
+    },
+    {
+     "do": "click",
+     "target": "#box-k"
     },
     {
      "do": "click",
@@ -298,7 +322,9 @@
     {
      "do": "click",
      "target": "#box-h"
-    },
+    }
+   ],
+   "miss": [
     {
      "do": "click",
      "target": "#parcel-rabbit"
@@ -306,40 +332,6 @@
     {
      "do": "click",
      "target": "#box-r"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-moon"
-    },
-    {
-     "do": "click",
-     "target": "#box-m"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-duck"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-cat"
-    },
-    {
-     "do": "click",
-     "target": "#box-c"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kite"
-    },
-    {
-     "do": "click",
-     "target": "#box-k"
     },
     {
      "do": "click",
@@ -351,22 +343,6 @@
     },
     {
      "do": "click",
-     "target": "#parcel-hat"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-rabbit"
-    },
-    {
-     "do": "click",
-     "target": "#box-r"
-    },
-    {
-     "do": "click",
      "target": "#parcel-moon"
     },
     {
@@ -375,16 +351,40 @@
     },
     {
      "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-c"
+    },
+    {
+     "do": "click",
      "target": "#parcel-duck"
     },
     {
      "do": "click",
      "target": "#box-d"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kite"
+    },
+    {
+     "do": "click",
+     "target": "#box-k"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hat"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
     }
    ],
    "scene": {
     "boxes": "box c: empty; box k: empty; box e: empty; box h: empty; box r: empty; box m: empty; box d: empty",
-    "inTheSack": "cat, kite, egg, hat, rabbit, moon, duck",
+    "inTheSack": "rabbit, egg, moon, cat, duck, kite, hat",
     "parcelsShow": "pictures"
    },
    "proofScene": {
@@ -422,14 +422,9 @@
     ],
     "parcels": [
      {
-      "k": "goat",
-      "e": "🐐",
-      "name": "goat"
-     },
-     {
-      "k": "octopus",
-      "e": "🐙",
-      "name": "octopus"
+      "k": "fish",
+      "e": "🐟",
+      "name": "fish"
      },
      {
       "k": "umbrella",
@@ -437,19 +432,24 @@
       "name": "umbrella"
      },
      {
-      "k": "lion",
-      "e": "🦁",
-      "name": "lion"
-     },
-     {
-      "k": "fish",
-      "e": "🐟",
-      "name": "fish"
+      "k": "goat",
+      "e": "🐐",
+      "name": "goat"
      },
      {
       "k": "ball",
       "e": "⚽",
       "name": "ball"
+     },
+     {
+      "k": "lion",
+      "e": "🦁",
+      "name": "lion"
+     },
+     {
+      "k": "octopus",
+      "e": "🐙",
+      "name": "octopus"
      }
     ],
     "goes": {
@@ -466,19 +466,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-goat"
+     "target": "#parcel-fish"
     },
     {
      "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-octopus"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
+     "target": "#box-f"
     },
     {
      "do": "click",
@@ -490,32 +482,6 @@
     },
     {
      "do": "click",
-     "target": "#parcel-lion"
-    },
-    {
-     "do": "click",
-     "target": "#box-l"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-fish"
-    },
-    {
-     "do": "click",
-     "target": "#box-f"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-ball"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
      "target": "#parcel-goat"
     },
     {
@@ -524,11 +490,37 @@
     },
     {
      "do": "click",
+     "target": "#parcel-ball"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-lion"
+    },
+    {
+     "do": "click",
+     "target": "#box-l"
+    },
+    {
+     "do": "click",
      "target": "#parcel-octopus"
     },
     {
      "do": "click",
      "target": "#box-o"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-fish"
+    },
+    {
+     "do": "click",
+     "target": "#box-f"
     },
     {
      "do": "click",
@@ -540,19 +532,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-lion"
+     "target": "#parcel-goat"
     },
     {
      "do": "click",
-     "target": "#box-l"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-fish"
-    },
-    {
-     "do": "click",
-     "target": "#box-f"
+     "target": "#box-g"
     },
     {
      "do": "click",
@@ -561,11 +545,27 @@
     {
      "do": "click",
      "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-lion"
+    },
+    {
+     "do": "click",
+     "target": "#box-l"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-octopus"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
     }
    ],
    "scene": {
     "boxes": "box g: empty; box o: empty; box u: empty; box l: empty; box f: empty; box b: empty",
-    "inTheSack": "goat, octopus, umbrella, lion, fish, ball",
+    "inTheSack": "fish, umbrella, goat, ball, lion, octopus",
     "parcelsShow": "pictures"
    },
    "proofScene": {
@@ -574,7 +574,7 @@
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box g: goat; box o: octopus, umbrella; box u: empty; box l: lion; box f: fish; box b: ball",
+    "boxes": "box g: goat; box o: umbrella, octopus; box u: empty; box l: lion; box f: fish; box b: ball",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -603,19 +603,9 @@
     ],
     "parcels": [
      {
-      "k": "jam",
-      "e": "🍓",
-      "name": "jam"
-     },
-     {
       "k": "zebra",
       "e": "🦓",
       "name": "zebra"
-     },
-     {
-      "k": "web",
-      "e": "🕸️",
-      "name": "web"
      },
      {
       "k": "van",
@@ -623,14 +613,24 @@
       "name": "van"
      },
      {
-      "k": "yoyo",
-      "e": "🪀",
-      "name": "yo-yo"
-     },
-     {
       "k": "queen",
       "e": "👸",
       "name": "queen"
+     },
+     {
+      "k": "web",
+      "e": "🕸️",
+      "name": "web"
+     },
+     {
+      "k": "jam",
+      "e": "🍓",
+      "name": "jam"
+     },
+     {
+      "k": "yoyo",
+      "e": "🪀",
+      "name": "yo-yo"
      }
     ],
     "goes": {
@@ -647,19 +647,27 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-jam"
-    },
-    {
-     "do": "click",
-     "target": "#box-j"
-    },
-    {
-     "do": "click",
      "target": "#parcel-zebra"
     },
     {
      "do": "click",
      "target": "#box-z"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-van"
+    },
+    {
+     "do": "click",
+     "target": "#box-v"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-queen"
+    },
+    {
+     "do": "click",
+     "target": "#box-qu"
     },
     {
      "do": "click",
@@ -671,32 +679,6 @@
     },
     {
      "do": "click",
-     "target": "#parcel-van"
-    },
-    {
-     "do": "click",
-     "target": "#box-v"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-yoyo"
-    },
-    {
-     "do": "click",
-     "target": "#box-y"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-queen"
-    },
-    {
-     "do": "click",
-     "target": "#box-qu"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
      "target": "#parcel-jam"
     },
     {
@@ -705,11 +687,37 @@
     },
     {
      "do": "click",
+     "target": "#parcel-yoyo"
+    },
+    {
+     "do": "click",
+     "target": "#box-y"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
      "target": "#parcel-zebra"
     },
     {
      "do": "click",
      "target": "#box-z"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-van"
+    },
+    {
+     "do": "click",
+     "target": "#box-v"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-queen"
+    },
+    {
+     "do": "click",
+     "target": "#box-qu"
     },
     {
      "do": "click",
@@ -721,11 +729,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-van"
+     "target": "#parcel-jam"
     },
     {
      "do": "click",
-     "target": "#box-v"
+     "target": "#box-j"
     },
     {
      "do": "click",
@@ -734,19 +742,11 @@
     {
      "do": "click",
      "target": "#box-y"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-queen"
-    },
-    {
-     "do": "click",
-     "target": "#box-qu"
     }
    ],
    "scene": {
     "boxes": "box j: empty; box z: empty; box w: empty; box v: empty; box y: empty; box qu: empty",
-    "inTheSack": "jam, zebra, web, van, yo-yo, queen",
+    "inTheSack": "zebra, van, queen, web, jam, yo-yo",
     "parcelsShow": "pictures"
    },
    "proofScene": {
@@ -782,34 +782,9 @@
     ],
     "parcels": [
      {
-      "k": "bed",
-      "e": "🛏️",
-      "name": "bed"
-     },
-     {
-      "k": "dog",
-      "e": "🐶",
-      "name": "dog"
-     },
-     {
       "k": "pen",
       "e": "🖊️",
       "name": "pen"
-     },
-     {
-      "k": "gum",
-      "e": "🍬",
-      "name": "gum"
-     },
-     {
-      "k": "bee",
-      "e": "🐝",
-      "name": "bee"
-     },
-     {
-      "k": "door",
-      "e": "🚪",
-      "name": "door"
      },
      {
       "k": "pear",
@@ -817,9 +792,34 @@
       "name": "pear"
      },
      {
+      "k": "bed",
+      "e": "🛏️",
+      "name": "bed"
+     },
+     {
+      "k": "bee",
+      "e": "🐝",
+      "name": "bee"
+     },
+     {
+      "k": "gum",
+      "e": "🍬",
+      "name": "gum"
+     },
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
+     },
+     {
       "k": "gift",
       "e": "🎁",
       "name": "gift"
+     },
+     {
+      "k": "door",
+      "e": "🚪",
+      "name": "door"
      }
     ],
     "goes": {
@@ -838,51 +838,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-bed"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    },
-    {
-     "do": "click",
      "target": "#parcel-pen"
     },
     {
      "do": "click",
      "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-gum"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bee"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-door"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
     },
     {
      "do": "click",
@@ -894,61 +854,61 @@
     },
     {
      "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bee"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-gum"
+    },
+    {
+     "do": "click",
+     "target": "#box-g"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
+    },
+    {
+     "do": "click",
      "target": "#parcel-gift"
     },
     {
      "do": "click",
      "target": "#box-g"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-door"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
     }
    ],
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-bed"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    },
-    {
-     "do": "click",
      "target": "#parcel-pen"
     },
     {
      "do": "click",
      "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-gum"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bee"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-door"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
     },
     {
      "do": "click",
@@ -960,16 +920,56 @@
     },
     {
      "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bee"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-gum"
+    },
+    {
+     "do": "click",
+     "target": "#box-g"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
+    },
+    {
+     "do": "click",
+     "target": "#box-d"
+    },
+    {
+     "do": "click",
      "target": "#parcel-gift"
     },
     {
      "do": "click",
      "target": "#box-g"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-door"
+    },
+    {
+     "do": "click",
+     "target": "#box-b"
     }
    ],
    "scene": {
     "boxes": "box b: empty; box d: empty; box p: empty; box g: empty",
-    "inTheSack": "bed, dog, pen, gum, bee, door, pear, gift",
+    "inTheSack": "pen, pear, bed, bee, gum, dog, gift, door",
     "parcelsShow": "pictures"
    },
    "proofScene": {

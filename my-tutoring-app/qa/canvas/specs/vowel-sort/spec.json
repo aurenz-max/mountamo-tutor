@@ -10,7 +10,8 @@
  "program": "program.tsx",
  "polish": [
   "Shares All-Letter Post's mailbox program.",
-  "The last problem was printed words; a child could match the letter they see to the box letter without hearing the vowel, so it is pictures again, 8 of them across all five boxes."
+  "The last problem was printed words; a child could match the letter they see to the box letter without hearing the vowel, so it is pictures again, 8 of them across all five boxes.",
+  "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order."
  ],
  "serves": {
   "grades": [
@@ -33,14 +34,14 @@
     ],
     "parcels": [
      {
+      "k": "fox",
+      "e": "🦊",
+      "name": "fox"
+     },
+     {
       "k": "cat",
       "e": "🐱",
       "name": "cat"
-     },
-     {
-      "k": "dog",
-      "e": "🐶",
-      "name": "dog"
      },
      {
       "k": "hat",
@@ -48,9 +49,9 @@
       "name": "hat"
      },
      {
-      "k": "fox",
-      "e": "🦊",
-      "name": "fox"
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
      }
     ],
     "goes": {
@@ -70,19 +71,19 @@
    "proof": [
     {
      "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
      "target": "#parcel-cat"
     },
     {
      "do": "click",
      "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
     },
     {
      "do": "click",
@@ -94,7 +95,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-fox"
+     "target": "#parcel-dog"
     },
     {
      "do": "click",
@@ -104,7 +105,23 @@
    "miss": [
     {
      "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
      "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-hat"
     },
     {
      "do": "click",
@@ -117,22 +134,6 @@
     {
      "do": "click",
      "target": "#box-o"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-hat"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-fox"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
     }
    ]
   },
@@ -144,6 +145,16 @@
     ],
     "parcels": [
      {
+      "k": "pig",
+      "e": "🐷",
+      "name": "pig"
+     },
+     {
+      "k": "bag",
+      "e": "👜",
+      "name": "bag"
+     },
+     {
       "k": "cab",
       "e": "🚕",
       "name": "cab"
@@ -152,16 +163,6 @@
       "k": "kid",
       "e": "🧒",
       "name": "kid"
-     },
-     {
-      "k": "bag",
-      "e": "👜",
-      "name": "bag"
-     },
-     {
-      "k": "pig",
-      "e": "🐷",
-      "name": "pig"
      }
     ],
     "goes": {
@@ -181,15 +182,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-cab"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kid"
+     "target": "#parcel-pig"
     },
     {
      "do": "click",
@@ -205,7 +198,15 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pig"
+     "target": "#parcel-cab"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-kid"
     },
     {
      "do": "click",
@@ -215,6 +216,22 @@
    "miss": [
     {
      "do": "click",
+     "target": "#parcel-pig"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
      "target": "#parcel-cab"
     },
     {
@@ -228,22 +245,6 @@
     {
      "do": "click",
      "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bag"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pig"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
     }
    ]
   },
@@ -256,19 +257,14 @@
     ],
     "parcels": [
      {
-      "k": "bag",
-      "e": "👜",
-      "name": "bag"
+      "k": "pin",
+      "e": "📌",
+      "name": "pin"
      },
      {
       "k": "bug",
       "e": "🐛",
       "name": "bug"
-     },
-     {
-      "k": "pin",
-      "e": "📌",
-      "name": "pin"
      },
      {
       "k": "pan",
@@ -279,6 +275,11 @@
       "k": "bus",
       "e": "🚌",
       "name": "bus"
+     },
+     {
+      "k": "bag",
+      "e": "👜",
+      "name": "bag"
      },
      {
       "k": "hat",
@@ -305,11 +306,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-bag"
+     "target": "#parcel-pin"
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-i"
     },
     {
      "do": "click",
@@ -318,14 +319,6 @@
     {
      "do": "click",
      "target": "#box-u"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pin"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
     },
     {
      "do": "click",
@@ -342,6 +335,14 @@
     {
      "do": "click",
      "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
     },
     {
      "do": "click",
@@ -355,11 +356,11 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-bag"
+     "target": "#parcel-pin"
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-i"
     },
     {
      "do": "click",
@@ -368,14 +369,6 @@
     {
      "do": "click",
      "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pin"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
     },
     {
      "do": "click",
@@ -392,6 +385,14 @@
     {
      "do": "click",
      "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bag"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
     },
     {
      "do": "click",
@@ -414,29 +415,19 @@
     ],
     "parcels": [
      {
-      "k": "cat",
-      "e": "🐱",
-      "name": "cat"
-     },
-     {
-      "k": "bed",
-      "e": "🛏️",
-      "name": "bed"
-     },
-     {
       "k": "pig",
       "e": "🐷",
       "name": "pig"
      },
      {
-      "k": "dog",
-      "e": "🐶",
-      "name": "dog"
-     },
-     {
       "k": "bug",
       "e": "🐛",
       "name": "bug"
+     },
+     {
+      "k": "bed",
+      "e": "🛏️",
+      "name": "bed"
      },
      {
       "k": "hen",
@@ -447,6 +438,16 @@
       "k": "mop",
       "e": "🧹",
       "name": "mop"
+     },
+     {
+      "k": "cat",
+      "e": "🐱",
+      "name": "cat"
+     },
+     {
+      "k": "dog",
+      "e": "🐶",
+      "name": "dog"
      }
     ],
     "goes": {
@@ -469,22 +470,6 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-cat"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bed"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
      "target": "#parcel-pig"
     },
     {
@@ -493,19 +478,19 @@
     },
     {
      "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
-    },
-    {
-     "do": "click",
      "target": "#parcel-bug"
     },
     {
      "do": "click",
      "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
     },
     {
      "do": "click",
@@ -518,6 +503,22 @@
     {
      "do": "click",
      "target": "#parcel-mop"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
     },
     {
      "do": "click",
@@ -527,22 +528,6 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-cat"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bed"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
      "target": "#parcel-pig"
     },
     {
@@ -551,19 +536,19 @@
     },
     {
      "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
-    },
-    {
-     "do": "click",
      "target": "#parcel-bug"
     },
     {
      "do": "click",
      "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-bed"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
     },
     {
      "do": "click",
@@ -576,6 +561,22 @@
     {
      "do": "click",
      "target": "#parcel-mop"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cat"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-dog"
     },
     {
      "do": "click",
@@ -594,19 +595,9 @@
     ],
     "parcels": [
      {
-      "k": "cab",
-      "e": "🚕",
-      "name": "cab"
-     },
-     {
-      "k": "web",
-      "e": "🕸️",
-      "name": "web"
-     },
-     {
-      "k": "kid",
-      "e": "🧒",
-      "name": "kid"
+      "k": "leg",
+      "e": "🦵",
+      "name": "leg"
      },
      {
       "k": "fox",
@@ -614,14 +605,19 @@
       "name": "fox"
      },
      {
+      "k": "web",
+      "e": "🕸️",
+      "name": "web"
+     },
+     {
       "k": "nut",
       "e": "🥜",
       "name": "nut"
      },
      {
-      "k": "leg",
-      "e": "🦵",
-      "name": "leg"
+      "k": "pin",
+      "e": "📌",
+      "name": "pin"
      },
      {
       "k": "sax",
@@ -629,9 +625,14 @@
       "name": "sax"
      },
      {
-      "k": "pin",
-      "e": "📌",
-      "name": "pin"
+      "k": "kid",
+      "e": "🧒",
+      "name": "kid"
+     },
+     {
+      "k": "cab",
+      "e": "🚕",
+      "name": "cab"
      }
     ],
     "goes": {
@@ -655,27 +656,11 @@
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-cab"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-web"
+     "target": "#parcel-leg"
     },
     {
      "do": "click",
      "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kid"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
     },
     {
      "do": "click",
@@ -687,6 +672,14 @@
     },
     {
      "do": "click",
+     "target": "#parcel-web"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
      "target": "#parcel-nut"
     },
     {
@@ -695,11 +688,11 @@
     },
     {
      "do": "click",
-     "target": "#parcel-leg"
+     "target": "#parcel-pin"
     },
     {
      "do": "click",
-     "target": "#box-e"
+     "target": "#box-i"
     },
     {
      "do": "click",
@@ -711,37 +704,29 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-kid"
     },
     {
      "do": "click",
      "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cab"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
     }
    ],
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-cab"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-web"
+     "target": "#parcel-leg"
     },
     {
      "do": "click",
      "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kid"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
     },
     {
      "do": "click",
@@ -753,6 +738,14 @@
     },
     {
      "do": "click",
+     "target": "#parcel-web"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
+    {
+     "do": "click",
      "target": "#parcel-nut"
     },
     {
@@ -761,7 +754,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-leg"
+     "target": "#parcel-pin"
     },
     {
      "do": "click",
@@ -777,11 +770,19 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-kid"
     },
     {
      "do": "click",
-     "target": "#box-e"
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cab"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
     }
    ]
   }
