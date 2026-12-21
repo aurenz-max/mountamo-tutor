@@ -234,3 +234,7 @@ Workshop's `trace` has a full-alphabet canvas. `canvas-check` 5/5, pilot tier.
 
 Every hopper entry from 12-21 is now built. The rest of this catalog is now a queue:
 `LITERACY_ROADMAP.md`, worked one row per run by `/loop /literacy-roadmap`.
+
+## Grade 1-3 builds (roadmap section 5)
+
+- `end-marks` (Sign Painter, 1-2): paint a period, question mark or exclamation mark on the sign each person holds; the face carries the meaning, so the mark comes from meaning, not the first word. Beside `sentence-builder` and `sentence-analyzer`. `canvas-check` 5/5, pilot tier.
