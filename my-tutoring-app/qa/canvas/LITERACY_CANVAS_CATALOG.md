@@ -238,3 +238,4 @@ Every hopper entry from 12-21 is now built. The rest of this catalog is now a qu
 ## Grade 1-3 builds (roadmap section 5)
 
 - `end-marks` (Sign Painter, 1-2): paint a period, question mark or exclamation mark on the sign each person holds; the face carries the meaning, so the mark comes from meaning, not the first word. Beside `sentence-builder` and `sentence-analyzer`. `canvas-check` 5/5, pilot tier.- `contraction-press` (Word Press, 1-2): two words sit in a press as letter tiles; the child pops out the letters that leave (they drop down in place) and sets the apostrophe in their gap: don't, I'm, it's, she'll, can't. Beside `word-builder` `build_affix`. `canvas-check` 5/5, pilot tier.
+- `compound-workshop` (Word Workshop, 1-2): join two word cards on the mat to name the picture (sunflower, snowman, starfish, toothbrush, ladybug); each decoy fits one part, so both meanings decide. `canvas-check` 5/5, pilot tier.
