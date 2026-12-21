@@ -211,5 +211,9 @@ and bed). `blend-tiles` (K-1) builds a picture's word from onset and rime cards 
 ch + i + ck). `three-beat-word` (Beat Builder, K-1) builds a word one syllable card per beat, up to four beats
 (wa ter mel on); its card bin wraps into two rows. All three pass `canvas-check` 5/5, pilot tier.
 
-Still to build: `ed-press`, `pick-the-path`, `trace-every-letter`. The rest of this catalog is now a queue:
+`ed-press` (Then and Now Press, K-1): each card is a sentence with one word in a press; the child stamps -s, -ing, -ed or
+no ending so the word fits (yesterday, now, is, two are the cues; tapping the picture reads the sentence as it
+stands). With it, Word Flip's `build_inflect` has canvases for all three endings. `canvas-check` 5/5, pilot tier.
+
+Still to build: `pick-the-path`, `trace-every-letter`. The rest of this catalog is now a queue:
 `LITERACY_ROADMAP.md`, worked one row per run by `/loop /literacy-roadmap`.
