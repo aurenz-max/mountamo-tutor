@@ -1,0 +1,1144 @@
+{
+ "id": "mirror-maze",
+ "title": "Mirror Maze",
+ "serves": {
+  "grades": [
+   "4",
+   "5"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "predict"
+  ],
+  "mechanism": "light leaves a mirror at the angle it came in at",
+  "summary": "Place and turn mirrors in a dark cave so a flashlight beam bounces around rocks to a crystal, which shows that light travels in straight lines and reflects off a mirror at the same angle it arrived."
+ },
+ "request": {
+  "topic": "Light and reflection",
+  "grade": "grade 4",
+  "objective": "Place and turn flat mirrors so a beam of light, which travels in straight lines and leaves a mirror at the angle it came in at, reaches a target it cannot reach directly."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Mirror Maze (grades 4-5, light and reflection): a dark cave seen from above. A flashlight sends one thin beam. The\n  // child puts mirrors on the cave floor and turns them so the beam reaches every crystal.\n  // The rule, judged in code from the build: light goes straight until it meets something. A mirror sends it off at the\n  // angle it came in at. Beams run in 8 directions (0 right, 1 down-right, 2 down ... 7 up-right, 45 degrees apart) and\n  // mirrors turn in steps of 22.5 degrees (tilt 0 flat, 2 like a backslash, 4 upright, 6 like a slash), so a beam going\n  // d meets a mirror at tilt m and leaves going (m - d) mod 8, exactly. One step of the mirror swings the beam two of its\n  // own steps. A beam that runs along a mirror's edge passes by. Crystals are clear: light goes on through. Rock stops it,\n  // and so does a corner where two rocks meet. Check judges the build, never whether the light was tapped.\n  // params.map: 7 strings of 11 squares: '.' floor, '#' rock, 'T' flashlight, 'C' crystal, '0'-'7' a mirror stuck in the\n  // stone at that tilt. params.aim: the flashlight's direction (0-7). params.mirrors: how many mirrors the child has.\n  // params.live: the light stays on and follows the build (a support); otherwise it is tapped on, and goes off when a\n  // mirror moves. params.flashes: how many times it can be tapped on (absent: no limit). params.angles: draw the two\n  // equal angles where the beam bounces (a support).\n  const MAP = Array.isArray(params.map) && params.map.length ? params.map.map(String) : ['...........', 'T..........', '...........', '...........', '...........', '.......C...', '...........'];\n  const aim = Number(params.aim) || 0, count = Math.max(1, Math.min(4, Number(params.mirrors) || 1));\n  const live = !!params.live, showAngles = !!params.angles, limit = params.flashes == null ? null : Number(params.flashes);\n  const ROWS = MAP.length, COLS = MAP[0].length, S = 56, X0 = 32, Y0 = 30, W = 680, H = 542;\n  const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];\n  const TILTS = ['flat, left to right', 'a little tilted, lower on the right', 'diagonal, lower on the right', 'steep, lower on the right', 'upright', 'steep, lower on the left', 'diagonal, lower on the left', 'a little tilted, lower on the left'];\n  const WAYS = ['right', 'down and right', 'down', 'down and left', 'left', 'up and left', 'up', 'up and right'];\n  const cx = (c) => X0 + (c + 0.5) * S, cy = (r) => Y0 + (r + 0.5) * S;\n  const at = (c, r) => (r < 0 || r >= ROWS || c < 0 || c >= COLS ? '#' : MAP[r][c]);\n  const place = (c, r) => `${c + 1} from the left, ${r + 1} from the top`;\n  const things = { T: [], C: [], rock: [], stuck: [] };\n  MAP.forEach((line, r) => [...line].forEach((ch, c) => {\n    if (ch === 'T' || ch === 'C') things[ch].push({ c, r });\n    else if (ch === '#') things.rock.push({ c, r });\n    else if (/[0-7]/.test(ch)) things.stuck.push({ c, r, m: Number(ch) });\n  }));\n  const torch = things.T[0] || { c: 0, r: 0 };\n\n  const TRAY = { x: 20, y: Y0 + ROWS * S + 36, h: 74 };\n  const home = (i) => ({ x: TRAY.x + 52 + i * 84, y: TRAY.y + TRAY.h / 2 });\n  const ids = Array.from({ length: count }, (_, i) => 'mirror-' + (i + 1));\n  const svgRef = useRef(null);\n  // A mirror on the floor: { c, r, t }, t is the gold knob's direction in steps of 22.5 degrees (0-15), so tilt = t % 8.\n  const [on, setOn] = useState({});\n  const [picked, setPicked] = useState(null);\n  const [drag, setDrag] = useState(null);\n  const [beamAt, setBeamAt] = useState(null); // px of beam drawn since the light was tapped on; null = off\n  const [used, setUsed] = useState(0);\n  const raf = useRef(0), notes = useRef([]);\n\n  // The light's path, square by square.\n  const trace = () => {\n    const pts = [{ x: cx(torch.c), y: cy(torch.r), len: 0 }], hit = [], bounces = [];\n    let c = torch.c, r = torch.r, d = aim, len = 0, end = 'rock';\n    const push = (x, y) => { const p = pts[pts.length - 1]; len += Math.hypot(x - p.x, y - p.y); pts.push({ x, y, len }); };\n    for (let n = 0; n < 200; n++) {\n      const nc = c + DX[d], nr = r + DY[d];\n      const pinch = d % 2 && at(nc, r) === '#' && at(c, nr) === '#';\n      if (pinch || at(nc, nr) === '#') { const k = pinch || !(d % 2) ? 0.5 : 0.58; push(cx(c) + DX[d] * S * k, cy(r) + DY[d] * S * k); break; }\n      c = nc; r = nr;\n      if (c === torch.c && r === torch.r) { push(cx(c) - DX[d] * 16, cy(r) - DY[d] * 16); end = 'flashlight'; break; }\n      const ch = at(c, r);\n      if (ch === 'C') hit.push({ c, r, len: len + Math.hypot(cx(c) - pts[pts.length - 1].x, cy(r) - pts[pts.length - 1].y) });\n      const mine = Object.keys(on).find((id) => on[id].c === c && on[id].r === r);\n      const m = mine ? on[mine].t % 8 : /[0-7]/.test(ch) ? Number(ch) : null;\n      if (m !== null) {\n        const e = (m - d + 16) % 8;\n        if (e !== d) { push(cx(c), cy(r)); bounces.push({ x: cx(c), y: cy(r), d, e, len }); d = e; }\n      }\n    }\n    return { pts, hit, bounces, len, end };\n  };\n  const path = trace();\n  const reached = things.C.filter((k) => path.hit.some((h) => h.c === k.c && h.r === k.r)).length;\n  const shown = live ? path.len : beamAt;\n  const lightOn = shown !== null;\n  const glowing = (k) => lightOn && path.hit.some((h) => h.c === k.c && h.r === k.r && h.len <= shown);\n\n  useEffect(() => {\n    lumina.goal(things.C.length > 0 && reached === things.C.length);\n    lumina.scene({\n      flashlight: `${place(torch.c, torch.r)}, points ${WAYS[aim]}`,\n      crystals: things.C.map((k) => place(k.c, k.r)),\n      rocks: things.rock.length,\n      ...(things.stuck.length ? { mirrorStuckInTheStone: things.stuck.map((k) => `${place(k.c, k.r)}: ${TILTS[k.m]}`) } : {}),\n      mirrorsOnTheFloor: ids.filter((id) => on[id]).map((id) => `${place(on[id].c, on[id].r)}: ${TILTS[on[id].t % 8]}`),\n      mirrorsInTheTray: ids.filter((id) => !on[id]).length,\n      light: live ? 'stays on' : lightOn ? 'on' : 'off',\n      ...(lightOn ? { timesTheBeamBounces: path.bounces.length, crystalsGlowing: reached } : {}),\n      ...(lightOn && showAngles && path.bounces.length ? { blueAngles: 'at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out' } : {}),\n      ...(limit !== null ? { flashesLeft: limit - used } : {}),\n    });\n  }, [on, lightOn, used]);\n\n  const stop = () => { cancelAnimationFrame(raf.current); notes.current.forEach(clearTimeout); notes.current = []; };\n  const dark = () => { stop(); setBeamAt(null); };\n  useEffect(() => stop, []);\n  const canFlash = limit === null || used < limit;\n  const flash = () => {\n    // While the light is on nothing has moved since the last flash, so a tap plays the same beam again for free.\n    if (!lightOn && !canFlash) return;\n    stop();\n    if (limit !== null && !lightOn) setUsed((n) => n + 1);\n    const SPEED = 0.9, t0 = performance.now(); // px a millisecond: slow enough to follow the beam round\n    playDrum('tap');\n    const SCALE = ['C4', 'E4', 'G4', 'C5', 'E5', 'G5'];\n    path.bounces.forEach((b, i) => notes.current.push(setTimeout(() => playNote(SCALE[Math.min(i, 5)], { voice: 'xylophone' }), b.len / SPEED)));\n    path.hit.forEach((h) => notes.current.push(setTimeout(() => playSound('chime', { loud: 0.5 }), h.len / SPEED)));\n    const tick = (now) => {\n      const len = Math.max(0, Math.min(path.len, (now - t0) * SPEED));\n      setBeamAt(len);\n      if (len < path.len) raf.current = requestAnimationFrame(tick);\n    };\n    setBeamAt(0);\n    raf.current = requestAnimationFrame(tick);\n  };\n\n  // Hands: drag a mirror to a square (or tap it, then a square), turn it by its knob or tap it for one step.\n  const free = (c, r, skip) => at(c, r) === '.' && !ids.some((id) => id !== skip && on[id] && on[id].c === c && on[id].r === r);\n  const squareNear = (p, skip) => {\n    let best = null;\n    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {\n      const d = Math.hypot(cx(c) - p.x, cy(r) - p.y);\n      if (d < 50 && free(c, r, skip) && (!best || d < best.d)) best = { c, r, d };\n    }\n    return best;\n  };\n  const put = (id, s) => {\n    dark();\n    setOn((o) => Object.assign({}, o, { [id]: { c: s.c, r: s.r, t: o[id] ? o[id].t : 12 } }));\n    setPicked(id);\n    playSound('pop', { loud: 0.4 });\n  };\n  const turn = (id, t) => {\n    if (!on[id] || on[id].t === t) return;\n    dark();\n    setOn((o) => Object.assign({}, o, { [id]: Object.assign({}, o[id], { t }) }));\n    playDrum('tap', { loud: 0.4 });\n  };\n  const grab = (e, id, kind) => {\n    e.preventDefault(); e.stopPropagation();\n    if (drag) return;\n    if (svgRef.current) svgRef.current.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ id, kind, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, moved: false });\n  };\n  const move = (e) => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = svgPoint(svgRef.current, e);\n    if (drag.kind === 'knob') {\n      const s = on[drag.id], a = Math.atan2(p.y - cy(s.r), p.x - cx(s.c)) * 180 / Math.PI;\n      if (Math.hypot(p.y - cy(s.r), p.x - cx(s.c)) > 10) turn(drag.id, (Math.round(a / 22.5) + 16) % 16);\n    }\n    setDrag((d) => (d ? Object.assign({}, d, { x: p.x, y: p.y, moved: d.moved || Math.hypot(p.x - d.x0, p.y - d.y0) > 9 }) : null));\n  };\n  const drop = (e) => {\n    if (!drag || e.pointerId !== drag.finger) return;\n    const p = svgPoint(svgRef.current, e), d = drag;\n    setDrag(null);\n    if (d.kind === 'knob') return;\n    if (!d.moved) {\n      if (on[d.id]) { setPicked(d.id); turn(d.id, (on[d.id].t + 1) % 16); } else setPicked((k) => (k === d.id ? null : d.id));\n      return;\n    }\n    if (p.y > TRAY.y - 6) { if (on[d.id]) { dark(); setOn((o) => { const n = Object.assign({}, o); delete n[d.id]; return n; }); setPicked(null); } return; }\n    const s = squareNear(p, d.id);\n    if (s && !(on[d.id] && on[d.id].c === s.c && on[d.id].r === s.r)) put(d.id, s);\n  };\n  const tapFloor = (e) => {\n    if (!picked) return;\n    const s = on[picked] ? null : squareNear(svgPoint(svgRef.current, e), picked);\n    if (s) put(picked, s); else setPicked(null);\n  };\n\n  // Drawing.\n  const none = { pointerEvents: 'none' };\n  const rand = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };\n  const stone = ({ c, r }) => {\n    const x = X0 + c * S, y = Y0 + r * S, k = r * COLS + c, j = (n) => rand(k * 9 + n) * 8 - 4;\n    const right = at(c + 1, r) === '#' && c + 1 < COLS, below = at(c, r + 1) === '#' && r + 1 < ROWS;\n    return (\n      <g key={'rock' + k}>\n        {right && <rect x={x + S - 16} y={y + 6} width=\"32\" height={S - 10} fill=\"#3f4a63\" />}\n        {below && <rect x={x + 5} y={y + S - 18} width={S - 10} height=\"36\" fill=\"#3f4a63\" />}\n        <rect x={x + 3} y={y + 4} width={S - 6} height={S - 6} rx=\"14\" fill=\"#3f4a63\" />\n        <path d={`M ${x + 12 + j(1)} ${y + 14 + j(2)} L ${x + 30 + j(3)} ${y + 9} L ${x + 44 + j(4)} ${y + 18 + j(5)} L ${x + 36 + j(6)} ${y + 32 + j(7)} L ${x + 16 + j(8)} ${y + 30} Z`} fill=\"#64748b\" opacity=\"0.6\" />\n        <path d={`M ${x + 36 + j(6)} ${y + 32 + j(7)} L ${x + 47} ${y + 38} L ${x + 36} ${y + 48} L ${x + 18} ${y + 46} L ${x + 16 + j(8)} ${y + 30} Z`} fill=\"#1e293b\" opacity=\"0.5\" />\n      </g>\n    );\n  };\n  const glass = (stuck) => (\n    <g>\n      <rect x=\"-25\" y=\"-5\" width=\"50\" height=\"10\" rx=\"3\" fill={stuck ? '#64748b' : '#a16207'} stroke=\"#0b1220\" strokeWidth=\"1.5\" />\n      <rect x=\"-23\" y=\"-3.5\" width=\"46\" height=\"7\" rx=\"1.5\" fill=\"#dbeafe\" />\n      <path d=\"M -18 -2 H 6\" stroke=\"#fff\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n      <path d=\"M -10 2 H 18\" stroke=\"#93c5fd\" strokeWidth=\"1.5\" strokeLinecap=\"round\" />\n    </g>\n  );\n  const table = (t, chosen, nub) => (\n    <g>\n      <circle r=\"24\" cy=\"3\" fill=\"#000\" opacity=\"0.4\" />\n      <circle r=\"23\" fill=\"#1e293b\" stroke={chosen ? '#e2e8f0' : '#64748b'} strokeWidth=\"2\" />\n      {Array.from({ length: 16 }, (_, k) => <path key={k} d=\"M 18 0 H 21\" transform={`rotate(${k * 22.5})`} stroke=\"#64748b\" strokeWidth=\"1.5\" />)}\n      <g transform={`rotate(${t * 22.5})`}>{glass(false)}{nub && <circle cx=\"27\" r=\"6\" fill=\"#fbbf24\" stroke=\"#451a03\" strokeWidth=\"1.5\" />}</g>\n    </g>\n  );\n  const crystal = (k, i) => {\n    const lit = glowing(k);\n    return (\n      <g key={'crystal' + i} id={'crystal-' + (i + 1)} transform={`translate(${cx(k.c)} ${cy(k.r)})`} style={none}>\n        {lit && <circle r=\"92\" fill=\"url(#mm-crystal)\" />}\n        <ellipse cy=\"19\" rx=\"19\" ry=\"6\" fill=\"#000\" opacity=\"0.4\" />\n        {[[-13, 6, -22, 0.62], [13, 7, 24, 0.55], [0, 0, 0, 1]].map(([x, y, a, s], n) => (\n          <g key={n} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>\n            <path d=\"M 0 -26 L 11 -12 L 9 16 L -9 16 L -11 -12 Z\" fill={lit ? '#f0abfc' : '#581c87'} stroke={lit ? '#fdf4ff' : '#a78bfa'} strokeWidth=\"1.8\" strokeLinejoin=\"round\" />\n            <path d=\"M 0 -26 L 3 -10 L 1 16 L -9 16 L -11 -12 Z\" fill=\"#fff\" opacity={lit ? 0.55 : 0.14} />\n            <path d=\"M -11 -12 L 3 -10 L 11 -12\" fill=\"none\" stroke={lit ? '#fff' : '#a78bfa'} strokeWidth=\"1.2\" />\n          </g>\n        ))}\n        {lit && [0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path key={a} className=\"lxaTwinkle\" d=\"M 34 0 H 44\" transform={`rotate(${a + 22})`} stroke=\"#fdf4ff\" strokeWidth=\"2.5\" strokeLinecap=\"round\" />)}\n      </g>\n    );\n  };\n  // The part of the beam drawn so far.\n  const beamPts = [];\n  if (lightOn) for (let i = 0; i < path.pts.length; i++) {\n    const p = path.pts[i];\n    if (p.len <= shown) { beamPts.push(p); continue; }\n    const a = path.pts[i - 1], f = (shown - a.len) / (p.len - a.len);\n    beamPts.push({ x: a.x + (p.x - a.x) * f, y: a.y + (p.y - a.y) * f });\n    break;\n  }\n  const line = beamPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');\n  const tip = beamPts[beamPts.length - 1];\n  // The two equal angles at a bounce, on each side of the dashed line that stands straight out from the mirror.\n  const bounceAngles = (b, i) => {\n    if ((b.e - b.d + 8) % 8 === 4) return null;\n    const unit = (d) => { const l = Math.hypot(DX[d], DY[d]); return { x: DX[d] / l, y: DY[d] / l }; };\n    const u = unit((b.d + 4) % 8), v = unit(b.e), nl = Math.hypot(u.x + v.x, u.y + v.y), n = { x: (u.x + v.x) / nl, y: (u.y + v.y) / nl };\n    const arc = (p, q, R) => `M ${b.x + p.x * R} ${b.y + p.y * R} A ${R} ${R} 0 0 ${p.x * q.y - p.y * q.x > 0 ? 1 : 0} ${b.x + q.x * R} ${b.y + q.y * R}`;\n    const wedge = (p, q, R) => `${arc(p, q, R)} L ${b.x} ${b.y} Z`;\n    return (\n      <g key={'angle' + i}>\n        <path d={wedge(u, n, 40)} fill=\"#22d3ee\" opacity=\"0.28\" /><path d={wedge(n, v, 40)} fill=\"#22d3ee\" opacity=\"0.28\" />\n        <path d={`${arc(u, n, 40)} ${arc(n, v, 40)}`} fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"2.5\" />\n        <path d={`M ${b.x} ${b.y} l ${n.x * 58} ${n.y * 58}`} stroke=\"#e2e8f0\" strokeWidth=\"2\" strokeDasharray=\"5 4\" />\n      </g>\n    );\n  };\n  const held = drag && drag.kind === 'mirror' && drag.moved ? drag : null;\n  const ghost = held && held.y < TRAY.y - 6 ? squareNear(held, held.id) : null;\n  const FLOOR = { w: COLS * S, h: ROWS * S };\n  const chosen = picked && on[picked] && !(held && held.id === picked) ? on[picked] : null;\n\n  return (\n    <Panel title=\"Mirror Maze\" caption={live ? 'Drag a mirror into the cave. Turn it by its gold knob.' : 'Drag a mirror into the cave. Turn it by its gold knob. Tap Light to test.'}>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <Art.Defs />\n        <defs>\n          <radialGradient id=\"mm-crystal\"><stop offset=\"0\" stopColor=\"#e879f9\" stopOpacity=\"0.55\" /><stop offset=\"1\" stopColor=\"#e879f9\" stopOpacity=\"0\" /></radialGradient>\n          <radialGradient id=\"mm-spot\"><stop offset=\"0\" stopColor=\"#fef9c3\" stopOpacity=\"0.75\" /><stop offset=\"1\" stopColor=\"#fde047\" stopOpacity=\"0\" /></radialGradient>\n          <clipPath id=\"mm-floor\"><rect x={X0} y={Y0} width={FLOOR.w} height={FLOOR.h} rx=\"12\" /></clipPath>\n        </defs>\n        {/* the cave: a rim of rock round a floor of square slabs */}\n        <g style={none}>\n          <rect x=\"6\" y=\"6\" width={W - 12} height={FLOOR.h + 48} rx=\"26\" fill=\"#3f4a63\" />\n          {Array.from({ length: 34 }, (_, i) => { const top = i < 13, bot = i >= 13 && i < 26, x = top || bot ? 46 + (i % 13) * 49 : i % 2 ? 19 : W - 19, y = top ? 18 : bot ? Y0 + FLOOR.h + 12 : 70 + Math.floor((i - 26) / 2) * 96;\n            return <ellipse key={i} cx={x} cy={y} rx={top || bot ? 16 + rand(i) * 7 : 8} ry={top || bot ? 7 : 20 + rand(i) * 10} fill={i % 3 ? '#4b5875' : '#334155'} />; })}\n        </g>\n        <g onClick={tapFloor}>\n          <rect id=\"floor\" x={X0} y={Y0} width={FLOOR.w} height={FLOOR.h} rx=\"12\" fill=\"#111a30\" stroke=\"#0b1220\" strokeWidth=\"4\" />\n          <g clipPath=\"url(#mm-floor)\" style={none}>\n            {Array.from({ length: ROWS * COLS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return (\n              <g key={i}>\n                <rect x={X0 + c * S + 1} y={Y0 + r * S + 1} width={S - 2} height={S - 2} rx=\"5\" fill={rand(i) > 0.5 ? '#17213a' : '#1a2541'} />\n                <circle cx={cx(c)} cy={cy(r)} r=\"1.8\" fill=\"#475569\" />\n                <rect id={`c${c}-${r}`} x={X0 + c * S} y={Y0 + r * S} width={S} height={S} fill=\"none\" />\n              </g>); })}\n          </g>\n        </g>\n        <g style={none}>\n          {things.rock.map((k) => <rect key={k.c + '-' + k.r} x={X0 + k.c * S + 5} y={Y0 + k.r * S + 12} width={S - 8} height={S - 8} rx=\"14\" fill=\"#000\" opacity=\"0.35\" />)}\n          {things.rock.map(stone)}\n        </g>\n        {/* mirrors stuck in the stone */}\n        {things.stuck.map((k, i) => (\n          <g key={'stuck' + i} transform={`translate(${cx(k.c)} ${cy(k.r)})`} style={none}>\n            <rect x=\"-26\" y=\"-26\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#475569\" stroke=\"#0b1220\" strokeWidth=\"2\" />\n            <rect x=\"-26\" y=\"-26\" width=\"52\" height=\"52\" rx=\"8\" fill={Art.fill.shade} opacity=\"0.7\" />\n            {[[-19, -19], [19, -19], [-19, 19], [19, 19]].map(([x, y]) => <circle key={x + '_' + y} cx={x} cy={y} r=\"3.5\" fill=\"#94a3b8\" stroke=\"#0b1220\" />)}\n            <g transform={`rotate(${k.m * 22.5})`}>{glass(true)}</g>\n          </g>\n        ))}\n        {things.C.map(crystal)}\n        {ghost && <rect x={X0 + ghost.c * S + 3} y={Y0 + ghost.r * S + 3} width={S - 6} height={S - 6} rx=\"8\" fill=\"none\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" style={none} />}\n        {/* the tray and the light switch */}\n        <rect x={TRAY.x} y={TRAY.y} width={W - 40} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" onClick={() => setPicked(null)} />\n        {ids.map((id, i) => <circle key={id} cx={home(i).x} cy={home(i).y} r=\"27\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" style={none} />)}\n        <text x={home(count - 1).x + 44} y={TRAY.y + 42} fontSize=\"16\" fill=\"#cbd5e1\" style={none}>{count > 1 ? 'Mirrors' : 'Mirror'}</text>\n        {!live && !canFlash && (\n          <g style={none} fontSize=\"14\" fill=\"#e2e8f0\">\n            <text x=\"358\" y={TRAY.y + 33}>Battery empty.</text>\n            <text x=\"358\" y={TRAY.y + 52}>Mirrors still move.</text>\n          </g>\n        )}\n        {!live && (\n          <g id=\"light\" onClick={flash} opacity={canFlash ? 1 : 0.4} style={{ cursor: canFlash ? 'pointer' : 'default' }}>\n            <rect x={W - 176} y={TRAY.y + 12} width=\"140\" height=\"50\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n            <text x={limit === null ? W - 106 : W - 132} y={TRAY.y + 43} textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">Light</text>\n            {limit !== null && Array.from({ length: limit }, (_, i) => (\n              <g key={i}>\n                <rect x={W - 100 + i * 28} y={TRAY.y + 27} width=\"20\" height=\"22\" rx=\"3\" fill={i < limit - used ? '#fbbf24' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"1.5\" />\n                <rect x={W - 94 + i * 28} y={TRAY.y + 23} width=\"8\" height=\"4\" fill=\"#94a3b8\" />\n              </g>\n            ))}\n          </g>\n        )}\n        {/* the child's mirrors */}\n        {ids.map((id, i) => {\n          const s = on[id], p = held && held.id === id ? held : s ? { x: cx(s.c), y: cy(s.r) } : home(i);\n          return (\n            <g key={id} id={id} transform={`translate(${p.x} ${p.y})`} onPointerDown={(e) => grab(e, id, 'mirror')} onClick={(e) => e.stopPropagation()} style={{ cursor: 'grab', touchAction: 'none' }}>\n              <circle r=\"27\" fill=\"transparent\" />\n              {table(s ? s.t : 12, picked === id, !(chosen && picked === id))}\n            </g>\n          );\n        })}\n        {/* the beam */}\n        {lightOn && beamPts.length > 1 && (\n          <g style={none}>\n            {showAngles && path.bounces.filter((b) => b.len + 40 <= shown).map(bounceAngles)}\n            {[[22, '#fde047', 0.12], [12, '#fde047', 0.25], [5.5, '#fef08a', 0.95], [2, '#ffffff', 1]].map(([w, col, o]) => <polyline key={w} points={line} fill=\"none\" stroke={col} strokeOpacity={o} strokeWidth={w} strokeLinecap=\"round\" strokeLinejoin=\"round\" />)}\n            {path.bounces.filter((b) => b.len <= shown).map((b, i) => <circle key={i} cx={b.x} cy={b.y} r=\"13\" fill=\"url(#mm-spot)\" />)}\n            <circle cx={tip.x} cy={tip.y} r=\"18\" fill=\"url(#mm-spot)\" />\n          </g>\n        )}\n        {/* the flashlight */}\n        <g id=\"flashlight\" transform={`translate(${cx(torch.c)} ${cy(torch.r)}) rotate(${aim * 45})`} style={none}>\n          <rect x=\"-25\" y=\"-6\" width=\"34\" height=\"18\" rx=\"5\" fill=\"#000\" opacity=\"0.4\" />\n          <rect x=\"-26\" y=\"-9\" width=\"32\" height=\"18\" rx=\"5\" fill=\"#dc2626\" stroke=\"#450a0a\" strokeWidth=\"1.5\" />\n          <path d=\"M 6 -9 L 17 -15 V 15 L 6 9 Z\" fill=\"#b91c1c\" stroke=\"#450a0a\" strokeWidth=\"1.5\" strokeLinejoin=\"round\" />\n          <rect x=\"-26\" y=\"-9\" width=\"32\" height=\"18\" rx=\"5\" fill={Art.fill.shade} />\n          <rect x=\"-15\" y=\"-3\" width=\"11\" height=\"6\" rx=\"3\" fill={lightOn ? '#fde047' : '#450a0a'} />\n          <rect x=\"16\" y=\"-15\" width=\"5\" height=\"30\" rx=\"2.5\" fill={lightOn ? '#fef9c3' : '#94a3b8'} />\n        </g>\n        {/* the gold knob of the mirror in hand */}\n        {chosen && (() => { const a = chosen.t * Math.PI / 8, x = cx(chosen.c), y = cy(chosen.r), kx = x + 43 * Math.cos(a), ky = y + 43 * Math.sin(a); return (\n          <g id=\"knob\" onPointerDown={(e) => grab(e, picked, 'knob')} onClick={(e) => e.stopPropagation()} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <path d={`M ${x + 25 * Math.cos(a)} ${y + 25 * Math.sin(a)} L ${kx} ${ky}`} stroke=\"#a16207\" strokeWidth=\"4\" style={none} />\n            <circle cx={kx} cy={ky} r=\"22\" fill=\"transparent\" />\n            <circle cx={kx} cy={ky} r=\"10\" fill=\"#fbbf24\" stroke=\"#451a03\" strokeWidth=\"2\" />\n            <circle cx={kx - 3} cy={ky - 3} r=\"3\" fill=\"#fff\" opacity=\"0.7\" />\n          </g>); })()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "map": [
+     "...........",
+     "T..........",
+     "...........",
+     "...........",
+     "...........",
+     ".......C...",
+     "..........."
+    ],
+    "aim": 0,
+    "mirrors": 1,
+    "live": true,
+    "angles": true
+   },
+   "ask": "The flashlight shines straight across the cave. Use one mirror to light the crystal.",
+   "goal": "The traced beam passes through the crystal. The mirror leaves the beam at the angle it came in at.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c7-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c7-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -43,
+     "dy": 43
+    }
+   ],
+   "scene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "8 from the left, 6 from the top"
+    ],
+    "rocks": 0,
+    "mirrorsOnTheFloor": [],
+    "mirrorsInTheTray": 1,
+    "light": "stays on",
+    "timesTheBeamBounces": 0,
+    "crystalsGlowing": 0
+   },
+   "proofScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "8 from the left, 6 from the top"
+    ],
+    "rocks": 0,
+    "mirrorsOnTheFloor": [
+     "8 from the left, 2 from the top: diagonal, lower on the right"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "stays on",
+    "timesTheBeamBounces": 1,
+    "crystalsGlowing": 1,
+    "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+   },
+   "missScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "8 from the left, 6 from the top"
+    ],
+    "rocks": 0,
+    "mirrorsOnTheFloor": [
+     "8 from the left, 2 from the top: flat, left to right"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "stays on",
+    "timesTheBeamBounces": 0,
+    "crystalsGlowing": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "map": [
+     ".....#.....",
+     "T....#.....",
+     ".....#.....",
+     ".....#.....",
+     ".....#.....",
+     "........C..",
+     ".....#....."
+    ],
+    "aim": 0,
+    "mirrors": 2,
+    "angles": true
+   },
+   "ask": "The crystal is behind a wall of rock with one gap. Use two mirrors to light it.",
+   "goal": "Two bounces take the beam down and through the gap in the wall to the crystal.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "drag",
+     "target": "#mirror-2",
+     "to": "#c2-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13,
+     "shot": "built"
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "drag",
+     "target": "#mirror-2",
+     "to": "#c2-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": 30,
+     "dy": 13
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "scene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "9 from the left, 6 from the top"
+    ],
+    "rocks": 6,
+    "mirrorsOnTheFloor": [],
+    "mirrorsInTheTray": 2,
+    "light": "off"
+   },
+   "proofScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "9 from the left, 6 from the top"
+    ],
+    "rocks": 6,
+    "mirrorsOnTheFloor": [
+     "3 from the left, 2 from the top: diagonal, lower on the right",
+     "3 from the left, 6 from the top: diagonal, lower on the right"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 2,
+    "crystalsGlowing": 1,
+    "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+   },
+   "missScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "9 from the left, 6 from the top"
+    ],
+    "rocks": 6,
+    "mirrorsOnTheFloor": [
+     "3 from the left, 2 from the top: diagonal, lower on the right",
+     "3 from the left, 6 from the top: diagonal, lower on the left"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 2,
+    "crystalsGlowing": 0,
+    "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "5 actions to build the answer +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child has tested twice and the beam still ends in the wrong place.",
+     "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+     "params": {
+      "map": [
+       ".....#.....",
+       "T....#.....",
+       ".....#.....",
+       ".....#.....",
+       ".....#.....",
+       "........C..",
+       ".....#....."
+      ],
+      "aim": 0,
+      "mirrors": 2,
+      "angles": true,
+      "live": true,
+      "flashes": null
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c2-1"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      },
+      {
+       "do": "drag",
+       "target": "#mirror-2",
+       "to": "#c2-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13,
+       "shot": "built"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c2-1"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      },
+      {
+       "do": "drag",
+       "target": "#mirror-2",
+       "to": "#c2-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": 30,
+       "dy": 13
+      }
+     ],
+     "scene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "9 from the left, 6 from the top"
+      ],
+      "rocks": 6,
+      "mirrorsOnTheFloor": [],
+      "mirrorsInTheTray": 2,
+      "light": "stays on",
+      "timesTheBeamBounces": 0,
+      "crystalsGlowing": 0
+     },
+     "proofScene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "9 from the left, 6 from the top"
+      ],
+      "rocks": 6,
+      "mirrorsOnTheFloor": [
+       "3 from the left, 2 from the top: diagonal, lower on the right",
+       "3 from the left, 6 from the top: diagonal, lower on the right"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 2,
+      "crystalsGlowing": 1,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "missScene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "9 from the left, 6 from the top"
+      ],
+      "rocks": 6,
+      "mirrorsOnTheFloor": [
+       "3 from the left, 2 from the top: diagonal, lower on the right",
+       "3 from the left, 6 from the top: diagonal, lower on the left"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 2,
+      "crystalsGlowing": 0,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.65,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "map": [
+     "...........",
+     "T..........",
+     "...........",
+     ".......#...",
+     "...........",
+     ".......C...",
+     "..........."
+    ],
+    "aim": 0,
+    "mirrors": 1,
+    "angles": true
+   },
+   "ask": "A rock sits above the crystal. Use one mirror to light the crystal.",
+   "goal": "The rock blocks the square turn, so the mirror needs a smaller tilt further back that sends the beam slanting past the rock to the crystal.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -40,
+     "dy": 27
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c7-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "scene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "8 from the left, 6 from the top"
+    ],
+    "rocks": 1,
+    "mirrorsOnTheFloor": [],
+    "mirrorsInTheTray": 1,
+    "light": "off"
+   },
+   "proofScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "8 from the left, 6 from the top"
+    ],
+    "rocks": 1,
+    "mirrorsOnTheFloor": [
+     "4 from the left, 2 from the top: a little tilted, lower on the right"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 1,
+    "crystalsGlowing": 1,
+    "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+   },
+   "missScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "8 from the left, 6 from the top"
+    ],
+    "rocks": 1,
+    "mirrorsOnTheFloor": [
+     "8 from the left, 2 from the top: diagonal, lower on the right"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 1,
+    "crystalsGlowing": 0,
+    "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "3 actions to build the answer +0.3"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child has tested twice and the beam still ends in the wrong place.",
+     "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+     "params": {
+      "map": [
+       "...........",
+       "T..........",
+       "...........",
+       ".......#...",
+       "...........",
+       ".......C...",
+       "..........."
+      ],
+      "aim": 0,
+      "mirrors": 1,
+      "angles": true,
+      "live": true,
+      "flashes": null
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c3-1"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -40,
+       "dy": 27
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c7-1"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      }
+     ],
+     "scene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "8 from the left, 6 from the top"
+      ],
+      "rocks": 1,
+      "mirrorsOnTheFloor": [],
+      "mirrorsInTheTray": 1,
+      "light": "stays on",
+      "timesTheBeamBounces": 0,
+      "crystalsGlowing": 0
+     },
+     "proofScene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "8 from the left, 6 from the top"
+      ],
+      "rocks": 1,
+      "mirrorsOnTheFloor": [
+       "4 from the left, 2 from the top: a little tilted, lower on the right"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 1,
+      "crystalsGlowing": 1,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "missScene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "8 from the left, 6 from the top"
+      ],
+      "rocks": 1,
+      "mirrorsOnTheFloor": [
+       "8 from the left, 2 from the top: diagonal, lower on the right"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 1,
+      "crystalsGlowing": 0,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.75,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "a neighbouring rule fits the screen +1",
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "map": [
+     ".....#.....",
+     ".....#..1..",
+     ".....#.....",
+     "...........",
+     ".......#...",
+     "T....#..C..",
+     ".....###..."
+    ],
+    "aim": 0,
+    "mirrors": 1
+   },
+   "ask": "One mirror is stuck in the stone and cannot turn. Use it and your own mirror to light the crystal.",
+   "goal": "Only a beam that reaches the stuck mirror going up and right leaves it straight down to the crystal, so the child works back from the crystal to place one mirror.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c4-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": 40,
+     "dy": 27
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c4-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": 30,
+     "dy": 13
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "scene": {
+    "flashlight": "1 from the left, 6 from the top, points right",
+    "crystals": [
+     "9 from the left, 6 from the top"
+    ],
+    "rocks": 8,
+    "mirrorStuckInTheStone": [
+     "9 from the left, 2 from the top: a little tilted, lower on the right"
+    ],
+    "mirrorsOnTheFloor": [],
+    "mirrorsInTheTray": 1,
+    "light": "off"
+   },
+   "proofScene": {
+    "flashlight": "1 from the left, 6 from the top, points right",
+    "crystals": [
+     "9 from the left, 6 from the top"
+    ],
+    "rocks": 8,
+    "mirrorStuckInTheStone": [
+     "9 from the left, 2 from the top: a little tilted, lower on the right"
+    ],
+    "mirrorsOnTheFloor": [
+     "5 from the left, 6 from the top: a little tilted, lower on the left"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 2,
+    "crystalsGlowing": 1
+   },
+   "missScene": {
+    "flashlight": "1 from the left, 6 from the top, points right",
+    "crystals": [
+     "9 from the left, 6 from the top"
+    ],
+    "rocks": 8,
+    "mirrorStuckInTheStone": [
+     "9 from the left, 2 from the top: a little tilted, lower on the right"
+    ],
+    "mirrorsOnTheFloor": [
+     "5 from the left, 6 from the top: diagonal, lower on the left"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 1,
+    "crystalsGlowing": 0
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "3 actions to build the answer +0.3"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child has tested twice and the beam still ends in the wrong place.",
+     "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+     "params": {
+      "map": [
+       ".....#.....",
+       ".....#..1..",
+       ".....#.....",
+       "...........",
+       ".......#...",
+       "T....#..C..",
+       ".....###..."
+      ],
+      "aim": 0,
+      "mirrors": 1,
+      "live": true,
+      "angles": true,
+      "flashes": null
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c4-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": 40,
+       "dy": 27
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c4-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": 30,
+       "dy": 13
+      }
+     ],
+     "scene": {
+      "flashlight": "1 from the left, 6 from the top, points right",
+      "crystals": [
+       "9 from the left, 6 from the top"
+      ],
+      "rocks": 8,
+      "mirrorStuckInTheStone": [
+       "9 from the left, 2 from the top: a little tilted, lower on the right"
+      ],
+      "mirrorsOnTheFloor": [],
+      "mirrorsInTheTray": 1,
+      "light": "stays on",
+      "timesTheBeamBounces": 0,
+      "crystalsGlowing": 0
+     },
+     "proofScene": {
+      "flashlight": "1 from the left, 6 from the top, points right",
+      "crystals": [
+       "9 from the left, 6 from the top"
+      ],
+      "rocks": 8,
+      "mirrorStuckInTheStone": [
+       "9 from the left, 2 from the top: a little tilted, lower on the right"
+      ],
+      "mirrorsOnTheFloor": [
+       "5 from the left, 6 from the top: a little tilted, lower on the left"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 2,
+      "crystalsGlowing": 1,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "missScene": {
+      "flashlight": "1 from the left, 6 from the top, points right",
+      "crystals": [
+       "9 from the left, 6 from the top"
+      ],
+      "rocks": 8,
+      "mirrorStuckInTheStone": [
+       "9 from the left, 2 from the top: a little tilted, lower on the right"
+      ],
+      "mirrorsOnTheFloor": [
+       "5 from the left, 6 from the top: diagonal, lower on the left"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 1,
+      "crystalsGlowing": 0,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.05,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the task runs backwards or is newly arranged +1.3",
+       "2 actions to build the answer +0.15"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "map": [
+     ".....#.....",
+     "T....#.....",
+     ".....#..C..",
+     ".....#.....",
+     ".....#.....",
+     "...C.......",
+     ".....#....."
+    ],
+    "aim": 0,
+    "mirrors": 3,
+    "flashes": 2
+   },
+   "ask": "Light both crystals with one beam. The battery has two flashes, so plan the path first.",
+   "goal": "One beam passes through both crystals. The build is judged whether or not a flash was used.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "drag",
+     "target": "#mirror-2",
+     "to": "#c2-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "drag",
+     "target": "#mirror-3",
+     "to": "#c8-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": 30,
+     "dy": 13,
+     "shot": "built"
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mirror-1",
+     "to": "#c2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "drag",
+     "target": "#mirror-2",
+     "to": "#c2-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "drag",
+     "target": "#mirror-3",
+     "to": "#c8-5"
+    },
+    {
+     "do": "drag",
+     "target": "#knob",
+     "dx": -30,
+     "dy": 13
+    },
+    {
+     "do": "click",
+     "target": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "scene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "9 from the left, 3 from the top",
+     "4 from the left, 6 from the top"
+    ],
+    "rocks": 6,
+    "mirrorsOnTheFloor": [],
+    "mirrorsInTheTray": 3,
+    "light": "off",
+    "flashesLeft": 2
+   },
+   "proofScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "9 from the left, 3 from the top",
+     "4 from the left, 6 from the top"
+    ],
+    "rocks": 6,
+    "mirrorsOnTheFloor": [
+     "3 from the left, 2 from the top: diagonal, lower on the right",
+     "3 from the left, 6 from the top: diagonal, lower on the right",
+     "9 from the left, 6 from the top: diagonal, lower on the left"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 3,
+    "crystalsGlowing": 2,
+    "flashesLeft": 1
+   },
+   "missScene": {
+    "flashlight": "1 from the left, 2 from the top, points right",
+    "crystals": [
+     "9 from the left, 3 from the top",
+     "4 from the left, 6 from the top"
+    ],
+    "rocks": 6,
+    "mirrorsOnTheFloor": [
+     "3 from the left, 2 from the top: diagonal, lower on the right",
+     "3 from the left, 6 from the top: diagonal, lower on the right",
+     "9 from the left, 6 from the top: diagonal, lower on the right"
+    ],
+    "mirrorsInTheTray": 0,
+    "light": "on",
+    "timesTheBeamBounces": 3,
+    "crystalsGlowing": 1,
+    "flashesLeft": 1
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "7 actions to build the answer +0.9"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child has tested twice and the beam still ends in the wrong place.",
+     "says": "The flashlight stays on now. Try a mirror in different squares, turn it, and watch where the light goes.",
+     "params": {
+      "map": [
+       ".....#.....",
+       "T....#.....",
+       ".....#..C..",
+       ".....#.....",
+       ".....#.....",
+       "...C.......",
+       ".....#....."
+      ],
+      "aim": 0,
+      "mirrors": 3,
+      "flashes": null,
+      "live": true,
+      "angles": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c2-1"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      },
+      {
+       "do": "drag",
+       "target": "#mirror-2",
+       "to": "#c2-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      },
+      {
+       "do": "drag",
+       "target": "#mirror-3",
+       "to": "#c8-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": 30,
+       "dy": 13,
+       "shot": "built"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#mirror-1",
+       "to": "#c2-1"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      },
+      {
+       "do": "drag",
+       "target": "#mirror-2",
+       "to": "#c2-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      },
+      {
+       "do": "drag",
+       "target": "#mirror-3",
+       "to": "#c8-5"
+      },
+      {
+       "do": "drag",
+       "target": "#knob",
+       "dx": -30,
+       "dy": 13
+      }
+     ],
+     "scene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "9 from the left, 3 from the top",
+       "4 from the left, 6 from the top"
+      ],
+      "rocks": 6,
+      "mirrorsOnTheFloor": [],
+      "mirrorsInTheTray": 3,
+      "light": "stays on",
+      "timesTheBeamBounces": 0,
+      "crystalsGlowing": 0
+     },
+     "proofScene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "9 from the left, 3 from the top",
+       "4 from the left, 6 from the top"
+      ],
+      "rocks": 6,
+      "mirrorsOnTheFloor": [
+       "3 from the left, 2 from the top: diagonal, lower on the right",
+       "3 from the left, 6 from the top: diagonal, lower on the right",
+       "9 from the left, 6 from the top: diagonal, lower on the left"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 3,
+      "crystalsGlowing": 2,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "missScene": {
+      "flashlight": "1 from the left, 2 from the top, points right",
+      "crystals": [
+       "9 from the left, 3 from the top",
+       "4 from the left, 6 from the top"
+      ],
+      "rocks": 6,
+      "mirrorsOnTheFloor": [
+       "3 from the left, 2 from the top: diagonal, lower on the right",
+       "3 from the left, 6 from the top: diagonal, lower on the right",
+       "9 from the left, 6 from the top: diagonal, lower on the right"
+      ],
+      "mirrorsInTheTray": 0,
+      "light": "stays on",
+      "timesTheBeamBounces": 3,
+      "crystalsGlowing": 1,
+      "blueAngles": "at each bounce, between the beam and a dashed line straight out from the mirror, one coming in and one going out"
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.55,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "the case looks different from the taught one +0.6",
+       "6 actions to build the answer +0.75"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
