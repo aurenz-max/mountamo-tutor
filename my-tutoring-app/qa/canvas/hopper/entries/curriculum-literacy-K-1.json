@@ -600,6 +600,8 @@
   "title": "Short A Words",
   "modality": "make",
   "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
    "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823512648-v409wkeud"
   ],
   "idea": "A word with the short a sound in the middle is spelled with the letter a in the middle box, and the first and last sounds each have their own letter.",
@@ -630,6 +632,8 @@
   "title": "Short E Words",
   "modality": "make",
   "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
    "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824038874-zmdv6z9zk"
   ],
   "idea": "A word with the short e sound in the middle is spelled with the letter e in the middle box, and the first and last sounds each have their own letter.",
@@ -660,6 +664,8 @@
   "title": "Short I Words",
   "modality": "make",
   "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
    "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823729451-bbdsv1vew"
   ],
   "idea": "A word with the short i sound in the middle is spelled with the letter i in the middle box, and the first and last sounds each have their own letter.",
@@ -690,6 +696,8 @@
   "title": "Short O Words",
   "modality": "make",
   "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
    "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824110585-svywqtmer"
   ],
   "idea": "A word with the short o sound in the middle is spelled with the letter o in the middle box, and the first and last sounds each have their own letter.",
@@ -720,6 +728,8 @@
   "title": "Short U Words",
   "modality": "make",
   "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
    "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824164207-ev93fnk9j"
   ],
   "idea": "A word with the short u sound in the middle is spelled with the letter u in the middle box, and the first and last sounds each have their own letter.",
@@ -780,6 +790,7 @@
   "title": "Long or Short",
   "modality": "machine",
   "covers": [
+   "la-g1:P02",
    "la-k:LA001-03-C"
   ],
   "idea": "A vowel can say its short sound (cap, kit) or its long sound, its own name (cape, kite); an e at the end of the word makes the long sound.",
@@ -961,6 +972,7 @@
   "title": "Blend Tiles",
   "modality": "make",
   "covers": [
+   "la-g1:LA001-02-a",
    "la-k:LA001-03-F"
   ],
   "idea": "Two consonants side by side keep both their sounds in a blend (st in stop), and two letters can also make one new sound in a digraph (sh in ship).",
@@ -990,6 +1002,7 @@
   "title": "Then and Now Press",
   "modality": "machine",
   "covers": [
+   "la-g1:LA001-04-a",
    "la-k:LA001-03-G"
   ],
   "idea": "An ending changes what a word means: -s says more than one, -ing says happening now, -ed says it already happened.",
