@@ -35,8 +35,8 @@ export const PLAY_TRACKS: Record<PlayTrack, PlayTrackInfo> = {
     strands: ['Hands and lines', 'Colour, music and making'],
   },
   numbers: {
-    emoji: '🔢', label: 'Numbers and shapes', about: 'Counting, size, shape, sorting and memory',
-    strands: ['Number', 'Size, shape and pattern', 'Sorting and the world', 'Memory and attention'],
+    emoji: '🔢', label: 'Numbers and shapes', about: 'Counting, size, shape, sorting, memory and building',
+    strands: ['Number', 'Size, shape and pattern', 'Sorting and the world', 'Memory and attention', 'Building'],
   },
   words: {
     emoji: '🔤', label: 'Letters and words', about: 'Sounds, letters, words, stories and feelings',
