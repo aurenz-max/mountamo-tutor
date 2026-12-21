@@ -1,0 +1,793 @@
+{
+ "id": "homophone-bakery",
+ "title": "Sound-Alike Post",
+ "serves": {
+  "grades": [
+   "2",
+   "3"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "the spelling tells which meaning",
+  "summary": "Post pictures into boxes labelled with homophone spellings: sun and son, pear and pair, sea and see, night and knight, meat and meet, hair and hare, mixed, with one box left empty."
+ },
+ "request": {
+  "topic": "Homophones: words that sound the same and are spelled differently",
+  "grade": "grade 2 to grade 3",
+  "objective": "Match each meaning to its spelling for homophone pairs (sun and son, pear and pair, sea and see, night and knight, meat and meet, hair and hare)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Sound-Alike Post: words that sound the same can be spelled differently, and the spelling tells which one is meant (a pear to eat, a pair of socks). Each picture is posted in the box with its spelling.\n  // A row of mailboxes, each with a letter on its door. Parcels in a sack each carry one picture (or, with\n  // params.words, one printed word). The child posts each parcel in the box where it belongs (tap a parcel, then a box;\n  // tap a posted parcel, then the sack, to take it back). Built from Letter Post, widened to a whole letter group.\n  // params.boxes: the letters on the boxes, 2 to 7 ('s', 'qu'). params.parcels: [{ k, e, name }], up to 14.\n  // params.goes: { parcel: letter | [letters] } where each parcel belongs (read by the goal only; a list when more than\n  // one box is right, as for a /k/ picture and the c and k boxes).\n  // params.basket: true adds a \"not here\" basket. params.words: true prints the word on each parcel, no picture.\n  // Nothing shows whether a parcel is in the right box: the lesson's Check does that.\n  const boxes = (Array.isArray(params.boxes) && params.boxes.length ? params.boxes : ['s', 'a', 't']).map(String).slice(0, 7);\n  const parcels = (Array.isArray(params.parcels) && params.parcels.length ? params.parcels : [{ k: 'sun', e: '☀️', name: 'sun' }, { k: 'tent', e: '⛺', name: 'tent' }]).slice(0, 14);\n  const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};\n  const basket = params.basket === true;\n  const words = params.words === true;\n  const boxLen = Math.max(...boxes.map(x => x.length)); // one label size for every box\n\n  const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = k => { picked.current = k; setPick(k); };\n  const fits = (p, b) => { const g = goes[p.k] ?? 'none'; return Array.isArray(g) ? g.includes(b) : g === b; };\n\n  const goalMet = parcels.every(p => where[p.k] !== null && fits(p, where[p.k]));\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      boxes: boxes.map(b => `box ${b}: ${parcels.filter(p => where[p.k] === b).map(p => p.name).join(', ') || 'empty'}`).join('; '),\n      ...(basket ? { notHereBasket: parcels.filter(p => where[p.k] === 'none').map(p => p.name).join(', ') || 'empty' } : {}),\n      inTheSack: parcels.filter(p => where[p.k] === null).map(p => p.name).join(', ') || 'nothing',\n      parcelsShow: words ? 'printed words' : 'pictures',\n    });\n  }, [where, goalMet]);\n\n  const tapParcel = k => { choose(picked.current === k ? null : k); const p = parcels.find(q => q.k === k); if (p && !words && picked.current === k) lumina.say(p.name); };\n  const post = to => { const k = picked.current; if (!k) return; setWhere(W => ({ ...W, [k]: to })); choose(null); };\n\n  const W = 700;\n  const spots = [...boxes, ...(basket ? ['none'] : [])];\n  const n = spots.length, GAP = 10;\n  const BW = Math.min(118, Math.floor((W - 20 - (n - 1) * GAP) / n));\n  const bx = i => (W - (n * BW + (n - 1) * GAP)) / 2 + i * (BW + GAP);\n  const BY = 16, BH = 250;\n  const PS0 = words ? 74 : 64, PITCH = words ? PS0 * 1.25 + 12 : PS0 + 18;\n  const PC = Math.max(1, Math.floor((W - 48) / PITCH));\n  const sack = parcels.filter(p => where[p.k] === null);\n  const rows = Math.max(1, Math.ceil(parcels.length / PC));\n  const PS = PS0;\n  const SACK_Y = BY + BH + 20, SACK_H = 30 + rows * (PS + 14);\n  const H = SACK_Y + SACK_H + 12;\n  const sackX = j => { const row = Math.floor(j / PC), inRow = Math.min(PC, sack.length - row * PC); return W / 2 + ((j % PC) - (inRow - 1) / 2) * PITCH; };\n  const sackY = j => SACK_Y + 15 + PS / 2 + Math.floor(j / PC) * (PS + 14);\n  // Inside a box: 2 across up to 4 parcels, then 3 across and smaller, so all stay inside.\n  const fit = cnt => { const cols = cnt <= 4 ? 2 : 3; const s = Math.min(cols === 2 ? 46 : 32, (BW - 10) / cols - 4); return { cols, s, step: s + 4, row: s + 6, top: BY + 120 }; };\n  const inX = (i, j, f) => bx(i) + BW / 2 + ((j % f.cols) - (f.cols - 1) / 2) * f.step;\n  const inY = (i, j, f) => f.top + f.s / 2 + Math.floor(j / f.cols) * f.row;\n\n  const parcel = (p, x, y, s) => {\n    const on = pick === p.k;\n    const wide = words && !nameBig ? s * 1.25 : s;\n    return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>\n      <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx=\"8\" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />\n      {words\n        ? <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={nameBig ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight=\"700\" fill=\"#fef3c7\" style={{ pointerEvents: 'none', fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{p.name}</text>\n        : <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}\n    </g>;\n  };\n\n  // One print size for every printed parcel in a problem, so a short word never stands out by size.\n  const nameBig = parcels.every((q) => !q.name || q.name.length <= 2);\n  return (\n    <Panel title=\"Sound-Alike Post\" caption={words ? 'Tap a word, then a mailbox. Tap a posted word, then the sack, to take it back.' : 'Tap a parcel to hear it, then tap a mailbox. Tap a posted parcel, then the sack, to take it back.'}>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {boxes.map((b, i) => {\n          const x = bx(i);\n          return <g key={b} onClick={() => post(b)}>\n            <rect x={x + BW / 2 - 6} y={BY + BH - 30} width=\"12\" height=\"30\" fill=\"#475569\" />\n            <rect style={{ cursor: 'pointer' }} id={'box-' + b} x={x} y={BY} width={BW} height={BH - 30} rx=\"14\" fill=\"#1d4ed8\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" />\n            <rect x={x + 8} y={BY + 10} width={BW - 16} height=\"64\" rx=\"10\" fill=\"#f8fafc\" />\n            <text x={x + BW / 2} y={BY + 44} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={Math.min(50, (BW - 16) * (boxLen > 1 ? Math.min(0.5, 1.5 / boxLen) : 0.8))} fontWeight=\"700\" fill=\"#0f172a\" style={{ fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' }}>{b}</text>\n            <rect x={x + 14} y={BY + 86} width={BW - 28} height=\"7\" rx=\"3.5\" fill=\"#0f172a\" />\n          </g>;\n        })}\n        {basket && <g onClick={() => post('none')}>\n          <path style={{ cursor: 'pointer' }} id=\"basket\" d={`M${bx(n - 1)} ${BY + 90} h${BW} l-10 ${BH - 120} h${-(BW - 20)} z`} fill=\"#3f2a14\" stroke=\"#d97706\" strokeWidth=\"2.5\" />\n          <text x={bx(n - 1) + BW / 2} y={BY + 58} textAnchor=\"middle\" fontSize=\"36\">🚫</text>\n        </g>}\n        {spots.map((b, i) => { const inside = parcels.filter(p => where[p.k] === b), f = fit(inside.length); return inside.map((p, j) => parcel(p, inX(i, j, f), inY(i, j, f), f.s)); })}\n        <g id=\"sack\" onClick={() => post(null)} style={{ cursor: pick ? 'pointer' : 'default' }}>\n          <rect x=\"16\" y={SACK_Y} width={W - 32} height={SACK_H} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        </g>\n        {sack.map((p, j) => parcel(p, sackX(j), sackY(j), PS))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "boxes": [
+     "sun",
+     "son",
+     "pear",
+     "pair"
+    ],
+    "parcels": [
+     {
+      "k": "p-sun",
+      "e": "☀️",
+      "name": "the sun in the sky"
+     },
+     {
+      "k": "p-son",
+      "e": "👦",
+      "name": "a son, a boy in a family"
+     },
+     {
+      "k": "p-pear",
+      "e": "🍐",
+      "name": "a pear to eat"
+     },
+     {
+      "k": "p-pair",
+      "e": "🧦",
+      "name": "a pair of socks"
+     }
+    ],
+    "goes": {
+     "p-sun": "sun",
+     "p-son": "son",
+     "p-pear": "pear",
+     "p-pair": "pair"
+    }
+   },
+   "ask": "Each picture goes in the box with its spelling. Tap a picture to hear it.",
+   "goal": "sun: p-sun; son: p-son; pear: p-pear; pair: p-pair.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-p-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-sun"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-son"
+    },
+    {
+     "do": "click",
+     "target": "#box-son"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pear"
+    },
+    {
+     "do": "click",
+     "target": "#box-pear"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pair"
+    },
+    {
+     "do": "click",
+     "target": "#box-pair"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-p-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-sun"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-son"
+    },
+    {
+     "do": "click",
+     "target": "#box-son"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pear"
+    },
+    {
+     "do": "click",
+     "target": "#box-pear"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pair"
+    },
+    {
+     "do": "click",
+     "target": "#box-pear"
+    }
+   ],
+   "scene": {
+    "boxes": "box sun: empty; box son: empty; box pear: empty; box pair: empty",
+    "inTheSack": "the sun in the sky, a son, a boy in a family, a pear to eat, a pair of socks",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box sun: the sun in the sky; box son: a son, a boy in a family; box pear: a pear to eat; box pair: a pair of socks",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box sun: the sun in the sky; box son: a son, a boy in a family; box pear: a pear to eat, a pair of socks; box pair: empty",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "sea",
+     "see",
+     "night",
+     "knight"
+    ],
+    "parcels": [
+     {
+      "k": "p-sea",
+      "e": "🌊",
+      "name": "the sea"
+     },
+     {
+      "k": "p-see",
+      "e": "👀",
+      "name": "eyes that see"
+     },
+     {
+      "k": "p-night",
+      "e": "🌙",
+      "name": "the night sky"
+     },
+     {
+      "k": "p-knight",
+      "e": "🛡️",
+      "name": "a knight with a shield"
+     }
+    ],
+    "goes": {
+     "p-sea": "sea",
+     "p-see": "see",
+     "p-night": "night",
+     "p-knight": "knight"
+    }
+   },
+   "ask": "Each picture goes in the box with its spelling.",
+   "goal": "sea: p-sea; see: p-see; night: p-night; knight: p-knight.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-p-sea"
+    },
+    {
+     "do": "click",
+     "target": "#box-sea"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-see"
+    },
+    {
+     "do": "click",
+     "target": "#box-see"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-night"
+    },
+    {
+     "do": "click",
+     "target": "#box-night"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-knight"
+    },
+    {
+     "do": "click",
+     "target": "#box-knight"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-p-sea"
+    },
+    {
+     "do": "click",
+     "target": "#box-sea"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-see"
+    },
+    {
+     "do": "click",
+     "target": "#box-see"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-night"
+    },
+    {
+     "do": "click",
+     "target": "#box-night"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-knight"
+    },
+    {
+     "do": "click",
+     "target": "#box-night"
+    }
+   ],
+   "scene": {
+    "boxes": "box sea: empty; box see: empty; box night: empty; box knight: empty",
+    "inTheSack": "the sea, eyes that see, the night sky, a knight with a shield",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box sea: the sea; box see: eyes that see; box night: the night sky; box knight: a knight with a shield",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box sea: the sea; box see: eyes that see; box night: the night sky, a knight with a shield; box knight: empty",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "meat",
+     "meet",
+     "hair",
+     "hare"
+    ],
+    "parcels": [
+     {
+      "k": "p-meat",
+      "e": "🥩",
+      "name": "meat to eat"
+     },
+     {
+      "k": "p-meet",
+      "e": "🤝",
+      "name": "two people meet"
+     },
+     {
+      "k": "p-hair",
+      "e": "💇",
+      "name": "hair on a head"
+     },
+     {
+      "k": "p-hare",
+      "e": "🐇",
+      "name": "a hare, like a big rabbit"
+     }
+    ],
+    "goes": {
+     "p-meat": "meat",
+     "p-meet": "meet",
+     "p-hair": "hair",
+     "p-hare": "hare"
+    }
+   },
+   "ask": "Each picture goes in the box with its spelling.",
+   "goal": "meat: p-meat; meet: p-meet; hair: p-hair; hare: p-hare.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-p-meat"
+    },
+    {
+     "do": "click",
+     "target": "#box-meat"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-meet"
+    },
+    {
+     "do": "click",
+     "target": "#box-meet"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hair"
+    },
+    {
+     "do": "click",
+     "target": "#box-hair"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hare"
+    },
+    {
+     "do": "click",
+     "target": "#box-hare"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-p-meat"
+    },
+    {
+     "do": "click",
+     "target": "#box-meat"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-meet"
+    },
+    {
+     "do": "click",
+     "target": "#box-meet"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hair"
+    },
+    {
+     "do": "click",
+     "target": "#box-hair"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hare"
+    },
+    {
+     "do": "click",
+     "target": "#box-hair"
+    }
+   ],
+   "scene": {
+    "boxes": "box meat: empty; box meet: empty; box hair: empty; box hare: empty",
+    "inTheSack": "meat to eat, two people meet, hair on a head, a hare, like a big rabbit",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box meat: meat to eat; box meet: two people meet; box hair: hair on a head; box hare: a hare, like a big rabbit",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box meat: meat to eat; box meet: two people meet; box hair: hair on a head, a hare, like a big rabbit; box hare: empty",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.9,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "8 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "sun",
+     "son",
+     "sea",
+     "see",
+     "pear",
+     "pair"
+    ],
+    "parcels": [
+     {
+      "k": "p-sun",
+      "e": "☀️",
+      "name": "the sun"
+     },
+     {
+      "k": "p-see",
+      "e": "👀",
+      "name": "eyes that see"
+     },
+     {
+      "k": "p-pear",
+      "e": "🍐",
+      "name": "a pear"
+     },
+     {
+      "k": "p-son",
+      "e": "👦",
+      "name": "a son"
+     },
+     {
+      "k": "p-sea",
+      "e": "🌊",
+      "name": "the sea"
+     },
+     {
+      "k": "p-pair",
+      "e": "🧦",
+      "name": "a pair of socks"
+     }
+    ],
+    "goes": {
+     "p-sun": "sun",
+     "p-see": "see",
+     "p-pear": "pear",
+     "p-son": "son",
+     "p-sea": "sea",
+     "p-pair": "pair"
+    }
+   },
+   "ask": "Post every picture in the box with its spelling.",
+   "goal": "sun: p-sun; son: p-son; sea: p-sea; see: p-see; pear: p-pear; pair: p-pair.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-p-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-sun"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-see"
+    },
+    {
+     "do": "click",
+     "target": "#box-see"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pear"
+    },
+    {
+     "do": "click",
+     "target": "#box-pear"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-son"
+    },
+    {
+     "do": "click",
+     "target": "#box-son"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-sea"
+    },
+    {
+     "do": "click",
+     "target": "#box-sea"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pair"
+    },
+    {
+     "do": "click",
+     "target": "#box-pair"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-p-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-sun"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-see"
+    },
+    {
+     "do": "click",
+     "target": "#box-sea"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pear"
+    },
+    {
+     "do": "click",
+     "target": "#box-pear"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-son"
+    },
+    {
+     "do": "click",
+     "target": "#box-son"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-sea"
+    },
+    {
+     "do": "click",
+     "target": "#box-sea"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-pair"
+    },
+    {
+     "do": "click",
+     "target": "#box-pair"
+    }
+   ],
+   "scene": {
+    "boxes": "box sun: empty; box son: empty; box sea: empty; box see: empty; box pear: empty; box pair: empty",
+    "inTheSack": "the sun, eyes that see, a pear, a son, the sea, a pair of socks",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box sun: the sun; box son: a son; box sea: the sea; box see: eyes that see; box pear: a pear; box pair: a pair of socks",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box sun: the sun; box son: a son; box sea: eyes that see, the sea; box see: empty; box pear: a pear; box pair: a pair of socks",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.7,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  },
+  {
+   "params": {
+    "boxes": [
+     "night",
+     "knight",
+     "hair",
+     "hare",
+     "meat",
+     "meet",
+     "sun"
+    ],
+    "parcels": [
+     {
+      "k": "p-knight",
+      "e": "🛡️",
+      "name": "a knight"
+     },
+     {
+      "k": "p-meet",
+      "e": "🤝",
+      "name": "two people meet"
+     },
+     {
+      "k": "p-hair",
+      "e": "💇",
+      "name": "hair"
+     },
+     {
+      "k": "p-night",
+      "e": "🌙",
+      "name": "night"
+     },
+     {
+      "k": "p-hare",
+      "e": "🐇",
+      "name": "a hare"
+     },
+     {
+      "k": "p-meat",
+      "e": "🥩",
+      "name": "meat"
+     }
+    ],
+    "goes": {
+     "p-knight": "knight",
+     "p-meet": "meet",
+     "p-hair": "hair",
+     "p-night": "night",
+     "p-hare": "hare",
+     "p-meat": "meat"
+    }
+   },
+   "ask": "Post every picture in the box with its spelling. One box gets nothing.",
+   "goal": "night: p-night; knight: p-knight; hair: p-hair; hare: p-hare; meat: p-meat; meet: p-meet.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-p-knight"
+    },
+    {
+     "do": "click",
+     "target": "#box-knight"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-meet"
+    },
+    {
+     "do": "click",
+     "target": "#box-meet"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hair"
+    },
+    {
+     "do": "click",
+     "target": "#box-hair"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-night"
+    },
+    {
+     "do": "click",
+     "target": "#box-night"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hare"
+    },
+    {
+     "do": "click",
+     "target": "#box-hare"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-meat"
+    },
+    {
+     "do": "click",
+     "target": "#box-meat"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-p-knight"
+    },
+    {
+     "do": "click",
+     "target": "#box-knight"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-meet"
+    },
+    {
+     "do": "click",
+     "target": "#box-meat"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hair"
+    },
+    {
+     "do": "click",
+     "target": "#box-hair"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-night"
+    },
+    {
+     "do": "click",
+     "target": "#box-night"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-hare"
+    },
+    {
+     "do": "click",
+     "target": "#box-hare"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-p-meat"
+    },
+    {
+     "do": "click",
+     "target": "#box-meat"
+    }
+   ],
+   "scene": {
+    "boxes": "box night: empty; box knight: empty; box hair: empty; box hare: empty; box meat: empty; box meet: empty; box sun: empty",
+    "inTheSack": "a knight, two people meet, hair, night, a hare, meat",
+    "parcelsShow": "pictures"
+   },
+   "proofScene": {
+    "boxes": "box night: night; box knight: a knight; box hair: hair; box hare: a hare; box meat: meat; box meet: two people meet; box sun: empty",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "missScene": {
+    "boxes": "box night: night; box knight: a knight; box hair: hair; box hare: a hare; box meat: two people meet, meat; box meet: empty; box sun: empty",
+    "inTheSack": "nothing",
+    "parcelsShow": "pictures"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 3.1,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "12 actions to build the answer +0.9"
+    ]
+   }
+  }
+ ]
+}

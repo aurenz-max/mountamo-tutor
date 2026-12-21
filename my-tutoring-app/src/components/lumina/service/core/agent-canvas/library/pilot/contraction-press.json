@@ -1,0 +1,374 @@
+{
+ "id": "contraction-press",
+ "title": "Word Press",
+ "serves": {
+  "grades": [
+   "1",
+   "2"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "the apostrophe stands for the missing letters",
+  "summary": "Press two words into a contraction: pop out the letters that leave and set the apostrophe where they were: don't, I'm, it's, she'll, can't."
+ },
+ "request": {
+  "topic": "Contractions: two words pressed into one",
+  "grade": "grade 1 to grade 2",
+  "objective": "Make a contraction from two words: take out the letters that leave and put the apostrophe where they were (don't, I'm, it's, she'll, can't)"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Word Press: a contraction is two words pressed into one, and the apostrophe sits where letters came out. The two\n  // words sit in the press as letter tiles. The child taps letters to pop them out (tap again to put one back) and\n  // then taps the apostrophe and a gap to set it there. The word under the press shows what the press now makes.\n  // params.words: the two words, e.g. ['do', 'not']. params.want: the contraction (read by the goal only, never\n  // drawn or put in the scene). params.ask2: optional second pair on the same press is not supported; one pair a problem.\n  const words = (Array.isArray(params.words) && params.words.length === 2 ? params.words : ['do', 'not']).map(String);\n  const want = String(params.want || '');\n  const letters = (words[0] + words[1]).split('');\n  const split = words[0].length;\n\n  const [out, setOut] = useState(() => letters.map(() => false));\n  const [apos, setApos] = useState(null);   // gap index: the apostrophe sits before letter i (i = letters.length is the end)\n  const [holding, setHolding] = useState(false);\n\n  const made = letters.map((l, i) => (apos === i ? \"'\" : '') + (out[i] ? '' : l)).join('') + (apos === letters.length ? \"'\" : '');\n  const goalMet = made === want;\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      inThePress: `${words[0]} + ${words[1]}`,\n      poppedOut: letters.filter((_, i) => out[i]).join(', ') || 'none',\n      apostrophe: apos === null ? (holding ? 'picked up, not placed' : 'in its box') : 'placed',\n      pressMakes: made,\n    });\n  }, [out, apos, holding, goalMet]);\n\n  const tapLetter = i => setOut(o => o.map((v, k) => (k === i ? !v : v)));\n  const tapGap = i => { if (!holding && apos === null) return; setApos(i); setHolding(false); };\n  const tapApos = () => { if (apos !== null) { setApos(null); setHolding(true); } else setHolding(h => !h); };\n\n  const W = 700, T = 64, G = 22, n = letters.length;\n  const rowW = n * T + (n + 1) * G + 24;           // a small extra gap between the two words\n  const x0 = (W - rowW) / 2;\n  const gapX = i => x0 + i * (T + G) + (i > split ? 24 : 0);\n  const tileX = i => gapX(i) + G;\n  const RY = 70, H = 400;\n  const font = { fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' };\n\n  return (\n    <Panel title=\"Word Press\" caption=\"Tap a letter to pop it out. Tap the apostrophe, then a gap, to set it there.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {/* the press */}\n        <rect x={x0 - 24} y={20} width={rowW + 48} height={26} rx=\"6\" fill=\"#475569\" />\n        <rect x={x0 - 24} y={RY - 16} width={rowW + 48} height={T + 64} rx=\"14\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        {letters.map((l, i) => (\n          <g key={i} id={'letter-' + i} onClick={() => tapLetter(i)} style={{ cursor: 'pointer' }}>\n            <rect x={tileX(i)} y={out[i] ? RY + 40 : RY} width={T} height={T} rx=\"10\" fill={out[i] ? '#334155' : '#fef3c7'} stroke={out[i] ? '#64748b' : '#92400e'} strokeWidth=\"3\" strokeDasharray={out[i] ? '6 5' : undefined} />\n            <text x={tileX(i) + T / 2} y={(out[i] ? RY + 40 : RY) + T / 2 + 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"38\" fontWeight=\"700\" fill={out[i] ? '#94a3b8' : '#1e293b'} style={{ ...font, pointerEvents: 'none' }}>{l}</text>\n          </g>\n        ))}\n        {Array.from({ length: n + 1 }, (_, i) => (\n          <g key={'g' + i} id={'gap-' + i} onClick={() => tapGap(i)} style={{ cursor: holding ? 'pointer' : 'default' }}>\n            <rect x={gapX(i) + (i > split ? -24 : 0)} y={RY - 6} width={G + (i === split + 1 ? 24 : 0)} height={T + 12} fill=\"transparent\" />\n            {holding && <rect x={gapX(i) + G / 2 - 3 + (i === split + 1 ? -12 : 0)} y={RY} width={6} height={T} rx=\"3\" fill=\"#22d3ee\" opacity=\"0.7\" />}\n            {apos === i && <text x={gapX(i) + G / 2 + (i === split + 1 ? -12 : 0)} y={RY + 20} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"52\" fontWeight=\"800\" fill=\"#f97316\" style={{ ...font, pointerEvents: 'none' }}>'</text>}\n          </g>\n        ))}\n        {/* the apostrophe box */}\n        <g id=\"apostrophe\" onClick={tapApos} style={{ cursor: 'pointer' }}>\n          <rect x={W / 2 - 40} y={RY + T + 70} width={80} height={70} rx=\"14\" fill={holding ? '#0e7490' : '#334155'} stroke={holding ? '#22d3ee' : '#94a3b8'} strokeWidth={holding ? 4 : 2} />\n          <text x={W / 2} y={RY + T + 112} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"64\" fontWeight=\"800\" fill={apos === null ? '#f97316' : '#64748b'} style={{ ...font, pointerEvents: 'none' }}>'</text>\n        </g>\n        {/* what comes out of the press */}\n        <text x={W / 2} y={H - 30} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"40\" fontWeight=\"700\" fill=\"#f8fafc\" style={{ ...font, pointerEvents: 'none' }}>{made}</text>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "words": [
+     "do",
+     "not"
+    ],
+    "want": "don't"
+   },
+   "ask": "Press do and not into one word. Pop out the letter that leaves, and set the apostrophe in its place.",
+   "goal": "The press makes don't.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#letter-3"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#letter-3"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-2"
+    }
+   ],
+   "scene": {
+    "inThePress": "do + not",
+    "poppedOut": "none",
+    "apostrophe": "in its box",
+    "pressMakes": "donot"
+   },
+   "proofScene": {
+    "inThePress": "do + not",
+    "poppedOut": "o",
+    "apostrophe": "placed",
+    "pressMakes": "don't"
+   },
+   "missScene": {
+    "inThePress": "do + not",
+    "poppedOut": "o",
+    "apostrophe": "placed",
+    "pressMakes": "do'nt"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "words": [
+     "I",
+     "am"
+    ],
+    "want": "I'm"
+   },
+   "ask": "Press I and am into one word. Which letter leaves?",
+   "goal": "The press makes I'm.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#letter-1"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-1"
+    }
+   ],
+   "scene": {
+    "inThePress": "I + am",
+    "poppedOut": "none",
+    "apostrophe": "in its box",
+    "pressMakes": "Iam"
+   },
+   "proofScene": {
+    "inThePress": "I + am",
+    "poppedOut": "a",
+    "apostrophe": "placed",
+    "pressMakes": "I'm"
+   },
+   "missScene": {
+    "inThePress": "I + am",
+    "poppedOut": "none",
+    "apostrophe": "placed",
+    "pressMakes": "I'am"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "words": [
+     "it",
+     "is"
+    ],
+    "want": "it's"
+   },
+   "ask": "Press it and is into one word.",
+   "goal": "The press makes it's.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#letter-2"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#letter-3"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-3"
+    }
+   ],
+   "scene": {
+    "inThePress": "it + is",
+    "poppedOut": "none",
+    "apostrophe": "in its box",
+    "pressMakes": "itis"
+   },
+   "proofScene": {
+    "inThePress": "it + is",
+    "poppedOut": "i",
+    "apostrophe": "placed",
+    "pressMakes": "it's"
+   },
+   "missScene": {
+    "inThePress": "it + is",
+    "poppedOut": "s",
+    "apostrophe": "placed",
+    "pressMakes": "iti'"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "words": [
+     "she",
+     "will"
+    ],
+    "want": "she'll"
+   },
+   "ask": "Press she and will into one word. More than one letter may leave.",
+   "goal": "The press makes she'll.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#letter-3"
+    },
+    {
+     "do": "click",
+     "target": "#letter-4"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#letter-3"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-4"
+    }
+   ],
+   "scene": {
+    "inThePress": "she + will",
+    "poppedOut": "none",
+    "apostrophe": "in its box",
+    "pressMakes": "shewill"
+   },
+   "proofScene": {
+    "inThePress": "she + will",
+    "poppedOut": "w, i",
+    "apostrophe": "placed",
+    "pressMakes": "she'll"
+   },
+   "missScene": {
+    "inThePress": "she + will",
+    "poppedOut": "w",
+    "apostrophe": "placed",
+    "pressMakes": "she'ill"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "words": [
+     "can",
+     "not"
+    ],
+    "want": "can't"
+   },
+   "ask": "Press can and not into one word.",
+   "goal": "The press makes can't.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#letter-3"
+    },
+    {
+     "do": "click",
+     "target": "#letter-4"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#letter-4"
+    },
+    {
+     "do": "click",
+     "target": "#apostrophe"
+    },
+    {
+     "do": "click",
+     "target": "#gap-5"
+    }
+   ],
+   "scene": {
+    "inThePress": "can + not",
+    "poppedOut": "none",
+    "apostrophe": "in its box",
+    "pressMakes": "cannot"
+   },
+   "proofScene": {
+    "inThePress": "can + not",
+    "poppedOut": "n, o",
+    "apostrophe": "placed",
+    "pressMakes": "can't"
+   },
+   "missScene": {
+    "inThePress": "can + not",
+    "poppedOut": "o",
+    "apostrophe": "placed",
+    "pressMakes": "cann't"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  }
+ ]
+}

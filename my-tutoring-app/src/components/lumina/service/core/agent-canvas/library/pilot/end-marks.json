@@ -1,0 +1,469 @@
+{
+ "id": "end-marks",
+ "title": "Sign Painter",
+ "serves": {
+  "grades": [
+   "1",
+   "2"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "the end mark shows the kind of sentence",
+  "summary": "Paint a period, question mark or exclamation mark on the signs people hold: telling against asking, an asking sentence with no asking word, a scared shout, What a big dog against What is your dog called, then all three."
+ },
+ "request": {
+  "topic": "End marks: period, question mark, exclamation mark",
+  "grade": "grade 1 to grade 2",
+  "objective": "Use the end mark that matches the kind of sentence: a period for telling, a question mark for asking, an exclamation mark for a strong feeling"
+ },
+ "source": "function Display({ params, lumina }) {\n  // Sign Painter: an end mark matches the kind of sentence. Telling gets a period, asking a question mark, a strong\n  // feeling an exclamation mark. Each character holds a sign with a sentence and an empty place at its end; the face\n  // and the scene show who tells, who asks and who shouts, so the mark comes from meaning, not from a first word.\n  // The child taps a paint pot (. ? !) and then a sign's end to paint that mark; painting again replaces it.\n  // params.signs: [{ id, who (an emoji: the character and their face), text (the sentence without its end mark),\n  //   want ('.' | '?' | '!'; read by the goal only, never drawn or put in the scene) }], up to 3.\n  const signs = (Array.isArray(params.signs) && params.signs.length ? params.signs : [\n    { id: 'a', who: '🧒', text: 'I have a red ball', want: '.' },\n  ]).slice(0, 3);\n  const MARKS = ['.', '?', '!'];\n\n  const [mark, setMark] = useState(() => Object.fromEntries(signs.map(s => [s.id, ''])));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = m => { picked.current = m; setPick(m); };\n\n  const goalMet = signs.every(s => mark[s.id] === s.want);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      signs: signs.map((s, i) => `sign ${i + 1}, held by ${s.who}: \"${s.text}${mark[s.id] || ' (no end mark yet)'}\"`).join('; '),\n      paintPicked: pick === null ? 'none' : pick === '.' ? 'period' : pick === '?' ? 'question mark' : 'exclamation mark',\n    });\n  }, [mark, pick, goalMet]);\n\n  const paint = id => { const m = picked.current; if (m === null) return; setMark(o => ({ ...o, [id]: m })); };\n\n  const W = 700, CH = 120, GAP = 14, TOP = 16, FS = 30;\n  const H = TOP + signs.length * (CH + GAP) + 120;\n  const font = { fontFamily: 'Andika, \"Comic Sans MS\", system-ui, sans-serif' };\n\n  const sign = (s, i) => {\n    const y = TOP + i * (CH + GAP), mid = y + CH / 2;\n    const tw = s.text.length * FS * 0.55, boxX = Math.min(150 + tw + 6, W - 86);\n    return <g key={s.id}>\n      <g id={'who-' + s.id} onClick={() => lumina.say(s.text + (mark[s.id] || ''))} style={{ cursor: 'pointer' }}>\n        <rect x={12} y={y} width={118} height={CH} rx=\"16\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        <text x={71} y={mid - 8} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"58\" style={{ pointerEvents: 'none' }}>{s.who}</text>\n        <text x={71} y={y + CH - 14} textAnchor=\"middle\" fontSize=\"15\" fill=\"#94a3b8\" style={{ pointerEvents: 'none' }}>🔊</text>\n      </g>\n      <rect x={140} y={y + 12} width={W - 152} height={CH - 24} rx=\"10\" fill=\"#fef3c7\" stroke=\"#92400e\" strokeWidth=\"3\" />\n      <text x={154} y={mid} dominantBaseline=\"central\" fontSize={FS} fontWeight=\"600\" fill=\"#1e293b\" style={{ ...font, pointerEvents: 'none' }}>{s.text}</text>\n      <g id={'end-' + s.id} onClick={() => paint(s.id)} style={{ cursor: pick !== null ? 'pointer' : 'default' }}>\n        <rect x={boxX} y={mid - 30} width={52} height={60} rx=\"10\" fill={mark[s.id] ? '#fde68a' : '#fffbeb'} stroke={pick !== null ? '#0891b2' : '#b45309'} strokeWidth=\"3\" strokeDasharray={mark[s.id] ? undefined : '7 5'} />\n        <text x={boxX + 26} y={mid + 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"40\" fontWeight=\"800\" fill=\"#7c2d12\" style={{ ...font, pointerEvents: 'none' }}>{mark[s.id]}</text>\n      </g>\n    </g>;\n  };\n\n  const PY = TOP + signs.length * (CH + GAP) + 10, PW = 120, PG = 26;\n  const px = j => (W - (3 * PW + 2 * PG)) / 2 + j * (PW + PG);\n  return (\n    <Panel title=\"Sign Painter\" caption=\"Tap a paint pot, then tap the end of a sign to paint that mark. Tap a person to hear their sign.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        {signs.map(sign)}\n        <rect x={12} y={PY - 6} width={W - 24} height={100} rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {MARKS.map((m, j) => (\n          <g key={m} id={'pot-' + ['period', 'question', 'exclaim'][j]} onClick={() => choose(m)} style={{ cursor: 'pointer' }}>\n            <rect x={px(j)} y={PY + 8} width={PW} height={74} rx=\"16\" fill={pick === m ? '#0e7490' : '#334155'} stroke={pick === m ? '#22d3ee' : '#94a3b8'} strokeWidth={pick === m ? 4 : 2} />\n            <text x={px(j) + PW / 2} y={PY + 45} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"48\" fontWeight=\"800\" fill=\"#f8fafc\" style={{ ...font, pointerEvents: 'none' }}>{m}</text>\n          </g>\n        ))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "signs": [
+     {
+      "id": "a",
+      "who": "🧒",
+      "text": "I have a red ball",
+      "want": "."
+     },
+     {
+      "id": "b",
+      "who": "🙋",
+      "text": "Can I have a turn",
+      "want": "?"
+     }
+    ]
+   },
+   "ask": "Paint the end mark on each sign. Tap a person to hear what they say.",
+   "goal": "The signs read \"I have a red ball.\" \"Can I have a turn?\".",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    }
+   ],
+   "scene": {
+    "signs": "sign 1, held by 🧒: \"I have a red ball (no end mark yet)\"; sign 2, held by 🙋: \"Can I have a turn (no end mark yet)\"",
+    "paintPicked": "none"
+   },
+   "proofScene": {
+    "signs": "sign 1, held by 🧒: \"I have a red ball.\"; sign 2, held by 🙋: \"Can I have a turn?\"",
+    "paintPicked": "question mark"
+   },
+   "missScene": {
+    "signs": "sign 1, held by 🧒: \"I have a red ball.\"; sign 2, held by 🙋: \"Can I have a turn.\"",
+    "paintPicked": "period"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "signs": [
+     {
+      "id": "a",
+      "who": "🤔",
+      "text": "You are coming to my party",
+      "want": "?"
+     },
+     {
+      "id": "b",
+      "who": "👧",
+      "text": "My party is on Sunday",
+      "want": "."
+     }
+    ]
+   },
+   "ask": "Look at each face. Is the person telling or asking? Paint the end mark.",
+   "goal": "The signs read \"You are coming to my party?\" \"My party is on Sunday.\".",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    }
+   ],
+   "scene": {
+    "signs": "sign 1, held by 🤔: \"You are coming to my party (no end mark yet)\"; sign 2, held by 👧: \"My party is on Sunday (no end mark yet)\"",
+    "paintPicked": "none"
+   },
+   "proofScene": {
+    "signs": "sign 1, held by 🤔: \"You are coming to my party?\"; sign 2, held by 👧: \"My party is on Sunday.\"",
+    "paintPicked": "period"
+   },
+   "missScene": {
+    "signs": "sign 1, held by 🤔: \"You are coming to my party.\"; sign 2, held by 👧: \"My party is on Sunday.\"",
+    "paintPicked": "period"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.05,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "signs": [
+     {
+      "id": "a",
+      "who": "😱",
+      "text": "A snake is in my boot",
+      "want": "!"
+     },
+     {
+      "id": "b",
+      "who": "🧑‍🌾",
+      "text": "The cows are in the barn",
+      "want": "."
+     },
+     {
+      "id": "c",
+      "who": "🙋",
+      "text": "Where is my hat",
+      "want": "?"
+     }
+    ]
+   },
+   "ask": "One person is very scared. Paint the end mark on each sign.",
+   "goal": "The signs read \"A snake is in my boot!\" \"The cows are in the barn.\" \"Where is my hat?\".",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pot-exclaim"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    },
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    },
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-c"
+    }
+   ],
+   "scene": {
+    "signs": "sign 1, held by 😱: \"A snake is in my boot (no end mark yet)\"; sign 2, held by 🧑‍🌾: \"The cows are in the barn (no end mark yet)\"; sign 3, held by 🙋: \"Where is my hat (no end mark yet)\"",
+    "paintPicked": "none"
+   },
+   "proofScene": {
+    "signs": "sign 1, held by 😱: \"A snake is in my boot!\"; sign 2, held by 🧑‍🌾: \"The cows are in the barn.\"; sign 3, held by 🙋: \"Where is my hat?\"",
+    "paintPicked": "question mark"
+   },
+   "missScene": {
+    "signs": "sign 1, held by 😱: \"A snake is in my boot.\"; sign 2, held by 🧑‍🌾: \"The cows are in the barn.\"; sign 3, held by 🙋: \"Where is my hat?\"",
+    "paintPicked": "question mark"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.35,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "6 actions to build the answer +0.75"
+    ]
+   }
+  },
+  {
+   "params": {
+    "signs": [
+     {
+      "id": "a",
+      "who": "😲",
+      "text": "What a big dog",
+      "want": "!"
+     },
+     {
+      "id": "b",
+      "who": "🤔",
+      "text": "What is your dog called",
+      "want": "?"
+     }
+    ]
+   },
+   "ask": "Both signs start with What. Paint the mark each one needs.",
+   "goal": "The signs read \"What a big dog!\" \"What is your dog called?\".",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pot-exclaim"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    }
+   ],
+   "scene": {
+    "signs": "sign 1, held by 😲: \"What a big dog (no end mark yet)\"; sign 2, held by 🤔: \"What is your dog called (no end mark yet)\"",
+    "paintPicked": "none"
+   },
+   "proofScene": {
+    "signs": "sign 1, held by 😲: \"What a big dog!\"; sign 2, held by 🤔: \"What is your dog called?\"",
+    "paintPicked": "question mark"
+   },
+   "missScene": {
+    "signs": "sign 1, held by 😲: \"What a big dog?\"; sign 2, held by 🤔: \"What is your dog called?\"",
+    "paintPicked": "question mark"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.65,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "signs": [
+     {
+      "id": "a",
+      "who": "🥳",
+      "text": "We won the game",
+      "want": "!"
+     },
+     {
+      "id": "b",
+      "who": "🤔",
+      "text": "Did you see the goal",
+      "want": "?"
+     },
+     {
+      "id": "c",
+      "who": "🙂",
+      "text": "The game is over now",
+      "want": "."
+     }
+    ]
+   },
+   "ask": "Paint the end mark on each sign.",
+   "goal": "The signs read \"We won the game!\" \"Did you see the goal?\" \"The game is over now.\".",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pot-exclaim"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-question"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pot-exclaim"
+    },
+    {
+     "do": "click",
+     "target": "#end-a"
+    },
+    {
+     "do": "click",
+     "target": "#pot-exclaim"
+    },
+    {
+     "do": "click",
+     "target": "#end-b"
+    },
+    {
+     "do": "click",
+     "target": "#pot-period"
+    },
+    {
+     "do": "click",
+     "target": "#end-c"
+    }
+   ],
+   "scene": {
+    "signs": "sign 1, held by 🥳: \"We won the game (no end mark yet)\"; sign 2, held by 🤔: \"Did you see the goal (no end mark yet)\"; sign 3, held by 🙂: \"The game is over now (no end mark yet)\"",
+    "paintPicked": "none"
+   },
+   "proofScene": {
+    "signs": "sign 1, held by 🥳: \"We won the game!\"; sign 2, held by 🤔: \"Did you see the goal?\"; sign 3, held by 🙂: \"The game is over now.\"",
+    "paintPicked": "period"
+   },
+   "missScene": {
+    "signs": "sign 1, held by 🥳: \"We won the game!\"; sign 2, held by 🤔: \"Did you see the goal!\"; sign 3, held by 🙂: \"The game is over now.\"",
+    "paintPicked": "period"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.95,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "6 actions to build the answer +0.75"
+    ]
+   }
+  }
+ ]
+}
