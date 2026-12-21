@@ -1,0 +1,181 @@
+{
+  "id": "windy-day",
+  "title": "Windy Day",
+  "request": {
+    "topic": "Weather: wind is moving air that pushes things, gentle or strong",
+    "grade": "kindergarten",
+    "objective": "Set the wind from calm to a storm and see what it pushes: read the wind from a flag, a tree and a windmill, choose a wind strong enough to do a job but not so strong it does harm, and make a strong wind gentle."
+  },
+  "from": "written by Claude Code (no model call) for the earth and weather series, USER 2026-12-17",
+  "program": "program.tsx",
+  "polish": [
+    "One control the child already knows: a lever from a still leaf (calm) up to a storm, with a picture beside each of its four steps to tap. Every thing in the meadow answers it live and by the same rules: grass and the tree bend more, the flag lifts and flaps faster, the windmill spins faster, clouds and streaks of wind race by, waves rise on the pond.",
+    "Pushes the child can see: a breeze sails the boat slowly, a strong wind faster, a storm tips it over; a breeze lifts the kite low, a strong wind high, a storm snaps the string; a strong wind or a storm blows Bear's hat off. A tipped boat or a lost kite stays that way, so the goal also asks that nothing was broken.",
+    "Check judges the wind the child set, not how far the boat got (bar 11).",
+    "Strong look: a metal windmill with turning sails, a swaying tree, a flapping flag, a pond with a dock and a two-sail boat, the kit's Bear with a kite and a hat, a sky that greys in a storm.",
+    "Each miss is a common idea: more wind is always better (the storm), a little wind lifts a kite high, and a strong wind counts as gentle."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "choose"
+    ],
+    "mechanism": "wind pushes, gentle or strong",
+    "summary": "Set the wind with a lever from calm to a storm and watch a meadow answer: push a sailboat to the dock, fly a kite high, calm a storm so Bear's hat stays on, and find one wind that does both jobs without tipping the boat or snapping the kite. Wind as moving air that pushes, and reading its strength from a flag, a tree and a windmill."
+  },
+  "problems": [
+    {
+      "params": {
+        "start": 0,
+        "things": [
+          "boat"
+        ],
+        "want": [
+          1,
+          2
+        ]
+      },
+      "ask": "The sailboat cannot move. Make some wind to push it to the dock.",
+      "goal": "A breeze or a strong wind pushes the boat across without tipping it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-1",
+          "shot": "breeze"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-3"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": 0,
+        "things": [
+          "kite"
+        ],
+        "want": [
+          2
+        ]
+      },
+      "ask": "Bear wants his kite to fly up high. Make the wind for it.",
+      "goal": "A strong wind (not a storm) lifts the kite high.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-2",
+          "shot": "high"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-1"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": 3,
+        "things": [
+          "hat"
+        ],
+        "want": [
+          0,
+          1
+        ],
+        "say": true
+      },
+      "ask": "Bear's hat keeps blowing off. Is the wind strong or gentle? Make it gentle.",
+      "goal": "The wind is calm or a gentle breeze, so the hat stays on.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-1",
+          "shot": "gentle"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-2"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": 0,
+        "things": [
+          "boat",
+          "kite"
+        ],
+        "want": [
+          2
+        ]
+      },
+      "ask": "Make one wind that sails the boat to the dock and flies the kite high.",
+      "goal": "A strong wind, not a storm: it pushes the boat and lifts the kite without tipping the boat or snapping the string.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-2",
+          "shot": "windy"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lever",
+          "to": "#notch-3"
+        },
+        {
+          "do": "wait",
+          "ms": 2500
+        }
+      ]
+    }
+  ]
+}
