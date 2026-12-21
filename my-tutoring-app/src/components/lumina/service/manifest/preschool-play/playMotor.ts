@@ -77,7 +77,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'simon-bear': 'tap-in-time', 'echo-drums': 'tap-in-time', 'march-with-the-band': 'tap-in-time',
   'freeze-dance': 'tap-in-time', 'my-turn-your-turn': 'tap-in-time',
   // hold
-  'power-up-robot': 'hold', 'blow-up-balloon': 'hold', 'fill-the-cup': 'hold', 'smell-the-flower': 'hold', 'stop-and-go': 'hold',
+  'power-up-robot': 'hold', 'blow-up-balloon': 'hold', 'fill-the-cup': 'hold', 'smell-the-flower': 'hold', 'stop-and-go': 'hold', 'grow-a-flower': 'hold',
   // pull
   'open-the-curtains': 'pull', 'wipe-the-window': 'pull',
   // drag to one place
