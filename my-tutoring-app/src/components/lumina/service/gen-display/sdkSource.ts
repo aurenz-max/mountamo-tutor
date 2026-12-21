@@ -6,7 +6,9 @@
  *
  * Source is a String.raw literal: no backticks and no dollar-brace in it.
  */
-export const SDK_SOURCE = String.raw`
+import { ART_REFERENCE, ART_SOURCE } from './artSource';
+
+const SDK_CORE = String.raw`
 const PALETTE = { cyan: '#22d3ee', amber: '#fbbf24', emerald: '#34d399', pink: '#f472b6', indigo: '#818cf8', rose: '#fb7185', slate: '#94a3b8', white: '#f1f5f9' };
 const colorOf = (c, i) => PALETTE[c] || c || Object.values(PALETTE)[(i || 0) % 6];
 const fmt = (v, digits) => (typeof v === 'number' ? Number(v.toFixed(digits == null ? 2 : digits)).toString() : String(v));
@@ -437,13 +439,16 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
   return (
     <g id={id} transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }} aria-label={label || kind || 'bear'}>
       <style>{BUDDY_CSS}</style>
+      <defs><radialGradient id="lxbSheen" cx="0.36" cy="0.26" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient></defs>
       <rect x="-60" y="-200" width="120" height="206" fill="transparent" />
-      <ellipse cx="0" cy="2" rx="48" ry="8" fill="#000" opacity="0.22" />
+      <ellipse cx="0" cy="2" rx="50" ry="9" fill="#000" opacity="0.2" />
+      <ellipse cx="0" cy="2" rx="34" ry="5" fill="#000" opacity="0.14" />
       <g style={{ pointerEvents: 'none' }}>
         <g key={(act || 'still') + ':' + (actKey == null ? '' : actKey)} className={'lxb' + (act ? ' lxb-' + act : '') + (talking ? ' lxb-talk' : '')}>
           {[-20, 20].map((fx) => <ellipse key={fx} cx={fx} cy={-8} rx="16" ry="10" fill={fur} stroke={ink} strokeWidth="3" />)}
           <ellipse cx="0" cy="-50" rx="40" ry="44" fill={fur} stroke={ink} strokeWidth="3" />
           <ellipse cx="0" cy="-44" rx="25" ry="29" fill={k.belly} />
+          <ellipse cx="0" cy="-50" rx="40" ry="44" fill="url(#lxbSheen)" />
           <ellipse cx="-40" cy="-54" rx="10" ry="22" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(18 -40 -54)" />
           {act === 'wave'
             ? <g className="lxb-arm"><ellipse cx="58" cy="-98" rx="10" ry="26" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(28 58 -98)" /></g>
@@ -453,6 +458,7 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
             {ears}
             {k.frog && [-1, 1].map((d) => <circle key={d} cx={d * 20} cy={-138} r="16" fill={fur} stroke={ink} strokeWidth="3" />)}
             <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill={fur} stroke={ink} strokeWidth="3" />
+            <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill="url(#lxbSheen)" />
             {k.snout && <ellipse cx="0" cy="-99" rx="17" ry="13" fill={k.belly} />}
             {k.frog ? [-20, 20].map((ex) => <g key={ex}><circle cx={ex} cy={-138} r="9" fill="#fff" />{(m === 'sleepy' || act === 'sleep' || m === 'happy') ? <path d={'M ' + (ex - 6) + ' -138 q 6 ' + (m === 'happy' ? -7 : 5) + ' 12 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" /> : <circle cx={ex} cy={-137} r={m === 'scared' ? 3 : 5} fill={ink} />}</g>)
               : <g>{eye(-14)}{eye(14)}{brow(-14, -1)}{brow(14, 1)}</g>}
@@ -968,13 +974,15 @@ function useBuild(opts) {
   };
 }
 
-window.LuminaDisplay = { svgPoint, Handle, Panel, Row, Stack, Text, Slider, Choice, Button, Readout, Plane, NumberLine, Bars, Table, Formula, PALETTE, useVoice, useHeard, useVoiceHeard, heardWord, playNote, playDrum, playSound, useBeat, steadyTaps, Buddy, useDragDrop, useDraw, shapeOf, crossOf, encloses, settleStack, useHold, useKeys, settleBlocks, buildTop, useBuild };
 `;
 
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'Art'];
+
+/** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
+export const SDK_SOURCE = SDK_CORE + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
 
 /** What the authoring agent is told about the kit: one line per component. */
 export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame every display starts with.
@@ -1005,4 +1013,5 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - useBuild({ svgRef, board: { x, y, cols, rows, cell }, parts: { kind: { w, h, count, turn, cap, round } }, ground, settle, max }): an open build, for a canvas where the child MAKES something and many builds are right (a bridge, a house, a wall, a tower, a ramp). The child drags as many of each kind from the bin as count allows (leave count out for no limit), drops it anywhere on the board (a near miss lands in the nearest free place), drags a piece again to move it, drags it off the board to give it back, and taps a turnable piece to turn it; a tap on a kind and then on the board works for small hands. Board cells count from the bottom left (row 0 is the bottom). ground is solid height per column (a number, or an array: a river is low columns between high banks). Pass settle: (ps) => settleBlocks(ps, { ground, cols }) for a world with gravity. Returns { pieces, standing, held, ghost, picked, left(kind), used, rect(piece) -> { x, y, w, h }, svg, board(), bin(kind), piece(id), remove(id), undo() }: spread {...b.svg} on the <svg ref={svgRef}>, {...b.board()} on a rect covering the board (drawn under the pieces), {...b.bin('plank')} on each kind's picture in the bin, {...b.piece(p.id)} on each piece's <g> drawn at b.rect(p); draw b.held under the finger and b.ghost as a dashed outline where it will land. Draw a fallen piece (p.fell) tipped over where it lies.
 - settleBlocks(pieces, { ground, cols }): gravity for a build. Each piece drops until it rests on the ground or a standing piece; it stays when its middle is over what holds it (a plank on two banks stays, a plank with one end on a bank falls in) and falls when what holds it is a cap or round. Returns the pieces with row, fell, on (ids under it), side.
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
-- useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`;
+- useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`
+  + '\n' + ART_REFERENCE;

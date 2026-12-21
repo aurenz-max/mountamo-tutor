@@ -186,6 +186,10 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Put a letter cookie into the tray where it fits. Letter shapes, for age 3." },
   "key-letters": { title: "Key Letters", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
     skill: "Find a letter on a keyboard and press it: from a capital B, from a small m, from the name S alone, then type CAT in order. Letter names, capital and small, and first keyboard skills, ready for kindergarten." },
+  "first-letter": { title: "First Letter", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
+    skill: "Tap a picture to hear its name, then drag the letter for its first sound onto a one-place mat, choosing from two, then three letters. The first step of the word ladder, ready for kindergarten." },
+  "finish-the-word": { title: "Finish the Word", subject: "LANGUAGE_ARTS", strand: "Letters", tier: "ready-for-k",
+    skill: "The end of a word is already on the mat (_at, _ug, _en, _ig); hear the picture's name and drag in the first letter that makes it. Step 2 of the word ladder, ready for kindergarten." },
   // Number
   "give-the-same": { title: "Give the Same", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Give Bunny as many cookies, strawberries and cupcakes as Bear has. Making an equal group, for age 4." },

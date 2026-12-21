@@ -9,8 +9,12 @@
  *   3. a finisher (listening, words, stories, feelings).
  * The middle canvas is always one the child has not met. Days climb from age 3 to ready for kindergarten, and a canvas
  * that comes back has rested at least `REST_DAYS` days. `playDays.test.ts` holds all of this.
+ *
+ * A child plays a day as three sessions, one per track (`playSessions.ts`, USER 2026-12-21): these three canvases go
+ * to the sessions of their tracks, and each session is filled with old friends from its track.
  */
 import { PLAY_CANVASES, type PlayTier } from './playCanvases';
+import { getPlaySession, sessionAsDay, type PlayTrack } from './playSessions';
 
 export interface PlayDay {
   id: string;
@@ -19,6 +23,8 @@ export interface PlayDay {
   title: string;
   tier: PlayTier;
   canvases: readonly string[];
+  /** Set when this is one session of a day (`playSessions.ts`), not the hand-written day. */
+  track?: PlayTrack;
 }
 
 /** How many days later a canvas may come back. */
@@ -146,8 +152,10 @@ export const PLAY_DAYS: readonly PlayDay[] = DAYS.map(([emoji, title, tier, ...c
 const ONE_CANVAS = 'canvas-';
 export const oneCanvasPlayId = (canvasId: string): string => `${ONE_CANVAS}${canvasId}`;
 
-/** A play day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
+/** A play day, one session of a day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
 export const getPlayDay = (id: string | undefined): PlayDay | undefined => {
+  const session = getPlaySession(id);
+  if (session) return sessionAsDay(session);
   const canvasId = id?.startsWith(ONE_CANVAS) ? id.slice(ONE_CANVAS.length) : undefined;
   const canvas = canvasId ? PLAY_CANVASES[canvasId] : undefined;
   return canvas ? { id: id!, emoji: '🧸', title: canvas.title, tier: canvas.tier, canvases: [canvasId!] } : PLAY_DAYS.find(d => d.id === id);

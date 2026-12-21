@@ -310,11 +310,12 @@ it('preschool: a wrong canvas never checks itself, a goal met at rest does not e
   h.close();
 });
 
-it('auto-check is off for an older grade band, and the data can turn it on or off', () => {
+it('auto-check is on for every grade band (USER 2026-12-19), and the data can turn it off', () => {
   const older = mount();
   post(older, 'goal', false); post(older, 'goal', true);
-  older.settle(3000);
-  expect(attempts(older)).toHaveLength(0);
+  older.settle(AUTO_CHECK_MS + 100);
+  expect(attempts(older).map(a => a.correct)).toEqual([true]);
+  expect(check(older).hasAttribute('data-canvas-auto-check')).toBe(true);
   older.close();
   cleanup();
   const off = preschool({ autoCheck: false });
