@@ -202,3 +202,10 @@ parcels; a box can accept a list, so cat and kite go in c or k). Both pass `canv
 With these, CVC Speller's four modes all have canvases (spell_word and fill_vowel: the short-vowel canvases and the
 ladder; make_word: make-a-word; word_sort: vowel-sort). Its retirement still runs the queue's gates: Chris plays
 them, they are promoted, and `canvas-manifest-bench` places them on its objectives.
+
+`case-jars` (PK-K) is built on the same mailbox program, drawn as jars: small letters (printed parcels) go into the
+jar of their capital, one letter group per problem (all 26 pairs), with a d that has no jar on the G O U L F B round
+and a b d p q round last. `canvas-check` 5/5, pilot tier; in play days through `SESSION_NEW` on Birthday Day.
+With it, Letter Spotter's `match_it` has a full-alphabet canvas. Still to build: `trace-every-letter` (needs stroke
+templates for all 26 letters; Letter Trails has 5), `long-or-short`, `pick-the-path`, `three-beat-word`,
+`blend-tiles`, `ed-press`.
