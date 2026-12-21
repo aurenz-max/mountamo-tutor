@@ -9,7 +9,8 @@
  "from": "qa/canvas/hopper entry short-i-words (la-k:...bbdsv1vew), written by Claude Code (no model call) on the word ladder's shared letter mat, USER 2026-12-21",
  "program": "program.tsx",
  "polish": [
-  "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant (qu is left to all-letter-post: the mat holds one letter per place)."
+  "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant but q and y (qu is left to all-letter-post: the mat holds one letter per place).",
+  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, ram, hat, bat, dog, hot, ten and lip; bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
  ],
  "serves": {
   "grades": [
@@ -21,7 +22,7 @@
    "build"
   ],
   "mechanism": "short i in the middle of a CVC word",
-  "summary": "Spell three-letter words with the short i sound (zip, kid, six, pig, pin) by dragging letter tiles onto a word mat: first the middle i is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
+  "summary": "Spell three-letter words with the short i sound (zip, kid, six, pig, lip) by dragging letter tiles onto a word mat: first the middle i is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
  },
  "problems": [
   {
@@ -227,10 +228,10 @@
    "params": {
     "want": {
      "pictures": [
-      "pin"
+      "lip"
      ]
     },
-    "letters": "npieuq",
+    "letters": "plieub",
     "frame": "___",
     "vowels": false
    },
@@ -239,11 +240,11 @@
     "case": "tempting"
    },
    "ask": "Make the word for this picture.",
-   "goal": "The mat reads pin.",
+   "goal": "The mat reads lip.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-p",
+     "target": "#bin-l",
      "to": "#c0-0"
     },
     {
@@ -253,14 +254,14 @@
     },
     {
      "do": "drag",
-     "target": "#bin-n",
+     "target": "#bin-p",
      "to": "#c2-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-p",
+     "target": "#bin-l",
      "to": "#c0-0"
     },
     {
@@ -270,11 +271,11 @@
     },
     {
      "do": "drag",
-     "target": "#bin-n",
+     "target": "#bin-p",
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes pen: the middle sound wrong."
+   "missIs": "Makes lep: the middle sound wrong."
   }
  ]
 }

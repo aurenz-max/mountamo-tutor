@@ -13,6 +13,11 @@ function Display({ params, lumina }) {
   const goes = params.goes && typeof params.goes === 'object' ? params.goes : {};
   const basket = params.basket === true;
   const words = params.words === true;
+  // params.pk: true is the preschool form: drag a parcel onto a box (a tap says its name), bigger parcels, no title or
+  // caption, and a posted parcel stays put (the lesson's Start over undoes).
+  const pk = params.pk === true;
+  const svgRef = useRef(null);
+  const [drag, setDrag] = useState(null);
 
   const [where, setWhere] = useState(() => Object.fromEntries(parcels.map(p => [p.k, null])));
   const [pick, setPick] = useState(null);
@@ -40,7 +45,7 @@ function Display({ params, lumina }) {
   const BW = Math.min(118, Math.floor((W - 20 - (n - 1) * GAP) / n));
   const bx = i => (W - (n * BW + (n - 1) * GAP)) / 2 + i * (BW + GAP);
   const BY = 16, BH = 250;
-  const PS0 = words ? 74 : 64, PITCH = words ? PS0 * 1.25 + 12 : PS0 + 18;
+  const PS0 = words ? 74 : pk ? 72 : 64, PITCH = words ? PS0 * 1.25 + 12 : PS0 + 18;
   const PC = Math.max(1, Math.floor((W - 48) / PITCH));
   const sack = parcels.filter(p => where[p.k] === null);
   const rows = Math.max(1, Math.ceil(parcels.length / PC));
@@ -54,11 +59,23 @@ function Display({ params, lumina }) {
   const inX = (i, j, f) => bx(i) + BW / 2 + ((j % f.cols) - (f.cols - 1) / 2) * f.step;
   const inY = (i, j, f) => f.top + f.s / 2 + Math.floor(j / f.cols) * f.row;
 
+  const grab = (k, e) => { if (drag) return; e.preventDefault(); e.stopPropagation(); svgRef.current.setPointerCapture(e.pointerId); const q = svgPoint(svgRef.current, e); setDrag({ k, id: e.pointerId, x: q.x, y: q.y, x0: q.x, y0: q.y }); };
+  const dragMove = e => { if (!drag || e.pointerId !== drag.id) return; const q = svgPoint(svgRef.current, e); setDrag(d => (d ? { ...d, x: q.x, y: q.y } : null)); };
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const q = svgPoint(svgRef.current, e), k = drag.k; setDrag(null);
+    if (Math.abs(q.x - drag.x0) + Math.abs(q.y - drag.y0) < 12) { const p = parcels.find(r => r.k === k); if (p) lumina.say(p.name); return; }
+    const i = spots.findIndex((_, j) => q.x >= bx(j) - GAP / 2 && q.x <= bx(j) + BW + GAP / 2 && q.y >= BY - 10 && q.y <= BY + BH);
+    if (i >= 0) setWhere(Wh => ({ ...Wh, [k]: spots[i] }));
+  };
   const parcel = (p, x, y, s) => {
     const on = pick === p.k;
     const wide = words && !nameBig ? s * 1.25 : s;
-    return <g key={p.k} onClick={e => { e.stopPropagation(); tapParcel(p.k); }}>
-      <rect style={{ cursor: 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx="8" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />
+    const posted = where[p.k] !== null, held = drag && drag.k === p.k;
+    if (held) { x = drag.x; y = drag.y; }
+    const hands = !pk ? { onClick: e => { e.stopPropagation(); tapParcel(p.k); } } : posted ? { style: { pointerEvents: 'none' } } : { onPointerDown: e => grab(p.k, e), style: { touchAction: 'none' } };
+    return <g key={p.k} {...hands}>
+      <rect style={{ cursor: pk ? (posted ? 'default' : 'grab') : 'pointer' }} id={'parcel-' + p.k} x={x - wide / 2} y={y - s / 2} width={wide} height={s} rx="8" fill={on ? '#5b4a2e' : '#7c5a2c'} stroke={on ? '#22d3ee' : '#d6b37a'} strokeWidth={on ? 3 : 2} />
       {words
         ? <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={nameBig ? s * 0.62 : Math.max(13, s * 0.36)} fontWeight="700" fill="#fef3c7" style={{ pointerEvents: 'none', fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{p.name}</text>
         : <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s * 0.62} style={{ pointerEvents: 'none' }}>{p.e}</text>}
@@ -68,8 +85,8 @@ function Display({ params, lumina }) {
   // One print size for every printed parcel in a problem, so a short word never stands out by size.
   const nameBig = parcels.every((q) => !q.name || q.name.length <= 2);
   return (
-    <Panel title="Case Jars" caption={words ? 'Tap a small letter, then the jar of its big letter. Tap a posted letter, then the tray, to take it back.' : 'Tap a parcel to hear it, then tap a jar. Tap a posted parcel, then the tray, to take it back.'}>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+    <Panel {...(pk ? {} : { title: "Case Jars", caption: words ? 'Tap a small letter, then the jar of its big letter. Tap a posted letter, then the tray, to take it back.' : 'Tap a parcel to hear it, then tap a jar. Tap a posted parcel, then the tray, to take it back.' })}>
+      <svg ref={svgRef} onPointerMove={dragMove} onPointerUp={drop} onPointerCancel={() => setDrag(null)} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         {boxes.map((b, i) => {
           const x = bx(i);
@@ -89,7 +106,8 @@ function Display({ params, lumina }) {
         <g id="sack" onClick={() => post(null)} style={{ cursor: pick ? 'pointer' : 'default' }}>
           <rect x="16" y={SACK_Y} width={W - 32} height={SACK_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         </g>
-        {sack.map((p, j) => parcel(p, sackX(j), sackY(j), PS))}
+        {sack.map((p, j) => (drag && drag.k === p.k ? null : parcel(p, sackX(j), sackY(j), PS)))}
+        {drag && (() => { const j = sack.findIndex(p => p.k === drag.k); return j >= 0 ? parcel(sack[j], 0, 0, PS) : null; })()}
       </svg>
     </Panel>
   );

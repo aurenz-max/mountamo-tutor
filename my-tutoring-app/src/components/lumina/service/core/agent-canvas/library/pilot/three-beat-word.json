@@ -30,7 +30,8 @@
      "bow",
      "rain"
     ],
-    "frame": "__"
+    "frame": "__",
+    "vowels": false
    },
    "ask": "Tap the picture to hear it. Make its word from the beat cards.",
    "goal": "The mat reads rain + bow.",
@@ -101,7 +102,8 @@
      "ter",
      "but"
     ],
-    "frame": "___"
+    "frame": "___",
+    "vowels": false
    },
    "ask": "Tap the picture to hear it. Make its word from the beat cards.",
    "goal": "The mat reads but + ter + fly.",
@@ -187,7 +189,8 @@
      "corn",
      "pen"
     ],
-    "frame": "__"
+    "frame": "__",
+    "vowels": false
    },
    "ask": "Make a word with two beats.",
    "goal": "The mat reads popcorn or penguin.",
@@ -251,24 +254,21 @@
    "params": {
     "want": {
      "pictures": [
-      "kangaroo",
-      "dinosaur",
-      "whale"
+      "kangaroo"
      ]
     },
     "tiles": [
-     "no",
-     "whale",
-     "ga",
-     "saur",
-     "kan",
+     "roo",
      "di",
-     "roo"
+     "kan",
+     "saur",
+     "ga"
     ],
-    "frame": "___"
+    "frame": "___",
+    "vowels": false
    },
    "ask": "Make a word with three beats.",
-   "goal": "The mat reads kangaroo or dinosaur.",
+   "goal": "The mat reads kan ga roo: kangaroo.",
    "proof": [
     {
      "do": "drag",
@@ -294,32 +294,32 @@
     },
     {
      "do": "drag",
-     "target": "#bin-ga",
+     "target": "#bin-roo",
      "to": "#c1-0"
     },
     {
      "do": "drag",
-     "target": "#bin-saur",
+     "target": "#bin-ga",
      "to": "#c2-0"
     }
    ],
    "scene": {
     "onTheMat": "_ _ _",
     "emptyPlaces": 3,
-    "pictures": "kangaroo, dinosaur, whale",
-    "lettersInTheBin": "no whale ga saur kan di roo"
+    "pictures": "kangaroo",
+    "lettersInTheBin": "roo di kan saur ga"
    },
    "proofScene": {
     "onTheMat": "kan ga roo",
     "emptyPlaces": 0,
-    "pictures": "kangaroo, dinosaur, whale",
-    "lettersInTheBin": "no whale saur di"
+    "pictures": "kangaroo",
+    "lettersInTheBin": "di saur"
    },
    "missScene": {
-    "onTheMat": "kan ga saur",
+    "onTheMat": "kan roo ga",
     "emptyPlaces": 0,
-    "pictures": "kangaroo, dinosaur, whale",
-    "lettersInTheBin": "no whale di roo"
+    "pictures": "kangaroo",
+    "lettersInTheBin": "di saur"
    },
    "demand": {
     "support": "partial",
@@ -339,53 +339,48 @@
    "params": {
     "want": {
      "pictures": [
-      "watermelon",
-      "caterpillar",
-      "cupcake"
+      "caterpillar"
      ]
     },
     "tiles": [
-     "mel",
      "pil",
-     "cup",
-     "wa",
+     "er",
      "lar",
-     "on",
      "cat",
      "ter",
-     "er",
-     "cake"
+     "on"
     ],
-    "frame": "____"
+    "frame": "____",
+    "vowels": false
    },
    "ask": "Make a word with four beats.",
-   "goal": "The mat reads watermelon or caterpillar.",
+   "goal": "The mat reads cat er pil lar: caterpillar.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-wa",
+     "target": "#bin-cat",
      "to": "#c0-0"
     },
     {
      "do": "drag",
-     "target": "#bin-ter",
+     "target": "#bin-er",
      "to": "#c1-0"
     },
     {
      "do": "drag",
-     "target": "#bin-mel",
+     "target": "#bin-pil",
      "to": "#c2-0"
     },
     {
      "do": "drag",
-     "target": "#bin-on",
+     "target": "#bin-lar",
      "to": "#c3-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-wa",
+     "target": "#bin-cat",
      "to": "#c0-0"
     },
     {
@@ -395,7 +390,7 @@
     },
     {
      "do": "drag",
-     "target": "#bin-mel",
+     "target": "#bin-pil",
      "to": "#c2-0"
     },
     {
@@ -407,20 +402,20 @@
    "scene": {
     "onTheMat": "_ _ _ _",
     "emptyPlaces": 4,
-    "pictures": "watermelon, caterpillar, cupcake",
-    "lettersInTheBin": "mel pil cup wa lar on cat ter er cake"
+    "pictures": "caterpillar",
+    "lettersInTheBin": "pil er lar cat ter on"
    },
    "proofScene": {
-    "onTheMat": "wa ter mel on",
+    "onTheMat": "cat er pil lar",
     "emptyPlaces": 0,
-    "pictures": "watermelon, caterpillar, cupcake",
-    "lettersInTheBin": "pil cup lar cat er cake"
+    "pictures": "caterpillar",
+    "lettersInTheBin": "ter on"
    },
    "missScene": {
-    "onTheMat": "wa ter mel lar",
+    "onTheMat": "cat ter pil lar",
     "emptyPlaces": 0,
-    "pictures": "watermelon, caterpillar, cupcake",
-    "lettersInTheBin": "pil cup on cat er cake"
+    "pictures": "caterpillar",
+    "lettersInTheBin": "er on"
    },
    "demand": {
     "support": "none",
