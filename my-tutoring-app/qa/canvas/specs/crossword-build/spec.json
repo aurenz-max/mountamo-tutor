@@ -1,0 +1,726 @@
+{
+ "id": "crossword-build",
+ "title": "Picture Crossword",
+ "request": {
+  "topic": "Spelling words in a crossword",
+  "grade": "2",
+  "objective": "Spell picture words letter by letter into a small crossword where across and down words share letters, including words with a double letter, a silent k and a silent e."
+ },
+ "from": "qa/canvas/hopper/entries/fundamentals-literacy.json crossword-build (literacy roadmap LR-19)",
+ "program": "program.tsx",
+ "polish": [
+  "The keyboard is the whole alphabet, so the letters offered do not give the spelling away",
+  "A clue says its word aloud but never shows it, so a child who cannot yet read the picture name still knows which word to spell",
+  "Problem 5 carries the hopper's named miss (cak for cake)"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "crossing words share their letters",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "summary": "The child spells picture-clued words letter by letter into a small crossword where across and down words share letters (cat and ant, fish and hen, bell and egg, knife and knot, cake and kite), so a misspelling leaves a crossing word unable to fit, which shows they can spell words with short vowels, double letters, silent k and silent e."
+ },
+ "problems": [
+  {
+   "params": {
+    "words": [
+     {
+      "id": "cat",
+      "word": "cat",
+      "row": 0,
+      "col": 0,
+      "dir": "a",
+      "pic": "🐱"
+     },
+     {
+      "id": "ant",
+      "word": "ant",
+      "row": 0,
+      "col": 1,
+      "dir": "d",
+      "pic": "🐜"
+     }
+    ]
+   },
+   "ask": "Spell the two picture words. They share a letter where they cross.",
+   "goal": "cat across and ant down share the a. Spelling ant as an (missing the t) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-cat"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-ant"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-cat"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-ant"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "fish",
+      "word": "fish",
+      "row": 0,
+      "col": 1,
+      "dir": "d",
+      "pic": "🐟"
+     },
+     {
+      "id": "pig",
+      "word": "pig",
+      "row": 1,
+      "col": 0,
+      "dir": "a",
+      "pic": "🐷"
+     },
+     {
+      "id": "hen",
+      "word": "hen",
+      "row": 3,
+      "col": 1,
+      "dir": "a",
+      "pic": "🐔"
+     },
+     {
+      "id": "nut",
+      "word": "nut",
+      "row": 3,
+      "col": 3,
+      "dir": "d",
+      "pic": "🥜"
+     }
+    ]
+   },
+   "ask": "Spell all four picture words. Crossing words share a letter.",
+   "goal": "fish, pig, hen, nut. Spelling pig as peg puts an e in the square fish needs for its i, which is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#clue-pig"
+    },
+    {
+     "do": "click",
+     "target": "#key-p"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hen"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#clue-nut"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-u"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hen"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#clue-nut"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-u"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-pig"
+    },
+    {
+     "do": "click",
+     "target": "#key-p"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "bell",
+      "word": "bell",
+      "row": 0,
+      "col": 0,
+      "dir": "a",
+      "pic": "🔔"
+     },
+     {
+      "id": "leg",
+      "word": "leg",
+      "row": 0,
+      "col": 2,
+      "dir": "d",
+      "pic": "🦵"
+     },
+     {
+      "id": "egg",
+      "word": "egg",
+      "row": 1,
+      "col": 2,
+      "dir": "a",
+      "pic": "🥚"
+     }
+    ]
+   },
+   "ask": "Spell the three picture words. Listen for letters that come twice.",
+   "goal": "bell and egg each end with a double letter. Spelling bel and eg is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-bell"
+    },
+    {
+     "do": "click",
+     "target": "#key-b"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#clue-leg"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#clue-egg"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-bell"
+    },
+    {
+     "do": "click",
+     "target": "#key-b"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#clue-leg"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#clue-egg"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "knife",
+      "word": "knife",
+      "row": 1,
+      "col": 0,
+      "dir": "a",
+      "pic": "🔪"
+     },
+     {
+      "id": "knot",
+      "word": "knot",
+      "row": 1,
+      "col": 0,
+      "dir": "d",
+      "pic": "🪢"
+     },
+     {
+      "id": "fish",
+      "word": "fish",
+      "row": 1,
+      "col": 3,
+      "dir": "d",
+      "pic": "🐟"
+     }
+    ]
+   },
+   "ask": "Spell the picture words. Two of them start with a letter you do not hear.",
+   "goal": "knife and knot both start with a silent k. Writing nife and not is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-knife"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-knot"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-o"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-knife"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-knot"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-o"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "cake",
+      "word": "cake",
+      "row": 0,
+      "col": 0,
+      "dir": "a",
+      "pic": "🎂"
+     },
+     {
+      "id": "kite",
+      "word": "kite",
+      "row": 0,
+      "col": 2,
+      "dir": "d",
+      "pic": "🪁"
+     },
+     {
+      "id": "hat",
+      "word": "hat",
+      "row": 2,
+      "col": 0,
+      "dir": "a",
+      "pic": "🎩"
+     }
+    ]
+   },
+   "ask": "Spell the picture words. Some end with a letter you do not hear.",
+   "goal": "cake and kite each end in a silent e. Spelling cak and kit is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-cake"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-kite"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hat"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-cake"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#clue-kite"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hat"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ]
+  }
+ ]
+}
