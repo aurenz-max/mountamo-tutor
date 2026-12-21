@@ -1,0 +1,874 @@
+{
+ "id": "case-jars",
+ "title": "Case Jars",
+ "request": {
+  "topic": "Alphabet: capital and small letter partners",
+  "grade": "preschool to kindergarten",
+  "objective": "Match every lowercase letter to its uppercase partner, one letter group per problem (Letter Groups 1-4, LA001-03-A)"
+ },
+ "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry case-jars, written by Claude Code (no model call), USER 2026-12-21",
+ "program": "program.tsx",
+ "polish": [
+  "Built on the mailbox program shared with All-Letter Post and Vowel Sort, drawn as jars with the capital on the lid; small letters are printed parcels (params.words) and a basket takes a letter that has no jar on that problem."
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "each capital has one small partner",
+  "summary": "Post each small letter into the jar of its capital, one whole letter group per problem (S A T I P N; C K E H R M D; G O U L F B; J Z W V Y X Q), with a d decoy and a b d p q look-alike round, so all 26 letter pairs are matched."
+ },
+ "problems": [
+  {
+   "params": {
+    "boxes": [
+     "S",
+     "A",
+     "T",
+     "I",
+     "P",
+     "N"
+    ],
+    "parcels": [
+     {
+      "k": "l-s",
+      "e": "",
+      "name": "s"
+     },
+     {
+      "k": "l-a",
+      "e": "",
+      "name": "a"
+     },
+     {
+      "k": "l-t",
+      "e": "",
+      "name": "t"
+     },
+     {
+      "k": "l-i",
+      "e": "",
+      "name": "i"
+     },
+     {
+      "k": "l-p",
+      "e": "",
+      "name": "p"
+     },
+     {
+      "k": "l-n",
+      "e": "",
+      "name": "n"
+     }
+    ],
+    "goes": {
+     "l-s": "S",
+     "l-a": "A",
+     "l-t": "T",
+     "l-i": "I",
+     "l-p": "P",
+     "l-n": "N"
+    },
+    "words": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "ask": "Put each small letter in the jar of its big letter.",
+   "goal": "Every small letter is in its own capital's jar.",
+   "missIs": "Puts n in the I jar: both are a single upright stroke to a child who looks only at the stick.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-l-s"
+    },
+    {
+     "do": "click",
+     "target": "#box-S"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-a"
+    },
+    {
+     "do": "click",
+     "target": "#box-A"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-t"
+    },
+    {
+     "do": "click",
+     "target": "#box-T"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-i"
+    },
+    {
+     "do": "click",
+     "target": "#box-I"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-n"
+    },
+    {
+     "do": "click",
+     "target": "#box-N"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-s"
+    },
+    {
+     "do": "click",
+     "target": "#box-S"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-a"
+    },
+    {
+     "do": "click",
+     "target": "#box-A"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-t"
+    },
+    {
+     "do": "click",
+     "target": "#box-T"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-i"
+    },
+    {
+     "do": "click",
+     "target": "#box-I"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-n"
+    },
+    {
+     "do": "click",
+     "target": "#box-I"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "C",
+     "K",
+     "E",
+     "H",
+     "R",
+     "M",
+     "D"
+    ],
+    "parcels": [
+     {
+      "k": "l-c",
+      "e": "",
+      "name": "c"
+     },
+     {
+      "k": "l-k",
+      "e": "",
+      "name": "k"
+     },
+     {
+      "k": "l-e",
+      "e": "",
+      "name": "e"
+     },
+     {
+      "k": "l-h",
+      "e": "",
+      "name": "h"
+     },
+     {
+      "k": "l-r",
+      "e": "",
+      "name": "r"
+     },
+     {
+      "k": "l-m",
+      "e": "",
+      "name": "m"
+     },
+     {
+      "k": "l-d",
+      "e": "",
+      "name": "d"
+     }
+    ],
+    "goes": {
+     "l-c": "C",
+     "l-k": "K",
+     "l-e": "E",
+     "l-h": "H",
+     "l-r": "R",
+     "l-m": "M",
+     "l-d": "D"
+    },
+    "words": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "ask": "Put each small letter in the jar of its big letter.",
+   "goal": "Every small letter is in its own capital's jar.",
+   "missIs": "Puts h in the K jar: h and K both have a tall stick and a part to the right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-l-c"
+    },
+    {
+     "do": "click",
+     "target": "#box-C"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-k"
+    },
+    {
+     "do": "click",
+     "target": "#box-K"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-e"
+    },
+    {
+     "do": "click",
+     "target": "#box-E"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-h"
+    },
+    {
+     "do": "click",
+     "target": "#box-H"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-r"
+    },
+    {
+     "do": "click",
+     "target": "#box-R"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-m"
+    },
+    {
+     "do": "click",
+     "target": "#box-M"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-D"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-c"
+    },
+    {
+     "do": "click",
+     "target": "#box-C"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-k"
+    },
+    {
+     "do": "click",
+     "target": "#box-K"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-e"
+    },
+    {
+     "do": "click",
+     "target": "#box-E"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-h"
+    },
+    {
+     "do": "click",
+     "target": "#box-K"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-r"
+    },
+    {
+     "do": "click",
+     "target": "#box-R"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-m"
+    },
+    {
+     "do": "click",
+     "target": "#box-M"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-D"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "G",
+     "O",
+     "U",
+     "L",
+     "F",
+     "B"
+    ],
+    "parcels": [
+     {
+      "k": "l-g",
+      "e": "",
+      "name": "g"
+     },
+     {
+      "k": "l-o",
+      "e": "",
+      "name": "o"
+     },
+     {
+      "k": "l-u",
+      "e": "",
+      "name": "u"
+     },
+     {
+      "k": "l-l",
+      "e": "",
+      "name": "l"
+     },
+     {
+      "k": "l-f",
+      "e": "",
+      "name": "f"
+     },
+     {
+      "k": "l-b",
+      "e": "",
+      "name": "b"
+     },
+     {
+      "k": "l-d",
+      "e": "",
+      "name": "d"
+     }
+    ],
+    "goes": {
+     "l-g": "G",
+     "l-o": "O",
+     "l-u": "U",
+     "l-l": "L",
+     "l-f": "F",
+     "l-b": "B",
+     "l-d": "none"
+    },
+    "words": true,
+    "basket": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "ask": "Put each small letter in the jar of its big letter. A letter with no jar goes in the basket.",
+   "goal": "Every small letter is in its own capital's jar and the letters with no jar are in the basket.",
+   "missIs": "Puts d in the B jar: b and d are one shape turned, and it goes by the round part alone.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-l-g"
+    },
+    {
+     "do": "click",
+     "target": "#box-G"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-o"
+    },
+    {
+     "do": "click",
+     "target": "#box-O"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-u"
+    },
+    {
+     "do": "click",
+     "target": "#box-U"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-l"
+    },
+    {
+     "do": "click",
+     "target": "#box-L"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-f"
+    },
+    {
+     "do": "click",
+     "target": "#box-F"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-b"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-g"
+    },
+    {
+     "do": "click",
+     "target": "#box-G"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-o"
+    },
+    {
+     "do": "click",
+     "target": "#box-O"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-u"
+    },
+    {
+     "do": "click",
+     "target": "#box-U"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-l"
+    },
+    {
+     "do": "click",
+     "target": "#box-L"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-f"
+    },
+    {
+     "do": "click",
+     "target": "#box-F"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-b"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "J",
+     "Z",
+     "W",
+     "V",
+     "Y",
+     "X",
+     "Q"
+    ],
+    "parcels": [
+     {
+      "k": "l-j",
+      "e": "",
+      "name": "j"
+     },
+     {
+      "k": "l-z",
+      "e": "",
+      "name": "z"
+     },
+     {
+      "k": "l-w",
+      "e": "",
+      "name": "w"
+     },
+     {
+      "k": "l-v",
+      "e": "",
+      "name": "v"
+     },
+     {
+      "k": "l-y",
+      "e": "",
+      "name": "y"
+     },
+     {
+      "k": "l-x",
+      "e": "",
+      "name": "x"
+     },
+     {
+      "k": "l-q",
+      "e": "",
+      "name": "q"
+     }
+    ],
+    "goes": {
+     "l-j": "J",
+     "l-z": "Z",
+     "l-w": "W",
+     "l-v": "V",
+     "l-y": "Y",
+     "l-x": "X",
+     "l-q": "Q"
+    },
+    "words": true
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "ask": "Put each small letter in the jar of its big letter.",
+   "goal": "Every small letter is in its own capital's jar.",
+   "missIs": "Puts q in the Y jar: both have a tail under the line.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-l-j"
+    },
+    {
+     "do": "click",
+     "target": "#box-J"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-z"
+    },
+    {
+     "do": "click",
+     "target": "#box-Z"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-w"
+    },
+    {
+     "do": "click",
+     "target": "#box-W"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-v"
+    },
+    {
+     "do": "click",
+     "target": "#box-V"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-y"
+    },
+    {
+     "do": "click",
+     "target": "#box-Y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-x"
+    },
+    {
+     "do": "click",
+     "target": "#box-X"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-q"
+    },
+    {
+     "do": "click",
+     "target": "#box-Q"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-j"
+    },
+    {
+     "do": "click",
+     "target": "#box-J"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-z"
+    },
+    {
+     "do": "click",
+     "target": "#box-Z"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-w"
+    },
+    {
+     "do": "click",
+     "target": "#box-W"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-v"
+    },
+    {
+     "do": "click",
+     "target": "#box-V"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-y"
+    },
+    {
+     "do": "click",
+     "target": "#box-Y"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-x"
+    },
+    {
+     "do": "click",
+     "target": "#box-X"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-q"
+    },
+    {
+     "do": "click",
+     "target": "#box-Y"
+    }
+   ]
+  },
+  {
+   "params": {
+    "boxes": [
+     "B",
+     "D",
+     "P",
+     "Q"
+    ],
+    "parcels": [
+     {
+      "k": "l-b",
+      "e": "",
+      "name": "b"
+     },
+     {
+      "k": "l-d",
+      "e": "",
+      "name": "d"
+     },
+     {
+      "k": "l-p",
+      "e": "",
+      "name": "p"
+     },
+     {
+      "k": "l-q",
+      "e": "",
+      "name": "q"
+     },
+     {
+      "k": "l-g",
+      "e": "",
+      "name": "g"
+     }
+    ],
+    "goes": {
+     "l-b": "B",
+     "l-d": "D",
+     "l-p": "P",
+     "l-q": "Q",
+     "l-g": "none"
+    },
+    "words": true,
+    "basket": true
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "ask": "Put each small letter in the jar of its big letter. A letter with no jar goes in the basket.",
+   "goal": "Every small letter is in its own capital's jar and the letters with no jar are in the basket.",
+   "missIs": "Swaps b and d: one shape turned, picked by how it looks, not which way it faces.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-l-b"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-D"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-q"
+    },
+    {
+     "do": "click",
+     "target": "#box-Q"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-g"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parcel-l-b"
+    },
+    {
+     "do": "click",
+     "target": "#box-D"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-d"
+    },
+    {
+     "do": "click",
+     "target": "#box-B"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-p"
+    },
+    {
+     "do": "click",
+     "target": "#box-P"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-q"
+    },
+    {
+     "do": "click",
+     "target": "#box-Q"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-l-g"
+    },
+    {
+     "do": "click",
+     "target": "#basket"
+    }
+   ]
+  }
+ ]
+}

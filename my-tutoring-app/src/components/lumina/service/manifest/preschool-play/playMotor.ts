@@ -99,7 +99,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-is-alone': 'drag-to-choice', 'make-it-right': 'drag-to-choice', 'toy-map': 'drag-to-choice',
   'hide-by-color': 'drag-to-choice',
   // drag to a choice of places, several times over (sorting)
-  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice', 'all-letter-post': 'tap',
+  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice', 'all-letter-post': 'tap', 'case-jars': 'tap',
   'first-sound-basket': 'drag-to-choice', 'big-and-little-letters': 'drag-to-choice', 'letter-board': 'drag-to-choice', 'fire-truck-each': 'drag-to-choice',
   'bone-for-each-dog': 'drag-to-choice', 'hard-hats': 'drag-to-choice', 'big-bed-small-bed': 'drag-to-choice', 'three-bears-beds': 'drag-to-choice',
   'boat-or-truck': 'drag-to-choice', 'oops-move-it': 'drag-to-choice', 'dino-bedtime': 'drag-to-choice', 'sock-baskets': 'drag-to-choice',
