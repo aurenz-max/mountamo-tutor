@@ -329,6 +329,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Put a hen, a sunflower, a person and a butterfly in order from the youngest to the oldest. How living things grow, ready for kindergarten." },
   "five-senses": { title: "Five Senses", subject: "SCIENCE", strand: "Sorting and the world", tier: "ready-for-k",
     skill: "Pick the ears for a bell, the eyes for a rainbow, the nose for a flower, the hands for a soft cat, then two parts for popcorn. The five senses, ready for kindergarten." },
+  "grow-a-flower": { title: "Grow a Flower", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-3",
+    skill: "Hold a watering can and drag flower pots out of a dark shed into the sun until each plant grows and opens its flower, without flooding it. What plants need to grow, for a three-year-old." },
   "ice-pops": { title: "Ice Pops", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "Drag juice, a frozen water bowl and a melting snowman between a cold freezer and a sunny table and watch them freeze hard or melt runny. Melting and freezing, for a four-year-old." },
   "tree-through-the-year": { title: "Tree Through the Year", subject: "SCIENCE", strand: "Sorting and the world", tier: "ready-for-k",
