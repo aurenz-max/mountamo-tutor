@@ -1,896 +1,704 @@
 {
- "id": "all-letter-post",
- "title": "All-Letter Post",
- "request": {
-  "topic": "Letter sounds: every letter of the alphabet",
-  "grade": "preschool to kindergarten",
-  "objective": "Post picture parcels into the mailbox of the letter that makes each word's first sound, one whole letter group per problem (Letter-Sound Groups 1-4, LA001-03-B)"
- },
- "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry all-letter-post, written by Claude Code (no model call), USER 2026-12-21",
- "program": "program.tsx",
- "polish": [
-  "Built on Letter Post's program, widened to 7 boxes and 14 parcels so a whole letter group fits on one screen; a box takes a list when two letters are right (c and k for cat and kite); a tap on a parcel says its name.",
-  "x is not posted: no common picture word starts with the x sound. The short-vowel canvases spell six, fox and box.",
-  "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order."
- ],
- "serves": {
-  "grades": [
-   "PK",
-   "K"
+  "id": "all-letter-post",
+  "title": "All-Letter Post",
+  "request": {
+    "topic": "Letter sounds: every letter of the alphabet",
+    "grade": "preschool to kindergarten",
+    "objective": "Post picture parcels into the mailbox of the letter that makes each word's first sound, one whole letter group per problem (Letter-Sound Groups 1-4, LA001-03-B)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry all-letter-post, written by Claude Code (no model call), USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "Built on Letter Post's program, widened to 7 boxes and 14 parcels so a whole letter group fits on one screen; a box takes a list when two letters are right (c and k for cat and kite); a tap on a parcel says its name.",
+    "x is not posted: no common picture word starts with the x sound. The short-vowel canvases spell six, fox and box.",
+    "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order.",
+    "Eval heal 12-21 (PK probes): the preschool form (params.pk): drag a parcel onto a box, a tap says its name, parcels 72px, no title or caption, a posted parcel stays put (Start over undoes), as in Letter Board."
   ],
-  "subject": "LANGUAGE_ARTS",
-  "action": [
-   "sort"
-  ],
-  "mechanism": "a letter stands for a first sound",
-  "summary": "Post picture parcels into mailboxes by the letter of their first sound, one whole letter group per problem (s a t i p n; c k e h r m d; g o u l f b; j z w v y qu), then b d p g look-alikes, so every letter sound but x is practised."
- },
- "problems": [
-  {
-   "params": {
-    "boxes": [
-     "s",
-     "a",
-     "t",
-     "i",
-     "p",
-     "n"
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
     ],
-    "parcels": [
-     {
-      "k": "ant",
-      "e": "🐜",
-      "name": "ant"
-     },
-     {
-      "k": "igloo",
-      "e": "🛖",
-      "name": "igloo"
-     },
-     {
-      "k": "sun",
-      "e": "☀️",
-      "name": "sun"
-     },
-     {
-      "k": "nest",
-      "e": "🪺",
-      "name": "nest"
-     },
-     {
-      "k": "tent",
-      "e": "⛺",
-      "name": "tent"
-     },
-     {
-      "k": "pig",
-      "e": "🐷",
-      "name": "pig"
-     }
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
     ],
-    "goes": {
-     "sun": "s",
-     "ant": "a",
-     "tent": "t",
-     "igloo": "i",
-     "pig": "p",
-     "nest": "n"
-    }
-   },
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   },
-   "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "Each picture is in the box of its first letter: sun s, ant a, tent t, igloo i, pig p, nest n.",
-   "missIs": "Posts tent in n: goes by the last sound, not the first.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#parcel-ant"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-igloo"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-sun"
-    },
-    {
-     "do": "click",
-     "target": "#box-s"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-nest"
-    },
-    {
-     "do": "click",
-     "target": "#box-n"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-tent"
-    },
-    {
-     "do": "click",
-     "target": "#box-t"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pig"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-ant"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-igloo"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-sun"
-    },
-    {
-     "do": "click",
-     "target": "#box-s"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-nest"
-    },
-    {
-     "do": "click",
-     "target": "#box-n"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-tent"
-    },
-    {
-     "do": "click",
-     "target": "#box-n"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pig"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    }
-   ]
+    "mechanism": "a letter stands for a first sound",
+    "summary": "Post picture parcels into mailboxes by the letter of their first sound, one whole letter group per problem (s a t i p n; c k e h r m d; g o u l f b; j z w v y qu), then b d p g look-alikes, so every letter sound but x is practised."
   },
-  {
-   "params": {
-    "boxes": [
-     "c",
-     "k",
-     "e",
-     "h",
-     "r",
-     "m",
-     "d"
-    ],
-    "parcels": [
-     {
-      "k": "rabbit",
-      "e": "🐰",
-      "name": "rabbit"
-     },
-     {
-      "k": "egg",
-      "e": "🥚",
-      "name": "egg"
-     },
-     {
-      "k": "moon",
-      "e": "🌙",
-      "name": "moon"
-     },
-     {
-      "k": "cat",
-      "e": "🐱",
-      "name": "cat"
-     },
-     {
-      "k": "duck",
-      "e": "🦆",
-      "name": "duck"
-     },
-     {
-      "k": "kite",
-      "e": "🪁",
-      "name": "kite"
-     },
-     {
-      "k": "hat",
-      "e": "🎩",
-      "name": "hat"
-     }
-    ],
-    "goes": {
-     "cat": [
-      "c",
-      "k"
-     ],
-     "kite": [
-      "k",
-      "c"
-     ],
-     "egg": "e",
-     "hat": "h",
-     "rabbit": "r",
-     "moon": "m",
-     "duck": "d"
+  "problems": [
+    {
+      "params": {
+        "boxes": [
+          "s",
+          "a",
+          "t",
+          "i",
+          "p",
+          "n"
+        ],
+        "parcels": [
+          {
+            "k": "ant",
+            "e": "🐜",
+            "name": "ant"
+          },
+          {
+            "k": "igloo",
+            "e": "🛖",
+            "name": "igloo"
+          },
+          {
+            "k": "sun",
+            "e": "☀️",
+            "name": "sun"
+          },
+          {
+            "k": "nest",
+            "e": "🪺",
+            "name": "nest"
+          },
+          {
+            "k": "tent",
+            "e": "⛺",
+            "name": "tent"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          }
+        ],
+        "goes": {
+          "sun": "s",
+          "ant": "a",
+          "tent": "t",
+          "igloo": "i",
+          "pig": "p",
+          "nest": "n"
+        },
+        "pk": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+      "goal": "Each picture is in the box of its first letter: sun s, ant a, tent t, igloo i, pig p, nest n.",
+      "missIs": "Posts tent in n: goes by the last sound, not the first.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#parcel-ant",
+          "to": "#box-a"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-igloo",
+          "to": "#box-i"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-sun",
+          "to": "#box-s"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-nest",
+          "to": "#box-n"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-tent",
+          "to": "#box-t"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-pig",
+          "to": "#box-p"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#parcel-ant",
+          "to": "#box-a"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-igloo",
+          "to": "#box-i"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-sun",
+          "to": "#box-s"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-nest",
+          "to": "#box-n"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-tent",
+          "to": "#box-n"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-pig",
+          "to": "#box-p"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "c",
+          "k",
+          "e",
+          "h",
+          "r",
+          "m",
+          "d"
+        ],
+        "parcels": [
+          {
+            "k": "rabbit",
+            "e": "🐰",
+            "name": "rabbit"
+          },
+          {
+            "k": "egg",
+            "e": "🥚",
+            "name": "egg"
+          },
+          {
+            "k": "moon",
+            "e": "🌙",
+            "name": "moon"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          },
+          {
+            "k": "duck",
+            "e": "🦆",
+            "name": "duck"
+          },
+          {
+            "k": "kite",
+            "e": "🪁",
+            "name": "kite"
+          },
+          {
+            "k": "hat",
+            "e": "🎩",
+            "name": "hat"
+          }
+        ],
+        "goes": {
+          "cat": [
+            "c",
+            "k"
+          ],
+          "kite": [
+            "k",
+            "c"
+          ],
+          "egg": "e",
+          "hat": "h",
+          "rabbit": "r",
+          "moon": "m",
+          "duck": "d"
+        },
+        "pk": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+      "goal": "egg e, hat h, rabbit r, moon m, duck d; cat and kite in c or k (both make the /k/ sound).",
+      "missIs": "Posts hat in e: hears the letter name \"aitch\" and not its sound.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#parcel-rabbit",
+          "to": "#box-r"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-egg",
+          "to": "#box-e"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-moon",
+          "to": "#box-m"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-cat",
+          "to": "#box-c"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-duck",
+          "to": "#box-d"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-kite",
+          "to": "#box-k"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-hat",
+          "to": "#box-h"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#parcel-rabbit",
+          "to": "#box-r"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-egg",
+          "to": "#box-e"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-moon",
+          "to": "#box-m"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-cat",
+          "to": "#box-c"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-duck",
+          "to": "#box-d"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-kite",
+          "to": "#box-k"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-hat",
+          "to": "#box-e"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "g",
+          "o",
+          "u",
+          "l",
+          "f",
+          "b"
+        ],
+        "parcels": [
+          {
+            "k": "fish",
+            "e": "🐟",
+            "name": "fish"
+          },
+          {
+            "k": "umbrella",
+            "e": "☂️",
+            "name": "umbrella"
+          },
+          {
+            "k": "goat",
+            "e": "🐐",
+            "name": "goat"
+          },
+          {
+            "k": "ball",
+            "e": "⚽",
+            "name": "ball"
+          },
+          {
+            "k": "lion",
+            "e": "🦁",
+            "name": "lion"
+          },
+          {
+            "k": "octopus",
+            "e": "🐙",
+            "name": "octopus"
+          }
+        ],
+        "goes": {
+          "goat": "g",
+          "octopus": "o",
+          "umbrella": "u",
+          "lion": "l",
+          "fish": "f",
+          "ball": "b"
+        },
+        "pk": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+      "goal": "goat g, octopus o, umbrella u, lion l, fish f, ball b.",
+      "missIs": "Posts umbrella in o: mixes up the short o and short u sounds.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#parcel-fish",
+          "to": "#box-f"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-umbrella",
+          "to": "#box-u"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-goat",
+          "to": "#box-g"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-ball",
+          "to": "#box-b"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-lion",
+          "to": "#box-l"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-octopus",
+          "to": "#box-o"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#parcel-fish",
+          "to": "#box-f"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-umbrella",
+          "to": "#box-o"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-goat",
+          "to": "#box-g"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-ball",
+          "to": "#box-b"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-lion",
+          "to": "#box-l"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-octopus",
+          "to": "#box-o"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "j",
+          "z",
+          "w",
+          "v",
+          "y",
+          "qu"
+        ],
+        "parcels": [
+          {
+            "k": "zebra",
+            "e": "🦓",
+            "name": "zebra"
+          },
+          {
+            "k": "van",
+            "e": "🚐",
+            "name": "van"
+          },
+          {
+            "k": "queen",
+            "e": "👸",
+            "name": "queen"
+          },
+          {
+            "k": "web",
+            "e": "🕸️",
+            "name": "web"
+          },
+          {
+            "k": "jam",
+            "e": "🍓",
+            "name": "jam"
+          },
+          {
+            "k": "yoyo",
+            "e": "🪀",
+            "name": "yo-yo"
+          }
+        ],
+        "goes": {
+          "jam": "j",
+          "zebra": "z",
+          "web": "w",
+          "van": "v",
+          "yoyo": "y",
+          "queen": "qu"
+        },
+        "pk": true
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+      "goal": "jam j, zebra z, web w, van v, yo-yo y, queen qu.",
+      "missIs": "Posts web in y: the name of w (\"double-u\") starts like yo-yo, so it goes by the letter name.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#parcel-zebra",
+          "to": "#box-z"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-van",
+          "to": "#box-v"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-queen",
+          "to": "#box-qu"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-web",
+          "to": "#box-w"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-jam",
+          "to": "#box-j"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-yoyo",
+          "to": "#box-y"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#parcel-zebra",
+          "to": "#box-z"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-van",
+          "to": "#box-v"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-queen",
+          "to": "#box-qu"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-web",
+          "to": "#box-y"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-jam",
+          "to": "#box-j"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-yoyo",
+          "to": "#box-y"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "b",
+          "d",
+          "p",
+          "g"
+        ],
+        "parcels": [
+          {
+            "k": "pen",
+            "e": "🖊️",
+            "name": "pen"
+          },
+          {
+            "k": "pear",
+            "e": "🍐",
+            "name": "pear"
+          },
+          {
+            "k": "bed",
+            "e": "🛏️",
+            "name": "bed"
+          },
+          {
+            "k": "bee",
+            "e": "🐝",
+            "name": "bee"
+          },
+          {
+            "k": "gum",
+            "e": "🍬",
+            "name": "gum"
+          },
+          {
+            "k": "dog",
+            "e": "🐶",
+            "name": "dog"
+          },
+          {
+            "k": "gift",
+            "e": "🎁",
+            "name": "gift"
+          },
+          {
+            "k": "door",
+            "e": "🚪",
+            "name": "door"
+          }
+        ],
+        "goes": {
+          "bed": "b",
+          "dog": "d",
+          "pen": "p",
+          "gum": "g",
+          "bee": "b",
+          "door": "d",
+          "pear": "p",
+          "gift": "g"
+        },
+        "pk": true
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
+      "goal": "bed and bee in b, dog and door in d, pen and pear in p, gum and gift in g.",
+      "missIs": "Posts door in b: b and d are one shape turned, and it picks by the look of the letter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#parcel-pen",
+          "to": "#box-p"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-pear",
+          "to": "#box-p"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-bed",
+          "to": "#box-b"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-bee",
+          "to": "#box-b"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-gum",
+          "to": "#box-g"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-dog",
+          "to": "#box-d"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-gift",
+          "to": "#box-g"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-door",
+          "to": "#box-d"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#parcel-pen",
+          "to": "#box-p"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-pear",
+          "to": "#box-p"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-bed",
+          "to": "#box-b"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-bee",
+          "to": "#box-b"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-gum",
+          "to": "#box-g"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-dog",
+          "to": "#box-d"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-gift",
+          "to": "#box-g"
+        },
+        {
+          "do": "drag",
+          "target": "#parcel-door",
+          "to": "#box-b"
+        }
+      ]
     }
-   },
-   "demand": {
-    "support": "shown",
-    "case": "varied"
-   },
-   "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "egg e, hat h, rabbit r, moon m, duck d; cat and kite in c or k (both make the /k/ sound).",
-   "missIs": "Posts hat in e: hears the letter name \"aitch\" and not its sound.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#parcel-rabbit"
-    },
-    {
-     "do": "click",
-     "target": "#box-r"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-egg"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-moon"
-    },
-    {
-     "do": "click",
-     "target": "#box-m"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-cat"
-    },
-    {
-     "do": "click",
-     "target": "#box-c"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-duck"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kite"
-    },
-    {
-     "do": "click",
-     "target": "#box-k"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-hat"
-    },
-    {
-     "do": "click",
-     "target": "#box-h"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-rabbit"
-    },
-    {
-     "do": "click",
-     "target": "#box-r"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-egg"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-moon"
-    },
-    {
-     "do": "click",
-     "target": "#box-m"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-cat"
-    },
-    {
-     "do": "click",
-     "target": "#box-c"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-duck"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kite"
-    },
-    {
-     "do": "click",
-     "target": "#box-k"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-hat"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    }
-   ]
-  },
-  {
-   "params": {
-    "boxes": [
-     "g",
-     "o",
-     "u",
-     "l",
-     "f",
-     "b"
-    ],
-    "parcels": [
-     {
-      "k": "fish",
-      "e": "🐟",
-      "name": "fish"
-     },
-     {
-      "k": "umbrella",
-      "e": "☂️",
-      "name": "umbrella"
-     },
-     {
-      "k": "goat",
-      "e": "🐐",
-      "name": "goat"
-     },
-     {
-      "k": "ball",
-      "e": "⚽",
-      "name": "ball"
-     },
-     {
-      "k": "lion",
-      "e": "🦁",
-      "name": "lion"
-     },
-     {
-      "k": "octopus",
-      "e": "🐙",
-      "name": "octopus"
-     }
-    ],
-    "goes": {
-     "goat": "g",
-     "octopus": "o",
-     "umbrella": "u",
-     "lion": "l",
-     "fish": "f",
-     "ball": "b"
-    }
-   },
-   "demand": {
-    "support": "shown",
-    "case": "varied"
-   },
-   "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "goat g, octopus o, umbrella u, lion l, fish f, ball b.",
-   "missIs": "Posts umbrella in o: mixes up the short o and short u sounds.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#parcel-fish"
-    },
-    {
-     "do": "click",
-     "target": "#box-f"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-umbrella"
-    },
-    {
-     "do": "click",
-     "target": "#box-u"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-goat"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-ball"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-lion"
-    },
-    {
-     "do": "click",
-     "target": "#box-l"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-octopus"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-fish"
-    },
-    {
-     "do": "click",
-     "target": "#box-f"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-umbrella"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-goat"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-ball"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-lion"
-    },
-    {
-     "do": "click",
-     "target": "#box-l"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-octopus"
-    },
-    {
-     "do": "click",
-     "target": "#box-o"
-    }
-   ]
-  },
-  {
-   "params": {
-    "boxes": [
-     "j",
-     "z",
-     "w",
-     "v",
-     "y",
-     "qu"
-    ],
-    "parcels": [
-     {
-      "k": "zebra",
-      "e": "🦓",
-      "name": "zebra"
-     },
-     {
-      "k": "van",
-      "e": "🚐",
-      "name": "van"
-     },
-     {
-      "k": "queen",
-      "e": "👸",
-      "name": "queen"
-     },
-     {
-      "k": "web",
-      "e": "🕸️",
-      "name": "web"
-     },
-     {
-      "k": "jam",
-      "e": "🍓",
-      "name": "jam"
-     },
-     {
-      "k": "yoyo",
-      "e": "🪀",
-      "name": "yo-yo"
-     }
-    ],
-    "goes": {
-     "jam": "j",
-     "zebra": "z",
-     "web": "w",
-     "van": "v",
-     "yoyo": "y",
-     "queen": "qu"
-    }
-   },
-   "demand": {
-    "support": "shown",
-    "case": "tempting"
-   },
-   "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "jam j, zebra z, web w, van v, yo-yo y, queen qu.",
-   "missIs": "Posts web in y: the name of w (\"double-u\") starts like yo-yo, so it goes by the letter name.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#parcel-zebra"
-    },
-    {
-     "do": "click",
-     "target": "#box-z"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-van"
-    },
-    {
-     "do": "click",
-     "target": "#box-v"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-queen"
-    },
-    {
-     "do": "click",
-     "target": "#box-qu"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-web"
-    },
-    {
-     "do": "click",
-     "target": "#box-w"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-jam"
-    },
-    {
-     "do": "click",
-     "target": "#box-j"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-yoyo"
-    },
-    {
-     "do": "click",
-     "target": "#box-y"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-zebra"
-    },
-    {
-     "do": "click",
-     "target": "#box-z"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-van"
-    },
-    {
-     "do": "click",
-     "target": "#box-v"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-queen"
-    },
-    {
-     "do": "click",
-     "target": "#box-qu"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-web"
-    },
-    {
-     "do": "click",
-     "target": "#box-y"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-jam"
-    },
-    {
-     "do": "click",
-     "target": "#box-j"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-yoyo"
-    },
-    {
-     "do": "click",
-     "target": "#box-y"
-    }
-   ]
-  },
-  {
-   "params": {
-    "boxes": [
-     "b",
-     "d",
-     "p",
-     "g"
-    ],
-    "parcels": [
-     {
-      "k": "pen",
-      "e": "🖊️",
-      "name": "pen"
-     },
-     {
-      "k": "pear",
-      "e": "🍐",
-      "name": "pear"
-     },
-     {
-      "k": "bed",
-      "e": "🛏️",
-      "name": "bed"
-     },
-     {
-      "k": "bee",
-      "e": "🐝",
-      "name": "bee"
-     },
-     {
-      "k": "gum",
-      "e": "🍬",
-      "name": "gum"
-     },
-     {
-      "k": "dog",
-      "e": "🐶",
-      "name": "dog"
-     },
-     {
-      "k": "gift",
-      "e": "🎁",
-      "name": "gift"
-     },
-     {
-      "k": "door",
-      "e": "🚪",
-      "name": "door"
-     }
-    ],
-    "goes": {
-     "bed": "b",
-     "dog": "d",
-     "pen": "p",
-     "gum": "g",
-     "bee": "b",
-     "door": "d",
-     "pear": "p",
-     "gift": "g"
-    }
-   },
-   "demand": {
-    "support": "none",
-    "case": "tempting"
-   },
-   "ask": "Say each picture to yourself. Post it in the box of the letter that makes its first sound.",
-   "goal": "bed and bee in b, dog and door in d, pen and pear in p, gum and gift in g.",
-   "missIs": "Posts door in b: b and d are one shape turned, and it picks by the look of the letter.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#parcel-pen"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pear"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bed"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bee"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-gum"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-gift"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-door"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#parcel-pen"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pear"
-    },
-    {
-     "do": "click",
-     "target": "#box-p"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bed"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-bee"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-gum"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-dog"
-    },
-    {
-     "do": "click",
-     "target": "#box-d"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-gift"
-    },
-    {
-     "do": "click",
-     "target": "#box-g"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-door"
-    },
-    {
-     "do": "click",
-     "target": "#box-b"
-    }
-   ]
-  }
- ]
+  ]
 }

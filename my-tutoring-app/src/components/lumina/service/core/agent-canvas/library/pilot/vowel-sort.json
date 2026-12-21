@@ -165,30 +165,30 @@
       "name": "pig"
      },
      {
-      "k": "bag",
-      "e": "👜",
-      "name": "bag"
+      "k": "bat",
+      "e": "🦇",
+      "name": "bat"
      },
      {
-      "k": "cab",
-      "e": "🚕",
-      "name": "cab"
+      "k": "lip",
+      "e": "👄",
+      "name": "lip"
      },
      {
-      "k": "kid",
-      "e": "🧒",
-      "name": "kid"
+      "k": "ram",
+      "e": "🐏",
+      "name": "ram"
      }
     ],
     "goes": {
-     "cab": "a",
-     "kid": "i",
-     "bag": "a",
-     "pig": "i"
+     "pig": "i",
+     "bat": "a",
+     "lip": "i",
+     "ram": "a"
     }
    },
    "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-   "goal": "cab and bag in a, kid and pig in i.",
+   "goal": "a: bat, ram; i: pig, lip.",
    "proof": [
     {
      "do": "click",
@@ -200,7 +200,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-bag"
+     "target": "#parcel-bat"
     },
     {
      "do": "click",
@@ -208,19 +208,19 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cab"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kid"
+     "target": "#parcel-lip"
     },
     {
      "do": "click",
      "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-ram"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
     }
    ],
    "miss": [
@@ -234,7 +234,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-bag"
+     "target": "#parcel-bat"
     },
     {
      "do": "click",
@@ -242,7 +242,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-cab"
+     "target": "#parcel-lip"
     },
     {
      "do": "click",
@@ -250,7 +250,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-kid"
+     "target": "#parcel-ram"
     },
     {
      "do": "click",
@@ -259,16 +259,16 @@
    ],
    "scene": {
     "boxes": "box a: empty; box i: empty",
-    "inTheSack": "pig, bag, cab, kid",
+    "inTheSack": "pig, bat, lip, ram",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box a: bag, cab; box i: pig, kid",
+    "boxes": "box a: bat, ram; box i: pig, lip",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box a: bag, cab, kid; box i: pig",
+    "boxes": "box a: bat, lip, ram; box i: pig",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -294,19 +294,19 @@
     ],
     "parcels": [
      {
-      "k": "pin",
-      "e": "📌",
-      "name": "pin"
+      "k": "six",
+      "e": "6️⃣",
+      "name": "six"
      },
      {
       "k": "bug",
-      "e": "🐛",
+      "e": "🐞",
       "name": "bug"
      },
      {
-      "k": "pan",
-      "e": "🍳",
-      "name": "pan"
+      "k": "map",
+      "e": "🗺️",
+      "name": "map"
      },
      {
       "k": "bus",
@@ -314,9 +314,9 @@
       "name": "bus"
      },
      {
-      "k": "bag",
-      "e": "👜",
-      "name": "bag"
+      "k": "van",
+      "e": "🚐",
+      "name": "van"
      },
      {
       "k": "hat",
@@ -325,20 +325,20 @@
      }
     ],
     "goes": {
-     "bag": "a",
+     "six": "i",
      "bug": "u",
-     "pin": "i",
-     "pan": "a",
+     "map": "a",
      "bus": "u",
+     "van": "a",
      "hat": "a"
     }
    },
    "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-   "goal": "bag, pan and hat in a; pin in i; bug and bus in u.",
+   "goal": "a: map, van, hat; i: six; u: bug, bus.",
    "proof": [
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-six"
     },
     {
      "do": "click",
@@ -354,7 +354,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pan"
+     "target": "#parcel-map"
     },
     {
      "do": "click",
@@ -370,7 +370,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-bag"
+     "target": "#parcel-van"
     },
     {
      "do": "click",
@@ -388,7 +388,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-six"
     },
     {
      "do": "click",
@@ -400,11 +400,11 @@
     },
     {
      "do": "click",
-     "target": "#box-a"
+     "target": "#box-u"
     },
     {
      "do": "click",
-     "target": "#parcel-pan"
+     "target": "#parcel-map"
     },
     {
      "do": "click",
@@ -416,11 +416,11 @@
     },
     {
      "do": "click",
-     "target": "#box-u"
+     "target": "#box-a"
     },
     {
      "do": "click",
-     "target": "#parcel-bag"
+     "target": "#parcel-van"
     },
     {
      "do": "click",
@@ -437,16 +437,16 @@
    ],
    "scene": {
     "boxes": "box a: empty; box i: empty; box u: empty",
-    "inTheSack": "pin, bug, pan, bus, bag, hat",
+    "inTheSack": "six, bug, map, bus, van, hat",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box a: pan, bag, hat; box i: pin; box u: bug, bus",
+    "boxes": "box a: map, van, hat; box i: six; box u: bug, bus",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box a: bug, pan, bag, hat; box i: pin; box u: bus",
+    "boxes": "box a: map, bus, van, hat; box i: six; box u: bug",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -480,7 +480,7 @@
      },
      {
       "k": "bug",
-      "e": "🐛",
+      "e": "🐞",
       "name": "bug"
      },
      {
@@ -489,14 +489,14 @@
       "name": "bed"
      },
      {
-      "k": "hen",
-      "e": "🐔",
-      "name": "hen"
+      "k": "ten",
+      "e": "🔟",
+      "name": "ten"
      },
      {
-      "k": "mop",
-      "e": "🧹",
-      "name": "mop"
+      "k": "box",
+      "e": "📦",
+      "name": "box"
      },
      {
       "k": "cat",
@@ -510,17 +510,17 @@
      }
     ],
     "goes": {
-     "cat": "a",
-     "bed": "e",
      "pig": "i",
-     "dog": "o",
      "bug": "u",
-     "hen": "e",
-     "mop": "o"
+     "bed": "e",
+     "ten": "e",
+     "box": "o",
+     "cat": "a",
+     "dog": "o"
     }
    },
    "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-   "goal": "cat a; bed and hen e; pig i; dog and mop o; bug u.",
+   "goal": "a: cat; e: bed, ten; i: pig; o: box, dog; u: bug.",
    "proof": [
     {
      "do": "click",
@@ -548,7 +548,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-hen"
+     "target": "#parcel-ten"
     },
     {
      "do": "click",
@@ -556,7 +556,7 @@
     },
     {
      "do": "click",
-     "target": "#parcel-mop"
+     "target": "#parcel-box"
     },
     {
      "do": "click",
@@ -602,19 +602,19 @@
     },
     {
      "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-hen"
-    },
-    {
-     "do": "click",
      "target": "#box-e"
     },
     {
      "do": "click",
-     "target": "#parcel-mop"
+     "target": "#parcel-ten"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-box"
     },
     {
      "do": "click",
@@ -639,16 +639,16 @@
    ],
    "scene": {
     "boxes": "box a: empty; box e: empty; box i: empty; box o: empty; box u: empty",
-    "inTheSack": "pig, bug, bed, hen, mop, cat, dog",
+    "inTheSack": "pig, bug, bed, ten, box, cat, dog",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box a: cat; box e: bed, hen; box i: pig; box o: mop, dog; box u: bug",
+    "boxes": "box a: cat; box e: bed, ten; box i: pig; box o: box, dog; box u: bug",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box a: cat; box e: hen; box i: pig, bed; box o: mop, dog; box u: bug",
+    "boxes": "box a: cat; box e: bed; box i: pig, ten; box o: box, dog; box u: bug",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
@@ -676,60 +676,68 @@
     ],
     "parcels": [
      {
+      "k": "net",
+      "e": "🥅",
+      "name": "net"
+     },
+     {
       "k": "leg",
       "e": "🦵",
       "name": "leg"
      },
      {
+      "k": "lip",
+      "e": "👄",
+      "name": "lip"
+     },
+     {
+      "k": "six",
+      "e": "6️⃣",
+      "name": "six"
+     },
+     {
+      "k": "sun",
+      "e": "☀️",
+      "name": "sun"
+     },
+     {
+      "k": "cup",
+      "e": "☕",
+      "name": "cup"
+     },
+     {
+      "k": "map",
+      "e": "🗺️",
+      "name": "map"
+     },
+     {
       "k": "fox",
       "e": "🦊",
       "name": "fox"
-     },
-     {
-      "k": "web",
-      "e": "🕸️",
-      "name": "web"
-     },
-     {
-      "k": "nut",
-      "e": "🥜",
-      "name": "nut"
-     },
-     {
-      "k": "pin",
-      "e": "📌",
-      "name": "pin"
-     },
-     {
-      "k": "sax",
-      "e": "🎷",
-      "name": "sax"
-     },
-     {
-      "k": "kid",
-      "e": "🧒",
-      "name": "kid"
-     },
-     {
-      "k": "cab",
-      "e": "🚕",
-      "name": "cab"
      }
     ],
     "goes": {
-     "cab": "a",
-     "web": "e",
-     "kid": "i",
-     "fox": "o",
-     "nut": "u",
+     "net": "e",
      "leg": "e",
-     "sax": "a",
-     "pin": "i"
+     "lip": "i",
+     "six": "i",
+     "sun": "u",
+     "cup": "u",
+     "map": "a",
+     "fox": "o"
     }
    },
    "ask": "Say each picture to yourself. Post it in the box of its middle sound.",
-   "goal": "cab and sax in a; web and leg in e; kid and pin in i; fox o; nut u.",
+   "goal": "a: map; e: net, leg; i: lip, six; o: fox; u: sun, cup.",
    "proof": [
+    {
+     "do": "click",
+     "target": "#parcel-net"
+    },
+    {
+     "do": "click",
+     "target": "#box-e"
+    },
     {
      "do": "click",
      "target": "#parcel-leg"
@@ -740,23 +748,23 @@
     },
     {
      "do": "click",
-     "target": "#parcel-fox"
+     "target": "#parcel-lip"
     },
     {
      "do": "click",
-     "target": "#box-o"
+     "target": "#box-i"
     },
     {
      "do": "click",
-     "target": "#parcel-web"
+     "target": "#parcel-six"
     },
     {
      "do": "click",
-     "target": "#box-e"
+     "target": "#box-i"
     },
     {
      "do": "click",
-     "target": "#parcel-nut"
+     "target": "#parcel-sun"
     },
     {
      "do": "click",
@@ -764,45 +772,85 @@
     },
     {
      "do": "click",
-     "target": "#parcel-pin"
+     "target": "#parcel-cup"
     },
     {
      "do": "click",
-     "target": "#box-i"
+     "target": "#box-u"
     },
     {
      "do": "click",
-     "target": "#parcel-sax"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kid"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-cab"
+     "target": "#parcel-map"
     },
     {
      "do": "click",
      "target": "#box-a"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-fox"
+    },
+    {
+     "do": "click",
+     "target": "#box-o"
     }
    ],
    "miss": [
     {
      "do": "click",
-     "target": "#parcel-leg"
+     "target": "#parcel-net"
     },
     {
      "do": "click",
      "target": "#box-e"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-leg"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-lip"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-six"
+    },
+    {
+     "do": "click",
+     "target": "#box-i"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-sun"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-cup"
+    },
+    {
+     "do": "click",
+     "target": "#box-u"
+    },
+    {
+     "do": "click",
+     "target": "#parcel-map"
+    },
+    {
+     "do": "click",
+     "target": "#box-a"
     },
     {
      "do": "click",
@@ -811,68 +859,20 @@
     {
      "do": "click",
      "target": "#box-o"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-web"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-nut"
-    },
-    {
-     "do": "click",
-     "target": "#box-u"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-pin"
-    },
-    {
-     "do": "click",
-     "target": "#box-e"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-sax"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-kid"
-    },
-    {
-     "do": "click",
-     "target": "#box-i"
-    },
-    {
-     "do": "click",
-     "target": "#parcel-cab"
-    },
-    {
-     "do": "click",
-     "target": "#box-a"
     }
    ],
    "scene": {
     "boxes": "box a: empty; box e: empty; box i: empty; box o: empty; box u: empty",
-    "inTheSack": "leg, fox, web, nut, pin, sax, kid, cab",
+    "inTheSack": "net, leg, lip, six, sun, cup, map, fox",
     "parcelsShow": "pictures"
    },
    "proofScene": {
-    "boxes": "box a: sax, cab; box e: leg, web; box i: pin, kid; box o: fox; box u: nut",
+    "boxes": "box a: map; box e: net, leg; box i: lip, six; box o: fox; box u: sun, cup",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },
    "missScene": {
-    "boxes": "box a: sax, cab; box e: leg, web, pin; box i: kid; box o: fox; box u: nut",
+    "boxes": "box a: map; box e: net; box i: leg, lip, six; box o: fox; box u: sun, cup",
     "inTheSack": "nothing",
     "parcelsShow": "pictures"
    },

@@ -9,7 +9,8 @@
  "from": "qa/canvas/hopper entry short-a-words (la-k:...v409wkeud), written by Claude Code (no model call) on the word ladder's shared letter mat, USER 2026-12-21",
  "program": "program.tsx",
  "polish": [
-  "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant (qu is left to all-letter-post: the mat holds one letter per place)."
+  "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant but q and y (qu is left to all-letter-post: the mat holds one letter per place).",
+  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, ram, hat, bat, dog, hot, ten and lip; bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
  ],
  "serves": {
   "grades": [
@@ -21,7 +22,7 @@
    "build"
   ],
   "mechanism": "short a in the middle of a CVC word",
-  "summary": "Spell three-letter words with the short a sound (van, jam, cab, rat, yam) by dragging letter tiles onto a word mat: first the middle a is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
+  "summary": "Spell three-letter words with the short a sound (van, map, hat, ram, bat) by dragging letter tiles onto a word mat: first the middle a is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
  },
  "problems": [
   {
@@ -70,10 +71,10 @@
    "params": {
     "want": {
      "pictures": [
-      "jam"
+      "map"
      ]
     },
-    "letters": "jma",
+    "letters": "pma",
     "frame": "___"
    },
    "demand": {
@@ -81,11 +82,11 @@
     "case": "familiar"
    },
    "ask": "Make the picture's word.",
-   "goal": "The mat reads jam.",
+   "goal": "The mat reads map.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-j",
+     "target": "#bin-m",
      "to": "#c0-0"
     },
     {
@@ -95,14 +96,14 @@
     },
     {
      "do": "drag",
-     "target": "#bin-m",
+     "target": "#bin-p",
      "to": "#c2-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-m",
+     "target": "#bin-p",
      "to": "#c0-0"
     },
     {
@@ -112,20 +113,20 @@
     },
     {
      "do": "drag",
-     "target": "#bin-j",
+     "target": "#bin-m",
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes maj: the letters in the wrong order, last sound first."
+   "missIs": "Makes pam: the letters in the wrong order, last sound first."
   },
   {
    "params": {
     "want": {
      "pictures": [
-      "cab"
+      "hat"
      ]
     },
-    "letters": "bcaeo",
+    "letters": "thaeo",
     "frame": "___"
    },
    "demand": {
@@ -133,11 +134,11 @@
     "case": "tempting"
    },
    "ask": "Make the picture's word.",
-   "goal": "The mat reads cab.",
+   "goal": "The mat reads hat.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-c",
+     "target": "#bin-h",
      "to": "#c0-0"
     },
     {
@@ -147,14 +148,14 @@
     },
     {
      "do": "drag",
-     "target": "#bin-b",
+     "target": "#bin-t",
      "to": "#c2-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-c",
+     "target": "#bin-h",
      "to": "#c0-0"
     },
     {
@@ -164,20 +165,20 @@
     },
     {
      "do": "drag",
-     "target": "#bin-b",
+     "target": "#bin-t",
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes cob: the middle sound wrong."
+   "missIs": "Makes hot: the middle sound wrong."
   },
   {
    "params": {
     "want": {
      "pictures": [
-      "rat"
+      "ram"
      ]
     },
-    "letters": "tarie",
+    "letters": "mraie",
     "frame": "___",
     "vowels": false
    },
@@ -186,7 +187,7 @@
     "case": "tempting"
    },
    "ask": "Make the word for this picture.",
-   "goal": "The mat reads rat.",
+   "goal": "The mat reads ram.",
    "proof": [
     {
      "do": "drag",
@@ -200,7 +201,7 @@
     },
     {
      "do": "drag",
-     "target": "#bin-t",
+     "target": "#bin-m",
      "to": "#c2-0"
     }
    ],
@@ -217,20 +218,20 @@
     },
     {
      "do": "drag",
-     "target": "#bin-t",
+     "target": "#bin-m",
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes rit: the middle sound wrong."
+   "missIs": "Makes rim: the middle sound wrong."
   },
   {
    "params": {
     "want": {
      "pictures": [
-      "yam"
+      "bat"
      ]
     },
-    "letters": "mwyaeu",
+    "letters": "tbadeu",
     "frame": "___",
     "vowels": false
    },
@@ -239,11 +240,11 @@
     "case": "tempting"
    },
    "ask": "Make the word for this picture.",
-   "goal": "The mat reads yam.",
+   "goal": "The mat reads bat.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-y",
+     "target": "#bin-b",
      "to": "#c0-0"
     },
     {
@@ -253,14 +254,14 @@
     },
     {
      "do": "drag",
-     "target": "#bin-m",
+     "target": "#bin-t",
      "to": "#c2-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-w",
+     "target": "#bin-d",
      "to": "#c0-0"
     },
     {
@@ -270,11 +271,11 @@
     },
     {
      "do": "drag",
-     "target": "#bin-m",
+     "target": "#bin-t",
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes wam: the first sound wrong."
+   "missIs": "Makes dat: the first sound wrong."
   }
  ]
 }

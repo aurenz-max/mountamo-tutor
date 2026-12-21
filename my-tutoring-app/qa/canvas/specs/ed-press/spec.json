@@ -3,14 +3,13 @@
   "title": "Then and Now Press",
   "request": {
     "topic": "Inflectional endings: -s, -ing, -ed",
-    "grade": "kindergarten to grade 1",
+    "grade": "grade 1",
     "objective": "Use the endings -s, -ing and -ed to change a word so it fits the sentence: more than one, happening now, already happened (LA001-03-G)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry ed-press, written by Claude Code (no model call), LITERACY_ROADMAP LR-1",
   "program": "program.tsx",
   "serves": {
     "grades": [
-      "K",
       "1"
     ],
     "subject": "LANGUAGE_ARTS",
@@ -24,7 +23,8 @@
     "Built from the hopper entry. Pictures cannot show past against present for a K child, so the cue is the sentence (yesterday, now, is, two), read aloud by tapping the picture with the word as it is now, so a wrong ending can be heard.",
     "Every problem has one card that must not take the same stamp as another, so stamping one ending everywhere misses.",
     "Words need no doubled letter or dropped e (dog, cat, jump, frog, kick, rain, paint).",
-    "Shown only. The tutor may ask the child to read a sentence they made."
+    "Shown only. The tutor may ask the child to read a sentence they made.",
+    "Eval heal 12-21 (blind play): grades raised to 1 only, since every problem rests on reading a sentence; K keeps plural -s in one-and-many. Wider gap between a short word like Tom and the press."
   ],
   "problems": [
     {
