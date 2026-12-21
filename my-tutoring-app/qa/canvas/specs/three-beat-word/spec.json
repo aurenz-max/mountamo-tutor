@@ -1,0 +1,314 @@
+{
+  "id": "three-beat-word",
+  "title": "Beat Builder",
+  "request": {
+    "topic": "Phonological awareness: syllables",
+    "grade": "kindergarten",
+    "objective": "Build spoken words from their syllables and make a word with a given number of beats"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry three-beat-word, written by Claude Code (no model call), USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "Built on the word ladder's letter mat, extended so a tile can hold several letters (params.tiles) and the mat can have up to four places; a picture word is then judged whole.",
+    "The number of places on the mat is the number of beats; the ask says the count only when the child chooses the word.",
+    "Eval heal 12-21 (blind play): problems 4 and 5 now show one picture each with 5 and 6 cards (were three pictures and 7 and 10 cards, too many for K); no card is coloured differently."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "one card per beat of a word",
+    "summary": "Build a word from beat (syllable) cards, one per place on the mat: rain-bow, but-ter-fly, then any word with two beats, three beats and four beats from a mixed pile, where the biggest animal is not the longest word."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "rainbow"
+          ]
+        },
+        "tiles": [
+          "bow",
+          "rain"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Tap the picture to hear it. Make its word from the beat cards.",
+      "goal": "The mat reads rain + bow.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-rain",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-bow",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-bow",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-rain",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Puts the beats in the wrong order: bow rain."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "butterfly"
+          ]
+        },
+        "tiles": [
+          "fly",
+          "cup",
+          "ter",
+          "but"
+        ],
+        "frame": "___",
+        "vowels": false
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Tap the picture to hear it. Make its word from the beat cards.",
+      "goal": "The mat reads but + ter + fly.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-but",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ter",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-fly",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-but",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-fly",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ter",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Puts the beats out of order: but fly ter."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "popcorn",
+            "penguin",
+            "banana"
+          ]
+        },
+        "tiles": [
+          "na",
+          "pop",
+          "guin",
+          "ba",
+          "corn",
+          "pen"
+        ],
+        "frame": "__",
+        "vowels": false
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Make a word with two beats.",
+      "goal": "The mat reads popcorn or penguin.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-pop",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-corn",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-ba",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-na",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Stops banana after two beats: ba na is not a word."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "kangaroo"
+          ]
+        },
+        "tiles": [
+          "roo",
+          "di",
+          "kan",
+          "saur",
+          "ga"
+        ],
+        "frame": "___",
+        "vowels": false
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Make a word with three beats.",
+      "goal": "The mat reads kan ga roo: kangaroo.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-kan",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ga",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-roo",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-kan",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-roo",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ga",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Puts the beats out of order: kan roo ga."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "caterpillar"
+          ]
+        },
+        "tiles": [
+          "pil",
+          "er",
+          "lar",
+          "cat",
+          "ter",
+          "on"
+        ],
+        "frame": "____",
+        "vowels": false
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Make a word with four beats.",
+      "goal": "The mat reads cat er pil lar: caterpillar.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-cat",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-er",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pil",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-lar",
+          "to": "#c3-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-cat",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ter",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-pil",
+          "to": "#c2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-lar",
+          "to": "#c3-0"
+        }
+      ],
+      "missIs": "Takes ter for the second beat: hears cat-ter, not cat-er."
+    }
+  ]
+}

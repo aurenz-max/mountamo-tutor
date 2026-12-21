@@ -186,6 +186,51 @@ the pilot tier. Words were changed from the hopper draft to ones with a clear pi
 consonant except q (qu needs two letters in one place; `all-letter-post` carries it). `zip` is drawn as the
 zipper-mouth face, the weakest picture; a tap says its name.
 
+**Quality sweep (12-21, LR-4).** A blind play of every new literacy canvas found pictures a child names another way
+(mop drawn as a broom, rat read as mouse, pot as soup, kit as a toolbox) and printed-word problems too hard for K.
+Healed: the short-vowel words are now van map hat ram bat / web jet leg bed ten / zip kid six pig lip / fox dog log
+box hot / sun bug cup hut nut (every consonant but q and y; `all-letter-post` posts both); Vowel Sort and Long or
+Short use only clear pictures (Long or Short's word problems became pin pine tub tube and bee tree goat); Beat
+Builder's last two problems show one picture with 5 and 6 cards; Then and Now Press serves grade 1 only (every
+problem rests on reading a sentence); Pick the Path has three routes or more per problem; Case Jars and All-Letter
+Post have a preschool form (drag, bigger parcels, no title or caption), as in Letter Board.
+
 Not in play days: play days take only canvases that serve PK (`isPreschoolCanvas`), and spelling a whole CVC word is a
 K skill, like the ladder rungs after Finish the Word. `case-jars`, `all-letter-post` and `trace-every-letter` are the
 hopper entries that could serve PK and go into play days once built.
+
+`vowel-sort` and `all-letter-post` are built on one mailbox program widened from Letter Post (up to 7 boxes and 14
+parcels; a box can accept a list, so cat and kite go in c or k). Both pass `canvas-check` 5/5, pilot tier.
+
+- `vowel-sort` (K-1): two boxes up to all five vowels, words sharing first or last sounds, then 8 pictures across all five with the close e and i pair. (A printed-words last problem was dropped: a child could match the letter by sight without hearing the vowel.)
+- `all-letter-post` (PK-K): one problem per letter group (s a t i p n; c k e h r m d; g o u l f b; j z w v y qu),
+  then b d p g look-alikes. Every letter sound except x, which no common picture word starts with; x is spelled in
+  six, fox and box. It is in play days through `SESSION_NEW` on Letter Board Day; a play day shows 4 problems, which
+  are exactly the four letter groups.
+
+With these, CVC Speller's four modes all have canvases (spell_word and fill_vowel: the short-vowel canvases and the
+ladder; make_word: make-a-word; word_sort: vowel-sort). Its retirement still runs the queue's gates: Chris plays
+them, they are promoted, and `canvas-manifest-bench` places them on its objectives.
+
+`case-jars` (PK-K) is built on the same mailbox program, drawn as jars: small letters (printed parcels) go into the
+jar of their capital, one letter group per problem (all 26 pairs), with a d that has no jar on the G O U L F B round
+and a b d p q round last. `canvas-check` 5/5, pilot tier; in play days through `SESSION_NEW` on Birthday Day.
+With it, Letter Spotter's `match_it` has a full-alphabet canvas. `long-or-short` (K-1) posts pictures into a Short or Long box (cap and cape, kit and kite, tub and tube, then go, me
+and bed). `blend-tiles` (K-1) builds a picture's word from onset and rime cards (st + op, sh + ip, l + amp, fr + og,
+ch + i + ck). `three-beat-word` (Beat Builder, K-1) builds a word one syllable card per beat, up to four beats
+(wa ter mel on); its card bin wraps into two rows. All three pass `canvas-check` 5/5, pilot tier.
+
+`ed-press` (Then and Now Press, K-1): each card is a sentence with one word in a press; the child stamps -s, -ing, -ed or
+no ending so the word fits (yesterday, now, is, two are the cues; tapping the picture reads the sentence as it
+stands). With it, Word Flip's `build_inflect` has canvases for all three endings. `canvas-check` 5/5, pilot tier.
+
+`pick-the-path` (K): every route runs from the rabbit to the same tree, so only the way it passes each thing (over,
+under, through, around, across) can be right; side view for over and under, a map for the rest, and two things in a
+row last. It gives Spatial Path its canvas. `canvas-check` 5/5, pilot tier.
+
+`trace-every-letter` (K): Letter Trails' ladybug with stroke templates for all 26 small letters; one curriculum letter
+group per problem (numbered start dots first, faint outlines from problem 3), then b d p q. With it, Letter
+Workshop's `trace` has a full-alphabet canvas. `canvas-check` 5/5, pilot tier.
+
+Every hopper entry from 12-21 is now built. The rest of this catalog is now a queue:
+`LITERACY_ROADMAP.md`, worked one row per run by `/loop /literacy-roadmap`.
