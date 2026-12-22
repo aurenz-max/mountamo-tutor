@@ -60,4 +60,12 @@ describe('hasEmptyTaskList', () => {
     expect(hasEmptyTaskList({ items: [{ ask: 'Why?' }] })).toBe(false);
     expect(hasEmptyTaskList({ title: 'A card with no list' })).toBe(false);
   });
+
+  it('finds the tasks of a build mode, which ships an empty challenges list beside them', () => {
+    const pairs = { challenges: [], pairItems: [{ id: 'p1', ask: 'Find two words that rhyme.' }] };
+    expect(hasEmptyTaskList(pairs)).toBe(false);
+    expect(activityView(pairs).tasks[0]).toContain('Find two words that rhyme.');
+    expect(hasEmptyTaskList({ data: { challenges: [], buildItems: [{ id: 'b1', word: 'cat' }] } })).toBe(false);
+    expect(hasEmptyTaskList({ challenges: [], buildItems: [] })).toBe(true);
+  });
 });

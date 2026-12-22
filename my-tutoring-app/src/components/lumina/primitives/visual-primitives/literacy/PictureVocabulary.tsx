@@ -49,7 +49,7 @@ import { CLUE_LEVER, MODEL_LEVER, PICTURE_VOCAB_LEVERS, modelFor, pictureBoardLe
   from './pictureVocabularyLevers';
 import { pictureVocabularyBoss } from './pictureVocabulary.boss';
 import { SoundManager } from '../../../utils/SoundManager';
-import { findPicture, usePictureSet, type PictureWord } from '../../../utils/pictures';
+import { findPicture, usePictureSet, type PictureWord, type StoredPicture } from '../../../utils/pictures';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import RhymePairSurface from './RhymePairSurface';
@@ -59,8 +59,8 @@ import type { WordSpaceStamp } from '../../../service/wordSpace/pick';
 /** The words whose pictures share the screen. The scale is words only. */
 const pictureWordsOf = (item: PictureVocabItem): PictureWord[] => {
   if (item.kind === 'gradable_scale') return [];
-  if (item.kind === 'receptive_match') return (item.options ?? []).map(o => ({ word: o.word, emoji: o.emoji }));
-  const target = { word: item.word, emoji: item.emoji }, base = { word: item.baseWord ?? '', emoji: item.baseEmoji };
+  if (item.kind === 'receptive_match') return (item.options ?? []).map(o => ({ word: o.word, emoji: o.emoji, picture: o.picture }));
+  const target = { word: item.word, emoji: item.emoji, picture: item.picture }, base = { word: item.baseWord ?? '', emoji: item.baseEmoji };
   return item.kind === 'opposite' ? [base, target] : item.kind === 'association' ? [base] : [target];
 };
 
@@ -81,6 +81,8 @@ export interface PictureVocabOption {
   emoji: string;
   /** The kind of thing (animal, food, toy): lets a wrong tap be named against the target's kind. */
   category?: string;
+  /** The stored picture this card was written around; `emoji` only stands in if it cannot load. */
+  picture?: StoredPicture;
 }
 
 export interface PictureVocabChallenge {
@@ -100,6 +102,9 @@ export interface PictureVocabChallenge {
   category?: string;
   /** A spoken clue: what it does or where it is found. Never the word, its sounds or its letters (`clueLeak`). */
   clue?: string;
+  /** naming, on a word from the picture library: its stored picture, and its other right names. */
+  picture?: StoredPicture;
+  alsoCalled?: string[];
   // -- opposite / association --
   baseWord?: string;
   baseEmoji?: string;
@@ -258,9 +263,9 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
   const sessionItem = runner.currentItem;
   /** What is on screen: the practice item while a simplify lever holds it, else the session item. */
   const currentItem = practice ?? sessionItem;
-  const pictures = usePictureSet(currentItem ? pictureWordsOf(currentItem) : []);
+  const pictures = usePictureSet(currentItem ? pictureWordsOf(currentItem) : [], 'photo', resolvedInstanceId);
   // Ask for the later items' pictures now, so they are here when those items open.
-  useEffect(() => { items.flatMap(pictureWordsOf).forEach(w => { void findPicture(w); }); }, [items]);
+  useEffect(() => { items.flatMap(pictureWordsOf).forEach(w => { void findPicture(w, resolvedInstanceId); }); }, [items, resolvedInstanceId]);
   const pulledLevers = practice || leverState.item !== sessionItem?.id ? [] : leverState.pulled;
   const clueShown = !practice && pulledLevers.includes(CLUE_LEVER) && !!currentItem?.clue;
   const modelId = currentItem ? MODEL_LEVER[currentItem.kind] : undefined;

@@ -454,6 +454,13 @@ type ShapeBuilderConfig = Partial<ShapeBuilderData> & {
     difficulty?: string;
 };
 
+/** Four equal sides and equal diagonals, in the order the corners are drawn. */
+export const isSquare = (v: ReadonlyArray<{ x: number; y: number }>): boolean => {
+  if (v.length !== 4) return false;
+  const d = (a: number, b: number) => (v[a].x - v[b].x) ** 2 + (v[a].y - v[b].y) ** 2;
+  return d(0, 1) > 0 && d(0, 1) === d(1, 2) && d(1, 2) === d(2, 3) && d(2, 3) === d(3, 0) && d(0, 2) === d(1, 3);
+};
+
 export const generateShapeBuilder = async (
   ctx: GenerationContext,
 ): Promise<ShapeBuilderData> => {
@@ -772,11 +779,14 @@ Return the complete shape builder configuration.
   if (hasClassifyChallenge) {
     data.classificationCategories = CANONICAL_CATEGORIES_BY_SIDES;
     for (const shape of data.preloadedShapes as Array<{ correctCategory?: string; vertices: Array<{ x: number; y: number }>; name: string }>) {
-      if (!shape.correctCategory || !CANONICAL_CATEGORIES_BY_SIDES.includes(shape.correctCategory)) {
-        const sides = shape.vertices.length;
-        shape.correctCategory = sides === 3 ? 'Triangles' : sides === 4 ? 'Quadrilaterals' : 'Pentagons & More';
-        console.warn(`[ShapeBuilder] Derived correctCategory "${shape.correctCategory}" for "${shape.name}" (${sides} vertices)`);
+      // The drawn corners decide the group, whatever the model wrote.
+      const sides = shape.vertices.length;
+      const category = sides === 3 ? 'Triangles' : sides === 4 ? 'Quadrilaterals' : 'Pentagons & More';
+      if (shape.correctCategory !== category) {
+        console.warn(`[ShapeBuilder] "${shape.name}" has ${sides} corners: keyed "${category}", not "${shape.correctCategory ?? '(none)'}"`);
+        shape.correctCategory = category;
       }
+      if (/^rectangle$/i.test(shape.name?.trim() ?? '') && isSquare(shape.vertices)) shape.name = 'Square';
     }
   } else if (hasClassifyByLinesChallenge) {
     // For classify_by_lines: enforce canonical line-relationship categories. Trust the LLM's correctCategory

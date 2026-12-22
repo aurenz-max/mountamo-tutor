@@ -36,13 +36,15 @@ it('waits, then shows every card as a photo, from one request', async () => {
   const { hook, first } = await shown('dump truck', 'excavator');
   expect(first.state).toBe('waiting');
   const set = hook.result.current;
-  expect(set).toMatchObject({ state: 'pictures', form: 'photo' });
+  expect(set).toMatchObject({ state: 'pictures' });
+  expect(set.state === 'pictures' && set.formOf('excavator')).toBe('photo');
   expect(set.state === 'pictures' && set.srcOf('excavator')).toMatch(/file\/e1\.webp$/);
   expect(post).toHaveBeenCalledTimes(1);
 });
 
-it('uses one form for the whole set', async () => {
-  expect((await shown('excavator', 'apple')).hook.result.current).toMatchObject({ state: 'pictures', form: 'cutout' });
+it('uses one form for the whole set when one covers it', async () => {
+  const set = (await shown('excavator', 'apple')).hook.result.current;
+  expect(set.state === 'pictures' && set.formOf('excavator')).toBe('cutout');
 });
 
 it.each([
@@ -69,4 +71,27 @@ it('never swaps a set the child has already seen as emoji', async () => {
   expect(hook.result.current.state).toBe('emoji');
   await act(async () => { answer({ pictures: [LIBRARY.excavator] }); for (let i = 0; i < 20; i++) await Promise.resolve(); });
   expect(hook.result.current.state).toBe('emoji');
+});
+
+it('shows a photo beside a cut-out when no form covers the set', async () => {
+  LIBRARY.barn = { id: 'barn-1', photo: file('b1') };
+  const set = (await shown('barn', 'apple')).hook.result.current;
+  expect(set.state === 'pictures' && [set.formOf('barn'), set.formOf('apple')]).toEqual(['photo', 'cutout']);
+});
+
+it('keeps emoji rather than put a drawing beside a photo', async () => {
+  LIBRARY.barn = { id: 'barn-1', photo: file('b1') };
+  LIBRARY.kite = { id: 'kite', drawing: file('k1') };
+  expect((await shown('barn', 'kite')).hook.result.current.state).toBe('emoji');
+});
+
+it('asks again for a picture that is being made, and keeps a word on one picture within an activity', async () => {
+  const { findPicture } = await import('./pictures');
+  post.mockResolvedValueOnce({ pictures: [null], making: [true] }).mockResolvedValueOnce({ pictures: [{ id: 'crane-1' }] })
+    .mockResolvedValueOnce({ pictures: [{ id: 'crane-2' }] });
+  const [crane] = words('crane');
+  expect(await findPicture(crane, 'one')).toBeNull();
+  expect(await findPicture(crane, 'one')).toMatchObject({ id: 'crane-1' });
+  expect(await findPicture(crane, 'one')).toMatchObject({ id: 'crane-1' });
+  expect(await findPicture(crane, 'two')).toMatchObject({ id: 'crane-2' });
 });

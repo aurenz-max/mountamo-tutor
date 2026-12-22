@@ -9,6 +9,11 @@
     "🍎"
    ],
    "subject": "one real red apple",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a crunchy fruit that grows on a tree",
+    "stand_in": "🍎"
+   },
    "forms": {
     "cutout": {
      "file": "a98a50eb03f7c379.webp",
@@ -20,6 +25,34 @@
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "barn-1",
+   "words": [
+    "barn"
+   ],
+   "emoji": [
+    "🐄"
+   ],
+   "subject": "A large red timber barn with a dark grey gabled roof and plain white trim",
+   "lesson": {
+    "category": "place",
+    "clue": "farm animals sleep inside this big building",
+    "stand_in": "🏚️"
+   },
+   "forms": {
+    "photo": {
+     "file": "24065d2088c2690c.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Red barn",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
     "on": "2026-12-22"
    }
   },
@@ -50,12 +83,102 @@
    }
   },
   {
+   "id": "bulldozer-1",
+   "words": [
+    "bulldozer",
+    "dozer"
+   ],
+   "emoji": [],
+   "subject": "A medium-sized yellow tracked bulldozer with an enclosed cab and a wide steel blade",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it pushes dirt into big piles",
+    "stand_in": "🚜"
+   },
+   "forms": {
+    "photo": {
+     "file": "be161806540f8058.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Bulldozer",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "cow-1",
+   "words": [
+    "cow"
+   ],
+   "emoji": [
+    "🐄"
+   ],
+   "subject": "One adult female Holstein dairy cow, large, with a short black-and-white coat.",
+   "lesson": {
+    "category": "animal",
+    "clue": "it gives us milk to drink",
+    "stand_in": "🐄"
+   },
+   "forms": {
+    "photo": {
+     "file": "63e423663f767ee3.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Holstein cow",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "cup-1",
+   "words": [
+    "cup",
+    "drinking glass"
+   ],
+   "emoji": [
+    "🥛"
+   ],
+   "subject": "A plain 250-millilitre clear glass drinking tumbler",
+   "two_meanings": true,
+   "lesson": {
+    "category": "home",
+    "clue": "you drink water or milk from it",
+    "stand_in": "🥛"
+   },
+   "forms": {
+    "cutout": {
+     "file": "46c8d2e898cf1ded.webp",
+     "width": 281,
+     "height": 384
+    }
+   },
+   "named": "Drinking glass",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "dump-truck",
    "words": [
     "dump truck"
    ],
    "emoji": [],
    "subject": "a heavy three-axle road dump truck with a red cab and a bare grey steel box",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it tips up its back to pour out rocks",
+    "stand_in": "🚚"
+   },
    "forms": {
     "photo": {
      "file": "486fade56b88f911.webp",
@@ -76,6 +199,34 @@
    }
   },
   {
+   "id": "dump-truck-1",
+   "words": [
+    "dump truck"
+   ],
+   "emoji": [
+    "🚚"
+   ],
+   "subject": "a medium-sized six-wheel articulated site dump truck with a white cab and an orange steel tipping body",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it tips up its back to pour out rocks",
+    "stand_in": "🚚"
+   },
+   "forms": {
+    "photo": {
+     "file": "ecd2a34d0c3ae27e.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "articulated dump truck",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "excavator",
    "words": [
     "excavator",
@@ -83,6 +234,11 @@
    ],
    "emoji": [],
    "subject": "a 22-ton hydraulic crawler excavator with yellow paint and a dark grey undercarriage",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it digs deep holes and scoops up dirt",
+    "stand_in": "🏗️"
+   },
    "forms": {
     "photo": {
      "file": "2a7ca7c1d9f8fa7e.webp",
@@ -103,6 +259,62 @@
    }
   },
   {
+   "id": "excavator-1",
+   "words": [
+    "excavator",
+    "digger"
+   ],
+   "emoji": [],
+   "subject": "A blue 8-ton wheeled hydraulic excavator with a dark grey cab and four black rubber tires",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it digs deep holes and scoops up dirt",
+    "stand_in": "🏗️"
+   },
+   "forms": {
+    "photo": {
+     "file": "e286a2210a7493d9.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Wheeled excavator",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "excavator-2",
+   "words": [
+    "excavator",
+    "digger"
+   ],
+   "emoji": [
+    "🏗"
+   ],
+   "subject": "A small 3-ton tracked hydraulic excavator with orange paint, a dark glazed cab, and black rubber tracks.",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it digs deep holes and scoops up dirt",
+    "stand_in": "🏗️"
+   },
+   "forms": {
+    "photo": {
+     "file": "0346e535f598d91a.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "mini excavator",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "freight-train",
    "words": [
     "freight train",
@@ -113,6 +325,11 @@
     "🚆"
    ],
    "subject": "a long North American freight train, its locomotives plain dark blue with a yellow band",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it pulls heavy loads along two metal rails",
+    "stand_in": "🚂"
+   },
    "forms": {
     "photo": {
      "file": "ab53607084b9ff70.webp",
@@ -133,6 +350,62 @@
    }
   },
   {
+   "id": "horse-1",
+   "words": [
+    "horse"
+   ],
+   "emoji": [
+    "🐎"
+   ],
+   "subject": "An adult chestnut horse, about 1.5 metres tall at the shoulder, with a reddish-brown coat and dark mane and tail.",
+   "lesson": {
+    "category": "animal",
+    "clue": "you can ride on its back",
+    "stand_in": "🐎"
+   },
+   "forms": {
+    "photo": {
+     "file": "4ab74e0df8706033.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Grazing horse",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "horse-2",
+   "words": [
+    "horse"
+   ],
+   "emoji": [
+    "🐎"
+   ],
+   "subject": "A full-grown Friesian horse, about 1.6 metres tall at the shoulder, with a solid black coat and long black hair.",
+   "lesson": {
+    "category": "animal",
+    "clue": "you can ride on its back",
+    "stand_in": "🐎"
+   },
+   "forms": {
+    "photo": {
+     "file": "99d0168a2af60759.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Friesian horse",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "kite",
    "words": [
     "kite"
@@ -141,6 +414,11 @@
     "🪁"
    ],
    "subject": "one diamond-shaped nylon kite in red and yellow",
+   "lesson": {
+    "category": "toy",
+    "clue": "it flies in the wind on a string",
+    "stand_in": "🪁"
+   },
    "forms": {
     "cutout": {
      "file": "78c3ee430f46eaa9.webp",
@@ -164,6 +442,11 @@
     "🪵"
    ],
    "subject": "one short oak log lying on its side",
+   "lesson": {
+    "category": "nature",
+    "clue": "it is cut from a tree and burns in a fire",
+    "stand_in": "🪵"
+   },
    "forms": {
     "cutout": {
      "file": "b0c527d1b4c53fd1.webp",
@@ -179,6 +462,148 @@
    }
   },
   {
+   "id": "monster-truck-1",
+   "words": [
+    "monster truck"
+   ],
+   "emoji": [],
+   "subject": "A blue-bodied monster truck with four enormous black tires and no writing or logos",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it rolls over big jumps on a dirt track",
+    "stand_in": "🚚"
+   },
+   "forms": {
+    "photo": {
+     "file": "c15539efbf69e2cc.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "monster truck",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "pig-1",
+   "words": [
+    "pig",
+    "hog"
+   ],
+   "emoji": [
+    "🐖"
+   ],
+   "subject": "A small, pink, living domestic pig with short bristly hair.",
+   "lesson": {
+    "category": "animal",
+    "clue": "it roots in dirt with its snout",
+    "stand_in": "🐖"
+   },
+   "forms": {
+    "photo": {
+     "file": "90bb75a79044f55e.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Pig",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "pig-2",
+   "words": [
+    "pig",
+    "hog"
+   ],
+   "emoji": [
+    "🐖"
+   ],
+   "subject": "A large adult Gloucestershire Old Spots pig with a white coat marked by distinct black spots",
+   "lesson": {
+    "category": "animal",
+    "clue": "it roots in dirt with its snout",
+    "stand_in": "🐖"
+   },
+   "forms": {
+    "photo": {
+     "file": "edd975afa3d53a43.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Domestic pig",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "sheep-1",
+   "words": [
+    "sheep",
+    "ewe"
+   ],
+   "emoji": [
+    "🐑"
+   ],
+   "subject": "A medium-sized adult domestic ewe with dense off-white wool and a pale tan face and lower legs",
+   "lesson": {
+    "category": "animal",
+    "clue": "it gives wool and eats grass",
+    "stand_in": "🐑"
+   },
+   "forms": {
+    "photo": {
+     "file": "1c55e69f19aa2eed.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Sheep",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "sheep-2",
+   "words": [
+    "sheep",
+    "ewe"
+   ],
+   "emoji": [
+    "🐑"
+   ],
+   "subject": "A small adult Soay ewe with a deep brown, shaggy natural fleece, dark face and dark lower legs.",
+   "lesson": {
+    "category": "animal",
+    "clue": "it gives wool and eats grass",
+    "stand_in": "🐑"
+   },
+   "forms": {
+    "photo": {
+     "file": "d85bea184f15b804.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Sheep",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "sock",
    "words": [
     "sock"
@@ -187,6 +612,11 @@
     "🧦"
    ],
    "subject": "one child's grey cotton sock lying flat",
+   "lesson": {
+    "category": "clothing",
+    "clue": "you pull it on before your shoe",
+    "stand_in": "🧦"
+   },
    "forms": {
     "cutout": {
      "file": "26143a632d2f9686.webp",
@@ -202,6 +632,35 @@
    }
   },
   {
+   "id": "spoon-1",
+   "words": [
+    "spoon",
+    "teaspoon"
+   ],
+   "emoji": [
+    "🥄"
+   ],
+   "subject": "A plain 15-centimetre stainless-steel teaspoon",
+   "lesson": {
+    "category": "home",
+    "clue": "it helps you eat soup from a bowl",
+    "stand_in": "🥄"
+   },
+   "forms": {
+    "cutout": {
+     "file": "5f22eb69d04ab210.webp",
+     "width": 384,
+     "height": 354
+    }
+   },
+   "named": "metal spoon",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "trash-truck",
    "words": [
     "trash truck",
@@ -209,6 +668,11 @@
    ],
    "emoji": [],
    "subject": "an automated side-loader trash truck with a white cab and a dark green body",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it stops at each house and empties the bins",
+    "stand_in": "🚛"
+   },
    "forms": {
     "photo": {
      "file": "e7262f96e77cbfdb.webp",

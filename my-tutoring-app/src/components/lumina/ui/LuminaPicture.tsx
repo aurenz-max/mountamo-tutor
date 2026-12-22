@@ -18,8 +18,8 @@ export interface LuminaPictureProps {
 /** A thing the child looks at: its stored picture, or its emoji. The word is never in the page's text, because it is often the answer. */
 export const LuminaPicture: React.FC<LuminaPictureProps> = ({ set, word, emoji, emojiSize, className = 'h-32 w-48' }) => {
   if (set.state === 'pictures') {
-    return <img src={set.srcOf(word)} alt="" draggable={false} data-picture={set.form}
-      className={`${className} mx-auto max-w-full select-none ${set.form === 'photo' ? 'rounded-lg object-cover' : 'object-contain'}`} />;
+    return <img src={set.srcOf(word)} alt="" draggable={false} data-picture={set.formOf(word)}
+      className={`${className} mx-auto max-w-full select-none ${set.formOf(word) === 'photo' ? 'rounded-lg object-cover' : 'object-contain'}`} />;
   }
   // The emoji keeps its place while the set is being looked up, so nothing on the card moves.
   return <span className={`${emojiSize} ${set.state === 'waiting' ? 'opacity-0' : ''}`}>{emoji}</span>;
