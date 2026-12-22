@@ -294,6 +294,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
             ry="4"
             fill="#020617"
             opacity={0.45}
+            initial={{ rx: 26, opacity: 0.45 }}
             animate={reduced ? {} : { rx: [26, 21, 26], opacity: [0.45, 0.26, 0.45] }}
             transition={floatTransition}
           />
@@ -308,6 +309,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                 r="40"
                 fill="url(#pip-halo)"
                 style={{ transformOrigin: '50px 58px' }}
+                initial={{ scale: 1, opacity: 0.18 }}
                 animate={{ scale: 1 + heard * 0.24, opacity: 0.18 + heard * 0.6 }}
                 transition={{ duration: 0.11, ease: 'linear' }}
               />
@@ -319,6 +321,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                 stroke="#a5f3fc"
                 strokeWidth="1.6"
                 style={{ transformOrigin: '50px 58px' }}
+                initial={{ scale: 1, opacity: 0.12 }}
                 animate={{ scale: 1 + heard * 0.34, opacity: 0.12 + heard * 0.55 }}
                 transition={{ duration: 0.14, ease: 'linear' }}
               />
@@ -335,6 +338,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
               stroke="#67e8f9"
               strokeWidth="1.5"
               style={{ transformOrigin: '50px 58px' }}
+              initial={{ scale: 1, opacity: 0.5 }}
               animate={{ scale: [1, 1.18, 1.18], opacity: [0.5, 0, 0] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
             />
@@ -351,6 +355,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                 r="4"
                 fill="#e0f2fe"
                 filter="url(#pip-glow)"
+                initial={{ r: 4, opacity: 1 }}
                 animate={
                   reduced
                     ? {}
@@ -368,6 +373,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                 rx="34"
                 ry="32"
                 fill="url(#pip-body)"
+                initial={{ rx: 34, ry: 32 }}
                 animate={reduced ? {} : { rx: [34, 35.5, 34], ry: [32, 30.5, 32] }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
               />
@@ -466,6 +472,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                   cy="71"
                   rx="6"
                   fill="#0f172a"
+                  initial={{ ry: 4 }}
                   animate={reduced ? { ry: 4 } : { ry: [2, 6.8, 3, 5.4, 2.2, 6, 2] }}
                   transition={reduced ? { duration: 0.2 } : { duration: 0.78, repeat: Infinity, ease: 'easeInOut' }}
                 />
@@ -494,6 +501,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                   fontSize="12"
                   fontWeight="bold"
                   fill="#a5f3fc"
+                  initial={{ opacity: 0, y: 34 }}
                   animate={{ opacity: [0, 1, 0], y: [34, 26, 18] }}
                   transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
                 >
@@ -534,6 +542,7 @@ export const PipCharacter: React.FC<PipCharacterProps> = ({
                   fill="#fde68a"
                   style={{ transformOrigin: `${s.x}px ${s.y}px` }}
                   transform={`translate(${s.x} ${s.y})`}
+                  initial={{ opacity: 0, scale: 0.4 }}
                   animate={{ opacity: [0, 0.95, 0], scale: [0.4, 1, 0.4] }}
                   transition={{ duration: 1.1, repeat: Infinity, delay: i * 0.22, ease: 'easeInOut' }}
                 />
