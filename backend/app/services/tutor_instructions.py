@@ -145,10 +145,14 @@ def if_the_child_speaks(state: Optional[Dict[str, Any]]) -> str:
     if key:
         return (f"They are answering out loud. The right answer is: {key}. If their words match it, start with yes. If not, it is not "
                 "that yet: give one small thing to try, and never say the right answer, not even to rule it out.")
-    return ("They answer this with their hands and the screen checks it, so their words are not an answer. Do not say yes, no or \"not "
-            "that\". Give one small step that helps them work it out, such as counting or looking at every choice in turn. Never say which "
-            "one, and never send them to just one: that gives the answer away. A word they must read: ask for its first sound, and never read "
-            "it to them.")
+    by_hand = ("They answer this with their hands and the screen checks it, so their words are not an answer. Do not say yes, no or \"not "
+               "that\". ")
+    asked = f"{task.get('task') or ''} {(task.get('demand') or {}).get('question') or ''}"
+    if re.search(r"\bread\b", asked, re.I):
+        return by_hand + ("They have a word to read. Say one short sentence that sends them to its letters, like \"Put your finger under the "
+                          "first letter. What sound does it make?\" Never read it to them and do not talk about the pictures.")
+    return by_hand + ("Give one small step that helps them work it out, such as counting or looking at every choice in turn. Never say "
+                      "which one, and never send them to just one: that gives the answer away.")
 
 
 VOICE_RULES = "\n\n".join((SPEAKING, ANSWERS, LESSON_MESSAGES))

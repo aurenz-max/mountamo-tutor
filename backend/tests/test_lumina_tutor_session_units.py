@@ -820,6 +820,8 @@ def test_the_note_says_what_the_next_words_count_as():
     assert "The right answer is: three." in next_words(_packet("observer", key="three"))
     by_hand = next_words(_packet("observer"))
     assert "not an answer" in by_hand and "The right answer is" not in by_hand
+    assert "every choice" in by_hand and "letters" not in by_hand
+    assert "letters" in next_words(_packet("observer", task="Read the tag. Put it on its picture."))
     assert "Nothing was asked" in next_words(_packet("learner"))
     # A script owns the words, or the item is over: say nothing.
     for state in (_packet(None), _packet("observer", key="three", phase="checked"), {"task": None}, {}, None):
