@@ -1,0 +1,21 @@
+{
+ "id": "cone",
+ "words": [
+  "cone"
+ ],
+ "emoji": [],
+ "kind": "shape",
+ "subject": "an amber glass cone standing on its round base",
+ "about": "One flat round base and a curved side that meets at a point.",
+ "shows": [
+  "3D shapes",
+  "circles",
+  "curved and flat faces",
+  "point"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it is round at the bottom and comes to a point",
+  "stand_in": "🍦"
+ }
+}
