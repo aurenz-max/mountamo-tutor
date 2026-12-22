@@ -471,7 +471,8 @@ class OpenAILiveSession:
         async with self.lock:
             for r in function_responses:
                 body = json.dumps(r.response, default=str)
-                if r.id in self.answered:
+                first = r.id not in self.answered
+                if not first:
                     # Kept until the model is next asked to speak. A child's taps change the screen many times between two replies.
                     self.notes[r.name] = body
                     if self.speaking and not self.manual:
@@ -484,8 +485,10 @@ class OpenAILiveSession:
                     await self._send("conversation.item.create", item={"id": item, "type": "function_call_output", "call_id": r.id, "output": body})
                     self._holds(item, len(body) / 3, r.id)
                 silent = str(getattr(r.scheduling, "value", r.scheduling) or "").upper() == "SILENT"
-                # Only for a look at the screen: after an action the lesson may be the one to speak, and says so by SILENT.
-                owed, self.owes_line = self.owes_line and r.name == "observe_runtime", False
+                # Only for the first answer to a look at the screen, not its later updates: after an action the lesson may be the one to speak, and says so by SILENT.
+                owed = first and self.owes_line and r.name == "observe_runtime"
+                if first:
+                    self.owes_line = False
                 if (owed or not silent) and not self.speaking:
                     self._hold_turn(False)
                     await self._respond()
