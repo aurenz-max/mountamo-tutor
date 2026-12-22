@@ -1,0 +1,24 @@
+{
+ "id": "leaf",
+ "words": [
+  "leaf"
+ ],
+ "emoji": [
+  "🍃",
+  "🍂"
+ ],
+ "kind": "nature",
+ "subject": "one green leaf with its veins showing",
+ "about": "The flat green part of a plant that catches the sunlight.",
+ "shows": [
+  "plants",
+  "nature",
+  "letter L",
+  "green"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it is flat and green and grows on a tree",
+  "stand_in": "🍃"
+ }
+}

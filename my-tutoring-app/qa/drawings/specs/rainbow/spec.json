@@ -1,0 +1,23 @@
+{
+ "id": "rainbow",
+ "words": [
+  "rainbow"
+ ],
+ "emoji": [
+  "🌈"
+ ],
+ "kind": "nature",
+ "subject": "a rainbow between two white clouds",
+ "about": "Bands of colour in the sky when the sun shines through rain.",
+ "shows": [
+  "weather",
+  "colours",
+  "letter R",
+  "arc"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it has many colours and comes after the rain",
+  "stand_in": "🌈"
+ }
+}

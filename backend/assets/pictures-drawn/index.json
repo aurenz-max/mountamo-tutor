@@ -167,6 +167,91 @@
    "named": "Soap bubble"
   },
   {
+   "id": "balloon-drawing",
+   "words": [
+    "balloon"
+   ],
+   "emoji": [
+    "🎈"
+   ],
+   "subject": "a shiny red balloon on a string",
+   "lesson": {
+    "category": "toys",
+    "clue": "it is full of air and can pop",
+    "stand_in": "🎈"
+   },
+   "about": "A thin rubber bag full of air or gas. It can float.",
+   "kind": "toy",
+   "shows": [
+    "parties",
+    "air",
+    "letter B",
+    "red"
+   ],
+   "parts": [
+    "balloon",
+    "knot",
+    "string"
+   ],
+   "moves": "it floats up and down",
+   "forms": {
+    "drawing": {
+     "file": "5d451471810876f1.svg",
+     "width": 481,
+     "height": 914
+    },
+    "moving": {
+     "file": "ff995dae1bac44fe.svg",
+     "width": 504,
+     "height": 940
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/balloon"
+   },
+   "named": "Balloon"
+  },
+  {
+   "id": "banana-drawing",
+   "words": [
+    "banana"
+   ],
+   "emoji": [
+    "🍌"
+   ],
+   "subject": "one ripe yellow banana",
+   "lesson": {
+    "category": "food",
+    "clue": "you peel this long yellow fruit",
+    "stand_in": "🍌"
+   },
+   "about": "A long yellow fruit. You peel it before you eat it.",
+   "kind": "food",
+   "shows": [
+    "fruit",
+    "food",
+    "letter B",
+    "yellow"
+   ],
+   "parts": [
+    "shadow",
+    "banana"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4ee3278ce35f9894.svg",
+     "width": 1003,
+     "height": 433
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/banana"
+   },
+   "named": "Banana"
+  },
+  {
    "id": "bed-drawing",
    "words": [
     "bed"
@@ -262,6 +347,49 @@
    "named": "Hanging bell"
   },
   {
+   "id": "book-drawing",
+   "words": [
+    "book"
+   ],
+   "emoji": [
+    "📕",
+    "📚"
+   ],
+   "subject": "a thick blue book with a gold star on its cover",
+   "lesson": {
+    "category": "school things",
+    "clue": "you open it and read the pages",
+    "stand_in": "📕"
+   },
+   "about": "Pages held together inside a cover, to read.",
+   "kind": "object",
+   "shows": [
+    "reading",
+    "school things",
+    "letter B",
+    "rhymes with hook"
+   ],
+   "parts": [
+    "shadow",
+    "back",
+    "pages",
+    "spine",
+    "front"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7591b2a1f4bbf47d.svg",
+     "width": 604,
+     "height": 712
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/book"
+   },
+   "named": "Hardcover book"
+  },
+  {
    "id": "box-drawing",
    "words": [
     "box",
@@ -309,6 +437,88 @@
     "spec": "my-tutoring-app/qa/drawings/specs/box"
    },
    "named": "Cardboard box"
+  },
+  {
+   "id": "bread-drawing",
+   "words": [
+    "bread",
+    "loaf",
+    "loaf of bread"
+   ],
+   "emoji": [
+    "🍞"
+   ],
+   "subject": "a loaf of bread with two slices cut",
+   "lesson": {
+    "category": "food",
+    "clue": "you slice it to make toast",
+    "stand_in": "🍞"
+   },
+   "about": "Food baked from flour and water. You cut it into slices.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "baking",
+    "letter B",
+    "rhymes with bed"
+   ],
+   "parts": [
+    "shadow",
+    "loaf",
+    "slices"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e20cb94793c23cb.svg",
+     "width": 849,
+     "height": 579
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bread"
+   },
+   "named": "Sliced bread"
+  },
+  {
+   "id": "brick-drawing",
+   "words": [
+    "brick"
+   ],
+   "emoji": [
+    "🧱"
+   ],
+   "subject": "one red brick with three holes",
+   "lesson": {
+    "category": "building",
+    "clue": "it is hard and red and you build a wall with it",
+    "stand_in": "🧱"
+   },
+   "about": "A hard block of baked clay for building walls.",
+   "kind": "object",
+   "shows": [
+    "building",
+    "rectangle",
+    "hard and soft",
+    "letter B",
+    "rhymes with stick"
+   ],
+   "parts": [
+    "shadow",
+    "brick"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0b82432f20364469.svg",
+     "width": 851,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/brick"
+   },
+   "named": "Three-hole brick"
   },
   {
    "id": "bulldozer-drawing",
@@ -404,6 +614,57 @@
    "named": "Sesame hamburger bun"
   },
   {
+   "id": "cake-drawing",
+   "words": [
+    "cake",
+    "birthday cake"
+   ],
+   "emoji": [
+    "🎂"
+   ],
+   "subject": "a birthday cake with pink icing and three lit candles",
+   "lesson": {
+    "category": "food",
+    "clue": "you blow out the candles on it at a birthday",
+    "stand_in": "🎂"
+   },
+   "about": "A sweet food baked for a birthday, with candles on top.",
+   "kind": "food",
+   "shows": [
+    "birthdays",
+    "food",
+    "counting to three",
+    "letter C",
+    "rhymes with lake"
+   ],
+   "parts": [
+    "shadow",
+    "plate",
+    "cake",
+    "cream",
+    "icing",
+    "candles"
+   ],
+   "moves": "its candle flames flicker",
+   "forms": {
+    "drawing": {
+     "file": "19bddcd212238f1f.svg",
+     "width": 849,
+     "height": 764
+    },
+    "moving": {
+     "file": "f43fba50d6d88eb9.svg",
+     "width": 849,
+     "height": 765
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cake"
+   },
+   "named": "Birthday cake"
+  },
+  {
    "id": "can-drawing",
    "words": [
     "can",
@@ -493,6 +754,98 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cap"
    },
    "named": "Baseball cap"
+  },
+  {
+   "id": "car-drawing",
+   "words": [
+    "car",
+    "family car"
+   ],
+   "emoji": [
+    "🚗",
+    "🚙"
+   ],
+   "subject": "a shiny blue family car driving along, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "a family rides in it with seat belts on",
+    "stand_in": "🚗"
+   },
+   "about": "A smooth blue body with four doors, dark windows, round headlights in clear covers and silver wheels with five spokes.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "going places",
+    "wheels go round",
+    "vehicle parts",
+    "road safety"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "front",
+    "wheels",
+    "mirrors",
+    "cabin"
+   ],
+   "moves": "its wheels go round as it drives",
+   "forms": {
+    "drawing": {
+     "file": "57a6265506162db3.svg",
+     "width": 749,
+     "height": 360
+    },
+    "moving": {
+     "file": "728d4d70bc4c41fb.svg",
+     "width": 749,
+     "height": 360
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/car"
+   },
+   "named": "Blue sedan"
+  },
+  {
+   "id": "carrot-drawing",
+   "words": [
+    "carrot"
+   ],
+   "emoji": [
+    "🥕"
+   ],
+   "subject": "an orange carrot with green leaves",
+   "lesson": {
+    "category": "food",
+    "clue": "it is orange and crunchy and grows under the ground",
+    "stand_in": "🥕"
+   },
+   "about": "A crunchy orange root that grows under the ground.",
+   "kind": "food",
+   "shows": [
+    "vegetables",
+    "food",
+    "letter C",
+    "orange"
+   ],
+   "parts": [
+    "shadow",
+    "root",
+    "tops"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "82da4f06e8c890bb.svg",
+     "width": 1081,
+     "height": 650
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/carrot"
+   },
+   "named": "Carrot"
   },
   {
    "id": "cat-drawing",
@@ -598,6 +951,48 @@
    "named": "Concrete mixer truck"
   },
   {
+   "id": "chair-drawing",
+   "words": [
+    "chair"
+   ],
+   "emoji": [
+    "🪑"
+   ],
+   "subject": "a wooden chair with a tall back",
+   "lesson": {
+    "category": "furniture",
+    "clue": "it has four legs and you sit on it",
+    "stand_in": "🪑"
+   },
+   "about": "A seat with four legs and a back.",
+   "kind": "object",
+   "shows": [
+    "furniture",
+    "home",
+    "counting to four",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "legs",
+    "bars",
+    "seat",
+    "back"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2cc836f87a9802a4.svg",
+     "width": 618,
+     "height": 846
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/chair"
+   },
+   "named": "Wooden chair"
+  },
+  {
    "id": "cone-drawing",
    "words": [
     "cone"
@@ -633,6 +1028,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cone"
    },
    "named": "Cone"
+  },
+  {
+   "id": "cookie-drawing",
+   "words": [
+    "cookie",
+    "chocolate chip cookie"
+   ],
+   "emoji": [
+    "🍪"
+   ],
+   "subject": "a round chocolate chip cookie",
+   "lesson": {
+    "category": "food",
+    "clue": "it is round and sweet with chocolate chips",
+    "stand_in": "🍪"
+   },
+   "about": "A small sweet cake baked flat and round.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "baking",
+    "circle",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "cookie",
+    "chips"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2b6491e50c717205.svg",
+     "width": 844,
+     "height": 650
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cookie"
+   },
+   "named": "Chocolate chip cookie"
   },
   {
    "id": "cow-drawing",
@@ -1374,6 +1810,53 @@
    }
   },
   {
+   "id": "gift-drawing",
+   "words": [
+    "gift",
+    "present"
+   ],
+   "emoji": [
+    "🎁"
+   ],
+   "subject": "a blue gift box with a yellow ribbon and bow",
+   "lesson": {
+    "category": "things",
+    "clue": "it is wrapped with a bow and you open it",
+    "stand_in": "🎁"
+   },
+   "about": "A box wrapped up to give to someone.",
+   "kind": "object",
+   "shows": [
+    "birthdays",
+    "cube",
+    "letter G"
+   ],
+   "parts": [
+    "shadow",
+    "box",
+    "lid",
+    "bow"
+   ],
+   "moves": "its lid lifts and drops back",
+   "forms": {
+    "drawing": {
+     "file": "cf31ec3e75d91894.svg",
+     "width": 733,
+     "height": 604
+    },
+    "moving": {
+     "file": "7cc2c94e1641738d.svg",
+     "width": 751,
+     "height": 721
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/gift"
+   },
+   "named": "Wrapped present"
+  },
+  {
    "id": "hammer-drawing",
    "words": [
     "hammer"
@@ -1599,6 +2082,52 @@
    "named": null
   },
   {
+   "id": "house-drawing",
+   "words": [
+    "house",
+    "home"
+   ],
+   "emoji": [
+    "🏠",
+    "🏡"
+   ],
+   "subject": "a small house with a red roof, a blue door and a chimney",
+   "lesson": {
+    "category": "places",
+    "clue": "people live inside it",
+    "stand_in": "🏠"
+   },
+   "about": "A building where people live.",
+   "kind": "place",
+   "shows": [
+    "homes",
+    "places",
+    "letter H",
+    "shapes in buildings"
+   ],
+   "parts": [
+    "shadow",
+    "base",
+    "walls",
+    "roof",
+    "windows",
+    "chimney",
+    "door"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9cc95153421b1d92.svg",
+     "width": 733,
+     "height": 646
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/house"
+   },
+   "named": "House"
+  },
+  {
    "id": "jam-drawing",
    "words": [
     "jam",
@@ -1640,6 +2169,59 @@
     "spec": "my-tutoring-app/qa/drawings/specs/jam"
    },
    "named": "Strawberry jam jar"
+  },
+  {
+   "id": "jet-drawing",
+   "words": [
+    "jet",
+    "airplane",
+    "plane",
+    "jet plane"
+   ],
+   "emoji": [
+    "✈️",
+    "🛫"
+   ],
+   "subject": "a white and blue passenger jet in the air with its wheels down, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it flies people high over the clouds",
+    "stand_in": "✈️"
+   },
+   "about": "A long white body with a row of small windows, swept-back wings with a jet engine under each one, and a tall blue tail. Its wheels hang down on long legs.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "flying",
+    "going far away",
+    "vehicle parts",
+    "counting windows"
+   ],
+   "parts": [
+    "wings",
+    "tail",
+    "wheels",
+    "engines",
+    "body"
+   ],
+   "moves": "its wheels fold up after take-off and come down again to land",
+   "forms": {
+    "drawing": {
+     "file": "49f9c77c0cfaebff.svg",
+     "width": 874,
+     "height": 423
+    },
+    "moving": {
+     "file": "9191f7616bcb5465.svg",
+     "width": 874,
+     "height": 424
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/jet"
+   },
+   "named": "Passenger jet"
   },
   {
    "id": "key-drawing",
@@ -1731,6 +2313,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/kite"
    },
    "named": "Diamond kite"
+  },
+  {
+   "id": "leaf-drawing",
+   "words": [
+    "leaf"
+   ],
+   "emoji": [
+    "🍃",
+    "🍂"
+   ],
+   "subject": "one green leaf with its veins showing",
+   "lesson": {
+    "category": "plants",
+    "clue": "it is flat and green and grows on a tree",
+    "stand_in": "🍃"
+   },
+   "about": "The flat green part of a plant that catches the sunlight.",
+   "kind": "nature",
+   "shows": [
+    "plants",
+    "nature",
+    "letter L",
+    "green"
+   ],
+   "parts": [
+    "leaf",
+    "veins",
+    "stalk"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "068e957fde412a7d.svg",
+     "width": 588,
+     "height": 853
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/leaf"
+   },
+   "named": "Simple leaf"
   },
   {
    "id": "locomotive-drawing",
@@ -2051,6 +2674,49 @@
    "named": "Bird nest"
   },
   {
+   "id": "net-drawing",
+   "words": [
+    "net",
+    "butterfly net"
+   ],
+   "emoji": [
+    "🥅"
+   ],
+   "subject": "a net bag on a hoop with a wooden handle",
+   "lesson": {
+    "category": "tools",
+    "clue": "it is full of holes and catches butterflies",
+    "stand_in": "🥅"
+   },
+   "about": "A bag made of string with holes in it, for catching things.",
+   "kind": "object",
+   "shows": [
+    "tools",
+    "catching",
+    "letter N",
+    "short e",
+    "rhymes with wet"
+   ],
+   "parts": [
+    "bag",
+    "hoop",
+    "handle",
+    "butterfly"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "13e4a89d47edd76c.svg",
+     "width": 966,
+     "height": 727
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/net"
+   },
+   "named": "Butterfly net"
+  },
+  {
    "id": "pan-drawing",
    "words": [
     "pan",
@@ -2186,6 +2852,48 @@
    "named": "Pig"
   },
   {
+   "id": "pin-drawing",
+   "words": [
+    "pin",
+    "push pin"
+   ],
+   "emoji": [
+    "📌"
+   ],
+   "subject": "a red push pin with a sharp steel point",
+   "lesson": {
+    "category": "school things",
+    "clue": "it is sharp and holds paper on a board",
+    "stand_in": "📌"
+   },
+   "about": "A small sharp point with a handle. It holds paper on a board.",
+   "kind": "object",
+   "shows": [
+    "school things",
+    "sharp",
+    "letter P",
+    "short i",
+    "rhymes with bin"
+   ],
+   "parts": [
+    "shadow",
+    "point",
+    "handle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "136bb1b6fe8753ae.svg",
+     "width": 657,
+     "height": 712
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pin"
+   },
+   "named": "Pushpin"
+  },
+  {
    "id": "pot-drawing",
    "words": [
     "pot",
@@ -2230,6 +2938,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/pot"
    },
    "named": "Stockpot"
+  },
+  {
+   "id": "rainbow-drawing",
+   "words": [
+    "rainbow"
+   ],
+   "emoji": [
+    "🌈"
+   ],
+   "subject": "a rainbow between two white clouds",
+   "lesson": {
+    "category": "weather",
+    "clue": "it has many colours and comes after the rain",
+    "stand_in": "🌈"
+   },
+   "about": "Bands of colour in the sky when the sun shines through rain.",
+   "kind": "nature",
+   "shows": [
+    "weather",
+    "colours",
+    "letter R",
+    "arc"
+   ],
+   "parts": [
+    "bands",
+    "clouds"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d27f8d4206b03307.svg",
+     "width": 1055,
+     "height": 589
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rainbow"
+   },
+   "named": "Rainbow"
   },
   {
    "id": "ring-drawing",
@@ -2316,6 +3063,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/rock"
    },
    "named": "Boulder"
+  },
+  {
+   "id": "sailboat-drawing",
+   "words": [
+    "sailboat",
+    "boat",
+    "sail"
+   ],
+   "emoji": [
+    "⛵"
+   ],
+   "subject": "a red sailboat with white sails on blue water",
+   "lesson": {
+    "category": "things that go",
+    "clue": "the wind pushes it over the water",
+    "stand_in": "⛵"
+   },
+   "about": "A boat that the wind pushes along.",
+   "kind": "vehicle",
+   "shows": [
+    "water",
+    "wind",
+    "letter S",
+    "letter B",
+    "rhymes with goat"
+   ],
+   "parts": [
+    "water",
+    "hull",
+    "sails",
+    "mast"
+   ],
+   "moves": "it rocks on the waves",
+   "forms": {
+    "drawing": {
+     "file": "96da041e518d05ba.svg",
+     "width": 844,
+     "height": 740
+    },
+    "moving": {
+     "file": "dc129dd89c602366.svg",
+     "width": 845,
+     "height": 746
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sailboat"
+   },
+   "named": "Sailboat"
   },
   {
    "id": "school-bus-drawing",
@@ -2413,6 +3210,104 @@
     "spec": "my-tutoring-app/qa/drawings/specs/sheep"
    },
    "named": "Black-faced sheep"
+  },
+  {
+   "id": "ship-drawing",
+   "words": [
+    "ship",
+    "cargo ship",
+    "container ship"
+   ],
+   "emoji": [
+    "🚢"
+   ],
+   "subject": "a big cargo ship stacked with colored containers, sailing on blue water, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it carries big boxes across the sea",
+    "stand_in": "🚢"
+   },
+   "about": "A long dark blue hull with a red bottom, stacks of red, blue, green, yellow and white boxes on deck, and a tall white bridge with a funnel near the back.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "the sea",
+    "carrying heavy things",
+    "sorting by color",
+    "big and small"
+   ],
+   "parts": [
+    "bridge",
+    "water",
+    "containers",
+    "hull",
+    "mast"
+   ],
+   "moves": "it sails along, with waves running past and its radar turning",
+   "forms": {
+    "drawing": {
+     "file": "a8db759acbcf15d8.svg",
+     "width": 1207,
+     "height": 591
+    },
+    "moving": {
+     "file": "7f8dc57095500cc5.svg",
+     "width": 1207,
+     "height": 592
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ship"
+   },
+   "named": "Container ship"
+  },
+  {
+   "id": "snowflake-drawing",
+   "words": [
+    "snowflake",
+    "snow"
+   ],
+   "emoji": [
+    "❄"
+   ],
+   "subject": "a six pointed snowflake of clear ice",
+   "lesson": {
+    "category": "weather",
+    "clue": "it is tiny and icy and falls in winter",
+    "stand_in": "❄"
+   },
+   "about": "A tiny piece of ice that falls from a cloud. It has six arms.",
+   "kind": "nature",
+   "shows": [
+    "weather",
+    "winter",
+    "counting to six",
+    "symmetry",
+    "letter S"
+   ],
+   "parts": [
+    "arms",
+    "heart"
+   ],
+   "moves": "it turns slowly",
+   "forms": {
+    "drawing": {
+     "file": "afbf531924b5f1aa.svg",
+     "width": 831,
+     "height": 959
+    },
+    "moving": {
+     "file": "8b6e9af8471a4624.svg",
+     "width": 946,
+     "height": 959
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/snowflake"
+   },
+   "named": "Snowflake"
   },
   {
    "id": "sock-drawing",
@@ -2585,6 +3480,48 @@
    "named": "Stop sign"
   },
   {
+   "id": "strawberry-drawing",
+   "words": [
+    "strawberry"
+   ],
+   "emoji": [
+    "🍓"
+   ],
+   "subject": "one ripe red strawberry with green leaves",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a red fruit with tiny seeds outside",
+    "stand_in": "🍓"
+   },
+   "about": "A sweet red fruit with tiny seeds on the outside.",
+   "kind": "food",
+   "shows": [
+    "fruit",
+    "food",
+    "letter S",
+    "red"
+   ],
+   "parts": [
+    "shadow",
+    "berry",
+    "leaves",
+    "stalk",
+    "seeds"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "add627a687daf26c.svg",
+     "width": 709,
+     "height": 688
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/strawberry"
+   },
+   "named": "Strawberry"
+  },
+  {
    "id": "sun-drawing",
    "words": [
     "sun"
@@ -2631,6 +3568,97 @@
     "spec": "my-tutoring-app/qa/drawings/specs/sun"
    },
    "named": "Sun"
+  },
+  {
+   "id": "teddy-bear-drawing",
+   "words": [
+    "teddy bear",
+    "teddy",
+    "stuffed bear"
+   ],
+   "emoji": [
+    "🧸"
+   ],
+   "subject": "a brown teddy bear with a red bow, sitting",
+   "lesson": {
+    "category": "toys",
+    "clue": "it is soft and you hug it in bed",
+    "stand_in": "🧸"
+   },
+   "about": "A soft toy bear to hug.",
+   "kind": "toy",
+   "shows": [
+    "toys",
+    "soft and hard",
+    "letter T",
+    "bedtime"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "head",
+    "arms",
+    "legs",
+    "bow"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3ae2dd342f801245.svg",
+     "width": 594,
+     "height": 692
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/teddy-bear"
+   },
+   "named": "Teddy bear"
+  },
+  {
+   "id": "tent-drawing",
+   "words": [
+    "tent"
+   ],
+   "emoji": [
+    "⛺"
+   ],
+   "subject": "an orange tent with its door open",
+   "lesson": {
+    "category": "places",
+    "clue": "you sleep in it when you camp",
+    "stand_in": "⛺"
+   },
+   "about": "A small house made of cloth for sleeping outdoors.",
+   "kind": "place",
+   "shows": [
+    "camping",
+    "homes",
+    "triangle",
+    "letter T",
+    "short e"
+   ],
+   "parts": [
+    "shadow",
+    "floor",
+    "back",
+    "walls",
+    "bed",
+    "ropes",
+    "door",
+    "pole"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d82d67e4ff9a36b7.svg",
+     "width": 1050,
+     "height": 633
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tent"
+   },
+   "named": "A-frame camping tent"
   },
   {
    "id": "tractor-drawing",
@@ -2739,6 +3767,46 @@
    "named": "Front-loading garbage truck"
   },
   {
+   "id": "tree-drawing",
+   "words": [
+    "tree"
+   ],
+   "emoji": [
+    "🌳"
+   ],
+   "subject": "a tree with a brown trunk and a round green top",
+   "lesson": {
+    "category": "plants",
+    "clue": "it is tall and has leaves and a trunk",
+    "stand_in": "🌳"
+   },
+   "about": "A tall plant with a trunk, branches and leaves.",
+   "kind": "nature",
+   "shows": [
+    "plants",
+    "nature",
+    "letter T",
+    "rhymes with bee"
+   ],
+   "parts": [
+    "shadow",
+    "trunk",
+    "leaves"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1b32157587fecba6.svg",
+     "width": 819,
+     "height": 866
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tree"
+   },
+   "named": "Leafy tree"
+  },
+  {
    "id": "trout-drawing",
    "words": [
     "trout",
@@ -2785,6 +3853,190 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trout"
    }
+  },
+  {
+   "id": "tulip-drawing",
+   "words": [
+    "tulip",
+    "flower"
+   ],
+   "emoji": [
+    "🌷"
+   ],
+   "subject": "one red tulip on a green stem with two leaves",
+   "lesson": {
+    "category": "plants",
+    "clue": "it blooms in spring and looks like a cup",
+    "stand_in": "🌷"
+   },
+   "about": "A flower shaped like a cup that opens in spring.",
+   "kind": "nature",
+   "shows": [
+    "flowers",
+    "plants",
+    "spring",
+    "letter T"
+   ],
+   "parts": [
+    "shadow",
+    "leaves",
+    "stem",
+    "petals"
+   ],
+   "moves": "it sways in the wind",
+   "forms": {
+    "drawing": {
+     "file": "319414528a63717c.svg",
+     "width": 574,
+     "height": 757
+    },
+    "moving": {
+     "file": "0734d639a3e95335.svg",
+     "width": 608,
+     "height": 761
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tulip"
+   },
+   "named": "Tulip"
+  },
+  {
+   "id": "umbrella-drawing",
+   "words": [
+    "umbrella"
+   ],
+   "emoji": [
+    "☂",
+    "☔"
+   ],
+   "subject": "an open umbrella with red and white panels",
+   "lesson": {
+    "category": "weather",
+    "clue": "you hold it over your head in the rain",
+    "stand_in": "☂"
+   },
+   "about": "It opens over your head and keeps the rain off.",
+   "kind": "object",
+   "shows": [
+    "weather",
+    "rain",
+    "letter U",
+    "short u"
+   ],
+   "parts": [
+    "ribs",
+    "shaft",
+    "cloth",
+    "tip"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "22c8a7a24523d6c2.svg",
+     "width": 745,
+     "height": 687
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/umbrella"
+   },
+   "named": "Umbrella"
+  },
+  {
+   "id": "van-drawing",
+   "words": [
+    "van",
+    "delivery van"
+   ],
+   "emoji": [
+    "🚐"
+   ],
+   "subject": "a white and blue delivery van with parcels inside its side door, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it brings parcels to your door",
+    "stand_in": "🚐"
+   },
+   "about": "A tall white body with a blue band, a short sloping hood and a big windshield. Its side door slides back to show brown parcels on the floor and shelf.",
+   "kind": "vehicle",
+   "shows": [
+    "community helpers",
+    "transport",
+    "delivering parcels",
+    "vehicle parts",
+    "inside and outside"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "front",
+    "parcels",
+    "frame",
+    "wheels",
+    "wells",
+    "door"
+   ],
+   "moves": "its side door slides back to show the parcels, then slides shut",
+   "forms": {
+    "drawing": {
+     "file": "b10c946d09c3b312.svg",
+     "width": 733,
+     "height": 403
+    },
+    "moving": {
+     "file": "60e986f35f6f0fa3.svg",
+     "width": 733,
+     "height": 403
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/van"
+   },
+   "named": "Delivery van"
+  },
+  {
+   "id": "water-drop-drawing",
+   "words": [
+    "water drop",
+    "drop",
+    "raindrop"
+   ],
+   "emoji": [
+    "💧"
+   ],
+   "subject": "one clear blue drop of water",
+   "lesson": {
+    "category": "weather",
+    "clue": "it is wet and falls from a rain cloud",
+    "stand_in": "💧"
+   },
+   "about": "A little bit of water, the way it falls as rain.",
+   "kind": "nature",
+   "shows": [
+    "water",
+    "weather",
+    "letter D",
+    "letter W"
+   ],
+   "parts": [
+    "drop",
+    "shine"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "ac60c7e0687e2f56.svg",
+     "width": 622,
+     "height": 823
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/water-drop"
+   },
+   "named": "Water droplet"
   },
   {
    "id": "web-drawing",

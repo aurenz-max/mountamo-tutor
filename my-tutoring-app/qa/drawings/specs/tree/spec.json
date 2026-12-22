@@ -1,0 +1,23 @@
+{
+ "id": "tree",
+ "words": [
+  "tree"
+ ],
+ "emoji": [
+  "🌳"
+ ],
+ "kind": "nature",
+ "subject": "a tree with a brown trunk and a round green top",
+ "about": "A tall plant with a trunk, branches and leaves.",
+ "shows": [
+  "plants",
+  "nature",
+  "letter T",
+  "rhymes with bee"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it is tall and has leaves and a trunk",
+  "stand_in": "🌳"
+ }
+}
