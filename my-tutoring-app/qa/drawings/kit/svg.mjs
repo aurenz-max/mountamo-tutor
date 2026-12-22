@@ -48,30 +48,43 @@ function inFront(a, b, eye) {
   return 0;
 }
 
-/** Paint order, far to near. */
-export function order(solids, cam) {
-  const outline = solids.map(s => {
+/** Paint order, far to near. `among(k)`: every piece as it stands at frame k; two travelling pieces are compared where both are seen. */
+export function order(every, cam, among) {
+  const fixed = new Map(), key = (id, s) => `${id}/${s.span?.[0] ?? ''}`;
+  for (const s of every) if (s.host !== undefined) { const k = key(s.host, s); fixed.has(k) ? fixed.get(k).push(s) : fixed.set(k, [s]); }
+  const solids = every.filter(s => s.host === undefined);
+  const outlineOf = (s) => {
+    if (s.outline) return s.outline;
     const pts = vertsOf(s).map(cam.project);
-    if (s.hose) { const w = s.hose.r * cam.scale(s.hose.pts[0]); return hull(pts.flatMap(p => [[p[0] - w, p[1] - w], [p[0] + w, p[1] + w], [p[0] - w, p[1] + w], [p[0] + w, p[1] - w]])); }
-    return hull(pts);
-  });
-  const near = solids.map(s => { const d = vertsOf(s).map(cam.depth); return { mid: d.reduce((a, b) => a + b, 0) / d.length, min: Math.min(...d), max: Math.max(...d) }; });
+    if (s.hose) { const w = s.hose.r * cam.scale(s.hose.pts[0]); return (s.outline = hull(pts.flatMap(p => [[p[0] - w, p[1] - w], [p[0] + w, p[1] + w], [p[0] - w, p[1] + w], [p[0] + w, p[1] - w]]))); }
+    return (s.outline = hull(pts));
+  };
+  const midOf = (s) => s.far ??= vertsOf(s).reduce((a, p) => a + cam.depth(p), 0) / vertsOf(s).length;
   const over = solids.map(() => []); // over[i]: pieces that must be painted before i
   for (let i = 0; i < solids.length; i++) for (let j = i + 1; j < solids.length; j++) {
-    if (outline[i].length < 3 || outline[j].length < 3 || !overlap(outline[i], outline[j])) continue;
-    let side = inFront(solids[i], solids[j], cam.eye), sure = side !== 0;
-    if (solids[i].over === solids[j].tag && solids[j].tag) { side = 1; sure = true; }
-    if (solids[j].over === solids[i].tag && solids[i].tag) { side = -1; sure = true; }
-    if (!side) side = near[i].mid < near[j].mid ? 1 : -1;
+    let a = solids[i], b = solids[j];
+    if (a.span && b.span) {
+      const from = Math.max(a.span[0], b.span[0]), to = Math.min(a.span[1], b.span[1]);
+      if (from >= to) continue; // never seen together
+      const k = (from + to) >> 1;
+      if (k !== a.span[2]) a = among(k)[a.id];
+      if (k !== b.span[2]) b = among(k)[b.id];
+    }
+    if (outlineOf(a).length < 3 || outlineOf(b).length < 3 || !overlap(outlineOf(a), outlineOf(b))) continue;
+    let side = inFront(a, b, cam.eye), sure = side !== 0;
+    if (a.over === b.tag && b.tag) { side = 1; sure = true; }
+    if (b.over === a.tag && a.tag) { side = -1; sure = true; }
+    if (!side) side = midOf(a) < midOf(b) ? 1 : -1;
     (side > 0 ? over[i] : over[j]).push({ s: side > 0 ? j : i, sure });
   }
+  const near = solids.map(s => ({ mid: midOf(s) }));
   const state = solids.map(() => 0), out = [], start = solids.map((_, i) => i).sort((a, b) => near[b].mid - near[a].mid);
   const visit = (i) => {
     if (state[i]) return;
     state[i] = 1;
     for (const o of over[i].sort((a, b) => b.sure - a.sure || near[b.s].mid - near[a.s].mid)) if (!state[o.s]) visit(o.s);
     state[i] = 2;
-    out.push(solids[i]);
+    out.push(solids[i], ...(fixed.get(key(solids[i].id, solids[i])) ?? []));
   };
   start.forEach(visit);
   return out;
@@ -137,13 +150,45 @@ export function shadowOn(o, n, solids, within, self) {
 const f1 = (x) => { const s = x.toFixed(1); return s.endsWith('.0') ? s.slice(0, -2) : s; };
 const ring = (pts) => 'M' + pts.map(p => `${f1(p[0])} ${f1(p[1])}`).join('L') + 'Z';
 
-export function drawSvg(model, cam, { pad = 14, ground = true, title, motion } = {}) {
-  const defs = [], seen = new Map(), solids = model.solids, P = cam.project;
-  stand(solids.flatMap(vertsOf));
-  const air = rays(solids), all = solids.flatMap(vertsOf), tall = Math.max(...all.map(p => p[1])) - Math.min(...all.map(p => p[1])), reach = tall * 0.28;
+/** Is time x inside [a, b], which may run past the end? */
+const shown = ([a, b], x) => (a < b ? x >= a && x < b : x >= a || x < b);
+
+/** `model.time`: the moment of the movement a still picture shows. */
+export function drawSvg(model, cam, { motion, ...how } = {}) {
+  stand(model.solids.flatMap(vertsOf));
+  const now = model.solids.filter(s => s.blink !== 1 && (!s.when || shown(s.when, model.time ?? 0)));
+  const still = paintAll({ still: now }, cam, how);
+  const moving = motion && paintAll(film(motion, cam), cam, how);
+  return { ...still, moving };
+}
+
+/**
+ * `still`: pieces that do not travel. `passing`: for a film, the travelling pieces, once for each `span` of frames that one drawing of
+ * them lasts. `among(k)` gives every piece as it stands at frame k, for light and shade.
+ * `cls`: the CSS class that carries a piece. `floors`: shadows that travel over the ground.
+ */
+function paintAll({ still, passing = [], among, floors = [], css = '', reachOf = [] }, cam, { pad = 14, ground = true, title } = {}) {
+  const defs = [], seen = new Map(), P = cam.project, everything = [...still, ...passing];
+  let low = Infinity, high = -Infinity;
+  for (const s of everything) for (const p of vertsOf(s)) { if (p[1] < low) low = p[1]; if (p[1] > high) high = p[1]; }
+  const reach = (high - low) * 0.28;
+  // Light and shade are read among the pieces that stand together at that moment.
+  const world = (list) => { const solids = list.filter(s => !s.loose); return { solids, air: rays(solids) }; }, alone = world(still), worlds = new Map();
+  const worldAt = (k) => { if (!worlds.has(k)) worlds.set(k, world(among(k))); return worlds.get(k); };
+  let { solids, air } = alone;
   const shade = (mat, p, n, eye, more) => lightOn(mat, p, n, eye, { open: 0.22 + 0.78 * air.open(p, n, reach) ** 1.15, ...more });
   /** Is every one of these spots behind something? Then the child never sees it, and it is left out. */
-  const hidden = (spots, s) => spots.every(p => { const d = sub(p, cam.eye), l = Math.hypot(...d); return air.blocked(cam.eye, unit(d), l - 0.02, s); });
+  const behind = (p, among, s) => { const d = sub(p, cam.eye), l = Math.hypot(...d); return among.blocked(cam.eye, unit(d), l - 0.02, s); };
+  const hidden = (spots, s) => {
+    if (s.loop || s.blink !== undefined) return false;
+    if (!s.span) return spots.every(p => behind(p, air, s));
+    // Something that travels, or stands behind what travels, is looked for at the start, middle and end of its time.
+    const [from, to, d] = s.span, at0 = basis(vertsOf(s), pose(s));
+    return [d, from, to].every(k => {
+      const there = among(k)[s.id], c = k === d ? null : carry(at0, basis(vertsOf(there), pose(s)));
+      return spots.every(p => behind(c ? [0, 1, 2].map(i => c[i * 3] * p[0] + c[i * 3 + 1] * p[1] + c[i * 3 + 2] * p[2] + c[9 + i]) : p, worldAt(k).air, there));
+    });
+  };
   const spotsOf = (poly) => { const c = mean(poly), out = [c]; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; out.push(add(c, sub(p, c), 0.95), add(c, sub(mean([p, q]), c), 0.93), add(c, sub(p, c), 0.5)); }); return out; };
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const mark = (pts) => { for (const [x, y] of pts) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; } };
@@ -207,7 +252,7 @@ export function drawSvg(model, cam, { pad = 14, ground = true, title, motion } =
       const op = m.opacity < 1 ? ` opacity="${m.opacity}"` : '';
       out.push(m.width ? `<path d="${m.curve ? smooth(m.p.map(P)) : 'M' + m.p.map(P).map(p => `${f1(p[0])} ${f1(p[1])}`).join('L')}" fill="none" stroke="${c}" stroke-width="${f1(Math.max(0.5, m.width * cam.scale(m.p[0])))}" stroke-linecap="round" stroke-linejoin="round"${op}/>` : path(ring(m.p.map(P)), c, op));
     }
-    if (w * h > 60 && dot(f.n, KEY) > 0.03 && !s.mat.glow) {
+    if (w * h > 60 && dot(f.n, KEY) > 0.03 && !s.mat.glow && !s.unshaded) {
       const dark = shadowOn(pts[0], f.n, solids, [pts, ...holes], s);
       if (dark.length) {
         out.push(path(dark.map(p => ring(p.map(P))).join(''), flatFill(s.mat, pts, f.n, { lit: 0 }), ' opacity=".85"'));
@@ -341,9 +386,9 @@ export function drawSvg(model, cam, { pad = 14, ground = true, title, motion } =
   };
   const smooth = (p) => { let d = `M${f1(p[0][0])} ${f1(p[0][1])}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] ?? p[i], b = p[i], c = p[i + 1], e = p[i + 2] ?? c; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(f1).join(' ')}`; } return d; };
 
-  const { moves, css } = motion ? animate(model, motion, cam) : { moves: solids.map(() => ''), css: '' };
-  const drawn = [];
-  for (const s of order(solids, cam)) {
+  const drawn = [], uses = new Map();
+  for (const s of order(everything, cam, among)) {
+    ({ solids, air } = s.span ? worldAt(s.span[2]) : alone);
     const out = [];
     if (s.mat.crystal) drawCrystal(s, out);
     else if (s.sphere) drawBall(s, out);
@@ -362,69 +407,142 @@ export function drawSvg(model, cam, { pad = 14, ground = true, title, motion } =
       }
       if (tiles.length) drawPatch(s, tiles, out);
     }
-    if (out.length) { const move = moves[s.id]; if (drawn.at(-1)?.part === s.part && drawn.at(-1).move === move) drawn.at(-1).out.push(...out); else drawn.push({ part: s.part, move, out }); }
+    if (!out.length) continue;
+    // What looks the same at several moments is written once.
+    const own = s.span ? out.join('') : '';
+    if (own.length > 160) { const n = uses.get(own); if (n) { n.count++; out.splice(0, out.length, n); } else { const u = { id: `u${uses.size.toString(36)}`, body: own, count: 1 }; uses.set(own, u); out.splice(0, out.length, u); } }
+    const last = drawn.at(-1), cls = s.cls ?? '';
+    if (last?.part === s.part && last.cls === cls) last.out.push(...out); else drawn.push({ part: s.part, cls, out });
   }
 
   let floor = '';
   if (ground) {
-    const dark = shadowOn([0, 0, 0], [0, 1, 0], solids, null, null), d = dark.map(p => ring(p.map(P))).join('');
-    dark.forEach(p => mark(p.map(P).map(([x, y]) => [x, y])));
+    const outline = (list) => { const dark = shadowOn([0, 0, 0], [0, 1, 0], list, null, null); dark.forEach(p => mark(p.map(P))); return dark.map(p => ring(p.map(P))).join(''); };
+    const paths = [`<path d="${outline(still)}"/>`, ...floors.map(f => { const d = outline(f.solids); return d && `<path class="${f.cls}" d="${d}"/>`; })];
     defs.push('<filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>');
-    floor = `<path data-part="shadow" d="${d}" fill="#020617" fill-rule="nonzero" opacity=".5" filter="url(#soft)"/>`;
+    floor = `<g data-part="shadow" fill="#020617" fill-rule="nonzero" opacity=".5" filter="url(#soft)">${paths.join('')}</g>`;
   }
-  if (css) for (let k = 0; k < motion.frames; k += 2) mark(motion.build(k / motion.frames).solids.flatMap(vertsOf).map(P)); // room to move in
+  mark(reachOf); // room to move in
   const W = Math.ceil(x1 - x0 + pad * 2), H = Math.ceil(y1 - y0 + pad * 2);
-  const write = (moving) => {
-  const body = drawn.map(g => `<g data-part="${g.part}"${moving && g.move ? ` class="${g.move}"` : ''}>${g.out.join('')}</g>`).join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f1(x0 - pad)} ${f1(y0 - pad)} ${W} ${H}">${title ? `<title>${title}</title>` : ''}${moving ? css : ''}<defs>${defs.join('')}</defs>\n${floor}\n<g stroke-width=".5" stroke-linejoin="round">${body}</g>\n</svg>\n`;
-  };
-  return { width: W, height: H, svg: write(false), moving: css && write(true) };
+  const body = drawn.map(g => `<g data-part="${g.part}"${g.cls ? ` class="${g.cls}"` : ''}>${g.out.map(o => (typeof o === 'string' ? o : o.count === 1 ? o.body : `<use href="#${o.id}"/>`)).join('')}</g>`).join('\n');
+  for (const u of uses.values()) if (u.count > 1) defs.push(`<g id="${u.id}">${u.body}</g>`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg"${css ? ' id="still"' : ''} viewBox="${f1(x0 - pad)} ${f1(y0 - pad)} ${W} ${H}">${title ? `<title>${title}</title>` : ''}${css}<defs>${defs.join('')}</defs>\n${floor}\n<g stroke-width=".5" stroke-linejoin="round">${body}</g>\n</svg>\n`;
+  return { width: W, height: H, svg };
 }
 
+/** Where a piece is and which way it faces, as three points that move with it. */
+const pose = (s) => {
+  if (s.mark) return s.mark;
+  const v = vertsOf(s), o = v[0];
+  let a = v[1], b = v[2], best = -1;
+  for (const p of v) if (Math.hypot(...sub(p, o)) > Math.hypot(...sub(a, o)) + 1e-9) a = p;
+  const ia = v.indexOf(a), u = unit(sub(a, o));
+  let ib = 1;
+  v.forEach((p, i) => { const h = Math.hypot(...cross(u, sub(p, o))); if (h > best + 1e-9) { best = h; ib = i; } });
+  return (s.mark = [0, ia, ib]);
+};
+const basis = (v, [i, j, k]) => { const x = unit(sub(v[j], v[i])), z = unit(cross(x, sub(v[k], v[i]))); return { o: v[i], x, y: cross(z, x), z }; };
+/** The turn and slide from one place to another, as 12 numbers. */
+function carry(a, b) {
+  const r = [0, 1, 2].map(i => [0, 1, 2].map(j => a.x[j] * b.x[i] + a.y[j] * b.y[i] + a.z[j] * b.z[i]));
+  return [...r.flat(), ...[0, 1, 2].map(i => b.o[i] - dot(r[i], a.o))];
+}
+/** The flat slide, turn and stretch that best takes one set of screen points to another, and how far off it is at worst. */
+function fit(from, to) {
+  const c = (l) => [l.reduce((s, p) => s + p[0], 0) / l.length, l.reduce((s, p) => s + p[1], 0) / l.length], p0 = c(from), q0 = c(to);
+  let xx = 0, xy = 0, yy = 0, ax = 0, ay = 0, bx = 0, by = 0;
+  from.forEach((p, i) => { const x = p[0] - p0[0], y = p[1] - p0[1], u = to[i][0] - q0[0], v = to[i][1] - q0[1]; xx += x * x; xy += x * y; yy += y * y; ax += u * x; ay += u * y; bx += v * x; by += v * y; });
+  // A thin bar says little about its own width, so a plain turn is mixed in.
+  const w = Math.atan2(bx - ay, ax + by), k = (xx + yy) * 0.002 + 1e-6, cw = Math.cos(w) * k, sw = Math.sin(w) * k;
+  xx += k; yy += k; ax += cw; ay -= sw; bx += sw; by += cw;
+  const det = xx * yy - xy * xy, a = (ax * yy - ay * xy) / det, g = (ay * xx - ax * xy) / det, b = (bx * yy - by * xy) / det, h = (by * xx - bx * xy) / det;
+  const e = q0[0] - a * p0[0] - g * p0[1], f = q0[1] - b * p0[0] - h * p0[1];
+  const off = Math.max(...from.map((p, i) => Math.hypot(a * p[0] + g * p[1] + e - to[i][0], b * p[0] + h * p[1] + f - to[i][1])));
+  return { m: [a, b, g, h].map(v => +v.toFixed(5)).concat(+e.toFixed(2), +f.toFixed(2)), off };
+}
+const some = (list, n = 160) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.floor((i * list.length) / n)]));
+
 /**
- * Movement. The model is built again at each moment; every piece that moved did so by sliding and turning in the side
- * plane (x, y), and that is carried to the screen by the camera's own slant there. So the drawing keeps its light and
- * detail, joints stay joined, and a moving picture is only a few KB larger than a still one. The movement rests when the
- * device asks for less motion.
+ * Movement. The model is built again at every frame. Pieces that travel together are one group; the camera sees where the
+ * group's points go, and the nearest flat slide, turn and stretch carries its drawing there. When the group has turned so
+ * far that its light or its visible sides would be wrong, it is drawn afresh and the new drawing takes over. So a thing may
+ * turn any way in space, with true light, and most of a moving picture is still drawn only once.
+ *
+ * A piece with `loop: n` repeats a short movement n times (track shoes, sleepers, wheel bolts) and may end where the next one
+ * began. It is drawn once. A piece with `when: [a, b]` is there only from
+ * time a to time b (0..1; past the end when a > b). A `loose` piece (a tumbling stone) shades nothing and may turn further before it is drawn afresh.
+ * A piece with `blink: 0` or `1` is a lamp that is lit half the time.
  */
-function animate(model, { seconds, frames, build }, cam) {
-  const rest = model.solids, count = rest.length, paths = rest.map(() => []);
-  for (let k = 0; k <= frames; k++) {
-    const now = build(k === frames ? 0 : k / frames).solids;
-    if (now.length !== count) throw new Error('the moving model gains or loses pieces, so they cannot be matched');
-    rest.forEach((s, i) => {
-      const a = vertsOf(s), b = vertsOf(now[i]);
-      let far = 1; for (let j = 1; j < a.length; j++) if (Math.hypot(a[j][0] - a[0][0], a[j][1] - a[0][1]) > Math.hypot(a[far][0] - a[0][0], a[far][1] - a[0][1])) far = j;
-      const turn = Math.atan2(b[far][1] - b[0][1], b[far][0] - b[0][0]) - Math.atan2(a[far][1] - a[0][1], a[far][0] - a[0][0]), c = Math.cos(turn), n = Math.sin(turn);
-      paths[i].push([c, n, b[0][0] - (c * a[0][0] - n * a[0][1]), b[0][1] - (n * a[0][0] + c * a[0][1]), turn]);
-    });
-  }
-  const still = (p) => p.every(m => Math.abs(m[4]) < 1e-5 && Math.hypot(m[2], m[3]) < 1e-4);
-  const moving = rest.filter((_, i) => !still(paths[i]));
-  if (!moving.length) return { moves: rest.map(() => ''), css: '' };
-  // The camera's slant, read at the middle of what moves: screen = o + X * x + Y * y.
-  const c = mean(moving.flatMap(vertsOf)), e = 0.5, d = (v) => { const p = cam.project(add(c, v, e)), q = cam.project(add(c, v, -e)); return [(p[0] - q[0]) / (2 * e), (p[1] - q[1]) / (2 * e)]; };
-  const frame = (z) => { const X = d([1, 0, 0]), Y = d([0, 1, 0]), o0 = cam.project([c[0], c[1], z]), o = [o0[0] - X[0] * c[0] - Y[0] * c[1], o0[1] - X[1] * c[0] - Y[1] * c[1]]; return { X, Y, o, det: X[0] * Y[1] - X[1] * Y[0] }; };
-  const F = frame(c[2]);
-  const onScreen = ([co, si, tx, ty]) => {
-    // A * M * A^-1, with A the slant and M the movement.
-    const { X, Y, o, det } = F, inv = [Y[1] / det, -X[1] / det, -Y[0] / det, X[0] / det];
-    const a = X[0] * co + Y[0] * si, b = X[1] * co + Y[1] * si, g = -X[0] * si + Y[0] * co, h = -X[1] * si + Y[1] * co;
-    const m = [a * inv[0] + g * inv[1], b * inv[0] + h * inv[1], a * inv[2] + g * inv[3], b * inv[2] + h * inv[3]];
-    const e0 = X[0] * tx + Y[0] * ty + o[0], f0 = X[1] * tx + Y[1] * ty + o[1];
-    return [...m.map(v => +v.toFixed(5)), +(e0 - m[0] * o[0] - m[2] * o[1]).toFixed(2), +(f0 - m[1] * o[0] - m[3] * o[1]).toFixed(2)];
+function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
+  const at = Array.from({ length: frames + 1 }, (_, k) => build(k / frames).solids), first = at[0], P = cam.project;
+  if (at.some(l => l.length !== first.length)) throw new Error('the moving model gains or loses pieces, so they cannot be matched');
+  const pct = (k, n = frames) => +((k / n) * 100).toFixed(2);
+  const steps = 8, loops = new Map();
+  const loopAt = (n, k) => { const key = `${n}/${k}`; if (!loops.has(key)) loops.set(key, build((k / steps) * (1 - 1e-6) / n).solids); return loops.get(key); };
+  const rules = [], times = new Map(), cuts = new Set();
+  /** A class for what is there only part of the time. */
+  const shownIn = ([a, b]) => {
+    const k = `${a}-${b}`, v = (on) => `{visibility:${on ? 'visible' : 'hidden'}}`;
+    if (!times.has(k)) { const n = `w${times.size}`, wrap = a > b; times.set(k, n); rules.push(`@keyframes ${n}{0%${v(shown([a, b], 0))}${pct(Math.min(a, b), 1)}%${v(!wrap)}${pct(Math.max(a, b), 1)}%${v(wrap)}100%${v(wrap)}}.${n}{animation:${n} ${seconds}s step-end infinite${shown([a, b], 0) ? '' : ';visibility:hidden'}}`); }
+    return times.get(k);
   };
-  const names = new Map(), rules = [];
-  const moves = rest.map((_, i) => {
-    if (still(paths[i])) return '';
-    const key = paths[i].map(m => m.map(v => v.toFixed(3)).join()).join(';');
-    if (!names.has(key)) {
-      const name = 'm' + names.size;
-      names.set(key, name);
-      rules.push(`@keyframes ${name}{${paths[i].map((m, k) => `${+((k / frames) * 100).toFixed(2)}%{transform:matrix(${onScreen(m).join()})}`).join('')}}.${name}{animation-name:${name}}`);
-    }
-    return names.get(key);
+  const still = [], groups = new Map(), looped = new Map(), reachOf = [];
+  first.forEach((s, i) => {
+    const v = vertsOf(s), where = (o) => carry(basis(v, pose(s)), basis(vertsOf(o), s.mark)), key = (list) => list.map(o => (s.hose ? vertsOf(o).flat() : where(o)).map(x => x.toFixed(4)).join()).join(';');
+    if (s.loop) { const k = `${s.loop}:${key(Array.from({ length: steps + 1 }, (_, j) => loopAt(s.loop, j)[i]))}`; looped.has(k) ? looped.get(k).push(i) : looped.set(k, [i]); still.push(s); return; }
+    const moves = at.some(l => vertsOf(l[i]).some((p, j) => Math.hypot(...sub(p, v[j])) > 1e-4));
+    if (!moves && s.when) { s.cls = shownIn(s.when); still.push(s); return; }
+    if (!moves) { if (s.blink !== undefined) s.cls = `b${s.blink}`; still.push(s); return; }
+    const k = `${s.when ?? ''}:${key(at.map(l => l[i]))}`;
+    if (s.when) s.when.forEach(x => cuts.add(Math.round(x * frames)));
+    groups.has(k) ? groups.get(k).push(i) : groups.set(k, [i]);
   });
-  const list = [...names.values()].map(n => '.' + n).join();
-  return { moves, css: `<style>${list}{animation:${seconds}s linear infinite}${rules.join('')}@media (prefers-reduced-motion:reduce){${list}{animation:none}}</style>` };
+
+  let L = 0;
+  for (const [k, list] of looped) {
+    const n = +k.split(':')[0], cls = `l${L++}`, pts = (l) => some(list.flatMap(i => vertsOf(l[i]))).map(P), from = pts(first);
+    const keys = Array.from({ length: steps + 1 }, (_, j) => { const to = pts(loopAt(n, j)); reachOf.push(...to); return `${pct(j, steps)}%{transform:matrix(${fit(from, to).m.join()})}`; });
+    rules.push(`@keyframes ${cls}{${keys.join('')}}.${cls}{animation:${cls} ${+(seconds / n).toFixed(3)}s linear infinite}`);
+    for (const i of list) first[i].cls = cls;
+  }
+
+  const teams = [...groups.values()].map(list => ({ list, pts: at.map(l => some(list.flatMap(i => vertsOf(l[i]))).map(P)), way: at.map(l => basis(vertsOf(l[list[0]]), pose(first[list[0]]))) }));
+  teams.forEach(t => t.pts.forEach(p => reachOf.push(...p)));
+  const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, (dot(a.x, b.x) + dot(a.y, b.y) + dot(a.z, b.z) - 1) / 2))) * 180 / Math.PI;
+  const passing = [], floors = [], seenIn = new Map();
+  /** The rule that shows a drawing from frame i to frame j. */
+  const during = (i, j) => {
+    const k = `v${i}_${j}`;
+    if (!seenIn.has(k)) { seenIn.set(k, k); rules.push(`@keyframes ${k}{0%{visibility:${i ? 'hidden' : 'visible'}}${i ? `${pct(i)}%{visibility:visible}` : ''}${j < frames ? `${pct(j)}%{visibility:hidden}` : ''}100%{visibility:${j < frames ? 'hidden' : 'visible'}}}`); }
+    return `${k} ${seconds}s step-end infinite`;
+  };
+  teams.forEach((t, g) => {
+    const { when: w, loose } = first[t.list[0]], most = loose ? turn * 4 : turn;
+    const holds = (i, j) => { const d = (i + j) >> 1; for (let k = i; k <= j; k++) if (angle(t.way[d], t.way[k]) > most || fit(t.pts[d], t.pts[k]).off > slip) return false; return true; };
+    for (let i = 0; i < frames;) {
+      let j = i + 1;
+      while (j < frames && !(w && w.some(x => Math.round(x * frames) === j)) && holds(i, j + 1)) j++;
+      const from = i;
+      i = j;
+      if (w && !shown(w, (from + j) / 2 / frames)) continue;
+      const d = (from + j) >> 1, cls = `m${g}_${from}`, whole = j - from === frames;
+      const rests = t.pts.slice(from, j + 1).every(l => l.every((p, q) => Math.hypot(p[0] - t.pts[d][q][0], p[1] - t.pts[d][q][1]) < 0.15));
+      const carryBy = (name, a, to) => {
+        const runs = [];
+        if (!rests) { const keys = []; for (let k = from; k <= j; k++) keys.push(`${pct(k)}%{transform:matrix(${fit(a, to(k)).m.join()})}`); rules.push(`@keyframes ${name}{${keys.join('')}}`); runs.push(`${name} ${seconds}s linear infinite`); }
+        if (!whole) runs.push(during(from, j));
+        rules.push(`.${name}{${runs.length ? `animation:${runs.join()}` : ''}${from ? ';visibility:hidden' : ''}}`);
+      };
+      carryBy(cls, t.pts[d], k => t.pts[k]);
+      const own = t.list.map(q => ({ ...at[d][q], span: [from, j, d], cls }));
+      passing.push(...own);
+      if ((loose && !rests) || !own.some(s => !s.noShadow && !s.mat.clear && !s.hose)) continue;
+      const onFloor = (l) => some(t.list.flatMap(q => vertsOf(l[q]))).map(v => P(add(v, KEY, -v[1] / KEY[1])));
+      carryBy(`${cls}s`, onFloor(at[d]), k => onFloor(at[k]));
+      floors.push({ cls: `${cls}s`, solids: own });
+    }
+  });
+  for (const b of [0, 1]) if (still.some(s => s.blink === b)) { rules.push(`@keyframes b${b}{0%{visibility:${b ? 'hidden' : 'visible'}}50%{visibility:${b ? 'visible' : 'hidden'}}100%{visibility:${b ? 'hidden' : 'visible'}}}.b${b}{animation:b${b} .9s step-end infinite}`); }
+  const css = `<style>${rules.join('')}@media (prefers-reduced-motion:reduce){g,path{animation:none!important}}#still:target *{animation:none!important}</style>`;
+  return { still, passing, among: (k) => at[k], floors, css: rules.length ? css : '', reachOf };
 }

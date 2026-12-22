@@ -1,0 +1,25 @@
+{
+ "id": "freight-train",
+ "words": [
+  "freight train",
+  "train"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a blue and yellow freight train on its track: a locomotive pulling a coal wagon, a boxcar, a tank wagon and containers, seen from its front left",
+ "about": "A diesel locomotive in front pulls four different wagons coupled in a row. Each wagon carries its own kind of load.",
+ "shows": [
+  "trains",
+  "railway",
+  "order: first, next, last",
+  "counting wagons",
+  "pulling",
+  "near and far"
+ ],
+ "moves": "it rolls along its track",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it pulls a long line of wagons along the rails",
+  "stand_in": "🚂"
+ }
+}

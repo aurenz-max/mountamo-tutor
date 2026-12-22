@@ -227,7 +227,9 @@ interface LuminaAIContextType {
   /** Manual voice-activity brackets. Only meaningful for sessions connected
    *  with audio_input.manual_activity; no-ops when the socket is closed. */
   sendActivityStart: () => void;
-  sendActivityEnd: () => void;
+  sendActivityEnd: (blip?: boolean) => void;
+  /** Whether the learner's voice may open a turn. Needed when OpenAI finds the turns: it hears the mic, not our brackets. */
+  sendVoiceTurnsHeld: (held: boolean) => void;
   sharedVoiceTurns: LiveVoiceTurns & {
     subscribe: (listener: VoiceTurnListener) => () => void;
   };
@@ -392,17 +394,22 @@ export const LuminaAIProvider: React.FC<{
   const [activePrimitiveType, setActivePrimitiveType] = useState<string | null>(null);
   const [activePrimitiveData, setActivePrimitiveData] = useState<Record<string, any> | null>(null);
 
-  const sendActivitySignal = useCallback((kind: 'activity_start' | 'activity_end') => {
+  const sendActivitySignal = useCallback((kind: 'activity_start' | 'activity_end', blip = false) => {
     // VAD is an audio boundary, not a new semantic turn. Background noise may
     // open it. Recognized input and provider-confirmed interruption invalidate
     // dialogue decisions; a microphone-start edge alone must not discard one.
     const socket = socketRef.current;
     if (socket && socket.readyState === WebSocket.OPEN) {
-      socket.send(JSON.stringify({ type: kind }));
+      socket.send(JSON.stringify({ type: kind, ...(blip ? { blip } : {}) }));
     }
   }, []);
   const sendActivityStart = useCallback(() => sendActivitySignal('activity_start'), [sendActivitySignal]);
-  const sendActivityEnd = useCallback(() => sendActivitySignal('activity_end'), [sendActivitySignal]);
+  const sendActivityEnd = useCallback((blip?: boolean) => sendActivitySignal('activity_end', blip), [sendActivitySignal]);
+
+  const sendVoiceTurnsHeld = useCallback((held: boolean) => {
+    const socket = socketRef.current;
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'voice_turns', held }));
+  }, []);
 
   /**
    * Ref-counted bracket hold for the shared lesson turn authority.
@@ -429,6 +436,10 @@ export const LuminaAIProvider: React.FC<{
       if (voiceTurnHoldsRef.current === 0) setVoiceTurnsHeld(false);
     };
   }, []);
+
+  useEffect(() => {
+    if (isConnected && sessionMode === 'lesson') sendVoiceTurnsHeld(voiceTurnsHeld);
+  }, [isConnected, sendVoiceTurnsHeld, sessionMode, voiceTurnsHeld]);
 
   const voiceTurnListenersRef = useRef(new Set<VoiceTurnListener>());
   const subscribeSharedVoiceTurns = useCallback((listener: VoiceTurnListener) => {
@@ -1349,6 +1360,7 @@ export const LuminaAIProvider: React.FC<{
     stopListening,
     isListening,
     holdVoiceTurns,
+    sendVoiceTurnsHeld,
     subscribeMicLevel,
     micLevelRef,
     micFramePeriodMs,

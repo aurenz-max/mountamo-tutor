@@ -10,10 +10,10 @@ const line = (m, p, z, w = 0.025, mat = M.gap) => m.paint({ p: p.map(q => [...q,
 const patch = (m, x0, y0, x1, y1, z, mat) => m.paint({ p: rect(x0, y0, x1, y1).map(q => [...q, z]), n: [0, 0, 1], mat });
 const louvres = (m, x0, y0, x1, y1, z, n) => { for (let i = 0; i < n; i++) { const y = y0 + ((y1 - y0) * (i + 0.5)) / n, h = ((y1 - y0) / n) * 0.3; patch(m, x0, y - h, x1, y + h, z, M.gap); } };
 
-export function build() {
-  const m = new Model();
-  track(m);
-  for (const x of [-6.9, 6.9]) truck(m, x);
+/** A train uses it with its own model and track, and `t`, `seconds` and `speed` to turn the wheels. */
+export function build({ m = new Model(), track: rails1 = true, ...roll } = {}) {
+  if (rails1) track(m);
+  for (const x of [-6.9, 6.9]) truck(m, x, roll);
   frame(m);
   hood(m);
   cab(m);
@@ -31,12 +31,14 @@ function track(m) {
   });
 }
 
-function truck(m, cx) {
+function truck(m, cx, { t = 0, seconds = 0, speed = 0 }) {
+  const loop = seconds ? Math.round((seconds * speed) / ((2 * Math.PI * 0.53) / 4)) : undefined, deg = loop ? ((t * loop) % 1) * 90 : 0;
   m.part('wheels', () => {
     for (const dx of [-1.85, 0, 1.85]) m.move(at(cx + dx, 0.53), () => {
       m.ext({ pts: circle(0.53, 44), from: 0.69, to: 0.82, bevel: 0.03, mat: M.worn, tag: 'wheel' });
       m.ext({ pts: circle(0.41, 40), from: 0.82, to: 0.84, bevel: 0.01, mat: M.dark, tag: 'wheel' });
       m.rod([0, 0, -0.8], [0, 0, 0.69], 0.1, M.dark);
+      if (loop) for (let i = 0; i < 4; i++) { const a = ((i * 90 + deg) * Math.PI) / 180; m.ext({ pts: circle(0.08, 10, 0.3 * Math.cos(a), 0.3 * Math.sin(a)), from: 0.84, to: 0.845, mat: M.gap, loop }); }
       m.ext({ pts: circle(0.53, 32), from: -0.82, to: -0.69, mat: M.dark });
     });
   });

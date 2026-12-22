@@ -82,6 +82,11 @@ class Settings(BaseSettings):
     LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
     LUMINA_OPENAI_LIVE_EFFORT: str = "low"
     LUMINA_OPENAI_VOICE: str = "shimmer"
+    # Who decides when the child has started and finished speaking. "app": the client's detector (voiceTurnMachine.ts).
+    # "semantic_vad" or "server_vad": OpenAI's, and the client's brackets are ignored. Eagerness is for semantic_vad.
+    # On 14 recordings (tests/tutor_live/turn_detection_check.py, 2026-12-22) semantic_vad "auto" got 12 right, ours 10.
+    LUMINA_OPENAI_TURNS: str = "semantic_vad"
+    LUMINA_OPENAI_EAGERNESS: str = "auto"
     LUMINA_OPENAI_TRANSCRIBE_MODEL: str = "gpt-transcribe"
 
     IMAGE_LIBRARY_PATH: str

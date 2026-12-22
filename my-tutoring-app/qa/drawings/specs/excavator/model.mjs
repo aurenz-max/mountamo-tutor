@@ -1,18 +1,22 @@
 /** A 22-ton crawler excavator, facing left, lifting a full bucket. Metres; the front is -x and its left side faces the child. */
 import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
+import { EARTH, dice, heap, lump, pin, ram, through, trackShoes } from '../../kit/parts.mjs';
 
 export const view = { from: [-10.6, 5.0, 16.5], to: [-2.2, 2.75, 0], fov: 26, size: 1000 };
 const earth = [paint('#6b4a2f', 0.02), paint('#7a5637', 0.02), paint('#5c3e27', 0.02)];
 const D = Math.PI / 180;
 
-const ease = (t) => (1 - Math.cos(2 * Math.PI * t)) / 2;
-/** The arm raises its load, reaches out a little and comes back. `t` runs 0 to 1 and ends where it began. */
-export const motion = { seconds: 7, frames: 28, build: (t) => build({ boom: 33 + 7 * ease(t), stick: -72 + 9 * ease(Math.max(0, Math.min(1, t * 1.15 - 0.08))), bucket: -158 + 5 * ease(t) }) };
+/** It reaches to the heap, curls a bucketful in, lifts it high, tips it out and goes back. `t` runs 0 to 1. */
+const dig = (t) => ({
+  boom: through(t, [[0, 33], [0.16, 24], [0.34, 24], [0.56, 44], [0.72, 44], [0.95, 33]]),
+  stick: through(t, [[0, -72], [0.16, -46], [0.34, -78], [0.56, -45], [0.72, -45], [0.95, -72]]),
+  bucket: through(t, [[0, -120], [0.16, -78], [0.36, -160], [0.56, -160], [0.67, -28], [0.74, -28], [0.95, -120]]),
+});
+export const motion = { seconds: 11, frames: 66, turn: 14, build: (t) => { const m = build({ ...dig(t), load: false }); dug(m, t); return m; } };
 
 /** `boom`, `stick` and `bucket` are the angles of the three arms, in degrees from level. */
-export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load = true } = {}) {
-  const m = new Model();
+export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load = true, m = new Model() } = {}) {
   for (const z of [-1.19, 1.19]) track(m, z, travel);
   carBody(m);
   house(m);
@@ -22,24 +26,8 @@ export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load 
 }
 
 function track(m, zc, travel) {
-  const half = 1.72, r = 0.4, yc = 0.47, w = 0.3, arc = Math.PI * r, length = 4 * half + 2 * arc, shoes = 46, pitch = length / shoes;
-  const on = (s) => { // place and heading along the loop, starting at the top rear and going forward
-    s = ((s % length) + length) % length;
-    if (s < 2 * half) return [half - s, yc + r - 0.035 * Math.sin((s / (2 * half)) * Math.PI), 180];
-    if ((s -= 2 * half) < arc) return [-half - r * Math.sin(s / r), yc + r * Math.cos(s / r), 180 + s / r / D];
-    if ((s -= arc) < 2 * half) return [-half + s, yc - r, 0];
-    s -= 2 * half;
-    return [half + r * Math.sin(s / r), yc - r * Math.cos(s / r), s / r / D];
-  };
-  m.part('tracks', () => {
-    for (let i = 0; i < shoes; i++) {
-      const [x, y, deg] = on((i + travel) * pitch);
-      m.move(at(x, y, 0, deg), () => {
-        // A shoe is a plate with one raised bar; outward is -y here.
-        m.ext({ pts: [[-pitch * 0.47, 0.02], [-pitch * 0.47, -0.022], [-0.03, -0.028], [-0.018, -0.07], [0.018, -0.07], [0.03, -0.028], [pitch * 0.47, -0.022], [pitch * 0.47, 0.02]], from: zc - w, to: zc + w, bevel: 0.008, mat: M.track, noShadow: i % 2 === 1 });
-      });
-    }
-  });
+  const half = 1.72, yc = 0.47;
+  trackShoes(m, { half, r: 0.4, yc, zc, w: 0.3, count: 46, travel });
   m.part('undercarriage', () => {
     const z0 = zc - 0.2, z1 = zc + 0.2;
     m.ext({ pts: round([[-1.34, 0.24], [1.3, 0.24], [1.34, 0.42], [1.16, 0.66], [-1.16, 0.66], [-1.34, 0.46]], 0.05), from: z0, to: z1, bevel: 0.03, mat: M.frame, over: 'roller' });
@@ -60,6 +48,26 @@ function track(m, zc, travel) {
       m.ext({ pts: circle(0.15, 28), from: z1 + 0.04, to: z1 + 0.09, bevel: 0.02, mat: M.diggerDark });
       for (let i = 0; i < 9; i++) { const a = (i / 9) * 2 * Math.PI; m.move(at(0.205 * Math.cos(a), 0.205 * Math.sin(a)), () => m.ext({ pts: circle(0.02, 6), from: z1 + 0.04, to: z1 + 0.058, mat: M.steel })); }
     });
+  });
+}
+
+/** The heap it digs at, and the earth that rides in the bucket and falls out of it. */
+export function dug(m, t, { pose = dig, heapX = -7.55, heapR = 1.35, from = 0.3, tip = 0.615, fall = 0.09, land = [-7.55, 0.4], spread = 1.5 } = {}) {
+  const now = pose(t);
+  m.time = t;
+  const inBucket = ({ boom, stick, bucket }, x, y) => {
+    const a = turn(boom, 5.7, 0), b = turn(stick, 2.9, 0), c = turn(bucket, x, y);
+    return [-0.16 - (a[0] + b[0] + c[0]), 1.78 + a[1] + b[1] + c[1]];
+  };
+  m.part('heap', () => heap(m, { x: heapX, rx: heapR, rz: 1.5, h: 0.85, mats: EARTH, count: 70, size: 0.17 }));
+  const rnd = dice(41);
+  m.part('load', () => {
+    for (let i = 0; i < 26; i++) {
+      const u = rnd(), x = 0.22 + u * 1.05, y = -0.5 * Math.sin(u * 2.7 + 0.2) + rnd() * 0.45, z = (rnd() - 0.5) * 0.62, r = 0.09 + rnd() * 0.1, go = tip + (1 - u) * 0.03 + rnd() * 0.02, down = go + fall, to = [land[0] + (rnd() - 0.5) * spread, land[1] + rnd() * 0.4];
+      let p = inBucket(now, x, y), spin = -now.bucket;
+      if (t > go) { const f = Math.min(1, (t - go) / (down - go)), a = pose(go), q = inBucket(a, x, y); p = [q[0] + (to[0] - q[0]) * f, q[1] + (to[1] - q[1]) * f * f]; spin = f * 220 - a.bucket; }
+      lump(m, [...p, z], r, i, EARTH, spin, { loose: true, when: [from, down - 0.004] });
+    }
   });
 }
 
@@ -140,18 +148,6 @@ function cab(m) {
 }
 
 const turn = (deg, x, y) => [x * Math.cos(deg * D) - y * Math.sin(deg * D), x * Math.sin(deg * D) + y * Math.cos(deg * D)];
-
-/** A hydraulic cylinder: a painted barrel and a bright rod between two pins. */
-function ram(m, a, b, z, r, barrel) {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], p = (t) => [a[0] + u[0] * t, a[1] + u[1] * t, z];
-  const tag = `ram${m.solids.length}`;
-  m.rod(p(l - barrel * 0.96), p(l - 0.02), r * 0.52, M.chrome, { n: 20, tag });
-  m.rod(p(0.05), p(barrel), r, M.digger, { n: 28, bevel: 0.015, over: tag });
-  m.rod(p(barrel - 0.09), p(barrel + 0.03), r * 1.16, M.black, { n: 28, bevel: 0.015, over: tag });
-  for (const t of [0, l]) m.move(at(p(t)[0], p(t)[1]), () => m.ext({ pts: circle(r * 1.1, 24), from: z - r * 0.75, to: z + r * 0.75, bevel: 0.012, mat: M.digger, noShadow: true }));
-}
-/** A pin's two heads, sitting on plates whose outer faces are at -z and z. */
-const pin = (m, x, y, r, z, mat = M.steel) => m.move(at(x, y), () => { for (const [a, b] of [[-z - 0.035, -z], [z, z + 0.035]]) m.ext({ pts: circle(r, 24), from: a, to: b, bevel: 0.012, mat }); });
 
 function arm(m, boomDeg, stickDeg, bucketDeg, load) {
   // In here x runs forward from the boom's foot.

@@ -1,29 +1,31 @@
 /** A three-axle road dump truck facing left, its steel box tipping up. Metres; its left side faces the child. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
+import { ROCK, dice, lump, through } from '../../kit/parts.mjs';
 
-export const view = { from: [-12.5, 4.6, 15.5], to: [0.35, 1.9, 0], fov: 28, size: 1000 };
+export const view = { from: [-12.5, 4.6, 15.5], to: [0.6, 1.9, 0], fov: 28, size: 1000 };
 const red = paint('#b3141c', 0.58, 0.4), box = paint('#8792a3', 0.4, 0.35), rib = paint('#6f7a8b', 0.4, 0.35), chassis = paint('#1b212b', 0.35, 0.6);
 const D = Math.PI / 180, HINGE = [3.75, 1.12];
-const ease = (t) => (1 - Math.cos(2 * Math.PI * t)) / 2;
-/** The box comes down and goes up again. */
-export const motion = { seconds: 8, frames: 28, build: (t) => build({ tip: 38 - 20 * ease(t) }) };
+const tipOf = (t) => through(t, [[0.06, 0], [0.42, 44], [0.68, 44], [0.92, 0]]);
+/** Loaded, it tips; the rocks slide out behind; the box comes down. */
+export const motion = { seconds: 10, frames: 80, build: (t) => build({ tip: tipOf(t), t }) };
 
-export function build({ tip = 38 } = {}) {
-  const m = new Model();
+/** `roll`: { t, loop } turns the wheels, for a scene in which it drives. */
+export function build({ tip = 38, t, roll = {}, m = new Model() } = {}) {
   m.part('frame', () => {
     for (const z of [-0.5, 0.38]) m.box({ x: [-3.3, 3.95], y: [0.78, 1.04], z: [z, z + 0.12], bevel: 0.015, mat: chassis });
     m.box({ x: [-0.9, -0.1], y: [0.5, 0.98], z: [0.56, 1.14], bevel: 0.04, r: 0.05, mat: M.steel });
     m.rod([0.05, 0.74, 0.86], [1.05, 0.74, 0.86], 0.27, M.chrome, { n: 40, bevel: 0.03 });
     m.box({ x: [3.55, 3.95], y: [0.92, 1.12], z: [-0.62, 0.62], bevel: 0.02, mat: chassis });
   });
-  for (const z of [-1, 1]) { wheel(m, -2.55, 0.5, z, 0.3); for (const x of [1.75, 3.1]) wheel(m, x, 0.5, z, 0.56); }
+  for (const z of [-1, 1]) { wheel(m, -2.55, 0.5, z, 0.3, roll); for (const x of [1.75, 3.1]) wheel(m, x, 0.5, z, 0.56, roll); }
   cab(m);
   bed(m, tip);
+  if (t !== undefined) rocks(m, tip, t);
   return m;
 }
 
-function wheel(m, x, y, side, width) {
+function wheel(m, x, y, side, width, { t = 0, loop }) {
   const out = side > 0 ? 1.2 : -0.86, back = out - (side > 0 ? width : 0.34), r = 0.5;
   m.part('wheels', () => m.move(at(x, y), () => {
     const tread = Array.from({ length: 120 }, (_, i) => { const a = (i / 120) * 2 * Math.PI, q = i % 4 < 2 ? r : r - 0.018; return [q * Math.cos(a), q * Math.sin(a)]; });
@@ -33,7 +35,7 @@ function wheel(m, x, y, side, width) {
     m.ext({ pts: circle(0.285, 44), from: out, to: out + 0.02, bevel: 0.012, mat: M.chrome });
     m.ext({ pts: circle(0.2, 36), from: out + 0.02, to: out + 0.035, bevel: 0.012, mat: M.steel });
     m.ext({ pts: circle(0.1, 28), from: out + 0.035, to: out + 0.1, bevel: 0.02, mat: M.chrome });
-    for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * Math.PI; m.ext({ pts: circle(0.02, 6, 0.155 * Math.cos(a), 0.155 * Math.sin(a)), from: out + 0.035, to: out + 0.055, mat: M.steel }); }
+    for (let i = 0; i < 10; i++) { const a = ((i + (loop ? (t * loop) % 1 : 0)) / 10) * 2 * Math.PI; m.ext({ pts: circle(0.02, 6, 0.155 * Math.cos(a), 0.155 * Math.sin(a)), from: out + 0.035, to: out + 0.055, mat: M.steel, loop }); }
   }));
 }
 
@@ -75,6 +77,23 @@ function cab(m) {
   m.part('lights', () => { for (const z of [-0.94, 0.94]) { m.rod([-3.2, 1.02, z], [-3.42, 1.02, z], 0.15, M.chrome, { bevel: 0.02, n: 28 }); m.rod([-3.42, 1.02, z], [-3.44, 1.02, z], 0.12, M.lamp, { bevel: 0.01, n: 28 }); } });
   m.part('exhaust', () => { m.rod([-0.56, 1.0, 0.86], [-0.56, 3.35, 0.86], 0.075, M.chrome, { n: 28 }); m.rod([-0.56, 1.35, 0.86], [-0.56, 2.3, 0.86], 0.12, M.steel, { n: 28, bevel: 0.02 }); });
   m.part('mirrors', () => { m.rod([-1.8, 2.0, 1.04], [-1.98, 2.1, 1.3], 0.016, M.chrome, { n: 8 }); m.box({ x: [-2.02, -1.94], y: [1.95, 2.5], z: [1.2, 1.4], bevel: 0.02, mat: M.chrome }); });
+}
+
+/** Each rock lies in the box, slides to the open back as the box tips, falls and comes to rest on the pile. */
+function rocks(m, tip, t) {
+  const rnd = dice(11), [hx, hy] = HINGE;
+  m.part('load', () => {
+    for (let i = 0; i < 34; i++) {
+      const r = 0.17 + rnd() * 0.15, x0 = -3.8 + (i % 17) * 0.22 + rnd() * 0.1, z = (rnd() - 0.5) * 1.75, y0 = 0.95 + 0.55 * Math.cos((x0 + 2) * 0.75) * (1 - Math.abs(z) * 0.35) + (i % 2) * 0.12;
+      const go = 0.24 + ((x0 + 3.8) / 3.8 < 0.5 ? 0.12 : 0) + (1 - (x0 + 3.8) / 3.8) * 0.12 + rnd() * 0.04, out = go + 0.05 + (-x0 / 3.8) * 0.06, land = out + 0.055;
+      const inBox = (x, y, k) => { const a = -k * D; return [hx + x * Math.cos(a) - y * Math.sin(a), hy + x * Math.sin(a) + y * Math.cos(a)]; };
+      const slide = Math.max(0, Math.min(1, (t - go) / (out - go))), x = x0 + (0.45 - x0) * slide ** 1.7, y = y0 + (r + 0.22 - y0) * Math.min(1, slide * 1.6);
+      let p = inBox(x, y, tip), spin = slide * 200;
+      const ring = Math.sqrt(rnd()), way = rnd() * 6.28, end = [hx + 1.15 + Math.cos(way) * ring * 1.0, r * 0.8 + (1 - ring) * 0.75];
+      if (t > out) { const f = Math.min(1, (t - out) / (land - out)), a = inBox(0.45, r + 0.22, tipOf(out)); p = [a[0] + (end[0] - a[0]) * f, a[1] + (end[1] - a[1]) * f * f]; spin = 200 + f * 160; }
+      lump(m, [...p, z], r, i, ROCK, -spin, { when: [0, 0.9], loose: true });
+    }
+  });
 }
 
 function bed(m, tip) {
