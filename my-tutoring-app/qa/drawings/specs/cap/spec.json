@@ -1,0 +1,26 @@
+{
+ "id": "cap",
+ "words": [
+  "cap",
+  "baseball cap"
+ ],
+ "emoji": [
+  "🧢"
+ ],
+ "kind": "clothing",
+ "subject": "a blue baseball cap with a red bill",
+ "about": "A round soft cap with a stiff bill that shades the eyes.",
+ "shows": [
+  "clothes",
+  "sunny weather",
+  "baseball",
+  "letter C",
+  "short a",
+  "rhymes with map"
+ ],
+ "lesson": {
+  "category": "clothing",
+  "clue": "you wear it on your head and its bill keeps the sun out of your eyes",
+  "stand_in": "🧢"
+ }
+}

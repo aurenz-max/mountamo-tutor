@@ -1,0 +1,26 @@
+{
+ "id": "bed",
+ "words": [
+  "bed"
+ ],
+ "emoji": [
+  "🛏️",
+  "🛌"
+ ],
+ "kind": "furniture",
+ "subject": "a wooden bed with a white pillow and a blue patchwork quilt",
+ "about": "A wooden frame that holds a mattress, a pillow and a quilt.",
+ "shows": [
+  "home",
+  "bedtime",
+  "furniture",
+  "letter B",
+  "short e",
+  "rhymes with red"
+ ],
+ "lesson": {
+  "category": "furniture",
+  "clue": "you sleep in it at night",
+  "stand_in": "🛏️"
+ }
+}

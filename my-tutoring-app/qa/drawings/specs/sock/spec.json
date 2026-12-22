@@ -1,0 +1,25 @@
+{
+ "id": "sock",
+ "words": [
+  "sock"
+ ],
+ "emoji": [
+  "🧦"
+ ],
+ "kind": "clothing",
+ "subject": "a blue and white striped wool sock with a red heel and toe",
+ "about": "A knitted sock with a ribbed top.",
+ "shows": [
+  "clothes",
+  "feet",
+  "getting dressed",
+  "letter S",
+  "short o",
+  "rhymes with rock"
+ ],
+ "lesson": {
+  "category": "clothing",
+  "clue": "you pull it on your foot before your shoe",
+  "stand_in": "🧦"
+ }
+}

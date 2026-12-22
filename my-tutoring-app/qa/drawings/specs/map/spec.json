@@ -1,0 +1,26 @@
+{
+ "id": "map",
+ "words": [
+  "map",
+  "treasure map"
+ ],
+ "emoji": [
+  "🗺️"
+ ],
+ "kind": "object",
+ "subject": "a folded paper map of an island with a path to a red cross",
+ "about": "A picture of a place from above, with sea, land, hills and a path.",
+ "shows": [
+  "finding the way",
+  "places",
+  "islands",
+  "letter M",
+  "short a",
+  "rhymes with cap"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "it shows you which way to go",
+  "stand_in": "🗺️"
+ }
+}

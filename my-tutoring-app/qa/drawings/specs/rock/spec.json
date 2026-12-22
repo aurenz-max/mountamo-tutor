@@ -1,0 +1,27 @@
+{
+ "id": "rock",
+ "words": [
+  "rock",
+  "stone",
+  "boulder"
+ ],
+ "emoji": [
+  "🪨"
+ ],
+ "kind": "nature",
+ "subject": "a big grey rock with flat worn faces, and three pebbles",
+ "about": "Hard, heavy stone with flat faces and rough edges.",
+ "shows": [
+  "ground",
+  "nature",
+  "hard and soft",
+  "letter R",
+  "short o",
+  "rhymes with sock"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it is hard and heavy and lies on the ground",
+  "stand_in": "🪨"
+ }
+}

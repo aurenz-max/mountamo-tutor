@@ -1,0 +1,27 @@
+{
+ "id": "pot",
+ "words": [
+  "pot",
+  "cooking pot",
+  "soup pot"
+ ],
+ "emoji": [
+  "🍲"
+ ],
+ "kind": "kitchen",
+ "subject": "a steel cooking pot of vegetable soup with two black handles",
+ "about": "A deep pot with straight sides and a handle on each side.",
+ "shows": [
+  "kitchen",
+  "cooking",
+  "soup",
+  "letter P",
+  "short o",
+  "rhymes with dot"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "you cook soup in it",
+  "stand_in": "🍲"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "hat",
+ "words": [
+  "hat",
+  "sun hat",
+  "straw hat"
+ ],
+ "emoji": [
+  "👒",
+  "🎩"
+ ],
+ "kind": "clothing",
+ "subject": "a straw sun hat with a wide brim and a red ribbon",
+ "about": "A round crown above a wide brim that keeps the sun off.",
+ "shows": [
+  "clothes",
+  "sunny weather",
+  "letter H",
+  "short a",
+  "rhymes with cat"
+ ],
+ "lesson": {
+  "category": "clothing",
+  "clue": "you wear it on your head",
+  "stand_in": "👒"
+ }
+}

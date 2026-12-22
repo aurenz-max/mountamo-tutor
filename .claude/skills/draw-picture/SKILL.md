@@ -47,7 +47,11 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
   paint and metal. `dust` settles low on machines that work outdoors.
 - Pieces are painted far to near. The order is worked out from flat walls between pieces, so **do not let pieces run through each
   other**: put a pin's heads on the plates, not a bar through them. Where one must sit in another, give it a `tag` and the
-  outer piece `over: '<tag>'`.
+  outer piece `over: '<tag>'` (or a list of tags).
+- `shapes.mjs` is for soft and turned things: `smooth` rounds an outline, `vessel` makes a cup or pan with a hollow inside,
+  `cushion` a pillow shape, `tube` a sleeve or handle, `mesh` any skin with its own colours, and `decal` a sharp-edged mark laid on
+  a curved skin. A skin's colours are blurred, so anything with a crisp edge needs a `decal` or its own mesh.
+- `export const ground = false` leaves out the shadow on the floor, for things in the air or sky (a kite, the sun).
 - A black patch means the spot is inside another piece.
 
 ## Movement
@@ -75,6 +79,11 @@ Look at it at five or six moments, not only at the start: a piece in the wrong o
 `qa/drawings/scenes/<id>/` holds `scene.mjs` (layers that share one camera, each with its own `motion`) and `page.html` (the
 task). `node scripts/drawing-scene.mjs <id>` writes `qa/drawings/previews/<id>.html`. The first, `load-the-truck`, is a trial:
 the child holds Dig, counts the scoops, and drives the truck away. It is not in the library or any lesson.
+
+## What to draw next
+
+`node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.
+The list is `qa/drawings/words.json`. A drawing also has to be called by its own word when it is named blind, or sound lessons skip it.
 
 ## Limits
 

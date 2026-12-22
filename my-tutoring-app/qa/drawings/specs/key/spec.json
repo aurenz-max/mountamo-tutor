@@ -1,0 +1,24 @@
+{
+ "id": "key",
+ "words": [
+  "key"
+ ],
+ "emoji": [
+  "🔑",
+  "🗝️"
+ ],
+ "kind": "object",
+ "subject": "an old brass door key with a clover-shaped handle",
+ "about": "A round bar with teeth at one end and rings to turn at the other.",
+ "shows": [
+  "home",
+  "opening a door",
+  "letter K",
+  "metal"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "it opens a locked door",
+  "stand_in": "🔑"
+ }
+}

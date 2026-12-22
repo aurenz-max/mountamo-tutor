@@ -1,0 +1,25 @@
+{
+ "id": "bell",
+ "words": [
+  "bell"
+ ],
+ "emoji": [
+  "🔔"
+ ],
+ "kind": "object",
+ "subject": "a brass bell hanging in a wooden stand",
+ "about": "A brass bell with a flared mouth, on a hook under a beam.",
+ "shows": [
+  "sounds",
+  "music",
+  "letter B",
+  "short e",
+  "rhymes with shell"
+ ],
+ "moves": "it swings from side to side and its clapper follows",
+ "lesson": {
+  "category": "instrument",
+  "clue": "it goes ding dong when it swings",
+  "stand_in": "🔔"
+ }
+}
