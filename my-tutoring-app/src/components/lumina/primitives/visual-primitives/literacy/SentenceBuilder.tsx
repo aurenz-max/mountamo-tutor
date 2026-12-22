@@ -11,6 +11,7 @@
  * An unbound mount shows the shared "needs the tutor" card. Pip comes from the runner (`<PipDock />`, `<PipWorkspace>`).
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
@@ -80,7 +81,7 @@ const useProgress = useWorkspaceProgressFor('sentence-builder');
 const assignment = sentenceBuilderBoss.assignment!;
 
 async function askJudge(body: ReturnType<typeof orderJudgeRequest>): Promise<WordBuildVerdict> {
-  const res = await fetch('/api/lumina', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const res = await checkFetch({ method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeWordBuild', params: body }) });
   if (!res.ok) throw new Error(`Judge failed: ${res.status}`);
   return res.json() as Promise<WordBuildVerdict>;
@@ -163,7 +164,7 @@ function SentenceOrderSurface({ data, className, runtimePlanItemId }: SentenceBu
     try { reading = await askJudge(orderJudgeRequest(item, row, data.gradeLevel)); }
     catch {
       if (opened !== openCount.current) return;
-      setPhase('building'); setNotice('The sentence checker could not look just now. Press "I\'m done!" again.');
+      setPhase('building'); setNotice(checkNotice('The sentence checker could not look just now. Press "I\'m done!" again.'));
       return;
     }
     if (opened !== openCount.current) return;

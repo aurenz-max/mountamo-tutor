@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Compass, Layout, Layers, Download, Pen, Eraser, Trash2, Ruler, Brush } from 'lucide-react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   usePrimitiveEvaluation,
   type BlueprintCanvasMetrics,
@@ -110,6 +111,7 @@ const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({ data, className }) =>
   const [drawingStartTime] = useState(Date.now());
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [evaluationProgress, setEvaluationProgress] = useState<string>('');
+  const [checkLine, setCheckLine] = useState('');
   const [fullEvaluation, setFullEvaluation] = useState<any>(null);
 
   // Initialize evaluation hook
@@ -299,6 +301,7 @@ const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({ data, className }) =>
     if (hasSubmitted || !hasDrawings || !canvasRef.current) return;
 
     setIsEvaluating(true);
+    setCheckLine('');
     setEvaluationProgress('Preparing your blueprint...');
 
     try {
@@ -307,7 +310,7 @@ const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({ data, className }) =>
 
       // Call API to evaluate the blueprint drawing with the model
       setEvaluationProgress('AI is analyzing your blueprint...');
-      const response = await fetch('/api/lumina', {
+      const response = await checkFetch({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -382,7 +385,7 @@ const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({ data, className }) =>
       setFullEvaluation(evaluation);
     } catch (error) {
       console.error('Blueprint evaluation error:', error);
-      setEvaluationProgress('Evaluation failed. Please try again.');
+      setCheckLine(checkNotice('We could not check your drawing just now. Please try again.'));
       // Still allow re-submission
       setIsEvaluating(false);
     } finally {
@@ -623,6 +626,7 @@ const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({ data, className }) =>
               >
                 {isEvaluating ? evaluationProgress : hasSubmitted ? 'Submitted!' : 'Submit Blueprint'}
               </LuminaActionButton>
+              {checkLine && <p role="status" className="text-sm text-amber-200">{checkLine}</p>}
 
               {hasSubmitted && (
                 <LuminaActionButton

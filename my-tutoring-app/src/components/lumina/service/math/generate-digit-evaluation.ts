@@ -1,3 +1,4 @@
+import { LearnerDataNotAllowed } from '../aiProvider/router';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 
@@ -136,6 +137,8 @@ Ignore the faint grid lines and the dashed baseline — those are canvas decorat
     console.log(`[NumberTracer] the model re-eval ← digit=${targetDigit} recognized=${result2.recognized} score=${result2.score} variant="${result2.variant}" confidence=${result2.confidence} writtenAs=${result2.writtenAs} (${Date.now() - t0}ms)`);
     return result2;
   } catch (error) {
+    // A refusal is not a reading: the app tells the child and leaves the work unscored.
+    if (error instanceof LearnerDataNotAllowed) throw error;
     console.error(`[NumberTracer] the model re-eval error digit=${targetDigit}:`, error);
     // Fail open — don't block the student if the API call fails
     return {

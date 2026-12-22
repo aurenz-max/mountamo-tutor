@@ -16,7 +16,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 
 from ...core.config import settings
 from ...services import openai_live
-from ...services.ai_provider import LearnerDataNotAllowed, live_allowed
+from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LearnerDataNotAllowed, live_allowed
 from ...services.tutor_instructions import tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
@@ -885,7 +885,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         ledger.write("auth-ok", uid=user_id, email=user_email)
         if not live_allowed(decoded_token):
             ledger.write("live-not-allowed", uid=user_id)
-            await websocket.close(code=4003, reason=str(LearnerDataNotAllowed()))
+            await websocket.close(code=LIVE_NOT_ALLOWED_CODE, reason=str(LearnerDataNotAllowed()))
             return
         live_model = settings.LUMINA_OPENAI_LIVE_MODEL
         # This coroutine frame lives for the whole session; without this, the

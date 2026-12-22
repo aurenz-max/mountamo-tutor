@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaCard, LuminaCardHeader, LuminaCardTitle, LuminaCardDescription, LuminaCardContent,
   LuminaBadge, LuminaButton, LuminaChallengeCounter, LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
@@ -63,7 +64,7 @@ const PHASE_TYPE_CONFIG: Record<string, PhaseConfig> = {
 
 /** The building buddy: the server judge looks at a picture of the board. */
 async function askBuddy(c: OpenBuilderChallenge, image: string): Promise<OpenBuilderVerdict> {
-  const res = await fetch('/api/lumina', {
+  const res = await checkFetch({
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeOpenBuild', params: { sceneId: c.sceneId, goal: c.goal, image } }),
   });
@@ -185,7 +186,7 @@ const OpenBuilderSurface: React.FC<OpenBuilderProps> = ({ data, className, runti
       reading = await askBuddy(challenge, image);
     } catch {
       if (opened !== openCount.current) return;
-      setPhase('building'); setNotice('Your building buddy could not look just now. Press "I\'m done!" again.');
+      setPhase('building'); setNotice(checkNotice('Your building buddy could not look just now. Press "I\'m done!" again.'));
       return;
     }
     if (opened !== openCount.current) return;

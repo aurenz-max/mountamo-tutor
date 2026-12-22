@@ -12,6 +12,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaCard,
   LuminaCardHeader,
@@ -370,7 +371,7 @@ const PracticeProblemSurface = ({ data, className, runtimePlanItemId }: Practice
     setPhase({ kind: 'judging', snapshot });
 
     try {
-      const response = await fetch('/api/lumina', {
+      const response = await checkFetch({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -406,7 +407,7 @@ const PracticeProblemSurface = ({ data, className, runtimePlanItemId }: Practice
     } catch (error) {
       setPhase({
         kind: 'judge-error',
-        message: error instanceof Error ? error.message : 'Compare failed',
+        message: checkNotice('Something went wrong. Please try again.'),
       });
     }
   }, [
@@ -731,7 +732,7 @@ const PracticeProblemSurface = ({ data, className, runtimePlanItemId }: Practice
                         <div className="flex flex-col items-center gap-3 max-w-sm text-center">
                           <AlertTriangle size={32} className="text-amber-400" />
                           <p className="text-sm text-slate-200 font-medium">
-                            Couldn&apos;t check your work
+                            Your work is not checked
                           </p>
                           <p className="text-xs text-slate-500">{judgeError}</p>
                           <div className="flex items-center gap-2 mt-1">

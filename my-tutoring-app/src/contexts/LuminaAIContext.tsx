@@ -20,6 +20,7 @@ import { LiveRuntimeContext } from '@/components/lumina/components/live-activity
 import { runtimePacket } from '@/components/lumina/components/live-activity/runtime/runtimeTransport';
 import type { LiveLessonRuntime } from '@/components/lumina/components/live-activity/runtime/LiveLessonRuntime';
 import { appendLearnerFrame, learnerTurnClosed, learnerTurnOpened } from '@/components/lumina/utils/learnerClip';
+import { TUTOR_NOT_ALLOWED_CODE, setHelpOff } from '@/components/lumina/utils/helpAvailability';
 import {
   resolveLessonAudioInput,
   resolveLessonVoiceTurnConfig,
@@ -666,6 +667,7 @@ export const LuminaAIProvider: React.FC<{
           stopAudioPlayback();
         } else if (messageType === 'auth_success' || messageType === 'session_ready') {
           console.log('Lumina AI session ready:', message.message);
+          setHelpOff({ tutor: false });
         }
       } catch (error) {
         console.error('Error handling Lumina AI message:', error);
@@ -674,6 +676,8 @@ export const LuminaAIProvider: React.FC<{
 
     socket.onclose = (event) => {
       console.log('Lumina AI WebSocket closed:', event.code, event.reason);
+      // Refused for this account: hosts say so and let the activities run without a tutor.
+      if (event.code === TUTOR_NOT_ALLOWED_CODE) setHelpOff({ tutor: true });
 
       // Ignore a stale socket we've already swapped out (reconnect / re-auth) —
       // its late close must not tear down the freshly opened session.

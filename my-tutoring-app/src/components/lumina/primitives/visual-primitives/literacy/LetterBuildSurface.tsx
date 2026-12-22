@@ -10,6 +10,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt, LuminaReadAloud,
@@ -36,7 +37,7 @@ const PHASES: Record<string, PhaseConfig> = { letter_build: { label: 'Make a wor
 const VOWELS = 'aeiou';
 
 async function askJudge(body: ReturnType<typeof letterJudgeRequest>): Promise<WordBuildVerdict> {
-  const res = await fetch('/api/lumina', {
+  const res = await checkFetch({
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeWordBuild', params: body }),
   });
@@ -169,7 +170,7 @@ export default function LetterBuildSurface({ primitiveId, data, metrics, classNa
       reading = await askJudge(letterJudgeRequest(item, row, data.gradeLevel));
     } catch {
       if (opened !== openCount.current) return;
-      setPhase('building'); setNotice('The word checker could not look just now. Press "I\'m done!" again.');
+      setPhase('building'); setNotice(checkNotice('The word checker could not look just now. Press "I\'m done!" again.'));
       return;
     }
     if (opened !== openCount.current) return;

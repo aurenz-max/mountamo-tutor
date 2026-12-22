@@ -2,6 +2,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react';
+import { checkFetch, checkNotice } from '../../../../../utils/helpAvailability';
 import BlockShell from './BlockShell';
 import { SoundManager } from '../../../../../utils/SoundManager';
 import {
@@ -67,7 +68,7 @@ const ThemeStatementBlock: React.FC<ThemeStatementBlockProps> = ({
     setPhase({ kind: 'judging' });
 
     try {
-      const apiResponse = await fetch('/api/lumina', {
+      const apiResponse = await checkFetch({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -95,10 +96,10 @@ const ThemeStatementBlock: React.FC<ThemeStatementBlockProps> = ({
       if (success) SoundManager.playCorrect();
       else SoundManager.playIncorrect();
       onAnswer(data.id, success, next);
-    } catch (error) {
+    } catch {
       setPhase({
         kind: 'judge-error',
-        message: error instanceof Error ? error.message : 'Failed to evaluate response',
+        message: checkNotice('Something went wrong. Please try again.'),
       });
     }
   }, [tooShort, phase.kind, attempts, stimulus, data, response, onAnswer]);
@@ -171,7 +172,7 @@ const ThemeStatementBlock: React.FC<ThemeStatementBlockProps> = ({
           <LuminaPanel accent="amber" className="flex items-start gap-3">
             <AlertTriangle size={16} className="text-amber-400 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <p className="text-sm text-amber-200 font-medium">Couldn&apos;t evaluate your response</p>
+              <p className="text-sm text-amber-200 font-medium">Your writing is not checked</p>
               <p className="text-xs text-amber-300/70 mt-0.5">{phase.message}</p>
               <div className="mt-2 flex gap-2">
                 <LuminaActionButton action="retry" size="sm" onClick={handleSubmit}>

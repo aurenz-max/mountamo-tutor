@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
+import { useHelpOff } from '../utils/useHelpOff';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { KnowledgeCheck } from '../primitives/KnowledgeCheck';
 import { AIHelper } from '../components/AIHelper';
@@ -256,6 +257,9 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
   const { studentId } = useStudent();
   const didHydrateRef = useRef(false);
 
+  const help = useHelpOff();
+  const canSkip = help.tutor || help.checks;
+
   const currentItem = state.items[state.currentIndex];
   const currentSpec = currentItem?.spec;
 
@@ -482,6 +486,10 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
         allResults.push(response);
         dispatch({ type: 'SESSION_COMPLETE' });
         onSessionComplete(state.leapfrogs, allResults);
+      } else if (state.currentIndex >= state.items.length - 1) {
+        // An item gone past without a score leaves the backend waiting for it; the child is still at the end.
+        dispatch({ type: 'SESSION_COMPLETE' });
+        onSessionComplete(state.leapfrogs, [...state.items.map(i => i.backendResult).filter(Boolean) as PulseResultResponse[], response]);
       } else {
         // Advance to next pre-hydrated item
         const nextIndex = state.currentIndex + 1;
@@ -493,6 +501,14 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
       dispatch({ type: 'SUBMIT_FAILED', error: err instanceof Error ? err.message : 'Failed to submit result' });
     }
   }, [state, currentSpec, currentItem, sessionId, onSessionComplete, studentId, gradeLevel]);
+
+  // The tutor or the answer checks are off, so this item may never report. Go on without sending a score.
+  const handleSkip = useCallback(() => {
+    const nextIndex = state.currentIndex + 1;
+    if (nextIndex < state.items.length) { dispatch({ type: 'ADVANCE', nextIndex }); return; }
+    dispatch({ type: 'SESSION_COMPLETE' });
+    onSessionComplete(state.leapfrogs, state.items.map(i => i.backendResult).filter(Boolean) as PulseResultResponse[]);
+  }, [state, onSessionComplete]);
 
   // -------------------------------------------------------------------------
   // Initial hydration on mount
@@ -780,10 +796,10 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
             {/* Next button */}
             <div className="mt-6 flex justify-center">
               <Button
-                onClick={handleNext}
-                disabled={!state.pendingEval || state.phase === 'submitting'}
+                onClick={state.pendingEval ? handleNext : handleSkip}
+                disabled={!(state.pendingEval || canSkip) || state.phase === 'submitting'}
                 className={`px-8 py-3 rounded-xl shadow-lg transition-all ${
-                  state.pendingEval
+                  state.pendingEval || canSkip
                     ? 'bg-gradient-to-r from-violet-500 to-blue-500 hover:from-violet-400 hover:to-blue-400 text-white shadow-violet-500/20'
                     : 'bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed'
                 }`}

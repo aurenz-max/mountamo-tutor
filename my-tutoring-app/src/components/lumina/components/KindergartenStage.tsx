@@ -20,6 +20,7 @@ import React, { useCallback, useEffect, useMemo, useLayoutEffect, useState } fro
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { useHelpOff } from '../utils/useHelpOff';
 import { OrderedComponent } from '../types';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { OrderedSection } from './ManifestOrderRenderer';
@@ -38,6 +39,9 @@ const DISPLAY_DWELL_MS = 2500;
 /** Pause between an evaluable section completing and the arrow appearing, so
  * the primitive's own feedback moment lands before the navigation affordance. */
 const CELEBRATE_DELAY_MS = 1200;
+
+/** Wait before the arrow comes without a finished section, when the tutor or the answer checks are off. */
+const HELP_OFF_DWELL_MS = 6000;
 
 interface KindergartenStageProps {
   orderedComponents: OrderedComponent[];
@@ -108,6 +112,15 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
     const dwellTimer = setTimeout(() => setDwellElapsed(true), DISPLAY_DWELL_MS);
     return () => clearTimeout(dwellTimer);
   }, [activeIndex]);
+
+  // With no tutor or no answer check a section may never report, so the arrow comes anyway and nothing is scored.
+  const help = useHelpOff();
+  const helpIsOff = help.tutor || help.checks;
+  useEffect(() => {
+    if (!helpIsOff) return;
+    const t = setTimeout(() => setArrowReady(true), HELP_OFF_DWELL_MS);
+    return () => clearTimeout(t);
+  }, [helpIsOff, activeIndex]);
 
   useEffect(() => {
     if (arrowReady) return;

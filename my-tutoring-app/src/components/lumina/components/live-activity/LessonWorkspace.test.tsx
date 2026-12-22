@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LessonWorkspaceProvider, useLessonWorkspace } from './LessonWorkspace';
 import { LiveRuntimeContext } from './runtime/LiveRuntimeContext';
+import { setHelpOff } from '../../utils/helpAvailability';
 import { KindergartenStage } from '../KindergartenStage';
 import { ManifestOrderRenderer } from '../ManifestOrderRenderer';
 import { EvaluationProvider, useEvaluationContext } from '../../evaluation';
@@ -45,6 +46,7 @@ const shapes = { componentId: 'shape-sorter', instanceId: 'shape', title: 'Shape
 function Probe() { seam.host = useLessonWorkspace(); seam.evaluations = useEvaluationContext(); return null; }
 let stream = 0;
 beforeEach(() => {
+  setHelpOff({ tutor: false, checks: false });
   vi.useFakeTimers(); vi.clearAllMocks(); stream = 0; seam.ai.conversation = []; seam.ai.isConnected = true; seam.ai.sessionResumeCount = 0;
   vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} });
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -195,4 +197,31 @@ it('reconnect preserves work, clears unfinished speech and invalidates old actio
   expect(seam.submit).not.toHaveBeenCalled();
   await h.say('five'); await h.feedback('Five is right.');
   expect(seam.submit).toHaveBeenCalledTimes(1);
+});
+
+it.each([false, true])('runs a touch activity with the tutor refused, checked by code (scroll=%s)', async scroll => {
+  seam.ai.isConnected = false; setHelpOff({ tutor: true });
+  const handover = { ...board, data: { ...board.data, challenges: [{ id: 'g1', type: 'give_me_n', count: 8, targetAnswer: 3,
+    arrangement: 'scattered', instruction: 'Give me three blocks.', hint: '', narration: '' }] } };
+  const h = await mount(false, scroll, { section: handover, mode: 'give_me_n' });
+  for (const index of [0, 1, 2]) fireEvent.click(h.view.container.querySelector(`[data-pip-object="object-${index}"]`)!);
+  fireEvent.click(screen.getByRole('button', { name: /give/i }));
+  await act(async () => { await vi.advanceTimersByTimeAsync(90); });
+  expect(seam.host.runtime.getSnapshot().task).toMatchObject({ evidence: { correctness: 'correct' } });
+  const next = screen.queryByRole('button', { name: 'Next challenge' });
+  if (next) fireEvent.click(next);
+  await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+  expect(seam.submit).toHaveBeenCalledTimes(1);
+  expect((seam.submit.mock.calls[0] as any)[0]).toMatchObject({ instanceId: 'count', success: true, score: 100 });
+});
+
+it('lets a child go past a spoken activity with the tutor refused, and records nothing', async () => {
+  seam.ai.isConnected = false; setHelpOff({ tutor: true });
+  await mount();
+  expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+  await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
+  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  await act(async () => { await vi.advanceTimersByTimeAsync(100); });
+  expect(seam.host.runtime.getSnapshot().instanceId).toBe('shape');
+  expect(seam.submit).not.toHaveBeenCalled();
 });

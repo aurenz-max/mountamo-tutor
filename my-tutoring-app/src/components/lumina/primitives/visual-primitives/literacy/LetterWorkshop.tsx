@@ -2,6 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Check, Eraser } from 'lucide-react';
+import { CHECK_OFF_LINE, helpOff } from '../../../utils/helpAvailability';
 import {
   LuminaCard, LuminaCardHeader, LuminaCardTitle, LuminaCardDescription,
   LuminaCardContent, LuminaBadge, LuminaChallengeCounter, LuminaPrompt,
@@ -149,6 +150,7 @@ function LetterWorkshopSession({ data, planItemId }: { data: LetterWorkshopData;
   const [strokes, setStrokes] = useState<TraceStroke[]>([]);
   const strokesRef = useRef<TraceStroke[]>([]);
   const [assessment, setAssessment] = useState<TraceAssessment | null>(null);
+  const [notice, setNotice] = useState('');
   const assessmentRef = useRef<TraceAssessment | null>(null);
   const [drawing, setDrawing] = useState(false);
   const pointerRef = useRef<number | null>(null);
@@ -282,6 +284,7 @@ function LetterWorkshopSession({ data, planItemId }: { data: LetterWorkshopData;
     setStrokes([]);
     assessmentRef.current = null;
     setAssessment(null);
+    setNotice('');
   }
 
   async function check() {
@@ -306,6 +309,8 @@ function LetterWorkshopSession({ data, planItemId }: { data: LetterWorkshopData;
       judgingRef.current = false;
       if (!mountedRef.current) return;
       setJudging(false);
+      // With the check switched off nothing can overrule the path comparison, so the letter is left unscored, never called wrong.
+      if (!verdict && helpOff().checks) { setNotice(CHECK_OFF_LINE); return; }
       const accepted = judgeAcceptsLetter(verdict, template);
       if (verdict) visionJudge = { ...verdict, version: LETTER_JUDGE_VERSION, accepted };
       // A rejection keeps the geometric tip unless the judge confidently read a
@@ -430,6 +435,7 @@ function LetterWorkshopSession({ data, planItemId }: { data: LetterWorkshopData;
       </svg>
       </PipWorkspace>
       {judging && <LuminaFeedbackCard status="insight" role="status">Checking your writing…</LuminaFeedbackCard>}
+      {notice && !assessment && <LuminaFeedbackCard status="insight" label="All done" role="status">{notice}</LuminaFeedbackCard>}
       {assessment && <LuminaFeedbackCard status={assessment.passed ? 'correct' : 'insight'}
         label={assessment.passed ? (mode === 'trace' ? 'Path followed' : 'You wrote it') : 'Try this'} role="status">{assessment.feedback}</LuminaFeedbackCard>}
       <div className="flex justify-center items-center gap-3 flex-wrap">

@@ -2,6 +2,8 @@ import { CHILD_HEADER } from '@/lib/activeChild';
 import { NextRequest, NextResponse } from 'next/server';
 import { requestScope, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withGenerationRequest } from '@/components/lumina/service/generation/generationRequest';
+import { LearnerDataNotAllowed } from '@/components/lumina/service/aiProvider/router';
+import { CHECK_NOT_ALLOWED, CHECK_OFF_LINE } from '@/components/lumina/utils/helpAvailability';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
 
 // Core lessonService exports (cleaned up - only essential functions)
@@ -537,6 +539,9 @@ async function handlePost(body: Record<string, unknown>) {
         );
     }
   } catch (error) {
+    // This server may not send a child's answers. The body says so in words a child's screen may show.
+    if (error instanceof LearnerDataNotAllowed)
+      return NextResponse.json({ error: CHECK_OFF_LINE, code: CHECK_NOT_ALLOWED }, { status: 403 });
     console.error('API Error:', error);
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Unknown error' },

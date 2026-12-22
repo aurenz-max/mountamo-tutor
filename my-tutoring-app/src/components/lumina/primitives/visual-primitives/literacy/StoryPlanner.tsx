@@ -9,6 +9,7 @@
  * Pip comes from the runner (`<PipDock />`, `<PipWorkspace>`).
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt, LuminaReadAloud,
@@ -82,7 +83,7 @@ const useProgress = useWorkspaceProgressFor('story-planner');
 const assignment = storyPlannerBoss.assignment!;
 
 async function askJudge(body: ReturnType<typeof writeJudgeRequest>): Promise<WordBuildVerdict> {
-  const res = await fetch('/api/lumina', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const res = await checkFetch({ method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeWordBuild', params: body }) });
   if (!res.ok) throw new Error(`Judge failed: ${res.status}`);
   return res.json() as Promise<WordBuildVerdict>;
@@ -178,7 +179,7 @@ function StoryPlannerSurface({ data, className, runtimePlanItemId }: StoryPlanne
     try { reading = await askJudge(writeJudgeRequest(item, text, data.writingPrompt, planText, data.gradeLevel)); }
     catch {
       if (opened !== openCount.current) return;
-      setPhase('working'); setNotice('The checker could not look just now. Press "I\'m done!" again.');
+      setPhase('working'); setNotice(checkNotice('The checker could not look just now. Press "I\'m done!" again.'));
       return;
     }
     if (opened !== openCount.current) return;

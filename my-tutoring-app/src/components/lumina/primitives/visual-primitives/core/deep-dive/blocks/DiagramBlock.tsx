@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { checkFetch, checkNotice } from '../../../../../utils/helpAvailability';
 import type { DiagramBlockData } from '../types';
 import BlockWrapper from './BlockWrapper';
 import {
@@ -318,6 +319,7 @@ const LabelMode: React.FC<{
   const [draggedLabel, setDraggedLabel] = useState<string | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const [submitted, setSubmitted] = useState(answeredProp ?? false);
+  const [notice, setNotice] = useState('');
   const [feedback, setFeedback] = useState<{
     perLabel: Array<{ labelId: string; correct: boolean; reasoning: string }>;
     overall: string;
@@ -397,11 +399,12 @@ const LabelMode: React.FC<{
   const handleSubmit = useCallback(async () => {
     if (submitted || placements.length !== data.labels.length) return;
     setIsEvaluating(true);
+    setNotice('');
 
     try {
       // A drawing's parts are known, so code grades it; only a generated image needs a model to look.
       const judgeImage = async () => {
-        const response = await fetch('/api/lumina', {
+        const response = await checkFetch({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -431,18 +434,9 @@ const LabelMode: React.FC<{
       gradingFlashTimer.current = setTimeout(() => setGradingFlash(null), 900);
       onAnswer(data.id, score >= 70, 1);
     } catch (error) {
+      // No verdict is not a wrong answer: the labels stay as placed and nothing is recorded.
       console.error('[DiagramBlock] Evaluation failed:', error);
-      SoundManager.playIncorrect();
-      setSubmitted(true);
-      setFeedback({
-        perLabel: data.labels.map((l) => ({ labelId: l.id, correct: false, reasoning: 'Evaluation unavailable' })),
-        overall: 'Could not evaluate placements. Try again later.',
-        score: 0,
-      });
-      if (gradingFlashTimer.current) clearTimeout(gradingFlashTimer.current);
-      setGradingFlash({ ok: false });
-      gradingFlashTimer.current = setTimeout(() => setGradingFlash(null), 900);
-      onAnswer(data.id, false, 1);
+      setNotice(checkNotice('We could not check your labels just now. Press Check Placement again.'));
     } finally {
       setIsEvaluating(false);
     }
@@ -582,6 +576,7 @@ const LabelMode: React.FC<{
               >
                 {isEvaluating ? 'Evaluating...' : 'Check Placement'}
               </LuminaActionButton>
+              {notice && <p role="status" className="text-sm text-amber-200">{notice}</p>}
               <div className="flex flex-wrap items-center gap-2">
                 {placements.length > 0 && (
                   <LuminaButton tone="subtle" size="sm" onClick={handleReset} disabled={isEvaluating}>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { CHECK_OFF_LINE, checkFetch, helpOff } from '../../../utils/helpAvailability';
 import {
   LuminaCard,
   LuminaCardContent,
@@ -28,7 +29,7 @@ async function evaluateDigitDrawing(
   targetDigit: number,
   challengeType: string,
 ): Promise<DigitEvaluationResult> {
-  const res = await fetch('/api/lumina', {
+  const res = await checkFetch({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -770,6 +771,13 @@ const NumberTracerSurface = ({ data, className, runtimePlanItemId }: NumberTrace
       // Use the model score if it has reasonable confidence, otherwise fall back to geo score
       const trusted = !!aiResult && aiResult.confidence >= 60;
       const finalScore = trusted ? aiResult!.score : geoScore;
+
+      // With the check switched off, the path comparison is all that is left, and it cannot tell which numeral was written
+      // (a straight line passes for a 0). A copy or write is left unscored, neither right nor wrong. Trace keeps its path rule.
+      if (!aiResult && helpOff().checks && currentChallenge.type !== 'trace') {
+        setFeedback(CHECK_OFF_LINE);
+        return;
+      }
 
       setLastScore(finalScore);
       const isCorrect = finalScore >= 50;

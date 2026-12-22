@@ -1,3 +1,4 @@
+import { checkFetch } from '../../../utils/helpAvailability';
 import type { LetterTemplate, TraceStroke } from './letterWorkshopGeometry';
 import type { LetterEvaluationResult } from '../../../service/literacy/generate-letter-evaluation';
 
@@ -58,7 +59,7 @@ export async function judgeLetterDrawing(strokes: TraceStroke[], template: Lette
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    const res = await fetch('/api/lumina', {
+    const res = await checkFetch({
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
       body: JSON.stringify({ action: 'evaluateLetterDrawing',
         params: { imageBase64, targetLetter: template.letter, letterCase: template.letterCase, challengeType } }),

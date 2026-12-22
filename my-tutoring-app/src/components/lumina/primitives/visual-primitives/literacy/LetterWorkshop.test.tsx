@@ -19,6 +19,7 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../compo
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import type { LetterWorkshopChallenge } from './LetterWorkshop';
 import { getLetterTemplate } from './letterWorkshopGeometry';
+import { setHelpOff } from '../../../utils/helpAvailability';
 import { judgeAcceptsLetter } from './letterWorkshopJudge';
 import { letterWorkshopHarnessStrokes } from './letterWorkshopWorkspace';
 
@@ -127,6 +128,18 @@ describe('the vision judge, a second opinion on copy and write', () => {
     h.dispatch('retry');
     draw(h, c, true); await check(h);
     expect(last(h)).toMatchObject({ correct: false, miss: 'start_or_order' });
+    h.close();
+  });
+
+  it('leaves the letter unscored when checks are switched off', async () => {
+    judge.mockImplementationOnce(async () => { setHelpOff({ checks: true }); return null; });
+    const c = item('a', 'copy', 'l');
+    const h = mount('copy', [c]);
+    draw(h, c, true); await check(h);
+    expect(h.view.queryByText('Try this')).toBeNull();
+    expect(h.view.getByText(/You can go on/)).toBeTruthy();
+    expect(last(h)?.correct).not.toBe(false);
+    setHelpOff({ checks: false });
     h.close();
   });
 

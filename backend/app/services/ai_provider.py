@@ -9,6 +9,10 @@ from typing import Any, Dict, Optional
 from ..core.config import settings
 
 
+# The WebSocket close code of a refused tutor. The app reads it (`helpAvailability.ts`) to tell the child and go on without one.
+LIVE_NOT_ALLOWED_CODE = 4030
+
+
 class LearnerDataNotAllowed(Exception):
     """This account's data may not be sent. Nothing was sent."""
 

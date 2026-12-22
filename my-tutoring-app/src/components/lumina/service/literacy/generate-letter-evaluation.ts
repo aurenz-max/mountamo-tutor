@@ -1,3 +1,4 @@
+import { LearnerDataNotAllowed } from '../aiProvider/router';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 
@@ -100,6 +101,8 @@ The image is writing paper: a solid top line, a dashed middle line, and a solid 
     console.log(`[LetterWorkshop] the model letter judge ← target=${target} writtenAs=${out.writtenAs} recognized=${out.recognized} score=${out.score} confidence=${out.confidence} (${Date.now() - t0}ms)`);
     return out;
   } catch (error) {
+    // A refusal is not a reading: the app tells the child and leaves the work unscored.
+    if (error instanceof LearnerDataNotAllowed) throw error;
     console.error(`[LetterWorkshop] the model letter judge error target=${target}:`, error);
     // Zero confidence: the caller keeps its geometric verdict.
     return { writtenAs: "?", recognized: false, score: 0, confidence: 0, feedback: "" };
