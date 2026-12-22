@@ -1,0 +1,29 @@
+{
+ "id": "fox",
+ "kind": "animal",
+ "words": [
+  "fox",
+  "red fox"
+ ],
+ "emoji": [
+  "🦊"
+ ],
+ "subject": "a red fox with black legs and a bushy tail with a white tip, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is orange, with a bushy tail, and it lives in the woods",
+  "stand_in": "🦊"
+ },
+ "about": "A grown red fox. Its tail is about as thick as its body, because the fur is long.",
+ "shows": [
+  "forest animals",
+  "wild animals",
+  "mammals",
+  "four legs",
+  "how animals move",
+  "letter F",
+  "short o",
+  "rhymes with box"
+ ],
+ "moves": "It walks on the spot with light steps, and its tail floats behind."
+}
