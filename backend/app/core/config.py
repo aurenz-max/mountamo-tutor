@@ -69,6 +69,16 @@ class Settings(BaseSettings):
 
     GEMINI_STT_API_KEY: str
 
+    # OpenAI. The live tutor runs on it when LUMINA_LIVE_PROVIDER=openai, for the accounts services/ai_provider.py allows.
+    OPENAI_API_KEY: str = Field(default="", repr=False)
+    LUMINA_LIVE_PROVIDER: str = "gemini"
+    LUMINA_HOME_ACCOUNTS: str = ""
+    OPENAI_ZDR_APPROVED: str = ""
+    LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
+    LUMINA_OPENAI_LIVE_EFFORT: str = "low"
+    LUMINA_OPENAI_VOICE: str = "marin"
+    LUMINA_OPENAI_TRANSCRIBE_MODEL: str = "gpt-transcribe"
+
     IMAGE_LIBRARY_PATH: str
     
     # Azure Blob Storage Configuration
