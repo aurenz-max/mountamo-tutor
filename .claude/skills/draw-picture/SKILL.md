@@ -60,21 +60,25 @@ wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs
 
 | Option | Use |
 |---|---|
-| `loop: n` | A short movement repeated n times, such as track shoes, sleepers or wheel bolts. Drawn once, so cheap |
+| `loop: n` | A short movement repeated n times, such as track shoes, sleepers or wheel bolts. It must end where the next identical piece began: holes set two lugs apart move two lugs a round, not one. A piece that turns is drawn twice, so its light flows into its neighbour's |
 | `when: [a, b]` | There only from time a to time b; past the end when a > b |
 | `loose: true` | A tumbling lump. It shades nothing, and may turn further before it is redrawn |
 | `blink: 0` or `1` | A lamp lit half the time |
 | `on: '<tag>'` | Fixed to the piece with that tag and painted straight after it: windows, vents, trim |
 
 Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
-(`model.time` is the moment the still shows). An activity shows the still until the question is answered, then the moving form
+(`model.time` is the moment the still shows). Then look just before and just after every loop starts again, for each loop in the
+file: nothing may jump there. (A tractor shipped with holes that jumped back; stills at four moments had not shown it.)
+Run `--keep` for one drawing at a time: two at once overwrite each other in the catalog. An activity shows the still until the question is answered, then the moving form
 (`moves` on `LuminaPicture`). It holds still when the device asks for less motion, and for `file.svg#still`.
 
 ## Scenes a child works
 
-`qa/drawings/scenes/<id>/` holds `scene.mjs` (layers that share one camera, each with its own `motion`) and `page.html` (the
-task). `node scripts/drawing-scene.mjs <id>` writes `qa/drawings/previews/<id>.html`. The first, `load-the-truck`, is a trial:
-the child holds Dig, counts the scoops, and drives the truck away. It is not in the library or any lesson.
+`qa/drawings/scenes/<id>/scene.mjs` holds layers that share one camera, each with its own `motion`. `node
+scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.json`. A canvas shows them with the kit's
+`DrawnScene` (`gen-display/sdkSource.ts`): the program sets each layer's moment, place and hidden parts, so the child's hand runs
+the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
+`digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day). Give things that are counted room between them.
 
 ## Limits
 
