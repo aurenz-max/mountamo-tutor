@@ -30,7 +30,8 @@ from .api.endpoints import (
     evaluations,
     pulse,
     student_profile,
-    di_run_logs)
+    di_run_logs,
+    pictures)
 
 from .api import etl_routes
 from .core.config import settings
@@ -98,6 +99,9 @@ app.include_router(
     prefix="/api/curriculum",
     tags=["curriculum"]
 )
+
+# Stored pictures: files are public so an <img> can load them; finding one checks the sign-in itself
+app.include_router(pictures.router, prefix="/api/pictures", tags=["pictures"])
 
 # ============================================================================
 # AUTHENTICATED ENDPOINTS - Simple consistent pattern
