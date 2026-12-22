@@ -1,0 +1,23 @@
+{
+ "id": "carrot",
+ "words": [
+  "carrot"
+ ],
+ "emoji": [
+  "🥕"
+ ],
+ "kind": "food",
+ "subject": "an orange carrot with green leaves",
+ "about": "A crunchy orange root that grows under the ground.",
+ "shows": [
+  "vegetables",
+  "food",
+  "letter C",
+  "orange"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is orange and crunchy and grows under the ground",
+  "stand_in": "🥕"
+ }
+}

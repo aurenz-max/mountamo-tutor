@@ -1,0 +1,24 @@
+{
+ "id": "umbrella",
+ "words": [
+  "umbrella"
+ ],
+ "emoji": [
+  "☂",
+  "☔"
+ ],
+ "kind": "object",
+ "subject": "an open umbrella with red and white panels",
+ "about": "It opens over your head and keeps the rain off.",
+ "shows": [
+  "weather",
+  "rain",
+  "letter U",
+  "short u"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "you hold it over your head in the rain",
+  "stand_in": "☂"
+ }
+}

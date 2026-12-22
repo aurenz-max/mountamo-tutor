@@ -1,0 +1,24 @@
+{
+ "id": "book",
+ "words": [
+  "book"
+ ],
+ "emoji": [
+  "📕",
+  "📚"
+ ],
+ "kind": "object",
+ "subject": "a thick blue book with a gold star on its cover",
+ "about": "Pages held together inside a cover, to read.",
+ "shows": [
+  "reading",
+  "school things",
+  "letter B",
+  "rhymes with hook"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you open it and read the pages",
+  "stand_in": "📕"
+ }
+}
