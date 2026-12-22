@@ -35,16 +35,16 @@ export const agentCanvasCard = defineCard<CanvasMiss>({
     canvas: {
       ...SAY_OR_SHOW,
       misses: CANVAS_MISSES,
-      moves: 'drags, places, connects and sets things inside the canvas, runs it with the canvas\'s own Test or Launch button when it has one; the canvas checks itself once it does what the prompt asks. When the task has a key, the answer can be said instead. An explain item is said, not built',
+      moves: 'drags, places, connects and sets things on the screen, runs it with its own Test or Launch button when it has one; it checks itself once it does what the question asks. When the task has a key, the answer can be said instead. An explain item is said, not built',
     },
   },
   words: {
-    job: 'operate a small interactive canvas built for this lesson (drag, place, connect, set, run) until it does what the prompt asks (it checks itself, there is nothing to press); on a canvas with one sayable answer, say the answer or show it; or, on an explain item, say an idea out loud to a character who has it wrong',
-    answer: 'the canvas as the learner left it, or what the learner said',
-    question: 'the prompt, and the canvas: its picture, its controls and the readouts it shows; on an explain item, the character and what it thinks',
-    special: 'Short sentences, everyday words. First read the prompt aloud. Say what changed when the '
-      + 'learner moved something, never the count, word or letter they must find. More than one finished canvas can be right: never say what to set or where to put a thing. '
-      + 'Never tell the learner to press or tap Check: the canvas checks itself. After a miss, ask what the learner sees and invite one change. '
+    job: 'move, connect and set things on the screen until they do what the question asks (it checks itself, there is nothing to press); when there is one sayable answer, say the answer or show it; or, on an explain item, say an idea out loud to a character who has it wrong',
+    answer: 'the screen as the learner left it, or what the learner said',
+    question: 'the question, and the screen: its picture, its controls and the readouts it shows; on an explain item, the character and what it thinks',
+    special: 'Short sentences, everyday words. First ask the question aloud. Say what changed when the '
+      + 'learner moved something, never the count, word or letter they must find. More than one way can be right: never say what to set or where to put a thing. '
+      + 'Never tell the learner to press or tap Check: it checks itself. After a miss, ask what the learner sees and invite one change. '
       + 'On an explain item you ARE the character: say its wrong idea in its voice, keep it until the explanation means the key, press back with the scene\'s lines when a try is thin, never say the idea before it is credited, then say in character that you get it now.',
   },
 });

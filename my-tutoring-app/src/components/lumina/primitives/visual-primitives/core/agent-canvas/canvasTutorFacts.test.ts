@@ -46,10 +46,10 @@ it('gives everything back once the problem is solved', () => {
 });
 
 it('never sends a title that says the answer', () => {
-  expect(opening(of('read-short-a')[0])).not.toHaveProperty('canvas');
-  expect(opening(of('more-fish')[0]).canvas).toBe('More Fish');
-  const leaks = problems.filter(p => p.item.spoken && !p.item.spoken.open && !p.item.teach && opening(p).canvas
-    && keyAnswers(canvasSpokenKey(p.item.spoken)).some(a => containsPhrase(String(opening(p).canvas), a)));
+  expect(opening(of('read-short-a')[0])).not.toHaveProperty('name');
+  expect(opening(of('more-fish')[0]).name).toBe('More Fish');
+  const leaks = problems.filter(p => p.item.spoken && !p.item.spoken.open && !p.item.teach && opening(p).name
+    && keyAnswers(canvasSpokenKey(p.item.spoken)).some(a => containsPhrase(String(opening(p).name), a)));
   expect(leaks.map(p => p.item.id)).toEqual([]);
 });
 
