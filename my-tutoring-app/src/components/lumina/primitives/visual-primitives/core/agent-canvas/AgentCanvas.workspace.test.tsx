@@ -302,7 +302,7 @@ const preschool = (extra: Partial<AgentCanvasData> = {}) => {
   h.settle(1000);
   return h;
 };
-const screenCheck = () => [...document.querySelectorAll('button')].find(b => b.textContent === 'Check') ?? null;
+const screenCheck = () => Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Check') ?? null;
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
 
 it('preschool: the goal met after the child worked checks itself a moment later, with no Check pressed', () => {
