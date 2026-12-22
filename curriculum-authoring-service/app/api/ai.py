@@ -15,7 +15,7 @@ from fastapi import APIRouter, HTTPException, Depends, Request
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai import types as genai_types
 
 from app.core.config import settings
@@ -165,7 +165,7 @@ Subject: {body.subject_id or 'not specified'}{difficulty_note}
     )
 
     try:
-        client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        client = ai_client()
         response = client.models.generate_content(
             model=LLM_MODEL,
             contents=prompt,

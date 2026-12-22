@@ -68,6 +68,14 @@ describe('requests', () => {
     expect([smart.store, smart.reasoning.effort, smart.temperature]).toEqual([false, 'medium', undefined]);
   });
 
+  it('canvas programs go to the author model, and code execution becomes a reminder to check the sums', () => {
+    expect(buildRequest({ model: 'gemini-4-hydrogen', contents: 'hi' }).body.model).toBe('gpt-6.1-terra');
+    const solver = { model: 'gemini-flash-latest', contents: 'hi', config: { tools: [{ codeExecution: {} }] } };
+    expect(unsupported(solver)).toBeNull();
+    const { body } = buildRequest(solver);
+    expect([body.tools, body.instructions]).toEqual([undefined, expect.stringContaining('no code tool')]);
+  });
+
   it('a tool loop gets its calls back with their ids and returns the model\'s own output', async () => {
     vi.stubEnv('OPENAI_API_KEY', 'k');
     const output = [{ type: 'reasoning', id: 'rs', encrypted_content: 'e' }, { type: 'function_call', call_id: 'c1', name: 'look', arguments: '{"n":2}' }];
