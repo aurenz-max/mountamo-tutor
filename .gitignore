@@ -126,3 +126,4 @@ backend/tests/tutor_live/replay/
 
 # Made-up voices and replies from openai_live_check.py
 backend/tests/tutor_live/reports/openai-live/
+backend/scripts/picture-rejects/

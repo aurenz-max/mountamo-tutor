@@ -1,0 +1,41 @@
+[
+ {
+  "id": "excavator", "words": ["excavator", "digger"], "emoji": [], "look": "photo", "cutout": true,
+  "cutout_of": "this exact excavator, with the clay in its bucket,",
+  "subject": "a 22-ton hydraulic crawler excavator with yellow paint and a dark grey undercarriage",
+  "moment": "It has just dug a full bucket and is lifting it: wet brown clay is heaped in the bucket and a few clods are falling. An operator sits in the cab.",
+  "view": "its left front quarter, the whole machine in the frame",
+  "parts": ["two steel crawler tracks, not wheels", "small rollers along the bottom of the track, between a larger wheel at each end", "a glass cab at the front of the upper body, beside the boom", "a heavy counterweight at the back of the upper body", "one bent boom with a hydraulic cylinder on each side of it", "a second arm (the stick) at the end of the boom, with a cylinder on top", "a toothed bucket hinged at the end of the stick", "black hoses along the boom"],
+  "setting": "A wide clay pit with one cut bank behind and track marks in the mud."
+ },
+ {
+  "id": "freight-train", "words": ["freight train", "train"], "emoji": ["🚂", "🚆"], "look": "photo", "cutout": true,
+  "cutout_of": "the two locomotives and the first car behind them",
+  "subject": "a long North American freight train, its locomotives plain dark blue with a yellow band",
+  "moment": "It is coming around a gentle curve toward the left of the picture, so the locomotives and many cars behind them can be seen.",
+  "view": "beside the track, ahead of the train",
+  "parts": ["two diesel locomotives coupled together at the front", "each locomotive has a wide nose below the cab windows", "headlights high on the nose and two lit lights low at the front", "a walkway with handrails along the side of the locomotive", "a fuel tank slung under the locomotive between two sets of wheels", "several different kinds of freight car, such as boxcars, round tank cars, grain hoppers and stacked containers", "one track: two steel rails on ties and crushed stone"],
+  "cutout_parts": ["two diesel locomotives coupled together", "each locomotive has a wide nose below the cab windows", "headlights high on the nose and two lit lights low at the front", "a walkway with handrails along the side of the locomotive", "a fuel tank slung under the locomotive between two sets of wheels"],
+  "also_named": ["locomotive", "diesel locomotive"],
+  "setting": "Open dry grassland with a low hill far away."
+ },
+ {
+  "id": "dump-truck", "words": ["dump truck"], "emoji": [], "look": "photo", "cutout": true,
+  "cutout_of": "this exact dump truck, with the gravel in its box and pouring from it,",
+  "subject": "a heavy three-axle road dump truck with a red cab and a bare grey steel box",
+  "moment": "It is tipping its load: the box is raised high at the front and gravel is sliding out of the back into a growing pile.",
+  "view": "its left rear quarter, the whole truck in the frame",
+  "parts": ["a cab with a long hood in front of it", "one front axle, and two rear axles close together", "an open-topped steel box, raised at the front and hinged at the back of the frame", "a hydraulic hoist pushing up the front end of the box", "a tailgate hinged at its top edge, swung open at the bottom", "gravel pouring out under the tailgate"],
+  "setting": "A road-building site of flat packed dirt."
+ },
+ {
+  "id": "trash-truck", "words": ["trash truck", "garbage truck"], "emoji": [], "look": "photo", "cutout": true,
+  "cutout_of": "this exact trash truck, with its arm and the bin the arm is holding,",
+  "also_named": ["refuse truck", "side loader", "refuse collection truck", "waste collection truck"],
+  "subject": "an automated side-loader trash truck with a white cab and a dark green body",
+  "moment": "Its mechanical arm has gripped one tall green wheeled bin and holds it tipped upside down above the hopper, and trash bags are falling in. A driver is in the cab.",
+  "view": "its right front quarter, the whole truck in the frame",
+  "parts": ["a flat-fronted cab with no hood", "a tall closed body with ribbed sides behind the cab", "an open hopper just behind the cab", "one mechanical arm on the side of the truck", "gripper fingers wrapped around the bin", "the bin tipped upside down over the hopper", "one front axle and two rear axles"],
+  "setting": "A quiet street of houses in the morning, with a second bin waiting at the kerb."
+ }
+]

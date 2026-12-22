@@ -1,0 +1,8 @@
+[
+ {"id": "apple", "words": ["apple"], "emoji": ["🍎"], "look": "object", "subject": "one real red apple", "parts": ["a short woody stem", "uneven red and yellow-green colour", "small pale speckles on the skin"]},
+ {"id": "sock", "words": ["sock"], "emoji": ["🧦"], "look": "object", "subject": "one child's grey cotton sock lying flat", "parts": ["a ribbed cuff", "two blue stripes near the top", "a bent heel"]},
+ {"id": "kite", "words": ["kite"], "emoji": ["🪁"], "look": "object", "subject": "one diamond-shaped nylon kite in red and yellow", "parts": ["four coloured panels with stitched seams", "a tail of cloth strips"]},
+ {"id": "wig", "words": ["wig"], "emoji": [], "look": "object", "subject": "one curly brown wig on a plain wooden wig stand", "parts": ["curly hair all around", "a plain wooden stand under it, with no head and no face"]},
+ {"id": "log", "words": ["log"], "emoji": ["🪵"], "look": "object", "subject": "one short oak log lying on its side", "parts": ["rough bark", "a sawn end showing growth rings"]},
+ {"id": "bat-sport", "words": ["bat", "baseball bat"], "two_meanings": true, "emoji": ["🏏", "⚾"], "look": "object", "subject": "one wooden baseball bat, tilted", "parts": ["visible wood grain", "a round knob at the thin end", "cloth tape on the handle"]}
+]
