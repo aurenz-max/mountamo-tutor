@@ -9,7 +9,8 @@ from pydantic import BaseModel, Field
 from ...core.config import settings
 from ...core.middleware import require_auth
 from ...services.picture_choice import picture_choice
-from ...services.picture_library import picture_library
+from ...services.picture_cloud import picture_cloud
+from ...services.picture_library import is_drawn, picture_library
 from ...services.picture_maker import ENOUGH, workshop
 
 router = APIRouter()
@@ -41,9 +42,12 @@ def _for_item(p: dict) -> dict:
             "emoji": p["lesson"]["stand_in"], "picture": _shown(p)}
 
 
-def _more_wanted(word: str, emoji: Optional[str], exact: bool = False) -> bool:
-    """No photograph yet, or every one we have was shown before and there is room for another."""
-    have = picture_library.all_of(word, emoji, exact, drawn=False)
+def _photo_wanted(word: str, emoji: Optional[str], exact: bool = False) -> bool:
+    """Whether to pay for a photograph: not when we have drawn the thing. Otherwise when there is none yet, or every one was
+    shown before and there is room for another."""
+    have = picture_library.all_of(word, emoji, exact)
+    if any(map(is_drawn, have)):
+        return False
     shown = picture_library.state().get("shown", {})
     return len(picture_library.all_of(word, emoji)) < ENOUGH and all(shown.get(p["id"], 0) > 0 for p in have)
 
@@ -52,10 +56,11 @@ def _more_wanted(word: str, emoji: Optional[str], exact: bool = False) -> bool:
 async def find_pictures(asks: PictureAsks, user: dict = Depends(require_auth)):
     """One answer per item, in the same order: the least shown picture of it, or null. What is missing is made now and kept,
     and `making` says which nulls are worth asking for again."""
+    picture_cloud.refresh_soon()
     items = [i.model_dump() for i in asks.items]
     drawn = picture_library.drawn_suits(items)
     # A word with only a drawing still gets it when the others have photographs: the activity decides by set, and may show it alone.
-    wanted = [] if drawn else [i for i in items if _more_wanted(**i)]
+    wanted = [] if drawn else [i for i in items if _photo_wanted(**i)]
     found = [picture_library.find(**i, drawn=drawn) or picture_library.find(**i) for i in items]
     picture_library.showed([p for p in found if p])
     making = set(workshop.order(wanted))
@@ -66,6 +71,7 @@ async def find_pictures(asks: PictureAsks, user: dict = Depends(require_auth)):
 async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)):
     """The few things a topic is about, each with a stored picture. Missing ones are made; those not ready in time are left out,
     and the next lesson finds them."""
+    picture_cloud.refresh_soon()
     things = await workshop.things_for(ask.topic, ask.count)
     drawn = picture_library.drawn_suits(things)
     pictures = {t["word"]: p for t in things if (p := picture_library.find(**t, drawn=drawn))}
@@ -75,7 +81,9 @@ async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)
         for word, p in zip(missing, await picture_choice.choose(settings.OPENAI_API_KEY, ask.topic, missing, ("photo", "cutout"))):
             if p and p not in pictures.values():
                 pictures[word] = p
-        to_make = [t for t in things if (_more_wanted(**t) if picture_library.find(**t, drawn=False) else t["word"] not in pictures)]
+        # The first thing is what the lesson is about, so it gets a photograph to go with the others even when we have drawn it.
+        to_make = [t for i, t in enumerate(things) if (i == 0 and t["word"] not in pictures)
+                   or (_photo_wanted(**t) and (picture_library.find(**t, drawn=False) or t["word"] not in pictures))]
         workshop.order(to_make)
         await workshop.wait([t["word"] for t in things if t["word"] not in pictures], ask.wait_seconds)
         pictures.update({t["word"]: p for t in things if t["word"] not in pictures and (p := picture_library.find(**t, drawn=False))})
@@ -88,6 +96,8 @@ async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)
 def picture_file(name: str):
     path = picture_library.file(name)
     if path is None or not path.exists():
+        path = picture_cloud.fetch(name)  # another computer, or another copy of a hosted backend, may have made it
+    if path is None:
         raise HTTPException(status_code=404, detail="No such picture")
     svg = path.suffix == ".svg"
     return FileResponse(path, media_type="image/svg+xml" if svg else "image/webp", headers={

@@ -1,88 +1,12 @@
 /** A bay riding horse, 1.6 m at the withers, walking. It faces left and its left side faces the child. */
 import { Body, frame } from '../../kit/flesh.mjs';
+import { TAU, clamp, ease, legs } from '../../kit/legs.mjs';
 import { linear } from '../../kit/light.mjs';
 
-const TAU = 2 * Math.PI, D = 180 / Math.PI, mix = (a, b, t) => a + (b - a) * t, clamp = (t, a = 0, b = 1) => Math.max(a, Math.min(b, t));
-const ease = (t) => t * t * (3 - 2 * t);
-/** A smooth loop through values at given moments of the cycle. */
-const loop = (keys) => (t) => {
-  t = ((t % 1) + 1) % 1; const n = keys.length;
-  let i = keys.findIndex((k, j) => t < (keys[j + 1]?.[0] ?? 2)); if (t < keys[0][0]) i = n - 1;
-  const K = (j) => { const q = ((j % n) + n) % n; return [keys[q][0] + Math.floor(j / n), keys[q][1]]; };
-  if (i === n - 1 && t < keys[0][0]) t += 1;
-  const [a, b, c, d] = [K(i - 1), K(i), K(i + 1), K(i + 2)], h = c[0] - b[0], s = (t - b[0]) / h, m0 = ((c[1] - a[1]) / (c[0] - a[0])) * h, m1 = ((d[1] - b[1]) / (d[0] - b[0])) * h;
-  return b[1] * (2 * s ** 3 - 3 * s * s + 1) + m0 * (s ** 3 - 2 * s * s + s) + c[1] * (3 * s * s - 2 * s ** 3) + m1 * (s ** 3 - s * s);
+const LEGS = {
+  fore: { blade: [-0.36, 1.42], point: [-0.66, 1.12], elbow: [-0.46, 0.93], bones: [0.45, 0.3], toe: -0.58 },
+  hind: { hip: [0.56, 1.27], bones: [0.37, 0.43, 0.38], toe: 0.54 },
 };
-/** The knee between two bones of lengths a and b from p to q; `bend` picks the side it points to. */
-function joint(p, q, a, b, bend) {
-  let dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy); const m = (a + b) * 0.9995;
-  if (d > m) d = m;
-  const l = Math.hypot(dx, dy), x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x)) * bend;
-  return [p[0] + (dx / l) * x - (dy / l) * h, p[1] + (dy / l) * x + (dx / l) * h];
-}
-
-// ── The walk: each foot is down for 62% of the stride, in the order left hind, left fore, right hind, right fore. ──
-const DOWN = 0.62, STRIDE = 0.92;
-const LEGS = { LH: 0, LF: 0.24, RH: 0.5, RF: 0.74 };
-/** Where the hoof is through one stride, from the moment it lands: x from its middle place, height, and tilt (toe down +). */
-function step(t, fore) {
-  t = ((t % 1) + 1) % 1;
-  if (t < DOWN) { const s = t / DOWN, roll = clamp((s - 0.86) / 0.14); return { x: mix(-STRIDE / 2, STRIDE / 2, s), y: 0, tilt: 34 * ease(roll), load: Math.sin(Math.PI * clamp(s * 1.1)) }; }
-  const s = (t - DOWN) / (1 - DOWN), go = ease(s) * 0.72 + s * 0.28;
-  return { x: mix(STRIDE / 2, -STRIDE / 2, go), y: (fore ? 0.12 : 0.1) * Math.sin(Math.PI * s ** 0.85) ** 1.1, tilt: loop([[0, 34], [0.22, fore ? 56 : 44], [0.55, 26], [0.85, -10], [1, 0]].map(([a, b]) => [a * 0.98, b]))(s * 0.98), load: 0 };
-}
-
-function hoof(b, name, toe, tilt, z) {
-  // Built round the toe, so a rolling hoof turns on its tip. f runs forward.
-  const F = frame([toe[0], toe[1] + 0.002, z], -tilt), rings = [[0, 0, 0.066], [0.0, 0.004, 0.067], [0.05, -0.028, 0.055], [0.082, -0.05, 0.047], [0.09, -0.054, 0.04]].map(([u, f, r]) => Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * TAU, c = Math.cos(a); return F(f - 0.066 + r * c * (c < 0 ? 0.9 : 1), u * (c < 0 ? 0.62 : 1), r * 0.92 * Math.sin(a)); }));
-  b.loft(name, rings, { cap: true });
-  return F(-0.105, 0.075); // the middle of the crown, where the pastern goes in
-}
-
-function foreleg(b, n, t, z, side, dy) {
-  const s = step(t, true), swing = s.x, toe = [-0.6 + swing + 0.02, s.y];
-  const blade = [-0.36 + swing * 0.05, 1.42 + dy], point = [-0.66 + swing * 0.13, 1.12 + dy], elbow = [-0.46 + swing * 0.17, 0.93 + dy + Math.abs(swing) * 0.03];
-  const crown = hoof(b, `${n} hoof`, toe, s.tilt, z), up = (62 - s.load * 14 - s.tilt * 0.95) / D;
-  const fet = [crown[0] + 0.115 * Math.cos(up), crown[1] + 0.115 * Math.sin(up)], knee = joint(elbow, fet, 0.45, 0.3, -1);
-  const zt = z * 0.98 + side * 0.012, zs = side * 0.155;
-  b.tube(`${n} shoulder`, [[blade[0], blade[1], zs * 0.72, 0.09, 0.05], [mix(blade[0], point[0], 0.5), mix(blade[1], point[1], 0.5), zs * 0.98, 0.125, 0.06], [point[0] + 0.05, point[1] + 0.02, zs * 0.93, 0.095, 0.065]], { k: 0.07 });
-  b.tube(`${n} arm`, [[point[0] + 0.02, point[1], zs * 0.9, 0.085, 0.065], [elbow[0] - 0.02, elbow[1] + 0.04, zs, 0.1, 0.07]], { k: 0.06 });
-  b.tube(`${n} triceps`, [[blade[0] + 0.02, mix(blade[1], elbow[1], 0.45), zs * 0.95, 0.09, 0.05], [elbow[0] + 0.045, elbow[1] + 0.05, zs, 0.075, 0.055]], { k: 0.06 });
-  b.tube(`${n} foreleg`, [[elbow[0] - 0.01, elbow[1] + 0.02, zt, 0.1, 0.075], [mix(elbow[0], knee[0], 0.3) - 0.008, mix(elbow[1], knee[1], 0.3), zt, 0.083, 0.064], [mix(elbow[0], knee[0], 0.72), mix(elbow[1], knee[1], 0.72), z, 0.05, 0.044], [knee[0], knee[1] + 0.05, z, 0.046, 0.045]], { k: 0.035 });
-  b.tube(`${n} knee`, [[knee[0] - 0.004, knee[1] + 0.035, z, 0.048, 0.047], [knee[0] - 0.004, knee[1] - 0.03, z, 0.044, 0.042]], { k: 0.03 });
-  cannon(b, n, knee, fet, z, 0.031, 1);
-  pastern(b, n, fet, crown, z);
-}
-function cannon(b, n, top, fet, z, r, back) {
-  const dx = fet[0] - top[0], dy = fet[1] - top[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l; // toward the back
-  b.tube(`${n} cannon`, [[top[0], top[1], z, r * 1.15, r * 1.1], [mix(top[0], fet[0], 0.5), mix(top[1], fet[1], 0.5), z, r * 0.92, r * 0.88], [fet[0], fet[1] + 0.02, z, r * 1.1, r]], { k: 0.02 });
-  const o = 0.03 * back; b.tube(`${n} tendon`, [[top[0] + nx * o, top[1] + ny * o, z, 0.019, 0.016], [mix(top[0], fet[0], 0.5) + nx * o, mix(top[1], fet[1], 0.5) + ny * o, z, 0.016, 0.014], [fet[0] + nx * o, fet[1] + ny * o, z, 0.024, 0.02]], { k: 0.012 });
-}
-function pastern(b, n, fet, crown, z) {
-  b.tube(`${n} fetlock`, [[fet[0], fet[1], z, 0.043, 0.041]], { k: 0.025 });
-  b.tube(`${n} fetlock`, [[fet[0] + 0.022, fet[1] - 0.012, z, 0.03, 0.03]], { k: 0.025 });
-  b.tube(`${n} pastern`, [[fet[0], fet[1], z, 0.036, 0.034], [mix(fet[0], crown[0], 0.55), mix(fet[1], crown[1], 0.55), z, 0.034, 0.034], [crown[0], crown[1], z, 0.044, 0.044]], { k: 0.02 });
-}
-
-function hindleg(b, n, t, z, side, dy) {
-  const s = step(t, false), swing = s.x, toe = [0.52 + swing + 0.02, s.y], hip = [0.56 + swing * 0.03, 1.27 + dy];
-  const crown = hoof(b, `${n} hoof`, toe, s.tilt, z), up = (60 - s.load * 10 - s.tilt * 0.9) / D, fet = [crown[0] + 0.115 * Math.cos(up), crown[1] + 0.115 * Math.sin(up)];
-  // Stifle and hock are tied together in a real horse: they fold and open as one.
-  const A = 0.37, B = 0.43, C = 0.38, chain = (q) => { const g = [0, -1], turn = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)], d1 = turn(g, -q * 0.9), k = [d1[0] * A, d1[1] * A], d2 = turn(d1, q * 1.9), h = [k[0] + d2[0] * B, k[1] + d2[1] * B], d3 = turn(d2, -q * 1.55), f = [h[0] + d3[0] * C, h[1] + d3[1] * C]; return { k, h, f }; };
-  const want = Math.hypot(fet[0] - hip[0], fet[1] - hip[1]); let lo = 0.05, hi = 1.5;
-  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2, f = chain(m).f; if (Math.hypot(...f) > want) lo = m; else hi = m; }
-  const c = chain(lo), turn = Math.atan2(fet[1] - hip[1], fet[0] - hip[0]) - Math.atan2(c.f[1], c.f[0]), put = (v) => [hip[0] + v[0] * Math.cos(turn) - v[1] * Math.sin(turn), hip[1] + v[0] * Math.sin(turn) + v[1] * Math.cos(turn)], stifle = put(c.k), hock = put(c.h);
-  const zt = side * 0.165, zk = z * 1.0 + side * 0.03;
-  b.tube(`${n} thigh`, [[hip[0] - 0.02, hip[1] + 0.02, zt * 0.8, 0.19, 0.1], [mix(hip[0], stifle[0], 0.55), mix(hip[1], stifle[1], 0.55), zt, 0.165, 0.09], [stifle[0] + 0.03, stifle[1] + 0.02, zt * 0.98, 0.105, 0.075]], { k: 0.08 });
-  b.tube(`${n} ham`, [[hip[0] + 0.21, hip[1] + 0.03, zt * 0.62, 0.11, 0.09], [mix(hip[0] + 0.2, hock[0], 0.35), mix(hip[1], hock[1], 0.35), zt * 0.86, 0.105, 0.07], [mix(stifle[0], hock[0], 0.42) + 0.035, mix(stifle[1], hock[1], 0.42) + 0.02, zk, 0.06, 0.05]], { k: 0.07 });
-  b.tube(`${n} gaskin`, [[stifle[0] + 0.02, stifle[1], zt, 0.1, 0.075], [mix(stifle[0], hock[0], 0.35), mix(stifle[1], hock[1], 0.35), zk, 0.082, 0.06], [mix(stifle[0], hock[0], 0.75), mix(stifle[1], hock[1], 0.75), z, 0.05, 0.04], [hock[0], hock[1], z, 0.048, 0.042]], { k: 0.04 });
-  // The point of the hock and the cord that runs down to it.
-  const dx = fet[0] - hock[0], dy2 = fet[1] - hock[1], l = Math.hypot(dx, dy2), u = [-dx / l, -dy2 / l], r = [-dy2 / l, dx / l], cap = [hock[0] + r[0] * 0.042 + u[0] * 0.05, hock[1] + r[1] * 0.042 + u[1] * 0.05];
-  b.tube(`${n} cord`, [[mix(stifle[0], hock[0], 0.5) + 0.05, mix(stifle[1], hock[1], 0.5) + 0.04, zk, 0.03, 0.022], [cap[0], cap[1], z, 0.024, 0.021]], { k: 0.025 });
-  b.tube(`${n} hock`, [[cap[0], cap[1], z, 0.028, 0.026], [hock[0] + r[0] * 0.02, hock[1] + r[1] * 0.02 - 0.01, z, 0.048, 0.042], [hock[0] + dx * 0.16, hock[1] + dy2 * 0.16, z, 0.042, 0.038]], { k: 0.025 });
-  cannon(b, n, [hock[0] + dx * 0.12, hock[1] + dy2 * 0.12], fet, z, 0.034, 1);
-  pastern(b, n, fet, crown, z);
-}
 
 export function build(t = 0) {
   const b = new Body(), dy = 0.014 * Math.cos(2 * TAU * (t + 0.1)), nod = Math.cos(2 * TAU * (t - 0.06)); // the head drops as each forefoot takes weight
@@ -113,7 +37,7 @@ export function build(t = 0) {
   T('muzzle', [[0.535, -0.1, 0, 0.026, 0.03], [0.5, -0.105, 0, 0.022, 0.028]], { k: 0.02 }); // lower lip and chin
   T('mouth', [[0.44, -0.083, 0.05, 0.004, 0.012], [0.57, -0.086, 0.03, 0.004, 0.02]], { k: 0.006, cut: true });
   // Legs.
-  for (const [n, at] of Object.entries(LEGS)) { const s = n[0] === 'L' ? 1 : -1; (n[1] === 'F' ? foreleg : hindleg)(b, n, t - at, s * (n[1] === 'F' ? 0.115 : 0.125), s, dy); }
+  legs(b, t, dy, LEGS);
   hair(b, t, poll, mid, dy, drop, H);
   return b;
 }
