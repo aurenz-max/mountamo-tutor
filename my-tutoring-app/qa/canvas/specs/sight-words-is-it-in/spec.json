@@ -263,8 +263,8 @@
     "ask": "word",
     "target": "it",
     "cards": [
-     "is",
      "it",
+     "is",
      "in"
     ],
     "place": "garden",
@@ -275,7 +275,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
