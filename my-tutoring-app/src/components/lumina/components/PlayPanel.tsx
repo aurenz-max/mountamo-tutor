@@ -1,8 +1,9 @@
 'use client';
 
 /**
- * PlayPanel: the preschool play library on the home screen. Every play day by level, with its three sessions and a
- * tick on each one played. A tap opens the day: its sessions (Hands and keys, Numbers and shapes, Letters and words),
+ * PlayPanel: the play library on the home screen, one level at a time, opening on the level the child is at. Each day
+ * is a row that names its canvases session by session, so the play and the literacy of a day are read together (USER
+ * 2026-12-22), with a tick on each session played. A tap opens the day: its sessions (Hands and keys, Numbers and shapes, Letters and words),
  * the canvases of each with the new ones marked, and a Play button for each session. Every canvas can also be played
  * on its own. PlayedDays: the same log on My Progress.
  */
@@ -10,7 +11,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaModeTabs, LuminaSectionLabel, type LuminaAccent } from '../ui';
 import { PLAY_CANVASES, type PlayTier } from '../service/manifest/preschool-play/playCanvases';
 import { PLAY_DAYS, oneCanvasPlayId, playDayNumber, type PlayDay } from '../service/manifest/preschool-play/playDays';
-import { PLAY_TRACKS, sessionsOf, type PlayTrack } from '../service/manifest/preschool-play/playSessions';
+import { PLAY_TRACKS, TRACK_ORDER, sessionsOf, type PlayTrack } from '../service/manifest/preschool-play/playSessions';
 import { MOTOR_LADDER, CANVAS_MOTOR } from '../service/manifest/preschool-play/playMotor';
 import { finishedPlayDays, loadPlayLog, nextSession, type PlayLog } from '../service/manifest/preschool-play/playDayProgress';
 
@@ -22,6 +23,9 @@ const TIERS: Array<{ tier: PlayTier; label: string; accent: LuminaAccent }> = [
 ];
 const tierOf = (tier: PlayTier) => TIERS.find(t => t.tier === tier)!;
 const TRACK_ACCENT: Record<PlayTrack, LuminaAccent> = { hands: 'orange', numbers: 'cyan', words: 'emerald' };
+
+/** The day list's columns: the day, then its three sessions. One column on a phone. */
+const DAY_GRID = 'grid grid-cols-1 items-center gap-x-4 gap-y-2 md:grid-cols-[minmax(0,1.1fr)_repeat(3,minmax(0,1fr))]';
 
 const byStrand = Object.entries(PLAY_CANVASES).reduce<Record<string, string[]>>((rows, [id, c]) => {
   (rows[c.strand] ??= []).push(id);
@@ -87,10 +91,48 @@ const DayPlan: React.FC<{ day: PlayDay; log: PlayLog; isToday: boolean; onPlay: 
   );
 };
 
+/** One day in the list: its name, then the canvases of each session under that session's column. */
+const DayRow: React.FC<{ day: PlayDay; log: PlayLog; isToday: boolean; onOpen: () => void }> = ({ day, log, isToday, onOpen }) => {
+  const sessions = sessionsOf(day);
+  return (
+    <LuminaButton tone={isToday ? 'primary' : 'ghost'} onClick={onOpen} aria-current={isToday ? 'date' : undefined} data-play-day-row={day.id}
+      className={`h-auto w-full justify-start whitespace-normal px-4 py-3 text-left font-normal ${DAY_GRID}`}>
+      <span className="flex min-w-0 items-center gap-3">
+        <span aria-hidden="true" className="text-3xl leading-none">{day.emoji}</span>
+        <span className="min-w-0 flex-1 text-sm font-semibold">{playDayNumber(day)}. {day.title}</span>
+        {isToday && <LuminaBadge accent="amber">Today</LuminaBadge>}
+        {log[day.id]?.finished_on && <span role="img" aria-label="Played" className="text-lg text-emerald-300">✓</span>}
+      </span>
+      {TRACK_ORDER.map(track => {
+        const s = sessions.find(x => x.track === track);
+        if (!s) return <span key={track} className="hidden md:block" />;
+        return (
+          <span key={track} data-play-row-session={s.id} className="flex min-w-0 items-start gap-2 text-xs leading-relaxed">
+            <span role="img" aria-label={PLAY_TRACKS[track].label}>{PLAY_TRACKS[track].emoji}</span>
+            <span className="min-w-0 flex-1">
+              {s.canvases.map((c, i) => (
+                <React.Fragment key={c.id}>
+                  {i > 0 && <span className="text-slate-500"> · </span>}
+                  <span className={c.isNew ? 'font-semibold text-slate-100' : 'text-slate-400'}>{c.isNew && '★\u00a0'}{PLAY_CANVASES[c.id].title}</span>
+                </React.Fragment>
+              ))}
+            </span>
+            {log[s.id]?.finished_on && <span role="img" aria-label={`${PLAY_TRACKS[track].label} played`} className="text-emerald-300">✓</span>}
+          </span>
+        );
+      })}
+    </LuminaButton>
+  );
+};
+
 export const PlayPanel: React.FC<{ log: PlayLog; todayId: string; onPlay: (playDayId: string) => void }> = ({ log, todayId, onPlay }) => {
   const [tab, setTab] = useState('days');
   const [openId, setOpenId] = useState<string | null>(null);
+  // Until a level is picked the list follows the child who is playing, so switching child moves it too.
+  const [picked, setPicked] = useState<PlayTier | null>(null);
   const done = PLAY_DAYS.filter(d => log[d.id]?.finished_on).length;
+  const tier = picked ?? PLAY_DAYS.find(d => d.id === todayId)?.tier ?? 'age-3';
+  const level = PLAY_DAYS.filter(d => d.tier === tier);
   const open = openId ? PLAY_DAYS.find(d => d.id === openId) : undefined;
 
   return (
@@ -105,32 +147,22 @@ export const PlayPanel: React.FC<{ log: PlayLog; todayId: string; onPlay: (playD
 
         {tab === 'days' && open ? (
           <DayPlan day={open} log={log} isToday={open.id === todayId} onPlay={onPlay} onBack={() => setOpenId(null)} />
-        ) : tab === 'days' ? TIERS.map(({ tier, label, accent }) => (
-          <section key={tier} className="space-y-3">
-            <LuminaSectionLabel accent={accent}>{label}</LuminaSectionLabel>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {PLAY_DAYS.map((day, i) => day.tier !== tier ? null : (
-                <LuminaButton key={day.id} tone={day.id === todayId ? 'primary' : 'ghost'} onClick={() => setOpenId(day.id)}
-                  aria-current={day.id === todayId ? 'date' : undefined}
-                  className="h-auto min-h-[96px] w-full justify-start gap-3 whitespace-normal px-4 py-3 text-left">
-                  <span aria-hidden="true" className="text-3xl leading-none">{day.emoji}</span>
-                  <span className="min-w-0 flex-1 space-y-1">
-                    <span className="block text-sm font-semibold">{i + 1}. {day.title}</span>
-                    <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-normal opacity-80">
-                      {sessionsOf(day).map(s => (
-                        <span key={s.id} title={PLAY_TRACKS[s.track].label}>
-                          {PLAY_TRACKS[s.track].emoji} {s.canvases.length}{log[s.id]?.finished_on ? ' ✓' : ''}
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                  {day.id === todayId && <LuminaBadge accent="amber">Today</LuminaBadge>}
-                  {log[day.id]?.finished_on && <span role="img" aria-label="Played" className="text-lg text-emerald-300">✓</span>}
-                </LuminaButton>
-              ))}
+        ) : tab === 'days' ? (
+          <section className="space-y-3">
+            <LuminaModeTabs accent={tierOf(tier).accent} active={tier} onSelect={t => setPicked(t as PlayTier)}
+              tabs={TIERS.map(t => ({ value: t.tier, label: t.label }))} />
+            <p className="text-xs text-slate-400">
+              Days {playDayNumber(level[0])} to {playDayNumber(level[level.length - 1])}, {level.filter(d => log[d.id]?.finished_on).length} played. ★ is a canvas met for the first time. Tap a day to open it.
+            </p>
+            <div aria-hidden="true" className={`hidden px-4 text-xs font-semibold text-slate-300 md:grid ${DAY_GRID.replace('grid ', '')}`}>
+              <span>Day</span>
+              {TRACK_ORDER.map(t => <span key={t}>{PLAY_TRACKS[t].emoji} {PLAY_TRACKS[t].label}</span>)}
+            </div>
+            <div className="space-y-2">
+              {level.map(day => <DayRow key={day.id} day={day} log={log} isToday={day.id === todayId} onOpen={() => setOpenId(day.id)} />)}
             </div>
           </section>
-        )) : Object.entries(byStrand).map(([strand, ids]) => (
+        ) : Object.entries(byStrand).map(([strand, ids]) => (
           <section key={strand} className="space-y-3">
             <LuminaSectionLabel>{strand}</LuminaSectionLabel>
             <div className="flex flex-wrap gap-2">
