@@ -117,3 +117,8 @@ my-tutoring-app/qa/**/*.html
 # Daily Gemini spend ledger (spendMeter.ts)
 .gemini-spend/
 backend/tests/tutor_live/replay/
+
+# Database dumps hold student rows; never commit them (this repo is public)
+*.dump
+*_backup*.sql
+*-backup*.sql
