@@ -21,6 +21,7 @@ import websockets
 from openai_live_check import MAX_USD, OUT, clip, settings, spend, spent
 from app.services import openai_live
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION
+from app.services.tutor_instructions import if_the_child_speaks
 
 RUN_USD = 0.05
 LESSON = {"topic": "Counting to 5", "grade_level": "Kindergarten",
@@ -30,6 +31,22 @@ LESSON = {"topic": "Counting to 5", "grade_level": "Kindergarten",
 
 ROBOT_LESSON = {"topic": "Press and hold: filling a bar", "grade_level": "preschool (age 3)", "objectives": [],
                 "ordered_components": [{"title": "Power Up Robot", "instance_id": "r"}]}
+FISH_LESSON = {"topic": "Number: more and fewer", "grade_level": "preschool (age 4)", "objectives": [],
+               "ordered_components": [{"title": "More Fish", "instance_id": "f"}]}
+READ_LESSON = {"topic": "Reading short a words", "grade_level": "Kindergarten", "objectives": [],
+               "ordered_components": [{"title": "Read with a", "instance_id": "w"}]}
+LESSONS = {"robot": ROBOT_LESSON, "preschool": FISH_LESSON, "read": READ_LESSON, "wrong-word": READ_LESSON}
+
+
+def lesson_of(name: str) -> dict:
+    return next((lesson for start, lesson in LESSONS.items() if name.startswith(start)), LESSON)
+
+
+def note(state: dict) -> str:
+    """The state note as PrimitiveState.attach writes it."""
+    said = if_the_child_speaks(state)
+    return (f"(For you only, never to be spoken. Where the student is right now:\n  liveRuntime: {json.dumps(state)}"
+            + (f"\n  If the child speaks next: {said}" if said else "") + "\n)\n\n")
 
 
 def instructions(rev: str | None, lesson: dict) -> str:
@@ -52,8 +69,7 @@ def opening(task: str, key: str | None, facts: dict | None = None, pose: str = "
                       "workspace": {"progression": "observer", **({"expectedAnswer": key} if key else {})}}}
     # The app's own words: poseTask in live-activity/runtime/contract.ts.
     pose = pose or f'Say the task to the learner now, all of it, in its own words: "{task}" Say it once, with nothing before or after it, in this turn only.'
-    return ("screen", f"(For you only, never to be spoken. Where the student is right now: liveRuntime: {json.dumps(state)})\n"
-                      f"The next task is on screen. {pose}")
+    return ("screen", f"{note(state)}The next task is on screen. {pose}")
 
 
 APPLES = [opening("Count the apples. How many apples are there?", "three"), ("tutor", "Count the apples. How many apples are there?")]
@@ -64,8 +80,8 @@ FISH = {"task": "do what the question asks by moving, tapping or holding things 
         "name": "More Fish", "shownWork": '{"leftTank":"4 orange fish","rightTank":"1 purple fish","foodIn":"no tank yet"}', "step": "not started"}
 READ = {"task": "do what the question asks by moving, tapping or holding things on the screen", "question": "Read the tag. Put it on its picture.",
         "shownWork": '{"tagSays":"cat","pictures":["sun","pig","cat"],"tagIsOn":"no picture yet"}', "step": "not started"}
-CARDS = [("screen", "(For you only, never to be spoken. The student is on concept cards about counting. Each card flips over when tapped. Nothing is "
-                    "graded.) The student is starting this page."), ("tutor", "Tap the first card to turn it over.")]
+CARDS = [("screen", note({"task": {"task": "Go through the concept cards about counting. A card turns over when tapped.", "phase": "working",
+                                   "workspace": {"progression": "learner"}}}) + "The student is starting this page."), ("tutor", "Tap the first card to turn it over.")]
 OLD_POSE = "Pose it to the learner, saying everything liveRuntime.task says: a learner who cannot read hears it only from you."
 # name -> what came before, the child's words, and what a good reply does.
 MOMENTS = {
@@ -130,7 +146,7 @@ async def main():
                         return e
             await ws.send(json.dumps({"type": "session.update", "session": session}))
             await until("session.updated")
-            told = {robot: instructions(args.rev, ROBOT_LESSON if robot else LESSON) for robot in (True, False)}
+            told = {name: instructions(args.rev, lesson_of(name)) for name in args.only or MOMENTS}
             for name in args.only or MOMENTS:
                 before, says, want = MOMENTS[name]
                 heard = [{"type": "message", "role": "user", "content": [{"type": "input_audio", "audio": base64.b64encode(
@@ -140,7 +156,7 @@ async def main():
                     sound.clear()
                     started.clear()
                     await ws.send(json.dumps({"type": "response.create", "response": {
-                        "conversation": "none", "output_modalities": mode, "instructions": told[name.startswith(("robot", "preschool"))],
+                        "conversation": "none", "output_modalities": mode, "instructions": told[name],
                         "input": [*(item(*m) for m in before), *heard]}}))
                     r = (await until("response.done"))["response"]
                     counter._count(r.get("usage") or {})
