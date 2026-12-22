@@ -13,10 +13,10 @@ export type { MapExplorerData };
 /**
  * Map explorer generator (Fork A, with a grounded map for town tasks).
  *
- * Code owns every position, direction, ask and answer. Gemini writes only words, plus, for a town map, the
+ * Code owns every position, direction, ask and answer. The model writes only words, plus, for a town map, the
  * real places, in three steps:
  *   1. wrapper (structured): title, description, and the real city or neighborhood the lesson names, if any;
- *   2. grounded search (Google Maps tool, no schema: the Maps tool cannot be combined with structured output):
+ *   2. web search (no schema, so the search and the structured output stay two plain steps):
  *      kid-familiar places near that center, with coordinates;
  *   3. extraction (structured): the grounded answer as {name, kind, lat, lng, blurb}.
  * Code then validates every place (distance from the center, kind, name) and keeps them at their true
@@ -135,19 +135,9 @@ export function cleanPlaces(raw: unknown, center: { lat: number; lng: number }):
   return out.filter((p, i) => !out.slice(0, i).some(q => km(p, q) < 0.06)).slice(0, 9);
 }
 
-interface GroundingChunk { maps?: { uri?: string; title?: string } }
-
-/** Attach each place's Google Maps link from the grounding sources, matched by name. */
-function attachMapsLinks(places: RealPlaceInput[], chunks: GroundingChunk[]): RealPlaceInput[] {
-  const sources = chunks.map(c => c.maps).filter((m): m is { uri: string; title: string } => !!m?.uri && !!m?.title)
-    .map(m => ({ uri: m.uri, title: m.title.replace(/\s*-\s*Google Maps$/i, "").toLowerCase() }));
-  return places.map(p => {
-    const n = p.name.toLowerCase();
-    const full = (p.fullName ?? p.name).toLowerCase();
-    const hit = sources.find(s => s.title.includes(n) || n.includes(s.title) || s.title.includes(full) || full.includes(s.title));
-    return hit ? { ...p, mapsUri: hit.uri } : p;
-  });
-}
+/** A search link is built from the name, because a web search returns no map page for a place. */
+const onTheMap = (p: RealPlaceInput, city: string): RealPlaceInput =>
+  ({ ...p, mapsUri: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.fullName ?? p.name}, ${city}`)}` });
 
 async function writeWrapper(ctx: GenerationContext, task: MapTask) {
   const lines = [`LESSON TOPIC: ${ctx.topic}`];
@@ -175,24 +165,21 @@ async function writeWrapper(ctx: GenerationContext, task: MapTask) {
 
 /** Steps 2 and 3: a grounded list of real places, then the same list as data. */
 export async function groundedTown(where: { label: string; lat?: number; lng?: number }): Promise<TownMap | null> {
-  const ask = `Use Google Maps. Find 10 real places that a first grader would know, all within about one mile of `
+  const ask = `Search the web. Find 10 real places that a first grader would know, all within about one mile of `
     + `${where.label}: for example a school, a park, a library, a museum or aquarium or zoo, a playground, a fire station, `
     + `a market or grocery store, a train station, a famous landmark. Only places that are good for children. Spread them `
     + `out in every direction from the center. For each give its exact name, what kind of place it is, its latitude and `
     + `longitude to 5 decimal places, and one short true sentence a child would enjoy. Also give the latitude and `
-    + `longitude of the center of the area.`;
+    + `longitude of the center of the area. Reply with the list only: no links and no sources.`;
   const t0 = Date.now();
   const grounded = await ai.models.generateContent({
     model: MODEL,
     contents: ask,
     config: {
-      tools: [{ googleMaps: {} }],
-      ...(where.lat != null && where.lng != null
-        ? { toolConfig: { retrievalConfig: { latLng: { latitude: where.lat, longitude: where.lng } } } } : {}),
+      tools: [{ googleSearch: {} }],
     },
   });
   const text = grounded.text ?? "";
-  const chunks = (grounded.candidates?.[0]?.groundingMetadata?.groundingChunks ?? []) as GroundingChunk[];
   if (!text.trim()) return null;
   const extracted = await ai.models.generateContent({
     model: MODEL,
@@ -204,11 +191,12 @@ export async function groundedTown(where: { label: string; lat?: number; lng?: n
   const center = where.lat != null && where.lng != null ? { lat: where.lat, lng: where.lng }
     : { lat: num(data.centerLat), lng: num(data.centerLng) };
   if (!Number.isFinite(center.lat) || !Number.isFinite(center.lng)) return null;
-  const places = attachMapsLinks(cleanPlaces(data.places, center), chunks);
+  const city = str(data.city) || where.label;
+  const places = cleanPlaces(data.places, center).map(p => onTheMap(p, city));
   console.log(`[MapExplorer] grounded ${where.label}: ${places.length} usable of ${Array.isArray(data.places) ? data.places.length : 0} `
-    + `places, ${chunks.length} Maps sources, ${Date.now() - t0}ms`);
+    + `places, ${Date.now() - t0}ms`);
   if (places.length < 5) return null;
-  return { name: str(data.mapName) || where.label, city: str(data.city) || where.label, source: "google_maps", center,
+  return { name: str(data.mapName) || where.label, city, source: "searched", center,
     places: places.map((p, i) => ({ id: `place-${i + 1}`, ...p })) };
 }
 
