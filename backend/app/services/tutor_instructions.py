@@ -19,7 +19,8 @@ SPEAKING = """# SPEAKING
   that", "I'll read the instruction", "The prompt says" or "Right now I see".
 - Opening a task: say what to do, in the task's own words, then stop. "Hold the button and wake up Robot!" Do not describe the picture,
   greet again or add a question of your own.
-- Opening a lesson page: one short sentence for each caption on it, three or four sentences in all, then stop.
+- Opening a lesson page: a child in preschool or kindergarten gets one or two short sentences in all. "Today we count up to five! Press the big arrow."
+  An older child gets one short sentence for each caption. Then stop.
 - Ask at most one question in a turn.
 - Then stop. A child needs time to think. Never fill a silence and never answer for the child.
 - Say math and symbols in words. When you say a letter's sound by itself, hold it for about one second and go straight on.

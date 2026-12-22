@@ -340,6 +340,56 @@
    "named": "Basketball"
   },
   {
+   "id": "bat-drawing",
+   "words": [
+    "bat"
+   ],
+   "emoji": [
+    "🦇"
+   ],
+   "two_meanings": true,
+   "subject": "a brown bat flying with its wings spread",
+   "lesson": {
+    "category": "animal",
+    "clue": "it flies at night and sleeps upside down",
+    "stand_in": "🦇"
+   },
+   "about": "A small brown bat. Its wings are thin skin stretched over very long fingers.",
+   "kind": "animal",
+   "shows": [
+    "night animals",
+    "flying",
+    "mammals",
+    "wings",
+    "how animals move",
+    "letter B",
+    "short a",
+    "rhymes with cat"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It flaps, slowed down: the wings spread wide on the way down and fold on the way up.",
+   "forms": {
+    "drawing": {
+     "file": "beb160bd8a34d589.svg",
+     "width": 633,
+     "height": 473
+    },
+    "moving": {
+     "file": "74ad46dca5fc7fe5.svg",
+     "width": 814,
+     "height": 738
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bat"
+   },
+   "named": "Bat"
+  },
+  {
    "id": "bed-drawing",
    "words": [
     "bed"
@@ -2103,6 +2153,56 @@
    "named": "Aerial ladder fire truck"
   },
   {
+   "id": "fox-drawing",
+   "words": [
+    "fox",
+    "red fox"
+   ],
+   "emoji": [
+    "🦊"
+   ],
+   "subject": "a red fox with black legs and a bushy tail with a white tip, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is orange, with a bushy tail, and it lives in the woods",
+    "stand_in": "🦊"
+   },
+   "about": "A grown red fox. Its tail is about as thick as its body, because the fur is long.",
+   "kind": "animal",
+   "shows": [
+    "forest animals",
+    "wild animals",
+    "mammals",
+    "four legs",
+    "how animals move",
+    "letter F",
+    "short o",
+    "rhymes with box"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot with light steps, and its tail floats behind.",
+   "forms": {
+    "drawing": {
+     "file": "99a3bc3598e0e409.svg",
+     "width": 873,
+     "height": 627
+    },
+    "moving": {
+     "file": "0440a17964428a8f.svg",
+     "width": 881,
+     "height": 632
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fox"
+   },
+   "named": "Red fox"
+  },
+  {
    "id": "freight-train-drawing",
    "words": [
     "freight train",
@@ -2160,6 +2260,54 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
    }
+  },
+  {
+   "id": "frog-drawing",
+   "words": [
+    "frog"
+   ],
+   "emoji": [
+    "🐸"
+   ],
+   "subject": "a green frog with big gold eyes and webbed back feet, sitting",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is green and hops, and it says ribbit",
+    "stand_in": "🐸"
+   },
+   "about": "A green pond frog. Its long back legs fold up when it sits and push it off when it jumps.",
+   "kind": "animal",
+   "shows": [
+    "pond animals",
+    "amphibians",
+    "jumping",
+    "how animals move",
+    "letter F",
+    "short o",
+    "rhymes with log"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It sits and breathes, then jumps straight up and lands.",
+   "forms": {
+    "drawing": {
+     "file": "6e3895e5365029c6.svg",
+     "width": 561,
+     "height": 496
+    },
+    "moving": {
+     "file": "de082dd1b0812550.svg",
+     "width": 841,
+     "height": 979
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/frog"
+   },
+   "named": "Frog"
   },
   {
    "id": "gift-drawing",
@@ -2476,14 +2624,16 @@
   {
    "id": "horse-gallop-drawing",
    "words": [
-    "gallop",
+    "horse",
     "galloping horse"
    ],
-   "emoji": [],
+   "emoji": [
+    "🐎"
+   ],
    "subject": "a bay horse galloping, with its mane and tail blown back",
    "lesson": {
     "category": "animal",
-    "clue": "it is how a horse runs when it goes as fast as it can",
+    "clue": "you can ride it, and it runs very fast",
     "stand_in": "🐎"
    },
    "about": "The fastest way a horse runs. The back feet land, then the front feet, then all four are off the ground at once, folded under the body.",
@@ -2502,9 +2652,9 @@
    "moves": "It gallops on the spot, and once in each stride all four feet are in the air.",
    "forms": {
     "drawing": {
-     "file": "858557e9c06ce650.svg",
-     "width": 810,
-     "height": 525
+     "file": "97e42892884c68b2.svg",
+     "width": 817,
+     "height": 528
     },
     "moving": {
      "file": "79d9b5b4947a61d1.svg",
@@ -2516,7 +2666,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/horse-gallop"
    },
-   "named": null
+   "named": "Horse"
   },
   {
    "id": "house-drawing",
@@ -3711,6 +3861,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/rainbow"
    },
    "named": "Rainbow"
+  },
+  {
+   "id": "rat-drawing",
+   "words": [
+    "rat"
+   ],
+   "emoji": [
+    "🐀"
+   ],
+   "subject": "a brown rat with round ears, long whiskers and a long bare tail, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is small, with a long thin tail, and it squeaks",
+    "stand_in": "🐀"
+   },
+   "about": "A grown brown rat. It keeps low, and its tail is nearly as long as its body.",
+   "kind": "animal",
+   "shows": [
+    "small animals",
+    "mammals",
+    "rodents",
+    "four legs",
+    "whiskers",
+    "how animals move",
+    "letter R",
+    "short a",
+    "rhymes with cat"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It scurries on the spot with quick low steps.",
+   "forms": {
+    "drawing": {
+     "file": "f7a90fb9ca42742a.svg",
+     "width": 925,
+     "height": 423
+    },
+    "moving": {
+     "file": "abf43a53f052383d.svg",
+     "width": 968,
+     "height": 424
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rat"
+   },
+   "named": "Rat"
   },
   {
    "id": "ring-drawing",

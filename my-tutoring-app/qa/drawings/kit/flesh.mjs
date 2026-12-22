@@ -25,6 +25,9 @@ export const frame = (at, deg, { yaw = 0, side = 1 } = {}) => {
   return (f, u, z = 0) => { const x0 = f * c - u * s, x = x0 * Math.cos(y) + z * Math.sin(y); return [at[0] - x, at[1] + f * s + u * c, (at[2] ?? 0) + (z * Math.cos(y) - x0 * Math.sin(y)) * side]; };
 };
 
+/** Fine streaks where locks of short hair lie over each other, about -1.5 to 1.5. `a` runs along the hair and `b` across it. */
+export const hair = (a, b) => Math.sin(b * 95 + 2.2 * Math.sin(a * 19 + b * 11)) * Math.sin(a * 27 + 2 * Math.sin(b * 37)) + 0.5 * Math.sin(b * 170 + 3 * Math.sin(a * 31));
+
 export class Body {
   tubes = []; meshes = [];
   /**
