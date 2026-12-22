@@ -45,8 +45,10 @@ export const briefWonders = (d: IntroBriefingData): BriefWonder[] =>
 export const briefSteps = (d: IntroBriefingData) =>
   (Array.isArray(d.roadmap) ? d.roadmap : []).filter(p => typeof p?.phase === 'string' && p.phase.trim());
 
-export const teachingTask = (d: IntroBriefingData) =>
-  `Open the lesson "${d.topic}": what it is about, its big idea, and what the learner will do today.`;
+/** A child who cannot read gets one or two sentences: the three captions took 19 seconds to say (Counting to 5, 2026-12-22). */
+export const teachingTask = (d: IntroBriefingData) => isPreReaderGrade(d.gradeLevel)
+  ? `Open the lesson "${d.topic}" in one or two short sentences, about twenty words in all: what the learner will do today, then tell them to press the big round arrow button. Leave the rest of the screen for when they ask.`
+  : `Open the lesson "${d.topic}": what it is about, its big idea, and what the learner will do today.`;
 
 export interface BriefView { picture: PictureState; picked: number | null; started: boolean }
 
@@ -77,6 +79,7 @@ export function teachingScene(d: IntroBriefingData, view: BriefView) {
     picked: view.picked === null || !wonders[view.picked] ? 'none' : `${view.picked + 1}: ${wonders[view.picked].text}`,
     picture: view.picture === 'drawn' ? `drawn: ${d.hook.imagePrompt ?? ''}` : view.picture === 'drawing' ? 'being drawn' : 'not drawn',
     reader: isPreReaderGrade(d.gradeLevel) ? 'pre-reader: hears the captions and choices, cannot read them' : 'reads',
+    ...(isPreReaderGrade(d.gradeLevel) ? { startButton: 'a big round button with an arrow and no word on it' } : {}),
     constraints: 'The learner may tap one "I wonder" choice; it has no right answer. The learner presses Start to begin '
       + 'the lesson. Nothing is graded.',
   };
