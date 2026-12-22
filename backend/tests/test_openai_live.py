@@ -77,7 +77,10 @@ def created(i="r1"):
 
 
 def audio(i="r1", ms=100, item="a1"):
-    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(b"\0" * 48 * ms).decode()}
+    # A tone that moves, as talk does: a long silence or one held sound counts as a stuck voice.
+    t = np.arange(24 * ms) / 24000
+    pcm = (3000 * np.sin(2 * np.pi * (200 + 700 * (t // 0.2 % 5)) * t)).astype("<i2").tobytes()
+    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(pcm).decode()}
 
 
 def words(t, i="r1"):
