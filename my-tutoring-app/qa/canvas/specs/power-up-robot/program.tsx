@@ -44,7 +44,8 @@ function Display({ params, lumina }) {
   }, [level]);
   useEffect(() => {
     lumina.goal(awake.every(Boolean));
-    lumina.scene({ robots: colors.map((c, i) => `${c} robot ${awake[i] ? 'awake' : 'asleep'}`), barsFilled: level.map(v => Math.round(v * 100) + '%'), pressingNow: hold.held ? 'yes' : 'no', lettingGoTooSoon: shortHolds });
+    // In tens, the steps this effect runs on: a finer number stayed at its last report ("5%") when the bar was empty.
+    lumina.scene({ robots: colors.map((c, i) => `${c} robot ${awake[i] ? 'awake' : 'asleep'}`), barsFilled: level.map(v => Math.round(v * 10) * 10 + '%'), pressingNow: hold.held ? 'yes' : 'no', lettingGoTooSoon: shortHolds });
   }, [awake, hold.held, shortHolds, level.map(v => Math.round(v * 10)).join()]);
 
   const X = i => (n === 1 ? W / 2 : W / 2 + (i - 0.5) * 320);

@@ -547,8 +547,8 @@
     "ask": "word",
     "target": "it",
     "cards": [
-     "is",
      "it",
+     "is",
      "in"
     ],
     "place": "garden",
@@ -559,7 +559,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -578,24 +578,24 @@
    ],
    "scene": {
     "onTheSignposts": [
-     "is",
      "it",
+     "is",
      "in"
     ],
     "friendIsAt": "the start"
    },
    "proofScene": {
     "onTheSignposts": [
-     "is",
      "it",
+     "is",
      "in"
     ],
     "friendIsAt": "the sign with it"
    },
    "missScene": {
     "onTheSignposts": [
-     "is",
      "it",
+     "is",
      "in"
     ],
     "friendIsAt": "the sign with in"
@@ -621,8 +621,8 @@
       "ask": "word",
       "target": "it",
       "cards": [
-       "is",
        "it",
+       "is",
        "in"
       ],
       "place": "garden",
@@ -632,7 +632,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -651,8 +651,8 @@
      ],
      "scene": {
       "onTheSignposts": [
-       "is",
        "it",
+       "is",
        "in"
       ],
       "onTheFriendsCard": "it",
@@ -660,8 +660,8 @@
      },
      "proofScene": {
       "onTheSignposts": [
-       "is",
        "it",
+       "is",
        "in"
       ],
       "onTheFriendsCard": "it",
@@ -669,8 +669,8 @@
      },
      "missScene": {
       "onTheSignposts": [
-       "is",
        "it",
+       "is",
        "in"
       ],
       "onTheFriendsCard": "it",
