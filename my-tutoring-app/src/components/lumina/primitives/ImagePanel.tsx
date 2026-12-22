@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ImageIcon, MapIcon, Beaker, BookIcon, GlobeIcon, HelpCircle, CheckCircle, XCircle } from 'lucide-react';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { generateConceptImage } from '../service/lessonApi';
 import { usePrimitiveEvaluation, type ImagePanelMetrics } from '../evaluation';
 import { SoundManager } from '../utils/SoundManager';
 import html2canvas from 'html2canvas';

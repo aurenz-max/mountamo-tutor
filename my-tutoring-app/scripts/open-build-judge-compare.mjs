@@ -1,8 +1,8 @@
-// Same open-build cases, three ways to show the child's work to Gemini:
+// Same open-build cases, three ways to show the child's work to the model:
 //   facts  - code-computed relations (the probe's approach)
 //   raw    - the scene JSON with a coordinate legend, no computed facts ("just ask flash")
 //   vision - a rendered PNG of the scene, no ids or facts
-// Usage: node scripts/open-build-judge-compare.mjs [runs=3] [model=gemini-flash-latest] [playwright-core dir]
+// Usage: node scripts/open-build-judge-compare.mjs [runs=3] [model=smart] [playwright-core dir]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { ai, Type } from './lib/ai.mjs';
@@ -12,7 +12,7 @@ const cases = process.argv[5] ? (await import(process.argv[5])).cases : baseCase
 const TAG = process.argv[5] ? 'hard' : 'compare';
 
 const RUNS = Number(process.argv[2] || 3);
-const MODEL = process.argv[3] || 'gemini-flash-latest';
+const MODEL = process.argv[3] || 'smart';
 const { chromium } = createRequire(`${process.argv[4]}/`)('playwright-core');
 
 // ---------- renderer (stickers as emoji on a themed canvas; blocks on an 8-column grid) ----------

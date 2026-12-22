@@ -25,9 +25,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Create a separate logger for Gemini interactions
-gemini_logger = logging.getLogger('gemini_interaction')
-gemini_logger.setLevel(logging.INFO)  # Changed from DEBUG to INFO
+# Create a separate logger for AI interactions
+ai_logger = logging.getLogger('ai_interaction')
+ai_logger.setLevel(logging.INFO)  # Changed from DEBUG to INFO
 
 # Suppress verbose websockets logging
 websockets_logger = logging.getLogger('websockets')
@@ -43,7 +43,7 @@ router = APIRouter()
 cosmos_db = CosmosDBService()
 
 def create_system_instruction(student_id: int, daily_plan: DailyPlan) -> str:
-    """Create system instruction for Gemini based on daily plan"""
+    """Create system instruction for the model based on daily plan"""
     logger.info(f"🔧 Creating system instruction for student {student_id}")
     logger.info(f"📊 Daily plan details: {len(daily_plan.activities)} activities, {daily_plan.total_points} points, source: {daily_plan.personalization_source}")
     
@@ -242,13 +242,13 @@ Let me tell you about each activity and what amazing things you'll discover and 
 
 @router.websocket("/daily-briefing")
 async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int] = Query(None)):
-    """Main WebSocket endpoint for daily briefing with Gemini - Back to original working format"""
+    """Main WebSocket endpoint for daily briefing with the model - Back to original working format"""
     
     logger.info(f"🚀 Daily briefing WebSocket connection initiated for student {student_id}")
     await websocket.accept()
     user_id = None
     session_start_time = asyncio.get_event_loop().time()
-    gemini_session = None
+    ai_session = None
     
     try:
         # Step 1: Authenticate user
@@ -328,8 +328,8 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
         })
         logger.info("📤 Plan details sent to client")
         
-        # Step 4: Configure Gemini session
-        logger.info("🤖 Configuring Gemini session...")
+        # Step 4: Configure AI session
+        logger.info("🤖 Configuring AI session...")
         system_instruction = create_system_instruction(student_id, daily_plan)
         welcome_message = create_welcome_message(student_id, daily_plan)
         
@@ -339,15 +339,15 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
         config = LiveConnectConfig(
             system_instruction=Content(parts=[{"text": system_instruction}])
         )
-        logger.info("🔧 Gemini config created")
+        logger.info("🔧 AI config created")
         
-        # Step 5: Start Gemini session
-        logger.info(f"🚀 Starting Gemini session with model {settings.LUMINA_OPENAI_LIVE_MODEL}...")
+        # Step 5: Start AI session
+        logger.info(f"🚀 Starting AI session with model {settings.LUMINA_OPENAI_LIVE_MODEL}...")
         async with open_live(config, decoded_token) as session:
-            gemini_session = session
-            gemini_logger.info(f"✅ Gemini session established for student {student_id}")
-            gemini_logger.info(f"🎯 Using personalization source: {daily_plan.personalization_source}")
-            gemini_logger.info(f"📊 System instruction length: {len(system_instruction)} chars")
+            ai_session = session
+            ai_logger.info(f"✅ AI session established for student {student_id}")
+            ai_logger.info(f"🎯 Using personalization source: {daily_plan.personalization_source}")
+            ai_logger.info(f"📊 System instruction length: {len(system_instruction)} chars")
             
             # Communication queues - back to simple approach
             text_queue = asyncio.Queue()
@@ -425,8 +425,8 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                     except Exception as e:
                         logger.error(f"❌ Client message error: {str(e)}")
             
-            #send to gemini
-            async def send_to_gemini():
+            #send to the tutor
+            async def send_to_ai():
                 send_count = 0
                 while True:
                     try:
@@ -441,7 +441,7 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
 
                         if text_task in done:
                             text = text_task.result()
-                            gemini_logger.info(f"📤 Sending text to Gemini: {text[:100]}...")
+                            ai_logger.info(f"📤 Sending text to the model: {text[:100]}...")
                             await session.send(input=text, end_of_turn=True)
                             # If there was a concurrent audio task, put it back in the queue
                             if not audio_task.done():
@@ -452,7 +452,7 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                                     send_count += 1
                                     # Only log every 10th audio send to reduce spam
                                     if send_count % 10 == 0:
-                                        gemini_logger.debug(f"📤 Sending audio batch #{send_count} to Gemini: {len(audio['data'])} bytes")
+                                        ai_logger.debug(f"📤 Sending audio batch #{send_count} to the model: {len(audio['data'])} bytes")
                                     await session.send(input=audio)
 
                         if audio_task in done:
@@ -461,7 +461,7 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                                 send_count += 1
                                 # Only log every 10th audio send to reduce spam
                                 if send_count % 10 == 0:
-                                    gemini_logger.debug(f"📤 Sending audio batch #{send_count} to Gemini: {len(audio['data'])} bytes")
+                                    ai_logger.debug(f"📤 Sending audio batch #{send_count} to the model: {len(audio['data'])} bytes")
                                 await session.send(input=audio)
                             if not text_task.done():
                                 text_task.cancel()
@@ -469,10 +469,10 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                     except asyncio.CancelledError:
                         break
                     except Exception as e:
-                        gemini_logger.error(f"❌ Gemini send error: {str(e)}")
+                        ai_logger.error(f"❌ the model send error: {str(e)}")
             
-            # Receive responses from Gemini - MAKE NON-BLOCKING
-            async def receive_from_gemini():
+            # Receive responses from the model - MAKE NON-BLOCKING
+            async def receive_from_ai():
                 audio_receive_count = 0
                 while True:
                     try:
@@ -487,7 +487,7 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                                         for part in model_turn.parts:
                                             # Handle text parts
                                             if hasattr(part, 'text') and part.text:
-                                                gemini_logger.info(f"📥 Received text from Gemini: {part.text[:100]}...")
+                                                ai_logger.info(f"📥 Received text from the model: {part.text[:100]}...")
                                                 
                                                 # Send without awaiting to prevent blocking
                                                 asyncio.create_task(websocket.send_json({
@@ -502,7 +502,7 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                                                     audio_receive_count += 1
                                                     # Only log every 20th audio message to significantly reduce spam
                                                     if audio_receive_count % 20 == 0:
-                                                        gemini_logger.debug(f"📥 Received audio batch #{audio_receive_count} from Gemini: {len(part.inline_data.data)} bytes")
+                                                        ai_logger.debug(f"📥 Received audio batch #{audio_receive_count} from the model: {len(part.inline_data.data)} bytes")
                                                     
                                                     audio_b64 = base64.b64encode(part.inline_data.data).decode('utf-8')
                                                     
@@ -541,21 +541,21 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
                     except asyncio.CancelledError:
                         break
                     except Exception as e:
-                        gemini_logger.error(f"❌ Gemini receive error: {str(e)}")
+                        ai_logger.error(f"❌ the model receive error: {str(e)}")
                         break
             
             # Start all communication tasks
             tasks = [
                 asyncio.create_task(handle_client_messages()),
-                asyncio.create_task(send_to_gemini()),
-                asyncio.create_task(receive_from_gemini())
+                asyncio.create_task(send_to_ai()),
+                asyncio.create_task(receive_from_ai())
             ]
             
             # Send welcome message to start conversation
-            gemini_logger.info("🚀 Sending welcome message to Gemini...")
-            gemini_logger.debug(f"🚀 Welcome message content: {welcome_message}")
+            ai_logger.info("🚀 Sending welcome message to the model...")
+            ai_logger.debug(f"🚀 Welcome message content: {welcome_message}")
             await session.send(input=welcome_message, end_of_turn=True)
-            gemini_logger.info("✅ Welcome message sent")
+            ai_logger.info("✅ Welcome message sent")
             
             # Wait for any task to complete (usually means session ended)
             done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -578,8 +578,8 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
     finally:
         session_duration = asyncio.get_event_loop().time() - session_start_time
         logger.info(f"🏁 Daily briefing session completed for student {student_id} ({session_duration:.1f}s)")
-        if gemini_session:
-            gemini_logger.info("🔚 Gemini session ended")
+        if ai_session:
+            ai_logger.info("🔚 AI session ended")
 
 @router.get("/daily-briefing/health")
 async def briefing_health_check():
@@ -593,7 +593,7 @@ async def briefing_health_check():
             "service": "daily_briefing_non_blocking_original_format",
             "features": {
                 "bigquery_integration": True,
-                "gemini_websocket": True,
+                "ai_websocket": True,
                 "daily_activities": True,
                 "fallback_support": True,
                 "enhanced_logging": True,

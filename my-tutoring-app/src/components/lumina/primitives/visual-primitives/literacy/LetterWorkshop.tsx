@@ -71,7 +71,7 @@ interface TraceAttempt {
   disposition: 'submitted' | 'cleared';
   strokes: TraceStroke[];
   assessment: TraceAssessment | null;
-  /** Gemini's reading of a copy/write attempt the geometric check failed; null when it was not asked or did not answer. */
+  /** The model's reading of a copy/write attempt the geometric check failed; null when it was not asked or did not answer. */
   visionJudge: (LetterEvaluationResult & { version: string; accepted: boolean }) | null;
 }
 
@@ -294,7 +294,7 @@ function LetterWorkshopSession({ data, planItemId }: { data: LetterWorkshopData;
       : rawResult;
     // The formation check compares against ONE template, so a real letter made
     // another way (one continuous stroke, a narrower bowl) fails it. Copy/write
-    // then ask Gemini whether the child wrote the letter, as NumberTracer does.
+    // then ask the model whether the child wrote the letter, as NumberTracer does.
     // Trace keeps geometry: its task is following this path from these starts.
     let visionJudge: TraceAttempt['visionJudge'] = null;
     // No image (no 2D canvas) means no judge: the geometric verdict stands, with no wait.

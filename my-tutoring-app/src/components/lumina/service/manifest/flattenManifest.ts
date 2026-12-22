@@ -1,10 +1,10 @@
 /**
  * Manifest flatten — pure, client-safe.
  *
- * Extracted from gemini-manifest.ts so code that only needs the flatten
+ * Extracted from generate-manifest.ts so code that only needs the flatten
  * (e.g. the code-built pulse-check manifest, imported from client-side
- * useExhibitSession) never drags the server-only Gemini client into a
- * client bundle. gemini-manifest re-exports these for back-compat.
+ * useExhibitSession) never drags the server-only AI client into a
+ * client bundle. generate-manifest re-exports these for back-compat.
  */
 
 import { ExhibitManifest, ManifestItem } from "../../types";
@@ -60,7 +60,7 @@ export const flattenManifestToLayout = (
   const objectiveById = new Map((objectives ?? []).map(o => [o.id, o]));
   const activeMisconceptions = studentContext?.activeMisconceptions ?? [];
   // Lesson-uniform grade fallback. The manifest LLM emits SYNTHETIC objectiveIds
-  // ('obj1', 'obj2' — see the gemini-manifest schema) and never sees the real
+  // ('obj1', 'obj2' — see the generate-manifest schema) and never sees the real
   // objective ids, so on the curriculum-launched / daily-session path (where
   // objectives are keyed by subskillId) the id JOIN below misses entirely and
   // auth.grade would drop to undefined for every component. A lesson block is

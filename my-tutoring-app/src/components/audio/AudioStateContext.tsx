@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 type AudioState = {
-  isGeminiSpeaking: boolean;
+  isAISpeaking: boolean;
   isUserSpeaking: boolean;
 };
 
@@ -13,7 +13,7 @@ type AudioStateContextType = {
 };
 
 const defaultState: AudioState = {
-  isGeminiSpeaking: false,
+  isAISpeaking: false,
   isUserSpeaking: false,
 };
 

@@ -27,7 +27,7 @@ const CHROME = process.env.LUMINA_CHROME_PATH ?? 'C:/Users/xbox3/AppData/Local/m
 if (!PW || !existsSync(PW)) throw new Error(`playwright-core not found at '${PW}'; set PLAYWRIGHT_CORE`);
 if (!existsSync(CHROME)) throw new Error(`chromium not found at ${CHROME}; set LUMINA_CHROME_PATH`);
 
-// The look stage's module imports the metered Gemini client, which reads the key at import time.
+// The look stage's module imports the metered AI client, which reads the key at import time.
 if (!process.env.OPENAI_API_KEY) {
   const m = readFileSync(join(ROOT, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');

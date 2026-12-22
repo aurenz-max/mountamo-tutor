@@ -439,7 +439,7 @@ class LiveActivityTools:
             self.active = None
 
     async def reset(self):
-        # A new Gemini connection must never receive an old connection's results.
+        # A new AI connection must never receive an old connection's results.
         self.stop_timer()
         self.command = None
         if self.command_timer:

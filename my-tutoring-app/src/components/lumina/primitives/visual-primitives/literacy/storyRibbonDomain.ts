@@ -4,7 +4,7 @@
  * in its own words, so nothing here writes a cue, a correction or a judging contract (those went with the scripted
  * runner, 2026-10-19).
  *
- * Gemini owns the story content. The event sentences are private answer material until a verdict; picture labels stay
+ * The model owns the story content. The event sentences are private answer material until a verdict; picture labels stay
  * short, time-neutral nouns so the board supports planning without becoming a script to read back. Arranging the cards
  * is a planning aid and is never graded: only the spoken account is judged.
  */

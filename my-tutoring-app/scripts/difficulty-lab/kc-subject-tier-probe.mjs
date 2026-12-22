@@ -61,7 +61,7 @@ const server = await vite.createServer({
 const summary = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   const { checkTierShape } = await loader.import('/src/components/lumina/service/knowledge-check/knowledgeCheckTier.ts');
   const gradeBand = (g) => (g === 'K' ? 'kindergarten' : 'elementary');
   await Promise.all(ROWS.map(async ([subject, grade, objective]) => {

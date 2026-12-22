@@ -18,13 +18,13 @@ for (let i = 0; i < args.length; i++) {
   else if (['--fixture', '--model', '--out', '--representation', '--pipeline', '--catalog', '--discovery'].includes(arg) && args[i + 1] && !args[i + 1].startsWith('--')) options[arg.slice(2)] = args[++i];
   else throw new Error(`Unknown or incomplete argument: ${arg}`);
 }
-if (!existsSync(join(root, 'src/components/lumina/service/geminiClient.ts'))) throw new Error('Run from my-tutoring-app');
+if (!existsSync(join(root, 'src/components/lumina/service/aiClient.ts'))) throw new Error('Run from my-tutoring-app');
 const fixturePath = resolve(root, options.fixture ?? 'qa/lesson-planner/fixtures/direct-attribute-comparison.json');
 const out = resolve(root, options.out ?? 'qa/lesson-planner/runs');
 const rel = relative(root, out);
 if (rel === '..' || rel.startsWith(`..\\`) || rel.startsWith('../') || isAbsolute(rel)) throw new Error('Output must stay within my-tutoring-app');
 const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
-const model = options.model ?? 'gemini-flash-latest';
+const model = options.model ?? 'smart';
 const representation = options.representation ?? 'descriptions';
 const pipeline = options.pipeline ?? 'single';
 const discovery = options.discovery ?? 'lexical';
@@ -54,7 +54,7 @@ try {
   const effectiveFixture = options.catalog === 'all' ? { ...fixture, candidateGroups: [], candidateIds: UNIVERSAL_CATALOG.map(c => c.id), candidateSource: 'Entire live universal catalog; no candidate filtering before staged retrieval' } : fixture;
   const input = buildInput(effectiveFixture, UNIVERSAL_CATALOG, { core: CORE_CATALOG, assessment: ASSESSMENT_CATALOG });
   if (['topic', 'objective'].includes(pipeline)) input.generalPurposeCandidateIds = [...CORE_CATALOG, ...ASSESSMENT_CATALOG].map(c => c.id);
-  const semantic = discovery === 'semantic' ? await prepareSemanticDiscovery(input, (await runner.import('/src/components/lumina/service/geminiClient.ts')).ai, join(root, 'qa/lesson-planner/discovery-cache')) : null;
+  const semantic = discovery === 'semantic' ? await prepareSemanticDiscovery(input, (await runner.import('/src/components/lumina/service/aiClient.ts')).ai, join(root, 'qa/lesson-planner/discovery-cache')) : null;
   const neighborhood = pipeline === 'topic' ? topicNeighborhood(input, 10, semantic) : pipeline === 'objective' ? objectiveNeighborhood(input, 10, semantic) : null;
   const planInput = pipeline === 'objective' ? { ...input, candidates: neighborhood.candidates } : input;
   const presentation = pipeline === 'single' ? buildPresentation(input, representation) : null;
@@ -80,7 +80,7 @@ try {
   const persist = () => writeFileSync(jsonPath, JSON.stringify(record, null, 2) + '\n');
   persist();
   if (!options.dryRun) {
-    const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+    const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
     const start = performance.now();
     const call = async (name, contents, schema) => {
       const stage = { name, prompt: contents, promptChars: contents.length, promptHash: hash(contents), schema, startedAt: new Date().toISOString() };

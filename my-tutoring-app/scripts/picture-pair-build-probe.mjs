@@ -12,7 +12,7 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate pair_build sessions (neutral, opposites and goes-together intents, easy tier).');
   process.exit(0);
 }
-// The generator module builds the shared Gemini client at import; pair_build never calls it, so no real key is needed.
+// The generator module builds the shared AI client at import; pair_build never calls it, so no real key is needed.
 process.env.OPENAI_API_KEY ??= 'unused-pair-build-makes-no-model-call';
 const sessionsArg = process.argv.indexOf('--sessions');
 const repeat = sessionsArg > 0 ? Number(process.argv[sessionsArg + 1]) : 10;
@@ -28,7 +28,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generatePictureVocabulary } = await loader.import('/src/components/lumina/service/literacy/gemini-picture-vocabulary.ts');
+  const { generatePictureVocabulary } = await loader.import('/src/components/lumina/service/literacy/generate-picture-vocabulary.ts');
   const { validatePictureVocabularyData } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/pictureVocabularyDomain.ts');
   const { pictureVocabularyOracle } = await loader.import('/src/components/lumina/service/qa/oracles/picture-vocabulary.ts');
   const cases = [

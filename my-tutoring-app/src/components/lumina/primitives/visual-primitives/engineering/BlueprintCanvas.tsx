@@ -61,7 +61,7 @@ export interface BlueprintCanvasData {
   viewType: 'plan' | 'elevation' | 'section'; // View type
   targetElementCount?: number;          // Optional: Expected number of elements to draw
   elementLabel?: string;                // What to call the elements (e.g., "rooms", "components", "parts")
-  challengeText?: string;              // Gemini-generated challenge prompt for the student
+  challengeText?: string;              // The model-generated challenge prompt for the student
   showMeasurements: boolean;            // Show dimension labels
   theme: 'blueprint' | 'technical' | 'sketch';
 
@@ -305,7 +305,7 @@ const BlueprintCanvas: React.FC<BlueprintCanvasProps> = ({ data, className }) =>
       const canvasImage = canvasRef.current.toDataURL('image/png');
       const timeSpent = Date.now() - drawingStartTime;
 
-      // Call API to evaluate the blueprint drawing with Gemini
+      // Call API to evaluate the blueprint drawing with the model
       setEvaluationProgress('AI is analyzing your blueprint...');
       const response = await fetch('/api/lumina', {
         method: 'POST',

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SUPPORT_PURPOSES, generateSupportImage, type SupportPurpose } from '@/components/lumina/service/live-support/gemini-support-image';
+import { SUPPORT_PURPOSES, generateSupportImage, type SupportPurpose } from '@/components/lumina/service/live-support/generate-support-image';
 
 const text = (v: unknown, max: number): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 

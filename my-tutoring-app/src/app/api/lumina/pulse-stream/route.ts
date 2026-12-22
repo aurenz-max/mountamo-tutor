@@ -7,7 +7,7 @@ import { hydratePracticeManifest } from '@/components/lumina/service/manifest/pr
  *
  * Generates a batch practice manifest for a Pulse session and hydrates all items.
  * Unlike practice-stream (single topic, N items), this takes the full Pulse item
- * queue so Gemini can diversify primitive selection across the entire session.
+ * queue so the model can diversify primitive selection across the entire session.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     (async () => {
       try {
-        // Phase 1: Generate the batch manifest (one Gemini call for all items)
+        // Phase 1: Generate the batch manifest (one AI call for all items)
         const manifest = await generatePulseManifest(
           items,
           gradeLevel,

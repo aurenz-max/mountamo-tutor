@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { carriesLearner, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { aiAllowed } from '@/components/lumina/service/aiProvider/router';
-import { generateExhibitManifestStreaming } from '@/components/lumina/service/manifest/gemini-manifest';
+import { generateExhibitManifestStreaming } from '@/components/lumina/service/manifest/generate-manifest';
 
 export async function POST(request: NextRequest) {
   try {

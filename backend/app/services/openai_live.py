@@ -1,4 +1,4 @@
-"""OpenAI's Realtime API behind the Gemini Live session the tutor endpoint already drives.
+"""OpenAI's Realtime API behind the Live voice session the tutor endpoint already drives.
 
 `connect(config)` takes the same LiveConnectConfig and yields a session with the four calls lumina_tutor.py makes
 (`send_realtime_input`, `send_tool_response`, `receive`, `close`); `receive()` yields the same LiveServerMessage fields. The

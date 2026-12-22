@@ -15,7 +15,7 @@ import {
   transformCorrect, type TransformSpec,
 } from './transformationLabWorkspace';
 
-// ── the generator's item shapes (`gemini-transformation-lab.ts`), every placement it can draw ──────────────────────
+// ── the generator's item shapes (`generate-transformation-lab.ts`), every placement it can draw ──────────────────────
 
 const BASE_SHAPES: GridPoint[][] = [
   [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 0, y: 3 }],

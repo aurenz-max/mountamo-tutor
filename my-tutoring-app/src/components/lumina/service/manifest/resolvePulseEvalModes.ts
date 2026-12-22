@@ -16,13 +16,13 @@
  */
 
 import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { getComponentById } from './catalog';
 import type { PracticeManifest } from '../../types';
 
 // Flash, not flash-lite: lite accepted neighbouring skills as fits (build a
 // number for "add 43 + 5"), which is the defect this stage exists to stop.
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 const RESOLUTION_TIMEOUT_MS = 20000;
 /** Same 1.0-β step the densify skill holds adjacent modes to. */
 export const MISMATCH_BETA = 1.0;

@@ -236,7 +236,7 @@ def test_one_interrupting_cue_carries_the_whole_batch_in():
 # --- supersession: what collapses, and what must NOT -------------------------
 
 def _collapse(entries):
-    """The gate's step 3, exactly as handle_text_to_gemini runs it:
+    """The gate's step 3, exactly as handle_text_to_ai runs it:
     delete-then-reinsert on an insertion-ordered dict moves the survivor to
     the end, so the newest claim speaks in its arrival position."""
     kept, superseded = {}, 0
@@ -417,7 +417,7 @@ def test_prompts_document_session_resumed_tag():
 
 def test_state_is_never_a_message_of_its_own():
     """The deleted channel. Merging state produces nothing to send — the only
-    way it reaches Gemini is riding on a message that already wanted a turn."""
+    way it reaches the model is riding on a message that already wanted a turn."""
     s = PrimitiveState()
     s.merge({"slider": 3})
     assert s.attached == 0
@@ -435,7 +435,7 @@ def test_state_rides_out_on_the_next_message_that_asks_for_a_turn():
 
 
 def test_the_cue_tag_survives_attachment():
-    """classify_cue reads the leading bracket tag. handle_text_to_gemini
+    """classify_cue reads the leading bracket tag. handle_text_to_ai
     classifies BEFORE attaching, so [DI_ITEM] stays [DI_ITEM] in the ledger and
     for fault-injection arming even though the sent text now leads with state."""
     s = PrimitiveState()
@@ -637,7 +637,7 @@ def test_lesson_prompt_still_announces_the_primitive_switch_channel():
 # DI-GREET-1 — the improvised greeting turn vs. a pack that scripts its opener.
 #
 # Found live 2026-08-10 (word-flip, session 5269fc87d6da). The greeting is
-# queued with end_of_turn=True, so Gemini takes a turn AT CONNECT — while the
+# queued with end_of_turn=True, so the model takes a turn AT CONNECT — while the
 # client is still waiting for the microphone and has not sent a cue. On a DI
 # pack the turn arrives ~15s before the scripted opener and, in the observed
 # run, ended with the tutor asking its OWN question; the child answered that,
@@ -660,7 +660,7 @@ def test_owns_opening_beats_a_warm_resume_too():
 
 def test_a_warm_reconnect_still_skips_the_greeting():
     """Pre-existing behaviour, pinned so the DI change cannot regress it:
-    Gemini restored the conversation, so a greeting would be a duplicate."""
+    The model restored the conversation, so a greeting would be a duplicate."""
     assert should_queue_greeting(owns_opening=False, resumption_handle="h-1") is False
 
 
@@ -676,7 +676,7 @@ def test_an_ordinary_surface_on_a_fresh_connect_STILL_GREETS():
 # DI-GREET-1 at the SWITCH boundary (lesson-bench sitting b833c0f89475,
 # 2026-09-03). `owns_opening` was honored at session-init only; the
 # [PRIMITIVE SWITCH] into a judged pack still closed with "Greet the student
-# briefly" and took a turn of its own. Gemini filled it: a greeting, "Put 5
+# briefly" and took a turn of its own. The model filled it: a greeting, "Put 5
 # circles onto the frame", a fabricated "[CUE_1] Say exactly: …" and the whole
 # stage direction voiced — 200 words, ~57s — while the real [TF_ITEM] opener
 # waited 52.7s for the floor.

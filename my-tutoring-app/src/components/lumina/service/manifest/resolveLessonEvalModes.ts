@@ -57,19 +57,19 @@
  *     7 actions on the domain that already sequenced best.
  *     qa/topic-traces/armC-block-ordering-2026-08-08.md.
  * The lesson-ordering defect that prompted both was solved one layer up, at the
- * OBJECTIVE layer, in gemini-curator-brief.ts (3.25 → 3.89/5) —
+ * OBJECTIVE layer, in generate-curator-brief.ts (3.25 → 3.89/5) —
  * qa/topic-traces/order-audit-2026-08-08.md.
  */
 
 import { Type, Schema } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { getComponentById } from './catalog';
 import type { ExhibitManifest } from '../../types';
 
-const MODEL = 'gemini-flash-lite-latest'; // lighter/faster tier for this batched pick
+const MODEL = 'fast'; // lighter/faster tier for this batched pick
 
 // Hard ceiling on the single batched resolution call. This stage is strictly an
-// ENHANCEMENT over the curator's inline pins, so a slow/stalled Gemini response
+// ENHANCEMENT over the curator's inline pins, so a slow/stalled AI response
 // must never hold the whole lesson hostage — on timeout we abort the request and
 // fall through to the existing failure path (keep curator pins). Same contract as
 // the studentContext fetches, which also cap their network calls.
@@ -327,7 +327,7 @@ export async function resolveLessonEvalModes(
         abortSignal: abort.signal,
       },
     });
-    // Cap the call: if Gemini stalls, abort it and reject so the catch below
+    // Cap the call: if the model stalls, abort it and reject so the catch below
     // restores the curator pins instead of blocking the lesson indefinitely.
     const timeout = new Promise<never>((_, reject) => {
       timer = setTimeout(() => {

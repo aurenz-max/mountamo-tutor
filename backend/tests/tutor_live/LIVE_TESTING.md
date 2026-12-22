@@ -6,7 +6,7 @@ sessions in a day (~$35); about a dozen answered every question asked. This file
 change needs. Skills point here instead of setting their own counts.
 
 **USER RULING 2026-10-17: agents never run a Live session or a tutor replay. The user runs them.** A
-`.claude/hooks/block-paid-gemini.py` PreToolUse hook blocks `run_*.py` and `tutor_replay.py` (except
+`.claude/hooks/block-paid-ai.py` PreToolUse hook blocks `run_*.py` and `tutor_replay.py` (except
 `--rescore`, which is free). An agent finishes the free tiers, then hands the user the exact command and the
 question it answers, and stops. Why: tutor replay was treated as free; on 10-10, 10-15 and 10-16 agents ran
 11-13K replay samples a day on the text model (117 runs in two days) and the bill was ~$90-105 a day.

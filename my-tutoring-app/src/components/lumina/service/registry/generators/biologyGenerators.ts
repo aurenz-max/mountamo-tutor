@@ -4,7 +4,7 @@
  * This module registers all biology content generators (species-profile, etc.)
  * with the ContentRegistry.
  *
- * Each generator imports from its DEDICATED service file, NOT from geminiService.ts.
+ * Each generator imports from its DEDICATED service file, NOT from lessonService.ts.
  * This follows the design pattern for reducing context window requirements.
  *
  * Import this file for side-effects to register the generators.
@@ -18,26 +18,26 @@ import { resolveBiologyBand } from '../../biology/gradeBand';
 // ============================================================================
 // Biology Component Imports (from dedicated service files)
 // ============================================================================
-import { generateSpeciesProfile } from '../../biology/gemini-species-profile';
-import { generateOrganismCard } from '../../biology/gemini-organism-card';
-import { generateClassificationSorter } from '../../biology/gemini-classification-sorter';
-import { generateLifeCycleSequencer } from '../../biology/gemini-life-cycle-sequencer';
-import { generateBodySystemExplorer } from '../../biology/gemini-body-system-explorer';
-import { generateHabitatDiorama } from '../../biology/gemini-habitat-diorama';
-import { generateEcosystemDiorama } from '../../biology/gemini-ecosystem-diorama';
-import { generateCompareContrast } from '../../biology/gemini-compare-contrast';
-import { generateCompareContrastWithImages, generateCompareContrastWithImagesFromTopic } from '../../biology/gemini-compare-contrast-with-images';
-import { generateProcessAnimator } from '../../biology/gemini-process-animator';
-import { generateMicroscopeViewer } from '../../biology/gemini-microscope-viewer';
-import { generateFoodWebBuilder } from '../../biology/gemini-food-web-builder';
-import { generateAdaptationInvestigator } from '../../biology/gemini-adaptation-investigator';
-import { generateCellBuilder } from '../../biology/gemini-cell-builder';
+import { generateSpeciesProfile } from '../../biology/generate-species-profile';
+import { generateOrganismCard } from '../../biology/generate-organism-card';
+import { generateClassificationSorter } from '../../biology/generate-classification-sorter';
+import { generateLifeCycleSequencer } from '../../biology/generate-life-cycle-sequencer';
+import { generateBodySystemExplorer } from '../../biology/generate-body-system-explorer';
+import { generateHabitatDiorama } from '../../biology/generate-habitat-diorama';
+import { generateEcosystemDiorama } from '../../biology/generate-ecosystem-diorama';
+import { generateCompareContrast } from '../../biology/generate-compare-contrast';
+import { generateCompareContrastWithImages, generateCompareContrastWithImagesFromTopic } from '../../biology/generate-compare-contrast-with-images';
+import { generateProcessAnimator } from '../../biology/generate-process-animator';
+import { generateMicroscopeViewer } from '../../biology/generate-microscope-viewer';
+import { generateFoodWebBuilder } from '../../biology/generate-food-web-builder';
+import { generateAdaptationInvestigator } from '../../biology/generate-adaptation-investigator';
+import { generateCellBuilder } from '../../biology/generate-cell-builder';
 import { generateBodyWorkshop } from '../../biology/body-workshop-generator';
-import { generateInheritanceLab } from '../../biology/gemini-inheritance-lab';
-import { generateDnaExplorer } from '../../biology/gemini-dna-explorer';
-import { generateProteinFolder } from '../../biology/gemini-protein-folder';
-import { generateEnergyCycleEngine } from '../../biology/gemini-energy-cycle-engine';
-import { generateEvolutionTimeline } from '../../biology/gemini-evolution-timeline';
+import { generateInheritanceLab } from '../../biology/generate-inheritance-lab';
+import { generateDnaExplorer } from '../../biology/generate-dna-explorer';
+import { generateProteinFolder } from '../../biology/generate-protein-folder';
+import { generateEnergyCycleEngine } from '../../biology/generate-energy-cycle-engine';
+import { generateEvolutionTimeline } from '../../biology/generate-evolution-timeline';
 
 // ============================================================================
 // Biology Primitive Registrations
@@ -254,7 +254,7 @@ registerContextGenerator('bio-compare-contrast', async (ctx) => {
   //
   // This is the FIFTH copy of the biology prose-keyed band defect (reader-fit
   // 15A/S5), and the only one that lived at the CALL SITE rather than inside a
-  // generator — `gemini-compare-contrast.ts` takes `gradeBand` as a parameter
+  // generator — `generate-compare-contrast.ts` takes `gradeBand` as a parameter
   // defaulting to '3-5', so a grep over `service/biology/*.ts` for the other
   // four missed it entirely. The old code was:
   //
@@ -298,7 +298,7 @@ registerContextGenerator('bio-compare-contrast', async (ctx) => {
         data: await generateCompareContrastWithImagesFromTopic(vsSource, gradeBand, mode, ctx.intent || ''),
       };
     } else {
-      const { generateCompareContrastFromTopic } = await import('../../biology/gemini-compare-contrast');
+      const { generateCompareContrastFromTopic } = await import('../../biology/generate-compare-contrast');
       return {
         type: 'bio-compare-contrast',
         instanceId: ctx.instanceId,

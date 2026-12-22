@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { generateComponentContent } from '@/components/lumina/service/geminiService';
+import { generateComponentContent } from '@/components/lumina/service/lessonService';
 import { generatedActivityState, gradeRefusal, parseActivityRequest, validateGeneratedActivity } from '@/components/lumina/components/live-activity/activityContract';
 
 export async function POST(request: NextRequest) {

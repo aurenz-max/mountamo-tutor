@@ -19,7 +19,7 @@ function load(file, dependencies) {
   return exports;
 }
 const { planLearningAdaptation } = load('src/components/lumina/service/generation/planLearningAdaptation.ts', {
-  'server-only': {}, '../geminiClient': { ai },
+  'server-only': {}, '../aiClient': { ai },
 });
 const { placeValueTeaching, baseTenTeaching } = load('src/components/lumina/service/math/placeValueTeachingCapabilities.ts', {
   './placeValueRemediation': {},

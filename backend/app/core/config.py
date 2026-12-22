@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # gets a healthy session (ladder level 2 must END COHERENT); 2 = the
     # reconnected session stalls too (ladder must reach the level-3 card).
     LUMINA_FAULT_MUTE_EPISODES: int = Field(default=1, env="LUMINA_FAULT_MUTE_EPISODES")
-    # Companion fault: forced mid-session Gemini connection drop. When > 0, the
+    # Companion fault: forced mid-session AI connection drop. When > 0, the
     # first cue-classified client text of a session arms a timer; that many
     # seconds later the receive loop raises, reproducing the observed 1011/1008
     # "connection died mid-sentence" class so the transparent-resume path (and
@@ -182,6 +182,6 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
-        extra = "ignore"  # an .env may still name settings that are gone (the old Gemini keys)
+        extra = "ignore"  # an .env may still name settings that are gone (the old AI keys)
 
 settings = Settings()

@@ -69,7 +69,7 @@ New endpoints:
 - `POST /api/lumina` with `action: 'generateWarmUpQuestion'`
 
 ### Client API Wrappers
-**File**: `my-tutoring-app/src/components/lumina/service/geminiClient-api.ts`
+**File**: `my-tutoring-app/src/components/lumina/service/lessonApi.ts`
 
 Exports:
 ```typescript
@@ -231,7 +231,7 @@ cd my-tutoring-app && npm run dev
 
 ### Modified:
 - `src/app/api/lumina/route.ts` - Added quest generation endpoints
-- `src/components/lumina/service/geminiClient-api.ts` - Added client wrappers
+- `src/components/lumina/service/lessonApi.ts` - Added client wrappers
 - `src/components/lumina/App.tsx` - Updated import to use PracticeModeEnhanced
 
 ## Dependencies

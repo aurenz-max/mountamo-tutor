@@ -1,7 +1,7 @@
 # Contract: parameter-explorer
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C20) for the workspace and lever requirements only. A full `/primitive-contract parameter-explorer` derivation (consumers per skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/ParameterExplorer.tsx` · **Workspace:** `parameterExplorerWorkspace.ts` · **Levers:** `parameterExplorerLevers.ts` · **Generator:** `service/math/gemini-parameter-explorer.ts` · **Boss:** `parameterExplorer.card.ts` + `parameterExplorer.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`parameter-explorer`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/ParameterExplorer.tsx` · **Workspace:** `parameterExplorerWorkspace.ts` · **Levers:** `parameterExplorerLevers.ts` · **Generator:** `service/math/generate-parameter-explorer.ts` · **Boss:** `parameterExplorer.card.ts` + `parameterExplorer.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`parameter-explorer`)
 
 ## Requirements
 

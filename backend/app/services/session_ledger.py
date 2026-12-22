@@ -1,5 +1,5 @@
 # backend/app/services/session_ledger.py
-"""Write-only JSONL ledger for Gemini Live tutor sessions.
+"""Write-only JSONL ledger for Live voice tutor sessions.
 
 One file per WebSocket session under backend/logs/lumina-sessions/. This is the
 server twin of the client-side DI run log panel: timestamped, structured, and
@@ -38,7 +38,7 @@ _CUE_RE = re.compile(r"^\[([A-Z0-9_][A-Z0-9_ ]*)\]")
 
 
 def classify_cue(text: str) -> str:
-    """Name the kind of text being sent to Gemini by its bracket-tag prefix.
+    """Name the kind of text being sent to the model by its bracket-tag prefix.
 
     Returns the tag itself (e.g. "[NEXT_ITEM]") for a system cue, or "text"
     for anything the student authored. The tag is also the coalescing identity

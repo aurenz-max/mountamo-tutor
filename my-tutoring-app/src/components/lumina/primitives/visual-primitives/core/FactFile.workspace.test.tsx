@@ -8,7 +8,7 @@ vi.mock('@/contexts/LuminaAIContext', async () => (await import('@/components/lu
 vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).voiceTurnsSeam(original as any));
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
-vi.mock('@/components/lumina/service/geminiClient', () => ({ ai: {} }));
+vi.mock('@/components/lumina/service/aiClient', () => ({ ai: {} }));
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup } from '@testing-library/react';
@@ -17,7 +17,7 @@ import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { getComponentById } from '../../../service/manifest/catalog';
-import { pickSelfChecks, checkDefect } from '../../../service/core/gemini-fact-file';
+import { pickSelfChecks, checkDefect } from '../../../service/core/generate-fact-file';
 import type { FactFileCheck, FactFileData } from './FactFile';
 import { SECTION_LABEL, factFileHarnessAnswers, factFileMiss, factFileSpokenMisses, fileTabs, fileText, workspaceScene }
   from './factFileWorkspace';

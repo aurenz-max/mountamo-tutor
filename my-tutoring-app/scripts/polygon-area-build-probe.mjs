@@ -20,7 +20,7 @@ for (const file of ['.env.local', '../../../../my-tutoring-app/.env.local']) {
     if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
   } catch { /* try the next */ }
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -39,7 +39,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generatePolygonAreaBuilder } = await loader.import('/src/components/lumina/service/math/gemini-polygon-area-builder.ts');
+  const { generatePolygonAreaBuilder } = await loader.import('/src/components/lumina/service/math/generate-polygon-area-builder.ts');
   const { polygonAreaBuilderOracle } = await loader.import('/src/components/lumina/service/qa/oracles/polygon-area-builder.ts');
   const { buildAreaAsk } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/polygonAreaBuild.ts');
   const { POLYGON_LEVERS } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/polygonAreaLevers.ts');

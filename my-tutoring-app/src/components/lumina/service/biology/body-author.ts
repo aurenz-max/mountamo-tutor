@@ -12,7 +12,7 @@
  * lesson never breaks. Code owns the bench, the goal and every check.
  */
 import { Type, type Schema } from "../aiProvider/aiTypes";
-import { ai } from "../geminiClient";
+import { ai } from "../aiClient";
 import {
   BODY_PARTS, FLOW, PART_NAMES, TOKEN_WORDS, flowErrors, type BodyGoal, type BodyPart, type BodyTask, type Rng, type Token,
 } from "../../primitives/visual-primitives/biology/bodyModel";
@@ -20,7 +20,7 @@ import {
   ATLAS_IDS, atlasAnimal, fidelityErrors, jobOf, type AtlasAnimal,
 } from "../../primitives/visual-primitives/biology/bodyAtlas";
 
-export const AUTHOR_MODEL = "gemini-flash-latest";
+export const AUTHOR_MODEL = "smart";
 
 export interface AuthoredAnimal {
   animal: string;

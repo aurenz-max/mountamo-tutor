@@ -1,5 +1,5 @@
 """
-Connection Suggestion Engine — Gemini-Powered Edge Recommendations
+Connection Suggestion Engine — the model-Powered Edge Recommendations
 
 Hierarchical search pipeline:
   1. Skill-level embedding (25 skills → 300 pairs) — fast coarse filter
@@ -132,7 +132,7 @@ class PipelineCheckpoint:
 
 
 class SuggestionEngine:
-    """Generates edge suggestions using hierarchical embedding search + Gemini."""
+    """Generates edge suggestions using hierarchical embedding search + the model."""
 
     def __init__(self, firestore_client: Optional[Any] = None):
         self.client = ai_client()
@@ -740,7 +740,7 @@ Accept if there is a real pedagogical connection (shared concepts, progressive d
         return f"\"{label}\"{diff}"
 
     async def _compute_embeddings(self, texts: List[str]) -> List[List[float]]:
-        """Compute Gemini embeddings in batches of 100."""
+        """Compute AI embeddings in batches of 100."""
         results = []
         batch_size = 100
         for i in range(0, len(texts), batch_size):
@@ -760,7 +760,7 @@ Accept if there is a real pedagogical connection (shared concepts, progressive d
         nodes: List[Dict],
         subject_id: str,
     ) -> List[EdgeSuggestion]:
-        """Refine a single batch of subskill candidates via Gemini JSON mode."""
+        """Refine a single batch of subskill candidates via AI JSON mode."""
         node_map = {n["id"]: n for n in nodes}
 
         candidate_text = "\n".join(

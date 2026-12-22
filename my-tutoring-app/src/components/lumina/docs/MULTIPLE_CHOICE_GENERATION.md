@@ -4,7 +4,7 @@ This guide shows you how to use the frontend-only LLM generation system for crea
 
 ## Overview
 
-The problem generation functions in `geminiService.ts` create high-quality assessment questions that automatically render in the `KnowledgeCheck` component using the problem registry architecture.
+The problem generation functions in `lessonService.ts` create high-quality assessment questions that automatically render in the `KnowledgeCheck` component using the problem registry architecture.
 
 ### Available Generators
 
@@ -19,7 +19,7 @@ The problem generation functions in `geminiService.ts` create high-quality asses
 import {
   generateMultipleChoiceProblems,
   generateTrueFalseProblems
-} from './service/geminiService';
+} from './service/lessonService';
 ```
 
 ### 2. Generate Problems
@@ -62,7 +62,7 @@ import React, { useState } from 'react';
 import {
   generateMultipleChoiceProblems,
   generateTrueFalseProblems
-} from '../service/geminiService';
+} from '../service/lessonService';
 import { KnowledgeCheck } from './KnowledgeCheck';
 import { ProblemData } from '../types';
 

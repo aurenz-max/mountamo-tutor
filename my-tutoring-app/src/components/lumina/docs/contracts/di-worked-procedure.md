@@ -1,7 +1,7 @@
 # Contract: di-worked-procedure
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-09-07 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiWorkedProcedure.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diWorkedProcedureScript.ts` (steps), `diWorkedProcedurePlan.ts`, `diWorkedProcedureWorkspace.ts`, `diWorkedProcedureLevers.ts` · **Generator:** `service/direct-instruction/gemini-di-worked-procedure.ts` · **Catalog:** `service/manifest/catalog/di.ts`
+- **Component:** `primitives/visual-primitives/direct-instruction/DiWorkedProcedure.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diWorkedProcedureScript.ts` (steps), `diWorkedProcedurePlan.ts`, `diWorkedProcedureWorkspace.ts`, `diWorkedProcedureLevers.ts` · **Generator:** `service/direct-instruction/generate-di-worked-procedure.ts` · **Catalog:** `service/manifest/catalog/di.ts`
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

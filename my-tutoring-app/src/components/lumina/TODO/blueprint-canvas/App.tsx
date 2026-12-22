@@ -4,7 +4,7 @@ import { SketchPad } from './components/SketchPad';
 import { PlanView } from './components/PlanView';
 import { ElevationView } from './components/ElevationView';
 import { RoomDetailView } from './components/RoomDetailView';
-import { generateBlueprint, generateInterior } from './services/geminiService';
+import { generateBlueprint, generateInterior } from './services/lessonService';
 import { AppStatus, BuildingData, Room } from './types';
 
 export default function App() {

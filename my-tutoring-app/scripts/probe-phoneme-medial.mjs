@@ -1,5 +1,5 @@
 // Runtime probe for phoneme-explorer's new `medial` eval mode (lesson-bench
-// item 23). Real Gemini calls through the REAL registry dispatch — the same
+// item 23). Real AI calls through the REAL registry dispatch — the same
 // path hydration uses. Run from my-tutoring-app.
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';

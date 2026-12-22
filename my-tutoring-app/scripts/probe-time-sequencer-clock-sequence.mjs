@@ -55,7 +55,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateTimeSequencer } = await runner.import('/src/components/lumina/service/math/gemini-time-sequencer.ts');
+  const { generateTimeSequencer } = await runner.import('/src/components/lumina/service/math/generate-time-sequencer.ts');
 
   for (const kase of CASES) {
     for (let i = 1; i <= draws; i++) {

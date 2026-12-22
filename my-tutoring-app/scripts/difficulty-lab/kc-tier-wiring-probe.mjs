@@ -39,7 +39,7 @@ const server = await vite.createServer({
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   for (const c of CASES) for (let run = 0; run < RUNS; run++) {
     const item = { componentId: 'knowledge-check', instanceId: `kc-${run}`, title: c.objective, intent: c.objective,
       config: { intent: c.objective, objectiveText: c.objective, objectiveGrade: GRADE, count: 5, ...(c.difficulty ? { difficulty: c.difficulty } : {}) } };

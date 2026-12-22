@@ -1,13 +1,13 @@
 // Feasibility probe: "child makes the model, the tutor reads it" on structured builders.
 // The child's construction is scene data (stickers / blocks), so no vision: code computes
-// facts, Gemini judges an OPEN goal against them and writes one nudge naming the child's pieces.
+// facts, AI judges an OPEN goal against them and writes one nudge naming the child's pieces.
 // Usage: node scripts/open-build-judge-probe.mjs [runs=3]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { ai, Type } from './lib/ai.mjs';
 import { pathToFileURL } from 'node:url';
 
 const RUNS = Number(process.argv[2] || 3);
-const MODELS = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+const MODELS = ['fast', 'smart'];
 
 // ---------- facts: world (stickers on a 0-100 canvas, y grows downward) ----------
 const where = (s) => `${s.y < 34 ? 'top' : s.y < 67 ? 'middle' : 'bottom'}-${s.x < 34 ? 'left' : s.x < 67 ? 'center' : 'right'}`;

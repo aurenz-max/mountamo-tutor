@@ -39,7 +39,7 @@ const rows = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   await loader.import('/src/components/lumina/service/registry/generators/index.ts').catch(() => null);
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   for (const c of CASES) for (const difficulty of ['easy', 'medium', 'hard']) {
     await Promise.all(Array.from({ length: N }, async (_, run) => {
       const item = { componentId: c.componentId, instanceId: `${c.componentId}-${difficulty}-${run}`, title: OBJECTIVE,

@@ -81,7 +81,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateCountingBoard } = await runner.import(`${base}service/math/gemini-counting-board.ts`);
+  const { generateCountingBoard } = await runner.import(`${base}service/math/generate-counting-board.ts`);
   const { countingBoardOracle } = await runner.import(`${base}service/qa/oracles/counting-board.ts`);
   const script = await runner.import(`${base}primitives/visual-primitives/math/countingBoardDomain.ts`);
 

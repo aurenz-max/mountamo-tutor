@@ -69,7 +69,7 @@ interface VerdictBeat {
 }
 
 export const CategorizationActivityProblem: React.FC<CategorizationActivityProblemProps> = ({ data }) => {
-  // Shuffle items once so sequential category ordering from Gemini doesn't reveal answers
+  // Shuffle items once so sequential category ordering from the model doesn't reveal answers
   const shuffledItems = useMemo(() => {
     const items = [...data.categorizationItems];
     for (let i = items.length - 1; i > 0; i--) {

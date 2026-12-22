@@ -16,7 +16,7 @@
  * surface for the same reason: beside a live beaker it answers "what state WILL it be" by experiment. The experiment
  * runs on the credit, as the reveal (component, `revealHeld`).
  *
- * ── CONTENT IS CODE, NOT GEMINI ─────────────────────────────────────────────
+ * ── CONTENT IS CODE, NOT AI ─────────────────────────────────────────────
  * `SUBSTANCES` holds every substance a judged session can draw, with real melting and boiling points, and every
  * answer key is computed from it. Chocolate and butter have NO honest boiling point (they scorch and decompose), so
  * `boilingIsReal` gates every boil ask: "chocolate boils at 350 degrees" is never said.

@@ -2,8 +2,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
-vi.mock('../../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { selectBuildHopsTasks } from '../../../service/math/gemini-number-line';
+vi.mock('../../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { selectBuildHopsTasks } from '../../../service/math/generate-number-line';
 import { numberLineOracle } from '../../../service/qa/oracles/number-line';
 import type { NumberLineChallenge } from './NumberLine';
 import { HOPS_LEVER, NUMBER_LINE_LEVERS, SIMPLER_LEVER } from './numberLineLevers';

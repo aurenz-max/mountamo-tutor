@@ -10,7 +10,7 @@ if (!process.env.OPENAI_API_KEY) {
   const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const root = process.cwd();
 const out = resolve(root, 'qa/open-build/bar-model-2026-10-07');
 mkdirSync(out, { recursive: true });
@@ -21,7 +21,7 @@ const server = await vite.createServer({
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateBarModel } = await loader.import('/src/components/lumina/service/math/gemini-bar-model.ts');
+  const { generateBarModel } = await loader.import('/src/components/lumina/service/math/generate-bar-model.ts');
   const { validateBarModelData } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/barModel.boss.ts');
   const { barModelOracle } = await loader.import('/src/components/lumina/service/qa/oracles/bar-model.ts');
   const { makeGraphMiss } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/barModelBuild.ts');

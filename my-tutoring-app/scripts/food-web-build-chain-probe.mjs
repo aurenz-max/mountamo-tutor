@@ -16,7 +16,7 @@ for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean
   const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
 const log = console.log;
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
@@ -39,7 +39,7 @@ const LESSONS = [
 const arrowsOf = (chain) => chain.slice(1).map((to, i) => ({ fromId: chain[i], toId: to }));
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateFoodWebBuilder } = await loader.import('/src/components/lumina/service/biology/gemini-food-web-builder.ts');
+  const { generateFoodWebBuilder } = await loader.import('/src/components/lumina/service/biology/generate-food-web-builder.ts');
   const { foodWebBuilderOracle } = await loader.import('/src/components/lumina/service/qa/oracles/food-web-builder.ts');
   const { validateFoodWebBuilderData } = await loader.import('/src/components/lumina/primitives/visual-primitives/biology/foodWebBuilder.boss.ts');
   const ws = await loader.import('/src/components/lumina/primitives/visual-primitives/biology/foodWebWorkspace.ts');

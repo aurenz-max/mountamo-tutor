@@ -1,4 +1,4 @@
-// Live Gemini routing checks: pinned modes are covered by probe-bar-model-explanations.mjs.
+// Live the model routing checks: pinned modes are covered by probe-bar-model-explanations.mjs.
 // node scripts/probe-bar-model-routing.mjs
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -25,7 +25,7 @@ const cases = [
 const evidence = [];
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateBarModel } = await runner.import('/src/components/lumina/service/math/gemini-bar-model.ts');
+  const { generateBarModel } = await runner.import('/src/components/lumina/service/math/generate-bar-model.ts');
   for (const c of cases) {
     const data = await generateBarModel({ topic: 'Kindergarten class surveys', gradeContext: 'Kindergarten', intent: c.intent, raw: { instanceCount: 6 } });
     const modes = [...new Set(data.challenges.map((ch) => ch.evalMode))];

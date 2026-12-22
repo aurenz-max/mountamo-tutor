@@ -19,7 +19,7 @@ if (!process.env.OPENAI_API_KEY && existsSync(envFile)) {
   const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -32,7 +32,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateSyllableClapper } = await loader.import('/src/components/lumina/service/literacy/gemini-syllable-clapper.ts');
+  const { generateSyllableClapper } = await loader.import('/src/components/lumina/service/literacy/generate-syllable-clapper.ts');
   const { validateSyllableClapperData } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/syllableClapperDomain.ts');
   const { syllableClapperOracle } = await loader.import('/src/components/lumina/service/qa/oracles/syllable-clapper.ts');
   const cases = [

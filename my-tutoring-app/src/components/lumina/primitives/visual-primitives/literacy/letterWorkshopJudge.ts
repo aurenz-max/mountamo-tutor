@@ -1,5 +1,5 @@
 import type { LetterTemplate, TraceStroke } from './letterWorkshopGeometry';
-import type { LetterEvaluationResult } from '../../../service/literacy/gemini-letter-evaluation';
+import type { LetterEvaluationResult } from '../../../service/literacy/generate-letter-evaluation';
 
 export type { LetterEvaluationResult };
 export const LETTER_JUDGE_VERSION = 'letter-vision-v1';

@@ -16,7 +16,7 @@ for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean
   const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE);
 const CHROME = 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
 const BOARDS = JSON.parse(readFileSync(process.env.BOARDS, 'utf8'));
@@ -35,7 +35,7 @@ const NEVER_SAY = ['water', 'methane', 'ethane', 'ethene', 'ethylene', 'ethyne',
 const SCENE_NOTE = 'A dark board. The learner adds coloured circles marked with element letters and joins them with lines.';
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { watchBuild, keepWatchLine } = await loader.import('/src/components/lumina/service/build-layer/gemini-build-watch.ts');
+  const { watchBuild, keepWatchLine } = await loader.import('/src/components/lumina/service/build-layer/generate-build-watch.ts');
   const page = await browser.newPage();
   const lines = [];
   for (const [n, b] of BOARDS.entries()) {

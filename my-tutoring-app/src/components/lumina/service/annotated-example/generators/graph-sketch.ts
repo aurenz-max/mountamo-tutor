@@ -10,7 +10,7 @@
  */
 
 import { Type, Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import type { GraphSketchStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
 import {
   ANNOTATIONS_SCHEMA_FIELDS,
@@ -108,7 +108,7 @@ async function generateGraphSketchStep(
   const contextPrefix = buildStepContextPrefix(ctx);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: `Generate a CANVAS-2D graph step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${contextPrefix}

@@ -3,7 +3,7 @@
 // Run from my-tutoring-app.
 //
 // Both P1s are the same defect: a Kindergarten cap silently rewrote the lesson the
-// objective asked for. This drives the LIVE generators (real Gemini) on the exact
+// objective asked for. This drives the LIVE generators (real the model) on the exact
 // objective wording that produced each finding, plus a no-window control, and
 // asserts the raise happens AND the no-window path is unchanged.
 //
@@ -46,9 +46,9 @@ const askedPositions = (ch) => {
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateOrdinalLine } = await runner.import(`${base}service/math/gemini-ordinal-line.ts`);
-  const { generateAdditionSubtractionScene } = await runner.import(`${base}service/math/gemini-addition-subtraction-scene.ts`);
-  const { generateStrategyPicker } = await runner.import(`${base}service/math/gemini-strategy-picker.ts`);
+  const { generateOrdinalLine } = await runner.import(`${base}service/math/generate-ordinal-line.ts`);
+  const { generateAdditionSubtractionScene } = await runner.import(`${base}service/math/generate-addition-subtraction-scene.ts`);
+  const { generateStrategyPicker } = await runner.import(`${base}service/math/generate-strategy-picker.ts`);
 
   const CASES = [
     {

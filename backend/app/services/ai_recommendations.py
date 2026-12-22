@@ -22,9 +22,9 @@ class AIRecommendationService:
         self.dataset_id = dataset_id
         self.client = bigquery.Client(project=project_id)
         
-        # Initialize Gemini using the same pattern as the generators
+        # Initialize the model using the same pattern as the generators
         
-        self.gemini_client = ai_client()
+        self.ai_client = ai_client()
         
         logger.info("Parsimonious AI Recommendation Service initialized")
     
@@ -352,17 +352,17 @@ Select specific subskill_ids for each activity type. Provide brief, student-frie
             prompt = base_prompt
             
             # Log the final context being sent to LLM
-            logger.info(f"🤖 LLM_INPUT: Sending context to Gemini:")
+            logger.info(f"🤖 LLM_INPUT: Sending context to the model:")
             logger.info(f"🤖 LLM_INPUT: Available options for each subject:")
             for subject, options in context_summary["available_options"].items():
                 logger.info(f"🤖 LLM_INPUT: - {subject}: {options}")
             logger.info(f"🤖 LLM_INPUT: Assessment context preview: {assessment_context[:500]}...")
 
             # Efficient LLM call
-            logger.info(f"🤖 LLM_GENERATION: Calling Gemini API with prompt length: {len(prompt)} chars")
+            logger.info(f"🤖 LLM_GENERATION: Calling AI API with prompt length: {len(prompt)} chars")
             logger.debug(f"🤖 LLM_GENERATION: Full prompt: {prompt[:500]}...")
 
-            response = await self.gemini_client.aio.models.generate_content(
+            response = await self.ai_client.aio.models.generate_content(
                 model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
@@ -373,21 +373,21 @@ Select specific subskill_ids for each activity type. Provide brief, student-frie
                 )
             )
 
-            logger.info(f"🤖 LLM_GENERATION: Gemini API response received")
+            logger.info(f"🤖 LLM_GENERATION: AI API response received")
             
             if not response or not response.text:
-                logger.error(f"🤖 LLM_GENERATION: CRITICAL - Empty response from Gemini API")
+                logger.error(f"🤖 LLM_GENERATION: CRITICAL - Empty response from AI API")
                 logger.error(f"🤖 LLM_GENERATION: Response object: {response}")
-                raise Exception("Empty response from Gemini")
+                raise Exception("Empty response from the model")
 
-            logger.info(f"🤖 LLM_GENERATION: Parsing Gemini response: {len(response.text)} chars")
+            logger.info(f"🤖 LLM_GENERATION: Parsing AI response: {len(response.text)} chars")
             logger.debug(f"🤖 LLM_GENERATION: Raw response: {response.text[:500]}...")
 
             playlist_data = json.loads(response.text)
 
             # Log what the LLM actually selected
             activities = playlist_data.get('activities', [])
-            logger.info(f"🤖 LLM_OUTPUT: Gemini selected {len(activities)} activities:")
+            logger.info(f"🤖 LLM_OUTPUT: the model selected {len(activities)} activities:")
             for i, activity in enumerate(activities):
                 subject = activity.get('subject')
                 subskill_id = activity.get('subskill_id')
@@ -754,7 +754,7 @@ Focus on:
 
 Rank by priority (1 = highest priority). Provide engaging, age-appropriate reasons why each skill would help them catch up."""
 
-        response = await self.gemini_client.aio.models.generate_content(
+        response = await self.ai_client.aio.models.generate_content(
             model='smart',
             contents=prompt,
             config=GenerateContentConfig(
@@ -766,7 +766,7 @@ Rank by priority (1 = highest priority). Provide engaging, age-appropriate reaso
         )
         
         if not response or not response.text:
-            raise Exception("Empty response from Gemini")
+            raise Exception("Empty response from the model")
         
         result = json.loads(response.text)
         return result.get("recommendations", [])
@@ -826,7 +826,7 @@ Rank by priority (1 = highest priority). Provide engaging, age-appropriate reaso
             test_query = f"SELECT 1 as test_value LIMIT 1"
             await self._run_query_async(test_query)
             
-            # Test Gemini connectivity (simple test)
+            # Test the model connectivity (simple test)
             test_schema = {
                 "type": "object",
                 "properties": {
@@ -835,7 +835,7 @@ Rank by priority (1 = highest priority). Provide engaging, age-appropriate reaso
                 "required": ["test"]
             }
             
-            test_response = await self.gemini_client.aio.models.generate_content(
+            test_response = await self.ai_client.aio.models.generate_content(
                 model='smart',
                 contents="Return JSON with test field set to 'success'",
                 config=GenerateContentConfig(
@@ -845,12 +845,12 @@ Rank by priority (1 = highest priority). Provide engaging, age-appropriate reaso
                 )
             )
             
-            gemini_healthy = test_response and "success" in test_response.text
+            ai_healthy = test_response and "success" in test_response.text
             
             return {
-                "status": "healthy" if gemini_healthy else "degraded",
+                "status": "healthy" if ai_healthy else "degraded",
                 "bigquery_connection": "healthy",
-                "gemini_connection": "healthy" if gemini_healthy else "unhealthy",
+                "ai_connection": "healthy" if ai_healthy else "unhealthy",
                 "model": "smart",
                 "timestamp": datetime.utcnow().isoformat()
             }

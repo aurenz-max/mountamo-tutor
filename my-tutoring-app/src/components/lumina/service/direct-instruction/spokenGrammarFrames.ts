@@ -9,7 +9,7 @@
  * sentence cannot name its verb ("run or runs") except by saying one of the answers.
  */
 import { Type, type Schema } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { mulberry32, tierPick } from '../wordSpace/pick';
 import { filledSentence, grammarSpace, type FrameItem, type GrammarFrame } from '../wordSpace/grammarSpaces';
 import { clampGradeToK2 } from '../scopeContext';
@@ -58,7 +58,7 @@ export async function pickGrammarFrames(mode: GrammarFrameMode, objectiveText?: 
   };
   try {
     const result = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: `A kindergarten spoken grammar lesson. Which of these sentence frames does the objective ask the child to practise?
 OBJECTIVE: "${signal}"
 FRAMES:

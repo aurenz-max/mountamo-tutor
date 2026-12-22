@@ -3,7 +3,7 @@ PRD-Driven Authoring Service — Generate → Preview → Accept/Reject
 
 All state lives in curriculum_drafts. No separate authoring_previews collection.
 
-  1. author_unit()  → Gemini generates → writes to drafts as pending unit
+  1. author_unit()  → the model generates → writes to drafts as pending unit
   2. accept_unit()  → flips status to accepted (1 write)
   3. reject_unit()  → flips status to rejected (1 write)
   4. regenerate()   → marks old rejected, inserts new pending (1 write)
@@ -37,7 +37,7 @@ from app.models.versioning import VersionCreate
 logger = logging.getLogger(__name__)
 
 # ------------------------------------------------------------------ #
-#  Lumina Primitive Catalog (injected into every Gemini prompt)
+#  Lumina Primitive Catalog (injected into every AI prompt)
 # ------------------------------------------------------------------ #
 
 LUMINA_PRIMITIVE_CATALOG = """
@@ -79,11 +79,11 @@ knowledge-check, scale-spectrum
 multiple-choice, true-false, fill-in-blanks, matching-activity, sequencing-activity, categorization-activity, short-answer, drag-and-drop
 
 ### AI Tutor Session
-ai-tutor-session (Gemini Live — for oral/conversational skills like reading fluency, retelling, oral vocabulary, listening comprehension)
+ai-tutor-session (Live voice — for oral/conversational skills like reading fluency, retelling, oral vocabulary, listening comprehension)
 """
 
 # ------------------------------------------------------------------ #
-#  Response schema for structured JSON output (Gemini JSON mode)
+#  Response schema for structured JSON output (AI JSON mode)
 # ------------------------------------------------------------------ #
 
 UNIT_RESPONSE_SCHEMA = types.Schema(
@@ -227,7 +227,7 @@ SKILL_RESPONSE_SCHEMA = types.Schema(
 
 class AuthoringService:
     """
-    Orchestrates PRD-driven curriculum authoring with Gemini.
+    Orchestrates PRD-driven curriculum authoring with the model.
 
     All state lives in curriculum_drafts — no separate preview collection.
     """
@@ -243,7 +243,7 @@ class AuthoringService:
     # ------------------------------------------------------------------ #
 
     async def author_unit(self, request: AuthorUnitRequest) -> UnitPreview:
-        """Generate a Lumina-first unit via Gemini and store as pending in drafts."""
+        """Generate a Lumina-first unit via the model and store as pending in drafts."""
 
         prompt = self._build_generation_prompt(request)
 
@@ -313,7 +313,7 @@ class AuthoringService:
             return preview
 
         except json.JSONDecodeError as e:
-            logger.error(f"Gemini returned invalid JSON: {e}")
+            logger.error(f"the model returned invalid JSON: {e}")
             logger.error(f"Raw response: {response.text[:500]}")
             raise ValueError(f"AI generation returned invalid JSON: {e}")
         except Exception as e:
@@ -325,7 +325,7 @@ class AuthoringService:
     # ------------------------------------------------------------------ #
 
     async def generate_skill(self, request: GenerateSkillRequest) -> Dict[str, Any]:
-        """Generate a single skill with subskills via Gemini and append to an existing unit."""
+        """Generate a single skill with subskills via the model and append to an existing unit."""
 
         # Verify the unit exists
         unit = await draft_curriculum.find_unit(request.grade, request.subject_id, request.unit_id)
@@ -428,7 +428,7 @@ class AuthoringService:
             }
 
         except json.JSONDecodeError as e:
-            logger.error(f"Gemini returned invalid JSON for skill generation: {e}")
+            logger.error(f"the model returned invalid JSON for skill generation: {e}")
             logger.error(f"Raw response: {response.text[:500]}")
             raise ValueError(f"AI generation returned invalid JSON: {e}")
         except Exception as e:
@@ -436,7 +436,7 @@ class AuthoringService:
             raise
 
     def _build_skill_prompt(self, request: GenerateSkillRequest, skill_order: int) -> str:
-        """Build a Gemini prompt for generating a single skill with subskills."""
+        """Build an AI prompt for generating a single skill with subskills."""
 
         return f"""You are an expert curriculum designer authoring content for the Lumina AI tutoring platform.
 
@@ -759,7 +759,7 @@ Please address the feedback and generate an improved version."""
         return skills_data
 
     def _build_generation_prompt(self, request: AuthorUnitRequest) -> str:
-        """Build the Lumina-first Gemini prompt from PRD context."""
+        """Build the Lumina-first AI prompt from PRD context."""
 
         skill_hint = ""
         if request.num_skills:
@@ -876,7 +876,7 @@ Return ONLY valid JSON with this exact structure:
 Return ONLY the JSON object. No markdown, no explanations."""
 
     def _parse_skills(self, raw_skills: List[Dict]) -> List[GeneratedSkill]:
-        """Parse raw Gemini output into typed models."""
+        """Parse raw AI output into typed models."""
         skills = []
         for rs in raw_skills:
             subskills = []

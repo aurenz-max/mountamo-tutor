@@ -1,4 +1,4 @@
-// Author generated displays into the library (data/gen-display). Calls Gemini (metered).
+// Author generated displays into the library (data/gen-display). Calls the model (metered).
 // Usage:
 //   node scripts/gen-display-author.mjs --idea="..." --topic="..." --grade="grade 8 student" [--interaction="..."]
 //   node scripts/gen-display-author.mjs --requests[=N]   work through the first N lesson requests (requests.jsonl)

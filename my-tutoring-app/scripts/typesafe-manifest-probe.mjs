@@ -10,7 +10,7 @@
  *   src/components/lumina/service/manifest/typesafe/selectPrimitives.ts
  * (shared with the TypeSafe Select dev panel via /api/lumina/typesafe-select).
  * This script loads it through the Vite module runner, runs it on one topic,
- * and — with --compare — runs the CURRENT Gemini curator on the same topic so
+ * and — with --compare — runs the CURRENT the model curator on the same topic so
  * the two selections sit side by side.
  *
  * Usage:
@@ -57,7 +57,7 @@ try {
 
   const result = await selectPrimitives({ topic: TOPIC, grade: GRADE, objectives: OBJECTIVES ?? undefined, k: K });
 
-  // ---- Optional: what does the CURRENT Gemini curator pick? -------------------
+  // ---- Optional: what does the CURRENT the model curator pick? -------------------
   let curator = null;
   if (COMPARE) {
     const t0 = performance.now();

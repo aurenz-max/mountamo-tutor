@@ -17,7 +17,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-export const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+export const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
 export const { Type, ThinkingLevel } = await runner.import('/src/components/lumina/service/aiProvider/aiTypes.ts');
 // Both files are loaded whole by now, so the server is no longer needed.
 await server.close();

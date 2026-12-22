@@ -3,7 +3,7 @@ Curriculum Retrieval Matcher
 
 Scoped embedding retrieval for primitive -> curriculum-subskill attribution.
 This is the root-cause fix for QA_curriculum_mapping_misattribution.md (§8): it
-replaces forced-LLM *generation* (CurriculumMappingService._resolve_with_gemini)
+replaces forced-LLM *generation* (CurriculumMappingService._resolve_with_ai)
 with *retrieval* for the case where the primitive's subject domain is known.
 
 Three faults the old generation path had, and how this fixes them:

@@ -2,9 +2,9 @@
 //
 // For each of the five KC-only lesson packages the handoff names, regenerate
 // the knowledge check through the LIVE generator (set-sized plan → code-built
-// production items + orchestrator for the legacy slots; real Gemini for those),
+// production items + orchestrator for the legacy slots; real AI for those),
 // run the oracle + the runtime script gate, swap the new KC block into the
-// package, and re-judge the whole lesson with the coverage judge (real Gemini).
+// package, and re-judge the whole lesson with the coverage judge (real the model).
 // Prints a before/after table per objective and saves the evidence.
 //
 //   node scripts/probe-kc-redesign.mjs [out.json] [--no-judge] [--only e1b7,mb4f]
@@ -44,7 +44,7 @@ const isKc = (e) => /final|check|kc|assessment/i.test(e);
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateKnowledgeCheck } = await runner.import(`${base}service/knowledge-check/gemini-knowledge-check.ts`);
+  const { generateKnowledgeCheck } = await runner.import(`${base}service/knowledge-check/generate-knowledge-check.ts`);
   const { knowledgeCheckOracle } = await runner.import(`${base}service/qa/oracles/knowledge-check.ts`);
   const script = await runner.import(`${base}primitives/knowledgeCheckScript.ts`);
   const pkgMod = await runner.import(`${base}service/qa/lessonBench/lessonPackage.ts`);

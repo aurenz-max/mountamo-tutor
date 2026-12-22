@@ -14,7 +14,7 @@
  * Without a browser (no Chromium on the host) the solver reads the item in words instead; the result says so.
  */
 import { existsSync } from 'node:fs';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { priceCall } from '../spend/spendMeter';
 import { DISPLAY_CSS, displayHtml, displayParts, displaySeen, displayWords, esc, readDisplay } from './displays';
 import { getAt, setAt, setControlSpecs, setHow } from './setting';

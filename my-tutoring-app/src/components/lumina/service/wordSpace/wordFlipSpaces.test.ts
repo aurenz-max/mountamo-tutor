@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32, tierPick } from './pick';
 import { flipSpace, type FlipType } from './wordFlipSpaces';
-import { SEEDS_BY_TYPE, deriveWordFlipAnswer } from '../literacy/gemini-word-flip';
+import { SEEDS_BY_TYPE, deriveWordFlipAnswer } from '../literacy/generate-word-flip';
 import type { SupportTier } from '../generation/generationContext';
 
 const TIERS: SupportTier[] = ['easy', 'medium', 'hard'];

@@ -1,5 +1,5 @@
 // Pilot probe for di-spoken-practice `compare_choice` (lesson-bench item 30c /
-// qa/di item 34). Run from my-tutoring-app. Real Gemini calls, no student writes.
+// qa/di item 34). Run from my-tutoring-app. Real AI calls, no student writes.
 //
 // Two halves, because either alone would be a false pass:
 //   SELECTION — does the unpinned lesson resolver now route obj3's spoken slot
@@ -42,7 +42,7 @@ const MENU = ['longer', 'shorter', 'heavier', 'lighter'];
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/gemini-di-spoken-practice.ts`);
+  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/generate-di-spoken-practice.ts`);
   const gates = await runner.import(`${base}primitives/visual-primitives/direct-instruction/diSpokenPracticeScript.ts`);
   const { resolveLessonEvalModes } = await runner.import(`${base}service/manifest/resolveLessonEvalModes.ts`);
 

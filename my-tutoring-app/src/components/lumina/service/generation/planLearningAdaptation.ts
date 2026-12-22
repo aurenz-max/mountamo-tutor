@@ -1,6 +1,6 @@
 import 'server-only';
 import { ThinkingLevel, Type } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 
 export interface TeachingCapability<M extends string> {
   activity: string;
@@ -29,7 +29,7 @@ export async function planLearningAdaptation<M extends string>(
     || new Set(observations.map(o => o.id)).size !== observations.length) return null;
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-flash-latest',
+      model: 'smart',
       contents: `Select ONE supported teaching adjustment for the CURRENT activity, or abstain.
 Interpret observations semantically, including paraphrases. Do not match keywords or assume that shared subject matter makes an observation applicable.
 Observations are tentative, task-local claims, not established traits. Missing evidence adds uncertainty. If an observation says its evidence is unreliable, contradictory, or insufficient, abstain.

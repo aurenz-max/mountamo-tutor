@@ -1,5 +1,5 @@
 import { Type, type Schema } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import {
   CONCEPT_ANCHOR_MAX_WORDS, CONCEPT_STATEMENT_MAX_WORDS, CONCEPT_STATEMENT_MIN_WORDS,
   deriveResponseClass, HOW_TO_PLAY, normalizeConceptAnchors, normalizeSpokenAnswer, wordCount,
@@ -14,7 +14,7 @@ type Task = typeof TASKS[number];
 // Task interpretation and review are semantic judgments, like lesson coverage.
 // Flash Lite approved empty generic plans for explicit symbol-naming sets in
 // the DSP retest. Keep it for open item generation, not the plan's authority.
-const PLAN_MODEL = 'gemini-flash-latest';
+const PLAN_MODEL = 'smart';
 
 export interface SpokenTarget {
   id: string;

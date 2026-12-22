@@ -2,7 +2,7 @@
 Objective -> curriculum subskill: embedding retrieval vs TypeSafe (System One).
 
 WHAT IS MEASURED. The personalization path resolves each lesson objective to a
-published subskill with the production CurriculumRetrievalMatcher (Gemini
+published subskill with the production CurriculumRetrievalMatcher (the model
 embeddings + cosine + a unit/skill coherence gate that may abstain). TypeSafe's
 docs claim strong reranking and hierarchical classification. This bench runs
 both over the SAME objectives with a known home, four arms:

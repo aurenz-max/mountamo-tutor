@@ -38,25 +38,25 @@ describe('spendMeter', () => {
   it('records every call and refuses an agent call once the automated cap is spent', async () => {
     process.env.LUMINA_AGENT = '1';
     process.env.LUMINA_AGENT_DAILY_USD = '1';
-    const { meterClient, spentToday, GeminiBudgetError } = await load();
+    const { meterClient, spentToday, AIBudgetError } = await load();
     const ai = meterClient(fakeClient());
-    await ai.models.generateContent({ model: 'gemini-flash-latest' });
+    await ai.models.generateContent({ model: 'smart' });
     expect(spentToday().agent).toBeCloseTo(1.125);
-    await expect(ai.models.generateContent({ model: 'gemini-flash-latest' })).rejects.toBeInstanceOf(GeminiBudgetError);
+    await expect(ai.models.generateContent({ model: 'smart' })).rejects.toBeInstanceOf(AIBudgetError);
     expect(ai.calls).toHaveLength(1); // the refused call never reached the client
   });
 
   it('never caps the app by default, and counts a test route as automated', async () => {
     delete process.env.LUMINA_AGENT;
     process.env.LUMINA_AGENT_DAILY_USD = '1';
-    const { meterClient, withSpendSource, spentToday, GeminiBudgetError } = await load();
+    const { meterClient, withSpendSource, spentToday, AIBudgetError } = await load();
     const ai = meterClient(fakeClient());
-    for (let i = 0; i < 3; i++) await ai.models.generateContent({ model: 'gemini-flash-latest' });
+    for (let i = 0; i < 3; i++) await ai.models.generateContent({ model: 'smart' });
     expect(spentToday().app).toBeCloseTo(3.375);
-    await withSpendSource('harness', 'fact-file', () => ai.models.generateContent({ model: 'gemini-flash-latest' }));
-    await expect(withSpendSource('harness', 'fact-file', () => ai.models.generateContent({ model: 'gemini-flash-latest' })))
-      .rejects.toBeInstanceOf(GeminiBudgetError);
-    await ai.models.generateContent({ model: 'gemini-flash-latest' }); // the app still runs
+    await withSpendSource('harness', 'fact-file', () => ai.models.generateContent({ model: 'smart' }));
+    await expect(withSpendSource('harness', 'fact-file', () => ai.models.generateContent({ model: 'smart' })))
+      .rejects.toBeInstanceOf(AIBudgetError);
+    await ai.models.generateContent({ model: 'smart' }); // the app still runs
   });
 
   it('meters a stream from its last chunk and reads lines other processes wrote', async () => {
@@ -64,7 +64,7 @@ describe('spendMeter', () => {
     const { meterClient, spentToday, pstDate } = await load();
     const ai = meterClient(fakeClient());
     const chunks: string[] = [];
-    for await (const c of await ai.models.generateContentStream({ model: 'gemini-flash-lite-latest' })) chunks.push((c as { text: string }).text);
+    for await (const c of await ai.models.generateContentStream({ model: 'fast' })) chunks.push((c as { text: string }).text);
     expect(chunks).toEqual(['a', 'b']);
     expect(spentToday().agent).toBeCloseTo(1.125);
     const file = join(dir, `${pstDate()}.jsonl`);

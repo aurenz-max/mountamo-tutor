@@ -17,7 +17,7 @@
  */
 
 import type { Schema } from "./aiProvider/aiTypes";
-import { ai } from "./geminiClient";
+import { ai } from "./aiClient";
 import type { PedagogicalScope } from "./scopeContext";
 import { appendAxisGap } from "./fitGate/fitLedger";
 
@@ -53,7 +53,7 @@ ${scope.objectiveText ? `LEARNING OBJECTIVE: "${scope.objectiveText}"\n` : ''}${
 ${spec.instructions}`;
 
     const result = await ai.models.generateContent({
-      model: "gemini-flash-lite-latest",
+      model: "fast",
       contents: prompt,
       config: { temperature: 0, responseMimeType: "application/json", responseSchema: spec.schema },
     });

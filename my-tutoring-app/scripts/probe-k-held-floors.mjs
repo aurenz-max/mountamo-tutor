@@ -76,9 +76,9 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateNumberBond } = await runner.import(`${base}service/math/gemini-number-bond.ts`);
-  const { generateAnalogClock } = await runner.import(`${base}service/math/gemini-analog-clock.ts`);
-  const { generateTimeSequencer } = await runner.import(`${base}service/math/gemini-time-sequencer.ts`);
+  const { generateNumberBond } = await runner.import(`${base}service/math/generate-number-bond.ts`);
+  const { generateAnalogClock } = await runner.import(`${base}service/math/generate-analog-clock.ts`);
+  const { generateTimeSequencer } = await runner.import(`${base}service/math/generate-time-sequencer.ts`);
   const { buildBondItems, itemCue } = await runner.import(`${base}primitives/visual-primitives/math/numberBondScript.ts`);
 
   const GENERATORS = {

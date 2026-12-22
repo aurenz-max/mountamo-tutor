@@ -61,7 +61,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateShapeSorter } = await runner.import(`${base}service/math/gemini-shape-sorter.ts`);
+  const { generateShapeSorter } = await runner.import(`${base}service/math/generate-shape-sorter.ts`);
   const { shapeSorterBoss } = await runner.import(`${base}primitives/visual-primitives/math/shapeSorter.boss.ts`);
   const { spokenLeaksOf } = await runner.import(`${base}components/live-activity/boss.ts`);
 

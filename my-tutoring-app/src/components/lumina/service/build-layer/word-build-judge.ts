@@ -1,5 +1,5 @@
 import { Type, type Schema } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { systemOne, typesafeConfigured } from '../manifest/typesafe/typesafeClient';
 import {
   SENTENCE_QUESTIONS, WORD_BUILD_QUESTIONS, WRITING_QUESTIONS, decideWordBuild, questionsFor, secondOpinion, confirmNearPass, STRICT_FITS, wordBuildRequestError, wordBuildState,
@@ -13,7 +13,7 @@ import {
  * judge model). It never talks to the learner: the verdict reaches the
  * tutor as facts.
  */
-const FALLBACK_MODEL = 'gemini-flash-latest';
+const FALLBACK_MODEL = 'smart';
 
 const fallbackSchema: Schema = {
   type: Type.OBJECT,

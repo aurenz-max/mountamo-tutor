@@ -37,8 +37,8 @@ const CASES = [
     objectiveText: 'Explain why plants need sunlight and water to grow', intent: 'The child sees a plant in a situation and says why it is growing well or poorly.' },
 ].filter((c) => !ONLY || ONLY.split(',').includes(c.id));
 const COUNT = 4;
-const AGENT_MODEL = arg('model', 'gemini-flash-latest');
-const JUDGE_MODEL = 'gemini-flash-latest';
+const AGENT_MODEL = arg('model', 'smart');
+const JUDGE_MODEL = 'smart';
 const MAX_TURNS = 8;
 
 const root = process.cwd();
@@ -51,9 +51,9 @@ const L = '/src/components/lumina';
 let results = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import(`${L}/service/geminiClient.ts`);
+  const { ai } = await loader.import(`${L}/service/aiClient.ts`);
   const { withSpendSource } = await loader.import(`${L}/service/spend/spendMeter.ts`);
-  const gen = await loader.import(`${L}/service/direct-instruction/gemini-di-spoken-practice.ts`);
+  const gen = await loader.import(`${L}/service/direct-instruction/generate-di-spoken-practice.ts`);
   const script = await loader.import(`${L}/primitives/visual-primitives/direct-instruction/diSpokenPracticeScript.ts`);
   const { Type } = await import('./lib/ai.mjs');
 
@@ -162,8 +162,8 @@ For each item answer pass=true only if ALL hold: (1) the idea is factually true 
 
   const ledger = () => {
     const d = new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10);
-    const f = join(root, '..', '.gemini-spend', `${d}.jsonl`);
-    const alt = join(root, '.gemini-spend', `${d}.jsonl`);
+    const f = join(root, '..', '.ai-spend', `${d}.jsonl`);
+    const alt = join(root, '.ai-spend', `${d}.jsonl`);
     const file = existsSync(f) ? f : alt;
     return existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
   };

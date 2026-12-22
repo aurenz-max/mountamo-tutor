@@ -65,7 +65,7 @@ export interface PackageResponse {
 export class ContentPackageAPI {
   private baseUrl: string;
 
-  constructor(baseUrl: string = '/api/gemini') {
+  constructor(baseUrl: string = '/api/ai') {
     this.baseUrl = baseUrl;
   }
 

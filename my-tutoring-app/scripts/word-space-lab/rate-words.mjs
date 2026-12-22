@@ -14,7 +14,7 @@ import { loadLexicon, harvestRepoPictures } from './lexicon.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', '..');
-const MODEL = 'gemini-flash-lite-latest';
+const MODEL = 'fast';
 const OUT = path.join(HERE, '.cache', 'ratings.json');
 const limitArg = process.argv.indexOf('--limit');
 const LIMIT = limitArg > 0 ? Number(process.argv[limitArg + 1]) : Infinity;

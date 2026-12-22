@@ -20,7 +20,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = file && readFileSync(file, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -37,7 +37,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateNumberLine } = await loader.import('/src/components/lumina/service/math/gemini-number-line.ts');
+  const { generateNumberLine } = await loader.import('/src/components/lumina/service/math/generate-number-line.ts');
   const hopsMod = await loader.import('/src/components/lumina/primitives/visual-primitives/math/numberLineBuildHops.ts');
   const { validateNumberLineData } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/numberLine.boss.ts');
   const { numberLineOracle } = await loader.import('/src/components/lumina/service/qa/oracles/number-line.ts');
@@ -85,7 +85,7 @@ try {
   const watchAt = process.argv.indexOf('--watch');
   if (watchAt > 0) {
     const { readdirSync } = await import('node:fs');
-    const { watchBuild } = await loader.import('/src/components/lumina/service/build-layer/gemini-build-watch.ts');
+    const { watchBuild } = await loader.import('/src/components/lumina/service/build-layer/generate-build-watch.ts');
     const picDir = process.argv[watchAt + 1];
     const banned = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|few|many|both|several|done|ready|complete|correct|wrong|right)\b/i;
     const watched = [];

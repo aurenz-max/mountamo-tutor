@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 
 # ------------------------------------------------------------------ #
-#  Subskill preview (what Gemini generates)
+#  Subskill preview (what the model generates)
 # ------------------------------------------------------------------ #
 
 class GeneratedSubskill(BaseModel):
@@ -104,7 +104,7 @@ class AuthorUnitRequest(BaseModel):
     unit_order: int = 1
     strand: Optional[str] = None          # Cross-grade theme id from app/models/strands.py (e.g. "FRACTIONS")
     prd_context: str                      # The PRD's skill/primitive mapping table
-    custom_instructions: Optional[str] = None  # Your notes to Gemini (iterate, adjust, focus areas)
+    custom_instructions: Optional[str] = None  # Your notes to the model (iterate, adjust, focus areas)
     num_skills: Optional[int] = None      # Hint for skill count
     num_subskills_per_skill: Optional[int] = None
 

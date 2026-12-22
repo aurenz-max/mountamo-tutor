@@ -1,7 +1,7 @@
 # Contract: interactive-book
 
 - **Derived:** 2026-09-28 · evidence window: birth + eval-modes 2026-07-14 + curriculum-fit 2026-07-14 + DI port live 2026-08-14/16 + Pip batch la-1-3 2026-09-14 + workspace rollout C3 live 2026-09-25 + named misses A5 + authored map (live backend, 2026-09-28) + git to f216cc3d
-- **Component:** `primitives/visual-primitives/literacy/InteractiveBook.tsx` (+ `interactiveBookDomain.ts`, `interactiveBookLevers.ts`) · **Generator:** `service/literacy/gemini-interactive-book.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(interactiveBookCard)`) · **Live wiring:** boss `interactiveBook.card.ts` + `interactiveBook.boss.ts` (`bossAdapter`, `bossJourney`; 2026-10-20)
+- **Component:** `primitives/visual-primitives/literacy/InteractiveBook.tsx` (+ `interactiveBookDomain.ts`, `interactiveBookLevers.ts`) · **Generator:** `service/literacy/generate-interactive-book.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(interactiveBookCard)`) · **Live wiring:** boss `interactiveBook.card.ts` + `interactiveBook.boss.ts` (`bossAdapter`, `bossJourney`; 2026-10-20)
 - **Status:** ACTIVE (no open conflicts)
 
 Derived as step 1 of handoff 22 L1 (`qa/live-runtime-handoffs/22-literacy-levers.md`), before
@@ -26,13 +26,13 @@ cvc-speller 2026-09-27). No census trace names this primitive; channel [1] is em
 ### R1 — The book is generated; every scored contract is derived from it · OBSERVED
 - **Property:** the manifest supplies no book text, answers, pages, image prompts or challenges. Gemini authors one nonfiction book (title, author, cover, pages with heading, caption, two paragraphs, two focus words); code derives every challenge from what is printed. Headings/captions are distinct and short. A malformed book is retried 3× then replaced by the validated fallback. Word difficulty comes from `raw.wordDifficulty` or grade (K easy, G2 hard, else medium); there is no `config.difficulty` tier ladder today.
 - **Demanded by:** every consumer (answer-leak architecture); eval modes.
-- **Evidence:** `gemini-interactive-book.ts:146-160,491-560`; catalog `constraints`; evalmodes report "Generator hardening".
+- **Evidence:** `generate-interactive-book.ts:146-160,491-560`; catalog `constraints`; evalmodes report "Generator hardening".
 - **Probe:** `GET /api/lumina/eval-test?componentId=interactive-book&evalMode=find-feature&grade=K` → one book, ≥3 pages, challenges only derived from printed parts.
 
 ### R2 — find-feature item set and option shape · OBSERVED
 - **Property:** a `find-feature` session is exactly the five derived items, each on its own view: title and author on the cover (parts = title, author), heading on page 1, caption on page 2, page number on page 3 (parts = heading, caption, `Page <n>`). `optionTexts` equals the view's printed parts, the target occurs exactly once, all distinct. Build gates (`itemFromChallenge`, shared by generator and component) drop any item whose feature text is > 40 chars, > 4 words, holds `"` `_` `.` `!` `?`, opens with a sentinel, or has fewer than 2 options. The mixed path alternates feature/read items, capped at 6.
 - **Demanded by:** eval mode `find-feature` (5/5 runtime pass); DI port build gates.
-- **Evidence:** `deriveFeatureChallenges`, `pageOptions`, `validateDerivedChallenges` (`gemini-interactive-book.ts:278-322,445-470`); `interactiveBookScript.ts:206-257`.
+- **Evidence:** `deriveFeatureChallenges`, `pageOptions`, `validateDerivedChallenges` (`generate-interactive-book.ts:278-322,445-470`); `interactiveBookScript.ts:206-257`.
 - **Probe:** eval-test `evalMode=find-feature` → 5 items, targets title/author/heading/caption/page-number, each target once in its options.
 
 ### R3 — Mode identity and answer modality · OBSERVED

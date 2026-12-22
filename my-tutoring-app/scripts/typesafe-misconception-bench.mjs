@@ -17,7 +17,7 @@
  *      fixed before running (fraction-bar, bar-model, counting-board,
  *      number-line, number-tracer, ten-frame; place-value/base-ten cases are
  *      authored here in the same convention and marked). Arms: the live
- *      planner (planLearningAdaptation, real Gemini) and TypeSafe (Choice over
+ *      planner (planLearningAdaptation, real the model) and TypeSafe (Choice over
  *      moves + abstain, plus `applies` and `reliable` Nouls).
  *
  * Every arm is scored by code. The report also carries precision-at-coverage
@@ -78,7 +78,7 @@ const curveRow = (label, curve) => `| ${label} | ${Object.values(curve).map(pct)
 const root = process.cwd();
 const server = await vite.createServer({ root, configFile: false, appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 const report = { probes: {}, startedAt: new Date().toISOString() };
-const md = [`# TypeSafe verify-and-gate bench — misconception loop`, ``, `TypeSafe ${TS_MODEL} · distiller/planner = production Gemini flash · ${new Date().toISOString().slice(0, 10)}`, ``];
+const md = [`# TypeSafe verify-and-gate bench — misconception loop`, ``, `TypeSafe ${TS_MODEL} · distiller/planner = production the model · ${new Date().toISOString().slice(0, 10)}`, ``];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { DIAGNOSIS_SCENARIOS } = await loader.import('/src/components/lumina/evaluation/diagnosis/scenarios.ts');
@@ -307,7 +307,7 @@ try {
       ['base-ten*', 'place-name', pv.baseTenTeaching, { grade: '4', mode: 'read_blocks', tier: 'medium', topic: 'Reading base-ten block mats' }, 'The student names the wrong position when asked which place a highlighted digit is in.', null],
     ].slice(0, LIMIT);
     console.error(`C: ${C_CASES.length} labeled planner cases`);
-    // planLearningAdaptation never throws: a Gemini ApiError comes back as null,
+    // planLearningAdaptation never throws: an AI ApiError comes back as null,
     // indistinguishable from a real abstain. Count its 'planner-failed' warnings
     // and retry a null once — a real abstain is null twice, a blip returns a move.
     let plannerFailedWarns = 0;
@@ -366,9 +366,9 @@ try {
     report.probes.C = { summary, rows: C };
     md.push(`## C. Planner applicability gate — ${ok.length} labeled cases (${pos.length} expect a move, ${neg.length} expect abstain)`, ``);
     md.push(`| arm | accuracy | move recall | abstain recall | ms |`, `|---|---|---|---|---|`);
-    md.push(`| live planner (Gemini flash, thinking low) | ${pct(summary.planner.accuracy)} | ${pct(summary.planner.moveRecall)} | ${pct(summary.planner.abstainRecall)} | ${Math.round(summary.planner.msMean)} |`);
+    md.push(`| live planner (the model, thinking low) | ${pct(summary.planner.accuracy)} | ${pct(summary.planner.moveRecall)} | ${pct(summary.planner.abstainRecall)} | ${Math.round(summary.planner.msMean)} |`);
     md.push(`| TypeSafe Choice over moves + abstain | ${pct(summary.typesafe.accuracy)} | ${pct(summary.typesafe.moveRecall)} | ${pct(summary.typesafe.abstainRecall)} | ${Math.round(summary.typesafe.msMean)} |`);
-    md.push(``, `Arms agree on ${pct(summary.agree)}; when they agree the decision is right ${pct(summary.agreePrecision)}. TypeSafe ${Math.round(summary.typesafe.tokensMean)} input tokens per case. Planner nulls retried once: ${summary.plannerRetried}; Gemini API failures warned during the run: ${summary.plannerFailedWarns}.`, ``);
+    md.push(``, `Arms agree on ${pct(summary.agree)}; when they agree the decision is right ${pct(summary.agreePrecision)}. TypeSafe ${Math.round(summary.typesafe.tokensMean)} input tokens per case. Planner nulls retried once: ${summary.plannerRetried}; AI API failures warned during the run: ${summary.plannerFailedWarns}.`, ``);
     md.push(`Gate view — of the ${summary.plannerActed} cases where the planner SELECTED a move (those change what the student gets), keep the top X% by TypeSafe score; share where the planner's move was the labeled one:`, ``);
     md.push(`| gate score | keep 50% | 70% | 80% | 90% | 100% |`, `|---|---|---|---|---|---|`);
     md.push(curveRow('TypeSafe choice confidence', summary.gateCurves.typesafeConfidence));

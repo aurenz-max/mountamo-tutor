@@ -21,7 +21,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 mkdirSync(out, { recursive: true });
 for (const folder of ['.raw/records', '.raw/packages', 'fixtures']) mkdirSync(join(out, folder), { recursive: true });
 const clean = text => String(text).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
@@ -35,7 +35,7 @@ const server = await vite.createServer({ configFile: false, root, logLevel: 'err
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
   // Instrument the shared client in this process only. No production source edits.
   for (const method of ['generateContent', 'generateContentStream']) {
     const original = ai.models[method].bind(ai.models);
@@ -63,8 +63,8 @@ try {
     };
   }
   const [{ generateExhibitManifestStreaming }, service, catalog, pkgMod, scorer, evaluator, flatten] = await Promise.all([
-    runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts'),
-    runner.import('/src/components/lumina/service/geminiService.ts'),
+    runner.import('/src/components/lumina/service/manifest/generate-manifest.ts'),
+    runner.import('/src/components/lumina/service/lessonService.ts'),
     runner.import('/src/components/lumina/service/manifest/catalog/index.ts'),
     runner.import('/src/components/lumina/service/qa/lessonBench/lessonPackage.ts'),
     runner.import('/src/components/lumina/service/qa/lessonBench/lessonBenchScorer.ts'),
@@ -72,7 +72,7 @@ try {
     runner.import('/src/components/lumina/service/manifest/flattenManifest.ts'),
   ]);
   const sourcePaths = ['scripts/lesson-planner-pair-ab.mjs', 'scripts/lib/lesson-planner-pairs.mjs', 'scripts/lib/lesson-planner-pilot.mjs', 'scripts/lib/lesson-planner-discovery.mjs', 'scripts/lib/lesson-planner-topic.mjs',
-    'src/components/lumina/service/manifest/gemini-manifest.ts', 'src/components/lumina/service/manifest/flattenManifest.ts', 'src/components/lumina/service/geminiService.ts', 'src/components/lumina/service/qa/lessonCoverage/evaluateLessonCoverage.ts'];
+    'src/components/lumina/service/manifest/generate-manifest.ts', 'src/components/lumina/service/manifest/flattenManifest.ts', 'src/components/lumina/service/lessonService.ts', 'src/components/lumina/service/qa/lessonCoverage/evaluateLessonCoverage.ts'];
   save(join(out, 'protocol.json'), { cases, repetitions: 2, grade: 'kindergarten', fixtureSource: 'curriculum-ab', catalogHash: hash(catalog.UNIVERSAL_CATALOG),
     sourceHashes: Object.fromEntries(sourcePaths.map(path => [path, hash(readFileSync(path, 'utf8'))])),
     caveats: ['Fixed objectives; topic-to-objective authoring not tested.', 'Both arms use the live production prompt, model settings and lesson structure; experimental replaces catalog with exact task bindings and skips the lesson mode resolver. Retrieval and joint selection change together; this does not isolate either effect.', 'Two concurrent lessons, per-lesson parallel hydration.', 'API transport timeout 120 seconds in both arms.', 'Coverage judge is blinded to arm, not a substitute for human review.'] });

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CelestialBody, ChatMessage } from '../types';
-import { getPlanetFact, chatWithPlanet } from '../services/geminiService';
+import { getPlanetFact, chatWithPlanet } from '../services/lessonService';
 import { X, MessageCircle, Info, Thermometer, Ruler, Clock, Orbit } from 'lucide-react';
 
 interface DetailPanelProps {

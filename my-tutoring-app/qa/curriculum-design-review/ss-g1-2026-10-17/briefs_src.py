@@ -60,7 +60,7 @@ Inspect current repository guidance (`/primitive`, the catalog, story-bridge and
 
 spatial-scene covers four of the six words: above, below, next to (identify, place) and between (place_between).
 
-Near and far are not supported. The supported word list is fixed in code (`service/math/spatial-scene/resolvePrepositionScope.ts:65-67`). Words outside it that a lesson names are logged as unsupported and dropped (`gemini-spatial-scene.ts:1336-1344`).
+Near and far are not supported. The supported word list is fixed in code (`service/math/spatial-scene/resolvePrepositionScope.ts:65-67`). Words outside it that a lesson names are logged as unsupported and dropped (`generate-spatial-scene.ts:1336-1344`).
 
 vocabulary-explorer accepts any words but shows text cards with no pictures, so it is not a substitute for the visual examples the objective asks for.
 
@@ -171,7 +171,7 @@ A misconception to catch: ordering by how important an event feels rather than b
 
 - Use a story child with stated ages, not the student's own life, for anything that earns credit. The student's own timeline can be an ungraded step.
 - Milestone ages vary across children (first steps, first word). Keep ages stated on each card, or use milestones with a fixed order (born before started school), so the key is not a developmental claim.
-- The current yearly mode prints the month in every card's description (`gemini-timeline-builder.ts:319`, TimelineBuilder.tsx:693-697). Decide on purpose whether the age is shown on the card.
+- The current yearly mode prints the month in every card's description (`generate-timeline-builder.ts:319`, TimelineBuilder.tsx:693-697). Decide on purpose whether the age is shown on the card.
 
 ## Handoff
 

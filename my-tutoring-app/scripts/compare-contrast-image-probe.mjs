@@ -2,7 +2,7 @@
 // names the distinguishing feature being compared?
 //
 // The reported failure: a "Pink Leaves vs. Green Leaves" comparison rendered a
-// mostly-green leaf on the pink side. Gemini image is faithful to its prompt, so
+// mostly-green leaf on the pink side. AI image is faithful to its prompt, so
 // the suspect is the imagePrompt the CONTENT generator writes, not the image call.
 //
 // Prints both entities' imagePrompt, and with --images also renders and saves the
@@ -22,7 +22,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (v) => String(v).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 const realLog = console.log;
@@ -39,8 +39,8 @@ const server = await vite.createServer({
 const report = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateCompareContrast } = await loader.import('/src/components/lumina/service/biology/gemini-compare-contrast.ts');
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { generateCompareContrast } = await loader.import('/src/components/lumina/service/biology/generate-compare-contrast.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
 
   const cases = [
     ['pink-vs-green-leaves', 'Pink Leaves', 'Green Leaves', '3-5', 'Compare why some leaves look pink and others look green'],
@@ -60,7 +60,7 @@ try {
     if (WITH_IMAGES) {
       for (const key of ['entityA', 'entityB']) {
         const res = await ai.models.generateContent({
-          model: 'gemini-3.1-flash-lite-image',
+          model: 'image',
           contents: { parts: [{ text: data[key].imagePrompt }] },
           config: { imageConfig: { aspectRatio: '1:1' } },
         });

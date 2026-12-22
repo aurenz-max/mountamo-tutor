@@ -10,7 +10,7 @@
  */
 
 import { Type, Schema } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import type {
   ThemeRubricCriterion,
   ThemeRubricVerdict,
@@ -103,7 +103,7 @@ IMPORTANT:
 - Don't score criteria the student wasn't expected to satisfy. There are exactly ${rubric.length} criteria; only fill criterion0..criterion${rubric.length - 1}.`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: judgePrompt,
     config: {
       responseMimeType: 'application/json',

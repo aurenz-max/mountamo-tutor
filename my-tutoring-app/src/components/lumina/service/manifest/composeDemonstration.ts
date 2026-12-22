@@ -12,14 +12,14 @@
  * diagnosis, so the tutor can teach the step in words.
  */
 import { Type, type Schema, ThinkingLevel } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import {
   DEMO_MENU, DEMO_OPERATIONS, DEMO_PIECES, buildDemonstration, demoRefusal, repairScript,
   type Demonstration, type DemoScript,
 } from '../../components/live-activity/demo/demoContract';
 import { describeEvidence, type DemonstrationEvidence } from '../../components/live-activity/demo/demonstrationEvidence';
 
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 const OPERATIONS = Array.from(new Set(Object.values(DEMO_OPERATIONS).flat()));
 
 /** The lesson facts a demonstration is authored against, beyond what the runtime snapshot carries. */

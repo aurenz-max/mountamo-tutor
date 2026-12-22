@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mulberry32, tierPick } from './pick';
 import { PAIR_BETA, cvcScope, cvcSpellerSpace, middleVowelLetter, pairKey, wordSortPair, wordSortSpace } from './cvcSpellerSpaces';
 import { cvcUsableLetters, isCvcSpelling, type LetterGroup } from '../literacy/letterGroups';
-import { enforceCvcScopeAndVariety } from '../literacy/gemini-cvc-speller';
+import { enforceCvcScopeAndVariety } from '../literacy/generate-cvc-speller';
 import type { SupportTier } from '../generation/generationContext';
 
 const TIERS: SupportTier[] = ['easy', 'medium', 'hard'];

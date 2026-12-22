@@ -1,19 +1,19 @@
 /**
  * Eval Mode Schema Constraints
  *
- * Shared utilities for constraining Gemini schemas and prompts based on
+ * Shared utilities for constraining AI schemas and prompts based on
  * target eval modes from the IRT calibration system.
  *
- * Instead of asking Gemini via prompt to only generate certain challenge types
+ * Instead of asking the model via prompt to only generate certain challenge types
  * (which it ignores ~30% of the time), these utilities:
- * 1. Narrow the schema `enum` so Gemini *cannot* output disallowed types
+ * 1. Narrow the schema `enum` so the model *cannot* output disallowed types
  * 2. Strip irrelevant challenge-type docs from the prompt (fewer tokens, less confusion)
  * 3. Read challenge type lists from the catalog's EvalModeDefinition (single source of truth)
  */
 
 import { Schema, Type } from '../aiProvider/aiTypes';
 import { getComponentById } from '../manifest/catalog';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import type { EvalModeDefinition } from '../../types';
 
 // ---------------------------------------------------------------------------
@@ -33,7 +33,7 @@ export interface EvalModeConstraint {
  * Per-challenge-type documentation fragment.
  * Each generator defines these for its own domain.
  *
- * `promptDoc` is the text injected into the Gemini prompt for that type.
+ * `promptDoc` is the text injected into the AI prompt for that type.
  * `schemaDescription` is a concise label used in the schema's type field.
  */
 export interface ChallengeTypeDoc {
@@ -167,7 +167,7 @@ export function constrainChallengeTypeEnum(
 
 /**
  * Deep-clone a schema and constrain a numeric field's range with
- * `minimum`/`maximum` (Gemini structured output honors both). The schema-level
+ * `minimum`/`maximum` (AI structured output honors both). The schema-level
  * twin of constrainChallengeTypeEnum: out-of-range values become
  * unrepresentable instead of merely discouraged in the prompt.
  *
@@ -356,7 +356,7 @@ Return the subset of mode keys whose skill the intent calls for:
 
   try {
     const result = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: prompt,
       config: { responseMimeType: 'application/json', responseSchema: schema },
     });

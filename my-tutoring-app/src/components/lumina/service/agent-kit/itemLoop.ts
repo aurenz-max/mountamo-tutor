@@ -14,7 +14,7 @@
  * Any agent primitive whose items are surface items runs this; it supplies the prompt and the lesson, never a loop.
  */
 import type { Content, Part } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { priceCall } from '../spend/spendMeter';
 import { startTrace, tallyDisplays, type KitTrace, type RunRecord } from './trace';
 import { ALL_DISPLAYS, displayMenu, displayPrompt, displayText, readDisplay, sameState, withHighlight, type Display } from './displays';

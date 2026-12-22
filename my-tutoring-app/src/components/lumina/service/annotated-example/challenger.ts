@@ -26,7 +26,7 @@
  */
 
 import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { geometrySummary } from '../../primitives/annotated-example/geometryFigure';
 import { chemSummary } from '../../primitives/annotated-example/chemFigure';
 import type { Inset } from '../../types';
@@ -43,7 +43,7 @@ import type {
 
 // ── Schema ───────────────────────────────────────────────────────────
 //
-// Single flat shape with a `kind` discriminator. Gemini schemas don't
+// Single flat shape with a `kind` discriminator. AI schemas don't
 // express discriminated unions cleanly, so kind-specific fields are
 // `nullable: true` and the merge step enforces shape per kind.
 
@@ -569,7 +569,7 @@ export async function assignChallenges(input: ChallengerInput): Promise<Challeng
   let response;
   try {
     response = await ai.models.generateContent({
-      model: 'gemini-flash-latest',
+      model: 'smart',
       contents: buildChallengerPrompt(input, summaries),
       config: {
         thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },

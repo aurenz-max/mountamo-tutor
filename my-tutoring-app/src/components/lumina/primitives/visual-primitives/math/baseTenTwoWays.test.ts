@@ -8,7 +8,7 @@ import { BASE_TEN_LEVERS, baseTenLeverContext, smallerTwoWaysNumber, startLevers
   from './baseTenLevers';
 import type { BaseTenClickItem } from './baseTenWorkspace';
 import { describeTwoWaysCheck, sameWay, twoWaysInstruction, twoWaysMiss, twoWaysScene } from './baseTenWorkspace';
-import { normalizeTwoWaysTargets } from '../../../service/math/gemini-base-ten-blocks';
+import { normalizeTwoWaysTargets } from '../../../service/math/generate-base-ten-blocks';
 import type { BaseTenBlocksChallenge } from './BaseTenBlocks';
 import { MATH_CATALOG } from '../../../service/manifest/catalog/math';
 

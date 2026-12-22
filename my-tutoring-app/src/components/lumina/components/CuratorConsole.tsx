@@ -10,7 +10,7 @@
  * so the buttons adapt as the student works — generative-feeling without free
  * LLM generation.
  *
- * Tapping a button drives the existing lesson-mode Gemini Live session:
+ * Tapping a button drives the existing lesson-mode Live voice session:
  *   - kind 'hint'  → requestHint(level)  (tiered scaffold)
  *   - otherwise    → sendText(prompt)    (student-voiced; the AI speaks back)
  *

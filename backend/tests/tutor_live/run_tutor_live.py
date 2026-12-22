@@ -1875,7 +1875,7 @@ def build_lesson_curiosity_journey(_live: Dict[str, Any], grade: str) -> Dict[st
 #   $env:ENVIRONMENT='dev'; $env:LUMINA_FAULT_DROP_S='5'; uvicorn app.main:app
 #
 # The [PRIMITIVE SWITCH] cue arms the drop; ~5s later the receive loop
-# raises, driving the REAL resume path (gemini-error → will_resume →
+# raises, driving the REAL resume path (ai-error → will_resume →
 # transparent reconnect). Post-fix the tutor must CONTINUE — no re-greeting,
 # no "which part do you want to explore", no "(not set)". require_events pins
 # non-vacuity: a run where no resume actually happened FAILS.

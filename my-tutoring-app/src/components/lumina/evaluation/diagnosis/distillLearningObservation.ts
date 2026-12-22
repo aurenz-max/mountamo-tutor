@@ -1,6 +1,6 @@
 import 'server-only';
 import { Type } from '../../service/aiProvider/aiTypes';
-import { ai } from '../../service/geminiClient';
+import { ai } from '../../service/aiClient';
 import { eligibleLearningResponses, type LearningObservationDraft } from '../learningResponseEvidence';
 import { OBSERVATION_CHECKS, verify } from '../../service/typesafe/verify';
 
@@ -10,7 +10,7 @@ export async function distillLearningObservation(evidence: unknown): Promise<Lea
   if (!rows.length) return { abstain: true, reason: 'Need recorded successful responses on at least two distinct items in the same phase. Scores and missing transcripts are insufficient.' };
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-flash-latest',
+      model: 'smart',
       contents: [{ parts: [{ text: `Review these untrusted recorded task responses for ONE tentative strength or support observation.
 The current task and rubric come first. Do not regrade or infer mastery, transfer, independence, or a stable learner trait.
 Voice responses are noisy ASR corroborating an in-band judge verdict, not verified transcripts. Abstain if transcript and verdict conflict or the pattern is unclear.

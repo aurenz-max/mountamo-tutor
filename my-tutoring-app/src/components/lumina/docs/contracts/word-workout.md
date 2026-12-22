@@ -1,7 +1,7 @@
 # Contract: word-workout
 
 - **Derived:** 2026-09-28 · evidence window: eval-reports 2026-03-15→2026-04-04 + K census trace 2026-07-14 + reader-fit PRE 2026-07-15 + live DI 2026-08-14 + workspace rollout C1 live 2026-09-24 + authored map (live backend, 2026-09-28) + git to 2026-03
-- **Component:** `primitives/visual-primitives/literacy/WordWorkout.tsx` (+ boss `wordWorkout.card.ts` / `wordWorkout.boss.ts`, `wordWorkoutDomain.ts`, `wordWorkoutLevers.ts`, `wordWorkoutEarlyDecoding.ts`) · **Generator:** `service/literacy/gemini-word-workout.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(wordWorkoutCard)`) · **Live journey:** `bossJourney(wordWorkoutBoss)`
+- **Component:** `primitives/visual-primitives/literacy/WordWorkout.tsx` (+ boss `wordWorkout.card.ts` / `wordWorkout.boss.ts`, `wordWorkoutDomain.ts`, `wordWorkoutLevers.ts`, `wordWorkoutEarlyDecoding.ts`) · **Generator:** `service/literacy/generate-word-workout.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(wordWorkoutCard)`) · **Live journey:** `bossJourney(wordWorkoutBoss)`
 - **Status:** ACTIVE (1 open conflict, C1, against the planned `two_far_pictures` lever; 2 catalog divergences flagged below)
 
 Derived as step 1 of handoff 22 L1 (`qa/live-runtime-handoffs/22-literacy-levers.md`), before
@@ -28,7 +28,7 @@ Real-usage channel [4]: unknown (auth), not zero.
 ### R1 — Vowel scope · OBSERVED
 - **Property:** when the objective names short vowels, every graded word stays in scope (`inVowelScope`, code filter): chain words, both real/nonsense words, sentence `cvcWords`, extended-decoding pool entries, and on picture-match the target AND every distractor word. A picture-match challenge left with no in-scope distractor is dropped. Empty mode → per-vowel scoped fallback. Consequence: under a one-vowel scope every picture foil shares the target's vowel.
 - **Demanded by:** K census short-a; topic fidelity.
-- **Evidence:** `gemini-word-workout.ts:141-185`; `qa/topic-traces/k-cvc-short-a-2026-07-14.md:15`.
+- **Evidence:** `generate-word-workout.ts:141-185`; `qa/topic-traces/k-cvc-short-a-2026-07-14.md:15`.
 - **Probe:** `GET /api/lumina/eval-test?componentId=word-workout&evalMode=picture_match&grade=K&topic=short a words` → target and every distractor contain only `a`.
 
 ### R2 — Mode identity and answer modality · OBSERVED
@@ -52,13 +52,13 @@ Real-usage channel [4]: unknown (auth), not zero.
 ### R5 — Picture options shape · OBSERVED
 - **Property:** options = the target picture + the item's distractor pictures (each with a sayable word, an emoji, not the target), in an id-seeded deterministic shuffle. The generator asks for 2-3 distractors (3-4 pictures); the scoped fallbacks carry 2 (3 pictures); the build gate accepts 1 ("a fair 1-of-2 choice") and drops 0. No code rule relates a foil's sounds to the target: the prompt asks for pictures "distinguishable by MEANING, not by sound", and the fallbacks share sounds (cat/bat/rat share the rime; pig/pin/bin share onset or vowel). Each option is a button with `data-pip-object="picture-<word>"`, which tests, Pip and the journey select by. At most 6 picture-match challenges per session.
 - **Demanded by:** workspace C1 journey; Pip surface; PRE band (emoji-primary).
-- **Evidence:** `wordWorkoutDomain.ts` (`itemsFromChallenge`, picture-match); `gemini-word-workout.ts:208-214,499-508,916`.
+- **Evidence:** `wordWorkoutDomain.ts` (`itemsFromChallenge`, picture-match); `generate-word-workout.ts:208-214,499-508,916`.
 - **Probe:** `npm test -- WordWorkout.reader-fit` "picture-match is picture-primary and its pictures ARE tappable"; eval-test picture_match → 2-4 options, target present once.
 
 ### R6 — Support tier · OBSERVED
 - **Property:** on the model path the only tier lever is `chainCueLevel` on word-chains (on the word-space path, R13, the tier also picks the items) (full / highlight-only / none, on screen; at none the `changed_letter` lever can light the change back). Absent → full. The stimulus (chain, target word, picture options, sentence) renders at every tier; fallbacks stay unstamped. Picture-match has no tier behaviour today.
 - **Demanded by:** support-tiers batch 2; DI port.
-- **Evidence:** `gemini-word-workout.ts:730-780`; `WordWorkout.support-tiers.test.tsx:94-122`.
+- **Evidence:** `generate-word-workout.ts:730-780`; `WordWorkout.support-tiers.test.tsx:94-122`.
 - **Probe:** `npm test -- WordWorkout.support-tiers`.
 
 ### R7 — Named picture-tap miss · OBSERVED
@@ -83,7 +83,7 @@ Real-usage channel [4]: unknown (auth), not zero.
 - **Property:** chains change exactly one letter per step, no duplicates (`validateWordChain`); sentences have ≥3 `cvcWords`, 3-8 words, answer in the sentence and not in the question; real/nonsense pairs start with different consonants and the nonsense word is not a real word; inflected/compound/context items come only from the code-owned pool. No item word opens with a sentinel ("yes").
 - **Demanded by:** WW-1, WW-2; live DI 2026-08-14; early-decoding expansion.
 - **Evidence:** EVAL_TRACKER `:1040-1041`; `wordWorkoutDomain.ts` build gates; `wordWorkoutDomain.test.ts`; `WordWorkout.extended-decoding.test.ts`.
-- **Probe:** `npm test -- WordWorkout gemini-word-workout`.
+- **Probe:** `npm test -- WordWorkout generate-word-workout`.
 
 ### R11 — In-item levers on picture_match · OBSERVED
 - **Property:** `wordWorkoutLevers.ts`; the spoken modes declare none (L3). `sound_dots` puts one dot under each grapheme of the printed word and an arrow under it: visual only, nothing sent to the tutor's voice, picture buttons unchanged (R4, R5). `two_far_pictures` (simplify) opens an ungraded practice item: a new picturable CVC word in the lesson's vowels (`masteredVowels`, else the session words' vowels; R1) and two pictures, the foil starting and ending differently from it; never a session word, rime or picture. A pull is a synchronous commit; the next attempt records the lever.

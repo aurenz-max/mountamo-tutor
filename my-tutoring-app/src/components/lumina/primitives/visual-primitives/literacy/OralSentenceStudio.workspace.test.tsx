@@ -15,7 +15,7 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../compo
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
-import { ORAL_SENTENCE_STUDIO_FALLBACKS } from '../../../service/literacy/gemini-oral-sentence-studio';
+import { ORAL_SENTENCE_STUDIO_FALLBACKS } from '../../../service/literacy/generate-oral-sentence-studio';
 import { spokenKeyText } from '../../../components/live-activity/spokenKey';
 import { wordItemsOf, oralSentenceKey } from './oralSentenceStudioDomain';
 

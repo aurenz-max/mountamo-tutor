@@ -3,7 +3,7 @@ name: canvas-primitive
 description: >-
   Author, polish, extend, check and promote a canvas: a small HTML+JS program a child operates (drag, place, connect,
   set, run), hosted by the `agent-canvas` primitive in a sandboxed frame with Check, sounds, the live tutor's scene and
-  the evaluation record already wired. Two authors write to one spec and pass one gate: Gemini in the app (live,
+  the evaluation record already wired. Two authors write to one spec and pass one gate: the model in the app (live,
   `authorCanvas`) and Claude Code (this skill). Use to turn a saved canvas run into a spec, to add 3-5 problems to one
   program through its params, to fix a canvas that leaks the answer or gives its own verdict, to write a new canvas for
   an objective no primitive fits, or to decide whether a canvas should become a native primitive. Not for the host
@@ -13,8 +13,8 @@ description: >-
 
 # Canvas primitives
 
-> **Paid Gemini runs are the user's.** Live sessions and tutor replays are hook-blocked. `canvas-check` and
-> `canvas-payload` call no model. `canvas-author` and the tester's Author button call Gemini (about $0.05-0.20 a run,
+> **Paid AI runs are the user's.** Live sessions and tutor replays are hook-blocked. `canvas-check` and
+> `canvas-payload` call no model. `canvas-author` and the tester's Author button call the model (about $0.05-0.20 a run,
 > metered against the daily cap): report the spend.
 
 ## What this is (USER 2026-11-10)
@@ -28,9 +28,9 @@ The value is the harness and the bar, not any one canvas:
 
 - **One spec.** A folder with `program.tsx` and `spec.json` (problems, each with params, ask, goal, proof, miss).
 - **One gate.** `scripts/canvas-check.mjs` plays every problem in headless Chromium with real input. No author is
-  trusted: Gemini's run, Claude's edit and a person's edit all pass the same plays.
-- **Two authors.** Gemini writes a canvas live from an objective (discovery, 1-4 min). Claude Code writes or polishes
-  one from the same contract (this skill). A saved Gemini run is the first draft of a spec.
+  trusted: the model's run, Claude's edit and a person's edit all pass the same plays.
+- **Two authors.** The model writes a canvas live from an objective (discovery, 1-4 min). Claude Code writes or polishes
+  one from the same contract (this skill). A saved AI run is the first draft of a spec.
 - **One host.** `core/agent-canvas/` renders any spec that passed. Nothing in it names a canvas.
 
 A canvas with no eval-mode ladder is correct (USER 11-10): the mode `canvas` is the capability. Difficulty is carried
@@ -65,7 +65,7 @@ The host owns: prompt (`ask`), Check, verdict, Try again, Start over, sounds, tu
 line and text colours, dashed drop places, emoji objects, a caption that only says how to work the controls, no
 button row, no readout of the checked quantity), `CANVAS_MANIPULATIVES` (USER 11-28: how counters, ten frames, base
 ten blocks, number lines, clocks, coins, arrays, graphs and fraction shapes are drawn, and that a counted amount is
-drawn as that many things, never a number in a box) and `CANVAS_EXAMPLE`. Gemini reads all three in its prompt; read them before writing or polishing a program, so
+drawn as that many things, never a number in a box) and `CANVAS_EXAMPLE`. The model reads all three in its prompt; read them before writing or polishing a program, so
 both authors draw one world. A convention that is missing is added to that file as prose, never as a component the
 program must use. `styleNotes` reports misses as `style:` advisories in `canvas-check` and in the author's
 write result. Do not restyle a canvas the user approved to meet it.
@@ -79,7 +79,7 @@ Two idioms that bite: draw repeated parts with render functions (`{pile(i)}`), n
 Code-checked by `canvas-check` (blocking): compiles; runs clean; goal false at rest; scene reported; the proof ends
 with the goal met; the miss ends with it unmet; every param key is read by the source; no two problems share a first
 screen; each problem has its own ask; a said answer (`lumina.answer`) is one sayable value, reported at rest, unchanged
-after the proof and the miss, not said by the ask, with well-formed misrules (`canvasSpoken.ts`, shared with the Gemini
+after the proof and the miss, not said by the ask, with well-formed misrules (`canvasSpoken.ts`, shared with the model
 author). A spec with a `rule` (a DI canvas, `qa/canvas/DI_CANVAS_ROADMAP.md`) also needs 5 or more problems, a misrule on at least 3, and no answer three times in a row (`ruleIssues`). The check prints `said or shown: <value>` or `shown only` per problem. Advisory: a scene key that reads as a verdict (`isGoalMet`, `correct`).
 
 Read by the author from the screenshots in `specs/<id>/plays/` (not code-checkable, so do it every time):
@@ -115,7 +115,7 @@ Read by the author from the screenshots in `specs/<id>/plays/` (not code-checkab
 
 ### 1. Get a first draft
 
-- **From Gemini (discovery):** dev panel "Canvas (agent)" → Author, or
+- **From the model (discovery):** dev panel "Canvas (agent)" → Author, or
   `node scripts/canvas-author.mjs --topic="..." --grade="grade 4" --objective="..."`. The run saves to
   `qa/canvas/<stamp>-<slug>.json`. The user plays it in the tester and says which ones are worth a spec.
 - **From Claude (no model call):** write `qa/canvas/specs/<id>/program.tsx` and `spec.json` directly against the
@@ -290,7 +290,7 @@ returns the lesson for a matching objective and an error naming the library for 
 | Piece | State |
 |---|---|
 | Host primitive, frame, sounds, tutor scene, evaluation record | Built (`core/agent-canvas/`, `agent-kit/canvas/CanvasFrame.tsx`) |
-| Gemini author with its own plays | Built (`agent-kit/canvas/canvasAuthor.ts`) |
+| AI author with its own plays | Built (`agent-kit/canvas/canvasAuthor.ts`) |
 | Spec folder, the shared gate, several problems on one program | Built 11-10 (`scripts/canvas-check.mjs`, `canvasLesson` `problems`) |
 | Pilot spec | `qa/canvas/specs/slope-two-points/` (4 problems; user play owed) |
 | Library served to lessons: the generator picks a library canvas for the objective (one flash-lite call) and builds the lesson with no browser; live authoring only with `LUMINA_CANVAS_LIVE=1` | Built 11-10 (`service/core/agent-canvas/agent-canvas.ts`, `library/`) |
@@ -298,9 +298,9 @@ returns the lesson for a matching objective and an error naming the library for 
 | One page shared by all problems of a lesson | Built 11-10 (`AgentCanvasData.page`, `canvasPage`) |
 | A pool larger than a lesson shows, so two lessons differ | NOT built: a lesson shows the first five problems in order |
 | The page builder reads React and KaTeX from `node_modules` at run time | Works on the dev host; not checked on a production build |
-| The Gemini author writing several problems itself (`add_problems`) | NOT built; the check is ready for it |
+| The AI author writing several problems itself (`add_problems`) | NOT built; the check is ready for it |
 | A blind look at the screen after the wrong attempt | NOT built; the author reads the miss screenshot by hand (bar 2 and 3) |
-| Levers, per-problem difficulty, explain items, Apply practice specs | Built 11-23 (stage 4b, `canvasPractice.ts`); 2 specs use them, tutor play owed. The Gemini author writes none of them yet |
+| Levers, per-problem difficulty, explain items, Apply practice specs | Built 11-23 (stage 4b, `canvasPractice.ts`); 2 specs use them, tutor play owed. The AI author writes none of them yet |
 | The child's voice in a canvas (loudness and heard words), Buddy, the sound and beat kit | Built 12-12 (`gen-display/sdkSource.ts`, `agent-kit/canvas/canvasVoice.ts`, `core/agent-canvas/LessonVoiceBridge.tsx`); 3 demo specs pass the gate. The loudness scale was set from the lesson's mic constants, not a child at a mic: a real play owed |
 | Drag and drop for young hands, finger drawing with shape reading, stacking blocks; the gate's `draw` step | Built 12-12 (`gen-display/sdkSource.ts`, `kitShapes.test.ts`); 3 demo specs pass the gate |
 | Pulse choosing a canvas by its problems' difficulty | NOT built: the bands are in the index and the record; nothing selects on them. A lesson passes `config.difficulty`, which only matters past 5 built problems |

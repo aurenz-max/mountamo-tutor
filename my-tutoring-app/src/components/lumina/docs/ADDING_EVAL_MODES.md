@@ -506,7 +506,7 @@ export interface EvalModeResolution {
 | File | What to look at |
 |------|----------------|
 | [catalog/math.ts](../service/manifest/catalog/math.ts) (search `id: 'ten-frame'`) | `evalModes` array (`operate` → `['add','subtract']` shows the union case) |
-| [gemini-ten-frame.ts](../service/math/gemini-ten-frame.ts) | `CHALLENGE_TYPE_DOCS`, `resolveEvalModes()`, `constrainChallengeTypeEnum()`, `buildModeConstraintSection()`, `resolveSupportStructure()` (single-mode tier) |
+| [generate-ten-frame.ts](../service/math/generate-ten-frame.ts) | `CHALLENGE_TYPE_DOCS`, `resolveEvalModes()`, `constrainChallengeTypeEnum()`, `buildModeConstraintSection()`, `resolveSupportStructure()` (single-mode tier) |
 | [evalMode/index.ts](../service/evalMode/index.ts) | `resolveEvalModes`, `buildModeConstraintSection`, `EvalModeResolution` |
 | [types.ts](../types.ts) (search `EvalModeDefinition`) | Type definitions |
 

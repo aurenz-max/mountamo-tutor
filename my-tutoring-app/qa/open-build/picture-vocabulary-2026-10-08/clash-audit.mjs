@@ -1,5 +1,5 @@
 // Authoring-time audit of the picture-vocabulary pair_build table (picturePairBuild.ts). Every UNLISTED pair of pictures
-// of one relation (opposites; goes together) is shown to gemini-flash-latest as emoji + spoken name, three times, and it
+// of one relation (opposites; goes together) is shown to smart as emoji + spoken name, three times, and it
 // says whether a kindergarten teacher would accept the two as opposites / as going together. A pair accepted 2+ of 3
 // times is a clash candidate: it must never share a board (CLASH / KIND_CLASH in picturePairBuild.ts). The model never
 // judges a child; this only checks the code-owned table. Writes clash-audit.json beside this file.
@@ -30,7 +30,7 @@ try {
       + 'or lives in or needs the other, found together)? Two things that are only the same kind of thing (two clothes, '
       + 'two foods, two animals) do NOT count.',
   };
-  const out = { generatedAt: new Date().toISOString(), model: 'gemini-flash-latest', runs: 3, relations: {} };
+  const out = { generatedAt: new Date().toISOString(), model: 'smart', runs: 3, relations: {} };
   for (const relation of ['opposite', 'goes_with']) {
     const pics = T.PAIR_PICTURES.filter(p => p.relation === relation);
     const pairs = [];
@@ -44,7 +44,7 @@ try {
     let answered = 0;
     const ask = async (batch) => {
       const list = batch.map((p, k) => `${k}. ${p.a.emoji} "${p.a.word}" and ${p.b.emoji} "${p.b.word}"`).join('\n');
-      const res = await ai.models.generateContent({ model: 'gemini-flash-latest',
+      const res = await ai.models.generateContent({ model: 'smart',
         contents: `${QUESTION[relation]} Each picture is shown as an emoji and its spoken name. Answer for every line.\n${list}`,
         config: { responseMimeType: 'application/json', responseSchema: { type: Type.ARRAY, items: { type: Type.OBJECT,
           properties: { index: { type: Type.INTEGER }, accept: { type: Type.BOOLEAN } }, required: ['index', 'accept'] } } } });

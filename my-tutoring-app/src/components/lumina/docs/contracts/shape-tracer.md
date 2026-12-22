@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (W1 workspace binding, C11). Not a full `/primitive-contract` census: it records what the
   binding relies on and the requirements already in the code.
 - **Component:** `primitives/visual-primitives/math/ShapeTracer.tsx` · **Domain:** `shapeTracerWorkspace.ts` ·
-  **Generator:** `service/math/gemini-shape-tracer.ts` · **Boss:** `shapeTracer.card.ts` + `shapeTracer.boss.ts` (levers: `SHAPE_TRACER_LEVERS`)
+  **Generator:** `service/math/generate-shape-tracer.ts` · **Boss:** `shapeTracer.card.ts` + `shapeTracer.boss.ts` (levers: `SHAPE_TRACER_LEVERS`)
 - **Modes (4):** `trace`, `connect_dots`, `complete`, `draw_from_description`.
 
 ## Requirements

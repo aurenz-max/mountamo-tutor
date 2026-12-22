@@ -1,4 +1,4 @@
-// spelling-pattern-explorer: real production generation (pattern_build, code-owned asks; classic modes, one Gemini call
+// spelling-pattern-explorer: real production generation (pattern_build, code-owned asks; classic modes, one AI call
 // each), checked by the oracle, the live adapter and the build's own check; then a labelled set of made words through
 // the real build check (code) and the real word judge (judgeWordBuild, only: 'real_word').
 // Usage: node scripts/spelling-pattern-explorer-probe.mjs --run [--payloads] [--judge]
@@ -22,7 +22,7 @@ for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean
     if (m && !process.env[key]) process.env[key] = m[1].trim().replace(/^["']|["']$/g, '');
   }
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
 const secrets = [process.env.OPENAI_API_KEY, process.env.TYPESAFE_API_KEY].filter(Boolean);
 const redact = s => secrets.reduce((t, k) => t.replaceAll(k, '[REDACTED]'), s);
 const log = (...a) => process.stdout.write(redact(format(...a)) + '\n');
@@ -73,7 +73,7 @@ const LABELLED = [
 
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateSpellingPatternExplorer } = await loader.import('/src/components/lumina/service/literacy/gemini-spelling-pattern-explorer.ts');
+  const { generateSpellingPatternExplorer } = await loader.import('/src/components/lumina/service/literacy/generate-spelling-pattern-explorer.ts');
   const { spellingPatternExplorerOracle } = await loader.import('/src/components/lumina/service/qa/oracles/spelling-pattern-explorer.ts');
   const { validateSpellingPatternExplorerData } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/spellingPatternExplorer.boss.ts');
   const lb = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/letterBuild.ts');

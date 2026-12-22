@@ -8,7 +8,7 @@ description: >-
   (/primitive add-tutoring-scaffold first) or voice answer capture alone (/primitive add-voice-control).
 ---
 
-> **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
+> **Paid AI runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
 
 # Add the DI Judged Loop to a Primitive
 
@@ -128,7 +128,7 @@ about**.
 phoneme-explorer truncated at `maxOutputTokens: 4096` — the widest schema in the family died
 mid-object, `JSON.parse` failed, and a hardcoded fallback **shipped silently, graded as
 success**. ⚠️ **Then word-builder proved the fix is not a constant: 8192 is a NON-THINKING
-number** — on `gemini-flash-latest` it is shared with the reasoning budget and truncated
+number** — on `smart` it is shared with the reasoning budget and truncated
 the payload at ~850 chars, killing two of four eval modes while the other two came back
 clean. **Bound the schema ARRAYS first**, then pick the ceiling from the model actually
 configured. A per-mode fan-out lets a ceiling be invisible in three modes and fatal in one.
@@ -230,7 +230,7 @@ export const diMyPrimitiveModePlan = (item: MyModePlanItem) =>
 
 `buildDiModePlan` validates that the answer step exists and is final and that judged gesture steps use `manipulation` while voice steps do not. Treat a failure as a design error, never cast around it.
 
-**One instruction, every surface.** `plan.steps[n].actionContract.instruction` is the learner's visible instruction and the exact ask used by the spoken cue/re-ask. Do not paraphrase it in JSX, duplicate it in a script switch, or ask Gemini to invent it. If the words drift, the child experiences two different tasks.
+**One instruction, every surface.** `plan.steps[n].actionContract.instruction` is the learner's visible instruction and the exact ask used by the spoken cue/re-ask. Do not paraphrase it in JSX, duplicate it in a script switch, or ask the model to invent it. If the words drift, the child experiences two different tasks.
 
 ## Step 1 — the answer-material fork (the creative core)
 
@@ -351,7 +351,7 @@ If your stage PRESENTS something the ask refers to — a flash, a reveal, an ani
 
 **And hunt the leak in PIXELS, not just strings.** Every gate in this family scans text, but a readout can BE the answer once the answer is spoken: ten-frame's running counter equalled the sum the child was about to say aloud — harmless for as long as a button graded it. Walk the stage asking *"does anything on screen equal what I am about to ask them to say?"*, and where the answer is yes, stop rendering it rather than trusting a generator flag to be false.
 
-**A gesture item's silence is TRANSPORT, never prose.** The runner holds the activity bracket for the whole item (`listenForVoice`, derived from `answerKind`) — mic open, capture running, level meter live, but no turn ever committed, so the model is never handed something it owes a reply to. You get this for free; what you must not do is *rely on asking*. Writing "WAIT in complete silence, do not judge anything you hear" into a tap contract is fine as intent and worthless as enforcement: a closed Gemini turn owes a reply, `proactive_audio` is not available on our model, and on 2026-08-13 letter-spotter's tutor answered a stray turn by **fabricating an `[LSP_TAP]` control message and reading it aloud, instructions and all**. Filtering the emission client-side (which the runner also does) muzzles our reaction, not the tutor's mouth. If your stage has a mic orb, make its label answer-kind-aware too — "I'm listening" over an item whose answer is a tap is the same lie in the UI. **Delete on sight:** every advance `setTimeout`, `MAX_ATTEMPTS` reveal ladders, Next/Finish, Check buttons, push-to-talk beats, voice-mode forks, answer chips, and all `sendText` choreography — the cues carry the entire spoken surface. Support-tier RENDER levers survive; tier levers that governed improvised tutor turns move into the scripted ask.
+**A gesture item's silence is TRANSPORT, never prose.** The runner holds the activity bracket for the whole item (`listenForVoice`, derived from `answerKind`) — mic open, capture running, level meter live, but no turn ever committed, so the model is never handed something it owes a reply to. You get this for free; what you must not do is *rely on asking*. Writing "WAIT in complete silence, do not judge anything you hear" into a tap contract is fine as intent and worthless as enforcement: a closed AI turn owes a reply, `proactive_audio` is not available on our model, and on 2026-08-13 letter-spotter's tutor answered a stray turn by **fabricating an `[LSP_TAP]` control message and reading it aloud, instructions and all**. Filtering the emission client-side (which the runner also does) muzzles our reaction, not the tutor's mouth. If your stage has a mic orb, make its label answer-kind-aware too — "I'm listening" over an item whose answer is a tap is the same lie in the UI. **Delete on sight:** every advance `setTimeout`, `MAX_ATTEMPTS` reveal ladders, Next/Finish, Check buttons, push-to-talk beats, voice-mode forks, answer chips, and all `sendText` choreography — the cues carry the entire spoken surface. Support-tier RENDER levers survive; tier levers that governed improvised tutor turns move into the scripted ask.
 
 ## Step 4 — the generator
 
@@ -373,7 +373,7 @@ Support tiers are structural surfaces for **one resolved skill**. Gate them with
 
 ## Step 5 — the catalog entry
 
-- `audioInput: { manual_activity: true }` (bench ruling — Gemini's VAD is unusable for short answers). The canonical value is `JUDGED_AUDIO_INPUT` in `judgedScriptContract.ts`; `checkDiCatalogEntry` pins the entry against it.
+- `audioInput: { manual_activity: true }` (bench ruling — the model's VAD is unusable for short answers). The canonical value is `JUDGED_AUDIO_INPUT` in `judgedScriptContract.ts`; `checkDiCatalogEntry` pins the entry against it.
 - `contextKeys: ['challengeType', 'stimulus']` — exactly what the pack pushes; `checkDiCatalogEntry` asserts the match and that every template key resolves.
 - Rewrite `description`/`constraints` — they are manifest steering; "tap the tiles" prose routes the primitive wrong forever. Note the mic requirement.
 - The `tutoring` block is the session frame (the freshest ports are the template): LIVE-JUDGED DI (tags + sentinel rule), THE OPENING LINE ALREADY TEACHES THE GAME, WHAT COUNTS AS AN ANSWER (+ the never-say-the-answer LAW), WAIT (the silence is theirs), X-ON-DEMAND (`[*_HEAR]`). In a MIXED pack, WHAT COUNTS AS AN ANSWER says so per direction rather than declaring one answer surface for the whole primitive — letter-spotter's block claimed "every answer is a touch" while one of its modes is spoken, and `taskDescription` interpolates `{{challengeType}}` precisely so the tutor knows which it is on. `commonStruggles` responses must be PERFORMABLE script moves — meta-commentary in that field gets recited verbatim to a child (proven live).

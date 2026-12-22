@@ -35,7 +35,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 const rows = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateKnowledgeCheck } = await loader.import('/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts');
+  const { generateKnowledgeCheck } = await loader.import('/src/components/lumina/service/knowledge-check/generate-knowledge-check.ts');
   const script = await loader.import('/src/components/lumina/primitives/knowledgeCheckScript.ts');
   for (const [subject, topic, mode, grade, band] of CELLS) {
     const before = logs.length;

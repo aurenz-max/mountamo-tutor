@@ -57,7 +57,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateAnalogClock } = await runner.import(`${base}service/math/gemini-analog-clock.ts`);
+  const { generateAnalogClock } = await runner.import(`${base}service/math/generate-analog-clock.ts`);
   const { analogClockOracle } = await runner.import(`${base}service/qa/oracles/analog-clock.ts`);
 
   for (const kase of CASES) {

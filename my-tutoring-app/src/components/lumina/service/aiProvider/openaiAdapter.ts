@@ -1,19 +1,19 @@
 /**
- * OpenAI behind the two calls the app makes on `ai.models`. Generators keep their Gemini-shaped request and read a
- * Gemini-shaped answer; this file translates both ways, so no generator names a company.
+ * OpenAI behind the two calls the app makes on `ai.models`. Generators keep their the model-shaped request and read a
+ * The model-shaped answer; this file translates both ways, so no generator names a company.
  *
  * Text and tool loops go to the Responses API, pictures to the Images API. Every text request sets `store: false`.
  * Docs: https://developers.openai.com/api/docs/guides/reasoning, .../guides/structured-outputs, .../guides/image-generation
  */
 import type { Content, FunctionCall, GenerateContentParameters, GenerateContentResponse, Part } from './aiTypes';
-import { dropAbsent, toOpenAISchema, toToolSchema, type GeminiSchema } from './openaiSchema';
+import { dropAbsent, toOpenAISchema, toToolSchema, type AISchema } from './openaiSchema';
 
 type Json = Record<string, any>;
 const BASE = () => process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
 const DEFAULT_TIMEOUT_MS = 300_000;
 const RETRIES = 2;
 
-/** The model that takes each Gemini tier's work, as `model` or `model:effort`. */
+/** The model that takes each AI tier's work, as `model` or `model:effort`. */
 export const openaiModels = () => ({
   fast: process.env.LUMINA_OPENAI_FAST || 'gpt-6-luna',
   // On 18 lesson activities checked for mistakes this matched gpt-6.1-terra (17 defects against 16) at about a fifth of the price
@@ -109,13 +109,13 @@ function toInput(contents: unknown): Json[] {
 
 const systemText = (s: unknown): string => parts(s ?? []).map(p => p?.text ?? '').filter(Boolean).join('\n\n');
 
-interface Built { body: Json; schema?: GeminiSchema; wrapped: boolean; json: boolean }
+interface Built { body: Json; schema?: AISchema; wrapped: boolean; json: boolean }
 
 export function buildRequest(p: GenerateContentParameters): Built {
   const config = p.config ?? {};
   const names = openaiModels();
-  const fast = /^fast$|lite/.test(p.model);
-  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : /^author$|hydrogen|-pro/.test(p.model) ? names.author : names.smart).split(':');
+  const fast = p.model === 'fast';
+  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : p.model === 'author' ? names.author : names.smart).split(':');
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // The light tier runs without reasoning, the smart tier starts at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).
@@ -129,7 +129,7 @@ export function buildRequest(p: GenerateContentParameters): Built {
   };
   let instructions = systemText(config.systemInstruction);
   let wrapped = false;
-  const schema = config.responseSchema as GeminiSchema | undefined;
+  const schema = config.responseSchema as AISchema | undefined;
   if (schema) {
     const converted = toOpenAISchema(schema);
     wrapped = converted.wrapped;

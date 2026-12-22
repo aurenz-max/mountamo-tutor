@@ -18,7 +18,7 @@ import { workspaceBinding } from '../../../components/live-activity/lessonWorksp
 import { getComponentById } from '../../../service/manifest/catalog';
 import type { PercentBarChallenge, PercentBarData } from './PercentBar';
 import { PERCENT_MISSES_BY_MODE, percentMiss } from './percentBarWorkspace';
-import { percentOfChallenge } from '../../../service/math/gemini-percent-bar';
+import { percentOfChallenge } from '../../../service/math/generate-percent-bar';
 import { percentItems } from '../../../service/itemSpace/percentOf';
 
 beforeEach(() => { installRuntimeTimers(); });

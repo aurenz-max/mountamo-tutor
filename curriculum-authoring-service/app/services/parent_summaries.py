@@ -8,7 +8,7 @@ read ("Observes that vibrating objects produce sound"), plus
 summary whose hash no longer matches its description is stale and is rewritten.
 
 `publish()` fills missing and stale summaries on the draft before building the
-published copy, so every published subskill_index entry carries one. A Gemini
+published copy, so every published subskill_index entry carries one. A the model
 failure never blocks a publish; the subskill just publishes without a summary
 and the next publish retries.
 """

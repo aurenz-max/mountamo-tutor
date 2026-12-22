@@ -16,7 +16,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
@@ -33,7 +33,7 @@ const server = await vite.createServer({
 const summary = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateOralSentenceStudio } = await loader.import('/src/components/lumina/service/literacy/gemini-oral-sentence-studio.ts');
+  const { generateOralSentenceStudio } = await loader.import('/src/components/lumina/service/literacy/generate-oral-sentence-studio.ts');
   const { itemsFromChallenges } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/oralSentenceStudioDomain.ts');
   const { ORAL_SENTENCE_LEVERS, wordPicturesLeak } =
     await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/oralSentenceStudioLevers.ts');

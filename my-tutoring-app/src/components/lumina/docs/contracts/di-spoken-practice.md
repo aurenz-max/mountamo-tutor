@@ -1,7 +1,7 @@
 # Contract: di-spoken-practice
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-08-20 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiSpokenPractice.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diSpokenPracticeScript.ts`, `diSpokenPracticeWorkspace.ts`, `diSpokenPracticeLevers.ts` · **Generator:** `service/direct-instruction/gemini-di-spoken-practice.ts` · **Catalog:** `service/manifest/catalog/di.ts`
+- **Component:** `primitives/visual-primitives/direct-instruction/DiSpokenPractice.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diSpokenPracticeScript.ts`, `diSpokenPracticeWorkspace.ts`, `diSpokenPracticeLevers.ts` · **Generator:** `service/direct-instruction/generate-di-spoken-practice.ts` · **Catalog:** `service/manifest/catalog/di.ts`
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)
@@ -24,7 +24,7 @@
 
 ### R3 — Spares come from the generator, never the runtime · OBSERVED
 - **Property:** say_answer asks count + 2 and explain count + 3; the item the model marks `easier` and the surplus ride on `spares`, leak-checked at generation and at mount. No LLM call at runtime.
-- **Probe:** `gemini-di-spoken-practice.test.ts` (ask count); unit tests.
+- **Probe:** `generate-di-spoken-practice.test.ts` (ask count); unit tests.
 
 ### R4 — Simplify keeps the mode · OBSERVED
 - **Property:** `smaller_group` (4+), `far_pair` (other word; never for "same"; passes `findChoiceMenuDefects`), `short_word` (refused on one CVC word or one digit), `easier_item` (the easier spare). All ungraded.

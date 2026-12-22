@@ -1,5 +1,5 @@
 # backend/app/api/endpoints/lumina_lab_screen.py
-"""Screen-share lab: the smallest Gemini Live session that SEES the activity.
+"""Screen-share lab: the smallest Live voice session that SEES the activity.
 
 Experiment (2026-10-06): does a tutor that sees the screen, hears the child and
 can point make a count -> total -> numeral item land for a 4-year-old? The page
@@ -122,7 +122,7 @@ async def screen_tutor(websocket: WebSocket):
                         await session.send_tool_response(function_responses=[types.FunctionResponse(
                             id=msg.get("id"), name=msg.get("name"), response={"result": msg.get("result", "ok")})])
 
-            async def from_gemini():
+            async def from_ai():
                 while True:
                     async for response in session.receive():
                         content = response.server_content
@@ -146,7 +146,7 @@ async def screen_tutor(websocket: WebSocket):
                         if content.turn_complete:
                             await websocket.send_json({"type": "turn_end"})
 
-            tasks = [asyncio.create_task(from_client()), asyncio.create_task(from_gemini())]
+            tasks = [asyncio.create_task(from_client()), asyncio.create_task(from_ai())]
             done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_EXCEPTION)
             for task in pending:
                 task.cancel()

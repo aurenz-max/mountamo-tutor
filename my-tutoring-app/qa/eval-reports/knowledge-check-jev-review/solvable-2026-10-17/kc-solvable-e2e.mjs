@@ -17,7 +17,7 @@ const TOPICS = ['Measuring length with non-standard units like hands and blocks'
 const server = await vite.createServer({ root, configFile: false, appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 const L = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-const { generateKnowledgeCheck } = await L.import('/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts');
+const { generateKnowledgeCheck } = await L.import('/src/components/lumina/service/knowledge-check/generate-knowledge-check.ts');
 const rows = [];
 const cells = TOPICS.flatMap((t) => [[t, 1], [t, 2]]);
 await Promise.all(cells.map(async ([topic, run]) => {

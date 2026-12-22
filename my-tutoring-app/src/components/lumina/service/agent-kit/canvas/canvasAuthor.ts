@@ -218,7 +218,7 @@ function spec(ask: CanvasAsk): AgentAuthor<CanvasState, CanvasItem, CanvasData> 
   return {
     tag: 'Canvas', label: 'canvas', noun: 'canvas', topic: ask.topic,
     // Hydrogen over flash (bench 11-13: 4 topics, fewer turns, faster, 1.3-2x cost). LUMINA_CANVAS_MODEL overrides it.
-    model: process.env.LUMINA_CANVAS_MODEL || 'gemini-4-hydrogen',
+    model: process.env.LUMINA_CANVAS_MODEL || 'author',
     budget: { softMs: 240_000, hardMs: 330_000, maxTurns: 18, minItems: 1, salvageMin: 1 },
     system: canvasPrompt(ask),
     start: 'Build the canvas now. Start with plan_canvas.',

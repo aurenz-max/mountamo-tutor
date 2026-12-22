@@ -2,7 +2,7 @@
 // (POST /api/student-profile/generation-context).
 //
 // Kept in a standalone module with no runtime imports so server-side code
-// (gemini-manifest.ts via the Next manifest-stream route) can `import type`
+// (generate-manifest.ts via the Next manifest-stream route) can `import type`
 // without pulling the client-side auth stack into the server bundle.
 
 export type ObjectiveResolutionTier = 'exact' | 'none';

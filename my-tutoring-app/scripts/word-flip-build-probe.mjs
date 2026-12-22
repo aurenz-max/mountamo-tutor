@@ -19,7 +19,7 @@ if (!process.env.OPENAI_API_KEY && existsSync(envFile)) {
   const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -32,7 +32,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateWordFlip } = await loader.import('/src/components/lumina/service/literacy/gemini-word-flip.ts');
+  const { generateWordFlip } = await loader.import('/src/components/lumina/service/literacy/generate-word-flip.ts');
   const { validateWordFlipData } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/wordFlipDomain.ts');
   const { wordFlipOracle } = await loader.import('/src/components/lumina/service/qa/oracles/word-flip.ts');
   const cases = [

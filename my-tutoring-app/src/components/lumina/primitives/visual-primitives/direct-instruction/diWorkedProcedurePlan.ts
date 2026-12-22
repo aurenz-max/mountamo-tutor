@@ -7,7 +7,7 @@
  * happens. For that to be honest, the canonical chain — which columns regroup,
  * what every column reads after a lend, what each difference is — has to come
  * from code, never from the model. This module is that chain, and nothing in
- * it knows about cues, React, or Gemini.
+ * it knows about cues, React, or the model.
  *
  * PILOT CONTENT GATES (every one is a "true by construction" rule so the judge
  * is never asked to discriminate something the bench cannot see):

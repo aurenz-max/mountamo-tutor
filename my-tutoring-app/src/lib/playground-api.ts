@@ -1,9 +1,9 @@
 // lib/playground-api.ts
 
 /**
- * Interface for the payload sent to the Gemini API
+ * Interface for the payload sent to the AI API
  */
-export interface GeminiPayload {
+export interface AIPayload {
   message: string;
   role: string;
   code?: string;
@@ -12,9 +12,9 @@ export interface GeminiPayload {
 }
 
 /**
- * Interface for the response from the Gemini API
+ * Interface for the response from the AI API
  */
-export interface GeminiResponse {
+export interface AIResponse {
   explanation: string;
   code: string;
   thinking_info?: string;
@@ -94,16 +94,16 @@ export interface StudentEvaluationResponse {
  */
 export const apiClient = {
   /**
-   * Send a request to the Gemini API
+   * Send a request to the AI API
    * @param payload The payload to send to the API
    * @returns A promise that resolves to the API response
    */
-  async sendToGemini(payload: GeminiPayload): Promise<GeminiResponse> {
+  async sendToAI(payload: AIPayload): Promise<AIResponse> {
     try {
       // Use the backend URL from environment variables or default to localhost
       const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
       
-      const response = await fetch(`${backendUrl}/api/playground/gemini`, {
+      const response = await fetch(`${backendUrl}/api/playground/ai`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -127,7 +127,7 @@ export const apiClient = {
 
       return await response.json();
     } catch (error) {
-      console.error('Error sending request to Gemini API:', error);
+      console.error('Error sending request to AI API:', error);
       throw error;
     }
   },

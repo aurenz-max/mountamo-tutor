@@ -12,7 +12,7 @@ if (!process.env.OPENAI_API_KEY) {
   const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (v) => String(v).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const m of ['log', 'warn', 'error', 'info', 'debug']) console[m] = (...a) => logs.push(clean(format(...a)));
@@ -133,7 +133,7 @@ try {
       const prior = JSON.parse(readFileSync(resolve(out, 'probe-d-all.json'), 'utf8'));
       for (const [k, v] of Object.entries(prior.best ?? {})) best[k] = v;
     }
-    const { generateComponentContent } = await L.import('/src/components/lumina/service/geminiService.ts');
+    const { generateComponentContent } = await L.import('/src/components/lumina/service/lessonService.ts');
     const G = {
       'fraction-bar': { evalMode: 'build', grade: '3', difficulty: 'medium', topic: 'naming and shading fractions of a whole', gradeLevel: 'elementary' },
       'fraction-circles': { evalMode: 'compare', grade: '3', difficulty: 'medium', topic: 'comparing fractions with circle models', gradeLevel: 'elementary', subskillId: 'NF001-02-e' },

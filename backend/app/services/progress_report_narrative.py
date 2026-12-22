@@ -1,4 +1,4 @@
-"""Progress report prose — Gemini writes words about computed facts, never facts.
+"""Progress report prose — the model writes words about computed facts, never facts.
 
 Three outputs, each cached so a report costs at most a few small calls a day:
   - narrative (PR-3): the short answer, section headlines and ledes, written
@@ -44,7 +44,7 @@ TIP_GRADE_REACH = 1
 _client: Optional[Any] = None
 
 
-def _gemini() -> Any:
+def _ai() -> Any:
     global _client
     if _client is None:
         _client = ai_client()
@@ -65,9 +65,9 @@ def _grade_name(g: str) -> str:
 
 
 async def _ask(prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """One structured Gemini call; None on any failure (callers fall back)."""
+    """One structured AI call; None on any failure (callers fall back)."""
     try:
-        resp = await _gemini().aio.models.generate_content(
+        resp = await _ai().aio.models.generate_content(
             model=MODEL,
             contents=prompt,
             config=GenerateContentConfig(response_mime_type="application/json",
@@ -77,7 +77,7 @@ async def _ask(prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         )
         return json.loads(resp.text)
     except Exception as e:
-        logger.warning(f"progress report Gemini call failed: {e}")
+        logger.warning(f"progress report AI call failed: {e}")
         return None
 
 

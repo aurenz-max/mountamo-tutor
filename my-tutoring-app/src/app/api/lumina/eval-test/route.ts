@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { UNIVERSAL_CATALOG } from '@/components/lumina/service/manifest/catalog';
-import { generateComponentContent } from '@/components/lumina/service/geminiService';
+import { generateComponentContent } from '@/components/lumina/service/lessonService';
 import { withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withSpendSource } from '@/components/lumina/service/spend/spendMeter';
 import type { ComponentDefinition, EvalModeDefinition } from '@/components/lumina/types';
@@ -185,7 +185,7 @@ async function handleGet(request: NextRequest) {
 /**
  * POST /api/lumina/eval-test
  *
- * Runs one or more eval mode tests by calling the actual Gemini generators.
+ * Runs one or more eval mode tests by calling the actual AI generators.
  *
  * Body: {
  *   tests: Array<{ componentId: string, evalMode: string }>,
@@ -220,7 +220,7 @@ async function handlePost(request: NextRequest) {
     await writer.write(encoder.encode(data));
   };
 
-  // Run tests sequentially to avoid Gemini rate limits
+  // Run tests sequentially to avoid the model rate limits
   (async () => {
     let passed = 0;
     let failed = 0;
@@ -473,7 +473,7 @@ function summarizeData(data: Record<string, unknown>): Record<string, unknown> {
   return summary;
 }
 
-// A test route: its Gemini calls count against the automated daily cap, whoever started the server (spendMeter.ts).
+// A test route: its AI calls count against the automated daily cap, whoever started the server (spendMeter.ts).
 export async function GET(request: NextRequest) {
   return withSpendSource('harness', new URL(request.url).searchParams.get('componentId') ?? 'eval-test', () => withDataScope('content', () => handleGet(request)));
 }

@@ -14,12 +14,12 @@
  *     CRITICAL whatever the model said;
  *   - SUFFICIENT needs at least MIN_SUFFICIENT_ASSESSMENT_ITEMS distinct items.
  *
- * Model: gemini-flash-latest — judge-quality rulings never run on flash-lite
- * (distillMisconception, gemini-choice-judge, Lesson Bench item 7).
+ * Model: smart — judge-quality rulings never run on flash-lite
+ * (distillMisconception, generate-choice-judge, Lesson Bench item 7).
  */
 import { Type, type Schema } from '../../aiProvider/aiTypes';
 import type { ExhibitData } from '../../../types';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { mintLessonPackageId } from '../lessonBench/lessonPackage';
 import { buildLessonDigest, renderDigest } from './digest';
 import {
@@ -38,7 +38,7 @@ import {
   type ObjectiveCoverage,
 } from './types';
 
-export const COVERAGE_EVAL_MODEL = 'gemini-flash-latest';
+export const COVERAGE_EVAL_MODEL = 'smart';
 export const COVERAGE_EVAL_TIMEOUT_MS = 45_000;
 
 export interface EvaluateOptions {
@@ -49,7 +49,7 @@ export interface EvaluateOptions {
 }
 
 // ── Schema ──────────────────────────────────────────────────────────────────
-// No `maxItems`: gemini-flash-latest answers INVALID_ARGUMENT to any schema
+// No `maxItems`: smart answers INVALID_ARGUMENT to any schema
 // carrying it (probed 2026-09-05 — the identical schema without it is
 // accepted). Array bounds live in the prompt and in normalizeVerdict instead.
 const RESPONSE_SCHEMA: Schema = {

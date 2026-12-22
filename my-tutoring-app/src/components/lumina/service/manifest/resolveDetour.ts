@@ -12,9 +12,9 @@
  */
 import { Type, type Schema, ThinkingLevel } from '../aiProvider/aiTypes';
 import type { ManifestItem } from '../../types';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { UNIVERSAL_CATALOG } from './catalog';
-import { buildCatalogContext, catalogForGradeLevel } from './gemini-manifest';
+import { buildCatalogContext, catalogForGradeLevel } from './generate-manifest';
 
 export interface DetourNeed {
   /** What the student cannot do yet, in terms of the task (e.g. "adds the denominators"). */
@@ -46,7 +46,7 @@ export interface DetourResolution {
   modeKind: 'single' | 'blend' | 'mixed' | 'none';
 }
 
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 
 function modeKindOf(pin: unknown): DetourResolution['modeKind'] {
   if (typeof pin !== 'string' || !pin) return 'none';
@@ -105,7 +105,7 @@ export async function resolveDetour(parent: DetourParent, need: DetourNeed): Pro
   const current = UNIVERSAL_CATALOG.find(c => c.id === parent.componentId);
   const context = situation(parent, need, current);
 
-  // No enums on IDs: ~200 catalog IDs or ~660 mode keys exceed Gemini's
+  // No enums on IDs: ~200 catalog IDs or ~660 mode keys exceed the model's
   // response-schema enum budget (400 INVALID_ARGUMENT). Values are validated here.
   const shortlistSchema: Schema = {
     type: Type.OBJECT,

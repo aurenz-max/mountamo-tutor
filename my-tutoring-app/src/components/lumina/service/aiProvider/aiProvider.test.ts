@@ -26,7 +26,7 @@ describe('what may go to OpenAI', () => {
   it('a refused call sends nothing', async () => {
     vi.stubEnv('LUMINA_HOME_SERVER', ''); vi.stubEnv('OPENAI_ZDR_APPROVED', ''); vi.stubEnv('OPENAI_API_KEY', 'k');
     const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
-    await expect(createAiClient().models.generateContent({ model: 'gemini-flash-latest', contents: 'Mia, 5, said three' })).rejects.toThrow(LearnerDataNotAllowed);
+    await expect(createAiClient().models.generateContent({ model: 'smart', contents: 'Mia, 5, said three' })).rejects.toThrow(LearnerDataNotAllowed);
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -48,7 +48,7 @@ describe('what may go to OpenAI', () => {
   it('a manifest must carry the stamp itself', () => expect(manifestScope({ learnerFree: 'yes' })).toBe('learner'));
 
   it('sound goes to the model that hears, and a kind it cannot take is refused', () => {
-    const clip = (mimeType: string) => ({ model: 'gemini-flash-latest', contents: [{ inlineData: { mimeType, data: 'AA' } }] });
+    const clip = (mimeType: string) => ({ model: 'smart', contents: [{ inlineData: { mimeType, data: 'AA' } }] });
     expect(unsupported(clip('audio/wav'))).toBeNull();
     expect(buildRequest(clip('audio/wav')).body).toMatchObject({ model: 'gpt-6.3-astra', input: [{ content: [{ type: 'input_audio', audio_url: 'data:audio/wav;base64,AA' }] }] });
     expect(unsupported(clip('audio/webm'))).toBe('audio/webm');
@@ -69,22 +69,22 @@ describe('schemas', () => {
 
 describe('requests', () => {
   it('stores nothing, and sends temperature only without reasoning', () => {
-    const fast = buildRequest({ model: 'gemini-flash-lite-latest', contents: 'hi', config: { temperature: 1 } }).body;
-    const smart = buildRequest({ model: 'gemini-flash-latest', contents: 'hi', config: { temperature: 1 } }).body;
+    const fast = buildRequest({ model: 'fast', contents: 'hi', config: { temperature: 1 } }).body;
+    const smart = buildRequest({ model: 'smart', contents: 'hi', config: { temperature: 1 } }).body;
     expect([fast.store, fast.reasoning.effort, fast.temperature]).toEqual([false, 'none', 1]);
     expect([smart.store, smart.reasoning.effort, smart.temperature]).toEqual([false, 'medium', undefined]);
   });
 
   it('canvas programs go to the author model, and code execution becomes a reminder to check the sums', () => {
-    expect(buildRequest({ model: 'gemini-4-hydrogen', contents: 'hi' }).body.model).toBe('gpt-6.1-terra');
-    const solver = { model: 'gemini-flash-latest', contents: 'hi', config: { tools: [{ codeExecution: {} }] } };
+    expect(buildRequest({ model: 'author', contents: 'hi' }).body.model).toBe('gpt-6.1-terra');
+    const solver = { model: 'smart', contents: 'hi', config: { tools: [{ codeExecution: {} }] } };
     expect(unsupported(solver)).toBeNull();
     const { body } = buildRequest(solver);
     expect([body.tools, body.instructions]).toEqual([undefined, expect.stringContaining('no code tool')]);
   });
 
   it('a search tool becomes OpenAI web search, with reasoning on even in the light tier', () => {
-    const p = { model: 'gemini-flash-lite-latest', contents: 'hi', config: { tools: [{ googleSearch: {} }] } };
+    const p = { model: 'fast', contents: 'hi', config: { tools: [{ googleSearch: {} }] } };
     expect(unsupported(p)).toBeNull();
     expect(buildRequest(p).body).toMatchObject({ tools: [{ type: 'web_search' }], reasoning: { effort: 'low' } });
     expect(unsupported({ ...p, config: { tools: [{ googleMaps: {} } as never] } })).toBe('the googleMaps tool');
@@ -95,9 +95,9 @@ describe('requests', () => {
     const output = [{ type: 'reasoning', id: 'rs', encrypted_content: 'e' }, { type: 'function_call', call_id: 'c1', name: 'look', arguments: '{"n":2}' }];
     const fetch = vi.fn(async (_url: string, _init: RequestInit) => answer({ status: 'completed', output, usage: { input_tokens: 10, output_tokens: 5 } }));
     vi.stubGlobal('fetch', fetch);
-    const r = await openaiClient.generateContent({ model: 'gemini-flash-latest', contents: 'go' });
+    const r = await openaiClient.generateContent({ model: 'smart', contents: 'go' });
     expect(r.functionCalls).toEqual([{ id: 'c1', name: 'look', args: { n: 2 } }]);
-    const next = buildRequest({ model: 'gemini-flash-latest', contents: [{ role: 'user', parts: [{ text: 'go' }] }, r.candidates![0].content!,
+    const next = buildRequest({ model: 'smart', contents: [{ role: 'user', parts: [{ text: 'go' }] }, r.candidates![0].content!,
       { role: 'user', parts: [{ functionResponse: { id: 'c1', name: 'look', response: { output: 'seen' } } }] }] }).body.input;
     expect(next.slice(1)).toEqual([...output, { type: 'function_call_output', call_id: 'c1', output: '"seen"' }]);
   });
@@ -111,7 +111,7 @@ describe('requests', () => {
       return sent.length === 1 ? new Response(JSON.stringify({ error: { message: 'Invalid schema' } }), { status: 400 })
         : answer({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{"value":[]}' }] }] });
     }));
-    expect((await openaiClient.generateContent({ model: 'gemini-flash-lite-latest', contents: 'x', config: { responseSchema: LIST as never } })).text).toBe('[]');
+    expect((await openaiClient.generateContent({ model: 'fast', contents: 'x', config: { responseSchema: LIST as never } })).text).toBe('[]');
     expect(sent).toEqual([true, false]);
   });
 });

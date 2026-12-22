@@ -32,7 +32,7 @@ export type { AirplaneChallenge } from './airplaneModel';
 export interface AirplaneDioramaData {
   title: string;
   description: string;
-  /** 4-6 items. REQUIRED. Every ask, trip and number is written by code; Gemini writes only framing and trip names. */
+  /** 4-6 items. REQUIRED. Every ask, trip and number is written by code; the model writes only framing and trip names. */
   challenges: AirplaneChallenge[];
   /** One task: that task. Mixed: the hardest task in the session (each item carries its own). */
   challengeType: AirplaneTask;

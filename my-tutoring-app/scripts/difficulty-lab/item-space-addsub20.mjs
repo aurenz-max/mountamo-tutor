@@ -104,7 +104,7 @@ function distractors(it, answer, shown) {
 }
 
 // ── 5. LLM writes the story; blind judge ───────────────────────────────────
-async function json(prompt, schema, model = 'gemini-flash-lite-latest') {
+async function json(prompt, schema, model = 'fast') {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await ai.models.generateContent({ model, contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });

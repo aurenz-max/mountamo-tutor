@@ -1,4 +1,4 @@
-// Curriculum-fit generation probe: real Gemini generation from verbatim published requirement
+// Curriculum-fit generation probe: real AI generation from verbatim published requirement
 // text. Input regime: topic = skill title, intent = skill title, objectiveText = verbatim
 // subskill description, no eval-mode pin (the intent resolver picks the mode).
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
@@ -25,7 +25,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 const rows = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateAdditionFactStrategies } = await loader.import('/src/components/lumina/service/math/gemini-addition-fact-strategies.ts');
+  const { generateAdditionFactStrategies } = await loader.import('/src/components/lumina/service/math/generate-addition-fact-strategies.ts');
   for (const c of cases) for (let draw = 1; draw <= 2; draw++) {
     const start = logs.length;
     const data = await generateAdditionFactStrategies(c.skill, `Grade ${c.grade}`, { intent: c.skill, objectiveText: c.text });

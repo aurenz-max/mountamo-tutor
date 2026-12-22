@@ -40,7 +40,7 @@ const server = await vite.createServer({
 const hidden = (c) => (c.unknownPosition === 'change' ? c.changeCount : c.unknownPosition === 'start' ? c.startCount : c.resultCount);
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   for (const c of CASES) for (let run = 0; run < RUNS; run++) {
     const item = { componentId: 'addition-subtraction-scene', instanceId: `as-${run}`, title: c.topic, intent: c.topic,
       config: { intent: c.topic, targetEvalMode: MODE, objectiveGrade: '1', ...(c.difficulty ? { difficulty: c.difficulty } : {}) } };

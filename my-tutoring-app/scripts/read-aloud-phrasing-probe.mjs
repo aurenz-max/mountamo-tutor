@@ -14,7 +14,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -27,7 +27,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateReadAloudStudio } = await runner.import('/src/components/lumina/service/literacy/gemini-read-aloud-studio.ts');
+  const { generateReadAloudStudio } = await runner.import('/src/components/lumina/service/literacy/generate-read-aloud-studio.ts');
   const { studioItems, studioItemCue, studioMoveCue } = await runner.import('/src/components/lumina/primitives/visual-primitives/literacy/readAloudPhrasing.ts');
   const { validateJudgedScriptPack } = await runner.import('/src/components/lumina/hooks/judgedScriptContract.ts');
   for (const grade of ['2', '3', '5']) {

@@ -11,7 +11,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 const pipeline = arg('pipeline', 'agent');
 const images = arg('images', '0') === '1';
@@ -48,7 +48,7 @@ mkdirSync(out, { recursive: true });
 const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   const { priceCall, withSpendSource } = await loader.import('/src/components/lumina/service/spend/spendMeter.ts');
   const { generateDeepDiveEntry } = await loader.import('/src/components/lumina/service/core/deep-dive-agent/generate-deep-dive.ts');
   const { isEvaluableBlock } = await loader.import('/src/components/lumina/primitives/visual-primitives/core/deep-dive/deepDiveWorkspace.ts');

@@ -26,7 +26,7 @@ class MasterContextGenerator(BaseContentGenerator):
 
         TIER 1: BigQuery authored foundations (if provided)
         TIER 2: CosmosDB cached context
-        TIER 3: Generate new with Gemini AI
+        TIER 3: Generate new with AI
         """
 
         # TIER 1: Check BigQuery foundations first (highest priority)

@@ -111,7 +111,7 @@ console.log('\nBy case kind (pass):');
 for (const kind of [...new Set(cases.map(c => c.id.split('/')[1]))]) {
   console.log(`  ${kind.padEnd(12)} ${arms.map(arm => { const rs = rows.filter(r => r.arm === arm && r.id.endsWith('/' + kind)); return `${arm} ${rs.filter(r => r.pass).length}/${rs.length}`; }).join('   ')}`);
 }
-console.log('\nGemini audio misses:');
+console.log('\nAI audio misses:');
 for (const r of rows.filter(r => r.arm === 'model/audio' && !r.pass)) console.log(`  ${r.id.padEnd(16)} ${r.voice.padEnd(6)} gold ${r.gold.padEnd(12)} read ${r.reading} (${r.reason}, p ${r.p?.toFixed?.(2)})`);
 writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), summary: arms.map(sum), rows }, null, 2));
 console.log(`saved ${OUT}`);

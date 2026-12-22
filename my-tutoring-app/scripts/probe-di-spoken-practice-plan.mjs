@@ -1,7 +1,7 @@
 // Probe: does planSpokenPractice produce a verified plan for an objective, and
 // if not, why? Prints every rejected planning attempt (the console.warn lines
 // the server log drops when only the final error is pasted), then runs the
-// full generator once per objective. Real Gemini calls, no student writes.
+// full generator once per objective. Real AI calls, no student writes.
 //
 //   node scripts/probe-di-spoken-practice-plan.mjs [draws=3] [out.json]
 //
@@ -49,7 +49,7 @@ try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/service/direct-instruction/';
   const { planSpokenPractice } = await runner.import(`${base}spokenPracticePlan.ts`);
-  const { generateDiSpokenPractice } = await runner.import(`${base}gemini-di-spoken-practice.ts`);
+  const { generateDiSpokenPractice } = await runner.import(`${base}generate-di-spoken-practice.ts`);
 
   for (const c of CASES) {
     for (let d = 0; d < draws; d++) {

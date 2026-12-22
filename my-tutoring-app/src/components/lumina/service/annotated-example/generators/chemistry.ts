@@ -8,7 +8,7 @@
  */
 
 import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { parseChemFigure } from '../../../primitives/annotated-example/chemFigure';
 import { generateVerifiedStep } from '../content-review';
 import type { ChemistryStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
@@ -46,7 +46,7 @@ const CHEMISTRY_SCHEMA: Schema = {
 
 async function generateChemistryStep(ctx: StepGeneratorContext): Promise<{ content: ChemistryStepContent; annotations: StepAnnotations; result: string }> {
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: `Generate a CHEMISTRY step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${buildStepContextPrefix(ctx)}

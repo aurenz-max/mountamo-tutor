@@ -53,7 +53,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateNumberBond } = await runner.import(base + 'service/math/gemini-number-bond.ts');
+  const { generateNumberBond } = await runner.import(base + 'service/math/generate-number-bond.ts');
   const { numberBondOracle } = await runner.import(base + 'service/qa/oracles/number-bond.ts');
   const script = await runner.import(base + 'primitives/visual-primitives/math/numberBondScript.ts');
 

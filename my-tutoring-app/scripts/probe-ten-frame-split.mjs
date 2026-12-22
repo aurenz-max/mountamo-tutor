@@ -2,7 +2,7 @@
 // Run from my-tutoring-app.
 //
 // The pilot for qa/HANDOFF-decompose-to-5-counter-split-2026-09-06.md: drive the
-// LIVE generator (real Gemini) on the exact topic that produced the handoff,
+// LIVE generator (real the model) on the exact topic that produced the handoff,
 // three fresh draws, with the new eval mode PINNED — then push every generated
 // challenge through the SHIPPED item builder and cue surface, not a parallel
 // construction, so the probe fails wherever production would.
@@ -59,7 +59,7 @@ const stripGroupCount = (t) => t.replace(/\btwo (?:colour )?groups\b/gi, 'GROUPS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateTenFrame } = await runner.import(`${base}service/math/gemini-ten-frame.ts`);
+  const { generateTenFrame } = await runner.import(`${base}service/math/generate-ten-frame.ts`);
   const script = await runner.import(`${base}primitives/visual-primitives/math/tenFrameScript.ts`);
   const { checkPackGates } = await runner.import(`${base}hooks/judgedScriptContract.testkit.ts`);
   const { spokenSpanOf } = await runner.import(`${base}hooks/judgedScriptContract.ts`);

@@ -18,7 +18,7 @@ for (const envFile of ['.env.local', 'C:/Users/xbox3/claude web tutor/my-tutorin
   const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -35,7 +35,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateLeverLab } = await loader.import('/src/components/lumina/service/engineering/gemini-lever-lab.ts');
+  const { generateLeverLab } = await loader.import('/src/components/lumina/service/engineering/generate-lever-lab.ts');
   const L = await loader.import('/src/components/lumina/primitives/visual-primitives/engineering/leverLabBuild.ts');
   const cases = [
     ['k-balance', 'K', 'Kindergarten', 'build_balance', 'Balance a seesaw', ['build_balance']],

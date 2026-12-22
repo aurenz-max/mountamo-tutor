@@ -22,7 +22,7 @@ const server = await vite.createServer({
 let failures = 0;
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComparisonBuilder } = await loader.import('/src/components/lumina/service/math/gemini-comparison-builder.ts');
+  const { generateComparisonBuilder } = await loader.import('/src/components/lumina/service/math/generate-comparison-builder.ts');
   const cases = [['K', 'easy'], ['K', 'medium'], ['1', 'easy'], ['1', 'hard']];
   for (const [grade, difficulty] of cases) {
     const data = await generateComparisonBuilder({

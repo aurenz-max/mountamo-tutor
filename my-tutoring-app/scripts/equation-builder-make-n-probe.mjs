@@ -14,7 +14,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const log = console.log;
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
@@ -32,7 +32,7 @@ const LESSONS = [
 ];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateEquationBuilder } = await loader.import('/src/components/lumina/service/math/gemini-equation-builder.ts');
+  const { generateEquationBuilder } = await loader.import('/src/components/lumina/service/math/generate-equation-builder.ts');
   const { equationBuilderOracle } = await loader.import('/src/components/lumina/service/qa/oracles/equation-builder.ts');
   const { validateEquationBuilderData } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/equationBuilder.boss.ts');
   const ws = await loader.import('/src/components/lumina/primitives/visual-primitives/math/equationBuilderWorkspace.ts');

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * useJudgedSpeechLoop — the live-judged call-response engine over one Gemini
+ * useJudgedSpeechLoop — the live-judged call-response engine over one the model
  * Live session (extraction step 2 from the DI bench).
  *
  * Composition: useLiveVoiceTurns (open-mic turn authority, DI-2 dual
@@ -95,7 +95,7 @@ export interface JudgedSpeechLoopOptions {
    * False holds the activity bracket: the mic keeps capturing, frames keep
    * streaming, the level meter stays live — but no `activity_start` /
    * `activity_end` pair goes out, so with `manual_activity` (which disables
-   * Gemini's own detection) nothing is ever committed as a turn.
+   * The model's own detection) nothing is ever committed as a turn.
    *
    * This is NOT a mute, and the distinction is the whole point (standing
    * doctrine: no force-mutes from a primitive). It exists because a gesture item
@@ -137,7 +137,7 @@ export interface JudgedSpeechLoopOptions {
    *
    * It reports the blips deliberately. `useLiveVoiceTurns` has already sent
    * `activityEnd` for them (the bracket has to go out immediately to interrupt),
-   * so a blip is a turn Gemini WILL hear and judge while this hook refuses to
+   * so a blip is a turn the model WILL hear and judge while this hook refuses to
    * open an attempt for it — i.e. the client hands over a complete turn and then
    * declines to own it, and the judge's verdict lands as `unanchored-verdict`.
    * Filtering blips out here (which this hook did until 2026-07-26) made the one

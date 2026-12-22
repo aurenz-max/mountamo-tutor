@@ -235,5 +235,5 @@ handler. A live mic must never carry across items.
 | `hooks/useSpokenWordCapture.ts` | The push-to-talk capability — capture, endpointing, ladder, outcome mapping |
 | `utils/spokenWordJudge.ts` | Ladder policy + outcome semantics |
 | `service/literacy/azure-blend-judge.ts` | Azure dual-signal ('say') + plain-recognition choice lane; tunable thresholds |
-| `service/literacy/gemini-blend-judge.ts` / `gemini-choice-judge.ts` | LLM rungs: production yes/no + closed-set option discrimination |
+| `service/literacy/generate-blend-judge.ts` / `generate-choice-judge.ts` | LLM rungs: production yes/no + closed-set option discrimination |
 | `components/voice-studio/` | The Voice Studio — design bench, scenario plug-ins, spec export. Not a wiring template; the spec it exports IS the wiring input |

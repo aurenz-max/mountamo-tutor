@@ -16,7 +16,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -33,7 +33,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generatePatternBuilder } = await loader.import('/src/components/lumina/service/math/gemini-pattern-builder.ts');
+  const { generatePatternBuilder } = await loader.import('/src/components/lumina/service/math/generate-pattern-builder.ts');
   const { createInstruction, tokensNeeded } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/patternBuilderWorkspace.ts');
   const { validatePatternBuilderData } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/patternBuilder.boss.ts');
   const cases = [

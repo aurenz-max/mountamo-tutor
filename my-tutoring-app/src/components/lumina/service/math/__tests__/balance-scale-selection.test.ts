@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectBalanceScaleChallenges } from '../gemini-balance-scale';
+import { selectBalanceScaleChallenges } from '../generate-balance-scale';
 import { checkAnswerVariety } from '../../qa/oracles/helpers';
 
 /**

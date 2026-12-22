@@ -11,7 +11,7 @@
 import React, { useState, useCallback, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import { LuminaCard, LuminaCardHeader, LuminaCardTitle, LuminaBadge, LuminaButton, LuminaInput, LuminaMathText } from '../../../../ui';
 import { spokenMath, spokenMathDeep } from '../../../../utils/mathText';
-import type { DeepDiveFollowUpResult } from '../../../../service/core/gemini-deep-dive';
+import type { DeepDiveFollowUpResult } from '../../../../service/core/generate-deep-dive';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../../evaluation';
 import type { DeepDiveMetrics } from '../../../../evaluation/types';
 import { usePhaseResults, practiceScore, type PhaseConfig } from '../../../../hooks/usePhaseResults';

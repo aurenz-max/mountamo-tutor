@@ -1,6 +1,6 @@
 // Draft the di-sentence-reading sentence bank once, at build time (service/wordSpace/sentenceBank.json).
 //
-// For each scope a K-1 sentence lesson names (letter groups 1-4, each short vowel, mixed CVC, sight words), Gemini
+// For each scope a K-1 sentence lesson names (letter groups 1-4, each short vowel, mixed CVC, sight words), the model
 // is given the only words the scope lets a sentence use (the word library's decodable words, the scope's tricky
 // words, decodable names) and asked for sentences at three lengths. Code then keeps a sentence only when
 // `sentenceFits` accepts it for that scope, the same check the runtime space runs. Nothing is drafted while a
@@ -88,7 +88,7 @@ try {
         'Return JSON: {"verdicts": [{"i": 0, "keep": true, "why": ""}]} with one entry per sentence; "why" says what is wrong when keep is false.',
       ].join(NEWLINE);
       try {
-        const res = await ai.models.generateContent({ model: 'gemini-flash-latest', contents: prompt, config: { responseMimeType: 'application/json', temperature: 0 } });
+        const res = await ai.models.generateContent({ model: 'smart', contents: prompt, config: { responseMimeType: 'application/json', temperature: 0 } });
         for (const v of JSON.parse(res.text).verdicts ?? []) if (batch[v.i] !== undefined) verdicts.set(batch[v.i], v);
       } catch (e) { console.log(`  JUDGE ERROR: ${e.message}`); }
     }
@@ -131,7 +131,7 @@ Each sentence is a complete, sensible sentence a five-year-old would understand:
 Return JSON: {"sentences": ["..."]}`;
     let drafted = [];
     try {
-      const res = await ai.models.generateContent({ model: 'gemini-flash-latest', contents: prompt, config: { responseMimeType: 'application/json', temperature: 1 } });
+      const res = await ai.models.generateContent({ model: 'smart', contents: prompt, config: { responseMimeType: 'application/json', temperature: 1 } });
       drafted = JSON.parse(res.text).sentences ?? [];
     } catch (e) { console.log(`  ERROR ${objective}: ${e.message}`); }
     const fit = drafted.map((t) => String(t).trim()).filter((t) => sentenceFits(t, mode, grade, parsed) && !unkind(t));

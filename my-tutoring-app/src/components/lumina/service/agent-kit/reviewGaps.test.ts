@@ -6,7 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 const generateContent = vi.hoisted(() => vi.fn());
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent } } }));
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent } } }));
 
 import { buildSurfaceLevers, draftNotes, readDraft } from './itemLoop';
 import { lookAt, type Looker } from './look';

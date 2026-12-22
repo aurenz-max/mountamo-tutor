@@ -2,7 +2,7 @@
  * Ecosystem diorama, the domain: an island world in a glass tank, run by code. Pure (no three.js), so the
  * generator, the workspace module, the live adapter, the scene and the tests share one source.
  *
- * The world model owns every number the learner observes. Gemini writes words only.
+ * The world model owns every number the learner observes. The model writes words only.
  * - The sun travels an arc across the sky over one school day (`sunAngle`); its strength is the sine of its height.
  * - A thing in the tank warms by what it absorbs, how much sun reaches it and how much heat it takes to warm it
  *   (`warmthAt`): dark beats light, sun beats shade, sand beats water. Code decides which one gets warmer.

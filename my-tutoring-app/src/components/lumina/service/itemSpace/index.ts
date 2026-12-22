@@ -9,7 +9,7 @@
  * is on its own 0-10 mode scale, not this one, so it is never passed here raw.
  */
 import { Type } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { ADD_SUB_20 } from './addSub20';
 import { BONDS_10 } from './bonds10';
 import { COMPARE_20, COMPARE_100 } from './compareStories';
@@ -133,7 +133,7 @@ export async function resolveItemSpace(objective: string, grade?: string, only?:
   let pick: ItemSpaceId | null = null;
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: `A lesson objective: "${objective}".\n\nDoes this objective ask the learner to do exactly one of these, `
         + `and nothing broader or different? Answer "none" if it is about something else (${elsewhere.join(', ')}, `
         + `or a wider range of numbers). When more than one fits, `

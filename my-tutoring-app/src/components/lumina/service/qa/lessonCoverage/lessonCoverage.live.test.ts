@@ -1,12 +1,12 @@
 /**
- * LIVE calibration of the objective-coverage judge — skipped unless LIVE_GEMINI=1.
+ * LIVE calibration of the objective-coverage judge — skipped unless LIVE_AI=1.
  *
  * The mocked suite proves the machinery; this proves the JUDGE reads the
  * digest the way the five fixtures demand. Each run appends its rows to
  * qa/lesson-coverage/evals.jsonl with source `live-test`, so the model's
  * drift over time is queryable with `scripts/lesson-coverage.mjs report`.
  *
- * Run:  OPENAI_API_KEY=... LIVE_GEMINI=1 npx vitest run lessonCoverage.live
+ * Run:  OPENAI_API_KEY=... LIVE_AI=1 npx vitest run lessonCoverage.live
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,7 +17,7 @@ import { FIXTURES } from './fixtures';
 import { coverageLogLine, persistLessonCoverageEval } from './sink';
 import type { LessonCoverageEval } from './types';
 
-const LIVE = process.env.LIVE_GEMINI === '1';
+const LIVE = process.env.LIVE_AI === '1';
 const TIMEOUT = 120_000;
 const PHONICS_PACKAGE = join(process.cwd(), 'qa/lesson-bench/journeys/packages/kindergarten-phonics-1-letter-sound-group-1-s-a-t-i-p-n-20260905124353-ecrf.json');
 

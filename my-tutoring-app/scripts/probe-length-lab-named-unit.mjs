@@ -39,7 +39,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateLengthLab } = await runner.import('/src/components/lumina/service/math/gemini-length-lab.ts');
+  const { generateLengthLab } = await runner.import('/src/components/lumina/service/math/generate-length-lab.ts');
   for (const kase of CASES) {
     for (let i = 1; i <= draws; i++) {
       const label = `${kase.unit} draw ${i}`;

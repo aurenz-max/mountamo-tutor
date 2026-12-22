@@ -19,7 +19,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const print = console.log.bind(console);
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
@@ -56,7 +56,7 @@ const cases = [
 const summary = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateTransportChallenge } = await loader.import('/src/components/lumina/service/engineering/gemini-transport-challenge.ts');
+  const { generateTransportChallenge } = await loader.import('/src/components/lumina/service/engineering/generate-transport-challenge.ts');
   for (const c of cases) {
     const data = await generateTransportChallenge({
       componentId: 'transport-challenge', instanceId: `tc-${c.name}`,

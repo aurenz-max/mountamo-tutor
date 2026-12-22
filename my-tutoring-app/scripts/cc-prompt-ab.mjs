@@ -25,10 +25,10 @@ const cases = {
 };
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   for (const [name, prompt] of Object.entries(cases)) {
     const res = await ai.models.generateContent({
-      model: 'gemini-3.1-flash-lite-image',
+      model: 'image',
       contents: { parts: [{ text: prompt }] },
       config: { imageConfig: { aspectRatio: '1:1' } },
     });

@@ -2,7 +2,7 @@
 // The spec rides every generator's intent (`evidenceIntentBlock`, resolveGenerationContext). This bench replays saved
 // generator inputs from the Primer bench lessons through the real generators in two arms:
 //   base = the saved config, no spec        spec = the same config with `evidence` (or lessonObjectives[].evidence)
-// A blind judge (gemini-flash-latest, never told the arm) reads each output against the spec and counts the items whose
+// A blind judge (smart, never told the arm) reads each output against the spec and counts the items whose
 // right answer IS the evidence. A code check counts leaks of the spec's words into the content.
 // Usage: node scripts/evidence-wiring-bench.mjs [--cases=a,b] [--runs=2] [--out=name]
 // Writes qa/evidence-spec/wiring-<out>.json and prints a table.
@@ -16,7 +16,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 
 const TRACES = 'qa/topic-traces/primer-bench-2026-11-13';
@@ -69,9 +69,9 @@ mkdirSync(out, { recursive: true });
 const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   const { priceCall, withSpendSource } = await loader.import('/src/components/lumina/service/spend/spendMeter.ts');
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   const { getComponentById } = await loader.import('/src/components/lumina/service/manifest/catalog/index.ts');
 
   const { AsyncLocalStorage } = await import('node:async_hooks');
@@ -132,7 +132,7 @@ Read the activity's content (JSON, the data the screen is built from). For each 
 CONTENT:
 ${content}`;
     try {
-      const res = await ai.models.generateContent({ model: 'gemini-flash-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: JUDGE_SCHEMA, temperature: 0 } });
+      const res = await ai.models.generateContent({ model: 'smart', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: JUDGE_SCHEMA, temperature: 0 } });
       return JSON.parse(res.text);
     } catch (error) {
       return { error: String(error?.message ?? error) };

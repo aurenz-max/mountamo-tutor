@@ -15,7 +15,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
-import { selectSpatialPathChallenges } from '../../../service/math/gemini-spatial-path';
+import { selectSpatialPathChallenges } from '../../../service/math/generate-spatial-path';
 import type { SpatialPathChallenge, SpatialPathData } from './SpatialPath';
 import { threeRoutes } from './spatialPathLevers';
 

@@ -57,12 +57,12 @@ if (COMMAND === 'notes') {
   for (const n of notable) for (const s of n.note.signals) console.log(`  ${n.at.slice(0, 10)} ${n.subskill_id} ${n.primitive_type} [${s.kind}] ${s.what}`);
 } else if (COMMAND === 'replay') {
   const [casesPath, itemsPath, outPath] = paths;
-  const { generateComponentContent } = await load('service/geminiService.ts');
+  const { generateComponentContent } = await load('service/lessonService.ts');
   const { withGenerationRequest } = await load('service/generation/generationRequest.ts');
   const { openLearningObservations, scopedNotes } = await load('service/generation/learningObservationPacket.ts');
   const { withLearnerNotes } = await load('service/attemptNotes/withLearnerNotes.ts');
   const { resolveGenerationContext } = await load('service/generation/resolveGenerationContext.ts');
-  const { ai } = await load('service/geminiClient.ts');
+  const { ai } = await load('service/aiClient.ts');
   const { getComponentById } = await load('service/manifest/catalog/index.ts');
   // The same activity description the dispatch site passes, so the reported picks are the ones generation used.
   const activityOf = (item) => { const entry = getComponentById?.(item.componentId); const pinned = item.config?.targetEvalMode;
@@ -78,7 +78,7 @@ if (COMMAND === 'notes') {
     onObjective: { type: Type.BOOLEAN }, changedBeyondNotes: { type: Type.STRING },
   }, required: ['uses', 'leaksEarlierMistake', 'leakEvidence', 'onObjective', 'changedBeyondNotes'] };
   const judge = async (objective, notes, baseline, noted) => {
-    const response = await ai.models.generateContent({ model: 'gemini-flash-latest',
+    const response = await ai.models.generateContent({ model: 'smart',
       contents: `Two versions of the same learning activity were generated for one objective. Version B's generator was also given private teacher notes about the child, each with an instruction ("use").
 For each use, say whether version B's content reflects it where version A's does not ("yes"), only weakly ("partly") or not at all ("no"), and quote the fields of B that show it.
 "leaksEarlierMistake": true if any student-visible text in B (prompts, labels, hints, feedback, narration) states the child's earlier mistake, refers to the notes, or gives away an answer because of them; quote it.

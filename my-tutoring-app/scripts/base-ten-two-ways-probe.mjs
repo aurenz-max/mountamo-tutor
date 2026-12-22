@@ -16,7 +16,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -33,7 +33,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateBaseTenBlocks } = await loader.import('/src/components/lumina/service/math/gemini-base-ten-blocks.ts');
+  const { generateBaseTenBlocks } = await loader.import('/src/components/lumina/service/math/generate-base-ten-blocks.ts');
   const { twoWaysInstruction } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/baseTenWorkspace.ts');
   const { BASE_TEN_LEVERS, baseTenLeverContext, startLevers } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/baseTenLevers.ts');
   const cases = [

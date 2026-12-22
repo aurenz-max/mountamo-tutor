@@ -2,9 +2,9 @@
  * Inset schema + author guidance — the ONE shared copy (KC redesign P0,
  * 2026-09-05; closes qa/di/BACKLOG.md item 17 P1 debt).
  *
- * Two copies used to exist: `service/knowledge-check/gemini-knowledge-check.ts`
+ * Two copies used to exist: `service/knowledge-check/generate-knowledge-check.ts`
  * (`getInsetSchema` / `buildInsetPrompt`) and
- * `service/annotated-example/inset-helpers.ts` (`getInsetGeminiSchema` /
+ * `service/annotated-example/inset-helpers.ts` (`getInsetAISchema` /
  * `buildInsetPromptGuidance`). Both picked ONE inset type up front so the
  * schema stayed monomorphic (the simplify-the-schema rule). This module is
  * that implementation, once; both consumers import it and a third
@@ -32,9 +32,9 @@ export function isAuthorableInsetType(t: string | undefined): t is AuthorableIns
   return !!t && AUTHORABLE.has(t);
 }
 
-// ── Gemini schema per variant ────────────────────────────────────────
+// ── AI schema per variant ────────────────────────────────────────
 
-export function getInsetGeminiSchema(insetType: AuthorableInsetType): Schema {
+export function getInsetAISchema(insetType: AuthorableInsetType): Schema {
   const baseProps: Record<string, Schema> = {
     insetType: { type: Type.STRING, description: `Must be "${insetType}"` },
     label: {
@@ -280,7 +280,7 @@ export function getInsetGeminiSchema(insetType: AuthorableInsetType): Schema {
  *  `undefined`/`image`/unknown → null, so callers can keep `if (!schema)`. */
 export function getInsetSchema(insetType?: InsetType | null): Schema | null {
   if (!insetType || !isAuthorableInsetType(insetType)) return null;
-  return getInsetGeminiSchema(insetType);
+  return getInsetAISchema(insetType);
 }
 
 // ── Author-prompt guidance per variant ───────────────────────────────

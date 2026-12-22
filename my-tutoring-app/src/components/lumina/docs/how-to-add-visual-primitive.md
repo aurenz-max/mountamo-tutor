@@ -163,7 +163,7 @@ import {
 
 ### 5. Add to Gemini Service Schema
 
-Update `src/components/lumina/service/geminiService.ts` to enable AI generation
+Update `src/components/lumina/service/lessonService.ts` to enable AI generation
 
 #### 5a. Add to visualType enum
 
@@ -407,7 +407,7 @@ Before submitting your visual primitive, ensure:
 - [ ] TypeScript types defined in `types.ts`
 - [ ] Component exported from `index.tsx`
 - [ ] Added to `KnowledgeCheck.tsx` rendering logic
-- [ ] Schema added to `geminiService.ts` (enum, properties, documentation)
+- [ ] Schema added to `lessonService.ts` (enum, properties, documentation)
 - [ ] Example added to visual primitives tester (optional)
 - [ ] Component handles missing/invalid data gracefully
 - [ ] Styling follows design guidelines

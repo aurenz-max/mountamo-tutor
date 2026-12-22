@@ -1,5 +1,5 @@
 import { Type, ThinkingLevel } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { chemSummary } from '../../primitives/annotated-example/chemFigure';
 import type { GeneratedStep, StepGeneratorContext } from './generators/_shared';
 
@@ -7,7 +7,7 @@ import type { GeneratedStep, StepGeneratorContext } from './generators/_shared';
  * lightweight renderer. A review is supporting evidence, not a math oracle. */
 export async function reviewStepContent(ctx: StepGeneratorContext, candidate: GeneratedStep): Promise<string[]> {
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: `Check this worked-example step independently against the problem and solved grounding.
 Problem: ${ctx.problemStatement}
 Reader: ${ctx.gradeContext}

@@ -1,7 +1,7 @@
 # Contract: di-math-facts
 
 - **Derived:** 2026-10-02 (static: QA reports, tests, git history; no live census) · evidence window: 2026-07-24 → 2026-10-02
-- **Component:** `primitives/visual-primitives/direct-instruction/DiMathFactsTeaching.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diMathFactsDomain.ts`, `diMathFactsLevers.ts` · **Generator:** `service/direct-instruction/gemini-di-math-facts.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-math-facts'`)
+- **Component:** `primitives/visual-primitives/direct-instruction/DiMathFactsTeaching.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diMathFactsDomain.ts`, `diMathFactsLevers.ts` · **Generator:** `service/direct-instruction/generate-di-math-facts.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-math-facts'`)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)
@@ -41,7 +41,7 @@
 ### R5 — Tier sets operand structure, not the mode · OBSERVED
 - **Property:** easy within five, medium crosses five, hard crosses ten; the objective pool ceiling wins.
 - **Demanded by:** fact-fluency consumers.
-- **Probe:** `gemini-di-math-facts.structural.test.ts`.
+- **Probe:** `generate-di-math-facts.structural.test.ts`.
 
 ### R6 — Guidance fits the offer cap and has no line to recite · OBSERVED
 - **Property:** adapter guidance (`ROTATION_DOCTRINE` of the card + `WORKSPACE_DOCTRINE` + `LEVER_DOCTRINE` + `LEVER_TYPE_DOCTRINE.model`) ≤ 2000 characters; no "say exactly".

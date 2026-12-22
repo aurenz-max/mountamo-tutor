@@ -7,7 +7,7 @@
  */
 
 import { Type, Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { tryEvaluateKatex, patchResultString } from '../mathEvaluator';
 import type { AlgebraStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
 import {
@@ -60,7 +60,7 @@ async function generateAlgebraStep(
   const contextPrefix = buildStepContextPrefix(ctx);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: `Generate an ALGEBRA step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${contextPrefix}

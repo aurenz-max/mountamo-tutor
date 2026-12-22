@@ -1,5 +1,5 @@
 /**
- * Judge — Gemini calls for the AnnotatedExample two-act loop.
+ * Judge — AI calls for the AnnotatedExample two-act loop.
  *
  * Two server-side functions:
  *   - `transcribeWork` (vision, fast/cheap) — OCR + KaTeX formatting only,
@@ -13,7 +13,7 @@
  */
 
 import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { geometrySummary } from '../../primitives/annotated-example/geometryFigure';
 import { chemSummary } from '../../primitives/annotated-example/chemFigure';
 import { serializeInsetForPrompt } from './inset-helpers';
@@ -115,7 +115,7 @@ Rules:
 - If the canvas is blank or has no recognizable math, return an empty lines array.`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: [
       {
         parts: [
@@ -137,7 +137,7 @@ Rules:
 
   const text = response.text;
   if (!text) {
-    throw new Error('Empty response from Gemini Vision');
+    throw new Error('Empty response from image input');
   }
 
   let parsed: unknown;
@@ -424,7 +424,7 @@ Output a JSON judgment per the schema. Rules:
 6. **Tone.** The summary is shown to the student. Friendly, specific, formative. Never punitive. Name what they did well before what went wrong.`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -458,7 +458,7 @@ Output a JSON judgment per the schema. Rules:
 
 // ── reviewProgress ───────────────────────────────────────────────────
 //
-// Live mid-solve coaching. Text-only Gemini Lite call, runs every time
+// Live mid-solve coaching. Text-only model call, runs every time
 // the transcription rail produces a new line. The output drives a
 // progress band ("Step k of N") above the canvas and per-line tints in
 // the rail. NOT an authoritative verdict — compareWork still runs at
@@ -599,7 +599,7 @@ Output a JSON live-review per the schema. Rules:
 7. **on-track confirmation messages should NOT reveal the upcoming canonical operation.** You can confirm what the student just did ("Nice — you isolated the variable") but never preview the next move.`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ComparisonData } from '../types';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { generateConceptImage } from '../service/lessonApi';
 import {
   usePrimitiveEvaluation,
   type ComparisonPanelMetrics,

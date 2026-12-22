@@ -1,14 +1,14 @@
 import { describe, it, expect, vi } from 'vitest';
 
 const calls: { kind: string; config: any }[] = [];
-vi.mock('../geminiService', () => ({
+vi.mock('../lessonService', () => ({
   normalizeGradeLevel: (g: string) => g,
   generateComponentContent: vi.fn(async (item: any) => {
     calls.push({ kind: 'visual', config: item.config });
     return { type: item.componentId, instanceId: item.instanceId, data: {} };
   }),
 }));
-vi.mock('../knowledge-check/gemini-knowledge-check', () => ({
+vi.mock('../knowledge-check/generate-knowledge-check', () => ({
   generateKnowledgeCheck: vi.fn(async (_t: string, _g: string, config: any) => {
     calls.push({ kind: 'kc', config });
     return [{ id: 'p', type: 'multiple_choice' }];

@@ -1,4 +1,4 @@
-// Author one agent canvas (service/agent-kit/canvas) and save it to qa/canvas. Calls Gemini (metered) and needs Chromium.
+// Author one agent canvas (service/agent-kit/canvas) and save it to qa/canvas. Calls the model (metered) and needs Chromium.
 // Usage:
 //   node scripts/canvas-author.mjs --topic="..." --grade="grade 4" [--objective="..."] [--name=bridge]
 // Writes <date>-<name>.json (the canvas and its run record), .html (open it to play: ask, sandboxed canvas, Check) and

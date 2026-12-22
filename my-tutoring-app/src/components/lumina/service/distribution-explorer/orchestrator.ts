@@ -1,9 +1,9 @@
 /**
- * Distribution Explorer Orchestrator — single-stage Gemini call.
+ * Distribution Explorer Orchestrator — single-stage AI call.
  *
  * Picks a distribution family, initial parameters, lesson framing, and
  * a phase-appropriate challenge set in one shot. The math is computed
- * client-side from the chosen (family, params) pair — Gemini never invents
+ * client-side from the chosen (family, params) pair — the model never invents
  * PDF values, only narrative + challenges.
  *
  * Wave-1 simplification vs. annotated-example:
@@ -17,7 +17,7 @@
  */
 
 import { Type, Schema } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import {
   resolveEvalModeConstraint,
   constrainChallengeTypeEnum,
@@ -42,7 +42,7 @@ import type {
 // Each eval mode in the catalog maps to a subset of these challenge types.
 // The phase-specific authoring instructions in `phaseGuidance` below remain
 // the primary source of mode-specific content guidance — these docs are a
-// schema-level safety net so Gemini cannot emit a disallowed type.
+// schema-level safety net so the model cannot emit a disallowed type.
 
 const CHALLENGE_TYPE_DOCS: Record<string, ChallengeTypeDoc> = {
   guided_exploration: {
@@ -78,7 +78,7 @@ const VALID_CHALLENGE_TYPES = new Set<ChallengeType>([
 // ── Schema ───────────────────────────────────────────────────────────
 //
 // Flat challenge bag: `type` discriminates which fields are required.
-// Gemini schemas don't express discriminated unions cleanly, so per-type
+// AI schemas don't express discriminated unions cleanly, so per-type
 // fields are nullable and we coerce in post-validation. Same pattern AE
 // uses for the inset bag.
 
@@ -434,7 +434,7 @@ export async function runDistributionOrchestrator(
   });
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',

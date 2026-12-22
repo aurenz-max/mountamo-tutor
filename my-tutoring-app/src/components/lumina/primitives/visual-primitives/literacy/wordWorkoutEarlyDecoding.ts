@@ -1,7 +1,7 @@
 /**
  * Code-owned early-decoding scope for WordWorkout's beyond-CVC modes.
  *
- * Gemini may choose among these entries, but it cannot invent the words,
+ * The model may choose among these entries, but it cannot invent the words,
  * decoding chunks, context, or answer key. That makes "Kindergarten scope" a
  * runtime invariant rather than a prompt suggestion.
  */

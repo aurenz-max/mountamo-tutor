@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
-import { ORAL_SENTENCE_STUDIO_FALLBACKS } from '../../../service/literacy/gemini-oral-sentence-studio';
+import { ORAL_SENTENCE_STUDIO_FALLBACKS } from '../../../service/literacy/generate-oral-sentence-studio';
 import { ORAL_SENTENCE_MISSES, oralSentenceStudioCard } from './oralSentenceStudio.card';
 import { wordItemsOf, oralSentenceSpokenMisses, type OralWordsItem } from './oralSentenceStudioDomain';
 import { ORAL_SENTENCE_LEVERS, PICTURES_LEVER, STRIP_LEVER, wordPicturesLeak } from './oralSentenceStudioLevers';

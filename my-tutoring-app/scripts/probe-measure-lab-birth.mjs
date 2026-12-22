@@ -61,7 +61,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateMeasureLab } = await runner.import(`${base}service/math/gemini-measure-lab.ts`);
+  const { generateMeasureLab } = await runner.import(`${base}service/math/generate-measure-lab.ts`);
   const { measureLabOracle } = await runner.import(`${base}service/qa/oracles/measure-lab.ts`);
 
   for (const kase of CASES) {

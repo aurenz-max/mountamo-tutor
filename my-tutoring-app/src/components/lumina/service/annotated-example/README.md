@@ -4,11 +4,11 @@ Three-stage pipeline that turns a topic prompt into a [RichAnnotatedExampleData]
 
 ## Why three stages instead of one (vs. DeepDive)
 
-[gemini-deep-dive.ts](../core/gemini-deep-dive.ts) uses two stages — orchestrator plans block types and content briefs, then per-block generators run in parallel. That works for editorial / exploratory content where the LLM owns both *what to teach* and *how to render it*.
+[generate-deep-dive.ts](../core/generate-deep-dive.ts) uses two stages — orchestrator plans block types and content briefs, then per-block generators run in parallel. That works for editorial / exploratory content where the LLM owns both *what to teach* and *how to render it*.
 
 For worked math examples, that pattern fails: the planner doesn't know if the math is correct, the per-block generators have no shared math state, and the LLM tends to hallucinate intermediate steps. So we split planning from solving:
 
-1. **SOLVER** ([solver.ts](solver.ts)) — `gemini-flash-latest` with thinking HIGH and **code execution** writes a free-form prose solution. It separates strategic moves with `---`. It knows nothing about primitives. Code execution is the trick — every numerical step is grounded in a Python run, not LLM arithmetic.
+1. **SOLVER** ([solver.ts](solver.ts)) — `smart` with thinking HIGH and **code execution** writes a free-form prose solution. It separates strategic moves with `---`. It knows nothing about primitives. Code execution is the trick — every numerical step is grounded in a Python run, not LLM arithmetic.
 2. **BLOCKS** ([blocks.ts](blocks.ts)) — deterministic split on `---`. No LLM. The solver already decided where one move ends and the next begins; re-deriving that boundary with another LLM just loses information.
 3. **PLAN + GENERATE** ([planner.ts](planner.ts) + [registry.ts](registry.ts) + [generators/](generators/)) — the planner sees the *whole* solved problem and produces an ordered `StepSpec[]`. Each spec maps 1:1 to a block, consolidates two adjacent blocks, or is **injected** (no grounding block — e.g. an opening graph for an area-between-curves problem). Per-spec generators run in parallel.
 
@@ -48,12 +48,12 @@ topic + gradeContext
 |---|---|---|
 | [solver.ts](solver.ts) | 1 | LLM solve with code execution. Output format is strict (TITLE/SUBJECT/PROBLEM/STRATEGY + `---`-separated moves). |
 | [blocks.ts](blocks.ts) | 2 | Pure string split. Re-indexes after filtering empty blocks. |
-| [planner.ts](planner.ts) | 3a | Single LLM call (`gemini-flash-latest`, thinking HIGH). Picks `stepType` per spec from the registry. Defaults to 1:1; merge/inject are explicitly bounded. Falls back to a 1:1 algebra plan on hard failure (`buildFallbackPlan`). |
+| [planner.ts](planner.ts) | 3a | Single LLM call (`smart`, thinking HIGH). Picks `stepType` per spec from the registry. Defaults to 1:1; merge/inject are explicitly bounded. Falls back to a 1:1 algebra plan on hard failure (`buildFallbackPlan`). |
 | [registry.ts](registry.ts) | 3b | Single source of truth for the primitive catalog. Planner reads `whenToUse` from here; orchestrator looks up `generate` and `extractResult`. |
 | [generators/_shared.ts](generators/_shared.ts) | 3b | `PrimitiveDef` interface + `StepGeneratorContext` + the shared annotation schema (steps / strategy / misconceptions / connections — same 4 layers on every step). |
-| [generators/<type>.ts](generators/) | 3b | One file per primitive. Owns its Gemini schema, prompt, and post-processing. |
+| [generators/<type>.ts](generators/) | 3b | One file per primitive. Owns its AI schema, prompt, and post-processing. |
 | [mathEvaluator.ts](mathEvaluator.ts) | 3b | Numerical correction — when a transition's "to" disagrees with what `from` actually evaluates to, patch the string. Used by the algebra generator. |
-| [gemini-annotated-example.ts](gemini-annotated-example.ts) | orchestrator | Wires all four stages. Public entrypoint. |
+| [generate-annotated-example.ts](generate-annotated-example.ts) | orchestrator | Wires all four stages. Public entrypoint. |
 
 ## The `PrimitiveDef` contract
 
@@ -125,7 +125,7 @@ export type StepContent =
 
 ```ts
 import { Type, type Schema } from '../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import {
   ANNOTATIONS_SCHEMA_FIELDS,
   ANNOTATIONS_REQUIRED,
@@ -139,7 +139,7 @@ import {
 const MY_NEW_SCHEMA: Schema = {
   type: Type.OBJECT,
   properties: {
-    // …flat fields. Avoid deep nesting — Gemini flash-lite returns malformed JSON
+    // …flat fields. Avoid deep nesting — the model returns malformed JSON
     // on schemas with 6+ types or 3+ nesting levels. Use rowNcolM patterns instead.
     ...ANNOTATIONS_SCHEMA_FIELDS,
   },
@@ -148,7 +148,7 @@ const MY_NEW_SCHEMA: Schema = {
 
 async function generateMyNewStep(ctx: StepGeneratorContext) {
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: `…${buildStepContextPrefix(ctx)}…${annotationPromptSuffix(ctx.pedagogicalGoal)}`,
     config: { responseMimeType: 'application/json', responseSchema: MY_NEW_SCHEMA },
   });
@@ -195,7 +195,7 @@ You also need a renderer in [primitives/annotated-example/StepContentRenderer.ts
 
 ## Generator-as-orchestrator (escalation pattern)
 
-A `PrimitiveDef.generate` is just `(ctx) => Promise<GeneratedStep>`. There's nothing requiring it to be one Gemini call. When a primitive's responsibilities grow — e.g. `canvas-2d` needs to extract curves, then resolve intersection points, then place labels without collision — the generator can fan out into multiple parallel calls internally. Look at how [gemini-deep-dive.ts](../core/gemini-deep-dive.ts)'s `generateDiagram` does this: meta call → image call → vision-model placement call, all inside one block generator.
+A `PrimitiveDef.generate` is just `(ctx) => Promise<GeneratedStep>`. There's nothing requiring it to be one AI call. When a primitive's responsibilities grow — e.g. `canvas-2d` needs to extract curves, then resolve intersection points, then place labels without collision — the generator can fan out into multiple parallel calls internally. Look at how [generate-deep-dive.ts](../core/generate-deep-dive.ts)'s `generateDiagram` does this: meta call → image call → vision-model placement call, all inside one block generator.
 
 The contract is what matters: in goes a `StepGeneratorContext`, out comes a `GeneratedStep`. How many LLM calls and what models you use is private to the generator. So **"new primitive" doesn't mean "new monolithic prompt"** — it means a new schema + renderer + planner entry. The generator behind it can be as orchestrated as it needs to be, and over time some sub-steps in a primitive's generation will not be LLM calls at all (deterministic math evaluators, registered checkers, planner-injected scaffolding).
 

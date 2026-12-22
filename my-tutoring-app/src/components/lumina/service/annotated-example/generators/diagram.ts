@@ -5,7 +5,7 @@
  */
 
 import { Type, Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { parseDiagramVisual, numberLineFromTicks } from '../../../primitives/annotated-example/diagramVisual';
 import { generateVerifiedStep } from '../content-review';
 import type { DiagramStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
@@ -62,7 +62,7 @@ async function generateDiagramStep(
   const contextPrefix = buildStepContextPrefix(ctx);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: `Generate a DIAGRAM step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${contextPrefix}
@@ -105,7 +105,7 @@ export const diagramPrimitive: PrimitiveDef = {
     // Select representation separately so the content call has a monomorphic
     // schema: its mathematical fields are required, never nullable guesses.
     const selection = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: `Choose the simplest diagram representation for this specific worked move.
 ${buildStepContextPrefix(ctx)}
 Use number-line for positions/jumps along a scale; groups for counted objects or equal groups; fraction-bar for part of one whole; drawing for geometry or other schematics. Return the kind only.`,

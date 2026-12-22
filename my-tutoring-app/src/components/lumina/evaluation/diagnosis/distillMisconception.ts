@@ -1,6 +1,6 @@
 import 'server-only';
 import { Type, Schema } from '../../service/aiProvider/aiTypes';
-import { ai } from '../../service/geminiClient';
+import { ai } from '../../service/aiClient';
 import { HYPOTHESIS_CHECKS, verify } from '../../service/typesafe/verify';
 import { knownMisconceptions, type KnownMisconception } from '../../service/misconceptions/registry';
 import {
@@ -14,7 +14,7 @@ import {
 /**
  * S2 — The shared misconception distiller.
  *
- * One schema-constrained Gemini call, built like a judge (response schema,
+ * One schema-constrained AI call, built like a judge (response schema,
  * asymmetric outcomes, honest abstain). It turns a DiagnosisEvidence packet
  * into a single student-model sentence that can be used VERBATIM as a
  * generation instruction for the next problem — or it abstains.
@@ -29,7 +29,7 @@ import {
  *  - No leakage: hypothesis and guidance omit target answers. The
  *    prompt forbids restating the score or emitting answer text.
  *
- * This file is server-only (it holds the Gemini key path). The Diagnosis Lab
+ * This file is server-only (it holds the AI key path). The Diagnosis Lab
  * and any client caller reach it through the `/api/lumina` `distillMisconception`
  * action, never by importing it.
  */
@@ -231,7 +231,7 @@ export async function distillMisconception(
   let raw: RawDiagnosis;
   try {
     const result = await ai.models.generateContent({
-      model: 'gemini-flash-latest', // NEVER flash-lite — judge-quality ruling (PRD §3).
+      model: 'smart', // NEVER flash-lite — judge-quality ruling (PRD §3).
       contents: [{ parts: [{ text: prompt }] }],
       config: {
         responseMimeType: 'application/json',
@@ -247,7 +247,7 @@ export async function distillMisconception(
     // Schema-reject or parse failure: one prompt-JSON retry, then abstain.
     try {
       const result = await ai.models.generateContent({
-        model: 'gemini-flash-latest',
+        model: 'smart',
         contents: [
           {
             parts: [

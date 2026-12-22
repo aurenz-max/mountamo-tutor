@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { FoundationExplorerData, FoundationConcept } from '../types';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { generateConceptImage } from '../service/lessonApi';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { useChallengeProgress } from '../hooks/useChallengeProgress';
 import { usePhaseResults, type PhaseConfig } from '../hooks/usePhaseResults';

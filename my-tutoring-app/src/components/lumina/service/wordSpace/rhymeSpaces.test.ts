@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lexWord, rimeOf } from './lexicon';
 import { mulberry32, tierPick, tierPickSplit } from './pick';
 import { rhymeSpace, rhymesWith, spelledRime, type RhymeSpaceMode } from './rhymeSpaces';
-import { holdsRhymeIntegrity } from '../literacy/gemini-rhyme-studio';
+import { holdsRhymeIntegrity } from '../literacy/generate-rhyme-studio';
 import type { SupportTier } from '../generation/generationContext';
 
 const TIERS: SupportTier[] = ['easy', 'medium', 'hard'];

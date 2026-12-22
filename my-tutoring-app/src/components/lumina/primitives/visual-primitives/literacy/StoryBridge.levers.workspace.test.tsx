@@ -13,7 +13,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
-import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/gemini-story-bridge';
+import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/generate-story-bridge';
 import { itemsFromChallenges } from './storyBridgeDomain';
 import type { StoryBridgeChallengeType } from './StoryBridge';
 

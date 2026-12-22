@@ -34,7 +34,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateAtomBuilder } = await loader.import('/src/components/lumina/service/chemistry/gemini-atom-builder.ts');
+  const { generateAtomBuilder } = await loader.import('/src/components/lumina/service/chemistry/generate-atom-builder.ts');
   const { atomAskInstruction, passingBuilds } = await loader.import('/src/components/lumina/primitives/visual-primitives/chemistry/atomBuild.ts');
   const ctx = (grade, targetEvalMode) => ({
     componentId: 'atom-builder', instanceId: `ab-${grade}`, topic: 'Atomic structure', grade, gradeLevel: 'elementary',

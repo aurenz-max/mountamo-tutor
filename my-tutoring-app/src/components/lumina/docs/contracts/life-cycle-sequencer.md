@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (workspace W1 binding + levers; no earlier contract)
 - **Component:** `primitives/visual-primitives/biology/LifeCycleSequencer.tsx` (workspace-only) · **Boss:**
   `biology/lifeCycleSequencer.card.ts` + `biology/lifeCycleSequencer.boss.ts` · **Domain:** `biology/lifeCycleSequencerWorkspace.ts` ·
-  **Levers:** `biology/lifeCycleSequencerLevers.ts` (`LIFE_CYCLE_LEVERS`) · **Generator:** `service/biology/gemini-life-cycle-sequencer.ts` ·
+  **Levers:** `biology/lifeCycleSequencerLevers.ts` (`LIFE_CYCLE_LEVERS`) · **Generator:** `service/biology/generate-life-cycle-sequencer.ts` ·
   **Catalog:** `service/manifest/catalog/biology.ts`
 - **Modes:** `sequence` (β 3.0, the only task identity; registered 2026-10-09, backend `problem_type_registry.py` matches).
   The payload is ONE sequence, so a session has one item, `cycle`.

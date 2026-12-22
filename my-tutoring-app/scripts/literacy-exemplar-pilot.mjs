@@ -39,7 +39,7 @@ try {
     {id:'blend-oral',text:'Listen to three separately spoken sounds and say the whole word they make, without seeing letters.',expectedFamilies:['phoneme-explorer'],expectedTasks:['phoneme-explorer::blend']},
     {id:'morphology-boundary',text:'Build words by combining roots with prefixes and suffixes, and explain how the parts change meaning.',expectedFamilies:['word-builder'],expectedTasks:[]},
   ];
-  if (!existsSync(join(out,'protocol.json'))) save('protocol.json',{subject:'literacy',primitives:literacy.length,modes:cards.length,generationModel:'gemini-flash-lite-latest',embeddingModel,dimensions:768,queries,
+  if (!existsSync(join(out,'protocol.json'))) save('protocol.json',{subject:'literacy',primitives:literacy.length,modes:cards.length,generationModel:'fast',embeddingModel,dimensions:768,queries,
     scope:'All literacy catalog primitives, all actual modes, supported audiences. No benchmark queries provided to exemplar generation. Labels are tester-authored consideration probes, not human gold or mastery judgments.',
     policy:'8 examples per declared mode, one call per primitive. Exact dedupe only, within same mode/audience/contribution. Source quotation validation is not semantic verification. Compare fixed top-12 task pools; no per-result tuning.',sourceHashes:{runner:hash(readFileSync('scripts/literacy-exemplar-pilot.mjs','utf8')),catalog:hash(literacy)}});
   const familyDiscovery=await prepareSemanticDiscovery({topic:'Literacy',candidates:all},ai,resolve('qa/lesson-planner/discovery-cache'));
@@ -48,7 +48,7 @@ try {
   async function generate(c) {
     if(existsSync(join(out,`capabilities/${c.id}.json`))) return;
     const base='src/components/lumina/service';
-    const generator=[`${base}/literacy/gemini-${c.id}.ts`,`${base}/${c.id}/gemini-${c.id}.ts`].find(existsSync);
+    const generator=[`${base}/literacy/generate-${c.id}.ts`,`${base}/${c.id}/generate-${c.id}.ts`].find(existsSync);
     if(!generator) throw new Error(`Missing generator for ${c.id}`);
     const text=readFileSync(generator,'utf8');
     const componentRelative=text.match(/from\s+["']([^"']*primitives[^"']+)["']/)?.[1];
@@ -68,7 +68,7 @@ Return every actual catalog evalMode exactly once. Do not invent recall/apply/tr
 For each mode write 8 nonduplicate representative objectives across supported audiences only. Vary formal standards, teacher shorthand and I-can language, verbs and concrete contexts. The objective's learner action must be achievable by the actual task. Mark contribution direct_assessment, instruction, or partial_support honestly. A displayed explanation is not an assessment. Do not invent configurations, arbitrary word/letter restrictions, judging capabilities, grades or transfer ability. Examples cannot certify generator fidelity to a requested scope. Avoid repeating the primitive identifier; domain vocabulary is allowed. No need for 8 if the supported task cannot honestly sustain that diversity: return fewer and explain the limit.
 Write 3-5 boundary examples relative to an actual mode, labeling different_mode, partial, unsupported, or ambiguous. A neighbor is not necessarily the only correct home. Neighbors' capabilities are not independently verified here. Output JSON only.`;
     const began=performance.now();
-    const result=await ai.models.generateContent({model:'gemini-flash-lite-latest',contents:prompt,config:{responseMimeType:'application/json',responseSchema:schema,thinkingConfig:{thinkingLevel:'LOW'},maxOutputTokens:16000,httpOptions:{timeout:120000}}});
+    const result=await ai.models.generateContent({model:'fast',contents:prompt,config:{responseMimeType:'application/json',responseSchema:schema,thinkingConfig:{thinkingLevel:'LOW'},maxOutputTokens:16000,httpOptions:{timeout:120000}}});
     const record=JSON.parse(result.text);
     const modeKeys=c.evalModes?.map(m=>m.evalMode)??[];
     if(record.primitiveId!==c.id || record.modes.length!==modeKeys.length || new Set(record.modes.map(m=>m.evalMode)).size!==modeKeys.length || record.modes.some(m=>!modeKeys.includes(m.evalMode))) throw new Error(`Mode identity mismatch ${c.id}`);

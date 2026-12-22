@@ -50,8 +50,8 @@ Still their own skills: `/add-eval-modes`, `/add-support-tiers`, `/add-live-tuto
   well. Content must vary across runs and fit the lesson it is placed in.
 - **Registration pattern:** component, types, catalog entry, generator, tester. Create all files
   before verification. `ADDING_PRIMITIVES.md` is the human reference behind this checklist.
-- **Keep Gemini schemas small.** Past about 6 types or deep nesting the model has returned
-  malformed JSON; aim for 3-4 types and remove redundancy. (Written for an older Gemini; not
+- **Keep AI schemas small.** Past about 6 types or deep nesting the model has returned
+  malformed JSON; aim for 3-4 types and remove redundancy. (Written for an older the model; not
   re-tested.)
 - **Lifecycle:** primitives are built in layers. This skill births L0, each capability or `/add-*`
   skill raises one layer, `/eval-test` closes every layer. Ladder:
@@ -62,7 +62,7 @@ Still their own skills: `/add-eval-modes`, `/add-support-tiers`, `/add-live-tuto
   (`primitive-contract` derives it). If the new demand contradicts an existing requirement, fork
   (eval-mode split → band gate → config axis → variant); never edit in place over a conflict.
 
-> **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
+> **Paid AI runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
 
 # Add New Lumina Primitive
 
@@ -129,7 +129,7 @@ This is the **only creative work**. Read ONE reference component from the same d
 Five principles distilled from shipped-then-corrected primitives. Write a one-line answer to each; a principle the design can't pass needs an explicit justification surfaced to the user before proceeding. Some primitives ARE legitimate exceptions (a vocabulary card has no simulation) — but the exception must be *chosen*, never defaulted into.
 
 1. **Direct manipulation first** — What does the student TOUCH that is the learning object itself? Sliders and buttons may set parameters; they never replace the core interaction. A "Launch" button is a spectator sport; dragging the rocket upward is an experience. ([[direct-manipulation-first]])
-2. **Living simulation** — If the primitive depicts a system or process, the visual must BE the explanation: the component owns real state/physics that visibly responds to the student, Gemini owns the words. A labeled diagram + MCQ is a worksheet in glass chrome — ask "how would this teach a student how a steam engine works?" ([[living-simulation-pattern]])
+2. **Living simulation** — If the primitive depicts a system or process, the visual must BE the explanation: the component owns real state/physics that visibly responds to the student, the model owns the words. A labeled diagram + MCQ is a worksheet in glass chrome — ask "how would this teach a student how a steam engine works?" ([[living-simulation-pattern]])
 3. **Production over recognition** — Does the student *produce* (build, place, arrange, say, write) rather than only choose among options? Where the skill allows production, recognition-only is the weaker birth. And multi-step reasoning gets built INTO the interaction as explicit steps (PercentBar's `steps[]`), never collapsed into one slider/control. ([[production-modality-roadmap]], [[multistep-over-single-slider]])
 4. **No visible timers on fluency** — If this primitive measures fluency or speed, capture response time silently in metrics; never render a countdown or ticking clock. Visible time pressure changes what's being measured and punishes anxious students. ([[no-timer-on-fact-fluency]])
 5. **No answer-leak by layout** — Can the challenge be solved from the default UI state, placeholder text, labels, option phrasing, or the visual layout alone? Phase 6 audits leaks, but a leak *designed into the layout* costs a rewrite — design it out now. (CLAUDE.md Pedagogy rule #1)
@@ -216,9 +216,9 @@ Classify the per-challenge data BEFORE designing the schema. This determines whe
 
 | Per-challenge data | Fork | Examples |
 |---|---|---|
-| **Code-authored** (the content is a world, simulation, or item space code builds fully — every item, answer and fixed label) | **C: Code-only** — no Gemini call. `registerContextGenerator` with a pure function of `ctx` (eval mode, `config.difficulty`, a seed) that returns N varied items; the catalog `description` names only the skills it was built for, so the manifest places it there and nowhere else | `dot-cards`, `machine-workshop`, `circuit-workbench`, `buoyancy-harbor` (`service/<domain>/<id>-generator.ts`) |
-| **Value-only** (a number, coordinate, target, matrix values) | **A: Pool service** — Gemini emits wrapper only; local code picks N values | `factor-tree`, `place-value-chart`, `area-model`, `matrix-display`, `slope-triangle`, `histogram`, `systems-equations` |
-| **Content-bearing** (word problem text, scenario context, label sets) | **B: Orchestrator** — N parallel Gemini calls; results merged | `bar-model`, `tape-diagram`, `coin-counter` |
+| **Code-authored** (the content is a world, simulation, or item space code builds fully — every item, answer and fixed label) | **C: Code-only** — no AI call. `registerContextGenerator` with a pure function of `ctx` (eval mode, `config.difficulty`, a seed) that returns N varied items; the catalog `description` names only the skills it was built for, so the manifest places it there and nowhere else | `dot-cards`, `machine-workshop`, `circuit-workbench`, `buoyancy-harbor` (`service/<domain>/<id>-generator.ts`) |
+| **Value-only** (a number, coordinate, target, matrix values) | **A: Pool service** — the model emits wrapper only; local code picks N values | `factor-tree`, `place-value-chart`, `area-model`, `matrix-display`, `slope-triangle`, `histogram`, `systems-equations` |
+| **Content-bearing** (word problem text, scenario context, label sets) | **B: Orchestrator** — N parallel AI calls; results merged | `bar-model`, `tape-diagram`, `coin-counter` |
 
 Document the choice in the Required Fields Manifest in Phase 2c so the Phase 4 Generator Agent knows which fork to build.
 
@@ -542,7 +542,7 @@ Tasks:
 Create a content generator for a Lumina primitive. This is the MOST CRITICAL file —
 it determines whether the primitive renders correctly or breaks silently.
 
-If Phase 2c chose Fork C (code-only): skip Task 2's schema and every Gemini step. Write
+If Phase 2c chose Fork C (code-only): skip Task 2's schema and every AI step. Write
 `service/<domain>/<id>-generator.ts` exporting a pure `(ctx: GenerationContext) => <Name>Data`
 that reads eval mode, `config.difficulty` and a seed, builds N distinct items with code-computed
 answers, and register it with `registerContextGenerator`. Same Required Fields Contract, same
@@ -572,20 +572,20 @@ The component READS these fields — if any are missing, the challenge renders b
    `my-tutoring-app/src/components/lumina/primitives/visual-primitives/<domain>/<Name>.tsx`
 
 2. Read ONE existing generator from the same domain for patterns:
-   `my-tutoring-app/src/components/lumina/service/<domain>/gemini-<existing>.ts`
+   `my-tutoring-app/src/components/lumina/service/<domain>/generate-<existing>.ts`
 
 ### Task 2: Design the schema
 
-Design a Gemini schema that reliably produces multi-instance valid data. **Read [PRD §4 + §5](../../../my-tutoring-app/src/components/lumina/docs/PRD_WITHIN_MODE_INSTANCE_DENSITY.md) before designing anything — the schema decision is upstream of the schema text.**
+Design an AI schema that reliably produces multi-instance valid data. **Read [PRD §4 + §5](../../../my-tutoring-app/src/components/lumina/docs/PRD_WITHIN_MODE_INSTANCE_DENSITY.md) before designing anything — the schema decision is upstream of the schema text.**
 
 **CRITICAL SCHEMA RULES:**
 
 1. **Pick the fork from Phase 2c (PRD §5 rule 1).** The per-challenge data classification was made in Phase 2c. Now build the corresponding generator shape:
 
-   **Fork A — Pool service (value-only per-challenge data).** Gemini emits ONLY the session wrapper (title, description, challengeType, mode flags). The N challenges are built deterministically in local code.
+   **Fork A — Pool service (value-only per-challenge data).** The model emits ONLY the session wrapper (title, description, challengeType, mode flags). The N challenges are built deterministically in local code.
 
    ```typescript
-   // Schema: wrapper metadata only — Gemini does NOT emit per-challenge data
+   // Schema: wrapper metadata only — the model does NOT emit per-challenge data
    const wrapperSchema: Schema = {
      type: Type.OBJECT,
      properties: {
@@ -603,11 +603,11 @@ Design a Gemini schema that reliably produces multi-instance valid data. **Read 
    return { ...wrapper, challenges };
    ```
 
-   Reference: [gemini-factor-tree.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-factor-tree.ts), [gemini-balance-scale.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-balance-scale.ts), [gemini-histogram.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-histogram.ts), [gemini-systems-equations.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-systems-equations.ts).
+   Reference: [generate-factor-tree.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-factor-tree.ts), [generate-balance-scale.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-balance-scale.ts), [generate-histogram.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-histogram.ts), [generate-systems-equations.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-systems-equations.ts).
 
    > Note: the Fork A "Auto (mixed)" single-tier trap (**SP-21**) only exists once a primitive has 2+ challengeType tiers. At birth there is one challengeType, so it cannot fire — `/add-eval-modes` owns the mixed-path fix and documents it when the ladder is built. Design the pool builder so a `selectMixed<Name>Challenges` sibling is easy to add later (per-type builder functions, `canonKey` dedup — both already required below).
 
-   **Fork B — Orchestrator (content-bearing per-challenge data).** N parallel Gemini calls (Promise.all) of a per-mode sub-generator; results merged into `challenges[]`. Use **orchestrator-same-mode** (one call shape, N copies) when the session pins to a single eval mode (the common case). Use **orchestrator-mixed-type** only when one render spans multiple challenge types.
+   **Fork B — Orchestrator (content-bearing per-challenge data).** N parallel AI calls (Promise.all) of a per-mode sub-generator; results merged into `challenges[]`. Use **orchestrator-same-mode** (one call shape, N copies) when the session pins to a single eval mode (the common case). Use **orchestrator-mixed-type** only when one render spans multiple challenge types.
 
    ```typescript
    const subGenerator = subGeneratorFor(challengeType);
@@ -618,11 +618,11 @@ Design a Gemini schema that reliably produces multi-instance valid data. **Read 
    return { ...firstResult.wrapper, challenges };
    ```
 
-   Reference: [gemini-bar-model.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-bar-model.ts), [gemini-tape-diagram.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-tape-diagram.ts), [gemini-function-sketch.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-function-sketch.ts).
+   Reference: [generate-bar-model.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-bar-model.ts), [generate-tape-diagram.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-tape-diagram.ts), [generate-function-sketch.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-function-sketch.ts).
 
-2. **Structured-output Gemini is CONVERGENT on values (PRD §5 rule 2).** With `responseMimeType: "application/json"` + `responseSchema`, Gemini IGNORES temperature for numeric/categorical values — same composites, same coordinates, same scenarios on every call, even at temperature 0.9. This is documented in [NUMBER_POOL_SERVICE.md](../../../my-tutoring-app/src/components/lumina/service/math/NUMBER_POOL_SERVICE.md).
+2. **Structured-output the model is CONVERGENT on values (PRD §5 rule 2).** With `responseMimeType: "application/json"` + `responseSchema`, the model IGNORES temperature for numeric/categorical values — same composites, same coordinates, same scenarios on every call, even at temperature 0.9. This is documented in [NUMBER_POOL_SERVICE.md](../../../my-tutoring-app/src/components/lumina/service/math/NUMBER_POOL_SERVICE.md).
 
-   **Implication:** if you put per-challenge value fields in the Gemini schema and rely on temperature for variance, the N challenges will be near-identical. ALWAYS pre-randomize value-only fields in code (Fork A) or use N independent parallel calls so independent draws produce variance (Fork B). NEVER rely on prompt-level "spread coverage" instructions to Gemini — they don't work.
+   **Implication:** if you put per-challenge value fields in the AI schema and rely on temperature for variance, the N challenges will be near-identical. ALWAYS pre-randomize value-only fields in code (Fork A) or use N independent parallel calls so independent draws produce variance (Fork B). NEVER rely on prompt-level "spread coverage" instructions to the model — they don't work.
 
 3. **Pool-service variance enforcement (PRD §5 rule 3).** When the pool has structural categories beyond a single binary (odd/even, easy/hard, operation-family, distribution-shape), enforce one-per-category before back-filling. Standard pattern:
 
@@ -643,7 +643,7 @@ Design a Gemini schema that reliably produces multi-instance valid data. **Read 
 
 4. **Pre-compute expected answers in the generator (PRD §5 rule 4).** For deterministic-answer challenges, store `expectedScalar` / `expectedMatrix` / `expectedX,Y` / `targetAnswer` on the challenge object. Submit-time scoring becomes `parseFloat(input) === expected`. NEVER re-derive at submit — that's a class of stale-state bugs the multi-instance refactor exists to eliminate.
 
-5. **Back-solve from the integer answer when constraints depend on it (PRD §5 rule 5).** Don't forward-search for integer solutions; pick `(x₀, y₀)` freely, then derive equation parameters that make both lines pass through it. Acceptance rate goes from ~5% to ~95%. Reference: `buildSlopeInterceptChallenge` in [gemini-systems-equations.ts](../../../my-tutoring-app/src/components/lumina/service/math/gemini-systems-equations.ts).
+5. **Back-solve from the integer answer when constraints depend on it (PRD §5 rule 5).** Don't forward-search for integer solutions; pick `(x₀, y₀)` freely, then derive equation parameters that make both lines pass through it. Acceptance rate goes from ~5% to ~95%. Reference: `buildSlopeInterceptChallenge` in [generate-systems-equations.ts](../../../my-tutoring-app/src/components/lumina/service/math/generate-systems-equations.ts).
 
 6. **Canonical-key dedup** prevents duplicate challenges within a session:
 
@@ -667,10 +667,10 @@ Design a Gemini schema that reliably produces multi-instance valid data. **Read 
 
    `useChallengeProgress` uses these IDs as React keys and the reset useEffect's dependency — collisions silently break the per-challenge state reset.
 
-8. **Flatten arrays inside challenge objects** to avoid malformed LLM JSON (Fork B only, since Fork A doesn't emit per-challenge data from Gemini):
+8. **Flatten arrays inside challenge objects** to avoid malformed LLM JSON (Fork B only, since Fork A doesn't emit per-challenge data from the model):
    - `options: string[]` → `option0`, `option1`, `option2`, `option3`
    - `coins: {type, count}[]` → `coin0Type`/`coin0Count` through `coin3Type`/`coin3Count`
-   - After Gemini call, reconstruct arrays from flat fields.
+   - After AI call, reconstruct arrays from flat fields.
 
 9. **NEVER make a field nullable if the component reads it without a fallback.** Cross-check against the Required Fields Contract.
 
@@ -689,13 +689,13 @@ Design a Gemini schema that reliably produces multi-instance valid data. **Read 
 
 ### Task 3: Write the generator
 
-Create: `my-tutoring-app/src/components/lumina/service/<domain>/gemini-<id>.ts`
+Create: `my-tutoring-app/src/components/lumina/service/<domain>/generate-<id>.ts`
 
 Structure:
 ```typescript
 import { Type, type Schema } from "../aiProvider/aiTypes";
 import { <Name>Data } from "../../primitives/visual-primitives/<domain>/<Name>";
-import { ai } from "../geminiClient";
+import { ai } from "../aiClient";
 
 // NO eval-mode utilities at birth — /add-eval-modes wires resolveEvalModes,
 // CHALLENGE_TYPE_DOCS, and schema constraining when it builds the ladder.
@@ -715,7 +715,7 @@ export const generate<Name> = async (ctx: GenerationContext): Promise<<Name>Data
 ```
 
 **Post-validation checklist (MANDATORY):**
-1. After Gemini returns, reconstruct arrays from flat fields
+1. After the model returns, reconstruct arrays from flat fields
 2. For EACH challenge, validate required fields per type (use the contract)
 3. REJECT challenges missing required fields (return null, filter nulls)
 4. Recompute derived answers from visual data (e.g., correctTotal from displayedCoins)
@@ -732,7 +732,7 @@ export const generate<Name> = async (ctx: GenerationContext): Promise<<Name>Data
 ### Task 4: Register the generator
 
 Read `my-tutoring-app/src/components/lumina/service/registry/generators/<domain>Generators.ts`
-- Add import: `import { generate<Name> } from '../../<domain>/gemini-<id>';`
+- Add import: `import { generate<Name> } from '../../<domain>/generate-<id>';`
 - Add registration:
   ```
   registerContextGenerator('<id>', async (ctx) => ({
@@ -746,7 +746,7 @@ Read `my-tutoring-app/src/components/lumina/service/registry/generators/<domain>
 ### Task 5: Self-verify
 
 After writing the generator, mentally trace one challenge through:
-1. Gemini returns flat fields → reconstruction → validation → component render
+1. The model returns flat fields → reconstruction → validation → component render
 2. For each required field in the contract, confirm the generator either:
    a. Produces it reliably (non-nullable in schema), OR
    b. Derives it in post-validation, OR
@@ -755,7 +755,7 @@ After writing the generator, mentally trace one challenge through:
 If any required field can reach the component as undefined/empty, fix the generator before finishing.
 
 3. Learner notes (rule 11): name the channel this generator uses, and confirm it is on the path that authors or picks the items:
-   `grep -n "buildScopePromptSection\|themedFocusLine\|splitLearnerNotes\|noteFocusWords" service/<domain>/gemini-<id>.ts`
+   `grep -n "buildScopePromptSection\|themedFocusLine\|splitLearnerNotes\|noteFocusWords" service/<domain>/generate-<id>.ts`
    No match means the notes cannot change this primitive's content. Report that as a gap; do not leave it silent.
 ```
 
@@ -798,7 +798,7 @@ the generator produces data that the component can actually render correctly.
 
 Component ID: `<id>`
 Component file: `my-tutoring-app/src/components/lumina/primitives/visual-primitives/<domain>/<Name>.tsx`
-Generator file: `my-tutoring-app/src/components/lumina/service/<domain>/gemini-<id>.ts`
+Generator file: `my-tutoring-app/src/components/lumina/service/<domain>/generate-<id>.ts`
 Core challenge type: `<coreType>` (single mode at birth — no evalMode param)
 
 ## REQUIRED FIELDS CONTRACT
@@ -843,7 +843,7 @@ If not, flag CRITICAL.
 **G5 — Fallback quality audit:**
 Read the generator source. Find all fallback expressions (??, ||, ternary with default).
 For each one:
-- Is it reachable in normal operation? (Check if Gemini typically provides the field)
+- Is it reachable in normal operation? (Check if the model typically provides the field)
 - If it fires, does it produce a correct challenge?
 - If it fires for >30% of challenges, flag HIGH.
 

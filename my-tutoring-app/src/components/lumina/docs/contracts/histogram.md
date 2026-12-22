@@ -1,7 +1,7 @@
 # Contract: histogram
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C19) for the workspace and lever requirements only. A full `/primitive-contract histogram` derivation (consumers per statistics skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/Histogram.tsx` · **Workspace:** `histogramWorkspace.ts` · **Levers:** `histogramLevers.ts` · **Generator:** `service/math/gemini-histogram.ts` · **Oracle:** `service/qa/oracles/histogram.ts` · **Boss:** `histogram.card.ts`, `histogram.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`histogram`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/Histogram.tsx` · **Workspace:** `histogramWorkspace.ts` · **Levers:** `histogramLevers.ts` · **Generator:** `service/math/generate-histogram.ts` · **Oracle:** `service/qa/oracles/histogram.ts` · **Boss:** `histogram.card.ts`, `histogram.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`histogram`)
 
 ## Requirements
 

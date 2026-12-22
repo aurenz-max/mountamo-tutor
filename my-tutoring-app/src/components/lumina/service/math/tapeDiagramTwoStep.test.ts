@@ -3,7 +3,7 @@ import {
   answerOf, compareWordOf, compareWordsFit, settingFits, fallbackWords, lessonStepPattern, opsFitPattern, otherOf, plainCompareStory,
   rollTwoStepCompare, swappedBar, totalOf, twoStepCompareBars, type CompareShape,
 } from './tapeDiagramTwoStep';
-import { rollChain } from './gemini-tape-diagram';
+import { rollChain } from './generate-tape-diagram';
 
 const G2 = { min: 1, max: 100 };
 const SHAPES: CompareShape[] = ['consistent', 'difference', 'inconsistent'];

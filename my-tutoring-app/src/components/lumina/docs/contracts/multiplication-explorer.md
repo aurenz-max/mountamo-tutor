@@ -4,7 +4,7 @@
   `__tests__/MultiplicationExplorer.per-challenge-fact.test.tsx`, oracle `service/qa/oracles/multiplication-explorer.ts`
 - **Component:** `primitives/visual-primitives/math/MultiplicationExplorer.tsx` · **Domain:** `multiplicationExplorerWorkspace.ts` ·
   **Levers:** `multiplicationExplorerLevers.ts` · **Boss:** `multiplicationExplorer.card.ts` + `multiplicationExplorer.boss.ts` ·
-  **Generator:** `service/math/gemini-multiplication-explorer.ts` · **Catalog:** `service/manifest/catalog/math.ts`
+  **Generator:** `service/math/generate-multiplication-explorer.ts` · **Catalog:** `service/manifest/catalog/math.ts`
 - **Modes:** `build` β1.5 · `connect` β2.5 · `commutative` β3.5 · `distributive` β4.5 · `missing_factor` β5.5 · `fluency` β6.5.
   Every mode is one typed number checked by `multiplicationAnswerCorrect`.
 

@@ -1,6 +1,6 @@
 import 'server-only';
-import type { BlendJudgeVerdict } from './gemini-blend-judge';
-import type { ChoiceJudgeVerdict } from './gemini-choice-judge';
+import type { BlendJudgeVerdict } from './generate-blend-judge';
+import type { ChoiceJudgeVerdict } from './generate-choice-judge';
 
 /**
  * Azure Pronunciation Assessment blend judge — the streaming-ASR lane.

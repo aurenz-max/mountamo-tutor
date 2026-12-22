@@ -4,27 +4,27 @@ import { requestScope, withDataScope } from '@/components/lumina/service/aiProvi
 import { withGenerationRequest } from '@/components/lumina/service/generation/generationRequest';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
 
-// Core geminiService exports (cleaned up - only essential functions)
+// Core lessonService exports (cleaned up - only essential functions)
 import {
   generateItemDetail,
   generateConceptImage,
   generateComponentContent,
   generateIntroBriefing,
   buildCompleteExhibitFromManifest
-} from '@/components/lumina/service/geminiService';
+} from '@/components/lumina/service/lessonService';
 
 // Manifest generation
-import { generateExhibitManifest } from '@/components/lumina/service/manifest/gemini-manifest';
+import { generateExhibitManifest } from '@/components/lumina/service/manifest/generate-manifest';
 import { normalizeObjectiveGrade } from '@/components/lumina/service/generation/resolveGenerationContext';
 
 // Curator brief
-import { generateIntroBriefing as generateCuratorBrief } from '@/components/lumina/service/curator-brief/gemini-curator-brief';
+import { generateIntroBriefing as generateCuratorBrief } from '@/components/lumina/service/curator-brief/generate-curator-brief';
 
 // Knowledge check (universal endpoint)
-import { generateKnowledgeCheck } from '@/components/lumina/service/knowledge-check/gemini-knowledge-check';
+import { generateKnowledgeCheck } from '@/components/lumina/service/knowledge-check/generate-knowledge-check';
 
 // Scratch pad analysis
-import { analyzeScratchPad, getScratchPadHint, generatePracticeProblem } from '@/components/lumina/service/scratch-pad/gemini-scratch-pad';
+import { analyzeScratchPad, getScratchPadHint, generatePracticeProblem } from '@/components/lumina/service/scratch-pad/generate-scratch-pad';
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
@@ -254,7 +254,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       // DeepDive follow-up: the student asked a question mid-dive; answer it with new blocks.
       case 'deepDiveFollowUp': {
-        const { generateDeepDiveFollowUp } = await import('@/components/lumina/service/core/gemini-deep-dive');
+        const { generateDeepDiveFollowUp } = await import('@/components/lumina/service/core/generate-deep-dive');
         const p = params ?? {};
         const str = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
         const strs = (v: unknown, n: number, max: number) => Array.isArray(v) && v.length <= n && v.every(s => typeof s === 'string' && s.length <= max);
@@ -271,7 +271,7 @@ async function handlePost(body: Record<string, unknown>) {
       // when the manifest selects `practice-problem`.
       case 'generatePracticeProblem': {
         const { generatePracticeProblem: generateMathPracticeProblem } = await import(
-          '@/components/lumina/service/math/gemini-practice-problem'
+          '@/components/lumina/service/math/generate-practice-problem'
         );
         const practiceResult = await generateMathPracticeProblem(
           params.topic,
@@ -307,7 +307,7 @@ async function handlePost(body: Record<string, unknown>) {
       // challenges; the math engine evaluates client-side.
       case 'generateDistributionExplorer': {
         const { generateDistributionExplorer } = await import(
-          '@/components/lumina/service/distribution-explorer/gemini-distribution-explorer'
+          '@/components/lumina/service/distribution-explorer/generate-distribution-explorer'
         );
         const distributionResult = await generateDistributionExplorer({
           topic: params.topic,
@@ -325,7 +325,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'evaluateImageAnnotations':
         const { evaluateImageAnnotations } = await import(
-          '@/components/lumina/service/image-panel/gemini-image-evaluation'
+          '@/components/lumina/service/image-panel/generate-image-evaluation'
         );
         const imageEvaluation = await evaluateImageAnnotations(
           params.imageBase64,
@@ -337,7 +337,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'evaluateBlueprintCanvas':
         const { evaluateBlueprintCanvas } = await import(
-          '@/components/lumina/service/engineering/gemini-blueprint-evaluation'
+          '@/components/lumina/service/engineering/generate-blueprint-evaluation'
         );
         const blueprintEvaluation = await evaluateBlueprintCanvas(
           params.canvasImageBase64,
@@ -350,7 +350,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'judgeBlendAudio': {
         // "azure:*" model ids route to the Pronunciation Assessment judge;
-        // everything else goes to the Gemini clip judge.
+        // everything else goes to the AI clip judge.
         if (typeof params.model === 'string' && params.model.startsWith('azure')) {
           const { judgeBlendAzure } = await import(
             '@/components/lumina/service/literacy/azure-blend-judge'
@@ -362,7 +362,7 @@ async function handlePost(body: Record<string, unknown>) {
           return NextResponse.json(azureVerdict);
         }
         const { judgeBlendAudio } = await import(
-          '@/components/lumina/service/literacy/gemini-blend-judge'
+          '@/components/lumina/service/literacy/generate-blend-judge'
         );
         const blendVerdict = await judgeBlendAudio({
           audioBase64: params.audioBase64,
@@ -378,7 +378,7 @@ async function handlePost(body: Record<string, unknown>) {
       case 'judgeChoiceAudio': {
         // Closed-set voice selection: which on-screen option did the student
         // say? "azure:*" model ids route to plain speech recognition +
-        // option matching; everything else goes to the Gemini choice judge.
+        // option matching; everything else goes to the AI choice judge.
         if (typeof params.model === 'string' && params.model.startsWith('azure')) {
           const { judgeChoiceAzure } = await import(
             '@/components/lumina/service/literacy/azure-blend-judge'
@@ -390,7 +390,7 @@ async function handlePost(body: Record<string, unknown>) {
           return NextResponse.json(azureChoice);
         }
         const { judgeChoiceAudio } = await import(
-          '@/components/lumina/service/literacy/gemini-choice-judge'
+          '@/components/lumina/service/literacy/generate-choice-judge'
         );
         const choiceVerdict = await judgeChoiceAudio({
           audioBase64: params.audioBase64,
@@ -405,7 +405,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'judgeOpenBuild': {
         const { judgeOpenBuild } = await import(
-          '@/components/lumina/service/creation/gemini-open-builder-judge'
+          '@/components/lumina/service/creation/generate-open-builder-judge'
         );
         return NextResponse.json(await judgeOpenBuild(params));
       }
@@ -419,14 +419,14 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'watchBuild': {
         const { watchBuild } = await import(
-          '@/components/lumina/service/build-layer/gemini-build-watch'
+          '@/components/lumina/service/build-layer/generate-build-watch'
         );
         return NextResponse.json(await watchBuild(params));
       }
 
       case 'evaluateDigitDrawing': {
         const { evaluateDigitDrawing } = await import(
-          '@/components/lumina/service/math/gemini-digit-evaluation'
+          '@/components/lumina/service/math/generate-digit-evaluation'
         );
         const digitEvaluation = await evaluateDigitDrawing(
           params.canvasBase64,
@@ -438,7 +438,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'evaluateLetterDrawing': {
         const { evaluateLetterDrawing } = await import(
-          '@/components/lumina/service/literacy/gemini-letter-evaluation'
+          '@/components/lumina/service/literacy/generate-letter-evaluation'
         );
         const letterEvaluation = await evaluateLetterDrawing(
           params.imageBase64,
@@ -455,7 +455,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'generateSpeciesImage':
         const { generateSpeciesImage } = await import(
-          '@/components/lumina/service/biology/gemini-species-profile'
+          '@/components/lumina/service/biology/generate-species-profile'
         );
         const speciesImageUrl = await generateSpeciesImage(params.imagePrompt);
         return NextResponse.json({ imageUrl: speciesImageUrl });
@@ -466,7 +466,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'generateMachineImage':
         const { generateMachineImage } = await import(
-          '@/components/lumina/service/engineering/gemini-machine-profile'
+          '@/components/lumina/service/engineering/generate-machine-profile'
         );
         const machineImageUrl = await generateMachineImage(params.imagePrompt);
         return NextResponse.json({ imageUrl: machineImageUrl });
@@ -477,7 +477,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'generateMediaImage':
         const { generateMediaImage } = await import(
-          '@/components/lumina/service/media-player/gemini-media-player'
+          '@/components/lumina/service/media-player/generate-media-player'
         );
         const mediaImageUrl = await generateMediaImage(
           params.imagePrompt,
@@ -520,7 +520,7 @@ async function handlePost(body: Record<string, unknown>) {
 
       case 'generateTopicSuggestions': {
         const { generateTopicSuggestions } = await import(
-          '@/components/lumina/service/topic-suggestions/gemini-topic-suggestions'
+          '@/components/lumina/service/topic-suggestions/generate-topic-suggestions'
         );
         const suggestions = await generateTopicSuggestions(
           params.gradeLevel,

@@ -27,7 +27,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 mkdirSync(out, { recursive: true });
 for (const folder of ['.raw/records', '.raw/packages', 'fixtures']) mkdirSync(join(out, folder), { recursive: true });
 const clean = text => String(text).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
@@ -41,7 +41,7 @@ const server = await vite.createServer({ configFile: false, root, logLevel: 'err
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
   // Instrument the shared client in this process only. No production source edits.
   for (const method of ['generateContent', 'generateContentStream']) {
     const original = ai.models[method].bind(ai.models);
@@ -69,8 +69,8 @@ try {
     };
   }
   const [{ generateExhibitManifestStreaming }, service, catalog, pkgMod, scorer, evaluator, flatten] = await Promise.all([
-    runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts'),
-    runner.import('/src/components/lumina/service/geminiService.ts'),
+    runner.import('/src/components/lumina/service/manifest/generate-manifest.ts'),
+    runner.import('/src/components/lumina/service/lessonService.ts'),
     runner.import('/src/components/lumina/service/manifest/catalog/index.ts'),
     runner.import('/src/components/lumina/service/qa/lessonBench/lessonPackage.ts'),
     runner.import('/src/components/lumina/service/qa/lessonBench/lessonBenchScorer.ts'),
@@ -78,7 +78,7 @@ try {
     runner.import('/src/components/lumina/service/manifest/flattenManifest.ts'),
   ]);
   const sourcePaths = ['scripts/math-topic-ab.mjs', 'scripts/lib/math-bench-capabilities.mjs', 'scripts/lib/lesson-planner-pairs.mjs', 'scripts/lib/lesson-planner-pilot.mjs', 'scripts/lib/lesson-planner-discovery.mjs', 'scripts/lib/lesson-planner-topic.mjs',
-    'src/components/lumina/service/manifest/gemini-manifest.ts', 'src/components/lumina/service/manifest/flattenManifest.ts', 'src/components/lumina/service/geminiService.ts', 'src/components/lumina/service/qa/lessonCoverage/evaluateLessonCoverage.ts'];
+    'src/components/lumina/service/manifest/generate-manifest.ts', 'src/components/lumina/service/manifest/flattenManifest.ts', 'src/components/lumina/service/lessonService.ts', 'src/components/lumina/service/qa/lessonCoverage/evaluateLessonCoverage.ts'];
   save(join(out, 'protocol.json'), { cases, repetitions: 2, caseSpecs, fixtureSource: 'Unmodified live topic-generated curator brief', catalogHash: hash(catalog.UNIVERSAL_CATALOG),
     sourceHashes: Object.fromEntries(sourcePaths.map(path => [path, hash(readFileSync(path, 'utf8'))])),
     caveats: ['Live topic-authored objectives shared by three arms and two repetitions per topic. Only canonical grade metadata is stamped; objective text/verbs are unchanged.', 'Math has no exemplar corpus. Rich/lean share full-catalog description retrieval and native mode cards; rich alone gets model/source-assisted capability notes. No literacy exemplars are used.', 'Two concurrent lessons. Native generators, package parser, coverage judge, and code scorer unchanged.', 'Preflight retrieval cached per topic and reported separately; capability annotation is offline preparation. Quality ratings are provisional and not human-certified.'] });

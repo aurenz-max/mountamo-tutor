@@ -1302,11 +1302,11 @@ private async getAuthToken(): Promise<string> {
 
   // AI Tutor endpoints
   async sendTutorMessage(message: string, context?: any) {
-    return this.post('/api/gemini/chat', { message, context });
+    return this.post('/api/ai/chat', { message, context });
   }
 
   async getTutorHistory() {
-    return this.get('/api/gemini/history');
+    return this.get('/api/ai/history');
   }
 
   // Utility methods

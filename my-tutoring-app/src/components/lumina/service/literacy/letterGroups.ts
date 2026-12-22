@@ -34,8 +34,8 @@
  * So a single-vowel cap is something the curriculum never asks for, and a
  * default single-vowel cap is a hardcoded cap below lesson intent.
  *
- * ⚠️ NOT YET SHARED BY ITS OTHER CONSUMERS. `gemini-letter-spotter.ts` and
- * `gemini-letter-sound-link.ts` still hold identical private copies, differing
+ * ⚠️ NOT YET SHARED BY ITS OTHER CONSUMERS. `generate-letter-spotter.ts` and
+ * `generate-letter-sound-link.ts` still hold identical private copies, differing
  * from each other only in group 4's tail (`q` vs `qu`). Re-pointing them is a
  * pure dedupe but it is a SWEEP across two primitives with their own live
  * tests, so it is filed rather than done here (pilot-then-sweep). This module

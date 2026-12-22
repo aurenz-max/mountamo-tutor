@@ -1,4 +1,4 @@
-// Run from my-tutoring-app. Real Gemini calls, no student writes. Saves every
+// Run from my-tutoring-app. Real AI calls, no student writes. Saves every
 // generated session and routing result so the bounded matrix is independently reviewable.
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ const result = (name, details) => { evidence.results.push({ name, ...details });
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/gemini-di-spoken-practice.ts`);
+  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/generate-di-spoken-practice.ts`);
   const gates = await runner.import(`${base}primitives/visual-primitives/direct-instruction/diSpokenPracticeScript.ts`);
   const { resolveLessonEvalModes } = await runner.import(`${base}service/manifest/resolveLessonEvalModes.ts`);
   const original = 'Identify the plus sign (+) and equal sign (=) as math symbols';

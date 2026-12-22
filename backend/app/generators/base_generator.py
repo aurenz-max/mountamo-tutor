@@ -20,13 +20,13 @@ class BaseContentGenerator(ABC):
         self.types = types
         self.cosmos_service = cosmos_service
         self.blob_service = blob_service
-        self._initialize_gemini()
+        self._initialize_ai()
     
-    def _initialize_gemini(self):
-        """Initialize Gemini client with configuration"""
+    def _initialize_ai(self):
+        """Initialize AI client with configuration"""
         
         self.client = ai_client()
-        logger.info(f"Gemini client initialized for {self.__class__.__name__}")
+        logger.info(f"AI client initialized for {self.__class__.__name__}")
     
     def _extract_grade_info(self, request) -> str:
         """Extract grade information from request with fallback"""

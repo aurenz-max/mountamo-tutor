@@ -10,7 +10,7 @@
  * must decode, no section headers, no objective badges, no adult chrome
  * (pre-reader contract, reader-fit Audit C).
  *
- * The Gemini Live tutor session is per-exhibit (owned by LuminaAIProvider in
+ * The Live voice tutor session is per-exhibit (owned by LuminaAIProvider in
  * LessonScreen), so mounting one section at a time is safe: on each advance we
  * switch on the same socket when the incoming frame mounts. The switch owns
  * orientation unless the primitive supplies its own scripted opening.

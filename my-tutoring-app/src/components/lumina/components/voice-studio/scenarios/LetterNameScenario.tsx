@@ -8,7 +8,7 @@
  *
  *   • the "ee" wall — B C D E G P T V Z all end /iː/, so the DISCRIMINATOR is
  *     the CONSONANT, not the vowel. The production choice-judge prompt
- *     (gemini-choice-judge) explicitly tells the model to "pay closest
+ *     (generate-choice-judge) explicitly tells the model to "pay closest
  *     attention to the vowel" — tuned for CVC minimal pairs (map/mop). That
  *     guidance is at best useless and at worst MISDIRECTING here. Watch
  *     whether it mis-selects a rhyming neighbor (say "B", it picks D/P/T).

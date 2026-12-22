@@ -4,7 +4,7 @@
 // Slice 7 / `k-data-recording`: nine published K Mathematics rows ask a child to
 // record data with stickers, read a one-icon-per-object graph, match a group of
 // objects to the row that shows that many, or say which row has the most. This
-// drives the LIVE generator (real Gemini) with each new eval mode PINNED, then
+// drives the LIVE generator (real the model) with each new eval mode PINNED, then
 // pushes every draw through the SHIPPED oracle — not a parallel re-derivation —
 // so the probe fails wherever production would.
 //
@@ -67,7 +67,7 @@ const COUNT_WORD = /(\d|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|t
 const MORE_RE = /\b(more|most|greater|greatest|tallest|largest|highest|biggest)\b/i;
 const LESS_RE = /\b(less|least|fewer|fewest|smallest|shortest|lowest)\b/i;
 
-// Row count per tier, mirroring resolveProblemShape in gemini-bar-model.ts.
+// Row count per tier, mirroring resolveProblemShape in generate-bar-model.ts.
 const EXPECTED_ROWS = {
   build_one_to_one: { '': 3, easy: 2, medium: 3, hard: 4 },
   read_one_to_one: { '': 4, easy: 3, medium: 4, hard: 5 },
@@ -88,7 +88,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateBarModel } = await runner.import(`${base}service/math/gemini-bar-model.ts`);
+  const { generateBarModel } = await runner.import(`${base}service/math/generate-bar-model.ts`);
   const { barModelOracle } = await runner.import(`${base}service/qa/oracles/bar-model.ts`);
 
   for (const kase of CASES) {

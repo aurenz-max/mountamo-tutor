@@ -24,8 +24,8 @@ class TestAIRecommendationsIntegration:
         return mock_client
 
     @pytest.fixture
-    def mock_gemini_client(self):
-        """Mock Gemini AI client"""
+    def mock_ai_client(self):
+        """Mock AI client"""
         mock_client = Mock()
         mock_aio = Mock()
         mock_models = Mock()
@@ -105,11 +105,11 @@ class TestAIRecommendationsIntegration:
         return mock_service
 
     @pytest.fixture
-    def ai_recommendation_service(self, mock_bigquery_client, mock_gemini_client):
+    def ai_recommendation_service(self, mock_bigquery_client, mock_ai_client):
         """AI recommendation service with mocked dependencies"""
         with patch('app.services.ai_recommendations.bigquery.Client', return_value=mock_bigquery_client):
             service = AIRecommendationService(project_id="test-project")
-            service.gemini_client = mock_gemini_client
+            service.ai_client = mock_ai_client
             return service
 
     @pytest.fixture
@@ -255,16 +255,16 @@ class TestAIRecommendationsIntegration:
                 assert len(daily_plan.activities) > 0
 
     @pytest.mark.asyncio
-    async def test_fallback_when_gemini_fails(
+    async def test_fallback_when_ai_fails(
         self,
         ai_recommendation_service,
         daily_activities_service,
         mock_student_summary
     ):
-        """Test fallback when Gemini API fails"""
+        """Test fallback when AI API fails"""
 
-        # Mock Gemini failure
-        ai_recommendation_service.gemini_client.aio.models.generate_content.side_effect = Exception("Gemini API error")
+        # Mock the model failure
+        ai_recommendation_service.ai_client.aio.models.generate_content.side_effect = Exception("AI API error")
 
         with patch.object(ai_recommendation_service, '_get_student_summary', return_value=mock_student_summary):
             with patch.object(daily_activities_service, '_get_recommendations', return_value=[]):
@@ -452,18 +452,18 @@ class TestAIRecommendationsServiceMethods:
     async def test_health_check(self, service):
         """Test AI service health check"""
 
-        # Mock successful BigQuery and Gemini responses
+        # Mock successful BigQuery and AI responses
         with patch.object(service, '_run_query_async', return_value=[{'test_value': 1}]):
 
             mock_response = Mock()
             mock_response.text = '{"test": "success"}'
-            service.gemini_client.aio.models.generate_content = AsyncMock(return_value=mock_response)
+            service.ai_client.aio.models.generate_content = AsyncMock(return_value=mock_response)
 
             health = await service.health_check()
 
             assert health['status'] == 'healthy'
             assert health['bigquery_connection'] == 'healthy'
-            assert health['gemini_connection'] == 'healthy'
+            assert health['ai_connection'] == 'healthy'
             assert health['model'] == 'smart'
 
     @pytest.mark.asyncio

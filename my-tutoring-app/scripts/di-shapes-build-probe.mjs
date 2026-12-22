@@ -16,7 +16,7 @@ for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean
   const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
 const log = console.log;
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
@@ -36,7 +36,7 @@ const LESSONS = [
 ];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateDiShapes } = await loader.import('/src/components/lumina/service/direct-instruction/gemini-di-shapes.ts');
+  const { generateDiShapes } = await loader.import('/src/components/lumina/service/direct-instruction/generate-di-shapes.ts');
   const { validateDiShapesData } = await loader.import('/src/components/lumina/components/live-activity/adapters/diShapesLive.ts');
   const b = await loader.import('/src/components/lumina/primitives/visual-primitives/direct-instruction/diShapesBuild.ts');
   const ws = await loader.import('/src/components/lumina/primitives/visual-primitives/direct-instruction/diShapesWorkspace.ts');

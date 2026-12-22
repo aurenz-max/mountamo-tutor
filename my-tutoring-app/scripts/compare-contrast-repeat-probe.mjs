@@ -27,8 +27,8 @@ const server = await vite.createServer({
 const rows = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateCompareContrast } = await loader.import('/src/components/lumina/service/biology/gemini-compare-contrast.ts');
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { generateCompareContrast } = await loader.import('/src/components/lumina/service/biology/generate-compare-contrast.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   for (let i = 1; i <= N; i++) {
     const data = await generateCompareContrast(
       'Pink Leaves', 'Green Leaves', '3-5', 'side-by-side', undefined,
@@ -36,7 +36,7 @@ try {
     );
     const p = data.entityA.imagePrompt;
     const res = await ai.models.generateContent({
-      model: 'gemini-3.1-flash-lite-image',
+      model: 'image',
       contents: { parts: [{ text: p }] },
       config: { imageConfig: { aspectRatio: '1:1' } },
     });

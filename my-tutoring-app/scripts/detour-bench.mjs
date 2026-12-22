@@ -4,7 +4,7 @@
 //              from the live-adapter enum, and the route generates at 'easy'.
 //   resolver — resolveDetour(): catalog-wide pick from the tutor's stated need,
 //              then resolveLessonEvalModes, then the same generator.
-// A judge (gemini-flash-latest, blind to arm) scores each pick + generated content.
+// A judge (smart, blind to arm) scores each pick + generated content.
 // Usage: node scripts/detour-bench.mjs --run [--only id,id] [--reps N]
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -65,7 +65,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 mkdirSync(join(out, 'runs'), { recursive: true });
 
 const only = arg('--only')?.split(',');
@@ -82,9 +82,9 @@ const server = await vite.createServer({ configFile: false, root, logLevel: 'err
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const [{ ai }, { Type, ThinkingLevel }, service, { resolveDetour }, { buildLiveActivitySpec }, { LIVE_ADAPTERS }, catalog, { composeDemonstration }] = await Promise.all([
-    runner.import('/src/components/lumina/service/geminiClient.ts'),
+    runner.import('/src/components/lumina/service/aiClient.ts'),
     import('./lib/ai.mjs'),
-    runner.import('/src/components/lumina/service/geminiService.ts'),
+    runner.import('/src/components/lumina/service/lessonService.ts'),
     runner.import('/src/components/lumina/service/manifest/resolveDetour.ts'),
     runner.import('/src/components/lumina/components/live-activity/liveActivitySpec.ts'),
     runner.import('/src/components/lumina/components/live-activity/activityContract.ts'),
@@ -95,7 +95,7 @@ try {
     ? 'A short worked demonstration: a sequence of drawn frames with captions, shown to the student while the tutor narrates. Ungraded.'
     : catalog.UNIVERSAL_CATALOG.find(c => c.id === id)?.description ?? '';
   const spec = buildLiveActivitySpec(Object.keys(LIVE_ADAPTERS));
-  const json = async (contents, schema, model = 'gemini-flash-latest') => {
+  const json = async (contents, schema, model = 'smart') => {
     if (argv.includes('--debug')) writeFileSync(join(out, `schema-${Date.now()}.json`), JSON.stringify({ schema, contents }, null, 2));
     const r = await ai.models.generateContent({ model, contents,
       config: { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2 } });
@@ -106,7 +106,7 @@ try {
   async function sandboxPick(s) {
     const schema = { type: Type.OBJECT, required: ['primitiveId', 'mode', 'topic', 'intent'], properties: {
       primitiveId: { type: Type.STRING, enum: spec.activities.map(a => a.primitiveId) },
-      // The full mode list (255 keys) exceeds Gemini's enum budget as a response schema; validated below instead.
+      // The full mode list (255 keys) exceeds the model's enum budget as a response schema; validated below instead.
       mode: { type: Type.STRING, description: 'One of the modes listed for the chosen activity.' },
       topic: { type: Type.STRING, description: "The learner's specific topic." },
       intent: { type: Type.STRING, description: 'Teaching objective, operation and numeric constraints.' } } };

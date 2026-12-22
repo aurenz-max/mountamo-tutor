@@ -11,7 +11,7 @@ description: >-
 
 # Curriculum design review
 
-> **Paid Gemini runs are the user's.** Sampling, records, routing and `canvas-check` call no model. A serve check
+> **Paid AI runs are the user's.** Sampling, records, routing and `canvas-check` call no model. A serve check
 > through `/api/lumina/eval-test` is metered against the daily cap: report the spend.
 
 ## What this is (USER 2026-11-10)

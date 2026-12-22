@@ -5,7 +5,7 @@ import 'server-only';
  * in one catalog line, and a generic "agent-canvas: ESSENTIAL for [list]" entry lost to named specialists. So before the
  * manifest call, code filters the library by grade and one flash-lite call matches the rest against the lesson's
  * objectives. Each match is then shown to the curator as its own catalog entry (`canvas:<id>`, built in
- * `gemini-manifest.ts`), and the curator's pick of that entry IS the canvas: the generator loads it by id.
+ * `generate-manifest.ts`), and the curator's pick of that entry IS the canvas: the generator loads it by id.
  *
  * Pilot canvases (passed `canvas-check`, not promoted) join the pool only for a pilot student (`pilotVotes.ts`).
  *
@@ -15,7 +15,7 @@ import 'server-only';
  * from the specialists alone.
  */
 import { Type, type Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { CANVAS_PILOT } from './library/pilot';
 import { heldCanvasIds, isPilotStudent } from './pilotVotes';
@@ -213,7 +213,7 @@ ${objectives.map((o, i) => `${i + 1}. ${o.text}${o.grade ? ` (grade ${o.grade})`
 Canvases:\n${union.map(p => canvasLine(p.entry)).join('\n')}`;
 
   try {
-    const call = ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
+    const call = ai.models.generateContent({ model: 'fast', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
     const timeout = new Promise<null>(r => setTimeout(() => r(null), TIMEOUT_MS));
     const response = await Promise.race([call, timeout]);
     if (!response) { console.warn('[canvasCandidates] timed out; no canvas offers'); return NONE; }

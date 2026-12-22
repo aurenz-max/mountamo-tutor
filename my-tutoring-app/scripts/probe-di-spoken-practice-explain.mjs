@@ -1,6 +1,6 @@
 // Pilot probe for di-spoken-practice `explain_concept` (qa/di item 36; handoff
 // qa/HANDOFF-di-spoken-practice-explain-2026-09-07.md §7.4). Run from
-// my-tutoring-app. Real Gemini calls, no student writes.
+// my-tutoring-app. Real AI calls, no student writes.
 //
 // Three halves, because any one alone would be a false pass:
 //   SELECTION — do the two frozen grade-1 draws, stripped of their pins, route
@@ -48,7 +48,7 @@ const DRAWS = [
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/gemini-di-spoken-practice.ts`);
+  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/generate-di-spoken-practice.ts`);
   const gates = await runner.import(`${base}primitives/visual-primitives/direct-instruction/diSpokenPracticeScript.ts`);
   const { resolveLessonEvalModes } = await runner.import(`${base}service/manifest/resolveLessonEvalModes.ts`);
 

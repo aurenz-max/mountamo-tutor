@@ -1,6 +1,6 @@
 // Does the manifest place a canvas where one fits? Runs canvas retrieval and the real manifest call for each objective a
 // canvas spec was built for, as the pilot student (pilot + library pool) or as another student (library only), and
-// reports what was offered and what the curator placed. Calls Gemini (one flash-lite match + the manifest + eval-mode
+// reports what was offered and what the curator placed. Calls the model (one flash-lite match + the manifest + eval-mode
 // resolution per run, metered by the shared client).
 //
 // Usage: node scripts/canvas-manifest-bench.mjs --ids=ten-first,sound-sort [--student=1004] [--extra=slope|negative|excavator]
@@ -48,9 +48,9 @@ const server = await vite.createServer({ root, configFile: false, logLevel: 'err
 const rows = [];
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
+  const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/generate-manifest.ts');
   const { practiceCandidates, findCanvas } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
-  const { generateIntroBriefing } = await runner.import('/src/components/lumina/service/geminiService.ts');
+  const { generateIntroBriefing } = await runner.import('/src/components/lumina/service/lessonService.ts');
   if (arg('pk')) {
     for (const id of arg('pk').split(',')) {
       const found = findCanvas(id);

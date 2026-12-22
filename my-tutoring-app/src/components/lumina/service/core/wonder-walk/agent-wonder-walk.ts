@@ -22,7 +22,7 @@ import { authorTools, openModes, runAuthor, str, strs, arr, num, optStr, type Ar
 import { leverPrompt, slotLevers, type LeverCapability } from '../../agent-kit/levers';
 import { buildScopePromptSection } from '../../scopeContext';
 import type { ChallengeTypeDoc } from '../../evalMode';
-import { generateImage } from '../gemini-deep-dive';
+import { generateImage } from '../generate-deep-dive';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { WonderWalkData, WonderWalkStopType } from '../../../primitives/visual-primitives/core/wonder-walk/WonderWalk';
 import { saysNumber, validateWonderWalkData } from '../../../primitives/visual-primitives/core/wonder-walk/wonderWalk.boss';
@@ -33,7 +33,7 @@ import { actionMenu, pictureMenu } from './pictures';
 import { reviewSentences, reviewWalk, type StopVerdict } from './review';
 import { sentenceText } from '../../../primitives/visual-primitives/core/wonder-walk/wonderWalkWords';
 
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 const SOFT_DEADLINE_MS = Number(process.env.LUMINA_WW_AGENT_SOFT_MS ?? 70_000);
 const HARD_DEADLINE_MS = Number(process.env.LUMINA_WW_AGENT_HARD_MS ?? 100_000);
 const IMAGE_WAIT_MS = 40_000;

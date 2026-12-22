@@ -24,12 +24,12 @@ const { tenFrameEvidenceSummary, tenFrameObservation } = await runner.import(`${
 const { judgedRunEvidence } = await runner.import('/src/components/lumina/hooks/judgedRunEvidence.ts');
 const script = await runner.import(`${MATH}/tenFrameScript.ts`);
 const remediation = await runner.import('/src/components/lumina/service/math/tenFrameRemediation.ts');
-const { generateTenFrame } = await runner.import('/src/components/lumina/service/math/gemini-ten-frame.ts');
+const { generateTenFrame } = await runner.import('/src/components/lumina/service/math/generate-ten-frame.ts');
 const { planLearningAdaptation } = await runner.import('/src/components/lumina/service/generation/planLearningAdaptation.ts');
 const { isDiagnosableFailure } = await runner.import('/src/components/lumina/evaluation/diagnosis/types.ts');
-const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
 // Importing the generation service registers every generator in the shared registry instance.
-const { normalizeGradeLevel } = await runner.import('/src/components/lumina/service/geminiService.ts');
+const { normalizeGradeLevel } = await runner.import('/src/components/lumina/service/lessonService.ts');
 const { getGenerator } = await runner.import('/src/components/lumina/service/registry/contentRegistry.ts');
 
 const STAGES = (process.env.STAGES ?? 'R,P0,D,P,G').split(',');

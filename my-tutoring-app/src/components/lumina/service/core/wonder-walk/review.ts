@@ -5,7 +5,7 @@
  * that; a second reader can.
  */
 import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import type { WonderWalkStop } from '../../../primitives/visual-primitives/core/wonder-walk/WonderWalk';
 
 export interface StopVerdict {
@@ -41,7 +41,7 @@ export async function reviewWalk(bigIdea: string, stops: WonderWalkStop[], timeo
 ${stops.map((s, i) => `[${i}] Narration: ${s.narration}\nAsk: ${s.ask}\nPictures: ${s.options.map(o => o.word).join(' | ')}`).join('\n\n')}`;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const call = ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: prompt,
     config: { responseMimeType: 'application/json', responseSchema: SCHEMA, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
   });
@@ -89,7 +89,7 @@ export async function reviewSentences(sentences: Array<{ stop: number; text: str
 ${sentences.map(s => `[${s.stop}] ${s.text}`).join('\n')}`;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const call = ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: prompt,
     config: { responseMimeType: 'application/json', responseSchema: SENTENCE_SCHEMA, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
   });

@@ -47,7 +47,7 @@ S1 capture      component pushes {challenge, expected, observed[, judgeFeedback]
                 per wrong attempt → submitEvaluation(..., diagnosisEvidence) 6th arg
                 (gates in captureMisconception.ts: failed + tier A/B + real subskill
                  + once-per-(subskill,session))
-S2 distill      /api/lumina action distillMisconception → gemini-flash-latest,
+S2 distill      /api/lumina action distillMisconception → smart,
                 schema {abstain, misconceptionText, confidence, reason}
 S3 store        POST /api/student-profile/misconceptions →
                 students/{id}/misconceptions/{key} (Firestore, one-slot)
@@ -140,7 +140,7 @@ primitive only prove the obvious.
    completion, passes it as `submitEvaluation`'s 6th arg. Retry-until-correct
    primitives submit score 100, so check the packet sets `firstResponseScore` —
    without it the capture gate never fires ([[first-response-gate]]).
-3. **Generator** (`service/<domain>/gemini-<name>.ts`):
+3. **Generator** (`service/<domain>/generate-<name>.ts`):
    - *Focus:* imports `buildRemediationPrompt`, interpolates it, schema has a
      bounded `remediationMove` enum, and code (not the LLM) stamps/strips the
      move post-parse via an exported `<name>RemediationMoveFor(...)` helper.
@@ -168,9 +168,9 @@ cd "<abs>/my-tutoring-app" && npm test -- --run
 ```
 
 Runs the remediation-prompt guardrails, `<name>RemediationMoveFor` mappings, and
-scope-resolver tests. Any red here = fix before burning Gemini calls.
+scope-resolver tests. Any red here = fix before burning AI calls.
 
-### Phase 2 — Probe D: distiller honesty (REAL Gemini)
+### Phase 2 — Probe D: distiller honesty (REAL the model)
 
 Dev server up (`cd my-tutoring-app && npm run dev`). For each of the family's
 golden scenarios, POST the packet to the real distiller:
@@ -192,7 +192,7 @@ one row per scenario. Keep the strongest generative diagnosis text — it become
 Probe G's `remediationFocus` input, so the probes test the REAL handoff, not a
 hand-written focus.
 
-### Phase 3 — Probe G: generation fidelity (REAL Gemini)
+### Phase 3 — Probe G: generation fidelity (REAL the model)
 
 Pick the recipe from Phase 0 step 1. Getting this wrong is the single easiest
 way to file a false PASS.
@@ -228,7 +228,7 @@ Phase 4's job. Use the Vite module runner
 
 ```js
 const { resolveGenerationContext } = await L.import(S + '/generation/resolveGenerationContext.ts');
-const { generateFractionBar }      = await L.import(S + '/math/gemini-fraction-bar.ts');
+const { generateFractionBar }      = await L.import(S + '/math/generate-fraction-bar.ts');
 const { compiledSharedDigitRoleContrast } = await L.import(S + '/math/fractionBarRemediation.ts');
 
 const item = { componentId, instanceId, config: {
@@ -296,7 +296,7 @@ matrix, not a summary sentence — the cell that bled is the finding.
 
 `scripts/misconception-test-math4-controls.mjs` is a working template.
 
-### Phase 4 — Probe R: round trip (backend, no Gemini)
+### Phase 4 — Probe R: round trip (backend, no the model)
 
 ```bash
 cd "<abs>/backend" && python -m pytest tests/test_misconception_round_trip.py -q
@@ -384,9 +384,9 @@ routine PASS.
 
 ## Gotchas
 
-- **Probe D/G burn real Gemini quota** — run Tier 0 and Phase 0 first; never
+- **Probe D/G burn real AI quota** — run Tier 0 and Phase 0 first; never
   probe an unwired primitive.
-- **The distiller is `gemini-flash-latest`, NEVER flash-lite** — if outputs
+- **The distiller is `smart`, NEVER flash-lite** — if outputs
   suddenly go vague/truncated, check the model constant before blaming prompts.
 - **eval-test's `remediationFocus` tap ≠ production path, and for a consumer it
   reaches nothing at all.** For a focus primitive the tap enters at config while
@@ -406,7 +406,7 @@ routine PASS.
   prove TARGETED; one miss doesn't prove DEAD-FIELD. 2–3 draws on any call you
   are about to verdict on.
 - **Separate a transport failure from a planner abstention before counting it.**
-  A Gemini `503 UNAVAILABLE` produces a draw with no adaptation that tallies as
+  A the model `503 UNAVAILABLE` produces a draw with no adaptation that tallies as
   a positive-control miss if you only count `move != null`. Record the error on
   each draw and score over COMPLETED draws, saying how many were lost.
 - **Scope rules beat remediation instructions in a prompt conflict — by design.**

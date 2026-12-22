@@ -10,17 +10,17 @@
 import { registerContextGenerator } from '../contentRegistry';
 
 // Astronomy Generator Imports
-import { generateSolarSystemExplorer } from '../../astronomy/gemini-solar-system-explorer';
-import { generateScaleComparator } from '../../astronomy/gemini-scale-comparator';
-import { generateDayNightSeasons } from '../../astronomy/gemini-day-night-seasons';
-import { generateMoonPhasesLab } from '../../astronomy/gemini-moon-phases-lab';
-import { generateRocketBuilder } from '../../astronomy/gemini-rocket-builder';
-import { generateOrbitMechanicsLab } from '../../astronomy/gemini-orbit-mechanics-lab';
-import { generateMissionPlanner } from '../../astronomy/gemini-mission-planner';
-import { generateTelescopeSimulator } from '../../astronomy/gemini-telescope-simulator';
-import { generateLightShadowLab } from '../../astronomy/gemini-light-shadow-lab';
-import { generateConstellationBuilder } from '../../astronomy/gemini-constellation-builder';
-import { generatePlanetaryExplorer } from '../../astronomy/gemini-planetary-explorer';
+import { generateSolarSystemExplorer } from '../../astronomy/generate-solar-system-explorer';
+import { generateScaleComparator } from '../../astronomy/generate-scale-comparator';
+import { generateDayNightSeasons } from '../../astronomy/generate-day-night-seasons';
+import { generateMoonPhasesLab } from '../../astronomy/generate-moon-phases-lab';
+import { generateRocketBuilder } from '../../astronomy/generate-rocket-builder';
+import { generateOrbitMechanicsLab } from '../../astronomy/generate-orbit-mechanics-lab';
+import { generateMissionPlanner } from '../../astronomy/generate-mission-planner';
+import { generateTelescopeSimulator } from '../../astronomy/generate-telescope-simulator';
+import { generateLightShadowLab } from '../../astronomy/generate-light-shadow-lab';
+import { generateConstellationBuilder } from '../../astronomy/generate-constellation-builder';
+import { generatePlanetaryExplorer } from '../../astronomy/generate-planetary-explorer';
 
 // ============================================================================
 // Astronomy Primitives Registration (K-5)

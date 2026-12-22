@@ -2,7 +2,7 @@
 from typing import Dict
 import logging
 from .base_ai_service import BaseAIService
-from .gemini_generate import GeminiGenerateService
+from .ai_generate import AIGenerateService
 
 logger = logging.getLogger(__name__)
 
@@ -15,8 +15,8 @@ class AIServiceFactory:
     @classmethod
     def get_service(cls) -> BaseAIService:
         if "text" not in cls._services:
-            logger.info("Creating new GeminiGenerateService instance")
-            cls._services["text"] = GeminiGenerateService()
+            logger.info("Creating new AIGenerateService instance")
+            cls._services["text"] = AIGenerateService()
         return cls._services["text"]
 
     @classmethod

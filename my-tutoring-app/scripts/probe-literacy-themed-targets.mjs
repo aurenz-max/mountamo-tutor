@@ -241,21 +241,21 @@ function audit(generator, data, kase) {
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/service/literacy/';
-  const { generateDiLetterSounds } = await runner.import('/src/components/lumina/service/direct-instruction/gemini-di-letter-sounds.ts');
+  const { generateDiLetterSounds } = await runner.import('/src/components/lumina/service/direct-instruction/generate-di-letter-sounds.ts');
   const { resolveEvalModes } = await runner.import('/src/components/lumina/service/evalMode/index.ts');
   const { resolveGenerationContext } = await runner.import('/src/components/lumina/service/generation/resolveGenerationContext.ts');
   const gens = {
-    'phonics-blender': (await runner.import(`${base}gemini-phonics-blender.ts`)).generatePhonicsBlender,
-    'cvc-speller': (await runner.import(`${base}gemini-cvc-speller.ts`)).generateCvcSpeller,
-    'decodable-reader': (await runner.import(`${base}gemini-decodable-reader.ts`)).generateDecodableReader,
-    'word-sorter': (await runner.import(`${base}gemini-word-sorter.ts`)).generateWordSorter,
-    'phoneme-explorer': (await runner.import(`${base}gemini-phoneme-explorer.ts`)).generatePhonemeExplorer,
-    'sound-swap': (await runner.import(`${base}gemini-sound-swap.ts`)).generateSoundSwap,
-    'rhyme-studio': (await runner.import(`${base}gemini-rhyme-studio.ts`)).generateRhymeStudio,
-    'word-workout': (await runner.import(`${base}gemini-word-workout.ts`)).generateWordWorkout,
-    'syllable-clapper': (await runner.import(`${base}gemini-syllable-clapper.ts`)).generateSyllableClapper,
-    'letter-sound-link': (await runner.import(`${base}gemini-letter-sound-link.ts`)).generateLetterSoundLink,
-    'letter-spotter': (await runner.import(`${base}gemini-letter-spotter.ts`)).generateLetterSpotter,
+    'phonics-blender': (await runner.import(`${base}generate-phonics-blender.ts`)).generatePhonicsBlender,
+    'cvc-speller': (await runner.import(`${base}generate-cvc-speller.ts`)).generateCvcSpeller,
+    'decodable-reader': (await runner.import(`${base}generate-decodable-reader.ts`)).generateDecodableReader,
+    'word-sorter': (await runner.import(`${base}generate-word-sorter.ts`)).generateWordSorter,
+    'phoneme-explorer': (await runner.import(`${base}generate-phoneme-explorer.ts`)).generatePhonemeExplorer,
+    'sound-swap': (await runner.import(`${base}generate-sound-swap.ts`)).generateSoundSwap,
+    'rhyme-studio': (await runner.import(`${base}generate-rhyme-studio.ts`)).generateRhymeStudio,
+    'word-workout': (await runner.import(`${base}generate-word-workout.ts`)).generateWordWorkout,
+    'syllable-clapper': (await runner.import(`${base}generate-syllable-clapper.ts`)).generateSyllableClapper,
+    'letter-sound-link': (await runner.import(`${base}generate-letter-sound-link.ts`)).generateLetterSoundLink,
+    'letter-spotter': (await runner.import(`${base}generate-letter-spotter.ts`)).generateLetterSpotter,
     // Registry-shaped call (diGenerators.ts).
     'di-letter-sounds': (ctx) => generateDiLetterSounds(ctx.topic, ctx.gradeContext, {
       ...ctx.raw, intent: ctx.intent, objectiveText: ctx.objective.text, targetEvalMode: ctx.targetEvalMode,

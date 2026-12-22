@@ -23,7 +23,7 @@ teachable words (cats, jumped) are teachable. Return one object per word, same o
 ${batch.join('\n')}`;
   for (let a = 0; a < 3; a++) {
     try {
-      return JSON.parse((await ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0 } })).text);
+      return JSON.parse((await ai.models.generateContent({ model: 'fast', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0 } })).text);
     } catch { await new Promise((r) => setTimeout(r, 2000)); }
   }
   return [];

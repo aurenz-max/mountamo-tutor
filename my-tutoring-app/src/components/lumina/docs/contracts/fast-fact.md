@@ -2,7 +2,7 @@
 
 - **Component:** `primitives/visual-primitives/core/FastFact.tsx` ·
   **Domain:** `primitives/visual-primitives/core/fastFactWorkspace.ts` ·
-  **Generator:** `service/core/gemini-fast-fact.ts` ·
+  **Generator:** `service/core/generate-fast-fact.ts` ·
   **Oracle:** `service/qa/oracles/fast-fact.ts` ·
   **Card + boss:** `primitives/visual-primitives/core/fastFact.card.ts` + `fastFact.boss.ts` (`bossAdapter`, `bossJourney`) ·
   **Levers:** `primitives/visual-primitives/core/fastFactLevers.ts` (`FAST_FACT_LEVERS`) ·
@@ -20,7 +20,7 @@
 
 ### R2 — exactly one choice credits; no visual or stem carries the answer · OBSERVED
 - **Property:** `isAnswerCorrect` credits one option; the visual is a different representation from the answer.
-- **Probe:** `gemini-fast-fact.answer-leak.test.ts`, oracle `fast-fact`; the boss's `validate` refuses an item where
+- **Probe:** `generate-fast-fact.answer-leak.test.ts`, oracle `fast-fact`; the boss's `validate` refuses an item where
   zero or two choices credit.
 
 ### R3 — a try that continues shows no answer · OBSERVED 2026-10-09, re-based 2026-10-19

@@ -1,7 +1,7 @@
 /**
  * Solver — Stage 1 of the annotated-example pipeline.
  *
- * A smart model (gemini-flash-latest + thinking HIGH) solves the problem in
+ * A smart model (smart + thinking HIGH) solves the problem in
  * free-form prose. Code execution is enabled so arithmetic is grounded in
  * actual computation, not LLM approximation. The solver knows nothing about
  * primitives or downstream schemas — it's teaching a student.
@@ -25,7 +25,7 @@
  */
 
 import { ThinkingLevel } from '../aiProvider/aiTypes';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { serializeInsetForPrompt } from './inset-helpers';
 import type { Inset } from '../../types';
 
@@ -187,10 +187,10 @@ export async function solveProblem(
 ): Promise<SolvedProblem> {
   const prompt = buildSolverPrompt(topic, gradeContext, config);
 
-  console.log('[Solver] Running gemini-flash-latest with thinking + code execution...');
+  console.log('[Solver] Running smart with thinking + code execution...');
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: prompt,
     config: {
       thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },

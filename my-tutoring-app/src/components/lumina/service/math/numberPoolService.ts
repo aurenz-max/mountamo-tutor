@@ -1,14 +1,14 @@
 /**
  * Number Pool Service
  *
- * Generates grade-appropriate random number pools for Gemini generators.
- * Gemini structured output is near-deterministic — it converges on the same
- * values regardless of temperature. We own the randomness; Gemini owns the pedagogy.
+ * Generates grade-appropriate random number pools for AI generators.
+ * AI structured output is near-deterministic — it converges on the same
+ * values regardless of temperature. We own the randomness; the model owns the pedagogy.
  *
  * Usage in generators:
  *   const pool = createNumberPool(config?.numberRange);
  *   const promptSection = pool.toPromptSection();
- *   // Insert promptSection into Gemini prompt
+ *   // Insert promptSection into AI prompt
  */
 
 // ---------------------------------------------------------------------------
@@ -42,7 +42,7 @@ export interface NumberPool {
   range: NumberRange;
   /** First number — convenience for "primary value" use cases */
   primary: number;
-  /** Prompt section to inject into Gemini prompt */
+  /** Prompt section to inject into AI prompt */
   toPromptSection: (opts?: PromptSectionOptions) => string;
 }
 
@@ -51,7 +51,7 @@ export interface PromptSectionOptions {
   label?: string;
   /** Extra instructions appended to the section */
   extraInstructions?: string;
-  /** Whether to instruct Gemini to use the first number as primary (default: true) */
+  /** Whether to instruct the model to use the first number as primary (default: true) */
   usePrimaryInstruction?: boolean;
 }
 
@@ -215,7 +215,7 @@ export interface DiscretePool {
   values: number[];
   /** Suggested value for this call (values[0]); used when nothing else pins it. */
   suggested: number;
-  /** Prompt section to inject into the Gemini prompt. */
+  /** Prompt section to inject into the AI prompt. */
   toPromptSection: (opts?: DiscretePromptSectionOptions) => string;
 }
 
@@ -241,7 +241,7 @@ export interface DiscretePromptSectionOptions {
  * learning TARGET drawn from a curated set, not incidental data from a range.
  *
  * The shuffle is the entropy: a different ordering / suggested value each call
- * breaks Gemini's convergent collapse onto one value, while every option stays
+ * breaks the model's convergent collapse onto one value, while every option stays
  * inside scope. The prompt keeps the topic authoritative over the pool, so this
  * is a SUGGESTION the LLM can override by reading the topic — not a post-LLM pin.
  *

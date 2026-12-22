@@ -1,4 +1,4 @@
-"""The OpenAI live adapter against a scripted socket: what it sends, and the Gemini-shaped messages the endpoint gets. Free."""
+"""The OpenAI live adapter against a scripted socket: what it sends, and the AI-shaped messages the endpoint gets. Free."""
 import asyncio
 import base64
 import json

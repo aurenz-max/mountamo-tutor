@@ -13,7 +13,7 @@ if (!process.env.OPENAI_API_KEY) {
   const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
   if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const print = console.log.bind(console);
 const logs = [];
@@ -24,7 +24,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateDiDeduction } = await loader.import('/src/components/lumina/service/direct-instruction/gemini-di-deduction.ts');
+  const { generateDiDeduction } = await loader.import('/src/components/lumina/service/direct-instruction/generate-di-deduction.ts');
   for (let r = 0; r < runs; r++) for (const mode of (process.env.MODES || 'conclude,deny,cannot_tell').split(',')) {
     logs.length = 0;
     const data = await generateDiDeduction(process.env.TOPIC || 'Using a rule about animal groups to decide what follows', process.env.GRADE || 'Grade 3', { targetEvalMode: mode });

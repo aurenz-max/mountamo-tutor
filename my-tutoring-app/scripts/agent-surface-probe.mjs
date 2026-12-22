@@ -18,7 +18,7 @@ if (!process.env.OPENAI_API_KEY) {
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 const PW = process.env.PLAYWRIGHT_CORE ?? 'C:/Users/xbox3/AppData/Local/Temp/claude/bd44a33f9b494d15/5fd5802b-8121-42f6-9a42-8dd4dee1a9b5/scratchpad/node_modules/playwright-core';
 const CHROME = 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 
 const CASES = {
   'g1-monarch-inherit': { topic: 'Monarch butterflies', grade: '1', intent: '1-LS3-1: young animals are like, but not exactly like, their parents.' },
@@ -229,7 +229,7 @@ const { chromium } = require(PW);
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, executablePath: CHROME, headless: true });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   const { priceCall, withSpendSource } = await loader.import('/src/components/lumina/service/spend/spendMeter.ts');
   let usd = 0;
   const gen = async (contents) => {

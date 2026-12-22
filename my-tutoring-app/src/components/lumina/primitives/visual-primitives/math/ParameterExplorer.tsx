@@ -82,7 +82,7 @@ export interface ParameterExplorerChallenge {
   // ── Within-mode SUPPORT TIER overlays (set by the generator when config.difficulty
   //    is present). These withdraw EXPLANATORY OVERLAYS only — the sliders and the
   //    formula (the manipulable simulation) stay live at every tier. Absent ⇒ all
-  //    overlays on (back-compat). See gemini-parameter-explorer.ts resolveSupportStructure. ──
+  //    overlays on (back-compat). See generate-parameter-explorer.ts resolveSupportStructure. ──
   /** Show the big focal live OUTPUT readout. The predict modes hide it until the answer is
    *  checked whatever this says, so the student cannot slide to the asked value and read it off. */
   showOutputReadout?: boolean;
