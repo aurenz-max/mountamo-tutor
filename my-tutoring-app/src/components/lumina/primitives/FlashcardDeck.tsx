@@ -2,9 +2,10 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { FlashcardDeckData, FlashcardItem } from '../types';
 import { Check, X, BookOpen, Shuffle, AlertCircle } from 'lucide-react';
 import { SoundManager } from '../utils/SoundManager';
+import { useActivityPictures, type PictureWord } from '../utils/pictures';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
-import { LuminaButton, LuminaPanel, LuminaReadAloud } from '../ui';
+import { LuminaButton, LuminaPanel, LuminaPicture, LuminaReadAloud } from '../ui';
 
 interface FlashcardDeckProps {
   data: FlashcardDeckData;
@@ -44,6 +45,8 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
   );
 
   const currentCard = deck[currentCardIndex];
+  const pictureWord = (card: typeof currentCard | undefined): PictureWord[] => (preReader && card?.cardEmoji ? [{ word: card.term.toLowerCase(), emoji: card.cardEmoji }] : []);
+  const pictures = useActivityPictures(instanceId || 'flashcard-deck', pictureWord(currentCard), deck.flatMap(pictureWord));
   const resolvedInstanceId = instanceId || `flashcard-deck-${Date.now()}`;
 
   // --- AI Tutoring Integration (new: the deck had no tutor block before item 9d) ---
@@ -275,7 +278,7 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
 
                 {preReader ? (
                   <div className="flex flex-col items-center justify-center gap-4 text-center">
-                    <span className="text-[6rem] leading-none" aria-hidden>{cardEmoji}</span>
+                    <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-[6rem] leading-none" className="h-40 w-60" />
                     <h2 className="text-3xl font-bold select-none">{currentCard.term}</h2>
                     <span className="text-2xl animate-bounce" aria-hidden title="Tap the card">👆</span>
                   </div>
@@ -302,7 +305,7 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
                 {preReader ? (
                   <div className="flex flex-col items-center justify-center gap-4 text-center">
                     <div className="flex items-center gap-3">
-                      <span className="text-4xl" aria-hidden>{cardEmoji}</span>
+                      <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-4xl" className="h-20 w-28" />
                       <span className="text-2xl font-bold">{currentCard.term}</span>
                       <LuminaReadAloud
                         iconOnly

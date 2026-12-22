@@ -34,6 +34,15 @@ def test_only_an_exact_word_with_one_meaning_finds_a_picture(library, word, emoj
     assert (picture and picture["id"]) == found
 
 
+def test_a_lesson_on_a_words_sounds_gets_only_a_picture_called_by_it(tmp_path):
+    (tmp_path / "index.json").write_text(json.dumps({"pictures": [entry("cup-1", ["cup", "drinking glass"], named="Drinking glass"), entry("cup-2", ["cup"], named="Blue cup"),
+        entry("dog-1", ["dog"], named="Golden retriever"), entry("pop-1", ["pop"], named="Popcorn"), entry("mail-1", ["mail", "letter", "envelope"], named="Closed envelope")]}), encoding="utf-8")
+    library = PictureLibrary((tmp_path,), tmp_path / "made")
+    assert len(library.all_of("cup")) == 2
+    assert [p["id"] for p in library.all_of("cup", exact=True)] == ["cup-2"]
+    assert library.find("dog", exact=True) and not library.find("pop", exact=True) and not library.find("mail", exact=True)
+
+
 def test_only_listed_files_are_served(library):
     assert library.file("fox.webp") == library.folders[0] / "fox.webp"
     assert library.file("../index.json") is None
