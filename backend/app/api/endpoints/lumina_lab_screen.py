@@ -21,6 +21,7 @@ from google import genai
 from google.genai import types
 
 from ...core.config import settings
+from ...services.openai_live import open_live
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -86,7 +87,7 @@ async def screen_tutor(websocket: WebSocket):
     try:
         auth_data = json.loads(await asyncio.wait_for(websocket.receive_text(), timeout=10.0))
         from firebase_admin import auth
-        auth.verify_id_token(str(auth_data.get("token", "")).replace("Bearer ", ""), clock_skew_seconds=10)
+        decoded_token = auth.verify_id_token(str(auth_data.get("token", "")).replace("Bearer ", ""), clock_skew_seconds=10)
     except Exception as error:
         logger.warning(f"[lab] auth failed: {error}")
         await websocket.close(code=4001, reason="Authentication required")
@@ -107,7 +108,7 @@ async def screen_tutor(websocket: WebSocket):
     counts = {"frames": 0, "audio": 0, "events": 0}
 
     try:
-        async with client.aio.live.connect(model=MODEL, config=config) as session:
+        async with open_live(client, MODEL, config, decoded_token) as session:
             await websocket.send_json({"type": "ready", "model": MODEL})
 
             async def from_client():

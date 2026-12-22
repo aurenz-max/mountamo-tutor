@@ -13,6 +13,7 @@ import traceback
 from typing import Dict, Any, Optional, List
 
 from ...core.config import settings
+from ...services.openai_live import open_live
 from ...db.cosmos_db import CosmosDBService
 from ...services.user_profiles import user_profiles_service
 from ...services.engagement_service import engagement_service
@@ -369,7 +370,7 @@ async def package_learning_session(
         
         # Step 4: Start Gemini session
         logger.info(f"🚀 Starting Gemini session with model {MODEL}...")
-        async with client.aio.live.connect(model=MODEL, config=config) as session:
+        async with open_live(client, MODEL, config, decoded_token) as session:
             gemini_session = session
             gemini_logger.info(f"✅ Gemini session established for package {package_id}")
             

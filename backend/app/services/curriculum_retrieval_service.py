@@ -41,6 +41,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from app.services.curriculum_mapping_service import CurriculumMapping
+from app.services.genai_client import content_provider
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +100,15 @@ _PRIMITIVE_TO_SUBJECT: Dict[str, str] = {
 # (count-sequence COUNT001-01, compare COUNT001-03). Exact-skill_id coherence rejected that
 # real peak (2/5); family coherence accepts it (3-5/5) and attributes to the top-1 subskill.
 _TAU = 0.60          # absolute cosine floor (same level SuggestionEngine uses for subskills)
+# OpenAI's text-embedding-3-large scores the same pairs lower. Over the 60 math primitives on the Kindergarten curriculum, 0.40
+# keeps 35 of Gemini's 44 matches (34 in the same unit) and lets in 6 of the 16 it declined (2026-12-22).
+_TAU_OPENAI = 0.40
+
+
+def _tau() -> float:
+    return _TAU_OPENAI if content_provider() == "openai" else _TAU
+
+
 _TOP_K = 5           # how many neighbours define the "shape"
 _MIN_COHERENT = 3    # >= this many of the top-k must share the top-1's UNIT (majority of 5)
 # How the two stationary levels gate a MATCH (subskill is never tested — one problem may
@@ -287,7 +297,7 @@ class CurriculumRetrievalMatcher:
             "verdict": "abstain",
             "abstain_reason": None,
             "mapping": None,
-            "tau": _TAU,
+            "tau": _tau(),
             "min_coherent": _MIN_COHERENT,
         }
 
@@ -354,7 +364,7 @@ class CurriculumRetrievalMatcher:
             }
 
             # Gate on unit dominance; a moderate unit peak additionally needs a pinned skill.
-            if best < _TAU:
+            if best < _tau():
                 reason = "weak"
             elif coherent < _MIN_COHERENT:
                 reason = "diffuse"        # top-k spread across unrelated units — no home
@@ -404,7 +414,7 @@ class CurriculumRetrievalMatcher:
             base["abstain_reason"] = chosen["reason"]
             logger.info(
                 f"[CURRICULUM_RETRIEVAL] Abstain for {primitive_type} in {subject}/grades={grade_keys}: "
-                f"best grade={chosen['grade']} best={chosen['best']:.3f} (tau={_TAU}), "
+                f"best grade={chosen['grade']} best={chosen['best']:.3f} (tau={_tau()}), "
                 f"unit_coherent={chosen['coherent']}/{len(chosen['top_k'])} (min={_MIN_COHERENT}, "
                 f"skill={chosen['coherent_skill']}) — {chosen['reason']}, no curriculum home"
             )
@@ -444,9 +454,9 @@ class CurriculumRetrievalMatcher:
     @property
     def client(self):
         if self._client is None:
-            from google import genai
+            from app.services.genai_client import ai_client
             from app.core.config import settings
-            self._client = genai.Client(api_key=settings.GEMINI_API_KEY)
+            self._client = ai_client(api_key=settings.GEMINI_API_KEY)
         return self._client
 
     async def _published_grade_keys(self, subject: str) -> List[str]:

@@ -1,6 +1,6 @@
 # backend/app/services/gemini_service.py
 # Using the new Google Gen AI SDK for Gemini 2.0
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai import types
 from ..core.config import settings
 from typing import List, Dict, Any, Optional, Union
@@ -18,7 +18,7 @@ class GeminiGenerateService(BaseAIService):
         # Initialize with the google-genai Client
         try:
             # Configure the Client
-            self.client = genai.Client(
+            self.client = ai_client(
                 api_key=settings.GEMINI_GENERATE_KEY,
                 http_options={"api_version": "v1alpha"},
             )

@@ -5,7 +5,7 @@ import re
 import base64
 import logging
 from datetime import datetime
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai.types import GenerateContentConfig, Content, Part, Blob
 from google.genai import types
 from .base_ai_service import BaseAIService
@@ -22,7 +22,7 @@ class ReviewService:
         self.firestore_service = None  # Will be set by dependency injection
         # Initialize Gemini client directly (similar to practice problems generator)
         try:
-            self.client = genai.Client(
+            self.client = ai_client(
                 api_key=settings.GEMINI_GENERATE_KEY,
                 http_options={"api_version": "v1alpha"},
             )

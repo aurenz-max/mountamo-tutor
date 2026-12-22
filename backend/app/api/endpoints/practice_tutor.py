@@ -11,6 +11,7 @@ from google.genai import types
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
 from ...core.config import settings
+from ...services.openai_live import open_live
 from ...core.middleware import get_user_context
 from ...db.cosmos_db import CosmosDBService
 from ...services.universal_validator import UniversalValidator
@@ -368,7 +369,7 @@ async def practice_tutor_session(websocket: WebSocket):
         
         logger.info("🔄 About to create Gemini Live session...")
         
-        async with client.aio.live.connect(model=MODEL, config=config) as session:
+        async with open_live(client, MODEL, config, decoded_token) as session:
             gemini_session = session
             logger.info("✅ Gemini Live session connected successfully")
             

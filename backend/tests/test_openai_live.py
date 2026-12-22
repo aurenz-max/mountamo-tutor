@@ -390,3 +390,26 @@ def test_other_families_stay_on_gemini(monkeypatch, env, uid, email, verified, w
     base = dict(LUMINA_LIVE_PROVIDER="gemini", LUMINA_HOME_ACCOUNTS="", OPENAI_ZDR_APPROVED="", OPENAI_API_KEY="k")
     monkeypatch.setattr(ai_provider, "settings", N(**{**base, **env}))
     assert ai_provider.live_provider(uid, email, verified) == want
+
+
+def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
+    async def go(s, ws, server):
+        await s.send(input={"data": base64.b64encode(b"\0" * 640).decode(), "mime_type": "audio/pcm;rate=16000"})
+        await s.send(input={"data": b"\0" * 640, "mime_type": "audio/pcm"})
+        assert ws.kinds() == ["input_audio_buffer.append"] * 2
+        for _ in range(2):
+            await s.send_realtime_input(video=types.Blob(data=b"jpg", mime_type="image/jpeg"))
+        assert ws.kinds()[2:] == ["conversation.item.create"] * 2 + ["conversation.item.delete"]
+        assert ws.sent[4]["item_id"] == ws.sent[2]["item"]["id"]
+        await s.send(input="hello", end_of_turn=True)
+        assert ws.kinds()[-1] == "response.create"
+    run(go, manual=False)
+
+
+@pytest.mark.parametrize("token,want", [({"uid": "home"}, "openai"), ({"uid": "other", "email": "x@y.test", "email_verified": True}, "gemini")])
+def test_a_live_page_opens_on_the_company_its_account_may_use(monkeypatch, token, want):
+    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="home", OPENAI_ZDR_APPROVED="").items():
+        monkeypatch.setattr(ai_provider.settings, k, v)
+    monkeypatch.setattr(openai_live, "connect", lambda config: "openai")
+    gemini = N(aio=N(live=N(connect=lambda **_: "gemini")))
+    assert openai_live.open_live(gemini, "m", None, token) == want

@@ -14,6 +14,7 @@ from google.genai import types  # Add this import for types module
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
 from ...core.config import settings
+from ...services.openai_live import open_live
 from ...services.daily_activities import DailyActivitiesService, DailyPlan
 from ...services.bigquery_analytics import BigQueryAnalyticsService
 from ...db.cosmos_db import CosmosDBService
@@ -365,7 +366,7 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
         
         # Step 5: Start Gemini session
         logger.info(f"🚀 Starting Gemini session with model {MODEL}...")
-        async with client.aio.live.connect(model=MODEL, config=config) as session:
+        async with open_live(client, MODEL, config, decoded_token) as session:
             gemini_session = session
             gemini_logger.info(f"✅ Gemini session established for student {student_id}")
             gemini_logger.info(f"🎯 Using personalization source: {daily_plan.personalization_source}")
