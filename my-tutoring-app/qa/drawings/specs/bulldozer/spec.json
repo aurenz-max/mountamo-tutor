@@ -1,0 +1,23 @@
+{
+ "id": "bulldozer",
+ "words": [
+  "bulldozer"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a yellow crawler bulldozer pushing a heap of earth with its blade, seen from its front left",
+ "about": "Runs on steel tracks. A wide curved blade in front is lifted by two cylinders, and a ripper with three teeth hangs behind the cab.",
+ "shows": [
+  "pushing",
+  "construction site",
+  "machine parts",
+  "force and motion",
+  "tracks and wheels"
+ ],
+ "moves": "its tracks run and its blade lifts and lowers",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it pushes piles of dirt with a wide blade",
+  "stand_in": "🚜"
+ }
+}

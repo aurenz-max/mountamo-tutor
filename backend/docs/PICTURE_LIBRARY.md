@@ -69,6 +69,8 @@ Before anything is made for a lesson, what is stored is looked through twice. An
 
 What a child sees follows three rules. Pictures show only when every card in the set has one, since one photo among three emoji is a hint, and photographs are never mixed with drawings. An item never changes once it has been seen. After 0.9 seconds without an answer, the emoji stay.
 
+A drawing with a `moving` form stays still while the child has to answer. When the card is answered it starts to move (`moves` on `LuminaPicture`).
+
 What is never made: people, feelings, actions, brands and characters, anything frightening, and exact things that code draws. A word with a capital letter is never sent out, because it may be a name. A word that was refused or failed its check is left alone for a week.
 
 `PictureVocabulary` is the first activity on it.
@@ -96,4 +98,4 @@ On demand a photo took 40 to 50 seconds from word to kept, with four made at onc
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
 - **A shared store.** Pictures made on demand stay on the computer that made them. A hosted backend would need a storage bucket.
 - **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.
-- **Moving drawings in activities.** `moving` files are stored, and no activity asks for one yet. Keep them off while a child must focus on an answer.
+- **Moving drawings in more activities.** Only Picture Vocabulary shows one, on a card that has been answered. Another activity passes `moves` to `LuminaPicture` once its question is done.

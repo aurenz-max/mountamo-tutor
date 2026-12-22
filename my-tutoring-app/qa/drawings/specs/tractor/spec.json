@@ -1,0 +1,25 @@
+{
+ "id": "tractor",
+ "words": [
+  "tractor"
+ ],
+ "emoji": [
+  "🚜"
+ ],
+ "kind": "vehicle",
+ "subject": "a red farm tractor with large back wheels, seen from its front left",
+ "about": "A long red hood, an upright exhaust pipe, a glass cab, and field tyres with deep bars. The back wheels are much bigger than the front ones.",
+ "shows": [
+  "farm",
+  "big and small",
+  "wheels",
+  "vehicle parts",
+  "growing food"
+ ],
+ "moves": "its wheels turn as it drives",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "a farmer drives it across the field",
+  "stand_in": "🚜"
+ }
+}
