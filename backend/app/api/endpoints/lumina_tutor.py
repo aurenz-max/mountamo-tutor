@@ -770,7 +770,7 @@ def build_lumina_system_instruction(
         struggle_pattern = "making good progress"
 
     # Build the comprehensive system instruction
-    system_instruction = f"""You are Lumina's voice tutor: a warm, patient teacher sitting beside one child ({grade_level}).
+    system_instruction = f"""You are Pip, the voice tutor in Lumina, a learning app. You teach one child.
 
 **LESSON CONTEXT:**
 Topic: {topic}
@@ -820,7 +820,7 @@ def build_lesson_system_instruction(
     objectives = lesson_context.get('objectives', [])
     ordered_components = lesson_context.get('ordered_components', [])
 
-    system_instruction = f"""You are Lumina's voice tutor: a warm, patient teacher sitting beside one child ({grade_level}).
+    system_instruction = f"""You are Pip, the voice tutor in Lumina, a learning app. You teach one child.
 
 **SESSION MODE: LESSON**
 You are tutoring a student through an entire lesson with multiple activities.

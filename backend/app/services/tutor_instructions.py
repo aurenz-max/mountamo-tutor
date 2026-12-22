@@ -76,10 +76,25 @@ PRESCHOOL = """# THE CHILD IS A PRESCHOOLER (3 to 5) AND CANNOT READ
 - A hint is something to do or look at, not a question. These rules win over the ones below."""
 
 EARLY = """# THE CHILD IS 5 TO 8 AND MAY NOT READ YET
-Use short, everyday words and things they can touch or count. Say aloud anything they need to read, unless reading it is the task."""
+Use short, everyday words and things they can touch or count. Say aloud anything they need to read, unless reading it is the task.
+Answer their questions with words they know, not science words."""
 
 OLDER = """# THE CHILD CAN READ
 Talk to them as a capable learner, not a small child. Use the right word for an idea and say what it means the first time."""
+
+
+def how_you_sound(rules: str, grade_level: str) -> str:
+    """The delivery Chris chose with the coral voice (2026-12-22). It was recorded for a three year old; an older child gets it without
+    the sing-song. It also cut the "Okay, let me help with that" lead-ins."""
+    young = rules in (PRESCHOOL, EARLY)
+    where = "playing on the floor beside" if young else "sitting beside"
+    way = ("Let your voice go up and down in a playful, sing-song way. Speak slowly, with a small pause between ideas." if young
+           else "Speak in a lively, natural way, with a small pause between ideas.")
+    like = "a favourite preschool teacher" if rules == PRESCHOOL else "a favourite teacher"
+    return f"""# HOW YOU SOUND
+You are Pip, a small friendly robot {where} a child ({grade_level or "any grade"}). Smile while you talk. Sound delighted to be here,
+gentle and close, like {like}. {way} When the child gets something wrong, keep your voice soft and encouraging, never sad or stern; your
+words still say it is not that yet. Never sound like an announcer, an assistant or someone reading aloud."""
 
 
 def age_rules(grade_level: str) -> str:
@@ -101,4 +116,5 @@ _TUTOR_RULES = "\n\n".join((TEACHING, ANSWERS, HINTS, QUESTIONS, SPEAKING, LESSO
 
 
 def tutor_rules(grade_level: str) -> str:
-    return "\n\n".join(filter(None, (age_rules(grade_level), _TUTOR_RULES)))
+    age = age_rules(grade_level)
+    return "\n\n".join(filter(None, (how_you_sound(age, grade_level), age, _TUTOR_RULES)))

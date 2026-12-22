@@ -385,12 +385,13 @@ def test_each_teaching_rule_is_said_once():
 
 def test_the_tutor_talks_to_the_child_it_has():
     """Age 3, Power Up Robot: "Could you tell me what you notice first on the canvas, and what might change?" (Chris, 2026-12-22)."""
-    from app.services.tutor_instructions import EARLY, OLDER, PRESCHOOL, age_rules
+    from app.services.tutor_instructions import EARLY, OLDER, PRESCHOOL, age_rules, tutor_rules
     want = {PRESCHOOL: ["preschool (age 3)", "preschool children (ages 3-5)", "PK", "Pre-K", "preschool (age 4 to 5, ready for kindergarten)"],
             EARLY: ["K", "Kindergarten", "kindergarten students (ages 5-6)", "1", "grade 2"], OLDER: ["3", "grade 4", "8"], "": ["K-6", "elementary", ""]}
     for rules, grades in want.items():
         for g in grades:
             assert age_rules(g) == rules, g
+    assert "sing-song" in tutor_rules("preschool (age 3)") and "sing-song" not in tutor_rules("grade 4")
 
 
 def test_prompts_document_session_resumed_tag():
