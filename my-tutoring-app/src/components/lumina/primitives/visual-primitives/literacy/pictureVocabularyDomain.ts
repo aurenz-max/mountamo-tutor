@@ -23,6 +23,7 @@ import type { SupportTier } from '../../../components/live-activity/supportFact'
 import type { DriverInput } from '../../../components/live-activity/liveJourneySpec';
 import { validateChallengePool } from '../../../components/live-activity/adapters/adapterContract';
 import { isSingleEmojiPicture } from '../../../utils/emojiPicture';
+import type { StoredPicture } from '../../../utils/pictures';
 import type { PictureVocabularyData } from './PictureVocabulary';
 import { ASKS, passingPairs, picturePairItemsFrom, picturePairMiss, type PicturePairItem } from './picturePairBuild';
 
@@ -39,6 +40,7 @@ export interface PictureVocabTapOption {
   emoji: string;
   /** The kind of thing (animal, food, toy), so a wrong tap can be named against the target's. */
   category?: string;
+  picture?: StoredPicture;
 }
 
 /**
@@ -76,6 +78,9 @@ export interface PictureVocabItem extends TeachingItem {
   /** receptive_match / naming: the target's kind of thing, and a spoken clue (what it does, where it is found). */
   category?: string;
   clue?: string;
+  /** naming, on a word from the picture library: its stored picture, and its other right names. */
+  picture?: StoredPicture;
+  alsoCalled?: string[];
 }
 
 /** A picture board on pair_build, stamped with its mode and the lesson's tier (when the model lever comes). */
@@ -113,6 +118,8 @@ export interface PictureVocabChallengeLike {
   options?: PictureVocabTapOption[];
   category?: string;
   clue?: string;
+  picture?: StoredPicture;
+  alsoCalled?: string[];
 }
 
 /** Whole-word, case-insensitive containment (the leak oracle's shape). */
@@ -173,6 +180,8 @@ export const itemFromChallenge = (ch: PictureVocabChallengeLike, tier: SupportTi
     scaleWords: ch.scaleWords,
     scaleTargetIndex: ch.scaleTargetIndex,
     options: ch.options,
+    ...(ch.type === 'naming' && ch.picture ? { picture: ch.picture } : {}),
+    ...(ch.type === 'naming' && ch.alsoCalled?.length ? { alsoCalled: ch.alsoCalled } : {}),
     // A clue that fails the leak rule is dropped here too: an older or hand-authored payload never reaches the tutor.
     ...(ch.category ? { category: ch.category } : {}),
     ...(ch.clue && !clueLeak(ch.clue, word) ? { clue: ch.clue } : {}),
@@ -261,14 +270,23 @@ function associationKey(item: PictureVocabItem): SpokenKey {
   };
 }
 
+/** "truck" for a dump truck: true, but it names the whole group. Null when the last word is itself a right name. */
+function groupWordOf(item: PictureVocabItem): string | null {
+  const last = item.word.includes(' ') ? item.word.split(' ').pop()! : null;
+  return last && !item.alsoCalled?.includes(last) ? last : null;
+}
+
 /** The spoken key; null on a tap or a board (the activity checks it, and the tutor is never told the key). */
 export function pictureVocabKey(item: PictureVocabularyItem): SpokenKey | null {
   if (isPictureBoard(item) || item.kind === 'receptive_match') return null;
   const w = item.word, base = item.baseWord ?? '';
   switch (item.kind) {
-    case 'naming':
-      return { answer: w, alsoAccept: [], acceptRule: `Another fair name for the same thing (puppy for a dog) counts.`,
-        signatureError: 'A word for a whole group ("a thing", "stuff", "animal") or the name of something else is not it.' };
+    case 'naming': {
+      const group = groupWordOf(item);
+      return { answer: w, alsoAccept: item.alsoCalled ?? [], acceptRule: `Another fair name for the same thing (puppy for a dog) counts.`,
+        signatureError: 'A word for a whole group ("a thing", "stuff", "animal") or the name of something else is not it.'
+          + (group ? ` "${group}" alone is true but names the whole group: say so, and ask which kind of ${group}.` : '') };
+    }
     case 'opposite':
       return { answer: w, alsoAccept: [], acceptRule: `Another word that truly means the opposite of ${base} counts.`,
         signatureError: `"${base}" said back, or a word that means the same as "${base}", is not it, however confident.` };
@@ -313,8 +331,8 @@ export function pictureVocabSpokenMisses(item: PictureVocabularyItem): KnownMiss
   }
   const other = w.toLowerCase() === 'button' ? 'ladder' : 'button';
   return [
-    { id: 'category_word', pattern: `The picture shows a ${w}. The learner's answer is a word for a whole group of things, such as "a thing", "stuff" or "toys", not the name ${w} or another name for it.`,
-      examples: ['a thing', 'stuff'] },
+    { id: 'category_word', pattern: `The picture shows a ${w}. The learner's answer is a word for a whole group of things, such as "a thing", "stuff" or "${groupWordOf(item) ?? 'toys'}", not the name ${w} or another name for it.`,
+      examples: ['a thing', 'stuff', ...(groupWordOf(item) ? [groupWordOf(item)!] : [])] },
     { id: 'other_thing', pattern: `The picture shows a ${w}. The learner's answer names a different object, such as "${other}", that is not a ${w} and not another name for a ${w}.`,
       examples: [other] },
   ];

@@ -1,6 +1,7 @@
 [
  {
-  "id": "excavator", "words": ["excavator", "digger"], "emoji": [], "look": "photo", "cutout": true,
+  "id": "excavator", "lesson": {"category": "vehicle", "clue": "it digs deep holes and scoops up dirt", "stand_in": "🏗️"}, 
+  "words": ["excavator", "digger"], "emoji": [], "look": "photo", "cutout": true,
   "cutout_of": "this exact excavator, with the clay in its bucket,",
   "subject": "a 22-ton hydraulic crawler excavator with yellow paint and a dark grey undercarriage",
   "moment": "It has just dug a full bucket and is lifting it: wet brown clay is heaped in the bucket and a few clods are falling. An operator sits in the cab.",
@@ -9,7 +10,8 @@
   "setting": "A wide clay pit with one cut bank behind and track marks in the mud."
  },
  {
-  "id": "freight-train", "words": ["freight train", "train"], "emoji": ["🚂", "🚆"], "look": "photo", "cutout": true,
+  "id": "freight-train", "lesson": {"category": "vehicle", "clue": "it pulls heavy loads along two metal rails", "stand_in": "🚂"}, 
+  "words": ["freight train", "train"], "emoji": ["🚂", "🚆"], "look": "photo", "cutout": true,
   "cutout_of": "the two locomotives and the first car behind them",
   "subject": "a long North American freight train, its locomotives plain dark blue with a yellow band",
   "moment": "It is coming around a gentle curve toward the left of the picture, so the locomotives and many cars behind them can be seen.",
@@ -20,7 +22,8 @@
   "setting": "Open dry grassland with a low hill far away."
  },
  {
-  "id": "dump-truck", "words": ["dump truck"], "emoji": [], "look": "photo", "cutout": true,
+  "id": "dump-truck", "lesson": {"category": "vehicle", "clue": "it tips up its back to pour out rocks", "stand_in": "🚚"}, 
+  "words": ["dump truck"], "emoji": [], "look": "photo", "cutout": true,
   "cutout_of": "this exact dump truck, with the gravel in its box and pouring from it,",
   "subject": "a heavy three-axle road dump truck with a red cab and a bare grey steel box",
   "moment": "It is tipping its load: the box is raised high at the front and gravel is sliding out of the back into a growing pile.",
@@ -29,7 +32,8 @@
   "setting": "A road-building site of flat packed dirt."
  },
  {
-  "id": "trash-truck", "words": ["trash truck", "garbage truck"], "emoji": [], "look": "photo", "cutout": true,
+  "id": "trash-truck", "lesson": {"category": "vehicle", "clue": "it stops at each house and empties the bins", "stand_in": "🚛"}, 
+  "words": ["trash truck", "garbage truck"], "emoji": [], "look": "photo", "cutout": true,
   "cutout_of": "this exact trash truck, with its arm and the bin the arm is holding,",
   "also_named": ["refuse truck", "side loader", "refuse collection truck", "waste collection truck"],
   "subject": "an automated side-loader trash truck with a white cab and a dark green body",

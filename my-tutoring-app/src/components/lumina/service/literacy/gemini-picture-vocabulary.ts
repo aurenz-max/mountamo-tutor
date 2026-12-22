@@ -19,6 +19,7 @@ import { makePicturePairItems } from '../../primitives/visual-primitives/literac
 import { clampGradeToK2 } from '../scopeContext';
 import { mulberry32, tierPick, type WordSpaceStamp } from '../wordSpace/pick';
 import { namingSpace, receptiveSpace } from '../wordSpace/categorySpaces';
+import { lessonPictureWords, libraryChallenges } from './pictureLibraryWords';
 
 export type PictureVocabularyRemediationMove =
   | 'semantic_contrast'
@@ -413,9 +414,10 @@ const validateGradableScales = (raw: RawScalePool): GradableScale[] => {
     const words = (s.words ?? [])
       .map(w => w?.trim().toLowerCase())
       .filter((w): w is string => Boolean(w) && isValidWordToken(w));
+    // "steady" is not an amount, and the model puts it on speed scales however it is asked (2026-12-22).
     // A real gradient needs 3-5 rungs, all distinct (order preserved — it IS the scale).
     const distinct = Array.from(new Set(words));
-    if (!concept || !isSingleEmojiPicture(emoji) || distinct.length < 3 || distinct.length !== words.length) {
+    if (!concept || !isSingleEmojiPicture(emoji) || distinct.includes('steady') || distinct.length < 3 || distinct.length !== words.length) {
       rejected += 1;
       continue;
     }
@@ -844,6 +846,7 @@ STRICT RULES:
 - Every word is a concrete, picturable NOUN (a thing you can point to): dog, sun, cup, bed, apple, bus.
 - NEVER include adjectives, feelings, sizes, temperatures, or relationship words (big, small, hot, cold, happy, fast) — those have no picture of their own.
 - Every emoji must BE the thing itself, not an example of it: cat → 🐱 (the emoji IS a cat). NEVER an example-emoji — never 🐘 for "big" or 🐁 for "small".
+- Many things have no emoji of their own (barn, saddle, tractor seat). Choose another word instead of a picture of something near it: a cow is not a barn and a chair is not a saddle.
 - Every word: lowercase single token, 2-12 letters, no spaces.
 - All emojis must be visually DISTINCT from each other.
 - Theme the words to "${topic}" wherever a concrete noun fits; fill remaining slots with everyday K nouns.
@@ -890,7 +893,7 @@ Produce 6-8 "goes-with" PAIRS. For EACH pair give ALL FOUR fields (word, emoji, 
 STRICT RULES:
 - Only NATURAL, concrete, picturable associations a young child knows: sock/shoe, spoon/fork, bed/pillow, cup/plate, dog/bone, key/lock, pencil/paper, bird/nest, toothbrush/toothpaste.
 - These are NOT opposites and NOT the same thing — two DIFFERENT things that belong together.
-- Both members must have a clear emoji that IS the thing itself.
+- Both members must have a clear emoji that IS the thing itself. Where none exists (barn, saddle), choose another pair: a cow is not a barn.
 - Each word: lowercase single token, 2-12 letters, no spaces. Never repeat a word across pairs.
 - EVERY pair completely filled — never leave relatedWord or relatedEmoji blank. This is the whole activity.
 
@@ -912,6 +915,7 @@ Produce 4-6 gradable scales. Each scale is 3-5 words ordered STRICTLY low → hi
 STRICT RULES:
 - Each scale is a TRUE ordered gradient a young child can reason about: size (tiny, small, big, huge), temperature (freezing, cold, cool, warm, hot), speed (slow, medium, fast), loudness (quiet, medium, loud), brightness (dark, dim, bright).
 - Order STRICTLY low → high. Every word a lowercase single token (2-12 letters). No duplicates within a scale.
+- Each step must be plainly more than the one before it. Never two words for about the same amount (quick and fast, soft and quiet, big and large), and never a word that is not an amount (steady).
 - Prefer 4-5 rung scales when the concept supports it — a longer scale gives a real "missing middle" to reason about.
 - concept: the dimension name (size, temperature, speed...). emoji: one emoji for the concept.
 
@@ -931,7 +935,7 @@ ${preamble(topic, intent, grade, remediationFocus)}
 Produce 6-8 words. For EACH word give ALL FOUR fields (word, emoji, frameDisplay, frameSpoken).
 
 STRICT RULES:
-- Each word: a concrete, picturable noun, lowercase single token, 2-12 letters. emoji depicts it.
+- Each word: a concrete, picturable noun, lowercase single token, 2-12 letters. The emoji IS the thing itself; where none exists (barn, saddle), choose another word.
 - frameDisplay: a short simple sentence with the target word replaced by "____" (e.g., "We sleep in a ____.").
 - frameSpoken: the same sentence the tutor SAYS aloud, the blank spoken as "hmm" (e.g., "We sleep in a... hmm... what?").
 - PROMPT LAW: NEITHER frame may contain the target word anywhere. The tutor speaks the frame with the mic about to open.
@@ -1027,6 +1031,10 @@ export const generatePictureVocabulary = async (
   );
   logEvalModeResolution('PictureVocabulary', config?.targetEvalMode, evalConstraint);
   const mode = (evalConstraint?.allowedTypes[0] ?? null) as PictureVocabChallengeType | null;
+
+  // Asked for first, because a picture the library lacks is made while the rest of the lesson is written.
+  const topicWords = (mode === 'receptive_match' || mode === 'naming') && !ctx.remediationFocus
+    ? lessonPictureWords([topic, intent].filter(Boolean).join('. ')) : null;
 
   try {
     let assembled: PictureVocabChallenge[] = [];
@@ -1137,6 +1145,14 @@ export const generatePictureVocabulary = async (
       assembled = assembleMixed(nounRes.words, expandOpposites(oppRes.words), frameRes.words);
       title = nounRes.title;
       description = nounRes.description;
+    }
+
+    // A topic about real things is taught with their photographs, and the words chosen above fill the rest.
+    if (topicWords) {
+      const { words: things, others } = await topicWords;
+      const pictured = libraryChallenges(mode as 'receptive_match' | 'naming', things, others, ctx.supportTier);
+      const taken = new Set(things.flatMap(w => [w.word, ...w.alsoCalled]));
+      assembled = [...pictured, ...assembled.filter(c => !taken.has(c.word))].slice(0, 5);
     }
 
     if (!title || !description) {
