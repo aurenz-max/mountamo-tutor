@@ -237,6 +237,38 @@ def test_receive_ends_with_the_turn_and_a_dead_session_raises():
     run(go)
 
 
+def test_a_line_stuck_on_one_sound_is_stopped_and_said_again_once():
+    hiss = (np.random.default_rng(0).normal(0, 1500, 24000 * 5)).astype("<i2").tobytes()
+
+    def chunks(i):
+        return [{**audio(i, item=i), "delta": base64.b64encode(hiss[k:k + 9600]).decode()} for k in range(0, len(hiss), 9600)]
+
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="say sss")
+        await server(created(), *chunks("r1"))
+        for _ in range(40):
+            await asyncio.sleep(0)
+        assert "conversation.item.delete" in ws.kinds() and seen(s).count("interrupted") == 1
+        await server(done(status="cancelled"))
+        assert ws.kinds().count("response.create") == 2
+        await server(created("r2"), *chunks("r2"))
+        for _ in range(40):
+            await asyncio.sleep(0)
+        assert seen(s)[-2:] == ["interrupted", "turn_complete"]
+        await server(done("r2", status="cancelled"))
+        assert ws.kinds().count("response.create") == 2
+    run(go)
+
+
+def test_talk_is_not_taken_for_a_stuck_sound():
+    rng, stuck = np.random.default_rng(0), openai_live.StuckSound()
+    t = np.arange(4800) / 24000
+    talk = [3000 * np.sin(2 * np.pi * rng.uniform(120, 3000) * t) * rng.uniform(.3, 1) for _ in range(60)]
+    assert not any(stuck(x.astype("<i2").tobytes()) for x in talk)
+    held = (rng.normal(0, 1500, 24000 * 2)).astype("<i2").tobytes()
+    assert not openai_live.StuckSound()(held)
+
+
 def test_resampling_keeps_high_sounds_and_does_not_depend_on_chunk_size():
     t = np.arange(16000) / 16000
     for hz in (300, 3000, 6500):  # "s" and "f" live near the top of this range

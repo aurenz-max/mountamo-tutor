@@ -16,6 +16,9 @@ import 'server-only';
  */
 
 import { geminiDecisions, isGeminiDecisionModel, type MediaBlock } from './geminiDecisions';
+import { currentDataScope } from '../../aiProvider/dataScope';
+import { providerFor } from '../../aiProvider/router';
+import { isOpenAIDecisionModel, openaiDecisions } from './openaiDecisions';
 
 const ENDPOINT = process.env.TYPESAFE_ENDPOINT || 'https://api.typesafe.ai/v1/systemone';
 const MODEL = process.env.TYPESAFE_MODEL || 'jev-latest';
@@ -99,8 +102,13 @@ export async function systemOne<Q extends Record<string, Question>>(
   opts: { signal?: AbortSignal; model?: string; media?: MediaBlock[] } = {},
 ): Promise<SystemOneResponse<Q>> {
   const model = opts.model ?? process.env.LUMINA_SYSTEM_ONE_MODEL;
-  if (isGeminiDecisionModel(model)) {
+  // A kind that names a Gemini decision model runs on OpenAI once this server's learner calls do.
+  const onOpenAI = isOpenAIDecisionModel(model) || (isGeminiDecisionModel(model) && providerFor(currentDataScope()) === 'openai');
+  if (!onOpenAI && isGeminiDecisionModel(model)) {
     return geminiDecisions(state, questions, { signal: opts.signal, model: model!, media: opts.media }) as Promise<SystemOneResponse<Q>>;
+  }
+  if (onOpenAI) {
+    return openaiDecisions(state, questions, { signal: opts.signal, media: opts.media, model }) as unknown as Promise<SystemOneResponse<Q>>;
   }
   const apiKey = process.env.TYPESAFE_API_KEY;
   if (!apiKey) throw new Error('TYPESAFE_API_KEY is not set');

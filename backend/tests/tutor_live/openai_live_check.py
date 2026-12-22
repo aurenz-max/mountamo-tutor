@@ -1,7 +1,7 @@
 """Five short made-up sessions with the OpenAI live tutor. PAID: about 10 to 30 cents. No child's data: the "child" is OpenAI's own
 text-to-speech, and the lessons are written here.
 
-    cd backend && venv/Scripts/python tests/tutor_live/openai_live_check.py [--only NAME]
+    cd backend && venv/Scripts/python tests/tutor_live/openai_live_check.py [--only NAME] [--model M] [--repeat N]
 
 Goes through services/openai_live.py, the same code the tutor endpoint uses, with manual turns as the canvases have. Prints what was
 heard and said, how long the first sound took and what it cost, and saves the tutor's voice to reports/openai-live/ to listen to.
@@ -24,7 +24,7 @@ from app.core.config import settings  # noqa: E402
 from app.services import openai_live  # noqa: E402
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool  # noqa: E402
 
-OUT = Path(__file__).parent / "reports" / "openai-live"
+OUT = Path.cwd() / "tests" / "tutor_live" / "reports" / "openai-live"  # run from backend/
 MAX_USD = 1.00  # all runs together (Chris, 2026-12-22). Raise it only on a new yes.
 SESSION_USD = 0.15
 SPENT = OUT / "spent.txt"
@@ -112,7 +112,7 @@ async def play(s, step, voice: bytearray) -> None:
         raise RuntimeError("this session reached its limit")
 
 
-async def session(name: str) -> float:
+async def session(name: str, file: str) -> float:
     tools, steps = SESSIONS[name]
     config = types.LiveConnectConfig(
         response_modalities=["AUDIO"], speech_config=types.SpeechConfig(language_code="en-US"),
@@ -128,7 +128,7 @@ async def session(name: str) -> float:
         finally:
             usd = s.usage["usd"]
             spend(usd)
-    with wave.open(str(OUT / f"{name}.wav"), "wb") as w:
+    with wave.open(str(OUT / f"{file}.wav"), "wb") as w:
         w.setparams((1, 2, openai_live.OUT_RATE, 0, "NONE", ""))
         w.writeframes(voice)
     print(f"  cost:  ${usd:.4f}")
@@ -138,17 +138,21 @@ async def session(name: str) -> float:
 async def main():
     p = argparse.ArgumentParser()
     p.add_argument("--only", choices=SESSIONS)
-    only = p.parse_args().only
+    p.add_argument("--model")
+    p.add_argument("--repeat", type=int, default=1)
+    args = p.parse_args()
+    if args.model:
+        settings.LUMINA_OPENAI_LIVE_MODEL = args.model
     if not settings.OPENAI_API_KEY:
         sys.exit("OPENAI_API_KEY is not in backend/.env")
     OUT.mkdir(parents=True, exist_ok=True)
     print("model", settings.LUMINA_OPENAI_LIVE_MODEL, "voice", settings.LUMINA_OPENAI_VOICE)
     total = 0.0
-    for name in [only] if only else SESSIONS:
+    for n, name in [(n, name) for n in range(args.repeat) for name in ([args.only] if args.only else SESSIONS)]:
         if spent() + SESSION_USD > MAX_USD:
             sys.exit(f"stopped: ${spent():.2f} of ${MAX_USD:.2f} spent")
         try:
-            total += await session(name)
+            total += await session(name, f"{name}-{settings.LUMINA_OPENAI_LIVE_MODEL}-{n + 1}")
         except Exception as e:
             print(f"  FAILED: {type(e).__name__}: {e}")
     print(f"\nthis run ${total:.4f}, all runs ${spent():.4f} of ${MAX_USD:.2f}")
