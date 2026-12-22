@@ -25,7 +25,7 @@ MAX_CHILDREN = 8
 class ChildDetails(BaseModel):
     name: str = Field(..., max_length=40)
     # The level the play days start from (`PlayTier` in lumina/service/manifest/preschool-play/playCanvases.ts).
-    play_start: Optional[Literal["age-3", "age-4", "ready-for-k"]] = None
+    play_start: Optional[Literal["age-3", "age-4", "ready-for-k", "kindergarten"]] = None
 
     @field_validator("name")
     @classmethod

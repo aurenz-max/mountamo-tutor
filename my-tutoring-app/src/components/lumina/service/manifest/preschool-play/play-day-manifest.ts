@@ -8,7 +8,7 @@ import type { CanvasSet } from '../../core/agent-canvas/canvasLesson';
 import { PLAY_CANVASES } from './playCanvases';
 import { PLAY_PROBLEMS_PER_CANVAS, playableCanvases, type PlayDay } from './playDays';
 
-const PLAY_GRADE = 'preschool';
+const gradeOf = (day: PlayDay) => (day.tier === 'kindergarten' ? 'kindergarten' : 'preschool');
 
 const playObjectives = (day: PlayDay, held?: readonly string[]) =>
   playableCanvases(day, held).map((canvasId, i) => ({ id: `obj${i + 1}`, canvasId, ...PLAY_CANVASES[canvasId] }));
@@ -20,7 +20,7 @@ export const buildPlayDayManifest = (
   const objectives = playObjectives(day, opts.held);
   return enrichManifestWithLayout({
     topic: day.title,
-    gradeLevel: PLAY_GRADE,
+    gradeLevel: gradeOf(day),
     themeColor: '#f59e0b',
     objectiveBlocks: objectives.map(o => ({
       objectiveId: o.id,
@@ -51,7 +51,7 @@ export const buildPlayDayBrief = (day: PlayDay, held?: readonly string[]): Intro
   primitive: 'intro_briefing',
   topic: day.title,
   subject: 'General',
-  gradeLevel: PLAY_GRADE,
+  gradeLevel: gradeOf(day),
   estimatedTime: '10 minutes',
   hook: { type: 'question', content: `It is ${day.title}! Ready to play?`, visual: '🧸' },
   bigIdea: { statement: 'Three little games that go together.', whyItMatters: 'A bit of play every day adds up.' },

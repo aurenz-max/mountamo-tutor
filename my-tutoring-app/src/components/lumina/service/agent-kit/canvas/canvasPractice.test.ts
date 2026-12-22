@@ -51,6 +51,14 @@ describe('canvas levers', () => {
     expect(leverIssues({ kind: 'help', says: 'Look.' }, { ...base, difficulty: easy }, { ...played, difficulty: hard })[0]).toMatch(/harder/);
   });
 
+  it('a help on a said choice may leave the choices out or say them all, and may not single one out', () => {
+    const menu = { answer: 'dog', choices: ['cat', 'dog', 'hat'] };
+    const says = (line: string) => leverIssues({ kind: 'help', says: line }, { ...base, spoken: menu }, { ...played, spoken: menu });
+    expect(says('Tap Owl. He says how two of them end.')).toEqual([]);
+    expect(says('Cat, dog, hat. Tap Owl.')).toEqual([]);
+    expect(says('Listen to dog.')[0]).toMatch(/names the answer/);
+  });
+
   it('a simplify is easier by the computed difficulty and plays both ways', () => {
     expect(leverIssues({ kind: 'simplify', says: 'Try a smaller order.' }, base, { ...played, spoken: { answer: 12 } })).toEqual([]);
     expect(leverIssues({ kind: 'simplify', says: 'Try a smaller order.' }, base, { ...played, difficulty: hard })[0]).toMatch(/not easier/);

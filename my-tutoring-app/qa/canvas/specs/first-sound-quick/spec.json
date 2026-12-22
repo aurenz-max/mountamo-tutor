@@ -1,0 +1,599 @@
+{
+ "id": "first-sound-quick",
+ "title": "First Sound, Quick Ones",
+ "request": {
+  "topic": "First Sound, Quick Ones",
+  "grade": "kindergarten",
+  "objective": "Say the first sound of a word you hear, when the sound is a quick one."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: taking the first sound off a word when it is quick (/t/, /p/, /d/). No letter is on screen: this is listening.",
+  "The said answer is the sound alone. The word said back, and the sound at the word's other end, are the wrong answers to listen for.",
+  "Help says the word slowly, with a snail and a lit dot for the part to listen to."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "t",
+    "of": {
+     "word": "tent",
+     "emoji": "⛺"
+    },
+    "shells": [
+     "s",
+     "t",
+     "m"
+    ],
+    "place": "beach"
+   },
+   "ask": "This is a tent. What sound does tent start with?",
+   "goal": "The shell that says /t/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "t",
+       "m"
+      ]
+     },
+     "ask": "Which shell makes the first sound in tent?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "p",
+    "of": {
+     "word": "pig",
+     "emoji": "🐷"
+    },
+    "shells": [
+     "p",
+     "s",
+     "g"
+    ],
+    "place": "beach"
+   },
+   "ask": "Say pig. What sound comes first?",
+   "goal": "The shell that says /p/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "s",
+       "p"
+      ]
+     },
+     "ask": "Which shell makes the first sound in pig?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "d",
+    "of": {
+     "word": "dog",
+     "emoji": "🐶"
+    },
+    "shells": [
+     "m",
+     "p",
+     "d"
+    ],
+    "place": "beach"
+   },
+   "ask": "What is the first sound in dog?",
+   "goal": "The shell that says /d/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "d",
+       "m"
+      ]
+     },
+     "ask": "Which shell makes the first sound in dog?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "b",
+    "of": {
+     "word": "bat",
+     "emoji": "🦇"
+    },
+    "shells": [
+     "m",
+     "b",
+     "t"
+    ],
+    "place": "beach"
+   },
+   "ask": "Listen: bat. Which shell makes its first sound?",
+   "goal": "The shell that says /b/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "t",
+       "b"
+      ]
+     },
+     "ask": "Which shell makes the first sound in bat?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "g",
+    "of": {
+     "word": "goat",
+     "emoji": "🐐"
+    },
+    "shells": [
+     "g",
+     "t",
+     "m"
+    ],
+    "place": "beach"
+   },
+   "ask": "One more: goat. What sound does it start with?",
+   "goal": "The shell that says /g/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "g",
+       "t"
+      ]
+     },
+     "ask": "Which shell makes the first sound in goat?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "the first sound in a spoken word",
+  "summary": "First sounds: the child says the quick first sound of a spoken word on its own (/t/ for tent), after the sounds that can be held."
+ }
+}

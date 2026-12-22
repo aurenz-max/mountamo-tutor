@@ -1,0 +1,314 @@
+{
+ "id": "do-they-rhyme",
+ "title": "Do They Rhyme?",
+ "request": {
+  "topic": "Rhyme: do two words end the same?",
+  "grade": "preschool (age 4)",
+  "objective": "Tell whether two spoken words rhyme."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/rhyme-time.tsx",
+ "polish": [
+  "One new idea: some words end the same. The first problem says how the two words end, so the child hears what a rhyme is before judging one.",
+  "Problem 4 is a pair that STARTS the same and does not rhyme, the usual mix-up.",
+  "Bunny nods for yes and Bear shakes his head for no, so the child needs no print."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "same",
+    "pics": [
+     [
+      "cat",
+      "🐱"
+     ],
+     [
+      "hat",
+      "🎩"
+     ]
+    ],
+    "rhyme": true,
+    "place": "meadow"
+   },
+   "ask": "Cat, hat. Both end in at! Do they rhyme? Yes: Bunny. No: Bear.",
+   "goal": "Bunny nods: the two words rhyme.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#friend-yes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#friend-no"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner is wrong or not sure",
+     "says": "Owl says only the ends of the words. Tap Owl, and listen if they sound the same.",
+     "params": {
+      "ends": "at at"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "same",
+    "pics": [
+     [
+      "dog",
+      "🐶"
+     ],
+     [
+      "sun",
+      "☀️"
+     ]
+    ],
+    "rhyme": false,
+    "place": "farm"
+   },
+   "ask": "Dog, sun. Do they rhyme? Yes: Bunny. No: Bear.",
+   "goal": "Bear shakes his head: the two words do not rhyme.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#friend-no"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#friend-yes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner is wrong or not sure",
+     "says": "Owl says only the ends of the words. Tap Owl, and listen if they sound the same.",
+     "params": {
+      "ends": "og un"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "same",
+    "pics": [
+     [
+      "bee",
+      "🐝"
+     ],
+     [
+      "key",
+      "🔑"
+     ]
+    ],
+    "rhyme": true,
+    "place": "beach"
+   },
+   "ask": "Now bee, key. Do they rhyme? Yes: Bunny. No: Bear.",
+   "goal": "Bunny nods: the two words rhyme.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#friend-yes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#friend-no"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner is wrong or not sure",
+     "says": "Owl says only the ends of the words. Tap Owl, and listen if they sound the same.",
+     "params": {
+      "ends": "ee ee"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "same",
+    "pics": [
+     [
+      "sun",
+      "☀️"
+     ],
+     [
+      "sock",
+      "🧦"
+     ]
+    ],
+    "rhyme": false,
+    "place": "snow"
+   },
+   "ask": "Listen: sun, sock. Do they rhyme? Yes: Bunny. No: Bear.",
+   "goal": "Bear shakes his head: the two words do not rhyme.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#friend-no"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#friend-yes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner is wrong or not sure",
+     "says": "Owl says only the ends of the words. Tap Owl, and listen if they sound the same.",
+     "params": {
+      "ends": "un ock"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "same",
+    "pics": [
+     [
+      "moon",
+      "🌙"
+     ],
+     [
+      "spoon",
+      "🥄"
+     ]
+    ],
+    "rhyme": true,
+    "place": "park"
+   },
+   "ask": "Moon and spoon. Do they rhyme? Yes: Bunny. No: Bear.",
+   "goal": "Bunny nods: the two words rhyme.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#friend-yes"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#friend-no"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner is wrong or not sure",
+     "says": "Owl says only the ends of the words. Tap Owl, and listen if they sound the same.",
+     "params": {
+      "ends": "oon oon"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "words that end the same rhyme",
+  "summary": "First rhyming: the child hears two words and tells whether they rhyme, yes or no, one pair at a time."
+ }
+}

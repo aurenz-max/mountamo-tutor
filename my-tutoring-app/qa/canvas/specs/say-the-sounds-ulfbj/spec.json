@@ -1,0 +1,614 @@
+{
+ "id": "say-the-sounds-ulfbj",
+ "title": "Say the Sounds: u l f b j",
+ "request": {
+  "topic": "Letter sounds: u, l, f, b, j, mixed",
+  "grade": "kindergarten",
+  "objective": "Say the sounds of the letters u, l, f, b, j, mixed up, with no picture to help."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: saying sounds mixed up with no picture. Every sound was met in the small sets.",
+  "One shell in problems 2, 4 and 5 says the letter's name, the most common wrong answer."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "u",
+    "shells": [
+     "j",
+     "u",
+     "f"
+    ],
+    "place": "meadow"
+   },
+   "ask": "What sound does this letter make?",
+   "goal": "The shell that says uuu is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the name, or does not know the sound",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "umbrella",
+       "emoji": "☂️"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "umbrella",
+       "emoji": "☂️"
+      },
+      "shells": [
+       "u",
+       "f"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "l",
+    "shells": [
+     "l",
+     "b",
+     {
+      "name": "l"
+     }
+    ],
+    "place": "meadow"
+   },
+   "ask": "Say the sound, not the name.",
+   "goal": "The shell that says lll is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the name, or does not know the sound",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "lion",
+       "emoji": "🦁"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "lion",
+       "emoji": "🦁"
+      },
+      "shells": [
+       "b",
+       "l"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "f",
+    "shells": [
+     "j",
+     "u",
+     "f"
+    ],
+    "place": "meadow"
+   },
+   "ask": "Now this one. What is its sound?",
+   "goal": "The shell that says fff is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the name, or does not know the sound",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "fish",
+       "emoji": "🐟"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "fish",
+       "emoji": "🐟"
+      },
+      "shells": [
+       "f",
+       "j"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "b",
+    "shells": [
+     {
+      "name": "b"
+     },
+     "b",
+     "t"
+    ],
+    "place": "meadow"
+   },
+   "ask": "Which sound goes with this letter?",
+   "goal": "The shell that says /b/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the name, or does not know the sound",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "bat",
+       "emoji": "🦇"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "bat",
+       "emoji": "🦇"
+      },
+      "shells": [
+       "t",
+       "b"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "j",
+    "shells": [
+     "j",
+     "u",
+     {
+      "name": "j"
+     }
+    ],
+    "place": "meadow"
+   },
+   "ask": "Last one! What sound does it make?",
+   "goal": "The shell that says /j/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the name, or does not know the sound",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "juice",
+       "emoji": "🧃"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "juice",
+       "emoji": "🧃"
+      },
+      "shells": [
+       "j",
+       "u"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "saying letter sounds from memory",
+  "summary": "Letter sounds, mixed: the child says the sounds of u, l, f, b, j from memory with no picture, and tells a letter's sound from its name."
+ }
+}

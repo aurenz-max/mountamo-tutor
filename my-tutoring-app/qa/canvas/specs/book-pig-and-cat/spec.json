@@ -1,0 +1,642 @@
+{
+ "id": "book-pig-and-cat",
+ "title": "A Little Book: Pig and Cat",
+ "request": {
+  "topic": "Reading: a first little book",
+  "grade": "kindergarten",
+  "objective": "Read a little book of four short sentences and give each page its picture."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/read-the-tag.tsx",
+ "polish": [
+  "One new idea: sentences that go together in a story, one on each page. Every word was read before: short words and words known at a glance.",
+  "Four pages, so a play day reaches the end of the story."
+ ],
+ "problems": [
+  {
+   "params": {
+    "text": "I see a pig.",
+    "pics": [
+     {
+      "id": "I see a hen.",
+      "art": [
+       "🐔"
+      ]
+     },
+     {
+      "id": "I see a pig.",
+      "art": [
+       "🐷"
+      ]
+     },
+     {
+      "id": "I see a cat.",
+      "art": [
+       "🐱"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "I see a cat",
+      "because": "does not read the last word"
+     },
+     {
+      "says": "I see a hen",
+      "because": "does not read the last word"
+     },
+     {
+      "says": "pig",
+      "because": "names the animal and reads no sentence"
+     }
+    ],
+    "place": "meadow",
+    "book": true,
+    "page": 1
+   },
+   "ask": "Page one. Read it, and give it its picture.",
+   "goal": "The words are on the picture they tell about: I see a pig.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "I see a pig.",
+        "art": [
+         "🐷"
+        ]
+       },
+       {
+        "id": "I see a cat.",
+        "art": [
+         "🐱"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "I see a cat",
+        "because": "does not read the last word"
+       },
+       {
+        "says": "I see a hen",
+        "because": "does not read the last word"
+       },
+       {
+        "says": "pig",
+        "because": "names the animal and reads no sentence"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The pig is on a bus.",
+    "pics": [
+     {
+      "id": "The pig is on a bus.",
+      "art": [
+       "🐷",
+       "🚌"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The pig is in a box.",
+      "art": [
+       "🐷",
+       "📦"
+      ],
+      "how": "in"
+     },
+     {
+      "id": "The cat is on a bus.",
+      "art": [
+       "🐱",
+       "🚌"
+      ],
+      "how": "on"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the cat is on a bus",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the pig is in a box",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "pig bus",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "farm",
+    "book": true,
+    "page": 2
+   },
+   "ask": "Turn the page. Read it, and find its picture.",
+   "goal": "The words are on the picture they tell about: The pig is on a bus.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The pig is in a box.",
+        "art": [
+         "🐷",
+         "📦"
+        ],
+        "how": "in"
+       },
+       {
+        "id": "The pig is on a bus.",
+        "art": [
+         "🐷",
+         "🚌"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the cat is on a bus",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the pig is in a box",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "pig bus",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The cat is in a box.",
+    "pics": [
+     {
+      "id": "The pig is in a box.",
+      "art": [
+       "🐷",
+       "📦"
+      ],
+      "how": "in"
+     },
+     {
+      "id": "The cat is on a box.",
+      "art": [
+       "🐱",
+       "📦"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The cat is in a box.",
+      "art": [
+       "🐱",
+       "📦"
+      ],
+      "how": "in"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the pig is in a box",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the cat is on a box",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "cat box",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "park",
+    "book": true,
+    "page": 3
+   },
+   "ask": "Read the next page. Which picture is it?",
+   "goal": "The words are on the picture they tell about: The cat is in a box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The cat is in a box.",
+        "art": [
+         "🐱",
+         "📦"
+        ],
+        "how": "in"
+       },
+       {
+        "id": "The cat is on a box.",
+        "art": [
+         "🐱",
+         "📦"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the pig is in a box",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the cat is on a box",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "cat box",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The pig and the cat like the sun.",
+    "pics": [
+     {
+      "id": "The pig and the cat like the sun.",
+      "art": [
+       "🐷",
+       "🐱",
+       "☀️"
+      ]
+     },
+     {
+      "id": "The pig and the hen like the sun.",
+      "art": [
+       "🐷",
+       "🐔",
+       "☀️"
+      ]
+     },
+     {
+      "id": "The pig and the cat like the box.",
+      "art": [
+       "🐷",
+       "🐱",
+       "📦"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the pig and the hen like the sun",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the pig and the cat like the box",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "pig cat sun",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "garden",
+    "book": true,
+    "page": 4
+   },
+   "ask": "The last page! Read it all, and find its picture.",
+   "goal": "The words are on the picture they tell about: The pig and the cat like the sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The pig and the hen like the sun.",
+        "art": [
+         "🐷",
+         "🐔",
+         "☀️"
+        ]
+       },
+       {
+        "id": "The pig and the cat like the sun.",
+        "art": [
+         "🐷",
+         "🐱",
+         "☀️"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the pig and the hen like the sun",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the pig and the cat like the box",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "pig cat sun",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "sentences read page by page",
+  "summary": "First little book: the child reads four short sentences about a pig and a cat and gives each page its picture."
+ }
+}
