@@ -405,15 +405,21 @@ export interface ComponentMasteryResponse {
   updated_at?: string | null;
 }
 
-/** One attempt that says which letters or words it was about (`FirestoreService.get_part_tries`). */
+/** One attempt that says what its problems were about (`FirestoreService.get_part_tries`). */
 export interface PartTriesAttempt {
   id: string;
   at: string;
   game?: string | null;
   game_id?: string | null;
   primitive_type?: string | null;
-  tries: Array<{ ask: string; letter?: string; word?: string; by?: string; right: boolean; picked?: string; helped?: boolean; seconds?: number }>;
+  subject?: string | null;
+  subskill_id?: string | null;
+  /** The first answer to each problem, as the activity saved it (`agent-canvas/problemTries.ts`). */
+  tries: Array<{ about?: string[]; asked?: string; ask?: string; letter?: string; word?: string; by?: string; right: boolean; picked?: string; gave?: string;
+    helped?: boolean; seconds?: number; outOf?: number; told?: boolean; moves?: number; needed?: number }>;
   evidence: Array<{ kind: string; id: string; attempts: number; correct: number; mixed?: Record<string, number> }>;
+  /** Only when asked for, and only on an attempt with no tries: its first answers, from its review. */
+  responses?: Array<{ item: string; asked: string; wanted: string; gave: string; by: 'said' | 'picked'; right: boolean; helped?: boolean }>;
 }
 export interface PartTriesResponse { attempts: PartTriesAttempt[]; more: boolean }
 
@@ -960,9 +966,15 @@ export const analyticsApi = {
     );
   },
 
-  // Each letter or word a child was asked, with the first answer: what "How is she doing with...?" reads.
-  async getPartTries(studentId: number): Promise<PartTriesResponse> {
-    return authApi.get<PartTriesResponse>(`/api/analytics/student/${studentId}/part-tries`);
+  // What each problem asked and the child's first answer: what "How is she doing with...?" reads. `responses` also reads
+  // older activities from their reviews; `lumina/service/tries/savedTries.ts` turns all of it into one kind of row.
+  async getPartTries(studentId: number, options: { since?: string; limit?: number; responses?: boolean } = {}): Promise<PartTriesResponse> {
+    const params = new URLSearchParams();
+    if (options.since) params.append('since', options.since);
+    if (options.limit) params.append('limit', String(options.limit));
+    if (options.responses) params.append('responses', 'true');
+    const q = params.toString();
+    return authApi.get<PartTriesResponse>(`/api/analytics/student/${studentId}/part-tries${q ? `?${q}` : ''}`);
   },
 
   // Two-layer learner model state (shadow): mastered / ready-next / working-on

@@ -1223,10 +1223,13 @@ async def get_student_profile(
 @router.get("/student/{student_id}/part-tries")
 async def get_part_tries(
     student_id: int,
+    since: Optional[str] = Query(None, description="ISO time: only attempts at or after it"),
+    limit: int = Query(500, ge=1, le=500),
+    responses: bool = Query(False, description="Also read first answers from the reviews of attempts that saved no tries"),
     user_context: dict = Depends(get_user_context),
     analytics_service: FirestoreAnalyticsService = Depends(get_firestore_analytics_service)
 ):
-    """The tries behind "How is she doing with...?": each letter or word asked, and the child's first answer.
+    """The tries behind "How is she doing with...?": what each problem asked and the child's first answer.
 
     Returns FirestoreService.get_part_tries. The frontend owns what the tries mean and what is said about them.
     """
@@ -1237,7 +1240,7 @@ async def get_part_tries(
                 detail=f"Access denied to student {student_id} tries"
             )
     try:
-        return await analytics_service.fs.get_part_tries(student_id)
+        return await analytics_service.fs.get_part_tries(student_id, limit=limit, since=since, responses=responses)
     except Exception as e:
         logger.error(f"Part tries error for student {student_id}: {str(e)}")
         raise HTTPException(

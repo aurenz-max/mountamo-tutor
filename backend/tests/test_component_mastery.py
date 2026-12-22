@@ -133,3 +133,55 @@ def test_part_tries_read_back_newest_first_and_only_where_there_are_any():
     assert [(a["id"], a["game"], len(a["tries"]), len(a["evidence"])) for a in got["attempts"]] == [("3", "Letter Hunt", 1, 0), ("1", None, 0, 1)]
     assert got["more"] is False
     assert asyncio.run(fs.get_part_tries(7, limit=1))["more"] is True
+
+
+def test_a_labelled_try_is_kept_without_a_letter_or_a_word():
+    from app.services.component_mastery import clean_part_tries
+
+    row = {"about": ["number:give:4", "game:fuel-the-rocket"], "asked": "Four fuel balls, please.", "by": "picked", "right": True,
+           "moves": 6, "needed": 4, "seconds": 8, "told": True, "outOf": 3, "gave": "in tank: three"}
+    assert clean_part_tries([{**row, "challengeId": "1"}]) == [row]
+    assert clean_part_tries([{"about": ["letter:name:B", "bad id", 3], "right": False}]) == [{"about": ["letter:name:B"], "right": False}]
+    assert clean_part_tries([{"about": ["bad id"], "right": True}, {"about": "number:give:4", "right": True}, {"about": ["number:give:4"]}]) == []
+    assert len(clean_part_tries([{**row, "asked": "x" * 900}])[0]["asked"]) == 300
+
+
+def test_first_responses_keep_only_the_first_answer_to_each_problem():
+    from app.services.component_mastery import first_responses
+
+    r = {"itemId": "a", "challenge": "Show 7.", "expected": "7", "observed": "6", "verdict": "corrected", "source": "gesture"}
+    rows = [r, {**r, "observed": "7", "verdict": "affirmed"}, {**r, "itemId": "b", "observed": 'Heard: "nine"', "source": "voice", "verdict": "affirmed"}]
+    tries = [{"answerExposure": "none"}, {"answerExposure": "full"}, {"response": "nine", "answerExposure": "none", "levers": ["show"]}]
+    assert first_responses({"student_work": {"learningResponses": rows, "teachingAttempts": tries}}) == [
+        {"item": "a", "asked": "Show 7.", "wanted": "7", "gave": "6", "by": "picked", "right": False},
+        {"item": "b", "asked": "Show 7.", "wanted": "7", "gave": "nine", "by": "said", "right": True, "helped": True}]
+    for bad in (None, {}, {"student_work": []}, {"student_work": {"learningResponses": ["x", {}]}}):
+        assert first_responses(bad) == []
+
+
+def test_older_attempts_carry_their_first_answers_only_when_asked_for():
+    import asyncio
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    from app.db.firestore_service import FirestoreService
+
+    def query(docs):
+        q = MagicMock()
+        q.order_by.return_value = q.select.return_value = q.where.return_value = q
+        q.limit.side_effect = lambda n: SimpleNamespace(stream=lambda: [SimpleNamespace(to_dict=lambda d=d: d) for d in docs[:n]])
+        return q
+
+    work = {"learningResponses": [{"itemId": "a", "challenge": "Show 7.", "expected": "7", "observed": "7", "verdict": "affirmed", "source": "gesture"}]}
+    attempts = query([{"id": "new", "timestamp": "t2", "part_tries": [{"about": ["number:give:4"], "right": True}]},
+                      {"id": "old", "timestamp": "t1", "primitive_type": "ten-frame", "subskill_id": "K-2"}])
+    reviews = query([{"attempt_id": "old", "problem_content": {"student_work": work}}])
+    fs = FirestoreService.__new__(FirestoreService)
+    fs._attempts_subcollection = lambda _sid: attempts
+    fs._reviews_subcollection = lambda _sid: reviews
+    assert [a["id"] for a in asyncio.run(fs.get_part_tries(7))["attempts"]] == ["new"]
+    reviews.order_by.assert_not_called()
+    got = asyncio.run(fs.get_part_tries(7, since="t0", responses=True))["attempts"]
+    assert [(a["id"], len(a.get("responses", []))) for a in got] == [("new", 0), ("old", 1)]
+    assert got[1]["subskill_id"] == "K-2"
+    reviews.where.assert_called_with("timestamp", ">=", "t1")
