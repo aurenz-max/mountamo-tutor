@@ -47,8 +47,10 @@ async function ask(batch: Ask[]): Promise<void> {
   try {
     // Loaded here because the sign-in library refuses to start without its settings, and an activity must open without pictures.
     const { authApi } = await import('@/lib/authApiClient');
-    const { pictures, making } = await authApi.post<{ pictures: Array<StoredPicture | null>; making?: boolean[] }>('/api/pictures/find',
-      { items: batch.map(q => ({ word: q.word.word, emoji: q.word.emoji, exact: q.word.exact })) });
+    const items = batch.map(q => ({ word: q.word.word, emoji: q.word.emoji, exact: q.word.exact }));
+    const { pictures, making, wanted } = await authApi.post<{ pictures: Array<StoredPicture | null>; making?: boolean[]; wanted?: boolean[] }>('/api/pictures/find', { items });
+    // Making takes most of a minute and nothing here waits for it. It is a request of its own, because the hosted backend works only while one is open.
+    if (wanted?.some(Boolean)) void authApi.post('/api/pictures/make', { items: items.filter((_, i) => wanted[i]) }).catch(() => {});
     // One that is being made is asked for again when its item opens.
     batch.forEach((q, i) => { if (!pictures[i] && making?.[i]) known.delete(q.key); q.done(pictures[i] ?? null); });
   } catch {
