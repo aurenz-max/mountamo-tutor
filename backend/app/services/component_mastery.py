@@ -42,14 +42,19 @@ def _clean_mixed(raw: Any, wrong: int) -> Dict[str, int]:
 
 
 MAX_TRIES = 40
+MAX_ABOUT = 12
 _TRY_WORDS = ("ask", "letter", "word", "by", "picked")
+_TRY_LINES = {"asked": 300, "gave": 160}
+_TRY_NUMBERS = {"seconds": 3600, "outOf": 100, "moves": 1000, "needed": 1000}
+ABOUT_PATTERN = re.compile(r"^[a-z]+:[A-Za-z0-9:._-]{1,80}$")
 
 
 def clean_part_tries(raw: Any) -> List[Dict[str, Any]]:
     """What each problem of an activity asked and the child's first answer, as the frontend recorded it.
 
-    Stored on the attempt as `part_tries` so an answer about a child can show the tries behind it. Only short
-    printable words, true/false and seconds are kept; a try without `ask` and `right` is dropped.
+    Stored on the attempt as `part_tries` so an answer about a child can show the tries behind it. `about` holds the
+    ids of what the problem was about; the frontend owns what they mean (lumina/service/tries/about.ts). A try needs
+    `right` and something it is about: an id, a letter or a word. Anything malformed is dropped.
     """
     out: List[Dict[str, Any]] = []
     for t in raw[:MAX_TRIES] if isinstance(raw, list) else []:
@@ -57,16 +62,59 @@ def clean_part_tries(raw: Any) -> List[Dict[str, Any]]:
             continue
         kept: Dict[str, Any] = {k: t[k] for k in _TRY_WORDS
                                 if isinstance(t.get(k), str) and 0 < len(t[k]) <= MAX_ID_LENGTH and t[k].isprintable()}
-        if "ask" not in kept or not ("letter" in kept or "word" in kept):
+        about = t.get("about")
+        ids = [a for a in about[:MAX_ABOUT] if isinstance(a, str) and ABOUT_PATTERN.match(a)] if isinstance(about, list) else []
+        if not ids and not ("ask" in kept and ("letter" in kept or "word" in kept)):
             continue
+        if ids:
+            kept["about"] = ids
+        for k, longest in _TRY_LINES.items():
+            if isinstance(t.get(k), str) and t[k].strip():
+                kept[k] = t[k].strip()[:longest]
         kept["right"] = t["right"]
-        if t.get("helped") is True:
-            kept["helped"] = True
-        seconds = t.get("seconds")
-        if isinstance(seconds, int) and not isinstance(seconds, bool) and 0 <= seconds <= 3600:
-            kept["seconds"] = seconds
+        for k in ("helped", "told"):
+            if t.get(k) is True:
+                kept[k] = True
+        for k, most in _TRY_NUMBERS.items():
+            v = t.get(k)
+            if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= most:
+                kept[k] = v
         out.append(kept)
     return out
+
+
+def first_responses(content: Any) -> List[Dict[str, Any]]:
+    """The first answer to each problem, from the work a review keeps (`problem_content`).
+
+    Every activity on the shared teaching screen saves `learningResponses` (what was asked, wanted and given) beside
+    `teachingAttempts` (the same answers in the same order, with the help given). Read for activities that saved no
+    tries of their own. No activity is named here.
+    """
+    work = content.get("student_work") if isinstance(content, dict) else None
+    rows = work.get("learningResponses") if isinstance(work, dict) else None
+    if not isinstance(rows, list):
+        return []
+    attempts = work.get("teachingAttempts")
+    if not isinstance(attempts, list) or len(attempts) != len(rows):
+        attempts = [{}] * len(rows)
+    out: Dict[str, Dict[str, Any]] = {}
+    for row, attempt in zip(rows[:200], attempts):
+        if not isinstance(row, dict) or not isinstance(row.get("itemId"), str) or row["itemId"] in out:
+            continue
+        attempt = attempt if isinstance(attempt, dict) else {}
+        if attempt.get("practice"):
+            continue
+        helped = bool(attempt.get("assisted") or attempt.get("levers") or attempt.get("answerExposure") not in (None, "none"))
+        out[row["itemId"]] = {
+            "item": row["itemId"],
+            "asked": str(row.get("challenge") or "")[:300],
+            "wanted": str(row.get("expected") or "")[:160],
+            "gave": str(attempt.get("response") or row.get("observed") or "")[:160],
+            "by": "said" if row.get("source") == "voice" else "picked",
+            "right": row.get("verdict") == "affirmed",
+            **({"helped": True} if helped else {}),
+        }
+    return list(out.values())[:MAX_TRIES]
 
 
 def add_mixed(entry: Dict[str, Any], mixed: Dict[str, int]) -> None:

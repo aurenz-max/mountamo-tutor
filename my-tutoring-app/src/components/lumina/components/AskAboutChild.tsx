@@ -82,7 +82,7 @@ const GameAnswer: React.FC<{ games: string[]; notes: PlayNote[] }> = ({ games, n
   const fresh = games.filter(id => !played.some(p => p.id === id));
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-400">Only letters and words are saved one by one so far. For this, here is how each game went the last time.</p>
+      <p className="text-sm text-slate-400">This answer reads letters and words only. For this, here is how each game went the last time.</p>
       {played.length ? (
         <ul className="space-y-1.5">
           {played.map(p => <li key={p.id} className="text-slate-300"><span className="font-medium text-slate-100">{title(p.id)}</span>, {dayWords(p.on)}: {gameLine(p.g)}</li>)}

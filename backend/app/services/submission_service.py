@@ -671,7 +671,7 @@ class SubmissionService:
             first_try=first_try_from_response(primitive_response),
             grade=(ctx.grade_level if ctx else None) or None,
             component_evidence=clean_component_evidence(primitive_response.get('component_evidence')),
-            part_tries=clean_part_tries((primitive_response.get('metrics') or {}).get('letterTries')),
+            part_tries=clean_part_tries((primitive_response.get('metrics') or {}).get('partTries')),
             activity=activity,
         )
 
