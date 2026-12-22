@@ -1,0 +1,27 @@
+{
+ "id": "rain-cloud",
+ "words": [
+  "rain cloud",
+  "cloud",
+  "rain"
+ ],
+ "emoji": [
+  "🌧",
+  "☁"
+ ],
+ "kind": "nature",
+ "subject": "a grey cloud with drops of rain falling",
+ "about": "A cloud heavy with water. Drops fall from it.",
+ "shows": [
+  "weather",
+  "water",
+  "letter R",
+  "letter C"
+ ],
+ "moves": "the drops fall",
+ "lesson": {
+  "category": "weather",
+  "clue": "it is grey and drops of water fall from it",
+  "stand_in": "🌧"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "backpack",
+ "words": [
+  "backpack",
+  "school bag"
+ ],
+ "emoji": [
+  "🎒"
+ ],
+ "kind": "object",
+ "subject": "a red backpack with a front pocket",
+ "about": "A bag you carry on your back.",
+ "shows": [
+  "school things",
+  "back",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you carry it on your back to school",
+  "stand_in": "🎒"
+ }
+}

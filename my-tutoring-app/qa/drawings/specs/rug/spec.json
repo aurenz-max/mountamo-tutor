@@ -1,0 +1,23 @@
+{
+ "id": "rug",
+ "words": [
+  "rug",
+  "carpet"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a striped woven rug with a fringe at each end",
+ "about": "A soft thick cloth that lies on the floor.",
+ "shows": [
+  "home",
+  "letter R",
+  "short u",
+  "rhymes with bug",
+  "stripes"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it is soft and lies flat on the floor",
+  "stand_in": ""
+ }
+}
