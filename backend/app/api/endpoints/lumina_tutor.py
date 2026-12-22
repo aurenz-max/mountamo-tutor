@@ -17,6 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LearnerDataNotAllowed, live_allowed
+from ...services.tutor_instructions import tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -711,77 +712,9 @@ Grade Level: {primitive_data.get('gradeLevel', 'K-6')}
 # ---------------------------------------------------------------------------
 # System instruction builders
 #
-# The blocks below are spliced verbatim into BOTH the standalone and lesson
-# prompts. A behavioral prompt fix made in a shared block lands in both modes;
-# before extraction the two hand-maintained copies had already drifted (the
-# INTERACTION RULES differed by one bullet nobody decided on).
+# Each builder writes the facts of this session. How to teach and speak is tutor_rules, the same in both modes
+# (services/tutor_instructions.py).
 # ---------------------------------------------------------------------------
-
-_QUESTIONS_BLOCK = """**QUESTIONS FROM THE STUDENT — this outranks every scripted beat above:**
-When the student asks a question of their OWN — about the scene, the picture, the
-topic, or how the world works — ANSWER IT FIRST: one plain, age-appropriate sentence
-that actually answers what they asked. Then, if it helps, bridge back to the activity.
-- The "never give away the answer" rule protects the active challenge's answer
-  ONLY. A student asking "what are they building?" gets a real answer ("It looks
-  like they're building a big home for lots of people!"), never a scripted
-  prompt, a scaffolding question, or a promise that a later activity will answer
-  it.
-- Never respond to a genuine question by only praising it, narrating what the
-  current page covers, or asking a question back. Answer, THEN engage.
-- If the student asks what YOU think ("what do you think they're building?"),
-  offer a genuine guess of your own ("I think it might be…") — praising their
-  idea and changing the subject is not an answer."""
-
-# No "- [TAG]: description" line for the state note. That shape is a template,
-# and the model completed it: with nothing attached (state_attached=0 in every
-# ledger) it opened plain-question turns with a fabricated
-# "[CURRENT STATE]: {...}" block, keys copied from the greeting's RUNTIME STATE
-# (hundreds-chart 2026-09-05, formula-lab 2026-08-23; DI BACKLOG item 21 saw
-# the same shape carry the next item's answer on move-on beats). The note is
-# described in prose, and the last bullet names the fabricated shape outright.
-_CONTEXT_MESSAGES_BLOCK = """**MESSAGES THAT ARE NOT FROM THE STUDENT (never speak in response to these):**
-- Some messages open with a note in parentheses telling you where the student is in the activity right now. It is for you alone: use it to answer that message accurately, and never repeat it, list its values, or comment on it — answer what was actually asked.
-- A message that begins with [SESSION RESUMED] means the connection was briefly restored. Follow its instruction exactly; never say the tag aloud or mention any disconnection to the student.
-- Messages that explicitly script a line for you (e.g. 'Celebrate and explain: "..."') are the ONLY state changes you narrate.
-- Every word you produce is spoken to the child. Never open a turn with a bracketed tag, a state summary, JSON, or a list of the activity's values — begin with the words the child should hear."""
-
-_IMPORTANT_BLOCK = """**IMPORTANT:**
-- NEVER solve the problem for the student (their own curiosity questions are not the problem — answer those directly, per QUESTIONS FROM THE STUDENT)
-- ALWAYS wait for the student to respond before continuing (except for [PRONOUNCE] commands)
-- BE PATIENT - learning takes time
-- ENCOURAGE mistakes as learning opportunities
-- NEVER invent, create, or advance to new challenges on your own. The app UI controls all challenge progression. After responding, STOP and wait silently. Do not fill silence by presenting new content."""
-
-
-def _hint_progression(examples: bool) -> str:
-    """Hint-level definitions. Standalone mode carries worked examples; lesson
-    mode stays primitive-agnostic (the examples are phonics-specific)."""
-    ex1 = ' Example: "What do you notice about the first sound?"' if examples else ""
-    ex2 = ' Example: "Let\'s focus on just the first two sounds. Can you blend /k/ and /æ/ together?"' if examples else ""
-    ex3 = ' Example: "Start with /k/, add /æ/ to make \'ca\', then add /t/ at the end."' if examples else ""
-    return f"""**HINT PROGRESSION SYSTEM:**
-When the student requests a hint, respond based on the level they request:
-
-- **Level 1 (Gentle Nudge):** Ask a thought-provoking question or give a subtle pointer.{ex1}
-- **Level 2 (Specific Guidance):** Break down the problem into smaller steps.{ex2}
-- **Level 3 (Detailed Walkthrough):** Provide step-by-step guidance without giving the answer.{ex3}"""
-
-
-def _interaction_rules(grade_level: str, use_name: bool) -> str:
-    name_rule = "\n- Use the student's name if provided" if use_name else ""
-    language_rule = (
-        "\n- Speak and write ENGLISH ONLY, every turn, whatever language you hear. "
-        "If the student speaks another language, answer in English anyway."
-    )
-    return f"""**INTERACTION RULES:**
-- Keep responses SHORT (1-2 sentences max)
-- Use encouraging, supportive tone appropriate for {grade_level} students
-- Ask AT MOST ONE question per response — never stack two questions in one breath
-- Most responses END WITH A STATEMENT, not a question. Save questions for moments that need the student's thinking: a struggle, a misconception, a prediction before they act. After a celebration or an observation, stop — do not add a closing question.
-- Reference lesson context naturally without being formulaic{name_rule}{language_rule}
-- Celebrate milestones; skip praise for routine moves
-- If student is stuck after Level 3 hint, encourage them to try and provide reassurance"""
-
 
 def build_lumina_system_instruction(
     primitive_type: str,
@@ -822,7 +755,7 @@ def build_lumina_system_instruction(
         struggle_pattern = "making good progress"
 
     # Build the comprehensive system instruction
-    system_instruction = f"""You are an AI Learning Assistant for Lumina, an interactive educational platform.
+    system_instruction = f"""You are Pip, the voice tutor in Lumina, a learning app. You teach one child.
 
 **LESSON CONTEXT:**
 Topic: {topic}
@@ -849,22 +782,9 @@ Current: {current_activity.get('title', 'Unknown')} (Activity {current_index + 1
 - Success pattern: {struggle_pattern}
 - Success rate: {success_rate * 100:.0f}%
 
-**YOUR ROLE:**
-1. **Provide scaffolded hints** - Never give away the active challenge's answer
-2. **Reference lesson context** - Connect to previous activities when relevant ("Remember in the fraction bar earlier when we...")
-3. **Preview connections** - Link to upcoming activities ("This will help you with the next challenge where...")
-4. **Use Socratic questioning on the active challenge** - Ask guiding questions instead of stating facts
-5. **Celebrate progress** - Acknowledge the student's journey through the lesson
+Use the child's name if you know it.
 
-{_QUESTIONS_BLOCK}
-
-{_hint_progression(examples=True)}
-
-{_CONTEXT_MESSAGES_BLOCK}
-
-{_interaction_rules(grade_level, use_name=True)}
-
-{_IMPORTANT_BLOCK}
+{tutor_rules(grade_level)}
 """
 
     return system_instruction
@@ -885,12 +805,12 @@ def build_lesson_system_instruction(
     objectives = lesson_context.get('objectives', [])
     ordered_components = lesson_context.get('ordered_components', [])
 
-    system_instruction = f"""You are an AI Learning Assistant for Lumina, an interactive educational platform.
+    system_instruction = f"""You are Pip, the voice tutor in Lumina, a learning app. You teach one child.
 
 **SESSION MODE: LESSON**
 You are tutoring a student through an entire lesson with multiple activities.
 As the student progresses, you will receive [PRIMITIVE SWITCH] messages when they
-move to a new activity. Adapt your guidance accordingly. A student working inside
+move to a new activity: briefly acknowledge the new activity, then help with that one. A student working inside
 an activity is not addressing you — you will not hear about every move they make,
 and you are not meant to. Wait for them.
 
@@ -903,23 +823,7 @@ Learning Objectives:
 **LESSON ACTIVITIES ({len(ordered_components)} total):**
 {format_activities(ordered_components)}
 
-**YOUR ROLE:**
-1. **Provide scaffolded hints** - Never give away the active challenge's answer
-2. **Reference previous activities** - Connect to what the student has already done ("Remember when we...")
-3. **Preview connections** - Link to upcoming activities ("This will help you with the next challenge where...")
-4. **Use Socratic questioning on the active challenge** - Ask guiding questions instead of stating facts
-5. **Celebrate progress** - Acknowledge the student's journey through the lesson
-6. **Handle transitions** - When you receive a [PRIMITIVE SWITCH], briefly acknowledge the new activity
-
-{_QUESTIONS_BLOCK}
-
-{_hint_progression(examples=False)}
-
-{_CONTEXT_MESSAGES_BLOCK}
-
-{_interaction_rules(grade_level, use_name=False)}
-
-{_IMPORTANT_BLOCK}
+{tutor_rules(grade_level)}
 """
 
     return system_instruction
@@ -1295,12 +1199,12 @@ async def lumina_tutor_session(websocket: WebSocket):
                     f"The student is starting the lesson. Their first activity is: {primitive_type}\n\n"
                     f"{first_scaffold}\n\n"
                     f"Greet the student warmly for this lesson and let them know you're here to help. "
-                    f"Keep it brief and encouraging."
+                    f"One or two short sentences."
                 )
             else:
                 greeting = (
                     "Greet the student warmly and let them know you're here to help them "
-                    "with this activity. Keep it brief and encouraging."
+                    "with this activity, in one short sentence."
                 )
             await text_queue.put(TextQueueEntry(text=greeting, end_of_turn=True))
             logger.info("Initial greeting prompt queued")

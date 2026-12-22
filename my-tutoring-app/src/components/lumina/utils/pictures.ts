@@ -14,11 +14,13 @@
  */
 import { useEffect, useState } from 'react';
 
-export type PictureForm = 'photo' | 'cutout' | 'drawing';
+/** `moving` is a drawing that animates by itself. It is never chosen here: an activity asks for it when the motion is the lesson. */
+export type PictureForm = 'photo' | 'cutout' | 'drawing' | 'moving';
 interface PictureFile { path: string; width: number; height: number }
 export type StoredPicture = { id: string } & Partial<Record<PictureForm, PictureFile>>;
-/** `picture`: the lesson was written around this stored picture, so it is not looked up. */
-export interface PictureWord { word: string; emoji?: string; picture?: StoredPicture }
+/** `exact`: the sounds of this very word are the lesson, so its picture may not be one a child would call something else.
+ *  `picture`: the lesson was written around this stored picture, so it is not looked up. */
+export interface PictureWord { word: string; emoji?: string; picture?: StoredPicture; exact?: boolean }
 
 /** What a set of cards shows. `waiting` is short: see the waits below. */
 export type PictureSet =
@@ -30,7 +32,7 @@ const WAIT_MS = 900;
 const WRITTEN_FOR_WAIT_MS = 6000;
 const MAX_ASK = 60;
 const API = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
-const keyOf = (w: PictureWord) => `${w.word.trim().toLowerCase()}|${w.emoji ?? ''}`;
+const keyOf = (w: PictureWord) => `${w.word.trim().toLowerCase()}|${w.emoji ?? ''}|${w.exact ? 'exact' : ''}`;
 
 interface Ask { key: string; word: PictureWord; done: (p: StoredPicture | null) => void }
 const known = new Map<string, Promise<StoredPicture | null>>();
@@ -41,7 +43,7 @@ async function ask(batch: Ask[]): Promise<void> {
     // Loaded here because the sign-in library refuses to start without its settings, and an activity must open without pictures.
     const { authApi } = await import('@/lib/authApiClient');
     const { pictures, making } = await authApi.post<{ pictures: Array<StoredPicture | null>; making?: boolean[] }>('/api/pictures/find',
-      { items: batch.map(q => ({ word: q.word.word, emoji: q.word.emoji })) });
+      { items: batch.map(q => ({ word: q.word.word, emoji: q.word.emoji, exact: q.word.exact })) });
     // One that is being made is asked for again when its item opens.
     batch.forEach((q, i) => { if (!pictures[i] && making?.[i]) known.delete(q.key); q.done(pictures[i] ?? null); });
   } catch {
@@ -78,6 +80,7 @@ const loaded = (src: string) => new Promise<boolean>(done => {
 const PHOTOGRAPHED: readonly PictureForm[] = ['photo', 'cutout'];
 const FORMS: Record<PictureForm, readonly PictureForm[]> = {
   photo: ['photo', 'cutout', 'drawing'], cutout: ['cutout', 'drawing', 'photo'], drawing: ['drawing', 'cutout', 'photo'],
+  moving: ['moving', 'drawing', 'cutout', 'photo'],
 };
 
 /** The pictures for one set of cards, already loaded, or null. */
@@ -100,6 +103,7 @@ export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo
   const key = `${activity}:${prefer}:${words.map(keyOf).join(',')}`;
   const [shown, setShown] = useState<{ key: string; set: PictureSet } | null>(null);
   useEffect(() => {
+    if (!words.length) return;
     let open = true;
     const settle = (set: PictureSet) => { if (open) { open = false; setShown({ key, set }); } };
     const timer = setTimeout(() => settle({ state: 'emoji' }), words.some(w => w.picture) ? WRITTEN_FOR_WAIT_MS : WAIT_MS);
@@ -112,4 +116,16 @@ export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo
   }, [key]);
   if (!words.length) return { state: 'emoji' };
   return shown?.key === key ? shown.set : { state: 'waiting' };
+}
+
+/** The pictures of the open item, and a first request for those of the later ones, so that they are here when those open. */
+export function useActivityPictures(activity: string, open: PictureWord[], all: PictureWord[]): PictureSet {
+  const set = usePictureSet(open, 'photo', activity);
+  const key = all.map(keyOf).join(',');
+  useEffect(() => {
+    all.forEach(w => { void findPicture(w, activity); });
+    // `key` names the words.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activity, key]);
+  return set;
 }

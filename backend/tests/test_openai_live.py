@@ -295,6 +295,7 @@ def test_session_config():
     move = next(t for t in c["tools"] if t["name"] == "compose_move")["parameters"]
     assert move["type"] == "object" and move["properties"]["delta"]["enum"] and move["properties"]["values"]["items"] == {"type": "integer"}
     json.dumps(c)
+    assert openai_live.session_config(config(), "Be kind.")["instructions"] == "You are the tutor.\n\nBe kind."
     assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["eagerness"] == "low"
     slow = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(silence_duration_ms=2500))
     assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
@@ -387,7 +388,7 @@ def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
 ])
 def test_only_the_home_family_gets_the_voice_tutor(monkeypatch, env, token, want):
     monkeypatch.setattr(ai_provider, "settings", N(**{**dict(LUMINA_HOME_ACCOUNTS="", OPENAI_ZDR_APPROVED=""), **env}))
-    monkeypatch.setattr(openai_live, "connect", lambda config: "opened")
+    monkeypatch.setattr(openai_live, "connect", lambda config, rules: "opened")
     assert ai_provider.live_allowed(token) is want
     if want:
         assert openai_live.open_live(None, token) == "opened"
@@ -408,3 +409,35 @@ def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
         await s.send(input="hello", end_of_turn=True)
         assert ws.kinds()[-1] == "response.create"
     run(go, manual=False)
+
+
+def test_a_live_page_opens_with_the_rules_for_a_voice(monkeypatch):
+    for k, v in dict(OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="home", OPENAI_ZDR_APPROVED="").items():
+        monkeypatch.setattr(ai_provider.settings, k, v)
+    monkeypatch.setattr(openai_live, "connect", lambda config, rules: "openai" if "WHEN THE CHILD ANSWERS" in rules else "no rules")
+    assert openai_live.open_live(None, {"uid": "home"}) == "openai"
+
+
+def added(item, phase=None, kind="message", i="r1"):
+    return {"type": "response.output_item.added", "response_id": i, "item": {"id": item, "type": kind, **({"phase": phase} if phase else {})}}
+
+
+def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
+    lead = [created(), added("a1", "commentary"), audio(), {**words("Okay, got it."), "item_id": "a1"}]
+
+    async def followed(s, ws, server):
+        await server(*lead)
+        assert seen(s) == []
+        await server(added("a2", "final_answer"), audio(item="a2"), {**words("Hold the button!"), "item_id": "a2"}, done())
+        assert seen(s)[:3] == ["audio", "tutor:Hold the button!", "turn_complete"]
+        assert s.history[-1]["text"] == "Hold the button!"
+
+    async def alone(s, ws, server):
+        await server(*lead, done())
+        assert seen(s)[:3] == ["audio", "tutor:Okay, got it.", "turn_complete"]
+
+    async def before_a_tool(s, ws, server):
+        await server(*lead, added("c1", kind="function_call"), call())
+        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:observe_runtime"]
+    for scenario in (followed, alone, before_a_tool):
+        run(scenario)

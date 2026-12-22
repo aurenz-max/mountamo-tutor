@@ -119,12 +119,18 @@ class Tool(_Shape):
     function_declarations: Optional[List[FunctionDeclaration]] = None
 
 
+class FunctionResponseScheduling(_Name):
+    SILENT = "SILENT"
+    WHEN_IDLE = "WHEN_IDLE"
+    INTERRUPT = "INTERRUPT"
+
+
 class FunctionResponse(_Shape):
     id: Optional[str] = None
     name: Optional[str] = None
     response: Optional[Dict[str, Any]] = None
     # SILENT: the tutor does not speak because of this answer.
-    scheduling: Optional[str] = None
+    scheduling: Optional[FunctionResponseScheduling] = None
     # Another answer to the same call will follow.
     will_continue: Optional[bool] = None
 

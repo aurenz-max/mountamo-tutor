@@ -10,6 +10,9 @@ What differs, and where it is handled:
   * With manual turns the server keeps every frame it gets, so frames outside a turn are dropped here.
   * The child's words are transcribed beside the reply and can arrive after it starts. The client reads a transcript as the opening
     of a new exchange, so the tutor's words and turn end wait for it. Her voice does not wait.
+  * The model may say a lead-in to the grown-up in the room ("Okay, got it. I'll say the task and then stop.") as an item of its own,
+    marked `phase: commentary`. It waits here and is dropped when the real line follows. With nothing after it, or a tool call, it is
+    the line, and is played.
   * A call takes one result. Later updates to it (a watched workspace) go in as system messages.
   * No resumption handles and a 60 minute limit: the conversation is kept here as text and replayed into a new connection.
 Docs: https://developers.openai.com/api/docs/guides/realtime-conversations
@@ -29,6 +32,7 @@ import websockets
 
 from ..core.config import settings
 from .ai_provider import LearnerDataNotAllowed, live_allowed
+from .tutor_instructions import VOICE_RULES
 
 logger = logging.getLogger(__name__)
 
@@ -44,25 +48,6 @@ TOOL_WAIT_S = 5.0
 RECONNECT_AFTER_S = 55 * 60
 HISTORY_CHARS = 12000
 HANDLE_TTL_S = 2 * 60 * 60
-
-INSTRUCTIONS = """
-
-VOICE SESSION RULES
-Speak English. Do not change language because of an accent, a mispronunciation or a stray sound; the learner is a young child.
-Messages that start with a tag in square brackets come from the lesson, not from the child. Follow them. Never say a tag, a field
-name or a stage direction aloud. When such a message gives you exact words to say, say those words and nothing else.
-Use a tool silently: call it before you say any word, then speak only to the child about the activity. The child must never hear
-"let me check", "let me take a look", "the workspace", "the canvas", "I'll watch for updates" or that a question is coming. Name the
-things in the picture instead. If you have nothing for the child, say nothing.
-A child needs time to think. Never fill a silence, and never answer for the child.
-When you say a letter's sound by itself, hold it for about one second and go straight on to the next word.
-When the child's answer is right, say so plainly first. Do not ask whether they are sure.
-When it is wrong, say kindly that it is not that yet, then give one small thing to look at or try. Never praise a wrong answer or
-only say that they said something, and never say the right answer.
-Lesson facts are for you. If one of them is the number, word or count the child is asked to find, keep it to yourself.
-Ask the question straight away. Do not open with a sentence about what you are going to do.
-If a sound was not clearly words, ask for it again in one short sentence. Never guess what was said and never mark it right.
-"""
 
 # USD per 1M tokens: text in, cached text in, audio in, cached audio in, text out, audio out (pricing page, 2026-12-22).
 PRICES = {"mini": (0.60, 0.06, 10.0, 0.30, 2.40, 20.0), "full": (4.0, 0.40, 32.0, 0.40, 24.0, 64.0)}
@@ -165,8 +150,8 @@ def turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
             "create_response": True, "interrupt_response": True}
 
 
-def session_config(config: Any) -> Dict[str, Any]:
-    """The `session` of session.update, from the endpoint's LiveConnectConfig."""
+def session_config(config: Any, rules: str = "") -> Dict[str, Any]:
+    """The `session` of session.update, from the endpoint's LiveConnectConfig. `rules` follow its own instructions."""
     system = config.system_instruction
     parts = getattr(system, "parts", None) or []
     text = system if isinstance(system, str) else "\n".join(p.text for p in parts if p.text)
@@ -175,7 +160,7 @@ def session_config(config: Any) -> Dict[str, Any]:
     language = (getattr(config.speech_config, "language_code", None) or "en-US").split("-")[0]
     pcm = {"type": "audio/pcm", "rate": OUT_RATE}
     session = {
-        "type": "realtime", "output_modalities": ["audio"], "instructions": text + INSTRUCTIONS,
+        "type": "realtime", "output_modalities": ["audio"], "instructions": f"{text}\n\n{rules}" if rules else text,
         "audio": {
             "input": {"format": pcm, "turn_detection": turn_detection(config.realtime_input_config),
                       "noise_reduction": {"type": "far_field"},
@@ -228,6 +213,8 @@ class OpenAILiveSession:
         self.stuck = StuckSound()
         self.retried = False                   # a stuck line is said again once
         self.said = ""
+        self.lead_in: Optional[str] = None     # a commentary item whose sound and words are waiting in `lead_events`
+        self.lead_events: List[Dict[str, Any]] = []
         # Calls with no result yet, and the timer of a turn that waits for one before it ends.
         self.open_calls: Dict[str, str] = {}
         self.answered: set = set()
@@ -417,6 +404,7 @@ class OpenAILiveSession:
         if kind == "response.created":
             self.active = e["response"]["id"]
             self.said = ""
+            self.lead_in, self.lead_events = None, []
             # Stopped between the request and its start.
             if "asked" in self.stopped:
                 self.stopped.discard("asked")
@@ -424,6 +412,16 @@ class OpenAILiveSession:
                 await self._send("response.cancel", response_id=self.active)
         elif e.get("response_id") in self.stopped:
             return
+        elif kind == "response.output_item.added":
+            if e["item"].get("type") == "message" and e["item"].get("phase") != "commentary" and self.lead_in:
+                logger.info("Dropped the tutor's lead-in: %s", "".join(x["delta"] for x in self.lead_events if x["type"].endswith("transcript.delta")))
+                self.lead_in, self.lead_events = None, []
+            else:
+                await self._play_lead_in()
+                if e["item"].get("phase") == "commentary":
+                    self.lead_in = e["item"]["id"]
+        elif self.lead_in and e.get("item_id") == self.lead_in and kind in ("response.output_audio.delta", "response.output_audio_transcript.delta"):
+            self.lead_events.append(e)
         elif kind == "response.output_audio.delta":
             pcm = base64.b64decode(e["delta"])
             if e["item_id"] != self.item:
@@ -440,6 +438,7 @@ class OpenAILiveSession:
         elif kind == "response.output_item.done" and e["item"].get("type") == "function_call":
             await self._called(e["item"])
         elif kind == "response.done":
+            await self._play_lead_in()
             await self._done(e["response"])
         elif kind == "input_audio_buffer.speech_started":
             # Automatic turns: the server has already cancelled the response.
@@ -463,6 +462,11 @@ class OpenAILiveSession:
                 self._release()
         elif kind == "error":
             await self._error(e.get("error") or {})
+
+    async def _play_lead_in(self) -> None:
+        events, self.lead_in, self.lead_events = self.lead_events, None, []
+        for e in events:
+            await self._on(e)
 
     async def _unstick(self) -> None:
         """Stop a line stuck on one sound, take it out of the conversation and have it said again, once."""
@@ -550,12 +554,12 @@ class OpenAILiveSession:
 
 
 @asynccontextmanager
-async def connect(config: Any):
+async def connect(config: Any, rules: str = ""):
     """An open session, ready to talk. A handle nobody remembers raises, and the endpoint then starts cold."""
     handle = getattr(config.session_resumption, "handle", None)
     if handle and handle not in _HISTORY:
         raise LookupError("this conversation is no longer remembered")
-    session = session_config(config)
+    session = session_config(config, rules)
     async with websockets.connect(URL + settings.LUMINA_OPENAI_LIVE_MODEL, max_size=None,
                                   additional_headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}) as ws:
         await ws.send(json.dumps({"type": "session.update", "session": session}))
@@ -579,4 +583,4 @@ def open_live(config: Any, token: Dict[str, Any]):
     """The live session for one signed-in account. `token` is its verified Firebase token."""
     if not live_allowed(token):
         raise LearnerDataNotAllowed()
-    return connect(config)
+    return connect(config, VOICE_RULES)

@@ -48,6 +48,22 @@ def write_whole(path: Path, value: Any) -> None:
     beside.replace(path)
 
 
+def called_by(picture: Dict[str, Any], word: str) -> bool:
+    """Whether the thing is called by this word, going by the name the check gave it unprompted. A kind of the thing still
+    counts ("Golden retriever" for dog). Another of its own names ("Drinking glass" for cup) or a longer word ("Popcorn" for
+    pop) does not."""
+    named = plain_word(picture.get("named", picture["words"][0]))
+    if f" {word} " in f" {named} ":
+        return True
+    main, *others = map(plain_word, picture["words"])
+    return (word == main and not any(f" {w} " in f" {named} " for w in others)
+            and not any(w.startswith(word) for w in named.split()))
+
+
+def is_drawn(p: Dict[str, Any]) -> bool:
+    return "drawing" in p["forms"]
+
+
 class PictureLibrary:
     def __init__(self, folders: Sequence[Path] = (LIBRARY_DIR, DRAWN_DIR, MADE_DIR), made: Path = MADE_DIR):
         self.folders, self.made, self.state_file = folders, made, made / "state.json"
@@ -72,28 +88,46 @@ class PictureLibrary:
                         by_word.setdefault(word, []).append(p)
             self._by_word, self._files, self._stamps = by_word, files, stamps
 
-    def all_of(self, word: str, emoji: Optional[str] = None) -> List[Dict[str, Any]]:
-        """Every picture of the thing, the least shown first."""
+    def all_of(self, word: str, emoji: Optional[str] = None, exact: bool = False, drawn: Optional[bool] = None) -> List[Dict[str, Any]]:
+        """Every picture of the thing, the least shown first. `exact` is for a lesson on the
+        sounds of this very word: only pictures a child would call by it, so "cup" is never a drinking glass. `drawn` keeps to
+        drawings, or to photographs."""
         self._load()
         matches, sign = self._by_word.get(plain_word(word), []), plain_emoji(emoji)
         if any(p.get("two_meanings") for p in matches):
             # Two things share the word, so the emoji has to say which. Without it there is no safe answer.
             matches = [p for p in matches if sign and sign in map(plain_emoji, p.get("emoji", []))]
+        if exact:
+            matches = [p for p in matches if called_by(p, plain_word(word))]
+        matches = [p for p in matches if drawn is None or is_drawn(p) == drawn]
         shown = self.state().get("shown", {}) if len(matches) > 1 else {}
         return sorted(matches, key=lambda p: shown.get(p["id"], 0))
 
-    def find(self, word: str, emoji: Optional[str] = None) -> Optional[Dict[str, Any]]:
-        return next(iter(self.all_of(word, emoji)), None)
+    def everything(self) -> List[Dict[str, Any]]:
+        self._load()
+        return list({p["id"]: p for ps in self._by_word.values() for p in ps}.values())
 
-    def for_wrong_cards(self, unlike: Sequence[Dict[str, Any]], count: int) -> List[Dict[str, Any]]:
-        """Other things a lesson can ask about, one picture each, spread over kinds of thing."""
+    def find(self, word: str, emoji: Optional[str] = None, exact: bool = False, drawn: Optional[bool] = None) -> Optional[Dict[str, Any]]:
+        return next(iter(self.all_of(word, emoji, exact, drawn)), None)
+
+    def drawn_suits(self, asks: Sequence[Dict[str, Any]]) -> bool:
+        """Whether these words, shown together, should be drawings. A drawing among photographs would be a hint, so it is all or none:
+        only when every word has a drawing, and then turn about with photographs when every word has one of those too."""
+        drawings, photos = ([self.find(a["word"], a.get("emoji"), a.get("exact", False), d) for a in asks] for d in (True, False))
+        if not asks or not all(drawings):
+            return False
+        shown = self.state().get("shown", {})
+        return not all(photos) or sum(shown.get(p["id"], 0) for p in drawings) <= sum(shown.get(p["id"], 0) for p in photos)
+
+    def for_wrong_cards(self, unlike: Sequence[Dict[str, Any]], count: int, drawn: bool = False) -> List[Dict[str, Any]]:
+        """Other things a lesson can ask about, one picture each, spread over kinds of thing. All drawings or all photographs."""
         self._load()
         taken = {plain_word(w) for p in unlike for w in p["words"]}
         by_kind: Dict[str, List[Dict[str, Any]]] = {}
         seen = set()
         for word in random.sample(sorted(self._by_word), len(self._by_word)):
-            p = self._by_word[word][0]
-            if p.get("lesson") and p["words"][0] not in seen and not p.get("two_meanings") and not taken & {plain_word(w) for w in p["words"]}:
+            p = next((p for p in self._by_word[word] if is_drawn(p) == drawn), None)
+            if p and p.get("lesson") and p["words"][0] not in seen and not p.get("two_meanings") and not taken & {plain_word(w) for w in p["words"]}:
                 seen.add(p["words"][0])
                 by_kind.setdefault(p["lesson"]["category"], []).append(p)
         rows = zip_longest(*by_kind.values())

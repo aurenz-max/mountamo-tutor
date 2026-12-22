@@ -89,6 +89,7 @@
     "@types/ws": "^8.5.14",
     "@vitejs/plugin-react": "^6.0.3",
     "autoprefixer": "^10.0.1",
+    "clipper-lib": "^6.4.2",
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
     "jsdom": "^28.1.0",

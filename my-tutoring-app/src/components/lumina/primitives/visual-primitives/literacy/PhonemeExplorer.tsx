@@ -34,6 +34,7 @@ import {
   LuminaPanel,
   LuminaChallengeCounter,
   type LuminaAccent,
+  LuminaPicture,
 } from '../../../ui';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { PhonemeExplorerMetrics } from '../../../evaluation/types';
@@ -44,6 +45,7 @@ import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace, useRunnerPip } from '../../../pip/WorkspacePip';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useActivityPictures, type PictureWord } from '../../../utils/pictures';
 import { isPreReaderGrade } from '../../../utils/kindergartenMode';
 import { hearSoundRequest, hearWordRequest, phonemeScene, shufflePhonemeMenus, type PhonemeExplorerItem } from './phonemeExplorerDomain';
 import {
@@ -155,6 +157,12 @@ const MODE_META: Record<string, { badge: string; icon: string; prompt: string; a
   manipulate: { badge: 'Sound Swap', icon: '🔀', prompt: 'Say the new word!', accent: 'amber' },
 };
 
+/** The words whose pictures share the screen before the answer. The sounds of this very word are the lesson, so `exact`. */
+const phonemePictureWords = (item: PhonemeExplorerItem): PictureWord[] => [
+  ...(item.menu ?? []), { word: item.exampleWord, emoji: item.exampleEmoji }, { word: item.targetWord, emoji: item.targetEmoji },
+  { word: item.originalWord, emoji: item.originalEmoji },
+].flatMap(w => (w.word && w.emoji ? [{ word: w.word, emoji: w.emoji, exact: true }] : []));
+
 // ============================================================================
 // Component
 // ============================================================================
@@ -205,6 +213,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
   const sessionChallenge = challengeById.get(sessionItem.id);
   /** What is on screen: the practice item while a simplify lever holds it, else the session item. */
   const currentItem = practice ?? sessionItem;
+  const pictures = useActivityPictures(instanceId, phonemePictureWords(currentItem), items.flatMap(phonemePictureWords));
   // A practice item has no challenge: every aid at its default.
   const currentChallenge = practice ? undefined : sessionChallenge;
   const pulledLevers = !practice && leverState.item === sessionItem.id ? leverState.pulled : [];
@@ -296,9 +305,9 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
                   : 'bg-white/5 border-white/10 hover:border-white/25'}
               `}
             >
-              {(ch?.showChoiceEmoji !== false) && <span className="text-3xl">{card.emoji}</span>}
+              {(ch?.showChoiceEmoji !== false) && <LuminaPicture set={pictures} word={card.word} emoji={card.emoji} emojiSize="text-3xl" className="h-20 w-32" />}
               {(!hidePrintedWords || revealed) ? (
-                <span className="text-lg font-bold">{card.word}</span>
+                <span className="text-lg font-bold text-slate-100">{card.word}</span>
               ) : (
                 <span className="text-xs font-semibold text-slate-400">Tap to hear</span>
               )}
@@ -333,7 +342,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
           onClick={() => hearWord(item.exampleWord)}
           className="mx-auto flex items-center justify-center gap-3 rounded-xl bg-white/5 border border-white/10 px-5 py-3 cursor-pointer"
         >
-          <span className="text-3xl">{item.exampleEmoji}</span>
+          <LuminaPicture set={pictures} word={item.exampleWord} emoji={item.exampleEmoji ?? ''} emojiSize="text-3xl" className="h-16 w-24" />
           <div className="text-center">
             <span className="text-xl font-bold text-slate-100">{item.exampleWord}</span>
             {ch?.showExampleHint !== false && (
@@ -366,7 +375,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
           className="rounded-2xl bg-cyan-500/15 border-2 border-cyan-500/30 px-10 py-6 text-center cursor-pointer"
         >
           <span className="text-5xl">
-            {(ch?.showChoiceEmoji !== false) ? item.targetEmoji : '🔊'}
+            {(ch?.showChoiceEmoji !== false) ? <LuminaPicture set={pictures} word={item.targetWord ?? ''} emoji={item.targetEmoji ?? ''} emojiSize="text-5xl" /> : '🔊'}
           </span>
           <p className="text-xs text-cyan-300/70 mt-2">Tap to hear my word</p>
         </button>
@@ -405,7 +414,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
           className="rounded-2xl bg-rose-500/15 border-2 border-rose-500/30 px-10 py-6 text-center cursor-pointer"
         >
           <span className="text-5xl">
-            {(ch?.showChoiceEmoji !== false) ? item.targetEmoji : '🔊'}
+            {(ch?.showChoiceEmoji !== false) ? <LuminaPicture set={pictures} word={item.targetWord ?? ''} emoji={item.targetEmoji ?? ''} emojiSize="text-5xl" /> : '🔊'}
           </span>
           <p className="text-xs text-rose-300/70 mt-2">Tap to hear my word</p>
         </button>
@@ -481,7 +490,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
           className="rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/30 px-10 py-6 text-center cursor-pointer"
         >
           <span className="text-5xl">
-            {(ch?.showChoiceEmoji !== false) ? item.targetEmoji : '🔊'}
+            {(ch?.showChoiceEmoji !== false) ? <LuminaPicture set={pictures} word={item.targetWord ?? ''} emoji={item.targetEmoji ?? ''} emojiSize="text-5xl" /> : '🔊'}
           </span>
           <p className="text-xs text-emerald-300/70 mt-2">Tap to hear the word</p>
         </button>
@@ -531,7 +540,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
           onClick={() => hearWord(item.originalWord)}
           className="rounded-2xl bg-amber-500/15 border-2 border-amber-500/30 px-10 py-6 text-center cursor-pointer"
         >
-          {(ch?.showChoiceEmoji !== false) && <span className="text-4xl">{item.originalEmoji}</span>}
+          {(ch?.showChoiceEmoji !== false) && <LuminaPicture set={pictures} word={item.originalWord ?? ''} emoji={item.originalEmoji ?? ''} emojiSize="text-4xl" />}
           <div className="text-3xl font-black text-amber-200 mt-2">{item.originalWord}</div>
         </button>
       </div>

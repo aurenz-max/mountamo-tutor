@@ -3,7 +3,7 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
 
 backend = Path(SPECPATH).parents[1] / "backend"
-datas = [(str(backend / "assets" / folder), f"assets/{folder}") for folder in ("images", "pictures")]
+datas = [(str(backend / "assets" / folder), f"assets/{folder}") for folder in ("images", "pictures", "pictures-drawn")]
 binaries = []
 hidden = collect_submodules("uvicorn") + collect_submodules("websockets") + ["multipart", "email_validator"]
 # Packages that load data files, plugins or native libraries at run time.

@@ -29,6 +29,63 @@
    }
   },
   {
+   "id": "bacon-1",
+   "words": [
+    "bacon",
+    "slice of bacon"
+   ],
+   "emoji": [
+    "🥓"
+   ],
+   "subject": "One cooked pork streaky-bacon strip, about 10 cm long, browned meat with golden fat",
+   "lesson": {
+    "category": "food",
+    "clue": "People eat it with eggs at breakfast",
+    "stand_in": "🥓"
+   },
+   "forms": {
+    "cutout": {
+     "file": "a5d1c5b2e920d62d.webp",
+     "width": 384,
+     "height": 346
+    }
+   },
+   "named": "Cooked bacon",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "bagel-1",
+   "words": [
+    "bagel"
+   ],
+   "emoji": [
+    "🥯"
+   ],
+   "subject": "One palm-sized, plain, golden-brown wheat bagel with a lightly shiny crust",
+   "lesson": {
+    "category": "food",
+    "clue": "It is chewy bread with a hole in the middle",
+    "stand_in": "🥯"
+   },
+   "forms": {
+    "cutout": {
+     "file": "c9f0910f0db1b148.webp",
+     "width": 384,
+     "height": 362
+    }
+   },
+   "named": "Bagel",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "barn-1",
    "words": [
     "barn"
@@ -50,6 +107,35 @@
     }
    },
    "named": "Red barn",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "bat-1",
+   "words": [
+    "bat"
+   ],
+   "emoji": [
+    "🦇"
+   ],
+   "subject": "One adult little brown bat (Myotis lucifugus), about 8 cm long, with short brown fur and thin dark-brown wing membranes.",
+   "two_meanings": true,
+   "lesson": {
+    "category": "animal",
+    "clue": "It finds tiny bugs at night using echoes.",
+    "stand_in": "🦇"
+   },
+   "forms": {
+    "photo": {
+     "file": "5f634e32c2a3d4d4.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "bat",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-sunburst",
@@ -83,6 +169,66 @@
    }
   },
   {
+   "id": "bin-1",
+   "words": [
+    "bin",
+    "trash can",
+    "garbage can"
+   ],
+   "emoji": [
+    "🗑"
+   ],
+   "subject": "A 45-centimetre-tall, dark green, molded-plastic pedal kitchen waste bin with a hinged lid",
+   "two_meanings": true,
+   "lesson": {
+    "category": "home",
+    "clue": "It holds rubbish until it is taken away.",
+    "stand_in": "🗑️"
+   },
+   "forms": {
+    "photo": {
+     "file": "6b7f28c324dee1f7.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Pedal trash bin",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "bread-1",
+   "words": [
+    "bread",
+    "slice of bread"
+   ],
+   "emoji": [
+    "🍞"
+   ],
+   "subject": "One palm-sized, 1.5-centimetre-thick slice of white wheat sandwich bread, with soft white crumb and a thin golden-brown crust.",
+   "lesson": {
+    "category": "food",
+    "clue": "Its soft middle has a thin brown crust.",
+    "stand_in": "🍞"
+   },
+   "forms": {
+    "cutout": {
+     "file": "b3c4667e5f38ac7e.webp",
+     "width": 381,
+     "height": 384
+    }
+   },
+   "named": "slice of white bread",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "bulldozer-1",
    "words": [
     "bulldozer",
@@ -103,6 +249,35 @@
     }
    },
    "named": "Bulldozer",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "cat-1",
+   "words": [
+    "cat",
+    "kitty"
+   ],
+   "emoji": [
+    "🐱"
+   ],
+   "subject": "A small adult domestic shorthair cat with orange tabby and white fur.",
+   "lesson": {
+    "category": "animal",
+    "clue": "It uses its tongue to wash its fur.",
+    "stand_in": "🐱"
+   },
+   "forms": {
+    "photo": {
+     "file": "21e886740c78dc6b.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Orange-and-white cat",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-sunburst",
@@ -168,6 +343,62 @@
    }
   },
   {
+   "id": "dog-1",
+   "words": [
+    "dog"
+   ],
+   "emoji": [
+    "🐶"
+   ],
+   "subject": "A medium-sized adult golden retriever with a thick, feathered golden-brown fur coat.",
+   "lesson": {
+    "category": "animal",
+    "clue": "It brings thrown balls back to people.",
+    "stand_in": "🐶"
+   },
+   "forms": {
+    "photo": {
+     "file": "21222f45b2283363.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Golden retriever",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "duck-1",
+   "words": [
+    "duck"
+   ],
+   "emoji": [
+    "🦆"
+   ],
+   "subject": "One adult male mallard, a small wild duck with a glossy green head, yellow bill, chestnut breast, grey sides and black tail feathers",
+   "lesson": {
+    "category": "animal",
+    "clue": "A white ring circles its green neck.",
+    "stand_in": "🦆"
+   },
+   "forms": {
+    "photo": {
+     "file": "c9b6af4545286350.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "male mallard duck",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "dump-truck",
    "words": [
     "dump truck"
@@ -220,6 +451,35 @@
     }
    },
    "named": "articulated dump truck",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "elephant-1",
+   "words": [
+    "elephant",
+    "african elephant"
+   ],
+   "emoji": [
+    "🐘"
+   ],
+   "subject": "One full-grown African savanna elephant, about 3 metres tall at the shoulder, with grey, wrinkled skin",
+   "lesson": {
+    "category": "animal",
+    "clue": "It sprays water over its back.",
+    "stand_in": "🐘"
+   },
+   "forms": {
+    "photo": {
+     "file": "dd38c2b6273bc9d2.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "African savanna elephant",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-sunburst",
@@ -315,6 +575,35 @@
    }
   },
   {
+   "id": "fish-1",
+   "words": [
+    "fish"
+   ],
+   "emoji": [
+    "🐟"
+   ],
+   "subject": "One 8-centimetre orange-and-white common goldfish, a living animal with a body covered in small scales.",
+   "two_meanings": true,
+   "lesson": {
+    "category": "animal",
+    "clue": "It stays underwater to breathe.",
+    "stand_in": "🐟"
+   },
+   "forms": {
+    "photo": {
+     "file": "d13c6c0d280693be.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Comet goldfish",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "freight-train",
    "words": [
     "freight train",
@@ -343,6 +632,63 @@
     }
    },
    "named": "Freight train",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "giraffe-1",
+   "words": [
+    "giraffe"
+   ],
+   "emoji": [
+    "🦒"
+   ],
+   "subject": "One adult reticulated giraffe, about five metres tall, with a golden-tan coat crossed by a fine white net pattern",
+   "lesson": {
+    "category": "animal",
+    "clue": "It eats leaves from very tall trees",
+    "stand_in": "🦒"
+   },
+   "forms": {
+    "photo": {
+     "file": "715c99b8d281e1c1.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "giraffe",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "goat-1",
+   "words": [
+    "goat",
+    "billy goat"
+   ],
+   "emoji": [
+    "🐐"
+   ],
+   "subject": "One medium-sized adult male domestic goat with a short white coat, curved horns and a beard.",
+   "lesson": {
+    "category": "animal",
+    "clue": "A beard hangs beneath its chin.",
+    "stand_in": "🐐"
+   },
+   "forms": {
+    "photo": {
+     "file": "1a61e20ef3d85704.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Goat",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-sunburst",
@@ -406,6 +752,124 @@
    }
   },
   {
+   "id": "jam-1",
+   "words": [
+    "jam"
+   ],
+   "emoji": [
+    "🍓"
+   ],
+   "subject": "A small, squat, clear glass jar filled with thick, deep red strawberry jam, with no label",
+   "two_meanings": true,
+   "lesson": {
+    "category": "food",
+    "clue": "Made by cooking strawberries with sugar",
+    "stand_in": "🍓"
+   },
+   "forms": {
+    "cutout": {
+     "file": "61ad315d101fc7cb.webp",
+     "width": 327,
+     "height": 384
+    }
+   },
+   "named": "Raspberry jam",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "jet-1",
+   "words": [
+    "jet",
+    "airplane",
+    "jet plane"
+   ],
+   "emoji": [
+    "✈"
+   ],
+   "subject": "One large, white-painted, metal-bodied, narrow-body passenger jet airliner with two turbofan engines and no markings.",
+   "two_meanings": true,
+   "lesson": {
+    "category": "vehicle",
+    "clue": "Its engines push hot air backward to fly forward.",
+    "stand_in": "✈️"
+   },
+   "forms": {
+    "photo": {
+     "file": "0b0fb599a5bb4948.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "airliner",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "juice-1",
+   "words": [
+    "juice"
+   ],
+   "emoji": [
+    "🧃"
+   ],
+   "subject": "A 180-millilitre serving of smooth, bright orange orange juice, a liquid, in a small clear glass tumbler.",
+   "two_meanings": true,
+   "lesson": {
+    "category": "drink",
+    "clue": "It is squeezed from oranges before drinking.",
+    "stand_in": "🧃"
+   },
+   "forms": {
+    "cutout": {
+     "file": "d581a085297423af.webp",
+     "width": 264,
+     "height": 384
+    }
+   },
+   "named": "Glass of orange juice",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "kangaroo-1",
+   "words": [
+    "kangaroo",
+    "roo"
+   ],
+   "emoji": [
+    "🦘"
+   ],
+   "subject": "An adult female red kangaroo, about 1.3 metres tall, with reddish-brown fur",
+   "lesson": {
+    "category": "animal",
+    "clue": "A pouch on her belly carries her baby",
+    "stand_in": "🦘"
+   },
+   "forms": {
+    "photo": {
+     "file": "5a7cb8e02d105e31.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Red kangaroo",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "kite",
    "words": [
     "kite"
@@ -430,6 +894,62 @@
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "lion-1",
+   "words": [
+    "lion"
+   ],
+   "emoji": [
+    "🦁"
+   ],
+   "subject": "A large adult male African lion with tawny fur and a dark golden-brown mane.",
+   "lesson": {
+    "category": "animal",
+    "clue": "A male has thick hair around its head.",
+    "stand_in": "🦁"
+   },
+   "forms": {
+    "photo": {
+     "file": "63e0f60f2e68b74a.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "lion",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "lobster-1",
+   "words": [
+    "lobster"
+   ],
+   "emoji": [
+    "🦞"
+   ],
+   "subject": "A live adult American lobster about 30 centimetres long, with a mottled dark olive-brown shell and two unequal claws",
+   "lesson": {
+    "category": "animal",
+    "clue": "One claw crushes food; the other cuts it.",
+    "stand_in": "🦞"
+   },
+   "forms": {
+    "photo": {
+     "file": "63a13b43be2b6cc6.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Lobster",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
     "on": "2026-12-22"
    }
   },
@@ -462,6 +982,64 @@
    }
   },
   {
+   "id": "mail-1",
+   "words": [
+    "mail",
+    "letter",
+    "envelope"
+   ],
+   "emoji": [
+    "📬"
+   ],
+   "subject": "One sealed, white C6 paper envelope, 16.2 by 11.4 centimetres, with a folded letter inside.",
+   "lesson": {
+    "category": "home",
+    "clue": "It comes through the post to your home.",
+    "stand_in": "✉️"
+   },
+   "forms": {
+    "cutout": {
+     "file": "272f46df9569b2cc.webp",
+     "width": 384,
+     "height": 270
+    }
+   },
+   "named": "closed envelope",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "monkey-1",
+   "words": [
+    "monkey"
+   ],
+   "emoji": [
+    "🐒"
+   ],
+   "subject": "An adult black-handed spider monkey, about 50 centimetres long in its body, with dark fur and black hands.",
+   "lesson": {
+    "category": "animal",
+    "clue": "It hangs from branches by its tail.",
+    "stand_in": "🐒"
+   },
+   "forms": {
+    "photo": {
+     "file": "8126a6857e2b119b.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Spider monkey",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "monster-truck-1",
    "words": [
     "monster truck"
@@ -481,6 +1059,62 @@
     }
    },
    "named": "monster truck",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "moon-1",
+   "words": [
+    "moon"
+   ],
+   "emoji": [
+    "🌙"
+   ],
+   "subject": "Earth’s Moon, a 3,474-kilometre-wide rocky body with a grey, dusty surface",
+   "lesson": {
+    "category": "nature",
+    "clue": "It goes around Earth in the sky",
+    "stand_in": "🌙"
+   },
+   "forms": {
+    "photo": {
+     "file": "4882bcf3609e7e1c.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Crescent moon",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "penguin-1",
+   "words": [
+    "penguin"
+   ],
+   "emoji": [
+    "🐧"
+   ],
+   "subject": "One adult emperor penguin, about 1.1 metres tall, with black-and-white feathers and yellow-orange patches at its neck.",
+   "lesson": {
+    "category": "animal",
+    "clue": "It swims with flippers instead of flying.",
+    "stand_in": "🐧"
+   },
+   "forms": {
+    "photo": {
+     "file": "c17e57218e2e3b88.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Emperor penguin",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-sunburst",
@@ -539,6 +1173,66 @@
     }
    },
    "named": "Domestic pig",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "ring-1",
+   "words": [
+    "ring",
+    "gold band"
+   ],
+   "emoji": [
+    "💍"
+   ],
+   "subject": "One small, plain, polished yellow-gold metal band ring",
+   "two_meanings": true,
+   "lesson": {
+    "category": "clothing",
+    "clue": "It slips onto a finger as jewelry.",
+    "stand_in": "💍"
+   },
+   "forms": {
+    "cutout": {
+     "file": "fbaa7d1c87ec1f8b.webp",
+     "width": 384,
+     "height": 284
+    }
+   },
+   "named": "Gold ring",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "rock-1",
+   "words": [
+    "rock",
+    "stone"
+   ],
+   "emoji": [
+    "🪨"
+   ],
+   "subject": "One knee-high, rounded, mottled grey granite boulder",
+   "two_meanings": true,
+   "lesson": {
+    "category": "nature",
+    "clue": "It is too heavy to pick up.",
+    "stand_in": "🪨"
+   },
+   "forms": {
+    "photo": {
+     "file": "64fd495141111e6c.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Boulder",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-sunburst",
@@ -632,6 +1326,34 @@
    }
   },
   {
+   "id": "spaghetti-1",
+   "words": [
+    "spaghetti"
+   ],
+   "emoji": [
+    "🍝"
+   ],
+   "subject": "One dinner-sized serving of cooked, thin wheat spaghetti, with pale golden strands coated in red tomato sauce, on a plain white ceramic plate",
+   "lesson": {
+    "category": "food",
+    "clue": "Long strands can be twirled around a fork.",
+    "stand_in": "🍝"
+   },
+   "forms": {
+    "photo": {
+     "file": "543668c67e1c60ee.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Spaghetti with tomato sauce",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "spoon-1",
    "words": [
     "spoon",
@@ -654,6 +1376,92 @@
     }
    },
    "named": "metal spoon",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "taco-1",
+   "words": [
+    "taco"
+   ],
+   "emoji": [
+    "🌮"
+   ],
+   "subject": "One small, crunchy yellow corn-shell taco filled with browned beef, shredded lettuce, and grated cheese",
+   "lesson": {
+    "category": "food",
+    "clue": "A crunchy hand-held meal often eaten with salsa",
+    "stand_in": "🌮"
+   },
+   "forms": {
+    "cutout": {
+     "file": "125fba4b3ddbf520.webp",
+     "width": 384,
+     "height": 343
+    }
+   },
+   "named": "Beef taco",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "tag-1",
+   "words": [
+    "tag",
+    "price label"
+   ],
+   "emoji": [
+    "🏷"
+   ],
+   "subject": "A small, blank, cream-coloured paper price tag, about 5 cm long, with one punched hole near an end.",
+   "two_meanings": true,
+   "lesson": {
+    "category": "home",
+    "clue": "It tells how much something costs.",
+    "stand_in": "🏷️"
+   },
+   "forms": {
+    "cutout": {
+     "file": "0a6e229401264343.webp",
+     "width": 384,
+     "height": 196
+    }
+   },
+   "named": "Blank paper tag",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "tomato-1",
+   "words": [
+    "tomato"
+   ],
+   "emoji": [
+    "🍅"
+   ],
+   "subject": "One medium-sized ripe red tomato with smooth, glossy skin",
+   "lesson": {
+    "category": "food",
+    "clue": "It is used to make ketchup and pasta sauce",
+    "stand_in": "🍅"
+   },
+   "forms": {
+    "cutout": {
+     "file": "dd845badc3780f28.webp",
+     "width": 384,
+     "height": 381
+    }
+   },
+   "named": "tomato",
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-flare",
@@ -693,6 +1501,34 @@
    }
   },
   {
+   "id": "van-1",
+   "words": [
+    "van"
+   ],
+   "emoji": [
+    "🚐"
+   ],
+   "subject": "A medium-sized white steel-bodied panel van with a closed, windowless cargo area.",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "It carries things in its covered, windowless back.",
+    "stand_in": "🚐"
+   },
+   "forms": {
+    "photo": {
+     "file": "6fca7e9e250ad953.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "cargo van",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
+    "on": "2026-12-22"
+   }
+  },
+  {
    "id": "wig",
    "words": [
     "wig"
@@ -710,6 +1546,62 @@
    "source": {
     "kind": "made",
     "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "yo-yo-1",
+   "words": [
+    "yo-yo"
+   ],
+   "emoji": [
+    "🪀"
+   ],
+   "subject": "A small, bright red plastic yo-yo with a white string",
+   "lesson": {
+    "category": "toy",
+    "clue": "It rolls down and back up a string",
+    "stand_in": "🪀"
+   },
+   "forms": {
+    "cutout": {
+     "file": "464774f8d746417e.webp",
+     "width": 384,
+     "height": 342
+    }
+   },
+   "named": "Yo-yo",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "on": "2026-12-22"
+   }
+  },
+  {
+   "id": "zebra-1",
+   "words": [
+    "zebra"
+   ],
+   "emoji": [
+    "🦓"
+   ],
+   "subject": "A full-grown plains zebra, pony-sized, with a short black-and-white striped coat.",
+   "lesson": {
+    "category": "animal",
+    "clue": "It has black-and-white stripes all over.",
+    "stand_in": "🦓"
+   },
+   "forms": {
+    "photo": {
+     "file": "3539b46b36794eab.webp",
+     "width": 1080,
+     "height": 720
+    }
+   },
+   "named": "Plains zebra",
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-sunburst",
     "on": "2026-12-22"
    }
   }

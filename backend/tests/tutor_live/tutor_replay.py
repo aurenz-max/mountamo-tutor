@@ -42,7 +42,7 @@ import httpx  # noqa: E402
 from app.api.endpoints.lumina_tutor import build_lesson_system_instruction, PrimitiveState  # noqa: E402
 from app.core.config import settings  # noqa: E402
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool  # noqa: E402
-from app.services.openai_live import INSTRUCTIONS, json_schema  # noqa: E402
+from app.services.openai_live import json_schema  # noqa: E402
 from app.services.openai_text import BASE_URL, SMART  # noqa: E402
 from replay_checks import CHECKS, score  # noqa: E402
 
@@ -67,7 +67,7 @@ def session_config(record):
     tools = [{'type': 'function', 'name': d.name, 'description': d.description or '', 'parameters': json_schema(d.parameters), 'strict': False}
              for d in runtime_tool({'lesson': True}).function_declarations]
     # `include` returns the reasoning, which goes back with a tool call's answer because nothing is stored at OpenAI.
-    return {'model': MODEL, 'store': False, 'instructions': system + '\n' + RUNTIME_INSTRUCTION + INSTRUCTIONS, 'tools': tools,
+    return {'model': MODEL, 'store': False, 'instructions': system + '\n' + RUNTIME_INSTRUCTION, 'tools': tools,
             'parallel_tool_calls': False, 'reasoning': {'effort': settings.LUMINA_OPENAI_LIVE_EFFORT}, 'include': ['reasoning.encrypted_content']}
 
 
