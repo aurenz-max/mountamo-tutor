@@ -1,0 +1,25 @@
+{
+ "id": "tulip",
+ "words": [
+  "tulip",
+  "flower"
+ ],
+ "emoji": [
+  "🌷"
+ ],
+ "kind": "nature",
+ "subject": "one red tulip on a green stem with two leaves",
+ "about": "A flower shaped like a cup that opens in spring.",
+ "shows": [
+  "flowers",
+  "plants",
+  "spring",
+  "letter T"
+ ],
+ "moves": "it sways in the wind",
+ "lesson": {
+  "category": "plants",
+  "clue": "it blooms in spring and looks like a cup",
+  "stand_in": "🌷"
+ }
+}

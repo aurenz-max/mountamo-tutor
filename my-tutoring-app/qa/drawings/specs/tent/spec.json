@@ -1,0 +1,24 @@
+{
+ "id": "tent",
+ "words": [
+  "tent"
+ ],
+ "emoji": [
+  "⛺"
+ ],
+ "kind": "place",
+ "subject": "an orange tent with its door open",
+ "about": "A small house made of cloth for sleeping outdoors.",
+ "shows": [
+  "camping",
+  "homes",
+  "triangle",
+  "letter T",
+  "short e"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "you sleep in it when you camp",
+  "stand_in": "⛺"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "pin",
+ "words": [
+  "pin",
+  "push pin"
+ ],
+ "emoji": [
+  "📌"
+ ],
+ "kind": "object",
+ "subject": "a red push pin with a sharp steel point",
+ "about": "A small sharp point with a handle. It holds paper on a board.",
+ "shows": [
+  "school things",
+  "sharp",
+  "letter P",
+  "short i",
+  "rhymes with bin"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it is sharp and holds paper on a board",
+  "stand_in": "📌"
+ }
+}

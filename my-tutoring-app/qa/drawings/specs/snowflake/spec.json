@@ -1,0 +1,26 @@
+{
+ "id": "snowflake",
+ "words": [
+  "snowflake",
+  "snow"
+ ],
+ "emoji": [
+  "❄"
+ ],
+ "kind": "nature",
+ "subject": "a six pointed snowflake of clear ice",
+ "about": "A tiny piece of ice that falls from a cloud. It has six arms.",
+ "shows": [
+  "weather",
+  "winter",
+  "counting to six",
+  "symmetry",
+  "letter S"
+ ],
+ "moves": "it turns slowly",
+ "lesson": {
+  "category": "weather",
+  "clue": "it is tiny and icy and falls in winter",
+  "stand_in": "❄"
+ }
+}

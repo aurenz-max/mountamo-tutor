@@ -1,0 +1,26 @@
+{
+ "id": "cake",
+ "words": [
+  "cake",
+  "birthday cake"
+ ],
+ "emoji": [
+  "🎂"
+ ],
+ "kind": "food",
+ "subject": "a birthday cake with pink icing and three lit candles",
+ "about": "A sweet food baked for a birthday, with candles on top.",
+ "shows": [
+  "birthdays",
+  "food",
+  "counting to three",
+  "letter C",
+  "rhymes with lake"
+ ],
+ "moves": "its candle flames flicker",
+ "lesson": {
+  "category": "food",
+  "clue": "you blow out the candles on it at a birthday",
+  "stand_in": "🎂"
+ }
+}

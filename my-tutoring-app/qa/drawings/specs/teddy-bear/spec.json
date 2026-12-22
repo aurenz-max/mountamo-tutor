@@ -1,0 +1,25 @@
+{
+ "id": "teddy-bear",
+ "words": [
+  "teddy bear",
+  "teddy",
+  "stuffed bear"
+ ],
+ "emoji": [
+  "🧸"
+ ],
+ "kind": "toy",
+ "subject": "a brown teddy bear with a red bow, sitting",
+ "about": "A soft toy bear to hug.",
+ "shows": [
+  "toys",
+  "soft and hard",
+  "letter T",
+  "bedtime"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "it is soft and you hug it in bed",
+  "stand_in": "🧸"
+ }
+}

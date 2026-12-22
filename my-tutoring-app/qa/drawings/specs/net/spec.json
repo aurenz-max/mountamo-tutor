@@ -1,0 +1,25 @@
+{
+ "id": "net",
+ "words": [
+  "net",
+  "butterfly net"
+ ],
+ "emoji": [
+  "🥅"
+ ],
+ "kind": "object",
+ "subject": "a net bag on a hoop with a wooden handle",
+ "about": "A bag made of string with holes in it, for catching things.",
+ "shows": [
+  "tools",
+  "catching",
+  "letter N",
+  "short e",
+  "rhymes with wet"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "it is full of holes and catches butterflies",
+  "stand_in": "🥅"
+ }
+}

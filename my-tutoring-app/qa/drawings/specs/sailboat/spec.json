@@ -1,0 +1,27 @@
+{
+ "id": "sailboat",
+ "words": [
+  "sailboat",
+  "boat",
+  "sail"
+ ],
+ "emoji": [
+  "⛵"
+ ],
+ "kind": "vehicle",
+ "subject": "a red sailboat with white sails on blue water",
+ "about": "A boat that the wind pushes along.",
+ "shows": [
+  "water",
+  "wind",
+  "letter S",
+  "letter B",
+  "rhymes with goat"
+ ],
+ "moves": "it rocks on the waves",
+ "lesson": {
+  "category": "things that go",
+  "clue": "the wind pushes it over the water",
+  "stand_in": "⛵"
+ }
+}
