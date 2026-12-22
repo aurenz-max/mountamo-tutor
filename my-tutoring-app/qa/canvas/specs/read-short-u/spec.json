@@ -136,15 +136,15 @@
     "text": "bus",
     "pics": [
      {
-      "id": "bed",
-      "art": [
-       "🛏️"
-      ]
-     },
-     {
       "id": "bus",
       "art": [
        "🚌"
+      ]
+     },
+     {
+      "id": "bed",
+      "art": [
+       "🛏️"
       ]
      },
      {
@@ -156,13 +156,13 @@
     ],
     "place": "bedroom"
    },
-   "ask": "What does this tag say?",
+   "ask": "What does this tag say? Find its picture.",
    "goal": "The tag is on the picture of the bus.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -253,15 +253,15 @@
     "text": "hug",
     "pics": [
      {
-      "id": "hug",
-      "art": [
-       "🤗"
-      ]
-     },
-     {
       "id": "bug",
       "art": [
        "🪲"
+      ]
+     },
+     {
+      "id": "hug",
+      "art": [
+       "🤗"
       ]
      },
      {
@@ -273,13 +273,13 @@
     ],
     "place": "kitchen"
    },
-   "ask": "Read this one. What word is it?",
+   "ask": "Read this one. Put it on its picture.",
    "goal": "The tag is on the picture of the hug.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-0"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -290,7 +290,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -370,12 +370,6 @@
     "text": "cup",
     "pics": [
      {
-      "id": "cap",
-      "art": [
-       "🧢"
-      ]
-     },
-     {
       "id": "dog",
       "art": [
        "🐶"
@@ -386,17 +380,23 @@
       "art": [
        "🥤"
       ]
+     },
+     {
+      "id": "cap",
+      "art": [
+       "🧢"
+      ]
      }
     ],
     "place": "room"
    },
-   "ask": "Look at every letter. What does the tag say?",
+   "ask": "Look at every letter. Which picture is it?",
    "goal": "The tag is on the picture of the cup.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -407,7 +407,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-0"
+     "to": "#pic-2"
     },
     {
      "do": "wait",
@@ -487,12 +487,6 @@
     "text": "nut",
     "pics": [
      {
-      "id": "pig",
-      "art": [
-       "🐷"
-      ]
-     },
-     {
       "id": "nut",
       "art": [
        "🥜"
@@ -503,17 +497,23 @@
       "art": [
        "🥅"
       ]
+     },
+     {
+      "id": "pig",
+      "art": [
+       "🐷"
+      ]
      }
     ],
     "place": "bedroom"
    },
-   "ask": "One more tag to read!",
+   "ask": "One more tag to read! Find its picture.",
    "goal": "The tag is on the picture of the nut.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -524,7 +524,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",

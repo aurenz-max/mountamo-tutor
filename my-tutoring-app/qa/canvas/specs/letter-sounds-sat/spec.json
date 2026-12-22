@@ -20,9 +20,9 @@
     "ask": "sound",
     "target": "s",
     "shells": [
+     "s",
      "a",
-     "t",
-     "s"
+     "t"
     ],
     "key": {
      "word": "sun",
@@ -33,168 +33,6 @@
     "friend": "bunny"
    },
    "ask": "This letter says sss, like sun. Bring the shell that says sss.",
-   "goal": "The shell that says sss is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "a",
-    "shells": [
-     "s",
-     "a",
-     "t"
-    ],
-    "key": {
-     "word": "apple",
-     "emoji": "🍎"
-    },
-    "told": true,
-    "place": "beach",
-    "friend": "bunny"
-   },
-   "ask": "This one says aaa, like apple. Which shell says it?",
-   "goal": "The shell that says aaa is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-1",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-2"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "t",
-    "shells": [
-     "s",
-     "a",
-     "t"
-    ],
-    "key": {
-     "word": "tent",
-     "emoji": "⛺"
-    },
-    "told": true,
-    "place": "beach",
-    "friend": "bunny"
-   },
-   "ask": "Listen for /t/, like tent. Which shell makes it?",
-   "goal": "The shell that says /t/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "s",
-    "shells": [
-     "s",
-     {
-      "name": "s"
-     },
-     "t"
-    ],
-    "place": "beach",
-    "friend": "bunny"
-   },
-   "ask": "What sound does this letter make? Say it, or bring its shell.",
    "goal": "The shell that says sss is on the board.",
    "proof": [
     {
@@ -219,6 +57,168 @@
     {
      "do": "drag",
      "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "a",
+    "shells": [
+     "t",
+     "s",
+     "a"
+    ],
+    "key": {
+     "word": "apple",
+     "emoji": "🍎"
+    },
+    "told": true,
+    "place": "beach",
+    "friend": "bunny"
+   },
+   "ask": "This one starts apple. Which shell says how apple starts?",
+   "goal": "The shell that says aaa is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "t",
+    "shells": [
+     "t",
+     "s",
+     "a"
+    ],
+    "key": {
+     "word": "tent",
+     "emoji": "⛺"
+    },
+    "told": true,
+    "place": "beach",
+    "friend": "bunny"
+   },
+   "ask": "Listen for /t/, like tent. Which shell makes it?",
+   "goal": "The shell that says /t/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "s",
+    "shells": [
+     "t",
+     "s",
+     {
+      "name": "s"
+     }
+    ],
+    "place": "beach",
+    "friend": "bunny"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says sss is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -304,19 +304,19 @@
     "ask": "sound",
     "target": "a",
     "cards": [
+     "a",
      "t",
-     "s",
-     "a"
+     "s"
     ],
     "place": "beach",
     "friend": "bunny"
    },
-   "ask": "Which letter says aaa, like apple? Hop to it.",
+   "ask": "Which letter starts apple? Hop to it.",
    "goal": "The friend stands at the sign with a.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -326,7 +326,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -356,8 +356,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "s",
-       "a"
+       "a",
+       "s"
       ],
       "show": "a"
      },
@@ -369,7 +369,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -379,7 +379,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",

@@ -20,9 +20,9 @@
     "ask": "sound",
     "target": "k",
     "shells": [
+     "k",
      "e",
-     "h",
-     "k"
+     "h"
     ],
     "key": {
      "word": "key",
@@ -33,168 +33,6 @@
     "friend": "cat"
    },
    "ask": "This letter says /k/, like key. Bring the shell that says /k/.",
-   "goal": "The shell that says /k/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "e",
-    "shells": [
-     "k",
-     "e",
-     "h"
-    ],
-    "key": {
-     "word": "elephant",
-     "emoji": "🐘"
-    },
-    "told": true,
-    "place": "forest",
-    "friend": "cat"
-   },
-   "ask": "This one says eee, like elephant. Which shell says it?",
-   "goal": "The shell that says eee is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-1",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-2"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "h",
-    "shells": [
-     "k",
-     "e",
-     "h"
-    ],
-    "key": {
-     "word": "hat",
-     "emoji": "🎩"
-    },
-    "told": true,
-    "place": "forest",
-    "friend": "cat"
-   },
-   "ask": "Listen for /h/, like hat. Which shell makes it?",
-   "goal": "The shell that says /h/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "k",
-    "shells": [
-     "k",
-     {
-      "name": "k"
-     },
-     "h"
-    ],
-    "place": "forest",
-    "friend": "cat"
-   },
-   "ask": "What sound does this letter make? Say it, or bring its shell.",
    "goal": "The shell that says /k/ is on the board.",
    "proof": [
     {
@@ -219,6 +57,168 @@
     {
      "do": "drag",
      "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "e",
+    "shells": [
+     "h",
+     "k",
+     "e"
+    ],
+    "key": {
+     "word": "elephant",
+     "emoji": "🐘"
+    },
+    "told": true,
+    "place": "forest",
+    "friend": "cat"
+   },
+   "ask": "This one starts elephant. Which shell says how elephant starts?",
+   "goal": "The shell that says eee is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "h",
+    "shells": [
+     "h",
+     "k",
+     "e"
+    ],
+    "key": {
+     "word": "hat",
+     "emoji": "🎩"
+    },
+    "told": true,
+    "place": "forest",
+    "friend": "cat"
+   },
+   "ask": "Listen for /h/, like hat. Which shell makes it?",
+   "goal": "The shell that says /h/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "k",
+    "shells": [
+     "h",
+     "k",
+     {
+      "name": "k"
+     }
+    ],
+    "place": "forest",
+    "friend": "cat"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says /k/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -304,19 +304,19 @@
     "ask": "sound",
     "target": "e",
     "cards": [
+     "e",
      "h",
-     "k",
-     "e"
+     "k"
     ],
     "place": "forest",
     "friend": "cat"
    },
-   "ask": "Which letter says eee, like elephant? Hop to it.",
+   "ask": "Which letter starts elephant? Hop to it.",
    "goal": "The friend stands at the sign with e.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -326,7 +326,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -356,8 +356,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "k",
-       "e"
+       "e",
+       "k"
       ],
       "show": "e"
      },
@@ -369,7 +369,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -379,7 +379,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",

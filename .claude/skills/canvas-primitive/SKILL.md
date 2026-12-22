@@ -161,6 +161,10 @@ it, write several canvases, not one long one:
 - Canvases of one ladder share one program in `qa/canvas/programs/<name>.tsx`; each spec names it with
   `"program": "../../programs/<name>.tsx"`, and a change to it re-checks every spec that does.
 - A play day shows 4 problems of a canvas, problems 1 to 4 on a first meeting. Put the one that matters most among them.
+- Print only letters and words an earlier day taught (`playSessions.test.ts` reads every one). A word the child cannot
+  read yet turns the canvas into guessing.
+- Move the right answer's place from canvas to canvas as well as from problem to problem: 22 canvases of the first ladder
+  all went right, middle, left. And play the help by ear: a help that says the word which decides the picture is the answer.
 
 Code or the author picks the values, never a schema model: a model-picked value can be unreachable on the canvas, and
 only a play proves it is not. Flash is for wording when a problem needs a story.

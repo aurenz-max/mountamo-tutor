@@ -142,7 +142,7 @@
     "place": "garden",
     "friend": "lion"
    },
-   "ask": "Listen for ooo, like octopus. Which shell makes it?",
+   "ask": "Listen to how octopus starts. Which shell makes that sound?",
    "goal": "The shell that says ooo is on the board.",
    "proof": [
     {

@@ -107,7 +107,7 @@
     "place": "snow",
     "friend": "dog"
    },
-   "ask": "The new word is \"the\". Hop to \"the\"!",
+   "ask": "The new word is \"the\", like the sun. Find that word.",
    "goal": "The friend stands at the sign with the.",
    "proof": [
     {
@@ -263,9 +263,9 @@
     "ask": "word",
     "target": "I",
     "cards": [
-     "I",
      "see",
-     "the"
+     "the",
+     "I"
     ],
     "place": "snow",
     "friend": "dog"
@@ -275,7 +275,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -285,7 +285,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -315,8 +315,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "I",
-       "the"
+       "the",
+       "I"
       ],
       "show": "I"
      },
@@ -328,7 +328,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -338,7 +338,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",

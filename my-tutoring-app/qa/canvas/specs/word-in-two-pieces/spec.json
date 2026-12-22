@@ -27,12 +27,12 @@
     ],
     "pics": [
      [
-      "spoon",
-      "🥄"
-     ],
-     [
       "mouse",
       "🐭"
+     ],
+     [
+      "spoon",
+      "🥄"
      ],
      [
       "moon",
@@ -70,7 +70,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -151,16 +151,16 @@
     ],
     "pics": [
      [
-      "bus",
-      "🚌"
+      "sock",
+      "🧦"
      ],
      [
       "sun",
       "☀️"
      ],
      [
-      "sock",
-      "🧦"
+      "bus",
+      "🚌"
      ]
     ],
     "place": "farm",
@@ -194,7 +194,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -264,47 +264,49 @@
   },
   {
    "params": {
-    "word": "fish",
+    "word": "bed",
     "cars": [
      {
-      "say": "fff"
+      "say": {
+       "sound": "b"
+      }
      },
      {
-      "say": "ish"
+      "say": "ed"
      }
     ],
     "pics": [
      [
-      "fish",
-      "🐟"
+      "bed",
+      "🛏️"
      ],
      [
-      "dish",
-      "🍽️"
+      "bus",
+      "🚌"
      ],
      [
-      "fire",
-      "🔥"
+      "red",
+      "🔴"
      ]
     ],
     "place": "beach",
     "wrong": [
      {
-      "says": "dish",
+      "says": "red",
       "because": "has only one of the pieces"
      },
      {
-      "says": "fire",
+      "says": "bus",
       "because": "has only one of the pieces"
      },
      {
-      "says": "f ish",
+      "says": "b ed",
       "because": "says the pieces apart and no word"
      }
     ]
    },
    "ask": "Listen to the cars. Which picture do they say?",
-   "goal": "The picture of the fish is tapped.",
+   "goal": "The picture of the bed is tapped.",
    "proof": [
     {
      "do": "click",
@@ -318,7 +320,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -349,12 +351,12 @@
      "params": {
       "pics": [
        [
-        "fish",
-        "🐟"
+        "bed",
+        "🛏️"
        ],
        [
-        "dish",
-        "🍽️"
+        "red",
+        "🔴"
        ]
       ],
       "slow": true
@@ -527,12 +529,12 @@
     ],
     "pics": [
      [
-      "car",
-      "🚗"
-     ],
-     [
       "cat",
       "🐱"
+     ],
+     [
+      "car",
+      "🚗"
      ],
      [
       "hat",
@@ -560,7 +562,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-0"
     },
     {
      "do": "wait",

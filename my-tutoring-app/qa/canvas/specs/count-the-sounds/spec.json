@@ -82,7 +82,7 @@
     {
      "kind": "help",
      "when": "the learner puts down one stone for the whole word, or counts letters",
-     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "says": "Snail says one sound for each tap on the picture. Stop when Snail says the whole word.",
      "params": {
       "slow": true
      },
@@ -166,7 +166,7 @@
     {
      "kind": "help",
      "when": "the learner puts down one stone for the whole word, or counts letters",
-     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "says": "Snail says one sound for each tap on the picture. Stop when Snail says the whole word.",
      "params": {
       "slow": true
      },
@@ -201,7 +201,7 @@
      }
     ]
    },
-   "ask": "How many sounds do you hear in shoe?",
+   "ask": "How many sounds in shoe? Put down the stones.",
    "goal": "2 stones are on the plank, one for each sound in shoe.",
    "proof": [
     {
@@ -247,7 +247,7 @@
     {
      "kind": "help",
      "when": "the learner puts down one stone for the whole word, or counts letters",
-     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "says": "Snail says one sound for each tap on the picture. Stop when Snail says the whole word.",
      "params": {
       "slow": true
      },
@@ -289,7 +289,7 @@
      }
     ]
    },
-   "ask": "Sun. How many sounds is that?",
+   "ask": "Sun. A stone for each sound, please.",
    "goal": "3 stones are on the plank, one for each sound in sun.",
    "proof": [
     {
@@ -331,7 +331,7 @@
     {
      "kind": "help",
      "when": "the learner puts down one stone for the whole word, or counts letters",
-     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "says": "Snail says one sound for each tap on the picture. Stop when Snail says the whole word.",
      "params": {
       "slow": true
      },
@@ -371,7 +371,7 @@
      }
     ]
    },
-   "ask": "Last one: fish. How many sounds?",
+   "ask": "Last one: fish. Put down a stone for each sound.",
    "goal": "3 stones are on the plank, one for each sound in fish.",
    "proof": [
     {
@@ -421,7 +421,7 @@
     {
      "kind": "help",
      "when": "the learner puts down one stone for the whole word, or counts letters",
-     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "says": "Snail says one sound for each tap on the picture. Stop when Snail says the whole word.",
      "params": {
       "slow": true
      },

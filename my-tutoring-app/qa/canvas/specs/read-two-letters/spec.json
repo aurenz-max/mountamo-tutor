@@ -1,0 +1,557 @@
+{
+ "id": "read-two-letters",
+ "title": "Two Letters, One Word",
+ "request": {
+  "topic": "Reading: two letters slide together",
+  "grade": "kindergarten",
+  "objective": "Read a word of two letters by sliding their sounds together."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: printed letters say a word together. Two letters only, before the three of Slide and Read.",
+  "The other shells keep one of the letters, so both have to be read.",
+  "A word like am has no picture, so the answer is said, or brought as the shell that says it."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "am",
+    "shells": [
+     "it",
+     "am",
+     "at"
+    ],
+    "place": "garden",
+    "dots": true
+   },
+   "ask": "Tap each letter. Say them fast! Bring the shell that says this word.",
+   "goal": "The shell that says am is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two shells now. Tap the dots, then each shell.",
+     "params": {
+      "dots": true,
+      "shells": [
+       "am",
+       "at"
+      ]
+     },
+     "ask": "Which shell says the word?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "at",
+    "shells": [
+     "at",
+     "it",
+     "am"
+    ],
+    "place": "garden",
+    "dots": true
+   },
+   "ask": "Slide these two together. Say the word, or bring its shell.",
+   "goal": "The shell that says at is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two shells now. Tap the dots, then each shell.",
+     "params": {
+      "dots": true,
+      "shells": [
+       "it",
+       "at"
+      ]
+     },
+     "ask": "Which shell says the word?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "it",
+    "shells": [
+     "at",
+     "in",
+     "it"
+    ],
+    "place": "garden"
+   },
+   "ask": "No dots now. Read this little word, or bring its shell.",
+   "goal": "The shell that says it is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the letters and no word",
+     "says": "Tap the dots. Each letter says its sound. Say them faster and faster.",
+     "params": {
+      "dots": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two shells now. Tap the dots, then each shell.",
+     "params": {
+      "dots": true,
+      "shells": [
+       "it",
+       "at"
+      ]
+     },
+     "ask": "Which shell says the word?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "in",
+    "shells": [
+     "on",
+     "in",
+     "it"
+    ],
+    "place": "garden"
+   },
+   "ask": "Slide the letters together. Say it, or bring its shell.",
+   "goal": "The shell that says in is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the letters and no word",
+     "says": "Tap the dots. Each letter says its sound. Say them faster and faster.",
+     "params": {
+      "dots": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two shells now. Tap the dots, then each shell.",
+     "params": {
+      "dots": true,
+      "shells": [
+       "it",
+       "in"
+      ]
+     },
+     "ask": "Which shell says the word?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "on",
+    "shells": [
+     "on",
+     "in",
+     "at"
+    ],
+    "place": "garden"
+   },
+   "ask": "One more! Read it, or bring its shell.",
+   "goal": "The shell that says on is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the letters and no word",
+     "says": "Tap the dots. Each letter says its sound. Say them faster and faster.",
+     "params": {
+      "dots": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two shells now. Tap the dots, then each shell.",
+     "params": {
+      "dots": true,
+      "shells": [
+       "on",
+       "in"
+      ]
+     },
+     "ask": "Which shell says the word?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "two letter sounds slide into a word",
+  "summary": "First reading: the child slides the sounds of two printed letters together and says the little word (am, at, it)."
+ }
+}

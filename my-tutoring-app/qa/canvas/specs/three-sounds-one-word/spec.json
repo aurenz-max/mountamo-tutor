@@ -35,16 +35,16 @@
     ],
     "pics": [
      [
-      "bus",
-      "🚌"
+      "sun",
+      "☀️"
      ],
      [
       "sock",
       "🧦"
      ],
      [
-      "sun",
-      "☀️"
+      "bus",
+      "🚌"
      ]
     ],
     "place": "park",
@@ -68,7 +68,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -78,7 +78,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -168,16 +168,16 @@
     ],
     "pics": [
      [
+      "hat",
+      "🎩"
+     ],
+     [
       "cup",
       "🥤"
      ],
      [
       "cat",
       "🐱"
-     ],
-     [
-      "hat",
-      "🎩"
      ]
     ],
     "place": "forest",
@@ -201,7 +201,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -211,7 +211,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -301,16 +301,16 @@
     ],
     "pics": [
      [
+      "bed",
+      "🛏️"
+     ],
+     [
       "bus",
       "🚌"
      ],
      [
       "sun",
       "☀️"
-     ],
-     [
-      "bed",
-      "🛏️"
      ]
     ],
     "place": "garden",
@@ -334,7 +334,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -344,7 +344,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -438,12 +438,12 @@
       "📌"
      ],
      [
-      "dog",
-      "🐶"
-     ],
-     [
       "pig",
       "🐷"
+     ],
+     [
+      "dog",
+      "🐶"
      ]
     ],
     "place": "meadow",
@@ -467,7 +467,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -571,12 +571,12 @@
       "☀️"
      ],
      [
-      "sock",
-      "🧦"
-     ],
-     [
       "rock",
       "🪨"
+     ],
+     [
+      "sock",
+      "🧦"
      ]
     ],
     "place": "farm",
@@ -600,7 +600,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -610,7 +610,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",

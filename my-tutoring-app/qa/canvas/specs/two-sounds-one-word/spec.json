@@ -32,12 +32,12 @@
       "🔑"
      ],
      [
-      "boat",
-      "⛵"
-     ],
-     [
       "bee",
       "🐝"
+     ],
+     [
+      "boat",
+      "⛵"
      ]
     ],
     "place": "beach",
@@ -61,7 +61,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -152,12 +152,12 @@
     ],
     "pics": [
      [
-      "moon",
-      "🌙"
-     ],
-     [
       "shoe",
       "👟"
+     ],
+     [
+      "moon",
+      "🌙"
      ],
      [
       "sheep",
@@ -185,7 +185,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -278,16 +278,16 @@
     ],
     "pics": [
      [
-      "pie",
-      "🥧"
-     ],
-     [
       "tie",
       "👔"
      ],
      [
       "pig",
       "🐷"
+     ],
+     [
+      "pie",
+      "🥧"
      ]
     ],
     "place": "park",
@@ -311,7 +311,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -321,7 +321,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -404,16 +404,16 @@
     ],
     "pics": [
      [
-      "bee",
-      "🐝"
+      "key",
+      "🔑"
      ],
      [
       "cup",
       "🥤"
      ],
      [
-      "key",
-      "🔑"
+      "bee",
+      "🐝"
      ]
     ],
     "place": "forest",
@@ -437,7 +437,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -447,7 +447,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -530,16 +530,16 @@
     ],
     "pics": [
      [
-      "tea",
-      "🍵"
+      "pie",
+      "🥧"
      ],
      [
       "tie",
       "👔"
      ],
      [
-      "pie",
-      "🥧"
+      "tea",
+      "🍵"
      ]
     ],
     "place": "garden",
@@ -573,7 +573,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",

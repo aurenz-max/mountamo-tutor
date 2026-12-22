@@ -22,16 +22,16 @@
     ],
     "pics": [
      [
-      "sock",
-      "🧦"
-     ],
-     [
       "cup",
       "🥤"
      ],
      [
       "hat",
       "🎩"
+     ],
+     [
+      "sock",
+      "🧦"
      ]
     ],
     "word": "hat",
@@ -56,7 +56,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#pic-2",
+     "target": "#pic-1",
      "to": "#gap"
     },
     {
@@ -67,7 +67,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -75,7 +75,7 @@
     },
     {
      "do": "drag",
-     "target": "#pic-0",
+     "target": "#pic-2",
      "to": "#gap"
     },
     {
@@ -165,16 +165,16 @@
     ],
     "pics": [
      [
+      "hat",
+      "🎩"
+     ],
+     [
       "bag",
       "👜"
      ],
      [
       "key",
       "🔑"
-     ],
-     [
-      "hat",
-      "🎩"
      ]
     ],
     "word": "key",
@@ -199,7 +199,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#pic-1",
+     "target": "#pic-2",
      "to": "#gap"
     },
     {
@@ -210,7 +210,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -218,7 +218,7 @@
     },
     {
      "do": "drag",
-     "target": "#pic-2",
+     "target": "#pic-0",
      "to": "#gap"
     },
     {
@@ -312,12 +312,12 @@
       "⛵"
      ],
      [
-      "car",
-      "🚗"
-     ],
-     [
       "bus",
       "🚌"
+     ],
+     [
+      "car",
+      "🚗"
      ]
     ],
     "word": "boat",
@@ -353,7 +353,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -361,7 +361,7 @@
     },
     {
      "do": "drag",
-     "target": "#pic-1",
+     "target": "#pic-2",
      "to": "#gap"
     },
     {

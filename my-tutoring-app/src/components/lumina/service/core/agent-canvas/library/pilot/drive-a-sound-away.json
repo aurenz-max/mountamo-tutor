@@ -18,7 +18,7 @@
   "grade": "kindergarten",
   "objective": "Say what is left when the first sound is taken off a word."
  },
- "source": "function Display({ params, lumina }) {\n  // Sound Train: a word comes in pieces, one in each car. A tap on a car says its piece. The child pushes the last car up\n  // to the engine, so the pieces get closer and closer, and works out the word: says it, or taps its picture.\n  // mode 'off': the train is a whole word; the child drives one car away and works out what is left.\n  // params.word: the answer. params.cars: 2-3 pieces, each { say } (text the tutor says, or { sound: 'm' }) with an optional\n  // text drawn on the car (a letter, for reading) or pic (a help: a picture of that piece).\n  // params.pics: [[name, emoji], ...] 2-3 pictures, their names never said, so the child does the joining.\n  // params.off: the car that drives away (mode 'off'). params.wrong: [{ says, because }] the wrong words children say.\n  // params.slow: a help. The cars start joined and the train says the word slowly when tapped.\n  // params.whole (mode 'off'): the whole word. Every car says it when tapped, so no tap says what is left; with\n  // params.slow each car says its own piece.\n  // params.read: true when the cars carry letters, so the said answer is a printed word read aloud.\n  const W = 680, H = 460, RAIL = 398;\n  const cars = (Array.isArray(params.cars) && params.cars.length ? params.cars : [{ say: 'mmm' }, { say: 'oon' }]).slice(0, 3), n = cars.length;\n  const pics = (Array.isArray(params.pics) && params.pics.length ? params.pics : [['moon', '🌙'], ['spoon', '🥄'], ['mouse', '🐭']]).slice(0, 3);\n  const word = String(params.word || pics[0][0]), off = params.mode === 'off' ? Number(params.off) || 0 : null, slow = !!params.slow;\n  const [pick, setPick] = useState(null);\n  const [gap, setGap] = useState(off === null && !slow ? 1 : 0); // 1: far apart, 0: joined\n  const [gone, setGone] = useState(0);                        // off: how far the car has driven away, 0 to 1\n  const [drag, setDrag] = useState(null);\n  const [tap, setTap] = useState({ id: null, n: 0 });\n  const svgRef = useRef(null);\n  const apart = off === null ? (gap < 0.08 ? 'joined' : gap > 0.9 ? 'far apart' : 'closer together') : gone > 0.9 ? 'one car has driven away' : 'all joined';\n\n  useEffect(() => { lumina.answer(params.read ? { read: word } : word, params.read ? undefined : (params.wrong || [])); }, []);\n  useEffect(() => { lumina.goal(pick !== null && pics[pick][0] === word); lumina.scene({ cars: n, lettersOnTheCars: cars.map(c => c.text).filter(Boolean).join(' ') || 'none', train: apart, pictures: pics.map(p => p[0]), pictureOnTheTicket: pick === null ? 'none' : pics[pick][0] }); }, [pick, apart]);\n\n  const CW = 116, x0 = 214, carX = i => (off === null ? x0 + i * CW + gap * i * (n === 2 ? 150 : 64) : x0 + i * CW + (i === off ? gone * (off === n - 1 ? 300 : -420) : 0));\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x0: p.x, y0: p.y, far: 0, was: off === null ? gap : gone }); };\n  const move = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), dx = p.x - drag.x0, clamp = v => Math.max(0, Math.min(1, v));\n    if (Math.abs(dx) > 10 && drag.far < 10) setDrag(d => (d ? { ...d, far: Math.abs(dx) } : null));\n    if (off === null && !slow && drag.i > 0) setGap(clamp(drag.was + dx / (drag.i * (n === 2 ? 150 : 64))));\n    if (off !== null && drag.i === off) setGone(clamp(drag.was + Math.abs(dx) / 130));\n  };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const d = drag; setDrag(null);\n    if (d.far < 10) { setTap(t => ({ id: 'car-' + d.i, n: t.n + 1 })); lumina.say(off !== null ? (slow ? cars[d.i].say : String(params.whole || word)) : slow ? { slow: word } : cars[d.i].say); return; }\n    if (off === null) { setGap(g => (g < 0.3 ? 0 : g)); if (gap < 0.3) playSound('click'); } else setGone(g => (g > 0.35 ? 1 : 0));\n  };\n  const choose = i => { setPick(i); setTap(t => ({ id: 'pic-' + i, n: t.n + 1 })); playSound('pop'); };\n  const COL = ['#f87171', '#fbbf24', '#60a5fa'];\n  const wheel = x => <g key={x} transform={`translate(${x} ${RAIL - 16})`}><circle r=\"16\" fill=\"#1f2937\" /><circle r=\"9\" fill=\"#cbd5e1\" /><path d=\"M -9 0 H 9 M 0 -9 V 9\" stroke=\"#475569\" strokeWidth=\"2.5\" /></g>;\n  const px = i => 340 + (i - (pics.length - 1) / 2) * 200;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'meadow'} ground={300} decor={false} life={false} sun={false} clouds={2}>\n          <g style={{ pointerEvents: 'none' }}>\n            <rect y={RAIL - 2} width={W} height=\"26\" fill=\"#a16207\" opacity=\"0.55\" />{Array.from({ length: 18 }, (_, i) => <rect key={i} x={i * 40 + 4} y={RAIL + 2} width=\"14\" height=\"20\" rx=\"3\" fill=\"#713f12\" />)}\n            <rect y={RAIL} width={W} height=\"7\" fill=\"#94a3b8\" /><rect y={RAIL} width={W} height=\"2.5\" fill=\"#f1f5f9\" />\n            {/* the engine */}\n            <Art.Shadow x={92} y={RAIL + 8} w={150} />\n            {['#dc2626', Art.fill.shade].map(f => <g key={f} fill={f}><path d={`M 24 ${RAIL - 26} V ${RAIL - 74} Q 24 ${RAIL - 90} 40 ${RAIL - 90} H 96 V ${RAIL - 140} H 152 V ${RAIL - 26} Z`} /></g>)}\n            <rect x=\"106\" y={RAIL - 126} width=\"34\" height=\"32\" rx=\"5\" fill=\"#bae6fd\" /><rect x=\"88\" y={RAIL - 150} width=\"72\" height=\"14\" rx=\"6\" fill=\"#7f1d1d\" />\n            <path d={`M 44 ${RAIL - 90} l -6 -34 h 32 l -6 34 Z`} fill=\"#1f2937\" /><circle cx=\"24\" cy={RAIL - 58} r=\"10\" fill=\"#fde047\" />\n            {[0, 1].map(k => <Art.Float key={k} amp={5} s={2 + k}><circle cx={44 - k * 18} cy={RAIL - 146 - k * 24} r={13 + k * 5} fill=\"#fff\" opacity=\"0.7\" /></Art.Float>)}\n            {wheel(50)}{wheel(92)}{wheel(132)}\n          </g>\n          {cars.map((c, i) => <g key={i} id={'car-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${carX(i)}px, 0px)`, transition: drag ? 'none' : 'transform .35s ease-out' }}>\n            <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={RAIL + 8} w={96} /><path d={`M -62 ${RAIL - 34} H -48`} stroke=\"#334155\" strokeWidth=\"8\" strokeLinecap=\"round\" /></g>\n            <Art.Bounce play={tap.id === 'car-' + i || (slow && off === null && tap.id && tap.id.startsWith('car')) ? tap.n : 0} kind=\"hop\">\n              <rect x=\"-50\" y={RAIL - 112} width=\"100\" height=\"88\" rx=\"14\" fill={COL[i]} stroke=\"#1f2937\" strokeWidth=\"4\" /><rect x=\"-50\" y={RAIL - 112} width=\"100\" height=\"88\" rx=\"14\" fill={Art.fill.shade} />\n              {c.text ? <><rect x=\"-36\" y={RAIL - 104} width=\"72\" height=\"70\" rx=\"12\" fill=\"#fffdf5\" /><text y={RAIL - 67} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"58\" fontWeight=\"700\" fontFamily=\"Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\" fill=\"#1e293b\">{c.text}</text></>\n                : c.pic ? <><rect x=\"-36\" y={RAIL - 104} width=\"72\" height=\"70\" rx=\"12\" fill=\"#fffdf5\" /><text y={RAIL - 66} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"52\">{c.pic}</text></>\n                : <g stroke=\"#1f2937\" strokeWidth=\"5\" strokeLinecap=\"round\" fill=\"none\"><path d={`M -20 ${RAIL - 76} h 10 l 14 -12 v 40 l -14 -12 h -10 Z`} fill=\"#fffdf5\" strokeWidth=\"3.5\" strokeLinejoin=\"round\" /><path d={`M 14 ${RAIL - 80} q 8 12 0 24 M 24 ${RAIL - 88} q 14 20 0 40`} stroke=\"#fffdf5\" /></g>}\n            </Art.Bounce>\n            {wheel(-26)}{wheel(26)}\n          </g>)}\n          {slow && <text x={x0 + (n - 1) * CW + 96} y={RAIL - 74} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"54\" style={{ pointerEvents: 'none' }}>🐌</text>}\n          {/* the pictures, on signs over the track: tap the one the train says */}\n          {pics.map((p, i) => <g key={p[0]} id={'pic-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} transform={`translate(${px(i)} 118)`}>\n            <rect x=\"-6\" y=\"66\" width=\"12\" height=\"70\" fill=\"#8a5a2b\" style={{ pointerEvents: 'none' }} />\n            <Art.Bounce play={tap.id === 'pic-' + i ? tap.n : 0} kind=\"wobble\">\n              <rect x=\"-76\" y=\"-84\" width=\"152\" height=\"152\" rx=\"22\" fill=\"#fff7e0\" stroke={pick === i ? '#0891b2' : '#8a5a2b'} strokeWidth={pick === i ? 10 : 6} /><rect x=\"-76\" y=\"-84\" width=\"152\" height=\"152\" rx=\"22\" fill={Art.fill.shade} />\n              <text y=\"-4\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"98\" style={{ pointerEvents: 'none' }}>{p[1]}</text>\n            </Art.Bounce>\n          </g>)}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "source": "function Display({ params, lumina }) {\n  // Sound Train: a word comes in pieces, one in each car. A tap on a car says its piece. The child pushes the last car up\n  // to the engine, so the pieces get closer and closer, and works out the word: says it, or taps its picture.\n  // mode 'off': the train is a whole word; the child drives one car away and works out what is left.\n  // params.word: the answer. params.cars: 2-3 pieces, each { say } (text the tutor says, or { sound: 'm' }) with an optional\n  // text drawn on the car (a letter, for reading) or pic (a help: a picture of that piece).\n  // params.pics: [[name, emoji], ...] 2-3 pictures, their names never said, so the child does the joining.\n  // params.off: the car that drives away (mode 'off'). params.wrong: [{ says, because }] the wrong words children say.\n  // params.slow: a help. The cars start joined and the train says the word slowly when tapped.\n  // params.whole (mode 'off'): the whole word. Every car says it when tapped, so no tap says what is left; with\n  // params.slow the car that leaves says its own piece and the others say the whole word slowly.\n  // An arrow over the car that leaves shows which way it drives.\n  // params.read: true when the cars carry letters, so the said answer is a printed word read aloud.\n  const W = 680, H = 460, RAIL = 398;\n  const cars = (Array.isArray(params.cars) && params.cars.length ? params.cars : [{ say: 'mmm' }, { say: 'oon' }]).slice(0, 3), n = cars.length;\n  const pics = (Array.isArray(params.pics) && params.pics.length ? params.pics : [['moon', '🌙'], ['spoon', '🥄'], ['mouse', '🐭']]).slice(0, 3);\n  const word = String(params.word || pics[0][0]), off = params.mode === 'off' ? Number(params.off) || 0 : null, slow = !!params.slow;\n  const [pick, setPick] = useState(null);\n  const [gap, setGap] = useState(off === null && !slow ? 1 : 0); // 1: far apart, 0: joined\n  const [gone, setGone] = useState(0);                        // off: how far the car has driven away, 0 to 1\n  const [drag, setDrag] = useState(null);\n  const [tap, setTap] = useState({ id: null, n: 0 });\n  const svgRef = useRef(null);\n  const apart = off === null ? (gap < 0.08 ? 'joined' : gap > 0.9 ? 'far apart' : 'closer together') : gone > 0.9 ? 'one car has driven away' : 'all joined';\n\n  useEffect(() => { lumina.answer(params.read ? { read: word } : word, params.read ? undefined : (params.wrong || [])); }, []);\n  useEffect(() => { lumina.goal(pick !== null && pics[pick][0] === word); lumina.scene({ cars: n, lettersOnTheCars: cars.map(c => c.text).filter(Boolean).join(' ') || 'none', train: apart, pictures: pics.map(p => p[0]), pictureOnTheTicket: pick === null ? 'none' : pics[pick][0] }); }, [pick, apart]);\n\n  const CW = 116, x0 = 214, carX = i => (off === null ? x0 + i * CW + gap * i * (n === 2 ? 150 : 64) : x0 + i * CW + (i === off ? gone * (off === n - 1 ? 440 : -420) : 0));\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x0: p.x, y0: p.y, far: 0, was: off === null ? gap : gone }); };\n  const move = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), dx = p.x - drag.x0, clamp = v => Math.max(0, Math.min(1, v));\n    if (Math.abs(dx) > 10 && drag.far < 10) setDrag(d => (d ? { ...d, far: Math.abs(dx) } : null));\n    if (off === null && !slow && drag.i > 0) setGap(clamp(drag.was + dx / (drag.i * (n === 2 ? 150 : 64))));\n    if (off !== null && drag.i === off) setGone(clamp(drag.was + Math.abs(dx) / 130));\n  };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const d = drag; setDrag(null);\n    if (d.far < 10) { setTap(t => ({ id: 'car-' + d.i, n: t.n + 1 })); lumina.say(off !== null ? (!slow ? String(params.whole || word) : d.i === off ? cars[d.i].say : { slow: String(params.whole || word) }) : slow ? { slow: word } : cars[d.i].say); return; }\n    if (off === null) { setGap(g => (g < 0.3 ? 0 : g)); if (gap < 0.3) playSound('click'); } else setGone(g => (g > 0.35 ? 1 : 0));\n  };\n  const choose = i => { setPick(i); setTap(t => ({ id: 'pic-' + i, n: t.n + 1 })); playSound('pop'); };\n  const COL = ['#f87171', '#fbbf24', '#60a5fa'];\n  const wheel = x => <g key={x} transform={`translate(${x} ${RAIL - 16})`}><circle r=\"16\" fill=\"#1f2937\" /><circle r=\"9\" fill=\"#cbd5e1\" /><path d=\"M -9 0 H 9 M 0 -9 V 9\" stroke=\"#475569\" strokeWidth=\"2.5\" /></g>;\n  const px = i => 340 + (i - (pics.length - 1) / 2) * 200;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'meadow'} ground={300} decor={false} life={false} sun={false} clouds={2}>\n          <g style={{ pointerEvents: 'none' }}>\n            <rect y={RAIL - 2} width={W} height=\"26\" fill=\"#a16207\" opacity=\"0.55\" />{Array.from({ length: 18 }, (_, i) => <rect key={i} x={i * 40 + 4} y={RAIL + 2} width=\"14\" height=\"20\" rx=\"3\" fill=\"#713f12\" />)}\n            <rect y={RAIL} width={W} height=\"7\" fill=\"#94a3b8\" /><rect y={RAIL} width={W} height=\"2.5\" fill=\"#f1f5f9\" />\n            {/* the engine */}\n            <Art.Shadow x={92} y={RAIL + 8} w={150} />\n            {['#dc2626', Art.fill.shade].map(f => <g key={f} fill={f}><path d={`M 24 ${RAIL - 26} V ${RAIL - 74} Q 24 ${RAIL - 90} 40 ${RAIL - 90} H 96 V ${RAIL - 140} H 152 V ${RAIL - 26} Z`} /></g>)}\n            <rect x=\"106\" y={RAIL - 126} width=\"34\" height=\"32\" rx=\"5\" fill=\"#bae6fd\" /><rect x=\"88\" y={RAIL - 150} width=\"72\" height=\"14\" rx=\"6\" fill=\"#7f1d1d\" />\n            <path d={`M 44 ${RAIL - 90} l -6 -34 h 32 l -6 34 Z`} fill=\"#1f2937\" /><circle cx=\"24\" cy={RAIL - 58} r=\"10\" fill=\"#fde047\" />\n            {[0, 1].map(k => <Art.Float key={k} amp={5} s={2 + k}><circle cx={44 - k * 18} cy={RAIL - 146 - k * 24} r={13 + k * 5} fill=\"#fff\" opacity=\"0.7\" /></Art.Float>)}\n            {wheel(50)}{wheel(92)}{wheel(132)}\n          </g>\n          {cars.map((c, i) => <g key={i} id={'car-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${carX(i)}px, 0px)`, transition: drag ? 'none' : 'transform .35s ease-out' }}>\n            <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={RAIL + 8} w={96} /><path d={`M -62 ${RAIL - 34} H -48`} stroke=\"#334155\" strokeWidth=\"8\" strokeLinecap=\"round\" /></g>\n            <Art.Bounce play={tap.id === 'car-' + i || (slow && off === null && tap.id && tap.id.startsWith('car')) ? tap.n : 0} kind=\"hop\">\n              <rect x=\"-50\" y={RAIL - 112} width=\"100\" height=\"88\" rx=\"14\" fill={COL[i]} stroke=\"#1f2937\" strokeWidth=\"4\" /><rect x=\"-50\" y={RAIL - 112} width=\"100\" height=\"88\" rx=\"14\" fill={Art.fill.shade} />\n              {c.text ? <><rect x=\"-36\" y={RAIL - 104} width=\"72\" height=\"70\" rx=\"12\" fill=\"#fffdf5\" /><text y={RAIL - 67} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"58\" fontWeight=\"700\" fontFamily=\"Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\" fill=\"#1e293b\">{c.text}</text></>\n                : c.pic ? <><rect x=\"-36\" y={RAIL - 104} width=\"72\" height=\"70\" rx=\"12\" fill=\"#fffdf5\" /><text y={RAIL - 66} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"52\">{c.pic}</text></>\n                : <g stroke=\"#1f2937\" strokeWidth=\"5\" strokeLinecap=\"round\" fill=\"none\"><path d={`M -20 ${RAIL - 76} h 10 l 14 -12 v 40 l -14 -12 h -10 Z`} fill=\"#fffdf5\" strokeWidth=\"3.5\" strokeLinejoin=\"round\" /><path d={`M 14 ${RAIL - 80} q 8 12 0 24 M 24 ${RAIL - 88} q 14 20 0 40`} stroke=\"#fffdf5\" /></g>}\n            </Art.Bounce>\n            {wheel(-26)}{wheel(26)}\n            {i === off && gone < 0.1 && <g style={{ pointerEvents: 'none' }}><Art.Float amp={4} s={1.6}><path d={off === 0 ? `M 26 ${RAIL - 138} H -22 M -6 ${RAIL - 154} L -24 ${RAIL - 138} L -6 ${RAIL - 122}` : `M -26 ${RAIL - 138} H 22 M 6 ${RAIL - 154} L 24 ${RAIL - 138} L 6 ${RAIL - 122}`} fill=\"none\" stroke=\"#1e3a8a\" strokeWidth=\"9\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></Art.Float></g>}\n          </g>)}\n          {slow && <text x={x0 + (n - 1) * CW + 96} y={RAIL - 74} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"54\" style={{ pointerEvents: 'none' }}>🐌</text>}\n          {/* the pictures, on signs over the track: tap the one the train says */}\n          {pics.map((p, i) => <g key={p[0]} id={'pic-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} transform={`translate(${px(i)} 118)`}>\n            <rect x=\"-6\" y=\"66\" width=\"12\" height=\"70\" fill=\"#8a5a2b\" style={{ pointerEvents: 'none' }} />\n            <Art.Bounce play={tap.id === 'pic-' + i ? tap.n : 0} kind=\"wobble\">\n              <rect x=\"-76\" y=\"-84\" width=\"152\" height=\"152\" rx=\"22\" fill=\"#fff7e0\" stroke={pick === i ? '#0891b2' : '#8a5a2b'} strokeWidth={pick === i ? 10 : 6} /><rect x=\"-76\" y=\"-84\" width=\"152\" height=\"152\" rx=\"22\" fill={Art.fill.shade} />\n              <text y=\"-4\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"98\" style={{ pointerEvents: 'none' }}>{p[1]}</text>\n            </Art.Bounce>\n          </g>)}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
  "problems": [
   {
    "params": {
@@ -39,12 +39,12 @@
       "🦵"
      ],
      [
-      "hen",
-      "🐔"
-     ],
-     [
       "egg",
       "🥚"
+     ],
+     [
+      "hen",
+      "🐔"
      ]
     ],
     "place": "forest",
@@ -66,12 +66,12 @@
     "off": 0,
     "whole": "leg"
    },
-   "ask": "Leg. Drive lll away. What is left?",
+   "ask": "Leg. Drive lll away. What is left? Tap it.",
    "goal": "The picture of the egg is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -94,8 +94,8 @@
     "train": "all joined",
     "pictures": [
      "leg",
-     "hen",
-     "egg"
+     "egg",
+     "hen"
     ],
     "pictureOnTheTicket": "none"
    },
@@ -105,8 +105,8 @@
     "train": "all joined",
     "pictures": [
      "leg",
-     "hen",
-     "egg"
+     "egg",
+     "hen"
     ],
     "pictureOnTheTicket": "egg"
    },
@@ -116,8 +116,8 @@
     "train": "all joined",
     "pictures": [
      "leg",
-     "hen",
-     "egg"
+     "egg",
+     "hen"
     ],
     "pictureOnTheTicket": "leg"
    },
@@ -153,7 +153,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "word": "egg",
       "cars": [
@@ -173,12 +173,12 @@
         "🦵"
        ],
        [
-        "hen",
-        "🐔"
-       ],
-       [
         "egg",
         "🥚"
+       ],
+       [
+        "hen",
+        "🐔"
        ]
       ],
       "place": "forest",
@@ -204,7 +204,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#pic-2"
+       "target": "#pic-1"
       },
       {
        "do": "wait",
@@ -227,8 +227,8 @@
       "train": "all joined",
       "pictures": [
        "leg",
-       "hen",
-       "egg"
+       "egg",
+       "hen"
       ],
       "pictureOnTheTicket": "none"
      },
@@ -238,8 +238,8 @@
       "train": "all joined",
       "pictures": [
        "leg",
-       "hen",
-       "egg"
+       "egg",
+       "hen"
       ],
       "pictureOnTheTicket": "egg"
      },
@@ -249,8 +249,8 @@
       "train": "all joined",
       "pictures": [
        "leg",
-       "hen",
-       "egg"
+       "egg",
+       "hen"
       ],
       "pictureOnTheTicket": "leg"
      },
@@ -419,12 +419,12 @@
       "🧦"
      ],
      [
-      "ants",
-      "🐜"
-     ],
-     [
       "pants",
       "👖"
+     ],
+     [
+      "ants",
+      "🐜"
      ]
     ],
     "place": "garden",
@@ -446,12 +446,12 @@
     "off": 0,
     "whole": "pants"
    },
-   "ask": "Pants. Drive /p/ away. What is left?",
+   "ask": "Pants. Drive /p/ away. What is left? Tap it.",
    "goal": "The picture of the ants is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -461,7 +461,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -474,8 +474,8 @@
     "train": "all joined",
     "pictures": [
      "sock",
-     "ants",
-     "pants"
+     "pants",
+     "ants"
     ],
     "pictureOnTheTicket": "none"
    },
@@ -485,8 +485,8 @@
     "train": "all joined",
     "pictures": [
      "sock",
-     "ants",
-     "pants"
+     "pants",
+     "ants"
     ],
     "pictureOnTheTicket": "ants"
    },
@@ -496,8 +496,8 @@
     "train": "all joined",
     "pictures": [
      "sock",
-     "ants",
-     "pants"
+     "pants",
+     "ants"
     ],
     "pictureOnTheTicket": "pants"
    },
@@ -533,7 +533,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "word": "ants",
       "cars": [
@@ -553,12 +553,12 @@
         "🧦"
        ],
        [
-        "ants",
-        "🐜"
-       ],
-       [
         "pants",
         "👖"
+       ],
+       [
+        "ants",
+        "🐜"
        ]
       ],
       "place": "garden",
@@ -584,7 +584,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#pic-1"
+       "target": "#pic-2"
       },
       {
        "do": "wait",
@@ -594,7 +594,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-2"
+       "target": "#pic-1"
       },
       {
        "do": "wait",
@@ -607,8 +607,8 @@
       "train": "all joined",
       "pictures": [
        "sock",
-       "ants",
-       "pants"
+       "pants",
+       "ants"
       ],
       "pictureOnTheTicket": "none"
      },
@@ -618,8 +618,8 @@
       "train": "all joined",
       "pictures": [
        "sock",
-       "ants",
-       "pants"
+       "pants",
+       "ants"
       ],
       "pictureOnTheTicket": "ants"
      },
@@ -629,8 +629,8 @@
       "train": "all joined",
       "pictures": [
        "sock",
-       "ants",
-       "pants"
+       "pants",
+       "ants"
       ],
       "pictureOnTheTicket": "pants"
      },
@@ -786,7 +786,7 @@
     "cars": [
      {
       "say": {
-       "sound": "m"
+       "sound": "r"
       }
      },
      {
@@ -799,8 +799,8 @@
       "🧊"
      ],
      [
-      "mice",
-      "🐁"
+      "rice",
+      "🍚"
      ],
      [
       "sun",
@@ -810,7 +810,7 @@
     "place": "meadow",
     "wrong": [
      {
-      "says": "mice",
+      "says": "rice",
       "because": "says the whole word"
      },
      {
@@ -818,15 +818,15 @@
       "because": "names something that goes with it"
      },
      {
-      "says": "mmm",
+      "says": "rrr",
       "because": "says the sound that drove away"
      }
     ],
     "mode": "off",
     "off": 0,
-    "whole": "mice"
+    "whole": "rice"
    },
-   "ask": "Mice. Drive mmm away. What is left?",
+   "ask": "Rice. Drive rrr away. What is left? Tap it.",
    "goal": "The picture of the ice is tapped.",
    "proof": [
     {
@@ -854,7 +854,7 @@
     "train": "all joined",
     "pictures": [
      "ice",
-     "mice",
+     "rice",
      "sun"
     ],
     "pictureOnTheTicket": "none"
@@ -865,7 +865,7 @@
     "train": "all joined",
     "pictures": [
      "ice",
-     "mice",
+     "rice",
      "sun"
     ],
     "pictureOnTheTicket": "ice"
@@ -876,16 +876,16 @@
     "train": "all joined",
     "pictures": [
      "ice",
-     "mice",
+     "rice",
      "sun"
     ],
-    "pictureOnTheTicket": "mice"
+    "pictureOnTheTicket": "rice"
    },
    "spoken": {
     "answer": "ice",
     "misrules": [
      {
-      "says": "mice",
+      "says": "rice",
       "because": "says the whole word"
      },
      {
@@ -893,7 +893,7 @@
       "because": "names something that goes with it"
      },
      {
-      "says": "mmm",
+      "says": "rrr",
       "because": "says the sound that drove away"
      }
     ]
@@ -914,15 +914,15 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "word": "ice",
       "cars": [
        {
         "say": {
-         "sound": "m"
+         "sound": "r"
         },
-        "text": "m"
+        "text": "r"
        },
        {
         "say": "ice"
@@ -934,8 +934,8 @@
         "🧊"
        ],
        [
-        "mice",
-        "🐁"
+        "rice",
+        "🍚"
        ],
        [
         "sun",
@@ -945,7 +945,7 @@
       "place": "meadow",
       "wrong": [
        {
-        "says": "mice",
+        "says": "rice",
         "because": "says the whole word"
        },
        {
@@ -953,13 +953,13 @@
         "because": "names something that goes with it"
        },
        {
-        "says": "mmm",
+        "says": "rrr",
         "because": "says the sound that drove away"
        }
       ],
       "mode": "off",
       "off": 0,
-      "whole": "mice",
+      "whole": "rice",
       "slow": true
      },
      "proof": [
@@ -984,42 +984,42 @@
      ],
      "scene": {
       "cars": 2,
-      "lettersOnTheCars": "m",
+      "lettersOnTheCars": "r",
       "train": "all joined",
       "pictures": [
        "ice",
-       "mice",
+       "rice",
        "sun"
       ],
       "pictureOnTheTicket": "none"
      },
      "proofScene": {
       "cars": 2,
-      "lettersOnTheCars": "m",
+      "lettersOnTheCars": "r",
       "train": "all joined",
       "pictures": [
        "ice",
-       "mice",
+       "rice",
        "sun"
       ],
       "pictureOnTheTicket": "ice"
      },
      "missScene": {
       "cars": 2,
-      "lettersOnTheCars": "m",
+      "lettersOnTheCars": "r",
       "train": "all joined",
       "pictures": [
        "ice",
-       "mice",
+       "rice",
        "sun"
       ],
-      "pictureOnTheTicket": "mice"
+      "pictureOnTheTicket": "rice"
      },
      "spoken": {
       "answer": "ice",
       "misrules": [
        {
-        "says": "mice",
+        "says": "rice",
         "because": "says the whole word"
        },
        {
@@ -1027,7 +1027,7 @@
         "because": "names something that goes with it"
        },
        {
-        "says": "mmm",
+        "says": "rrr",
         "because": "says the sound that drove away"
        }
       ]
@@ -1050,7 +1050,7 @@
       "cars": [
        {
         "say": {
-         "sound": "m"
+         "sound": "r"
         }
        },
        {
@@ -1063,14 +1063,14 @@
         "🧊"
        ],
        [
-        "mice",
-        "🐁"
+        "rice",
+        "🍚"
        ]
       ],
       "place": "meadow",
       "wrong": [
        {
-        "says": "mice",
+        "says": "rice",
         "because": "says the whole word"
        },
        {
@@ -1078,13 +1078,13 @@
         "because": "names something that goes with it"
        },
        {
-        "says": "mmm",
+        "says": "rrr",
         "because": "says the sound that drove away"
        }
       ],
       "mode": "off",
       "off": 0,
-      "whole": "mice",
+      "whole": "rice",
       "slow": true
      },
      "proof": [
@@ -1113,7 +1113,7 @@
       "train": "all joined",
       "pictures": [
        "ice",
-       "mice"
+       "rice"
       ],
       "pictureOnTheTicket": "none"
      },
@@ -1123,7 +1123,7 @@
       "train": "all joined",
       "pictures": [
        "ice",
-       "mice"
+       "rice"
       ],
       "pictureOnTheTicket": "ice"
      },
@@ -1133,15 +1133,15 @@
       "train": "all joined",
       "pictures": [
        "ice",
-       "mice"
+       "rice"
       ],
-      "pictureOnTheTicket": "mice"
+      "pictureOnTheTicket": "rice"
      },
      "spoken": {
       "answer": "ice",
       "misrules": [
        {
-        "says": "mice",
+        "says": "rice",
         "because": "says the whole word"
        },
        {
@@ -1149,7 +1149,7 @@
         "because": "names something that goes with it"
        },
        {
-        "says": "mmm",
+        "says": "rrr",
         "because": "says the sound that drove away"
        }
       ]
@@ -1166,52 +1166,52 @@
   },
   {
    "params": {
-    "word": "ear",
+    "word": "up",
     "cars": [
      {
       "say": {
-       "sound": "h"
+       "sound": "c"
       }
      },
      {
-      "say": "ear"
+      "say": "up"
      }
     ],
     "pics": [
      [
-      "nose",
-      "👃"
+      "down",
+      "👇"
      ],
      [
-      "eye",
-      "👁️"
+      "cup",
+      "🥤"
      ],
      [
-      "ear",
-      "👂"
+      "up",
+      "👆"
      ]
     ],
     "place": "farm",
     "wrong": [
      {
-      "says": "hear",
+      "says": "cup",
       "because": "says the whole word"
      },
      {
-      "says": "eye",
+      "says": "down",
       "because": "names something that goes with it"
      },
      {
-      "says": "huh",
+      "says": "kuh",
       "because": "says the sound that drove away"
      }
     ],
     "mode": "off",
     "off": 0,
-    "whole": "hear"
+    "whole": "cup"
    },
-   "ask": "Hear. Drive /h/ away. What is left?",
-   "goal": "The picture of the ear is tapped.",
+   "ask": "Cup. Drive /k/ away. What is left? Tap it.",
+   "goal": "The picture of the up is tapped.",
    "proof": [
     {
      "do": "click",
@@ -1225,7 +1225,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -1237,9 +1237,9 @@
     "lettersOnTheCars": "none",
     "train": "all joined",
     "pictures": [
-     "nose",
-     "eye",
-     "ear"
+     "down",
+     "cup",
+     "up"
     ],
     "pictureOnTheTicket": "none"
    },
@@ -1248,36 +1248,36 @@
     "lettersOnTheCars": "none",
     "train": "all joined",
     "pictures": [
-     "nose",
-     "eye",
-     "ear"
+     "down",
+     "cup",
+     "up"
     ],
-    "pictureOnTheTicket": "ear"
+    "pictureOnTheTicket": "up"
    },
    "missScene": {
     "cars": 2,
     "lettersOnTheCars": "none",
     "train": "all joined",
     "pictures": [
-     "nose",
-     "eye",
-     "ear"
+     "down",
+     "cup",
+     "up"
     ],
-    "pictureOnTheTicket": "nose"
+    "pictureOnTheTicket": "cup"
    },
    "spoken": {
-    "answer": "ear",
+    "answer": "up",
     "misrules": [
      {
-      "says": "hear",
+      "says": "cup",
       "because": "says the whole word"
      },
      {
-      "says": "eye",
+      "says": "down",
       "because": "names something that goes with it"
      },
      {
-      "says": "huh",
+      "says": "kuh",
       "because": "says the sound that drove away"
      }
     ]
@@ -1298,52 +1298,52 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
-      "word": "ear",
+      "word": "up",
       "cars": [
        {
         "say": {
-         "sound": "h"
+         "sound": "c"
         },
-        "text": "h"
+        "text": "c"
        },
        {
-        "say": "ear"
+        "say": "up"
        }
       ],
       "pics": [
        [
-        "nose",
-        "👃"
+        "down",
+        "👇"
        ],
        [
-        "eye",
-        "👁️"
+        "cup",
+        "🥤"
        ],
        [
-        "ear",
-        "👂"
+        "up",
+        "👆"
        ]
       ],
       "place": "farm",
       "wrong": [
        {
-        "says": "hear",
+        "says": "cup",
         "because": "says the whole word"
        },
        {
-        "says": "eye",
+        "says": "down",
         "because": "names something that goes with it"
        },
        {
-        "says": "huh",
+        "says": "kuh",
         "because": "says the sound that drove away"
        }
       ],
       "mode": "off",
       "off": 0,
-      "whole": "hear",
+      "whole": "cup",
       "slow": true
      },
      "proof": [
@@ -1359,7 +1359,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-0"
+       "target": "#pic-1"
       },
       {
        "do": "wait",
@@ -1368,50 +1368,50 @@
      ],
      "scene": {
       "cars": 2,
-      "lettersOnTheCars": "h",
+      "lettersOnTheCars": "c",
       "train": "all joined",
       "pictures": [
-       "nose",
-       "eye",
-       "ear"
+       "down",
+       "cup",
+       "up"
       ],
       "pictureOnTheTicket": "none"
      },
      "proofScene": {
       "cars": 2,
-      "lettersOnTheCars": "h",
+      "lettersOnTheCars": "c",
       "train": "all joined",
       "pictures": [
-       "nose",
-       "eye",
-       "ear"
+       "down",
+       "cup",
+       "up"
       ],
-      "pictureOnTheTicket": "ear"
+      "pictureOnTheTicket": "up"
      },
      "missScene": {
       "cars": 2,
-      "lettersOnTheCars": "h",
+      "lettersOnTheCars": "c",
       "train": "all joined",
       "pictures": [
-       "nose",
-       "eye",
-       "ear"
+       "down",
+       "cup",
+       "up"
       ],
-      "pictureOnTheTicket": "nose"
+      "pictureOnTheTicket": "cup"
      },
      "spoken": {
-      "answer": "ear",
+      "answer": "up",
       "misrules": [
        {
-        "says": "hear",
+        "says": "cup",
         "because": "says the whole word"
        },
        {
-        "says": "eye",
+        "says": "down",
         "because": "names something that goes with it"
        },
        {
-        "says": "huh",
+        "says": "kuh",
         "because": "says the sound that drove away"
        }
       ]
@@ -1430,45 +1430,45 @@
      "when": "the help did not land",
      "says": "Two pictures now. Try the cars again.",
      "params": {
-      "word": "ear",
+      "word": "up",
       "cars": [
        {
         "say": {
-         "sound": "h"
+         "sound": "c"
         }
        },
        {
-        "say": "ear"
+        "say": "up"
        }
       ],
       "pics": [
        [
-        "nose",
-        "👃"
+        "cup",
+        "🥤"
        ],
        [
-        "ear",
-        "👂"
+        "up",
+        "👆"
        ]
       ],
       "place": "farm",
       "wrong": [
        {
-        "says": "hear",
+        "says": "cup",
         "because": "says the whole word"
        },
        {
-        "says": "eye",
+        "says": "down",
         "because": "names something that goes with it"
        },
        {
-        "says": "huh",
+        "says": "kuh",
         "because": "says the sound that drove away"
        }
       ],
       "mode": "off",
       "off": 0,
-      "whole": "hear",
+      "whole": "cup",
       "slow": true
      },
      "proof": [
@@ -1496,8 +1496,8 @@
       "lettersOnTheCars": "none",
       "train": "all joined",
       "pictures": [
-       "nose",
-       "ear"
+       "cup",
+       "up"
       ],
       "pictureOnTheTicket": "none"
      },
@@ -1506,34 +1506,34 @@
       "lettersOnTheCars": "none",
       "train": "all joined",
       "pictures": [
-       "nose",
-       "ear"
+       "cup",
+       "up"
       ],
-      "pictureOnTheTicket": "ear"
+      "pictureOnTheTicket": "up"
      },
      "missScene": {
       "cars": 2,
       "lettersOnTheCars": "none",
       "train": "all joined",
       "pictures": [
-       "nose",
-       "ear"
+       "cup",
+       "up"
       ],
-      "pictureOnTheTicket": "nose"
+      "pictureOnTheTicket": "cup"
      },
      "spoken": {
-      "answer": "ear",
+      "answer": "up",
       "misrules": [
        {
-        "says": "hear",
+        "says": "cup",
         "because": "says the whole word"
        },
        {
-        "says": "eye",
+        "says": "down",
         "because": "names something that goes with it"
        },
        {
-        "says": "huh",
+        "says": "kuh",
         "because": "says the sound that drove away"
        }
       ]
@@ -1563,16 +1563,16 @@
     ],
     "pics": [
      [
-      "leg",
-      "🦵"
+      "farm",
+      "🚜"
      ],
      [
       "arm",
       "💪"
      ],
      [
-      "farm",
-      "🚜"
+      "leg",
+      "🦵"
      ]
     ],
     "place": "beach",
@@ -1594,7 +1594,7 @@
     "off": 0,
     "whole": "farm"
    },
-   "ask": "Farm. Drive fff away. What is left?",
+   "ask": "Farm. Drive fff away. What is left? Tap it.",
    "goal": "The picture of the arm is tapped.",
    "proof": [
     {
@@ -1609,7 +1609,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -1621,9 +1621,9 @@
     "lettersOnTheCars": "none",
     "train": "all joined",
     "pictures": [
-     "leg",
+     "farm",
      "arm",
-     "farm"
+     "leg"
     ],
     "pictureOnTheTicket": "none"
    },
@@ -1632,9 +1632,9 @@
     "lettersOnTheCars": "none",
     "train": "all joined",
     "pictures": [
-     "leg",
+     "farm",
      "arm",
-     "farm"
+     "leg"
     ],
     "pictureOnTheTicket": "arm"
    },
@@ -1643,9 +1643,9 @@
     "lettersOnTheCars": "none",
     "train": "all joined",
     "pictures": [
-     "leg",
+     "farm",
      "arm",
-     "farm"
+     "leg"
     ],
     "pictureOnTheTicket": "farm"
    },
@@ -1682,7 +1682,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "word": "arm",
       "cars": [
@@ -1698,16 +1698,16 @@
       ],
       "pics": [
        [
-        "leg",
-        "🦵"
+        "farm",
+        "🚜"
        ],
        [
         "arm",
         "💪"
        ],
        [
-        "farm",
-        "🚜"
+        "leg",
+        "🦵"
        ]
       ],
       "place": "beach",
@@ -1743,7 +1743,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-2"
+       "target": "#pic-0"
       },
       {
        "do": "wait",
@@ -1755,9 +1755,9 @@
       "lettersOnTheCars": "f",
       "train": "all joined",
       "pictures": [
-       "leg",
+       "farm",
        "arm",
-       "farm"
+       "leg"
       ],
       "pictureOnTheTicket": "none"
      },
@@ -1766,9 +1766,9 @@
       "lettersOnTheCars": "f",
       "train": "all joined",
       "pictures": [
-       "leg",
+       "farm",
        "arm",
-       "farm"
+       "leg"
       ],
       "pictureOnTheTicket": "arm"
      },
@@ -1777,9 +1777,9 @@
       "lettersOnTheCars": "f",
       "train": "all joined",
       "pictures": [
-       "leg",
+       "farm",
        "arm",
-       "farm"
+       "leg"
       ],
       "pictureOnTheTicket": "farm"
      },

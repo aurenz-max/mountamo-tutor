@@ -20,9 +20,9 @@
     "ask": "sound",
     "target": "m",
     "shells": [
-     "d",
      "c",
-     "m"
+     "m",
+     "d"
     ],
     "key": {
      "word": "moon",
@@ -37,7 +37,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -48,7 +48,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -56,7 +56,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -75,9 +75,9 @@
     "ask": "sound",
     "target": "d",
     "shells": [
-     "m",
      "d",
-     "c"
+     "c",
+     "m"
     ],
     "key": {
      "word": "dog",
@@ -92,7 +92,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -103,7 +103,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -111,7 +111,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -130,9 +130,9 @@
     "ask": "sound",
     "target": "c",
     "shells": [
-     "m",
      "d",
-     "c"
+     "c",
+     "m"
     ],
     "key": {
      "word": "cat",
@@ -144,58 +144,6 @@
    },
    "ask": "Listen for /k/, like cat. Which shell makes it?",
    "goal": "The shell that says /k/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "m",
-    "shells": [
-     "c",
-     "m",
-     {
-      "name": "m"
-     }
-    ],
-    "place": "park",
-    "friend": "bear"
-   },
-   "ask": "What sound does this letter make? Say it, or bring its shell.",
-   "goal": "The shell that says mmm is on the board.",
    "proof": [
     {
      "do": "drag",
@@ -219,6 +167,58 @@
     {
      "do": "drag",
      "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "m",
+    "shells": [
+     "m",
+     {
+      "name": "m"
+     },
+     "c"
+    ],
+    "place": "park",
+    "friend": "bear"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says mmm is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -304,9 +304,9 @@
     "ask": "sound",
     "target": "d",
     "cards": [
-     "d",
      "c",
-     "m"
+     "m",
+     "d"
     ],
     "place": "park",
     "friend": "bear"
@@ -316,7 +316,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -326,7 +326,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -356,8 +356,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "d",
-       "m"
+       "m",
+       "d"
       ],
       "show": "d"
      },
@@ -369,7 +369,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -379,7 +379,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",

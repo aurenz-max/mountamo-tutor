@@ -20,9 +20,9 @@
     "ask": "sound",
     "target": "u",
     "shells": [
-     "l",
      "f",
-     "u"
+     "u",
+     "l"
     ],
     "key": {
      "word": "umbrella",
@@ -32,12 +32,12 @@
     "place": "bedroom",
     "friend": "frog"
    },
-   "ask": "This letter says uuu, like umbrella. Bring the shell that says uuu.",
+   "ask": "This letter starts umbrella. Bring the shell that says the start of umbrella.",
    "goal": "The shell that says uuu is on the board.",
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -48,7 +48,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -56,7 +56,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -75,9 +75,9 @@
     "ask": "sound",
     "target": "l",
     "shells": [
-     "u",
      "l",
-     "f"
+     "f",
+     "u"
     ],
     "key": {
      "word": "lion",
@@ -92,7 +92,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -103,7 +103,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -111,7 +111,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -130,9 +130,9 @@
     "ask": "sound",
     "target": "f",
     "shells": [
-     "u",
      "l",
-     "f"
+     "f",
+     "u"
     ],
     "key": {
      "word": "fish",
@@ -144,58 +144,6 @@
    },
    "ask": "Listen for fff, like fish. Which shell makes it?",
    "goal": "The shell that says fff is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "u",
-    "shells": [
-     "f",
-     "u",
-     {
-      "name": "u"
-     }
-    ],
-    "place": "bedroom",
-    "friend": "frog"
-   },
-   "ask": "What sound does this letter make? Say it, or bring its shell.",
-   "goal": "The shell that says uuu is on the board.",
    "proof": [
     {
      "do": "drag",
@@ -219,6 +167,58 @@
     {
      "do": "drag",
      "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "u",
+    "shells": [
+     "u",
+     {
+      "name": "u"
+     },
+     "f"
+    ],
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says uuu is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -304,9 +304,9 @@
     "ask": "sound",
     "target": "l",
     "cards": [
-     "l",
      "f",
-     "u"
+     "u",
+     "l"
     ],
     "place": "bedroom",
     "friend": "frog"
@@ -316,7 +316,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -326,7 +326,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -356,8 +356,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "l",
-       "u"
+       "u",
+       "l"
       ],
       "show": "l"
      },
@@ -369,7 +369,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -379,7 +379,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",

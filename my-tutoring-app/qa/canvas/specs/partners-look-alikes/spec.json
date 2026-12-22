@@ -10,7 +10,7 @@
  "program": "../../programs/letter-friends.tsx",
  "polish": [
   "One new idea: the small one is the same shape. One pair a problem, and only this kind of pair in the whole canvas.",
-  "The capital is on the friend's card and its name is in the ask, so the only thing to find is the small shape."
+  "The capital is on the friend's card. The ask does not name it, because some of these letters get their names later."
  ],
  "problems": [
   {
@@ -27,7 +27,7 @@
     "place": "farm",
     "friend": "bear"
    },
-   "ask": "This is big S. Hop to small S.",
+   "ask": "Hop to the small letter that looks the same.",
    "goal": "The friend stands at the sign with small s.",
    "proof": [
     {
@@ -64,7 +64,7 @@
        "o"
       ]
      },
-     "ask": "Which small letter looks like big S?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -106,7 +106,7 @@
     "place": "farm",
     "friend": "bear"
    },
-   "ask": "Big O needs its small partner. Where is it?",
+   "ask": "Here is a big letter. Where is the small one like it?",
    "goal": "The friend stands at the sign with small o.",
    "proof": [
     {
@@ -143,7 +143,7 @@
        "o"
       ]
      },
-     "ask": "Which small letter looks like big O?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -185,7 +185,7 @@
     "place": "farm",
     "friend": "bear"
    },
-   "ask": "Where is the small C?",
+   "ask": "Which small letter has the same shape?",
    "goal": "The friend stands at the sign with small c.",
    "proof": [
     {
@@ -222,7 +222,7 @@
        "z"
       ]
      },
-     "ask": "Which small letter looks like big C?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -264,7 +264,7 @@
     "place": "farm",
     "friend": "bear"
    },
-   "ask": "Hop from big Z to small Z.",
+   "ask": "Find the small one that looks just like this.",
    "goal": "The friend stands at the sign with small z.",
    "proof": [
     {
@@ -301,7 +301,7 @@
        "z"
       ]
      },
-     "ask": "Which small letter looks like big Z?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -343,7 +343,7 @@
     "place": "farm",
     "friend": "bear"
    },
-   "ask": "One more! Find small X.",
+   "ask": "One more! Where is the same shape, but small?",
    "goal": "The friend stands at the sign with small x.",
    "proof": [
     {
@@ -380,7 +380,7 @@
        "s"
       ]
      },
-     "ask": "Which small letter looks like big X?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"

@@ -11,7 +11,7 @@
  "polish": [
   "One new idea: this short run of the alphabet, in order.",
   "Problems 1 to 3 ask what comes next at the end of the run, the way the song goes. Then a letter falls out of the middle.",
-  "Help hangs this part of the alphabet above the bug, from two letters before, to sing along."
+  "Help hangs this part of the alphabet above the bug, from two letters before it to a little after, to sing along."
  ],
  "problems": [
   {
@@ -26,9 +26,9 @@
      3
     ],
     "choices": [
-     "U",
-     "M",
-     "R"
+     "R",
+     "S",
+     "U"
     ]
    },
    "ask": "Sing the letters on the bug. What comes next?",
@@ -36,7 +36,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#card-2",
+     "target": "#card-0",
      "to": "#gap-3"
     },
     {
@@ -47,7 +47,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-0",
+     "target": "#card-1",
      "to": "#gap-3"
     },
     {
@@ -63,9 +63,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
-      "song": "MNOPQR"
+      "song": "MNOPQRST"
      },
      "demand": {
       "support": "partial",
@@ -77,10 +77,10 @@
      "when": "singing along did not help",
      "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": "MNOPQR",
+      "song": "MNOPQRST",
       "choices": [
        "R",
-       "U"
+       "S"
       ]
      },
      "demand": {
@@ -124,9 +124,9 @@
      3
     ],
     "choices": [
-     "N",
+     "V",
      "S",
-     "V"
+     "T"
     ]
    },
    "ask": "What letter comes next here?",
@@ -161,9 +161,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
-      "song": "NOPQRS"
+      "song": "NOPQRSTU"
      },
      "demand": {
       "support": "partial",
@@ -175,9 +175,9 @@
      "when": "singing along did not help",
      "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": "NOPQRS",
+      "song": "NOPQRSTU",
       "choices": [
-       "V",
+       "T",
        "S"
       ]
      },
@@ -222,9 +222,9 @@
      3
     ],
     "choices": [
-     "U",
+     "V",
      "X",
-     "P"
+     "U"
     ]
    },
    "ask": "Sing along. Which letter comes next?",
@@ -232,7 +232,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#card-0",
+     "target": "#card-2",
      "to": "#gap-3"
     },
     {
@@ -243,7 +243,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-1",
+     "target": "#card-0",
      "to": "#gap-3"
     },
     {
@@ -259,9 +259,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
-      "song": "PQRSTU"
+      "song": "PQRSTUVW"
      },
      "demand": {
       "support": "partial",
@@ -273,10 +273,10 @@
      "when": "singing along did not help",
      "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": "PQRSTU",
+      "song": "PQRSTUVW",
       "choices": [
        "U",
-       "X"
+       "V"
       ]
      },
      "demand": {
@@ -321,9 +321,9 @@
      2
     ],
     "choices": [
-     "V",
+     "S",
      "N",
-     "S"
+     "V"
     ]
    },
    "ask": "One letter fell off! Which one?",
@@ -331,7 +331,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#card-2",
+     "target": "#card-0",
      "to": "#gap-2"
     },
     {
@@ -342,7 +342,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-0",
+     "target": "#card-2",
      "to": "#gap-2"
     },
     {
@@ -358,7 +358,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "song": "OPQRSTU"
      },
@@ -420,9 +420,9 @@
      1
     ],
     "choices": [
+     "L",
      "M",
-     "Q",
-     "L"
+     "Q"
     ]
    },
    "ask": "Which letter is missing now?",
@@ -430,7 +430,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#card-1",
+     "target": "#card-2",
      "to": "#gap-1"
     },
     {
@@ -441,7 +441,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-2",
+     "target": "#card-0",
      "to": "#gap-1"
     },
     {
@@ -457,7 +457,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "song": "NOPQRST"
      },

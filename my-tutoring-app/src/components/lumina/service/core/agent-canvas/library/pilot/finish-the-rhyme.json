@@ -28,16 +28,16 @@
     ],
     "pics": [
      [
-      "sock",
-      "🧦"
-     ],
-     [
       "cup",
       "🥤"
      ],
      [
       "hat",
       "🎩"
+     ],
+     [
+      "sock",
+      "🧦"
      ]
     ],
     "word": "hat",
@@ -62,7 +62,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#pic-2",
+     "target": "#pic-1",
      "to": "#gap"
     },
     {
@@ -73,7 +73,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -81,7 +81,7 @@
     },
     {
      "do": "drag",
-     "target": "#pic-0",
+     "target": "#pic-2",
      "to": "#gap"
     },
     {
@@ -92,27 +92,27 @@
    "scene": {
     "pictureInTheLine": "cat",
     "picturesBelow": [
-     "sock",
      "cup",
-     "hat"
+     "hat",
+     "sock"
     ],
     "inTheGap": "nothing"
    },
    "proofScene": {
     "pictureInTheLine": "cat",
     "picturesBelow": [
-     "sock",
      "cup",
-     "hat"
+     "hat",
+     "sock"
     ],
     "inTheGap": "hat"
    },
    "missScene": {
     "pictureInTheLine": "cat",
     "picturesBelow": [
-     "sock",
      "cup",
-     "hat"
+     "hat",
+     "sock"
     ],
     "inTheGap": "sock"
    },
@@ -157,16 +157,16 @@
       ],
       "pics": [
        [
-        "sock",
-        "🧦"
-       ],
-       [
         "cup",
         "🥤"
        ],
        [
         "hat",
         "🎩"
+       ],
+       [
+        "sock",
+        "🧦"
        ]
       ],
       "word": "hat",
@@ -190,7 +190,7 @@
      "proof": [
       {
        "do": "drag",
-       "target": "#pic-2",
+       "target": "#pic-1",
        "to": "#gap"
       },
       {
@@ -201,7 +201,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-0"
+       "target": "#pic-2"
       },
       {
        "do": "wait",
@@ -209,7 +209,7 @@
       },
       {
        "do": "drag",
-       "target": "#pic-0",
+       "target": "#pic-2",
        "to": "#gap"
       },
       {
@@ -220,27 +220,27 @@
      "scene": {
       "pictureInTheLine": "cat",
       "picturesBelow": [
-       "sock",
        "cup",
-       "hat"
+       "hat",
+       "sock"
       ],
       "inTheGap": "nothing"
      },
      "proofScene": {
       "pictureInTheLine": "cat",
       "picturesBelow": [
-       "sock",
        "cup",
-       "hat"
+       "hat",
+       "sock"
       ],
       "inTheGap": "hat"
      },
      "missScene": {
       "pictureInTheLine": "cat",
       "picturesBelow": [
-       "sock",
        "cup",
-       "hat"
+       "hat",
+       "sock"
       ],
       "inTheGap": "sock"
      },
@@ -379,16 +379,16 @@
     ],
     "pics": [
      [
+      "hat",
+      "🎩"
+     ],
+     [
       "bag",
       "👜"
      ],
      [
       "key",
       "🔑"
-     ],
-     [
-      "hat",
-      "🎩"
      ]
     ],
     "word": "key",
@@ -413,7 +413,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#pic-1",
+     "target": "#pic-2",
      "to": "#gap"
     },
     {
@@ -424,7 +424,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -432,7 +432,7 @@
     },
     {
      "do": "drag",
-     "target": "#pic-2",
+     "target": "#pic-0",
      "to": "#gap"
     },
     {
@@ -443,27 +443,27 @@
    "scene": {
     "pictureInTheLine": "bee",
     "picturesBelow": [
+     "hat",
      "bag",
-     "key",
-     "hat"
+     "key"
     ],
     "inTheGap": "nothing"
    },
    "proofScene": {
     "pictureInTheLine": "bee",
     "picturesBelow": [
+     "hat",
      "bag",
-     "key",
-     "hat"
+     "key"
     ],
     "inTheGap": "key"
    },
    "missScene": {
     "pictureInTheLine": "bee",
     "picturesBelow": [
+     "hat",
      "bag",
-     "key",
-     "hat"
+     "key"
     ],
     "inTheGap": "hat"
    },
@@ -508,16 +508,16 @@
       ],
       "pics": [
        [
+        "hat",
+        "🎩"
+       ],
+       [
         "bag",
         "👜"
        ],
        [
         "key",
         "🔑"
-       ],
-       [
-        "hat",
-        "🎩"
        ]
       ],
       "word": "key",
@@ -541,7 +541,7 @@
      "proof": [
       {
        "do": "drag",
-       "target": "#pic-1",
+       "target": "#pic-2",
        "to": "#gap"
       },
       {
@@ -552,7 +552,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-2"
+       "target": "#pic-0"
       },
       {
        "do": "wait",
@@ -560,7 +560,7 @@
       },
       {
        "do": "drag",
-       "target": "#pic-2",
+       "target": "#pic-0",
        "to": "#gap"
       },
       {
@@ -571,27 +571,27 @@
      "scene": {
       "pictureInTheLine": "bee",
       "picturesBelow": [
+       "hat",
        "bag",
-       "key",
-       "hat"
+       "key"
       ],
       "inTheGap": "nothing"
      },
      "proofScene": {
       "pictureInTheLine": "bee",
       "picturesBelow": [
+       "hat",
        "bag",
-       "key",
-       "hat"
+       "key"
       ],
       "inTheGap": "key"
      },
      "missScene": {
       "pictureInTheLine": "bee",
       "picturesBelow": [
+       "hat",
        "bag",
-       "key",
-       "hat"
+       "key"
       ],
       "inTheGap": "hat"
      },
@@ -734,12 +734,12 @@
       "⛵"
      ],
      [
-      "car",
-      "🚗"
-     ],
-     [
       "bus",
       "🚌"
+     ],
+     [
+      "car",
+      "🚗"
      ]
     ],
     "word": "boat",
@@ -775,7 +775,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -783,7 +783,7 @@
     },
     {
      "do": "drag",
-     "target": "#pic-1",
+     "target": "#pic-2",
      "to": "#gap"
     },
     {
@@ -795,8 +795,8 @@
     "pictureInTheLine": "goat",
     "picturesBelow": [
      "boat",
-     "car",
-     "bus"
+     "bus",
+     "car"
     ],
     "inTheGap": "nothing"
    },
@@ -804,8 +804,8 @@
     "pictureInTheLine": "goat",
     "picturesBelow": [
      "boat",
-     "car",
-     "bus"
+     "bus",
+     "car"
     ],
     "inTheGap": "boat"
    },
@@ -813,8 +813,8 @@
     "pictureInTheLine": "goat",
     "picturesBelow": [
      "boat",
-     "car",
-     "bus"
+     "bus",
+     "car"
     ],
     "inTheGap": "car"
    },
@@ -864,12 +864,12 @@
         "⛵"
        ],
        [
-        "car",
-        "🚗"
-       ],
-       [
         "bus",
         "🚌"
+       ],
+       [
+        "car",
+        "🚗"
        ]
       ],
       "word": "boat",
@@ -904,7 +904,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-1"
+       "target": "#pic-2"
       },
       {
        "do": "wait",
@@ -912,7 +912,7 @@
       },
       {
        "do": "drag",
-       "target": "#pic-1",
+       "target": "#pic-2",
        "to": "#gap"
       },
       {
@@ -924,8 +924,8 @@
       "pictureInTheLine": "goat",
       "picturesBelow": [
        "boat",
-       "car",
-       "bus"
+       "bus",
+       "car"
       ],
       "inTheGap": "nothing"
      },
@@ -933,8 +933,8 @@
       "pictureInTheLine": "goat",
       "picturesBelow": [
        "boat",
-       "car",
-       "bus"
+       "bus",
+       "car"
       ],
       "inTheGap": "boat"
      },
@@ -942,8 +942,8 @@
       "pictureInTheLine": "goat",
       "picturesBelow": [
        "boat",
-       "car",
-       "bus"
+       "bus",
+       "car"
       ],
       "inTheGap": "car"
      },

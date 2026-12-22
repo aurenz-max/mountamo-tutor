@@ -3,7 +3,8 @@ function Display({ params, lumina }) {
   // its picture, or reads it out loud. Nothing says a picture's name, so the print is the only clue.
   // params.text: what the tag says. params.pics: 3 of { id, art: ['🐱'] | ['🐱', '📦'], how: 'on' | 'in' | 'and' }; id is what
   // the picture shows, in the tag's own words. params.wrong: [{ says, because }] for a tag of several words.
-  // params.dots: a help. 'letters': a tap on each letter says its sound. 'words': a tap on a word says it.
+  // params.dots: a help. 'letters': a tap on each letter says its sound. 'words': a tap on a word known at a glance says it, and a tap on
+  // any other word says it slowly, sound by sound, so the child still joins it.
   // params.book: true draws the pictures as pages of a little book. params.page: its page number.
   const W = 680, H = 450, text = String(params.text || 'cat'), one = !/\s/.test(text);
   const pics = (Array.isArray(params.pics) && params.pics.length ? params.pics : [{ id: 'cat', art: ['🐱'] }, { id: 'hat', art: ['🎩'] }, { id: 'cup', art: ['🥤'] }]).slice(0, 3);
@@ -32,11 +33,13 @@ function Display({ params, lumina }) {
   const size = one ? Math.min(92, 330 / Math.max(3, bits.length)) : Math.min(48, 480 / longest), half = long ? 74 : 58;
   const wide = one ? Math.max(210, bits.length * size * 0.8 + 90) : longest * size + 100;
   const adv = one ? size * 0.8 : 0, spots = one ? bits.map((_, i) => ({ c: (i - (bits.length - 1) / 2) * adv, w: adv, y: 0 })) : lines.flatMap((line, k) => { let x = -lineEm(line) * size / 2; return line.map(b => { const w = em(b) * size, c = x + w / 2; x += w + GAP * size; return { c, w, y: long ? (k ? 30 : -38) : 0 }; }); });
-  const sayBit = i => { setTap(t => ({ id: 'dot-' + i, n: t.n + 1 })); lumina.say(one ? { sound: bits[i].toLowerCase() } : bits[i].replace(/[^A-Za-z]/g, '')); };
+  const KNOWN = new Set('i see the my go to can we like is it in you and a'.split(' '));
+  const sayBit = i => { setTap(t => ({ id: 'dot-' + i, n: t.n + 1 })); const b = bits[i].replace(/[^A-Za-z]/g, ''); lumina.say(one ? { sound: b.toLowerCase() } : KNOWN.has(b.toLowerCase()) ? b : { slow: b.toLowerCase() }); };
   const picture = p => { const a = p.art || ['❓'], T = (e, x, y, s) => <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</text>;
     if (a.length === 1) return T(a[0], 0, 0, 112);
-    if (p.how === 'on') return <>{T(a[1], 0, 40, 84)}{T(a[0], 0, -26, 70)}</>;
-    if (p.how === 'in') return <>{T(a[0], 0, -26, 74)}<g style={{ pointerEvents: 'none' }}><path d="M -56 2 H 56 L 48 68 H -48 Z" fill="#c2843f" stroke="#5b3410" strokeWidth="4" /><path d="M -56 2 H 56 L 48 68 H -48 Z" fill={Art.fill.shade} /></g></>;
+    if (p.how === 'on') return <>{T(a[1], 0, 38, 84)}{T(a[0], 0, a[1] === '🛏️' ? 2 : -14, 70)}</>;
+    if (p.how === 'in') return <>{T(a[0], 0, -26, 74)}<g style={{ pointerEvents: 'none' }}><path d="M -56 2 H 56 L 48 68 H -48 Z" fill="#c89b66" stroke="#8a5a2b" strokeWidth="4" /><path d="M -9 3 H 9 V 34 H -9 Z" fill="#ecd9b0" /><path d="M -56 2 H 56 L 48 68 H -48 Z" fill={Art.fill.shade} /></g></>;
+    if (a.length > 2 && p.how === 'to') return <>{T(a[0], -44, -34, 72)}{T(a[1], 44, -34, 72)}{T(a[2], 0, 40, 76)}</>;
     if (a.length > 2) return <>{T(a[0], -44, 34, 68)}{T(a[1], 44, 34, 68)}{T(a[2], 0, -42, 64)}</>;
     return <>{a.map((e, i) => <g key={i}>{T(e, (i - (a.length - 1) / 2) * (a.length > 2 ? 60 : 78), 2, a.length > 2 ? 46 : 74)}</g>)}</>; };
   const home = { x: 340, y: long ? 340 : 356 }, at = drag ? { x: drag.x, y: drag.y } : on !== null ? { x: Math.max(wide * 0.36 + 8, Math.min(W - wide * 0.36 - 8, px(on))), y: PY + 118 } : home, scale = drag ? 0.9 : on !== null ? 0.72 : 1;

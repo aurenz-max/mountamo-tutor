@@ -654,18 +654,18 @@
     "mode": "same",
     "pics": [
      [
-      "bear",
-      "🐻"
+      "moon",
+      "🌙"
      ],
      [
-      "chair",
-      "🪑"
+      "spoon",
+      "🥄"
      ]
     ],
     "rhyme": true,
     "place": "park"
    },
-   "ask": "Bear and chair. Do they rhyme? Yes: Bunny. No: Bear.",
+   "ask": "Moon and spoon. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bunny nods: the two words rhyme.",
    "proof": [
     {
@@ -689,22 +689,22 @@
    ],
    "scene": {
     "pictures": [
-     "bear",
-     "chair"
+     "moon",
+     "spoon"
     ],
     "friendTapped": "nobody"
    },
    "proofScene": {
     "pictures": [
-     "bear",
-     "chair"
+     "moon",
+     "spoon"
     ],
     "friendTapped": "Bunny, who nods"
    },
    "missScene": {
     "pictures": [
-     "bear",
-     "chair"
+     "moon",
+     "spoon"
     ],
     "friendTapped": "Bear, who shakes his head"
    },
@@ -736,17 +736,17 @@
       "mode": "same",
       "pics": [
        [
-        "bear",
-        "🐻"
+        "moon",
+        "🌙"
        ],
        [
-        "chair",
-        "🪑"
+        "spoon",
+        "🥄"
        ]
       ],
       "rhyme": true,
       "place": "park",
-      "ends": "air air"
+      "ends": "oon oon"
      },
      "proof": [
       {
@@ -770,22 +770,22 @@
      ],
      "scene": {
       "pictures": [
-       "bear",
-       "chair"
+       "moon",
+       "spoon"
       ],
       "friendTapped": "nobody"
      },
      "proofScene": {
       "pictures": [
-       "bear",
-       "chair"
+       "moon",
+       "spoon"
       ],
       "friendTapped": "Bunny, who nods"
      },
      "missScene": {
       "pictures": [
-       "bear",
-       "chair"
+       "moon",
+       "spoon"
       ],
       "friendTapped": "Bear, who shakes his head"
      },

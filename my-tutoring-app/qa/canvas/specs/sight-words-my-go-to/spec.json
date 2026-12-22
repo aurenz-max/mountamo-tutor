@@ -18,9 +18,9 @@
     "ask": "word",
     "target": "my",
     "cards": [
-     "go",
      "to",
-     "my"
+     "my",
+     "go"
     ],
     "show": "my",
     "place": "park",
@@ -28,47 +28,6 @@
    },
    "ask": "This word is \"my\". Hop to the same word.",
    "goal": "The friend stands at the sign with my.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#post-2"
-    },
-    {
-     "do": "wait",
-     "ms": 800
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#post-0"
-    },
-    {
-     "do": "wait",
-     "ms": 800
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "find",
-    "ask": "word",
-    "target": "go",
-    "cards": [
-     "my",
-     "go",
-     "to"
-    ],
-    "show": "go",
-    "place": "park",
-    "friend": "bear"
-   },
-   "ask": "Here is the word \"go\". Where is another one?",
-   "goal": "The friend stands at the sign with go.",
    "proof": [
     {
      "do": "click",
@@ -98,21 +57,22 @@
    "params": {
     "mode": "find",
     "ask": "word",
-    "target": "to",
+    "target": "go",
     "cards": [
-     "my",
      "go",
-     "to"
+     "to",
+     "my"
     ],
+    "show": "go",
     "place": "park",
     "friend": "bear"
    },
-   "ask": "The new word is \"to\". Hop to \"to\"!",
-   "goal": "The friend stands at the sign with to.",
+   "ask": "Here is the word \"go\". Where is another one?",
+   "goal": "The friend stands at the sign with go.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -122,7 +82,47 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "to",
+    "cards": [
+     "go",
+     "to",
+     "my"
+    ],
+    "place": "park",
+    "friend": "bear"
+   },
+   "ask": "The new word is \"to\", like go to bed. Find that word.",
+   "goal": "The friend stands at the sign with to.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -154,9 +154,9 @@
     "ask": "word",
     "target": "go",
     "shells": [
-     "go",
      "to",
-     "my"
+     "my",
+     "go"
     ],
     "place": "park",
     "friend": "bear"
@@ -166,7 +166,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -177,7 +177,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -185,7 +185,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -263,9 +263,9 @@
     "ask": "word",
     "target": "my",
     "cards": [
-     "go",
      "to",
-     "my"
+     "my",
+     "go"
     ],
     "place": "park",
     "friend": "bear"
@@ -275,7 +275,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -285,7 +285,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -315,8 +315,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "to",
-       "my"
+       "my",
+       "go"
       ],
       "show": "my"
      },
@@ -328,7 +328,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -338,7 +338,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",

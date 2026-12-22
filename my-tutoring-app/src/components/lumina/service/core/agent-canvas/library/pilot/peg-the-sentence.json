@@ -427,6 +427,7 @@
      1
     ],
     "art": [
+     "👀",
      "🐱"
     ],
     "place": "farm",
@@ -588,6 +589,7 @@
        1
       ],
       "art": [
+       "👀",
        "🐱"
       ],
       "place": "farm",
@@ -744,6 +746,7 @@
        1
       ],
       "art": [
+       "👀",
        "🐱"
       ],
       "place": "farm",
@@ -1343,7 +1346,7 @@
      "👧",
      "☀️"
     ],
-    "place": "snow",
+    "place": "garden",
     "wrong": [
      {
       "says": "the sun see we",
@@ -1507,7 +1510,7 @@
        "👧",
        "☀️"
       ],
-      "place": "snow",
+      "place": "garden",
       "wrong": [
        {
         "says": "the sun see we",
@@ -1666,7 +1669,7 @@
        "👧",
        "☀️"
       ],
-      "place": "snow",
+      "place": "garden",
       "wrong": [
        {
         "says": "the sun see we",
@@ -1821,7 +1824,7 @@
      }
     ]
    },
-   "ask": "One more line. Make it a sentence.",
+   "ask": "One more line. Peg the words in order.",
    "goal": "The line reads: We go to bed.",
    "proof": [
     {

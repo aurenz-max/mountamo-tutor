@@ -10,7 +10,7 @@
  "program": "../../programs/trace-letters.tsx",
  "polish": [
   "One new idea: down, up and over a hump. The letters in this canvas are all made that way, one a problem.",
-  "The last problem has only a thin line to follow for two of them.",
+  "One problem has only a thin line to follow, for two letters traced before it.",
   "Stroke order and direction are the ones of Trace Every Letter, whose program this is."
  ],
  "problems": [

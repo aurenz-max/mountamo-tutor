@@ -24,9 +24,9 @@
      "emoji": "⛺"
     },
     "shells": [
-     "m",
      "s",
-     "t"
+     "t",
+     "m"
     ],
     "place": "beach"
    },
@@ -35,7 +35,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -46,7 +46,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -54,7 +54,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -138,9 +138,9 @@
      "emoji": "🐷"
     },
     "shells": [
-     "g",
      "p",
-     "s"
+     "s",
+     "g"
     ],
     "place": "beach"
    },
@@ -149,7 +149,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -160,7 +160,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -168,7 +168,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -252,9 +252,9 @@
      "emoji": "🐶"
     },
     "shells": [
-     "d",
      "m",
-     "p"
+     "p",
+     "d"
     ],
     "place": "beach"
    },
@@ -263,7 +263,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -274,7 +274,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -282,7 +282,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -366,9 +366,9 @@
      "emoji": "🦇"
     },
     "shells": [
-     "t",
      "m",
-     "b"
+     "b",
+     "t"
     ],
     "place": "beach"
    },
@@ -377,7 +377,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -388,7 +388,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -396,7 +396,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -480,9 +480,9 @@
      "emoji": "🐐"
     },
     "shells": [
-     "m",
      "g",
-     "t"
+     "t",
+     "m"
     ],
     "place": "beach"
    },
@@ -491,7 +491,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -502,7 +502,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -510,7 +510,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {

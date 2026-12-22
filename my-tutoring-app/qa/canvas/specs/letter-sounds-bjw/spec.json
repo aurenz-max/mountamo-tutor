@@ -20,9 +20,9 @@
     "ask": "sound",
     "target": "b",
     "shells": [
+     "b",
      "j",
-     "w",
-     "b"
+     "w"
     ],
     "key": {
      "word": "bat",
@@ -33,168 +33,6 @@
     "friend": "bunny"
    },
    "ask": "This letter says /b/, like bat. Bring the shell that says /b/.",
-   "goal": "The shell that says /b/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "j",
-    "shells": [
-     "b",
-     "j",
-     "w"
-    ],
-    "key": {
-     "word": "juice",
-     "emoji": "🧃"
-    },
-    "told": true,
-    "place": "space",
-    "friend": "bunny"
-   },
-   "ask": "This one says /j/, like juice. Which shell says it?",
-   "goal": "The shell that says /j/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-1",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-2"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "w",
-    "shells": [
-     "b",
-     "j",
-     "w"
-    ],
-    "key": {
-     "word": "web",
-     "emoji": "🕸️"
-    },
-    "told": true,
-    "place": "space",
-    "friend": "bunny"
-   },
-   "ask": "Listen for /w/, like web. Which shell makes it?",
-   "goal": "The shell that says /w/ is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "b",
-    "shells": [
-     "b",
-     {
-      "name": "b"
-     },
-     "w"
-    ],
-    "place": "space",
-    "friend": "bunny"
-   },
-   "ask": "What sound does this letter make? Say it, or bring its shell.",
    "goal": "The shell that says /b/ is on the board.",
    "proof": [
     {
@@ -219,6 +57,168 @@
     {
      "do": "drag",
      "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "j",
+    "shells": [
+     "w",
+     "b",
+     "j"
+    ],
+    "key": {
+     "word": "juice",
+     "emoji": "🧃"
+    },
+    "told": true,
+    "place": "space",
+    "friend": "bunny"
+   },
+   "ask": "This one says /j/, like juice. Which shell says it?",
+   "goal": "The shell that says /j/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "w",
+    "shells": [
+     "w",
+     "b",
+     "j"
+    ],
+    "key": {
+     "word": "web",
+     "emoji": "🕸️"
+    },
+    "told": true,
+    "place": "space",
+    "friend": "bunny"
+   },
+   "ask": "Listen for /w/, like web. Which shell makes it?",
+   "goal": "The shell that says /w/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "b",
+    "shells": [
+     "w",
+     "b",
+     {
+      "name": "b"
+     }
+    ],
+    "place": "space",
+    "friend": "bunny"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says /b/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -304,9 +304,9 @@
     "ask": "sound",
     "target": "j",
     "cards": [
+     "j",
      "w",
-     "b",
-     "j"
+     "b"
     ],
     "place": "space",
     "friend": "bunny"
@@ -316,7 +316,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -326,7 +326,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -356,8 +356,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "b",
-       "j"
+       "j",
+       "b"
       ],
       "show": "j"
      },
@@ -369,7 +369,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -379,7 +379,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",

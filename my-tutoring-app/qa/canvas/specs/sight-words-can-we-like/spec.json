@@ -18,9 +18,9 @@
     "ask": "word",
     "target": "can",
     "cards": [
+     "can",
      "we",
-     "like",
-     "can"
+     "like"
     ],
     "show": "can",
     "place": "forest",
@@ -31,7 +31,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -41,7 +41,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -59,9 +59,9 @@
     "ask": "word",
     "target": "we",
     "cards": [
+     "like",
      "can",
-     "we",
-     "like"
+     "we"
     ],
     "show": "we",
     "place": "forest",
@@ -72,7 +72,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -82,7 +82,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -100,19 +100,19 @@
     "ask": "word",
     "target": "like",
     "cards": [
+     "like",
      "can",
-     "we",
-     "like"
+     "we"
     ],
     "place": "forest",
     "friend": "cat"
    },
-   "ask": "The new word is \"like\". Hop to \"like\"!",
+   "ask": "The new word is \"like\", like I like you. Find that word.",
    "goal": "The friend stands at the sign with like.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -122,7 +122,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -154,9 +154,9 @@
     "ask": "word",
     "target": "we",
     "shells": [
+     "we",
      "like",
-     "can",
-     "we"
+     "can"
     ],
     "place": "forest",
     "friend": "cat"
@@ -166,7 +166,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -177,7 +177,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -185,7 +185,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -263,9 +263,9 @@
     "ask": "word",
     "target": "can",
     "cards": [
+     "we",
      "like",
-     "can",
-     "we"
+     "can"
     ],
     "place": "forest",
     "friend": "cat"
@@ -275,7 +275,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -285,7 +285,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -315,8 +315,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "can",
-       "we"
+       "like",
+       "can"
       ],
       "show": "can"
      },
@@ -328,7 +328,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -338,7 +338,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",

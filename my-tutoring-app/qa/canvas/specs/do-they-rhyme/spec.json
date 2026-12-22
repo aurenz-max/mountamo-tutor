@@ -247,18 +247,18 @@
     "mode": "same",
     "pics": [
      [
-      "bear",
-      "🐻"
+      "moon",
+      "🌙"
      ],
      [
-      "chair",
-      "🪑"
+      "spoon",
+      "🥄"
      ]
     ],
     "rhyme": true,
     "place": "park"
    },
-   "ask": "Bear and chair. Do they rhyme? Yes: Bunny. No: Bear.",
+   "ask": "Moon and spoon. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bunny nods: the two words rhyme.",
    "proof": [
     {
@@ -290,7 +290,7 @@
      "when": "the learner is wrong or not sure",
      "says": "Owl says only the ends of the words. Tap Owl, and listen if they sound the same.",
      "params": {
-      "ends": "air air"
+      "ends": "oon oon"
      },
      "demand": {
       "support": "partial",

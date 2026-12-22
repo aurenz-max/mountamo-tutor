@@ -10,7 +10,7 @@
  "program": "../../programs/read-the-tag.tsx",
  "polish": [
   "One new idea: x says two sounds, ks, at the end of a word. Everything else in these words was read before.",
-  "The first ask says the sound of x; the tag is a different word.",
+  "The first ask says the sound of x. In problem 3 the other picture starts the same (ant), so the x has to be read.",
   "x has a name canvas and no sound canvas of its own, because children meet it at the end of words."
  ],
  "problems": [
@@ -19,15 +19,15 @@
     "text": "box",
     "pics": [
      {
-      "id": "bed",
-      "art": [
-       "🛏️"
-      ]
-     },
-     {
       "id": "cat",
       "art": [
        "🐱"
+      ]
+     },
+     {
+      "id": "bed",
+      "art": [
+       "🛏️"
       ]
      },
      {
@@ -39,7 +39,7 @@
     ],
     "place": "room"
    },
-   "ask": "X at the end says ks, like fox. Read this tag.",
+   "ask": "X at the end says ks. Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the box.",
    "proof": [
     {
@@ -56,7 +56,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-0"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -136,6 +136,12 @@
     "text": "six",
     "pics": [
      {
+      "id": "sun",
+      "art": [
+       "☀️"
+      ]
+     },
+     {
       "id": "dog",
       "art": [
        "🐶"
@@ -146,23 +152,17 @@
       "art": [
        "6️⃣"
       ]
-     },
-     {
-      "id": "sun",
-      "art": [
-       "☀️"
-      ]
      }
     ],
     "place": "bedroom"
    },
-   "ask": "Look at the end. What does this tag say?",
+   "ask": "Look at the end. Which picture does this tag name?",
    "goal": "The tag is on the picture of the six.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-2"
     },
     {
      "do": "wait",
@@ -173,7 +173,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -250,18 +250,12 @@
   },
   {
    "params": {
-    "text": "fox",
+    "text": "ax",
     "pics": [
      {
-      "id": "fox",
+      "id": "ax",
       "art": [
-       "🦊"
-      ]
-     },
-     {
-      "id": "dog",
-      "art": [
-       "🐶"
+       "🪓"
       ]
      },
      {
@@ -269,12 +263,18 @@
       "art": [
        "🐱"
       ]
+     },
+     {
+      "id": "ant",
+      "art": [
+       "🐜"
+      ]
      }
     ],
     "place": "kitchen"
    },
-   "ask": "Here is another x. What word is it?",
-   "goal": "The tag is on the picture of the fox.",
+   "ask": "Only two letters! Read them. Which picture is it?",
+   "goal": "The tag is on the picture of the ax.",
    "proof": [
     {
      "do": "drag",
@@ -290,7 +290,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-2"
     },
     {
      "do": "wait",
@@ -322,9 +322,9 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "fox",
+        "id": "ax",
         "art": [
-         "🦊"
+         "🪓"
         ]
        },
        {
@@ -367,8 +367,14 @@
   },
   {
    "params": {
-    "text": "box",
+    "text": "fox",
     "pics": [
+     {
+      "id": "box",
+      "art": [
+       "📦"
+      ]
+     },
      {
       "id": "fox",
       "art": [
@@ -376,27 +382,21 @@
       ]
      },
      {
-      "id": "hen",
+      "id": "fish",
       "art": [
-       "🐔"
-      ]
-     },
-     {
-      "id": "box",
-      "art": [
-       "📦"
+       "🐟"
       ]
      }
     ],
     "place": "room"
    },
-   "ask": "Look at the first letter too. What does it say?",
-   "goal": "The tag is on the picture of the box.",
+   "ask": "Look at the first letter too. Find its picture.",
+   "goal": "The tag is on the picture of the fox.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -439,15 +439,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "hen",
+        "id": "fish",
         "art": [
-         "🐔"
+         "🐟"
         ]
        },
        {
-        "id": "box",
+        "id": "fox",
         "art": [
-         "📦"
+         "🦊"
         ]
        }
       ]
@@ -492,6 +492,6 @@
    "place"
   ],
   "mechanism": "x says ks at the end",
-  "summary": "Reading words with x: the child learns that x says ks at the end of a word, and reads box, fox and six."
+  "summary": "Reading words with x: the child learns that x says ks at the end of a word, and reads box, six and ax."
  }
 }

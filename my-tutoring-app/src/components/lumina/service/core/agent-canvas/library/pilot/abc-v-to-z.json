@@ -32,7 +32,7 @@
     ],
     "choices": [
      "Y",
-     "Q",
+     "W",
      "V"
     ]
    },
@@ -52,7 +52,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-0",
+     "target": "#card-1",
      "to": "#gap-3"
     },
     {
@@ -64,7 +64,7 @@
     "onTheCaterpillar": "S, T, U, an empty place",
     "onTheLeaf": [
      "Y",
-     "Q",
+     "W",
      "V"
     ]
    },
@@ -72,13 +72,13 @@
     "onTheCaterpillar": "S, T, U, V",
     "onTheLeaf": [
      "Y",
-     "Q"
+     "W"
     ]
    },
    "missScene": {
-    "onTheCaterpillar": "S, T, U, Y",
+    "onTheCaterpillar": "S, T, U, W",
     "onTheLeaf": [
-     "Q",
+     "Y",
      "V"
     ]
    },
@@ -104,7 +104,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "letters": [
        "S",
@@ -117,10 +117,10 @@
       ],
       "choices": [
        "Y",
-       "Q",
+       "W",
        "V"
       ],
-      "song": "QRSTUV"
+      "song": "QRSTUVWX"
      },
      "proof": [
       {
@@ -136,7 +136,7 @@
      "miss": [
       {
        "do": "drag",
-       "target": "#card-0",
+       "target": "#card-1",
        "to": "#gap-3"
       },
       {
@@ -148,7 +148,7 @@
       "onTheCaterpillar": "S, T, U, an empty place",
       "onTheLeaf": [
        "Y",
-       "Q",
+       "W",
        "V"
       ]
      },
@@ -156,13 +156,13 @@
       "onTheCaterpillar": "S, T, U, V",
       "onTheLeaf": [
        "Y",
-       "Q"
+       "W"
       ]
      },
      "missScene": {
-      "onTheCaterpillar": "S, T, U, Y",
+      "onTheCaterpillar": "S, T, U, W",
       "onTheLeaf": [
-       "Q",
+       "Y",
        "V"
       ]
      },
@@ -197,9 +197,9 @@
       ],
       "choices": [
        "V",
-       "Y"
+       "W"
       ],
-      "song": "QRSTUV"
+      "song": "QRSTUVWX"
      },
      "proof": [
       {
@@ -227,17 +227,17 @@
       "onTheCaterpillar": "S, T, U, an empty place",
       "onTheLeaf": [
        "V",
-       "Y"
+       "W"
       ]
      },
      "proofScene": {
       "onTheCaterpillar": "S, T, U, V",
       "onTheLeaf": [
-       "Y"
+       "W"
       ]
      },
      "missScene": {
-      "onTheCaterpillar": "S, T, U, Y",
+      "onTheCaterpillar": "S, T, U, W",
       "onTheLeaf": [
        "V"
       ]
@@ -269,7 +269,7 @@
      3
     ],
     "choices": [
-     "R",
+     "X",
      "W",
      "Z"
     ]
@@ -290,7 +290,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-2",
+     "target": "#card-0",
      "to": "#gap-3"
     },
     {
@@ -301,7 +301,7 @@
    "scene": {
     "onTheCaterpillar": "T, U, V, an empty place",
     "onTheLeaf": [
-     "R",
+     "X",
      "W",
      "Z"
     ]
@@ -309,15 +309,15 @@
    "proofScene": {
     "onTheCaterpillar": "T, U, V, W",
     "onTheLeaf": [
-     "R",
+     "X",
      "Z"
     ]
    },
    "missScene": {
-    "onTheCaterpillar": "T, U, V, Z",
+    "onTheCaterpillar": "T, U, V, X",
     "onTheLeaf": [
-     "R",
-     "W"
+     "W",
+     "Z"
     ]
    },
    "spoken": {
@@ -342,7 +342,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "letters": [
        "T",
@@ -354,11 +354,11 @@
        3
       ],
       "choices": [
-       "R",
+       "X",
        "W",
        "Z"
       ],
-      "song": "RSTUVW"
+      "song": "RSTUVWXY"
      },
      "proof": [
       {
@@ -374,7 +374,7 @@
      "miss": [
       {
        "do": "drag",
-       "target": "#card-2",
+       "target": "#card-0",
        "to": "#gap-3"
       },
       {
@@ -385,7 +385,7 @@
      "scene": {
       "onTheCaterpillar": "T, U, V, an empty place",
       "onTheLeaf": [
-       "R",
+       "X",
        "W",
        "Z"
       ]
@@ -393,15 +393,15 @@
      "proofScene": {
       "onTheCaterpillar": "T, U, V, W",
       "onTheLeaf": [
-       "R",
+       "X",
        "Z"
       ]
      },
      "missScene": {
-      "onTheCaterpillar": "T, U, V, Z",
+      "onTheCaterpillar": "T, U, V, X",
       "onTheLeaf": [
-       "R",
-       "W"
+       "W",
+       "Z"
       ]
      },
      "spoken": {
@@ -434,10 +434,10 @@
        3
       ],
       "choices": [
-       "Z",
+       "X",
        "W"
       ],
-      "song": "RSTUVW"
+      "song": "RSTUVWXY"
      },
      "proof": [
       {
@@ -464,18 +464,18 @@
      "scene": {
       "onTheCaterpillar": "T, U, V, an empty place",
       "onTheLeaf": [
-       "Z",
+       "X",
        "W"
       ]
      },
      "proofScene": {
       "onTheCaterpillar": "T, U, V, W",
       "onTheLeaf": [
-       "Z"
+       "X"
       ]
      },
      "missScene": {
-      "onTheCaterpillar": "T, U, V, Z",
+      "onTheCaterpillar": "T, U, V, X",
       "onTheLeaf": [
        "W"
       ]
@@ -509,7 +509,7 @@
     "choices": [
      "Z",
      "C",
-     "U"
+     "A"
     ]
    },
    "ask": "Sing along. Which letter comes next?",
@@ -528,7 +528,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#card-1",
+     "target": "#card-2",
      "to": "#gap-3"
     },
     {
@@ -541,21 +541,21 @@
     "onTheLeaf": [
      "Z",
      "C",
-     "U"
+     "A"
     ]
    },
    "proofScene": {
     "onTheCaterpillar": "W, X, Y, Z",
     "onTheLeaf": [
      "C",
-     "U"
+     "A"
     ]
    },
    "missScene": {
-    "onTheCaterpillar": "W, X, Y, C",
+    "onTheCaterpillar": "W, X, Y, A",
     "onTheLeaf": [
      "Z",
-     "U"
+     "C"
     ]
    },
    "spoken": {
@@ -580,7 +580,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "letters": [
        "W",
@@ -594,7 +594,7 @@
       "choices": [
        "Z",
        "C",
-       "U"
+       "A"
       ],
       "song": "UVWXYZ"
      },
@@ -612,7 +612,7 @@
      "miss": [
       {
        "do": "drag",
-       "target": "#card-1",
+       "target": "#card-2",
        "to": "#gap-3"
       },
       {
@@ -625,21 +625,21 @@
       "onTheLeaf": [
        "Z",
        "C",
-       "U"
+       "A"
       ]
      },
      "proofScene": {
       "onTheCaterpillar": "W, X, Y, Z",
       "onTheLeaf": [
        "C",
-       "U"
+       "A"
       ]
      },
      "missScene": {
-      "onTheCaterpillar": "W, X, Y, C",
+      "onTheCaterpillar": "W, X, Y, A",
       "onTheLeaf": [
        "Z",
-       "U"
+       "C"
       ]
      },
      "spoken": {
@@ -673,7 +673,7 @@
       ],
       "choices": [
        "Z",
-       "C"
+       "A"
       ],
       "song": "UVWXYZ"
      },
@@ -703,17 +703,17 @@
       "onTheCaterpillar": "W, X, Y, an empty place",
       "onTheLeaf": [
        "Z",
-       "C"
+       "A"
       ]
      },
      "proofScene": {
       "onTheCaterpillar": "W, X, Y, Z",
       "onTheLeaf": [
-       "C"
+       "A"
       ]
      },
      "missScene": {
-      "onTheCaterpillar": "W, X, Y, C",
+      "onTheCaterpillar": "W, X, Y, A",
       "onTheLeaf": [
        "Z"
       ]
@@ -820,7 +820,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "letters": [
        "V",
@@ -991,8 +991,8 @@
      1
     ],
     "choices": [
-     "L",
      "V",
+     "L",
      "Q"
     ]
    },
@@ -1001,7 +1001,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#card-1",
+     "target": "#card-0",
      "to": "#gap-1"
     },
     {
@@ -1023,8 +1023,8 @@
    "scene": {
     "onTheCaterpillar": "U, an empty place, W, X, Y",
     "onTheLeaf": [
-     "L",
      "V",
+     "L",
      "Q"
     ]
    },
@@ -1038,8 +1038,8 @@
    "missScene": {
     "onTheCaterpillar": "U, Q, W, X, Y",
     "onTheLeaf": [
-     "L",
-     "V"
+     "V",
+     "L"
     ]
    },
    "spoken": {
@@ -1065,7 +1065,7 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
      "params": {
       "letters": [
        "U",
@@ -1078,8 +1078,8 @@
        1
       ],
       "choices": [
-       "L",
        "V",
+       "L",
        "Q"
       ],
       "song": "STUVWXY"
@@ -1087,7 +1087,7 @@
      "proof": [
       {
        "do": "drag",
-       "target": "#card-1",
+       "target": "#card-0",
        "to": "#gap-1"
       },
       {
@@ -1109,8 +1109,8 @@
      "scene": {
       "onTheCaterpillar": "U, an empty place, W, X, Y",
       "onTheLeaf": [
-       "L",
        "V",
+       "L",
        "Q"
       ]
      },
@@ -1124,8 +1124,8 @@
      "missScene": {
       "onTheCaterpillar": "U, Q, W, X, Y",
       "onTheLeaf": [
-       "L",
-       "V"
+       "V",
+       "L"
       ]
      },
      "spoken": {
