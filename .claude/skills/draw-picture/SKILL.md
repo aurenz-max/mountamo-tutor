@@ -60,4 +60,20 @@ has to concentrate on. It holds still when the device asks for less motion.
 ## Limits
 
 An SVG may hold only its own shapes (no script, link or picture) and at most 180 KB zipped. The kit suits built and turned
-things. Animals and people need another method, which has not been worked out: do not force them out of boxes.
+things. Do not force an animal out of boxes; use the method below.
+
+## Animals
+
+`kit/flesh.mjs` builds the body and `kit/living.mjs` draws it, under the same light. Copy `specs/horse` (legs, hair), `specs/eagle`
+(feathers) or `specs/trout` (skin pattern, fins). `model.mjs` exports one `creature`; the commands and checks above stay the same.
+
+- **Bones first.** Look up the real joint heights and lengths, in metres. `tube` lays flesh along a bone, with a height and a width at
+  each station; add a tube for each muscle that shows. Tubes melt together over `k`, so a leg that swings stays joined.
+- `eye`, `lock` (hair), `sheet` (a feather or fin) and `loft` (a hoof, an ear) lie on top. `cut` takes away, for a nostril.
+- `paint(name, u, up, side, p, body, upper)` colours each spot. Give a material and how light it is; draw a mark on the skin as
+  `[skin, ['spot']]`. Keep real colours dark: the lamp lifts them.
+- **Move it as the animal moves.** `build(t)` poses the body at any moment and has to end where it began. Take the order of the feet, how
+  long each is down, and what folds with what from the real gait. Slow a fast beat down and say so in `moves`.
+- A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. It may be 420 KB zipped. If it is
+  over: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
+- People have not been tried.
