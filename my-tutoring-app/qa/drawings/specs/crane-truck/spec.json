@@ -1,0 +1,25 @@
+{
+ "id": "crane-truck",
+ "words": [
+  "crane",
+  "mobile crane",
+  "crane truck"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a yellow mobile crane with a long boom lifting a red steel beam on a hook, seen from its front left",
+ "about": "A truck with four axles stands on four legs. A turntable carries a cab and a boom of four sliding sections; a cable runs from its tip to a hook that holds a steel beam.",
+ "shows": [
+  "lifting",
+  "construction site",
+  "high and low",
+  "simple machines",
+  "machine parts"
+ ],
+ "moves": "it lifts the beam, swings it round and lowers it",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it lifts heavy things up high on a hook",
+  "stand_in": "🏗️"
+ }
+}

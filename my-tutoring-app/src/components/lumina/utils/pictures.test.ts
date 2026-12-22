@@ -47,6 +47,16 @@ it('uses one form for the whole set when one covers it', async () => {
   expect(set.state === 'pictures' && set.formOf('excavator')).toBe('cutout');
 });
 
+it('shows drawings still, and knows which of them can move', async () => {
+  LIBRARY.crane = { id: 'crane-drawing', drawing: file('c1'), moving: file('c2') };
+  LIBRARY.hammer = { id: 'hammer-drawing', drawing: file('h1') };
+  const set = (await shown('crane', 'hammer')).hook.result.current;
+  if (set.state !== 'pictures') throw new Error(set.state);
+  expect(set.srcOf('crane')).toMatch(/c1\.webp$/);
+  expect(set.movingOf?.('crane')).toMatch(/c2\.webp$/);
+  expect(set.movingOf?.('hammer')).toBeUndefined();
+});
+
 it.each([
   ['one card has no picture', ['excavator', 'cat']],
   ['two words share a picture', ['excavator', 'digger']],
