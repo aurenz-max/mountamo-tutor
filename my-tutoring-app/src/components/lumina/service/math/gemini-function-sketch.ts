@@ -2,7 +2,6 @@ import { Type, Schema, ThinkingLevel } from "@google/genai";
 import type {
   FunctionSketchData,
   FunctionSketchChallenge,
-  CurvePoint,
   FeatureMarker,
   SketchKeyFeature,
 } from "../../primitives/visual-primitives/math/FunctionSketch";
@@ -10,7 +9,11 @@ import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import { buildScopePromptSection } from "../scopeContext";
 import {
-  SKETCH_PASS, familyOf, inPlot, isStraight, revealSketch, sketchScore,
+  COMPARE_PROPERTIES, axesFor, comparedCurve, curveRule, expressionContradicts, keyedFeatures, sample, trueFeatures,
+  type Axes, type CurveRule,
+} from "./functionSketchCurve";
+import {
+  SKETCH_PASS, familyOf, isStraight, revealSketch, sketchScore,
 } from "../../primitives/visual-primitives/math/functionSketchWorkspace";
 import {
   resolveEvalModeConstraint,
@@ -26,7 +29,7 @@ const CHALLENGE_TYPE_DOCS: Record<string, ChallengeTypeDoc> = {
   'identify-features': {
     promptDoc:
       `"identify-features": Show a curve and ask the student to identify key features `
-      + `(roots, maxima, minima, y-intercepts, asymptotes). Each feature has a type, `
+      + `(roots, maxima, minima, y-intercepts). Each feature has a type, `
       + `coordinates, and a label describing it.`,
     schemaDescription: "'identify-features' (mark features on a given curve)",
   },
@@ -187,24 +190,6 @@ function getFunctionGuidance(gradeLevel: string): string {
 }
 
 // ===========================================================================
-// Shared helpers: generate curve points from a function description
-// ===========================================================================
-
-/**
- * Generate dense curve points. Gemini provides key structural info,
- * but we generate the actual point arrays in post-processing from
- * the flat fields returned by Gemini.
- */
-function generateCurvePoints(
-  xMin: number, xMax: number, numPoints: number,
-  // Gemini gives us y-values at evenly-spaced x positions
-  yValues: number[],
-): CurvePoint[] {
-  const step = (xMax - xMin) / (numPoints - 1);
-  return yValues.map((y, i) => ({ x: xMin + i * step, y }));
-}
-
-// ===========================================================================
 // Schema: Identify-Features mode
 // ===========================================================================
 
@@ -221,41 +206,21 @@ const identifyFeaturesSchema: Schema = {
     yLabel: { type: Type.STRING, description: "Y-axis label" },
     yMin: { type: Type.NUMBER, description: "Y-axis minimum" },
     yMax: { type: Type.NUMBER, description: "Y-axis maximum" },
-    // 20 y-values at evenly-spaced x positions (we reconstruct the curve)
-    curveY0:  { type: Type.NUMBER, description: "Y value at x=xMin" },
-    curveY1:  { type: Type.NUMBER, description: "Y at position 1/19" },
-    curveY2:  { type: Type.NUMBER, description: "Y at position 2/19" },
-    curveY3:  { type: Type.NUMBER, description: "Y at position 3/19" },
-    curveY4:  { type: Type.NUMBER, description: "Y at position 4/19" },
-    curveY5:  { type: Type.NUMBER, description: "Y at position 5/19" },
-    curveY6:  { type: Type.NUMBER, description: "Y at position 6/19" },
-    curveY7:  { type: Type.NUMBER, description: "Y at position 7/19" },
-    curveY8:  { type: Type.NUMBER, description: "Y at position 8/19" },
-    curveY9:  { type: Type.NUMBER, description: "Y at position 9/19" },
-    curveY10: { type: Type.NUMBER, description: "Y at position 10/19" },
-    curveY11: { type: Type.NUMBER, description: "Y at position 11/19" },
-    curveY12: { type: Type.NUMBER, description: "Y at position 12/19" },
-    curveY13: { type: Type.NUMBER, description: "Y at position 13/19" },
-    curveY14: { type: Type.NUMBER, description: "Y at position 14/19" },
-    curveY15: { type: Type.NUMBER, description: "Y at position 15/19" },
-    curveY16: { type: Type.NUMBER, description: "Y at position 16/19" },
-    curveY17: { type: Type.NUMBER, description: "Y at position 17/19" },
-    curveY18: { type: Type.NUMBER, description: "Y at position 18/19" },
-    curveY19: { type: Type.NUMBER, description: "Y value at x=xMax" },
+    rule: { type: Type.STRING, description: "The function's rule in x, e.g. '-(x - 2)^2 + 5', '3 * sin(x)', '2^x', 'ln(x)'. Only numbers, x, pi, e, + - * / ^ and sin cos tan exp ln sqrt abs." },
     // Up to 4 features (flat)
-    feature0Type: { type: Type.STRING, description: "Feature type: root, maximum, minimum, y-intercept, or asymptote", enum: ["root", "maximum", "minimum", "y-intercept", "asymptote"] },
+    feature0Type: { type: Type.STRING, description: "Feature type: root, maximum, minimum, or y-intercept", enum: ["root", "maximum", "minimum", "y-intercept"] },
     feature0X: { type: Type.NUMBER, description: "X coordinate of feature 0" },
     feature0Y: { type: Type.NUMBER, description: "Y coordinate of feature 0" },
     feature0Label: { type: Type.STRING, description: "Label describing feature 0 (e.g. 'first root')" },
-    feature1Type: { type: Type.STRING, description: "Feature type", enum: ["root", "maximum", "minimum", "y-intercept", "asymptote"] },
+    feature1Type: { type: Type.STRING, description: "Feature type", enum: ["root", "maximum", "minimum", "y-intercept"] },
     feature1X: { type: Type.NUMBER, description: "X coordinate of feature 1" },
     feature1Y: { type: Type.NUMBER, description: "Y coordinate of feature 1" },
     feature1Label: { type: Type.STRING, description: "Label describing feature 1" },
-    feature2Type: { type: Type.STRING, description: "Feature type", enum: ["root", "maximum", "minimum", "y-intercept", "asymptote"] },
+    feature2Type: { type: Type.STRING, description: "Feature type", enum: ["root", "maximum", "minimum", "y-intercept"] },
     feature2X: { type: Type.NUMBER, description: "X coordinate of feature 2" },
     feature2Y: { type: Type.NUMBER, description: "Y coordinate of feature 2" },
     feature2Label: { type: Type.STRING, description: "Label describing feature 2" },
-    feature3Type: { type: Type.STRING, description: "Feature type", enum: ["root", "maximum", "minimum", "y-intercept", "asymptote"] },
+    feature3Type: { type: Type.STRING, description: "Feature type", enum: ["root", "maximum", "minimum", "y-intercept"] },
     feature3X: { type: Type.NUMBER, description: "X coordinate of feature 3" },
     feature3Y: { type: Type.NUMBER, description: "Y coordinate of feature 3" },
     feature3Label: { type: Type.STRING, description: "Label describing feature 3" },
@@ -264,10 +229,7 @@ const identifyFeaturesSchema: Schema = {
   required: [
     "title", "context", "instruction", "expression",
     "xLabel", "xMin", "xMax", "yLabel", "yMin", "yMax",
-    "curveY0", "curveY1", "curveY2", "curveY3", "curveY4",
-    "curveY5", "curveY6", "curveY7", "curveY8", "curveY9",
-    "curveY10", "curveY11", "curveY12", "curveY13", "curveY14",
-    "curveY15", "curveY16", "curveY17", "curveY18", "curveY19",
+    "rule",
     "feature0Type", "feature0X", "feature0Y", "feature0Label",
     "feature1Type", "feature1X", "feature1Y", "feature1Label",
     "featureCount",
@@ -290,17 +252,7 @@ const classifyShapeSchema: Schema = {
     yLabel: { type: Type.STRING, description: "Y-axis label" },
     yMin: { type: Type.NUMBER, description: "Y-axis minimum" },
     yMax: { type: Type.NUMBER, description: "Y-axis maximum" },
-    // 20 y-values
-    curveY0:  { type: Type.NUMBER }, curveY1:  { type: Type.NUMBER },
-    curveY2:  { type: Type.NUMBER }, curveY3:  { type: Type.NUMBER },
-    curveY4:  { type: Type.NUMBER }, curveY5:  { type: Type.NUMBER },
-    curveY6:  { type: Type.NUMBER }, curveY7:  { type: Type.NUMBER },
-    curveY8:  { type: Type.NUMBER }, curveY9:  { type: Type.NUMBER },
-    curveY10: { type: Type.NUMBER }, curveY11: { type: Type.NUMBER },
-    curveY12: { type: Type.NUMBER }, curveY13: { type: Type.NUMBER },
-    curveY14: { type: Type.NUMBER }, curveY15: { type: Type.NUMBER },
-    curveY16: { type: Type.NUMBER }, curveY17: { type: Type.NUMBER },
-    curveY18: { type: Type.NUMBER }, curveY19: { type: Type.NUMBER },
+    rule: { type: Type.STRING, description: "The function's rule in x, e.g. '-(x - 2)^2 + 5', '3 * sin(x)', '2^x', 'ln(x)'. Only numbers, x, pi, e, + - * / ^ and sin cos tan exp ln sqrt abs." },
     correctType: { type: Type.STRING, description: "The correct function family (e.g. 'quadratic', 'exponential', 'sinusoidal', 'linear', 'logarithmic', 'cubic')" },
     option0: { type: Type.STRING, description: "First MC option (one must equal correctType)" },
     option1: { type: Type.STRING, description: "Second MC option" },
@@ -311,10 +263,7 @@ const classifyShapeSchema: Schema = {
   required: [
     "title", "context", "instruction",
     "xLabel", "xMin", "xMax", "yLabel", "yMin", "yMax",
-    "curveY0", "curveY1", "curveY2", "curveY3", "curveY4",
-    "curveY5", "curveY6", "curveY7", "curveY8", "curveY9",
-    "curveY10", "curveY11", "curveY12", "curveY13", "curveY14",
-    "curveY15", "curveY16", "curveY17", "curveY18", "curveY19",
+    "rule",
     "correctType", "option0", "option1", "option2", "option3", "explanation",
   ],
 };
@@ -337,17 +286,7 @@ const sketchMatchSchema: Schema = {
     yLabel: { type: Type.STRING, description: "Y-axis label" },
     yMin: { type: Type.NUMBER, description: "Y-axis minimum" },
     yMax: { type: Type.NUMBER, description: "Y-axis maximum" },
-    // 20 y-values for the reveal curve
-    revealY0:  { type: Type.NUMBER }, revealY1:  { type: Type.NUMBER },
-    revealY2:  { type: Type.NUMBER }, revealY3:  { type: Type.NUMBER },
-    revealY4:  { type: Type.NUMBER }, revealY5:  { type: Type.NUMBER },
-    revealY6:  { type: Type.NUMBER }, revealY7:  { type: Type.NUMBER },
-    revealY8:  { type: Type.NUMBER }, revealY9:  { type: Type.NUMBER },
-    revealY10: { type: Type.NUMBER }, revealY11: { type: Type.NUMBER },
-    revealY12: { type: Type.NUMBER }, revealY13: { type: Type.NUMBER },
-    revealY14: { type: Type.NUMBER }, revealY15: { type: Type.NUMBER },
-    revealY16: { type: Type.NUMBER }, revealY17: { type: Type.NUMBER },
-    revealY18: { type: Type.NUMBER }, revealY19: { type: Type.NUMBER },
+    rule: { type: Type.STRING, description: "The function's rule in x, e.g. '-(x - 2)^2 + 5', '3 * sin(x)', '2^x', 'ln(x)'. Only numbers, x, pi, e, + - * / ^ and sin cos tan exp ln sqrt abs." },
     minPoints: { type: Type.NUMBER, description: "Minimum control points (3-8)" },
     // Up to 5 key features (flat)
     kf0Type: { type: Type.STRING, description: "Key feature type", enum: ["peak", "zero", "intercept", "trend"] },
@@ -372,10 +311,7 @@ const sketchMatchSchema: Schema = {
   required: [
     "title", "context", "instruction", "sketchDescription", "sketchExpression",
     "xLabel", "xMin", "xMax", "yLabel", "yMin", "yMax",
-    "revealY0", "revealY1", "revealY2", "revealY3", "revealY4",
-    "revealY5", "revealY6", "revealY7", "revealY8", "revealY9",
-    "revealY10", "revealY11", "revealY12", "revealY13", "revealY14",
-    "revealY15", "revealY16", "revealY17", "revealY18", "revealY19",
+    "rule",
     "minPoints",
     "kf0Type", "kf0Desc", "kf0X", "kf0Y", "kf0Weight",
     "kf1Type", "kf1Desc", "kf1X", "kf1Y", "kf1Weight",
@@ -397,28 +333,11 @@ const compareFunctionsSchema: Schema = {
     question: { type: Type.STRING, description: "The comparison question (e.g. 'Which curve represents exponential growth?')" },
     xLabel: { type: Type.STRING }, xMin: { type: Type.NUMBER }, xMax: { type: Type.NUMBER },
     yLabel: { type: Type.STRING }, yMin: { type: Type.NUMBER }, yMax: { type: Type.NUMBER },
-    // Curve A: 20 y-values
-    curveAY0:  { type: Type.NUMBER }, curveAY1:  { type: Type.NUMBER },
-    curveAY2:  { type: Type.NUMBER }, curveAY3:  { type: Type.NUMBER },
-    curveAY4:  { type: Type.NUMBER }, curveAY5:  { type: Type.NUMBER },
-    curveAY6:  { type: Type.NUMBER }, curveAY7:  { type: Type.NUMBER },
-    curveAY8:  { type: Type.NUMBER }, curveAY9:  { type: Type.NUMBER },
-    curveAY10: { type: Type.NUMBER }, curveAY11: { type: Type.NUMBER },
-    curveAY12: { type: Type.NUMBER }, curveAY13: { type: Type.NUMBER },
-    curveAY14: { type: Type.NUMBER }, curveAY15: { type: Type.NUMBER },
-    curveAY16: { type: Type.NUMBER }, curveAY17: { type: Type.NUMBER },
-    curveAY18: { type: Type.NUMBER }, curveAY19: { type: Type.NUMBER },
-    // Curve B: 20 y-values
-    curveBY0:  { type: Type.NUMBER }, curveBY1:  { type: Type.NUMBER },
-    curveBY2:  { type: Type.NUMBER }, curveBY3:  { type: Type.NUMBER },
-    curveBY4:  { type: Type.NUMBER }, curveBY5:  { type: Type.NUMBER },
-    curveBY6:  { type: Type.NUMBER }, curveBY7:  { type: Type.NUMBER },
-    curveBY8:  { type: Type.NUMBER }, curveBY9:  { type: Type.NUMBER },
-    curveBY10: { type: Type.NUMBER }, curveBY11: { type: Type.NUMBER },
-    curveBY12: { type: Type.NUMBER }, curveBY13: { type: Type.NUMBER },
-    curveBY14: { type: Type.NUMBER }, curveBY15: { type: Type.NUMBER },
-    curveBY16: { type: Type.NUMBER }, curveBY17: { type: Type.NUMBER },
-    curveBY18: { type: Type.NUMBER }, curveBY19: { type: Type.NUMBER },
+    ruleA: { type: Type.STRING, description: "Curve A's rule in x, e.g. '-(x - 2)^2 + 5', '3 * sin(x)', '2^x', 'ln(x)'. Only numbers, x, pi, e, + - * / ^ and sin cos tan exp ln sqrt abs." },
+    ruleB: { type: Type.STRING, description: "Curve B's rule in x, e.g. '-(x - 2)^2 + 5', '3 * sin(x)', '2^x', 'ln(x)'. Only numbers, x, pi, e, + - * / ^ and sin cos tan exp ln sqrt abs." },
+    property: { type: Type.STRING, enum: [...COMPARE_PROPERTIES], description: "What the question asks about, so the app can work out the right curve" },
+    propertyFamily: { type: Type.STRING, description: "For property 'family': the family the question asks for, e.g. 'exponential'. Otherwise empty." },
+    propertyX: { type: Type.NUMBER, description: "For property 'greater_value_at_x': the x the question names. Otherwise 0." },
     labelA: { type: Type.STRING, description: "Label for Curve A" },
     labelB: { type: Type.STRING, description: "Label for Curve B" },
     correctCurve: { type: Type.STRING, description: "'A' or 'B'", enum: ["A", "B"] },
@@ -427,35 +346,14 @@ const compareFunctionsSchema: Schema = {
   required: [
     "title", "context", "instruction", "question",
     "xLabel", "xMin", "xMax", "yLabel", "yMin", "yMax",
-    "curveAY0", "curveAY1", "curveAY2", "curveAY3", "curveAY4",
-    "curveAY5", "curveAY6", "curveAY7", "curveAY8", "curveAY9",
-    "curveAY10", "curveAY11", "curveAY12", "curveAY13", "curveAY14",
-    "curveAY15", "curveAY16", "curveAY17", "curveAY18", "curveAY19",
-    "curveBY0", "curveBY1", "curveBY2", "curveBY3", "curveBY4",
-    "curveBY5", "curveBY6", "curveBY7", "curveBY8", "curveBY9",
-    "curveBY10", "curveBY11", "curveBY12", "curveBY13", "curveBY14",
-    "curveBY15", "curveBY16", "curveBY17", "curveBY18", "curveBY19",
+    "ruleA", "ruleB", "property", "propertyFamily", "propertyX",
     "labelA", "labelB", "correctCurve", "explanation",
   ],
 };
 
-// ===========================================================================
-// Helper: reconstruct y-values from flat fields
-// ===========================================================================
-
-function extractYValues(data: Record<string, unknown>, prefix: string): number[] {
-  const values: number[] = [];
-  for (let i = 0; i < 20; i++) {
-    const val = data[`${prefix}${i}`];
-    if (typeof val !== 'number' || !isFinite(val)) return []; // reject entirely
-    values.push(val);
-  }
-  return values;
-}
-
 function extractFeatures(data: Record<string, unknown>, count: number): FeatureMarker[] {
   const features: FeatureMarker[] = [];
-  const validTypes = new Set(['root', 'maximum', 'minimum', 'y-intercept', 'asymptote']);
+  const validTypes = new Set(['root', 'maximum', 'minimum', 'y-intercept']);
   for (let i = 0; i < count; i++) {
     const type = data[`feature${i}Type`] as string;
     const x = data[`feature${i}X`] as number;
@@ -471,72 +369,30 @@ function extractFeatures(data: Record<string, unknown>, count: number): FeatureM
   return features;
 }
 
-/**
- * Drop any `maximum`/`minimum` feature that doesn't correspond to a real local
- * extremum of the supplied curve. Linear/monotonic curves have NO extrema, so
- * those tags are always rejected on monotonic curves. Prevents the generator
- * from teaching that the endpoint of a line is a "maximum" (FS-1).
- */
-function validateFeatureSemantics(
-  features: FeatureMarker[],
-  curve: CurvePoint[],
-): FeatureMarker[] {
-  if (curve.length < 3) return features;
-
-  // Detect strict monotonicity over the sampled curve.
-  let strictlyIncreasing = true;
-  let strictlyDecreasing = true;
-  for (let i = 1; i < curve.length; i++) {
-    if (curve[i].y <= curve[i - 1].y) strictlyIncreasing = false;
-    if (curve[i].y >= curve[i - 1].y) strictlyDecreasing = false;
-  }
-  const isMonotonic = strictlyIncreasing || strictlyDecreasing;
-
-  // Locate x-positions of local maxima and minima in the sampled series.
-  const localMaxX: number[] = [];
-  const localMinX: number[] = [];
-  for (let i = 1; i < curve.length - 1; i++) {
-    if (curve[i].y > curve[i - 1].y && curve[i].y > curve[i + 1].y) localMaxX.push(curve[i].x);
-    if (curve[i].y < curve[i - 1].y && curve[i].y < curve[i + 1].y) localMinX.push(curve[i].x);
-  }
-
-  const xRange = curve[curve.length - 1].x - curve[0].x;
-  const tolerance = Math.abs(xRange) * 0.1;
-
-  return features.filter(f => {
-    if (f.type !== 'maximum' && f.type !== 'minimum') return true;
-    if (isMonotonic) {
-      console.warn(`[FunctionSketch] Dropping ${f.type} on monotonic curve: "${f.label}"`);
-      return false;
-    }
-    const candidates = f.type === 'maximum' ? localMaxX : localMinX;
-    if (candidates.length === 0) {
-      console.warn(`[FunctionSketch] Dropping ${f.type} — no ${f.type} in curve: "${f.label}"`);
-      return false;
-    }
-    const nearMatch = candidates.some(cx => Math.abs(cx - f.x) <= tolerance);
-    if (!nearMatch) {
-      console.warn(`[FunctionSketch] Dropping ${f.type} — not near actual ${f.type}: "${f.label}" at x=${f.x}`);
-      return false;
-    }
-    return true;
-  });
-}
-
-function extractKeyFeatures(data: Record<string, unknown>, count: number): SketchKeyFeature[] {
+/** The key features as the model described them, moved onto the curve; one the curve does not have is dropped. */
+function extractKeyFeatures(data: Record<string, unknown>, count: number, rule: CurveRule, axes: Axes): SketchKeyFeature[] {
+  const real = trueFeatures(rule, axes);
+  const xRange = axes.xMax - axes.xMin;
   const features: SketchKeyFeature[] = [];
   const validTypes = new Set(['peak', 'zero', 'intercept', 'trend']);
   for (let i = 0; i < count; i++) {
     const type = data[`kf${i}Type`] as string;
     const desc = data[`kf${i}Desc`] as string;
-    const x = data[`kf${i}X`] as number;
-    const y = data[`kf${i}Y`] as number;
+    let x = data[`kf${i}X`] as number;
     const weight = data[`kf${i}Weight`] as number;
-    if (!validTypes.has(type) || typeof x !== 'number' || typeof y !== 'number') {
-      console.warn(`[FunctionSketch] Rejecting invalid key feature ${i}`);
+    if (type === 'peak' || type === 'zero') {
+      const match = real.find(f => (type === 'zero' ? f.type === 'root' : f.type === 'maximum' || f.type === 'minimum')
+        && Math.abs(f.x - x) <= 0.025 * xRange);
+      x = match ? match.x : NaN;
+    }
+    const y = Math.round(rule.at(x) * 1e4) / 1e4;
+    // A description written about another height ("at the right edge it is at 4.2") is about another curve.
+    const saidY = data[`kf${i}Y`];
+    if (typeof saidY === 'number' && Math.abs(saidY - y) > 0.1 * (axes.yMax - axes.yMin)) x = NaN;
+    if (!validTypes.has(type) || !Number.isFinite(y) || x < axes.xMin || x > axes.xMax) {
+      console.warn(`[FunctionSketch] Rejecting key feature ${i} (${type} "${desc}"): the curve does not have it`);
       continue;
     }
-    const xRange = ((data.xMax as number) ?? 10) - ((data.xMin as number) ?? -10);
     features.push({
       type: type as SketchKeyFeature['type'],
       description: desc || '',
@@ -567,13 +423,9 @@ async function generateIdentifyFeatures(
   gradeLevel: string,
   tier: SupportTier | null,
   scopeSection = '',
-  attempt: number = 0,
 ): Promise<SubGeneratorResult> {
-  const retryHint = attempt > 0
-    ? `\n\nIMPORTANT — RETRY: A previous attempt used a linear or monotonic function. You MUST choose a function with a real turning point this time. Use a quadratic, sinusoidal, or cubic-with-extrema.\n`
-    : '';
   const tierSection = tier ? buildTierPromptSection('identify-features', tier) : '';
-  const prompt = `${retryHint}${tierSection}
+  const prompt = `${tierSection}
 Create a function for a "${topic}" lesson (grade ${gradeLevel}) where the student must identify key features on the graph.
 ${scopeSection}
 
@@ -586,20 +438,20 @@ REQUIRED function families (pick ONE):
 - Cubics with local extrema: y = x³ − 3x → one local max + one local min
 - Sinusoidal: y = A·sin(Bx) + k → alternating peaks and troughs
 - Absolute value: y = |x − h| + k → one cusp minimum
-- Piecewise functions that genuinely bend
 
 CRITICAL — MAXIMUM / MINIMUM RULES:
 - A "maximum" or "minimum" feature is a TURNING POINT — the curve must change direction (rise then fall, or fall then rise) at that x.
-- NEVER tag the endpoint of an interval as a "maximum" or "minimum" just because it has the largest/smallest y-value among the displayed points. An endpoint of a monotonic segment is not an extremum.
-- For any feature tagged "maximum": the y-values immediately before AND after the feature's x must be SMALLER than the feature's y.
-- For any feature tagged "minimum": the y-values immediately before AND after the feature's x must be LARGER than the feature's y.
+- An end of the x range is never a maximum or minimum, however high or low it is.
 - If your function has no turning points, the function family is wrong — pick a different one from the REQUIRED list above.
 
 OTHER RULES:
 - Choose a function with 2-4 clearly visible features (at least ONE must be a maximum or minimum)
-- Provide 20 y-values at evenly spaced x positions from xMin to xMax — these define the curve
-- Each y-value must be a finite number within [yMin, yMax]
-- Features must have coordinates that actually lie on or very near the curve
+- rule: the function in x, written so a calculator can read it ("-(x - 2)^2 + 5", "3 * sin(x)", "2^x"). The app draws the
+  curve from it, so never list points. Use x as the variable there even when the graph's own labels say something else.
+- expression is the SAME function as rule, in LaTeX
+- The function has a value everywhere from xMin to xMax, and stays inside [yMin, yMax]
+- List a feature for every type the graph shows. The app finds the exact places from the rule and drops a feature the
+  curve does not have, so work each one out from the rule
 - featureCount = how many features you defined (2, 3, or 4)
 - Do NOT put the answer in the title or instruction
 - Use a real-world context related to "${topic}" where possible (e.g., projectile arc, temperature cycle, profit curve, daylight hours)
@@ -615,7 +467,7 @@ EXAMPLE (quadratic):
   "expression": "h(t) = -4.9t^2 + 20t",
   "xLabel": "Time (s)", "xMin": 0, "xMax": 5,
   "yLabel": "Height (m)", "yMin": -2, "yMax": 22,
-  "curveY0": 0, "curveY1": 4.8, ..., "curveY19": -2.5,
+  "rule": "-4.9 * x^2 + 20 * x",
   "feature0Type": "y-intercept", "feature0X": 0, "feature0Y": 0, "feature0Label": "launch point",
   "feature1Type": "maximum", "feature1X": 2.04, "feature1Y": 20.4, "feature1Label": "peak height",
   "feature2Type": "root", "feature2X": 4.08, "feature2Y": 0, "feature2Label": "landing point",
@@ -636,22 +488,15 @@ EXAMPLE (quadratic):
   const data = result.text ? JSON.parse(result.text) : null;
   if (!data) throw new Error('[FunctionSketch] No data from Gemini for identify-features');
 
-  const yValues = extractYValues(data, 'curveY');
-  if (yValues.length === 0) throw new Error('[FunctionSketch] Invalid curve y-values');
-
-  const curve = generateCurvePoints(data.xMin, data.xMax, 20, yValues);
-
-  const featureCount = Math.min(4, Math.max(2, data.featureCount ?? 2));
-  const rawFeatures = extractFeatures(data, featureCount);
-  // A feature off the plotted axes cannot be seen or tapped.
-  const axes = { xMin: data.xMin, xMax: data.xMax, yMin: data.yMin, yMax: data.yMax } as FunctionSketchChallenge;
-  const features = validateFeatureSemantics(rawFeatures, curve).filter(f => inPlot(axes, f));
-  if (features.length < 2) {
-    if (attempt < 1) {
-      console.warn('[FunctionSketch] identify-features: retrying with stronger turning-point hint');
-      return generateIdentifyFeatures(topic, gradeLevel, tier, scopeSection, attempt + 1);
-    }
-    throw new Error('[FunctionSketch] Too few valid features after semantic validation');
+  const rule = curveRule(data.rule);
+  const axes = axesFor(data, [rule]);
+  if (expressionContradicts(data.expression, rule, axes)) {
+    throw new Error(`[FunctionSketch] the printed "${data.expression}" is not the rule "${data.rule}"`);
+  }
+  // Every feature the learner must find is computed from the rule; the model only chose which types to ask for.
+  const features = keyedFeatures(extractFeatures(data, Math.min(4, Math.max(2, data.featureCount ?? 2))), rule, axes);
+  if (features.length < 2 || !features.some(f => f.type === 'maximum' || f.type === 'minimum')) {
+    throw new Error(`[FunctionSketch] "${data.rule}" has too few features to find`);
   }
 
   return {
@@ -661,9 +506,8 @@ EXAMPLE (quadratic):
       id: `identify-${Date.now()}`,
       type: 'identify-features',
       instruction: data.instruction,
-      xLabel: data.xLabel, xMin: data.xMin, xMax: data.xMax,
-      yLabel: data.yLabel, yMin: data.yMin, yMax: data.yMax,
-      referenceCurve: curve,
+      xLabel: data.xLabel, yLabel: data.yLabel, ...axes,
+      referenceCurve: sample(rule, axes.xMin, axes.xMax),
       expression: data.expression,
       features,
     },
@@ -680,11 +524,16 @@ ${getFunctionGuidance(gradeLevel)}
 
 RULES:
 - Generate a clear, recognizable function from one of: linear, quadratic, cubic, exponential, sinusoidal, logarithmic
-- Provide 20 y-values at evenly spaced x positions from xMin to xMax
+- rule: the function in x, written so a calculator can read it ("-(x - 2)^2 + 5", "3 * sin(x)", "2^x"). The app draws the
+  curve from it, so never list points. Use x as the variable there even when the graph's own labels say something else.
 - correctType must exactly match one of the 4 options
-- Make the options plausible but distinguishable
+- Make the options plausible but distinguishable, and never two names that could both be right: "polynomial" beside
+  "quadratic" gives two right answers
+- Choose an x range that shows what sets the family apart: a quadratic shows its turning point, a cubic both bends, a
+  wave at least one full cycle, an exponential its flat part and its steep part
+- Offer only families the grade guidance above allows, or ones the learner has met before
 - Do NOT put the correct type in the title or instruction
-- All y-values must be finite and within [yMin, yMax]
+- The function has a value everywhere from xMin to xMax, and stays inside [yMin, yMax]
 
 EXAMPLE:
 {
@@ -693,7 +542,7 @@ EXAMPLE:
   "instruction": "What type of function best describes this curve?",
   "xLabel": "Years", "xMin": 0, "xMax": 10,
   "yLabel": "Population", "yMin": 0, "yMax": 1100,
-  "curveY0": 100, "curveY1": 122, ..., "curveY19": 1000,
+  "rule": "100 * 1.26^x",
   "correctType": "exponential",
   "option0": "linear", "option1": "exponential", "option2": "quadratic", "option3": "logarithmic",
   "explanation": "The function shows constant percentage growth — each interval multiplies by the same factor"
@@ -713,8 +562,12 @@ EXAMPLE:
   const data = result.text ? JSON.parse(result.text) : null;
   if (!data) throw new Error('[FunctionSketch] No data from Gemini for classify-shape');
 
-  const yValues = extractYValues(data, 'curveY');
-  if (yValues.length === 0) throw new Error('[FunctionSketch] Invalid curve y-values for classify');
+  const rule = curveRule(data.rule);
+  const axes = axesFor(data, [rule]);
+  // The key is the family of the rule that is drawn; a stated key that names another family is refused.
+  if (rule.family === 'other' || familyOf(data.correctType) !== rule.family) {
+    throw new Error(`[FunctionSketch] classify-shape key "${data.correctType}" but "${data.rule}" is ${rule.family}`);
+  }
 
   const options = [data.option0, data.option1, data.option2, data.option3].filter(Boolean);
   if (options.length < 4) throw new Error('[FunctionSketch] Fewer than 4 options');
@@ -726,11 +579,18 @@ EXAMPLE:
   if (new Set(options.map((o: string) => o.trim().toLowerCase())).size !== options.length) {
     throw new Error('[FunctionSketch] classify-shape options repeat a family');
   }
+  const alsoRight = (o: string) => o !== data.correctType && (familyOf(o) === rule.family
+    || (/^\s*polynomial\b/i.test(o) && ['linear', 'quadratic', 'cubic'].includes(rule.family)));
+  if (options.some(alsoRight)) throw new Error('[FunctionSketch] classify-shape has two options that are both right');
 
-  const curve = generateCurvePoints(data.xMin, data.xMax, 20, yValues);
-  // The key must not contradict the drawn curve: a straight line is linear, and a linear key needs a straight line.
-  if (isStraight(curve, data.yMax - data.yMin) !== (familyOf(data.correctType) === 'linear')) {
-    throw new Error(`[FunctionSketch] classify-shape key "${data.correctType}" contradicts the drawn curve`);
+  const curve = sample(rule, axes.xMin, axes.xMax);
+  // The range must show the family: a stretch of a curve that looks straight reads as linear, and a parabola or a cubic
+  // without its turn cannot be told from an exponential.
+  if (rule.family !== 'linear' && isStraight(curve, axes.yMax - axes.yMin)) {
+    throw new Error(`[FunctionSketch] "${data.rule}" looks straight on this x range`);
+  }
+  if (rule.family === 'quadratic' && !trueFeatures(rule, axes).some(f => f.type === 'maximum' || f.type === 'minimum')) {
+    throw new Error(`[FunctionSketch] "${data.rule}" does not turn on this x range`);
   }
   // The instruction never names the answer.
   const keyWord = String(data.correctType ?? '').trim().toLowerCase();
@@ -744,8 +604,7 @@ EXAMPLE:
       id: `classify-${Date.now()}`,
       type: 'classify-shape',
       instruction,
-      xLabel: data.xLabel, xMin: data.xMin, xMax: data.xMax,
-      yLabel: data.yLabel, yMin: data.yMin, yMax: data.yMax,
+      xLabel: data.xLabel, yLabel: data.yLabel, ...axes,
       classifyCurve: curve,
       correctType: data.correctType,
       options,
@@ -765,11 +624,13 @@ ${getFunctionGuidance(gradeLevel)}
 RULES:
 - Choose a function with 3-5 clearly identifiable key features (peaks, zeros, intercepts, trends)
 - Provide the verbal description AND the LaTeX expression
-- Provide 20 y-values for the reveal curve (shown after student submits)
+- rule: the function in x, written so a calculator can read it ("-(x - 2)^2 + 5", "3 * sin(x)", "2^x"). The app draws the
+  curve from it, so never list points. Use x as the variable there even when the graph's own labels say something else.
+- sketchExpression and sketchDescription describe the SAME function as rule
 - For each key feature, provide: type (peak/zero/intercept/trend), description, expected x/y, weight (0-1)
 - Weights should sum to roughly 1.0
 - minPoints should be 4-6
-- All y-values must be finite and within [yMin, yMax]
+- The function has a value everywhere from xMin to xMax, and stays inside [yMin, yMax]
 - keyFeatureCount = number of key features defined (3-5)
 
 EXAMPLE:
@@ -781,7 +642,7 @@ EXAMPLE:
   "sketchExpression": "y = 3\\\\sin(x)",
   "xLabel": "x", "xMin": -7, "xMax": 7,
   "yLabel": "y", "yMin": -4, "yMax": 4,
-  "revealY0": 1.97, ..., "revealY19": 1.97,
+  "rule": "3 * sin(x)",
   "minPoints": 5,
   "kf0Type": "peak", "kf0Desc": "Maximum at x=π/2", "kf0X": 1.57, "kf0Y": 3, "kf0Weight": 0.25,
   "kf1Type": "zero", "kf1Desc": "Root at origin", "kf1X": 0, "kf1Y": 0, "kf1Weight": 0.25,
@@ -804,18 +665,21 @@ EXAMPLE:
   const data = result.text ? JSON.parse(result.text) : null;
   if (!data) throw new Error('[FunctionSketch] No data from Gemini for sketch-match');
 
-  const revealYValues = extractYValues(data, 'revealY');
-  if (revealYValues.length === 0) throw new Error('[FunctionSketch] Invalid reveal curve y-values');
+  const rule = curveRule(data.rule);
+  const axes = axesFor(data, [rule]);
+  if (expressionContradicts(data.sketchExpression, rule, axes)) {
+    throw new Error(`[FunctionSketch] the printed "${data.sketchExpression}" is not the rule "${data.rule}"`);
+  }
 
   const kfCount = Math.min(5, Math.max(3, data.keyFeatureCount ?? 3));
-  const keyFeatures = extractKeyFeatures(data, kfCount);
+  const keyFeatures = extractKeyFeatures(data, kfCount, rule, axes);
   if (keyFeatures.length < 3) throw new Error('[FunctionSketch] Too few valid key features');
 
-  const revealCurve = generateCurvePoints(data.xMin, data.xMax, 20, revealYValues);
+  const revealCurve = sample(rule, axes.xMin, axes.xMax);
   // The function's own curve, sketched point by point, must pass the check: key features off the curve would make the
   // drawn answer score as wrong.
   const minPoints = Math.max(3, Math.min(8, data.minPoints ?? 5));
-  const probe = { type: 'sketch-match', xMin: data.xMin, xMax: data.xMax, yMin: data.yMin, yMax: data.yMax,
+  const probe = { type: 'sketch-match', ...axes,
     keyFeatures, revealCurve, minPoints } as FunctionSketchChallenge;
   const reveal = revealSketch(probe);
   if (reveal.length < minPoints || sketchScore(probe, reveal) < SKETCH_PASS) {
@@ -829,8 +693,7 @@ EXAMPLE:
       id: `sketch-${Date.now()}`,
       type: 'sketch-match',
       instruction: data.instruction,
-      xLabel: data.xLabel, xMin: data.xMin, xMax: data.xMax,
-      yLabel: data.yLabel, yMin: data.yMin, yMax: data.yMax,
+      xLabel: data.xLabel, yLabel: data.yLabel, ...axes,
       sketchDescription: data.sketchDescription,
       sketchExpression: data.sketchExpression,
       keyFeatures,
@@ -850,11 +713,17 @@ ${getFunctionGuidance(gradeLevel)}
 
 RULES:
 - Generate TWO distinct but related functions (e.g., one exponential and one quadratic, or two trig with different periods)
-- Provide 20 y-values for each curve (Curve A and Curve B)
-- The question should ask which curve matches a specific property or description
+- ruleA and ruleB: each curve's function in x, written so a calculator can read it ("-(x - 2)^2 + 5", "3 * sin(x)", "2^x"). The app draws both
+  curves from them, so never list points. Use x as the variable there even when the graph's own labels say something else.
+- The question asks about exactly ONE property, and property names it. The app works out the right curve from the rules
+  and drops the item when it disagrees with correctCurve or when neither curve clearly wins:
+  'family' (which curve is exponential, quadratic...; name it in propertyFamily; only one curve may be of that family),
+  'greater_value_at_x' (which curve is higher at an x the question names; put it in propertyX), 'greater_maximum' or
+  'lower_minimum' (both curves have a turning point of that kind well inside the x range, not at its ends), 'more_roots' (crosses the x-axis more times)
+- Work the answer out from the rules before you write correctCurve
 - correctCurve must be "A" or "B"
 - The curves must be visually distinguishable
-- All y-values must be finite and within [yMin, yMax]
+- The function has a value everywhere from xMin to xMax, and stays inside [yMin, yMax]
 - Do NOT reveal the answer in the question
 
 EXAMPLE:
@@ -865,8 +734,8 @@ EXAMPLE:
   "question": "Which curve represents exponential growth rather than linear growth?",
   "xLabel": "Hours", "xMin": 0, "xMax": 10,
   "yLabel": "Population", "yMin": 0, "yMax": 110,
-  "curveAY0": 10, "curveAY1": 15, ..., "curveAY19": 100,
-  "curveBY0": 10, "curveBY1": 20, ..., "curveBY19": 100,
+  "ruleA": "10 + 9 * x", "ruleB": "10 * 1.26^x",
+  "property": "family", "propertyFamily": "exponential", "propertyX": 0,
   "labelA": "Model A", "labelB": "Model B",
   "correctCurve": "B",
   "explanation": "Curve B shows increasing rate of change (exponential), while Curve A grows at a constant rate (linear)"
@@ -886,17 +755,14 @@ EXAMPLE:
   const data = result.text ? JSON.parse(result.text) : null;
   if (!data) throw new Error('[FunctionSketch] No data from Gemini for compare-functions');
 
-  const curveAY = extractYValues(data, 'curveAY');
-  const curveBY = extractYValues(data, 'curveBY');
-  if (curveAY.length === 0 || curveBY.length === 0) {
-    throw new Error('[FunctionSketch] Invalid curve y-values for compare');
+  const ruleA = curveRule(data.ruleA), ruleB = curveRule(data.ruleB);
+  const axes = axesFor(data, [ruleA, ruleB]);
+  const curveA = sample(ruleA, axes.xMin, axes.xMax);
+  const curveB = sample(ruleB, axes.xMin, axes.xMax);
+  const correctCurve = comparedCurve(data.property, ruleA, ruleB, axes, { x: data.propertyX, family: familyOf(data.propertyFamily) });
+  if (!correctCurve || correctCurve !== data.correctCurve) {
+    throw new Error(`[FunctionSketch] compare key ${data.correctCurve} but ${data.property} of "${data.ruleA}" and "${data.ruleB}" gives ${correctCurve ?? 'no clear answer'}`);
   }
-
-  const curveA = generateCurvePoints(data.xMin, data.xMax, 20, curveAY);
-  const curveB = generateCurvePoints(data.xMin, data.xMax, 20, curveBY);
-
-  const correctCurve = data.correctCurve === 'A' || data.correctCurve === 'B'
-    ? data.correctCurve : 'A';
   // The learner picks a curve by its button label, so the two labels must differ.
   // A label that carries a formula or a function's name ("g(x) = 2^x", "Function f(x)") answers a question that names
   // the formula or the function: both curves get plain letters instead.
@@ -918,8 +784,7 @@ EXAMPLE:
       id: `compare-${Date.now()}`,
       type: 'compare-functions',
       instruction: swap ? trade(data.instruction) as string : data.instruction,
-      xLabel: data.xLabel, xMin: data.xMin, xMax: data.xMax,
-      yLabel: data.yLabel, yMin: data.yMin, yMax: data.yMax,
+      xLabel: data.xLabel, yLabel: data.yLabel, ...axes,
       curveA: swap ? curveB : curveA,
       curveB: swap ? curveA : curveB,
       labelA,
@@ -953,6 +818,40 @@ const COUNT_BY_MODE: Record<ChallengeType, number> = {
   'compare-functions': 5,    // T2 — B4 bump 4 → 5
   'sketch-match': 4,         // T3 hold (B5)
 };
+
+/** The families a classify session draws from, by grade; the ones the topic names when it names two or more. */
+export function classifyFamilies(topic: string, gradeLevel: string): string[] {
+  const all = ['linear', 'quadratic', 'cubic', 'exponential', 'sinusoidal', 'logarithmic'];
+  const named = all.filter(f => familyOf(f) !== 'other' && new RegExp(f === 'sinusoidal' ? 'sin|cos|trig|periodic' : f.slice(0, 5), 'i').test(topic));
+  if (named.length >= 2) return named;
+  if (/[6-8]/.test(gradeLevel)) return ['linear', 'quadratic', 'exponential'];
+  if (/9|10/.test(gradeLevel)) return ['quadratic', 'cubic', 'exponential', 'sinusoidal', 'linear'];
+  return all;
+}
+
+const SHAPE_VARIETY = [
+  'it opens downward and its turning point is to the right of the y-axis',
+  'it opens upward and its turning point is to the left of the y-axis',
+  'it has both a maximum and a minimum when the grade allows a cubic or a wave; otherwise it is steeper than the plain parent function',
+  'it is stretched by 2 or 3 and its turning point is not at a whole-number height of 4 or 9',
+  'it opens upward and crosses the x-axis twice, with a setting that is not a ball, a fountain or a profit',
+  'it is shifted down so the y-intercept is negative',
+];
+const COMPARE_VARIETY = ['family', 'greater_value_at_x', 'more_roots', 'greater_maximum', 'family', 'lower_minimum'];
+
+/**
+ * What makes item `i` of a session its own. The items are written by separate calls that cannot see each other, and
+ * asked the same thing they write the same graph: five parabolas for a "name the family" session.
+ */
+function varietyLine(type: ChallengeType, families: readonly string[], i: number): string {
+  if (type === 'classify-shape') {
+    const second = i >= families.length ? ' Make it fall where the usual one rises, or open the other way.' : '';
+    return `\nTHIS GRAPH: a ${families[i % families.length]} function, not the plain parent function (shift it, stretch it or flip it).${second}`
+      + ` Never name the family in the title, context or instruction.\n`;
+  }
+  if (type === 'compare-functions') return `\nTHIS ITEM: property is '${COMPARE_VARIETY[i % COMPARE_VARIETY.length]}'.\n`;
+  return `\nTHIS GRAPH differs from the others in the session: ${SHAPE_VARIETY[i % SHAPE_VARIETY.length]}.\n`;
+}
 
 function subGeneratorFor(
   type: ChallengeType,
@@ -1010,9 +909,16 @@ export const generateFunctionSketch = async (
   // one stochastic sub-call failure (e.g., semantic validation rejecting
   // a Gemini fake-maximum on a linear function) doesn't kill the batch.
   const runOne = subGeneratorFor(challengeType);
-  const settled = await Promise.allSettled(
-    Array.from({ length: instanceCount }, () => runOne(topic, gradeLevel, supportTier, scopeSection)),
-  );
+  // An item whose rule, key and curve disagree is refused, and drawn once more before its place is given up.
+  const families = classifyFamilies(topic, gradeLevel).map(f => ({ f, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.f);
+  const drawOne = (_: unknown, i: number) => {
+    const section = scopeSection + varietyLine(challengeType, families, i);
+    return runOne(topic, gradeLevel, supportTier, section).catch((err: unknown) => {
+      console.warn(`[FunctionSketch] ${challengeType} item refused, drawing again:`, err instanceof Error ? err.message : err);
+      return runOne(topic, gradeLevel, supportTier, section);
+    });
+  };
+  const settled = await Promise.allSettled(Array.from({ length: instanceCount }, drawOne));
   const subResults: SubGeneratorResult[] = settled
     .filter((s): s is PromiseFulfilledResult<SubGeneratorResult> => s.status === 'fulfilled')
     .map(s => s.value);

@@ -90,7 +90,8 @@ function taskLine(ch: Record<string, unknown>): string {
   return [type, prompt.join(' / ') || '(no prompt text)', values.join(' ')].filter(Boolean).join(' | ');
 }
 
-const TASK_KEYS = ['challenges', 'problems', 'items', 'questions', 'rounds', 'tasks'];
+/** `buildItems` and `pairItems` hold the tasks of the build modes, which ship `challenges: []` beside them. */
+const TASK_KEYS = ['challenges', 'problems', 'items', 'questions', 'rounds', 'tasks', 'buildItems', 'pairItems'];
 
 /** A payload whose task list is present but empty: a generator that refused all its content. */
 export function hasEmptyTaskList(payload: unknown): boolean {
