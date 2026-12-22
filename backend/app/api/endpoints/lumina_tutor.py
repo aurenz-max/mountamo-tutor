@@ -16,6 +16,8 @@ from google.genai import types
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
 from ...core.config import settings
+from ...services import openai_live
+from ...services.ai_provider import live_provider
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -993,6 +995,8 @@ async def lumina_tutor_session(websocket: WebSocket):
         user_email = decoded_token.get('email', 'Unknown')
         logger.info(f"Authentication successful for user {user_id} ({user_email})")
         ledger.write("auth-ok", uid=user_id, email=user_email)
+        on_openai = live_provider(user_id, decoded_token.get('email'), decoded_token.get('email_verified') is True) == "openai"
+        live_model = settings.LUMINA_OPENAI_LIVE_MODEL if on_openai else MODEL
         # This coroutine frame lives for the whole session; without this, the
         # raw auth frame (the full serialized lesson_context, tens of KB in
         # lesson mode) and the JWT stay pinned alongside the parsed copies.
@@ -2146,15 +2150,16 @@ async def lumina_tutor_session(websocket: WebSocket):
                 config = build_gemini_config(resumption_handle["value"])
 
                 try:
-                    async with client.aio.live.connect(model=MODEL, config=config) as session:
+                    live = openai_live.connect(config) if on_openai else client.aio.live.connect(model=MODEL, config=config)
+                    async with live as session:
                         gemini_session = session
                         logger.info(
                             f"Gemini Live session connected "
-                            f"({'resuming' if resuming else 'fresh'}, resume #{resume_count}, model={MODEL})"
+                            f"({'resuming' if resuming else 'fresh'}, resume #{resume_count}, model={live_model})"
                         )
                         ledger.write(
                             "gemini-connected",
-                            model=MODEL,
+                            model=live_model,
                             fresh=not resuming,
                             resume=resume_count,
                             pending_text=text_queue.qsize(),
@@ -2229,6 +2234,8 @@ async def lumina_tutor_session(websocket: WebSocket):
                             while not tool_response_queue.empty():
                                 tool_response_queue.get_nowait()
 
+                        if on_openai:
+                            ledger.write("live-spend", model=live_model, **session.usage)
                         outcome = response_task.result() if response_task in done else 'stop'
                 except Exception as connect_err:
                     # connect() (or its teardown) failed. If we were resuming,

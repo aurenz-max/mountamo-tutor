@@ -1,0 +1,360 @@
+"""The OpenAI live adapter against a scripted socket: what it sends, and the Gemini-shaped messages the endpoint gets. Free."""
+import asyncio
+import base64
+import json
+from types import SimpleNamespace as N
+
+import numpy as np
+import pytest
+from google.genai import types
+
+from app.services import ai_provider, openai_live
+from app.services.live_runtime_tools import runtime_tool
+
+
+class Socket:
+    def __init__(self):
+        self.sent, self.incoming = [], asyncio.Queue()
+
+    async def send(self, raw):
+        self.sent.append(json.loads(raw))
+
+    async def close(self):
+        pass
+
+    def __aiter__(self):
+        return self
+
+    async def __anext__(self):
+        return json.dumps(await self.incoming.get())
+
+    def kinds(self):
+        return [e["type"] for e in self.sent]
+
+
+def run(scenario, manual=True):
+    async def go():
+        ws = Socket()
+        s = openai_live.OpenAILiveSession(ws, manual=manual)
+        s.reader = asyncio.create_task(s._read())
+
+        async def server(*events):
+            for e in events:
+                ws.incoming.put_nowait(e)
+            for _ in range(10):
+                await asyncio.sleep(0)
+        try:
+            await scenario(s, ws, server)
+        finally:
+            await s.close()
+    asyncio.run(go())
+
+
+def seen(s):
+    """What the endpoint would have read so far, in order."""
+    out = []
+    while not s.out.empty():
+        m = s.out.get_nowait()
+        if isinstance(m, Exception):
+            out.append(type(m).__name__)
+            continue
+        sc = m.server_content
+        if sc is None:
+            out.append("call:" + m.tool_call.function_calls[0].name if hasattr(m, "tool_call") else next(iter(vars(m).keys() - {"server_content"})))
+        elif hasattr(sc, "model_turn"):
+            out.append("audio")
+        elif hasattr(sc, "output_transcription"):
+            out.append("tutor:" + sc.output_transcription.text)
+        elif hasattr(sc, "input_transcription"):
+            out.append("child:" + sc.input_transcription.text)
+        else:
+            out.append(next(iter(vars(sc))))
+    return out
+
+
+def created(i="r1"):
+    return {"type": "response.created", "response": {"id": i}}
+
+
+def audio(i="r1", ms=100, item="a1"):
+    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(b"\0" * 48 * ms).decode()}
+
+
+def words(t, i="r1"):
+    return {"type": "response.output_audio_transcript.delta", "response_id": i, "delta": t}
+
+
+def done(i="r1", status="completed"):
+    return {"type": "response.done", "response": {"id": i, "status": status}}
+
+
+def call(name="observe_runtime", i="r1", cid="c1"):
+    return {"type": "response.output_item.done", "response_id": i, "item": {"type": "function_call", "call_id": cid, "name": name, "arguments": "{}"}}
+
+
+def heard(text, item="u1"):
+    return {"type": "conversation.item.input_audio_transcription.completed", "item_id": item, "transcript": text}
+
+
+def reply(cid="c1", scheduling="SILENT", **kw):
+    return types.FunctionResponse(id=cid, name="observe_runtime", response={"status": "ok"}, scheduling=scheduling, **kw)
+
+
+BLOB = types.Blob(data=b"\1\0" * 3200, mime_type="audio/pcm;rate=16000")  # 200 ms
+
+
+async def speak(s):
+    await s.send_realtime_input(activity_start=types.ActivityStart())
+    await s.send_realtime_input(audio=BLOB)
+    await s.send_realtime_input(activity_end=types.ActivityEnd())
+
+
+def test_the_childs_words_reach_the_client_before_the_tutors_answer():
+    async def go(s, ws, server):
+        await speak(s)
+        assert ws.kinds() == ["input_audio_buffer.clear", "input_audio_buffer.append", "input_audio_buffer.commit", "response.create"]
+        await server({"type": "input_audio_buffer.committed", "item_id": "u1"}, created(), audio(), words("Yes!"), done())
+        assert seen(s) == ["audio"]
+        await server(heard("five"))
+        assert seen(s) == ["child:five", "tutor:Yes!", "turn_complete", "session_resumption_update"]
+    run(go)
+
+
+def test_a_late_transcript_neither_blocks_the_turn_nor_arrives_after_it(monkeypatch):
+    monkeypatch.setattr(openai_live, "TRANSCRIPT_WAIT_S", 0.01)
+
+    async def go(s, ws, server):
+        await speak(s)
+        await server({"type": "input_audio_buffer.committed", "item_id": "u1"}, created(), words("Yes!"), done())
+        await asyncio.sleep(0.03)
+        await server(heard("five"))
+        assert seen(s)[:2] == ["tutor:Yes!", "turn_complete"]
+        assert "child:five" not in seen(s)
+    run(go)
+
+
+def test_sound_outside_a_turn_is_dropped_and_a_click_asks_for_nothing():
+    async def go(s, ws, server):
+        await s.send_realtime_input(audio=BLOB)
+        assert ws.sent == []
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await s.send_realtime_input(activity_end=types.ActivityEnd())
+        assert "input_audio_buffer.commit" not in ws.kinds() and "response.create" not in ws.kinds()
+        assert seen(s) == ["turn_complete"]
+    run(go)
+
+
+def test_the_child_can_interrupt_and_the_leftovers_are_dropped():
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="[ACTIVITY_START] hello")
+        await server(created(), audio(ms=5000), words("Look at"))
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        cut = next(e for e in ws.sent if e["type"] == "conversation.item.truncate")
+        assert cut["item_id"] == "a1" and cut["audio_end_ms"] < 5000
+        await server(audio(), words(" the frame"), call(), done(status="cancelled"))
+        assert seen(s) == ["audio", "tutor:Look at", "interrupted"]
+    run(go)
+
+
+def test_a_cue_during_speech_is_answered_once_after_the_cancel():
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="one")
+        await server(created())
+        await s.send_realtime_input(text="two")
+        assert ws.kinds().count("response.create") == 1
+        await server(done(status="cancelled"))
+        assert ws.kinds().count("response.create") == 2
+        await server(created("r2"), words("Two", "r2"), done("r2"))
+        assert seen(s)[:3] == ["interrupted", "tutor:Two", "turn_complete"]
+    run(go)
+
+
+def test_a_response_cancelled_before_it_starts_stays_silent():
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="one")
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await server(created(), audio(), words("One"), done(status="cancelled"))
+        assert seen(s) == ["interrupted"]
+    run(go)
+
+
+def test_a_quiet_tool_answer_ends_the_turn_and_later_updates_are_notes():
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created(), call(), done())
+        assert seen(s) == ["call:observe_runtime"]
+        await s.send_tool_response(function_responses=[reply(will_continue=True)])
+        assert seen(s) == ["turn_complete"]
+        await s.send_tool_response(function_responses=[reply(will_continue=True)])
+        assert [e["item"].get("role") or e["item"]["type"] for e in ws.sent if "item" in e] == ["user", "function_call_output", "system"]
+        assert ws.kinds().count("response.create") == 1
+        assert seen(s) == []
+    run(go)
+
+
+def test_a_tool_answer_that_wants_speech_continues_the_same_turn():
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created(), call())
+        await s.send_tool_response(function_responses=[reply(scheduling="WHEN_IDLE")])
+        assert ws.kinds().count("response.create") == 1
+        await server(done())
+        assert ws.kinds().count("response.create") == 2
+        await server(created("r2"), words("Here", "r2"), done("r2"))
+        assert seen(s)[:3] == ["call:observe_runtime", "tutor:Here", "turn_complete"]
+    run(go)
+
+
+def test_a_tool_that_never_answers_gives_the_floor_back(monkeypatch):
+    monkeypatch.setattr(openai_live, "TOOL_WAIT_S", 0.01)
+
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created(), call(), done())
+        await asyncio.sleep(0.03)
+        assert seen(s) == ["call:observe_runtime", "turn_complete"]
+    run(go)
+
+
+def test_automatic_turns_let_the_server_start_the_reply():
+    async def go(s, ws, server):
+        await s.send_realtime_input(audio=BLOB)
+        await server({"type": "input_audio_buffer.speech_started"}, {"type": "input_audio_buffer.committed", "item_id": "u1"}, created(), heard("cat"), words("Cat!"), done())
+        assert ws.kinds() == ["input_audio_buffer.append"]
+        assert seen(s)[:3] == ["child:cat", "tutor:Cat!", "turn_complete"]
+    run(go, manual=False)
+
+
+def test_receive_ends_with_the_turn_and_a_dead_session_raises():
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created(), words("Hi"), done())
+        assert len([m async for m in s.receive()]) == 2
+        await server({"type": "error", "error": {"code": "session_expired", "message": "over"}})
+        with pytest.raises(ConnectionError):
+            async for _ in s.receive():
+                pass
+    run(go)
+
+
+def test_resampling_keeps_high_sounds_and_does_not_depend_on_chunk_size():
+    t = np.arange(16000) / 16000
+    for hz in (300, 3000, 6500):  # "s" and "f" live near the top of this range
+        x = (8000 * np.sin(2 * np.pi * hz * t)).astype("<i2").tobytes()
+        whole = np.frombuffer(openai_live.Upsampler()(x), "<i2")
+        up = openai_live.Upsampler()
+        parts = np.frombuffer(b"".join(up(x[i:i + 642]) for i in range(0, len(x), 642)), "<i2")
+        assert len(whole) == 24000 and np.array_equal(whole, parts)
+        spectrum = np.abs(np.fft.rfft(whole[1000:-1000] * np.hanning(22000)))
+        peak = np.argmax(spectrum) * 24000 / 22000
+        assert abs(peak - hz) < 5
+        assert abs(np.sqrt(np.mean(whole[1000:-1000].astype(float) ** 2)) / (8000 / 2 ** .5) - 1) < 0.05
+
+
+def config(**kw):
+    return types.LiveConnectConfig(response_modalities=["AUDIO"], system_instruction=types.Content(parts=[types.Part(text="You are the tutor.")]),
+                                   speech_config=types.SpeechConfig(language_code="en-US"), **kw)
+
+
+def test_session_config():
+    manual = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True))
+    c = openai_live.session_config(config(realtime_input_config=manual, tools=[runtime_tool({"teachingMoves": True})]))
+    assert c["audio"]["input"]["turn_detection"] is None and c["instructions"].startswith("You are the tutor.")
+    move = next(t for t in c["tools"] if t["name"] == "compose_move")["parameters"]
+    assert move["type"] == "object" and move["properties"]["delta"]["enum"] and move["properties"]["values"]["items"] == {"type": "integer"}
+    json.dumps(c)
+    assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["eagerness"] == "low"
+    slow = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(silence_duration_ms=2500))
+    assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
+
+
+def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
+    """The real endpoint, client messages and all, against a local socket that speaks OpenAI's events."""
+    import websockets
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from firebase_admin import auth
+    from app.api.endpoints import lumina_tutor
+
+    got, box = [], {}
+
+    async def openai_side(ws):
+        async def say(*events):
+            for e in events:
+                await ws.send(json.dumps(e))
+        n = 0
+        async for raw in ws:
+            e = json.loads(raw)
+            got.append(e)
+            if e["type"] == "session.update":
+                await say({"type": "session.created"}, {"type": "session.updated"})
+            elif e["type"] == "input_audio_buffer.commit":
+                await say({"type": "input_audio_buffer.committed", "item_id": "u1"})
+            elif e["type"] == "response.create":
+                n += 1
+                r = f"r{n}"
+                await say(created(r), audio(r, item=r), words(f"Line {n}.", r), done(r))
+                if n == 2:
+                    await say(heard("five"))
+
+    async def serve(ready, stop):
+        async with websockets.serve(openai_side, "127.0.0.1", 0) as server:
+            box["port"] = server.sockets[0].getsockname()[1]
+            box["loop"] = asyncio.get_running_loop()
+            ready.set()
+            await stop.wait()
+
+    import threading
+    ready, stop = threading.Event(), asyncio.Event()
+    thread = threading.Thread(target=lambda: asyncio.run(serve(ready, stop)), daemon=True)
+    thread.start()
+    ready.wait(5)
+    monkeypatch.setattr(openai_live, "URL", f"ws://127.0.0.1:{box['port']}/?model=")
+    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k").items():
+        monkeypatch.setattr(openai_live.settings, k, v)
+    monkeypatch.setattr(auth, "verify_id_token", lambda *a, **k: {"uid": "u1"})
+    app = FastAPI()
+    app.include_router(lumina_tutor.router)
+    seen_types, said = [], []
+    with TestClient(app).websocket_connect("/lumina-tutor") as c:
+        c.send_json({"type": "authenticate", "token": "t", "session_mode": "standalone", "lesson_context": {"topic": "Counting"},
+                     "primitive_context": {"primitive_type": "agent-canvas", "instance_id": "i", "primitive_data": {}, "owns_opening": True,
+                                           "audio_input": {"manual_activity": True}}})
+
+        def until(kind, text=None):
+            while True:
+                m = c.receive_json()
+                seen_types.append(m["type"])
+                if m["type"] in ("ai_transcription", "user_transcription") and m["content"]:
+                    said.append((m["type"][:4], m["content"]))
+                if m["type"] == kind and (text is None or m.get("content") == text):
+                    return m
+        until("auth_success")
+        c.send_json({"type": "text", "content": "[ACTIVITY_START] ask how many", "end_of_turn": True})
+        assert until("ai_audio")["sampleRate"] == 24000
+        until("ai_turn_end")
+        c.send_json({"type": "activity_start"})
+        c.send_json({"type": "audio", "data": base64.b64encode(BLOB.data).decode()})
+        c.send_json({"type": "activity_end"})
+        until("ai_transcription", "Line 2.")
+        until("ai_turn_end")
+    box["loop"].call_soon_threadsafe(stop.set)
+    thread.join(5)
+    assert said == [("ai_t", "Line 1."), ("user", "five"), ("ai_t", "Line 2.")]
+    assert got[0]["session"]["audio"]["input"]["turn_detection"] is None and "Counting" in got[0]["session"]["instructions"]
+    assert "ai_error" not in seen_types
+
+
+@pytest.mark.parametrize("env,uid,email,verified,want", [
+    ({}, "u1", "mum@home.test", True, "gemini"),
+    ({"LUMINA_LIVE_PROVIDER": "openai"}, "u1", "mum@home.test", True, "gemini"),
+    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "Mum@home.test, u9"}, "u1", "mum@home.test", True, "openai"),
+    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "mum@home.test"}, "u1", "mum@home.test", False, "gemini"),
+    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "u9"}, "u9", None, False, "openai"),
+    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "mum@home.test"}, "u2", "other@family.test", True, "gemini"),
+    ({"LUMINA_LIVE_PROVIDER": "openai", "OPENAI_ZDR_APPROVED": "yes"}, "u2", "other@family.test", True, "openai"),
+])
+def test_other_families_stay_on_gemini(monkeypatch, env, uid, email, verified, want):
+    base = dict(LUMINA_LIVE_PROVIDER="gemini", LUMINA_HOME_ACCOUNTS="", OPENAI_ZDR_APPROVED="", OPENAI_API_KEY="k")
+    monkeypatch.setattr(ai_provider, "settings", N(**{**base, **env}))
+    assert ai_provider.live_provider(uid, email, verified) == want
