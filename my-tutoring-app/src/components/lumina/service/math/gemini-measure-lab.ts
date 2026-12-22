@@ -73,6 +73,7 @@ function sanitizeEmoji(raw: unknown, fallback: string): string {
 
 const FALLBACK_OBJECT_EMOJI = ['🍎', '🪶', '🧱', '🧸', '🥄', '📚', '🪨', '🧦'];
 const FALLBACK_OBJECT_NAMES = ['apple', 'feather', 'brick', 'teddy', 'spoon', 'book', 'rock', 'sock'];
+const FALLBACK_OBJECT_GRAMS = [180, 1, 2500, 300, 40, 600, 1000, 50];
 const FALLBACK_CONTAINERS = ['tall jug', 'wide bowl', 'round pot', 'little cup', 'big jar', 'water bottle'];
 
 /** Four distinct numbers containing `expected`, all 1-12 — K-sized options. */
@@ -94,7 +95,8 @@ function countOptions(expected: number, count = 4): number[] {
 interface Vocabulary {
   title: string;
   description: string;
-  objects: Array<{ name: string; emoji: string }>;
+  /** `grams`: about what the real thing weighs. It decides which of two objects is heavier and is never shown. */
+  objects: Array<{ name: string; emoji: string; grams: number }>;
   containers: string[];
   unitName: string;
   unitEmoji: string;
@@ -113,7 +115,8 @@ function vocabularySchema(): Schema {
   for (let i = 0; i < 8; i++) {
     props[`object${i}Name`] = { type: Type.STRING, description: `Everyday object ${i} a five-year-old can name and pick up. One or two words.` };
     props[`object${i}Emoji`] = { type: Type.STRING, description: `ONE emoji picturing object ${i}. Emoji only.` };
-    required.push(`object${i}Name`, `object${i}Emoji`);
+    props[`object${i}Grams`] = { type: Type.NUMBER, description: `About how many grams a real object ${i} weighs (a feather 1, an apple 180, a brick 2500). Never shown to the child.` };
+    required.push(`object${i}Name`, `object${i}Emoji`, `object${i}Grams`);
   }
   for (let i = 0; i < 6; i++) {
     props[`container${i}Name`] = { type: Type.STRING, description: `Container ${i} a child would find at home or school (jug, bowl, pot). One or two words.` };
@@ -131,9 +134,8 @@ TOPIC: ${topic}
 AUDIENCE: ${gradeContext}
 INTENT: ${intent}
 
-YOU CHOOSE NO NUMBERS AT ALL — not weights, not capacities, not how many cups.
-The app decides every quantity AFTER your answer, so a number here would be
-both wrong and unfair to the child.
+The only numbers you give are the real-world grams of each object, so the app never says a feather is heavier than
+a ball. Do not write capacities or how many cups: the app decides those AFTER your answer.
 
 RULES:
 - The child is five and cannot read fluently: every line is read ALOUD, so keep it short.
@@ -150,7 +152,7 @@ RULES:
   if (!response.text) throw new Error('No content generated (measure-lab vocabulary)');
   const raw = JSON.parse(response.text) as Record<string, unknown>;
 
-  const objects: Array<{ name: string; emoji: string }> = [];
+  const objects: Vocabulary['objects'] = [];
   const seenName = new Set<string>();
   const seenEmoji = new Set<string>();
   for (let i = 0; i < 8; i++) {
@@ -160,7 +162,9 @@ RULES:
     let emoji = sanitizeEmoji(raw[`object${i}Emoji`], FALLBACK_OBJECT_EMOJI[i]);
     if (seenEmoji.has(emoji)) emoji = FALLBACK_OBJECT_EMOJI.find((e) => !seenEmoji.has(e)) ?? FALLBACK_OBJECT_EMOJI[i];
     seenEmoji.add(emoji);
-    objects.push({ name, emoji });
+    const said = Number(raw[`object${i}Grams`]);
+    const known = FALLBACK_OBJECT_NAMES.indexOf(name.toLowerCase());
+    objects.push({ name, emoji, grams: known >= 0 ? FALLBACK_OBJECT_GRAMS[known] : said > 0 ? said : 0 });
   }
 
   const containers: string[] = [];
@@ -188,10 +192,16 @@ RULES:
 
 const SHAPES: ContainerShape[] = ['tall', 'wide', 'round'];
 
-/** balance_predict — the two objects must differ in weight, or the pan sits
- *  level and the question has no answer. */
+/** How many times heavier the heavier object really is, so a child can know it before weighing. */
+const WEIGHT_GAP = 3;
+
+/** balance_predict — the pan tips the way the REAL objects would. The weights used to be drawn at random, and a feather
+ *  came out heavier than a ball. Only a pair whose real weights are far apart is asked. */
 function buildBalance(v: Vocabulary, i: number): MeasureLabChallenge {
-  const pair = shuffle(v.objects).slice(0, 2);
+  const pairs = v.objects.flatMap((heavier) => v.objects
+    .filter((lighter) => lighter.grams > 0 && heavier.grams >= WEIGHT_GAP * lighter.grams).map((lighter) => ({ heavier, lighter })));
+  const { heavier, lighter } = shuffle(pairs)[0] ?? {
+    heavier: { name: 'brick', emoji: '🧱' }, lighter: { name: 'feather', emoji: '🪶' } };
   // Weights are ordinal, not grams: all the child ever sees is which way it tips.
   const heavy = randInt(6, 10);
   const light = randInt(1, heavy - 2);
@@ -200,16 +210,17 @@ function buildBalance(v: Vocabulary, i: number): MeasureLabChallenge {
   // one run in sixteen, and a child who taps the right-hand object every time
   // scores full marks without weighing anything.
   const heavyFirst = i % 2 === 0;
+  const [first, second] = heavyFirst ? [heavier, lighter] : [lighter, heavier];
   const left: MeasureObject = {
     id: `obj-${i}-l`,
-    name: pair[0].name,
-    emoji: pair[0].emoji,
+    name: first.name,
+    emoji: first.emoji,
     weight: heavyFirst ? heavy : light,
   };
   const right: MeasureObject = {
     id: `obj-${i}-r`,
-    name: pair[1].name,
-    emoji: pair[1].emoji,
+    name: second.name,
+    emoji: second.emoji,
     weight: heavyFirst ? light : heavy,
   };
   return {

@@ -301,7 +301,7 @@ const MEDIAL_WORD_BANK: Record<string, { word: string; emoji: string }[]> = {
   ],
   o: [
     { word: 'hot', emoji: '🔥' }, { word: 'dog', emoji: '🐶' }, { word: 'log', emoji: '🪵' },
-    { word: 'mop', emoji: '🧹' }, { word: 'top', emoji: '🔝' }, { word: 'hop', emoji: '🐰' },
+    { word: 'mop', emoji: '🧹' }, { word: 'pop', emoji: '🍿' }, { word: 'hop', emoji: '🐰' },
     { word: 'pot', emoji: '🍲' }, { word: 'fox', emoji: '🦊' }, { word: 'box', emoji: '📦' },
     { word: 'sock', emoji: '🧦' }, { word: 'rock', emoji: '🪨' }, { word: 'frog', emoji: '🐸' },
   ],

@@ -5,7 +5,7 @@
  * item from a five-step routine.
  */
 import { describe, expect, it } from 'vitest';
-import { keyDurationOrder, keyMissingMiddle, keyTimeOfDay, periodOfTime, periodPlan } from './gemini-time-sequencer';
+import { activityPicture, keyBeforeAfter, keyDurationCompare, keyDurationOrder, keyMissingMiddle, keyTimeOfDay, periodOfTime, periodPlan, sharedPicture } from './gemini-time-sequencer';
 import { validateTimeSequencerData } from '../../primitives/visual-primitives/math/timeSequencer.boss';
 import type { TimeSequencerChallenge } from '../../primitives/visual-primitives/math/TimeSequencer';
 
@@ -86,5 +86,48 @@ describe('missing-middle (PTRN001-03-E)', () => {
   it('refuses a routine with a blank or repeated step', () => {
     expect(keyMissingMiddle({ ...flat, step2Label: '' }, 0)).toMatch(/no label/);
     expect(keyMissingMiddle({ ...flat, step4Label: 'water it' }, 0)).toMatch(/share a label/);
+  });
+});
+
+describe('before-after: one right answer, keyed from the times', () => {
+  const flat = (o: Record<string, unknown> = {}) => ({ instruction: 'What happens AFTER lunch?', hint: 'Think!', relation: 'after',
+    referenceLabel: 'Eat lunch', referenceEmoji: '🍽️', referenceTime: '12:00 PM',
+    option0Label: 'Wake up', option0Emoji: '🌅', option0Time: '7:00 AM', option1Label: 'Eat dinner', option1Emoji: '🍝', option1Time: '6:00 PM',
+    option2Label: 'Eat breakfast', option2Emoji: '🍳', option2Time: '7:30 AM', correctOptionIndex: 1, ...o });
+  it('keeps the only option on the asked side', () => {
+    const c = ok(keyBeforeAfter(flat(), 0));
+    expect(c).toMatchObject({ relation: 'after', correctEvent: 'opt1' });
+    expect(() => valid(c)).not.toThrow();
+  });
+  it('refuses two right answers, a key its times contradict, and a card with no time', () => {
+    expect(keyBeforeAfter(flat({ option0Label: 'Go to bed', option0Time: '8:00 PM' }), 0)).toMatch(/2 options come after/);
+    expect(keyBeforeAfter(flat({ correctOptionIndex: 0 }), 0)).toMatch(/disagrees/);
+    expect(keyBeforeAfter(flat({ option2Time: '' }), 0)).toMatch(/no label or time/);
+  });
+});
+
+describe('duration-compare: keyed from the minutes', () => {
+  const flat = (o: Record<string, unknown> = {}) => ({ instruction: 'Which takes longer?', hint: 'Think!', eventALabel: 'Brush teeth', eventAEmoji: '🦷',
+    eventAMinutes: 2, eventBLabel: 'Go to school', eventBEmoji: '🏫', eventBMinutes: 360, correctAnswer: 'B', ...o });
+  it('keeps a clear difference, and the same only for equal minutes', () => {
+    expect(ok(keyDurationCompare(flat(), 0))).toMatchObject({ correctAnswer: 'B', eventA: { emoji: '🪥' } });
+    expect(ok(keyDurationCompare(flat({ eventBMinutes: 2, correctAnswer: 'same' }), 0)).correctAnswer).toBe('same');
+    expect(keyDurationCompare(flat({ eventBMinutes: 3 }), 0)).toMatch(/too close/);
+    expect(keyDurationCompare(flat({ correctAnswer: 'same' }), 0)).toMatch(/disagrees/);
+    expect(keyDurationCompare(flat({ eventBLabel: 'brush teeth' }), 0)).toMatch(/two different/);
+  });
+});
+
+describe('pictures a child who cannot read depends on', () => {
+  it('pictures shoes as shoes and leaves an activity it does not know alone', () => {
+    expect(activityPicture('Put on shoes', '🎒')).toBe('👟');
+    expect(activityPicture('Grab umbrella', '🎒')).toBe('☂️');
+    expect(activityPicture('Feed the dog', '🐕')).toBe('🐕');
+    expect(activityPicture('Feed the dog', '')).toBe('🌟');
+  });
+  it('finds two cards with one picture', () => {
+    const events = [{ id: 'a', label: 'Wake up', emoji: '🌅' }, { id: 'b', label: 'Go outside', emoji: '🌅' }];
+    expect(sharedPicture({ id: 'c1', type: 'sequence-events', instruction: 'x', hint: 'y', events })).toBe('🌅');
+    expect(sharedPicture({ id: 'c1', type: 'sequence-events', instruction: 'x', hint: 'y', events: events.slice(1) })).toBeUndefined();
   });
 });

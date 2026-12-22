@@ -452,7 +452,7 @@ export function keyTimeOfDay(flat: Record<string, unknown>, i: number): TimeSequ
     type: "match-time-of-day",
     instruction: say(flat.instruction, "When does this happen?"),
     hint: say(flat.hint, "Picture yourself doing it. Is the sun up high, going down, or is it dark?"),
-    event: { id: `evt${i + 1}`, label, emoji: (flat.eventEmoji as string) || "🌟", typicalTime: time },
+    event: { id: `evt${i + 1}`, label, emoji: activityPicture(label, flat.eventEmoji), typicalTime: time },
     correctPeriod: period as Period,
   };
 }
@@ -476,7 +476,7 @@ export function keyDurationOrder(flat: Record<string, unknown>, i: number): Time
     if (!label) return `c${i + 1}(activity ${j} has no label)`;
     if (DURATION_WORDS.test(label)) return `c${i + 1}(label "${label}" says how long it takes)`;
     if (!Number.isFinite(minutes) || minutes <= 0 || minutes > 24 * 60) return `c${i + 1}("${label}" has no usable minutes)`;
-    events.push({ id: `e${j + 1}`, label, emoji: (flat[`activity${j}Emoji`] as string) || "🌟", minutes });
+    events.push({ id: `e${j + 1}`, label, emoji: activityPicture(label, flat[`activity${j}Emoji`]), minutes });
   }
   if (new Set(events.map((e) => e.label.toLowerCase())).size !== 3) return `c${i + 1}(two activities share a label)`;
   const sorted = [...events].sort((a, b) => a.minutes! - b.minutes!);
@@ -512,7 +512,7 @@ export function keyMissingMiddle(flat: Record<string, unknown>, i: number, rand:
   for (let j = 0; j < 5; j++) {
     const label = typeof flat[`step${j}Label`] === "string" ? (flat[`step${j}Label`] as string).trim() : "";
     if (!label) return `c${i + 1}(step ${j + 1} has no label)`;
-    steps.push({ id: `s${j}`, label, emoji: (flat[`step${j}Emoji`] as string) || "🌟" });
+    steps.push({ id: `s${j}`, label, emoji: activityPicture(label, flat[`step${j}Emoji`]) });
   }
   if (new Set(steps.map((e) => e.label.toLowerCase())).size !== 5) return `c${i + 1}(two steps share a label)`;
   const options = [
@@ -535,7 +535,99 @@ export function keyMissingMiddle(flat: Record<string, unknown>, i: number, rand:
     optionPlaces: { o1: "before", o3: "after" },
   };
 }
-const VALID_ANSWERS = ["A", "B", "same"];
+/** Pictures for activities models often picture with something else (shoes as a backpack). First match wins. */
+const ACTIVITY_PICTURES: readonly [RegExp, string][] = [
+  [/\bumbrella\b/i, "☂️"], [/\b(?:shoes?|sneakers?)\b/i, "👟"], [/\bboots?\b/i, "🥾"], [/\bsocks?\b/i, "🧦"],
+  [/\b(?:coat|jacket)\b/i, "🧥"], [/\bget dressed\b|\bclothes\b/i, "👕"], [/\btoast\b/i, "🍞"],
+  [/\bcereal\b/i, "🥣"], [/\bsandwich\b/i, "🥪"], [/\bwash (?:my |your )?hands\b/i, "🧼"], [/\bbrush (?:my |your )?teeth\b/i, "🪥"],
+  [/\b(?:pack|backpack)\b.*\bbag\b|\bbackpack\b/i, "🎒"], [/\bbath\b/i, "🛁"], [/\bshower\b/i, "🚿"], [/\bbus\b/i, "🚌"],
+];
+/** The card's picture: code's own for an activity in the table, else the model's. */
+export const activityPicture = (label: string, emoji: unknown): string =>
+  ACTIVITY_PICTURES.find(([re]) => re.test(label))?.[1] ?? (typeof emoji === "string" && emoji.trim() ? emoji : "🌟");
+
+/** What a challenge asks about, for telling two draws apart. */
+const cardLabels = (ch: TimeSequencerChallenge): string =>
+  [ch.relation, ch.referenceEvent, ch.event, ch.firstEvent, ch.eventA, ch.eventB, ...(ch.events ?? [])]
+    .map((x) => (typeof x === "string" ? x : x?.label ?? "")).join("|").toLowerCase();
+
+/** Two cards of one challenge with the same picture: a child who cannot read has no way to tell them apart. */
+export function sharedPicture(ch: TimeSequencerChallenge): string | undefined {
+  const cards = [...(ch.events ?? []), ...(ch.options ?? []), ch.referenceEvent, ch.firstEvent, ch.lastEvent, ch.eventA, ch.eventB]
+    .filter((e): e is EventCard => !!e);
+  const seen = new Map<string, string>();
+  for (const c of cards) {
+    const label = seen.get(c.emoji);
+    if (label !== undefined && label !== c.label.toLowerCase()) return c.emoji;
+    seen.set(c.emoji, c.label.toLowerCase());
+  }
+  return undefined;
+}
+
+/**
+ * One before-after challenge from the model's flat output, or the reason it is refused. Every card carries a clock time,
+ * and the answer must be the ONLY option on the asked side of the shown event: after breakfast, "Put on shoes" beside
+ * "Eat lunch" has two right answers. The key is worked out from the times, and must agree with the model's own.
+ */
+export function keyBeforeAfter(flat: Record<string, unknown>, i: number): TimeSequencerChallenge | string {
+  const relation = String(flat.relation ?? "").toLowerCase().trim();
+  if (relation !== "before" && relation !== "after") return `c${i + 1}(relation "${relation}")`;
+  const referenceLabel = String(flat.referenceLabel ?? "").trim();
+  const at = dayFractionFor(String(flat.referenceTime ?? ""));
+  if (!referenceLabel || at === undefined) return `c${i + 1}(the shown event has no label or time)`;
+  const options: EventCard[] = [];
+  const right: number[] = [];
+  for (let j = 0; j < 3; j++) {
+    const label = String(flat[`option${j}Label`] ?? "").trim();
+    const time = dayFractionFor(String(flat[`option${j}Time`] ?? ""));
+    if (!label || time === undefined) return `c${i + 1}(option ${j} has no label or time)`;
+    if (time === at) return `c${i + 1}("${label}" is at the same time as "${referenceLabel}")`;
+    if ((time > at) === (relation === "after")) right.push(j);
+    options.push({ id: `opt${j}`, label, emoji: activityPicture(label, flat[`option${j}Emoji`]) });
+  }
+  if (new Set([referenceLabel, ...options.map((o) => o.label)].map((l) => l.toLowerCase())).size !== 4) return `c${i + 1}(two cards share a label)`;
+  if (right.length !== 1) return `c${i + 1}(${right.length} options come ${relation} "${referenceLabel}")`;
+  if (right[0] !== flat.correctOptionIndex) return `c${i + 1}(its key ${flat.correctOptionIndex} disagrees with its times ${right[0]})`;
+  return {
+    id: `c${i + 1}`,
+    type: "before-after",
+    instruction: String(flat.instruction ?? "").trim() || `What happens ${relation.toUpperCase()} this one?`,
+    hint: String(flat.hint ?? "").trim() || "Think about your daily routine!",
+    referenceEvent: { id: `ref${i}`, label: referenceLabel, emoji: activityPicture(referenceLabel, flat.referenceEmoji),
+      typicalTime: String(flat.referenceTime) },
+    relation,
+    options,
+    correctEvent: options[right[0]].id,
+  };
+}
+
+/** How many times longer the longer of two activities takes, so a child can tell without a clock. */
+const COMPARE_GAP = 2;
+
+/**
+ * One duration-compare challenge from the model's flat output, or the reason it is refused. The key comes from the
+ * minutes: clearly longer, or exactly as long. "Wash hands" beside "Pack backpack" was keyed as the same.
+ */
+export function keyDurationCompare(flat: Record<string, unknown>, i: number): TimeSequencerChallenge | string {
+  const [a, b] = (["A", "B"] as const).map((side) => {
+    const label = String(flat[`event${side}Label`] ?? "").trim();
+    return { id: `e${side}${i}`, label, emoji: activityPicture(label, flat[`event${side}Emoji`]), minutes: Number(flat[`event${side}Minutes`]) };
+  });
+  if (!a.label || !b.label || a.label.toLowerCase() === b.label.toLowerCase()) return `c${i + 1}(needs two different activities)`;
+  if (!(a.minutes > 0) || !(b.minutes > 0)) return `c${i + 1}(an activity has no usable minutes)`;
+  const key = a.minutes === b.minutes ? "same" : a.minutes >= COMPARE_GAP * b.minutes ? "A" : b.minutes >= COMPARE_GAP * a.minutes ? "B" : null;
+  if (!key) return `c${i + 1}("${a.label}" ${a.minutes} min and "${b.label}" ${b.minutes} min are too close)`;
+  if (key !== flat.correctAnswer) return `c${i + 1}(its key ${flat.correctAnswer} disagrees with its minutes ${key})`;
+  return {
+    id: `c${i + 1}`,
+    type: "duration-compare",
+    instruction: String(flat.instruction ?? "").trim() || "Which takes longer?",
+    hint: String(flat.hint ?? "").trim() || "Think about how much time each activity takes!",
+    eventA: a,
+    eventB: b,
+    correctAnswer: key,
+  };
+}
 
 const SCENARIO_THEMES = [
   "a school day morning routine",
@@ -550,8 +642,10 @@ function randomTheme(): string {
   return SCENARIO_THEMES[Math.floor(Math.random() * SCENARIO_THEMES.length)];
 }
 
-const SHARED_CONTEXT = `Use relatable daily routine activities with fun emojis.
-Emojis to use: 🌅 ☀️ 🌙 🍳 🎒 📚 🏃 🍽️ 🛁 😴 🦷 🚌 🌇 ⭐ 🧹 🎨 🎵 🐕 🍎 🥤
+const SHARED_CONTEXT = `Use relatable daily routine activities.
+Each activity gets ONE emoji that pictures THAT activity: 👟 for putting on shoes, ☂️ for taking an umbrella, 🍞 for eating toast.
+The child may not read, so the picture must say the activity by itself. Choose an activity that has a clear emoji, and never
+give two activities in one challenge the same emoji.
 Use warm, encouraging instruction text appropriate for young children.
 Include helpful hints that guide without giving the answer.`;
 
@@ -762,13 +856,16 @@ const beforeAfterSchema: Schema = {
           relation: { type: Type.STRING, description: "'before' or 'after'" },
           option0Label: { type: Type.STRING, description: "Option 1 label" },
           option0Emoji: { type: Type.STRING, description: "Option 1 emoji" },
+          option0Time: { type: Type.STRING, description: "Option 1 typical clock time (never shown; the app checks the answer with it)" },
           option1Label: { type: Type.STRING, description: "Option 2 label" },
           option1Emoji: { type: Type.STRING, description: "Option 2 emoji" },
+          option1Time: { type: Type.STRING, description: "Option 2 typical clock time (never shown; the app checks the answer with it)" },
           option2Label: { type: Type.STRING, description: "Option 3 label" },
           option2Emoji: { type: Type.STRING, description: "Option 3 emoji" },
+          option2Time: { type: Type.STRING, description: "Option 3 typical clock time (never shown; the app checks the answer with it)" },
           correctOptionIndex: { type: Type.NUMBER, description: "Index of correct option (0, 1, or 2)" },
         },
-        required: ["id", "instruction", "hint", "referenceLabel", "referenceEmoji", "relation", "option0Label", "option0Emoji", "option1Label", "option1Emoji", "option2Label", "option2Emoji", "correctOptionIndex"],
+        required: ["id", "instruction", "hint", "referenceLabel", "referenceEmoji", "referenceTime", "relation", "option0Label", "option0Emoji", "option0Time", "option1Label", "option1Emoji", "option1Time", "option2Label", "option2Emoji", "option2Time", "correctOptionIndex"],
       },
     },
   },
@@ -790,11 +887,13 @@ const durationCompareSchema: Schema = {
           hint: { type: Type.STRING, description: "Hint" },
           eventALabel: { type: Type.STRING, description: "Event A label" },
           eventAEmoji: { type: Type.STRING, description: "Event A emoji" },
+          eventAMinutes: { type: Type.NUMBER, description: "About how many minutes event A takes (never shown)" },
           eventBLabel: { type: Type.STRING, description: "Event B label" },
           eventBEmoji: { type: Type.STRING, description: "Event B emoji" },
+          eventBMinutes: { type: Type.NUMBER, description: "About how many minutes event B takes (never shown)" },
           correctAnswer: { type: Type.STRING, description: "'A', 'B', or 'same'" },
         },
-        required: ["id", "instruction", "hint", "eventALabel", "eventAEmoji", "eventBLabel", "eventBEmoji", "correctAnswer"],
+        required: ["id", "instruction", "hint", "eventALabel", "eventAEmoji", "eventAMinutes", "eventBLabel", "eventBEmoji", "eventBMinutes", "correctAnswer"],
       },
     },
   },
@@ -905,7 +1004,7 @@ ${SHARED_CONTEXT}
       const emoji = flat[`event${j}Emoji`];
       const time = flat[`event${j}Time`];
       if (typeof id === "string" && id && typeof label === "string" && typeof emoji === "string") {
-        events.push({ id, label, emoji, typicalTime: typeof time === "string" && time ? time : undefined });
+        events.push({ id, label, emoji: activityPicture(label, emoji), typicalTime: typeof time === "string" && time ? time : undefined });
       }
     }
 
@@ -1092,8 +1191,12 @@ Each challenge: show a reference event. Ask "What happens BEFORE/AFTER [event]?"
 Provide 3 options. correctOptionIndex is the 0-based index of the correct answer.
 - relation must be 'before' or 'after'.
 - correctOptionIndex must be 0, 1, or 2.
-- Provide a realistic referenceTime (e.g. "12:00 PM") for the reference event.
-- Use varied daily activities that have clear temporal relationships.
+- Provide a realistic referenceTime (e.g. "12:00 PM") for the reference event, and a realistic time for every option.
+- EXACTLY ONE option happens on the asked side of the reference event. The two wrong options happen on the OTHER side: for
+  "after lunch", one option after lunch and two before it (wake up, eat breakfast), never lunch, then dinner AND bedtime.
+  So ask "after" about something in the middle or end of the day, and "before" about something in the start or middle.
+- Use varied daily activities that always happen in the same order. "Read a book" or "play" can come at any time, so they
+  are never an option.
 ${tierSection}
 ${SHARED_CONTEXT}
 `;
@@ -1107,37 +1210,14 @@ ${SHARED_CONTEXT}
   const data = result.text ? JSON.parse(result.text) : null;
   if (!data?.challenges?.length) return { title: "", description: "", challenges: [] };
 
-  const challenges: TimeSequencerChallenge[] = data.challenges.map((flat: Record<string, unknown>, i: number) => {
-    const options: { id: string; label: string; emoji: string }[] = [];
-    for (let j = 0; j < 3; j++) {
-      const label = flat[`option${j}Label`];
-      const emoji = flat[`option${j}Emoji`];
-      if (typeof label === "string" && typeof emoji === "string") {
-        options.push({ id: `opt${j}`, label, emoji });
-      }
-    }
-
-    const rel = typeof flat.relation === "string" ? flat.relation.toLowerCase() : "";
-    const correctIdx = typeof flat.correctOptionIndex === "number"
-      ? Math.min(Math.max(0, Math.floor(flat.correctOptionIndex)), options.length - 1)
-      : 0;
-
-    return {
-      id: `c${i + 1}`,
-      type: "before-after" as const,
-      instruction: (flat.instruction as string) || "What happens next?",
-      hint: (flat.hint as string) || "Think about your daily routine!",
-      referenceEvent: {
-        id: `ref${i}`,
-        label: (flat.referenceLabel as string) || "Event",
-        emoji: (flat.referenceEmoji as string) || "🌟",
-        typicalTime: typeof flat.referenceTime === "string" && flat.referenceTime ? flat.referenceTime : undefined,
-      },
-      relation: ((rel === "before" || rel === "after") ? rel : "after") as "before" | "after",
-      options,
-      correctEvent: options[correctIdx]?.id ?? options[0]?.id,
-    };
-  }).filter((ch: TimeSequencerChallenge) => ch.options && ch.options.length >= 2);
+  const refused: string[] = [];
+  const challenges = (data.challenges as Record<string, unknown>[]).flatMap((flat, i) => {
+    const keyed = keyBeforeAfter(flat, i);
+    if (typeof keyed === "string") { refused.push(keyed); return []; }
+    return [keyed];
+  });
+  console.log(`[TimeSequencer] before-after kept ${challenges.length}/${data.challenges.length}`
+    + (refused.length ? `; refused ${refused.join(", ")}` : ""));
 
   return { title: data.title || "", description: data.description || "", challenges };
 }
@@ -1156,7 +1236,9 @@ Theme: ${theme}.
 Each challenge: show two activities. Student picks which takes longer.
 - correctAnswer must be exactly 'A', 'B', or 'same'.
 - Choose activities with clearly different durations (e.g. brushing teeth vs going to school).
-- Include 1 'same' answer if ${count} >= 3.
+- Give each activity its realistic minutes. One must take at least twice as long as the other.
+- Include 1 'same' answer if ${count} >= 3: two different activities a child would agree take equally long, because they
+  are the same kind of thing (eat an apple and eat a banana), with equal minutes and different emojis.
 ${tierSection}
 ${SHARED_CONTEXT}
 `;
@@ -1170,26 +1252,14 @@ ${SHARED_CONTEXT}
   const data = result.text ? JSON.parse(result.text) : null;
   if (!data?.challenges?.length) return { title: "", description: "", challenges: [] };
 
-  const challenges: TimeSequencerChallenge[] = data.challenges.map((flat: Record<string, unknown>, i: number) => {
-    const ans = typeof flat.correctAnswer === "string" ? flat.correctAnswer : "";
-    return {
-      id: `c${i + 1}`,
-      type: "duration-compare" as const,
-      instruction: (flat.instruction as string) || "Which takes longer?",
-      hint: (flat.hint as string) || "Think about how much time each activity takes!",
-      eventA: {
-        id: `eA${i}`,
-        label: (flat.eventALabel as string) || "Activity A",
-        emoji: (flat.eventAEmoji as string) || "🌟",
-      },
-      eventB: {
-        id: `eB${i}`,
-        label: (flat.eventBLabel as string) || "Activity B",
-        emoji: (flat.eventBEmoji as string) || "⭐",
-      },
-      correctAnswer: (VALID_ANSWERS.includes(ans) ? ans : "A") as "A" | "B" | "same",
-    };
+  const refused: string[] = [];
+  const challenges = (data.challenges as Record<string, unknown>[]).flatMap((flat, i) => {
+    const keyed = keyDurationCompare(flat, i);
+    if (typeof keyed === "string") { refused.push(keyed); return []; }
+    return [keyed];
   });
+  console.log(`[TimeSequencer] duration-compare kept ${challenges.length}/${data.challenges.length}`
+    + (refused.length ? `; refused ${refused.join(", ")}` : ""));
 
   return { title: data.title || "", description: data.description || "", challenges };
 }
@@ -1512,19 +1582,30 @@ export const generateTimeSequencer = async (
   const challengesPerType = Math.max(1, Math.ceil(totalTarget / allowedTypes.length));
 
   // ── Dispatch sub-generators in parallel ──
-  const results = await Promise.all(
-    allowedTypes
-      .filter((t) => GENERATOR_MAP[t])
-      .map((t) => GENERATOR_MAP[t](
-        topic,
-        gradeLevel,
-        challengesPerType,
-        buildScopeSection(t) + intentSection,
-        t === "sequence-events" || t === "clock-sequence"
-          ? { minEvents: eventWindow.min, emitType: t }
-          : undefined,
-      )),
-  );
+  // A challenge with two cards that share a picture is dropped; a type left short of what was asked is drawn once more.
+  const drawType = async (t: string): Promise<SubResult> => {
+    const draw = () => GENERATOR_MAP[t](
+      topic,
+      gradeLevel,
+      challengesPerType,
+      buildScopeSection(t) + intentSection,
+      t === "sequence-events" || t === "clock-sequence"
+        ? { minEvents: eventWindow.min, emitType: t }
+        : undefined,
+    );
+    const usable = (r: SubResult) => r.challenges.filter((ch) => {
+      const shared = sharedPicture(ch);
+      if (shared) console.warn(`[TimeSequencer] ${t} ${ch.id} dropped: two cards are pictured ${shared}`);
+      return !shared;
+    });
+    const first = await draw();
+    const kept = usable(first);
+    if (kept.length >= Math.min(3, challengesPerType)) return { ...first, challenges: kept };
+    console.warn(`[TimeSequencer] ${t} has ${kept.length} usable challenge(s), drawing again`);
+    const more = usable(await draw()).filter((ch) => !kept.some((k) => cardLabels(k) === cardLabels(ch)));
+    return { ...first, challenges: [...kept, ...more].slice(0, challengesPerType) };
+  };
+  const results = await Promise.all(allowedTypes.filter((t) => GENERATOR_MAP[t]).map(drawType));
 
   // ── Combine results ──
   let allChallenges: TimeSequencerChallenge[] = [];

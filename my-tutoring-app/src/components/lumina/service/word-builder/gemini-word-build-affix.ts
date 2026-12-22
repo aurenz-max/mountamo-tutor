@@ -29,7 +29,7 @@ const schema: Schema = {
     asks: {
       type: Type.ARRAY, minItems: '4', maxItems: '6',
       items: { type: Type.OBJECT, properties: {
-        ask: { type: Type.STRING, description: 'One sentence naming a MEANING, never a word that answers it.' },
+        ask: { type: Type.STRING, description: 'One sentence naming a MEANING, read aloud to the child. Never a word that answers it, never a part id.' },
         examples: { type: Type.ARRAY, minItems: '2', maxItems: '5', items: { type: Type.STRING },
           description: "Board words that fit the ask, each as its part ids joined by '+': 'pre-re+root-play'." },
       }, required: ['ask', 'examples'] },
@@ -68,7 +68,8 @@ Rules (an item that breaks one is dropped):
    (re+play = replay). Never a word that needs a spelling change at the join (happy+ly, hop+ing, care+ing).
 3. Each ask is ONE sentence of at most ${MAX_ASK_CHARS} characters that describes a MEANING in a child's words: "Make a
    word that means to do something again." It never contains any word that would answer it, never names a part, and
-   has no quotation marks. Each ask names a different meaning.
+   has no quotation marks. Each ask names a different meaning. The ask is read aloud to the child, so the example words
+   and their part ids go in "examples" only, never at the end of the ask.
    ${g <= 2 ? 'Use only words a six-year-old says every day, at most 12 words, and say one plain meaning: "Make a word that means it already happened." "Make a word that means to do it again." "Make a word that means not happy or not kind." Never abstract words such as action, describes, reversing, individual.'
     : 'Name one specific meaning in plain words; avoid vague asks that many unrelated words could fit ("how someone acts").'}
 4. Each ask lists 2-5 example words from the board that truly mean what it asks, in their usual meaning, each written

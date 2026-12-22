@@ -1,6 +1,7 @@
 import { Type, Schema } from "@google/genai";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
+import { rhymingPairs } from "../wordSpace/rhymePairs";
 import type {
   PoetryLabData,
   FigurativeInstance,
@@ -49,9 +50,9 @@ const rhymeHuntSchema: Schema = {
     mode: { type: Type.STRING, enum: ["rhyme_hunt"], description: "Must match the challenge type" },
     rounds: {
       type: Type.ARRAY,
-      minItems: "3",
-      maxItems: "4",
-      description: "3-4 distinct audio-first rhyme rounds",
+      minItems: "6",
+      maxItems: "6",
+      description: "6 distinct audio-first rhyme rounds",
       items: {
         type: Type.OBJECT,
         properties: {
@@ -294,11 +295,19 @@ const lineEnding = (line: string): string => {
 const containsEmojiPicture = (value: string): boolean =>
   /[\u2600-\u27BF\u2B00-\u2BFF]|[\uD83C-\uDBFF][\uDC00-\uDFFF]/.test(value);
 
-const finalizeRhymeHunt = (result: PoetryLabData): PoetryLabData => {
-  let rejected = 0;
-  const rounds: RhymeHuntRound[] = [];
+/** Too few rounds passed; the ones that did are kept for the next attempt to add to. */
+class TooFewRounds extends Error {
+  constructor(readonly rounds: readonly RhymeHuntRound[]) {
+    super(`PoetryLab rhyme_hunt needs at least 3 valid rounds; received ${rounds.length}`);
+  }
+}
 
-  const rawRounds = (result.rounds ?? []).slice(0, 4);
+const finalizeRhymeHunt = (result: PoetryLabData, earlier: readonly RhymeHuntRound[] = []): PoetryLabData => {
+  let rejected = 0;
+  const rounds: RhymeHuntRound[] = [...earlier];
+  const pairs = new Set(rounds.map(r => [r.rhymeWordA, r.rhymeWordB].sort().join(' ')));
+
+  const rawRounds = (result.rounds ?? []).slice(0, 6);
   for (let index = 0; index < rawRounds.length; index++) {
     const rawRound = rawRounds[index];
     const poemLines = (rawRound.poemLines ?? []).map((line: string) => (line ?? '').trim()).filter(Boolean);
@@ -311,25 +320,27 @@ const finalizeRhymeHunt = (result: PoetryLabData): PoetryLabData => {
         (candidate.emoji ?? '').trim(),
       ]),
     );
-    const rhymeWordA = normalizeRhymeWord(rawRound.rhymeWordA ?? '');
-    const rhymeWordB = normalizeRhymeWord(rawRound.rhymeWordB ?? '');
+    // The key is the pair that rhymes by sound, worked out from the line endings. The model's own pair is not used: it
+    // keyed box/rock beside sock/rock, and house/couch.
+    const rhyming = rhymingPairs(endings);
+    const [rhymeWordA, rhymeWordB] = rhyming.length === 1 ? rhyming[0] : ['', ''];
 
     const valid = poemLines.length === 4
       && endings.every(Boolean)
       && uniqueEndings.size === 4
       && rawCandidates.length === 4
       && endings.every((word: string) => containsEmojiPicture(emojiByWord.get(word) ?? ''))
-      && rhymeWordA !== rhymeWordB
-      && uniqueEndings.has(rhymeWordA)
-      && uniqueEndings.has(rhymeWordB);
+      && rhyming.length === 1
+      && !pairs.has([rhymeWordA, rhymeWordB].sort().join(' '));
 
-    if (!valid) {
-      rejected += 1;
+    if (!valid || rounds.length >= 4) {
+      if (!valid) rejected += 1;
       continue;
     }
+    pairs.add([rhymeWordA, rhymeWordB].sort().join(' '));
 
     rounds.push({
-      id: `rhyme-hunt-${index + 1}`,
+      id: `rhyme-hunt-${rounds.length + 1}`,
       type: 'rhyme_hunt',
       poemLines: poemLines as RhymeHuntRound['poemLines'],
       candidates: endings.map((word: string) => ({ word, emoji: emojiByWord.get(word)! })) as RhymeHuntRound['candidates'],
@@ -342,7 +353,7 @@ const finalizeRhymeHunt = (result: PoetryLabData): PoetryLabData => {
     console.warn(`[PoetryLab] Rejected ${rejected} invalid rhyme_hunt round(s)`);
   }
   if (rounds.length < 3) {
-    throw new Error(`PoetryLab rhyme_hunt needs at least 3 valid rounds; received ${rounds.length}`);
+    throw new TooFewRounds(rounds);
   }
 
   return {
@@ -512,11 +523,13 @@ GRADE: ${gradeLevelKey === '1' ? '1' : 'K'}. MODE: rhyme_hunt.
 
 ${challengeTypeSection}
 
-Generate exactly 4 DISTINCT rounds (post-validation may retain 3-4). For EVERY round:
+Generate exactly 6 DISTINCT rounds; the app checks them by sound and keeps the first 4 that pass. For EVERY round:
 1. Write exactly 4 nursery-style poemLines, each only 3-6 simple words, in ABCB form.
 2. There must be EXACTLY ONE rhyming pair among the four line-ending words: lines 2 and 4. Lines 1 and 3 must not rhyme with each other or with that pair.
 3. Use loud, obvious, sayable, CVC-heavy rhymes such as cat/hat. Keep vocabulary concrete and familiar to K-1 children.
-4. candidates must contain exactly the four line-ending words, in line order. Each emoji field must be an ACTUAL single Unicode emoji picture (for example 🐱 or 🎩), never a translated word, letters, or descriptive text.
+   The pair must end in exactly the same vowel and final sounds: house/mouse rhymes; house/couch and box/rock do not. Say
+   every line-ending word against the other three before you keep it; the app drops a round with no rhyme or with two.
+4. candidates must contain exactly the four line-ending words, in line order. Each emoji field must be an ACTUAL single Unicode emoji picture (for example 🐱 or 🎩), never a translated word, letters, or descriptive text. End each line with a thing the child can see in its emoji (moon 🌙, log 🪵), never a word like by, past or tune that has no picture.
 5. rhymeWordA and rhymeWordB must be the answer words as TEXT, never positional indices.
 6. Do not reuse the same rhyme pair in another round.`
     : requestedMode === 'analysis'
@@ -544,8 +557,9 @@ Generate:
 2. templateType matching the grade level
 3. templateConstraints with lineCount (and acrosticWord if templateType is acrostic, rhymePattern if the poem should rhyme)`;
 
-  const maxAttempts = requestedMode === 'rhyme_hunt' ? 2 : 1;
+  const maxAttempts = requestedMode === 'rhyme_hunt' ? 3 : 1;
   let lastError: unknown;
+  let goodRounds: readonly RhymeHuntRound[] = [];
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const response = await ai.models.generateContent({
@@ -562,7 +576,7 @@ Generate:
       if (!text) throw new Error("No data returned from Gemini API");
       const parsed = JSON.parse(text) as PoetryLabData;
       const result = requestedMode === 'rhyme_hunt'
-        ? finalizeRhymeHunt(parsed)
+        ? finalizeRhymeHunt(parsed, goodRounds)
         : requestedMode === 'composition'
           ? finalizeComposition(parsed)
           : finalizeAnalysis(parsed);
@@ -592,6 +606,7 @@ Generate:
       return { ...result, ...restConfig };
     } catch (error) {
       lastError = error;
+      if (error instanceof TooFewRounds) goodRounds = error.rounds;
       if (attempt < maxAttempts) {
         console.warn(`[PoetryLab] rhyme_hunt generation attempt ${attempt} rejected; retrying`, error);
       }

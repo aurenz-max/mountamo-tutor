@@ -52,7 +52,7 @@ export const K_RHYME_FAMILIES: ReadonlyArray<{ family: string; words: ReadonlyAr
   { family: '-ot', words: [['pot', '🍲'], ['hot', '🔥'], ['dot', '⚫'], ['cot', '🛏️']] },
   { family: '-un', words: [['sun', '☀️'], ['bun', '🍞'], ['run', '🏃'], ['fun', '🎉']] },
   { family: '-en', words: [['hen', '🐔'], ['pen', '🖊️'], ['ten', '🔟'], ['den', '🕳️']] },
-  { family: '-op', words: [['top', '🔝'], ['mop', '🧹'], ['pop', '🍿'], ['hop', '🐰']] },
+  { family: '-op', words: [['mop', '🧹'], ['pop', '🍿'], ['hop', '🐰']] },
   { family: '-ug', words: [['bug', '🐛'], ['rug', '🧶'], ['mug', '☕'], ['hug', '🤗']] },
   { family: '-ip', words: [['lip', '👄'], ['zip', '🤐'], ['ship', '🚢'], ['drip', '💧']] },
   { family: '-ox', words: [['box', '📦'], ['fox', '🦊'], ['ox', '🐂']] },
