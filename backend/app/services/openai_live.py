@@ -7,13 +7,17 @@ endpoint, its floor gate, the tool bridges and the client know nothing about the
 What differs, and where it is handled:
   * One response at a time. A request for speech while one runs waits here and is sent when that one ends.
   * Input audio is 24 kHz only, and the client records 16 kHz: `Upsampler`.
-  * With manual turns the server keeps every frame it gets, so frames outside a turn are dropped here.
+  * With manual turns the server keeps every frame it gets, so frames outside a turn stay here. The client opens a turn after sending
+    the frame that crossed its bar, so the last LEAD_MS go in front of the turn; without them the first sound of each word was cut.
   * The child's words are transcribed beside the reply and can arrive after it starts. The client reads a transcript as the opening
     of a new exchange, so the tutor's words and turn end wait for it. Her voice does not wait.
   * The model may say a lead-in to the grown-up in the room ("Okay, got it. I'll say the task and then stop.") as an item of its own,
     marked `phase: commentary`. It waits here and is dropped when the real line follows. With nothing after it, or a tool call, it is
     the line, and is played.
-  * A call takes one result. Later updates to it (a watched workspace) go in as system messages.
+  * A call takes one result. Later updates to it (a watched workspace) go in as system messages, and each replaces the one before.
+  * The API counts the whole conversation against the account's tokens per minute, before its own truncation. Every screen change used
+    to add a copy of the workspace, and after six minutes each request alone was over the limit and refused (2026-12-22). Old items
+    are deleted here (`_trim`), and a refused reply is asked for again.
   * No resumption handles and a 60 minute limit: the conversation is kept here as text and replayed into a new connection.
 Docs: https://developers.openai.com/api/docs/guides/realtime-conversations
 """
@@ -21,6 +25,7 @@ import asyncio
 import base64
 import json
 import logging
+import re
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -43,10 +48,20 @@ OUT_RATE = 24000
 TRANSCRIPT_WAIT_S = 4.0
 # Shorter than this is a click, and the API refuses to take it as a turn.
 MIN_TURN_MS = 100
+LEAD_MS = 300
 TOOL_WAIT_S = 5.0
 # Reconnect between turns before the 60 minute limit cuts a sentence.
 RECONNECT_AFTER_S = 55 * 60
 HISTORY_CHARS = 12000
+# The conversation the model keeps, in estimated tokens beside the instructions. Over the first number, the oldest items are deleted
+# down to the second, in one go so the cached start is reused in between.
+CONTEXT_MAX = 12000
+CONTEXT_KEEP = 6000
+# A message this long describes the activity on screen. The newest one stays, however old it gets.
+BRIEF_CHARS = 1500
+# A refused reply is asked for again this many times. Then the session reconnects with a short history.
+REPLY_RETRIES = 3
+RETRY_WAIT_S = (1.0, 15.0)
 HANDLE_TTL_S = 2 * 60 * 60
 
 # USD per 1M tokens: text in, cached text in, audio in, cached audio in, text out, audio out (pricing page, 2026-12-22).
@@ -139,7 +154,12 @@ def json_schema(schema: Any) -> Dict[str, Any]:
 
 
 def turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
-    """None when the client brackets each turn itself."""
+    """None when the client brackets each turn itself. LUMINA_OPENAI_TURNS hands every session's turns to OpenAI instead."""
+    if settings.LUMINA_OPENAI_TURNS == "semantic_vad":
+        return {"type": "semantic_vad", "eagerness": settings.LUMINA_OPENAI_EAGERNESS, "create_response": True, "interrupt_response": True}
+    if settings.LUMINA_OPENAI_TURNS == "server_vad":
+        return {"type": "server_vad", "threshold": 0.5, "silence_duration_ms": 900, "prefix_padding_ms": 300,
+                "create_response": True, "interrupt_response": True}
     vad = getattr(realtime_input_config, "automatic_activity_detection", None)
     if vad is None:
         # Waits longest for a child who stops to think.
@@ -204,9 +224,14 @@ class OpenAILiveSession:
         self.out: asyncio.Queue = asyncio.Queue()
         self.reader: Optional[asyncio.Task] = None
         self.lock = asyncio.Lock()
-        # The learner's turn, under manual brackets.
+        # The learner's turn.
         self.speaking = False
+        self.deaf = False                      # the app wants no turns from the learner's voice now
         self.turn_ms = 0.0
+        self.lead: List[bytes] = []            # the newest frames outside a turn
+        self.cut = False                       # this turn stopped a reply before any of it was heard
+        self.voiced = False                    # the running reply has made a sound
+        self.levels: List[float] = []          # loudness of each frame, 0 to 1
         # The model's response.
         self.active: Optional[str] = None      # id of the running response, or "asked" between the request and its start
         self.wanted = False                    # another response is due when this one ends
@@ -229,21 +254,72 @@ class OpenAILiveSession:
         self.wait_timer: Optional[asyncio.TimerHandle] = None
         self.handle_sent = False
         self.frame: Optional[str] = None       # the item holding the newest picture of the screen
+        # The conversation as the API holds it: item id -> [estimated tokens, call id]. Oldest first.
+        self.items: Dict[str, List[Any]] = {}
+        self.brief: Optional[str] = None       # the item describing the activity on screen
+        self.notes: Dict[str, str] = {}        # a watched tool's newest update, not sent yet
+        self.note_items: Dict[str, str] = {}   # and the item holding the last one sent
+        self.refusals = 0                      # in a row
+        self.retry: Optional[asyncio.TimerHandle] = None
 
     # ── Sending ───────────────────────────────────────────────────────────────
 
     async def _send(self, kind: str, **fields) -> None:
         await self.ws.send(json.dumps({"type": kind, **fields}))
 
-    async def _message(self, role: str, text: str) -> None:
-        kind = "output_text" if role == "assistant" else "input_text"
-        await self._send("conversation.item.create", item={"type": "message", "role": role, "content": [{"type": kind, "text": text}]})
+    async def _message(self, role: str, text: str) -> str:
+        kind, item = "output_text" if role == "assistant" else "input_text", uuid.uuid4().hex
+        await self._send("conversation.item.create", item={"id": item, "type": "message", "role": role, "content": [{"type": kind, "text": text}]})
+        self._holds(item, len(text) / 3)
+        if role == "user" and len(text) >= BRIEF_CHARS:
+            self.brief = item
+        return item
+
+    def _holds(self, item: Optional[str], tokens: float, call: Optional[str] = None) -> None:
+        if item:
+            entry = self.items.setdefault(item, [0.0, None])
+            entry[0] += tokens
+            entry[1] = call or entry[1]
+
+    async def _forget(self, item: str) -> None:
+        self.items.pop(item, None)
+        await self._send("conversation.item.delete", item_id=item)
+
+    async def _update_notes(self) -> None:
+        """The newest state of what the model watches, in place of the last one it got."""
+        notes, self.notes = self.notes, {}
+        for name, body in notes.items():
+            old = self.note_items.pop(name, None)
+            if old in self.items:
+                await self._forget(old)
+            self.note_items[name] = await self._message("system", f"Update from {name}: {body}")
+
+    async def _trim(self, most: float, keep: float) -> None:
+        size = sum(tokens for tokens, _ in self.items.values())
+        if size <= most:
+            return
+        before, stays = size, {self.brief, self.frame, next(reversed(self.items)), *self.note_items.values()}
+        for item in list(self.items):
+            if size <= keep:
+                break
+            if item not in self.items or item in stays or self.items[item][1] in self.open_calls:
+                continue
+            call = self.items[item][1]  # a call and its result go together
+            for i in [i for i, (_, c) in self.items.items() if i == item or (call and c == call)]:
+                size -= self.items[i][0]
+                await self._forget(i)
+        logger.info("Trimmed the tutor's conversation from about %d to %d tokens", before, size)
 
     async def _respond(self) -> None:
+        if self.speaking and not self.manual:
+            self.wanted = False
+            return  # OpenAI replies when the child stops, with this message already in the conversation
+        self._stop_retry()
         if self.active:
             self.wanted = True
             return
-        self.active, self.wanted = "asked", False
+        self.active, self.wanted, self.voiced = "asked", False, False
+        await self._trim(CONTEXT_MAX, CONTEXT_KEEP)
         await self._send("response.create", event_id="ask")
 
     async def _stop_speaking(self) -> None:
@@ -261,6 +337,29 @@ class OpenAILiveSession:
         if self.item and heard < self.item_ms:
             await self._send("conversation.item.truncate", item_id=self.item, content_index=0, audio_end_ms=int(heard))
         self.item = None
+
+    def _stop_retry(self) -> bool:
+        waiting, self.retry = self.retry, None
+        if waiting:
+            waiting.cancel()
+        return waiting is not None
+
+    async def _refused(self, error: Dict[str, Any]) -> None:
+        """The API would not make this reply. The turn stays open while it is asked for again, so the child is not left in silence."""
+        self.refusals += 1
+        if self.refusals > REPLY_RETRIES:
+            raise ConnectionError(f"OpenAI refused {self.refusals} replies in a row: {error.get('message') or error.get('code')}")
+        await self._trim(0, CONTEXT_KEEP / 2 ** self.refusals)
+        told = re.search(r"try again in ([\d.]+)(ms|s)", error.get("message") or "")
+        wait = float(told[1]) / (1000 if told[2] == "ms" else 1) + 0.25 if told else 2.0
+        wait = min(max(wait, RETRY_WAIT_S[0]), RETRY_WAIT_S[1])
+        logger.warning("Asking for the refused reply again in %.1fs (%d of %d)", wait, self.refusals, REPLY_RETRIES)
+        self.retry = asyncio.get_running_loop().call_later(wait, lambda: asyncio.ensure_future(self._ask_again()))
+
+    async def _ask_again(self) -> None:
+        async with self.lock:
+            if self.retry:
+                await self._respond()
 
     def _hold_turn(self, on: bool) -> None:
         """A turn that made a call ends with the tool's answer. A tool that never answers must not keep the floor."""
@@ -281,7 +380,7 @@ class OpenAILiveSession:
         self._deliver(_server(interrupted=True))
 
     async def send_realtime_input(self, *, text: Optional[str] = None, audio: Any = None, activity_start: Any = None, activity_end: Any = None,
-                                  video: Any = None) -> None:
+                                  video: Any = None, blip: bool = False) -> None:
         async with self.lock:
             if video is not None:
                 await self._look(video)
@@ -290,35 +389,70 @@ class OpenAILiveSession:
                 if self.active:
                     await self._stop_speaking()
                 self._remember("user", text)
+                await self._update_notes()
                 await self._message("user", text)
                 await self._respond()
+            elif not self.manual and (activity_start is not None or activity_end is not None):
+                return  # OpenAI finds the turns; the client's own detector only drives its screen
             elif activity_start is not None:
-                self.speaking, self.turn_ms, self.up = True, 0.0, Upsampler()
+                self.speaking, self.turn_ms, self.up, self.levels = True, 0.0, Upsampler(), []
                 self.wanted = False
+                self.cut = self._stop_retry()
+                if self.cut:
+                    self._interrupted()
+                self.cut = self.cut or bool(self.active and self.active not in self.stopped and not self.voiced)
                 await self._stop_speaking()
                 await self._send("input_audio_buffer.clear")
+                if self.lead:
+                    await self._send("input_audio_buffer.append", audio=base64.b64encode(self.up(b"".join(self.lead))).decode())
+                self.lead = []
             elif activity_end is not None:
                 if not self.speaking:
                     return
                 self.speaking = False
-                if self.turn_ms < MIN_TURN_MS:
+                logger.info("The child's turn: %d ms, average level %.4f, loudest 100 ms %.4f", self.turn_ms, *self._levels())
+                if blip or self.turn_ms < MIN_TURN_MS:
                     await self._send("input_audio_buffer.clear")
-                    self._deliver(_server(turn_complete=True))
+                    if self.cut:
+                        await self._respond()  # a bump must not cost the child the answer they were waiting for
+                    else:
+                        self._deliver(_server(turn_complete=True))
                     return
+                await self._update_notes()
                 await self._send("input_audio_buffer.commit")
                 await self._respond()
-            elif audio is not None and (self.speaking or not self.manual):
+            elif audio is not None and self.manual and not self.speaking:
+                self.lead.append(audio.data)
+                while sum(map(len, self.lead)) - len(self.lead[0]) >= LEAD_MS * 32:
+                    self.lead.pop(0)
+            elif audio is not None and not self.deaf:
                 pcm = audio.data
-                self.turn_ms += len(pcm) / 32
+                if self.manual:
+                    self.turn_ms += len(pcm) / 32
+                    self.levels.append(float(np.sqrt(np.mean((np.frombuffer(pcm[:len(pcm) // 2 * 2], "<i2") / 32768.0) ** 2))) if len(pcm) > 1 else 0.0)
                 await self._send("input_audio_buffer.append", audio=base64.b64encode(self.up(pcm)).decode())
+
+    async def hold_turns(self, held: bool) -> None:
+        """While held, the learner's voice opens no turn: a task done by hand, where the tutor must stay silent."""
+        async with self.lock:
+            if self.manual or held == self.deaf:
+                return
+            self.deaf = held
+            if held:
+                self.speaking = False
+                await self._send("input_audio_buffer.clear")
+
+    def _levels(self) -> tuple:
+        return (sum(self.levels) / len(self.levels), max(self.levels)) if self.levels else (0.0, 0.0)
 
     async def _look(self, frame: Any) -> None:
         """The newest picture of the screen. The one before it is taken out, so a long session does not pay for every frame."""
         last, self.frame = self.frame, uuid.uuid4().hex
         await self._send("conversation.item.create", item={"id": self.frame, "type": "message", "role": "user", "content": [
             {"type": "input_image", "image_url": f"data:{frame.mime_type};base64,{_b64(frame.data)}"}]})
-        if last:
-            await self._send("conversation.item.delete", item_id=last)
+        self._holds(self.frame, 1000)
+        if last in self.items:
+            await self._forget(last)
 
     async def send(self, *, input: Any, end_of_turn: bool = False) -> None:
         """The older pages' call: text, or a chunk of the learner's voice as {data, mime_type}."""
@@ -333,11 +467,17 @@ class OpenAILiveSession:
             for r in function_responses:
                 body = json.dumps(r.response, default=str)
                 if r.id in self.answered:
-                    await self._message("system", f"Update from {r.name}: {body}")
+                    # Kept until the model is next asked to speak. A child's taps change the screen many times between two replies.
+                    self.notes[r.name] = body
+                    if self.speaking and not self.manual:
+                        await self._update_notes()  # there the server asks, the moment the child stops
                 else:
                     self.answered.add(r.id)
                     self.open_calls.pop(r.id, None)
-                    await self._send("conversation.item.create", item={"type": "function_call_output", "call_id": r.id, "output": body})
+                    await self._update_notes()
+                    item = uuid.uuid4().hex
+                    await self._send("conversation.item.create", item={"id": item, "type": "function_call_output", "call_id": r.id, "output": body})
+                    self._holds(item, len(body) / 3, r.id)
                 silent = str(getattr(r.scheduling, "value", r.scheduling) or "").upper() == "SILENT"
                 if not silent and not self.speaking:
                     self._hold_turn(False)
@@ -428,16 +568,19 @@ class OpenAILiveSession:
             self.lead_events.append(e)
         elif kind == "response.output_audio.delta":
             pcm = base64.b64decode(e["delta"])
+            self.voiced = True
             if e["item_id"] != self.item:
                 self.stuck = StuckSound()
                 self.item, self.item_ms, self.item_started = e["item_id"], 0.0, time.monotonic()
             self.item_ms += len(pcm) / (OUT_RATE * 2) * 1000
+            self._holds(e["item_id"], len(pcm) / (OUT_RATE * 2) * 20)
             if self.stuck(pcm):
                 await self._unstick()
                 return
             self._deliver(_server(model_turn=N(parts=[N(text=None, inline_data=N(data=pcm))])))
         elif kind == "response.output_audio_transcript.delta":
             self.said += e["delta"]
+            self._holds(e.get("item_id"), len(e["delta"]) / 3)
             self._deliver(_server(output_transcription=N(text=e["delta"])))
         elif kind == "response.output_item.done" and e["item"].get("type") == "function_call":
             await self._called(e["item"])
@@ -447,18 +590,30 @@ class OpenAILiveSession:
         elif kind == "input_audio_buffer.speech_started":
             # Automatic turns: the server has already cancelled the response.
             async with self.lock:
+                self.speaking, self.turn_ms = True, -float(e.get("audio_start_ms") or 0)
+                if self._stop_retry():
+                    self._interrupted()
                 if self.active and self.active not in self.stopped:
                     self.stopped.add(self.active)
                     self._interrupted()
                 await self._truncate()
+                await self._trim(CONTEXT_MAX, CONTEXT_KEEP)
+                await self._update_notes()
+        elif kind == "input_audio_buffer.speech_stopped":
+            self.speaking = False
+            self.turn_ms = max(0.0, self.turn_ms + float(e.get("audio_end_ms") or 0))
+            logger.info("The child's turn, found by OpenAI: %d ms", self.turn_ms)
         elif kind == "input_audio_buffer.committed":
             self.transcribing[e["item_id"]] = True
+            self._holds(e["item_id"], self.turn_ms / 100)
             if self.wait_timer:
                 self.wait_timer.cancel()
             self.wait_timer = asyncio.get_running_loop().call_later(TRANSCRIPT_WAIT_S, self._transcript_late)
             if not self.manual and not self.active:
                 self.active = "asked"  # the server starts this one itself
         elif kind in ("conversation.item.input_audio_transcription.completed", "conversation.item.input_audio_transcription.failed"):
+            if kind.endswith("failed"):
+                logger.warning("OpenAI could not write down the child's words: %s", e.get("error"))
             if self.transcribing.pop(e["item_id"], None):
                 text = (e.get("transcript") or "").strip()
                 self._remember("user", text)
@@ -482,7 +637,7 @@ class OpenAILiveSession:
             if self.retried:
                 self._deliver(_server(turn_complete=True))
             else:
-                await self._send("conversation.item.delete", item_id=self.item)
+                await self._forget(self.item)
                 self.retried = self.wanted = True
             self.item = None
 
@@ -492,6 +647,7 @@ class OpenAILiveSession:
         except ValueError:
             args = {}
         self.open_calls[item["call_id"]] = item["name"]
+        self._holds(item.get("id"), len(item.get("arguments") or "") / 3 + 20, item["call_id"])
         self._deliver(N(server_content=None, tool_call=N(function_calls=[N(id=item["call_id"], name=item["name"], args=args)])))
 
     async def _done(self, r: Dict[str, Any]) -> None:
@@ -505,6 +661,11 @@ class OpenAILiveSession:
                 logger.error("OpenAI response failed: %s", error)
                 if error.get("code") in ("insufficient_quota", "session_expired"):
                     raise ConnectionError(error.get("message") or error["code"])
+                if not stopped and not self.wanted and not self.speaking and error.get("code") in ("rate_limit_exceeded", "server_error"):
+                    await self._refused(error)
+                    return
+            elif not stopped:
+                self.refusals = 0
             if not stopped:
                 self._remember("assistant", self.said)
                 self.retried = False
@@ -545,11 +706,14 @@ class OpenAILiveSession:
         ct, ca = cached.get("text_tokens", 0), cached.get("audio_tokens", 0)
         p = PRICES["mini" if "mini" in settings.LUMINA_OPENAI_LIVE_MODEL else "full"]
         amounts = (i.get("text_tokens", 0) - ct, ct, i.get("audio_tokens", 0) - ca, ca, o.get("text_tokens", 0), o.get("audio_tokens", 0))
+        if u:
+            logger.info("Tutor reply: %d tokens in (%d cached), %d out; the conversation is about %d in %d items", u.get("input_tokens", 0),
+                        i.get("cached_tokens", 0), u.get("output_tokens", 0), sum(t for t, _ in self.items.values()), len(self.items))
         self.usage["responses"] += 1
         self.usage["usd"] += sum(a * b for a, b in zip(amounts, p)) / 1e6
 
     async def close(self) -> None:
-        for timer in (self.wait_timer, self.held):
+        for timer in (self.wait_timer, self.held, self.retry):
             if timer:
                 timer.cancel()
         if self.reader:

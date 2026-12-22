@@ -48,6 +48,20 @@ describe('voiceTurnMachine', () => {
     expect(speech.events).toEqual([{ kind: 'pending', at: 0 }]);
   });
 
+  it('closes on a fan that starts after calibration, and reports its level', () => {
+    const frames = [...Array(38)].map((_, i) => ({ level: 0.03 + 0.004 * (i % 3), now: i * 85 }));
+    const { state, events } = run(frames);
+    expect(events.map((e) => e.kind)).toEqual(['open', 'close']);
+    expect(events[1]).toMatchObject({ belowMinVoice: false });
+    expect((events[1] as { steadyLevel: number }).steadyLevel).toBeCloseTo(0.034, 3);
+    expect(state).toEqual(IDLE_VOICE_TURN);
+  });
+
+  it('keeps a turn open while speech rises and falls, however long', () => {
+    const { events } = run([...Array(200)].map((_, i) => ({ level: i % 4 === 0 ? 0.016 : 0.08, now: i * 85 })));
+    expect(events.map((e) => e.kind)).toEqual(['open']);
+  });
+
   it('holds an open turn down to the hysteresis floor of its opening bar', () => {
     const { state } = run([
       { level: 0.03, now: 0 },

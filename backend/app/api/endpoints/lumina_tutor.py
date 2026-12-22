@@ -1099,6 +1099,7 @@ async def lumina_tutor_session(websocket: WebSocket):
             while True:
                 response = await tool_response_queue.get()
                 await session.send_tool_response(function_responses=[response])
+        voice_turns = {"held": False}
         # Set when the client disconnects or a fatal error makes resuming moot —
         # breaks the reconnection loop below.
         stop_event = asyncio.Event()
@@ -1473,8 +1474,13 @@ async def lumina_tutor_session(websocket: WebSocket):
                         # Client-driven voice-activity brackets (manual VAD).
                         # Routed through the audio queue so they stay ordered
                         # with the audio frames they delimit.
-                        await audio_queue.put({"activity": message_type})
+                        await audio_queue.put({"activity": message_type, "blip": message.get("blip") is True})
                         logger.info(f"Queued client activity signal: {message_type}")
+
+                    elif message_type == "voice_turns":
+                        # A gesture item is on screen (held), so the learner's voice opens no turn. Under manual brackets the
+                        # client simply sends none; OpenAI's detector has to be told.
+                        await audio_queue.put({"held": message.get("held") is True})
 
             except WebSocketDisconnect as disconnect:
                 # The close code and reason say who hung up and why (the live harness sends its failure as the reason).
@@ -1745,14 +1751,21 @@ async def lumina_tutor_session(websocket: WebSocket):
             try:
                 while True:
                     item = await audio_queue.get()
+                    if isinstance(item, dict) and "held" in item:
+                        voice_turns["held"] = item["held"]
+                        if on_openai:
+                            await session.hold_turns(item["held"])
+                        ledger.write("voice-turns", held=item["held"])
+                        continue
                     if isinstance(item, dict) and "activity" in item:
                         if item["activity"] == "activity_start":
                             await session.send_realtime_input(activity_start=types.ActivityStart())
                         else:
-                            await session.send_realtime_input(activity_end=types.ActivityEnd())
+                            # A blip is a click or a bump: OpenAI is not asked to answer it. Gemini decides that itself.
+                            await session.send_realtime_input(activity_end=types.ActivityEnd(), **({"blip": True} if on_openai and item["blip"] else {}))
                             floor.expect_reply(FLOOR_REPLY_EXPECT_S)
                         logger.info(f"Sent {item['activity']} to Gemini")
-                        ledger.write("activity-signal", signal=item["activity"])
+                        ledger.write("activity-signal", signal=item["activity"], blip=item["blip"])
                         continue
                     await session.send_realtime_input(
                         audio=types.Blob(
@@ -2108,6 +2121,9 @@ async def lumina_tutor_session(websocket: WebSocket):
                                     ),
                                     end_of_turn=False,
                                 ))
+
+                        if on_openai and voice_turns["held"]:
+                            await session.hold_turns(True)
 
                         # Per-connection Gemini I/O tasks. Queues persist across
                         # reconnects, so any text/audio queued mid-drop still sends.
