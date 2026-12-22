@@ -15,7 +15,7 @@
  * A spec that states `practice` (Bloom's Apply) also meets `practiceIssues`. Pure: the gate
  * (`scripts/canvas-check.mjs`), the lesson builder, the boss and the tests read the same rules.
  */
-import { askLeaks } from '../../../components/live-activity/spokenKey';
+import { askLeaks, saysTheAnswer } from '../../../components/live-activity/spokenKey';
 import { HELP_SLOTS, SIMPLER_SLOTS, type LeverKind } from '../levers';
 import { readTeach, teachDifficulty, teachErrors, type TeachSpec } from '../teachSurface';
 import { canvasSpokenKey, type CanvasSpoken } from './canvasSpoken';
@@ -149,7 +149,7 @@ export function leverIssues(lever: Pick<CanvasLeverSpec, 'kind' | 'says' | 'ask'
   const e = [...played.playIssues];
   if (played.sameScreen) e.push(lever.kind === 'help' ? 'it changes nothing the child sees: a help shows more of the same problem' : 'its first screen is the problem\'s own: a simplify is a simpler problem');
   for (const key of [base.spoken, played.spoken]) {
-    if (key && askLeaks(lever.says, canvasSpokenKey(key)).length) { e.push('says names the answer'); break; }
+    if (key && saysTheAnswer(lever.says, canvasSpokenKey(key))) { e.push('says names the answer'); break; }
   }
   if (lever.kind === 'help') {
     if (!!base.spoken !== !!played.spoken || (base.spoken && played.spoken && !same(base.spoken.answer, played.spoken.answer)))

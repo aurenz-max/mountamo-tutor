@@ -1,0 +1,363 @@
+{
+ "id": "sight-words-is-it-in",
+ "title": "Words I Know: is, it, in",
+ "request": {
+  "topic": "Sight words: is, it, in",
+  "grade": "kindergarten",
+  "objective": "Read the common words is, it, in at a glance."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: three common words, known as whole words. Problems 1 and 2 meet a word each with its card. Problem 3 says the third word with no card: it is the one left. Problem 4 asks the child to read one, and problem 5 to find another with no card."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "is",
+    "cards": [
+     "it",
+     "in",
+     "is"
+    ],
+    "show": "is",
+    "place": "garden",
+    "friend": "lion"
+   },
+   "ask": "This word is \"is\". Hop to the same word.",
+   "goal": "The friend stands at the sign with is.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "it",
+    "cards": [
+     "is",
+     "it",
+     "in"
+    ],
+    "show": "it",
+    "place": "garden",
+    "friend": "lion"
+   },
+   "ask": "Here is the word \"it\". Where is another one?",
+   "goal": "The friend stands at the sign with it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "in",
+    "cards": [
+     "is",
+     "it",
+     "in"
+    ],
+    "place": "garden",
+    "friend": "lion"
+   },
+   "ask": "The new word is \"in\", like in a box. Find that word.",
+   "goal": "The friend stands at the sign with in.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another word",
+     "says": "Here is the word on the card. Find one that is the same.",
+     "params": {
+      "show": "in"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "is",
+    "shells": [
+     "is",
+     "it",
+     "in"
+    ],
+    "place": "garden",
+    "friend": "lion"
+   },
+   "ask": "Read this word out loud, or bring its shell.",
+   "goal": "The shell that says is is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the word",
+     "says": "Tap the picture. It says a sentence, and hums where our word goes.",
+     "params": {
+      "key": {
+       "word": "The sun hmm hot",
+       "emoji": "☀️"
+      }
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sentence did not help",
+     "says": "Two shells now. Tap them both and listen.",
+     "params": {
+      "shells": [
+       "it",
+       "is"
+      ]
+     },
+     "ask": "Which shell says this word?",
+     "demand": {
+      "support": "none",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "it",
+    "cards": [
+     "is",
+     "it",
+     "in"
+    ],
+    "place": "garden",
+    "friend": "lion"
+   },
+   "ask": "No card this time! Hop to the word \"it\".",
+   "goal": "The friend stands at the sign with it.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another word",
+     "says": "Here is the word on the card. Look at its last letter.",
+     "params": {
+      "show": "it"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "it",
+       "in"
+      ],
+      "show": "it"
+     },
+     "ask": "Hop to the word that is the same as the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a common word is known at a glance",
+  "summary": "Sight words, one small set: the child meets the words is, it, in, finds one when it is said, and reads one aloud."
+ }
+}

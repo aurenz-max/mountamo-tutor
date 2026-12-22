@@ -19,7 +19,7 @@ const { CANVAS_MOTOR, MOTOR_LADDER } = await import(new URL('playMotor.ts', dir)
 const { PLAY_DAYS } = await import(new URL('playDays.ts', dir).href);
 const { PLAY_TRACKS, TRACK_ORDER, sessionsOf } = await import(new URL('playSessions.ts', dir).href);
 
-const TIER = { 'age-3': 'Age 3', 'age-4': 'Age 4', 'ready-for-k': 'Ready for K' };
+const TIER = { 'age-3': 'Age 3', 'age-4': 'Age 4', 'ready-for-k': 'Ready for K', kindergarten: 'Kindergarten reading' };
 const first = {};
 let plays = 0;
 const met = new Set();

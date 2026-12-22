@@ -1,0 +1,743 @@
+{
+ "id": "finish-the-rhyme",
+ "title": "Finish the Rhyme",
+ "request": {
+  "topic": "Rhyme: finish a silly line",
+  "grade": "preschool (age 4)",
+  "objective": "Finish a silly line with the word that rhymes."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/rhyme-time.tsx",
+ "polish": [
+  "One new idea: making the rhyme come out. The word to rhyme with stays on screen and can be heard again.",
+  "The other pictures make sense in the line (a cat can have a silly sock), so the sound has to decide and not the story."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "finish",
+    "line": [
+     "cat",
+     "🐱"
+    ],
+    "pics": [
+     [
+      "cup",
+      "🥤"
+     ],
+     [
+      "hat",
+      "🎩"
+     ],
+     [
+      "sock",
+      "🧦"
+     ]
+    ],
+    "word": "hat",
+    "place": "beach",
+    "wrong": [
+     {
+      "says": "sock",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "cup",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "cat",
+      "because": "says the first word back"
+     }
+    ]
+   },
+   "ask": "The cat has a silly... What rhymes with cat? Put it in the gap.",
+   "goal": "The hat is in the gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner picks what makes sense and not what rhymes",
+     "says": "Tap Owl. He says only the end of the word. Which picture ends like that?",
+     "params": {
+      "ends": "at"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the end of the word did not help",
+     "says": "Two pictures now. Tap each one, and Owl too.",
+     "params": {
+      "pics": [
+       [
+        "hat",
+        "🎩"
+       ],
+       [
+        "sock",
+        "🧦"
+       ]
+      ],
+      "ends": "at",
+      "wrong": [
+       {
+        "says": "sock",
+        "because": "fits the story but does not rhyme"
+       },
+       {
+        "says": "cat",
+        "because": "says the first word back"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#pic-0",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#pic-1",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "finish",
+    "line": [
+     "bee",
+     "🐝"
+    ],
+    "pics": [
+     [
+      "hat",
+      "🎩"
+     ],
+     [
+      "bag",
+      "👜"
+     ],
+     [
+      "key",
+      "🔑"
+     ]
+    ],
+    "word": "key",
+    "place": "snow",
+    "wrong": [
+     {
+      "says": "hat",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "bag",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "bee",
+      "because": "says the first word back"
+     }
+    ]
+   },
+   "ask": "The bee lost her... What rhymes with bee? Put it in the gap.",
+   "goal": "The key is in the gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner picks what makes sense and not what rhymes",
+     "says": "Tap Owl. He says only the end of the word. Which picture ends like that?",
+     "params": {
+      "ends": "ee"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the end of the word did not help",
+     "says": "Two pictures now. Tap each one, and Owl too.",
+     "params": {
+      "pics": [
+       [
+        "hat",
+        "🎩"
+       ],
+       [
+        "key",
+        "🔑"
+       ]
+      ],
+      "ends": "ee",
+      "wrong": [
+       {
+        "says": "hat",
+        "because": "fits the story but does not rhyme"
+       },
+       {
+        "says": "bee",
+        "because": "says the first word back"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#pic-1",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#pic-0",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "finish",
+    "line": [
+     "goat",
+     "🐐"
+    ],
+    "pics": [
+     [
+      "boat",
+      "⛵"
+     ],
+     [
+      "bus",
+      "🚌"
+     ],
+     [
+      "car",
+      "🚗"
+     ]
+    ],
+    "word": "boat",
+    "place": "park",
+    "wrong": [
+     {
+      "says": "car",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "bus",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "goat",
+      "because": "says the first word back"
+     }
+    ]
+   },
+   "ask": "The goat drives a... What rhymes with goat? Put it in the gap.",
+   "goal": "The boat is in the gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner picks what makes sense and not what rhymes",
+     "says": "Tap Owl. He says only the end of the word. Which picture ends like that?",
+     "params": {
+      "ends": "oat"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the end of the word did not help",
+     "says": "Two pictures now. Tap each one, and Owl too.",
+     "params": {
+      "pics": [
+       [
+        "boat",
+        "⛵"
+       ],
+       [
+        "car",
+        "🚗"
+       ]
+      ],
+      "ends": "oat",
+      "wrong": [
+       {
+        "says": "car",
+        "because": "fits the story but does not rhyme"
+       },
+       {
+        "says": "goat",
+        "because": "says the first word back"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#pic-0",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#pic-1",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "finish",
+    "line": [
+     "bear",
+     "🐻"
+    ],
+    "pics": [
+     [
+      "bed",
+      "🛏️"
+     ],
+     [
+      "box",
+      "📦"
+     ],
+     [
+      "chair",
+      "🪑"
+     ]
+    ],
+    "word": "chair",
+    "place": "forest",
+    "wrong": [
+     {
+      "says": "bed",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "box",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "bear",
+      "because": "says the first word back"
+     }
+    ]
+   },
+   "ask": "The bear sat on a... What rhymes with bear? Put it in the gap.",
+   "goal": "The chair is in the gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-0",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner picks what makes sense and not what rhymes",
+     "says": "Tap Owl. He says only the end of the word. Which picture ends like that?",
+     "params": {
+      "ends": "air"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the end of the word did not help",
+     "says": "Two pictures now. Tap each one, and Owl too.",
+     "params": {
+      "pics": [
+       [
+        "bed",
+        "🛏️"
+       ],
+       [
+        "chair",
+        "🪑"
+       ]
+      ],
+      "ends": "air",
+      "wrong": [
+       {
+        "says": "bed",
+        "because": "fits the story but does not rhyme"
+       },
+       {
+        "says": "bear",
+        "because": "says the first word back"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#pic-1",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#pic-0",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "finish",
+    "line": [
+     "fox",
+     "🦊"
+    ],
+    "pics": [
+     [
+      "fish",
+      "🐟"
+     ],
+     [
+      "box",
+      "📦"
+     ],
+     [
+      "bag",
+      "👜"
+     ]
+    ],
+    "word": "box",
+    "place": "garden",
+    "wrong": [
+     {
+      "says": "bag",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "fish",
+      "because": "fits the story but does not rhyme"
+     },
+     {
+      "says": "fox",
+      "because": "says the first word back"
+     }
+    ]
+   },
+   "ask": "The fox jumped on a... What rhymes with fox? Put it in the gap.",
+   "goal": "The box is in the gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pic-1",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#pic-2",
+     "to": "#gap"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner picks what makes sense and not what rhymes",
+     "says": "Tap Owl. He says only the end of the word. Which picture ends like that?",
+     "params": {
+      "ends": "ox"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the end of the word did not help",
+     "says": "Two pictures now. Tap each one, and Owl too.",
+     "params": {
+      "pics": [
+       [
+        "box",
+        "📦"
+       ],
+       [
+        "bag",
+        "👜"
+       ]
+      ],
+      "ends": "ox",
+      "wrong": [
+       {
+        "says": "bag",
+        "because": "fits the story but does not rhyme"
+       },
+       {
+        "says": "fox",
+        "because": "says the first word back"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#pic-0",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#pic-1",
+       "to": "#gap"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a line ends with a word that rhymes",
+  "summary": "Rhyming in a line: the child finishes a silly line with the picture whose name rhymes, when other pictures make sense too."
+ }
+}

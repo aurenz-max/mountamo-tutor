@@ -76,7 +76,8 @@ var lumina = {
   // Have a word said aloud when the child taps a picture (a picture's name, never the answer). The host asks the live
   // tutor to say it once (agent-kit/canvas/CanvasFrame.tsx 'say'), so every word is in the tutor's voice. Letters,
   // spaces, hyphens and apostrophes only, 40 characters at most.
-  say: function (word) { var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); },
+  // A letter's sound or name, for a canvas about sounds: lumina.say({ sound: 't' }) or lumina.say({ name: 't' }). A word said slowly, for joining its sounds: lumina.say({ slow: 'sun' }).
+  say: function (word) { if (word && typeof word === 'object') { if (word.slow) { var s = String(word.slow).toLowerCase(); if (!/^[a-z]{1,12}$/.test(s)) return; window.__lumina.says.push({ slow: s }); __post('say', { slow: s }); return; } var k = word.name ? 'name' : 'sound', l = String(word[k] || '').toLowerCase(); if (!/^[a-z]$/.test(l)) return; var o = {}; o[k] = l; window.__lumina.says.push(o); __post('say', o); return; } var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); },
   // Ask the host for the child's voice (12-12). While listening, the host posts how loud the child is (0-1) and the
   // words it heard; the kit's useVoice and useHeard read them. The host shows the child it is listening.
   listen: function (on) { on = !!on; if (window.__lumina.listening === on) return; window.__lumina.listening = on; __post('listen', on); }

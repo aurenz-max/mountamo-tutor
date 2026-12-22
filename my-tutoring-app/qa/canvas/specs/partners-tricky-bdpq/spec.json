@@ -1,0 +1,396 @@
+{
+ "id": "partners-tricky-bdpq",
+ "title": "Tricky Ones: b d p q",
+ "request": {
+  "topic": "Big and small letters: b, d, p, q",
+  "grade": "kindergarten",
+  "objective": "Find the small partner of the capital letters B, D, P, Q."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the small ones are one shape turned around. One pair a problem, and only this kind of pair in the whole canvas.",
+  "The capital is on the friend's card and its name is in the ask, so the only thing to find is the small shape."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "b",
+    "cards": [
+     "b",
+     "d",
+     "p"
+    ],
+    "show": "B",
+    "place": "garden",
+    "friend": "dog"
+   },
+   "ask": "This is big B. Hop to small B.",
+   "goal": "The friend stands at the sign with small b.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "B b"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "B b",
+      "cards": [
+       "b",
+       "d"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "d",
+    "cards": [
+     "p",
+     "q",
+     "d"
+    ],
+    "show": "D",
+    "place": "garden",
+    "friend": "dog"
+   },
+   "ask": "Big D needs its small partner. Where is it?",
+   "goal": "The friend stands at the sign with small d.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "D d"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "D d",
+      "cards": [
+       "p",
+       "d"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "p",
+    "cards": [
+     "b",
+     "p",
+     "q"
+    ],
+    "show": "P",
+    "place": "garden",
+    "friend": "dog"
+   },
+   "ask": "Where is the small P?",
+   "goal": "The friend stands at the sign with small p.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "P p"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "P p",
+      "cards": [
+       "p",
+       "q"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "q",
+    "cards": [
+     "q",
+     "b",
+     "d"
+    ],
+    "show": "Q",
+    "place": "garden",
+    "friend": "dog"
+   },
+   "ask": "Hop from big Q to small Q.",
+   "goal": "The friend stands at the sign with small q.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "Q q"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "Q q",
+      "cards": [
+       "b",
+       "q"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a big letter has a small partner",
+  "summary": "Big and small letters, one kind of pair: the child finds the small partner of B, D, P, Q, where the small ones are one shape turned around."
+ }
+}

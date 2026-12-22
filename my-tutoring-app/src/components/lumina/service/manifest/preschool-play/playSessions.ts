@@ -51,13 +51,58 @@ export const trackOf = (canvasId: string): PlayTrack =>
 
 /** Canvases no hand-written day plays, brought in new by a session on the day named (by its id). */
 export const SESSION_NEW: Record<string, string> = {
-  // The word ladder (USER 2026-12-21): its two preschool rungs, after big and little letters and the letter keys.
-  'first-letter': 'play-which-is-heavier',
-  'finish-the-word': 'play-shape-hunt',
-  // All-Letter Post (12-21): every letter sound, one group per problem, after Letter Board.
-  'all-letter-post': 'play-letter-board',
-  // Case Jars (12-21): all 26 capital and small pairs, on Birthday Day.
-  'case-jars': 'play-birthday-candles',
+  // The literacy ladder (USER 2026-12-22): one small new thing a session. Age 4: twelve capital letters by name, first rhymes.
+  'letter-names-sat': 'play-ladder-up',
+  'letter-names-ipn': 'play-fuel-the-rocket',
+  'do-they-rhyme': 'play-picture-puzzle',
+  'letter-names-mdc': 'play-give-the-same',
+  'finish-the-rhyme': 'play-cup-shuffle',
+  'letter-names-keh': 'play-puppy-needs',
+  // Ready for kindergarten: the other letters, each small letter before anything prints it, then sounds one small set
+  // at a time, and the word ladder's two preschool rungs (USER 2026-12-21) once the sounds of their letters are known.
+  'partners-look-alikes': 'play-number-doors',
+  'letter-names-rgo': 'play-build-the-house',
+  'letter-names-ulf': 'play-day-or-night',
+  'partners-look-alikes-2': 'play-tree-through-the-year',
+  'letter-names-bjw': 'play-show-fingers',
+  'partners-small-tfijy': 'play-what-is-missing',
+  'trace-round': 'play-what-is-missing',
+  'letter-names-vyz': 'play-bear-board',
+  'let-go-the-odd-one': 'play-shape-hunt',
+  'partners-small-mnhl': 'play-alive-or-not',
+  'first-sound-hold': 'play-fill-five-seats',
+  'letter-names-xqs': 'play-number-train',
+  'partners-small-aerdg': 'play-count-out-loud',
+  'drive-a-word-away': 'play-count-out-loud',
+  'say-the-names-satip': 'play-copy-the-tower',
+  'letter-sounds-sat': 'play-leave-some',
+  'word-in-two-pieces': 'play-leave-some',
+  'letter-sounds-ipn': 'play-follow-the-arrows',
+  'abc-a-to-g': 'play-five-senses',
+  'letter-sounds-mdc': 'play-bear-senses',
+  'say-the-sounds-satip': 'play-birthday-candles',
+  'first-letter': 'play-party-flags',
+  'finish-the-word': 'play-toy-map',
+  // Kindergarten: sounds pulled apart and joined, the letter strokes one kind at a time, and every letter sound and pair
+  // (All-Letter Post, Case Jars) once each has had its small set.
+  'first-sound-quick': 'play-letter-sounds-keh',
+  'rhyme-house': 'play-say-the-names-nmdck',
+  'two-sounds-one-word': 'play-say-the-sounds-nmdch',
+  'last-sound': 'play-letter-sounds-rgo',
+  'trace-humps': 'play-partners-tricky-bdpq',
+  'three-sounds-one-word': 'play-say-the-names-ehrgo',
+  'middle-sound': 'play-read-two-letters',
+  'trace-slants': 'play-letter-sounds-ulf',
+  'count-the-sounds': 'play-read-short-a',
+  'abc-o-to-u': 'play-last-letter',
+  'middle-sound-2': 'play-say-the-sounds-ulfbj',
+  'trace-tails': 'play-say-the-sounds-ulfbj',
+  'abc-v-to-z': 'play-say-the-names-ulfbj',
+  'drive-a-sound-away': 'play-short-a-words',
+  'letter-post': 'play-say-the-sounds-wvyzn',
+  'trace-curves': 'play-say-the-sounds-wvyzn',
+  'case-jars': 'play-read-short-e',
+  'all-letter-post': 'play-say-the-names-wvyzx',
   // Two canvases from the Opus specs (12-22): one more and one fewer out of sight, and who does what by word order.
   'in-the-tent': 'play-lunch-for-friends',
   'who-pulls': 'play-who-lives-here',
@@ -85,7 +130,7 @@ export interface PlaySession {
 const SEP = '--';
 export const sessionId = (dayId: string, track: PlayTrack): string => `${dayId}${SEP}${track}`;
 
-const TIER_RANK: Record<PlayTier, number> = { 'age-3': 0, 'age-4': 1, 'ready-for-k': 2 };
+const TIER_RANK: Record<PlayTier, number> = { 'age-3': 0, 'age-4': 1, 'ready-for-k': 2, kindergarten: 3 };
 
 /** A hand skill the child can use without thinking: it needs no move below it, or has been played `BAR` times. */
 const settled = (move: MotorStep, plays: Partial<Record<MotorStep, number>>) => !MOTOR_LADDER[move].after || (plays[move] ?? 0) >= BAR;

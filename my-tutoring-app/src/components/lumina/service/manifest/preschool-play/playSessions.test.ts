@@ -5,12 +5,14 @@ vi.mock('@/lib/authApiClient', () => ({ authApi: {} })); // Firebase needs a key
 import { PLAY_CANVASES } from './playCanvases';
 import { PLAY_DAYS, REST_DAYS, getPlayDay } from './playDays';
 import { BAR, CANVAS_MOTOR, MOTOR_LADDER } from './playMotor';
+import { readFileSync } from 'node:fs';
 import { PLAY_TRACKS, SESSION_NEW, SESSION_SIZE, TRACK_ORDER, getPlaySession, sessionsOf, trackOf } from './playSessions';
 import { nextSession, rollUpSessions } from './playDayProgress';
 import { buildPlayDayManifest } from './play-day-manifest';
 import { planPlayDay } from './playSets';
+import { LITERACY_NEEDS } from './literacySteps';
 
-const TIERS = ['age-3', 'age-4', 'ready-for-k'];
+const TIERS = ['age-3', 'age-4', 'ready-for-k', 'kindergarten'];
 
 describe('play sessions', () => {
   it('puts every ladder strand in exactly one track', () => {
@@ -66,6 +68,52 @@ describe('play sessions', () => {
       const c = sessionsOf(dayId).flatMap(s => s.canvases).find(x => x.id === id);
       expect(c, `${id} on ${dayId}`).toMatchObject({ isNew: true, ofDay: false });
     }
+  });
+
+  it('plays a letter, sound or reading canvas only on a later day than every canvas it needs (literacySteps.ts)', () => {
+    const first = new Map<string, number>();
+    PLAY_DAYS.forEach((d, i) => sessionsOf(d).forEach(s => s.canvases.forEach(c => { if (!first.has(c.id)) first.set(c.id, i); })));
+    const early = Object.entries(LITERACY_NEEDS).flatMap(([id, needs]) => needs
+      .filter(n => !(first.get(n)! < first.get(id)!)).map(n => `${id} (day ${first.get(id)! + 1}) needs ${n} (day ${first.get(n)! + 1})`));
+    expect(early).toEqual([]);
+    const literacy = Object.entries(PLAY_CANVASES).filter(([id, c]) => c.tier !== 'age-3' && (c.strand === 'Letters' || c.strand === 'Sounds' || /^(trace-(?!the)|book-)/.test(id)));
+    expect(literacy.map(([id]) => id).filter(id => !LITERACY_NEEDS[id]), 'every literacy canvas from age 4 names what it needs').toEqual([]);
+  });
+
+  it('asks a child to read only letters and words an earlier day taught', () => {
+    interface P { text?: string; word?: string; read?: boolean; words?: string[]; letters?: string; frame?: string; boxes?: string[]; start?: string; want?: { pictures?: string[]; rhymes?: string; starts?: string }; target?: string; tags?: Array<{ word: string }> }
+    const problems = (id: string): P[] => JSON.parse(readFileSync(`qa/canvas/specs/${id}/spec.json`, 'utf8')).problems.map((p: { params: P }) => p.params);
+    const known = new Set<string>(), words = new Set<string>(), wrong: string[] = [];
+    // Each is the one box or tag left over once the taught ones are placed: the cat's tail, and the queen's qu.
+    // A canvas that spells a whole word: its other letters are only there to be left out.
+    const SPELL = /^(short-|make-a-word)/;
+    const shown = new Set(['tail', 'qu']);
+    for (const d of PLAY_DAYS) {
+      const today = Array.from(new Set(sessionsOf(d).flatMap(s => s.canvases.filter(c => c.isNew).map(c => c.id))));
+      for (const id of today) {
+        const reads = /^(read-|book-|peg-|slide-and|label-it|first-letter|finish-the-word|letter-post|all-letter-post|last-letter|middle-letter|short-|change-a|word-family|make-a-word|more-)/.test(id);
+        if (reads) for (const p of problems(id)) {
+          const printed = [p.text, p.word, ...(p.words ?? []), ...(p.tags ?? []).map(t => t.word), ...(p.boxes ?? []), SPELL.test(id) ? p.want?.pictures?.join(' ') : p.letters?.split('').join(' '), p.want?.rhymes, p.want?.starts, p.start, p.frame?.replace(/_/g, '')].filter(Boolean).join(' ');
+          for (const w of printed.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(Boolean)) {
+            if (words.has(w) || shown.has(w)) continue;
+            const missing = w.split('').filter(l => !known.has(l) && !(l === 'x' && (id === 'read-x-at-the-end' || known.has('x'))));
+            if (missing.length) wrong.push(`${id}: ${w} (${missing.join('')})`);
+          }
+        }
+      }
+      for (const id of today) {
+        if (id.startsWith('letter-sounds-')) id.slice(14).split('').forEach(l => known.add(l));
+        if (id === 'read-two-letters') problems(id).forEach(p => words.add(String(p.target)));
+        if (id.startsWith('sight-words-')) problems(id).forEach(p => words.add(String(p.target).toLowerCase()));
+        if (id === 'read-x-at-the-end') known.add('x');
+      }
+    }
+    expect(Array.from(new Set(wrong))).toEqual([]);
+  });
+
+  it('brings in at most two new things in one Letters and words session', () => {
+    const crowded = PLAY_DAYS.slice(5).flatMap(d => sessionsOf(d).filter(s => s.track === 'words' && s.canvases.filter(c => c.isNew).length > 2).map(s => s.id));
+    expect(crowded).toEqual([]);
   });
 
   it('plays every canvas in some session', () => {
