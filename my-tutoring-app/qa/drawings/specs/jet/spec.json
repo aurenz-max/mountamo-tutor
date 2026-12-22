@@ -1,0 +1,29 @@
+{
+ "id": "jet",
+ "words": [
+  "jet",
+  "airplane",
+  "plane",
+  "jet plane"
+ ],
+ "emoji": [
+  "✈️",
+  "🛫"
+ ],
+ "kind": "vehicle",
+ "subject": "a white and blue passenger jet in the air with its wheels down, seen from its front left",
+ "about": "A long white body with a row of small windows, swept-back wings with a jet engine under each one, and a tall blue tail. Its wheels hang down on long legs.",
+ "shows": [
+  "transport",
+  "flying",
+  "going far away",
+  "vehicle parts",
+  "counting windows"
+ ],
+ "moves": "its wheels fold up after take-off and come down again to land",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it flies people high over the clouds",
+  "stand_in": "✈️"
+ }
+}
