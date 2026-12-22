@@ -28,7 +28,7 @@ import numpy as np
 import websockets
 
 from ..core.config import settings
-from .ai_provider import live_provider
+from .ai_provider import LearnerDataNotAllowed, live_allowed
 
 logger = logging.getLogger(__name__)
 
@@ -575,8 +575,8 @@ async def connect(config: Any):
             await live.close()
 
 
-def open_live(client: Any, model: str, config: Any, token: Dict[str, Any]):
-    """The live session for one signed-in account, on the company that account may use. `token` is its verified Firebase token."""
-    if live_provider(token.get("uid"), token.get("email"), token.get("email_verified") is True) == "openai":
-        return connect(config)
-    return client.aio.live.connect(model=model, config=config)
+def open_live(config: Any, token: Dict[str, Any]):
+    """The live session for one signed-in account. `token` is its verified Firebase token."""
+    if not live_allowed(token):
+        raise LearnerDataNotAllowed()
+    return connect(config)

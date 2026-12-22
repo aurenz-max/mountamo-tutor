@@ -17,7 +17,6 @@ import os
 from typing import Any, Dict
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-from google import genai
 from google.genai import types
 
 from ...core.config import settings
@@ -26,10 +25,7 @@ from ...services.openai_live import open_live
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-3.8-live"
 VOICE = "Leda"
-
-client = genai.Client(api_key=settings.GEMINI_API_KEY, http_options={"api_version": "v1beta"})
 
 INSTRUCTION = """You are Pip, a friendly helper sitting beside {name}, who is 4 years old.
 You can SEE the screen (images arrive about once a second) and HEAR {name}.
@@ -108,8 +104,8 @@ async def screen_tutor(websocket: WebSocket):
     counts = {"frames": 0, "audio": 0, "events": 0}
 
     try:
-        async with open_live(client, MODEL, config, decoded_token) as session:
-            await websocket.send_json({"type": "ready", "model": MODEL})
+        async with open_live(config, decoded_token) as session:
+            await websocket.send_json({"type": "ready", "model": settings.LUMINA_OPENAI_LIVE_MODEL})
 
             async def from_client():
                 while True:

@@ -208,7 +208,7 @@ async def process_playground_request(
             logger.info(f"[{request_id}] No code provided")
         
         # Configure Gemini
-        client = ai_client(api_key=settings.GEMINI_API_KEY)
+        client = ai_client()
         
         # Prepare the message - SIMPLIFIED APPROACH
         message_text = message
@@ -622,7 +622,7 @@ async def evaluate_student_work(
             raise HTTPException(status_code=400, detail="Chat interactions are required for evaluation")
             
         # Configure Gemini
-        client = ai_client(api_key=settings.GEMINI_API_KEY)
+        client = ai_client()
         
         # Retrieve exercise details (if available from the request)
         exercise_details = evaluation_request.exerciseMetadata or {}
@@ -831,8 +831,8 @@ async def get_evaluation_by_id(
 async def playground_health_check():
     """Health check for playground service"""
     try:
-        # Test Gemini API key availability
-        gemini_available = bool(settings.GEMINI_API_KEY)
+        # Test AI key availability
+        ai_available = bool(settings.OPENAI_API_KEY)
         
         # Test Cosmos DB connection
         cosmos_db = get_cosmos_db_service()
@@ -841,7 +841,7 @@ async def playground_health_check():
         return {
             "status": "healthy",
             "service": "p5js_playground",
-            "gemini_available": gemini_available,
+            "ai_available": ai_available,
             "cosmos_db_connected": cosmos_connected,
             "auth_method": "firebase_with_user_context",
             "features": [
@@ -856,7 +856,7 @@ async def playground_health_check():
             "status": "unhealthy",
             "service": "p5js_playground",
             "error": str(e),
-            "gemini_available": bool(settings.GEMINI_API_KEY),
+            "ai_available": bool(settings.OPENAI_API_KEY),
             "cosmos_db_connected": False,
             "auth_method": "firebase_with_user_context"
         }

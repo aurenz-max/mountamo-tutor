@@ -342,7 +342,7 @@ def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
     thread.start()
     ready.wait(5)
     monkeypatch.setattr(openai_live, "URL", f"ws://127.0.0.1:{box['port']}/?model=")
-    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k").items():
+    for k, v in dict(LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k").items():
         monkeypatch.setattr(openai_live.settings, k, v)
     monkeypatch.setattr(auth, "verify_id_token", lambda *a, **k: {"uid": "u1"})
     app = FastAPI()
@@ -377,19 +377,23 @@ def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
     assert "ai_error" not in seen_types
 
 
-@pytest.mark.parametrize("env,uid,email,verified,want", [
-    ({}, "u1", "mum@home.test", True, "gemini"),
-    ({"LUMINA_LIVE_PROVIDER": "openai"}, "u1", "mum@home.test", True, "gemini"),
-    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "Mum@home.test, u9"}, "u1", "mum@home.test", True, "openai"),
-    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "mum@home.test"}, "u1", "mum@home.test", False, "gemini"),
-    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "u9"}, "u9", None, False, "openai"),
-    ({"LUMINA_LIVE_PROVIDER": "openai", "LUMINA_HOME_ACCOUNTS": "mum@home.test"}, "u2", "other@family.test", True, "gemini"),
-    ({"LUMINA_LIVE_PROVIDER": "openai", "OPENAI_ZDR_APPROVED": "yes"}, "u2", "other@family.test", True, "openai"),
+@pytest.mark.parametrize("env,token,want", [
+    ({}, {"uid": "u1", "email": "mum@home.test", "email_verified": True}, False),
+    ({"LUMINA_HOME_ACCOUNTS": "Mum@home.test, u9"}, {"uid": "u1", "email": "mum@home.test", "email_verified": True}, True),
+    ({"LUMINA_HOME_ACCOUNTS": "mum@home.test"}, {"uid": "u1", "email": "mum@home.test"}, False),
+    ({"LUMINA_HOME_ACCOUNTS": "u9"}, {"uid": "u9"}, True),
+    ({"LUMINA_HOME_ACCOUNTS": "mum@home.test"}, {"uid": "u2", "email": "other@family.test", "email_verified": True}, False),
+    ({"OPENAI_ZDR_APPROVED": "yes"}, {"uid": "u2", "email": "other@family.test", "email_verified": True}, True),
 ])
-def test_other_families_stay_on_gemini(monkeypatch, env, uid, email, verified, want):
-    base = dict(LUMINA_LIVE_PROVIDER="gemini", LUMINA_HOME_ACCOUNTS="", OPENAI_ZDR_APPROVED="", OPENAI_API_KEY="k")
-    monkeypatch.setattr(ai_provider, "settings", N(**{**base, **env}))
-    assert ai_provider.live_provider(uid, email, verified) == want
+def test_only_the_home_family_gets_the_voice_tutor(monkeypatch, env, token, want):
+    monkeypatch.setattr(ai_provider, "settings", N(**{**dict(LUMINA_HOME_ACCOUNTS="", OPENAI_ZDR_APPROVED=""), **env}))
+    monkeypatch.setattr(openai_live, "connect", lambda config: "opened")
+    assert ai_provider.live_allowed(token) is want
+    if want:
+        assert openai_live.open_live(None, token) == "opened"
+    else:
+        with pytest.raises(ai_provider.LearnerDataNotAllowed):
+            openai_live.open_live(None, token)
 
 
 def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
@@ -404,12 +408,3 @@ def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
         await s.send(input="hello", end_of_turn=True)
         assert ws.kinds()[-1] == "response.create"
     run(go, manual=False)
-
-
-@pytest.mark.parametrize("token,want", [({"uid": "home"}, "openai"), ({"uid": "other", "email": "x@y.test", "email_verified": True}, "gemini")])
-def test_a_live_page_opens_on_the_company_its_account_may_use(monkeypatch, token, want):
-    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="home", OPENAI_ZDR_APPROVED="").items():
-        monkeypatch.setattr(ai_provider.settings, k, v)
-    monkeypatch.setattr(openai_live, "connect", lambda config: "openai")
-    gemini = N(aio=N(live=N(connect=lambda **_: "gemini")))
-    assert openai_live.open_live(gemini, "m", None, token) == want

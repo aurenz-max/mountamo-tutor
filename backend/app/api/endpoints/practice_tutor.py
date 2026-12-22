@@ -6,7 +6,6 @@ import logging
 from typing import Dict, Any, Optional, List
 import traceback
 
-from google import genai
 from google.genai import types
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
@@ -32,17 +31,8 @@ gemini_logger.setLevel(logging.INFO)
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)
-
-# Gemini configuration
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1beta"},
-)
 
 DEFAULT_VOICE = "Leda"
-MODEL = "gemini-2.5-flash-native-audio-preview-09-2025"
 
 # Audio constants
 FORMAT = "audio/pcm"
@@ -369,7 +359,7 @@ async def practice_tutor_session(websocket: WebSocket):
         
         logger.info("🔄 About to create Gemini Live session...")
         
-        async with open_live(client, MODEL, config, decoded_token) as session:
+        async with open_live(config, decoded_token) as session:
             gemini_session = session
             logger.info("✅ Gemini Live session connected successfully")
             

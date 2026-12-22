@@ -9,7 +9,6 @@ import base64
 from datetime import datetime
 from typing import Optional
 
-from google import genai
 from google.genai import types  # Add this import for types module
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
@@ -34,17 +33,7 @@ gemini_logger.setLevel(logging.INFO)  # Changed from DEBUG to INFO
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)  # Only show warnings and errors
 
-# Suppress verbose google_genai logging
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)  # Only show warnings and errors
 
-# Gemini configuration
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1alpha"},
-)
-
-MODEL = "gemini-2.5-flash-preview-native-audio-dialog"
 DEFAULT_VOICE = "Leda"
 FORMAT = "audio/pcm"
 SEND_SAMPLE_RATE = 16000
@@ -365,8 +354,8 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
         logger.info("🔧 Gemini config created")
         
         # Step 5: Start Gemini session
-        logger.info(f"🚀 Starting Gemini session with model {MODEL}...")
-        async with open_live(client, MODEL, config, decoded_token) as session:
+        logger.info(f"🚀 Starting Gemini session with model {settings.LUMINA_OPENAI_LIVE_MODEL}...")
+        async with open_live(config, decoded_token) as session:
             gemini_session = session
             gemini_logger.info(f"✅ Gemini session established for student {student_id}")
             gemini_logger.info(f"🎯 Using personalization source: {daily_plan.personalization_source}")

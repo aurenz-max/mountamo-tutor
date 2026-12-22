@@ -206,7 +206,7 @@ const signalOf = (p: GenerateContentParameters) => {
 
 async function send(path: string, body: Json | FormData, signal: AbortSignal): Promise<Response> {
   const key = process.env.OPENAI_API_KEY;
-  if (!key) throw new Error('OPENAI_API_KEY is not set, and lesson content is switched to OpenAI (LUMINA_CONTENT_AI).');
+  if (!key) throw new Error('OPENAI_API_KEY is not set');
   const form = body instanceof FormData;
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(`${BASE()}${path}`, { method: 'POST', signal,

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { currentDataScope, manifestScope, requestScope, withDataScope } from './dataScope';
 import { buildRequest, openaiClient, unsupported } from './openaiAdapter';
 import { dropAbsent, toOpenAISchema } from './openaiSchema';
-import { providerFor, routeClient } from './router';
+import { aiAllowed, createAiClient, LearnerDataNotAllowed } from './router';
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
@@ -16,18 +16,25 @@ describe('what may go to OpenAI', () => {
     withDataScope('learner', () => withDataScope('content', () => expect(currentDataScope()).toBe('learner')));
   });
 
-  it('switching lessons on leaves the child\'s own calls on Gemini', () => {
-    vi.stubEnv('LUMINA_CONTENT_AI', 'openai'); vi.stubEnv('LUMINA_LEARNER_AI', 'openai');
-    expect([providerFor('content'), providerFor('learner')]).toEqual(['openai', 'gemini']);
+  it('lessons may always be written, and a child\'s own calls only after zero retention is approved', () => {
+    vi.stubEnv('LUMINA_HOME_SERVER', ''); vi.stubEnv('OPENAI_ZDR_APPROVED', '');
+    expect([aiAllowed('content'), aiAllowed('learner')]).toEqual([true, false]);
     vi.stubEnv('OPENAI_ZDR_APPROVED', 'yes');
-    expect(providerFor('learner')).toBe('openai');
+    expect(aiAllowed('learner')).toBe(true);
+  });
+
+  it('a refused call sends nothing', async () => {
+    vi.stubEnv('LUMINA_HOME_SERVER', ''); vi.stubEnv('OPENAI_ZDR_APPROVED', ''); vi.stubEnv('OPENAI_API_KEY', 'k');
+    const fetch = vi.fn(); vi.stubGlobal('fetch', fetch);
+    await expect(createAiClient().models.generateContent({ model: 'gemini-flash-latest', contents: 'Mia, 5, said three' })).rejects.toThrow(LearnerDataNotAllowed);
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it('a home server may use OpenAI for its own children, a hosted one may not', () => {
-    vi.stubEnv('LUMINA_LEARNER_AI', 'openai'); vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
-    expect(providerFor('learner')).toBe('openai');
+    vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', ''); vi.stubEnv('OPENAI_ZDR_APPROVED', '');
+    expect(aiAllowed('learner')).toBe(true);
     vi.stubEnv('VERCEL', '1');
-    expect(providerFor('learner')).toBe('gemini');
+    expect(aiAllowed('learner')).toBe(false);
   });
 
   it.each([
@@ -40,7 +47,7 @@ describe('what may go to OpenAI', () => {
 
   it('a manifest must carry the stamp itself', () => expect(manifestScope({ learnerFree: 'yes' })).toBe('learner'));
 
-  it('sound goes to the model that hears, and a kind it cannot take stays on Gemini', () => {
+  it('sound goes to the model that hears, and a kind it cannot take is refused', () => {
     const clip = (mimeType: string) => ({ model: 'gemini-flash-latest', contents: [{ inlineData: { mimeType, data: 'AA' } }] });
     expect(unsupported(clip('audio/wav'))).toBeNull();
     expect(buildRequest(clip('audio/wav')).body).toMatchObject({ model: 'gpt-6.3-astra', input: [{ content: [{ type: 'input_audio', audio_url: 'data:audio/wav;base64,AA' }] }] });

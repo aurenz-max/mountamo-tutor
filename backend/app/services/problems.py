@@ -45,10 +45,8 @@ class ProblemService:
     
     def _initialize_gemini(self):
         """Initialize Gemini client with configuration"""
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
 
-        self.client = ai_client(api_key=settings.GEMINI_API_KEY)
+        self.client = ai_client()
         logger.info(f"Gemini client initialized for {self.__class__.__name__}")
 
     # ============================================================================

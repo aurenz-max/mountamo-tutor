@@ -23,10 +23,8 @@ class AIRecommendationService:
         self.client = bigquery.Client(project=project_id)
         
         # Initialize Gemini using the same pattern as the generators
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
         
-        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
+        self.gemini_client = ai_client()
         
         logger.info("Parsimonious AI Recommendation Service initialized")
     

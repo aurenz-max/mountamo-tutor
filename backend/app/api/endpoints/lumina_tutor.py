@@ -11,13 +11,12 @@ from dataclasses import dataclass
 from typing import Callable, Dict, Any, Optional, List
 import traceback
 
-from google import genai
 from google.genai import types
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
 from ...core.config import settings
 from ...services import openai_live
-from ...services.ai_provider import live_provider
+from ...services.ai_provider import LearnerDataNotAllowed, live_allowed
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -37,23 +36,10 @@ gemini_logger.setLevel(logging.INFO)
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)
-
-# Gemini configuration
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1beta"},
-)
 
 DEFAULT_VOICE = "Leda"
-# LUMINA_LIVE_MODEL (process env) overrides the Live model for A/B drives.
-# Default flipped to gemini-3.8-live on the user's 2026-09-15 ruling (A/B report:
-# qa/tutor-reports/live-model-ab-gemini-3.8-live-2026-09-15.md). Rollback = the
-# previous default, "gemini-3.1-flash-live-preview", here or via the env override.
-MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-3.8-live"
 # Live speech language. Unset, the model infers the language from the audio and
-# the prompt, and gemini-3.8-live drifts into Spanish mid-session.
+# the prompt, and can drift into Spanish mid-session.
 # LUMINA_LIVE_LANGUAGE (process env) overrides it for non-English drives.
 DEFAULT_LANGUAGE = os.environ.get("LUMINA_LIVE_LANGUAGE") or "en-US"
 # Audio constants
@@ -994,8 +980,11 @@ async def lumina_tutor_session(websocket: WebSocket):
         user_email = decoded_token.get('email', 'Unknown')
         logger.info(f"Authentication successful for user {user_id} ({user_email})")
         ledger.write("auth-ok", uid=user_id, email=user_email)
-        on_openai = live_provider(user_id, decoded_token.get('email'), decoded_token.get('email_verified') is True) == "openai"
-        live_model = settings.LUMINA_OPENAI_LIVE_MODEL if on_openai else MODEL
+        if not live_allowed(decoded_token):
+            ledger.write("live-not-allowed", uid=user_id)
+            await websocket.close(code=4003, reason=str(LearnerDataNotAllowed()))
+            return
+        live_model = settings.LUMINA_OPENAI_LIVE_MODEL
         # This coroutine frame lives for the whole session; without this, the
         # raw auth frame (the full serialized lesson_context, tens of KB in
         # lesson mode) and the JWT stay pinned alongside the parsed copies.
@@ -2149,8 +2138,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                 config = build_gemini_config(resumption_handle["value"])
 
                 try:
-                    live = openai_live.connect(config) if on_openai else client.aio.live.connect(model=MODEL, config=config)
-                    async with live as session:
+                    async with openai_live.connect(config) as session:
                         gemini_session = session
                         logger.info(
                             f"Gemini Live session connected "
@@ -2233,8 +2221,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                             while not tool_response_queue.empty():
                                 tool_response_queue.get_nowait()
 
-                        if on_openai:
-                            ledger.write("live-spend", model=live_model, **session.usage)
+                        ledger.write("live-spend", model=live_model, **session.usage)
                         outcome = response_task.result() if response_task in done else 'stop'
                 except Exception as connect_err:
                     # connect() (or its teardown) failed. If we were resuming,

@@ -62,20 +62,9 @@ class Settings(BaseSettings):
     COSMOS_KEY: str 
     COSMOS_DATABASE: str
 
-    GEMINI_API_KEY: str
-    GEMINI_GENERATE_KEY: str
-    GEMINI_ASSESSMENT_PROMPT: str
-    GEMINI_TUTOR_PROMPT: str
-
-    GEMINI_STT_API_KEY: str
-
-    # OpenAI. The live tutor runs on it when LUMINA_LIVE_PROVIDER=openai, for the accounts services/ai_provider.py allows.
+    # OpenAI, for the live tutor and every text call. Who may use it with a child's data: services/ai_provider.py.
     OPENAI_API_KEY: str = Field(default="", repr=False)
-    LUMINA_LIVE_PROVIDER: str = "gemini"
     LUMINA_HOME_ACCOUNTS: str = ""
-    # The backend's text calls: services/genai_client.py.
-    LUMINA_CONTENT_AI: str = "gemini"
-    LUMINA_LEARNER_AI: str = "gemini"
     OPENAI_ZDR_APPROVED: str = ""
     LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
     LUMINA_OPENAI_LIVE_EFFORT: str = "low"
@@ -188,5 +177,6 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
+        extra = "ignore"  # an .env may still name settings that are gone (the old Gemini keys)
 
 settings = Settings()

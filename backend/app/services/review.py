@@ -22,10 +22,7 @@ class ReviewService:
         self.firestore_service = None  # Will be set by dependency injection
         # Initialize Gemini client directly (similar to practice problems generator)
         try:
-            self.client = ai_client(
-                api_key=settings.GEMINI_GENERATE_KEY,
-                http_options={"api_version": "v1alpha"},
-            )
+            self.client = ai_client()
             self.model_id = 'gemini-flash-lite-latest'
             logger.info("Review service initialized with Gemini Flash")
         except Exception as e:

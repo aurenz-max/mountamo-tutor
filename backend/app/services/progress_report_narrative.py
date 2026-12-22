@@ -47,7 +47,7 @@ _client: Optional[Any] = None
 def _gemini() -> Any:
     global _client
     if _client is None:
-        _client = ai_client(api_key=settings.GEMINI_API_KEY)
+        _client = ai_client()
     return _client
 
 

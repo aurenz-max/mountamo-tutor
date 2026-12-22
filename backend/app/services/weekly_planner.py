@@ -42,10 +42,8 @@ class WeeklyPlannerService:
         self.bigquery_client = bigquery.Client(project=project_id)
 
         # Initialize Gemini client
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required for weekly planner")
 
-        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
+        self.gemini_client = ai_client()
 
         logger.info("📅 WeeklyPlannerService initialized")
         if learning_paths_service:

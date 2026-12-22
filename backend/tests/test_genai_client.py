@@ -11,6 +11,7 @@ from google.genai.types import GenerateContentConfig, Part, Schema
 from app.core.config import settings
 from app.services import genai_client as g
 from app.services import openai_text as o
+from app.services.ai_provider import LearnerDataNotAllowed, openai_allowed_for
 
 SCHEMA = Schema(type="OBJECT", required=["score"], properties={
     "score": Schema(type="INTEGER"), "note": Schema(type="STRING"), "kind": Schema(type="STRING", enum=["a", "b"])})
@@ -18,29 +19,34 @@ SCHEMA = Schema(type="OBJECT", required=["score"], properties={
 
 @pytest.fixture(autouse=True)
 def openai_on(monkeypatch):
-    for k, v in dict(OPENAI_API_KEY="k", LUMINA_LEARNER_AI="openai", LUMINA_CONTENT_AI="openai", LUMINA_HOME_ACCOUNTS="me@home.test,uid-2",
+    for k, v in dict(OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="me@home.test,uid-2",
                      OPENAI_ZDR_APPROVED="").items():
         monkeypatch.setattr(settings, k, v)
     g._account.set((None, None))
 
 
-@pytest.mark.parametrize("token,want", [
-    ({"uid": "u", "email": "me@home.test", "email_verified": True}, "openai"),
-    ({"uid": "u", "email": "me@home.test"}, "gemini"),
-    ({"uid": "uid-2"}, "openai"),
-    ({"uid": "u", "email": "other@family.test", "email_verified": True}, "gemini"),
-    ({}, "gemini"),
+@pytest.mark.parametrize("token,sent", [
+    ({"uid": "u", "email": "me@home.test", "email_verified": True}, True),
+    ({"uid": "u", "email": "me@home.test"}, False),
+    ({"uid": "uid-2"}, True),
+    ({"uid": "u", "email": "other@family.test", "email_verified": True}, False),
+    ({}, False),
 ])
-def test_only_the_home_accounts_reach_openai_with_learner_data(token, want):
+def test_only_the_home_accounts_send_learner_data(monkeypatch, token, sent):
     g.set_ai_account(token)
-    assert g.text_provider() == want
+    out = _fake(monkeypatch, _said({"score": 1, "note": None, "kind": None}))
+    call = g.ai_client().aio.models.generate_content(model="gemini-flash-latest", contents="hi", config=GenerateContentConfig(response_schema=SCHEMA))
+    if sent:
+        asyncio.run(call)
+    else:
+        with pytest.raises(LearnerDataNotAllowed):
+            asyncio.run(call)
+    assert len(out) == (1 if sent else 0)
 
 
-def test_every_account_after_zero_retention_and_none_when_switched_off(monkeypatch):
+def test_every_account_after_zero_retention(monkeypatch):
     monkeypatch.setattr(settings, "OPENAI_ZDR_APPROVED", "yes")
-    assert g.text_provider() == "openai"
-    monkeypatch.setattr(settings, "LUMINA_LEARNER_AI", "gemini")
-    assert g.text_provider() == "gemini"
+    assert openai_allowed_for(None, None)
 
 
 def _fake(monkeypatch, *replies):

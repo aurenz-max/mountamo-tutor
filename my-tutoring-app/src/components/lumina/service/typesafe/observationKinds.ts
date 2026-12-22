@@ -2,7 +2,7 @@ import 'server-only';
 import { systemOne, typesafeConfigured, type Question } from '../manifest/typesafe/typesafeClient';
 import { isGeminiDecisionModel, type MediaBlock } from '../manifest/typesafe/geminiDecisions';
 import { OPENAI_REASONED_MODEL } from '../manifest/typesafe/openaiDecisions';
-import { providerFor } from '../aiProvider/router';
+import { aiAllowed } from '../aiProvider/router';
 import type { ObservationAssessment } from '../../components/live-activity/runtime/observationContract';
 
 /**
@@ -38,7 +38,7 @@ export type Assessed = { assessment?: ObservationAssessment };
 /** `cancelled` is the caller's own abort (a superseded turn), so the upstream call stops with it. */
 export async function runObservation<Request, Decision extends Assessed>(kind: ObservationKind<Request, Decision>, request: Request,
     cancelled?: AbortSignal): Promise<Decision> {
-  const onOpenAI = isGeminiDecisionModel(kind.model) && providerFor('learner') === 'openai';
+  const onOpenAI = isGeminiDecisionModel(kind.model) && aiAllowed('learner');
   const own = onOpenAI ? kind.openai : undefined;
   if (!(isGeminiDecisionModel(kind.model) ? !!(onOpenAI ? process.env.OPENAI_API_KEY : process.env.GEMINI_API_KEY) : typesafeConfigured())) return kind.abstain('not_configured');
   const start = performance.now(), controller = new AbortController();

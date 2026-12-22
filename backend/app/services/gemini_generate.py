@@ -18,10 +18,7 @@ class GeminiGenerateService(BaseAIService):
         # Initialize with the google-genai Client
         try:
             # Configure the Client
-            self.client = ai_client(
-                api_key=settings.GEMINI_GENERATE_KEY,
-                http_options={"api_version": "v1alpha"},
-            )
+            self.client = ai_client()
             
             # Store model ID for reference.
             # gemini-2.0-flash-lite was retired (404); 2.5-flash-lite is the

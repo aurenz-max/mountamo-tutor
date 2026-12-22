@@ -1,5 +1,4 @@
 # backend/app/api/endpoints/package_session.py
-from google import genai
 from google.genai import types
 from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
 
@@ -39,18 +38,8 @@ gemini_logger.setLevel(logging.INFO)
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
-# Suppress verbose google_genai logging
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)
-
-# Updated Gemini configuration (from daily_briefing_live.py)
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1beta"},  # Updated API version
-)
 
 DEFAULT_VOICE = "Leda"
-MODEL = "gemini-2.5-flash-native-audio-preview-09-2025"
 
 # Audio constants
 FORMAT = "audio/pcm"
@@ -369,8 +358,8 @@ async def package_learning_session(
         logger.info("🔧 Gemini config created")
         
         # Step 4: Start Gemini session
-        logger.info(f"🚀 Starting Gemini session with model {MODEL}...")
-        async with open_live(client, MODEL, config, decoded_token) as session:
+        logger.info(f"🚀 Starting Gemini session with model {settings.LUMINA_OPENAI_LIVE_MODEL}...")
+        async with open_live(config, decoded_token) as session:
             gemini_session = session
             gemini_logger.info(f"✅ Gemini session established for package {package_id}")
             
@@ -978,7 +967,7 @@ async def package_learning_health_check():
             "service": "package_learning_enhanced",
             "active_sessions": len(session_manager.active_sessions),
             "active_connections": len(connection_manager.active_connections),
-            "gemini_model": MODEL,
+            "live_model": settings.LUMINA_OPENAI_LIVE_MODEL,
             "audio_format": FORMAT,
             "features": {
                 "authentication": True,

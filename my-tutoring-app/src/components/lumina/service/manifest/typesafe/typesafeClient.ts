@@ -17,7 +17,7 @@ import 'server-only';
 
 import { geminiDecisions, isGeminiDecisionModel, type MediaBlock } from './geminiDecisions';
 import { currentDataScope } from '../../aiProvider/dataScope';
-import { providerFor } from '../../aiProvider/router';
+import { aiAllowed } from '../../aiProvider/router';
 import { isOpenAIDecisionModel, openaiDecisions } from './openaiDecisions';
 
 const ENDPOINT = process.env.TYPESAFE_ENDPOINT || 'https://api.typesafe.ai/v1/systemone';
@@ -103,7 +103,7 @@ export async function systemOne<Q extends Record<string, Question>>(
 ): Promise<SystemOneResponse<Q>> {
   const model = opts.model ?? process.env.LUMINA_SYSTEM_ONE_MODEL;
   // A kind that names a Gemini decision model runs on OpenAI once this server's learner calls do.
-  const onOpenAI = isOpenAIDecisionModel(model) || (isGeminiDecisionModel(model) && providerFor(currentDataScope()) === 'openai');
+  const onOpenAI = isOpenAIDecisionModel(model) || (isGeminiDecisionModel(model) && aiAllowed(currentDataScope()));
   if (!onOpenAI && isGeminiDecisionModel(model)) {
     return geminiDecisions(state, questions, { signal: opts.signal, model: model!, media: opts.media }) as Promise<SystemOneResponse<Q>>;
   }
