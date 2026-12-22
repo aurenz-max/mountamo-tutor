@@ -1,0 +1,27 @@
+{
+ "id": "ship",
+ "words": [
+  "ship",
+  "cargo ship",
+  "container ship"
+ ],
+ "emoji": [
+  "🚢"
+ ],
+ "kind": "vehicle",
+ "subject": "a big cargo ship stacked with colored containers, sailing on blue water, seen from its front left",
+ "about": "A long dark blue hull with a red bottom, stacks of red, blue, green, yellow and white boxes on deck, and a tall white bridge with a funnel near the back.",
+ "shows": [
+  "transport",
+  "the sea",
+  "carrying heavy things",
+  "sorting by color",
+  "big and small"
+ ],
+ "moves": "it sails along, with waves running past and its radar turning",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it carries big boxes across the sea",
+  "stand_in": "🚢"
+ }
+}

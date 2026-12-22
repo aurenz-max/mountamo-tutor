@@ -495,6 +495,58 @@
    "named": "Baseball cap"
   },
   {
+   "id": "car-drawing",
+   "words": [
+    "car",
+    "family car"
+   ],
+   "emoji": [
+    "🚗",
+    "🚙"
+   ],
+   "subject": "a shiny blue family car driving along, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "a family rides in it with seat belts on",
+    "stand_in": "🚗"
+   },
+   "about": "A smooth blue body with four doors, dark windows, round headlights in clear covers and silver wheels with five spokes.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "going places",
+    "wheels go round",
+    "vehicle parts",
+    "road safety"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "front",
+    "wheels",
+    "mirrors",
+    "cabin"
+   ],
+   "moves": "its wheels go round as it drives",
+   "forms": {
+    "drawing": {
+     "file": "57a6265506162db3.svg",
+     "width": 749,
+     "height": 360
+    },
+    "moving": {
+     "file": "728d4d70bc4c41fb.svg",
+     "width": 749,
+     "height": 360
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/car"
+   },
+   "named": "Blue sedan"
+  },
+  {
    "id": "cement-mixer-drawing",
    "words": [
     "cement mixer",
@@ -1450,6 +1502,59 @@
    "named": "Strawberry jam jar"
   },
   {
+   "id": "jet-drawing",
+   "words": [
+    "jet",
+    "airplane",
+    "plane",
+    "jet plane"
+   ],
+   "emoji": [
+    "✈️",
+    "🛫"
+   ],
+   "subject": "a white and blue passenger jet in the air with its wheels down, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it flies people high over the clouds",
+    "stand_in": "✈️"
+   },
+   "about": "A long white body with a row of small windows, swept-back wings with a jet engine under each one, and a tall blue tail. Its wheels hang down on long legs.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "flying",
+    "going far away",
+    "vehicle parts",
+    "counting windows"
+   ],
+   "parts": [
+    "wings",
+    "tail",
+    "wheels",
+    "engines",
+    "body"
+   ],
+   "moves": "its wheels fold up after take-off and come down again to land",
+   "forms": {
+    "drawing": {
+     "file": "49f9c77c0cfaebff.svg",
+     "width": 874,
+     "height": 423
+    },
+    "moving": {
+     "file": "9191f7616bcb5465.svg",
+     "width": 874,
+     "height": 424
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/jet"
+   },
+   "named": "Passenger jet"
+  },
+  {
    "id": "key-drawing",
    "words": [
     "key"
@@ -2223,6 +2328,57 @@
    "named": "Domestic sheep"
   },
   {
+   "id": "ship-drawing",
+   "words": [
+    "ship",
+    "cargo ship",
+    "container ship"
+   ],
+   "emoji": [
+    "🚢"
+   ],
+   "subject": "a big cargo ship stacked with colored containers, sailing on blue water, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it carries big boxes across the sea",
+    "stand_in": "🚢"
+   },
+   "about": "A long dark blue hull with a red bottom, stacks of red, blue, green, yellow and white boxes on deck, and a tall white bridge with a funnel near the back.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "the sea",
+    "carrying heavy things",
+    "sorting by color",
+    "big and small"
+   ],
+   "parts": [
+    "bridge",
+    "water",
+    "containers",
+    "hull",
+    "mast"
+   ],
+   "moves": "it sails along, with waves running past and its radar turning",
+   "forms": {
+    "drawing": {
+     "file": "a8db759acbcf15d8.svg",
+     "width": 1207,
+     "height": 591
+    },
+    "moving": {
+     "file": "7f8dc57095500cc5.svg",
+     "width": 1207,
+     "height": 592
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ship"
+   },
+   "named": "Container ship"
+  },
+  {
    "id": "sock-drawing",
    "words": [
     "sock"
@@ -2593,6 +2749,59 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trout"
    }
+  },
+  {
+   "id": "van-drawing",
+   "words": [
+    "van",
+    "delivery van"
+   ],
+   "emoji": [
+    "🚐"
+   ],
+   "subject": "a white and blue delivery van with parcels inside its side door, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it brings parcels to your door",
+    "stand_in": "🚐"
+   },
+   "about": "A tall white body with a blue band, a short sloping hood and a big windshield. Its side door slides back to show brown parcels on the floor and shelf.",
+   "kind": "vehicle",
+   "shows": [
+    "community helpers",
+    "transport",
+    "delivering parcels",
+    "vehicle parts",
+    "inside and outside"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "front",
+    "parcels",
+    "frame",
+    "wheels",
+    "wells",
+    "door"
+   ],
+   "moves": "its side door slides back to show the parcels, then slides shut",
+   "forms": {
+    "drawing": {
+     "file": "b10c946d09c3b312.svg",
+     "width": 733,
+     "height": 403
+    },
+    "moving": {
+     "file": "60e986f35f6f0fa3.svg",
+     "width": 733,
+     "height": 403
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/van"
+   },
+   "named": "Delivery van"
   },
   {
    "id": "web-drawing",
