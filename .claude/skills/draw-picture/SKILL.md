@@ -47,7 +47,11 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
   paint and metal. `dust` settles low on machines that work outdoors.
 - Pieces are painted far to near. The order is worked out from flat walls between pieces, so **do not let pieces run through each
   other**: put a pin's heads on the plates, not a bar through them. Where one must sit in another, give it a `tag` and the
-  outer piece `over: '<tag>'`.
+  outer piece `over: '<tag>'` (or a list of tags).
+- `shapes.mjs` is for soft and turned things: `smooth` rounds an outline, `vessel` makes a cup or pan with a hollow inside,
+  `cushion` a pillow shape, `tube` a sleeve or handle, `mesh` any skin with its own colours, and `decal` a sharp-edged mark laid on
+  a curved skin. A skin's colours are blurred, so anything with a crisp edge needs a `decal` or its own mesh.
+- `export const ground = false` leaves out the shadow on the floor, for things in the air or sky (a kite, the sun).
 - A black patch means the spot is inside another piece.
 
 ## Movement
@@ -76,6 +80,11 @@ Look at it at five or six moments, not only at the start: a piece in the wrong o
 task). `node scripts/drawing-scene.mjs <id>` writes `qa/drawings/previews/<id>.html`. The first, `load-the-truck`, is a trial:
 the child holds Dig, counts the scoops, and drives the truck away. It is not in the library or any lesson.
 
+## What to draw next
+
+`node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.
+The list is `qa/drawings/words.json`. A drawing also has to be called by its own word when it is named blind, or sound lessons skip it.
+
 ## Limits
 
 An SVG may hold only its own shapes (no script, link or picture) and at most 220 KB zipped, or 700 KB when it moves. The kit suits built and turned
@@ -86,7 +95,8 @@ things. Do not force an animal out of boxes; use the method below.
 `kit/flesh.mjs` builds the body and `kit/living.mjs` draws it, under the same light. Copy `specs/horse` (legs, hair), `specs/eagle`
 (feathers), `specs/hen` (feathers laid on a body), `specs/sheep` (wool) or `specs/trout` (skin pattern, fins). `kit/legs.mjs` gives any
 animal on hooves or paws (`paw: true`, see `specs/dog`) its four legs and its walk from a few joints and bone lengths; `order` and
-`down` make a trot or a gallop (`specs/horse-gallop`). An elephant's pillar legs are in its own spec. `model.mjs` exports one `creature`; the commands and checks above stay the same.
+`down` make a trot or a gallop (`specs/horse-gallop`). An elephant's pillar legs are in its own spec. For fur, darken
+one material smoothly with `gain` (`specs/cat`); a second colour with a hard edge looks painted on. `model.mjs` exports one `creature`; the commands and checks above stay the same.
 
 - **Bones first.** Look up the real joint heights and lengths, in metres. `tube` lays flesh along a bone, with a height and a width at
   each station; add a tube for each muscle that shows. Tubes melt together over `k`, so a leg that swings stays joined.

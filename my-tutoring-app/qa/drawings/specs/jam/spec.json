@@ -1,0 +1,25 @@
+{
+ "id": "jam",
+ "words": [
+  "jam",
+  "strawberry jam"
+ ],
+ "emoji": [
+  "🍓"
+ ],
+ "kind": "food",
+ "subject": "a glass jar of strawberry jam with a red checked cloth top",
+ "about": "Cooked sweet strawberries in a glass jar, with a strawberry on the label.",
+ "shows": [
+  "food",
+  "breakfast",
+  "sweet",
+  "letter J",
+  "short a"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is sweet and red and you spread it on bread",
+  "stand_in": "🍓"
+ }
+}

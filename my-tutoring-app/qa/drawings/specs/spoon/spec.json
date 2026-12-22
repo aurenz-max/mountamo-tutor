@@ -1,0 +1,23 @@
+{
+ "id": "spoon",
+ "words": [
+  "spoon"
+ ],
+ "emoji": [
+  "🥄"
+ ],
+ "kind": "kitchen",
+ "subject": "a shiny steel spoon",
+ "about": "A round shallow bowl at the end of a long handle.",
+ "shows": [
+  "kitchen",
+  "eating",
+  "letter S",
+  "rhymes with moon"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "you eat soup with it",
+  "stand_in": "🥄"
+ }
+}

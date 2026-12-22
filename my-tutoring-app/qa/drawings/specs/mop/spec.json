@@ -1,0 +1,25 @@
+{
+ "id": "mop",
+ "words": [
+  "mop"
+ ],
+ "emoji": [
+  "🧹"
+ ],
+ "kind": "object",
+ "subject": "a white string mop with a wooden handle",
+ "about": "Thick cotton strings on a long handle, for washing a floor.",
+ "shows": [
+  "cleaning",
+  "home",
+  "letter M",
+  "short o",
+  "rhymes with hop"
+ ],
+ "moves": "it swishes from side to side and its strings follow",
+ "lesson": {
+  "category": "object",
+  "clue": "you wash the floor with it",
+  "stand_in": "🧹"
+ }
+}

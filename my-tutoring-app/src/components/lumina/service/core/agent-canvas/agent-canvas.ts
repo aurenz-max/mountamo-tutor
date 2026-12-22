@@ -70,7 +70,7 @@ export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, o
   const built = opts.set ? pickSet(plain, most, opts.set) : pickProblems(plain, most, opts.difficulty);
   const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, (opts.maxProblems ?? MAX_ITEMS) - built.length)];
   const lesson = canvasLesson({ title: c.title, ask: problems[0].ask ?? '', goal: problems[0].goal ?? '', html: '', source: c.source, params: problems[0].params,
-    proof: problems[0].proof, scene: null, problems, agentDebug: { library: c.id, ...(opts.pilot ? { pilot: true } : {}) } as never }, { grade });
+    proof: problems[0].proof, scene: null, problems, agentDebug: { library: c.id, ...(opts.pilot ? { pilot: true } : {}) } as never }, { grade, id: c.id });
   // Every canvas checks itself when the child meets its goal (`AgentCanvasData.autoCheck`, on unless set false).
   return { ...lesson, canvasId: c.id, ...(opts.set && built.length < plain.length ? { set: opts.set } : {}), ...(opts.pilot ? { pilot: { studentId: opts.studentId ?? null } } : {}) };
 }

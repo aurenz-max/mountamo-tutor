@@ -22,13 +22,13 @@ export function build(t = 0) {
     T('chin', [[0.21, -0.072, s * 0.036, 0.042, 0.042], [0.268, -0.07, s * 0.027, 0.034, 0.033]], { k: 0.018 }); // whisker pad
     T('head', [[0.06, -0.05, s * 0.1, 0.075, 0.055]], { k: 0.05 }); // cheek
     T('lip', [[0.17, -0.105, s * 0.075, 0.004, 0.014], [0.225, -0.1, s * 0.052, 0.004, 0.014], [0.292, -0.09, s * 0.014, 0.004, 0.012]], { k: 0.005, cut: true });
-    const E = b.outside(H(0.17, 0.028, s * 0.05), [-0.62, 0.05, s * 0.78], -0.021);
-    b.eye('eye', E, 0.034);
+    const E = b.outside(H(0.17, 0.028, s * 0.05), [-0.62, 0.05, s * 0.78], -0.0215);
+    b.eye('eye', E, 0.033);
     b.loft('ear', Array.from({ length: 12 }, (_, i) => { // an upright cone, open to the front
       const q = i / 11, w = 0.098 * (1 - q) ** 0.72 + 0.003;
       return Array.from({ length: 18 }, (_, j) => { const a = (j / 18) * TAU, x = Math.sin(a), c = Math.cos(a), deep = w * 0.42 * (c > 0 ? -0.5 * c : c); return H(0.0 + deep * 0.62 - x * w * 0.78 + 0.02 * q, 0.075 + 0.2 * q - 0.05 * x * (1 - q), s * (0.1 + 0.025 * q + deep * 0.78 + x * w * 0.62)); });
     }));
-    for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.2, root = b.outside(H(0.225 + 0.012 * (i % 2), -0.062 - 0.011 * (i - 2), s * 0.04), [-0.2, 0, s * 0.98], -0.002); b.lock('whisker', [root, [root[0] - 0.05, root[1] + 0.02 + a * 0.06, root[2] + s * 0.12], [root[0] - 0.01, root[1] - 0.01 + a * 0.2, root[2] + s * 0.27]], 0.003, { n: 8, flat: 1, tip: 0.35, root: 1 }); }
+    for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.2, root = b.outside(H(0.225 + 0.012 * (i % 2), -0.062 - 0.011 * (i - 2), s * 0.04), [-0.2, 0, s * 0.98], -0.002); b.lock('whisker', [root, [root[0] - 0.05, root[1] + 0.02 + a * 0.06, root[2] + s * 0.12], [root[0] - 0.01, root[1] - 0.01 + a * 0.2, root[2] + s * 0.27]], 0.0021, { n: 8, flat: 1, tip: 0.35, root: 1 }); }
   }
   legs(b, t, (x) => dy + (x < 0 ? roll : -roll), LEGS);
   const w = (q) => 0.09 * q * Math.sin(TAU * t - 2.2 * q);
@@ -36,28 +36,28 @@ export function build(t = 0) {
   return b;
 }
 
-export const mats = { coat: { color: '#857a6e', gloss: 0.22 }, stripe: { color: '#463d36', gloss: 0.26 }, pale: { color: '#b3a99c', gloss: 0.2 }, pink: { color: '#80685f', gloss: 0.4 }, iris: { color: '#8f9c3c', gloss: 0.95 }, pupil: { color: '#0a0a0a', gloss: 0.95 }, fringe: { color: '#685c52', gloss: 0.24, join: 'coat' }, whisker: { color: '#e4e0d8', gloss: 0.2 } };
-/** A stripe with a paler fringe, so the hair at its edge looks mixed. */
-const band = (v, wide = 0.1) => { const d = 1 - 4.4 * wide - Math.sin(v); return d < 0 ? 'stripe' : d < 0.1 + 1.0 * wide ? 'fringe' : 'coat'; };
+export const mats = { coat: { color: '#857a6e', gloss: 0.22 }, stripe: { color: '#463d36', gloss: 0.26 }, pale: { color: '#b3a99c', gloss: 0.2 }, pink: { color: '#86716a', gloss: 0.4 }, iris: { color: '#7c8240', gloss: 0.95 }, pupil: { color: '#0a0a0a', gloss: 0.95 }, whisker: { color: '#e4e0d8', gloss: 0.2 } };
+/** How dark a stripe is at `v`: it fades in and out, because dark and pale hairs mix at its edge. */
+const band = (v, wide = 0.1) => ease(clamp((Math.sin(v) - (1 - 5.5 * wide)) / 0.9 + 0.25 * (wide > 0)));
+/** Fine streaks where locks of short hair lie over each other. `a` runs along the hair and `b` across it. */
+const hair = (a, b) => Math.sin(b * 95 + 2.2 * Math.sin(a * 19 + b * 11)) * Math.sin(a * 27 + 2 * Math.sin(b * 37)) + 0.5 * Math.sin(b * 170 + 3 * Math.sin(a * 31));
+const coat = (dark, a, b, pale = 0) => ['coat', (1 - 0.6 * dark) * (1 + 0.075 * hair(a, b)) * (1 + 0.45 * pale)];
 export function paint(name, u, up, side, p, body) {
-  const y = p[1] - (body.dy ?? 0), wave = 0.9 * Math.sin(9 * y + 3 * p[0]) + 0.5 * Math.sin(23 * y + 11 * p[0]), broken = 0.5 + 0.5 * Math.sin(y * 31 + p[0] * 13 + 2 * Math.sin(p[0] * 17));
+  const y = p[1] - (body.dy ?? 0), wave = 1.2 * Math.sin(8 * y + 5 * p[0]) + 0.5 * Math.sin(5.3 * p[0] + p[2] * 4) + 0.5 * Math.sin(23 * y + 11 * p[0]), broken = 0.5 + 0.5 * Math.sin(y * 31 + p[0] * 13 + 2 * Math.sin(p[0] * 17));
   if (name === 'eye') { const e = body.eyes.reduce((a, c) => (Math.hypot(c.at[0] - p[0], c.at[1] - p[1], c.at[2] - p[2]) < Math.hypot(a.at[0] - p[0], a.at[1] - p[1], a.at[2] - p[2]) ? c : a)), s = Math.sign(e.at[2]), d = [0, 1, 2].map(i => (p[i] - e.at[i]) / e.r), g = [-0.72, 0.02, s * 0.69], a = d[0] * g[2] - d[2] * g[0]; return Math.abs(a) < 0.27 - 0.32 * d[1] ** 2 ? 'pupil' : Math.hypot(a, d[1]) > 0.86 ? 'pupil' : 'iris'; }
   if (name === 'nose') return 'pink';
   if (name === 'lip') return ['stripe', 0.6];
   if (name === 'chin') return 'pale';
   if (name === 'whisker') return 'whisker';
   if (name === 'ear') return up > 0.35 && u > 0.08 && u < 0.86 ? ['pink', 0.62] : 'coat';
-  if (/paw|claw/.test(name)) return ['coat', 1.12];
-  if (name === 'tail') return u > 0.9 ? 'stripe' : band(u * 46, 0.13);
+  if (name === 'tail') return coat(Math.max(band(u * 46, 0.13), ease(clamp((u - 0.86) / 0.08))), u, side * 0.2);
   if (name === 'head') { // the M on the brow, and lines back from the eyes
-    const z = Math.abs(p[2]);
-    if (p[1] > 1.19) return band(z * 92 + 1.2, 0.1 * ease(clamp((p[1] - 1.19) / 0.05)) - 0.01);
-    return z > 0.1 ? band((p[1] + p[0] * 0.3) * 62, 0.085 * ease(clamp((p[0] + 0.95) / 0.09)) - 0.02) : 'coat';
+    const z = Math.abs(p[2]), brow = clamp((p[1] - 1.17) / 0.06);
+    return coat(Math.max(brow * band(z * 92 + 1.2, 0.1), clamp((z - 0.09) / 0.03) * (1 - brow) * band((p[1] + p[0] * 0.3) * 62, 0.09 * ease(clamp((p[0] + 0.95) / 0.09)))), p[0], p[1] + z);
   }
-  if (/cannon|tendon|fetlock|pastern/.test(name)) return 'coat';
-  if (/foreleg|knee|gaskin|hock|cord/.test(name)) return y < 0.47 ? band(y * 47 + p[0] * 8, 0.06) : 'coat';
-  if (y > 1.03 && Math.abs(p[2]) < 0.035) return 'stripe'; // the line down the back
-  if (y < 0.69 && /trunk/.test(name)) return 'pale';
-  return band(p[0] * 46 + wave, (0.05 + 0.09 * broken) * ease(clamp((y - 0.6) / 0.22)) - 0.025);
+  if (/paw|claw|cannon|tendon|fetlock|pastern/.test(name)) return coat(0, y, p[0] + p[2], 0.2);
+  if (/foreleg|knee|gaskin|hock|cord/.test(name)) return coat(0.8 * clamp((0.5 - y) / 0.05) * band(y * 47 + p[0] * 8, 0.09), y, p[0] + p[2]);
+  const back = ease(clamp(1 - (Math.abs(p[2]) - 0.02) / 0.04)) * clamp((y - 0.98) / 0.04), low = ease(clamp((0.74 - y) / 0.08)) * (/trunk/.test(name) ? 1 : 0);
+  return coat(Math.max(back, (1 - low) * ease(clamp((y - 0.58) / 0.2)) * band(p[0] * 46 + wave, 0.065 + 0.065 * broken)), p[0] + 0.4 * y, y, low);
 }
-export const creature = { view: { from: [-5.4, 1.9, 7.8], to: [0.08, 0.8, 0], fov: 15.5, size: 1000 }, motion: { seconds: 1.0, frames: 20 }, still: 0.36, step: 0.08, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0092 };
+export const creature = { view: { from: [-5.4, 1.9, 7.8], to: [0.08, 0.8, 0], fov: 15.5, size: 1000 }, motion: { seconds: 1.0, frames: 20 }, still: 0.36, step: 0.06, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0092 };
