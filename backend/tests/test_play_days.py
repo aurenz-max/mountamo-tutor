@@ -34,12 +34,28 @@ class _Doc:
         _merge(self.data, new)
 
 
+class _Notes:
+    """students/{id}/play_notes: whole documents, read back ordered by one field."""
+
+    def __init__(self):
+        self.docs = {}
+
+    def document(self, note_id):
+        return SimpleNamespace(set=lambda new: self.docs.__setitem__(note_id, new))
+
+    def order_by(self, field, direction):
+        assert direction == "DESCENDING"
+        rows = sorted(self.docs.values(), key=lambda d: d[field], reverse=True)
+        return SimpleNamespace(limit=lambda n: SimpleNamespace(stream=lambda: [SimpleNamespace(to_dict=lambda d=d: d) for d in rows[:n]]))
+
+
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(daily_activities, "settings", SimpleNamespace(ALLOW_ANY_STUDENT_ANALYTICS=False))
-    docs = {}
+    docs, notes = {}, {}
     fs = FirestoreService.__new__(FirestoreService)
     fs._play_days_doc = lambda sid: docs.setdefault(sid, _Doc())
+    fs._play_notes = lambda sid: notes.setdefault(sid, _Notes())
     app = FastAPI()
     app.include_router(daily_activities.router)
     app.dependency_overrides[get_user_context] = lambda: {"student_id": 7}
@@ -91,3 +107,28 @@ def test_a_canvas_keeps_its_latest_result_beside_the_days(client):
 def test_bad_canvas_results_are_refused(client, canvas, body):
     assert client.post(f"/play-days/7/canvases/{canvas}", json=body).status_code == 422
     assert client.get("/play-days/7").json()["canvases"] == {}
+
+
+GAME = {"id": "bedtime-bear", "of": 4, "solved": 4, "clean": 3, "moves": 5, "needed": 4, "wrong": 1,
+        "picks": ["bear holds: the ball"], "tells": True, "seconds": 62, "finished": True}
+NOTE = {"play": "play-shape-box--words", "title": "Toy Box Day", "on": "2026-12-22", "startedAt": "2026-12-22T01:10:00.000Z",
+        "games": [GAME], "finished": True}
+
+
+def test_play_notes_are_kept_whole_and_read_newest_first(client):
+    assert client.get("/play-notes/7").json()["notes"] == []
+    assert client.put("/play-notes/7/2026-12-21-a", json={**NOTE, "startedAt": "2026-12-21T01:10:00.000Z"}).status_code == 200
+    assert client.put("/play-notes/7/2026-12-22-b", json=NOTE).status_code == 200
+    assert client.put("/play-notes/7/2026-12-22-b", json={**NOTE, "reaction": "loved"}).status_code == 200
+    notes = client.get("/play-notes/7").json()["notes"]
+    assert [(n["id"], n["reaction"]) for n in notes] == [("2026-12-22-b", "loved"), ("2026-12-21-a", None)]
+    assert notes[0]["games"] == [GAME]
+    assert len(client.get("/play-notes/7?limit=1").json()["notes"]) == 1
+
+
+def test_another_childs_notes_and_bad_notes_are_refused(client):
+    assert client.get("/play-notes/8").status_code == 403
+    assert client.put("/play-notes/8/n1", json=NOTE).status_code == 403
+    for bad in ({"reaction": "meh"}, {"games": [{**GAME, "picks": ["x" * 121]}]}, {"startedAt": "last night"}):
+        assert client.put("/play-notes/7/n1", json={**NOTE, **bad}).status_code == 422
+    assert client.get("/play-notes/7").json()["notes"] == []

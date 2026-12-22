@@ -16,6 +16,7 @@ import { act, cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../../components/live-activity/runtime/testing/workspaceHarness';
 import { AUTO_CHECK_MS, type AgentCanvasData } from './AgentCanvas';
+import { onHands, type HandsEvent } from './canvasHands';
 import { agentCanvasBoss, validateAgentCanvasData } from './agentCanvas.boss';
 import { isPreschoolBand, type CanvasChallenge } from './agentCanvasWorkspace';
 
@@ -138,6 +139,31 @@ it('a wrong canvas is a miss that keeps the work; the goal met credits; each han
   const [, , metrics, work] = seam.submit.mock.calls[0];
   expect(metrics).toMatchObject({ type: 'agent-canvas', challengeType: 'canvas', totalChallenges: 2, correctCount: 2, firstTryCount: 1 });
   expect(work.teachingAttempts.map((a: { correct: boolean }) => a.correct)).toEqual([false, true, true]);
+  h.close();
+});
+
+it('tells the play note every move, a wrong pick the canvas never reports, each problem solved, and the end', () => {
+  const heard: HandsEvent[] = [];
+  onHands(e => heard.push(e));
+  const pick = (id: string, right: string): CanvasChallenge => ({ ...canvas(id, 'What does Bear need?'), proof: [{ do: 'click', target: `#thing-${right}` }], miss: [{ do: 'click', target: '#thing-ball' }] });
+  const data: AgentCanvasData = { ...DATA, canvasId: 'bedtime-bear', challenges: [pick('canvas-1', 'bath'), pick('canvas-2', 'towel')] };
+  const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: data as never });
+  h.settle(1000);
+  post(h, 'goal', false);
+  post(h, 'act', { type: 'tap', id: 'thing-ball' });
+  h.settle(1500);
+  for (const right of ['bath', 'towel']) {
+    post(h, 'goal', false);
+    post(h, 'act', { type: 'tap', id: `thing-${right}` });
+    post(h, 'goal', true);
+    h.press('Check');
+    h.dispatch('advance'); h.confirmVisible(); h.settle();
+  }
+  onHands(undefined);
+  expect(heard.every(e => e.canvasId === 'bedtime-bear')).toBe(true);
+  expect(heard.map(e => e.kind)).toEqual(['move', 'wrong', 'move', 'solved', 'move', 'solved', 'over']);
+  expect(heard[1]).toMatchObject({ problem: 'canvas-1', what: 'ball' });
+  expect(heard[3]).toMatchObject({ problem: 'canvas-1', needed: 1, tells: true });
   h.close();
 });
 

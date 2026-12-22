@@ -13,7 +13,7 @@ visit so student progress survives navigation.
 
 from fastapi import APIRouter, HTTPException, Path, Query, Depends, BackgroundTasks
 from pydantic import BaseModel, Field
-from typing import Literal, Optional
+from typing import Annotated, List, Literal, Optional
 from datetime import date, datetime
 import logging
 
@@ -276,6 +276,68 @@ async def record_play_canvas(
         return {"success": True}
     except Exception as e:
         logger.error(f"Error saving play canvas {canvas_id} for student {student_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+class PlayNoteGame(BaseModel):
+    """One game of a play session (`PlayNoteGame` in lumina/service/manifest/preschool-play/playNotes.ts)."""
+    id: str = Field(..., pattern=r"^[a-z0-9-]{1,60}$")
+    of: int = Field(..., ge=0, le=10)
+    solved: int = Field(..., ge=0, le=10)
+    clean: int = Field(..., ge=0, le=10)
+    moves: int = Field(..., ge=0, le=100_000)
+    needed: int = Field(..., ge=0, le=1000)
+    wrong: int = Field(..., ge=0, le=100_000)
+    picks: List[Annotated[str, Field(max_length=120)]] = Field(default_factory=list, max_length=5)
+    tells: bool
+    seconds: int = Field(..., ge=0, le=86_400)
+    finished: bool
+
+
+class PlayNote(BaseModel):
+    play: str = Field(..., pattern=r"^[a-z0-9-]{1,90}$")
+    title: str = Field(..., max_length=120)
+    on: date  # the child's local calendar day
+    startedAt: datetime
+    games: List[PlayNoteGame] = Field(..., max_length=12)
+    finished: bool
+    reaction: Optional[Literal["loved", "too-easy", "too-hard"]] = None
+
+
+@router.get("/play-notes/{student_id}")
+async def get_play_notes(
+    student_id: int,
+    limit: int = Query(20, ge=1, le=100),
+    user_context: dict = Depends(get_user_context),
+    service: PlanningService = Depends(get_planning_service),
+):
+    """The child's latest play notes, newest first."""
+    _check_play_access(user_context, student_id)
+    try:
+        return {"student_id": student_id, "notes": await service.firestore.get_play_notes(student_id, limit)}
+    except Exception as e:
+        logger.error(f"Error reading play notes for student {student_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.put("/play-notes/{student_id}/{note_id}")
+async def save_play_note(
+    student_id: int,
+    body: PlayNote,
+    note_id: str = Path(..., pattern=r"^[a-z0-9-]{1,40}$"),
+    user_context: dict = Depends(get_user_context),
+    service: PlanningService = Depends(get_planning_service),
+):
+    """Save one play session's note. The newest version replaces the last."""
+    _check_play_access(user_context, student_id)
+    try:
+        note = body.model_dump(mode="json")
+        # Sorted as text, so it is kept in one form whatever clock wrote it.
+        note["startedAt"] = body.startedAt.isoformat().replace("+00:00", "Z")
+        await service.firestore.save_play_note(student_id, note_id, {**note, "id": note_id})
+        return {"success": True}
+    except Exception as e:
+        logger.error(f"Error saving play note {note_id} for student {student_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 

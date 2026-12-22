@@ -32,6 +32,7 @@ import { CanvasPilotVote } from './CanvasPilotVote';
 import { namedEvidence, reportNamedEvidence } from './namedMisconception';
 import { mergeVoice, pretendVoice, voiceFeed } from '../../../../service/agent-kit/canvas/canvasVoice';
 import { LessonVoiceBridge } from './LessonVoiceBridge';
+import { movesNeeded, reportHands, tellsWrongPicks, watchHands, type HandsWatch } from './canvasHands';
 
 // ============================================================================
 // Data contract
@@ -164,6 +165,30 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     onSubmit: onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
   });
 
+  // The play note's record of the child's hands (`canvasHands.ts`): one watcher per problem on screen.
+  const hands = useRef<HandsWatch | null>(null);
+  useEffect(() => {
+    if (!current || !session || !canvasId) return;
+    const watch = watchHands(current, what => reportHands({ kind: 'wrong', canvasId, problem: session.id, what }));
+    hands.current = watch;
+    return () => { watch.stop(); if (hands.current === watch) hands.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new problem or a lever's version of it, never a new object for the same one
+  }, [current?.id, session?.id, canvasId, run]);
+  const reported = useRef(new Set<string>());
+  useEffect(() => {
+    if (!canvasId) return;
+    for (const r of challengeResults) {
+      const c = challenges.find(x => x.id === r.challengeId);
+      if (!c || !r.correct || reported.current.has(c.id)) continue;
+      reported.current.add(c.id);
+      reportHands({ kind: 'solved', canvasId, problem: c.id, needed: movesNeeded(c.proof), tells: tellsWrongPicks(c) });
+    }
+  }, [challengeResults, canvasId, challenges]);
+  const gameOver = challenges.length > 0 && (allChallengesComplete || !!progress.sessionFinished);
+  useEffect(() => {
+    if (gameOver && canvasId) reportHands({ kind: 'over', canvasId, problems: challenges.length });
+  }, [gameOver, canvasId, challenges.length]);
+
   const ready = goal !== null;
 
   const check = () => {
@@ -178,7 +203,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     setTries(t => [...t, { work, correct }]);
     progress.commitCheck(work, correct, correct ? undefined : 'goal_unmet', wrongTries.current.get(current.id));
     // The workspace plays the credit sound itself (`useTeachingWorkspace`); a miss is the host's.
-    if (!correct) SoundManager.playIncorrect();
+    if (!correct) { SoundManager.playIncorrect(); hands.current?.missed(); }
   };
 
   // Auto-check: the goal met after it was unmet, held for a moment with no new hand action, checks itself.
@@ -193,6 +218,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const onAct = (act: CanvasAct) => {
     if (locked) return;
     setActs(n => n + 1);
+    if (canvasId) reportHands({ kind: 'move', canvasId });
+    hands.current?.act(act);
     setFeedback(null);
     SoundManager.playById(act.type === 'drop' ? 'snap' : 'tap');
   };
@@ -261,9 +288,9 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
             <>
               <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
-                onGoal={setGoal} onScene={setScene} onAct={onAct} voice={voice} onHearing={setHearing}
+                onGoal={met => { setGoal(met); hands.current?.goal(met); }} onScene={facts => { setScene(facts); hands.current?.scene(facts); }} onAct={onAct} voice={voice} onHearing={setHearing}
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
-                onWrongTry={what => { if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
+                onWrongTry={what => { if (!locked) hands.current?.said(what); if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}
               {/* An explain item: the character and its wrong idea sit under the canvas the child talks about. */}
               {explain && (

@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   generateIntroBriefing,
   generateExhibitManifestWithObjectivesStreaming,
@@ -12,8 +12,9 @@ import type { StudentGenerationContext } from '../service/studentContext/types';
 import type { EvidenceSpec } from '../service/agent-kit/evidence';
 import { buildPulseCheckManifest, buildPulseBrief } from '../service/manifest/pulse-check-manifest';
 import { buildPlayDayManifest, buildPlayDayBrief } from '../service/manifest/preschool-play/play-day-manifest';
-import { getPlayDay } from '../service/manifest/preschool-play/playDays';
+import { getPlayDay, playableCanvases } from '../service/manifest/preschool-play/playDays';
 import { loadPlayProgress, localDate, recordPlayDay } from '../service/manifest/preschool-play/playDayProgress';
+import { closePlayNote, startPlayNote } from '../service/manifest/preschool-play/playNotes';
 import { planPlayDay } from '../service/manifest/preschool-play/playSets';
 import { exhibitFromPackage, type LessonPackage } from '../service/qa/lessonBench/lessonPackage';
 import { setActiveLessonPackage } from '../service/qa/lessonBench/lessonBenchSession';
@@ -234,7 +235,10 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
           },
         });
         // Only once it is built: a failed build does not use a day up.
-        if (studentId) void recordPlayDay(studentId, playDay.id, 'started');
+        if (studentId) {
+          void recordPlayDay(studentId, playDay.id, 'started');
+          startPlayNote(studentId, playDay, playableCanvases(today, held));
+        }
         setExhibit(data);
         setPhase(GameState.PLAYING);
       } catch (error) {
@@ -423,7 +427,11 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
     }
   }, [studentId]);
 
+  // Switching child, or leaving the page, closes the note too.
+  useEffect(() => closePlayNote, []);
+
   const reset = useCallback(() => {
+    closePlayNote();
     setActiveLessonPackage(null);
     setPhase(GameState.IDLE);
     setBrief(null);
