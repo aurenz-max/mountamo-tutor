@@ -2,7 +2,7 @@
 import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
-import ConversationTranscript, { transcriptTurns } from './ConversationTranscript';
+import ConversationTranscript, { latestTutorLine, transcriptTurns } from './ConversationTranscript';
 
 afterEach(cleanup);
 
@@ -43,4 +43,11 @@ it('hides a turn answering a scripted cue, so a dictated letter or word is heard
   expect(screen.getByText(/Nice work!/)).toBeTruthy();
   expect(screen.getByText(/Done\./)).toBeTruthy();
   expect(messages).toHaveLength(4);
+});
+
+it('shows a whole spoken turn in the bubble when it arrives in pieces', () => {
+  const pieces = ['How', ' many', ' ducks', '?'].map(content => ({ role: 'assistant' as const, streamId: 4, content }));
+  expect(latestTutorLine([{ role: 'assistant', streamId: 3, content: 'Hi.' }, ...pieces.slice(0, 2),
+    { role: 'user', streamId: 5, content: 'um' }, ...pieces.slice(2)])).toBe('How many ducks?');
+  expect(latestTutorLine([...pieces, { role: 'assistant', streamId: 6, content: 'b', cue: true }])).toBeNull();
 });

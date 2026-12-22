@@ -63,6 +63,7 @@ import { PipSurfaceActor } from '../pip/PipSurfaceActor';
 import type { ComponentId, StudentPrompt, StudentPromptKind } from '../types';
 import { Mic, MicOff, Send, RefreshCw, Loader2, SlidersHorizontal, X } from 'lucide-react';
 import { DockSwitch, MicMeter, SectionTracker } from './CuratorDockParts';
+import { latestTutorLine } from './live-activity/ConversationTranscript';
 
 /** Human-facing name for the active primitive (registry title → title-cased id). */
 function friendlyPrimitiveName(type: string | null): string | null {
@@ -276,13 +277,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
     : ['Mic is on. Just talk.', 'text-cyan-300'];
 
   // Most recent thing Pip said — shown big in the bubble + read aloud via audio.
-  const lastAssistant = useMemo(() => {
-    for (let i = conversation.length - 1; i >= 0; i--) {
-      // A cue turn is heard, not read: while it is the latest line, show none.
-      if (conversation[i].role === 'assistant') return conversation[i].cue ? null : conversation[i].content;
-    }
-    return null;
-  }, [conversation]);
+  const lastAssistant = useMemo(() => latestTutorLine(conversation), [conversation]);
 
   // ── Derive live next-step choices from the active primitive's scaffold ──
   const prompts = useMemo<ConsolePrompt[]>(() => {
