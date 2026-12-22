@@ -123,8 +123,16 @@ try {
   const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
   const { CanvasStage, callsGoal, restIssues } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
   const { styleNotes } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasStyle.ts');
-  const { readSpoken, spokenIssues, ruleIssues, canvasSpokenKey } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
+  const { readSpoken, spokenIssues, ruleIssues, canvasSpokenKey, canvasSpokenMisses } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
   const { spokenKeyText } = await runner.import('/src/components/lumina/components/live-activity/spokenKey.ts');
+  const { hearKeyOf } = await runner.import('/src/components/lumina/components/live-activity/boss.ts');
+  const { hearCandidates } = await runner.import('/src/components/lumina/service/typesafe/blindWordCandidates.ts');
+  // How a said answer is heard: blind by the decisions model when code can offer it enough wrong options, else by the
+  // tutor alone (an open answer has no closed set).
+  const heardBy = (spoken) => {
+    const misses = canvasSpokenMisses(spoken), hear = hearKeyOf(canvasSpokenKey(spoken), misses);
+    return hear ? `heard blind by the decisions model among ${hearCandidates(hear, misses).candidates.length} options` : spoken.open ? 'open answer: the tutor judges it' : 'NOT heard by the decisions model: fewer than 3 wrong options, so list the 3 wrong answers children give as misrules';
+  };
   const { sayAnyExamplesFor, sayAnyIssues } = await runner.import('/src/components/lumina/service/agent-kit/sayAnyWords.ts');
   const { canvasDifficulty, demandIssues, explainIssues, leverIssues, leverShapeIssues, practiceIssues, readPractice, readTeach } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasPractice.ts');
   const compiled = compileDisplay(source, { maxSource: MAX_SPEC_SOURCE });
@@ -242,7 +250,7 @@ try {
       record('proof', proof, p.proof ?? []); record('miss', miss, p.miss ?? []);
       problems.push({ params: p.params ?? {}, ask: p.ask ?? spec.ask, goal: p.goal ?? spec.goal, proof: p.proof ?? [], miss: p.miss ?? [], scene: rest.scene, proofScene: proof.after.scene, missScene: miss.after.scene, ...(p.missId ? { missId: p.missId } : {}), ...(spoken ? { spoken } : {}),
         ...(p.demand ? { demand: p.demand } : {}), ...(difficulty ? { difficulty } : {}), ...(levers.length ? { levers } : {}), ...(teach ? { teach } : {}) });
-      console.log(`problem ${n} ${JSON.stringify(p.params ?? {})}: ${issues.length ? 'FAIL' : 'pass'}${difficulty ? ` [${difficulty.band} ${difficulty.score}]` : ''}${levers.length ? ` [levers: ${levers.map(l => l.kind).join(', ')}]` : ''}${teach ? ` (explained to ${teach.character})` : spoken ? ` (said or shown: ${JSON.stringify(spoken.answer)}; the tutor accepts: ${spokenKeyText(canvasSpokenKey(spoken))})` : ' (shown only)'}${issues.map(s => `\n   - ${s}`).join('')}`);
+      console.log(`problem ${n} ${JSON.stringify(p.params ?? {})}: ${issues.length ? 'FAIL' : 'pass'}${difficulty ? ` [${difficulty.band} ${difficulty.score}]` : ''}${levers.length ? ` [levers: ${levers.map(l => l.kind).join(', ')}]` : ''}${teach ? ` (explained to ${teach.character})` : spoken ? ` (said or shown: ${JSON.stringify(spoken.answer)}; the tutor accepts: ${spokenKeyText(canvasSpokenKey(spoken))}; ${heardBy(spoken)})` : ' (shown only)'}${issues.map(s => `\n   - ${s}`).join('')}`);
       blocking.push(...issues.map(s => `problem ${n}: ${s}`));
     }
   } finally {

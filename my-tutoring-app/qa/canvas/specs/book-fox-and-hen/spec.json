@@ -1,0 +1,657 @@
+{
+ "id": "book-fox-and-hen",
+ "title": "A Little Book: Fox and Hen",
+ "request": {
+  "topic": "Reading: a second little book",
+  "grade": "kindergarten",
+  "objective": "Read a second little book of four short sentences and give each page its picture."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/read-the-tag.tsx",
+ "polish": [
+  "One new idea: the same names change places from page to page, so who comes first has to be read. The words are the ones of the first book and the short words.",
+  "Four pages, so a play day reaches the end of the story."
+ ],
+ "problems": [
+  {
+   "params": {
+    "text": "The hen is on a bed.",
+    "pics": [
+     {
+      "id": "The hen is on a bed.",
+      "art": [
+       "🐔",
+       "🛏️"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The fox is on a bed.",
+      "art": [
+       "🦊",
+       "🛏️"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The hen is on a bus.",
+      "art": [
+       "🐔",
+       "🚌"
+      ],
+      "how": "on"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the fox is on a bed",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the hen is on a bus",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "hen bed",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "meadow",
+    "book": true,
+    "page": 1
+   },
+   "ask": "Page one. Read it, and give it its picture.",
+   "goal": "The words are on the picture they tell about: The hen is on a bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The hen is on a bed.",
+        "art": [
+         "🐔",
+         "🛏️"
+        ],
+        "how": "on"
+       },
+       {
+        "id": "The fox is on a bed.",
+        "art": [
+         "🦊",
+         "🛏️"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the fox is on a bed",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the hen is on a bus",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "hen bed",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The hen is on the fox!",
+    "pics": [
+     {
+      "id": "The hen is on the pig!",
+      "art": [
+       "🐔",
+       "🐷"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The fox is on the hen!",
+      "art": [
+       "🦊",
+       "🐔"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The hen is on the fox!",
+      "art": [
+       "🐔",
+       "🦊"
+      ],
+      "how": "on"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the fox is on the hen",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the hen is on the pig",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "hen fox",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "farm",
+    "book": true,
+    "page": 2
+   },
+   "ask": "Turn the page. Read it, and find its picture.",
+   "goal": "The words are on the picture they tell about: The hen is on the fox!",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The fox is on the hen!",
+        "art": [
+         "🦊",
+         "🐔"
+        ],
+        "how": "on"
+       },
+       {
+        "id": "The hen is on the fox!",
+        "art": [
+         "🐔",
+         "🦊"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the fox is on the hen",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the hen is on the pig",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "hen fox",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The box is on the fox!",
+    "pics": [
+     {
+      "id": "The fox is on the box!",
+      "art": [
+       "🦊",
+       "📦"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The box is on the fox!",
+      "art": [
+       "📦",
+       "🦊"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The box is on the hen!",
+      "art": [
+       "📦",
+       "🐔"
+      ],
+      "how": "on"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the fox is on the box",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the box is on the hen",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "box fox",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "park",
+    "book": true,
+    "page": 3
+   },
+   "ask": "Read the next page. Which picture is it?",
+   "goal": "The words are on the picture they tell about: The box is on the fox!",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The box is on the fox!",
+        "art": [
+         "📦",
+         "🦊"
+        ],
+        "how": "on"
+       },
+       {
+        "id": "The fox is on the box!",
+        "art": [
+         "🦊",
+         "📦"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the fox is on the box",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the box is on the hen",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "box fox",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The hen and the fox go to bed.",
+    "pics": [
+     {
+      "id": "The hen and the fox go to the bus.",
+      "art": [
+       "🐔",
+       "🦊",
+       "🚌"
+      ],
+      "how": "to"
+     },
+     {
+      "id": "The hen and the fox go to bed.",
+      "art": [
+       "🐔",
+       "🦊",
+       "🛏️"
+      ],
+      "how": "to"
+     },
+     {
+      "id": "The hen and the pig go to bed.",
+      "art": [
+       "🐔",
+       "🐷",
+       "🛏️"
+      ],
+      "how": "to"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the hen and the pig go to bed",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "the hen and the fox go to the bus",
+      "because": "changes one word of the sentence"
+     },
+     {
+      "says": "hen fox bed",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "garden",
+    "book": true,
+    "page": 4
+   },
+   "ask": "The last page! Read it all, and find its picture.",
+   "goal": "The words are on the picture they tell about: The hen and the fox go to bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The hen and the pig go to bed.",
+        "art": [
+         "🐔",
+         "🐷",
+         "🛏️"
+        ],
+        "how": "to"
+       },
+       {
+        "id": "The hen and the fox go to bed.",
+        "art": [
+         "🐔",
+         "🦊",
+         "🛏️"
+        ],
+        "how": "to"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the hen and the pig go to bed",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "the hen and the fox go to the bus",
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "hen fox bed",
+        "because": "leaves out the small words"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "who comes first changes the story",
+  "summary": "A second little book: the child reads four short sentences about a fox and a hen, where who comes first changes the picture."
+ }
+}

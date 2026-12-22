@@ -17,6 +17,7 @@ const STARTS: Array<{ start: PlayTier; label: string }> = [
   { start: 'age-3', label: 'Age 3' },
   { start: 'age-4', label: 'Age 4' },
   { start: 'ready-for-k', label: 'Age 5' },
+  { start: 'kindergarten', label: 'Kindergarten reading' },
 ];
 const firstDayOf = (start: PlayTier) => PLAY_DAYS.findIndex(d => d.tier === start) + 1;
 

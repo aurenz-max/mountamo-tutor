@@ -1,0 +1,521 @@
+{
+ "id": "abc-v-to-z",
+ "title": "ABC Bug: V to Z",
+ "request": {
+  "topic": "The alphabet in order: V to Z",
+  "grade": "kindergarten",
+  "objective": "Say which letter comes next, from V to Z."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/alphabet-bug.tsx",
+ "polish": [
+  "One new idea: this short run of the alphabet, in order.",
+  "Problems 1 to 3 ask what comes next at the end of the run, the way the song goes. Then a letter falls out of the middle.",
+  "Help hangs this part of the alphabet above the bug, from two letters before it to a little after, to sing along."
+ ],
+ "problems": [
+  {
+   "params": {
+    "letters": [
+     "S",
+     "T",
+     "U",
+     "V"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "Y",
+     "W",
+     "V"
+    ]
+   },
+   "ask": "Sing the letters on the bug. What comes next?",
+   "goal": "V is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "QRSTUVWX"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "QRSTUVWX",
+      "choices": [
+       "V",
+       "W"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "T",
+     "U",
+     "V",
+     "W"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "X",
+     "W",
+     "Z"
+    ]
+   },
+   "ask": "What letter comes next here?",
+   "goal": "W is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "RSTUVWXY"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "RSTUVWXY",
+      "choices": [
+       "X",
+       "W"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "Z",
+     "C",
+     "A"
+    ]
+   },
+   "ask": "Sing along. Which letter comes next?",
+   "goal": "Z is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "UVWXYZ"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "UVWXYZ",
+      "choices": [
+       "Z",
+       "A"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "gaps": [
+     2
+    ],
+    "choices": [
+     "A",
+     "S",
+     "X"
+    ]
+   },
+   "ask": "One letter fell off! Which one?",
+   "goal": "X is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "TUVWXYZ"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "TUVWXYZ",
+      "choices": [
+       "A",
+       "X"
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "U",
+     "V",
+     "W",
+     "X",
+     "Y"
+    ],
+    "gaps": [
+     1
+    ],
+    "choices": [
+     "V",
+     "L",
+     "Q"
+    ]
+   },
+   "ask": "Which letter is missing now?",
+   "goal": "V is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "STUVWXY"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "STUVWXY",
+      "choices": [
+       "V",
+       "Q"
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "letters come in one fixed order",
+  "summary": "ABC order, one short run: the child fills in or says the missing letter from V to Z."
+ }
+}

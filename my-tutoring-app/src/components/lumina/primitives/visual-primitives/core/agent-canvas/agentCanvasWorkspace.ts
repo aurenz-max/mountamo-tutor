@@ -59,6 +59,9 @@ export function canvasPage(item: Pick<CanvasChallenge, 'html' | 'params'>, page?
 /** What a tapped picture asks the tutor to say (`lumina.say`): that word only, once. Question-side audio, never an answer. */
 export const canvasHearRequest = (word: string) => `The learner tapped a picture on the canvas. Say only this word, once: "${word}".`;
 
+/** The same for a letter's sound or name (`heardLetter`). */
+export const canvasHearLetterRequest = (request: string) => `The learner tapped something on the canvas to hear it. ${request}`;
+
 export interface CanvasTry { work: string; correct: boolean }
 
 /** The page's scene facts as one line. */

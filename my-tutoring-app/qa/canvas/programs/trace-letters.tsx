@@ -1,0 +1,151 @@
+function Display({ params, lumina }) {
+  // Trace Every Letter: each letter is made the same way every time, from its start dot, stroke by stroke. One letter
+  // group per problem, traced one letter after another on handwriting lines. Built on Letter Trails (which has c, o, a,
+  // t, d): the ladybug only goes forward along the current stroke while the finger stays near it, so a stroke can only
+  // be made from its start and in its direction. A traced stroke stays cyan (the child's own work).
+  // params.plain: no title and no caption, for a child who does not read them.
+  // params.letters: the small letters to trace, in order (any of a to z), up to 7.
+  // params.guide: 'full' (thick grey strokes) or 'faint' (a thin outline). params.numbers: true numbers each stroke's
+  // start dot.
+  const W = 680, H = 520;
+  const ALL = 'abcdefghijklmnopqrstuvwxyz';
+  const letters = (Array.isArray(params.letters) ? params.letters : ['s', 'a', 't']).map(l => String(l).toLowerCase()).filter(l => ALL.includes(l) && l.length === 1).slice(0, 7);
+  const FAINT = params.guide === 'faint', NUMS = params.numbers === true;
+  const NEAR = 40, AHEAD = 60, END = 18;
+  const TOP = 110, MID = 210, BASE = 350, DESC = 450, CX = 340, R = 70, CY = (MID + BASE) / 2;
+
+  const make = L => {
+    const arc = (cx, cy, r, from, sweep) => { const n = Math.max(2, Math.ceil(Math.abs(sweep) * r * Math.PI / 180 / 3)), out = []; for (let i = 0; i <= n; i++) { const a = (from + sweep * i / n) * Math.PI / 180; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return out; };
+    const line = (a, b) => { const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3)), out = []; for (let i = 0; i <= n; i++) out.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); return out; };
+    const join = (...parts) => parts.reduce((acc, p) => acc.concat(acc.length ? p.slice(1) : p), []);
+    const poly = (...ps) => join(...ps.slice(1).map((p, i) => line(ps[i], p)));
+    const dot = (x, y) => line([x, y], [x, y + 8]);
+    const c = CX, r = R;
+    // Angles are on the screen (y down): -60 is 1 o'clock; a negative sweep goes counterclockwise.
+    const S = {
+      a: [arc(c, CY, r, -60, -360), line([c + r, MID], [c + r, BASE])],
+      b: [line([c - r, TOP], [c - r, BASE]), arc(c, CY, r, 180, 360)],
+      c: [arc(c, CY, r, -60, -240)],
+      d: [arc(c, CY, r, -60, -360), line([c + r, TOP], [c + r, BASE])],
+      e: [join(line([c - r, CY], [c + r, CY]), arc(c, CY, r, 0, -300))],
+      f: [join(arc(c + 30, TOP + 40, 40, -30, -150), line([c - 10, TOP + 40], [c - 10, BASE])), line([c - 60, MID], [c + 40, MID])],
+      g: [arc(c, CY, r, -60, -360), join(line([c + r, MID], [c + r, DESC - 40]), arc(c + r - 40, DESC - 40, 40, 0, 150))],
+      h: [line([c - 60, TOP], [c - 60, BASE]), join(arc(c, MID + 60, 60, 180, 180), line([c + 60, MID + 60], [c + 60, BASE]))],
+      i: [line([c, MID], [c, BASE]), dot(c, MID - 50)],
+      j: [join(line([c + 20, MID], [c + 20, DESC - 40]), arc(c - 20, DESC - 40, 40, 0, 150)), dot(c + 20, MID - 50)],
+      k: [line([c - 50, TOP], [c - 50, BASE]), poly([c + 50, MID], [c - 50, CY + 5], [c + 55, BASE])],
+      l: [line([c, TOP], [c, BASE])],
+      m: [line([c - 90, MID], [c - 90, BASE]), join(arc(c - 45, MID + 45, 45, 180, 180), line([c, MID + 45], [c, BASE])), join(arc(c + 45, MID + 45, 45, 180, 180), line([c + 90, MID + 45], [c + 90, BASE]))],
+      n: [line([c - 60, MID], [c - 60, BASE]), join(arc(c, MID + 60, 60, 180, 180), line([c + 60, MID + 60], [c + 60, BASE]))],
+      o: [arc(c, CY, r, -60, -360)],
+      p: [line([c - r, MID], [c - r, DESC]), arc(c, CY, r, 180, 360)],
+      q: [arc(c, CY, r, -60, -360), line([c + r, MID], [c + r, DESC])],
+      r: [line([c - 40, MID], [c - 40, BASE]), arc(c + 10, MID + 50, 50, 180, 140)],
+      s: [join(arc(c, CY - 35, 35, -30, -240), arc(c, CY + 35, 35, -90, 240))],
+      t: [line([c, TOP + 30], [c, BASE]), line([c - 50, MID], [c + 50, MID])],
+      u: [join(line([c - 60, MID], [c - 60, BASE - 60]), arc(c, BASE - 60, 60, 180, -180), line([c + 60, BASE - 60], [c + 60, MID])), line([c + 60, MID], [c + 60, BASE])],
+      v: [poly([c - 60, MID], [c, BASE], [c + 60, MID])],
+      w: [poly([c - 90, MID], [c - 45, BASE], [c, MID + 30], [c + 45, BASE], [c + 90, MID])],
+      x: [line([c - 60, MID], [c + 60, BASE]), line([c + 60, MID], [c - 60, BASE])],
+      y: [line([c - 60, MID], [c, BASE]), line([c + 60, MID], [c - 30, DESC])],
+      z: [poly([c - 60, MID], [c + 60, MID], [c - 60, BASE], [c + 60, BASE])],
+    }[L] || [];
+    return S.map(pts => {
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      return { pts, cum, len: cum[cum.length - 1], d: 'M ' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ') };
+    });
+  };
+
+  const [li, setLi] = useState(0);     // letters finished
+  const [done, setDone] = useState(0); // strokes traced in the current letter
+  const [prog, setProg] = useState(0);
+  const [drag, setDrag] = useState(null);
+  const svgRef = useRef(null);
+  const finished = li >= letters.length;
+  const strokes = useMemo(() => make(letters[Math.min(li, letters.length - 1)]), [li]);
+  const cur = !finished && done < strokes.length ? strokes[done] : null;
+  const atLen = (st, s) => { let i = 0; while (i < st.cum.length - 1 && st.cum[i] < s) i++; return i; };
+  const idx = cur ? atLen(cur, prog) : 0;
+  const last = strokes[strokes.length - 1];
+  const bug = cur ? cur.pts[idx] : last.pts[last.pts.length - 1];
+  const partial = cur && prog > 0 ? 'M ' + cur.pts.slice(0, idx + 1).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ') : null;
+
+  useEffect(() => {
+    lumina.goal(finished);
+    lumina.scene({
+      letters: letters.join(' '),
+      lettersTraced: finished ? letters.length : li,
+      nowTracing: finished ? 'all done' : `${letters[li]}, stroke ${done + 1} of ${strokes.length}`,
+      ladybug: !cur ? 'at the end' : prog < 6 ? `on the green start dot of stroke ${done + 1}` : `part way along stroke ${done + 1}`,
+      guide: FAINT ? 'a faint thin outline and the start dots' : 'thick grey strokes with a dashed middle line',
+    });
+  }, [li, done, prog]);
+
+  const point = e => svgPoint(svgRef.current, e);
+  const grab = e => { if (drag || !cur) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); setDrag({ finger: e.pointerId }); };
+  const onMove = e => {
+    if (!drag || e.pointerId !== drag.finger || !cur) return;
+    const p = point(e);
+    if (drag.onTheWay) { if (Math.hypot(cur.pts[0][0] - p.x, cur.pts[0][1] - p.y) < 26) setDrag({ ...drag, onTheWay: false }); return; }
+    let best = -1, bd = NEAR;
+    for (let i = idx; i < cur.pts.length && cur.cum[i] <= prog + AHEAD; i++) { const d = Math.hypot(cur.pts[i][0] - p.x, cur.pts[i][1] - p.y); if (d <= bd) { bd = d; best = i; } }
+    if (best < 0 || cur.cum[best] <= prog) return;
+    if (cur.cum[best] >= cur.len - END) {
+      setProg(0);
+      // The finger may stay down between strokes: the next one starts when it reaches the next start.
+      if (done + 1 >= strokes.length) { setDrag(null); setDone(0); setLi(n => n + 1); } else { setDrag({ ...drag, onTheWay: true }); setDone(n => n + 1); }
+      return;
+    }
+    setProg(cur.cum[best]);
+  };
+  const onUp = e => { if (drag && e.pointerId === drag.finger) setDrag(null); };
+
+  // Waypoints along each stroke of the current letter (ids only, never drawn), so a play can aim its drags: a dot has
+  // one, any other stroke twelve.
+  const ways = finished ? [] : strokes.map((st, s) => { const n = st.len < 30 ? 1 : 12; return Array.from({ length: n }, (_, k) => ({ id: `way-${s + 1}-${k + 1}`, p: st.pts[atLen(st, k + 1 === n ? st.len : (st.len - END - 2) * (k + 1) / n)] })); });
+  const chipW = 64, chipX = i => W / 2 + (i - (letters.length - 1) / 2) * (chipW + 10) - chipW / 2;
+  const font = { fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' };
+
+  return (
+    <Panel {...(params.plain ? {} : { title: 'Trace Every Letter', caption: 'Drag the ladybug from the green dot along each stroke.' })}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <g style={{ pointerEvents: 'none' }}>
+          <rect width={W} height={H} fill="#365314" />
+          {/* the letters of this group, the ones already traced in cyan */}
+          {letters.map((l, i) => <g key={i}>
+            <rect x={chipX(i)} y={12} width={chipW} height={56} rx="12" fill={i < li ? '#164e63' : i === li ? '#1e293b' : '#0f172a'} stroke={i === li ? '#f8fafc' : '#475569'} strokeWidth={i === li ? 3 : 2} />
+            <text x={chipX(i) + chipW / 2} y={42} textAnchor="middle" dominantBaseline="central" fontSize="34" fontWeight="700" fill={i < li ? '#22d3ee' : '#e2e8f0'} style={font}>{l}</text>
+          </g>)}
+          {/* the card, with writing lines */}
+          <rect x="150" y="84" width="380" height="424" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2.5" />
+          <path d={`M 170 ${TOP} H 510 M 170 ${BASE} H 510`} stroke="#64748b" strokeWidth="2" />
+          <path d={`M 170 ${MID} H 510`} stroke="#64748b" strokeWidth="2" strokeDasharray="10 8" />
+          <path d={`M 170 ${DESC} H 510`} stroke="#475569" strokeWidth="1.5" strokeDasharray="4 8" />
+          {!finished && strokes.map((st, s) => FAINT
+            ? <path key={s} d={st.d} fill="none" stroke="#94a3b8" strokeOpacity="0.6" strokeWidth="3" strokeLinecap="round" />
+            : <g key={s}><path d={st.d} fill="none" stroke="#94a3b8" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" /><path d={st.d} fill="none" stroke="#cbd5e1" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" /><path d={st.d} fill="none" stroke="#0f172a" strokeWidth="3" strokeDasharray="5 9" strokeLinecap="round" /></g>)}
+          {!finished && strokes.slice(0, done).map((st, s) => <path key={s} d={st.d} fill="none" stroke="#22d3ee" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />)}
+          {partial && <path d={partial} fill="none" stroke="#22d3ee" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />}
+          {cur && <circle cx={cur.pts[0][0]} cy={cur.pts[0][1]} r="22" fill="#22c55e" stroke="#14532d" strokeWidth="2.5" />}
+          {NUMS && !finished && strokes.map((st, s) => s >= done && <g key={'n' + s}>
+            <circle cx={st.pts[0][0] - 30} cy={st.pts[0][1] - 26} r="14" fill="#f8fafc" />
+            <text x={st.pts[0][0] - 30} y={st.pts[0][1] - 25} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="700" fill="#0f172a">{s + 1}</text>
+          </g>)}
+          {finished && <text x={340} y={CY} textAnchor="middle" dominantBaseline="central" fontSize="64" fontWeight="700" fill="#22d3ee" style={font}>{letters.join(' ')}</text>}
+          {ways.flat().map(w => <circle key={w.id} id={w.id} cx={w.p[0]} cy={w.p[1]} r="3" fill="transparent" />)}
+        </g>
+        <g id="bug" onPointerDown={grab} style={{ cursor: cur ? 'grab' : 'default', touchAction: 'none' }} transform={`translate(${bug[0]} ${bug[1]})`}>
+          <circle r="36" fill="transparent" />
+          <g transform={drag ? 'scale(1.12)' : ''}>
+            <circle cy="-14" r="7" fill="#1c1917" />
+            <ellipse rx="15" ry="17" fill="#dc2626" stroke="#450a0a" strokeWidth="2" />
+            <path d="M 0 -17 V 17" stroke="#450a0a" strokeWidth="2" />
+            {[[-7, -6, 3.2], [7, -6, 3.2], [-8, 5, 2.8], [8, 5, 2.8]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#1c1917" />)}
+          </g>
+        </g>
+      </svg>
+    </Panel>
+  );
+}
