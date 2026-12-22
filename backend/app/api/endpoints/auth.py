@@ -13,6 +13,7 @@ from pathlib import Path
 
 # Import your existing config
 from ...core.config import settings
+from ...services.genai_client import set_ai_account
 
 # Import new security utilities
 from ...core.security import (
@@ -187,6 +188,7 @@ async def verify_firebase_token(
         # Log successful authentication
         logger.info(f"✅ User authenticated: {decoded_token.get('email')} from {client_ip}")
         
+        set_ai_account(decoded_token)
         return decoded_token
         
     except auth.InvalidIdTokenError:

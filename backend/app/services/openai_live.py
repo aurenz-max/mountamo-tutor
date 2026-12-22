@@ -28,6 +28,7 @@ import numpy as np
 import websockets
 
 from ..core.config import settings
+from .ai_provider import live_provider
 
 logger = logging.getLogger(__name__)
 
@@ -193,6 +194,10 @@ def _server(**fields) -> N:
     return N(server_content=N(**fields))
 
 
+def _b64(data: Any) -> str:
+    return data if isinstance(data, str) else base64.b64encode(data).decode()
+
+
 class OpenAILiveSession:
     def __init__(self, ws: Any, manual: bool, handle: Optional[str] = None):
         self.ws = ws
@@ -227,6 +232,7 @@ class OpenAILiveSession:
         self.waiting: List[N] = []
         self.wait_timer: Optional[asyncio.TimerHandle] = None
         self.handle_sent = False
+        self.frame: Optional[str] = None       # the item holding the newest picture of the screen
 
     # ── Sending ───────────────────────────────────────────────────────────────
 
@@ -278,8 +284,12 @@ class OpenAILiveSession:
         self.said = ""
         self._deliver(_server(interrupted=True))
 
-    async def send_realtime_input(self, *, text: Optional[str] = None, audio: Any = None, activity_start: Any = None, activity_end: Any = None) -> None:
+    async def send_realtime_input(self, *, text: Optional[str] = None, audio: Any = None, activity_start: Any = None, activity_end: Any = None,
+                                  video: Any = None) -> None:
         async with self.lock:
+            if video is not None:
+                await self._look(video)
+                return
             if text is not None:
                 if self.active:
                     await self._stop_speaking()
@@ -305,6 +315,22 @@ class OpenAILiveSession:
                 pcm = audio.data
                 self.turn_ms += len(pcm) / 32
                 await self._send("input_audio_buffer.append", audio=base64.b64encode(self.up(pcm)).decode())
+
+    async def _look(self, frame: Any) -> None:
+        """The newest picture of the screen. The one before it is taken out, so a long session does not pay for every frame."""
+        last, self.frame = self.frame, uuid.uuid4().hex
+        await self._send("conversation.item.create", item={"id": self.frame, "type": "message", "role": "user", "content": [
+            {"type": "input_image", "image_url": f"data:{frame.mime_type};base64,{_b64(frame.data)}"}]})
+        if last:
+            await self._send("conversation.item.delete", item_id=last)
+
+    async def send(self, *, input: Any, end_of_turn: bool = False) -> None:
+        """The older pages' call: text, or a chunk of the learner's voice as {data, mime_type}."""
+        if isinstance(input, str):
+            await self.send_realtime_input(text=input)
+        else:
+            data = input["data"]
+            await self.send_realtime_input(audio=N(data=base64.b64decode(data) if isinstance(data, str) else data, mime_type=input.get("mime_type")))
 
     async def send_tool_response(self, *, function_responses: List[Any]) -> None:
         async with self.lock:
@@ -542,3 +568,10 @@ async def connect(config: Any):
             yield live
         finally:
             await live.close()
+
+
+def open_live(client: Any, model: str, config: Any, token: Dict[str, Any]):
+    """The live session for one signed-in account, on the company that account may use. `token` is its verified Firebase token."""
+    if live_provider(token.get("uid"), token.get("email"), token.get("email_verified") is True) == "openai":
+        return connect(config)
+    return client.aio.live.connect(model=model, config=config)

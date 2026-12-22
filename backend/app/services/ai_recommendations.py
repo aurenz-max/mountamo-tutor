@@ -6,7 +6,7 @@ import logging
 from typing import Dict, List, Optional, Any
 from datetime import datetime
 from google.cloud import bigquery
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai.types import GenerateContentConfig
 from google.cloud.exceptions import NotFound
 
@@ -26,7 +26,7 @@ class AIRecommendationService:
         if not settings.GEMINI_API_KEY:
             raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
         
-        self.gemini_client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
         
         logger.info("Parsimonious AI Recommendation Service initialized")
     

@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 from typing import Dict, Any, Optional
 
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai import types
 
 from ..core.config import settings
@@ -27,7 +27,7 @@ class BaseContentGenerator(ABC):
         if not settings.GEMINI_API_KEY:
             raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
         
-        self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.client = ai_client(api_key=settings.GEMINI_API_KEY)
         logger.info(f"Gemini client initialized for {self.__class__.__name__}")
     
     def _extract_grade_info(self, request) -> str:

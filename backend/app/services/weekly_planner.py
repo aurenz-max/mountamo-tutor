@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
 
 from google.cloud import bigquery
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai.types import GenerateContentConfig
 
 from ..core.config import settings
@@ -45,7 +45,7 @@ class WeeklyPlannerService:
         if not settings.GEMINI_API_KEY:
             raise ValueError("GEMINI_API_KEY is required for weekly planner")
 
-        self.gemini_client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
 
         logger.info("📅 WeeklyPlannerService initialized")
         if learning_paths_service:
