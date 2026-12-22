@@ -4,52 +4,64 @@
  * Stored pictures for the words an activity shows (backend `picture_library.py`, design in backend/docs/PICTURE_LIBRARY.md).
  *
  * Three rules keep a picture from teaching or giving away something it should not:
- *  - all or none: a set of cards shows pictures only when every card has one, since one photo among three emoji is a hint;
+ *  - all or none: a set of cards shows pictures only when every card has one, since one photo among three emoji is a hint.
+ *    One form for all is best. Photos may sit beside cut-outs, which are photos too, but never beside drawings;
  *  - no swapping: once a child has seen an item it keeps what it was shown with;
- *  - no waiting: a picture that is not here within WAIT_MS leaves the emoji in place.
+ *  - no waiting: a picture that is not here within WAIT_MS leaves the emoji in place. A lesson written around stored
+ *    pictures waits longer, because no emoji shows an excavator and the stand-in is a poor one.
+ *
+ * A word the library lacks is made and kept by the backend while the activity runs, so a later item or the next lesson has it.
  */
 import { useEffect, useState } from 'react';
 
-export interface PictureWord { word: string; emoji?: string }
-export type PictureForm = 'photo' | 'cutout';
+export type PictureForm = 'photo' | 'cutout' | 'drawing';
 interface PictureFile { path: string; width: number; height: number }
-type StoredPicture = { id: string } & Partial<Record<PictureForm, PictureFile>>;
+export type StoredPicture = { id: string } & Partial<Record<PictureForm, PictureFile>>;
+/** `picture`: the lesson was written around this stored picture, so it is not looked up. */
+export interface PictureWord { word: string; emoji?: string; picture?: StoredPicture }
 
-/** What a set of cards shows. `waiting` lasts WAIT_MS at most. */
+/** What a set of cards shows. `waiting` is short: see the waits below. */
 export type PictureSet =
   | { state: 'waiting' }
   | { state: 'emoji' }
-  | { state: 'pictures'; form: PictureForm; srcOf: (word: string) => string };
+  | { state: 'pictures'; formOf: (word: string) => PictureForm; srcOf: (word: string) => string };
 
 const WAIT_MS = 900;
+const WRITTEN_FOR_WAIT_MS = 6000;
 const MAX_ASK = 60;
 const API = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 const keyOf = (w: PictureWord) => `${w.word.trim().toLowerCase()}|${w.emoji ?? ''}`;
 
+interface Ask { key: string; word: PictureWord; done: (p: StoredPicture | null) => void }
 const known = new Map<string, Promise<StoredPicture | null>>();
-let queue: Array<{ word: PictureWord; done: (p: StoredPicture | null) => void }> = [];
+let queue: Ask[] = [];
 
-async function ask(batch: typeof queue): Promise<void> {
+async function ask(batch: Ask[]): Promise<void> {
   try {
     // Loaded here because the sign-in library refuses to start without its settings, and an activity must open without pictures.
     const { authApi } = await import('@/lib/authApiClient');
-    const { pictures } = await authApi.post<{ pictures: Array<StoredPicture | null> }>('/api/pictures/find',
+    const { pictures, making } = await authApi.post<{ pictures: Array<StoredPicture | null>; making?: boolean[] }>('/api/pictures/find',
       { items: batch.map(q => ({ word: q.word.word, emoji: q.word.emoji })) });
-    batch.forEach((q, i) => q.done(pictures[i] ?? null));
+    // One that is being made is asked for again when its item opens.
+    batch.forEach((q, i) => { if (!pictures[i] && making?.[i]) known.delete(q.key); q.done(pictures[i] ?? null); });
   } catch {
     // Signed out, or the backend is away: emoji now, and ask again next time.
-    batch.forEach(q => { known.delete(keyOf(q.word)); q.done(null); });
+    batch.forEach(q => { known.delete(q.key); q.done(null); });
   }
 }
 
-/** One stored picture, or null. Words asked for in the same moment go in one request. */
-export function findPicture(word: PictureWord): Promise<StoredPicture | null> {
-  const key = keyOf(word);
+/**
+ * One stored picture, or null. Words asked for in the same moment go in one request. Within one `activity` a word keeps its
+ * picture; another activity on the same word gets a different one when the library has several.
+ */
+export function findPicture(word: PictureWord, activity = ''): Promise<StoredPicture | null> {
+  if (word.picture) return Promise.resolve(word.picture);
+  const key = `${activity}|${keyOf(word)}`;
   let found = known.get(key);
   if (!found) {
     found = new Promise(done => {
       if (!queue.length) queueMicrotask(() => { const all = queue; queue = []; for (let i = 0; i < all.length; i += MAX_ASK) void ask(all.slice(i, i + MAX_ASK)); });
-      queue.push({ word, done });
+      queue.push({ key, word, done });
     });
     known.set(key, found);
   }
@@ -63,30 +75,36 @@ const loaded = (src: string) => new Promise<boolean>(done => {
   img.src = src;
 });
 
-/** The pictures for one set of cards, all in one form and already loaded, or null. */
-export async function findPictureSet(words: PictureWord[], prefer: PictureForm): Promise<{ form: PictureForm; sources: Map<string, string> } | null> {
-  if (!words.length) return null;
-  const pictures = await Promise.all(words.map(findPicture));
-  for (const form of prefer === 'photo' ? ['photo', 'cutout'] as const : ['cutout', 'photo'] as const) {
-    if (!pictures.every(p => p?.[form])) continue;
-    // Two words with the same picture could not be told apart.
-    if (new Set(pictures.map(p => p!.id)).size !== new Set(words.map(w => w.word.trim().toLowerCase())).size) return null;
-    const sources = new Map(words.map((w, i) => [w.word, API + pictures[i]![form]!.path]));
-    return (await Promise.all(Array.from(sources.values(), loaded))).every(Boolean) ? { form, sources } : null;
+const PHOTOGRAPHED: readonly PictureForm[] = ['photo', 'cutout'];
+const FORMS: Record<PictureForm, readonly PictureForm[]> = {
+  photo: ['photo', 'cutout', 'drawing'], cutout: ['cutout', 'drawing', 'photo'], drawing: ['drawing', 'cutout', 'photo'],
+};
+
+/** The pictures for one set of cards, already loaded, or null. */
+export async function findPictureSet(words: PictureWord[], prefer: PictureForm, activity = ''): Promise<Map<string, { form: PictureForm; src: string }> | null> {
+  const pictures = await Promise.all(words.map(w => findPicture(w, activity)));
+  // Two words with the same picture could not be told apart.
+  if (!words.length || new Set(pictures.map(p => p?.id)).size !== new Set(words.map(w => w.word.trim().toLowerCase())).size) return null;
+  const forAll = FORMS[prefer].find(form => pictures.every(p => p?.[form]));
+  const shown = new Map<string, { form: PictureForm; src: string }>();
+  for (let i = 0; i < words.length; i++) {
+    const picture = pictures[i], form = forAll ?? PHOTOGRAPHED.find(f => picture?.[f]);
+    if (!picture || !form) return null;
+    shown.set(words[i].word, { form, src: API + picture[form]!.path });
   }
-  return null;
+  return (await Promise.all(Array.from(shown.values(), s => loaded(s.src)))).every(Boolean) ? shown : null;
 }
 
 /** What to show for the words on screen together. */
-export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo'): PictureSet {
-  const key = `${prefer}:${words.map(keyOf).join(',')}`;
+export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo', activity = ''): PictureSet {
+  const key = `${activity}:${prefer}:${words.map(keyOf).join(',')}`;
   const [shown, setShown] = useState<{ key: string; set: PictureSet } | null>(null);
   useEffect(() => {
     let open = true;
     const settle = (set: PictureSet) => { if (open) { open = false; setShown({ key, set }); } };
-    const timer = setTimeout(() => settle({ state: 'emoji' }), WAIT_MS);
-    findPictureSet(words, prefer).then(
-      found => settle(found ? { state: 'pictures', form: found.form, srcOf: w => found.sources.get(w) ?? '' } : { state: 'emoji' }),
+    const timer = setTimeout(() => settle({ state: 'emoji' }), words.some(w => w.picture) ? WRITTEN_FOR_WAIT_MS : WAIT_MS);
+    findPictureSet(words, prefer, activity).then(
+      found => settle(found ? { state: 'pictures', formOf: w => found.get(w)?.form ?? prefer, srcOf: w => found.get(w)?.src ?? '' } : { state: 'emoji' }),
       () => settle({ state: 'emoji' }));
     return () => { open = false; clearTimeout(timer); };
     // `key` names the words and the form.
