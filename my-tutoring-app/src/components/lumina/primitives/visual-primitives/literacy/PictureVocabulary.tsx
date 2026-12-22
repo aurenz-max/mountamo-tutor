@@ -19,7 +19,7 @@
  * the answer.
  */
 
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   LuminaCard,
   LuminaCardContent,
@@ -27,6 +27,7 @@ import {
   LuminaCardTitle,
   LuminaBadge,
   LuminaChallengeCounter,
+  LuminaPicture,
   answerStateClass,
   type LuminaAccent,
 } from '../../../ui';
@@ -48,11 +49,20 @@ import { CLUE_LEVER, MODEL_LEVER, PICTURE_VOCAB_LEVERS, modelFor, pictureBoardLe
   from './pictureVocabularyLevers';
 import { pictureVocabularyBoss } from './pictureVocabulary.boss';
 import { SoundManager } from '../../../utils/SoundManager';
+import { findPicture, usePictureSet, type PictureWord } from '../../../utils/pictures';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import RhymePairSurface from './RhymePairSurface';
 import { PICTURE_PAIR_RULES, type PicturePairItem } from './picturePairBuild';
 import type { WordSpaceStamp } from '../../../service/wordSpace/pick';
+
+/** The words whose pictures share the screen. The scale is words only. */
+const pictureWordsOf = (item: PictureVocabItem): PictureWord[] => {
+  if (item.kind === 'gradable_scale') return [];
+  if (item.kind === 'receptive_match') return (item.options ?? []).map(o => ({ word: o.word, emoji: o.emoji }));
+  const target = { word: item.word, emoji: item.emoji }, base = { word: item.baseWord ?? '', emoji: item.baseEmoji };
+  return item.kind === 'opposite' ? [base, target] : item.kind === 'association' ? [base] : [target];
+};
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -248,6 +258,9 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
   const sessionItem = runner.currentItem;
   /** What is on screen: the practice item while a simplify lever holds it, else the session item. */
   const currentItem = practice ?? sessionItem;
+  const pictures = usePictureSet(currentItem ? pictureWordsOf(currentItem) : []);
+  // Ask for the later items' pictures now, so they are here when those items open.
+  useEffect(() => { items.flatMap(pictureWordsOf).forEach(w => { void findPicture(w); }); }, [items]);
   const pulledLevers = practice || leverState.item !== sessionItem?.id ? [] : leverState.pulled;
   const clueShown = !practice && pulledLevers.includes(CLUE_LEVER) && !!currentItem?.clue;
   const modelId = currentItem ? MODEL_LEVER[currentItem.kind] : undefined;
@@ -364,7 +377,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
               ${revealed && isTarget ? 'ring-2 ring-emerald-400/40' : ''}
             `}
           >
-            <span className="text-4xl">{option.emoji}</span>
+            <LuminaPicture set={pictures} word={option.word} emoji={option.emoji} emojiSize="text-4xl" className="h-40 w-60" />
             {/* The word appears only after credit. */}
             {revealed && isTarget && (
               <span className="text-sm font-bold">{option.word}</span>
@@ -406,7 +419,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                 onClick={hearQuestion}
                 className={stimulusCardClass('bg-emerald-500/10', 'border-emerald-500/30') + 'px-12 py-8'}
               >
-                <span className="text-7xl">{item.emoji}</span>
+                <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-7xl" className="h-56 w-80" />
                 {revealed && (
                   <div className="text-2xl font-black text-emerald-200 mt-2">{item.word}</div>
                 )}
@@ -426,14 +439,14 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                 onClick={hearQuestion}
                 className={stimulusCardClass('bg-amber-500/10', 'border-amber-500/30') + 'px-10 py-6'}
               >
-                <span className="text-5xl">{item.baseEmoji}</span>
+                <LuminaPicture set={pictures} word={item.baseWord ?? ''} emoji={item.baseEmoji ?? ''} emojiSize="text-5xl" />
                 <div className="text-2xl font-black text-amber-200 mt-2">{item.baseWord}</div>
               </div>
               <span className="text-2xl text-slate-500">🔁</span>
               <div className="rounded-2xl bg-white/5 border-2 border-dashed border-amber-300/40 px-10 py-6 text-center min-w-[120px]">
                 {revealed ? (
                   <>
-                    <span className="text-5xl">{item.emoji}</span>
+                    <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-5xl" />
                     <div className="text-2xl font-black text-amber-200 mt-2">{item.word}</div>
                   </>
                 ) : (
@@ -462,7 +475,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                   + (revealed ? 'ring-2 ring-emerald-400/50 ' : '')
                 }
               >
-                <span className="text-5xl">{item.baseEmoji}</span>
+                <LuminaPicture set={pictures} word={item.baseWord ?? ''} emoji={item.baseEmoji ?? ''} emojiSize="text-5xl" />
                 <div className="text-2xl font-black text-pink-200 mt-2">{item.baseWord}</div>
                 {revealed && (
                   <div className="text-sm font-bold text-emerald-300 mt-2">🧩 They go together!</div>
@@ -524,7 +537,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                 className={stimulusCardClass('bg-purple-500/10', 'border-purple-500/30') + 'px-8 py-6 max-w-md'}
               >
                 {revealed ? (
-                  <span className="text-5xl">{item.emoji}</span>
+                  <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-5xl" />
                 ) : (
                   <span className="text-4xl">💬</span>
                 )}
