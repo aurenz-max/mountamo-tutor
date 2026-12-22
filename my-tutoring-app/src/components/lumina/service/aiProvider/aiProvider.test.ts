@@ -23,6 +23,13 @@ describe('what may go to OpenAI', () => {
     expect(providerFor('learner')).toBe('openai');
   });
 
+  it('a home server may use OpenAI for its own children, a hosted one may not', () => {
+    vi.stubEnv('LUMINA_LEARNER_AI', 'openai'); vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
+    expect(providerFor('learner')).toBe('openai');
+    vi.stubEnv('VERCEL', '1');
+    expect(providerFor('learner')).toBe('gemini');
+  });
+
   it.each([
     ['generateItemDetail', {}, null, 'content'], ['generateItemDetail', {}, 'child-1', 'learner'],
     ['generateComponentContent', { config: { remediationFocus: 'reverses b and d' } }, null, 'learner'],
@@ -33,13 +40,11 @@ describe('what may go to OpenAI', () => {
 
   it('a manifest must carry the stamp itself', () => expect(manifestScope({ learnerFree: 'yes' })).toBe('learner'));
 
-  it('sound stays on Gemini even in a lesson', async () => {
-    vi.stubEnv('LUMINA_CONTENT_AI', 'openai');
-    const gemini = vi.fn(async () => ({ text: 'gemini' }));
-    const client = routeClient({ models: { generateContent: gemini, generateContentStream: gemini } } as never);
-    const contents = [{ inlineData: { mimeType: 'audio/wav', data: '' } }];
-    expect((await withDataScope('content', () => client.models.generateContent({ model: 'gemini-flash-latest', contents }))).text).toBe('gemini');
-    expect(unsupported({ model: 'gemini-flash-latest', contents: 'hi' })).toBeNull();
+  it('sound goes to the model that hears, and a kind it cannot take stays on Gemini', () => {
+    const clip = (mimeType: string) => ({ model: 'gemini-flash-latest', contents: [{ inlineData: { mimeType, data: 'AA' } }] });
+    expect(unsupported(clip('audio/wav'))).toBeNull();
+    expect(buildRequest(clip('audio/wav')).body).toMatchObject({ model: 'gpt-6.3-astra', input: [{ content: [{ type: 'input_audio', audio_url: 'data:audio/wav;base64,AA' }] }] });
+    expect(unsupported(clip('audio/webm'))).toBe('audio/webm');
   });
 });
 

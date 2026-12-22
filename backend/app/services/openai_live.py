@@ -52,6 +52,9 @@ Messages that start with a tag in square brackets come from the lesson, not from
 name or a stage direction aloud. When such a message gives you exact words to say, say those words and nothing else.
 Do not announce that you are about to look something up or use a tool. Use it, then speak.
 A child needs time to think. Never fill a silence, and never answer for the child.
+When you say a letter's sound by itself, hold it for about one second and go straight on to the next word.
+When the child's answer is right, say so plainly first. Do not ask whether they are sure.
+Ask the question straight away. Do not open with a sentence about what you are going to do.
 If a sound was not clearly words, ask for it again in one short sentence. Never guess what was said and never mark it right.
 """
 
@@ -82,6 +85,33 @@ class Upsampler:
         out = y[self.phase::2]
         self.phase = (self.phase + len(y)) % 2
         return np.clip(np.rint(out), -32768, 32767).astype("<i2").tobytes()
+
+
+class StuckSound:
+    """Notices a voice that has stopped talking and only holds one sound. The model, asked for "sss", once hissed for 25 seconds."""
+    FRAME = OUT_RATE // 5
+    # A teacher holds a sound for a second or two.
+    LIMIT_S = 3.0
+
+    def __init__(self):
+        self.rest = np.zeros(0)
+        self.last: Optional[np.ndarray] = None
+        self.held = 0.0
+
+    def __call__(self, pcm: bytes) -> bool:
+        x = np.concatenate([self.rest, np.frombuffer(pcm[:len(pcm) // 2 * 2], dtype="<i2").astype(np.float64)])
+        while len(x) >= self.FRAME:
+            frame, x = x[:self.FRAME], x[self.FRAME:]
+            loud = np.sqrt(np.mean(frame ** 2)) > 150
+            # Energy in 24 bands: the shape of the sound, whatever its fine grain.
+            bands = np.log1p(np.array([np.mean(b) for b in np.array_split(np.abs(np.fft.rfft(frame * np.hanning(self.FRAME)))[4:], 24)]))
+            same = self.last is not None and np.mean(np.abs(bands - self.last)) < 0.45
+            self.held = self.held + 0.2 if loud and same else 0.0
+            self.last = bands
+            if self.held >= self.LIMIT_S:
+                return True
+        self.rest = x
+        return False
 
 
 def json_schema(schema: Any) -> Dict[str, Any]:
@@ -185,6 +215,8 @@ class OpenAILiveSession:
         self.item: Optional[str] = None        # the spoken item, for truncation
         self.item_ms = 0.0
         self.item_started = 0.0
+        self.stuck = StuckSound()
+        self.retried = False                   # a stuck line is said again once
         self.said = ""
         # Calls with no result yet, and the timer of a turn that waits for one before it ends.
         self.open_calls: Dict[str, str] = {}
@@ -364,8 +396,12 @@ class OpenAILiveSession:
         elif kind == "response.output_audio.delta":
             pcm = base64.b64decode(e["delta"])
             if e["item_id"] != self.item:
+                self.stuck = StuckSound()
                 self.item, self.item_ms, self.item_started = e["item_id"], 0.0, time.monotonic()
             self.item_ms += len(pcm) / (OUT_RATE * 2) * 1000
+            if self.stuck(pcm):
+                await self._unstick()
+                return
             self._deliver(_server(model_turn=N(parts=[N(text=None, inline_data=N(data=pcm))])))
         elif kind == "response.output_audio_transcript.delta":
             self.said += e["delta"]
@@ -397,6 +433,20 @@ class OpenAILiveSession:
         elif kind == "error":
             await self._error(e.get("error") or {})
 
+    async def _unstick(self) -> None:
+        """Stop a line stuck on one sound, take it out of the conversation and have it said again, once."""
+        logger.warning("The tutor's voice stuck on one sound; %s", "ending the turn" if self.retried else "saying the line again")
+        async with self.lock:
+            self.stopped.add(self.active)
+            await self._send("response.cancel")
+            self._interrupted()
+            if self.retried:
+                self._deliver(_server(turn_complete=True))
+            else:
+                await self._send("conversation.item.delete", item_id=self.item)
+                self.retried = self.wanted = True
+            self.item = None
+
     async def _called(self, item: Dict[str, Any]) -> None:
         try:
             args = json.loads(item.get("arguments") or "{}")
@@ -418,6 +468,7 @@ class OpenAILiveSession:
                     raise ConnectionError(error.get("message") or error["code"])
             if not stopped:
                 self._remember("assistant", self.said)
+                self.retried = False
                 if not self.wanted and self.open_calls:
                     self._hold_turn(True)
                 elif not self.wanted:
