@@ -80,7 +80,8 @@ export interface HandsWatch {
   stop(): void;
 }
 
-export function watchHands(plays: CanvasPlays, onWrong: (what: string) => void): HandsWatch {
+/** `onWrong` also gets the id of the picked thing, when the pick was told by its id. */
+export function watchHands(plays: CanvasPlays, onWrong: (what: string, id?: string) => void): HandsWatch {
   const rule = pickRule(plays), { proof } = plays;
   // The author waits after the last move for as long as the canvas needs to answer it.
   const tail = proof.slice(proof.findLastIndex(s => s.do !== 'wait') + 1).reduce((ms, s) => ms + (s.ms ?? 0), 0);
@@ -90,14 +91,14 @@ export function watchHands(plays: CanvasPlays, onWrong: (what: string) => void):
   let open: { id: string | null; before: unknown; drag: boolean } | null = null;
   let told = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const wrong = (what: string) => { if (!told) { told = true; onWrong(what); } };
+  const wrong = (what: string, id?: string) => { if (!told) { told = true; onWrong(what, id); } };
   const judge = () => {
     clearTimeout(timer);
     const move = open;
     open = null;
     if (!move || met) return;
     if (move.drag && JSON.stringify(move.before) === JSON.stringify(scene)) return; // a drag that landed nowhere is no pick
-    wrong(pickWords(move.before, scene, move.id));
+    wrong(pickWords(move.before, scene, move.id), move.id ?? undefined);
   };
   return {
     scene(facts) { scene = facts; },

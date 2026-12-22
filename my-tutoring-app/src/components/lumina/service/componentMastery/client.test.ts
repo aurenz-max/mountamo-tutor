@@ -26,3 +26,16 @@ describe('componentEvidenceFor', () => {
     expect(await componentEvidenceFor(TALLIES)).toEqual([]);
   });
 });
+
+it('waits for a slow route: a dev server compiling it once lost a test run\'s letters', async () => {
+  vi.useFakeTimers();
+  const evidence = [{ kind: 'letter_sound', id: 'sh/SH', attempts: 1, correct: 1 }];
+  vi.stubGlobal('fetch', vi.fn((_url: string, init: RequestInit) => new Promise((done, fail) => {
+    init.signal!.addEventListener('abort', () => fail(new Error('aborted')));
+    setTimeout(() => done({ ok: true, json: async () => ({ evidence }) }), 12_000);
+  })));
+  const got = componentEvidenceFor(TALLIES);
+  await vi.advanceTimersByTimeAsync(12_000);
+  vi.useRealTimers();
+  expect(await got).toEqual(evidence);
+});

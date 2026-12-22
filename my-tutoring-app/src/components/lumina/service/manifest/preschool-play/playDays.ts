@@ -29,7 +29,8 @@ export interface PlayDay {
 
 /** How many days later a canvas may come back. */
 export const REST_DAYS = 5;
-/** The same cap a curated preschool lesson puts on one canvas (`PRESCHOOL_LESSON.perCanvas`). */
+/** The same cap a curated preschool lesson puts on one canvas (`PRESCHOOL_LESSON.perCanvas`). A letter canvas shows all
+ *  its problems, one per letter (`libraryLesson`). */
 export const PLAY_PROBLEMS_PER_CANVAS = 4;
 
 const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string, think: string, finish: string]> = [

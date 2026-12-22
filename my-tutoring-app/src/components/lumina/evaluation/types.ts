@@ -8,6 +8,7 @@
 import type { ComponentId } from '../types';
 import type { ReadingRecord } from '../primitives/visual-primitives/literacy/readingRecord';
 import type { ComponentTally } from '../service/componentMastery/contract';
+import type { LetterTry } from '../primitives/visual-primitives/core/agent-canvas/letterTries';
 
 // =============================================================================
 // Lesson Context (for curriculum mapping)
@@ -3727,6 +3728,8 @@ export interface AgentCanvasMetrics extends BasePrimitiveMetrics {
   problemDifficulty?: Array<{ challengeId: string; band?: 'easy' | 'medium' | 'hard'; score?: number; explain?: true }>;
   /** The run of a long canvas the child played (easy, normal or stretch), when a play day asked for one. */
   set?: 'easy' | 'normal' | 'stretch';
+  /** On a letter canvas: the letter each problem asked, and the child's first answer (`agent-canvas/letterTries.ts`). */
+  letterTries?: LetterTry[];
 }
 
 /** Practice studio: one mode; each item's surface is the agent's choice (recorded in `surfaces`). */
