@@ -1,0 +1,29 @@
+{
+ "id": "rat",
+ "kind": "animal",
+ "words": [
+  "rat"
+ ],
+ "emoji": [
+  "🐀"
+ ],
+ "subject": "a brown rat with round ears, long whiskers and a long bare tail, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is small, with a long thin tail, and it squeaks",
+  "stand_in": "🐀"
+ },
+ "about": "A grown brown rat. It keeps low, and its tail is nearly as long as its body.",
+ "shows": [
+  "small animals",
+  "mammals",
+  "rodents",
+  "four legs",
+  "whiskers",
+  "how animals move",
+  "letter R",
+  "short a",
+  "rhymes with cat"
+ ],
+ "moves": "It scurries on the spot with quick low steps."
+}
