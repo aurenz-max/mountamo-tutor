@@ -227,7 +227,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     const correct = goal === true;
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: correct ? 'Yes, that works.' : 'Not yet. Look at what the canvas shows, then change something.', status: correct ? 'correct' : 'incorrect' });
-    const work = describeCanvasWork(correct ? scene : withoutAnswers(current, scene));
+    const work = describeCanvasWork(correct ? scene : withoutAnswers(current, scene, canvasId));
     const seen = session ? letterHands.current.get(session.id) : undefined;
     if (seen) seen.answeredAt ??= Date.now();
     // A problem built to test a named misconception: this Check is evidence for or against it.
@@ -281,7 +281,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   useLayoutEffect(() => {
     if (!current || allChallengesComplete) return;
-    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved }));
+    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved, canvasId }));
   });
 
   const localScore = useMemo(() => phaseResults.length ? Math.round(phaseResults.reduce((s, p) => s + p.score, 0) / phaseResults.length) : 0, [phaseResults]);
