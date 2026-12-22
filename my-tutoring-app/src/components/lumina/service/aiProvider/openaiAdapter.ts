@@ -65,9 +65,9 @@ const parts = (contents: unknown) => toContents(contents).flatMap(c => c.parts ?
 const SOUND = /^audio\/(x-)?(wav|wave|mpeg|mp3)\b/;
 const hasSound = (p: GenerateContentParameters) => parts(p.contents).some(x => SOUND.test(x.inlineData?.mimeType ?? ''));
 
-/** Why this call cannot run on OpenAI, or null. Google Maps and files that are not text, pictures or WAV/MP3 sound stay. */
+/** Why this call cannot run on OpenAI, or null: a tool with no counterpart, or a file that is not text, a picture or WAV/MP3 sound. */
 export function unsupported(p: GenerateContentParameters): string | null {
-  const tool = (p.config?.tools ?? []).find(t => !('functionDeclarations' in (t as Json)) && !('codeExecution' in (t as Json)));
+  const tool = (p.config?.tools ?? []).find(t => !['functionDeclarations', 'codeExecution', 'googleSearch'].some(k => k in (t as Json)));
   if (tool) return `the ${Object.keys(tool)[0]} tool`;
   for (const part of parts(p.contents)) {
     if (part.fileData) return 'a file reference';
@@ -119,7 +119,8 @@ export function buildRequest(p: GenerateContentParameters): Built {
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // The light tier runs without reasoning, the smart tier starts at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).
-  const effort = level === 'high' ? 'medium' : ['low', 'medium'].includes(level) ? level : own ?? (fast && /luna/.test(model) ? 'none' : 'low');
+  const searches = (config.tools ?? []).some(t => 'googleSearch' in (t as Json));
+  const effort = level === 'high' ? 'medium' : ['low', 'medium'].includes(level) ? level : own ?? (fast && !searches && /luna/.test(model) ? 'none' : 'low');
   const json = config.responseMimeType === 'application/json' || !!config.responseSchema;
   const body: Json = {
     model, store: false, input: toInput(p.contents),
@@ -147,6 +148,7 @@ export function buildRequest(p: GenerateContentParameters): Built {
     body.tools = declarations.map(d => ({ type: 'function', name: d.name, description: d.description, strict: false,
       parameters: toToolSchema(d.parametersJsonSchema ?? d.parameters ?? { type: 'object', properties: {} }) }));
   }
+  if (searches) body.tools = [...(body.tools ?? []), { type: 'web_search' }];
   // Sampling is refused with reasoning on. The output limit counts reasoning, so a reasoning call gets room for it.
   if (effort === 'none' && config.temperature !== undefined) body.temperature = config.temperature;
   if (config.maxOutputTokens) body.max_output_tokens = Math.max(16, config.maxOutputTokens + (effort === 'none' ? 0 : 4000));
@@ -180,14 +182,17 @@ function toResponse(r: Json, b: Built): GenerateContentResponse {
   Object.defineProperty(content, OUTPUT, { value: output, enumerable: true });
   const finishReason = refused ? 'SAFETY' : r.status === 'incomplete' ? 'MAX_TOKENS' : 'STOP';
   return { text: text || undefined, functionCalls: calls.length ? calls : undefined, candidates: [{ content, finishReason }],
-    modelVersion: b.body.model, usageMetadata: usage(b.body.model, r.usage) } as unknown as GenerateContentResponse;
+    modelVersion: b.body.model, usageMetadata: usage(b.body.model, r.usage, output.filter(o => o.type === 'web_search_call').length) } as unknown as GenerateContentResponse;
 }
 
-function usage(model: string, u: Json | undefined) {
+/** Each web search is billed on its own. */
+const SEARCH_USD = 0.01;
+
+function usage(model: string, u: Json | undefined, searches = 0) {
   const input = u?.input_tokens ?? 0, output = u?.output_tokens ?? 0;
   const cached = u?.input_tokens_details?.cached_tokens ?? 0, thought = u?.output_tokens_details?.reasoning_tokens ?? 0;
   return { promptTokenCount: input, cachedContentTokenCount: cached, candidatesTokenCount: output - thought, thoughtsTokenCount: thought,
-    billedModel: model, usd: openaiUsd(model, input, cached, output) };
+    billedModel: model, usd: openaiUsd(model, input, cached, output) + searches * SEARCH_USD };
 }
 
 // ── Transport ───────────────────────────────────────────────────────────────────

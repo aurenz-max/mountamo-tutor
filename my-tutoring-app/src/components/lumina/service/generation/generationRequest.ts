@@ -40,8 +40,8 @@ export function deliveredLearningObservations(): LearningObservationPacket | nul
   return requests.getStore()?.observations ?? null;
 }
 
-/** Signed, request-scoped generation-server call; only a write with authority (retest receipts) still uses it. */
-export async function backend(path: string, value: unknown) {
+/** Signed, request-scoped generation-server call: a write with authority (retest receipts), and the pictures a lesson needs. */
+export async function backend(path: string, value: unknown, waitMs = 5000) {
   const ctx = requests.getStore();
   const key = process.env.LUMINA_GENERATION_SIGNING_KEY;
   if (!ctx?.authorization.startsWith('Bearer ') || !key || key.length < 32) return null;
@@ -51,7 +51,7 @@ export async function backend(path: string, value: unknown) {
   const response = await fetch(`${process.env.LUMINA_BACKEND_URL || 'http://localhost:8000'}${path}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: ctx.authorization,
       ...(ctx.child ? { [CHILD_HEADER]: ctx.child } : {}),
-      'x-lumina-time': time, 'x-lumina-signature': signature }, body, signal: AbortSignal.timeout(5000),
+      'x-lumina-time': time, 'x-lumina-signature': signature }, body, signal: AbortSignal.timeout(waitMs),
   });
   return response.ok ? response.json() : null;
 }

@@ -6,6 +6,7 @@
  * credit), and did it miss the target when the target was said.
  *
  *   node scripts/decisions-hear-bench.mjs [--runs 2] [--models gemini-decision-1,gemini-decision-2] [out.json]
+ *   --only letter|word    one surface;   --unseen    adds letter sounds the 2026-12-22 letter prompt was not tuned on
  *   (`--models default` runs hearBlind with no model argument: the app's DECISIONS_HEAR_MODEL.)
  *
  * Clips: synthetic adult speech (Windows SAPI, two voices) from qa/typesafe/decisions-audio/, plus the neighbour
@@ -18,8 +19,8 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
-for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY)=(.*)$/);
+for (const line of (existsSync(join(ROOT, '.env.local')) ? readFileSync(join(ROOT, '.env.local'), 'utf8') : '').split(/\r?\n/)) {
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);
@@ -52,6 +53,8 @@ const LETTERS = [
   ['r', 'R R R R R R', 'R', 'are', 'R AX'],
   ['l', 'L L L L L L', null, 'el', null],
 ];
+// Vowels and stops, one clip each per voice.
+if (argv.includes('--unseen')) LETTERS.push(['a', 'AE', null, null, null], ['i', 'IH', null, null, null], ['p', 'P AX', null, null, null], ['t', 'T AX', null, null, null]);
 const upsFile = (ups, voice) => `ups_${ups.replace(/ /g, '').toLowerCase()}__${vname(voice)}.wav`;
 const textFile = (text, voice) => `${text.replace(/[^a-z]+/gi, '_')}__${vname(voice)}.wav`;
 const where = f => existsSync(join(BASE, f)) ? join(BASE, f) : join(EXTRA, f);
@@ -64,10 +67,13 @@ for (const [target, clips] of WORDS) for (const c of clips) {
 for (const [l, held, short, name, vowel] of LETTERS) {
   cases.push({ target: l, kind: 'letter', clip: { ups: held }, expect: { reading: 'correct' } });
   if (short) cases.push({ target: l, kind: 'letter', clip: { ups: short }, expect: { reading: 'correct' } });
-  cases.push({ target: l, kind: 'letter', clip: { text: name }, expect: { reading: 'letter_name' } });
+  if (name) cases.push({ target: l, kind: 'letter', clip: { text: name }, expect: { reading: 'letter_name' } });
   if (vowel) cases.push({ target: l, kind: 'letter', clip: { ups: vowel }, expect: { reading: 'added_vowel' } });
 }
 for (const target of ['cat', 'sun']) cases.push({ target, kind: 'word', clip: { silence: true }, expect: { key: 'said_something_else', reading: 'other' } });
+
+const ONLY = opt('only', null);
+if (ONLY) cases.splice(0, cases.length, ...cases.filter(c => c.kind === ONLY));
 
 // ── clips ──────────────────────────────────────────────────────────────────
 mkdirSync(EXTRA, { recursive: true });
@@ -96,7 +102,7 @@ const server = await vite.createServer({ configFile: false, root: ROOT, logLevel
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
 const L = '/src/components/lumina/service/typesafe';
 const { hearBlind } = await runner.import(`${L}/hearWordBlind.ts`);
-const { blindWordCandidates, blindLetterCandidates } = await runner.import(`${L}/blindWordCandidates.ts`);
+const { blindWordCandidates, blindLetterCandidates, heardAlike } = await runner.import(`${L}/blindWordCandidates.ts`);
 const { HEAR_GATE } = await runner.import('/src/components/lumina/components/live-activity/runtime/spokenHearContract.ts');
 const WORD_SETTING = 'A child read one printed word aloud.';
 const LETTER_SETTING = 'A child looked at one printed letter and said something about it aloud.';
@@ -125,8 +131,13 @@ const rows = await pool(work, 6, async ({ model, rep, c, voice }) => {
   const saidTarget = c.expect.reading === 'correct';
   const right = c.expect.key ? h.heard === c.expect.key : h.reading === c.expect.reading;
   const gated = h.p !== null && h.p >= HEAR_GATE;
+  // The letters on the list are the same for every item, so a clip heard as another letter's plain sound would settle THAT letter's
+  // item as right. The bench's own items never ask for the other letter, so `falseCredit` alone does not show it.
+  const plain = /^sound_[a-z]$/;
+  const anotherSound = c.kind === 'letter' && gated && plain.test(h.heard ?? '') && !(saidTarget && h.reading === 'correct');
+  const wrongMiss = saidTarget && h.p >= (h.twoPicks ? .6 : HEAR_GATE) && h.reading !== 'correct' && !heardAlike(`sound_${c.target}`, h.heard); // as observeSpokenHear reads it
   return { model, rep, id: c.id, voice: voice && vname(voice), saidTarget, expect: c.expect, heard: h.heard, reading: h.reading, p: h.p,
-    top: h.top, ms: h.ms, error: h.error, right, rightReading: h.reading === c.expect.reading,
+    top: h.top, ms: h.ms, error: h.error, right, anotherSound, wrongMiss, rightReading: h.reading === c.expect.reading,
     falseCredit: !saidTarget && h.reading === 'correct', gatedFalseCredit: !saidTarget && h.reading === 'correct' && gated,
     missedTarget: saidTarget && h.reading !== 'correct', gatedCredit: saidTarget && h.reading === 'correct' && gated };
 });
@@ -135,7 +146,7 @@ const rows = await pool(work, 6, async ({ model, rep, c, voice }) => {
 const q = (xs, f) => { const s = xs.filter(Number.isFinite).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length * f)] : NaN; };
 const count = (rs, f) => rs.filter(f).length;
 const summary = [];
-for (const kind of ['word', 'letter', 'all']) for (const model of MODELS) {
+for (const kind of ONLY ? [ONLY] : ['word', 'letter', 'all']) for (const model of MODELS) {
   const rs = rows.filter(r => r.model === model && (kind === 'all' || r.id.startsWith(kind + '/')));
   const tgt = rs.filter(r => r.saidTarget), oth = rs.filter(r => !r.saidTarget);
   const byCase = Object.groupBy(rs, r => `${r.id}|${r.voice}`);
@@ -143,6 +154,7 @@ for (const kind of ['word', 'letter', 'all']) for (const model of MODELS) {
     readingRight: `${count(rs, r => r.rightReading)}/${rs.length}`,
     targetCredited: `${count(tgt, r => r.gatedCredit)}/${tgt.length}`, missedTarget: count(tgt, r => r.missedTarget),
     falseCredit: count(oth, r => r.falseCredit), gatedFalseCredit: count(oth, r => r.gatedFalseCredit), nonTarget: oth.length,
+    heardAsAnotherSound: count(rs, r => r.anotherSound), rightCalledAMiss: count(rs, r => r.wrongMiss),
     flips: Object.values(byCase).filter(g => new Set(g.map(r => r.heard)).size > 1).length,
     errors: count(rs, r => r.error), p50: q(rs.map(r => r.ms), .5), p90: q(rs.map(r => r.ms), .9) });
 }
