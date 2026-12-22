@@ -21,6 +21,7 @@ from .api.endpoints import (
     lumina_lab_screen,
     assessments,
     parent_portal,
+    children,
     weekly_planner,
     velocity,
     mastery,
@@ -220,6 +221,8 @@ app.include_router(
 )
 
 # 🆕 NEW: Parent Portal Router
+app.include_router(children.router, prefix="/api/children", tags=["children"])
+
 app.include_router(
     parent_portal.router,
     prefix="/api/parent",

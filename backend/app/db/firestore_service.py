@@ -667,6 +667,37 @@ class FirestoreService:
             merge=True,
         )
 
+    # ---- Play notes: what happened in each play session, for the grown-up ----
+
+    def _play_notes(self, student_id: int):
+        """Get reference to students/{student_id}/play_notes"""
+        return self._student_doc(student_id).collection('play_notes')
+
+    async def save_play_note(self, student_id: int, note_id: str, note: Dict[str, Any]) -> None:
+        """The whole note each time: a session is played on one device, which holds all of it."""
+        self._play_notes(student_id).document(note_id).set({
+            **note, "student_id": student_id, "updated_at": datetime.now(timezone.utc).isoformat(),
+        })
+
+    async def get_play_notes(self, student_id: int, limit: int) -> List[Dict[str, Any]]:
+        """The latest notes, newest first."""
+        query = self._play_notes(student_id).order_by('startedAt', direction=firestore.Query.DESCENDING).limit(limit)
+        return [doc.to_dict() for doc in query.stream()]
+
+    # ---- Who the student is, for the "who is playing" picker: the login's own child ----
+
+    def _play_child_doc(self, student_id: int):
+        """Get reference to students/{student_id}/play_progress/child"""
+        return self._student_doc(student_id).collection('play_progress').document('child')
+
+    async def get_play_child(self, student_id: int) -> Dict[str, Any]:
+        """{name?, play_start?}"""
+        doc = self._play_child_doc(student_id).get()
+        return (doc.to_dict() or {}) if doc.exists else {}
+
+    async def set_play_child(self, student_id: int, name: str, play_start: Optional[str]) -> None:
+        self._play_child_doc(student_id).set({"name": name, "play_start": play_start}, merge=True)
+
     async def list_component_mastery(self, student_id: int) -> List[Dict[str, Any]]:
         """Every kind's tallies for one student: [{kind, components: {id: {attempts, correct, last_at}}}]."""
         out = []
