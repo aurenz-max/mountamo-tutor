@@ -105,3 +105,11 @@ it('asks again for a picture that is being made, and keeps a word on one picture
   expect(await findPicture(crane, 'one')).toMatchObject({ id: 'crane-1' });
   expect(await findPicture(crane, 'two')).toMatchObject({ id: 'crane-2' });
 });
+
+it('sends what the library lacks to be made, and shows emoji without waiting for it', async () => {
+  post.mockImplementation((url: string) => (url.endsWith('/make') ? new Promise(() => {})
+    : Promise.resolve({ pictures: [LIBRARY.excavator, null], making: [false, true], wanted: [false, true] })));
+  expect((await shown('excavator', 'crab')).hook.result.current.state).toBe('emoji');
+  expect(post.mock.calls.map(([url, body]) => [url, body.items.length])).toEqual([['/api/pictures/find', 2], ['/api/pictures/make', 1]]);
+  expect(post.mock.calls[1][1].items[0].word).toBe('crab');
+});

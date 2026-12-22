@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image
 
 from .openai_text import BASE_URL, OpenAIError, RETRIES, _can_retry, _failure
-from .picture_cloud import PictureCloud, picture_cloud
+from .picture_cloud import HOSTED, PictureCloud, picture_cloud
 from .picture_library import COMMON_WORDS, PictureLibrary, index_lock, picture_library, plain_emoji, plain_word, read_index, write_whole
 
 logger = logging.getLogger(__name__)
@@ -293,7 +293,7 @@ class Batch:
 
     async def make(self, specs: List[Dict[str, Any]], tries: int = 2) -> List[Dict[str, Any]]:
         """The specs that still have no picture."""
-        left, at_once = specs, asyncio.Semaphore(4)
+        left, at_once = specs, asyncio.Semaphore(2 if HOSTED else 4)  # the hosted backend has little memory
 
         async def run(group: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             async with at_once:
@@ -450,8 +450,8 @@ class Workshop:
         here = self.library.state().get("spent", {}).get(_today(), 0.0)
         return self._settings()[1] - max(here, self.cloud.spent(_today()))
 
-    def order(self, wants: Sequence[Dict[str, Any]]) -> List[str]:
-        """Starts making a picture for each word that may have one. Returns the words now being made. Must run on the event loop."""
+    def could_make(self, wants: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+        """By word, those that may be ordered now: not a possible name, not refused lately, not under way, and with money left."""
         key = self._settings()[0]
         refused = self.library.state().get("refused", {})
         fresh = {}
@@ -460,9 +460,14 @@ class Workshop:
             # Checked on the word as given: a capital may be a name.
             if COMMON_WORDS.fullmatch(w["word"] or "") and len(word) <= 40 and word not in self.making and refused.get(word, "") < _today(-ASK_AGAIN_DAYS):
                 fresh[word] = {"word": word, "emoji": w.get("emoji")}
-        if fresh and key and self.left_today() > 0.05:
+        return fresh if fresh and key and self.left_today() > 0.05 else {}
+
+    def order(self, wants: Sequence[Dict[str, Any]]) -> List[str]:
+        """Starts making a picture for each word that may have one. Returns the words now being made. Must run on the event loop."""
+        fresh = self.could_make(wants)
+        if fresh:
             # In a thread of its own: cutting and saving pictures would hold up the live tutor's sound.
-            task = asyncio.create_task(asyncio.to_thread(asyncio.run, self._make(key, list(fresh.values()))))
+            task = asyncio.create_task(asyncio.to_thread(asyncio.run, self._make(self._settings()[0], list(fresh.values()))))
             for word in fresh:
                 self.making[word] = task
         return [w["word"] for w in wants if plain_word(w["word"]) in self.making]

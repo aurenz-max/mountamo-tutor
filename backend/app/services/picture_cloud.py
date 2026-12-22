@@ -9,6 +9,7 @@ the bucket cannot be reached, lessons go on with what the folder has and the nex
 To take a picture away everywhere, mark it and do not delete it, because a computer that still has it would put it back:
   gcloud storage objects update gs://BUCKET/files/HASH.webp --update-custom-metadata=removed=yes
 """
+import asyncio
 import json
 import logging
 import os
@@ -28,6 +29,8 @@ logger = logging.getLogger(__name__)
 FILE_NAME = re.compile(r"[0-9a-f]{16}\.(?:webp|svg)")
 SYNC_EVERY, SECONDS = 600, 15
 REMEMBER_DAYS = 7
+# On Cloud Run: the disk starts empty and is really memory, and the CPU is taken away once a request has been answered.
+HOSTED = bool(os.environ.get("K_SERVICE"))
 
 
 def main_file(p: Dict[str, Any]) -> str:
@@ -41,8 +44,8 @@ class PictureCloud:
         self._tried = float("-inf")
         self._syncing = threading.Lock()
         self._spent: Dict[str, float] = {}
-        # A hosted backend starts with an empty disk that is really memory, so there a file is fetched when a page asks for it.
-        self.fetch_all = not os.environ.get("K_SERVICE")
+        # Hosted, a file is fetched when a page asks for it.
+        self.fetch_all = not HOSTED
 
     def bucket(self) -> Any:
         """The bucket, or None when none is set."""
@@ -57,11 +60,14 @@ class PictureCloud:
             self._bucket = storage.Client(project=settings.GCP_PROJECT_ID, credentials=who).bucket(settings.LUMINA_PICTURES_BUCKET)
         return self._bucket
 
-    def refresh_soon(self) -> None:
-        """Syncs beside the request when it is some time since the last try."""
+    async def refresh(self) -> None:
+        """Syncs when it is some time since the last try: beside the request, or hosted, within it."""
         if time.monotonic() - self._tried > SYNC_EVERY:
             self._tried = time.monotonic()
-            threading.Thread(target=self.sync, name="picture-sync", daemon=True).start()
+            if HOSTED:
+                await asyncio.to_thread(self.sync)
+            else:
+                threading.Thread(target=self.sync, name="picture-sync", daemon=True).start()
 
     def sync(self) -> bool:
         """Brings in what other computers made and sends what this one made. False when there is no bucket or it cannot be reached."""
