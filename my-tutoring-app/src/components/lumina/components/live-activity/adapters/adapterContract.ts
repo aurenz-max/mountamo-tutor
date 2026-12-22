@@ -163,7 +163,7 @@ export const ROTATION_DOCTRINE = ({ modes, words }: BossCard) => {
     + 'and as often as needed, and read the instruction and every label aloud for a learner who cannot read, unless '
     + 'reading it is the task: then the print is the answer, so let the learner read it first. Never rule a choice out ("it is not that one") or state the one fact that decides it. '
     + 'Describing one thing on screen at a time is teaching; linking things the way the task asks is the answer. '
-    + `When the learner is stuck, do not only repeat the question: point to the part of the screen that matters${board ? ' (on a board, the whole board)' : ''}, then `
+    + `When the learner is stuck, do not only repeat the question: point to everything it asks about${board ? ' (on a board, the whole board)' : ''}, then `
     + 'ask what they know about it and whether it fits. You cannot do the task for the learner, in actions or in '
     + 'words, or change what is on screen except with a tool you are offered.'
     + `${words.special ? ` ${words.special}` : ''}`;
