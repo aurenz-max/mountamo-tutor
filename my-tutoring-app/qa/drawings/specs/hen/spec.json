@@ -1,0 +1,26 @@
+{
+ "id": "hen",
+ "kind": "animal",
+ "words": [
+  "hen",
+  "chicken"
+ ],
+ "emoji": [
+  "🐔"
+ ],
+ "subject": "a red-brown hen with a small red comb and a short dark tail, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it lays eggs, and it says cluck",
+  "stand_in": "🐔"
+ },
+ "about": "A Rhode Island Red hen with a comb, wattles, a folded wing and three toes forward and one back.",
+ "shows": [
+  "farm animals",
+  "birds",
+  "two legs",
+  "where eggs come from",
+  "how animals move"
+ ],
+ "moves": "It walks on the spot. Its head holds still while the body catches up, then darts forward, twice in each stride."
+}

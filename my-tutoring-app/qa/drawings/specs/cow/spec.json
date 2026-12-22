@@ -1,0 +1,26 @@
+{
+ "id": "cow",
+ "kind": "animal",
+ "words": [
+  "cow"
+ ],
+ "emoji": [
+  "🐄",
+  "🐮"
+ ],
+ "subject": "a black and white dairy cow with a pink udder, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it gives milk, and it says moo",
+  "stand_in": "🐄"
+ },
+ "about": "A Holstein dairy cow, 1.45 m at the withers, with split hooves and a tuft at the end of its tail.",
+ "shows": [
+  "farm animals",
+  "mammals",
+  "four legs",
+  "where milk comes from",
+  "how animals move"
+ ],
+ "moves": "It walks on the spot, one leg at a time: left back, left front, right back, right front."
+}
