@@ -80,6 +80,8 @@ interface LessonScreenProps {
   onExhibitComplete: () => void;
   /** The child rode the stage past its last section. */
   onStageFinished?: () => void;
+  /** Shown under the stage once the child has finished, for the grown-up. */
+  stageEnd?: React.ReactNode;
   onGenerateRelated: (options: GenerateOptions) => void;
   onExitLesson: () => void;
 }
@@ -95,6 +97,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   onDetailItemClick,
   onExhibitComplete,
   onStageFinished,
+  stageEnd,
   onGenerateRelated,
   onExitLesson,
 }) => {
@@ -187,6 +190,8 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
             )}
 
             {!stageActive && <EvaluationResultsIndicator />}
+
+            {stageActive && stageFinished && stageEnd}
 
             {stageActive && stageFinished && parentCards.length > 0 && (
               <div className="mt-12">

@@ -27,6 +27,7 @@ import ComponentMasteryGrid from './ComponentMasteryGrid';
 import LearnerModelSection from './LearnerModelSection';
 import SavedLearningObservations from './SavedLearningObservations';
 import UnitSkillsPanel from './UnitSkillsPanel';
+import { PlayNotes } from './PlayNoteCard';
 import { PlayedDays } from './PlayPanel';
 import ProgressReport from './progressReport/ProgressReport';
 
@@ -100,6 +101,7 @@ export default function MyProgressPanel({ studentId, onBack }: MyProgressPanelPr
       <StudentProfileSummary studentId={studentId} />
       {/* ── Preschool play days finished, the latest first; nothing for a child who has played none ── */}
       <PlayedDays key={`pd-${studentId}`} studentId={String(studentId)} />
+      <PlayNotes key={`pn-${studentId}`} studentId={String(studentId)} show={5} heading="Play notes" />
       {/* ── Letter sounds: per-child tallies below the subskill (service/componentMastery) ── */}
       <ComponentMasteryGrid key={`cm-${studentId}`} studentId={studentId} kind="letter_sound" />
       <ComponentMasteryGrid key={`cm-sp-${studentId}`} studentId={studentId} kind="spelling" />
