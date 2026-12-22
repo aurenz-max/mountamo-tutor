@@ -77,6 +77,8 @@ const partsOf = (ids: readonly string[], board: readonly BuildPart[]) => {
 export function askableBuildItem(item: AffixBuildItem, board: readonly BuildPart[]): AffixBuildItem | null {
   const ask = (item?.ask ?? '').trim();
   if (!ask || ask.length > MAX_ASK_CHARS || /["_\n]/.test(ask) || /^\s*(yes|my turn)\b/i.test(ask)) return null;
+  // An ask that prints the answers as part ids ("...: root-play+suf-ed") gives the word away and cannot be said aloud.
+  if (/\+|\b(?:pre|root|suf)-[a-z]/i.test(ask)) return null;
   const words = new Set<string>();
   const examples: string[][] = [];
   for (const ids of item.examples ?? []) {

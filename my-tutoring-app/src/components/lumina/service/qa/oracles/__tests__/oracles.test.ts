@@ -17,6 +17,7 @@ import { histogramOracle } from '../histogram';
 import { mathFactFluencyOracle } from '../math-fact-fluency';
 import { polygonAreaBuilderOracle } from '../polygon-area-builder';
 import { poetryLabOracle } from '../poetry-lab';
+import { measureLabOracle } from '../measure-lab';
 import { tenFrameOracle } from '../ten-frame';
 import { vocabularyExplorerOracle } from '../vocabulary-explorer';
 
@@ -159,9 +160,9 @@ describe('ten-frame oracle', () => {
 const poetryCtx = { componentId: 'poetry-lab', evalMode: 'rhyme_hunt', topic: 'Nursery rhymes', gradeLevel: 'kindergarten' };
 
 const cleanRhymeRounds = [
-  { poemLines: ['A duck sees the moon', 'A frog wears a hat', 'The sun hums a tune', 'It waves to a cat'], candidates: [{ word: 'moon', emoji: '🌙' }, { word: 'hat', emoji: '🎩' }, { word: 'tune', emoji: '🎵' }, { word: 'cat', emoji: '🐱' }], rhymeWordA: 'hat', rhymeWordB: 'cat' },
-  { poemLines: ['A fox finds a drum', 'A bee sits on a log', 'The rain starts to hum', 'Beside a happy frog'], candidates: [{ word: 'drum', emoji: '🥁' }, { word: 'log', emoji: '🪵' }, { word: 'hum', emoji: '🎶' }, { word: 'frog', emoji: '🐸' }], rhymeWordA: 'log', rhymeWordB: 'frog' },
-  { poemLines: ['A hen sees a star', 'A pup rides a bike', 'It twinkles from far', 'Past a mouse on a hike'], candidates: [{ word: 'star', emoji: '⭐' }, { word: 'bike', emoji: '🚲' }, { word: 'far', emoji: '🌌' }, { word: 'hike', emoji: '🥾' }], rhymeWordA: 'bike', rhymeWordB: 'hike' },
+  { poemLines: ['A duck sees the moon', 'A frog wears a hat', 'The sun warms a tree', 'It waves to a cat'], candidates: [{ word: 'moon', emoji: '🌙' }, { word: 'hat', emoji: '🎩' }, { word: 'tree', emoji: '🌳' }, { word: 'cat', emoji: '🐱' }], rhymeWordA: 'hat', rhymeWordB: 'cat' },
+  { poemLines: ['A fox finds a drum', 'A bee sits on a log', 'The rain fills a cup', 'Beside a happy frog'], candidates: [{ word: 'drum', emoji: '🥁' }, { word: 'log', emoji: '🪵' }, { word: 'cup', emoji: '🥤' }, { word: 'frog', emoji: '🐸' }], rhymeWordA: 'log', rhymeWordB: 'frog' },
+  { poemLines: ['A hen sees a star', 'A pup rides a bike', 'It shines on a boat', 'Past a mouse on a hike'], candidates: [{ word: 'star', emoji: '⭐' }, { word: 'bike', emoji: '🚲' }, { word: 'boat', emoji: '⛵' }, { word: 'hike', emoji: '🥾' }], rhymeWordA: 'bike', rhymeWordB: 'hike' },
 ];
 
 describe('poetry-lab oracle', () => {
@@ -199,6 +200,20 @@ describe('poetry-lab oracle', () => {
     const v = poetryLabOracle.verify({ mode: 'rhyme_hunt', rounds }, poetryCtx).violations;
     expect(v.some((x) => x.check === 'answer-key-desync' && x.where === 'rhyme_hunt.round#1')).toBe(true);
     expect(v.some((x) => x.check === 'answer-key-desync' && x.where === 'rhyme_hunt.round#2')).toBe(true);
+  });
+
+  it('flags a rhyme_hunt key that does not rhyme, and a round where two pairs do', () => {
+    const rounds = JSON.parse(JSON.stringify(cleanRhymeRounds));
+    // Shipped on 2026-12-22: house/couch keyed as the rhyme.
+    rounds[0] = { ...rounds[0], poemLines: ['A mouse runs home', 'It sits in a house', 'We see a cow', 'It naps on the couch'],
+      candidates: [{ word: 'home', emoji: '🏡' }, { word: 'house', emoji: '🏠' }, { word: 'cow', emoji: '🐄' }, { word: 'couch', emoji: '🛋️' }],
+      rhymeWordA: 'house', rhymeWordB: 'couch' };
+    rounds[1] = { ...rounds[1], poemLines: ['A cat', 'A log', 'A hat', 'A frog'],
+      candidates: [{ word: 'cat', emoji: '🐱' }, { word: 'log', emoji: '🪵' }, { word: 'hat', emoji: '🎩' }, { word: 'frog', emoji: '🐸' }] };
+    const v = poetryLabOracle.verify({ mode: 'rhyme_hunt', rounds }, poetryCtx).violations;
+    expect(v.find((x) => x.where === 'rhyme_hunt.round#1')?.detail).toMatch(/does not rhyme/);
+    expect(v.find((x) => x.where === 'rhyme_hunt.round#2')?.detail).toMatch(/more than one pair/);
+    expect(v.some((x) => x.where === 'rhyme_hunt.round#3')).toBe(false);
   });
 
   it('flags analysis option desync and composition template desync', () => {
@@ -2197,5 +2212,24 @@ describe('function-sketch oracle', () => {
     const data = { ...fsClassClean, challenges: [fsClassClean.challenges[0]] };
     const v = functionSketchOracle.verify(data, fsClassCtx).violations;
     expect(v.some((x) => x.check === 'schema' && x.where === 'challenges')).toBe(true);
+  });
+});
+
+// ── measure-lab ──────────────────────────────────────────────────────────────
+
+describe('measure-lab oracle: balance_predict', () => {
+  const ctx = { componentId: 'measure-lab', evalMode: 'balance_predict', topic: 'Heavier and lighter', gradeLevel: 'kindergarten' };
+  const item = (i: number, l: [string, number], r: [string, number]) => ({ id: `ml-${i}`, type: 'balance_predict',
+    prompt: `Which is heavier — the ${l[0]} or the ${r[0]}?`, hint: 'Put them both on. The side that goes DOWN is heavier.',
+    left: { id: `l${i}`, name: l[0], emoji: '⚪', weight: l[1] }, right: { id: `r${i}`, name: r[0], emoji: '⚫', weight: r[1] },
+    expectedChoice: l[1] > r[1] ? `l${i}` : `r${i}` });
+  const data = (first: ReturnType<typeof item>) => ({ title: 'T', description: 'D', challengeType: 'balance_predict', challenges: [first,
+    item(2, ['sock', 2], ['brick', 9]), item(3, ['rock', 8], ['leaf', 1]), item(4, ['paper', 2], ['book', 7])] });
+  it('passes weights that match the real objects', () => {
+    expect(measureLabOracle.verify(data(item(1, ['ball', 8], ['feather', 1])), ctx).violations).toEqual([]);
+  });
+  it('flags a feather keyed as heavier than a ball', () => {
+    const v = measureLabOracle.verify(data(item(1, ['feather', 8], ['ball', 1])), ctx).violations;
+    expect(v.map((x) => [x.check, x.where])).toEqual([['answer-key-desync', 'ml-1']]);
   });
 });
