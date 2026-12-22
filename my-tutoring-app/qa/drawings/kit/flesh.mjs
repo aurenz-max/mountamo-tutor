@@ -6,6 +6,7 @@
  */
 import { add, cross, dot, sub, unit } from './solids.mjs';
 
+const clamp = (t) => Math.max(0, Math.min(1, t)), ease = (t) => t * t * (3 - 2 * t);
 const curve = (pts, steps) => { // a smooth line through stations of any width
   if (pts.length < 3 || steps < 2) return pts;
   const out = [];
@@ -45,6 +46,22 @@ export class Body {
   eye(name, at, r) {
     (this.eyes ??= []).push({ at, r });
     return this.loft(name, Array.from({ length: 12 }, (_, i) => { const a = (i / 11) * Math.PI * 0.998 + 0.003; return Array.from({ length: 16 }, (_, j) => { const q = (j / 16) * 2 * Math.PI; return [at[0] + r * Math.sin(a) * Math.cos(q), at[1] + r * Math.sin(a) * Math.sin(q), at[2] + r * Math.cos(a)]; }); }));
+  }
+  /** Moves a spot along `n` until it lies `lift` above the flesh laid so far, so feathers lie on the body and not in it. */
+  outside(p, n, lift) {
+    for (let i = 0; i < 6; i++) { let d = Infinity; for (const t of this.tubes) if (!t.cut) d = Math.min(d, reach(t, ...p)); if (Math.abs(d - lift) < 0.001) break; p = add(p, n, Math.max(-0.05, Math.min(0.05, lift - d))); }
+    return p;
+  }
+  /** One feather: a long blade with a shaft, from `root` along `d`. `n` is its upper face, `bend` lifts its tip; `hug` lays it that far above the flesh. */
+  feather(name, root, d, n, len, wide, { bend = 0, narrow = 0, rows = 14, hug } = {}) {
+    const s = unit(cross(n, d)), pts = [];
+    for (let i = 0; i < rows; i++) {
+      const t = 1 - (1 - i / (rows - 1)) ** 1.9, w = wide * (0.55 + 0.45 * ease(clamp(t * 3))) * (1 - narrow * ease(clamp((t - 0.35) / 0.4))) * Math.sqrt(1 - clamp((t - 0.8) / 0.202) ** 2);
+      let c = add(add(root, d, t * len), n, bend * len * t * t);
+      if (hug !== undefined) c = this.outside(c, n, hug + 0.012 * t);
+      pts.push([-1, -0.5, 0, 0.5, 1].map(v => add(add(c, s, v * w), n, -0.1 * wide * v * v)));
+    }
+    return this.sheet(name, pts);
   }
   /** One lock of hair: a tapering strip, `r` wide and `flat` thick. */
   lock(name, pts, r, { flat = 0.4, n = 9, face = [0, 0, 1], tip = 0.08, root = 0.6 } = {}) {

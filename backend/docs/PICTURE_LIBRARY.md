@@ -61,7 +61,7 @@ A picture that fails is checked once more, because the check sometimes misreads 
 1. The activity calls `useActivityPictures(activity, open, all)` (`utils/pictures.ts`) with the open item's words and every item's words, and draws each with `LuminaPicture`. In a lesson on a word's sounds it marks each word `exact`: a cup photo that looks like a drinking glass would teach the wrong first sound, so it is left out.
 2. `POST /api/pictures/find` looks up each word, and its emoji where the word has two meanings. Only an exact word or a listed other name matches. There is no "closest" match, because the picture is often the question.
 3. The files come from `/api/pictures/file/...`. Each name is a hash of its file, so browsers keep them for good.
-4. A word with no picture is made now and kept (`Workshop.order`). The answer says it is being made, and the activity asks again when a later item opens.
+4. A word with no picture is made and kept: `find` says it is wanted, and the page sends it to `POST /api/pictures/make` without waiting. That request stays open until the picture is kept, because Cloud Run gives no CPU to work that goes on after an answer. A word we have drawn is not: no photograph is bought for it, unless a lesson is about that very thing and the other pictures in it are photographs. The answer says it is being made, and the activity asks again when a later item opens.
 
 A lesson writer asks before the activity exists: `POST /api/pictures/for-lesson` with the topic. It answers with the few things the topic is about, each with its picture, and waits up to a minute for ones being made. "Excavators at work" gave excavator, bulldozer and dump truck. "Counting to ten" gave none, and the lesson used its usual words.
 
@@ -74,6 +74,17 @@ A drawing with a `moving` form stays still while the child has to answer. When t
 What is never made: people, feelings, actions, brands and characters, anything frightening, and exact things that code draws. A word with a capital letter is never sent out, because it may be a name. A word that was refused or failed its check is left alone for a week.
 
 `PictureVocabulary` is the first activity on it.
+
+## Shared between computers
+
+Set `LUMINA_PICTURES_BUCKET` in the backend settings to a Google Cloud Storage bucket, and pictures made on demand are shared through it (`services/picture_cloud.py`). The folder stays the working copy, so lessons go on when the bucket cannot be reached. What ships with the app is not copied there.
+
+- A computer syncs when a lesson asks for pictures and ten minutes have passed, and always just before and after it makes one. What another computer already made is not bought again.
+- The daily limit and the refused words are shared too. Without that, a hosted backend would forget what it spent each time it restarted.
+- A hosted backend (Cloud Run) keeps the list and fetches a file when a page asks for it.
+- Times shown stay on each computer.
+- The backend signs in with the Firebase admin key if it is there, or else as the account it runs under. That account needs `roles/storage.objectUser` on the bucket. The bucket stays private: pages get files from the backend.
+- To take a picture away everywhere, mark it and do not delete it: `gcloud storage objects update gs://BUCKET/files/HASH.webp --update-custom-metadata=removed=yes`
 
 ## Drawings
 
@@ -96,6 +107,5 @@ On demand a photo took 40 to 50 seconds from word to kept, with four made at onc
 
 - **More activities.** Picture Vocabulary, Rhyme Studio, Letter Sound Link, Phoneme Explorer, CVC Speller, Word Sorter and Flashcards ask. Another one calls `useActivityPictures` when showing, and `lessonPictureWords` when writing if its words can follow the pictures.
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
-- **A shared store.** Pictures made on demand stay on the computer that made them. A hosted backend would need a storage bucket.
 - **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.
 - **Moving drawings in more activities.** Only Picture Vocabulary shows one, on a card that has been answered. Another activity passes `moves` to `LuminaPicture` once its question is done.

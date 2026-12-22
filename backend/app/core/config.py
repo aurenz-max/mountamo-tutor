@@ -79,9 +79,16 @@ class Settings(BaseSettings):
     OPENAI_ZDR_APPROVED: str = ""
     # Most that pictures made on demand may cost in one UTC day (services/picture_maker.py). 0 turns making off.
     LUMINA_PICTURES_DAILY_USD: float = 2.0
+    # Google Cloud Storage bucket that computers share those pictures through (services/picture_cloud.py). Empty keeps them on this one.
+    LUMINA_PICTURES_BUCKET: str = ""
     LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
     LUMINA_OPENAI_LIVE_EFFORT: str = "low"
     LUMINA_OPENAI_VOICE: str = "shimmer"
+    # Who decides when the child has started and finished speaking. "app": the client's detector (voiceTurnMachine.ts).
+    # "semantic_vad" or "server_vad": OpenAI's, and the client's brackets are ignored. Eagerness is for semantic_vad.
+    # On 14 recordings (tests/tutor_live/turn_detection_check.py, 2026-12-22) semantic_vad "auto" got 12 right, ours 10.
+    LUMINA_OPENAI_TURNS: str = "semantic_vad"
+    LUMINA_OPENAI_EAGERNESS: str = "auto"
     LUMINA_OPENAI_TRANSCRIBE_MODEL: str = "gpt-transcribe"
 
     IMAGE_LIBRARY_PATH: str

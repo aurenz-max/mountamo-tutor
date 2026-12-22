@@ -1,0 +1,26 @@
+{
+ "id": "pig",
+ "kind": "animal",
+ "words": [
+  "pig"
+ ],
+ "emoji": [
+  "🐖",
+  "🐷"
+ ],
+ "subject": "a pink farm pig with a flat snout and a curly tail, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has a flat snout and a curly tail, and it says oink",
+  "stand_in": "🐖"
+ },
+ "about": "A Large White pig with standing ears, short legs and split hooves.",
+ "shows": [
+  "farm animals",
+  "mammals",
+  "four legs",
+  "snout",
+  "how animals move"
+ ],
+ "moves": "It walks on the spot with short steps."
+}

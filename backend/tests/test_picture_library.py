@@ -167,3 +167,18 @@ def test_nothing_is_made_past_the_daily_limit(shop):
     shop.limit = 0.5
     shop.get(("crane", None))
     assert shop.get(("barn", None)) == [] and shop.made == ["crane-1"]
+
+
+def test_find_says_what_is_wanted_and_make_answers_when_it_is_kept(shop, monkeypatch):
+    from app.api.endpoints import pictures as endpoint
+    monkeypatch.setattr(endpoint, "picture_library", shop.library)
+    monkeypatch.setattr(endpoint, "workshop", shop)
+    asks = lambda *words: endpoint.PictureAsks(items=[{"word": w} for w in words])  # noqa: E731
+
+    async def lesson():
+        first = await endpoint.find_pictures(asks("fox", "Crane", "crane"), {})
+        assert first["wanted"] == [False, True, True] and first["making"] == [False, True, True] and shop.made == []
+        assert await endpoint.make_pictures(asks("crane"), {}) == {"asked": 1}
+        return await endpoint.find_pictures(asks("crane"), {})
+    found = asyncio.run(lesson())
+    assert shop.made == ["crane-1"] and found["pictures"][0]["id"] == "crane-1" and found["making"] == [False]
