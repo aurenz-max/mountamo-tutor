@@ -52,14 +52,33 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
 
 ## Movement
 
-Export `motion = { seconds, frames, build: (t) => Model }` with the same pieces at every `t`, ending where it began. Pieces may
-slide and turn in the side plane (x, y) only; they keep the light they were drawn with, so keep turns under about 20 degrees.
-The still drawing is the default everywhere. Use `moving` only when the motion is the lesson, never beside a question the child
-has to concentrate on. It holds still when the device asks for less motion.
+Export `motion = { seconds, frames, build: (t) => Model }`, t from 0 to 1, with the same pieces in the same order at every `t`.
+The last frame must look like the first. The machine does its real job from start to finish: the excavator digs, lifts, tips
+and goes back. A piece may move and turn any way in space; the kit redraws it when its light or outline has changed enough.
+`turn` (degrees, default 9) and `slip` (pixels, default 2.2) say how soon. Lower is truer and bigger. Shared parts, among them
+wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs`. Options on a piece:
+
+| Option | Use |
+|---|---|
+| `loop: n` | A short movement repeated n times, such as track shoes, sleepers or wheel bolts. Drawn once, so cheap |
+| `when: [a, b]` | There only from time a to time b; past the end when a > b |
+| `loose: true` | A tumbling lump. It shades nothing, and may turn further before it is redrawn |
+| `blink: 0` or `1` | A lamp lit half the time |
+| `on: '<tag>'` | Fixed to the piece with that tag and painted straight after it: windows, vents, trim |
+
+Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
+(`model.time` is the moment the still shows). An activity shows the still until the question is answered, then the moving form
+(`moves` on `LuminaPicture`). It holds still when the device asks for less motion, and for `file.svg#still`.
+
+## Scenes a child works
+
+`qa/drawings/scenes/<id>/` holds `scene.mjs` (layers that share one camera, each with its own `motion`) and `page.html` (the
+task). `node scripts/drawing-scene.mjs <id>` writes `qa/drawings/previews/<id>.html`. The first, `load-the-truck`, is a trial:
+the child holds Dig, counts the scoops, and drives the truck away. It is not in the library or any lesson.
 
 ## Limits
 
-An SVG may hold only its own shapes (no script, link or picture) and at most 180 KB zipped. The kit suits built and turned
+An SVG may hold only its own shapes (no script, link or picture) and at most 220 KB zipped, or 700 KB when it moves. The kit suits built and turned
 things. Do not force an animal out of boxes; use the method below.
 
 ## Animals
@@ -75,6 +94,6 @@ hoofed animal its four legs and its walk from a few joints and bone lengths. `mo
   `[skin, ['spot']]`. Keep real colours dark: the lamp lifts them.
 - **Move it as the animal moves.** `build(t)` poses the body at any moment and has to end where it began. Take the order of the feet, how
   long each is down, and what folds with what from the real gait. Slow a fast beat down and say so in `moves`.
-- A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. It may be 420 KB zipped. If it is
-  over: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
+- A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
+  over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
 - People have not been tried.

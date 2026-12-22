@@ -1,0 +1,24 @@
+{
+ "id": "trash-truck",
+ "words": [
+  "trash truck",
+  "garbage truck"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a green and white front loading trash truck lifting a blue dumpster on its yellow arms, seen from its front left",
+ "about": "A flat white cab, a big green body with an open hopper, and two long steel arms. The arms carry a dumpster up over the cab and turn it over so the trash falls into the hopper.",
+ "shows": [
+  "community helpers",
+  "trash and recycling",
+  "up and down",
+  "vehicle parts",
+  "lifting"
+ ],
+ "moves": "the arms lift the dumpster over the cab, empty it and set it down",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it picks up big bins and empties them",
+  "stand_in": "🗑️"
+ }
+}

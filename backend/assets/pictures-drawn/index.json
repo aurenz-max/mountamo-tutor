@@ -25,21 +25,22 @@
     "plants and seeds"
    ],
    "parts": [
+    "shadow",
     "apple",
     "stem"
    ],
    "forms": {
     "drawing": {
-     "file": "1da875c76e607059.svg",
+     "file": "76520d083f87ddf9.svg",
      "width": 652,
      "height": 640
     }
    },
-   "named": "Apple",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/apple"
-   }
+   },
+   "named": "Apple"
   },
   {
    "id": "ball-drawing",
@@ -62,20 +63,124 @@
     "rolls"
    ],
    "parts": [
+    "shadow",
     "ball"
    ],
    "forms": {
     "drawing": {
-     "file": "3dd2b599a14282dc.svg",
+     "file": "af6dbf1835de8b14.svg",
      "width": 451,
      "height": 436
     }
    },
-   "named": "Glass sphere",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ball"
-   }
+   },
+   "named": "Soap bubble"
+  },
+  {
+   "id": "bulldozer-drawing",
+   "words": [
+    "bulldozer"
+   ],
+   "emoji": [],
+   "subject": "a yellow crawler bulldozer pushing a heap of earth with its blade, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it pushes piles of dirt with a wide blade",
+    "stand_in": "🚜"
+   },
+   "about": "Runs on steel tracks. A wide curved blade in front is lifted by two cylinders, and a ripper with three teeth hangs behind the cab.",
+   "kind": "machine",
+   "shows": [
+    "pushing",
+    "construction site",
+    "machine parts",
+    "force and motion",
+    "tracks and wheels"
+   ],
+   "parts": [
+    "shadow",
+    "tracks",
+    "undercarriage",
+    "ripper",
+    "body",
+    "cab",
+    "blade",
+    "earth"
+   ],
+   "moves": "its tracks run and its blade lifts and lowers",
+   "forms": {
+    "drawing": {
+     "file": "73f7278e1c978d3c.svg",
+     "width": 806,
+     "height": 535
+    },
+    "moving": {
+     "file": "df506aeeb72ff59c.svg",
+     "width": 806,
+     "height": 535
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bulldozer"
+   },
+   "named": "Bulldozer"
+  },
+  {
+   "id": "cement-mixer-drawing",
+   "words": [
+    "cement mixer",
+    "concrete mixer",
+    "cement truck"
+   ],
+   "emoji": [],
+   "subject": "a blue and white cement mixer truck with a tilted drum, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "its big drum spins to mix concrete",
+    "stand_in": "🚚"
+   },
+   "about": "A flat blue cab, a big white drum with raised blue spirals that keeps turning so the concrete stays soft, and a chute at the back.",
+   "kind": "vehicle",
+   "shows": [
+    "turning",
+    "construction site",
+    "mixing",
+    "spirals",
+    "vehicle parts"
+   ],
+   "parts": [
+    "shadow",
+    "chute",
+    "wheels",
+    "frame",
+    "drum",
+    "cab",
+    "lights",
+    "grille",
+    "mirrors"
+   ],
+   "moves": "its drum turns round and round",
+   "forms": {
+    "drawing": {
+     "file": "b7dcfe07a86a7389.svg",
+     "width": 734,
+     "height": 410
+    },
+    "moving": {
+     "file": "cea1fcfc836f7e14.svg",
+     "width": 734,
+     "height": 410
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cement-mixer"
+   },
+   "named": "Concrete mixer truck"
   },
   {
    "id": "cone-drawing",
@@ -98,20 +203,78 @@
     "point"
    ],
    "parts": [
+    "shadow",
     "cone"
    ],
    "forms": {
     "drawing": {
-     "file": "e3f10ca1d0d494e0.svg",
+     "file": "6295939bb74815e3.svg",
      "width": 409,
      "height": 528
     }
    },
-   "named": "Cone",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cone"
-   }
+   },
+   "named": "Cone"
+  },
+  {
+   "id": "crane-truck-drawing",
+   "words": [
+    "crane",
+    "mobile crane",
+    "crane truck"
+   ],
+   "emoji": [],
+   "subject": "a yellow mobile crane with a long boom lifting a red steel beam on a hook, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it lifts heavy things up high on a hook",
+    "stand_in": "🏗️"
+   },
+   "about": "A truck with four axles stands on four legs. A turntable carries a cab and a boom of four sliding sections; a cable runs from its tip to a hook that holds a steel beam.",
+   "kind": "machine",
+   "shows": [
+    "lifting",
+    "construction site",
+    "high and low",
+    "simple machines",
+    "machine parts"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "frame",
+    "turntable",
+    "legs",
+    "boom",
+    "crane-cab",
+    "cab",
+    "lights",
+    "load",
+    "grille",
+    "hook",
+    "mirrors"
+   ],
+   "moves": "it lifts the beam, swings it round and lowers it",
+   "forms": {
+    "drawing": {
+     "file": "4b0fe09e0047d0ef.svg",
+     "width": 786,
+     "height": 819
+    },
+    "moving": {
+     "file": "50de529dd3dd703a.svg",
+     "width": 808,
+     "height": 841
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/crane-truck"
+   },
+   "named": "Truck-mounted crane"
   },
   {
    "id": "cow-drawing",
@@ -181,20 +344,21 @@
     "volume"
    ],
    "parts": [
+    "shadow",
     "cube"
    ],
    "forms": {
     "drawing": {
-     "file": "9d07fff4724c1882.svg",
+     "file": "3c8f0845771abddb.svg",
      "width": 575,
      "height": 523
     }
    },
-   "named": "Transparent cube",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cube"
-   }
+   },
+   "named": "Transparent cube"
   },
   {
    "id": "cylinder-drawing",
@@ -217,20 +381,21 @@
     "rolls and stacks"
    ],
    "parts": [
+    "shadow",
     "cylinder"
    ],
    "forms": {
     "drawing": {
-     "file": "9cc419b0cc537e99.svg",
+     "file": "2f2600ef327e5a54.svg",
      "width": 422,
      "height": 527
     }
    },
-   "named": "Glass cylinder",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cylinder"
-   }
+   },
+   "named": "Glass cylinder"
   },
   {
    "id": "dump-truck-drawing",
@@ -254,29 +419,30 @@
     "ramps and tipping"
    ],
    "parts": [
+    "shadow",
     "tailgate",
     "wheels",
     "frame",
     "box",
     "cab",
-    "fenders",
     "hoist",
     "exhaust",
+    "fenders",
     "lights",
     "grille",
     "mirrors"
    ],
-   "moves": "the box comes down and tips up again",
+   "moves": "its box tips up, rocks slide out onto a pile, and the box comes down",
    "forms": {
     "drawing": {
-     "file": "4d94e3d78b5a6bb7.svg",
+     "file": "27cc5d28501cdf13.svg",
      "width": 838,
-     "height": 661
+     "height": 662
     },
     "moving": {
-     "file": "8ba35f87502a2874.svg",
-     "width": 838,
-     "height": 661
+     "file": "8bedd753c75753bc.svg",
+     "width": 864,
+     "height": 690
     }
    },
    "named": "Dump truck",
@@ -356,6 +522,7 @@
     "tracks and wheels"
    ],
    "parts": [
+    "shadow",
     "undercarriage",
     "tracks",
     "counterweight",
@@ -367,24 +534,139 @@
     "bucket",
     "load"
    ],
-   "moves": "the arm lifts its load, reaches out and comes back",
+   "moves": "it digs into a heap of earth, lifts a full bucket, tips it out and goes back",
    "forms": {
     "drawing": {
-     "file": "7884b8007a8909eb.svg",
+     "file": "11366a0d8ef5b40e.svg",
      "width": 1020,
-     "height": 815
+     "height": 745
     },
     "moving": {
-     "file": "dfd4d2a96fa18d5d.svg",
-     "width": 1020,
-     "height": 815
+     "file": "ebd3252cddc0aab5.svg",
+     "width": 1363,
+     "height": 952
     }
    },
-   "named": "Hydraulic excavator",
+   "named": "Crawler excavator",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/excavator"
    }
+  },
+  {
+   "id": "fire-truck-drawing",
+   "words": [
+    "fire truck",
+    "fire engine",
+    "ladder truck"
+   ],
+   "emoji": [
+    "🚒"
+   ],
+   "subject": "a red fire engine with a long ladder raised and red and blue lamps, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "firefighters ride it and climb its long ladder",
+    "stand_in": "🚒"
+   },
+   "about": "A red cab with a white roof, lockers with roller shutters, a panel of dials for the pump, and a two-part ladder on a turntable that rises and reaches out.",
+   "kind": "vehicle",
+   "shows": [
+    "community helpers",
+    "fire safety",
+    "high and low",
+    "long and short",
+    "vehicle parts"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "body",
+    "beacons",
+    "ladder-base",
+    "ladder",
+    "cab",
+    "lights",
+    "grille",
+    "mirrors"
+   ],
+   "moves": "its ladder rises and reaches out, and its lamps flash",
+   "forms": {
+    "drawing": {
+     "file": "bfb675b67179fb6f.svg",
+     "width": 707,
+     "height": 893
+    },
+    "moving": {
+     "file": "dc01049f96bb2f17.svg",
+     "width": 707,
+     "height": 907
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fire-truck"
+   },
+   "named": "Aerial ladder fire truck"
+  },
+  {
+   "id": "freight-train-drawing",
+   "words": [
+    "freight train",
+    "train"
+   ],
+   "emoji": [],
+   "subject": "a blue and yellow freight train on its track: a locomotive pulling a coal wagon, a boxcar, a tank wagon and containers, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it pulls a long line of wagons along the rails",
+    "stand_in": "🚂"
+   },
+   "about": "A diesel locomotive in front pulls four different wagons coupled in a row. Each wagon carries its own kind of load.",
+   "kind": "vehicle",
+   "shows": [
+    "trains",
+    "railway",
+    "order: first, next, last",
+    "counting wagons",
+    "pulling",
+    "near and far"
+   ],
+   "parts": [
+    "shadow",
+    "track",
+    "wheels",
+    "trucks",
+    "frame",
+    "containers",
+    "tank-wagon",
+    "boxcar",
+    "coal-wagon",
+    "fuel-tank",
+    "handrails",
+    "hood",
+    "cab",
+    "nose",
+    "lights"
+   ],
+   "moves": "it rolls along its track",
+   "forms": {
+    "drawing": {
+     "file": "5de39e44ae3b1bcc.svg",
+     "width": 2389,
+     "height": 881
+    },
+    "moving": {
+     "file": "98ba54ead684c308.svg",
+     "width": 2389,
+     "height": 881
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
+   },
+   "named": "Freight train"
   },
   {
    "id": "hammer-drawing",
@@ -409,22 +691,23 @@
     "metal and wood"
    ],
    "parts": [
-    "grip",
+    "shadow",
+    "head",
     "handle",
-    "head"
+    "grip"
    ],
    "forms": {
     "drawing": {
-     "file": "0c35aebb6ce49e89.svg",
-     "width": 432,
-     "height": 559
+     "file": "f22f9d5736c5c7dd.svg",
+     "width": 356,
+     "height": 602
     }
    },
-   "named": "Claw hammer",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/hammer"
-   }
+   },
+   "named": "Claw hammer"
   },
   {
    "id": "hen-drawing",
@@ -546,6 +829,7 @@
     "vehicle parts"
    ],
    "parts": [
+    "shadow",
     "track",
     "frame",
     "wheels",
@@ -559,16 +843,67 @@
    ],
    "forms": {
     "drawing": {
-     "file": "10b10622bbc3d000.svg",
+     "file": "ace6ae2cc81491c6.svg",
      "width": 1322,
      "height": 529
     }
    },
-   "named": "Diesel locomotive",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/locomotive"
-   }
+   },
+   "named": "Diesel locomotive"
+  },
+  {
+   "id": "school-bus-drawing",
+   "words": [
+    "school bus",
+    "bus"
+   ],
+   "emoji": [],
+   "subject": "a yellow school bus with a red stop sign on its side, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it is yellow and takes children to class",
+    "stand_in": "🚌"
+   },
+   "about": "A yellow hood and long yellow body with black stripes and a row of windows. A red stop sign swings out from the side and red lamps flash when children get on.",
+   "kind": "vehicle",
+   "shows": [
+    "going to school",
+    "community helpers",
+    "road safety",
+    "vehicle parts",
+    "counting windows"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "wheels",
+    "frame",
+    "mirrors",
+    "stop-sign",
+    "hood",
+    "lights"
+   ],
+   "moves": "its stop sign swings out and back, and its lamps flash",
+   "forms": {
+    "drawing": {
+     "file": "58c4a0b15a5f0018.svg",
+     "width": 756,
+     "height": 348
+    },
+    "moving": {
+     "file": "fbcc8a08c5f3342b.svg",
+     "width": 756,
+     "height": 348
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/school-bus"
+   },
+   "named": "School bus"
   },
   {
    "id": "pig-drawing",
@@ -687,21 +1022,128 @@
     "letters S, T, O, P"
    ],
    "parts": [
+    "shadow",
     "post",
     "sign"
    ],
    "forms": {
     "drawing": {
-     "file": "9fab93e08ed880ab.svg",
+     "file": "6094e67b85d5195d.svg",
      "width": 534,
      "height": 791
     }
    },
-   "named": "Stop sign",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/stop-sign"
-   }
+   },
+   "named": "Stop sign"
+  },
+  {
+   "id": "tractor-drawing",
+   "words": [
+    "tractor"
+   ],
+   "emoji": [
+    "🚜"
+   ],
+   "subject": "a red farm tractor with large back wheels, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "a farmer drives it across the field",
+    "stand_in": "🚜"
+   },
+   "about": "A long red hood, an upright exhaust pipe, a glass cab, and field tyres with deep bars. The back wheels are much bigger than the front ones.",
+   "kind": "vehicle",
+   "shows": [
+    "farm",
+    "big and small",
+    "wheels",
+    "vehicle parts",
+    "growing food"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "frame",
+    "cab",
+    "fenders",
+    "hood"
+   ],
+   "moves": "its wheels turn as it drives",
+   "forms": {
+    "drawing": {
+     "file": "c00cf8ab4eaa0c30.svg",
+     "width": 696,
+     "height": 532
+    },
+    "moving": {
+     "file": "8354b9e7ef3330ab.svg",
+     "width": 697,
+     "height": 532
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tractor"
+   },
+   "named": "Farm tractor"
+  },
+  {
+   "id": "trash-truck-drawing",
+   "words": [
+    "trash truck",
+    "garbage truck"
+   ],
+   "emoji": [],
+   "subject": "a green and white front loading trash truck lifting a blue dumpster on its yellow arms, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it picks up big bins and empties them",
+    "stand_in": "🗑️"
+   },
+   "about": "A flat white cab, a big green body with an open hopper, and two long steel arms. The arms carry a dumpster up over the cab and turn it over so the trash falls into the hopper.",
+   "kind": "vehicle",
+   "shows": [
+    "community helpers",
+    "trash and recycling",
+    "up and down",
+    "vehicle parts",
+    "lifting"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "body",
+    "frame",
+    "arms",
+    "hopper",
+    "cab",
+    "forks",
+    "dumpster",
+    "lid",
+    "lights",
+    "grille",
+    "mirrors"
+   ],
+   "moves": "the arms lift the dumpster over the cab, empty it and set it down",
+   "forms": {
+    "drawing": {
+     "file": "f1bd8a502fd25591.svg",
+     "width": 697,
+     "height": 524
+    },
+    "moving": {
+     "file": "e22d0cd05c5940d3.svg",
+     "width": 846,
+     "height": 627
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/trash-truck"
+   },
+   "named": "Front-loading garbage truck"
   },
   {
    "id": "trout-drawing",
@@ -745,11 +1187,62 @@
      "height": 319
     }
    },
+   "named": "Rainbow trout",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trout"
+   }
+  },
+  {
+   "id": "wheel-loader-drawing",
+   "words": [
+    "wheel loader",
+    "front loader"
+   ],
+   "emoji": [],
+   "subject": "a yellow wheel loader holding a bucket of gravel up high beside a gravel heap, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it scoops up gravel in a big bucket and lifts it high",
+    "stand_in": "🚜"
    },
-   "named": "Rainbow trout"
+   "about": "Four huge tyres, a cab, and two lifting arms that carry a wide toothed bucket. It scoops gravel, lifts it and tips it out.",
+   "kind": "machine",
+   "shows": [
+    "scooping and lifting",
+    "construction site",
+    "machine parts",
+    "up and down",
+    "full and empty"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "body",
+    "cab",
+    "arm",
+    "bucket",
+    "pile",
+    "gravel"
+   ],
+   "moves": "it scoops gravel, lifts it high and tips it out",
+   "forms": {
+    "drawing": {
+     "file": "80d0b345d2b6e85a.svg",
+     "width": 848,
+     "height": 524
+    },
+    "moving": {
+     "file": "f40acf8f7498bc29.svg",
+     "width": 848,
+     "height": 566
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wheel-loader"
+   },
+   "named": "Wheel loader"
   }
  ]
 }

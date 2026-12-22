@@ -107,5 +107,5 @@ def test_the_drawn_library_is_whole_and_safe():
     for name in files:
         svg = (folder / name).read_text(encoding="utf-8")
         assert re.fullmatch(r"[0-9a-f]{16}\.svg", name)
-        assert not re.search(r"<script|<image|<foreignObject|\son\w+=|(?:href|src)=|url\((?!#)", svg, re.I)
+        assert not re.search(r"<script|<image|<foreignObject|\son\w+=|(?:href|src)=(?!\x22#)|url\((?!#)", svg, re.I)
         assert ("@keyframes" in svg) == ("prefers-reduced-motion" in svg)

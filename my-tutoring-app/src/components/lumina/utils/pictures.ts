@@ -14,7 +14,10 @@
  */
 import { useEffect, useState } from 'react';
 
-/** `moving` is a drawing that animates by itself. It is never chosen here: an activity asks for it when the motion is the lesson. */
+/**
+ * `moving` is a drawing that animates by itself. A set shows drawings still, so a child can think; `LuminaPicture` lets one move
+ * once its question is done (`moves`). An activity asks for `moving` itself only when the motion is the lesson.
+ */
 export type PictureForm = 'photo' | 'cutout' | 'drawing' | 'moving';
 interface PictureFile { path: string; width: number; height: number }
 export type StoredPicture = { id: string } & Partial<Record<PictureForm, PictureFile>>;
@@ -26,7 +29,9 @@ export interface PictureWord { word: string; emoji?: string; picture?: StoredPic
 export type PictureSet =
   | { state: 'waiting' }
   | { state: 'emoji' }
-  | { state: 'pictures'; formOf: (word: string) => PictureForm; srcOf: (word: string) => string };
+  | { state: 'pictures'; formOf: (word: string) => PictureForm; srcOf: (word: string) => string;
+      /** The moving form of a drawing on show, when there is one. */
+      movingOf?: (word: string) => string | undefined };
 
 const WAIT_MS = 900;
 const WRITTEN_FOR_WAIT_MS = 6000;
@@ -84,16 +89,16 @@ const FORMS: Record<PictureForm, readonly PictureForm[]> = {
 };
 
 /** The pictures for one set of cards, already loaded, or null. */
-export async function findPictureSet(words: PictureWord[], prefer: PictureForm, activity = ''): Promise<Map<string, { form: PictureForm; src: string }> | null> {
+export async function findPictureSet(words: PictureWord[], prefer: PictureForm, activity = ''): Promise<Map<string, { form: PictureForm; src: string; moving?: string }> | null> {
   const pictures = await Promise.all(words.map(w => findPicture(w, activity)));
   // Two words with the same picture could not be told apart.
   if (!words.length || new Set(pictures.map(p => p?.id)).size !== new Set(words.map(w => w.word.trim().toLowerCase())).size) return null;
   const forAll = FORMS[prefer].find(form => pictures.every(p => p?.[form]));
-  const shown = new Map<string, { form: PictureForm; src: string }>();
+  const shown = new Map<string, { form: PictureForm; src: string; moving?: string }>();
   for (let i = 0; i < words.length; i++) {
     const picture = pictures[i], form = forAll ?? PHOTOGRAPHED.find(f => picture?.[f]);
     if (!picture || !form) return null;
-    shown.set(words[i].word, { form, src: API + picture[form]!.path });
+    shown.set(words[i].word, { form, src: API + picture[form]!.path, ...(form === 'drawing' && picture.moving ? { moving: API + picture.moving.path } : {}) });
   }
   return (await Promise.all(Array.from(shown.values(), s => loaded(s.src)))).every(Boolean) ? shown : null;
 }
@@ -108,7 +113,7 @@ export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo
     const settle = (set: PictureSet) => { if (open) { open = false; setShown({ key, set }); } };
     const timer = setTimeout(() => settle({ state: 'emoji' }), words.some(w => w.picture) ? WRITTEN_FOR_WAIT_MS : WAIT_MS);
     findPictureSet(words, prefer, activity).then(
-      found => settle(found ? { state: 'pictures', formOf: w => found.get(w)?.form ?? prefer, srcOf: w => found.get(w)?.src ?? '' } : { state: 'emoji' }),
+      found => settle(found ? { state: 'pictures', formOf: w => found.get(w)?.form ?? prefer, srcOf: w => found.get(w)?.src ?? '', movingOf: w => found.get(w)?.moving } : { state: 'emoji' }),
       () => settle({ state: 'emoji' }));
     return () => { open = false; clearTimeout(timer); };
     // `key` names the words and the form.

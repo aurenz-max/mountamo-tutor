@@ -237,7 +237,7 @@ export async function drawLiving(file) {
     w.on('message', ({ i, shot }) => { shots[i] = shot; give(); }); w.on('error', fail); give();
   })));
   const base = Object.keys(spec.mats).indexOf(spec.base), still = trace([shots[0]], { step: 0.022, tol: 0.22, base, box: rest, mats: spec.mats }), moving = n && trace(shots.slice(1).map(q => joined(q, spec.mats)), { step: spec.step ?? 0.05, tol: 0.45, least: 12, base, box, q: 1, mats: spec.mats, skip: 0.012 });
-  return { width: rest[2], height: rest[3], svg: toSvg(still, rest), moving: moving ? toSvg(moving, box, { ...spec.motion, q: 1 }) : null, room: { width: box[2], height: box[3] } };
+  return { width: rest[2], height: rest[3], svg: toSvg(still, rest), moving: moving ? { svg: toSvg(moving, box, { ...spec.motion, q: 1 }), width: box[2], height: box[3] } : null };
 }
 
 if (workerData?.living) {
