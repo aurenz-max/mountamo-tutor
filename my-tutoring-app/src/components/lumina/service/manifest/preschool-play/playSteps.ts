@@ -10,7 +10,7 @@
 
 export type NumberStep =
   | 'see-small' | 'one-for-each' | 'count-things' | 'how-many' | 'give-n'
-  | 'none-and-one' | 'compare' | 'count-out' | 'same-as';
+  | 'none-and-one' | 'compare' | 'count-out' | 'same-as' | 'in-and-out';
 
 export interface NumberRung {
   /** What the child can do, in plain words. */
@@ -27,6 +27,7 @@ export const NUMBER_LADDER: Record<NumberStep, NumberRung> = {
   'count-things': { does: 'touch each thing once while saying the counting words, up to three', after: 'see-small', review: 'count-the-chicks' },
   'how-many': { does: 'know the last number counted is how many there are', after: 'count-things', review: 'count-the-chicks' },
   'give-n': { does: 'give one, two or three when asked for that many', after: 'how-many', review: 'how-many-bugs' },
+  'in-and-out': { does: 'tell how many after one or two come or go, up to three, without seeing them', after: 'give-n', review: 'how-many-bugs' },
   'none-and-one': { does: 'tell none from one', after: 'see-small' },
   'compare': { does: 'tell which group has more, even when size or spacing tricks the eye', after: 'how-many', review: 'how-many-bugs' },
   'count-out': { does: 'count out up to five and stop, then count on from some already there', after: 'give-n', review: 'feed-the-hippo' },
@@ -40,6 +41,7 @@ export const CANVAS_NUMBER: Record<string, NumberStep> = {
   'count-the-chicks': 'count-things',
   'how-many-bugs': 'how-many',
   'feed-the-hippo': 'give-n',
+  'in-the-tent': 'in-and-out',
   'all-gone': 'none-and-one',
   'who-has-more': 'compare', 'more-fish': 'compare',
   'digger-scoops': 'count-out', 'carrots-for-rabbit': 'count-out', 'fuel-the-rocket': 'count-out', 'fill-the-dump-truck': 'count-out',
