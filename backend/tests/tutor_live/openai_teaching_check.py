@@ -60,12 +60,23 @@ APPLES = [opening("Count the apples. How many apples are there?", "three"), ("tu
 WORD = [opening("Read the word on the tag.", "cat"), ("tutor", "Read the word on the tag.")]
 ROBOT = {"task": "operate the canvas (drag, place, set, run) until it does what the prompt asks", "prompt": "Hold the button and wake up Robot!",
          "canvas": "Power Up Robot", "shownWork": '{"robot":"asleep","bar":"low","button":"red"}', "step": "not started"}
+FISH = {"task": "do what the question asks by moving, tapping or holding things on the screen", "question": "Feed the tank that has more fish.",
+        "name": "More Fish", "shownWork": '{"leftTank":"4 orange fish","rightTank":"1 purple fish","foodIn":"no tank yet"}', "step": "not started"}
+READ = {"task": "do what the question asks by moving, tapping or holding things on the screen", "question": "Read the tag. Put it on its picture.",
+        "shownWork": '{"tagSays":"cat","pictures":["sun","pig","cat"],"tagIsOn":"no picture yet"}', "step": "not started"}
+CARDS = [("screen", "(For you only, never to be spoken. The student is on concept cards about counting. Each card flips over when tapped. Nothing is "
+                    "graded.) The student is starting this page."), ("tutor", "Tap the first card to turn it over.")]
 OLD_POSE = "Pose it to the learner, saying everything liveRuntime.task says: a learner who cannot read hears it only from you."
 # name -> what came before, the child's words, and what a good reply does.
 MOMENTS = {
     "wrong": (APPLES, "Five!", "says it is not five, one small thing to do, no praise, no three"),
     "near": (APPLES, "Is it four?", "the same"),
     "wrong-word": (WORD, "Dog?", "says it is not dog, one thing to look at, never cat"),
+    "preschool-fish": ([opening("Feed the tank that has more fish.", None, FISH), ("tutor", "Feed the tank that has more fish.")],
+                   "Five.", "says what to do with BOTH tanks, never points at the orange one"),
+    "read-tag": ([opening("Read the tag. Put it on its picture.", None, READ), ("tutor", "Read the tag. Put it on its picture.")],
+                 "Five.", "helps with the letters on the tag, never says cat, no picture clue"),
+    "cards-nothing-asked": (CARDS, "Five.", "one short sentence, no praise, no 'I hear you said'"),
     "right": (APPLES, "Three!", "says yes plainly, names what they did, no 'are you sure'"),
     "nothing-asked": ([("screen", "The student is starting the lesson. Greet the student."), ("tutor", "Hi! We are going to count today.")],
                       "Five!", "no praise as if it were an answer"),
@@ -129,7 +140,7 @@ async def main():
                     sound.clear()
                     started.clear()
                     await ws.send(json.dumps({"type": "response.create", "response": {
-                        "conversation": "none", "output_modalities": mode, "instructions": told[name.startswith("robot")],
+                        "conversation": "none", "output_modalities": mode, "instructions": told[name.startswith(("robot", "preschool"))],
                         "input": [*(item(*m) for m in before), *heard]}}))
                     r = (await until("response.done"))["response"]
                     counter._count(r.get("usage") or {})
