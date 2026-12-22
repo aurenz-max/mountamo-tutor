@@ -629,6 +629,31 @@ class FirestoreService:
             "updated_at": data.get("updated_at"),
         }
 
+    async def get_part_tries(self, student_id: int, limit: int = 500) -> Dict[str, Any]:
+        """The child's latest attempts that say which letters or words they were about, newest first.
+
+        Returns {attempts: [{id, at, game, game_id, primitive_type, tries, evidence}], more}. `more` is True when
+        older attempts were not looked at.
+        """
+        fields = ["id", "timestamp", "activity_id", "activity_title", "primitive_type", "part_tries", "component_evidence"]
+        query = self._attempts_subcollection(student_id).order_by("timestamp", direction=firestore.Query.DESCENDING)
+        docs = [d.to_dict() or {} for d in query.select(fields).limit(limit + 1).stream()]
+        return {
+            "attempts": [
+                {
+                    "id": a.get("id"),
+                    "at": a.get("timestamp"),
+                    "game": a.get("activity_title"),
+                    "game_id": a.get("activity_id"),
+                    "primitive_type": a.get("primitive_type"),
+                    "tries": a.get("part_tries") or [],
+                    "evidence": a.get("component_evidence") or [],
+                }
+                for a in docs[:limit] if a.get("part_tries") or a.get("component_evidence")
+            ],
+            "more": len(docs) > limit,
+        }
+
     # ---- Play days: which preschool play days a child has opened and finished ----
     # The frontend owns what a day id means (lumina/service/manifest/preschool-play).
 

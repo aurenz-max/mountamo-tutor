@@ -24,7 +24,7 @@ from ..services.universal_validator import UniversalValidator
 from ..shared.question_types import Question, QuestionEvaluation
 
 from .learner_model.service import first_try_from_response
-from .component_mastery import clean_component_evidence
+from .component_mastery import clean_component_evidence, clean_part_tries
 
 
 def activity_of(problem: Optional[Dict[str, Any]]) -> Optional[Dict[str, str]]:
@@ -671,6 +671,7 @@ class SubmissionService:
             first_try=first_try_from_response(primitive_response),
             grade=(ctx.grade_level if ctx else None) or None,
             component_evidence=clean_component_evidence(primitive_response.get('component_evidence')),
+            part_tries=clean_part_tries((primitive_response.get('metrics') or {}).get('letterTries')),
             activity=activity,
         )
 
@@ -898,6 +899,7 @@ class SubmissionService:
         first_try: Optional[list] = None,
         grade: Optional[str] = None,
         component_evidence: Optional[list] = None,
+        part_tries: Optional[list] = None,
         activity: Optional[Dict[str, str]] = None,
     ) -> dict:
         """Update student competency and return result"""
@@ -923,6 +925,7 @@ class SubmissionService:
                 first_try=first_try,
                 grade=grade,
                 component_evidence=component_evidence,
+                part_tries=part_tries,
                 activity=activity,
             )
         except Exception as e:
