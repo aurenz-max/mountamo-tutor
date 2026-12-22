@@ -1,0 +1,267 @@
+{
+  "id": "first-letter",
+  "title": "First Letter",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "preschool to grade 1",
+    "objective": "Hear the first sound of a picture's name and put the letter for it on the mat."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "One place on the mat: the child adds only the first letter. A picture's name is matched from its start, so the goal reads the letter.",
+    "Two letters to choose from, then three. In problem 3 the last sound of the word is there too, and in problem 4 a letter whose sound is made in the same place (t for d)."
+  ],
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a letter stands for the first sound",
+    "summary": "Tap a picture to hear its name, then drag the letter for its first sound onto a one-place mat, choosing from two, then three letters. The first step of the word ladder toward building words."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "sun"
+          ]
+        },
+        "letters": "sm",
+        "frame": "_"
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "Put the first letter of the picture on the mat.",
+      "goal": "The mat reads s.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-m",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Takes the other letter: the first sound not yet linked to its letter.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "map"
+          ]
+        },
+        "letters": "sm",
+        "frame": "_"
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "Put the first letter of this picture on the mat.",
+      "goal": "The mat reads m.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-m",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Takes the letter from the last picture: answers the last problem again.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "pin"
+          ]
+        },
+        "letters": "tpn",
+        "frame": "_"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "What letter does this picture start with? Put it on the mat.",
+      "goal": "The mat reads p.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Takes n, the last sound of pin, for its first.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "tempting"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "tp"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-p",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-t",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "dog"
+          ]
+        },
+        "letters": "pdt",
+        "frame": "_"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Find the first letter of this picture and put it on the mat.",
+      "goal": "The mat reads d.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Takes t for d: the two sounds are made the same way in the mouth.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "tempting"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "pd"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-d",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-p",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

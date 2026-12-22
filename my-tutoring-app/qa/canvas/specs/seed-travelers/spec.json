@@ -1,0 +1,222 @@
+{
+ "id": "seed-travelers",
+ "title": "Seed Travelers",
+ "request": {
+  "topic": "Seed dispersal: how wind, water and animals carry seeds away from the parent plant",
+  "grade": "grade 2",
+  "objective": "Move seeds out of the shade of their parent tree to a sunny field by handing each to the wind, a stream, a dog or a bird, matching how the seed is shaped to how it travels."
+ },
+ "from": "written by Claude Code (no model call) for Chris's young-learner biology series, USER 2026-12-17; drawn on the shared art kit (Art.Scene meadow)",
+ "program": "program.tsx",
+ "polish": [
+  "Seeds start in the deep shade under their parent tree, and the sunny field is across a stream, so the reason seeds travel is on screen.",
+  "One rule: a traveller carries only seeds shaped for it (fluff and wings for the wind, a floating husk for the stream, hooks for fur, a berry for a bird). A seed given to the wrong one shakes and falls back into the shade, and the scene says why (too heavy for the wind, sank, slid off the fur), so the tutor can talk about the shape.",
+  "Seeds that arrive pop up as sprouts in the field with the seed beside them, so the end screen shows which seed went how.",
+  "Each miss is a real idea: water carries everything, the wind carries every seed, any seed sticks to an animal."
+ ],
+ "serves": {
+  "grades": [
+   "2"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "a seed's shape decides how it travels",
+  "summary": "Hand seeds lying in the shade of their parent tree to the wind, a stream, a dog or a bird to carry them to a sunny field: a dandelion to the wind, a burr to the dog's fur, a coconut to the stream, a berry to the bird, and say which carries a burr. Seed dispersal and seed shape, for grade 2."
+ },
+ "problems": [
+  {
+   "params": {
+    "seeds": [
+     "dandelion"
+    ],
+    "movers": [
+     "wind",
+     "stream"
+    ]
+   },
+   "ask": "This dandelion seed can't grow in the shade. Help it get to the sunny field.",
+   "goal": "The dandelion seed went with the wind and sprouted in the field.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#wind",
+     "shot": "sprouted"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#stream"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "seeds": [
+     "burr",
+     "maple"
+    ],
+    "movers": [
+     "wind",
+     "dog"
+    ]
+   },
+   "ask": "Help both seeds travel to the sunny field.",
+   "goal": "The burr went in the dog's fur and the maple seed with the wind; both sprouted.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#dog"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-1",
+     "to": "#wind",
+     "shot": "both"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#wind"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-1",
+     "to": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "seeds": [
+     "coconut",
+     "berry",
+     "dandelion"
+    ],
+    "movers": [
+     "wind",
+     "stream",
+     "bird"
+    ]
+   },
+   "ask": "Three seeds, three ways to travel. Get every seed to the field.",
+   "goal": "The coconut floated down the stream, the bird took the berry, the wind took the dandelion; all three sprouted.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#stream"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-1",
+     "to": "#bird"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-2",
+     "to": "#wind",
+     "shot": "all"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#wind"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-1",
+     "to": "#wind"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-2",
+     "to": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "seeds": [
+     "burr",
+     "coconut"
+    ],
+    "movers": [
+     "wind",
+     "stream",
+     "dog"
+    ],
+    "say": true
+   },
+   "ask": "Which will carry the burr: the wind, the stream or the dog? Then get both seeds to the field.",
+   "goal": "The burr went in the dog's fur and the coconut down the stream; both sprouted.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#dog"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-1",
+     "to": "#stream",
+     "shot": "both"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#seed-0",
+     "to": "#wind"
+    },
+    {
+     "do": "drag",
+     "target": "#seed-1",
+     "to": "#stream"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  }
+ ]
+}

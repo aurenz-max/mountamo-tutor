@@ -9,8 +9,11 @@ import { useStudent } from '../contexts/StudentContext';
 import { analyticsApi } from '@/lib/studentAnalyticsAPI';
 import type { GenerateOptions } from '../hooks/useExhibitSession';
 import { PLAY_DAYS, getPlayDay, playDayNumber } from '../service/manifest/preschool-play/playDays';
-import { loadPlayLog, todaysPlayDay, type PlayLog } from '../service/manifest/preschool-play/playDayProgress';
+import { loadPlayLog, nextSession, todaysPlayDay, type PlayLog } from '../service/manifest/preschool-play/playDayProgress';
+import { PLAY_TRACKS, sessionsOf } from '../service/manifest/preschool-play/playSessions';
 import { PlayPanel } from './PlayPanel';
+import { PlayNotes } from './PlayNoteCard';
+import { WhoIsPlaying } from './WhoIsPlaying';
 import { maxObjectivesForGrade } from '../service/curator-brief/objectiveBudget';
 
 // ── Cycling word animator ──────────────────────────────────────────────
@@ -191,7 +194,7 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
 
   // Recommended fill (Lesson Entry Contract fill mode #3): the IRT selector
   // pre-populates the same tray the student fills by hand.
-  const { studentId, isAnonymous, ready: studentReady } = useStudent();
+  const { studentId, isAnonymous, ready: studentReady, child, childReady } = useStudent();
   // Preschool: the play days this child has had, and so today's.
   const [playLog, setPlayLog] = useState<PlayLog | null>(null);
   const isPreschool = gradeLevel === 'preschool' || gradeLevel === 'toddler';
@@ -201,7 +204,10 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
     if (isPreschool && studentReady) void loadPlayLog(studentId).then(log => { if (!cancelled) setPlayLog(log); });
     return () => { cancelled = true; };
   }, [isPreschool, studentReady, studentId]);
-  const playDay = playLog ? todaysPlayDay(playLog) : null;
+  // The first day depends on the level the child starts at, so it waits for the child to be known.
+  const playDay = playLog && (child || childReady) ? todaysPlayDay(playLog, undefined, child?.play_start) : null;
+  // Today's next session: the first of the day's three not played yet.
+  const playSession = playLog && playDay ? nextSession(playLog, playDay) : undefined;
   const handlePlay = useCallback((playDayId: string) => {
     const day = getPlayDay(playDayId);
     if (day) onGenerate({ topic: day.title, gradeLevel: 'preschool', sessionShape: 'play', playDayId });
@@ -358,18 +364,23 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
             </div>
           </div>
 
+          {isPreschool && <WhoIsPlaying />}
+
           {/* Preschool: one press starts today's play day, with nothing to read or type */}
           {playDay && (
             <div className="space-y-2">
               <button
                 type="button"
-                onClick={() => handlePlay(playDay.id)}
+                onClick={() => handlePlay(playSession?.id ?? playDay.id)}
                 className="inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 px-10 py-6 text-2xl font-bold text-slate-900 shadow-2xl shadow-orange-500/30 transition-transform hover:scale-105 active:scale-95"
               >
                 <span aria-hidden="true">{playDay.emoji}</span>
                 Play today: {playDay.title}
               </button>
-              <p className="text-sm text-slate-500">Day {playDayNumber(playDay)} of {PLAY_DAYS.length}</p>
+              <p className="text-sm text-slate-500">
+                {playSession && <>{PLAY_TRACKS[playSession.track].emoji} {PLAY_TRACKS[playSession.track].label}, session {sessionsOf(playDay).indexOf(playSession) + 1} of {sessionsOf(playDay).length} · </>}
+                Day {playDayNumber(playDay)} of {PLAY_DAYS.length}
+              </p>
             </div>
           )}
 
@@ -431,6 +442,8 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
             {sessionRibbon}
           </div>
         )}
+
+        {isPreschool && studentReady && <PlayNotes studentId={studentId} show={1} heading="Last time" />}
 
         {playLog && playDay && <PlayPanel log={playLog} todayId={playDay.id} onPlay={handlePlay} />}
 

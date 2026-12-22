@@ -5,12 +5,13 @@
  */
 import { authApi } from '@/lib/authApiClient';
 import { PLAY_DAYS, type PlayDay } from './playDays';
-import { PLAY_CANVASES } from './playCanvases';
+import { PLAY_CANVASES, type PlayTier } from './playCanvases';
+import { getPlaySession, sessionsOf, type PlaySession } from './playSessions';
 import type { PlayCanvasResult, PlayResults } from './playSets';
 import type { AgentCanvasMetrics, PrimitiveEvaluationResult } from '../../../evaluation/types';
 
 export interface PlayDayRecord { started_on?: string; finished_on?: string }
-/** Keyed by play day id. Dates are the child's local calendar days, YYYY-MM-DD. */
+/** Keyed by play day id, and by session id for each session of a day (`playSessions.ts`). Dates are the child's local calendar days, YYYY-MM-DD. */
 export type PlayLog = Record<string, PlayDayRecord>;
 
 const key = (studentId: string) => `lumina-play-days:${studentId}`;
@@ -24,12 +25,14 @@ const lastPlayed = (r?: PlayDayRecord): string => [r?.started_on ?? '', r?.finis
 
 /**
  * The first day the child has not had. A day opened today and left is offered again today; from tomorrow it counts as
- * had, so there is something new. When every day has been had, the one played longest ago comes round.
+ * had, so there is something new. When every day has been had, the one played longest ago comes round. A child who
+ * starts at a level (`start`, chosen by the grown-up) begins on that level's first day; the order after it is the same.
  */
-export function todaysPlayDay(log: PlayLog, today = localDate()): PlayDay {
+export function todaysPlayDay(log: PlayLog, today = localDate(), start?: PlayTier | null): PlayDay {
+  const days = start ? PLAY_DAYS.slice(PLAY_DAYS.findIndex(d => d.tier === start)) : PLAY_DAYS;
   const had = (d: PlayDay) => !!log[d.id]?.finished_on || (!!log[d.id]?.started_on && log[d.id].started_on !== today);
-  return PLAY_DAYS.find(d => !had(d))
-    ?? [...PLAY_DAYS].sort((a, b) => lastPlayed(log[a.id]).localeCompare(lastPlayed(log[b.id])))[0];
+  return days.find(d => !had(d))
+    ?? [...days].sort((a, b) => lastPlayed(log[a.id]).localeCompare(lastPlayed(log[b.id])))[0];
 }
 
 /** Finished days, the latest first. */
@@ -54,6 +57,28 @@ export function mergeLogs(a: PlayLog, b: PlayLog): PlayLog {
     finished_on: later(a[id]?.finished_on, b[id]?.finished_on),
   }]));
 }
+
+/**
+ * A day is started when any of its sessions is, and finished when all of them are: the day's own record says so too,
+ * so a log saved before sessions existed still reads the same.
+ */
+export function rollUpSessions(log: PlayLog): PlayLog {
+  const out: PlayLog = { ...log };
+  for (const day of PLAY_DAYS) {
+    const sessions = sessionsOf(day).map(s => log[s.id]);
+    if (!sessions.some(Boolean)) continue;
+    const started = sessions.map(r => r?.started_on).filter((d): d is string => !!d).sort()[0];
+    const finished = sessions.every(r => r?.finished_on) ? sessions.map(r => r!.finished_on!).sort().at(-1) : undefined;
+    out[day.id] = { started_on: later(out[day.id]?.started_on, started), finished_on: later(out[day.id]?.finished_on, finished) };
+  }
+  return out;
+}
+
+/** The session to play next on a day: the first one not finished, or the first when all are. */
+export const nextSession = (log: PlayLog, day: PlayDay): PlaySession | undefined => {
+  const sessions = sessionsOf(day);
+  return sessions.find(s => !log[s.id]?.finished_on) ?? sessions[0];
+};
 
 export async function loadPlayLog(studentId: string): Promise<PlayLog> {
   return (await loadPlayProgress(studentId)).days;
@@ -82,9 +107,9 @@ export async function loadPlayProgress(studentId: string): Promise<{ days: PlayL
   const local = readLocal(studentId), localResults = readLocalResults(studentId);
   try {
     const { days, canvases } = await authApi.get<{ days: PlayLog; canvases?: PlayResults }>(endpoint(studentId));
-    return { days: mergeLogs(local, days ?? {}), canvases: mergeResults(localResults, canvases ?? {}) };
+    return { days: rollUpSessions(mergeLogs(local, days ?? {})), canvases: mergeResults(localResults, canvases ?? {}) };
   } catch {
-    return { days: local, canvases: localResults };
+    return { days: rollUpSessions(local), canvases: localResults };
   }
 }
 
@@ -105,10 +130,7 @@ export async function recordPlayCanvas(studentId: string, canvasId: string, resu
   }
 }
 
-/** Save that a play day was opened or finished. One canvas played on its own is not a day and is not saved. */
-export async function recordPlayDay(studentId: string, dayId: string, event: 'started' | 'finished'): Promise<void> {
-  if (!PLAY_DAYS.some(d => d.id === dayId)) return;
-  const date = localDate();
+async function saveDayEvent(studentId: string, dayId: string, event: 'started' | 'finished', date: string): Promise<void> {
   try {
     const log = readLocal(studentId);
     window.localStorage.setItem(key(studentId), JSON.stringify({ ...log, [dayId]: { ...log[dayId], [`${event}_on`]: date } }));
@@ -117,6 +139,21 @@ export async function recordPlayDay(studentId: string, dayId: string, event: 'st
     await authApi.post(`${endpoint(studentId)}/${dayId}`, { event, date });
   } catch (e) {
     console.warn('[play] day not saved to the profile; this browser has it', e);
+  }
+}
+
+/**
+ * Save that a play day, or one session of it, was opened or finished. A session also saves its day: started with its
+ * session, finished with its last. One canvas played on its own is not a day and is not saved.
+ */
+export async function recordPlayDay(studentId: string, dayId: string, event: 'started' | 'finished'): Promise<void> {
+  const session = getPlaySession(dayId);
+  if (!session && !PLAY_DAYS.some(d => d.id === dayId)) return;
+  const date = localDate();
+  await saveDayEvent(studentId, dayId, event, date);
+  if (!session) return;
+  if (event === 'started' || rollUpSessions(readLocal(studentId))[session.dayId]?.finished_on === date) {
+    await saveDayEvent(studentId, session.dayId, event, date);
   }
 }
 

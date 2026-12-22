@@ -113,7 +113,13 @@ my-tutoring-app/qa/**/*.html
 !my-tutoring-app/qa/canvas/ladder/ladder.json
 # Exception (2026-11-28): a canvas spec is source, not run output. The CI canvas gate reads it beside program.tsx.
 !my-tutoring-app/qa/canvas/specs/*/spec.json
+!my-tutoring-app/qa/subskill-parts/parts.json
 
 # Daily Gemini spend ledger (spendMeter.ts)
 .gemini-spend/
 backend/tests/tutor_live/replay/
+
+# Database dumps hold student rows; never commit them (this repo is public)
+*.dump
+*_backup*.sql
+*-backup*.sql

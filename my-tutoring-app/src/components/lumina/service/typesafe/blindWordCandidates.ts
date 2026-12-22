@@ -127,11 +127,12 @@ const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').r
  */
 export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { candidates: BlindCandidate[]; setting: string } | null {
   const first = key.answers[0]?.trim().toLowerCase() ?? '';
-  const letter = LETTER_OF_SOUND.get(first);
-  const base = letter ? blindLetterCandidates(letter, 'sound')
+  const letter = key.letterName ? undefined : key.letterSound ?? LETTER_OF_SOUND.get(first);
+  const base = key.letterName ? blindLetterCandidates(key.letterName, 'name')
+    : letter ? blindLetterCandidates(letter, 'sound')
     : WORD.test(first) && first.length >= 2 && first.length <= 12 ? blindWordCandidates(first, misses.length ? misses : undefined)
     : [];
-  const setting = letter ? 'A child looked at one printed letter and said something about it aloud.'
+  const setting = letter || key.letterName ? 'A child looked at one printed letter and said something about it aloud.'
     : base.length ? 'A child said one word aloud.' : 'A child answered a question aloud.';
   const out = new Map(base.filter(c => c.key !== 'said_something_else').map(c => [c.key, c]));
   /** One option per text, in one wording, so no option reads differently from its neighbours. An accepted answer
@@ -142,8 +143,16 @@ export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { ca
     if (had) { if (reading === 'correct') out.set(k, { ...had, reading }); return; }
     out.set(k, { key: k, says: base.length && WORD.test(k) ? `The speaker says the word "${k}".` : `The speaker says "${said.trim()}".`, reading });
   };
+  // A word's first, middle or last sound: its other end is a miss of its own, not just "another sound".
+  if (letter) for (const m of misses) if (m.id === 'first_sound' || m.id === 'last_sound') for (const e of m.examples ?? []) {
+    const had = out.get(`sound_${LETTER_OF_SOUND.get(e.trim().toLowerCase())}`);
+    if (had && had.reading !== 'correct') out.set(had.key, { ...had, reading: m.id });
+  }
   // A letter's own sound forms are already its option; every other accepted answer is one more right option.
-  for (const a of key.answers) if (!(letter && LETTER_OF_SOUND.get(a.trim().toLowerCase()) === letter)) add(a, 'correct');
+  if (!key.letterName) for (const a of key.answers) {
+    const same = LETTER_OF_SOUND.get(a.trim().toLowerCase());
+    if (!(letter && same && soundKey(same) === soundKey(letter))) add(a, 'correct');
+  }
   // The word and letter lists already hold the misses; any other answer is heard among its misses' examples.
   if (!base.length) for (const m of misses) for (const e of m.examples ?? []) add(e, m.id);
   for (const w of key.menu ?? []) add(w, 'other');

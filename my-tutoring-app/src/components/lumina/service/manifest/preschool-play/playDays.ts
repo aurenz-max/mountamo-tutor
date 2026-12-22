@@ -9,8 +9,12 @@
  *   3. a finisher (listening, words, stories, feelings).
  * The middle canvas is always one the child has not met. Days climb from age 3 to ready for kindergarten, and a canvas
  * that comes back has rested at least `REST_DAYS` days. `playDays.test.ts` holds all of this.
+ *
+ * A child plays a day as three sessions, one per track (`playSessions.ts`, USER 2026-12-21): these three canvases go
+ * to the sessions of their tracks, and each session is filled with old friends from its track.
  */
 import { PLAY_CANVASES, type PlayTier } from './playCanvases';
+import { getPlaySession, sessionAsDay, type PlayTrack } from './playSessions';
 
 export interface PlayDay {
   id: string;
@@ -19,6 +23,8 @@ export interface PlayDay {
   title: string;
   tier: PlayTier;
   canvases: readonly string[];
+  /** Set when this is one session of a day (`playSessions.ts`), not the hand-written day. */
+  track?: PlayTrack;
 }
 
 /** How many days later a canvas may come back. */
@@ -55,6 +61,7 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🐠', 'Fishy Friends Day', 'age-3', 'pop-the-balloon', 'same-fish', 'who-needs-it'],
   ['🚀', 'Build a Rocket Day', 'age-3', 'ladybug-spots', 'build-a-rocket', 'tell-puppy'],
   ['🦒', 'Shadow Day', 'age-3', 'hide-by-color', 'shadow-match', 'who-is-sleeping'],
+  ['🌻', 'Grow a Flower Day', 'age-3', 'power-up-robot', 'grow-a-flower', 'boo-boo-bandage'],
   ['🙃', 'Oops Day', 'age-3', 'what-makes-it-jump', 'oops-move-it', 'just-right'],
   ['⛵', 'Water, Road or Sky Day', 'age-3', 'ring-around', 'boat-or-truck', 'how-does-bear-feel'],
   ['🍽️', 'Lunch for Friends Day', 'age-3', 'wipe-the-window', 'lunch-for-friends', 'smell-the-flower'],
@@ -86,22 +93,29 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🖼️', 'Jigsaw Day', 'age-4', 'paint-pots', 'picture-puzzle', 'who-is-sleeping'],
   ['🥕', 'Bunny Maze Day', 'age-4', 'string-the-beads', 'bunny-maze', 'wake-the-puppy'],
   ['🧁', 'Cupcake Day', 'age-4', 'draw-a-face', 'give-the-same', 'bedtime-bear'],
+  ['🧊', 'Ice Pop Day', 'age-4', 'echo-drums', 'ice-pops', 'what-happened'],
   ['🪺', 'Tower to the Nest Day', 'age-4', 'chalk-shapes', 'tower-to-the-nest', 'simon-bear'],
   ['🔠', 'Letter Maker Day', 'age-4', 'sound-boxes', 'letter-maker', 'smell-the-flower'],
   ['✏️', 'Is It Writing Day', 'age-4', 'fence-the-sheep', 'is-it-writing', 'what-could-help'],
   ['🥛', 'Cup Shuffle Day', 'age-4', 'make-a-monster', 'cup-shuffle', 'pack-for-grandma'],
   ['🧃', 'Juice Machine Day', 'age-4', 'frog-keys', 'fill-the-cup', 'stop-and-go'],
-  ['🐕', 'Puppy Day', 'age-4', 'echo-drums', 'puppy-needs', 'how-would-it-feel'],
+  // Building (USER 2026-12-17): the open-build move comes in on a warm-up (Puppy's Rain House), then the build worlds
+  // are the day's new idea, each on a day after a build was played.
+  ['🐕', 'Puppy Day', 'age-4', 'puppy-house', 'puppy-needs', 'how-would-it-feel'],
+  ['🐢', 'Turtle Day', 'age-4', 'paint-pots', 'turtle-steps', 'help-a-friend'],
+  ['⛵', 'Raft Day', 'age-4', 'echo-drums', 'teddy-raft', 'what-is-it-for'],
+  ['🐥', 'Chick Pen Day', 'age-4', 'draw-a-face', 'chick-pen', 'find-my-friend'],
 
-  ['🦆', 'Duck Pond Day', 'ready-for-k', 'rhyme-pairs', 'ducks-in-the-pond', 'first-this-then-that'],
-  ['🚪', 'Knock Knock Day', 'ready-for-k', 'letter-trails', 'number-doors', 'my-turn-your-turn'],
+  ['🦆', 'Duck Pond Day', 'ready-for-k', 'fence-the-sheep', 'ducks-in-the-pond', 'first-this-then-that'],
+  ['🚪', 'Knock Knock Day', 'ready-for-k', 'trace-straight', 'number-doors', 'my-turn-your-turn'],
   ['🏠', 'Build a House Day', 'ready-for-k', 'drum-machine', 'build-the-house', 'not-that-one'],
-  ['🔤', 'Letter Hunt Day', 'ready-for-k', 'rainbow-gap', 'letter-hunt', 'silly-picture'],
+  ['🦋', 'How It Grows Day', 'ready-for-k', 'rainbow-gap', 'how-it-grows', 'silly-picture'],
   ['🐸', 'Froggy Day', 'ready-for-k', 'word-steps', 'frogs-under-the-log', 'what-made-that'],
   ['🌙', 'Sun and Moon Day', 'ready-for-k', 'copy-the-tune', 'day-or-night', 'load-the-truck'],
+  ['🍂', 'Seasons Day', 'ready-for-k', 'trace-straight', 'tree-through-the-year', 'tell-the-tale'],
   ['🐍', 'Long Snake, Long Train Day', 'ready-for-k', 'robot-talk', 'longer-snake', 'story-train'],
-  ['🐔', 'Mother Hen Day', 'ready-for-k', 'first-sound-basket', 'big-and-little-letters', 'ask-a-grown-up'],
-  ['⌨️', 'Keyboard Day', 'ready-for-k', 'sound-spy', 'key-letters', 'make-it-right'],
+  ['🖐️', 'Fingers Day', 'ready-for-k', 'sound-spy', 'show-fingers', 'find-my-friend'],
+  ['⌨️', 'Keyboard Day', 'ready-for-k', 'first-sound-basket', 'key-letters', 'how-would-it-feel'],
   ['🏋️', 'Heavy Lifting Day', 'ready-for-k', 'rain-and-bow', 'which-is-heavier', 'sandwich-shop'],
   ['🔍', 'Detective Day', 'ready-for-k', 'fence-the-lambs', 'what-is-missing', 'opposite-pairs'],
   ['🔀', 'Mix It Up Day', 'ready-for-k', 'number-roads', 'switch-the-rule', 'balloon-size'],
@@ -114,10 +128,10 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🔢', 'Number Train Day', 'ready-for-k', 'draw-the-shape', 'number-train', 'just-right'],
   ['🗣️', 'Count Out Loud Day', 'ready-for-k', 'freeze-dance', 'count-out-loud', 'tell-the-tale'],
   ['🗼', 'Copy the Tower Day', 'ready-for-k', 'butterfly-wings', 'copy-the-tower', 'help-a-friend'],
-  ['🦋', 'How It Grows Day', 'ready-for-k', 'robot-talk', 'how-it-grows', 'what-made-that'],
+  ['🔤', 'Letter Hunt Day', 'ready-for-k', 'robot-talk', 'letter-hunt', 'what-made-that'],
   ['🍎', 'Leave Some for Bear Day', 'ready-for-k', 'copy-the-tune', 'leave-some', 'faces-for-friends'],
   ['➡️', 'Follow the Arrows Day', 'ready-for-k', 'letter-trails', 'follow-the-arrows', 'opposite-pairs'],
-  ['🖐️', 'Fingers Day', 'ready-for-k', 'rain-and-bow', 'show-fingers', 'first-this-then-that'],
+  ['🐔', 'Mother Hen Day', 'ready-for-k', 'rain-and-bow', 'big-and-little-letters', 'first-this-then-that'],
   ['👃', 'Five Senses Day', 'ready-for-k', 'draw-the-shape', 'five-senses', 'load-the-truck'],
   ['🙉', 'Bear\'s Senses Day', 'ready-for-k', 'drum-machine', 'bear-senses', 'make-it-right'],
   ['🔡', 'Letter Board Day', 'ready-for-k', 'butterfly-wings', 'letter-board', 'copy-kitty'],
@@ -129,11 +143,67 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🎲', 'Domino Day', 'ready-for-k', 'number-roads', 'domino-match', 'balloon-size'],
   ['📏', 'Block Ruler Day', 'ready-for-k', 'drum-machine', 'block-ruler', 'opposite-pairs'],
   ['🛞', 'Roll or Stay Day', 'ready-for-k', 'sound-spy', 'roll-or-stay', 'simon-bear'],
-  ['🐛', 'Alphabet Bug Day', 'ready-for-k', 'word-steps', 'alphabet-bug', 'toy-shelf'],
+  ['🐛', 'ABC Bug Day', 'ready-for-k', 'word-steps', 'abc-h-to-n', 'toy-shelf'],
   ['🦁', 'Lion Wants More Day', 'ready-for-k', 'rainbow-gap', 'lion-wants-more', 'sandwich-shop'],
   ['🧩', 'Turn the Tiles Day', 'ready-for-k', 'number-roads', 'turn-the-tiles', 'what-made-that'],
   ['🎁', 'What Is Inside Day', 'ready-for-k', 'drum-machine', 'what-is-inside', 'story-train'],
   ['✨', 'Firefly Lights Day', 'ready-for-k', 'sound-spy', 'firefly-lights', 'not-that-one'],
+  ['⛄', 'Sunny Snowman Day', 'ready-for-k', 'copy-the-tune', 'snowman-shade', 'first-this-then-that'],
+  ['🌉', 'Bridge Day', 'ready-for-k', 'robot-talk', 'river-bridge', 'faces-for-friends'],
+  ['🔵', 'Marble Run Day', 'ready-for-k', 'letter-trails', 'marble-run', 'tell-the-tale'],
+
+  // Kindergarten reading (USER 2026-12-22): the rest of the letter sounds and names, then sounds joined into words, short
+  // words one vowel at a time, a few words seen often, sentences and two little books. The new idea is always a
+  // letter or reading one; the sessions bring in the sound games and the letter strokes (`literacySteps.ts`).
+  ['🏡', 'Letter Friends Day', 'kindergarten', 'march-with-the-band', 'letter-sounds-keh', 'silly-picture'],
+  ['📣', 'Shout the Letters Day', 'kindergarten', 'make-a-monster', 'say-the-names-nmdck', 'lunch-line'],
+  ['⚡', 'Quick Sounds Day', 'kindergarten', 'paint-pots', 'say-the-sounds-nmdch', 'start-the-book'],
+  ['📖', 'Reading a Page Day', 'kindergarten', 'print-page', 'letter-sounds-rgo', 'load-the-truck'],
+  ['🔎', 'Which Way Day', 'kindergarten', 'frog-keys', 'partners-tricky-bdpq', 'make-it-right'],
+  ['🎤', 'Name That Letter Day', 'kindergarten', 'freeze-dance', 'say-the-names-ehrgo', 'ask-a-grown-up'],
+  ['🤖', 'Robot Sounds Day', 'kindergarten', 'draw-the-shape', 'say-the-sounds-erogk', 'balloon-size'],
+  ['🔗', 'Two Letters Day', 'kindergarten', 'butterfly-wings', 'read-two-letters', 'opposite-pairs'],
+  ['👀', 'I See Day', 'kindergarten', 'print-page', 'sight-words-i-see-the', 'toy-shelf'],
+  ['🦁', 'Loud Letters Day', 'kindergarten', 'fence-the-lambs', 'letter-sounds-ulf', 'make-the-opposite'],
+  ['🚂', 'Reading Train Day', 'kindergarten', 'rainbow-gap', 'slide-and-read', 'sandwich-shop'],
+  ['🐱', 'I Can Read Day', 'kindergarten', 'number-roads', 'read-short-a', 'not-that-one'],
+  ['🐝', 'Busy Bee Day', 'kindergarten', 'drum-machine', 'letter-sounds-bjw', 'riddle-cards'],
+  ['🔚', 'Last Letter Day', 'kindergarten', 'copy-the-tune', 'last-letter', 'first-this-then-that'],
+  ['🐷', 'Big Pig Day', 'kindergarten', 'letter-trails', 'read-short-i', 'tell-the-tale'],
+  ['🏃', 'Go, Go, Go Day', 'kindergarten', 'march-with-the-band', 'sight-words-my-go-to', 'what-made-that'],
+  ['🗺️', 'Pan or Pin Day', 'kindergarten', 'make-a-monster', 'read-a-or-i', 'story-train'],
+  ['🥁', 'Sound Parade Day', 'kindergarten', 'paint-pots', 'say-the-sounds-ulfbj', 'faces-for-friends'],
+  ['🐶', 'Dog on a Log Day', 'kindergarten', 'frog-keys', 'read-short-o', 'silly-picture'],
+  ['📢', 'More Letter Names Day', 'kindergarten', 'freeze-dance', 'say-the-names-ulfbj', 'lunch-line'],
+  ['🎯', 'In the Middle Day', 'kindergarten', 'draw-the-shape', 'middle-letter', 'start-the-book'],
+  ['🚐', 'Vroom Van Day', 'kindergarten', 'butterfly-wings', 'letter-sounds-vyz', 'ask-a-grown-up'],
+  ['✏️', 'Hat and Map Day', 'kindergarten', 'print-page', 'short-a-words', 'load-the-truck'],
+  ['🤝', 'We Can Day', 'kindergarten', 'fence-the-lambs', 'sight-words-can-we-like', 'balloon-size'],
+  ['☀️', 'Fun in the Sun Day', 'kindergarten', 'rainbow-gap', 'read-short-u', 'sandwich-shop'],
+  ['🔊', 'Every Sound Day', 'kindergarten', 'number-roads', 'say-the-sounds-wvyzn', 'make-the-opposite'],
+  ['🦊', 'Fox and Box Day', 'kindergarten', 'drum-machine', 'read-x-at-the-end', 'make-it-right'],
+  ['🧒', 'Kid and Pig Day', 'kindergarten', 'copy-the-tune', 'short-i-words', 'opposite-pairs'],
+  ['💌', 'You and Me Day', 'kindergarten', 'letter-trails', 'sight-words-you-and-a', 'not-that-one'],
+  ['🤗', 'Hot Hug Day', 'kindergarten', 'march-with-the-band', 'read-o-or-u', 'riddle-cards'],
+  ['🐔', 'Red Hen Day', 'kindergarten', 'make-a-monster', 'read-short-e', 'toy-shelf'],
+  ['🪵', 'Fox and Log Day', 'kindergarten', 'paint-pots', 'short-o-words', 'first-this-then-that'],
+  ['✌️', 'Two Words Day', 'kindergarten', 'frog-keys', 'read-two-words', 'tell-the-tale'],
+  ['🖊️', 'Pen or Pin Day', 'kindergarten', 'freeze-dance', 'read-e-or-i', 'what-made-that'],
+  ['🏅', 'Every Letter Name Day', 'kindergarten', 'draw-the-shape', 'say-the-names-wvyzx', 'story-train'],
+  ['🐞', 'Bug and Cup Day', 'kindergarten', 'butterfly-wings', 'short-u-words', 'silly-picture'],
+  ['📦', 'In the Box Day', 'kindergarten', 'print-page', 'sight-words-is-it-in', 'faces-for-friends'],
+  ['👯', 'More Two Words Day', 'kindergarten', 'fence-the-lambs', 'more-two-words', 'start-the-book'],
+  ['🕵️', 'Word Detective Day', 'kindergarten', 'rainbow-gap', 'read-mixed-short-words', 'riddle-cards'],
+  ['🛏️', 'My First Sentence Day', 'kindergarten', 'number-roads', 'read-one-sentence', 'ask-a-grown-up'],
+  ['🕸️', 'Web and Leg Day', 'kindergarten', 'drum-machine', 'short-e-words', 'lunch-line'],
+  ['💤', 'More Sentences Day', 'kindergarten', 'copy-the-tune', 'more-sentences', 'load-the-truck'],
+  ['🎩', 'Hat on a Dog Day', 'kindergarten', 'letter-trails', 'read-a-few-words', 'balloon-size'],
+  ['🔁', 'Change a Letter Day', 'kindergarten', 'march-with-the-band', 'change-a-letter', 'sandwich-shop'],
+  ['👕', 'Sentence Line Day', 'kindergarten', 'make-a-monster', 'peg-the-sentence', 'make-the-opposite'],
+  ['🏷️', 'Book Day', 'kindergarten', 'paint-pots', 'label-it', 'book-pig-and-cat'],
+  ['🏘️', 'Word Family Day', 'kindergarten', 'frog-keys', 'word-family', 'make-it-right'],
+  ['🐛', 'Alphabet Bug Day', 'kindergarten', 'freeze-dance', 'alphabet-bug', 'book-fox-and-hen'],
+  ['🧩', 'Make a Word Day', 'kindergarten', 'draw-the-shape', 'make-a-word', 'not-that-one'],
 ];
 
 /** A day is named for its new canvas, so adding a day in the middle renames no day a child has already played. */
@@ -144,8 +214,10 @@ export const PLAY_DAYS: readonly PlayDay[] = DAYS.map(([emoji, title, tier, ...c
 const ONE_CANVAS = 'canvas-';
 export const oneCanvasPlayId = (canvasId: string): string => `${ONE_CANVAS}${canvasId}`;
 
-/** A play day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
+/** A play day, one session of a day, or one canvas picked by hand and played on its own (`oneCanvasPlayId`). */
 export const getPlayDay = (id: string | undefined): PlayDay | undefined => {
+  const session = getPlaySession(id);
+  if (session) return sessionAsDay(session);
   const canvasId = id?.startsWith(ONE_CANVAS) ? id.slice(ONE_CANVAS.length) : undefined;
   const canvas = canvasId ? PLAY_CANVASES[canvasId] : undefined;
   return canvas ? { id: id!, emoji: '🧸', title: canvas.title, tier: canvas.tier, canvases: [canvasId!] } : PLAY_DAYS.find(d => d.id === id);

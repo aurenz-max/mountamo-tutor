@@ -26,6 +26,7 @@ import {
 } from '@/lib/studentAnalyticsAPI';
 import { AccuracyChart, GATE_LEGEND, GradeMap, MinutesChart, StrandMap } from './ProgressReportCharts';
 import { buildReportText, gradeName, isAboveGrade, LEARNING_BAND } from './reportText';
+import { useStudent } from '../../contexts/StudentContext';
 
 export interface ProgressReportProps {
   studentId: number;
@@ -144,12 +145,13 @@ function HelpItem({ kind, seen, aboveLabel, title, detail, tip, tipsLoaded }: {
 
 export default function ProgressReport({ studentId, displayName }: ProgressReportProps) {
   const { user, userProfile } = useAuth();
+  const { child } = useStudent();
   const [report, setReport] = useState<ProgressReportResponse | null>(null);
   const [prose, setProse] = useState<ProgressReportNarrativeResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   // The signed-in learner's own name; another student's report uses their id.
-  const ownName = userProfile?.student_id === studentId ? (userProfile?.displayName || user?.displayName || '') : '';
+  const ownName = child?.student_id === studentId && child.name ? child.name : userProfile?.student_id === studentId ? (userProfile?.displayName || user?.displayName || '') : '';
   const name = (displayName || ownName).trim() || `Student ${studentId}`;
 
   useEffect(() => {

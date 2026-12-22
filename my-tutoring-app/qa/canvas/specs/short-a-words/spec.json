@@ -1,0 +1,503 @@
+{
+ "id": "short-a-words",
+ "title": "Short A Words",
+ "request": {
+  "topic": "Phonics: spelling CVC words with one short vowel",
+  "grade": "kindergarten to grade 1",
+  "objective": "Encode CVC words with short 'a': hear (or see) the picture's word and spell it with letter tiles"
+ },
+ "from": "qa/canvas/hopper entry short-a-words (la-k:...v409wkeud), written by Claude Code (no model call) on the word ladder's shared letter mat, USER 2026-12-21",
+ "program": "program.tsx",
+ "polish": [
+  "Copied the word ladder's letter mat program (word-with-extras) and added picture words so the five short-vowel canvases together spell every consonant but q and y (qu is left to all-letter-post: the mat holds one letter per place).",
+  "Eval heal 12-21 (blind play): pictures a child names differently were swapped: jam (a strawberry), rat (read as mouse), yam, cab, mop (drawn as a broom), pot (soup) and pin (tack) became map, hat, can, bat, red, dog, hot and lip (round 2: ram, read as a sheep, became can; ten became red to keep r; hut, a word many K children do not know, became bus; the bin letters are mixed so the answer is never the first three tiles); bug is a ladybug and cup a mug. y is no longer spelled here (no clear y picture word); all-letter-post posts it."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "short a in the middle of a CVC word",
+  "summary": "Spell three-letter words with the short a sound (van, map, hat, can, bat) by dragging letter tiles onto a word mat: first the middle a is given, then the bin adds a wrong vowel and look-alike letters, and the red vowel colour is taken away."
+ },
+ "problems": [
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "van"
+     ]
+    },
+    "letters": "vn",
+    "frame": "_a_"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "ask": "Finish the picture's word.",
+   "goal": "The mat reads van.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-v",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-n",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-n",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-v",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes nav: the letters in the wrong order, last sound first.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "map"
+     ]
+    },
+    "letters": "pma",
+    "frame": "___"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "ask": "Make the picture's word.",
+   "goal": "The mat reads map.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-m",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-p",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-p",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-m",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes pam: the letters in the wrong order, last sound first.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "pm"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-m",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-p",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-p",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-m",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "hat"
+     ]
+    },
+    "letters": "eatoh",
+    "frame": "___"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "ask": "Make the picture's word.",
+   "goal": "The mat reads hat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-h",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-t",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-h",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-o",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-t",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes hot: the middle sound wrong.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "th"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-h",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-h",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "can"
+     ]
+    },
+    "letters": "eainc",
+    "frame": "___",
+    "vowels": false
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "ask": "Make the word for this picture.",
+   "goal": "The mat reads can.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-c",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-n",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-c",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-i",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-n",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes cin: the middle sound wrong.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "nc"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-c",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-n",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-n",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-c",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": {
+     "pictures": [
+      "bat"
+     ]
+    },
+    "letters": "etudab",
+    "frame": "___",
+    "vowels": false
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "ask": "Make the word for this picture.",
+   "goal": "The mat reads bat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-b",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-t",
+     "to": "#c2-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-d",
+     "to": "#c0-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-a",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-t",
+     "to": "#c2-0"
+    }
+   ],
+   "missIs": "Makes dat: the first sound wrong.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "tb"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-b",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-b",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

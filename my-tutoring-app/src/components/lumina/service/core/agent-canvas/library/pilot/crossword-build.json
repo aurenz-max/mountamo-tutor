@@ -1,0 +1,780 @@
+{
+ "id": "crossword-build",
+ "title": "Picture Crossword",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "crossing words share their letters",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "summary": "The child spells picture-clued words letter by letter into a small crossword where across and down words share letters (cat and ant, fish and hen, bell and egg, knife and knot, cake and kite), so a misspelling leaves a crossing word unable to fit, which shows they can spell words with short vowels, double letters, silent k and silent e."
+ },
+ "request": {
+  "topic": "Spelling words in a crossword",
+  "grade": "2",
+  "objective": "Spell picture words letter by letter into a small crossword where across and down words share letters, including words with a double letter, a silent k and a silent e."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Picture Crossword: spelling is fixed. Each word has a picture clue; across and down words share the letters where\n  // they cross, so a misspelled word leaves its crossing word unable to fit. The child taps a clue (it says the word)\n  // or a square to start, then taps letters on the keyboard; each letter fills the lit square and the cursor moves to\n  // the next square of the word. The eraser clears the lit square. Nothing marks a word right or wrong.\n  // params.words: [{ id, word, row, col, dir ('a' across | 'd' down), pic }]; word is read by the goal and spoken when\n  // its clue is tapped, never drawn.\n  const words = (Array.isArray(params.words) && params.words.length ? params.words : [\n    { id: 'cat', word: 'cat', row: 0, col: 0, dir: 'a', pic: '🐱' }, { id: 'ant', word: 'ant', row: 0, col: 1, dir: 'd', pic: '🐜' },\n  ]).slice(0, 5);\n  const cellsOf = w => w.word.split('').map((ch, k) => ({ r: w.row + (w.dir === 'd' ? k : 0), c: w.col + (w.dir === 'a' ? k : 0), ch }));\n  const key = (r, c) => r + ',' + c;\n  const want = {};\n  words.forEach(w => cellsOf(w).forEach(p => { want[key(p.r, p.c)] = p.ch; }));\n  const R = Math.max(...words.map(w => cellsOf(w).slice(-1)[0].r)) + 1;\n  const C = Math.max(...words.map(w => cellsOf(w).slice(-1)[0].c)) + 1;\n  const nums = {};\n  words.forEach((w, i) => { const k = key(w.row, w.col); if (!(k in nums)) nums[k] = Object.keys(nums).length + 1; });\n\n  const [fill, setFill] = useState({});\n  const [cur, setCur] = useState({ w: words[0].id, k: 0 });\n  const goalMet = Object.keys(want).every(k => fill[k] === want[k]);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      words: words.map(w => `${nums[key(w.row, w.col)]} ${w.dir === 'a' ? 'across' : 'down'} (${w.pic}): ${cellsOf(w).map(p => fill[key(p.r, p.c)] || '_').join('')}`).join('; '),\n      cursorOn: (() => { const w = words.find(x => x.id === cur.w); return `${nums[key(w.row, w.col)]} ${w.dir === 'a' ? 'across' : 'down'}, square ${cur.k + 1}`; })(),\n    });\n  }, [fill, cur, goalMet]);\n\n  const tapClue = w => { setCur({ w: w.id, k: 0 }); lumina.say(w.word); };\n  const tapCell = (r, c) => {\n    const here = words.filter(w => cellsOf(w).some(p => p.r === r && p.c === c));\n    if (!here.length) return;\n    const same = here.find(w => w.id === cur.w);\n    const w = same && cellsOf(same).findIndex(p => p.r === r && p.c === c) === cur.k ? (here.find(x => x.id !== cur.w) || same) : (same || here[0]);\n    setCur({ w: w.id, k: cellsOf(w).findIndex(p => p.r === r && p.c === c) });\n  };\n  const type = ch => {\n    const w = words.find(x => x.id === cur.w), cs = cellsOf(w), p = cs[cur.k];\n    setFill(o => ({ ...o, [key(p.r, p.c)]: ch }));\n    if (cur.k < cs.length - 1) setCur({ w: w.id, k: cur.k + 1 });\n  };\n  const erase = () => {\n    const w = words.find(x => x.id === cur.w), p = cellsOf(w)[cur.k], k = key(p.r, p.c);\n    if (fill[k]) setFill(o => { const n = { ...o }; delete n[k]; return n; });\n    else if (cur.k > 0) { const q = cellsOf(w)[cur.k - 1]; setFill(o => { const n = { ...o }; delete n[key(q.r, q.c)]; return n; }); setCur({ w: w.id, k: cur.k - 1 }); }\n  };\n\n  const W = 700, S = Math.min(62, 400 / Math.max(R, C)), GX = 24, GY = 20;\n  const curW = words.find(x => x.id === cur.w), curCells = cellsOf(curW);\n  const KEYS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];\n  const KY = GY + Math.max(R * S, words.length * 74) + 24, KW = 58;\n  const H = KY + 3 * 64 + 14;\n  return (\n    <Panel title=\"Picture Crossword\" caption=\"Tap a picture to hear its word, then tap letters to spell it. Words share the letters where they cross.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        {Array.from({ length: R }).map((_, r) => Array.from({ length: C }).map((__, c) => {\n          const k = key(r, c);\n          if (!(k in want)) return null;\n          const inCur = curCells.some(p => p.r === r && p.c === c), atCur = curCells[cur.k].r === r && curCells[cur.k].c === c;\n          return <g key={k} id={'cell-' + r + '-' + c} onClick={() => tapCell(r, c)} style={{ cursor: 'pointer' }}>\n            <rect x={GX + c * S} y={GY + r * S} width={S - 3} height={S - 3} rx=\"6\" fill={atCur ? '#fde047' : inCur ? '#fef9c3' : '#f8fafc'} stroke=\"#334155\" strokeWidth=\"2\" />\n            {k in nums ? <text x={GX + c * S + 5} y={GY + r * S + 14} fontSize=\"12\" fontWeight=\"800\" fill=\"#475569\">{nums[k]}</text> : null}\n            {fill[k] ? <text x={GX + c * S + (S - 3) / 2} y={GY + r * S + (S - 3) / 2 + 3} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={S * 0.55} fontWeight=\"800\" fill=\"#0f172a\">{fill[k]}</text> : null}\n          </g>;\n        }))}\n        {words.map((w, i) => {\n          const x = 460, y = GY + i * 74, on = w.id === cur.w;\n          return <g key={w.id} id={'clue-' + w.id} onClick={() => tapClue(w)} style={{ cursor: 'pointer' }}>\n            <rect x={x} y={y} width=\"216\" height=\"64\" rx=\"12\" fill={on ? '#1d4ed8' : '#1e293b'} stroke={on ? '#93c5fd' : '#475569'} strokeWidth={on ? 3 : 2} />\n            <text x={x + 16} y={y + 34} dominantBaseline=\"middle\" fontSize=\"20\" fontWeight=\"800\" fill=\"#f1f5f9\">{nums[key(w.row, w.col)] + (w.dir === 'a' ? ' →' : ' ↓')}</text>\n            <text x={x + 120} y={y + 35} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">{w.pic}</text>\n            <text x={x + 186} y={y + 35} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"22\">🔊</text>\n          </g>;\n        })}\n        {KEYS.map((row, ri) => row.split('').map((ch, k) => {\n          const x = (W - row.length * (KW + 8)) / 2 + k * (KW + 8) - (ri === 2 ? 36 : 0), y = KY + ri * 64;\n          return <g key={ch} id={'key-' + ch} onClick={() => type(ch)} style={{ cursor: 'pointer' }}>\n            <rect x={x} y={y} width={KW} height=\"56\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#64748b\" strokeWidth=\"1.5\" />\n            <text x={x + KW / 2} y={y + 30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"24\" fontWeight=\"700\" fill=\"#0f172a\">{ch}</text>\n          </g>;\n        }))}\n        <g id=\"key-erase\" onClick={erase} style={{ cursor: 'pointer' }}>\n          <rect x={(W + 7 * (KW + 8)) / 2 - 28} y={KY + 128} width=\"96\" height=\"56\" rx=\"10\" fill=\"#fecaca\" stroke=\"#991b1b\" strokeWidth=\"1.5\" />\n          <text x={(W + 7 * (KW + 8)) / 2 + 20} y={KY + 158} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"18\" fontWeight=\"800\" fill=\"#7f1d1d\">erase</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "words": [
+     {
+      "id": "cat",
+      "word": "cat",
+      "row": 0,
+      "col": 0,
+      "dir": "a",
+      "pic": "🐱"
+     },
+     {
+      "id": "ant",
+      "word": "ant",
+      "row": 0,
+      "col": 1,
+      "dir": "d",
+      "pic": "🐜"
+     }
+    ]
+   },
+   "ask": "Spell the two picture words. They share a letter where they cross.",
+   "goal": "cat across and ant down share the a. Spelling ant as an (missing the t) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-cat"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-ant"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-cat"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-ant"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    }
+   ],
+   "scene": {
+    "words": "1 across (🐱): ___; 2 down (🐜): ___",
+    "cursorOn": "1 across, square 1"
+   },
+   "proofScene": {
+    "words": "1 across (🐱): cat; 2 down (🐜): ant",
+    "cursorOn": "2 down, square 3"
+   },
+   "missScene": {
+    "words": "1 across (🐱): cat; 2 down (🐜): an_",
+    "cursorOn": "2 down, square 3"
+   }
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "fish",
+      "word": "fish",
+      "row": 0,
+      "col": 1,
+      "dir": "d",
+      "pic": "🐟"
+     },
+     {
+      "id": "pig",
+      "word": "pig",
+      "row": 1,
+      "col": 0,
+      "dir": "a",
+      "pic": "🐷"
+     },
+     {
+      "id": "hen",
+      "word": "hen",
+      "row": 3,
+      "col": 1,
+      "dir": "a",
+      "pic": "🐔"
+     },
+     {
+      "id": "nut",
+      "word": "nut",
+      "row": 3,
+      "col": 3,
+      "dir": "d",
+      "pic": "🥜"
+     }
+    ]
+   },
+   "ask": "Spell all four picture words. Crossing words share a letter.",
+   "goal": "fish, pig, hen, nut. Spelling pig as peg puts an e in the square fish needs for its i, which is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#clue-pig"
+    },
+    {
+     "do": "click",
+     "target": "#key-p"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hen"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#clue-nut"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-u"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hen"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#clue-nut"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-u"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-pig"
+    },
+    {
+     "do": "click",
+     "target": "#key-p"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    }
+   ],
+   "scene": {
+    "words": "1 down (🐟): ____; 2 across (🐷): ___; 3 across (🐔): ___; 4 down (🥜): ___",
+    "cursorOn": "1 down, square 1"
+   },
+   "proofScene": {
+    "words": "1 down (🐟): fish; 2 across (🐷): pig; 3 across (🐔): hen; 4 down (🥜): nut",
+    "cursorOn": "4 down, square 3"
+   },
+   "missScene": {
+    "words": "1 down (🐟): fesh; 2 across (🐷): peg; 3 across (🐔): hen; 4 down (🥜): nut",
+    "cursorOn": "2 across, square 3"
+   }
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "bell",
+      "word": "bell",
+      "row": 0,
+      "col": 0,
+      "dir": "a",
+      "pic": "🔔"
+     },
+     {
+      "id": "leg",
+      "word": "leg",
+      "row": 0,
+      "col": 2,
+      "dir": "d",
+      "pic": "🦵"
+     },
+     {
+      "id": "egg",
+      "word": "egg",
+      "row": 1,
+      "col": 2,
+      "dir": "a",
+      "pic": "🥚"
+     }
+    ]
+   },
+   "ask": "Spell the three picture words. Listen for letters that come twice.",
+   "goal": "bell and egg each end with a double letter. Spelling bel and eg is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-bell"
+    },
+    {
+     "do": "click",
+     "target": "#key-b"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#clue-leg"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#clue-egg"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-bell"
+    },
+    {
+     "do": "click",
+     "target": "#key-b"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#clue-leg"
+    },
+    {
+     "do": "click",
+     "target": "#key-l"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    },
+    {
+     "do": "click",
+     "target": "#clue-egg"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#key-g"
+    }
+   ],
+   "scene": {
+    "words": "1 across (🔔): ____; 2 down (🦵): ___; 3 across (🥚): ___",
+    "cursorOn": "1 across, square 1"
+   },
+   "proofScene": {
+    "words": "1 across (🔔): bell; 2 down (🦵): leg; 3 across (🥚): egg",
+    "cursorOn": "3 across, square 3"
+   },
+   "missScene": {
+    "words": "1 across (🔔): bel_; 2 down (🦵): leg; 3 across (🥚): eg_",
+    "cursorOn": "3 across, square 3"
+   }
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "knife",
+      "word": "knife",
+      "row": 1,
+      "col": 0,
+      "dir": "a",
+      "pic": "🔪"
+     },
+     {
+      "id": "knot",
+      "word": "knot",
+      "row": 1,
+      "col": 0,
+      "dir": "d",
+      "pic": "🪢"
+     },
+     {
+      "id": "fish",
+      "word": "fish",
+      "row": 1,
+      "col": 3,
+      "dir": "d",
+      "pic": "🐟"
+     }
+    ]
+   },
+   "ask": "Spell the picture words. Two of them start with a letter you do not hear.",
+   "goal": "knife and knot both start with a silent k. Writing nife and not is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-knife"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-knot"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-o"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-knife"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-knot"
+    },
+    {
+     "do": "click",
+     "target": "#key-n"
+    },
+    {
+     "do": "click",
+     "target": "#key-o"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-fish"
+    },
+    {
+     "do": "click",
+     "target": "#key-f"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-s"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    }
+   ],
+   "scene": {
+    "words": "1 across (🔪): _____; 1 down (🪢): ____; 2 down (🐟): ____",
+    "cursorOn": "1 across, square 1"
+   },
+   "proofScene": {
+    "words": "1 across (🔪): knife; 1 down (🪢): knot; 2 down (🐟): fish",
+    "cursorOn": "2 down, square 4"
+   },
+   "missScene": {
+    "words": "1 across (🔪): niff_; 1 down (🪢): not_; 2 down (🐟): fish",
+    "cursorOn": "2 down, square 4"
+   }
+  },
+  {
+   "params": {
+    "words": [
+     {
+      "id": "cake",
+      "word": "cake",
+      "row": 0,
+      "col": 0,
+      "dir": "a",
+      "pic": "🎂"
+     },
+     {
+      "id": "kite",
+      "word": "kite",
+      "row": 0,
+      "col": 2,
+      "dir": "d",
+      "pic": "🪁"
+     },
+     {
+      "id": "hat",
+      "word": "hat",
+      "row": 2,
+      "col": 0,
+      "dir": "a",
+      "pic": "🎩"
+     }
+    ]
+   },
+   "ask": "Spell the picture words. Some end with a letter you do not hear.",
+   "goal": "cake and kite each end in a silent e. Spelling cak and kit is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#clue-cake"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-kite"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#key-e"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hat"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#clue-cake"
+    },
+    {
+     "do": "click",
+     "target": "#key-c"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#clue-kite"
+    },
+    {
+     "do": "click",
+     "target": "#key-k"
+    },
+    {
+     "do": "click",
+     "target": "#key-i"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    },
+    {
+     "do": "click",
+     "target": "#clue-hat"
+    },
+    {
+     "do": "click",
+     "target": "#key-h"
+    },
+    {
+     "do": "click",
+     "target": "#key-a"
+    },
+    {
+     "do": "click",
+     "target": "#key-t"
+    }
+   ],
+   "scene": {
+    "words": "1 across (🎂): ____; 2 down (🪁): ____; 3 across (🎩): ___",
+    "cursorOn": "1 across, square 1"
+   },
+   "proofScene": {
+    "words": "1 across (🎂): cake; 2 down (🪁): kite; 3 across (🎩): hat",
+    "cursorOn": "3 across, square 3"
+   },
+   "missScene": {
+    "words": "1 across (🎂): cak_; 2 down (🪁): kit_; 3 across (🎩): hat",
+    "cursorOn": "3 across, square 3"
+   }
+  }
+ ]
+}

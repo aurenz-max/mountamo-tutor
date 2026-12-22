@@ -1,0 +1,424 @@
+{
+ "id": "partners-look-alikes",
+ "title": "Just Like Big: s o c z x",
+ "request": {
+  "topic": "Big and small letters: s, o, c, z, x",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Find the small partner of the capital letters S, O, C, Z, X."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the small one is the same shape. One pair a problem, and only this kind of pair in the whole canvas.",
+  "The capital is on the friend's card. The ask does not name it, because some of these letters get their names later."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "s",
+    "cards": [
+     "o",
+     "z",
+     "s"
+    ],
+    "show": "S",
+    "place": "farm",
+    "friend": "bear"
+   },
+   "ask": "Hop to the small letter that looks the same.",
+   "goal": "The friend stands at the sign with small s.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "s",
+       "o"
+      ]
+     },
+     "ask": "Which small letter looks like the big one?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "o",
+    "cards": [
+     "x",
+     "o",
+     "c"
+    ],
+    "show": "O",
+    "place": "farm",
+    "friend": "bear"
+   },
+   "ask": "Here is a big letter. Where is the small one like it?",
+   "goal": "The friend stands at the sign with small o.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "c",
+       "o"
+      ]
+     },
+     "ask": "Which small letter looks like the big one?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "c",
+    "cards": [
+     "c",
+     "z",
+     "s"
+    ],
+    "show": "C",
+    "place": "farm",
+    "friend": "bear"
+   },
+   "ask": "Which small letter has the same shape?",
+   "goal": "The friend stands at the sign with small c.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "c",
+       "z"
+      ]
+     },
+     "ask": "Which small letter looks like the big one?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "z",
+    "cards": [
+     "x",
+     "o",
+     "z"
+    ],
+    "show": "Z",
+    "place": "farm",
+    "friend": "bear"
+   },
+   "ask": "Find the small one that looks just like this.",
+   "goal": "The friend stands at the sign with small z.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "x",
+       "z"
+      ]
+     },
+     "ask": "Which small letter looks like the big one?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "x",
+    "cards": [
+     "c",
+     "x",
+     "s"
+    ],
+    "show": "X",
+    "place": "farm",
+    "friend": "bear"
+   },
+   "ask": "One more! Where is the same shape, but small?",
+   "goal": "The friend stands at the sign with small x.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "x",
+       "s"
+      ]
+     },
+     "ask": "Which small letter looks like the big one?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a big letter has a small partner",
+  "summary": "Big and small letters, one kind of pair: the child finds the small partner of S, O, C, Z, X, where the small one is the same shape."
+ }
+}

@@ -1,0 +1,711 @@
+{
+ "id": "drive-a-word-away",
+ "title": "Drive a Word Away",
+ "request": {
+  "topic": "Taking a small word off a long one",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Say what is left when one small word is taken off a long one."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/sound-train.tsx",
+ "polish": [
+  "One new idea: taking a piece away and saying what is left. After putting two words together (Rain and Bow).",
+  "In problems 3 and 5 the last word drives away; in the others, the first.",
+  "The other pictures are the whole word and the piece that left, the two answers children give."
+ ],
+ "problems": [
+  {
+   "params": {
+    "word": "cake",
+    "cars": [
+     {
+      "say": "cup"
+     },
+     {
+      "say": "cake"
+     }
+    ],
+    "pics": [
+     [
+      "cup",
+      "🥤"
+     ],
+     [
+      "cupcake",
+      "🧁"
+     ],
+     [
+      "cake",
+      "🎂"
+     ]
+    ],
+    "place": "snow",
+    "wrong": [
+     {
+      "says": "cupcake",
+      "because": "says the whole word"
+     },
+     {
+      "says": "cup",
+      "because": "says the piece that drove away"
+     },
+     {
+      "says": "cookie",
+      "because": "names something that goes with it"
+     }
+    ],
+    "mode": "off",
+    "off": 0,
+    "whole": "cupcake"
+   },
+   "ask": "Cupcake. Drive cup away. What is left? Tap it.",
+   "goal": "The picture of the cake is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
+     "params": {
+      "slow": true,
+      "cars": [
+       {
+        "say": "cup",
+        "pic": "🥤"
+       },
+       {
+        "say": "cake"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "cake",
+        "🎂"
+       ],
+       [
+        "cupcake",
+        "🧁"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "fly",
+    "cars": [
+     {
+      "say": "butter"
+     },
+     {
+      "say": "fly"
+     }
+    ],
+    "pics": [
+     [
+      "fly",
+      "🪰"
+     ],
+     [
+      "butterfly",
+      "🦋"
+     ],
+     [
+      "butter",
+      "🧈"
+     ]
+    ],
+    "place": "park",
+    "wrong": [
+     {
+      "says": "butterfly",
+      "because": "says the whole word"
+     },
+     {
+      "says": "butter",
+      "because": "says the piece that drove away"
+     },
+     {
+      "says": "bird",
+      "because": "names something that goes with it"
+     }
+    ],
+    "mode": "off",
+    "off": 0,
+    "whole": "butterfly"
+   },
+   "ask": "Butterfly. Drive butter away. What is left? Tap it.",
+   "goal": "The picture of the fly is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
+     "params": {
+      "slow": true,
+      "cars": [
+       {
+        "say": "butter",
+        "pic": "🧈"
+       },
+       {
+        "say": "fly"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "butterfly",
+        "🦋"
+       ],
+       [
+        "fly",
+        "🪰"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "rain",
+    "cars": [
+     {
+      "say": "rain"
+     },
+     {
+      "say": "coat"
+     }
+    ],
+    "pics": [
+     [
+      "sun",
+      "☀️"
+     ],
+     [
+      "rain",
+      "🌧️"
+     ],
+     [
+      "coat",
+      "🧥"
+     ]
+    ],
+    "place": "forest",
+    "wrong": [
+     {
+      "says": "raincoat",
+      "because": "says the whole word"
+     },
+     {
+      "says": "coat",
+      "because": "says the piece that drove away"
+     },
+     {
+      "says": "cloud",
+      "because": "names something that goes with it"
+     }
+    ],
+    "mode": "off",
+    "off": 1,
+    "whole": "raincoat"
+   },
+   "ask": "Raincoat. Drive coat away. What is left? Tap it.",
+   "goal": "The picture of the rain is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "The last car says its own piece now. Tap it, and drive it away.",
+     "params": {
+      "slow": true,
+      "cars": [
+       {
+        "say": "rain"
+       },
+       {
+        "say": "coat",
+        "pic": "🧥"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "rain",
+        "🌧️"
+       ],
+       [
+        "coat",
+        "🧥"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "fish",
+    "cars": [
+     {
+      "say": "star"
+     },
+     {
+      "say": "fish"
+     }
+    ],
+    "pics": [
+     [
+      "star",
+      "⭐"
+     ],
+     [
+      "fish",
+      "🐟"
+     ],
+     [
+      "moon",
+      "🌙"
+     ]
+    ],
+    "place": "garden",
+    "wrong": [
+     {
+      "says": "starfish",
+      "because": "says the whole word"
+     },
+     {
+      "says": "star",
+      "because": "says the piece that drove away"
+     },
+     {
+      "says": "shark",
+      "because": "names something that goes with it"
+     }
+    ],
+    "mode": "off",
+    "off": 0,
+    "whole": "starfish"
+   },
+   "ask": "Starfish. Drive star away. What is left? Tap it.",
+   "goal": "The picture of the fish is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
+     "params": {
+      "slow": true,
+      "cars": [
+       {
+        "say": "star",
+        "pic": "⭐"
+       },
+       {
+        "say": "fish"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "star",
+        "⭐"
+       ],
+       [
+        "fish",
+        "🐟"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "snow",
+    "cars": [
+     {
+      "say": "snow"
+     },
+     {
+      "say": "man"
+     }
+    ],
+    "pics": [
+     [
+      "snow",
+      "❄️"
+     ],
+     [
+      "man",
+      "👨"
+     ],
+     [
+      "snowman",
+      "⛄"
+     ]
+    ],
+    "place": "meadow",
+    "wrong": [
+     {
+      "says": "snowman",
+      "because": "says the whole word"
+     },
+     {
+      "says": "man",
+      "because": "says the piece that drove away"
+     },
+     {
+      "says": "ice",
+      "because": "names something that goes with it"
+     }
+    ],
+    "mode": "off",
+    "off": 1,
+    "whole": "snowman"
+   },
+   "ask": "Snowman. Drive man away. What is left? Tap it.",
+   "goal": "The picture of the snow is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "The last car says its own piece now. Tap it, and drive it away.",
+     "params": {
+      "slow": true,
+      "cars": [
+       {
+        "say": "snow"
+       },
+       {
+        "say": "man",
+        "pic": "👨"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "snow",
+        "❄️"
+       ],
+       [
+        "snowman",
+        "⛄"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "a long word with one word taken off",
+  "summary": "Taking a word off: the child drives one small word away from a long word (cupcake without cup) and says or finds what is left."
+ }
+}

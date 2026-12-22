@@ -36,7 +36,8 @@ async def get_current_user_profile(user_context: dict = Depends(get_user_context
     """Get current user's profile"""
     try:
         firebase_uid = user_context['firebase_uid']
-        student_id = user_context['student_id']
+        # The profile is the login's own, whichever child is playing.
+        student_id = user_context.get('own_student_id', user_context['student_id'])
         
         # Try to get existing profile
         profile = await user_profiles_service.get_user_profile(firebase_uid)
@@ -71,7 +72,7 @@ async def update_current_user_profile(
     """Update user profile with onboarding support"""
     try:
         firebase_uid = user_context['firebase_uid']
-        student_id = user_context['student_id']
+        student_id = user_context.get('own_student_id', user_context['student_id'])
         updates = {}
 
         # Handle basic profile updates

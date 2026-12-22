@@ -1,0 +1,288 @@
+{
+  "id": "blend-tiles",
+  "title": "Blend Tiles",
+  "request": {
+    "topic": "Phonics: consonant blends and digraphs",
+    "grade": "grade 1",
+    "objective": "Read and build one-syllable words with consonant blends and digraphs (LA001-03-F)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry blend-tiles, written by Claude Code (no model call), USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "Built on the word ladder's letter mat, extended so a tile can hold several letters (params.tiles) and the mat can have up to four places; a picture word is then judged whole.",
+    "12-21 device look: lamp (an oil lamp picture a child may not know) became hand; tile print shrinks with length so whale fits its card.",
+    "Eval judge 12-21: grades raised to 1 only: consonant blends and the digraphs sh, ch and ck are grade 1 phonics, and the printed chunks do not speak."
+  ],
+  "serves": {
+    "grades": [
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "blends keep both sounds; digraphs make one",
+    "summary": "Build the picture's word from letter cards that hold blends and digraphs (st + op, sh + ip, l + amp), then split blends and digraphs into letters (f r og, ch i ck), choosing between look-alike cards like sh and s, ch and sh."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "stop"
+          ]
+        },
+        "tiles": [
+          "st",
+          "sh",
+          "op"
+        ],
+        "frame": "__"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads st + op: stop.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-st",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-op",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-sh",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-op",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes shop: picks the sh card for the s sound."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "hand"
+          ]
+        },
+        "tiles": [
+          "l",
+          "h",
+          "amp",
+          "and"
+        ],
+        "frame": "__"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads h + and: hand.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-and",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-h",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-amp",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes hamp: the blend at the end is nd, not mp."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "ship"
+          ]
+        },
+        "tiles": [
+          "s",
+          "h",
+          "sh",
+          "ip",
+          "op"
+        ],
+        "frame": "__"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads sh + ip: ship.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-sh",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ip",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ip",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes sip: hears /sh/ and picks s alone."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "frog"
+          ]
+        },
+        "tiles": [
+          "f",
+          "r",
+          "l",
+          "og",
+          "d"
+        ],
+        "frame": "___"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "tempting"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads f + r + og: frog.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-f",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-r",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-og",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-f",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-l",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-og",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes flog: r and l are mixed up in the blend."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "chick"
+          ]
+        },
+        "tiles": [
+          "c",
+          "h",
+          "ch",
+          "sh",
+          "i",
+          "ck",
+          "k"
+        ],
+        "frame": "___"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Make the picture's word.",
+      "goal": "The mat reads ch + i + ck: chick.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-ch",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ck",
+          "to": "#c2-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-sh",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-ck",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes shick: sh and ch are mixed up."
+    }
+  ]
+}

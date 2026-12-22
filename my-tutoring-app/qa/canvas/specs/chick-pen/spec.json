@@ -1,0 +1,360 @@
+{
+  "id": "chick-pen",
+  "title": "Pen for the Chicks",
+  "request": {
+    "topic": "Shapes: inside and outside; closed shapes",
+    "grade": "preschool (age 4) to kindergarten",
+    "objective": "Build a fence all the way round the chicks so the fox cannot get in: a pen is closed, with no gap anywhere, it must have every chick inside, and a pond can be one side of it."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, with no gravity: a yard seen from above), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build seen from above: fence pieces go anywhere in the yard. The goal asks whether any path of open squares, side to side, leads from a chick to the edge of the yard; the fox walks through any gap but not over a fence or through the pond. A tight pen, a wide pen, posts or long rails all pass.",
+    "Fence pieces come in two directions (across and up) so no turning is needed. A piece put on a chick or in the pond goes back to the bin.",
+    "Tapping the fox is a test the child may skip: it runs in along the gap, or prowls round the outside. Nothing before it shows whether the pen is closed.",
+    "Problem 1: one chick (the miss leaves one side open); problem 2: three chicks not in a line (the miss pens two and leaves one out); problem 3: a chick beside the pond with only a few pieces, so the pond has to be one side (the miss leaves the far side open)."
+  ],
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "a closed fence has an inside",
+    "summary": "Build a fence from posts and rails all the way round one chick, three chicks, then a chick by a pond so a fox cannot get in; a closed shape with no gap has an inside."
+  },
+  "problems": [
+    {
+      "params": {
+        "chicks": [
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      "ask": "A fox is coming! Build a fence all the way round the chick.",
+      "goal": "Fence on every side of the chick, with no gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c6-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post",
+          "to": "#c5-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post",
+          "to": "#c7-3",
+          "shot": "pen"
+        },
+        {
+          "do": "click",
+          "target": "#fox"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-up",
+            "to": "#c5-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-up",
+            "to": "#c7-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c6-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c6-2"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c5-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c8-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c5-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c8-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-up",
+            "to": "#c4-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-up",
+            "to": "#c9-3"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c6-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post",
+          "to": "#c5-3"
+        },
+        {
+          "do": "click",
+          "target": "#fox"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "chicks": [
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ]
+      },
+      "ask": "Now there are three chicks. Build a pen with all three chicks inside.",
+      "goal": "A closed fence with every chick inside it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c6-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c6-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-up",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-up",
+          "to": "#c8-3",
+          "shot": "pen"
+        },
+        {
+          "do": "click",
+          "target": "#fox"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c6-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c6-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c4-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c4-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c8-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c8-4"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c5-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c5-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post",
+          "to": "#c4-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post",
+          "to": "#c7-3"
+        },
+        {
+          "do": "click",
+          "target": "#fox"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    },
+    {
+      "params": {
+        "chicks": [
+          [
+            3,
+            3
+          ]
+        ],
+        "pond": {
+          "col": 0,
+          "row": 2,
+          "w": 3,
+          "h": 3
+        },
+        "parts": {
+          "across": 2,
+          "post": 2,
+          "up": 0
+        }
+      },
+      "ask": "This chick is by the pond, and there are only a few fence pieces. Keep the fox out.",
+      "goal": "A closed pen round the chick that uses the pond as one side.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c4-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c4-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-post",
+          "to": "#c4-3",
+          "shot": "pen"
+        },
+        {
+          "do": "click",
+          "target": "#fox"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c4-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-across",
+            "to": "#c4-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-post",
+            "to": "#c5-3"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c4-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-across",
+          "to": "#c4-2"
+        },
+        {
+          "do": "click",
+          "target": "#fox"
+        },
+        {
+          "do": "wait",
+          "ms": 1400
+        }
+      ]
+    }
+  ]
+}

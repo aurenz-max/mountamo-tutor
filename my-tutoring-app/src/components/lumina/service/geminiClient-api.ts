@@ -4,6 +4,7 @@
 // POST-REFACTOR: All primitive generation now routes through generateComponentContent
 // Individual primitive endpoints have been removed from route.ts
 
+import { childHeader } from '@/lib/activeChild';
 import {
   ItemDetailData,
   ExhibitManifest,
@@ -35,7 +36,7 @@ async function generationHeaders(): Promise<Record<string, string>> {
   try {
     const { auth } = await import('@/lib/firebase');
     const token = await auth.currentUser?.getIdToken();
-    if (token) headers.Authorization = `Bearer ${token}`;
+    if (token) Object.assign(headers, { Authorization: `Bearer ${token}` }, childHeader());
   } catch { /* anonymous/offline generation can continue */ }
   return headers;
 }

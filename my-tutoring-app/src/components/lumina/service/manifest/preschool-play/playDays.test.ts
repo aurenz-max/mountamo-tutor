@@ -12,26 +12,28 @@ import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, getPlayDay, oneCanvasPl
 import { buildPlayDayBrief, buildPlayDayManifest } from './play-day-manifest';
 import { BAR, CANVAS_MOTOR, MOTOR_LADDER, type MotorStep } from './playMotor';
 import { CANVAS_NUMBER, NUMBER_LADDER, type NumberStep } from './playSteps';
+import { SESSION_NEW } from './playSessions';
 import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDayProgress';
 
-const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention'];
+const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention', 'Building'];
 const FINISHERS = ['Listening and doing', 'Words', 'Stories', 'Feelings and friends'];
-const TIERS = ['age-3', 'age-4', 'ready-for-k'] as const;
+const TIERS = ['age-3', 'age-4', 'ready-for-k', 'kindergarten'] as const;
 const rank = (t: (typeof TIERS)[number]) => TIERS.indexOf(t);
 const ladder = JSON.parse(readFileSync('qa/canvas/ladder/ladder.json', 'utf8')) as Array<
-  { strand: string } & Record<'three' | 'four' | 'five', Array<[string, string]>>>;
+  { strand: string } & Record<'three' | 'four' | 'five', Array<[string, string]>> & { k: string[] }>;
 
 describe('play canvases', () => {
   it('describes every ladder canvas as the ladder and the library do', () => {
     const rungs = ladder.flatMap(s => (['three', 'four', 'five'] as const).flatMap((age, i) =>
       s[age].map(([id]) => ({ id, strand: s.strand, tier: TIERS[i] }))));
+    for (const s of ladder) for (const id of s.k) if (PLAY_CANVASES[id]) expect(PLAY_CANVASES[id], id).toMatchObject({ strand: s.strand, tier: 'kindergarten' });
     // A rung still being built has no library entry, so it cannot be played yet.
     for (const r of rungs.filter(r => findCanvas(r.id))) expect(PLAY_CANVASES[r.id], `${r.id} is on the ladder: add it to playCanvases.ts and a play day`).toMatchObject({ strand: r.strand, tier: r.tier });
     const library = [...CANVAS_LIBRARY, ...CANVAS_PILOT];
     for (const [id, c] of Object.entries(PLAY_CANVASES)) {
       const entry = library.find(e => e.id === id);
       expect(entry, id).toBeDefined();
-      expect(isPreschoolCanvas(entry!), id).toBe(true);
+      expect(c.tier === 'kindergarten' ? entry!.grades.includes('K') : isPreschoolCanvas(entry!), id).toBe(true);
       expect({ title: c.title, subject: c.subject }).toEqual({ title: entry!.title, subject: entry!.subject });
     }
   });
@@ -44,7 +46,8 @@ describe('play days', () => {
       expect(met.has(d.canvases[1]), `${d.title}: the middle canvas is new`).toBe(false);
       d.canvases.forEach(id => met.add(id));
     }
-    expect(Object.keys(PLAY_CANVASES).filter(id => !met.has(id))).toEqual([]);
+    // A session brings in the rest (`playSessions.test.ts`).
+    expect(Object.keys(PLAY_CANVASES).filter(id => !met.has(id) && !SESSION_NEW[id])).toEqual([]);
   });
 
   it('rests a canvas before it comes back', () => {
@@ -206,6 +209,16 @@ describe('which day is today', () => {
     const all = Object.fromEntries(PLAY_DAYS.map((d, i) => [d.id, { finished_on: i === 4 ? '2026-10-01' : '2026-11-01' }]));
     expect(todaysPlayDay(all, today)).toBe(PLAY_DAYS[4]);
     expect(localDate(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
+  });
+
+  it('starts at the level the child starts at, then keeps the same order', () => {
+    const at = PLAY_DAYS.findIndex(d => d.tier === 'age-4');
+    expect(todaysPlayDay({}, today, 'age-3')).toBe(one);
+    expect(todaysPlayDay({}, today, 'age-4')).toBe(PLAY_DAYS[at]);
+    expect(todaysPlayDay({ [PLAY_DAYS[at].id]: { finished_on: today } }, today, 'age-4')).toBe(PLAY_DAYS[at + 1]);
+    // The days below the start never come up, even when every other day has been had.
+    const all = Object.fromEntries(PLAY_DAYS.slice(at).map((d, i) => [d.id, { finished_on: i === 3 ? '2026-10-01' : '2026-11-01' }]));
+    expect(todaysPlayDay(all, today, 'age-4')).toBe(PLAY_DAYS[at + 3]);
   });
 
   it('joins the profile and this browser, and lists finished days latest first', () => {

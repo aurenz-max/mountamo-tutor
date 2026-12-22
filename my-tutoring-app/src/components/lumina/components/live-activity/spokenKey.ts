@@ -20,6 +20,10 @@ export interface SpokenKey {
   menu?: readonly string[];
   /** A meaning key: the idea in one sentence, and what does not explain it ("the example read back"). */
   meaning?: { idea: string; notIt: string };
+  /** The answer is this letter's NAME: the clip is heard among every letter's name and sound (`hearCandidates`). */
+  letterName?: string;
+  /** The answer is the sound of this letter, when its spoken form could be another letter's (c and k both say /k/). */
+  letterSound?: string;
 }
 
 const quoted = (words: readonly string[]) => words.map(word => `"${word}"`).join(', ');
@@ -78,6 +82,10 @@ export function askLeaks(ask: string, key: SpokenKey, given: readonly string[] =
     .filter(answer => namesAnswer(ask, answer) && !given.some(text => namesAnswer(text, answer)))
     .map(answer => `says the answer "${answer}"`);
 }
+
+/** A hint that gives the answer away: it says an accepted answer, and is not just listing a menu key's choices again. */
+export const saysTheAnswer = (hint: string, key: SpokenKey): boolean =>
+  !(key.menu?.length && key.menu.every(word => containsPhrase(hint, word))) && keyAnswers(key).some(answer => namesAnswer(hint, answer));
 
 /**
  * Each surface (the ask, a printed stimulus, a picture's name) that names an accepted answer, with the first answer

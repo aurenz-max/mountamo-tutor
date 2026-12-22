@@ -18,6 +18,7 @@ import type {
   DemonstratedSkill,
   SessionEngagement,
 } from '../types';
+import { childKey } from '@/lib/activeChild';
 import { submitEvaluationToBackend } from '../api/evaluationApi';
 import { notePlayCanvasResult } from '../../service/manifest/preschool-play/playDayProgress';
 import { captureMisconception } from '../diagnosis/captureMisconception';
@@ -216,8 +217,8 @@ export function EvaluationProvider({
     if (!persistToStorage || typeof window === 'undefined') return;
 
     try {
-      const pendingData = localStorage.getItem(STORAGE_KEY_PENDING);
-      const failedData = localStorage.getItem(STORAGE_KEY_FAILED);
+      const pendingData = localStorage.getItem(childKey(STORAGE_KEY_PENDING));
+      const failedData = localStorage.getItem(childKey(STORAGE_KEY_FAILED));
 
       if (pendingData) {
         const parsed = JSON.parse(pendingData) as QueuedEvaluation[];
@@ -238,8 +239,8 @@ export function EvaluationProvider({
     if (!persistToStorage || typeof window === 'undefined') return;
 
     try {
-      localStorage.setItem(STORAGE_KEY_PENDING, JSON.stringify(pendingSubmissions));
-      localStorage.setItem(STORAGE_KEY_FAILED, JSON.stringify(failedSubmissions));
+      localStorage.setItem(childKey(STORAGE_KEY_PENDING), JSON.stringify(pendingSubmissions));
+      localStorage.setItem(childKey(STORAGE_KEY_FAILED), JSON.stringify(failedSubmissions));
     } catch (error) {
       console.error('[EvaluationContext] Failed to save to storage:', error);
     }

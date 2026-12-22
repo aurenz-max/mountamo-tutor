@@ -1,0 +1,522 @@
+{
+ "id": "abc-h-to-n",
+ "title": "ABC Bug: H to N",
+ "request": {
+  "topic": "The alphabet in order: H to N",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Say which letter comes next, from H to N."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/alphabet-bug.tsx",
+ "polish": [
+  "One new idea: this short run of the alphabet, in order.",
+  "Problems 1 to 3 ask what comes next at the end of the run, the way the song goes. Then a letter falls out of the middle.",
+  "Help hangs this part of the alphabet above the bug, from two letters before it to a little after, to sing along."
+ ],
+ "problems": [
+  {
+   "params": {
+    "letters": [
+     "H",
+     "I",
+     "J",
+     "K"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "N",
+     "K",
+     "L"
+    ]
+   },
+   "ask": "Sing the letters on the bug. What comes next?",
+   "goal": "K is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "FGHIJKLM"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "FGHIJKLM",
+      "choices": [
+       "K",
+       "L"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "M",
+     "O",
+     "L"
+    ]
+   },
+   "ask": "What letter comes next here?",
+   "goal": "L is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "GHIJKLMN"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "GHIJKLMN",
+      "choices": [
+       "M",
+       "L"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "K",
+     "L",
+     "M",
+     "N"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "N",
+     "Q",
+     "O"
+    ]
+   },
+   "ask": "Sing along. Which letter comes next?",
+   "goal": "N is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "IJKLMNOP"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "IJKLMNOP",
+      "choices": [
+       "N",
+       "O"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "J",
+     "K",
+     "L",
+     "M",
+     "N"
+    ],
+    "gaps": [
+     2
+    ],
+    "choices": [
+     "O",
+     "G",
+     "L"
+    ]
+   },
+   "ask": "One letter fell off! Which one?",
+   "goal": "L is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "HIJKLMN"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "HIJKLMN",
+      "choices": [
+       "O",
+       "L"
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "I",
+     "J",
+     "K",
+     "L",
+     "M"
+    ],
+    "gaps": [
+     1
+    ],
+    "choices": [
+     "R",
+     "J",
+     "E"
+    ]
+   },
+   "ask": "Which letter is missing now?",
+   "goal": "J is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is this bit of the song. Sing it, and listen for the letter that is not on the bug.",
+     "params": {
+      "song": "GHIJKLM"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the song to sing.",
+     "params": {
+      "song": "GHIJKLM",
+      "choices": [
+       "J",
+       "E"
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "letters come in one fixed order",
+  "summary": "ABC order, one short run: the child fills in or says the missing letter from H to N."
+ }
+}

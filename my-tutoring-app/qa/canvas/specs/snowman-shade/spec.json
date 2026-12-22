@@ -1,0 +1,331 @@
+{
+  "id": "snowman-shade",
+  "title": "Shade for the Snowman",
+  "request": {
+    "topic": "Sunlight and shade",
+    "grade": "preschool (age 4) to kindergarten",
+    "objective": "Build a shade that keeps the sunlight off a snowman so he does not melt: light comes in a straight line from the sun, so a high sun needs something over him, a low sun needs something on its side, and a sun that moves all day needs both."
+  },
+  "from": "written by Claude Code (no model call) on the open-build kit (useBuild, settleBlocks, buildTop), USER 2026-12-17",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build: the goal follows a straight line from every square of the snowman toward each sun of the day and asks whether a standing block is on it. A roof on posts, a tall wall, a wall further away and taller, or a whole house all pass where they block the light.",
+    "The suns are part of the world (where the light comes from), not a hint: problem 1 has the sun high overhead, problem 2 low on the left, problem 3 the whole day with the sun's path drawn from left to right.",
+    "Sunshine is a test the child may skip: rays come in from the sun to the first thing they reach, and the snowman drips where a ray reaches him. Before it nothing shows whether he is in the shade.",
+    "The misses are the misconceptions about shade: a wall beside the snowman under a noon sun, a wall on the side away from a low sun, and walls with no roof for a sun that also goes overhead. A block put on his head knocks off."
+  ],
+  "serves": {
+    "grades": [
+      "PK",
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "build",
+      "experiment"
+    ],
+    "mechanism": "light travels straight; blocks make shade",
+    "summary": "Build any shade from blocks that keeps sunlight off a snowman: a roof for a high sun, a wall on the sun's side for a low sun, both for a sun that moves all day. Reducing the sun's warming with a structure."
+  },
+  "problems": [
+    {
+      "params": {
+        "suns": [
+          "top"
+        ]
+      },
+      "ask": "The sun is shining on the snowman! Build a shade so he will not melt.",
+      "goal": "A block over the snowman, held up at both ends and above his hat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c5-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c7-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-roof",
+          "to": "#c6-4",
+          "shot": "shade"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c8-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c8-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c7-5",
+            "ox": -22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c5-2"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "suns": [
+          "left"
+        ]
+      },
+      "ask": "Now it is morning, and the sun is low. Keep the sunlight off the snowman.",
+      "goal": "A block on the straight line from every part of the snowman to the low sun on the left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c5-2",
+          "shot": "shade"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c3-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c3-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c3-4"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-small",
+            "to": "#c7-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-roof",
+            "to": "#c6-4"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c7-2"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "params": {
+        "suns": [
+          "left",
+          "top",
+          "right"
+        ]
+      },
+      "ask": "The sun goes across the sky all day. Keep the snowman in the shade all day long.",
+      "goal": "Blocks on the line to the morning sun, the noon sun and the afternoon sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c5-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c7-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-roof",
+          "to": "#c6-4",
+          "shot": "shade"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c5-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c7-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-tall",
+            "to": "#c7-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-long",
+            "to": "#c6-5",
+            "ox": -22
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c5-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c5-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-tall",
+          "to": "#c7-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-small",
+          "to": "#c7-2"
+        },
+        {
+          "do": "click",
+          "target": "#sun"
+        },
+        {
+          "do": "wait",
+          "ms": 800
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+ "id": "two-sounds-one-word",
+ "title": "Two Sounds, One Word",
+ "request": {
+  "topic": "Blending: two single sounds",
+  "grade": "kindergarten",
+  "objective": "Put two single sounds together to make a word."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/sound-train.tsx",
+ "polish": [
+  "One new idea: every piece is one single sound. Only two of them.",
+  "One other picture shares the last sound and one shares the first."
+ ],
+ "problems": [
+  {
+   "params": {
+    "word": "bee",
+    "cars": [
+     {
+      "say": {
+       "sound": "b"
+      }
+     },
+     {
+      "say": "ee"
+     }
+    ],
+    "pics": [
+     [
+      "key",
+      "🔑"
+     ],
+     [
+      "bee",
+      "🐝"
+     ],
+     [
+      "boat",
+      "⛵"
+     ]
+    ],
+    "place": "beach",
+    "wrong": [
+     {
+      "says": "key",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "boat",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "only sounds",
+      "because": "says the two sounds apart and no word"
+     }
+    ]
+   },
+   "ask": "Two sounds this time. Push them together. Which picture is it?",
+   "goal": "The picture of the bee is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "bee",
+        "🐝"
+       ],
+       [
+        "key",
+        "🔑"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "shoe",
+    "cars": [
+     {
+      "say": "sh"
+     },
+     {
+      "say": "oo"
+     }
+    ],
+    "pics": [
+     [
+      "shoe",
+      "👟"
+     ],
+     [
+      "moon",
+      "🌙"
+     ],
+     [
+      "sheep",
+      "🐑"
+     ]
+    ],
+    "place": "snow",
+    "wrong": [
+     {
+      "says": "sheep",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "moon",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "only sounds",
+      "because": "says the two sounds apart and no word"
+     }
+    ]
+   },
+   "ask": "What word do these two sounds make?",
+   "goal": "The picture of the shoe is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "sheep",
+        "🐑"
+       ],
+       [
+        "shoe",
+        "👟"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "pie",
+    "cars": [
+     {
+      "say": {
+       "sound": "p"
+      }
+     },
+     {
+      "say": "eye"
+     }
+    ],
+    "pics": [
+     [
+      "tie",
+      "👔"
+     ],
+     [
+      "pig",
+      "🐷"
+     ],
+     [
+      "pie",
+      "🥧"
+     ]
+    ],
+    "place": "park",
+    "wrong": [
+     {
+      "says": "tie",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "pig",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "only sounds",
+      "because": "says the two sounds apart and no word"
+     }
+    ]
+   },
+   "ask": "Tap the cars. Find the word they make.",
+   "goal": "The picture of the pie is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "pie",
+        "🥧"
+       ],
+       [
+        "tie",
+        "👔"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "key",
+    "cars": [
+     {
+      "say": {
+       "sound": "k"
+      }
+     },
+     {
+      "say": "ee"
+     }
+    ],
+    "pics": [
+     [
+      "key",
+      "🔑"
+     ],
+     [
+      "cup",
+      "🥤"
+     ],
+     [
+      "bee",
+      "🐝"
+     ]
+    ],
+    "place": "forest",
+    "wrong": [
+     {
+      "says": "bee",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "cup",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "only sounds",
+      "because": "says the two sounds apart and no word"
+     }
+    ]
+   },
+   "ask": "Say the sounds faster and faster. Which picture is it?",
+   "goal": "The picture of the key is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "bee",
+        "🐝"
+       ],
+       [
+        "key",
+        "🔑"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "tie",
+    "cars": [
+     {
+      "say": {
+       "sound": "t"
+      }
+     },
+     {
+      "say": "eye"
+     }
+    ],
+    "pics": [
+     [
+      "pie",
+      "🥧"
+     ],
+     [
+      "tie",
+      "👔"
+     ],
+     [
+      "tea",
+      "🍵"
+     ]
+    ],
+    "place": "garden",
+    "wrong": [
+     {
+      "says": "pie",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "tea",
+      "because": "keeps one sound and changes the other"
+     },
+     {
+      "says": "only sounds",
+      "because": "says the two sounds apart and no word"
+     }
+    ]
+   },
+   "ask": "One more! Find the picture of the word.",
+   "goal": "The picture of the tie is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "tie",
+        "👔"
+       ],
+       [
+        "pie",
+        "🥧"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "two sounds make a word",
+  "summary": "Blending two sounds: the child joins two single sounds (b, ee) into a word and finds or says it."
+ }
+}

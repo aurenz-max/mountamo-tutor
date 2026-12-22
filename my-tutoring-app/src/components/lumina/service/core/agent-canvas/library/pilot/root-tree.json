@@ -1,0 +1,662 @@
+{
+ "id": "root-tree",
+ "title": "Word Tree",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "root meaning with prefixes and suffixes",
+  "grades": [
+   "3",
+   "4"
+  ],
+  "summary": "The child grafts prefix and suffix leaves onto a root so each branch makes the word its clue describes (helpless, helper, helpful; export, portable, transport, import; photographer, autograph, paragraph), and picks the root a family of words shares, which shows they use a root's meaning and affixes to work out word meanings."
+ },
+ "request": {
+  "topic": "Roots and affixes",
+  "grade": "3",
+  "objective": "Use a root's meaning with prefixes and suffixes to build words that match their meanings (player, replay; export, portable, transport, import; photographer, autograph, paragraph), and pick the root a word family shares."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Word Tree: one root carries one meaning across a family of words. The root sits on the trunk; each branch has a\n  // clue card and a word made of [prefix] root [suffix]. The child taps a leaf (a prefix like re- or a suffix like -er;\n  // leaves are never used up) and then a matching empty spot on a branch to graft it there; tapping a filled spot with\n  // no leaf picked takes the leaf off. In pick mode the branches already hold their prefixes and suffixes and the root\n  // is missing: the child taps one of the root cards to grow it on every branch.\n  // params.root: the root's letters. params.meaning: what the root means (shown under it).\n  // params.branches: [{ id, clue, pre (leaf id or ''), suf (leaf id or '') }]; pre and suf are read by the goal only,\n  //   except in pick mode where they are drawn. params.leaves: [{ id, text, side ('pre' | 'suf') }] in tray order.\n  // params.pick: [{ id, text }] root cards (pick mode); params.wantRoot: the right card's id (read by the goal only).\n  const pickMode = Array.isArray(params.pick) && params.pick.length > 0;\n  const branches = (Array.isArray(params.branches) && params.branches.length ? params.branches : [\n    { id: 'a', clue: 'someone who plays', pre: '', suf: 'er' }, { id: 'b', clue: 'play again', pre: 're', suf: '' },\n  ]).slice(0, 4);\n  const leaves = (Array.isArray(params.leaves) ? params.leaves : [\n    { id: 're', text: 're', side: 'pre' }, { id: 'er', text: 'er', side: 'suf' },\n  ]).slice(0, 8);\n  const leafText = id => { const l = leaves.find(v => v.id === id); return l ? l.text : ''; };\n\n  const [graft, setGraft] = useState(() => Object.fromEntries(branches.map(b => [b.id, pickMode ? { pre: b.pre || '', suf: b.suf || '' } : { pre: '', suf: '' }])));\n  const [root, setRoot] = useState(pickMode ? null : (params.root || 'play'));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = id => { picked.current = id; setPick(id); };\n\n  const rootText = pickMode ? (root ? params.pick.find(r => r.id === root).text : '') : root;\n  const wordOf = b => leafText(graft[b.id].pre) + (rootText || '___') + leafText(graft[b.id].suf);\n  const goalMet = pickMode ? root === params.wantRoot\n    : branches.every(b => graft[b.id].pre === (b.pre || '') && graft[b.id].suf === (b.suf || ''));\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      root: rootText || 'not chosen yet',\n      branches: branches.map(b => `clue \"${b.clue}\": ${wordOf(b)}`).join('; '),\n      leafPicked: pick ? leafText(pick) : 'none',\n    });\n  }, [graft, root, pick, goalMet]);\n\n  const tapLeaf = id => { lumina.say(leafText(id)); choose(picked.current === id ? null : id); };\n  const tapSpot = (bid, side) => {\n    if (pickMode) return;\n    const id = picked.current;\n    if (id === null) {\n      if (graft[bid][side]) setGraft(g => ({ ...g, [bid]: { ...g[bid], [side]: '' } }));\n      return;\n    }\n    const l = leaves.find(v => v.id === id);\n    if (!l || l.side !== side) return;\n    setGraft(g => ({ ...g, [bid]: { ...g[bid], [side]: id } }));\n    lumina.say(leafText(side === 'pre' ? id : graft[bid].pre) + rootText + leafText(side === 'suf' ? id : graft[bid].suf));\n  };\n  const tapRoot = id => { setRoot(id); lumina.say(params.pick.find(r => r.id === id).text); };\n\n  const W = 680, FS = 26, ROW_H = 92, TOP = 20;\n  const H0 = TOP + branches.length * ROW_H;\n  const trayRows = Math.ceil((pickMode ? params.pick.length : leaves.length) / 4);\n  const RB = H0 + 8, TY = H0 + 86;\n  const H = TY + trayRows * 66 + 26;\n  const PX = 200, SW = 110, RW = 124;\n  const rowY = i => TOP + i * ROW_H + 50;\n\n  const spot = (b, side, x, y) => {\n    const v = graft[b.id][side];\n    if (pickMode && !v) return null;\n    return <g id={side + '-' + b.id} onClick={() => tapSpot(b.id, side)} style={{ cursor: pickMode ? 'default' : 'pointer' }}>\n      <rect x={x} y={y - 24} width={SW} height=\"48\" rx={side === 'pre' ? 24 : 24} fill={v ? '#bbf7d0' : '#0f172a'}\n        stroke={v ? '#15803d' : '#475569'} strokeWidth=\"2.5\" strokeDasharray={v ? '' : '7 6'} />\n      {v ? <text x={x + SW / 2} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS} fontWeight=\"700\" fill=\"#14532d\">{leafText(v)}</text> : null}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Word Tree\" caption={pickMode ? 'Tap the root that grows every word on the tree. Read each clue.' : 'Tap a leaf, then tap a spot on a branch to make the word on its clue.'}>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"70\" y={TOP} width=\"56\" height={RB + 10 - TOP} rx=\"12\" fill=\"#78350f\" />\n        <rect x=\"24\" y={RB} width=\"148\" height=\"64\" rx=\"12\" fill=\"#92400e\" stroke=\"#fbbf24\" strokeWidth=\"2.5\" />\n        <text x=\"98\" y={RB + 26} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"26\" fontWeight=\"800\" fill=\"#fef3c7\">{rootText || '?'}</text>\n        {params.meaning ? <text x=\"98\" y={RB + 52} textAnchor=\"middle\" fontSize=\"15\" fill=\"#fde68a\">{'\"' + params.meaning + '\"'}</text> : null}\n        {branches.map((b, i) => {\n          const y = rowY(i);\n          return <g key={b.id}>\n            <path d={`M126 ${y + 6} Q ${PX - 30} ${y + 6} ${PX - 6} ${y}`} stroke=\"#78350f\" strokeWidth=\"10\" fill=\"none\" />\n            <text x={PX} y={y - 34} fontSize=\"18\" fill=\"#e2e8f0\">{'🗒 ' + b.clue}</text>\n            {spot(b, 'pre', PX, y)}\n            <rect x={PX + SW + 6} y={y - 24} width={RW} height=\"48\" rx=\"8\" fill=\"#92400e\" stroke=\"#fbbf24\" strokeWidth=\"2\" />\n            <text x={PX + SW + 6 + RW / 2} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS} fontWeight=\"800\" fill=\"#fef3c7\">{rootText || '?'}</text>\n            {spot(b, 'suf', PX + SW + RW + 12, y)}\n          </g>;\n        })}\n        <rect x=\"16\" y={TY - 8} width={W - 32} height={trayRows * 66 + 10} rx=\"16\" fill=\"#14532d\" opacity=\"0.35\" />\n        {(pickMode ? params.pick : leaves).map((l, k) => {\n          const x = 30 + (k % 4) * 158, y = TY + Math.floor(k / 4) * 66;\n          const on = pickMode ? root === l.id : pick === l.id;\n          const label = pickMode ? l.text : (l.side === 'pre' ? l.text + '-' : '-' + l.text);\n          return <g key={l.id} id={(pickMode ? 'root-' : 'leaf-') + l.id} onClick={() => (pickMode ? tapRoot(l.id) : tapLeaf(l.id))} style={{ cursor: 'pointer' }}>\n            <rect x={x} y={y} width=\"146\" height=\"54\" rx={pickMode ? 10 : 27} fill={pickMode ? '#92400e' : '#22c55e'}\n              stroke={on ? '#38bdf8' : (pickMode ? '#fbbf24' : '#15803d')} strokeWidth={on ? 5 : 2} />\n            <text x={x + 73} y={y + 29} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS} fontWeight=\"800\" fill={pickMode ? '#fef3c7' : '#052e16'}>{label}</text>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "root": "play",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "someone who plays",
+      "pre": "",
+      "suf": "er"
+     },
+     {
+      "id": "b",
+      "clue": "to play again",
+      "pre": "re",
+      "suf": ""
+     },
+     {
+      "id": "c",
+      "clue": "full of play and fun",
+      "pre": "",
+      "suf": "ful"
+     }
+    ],
+    "leaves": [
+     {
+      "id": "un",
+      "text": "un",
+      "side": "pre"
+     },
+     {
+      "id": "re",
+      "text": "re",
+      "side": "pre"
+     },
+     {
+      "id": "less",
+      "text": "less",
+      "side": "suf"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     },
+     {
+      "id": "ful",
+      "text": "ful",
+      "side": "suf"
+     }
+    ]
+   },
+   "ask": "Graft leaves onto the play tree so each branch makes the word on its clue.",
+   "goal": "player, replay, playful. Unplay on the play-again branch is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-re"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-un"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ],
+   "scene": {
+    "root": "play",
+    "branches": "clue \"someone who plays\": play; clue \"to play again\": play; clue \"full of play and fun\": play",
+    "leafPicked": "none"
+   },
+   "proofScene": {
+    "root": "play",
+    "branches": "clue \"someone who plays\": player; clue \"to play again\": replay; clue \"full of play and fun\": playful",
+    "leafPicked": "ful"
+   },
+   "missScene": {
+    "root": "play",
+    "branches": "clue \"someone who plays\": player; clue \"to play again\": unplay; clue \"full of play and fun\": playful",
+    "leafPicked": "ful"
+   }
+  },
+  {
+   "params": {
+    "root": "help",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "without help",
+      "pre": "",
+      "suf": "less"
+     },
+     {
+      "id": "b",
+      "clue": "someone who helps",
+      "pre": "",
+      "suf": "er"
+     },
+     {
+      "id": "c",
+      "clue": "full of help",
+      "pre": "",
+      "suf": "ful"
+     }
+    ],
+    "leaves": [
+     {
+      "id": "re",
+      "text": "re",
+      "side": "pre"
+     },
+     {
+      "id": "un",
+      "text": "un",
+      "side": "pre"
+     },
+     {
+      "id": "ful",
+      "text": "ful",
+      "side": "suf"
+     },
+     {
+      "id": "ing",
+      "text": "ing",
+      "side": "suf"
+     },
+     {
+      "id": "less",
+      "text": "less",
+      "side": "suf"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     }
+    ]
+   },
+   "ask": "Graft leaves onto the help tree so each branch makes the word on its clue.",
+   "goal": "helpless, helper, helpful. Putting -ful on the without-help branch is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-less"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-ful"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-less"
+    },
+    {
+     "do": "click",
+     "target": "#suf-c"
+    }
+   ],
+   "scene": {
+    "root": "help",
+    "branches": "clue \"without help\": help; clue \"someone who helps\": help; clue \"full of help\": help",
+    "leafPicked": "none"
+   },
+   "proofScene": {
+    "root": "help",
+    "branches": "clue \"without help\": helpless; clue \"someone who helps\": helper; clue \"full of help\": helpful",
+    "leafPicked": "ful"
+   },
+   "missScene": {
+    "root": "help",
+    "branches": "clue \"without help\": helpful; clue \"someone who helps\": helper; clue \"full of help\": helpless",
+    "leafPicked": "less"
+   }
+  },
+  {
+   "params": {
+    "root": "port",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "to carry goods out of a country",
+      "pre": "ex",
+      "suf": ""
+     },
+     {
+      "id": "b",
+      "clue": "able to be carried",
+      "pre": "",
+      "suf": "able"
+     },
+     {
+      "id": "c",
+      "clue": "to carry from one place to another",
+      "pre": "trans",
+      "suf": ""
+     },
+     {
+      "id": "d",
+      "clue": "to carry goods into a country",
+      "pre": "im",
+      "suf": ""
+     }
+    ],
+    "leaves": [
+     {
+      "id": "im",
+      "text": "im",
+      "side": "pre"
+     },
+     {
+      "id": "trans",
+      "text": "trans",
+      "side": "pre"
+     },
+     {
+      "id": "re",
+      "text": "re",
+      "side": "pre"
+     },
+     {
+      "id": "ex",
+      "text": "ex",
+      "side": "pre"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     },
+     {
+      "id": "able",
+      "text": "able",
+      "side": "suf"
+     }
+    ],
+    "meaning": "carry"
+   },
+   "ask": "Port means carry. Graft leaves so each branch makes the word on its clue.",
+   "goal": "export, portable, transport, import. Swapping ex- and im- (in for out) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-ex"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-able"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-trans"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-im"
+    },
+    {
+     "do": "click",
+     "target": "#pre-d"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-im"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-able"
+    },
+    {
+     "do": "click",
+     "target": "#suf-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-trans"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-ex"
+    },
+    {
+     "do": "click",
+     "target": "#pre-d"
+    }
+   ],
+   "scene": {
+    "root": "port",
+    "branches": "clue \"to carry goods out of a country\": port; clue \"able to be carried\": port; clue \"to carry from one place to another\": port; clue \"to carry goods into a country\": port",
+    "leafPicked": "none"
+   },
+   "proofScene": {
+    "root": "port",
+    "branches": "clue \"to carry goods out of a country\": export; clue \"able to be carried\": portable; clue \"to carry from one place to another\": transport; clue \"to carry goods into a country\": import",
+    "leafPicked": "im"
+   },
+   "missScene": {
+    "root": "port",
+    "branches": "clue \"to carry goods out of a country\": import; clue \"able to be carried\": portable; clue \"to carry from one place to another\": transport; clue \"to carry goods into a country\": export",
+    "leafPicked": "ex"
+   }
+  },
+  {
+   "params": {
+    "root": "graph",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "a person who takes photos",
+      "pre": "photo",
+      "suf": "er"
+     },
+     {
+      "id": "b",
+      "clue": "your name, written by you",
+      "pre": "auto",
+      "suf": ""
+     },
+     {
+      "id": "c",
+      "clue": "a group of sentences written together",
+      "pre": "para",
+      "suf": ""
+     }
+    ],
+    "leaves": [
+     {
+      "id": "tele",
+      "text": "tele",
+      "side": "pre"
+     },
+     {
+      "id": "photo",
+      "text": "photo",
+      "side": "pre"
+     },
+     {
+      "id": "para",
+      "text": "para",
+      "side": "pre"
+     },
+     {
+      "id": "auto",
+      "text": "auto",
+      "side": "pre"
+     },
+     {
+      "id": "ic",
+      "text": "ic",
+      "side": "suf"
+     },
+     {
+      "id": "er",
+      "text": "er",
+      "side": "suf"
+     },
+     {
+      "id": "s",
+      "text": "s",
+      "side": "suf"
+     }
+    ],
+    "meaning": "write"
+   },
+   "ask": "Graph means write or draw. Graft leaves so each branch makes the word on its clue. One branch needs two leaves.",
+   "goal": "photographer, autograph, paragraph. Photograph without -er names the picture, not the person, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#leaf-photo"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-er"
+    },
+    {
+     "do": "click",
+     "target": "#suf-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-auto"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-para"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#leaf-photo"
+    },
+    {
+     "do": "click",
+     "target": "#pre-a"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-auto"
+    },
+    {
+     "do": "click",
+     "target": "#pre-b"
+    },
+    {
+     "do": "click",
+     "target": "#leaf-para"
+    },
+    {
+     "do": "click",
+     "target": "#pre-c"
+    }
+   ],
+   "scene": {
+    "root": "graph",
+    "branches": "clue \"a person who takes photos\": graph; clue \"your name, written by you\": graph; clue \"a group of sentences written together\": graph",
+    "leafPicked": "none"
+   },
+   "proofScene": {
+    "root": "graph",
+    "branches": "clue \"a person who takes photos\": photographer; clue \"your name, written by you\": autograph; clue \"a group of sentences written together\": paragraph",
+    "leafPicked": "para"
+   },
+   "missScene": {
+    "root": "graph",
+    "branches": "clue \"a person who takes photos\": photograph; clue \"your name, written by you\": autograph; clue \"a group of sentences written together\": paragraph",
+    "leafPicked": "para"
+   }
+  },
+  {
+   "params": {
+    "meaning": "carry",
+    "branches": [
+     {
+      "id": "a",
+      "clue": "to carry goods out",
+      "pre": "ex",
+      "suf": ""
+     },
+     {
+      "id": "b",
+      "clue": "able to be carried",
+      "pre": "",
+      "suf": "able"
+     },
+     {
+      "id": "c",
+      "clue": "to carry across",
+      "pre": "trans",
+      "suf": ""
+     },
+     {
+      "id": "d",
+      "clue": "to carry goods in",
+      "pre": "im",
+      "suf": ""
+     }
+    ],
+    "leaves": [
+     {
+      "id": "ex",
+      "text": "ex",
+      "side": "pre"
+     },
+     {
+      "id": "trans",
+      "text": "trans",
+      "side": "pre"
+     },
+     {
+      "id": "im",
+      "text": "im",
+      "side": "pre"
+     },
+     {
+      "id": "able",
+      "text": "able",
+      "side": "suf"
+     }
+    ],
+    "pick": [
+     {
+      "id": "sport",
+      "text": "sport"
+     },
+     {
+      "id": "form",
+      "text": "form"
+     },
+     {
+      "id": "port",
+      "text": "port"
+     },
+     {
+      "id": "play",
+      "text": "play"
+     }
+    ],
+    "wantRoot": "port"
+   },
+   "ask": "Every word on this tree has the root that means carry. Tap the root that grows all four words.",
+   "goal": "port: export, portable, transport, import. Sport has the same letters plus s but means a game, and form makes transform but not exform, so both are the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#root-port"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#root-sport"
+    }
+   ],
+   "scene": {
+    "root": "not chosen yet",
+    "branches": "clue \"to carry goods out\": ex___; clue \"able to be carried\": ___able; clue \"to carry across\": trans___; clue \"to carry goods in\": im___",
+    "leafPicked": "none"
+   },
+   "proofScene": {
+    "root": "port",
+    "branches": "clue \"to carry goods out\": export; clue \"able to be carried\": portable; clue \"to carry across\": transport; clue \"to carry goods in\": import",
+    "leafPicked": "none"
+   },
+   "missScene": {
+    "root": "sport",
+    "branches": "clue \"to carry goods out\": exsport; clue \"able to be carried\": sportable; clue \"to carry across\": transsport; clue \"to carry goods in\": imsport",
+    "leafPicked": "none"
+   }
+  }
+ ]
+}
