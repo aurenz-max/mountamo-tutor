@@ -8,14 +8,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { authorCanvas } from '@/components/lumina/service/agent-kit/canvas/canvasAuthor';
+import { canvasDir } from '@/components/lumina/service/core/agent-canvas/canvasDir';
+import { CANVAS_LIBRARY } from '@/components/lumina/service/core/agent-canvas/library';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
 import { canvasLesson, isCanvasSet, wrongPlay, type CanvasSet } from '@/components/lumina/service/core/agent-canvas/canvasLesson';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const DIR = () => join(process.cwd(), 'qa', 'canvas');
-const LIBRARY = () => join(process.cwd(), 'src', 'components', 'lumina', 'service', 'core', 'agent-canvas', 'library');
+const DIR = canvasDir;
+const LIBRARY = new Set(CANVAS_LIBRARY.map(e => e.id));
 const NAME = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'canvas';
 
@@ -54,14 +56,29 @@ function findShot(name: string, load: () => SavedCanvas, problem: number, kind: 
   return existsSync(legacy) ? { file: legacy } : null;
 }
 
-/** What the gallery shows of one saved canvas. Cached by the file's modified time: each file is 0.2-0.8 MB. */
-const listed = new Map<string, { modified: number; entry: Record<string, unknown> }>();
-function listEntry(name: string): Record<string, unknown> | null {
+/**
+ * What the gallery shows of one saved canvas. Cached by the file's modified time, in memory and in `.cache/`: the files
+ * are 0.2-0.8 MB each, so reading them all again after every server start made the gallery slow to open.
+ */
+const INDEX = () => join(DIR(), '.cache', 'gallery.json');
+type Listed = { modified: number; entry: Record<string, unknown> };
+let listed: Map<string, Listed> | null = null;
+function readIndex(): Map<string, Listed> {
+  try { return new Map(Object.entries(JSON.parse(readFileSync(INDEX(), 'utf8')) as Record<string, Listed>)); } catch { return new Map(); }
+}
+/** The index is a convenience: a failed write (a read-only host) only means the next start reads the files again. */
+function writeIndex(): void {
+  try {
+    mkdirSync(join(DIR(), '.cache'), { recursive: true });
+    writeFileSync(INDEX(), JSON.stringify(Object.fromEntries(listed ?? [])));
+  } catch { /* see above */ }
+}
+function listEntry(name: string, listed: Map<string, Listed>): Record<string, unknown> | null {
   const file = join(DIR(), `${name}.json`);
   try {
     const modified = statSync(file).mtimeMs;
     const hit = listed.get(name);
-    if (hit?.modified === modified) return { ...hit.entry, library: existsSync(join(LIBRARY(), `${name}.json`)) };
+    if (hit?.modified === modified) return { ...hit.entry, library: LIBRARY.has(name) };
     const d = JSON.parse(readFileSync(file, 'utf8')) as SavedCanvas;
     const problems = (d.problems?.length ? d.problems : [{ ask: d.ask, goal: d.goal }]).map((p, i) => ({
       ask: p.ask ?? d.ask ?? '', goal: p.goal ?? d.goal ?? '', shots: KINDS.filter(kind => findShot(name, () => d, i + 1, kind)),
@@ -73,7 +90,7 @@ function listEntry(name: string): Record<string, unknown> | null {
       ...(typeof d.agentDebug?.seconds === 'number' ? { seconds: d.agentDebug.seconds } : {}),
     };
     listed.set(name, { modified, entry });
-    return { ...entry, library: existsSync(join(LIBRARY(), `${name}.json`)) };
+    return { ...entry, library: LIBRARY.has(name) };
   } catch { return null; }
 }
 
@@ -103,9 +120,13 @@ export async function GET(request: NextRequest) {
     catch (e) { return NextResponse.json({ ...saved, lessonError: e instanceof Error ? e.message : String(e) }); }
   }
 
+  listed ??= readIndex();
+  const known = listed;
+  const before = new Map(known);
   const runs = !existsSync(DIR()) ? [] : readdirSync(DIR()).filter(f => f.endsWith('.json'))
-    .map(f => listEntry(f.replace(/\.json$/, ''))).filter((r): r is Record<string, unknown> => !!r)
+    .map(f => listEntry(f.replace(/\.json$/, ''), known)).filter((r): r is Record<string, unknown> => !!r)
     .sort((a, b) => (b.modified as number) - (a.modified as number));
+  if (Array.from(known).some(([name, e]) => before.get(name) !== e)) writeIndex();
   return NextResponse.json({ runs });
 }
 
