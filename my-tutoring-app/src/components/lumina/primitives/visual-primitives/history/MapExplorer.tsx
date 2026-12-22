@@ -277,7 +277,7 @@ const MapExplorerSurface: React.FC<MapExplorerProps> = ({ data, className, runti
   }
 
   const interactiveCompass = current?.type === 'name_direction' && !allChallengesComplete;
-  const real = townMap?.source === 'google_maps';
+  const real = townMap?.source === 'searched';
 
   return (
     <LuminaCard className={className}>
@@ -310,7 +310,7 @@ const MapExplorerSurface: React.FC<MapExplorerProps> = ({ data, className, runti
           {town && townMap && (
             <div className="text-sm text-slate-300">
               <span className="font-semibold text-slate-100">{townMap.name}</span>
-              <span className="text-slate-400"> · {townMap.city}{real ? ' · places from Google Maps' : ''}</span>
+              <span className="text-slate-400"> · {townMap.city}{real ? ' · real places' : ''}</span>
             </div>
           )}
 

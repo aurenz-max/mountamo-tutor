@@ -3,7 +3,7 @@
  *
  * Two scales share one language (north, south, east, west):
  * - the WORLD (a globe): continents and oceans; relations come from the curated table in mapGeo.
- * - a CITY: real places (Google Maps) at their true coordinates on a real street map. A direction is the true
+ * - a CITY: real places (found by a web search) at their true coordinates on a real street map. A direction is the true
  *   compass bearing between two places. An ask is made only when it is clean: the answer lies within a narrow
  *   cone of the named direction and no other place lies anywhere near that way, so the key is computed from what
  *   is drawn and a child cannot reasonably pick a second "right" place.
@@ -59,7 +59,7 @@ export interface TownMap {
   name: string;
   /** "Boston, Massachusetts". */
   city: string;
-  source: 'google_maps' | 'curated';
+  source: 'searched' | 'curated';
   center: { lat: number; lng: number };
   places: MapPlace[];
 }
@@ -267,7 +267,7 @@ export function buildSession(tasks: readonly MapTask[], map: TownMap | undefined
 }
 
 // ── The curated fallback city: the National Mall, laid out along the compass ────────────────────────
-/** Used when Google Maps returns no usable city. */
+/** Used when the search returns no usable city. */
 export const NATIONAL_MALL: TownMap = {
   name: 'The National Mall', city: 'Washington, D.C.', source: 'curated', center: { lat: 38.8893, lng: -77.0290 },
   places: [

@@ -25,7 +25,7 @@ import PhaseSummaryPanel from '../../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { CanvasFrame, acceptsParams, type CanvasAct } from '../../../../service/agent-kit/canvas/CanvasFrame';
-import { canvasHearLetterRequest, canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
+import { canvasHearLetterRequest, canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, withoutAnswers, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
 import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
@@ -227,7 +227,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     const correct = goal === true;
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: correct ? 'Yes, that works.' : 'Not yet. Look at what the canvas shows, then change something.', status: correct ? 'correct' : 'incorrect' });
-    const work = describeCanvasWork(scene);
+    const work = describeCanvasWork(correct ? scene : withoutAnswers(current, scene));
     const seen = session ? letterHands.current.get(session.id) : undefined;
     if (seen) seen.answeredAt ??= Date.now();
     // A problem built to test a named misconception: this Check is evidence for or against it.

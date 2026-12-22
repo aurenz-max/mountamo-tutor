@@ -88,7 +88,7 @@ export function mapScene(c: MapChallenge, map: TownMap | undefined, view: MapVie
   if (isTownTask(c.type) && map) {
     const from = placeById(map, c.fromId);
     return { objects: [], facts: {
-      map: `a real street map of ${map.name} in ${map.city}${map.source === 'google_maps' ? ' (places from Google Maps)' : ''}, `
+      map: `a real street map of ${map.name} in ${map.city}, `
         + 'with each place as a pin at its real spot, and a compass rose beside it that turns with the map',
       placesOnTheMap: map.places.map(p => p.name).join(', '),
       compass: !view.bearing || quadrant(-view.bearing) === 'north' ? 'north points up the screen'

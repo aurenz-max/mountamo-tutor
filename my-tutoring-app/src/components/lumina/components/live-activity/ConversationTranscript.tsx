@@ -24,6 +24,14 @@ export function transcriptTurns(messages: readonly TranscriptMessage[]): Transcr
   return turns;
 }
 
+/** The tutor's latest turn as one line, or null when it was a scripted cue. OpenAI sends a turn as single words and full stops. */
+export function latestTutorLine(messages: readonly TranscriptMessage[]): string | null {
+  const last = messages.filter(m => m.role === 'assistant').pop();
+  if (!last || last.cue) return null;
+  return last.streamId === undefined ? last.content
+    : messages.filter(m => m.role === 'assistant' && m.streamId === last.streamId).map(m => m.content).join('');
+}
+
 /** Presentation only: never replace the chunk feed consumed by the speech judge. */
 export default function ConversationTranscript({ messages }: { messages: readonly TranscriptMessage[] }) {
   const turns = transcriptTurns(messages);
