@@ -1,6 +1,20 @@
 # The picture library
 
-One checked picture per thing, kept once and reused by every activity. Decided with Chris on 2026-12-22.
+Checked pictures of real things, kept and reused by every activity. Decided with Chris on 2026-12-22.
+
+1. A lesson needs a picture of something. The library is looked in first.
+2. If it is not there, it is made through OpenAI, checked, and kept.
+3. The next lesson that needs it finds it. A thing used again gets another picture, up to four, and the one shown least comes first.
+
+## Where pictures are
+
+| Folder | What | Written by |
+|---|---|---|
+| `backend/assets/pictures` | photographs that ship with the app | `scripts/make_pictures.py`, or copied from the folder below |
+| `backend/assets/pictures-drawn` | SVGs drawn by us | by hand |
+| `~/.lumina/pictures`, or `LUMINA_PICTURES_DIR` | photographs made on demand | `app/services/picture_maker.py` |
+
+Each has an `index.json`. The last is outside the checkout, so the dev server and the Windows app on one computer share it and no branch change loses it. Its `state.json` holds how often each picture was shown, the words that could not be made, and what was spent each day. Nothing in it says who asked.
 
 ## The look
 
@@ -13,13 +27,13 @@ There is no house style. Three were tried (outlined, painted, clay) and Chris tu
 
 ## Writing a spec
 
-Specs are in `backend/scripts/picture_specs/`. What makes a picture look generic is a spec that only names the thing. Say which one it is and what it is doing.
+On demand, GPT-6 Luna writes the spec under these same rules (`SPEC_RULES`). Specs written by hand are in `backend/scripts/picture_specs/`. What makes a picture look generic is a spec that only names the thing. Say which one it is and what it is doing.
 
 | Field | What to write | From the dump truck |
 |---|---|---|
 | `subject` | the exact type, size, colour and material | a heavy three-axle road dump truck with a red cab and a bare grey steel box |
 | `moment` | one real thing happening, which shows what it is for | the box is raised and gravel is sliding out of the back |
-| `view` | where the child is standing | its left rear quarter, the whole truck in the frame |
+| `view` | which side the camera sees | its left rear quarter, the whole truck in the frame |
 | `parts` | 2 to 8 facts someone who knows the thing would check, each one visible from that view | a tailgate hinged at its top edge, swung open at the bottom |
 | `setting` | a plain place where it really works | a road-building site of flat packed dirt |
 
@@ -27,9 +41,10 @@ Specs are in `backend/scripts/picture_specs/`. What makes a picture look generic
 - `two_meanings: true` goes on every picture whose word means two things. "bat" is found only when the emoji says which bat.
 - `look: "photo"` is a scene of its own. Add `cutout: true` for the same thing cut out, to count, drag or put on a canvas.
 - `look: "object"` is a small everyday thing, cut out. Six share a sheet, so each costs a sixth as much.
-- No brand names, logos, writing or real people, and nothing about any child.
+- `lesson` is what an activity needs to ask about the thing: its `category`, a `clue` that never says the word, and a `stand_in` emoji. Every picture of one thing has the same.
+- No people, except an operator inside a machine. No brand names, logos or writing, and nothing about any child.
 
-The camera, light and wear rules shared by every photo are in `scripts/make_pictures.py`: child's standing height, plain daylight, dust and scuffs where use leaves them.
+The camera, light and wear rules shared by every photo are in `picture_maker.py`: a camera about a metre up, plain daylight, dust and scuffs where use leaves them.
 
 ## The check
 
@@ -37,7 +52,7 @@ Every picture is checked by GPT-6 Luna before it is kept.
 
 1. **Named without being told.** The checker says what it sees, and one of its names has to be the word.
 2. **Part by part.** It says what it sees at each of the spec's `parts` and marks it right, wrong or out of sight.
-3. **Made badly.** Not like a photograph, readable writing, a face on an object, or a part that could not work.
+3. **Made badly.** Not like a photograph, readable writing, a face on an object, a person, or a part that could not work.
 
 A picture that fails is checked once more, because the check sometimes misreads a good one, and is then made again once. On 13 trial pictures it turned down all four cartoon excavators and both trucks held against the other truck's spec. It also turned down three good photographs over scenery running out of the frame, and later cut-outs of two machines that were fine; the wording was changed for both. It is a filter and not a judge of facts: a person should look over each batch.
 
@@ -46,9 +61,13 @@ A picture that fails is checked once more, because the check sometimes misreads 
 1. The activity calls `usePictureSet(words)` (`utils/pictures.ts`) and draws each with `LuminaPicture`.
 2. `POST /api/pictures/find` looks up each word, and its emoji where the word has two meanings. Only an exact word or a listed other name matches. There is no "closest" match, because the picture is often the question.
 3. The files come from `/api/pictures/file/...`. Each name is a hash of its file, so browsers keep them for good.
-4. A word with no picture is counted in `logs/pictures-wanted.json` (lower-case words only, and nothing about who asked). `make_pictures.py --wanted` lists them for the next batch. Nothing is made while a child waits, and nothing is spent without someone running the script.
+4. A word with no picture is made now and kept (`Workshop.order`). The answer says it is being made, and the activity asks again when a later item opens.
 
-What a child sees follows three rules. Pictures show only when every card in the set has one, since one photo among three emoji is a hint. An item never changes once it has been seen. After 0.9 seconds without an answer, the emoji stay.
+A lesson writer asks before the activity exists: `POST /api/pictures/for-lesson` with the topic. It answers with the few things the topic is about, each with its picture, and waits up to a minute for ones being made. "Excavators at work" gave excavator, bulldozer and dump truck. "Counting to ten" gave none, and the lesson used its usual words.
+
+What a child sees follows three rules. Pictures show only when every card in the set has one, since one photo among three emoji is a hint, and photographs are never mixed with drawings. An item never changes once it has been seen. After 0.9 seconds without an answer, the emoji stay.
+
+What is never made: people, feelings, actions, brands and characters, anything frightening, and exact things that code draws. A word with a capital letter is never sent out, because it may be a name. A word that was refused or failed its check is left alone for a week.
 
 `PictureVocabulary` is the first activity on it.
 
@@ -63,12 +82,12 @@ Measured on 2026-12-22, at full price:
 | Everyday object, six to a sheet | 0.6 cents |
 | Checking | under 0.1 cents |
 
-150 photos with cut-outs and 500 objects would be about $17, or about $22 if three in ten have to be made again. OpenAI's Batch API is half price, but has not been tried here.
+On demand a photo took 40 to 50 seconds from word to kept, with four made at once in the same time. `LUMINA_PICTURES_DAILY_USD` in the backend settings is the most a day may cost: 2 dollars unless changed, about 40 photos, and 0 turns making off. It needs `OPENAI_API_KEY` there too; without one, lessons use what is stored. The limit is read when an order starts, so orders running side by side can pass it by a few cents.
 
 ## Still to do
 
-- **Let lesson writers use it.** Picture Vocabulary's generator allows only single words that have an emoji, so it cannot write "dump truck" yet. It should be offered the library's words.
+- **More activities.** Picture Vocabulary is the only one that asks. Others call `lessonPictureWords` when writing and `usePictureSet` when showing.
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
-- **A storage bucket before a large batch.** Files are in this public repo now (1 MB). At 150 photos and 500 objects they would be about 45 MB.
+- **A shared store.** Pictures made on demand stay on the computer that made them. A hosted backend would need a storage bucket.
 - **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.
 - **Movement and vector files.** OpenAI makes GIFs of 2 to 16 frames and SVG files. A six-frame jump cost 2 cents and looped well. An SVG excavator cost 7 cents with GPT-6.1 Sol and is a drawing, so it suits diagrams and not this look.

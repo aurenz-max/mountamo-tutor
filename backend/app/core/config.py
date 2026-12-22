@@ -77,6 +77,8 @@ class Settings(BaseSettings):
     LUMINA_CONTENT_AI: str = "gemini"
     LUMINA_LEARNER_AI: str = "gemini"
     OPENAI_ZDR_APPROVED: str = ""
+    # Most that pictures made on demand may cost in one UTC day (services/picture_maker.py). 0 turns making off.
+    LUMINA_PICTURES_DAILY_USD: float = 2.0
     LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
     LUMINA_OPENAI_LIVE_EFFORT: str = "low"
     LUMINA_OPENAI_VOICE: str = "marin"
