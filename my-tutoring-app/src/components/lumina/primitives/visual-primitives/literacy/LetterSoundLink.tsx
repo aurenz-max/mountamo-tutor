@@ -22,7 +22,7 @@
 
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LuminaBadge, LuminaCard, LuminaCardContent, LuminaCardDescription, LuminaCardHeader,
-  LuminaCardTitle, LuminaChallengeCounter, LuminaReadAloudGlyph, answerStateClass } from '../../../ui';
+  LuminaCardTitle, LuminaChallengeCounter, LuminaPicture, LuminaReadAloudGlyph, answerStateClass } from '../../../ui';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { LetterSoundLinkMetrics } from '../../../evaluation/types';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
@@ -34,6 +34,7 @@ import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace, useRunnerPip } from '../../../pip/WorkspacePip';
 import { practiceScore } from '../../../hooks/usePhaseResults';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useActivityPictures, type PictureWord } from '../../../utils/pictures';
 import type { WordSpaceStamp } from '../../../service/wordSpace/pick';
 import { KEYWORDS_LEVER, LETTER_MODEL_LEVER, LETTER_SOUND_LEVERS, PAIR_MODEL_LEVER, VOICE_LEVER,
   cardKeywords, laterStimuli, letterModelFor, pairModelFor, voiceModelFor } from './letterSoundLinkLevers';
@@ -111,6 +112,11 @@ const letterColor = (letter: string) => VOWELS.has(letter.toLowerCase()) ? 'text
 const MODE_BADGE: Record<LetterSoundMode, string> = {
   'see-hear': 'Say the sound', 'hear-see': 'Tap the letter', 'keyword-match': 'Say the word',
 };
+
+/** The words whose pictures share the screen: the two cards, or the keyword that appears after credit. */
+const letterPictureWords = (item: LetterSoundItem): PictureWord[] => (item.mode === 'keyword-match'
+  ? item.options.map(o => ({ word: o.value, emoji: o.emoji })) : item.mode === 'see-hear' ? [{ word: item.keyword ?? '', emoji: item.keywordEmoji }] : [])
+  .filter(w => w.word && w.emoji).map(w => ({ ...w, exact: true }));
 
 // ============================================================================
 // Component
@@ -196,6 +202,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
   const sessionItem = items[lesson.state.index];
   const item = practice ?? sessionItem;
   const gesture = item.answerKind === 'gesture';
+  const pictures = useActivityPictures(instance.current, letterPictureWords(item), items.flatMap(letterPictureWords));
   const pulled = leverState.item === sessionItem.id ? leverState.pulled : [];
   const leverOn = (id: string) => !practice && pulled.includes(id);
   // What a pulled lever draws (the lever set decides what is offered and writes the scene fact).
@@ -355,7 +362,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
                   solved && isTarget ? 'scale-105 border-emerald-400/50 bg-emerald-500/20 ring-2 ring-emerald-400/40'
                     : 'border-white/15 bg-white/5'} ${
                   marked ? 'outline outline-2 outline-dashed outline-offset-4 outline-purple-400' : ''}`}>
-                <span aria-hidden="true" className="text-4xl">{option.emoji}</span>
+                <LuminaPicture set={pictures} word={option.value} emoji={option.emoji ?? ''} emojiSize="text-4xl" className="h-20 w-24 sm:h-24 sm:w-28" />
                 {/* The word prints only once the answer is credited: saying it IS the assignment. */}
                 {solved && isTarget && <span data-letter-revealed={option.value}
                   className="text-sm font-bold text-emerald-200">{option.value}</span>}
@@ -365,7 +372,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
 
           {item.mode === 'see-hear' && solved && <div data-letter-revealed={item.keyword}
             className="flex items-center justify-center gap-2 text-lg font-bold text-emerald-200">
-            <span aria-hidden="true" className="text-4xl">{item.keywordEmoji}</span>
+            <LuminaPicture set={pictures} word={item.keyword ?? ''} emoji={item.keywordEmoji ?? ''} emojiSize="text-4xl" className="h-24 w-36" />
             <span>{item.keyword}</span>
           </div>}
         </PipWorkspace>

@@ -32,6 +32,7 @@ import {
   dropZoneStateClass,
   motion,
   type DropZoneState,
+  LuminaPicture,
 } from '../../../ui';
 import {
   usePrimitiveEvaluation,
@@ -39,6 +40,7 @@ import {
 } from '../../../evaluation';
 import type { CvcSpellerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useActivityPictures, type PictureWord } from '../../../utils/pictures';
 import { isPreReaderGrade } from '../../../utils/kindergartenMode';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
@@ -170,6 +172,10 @@ const SpeakerIcon: React.FC<{ className?: string; size?: string }> = ({ classNam
     <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
   </svg>
 );
+
+/** The word's picture, on the tasks that show one. The sounds of this very word are the lesson, so `exact`. */
+const cvcPictureWords = (c: { taskType?: string; targetWord: string; emoji: string; showPictureCue?: boolean }): PictureWord[] =>
+  (c.taskType !== 'fill-vowel' && c.showPictureCue !== false && c.emoji ? [{ word: c.targetWord, emoji: c.emoji, exact: true }] : []);
 
 // ============================================================================
 // Component
@@ -312,6 +318,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
   const pulledLevers = leverState.item === sessionChallenge?.id ? leverState.pulled : startPulled;
   const leverOn = (id: string) => !practice && pulledLevers.includes(id);
   const item = currentChallenge ? cvcItem(currentChallenge) : null;
+  const pictures = useActivityPictures(resolvedInstanceId, currentChallenge ? cvcPictureWords(currentChallenge) : [], items.flatMap(cvcPictureWords));
   // The workspace shows its finish without an evaluation provider (the live host has none).
   const showSummary = evaluation.hasSubmitted || !!runner.practiceSummary;
   /** The boxes take letters only while the learner may answer and nothing is being checked. */
@@ -516,7 +523,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
             role="img"
             aria-label={currentChallenge.imageDescription || currentChallenge.targetWord}
           >
-            {currentChallenge.emoji}
+            <LuminaPicture set={pictures} word={currentChallenge.targetWord} emoji={currentChallenge.emoji} emojiSize="text-4xl" />
           </span>
         </LuminaPanel>
       )}
@@ -623,7 +630,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
           <div className="flex justify-center">
             <span data-pip-object="picture"
               className="text-5xl" role="img" aria-label={currentChallenge.imageDescription || currentChallenge.targetWord}>
-              {currentChallenge.emoji}
+              <LuminaPicture set={pictures} word={currentChallenge.targetWord} emoji={currentChallenge.emoji} emojiSize="text-5xl" />
             </span>
           </div>
         )}

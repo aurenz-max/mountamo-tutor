@@ -38,7 +38,7 @@ PHOTO = (
     "A real photograph, not an illustration or a 3D render, taken by a working photographer with a 50 mm lens held about a metre above the ground. "
     "The whole subject is in the frame and sharp; the far background is slightly soft. Plain daylight under thin cloud: natural colour and "
     "believable shadows, with no golden glow, lens flare, HDR or dramatic sky. Things are in daily use, with the dust, wear and dirt that use "
-    "leaves in the places it leaves them. No people, except a driver or operator small inside a machine. No writing, logos, numbers or number plates anywhere: "
+    "leaves in the places it leaves them. {people} No writing, logos, numbers or number plates anywhere: "
     "where a name would be there is plain paint."
 )
 OBJECTS = (
@@ -54,8 +54,11 @@ PLACES = ["top left", "top middle", "top right", "bottom left", "bottom middle",
 
 
 def photo_prompt(s: Dict[str, Any]) -> str:
+    # Said of every picture, the word "machine" put tractors behind the penguin and under the moon.
+    vehicle = s.get("lesson", {}).get("category") == "vehicle"
+    people = "No people, except a driver or operator small inside it." if vehicle else "No people, and nothing else in the scene to look at."
     return (f"Subject: {s['subject']}. {s['moment']}\nSeen from: {s['view']}\nParts that must be right: {'; '.join(s['parts'])}.\n"
-            f"Setting: {s['setting']}\n{PHOTO}")
+            f"Setting: {s['setting']}\n{PHOTO.format(people=people)}")
 
 
 def sheet_prompt(specs: List[Dict[str, Any]]) -> str:

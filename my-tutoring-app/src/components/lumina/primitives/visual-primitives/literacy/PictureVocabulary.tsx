@@ -19,7 +19,7 @@
  * the answer.
  */
 
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   LuminaCard,
   LuminaCardContent,
@@ -49,7 +49,7 @@ import { CLUE_LEVER, MODEL_LEVER, PICTURE_VOCAB_LEVERS, modelFor, pictureBoardLe
   from './pictureVocabularyLevers';
 import { pictureVocabularyBoss } from './pictureVocabulary.boss';
 import { SoundManager } from '../../../utils/SoundManager';
-import { findPicture, usePictureSet, type PictureWord, type StoredPicture } from '../../../utils/pictures';
+import { useActivityPictures, type PictureWord, type StoredPicture } from '../../../utils/pictures';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import RhymePairSurface from './RhymePairSurface';
@@ -263,9 +263,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
   const sessionItem = runner.currentItem;
   /** What is on screen: the practice item while a simplify lever holds it, else the session item. */
   const currentItem = practice ?? sessionItem;
-  const pictures = usePictureSet(currentItem ? pictureWordsOf(currentItem) : [], 'photo', resolvedInstanceId);
-  // Ask for the later items' pictures now, so they are here when those items open.
-  useEffect(() => { items.flatMap(pictureWordsOf).forEach(w => { void findPicture(w, resolvedInstanceId); }); }, [items, resolvedInstanceId]);
+  const pictures = useActivityPictures(resolvedInstanceId, currentItem ? pictureWordsOf(currentItem) : [], items.flatMap(pictureWordsOf));
   const pulledLevers = practice || leverState.item !== sessionItem?.id ? [] : leverState.pulled;
   const clueShown = !practice && pulledLevers.includes(CLUE_LEVER) && !!currentItem?.clue;
   const modelId = currentItem ? MODEL_LEVER[currentItem.kind] : undefined;
