@@ -106,7 +106,8 @@ export function buildRequest(p: GenerateContentParameters): Built {
   const model = fast ? names.fast : names.smart;
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // Only Luna runs without reasoning; the others start at low.
-  const effort = ['low', 'medium', 'high'].includes(level) ? level : /luna/.test(model) ? 'none' : 'low';
+  // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).
+  const effort = level === 'high' ? 'medium' : ['low', 'medium'].includes(level) ? level : /luna/.test(model) ? 'none' : 'low';
   const json = config.responseMimeType === 'application/json' || !!config.responseSchema;
   const body: Json = {
     model, store: false, input: toInput(p.contents),

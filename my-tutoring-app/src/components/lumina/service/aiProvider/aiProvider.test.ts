@@ -1,0 +1,90 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { currentDataScope, manifestScope, requestScope, withDataScope } from './dataScope';
+import { buildRequest, openaiClient, unsupported } from './openaiAdapter';
+import { dropAbsent, toOpenAISchema } from './openaiSchema';
+import { providerFor, routeClient } from './router';
+
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+const LIST = { type: 'ARRAY', items: { type: 'OBJECT', properties: { a: { type: 'STRING' }, b: { type: 'INTEGER' }, c: { type: 'STRING', nullable: true } }, required: ['a', 'c'] } };
+const answer = (body: object) => new Response(JSON.stringify(body), { status: 200 });
+
+describe('what may go to OpenAI', () => {
+  it('a call nobody marked carries a child, and a child scope cannot be undone further in', async () => {
+    expect(currentDataScope()).toBe('learner');
+    await withDataScope('content', async () => { await Promise.resolve(); expect(currentDataScope()).toBe('content'); });
+    withDataScope('learner', () => withDataScope('content', () => expect(currentDataScope()).toBe('learner')));
+  });
+
+  it('switching lessons on leaves the child\'s own calls on Gemini', () => {
+    vi.stubEnv('LUMINA_CONTENT_AI', 'openai'); vi.stubEnv('LUMINA_LEARNER_AI', 'openai');
+    expect([providerFor('content'), providerFor('learner')]).toEqual(['openai', 'gemini']);
+    vi.stubEnv('OPENAI_ZDR_APPROVED', 'yes');
+    expect(providerFor('learner')).toBe('openai');
+  });
+
+  it.each([
+    ['generateItemDetail', {}, null, 'content'], ['generateItemDetail', {}, 'child-1', 'learner'],
+    ['generateComponentContent', { config: { remediationFocus: 'reverses b and d' } }, null, 'learner'],
+    ['judgeHandwriting', {}, null, 'learner'], [undefined, {}, null, 'learner'],
+    ['buildCompleteExhibitFromManifest', { manifest: { learnerFree: true } }, 'child-1', 'content'],
+    ['buildCompleteExhibitFromManifest', { manifest: {} }, null, 'learner'],
+  ])('%s with %j and child %s is %s', (action, params, child, want) => expect(requestScope(action, params, child)).toBe(want));
+
+  it('a manifest must carry the stamp itself', () => expect(manifestScope({ learnerFree: 'yes' })).toBe('learner'));
+
+  it('sound stays on Gemini even in a lesson', async () => {
+    vi.stubEnv('LUMINA_CONTENT_AI', 'openai');
+    const gemini = vi.fn(async () => ({ text: 'gemini' }));
+    const client = routeClient({ models: { generateContent: gemini, generateContentStream: gemini } } as never);
+    const contents = [{ inlineData: { mimeType: 'audio/wav', data: '' } }];
+    expect((await withDataScope('content', () => client.models.generateContent({ model: 'gemini-flash-latest', contents }))).text).toBe('gemini');
+    expect(unsupported({ model: 'gemini-flash-latest', contents: 'hi' })).toBeNull();
+  });
+});
+
+describe('schemas', () => {
+  it('asks for optional fields as null and takes them out again, keeping a null the generator asked for', () => {
+    const { schema, strict, wrapped } = toOpenAISchema(LIST);
+    expect({ strict, wrapped }).toEqual({ strict: true, wrapped: true });
+    const item = (schema as any).properties.value.items;
+    expect(item.required).toEqual(['a', 'b', 'c']);
+    expect([item.properties.a.type, item.properties.b.type]).toEqual(['string', ['integer', 'null']]);
+    expect(dropAbsent([{ a: 'x', b: null, c: null }], LIST)).toEqual([{ a: 'x', c: null }]);
+  });
+  it('an open object has no strict form', () => expect(toOpenAISchema({ type: 'OBJECT', properties: { m: { type: 'OBJECT' } } }).strict).toBe(false));
+});
+
+describe('requests', () => {
+  it('stores nothing, and sends temperature only without reasoning', () => {
+    const fast = buildRequest({ model: 'gemini-flash-lite-latest', contents: 'hi', config: { temperature: 1 } }).body;
+    const smart = buildRequest({ model: 'gemini-flash-latest', contents: 'hi', config: { temperature: 1 } }).body;
+    expect([fast.store, fast.reasoning.effort, fast.temperature]).toEqual([false, 'none', 1]);
+    expect([smart.store, smart.reasoning.effort, smart.temperature]).toEqual([false, 'low', undefined]);
+  });
+
+  it('a tool loop gets its calls back with their ids and returns the model\'s own output', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'k');
+    const output = [{ type: 'reasoning', id: 'rs', encrypted_content: 'e' }, { type: 'function_call', call_id: 'c1', name: 'look', arguments: '{"n":2}' }];
+    const fetch = vi.fn(async (_url: string, _init: RequestInit) => answer({ status: 'completed', output, usage: { input_tokens: 10, output_tokens: 5 } }));
+    vi.stubGlobal('fetch', fetch);
+    const r = await openaiClient.generateContent({ model: 'gemini-flash-latest', contents: 'go' });
+    expect(r.functionCalls).toEqual([{ id: 'c1', name: 'look', args: { n: 2 } }]);
+    const next = buildRequest({ model: 'gemini-flash-latest', contents: [{ role: 'user', parts: [{ text: 'go' }] }, r.candidates![0].content!,
+      { role: 'user', parts: [{ functionResponse: { id: 'c1', name: 'look', response: { output: 'seen' } } }] }] }).body.input;
+    expect(next.slice(1)).toEqual([...output, { type: 'function_call_output', call_id: 'c1', output: '"seen"' }]);
+  });
+
+  it('a strict schema OpenAI refuses goes again as a guide', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'k');
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const sent: boolean[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+      sent.push(JSON.parse(String(init.body)).text.format.strict);
+      return sent.length === 1 ? new Response(JSON.stringify({ error: { message: 'Invalid schema' } }), { status: 400 })
+        : answer({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{"value":[]}' }] }] });
+    }));
+    expect((await openaiClient.generateContent({ model: 'gemini-flash-lite-latest', contents: 'x', config: { responseSchema: LIST as never } })).text).toBe('[]');
+    expect(sent).toEqual([true, false]);
+  });
+});
