@@ -96,14 +96,17 @@ export function typesafeConfigured(): boolean {
   return Boolean(process.env.TYPESAFE_API_KEY);
 }
 
+/** A kind that names a Gemini decision model runs on OpenAI once this server's learner calls do. */
+export const runsOnOpenAI = (model: string | undefined) =>
+  isOpenAIDecisionModel(model) || (isGeminiDecisionModel(model) && providerFor(currentDataScope()) === 'openai');
+
 export async function systemOne<Q extends Record<string, Question>>(
   state: unknown,
   questions: Q,
   opts: { signal?: AbortSignal; model?: string; media?: MediaBlock[] } = {},
 ): Promise<SystemOneResponse<Q>> {
   const model = opts.model ?? process.env.LUMINA_SYSTEM_ONE_MODEL;
-  // A kind that names a Gemini decision model runs on OpenAI once this server's learner calls do.
-  const onOpenAI = isOpenAIDecisionModel(model) || (isGeminiDecisionModel(model) && providerFor(currentDataScope()) === 'openai');
+  const onOpenAI = runsOnOpenAI(model);
   if (!onOpenAI && isGeminiDecisionModel(model)) {
     return geminiDecisions(state, questions, { signal: opts.signal, model: model!, media: opts.media }) as Promise<SystemOneResponse<Q>>;
   }
