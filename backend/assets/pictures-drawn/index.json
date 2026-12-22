@@ -1,7 +1,7 @@
 {
  "pictures": [
   {
-   "id": "apple",
+   "id": "apple-drawing",
    "words": [
     "apple"
    ],
@@ -9,6 +9,11 @@
     "🍎"
    ],
    "subject": "one red apple with yellow streaks round its stem",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a crunchy fruit that grows on a tree",
+    "stand_in": "🍎"
+   },
    "about": "A whole apple with a dimpled top and a woody stem.",
    "kind": "food",
    "shows": [
@@ -30,20 +35,25 @@
      "height": 640
     }
    },
+   "named": "Apple",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/apple"
-   },
-   "named": "Apple"
+   }
   },
   {
-   "id": "ball",
+   "id": "ball-drawing",
    "words": [
     "sphere",
     "ball"
    ],
    "emoji": [],
    "subject": "a cyan glass sphere",
+   "lesson": {
+    "category": "shape",
+    "clue": "it is round every way and rolls",
+    "stand_in": "🔵"
+   },
    "about": "Round every way, with no flat faces, edges or corners.",
    "kind": "shape",
    "shows": [
@@ -61,19 +71,24 @@
      "height": 436
     }
    },
+   "named": "Glass sphere",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ball"
-   },
-   "named": "Glass sphere"
+   }
   },
   {
-   "id": "cone",
+   "id": "cone-drawing",
    "words": [
     "cone"
    ],
    "emoji": [],
    "subject": "an amber glass cone standing on its round base",
+   "lesson": {
+    "category": "shape",
+    "clue": "it is round at the bottom and comes to a point",
+    "stand_in": "🍦"
+   },
    "about": "One flat round base and a curved side that meets at a point.",
    "kind": "shape",
    "shows": [
@@ -92,19 +107,24 @@
      "height": 528
     }
    },
+   "named": "Cone",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cone"
-   },
-   "named": "Cone"
+   }
   },
   {
-   "id": "cube",
+   "id": "cube-drawing",
    "words": [
     "cube"
    ],
    "emoji": [],
    "subject": "a cyan glass cube whose far edges show through",
+   "lesson": {
+    "category": "shape",
+    "clue": "it has six square sides, all the same size",
+    "stand_in": "🧊"
+   },
    "about": "Six equal square faces, twelve edges and eight corners, all visible through the glass.",
    "kind": "shape",
    "shows": [
@@ -123,19 +143,24 @@
      "height": 523
     }
    },
+   "named": "Transparent cube",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cube"
-   },
-   "named": "Transparent cube"
+   }
   },
   {
-   "id": "cylinder",
+   "id": "cylinder-drawing",
    "words": [
     "cylinder"
    ],
    "emoji": [],
    "subject": "an indigo glass cylinder standing on its end",
+   "lesson": {
+    "category": "shape",
+    "clue": "it is round like a can and flat at both ends",
+    "stand_in": "🥫"
+   },
    "about": "Two flat round ends and one curved side.",
    "kind": "shape",
    "shows": [
@@ -154,19 +179,24 @@
      "height": 527
     }
    },
+   "named": "Glass cylinder",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cylinder"
-   },
-   "named": "Glass cylinder"
+   }
   },
   {
-   "id": "dump-truck",
+   "id": "dump-truck-drawing",
    "words": [
     "dump truck"
    ],
    "emoji": [],
    "subject": "a red three-axle dump truck with its steel box tipped up, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it tips up its back to pour out rocks",
+    "stand_in": "🚚"
+   },
    "about": "A long hood, a cab with a tall exhaust pipe, and an empty steel box raised by a hydraulic hoist. The tailgate hangs open.",
    "kind": "vehicle",
    "shows": [
@@ -202,20 +232,25 @@
      "height": 661
     }
    },
+   "named": "Dump truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/dump-truck"
-   },
-   "named": "Dump truck"
+   }
   },
   {
-   "id": "excavator",
+   "id": "excavator-drawing",
    "words": [
     "excavator",
     "digger"
    ],
    "emoji": [],
    "subject": "a 22-ton yellow crawler excavator lifting a bucket full of earth, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it digs deep holes and scoops up dirt",
+    "stand_in": "🏗️"
+   },
    "about": "Runs on steel tracks. A boom, a stick and a toothed bucket are moved by hydraulic cylinders; a driver's cab sits beside the boom and a counterweight behind.",
    "kind": "machine",
    "shows": [
@@ -250,14 +285,14 @@
      "height": 815
     }
    },
+   "named": "Hydraulic excavator",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/excavator"
-   },
-   "named": "Hydraulic excavator"
+   }
   },
   {
-   "id": "hammer",
+   "id": "hammer-drawing",
    "words": [
     "hammer"
    ],
@@ -265,6 +300,11 @@
     "🔨"
    ],
    "subject": "a claw hammer with a steel head, an ash handle and a blue rubber grip, lying on its side",
+   "lesson": {
+    "category": "tool",
+    "clue": "it bangs nails into wood",
+    "stand_in": "🔨"
+   },
    "about": "A round striking face at one end of the head and a split claw at the other.",
    "kind": "tool",
    "shows": [
@@ -285,14 +325,14 @@
      "height": 559
     }
    },
+   "named": "Claw hammer",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/hammer"
-   },
-   "named": "Claw hammer"
+   }
   },
   {
-   "id": "locomotive",
+   "id": "locomotive-drawing",
    "words": [
     "locomotive",
     "train"
@@ -301,6 +341,11 @@
     "🚆"
    ],
    "subject": "a blue six-axle diesel freight locomotive on its track, nose to the left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it pulls heavy loads along two metal rails",
+    "stand_in": "🚆"
+   },
    "about": "A long hood over the engine, a cab with two windshield panes, two three-axle trucks, a fuel tank between them, handrails and a yellow band. It is the engine alone, with no cars behind it.",
    "kind": "vehicle",
    "shows": [
@@ -330,14 +375,14 @@
      "height": 529
     }
    },
+   "named": "Diesel locomotive",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/locomotive"
-   },
-   "named": "Diesel locomotive"
+   }
   },
   {
-   "id": "stop-sign",
+   "id": "stop-sign-drawing",
    "words": [
     "stop sign"
    ],
@@ -345,6 +390,11 @@
     "🛑"
    ],
    "subject": "a red octagon stop sign on a drilled steel post",
+   "lesson": {
+    "category": "place",
+    "clue": "cars must wait when they see it",
+    "stand_in": "🛑"
+   },
    "about": "Eight equal sides, a white border and the word STOP in white capitals.",
    "kind": "sign",
    "shows": [
@@ -365,11 +415,11 @@
      "height": 791
     }
    },
+   "named": "Stop sign",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/stop-sign"
-   },
-   "named": "Stop sign"
+   }
   }
  ]
 }

@@ -29,6 +29,7 @@ export function problems(spec, svg) {
   const out = [];
   for (const k of ['id', 'kind', 'subject', 'about']) if (typeof spec[k] !== 'string' || !spec[k].trim()) out.push(`spec.json has no ${k}`);
   for (const k of ['words', 'shows']) if (!Array.isArray(spec[k]) || !spec[k].length) out.push(`spec.json has no ${k}`);
+  if (spec.lesson && spec.words?.some(w => new RegExp(`\\b${w}\\b`, 'i').test(spec.lesson.clue))) out.push('the spoken clue says the word');
   if (/<script|<image|<foreignObject|\son\w+=|(?:href|src)=|url\((?!#)/i.test(svg)) out.push('the SVG may hold only its own shapes: no script, picture or link');
   if (/NaN|Infinity|undefined|null/.test(svg)) out.push('a number in the SVG is broken');
   const kb = gzipSync(svg).length / 1024;
@@ -60,9 +61,9 @@ for (const id of ids) {
     writeFileSync(resolve(library, file), svg);
     forms[form] = { file, width: drawn.width, height: drawn.height };
   }
-  const { words, emoji = [], two_meanings, subject, about, kind, shows, moves } = spec, old = index.pictures.find(p => p.id === id);
-  index.pictures = [...index.pictures.filter(p => p.id !== id), {
-    id, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, about, kind, shows, parts, ...(drawn.moving && moves ? { moves } : {}), forms,
+  const { words, emoji = [], two_meanings, subject, about, kind, shows, moves, lesson } = spec, kept = `${id}-drawing`, old = index.pictures.find(p => p.id === kept);
+  index.pictures = [...index.pictures.filter(p => p.id !== kept), {
+    id: kept, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, ...(lesson ? { lesson } : {}), about, kind, shows, parts, ...(drawn.moving && moves ? { moves } : {}), forms,
     ...(old?.named && old.forms.drawing.file === forms.drawing.file ? { named: old.named } : {}), source: { kind: 'drawn', spec: `my-tutoring-app/qa/drawings/specs/${id}` },
   }].sort((a, b) => (a.id < b.id ? -1 : 1));
   writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');

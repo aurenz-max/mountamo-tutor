@@ -23,7 +23,7 @@ SCHEMA = {"type": "object", "required": ["name", "other_names", "wrong"], "prope
 
 
 async def look(p) -> bool:
-    picture = (PREVIEWS / f"{p['id']}.png").read_bytes()
+    picture = (PREVIEWS / f"{p['id'].removesuffix('-drawing')}.png").read_bytes()
     answer = await openai_generate(os.environ.get("OPENAI_API_KEY") or "sk-added-by-the-network", "standard", [{"role": "user", "parts": [
         {"inline_data": {"mime_type": "image/png", "data": picture}},
         {"text": "What is the one thing drawn here? Name it as exactly as you can in one to three words, then up to four other names people use for it. "
@@ -39,7 +39,7 @@ async def look(p) -> bool:
 async def main() -> int:
     index = json.loads(INDEX.read_text(encoding="utf-8"))
     ids = sys.argv[1:]
-    todo = [p for p in index["pictures"] if (p["id"] in ids if ids else not p.get("named"))]
+    todo = [p for p in index["pictures"] if (p["id"].removesuffix("-drawing") in ids if ids else not p.get("named"))]
     results = await asyncio.gather(*map(look, todo))
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0 if all(results) else 1

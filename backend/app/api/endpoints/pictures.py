@@ -6,7 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from ...core.config import settings
 from ...core.middleware import require_auth
+from ...services.picture_choice import picture_choice
 from ...services.picture_library import picture_library
 from ...services.picture_maker import ENOUGH, workshop
 
@@ -39,8 +41,8 @@ def _for_item(p: dict) -> dict:
 
 
 def _more_wanted(word: str, emoji: Optional[str]) -> bool:
-    """None yet, or every one we have was shown before and there is room for another."""
-    have = picture_library.all_of(word, emoji)
+    """No photograph yet, or every one we have was shown before and there is room for another."""
+    have = picture_library.all_of(word, emoji, drawn=False)
     shown = picture_library.state().get("shown", {})
     return len(have) < ENOUGH and all(shown.get(p["id"], 0) > 0 for p in have)
 
@@ -49,8 +51,11 @@ def _more_wanted(word: str, emoji: Optional[str]) -> bool:
 async def find_pictures(asks: PictureAsks, user: dict = Depends(require_auth)):
     """One answer per item, in the same order: the least shown picture of it, or null. What is missing is made now and kept,
     and `making` says which nulls are worth asking for again."""
-    wanted = [i.model_dump() for i in asks.items if _more_wanted(i.word, i.emoji)]
-    found = [picture_library.find(i.word, i.emoji) for i in asks.items]
+    items = [i.model_dump() for i in asks.items]
+    drawn = picture_library.drawn_suits(items)
+    # A word with only a drawing still gets it when the others have photographs: the activity decides by set, and may show it alone.
+    wanted = [] if drawn else [i for i in items if _more_wanted(**i)]
+    found = [picture_library.find(**i, drawn=drawn) or picture_library.find(**i) for i in items]
     picture_library.showed([p for p in found if p])
     making = set(workshop.order(wanted))
     return {"pictures": [p and _shown(p) for p in found], "making": [p is None and i.word in making for i, p in zip(asks.items, found)]}
@@ -61,11 +66,21 @@ async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)
     """The few things a topic is about, each with a stored picture. Missing ones are made; those not ready in time are left out,
     and the next lesson finds them."""
     things = await workshop.things_for(ask.topic, ask.count)
-    workshop.order([t for t in things if _more_wanted(**t)])
-    await workshop.wait([t["word"] for t in things if not picture_library.find(**t)], ask.wait_seconds)
-    pictures = {p["id"]: p for p in (picture_library.find(**t) for t in things) if p and p.get("lesson")}.values()
-    picture_library.showed(list(pictures))
-    return {"words": [_for_item(p) for p in pictures], "others": [_for_item(p) for p in picture_library.for_wrong_cards(list(pictures), 12)]}
+    drawn = picture_library.drawn_suits(things)
+    pictures = {t["word"]: p for t in things if (p := picture_library.find(**t, drawn=drawn))}
+    if not drawn:
+        # Something on the shelf may be the same thing under another name, and then nothing has to be made.
+        missing = [t["word"] for t in things if t["word"] not in pictures]
+        for word, p in zip(missing, await picture_choice.choose(settings.OPENAI_API_KEY, ask.topic, missing, ("photo", "cutout"))):
+            if p and p not in pictures.values():
+                pictures[word] = p
+        to_make = [t for t in things if (_more_wanted(**t) if picture_library.find(**t, drawn=False) else t["word"] not in pictures)]
+        workshop.order(to_make)
+        await workshop.wait([t["word"] for t in things if t["word"] not in pictures], ask.wait_seconds)
+        pictures.update({t["word"]: p for t in things if t["word"] not in pictures and (p := picture_library.find(**t, drawn=False))})
+    shown = list({p["id"]: p for t in things if (p := pictures.get(t["word"])) and p.get("lesson")}.values())
+    picture_library.showed(shown)
+    return {"words": [_for_item(p) for p in shown], "others": [_for_item(p) for p in picture_library.for_wrong_cards(shown, 12, drawn)]}
 
 
 @router.get("/file/{name}")

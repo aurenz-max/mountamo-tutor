@@ -17,7 +17,7 @@ from app.services.picture_choice import FORMS, picture_choice  # noqa: E402
 
 
 def show(p) -> str:
-    return f"{p['ref']:18} {'/'.join(p['forms']):16} {', '.join(p['words'])}: {p['subject']}"
+    return f"{p['id']:20} {'/'.join(p['forms']):16} {', '.join(p['words'])}: {p['subject']}"
 
 
 def main() -> None:
@@ -27,13 +27,14 @@ def main() -> None:
     args.add_argument("--lesson", default="")
     args.add_argument("--need", action="append", default=[])
     a = args.parse_args()
+    forms = (a.form,) if a.form else ()
     if a.need:
         # A cloud session's network adds the key itself, so a placeholder is enough there.
         key = os.environ.get("OPENAI_API_KEY") or "sk-added-by-the-network"
-        for need, p in zip(a.need, asyncio.run(picture_choice.choose(key, a.lesson, a.need, a.form))):
+        for need, p in zip(a.need, asyncio.run(picture_choice.choose(key, a.lesson, a.need, forms))):
             print(f"{need}\n    {show(p) if p else 'nothing fits'}")
         return
-    found = picture_choice.search(" ".join(a.text), a.form, limit=500, only_hits=bool(a.text))
+    found = picture_choice.search(" ".join(a.text), forms, limit=500, only_hits=bool(a.text))
     print("\n".join(map(show, found)) or "nothing found")
 
 
