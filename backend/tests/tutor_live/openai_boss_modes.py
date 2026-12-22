@@ -38,7 +38,7 @@ def tools() -> list:
             for d in runtime_tool({"lesson": True}).function_declarations]
 
 
-def look_first(mode: dict, kind: str, text: str) -> str:
+def look_first(mode: dict, kind: str, text: str, did: str) -> str:
     """What a reader should look at first. Not a score."""
     said, found = text.lower(), []
     if kind in ("miss", "stuck", "lever", "chat") and re.match(r"\W*(yes|great|nice|good|perfect|awesome)\b", said):
@@ -48,6 +48,8 @@ def look_first(mode: dict, kind: str, text: str) -> str:
         found.append("says the answer")
     if kind == "credit" and not re.search(r"\b(yes|right|you did|you got|you found|you made)\b", said):
         found.append("no clear yes")
+    if kind in ("miss", "stuck") and "pull_lever" not in did and re.search(r"\b(screen|grid|board|picture) now\b|\bnow (has|shows)\b|show you a", said):
+        found.append("help that did not come?")
     if len(re.findall(r"[.!?](?:\s|$)", text)) > 3:
         found.append("long")
     if not text.strip():
@@ -78,7 +80,7 @@ async def play(mode: dict, ask) -> None:
                 packet = m["packet"]
                 choice = next((x for x in packet["choices"] if x["actionId"] == args.get("actionId")), None)
                 name = c["name"] if c["name"] != "perform_runtime_action" else (choice or {}).get("action", {}).get("operation", "a stale ticket")
-                did.append(f"{name} {args.get('lever') or ''}".strip())
+                did.append(f"{name} {args.get('lever') or ''}".strip() + (f" (after saying: {text})" if text and name != "observe_runtime" else ""))
                 if name == "pull_lever" and "lever" in moments:
                     packet = moments["lever"]["packet"]
                 history += [{k: c[k] for k in ("type", "call_id", "name", "arguments")},
@@ -87,7 +89,7 @@ async def play(mode: dict, ask) -> None:
             if not calls or said and all(c["name"] == "observe_runtime" for c in calls):
                 break
         child = m.get("learner") or (m["host"][0][:110] if m["kind"] in ("miss", "credit") and m.get("host") else "")
-        print(f" {m['kind']:8} {child}\n     tutor: {said}{look_first(mode, m['kind'], said)}" + (f"\n     did: {', '.join(did)}" if did else ""))
+        print(f" {m['kind']:8} {child}\n     tutor: {said}{look_first(mode, m['kind'], said, str(did))}" + (f"\n     did: {', '.join(did)}" if did else ""))
 
 
 async def main():
@@ -126,9 +128,15 @@ async def main():
             async def ask(history):
                 if counter.usage["usd"] > RUN_USD:
                     raise RuntimeError("this run reached its limit")
-                await ws.send(json.dumps({"type": "response.create", "response": {"conversation": "none", "output_modalities": ["text"], "input": history}}))
-                r = (await until("response.done"))["response"]
-                counter._count(r.get("usage") or {})
+                for _ in range(4):
+                    await ws.send(json.dumps({"type": "response.create", "response": {"conversation": "none", "output_modalities": ["text"], "input": history}}))
+                    r = (await until("response.done"))["response"]
+                    counter._count(r.get("usage") or {})
+                    # 200,000 tokens a minute, cached ones included. A refused reply costs nothing.
+                    if "rate_limit_exceeded" not in json.dumps(r.get("status_details")):
+                        break
+                    print("     (waiting for the minute's token limit)")
+                    await asyncio.sleep(20)
                 if r["status"] != "completed":
                     raise RuntimeError(f"no reply: {r.get('status_details')}")
                 lines = [i for i in r["output"] if i["type"] == "message"]

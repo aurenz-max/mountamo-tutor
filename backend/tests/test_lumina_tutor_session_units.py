@@ -816,15 +816,15 @@ def _packet(progression, **task):
 
 
 def test_the_note_says_what_the_next_words_count_as():
-    from app.services.tutor_instructions import if_the_child_speaks as next_words
-    assert "The right answer is: three." in next_words(_packet("observer", key="three"))
+    from app.services.tutor_instructions import for_your_next_reply as next_words
+    assert "The right answer is: three" in next_words(_packet("observer", key="three"))
     by_hand = next_words(_packet("observer"))
     assert "not an answer" in by_hand and "The right answer is" not in by_hand
     assert "every choice" in by_hand and "letters" not in by_hand
     assert "letters" in next_words(_packet("observer", task="Read the tag. Put it on its picture."))
     assert "Nothing was asked" in next_words(_packet("learner"))
-    # A script owns the words, or the item is over: say nothing.
-    for state in (_packet(None), _packet("observer", key="three", phase="checked"), {"task": None}, {}, None):
+    # A script owns the words: say nothing.
+    for state in (_packet(None), {"task": None}, {}, None):
         assert next_words(state) == ""
 
 
@@ -833,7 +833,7 @@ def test_the_note_rides_with_the_state():
     s.reset({})
     s.merge({"liveRuntime": _packet("observer")})
     note, _, ask = s.attach("The next task is on screen.").partition("\n)\n\n")
-    assert "If the child speaks next: They answer this with their hands" in note
+    assert "For your next reply: The child answers this with their hands" in note
     assert ask == "The next task is on screen."
 
 
@@ -842,14 +842,18 @@ def test_every_boss_mode_says_what_the_next_words_count_as():
     note at the moment children say "I'm stuck", in all seven modes the screen checks."""
     import json
     from pathlib import Path
-    from app.services.tutor_instructions import if_the_child_speaks as next_words
+    from app.services.tutor_instructions import for_your_next_reply as next_words
     modes = json.loads((Path(__file__).parent / "tutor_live/boss_modes.json").read_text(encoding="utf-8"))
     assert len(modes) == 10
     for mode in modes:
         for m in mode["moments"]:
             said, key = next_words(m["packet"]), (m["packet"]["task"].get("workspace") or {}).get("expectedAnswer")
+            assert ("not right yet" in said) == (m["packet"]["task"]["phase"] == "checked" and m["kind"] != "credit"), (mode["mode"], m["kind"])
+            if m["kind"] == "stuck":
+                offered = "pull_lever" in json.dumps(m["packet"]["choices"])
+                assert ("call pull_lever first" in said) == offered and ("Do not say the screen changed" in said) != offered
             if m["kind"] == "credit" and not key:
-                assert said == "", mode["mode"]  # it is right: nothing more is asked
+                assert said.startswith("The screen checked their try and it is right."), mode["mode"]
             else:
-                assert ("Nothing was asked" if mode["mode"] == "not graded" else "They are answering out loud" if key
-                                       else "They answer this with their hands") in said, (mode["mode"], m["kind"])
+                assert ("Nothing was asked" if mode["mode"] == "not graded" else "The child answers this out loud" if key
+                                       else "The child answers this with their hands") in said, (mode["mode"], m["kind"])
