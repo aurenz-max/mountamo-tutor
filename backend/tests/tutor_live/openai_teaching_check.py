@@ -99,11 +99,16 @@ async def main():
     try:
         async with websockets.connect(openai_live.URL + settings.LUMINA_OPENAI_LIVE_MODEL, max_size=None,
                                       additional_headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}) as ws:
+            started: dict = {}
+
             async def until(kind: str) -> dict:
                 while True:
                     e = json.loads(await asyncio.wait_for(ws.recv(), 60))
                     if e["type"] == "error":
                         raise RuntimeError(e["error"].get("message"))
+                    if e["type"] == "response.output_item.added":
+                        started.clear()
+                        started.update(e["item"])
                     if e["type"] == kind:
                         return e
             await ws.send(json.dumps({"type": "session.update", "session": session}))
@@ -120,7 +125,9 @@ async def main():
                         "input": [*(item(*m) for m in before), *heard]}}))
                     r = (await until("response.done"))["response"]
                     counter._count(r.get("usage") or {})
-                    print("   tutor:", " ".join(c.get("text") or "" for i in r["output"] for c in i.get("content") or []).replace("\n", " ") or r["status"])
+                    # A "commentary" item is a lead-in the model speaks before its answer.
+                    said = [f"[{i.get('phase') or i['type']}] " + "".join(c.get("text") or "" for c in i.get("content") or []) for i in r["output"]]
+                    print("   tutor:", " ".join(said).replace("\n", " ") or r["status"], f"(phase known at start: {started.get('phase')})")
                     if counter.usage["usd"] > RUN_USD:
                         raise RuntimeError("this run reached its limit")
     finally:
