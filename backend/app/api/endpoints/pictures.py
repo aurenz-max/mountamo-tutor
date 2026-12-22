@@ -9,9 +9,9 @@ from pydantic import BaseModel, Field
 from ...core.config import settings
 from ...core.middleware import require_auth
 from ...services.picture_choice import picture_choice
-from ...services.picture_cloud import picture_cloud
+from ...services.picture_cloud import HOSTED, picture_cloud
 from ...services.picture_library import is_drawn, picture_library
-from ...services.picture_maker import ENOUGH, workshop
+from ...services.picture_maker import ENOUGH, plain_word, workshop
 
 router = APIRouter()
 
@@ -54,24 +54,34 @@ def _photo_wanted(word: str, emoji: Optional[str], exact: bool = False) -> bool:
 
 @router.post("/find")
 async def find_pictures(asks: PictureAsks, user: dict = Depends(require_auth)):
-    """One answer per item, in the same order: the least shown picture of it, or null. What is missing is made now and kept,
-    and `making` says which nulls are worth asking for again."""
-    picture_cloud.refresh_soon()
+    """One answer per item, in the same order: the least shown picture of it, or null. `making` says which nulls are worth asking
+    for again. `wanted` says which words to send to `/make`; nothing is made here, because this answer cannot wait."""
+    await picture_cloud.refresh()
     items = [i.model_dump() for i in asks.items]
     drawn = picture_library.drawn_suits(items)
     # A word with only a drawing still gets it when the others have photographs: the activity decides by set, and may show it alone.
     wanted = [] if drawn else [i for i in items if _photo_wanted(**i)]
     found = [picture_library.find(**i, drawn=drawn) or picture_library.find(**i) for i in items]
     picture_library.showed([p for p in found if p])
-    making = set(workshop.order(wanted))
-    return {"pictures": [p and _shown(p) for p in found], "making": [p is None and i.word in making for i, p in zip(asks.items, found)]}
+    to_make = {plain_word(i["word"]) for i in wanted} & workshop.could_make(wanted).keys()
+    return {"pictures": [p and _shown(p) for p in found], "wanted": [plain_word(i.word) in to_make for i in asks.items],
+            "making": [p is None and (plain_word(i.word) in to_make or plain_word(i.word) in workshop.making) for i, p in zip(asks.items, found)]}
+
+
+@router.post("/make")
+async def make_pictures(asks: PictureAsks, user: dict = Depends(require_auth)):
+    """Makes what `/find` said was wanted, and answers when it is done. The page does not wait for it. The request stays open
+    because a hosted backend gets no CPU for work that goes on after an answer."""
+    made = workshop.order([i.model_dump() for i in asks.items if _photo_wanted(i.word, i.emoji, i.exact)])
+    await workshop.wait(made, 280)
+    return {"asked": len(made)}
 
 
 @router.post("/for-lesson")
 async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)):
     """The few things a topic is about, each with a stored picture. Missing ones are made; those not ready in time are left out,
     and the next lesson finds them."""
-    picture_cloud.refresh_soon()
+    await picture_cloud.refresh()
     things = await workshop.things_for(ask.topic, ask.count)
     drawn = picture_library.drawn_suits(things)
     pictures = {t["word"]: p for t in things if (p := picture_library.find(**t, drawn=drawn))}
@@ -84,6 +94,8 @@ async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)
         # The first thing is what the lesson is about, so it gets a photograph to go with the others even when we have drawn it.
         to_make = [t for i, t in enumerate(things) if (i == 0 and t["word"] not in pictures)
                    or (_photo_wanted(**t) and (picture_library.find(**t, drawn=False) or t["word"] not in pictures))]
+        if HOSTED:  # another look at a thing we have would be cut off once this has answered
+            to_make = [t for t in to_make if t["word"] not in pictures]
         workshop.order(to_make)
         await workshop.wait([t["word"] for t in things if t["word"] not in pictures], ask.wait_seconds)
         pictures.update({t["word"]: p for t in things if t["word"] not in pictures and (p := picture_library.find(**t, drawn=False))})
