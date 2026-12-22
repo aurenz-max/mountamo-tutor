@@ -5,7 +5,8 @@ text-to-speech, and the lessons are written here.
 
 Goes through services/openai_live.py, the same code the tutor endpoint uses, with manual turns as the canvases have. Prints what was
 heard and said, how long the first sound took and what it cost, and saves the tutor's voice to reports/openai-live/ to listen to.
-Stops at MAX_USD.
+What every run on this computer spent adds up in reports/openai-live/spent.txt. No session starts once MAX_USD less one session's
+worth is gone, and a session that reaches the limit is ended.
 """
 import argparse
 import asyncio
@@ -24,7 +25,18 @@ from app.services import openai_live  # noqa: E402
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool  # noqa: E402
 
 OUT = Path(__file__).parent / "reports" / "openai-live"
-MAX_USD = 1.00
+MAX_USD = 1.00  # all runs together (Chris, 2026-12-22). Raise it only on a new yes.
+SESSION_USD = 0.15
+SPENT = OUT / "spent.txt"
+
+
+def spent() -> float:
+    return float(SPENT.read_text()) if SPENT.exists() else 0.0
+
+
+def spend(usd: float) -> None:
+    SPENT.write_text(f"{spent() + usd:.5f}")
+
 TUTOR = """You are a warm tutor for a five year old. One short sentence at a time. Never say the answer before the child does.
 """
 FIVE = "[ACTIVITY_START] The screen shows a ten-frame with 5 red dots. Ask how many dots there are. The answer is 5; do not say it."
@@ -39,6 +51,7 @@ def clip(name: str, text: str) -> bytes:
                              "instructions": "A five year old child: small high voice, a little unsure, natural."})
         r.raise_for_status()
         path.write_bytes(r.content)
+        spend(0.002)
     data = path.read_bytes()
     x = np.frombuffer(data[data.index(b"data") + 8:][: len(data) // 2 * 2 - 100], "<i2").astype(float)
     n = len(x) * 2 // 3
@@ -61,6 +74,44 @@ SESSIONS = {
 }
 
 
+async def play(s, step, voice: bytearray) -> None:
+    if step[0] == "cue":
+        print("  cue:  ", step[1])
+        await s.send_realtime_input(text=step[1])
+    else:
+        pcm = step[1]()
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        for i in range(0, len(pcm), 3200):  # 100 ms at the speed of speech
+            await s.send_realtime_input(audio=types.Blob(data=pcm[i:i + 3200], mime_type="audio/pcm;rate=16000"))
+            await asyncio.sleep(0.1)
+        await s.send_realtime_input(activity_end=types.ActivityEnd())
+        print("  want: ", step[2])
+    asked, first, said, turn = time.monotonic(), None, "", b""
+
+    async def listen():
+        nonlocal first, said, turn
+        async for m in s.receive():
+            for c in getattr(getattr(m, "tool_call", None), "function_calls", None) or []:
+                print("  tool: ", c.name, c.args)
+                await s.send_tool_response(function_responses=[types.FunctionResponse(id=c.id, name=c.name, scheduling="WHEN_IDLE", response={
+                    "status": "ok", "liveRuntime": {"primitiveId": "ten-frame", "task": "How many dots are in the frame?", "demand": {"dots": 7},
+                                                    "stage": "waiting for the learner"}})])
+            sc = m.server_content
+            if getattr(sc, "model_turn", None):
+                first = first or time.monotonic() - asked
+                turn += sc.model_turn.parts[0].inline_data.data
+            if getattr(sc, "input_transcription", None):
+                print("  heard:", repr(sc.input_transcription.text))
+            if getattr(sc, "output_transcription", None):
+                said += sc.output_transcription.text
+    await asyncio.wait_for(listen(), 45)
+    print(f"  tutor: {said!r}  (first sound {first or 0:.2f}s, {len(turn) / 48000:.1f}s long)")
+    voice.extend(turn + b"\0" * 24000)
+    await asyncio.sleep(len(turn) / 48000)  # let it finish playing, as a child would
+    if s.usage["usd"] > SESSION_USD:
+        raise RuntimeError("this session reached its limit")
+
+
 async def session(name: str) -> float:
     tools, steps = SESSIONS[name]
     config = types.LiveConnectConfig(
@@ -69,43 +120,14 @@ async def session(name: str) -> float:
         realtime_input_config=types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True)),
         tools=[runtime_tool()] if tools else None)
     print(f"\n== {name}")
-    voice = b""
+    voice = bytearray()
     async with openai_live.connect(config) as s:
-        for step in steps:
-            if step[0] == "cue":
-                print("  cue:  ", step[1])
-                await s.send_realtime_input(text=step[1])
-            else:
-                pcm = step[1]()
-                await s.send_realtime_input(activity_start=types.ActivityStart())
-                for i in range(0, len(pcm), 3200):  # 100 ms at the speed of speech
-                    await s.send_realtime_input(audio=types.Blob(data=pcm[i:i + 3200], mime_type="audio/pcm;rate=16000"))
-                    await asyncio.sleep(0.1)
-                await s.send_realtime_input(activity_end=types.ActivityEnd())
-                print("  want: ", step[2])
-            asked, first, said, turn = time.monotonic(), None, "", b""
-
-            async def listen():
-                nonlocal first, said, turn
-                async for m in s.receive():
-                    for c in getattr(getattr(m, "tool_call", None), "function_calls", None) or []:
-                        print("  tool: ", c.name, c.args)
-                        await s.send_tool_response(function_responses=[types.FunctionResponse(id=c.id, name=c.name, scheduling="WHEN_IDLE", response={
-                            "status": "ok", "liveRuntime": {"primitiveId": "ten-frame", "task": "How many dots are in the frame?", "demand": {"dots": 7},
-                                                            "stage": "waiting for the learner"}})])
-                    sc = m.server_content
-                    if getattr(sc, "model_turn", None):
-                        first = first or time.monotonic() - asked
-                        turn += sc.model_turn.parts[0].inline_data.data
-                    if getattr(sc, "input_transcription", None):
-                        print("  heard:", repr(sc.input_transcription.text))
-                    if getattr(sc, "output_transcription", None):
-                        said += sc.output_transcription.text
-            await asyncio.wait_for(listen(), 45)
-            print(f"  tutor: {said!r}  (first sound {first or 0:.2f}s, {len(turn) / 48000:.1f}s long)")
-            voice += turn + b"\0" * 24000
-            await asyncio.sleep(len(turn) / 48000)  # let it finish playing, as a child would
-        usd = s.usage["usd"]
+        try:
+            for step in steps:
+                await play(s, step, voice)
+        finally:
+            usd = s.usage["usd"]
+            spend(usd)
     with wave.open(str(OUT / f"{name}.wav"), "wb") as w:
         w.setparams((1, 2, openai_live.OUT_RATE, 0, "NONE", ""))
         w.writeframes(voice)
@@ -123,13 +145,13 @@ async def main():
     print("model", settings.LUMINA_OPENAI_LIVE_MODEL, "voice", settings.LUMINA_OPENAI_VOICE)
     total = 0.0
     for name in [only] if only else SESSIONS:
-        if total > MAX_USD:
-            sys.exit(f"stopped at ${total:.2f}")
+        if spent() + SESSION_USD > MAX_USD:
+            sys.exit(f"stopped: ${spent():.2f} of ${MAX_USD:.2f} spent")
         try:
             total += await session(name)
         except Exception as e:
             print(f"  FAILED: {type(e).__name__}: {e}")
-    print(f"\ntotal ${total:.4f}")
+    print(f"\nthis run ${total:.4f}, all runs ${spent():.4f} of ${MAX_USD:.2f}")
 
 
 if __name__ == "__main__":
