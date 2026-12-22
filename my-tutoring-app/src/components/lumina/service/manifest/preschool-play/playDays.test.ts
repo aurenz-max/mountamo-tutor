@@ -1,3 +1,4 @@
+import { letterAsk } from '../../core/agent-canvas/letterAsk';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -181,16 +182,22 @@ describe('play-day manifest', () => {
   });
 
   it('builds every day into playable canvases with the real generator', async () => {
+    const lettersAsked = new Set<string>();
     for (const day of PLAY_DAYS) {
       const m = buildPlayDayManifest(day, { studentId: '1004' });
       for (const item of m.layout!) {
-        const { data } = await generateComponentContent(item, m.topic, m.gradeLevel) as { data: { canvasId: string; gradeBand?: string; challenges: unknown[] } };
+        const { data } = await generateComponentContent(item, m.topic, m.gradeLevel) as { data: { canvasId: string; gradeBand?: string; challenges: Array<{ params?: Record<string, unknown> }> } };
         expect(data.canvasId).toBe(item.config!.canvasId);
         expect(data.gradeBand ?? '', data.canvasId).not.toMatch(/Use simple/);
         expect(data.challenges.length, data.canvasId).toBeGreaterThan(0);
-        expect(data.challenges.length, data.canvasId).toBeLessThanOrEqual(PLAY_PROBLEMS_PER_CANVAS);
+        // A letter canvas asks every one of its letters; the others stop at the cap.
+        const letters = data.challenges.every(c => letterAsk(c.params));
+        if (letters) expect(data.challenges.length, data.canvasId).toBe(findCanvas(data.canvasId)!.entry.problems);
+        else expect(data.challenges.length, data.canvasId).toBeLessThanOrEqual(PLAY_PROBLEMS_PER_CANVAS);
+        if (letters) lettersAsked.add(data.canvasId);
       }
     }
+    expect(Array.from(lettersAsked)).toEqual(expect.arrayContaining(['say-the-sounds-nmdch', 'letter-sounds-keh', 'say-the-names-nmdck']));
   });
 });
 

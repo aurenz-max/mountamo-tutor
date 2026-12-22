@@ -612,6 +612,7 @@ class FirestoreService:
                         "attempts": firestore.Increment(c["attempts"]),
                         "correct": firestore.Increment(c["correct"]),
                         "last_at": ts,
+                        **({"mixed": {o: firestore.Increment(n) for o, n in c["mixed"].items()}} if c.get("mixed") else {}),
                     }
                     for cid, c in components.items()
                 },

@@ -17,6 +17,8 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../../co
 import { mountWorkspace, type WorkspaceHarness } from '../../../../components/live-activity/runtime/testing/workspaceHarness';
 import { AUTO_CHECK_MS, type AgentCanvasData } from './AgentCanvas';
 import { onHands, type HandsEvent } from './canvasHands';
+import { libraryLesson } from '../../../../service/core/agent-canvas/agent-canvas';
+import { findCanvas } from '../../../../service/core/agent-canvas/canvasCandidates';
 import { agentCanvasBoss, validateAgentCanvasData } from './agentCanvas.boss';
 import { isPreschoolBand, type CanvasChallenge } from './agentCanvasWorkspace';
 
@@ -363,4 +365,44 @@ it('auto-check is on for every grade band (USER 2026-12-19), and the data can tu
   expect(isPreschoolBand('PK')).toBe(true);
   expect(isPreschoolBand('Grade 2')).toBe(false);
   expect(isPreschoolBand('kindergarten')).toBe(false);
+});
+
+it('a letter canvas records the letter each problem asked, the first pick and what it was mixed up with (real SATIP canvas)', async () => {
+  seam.evaluationContext = { lesson: 'test' };
+  const heard: HandsEvent[] = [];
+  onHands(e => heard.push(e));
+  const data = await libraryLesson(findCanvas('say-the-sounds-satip')!.entry, 'preschool', { maxProblems: 4, set: 'normal' });
+  expect(data.challenges.map(c => c.params!.target)).toEqual(['s', 'a', 't', 'i', 'p']);
+  const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: data as never });
+  h.settle(1000);
+  const shell = (i: number, letter: string) => `shell-${(data.challenges[i].params!.shells as string[]).indexOf(letter)}`;
+  const put = (id: string, right: boolean) => {
+    post(h, 'act', { type: 'drop', id, to: 'board' });
+    post(h, 'scene', { onTheBoard: 'x', shellOnTheBoard: id });
+    post(h, 'goal', right);
+    h.settle(1500);
+  };
+  let mix = '';
+  data.challenges.forEach((c, i) => {
+    const target = String(c.params!.target);
+    post(h, 'goal', false);
+    // s is said out loud, before anything is touched. p is picked wrong, then right. The rest are picked right.
+    if (target === 's') { h.say('sss'); h.feedback('correct', 'advance'); h.confirmVisible(); h.settle(); return; }
+    if (target === 'p') { mix = (c.params!.shells as string[]).find(l => l !== 'p')!; put(shell(i, mix), false); }
+    put(shell(i, target), true);
+    h.dispatch('advance'); h.confirmVisible(); h.settle();
+  });
+  onHands(undefined);
+  expect(seam.submit).toHaveBeenCalledOnce();
+  const metrics = seam.submit.mock.calls[0][2];
+  expect(metrics.letterTries.map((t: any) => [t.letter, t.by, t.right, t.picked, t.helped])).toEqual([
+    ['s', 'said', true, undefined, undefined], ['a', 'picked', true, undefined, undefined], ['t', 'picked', true, undefined, undefined],
+    ['i', 'picked', true, undefined, undefined], ['p', 'picked', false, mix, undefined]]);
+  expect(metrics.componentTallies).toEqual([
+    { kind: 'letter_sound', units: [{ unit: 'letter:s', attempts: 1, correct: 1 }] },
+    { kind: 'letter_sound_pick', units: [{ unit: 'a', attempts: 1, correct: 1 }, { unit: 't', attempts: 1, correct: 1 }, { unit: 'i', attempts: 1, correct: 1 },
+      { unit: `p>${mix}`, attempts: 1, correct: 0 }] }]);
+  // The play note names the sound, not the shell's colour.
+  expect(heard.filter(e => e.kind === 'wrong')).toEqual([expect.objectContaining({ what: `picked ${mix} for p` })]);
+  h.close();
 });

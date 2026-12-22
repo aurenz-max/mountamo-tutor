@@ -401,7 +401,7 @@ export interface LearnerCause {
 
 export interface ComponentMasteryResponse {
   kind: string;
-  components: Record<string, { attempts: number; correct: number; last_at?: string }>;
+  components: Record<string, { attempts: number; correct: number; last_at?: string; mixed?: Record<string, number> }>;
   updated_at?: string | null;
 }
 
