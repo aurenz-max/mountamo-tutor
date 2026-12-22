@@ -1,0 +1,225 @@
+{
+ "id": "who-pulls",
+ "title": "Who Pulls the Wagon?",
+ "request": {
+  "topic": "Listening: who does what, from the order of the words",
+  "grade": "preschool (age 4)",
+  "objective": "Hear a sentence and put each friend in the right place."
+ },
+ "from": "spec by the Opus thread, /mnt/project-files/preschool-specs/who-pulls.md; built by Claude Code",
+ "program": "program.tsx",
+ "polish": [
+  "The two places are ids place-handle and place-wagon, so the probes count one kind of move (drag a friend to a place).",
+  "Blind play: the wagon's shadow stayed behind during the ride. It now moves with the wagon.",
+  "Judge: friends jumped between places because they changed layer; they now stay in one layer and the rider is clipped at the rim. The puller leans more, with paws over the grip, which crosses the body and not the face."
+ ],
+ "problems": [
+  {
+   "params": {
+    "friends": [
+     "dog",
+     "bear"
+    ],
+    "pulls": "bear",
+    "rides": "cat",
+    "seated": "cat",
+    "faces": "right"
+   },
+   "ask": "The bear pulls the cat. Show me!",
+   "goal": "The bear is at the handle and the cat is in the wagon, and they have had their ride.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-bear",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-dog",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": [
+     "dog",
+     "cat"
+    ],
+    "pulls": "dog",
+    "rides": "cat",
+    "faces": "right"
+   },
+   "ask": "The dog pulls the cat. Show me!",
+   "goal": "The dog is at the handle and the cat is in the wagon, and they have had their ride.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-dog",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#friend-cat",
+     "to": "#place-wagon"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-cat",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#friend-dog",
+     "to": "#place-wagon"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": [
+     "dog",
+     "cat"
+    ],
+    "pulls": "cat",
+    "rides": "dog",
+    "faces": "left"
+   },
+   "ask": "Now the cat pulls the dog!",
+   "goal": "The cat is at the handle and the dog is in the wagon, and they have had their ride.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-cat",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#friend-dog",
+     "to": "#place-wagon"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-dog",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#friend-cat",
+     "to": "#place-wagon"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": [
+     "lion",
+     "bear",
+     "frog"
+    ],
+    "pulls": "frog",
+    "rides": "lion",
+    "faces": "left"
+   },
+   "ask": "The lion rides. The frog pulls.",
+   "goal": "The frog is at the handle and the lion is in the wagon, and they have had their ride.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#friend-frog",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#friend-lion",
+     "to": "#place-wagon"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#friend-lion",
+     "to": "#place-handle"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#friend-frog",
+     "to": "#place-wagon"
+    },
+    {
+     "do": "wait",
+     "ms": 3300
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "word order tells who does what",
+  "summary": "Hear a sentence like 'the dog pulls the cat' and put each friend in the right place. The order of the words tells who does what, for age 4."
+ }
+}

@@ -58,6 +58,7 @@ export const MOTOR_LADDER: Record<MotorStep, MotorRung> = {
 
 /** The hardest move each play canvas asks for. Taps to press Check are not counted: every canvas has those. */
 export const CANVAS_MOTOR: Record<string, MotorStep> = {
+  'who-pulls': 'drag-to-choice',
   // tap
   'pop-the-bubbles': 'tap', 'wake-the-puppy': 'tap', 'first-this-then-that': 'tap', 'find-my-friend': 'tap',
   'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
@@ -72,7 +73,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'memory-pairs': 'tap', 'odd-one-out': 'tap', 'what-is-missing': 'tap', 'little-shop': 'tap', 'lost-hat': 'tap',
   'follow-the-arrows': 'tap', 'peekaboo-box': 'tap', 'firefly-lights': 'tap', 'cup-shuffle': 'tap',
   'pop-the-balloon': 'tap', 'loud-and-soft': 'tap', 'paint-pots': 'tap', 'copy-the-tune': 'tap', 'drum-machine': 'tap',
-  'big-bell-little-bell': 'tap', 'make-a-monster': 'tap', 'count-the-chicks': 'tap', 'how-many-bugs': 'tap',
+  'big-bell-little-bell': 'tap', 'make-a-monster': 'tap', 'count-the-chicks': 'tap', 'how-many-bugs': 'tap', 'in-the-tent': 'tap',
   // tap in time
   'simon-bear': 'tap-in-time', 'echo-drums': 'tap-in-time', 'march-with-the-band': 'tap-in-time',
   'freeze-dance': 'tap-in-time', 'my-turn-your-turn': 'tap-in-time',

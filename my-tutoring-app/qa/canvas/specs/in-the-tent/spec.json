@@ -1,0 +1,247 @@
+{
+ "id": "in-the-tent",
+ "title": "In the Tent",
+ "request": {
+  "topic": "Number: one more and one fewer, out of sight",
+  "grade": "preschool (age 3)",
+  "objective": "Tell how many are in the tent after some come or go, up to three."
+ },
+ "from": "spec by the Opus thread, /mnt/project-files/preschool-specs/in-the-tent.md; built by Claude Code",
+ "program": "program.tsx",
+ "polish": [
+  "Bunnies are size 0.58 and wait at x 164, 102 and 40 so three never touch each other or the tent.",
+  "Problems 3 and 4 open on the same three waiting bunnies, which the gate refuses; the tent's flag has its own colour in each problem.",
+  "The cards are drawn only once they slide up, so nothing sits off the stage at rest.",
+  "Blind play: a leaving bunny was read as an arriving one. It now stands outside the door for half a second before it hops away.",
+  "Judge: replay slid the bunnies backwards, which looked like hopping out; each replay now starts them afresh. The card shelf arrives with the cards."
+ ],
+ "problems": [
+  {
+   "params": {
+    "first": 1,
+    "then": 1
+   },
+   "ask": "Pick a carrot for each bunny in the tent.",
+   "goal": "The card with a carrot for each bunny in the tent was picked.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 100
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "params": {
+    "first": 2,
+    "then": 1
+   },
+   "ask": "One more! How many are in the tent now?",
+   "goal": "The card with a carrot for each bunny in the tent was picked.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "params": {
+    "first": 3,
+    "then": -1
+   },
+   "ask": "One hopped out. How many are inside now?",
+   "goal": "The card with a carrot for each bunny in the tent was picked.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 100
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "click",
+     "target": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 100
+    }
+   ]
+  },
+  {
+   "params": {
+    "first": 3,
+    "then": -2
+   },
+   "ask": "Two hopped out. How many are inside now?",
+   "goal": "The card with a carrot for each bunny in the tent was picked.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#card-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 4000
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3000
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "one more makes more, one fewer makes less",
+  "summary": "Watch bunnies hop in and out of a tent, then pick a carrot for each one inside, up to three. First adding and taking away for a three-year-old."
+ }
+}
