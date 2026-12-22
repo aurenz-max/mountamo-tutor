@@ -141,15 +141,18 @@ def if_the_child_speaks(state: Optional[Dict[str, Any]]) -> str:
     if owner == "learner":
         return ("Nothing was asked here, so their words are not an answer. Do not say yes, do not praise and do not say how they did. If "
                 "they asked something, answer it. If not, say in one short sentence what they can tap or look at now.")
-    if owner != "observer" or task.get("phase") != "working":
+    # A checked try that was wrong leaves the item open: the child is still on it, and often says so ("I'm stuck").
+    missed = task.get("phase") == "checked" and (workspace.get("lastResponse") or {}).get("correct") is False
+    if owner != "observer" or not (task.get("phase") == "working" or missed):
         return ""
     if key:
         return (f"They are answering out loud. The right answer is: {key}. If their words match it, start with yes. If not, it is not "
                 "that yet: give one small thing to try, and never say the right answer, not even to rule it out.")
-    by_hand = ("They answer this with their hands and the screen checks it, so their words are not an answer. Do not say yes, no or \"not "
-               "that\". ")
+    by_hand = ("The screen checked their last try and it is not right yet. You may say so once, gently. " if missed else "") + (
+        "They answer this with their hands and the screen checks it, so their words are not an answer. Do not judge their words: no yes, no "
+        "\"not that\". ")
     asked = f"{task.get('task') or ''} {(task.get('demand') or {}).get('question') or ''}"
-    if re.search(r"\bread\b", asked, re.I):
+    if re.search(r"\bread (the|this|each|a|your) (tag|word|sign|label|card)", asked, re.I):
         return by_hand + ("They have a word to read. Say one short sentence that sends them to its letters, like \"Put your finger under the "
                           "first letter. What sound does it make?\" Never read it to them and do not talk about the pictures.")
     return by_hand + ("Give one small step that helps them work it out, such as counting or looking at every choice in turn. Never say "

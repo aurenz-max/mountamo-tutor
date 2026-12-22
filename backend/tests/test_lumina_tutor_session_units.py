@@ -835,3 +835,21 @@ def test_the_note_rides_with_the_state():
     note, _, ask = s.attach("The next task is on screen.").partition("\n)\n\n")
     assert "If the child speaks next: They answer this with their hands" in note
     assert ask == "The next task is on screen."
+
+
+def test_every_boss_mode_says_what_the_next_words_count_as():
+    """boss_modes.json: one real activity for each way a child answers, with what the app sends. A wrong tap left the tutor with no
+    note at the moment children say "I'm stuck", in all seven modes the screen checks."""
+    import json
+    from pathlib import Path
+    from app.services.tutor_instructions import if_the_child_speaks as next_words
+    modes = json.loads((Path(__file__).parent / "tutor_live/boss_modes.json").read_text(encoding="utf-8"))
+    assert len(modes) == 10
+    for mode in modes:
+        for m in mode["moments"]:
+            said, key = next_words(m["packet"]), (m["packet"]["task"].get("workspace") or {}).get("expectedAnswer")
+            if m["kind"] == "credit" and not key:
+                assert said == "", mode["mode"]  # it is right: nothing more is asked
+            else:
+                assert ("Nothing was asked" if mode["mode"] == "not graded" else "They are answering out loud" if key
+                                       else "They answer this with their hands") in said, (mode["mode"], m["kind"])
