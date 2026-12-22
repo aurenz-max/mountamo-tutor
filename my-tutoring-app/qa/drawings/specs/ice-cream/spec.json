@@ -1,0 +1,25 @@
+{
+ "id": "ice-cream",
+ "words": [
+  "ice cream",
+  "ice cream cone"
+ ],
+ "emoji": [
+  "🍦",
+  "🍨"
+ ],
+ "kind": "food",
+ "subject": "one scoop of pink ice cream in a cone",
+ "about": "A cold sweet food. It melts when it gets warm.",
+ "shows": [
+  "food",
+  "cold and hot",
+  "cone",
+  "letter I"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is cold and sweet and melts in the sun",
+  "stand_in": "🍦"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "shell",
+ "words": [
+  "shell",
+  "seashell"
+ ],
+ "emoji": [
+  "🐚"
+ ],
+ "kind": "nature",
+ "subject": "a pink and cream scallop shell",
+ "about": "The hard house of a small sea animal.",
+ "shows": [
+  "beach",
+  "sea",
+  "letter S",
+  "short e",
+  "rhymes with bell"
+ ],
+ "lesson": {
+  "category": "sea",
+  "clue": "it is hard and you find it on the beach",
+  "stand_in": "🐚"
+ }
+}
