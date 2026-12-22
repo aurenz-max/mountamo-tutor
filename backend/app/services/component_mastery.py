@@ -41,6 +41,34 @@ def _clean_mixed(raw: Any, wrong: int) -> Dict[str, int]:
     return dict(raw) if sum(raw.values()) <= wrong else {}
 
 
+MAX_TRIES = 40
+_TRY_WORDS = ("ask", "letter", "word", "by", "picked")
+
+
+def clean_part_tries(raw: Any) -> List[Dict[str, Any]]:
+    """What each problem of an activity asked and the child's first answer, as the frontend recorded it.
+
+    Stored on the attempt as `part_tries` so an answer about a child can show the tries behind it. Only short
+    printable words, true/false and seconds are kept; a try without `ask` and `right` is dropped.
+    """
+    out: List[Dict[str, Any]] = []
+    for t in raw[:MAX_TRIES] if isinstance(raw, list) else []:
+        if not isinstance(t, dict) or not isinstance(t.get("right"), bool):
+            continue
+        kept: Dict[str, Any] = {k: t[k] for k in _TRY_WORDS
+                                if isinstance(t.get(k), str) and 0 < len(t[k]) <= MAX_ID_LENGTH and t[k].isprintable()}
+        if "ask" not in kept or not ("letter" in kept or "word" in kept):
+            continue
+        kept["right"] = t["right"]
+        if t.get("helped") is True:
+            kept["helped"] = True
+        seconds = t.get("seconds")
+        if isinstance(seconds, int) and not isinstance(seconds, bool) and 0 <= seconds <= 3600:
+            kept["seconds"] = seconds
+        out.append(kept)
+    return out
+
+
 def add_mixed(entry: Dict[str, Any], mixed: Dict[str, int]) -> None:
     """Add a row's mix-ups to a tally entry; an entry with none has no `mixed` key."""
     for other, n in mixed.items():

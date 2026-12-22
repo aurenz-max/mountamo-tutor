@@ -406,3 +406,35 @@ it('a letter canvas records the letter each problem asked, the first pick and wh
   expect(heard.filter(e => e.kind === 'wrong')).toEqual([expect.objectContaining({ what: `picked ${mix} for p` })]);
   h.close();
 });
+
+it('records a letter hunt by its first wrong block, and a built word by the first full mat (real canvases)', async () => {
+  seam.evaluationContext = { lesson: 'test' };
+  const play = async (id: string, wrongAt: number, move: (h: WorkspaceHarness, p: any, right: boolean) => void) => {
+    seam.submit.mockClear();
+    const data = await libraryLesson(findCanvas(id)!.entry, 'kindergarten');
+    const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: data as never });
+    h.settle(1000);
+    data.challenges.forEach((c, i) => {
+      post(h, 'goal', false);
+      if (i === wrongAt) move(h, c.params, false);
+      move(h, c.params, true);
+      post(h, 'goal', true); h.settle(1500);
+      h.dispatch('advance'); h.confirmVisible(); h.settle();
+    });
+    const metrics = seam.submit.mock.calls[0][2];
+    h.close();
+    return metrics;
+  };
+  const hunt = await play('letter-hunt', 2, (h, p, right) => p.blocks.forEach((b: { ch: string }, i: number) => { if ((b.ch === p.target) === right) post(h, 'act', { type: 'tap', id: `block-${i}` }); }));
+  expect(hunt.letterTries.map((t: any) => [t.ask, t.letter, t.right, t.picked])).toEqual([
+    ['name', 'b', true, undefined], ['name', 'b', true, undefined], ['name', 'b', false, 'd'], ['name', 'b', true, undefined], ['name', 'm', true, undefined]]);
+  expect(hunt.componentTallies[0].units).toContainEqual({ unit: 'b>d', attempts: 1, correct: 0 });
+  const mat = await play('short-a-words', 4, (h, p, right) => {
+    const word = right ? p.want.pictures[0] : 'dat';
+    post(h, 'scene', { onTheMat: `${word[0]} _ _` });
+    post(h, 'scene', { onTheMat: word.split('').join(' ') });
+  });
+  // The first problem gives the middle letter, so it is neither one letter nor the whole word.
+  expect(mat.letterTries.map((t: any) => [t.ask, t.word, t.right, t.picked])).toEqual([['spell', 'map', true, undefined], ['spell', 'hat', true, undefined], ['spell', 'can', true, undefined], ['spell', 'bat', false, 'dat']]);
+  expect(mat.componentTallies).toEqual([{ kind: 'spelling', units: [...['map', 'hat', 'can'].map(unit => ({ unit, attempts: 1, correct: 1 })), { unit: 'bat>dat', attempts: 1, correct: 0 }] }]);
+});

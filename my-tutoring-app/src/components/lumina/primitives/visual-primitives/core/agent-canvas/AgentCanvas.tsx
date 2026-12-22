@@ -32,7 +32,7 @@ import { CanvasPilotVote } from './CanvasPilotVote';
 import { namedEvidence, reportNamedEvidence } from './namedMisconception';
 import { mergeVoice, pretendVoice, voiceFeed } from '../../../../service/agent-kit/canvas/canvasVoice';
 import { LessonVoiceBridge } from './LessonVoiceBridge';
-import { letterPicked } from '../../../../service/core/agent-canvas/letterAsk';
+import { judgedByPick, partAsk, partPicked } from '../../../../service/core/agent-canvas/letterAsk';
 import { letterTallies, letterTries, type LetterHands } from './letterTries';
 import { movesNeeded, reportHands, tellsWrongPicks, watchHands, type HandsWatch } from './canvasHands';
 
@@ -169,17 +169,34 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   // The play note's record of the child's hands (`canvasHands.ts`): one watcher per problem on screen.
   const hands = useRef<HandsWatch | null>(null);
+  const sceneNow = useRef<unknown>(null);
+  /** The first wrong letter or word of this problem. True when it is the first. */
+  const wrongPart = (picked: string): boolean => {
+    const seen = session ? letterHands.current.get(session.id) : undefined;
+    if (!seen || seen.wrong || !current) return false;
+    seen.wrong = { picked, helped: current.id !== session.id };
+    seen.answeredAt ??= Date.now();
+    return true;
+  };
+  const pickedWords = (picked: string) => { const a = partAsk(current?.params); return `picked ${picked} for ${a?.word ?? a?.letter}`; };
+  /** A letter hunt's tap or a full word mat, judged by what was picked (`judgedByPick`). */
+  const judgePick = (how: 'tap' | 'scene', id?: string) => {
+    if (locked || !current || judgedByPick(current.params) !== how) return;
+    const picked = partPicked(current.params, id, sceneNow.current);
+    if (picked && wrongPart(picked)) hands.current?.said(pickedWords(picked));
+  };
   // The same watch, for a problem about one letter: what the child did first (`letterTries.ts`).
   const letterHands = useRef(new Map<string, LetterHands>());
   useEffect(() => {
+    sceneNow.current = null;
     if (session && !letterHands.current.has(session.id)) letterHands.current.set(session.id, { shownAt: Date.now() });
   }, [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- once per problem
   useEffect(() => {
     if (!current || !session || !canvasId) return;
     const watch = watchHands(current, (what, id) => {
-      const picked = letterPicked(current.params, id), seen = letterHands.current.get(session.id);
-      if (seen && picked && !seen.wrong) { seen.wrong = { picked, helped: current.id !== session.id }; seen.answeredAt ??= Date.now(); }
-      reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? `picked ${picked} for ${String(current.params?.target)}` : what });
+      const picked = partPicked(current.params, id, sceneNow.current);
+      if (picked) wrongPart(picked);
+      reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? pickedWords(picked) : what });
     });
     hands.current = watch;
     return () => { watch.stop(); if (hands.current === watch) hands.current = null; };
@@ -235,6 +252,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     hands.current?.act(act);
     const seen = session ? letterHands.current.get(session.id) : undefined;
     if (seen) seen.touched = true;
+    judgePick('tap', act.id ?? undefined);
     setFeedback(null);
     SoundManager.playById(act.type === 'drop' ? 'snap' : 'tap');
   };
@@ -242,7 +260,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   finish.current = (result) => {
     if (hasSubmitted || progress.recordsEvaluation === false) return;
     const total = challenges.length;
-    const letters = letterTries(challenges, letterHands.current, result.teachingAttempts ?? []), tallies = letterTallies(letters);
+    const letters = letterTries(challenges, letterHands.current, result.teachingAttempts ?? []), tallies = letterTallies(letters, result.teachingAttempts ?? []);
     const metrics: AgentCanvasMetrics = {
       type: 'agent-canvas', challengeType, totalChallenges: total, correctCount: result.solvedCount, attemptsCount: result.attemptsCount,
       firstTryCount: result.firstTryCount, hintsViewed: 0, overallAccuracy: result.accuracy,
@@ -305,7 +323,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
             <>
               <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
-                onGoal={met => { setGoal(met); hands.current?.goal(met); }} onScene={facts => { setScene(facts); hands.current?.scene(facts); }} onAct={onAct} voice={voice} onHearing={setHearing}
+                onGoal={met => { setGoal(met); hands.current?.goal(met); }} onScene={facts => { sceneNow.current = facts; setScene(facts); hands.current?.scene(facts); judgePick('scene'); }} onAct={onAct} voice={voice} onHearing={setHearing}
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
                 onSayLetter={request => { if (!locked) progress.requestHear?.(canvasHearLetterRequest(request)); }}
                 onWrongTry={what => { if (!locked) hands.current?.said(what); if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} />
