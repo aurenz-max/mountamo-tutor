@@ -9,6 +9,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
+import { drawLiving } from '../qa/drawings/kit/living.mjs';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
@@ -22,10 +23,10 @@ if (args.includes('--list')) {
 }
 
 /** Zipped size limit. A page may show several at once. */
-const MAX_KB = 180;
+const MAX_KB = 180, MAX_LIVING_KB = 420; // a living thing that moves is drawn again at every moment
 
 /** What keeps a drawing out of the library. */
-export function problems(spec, svg) {
+export function problems(spec, svg, most = MAX_KB) {
   const out = [];
   for (const k of ['id', 'kind', 'subject', 'about']) if (typeof spec[k] !== 'string' || !spec[k].trim()) out.push(`spec.json has no ${k}`);
   for (const k of ['words', 'shows']) if (!Array.isArray(spec[k]) || !spec[k].length) out.push(`spec.json has no ${k}`);
@@ -33,7 +34,7 @@ export function problems(spec, svg) {
   if (/<script|<image|<foreignObject|\son\w+=|(?:href|src)=|url\((?!#)/i.test(svg)) out.push('the SVG may hold only its own shapes: no script, picture or link');
   if (/NaN|Infinity|undefined|null/.test(svg)) out.push('a number in the SVG is broken');
   const kb = gzipSync(svg).length / 1024;
-  if (kb > MAX_KB) out.push(`${Math.round(kb)} KB zipped, over ${MAX_KB}: leave out small pieces`);
+  if (kb > most) out.push(`${Math.round(kb)} KB zipped, over ${most}: leave out small pieces`);
   return out;
 }
 
@@ -43,14 +44,14 @@ mkdirSync(previews, { recursive: true });
 let failed = 0;
 for (const id of ids) {
   const t = Date.now(), spec = JSON.parse(readFileSync(resolve(specs, id, 'spec.json'), 'utf8'));
-  const { build, view, motion } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
-  const model = build(), drawn = drawSvg(model, camera(view), { motion, title: undefined });
+  const { build, view, motion, creature } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
+  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs')) : drawSvg(model, camera(view), { motion, title: undefined });
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
   if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving);
   writeFileSync(resolve(previews, `${id}.png`), new Resvg(drawn.svg, { background: '#1e293b', fitTo: { mode: 'width', value: 1200 } }).render().asPng());
-  const bad = problems({ ...spec, id: spec.id === id ? id : '' }, drawn.moving || drawn.svg);
-  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model.solids.length} pieces, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
+  const bad = problems({ ...spec, id: spec.id === id ? id : '' }, drawn.moving || drawn.svg, creature ? MAX_LIVING_KB : MAX_KB);
+  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model ? `${model.solids.length} pieces` : 'living'}, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? `, ${Math.round(gzipSync(drawn.moving).length / 1024)} KB moving` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
   if (bad.length) { failed++; continue; }
   if (!keep) continue;
   mkdirSync(library, { recursive: true });
@@ -59,7 +60,8 @@ for (const id of ids) {
     if (!svg) continue;
     const file = `${createHash('sha256').update(svg).digest('hex').slice(0, 16)}.svg`;
     writeFileSync(resolve(library, file), svg);
-    forms[form] = { file, width: drawn.width, height: drawn.height };
+    const { width, height } = (form === 'moving' && drawn.room) || drawn;
+    forms[form] = { file, width, height };
   }
   const { words, emoji = [], two_meanings, subject, about, kind, shows, moves, lesson } = spec, kept = `${id}-drawing`, old = index.pictures.find(p => p.id === kept);
   index.pictures = [...index.pictures.filter(p => p.id !== kept), {

@@ -1,0 +1,26 @@
+{
+ "id": "horse",
+ "words": [
+  "horse"
+ ],
+ "emoji": [
+  "🐎",
+  "🐴"
+ ],
+ "subject": "a bay horse with black legs, mane and tail, one white sock, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "you can ride it, and it says neigh",
+  "stand_in": "🐎"
+ },
+ "about": "A grown riding horse, 1.6 m at the withers. It walks by moving one leg at a time: left back, left front, right back, right front.",
+ "kind": "animal",
+ "shows": [
+  "farm animals",
+  "mammals",
+  "four legs",
+  "how animals move",
+  "letter H"
+ ],
+ "moves": "It walks on the spot with a real four-beat walk, and its head nods with each front step."
+}
