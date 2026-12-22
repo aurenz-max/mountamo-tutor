@@ -1,0 +1,27 @@
+{
+ "id": "car",
+ "words": [
+  "car",
+  "family car"
+ ],
+ "emoji": [
+  "🚗",
+  "🚙"
+ ],
+ "kind": "vehicle",
+ "subject": "a shiny blue family car driving along, seen from its front left",
+ "about": "A smooth blue body with four doors, dark windows, round headlights in clear covers and silver wheels with five spokes.",
+ "shows": [
+  "transport",
+  "going places",
+  "wheels go round",
+  "vehicle parts",
+  "road safety"
+ ],
+ "moves": "its wheels go round as it drives",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "a family rides in it with seat belts on",
+  "stand_in": "🚗"
+ }
+}
