@@ -268,6 +268,83 @@ def test_session_config():
     assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
 
 
+def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
+    """The real endpoint, client messages and all, against a local socket that speaks OpenAI's events."""
+    import websockets
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from firebase_admin import auth
+    from app.api.endpoints import lumina_tutor
+
+    got, box = [], {}
+
+    async def openai_side(ws):
+        async def say(*events):
+            for e in events:
+                await ws.send(json.dumps(e))
+        n = 0
+        async for raw in ws:
+            e = json.loads(raw)
+            got.append(e)
+            if e["type"] == "session.update":
+                await say({"type": "session.created"}, {"type": "session.updated"})
+            elif e["type"] == "input_audio_buffer.commit":
+                await say({"type": "input_audio_buffer.committed", "item_id": "u1"})
+            elif e["type"] == "response.create":
+                n += 1
+                r = f"r{n}"
+                await say(created(r), audio(r, item=r), words(f"Line {n}.", r), done(r))
+                if n == 2:
+                    await say(heard("five"))
+
+    async def serve(ready, stop):
+        async with websockets.serve(openai_side, "127.0.0.1", 0) as server:
+            box["port"] = server.sockets[0].getsockname()[1]
+            box["loop"] = asyncio.get_running_loop()
+            ready.set()
+            await stop.wait()
+
+    import threading
+    ready, stop = threading.Event(), asyncio.Event()
+    thread = threading.Thread(target=lambda: asyncio.run(serve(ready, stop)), daemon=True)
+    thread.start()
+    ready.wait(5)
+    monkeypatch.setattr(openai_live, "URL", f"ws://127.0.0.1:{box['port']}/?model=")
+    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k").items():
+        monkeypatch.setattr(openai_live.settings, k, v)
+    monkeypatch.setattr(auth, "verify_id_token", lambda *a, **k: {"uid": "u1"})
+    app = FastAPI()
+    app.include_router(lumina_tutor.router)
+    seen_types, said = [], []
+    with TestClient(app).websocket_connect("/lumina-tutor") as c:
+        c.send_json({"type": "authenticate", "token": "t", "session_mode": "standalone", "lesson_context": {"topic": "Counting"},
+                     "primitive_context": {"primitive_type": "agent-canvas", "instance_id": "i", "primitive_data": {}, "owns_opening": True,
+                                           "audio_input": {"manual_activity": True}}})
+
+        def until(kind, text=None):
+            while True:
+                m = c.receive_json()
+                seen_types.append(m["type"])
+                if m["type"] in ("ai_transcription", "user_transcription") and m["content"]:
+                    said.append((m["type"][:4], m["content"]))
+                if m["type"] == kind and (text is None or m.get("content") == text):
+                    return m
+        until("auth_success")
+        c.send_json({"type": "text", "content": "[ACTIVITY_START] ask how many", "end_of_turn": True})
+        assert until("ai_audio")["sampleRate"] == 24000
+        until("ai_turn_end")
+        c.send_json({"type": "activity_start"})
+        c.send_json({"type": "audio", "data": base64.b64encode(BLOB.data).decode()})
+        c.send_json({"type": "activity_end"})
+        until("ai_transcription", "Line 2.")
+        until("ai_turn_end")
+    box["loop"].call_soon_threadsafe(stop.set)
+    thread.join(5)
+    assert said == [("ai_t", "Line 1."), ("user", "five"), ("ai_t", "Line 2.")]
+    assert got[0]["session"]["audio"]["input"]["turn_detection"] is None and "Counting" in got[0]["session"]["instructions"]
+    assert "ai_error" not in seen_types
+
+
 @pytest.mark.parametrize("env,uid,email,verified,want", [
     ({}, "u1", "mum@home.test", True, "gemini"),
     ({"LUMINA_LIVE_PROVIDER": "openai"}, "u1", "mum@home.test", True, "gemini"),
