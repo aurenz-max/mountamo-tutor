@@ -16,7 +16,8 @@ import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const require = createRequire(import.meta.url);
+const { chromium } = (() => { try { return require('playwright'); } catch { return require('playwright-core'); } })();
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
 const [lesson, canvas] = [arg('lesson'), arg('canvas')];
 if (!lesson === !canvas) throw new Error('give --lesson "<topic>" or --canvas <id>');
@@ -71,7 +72,8 @@ page.on('websocket', ws => {
   ws.on('framesent', ({ payload }) => {
     const m = JSON.parse(payload.toString());
     if (['audio', 'authenticate', 'ping'].includes(m.type)) return;
-    tutor.askedAt = Date.now();
+    // State updates ask for no speech, so they do not start the clock.
+    if (!['runtime_state', 'dialogue_observation'].includes(m.type)) tutor.askedAt = Date.now();
     say('screen ->', m.type, String(m.content ?? m.text ?? '').replace(/\s+/g, ' ').slice(0, 200));
   });
   ws.on('framereceived', ({ payload }) => {
@@ -125,7 +127,7 @@ try {
     await page.getByText('Developer Tools').click();
     await page.getByRole('button', { name: 'Canvas' }).first().click();
     await page.locator(`[data-canvas-card="${canvas}"] button`).first().click();
-    if (signIn) await page.getByRole('button', { name: /^Live tutor/ }).click();
+    if (signIn) await page.getByRole('radio', { name: /^Live tutor/ }).click();
     say('canvas opened');
   }
   let since = started;

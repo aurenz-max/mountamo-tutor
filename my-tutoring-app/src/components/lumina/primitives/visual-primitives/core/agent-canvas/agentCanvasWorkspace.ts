@@ -68,6 +68,39 @@ export interface CanvasTry { work: string; correct: boolean }
 export const sceneWords = (scene: unknown): string =>
   scene == null ? 'nothing reported yet' : (typeof scene === 'string' ? scene : JSON.stringify(scene)).slice(0, 500);
 
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const numbersIn = (text: string): string[] => [
+  ...(text.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?/g) ?? []).map(n => String(Number(n))),
+  ...(text.toLowerCase().match(/[a-z]+/g) ?? []).map(w => NUMBER_WORDS.indexOf(w)).filter(n => n >= 0).map(String),
+];
+/** A scene value as one comparable word: 47, "47" and " 47 " are the same. */
+const plain = (v: unknown): string | null =>
+  typeof v === 'number' ? String(v)
+    : typeof v === 'string' && v.trim() ? (Number.isFinite(Number(v)) ? String(Number(v)) : v.trim().toLowerCase()) : null;
+const record = (v: unknown): Record<string, unknown> | null =>
+  v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : null;
+
+export const LEARNER_FINDS_THIS = 'the learner finds this; never say it';
+
+/**
+ * The scene the tutor may read before the problem is solved. A page can report the very number the child is asked to find
+ * (apple-orchard: `objectsOnMat: 47`), and a tutor told what is on screen says it. The answer is what the author's solved
+ * playthrough put on screen and the goal or the spoken key names, unless the prompt already gives it. A fact that held an
+ * answer before the child touched anything keeps its name and loses its value.
+ */
+export function withoutAnswers(item: CanvasChallenge, scene: unknown): unknown {
+  const [start, solved, now] = [record(item.scene), record(item.proofScene), record(scene)];
+  if (!start || !now) return scene;
+  const given = new Set(numbersIn(item.ask));
+  const asked: string[] = item.ask.toLowerCase().match(/[a-z']+/g) ?? [];
+  const named = new Set(numbersIn(item.goal));
+  const answers = new Set(Object.entries(solved ?? {})
+    .filter(([k, v]) => plain(v) !== plain(start[k])).map(([, v]) => plain(v)).filter(v => v !== null && named.has(v)));
+  answers.add(plain(item.spoken?.answer));
+  const isAnswer = (v: unknown) => { const p = plain(v); return p !== null && p !== '0' && answers.has(p) && !given.has(p) && !asked.includes(p); };
+  return Object.fromEntries(Object.entries(now).map(([k, v]) => [k, isAnswer(v) && isAnswer(start[k]) ? LEARNER_FINDS_THIS : v]));
+}
+
 /** The learner's work in words: what the canvas shows now. Never the goal. */
 export const describeCanvasWork = (scene: unknown): string => `the canvas now: ${sceneWords(scene)}`.slice(0, 300);
 
@@ -100,10 +133,10 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
     prompt: item.ask,
     canvas: item.title,
     // `shownWork`, not `now`: the observer leaves the shown path's state out when the answer was said (observeDialogue.ts).
-    shownWork: sceneWords(view.scene ?? item.scene),
+    shownWork: sceneWords(view.solved ? view.scene ?? item.scene : withoutAnswers(item, view.scene ?? item.scene)),
     step: view.solved ? 'it worked' : view.tries.length ? 'trying again' : 'not started',
     tries: view.tries.length ? view.tries.map((t, i) => `try ${i + 1}: ${t.work}`).join('; ').slice(0, 400) : 'none yet',
-    constraints: 'The canvas judges itself: it moves on by itself when it is right, so never tell the learner to press or tap Check. If the learner seems finished and nothing happened, it is not right yet: ask what they see. Say what the canvas shows and what changed when the learner acted; never say what to set, where to put a thing, or which values meet the goal.',
+    constraints: 'The canvas judges itself: it moves on by itself when it is right, so never tell the learner to press or tap Check. If the learner seems finished and nothing happened, it is not right yet: ask what they see. Say what the canvas shows and what changed when the learner acted; never say what to set, where to put a thing, or which values meet the goal. Never state a number or word the prompt asks the learner to find, even if you can work it out.',
   } };
 }
 
