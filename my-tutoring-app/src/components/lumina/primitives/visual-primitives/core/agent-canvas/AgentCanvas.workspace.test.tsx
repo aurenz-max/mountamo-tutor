@@ -302,6 +302,7 @@ const preschool = (extra: Partial<AgentCanvasData> = {}) => {
   h.settle(1000);
   return h;
 };
+const screenCheck = () => Array.from(document.querySelectorAll('button')).find(b => b.textContent === 'Check') ?? null;
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
 
 it('preschool: the goal met after the child worked checks itself a moment later, with no Check pressed', () => {
@@ -314,8 +315,7 @@ it('preschool: the goal met after the child worked checks itself a moment later,
   h.settle(200);
   expect(attempts(h).map(a => a.correct)).toEqual([true]);
   expect(seam.sound.playCorrect).toHaveBeenCalledOnce();
-  // Check is still there for a grown-up, but quiet.
-  expect(check(h).hasAttribute('data-canvas-auto-check')).toBe(true);
+  expect(screenCheck()).toBeNull();
   h.close();
 });
 
@@ -350,6 +350,7 @@ it('auto-check is on for every grade band (USER 2026-12-19), and the data can tu
   older.close();
   cleanup();
   const off = preschool({ autoCheck: false });
+  expect(screenCheck()).not.toBeNull(); // nothing else would finish it
   post(off, 'goal', false); post(off, 'goal', true);
   off.settle(3000);
   expect(attempts(off)).toHaveLength(0);
