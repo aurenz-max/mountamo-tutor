@@ -1,5 +1,6 @@
 // lib/authApiClient.ts - Enhanced with Analytics Methods
 import { auth } from './firebase';
+import { childHeader } from './activeChild';
 import type { ProblemGenerationRequest } from '@/types/curriculum';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
@@ -235,7 +236,8 @@ class AuthenticatedApiClient {
 
     if (requireAuth) {
       const authHeaders = await this.getAuthHeaders();
-      headers = { ...headers, ...authHeaders };
+      // The children themselves are the login's, whoever is playing.
+      headers = { ...headers, ...authHeaders, ...(endpoint.startsWith('/api/children') ? {} : childHeader()) };
     }
 
     const config: RequestInit = {

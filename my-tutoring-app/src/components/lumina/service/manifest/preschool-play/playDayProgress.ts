@@ -5,7 +5,7 @@
  */
 import { authApi } from '@/lib/authApiClient';
 import { PLAY_DAYS, type PlayDay } from './playDays';
-import { PLAY_CANVASES } from './playCanvases';
+import { PLAY_CANVASES, type PlayTier } from './playCanvases';
 import { getPlaySession, sessionsOf, type PlaySession } from './playSessions';
 import type { PlayCanvasResult, PlayResults } from './playSets';
 import type { AgentCanvasMetrics, PrimitiveEvaluationResult } from '../../../evaluation/types';
@@ -25,12 +25,14 @@ const lastPlayed = (r?: PlayDayRecord): string => [r?.started_on ?? '', r?.finis
 
 /**
  * The first day the child has not had. A day opened today and left is offered again today; from tomorrow it counts as
- * had, so there is something new. When every day has been had, the one played longest ago comes round.
+ * had, so there is something new. When every day has been had, the one played longest ago comes round. A child who
+ * starts at a level (`start`, chosen by the grown-up) begins on that level's first day; the order after it is the same.
  */
-export function todaysPlayDay(log: PlayLog, today = localDate()): PlayDay {
+export function todaysPlayDay(log: PlayLog, today = localDate(), start?: PlayTier | null): PlayDay {
+  const days = start ? PLAY_DAYS.slice(PLAY_DAYS.findIndex(d => d.tier === start)) : PLAY_DAYS;
   const had = (d: PlayDay) => !!log[d.id]?.finished_on || (!!log[d.id]?.started_on && log[d.id].started_on !== today);
-  return PLAY_DAYS.find(d => !had(d))
-    ?? [...PLAY_DAYS].sort((a, b) => lastPlayed(log[a.id]).localeCompare(lastPlayed(log[b.id])))[0];
+  return days.find(d => !had(d))
+    ?? [...days].sort((a, b) => lastPlayed(log[a.id]).localeCompare(lastPlayed(log[b.id])))[0];
 }
 
 /** Finished days, the latest first. */

@@ -210,6 +210,16 @@ describe('which day is today', () => {
     expect(localDate(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
   });
 
+  it('starts at the level the child starts at, then keeps the same order', () => {
+    const at = PLAY_DAYS.findIndex(d => d.tier === 'age-4');
+    expect(todaysPlayDay({}, today, 'age-3')).toBe(one);
+    expect(todaysPlayDay({}, today, 'age-4')).toBe(PLAY_DAYS[at]);
+    expect(todaysPlayDay({ [PLAY_DAYS[at].id]: { finished_on: today } }, today, 'age-4')).toBe(PLAY_DAYS[at + 1]);
+    // The days below the start never come up, even when every other day has been had.
+    const all = Object.fromEntries(PLAY_DAYS.slice(at).map((d, i) => [d.id, { finished_on: i === 3 ? '2026-10-01' : '2026-11-01' }]));
+    expect(todaysPlayDay(all, today, 'age-4')).toBe(PLAY_DAYS[at + 3]);
+  });
+
   it('joins the profile and this browser, and lists finished days latest first', () => {
     const log = mergeLogs({ [one.id]: { started_on: '2026-12-01' }, [two.id]: { finished_on: '2026-12-03' } }, { [one.id]: { finished_on: '2026-12-02' } });
     expect(log[one.id]).toEqual({ started_on: '2026-12-01', finished_on: '2026-12-02' });
