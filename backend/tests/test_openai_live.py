@@ -453,7 +453,17 @@ def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
     async def before_a_tool(s, ws, server):
         await server(*lead, added("c1", kind="function_call"), call())
         assert seen(s) == ["audio", "tutor:Okay, got it.", "call:observe_runtime"]
-    for scenario in (followed, alone, before_a_tool):
+
+    async def about_itself_before_a_tool(s, ws, server):
+        about = {**words("Let me take a quick look at the workspace."), "item_id": "a1"}
+        await server(created(), added("a1", "commentary"), audio(), about, added("c1", kind="function_call"), call(), done())
+        assert seen(s) == ["call:observe_runtime"]
+        await s.send_tool_response(function_responses=[reply(scheduling="SILENT")])
+        assert ws.kinds()[-1] == "response.create"  # the child still gets a line
+        await server(created("r2"), {**audio("r2", item="a2")}, done("r2"))
+        await s.send_tool_response(function_responses=[reply(scheduling="SILENT")])
+        assert ws.kinds().count("response.create") == 1  # a tap on the screen later does not make her speak
+    for scenario in (followed, alone, before_a_tool, about_itself_before_a_tool):
         run(scenario)
 
 
