@@ -9,7 +9,7 @@
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/count-the-sounds.tsx",
  "polish": [
-  "One new idea: pulling a word apart into every one of its sounds. After taking one sound off.",
+  "One new idea: pulling a word apart into every one of its sounds. After joining three sounds into a word.",
   "Two or three sounds only. Shoe has four letters and two sounds, fish four letters and three, so counting letters fails.",
   "The plank never shows how many stones it wants."
  ],

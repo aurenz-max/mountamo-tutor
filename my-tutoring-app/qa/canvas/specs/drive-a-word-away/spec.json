@@ -55,7 +55,8 @@
      }
     ],
     "mode": "off",
-    "off": 0
+    "off": 0,
+    "whole": "cupcake"
    },
    "ask": "Cupcake. Drive cup away. What is left?",
    "goal": "The picture of the cake is tapped.",
@@ -87,8 +88,9 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Look at the car. It shows the piece that drives away.",
+     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
      "params": {
+      "slow": true,
       "cars": [
        {
         "say": "cup",
@@ -118,7 +120,8 @@
         "cupcake",
         "🧁"
        ]
-      ]
+      ],
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -149,49 +152,50 @@
   },
   {
    "params": {
-    "word": "flower",
+    "word": "ball",
     "cars": [
      {
-      "say": "sun"
+      "say": "foot"
      },
      {
-      "say": "flower"
+      "say": "ball"
      }
     ],
     "pics": [
      [
-      "flower",
-      "🌼"
+      "ball",
+      "⚽"
      ],
      [
-      "sunflower",
-      "🌻"
+      "football",
+      "🏈"
      ],
      [
-      "sun",
-      "☀️"
+      "foot",
+      "🦶"
      ]
     ],
     "place": "park",
     "wrong": [
      {
-      "says": "sunflower",
+      "says": "football",
       "because": "says the whole word"
      },
      {
-      "says": "sun",
+      "says": "foot",
       "because": "says the piece that drove away"
      },
      {
-      "says": "tree",
+      "says": "net",
       "because": "names something that goes with it"
      }
     ],
     "mode": "off",
-    "off": 0
+    "off": 0,
+    "whole": "football"
    },
-   "ask": "Sunflower. Drive sun away. What is left?",
-   "goal": "The picture of the flower is tapped.",
+   "ask": "Football. Drive foot away. What is left?",
+   "goal": "The picture of the ball is tapped.",
    "proof": [
     {
      "do": "click",
@@ -220,15 +224,16 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Look at the car. It shows the piece that drives away.",
+     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
      "params": {
+      "slow": true,
       "cars": [
        {
-        "say": "sun",
-        "pic": "☀️"
+        "say": "foot",
+        "pic": "🦶"
        },
        {
-        "say": "flower"
+        "say": "ball"
        }
       ]
      },
@@ -244,14 +249,15 @@
      "params": {
       "pics": [
        [
-        "sunflower",
-        "🌻"
+        "football",
+        "🏈"
        ],
        [
-        "flower",
-        "🌼"
+        "ball",
+        "⚽"
        ]
-      ]
+      ],
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -288,17 +294,17 @@
       "say": "rain"
      },
      {
-      "say": "bow"
+      "say": "coat"
      }
     ],
     "pics": [
      [
-      "rainbow",
-      "🌈"
+      "coat",
+      "🧥"
      ],
      [
-      "bow",
-      "🎀"
+      "sun",
+      "☀️"
      ],
      [
       "rain",
@@ -308,11 +314,11 @@
     "place": "forest",
     "wrong": [
      {
-      "says": "rainbow",
+      "says": "raincoat",
       "because": "says the whole word"
      },
      {
-      "says": "bow",
+      "says": "coat",
       "because": "says the piece that drove away"
      },
      {
@@ -321,9 +327,10 @@
      }
     ],
     "mode": "off",
-    "off": 1
+    "off": 1,
+    "whole": "raincoat"
    },
-   "ask": "Rainbow. Drive bow away. What is left?",
+   "ask": "Raincoat. Drive coat away. What is left?",
    "goal": "The picture of the rain is tapped.",
    "proof": [
     {
@@ -353,15 +360,16 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Look at the car. It shows the piece that drives away.",
+     "says": "Now each car says its own piece. Tap them, and drive the last one away.",
      "params": {
+      "slow": true,
       "cars": [
        {
         "say": "rain"
        },
        {
-        "say": "bow",
-        "pic": "🎀"
+        "say": "coat",
+        "pic": "🧥"
        }
       ]
      },
@@ -381,10 +389,11 @@
         "🌧️"
        ],
        [
-        "rainbow",
-        "🌈"
+        "coat",
+        "🧥"
        ]
-      ]
+      ],
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -454,7 +463,8 @@
      }
     ],
     "mode": "off",
-    "off": 0
+    "off": 0,
+    "whole": "starfish"
    },
    "ask": "Starfish. Drive star away. What is left?",
    "goal": "The picture of the fish is tapped.",
@@ -486,8 +496,9 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Look at the car. It shows the piece that drives away.",
+     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
      "params": {
+      "slow": true,
       "cars": [
        {
         "say": "star",
@@ -517,7 +528,8 @@
         "fish",
         "🐟"
        ]
-      ]
+      ],
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -587,7 +599,8 @@
      }
     ],
     "mode": "off",
-    "off": 1
+    "off": 1,
+    "whole": "snowman"
    },
    "ask": "Snowman. Drive man away. What is left?",
    "goal": "The picture of the snow is tapped.",
@@ -619,8 +632,9 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Look at the car. It shows the piece that drives away.",
+     "says": "Now each car says its own piece. Tap them, and drive the last one away.",
      "params": {
+      "slow": true,
       "cars": [
        {
         "say": "snow"
@@ -650,7 +664,8 @@
         "snowman",
         "⛄"
        ]
-      ]
+      ],
+      "slow": true
      },
      "demand": {
       "support": "partial",

@@ -93,10 +93,10 @@
       "params": {
         "want": {
           "pictures": [
-            "bus"
+            "pin"
           ]
         },
-        "letters": "tbs",
+        "letters": "tpn",
         "frame": "_"
       },
       "demand": {
@@ -104,22 +104,22 @@
         "case": "tempting"
       },
       "ask": "What letter does this picture start with? Put it on the mat.",
-      "goal": "The mat reads b.",
+      "goal": "The mat reads p.",
       "proof": [
         {
           "do": "drag",
-          "target": "#bin-b",
+          "target": "#bin-p",
           "to": "#c0-0"
         }
       ],
       "miss": [
         {
           "do": "drag",
-          "target": "#bin-s",
+          "target": "#bin-n",
           "to": "#c0-0"
         }
       ],
-      "missIs": "Takes s, the last sound of bus, for its first."
+      "missIs": "Takes n, the last sound of pin, for its first."
     },
     {
       "params": {
@@ -128,7 +128,7 @@
             "dog"
           ]
         },
-        "letters": "bdg",
+        "letters": "pdt",
         "frame": "_"
       },
       "demand": {
@@ -147,11 +147,11 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#bin-b",
+          "target": "#bin-t",
           "to": "#c0-0"
         }
       ],
-      "missIs": "Takes b for d: the two letters are mirror shapes."
+      "missIs": "Takes t for d: the two sounds are made the same way in the mouth."
     }
   ]
 }

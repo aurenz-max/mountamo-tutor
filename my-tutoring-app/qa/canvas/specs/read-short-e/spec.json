@@ -1,6 +1,6 @@
 {
  "id": "read-short-e",
- "title": "Read with e: bed, web, hen, net, pen",
+ "title": "Read with e: bed, web, hen, net, leg",
  "request": {
   "topic": "Reading short e words",
   "grade": "kindergarten",
@@ -39,7 +39,7 @@
     ],
     "place": "bedroom"
    },
-   "ask": "Read the tag. Tie it to its picture.",
+   "ask": "Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the bed.",
    "proof": [
     {
@@ -94,9 +94,9 @@
         ]
        },
        {
-        "id": "sun",
+        "id": "pig",
         "art": [
-         "☀️"
+         "🐷"
         ]
        }
       ]
@@ -136,9 +136,9 @@
     "text": "web",
     "pics": [
      {
-      "id": "bed",
+      "id": "dog",
       "art": [
-       "🛏️"
+       "🐶"
       ]
      },
      {
@@ -205,9 +205,9 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "van",
+        "id": "dog",
         "art": [
-         "🚐"
+         "🐶"
         ]
        },
        {
@@ -259,21 +259,21 @@
       ]
      },
      {
-      "id": "hat",
+      "id": "pen",
       "art": [
-       "🎩"
+       "🖊️"
       ]
      },
      {
-      "id": "ham",
+      "id": "cat",
       "art": [
-       "🍖"
+       "🐱"
       ]
      }
     ],
     "place": "room"
    },
-   "ask": "Read this one. Where does it go?",
+   "ask": "Read this one. What word is it?",
    "goal": "The tag is on the picture of the hen.",
    "proof": [
     {
@@ -328,9 +328,9 @@
         ]
        },
        {
-        "id": "hat",
+        "id": "cat",
         "art": [
-         "🎩"
+         "🐱"
         ]
        }
       ]
@@ -376,9 +376,9 @@
       ]
      },
      {
-      "id": "jet",
+      "id": "pig",
       "art": [
-       "✈️"
+       "🐷"
       ]
      },
      {
@@ -439,9 +439,9 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "nut",
+        "id": "pig",
         "art": [
-         "🥜"
+         "🐷"
         ]
        },
        {
@@ -484,31 +484,31 @@
   },
   {
    "params": {
-    "text": "pen",
+    "text": "leg",
     "pics": [
      {
-      "id": "hen",
+      "id": "cat",
       "art": [
-       "🐔"
+       "🐱"
       ]
      },
      {
-      "id": "pen",
+      "id": "leg",
       "art": [
-       "🖊️"
+       "🦵"
       ]
      },
      {
-      "id": "pin",
+      "id": "log",
       "art": [
-       "📌"
+       "🪵"
       ]
      }
     ],
     "place": "kitchen"
    },
    "ask": "One more tag to read!",
-   "goal": "The tag is on the picture of the pen.",
+   "goal": "The tag is on the picture of the leg.",
    "proof": [
     {
      "do": "drag",
@@ -556,15 +556,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "pen",
+        "id": "leg",
         "art": [
-         "🖊️"
+         "🦵"
         ]
        },
        {
-        "id": "pin",
+        "id": "cat",
         "art": [
-         "📌"
+         "🐱"
         ]
        }
       ]

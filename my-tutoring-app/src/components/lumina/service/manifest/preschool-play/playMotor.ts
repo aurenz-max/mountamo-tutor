@@ -155,4 +155,6 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'say-the-sounds-wvyzn': 'speak',
   'trace-curves': 'trace', 'trace-humps': 'trace', 'trace-round': 'trace', 'trace-slants': 'trace',
   'trace-straight': 'trace', 'trace-tails': 'trace',
+  'partners-tricky-bdpq': 'tap', 'read-x-at-the-end': 'drag-to-choice', 'read-two-words': 'drag-to-choice',
+  'read-one-sentence': 'drag-to-choice',
 };

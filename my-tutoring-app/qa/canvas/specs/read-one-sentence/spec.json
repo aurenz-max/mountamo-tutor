@@ -1,0 +1,748 @@
+{
+ "id": "read-one-sentence",
+ "title": "Read One Sentence",
+ "request": {
+  "topic": "Reading: one short sentence",
+  "grade": "kindergarten",
+  "objective": "Read one short sentence and match it to its picture."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/read-the-tag.tsx",
+ "polish": [
+  "One new idea: a sentence. It starts with a big letter and stops at a full stop. The words are all known.",
+  "Only the last word changes between the pictures, so the child has to read to the end."
+ ],
+ "problems": [
+  {
+   "params": {
+    "text": "I see a cat.",
+    "pics": [
+     {
+      "id": "I see a dog.",
+      "art": [
+       "🐶"
+      ]
+     },
+     {
+      "id": "I see a hat.",
+      "art": [
+       "🎩"
+      ]
+     },
+     {
+      "id": "I see a cat.",
+      "art": [
+       "🐱"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "i see a dog",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "i see a hat",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "cat",
+      "because": "says one word and leaves out the rest"
+     }
+    ],
+    "place": "room"
+   },
+   "ask": "Read to the stop. Put it on its picture.",
+   "goal": "The words are on the picture they tell about: I see a cat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "I see a cat.",
+        "art": [
+         "🐱"
+        ]
+       },
+       {
+        "id": "I see a dog.",
+        "art": [
+         "🐶"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "i see a dog",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "i see a hat",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "cat",
+        "because": "says one word and leaves out the rest"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "I can run.",
+    "pics": [
+     {
+      "id": "I can nap.",
+      "art": [
+       "😴"
+      ]
+     },
+     {
+      "id": "I can run.",
+      "art": [
+       "🏃"
+      ]
+     },
+     {
+      "id": "I can hug.",
+      "art": [
+       "🤗"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "i can hug",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "i can nap",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "run",
+      "because": "says one word and leaves out the rest"
+     }
+    ],
+    "place": "bedroom"
+   },
+   "ask": "What does this sentence say?",
+   "goal": "The words are on the picture they tell about: I can run.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "I can hug.",
+        "art": [
+         "🤗"
+        ]
+       },
+       {
+        "id": "I can run.",
+        "art": [
+         "🏃"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "i can hug",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "i can nap",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "run",
+        "because": "says one word and leaves out the rest"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "It is my bed.",
+    "pics": [
+     {
+      "id": "It is my bed.",
+      "art": [
+       "🛏️"
+      ]
+     },
+     {
+      "id": "It is my bus.",
+      "art": [
+       "🚌"
+      ]
+     },
+     {
+      "id": "It is my cup.",
+      "art": [
+       "🥤"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "it is my bus",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "it is my cup",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "bed",
+      "because": "says one word and leaves out the rest"
+     }
+    ],
+    "place": "kitchen"
+   },
+   "ask": "Read every word out loud.",
+   "goal": "The words are on the picture they tell about: It is my bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "It is my bed.",
+        "art": [
+         "🛏️"
+        ]
+       },
+       {
+        "id": "It is my bus.",
+        "art": [
+         "🚌"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "it is my bus",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "it is my cup",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "bed",
+        "because": "says one word and leaves out the rest"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "I like the sun.",
+    "pics": [
+     {
+      "id": "I like the pig.",
+      "art": [
+       "🐷"
+      ]
+     },
+     {
+      "id": "I like the bug.",
+      "art": [
+       "🪲"
+      ]
+     },
+     {
+      "id": "I like the sun.",
+      "art": [
+       "☀️"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "i like the pig",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "i like the bug",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "sun",
+      "because": "says one word and leaves out the rest"
+     }
+    ],
+    "place": "room"
+   },
+   "ask": "Read all the way to the end. What does it say?",
+   "goal": "The words are on the picture they tell about: I like the sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "I like the pig.",
+        "art": [
+         "🐷"
+        ]
+       },
+       {
+        "id": "I like the sun.",
+        "art": [
+         "☀️"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "i like the pig",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "i like the bug",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "sun",
+        "because": "says one word and leaves out the rest"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "We see a fox.",
+    "pics": [
+     {
+      "id": "We see a hen.",
+      "art": [
+       "🐔"
+      ]
+     },
+     {
+      "id": "We see a fox.",
+      "art": [
+       "🦊"
+      ]
+     },
+     {
+      "id": "We see a box.",
+      "art": [
+       "📦"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "we see a box",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "we see a hen",
+      "because": "changes one of the words"
+     },
+     {
+      "says": "fox",
+      "because": "says one word and leaves out the rest"
+     }
+    ],
+    "place": "bedroom"
+   },
+   "ask": "One more sentence to read!",
+   "goal": "The words are on the picture they tell about: We see a fox.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "We see a fox.",
+        "art": [
+         "🦊"
+        ]
+       },
+       {
+        "id": "We see a box.",
+        "art": [
+         "📦"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "we see a box",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "we see a hen",
+        "because": "changes one of the words"
+       },
+       {
+        "says": "fox",
+        "because": "says one word and leaves out the rest"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a sentence is read to its full stop",
+  "summary": "Reading a sentence: the child reads one short sentence (I see a cat.) to the full stop and ties it to its picture."
+ }
+}

@@ -16,7 +16,7 @@ import { MAX_MISSES } from './spokenMissContract';
 
 /** A closed spoken key as the blind hearing reads it: every accepted answer, and a menu key's words. A meaning key has
  *  none (its answer is open). `letterName`: the answer is this letter's name, heard among every letter's name and sound. */
-export interface HearKey { answers: string[]; menu?: string[]; letterName?: string }
+export interface HearKey { answers: string[]; menu?: string[]; letterName?: string; /** The answer is this letter's sound. */ letterSound?: string }
 
 export interface SpokenHearRequest {
   scope: ItemScope;
@@ -46,7 +46,7 @@ export const MAX_HEAR_AUDIO = 2_000_000;
 
 const texts = (v: unknown, max: number) => Array.isArray(v) && v.length <= max && v.every(e => text(e, 80));
 export const validHearKey = (v: any): v is HearKey => !!v && texts(v.answers, 8) && v.answers.length > 0
-  && (v.menu === undefined || texts(v.menu, 12)) && (v.letterName === undefined || /^[a-z]$/.test(v.letterName));
+  && (v.menu === undefined || texts(v.menu, 12)) && [v.letterName, v.letterSound].every(l => l === undefined || /^[a-z]$/.test(l));
 
 export const validSpokenHearRequest = (v: any): v is SpokenHearRequest =>
   !!v && validItemScope(v.scope) && validHearKey(v.hear)

@@ -10,7 +10,7 @@
  "program": "../../programs/letter-friends.tsx",
  "polish": [
   "One new idea: the names of three capital letters. The hands are already known (tap a sign; drag to one place).",
-  "Problems 1 to 3 meet one letter each with its card beside the friend, so nothing has to be remembered yet. Problem 4 asks for a name out loud, or the shell that says it. Problem 5 says a name and shows no card. A play day shows the first four, then the last four after an easy time.",
+  "Problems 1 and 2 meet a letter each with its card beside the friend. Problem 3 names the third letter with no card: the other two are known, so it is the one left. Problem 4 asks for a name out loud, or the shell that says it. A play day shows the first four, then the last four after an easy time.",
   "A tap on a shell only plays it; only a drag chooses, so a child who listens to all three has not guessed."
  ],
  "problems": [
@@ -102,20 +102,19 @@
     "ask": "name",
     "target": "Z",
     "cards": [
-     "V",
      "Y",
-     "Z"
+     "Z",
+     "V"
     ],
-    "show": "Z",
     "place": "bedroom",
     "friend": "bunny"
    },
-   "ask": "This one is Z. Can you find Z?",
+   "ask": "One more new letter: Z. Hop to Z!",
    "goal": "The friend stands at the sign with Z.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -125,7 +124,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -133,9 +132,60 @@
     }
    ],
    "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "Z"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "Y",
+       "Z"
+      ],
+      "show": "Z"
+     },
+     "ask": "Here is Z. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
   },
   {
    "params": {
@@ -190,7 +240,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name",
-     "says": "Here is the alphabet song, up to our letter. Sing along and stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing these letters, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -201,7 +251,7 @@
      "says": "Now there are only two shells. Tap each one and listen.",
      "params": {
       "shells": [
-       "z",
+       "y",
        "v"
       ]
      },
@@ -249,19 +299,19 @@
     "ask": "name",
     "target": "Y",
     "cards": [
-     "Y",
      "V",
-     "Z"
+     "Z",
+     "Y"
     ],
     "place": "bedroom",
     "friend": "bunny"
    },
-   "ask": "No card this time! Hop to Y.",
+   "ask": "Which one is Y? Hop there.",
    "goal": "The friend stands at the sign with Y.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -271,7 +321,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -301,8 +351,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "Y",
-       "V"
+       "V",
+       "Y"
       ],
       "show": "Y"
      },
@@ -314,7 +364,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -324,7 +374,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",

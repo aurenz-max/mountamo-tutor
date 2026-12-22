@@ -22,12 +22,11 @@
     "of": {
      "word": "sun",
      "emoji": "☀️",
-     "at": "last",
-     "slow": "sunnn"
+     "at": "last"
     },
     "shells": [
      "s",
-     "m",
+     "t",
      "n"
     ],
     "place": "forest"
@@ -138,8 +137,7 @@
     "of": {
      "word": "bus",
      "emoji": "🚌",
-     "at": "last",
-     "slow": "busss"
+     "at": "last"
     },
     "shells": [
      "m",
@@ -254,8 +252,7 @@
     "of": {
      "word": "drum",
      "emoji": "🥁",
-     "at": "last",
-     "slow": "drummm"
+     "at": "last"
     },
     "shells": [
      "m",
@@ -366,22 +363,21 @@
    "params": {
     "mode": "say",
     "ask": "sound",
-    "target": "f",
+    "target": "l",
     "of": {
-     "word": "leaf",
-     "emoji": "🍃",
-     "at": "last",
-     "slow": "leafff"
+     "word": "ball",
+     "emoji": "🏀",
+     "at": "last"
     },
     "shells": [
-     "l",
+     "b",
      "s",
-     "f"
+     "l"
     ],
     "place": "forest"
    },
-   "ask": "Listen: leaf. Which shell makes its last sound?",
-   "goal": "The shell that says fff is on the board.",
+   "ask": "Listen: ball. Which shell makes its last sound?",
+   "goal": "The shell that says lll is on the board.",
    "proof": [
     {
      "do": "drag",
@@ -436,11 +432,11 @@
      "params": {
       "slow": true,
       "shells": [
-       "l",
-       "f"
+       "b",
+       "l"
       ]
      },
-     "ask": "Which shell makes the last sound in leaf?",
+     "ask": "Which shell makes the last sound in ball?",
      "demand": {
       "support": "partial",
       "case": "familiar"
@@ -486,8 +482,7 @@
     "of": {
      "word": "cat",
      "emoji": "🐱",
-     "at": "last",
-     "slow": "ca-t"
+     "at": "last"
     },
     "shells": [
      "m",
@@ -496,7 +491,7 @@
     ],
     "place": "forest"
    },
-   "ask": "One more: cat. How does it end?",
+   "ask": "One more: cat. What sound is at the end?",
    "goal": "The shell that says /t/ is on the board.",
    "proof": [
     {

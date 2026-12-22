@@ -1,6 +1,6 @@
 {
  "id": "read-short-u",
- "title": "Read with u: sun, bus, mug, cup, nut",
+ "title": "Read with u: sun, bus, hug, cup, nut",
  "request": {
   "topic": "Reading short u words",
   "grade": "kindergarten",
@@ -39,7 +39,7 @@
     ],
     "place": "room"
    },
-   "ask": "Read the tag. Tie it to its picture.",
+   "ask": "Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the sun.",
    "proof": [
     {
@@ -94,9 +94,9 @@
         ]
        },
        {
-        "id": "cat",
+        "id": "dog",
         "art": [
-         "🐱"
+         "🐶"
         ]
        }
       ]
@@ -205,9 +205,9 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "box",
+        "id": "bed",
         "art": [
-         "📦"
+         "🛏️"
         ]
        },
        {
@@ -250,31 +250,31 @@
   },
   {
    "params": {
-    "text": "mug",
+    "text": "hug",
     "pics": [
      {
-      "id": "mug",
+      "id": "hug",
       "art": [
-       "☕"
-      ]
-     },
-     {
-      "id": "map",
-      "art": [
-       "🗺️"
+       "🤗"
       ]
      },
      {
       "id": "bug",
       "art": [
-       "🐛"
+       "🪲"
+      ]
+     },
+     {
+      "id": "cat",
+      "art": [
+       "🐱"
       ]
      }
     ],
     "place": "kitchen"
    },
-   "ask": "Read this one. Where does it go?",
-   "goal": "The tag is on the picture of the mug.",
+   "ask": "Read this one. What word is it?",
+   "goal": "The tag is on the picture of the hug.",
    "proof": [
     {
      "do": "drag",
@@ -322,15 +322,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "mug",
+        "id": "hug",
         "art": [
-         "☕"
+         "🤗"
         ]
        },
        {
-        "id": "map",
+        "id": "cat",
         "art": [
-         "🗺️"
+         "🐱"
         ]
        }
       ]
@@ -376,9 +376,9 @@
       ]
      },
      {
-      "id": "cat",
+      "id": "dog",
       "art": [
-       "🐱"
+       "🐶"
       ]
      },
      {
@@ -439,9 +439,9 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "cap",
+        "id": "dog",
         "art": [
-         "🧢"
+         "🐶"
         ]
        },
        {
@@ -487,9 +487,9 @@
     "text": "nut",
     "pics": [
      {
-      "id": "hat",
+      "id": "pig",
       "art": [
-       "🎩"
+       "🐷"
       ]
      },
      {
@@ -562,9 +562,9 @@
         ]
        },
        {
-        "id": "net",
+        "id": "pig",
         "art": [
-         "🥅"
+         "🐷"
         ]
        }
       ]
@@ -609,6 +609,6 @@
    "place"
   ],
   "mechanism": "short u words read from print",
-  "summary": "Reading short words with u: the child reads a printed word (sun, bus, mug) and ties it to its picture, or reads it aloud."
+  "summary": "Reading short words with u: the child reads a printed word (sun, bus, hug) and ties it to its picture, or reads it aloud."
  }
 }

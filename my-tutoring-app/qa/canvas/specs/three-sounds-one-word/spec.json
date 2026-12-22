@@ -63,7 +63,7 @@
      }
     ]
    },
-   "ask": "Three sounds now. Push them together. What is the word?",
+   "ask": "Three sounds now. Push them together. Which picture is it?",
    "goal": "The picture of the sun is tapped.",
    "proof": [
     {
@@ -95,7 +95,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "sss-uuu-nnn"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -117,7 +117,7 @@
         "🚌"
        ]
       ],
-      "slow": "sss-uuu-nnn"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -228,7 +228,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "c-aaa-t"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -250,7 +250,7 @@
         "🐱"
        ]
       ],
-      "slow": "c-aaa-t"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -305,22 +305,22 @@
       "🚌"
      ],
      [
-      "bug",
-      "🐛"
+      "sun",
+      "☀️"
      ],
      [
-      "box",
-      "📦"
+      "bed",
+      "🛏️"
      ]
     ],
     "place": "garden",
     "wrong": [
      {
-      "says": "bug",
+      "says": "sun",
       "because": "keeps two of the sounds and changes one"
      },
      {
-      "says": "box",
+      "says": "bed",
       "because": "keeps some of the sounds"
      },
      {
@@ -329,7 +329,7 @@
      }
     ]
    },
-   "ask": "Tap each car. Which word is it?",
+   "ask": "Tap each car. Find the word they make.",
    "goal": "The picture of the bus is tapped.",
    "proof": [
     {
@@ -361,7 +361,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "b-uuu-sss"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -379,11 +379,11 @@
         "🚌"
        ],
        [
-        "bug",
-        "🐛"
+        "sun",
+        "☀️"
        ]
       ],
-      "slow": "b-uuu-sss"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -438,8 +438,8 @@
       "📌"
      ],
      [
-      "pen",
-      "🖊️"
+      "dog",
+      "🐶"
      ],
      [
       "pig",
@@ -453,7 +453,7 @@
       "because": "keeps two of the sounds and changes one"
      },
      {
-      "says": "pen",
+      "says": "dog",
       "because": "keeps some of the sounds"
      },
      {
@@ -462,7 +462,7 @@
      }
     ]
    },
-   "ask": "Say the sounds faster and faster. What is the word?",
+   "ask": "Say the sounds faster and faster. Which picture is it?",
    "goal": "The picture of the pig is tapped.",
    "proof": [
     {
@@ -494,7 +494,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "p-iii-g"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -516,7 +516,7 @@
         "🐷"
        ]
       ],
-      "slow": "p-iii-g"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -547,11 +547,11 @@
   },
   {
    "params": {
-    "word": "dog",
+    "word": "sock",
     "cars": [
      {
       "say": {
-       "sound": "d"
+       "sound": "s"
       }
      },
      {
@@ -561,32 +561,32 @@
      },
      {
       "say": {
-       "sound": "g"
+       "sound": "k"
       }
      }
     ],
     "pics": [
      [
-      "fox",
-      "🦊"
+      "sun",
+      "☀️"
      ],
      [
-      "dog",
-      "🐶"
+      "sock",
+      "🧦"
      ],
      [
-      "duck",
-      "🦆"
+      "rock",
+      "🪨"
      ]
     ],
     "place": "farm",
     "wrong": [
      {
-      "says": "duck",
+      "says": "rock",
       "because": "keeps two of the sounds and changes one"
      },
      {
-      "says": "fox",
+      "says": "sun",
       "because": "keeps some of the sounds"
      },
      {
@@ -595,8 +595,8 @@
      }
     ]
    },
-   "ask": "Last train! What word do the sounds make?",
-   "goal": "The picture of the dog is tapped.",
+   "ask": "Last train! Find the picture of the word.",
+   "goal": "The picture of the sock is tapped.",
    "proof": [
     {
      "do": "click",
@@ -627,7 +627,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "d-ooo-g"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -641,15 +641,15 @@
      "params": {
       "pics": [
        [
-        "dog",
-        "🐶"
+        "sock",
+        "🧦"
        ],
        [
-        "duck",
-        "🦆"
+        "rock",
+        "🪨"
        ]
       ],
-      "slow": "d-ooo-g"
+      "slow": true
      },
      "demand": {
       "support": "partial",

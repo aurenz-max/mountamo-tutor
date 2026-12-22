@@ -11,7 +11,7 @@
    "build"
   ],
   "mechanism": "the first letter changes the word",
-  "summary": "The end of a word is already on the mat (_at, _ug, _en, _ig); tap the picture to hear its name and drag in the first letter that makes it. Step 2 of the word ladder."
+  "summary": "The end of a word is already on the mat (_at, _ap, _in, _an); tap the picture to hear its name and drag in the first letter that makes it. Step 2 of the word ladder."
  },
  "request": {
   "topic": "Phonics: building three-letter words, one step at a time",
@@ -27,7 +27,7 @@
       "cat"
      ]
     },
-    "letters": "hcb",
+    "letters": "mcs",
     "frame": "_at"
    },
    "ask": "Add the first letter to make the picture's word.",
@@ -42,7 +42,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-h",
+     "target": "#bin-m",
      "to": "#c0-0"
     }
    ],
@@ -51,21 +51,21 @@
     "emptyPlaces": 1,
     "fixedOnTheMat": "_ a t",
     "pictures": "cat",
-    "lettersInTheBin": "h c b"
+    "lettersInTheBin": "m c s"
    },
    "proofScene": {
     "onTheMat": "c a t",
     "emptyPlaces": 0,
     "fixedOnTheMat": "_ a t",
     "pictures": "cat",
-    "lettersInTheBin": "h b"
+    "lettersInTheBin": "m s"
    },
    "missScene": {
-    "onTheMat": "h a t",
+    "onTheMat": "m a t",
     "emptyPlaces": 0,
     "fixedOnTheMat": "_ a t",
     "pictures": "cat",
-    "lettersInTheBin": "c b"
+    "lettersInTheBin": "c s"
    },
    "demand": {
     "support": "shown",
@@ -81,14 +81,14 @@
    "params": {
     "want": {
      "pictures": [
-      "mug"
+      "map"
      ]
     },
-    "letters": "mbr",
-    "frame": "_ug"
+    "letters": "cmt",
+    "frame": "_ap"
    },
    "ask": "Add the first letter to make the picture's word.",
-   "goal": "The mat reads mug.",
+   "goal": "The mat reads map.",
    "proof": [
     {
      "do": "drag",
@@ -99,30 +99,30 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-b",
+     "target": "#bin-c",
      "to": "#c0-0"
     }
    ],
    "scene": {
-    "onTheMat": "_ u g",
+    "onTheMat": "_ a p",
     "emptyPlaces": 1,
-    "fixedOnTheMat": "_ u g",
-    "pictures": "mug",
-    "lettersInTheBin": "m b r"
+    "fixedOnTheMat": "_ a p",
+    "pictures": "map",
+    "lettersInTheBin": "c m t"
    },
    "proofScene": {
-    "onTheMat": "m u g",
+    "onTheMat": "m a p",
     "emptyPlaces": 0,
-    "fixedOnTheMat": "_ u g",
-    "pictures": "mug",
-    "lettersInTheBin": "b r"
+    "fixedOnTheMat": "_ a p",
+    "pictures": "map",
+    "lettersInTheBin": "c t"
    },
    "missScene": {
-    "onTheMat": "b u g",
+    "onTheMat": "c a p",
     "emptyPlaces": 0,
-    "fixedOnTheMat": "_ u g",
-    "pictures": "mug",
-    "lettersInTheBin": "m r"
+    "fixedOnTheMat": "_ a p",
+    "pictures": "map",
+    "lettersInTheBin": "m t"
    },
    "demand": {
     "support": "shown",
@@ -138,18 +138,18 @@
    "params": {
     "want": {
      "pictures": [
-      "hen"
+      "pin"
      ]
     },
-    "letters": "tph",
-    "frame": "_en"
+    "letters": "tpd",
+    "frame": "_in"
    },
    "ask": "Finish the word for this picture.",
-   "goal": "The mat reads hen.",
+   "goal": "The mat reads pin.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-h",
+     "target": "#bin-p",
      "to": "#c0-0"
     }
    ],
@@ -161,25 +161,25 @@
     }
    ],
    "scene": {
-    "onTheMat": "_ e n",
+    "onTheMat": "_ i n",
     "emptyPlaces": 1,
-    "fixedOnTheMat": "_ e n",
-    "pictures": "hen",
-    "lettersInTheBin": "t p h"
+    "fixedOnTheMat": "_ i n",
+    "pictures": "pin",
+    "lettersInTheBin": "t p d"
    },
    "proofScene": {
-    "onTheMat": "h e n",
+    "onTheMat": "p i n",
     "emptyPlaces": 0,
-    "fixedOnTheMat": "_ e n",
-    "pictures": "hen",
-    "lettersInTheBin": "t p"
+    "fixedOnTheMat": "_ i n",
+    "pictures": "pin",
+    "lettersInTheBin": "t d"
    },
    "missScene": {
-    "onTheMat": "t e n",
+    "onTheMat": "t i n",
     "emptyPlaces": 0,
-    "fixedOnTheMat": "_ e n",
-    "pictures": "hen",
-    "lettersInTheBin": "p h"
+    "fixedOnTheMat": "_ i n",
+    "pictures": "pin",
+    "lettersInTheBin": "p d"
    },
    "demand": {
     "support": "shown",
@@ -197,14 +197,14 @@
    "params": {
     "want": {
      "pictures": [
-      "pig"
+      "pan"
      ]
     },
-    "letters": "wdbp",
-    "frame": "_ig"
+    "letters": "cmp",
+    "frame": "_an"
    },
    "ask": "Finish the word for this picture.",
-   "goal": "The mat reads pig.",
+   "goal": "The mat reads pan.",
    "proof": [
     {
      "do": "drag",
@@ -215,30 +215,30 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-b",
+     "target": "#bin-m",
      "to": "#c0-0"
     }
    ],
    "scene": {
-    "onTheMat": "_ i g",
+    "onTheMat": "_ a n",
     "emptyPlaces": 1,
-    "fixedOnTheMat": "_ i g",
-    "pictures": "pig",
-    "lettersInTheBin": "w d b p"
+    "fixedOnTheMat": "_ a n",
+    "pictures": "pan",
+    "lettersInTheBin": "c m p"
    },
    "proofScene": {
-    "onTheMat": "p i g",
+    "onTheMat": "p a n",
     "emptyPlaces": 0,
-    "fixedOnTheMat": "_ i g",
-    "pictures": "pig",
-    "lettersInTheBin": "w d b"
+    "fixedOnTheMat": "_ a n",
+    "pictures": "pan",
+    "lettersInTheBin": "c m"
    },
    "missScene": {
-    "onTheMat": "b i g",
+    "onTheMat": "m a n",
     "emptyPlaces": 0,
-    "fixedOnTheMat": "_ i g",
-    "pictures": "pig",
-    "lettersInTheBin": "w d p"
+    "fixedOnTheMat": "_ a n",
+    "pictures": "pan",
+    "lettersInTheBin": "c p"
    },
    "demand": {
     "support": "shown",

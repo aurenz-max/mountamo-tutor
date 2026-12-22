@@ -21,8 +21,7 @@
     "target": "t",
     "of": {
      "word": "tent",
-     "emoji": "⛺",
-     "slow": "t-t-tent"
+     "emoji": "⛺"
     },
     "shells": [
      "m",
@@ -136,8 +135,7 @@
     "target": "p",
     "of": {
      "word": "pig",
-     "emoji": "🐷",
-     "slow": "p-p-pig"
+     "emoji": "🐷"
     },
     "shells": [
      "g",
@@ -251,13 +249,12 @@
     "target": "d",
     "of": {
      "word": "dog",
-     "emoji": "🐶",
-     "slow": "d-d-dog"
+     "emoji": "🐶"
     },
     "shells": [
      "d",
-     "g",
-     "m"
+     "m",
+     "p"
     ],
     "place": "beach"
    },
@@ -318,7 +315,7 @@
       "slow": true,
       "shells": [
        "d",
-       "g"
+       "m"
       ]
      },
      "ask": "Which shell makes the first sound in dog?",
@@ -366,8 +363,7 @@
     "target": "b",
     "of": {
      "word": "bat",
-     "emoji": "🦇",
-     "slow": "b-b-bat"
+     "emoji": "🦇"
     },
     "shells": [
      "t",
@@ -481,17 +477,16 @@
     "target": "g",
     "of": {
      "word": "goat",
-     "emoji": "🐐",
-     "slow": "g-g-goat"
+     "emoji": "🐐"
     },
     "shells": [
-     "d",
+     "m",
      "g",
      "t"
     ],
     "place": "beach"
    },
-   "ask": "One more: goat. How does it start?",
+   "ask": "One more: goat. What sound does it start with?",
    "goal": "The shell that says /g/ is on the board.",
    "proof": [
     {

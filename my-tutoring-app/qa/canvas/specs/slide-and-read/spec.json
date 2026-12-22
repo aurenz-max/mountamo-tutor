@@ -15,129 +15,6 @@
  "problems": [
   {
    "params": {
-    "word": "sun",
-    "cars": [
-     {
-      "say": {
-       "sound": "s"
-      },
-      "text": "s"
-     },
-     {
-      "say": {
-       "sound": "u"
-      },
-      "text": "u"
-     },
-     {
-      "say": {
-       "sound": "n"
-      },
-      "text": "n"
-     }
-    ],
-    "pics": [
-     [
-      "bus",
-      "🚌"
-     ],
-     [
-      "cat",
-      "🐱"
-     ],
-     [
-      "sun",
-      "☀️"
-     ]
-    ],
-    "place": "farm",
-    "read": true
-   },
-   "ask": "These cars carry letters. Slide them together and read the word.",
-   "goal": "The picture of the sun is tapped.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#pic-2"
-    },
-    {
-     "do": "wait",
-     "ms": 700
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#pic-0"
-    },
-    {
-     "do": "wait",
-     "ms": 700
-    }
-   ],
-   "demand": {
-    "support": "none",
-    "case": "familiar"
-   },
-   "levers": [
-    {
-     "kind": "help",
-     "when": "the learner says the pieces and no word",
-     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
-     "params": {
-      "slow": "sss-uuu-nnn"
-     },
-     "demand": {
-      "support": "partial",
-      "case": "familiar"
-     }
-    },
-    {
-     "kind": "simplify",
-     "when": "the help did not land",
-     "says": "Two pictures now. Try the cars again.",
-     "params": {
-      "pics": [
-       [
-        "sun",
-        "☀️"
-       ],
-       [
-        "bus",
-        "🚌"
-       ]
-      ],
-      "slow": "sss-uuu-nnn"
-     },
-     "demand": {
-      "support": "shown",
-      "case": "familiar"
-     },
-     "proof": [
-      {
-       "do": "click",
-       "target": "#pic-0"
-      },
-      {
-       "do": "wait",
-       "ms": 700
-      }
-     ],
-     "miss": [
-      {
-       "do": "click",
-       "target": "#pic-1"
-      },
-      {
-       "do": "wait",
-       "ms": 700
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "params": {
     "word": "map",
     "cars": [
      {
@@ -161,23 +38,146 @@
     ],
     "pics": [
      [
+      "mom",
+      "👩"
+     ],
+     [
       "cat",
       "🐱"
      ],
      [
       "map",
       "🗺️"
+     ]
+    ],
+    "place": "farm",
+    "read": true
+   },
+   "ask": "Slide the letters together. Which picture do they name?",
+   "goal": "The picture of the map is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "map",
+        "🗺️"
+       ],
+       [
+        "mom",
+        "👩"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "pig",
+    "cars": [
+     {
+      "say": {
+       "sound": "p"
+      },
+      "text": "p"
+     },
+     {
+      "say": {
+       "sound": "i"
+      },
+      "text": "i"
+     },
+     {
+      "say": {
+       "sound": "g"
+      },
+      "text": "g"
+     }
+    ],
+    "pics": [
+     [
+      "hat",
+      "🎩"
      ],
      [
-      "mom",
-      "👩"
+      "pig",
+      "🐷"
+     ],
+     [
+      "dog",
+      "🐶"
      ]
     ],
     "place": "beach",
     "read": true
    },
-   "ask": "What word do the letters make?",
-   "goal": "The picture of the map is tapped.",
+   "ask": "What word do the letters make? Find its picture.",
+   "goal": "The picture of the pig is tapped.",
    "proof": [
     {
      "do": "click",
@@ -208,7 +208,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "mmm-aaa-p"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -222,15 +222,15 @@
      "params": {
       "pics": [
        [
-        "mom",
-        "👩"
+        "dog",
+        "🐶"
        ],
        [
-        "map",
-        "🗺️"
+        "pig",
+        "🐷"
        ]
       ],
-      "slow": "mmm-aaa-p"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -261,13 +261,13 @@
   },
   {
    "params": {
-    "word": "van",
+    "word": "hat",
     "cars": [
      {
       "say": {
-       "sound": "v"
+       "sound": "h"
       },
-      "text": "v"
+      "text": "h"
      },
      {
       "say": {
@@ -277,30 +277,30 @@
      },
      {
       "say": {
-       "sound": "n"
+       "sound": "t"
       },
-      "text": "n"
+      "text": "t"
      }
     ],
     "pics": [
      [
-      "van",
-      "🚐"
+      "hat",
+      "🎩"
      ],
      [
-      "man",
-      "👨"
+      "cat",
+      "🐱"
      ],
      [
-      "net",
-      "🥅"
+      "hen",
+      "🐔"
      ]
     ],
     "place": "snow",
     "read": true
    },
-   "ask": "Read the word on the train.",
-   "goal": "The picture of the van is tapped.",
+   "ask": "Read the train. Which picture is it?",
+   "goal": "The picture of the hat is tapped.",
    "proof": [
     {
      "do": "click",
@@ -331,7 +331,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "vvv-aaa-nnn"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -345,15 +345,15 @@
      "params": {
       "pics": [
        [
-        "van",
-        "🚐"
+        "hat",
+        "🎩"
        ],
        [
-        "man",
-        "👨"
+        "cat",
+        "🐱"
        ]
       ],
-      "slow": "vvv-aaa-nnn"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -373,129 +373,6 @@
       {
        "do": "click",
        "target": "#pic-1"
-      },
-      {
-       "do": "wait",
-       "ms": 700
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "params": {
-    "word": "six",
-    "cars": [
-     {
-      "say": {
-       "sound": "s"
-      },
-      "text": "s"
-     },
-     {
-      "say": {
-       "sound": "i"
-      },
-      "text": "i"
-     },
-     {
-      "say": {
-       "sound": "x"
-      },
-      "text": "x"
-     }
-    ],
-    "pics": [
-     [
-      "fox",
-      "🦊"
-     ],
-     [
-      "sun",
-      "☀️"
-     ],
-     [
-      "six",
-      "6️⃣"
-     ]
-    ],
-    "place": "park",
-    "read": true
-   },
-   "ask": "Slide the sounds together. What does it say?",
-   "goal": "The picture of the six is tapped.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#pic-2"
-    },
-    {
-     "do": "wait",
-     "ms": 700
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#pic-0"
-    },
-    {
-     "do": "wait",
-     "ms": 700
-    }
-   ],
-   "demand": {
-    "support": "none",
-    "case": "varied"
-   },
-   "levers": [
-    {
-     "kind": "help",
-     "when": "the learner says the pieces and no word",
-     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
-     "params": {
-      "slow": "sss-iii-x"
-     },
-     "demand": {
-      "support": "partial",
-      "case": "varied"
-     }
-    },
-    {
-     "kind": "simplify",
-     "when": "the help did not land",
-     "says": "Two pictures now. Try the cars again.",
-     "params": {
-      "pics": [
-       [
-        "fox",
-        "🦊"
-       ],
-       [
-        "six",
-        "6️⃣"
-       ]
-      ],
-      "slow": "sss-iii-x"
-     },
-     "demand": {
-      "support": "partial",
-      "case": "familiar"
-     },
-     "proof": [
-      {
-       "do": "click",
-       "target": "#pic-1"
-      },
-      {
-       "do": "wait",
-       "ms": 700
-      }
-     ],
-     "miss": [
-      {
-       "do": "click",
-       "target": "#pic-0"
       },
       {
        "do": "wait",
@@ -530,23 +407,146 @@
     ],
     "pics": [
      [
-      "jet",
-      "✈️"
+      "hen",
+      "🐔"
+     ],
+     [
+      "sun",
+      "☀️"
      ],
      [
       "net",
       "🥅"
+     ]
+    ],
+    "place": "park",
+    "read": true
+   },
+   "ask": "Slide the sounds together. Find the picture of the word.",
+   "goal": "The picture of the net is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "hen",
+        "🐔"
+       ],
+       [
+        "net",
+        "🥅"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "dog",
+    "cars": [
+     {
+      "say": {
+       "sound": "d"
+      },
+      "text": "d"
+     },
+     {
+      "say": {
+       "sound": "o"
+      },
+      "text": "o"
+     },
+     {
+      "say": {
+       "sound": "g"
+      },
+      "text": "g"
+     }
+    ],
+    "pics": [
+     [
+      "duck",
+      "🦆"
      ],
      [
-      "nut",
-      "🥜"
+      "dog",
+      "🐶"
+     ],
+     [
+      "pig",
+      "🐷"
      ]
     ],
     "place": "forest",
     "read": true
    },
-   "ask": "One more train to read!",
-   "goal": "The picture of the net is tapped.",
+   "ask": "One more train to read! Which picture is it?",
+   "goal": "The picture of the dog is tapped.",
    "proof": [
     {
      "do": "click",
@@ -577,7 +577,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "nnn-eee-t"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -591,15 +591,15 @@
      "params": {
       "pics": [
        [
-        "net",
-        "🥅"
+        "dog",
+        "🐶"
        ],
        [
-        "nut",
-        "🥜"
+        "pig",
+        "🐷"
        ]
       ],
-      "slow": "nnn-eee-t"
+      "slow": true
      },
      "demand": {
       "support": "partial",

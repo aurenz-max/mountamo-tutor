@@ -80,14 +80,14 @@
      "h"
     ],
     "key": {
-     "word": "egg",
-     "emoji": "🥚"
+     "word": "elephant",
+     "emoji": "🐘"
     },
     "told": true,
     "place": "forest",
     "friend": "cat"
    },
-   "ask": "This one says eee, like egg. Which shell says it?",
+   "ask": "This one says eee, like elephant. Which shell says it?",
    "goal": "The shell that says eee is on the board.",
    "proof": [
     {
@@ -311,7 +311,7 @@
     "place": "forest",
     "friend": "cat"
    },
-   "ask": "Which letter says eee, like egg? Hop to it.",
+   "ask": "Which letter says eee, like elephant? Hop to it.",
    "goal": "The friend stands at the sign with e.",
    "proof": [
     {

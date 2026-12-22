@@ -23,7 +23,7 @@
     "numbers": true,
     "plain": true
    },
-   "ask": "Trace c. Start on the green dot.",
+   "ask": "Trace c. Start where the ladybug is.",
    "goal": "Every stroke of c is traced from its start.",
    "proof": [
     {
@@ -130,10 +130,10 @@
      "o"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Now trace o from the green dot.",
+   "ask": "Now trace o with the ladybug.",
    "goal": "Every stroke of o is traced from its start.",
    "proof": [
     {
@@ -240,7 +240,7 @@
      "a"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
    "ask": "This is a. Take the ladybug along it.",
@@ -414,10 +414,10 @@
      "d"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Trace d, one line at a time.",
+   "ask": "Trace d. The numbers show where to start.",
    "goal": "Every stroke of d is traced from its start.",
    "proof": [
     {
@@ -779,6 +779,6 @@
    "build"
   ],
   "mechanism": "letters made with one kind of stroke",
-  "summary": "Writing, one kind of stroke: the child traces the small letters c, o, a, d, each made with a round start, like c, from the start dot."
+  "summary": "Writing, one kind of stroke: the child traces the small letters c, o, a, d, each made with a round start, like c, starting in the right place."
  }
 }

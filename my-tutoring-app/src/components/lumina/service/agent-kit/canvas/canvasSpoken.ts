@@ -9,6 +9,7 @@
  */
 import { askLeaks, containsPhrase, tokenize, type SpokenKey } from '../../../components/live-activity/spokenKey';
 import { spokenNumber, type KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
+import { childSound } from '../../../primitives/visual-primitives/literacy/spokenReadingMisses';
 import { sayAnyAnswer, sayAnyRuleText, useInSentenceMeaning, type SayAnyRule, type UseInSentence } from '../sayAny';
 import { literacyAnswer, literacyKey, literacyMisses, literacySay, readLiteracy, type CanvasLiteracy } from './canvasLiteracy';
 
@@ -291,7 +292,9 @@ const saysOneOf = (said: string | number, accepted: ReadonlyArray<string | numbe
  * answer (the question is ambiguous), or an answer the screen or the ask states outright.
  */
 export function blindSaidIssues(key: CanvasSpoken, blind: BlindSaid): { verdict: BlindSaidVerdict; issues: string[] } {
-  const k = canvasSpokenKey(key), accepted = [k.answer, ...k.alsoAccept];
+  const k = canvasSpokenKey(key);
+  // A letter's sound is written "/m/" by a blind player and "mmm" by the key.
+  const accepted = [k.answer, ...k.alsoAccept, ...(k.letterSound ? [k.letterSound, childSound(k.letterSound)] : [])];
   const said = blind.said == null || String(blind.said).trim() === '' ? null : blind.said;
   const issues: string[] = [];
   let verdict: BlindSaidVerdict;

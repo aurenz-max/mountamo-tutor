@@ -56,7 +56,7 @@
      }
     ]
    },
-   "ask": "Two sounds this time. Push them together. What is the word?",
+   "ask": "Two sounds this time. Push them together. Which picture is it?",
    "goal": "The picture of the bee is tapped.",
    "proof": [
     {
@@ -88,7 +88,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "b-ee"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -110,7 +110,7 @@
         "🔑"
        ]
       ],
-      "slow": "b-ee"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -180,7 +180,7 @@
      }
     ]
    },
-   "ask": "What do these two sounds make?",
+   "ask": "What word do these two sounds make?",
    "goal": "The picture of the shoe is tapped.",
    "proof": [
     {
@@ -212,7 +212,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "sh-oo"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -234,7 +234,7 @@
         "👟"
        ]
       ],
-      "slow": "sh-oo"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -306,7 +306,7 @@
      }
     ]
    },
-   "ask": "Tap the cars. Which word is it?",
+   "ask": "Tap the cars. Find the word they make.",
    "goal": "The picture of the pie is tapped.",
    "proof": [
     {
@@ -338,7 +338,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "p-ie"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -360,7 +360,7 @@
         "👔"
        ]
       ],
-      "slow": "p-ie"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -432,7 +432,7 @@
      }
     ]
    },
-   "ask": "Say the sounds faster and faster. What is the word?",
+   "ask": "Say the sounds faster and faster. Which picture is it?",
    "goal": "The picture of the key is tapped.",
    "proof": [
     {
@@ -464,7 +464,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "k-ey"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -486,7 +486,7 @@
         "🔑"
        ]
       ],
-      "slow": "k-ey"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -558,7 +558,7 @@
      }
     ]
    },
-   "ask": "One more! What word do they make?",
+   "ask": "One more! Find the picture of the word.",
    "goal": "The picture of the tie is tapped.",
    "proof": [
     {
@@ -590,7 +590,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "t-ie"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -612,7 +612,7 @@
         "🥧"
        ]
       ],
-      "slow": "t-ie"
+      "slow": true
      },
      "demand": {
       "support": "partial",

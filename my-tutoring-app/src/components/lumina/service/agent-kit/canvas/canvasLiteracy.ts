@@ -35,9 +35,11 @@ export function readLiteracy(v: unknown): CanvasLiteracy | null {
 }
 
 /** The sound as the tutor says it: "mmm", or "/t/" for a sound that cannot be held. */
-export const spokenSound = (letter: string): string => LETTER_SOUND_MENU[letter]?.spoken ?? `/${letter}/`;
+export const spokenSound = (letter: string): string => LETTER_SOUND_MENU[letter]?.spoken ?? (letter === 'x' ? '/ks/' : letter === 'q' ? '/kw/' : `/${letter}/`);
 /** Letters whose written sound a voice can read two ways. */
 const AS_IN: Record<string, string> = { j: ', the sound at the start of "jam"', w: ', the sound at the start of "web"', y: ', the sound at the start of "yes"', x: ', the sound at the end of "fox"', q: ', the sound at the start of "queen"', g: ', the sound at the start of "goat"' };
+/** Which short vowel is meant: "eee" and "ooo" on paper can be read as the long one. */
+const shortVowel = (letter: string) => ('aeiou'.includes(letter) ? `, the short sound at the start of "${LETTER_SOUND_MENU[letter].keyword}"` : null);
 const HELD = new Set(['s', 'n', 'm', 'f', 'l', 'r', 'v', 'z']);
 const NASAL = new Set(['m', 'n']);
 
@@ -52,12 +54,14 @@ export function literacyKey(l: CanvasLiteracy): SpokenKey {
   if (l.type === 'name') return { answer: l.letter.toUpperCase(), alsoAccept: [name], letterName: l.letter,
     acceptRule: 'A small child\'s way of saying the letter\'s name counts.',
     signatureError: `Its SOUND, "${childSound(l.letter)}", is true but is not its name: credit only the name.` };
-  const accept = HELD.has(l.letter)
-    ? `Judge whether the learner has the right sound, not how long they hold it: a short sound counts exactly like a long "${sound}". Never ask for a longer one.`
+  const vowel = shortVowel(l.letter);
+  const accept = vowel ? `It is the SHORT vowel${vowel}: judge the sound, whatever its spelling here.`
+    : HELD.has(l.letter)
+    ? `Judge whether the learner has the right sound, not how long they hold it: a short sound counts exactly like a long "${sound}". Never ask for a longer one. A small "uh" after it counts.`
       + (NASAL.has(l.letter) ? ' A hum that sounds like "mhm", "hmm" or "mm" is this sound said briefly, not a yes or a filler: credit it.' : '')
     : 'A small "uh" after the sound counts.';
-  return { answer: sound, alsoAccept: [], acceptRule: accept,
-    signatureError: `The letter's NAME, "${name}", is not the answer${l.of ? `, and neither is the whole word "${l.of}" said back` : ''}.` };
+  return { answer: sound, alsoAccept: [], letterSound: l.letter, acceptRule: accept,
+    signatureError: `The letter's NAME, "${name}"${vowel ? ' (its long sound)' : ''}, is not the answer${l.of ? `, and neither is the whole word "${l.of}" said back` : ''}.` };
 }
 
 /** The wrong answers children give, most specific first, with the ids the native spoken families use. */
@@ -78,14 +82,17 @@ function otherSoundOfWord({ of, at = 'first', letter }: Extract<CanvasLiteracy, 
 }
 
 /**
- * A letter's sound or name a canvas asks to hear (`lumina.say({ sound: 't' })`, `{ name: 't' }`), as the words of the
- * request to the tutor, or null. Only a single letter is read from the page, so a post can carry no other words.
+ * A letter's sound or name, or a short word said slowly, that a canvas asks to hear (`lumina.say({ sound: 't' })`,
+ * `{ name: 't' }`, `{ slow: 'sun' }`), as the words of the request to the tutor, or null. Only a single letter or one
+ * word is read from the page, so a post can carry no other words.
  */
 export function heardLetter(v: unknown): string | null {
+  const slow = v && typeof v === 'object' ? wordOf((v as { slow?: unknown }).slow) : null;
+  if (slow) return `Say the word "${slow}" once, very slowly: stretch it so that each of its sounds is heard, joined and in order, with the vowel exactly as it sounds in "${slow}". Do not spell it or say it again fast.`;
   const l = readLiteracy(v);
   if (l?.type === 'name') return `Say only the name of the letter ${l.letter.toUpperCase()}, once, and not its sound.`;
   if (l?.type !== 'sound') return null;
-  const where = 'aeiou'.includes(l.letter) ? `, the short sound at the start of "${LETTER_SOUND_MENU[l.letter].keyword}"` : AS_IN[l.letter] ?? '';
+  const where = shortVowel(l.letter) ?? AS_IN[l.letter] ?? '';
   return `Say only the sound "${spokenSound(l.letter)}"${where}, once, and not a letter name or a word.`;
 }
 

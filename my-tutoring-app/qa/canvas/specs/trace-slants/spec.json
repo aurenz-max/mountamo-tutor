@@ -23,7 +23,7 @@
     "numbers": true,
     "plain": true
    },
-   "ask": "Trace v. Start on the green dot.",
+   "ask": "Trace v. Start where the ladybug is.",
    "goal": "Every stroke of v is traced from its start.",
    "proof": [
     {
@@ -130,10 +130,10 @@
      "w"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Now trace w from the green dot.",
+   "ask": "Now trace w with the ladybug.",
    "goal": "Every stroke of w is traced from its start.",
    "proof": [
     {
@@ -240,7 +240,7 @@
      "x"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
    "ask": "This is x. Take the ladybug along it.",
@@ -414,10 +414,10 @@
      "z"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Trace z, one line at a time.",
+   "ask": "Trace z. The numbers show where to start.",
    "goal": "Every stroke of z is traced from its start.",
    "proof": [
     {
@@ -524,10 +524,10 @@
      "k"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "The last one: k. Start on the green dot.",
+   "ask": "The last one: k. Follow the numbers.",
    "goal": "Every stroke of k is traced from its start.",
    "proof": [
     {
@@ -702,6 +702,6 @@
    "build"
   ],
   "mechanism": "letters made with one kind of stroke",
-  "summary": "Writing, one kind of stroke: the child traces the small letters v, w, x, z, k, each made with slanted lines, from the start dot."
+  "summary": "Writing, one kind of stroke: the child traces the small letters v, w, x, z, k, each made with slanted lines, starting in the right place."
  }
 }

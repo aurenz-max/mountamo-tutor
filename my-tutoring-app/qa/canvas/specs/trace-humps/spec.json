@@ -1,10 +1,10 @@
 {
  "id": "trace-humps",
- "title": "Trace: r n m h u",
+ "title": "Trace: r n m h",
  "request": {
-  "topic": "Writing letters with down, up and over a hump: r, n, m, h, u",
+  "topic": "Writing letters with down, up and over a hump: r, n, m, h",
   "grade": "kindergarten",
-  "objective": "Write the small letters r, n, m, h, u, which are made with down, up and over a hump."
+  "objective": "Write the small letters r, n, m, h, which are made with down, up and over a hump."
  },
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/trace-letters.tsx",
@@ -23,7 +23,7 @@
     "numbers": true,
     "plain": true
    },
-   "ask": "Trace r. Start on the green dot.",
+   "ask": "Trace r. Start where the ladybug is.",
    "goal": "Every stroke of r is traced from its start.",
    "proof": [
     {
@@ -194,10 +194,10 @@
      "n"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Now trace n from the green dot.",
+   "ask": "Now trace n with the ladybug.",
    "goal": "Every stroke of n is traced from its start.",
    "proof": [
     {
@@ -368,7 +368,7 @@
      "m"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
    "ask": "This is m. Take the ladybug along it.",
@@ -606,10 +606,10 @@
      "h"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Trace h, one line at a time.",
+   "ask": "Trace h. The numbers show where to start.",
    "goal": "Every stroke of h is traced from its start.",
    "proof": [
     {
@@ -777,15 +777,144 @@
   {
    "params": {
     "letters": [
-     "u"
+     "r",
+     "n"
     ],
-    "guide": "full",
+    "guide": "faint",
     "numbers": false,
     "plain": true
    },
-   "ask": "The last one: u. Start on the green dot.",
-   "goal": "Every stroke of u is traced from its start.",
+   "ask": "Only a thin line now. Trace r and n.",
+   "goal": "Every stroke of r and n is traced from its start.",
    "proof": [
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-7"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-8"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-9"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-10"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-11"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-12"
+    },
+    {
+     "do": "wait",
+     "ms": 80
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-7"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-8"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-9"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-10"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-11"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-2-12"
+    },
+    {
+     "do": "wait",
+     "ms": 80
+    },
     {
      "do": "drag",
      "target": "#bug",
@@ -946,6 +1075,17 @@
      "target": "#bug",
      "to": "#way-1-6"
     }
+   ],
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner loses the thin line",
+     "says": "Here is a wide road for the ladybug, with a number on each start.",
+     "params": {
+      "guide": "full",
+      "numbers": true
+     }
+    }
    ]
   }
  ],
@@ -958,6 +1098,6 @@
    "build"
   ],
   "mechanism": "letters made with one kind of stroke",
-  "summary": "Writing, one kind of stroke: the child traces the small letters r, n, m, h, u, each made with down, up and over a hump, from the start dot."
+  "summary": "Writing, one kind of stroke: the child traces the small letters r, n, m, h, each made with down, up and over a hump, starting in the right place."
  }
 }

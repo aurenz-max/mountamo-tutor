@@ -1,6 +1,6 @@
 {
  "id": "read-short-o",
- "title": "Read with o: dog, box, mom, fox",
+ "title": "Read with o: dog, mom, log, hot",
  "request": {
   "topic": "Reading short o words",
   "grade": "kindergarten",
@@ -39,7 +39,7 @@
     ],
     "place": "kitchen"
    },
-   "ask": "Read the tag. Tie it to its picture.",
+   "ask": "Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the dog.",
    "proof": [
     {
@@ -94,9 +94,9 @@
         ]
        },
        {
-        "id": "cat",
+        "id": "sun",
         "art": [
-         "🐱"
+         "☀️"
         ]
        }
       ]
@@ -133,31 +133,31 @@
   },
   {
    "params": {
-    "text": "box",
+    "text": "mom",
     "pics": [
      {
-      "id": "bed",
+      "id": "pig",
       "art": [
-       "🛏️"
+       "🐷"
       ]
      },
      {
-      "id": "box",
+      "id": "mom",
       "art": [
-       "📦"
+       "👩"
       ]
      },
      {
-      "id": "bus",
+      "id": "map",
       "art": [
-       "🚌"
+       "🗺️"
       ]
      }
     ],
     "place": "room"
    },
    "ask": "What does this tag say?",
-   "goal": "The tag is on the picture of the box.",
+   "goal": "The tag is on the picture of the mom.",
    "proof": [
     {
      "do": "drag",
@@ -205,15 +205,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "bus",
+        "id": "pig",
         "art": [
-         "🚌"
+         "🐷"
         ]
        },
        {
-        "id": "box",
+        "id": "mom",
         "art": [
-         "📦"
+         "👩"
         ]
        }
       ]
@@ -250,31 +250,31 @@
   },
   {
    "params": {
-    "text": "mom",
+    "text": "log",
     "pics": [
      {
-      "id": "mom",
+      "id": "log",
       "art": [
-       "👩"
+       "🪵"
       ]
      },
      {
-      "id": "map",
+      "id": "leg",
       "art": [
-       "🗺️"
+       "🦵"
       ]
      },
      {
-      "id": "man",
+      "id": "cat",
       "art": [
-       "👨"
+       "🐱"
       ]
      }
     ],
     "place": "bedroom"
    },
-   "ask": "Read this one. Where does it go?",
-   "goal": "The tag is on the picture of the mom.",
+   "ask": "Read this one. What word is it?",
+   "goal": "The tag is on the picture of the log.",
    "proof": [
     {
      "do": "drag",
@@ -322,15 +322,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "mom",
+        "id": "log",
         "art": [
-         "👩"
+         "🪵"
         ]
        },
        {
-        "id": "map",
+        "id": "cat",
         "art": [
-         "🗺️"
+         "🐱"
         ]
        }
       ]
@@ -367,31 +367,31 @@
   },
   {
    "params": {
-    "text": "fox",
+    "text": "hot",
     "pics": [
      {
-      "id": "box",
+      "id": "hat",
       "art": [
-       "📦"
+       "🎩"
       ]
      },
      {
-      "id": "six",
+      "id": "pig",
       "art": [
-       "6️⃣"
+       "🐷"
       ]
      },
      {
-      "id": "fox",
+      "id": "hot",
       "art": [
-       "🦊"
+       "🥵"
       ]
      }
     ],
     "place": "kitchen"
    },
    "ask": "Look at every letter. What does the tag say?",
-   "goal": "The tag is on the picture of the fox.",
+   "goal": "The tag is on the picture of the hot.",
    "proof": [
     {
      "do": "drag",
@@ -439,15 +439,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "box",
+        "id": "pig",
         "art": [
-         "📦"
+         "🐷"
         ]
        },
        {
-        "id": "fox",
+        "id": "hot",
         "art": [
-         "🦊"
+         "🥵"
         ]
        }
       ]
@@ -492,6 +492,6 @@
    "place"
   ],
   "mechanism": "short o words read from print",
-  "summary": "Reading short words with o: the child reads a printed word (dog, box, mom) and ties it to its picture, or reads it aloud."
+  "summary": "Reading short words with o: the child reads a printed word (dog, mom, log) and ties it to its picture, or reads it aloud."
  }
 }

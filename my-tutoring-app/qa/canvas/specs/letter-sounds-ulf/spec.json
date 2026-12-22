@@ -80,14 +80,14 @@
      "f"
     ],
     "key": {
-     "word": "leaf",
-     "emoji": "🍃"
+     "word": "lion",
+     "emoji": "🦁"
     },
     "told": true,
     "place": "bedroom",
     "friend": "frog"
    },
-   "ask": "This one says lll, like leaf. Which shell says it?",
+   "ask": "This one says lll, like lion. Which shell says it?",
    "goal": "The shell that says lll is on the board.",
    "proof": [
     {
@@ -311,7 +311,7 @@
     "place": "bedroom",
     "friend": "frog"
    },
-   "ask": "Which letter says lll, like leaf? Hop to it.",
+   "ask": "Which letter says lll, like lion? Hop to it.",
    "goal": "The friend stands at the sign with l.",
    "proof": [
     {

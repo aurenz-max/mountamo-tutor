@@ -26,7 +26,7 @@ function Display({ params, lumina }) {
             <rect x="244" y="10" width="192" height="138" rx="24" fill="#fff7e0" stroke="#8a5a2b" strokeWidth="5" />
             {art.length === 1 ? <text x="340" y="82" textAnchor="middle" dominantBaseline="central" fontSize="104">{art[0]}</text>
               : params.how === 'on' ? <><text x="340" y="112" textAnchor="middle" dominantBaseline="central" fontSize="66">{art[1]}</text><text x="340" y="50" textAnchor="middle" dominantBaseline="central" fontSize="58">{art[0]}</text></>
-              : art.map((a, i) => <text key={i} x={340 + (i - (art.length - 1) / 2) * 78} y="82" textAnchor="middle" dominantBaseline="central" fontSize="70">{a}</text>)}
+              : art.map((a, i) => <text key={i} x={340 + (i - (art.length - 1) / 2) * (art.length > 2 ? 58 : 78)} y="82" textAnchor="middle" dominantBaseline="central" fontSize={art.length > 2 ? 50 : 70}>{a}</text>)}
             <path d={`M 14 160 Q 340 186 666 160`} stroke="#e2e8f0" strokeWidth="6" fill="none" />{[14, 666].map(x => <rect key={x} x={x - 7} y="140" width="14" height="230" rx="5" fill="#8a5a2b" />)}
           </g>
           {words.map((_, i) => <g key={i}><rect {...dnd.zone('peg-' + i)} x={slotX(i) - cw / 2} y="178" width={cw} height="84" rx="12" fill="#ffffff" fillOpacity="0.28" stroke="#475569" strokeWidth="3" strokeDasharray="8 7" />

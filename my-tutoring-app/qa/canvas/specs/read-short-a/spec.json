@@ -1,6 +1,6 @@
 {
  "id": "read-short-a",
- "title": "Read with a: cat, bat, hat, map, cap",
+ "title": "Read with a: cat, pan, hat, map, cap",
  "request": {
   "topic": "Reading short a words",
   "grade": "kindergarten",
@@ -19,15 +19,15 @@
     "text": "cat",
     "pics": [
      {
-      "id": "pig",
-      "art": [
-       "🐷"
-      ]
-     },
-     {
       "id": "sun",
       "art": [
        "☀️"
+      ]
+     },
+     {
+      "id": "pig",
+      "art": [
+       "🐷"
       ]
      },
      {
@@ -39,7 +39,7 @@
     ],
     "place": "room"
    },
-   "ask": "Read the tag. Tie it to its picture.",
+   "ask": "Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the cat.",
    "proof": [
     {
@@ -133,31 +133,31 @@
   },
   {
    "params": {
-    "text": "bat",
+    "text": "pan",
     "pics": [
      {
-      "id": "bed",
+      "id": "hat",
       "art": [
-       "🛏️"
+       "🎩"
       ]
      },
      {
-      "id": "bat",
+      "id": "pan",
       "art": [
-       "🦇"
+       "🍳"
       ]
      },
      {
-      "id": "bus",
+      "id": "pig",
       "art": [
-       "🚌"
+       "🐷"
       ]
      }
     ],
     "place": "bedroom"
    },
    "ask": "What does this tag say?",
-   "goal": "The tag is on the picture of the bat.",
+   "goal": "The tag is on the picture of the pan.",
    "proof": [
     {
      "do": "drag",
@@ -205,15 +205,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "bus",
+        "id": "hat",
         "art": [
-         "🚌"
+         "🎩"
         ]
        },
        {
-        "id": "bat",
+        "id": "pan",
         "art": [
-         "🦇"
+         "🍳"
         ]
        }
       ]
@@ -259,21 +259,21 @@
       ]
      },
      {
-      "id": "hen",
-      "art": [
-       "🐔"
-      ]
-     },
-     {
       "id": "cat",
       "art": [
        "🐱"
+      ]
+     },
+     {
+      "id": "hen",
+      "art": [
+       "🐔"
       ]
      }
     ],
     "place": "kitchen"
    },
-   "ask": "Read this one. Where does it go?",
+   "ask": "Read this one. What word is it?",
    "goal": "The tag is on the picture of the hat.",
    "proof": [
     {
@@ -370,15 +370,15 @@
     "text": "map",
     "pics": [
      {
-      "id": "mug",
-      "art": [
-       "☕"
-      ]
-     },
-     {
       "id": "man",
       "art": [
        "👨"
+      ]
+     },
+     {
+      "id": "dog",
+      "art": [
+       "🐶"
       ]
      },
      {
@@ -439,9 +439,9 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "mug",
+        "id": "dog",
         "art": [
-         "☕"
+         "🐶"
         ]
        },
        {
@@ -487,9 +487,9 @@
     "text": "cap",
     "pics": [
      {
-      "id": "map",
+      "id": "dog",
       "art": [
-       "🗺️"
+       "🐶"
       ]
      },
      {
@@ -499,9 +499,9 @@
       ]
      },
      {
-      "id": "cup",
+      "id": "map",
       "art": [
-       "🥤"
+       "🗺️"
       ]
      }
     ],
@@ -562,9 +562,9 @@
         ]
        },
        {
-        "id": "cup",
+        "id": "dog",
         "art": [
-         "🥤"
+         "🐶"
         ]
        }
       ]
@@ -609,6 +609,6 @@
    "place"
   ],
   "mechanism": "short a words read from print",
-  "summary": "Reading short words with a: the child reads a printed word (cat, bat, hat) and ties it to its picture, or reads it aloud."
+  "summary": "Reading short words with a: the child reads a printed word (cat, pan, hat) and ties it to its picture, or reads it aloud."
  }
 }

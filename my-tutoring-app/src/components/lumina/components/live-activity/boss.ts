@@ -191,7 +191,7 @@ export function defineBoss<D extends { title: string }, I, M extends string>(bos
 export function hearKeyOf(key: SpokenKey, misses: readonly KnownMiss[]): HearKey | undefined {
   if (key.meaning) return undefined;
   const hear: HearKey = { answers: keyAnswers(key), ...(key.menu?.length ? { menu: [...key.menu] } : {}),
-    ...(key.letterName ? { letterName: key.letterName } : {}) };
+    ...(key.letterName ? { letterName: key.letterName } : {}), ...(key.letterSound ? { letterSound: key.letterSound } : {}) };
   return hear.answers.length && hearCandidates(hear, misses) ? hear : undefined;
 }
 

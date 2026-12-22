@@ -10,15 +10,15 @@
  "program": "../../programs/sentence-line.tsx",
  "polish": [
   "One new idea: the order of the words makes the sentence. The words are ones the child reads already.",
-  "The first word has a capital and the last has its full stop. Problem 5 uses both of these to choose between two orders that sound alike."
+  "The first word has a capital and the last has its full stop, and the cards make only one sentence."
  ],
  "problems": [
   {
    "params": {
     "words": [
      "I",
-     "can",
-     "run."
+     "hug",
+     "mom."
     ],
     "cards": [
      1,
@@ -26,26 +26,27 @@
      0
     ],
     "art": [
-     "🏃"
+     "🤗",
+     "👩"
     ],
     "place": "meadow",
     "wrong": [
      {
-      "says": "can i run",
+      "says": "mom hug i",
       "because": "puts the words in another order"
      },
      {
-      "says": "run can i",
+      "says": "hug mom i",
       "because": "puts the words in another order"
      },
      {
-      "says": "can run i",
+      "says": "mom i hug",
       "because": "puts the words in another order"
      }
     ]
    },
-   "ask": "Peg the words in order. What does the line say?",
-   "goal": "The line reads: I can run.",
+   "ask": "Peg the words in order. What do they say?",
+   "goal": "The line reads: I hug mom.",
    "proof": [
     {
      "do": "drag",
@@ -611,7 +612,7 @@
      }
     ]
    },
-   "ask": "Which word comes first? Peg them all.",
+   "ask": "Peg the words, big letter first. Read the line.",
    "goal": "The line reads: We see the sun.",
    "proof": [
     {
@@ -781,10 +782,10 @@
   {
    "params": {
     "words": [
-     "The",
-     "hen",
-     "can",
-     "go."
+     "We",
+     "go",
+     "to",
+     "bed."
     ],
     "cards": [
      3,
@@ -793,27 +794,28 @@
      2
     ],
     "art": [
-     "🐔",
-     "💨"
+     "🧒",
+     "👧",
+     "🛏️"
     ],
     "place": "park",
     "wrong": [
      {
-      "says": "can the hen go",
+      "says": "to bed we go",
       "because": "puts the words in another order"
      },
      {
-      "says": "go can the hen",
+      "says": "we to go bed",
       "because": "puts the words in another order"
      },
      {
-      "says": "hen the can go",
+      "says": "bed we go to",
       "because": "puts the words in another order"
      }
     ]
    },
    "ask": "One more line. Make it a sentence.",
-   "goal": "The line reads: The hen can go.",
+   "goal": "The line reads: We go to bed.",
    "proof": [
     {
      "do": "drag",

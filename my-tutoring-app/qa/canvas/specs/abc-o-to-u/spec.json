@@ -11,7 +11,7 @@
  "polish": [
   "One new idea: this short run of the alphabet, in order.",
   "Problems 1 to 3 ask what comes next at the end of the run, the way the song goes. Then a letter falls out of the middle.",
-  "Help hangs the whole alphabet above the bug to sing along."
+  "Help hangs this part of the alphabet above the bug, from two letters before, to sing along."
  ],
  "problems": [
   {
@@ -63,9 +63,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
      "params": {
-      "song": true
+      "song": "MNOPQR"
      },
      "demand": {
       "support": "partial",
@@ -75,9 +75,9 @@
     {
      "kind": "simplify",
      "when": "singing along did not help",
-     "says": "Two letters now, and the whole alphabet to sing.",
+     "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": true,
+      "song": "MNOPQR",
       "choices": [
        "R",
        "U"
@@ -161,9 +161,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
      "params": {
-      "song": true
+      "song": "NOPQRS"
      },
      "demand": {
       "support": "partial",
@@ -173,9 +173,9 @@
     {
      "kind": "simplify",
      "when": "singing along did not help",
-     "says": "Two letters now, and the whole alphabet to sing.",
+     "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": true,
+      "song": "NOPQRS",
       "choices": [
        "V",
        "S"
@@ -227,7 +227,7 @@
      "P"
     ]
    },
-   "ask": "Sing along. What is the last letter?",
+   "ask": "Sing along. Which letter comes next?",
    "goal": "U is back on the bug.",
    "proof": [
     {
@@ -259,9 +259,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
      "params": {
-      "song": true
+      "song": "PQRSTU"
      },
      "demand": {
       "support": "partial",
@@ -271,9 +271,9 @@
     {
      "kind": "simplify",
      "when": "singing along did not help",
-     "says": "Two letters now, and the whole alphabet to sing.",
+     "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": true,
+      "song": "PQRSTU",
       "choices": [
        "U",
        "X"
@@ -358,9 +358,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
      "params": {
-      "song": true
+      "song": "OPQRSTU"
      },
      "demand": {
       "support": "partial",
@@ -370,9 +370,9 @@
     {
      "kind": "simplify",
      "when": "singing along did not help",
-     "says": "Two letters now, and the whole alphabet to sing.",
+     "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": true,
+      "song": "OPQRSTU",
       "choices": [
        "V",
        "S"
@@ -457,9 +457,9 @@
     {
      "kind": "help",
      "when": "the learner guesses or does not know",
-     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "says": "Here is this bit of the song. Sing it, and stop at the empty place.",
      "params": {
-      "song": true
+      "song": "NOPQRST"
      },
      "demand": {
       "support": "partial",
@@ -469,9 +469,9 @@
     {
      "kind": "simplify",
      "when": "singing along did not help",
-     "says": "Two letters now, and the whole alphabet to sing.",
+     "says": "Two letters now, and the song to sing.",
      "params": {
-      "song": true,
+      "song": "NOPQRST",
       "choices": [
        "Q",
        "L"

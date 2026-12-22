@@ -51,10 +51,6 @@ export const trackOf = (canvasId: string): PlayTrack =>
 
 /** Canvases no hand-written day plays, brought in new by a session on the day named (by its id). */
 export const SESSION_NEW: Record<string, string> = {
-  // The word ladder (USER 2026-12-21): its two preschool rungs, after big and little letters and the letter keys.
-  // It waits for the sounds of its letters (USER 2026-12-22, `literacySteps.ts`).
-  'first-letter': 'play-leave-some',
-  'finish-the-word': 'play-toy-map',
   // The literacy ladder (USER 2026-12-22): one small new thing a session. Age 4: twelve capital letters by name, first rhymes.
   'letter-names-sat': 'play-ladder-up',
   'letter-names-ipn': 'play-fuel-the-rocket',
@@ -62,44 +58,48 @@ export const SESSION_NEW: Record<string, string> = {
   'letter-names-mdc': 'play-give-the-same',
   'finish-the-rhyme': 'play-cup-shuffle',
   'letter-names-keh': 'play-puppy-needs',
-  // Ready for kindergarten: the other letters, small letters that look like the big ones, then the first sounds.
+  // Ready for kindergarten: the other letters, each small letter before anything prints it, then sounds one small set
+  // at a time, and the word ladder's two preschool rungs (USER 2026-12-21) once the sounds of their letters are known.
   'partners-look-alikes': 'play-number-doors',
   'letter-names-rgo': 'play-build-the-house',
   'letter-names-ulf': 'play-day-or-night',
   'partners-look-alikes-2': 'play-tree-through-the-year',
-  'letter-names-bjw': 'play-what-is-missing',
-  'letter-names-vyz': 'play-switch-the-rule',
-  'letter-names-xqs': 'play-bear-board',
-  'letter-sounds-sat': 'play-shape-hunt',
-  'first-sound-hold': 'play-alive-or-not',
-  'partners-small-tfijy': 'play-fill-five-seats',
-  'say-the-names-satip': 'play-little-shop',
-  'letter-sounds-ipn': 'play-number-train',
+  'letter-names-bjw': 'play-show-fingers',
+  'partners-small-tfijy': 'play-what-is-missing',
+  'trace-round': 'play-what-is-missing',
+  'letter-names-vyz': 'play-bear-board',
+  'let-go-the-odd-one': 'play-shape-hunt',
+  'partners-small-mnhl': 'play-alive-or-not',
+  'first-sound-hold': 'play-fill-five-seats',
+  'letter-names-xqs': 'play-number-train',
+  'partners-small-aerdg': 'play-count-out-loud',
   'drive-a-word-away': 'play-count-out-loud',
-  'letter-sounds-mdc': 'play-copy-the-tower',
-  'trace-straight': 'play-count-out-loud',
-  'word-in-two-pieces': 'play-how-it-grows',
-  'say-the-sounds-satip': 'play-follow-the-arrows',
+  'say-the-names-satip': 'play-copy-the-tower',
+  'letter-sounds-sat': 'play-leave-some',
+  'word-in-two-pieces': 'play-leave-some',
+  'letter-sounds-ipn': 'play-follow-the-arrows',
   'abc-a-to-g': 'play-five-senses',
-  'let-go-the-odd-one': 'play-party-flags',
-  'trace-round': 'play-domino-match',
-  // Kindergarten: sounds pulled apart and joined, and the letter strokes one kind at a time.
+  'letter-sounds-mdc': 'play-bear-senses',
+  'say-the-sounds-satip': 'play-birthday-candles',
+  'first-letter': 'play-party-flags',
+  'finish-the-word': 'play-toy-map',
+  // Kindergarten: sounds pulled apart and joined, the letter strokes one kind at a time, and every letter sound and pair
+  // (All-Letter Post, Case Jars) once each has had its small set.
   'first-sound-quick': 'play-letter-sounds-keh',
+  'rhyme-house': 'play-say-the-sounds-nmdch',
   'two-sounds-one-word': 'play-letter-sounds-rgo',
-  'trace-humps': 'play-partners-small-mnhl',
+  'trace-humps': 'play-partners-tricky-bdpq',
   'three-sounds-one-word': 'play-say-the-names-nmdck',
-  'rhyme-house': 'play-say-the-sounds-erogk',
-  'last-sound': 'play-read-short-a',
+  'last-sound': 'play-slide-and-read',
+  'middle-sound': 'play-sight-words-i-see-the',
   'trace-slants': 'play-letter-sounds-ulf',
-  'middle-sound': 'play-partners-small-aerdg',
-  'abc-o-to-u': 'play-say-the-names-ehrgo',
+  'abc-o-to-u': 'play-read-short-i',
   'count-the-sounds': 'play-read-short-o',
   'trace-tails': 'play-say-the-sounds-ulfbj',
-  'letter-post': 'play-say-the-names-ulfbj',
+  'letter-post': 'play-read-short-e',
   'abc-v-to-z': 'play-letter-sounds-vyz',
   'drive-a-sound-away': 'play-sight-words-can-we-like',
   'trace-curves': 'play-say-the-sounds-wvyzn',
-  // All-Letter Post and Case Jars (12-21): every letter sound, every pair, once each has had its small set.
   'all-letter-post': 'play-say-the-names-wvyzx',
   'case-jars': 'play-sight-words-is-it-in',
   // Two canvases from the Opus specs (12-22): one more and one fewer out of sight, and who does what by word order.
