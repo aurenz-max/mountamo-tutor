@@ -104,6 +104,8 @@ export default function MyProgressPanel({ studentId, onBack }: MyProgressPanelPr
       <PlayNotes key={`pn-${studentId}`} studentId={String(studentId)} show={5} heading="Play notes" />
       {/* ── Letter sounds: per-child tallies below the subskill (service/componentMastery) ── */}
       <ComponentMasteryGrid key={`cm-${studentId}`} studentId={studentId} kind="letter_sound" />
+      <ComponentMasteryGrid key={`cm-lp-${studentId}`} studentId={studentId} kind="letter_sound_pick" />
+      <ComponentMasteryGrid key={`cm-ln-${studentId}`} studentId={studentId} kind="letter_name" />
       <ComponentMasteryGrid key={`cm-sp-${studentId}`} studentId={studentId} kind="spelling" />
       {/* ── What you know — two-layer learner model, stored state (shadow preview) ── */}
       <LearnerModelSection key={`lm-${studentId}`} studentId={studentId} />
