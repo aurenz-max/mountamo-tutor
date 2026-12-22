@@ -22,7 +22,7 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
-from google import genai
+from app.services.genai_client import ai_client, on_openai
 from google.genai import types
 import numpy as np
 
@@ -34,6 +34,13 @@ from app.services.graph_analysis import GraphAnalysisEngine
 logger = logging.getLogger(__name__)
 
 EMBEDDING_MODEL = "gemini-embedding-2-preview"
+
+
+def _similarity_floor(level: str) -> float:
+    """OpenAI's embeddings score the same texts lower. On the Kindergarten math skills, 0.50 keeps 55 of 56 same-unit pairs and the
+    0.05 lower cross-unit floor passes 81 of 244 (2026-12-22)."""
+    return {"skill": 0.50, "subskill": 0.45}[level] if on_openai() else {"skill": 0.70, "subskill": 0.60}[level]
+
 LLM_MODEL = "gemini-flash-latest"
 LLM_MODEL_LITE = "gemini-3.1-flash-lite-preview"
 
@@ -129,7 +136,7 @@ class SuggestionEngine:
     """Generates edge suggestions using hierarchical embedding search + Gemini."""
 
     def __init__(self, firestore_client: Optional[Any] = None):
-        self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.client = ai_client()
         self.analysis = GraphAnalysisEngine()
         self.checkpoint = PipelineCheckpoint(firestore_client)
 
@@ -345,13 +352,15 @@ class SuggestionEngine:
         self,
         skill_nodes: List[Dict],
         skill_to_subskills: Dict[str, List[Dict]],
-        similarity_threshold: float = 0.70,
+        similarity_threshold: Optional[float] = None,
     ) -> List[Tuple[Dict, Dict, float]]:
         """Embed skills with hierarchy context, find similar pairs.
 
         25 skills → 300 pairs. Cheap and fast.
         Returns [(skill_a, skill_b, similarity), ...].
         """
+        if similarity_threshold is None:
+            similarity_threshold = _similarity_floor("skill")
         if len(skill_nodes) < 2:
             return []
 
@@ -525,7 +534,7 @@ Accept if there is a real pedagogical connection (shared concepts, progressive d
         approved_skill_pairs: List[Tuple[Dict, Dict, str]],
         skill_to_subskills: Dict[str, List[Dict]],
         existing_pairs: set,
-        similarity_threshold: float = 0.60,
+        similarity_threshold: Optional[float] = None,
         max_per_skill_pair: int = 5,
     ) -> List[Dict]:
         """For each approved skill pair, embed their subskills and find best matches.
@@ -534,6 +543,8 @@ Accept if there is a real pedagogical connection (shared concepts, progressive d
         30 approved skill pairs × ~40 pairs each = ~1200 total — still tractable.
         We only keep the top N per skill pair.
         """
+        if similarity_threshold is None:
+            similarity_threshold = _similarity_floor("subskill")
         all_candidates: List[Dict] = []
 
         # Collect all unique subskills we need to embed

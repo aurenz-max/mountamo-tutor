@@ -19,6 +19,9 @@ export const openaiModels = () => ({
   // On 18 lesson activities checked for mistakes this matched gpt-6.1-terra (17 defects against 16) at about a fifth of the price
   // (2026-12-22). At low effort it made 23.
   smart: process.env.LUMINA_OPENAI_SMART || 'gpt-6-luna:medium',
+  /** Writes canvas programs. Luna's were cheaper but one of three failed and two gave the answer away or drew the scale wrong;
+   *  Terra's three all passed for 2 to 5 cents each (2026-12-22). */
+  author: process.env.LUMINA_OPENAI_AUTHOR || 'gpt-6.1-terra',
   /** The one Responses model that takes sound. */
   hear: process.env.LUMINA_OPENAI_HEAR || 'gpt-6.3-astra',
   image: process.env.LUMINA_OPENAI_IMAGE || 'gpt-image-2.6-flare',
@@ -62,9 +65,9 @@ const parts = (contents: unknown) => toContents(contents).flatMap(c => c.parts ?
 const SOUND = /^audio\/(x-)?(wav|wave|mpeg|mp3)\b/;
 const hasSound = (p: GenerateContentParameters) => parts(p.contents).some(x => SOUND.test(x.inlineData?.mimeType ?? ''));
 
-/** Why this call cannot run on OpenAI, or null. Google Maps, Gemini's code runner and files that are not text, pictures or WAV/MP3 sound stay. */
+/** Why this call cannot run on OpenAI, or null. Google Maps and files that are not text, pictures or WAV/MP3 sound stay. */
 export function unsupported(p: GenerateContentParameters): string | null {
-  const tool = (p.config?.tools ?? []).find(t => !('functionDeclarations' in (t as Json)));
+  const tool = (p.config?.tools ?? []).find(t => !('functionDeclarations' in (t as Json)) && !('codeExecution' in (t as Json)));
   if (tool) return `the ${Object.keys(tool)[0]} tool`;
   for (const part of parts(p.contents)) {
     if (part.fileData) return 'a file reference';
@@ -112,7 +115,7 @@ export function buildRequest(p: GenerateContentParameters): Built {
   const config = p.config ?? {};
   const names = openaiModels();
   const fast = /lite/.test(p.model);
-  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : names.smart).split(':');
+  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : /hydrogen|-pro/.test(p.model) ? names.author : names.smart).split(':');
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // The light tier runs without reasoning, the smart tier starts at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).
@@ -133,6 +136,10 @@ export function buildRequest(p: GenerateContentParameters): Built {
   } else if (json) {
     // JSON mode cannot return a bare list, so a schema-less call is asked in words and its fence is removed.
     instructions = [instructions, 'Reply with valid JSON only: no code fence and no other words.'].filter(Boolean).join('\n\n');
+  }
+  if ((config.tools ?? []).some(t => 'codeExecution' in (t as Json))) {
+    // OpenAI's code tool costs 3 cents a session, more than the whole worked example. Reasoning does this arithmetic.
+    instructions = [instructions, 'There is no code tool here. Work out and check every calculation yourself before you write it.'].filter(Boolean).join('\n\n');
   }
   if (instructions) body.instructions = instructions;
   const declarations = (config.tools ?? []).flatMap(t => ((t as Json).functionDeclarations ?? []) as Json[]);

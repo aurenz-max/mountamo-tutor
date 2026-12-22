@@ -22,7 +22,7 @@ import uuid
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai import types
 
 from app.core.config import settings
@@ -94,7 +94,7 @@ class ScopedSuggestionService:
     ):
         self.edges = edge_manager
         self.firestore = firestore_client
-        self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.client = ai_client()
 
     # ------------------------------------------------------------------ #
     #  suggest_edges — scoped multi-skill suggestion
