@@ -1,0 +1,24 @@
+{
+ "id": "cookie",
+ "words": [
+  "cookie",
+  "chocolate chip cookie"
+ ],
+ "emoji": [
+  "🍪"
+ ],
+ "kind": "food",
+ "subject": "a round chocolate chip cookie",
+ "about": "A small sweet cake baked flat and round.",
+ "shows": [
+  "food",
+  "baking",
+  "circle",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is round and sweet with chocolate chips",
+  "stand_in": "🍪"
+ }
+}

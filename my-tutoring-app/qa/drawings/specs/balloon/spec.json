@@ -1,0 +1,24 @@
+{
+ "id": "balloon",
+ "words": [
+  "balloon"
+ ],
+ "emoji": [
+  "🎈"
+ ],
+ "kind": "toy",
+ "subject": "a shiny red balloon on a string",
+ "about": "A thin rubber bag full of air or gas. It can float.",
+ "shows": [
+  "parties",
+  "air",
+  "letter B",
+  "red"
+ ],
+ "moves": "it floats up and down",
+ "lesson": {
+  "category": "toys",
+  "clue": "it is full of air and can pop",
+  "stand_in": "🎈"
+ }
+}

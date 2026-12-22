@@ -1,116 +1,98 @@
 function Display({ params, lumina }) {
-  // Preschool. A steam train with one car missing, and two loose cars on the siding. The child drags a car into the gap.
-  // Whichever car goes in, it couples and the cars hop in turn behind the engine, one kind high and the other low, each
-  // with a puff of its own colour: the pattern, or the break in it, can be seen. It can be swapped until Check.
+  // Preschool. A rail yard (the drawn scene `rail-yard`): a train with one car missing, and two loose cars on the near
+  // track. The child drags a car into the empty place. Whichever car goes in, it couples and the pull runs down the train
+  // from the engine back: each car is tugged in turn, its light comes on in its own colour and it sounds one of two
+  // notes, one for each kind. So the pattern, or the break in it, can be seen and heard. It can be swapped until it is right.
   // params.cars: the train from the engine back, with '?' at the gap. params.siding: the two loose cars.
-  // Kinds: 'red', 'blue', 'yellow', 'green', 'coal', 'logs'. It runs through the kit's Art.Scene (a meadow by day); every
-  // car put down lands in a puff of dust, wherever it goes.
-  const W = 680, H = 448, RAIL = 238, SIDE = 400, CW = 94, PITCH = 99, EW = 156;
-  const COLOUR = { red: '#dc2626', blue: '#2563eb', yellow: '#facc15', green: '#16a34a', coal: '#44403c', logs: '#a9713f' };
+  // Kinds: 'red', 'blue', 'yellow', 'green', 'coal', 'logs'.
+  const W = 680, H = 400, BEAT = 420, NEAR = 16;
+  const LIGHT = { red: '#f87171', blue: '#60a5fa', yellow: '#fde047', green: '#4ade80', coal: '#cbd5e1', logs: '#e2a868' };
   const NAMES = { red: 'red car', blue: 'blue car', yellow: 'yellow car', green: 'green car', coal: 'coal car', logs: 'log car' };
   const cars = (Array.isArray(params.cars) && params.cars.includes('?') ? params.cars : ['red', 'blue', 'red', '?']).slice(0, 5);
-  const siding = (Array.isArray(params.siding) ? params.siding : ['red', 'blue']).filter(k => COLOUR[k]).slice(0, 2);
+  const siding = (Array.isArray(params.siding) ? params.siding : ['red', 'blue']).filter(k => LIGHT[k]).slice(0, 2);
   const gap = cars.indexOf('?'), wanted = cars[gap >= 2 ? gap - 2 : gap + 2], first = cars.find(k => k !== '?');
   const [on, setOn] = useState(null);
   const [drag, setDrag] = useState(null);
-  const [go, setGo] = useState(null); // performance time the last car coupled
-  const [now, setNow] = useState(0);
-  const [land, setLand] = useState({ n: 0, x: 0, y: 0 });
-  const svgRef = useRef(null), BEAT = 400, RUN = cars.length * BEAT + 1500;
+  const [beat, setBeat] = useState(null); // the car the pull has reached, -1 as the loose car couples
+  const [tug, setTug] = useState(0);
+  const [settled, setSettled] = useState(false); // the pull has reached the last car
+  const svgRef = useRef(null), stop = useRef(() => {});
+  const placeRef = useRef(null);
 
   useEffect(() => {
-    lumina.goal(on === wanted);
+    lumina.goal(settled && on === wanted);
     lumina.scene({ trainFromTheEngineBack: cars.map(k => (k === '?' ? (on ? NAMES[on] : 'an empty place') : NAMES[k])), carsOnTheSiding: siding.filter(k => k !== on).map(k => NAMES[k]) });
-  }, [on]);
-  useEffect(() => {
-    if (go === null) return;
-    let id;
-    const tick = () => { const t = performance.now(); setNow(t); if (t - go < RUN) id = requestAnimationFrame(tick); else setGo(null); };
-    id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
-  }, [go]);
+  }, [on, settled]);
+  useEffect(() => () => stop.current(), []);
 
-  const X0 = (W - EW - cars.length * PITCH) / 2 + 2, carX = i => X0 + EW + i * PITCH, t = go === null ? -1 : now - go;
-  const home = k => ({ x: W / 2 + (siding.indexOf(k) - 0.5) * 210 - CW / 2, y: SIDE });
-  const point = e => svgPoint(svgRef.current, e);
-  const grab = (k, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ k, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
-  const onMove = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };
-  const onUp = e => {
+  const kindAt = (i, put) => (cars[i] === '?' ? put : cars[i]);
+  const pull = put => {
+    stop.current(); setSettled(false);
+    const t0 = performance.now(), wait = 260;
+    let id, last = -2;
+    const tick = () => {
+      const t = performance.now() - t0 - wait, i = Math.floor(t / BEAT);
+      if (i !== last && i < cars.length) { last = i; setBeat(i); if (i < 0) playSound('pop'); else playNote(kindAt(i, put) === first ? 'C4' : 'G4', { voice: 'xylophone' }); }
+      setTug(t < 0 ? 0 : Math.sin(Math.min(1, (t % BEAT) / 260) * Math.PI));
+      if (t < cars.length * BEAT) id = requestAnimationFrame(tick);
+      else { setBeat(null); setTug(0); setSettled(true); }
+    };
+    id = requestAnimationFrame(tick);
+    stop.current = () => { cancelAnimationFrame(id); setBeat(null); setTug(0); };
+  };
+
+  // The train stands with its middle in the middle of the stage. Metres: the engine is 13 long, a car 9.
+  const LONG = 13 + 9 * cars.length, X0 = -LONG / 2, engineX = X0 + 6.6, carX = i => X0 + 17.5 + 9 * i;
+  const home = k => (siding.indexOf(k) - 0.5) * 17 - 3.5;
+  const SCALE = Math.min(14, 640 / LONG), wide = SCALE / 25 * 3240; // stage units to a metre along the track
+  const box = { x: W / 2 - 0.503 * wide, y: 210 - 0.1244 * wide, w: wide };
+
+  const point = e => svgPoint(svgRef.current.ownerSVGElement || svgRef.current, e);
+  const grab = (k, e) => { if (drag) return; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); const p = point(e); setDrag({ k, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
+  const move = e => { if (!drag || e.pointerId !== drag.finger) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };
+  const drop = e => {
     if (!drag || e.pointerId !== drag.finger) return;
-    const p = point(e), k = drag.k;
+    const p = point(e), k = drag.k, g = placeRef.current(carX(gap), 0, 2);
     setDrag(null);
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 12) return;
-    setLand(l => ({ n: l.n + 1, x: p.x, y: p.y < 292 && Math.abs(p.x - carX(gap) - CW / 2) < 130 ? RAIL : on === k ? SIDE : p.y + 36 }));
-    if (p.y < 292 && Math.abs(p.x - carX(gap) - CW / 2) < 130) { setOn(k); const n = performance.now(); setNow(n); setGo(n); }
-    else if (on === k) { setOn(null); setGo(null); }
+    // A near miss couples too.
+    if (Math.abs(p.x - g.x) < 95 && Math.abs(p.y - g.y) < 72) { setOn(k); pull(k); }
+    else { playSound('tap'); if (on === k) { stop.current(); setOn(null); setSettled(false); } }
   };
 
-  const dark = '#1c1917';
-  const slab = (x, y, w, h, fill, rx = 2) => <g><path d={`M ${x + rx} ${y} l 7 -6 h ${w - rx} l -7 6 Z`} fill={fill} /><path d={`M ${x + rx} ${y} l 7 -6 h ${w - rx} l -7 6 Z`} fill="#fff" opacity="0.4" /><path d={`M ${x + w} ${y} l 7 -6 v ${h - rx} l -7 6 Z`} fill={fill} /><path d={`M ${x + w} ${y} l 7 -6 v ${h - rx} l -7 6 Z`} fill="#000" opacity="0.4" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={fill} /><rect x={x} y={y} width={w} height={h} rx={rx} fill="url(#ntShade)" stroke={dark} strokeOpacity="0.55" strokeWidth="1.3" /></g>;
-  const wheel = (x, r, rot, c = '#b91c1c') => <g transform={`translate(${x} ${-r})`}><circle r={r} fill="#27272a" stroke="#a1a1aa" strokeWidth="2" /><g transform={`rotate(${rot})`}>{[0, 45, 90, 135].map(a => <rect key={a} x={-r * 0.8} y="-1.6" width={r * 1.6} height="3.2" fill={c} transform={`rotate(${a})`} />)}</g><circle r={r * 0.72} fill="none" stroke={c} strokeWidth="2.5" /><circle r={r * 0.26} fill="#fbbf24" stroke={dark} /></g>;
-  const roll = t >= 0 ? t * 0.1 : 0;
-  // One car, 94 wide, on the rail at y = 0.
-  const car = k => <g>
-    <ellipse cx={CW / 2} cy="2" rx="50" ry="6" fill="#000" opacity="0.3" /><rect x="-4" y="-20" width={CW + 8} height="5" rx="2" fill="#3f3f46" />{slab(2, -26, CW - 6, 9, '#3f3f46')}
-    {COLOUR[k] && k !== 'coal' && k !== 'logs' && <g>{slab(2, -72, CW - 6, 46, COLOUR[k], 4)}<rect x="8" y="-64" width={CW - 18} height="30" rx="3" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="3" />{[8, 30, 52, 74].map(x => <circle key={x} cx={x + 4} cy="-30" r="1.8" fill="#000" opacity="0.4" />)}<path d={`M ${CW / 2} -62 l 4 9 l 10 1 l -7.500 6.500 l 2.500 9.500 l -9 -5 l -9 5 l 2.500 -9.500 l -7.500 -6.500 l 10 -1 Z`} fill="#fff" opacity="0.85" /></g>}
-    {k === 'coal' && <g><path d="M 6 -62 Q 18 -88 34 -78 Q 50 -96 62 -80 Q 82 -84 88 -62 Z" fill="#1c1917" /><g fill="#44403c">{[[18, -70], [32, -74], [48, -80], [62, -72], [76, -70], [42, -67]].map(([x, y]) => <path key={x} d={`M ${x - 6} ${y + 4} l 3 -8 l 7 -1 l 4 7 l -5 5 Z`} />)}</g>{[[20, -73], [50, -83], [70, -76]].map(([x, y]) => <path key={x} d={`M ${x} ${y} l 5 -2`} stroke="#d6d3d1" strokeWidth="2" />)}{slab(2, -64, CW - 6, 38, '#78716c', 3)}{[14, 34, 54, 74].map(x => <rect key={x} x={x} y="-63" width="4" height="36" fill="#000" opacity="0.2" />)}</g>}
-    {k === 'logs' && <g>{[[-38, 0], [-38, 1], [-58, 0.5]].map(([y, u], i) => <g key={i}><rect x="6" y={y - 11 + (i === 1 ? 0 : 0)} width="78" height="20" rx="8" fill="#8a5227" /><rect x="6" y={y - 11} width="78" height="20" rx="8" fill="url(#ntBark)" stroke="#3f2110" strokeWidth="1.5" /><ellipse cx="84" cy={y - 1} rx="7" ry="10" fill="#e6b877" stroke="#5c3417" strokeWidth="2" /><ellipse cx="84" cy={y - 1} rx="3" ry="5" fill="none" stroke="#a9713f" strokeWidth="1.5" /><path d={`M 18 ${y - 4} q 10 -4 20 0 M 46 ${y + 2} q 10 -3 18 0`} stroke="#4a2812" strokeWidth="2" fill="none" /></g>)}{[10, 72].map(x => <rect key={x} x={x} y="-80" width="6" height="58" rx="2" fill="#78716c" stroke={dark} strokeOpacity="0.5" />)}</g>}
-    {[22, CW - 24].map(x => <g key={x}>{wheel(x, 13, roll, '#71717a')}</g>)}
-  </g>;
-  // The engine, 156 wide, facing left: smokebox and lamp in front, boiler, dome, cab and a bear at the window.
-  const engine = <g>
-    <ellipse cx="78" cy="2" rx="84" ry="8" fill="#000" opacity="0.32" /><path d="M 2 -4 L 20 -30 H 30 V -4 Z" fill="#b91c1c" stroke={dark} strokeWidth="1.5" /><path d="M 8 -6 L 22 -28 M 15 -6 L 25 -28 M 22 -6 L 28 -24" stroke="#fca5a5" strokeWidth="2" />
-    {slab(18, -34, 130, 12, '#b91c1c')}
-    <rect x="22" y="-82" width="82" height="48" rx="10" fill="#15803d" /><rect x="22" y="-82" width="82" height="48" rx="10" fill="url(#ntBoiler)" stroke={dark} strokeOpacity="0.6" strokeWidth="1.5" />{[50, 76].map(x => <rect key={x} x={x} y="-82" width="5" height="48" fill="#fbbf24" />)}
-    <rect x="14" y="-80" width="20" height="44" rx="6" fill="#27272a" /><rect x="14" y="-80" width="20" height="44" rx="6" fill="url(#ntBoiler)" /><circle cx="15" cy="-70" r="18" fill="url(#ntGlow)" /><circle cx="13" cy="-70" r="7" fill="#fef9c3" stroke="#a16207" strokeWidth="2.5" />
-    <path d="M 26 -80 L 24 -104 L 18 -114 H 50 L 44 -104 L 42 -80 Z" fill="#27272a" /><path d="M 26 -80 L 24 -104 L 18 -114 H 50 L 44 -104 L 42 -80 Z" fill="url(#ntSide)" stroke={dark} /><rect x="16" y="-118" width="36" height="6" rx="3" fill="#fbbf24" stroke={dark} strokeOpacity="0.6" />
-    <path d="M 60 -82 V -90 Q 60 -100 70 -100 Q 80 -100 80 -90 V -82 Z" fill="#fbbf24" stroke="#854d0e" strokeWidth="1.5" /><ellipse cx="66" cy="-93" rx="3" ry="5" fill="#fff" opacity="0.7" />
-    <path d="M 88 -84 q 2 -14 8 -14 q 6 0 8 14 Z" fill="#fbbf24" stroke="#854d0e" strokeWidth="1.5" />
-    {slab(100, -104, 46, 72, '#15803d', 3)}<rect x="108" y="-96" width="30" height="30" rx="3" fill="#e0f2fe" stroke="#fbbf24" strokeWidth="3" /><text x="123" y="-79" fontSize="26" textAnchor="middle" dominantBaseline="middle">🐻</text><path d="M 92 -104 Q 124 -126 158 -106 L 156 -100 H 94 Z" fill="#b91c1c" stroke={dark} strokeWidth="1.5" /><path d="M 98 -106 Q 124 -121 150 -108" stroke="#fecaca" strokeWidth="2.5" fill="none" opacity="0.7" />
-    <rect x="148" y="-20" width="12" height="5" fill="#3f3f46" />
-    {wheel(34, 13, roll)}{wheel(74, 21, roll)}{wheel(120, 21, roll)}{(() => { const a = roll * Math.PI / 180, dx = Math.cos(a) * 11, dy = Math.sin(a) * 11; return <g><rect x={70 + dx} y={-25 + dy} width="56" height="7" rx="3" fill="#d4d4d8" stroke={dark} />{[74, 120].map(x => <circle key={x} cx={x + dx} cy={-21.5 + dy} r="4" fill="#71717a" stroke={dark} />)}</g>; })()}
-  </g>;
-  const track = (x1, x2, y) => <g><path d={`M ${x1} ${y + 18} L ${x1 + 8} ${y + 2} H ${x2 - 8} L ${x2} ${y + 18} Z`} fill="#6b625a" />{Array.from({ length: Math.floor((x2 - x1) / 24) }, (_, i) => <g key={i}><rect x={x1 + 6 + i * 24} y={y + 5} width="13" height="7" rx="1" fill="#5b3a1c" /><rect x={x1 + 6 + i * 24} y={y + 4} width="13" height="2" fill="#9a6a3c" /></g>)}<rect x={x1} y={y} width={x2 - x1} height="5" fill="#52525b" /><rect x={x1} y={y - 1} width={x2 - x1} height="2" fill="#f4f4f5" /></g>;
-  const hopY = i => { const u = (t - 200 - i * BEAT) / BEAT; return u > 0 && u < 1 ? -Math.sin(u * Math.PI) * ((cars[i] === '?' ? on : cars[i]) === first ? 30 : 9) : 0; };
-  const jolt = t >= 0 && t < 260 ? Math.sin(t / 260 * Math.PI) * 6 : 0;
-  const looseEl = k => {
-    const held = drag && drag.k === k, placed = on === k && !held, p = held ? { x: drag.x - CW / 2, y: drag.y + 36 } : placed ? { x: carX(gap) - jolt, y: RAIL + hopY(gap) } : home(k);
-    return <g key={k} id={'car-' + k} onPointerDown={e => grab(k, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held || (placed && t > 250) ? 'none' : 'transform .25s ease-out' }}>
-      <rect x="-12" y="-92" width={CW + 24} height="104" fill="transparent" />{car(k)}
-    </g>;
-  };
+  const back = i => (beat === i ? tug * 0.55 : 0);
+  const layers = { yard: { use: 'yard' }, engine: { use: 'engine', at: [engineX - (beat === 0 ? tug * 0.5 : 0), 0], z: 20 } };
+  cars.forEach((k, i) => { if (k !== '?') layers['train-' + i] = { use: 'car-' + k, at: [carX(i) - back(i), 0], time: back(i) * 0.2, z: 19 - i }; });
+  siding.forEach(k => {
+    const held = drag && drag.k === k, inTrain = on === k;
+    layers['loose-' + k] = { use: 'car-' + k, at: inTrain ? [carX(gap) - back(gap), 0] : [home(k), NEAR], time: inTrain ? back(gap) * 0.2 : 0, z: held ? 40 : inTrain ? 19 - gap : 30,
+      ...(held ? { dx: drag.x - drag.x0, dy: drag.y - drag.y0 } : { ms: beat === null || beat < 0 ? 240 : 0, ease: 'ease-out' }) };
+  });
+
+  const poly = pts => pts.map(p => `${p.x},${p.y}`).join(' ');
   return (
     <Panel>
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}
-        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs>
-          <linearGradient id="ntShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.38" /></linearGradient>
-          <linearGradient id="ntBoiler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.2" /><stop offset="0.22" stopColor="#fff" stopOpacity="0.55" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></linearGradient>
-          <linearGradient id="ntBark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient>
-          <linearGradient id="ntSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></linearGradient>
-          <radialGradient id="ntGlow"><stop offset="0" stopColor="#fef9c3" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
-          <style>{`.ntPuff{animation:ntPuff 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ntPuff{0%{transform:scale(.4);opacity:.85}100%{transform:translate(34px,-54px) scale(2);opacity:0}}`}</style>
-        </defs>
-        <Art.Scene w={W} h={H} place="meadow" ground={RAIL - 16} decor={false} front>
-        <g style={{ pointerEvents: 'none' }}>
-          {[[24, 0.42], [58, 0.32], [656, 0.4]].map(([x, k]) => <Art.Tree key={x} x={x} y={RAIL - 14} s={k} kind="pine" />)}
-          <path d={`M 0 ${RAIL + 46} H ${W}`} stroke="#fdf6e3" strokeWidth="5" opacity="0.85" />{Array.from({ length: 23 }, (_, i) => <rect key={i} x={i * 30 + 6} y={RAIL + 34} width="7" height="30" rx="2" fill="#fdf6e3" stroke="#a8a29e" strokeWidth="0.8" />)}
-          {Array.from({ length: 18 }, (_, i) => <g key={i} transform={`translate(${(i * 113 + 20) % W} ${RAIL + 78 + (i * 37) % 34})`}><path d="M 0 0 v 8" stroke="#3f6212" strokeWidth="2" /><circle r="3.5" fill={['#f472b6', '#fde047', '#fff'][i % 3]} /></g>)}
-          {track(0, W, RAIL)}{track(110, W - 110, SIDE)}
-          {[110, W - 118].map(x => <g key={x}><rect x={x} y={SIDE - 30} width="10" height="36" rx="2" fill="#7c2d12" /><rect x={x - 6} y={SIDE - 30} width="22" height="11" rx="3" fill="#dc2626" stroke="#7f1d1d" /></g>)}
-        </g>
-        <g style={{ pointerEvents: 'none' }}>
-          {[0, 1, 2].map(k => <circle key={k} className="ntPuff" style={{ animationDelay: `${k * -0.87}s` }} cx={X0 + 34} cy={RAIL - 124} r="9" fill="#fff" opacity="0.8" />)}
-          <g transform={`translate(${X0 - jolt * 0.4} ${RAIL})`}>{engine}</g>
-          {cars.map((k, i) => k === '?' ? null : <g key={i} transform={`translate(${carX(i) - (i > gap && on ? 0 : jolt * 0.6)} ${RAIL + hopY(i)})`}>{car(k)}</g>)}
-          {t >= 0 && cars.map((k, i) => { const kind = k === '?' ? on : k, u = (t - 200 - i * BEAT) / BEAT; if (u < 0 || !kind) return null; const s = Math.min(1, u), fade = Math.max(0, Math.min(1, (RUN - t) / 500)); return <g key={'p' + i} opacity={fade} transform={`translate(${carX(i) + CW / 2} ${RAIL - 84 - 46 * s}) scale(${0.3 + 0.7 * s})`}><circle cx="-13" cy="4" r="14" fill={COLOUR[kind]} /><circle cx="13" cy="4" r="14" fill={COLOUR[kind]} /><circle cy="-6" r="18" fill={COLOUR[kind]} /><circle cx="-6" cy="-12" r="6" fill="#fff" opacity="0.5" /></g>; })}
-        </g>
-        <g id="gap" style={{ pointerEvents: 'none' }}><rect x={carX(gap)} y={RAIL - 78} width={CW} height="76" rx="10" fill={on ? 'transparent' : '#fff'} fillOpacity="0.22" stroke={on ? 'transparent' : '#334155'} strokeWidth="3.5" strokeDasharray="10 8" /></g>
-        {siding.filter(k => !(drag && drag.k === k)).map(looseEl)}
-        {drag && looseEl(drag.k)}
-        <Art.Burst x={land.x} y={land.y} kind="dust" play={land.n} />
-        </Art.Scene>
-      </svg>
+      <DrawnScene scene="rail-yard" w={W} h={H} box={box} layers={layers}>
+        {place => {
+          placeRef.current = place;
+          const G = carX(gap), g = place(G, 0, 2), at = (x, z, y) => place(G + x, z, y);
+          return <g ref={svgRef} style={{ touchAction: 'none' }}>
+            <g id="gap" style={{ pointerEvents: 'none' }}>
+              <rect x={g.x - 40} y={g.y - 30} width="80" height="60" fill="transparent" />
+              {!on && <g fill="#93c5fd" fillOpacity="0.16" stroke="#bfdbfe" strokeWidth="2.5" strokeDasharray="7 6" strokeLinejoin="round">
+                <polygon points={poly([at(-4, 1.4, 0.6), at(4, 1.4, 0.6), at(4, 1.4, 3.9), at(-4, 1.4, 3.9)])} />
+                <polygon points={poly([at(-4, 1.4, 3.9), at(4, 1.4, 3.9), at(4, -1.4, 3.9), at(-4, -1.4, 3.9)])} />
+                <polygon points={poly([at(-4, 1.4, 0.6), at(-4, -1.4, 0.6), at(-4, -1.4, 3.9), at(-4, 1.4, 3.9)])} />
+              </g>}
+            </g>
+            {cars.map((_, i) => { const kind = kindAt(i, on); if (beat === null || i > beat || !kind) return null; const a = place(carX(i) - 3.7, 2.5, 0), b = place(carX(i) + 3.7, 2.5, 0);
+              return <g key={i} stroke={LIGHT[kind]} strokeLinecap="round" style={{ pointerEvents: 'none' }}><path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} strokeWidth="14" opacity="0.3" /><path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} strokeWidth="6" /></g>; })}
+            {siding.map(k => { const c = on === k ? place(G, 0, 2) : place(home(k), NEAR, 2), held = drag && drag.k === k, dx = held ? drag.x - drag.x0 : 0, dy = held ? drag.y - drag.y0 : 0;
+              return <g key={k} id={'car-' + k} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(k, e)} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}>
+                <rect x={c.x + dx - 66} y={c.y + dy - 42} width="132" height="84" fill="transparent" /></g>; })}
+          </g>;
+        }}
+      </DrawnScene>
     </Panel>
   );
 }

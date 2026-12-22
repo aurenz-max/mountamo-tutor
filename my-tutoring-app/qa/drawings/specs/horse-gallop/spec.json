@@ -1,0 +1,24 @@
+{
+ "id": "horse-gallop",
+ "kind": "animal",
+ "words": [
+  "gallop",
+  "galloping horse"
+ ],
+ "emoji": [],
+ "subject": "a bay horse galloping, with its mane and tail blown back",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is how a horse runs when it goes as fast as it can",
+  "stand_in": "🐎"
+ },
+ "about": "The fastest way a horse runs. The back feet land, then the front feet, then all four are off the ground at once, folded under the body.",
+ "shows": [
+  "how animals move",
+  "fast and slow",
+  "running",
+  "mammals",
+  "farm animals"
+ ],
+ "moves": "It gallops on the spot, and once in each stride all four feet are in the air."
+}

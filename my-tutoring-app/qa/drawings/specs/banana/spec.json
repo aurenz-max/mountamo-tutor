@@ -1,0 +1,23 @@
+{
+ "id": "banana",
+ "words": [
+  "banana"
+ ],
+ "emoji": [
+  "🍌"
+ ],
+ "kind": "food",
+ "subject": "one ripe yellow banana",
+ "about": "A long yellow fruit. You peel it before you eat it.",
+ "shows": [
+  "fruit",
+  "food",
+  "letter B",
+  "yellow"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "you peel this long yellow fruit",
+  "stand_in": "🍌"
+ }
+}

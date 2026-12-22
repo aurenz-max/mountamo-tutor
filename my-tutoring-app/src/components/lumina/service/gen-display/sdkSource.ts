@@ -751,6 +751,51 @@ function useHold(opts) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Drawn scenes (12-22): machines drawn as SVG in 3D with real light and shadow (qa/drawings/scenes/<name>), in layers
+// that share one camera. The program says what moment of its movement each layer shows, which parts are there and where
+// the layer stands; the child's own things (cards, places to tap) go on top as SVG children.
+// ---------------------------------------------------------------------------------------------------------------
+const lxDrawn = {};
+function DrawnLayer({ svg, seconds, state }) {
+  const host = React.useRef(null), parts = React.useRef(null), clocks = React.useRef([]);
+  React.useLayoutEffect(() => {
+    // A shadow tree per layer, so the styles and ids of two drawings cannot meet.
+    const root = host.current.shadowRoot || host.current.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>svg{width:100%;height:100%;display:block;overflow:visible}</style><style></style>' + svg;
+    parts.current = root.querySelectorAll('style')[1];
+    clocks.current = root.getAnimations ? root.getAnimations() : [];
+    clocks.current.forEach((a) => a.pause());
+  }, [svg]);
+  const time = state.time || 0, hide = (state.hide || []).join(' ');
+  React.useLayoutEffect(() => { clocks.current.forEach((a) => { a.currentTime = time * seconds * 1000; }); }, [svg, time]);
+  React.useLayoutEffect(() => { parts.current.textContent = hide ? hide.split(' ').map((p) => '[data-part="' + p + '"]{opacity:0}').join('') : ''; }, [svg, hide]);
+  return <div ref={host} style={{ position: 'absolute', inset: 0, zIndex: state.z || 0, pointerEvents: 'none', transform: 'translate(' + (state.x || 0) + '%,' + (state.y || 0) + '%) scale(' + (state.size || 1) + ')', transition: state.ms ? 'transform ' + state.ms + 'ms ' + (state.ease || 'ease-in-out') : 'none' }} />;
+}
+function DrawnScene({ scene, w, h, box, layers, onReady, children }) {
+  const [art, setArt] = React.useState(lxDrawn[scene] || null);
+  React.useEffect(() => {
+    if (lxDrawn[scene]) { setArt(lxDrawn[scene]); return; }
+    const on = (e) => { if (e.detail.name === scene) { lxDrawn[scene] = e.detail.art; setArt(e.detail.art); } };
+    window.addEventListener('lumina-drawn', on);
+    if (window.lumina && window.lumina.drawn) window.lumina.drawn(scene);
+    return () => window.removeEventListener('lumina-drawn', on);
+  }, [scene]);
+  React.useEffect(() => { if (art && onReady) onReady(); }, [art]);
+  const b = box || { x: 0, y: 0, w }, k = art ? b.w / art.width : 1, ax = art && art.axes;
+  // Where a point of the scene (metres along x, toward the child z, up y) is on the stage.
+  const place = (x, z, y) => { const o = [0, 1].map((i) => ax.o[i] + ax.x[i] * x + ax.z[i] * (z || 0) + ax.y[i] * (y || 0)); return { x: b.x + o[0] * k, y: b.y + o[1] * k }; };
+  // A layer moved in metres (at: [x, z]) and by a hand in stage units (dx, dy), as percentages of the picture.
+  const shift = (s) => { if (!s.at && !s.dx && !s.dy) return s; const m = s.at || [0, 0]; return Object.assign({}, s, { x: (ax.x[0] * m[0] + ax.z[0] * m[1] + (s.dx || 0) / k) / art.width * 100, y: (ax.x[1] * m[0] + ax.z[1] * m[1] + (s.dy || 0) / k) / art.height * 100 }); };
+  const shown = layers || {}, picked = Object.keys(shown).filter((n) => shown[n].use);
+  return <div style={{ position: 'relative', width: '100%', aspectRatio: w + ' / ' + h, overflow: 'hidden', isolation: 'isolate', borderRadius: 14, userSelect: 'none', WebkitUserSelect: 'none', background: 'radial-gradient(120% 90% at 50% 0,#17335f,#0f2345 55%,#0f172a)' }}>
+    {art && <div style={{ position: 'absolute', left: (b.x / w * 100) + '%', top: (b.y / h * 100) + '%', width: (b.w / w * 100) + '%', aspectRatio: art.width + ' / ' + art.height, isolation: 'isolate' }}>
+      {(picked.length ? picked : Object.keys(art.layers)).map((n) => { const st = shown[n] || {}, file = st.use || n; return <DrawnLayer key={n} svg={art.layers[file]} seconds={art.seconds[file]} state={shift(st)} />; })}
+    </div>}
+    <svg viewBox={'0 0 ' + w + ' ' + h} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'manipulation' }}>{typeof children === 'function' ? (art ? children(place) : null) : children}</svg>
+  </div>;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Keys (12-13): a first keyboard for a child learning the computer. useKeys calls onKey(name, from) for a key pressed on
 // a real keyboard ('space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is
 // 'keyboard') and for a key the child taps on a keyboard drawn on the screen (press(name); from is 'screen'), so a
@@ -979,7 +1024,7 @@ function useBuild(opts) {
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'Art'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Art'];
 
 /** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
 export const SDK_SOURCE = SDK_CORE + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
@@ -1013,5 +1058,6 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - useBuild({ svgRef, board: { x, y, cols, rows, cell }, parts: { kind: { w, h, count, turn, cap, round } }, ground, settle, max }): an open build, for a canvas where the child MAKES something and many builds are right (a bridge, a house, a wall, a tower, a ramp). The child drags as many of each kind from the bin as count allows (leave count out for no limit), drops it anywhere on the board (a near miss lands in the nearest free place), drags a piece again to move it, drags it off the board to give it back, and taps a turnable piece to turn it; a tap on a kind and then on the board works for small hands. Board cells count from the bottom left (row 0 is the bottom). ground is solid height per column (a number, or an array: a river is low columns between high banks). Pass settle: (ps) => settleBlocks(ps, { ground, cols }) for a world with gravity. Returns { pieces, standing, held, ghost, picked, left(kind), used, rect(piece) -> { x, y, w, h }, svg, board(), bin(kind), piece(id), remove(id), undo() }: spread {...b.svg} on the <svg ref={svgRef}>, {...b.board()} on a rect covering the board (drawn under the pieces), {...b.bin('plank')} on each kind's picture in the bin, {...b.piece(p.id)} on each piece's <g> drawn at b.rect(p); draw b.held under the finger and b.ghost as a dashed outline where it will land. Draw a fallen piece (p.fell) tipped over where it lies.
 - settleBlocks(pieces, { ground, cols }): gravity for a build. Each piece drops until it rests on the ground or a standing piece; it stays when its middle is over what holds it (a plank on two banks stays, a plank with one end on a bank falls in) and falls when what holds it is a cap or round. Returns the pieces with row, fell, on (ids under it), side.
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
+- DrawnScene({ scene, w, h, box: { x, y, w }, layers: { name: { time, hide: [part], x, y, size, ms, use, at: [x, z], z } }, onReady, children }): a scene of real machines drawn in 3D, in place of the svg and Art.Scene. time is the moment of the layer's movement (0 to 1, and on past 1 for the next round), so the program runs the machine or lets the child's hand run it; hide names the parts not there yet; x and y (percent) and size move the whole layer over ms. When any layer has use, only those are drawn, in order, each showing the drawing it names, so one drawing can stand in several places; at puts it that many metres along the scene's own axes, dx and dy move it with a hand, and a layer with a higher z is painted over the others. Children are SVG in a w by h viewBox on top, or a function given place(x, z, y), which turns metres into a point there. Only the scenes in public/drawn-scenes exist.
 - useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`
   + '\n' + ART_REFERENCE;

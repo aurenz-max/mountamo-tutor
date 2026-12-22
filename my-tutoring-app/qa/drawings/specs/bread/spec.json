@@ -1,0 +1,25 @@
+{
+ "id": "bread",
+ "words": [
+  "bread",
+  "loaf",
+  "loaf of bread"
+ ],
+ "emoji": [
+  "🍞"
+ ],
+ "kind": "food",
+ "subject": "a loaf of bread with two slices cut",
+ "about": "Food baked from flour and water. You cut it into slices.",
+ "shows": [
+  "food",
+  "baking",
+  "letter B",
+  "rhymes with bed"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "you slice it to make toast",
+  "stand_in": "🍞"
+ }
+}

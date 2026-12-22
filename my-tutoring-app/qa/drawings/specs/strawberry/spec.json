@@ -1,0 +1,23 @@
+{
+ "id": "strawberry",
+ "words": [
+  "strawberry"
+ ],
+ "emoji": [
+  "🍓"
+ ],
+ "kind": "food",
+ "subject": "one ripe red strawberry with green leaves",
+ "about": "A sweet red fruit with tiny seeds on the outside.",
+ "shows": [
+  "fruit",
+  "food",
+  "letter S",
+  "red"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a red fruit with tiny seeds outside",
+  "stand_in": "🍓"
+ }
+}

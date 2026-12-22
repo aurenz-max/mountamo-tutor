@@ -1,0 +1,29 @@
+{
+ "id": "cat",
+ "kind": "animal",
+ "words": [
+  "cat"
+ ],
+ "emoji": [
+  "🐈",
+  "🐱"
+ ],
+ "subject": "a grey tabby cat with dark stripes and green eyes, walking with its tail up",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has whiskers, and it says meow",
+  "stand_in": "🐈"
+ },
+ "about": "A short-haired tabby cat. It walks by moving one leg at a time and holds its head level. A tail held up is a friendly sign.",
+ "shows": [
+  "pets",
+  "mammals",
+  "four legs",
+  "paws",
+  "stripes",
+  "whiskers",
+  "how animals move",
+  "letter C"
+ ],
+ "moves": "It walks on the spot, softly, with its head level and its tail curling."
+}
