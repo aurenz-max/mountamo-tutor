@@ -25,6 +25,9 @@ interface Usage {
   cachedContentTokenCount?: number;
   candidatesTokenCount?: number;
   thoughtsTokenCount?: number;
+  /** Set by the OpenAI adapter: the model that ran and its price, since the caller named a Gemini tier. */
+  billedModel?: string;
+  usd?: number;
 }
 
 // [input, output] USD per 1M tokens. First match wins; aliases resolve as Google bills them (10-17).
@@ -44,6 +47,7 @@ const FALLBACK: [number, number] = [0.75, 3.75];
 
 export function priceCall(model: string, u: Usage | undefined): number {
   if (!u) return 0;
+  if (u.usd !== undefined) return u.usd;
   const [inP, outP] = PRICES.find(([re]) => re.test(model))?.slice(1) as [number, number] ?? FALLBACK;
   const cached = u.cachedContentTokenCount ?? 0;
   const fresh = Math.max(0, (u.promptTokenCount ?? 0) - cached);
@@ -153,7 +157,8 @@ export function assertBudget(source: SpendSource): void {
   }
 }
 
-export function recordCall(model: string, usage: Usage | undefined, src: { source: SpendSource; label?: string }): void {
+export function recordCall(asked: string, usage: Usage | undefined, src: { source: SpendSource; label?: string }): void {
+  const model = usage?.billedModel ?? asked;
   try {
     const usd = priceCall(model, usage);
     const tally = tallies.getStore();

@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { authorCanvas } from '@/components/lumina/service/agent-kit/canvas/canvasAuthor';
 import { canvasDir } from '@/components/lumina/service/core/agent-canvas/canvasDir';
 import { CANVAS_LIBRARY } from '@/components/lumina/service/core/agent-canvas/library';
+import { withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
 import { canvasLesson, isCanvasSet, wrongPlay, type CanvasSet } from '@/components/lumina/service/core/agent-canvas/canvasLesson';
 
@@ -140,7 +141,7 @@ export async function POST(request: NextRequest) {
     start(controller) {
       // A closed tab must not stop or crash the run, so a failed send is ignored.
       const send = (event: Record<string, unknown>) => { try { controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)); } catch { /* the reader left */ } };
-      void withKitTrace(event => send({ type: 'progress', event }), () => authorCanvas(ask))
+      void withKitTrace(event => send({ type: 'progress', event }), () => withDataScope('content', () => authorCanvas(ask)))
         .then((data) => {
           // The canvas ships as written: `ask` is the tutor's line, so the request rides beside it as `request`.
           const saved = { request: ask, ...data };
