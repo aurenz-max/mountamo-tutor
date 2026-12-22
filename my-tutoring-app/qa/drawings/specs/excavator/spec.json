@@ -1,0 +1,24 @@
+{
+ "id": "excavator",
+ "words": [
+  "excavator",
+  "digger"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a 22-ton yellow crawler excavator lifting a bucket full of earth, seen from its front left",
+ "about": "Runs on steel tracks. A boom, a stick and a toothed bucket are moved by hydraulic cylinders; a driver's cab sits beside the boom and a counterweight behind.",
+ "shows": [
+  "digging",
+  "construction site",
+  "machine parts",
+  "levers and hydraulics",
+  "tracks and wheels"
+ ],
+ "moves": "the arm lifts its load, reaches out and comes back",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it digs deep holes and scoops up dirt",
+  "stand_in": "🏗️"
+ }
+}

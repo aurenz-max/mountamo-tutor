@@ -1,0 +1,26 @@
+{
+ "id": "locomotive",
+ "words": [
+  "locomotive",
+  "train"
+ ],
+ "emoji": [
+  "🚆"
+ ],
+ "kind": "vehicle",
+ "subject": "a blue six-axle diesel freight locomotive on its track, nose to the left",
+ "about": "A long hood over the engine, a cab with two windshield panes, two three-axle trucks, a fuel tank between them, handrails and a yellow band. It is the engine alone, with no cars behind it.",
+ "shows": [
+  "trains",
+  "railroad",
+  "transport",
+  "long",
+  "wheels",
+  "vehicle parts"
+ ],
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it pulls heavy loads along two metal rails",
+  "stand_in": "🚆"
+ }
+}

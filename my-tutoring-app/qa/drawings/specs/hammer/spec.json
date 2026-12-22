@@ -1,0 +1,23 @@
+{
+ "id": "hammer",
+ "words": [
+  "hammer"
+ ],
+ "emoji": [
+  "🔨"
+ ],
+ "kind": "tool",
+ "subject": "a claw hammer with a steel head, an ash handle and a blue rubber grip, lying on its side",
+ "about": "A round striking face at one end of the head and a split claw at the other.",
+ "shows": [
+  "tools",
+  "building",
+  "levers",
+  "metal and wood"
+ ],
+ "lesson": {
+  "category": "tool",
+  "clue": "it bangs nails into wood",
+  "stand_in": "🔨"
+ }
+}
