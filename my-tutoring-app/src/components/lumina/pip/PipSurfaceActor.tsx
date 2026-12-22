@@ -15,6 +15,9 @@ interface Props extends PipCharacterProps {
  */
 export function PipSurfaceActor({ surface, speech, ...character }: Props) {
   const body = useRef<HTMLDivElement>(null);
+  // The bubble keeps its height so a long line never pushes the child's work down; it follows the newest words instead.
+  const bubble = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (bubble.current) bubble.current.scrollTop = bubble.current.scrollHeight; }, [speech]);
   const [geometry, setGeometry] = useState<{
     element: Element; scopeId: string;
     from: { x: number; y: number }; to: { x: number; y: number };
@@ -75,7 +78,7 @@ export function PipSurfaceActor({ surface, speech, ...character }: Props) {
             label={surface.pose.phase === 'working' ? 'Pip is watching your work' : undefined}
             pointing={!!currentGeometry && pointing} receiving={surface.pose.gesture === 'receive'} />
         </div>
-        {speech && <p className="max-h-24 overflow-y-auto rounded-2xl border border-cyan-300/20 bg-slate-900/90 px-3 py-2 text-sm leading-relaxed text-slate-100">{speech}</p>}
+        {speech && <p ref={bubble} className="max-h-24 overflow-y-auto [scrollbar-width:none] rounded-2xl border border-cyan-300/20 bg-slate-900/90 px-3 py-2 text-sm leading-relaxed text-slate-100">{speech}</p>}
       </div>, surface.dock,
     )}
     {currentGeometry && pointing && createPortal(
