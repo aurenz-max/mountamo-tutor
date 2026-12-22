@@ -1,7 +1,7 @@
 # backend/app/api/endpoints/playground.py
 from fastapi import APIRouter, HTTPException, Depends, Body
 from typing import Optional, Dict, Any, List
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai import types  # Import types for ThinkingConfig
 import os
 import re
@@ -208,7 +208,7 @@ async def process_playground_request(
             logger.info(f"[{request_id}] No code provided")
         
         # Configure Gemini
-        client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        client = ai_client(api_key=settings.GEMINI_API_KEY)
         
         # Prepare the message - SIMPLIFIED APPROACH
         message_text = message
@@ -622,7 +622,7 @@ async def evaluate_student_work(
             raise HTTPException(status_code=400, detail="Chat interactions are required for evaluation")
             
         # Configure Gemini
-        client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        client = ai_client(api_key=settings.GEMINI_API_KEY)
         
         # Retrieve exercise details (if available from the request)
         exercise_details = evaluation_request.exerciseMetadata or {}

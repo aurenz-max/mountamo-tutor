@@ -26,7 +26,7 @@ import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai.types import GenerateContentConfig, ThinkingConfig
 
 from ..core.config import settings
@@ -41,13 +41,13 @@ MIN_VERDICT_ANSWERS = 30
 # Items more than this many grades above the report grade get no home activity.
 TIP_GRADE_REACH = 1
 
-_client: Optional[genai.Client] = None
+_client: Optional[Any] = None
 
 
-def _gemini() -> genai.Client:
+def _gemini() -> Any:
     global _client
     if _client is None:
-        _client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        _client = ai_client(api_key=settings.GEMINI_API_KEY)
     return _client
 
 

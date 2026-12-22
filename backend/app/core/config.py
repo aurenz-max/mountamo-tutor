@@ -73,6 +73,9 @@ class Settings(BaseSettings):
     OPENAI_API_KEY: str = Field(default="", repr=False)
     LUMINA_LIVE_PROVIDER: str = "gemini"
     LUMINA_HOME_ACCOUNTS: str = ""
+    # The backend's text calls: services/genai_client.py.
+    LUMINA_CONTENT_AI: str = "gemini"
+    LUMINA_LEARNER_AI: str = "gemini"
     OPENAI_ZDR_APPROVED: str = ""
     LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
     LUMINA_OPENAI_LIVE_EFFORT: str = "low"

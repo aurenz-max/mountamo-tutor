@@ -65,7 +65,7 @@ describe('requests', () => {
     const fast = buildRequest({ model: 'gemini-flash-lite-latest', contents: 'hi', config: { temperature: 1 } }).body;
     const smart = buildRequest({ model: 'gemini-flash-latest', contents: 'hi', config: { temperature: 1 } }).body;
     expect([fast.store, fast.reasoning.effort, fast.temperature]).toEqual([false, 'none', 1]);
-    expect([smart.store, smart.reasoning.effort, smart.temperature]).toEqual([false, 'low', undefined]);
+    expect([smart.store, smart.reasoning.effort, smart.temperature]).toEqual([false, 'medium', undefined]);
   });
 
   it('a tool loop gets its calls back with their ids and returns the model\'s own output', async () => {

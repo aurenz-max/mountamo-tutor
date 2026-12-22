@@ -13,10 +13,12 @@ const BASE = () => process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
 const DEFAULT_TIMEOUT_MS = 300_000;
 const RETRIES = 2;
 
-/** The model that takes each Gemini tier's work. */
+/** The model that takes each Gemini tier's work, as `model` or `model:effort`. */
 export const openaiModels = () => ({
   fast: process.env.LUMINA_OPENAI_FAST || 'gpt-6-luna',
-  smart: process.env.LUMINA_OPENAI_SMART || 'gpt-6.1-terra',
+  // On 18 lesson activities checked for mistakes this matched gpt-6.1-terra (17 defects against 16) at about a fifth of the price
+  // (2026-12-22). At low effort it made 23.
+  smart: process.env.LUMINA_OPENAI_SMART || 'gpt-6-luna:medium',
   /** The one Responses model that takes sound. */
   hear: process.env.LUMINA_OPENAI_HEAR || 'gpt-6.3-astra',
   image: process.env.LUMINA_OPENAI_IMAGE || 'gpt-image-2.6-flare',
@@ -110,11 +112,11 @@ export function buildRequest(p: GenerateContentParameters): Built {
   const config = p.config ?? {};
   const names = openaiModels();
   const fast = /lite/.test(p.model);
-  const model = hasSound(p) ? names.hear : fast ? names.fast : names.smart;
+  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : names.smart).split(':');
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
-  // Only Luna runs without reasoning; the others start at low.
+  // The light tier runs without reasoning, the smart tier starts at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).
-  const effort = level === 'high' ? 'medium' : ['low', 'medium'].includes(level) ? level : /luna/.test(model) ? 'none' : 'low';
+  const effort = level === 'high' ? 'medium' : ['low', 'medium'].includes(level) ? level : own ?? (fast && /luna/.test(model) ? 'none' : 'low');
   const json = config.responseMimeType === 'application/json' || !!config.responseSchema;
   const body: Json = {
     model, store: false, input: toInput(p.contents),

@@ -4,7 +4,7 @@ from typing import Dict, Any, List, Optional
 from datetime import datetime
 import json
 import logging
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai.types import GenerateContentConfig
 from ..core.config import settings
 from ..schemas.composable_problems import (
@@ -38,7 +38,7 @@ class ComposableProblemGenerationService:
         if not settings.GEMINI_API_KEY:
             raise ValueError("GEMINI_API_KEY is required")
         
-        self.gemini_client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
         logger.info("ComposableProblemGenerationService initialized with Gemini 2.5 Flash")
     
     def set_problem_service(self, problem_service: ProblemService) -> None:

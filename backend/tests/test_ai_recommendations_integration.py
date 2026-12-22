@@ -432,7 +432,7 @@ class TestAIRecommendationsServiceMethods:
     @pytest.fixture
     def service(self):
         with patch('app.services.ai_recommendations.bigquery.Client'):
-            with patch('app.services.ai_recommendations.genai.Client'):
+            with patch('app.services.ai_recommendations.ai_client'):
                 service = AIRecommendationService(project_id="test-project")
                 return service
 

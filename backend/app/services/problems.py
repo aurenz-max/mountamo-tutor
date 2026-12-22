@@ -5,7 +5,7 @@ from .ai_service_factory import AIServiceFactory
 import logging
 import json
 import random
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai.types import GenerateContentConfig, Schema
 from ..generators.content_schemas import (
     PRACTICE_PROBLEMS_SCHEMA,
@@ -48,7 +48,7 @@ class ProblemService:
         if not settings.GEMINI_API_KEY:
             raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
 
-        self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        self.client = ai_client(api_key=settings.GEMINI_API_KEY)
         logger.info(f"Gemini client initialized for {self.__class__.__name__}")
 
     # ============================================================================
