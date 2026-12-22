@@ -15,6 +15,7 @@ import { canvasLesson, isCanvasSet, pickProblems, pickSet, type CanvasProblem, t
 import type { CanvasBand } from '../../agent-kit/canvas/canvasPractice';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { canvasLine, findCanvas, gradesFor } from './canvasCandidates';
+import { oneLetterEach } from './letterAsk';
 
 /** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). A canvas with more
  *  shows the run nearest the asked difficulty band, when its problems carry a computed difficulty. */
@@ -62,8 +63,9 @@ ${library.map(canvasLine).join('\n')}`;
 export async function libraryLesson(entry: CanvasLibraryEntry, grade?: string, opts: { pilot?: boolean; studentId?: string; difficulty?: CanvasBand; set?: CanvasSet; maxProblems?: number } = {}): Promise<AgentCanvasData> {
   const c = await entry.load() as LibraryCanvas;
   // An explain item is said, not built: it follows the built problems and does not take one of their places.
-  const most = opts.maxProblems ?? MAX_PROBLEMS;
   const plain = c.problems.filter(p => !p.teach);
+  // A shorter run leaves problems out. On a letter canvas each problem is its own letter, so the child gets them all.
+  const most = oneLetterEach(plain) ? MAX_PROBLEMS : opts.maxProblems ?? MAX_PROBLEMS;
   // A play day asks for a canvas's easy, normal or stretch run by how the child did last time (`playSets.ts`).
   const built = opts.set ? pickSet(plain, most, opts.set) : pickProblems(plain, most, opts.difficulty);
   const problems = [...built, ...c.problems.filter(p => p.teach).slice(0, (opts.maxProblems ?? MAX_ITEMS) - built.length)];
