@@ -15,12 +15,28 @@ afterEach(() => { cleanup(); window.localStorage.clear(); api.get.mockReset(); a
 const [one, two] = PLAY_DAYS;
 
 describe('PlayPanel', () => {
+  it('names the literacy and the play canvases of each day in the list, and opens on the level of today', () => {
+    const reading = PLAY_DAYS.find(d => d.tier === 'kindergarten')!;
+    const [done] = sessionsOf(reading);
+    render(<PlayPanel log={{ [done.id]: { finished_on: '2026-12-21' } }} todayId={reading.id} onPlay={vi.fn()} />);
+    const row = screen.getByRole('button', { current: 'date' });
+    for (const s of sessionsOf(reading)) for (const c of s.canvases) expect(row.textContent).toContain(PLAY_CANVASES[c.id].title);
+    expect(screen.getAllByLabelText(/ played$/)).toHaveLength(1);
+    expect(screen.queryByText(`1. ${one.title}`)).toBeNull();
+  });
+
   it('shows every day, ticks the finished ones, marks today, and opens the day that is tapped', () => {
-    const onPlay = vi.fn();
+    const onPlay = vi.fn(), seen = new Set<string>();
     render(<PlayPanel log={{ [one.id]: { finished_on: '2026-12-12' } }} todayId={two.id} onPlay={onPlay} />);
-    for (const d of PLAY_DAYS) expect(screen.getByText(new RegExp(`^\\d+\\. ${d.title}$`))).toBeTruthy();
     expect(screen.getAllByLabelText('Played')).toHaveLength(1);
     expect(screen.getByRole('button', { current: 'date' }).textContent).toContain(two.title);
+    for (const level of ['Age 4', 'Ready for kindergarten', 'Kindergarten reading', 'Age 3']) {
+      fireEvent.click(screen.getByText(level));
+      const tier = PLAY_DAYS.find(d => screen.queryByText(`${PLAY_DAYS.indexOf(d) + 1}. ${d.title}`))!.tier;
+      PLAY_DAYS.forEach((d, i) => { if (d.tier === tier) expect(screen.getByText(`${i + 1}. ${d.title}`)).toBeTruthy(); });
+      seen.add(tier);
+    }
+    expect(seen).toEqual(new Set(PLAY_DAYS.map(d => d.tier)));
     fireEvent.click(screen.getByText(`5. ${PLAY_DAYS[4].title}`));
     expect(onPlay).not.toHaveBeenCalled();
     expect(screen.getByText(`Day 5: ${PLAY_DAYS[4].title}`)).toBeTruthy();
