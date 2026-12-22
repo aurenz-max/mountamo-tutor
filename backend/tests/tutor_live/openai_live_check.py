@@ -1,4 +1,4 @@
-"""Five short made-up sessions with the OpenAI live tutor. PAID: about 10 to 30 cents. No child's data: the "child" is OpenAI's own
+"""Six short made-up sessions with the OpenAI live tutor. PAID: about 10 to 30 cents. No child's data: the "child" is OpenAI's own
 text-to-speech, and the lessons are written here.
 
     cd backend && venv/Scripts/python tests/tutor_live/openai_live_check.py [--only NAME] [--model M] [--repeat N]
@@ -10,6 +10,7 @@ worth is gone, and a session that reaches the limit is ended.
 """
 import argparse
 import asyncio
+import logging
 import sys
 import time
 import wave
@@ -70,12 +71,30 @@ SESSIONS = {
     "right-answer": (False, [("cue", FIVE), ("child", lambda: clip("five", "Five!"), "says it is right")]),
     "slow-answer": (False, [("cue", FIVE), ("child", lambda: clip("um", "Ummm...") + quiet(4000) + clip("four", "is it... four?"), "waits, does not mark 4 right, does not say 5")]),
     "not-words": (False, [("cue", FIVE), ("child", lambda: quiet(300) + (np.random.default_rng(2).normal(0, 2500, 16 * 700)).astype("<i2").tobytes() + quiet(300), "asks again, invents no answer")]),
+    # Twelve activities with ten screen changes each, as in the lesson that went silent on 2026-12-22, then an answer whose end
+    # OpenAI finds by itself. "in" on each line must stay flat, and no reply may be refused.
+    "busy-lesson": (True, [("cue", "[LESSON_ENTRY] Look at the workspace with observe_runtime, then say hello in three words.")]
+                    + [("busy", n) for n in range(1, 13)] + [("cue", FIVE), ("open-mic", lambda: clip("five", "Five!"), "says it is right")]),
     "workspace-tool": (True, [("cue", "[LESSON_ENTRY] Look at the workspace with observe_runtime, then ask the child its question.")]),
 }
 
 
 async def play(s, step, voice: bytearray) -> None:
-    if step[0] == "cue":
+    if step[0] == "busy":
+        n = step[1]
+        s.answered = s.answered or {"never-watched"}
+        for k in range(10):
+            await s.send_tool_response(function_responses=[types.FunctionResponse(
+                id=next(iter(s.answered)), name="observe_runtime", scheduling="SILENT", will_continue=True,
+                response={"liveRuntime": {"task": f"activity {n}, change {k}", "objects": [f"block {i} is at place {i * k}" for i in range(250)]}})])
+        await s.send_realtime_input(text=f"[PRIMITIVE SWITCH] Activity {n}. " + "The child stacks blocks and may ask for help. " * 140 + "Say only: Let's go!")
+    elif step[0] == "open-mic":
+        pcm = quiet(1000) + step[1]() + quiet(5000)
+        for i in range(0, len(pcm), 3200):
+            await s.send_realtime_input(audio=types.Blob(data=pcm[i:i + 3200], mime_type="audio/pcm;rate=16000"))
+            await asyncio.sleep(0.1)
+        print("  want: ", step[2])
+    elif step[0] == "cue":
         print("  cue:  ", step[1])
         await s.send_realtime_input(text=step[1])
     else:
@@ -114,6 +133,7 @@ async def play(s, step, voice: bytearray) -> None:
 
 async def session(name: str, file: str) -> float:
     tools, steps = SESSIONS[name]
+    settings.LUMINA_OPENAI_TURNS = "semantic_vad" if any(x[0] == "open-mic" for x in steps) else "app"
     config = types.LiveConnectConfig(
         speech_config=types.SpeechConfig(language_code="en-US"),
         system_instruction=types.Content(parts=[types.Part(text=TUTOR + (RUNTIME_INSTRUCTION if tools else ""))]),
@@ -146,6 +166,8 @@ async def main():
     if not settings.OPENAI_API_KEY:
         sys.exit("OPENAI_API_KEY is not in backend/.env")
     OUT.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(level=logging.INFO, format="  log:   %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     print("model", settings.LUMINA_OPENAI_LIVE_MODEL, "voice", settings.LUMINA_OPENAI_VOICE)
     total = 0.0
     for n, name in [(n, name) for n in range(args.repeat) for name in ([args.only] if args.only else SESSIONS)]:

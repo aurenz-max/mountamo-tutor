@@ -35,6 +35,7 @@ import {
 import {
   deriveVoiceThresholds,
   EMPTY_VOICE_CALIBRATION,
+  learnSteadyFloor,
   observeVoiceFloor,
   type VoiceCalibrationState,
 } from './voiceTurnCalibration';
@@ -59,7 +60,8 @@ export interface LiveVoiceTurnTransport {
   micFramePeriodMs: number;
   isTutorAudible: boolean;
   sendActivityStart: () => void;
-  sendActivityEnd: () => void;
+  /** `blip`: too short to be speech, so no reply is owed. */
+  sendActivityEnd: (blip?: boolean) => void;
   /** Buffer outgoing mic audio while a turn over tutor audio is pending, then
    *  send it after activityStart. Without these the pending frames go out
    *  before the bracket. */
@@ -86,6 +88,12 @@ export interface LiveVoiceTurns {
 
 export function useLiveVoiceTurns(options: LiveVoiceTurnsOptions): LiveVoiceTurns {
   const ctx = useLuminaAIContext();
+  // In a lesson the provider owns the turns and says so itself.
+  const { sendVoiceTurnsHeld, isConnected } = ctx;
+  const standalone = ctx.sessionMode !== 'lesson';
+  useEffect(() => {
+    if (standalone && isConnected) sendVoiceTurnsHeld?.(!options.enabled);
+  }, [standalone, isConnected, options.enabled, sendVoiceTurnsHeld]);
   return useLiveVoiceTurnsWithTransport(options, {
     subscribeMicLevel: ctx.subscribeMicLevel,
     micFramePeriodMs: ctx.micFramePeriodMs,
@@ -139,7 +147,7 @@ export function useLiveVoiceTurnsWithTransport(
   transportRef.current = transport;
 
   const emitClose = useCallback((event: Extract<VoiceTurnEvent, { kind: 'close' }>) => {
-    transportRef.current.sendActivityEnd();
+    transportRef.current.sendActivityEnd(event.belowMinVoice);
     callbacksRef.current.onTurnClose?.(event);
   }, []);
 
@@ -195,6 +203,9 @@ export function useLiveVoiceTurnsWithTransport(
       transportRef.current.releaseAudio?.();
       callbacksRef.current.onTurnOpen?.(step.event);
       return;
+    }
+    if (step.event.steadyLevel !== undefined) {
+      calibrationRef.current = learnSteadyFloor(calibrationRef.current, step.event.steadyLevel, tutorAudible);
     }
     emitClose(step.event);
   }, [emitClose]);
