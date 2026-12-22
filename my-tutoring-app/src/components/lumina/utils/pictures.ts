@@ -14,7 +14,8 @@
  */
 import { useEffect, useState } from 'react';
 
-export type PictureForm = 'photo' | 'cutout' | 'drawing';
+/** `moving` is a drawing that animates by itself. It is never chosen here: an activity asks for it when the motion is the lesson. */
+export type PictureForm = 'photo' | 'cutout' | 'drawing' | 'moving';
 interface PictureFile { path: string; width: number; height: number }
 export type StoredPicture = { id: string } & Partial<Record<PictureForm, PictureFile>>;
 /** `picture`: the lesson was written around this stored picture, so it is not looked up. */
@@ -78,6 +79,7 @@ const loaded = (src: string) => new Promise<boolean>(done => {
 const PHOTOGRAPHED: readonly PictureForm[] = ['photo', 'cutout'];
 const FORMS: Record<PictureForm, readonly PictureForm[]> = {
   photo: ['photo', 'cutout', 'drawing'], cutout: ['cutout', 'drawing', 'photo'], drawing: ['drawing', 'cutout', 'photo'],
+  moving: ['moving', 'drawing', 'cutout', 'photo'],
 };
 
 /** The pictures for one set of cards, already loaded, or null. */

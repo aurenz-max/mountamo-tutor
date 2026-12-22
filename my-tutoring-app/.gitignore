@@ -37,3 +37,4 @@ next-env.d.ts
 
 # Windows app build (desktop/scripts/build.mjs)
 /.next-desktop/
+qa/drawings/previews/

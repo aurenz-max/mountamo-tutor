@@ -65,11 +65,17 @@ A picture that fails is checked once more, because the check sometimes misreads 
 
 A lesson writer asks before the activity exists: `POST /api/pictures/for-lesson` with the topic. It answers with the few things the topic is about, each with its picture, and waits up to a minute for ones being made. "Excavators at work" gave excavator, bulldozer and dump truck. "Counting to ten" gave none, and the lesson used its usual words.
 
+Before anything is made for a lesson, what is stored is looked through twice. An exact word wins. For what is left, `PictureChoice` (`services/picture_choice.py`) gives gpt-6-luna the closest stored records and asks which one shows the thing; "nothing fits" is a normal answer, and only then is a photo made. `python scripts/find_pictures.py` lists and searches both folders free, and with `--need` runs the same choice.
+
 What a child sees follows three rules. Pictures show only when every card in the set has one, since one photo among three emoji is a hint, and photographs are never mixed with drawings. An item never changes once it has been seen. After 0.9 seconds without an answer, the emoji stay.
 
 What is never made: people, feelings, actions, brands and characters, anything frightening, and exact things that code draws. A word with a capital letter is never sent out, because it may be a name. A word that was refused or failed its check is left alone for a week.
 
 `PictureVocabulary` is the first activity on it.
+
+## Drawings
+
+`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
 
 ## Cost
 
@@ -90,4 +96,4 @@ On demand a photo took 40 to 50 seconds from word to kept, with four made at onc
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
 - **A shared store.** Pictures made on demand stay on the computer that made them. A hosted backend would need a storage bucket.
 - **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.
-- **Movement and vector files.** OpenAI makes GIFs of 2 to 16 frames and SVG files. A six-frame jump cost 2 cents and looped well. An SVG excavator cost 7 cents with GPT-6.1 Sol and is a drawing, so it suits diagrams and not this look.
+- **Moving drawings in activities.** `moving` files are stored, and no activity asks for one yet. Keep them off while a child must focus on an answer.
