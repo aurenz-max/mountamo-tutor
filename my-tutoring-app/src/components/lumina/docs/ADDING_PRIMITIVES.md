@@ -398,7 +398,7 @@ Create an AI-powered generator that produces content for your primitive.
 
 ```tsx
 // service/math/gemini-my-primitive.ts
-import { Type, Schema } from "@google/genai";
+import { Type, type Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 
 // ✅ IMPORT the data type from the component - single source of truth

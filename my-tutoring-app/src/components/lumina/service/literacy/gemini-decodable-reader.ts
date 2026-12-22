@@ -575,8 +575,7 @@ Now generate a decodable reading passage about "${topic}" at grade level ${grade
   // the grade prompt — rather than splitting into an orchestrator, which would
   // add a passage↔question-consistency merge and 2× the failure surface for a
   // call the probes show is already valid. (Schema-level array bounds via
-  // `maxItems` were tried and REJECTED by this @google/genai version with a 400
-  // INVALID_ARGUMENT, so the array caps live in the prompt, not the schema.) If
+  // `maxItems` were once refused by the API, so the array caps live in the prompt, not the schema.) If
   // grade-2 passages ever truncate despite these guards, THAT is when a
   // passage/question split earns its keep.
   // The retry now covers CONTENT, not just JSON: a passage sentence outside the

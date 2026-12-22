@@ -19,7 +19,7 @@
             "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-paid-gemini.py\"",
             "shell": "bash",
             "onFailure": "block",
-            "statusMessage": "Checking for paid Gemini runs"
+            "statusMessage": "Checking for paid AI runs"
           }
         ]
       }

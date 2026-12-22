@@ -23,7 +23,7 @@
 
 ## What Lumina is
 
-Lumina is not a worksheet generator. The unit of learning is a **primitive**: a small interactive object such as a ten frame, a fraction bar, a food web, a periodic table, or a bridge you have to build so a school bus can cross. A lesson is a sequence of primitives that Gemini picks and fills for the topic, grade, and student in front of it.
+Lumina is not a worksheet generator. The unit of learning is a **primitive**: a small interactive object such as a ten frame, a fraction bar, a food web, a periodic table, or a bridge you have to build so a school bus can cross. A lesson is a sequence of primitives that the model picks and fills for the topic, grade, and student in front of it.
 
 Three things make it different from a chat tutor with pictures:
 
@@ -62,7 +62,7 @@ The same pipeline handles any subject. Here is the top of a science lesson on th
 
 ## The primitives
 
-The catalog currently holds **209 primitives** with **610 eval modes** across math, literacy, science, engineering, and history. Every one is generated live by Gemini from a typed schema, rendered by a React component, and scored by an evaluation contract. None of them ship hardcoded content.
+The catalog currently holds **209 primitives** with **610 eval modes** across math, literacy, science, engineering, and history. Every one is generated live by an OpenAI model from a typed schema, rendered by a React component, and scored by an evaluation contract. None of them ship hardcoded content.
 
 | Domain | Primitives | Examples |
 |---|---:|---|
@@ -105,7 +105,7 @@ Primitives are built in layers, not in one pass. Each layer is owned by one Clau
 
 | Layer | What it adds | Skill |
 |---|---|---|
-| L0 Born | Component, Gemini generator, catalog entry, tester, answer-leak audit | `/primitive` |
+| L0 Born | Component, generator, catalog entry, tester, answer-leak audit | `/primitive` |
 | L1 Eval-dense | Task-identity ladder with IRT beta priors | `/add-eval-modes` |
 | L2 Tutored | Catalog tutoring block so the Live tutor can speak about it | `/add-tutoring-scaffold` |
 | L3 Levered | In-item help and simplify levers the tutor pulls when a learner fails; `config.difficulty` sets where they start | `/add-support-tiers` |
@@ -148,7 +148,7 @@ Under the hood:
 
 Two characters share every primitive's workspace.
 
-**The Live tutor** is a Gemini Live session over WebSocket. It sees the primitive's tutoring block (task description, context keys, scaffolding levels, common struggles) and can hear the child. In Direct Instruction primitives it owns the clock: it asks, the child answers out loud, it judges, and its affirmation is what advances the lesson.
+**The Live tutor** is an OpenAI Realtime session over WebSocket. It sees the primitive's tutoring block (task description, context keys, scaffolding levels, common struggles) and can hear the child. In Direct Instruction primitives it owns the clock: it asks, the child answers out loud, it judges, and its affirmation is what advances the lesson.
 
 **Pip** is the on-screen companion. Pip joins from the primitive's own events (introduce, point, receive, celebrate), never from tutor speech, so Pip works with the microphone off and never gates the child.
 
@@ -173,7 +173,7 @@ Next.js app (my-tutoring-app)                     FastAPI backend (backend/)
                      ├─ signed GenerationContext ◄─┤  (/api/student-profile/generation-context, once at launch)
                      ├─ objective-centric manifest ├─ /api/analytics       velocity, rollups
                      └─ per-primitive generators   ├─ /api/parent          parent portal
-                           │                       └─ ws  lumina_tutor     Gemini Live relay
+                           │                       └─ ws  lumina_tutor     Live voice relay
                            ▼
                      ExhibitData ─► LessonScreen ─► ManifestOrderRenderer ─► primitiveRegistry
                                           │
@@ -181,19 +181,19 @@ Next.js app (my-tutoring-app)                     FastAPI backend (backend/)
                                           ├─ LuminaAIProvider     (Live tutor session)
                                           └─ Pip surface          (event-driven companion)
 
-Gemini: manifests, per-primitive generators, image generation, Live audio tutoring
+OpenAI: manifests, per-primitive generators, image generation, Live audio tutoring
 Firestore: curriculum (draft → lineage-check → publish), students, attempts, mastery, plans
 ```
 
-- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind, Framer Motion, three.js, d3. Content generation runs in Next API routes (`/api/lumina/*`) against `@google/genai`.
-- **Backend:** FastAPI, Firestore, `firebase-admin`, `google-genai`. Deployed with the included `Dockerfile` and `cloudbuild.yaml`.
+- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind, Framer Motion, three.js, d3. Content generation runs in Next API routes (`/api/lumina/*`) through the shared `ai` client (`service/aiProvider/`) to OpenAI.
+- **Backend:** FastAPI, Firestore, `firebase-admin`, `httpx` calls to OpenAI. Deployed with the included `Dockerfile` and `cloudbuild.yaml`.
 - **Curriculum authoring** is a separate FastAPI service ([`curriculum-authoring-service/`](curriculum-authoring-service/)) with its own Next.js designer ([`curriculum-designer-app/`](curriculum-designer-app/)). The publish pipeline is the only writer to the published curriculum.
 
 Deeper reading: [`ARCHITECTURE.md`](my-tutoring-app/src/components/lumina/ARCHITECTURE.md) (frontend map), [`MANIFEST_ARCHITECTURE.md`](my-tutoring-app/src/components/lumina/docs/MANIFEST_ARCHITECTURE.md), [`EVALUATION_PIPELINE_ARCHITECTURE.md`](my-tutoring-app/src/components/lumina/docs/EVALUATION_PIPELINE_ARCHITECTURE.md), [`backend/docs/`](backend/docs/).
 
 ## Developer tools
 
-Every tester, lab, and bench is reachable from the bottom of the Lumina home screen. Each primitive family has a tester that runs the real Gemini generator at any grade and eval mode; the labs cover the tutor, Pip, sound, IRT simulation, misconception loops, and lesson assembly.
+Every tester, lab, and bench is reachable from the bottom of the Lumina home screen. Each primitive family has a tester that runs the real generator at any grade and eval mode; the labs cover the tutor, Pip, sound, IRT simulation, misconception loops, and lesson assembly.
 
 <p align="center">
   <img src="docs/screenshots/developer-tools.jpg" alt="Developer tools grid on the Lumina home screen" width="900">
@@ -212,7 +212,7 @@ Verification is code-judged where it can be and agent-judged where it must be:
 
 - Node 20+ and Python 3.11+
 - A Firebase project (Auth + Firestore) and a service-account key
-- A Gemini API key with access to the Live API
+- An OpenAI API key with access to the Realtime API
 
 ### Frontend
 
@@ -274,7 +274,7 @@ my-tutoring-app/                      Next.js app (the product)
   src/components/lumina/
     primitives/                       React components, one per primitive
     service/manifest/catalog/         the primitive catalog (eval modes, affordances, tutoring blocks)
-    service/<domain>/                 Gemini generators and schemas
+    service/<domain>/                 Generators and schemas
     hooks/                            judged loop, voice capture, Live tutor, exhibit session
     pip/                              Pip companion surface
     pulse/                            Daily Pulse adaptive session

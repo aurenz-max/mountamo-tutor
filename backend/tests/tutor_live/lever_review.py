@@ -19,7 +19,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 QUEUE = ROOT / 'my-tutoring-app/qa/lever-bench/QUEUE.md'
-JUDGE_MODEL = 'gemini-flash-latest'
 
 CHECKS = {
     1: 'A lever is pulled unprompted (by the tutor or the observer) after a wrong answer and "I am stuck".',
@@ -111,7 +110,7 @@ def open_rows(text):
 
 
 def judge(run, facts, primitive, items, queue_rows):
-    from google import genai
+    from judge_model import ask_json
     key = _api_key()
     if not key:
         return None, 'OPENAI_API_KEY not found; the run was NOT reviewed'
@@ -150,10 +149,7 @@ Return STRICT JSON: {{"checks": {{"1": "met|missed|partial|n/a", "2": ..., "3": 
 "findings": [{{"existing_id": "LB-n or null", "check": "1-6 or other", "title": "<= 12 words", "what_went_wrong": "one or two sentences
 with the moment in time", "evidence": "a short quote from the timeline", "layer": "tutor_instruction|lever_design|observer_policy|content|harness",
 "proposed_fix": "one sentence"}}]}}"""
-    client = genai.Client(api_key=key)
-    response = client.models.generate_content(model=JUDGE_MODEL, contents=prompt,
-                                              config={'temperature': 0, 'response_mime_type': 'application/json'})
-    return json.loads(response.text), None
+    return ask_json(key, prompt), None
 
 
 HEADER = """# Lever bench queue

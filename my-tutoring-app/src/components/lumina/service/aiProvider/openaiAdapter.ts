@@ -114,8 +114,8 @@ interface Built { body: Json; schema?: GeminiSchema; wrapped: boolean; json: boo
 export function buildRequest(p: GenerateContentParameters): Built {
   const config = p.config ?? {};
   const names = openaiModels();
-  const fast = /lite/.test(p.model);
-  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : /hydrogen|-pro/.test(p.model) ? names.author : names.smart).split(':');
+  const fast = /^fast$|lite/.test(p.model);
+  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : /^author$|hydrogen|-pro/.test(p.model) ? names.author : names.smart).split(':');
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // The light tier runs without reasoning, the smart tier starts at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).

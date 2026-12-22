@@ -196,7 +196,7 @@ HOLISTIC ANALYSIS PRIORITIES:
 
             # Generate AI insights using optimized schema
             response = await self.ai_service.client.aio.models.generate_content(
-                model='gemini-2.5-flash-preview-05-20',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',

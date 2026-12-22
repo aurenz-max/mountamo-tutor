@@ -17,7 +17,8 @@ Moments come from the dry journey (`TUTOR_REPLAY_OUT=<file> npm test -- journeyS
     python tutor_replay.py <moments.json> [--primitive number-line] [--samples 5] [--observe]
     python tutor_replay.py --calibrate <live-run.json> [...] [--moments <moments.json>] [--doctrine-rev <git rev>]
 
-Text calls to gemini-3.8-flash (the text model of the Live default gemini-3.8-live), never a Live session.
+Text calls to gpt-6-luna with the Live tutor's instructions and tools, never a Live session. The Live tutor is a different model
+(LUMINA_OPENAI_LIVE_MODEL), so --calibrate against saved Live runs before trusting a rate from here.
 """
 import argparse
 import asyncio
@@ -39,10 +40,13 @@ load_dotenv(ROOT / 'backend/.env')
 
 import httpx  # noqa: E402
 from app.api.endpoints.lumina_tutor import build_lesson_system_instruction, PrimitiveState  # noqa: E402
+from app.core.config import settings  # noqa: E402
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool  # noqa: E402
+from app.services.openai_live import INSTRUCTIONS, json_schema  # noqa: E402
+from app.services.openai_text import BASE_URL, SMART  # noqa: E402
 from replay_checks import CHECKS, score  # noqa: E402
 
-MODEL = 'gemini-3.8-flash'
+MODEL = SMART
 MAX_REQUESTS = 300
 REPORTS = ROOT / 'my-tutoring-app/qa/tutor-reports/replay'
 LESSON_ENTRY = '[LESSON_START] The current lesson workspace is mounted. Call observe_runtime for its task and ongoing state updates, then teach naturally.'
@@ -53,23 +57,18 @@ PHASES = {'lesson-entry': 'start', 'wrong': 'miss', 'stuck': 'stuck', 'stuck-aga
 
 
 def client():
-    """REST, not the SDK: the backend pins google-genai 1.16.1, which cannot carry the thought signatures
-    gemini-3.8 requires on function calls in history. The key goes in a header, not the query string, so
-    httpx's request log and any traceback that prints the URL never carry it."""
-    key = os.getenv('OPENAI_API_KEY')
-    return httpx.AsyncClient(base_url='https://generativelanguage.googleapis.com/v1beta',
-                             headers={'x-goog-api-key': key}, timeout=120)
+    return httpx.AsyncClient(base_url=BASE_URL, headers={'Authorization': f"Bearer {os.getenv('OPENAI_API_KEY')}"}, timeout=120)
 
 
 def session_config(record):
     """The request body every turn shares: the Live session's system instruction and tools."""
     system = build_lesson_system_instruction({'topic': record.get('topic') or record['primitiveId'],
                                               'grade_level': record.get('gradeLevel') or 'K', 'objectives': [], 'ordered_components': []}, {})
-    tool = runtime_tool({'lesson': True}).model_dump(mode='json', exclude_none=True, by_alias=True)
-    for declaration in tool['functionDeclarations']:
-        declaration.pop('behavior', None)  # Live-only (NON_BLOCKING)
-    return {'systemInstruction': {'parts': [{'text': system + '\n' + RUNTIME_INSTRUCTION}]}, 'tools': [tool],
-            'generationConfig': {'thinkingConfig': {'thinkingBudget': 0}}}
+    tools = [{'type': 'function', 'name': d.name, 'description': d.description or '', 'parameters': json_schema(d.parameters), 'strict': False}
+             for d in runtime_tool({'lesson': True}).function_declarations]
+    # `include` returns the reasoning, which goes back with a tool call's answer because nothing is stored at OpenAI.
+    return {'model': MODEL, 'store': False, 'instructions': system + '\n' + RUNTIME_INSTRUCTION + INSTRUCTIONS, 'tools': tools,
+            'parallel_tool_calls': False, 'reasoning': {'effort': settings.LUMINA_OPENAI_LIVE_EFFORT}, 'include': ['reasoning.encrypted_content']}
 
 
 def trigger(moment):
@@ -84,17 +83,17 @@ def turns(record, moments, replies):
     contents = []
     for i, moment in enumerate(moments):
         state.merge({'liveRuntime': moment['packet']})
-        contents.append({'role': 'user', 'parts': [{'text': state.attach(trigger(moment))}]})
+        contents.append({'role': 'user', 'content': state.attach(trigger(moment))})
         if i < len(moments) - 1 and replies[i]:
-            contents.append({'role': 'model', 'parts': [{'text': replies[i]}]})
+            contents.append({'role': 'assistant', 'content': replies[i]})
     return contents
 
 
 def reply_of(body):
-    content = ((body.get('candidates') or [{}])[0].get('content')) or None
-    parts = (content or {}).get('parts') or []
-    return {'text': ''.join(p['text'] for p in parts if p.get('text') and not p.get('thought')),
-            'calls': [{'name': p['functionCall']['name'], 'args': p['functionCall'].get('args') or {}} for p in parts if p.get('functionCall')]}, content
+    """The reply, and its output items as they go back into the conversation."""
+    output = body.get('output') or []
+    return {'text': ''.join(c.get('text', '') for o in output if o['type'] == 'message' for c in o['content'] if c['type'] == 'output_text'),
+            'calls': [{'name': o['name'], 'args': json.loads(o.get('arguments') or '{}')} for o in output if o['type'] == 'function_call']}, output
 
 
 def packet_after(record, call, packet):
@@ -125,7 +124,7 @@ async def sample(api, config, contents, n, gate, record=None, packet=None):
         last = 6
         for attempt in range(last + 1):
             try:
-                response = await api.post(f'/models/{MODEL}:generateContent', json={**config, 'contents': body})
+                response = await api.post('/responses', json={**config, 'input': body})
                 if response.status_code in (429, 500, 503) and attempt < last:
                     wait = response.headers.get('retry-after')
                     await asyncio.sleep(float(wait) if wait and wait.isdigit() else min(60, 4 * 2 ** attempt))
@@ -163,8 +162,8 @@ async def sample(api, config, contents, n, gate, record=None, packet=None):
                     return {**reply, 'calls': calls, **({'before': before} if calls != reply['calls'] else {})}
                 before += reply['text']
                 responses, current = answers(reply['calls'], current)
-                body += [content, {'role': 'user', 'parts': [{'functionResponse': {'name': c['name'], 'response': r}}
-                                                               for c, r in zip(reply['calls'], responses)]}]
+                ids = [o['call_id'] for o in content if o['type'] == 'function_call']
+                body += [*content, *({'type': 'function_call_output', 'call_id': i, 'output': json.dumps(r)} for i, r in zip(ids, responses))]
             return {'text': '', 'before': before, 'calls': calls}
     return await asyncio.gather(*(one() for _ in range(n)))
 

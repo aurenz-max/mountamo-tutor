@@ -19,7 +19,7 @@ Examples:
 ## Generator Structure
 
 ```typescript
-import { Type, Schema } from "@google/genai";
+import { Type, type Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import { MyPrimitiveData } from '../../primitives/visual-primitives/physics/MyPrimitive';
 

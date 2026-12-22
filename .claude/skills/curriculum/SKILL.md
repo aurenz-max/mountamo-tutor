@@ -79,14 +79,13 @@ Explore the curriculum hierarchy and author new content via the AI-powered autho
 | `curriculum-authoring-service/app/api/ai.py` | API endpoints for authoring workflow |
 | `curriculum-authoring-service/docs/prds/GRADE_XX.md` | Per-grade PRDs with unit definitions and primitive mappings |
 
-**Gemini integration:** Uses `google.genai` client (same as `suggestion_engine.py`):
+**Model calls:** through `app/services/genai_client.py` (same as `suggestion_engine.py`), with the request shapes of `ai_types.py`:
 ```python
-from google import genai
-from google.genai import types
+from app.services import ai_types as types
+from app.services.genai_client import ai_client
 
-client = genai.Client(api_key=settings.OPENAI_API_KEY)
-response = client.models.generate_content(
-    model="gemini-3.1-flash-lite-preview",
+response = await ai_client().aio.models.generate_content(
+    model="fast",
     contents=prompt,
     config=types.GenerateContentConfig(
         response_mime_type="application/json",
@@ -97,7 +96,7 @@ response = client.models.generate_content(
 )
 ```
 
-**Response schema:** Defined as `UNIT_RESPONSE_SCHEMA` using `types.Schema(type=types.Type.OBJECT, ...)` with field-level descriptions. This enforces structured JSON output from Gemini. Every field needs a `description` that guides generation quality.
+**Response schema:** Defined as `UNIT_RESPONSE_SCHEMA` using `types.Schema(type=types.Type.OBJECT, ...)` with field-level descriptions. This enforces structured JSON output. Every field needs a `description` that guides generation quality.
 
 ---
 

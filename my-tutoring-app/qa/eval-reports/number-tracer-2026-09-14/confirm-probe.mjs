@@ -4,7 +4,7 @@ const src = readFileSync(new URL('./grader-probe.mjs', import.meta.url), 'utf8')
 const head = src.split('// Expected outcomes written before running.')[0];
 const body = `
 const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
-const { Type } = await import(pathToFileURL(join(ROOT, 'node_modules/@google/genai/dist/node/index.mjs')).href);
+const { Type } = await import(pathToFileURL(join(ROOT, 'scripts/lib/ai.mjs')).href);
 async function readAs(png) {
   const r = await ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: [{ parts: [
     { inlineData: { mimeType: 'image/png', data: png.split(',')[1] } },

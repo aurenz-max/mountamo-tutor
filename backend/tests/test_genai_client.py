@@ -96,7 +96,7 @@ def test_an_empty_account_is_not_retried_and_a_list_answer_comes_back_as_a_list(
 
 
 def test_a_conversation_keeps_its_speakers():
-    body = o.build_request("gemini-2.5-pro", [{"role": "user", "parts": [{"text": "a"}]}, {"role": "model", "parts": [{"text": "b"}]}],
+    body = o.build_request("smart", [{"role": "user", "parts": [{"text": "a"}]}, {"role": "model", "parts": [{"text": "b"}]}],
                            SimpleNamespace(system_instruction="be kind", temperature=0.7))
     assert [(m["role"], m["content"][0]["type"]) for m in body["input"]] == [("user", "input_text"), ("assistant", "output_text")]
     assert body["instructions"] == "be kind" and "temperature" not in body

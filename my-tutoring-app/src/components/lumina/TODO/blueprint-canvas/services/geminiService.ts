@@ -1,4 +1,5 @@
-import { GoogleGenAI, Type, Schema } from "@google/genai";
+import { ai } from "../../../service/geminiClient";
+import { Type, type Schema } from "../../../service/aiProvider/aiTypes";
 import { BuildingData, FurnitureItem } from "../types";
 
 const BUILDING_SCHEMA: Schema = {
@@ -100,11 +101,6 @@ const INTERIOR_SCHEMA: Schema = {
 };
 
 export const generateBlueprint = async (base64Image: string): Promise<BuildingData> => {
-  if (!process.env.API_KEY) {
-    throw new Error("API Key is missing");
-  }
-
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const cleanBase64 = base64Image.replace(/^data:image\/(png|jpg|jpeg);base64,/, "");
 
   const prompt = `
@@ -137,21 +133,16 @@ export const generateBlueprint = async (base64Image: string): Promise<BuildingDa
     });
 
     const text = response.text;
-    if (!text) throw new Error("No response from Gemini");
+    if (!text) throw new Error("No response from the model");
     
     return JSON.parse(text) as BuildingData;
   } catch (error) {
-    console.error("Gemini API Error:", error);
+    console.error("Blueprint error:", error);
     throw error;
   }
 };
 
 export const generateInterior = async (base64Image: string, roomName: string): Promise<FurnitureItem[]> => {
-  if (!process.env.API_KEY) {
-    throw new Error("API Key is missing");
-  }
-
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const cleanBase64 = base64Image.replace(/^data:image\/(png|jpg|jpeg);base64,/, "");
 
   const prompt = `
@@ -182,12 +173,12 @@ export const generateInterior = async (base64Image: string, roomName: string): P
     });
 
     const text = response.text;
-    if (!text) throw new Error("No response from Gemini");
+    if (!text) throw new Error("No response from the model");
     
     const data = JSON.parse(text);
     return data.items as FurnitureItem[];
   } catch (error) {
-    console.error("Gemini Interior API Error:", error);
+    console.error("Interior error:", error);
     throw error;
   }
 };

@@ -115,7 +115,8 @@ my-tutoring-app/qa/**/*.html
 !my-tutoring-app/qa/canvas/specs/*/spec.json
 !my-tutoring-app/qa/subskill-parts/parts.json
 
-# Daily Gemini spend ledger (spendMeter.ts)
+# Daily AI spend ledger (spendMeter.ts); .gemini-spend is its old name
+.ai-spend/
 .gemini-spend/
 backend/tests/tutor_live/replay/
 

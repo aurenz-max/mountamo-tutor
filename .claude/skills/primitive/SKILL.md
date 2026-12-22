@@ -693,7 +693,7 @@ Create: `my-tutoring-app/src/components/lumina/service/<domain>/gemini-<id>.ts`
 
 Structure:
 ```typescript
-import { Type, Schema } from "@google/genai";
+import { Type, type Schema } from "../aiProvider/aiTypes";
 import { <Name>Data } from "../../primitives/visual-primitives/<domain>/<Name>";
 import { ai } from "../geminiClient";
 

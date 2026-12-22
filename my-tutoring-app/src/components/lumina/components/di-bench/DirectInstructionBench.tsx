@@ -402,8 +402,8 @@ const DirectInstructionBenchContent: React.FC<DirectInstructionBenchProps> = ({ 
       at: new Date().toISOString(),
       config: {
         architecture: 'judged-speech-loop-engine-with-di-progression-policy',
-        live: 'gemini-3.1-flash-live-preview-audio-with-input-output-transcription',
-        judge: 'gemini-live-in-band (affirm="Yes", correct="My turn")',
+        live: 'openai-realtime-audio-with-input-output-transcription',
+        judge: 'live-tutor-in-band (affirm="Yes", correct="My turn")',
         crossCheck: 'whole-token-asr-alias-match-on-input-transcript (passive)',
         timing: 'frontend:tutor-audio-fall-to-live-input-transcription-arrival',
         geminiVad: { ...DI_AUDIO_INPUT, note: 'automatic VAD disabled; client brackets turns' },

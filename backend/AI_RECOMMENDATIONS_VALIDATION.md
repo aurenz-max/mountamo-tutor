@@ -81,7 +81,7 @@ python -m pytest tests/test_assessment_feedback_integration.py -v
 ```
 
 **Solutions:**
-- Check `GEMINI_API_KEY` environment variable
+- Check `OPENAI_API_KEY` environment variable
 - Verify API quota and rate limits
 - Check prompt length and schema validity
 

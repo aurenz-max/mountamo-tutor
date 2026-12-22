@@ -124,7 +124,7 @@ export type StepContent =
 `generators/my-new.ts`. Mirror [generators/algebra.ts](generators/algebra.ts):
 
 ```ts
-import { Type, Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import {
   ANNOTATIONS_SCHEMA_FIELDS,

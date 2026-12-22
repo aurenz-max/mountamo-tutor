@@ -1,17 +1,6 @@
-import { GoogleGenAI } from "@google/genai";
-
-let ai: GoogleGenAI | null = null;
-
-// Initialize the API client
-if (process.env.API_KEY) {
-  ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-} else {
-  console.warn("API_KEY is not defined in the environment. AI features will be disabled.");
-}
+import { ai } from "../../../service/geminiClient";
 
 export const getPlanetFact = async (planetName: string, gradeLevel: string = "3rd"): Promise<string> => {
-  if (!ai) return "AI service is unavailable. Please check your API key.";
-
   try {
     const prompt = `Tell me 2 amazing and fun facts about ${planetName} that a ${gradeLevel} grader would love to know. Keep it short (under 60 words). Format as a simple list.`;
     
@@ -28,9 +17,7 @@ export const getPlanetFact = async (planetName: string, gradeLevel: string = "3r
 };
 
 export const chatWithPlanet = async (planetName: string, userMessage: string): Promise<string> => {
-    if (!ai) return "AI service is unavailable.";
-    
-    try {
+  try {
         const response = await ai.models.generateContent({
             model: 'gemini-flash-latest',
             contents: `You are playing the role of the planet ${planetName} in a solar system explorer app for kids. Answer the following question from a student: "${userMessage}". Keep the answer friendly, educational, and relatively short (under 50 words).`,

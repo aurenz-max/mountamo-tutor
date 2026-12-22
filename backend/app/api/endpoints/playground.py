@@ -274,7 +274,7 @@ async def process_playground_request(
             try:
                 # Call the Gemini API with conversation history
                 response = await client.aio.models.generate_content(
-                    model='gemini-2.5-pro-preview-05-06',
+                    model='smart',
                     contents=gen_contents,  # Send the entire conversation
                     config=types.GenerateContentConfig(
                         temperature=0.7,
@@ -302,7 +302,7 @@ async def process_playground_request(
             # No conversation history, just send the single message
             try:
                 response = await client.aio.models.generate_content(
-                    model='gemini-2.5-pro-preview-05-06',
+                    model='smart',
                     contents=message_text,
                     config=types.GenerateContentConfig(
                         temperature=0.7,
@@ -678,7 +678,7 @@ async def evaluate_student_work(
         
         try:
             response = await client.aio.models.generate_content(
-                model='gemini-2.5-pro-preview-03-25',
+                model='smart',
                 contents=evaluation_prompt,
                 config=types.GenerateContentConfig(
                     temperature=0.2,  # Lower temperature for more consistent evaluations

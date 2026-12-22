@@ -15,14 +15,12 @@ logger = logging.getLogger(__name__)
 
 class GeminiGenerateService(BaseAIService):
     def __init__(self):
-        # Initialize with the google-genai Client
+        # The shared OpenAI client
         try:
             # Configure the Client
             self.client = ai_client()
             
-            # Store model ID for reference.
-            # fast was retired (404); 2.5-flash-lite is the
-            # current lite tier used elsewhere in the codebase.
+            # The tier, for reference.
             self.model_id = 'fast'
             logger.info("Gemini Generate service initialized successfully")
         except Exception as e:

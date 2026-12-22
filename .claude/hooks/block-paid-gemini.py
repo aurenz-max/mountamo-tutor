@@ -1,7 +1,7 @@
-"""PreToolUse guard: agents never start paid Gemini Live sessions or tutor replays (USER RULING 2026-10-17).
+"""PreToolUse guard: agents never start paid Live sessions or tutor replays (USER RULING 2026-10-17).
 
 The user runs these by hand. Blocked: backend/tests/tutor_live/run_*.py (Live sessions) and tutor_replay.py
-(gemini-3.8-flash replays; 10-15/10-16 cost ~$90/day at ~11K samples). `tutor_replay.py --rescore` is free
+(text-model replays; 10-15/10-16 cost ~$90/day at ~11K samples). `tutor_replay.py --rescore` is free
 (no model call) and stays allowed.
 """
 import json
@@ -21,7 +21,7 @@ replay = re.search(RUN + r'\btutor_replay\.py\b', cmd) and '--rescore' not in cm
 if live or replay:
     what = live.group(1) if live else 'tutor_replay.py'
     sys.stderr.write(
-        f'BLOCKED: {what} spends real Gemini money (Live session or gemini-3.8-flash replay). '
+        f'BLOCKED: {what} spends real money (a Live session or a tutor replay). '
         'USER RULING 2026-10-17: only the user runs Live tests and tutor replays. '
         'Do not work around this block. Give the user the exact command to run and stop.\n'
     )

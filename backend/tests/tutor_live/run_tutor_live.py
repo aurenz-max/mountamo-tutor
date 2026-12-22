@@ -8,7 +8,7 @@ same message types), replays the primitive's natural interaction order
 tutor's spoken words via the `ai_transcription` stream after every beat.
 
 Plumbing gate first (`--plumbing`): connect, auth, greeting — proves the
-scaffold reaches Gemini and transcripts flow back. Then the full journey.
+scaffold reaches the tutor and transcripts flow back. Then the full journey.
 
 Prereqs:
   - backend running on :8000 (uvicorn app.main:app)
@@ -50,7 +50,7 @@ from dotenv import load_dotenv
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 load_dotenv(os.path.join(REPO_ROOT, "content-pipeline", ".env"))
 
-TURN_TIMEOUT = 60.0     # Gemini Live turns can be slow to start
+TURN_TIMEOUT = 60.0     # Live turns can be slow to start
 SILENCE_WINDOW = 6.0    # how long a "should stay quiet" beat listens
 DRAIN_GRACE = 1.5       # trailing transcript chunks after ai_turn_end
 
@@ -161,7 +161,7 @@ class Beat:
     forbid: List[List[str]] = field(default_factory=list)
     # LLM-JUDGE check: a yes/no question about this beat's reply that code
     # oracles cannot decide (answer-vs-deflect, elicit-vs-tell). Judged by
-    # gemini-flash at temperature 0 against the beat's last student message +
+    # the text model against the beat's last student message +
     # the tutor's spoken reply; judge says no → HIGH "judge-said-no".
     # The 2026-08-06 pre-fix run proved anchors alone false-pass: the tutor's
     # deflection "maybe the next activity will show us what they're building"
@@ -1874,7 +1874,7 @@ def build_lesson_curiosity_journey(_live: Dict[str, Any], grade: str) -> Dict[st
 # refuses persisted forms):
 #   $env:ENVIRONMENT='dev'; $env:LUMINA_FAULT_DROP_S='5'; uvicorn app.main:app
 #
-# The [PRIMITIVE SWITCH] cue arms the drop; ~5s later the Gemini receive loop
+# The [PRIMITIVE SWITCH] cue arms the drop; ~5s later the receive loop
 # raises, driving the REAL resume path (gemini-error → will_resume →
 # transparent reconnect). Post-fix the tutor must CONTINUE — no re-greeting,
 # no "which part do you want to explore", no "(not set)". require_events pins
@@ -1932,7 +1932,7 @@ def build_lesson_resume_continuity_journey(_live: Dict[str, Any], grade: str) ->
 #
 #   THE STUDENT ANSWERS IN TEXT. That is the one substitution and it is
 #   deliberate: TTS on the way in would make every finding a question about our
-#   synthesizer's diction. A plain (untagged) text message reaches Gemini
+#   synthesizer's diction. A plain (untagged) text message reaches the model
 #   through the same `send_realtime_input` floor a student utterance does —
 #   `classify_cue` returns "text", so it is not a cue, arms no mute window, and
 #   the judge grades it under the identical contract.
@@ -3315,13 +3315,10 @@ class LiveTutorClient:
 
 # ---------------------------------------------------------------------------
 # LLM judge — for beat checks code oracles cannot decide (answer-vs-deflect,
-# elicit-vs-tell). One call per judged beat, gemini-flash (never flash-lite),
-# temperature 0, strict JSON. A judge ERROR is a WARN finding, never a silent
+# elicit-vs-tell). One call per judged beat, on the smart tier,
+# strict JSON. A judge ERROR is a WARN finding, never a silent
 # pass — the gate must not go green because the judge was unreachable.
 # ---------------------------------------------------------------------------
-
-JUDGE_MODEL = "gemini-flash-latest"
-
 
 def _judge_api_key() -> Optional[str]:
     key = os.getenv("OPENAI_API_KEY")
@@ -3338,13 +3335,12 @@ def judge_beats(results: List["BeatResult"]) -> List[Dict[str, str]]:
     judged = [r for r in results if r.beat.judge and (r.transcript or r.ai_text)]
     if not judged:
         return []
-    from google import genai as _genai
+    from judge_model import ask_json
     key = _judge_api_key()
     findings: List[Dict[str, str]] = []
     if not key:
         return [{"severity": "WARN", "check": "judge-unavailable", "beat": "*",
                  "detail": "OPENAI_API_KEY not found — judged beats were NOT evaluated"}]
-    client = _genai.Client(api_key=key)
     for r in judged:
         student_texts = [m.get("content", "") for m in r.beat.sends if m.get("type") == "text"]
         student_said = student_texts[-1] if student_texts else "(no text this beat)"
@@ -3358,12 +3354,7 @@ def judge_beats(results: List["BeatResult"]) -> List[Dict[str, str]]:
             'Respond with STRICT JSON only: {"verdict": true|false, "reason": "<one sentence>"}'
         )
         try:
-            resp = client.models.generate_content(
-                model=JUDGE_MODEL,
-                contents=prompt,
-                config={"temperature": 0, "response_mime_type": "application/json"},
-            )
-            data = json.loads(resp.text)
+            data = ask_json(key, prompt)
             if not data.get("verdict"):
                 findings.append({
                     "severity": "HIGH", "check": "judge-said-no", "beat": r.beat.name,
@@ -3390,7 +3381,7 @@ def judge_beats(results: List["BeatResult"]) -> List[Dict[str, str]]:
 # ---------------------------------------------------------------------------
 
 def _norm(s: str) -> str:
-    # Gemini transcription occasionally inserts Markdown emphasis *inside* a
+    # The transcription occasionally inserts Markdown emphasis *inside* a
     # stretched word (``do**g**``). Strip markup characters before replacing
     # punctuation so the stimulus oracle still sees the spoken word as "dog".
     without_markup = s.lower().replace("*", "").replace("_", "").replace("`", "")
@@ -3436,7 +3427,7 @@ def run_oracles(results: List[BeatResult], events: List[str]) -> List[Dict[str, 
         add("HIGH", "no-auth", "*", "auth_success never received")
     if "ai_transcription" not in events:
         add("HIGH", "no-output-transcription", "*",
-            "no ai_transcription messages — enable output_audio_transcription in build_gemini_config (lumina_tutor.py)")
+            "no ai_transcription messages — the session sends none (openai_live.py)")
 
     for r in results:
         spoken = r.transcript or r.ai_text
@@ -3738,7 +3729,7 @@ def write_report(path: str, component_id: str, journey: Dict[str, Any],
     lines = [
         f"# Tier-3 Live Tutor Report — {component_id} — {date.today().isoformat()}",
         "",
-        f"Headless synthetic student drove {runs} real Gemini Live session(s) over the same",
+        f"Headless synthetic student drove {runs} real Live session(s) over the same",
         "generated content; transcripts are the tutor's actual spoken words (`ai_transcription`).",
         f"A finding is CONFIRMED at ≥2/3 of runs{'' if runs > 1 else ' (single run: everything counts)'}.",
         "",
