@@ -92,7 +92,7 @@
         },
         {
           "do": "wait",
-          "ms": 2500
+          "ms": 4500
         }
       ]
     },
@@ -125,7 +125,7 @@
         },
         {
           "do": "wait",
-          "ms": 3500
+          "ms": 5000
         }
       ]
     },
@@ -186,6 +186,7 @@
   "polish": [
     "The bar is the hold made visible: it fills only while the finger is down and runs back at half speed when it lets go, so a run of quick taps never fills it.",
     "The robot, its bar and its button are one big press target; a full bar stays full.",
-    "12-17: the proof holds 1.1 s past the fill time and a slow frame counts up to 250 ms, so a busy machine does not drop the play."
+    "12-17: the proof holds 1.1 s past the fill time and a slow frame counts up to 250 ms, so a busy machine does not drop the play.",
+    "12-22: the scene gives the bar in tens and each miss waits until the bar is empty, so the scene ends the same every run; before, it was caught part way down and the entry read as stale."
   ]
 }
