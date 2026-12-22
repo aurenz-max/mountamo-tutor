@@ -102,6 +102,8 @@ describe('one letter sound on OpenAI', () => {
     ['m for n, which it mixes up', 'sound_m', .95, { accepted: false, miss: null }],
     ['another letter with a vowel', 'sound_v_with_vowel', .9, { accepted: true, reading: 'other_sound', miss: 'other_sound' }],
     ['a pick that is not on the list', 'nnn', .9, { accepted: false, heard: 'said_something_else', miss: null }],
+    ['the right sound, just over the gate', 'sound_n', .55, { accepted: true, miss: null }],
+    ['another sound, just over the gate', 'sound_t', .55, { accepted: false, miss: null }],
     ['an unsure pick', 'sound_t', .4, { accepted: false, miss: null }],
   ])('on an n item, %s', async (_n, pick, p, want) => {
     vi.stubEnv('LUMINA_LEARNER_AI', 'openai'); vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');

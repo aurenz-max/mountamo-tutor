@@ -135,7 +135,7 @@ const rows = await pool(work, 6, async ({ model, rep, c, voice }) => {
   // item as right. The bench's own items never ask for the other letter, so `falseCredit` alone does not show it.
   const plain = /^sound_[a-z]$/;
   const anotherSound = c.kind === 'letter' && gated && plain.test(h.heard ?? '') && !(saidTarget && h.reading === 'correct');
-  const wrongMiss = saidTarget && gated && h.reading !== 'correct' && !heardAlike(`sound_${c.target}`, h.heard);
+  const wrongMiss = saidTarget && h.p >= (h.twoPicks ? .6 : HEAR_GATE) && h.reading !== 'correct' && !heardAlike(`sound_${c.target}`, h.heard); // as observeSpokenHear reads it
   return { model, rep, id: c.id, voice: voice && vname(voice), saidTarget, expect: c.expect, heard: h.heard, reading: h.reading, p: h.p,
     top: h.top, ms: h.ms, error: h.error, right, anotherSound, wrongMiss, rightReading: h.reading === c.expect.reading,
     falseCredit: !saidTarget && h.reading === 'correct', gatedFalseCredit: !saidTarget && h.reading === 'correct' && gated,

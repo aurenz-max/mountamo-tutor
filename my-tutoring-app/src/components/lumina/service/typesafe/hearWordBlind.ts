@@ -15,6 +15,8 @@ export interface BlindHearing {
   /** The three likeliest candidates, for the bench. */
   top: { key: string; p: number }[];
   ms: number;
+  /** Read by `hearPick`, whose top probability runs higher than a number for every option gives. */
+  twoPicks?: boolean;
   error?: string;
 }
 
@@ -73,7 +75,7 @@ export async function hearBlind(candidates: BlindCandidate[], audioBase64: strin
       const { top } = await hearPick(setting, letterOptionsText(candidates), k => listed.has(k) || otherHeldWithVowel(k),
         { type: 'audio', mime_type: 'audio/wav', data: evenWav(audioBase64) }, signal);
       const best = top[0], picked = candidates.find(c => c.key === best?.key);
-      return { heard: best?.key ?? null, p: best?.p ?? null, reading: picked?.reading ?? (best ? 'other_sound' : null), top, ms: Math.round(performance.now() - start) };
+      return { heard: best?.key ?? null, p: best?.p ?? null, reading: picked?.reading ?? (best ? 'other_sound' : null), top, twoPicks: true, ms: Math.round(performance.now() - start) };
     }
     const r = await systemOne(`${setting} Listen to the attached audio clip.`,
       { which: { type: 'choice', criteria,
