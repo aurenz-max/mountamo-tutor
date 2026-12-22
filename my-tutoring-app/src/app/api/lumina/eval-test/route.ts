@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { UNIVERSAL_CATALOG } from '@/components/lumina/service/manifest/catalog';
 import { generateComponentContent } from '@/components/lumina/service/geminiService';
+import { withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withSpendSource } from '@/components/lumina/service/spend/spendMeter';
 import type { ComponentDefinition, EvalModeDefinition } from '@/components/lumina/types';
 
@@ -474,9 +475,9 @@ function summarizeData(data: Record<string, unknown>): Record<string, unknown> {
 
 // A test route: its Gemini calls count against the automated daily cap, whoever started the server (spendMeter.ts).
 export async function GET(request: NextRequest) {
-  return withSpendSource('harness', new URL(request.url).searchParams.get('componentId') ?? 'eval-test', () => handleGet(request));
+  return withSpendSource('harness', new URL(request.url).searchParams.get('componentId') ?? 'eval-test', () => withDataScope('content', () => handleGet(request)));
 }
 
 export async function POST(request: NextRequest) {
-  return withSpendSource('harness', 'eval-test', () => handlePost(request));
+  return withSpendSource('harness', 'eval-test', () => withDataScope('content', () => handlePost(request)));
 }

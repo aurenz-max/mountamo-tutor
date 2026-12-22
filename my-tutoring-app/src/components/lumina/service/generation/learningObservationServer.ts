@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { withDataScope } from '../aiProvider/dataScope';
 import type { LearningObservationConsumer, LearningObservationRetest } from '../../types';
 import { backend, currentLessonId, deliveredLearningObservations } from './generationRequest';
 import { retestHypothesis, scopedObservations, type DeliveredObservation, type PublishedScope } from './learningObservationPacket';
@@ -42,7 +43,8 @@ export async function generateWithLearningObservations<T extends { data: Adapted
       observations = scopedObservations(packet, task);
     }
   }
-  const generated = await generate(observations.length ? { ...config, learningObservations: observations } : config);
+  const generated = await (observations.length
+    ? withDataScope('learner', () => generate({ ...config, learningObservations: observations })) : generate(config));
   if (!generated) return generated;
   // Never accept a receipt or an origin stamped by a generator, a config or cached data.
   delete generated.data.misconceptionOpportunity;

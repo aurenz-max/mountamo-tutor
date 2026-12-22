@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server';
+import { carriesLearner, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { generateExhibitManifestStreaming } from '@/components/lumina/service/manifest/gemini-manifest';
 
 export async function POST(request: NextRequest) {
@@ -42,7 +43,8 @@ export async function POST(request: NextRequest) {
     // Start the manifest generation in the background
     (async () => {
       try {
-        const manifest = await generateExhibitManifestStreaming(
+        const learnerFree = !carriesLearner(studentContext);
+        const manifest = await withDataScope(learnerFree ? 'content' : 'learner', () => generateExhibitManifestStreaming(
           topic,
           gradeLevel,
           objectives,
@@ -54,8 +56,8 @@ export async function POST(request: NextRequest) {
           },
           // The student decides only whether pilot canvases are offered (agent-canvas/pilotVotes.ts).
           { studentId: typeof studentId === 'string' || typeof studentId === 'number' ? String(studentId) : null },
-        );
-        await safeWrite({ type: 'complete', manifest });
+        ));
+        await safeWrite({ type: 'complete', manifest: { ...manifest, learnerFree } });
       } catch (error: any) {
         await safeWrite({ type: 'error', error: error?.message ?? String(error) });
       } finally {

@@ -6,6 +6,7 @@ import {
 } from "../types";
 
 import { generateIntroBriefing as generateIntroBriefingWithSubject } from "./curator-brief/gemini-curator-brief";
+import { currentDataScope, itemCarriesLearner, withDataScope } from './aiProvider/dataScope';
 import type { StudentPersona } from "./studentContext/types";
 import { normalizeObjectiveGrade } from "./generation/resolveGenerationContext";
 
@@ -184,8 +185,9 @@ export const generateComponentContent = async (
     // Learner notes come only from the verified launch packet; a client-sent `learnerNotes` is dropped.
     const { withLearnerNotes } = await import('./attemptNotes/withLearnerNotes');
     const pinnedMode = typeof item.config?.targetEvalMode === 'string' ? item.config.targetEvalMode : undefined;
-    const noted = await withLearnerNotes(item, topic, { name: item.componentId, does: entry?.description,
-      mode: entry?.evalModes?.find((m: { evalMode: string; label: string }) => m.evalMode === pinnedMode)?.label ?? pinnedMode });
+    // The notes are about the child, whatever the rest of the lesson carries.
+    const noted = await withDataScope('learner', () => withLearnerNotes(item, topic, { name: item.componentId, does: entry?.description,
+      mode: entry?.evalModes?.find((m: { evalMode: string; label: string }) => m.evalMode === pinnedMode)?.label ?? pinnedMode }));
     const { withNoteFocus } = await import('./attemptNotes/focus');
     const { checkLearnerNotes, cleanLearnerNotes, scrubLearnerNotes } = await import('./attemptNotes/notes');
     const { appendLearnerNotesLedger } = await import('./fitGate/fitLedger');
@@ -207,7 +209,8 @@ export const generateComponentContent = async (
         picked: focus.length, named: check.named, present: check.present, outcome: check.outcome, redrawn });
       return out;
     };
-    const draw = (notes: string[]) => withNoteFocus(focus, async () => {
+    const scope = focus.length || itemCarriesLearner(item) ? 'learner' : currentDataScope();
+    const draw = (notes: string[]) => withDataScope(scope, () => withNoteFocus(focus, async () => {
       const it = notes.length ? withRedrawNotes(noted, notes) : noted;
       // The notes are prompt input only: nothing a generator copied from them may reach the client.
       const clean = (out: any) => (focus.length ? scrubLearnerNotes(out) : out);
@@ -217,7 +220,7 @@ export const generateComponentContent = async (
           async config => await generator({ ...it, config }, topic, gradeLevelContext, normalizedGrade) as any));
       }
       return clean(await generator(it, topic, gradeLevelContext, normalizedGrade));
-    });
+    }));
 
     // Graded content is checked against its objective before it ships (fitGate/).
     // Ungraded teaching surfaces have no tasks to check.
