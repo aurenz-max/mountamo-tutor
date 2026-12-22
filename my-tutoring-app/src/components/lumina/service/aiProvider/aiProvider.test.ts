@@ -76,6 +76,13 @@ describe('requests', () => {
     expect([body.tools, body.instructions]).toEqual([undefined, expect.stringContaining('no code tool')]);
   });
 
+  it('a search tool becomes OpenAI web search, with reasoning on even in the light tier', () => {
+    const p = { model: 'gemini-flash-lite-latest', contents: 'hi', config: { tools: [{ googleSearch: {} }] } };
+    expect(unsupported(p)).toBeNull();
+    expect(buildRequest(p).body).toMatchObject({ tools: [{ type: 'web_search' }], reasoning: { effort: 'low' } });
+    expect(unsupported({ ...p, config: { tools: [{ googleMaps: {} }] } })).toBe('the googleMaps tool');
+  });
+
   it('a tool loop gets its calls back with their ids and returns the model\'s own output', async () => {
     vi.stubEnv('OPENAI_API_KEY', 'k');
     const output = [{ type: 'reasoning', id: 'rs', encrypted_content: 'e' }, { type: 'function_call', call_id: 'c1', name: 'look', arguments: '{"n":2}' }];

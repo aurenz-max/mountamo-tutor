@@ -54,7 +54,7 @@ registerContextGenerator('cause-effect-chain', async (ctx) => ({
 // Migration status: 2/2 history primitives registered
 // ============================================================================
 
-// Map Explorer (globe + continents/oceans; town maps of real places from Google Maps; compass directions, routes)
+// Map Explorer (globe + continents/oceans; town maps of real places found by a web search; compass directions, routes)
 registerContextGenerator('map-explorer', async (ctx) => ({
   type: 'map-explorer',
   instanceId: ctx.instanceId,
