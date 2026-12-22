@@ -1,0 +1,27 @@
+{
+ "id": "nest",
+ "words": [
+  "nest",
+  "bird's nest"
+ ],
+ "emoji": [
+  "🪺",
+  "🪹"
+ ],
+ "kind": "nature",
+ "subject": "a round nest of twigs with three blue eggs",
+ "about": "Twigs wound into a deep bowl that keeps eggs together.",
+ "shows": [
+  "birds",
+  "spring",
+  "animal homes",
+  "letter N",
+  "short e",
+  "counting three"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "a bird builds it and lays eggs in it",
+  "stand_in": "🪺"
+ }
+}

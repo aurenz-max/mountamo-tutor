@@ -1,0 +1,25 @@
+{
+ "id": "moon",
+ "words": [
+  "moon",
+  "crescent moon"
+ ],
+ "emoji": [
+  "🌙"
+ ],
+ "kind": "nature",
+ "subject": "a crescent moon with grey craters",
+ "about": "The lit part of the moon, curved like a banana, with round craters.",
+ "shows": [
+  "sky",
+  "night",
+  "space",
+  "letter M",
+  "rhymes with spoon"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "you see it in the sky at night",
+  "stand_in": "🌙"
+ }
+}

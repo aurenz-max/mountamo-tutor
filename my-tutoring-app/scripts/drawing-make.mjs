@@ -44,8 +44,8 @@ mkdirSync(previews, { recursive: true });
 let failed = 0;
 for (const id of ids) {
   const t = Date.now(), spec = JSON.parse(readFileSync(resolve(specs, id, 'spec.json'), 'utf8'));
-  const { build, view, motion, creature } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
-  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs')) : drawSvg(model, camera(view), { motion });
+  const { build, view, motion, creature, ground = true } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
+  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs')) : drawSvg(model, camera(view), { motion, ground });
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
   if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving.svg);

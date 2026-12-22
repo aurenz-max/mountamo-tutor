@@ -66,7 +66,7 @@ RETRY_WAIT_S = (1.0, 15.0)
 HANDLE_TTL_S = 2 * 60 * 60
 # A line about what the tutor is going to do, not for the child. Read only on a lead-in before a tool call.
 SELF_TALK = re.compile(r"\b(let me (?:take|check|get|look|see|watch|think|help|say|read)|i'?(?:ll| will) (?:say|read|check|watch|take|look)|"
-                       r"i(?:'m| am) going to|get(?:ting)? ready to|workspace|canvas)\b", re.I)
+                       r"i(?:'m| am) going to|we'?(?:ll| will) (?:check|watch)|for updates|get(?:ting)? ready to|workspace|canvas)\b", re.I)
 
 # USD per 1M tokens: text in, cached text in, audio in, cached audio in, text out, audio out (pricing page, 2026-12-22).
 PRICES = {"mini": (0.60, 0.06, 10.0, 0.30, 2.40, 20.0), "full": (4.0, 0.40, 32.0, 0.40, 24.0, 64.0)}

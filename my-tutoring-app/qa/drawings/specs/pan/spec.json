@@ -1,0 +1,25 @@
+{
+ "id": "pan",
+ "words": [
+  "pan",
+  "frying pan"
+ ],
+ "emoji": [
+  "🍳"
+ ],
+ "kind": "kitchen",
+ "subject": "a red frying pan with a grey cooking surface and a wooden handle",
+ "about": "A wide shallow pan with sloping sides and one long handle.",
+ "shows": [
+  "kitchen",
+  "cooking",
+  "letter P",
+  "short a",
+  "rhymes with fan"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "you fry an egg in it",
+  "stand_in": "🍳"
+ }
+}

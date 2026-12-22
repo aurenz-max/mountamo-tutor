@@ -12,6 +12,7 @@ import { compileDisplay, MAX_SPEC_SOURCE } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
 import { SHARED_PARAMS } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
+import { TUTOR_HIDES } from '../../../primitives/visual-primitives/core/agent-canvas/canvasTutorFacts';
 import { validateAgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvas.boss';
 
 /** One problem on a shared program: its params, its words, and the two playthroughs that were run on it. */
@@ -37,11 +38,12 @@ export interface CanvasProblem {
 type Challenge = AgentCanvasData['challenges'][number];
 
 /** One problem (or one lever's changed problem) as a challenge on the lesson's shared page. */
-const challengeOf = (id: string, title: string, p: Pick<CanvasProblem, 'params' | 'proof' | 'miss' | 'scene' | 'proofScene' | 'missScene' | 'missId' | 'spoken' | 'difficulty' | 'teach'>, ask: string, goal: string): Challenge => ({
+const challengeOf = (id: string, title: string, p: Pick<CanvasProblem, 'params' | 'proof' | 'miss' | 'scene' | 'proofScene' | 'missScene' | 'missId' | 'spoken' | 'difficulty' | 'teach'>, ask: string, goal: string, tutorHides?: readonly string[]): Challenge => ({
   id, title, ask, goal, params: p.params ?? {}, proof: p.proof ?? [], miss: p.miss ?? [], scene: p.scene ?? null,
   ...(p.proofScene != null ? { proofScene: p.proofScene } : {}), ...(p.missScene != null ? { missScene: p.missScene } : {}), ...(p.missId ? { missId: p.missId } : {}),
   // An explain item is judged on meaning, so the page's one-value answer is not its key.
   ...(p.spoken && !p.teach ? { spoken: p.spoken } : {}), ...(p.difficulty ? { difficulty: p.difficulty } : {}), ...(p.teach ? { teach: p.teach } : {}),
+  ...(tutorHides ? { tutorHides } : {}),
 });
 
 /** The problems a lesson shows: all of them up to `max`; past that, the run of `max` nearest the asked band, in order. */
@@ -89,9 +91,11 @@ export function wrongPlay<P extends { version: number; steps: readonly unknown[]
  * wrong attempt in the play log: the last clean one of the last version.
  */
 export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missScene'> & Partial<Pick<CanvasData, 'miss' | 'proofScene' | 'missScene'>> & { problems?: CanvasProblem[] },
-  opts: { grade?: string; rebuild?: boolean; set?: CanvasSet } = {}): AgentCanvasData {
+  opts: { grade?: string; rebuild?: boolean; set?: CanvasSet; id?: string } = {}): AgentCanvasData {
   const debug = (c.agentDebug ?? {}) as Record<string, unknown> & { playLog?: PlayRecord[] };
   const plays = debug.playLog ?? [];
+  // Every lesson built from a canvas a person has read carries its answer facts, whoever opens it (a lesson, a play day, the tester).
+  const hides = opts.id && Object.hasOwn(TUTOR_HIDES, opts.id) ? TUTOR_HIDES[opts.id] : undefined;
   if (c.problems?.length) {
     // A spec with easy, normal and stretch runs holds up to 8 problems; a saved run opened whole shows one run of them.
     const all = c.problems;
@@ -108,8 +112,8 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
         const id = `canvas-${i + 1}`, ask = p.ask ?? c.ask, goal = p.goal ?? c.goal;
         // The kit's slots (help_1, help_2, simpler_1): each lever's item is this problem with the lever's params.
         const levers = slotLevers<CanvasLever, Challenge>((p.levers ?? []).map(l => ({ kind: l.kind, when: l.when, says: l.says, item: l })),
-          (l, slot) => challengeOf(`${id}-${slot}`, c.title, l, l.ask ?? ask, l.goal ?? goal));
-        return { ...challengeOf(id, c.title, p, ask, goal), ...(levers.length ? { levers } : {}) };
+          (l, slot) => challengeOf(`${id}-${slot}`, c.title, l, l.ask ?? ask, l.goal ?? goal, hides));
+        return { ...challengeOf(id, c.title, p, ask, goal, hides), ...(levers.length ? { levers } : {}) };
       }),
       agentDebug: { ...debug, playLog: plays.map(({ png: _png, ...play }) => play) },
     });

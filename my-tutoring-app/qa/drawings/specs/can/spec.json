@@ -1,0 +1,27 @@
+{
+ "id": "can",
+ "words": [
+  "can",
+  "tin can"
+ ],
+ "emoji": [
+  "🥫"
+ ],
+ "kind": "container",
+ "subject": "a steel can of tomatoes with a paper label and a pull ring",
+ "about": "A sealed steel can with ridges on its lid and a ring to open it.",
+ "shows": [
+  "kitchen",
+  "food",
+  "recycling",
+  "cylinder",
+  "letter C",
+  "short a",
+  "rhymes with pan"
+ ],
+ "lesson": {
+  "category": "container",
+  "clue": "it is made of metal and keeps food inside",
+  "stand_in": "🥫"
+ }
+}

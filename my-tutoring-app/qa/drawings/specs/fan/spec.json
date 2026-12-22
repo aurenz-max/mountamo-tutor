@@ -1,0 +1,28 @@
+{
+ "id": "fan",
+ "words": [
+  "fan",
+  "electric fan"
+ ],
+ "emoji": [
+  "🪭"
+ ],
+ "kind": "object",
+ "subject": "an electric desk fan with three blue blades behind a wire guard",
+ "about": "Three blades turn behind a round wire guard and push the air.",
+ "shows": [
+  "home",
+  "keeping cool",
+  "wind",
+  "machines",
+  "letter F",
+  "short a",
+  "rhymes with van"
+ ],
+ "moves": "its blades spin round",
+ "lesson": {
+  "category": "object",
+  "clue": "it blows air to keep you cool",
+  "stand_in": "🪭"
+ }
+}
