@@ -8,7 +8,7 @@ import { CONTINENT_FEATURES, WATER_FEATURES, WORLD_RELATIONS } from './mapGeo';
 
 /** Real places around Boston Common, as Gemini with Google Maps returned them (2026-10-17 probe). */
 const BOSTON: TownMap = {
-  name: 'Downtown Boston', city: 'Boston', source: 'google_maps', center: { lat: 42.3554, lng: -71.0618 },
+  name: 'Downtown Boston', city: 'Boston', source: 'searched', center: { lat: 42.3554, lng: -71.0618 },
   places: [
     { name: 'The Advent School', kind: 'school', lat: 42.35759, lng: -71.07062 },
     { name: 'Boston Common', kind: 'park', lat: 42.3554, lng: -71.0655 },

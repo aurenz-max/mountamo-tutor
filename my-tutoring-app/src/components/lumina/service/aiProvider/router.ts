@@ -7,7 +7,7 @@
  *                                LUMINA_HOME_SERVER=yes    this server serves only Chris's own household (his choice, 2026-12-22).
  *                                                          Ignored on Vercel, which other families can reach.
  *
- * Both default to Gemini. A call OpenAI cannot run (Google Maps) stays on Gemini.
+ * Both default to Gemini. A call OpenAI cannot run stays on Gemini (none is known today).
  */
 import type { GenerateContentParameters, GoogleGenAI } from '@google/genai';
 import { currentDataScope, type DataScope } from './dataScope';
