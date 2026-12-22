@@ -79,7 +79,8 @@ class Upsampler:
 
 
 class StuckSound:
-    """Notices a voice that has stopped talking and only holds one sound. The model, asked for "sss", once hissed for 25 seconds."""
+    """Notices a voice that has stopped talking and only holds one sound, or none. The model, asked for "sss", once hissed for 25
+    seconds, and once said "Listen." and then sent 5 seconds of silence, under a transcript of the whole line."""
     FRAME = OUT_RATE // 5
     # A teacher holds a sound for a second or two.
     LIMIT_S = 3.0
@@ -87,6 +88,7 @@ class StuckSound:
     def __init__(self):
         self.rest = np.zeros(0)
         self.last: Optional[np.ndarray] = None
+        self.loud = False
         self.held = 0.0
 
     def __call__(self, pcm: bytes) -> bool:
@@ -97,8 +99,10 @@ class StuckSound:
             # Energy in 24 bands: the shape of the sound, whatever its fine grain.
             bands = np.log1p(np.array([np.mean(b) for b in np.array_split(np.abs(np.fft.rfft(frame * np.hanning(self.FRAME)))[4:], 24)]))
             same = self.last is not None and np.mean(np.abs(bands - self.last)) < 0.45
-            self.held = self.held + 0.2 if loud and same else 0.0
-            self.last = bands
+            # Silence is one sound too. A change between the two starts the count again.
+            going = same if loud else not self.loud
+            self.held = self.held + 0.2 if going else 0.0
+            self.last, self.loud = bands, loud
             if self.held >= self.LIMIT_S:
                 return True
         self.rest = x

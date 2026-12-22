@@ -1,0 +1,24 @@
+{
+ "id": "wheel-loader",
+ "words": [
+  "wheel loader",
+  "front loader"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a yellow wheel loader holding a bucket of gravel up high beside a gravel heap, seen from its front left",
+ "about": "Four huge tyres, a cab, and two lifting arms that carry a wide toothed bucket. It scoops gravel, lifts it and tips it out.",
+ "shows": [
+  "scooping and lifting",
+  "construction site",
+  "machine parts",
+  "up and down",
+  "full and empty"
+ ],
+ "moves": "it scoops gravel, lifts it high and tips it out",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it scoops up gravel in a big bucket and lifts it high",
+  "stand_in": "🚜"
+ }
+}

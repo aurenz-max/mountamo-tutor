@@ -1,0 +1,23 @@
+{
+ "id": "dump-truck",
+ "words": [
+  "dump truck"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a red three-axle dump truck with its steel box tipped up, seen from its front left",
+ "about": "A long hood, a cab with a tall exhaust pipe, and an empty steel box raised by a hydraulic hoist. The tailgate hangs open.",
+ "shows": [
+  "construction site",
+  "hauling",
+  "up and down",
+  "vehicle parts",
+  "ramps and tipping"
+ ],
+ "moves": "its box tips up, rocks slide out onto a pile, and the box comes down",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it tips up its back to pour out rocks",
+  "stand_in": "🚚"
+ }
+}

@@ -380,7 +380,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
               ${revealed && isTarget ? 'ring-2 ring-emerald-400/40' : ''}
             `}
           >
-            <LuminaPicture set={pictures} word={option.word} emoji={option.emoji} emojiSize="text-4xl" className="h-40 w-60" />
+            <LuminaPicture set={pictures} word={option.word} emoji={option.emoji} emojiSize="text-4xl" className="h-40 w-60" moves={revealed && isTarget} />
             {/* The word appears only after credit. */}
             {revealed && isTarget && (
               <span className="text-sm font-bold">{option.word}</span>
@@ -422,7 +422,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                 onClick={hearQuestion}
                 className={stimulusCardClass('bg-emerald-500/10', 'border-emerald-500/30') + 'px-12 py-8'}
               >
-                <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-7xl" className="h-56 w-80" />
+                <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-7xl" className="h-56 w-80" moves={revealed} />
                 {revealed && (
                   <div className="text-2xl font-black text-emerald-200 mt-2">{item.word}</div>
                 )}
@@ -442,14 +442,14 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                 onClick={hearQuestion}
                 className={stimulusCardClass('bg-amber-500/10', 'border-amber-500/30') + 'px-10 py-6'}
               >
-                <LuminaPicture set={pictures} word={item.baseWord ?? ''} emoji={item.baseEmoji ?? ''} emojiSize="text-5xl" />
+                <LuminaPicture set={pictures} word={item.baseWord ?? ''} emoji={item.baseEmoji ?? ''} emojiSize="text-5xl" moves={revealed} />
                 <div className="text-2xl font-black text-amber-200 mt-2">{item.baseWord}</div>
               </div>
               <span className="text-2xl text-slate-500">🔁</span>
               <div className="rounded-2xl bg-white/5 border-2 border-dashed border-amber-300/40 px-10 py-6 text-center min-w-[120px]">
                 {revealed ? (
                   <>
-                    <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-5xl" />
+                    <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-5xl" moves={revealed} />
                     <div className="text-2xl font-black text-amber-200 mt-2">{item.word}</div>
                   </>
                 ) : (
@@ -478,7 +478,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                   + (revealed ? 'ring-2 ring-emerald-400/50 ' : '')
                 }
               >
-                <LuminaPicture set={pictures} word={item.baseWord ?? ''} emoji={item.baseEmoji ?? ''} emojiSize="text-5xl" />
+                <LuminaPicture set={pictures} word={item.baseWord ?? ''} emoji={item.baseEmoji ?? ''} emojiSize="text-5xl" moves={revealed} />
                 <div className="text-2xl font-black text-pink-200 mt-2">{item.baseWord}</div>
                 {revealed && (
                   <div className="text-sm font-bold text-emerald-300 mt-2">🧩 They go together!</div>
@@ -540,7 +540,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                 className={stimulusCardClass('bg-purple-500/10', 'border-purple-500/30') + 'px-8 py-6 max-w-md'}
               >
                 {revealed ? (
-                  <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-5xl" />
+                  <LuminaPicture set={pictures} word={item.word} emoji={item.emoji} emojiSize="text-5xl" moves={revealed} />
                 ) : (
                   <span className="text-4xl">💬</span>
                 )}

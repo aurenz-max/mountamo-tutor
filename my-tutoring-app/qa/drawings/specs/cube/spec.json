@@ -1,0 +1,21 @@
+{
+ "id": "cube",
+ "words": [
+  "cube"
+ ],
+ "emoji": [],
+ "kind": "shape",
+ "subject": "a cyan glass cube whose far edges show through",
+ "about": "Six equal square faces, twelve edges and eight corners, all visible through the glass.",
+ "shows": [
+  "3D shapes",
+  "faces, edges and corners",
+  "squares",
+  "volume"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it has six square sides, all the same size",
+  "stand_in": "🧊"
+ }
+}

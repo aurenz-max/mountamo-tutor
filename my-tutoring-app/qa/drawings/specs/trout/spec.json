@@ -1,0 +1,27 @@
+{
+ "id": "trout",
+ "words": [
+  "trout",
+  "rainbow trout",
+  "fish"
+ ],
+ "emoji": [
+  "🐟"
+ ],
+ "subject": "a rainbow trout with a pink stripe and black spots, swimming",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has fins and breathes under the water",
+  "stand_in": "🐟"
+ },
+ "about": "A rainbow trout with eight fins, a gill cover and a spotted back.",
+ "kind": "animal",
+ "shows": [
+  "fins and gills",
+  "river animals",
+  "swimming",
+  "how animals move",
+  "letter T"
+ ],
+ "moves": "It swims: a wave runs down its body and grows toward the tail."
+}

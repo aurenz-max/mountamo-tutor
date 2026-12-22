@@ -1,0 +1,21 @@
+{
+ "id": "ball",
+ "words": [
+  "sphere",
+  "ball"
+ ],
+ "emoji": [],
+ "kind": "shape",
+ "subject": "a cyan glass sphere",
+ "about": "Round every way, with no flat faces, edges or corners.",
+ "shows": [
+  "3D shapes",
+  "round",
+  "rolls"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it is round every way and rolls",
+  "stand_in": "🔵"
+ }
+}

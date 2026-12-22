@@ -114,6 +114,8 @@ my-tutoring-app/qa/**/*.html
 # Exception (2026-11-28): a canvas spec is source, not run output. The CI canvas gate reads it beside program.tsx.
 !my-tutoring-app/qa/canvas/specs/*/spec.json
 !my-tutoring-app/qa/subskill-parts/parts.json
+# A drawing is its model and its catalog words, both hand-written.
+!my-tutoring-app/qa/drawings/specs/*/spec.json
 
 # Daily AI spend ledger (spendMeter.ts); .gemini-spend is its old name
 .ai-spend/

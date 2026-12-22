@@ -1,0 +1,21 @@
+{
+ "id": "cylinder",
+ "words": [
+  "cylinder"
+ ],
+ "emoji": [],
+ "kind": "shape",
+ "subject": "an indigo glass cylinder standing on its end",
+ "about": "Two flat round ends and one curved side.",
+ "shows": [
+  "3D shapes",
+  "circles",
+  "curved and flat faces",
+  "rolls and stacks"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it is round like a can and flat at both ends",
+  "stand_in": "🥫"
+ }
+}

@@ -77,7 +77,10 @@ def created(i="r1"):
 
 
 def audio(i="r1", ms=100, item="a1"):
-    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(b"\0" * 48 * ms).decode()}
+    # A tone that moves, as talk does: a long silence or one held sound counts as a stuck voice.
+    t = np.arange(24 * ms) / 24000
+    pcm = (3000 * np.sin(2 * np.pi * (200 + 700 * (t // 0.2 % 5)) * t)).astype("<i2").tobytes()
+    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(pcm).decode()}
 
 
 def words(t, i="r1"):
@@ -267,6 +270,16 @@ def test_talk_is_not_taken_for_a_stuck_sound():
     assert not any(stuck(x.astype("<i2").tobytes()) for x in talk)
     held = (rng.normal(0, 1500, 24000 * 2)).astype("<i2").tobytes()
     assert not openai_live.StuckSound()(held)
+
+
+def test_a_voice_that_goes_silent_is_noticed_but_a_pause_is_not():
+    rng, t = np.random.default_rng(0), np.arange(4800) / 24000
+    word = b"".join((3000 * np.sin(2 * np.pi * rng.uniform(120, 3000) * t)).astype("<i2").tobytes() for _ in range(3))
+
+    def hush(seconds):
+        return rng.normal(0, 50, int(24000 * seconds)).astype("<i2").tobytes()
+    assert openai_live.StuckSound()(word + hush(5))
+    assert not openai_live.StuckSound()(word + hush(2) + word + hush(2))
 
 
 def test_resampling_keeps_high_sounds_and_does_not_depend_on_chunk_size():

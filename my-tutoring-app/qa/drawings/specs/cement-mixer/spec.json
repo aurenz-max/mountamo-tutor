@@ -1,0 +1,25 @@
+{
+ "id": "cement-mixer",
+ "words": [
+  "cement mixer",
+  "concrete mixer",
+  "cement truck"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a blue and white cement mixer truck with a tilted drum, seen from its front left",
+ "about": "A flat blue cab, a big white drum with raised blue spirals that keeps turning so the concrete stays soft, and a chute at the back.",
+ "shows": [
+  "turning",
+  "construction site",
+  "mixing",
+  "spirals",
+  "vehicle parts"
+ ],
+ "moves": "its drum turns round and round",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "its big drum spins to mix concrete",
+  "stand_in": "🚚"
+ }
+}

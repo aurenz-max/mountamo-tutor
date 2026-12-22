@@ -1,0 +1,25 @@
+{
+ "id": "apple",
+ "words": [
+  "apple"
+ ],
+ "emoji": [
+  "🍎"
+ ],
+ "kind": "food",
+ "subject": "one red apple with yellow streaks round its stem",
+ "about": "A whole apple with a dimpled top and a woody stem.",
+ "shows": [
+  "fruit",
+  "food",
+  "counting objects",
+  "letter A",
+  "red",
+  "plants and seeds"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a crunchy fruit that grows on a tree",
+  "stand_in": "🍎"
+ }
+}

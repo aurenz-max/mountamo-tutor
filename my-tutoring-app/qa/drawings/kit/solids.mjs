@@ -138,7 +138,8 @@ export class Model {
   paint({ p, n, mat, width, curve, opacity = 1 }, solid = this.solids.at(-1)) {
     (solid.paints ??= []).push({ p: p.map(q => this.point(q)), n: this.dir(n), mat, width, curve, opacity });
   }
-  keep(solid) { this.solids.push({ part: this.name, id: this.solids.length, ...solid }); return this.solids.at(-1); }
+  /** `on: '<tag>'` fixes a piece to the last piece with that tag, as a window to a cab: it is painted straight after it. */
+  keep(solid) { if (solid.on) solid.host = this.solids.findLast(s => s.tag === solid.on).id; this.solids.push({ part: this.name, id: this.solids.length, ...solid }); return this.solids.at(-1); }
 }
 
 export function vertsOf(s) {
