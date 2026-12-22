@@ -18,9 +18,9 @@
     "ask": "word",
     "target": "you",
     "cards": [
-     "and",
      "a",
-     "you"
+     "you",
+     "and"
     ],
     "show": "you",
     "place": "bedroom",
@@ -28,47 +28,6 @@
    },
    "ask": "This word is \"you\". Hop to the same word.",
    "goal": "The friend stands at the sign with you.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#post-2"
-    },
-    {
-     "do": "wait",
-     "ms": 800
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#post-0"
-    },
-    {
-     "do": "wait",
-     "ms": 800
-    }
-   ],
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
-  },
-  {
-   "params": {
-    "mode": "find",
-    "ask": "word",
-    "target": "and",
-    "cards": [
-     "you",
-     "and",
-     "a"
-    ],
-    "show": "and",
-    "place": "bedroom",
-    "friend": "frog"
-   },
-   "ask": "Here is the word \"and\". Where is another one?",
-   "goal": "The friend stands at the sign with and.",
    "proof": [
     {
      "do": "click",
@@ -98,21 +57,22 @@
    "params": {
     "mode": "find",
     "ask": "word",
-    "target": "a",
+    "target": "and",
     "cards": [
-     "you",
      "and",
-     "a"
+     "a",
+     "you"
     ],
+    "show": "and",
     "place": "bedroom",
     "friend": "frog"
    },
-   "ask": "The new word is \"a\". Hop to \"a\"!",
-   "goal": "The friend stands at the sign with a.",
+   "ask": "Here is the word \"and\". Where is another one?",
+   "goal": "The friend stands at the sign with and.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -122,7 +82,47 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "a",
+    "cards": [
+     "and",
+     "a",
+     "you"
+    ],
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "The new word is \"a\", like a cat. Find that word.",
+   "goal": "The friend stands at the sign with a.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -154,9 +154,9 @@
     "ask": "word",
     "target": "you",
     "shells": [
-     "and",
      "a",
-     "you"
+     "you",
+     "and"
     ],
     "place": "bedroom",
     "friend": "frog"
@@ -166,7 +166,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -177,7 +177,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -185,7 +185,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -263,9 +263,9 @@
     "ask": "word",
     "target": "and",
     "cards": [
-     "and",
      "a",
-     "you"
+     "you",
+     "and"
     ],
     "place": "bedroom",
     "friend": "frog"
@@ -275,7 +275,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -285,7 +285,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -300,7 +300,7 @@
     {
      "kind": "help",
      "when": "the learner taps another word",
-     "says": "Here is the word on the card. Look at its first letter.",
+     "says": "Here is the word on the card. Is it long or short?",
      "params": {
       "show": "and"
      },
@@ -315,8 +315,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "and",
-       "you"
+       "you",
+       "and"
       ],
       "show": "and"
      },
@@ -328,7 +328,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -338,7 +338,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",

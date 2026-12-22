@@ -31,12 +31,12 @@
       "🥤"
      ],
      [
-      "cake",
-      "🎂"
-     ],
-     [
       "cupcake",
       "🧁"
+     ],
+     [
+      "cake",
+      "🎂"
      ]
     ],
     "place": "snow",
@@ -58,12 +58,12 @@
     "off": 0,
     "whole": "cupcake"
    },
-   "ask": "Cupcake. Drive cup away. What is left?",
+   "ask": "Cupcake. Drive cup away. What is left? Tap it.",
    "goal": "The picture of the cake is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -73,7 +73,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -88,7 +88,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
@@ -152,50 +152,50 @@
   },
   {
    "params": {
-    "word": "ball",
+    "word": "fly",
     "cars": [
      {
-      "say": "foot"
+      "say": "butter"
      },
      {
-      "say": "ball"
+      "say": "fly"
      }
     ],
     "pics": [
      [
-      "ball",
-      "⚽"
+      "fly",
+      "🪰"
      ],
      [
-      "football",
-      "🏈"
+      "butterfly",
+      "🦋"
      ],
      [
-      "foot",
-      "🦶"
+      "butter",
+      "🧈"
      ]
     ],
     "place": "park",
     "wrong": [
      {
-      "says": "football",
+      "says": "butterfly",
       "because": "says the whole word"
      },
      {
-      "says": "foot",
+      "says": "butter",
       "because": "says the piece that drove away"
      },
      {
-      "says": "net",
+      "says": "bird",
       "because": "names something that goes with it"
      }
     ],
     "mode": "off",
     "off": 0,
-    "whole": "football"
+    "whole": "butterfly"
    },
-   "ask": "Football. Drive foot away. What is left?",
-   "goal": "The picture of the ball is tapped.",
+   "ask": "Butterfly. Drive butter away. What is left? Tap it.",
+   "goal": "The picture of the fly is tapped.",
    "proof": [
     {
      "do": "click",
@@ -224,16 +224,16 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
        {
-        "say": "foot",
-        "pic": "🦶"
+        "say": "butter",
+        "pic": "🧈"
        },
        {
-        "say": "ball"
+        "say": "fly"
        }
       ]
      },
@@ -249,12 +249,12 @@
      "params": {
       "pics": [
        [
-        "football",
-        "🏈"
+        "butterfly",
+        "🦋"
        ],
        [
-        "ball",
-        "⚽"
+        "fly",
+        "🪰"
        ]
       ],
       "slow": true
@@ -299,16 +299,16 @@
     ],
     "pics": [
      [
-      "coat",
-      "🧥"
-     ],
-     [
       "sun",
       "☀️"
      ],
      [
       "rain",
       "🌧️"
+     ],
+     [
+      "coat",
+      "🧥"
      ]
     ],
     "place": "forest",
@@ -330,12 +330,12 @@
     "off": 1,
     "whole": "raincoat"
    },
-   "ask": "Raincoat. Drive coat away. What is left?",
+   "ask": "Raincoat. Drive coat away. What is left? Tap it.",
    "goal": "The picture of the rain is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -345,7 +345,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -360,7 +360,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the last one away.",
+     "says": "The last car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
@@ -435,16 +435,16 @@
     ],
     "pics": [
      [
-      "shark",
-      "🦈"
+      "star",
+      "⭐"
      ],
      [
       "fish",
       "🐟"
      ],
      [
-      "star",
-      "⭐"
+      "moon",
+      "🌙"
      ]
     ],
     "place": "garden",
@@ -466,7 +466,7 @@
     "off": 0,
     "whole": "starfish"
    },
-   "ask": "Starfish. Drive star away. What is left?",
+   "ask": "Starfish. Drive star away. What is left? Tap it.",
    "goal": "The picture of the fish is tapped.",
    "proof": [
     {
@@ -481,7 +481,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -496,7 +496,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
@@ -575,12 +575,12 @@
       "❄️"
      ],
      [
-      "snowman",
-      "⛄"
-     ],
-     [
       "man",
       "👨"
+     ],
+     [
+      "snowman",
+      "⛄"
      ]
     ],
     "place": "meadow",
@@ -602,7 +602,7 @@
     "off": 1,
     "whole": "snowman"
    },
-   "ask": "Snowman. Drive man away. What is left?",
+   "ask": "Snowman. Drive man away. What is left? Tap it.",
    "goal": "The picture of the snow is tapped.",
    "proof": [
     {
@@ -617,7 +617,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -632,7 +632,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the last one away.",
+     "says": "The last car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [

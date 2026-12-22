@@ -32,7 +32,7 @@
     "place": "snow",
     "friend": "dog"
    },
-   "ask": "This letter says iii, like igloo. Bring the shell that says iii.",
+   "ask": "This letter starts igloo. Bring the shell that says the start of igloo.",
    "goal": "The shell that says iii is on the board.",
    "proof": [
     {

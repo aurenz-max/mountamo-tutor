@@ -25,9 +25,9 @@
      "at": "last"
     },
     "shells": [
+     "n",
      "s",
-     "t",
-     "n"
+     "t"
     ],
     "place": "forest"
    },
@@ -36,7 +36,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -47,7 +47,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -55,7 +55,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -140,9 +140,9 @@
      "at": "last"
     },
     "shells": [
+     "b",
      "m",
-     "s",
-     "b"
+     "s"
     ],
     "place": "forest"
    },
@@ -151,7 +151,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -162,7 +162,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -170,7 +170,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -255,9 +255,9 @@
      "at": "last"
     },
     "shells": [
+     "s",
      "m",
-     "d",
-     "s"
+     "d"
     ],
     "place": "forest"
    },
@@ -266,7 +266,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -277,7 +277,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -285,7 +285,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -370,9 +370,9 @@
      "at": "last"
     },
     "shells": [
+     "l",
      "b",
-     "s",
-     "l"
+     "s"
     ],
     "place": "forest"
    },
@@ -381,7 +381,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -392,7 +392,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -400,7 +400,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -485,9 +485,9 @@
      "at": "last"
     },
     "shells": [
+     "c",
      "m",
-     "t",
-     "c"
+     "t"
     ],
     "place": "forest"
    },
@@ -496,7 +496,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -507,7 +507,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -515,7 +515,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {

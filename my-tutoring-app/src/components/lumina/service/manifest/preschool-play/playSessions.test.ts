@@ -81,17 +81,19 @@ describe('play sessions', () => {
   });
 
   it('asks a child to read only letters and words an earlier day taught', () => {
-    interface P { text?: string; word?: string; read?: boolean; words?: string[]; letters?: string; frame?: string; boxes?: string[]; target?: string; tags?: Array<{ word: string }> }
+    interface P { text?: string; word?: string; read?: boolean; words?: string[]; letters?: string; frame?: string; boxes?: string[]; start?: string; want?: { pictures?: string[]; rhymes?: string; starts?: string }; target?: string; tags?: Array<{ word: string }> }
     const problems = (id: string): P[] => JSON.parse(readFileSync(`qa/canvas/specs/${id}/spec.json`, 'utf8')).problems.map((p: { params: P }) => p.params);
     const known = new Set<string>(), words = new Set<string>(), wrong: string[] = [];
     // Each is the one box or tag left over once the taught ones are placed: the cat's tail, and the queen's qu.
+    // A canvas that spells a whole word: its other letters are only there to be left out.
+    const SPELL = /^(short-|make-a-word)/;
     const shown = new Set(['tail', 'qu']);
     for (const d of PLAY_DAYS) {
       const today = Array.from(new Set(sessionsOf(d).flatMap(s => s.canvases.filter(c => c.isNew).map(c => c.id))));
       for (const id of today) {
-        const reads = /^(read-|book-|peg-|slide-and|label-it|first-letter|finish-the-word|letter-post|all-letter-post)/.test(id);
+        const reads = /^(read-|book-|peg-|slide-and|label-it|first-letter|finish-the-word|letter-post|all-letter-post|last-letter|middle-letter|short-|change-a|word-family|make-a-word|more-)/.test(id);
         if (reads) for (const p of problems(id)) {
-          const printed = [p.text, p.word, ...(p.words ?? []), ...(p.tags ?? []).map(t => t.word), ...(p.boxes ?? []), p.letters?.split('').join(' '), p.frame?.replace('_', '')].filter(Boolean).join(' ');
+          const printed = [p.text, p.word, ...(p.words ?? []), ...(p.tags ?? []).map(t => t.word), ...(p.boxes ?? []), SPELL.test(id) ? p.want?.pictures?.join(' ') : p.letters?.split('').join(' '), p.want?.rhymes, p.want?.starts, p.start, p.frame?.replace(/_/g, '')].filter(Boolean).join(' ');
           for (const w of printed.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(Boolean)) {
             if (words.has(w) || shown.has(w)) continue;
             const missing = w.split('').filter(l => !known.has(l) && !(l === 'x' && (id === 'read-x-at-the-end' || known.has('x'))));
@@ -101,6 +103,7 @@ describe('play sessions', () => {
       }
       for (const id of today) {
         if (id.startsWith('letter-sounds-')) id.slice(14).split('').forEach(l => known.add(l));
+        if (id === 'read-two-letters') problems(id).forEach(p => words.add(String(p.target)));
         if (id.startsWith('sight-words-')) problems(id).forEach(p => words.add(String(p.target).toLowerCase()));
         if (id === 'read-x-at-the-end') known.add('x');
       }

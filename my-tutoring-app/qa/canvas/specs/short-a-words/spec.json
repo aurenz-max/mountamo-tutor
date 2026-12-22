@@ -36,7 +36,7 @@
     "frame": "_a_"
    },
    "demand": {
-    "support": "shown",
+    "support": "none",
     "case": "familiar"
    },
    "ask": "Finish the picture's word.",
@@ -65,7 +65,21 @@
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes nav: the letters in the wrong order, last sound first."
+   "missIs": "Makes nav: the letters in the wrong order, last sound first.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
   },
   {
    "params": {
@@ -78,7 +92,7 @@
     "frame": "___"
    },
    "demand": {
-    "support": "shown",
+    "support": "none",
     "case": "familiar"
    },
    "ask": "Make the picture's word.",
@@ -117,7 +131,59 @@
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes pam: the letters in the wrong order, last sound first."
+   "missIs": "Makes pam: the letters in the wrong order, last sound first.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "pm"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-m",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-p",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-p",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-m",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
   },
   {
    "params": {
@@ -130,7 +196,7 @@
     "frame": "___"
    },
    "demand": {
-    "support": "partial",
+    "support": "none",
     "case": "tempting"
    },
    "ask": "Make the picture's word.",
@@ -169,7 +235,59 @@
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes hot: the middle sound wrong."
+   "missIs": "Makes hot: the middle sound wrong.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "th"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-h",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-h",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
   },
   {
    "params": {
@@ -222,7 +340,59 @@
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes cin: the middle sound wrong."
+   "missIs": "Makes cin: the middle sound wrong.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "nc"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-c",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-n",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-n",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-c",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
   },
   {
    "params": {
@@ -275,7 +445,59 @@
      "to": "#c2-0"
     }
    ],
-   "missIs": "Makes dat: the first sound wrong."
+   "missIs": "Makes dat: the first sound wrong.",
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not hear the sound",
+     "says": "Snail says it slowly now. Tap the picture, and listen to each sound.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "The middle letter is there now. Which two go around it?",
+     "params": {
+      "slow": true,
+      "frame": "_a_",
+      "letters": "tb"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bin-b",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c2-0"
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bin-t",
+       "to": "#c0-0"
+      },
+      {
+       "do": "drag",
+       "target": "#bin-b",
+       "to": "#c2-0"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

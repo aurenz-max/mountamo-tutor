@@ -19,9 +19,9 @@
     "ask": "name",
     "target": "b",
     "cards": [
+     "b",
      "d",
-     "p",
-     "b"
+     "p"
     ],
     "show": "B",
     "place": "garden",
@@ -32,7 +32,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -42,7 +42,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -111,9 +111,9 @@
     "ask": "name",
     "target": "d",
     "cards": [
+     "p",
      "q",
-     "d",
-     "p"
+     "d"
     ],
     "show": "D",
     "place": "garden",
@@ -124,7 +124,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -134,7 +134,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -203,9 +203,9 @@
     "ask": "name",
     "target": "p",
     "cards": [
+     "b",
      "p",
-     "q",
-     "b"
+     "q"
     ],
     "show": "P",
     "place": "garden",
@@ -216,7 +216,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -226,7 +226,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -295,9 +295,9 @@
     "ask": "name",
     "target": "q",
     "cards": [
+     "q",
      "b",
-     "d",
-     "q"
+     "d"
     ],
     "show": "Q",
     "place": "garden",
@@ -308,7 +308,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -318,7 +318,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",

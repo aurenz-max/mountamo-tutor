@@ -20,9 +20,9 @@
     "ask": "name",
     "target": "X",
     "cards": [
+     "X",
      "Q",
-     "S",
-     "X"
+     "S"
     ],
     "show": "X",
     "place": "space",
@@ -33,7 +33,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -43,7 +43,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -61,9 +61,9 @@
     "ask": "name",
     "target": "Q",
     "cards": [
+     "S",
      "X",
-     "Q",
-     "S"
+     "Q"
     ],
     "show": "Q",
     "place": "space",
@@ -74,7 +74,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -84,7 +84,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -102,19 +102,19 @@
     "ask": "name",
     "target": "S",
     "cards": [
+     "Q",
      "S",
-     "X",
-     "Q"
+     "X"
     ],
     "place": "space",
     "friend": "dog"
    },
-   "ask": "One more new letter: S. Hop to S!",
+   "ask": "You know this one. Hop to S!",
    "goal": "The friend stands at the sign with S.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -124,7 +124,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -154,8 +154,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "S",
-       "X"
+       "Q",
+       "S"
       ],
       "show": "S"
      },
@@ -167,7 +167,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -177,7 +177,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -193,9 +193,9 @@
     "ask": "name",
     "target": "X",
     "shells": [
+     "x",
      "q",
-     "s",
-     "x"
+     "s"
     ],
     "place": "space",
     "friend": "dog"
@@ -205,7 +205,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -216,7 +216,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -224,7 +224,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {

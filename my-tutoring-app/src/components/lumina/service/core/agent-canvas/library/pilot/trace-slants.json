@@ -479,13 +479,408 @@
   {
    "params": {
     "letters": [
+     "v",
+     "w"
+    ],
+    "guide": "faint",
+    "numbers": false,
+    "plain": true
+   },
+   "ask": "Only a thin line now. Trace v and w.",
+   "goal": "Every stroke of v and w is traced from its start.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-7"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-8"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-9"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-10"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-11"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-12"
+    },
+    {
+     "do": "wait",
+     "ms": 80
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-7"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-8"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-9"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-10"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-11"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-12"
+    },
+    {
+     "do": "wait",
+     "ms": 80
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bug",
+     "to": "#way-1-6"
+    }
+   ],
+   "scene": {
+    "letters": "v w",
+    "lettersTraced": 0,
+    "nowTracing": "v, stroke 1 of 1",
+    "ladybug": "on the green start dot of stroke 1",
+    "guide": "a faint thin outline and the start dots"
+   },
+   "proofScene": {
+    "letters": "v w",
+    "lettersTraced": 2,
+    "nowTracing": "all done",
+    "ladybug": "at the end",
+    "guide": "a faint thin outline and the start dots"
+   },
+   "missScene": {
+    "letters": "v w",
+    "lettersTraced": 0,
+    "nowTracing": "v, stroke 1 of 1",
+    "ladybug": "part way along stroke 1",
+    "guide": "a faint thin outline and the start dots"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner loses the thin line",
+     "says": "Here is a wide road for the ladybug, with a number on each start.",
+     "params": {
+      "letters": [
+       "v",
+       "w"
+      ],
+      "guide": "full",
+      "numbers": true,
+      "plain": true
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-1"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-2"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-3"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-4"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-5"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-6"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-7"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-8"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-9"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-10"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-11"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-12"
+      },
+      {
+       "do": "wait",
+       "ms": 80
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-1"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-2"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-3"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-4"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-5"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-6"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-7"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-8"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-9"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-10"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-11"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-12"
+      },
+      {
+       "do": "wait",
+       "ms": 80
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-1"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-2"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-3"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-4"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-5"
+      },
+      {
+       "do": "drag",
+       "target": "#bug",
+       "to": "#way-1-6"
+      }
+     ],
+     "scene": {
+      "letters": "v w",
+      "lettersTraced": 0,
+      "nowTracing": "v, stroke 1 of 1",
+      "ladybug": "on the green start dot of stroke 1",
+      "guide": "thick grey strokes with a dashed middle line"
+     },
+     "proofScene": {
+      "letters": "v w",
+      "lettersTraced": 2,
+      "nowTracing": "all done",
+      "ladybug": "at the end",
+      "guide": "thick grey strokes with a dashed middle line"
+     },
+     "missScene": {
+      "letters": "v w",
+      "lettersTraced": 0,
+      "nowTracing": "v, stroke 1 of 1",
+      "ladybug": "part way along stroke 1",
+      "guide": "thick grey strokes with a dashed middle line"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
      "z"
     ],
     "guide": "full",
     "numbers": true,
     "plain": true
    },
-   "ask": "Trace z. The numbers show where to start.",
+   "ask": "A new one: z. Follow the numbers.",
    "goal": "Every stroke of z is traced from its start.",
    "proof": [
     {

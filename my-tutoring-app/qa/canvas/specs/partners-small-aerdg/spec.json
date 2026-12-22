@@ -19,9 +19,9 @@
     "ask": "name",
     "target": "a",
     "cards": [
-     "e",
      "d",
-     "a"
+     "a",
+     "e"
     ],
     "show": "A",
     "place": "forest",
@@ -32,7 +32,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -42,7 +42,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -111,9 +111,9 @@
     "ask": "name",
     "target": "e",
     "cards": [
-     "g",
      "e",
-     "r"
+     "r",
+     "g"
     ],
     "show": "E",
     "place": "forest",
@@ -124,7 +124,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -134,7 +134,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -203,9 +203,9 @@
     "ask": "name",
     "target": "r",
     "cards": [
-     "r",
      "d",
-     "a"
+     "a",
+     "r"
     ],
     "show": "R",
     "place": "forest",
@@ -216,7 +216,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -226,7 +226,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -295,9 +295,9 @@
     "ask": "name",
     "target": "d",
     "cards": [
-     "g",
      "e",
-     "d"
+     "d",
+     "g"
     ],
     "show": "D",
     "place": "forest",
@@ -308,7 +308,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -318,7 +318,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -387,9 +387,9 @@
     "ask": "name",
     "target": "g",
     "cards": [
-     "r",
      "g",
-     "a"
+     "a",
+     "r"
     ],
     "show": "G",
     "place": "forest",
@@ -400,7 +400,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -410,7 +410,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",

@@ -87,7 +87,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -206,7 +206,7 @@
     ],
     "place": "bedroom"
    },
-   "ask": "What does this tag say?",
+   "ask": "What does this tag say? Find its picture.",
    "goal": "The words are on the picture they tell about: a pig in a box",
    "proof": [
     {
@@ -238,7 +238,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -360,7 +360,7 @@
     ],
     "place": "kitchen"
    },
-   "ask": "Read every word. What does it say?",
+   "ask": "Read every word. Which picture is it?",
    "goal": "The words are on the picture they tell about: a hat on a dog",
    "proof": [
     {
@@ -392,7 +392,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -474,20 +474,20 @@
     "text": "a cat on a box",
     "pics": [
      {
-      "id": "a cat in a box",
-      "art": [
-       "🐱",
-       "📦"
-      ],
-      "how": "in"
-     },
-     {
       "id": "a box on a cat",
       "art": [
        "📦",
        "🐱"
       ],
       "how": "on"
+     },
+     {
+      "id": "a cat in a box",
+      "art": [
+       "🐱",
+       "📦"
+      ],
+      "how": "in"
      },
      {
       "id": "a cat on a box",
@@ -514,7 +514,7 @@
     ],
     "place": "room"
    },
-   "ask": "Watch the small words. What does it say?",
+   "ask": "Watch the small words. Which picture is it?",
    "goal": "The words are on the picture they tell about: a cat on a box",
    "proof": [
     {
@@ -531,7 +531,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-0"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -546,7 +546,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -628,13 +628,6 @@
     "text": "a bug on a bus",
     "pics": [
      {
-      "id": "a bug and a bus",
-      "art": [
-       "🪲",
-       "🚌"
-      ]
-     },
-     {
       "id": "a bug on a bus",
       "art": [
        "🪲",
@@ -649,6 +642,13 @@
        "🪲"
       ],
       "how": "on"
+     },
+     {
+      "id": "a bug and a bus",
+      "art": [
+       "🪲",
+       "🚌"
+      ]
      }
     ],
     "wrong": [
@@ -667,13 +667,13 @@
     ],
     "place": "bedroom"
    },
-   "ask": "One more tag to read!",
+   "ask": "One more tag to read! Find its picture.",
    "goal": "The words are on the picture they tell about: a bug on a bus",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -684,7 +684,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -699,7 +699,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },

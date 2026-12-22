@@ -18,12 +18,12 @@
     "mode": "odd",
     "pics": [
      [
-      "cat",
-      "🐱"
-     ],
-     [
       "dog",
       "🐶"
+     ],
+     [
+      "cat",
+      "🐱"
      ],
      [
       "hat",
@@ -33,17 +33,17 @@
     "word": "dog",
     "place": "park",
     "choices": [
-     "cat",
      "dog",
+     "cat",
      "hat"
     ]
    },
-   "ask": "Cat, dog, hat. Which one does not rhyme?",
+   "ask": "Dog, cat, hat. Which one does not rhyme? Let it go.",
    "goal": "The balloon with the dog is let go.",
    "proof": [
     {
      "do": "click",
-     "target": "#balloon-1"
+     "target": "#balloon-0"
     },
     {
      "do": "wait",
@@ -53,7 +53,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#balloon-0"
+     "target": "#balloon-1"
     },
     {
      "do": "wait",
@@ -84,12 +84,12 @@
     "mode": "odd",
     "pics": [
      [
-      "sun",
-      "☀️"
-     ],
-     [
       "key",
       "🔑"
+     ],
+     [
+      "sun",
+      "☀️"
      ],
      [
       "bee",
@@ -99,17 +99,17 @@
     "word": "sun",
     "place": "forest",
     "choices": [
-     "sun",
      "key",
+     "sun",
      "bee"
     ]
    },
-   "ask": "Sun, key, bee. Which one does not rhyme?",
+   "ask": "Key, sun, bee. Which one does not rhyme? Let it go.",
    "goal": "The balloon with the sun is let go.",
    "proof": [
     {
      "do": "click",
-     "target": "#balloon-0"
+     "target": "#balloon-1"
     },
     {
      "do": "wait",
@@ -150,12 +150,12 @@
     "mode": "odd",
     "pics": [
      [
-      "spoon",
-      "🥄"
-     ],
-     [
       "moon",
       "🌙"
+     ],
+     [
+      "spoon",
+      "🥄"
      ],
      [
       "mouse",
@@ -165,12 +165,12 @@
     "word": "mouse",
     "place": "garden",
     "choices": [
-     "spoon",
      "moon",
+     "spoon",
      "mouse"
     ]
    },
-   "ask": "Spoon, moon, mouse. Which one does not rhyme?",
+   "ask": "Moon, spoon, mouse. Which one does not rhyme? Let it go.",
    "goal": "The balloon with the mouse is let go.",
    "proof": [
     {
@@ -185,7 +185,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#balloon-1"
+     "target": "#balloon-0"
     },
     {
      "do": "wait",
@@ -216,32 +216,32 @@
     "mode": "odd",
     "pics": [
      [
-      "goat",
-      "🐐"
-     ],
-     [
       "bus",
       "🚌"
      ],
      [
       "boat",
       "⛵"
+     ],
+     [
+      "goat",
+      "🐐"
      ]
     ],
     "word": "bus",
     "place": "meadow",
     "choices": [
-     "goat",
      "bus",
-     "boat"
+     "boat",
+     "goat"
     ]
    },
-   "ask": "Goat, bus, boat. Which one does not rhyme?",
+   "ask": "Bus, boat, goat. Which one does not rhyme? Let it go.",
    "goal": "The balloon with the bus is let go.",
    "proof": [
     {
      "do": "click",
-     "target": "#balloon-1"
+     "target": "#balloon-0"
     },
     {
      "do": "wait",
@@ -251,7 +251,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#balloon-0"
+     "target": "#balloon-2"
     },
     {
      "do": "wait",
@@ -282,32 +282,32 @@
     "mode": "odd",
     "pics": [
      [
-      "fish",
-      "🐟"
+      "fox",
+      "🦊"
      ],
      [
       "box",
       "📦"
      ],
      [
-      "fox",
-      "🦊"
+      "fish",
+      "🐟"
      ]
     ],
     "word": "fish",
     "place": "farm",
     "choices": [
-     "fish",
+     "fox",
      "box",
-     "fox"
+     "fish"
     ]
    },
-   "ask": "Fish, box, fox. Which one does not rhyme?",
+   "ask": "Fox, box, fish. Which one does not rhyme? Let it go.",
    "goal": "The balloon with the fish is let go.",
    "proof": [
     {
      "do": "click",
-     "target": "#balloon-0"
+     "target": "#balloon-2"
     },
     {
      "do": "wait",
@@ -317,7 +317,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#balloon-2"
+     "target": "#balloon-0"
     },
     {
      "do": "wait",

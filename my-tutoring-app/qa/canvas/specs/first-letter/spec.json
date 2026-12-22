@@ -10,7 +10,7 @@
   "program": "program.tsx",
   "polish": [
     "One place on the mat: the child adds only the first letter. A picture's name is matched from its start, so the goal reads the letter.",
-    "Two letters to choose from, then three; problem 4 puts b and d side by side, the letters children mix up."
+    "Two letters to choose from, then three. In problem 3 the last sound of the word is there too, and in problem 4 a letter whose sound is made in the same place (t for d)."
   ],
   "serves": {
     "grades": [
@@ -36,7 +36,7 @@
         "frame": "_"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "familiar"
       },
       "ask": "Put the first letter of the picture on the mat.",
@@ -55,7 +55,21 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Takes the other letter: the first sound not yet linked to its letter."
+      "missIs": "Takes the other letter: the first sound not yet linked to its letter.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        }
+      ]
     },
     {
       "params": {
@@ -68,7 +82,7 @@
         "frame": "_"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "familiar"
       },
       "ask": "Put the first letter of this picture on the mat.",
@@ -87,7 +101,21 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Takes the letter from the last picture: answers the last problem again."
+      "missIs": "Takes the letter from the last picture: answers the last problem again.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        }
+      ]
     },
     {
       "params": {
@@ -100,7 +128,7 @@
         "frame": "_"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "tempting"
       },
       "ask": "What letter does this picture start with? Put it on the mat.",
@@ -119,7 +147,48 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Takes n, the last sound of pin, for its first."
+      "missIs": "Takes n, the last sound of pin, for its first.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "tempting"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "tp"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-p",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-t",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
     },
     {
       "params": {
@@ -132,7 +201,7 @@
         "frame": "_"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "tempting"
       },
       "ask": "Find the first letter of this picture and put it on the mat.",
@@ -151,7 +220,48 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Takes t for d: the two sounds are made the same way in the mouth."
+      "missIs": "Takes t for d: the two sounds are made the same way in the mouth.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "tempting"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "pd"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-d",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-p",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@
  "program": "../../programs/letter-friends.tsx",
  "polish": [
   "One new idea: the small one is the same shape. One pair a problem, and only this kind of pair in the whole canvas.",
-  "The capital is on the friend's card and its name is in the ask, so the only thing to find is the small shape."
+  "The capital is on the friend's card. The ask does not name it, because some of these letters get their names later."
  ],
  "problems": [
   {
@@ -19,20 +19,20 @@
     "ask": "name",
     "target": "w",
     "cards": [
-     "v",
      "k",
-     "w"
+     "w",
+     "v"
     ],
     "show": "W",
     "place": "beach",
     "friend": "cat"
    },
-   "ask": "This is big W. Hop to small W.",
+   "ask": "Hop to the small letter that looks the same.",
    "goal": "The friend stands at the sign with small w.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -42,7 +42,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -64,7 +64,7 @@
        "v"
       ]
      },
-     "ask": "Which small letter looks like big W?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -98,20 +98,20 @@
     "ask": "name",
     "target": "v",
     "cards": [
-     "p",
      "v",
-     "u"
+     "u",
+     "p"
     ],
     "show": "V",
     "place": "beach",
     "friend": "cat"
    },
-   "ask": "Big V needs its small partner. Where is it?",
+   "ask": "Here is a big letter. Where is the small one like it?",
    "goal": "The friend stands at the sign with small v.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -121,7 +121,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -143,7 +143,7 @@
        "v"
       ]
      },
-     "ask": "Which small letter looks like big V?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -177,20 +177,20 @@
     "ask": "name",
     "target": "u",
     "cards": [
-     "u",
      "k",
-     "w"
+     "w",
+     "u"
     ],
     "show": "U",
     "place": "beach",
     "friend": "cat"
    },
-   "ask": "Where is the small U?",
+   "ask": "Which small letter has the same shape?",
    "goal": "The friend stands at the sign with small u.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -200,7 +200,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -222,7 +222,7 @@
        "k"
       ]
      },
-     "ask": "Which small letter looks like big U?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -256,20 +256,20 @@
     "ask": "name",
     "target": "k",
     "cards": [
-     "p",
      "v",
-     "k"
+     "k",
+     "p"
     ],
     "show": "K",
     "place": "beach",
     "friend": "cat"
    },
-   "ask": "Hop from big K to small K.",
+   "ask": "Find the small one that looks just like this.",
    "goal": "The friend stands at the sign with small k.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -279,7 +279,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -301,7 +301,7 @@
        "k"
       ]
      },
-     "ask": "Which small letter looks like big K?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"
@@ -335,20 +335,20 @@
     "ask": "name",
     "target": "p",
     "cards": [
-     "u",
      "p",
-     "w"
+     "w",
+     "u"
     ],
     "show": "P",
     "place": "beach",
     "friend": "cat"
    },
-   "ask": "One more! Find small P.",
+   "ask": "One more! Where is the same shape, but small?",
    "goal": "The friend stands at the sign with small p.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -358,7 +358,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -380,7 +380,7 @@
        "w"
       ]
      },
-     "ask": "Which small letter looks like big P?",
+     "ask": "Which small letter looks like the big one?",
      "demand": {
       "support": "shown",
       "case": "familiar"

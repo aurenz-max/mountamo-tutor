@@ -156,7 +156,7 @@
     ],
     "place": "bedroom"
    },
-   "ask": "What does this tag say?",
+   "ask": "What does this tag say? Find its picture.",
    "goal": "The tag is on the picture of the pan.",
    "proof": [
     {
@@ -273,7 +273,7 @@
     ],
     "place": "kitchen"
    },
-   "ask": "Read this one. What word is it?",
+   "ask": "Read this one. Put it on its picture.",
    "goal": "The tag is on the picture of the hat.",
    "proof": [
     {
@@ -370,15 +370,15 @@
     "text": "map",
     "pics": [
      {
-      "id": "man",
-      "art": [
-       "👨"
-      ]
-     },
-     {
       "id": "dog",
       "art": [
        "🐶"
+      ]
+     },
+     {
+      "id": "man",
+      "art": [
+       "👨"
       ]
      },
      {
@@ -390,7 +390,7 @@
     ],
     "place": "room"
    },
-   "ask": "Look at every letter. What does the tag say?",
+   "ask": "Look at every letter. Which picture is it?",
    "goal": "The tag is on the picture of the map.",
    "proof": [
     {
@@ -407,7 +407,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-0"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -487,12 +487,6 @@
     "text": "cap",
     "pics": [
      {
-      "id": "dog",
-      "art": [
-       "🐶"
-      ]
-     },
-     {
       "id": "cap",
       "art": [
        "🧢"
@@ -503,17 +497,23 @@
       "art": [
        "🗺️"
       ]
+     },
+     {
+      "id": "dog",
+      "art": [
+       "🐶"
+      ]
      }
     ],
     "place": "bedroom"
    },
-   "ask": "One more tag to read!",
+   "ask": "One more tag to read! Find its picture.",
    "goal": "The tag is on the picture of the cap.",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -524,7 +524,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",

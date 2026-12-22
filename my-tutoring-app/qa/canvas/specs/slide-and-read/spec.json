@@ -9,7 +9,7 @@
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/sound-train.tsx",
  "polish": [
-  "One new idea: the pieces are letters. The child knows the letters' sounds and has put three spoken sounds together; here the print carries them.",
+  "One new idea: the pieces are letters. The child knows the letters' sounds and has put three spoken sounds together; here the print carries them. Every word has a in the middle, the vowel of the next canvas.",
   "A tap on a car says its letter's sound, so a forgotten sound does not stop the sliding."
  ],
  "problems": [
@@ -53,7 +53,7 @@
     "place": "farm",
     "read": true
    },
-   "ask": "Slide the letters together. Which picture do they name?",
+   "ask": "Slide the letters together. Tap the picture they name.",
    "goal": "The picture of the map is tapped.",
    "proof": [
     {
@@ -138,50 +138,50 @@
   },
   {
    "params": {
-    "word": "pig",
+    "word": "hat",
     "cars": [
      {
       "say": {
-       "sound": "p"
+       "sound": "h"
       },
-      "text": "p"
+      "text": "h"
      },
      {
       "say": {
-       "sound": "i"
+       "sound": "a"
       },
-      "text": "i"
+      "text": "a"
      },
      {
       "say": {
-       "sound": "g"
+       "sound": "t"
       },
-      "text": "g"
+      "text": "t"
      }
     ],
     "pics": [
      [
+      "cat",
+      "🐱"
+     ],
+     [
+      "hen",
+      "🐔"
+     ],
+     [
       "hat",
       "🎩"
-     ],
-     [
-      "pig",
-      "🐷"
-     ],
-     [
-      "dog",
-      "🐶"
      ]
     ],
     "place": "beach",
     "read": true
    },
    "ask": "What word do the letters make? Find its picture.",
-   "goal": "The picture of the pig is tapped.",
+   "goal": "The picture of the hat is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -191,7 +191,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -222,12 +222,12 @@
      "params": {
       "pics": [
        [
-        "dog",
-        "🐶"
+        "hen",
+        "🐔"
        ],
        [
-        "pig",
-        "🐷"
+        "hat",
+        "🎩"
        ]
       ],
       "slow": true
@@ -261,13 +261,136 @@
   },
   {
    "params": {
-    "word": "hat",
+    "word": "pan",
     "cars": [
      {
       "say": {
-       "sound": "h"
+       "sound": "p"
       },
-      "text": "h"
+      "text": "p"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
+     {
+      "say": {
+       "sound": "n"
+      },
+      "text": "n"
+     }
+    ],
+    "pics": [
+     [
+      "pan",
+      "🍳"
+     ],
+     [
+      "pin",
+      "📌"
+     ],
+     [
+      "man",
+      "👨"
+     ]
+    ],
+    "place": "snow",
+    "read": true
+   },
+   "ask": "Read the train. Which picture is it?",
+   "goal": "The picture of the pan is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "pan",
+        "🍳"
+       ],
+       [
+        "pin",
+        "📌"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "cat",
+    "cars": [
+     {
+      "say": {
+       "sound": "c"
+      },
+      "text": "c"
      },
      {
       "say": {
@@ -292,19 +415,19 @@
       "🐱"
      ],
      [
-      "hen",
-      "🐔"
+      "cap",
+      "🧢"
      ]
     ],
-    "place": "snow",
+    "place": "park",
     "read": true
    },
-   "ask": "Read the train. Which picture is it?",
-   "goal": "The picture of the hat is tapped.",
+   "ask": "Slide the sounds together. Find the picture of the word.",
+   "goal": "The picture of the cat is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -314,7 +437,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -345,8 +468,8 @@
      "params": {
       "pics": [
        [
-        "hat",
-        "🎩"
+        "cap",
+        "🧢"
        ],
        [
         "cat",
@@ -362,7 +485,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#pic-0"
+       "target": "#pic-1"
       },
       {
        "do": "wait",
@@ -372,7 +495,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#pic-1"
+       "target": "#pic-0"
       },
       {
        "do": "wait",
@@ -384,57 +507,47 @@
   },
   {
    "params": {
-    "word": "net",
+    "word": "man",
     "cars": [
+     {
+      "say": {
+       "sound": "m"
+      },
+      "text": "m"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
      {
       "say": {
        "sound": "n"
       },
       "text": "n"
-     },
-     {
-      "say": {
-       "sound": "e"
-      },
-      "text": "e"
-     },
-     {
-      "say": {
-       "sound": "t"
-      },
-      "text": "t"
      }
     ],
     "pics": [
      [
-      "hen",
-      "🐔"
+      "man",
+      "👨"
      ],
      [
-      "sun",
-      "☀️"
+      "map",
+      "🗺️"
      ],
      [
-      "net",
-      "🥅"
+      "pan",
+      "🍳"
      ]
     ],
-    "place": "park",
+    "place": "forest",
     "read": true
    },
-   "ask": "Slide the sounds together. Find the picture of the word.",
-   "goal": "The picture of the net is tapped.",
+   "ask": "One more train to read! Which picture is it?",
+   "goal": "The picture of the man is tapped.",
    "proof": [
-    {
-     "do": "click",
-     "target": "#pic-2"
-    },
-    {
-     "do": "wait",
-     "ms": 700
-    }
-   ],
-   "miss": [
     {
      "do": "click",
      "target": "#pic-0"
@@ -444,110 +557,7 @@
      "ms": 700
     }
    ],
-   "demand": {
-    "support": "none",
-    "case": "varied"
-   },
-   "levers": [
-    {
-     "kind": "help",
-     "when": "the learner says the pieces and no word",
-     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
-     "params": {
-      "slow": true
-     },
-     "demand": {
-      "support": "partial",
-      "case": "varied"
-     }
-    },
-    {
-     "kind": "simplify",
-     "when": "the help did not land",
-     "says": "Two pictures now. Try the cars again.",
-     "params": {
-      "pics": [
-       [
-        "hen",
-        "🐔"
-       ],
-       [
-        "net",
-        "🥅"
-       ]
-      ],
-      "slow": true
-     },
-     "demand": {
-      "support": "partial",
-      "case": "familiar"
-     },
-     "proof": [
-      {
-       "do": "click",
-       "target": "#pic-1"
-      },
-      {
-       "do": "wait",
-       "ms": 700
-      }
-     ],
-     "miss": [
-      {
-       "do": "click",
-       "target": "#pic-0"
-      },
-      {
-       "do": "wait",
-       "ms": 700
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "params": {
-    "word": "dog",
-    "cars": [
-     {
-      "say": {
-       "sound": "d"
-      },
-      "text": "d"
-     },
-     {
-      "say": {
-       "sound": "o"
-      },
-      "text": "o"
-     },
-     {
-      "say": {
-       "sound": "g"
-      },
-      "text": "g"
-     }
-    ],
-    "pics": [
-     [
-      "duck",
-      "🦆"
-     ],
-     [
-      "dog",
-      "🐶"
-     ],
-     [
-      "pig",
-      "🐷"
-     ]
-    ],
-    "place": "forest",
-    "read": true
-   },
-   "ask": "One more train to read! Which picture is it?",
-   "goal": "The picture of the dog is tapped.",
-   "proof": [
+   "miss": [
     {
      "do": "click",
      "target": "#pic-1"
@@ -557,16 +567,6 @@
      "ms": 700
     }
    ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#pic-2"
-    },
-    {
-     "do": "wait",
-     "ms": 700
-    }
-   ],
    "demand": {
     "support": "none",
     "case": "varied"
@@ -591,12 +591,12 @@
      "params": {
       "pics": [
        [
-        "dog",
-        "🐶"
+        "man",
+        "👨"
        ],
        [
-        "pig",
-        "🐷"
+        "map",
+        "🗺️"
        ]
       ],
       "slow": true

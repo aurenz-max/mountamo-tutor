@@ -19,73 +19,14 @@
     "ask": "name",
     "target": "w",
     "shells": [
-     "w",
      "v",
-     "z"
+     "z",
+     "w"
     ],
     "place": "space"
    },
    "ask": "What is this letter called?",
    "goal": "The shell that says the name of w is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-2"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "none",
-    "case": "familiar"
-   },
-   "levers": [
-    {
-     "kind": "help",
-     "when": "the learner does not know the name or says its sound",
-     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
-     "params": {
-      "strip": true
-     }
-    }
-   ]
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "name",
-    "target": "v",
-    "shells": [
-     "y",
-     "k",
-     "v"
-    ],
-    "place": "space"
-   },
-   "ask": "And this one? What is its name?",
-   "goal": "The shell that says the name of v is on the board.",
    "proof": [
     {
      "do": "drag",
@@ -135,18 +76,16 @@
    "params": {
     "mode": "say",
     "ask": "name",
-    "target": "y",
+    "target": "v",
     "shells": [
-     {
-      "sound": "y"
-     },
-     "y",
-     "z"
+     "k",
+     "v",
+     "y"
     ],
     "place": "space"
    },
-   "ask": "Say this letter's name, not its sound.",
-   "goal": "The shell that says the name of y is on the board.",
+   "ask": "And this one? What is its name?",
+   "goal": "The shell that says the name of v is on the board.",
    "proof": [
     {
      "do": "drag",
@@ -170,6 +109,67 @@
     {
      "do": "drag",
      "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name or says its sound",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "y",
+    "shells": [
+     "y",
+     "z",
+     {
+      "sound": "y"
+     }
+    ],
+    "place": "space"
+   },
+   "ask": "Say this letter's name, not its sound.",
+   "goal": "The shell that says the name of y is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -244,11 +244,11 @@
     "ask": "name",
     "target": "z",
     "shells": [
-     "z",
      "k",
      {
       "sound": "z"
-     }
+     },
+     "z"
     ],
     "place": "space"
    },
@@ -257,7 +257,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -268,7 +268,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -276,7 +276,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -351,9 +351,9 @@
     "ask": "name",
     "target": "x",
     "shells": [
-     "k",
      "v",
-     "x"
+     "x",
+     "k"
     ],
     "place": "space"
    },
@@ -362,7 +362,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -373,7 +373,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -381,7 +381,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {

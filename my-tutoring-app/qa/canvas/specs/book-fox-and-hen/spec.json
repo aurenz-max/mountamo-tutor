@@ -4,18 +4,27 @@
  "request": {
   "topic": "Reading: a second little book",
   "grade": "kindergarten",
-  "objective": "Read a second little book of five short sentences and give each page its picture."
+  "objective": "Read a second little book of four short sentences and give each page its picture."
  },
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/read-the-tag.tsx",
  "polish": [
-  "One new idea: the same names change places from page to page, so who comes first has to be read. The words are the ones of the first book and the short words."
+  "One new idea: the same names change places from page to page, so who comes first has to be read. The words are the ones of the first book and the short words.",
+  "Four pages, so a play day reaches the end of the story."
  ],
  "problems": [
   {
    "params": {
     "text": "The hen is on a bed.",
     "pics": [
+     {
+      "id": "The hen is on a bed.",
+      "art": [
+       "🐔",
+       "🛏️"
+      ],
+      "how": "on"
+     },
      {
       "id": "The fox is on a bed.",
       "art": [
@@ -29,14 +38,6 @@
       "art": [
        "🐔",
        "🚌"
-      ],
-      "how": "on"
-     },
-     {
-      "id": "The hen is on a bed.",
-      "art": [
-       "🐔",
-       "🛏️"
       ],
       "how": "on"
      }
@@ -65,7 +66,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-0"
     },
     {
      "do": "wait",
@@ -76,7 +77,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-0"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -91,7 +92,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -170,44 +171,44 @@
   },
   {
    "params": {
-    "text": "The fox is in a box.",
+    "text": "The hen is on the fox!",
     "pics": [
      {
-      "id": "The fox is on a box.",
+      "id": "The hen is on the pig!",
       "art": [
-       "🦊",
-       "📦"
+       "🐔",
+       "🐷"
       ],
       "how": "on"
      },
      {
-      "id": "The fox is in a box.",
+      "id": "The fox is on the hen!",
       "art": [
        "🦊",
-       "📦"
+       "🐔"
       ],
-      "how": "in"
+      "how": "on"
      },
      {
-      "id": "The hen is in a box.",
+      "id": "The hen is on the fox!",
       "art": [
        "🐔",
-       "📦"
+       "🦊"
       ],
-      "how": "in"
+      "how": "on"
      }
     ],
     "wrong": [
      {
-      "says": "the hen is in a box",
+      "says": "the fox is on the hen",
       "because": "changes one word of the sentence"
      },
      {
-      "says": "the fox is on a box",
+      "says": "the hen is on the pig",
       "because": "changes one word of the sentence"
      },
      {
-      "says": "fox box",
+      "says": "hen fox",
       "because": "leaves out the small words"
      }
     ],
@@ -215,13 +216,13 @@
     "book": true,
     "page": 2
    },
-   "ask": "Turn the page. What does it say?",
-   "goal": "The words are on the picture they tell about: The fox is in a box.",
+   "ask": "Turn the page. Read it, and find its picture.",
+   "goal": "The words are on the picture they tell about: The hen is on the fox!",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-1"
+     "to": "#pic-2"
     },
     {
      "do": "wait",
@@ -232,7 +233,7 @@
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -247,7 +248,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -264,33 +265,33 @@
       "dots": "words",
       "pics": [
        {
-        "id": "The hen is in a box.",
-        "art": [
-         "🐔",
-         "📦"
-        ],
-        "how": "in"
-       },
-       {
-        "id": "The fox is in a box.",
+        "id": "The fox is on the hen!",
         "art": [
          "🦊",
-         "📦"
+         "🐔"
         ],
-        "how": "in"
+        "how": "on"
+       },
+       {
+        "id": "The hen is on the fox!",
+        "art": [
+         "🐔",
+         "🦊"
+        ],
+        "how": "on"
        }
       ],
       "wrong": [
        {
-        "says": "the hen is in a box",
+        "says": "the fox is on the hen",
         "because": "changes one word of the sentence"
        },
        {
-        "says": "the fox is on a box",
+        "says": "the hen is on the pig",
         "because": "changes one word of the sentence"
        },
        {
-        "says": "fox box",
+        "says": "hen fox",
         "because": "leaves out the small words"
        }
       ]
@@ -326,157 +327,6 @@
   },
   {
    "params": {
-    "text": "The hen can see the fox.",
-    "pics": [
-     {
-      "id": "The hen can see the fox.",
-      "art": [
-       "🐔",
-       "🦊"
-      ]
-     },
-     {
-      "id": "The hen can see the pig.",
-      "art": [
-       "🐔",
-       "🐷"
-      ]
-     },
-     {
-      "id": "The cat can see the fox.",
-      "art": [
-       "🐱",
-       "🦊"
-      ]
-     }
-    ],
-    "wrong": [
-     {
-      "says": "the cat can see the fox",
-      "because": "changes one word of the sentence"
-     },
-     {
-      "says": "the hen can see the pig",
-      "because": "changes one word of the sentence"
-     },
-     {
-      "says": "hen fox",
-      "because": "leaves out the small words"
-     }
-    ],
-    "place": "park",
-    "book": true,
-    "page": 3
-   },
-   "ask": "Read the next page out loud.",
-   "goal": "The words are on the picture they tell about: The hen can see the fox.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#tag",
-     "to": "#pic-0"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#tag",
-     "to": "#pic-1"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "none",
-    "case": "tempting"
-   },
-   "levers": [
-    {
-     "kind": "help",
-     "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
-     "params": {
-      "dots": "words"
-     },
-     "demand": {
-      "support": "partial",
-      "case": "tempting"
-     }
-    },
-    {
-     "kind": "simplify",
-     "when": "the words did not come together",
-     "says": "Two pictures now. Touch each word and read.",
-     "params": {
-      "dots": "words",
-      "pics": [
-       {
-        "id": "The hen can see the fox.",
-        "art": [
-         "🐔",
-         "🦊"
-        ]
-       },
-       {
-        "id": "The hen can see the pig.",
-        "art": [
-         "🐔",
-         "🐷"
-        ]
-       }
-      ],
-      "wrong": [
-       {
-        "says": "the cat can see the fox",
-        "because": "changes one word of the sentence"
-       },
-       {
-        "says": "the hen can see the pig",
-        "because": "changes one word of the sentence"
-       },
-       {
-        "says": "hen fox",
-        "because": "leaves out the small words"
-       }
-      ]
-     },
-     "demand": {
-      "support": "partial",
-      "case": "familiar"
-     },
-     "proof": [
-      {
-       "do": "drag",
-       "target": "#tag",
-       "to": "#pic-0"
-      },
-      {
-       "do": "wait",
-       "ms": 500
-      }
-     ],
-     "miss": [
-      {
-       "do": "drag",
-       "target": "#tag",
-       "to": "#pic-1"
-      },
-      {
-       "do": "wait",
-       "ms": 500
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "params": {
     "text": "The box is on the fox!",
     "pics": [
      {
@@ -488,18 +338,18 @@
       "how": "on"
      },
      {
-      "id": "The box is on the hen!",
-      "art": [
-       "📦",
-       "🐔"
-      ],
-      "how": "on"
-     },
-     {
       "id": "The box is on the fox!",
       "art": [
        "📦",
        "🦊"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The box is on the hen!",
+      "art": [
+       "📦",
+       "🐔"
       ],
       "how": "on"
      }
@@ -518,17 +368,17 @@
       "because": "leaves out the small words"
      }
     ],
-    "place": "garden",
+    "place": "park",
     "book": true,
-    "page": 4
+    "page": 3
    },
-   "ask": "Page four is silly! What does it say?",
+   "ask": "Read the next page. Which picture is it?",
    "goal": "The words are on the picture they tell about: The box is on the fox!",
    "proof": [
     {
      "do": "drag",
      "target": "#tag",
-     "to": "#pic-2"
+     "to": "#pic-1"
     },
     {
      "do": "wait",
@@ -554,7 +404,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -571,18 +421,18 @@
       "dots": "words",
       "pics": [
        {
-        "id": "The fox is on the box!",
-        "art": [
-         "🦊",
-         "📦"
-        ],
-        "how": "on"
-       },
-       {
         "id": "The box is on the fox!",
         "art": [
          "📦",
          "🦊"
+        ],
+        "how": "on"
+       },
+       {
+        "id": "The fox is on the box!",
+        "art": [
+         "🦊",
+         "📦"
         ],
         "how": "on"
        }
@@ -610,7 +460,7 @@
       {
        "do": "drag",
        "target": "#tag",
-       "to": "#pic-1"
+       "to": "#pic-0"
       },
       {
        "do": "wait",
@@ -621,7 +471,7 @@
       {
        "do": "drag",
        "target": "#tag",
-       "to": "#pic-0"
+       "to": "#pic-1"
       },
       {
        "do": "wait",
@@ -641,7 +491,8 @@
        "🐔",
        "🦊",
        "🚌"
-      ]
+      ],
+      "how": "to"
      },
      {
       "id": "The hen and the fox go to bed.",
@@ -649,7 +500,8 @@
        "🐔",
        "🦊",
        "🛏️"
-      ]
+      ],
+      "how": "to"
      },
      {
       "id": "The hen and the pig go to bed.",
@@ -657,7 +509,8 @@
        "🐔",
        "🐷",
        "🛏️"
-      ]
+      ],
+      "how": "to"
      }
     ],
     "wrong": [
@@ -674,11 +527,11 @@
       "because": "leaves out the small words"
      }
     ],
-    "place": "beach",
+    "place": "garden",
     "book": true,
-    "page": 5
+    "page": 4
    },
-   "ask": "The last page! Read it all.",
+   "ask": "The last page! Read it all, and find its picture.",
    "goal": "The words are on the picture they tell about: The hen and the fox go to bed.",
    "proof": [
     {
@@ -710,7 +563,7 @@
     {
      "kind": "help",
      "when": "the learner stops at a word or skips one",
-     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "says": "Tap a dot. Snail helps with that word. Then read them all in a row.",
      "params": {
       "dots": "words"
      },
@@ -727,20 +580,22 @@
       "dots": "words",
       "pics": [
        {
-        "id": "The hen and the fox go to bed.",
-        "art": [
-         "🐔",
-         "🦊",
-         "🛏️"
-        ]
-       },
-       {
         "id": "The hen and the pig go to bed.",
         "art": [
          "🐔",
          "🐷",
          "🛏️"
-        ]
+        ],
+        "how": "to"
+       },
+       {
+        "id": "The hen and the fox go to bed.",
+        "art": [
+         "🐔",
+         "🦊",
+         "🛏️"
+        ],
+        "how": "to"
        }
       ],
       "wrong": [
@@ -766,7 +621,7 @@
       {
        "do": "drag",
        "target": "#tag",
-       "to": "#pic-0"
+       "to": "#pic-1"
       },
       {
        "do": "wait",
@@ -777,7 +632,7 @@
       {
        "do": "drag",
        "target": "#tag",
-       "to": "#pic-1"
+       "to": "#pic-0"
       },
       {
        "do": "wait",
@@ -796,7 +651,7 @@
   "action": [
    "place"
   ],
-  "mechanism": "sentences read page by page",
-  "summary": "A second little book: the child reads five short sentences about a fox and a hen and gives each page its picture."
+  "mechanism": "who comes first changes the story",
+  "summary": "A second little book: the child reads four short sentences about a fox and a hen, where who comes first changes the picture."
  }
 }

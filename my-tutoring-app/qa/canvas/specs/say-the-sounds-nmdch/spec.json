@@ -19,9 +19,9 @@
     "ask": "sound",
     "target": "n",
     "shells": [
+     "n",
      "c",
-     "s",
-     "n"
+     "s"
     ],
     "place": "bedroom"
    },
@@ -30,7 +30,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -41,7 +41,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -49,7 +49,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -135,11 +135,11 @@
     "ask": "sound",
     "target": "m",
     "shells": [
+     "h",
      {
       "name": "m"
      },
-     "m",
-     "h"
+     "m"
     ],
     "place": "bedroom"
    },
@@ -148,7 +148,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -159,7 +159,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -167,7 +167,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -253,9 +253,9 @@
     "ask": "sound",
     "target": "d",
     "shells": [
+     "n",
      "d",
-     "h",
-     "n"
+     "h"
     ],
     "place": "bedroom"
    },
@@ -264,7 +264,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -275,7 +275,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -283,7 +283,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -369,11 +369,11 @@
     "ask": "sound",
     "target": "c",
     "shells": [
+     "c",
      "s",
      {
       "name": "c"
-     },
-     "c"
+     }
     ],
     "place": "bedroom"
    },
@@ -382,7 +382,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -393,7 +393,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -401,7 +401,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -487,11 +487,11 @@
     "ask": "sound",
     "target": "h",
     "shells": [
+     "n",
      {
       "name": "h"
      },
-     "h",
-     "n"
+     "h"
     ],
     "place": "bedroom"
    },
@@ -500,7 +500,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -511,7 +511,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -519,7 +519,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-1",
      "to": "#board"
     },
     {

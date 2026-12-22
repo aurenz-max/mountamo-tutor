@@ -2,21 +2,21 @@ function Display({ params, lumina }) {
   // Count the Sounds: a word is made of sounds, one after another. The child says the word and puts down one stone for each
   // sound they hear, or says how many. A tap on the bag puts a stone down; a tap on a stone takes it back.
   // params.word, params.emoji. params.sounds: the word's sounds in order, each { sound: 'd' } or a text to say ('sh').
-  // params.slow: a help. The picture says the sounds one by one, one for each tap, and starts again after the last.
+  // params.slow: a help. The picture says the sounds one by one, one for each tap; the tap after the last sound says the whole word, and then it starts again.
   const W = 680, H = 440, word = String(params.word || 'dog'), sounds = Array.isArray(params.sounds) && params.sounds.length ? params.sounds : [{ sound: 'd' }, { sound: 'o' }, { sound: 'g' }], n = sounds.length;
   const [count, setCount] = useState(0), [tap, setTap] = useState({ id: null, n: 0 }), [step, setStep] = useState(0);
   useEffect(() => { lumina.answer(n, (params.wrong || []).slice(0, 3)); }, []);
   // Wait for the hands to rest: the right count is passed on the way to a bigger one.
   const [rested, setRested] = useState(0);
   useEffect(() => { const t = setTimeout(() => setRested(count), 1000); return () => clearTimeout(t); }, [count]);
-  useEffect(() => { lumina.goal(rested === count && count === n); lumina.scene({ picture: word, stonesPutDown: count, ...(params.slow ? { snail: 'the picture says one sound for each tap' } : {}) }); }, [count, rested]);
+  useEffect(() => { lumina.goal(rested === count && count === n); lumina.scene({ picture: word, stonesPutDown: count, ...(params.slow ? { snail: 'the picture says one sound for each tap, then the whole word' } : {}) }); }, [count, rested]);
   const poke = id => setTap(t => ({ id, n: t.n + 1 })), hop = id => (tap.id === id ? tap.n : 0);
   const COL = ['#f472b6', '#38bdf8', '#fbbf24', '#a78bfa', '#34d399'];
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'garden'} ground={270} decor={false} life={false} sun={{ x: 640, y: 40 }}>
-          <g id="picture" onClick={() => { poke('picture'); if (params.slow) { lumina.say(sounds[step % n]); setStep(s => s + 1); } else lumina.say(word); }} style={{ cursor: 'pointer' }} transform="translate(340 126)">
+          <g id="picture" onClick={() => { poke('picture'); if (params.slow) { const k = step % (n + 1); lumina.say(k < n ? sounds[k] : word); setStep(s => s + 1); } else lumina.say(word); }} style={{ cursor: 'pointer' }} transform="translate(340 126)">
             <rect x="-100" y="-104" width="200" height="200" rx="30" fill="#fff7e0" stroke="#8a5a2b" strokeWidth="7" /><rect x="-100" y="-104" width="200" height="200" rx="30" fill={Art.fill.shade} />
             <Art.Bounce play={hop('picture')} kind="hop"><text y="0" textAnchor="middle" dominantBaseline="central" fontSize="132" style={{ pointerEvents: 'none' }}>{String(params.emoji || '🐶')}</text></Art.Bounce>
             {params.slow && <text x="-104" y="-84" textAnchor="middle" dominantBaseline="central" fontSize="54" style={{ pointerEvents: 'none' }}>🐌</text>}

@@ -32,12 +32,12 @@
       "🦵"
      ],
      [
-      "hen",
-      "🐔"
-     ],
-     [
       "egg",
       "🥚"
+     ],
+     [
+      "hen",
+      "🐔"
      ]
     ],
     "place": "forest",
@@ -59,12 +59,12 @@
     "off": 0,
     "whole": "leg"
    },
-   "ask": "Leg. Drive lll away. What is left?",
+   "ask": "Leg. Drive lll away. What is left? Tap it.",
    "goal": "The picture of the egg is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -89,7 +89,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
@@ -172,12 +172,12 @@
       "🧦"
      ],
      [
-      "ants",
-      "🐜"
-     ],
-     [
       "pants",
       "👖"
+     ],
+     [
+      "ants",
+      "🐜"
      ]
     ],
     "place": "garden",
@@ -199,12 +199,12 @@
     "off": 0,
     "whole": "pants"
    },
-   "ask": "Pants. Drive /p/ away. What is left?",
+   "ask": "Pants. Drive /p/ away. What is left? Tap it.",
    "goal": "The picture of the ants is tapped.",
    "proof": [
     {
      "do": "click",
-     "target": "#pic-1"
+     "target": "#pic-2"
     },
     {
      "do": "wait",
@@ -214,7 +214,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -229,7 +229,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
@@ -299,7 +299,7 @@
     "cars": [
      {
       "say": {
-       "sound": "m"
+       "sound": "r"
       }
      },
      {
@@ -312,8 +312,8 @@
       "🧊"
      ],
      [
-      "mice",
-      "🐁"
+      "rice",
+      "🍚"
      ],
      [
       "sun",
@@ -323,7 +323,7 @@
     "place": "meadow",
     "wrong": [
      {
-      "says": "mice",
+      "says": "rice",
       "because": "says the whole word"
      },
      {
@@ -331,15 +331,15 @@
       "because": "names something that goes with it"
      },
      {
-      "says": "mmm",
+      "says": "rrr",
       "because": "says the sound that drove away"
      }
     ],
     "mode": "off",
     "off": 0,
-    "whole": "mice"
+    "whole": "rice"
    },
-   "ask": "Mice. Drive mmm away. What is left?",
+   "ask": "Rice. Drive rrr away. What is left? Tap it.",
    "goal": "The picture of the ice is tapped.",
    "proof": [
     {
@@ -369,15 +369,15 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
        {
         "say": {
-         "sound": "m"
+         "sound": "r"
         },
-        "text": "m"
+        "text": "r"
        },
        {
         "say": "ice"
@@ -400,8 +400,8 @@
         "🧊"
        ],
        [
-        "mice",
-        "🐁"
+        "rice",
+        "🍚"
        ]
       ],
       "slow": true
@@ -435,52 +435,52 @@
   },
   {
    "params": {
-    "word": "ear",
+    "word": "up",
     "cars": [
      {
       "say": {
-       "sound": "h"
+       "sound": "c"
       }
      },
      {
-      "say": "ear"
+      "say": "up"
      }
     ],
     "pics": [
      [
-      "nose",
-      "👃"
+      "down",
+      "👇"
      ],
      [
-      "eye",
-      "👁️"
+      "cup",
+      "🥤"
      ],
      [
-      "ear",
-      "👂"
+      "up",
+      "👆"
      ]
     ],
     "place": "farm",
     "wrong": [
      {
-      "says": "hear",
+      "says": "cup",
       "because": "says the whole word"
      },
      {
-      "says": "eye",
+      "says": "down",
       "because": "names something that goes with it"
      },
      {
-      "says": "huh",
+      "says": "kuh",
       "because": "says the sound that drove away"
      }
     ],
     "mode": "off",
     "off": 0,
-    "whole": "hear"
+    "whole": "cup"
    },
-   "ask": "Hear. Drive /h/ away. What is left?",
-   "goal": "The picture of the ear is tapped.",
+   "ask": "Cup. Drive /k/ away. What is left? Tap it.",
+   "goal": "The picture of the up is tapped.",
    "proof": [
     {
      "do": "click",
@@ -494,7 +494,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-0"
+     "target": "#pic-1"
     },
     {
      "do": "wait",
@@ -509,18 +509,18 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [
        {
         "say": {
-         "sound": "h"
+         "sound": "c"
         },
-        "text": "h"
+        "text": "c"
        },
        {
-        "say": "ear"
+        "say": "up"
        }
       ]
      },
@@ -536,12 +536,12 @@
      "params": {
       "pics": [
        [
-        "nose",
-        "👃"
+        "cup",
+        "🥤"
        ],
        [
-        "ear",
-        "👂"
+        "up",
+        "👆"
        ]
       ],
       "slow": true
@@ -588,16 +588,16 @@
     ],
     "pics": [
      [
-      "leg",
-      "🦵"
+      "farm",
+      "🚜"
      ],
      [
       "arm",
       "💪"
      ],
      [
-      "farm",
-      "🚜"
+      "leg",
+      "🦵"
      ]
     ],
     "place": "beach",
@@ -619,7 +619,7 @@
     "off": 0,
     "whole": "farm"
    },
-   "ask": "Farm. Drive fff away. What is left?",
+   "ask": "Farm. Drive fff away. What is left? Tap it.",
    "goal": "The picture of the arm is tapped.",
    "proof": [
     {
@@ -634,7 +634,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#pic-2"
+     "target": "#pic-0"
     },
     {
      "do": "wait",
@@ -649,7 +649,7 @@
     {
      "kind": "help",
      "when": "the learner says the whole word, or the piece that drove away",
-     "says": "Now each car says its own piece. Tap them, and drive the first one away.",
+     "says": "The first car says its own piece now. Tap it, and drive it away.",
      "params": {
       "slow": true,
       "cars": [

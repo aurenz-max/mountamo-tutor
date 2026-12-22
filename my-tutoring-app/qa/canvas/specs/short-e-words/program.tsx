@@ -12,6 +12,7 @@ function Display({ params, lumina }) {
   //   ('_at': only the first letter is the child's; '_': one place, the first letter of a picture). Default '___'.
   //   With fewer than three places, a picture's name is matched from its start (one place: its first letter).
   // params.start: a word already on the mat (the child changes it).
+  // params.slow: a help. A tap on the picture says its name slowly, sound by sound.
   // params.vowels: false draws every tile the same colour (by default the vowels are red, the class's own support).
   // Nothing on screen shows whether the word is right: no picture appears for a real word. The lesson's Check judges.
   const PIC = {
@@ -78,6 +79,7 @@ function Display({ params, lumina }) {
       ...(fixed.some(Boolean) ? { fixedOnTheMat: frame.split('').join(' ') } : {}),
       ...(pictures.length ? { pictures: pictures.join(', ') } : {}),
       ...(ref ? { wordShown: ref } : {}),
+      ...(params.slow ? { snail: 'the picture says its name slowly' } : {}),
       ...(start ? { startedAs: start } : {}),
       lettersInTheBin: Object.keys(parts).filter((k) => b.left(k) > 0).map((k) => (b.left(k) > 1 ? `${k} x${b.left(k)}` : k)).join(' ') || 'none',
     });
@@ -101,15 +103,15 @@ function Display({ params, lumina }) {
   const binY = BY + CELL + 54, H = binY + T + 50;
 
   return (
-    <Panel title="Short E Words" caption="Drag letters onto the mat. Drag a letter off the mat to put it back. Tap a picture to hear its name.">
+    <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
         {top.map((p, i) => (
-          <g key={p} id={'pic-' + p} onClick={() => lumina.say(p)} style={{ cursor: 'pointer' }}>
+          <g key={p} id={'pic-' + p} onClick={() => lumina.say(params.slow ? { slow: p } : p)} style={{ cursor: 'pointer' }}>
             <rect x={picX(i)} y={16} width={picW} height={150} rx="16" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
             <text x={picX(i) + picW / 2} y={78} textAnchor="middle" dominantBaseline="central" fontSize="68" style={{ pointerEvents: 'none' }}>{PIC[p] || '🔤'}</text>
             {ref && <text x={picX(i) + picW / 2} y={146} textAnchor="middle" fontSize="26" fontWeight="600" fill="#f8fafc" style={{ pointerEvents: 'none' }}>{p}</text>}
-            {!ref && <text x={picX(i) + picW / 2} y={148} textAnchor="middle" fontSize="20" fill="#94a3b8" style={{ pointerEvents: 'none' }}>🔊</text>}
+            {!ref && <text x={picX(i) + picW / 2} y={148} textAnchor="middle" fontSize={params.slow ? 36 : 20} fill="#94a3b8" style={{ pointerEvents: 'none' }}>{params.slow ? '🐌' : '🔊'}</text>}
           </g>
         ))}
         {!top.length && <text x={W / 2} y={100} textAnchor="middle" dominantBaseline="central" fontSize="60" style={{ pointerEvents: 'none' }}>📝</text>}

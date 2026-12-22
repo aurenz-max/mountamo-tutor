@@ -25,9 +25,9 @@
      "at": "middle"
     },
     "shells": [
-     "c",
-     "o",
-     "a"
+     "t",
+     "a",
+     "c"
     ],
     "place": "park"
    },
@@ -36,7 +36,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -47,7 +47,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-0"
+     "target": "#shell-2"
     },
     {
      "do": "wait",
@@ -55,7 +55,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -140,9 +140,9 @@
      "at": "middle"
     },
     "shells": [
-     "a",
      "i",
-     "g"
+     "g",
+     "p"
     ],
     "place": "park"
    },
@@ -151,7 +151,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -162,7 +162,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -170,7 +170,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {
@@ -255,9 +255,9 @@
      "at": "middle"
     },
     "shells": [
-     "o",
      "s",
-     "i"
+     "k",
+     "o"
     ],
     "place": "park"
    },
@@ -266,7 +266,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -277,7 +277,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -285,7 +285,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -363,136 +363,21 @@
    "params": {
     "mode": "say",
     "ask": "sound",
-    "target": "u",
+    "target": "a",
     "of": {
-     "word": "bus",
-     "emoji": "🚌",
+     "word": "hat",
+     "emoji": "🎩",
      "at": "middle"
     },
     "shells": [
-     "s",
+     "i",
      "a",
-     "u"
+     "h"
     ],
     "place": "park"
    },
-   "ask": "Listen: bus. Which shell makes its middle sound?",
-   "goal": "The shell that says uuu is on the board.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#shell-2",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#shell-0"
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "drag",
-     "target": "#shell-0",
-     "to": "#board"
-    },
-    {
-     "do": "wait",
-     "ms": 500
-    }
-   ],
-   "demand": {
-    "support": "none",
-    "case": "varied"
-   },
-   "levers": [
-    {
-     "kind": "help",
-     "when": "the learner says the whole word or another of its sounds",
-     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
-     "params": {
-      "slow": true
-     },
-     "demand": {
-      "support": "partial",
-      "case": "varied"
-     }
-    },
-    {
-     "kind": "simplify",
-     "when": "the slow word did not help",
-     "says": "Two shells now, and Snail says it slowly.",
-     "params": {
-      "slow": true,
-      "shells": [
-       "s",
-       "u"
-      ]
-     },
-     "ask": "Which shell makes the middle sound in bus?",
-     "demand": {
-      "support": "partial",
-      "case": "familiar"
-     },
-     "proof": [
-      {
-       "do": "drag",
-       "target": "#shell-1",
-       "to": "#board"
-      },
-      {
-       "do": "wait",
-       "ms": 500
-      }
-     ],
-     "miss": [
-      {
-       "do": "click",
-       "target": "#shell-0"
-      },
-      {
-       "do": "wait",
-       "ms": 300
-      },
-      {
-       "do": "drag",
-       "target": "#shell-0",
-       "to": "#board"
-      },
-      {
-       "do": "wait",
-       "ms": 500
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "params": {
-    "mode": "say",
-    "ask": "sound",
-    "target": "e",
-    "of": {
-     "word": "bed",
-     "emoji": "🛏️",
-     "at": "middle"
-    },
-    "shells": [
-     "o",
-     "e",
-     "b"
-    ],
-    "place": "park"
-   },
-   "ask": "One more: bed. What sound is in the middle?",
-   "goal": "The shell that says eee is on the board.",
+   "ask": "Listen: hat. Which shell makes its middle sound?",
+   "goal": "The shell that says aaa is on the board.",
    "proof": [
     {
      "do": "drag",
@@ -547,11 +432,126 @@
      "params": {
       "slow": true,
       "shells": [
-       "e",
-       "b"
+       "h",
+       "a"
       ]
      },
-     "ask": "Which shell makes the middle sound in bed?",
+     "ask": "Which shell makes the middle sound in hat?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "o",
+    "of": {
+     "word": "dog",
+     "emoji": "🐶",
+     "at": "middle"
+    },
+    "shells": [
+     "o",
+     "g",
+     "a"
+    ],
+    "place": "park"
+   },
+   "ask": "One more: dog. What sound is in the middle?",
+   "goal": "The shell that says ooo is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "o",
+       "g"
+      ]
+     },
+     "ask": "Which shell makes the middle sound in dog?",
      "demand": {
       "support": "partial",
       "case": "familiar"

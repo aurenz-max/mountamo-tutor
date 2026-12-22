@@ -10,7 +10,7 @@
   "program": "program.tsx",
   "polish": [
     "The last two letters are fixed on the mat and cannot move, so the child adds one letter that makes a whole word.",
-    "Each bin holds letters that make other real words with the same end (hat, bug, ten), so the picture decides, not whether it is a word."
+    "Each bin holds letters that make other real words with the same end (mat, cap, tin), so the picture decides, not whether it is a word."
   ],
   "serves": {
     "grades": [
@@ -22,7 +22,7 @@
       "build"
     ],
     "mechanism": "the first letter changes the word",
-    "summary": "The end of a word is already on the mat (_at, _ap, _in, _an); tap the picture to hear its name and drag in the first letter that makes it. Step 2 of the word ladder."
+    "summary": "The end of a word is already on the mat (_at, _ap, _in); tap the picture to hear its name and drag in the first letter that makes it. Step 2 of the word ladder."
   },
   "problems": [
     {
@@ -36,7 +36,7 @@
         "frame": "_at"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "familiar"
       },
       "ask": "Add the first letter to make the picture's word.",
@@ -55,7 +55,48 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes mat: a real word, but not the picture; the first sound not checked."
+      "missIs": "Makes mat: a real word, but not the picture; the first sound not checked.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "cs"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-c",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-s",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
     },
     {
       "params": {
@@ -68,7 +109,7 @@
         "frame": "_ap"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "familiar"
       },
       "ask": "Add the first letter to make the picture's word.",
@@ -87,7 +128,48 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes cap: a real word, but not the picture."
+      "missIs": "Makes cap: a real word, but not the picture.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "mt"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-m",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-t",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
     },
     {
       "params": {
@@ -100,7 +182,7 @@
         "frame": "_in"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "varied"
       },
       "ask": "Finish the word for this picture.",
@@ -119,28 +201,69 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes tin: a real word, but not the picture."
+      "missIs": "Makes tin: a real word, but not the picture.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "varied"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "pd"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-p",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-d",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
     },
     {
       "params": {
         "want": {
           "pictures": [
-            "pan"
+            "cap"
           ]
         },
-        "letters": "cmp",
-        "frame": "_an"
+        "letters": "mct",
+        "frame": "_ap"
       },
       "demand": {
-        "support": "shown",
+        "support": "none",
         "case": "tempting"
       },
       "ask": "Finish the word for this picture.",
-      "goal": "The mat reads pan.",
+      "goal": "The mat reads cap.",
       "proof": [
         {
           "do": "drag",
-          "target": "#bin-p",
+          "target": "#bin-c",
           "to": "#c0-0"
         }
       ],
@@ -151,7 +274,48 @@
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes man, which sounds close: m and p are both made with the lips."
+      "missIs": "Makes map, the word of problem 2: a real word, but not the picture.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the start.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "tempting"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "ct"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-c",
+              "to": "#c0-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-t",
+              "to": "#c0-0"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

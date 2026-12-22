@@ -155,6 +155,10 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'say-the-sounds-wvyzn': 'speak',
   'trace-curves': 'trace', 'trace-humps': 'trace', 'trace-round': 'trace', 'trace-slants': 'trace',
   'trace-straight': 'trace', 'trace-tails': 'trace',
-  'partners-tricky-bdpq': 'tap', 'read-x-at-the-end': 'drag-to-choice', 'read-two-words': 'drag-to-choice',
-  'read-one-sentence': 'drag-to-choice',
+  'partners-tricky-bdpq': 'tap', 'middle-sound-2': 'speak', 'read-two-letters': 'speak',
+  'read-x-at-the-end': 'drag-to-choice', 'read-two-words': 'drag-to-choice', 'read-one-sentence': 'drag-to-choice',
+  'more-two-words': 'drag-to-choice', 'more-sentences': 'drag-to-choice', 'read-a-or-i': 'drag-to-choice',
+  'read-o-or-u': 'drag-to-choice', 'read-e-or-i': 'drag-to-choice', 'last-letter': 'drag-to-one', 'middle-letter': 'drag-to-one',
+  'short-a-words': 'fit', 'short-e-words': 'fit', 'short-i-words': 'fit', 'short-o-words': 'fit', 'short-u-words': 'fit',
+  'change-a-letter': 'fit', 'word-family': 'drag-to-one', 'make-a-word': 'fit',
 };

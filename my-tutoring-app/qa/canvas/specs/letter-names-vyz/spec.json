@@ -20,9 +20,9 @@
     "ask": "name",
     "target": "V",
     "cards": [
-     "Y",
      "Z",
-     "V"
+     "V",
+     "Y"
     ],
     "show": "V",
     "place": "bedroom",
@@ -33,7 +33,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -43,7 +43,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -61,9 +61,9 @@
     "ask": "name",
     "target": "Y",
     "cards": [
-     "V",
      "Y",
-     "Z"
+     "Z",
+     "V"
     ],
     "show": "Y",
     "place": "bedroom",
@@ -74,7 +74,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -84,7 +84,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -102,9 +102,9 @@
     "ask": "name",
     "target": "Z",
     "cards": [
-     "Y",
      "Z",
-     "V"
+     "V",
+     "Y"
     ],
     "place": "bedroom",
     "friend": "bunny"
@@ -114,7 +114,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -124,7 +124,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -154,8 +154,8 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "Y",
-       "Z"
+       "Z",
+       "V"
       ],
       "show": "Z"
      },
@@ -167,7 +167,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -177,7 +177,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",
@@ -193,9 +193,9 @@
     "ask": "name",
     "target": "V",
     "shells": [
-     "z",
      "v",
-     "y"
+     "y",
+     "z"
     ],
     "place": "bedroom",
     "friend": "bunny"
@@ -205,7 +205,7 @@
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -216,7 +216,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-2"
+     "target": "#shell-1"
     },
     {
      "do": "wait",
@@ -224,7 +224,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-2",
+     "target": "#shell-1",
      "to": "#board"
     },
     {

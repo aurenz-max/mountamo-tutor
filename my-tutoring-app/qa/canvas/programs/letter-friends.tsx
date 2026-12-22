@@ -110,7 +110,7 @@ function Display({ params, lumina }) {
     {[-32, -17, 0, 17, 32].map(a => <path key={a} d={`M 0 32 Q ${a * 0.7} -4 ${a * 1.15} ${-42 + Math.abs(a) * 0.35}`} fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="3.5" strokeLinecap="round" />)}
     {tap.id === 'shell-' + i && <g key={tap.n}><Art.Burst x={0} y={-50} kind="notes" play={tap.n} /></g>}
   </Art.Bounce>;
-  const letters = word ? word.split('') : [], step = Math.min(56, 230 / Math.max(1, letters.length));
+  const letters = word ? word.split('') : [], step = params.dots && letters.length === 2 ? 80 : Math.min(56, 230 / Math.max(1, letters.length));
   const sayView = () => <>
     <g transform={`translate(${BX} ${BY})`}>
       <path d="M -96 118 L -112 196 M 96 118 L 112 196" stroke="#8a5a2b" strokeWidth="12" strokeLinecap="round" />
