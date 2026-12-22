@@ -12,8 +12,9 @@ What differs, and where it is handled:
   * The child's words are transcribed beside the reply and can arrive after it starts. The client reads a transcript as the opening
     of a new exchange, so the tutor's words and turn end wait for it. Her voice does not wait.
   * The model may say a lead-in to the grown-up in the room ("Okay, got it. I'll say the task and then stop.") as an item of its own,
-    marked `phase: commentary`. It waits here and is dropped when the real line follows. With nothing after it, or a tool call, it is
-    the line, and is played.
+    marked `phase: commentary`. It waits here and is dropped when the real line follows. With nothing after it, it is the line, and is
+    played. Before a tool call it is played unless it is about the tutor's own work ("Let me take a quick look at the workspace").
+    Then it is dropped, and a look at the screen always gets a reply, so the child is not left in silence.
   * A call takes one result. Later updates to it (a watched workspace) go in as system messages, and each replaces the one before.
   * The API counts the whole conversation against the account's tokens per minute, before its own truncation. Every screen change used
     to add a copy of the workspace, and after six minutes each request alone was over the limit and refused (2026-12-22). Old items
@@ -63,6 +64,9 @@ BRIEF_CHARS = 1500
 REPLY_RETRIES = 3
 RETRY_WAIT_S = (1.0, 15.0)
 HANDLE_TTL_S = 2 * 60 * 60
+# A line about what the tutor is going to do, not for the child. Read only on a lead-in before a tool call.
+SELF_TALK = re.compile(r"\b(let me (?:take|check|get|look|see|watch|think|help|say|read)|i'?(?:ll| will) (?:say|read|check|watch|take|look)|"
+                       r"i(?:'m| am) going to|get(?:ting)? ready to|workspace|canvas)\b", re.I)
 
 # USD per 1M tokens: text in, cached text in, audio in, cached audio in, text out, audio out (pricing page, 2026-12-22).
 PRICES = {"mini": (0.60, 0.06, 10.0, 0.30, 2.40, 20.0), "full": (4.0, 0.40, 32.0, 0.40, 24.0, 64.0)}
@@ -244,6 +248,7 @@ class OpenAILiveSession:
         self.said = ""
         self.lead_in: Optional[str] = None     # a commentary item whose sound and words are waiting in `lead_events`
         self.lead_events: List[Dict[str, Any]] = []
+        self.owes_line = False                 # this turn's only words so far were a dropped lead-in
         # Calls with no result yet, and the timer of a turn that waits for one before it ends.
         self.open_calls: Dict[str, str] = {}
         self.answered: set = set()
@@ -466,7 +471,8 @@ class OpenAILiveSession:
         async with self.lock:
             for r in function_responses:
                 body = json.dumps(r.response, default=str)
-                if r.id in self.answered:
+                first = r.id not in self.answered
+                if not first:
                     # Kept until the model is next asked to speak. A child's taps change the screen many times between two replies.
                     self.notes[r.name] = body
                     if self.speaking and not self.manual:
@@ -479,7 +485,11 @@ class OpenAILiveSession:
                     await self._send("conversation.item.create", item={"id": item, "type": "function_call_output", "call_id": r.id, "output": body})
                     self._holds(item, len(body) / 3, r.id)
                 silent = str(getattr(r.scheduling, "value", r.scheduling) or "").upper() == "SILENT"
-                if not silent and not self.speaking:
+                # Only for the first answer to a look at the screen, not its later updates: after an action the lesson may be the one to speak, and says so by SILENT.
+                owed = first and self.owes_line and r.name == "observe_runtime"
+                if first:
+                    self.owes_line = False
+                if (owed or not silent) and not self.speaking:
                     self._hold_turn(False)
                     await self._respond()
                 elif self.held and not self.open_calls:
@@ -548,7 +558,7 @@ class OpenAILiveSession:
         if kind == "response.created":
             self.active = e["response"]["id"]
             self.said = ""
-            self.lead_in, self.lead_events = None, []
+            self.lead_in, self.lead_events, self.owes_line = None, [], False
             # Stopped between the request and its start.
             if "asked" in self.stopped:
                 self.stopped.discard("asked")
@@ -557,9 +567,12 @@ class OpenAILiveSession:
         elif e.get("response_id") in self.stopped:
             return
         elif kind == "response.output_item.added":
-            if e["item"].get("type") == "message" and e["item"].get("phase") != "commentary" and self.lead_in:
-                logger.info("Dropped the tutor's lead-in: %s", "".join(x["delta"] for x in self.lead_events if x["type"].endswith("transcript.delta")))
+            lead = "".join(x["delta"] for x in self.lead_events if x["type"].endswith("transcript.delta"))
+            line_follows = e["item"].get("type") == "message" and e["item"].get("phase") != "commentary"
+            if self.lead_in and (line_follows or e["item"].get("type") == "function_call" and SELF_TALK.search(lead.replace("\u2019", "'"))):
+                logger.info("Dropped the tutor's lead-in: %s", lead)
                 self.lead_in, self.lead_events = None, []
+                self.owes_line = not line_follows and not self.said
             else:
                 await self._play_lead_in()
                 if e["item"].get("phase") == "commentary":
