@@ -629,30 +629,54 @@ class FirestoreService:
             "updated_at": data.get("updated_at"),
         }
 
-    async def get_part_tries(self, student_id: int, limit: int = 500) -> Dict[str, Any]:
-        """The child's latest attempts that say which letters or words they were about, newest first.
+    async def get_part_tries(self, student_id: int, limit: int = 500, since: Optional[str] = None,
+                             responses: bool = False) -> Dict[str, Any]:
+        """The child's latest attempts that say what each problem was about, newest first.
 
-        Returns {attempts: [{id, at, game, game_id, primitive_type, tries, evidence}], more}. `more` is True when
-        older attempts were not looked at.
+        Returns {attempts: [{id, at, game, game_id, primitive_type, subject, subskill_id, tries, evidence, responses?}],
+        more}. `more` is True when older attempts were not looked at. With `responses`, an attempt that saved no tries
+        of its own carries the first answer to each problem, read from its review (component_mastery.first_responses).
         """
-        fields = ["id", "timestamp", "activity_id", "activity_title", "primitive_type", "part_tries", "component_evidence"]
+        from app.services.component_mastery import first_responses
+
+        fields = ["id", "timestamp", "activity_id", "activity_title", "primitive_type", "subject", "subskill_id",
+                  "part_tries", "component_evidence"]
         query = self._attempts_subcollection(student_id).order_by("timestamp", direction=firestore.Query.DESCENDING)
+        if since:
+            query = query.where("timestamp", ">=", since)
         docs = [d.to_dict() or {} for d in query.select(fields).limit(limit + 1).stream()]
-        return {
-            "attempts": [
-                {
+        page = docs[:limit]
+        answers: Dict[str, List[Dict[str, Any]]] = {}
+        bare = [a for a in page if not a.get("part_tries")]
+        if responses and bare:
+            # The review is written just after its attempt, so it is never older than the oldest one here.
+            reviews = (self._reviews_subcollection(student_id)
+                       .order_by("timestamp", direction=firestore.Query.DESCENDING)
+                       .where("timestamp", ">=", min(a.get("timestamp") or "" for a in bare))
+                       .select(["attempt_id", "problem_content.student_work.learningResponses",
+                                "problem_content.student_work.teachingAttempts"])
+                       .limit(limit + 1))
+            for r in reviews.stream():
+                review = r.to_dict() or {}
+                if review.get("attempt_id"):
+                    answers[review["attempt_id"]] = first_responses(review.get("problem_content"))
+        out = []
+        for a in page:
+            found = answers.get(a.get("id"), []) if not a.get("part_tries") else []
+            if a.get("part_tries") or a.get("component_evidence") or found:
+                out.append({
                     "id": a.get("id"),
                     "at": a.get("timestamp"),
                     "game": a.get("activity_title"),
                     "game_id": a.get("activity_id"),
                     "primitive_type": a.get("primitive_type"),
+                    "subject": a.get("subject"),
+                    "subskill_id": a.get("subskill_id"),
                     "tries": a.get("part_tries") or [],
                     "evidence": a.get("component_evidence") or [],
-                }
-                for a in docs[:limit] if a.get("part_tries") or a.get("component_evidence")
-            ],
-            "more": len(docs) > limit,
-        }
+                    **({"responses": found} if found else {}),
+                })
+        return {"attempts": out, "more": len(docs) > limit}
 
     # ---- Play days: which preschool play days a child has opened and finished ----
     # The frontend owns what a day id means (lumina/service/manifest/preschool-play).

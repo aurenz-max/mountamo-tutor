@@ -40,7 +40,15 @@ export interface LetterHands {
   answeredAt?: number;
   /** The first wrong pick. */
   wrong?: { picked?: string; helped: boolean };
+  /** The first wrong pick of any kind, in words (`canvasHands.ts`). */
+  miss?: { what: string; helped: boolean };
+  /** Taps and drags made. */
+  moves?: number;
 }
+
+export const firstAttempt = (attempts: readonly TeachingAttempt[], id: string): TeachingAttempt | undefined => attempts.find(a => a.itemId === id && !a.practice);
+export const wasHelped = (a: TeachingAttempt | undefined): boolean => !!a && (a.assisted || a.answerExposure !== 'none' || !!a.levers?.length);
+export const secondsTo = (h: LetterHands | undefined): number | undefined => (h?.answeredAt ? Math.max(0, Math.round((h.answeredAt - h.shownAt) / 1000)) : undefined);
 
 export function letterTries(challenges: ReadonlyArray<{ id: string; params?: Record<string, unknown> }>,
   hands: ReadonlyMap<string, LetterHands>, attempts: readonly TeachingAttempt[]): LetterTry[] {
@@ -49,10 +57,10 @@ export function letterTries(challenges: ReadonlyArray<{ id: string; params?: Rec
     if (!part || !asksUnaided(c.params)) return [];
     const { sounded, ...asked } = part;
     const h = hands.get(c.id);
-    const own = attempts.filter(a => a.itemId === c.id && !a.practice), first = own[0];
-    const seconds = h?.answeredAt ? Math.max(0, Math.round((h.answeredAt - h.shownAt) / 1000)) : undefined;
+    const first = firstAttempt(attempts, c.id);
+    const seconds = secondsTo(h);
     const base = { challengeId: c.id, ...asked, ...(seconds !== undefined ? { seconds } : {}) };
-    const aided = !!sounded || !!first && (first.assisted || first.answerExposure !== 'none' || !!first.levers?.length);
+    const aided = !!sounded || wasHelped(first);
     // The tutor heard an answer before any pick: that is the first try. A pick after a wrong one has had help.
     if (first?.source === 'speech' && !h?.wrong) {
       const said = asked.word && !first.correct ? firstReadWords([{ id: c.id, text: asked.word }], attempts)[0]?.said : undefined;

@@ -395,7 +395,7 @@ it('a letter canvas records the letter each problem asked, the first pick and wh
   onHands(undefined);
   expect(seam.submit).toHaveBeenCalledOnce();
   const metrics = seam.submit.mock.calls[0][2];
-  expect(metrics.letterTries.map((t: any) => [t.letter, t.by, t.right, t.picked, t.helped])).toEqual([
+  expect(metrics.partTries.map((t: any) => [t.letter, t.by, t.right, t.picked, t.helped])).toEqual([
     ['s', 'said', true, undefined, undefined], ['a', 'picked', true, undefined, undefined], ['t', 'picked', true, undefined, undefined],
     ['i', 'picked', true, undefined, undefined], ['p', 'picked', false, mix, undefined]]);
   expect(metrics.componentTallies).toEqual([
@@ -426,7 +426,7 @@ it('records a letter hunt by its first wrong block, and a built word by the firs
     return metrics;
   };
   const hunt = await play('letter-hunt', 2, (h, p, right) => p.blocks.forEach((b: { ch: string }, i: number) => { if ((b.ch === p.target) === right) post(h, 'act', { type: 'tap', id: `block-${i}` }); }));
-  expect(hunt.letterTries.map((t: any) => [t.ask, t.letter, t.right, t.picked])).toEqual([
+  expect(hunt.partTries.map((t: any) => [t.ask, t.letter, t.right, t.picked])).toEqual([
     ['name', 'b', true, undefined], ['name', 'b', true, undefined], ['name', 'b', false, 'd'], ['name', 'b', true, undefined], ['name', 'm', true, undefined]]);
   expect(hunt.componentTallies[0].units).toContainEqual({ unit: 'b>d', attempts: 1, correct: 0 });
   const mat = await play('short-a-words', 4, (h, p, right) => {
@@ -434,7 +434,9 @@ it('records a letter hunt by its first wrong block, and a built word by the firs
     post(h, 'scene', { onTheMat: `${word[0]} _ _` });
     post(h, 'scene', { onTheMat: word.split('').join(' ') });
   });
-  // The first problem gives the middle letter, so it is neither one letter nor the whole word.
-  expect(mat.letterTries.map((t: any) => [t.ask, t.word, t.right, t.picked])).toEqual([['spell', 'map', true, undefined], ['spell', 'hat', true, undefined], ['spell', 'can', true, undefined], ['spell', 'bat', false, 'dat']]);
+  // The first problem gives the middle letter, so it is neither one letter nor the whole word: it keeps only its label.
+  expect(mat.partTries[0]).toMatchObject({ about: [expect.stringMatching(/^word:build:/), 'game:short-a-words'], right: true });
+  expect(mat.partTries[0].ask).toBeUndefined();
+  expect(mat.partTries.slice(1).map((t: any) => [t.ask, t.word, t.right, t.picked])).toEqual([['spell', 'map', true, undefined], ['spell', 'hat', true, undefined], ['spell', 'can', true, undefined], ['spell', 'bat', false, 'dat']]);
   expect(mat.componentTallies).toEqual([{ kind: 'spelling', units: [...['map', 'hat', 'can'].map(unit => ({ unit, attempts: 1, correct: 1 })), { unit: 'bat>dat', attempts: 1, correct: 0 }] }]);
 });

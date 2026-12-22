@@ -33,7 +33,8 @@ import { namedEvidence, reportNamedEvidence } from './namedMisconception';
 import { mergeVoice, pretendVoice, voiceFeed } from '../../../../service/agent-kit/canvas/canvasVoice';
 import { LessonVoiceBridge } from './LessonVoiceBridge';
 import { judgedByPick, partAsk, partPicked } from '../../../../service/core/agent-canvas/letterAsk';
-import { letterTallies, letterTries, type LetterHands } from './letterTries';
+import { letterTallies, type LetterHands } from './letterTries';
+import { lettersOf, problemTries } from './problemTries';
 import { movesNeeded, reportHands, tellsWrongPicks, watchHands, type HandsWatch } from './canvasHands';
 
 // ============================================================================
@@ -185,7 +186,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     const picked = partPicked(current.params, id, sceneNow.current);
     if (picked && wrongPart(picked)) hands.current?.said(pickedWords(picked));
   };
-  // The same watch, for a problem about one letter: what the child did first (`letterTries.ts`).
+  // The same watch, problem by problem: what the child did first (`problemTries.ts`).
   const letterHands = useRef(new Map<string, LetterHands>());
   useEffect(() => {
     sceneNow.current = null;
@@ -196,6 +197,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     const watch = watchHands(current, (what, id) => {
       const picked = partPicked(current.params, id, sceneNow.current);
       if (picked) wrongPart(picked);
+      const seen = letterHands.current.get(session.id);
+      if (seen) { seen.miss ??= { what, helped: current.id !== session.id }; seen.answeredAt ??= Date.now(); }
       reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? pickedWords(picked) : what });
     });
     hands.current = watch;
@@ -251,7 +254,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     if (canvasId) reportHands({ kind: 'move', canvasId });
     hands.current?.act(act);
     const seen = session ? letterHands.current.get(session.id) : undefined;
-    if (seen) seen.touched = true;
+    if (seen) { seen.touched = true; seen.moves = (seen.moves ?? 0) + 1; }
     judgePick('tap', act.id ?? undefined);
     setFeedback(null);
     SoundManager.playById(act.type === 'drop' ? 'snap' : 'tap');
@@ -260,13 +263,13 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   finish.current = (result) => {
     if (hasSubmitted || progress.recordsEvaluation === false) return;
     const total = challenges.length;
-    const letters = letterTries(challenges, letterHands.current, result.teachingAttempts ?? []), tallies = letterTallies(letters, result.teachingAttempts ?? []);
+    const partTries = problemTries(canvasId, challenges, letterHands.current, result.teachingAttempts ?? []), tallies = letterTallies(lettersOf(partTries), result.teachingAttempts ?? []);
     const metrics: AgentCanvasMetrics = {
       type: 'agent-canvas', challengeType, totalChallenges: total, correctCount: result.solvedCount, attemptsCount: result.attemptsCount,
       firstTryCount: result.firstTryCount, hintsViewed: 0, overallAccuracy: result.accuracy,
       averageAttemptsPerChallenge: total ? Math.round((result.attemptsCount / total) * 10) / 10 : 0,
       ...(data.set ? { set: data.set } : {}),
-      ...(letters.length ? { letterTries: letters } : {}), ...(tallies.length ? { componentTallies: tallies } : {}),
+      ...(partTries.length ? { partTries } : {}), ...(tallies.length ? { componentTallies: tallies } : {}),
       // Each problem's own difficulty, for per-problem analysis; the set's score is never stamped on its parts.
       ...(challenges.some(c => c.difficulty) ? { problemDifficulty: challenges.map(c => ({ challengeId: c.id, ...(c.difficulty ? { band: c.difficulty.band, score: c.difficulty.score } : {}), ...(c.teach ? { explain: true } : {}) })) } : {}),
     };
