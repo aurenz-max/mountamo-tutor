@@ -1,0 +1,27 @@
+{
+ "id": "fire-truck",
+ "words": [
+  "fire truck",
+  "fire engine",
+  "ladder truck"
+ ],
+ "emoji": [
+  "🚒"
+ ],
+ "kind": "vehicle",
+ "subject": "a red fire engine with a long ladder raised and red and blue lamps, seen from its front left",
+ "about": "A red cab with a white roof, lockers with roller shutters, a panel of dials for the pump, and a two-part ladder on a turntable that rises and reaches out.",
+ "shows": [
+  "community helpers",
+  "fire safety",
+  "high and low",
+  "long and short",
+  "vehicle parts"
+ ],
+ "moves": "its ladder rises and reaches out, and its lamps flash",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "firefighters ride it and climb its long ladder",
+  "stand_in": "🚒"
+ }
+}

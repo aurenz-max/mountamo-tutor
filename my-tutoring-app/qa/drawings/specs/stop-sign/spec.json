@@ -1,0 +1,24 @@
+{
+ "id": "stop-sign",
+ "words": [
+  "stop sign"
+ ],
+ "emoji": [
+  "🛑"
+ ],
+ "kind": "sign",
+ "subject": "a red octagon stop sign on a drilled steel post",
+ "about": "Eight equal sides, a white border and the word STOP in white capitals.",
+ "shows": [
+  "road safety",
+  "octagon",
+  "signs and symbols",
+  "reading words around us",
+  "letters S, T, O, P"
+ ],
+ "lesson": {
+  "category": "place",
+  "clue": "cars must wait when they see it",
+  "stand_in": "🛑"
+ }
+}

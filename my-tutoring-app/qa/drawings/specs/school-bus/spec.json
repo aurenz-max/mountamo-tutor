@@ -1,0 +1,24 @@
+{
+ "id": "school-bus",
+ "words": [
+  "school bus",
+  "bus"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a yellow school bus with a red stop sign on its side, seen from its front left",
+ "about": "A yellow hood and long yellow body with black stripes and a row of windows. A red stop sign swings out from the side and red lamps flash when children get on.",
+ "shows": [
+  "going to school",
+  "community helpers",
+  "road safety",
+  "vehicle parts",
+  "counting windows"
+ ],
+ "moves": "its stop sign swings out and back, and its lamps flash",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it is yellow and takes children to class",
+  "stand_in": "🚌"
+ }
+}
