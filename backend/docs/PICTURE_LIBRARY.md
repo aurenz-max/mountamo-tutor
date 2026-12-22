@@ -58,7 +58,7 @@ A picture that fails is checked once more, because the check sometimes misreads 
 
 ## How an activity gets one
 
-1. The activity calls `usePictureSet(words)` (`utils/pictures.ts`) and draws each with `LuminaPicture`.
+1. The activity calls `useActivityPictures(activity, open, all)` (`utils/pictures.ts`) with the open item's words and every item's words, and draws each with `LuminaPicture`. In a lesson on a word's sounds it marks each word `exact`: a cup photo that looks like a drinking glass would teach the wrong first sound, so it is left out.
 2. `POST /api/pictures/find` looks up each word, and its emoji where the word has two meanings. Only an exact word or a listed other name matches. There is no "closest" match, because the picture is often the question.
 3. The files come from `/api/pictures/file/...`. Each name is a hash of its file, so browsers keep them for good.
 4. A word with no picture is made now and kept (`Workshop.order`). The answer says it is being made, and the activity asks again when a later item opens.
@@ -77,7 +77,7 @@ What is never made: people, feelings, actions, brands and characters, anything f
 
 ## Drawings
 
-`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
+`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. Animals are built from bones and muscles instead of solid pieces, and a moving one is redrawn at every moment. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
 
 ## Cost
 
@@ -94,7 +94,7 @@ On demand a photo took 40 to 50 seconds from word to kept, with four made at onc
 
 ## Still to do
 
-- **More activities.** Picture Vocabulary is the only one that asks. Others call `lessonPictureWords` when writing and `usePictureSet` when showing.
+- **More activities.** Picture Vocabulary, Rhyme Studio, Letter Sound Link, Phoneme Explorer, CVC Speller, Word Sorter and Flashcards ask. Another one calls `useActivityPictures` when showing, and `lessonPictureWords` when writing if its words can follow the pictures.
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
 - **A shared store.** Pictures made on demand stay on the computer that made them. A hosted backend would need a storage bucket.
 - **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.

@@ -9,6 +9,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
+import { drawLiving } from '../qa/drawings/kit/living.mjs';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
@@ -43,14 +44,14 @@ mkdirSync(previews, { recursive: true });
 let failed = 0;
 for (const id of ids) {
   const t = Date.now(), spec = JSON.parse(readFileSync(resolve(specs, id, 'spec.json'), 'utf8'));
-  const { build, view, motion } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
-  const model = build(), drawn = drawSvg(model, camera(view), { motion });
+  const { build, view, motion, creature } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
+  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs')) : drawSvg(model, camera(view), { motion });
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
   if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving.svg);
   writeFileSync(resolve(previews, `${id}.png`), new Resvg(drawn.svg, { background: '#1e293b', fitTo: { mode: 'width', value: 1200 } }).render().asPng());
   const named = { ...spec, id: spec.id === id ? id : '' }, bad = [...new Set([...problems(named, drawn.svg), ...(drawn.moving ? problems(named, drawn.moving.svg, 'moving') : [])])];
-  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model.solids.length} pieces, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? ` (moving ${Math.round(gzipSync(drawn.moving.svg).length / 1024)} KB)` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
+  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model ? `${model.solids.length} pieces` : 'living'}, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? ` (moving ${Math.round(gzipSync(drawn.moving.svg).length / 1024)} KB)` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
   if (bad.length) { failed++; continue; }
   if (!keep) continue;
   mkdirSync(library, { recursive: true });

@@ -47,6 +47,7 @@ import {
   LuminaChallengeCounter,
   answerStateClass,
   type LuminaAccent,
+  LuminaPicture,
 } from '../../../ui';
 import {
   usePrimitiveEvaluation,
@@ -78,6 +79,7 @@ import {
 import { rhymeStudioBoss } from './rhymeStudio.boss';
 import { onsetOf, rimeOfWord } from './rhymeModels';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useActivityPictures, type PictureWord } from '../../../utils/pictures';
 import { isPreReaderGrade } from '../../../utils/kindergartenMode';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
@@ -186,6 +188,11 @@ function splitByRhymeFamily(word: string, rhymeFamily: string): [string, string]
   }
   return [word, ''];
 }
+
+/** The words whose pictures share the screen. A rhyme is about this very word, so `exact`. */
+const rhymePictureWords = (item: RhymeItem): PictureWord[] => [
+  { word: item.targetWord, emoji: item.targetEmoji }, { word: item.comparisonWord ?? '', emoji: item.comparisonEmoji }, ...item.choices,
+].filter(w => w.word && w.emoji).map(w => ({ word: w.word, emoji: w.emoji, exact: true }));
 
 // ============================================================================
 // Component
@@ -318,6 +325,9 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
   const sessionItem = runner.currentItem;
   /** What is on screen: the practice item while a simplify lever holds it, else the session item. */
   const currentItem = practice ?? sessionItem;
+  // Only the pre-reader cards carry pictures.
+  const pictures = useActivityPictures(resolvedInstanceId, isPreReader && currentItem ? rhymePictureWords(currentItem) : [],
+    isPreReader ? items.flatMap(rhymePictureWords) : []);
   const pulledLevers = practice || leverState.item !== sessionItem?.id ? [] : leverState.pulled;
   const contrastModel = pulledLevers.includes(CONTRAST_LEVER) ? contrastModelFor(items) : null;
   const swapModel = pulledLevers.includes(SWAP_LEVER) ? swapModelFor(items) : null;
@@ -404,7 +414,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
           className={`rounded-2xl bg-white/5 border border-white/10 p-6 text-center space-y-1 transition-all duration-300 ${extraClasses || ''}`}
         >
           <div className="text-6xl leading-none" role="img" aria-label={imageDesc || word}>
-            {emoji || '⭐'}
+            {emoji ? <LuminaPicture set={pictures} word={word} emoji={emoji} emojiSize="text-6xl" className="h-32 w-48" /> : '⭐'}
           </div>
           <div className="text-lg font-semibold text-slate-300">{word}</div>
         </div>
@@ -472,7 +482,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
         >
           {isPreReader && choice.emoji && (
             <span className="text-5xl leading-none" role="img" aria-label={choice.word}>
-              {choice.emoji}
+              <LuminaPicture set={pictures} word={choice.word} emoji={choice.emoji} emojiSize="text-5xl" className="h-24 w-36" />
             </span>
           )}
           <span className={isPreReader ? 'text-sm font-semibold text-slate-300' : 'text-2xl font-bold'}>

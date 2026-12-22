@@ -77,7 +77,10 @@ def created(i="r1"):
 
 
 def audio(i="r1", ms=100, item="a1"):
-    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(b"\0" * 48 * ms).decode()}
+    # A tone that moves, as talk does: a long silence or one held sound counts as a stuck voice.
+    t = np.arange(24 * ms) / 24000
+    pcm = (3000 * np.sin(2 * np.pi * (200 + 700 * (t // 0.2 % 5)) * t)).astype("<i2").tobytes()
+    return {"type": "response.output_audio.delta", "response_id": i, "item_id": item, "delta": base64.b64encode(pcm).decode()}
 
 
 def words(t, i="r1"):
@@ -269,6 +272,16 @@ def test_talk_is_not_taken_for_a_stuck_sound():
     assert not openai_live.StuckSound()(held)
 
 
+def test_a_voice_that_goes_silent_is_noticed_but_a_pause_is_not():
+    rng, t = np.random.default_rng(0), np.arange(4800) / 24000
+    word = b"".join((3000 * np.sin(2 * np.pi * rng.uniform(120, 3000) * t)).astype("<i2").tobytes() for _ in range(3))
+
+    def hush(seconds):
+        return rng.normal(0, 50, int(24000 * seconds)).astype("<i2").tobytes()
+    assert openai_live.StuckSound()(word + hush(5))
+    assert not openai_live.StuckSound()(word + hush(2) + word + hush(2))
+
+
 def test_resampling_keeps_high_sounds_and_does_not_depend_on_chunk_size():
     t = np.arange(16000) / 16000
     for hz in (300, 3000, 6500):  # "s" and "f" live near the top of this range
@@ -295,6 +308,7 @@ def test_session_config():
     move = next(t for t in c["tools"] if t["name"] == "compose_move")["parameters"]
     assert move["type"] == "object" and move["properties"]["delta"]["enum"] and move["properties"]["values"]["items"] == {"type": "integer"}
     json.dumps(c)
+    assert openai_live.session_config(config(), "Be kind.")["instructions"] == "You are the tutor.\n\nBe kind."
     assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["eagerness"] == "low"
     slow = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(silence_duration_ms=2500))
     assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
@@ -410,6 +424,31 @@ def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
 def test_a_live_page_opens_on_the_company_its_account_may_use(monkeypatch, token, want):
     for k, v in dict(LUMINA_LIVE_PROVIDER="openai", OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="home", OPENAI_ZDR_APPROVED="").items():
         monkeypatch.setattr(ai_provider.settings, k, v)
-    monkeypatch.setattr(openai_live, "connect", lambda config: "openai")
+    monkeypatch.setattr(openai_live, "connect", lambda config, rules: "openai" if "WHEN THE CHILD ANSWERS" in rules else "no rules")
     gemini = N(aio=N(live=N(connect=lambda **_: "gemini")))
     assert openai_live.open_live(gemini, "m", None, token) == want
+
+
+def added(item, phase=None, kind="message", i="r1"):
+    return {"type": "response.output_item.added", "response_id": i, "item": {"id": item, "type": kind, **({"phase": phase} if phase else {})}}
+
+
+def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
+    lead = [created(), added("a1", "commentary"), audio(), {**words("Okay, got it."), "item_id": "a1"}]
+
+    async def followed(s, ws, server):
+        await server(*lead)
+        assert seen(s) == []
+        await server(added("a2", "final_answer"), audio(item="a2"), {**words("Hold the button!"), "item_id": "a2"}, done())
+        assert seen(s)[:3] == ["audio", "tutor:Hold the button!", "turn_complete"]
+        assert s.history[-1]["text"] == "Hold the button!"
+
+    async def alone(s, ws, server):
+        await server(*lead, done())
+        assert seen(s)[:3] == ["audio", "tutor:Okay, got it.", "turn_complete"]
+
+    async def before_a_tool(s, ws, server):
+        await server(*lead, added("c1", kind="function_call"), call())
+        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:observe_runtime"]
+    for scenario in (followed, alone, before_a_tool):
+        run(scenario)

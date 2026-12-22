@@ -25,7 +25,7 @@ import PhaseSummaryPanel from '../../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { CanvasFrame, acceptsParams, type CanvasAct } from '../../../../service/agent-kit/canvas/CanvasFrame';
-import { canvasHearLetterRequest, canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, withoutAnswers, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
+import { canvasHearLetterRequest, canvasHearRequest, canvasPage, canvasScene, describeCanvasWork, isPreschoolBand, withoutAnswers, type CanvasChallenge, type CanvasTry } from './agentCanvasWorkspace';
 import { agentCanvasBoss, agentCanvasLevers } from './agentCanvas.boss';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
 import { CanvasPilotVote } from './CanvasPilotVote';
@@ -345,8 +345,9 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
                 <LuminaButton tone="ghost" onClick={() => { if (!locked) { reload(); setFeedback(null); } }} disabled={locked || (!acts && !pageError)}>Start over</LuminaButton>
                 {explain
                   ? <span className="text-sm text-slate-400" data-canvas-say="">🎤 Say your answer out loud.</span>
-                  // Auto-check: the canvas moves on by itself; Check stays as a quiet button for a grown-up.
-                  : autoCheck
+                  // Auto-check: the canvas moves on by itself. A preschooler gets no Check (tapped too early, it marks them wrong);
+                  // for older children it stays as a quiet button.
+                  : autoCheck && isPreschoolBand(gradeBand) ? null : autoCheck
                     ? <LuminaButton tone="ghost" data-canvas-auto-check="" onClick={check} disabled={locked || !ready}>Check</LuminaButton>
                     : <LuminaActionButton action="check" onClick={check} disabled={locked || !ready}>Check</LuminaActionButton>}
               </div>

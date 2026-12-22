@@ -81,7 +81,7 @@ class Settings(BaseSettings):
     LUMINA_PICTURES_DAILY_USD: float = 2.0
     LUMINA_OPENAI_LIVE_MODEL: str = "gpt-realtime-2.1-mini"
     LUMINA_OPENAI_LIVE_EFFORT: str = "low"
-    LUMINA_OPENAI_VOICE: str = "marin"
+    LUMINA_OPENAI_VOICE: str = "shimmer"
     LUMINA_OPENAI_TRANSCRIBE_MODEL: str = "gpt-transcribe"
 
     IMAGE_LIBRARY_PATH: str
