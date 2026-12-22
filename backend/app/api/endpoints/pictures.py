@@ -18,6 +18,7 @@ router = APIRouter()
 class PictureAsk(BaseModel):
     word: str = Field(max_length=60)
     emoji: Optional[str] = Field(default=None, max_length=24)
+    exact: bool = False
 
 
 class PictureAsks(BaseModel):
@@ -40,11 +41,11 @@ def _for_item(p: dict) -> dict:
             "emoji": p["lesson"]["stand_in"], "picture": _shown(p)}
 
 
-def _more_wanted(word: str, emoji: Optional[str]) -> bool:
+def _more_wanted(word: str, emoji: Optional[str], exact: bool = False) -> bool:
     """No photograph yet, or every one we have was shown before and there is room for another."""
-    have = picture_library.all_of(word, emoji, drawn=False)
+    have = picture_library.all_of(word, emoji, exact, drawn=False)
     shown = picture_library.state().get("shown", {})
-    return len(have) < ENOUGH and all(shown.get(p["id"], 0) > 0 for p in have)
+    return len(picture_library.all_of(word, emoji)) < ENOUGH and all(shown.get(p["id"], 0) > 0 for p in have)
 
 
 @router.post("/find")

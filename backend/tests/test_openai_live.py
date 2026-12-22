@@ -295,6 +295,7 @@ def test_session_config():
     move = next(t for t in c["tools"] if t["name"] == "compose_move")["parameters"]
     assert move["type"] == "object" and move["properties"]["delta"]["enum"] and move["properties"]["values"]["items"] == {"type": "integer"}
     json.dumps(c)
+    assert openai_live.session_config(config(), "Be kind.")["instructions"] == "You are the tutor.\n\nBe kind."
     assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["eagerness"] == "low"
     slow = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(silence_duration_ms=2500))
     assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
@@ -410,6 +411,31 @@ def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
 def test_a_live_page_opens_on_the_company_its_account_may_use(monkeypatch, token, want):
     for k, v in dict(LUMINA_LIVE_PROVIDER="openai", OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="home", OPENAI_ZDR_APPROVED="").items():
         monkeypatch.setattr(ai_provider.settings, k, v)
-    monkeypatch.setattr(openai_live, "connect", lambda config: "openai")
+    monkeypatch.setattr(openai_live, "connect", lambda config, rules: "openai" if "WHEN THE CHILD ANSWERS" in rules else "no rules")
     gemini = N(aio=N(live=N(connect=lambda **_: "gemini")))
     assert openai_live.open_live(gemini, "m", None, token) == want
+
+
+def added(item, phase=None, kind="message", i="r1"):
+    return {"type": "response.output_item.added", "response_id": i, "item": {"id": item, "type": kind, **({"phase": phase} if phase else {})}}
+
+
+def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
+    lead = [created(), added("a1", "commentary"), audio(), {**words("Okay, got it."), "item_id": "a1"}]
+
+    async def followed(s, ws, server):
+        await server(*lead)
+        assert seen(s) == []
+        await server(added("a2", "final_answer"), audio(item="a2"), {**words("Hold the button!"), "item_id": "a2"}, done())
+        assert seen(s)[:3] == ["audio", "tutor:Hold the button!", "turn_complete"]
+        assert s.history[-1]["text"] == "Hold the button!"
+
+    async def alone(s, ws, server):
+        await server(*lead, done())
+        assert seen(s)[:3] == ["audio", "tutor:Okay, got it.", "turn_complete"]
+
+    async def before_a_tool(s, ws, server):
+        await server(*lead, added("c1", kind="function_call"), call())
+        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:observe_runtime"]
+    for scenario in (followed, alone, before_a_tool):
+        run(scenario)

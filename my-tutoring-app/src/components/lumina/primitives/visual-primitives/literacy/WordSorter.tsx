@@ -26,7 +26,9 @@ import {
   LuminaDropZone,
   LuminaReadAloudGlyph,
   type DropZoneState,
+  LuminaPicture,
 } from '../../../ui';
+import { useActivityPictures, type PictureWord } from '../../../utils/pictures';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { WordSorterMetrics } from '../../../evaluation/types';
 import { useTeachingWorkspace, type TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -140,6 +142,8 @@ const MODE_META: Record<
 
 const MAT_COLORS = ['text-violet-300', 'text-sky-300', 'text-emerald-300'];
 
+const sorterPictureWords = (item: WordSorterItem): PictureWord[] => (item.emoji ? [{ word: item.word, emoji: item.emoji }] : []);
+
 // ============================================================================
 // Component
 // ============================================================================
@@ -176,6 +180,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
       wordsProcessed: items.length }) });
 
   const currentItem = items[lesson.state.index];
+  const pictures = useActivityPictures(instance.current, sorterPictureWords(currentItem), items.flatMap(sorterPictureWords));
   const modeMeta = MODE_META[currentItem.mode];
   const pulledLevers = leverState.item === currentItem.id ? leverState.pulled : [];
   /** The item's answer is credited: the reveal ring may paint. A credit that also advances opens the next item in the
@@ -386,7 +391,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
             <div className="flex justify-center">
               <div data-pip-object="word"
                 className="flex flex-col items-center gap-2 rounded-3xl border-2 border-white/15 bg-white/5 px-10 py-6">
-                {currentItem.emoji && <span className="text-7xl leading-none">{currentItem.emoji}</span>}
+                {currentItem.emoji && <LuminaPicture set={pictures} word={currentItem.word} emoji={currentItem.emoji} emojiSize="text-7xl leading-none" className="h-40 w-60" />}
                 <span className={`font-bold text-slate-100 ${currentItem.emoji ? 'text-2xl' : 'text-4xl'}`}>
                   {currentItem.word}
                 </span>

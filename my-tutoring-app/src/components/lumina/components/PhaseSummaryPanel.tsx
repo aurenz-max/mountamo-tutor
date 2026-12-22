@@ -270,7 +270,7 @@ const PhaseSummaryPanel: React.FC<PhaseSummaryPanelProps> = ({
   // item's feedback. Bring its top into view when it appears, below the app's sticky header (scroll-margin).
   const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const id = requestAnimationFrame(() => rootRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    const id = requestAnimationFrame(() => rootRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' }));
     return () => cancelAnimationFrame(id);
   }, []);
 
