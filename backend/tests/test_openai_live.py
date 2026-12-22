@@ -295,6 +295,7 @@ def test_session_config():
     move = next(t for t in c["tools"] if t["name"] == "compose_move")["parameters"]
     assert move["type"] == "object" and move["properties"]["delta"]["enum"] and move["properties"]["values"]["items"] == {"type": "integer"}
     json.dumps(c)
+    assert openai_live.session_config(config(), "Be kind.")["instructions"] == "You are the tutor.\n\nBe kind."
     assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["eagerness"] == "low"
     slow = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(silence_duration_ms=2500))
     assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
@@ -410,6 +411,6 @@ def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
 def test_a_live_page_opens_on_the_company_its_account_may_use(monkeypatch, token, want):
     for k, v in dict(LUMINA_LIVE_PROVIDER="openai", OPENAI_API_KEY="k", LUMINA_HOME_ACCOUNTS="home", OPENAI_ZDR_APPROVED="").items():
         monkeypatch.setattr(ai_provider.settings, k, v)
-    monkeypatch.setattr(openai_live, "connect", lambda config: "openai")
+    monkeypatch.setattr(openai_live, "connect", lambda config, rules: "openai" if "WHEN THE CHILD ANSWERS" in rules else "no rules")
     gemini = N(aio=N(live=N(connect=lambda **_: "gemini")))
     assert openai_live.open_live(gemini, "m", None, token) == want

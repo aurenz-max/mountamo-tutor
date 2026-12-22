@@ -24,7 +24,7 @@ import type { TeachingEvaluationResult } from '../../../../components/live-activ
 import { withWorkspaceOnly } from '../../../../components/live-activity/runtime/withTeachingWorkspace';
 import { useWorkspaceProgressFor } from '../../../../components/live-activity/runtime/useWorkspaceProgress';
 import { deepDiveBoss } from './deepDive.boss';
-import { POSE_TASK } from '../../../../components/live-activity/runtime/contract';
+import { POSE_TASK, poseTask } from '../../../../components/live-activity/runtime/contract';
 import { deepDiveItems, deepDiveSectionAsk, isEvaluableBlock, sectionScene, sectionsLeft, workspaceScene, choiceOf, deepDiveMiss, type DeepDiveView } from './deepDiveWorkspace';
 
 import type {
@@ -337,8 +337,8 @@ const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlan
   useEffect(() => {
     if (passed.size === cuedPassed.current) return;
     cuedPassed.current = passed.size;
-    progress.requestHear?.(`The learner tapped Next. The next ${section ? 'section' : 'task'} is on screen. ${POSE_TASK}`
-      + (section ? ' Then teach it as facts.howToTeach says.' : ''));
+    progress.requestHear?.(`The learner tapped Next. The next ${section ? 'section' : 'task'} is on screen. `
+      + (section || !current ? `${POSE_TASK} Then teach it as facts.howToTeach says.` : poseTask({ task: spokenMathDeep(deepDiveBoss.assignment(current).task) })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [passed]);
 

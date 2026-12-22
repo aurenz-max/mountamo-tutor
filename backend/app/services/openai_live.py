@@ -29,6 +29,7 @@ import websockets
 
 from ..core.config import settings
 from .ai_provider import live_provider
+from .tutor_instructions import VOICE_RULES
 
 logger = logging.getLogger(__name__)
 
@@ -44,25 +45,6 @@ TOOL_WAIT_S = 5.0
 RECONNECT_AFTER_S = 55 * 60
 HISTORY_CHARS = 12000
 HANDLE_TTL_S = 2 * 60 * 60
-
-INSTRUCTIONS = """
-
-VOICE SESSION RULES
-Speak English. Do not change language because of an accent, a mispronunciation or a stray sound; the learner is a young child.
-Messages that start with a tag in square brackets come from the lesson, not from the child. Follow them. Never say a tag, a field
-name or a stage direction aloud. When such a message gives you exact words to say, say those words and nothing else.
-Use a tool silently: call it before you say any word, then speak only to the child about the activity. The child must never hear
-"let me check", "let me take a look", "the workspace", "the canvas", "I'll watch for updates" or that a question is coming. Name the
-things in the picture instead. If you have nothing for the child, say nothing.
-A child needs time to think. Never fill a silence, and never answer for the child.
-When you say a letter's sound by itself, hold it for about one second and go straight on to the next word.
-When the child's answer is right, say so plainly first. Do not ask whether they are sure.
-When it is wrong, say kindly that it is not that yet, then give one small thing to look at or try. Never praise a wrong answer or
-only say that they said something, and never say the right answer.
-Lesson facts are for you. If one of them is the number, word or count the child is asked to find, keep it to yourself.
-Ask the question straight away. Do not open with a sentence about what you are going to do.
-If a sound was not clearly words, ask for it again in one short sentence. Never guess what was said and never mark it right.
-"""
 
 # USD per 1M tokens: text in, cached text in, audio in, cached audio in, text out, audio out (pricing page, 2026-12-22).
 PRICES = {"mini": (0.60, 0.06, 10.0, 0.30, 2.40, 20.0), "full": (4.0, 0.40, 32.0, 0.40, 24.0, 64.0)}
@@ -165,8 +147,8 @@ def turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
             "create_response": True, "interrupt_response": True}
 
 
-def session_config(config: Any) -> Dict[str, Any]:
-    """The `session` of session.update, from the endpoint's LiveConnectConfig."""
+def session_config(config: Any, rules: str = "") -> Dict[str, Any]:
+    """The `session` of session.update, from the endpoint's LiveConnectConfig. `rules` follow its own instructions."""
     system = config.system_instruction
     parts = getattr(system, "parts", None) or []
     text = system if isinstance(system, str) else "\n".join(p.text for p in parts if p.text)
@@ -175,7 +157,7 @@ def session_config(config: Any) -> Dict[str, Any]:
     language = (getattr(config.speech_config, "language_code", None) or "en-US").split("-")[0]
     pcm = {"type": "audio/pcm", "rate": OUT_RATE}
     session = {
-        "type": "realtime", "output_modalities": ["audio"], "instructions": text + INSTRUCTIONS,
+        "type": "realtime", "output_modalities": ["audio"], "instructions": f"{text}\n\n{rules}" if rules else text,
         "audio": {
             "input": {"format": pcm, "turn_detection": turn_detection(config.realtime_input_config),
                       "noise_reduction": {"type": "far_field"},
@@ -550,12 +532,12 @@ class OpenAILiveSession:
 
 
 @asynccontextmanager
-async def connect(config: Any):
+async def connect(config: Any, rules: str = ""):
     """An open session, ready to talk. A handle nobody remembers raises, and the endpoint then starts cold."""
     handle = getattr(config.session_resumption, "handle", None)
     if handle and handle not in _HISTORY:
         raise LookupError("this conversation is no longer remembered")
-    session = session_config(config)
+    session = session_config(config, rules)
     async with websockets.connect(URL + settings.LUMINA_OPENAI_LIVE_MODEL, max_size=None,
                                   additional_headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}) as ws:
         await ws.send(json.dumps({"type": "session.update", "session": session}))
@@ -578,5 +560,5 @@ async def connect(config: Any):
 def open_live(client: Any, model: str, config: Any, token: Dict[str, Any]):
     """The live session for one signed-in account, on the company that account may use. `token` is its verified Firebase token."""
     if live_provider(token.get("uid"), token.get("email"), token.get("email_verified") is True) == "openai":
-        return connect(config)
+        return connect(config, VOICE_RULES)
     return client.aio.live.connect(model=model, config=config)

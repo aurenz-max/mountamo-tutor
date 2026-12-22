@@ -375,6 +375,24 @@ def test_standalone_prompt_carries_curiosity_carveout():
     assert "Never give direct answers" not in p
 
 
+def test_each_teaching_rule_is_said_once():
+    """Two rules that pulled against each other made the OpenAI tutor praise a wrong answer (2026-12-22)."""
+    for p in (_lesson_prompt(), _standalone_prompt()):
+        assert p.count("# WHEN THE CHILD ANSWERS") == 1
+        for old in ("encouraging, supportive tone", "Celebrate progress", "ENCOURAGE mistakes"):
+            assert old not in p
+
+
+def test_the_tutor_talks_to_the_child_it_has():
+    """Age 3, Power Up Robot: "Could you tell me what you notice first on the canvas, and what might change?" (Chris, 2026-12-22)."""
+    from app.services.tutor_instructions import EARLY, OLDER, PRESCHOOL, age_rules
+    want = {PRESCHOOL: ["preschool (age 3)", "preschool children (ages 3-5)", "PK", "Pre-K", "preschool (age 4 to 5, ready for kindergarten)"],
+            EARLY: ["K", "Kindergarten", "kindergarten students (ages 5-6)", "1", "grade 2"], OLDER: ["3", "grade 4", "8"], "": ["K-6", "elementary", ""]}
+    for rules, grades in want.items():
+        for g in grades:
+            assert age_rules(g) == rules, g
+
+
 def test_prompts_document_session_resumed_tag():
     assert "[SESSION RESUMED]" in _lesson_prompt()
     assert "[SESSION RESUMED]" in _standalone_prompt()
@@ -528,14 +546,14 @@ def test_the_state_note_is_not_a_tagged_message():
     message type is a template; a parenthetical note is not. No bracket tag
     anywhere in the note, and no "[CURRENT STATE]" left in the prompt for the
     model to borrow."""
-    from app.api.endpoints import lumina_tutor
+    from app.services.tutor_instructions import tutor_rules
     s = PrimitiveState()
     s.merge({"challengeType": "count-by-2s", "attemptNumber": 1})
     out = s.attach("What should I do first here?")
     note = out[: out.index("What should I do first here?")]
     assert "[" not in note and "]" not in note
     assert note.startswith("(") and note.rstrip().endswith(")")
-    assert "CURRENT STATE" not in lumina_tutor._CONTEXT_MESSAGES_BLOCK
+    assert "CURRENT STATE" not in tutor_rules("K")
 
 
 # --- scripted cues own their floor: no state preamble ------------------------
