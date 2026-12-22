@@ -147,7 +147,7 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
     shownWork: sceneWords(view.solved ? view.scene ?? item.scene : withoutAnswers(item, view.scene ?? item.scene, view.canvasId)),
     step: view.solved ? 'it worked' : view.tries.length ? 'trying again' : 'not started',
     tries: view.tries.length ? view.tries.map((t, i) => `try ${i + 1}: ${t.work}`).join('; ').slice(0, 400) : 'none yet',
-    constraints: 'The canvas judges itself: it moves on by itself when it is right, so never tell the learner to press or tap Check. If the learner seems finished and nothing happened, it is not right yet: ask what they see. You may name the things on the canvas and say what changed when the learner acted. When the prompt asks how many, which one, or what something says, that is the learner\'s to find: never say it, count it for them or hint at it, even if you can work it out. Never say what to set, where to put a thing, or which values meet the goal.',
+    constraints: 'The canvas judges itself and moves on when it is right: never tell the learner to press or tap Check. If they seem finished and nothing happened, it is not right yet: ask what they see. You may name the things on the canvas and say what changed when the learner acted. How many, which one or what something says is theirs to find when the prompt asks it: never say it, count it for them or hint at it. Never say what to set, where to put a thing, or which values meet the goal.',
   } };
 }
 

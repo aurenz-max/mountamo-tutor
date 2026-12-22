@@ -52,3 +52,8 @@ it('never sends a title that says the answer', () => {
     && keyAnswers(canvasSpokenKey(p.item.spoken)).some(a => containsPhrase(String(opening(p).canvas), a)));
   expect(leaks.map(p => p.item.id)).toEqual([]);
 });
+
+it('keeps every fact inside the 500 characters the outcome observer accepts', () => {
+  const long = problems.flatMap(p => Object.entries(opening(p)).filter(([, v]) => String(v).length > 500).map(([k]) => `${p.item.id} ${k}`));
+  expect(long).toEqual([]);
+});
