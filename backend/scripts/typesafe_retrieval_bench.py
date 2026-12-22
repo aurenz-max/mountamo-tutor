@@ -121,7 +121,7 @@ async def main():
     args = ap.parse_args()
     src = Path(args.src) if args.src else latest_bench()
     bench = json.loads(src.read_text(encoding="utf-8"))
-    cases = [(s, g) for s, g in zip(bench["sample"], bench["gemini"]) if not g.get("error") and g["objectives"]][: args.limit]
+    cases = [(s, g) for s, g in zip(bench["sample"], bench.get("manifest") or bench["gemini"]) if not g.get("error") and g["objectives"]][: args.limit]
     print(f"from {src.name}: {len(cases)} subskills, {sum(len(g['objectives']) for _, g in cases)} objectives", file=sys.stderr)
 
     with contextlib.redirect_stdout(sys.stderr):
@@ -254,7 +254,7 @@ async def main():
     pct = lambda x: "-" if x != x else f"{round(x * 100)}%"  # noqa: E731
     stamp = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
     md = [f"# Objective → subskill retrieval: embeddings vs TypeSafe — {len(rows)} objectives, {len(cases)} subskills", "",
-          f"source {src.name} · rerank K={args.k} · embedding model gemini-embedding-2-preview · TypeSafe {TYPESAFE_MODEL} · TypeSafe errors {summary['errors']}", "",
+          f"source {src.name} · rerank K={args.k} · embedding model text-embedding-3-large · TypeSafe {TYPESAFE_MODEL} · TypeSafe errors {summary['errors']}", "",
           "| arm | n | subskill@1 | skill@1 | unit@1 | notes |", "|---|---|---|---|---|---|"]
     notes = {
         "E1": f"cosine argmax, no gate · truth mean rank {summary['E1']['truthRankMean']:.1f}",

@@ -1,6 +1,7 @@
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { embeddingModel } from './lib/embed.mjs';
 import { buildInput, hash } from './lib/lesson-planner-pilot.mjs';
 import { pairHopper } from './lib/lesson-planner-pairs.mjs';
 import { familyHopper } from './lib/lesson-planner-family-search.mjs';
@@ -17,7 +18,7 @@ for (const group of ['discovery-ab', 'curriculum-ab']) {
   }
 }
 const save = (name, data) => writeFileSync(join(out,name), JSON.stringify(data,null,2)+'\n');
-save('protocol.json', { cases, model: 'gemini-embedding-001', dimensions: 768,
+save('protocol.json', { cases, model: embeddingModel, dimensions: 768,
   policy: 'Unchanged flat pair baseline vs family hybrid / mode-focused search. No manifest generation or scorer changes. Existing consideration labels plus three explicit task regression probes, frozen before execution.',
   sourceHashes: Object.fromEntries(['scripts/lib/lesson-planner-pairs.mjs','scripts/lib/lesson-planner-family-search.mjs','scripts/lesson-planner-retrieval-bench.mjs'].map(p => [p,hash(readFileSync(p,'utf8'))])) });
 if (!process.argv.includes('--run')) { console.log(JSON.stringify({ cases: cases.length, out })); process.exit(0); }

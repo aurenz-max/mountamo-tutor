@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 class ProblemService:
     def __init__(self, curriculum_service=None):
         # Dependencies will be injected - don't initialize here
-        self.ai_service = None  # Will be set by dependency injection
+        self.ai_service = None  # Made on first use
         self.competency_service = None  # Will be set by dependency injection
         self.recommender = None  # Will be set by dependency injection
         self.cosmos_db = None  # Will be set by dependency injection
@@ -37,7 +37,6 @@ class ProblemService:
         self.user_profiles_service = None  # Will be set by dependency injection (for misconceptions)
         self.curriculum_service = curriculum_service  # For BigQuery TIER 1 foundations
         self._problem_history = {}  # In-memory storage for now
-        self._current_ai_service_type = "gemini"  # Default to Gemini for JSON schema support
 
         # Initialize Gemini client like the generators do
         self.client = None
@@ -419,27 +418,15 @@ class ProblemService:
         logger.info(f"Visual generation complete for {len(updated_problems)} problems")
         return updated_problems
 
-    def set_ai_service(self, service_type: str) -> None:
-        """
-        Set the AI service to use for generating problems
-        
-        Args:
-            service_type: 'gemini' (the only backend LLM service)
-        """
-        self._current_ai_service_type = service_type
-        # Update the current service instance
-        self.ai_service = AIServiceFactory.get_service(service_type)
-        print(f"[INFO] Set AI service to: {service_type}")
-
     def get_current_ai_service(self) -> BaseAIService:
         """
-        Get the current AI service based on the set service type
+        Get the current AI service for problems
 
         Returns:
             The current AI service instance implementing BaseAIService
         """
         if not self.ai_service:
-            self.ai_service = AIServiceFactory.get_service(self._current_ai_service_type)
+            self.ai_service = AIServiceFactory.get_service()
         return self.ai_service
 
     # ============================================================================

@@ -46,10 +46,6 @@ class Settings(BaseSettings):
     # Database settings
     DATABASE_URL: str = "sqlite:///./ai_tutor.db"
 
-    DEFAULT_AI_SERVICE: str
-
-    DEFAULT_AI_REVIEW_SERVICE: str
-    
     # Azure Text-to-Speech settings
     TTS_KEY: Optional[str] = None
     TTS_REGION: Optional[str] = None

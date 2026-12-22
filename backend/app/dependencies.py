@@ -154,11 +154,8 @@ def get_blob_storage_service():
 
 
 
-def get_ai_service(service_type: str = None) -> BaseAIService:
-    """Get AI service instance based on type or default configuration"""
-    if service_type is None:
-        service_type = getattr(settings, "DEFAULT_AI_SERVICE", "gemini")
-    return AIServiceFactory.get_service(service_type)
+def get_ai_service() -> BaseAIService:
+    return AIServiceFactory.get_service()
 
 def get_gemini_generate_service() -> GeminiGenerateService:
     """Get or create GeminiGenerateService singleton."""
@@ -333,12 +330,6 @@ async def get_problem_service(
         logger.info("Setting competency_service on ProblemService")
         _problem_service.competency_service = competency_service
     
-    # Set AI service using factory
-    if _problem_service.ai_service is None:
-        default_ai_service = getattr(settings, "DEFAULT_AI_SERVICE", "gemini").lower()
-        logger.info(f"Setting AI service to {default_ai_service} on ProblemService")
-        _problem_service.set_ai_service(default_ai_service)
-        
     # Add CosmosDB service for problem review storage
     if _problem_service.cosmos_db is None:
         logger.info("Setting cosmos_db on ProblemService")
@@ -376,11 +367,7 @@ def get_review_service(
     if _review_service is None:
         logger.info("Initializing ReviewService")
         _review_service = ReviewService()
-        
-        # Set default AI service from config
-        default_review_service = getattr(settings, "DEFAULT_AI_REVIEW_SERVICE", "gemini")
-        logger.info(f"Setting default AI service to {default_review_service} for ReviewService")
-        _review_service.set_ai_service(default_review_service)
+
     
     # Make sure the database services are set
     if _review_service.cosmos_db is None:

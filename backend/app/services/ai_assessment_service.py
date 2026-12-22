@@ -110,7 +110,7 @@ class AIAssessmentService:
     """Service for generating AI-powered assessment feedback and summaries"""
 
     def __init__(self):
-        self.ai_service = AIServiceFactory.get_service("gemini")
+        self.ai_service = AIServiceFactory.get_service()
 
     async def generate_enhanced_assessment_summary(
         self,

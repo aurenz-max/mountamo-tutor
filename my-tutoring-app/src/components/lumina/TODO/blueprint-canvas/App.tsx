@@ -84,7 +84,7 @@ export default function App() {
         
         <div className="flex items-center gap-4">
           <div className="px-3 py-1 bg-slate-800 rounded-full border border-slate-700 text-xs font-mono text-slate-400">
-             v1.1.0 • GEMINI 3 POWERED
+             v1.1.0
           </div>
         </div>
       </header>

@@ -58,10 +58,10 @@ try {
   const result = await selectPrimitives({ topic: TOPIC, grade: GRADE, objectives: OBJECTIVES ?? undefined, k: K });
 
   // ---- Optional: what does the CURRENT Gemini curator pick? -------------------
-  let gemini = null;
+  let curator = null;
   if (COMPARE) {
     const t0 = performance.now();
-    const { generateExhibitManifestStreaming } = await loader.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
+    const { generateExhibitManifestStreaming } = await loader.import('/src/components/lumina/service/manifest/curator-manifest.ts');
     const objectives = OBJECTIVES
       ? OBJECTIVES.map((text, i) => ({ id: `obj${i + 1}`, text, verb: 'understand', icon: 'book', grade: GRADE }))
       : undefined;
@@ -73,7 +73,7 @@ try {
     }
     if (manifest.finalAssessment) picks.push({ objectiveId: 'final', componentId: manifest.finalAssessment.componentId, targetEvalMode: null });
     const roleWinners = new Set(result.roles.map((r) => r.id));
-    gemini = {
+    curator = {
       ms: Math.round(performance.now() - t0),
       picks: picks.map((p) => ({
         ...p,
@@ -97,13 +97,13 @@ try {
   md.push(``, `## Verified shortlist`, ``, `| fit | id | skim rank | skim p | role | mode (of N) | mode conf |`, `|---|---|---|---|---|---|---|`);
   for (const s of result.shortlist) md.push(`| ${s.fit.toFixed(2)} | ${s.id} | ${s.skimRank ?? 'role'} | ${s.skimP.toFixed(3)} | ${s.role} | ${s.mode ?? '-'} (${s.modeCandidates}) | ${s.modeConfidence?.toFixed(2) ?? '-'} |`);
   md.push(``, `Overall skim top ${result.overall.length}: ${result.overall.map((r) => `${r.id} ${r.p.toFixed(3)}`).join(', ')}`);
-  if (gemini) {
-    md.push(``, `## Current Gemini curator on the same topic (${gemini.ms} ms)`, ``, `| objective | componentId | targetEvalMode | TypeSafe skim rank | TypeSafe role winner |`, `|---|---|---|---|---|`);
-    for (const p of gemini.picks) md.push(`| ${p.objectiveId} | ${p.componentId} | ${p.targetEvalMode ?? '-'} | ${p.typesafeRank ?? 'unranked'} | ${p.typesafeRole ?? '-'} |`);
+  if (curator) {
+    md.push(``, `## Current curator on the same topic (${curator.ms} ms)`, ``, `| objective | componentId | targetEvalMode | TypeSafe skim rank | TypeSafe role winner |`, `|---|---|---|---|---|`);
+    for (const p of curator.picks) md.push(`| ${p.objectiveId} | ${p.componentId} | ${p.targetEvalMode ?? '-'} | ${p.typesafeRank ?? 'unranked'} | ${p.typesafeRole ?? '-'} |`);
   }
   const text = md.join('\n');
   mkdirSync('qa/typesafe', { recursive: true });
-  writeFileSync(`qa/typesafe/manifest-probe-${stamp}.json`, JSON.stringify({ ...result, gemini }, null, 2));
+  writeFileSync(`qa/typesafe/manifest-probe-${stamp}.json`, JSON.stringify({ ...result, curator }, null, 2));
   writeFileSync(`qa/typesafe/manifest-probe-${stamp}.md`, text);
   console.log(text);
   console.log(`\nsaved qa/typesafe/manifest-probe-${stamp}.{json,md}`);

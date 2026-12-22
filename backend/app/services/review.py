@@ -20,32 +20,19 @@ class ReviewService:
     def __init__(self):
         self.cosmos_db = None  # Will be set by dependency injection
         self.firestore_service = None  # Will be set by dependency injection
-        # Initialize Gemini client directly (similar to practice problems generator)
+        self.ai_service = None  # Made on first use
         try:
             self.client = ai_client()
             self.model_id = 'fast'
-            logger.info("Review service initialized with Gemini Flash")
+            logger.info("Review service ready")
         except Exception as e:
-            logger.error(f"Failed to initialize Gemini client for review service: {str(e)}")
-            # Fallback to AI service factory approach if direct Gemini fails
-            self._current_ai_service_type = None
-            self.ai_service = None
+            logger.error(f"Failed to make the AI client for review service: {str(e)}")
             self.client = None
         
-    def set_ai_service(self, service_type: str) -> None:
-        """Set the AI service to use for reviews (fallback method)"""
-        self._current_ai_service_type = service_type
-        self.ai_service = AIServiceFactory.get_service(service_type)
-        print(f"[INFO] Review service set to use: {service_type}")
-        
     def get_current_ai_service(self) -> BaseAIService:
-        """Get the current AI service based on the set service type (fallback method)"""
+        """Get the current AI service (fallback method)"""
         if not self.ai_service:
-            if not self._current_ai_service_type:
-                # Use Gemini Flash as the default for review service (better JSON formatting)
-                from ..core.config import settings
-                self._current_ai_service_type = getattr(settings, "DEFAULT_AI_REVIEW_SERVICE", "gemini")
-            self.ai_service = AIServiceFactory.get_service(self._current_ai_service_type)
+            self.ai_service = AIServiceFactory.get_service()
         return self.ai_service
         
     async def review_problem(

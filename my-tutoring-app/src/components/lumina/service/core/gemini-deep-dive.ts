@@ -7,7 +7,7 @@
  * 2. PARALLEL BLOCK GENERATORS (gemini-flash-lite-latest) — each gets a tight brief
  *    and a fixed schema for its block type. Runs concurrently.
  *
- * Image blocks use gemini-flash-lite-latest-image for real AI-generated images.
+ * Image blocks use the image model for real AI-generated images.
  */
 
 import { Type, Schema } from '../aiProvider/aiTypes';

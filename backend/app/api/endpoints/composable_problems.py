@@ -102,7 +102,6 @@ def get_problem_generation_service() -> ComposableProblemGenerationService:
 
     # Initialize and inject ProblemService for Step 1
     problem_service = ProblemService(curriculum_service=curriculum_service)
-    problem_service.set_ai_service("gemini")  # Use Gemini Flash for composable problems
 
     # Set up all the dependencies that ProblemService needs for rich metadata
     try:

@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
-import {embed} from './lib/embed.mjs';
+import {embed, embeddingModel} from './lib/embed.mjs';
 import {prepareSemanticDiscovery, cosine} from './lib/lesson-planner-discovery.mjs';
 import {buildInput, hash} from './lib/lesson-planner-pilot.mjs';
 import {taskCards} from './lib/lesson-planner-pairs.mjs';
@@ -22,7 +22,7 @@ const {ai}=await import('./lib/ai.mjs');  const docs=[];
   save('reviewed-index-documents.json',docs);
   const descriptionCandidates=cards.map(c=>({componentId:c.taskId,description:`${c.description}\nTask: ${c.modeDescription}`,affordances:c.affordances,modes:[]}));
   const exemplarCandidates=docs.map(d=>({componentId:d.id,description:d.text,affordances:null,modes:[]}));
-  const indexHash=hash({version:1,model:'gemini-embedding-001',dimensions:768,texts:docs.map(d=>d.text)});
+  const indexHash=hash({version:1,model:embeddingModel,dimensions:768,texts:docs.map(d=>d.text)});
   const indexPath=resolve('qa/lesson-planner/discovery-cache',`${indexHash}.json`);
   let vectors;
   if(existsSync(indexPath))vectors=JSON.parse(readFileSync(indexPath,'utf8')).vectors;
@@ -56,4 +56,4 @@ const metrics=Object.fromEntries(['descriptions','exemplars','hybrid'].map(arm=>
 }));
 save('teacher-text-bench/metrics.json',metrics);console.log(JSON.stringify({indexedExamples:docs.length,metrics},null,2));
 
-save('teacher-text-bench/index-provenance.json',{indexHash,documentText:'Objective text only; primitive/mode IDs and audience metadata are NOT embedded.',model:'gemini-embedding-001',dimensions:768});
+save('teacher-text-bench/index-provenance.json',{indexHash,documentText:'Objective text only; primitive/mode IDs and audience metadata are NOT embedded.',model:embeddingModel,dimensions:768});

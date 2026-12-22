@@ -30,7 +30,7 @@ class CurriculumMapping:
     subskill_id: str
     subskill_description: str
     confidence: float  # 0.0–1.0
-    resolved_by: str   # "cache", "gemini", "fallback", "retrieval"
+    resolved_by: str   # "cache", "model", "fallback", "retrieval"
     # Parent curriculum UNIT (the level above skill: Subject > Unit > Skill > Subskill).
     # Populated by the retrieval path; the generation/fallback paths leave it blank
     # (Gemini only returns skill/subskill), so treat empty as "unit unknown".
@@ -360,7 +360,7 @@ Rules:
             subskill_id=data.get("subskill_id", f"{primitive_type}_subskill"),
             subskill_description=data.get("subskill_description", ""),
             confidence=float(data.get("confidence", 0.0)),
-            resolved_by="gemini",
+            resolved_by="model",
         )
 
     @staticmethod

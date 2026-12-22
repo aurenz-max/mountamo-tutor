@@ -44,7 +44,7 @@ const PARALLEL = 3;
 
 const bench = JSON.parse(readFileSync(FROM, 'utf8'));
 const cases = bench.sample
-  .map((s, i) => ({ s, g: bench.gemini[i] }))
+  .map((s, i) => ({ s, g: (bench.manifest ?? bench.gemini)[i] }))
   .filter(({ g }) => !g.error && g.objectives.length)
   .slice(0, LIMIT);
 console.error(`from ${FROM}: ${cases.length} subskills, ${cases.reduce((a, c) => a + c.g.objectives.length, 0)} objectives`);

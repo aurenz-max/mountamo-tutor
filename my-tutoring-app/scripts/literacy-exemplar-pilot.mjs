@@ -1,6 +1,7 @@
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { embeddingModel } from './lib/embed.mjs';
 import { hash, buildInput } from './lib/lesson-planner-pilot.mjs';
 import { taskCards } from './lib/lesson-planner-pairs.mjs';
 import { prepareSemanticDiscovery, cosine } from './lib/lesson-planner-discovery.mjs';
@@ -38,7 +39,7 @@ try {
     {id:'blend-oral',text:'Listen to three separately spoken sounds and say the whole word they make, without seeing letters.',expectedFamilies:['phoneme-explorer'],expectedTasks:['phoneme-explorer::blend']},
     {id:'morphology-boundary',text:'Build words by combining roots with prefixes and suffixes, and explain how the parts change meaning.',expectedFamilies:['word-builder'],expectedTasks:[]},
   ];
-  if (!existsSync(join(out,'protocol.json'))) save('protocol.json',{subject:'literacy',primitives:literacy.length,modes:cards.length,generationModel:'gemini-flash-lite-latest',embeddingModel:'gemini-embedding-001',dimensions:768,queries,
+  if (!existsSync(join(out,'protocol.json'))) save('protocol.json',{subject:'literacy',primitives:literacy.length,modes:cards.length,generationModel:'gemini-flash-lite-latest',embeddingModel,dimensions:768,queries,
     scope:'All literacy catalog primitives, all actual modes, supported audiences. No benchmark queries provided to exemplar generation. Labels are tester-authored consideration probes, not human gold or mastery judgments.',
     policy:'8 examples per declared mode, one call per primitive. Exact dedupe only, within same mode/audience/contribution. Source quotation validation is not semantic verification. Compare fixed top-12 task pools; no per-result tuning.',sourceHashes:{runner:hash(readFileSync('scripts/literacy-exemplar-pilot.mjs','utf8')),catalog:hash(literacy)}});
   const familyDiscovery=await prepareSemanticDiscovery({topic:'Literacy',candidates:all},ai,resolve('qa/lesson-planner/discovery-cache'));

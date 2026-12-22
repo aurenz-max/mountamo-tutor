@@ -1,7 +1,7 @@
 // hooks/useWebSocketConnection.ts
 import { useEffect, useRef, useState, useCallback } from 'react';
 
-export type MessageRole = 'user' | 'gemini' | 'system';
+export type MessageRole = 'user' | 'tutor' | 'system';
 
 export interface Message {
   role: MessageRole;
@@ -159,7 +159,7 @@ export const useWebSocketConnection = ({
       
       if (data.type === 'text' && data.content) {
         onMessageReceived?.({ 
-          role: 'gemini', 
+          role: 'tutor', 
           content: data.content, 
           timestamp: new Date() 
         });

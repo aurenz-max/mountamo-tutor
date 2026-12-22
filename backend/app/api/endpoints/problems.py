@@ -244,7 +244,6 @@ async def get_composable_problem_service() -> ComposableProblemGenerationService
     # Initialize and inject ProblemService for Step 1
     from ...services.problems import ProblemService
     problem_service = ProblemService()
-    problem_service.set_ai_service("gemini")  # Use Gemini Flash for composable problems
 
     # Initialize dependencies for ProblemService to get rich metadata
     try:
