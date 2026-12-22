@@ -1,5 +1,5 @@
 /** A grey tabby cat walking to the left with its tail up. Drawn at about four and a half times life size, as legs.mjs asks. */
-import { Body, frame } from '../../kit/flesh.mjs';
+import { Body, frame, hair } from '../../kit/flesh.mjs';
 import { TAU, clamp, ease, legs } from '../../kit/legs.mjs';
 
 const LEGS = {
@@ -39,8 +39,6 @@ export function build(t = 0) {
 export const mats = { coat: { color: '#857a6e', gloss: 0.22 }, stripe: { color: '#463d36', gloss: 0.26 }, pale: { color: '#b3a99c', gloss: 0.2 }, pink: { color: '#86716a', gloss: 0.4 }, iris: { color: '#7c8240', gloss: 0.95 }, pupil: { color: '#0a0a0a', gloss: 0.95 }, whisker: { color: '#e4e0d8', gloss: 0.2 } };
 /** How dark a stripe is at `v`: it fades in and out, because dark and pale hairs mix at its edge. */
 const band = (v, wide = 0.1) => ease(clamp((Math.sin(v) - (1 - 5.5 * wide)) / 0.9 + 0.25 * (wide > 0)));
-/** Fine streaks where locks of short hair lie over each other. `a` runs along the hair and `b` across it. */
-const hair = (a, b) => Math.sin(b * 95 + 2.2 * Math.sin(a * 19 + b * 11)) * Math.sin(a * 27 + 2 * Math.sin(b * 37)) + 0.5 * Math.sin(b * 170 + 3 * Math.sin(a * 31));
 const coat = (dark, a, b, pale = 0) => ['coat', (1 - 0.6 * dark) * (1 + 0.075 * hair(a, b)) * (1 + 0.45 * pale)];
 export function paint(name, u, up, side, p, body) {
   const y = p[1] - (body.dy ?? 0), wave = 1.2 * Math.sin(8 * y + 5 * p[0]) + 0.5 * Math.sin(5.3 * p[0] + p[2] * 4) + 0.5 * Math.sin(23 * y + 11 * p[0]), broken = 0.5 + 0.5 * Math.sin(y * 31 + p[0] * 13 + 2 * Math.sin(p[0] * 17));
