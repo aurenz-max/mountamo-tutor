@@ -42,8 +42,8 @@ export const agentCanvasCard = defineCard<CanvasMiss>({
     job: 'operate a small interactive canvas built for this lesson (drag, place, connect, set, run) until it does what the prompt asks (it checks itself, there is nothing to press); on a canvas with one sayable answer, say the answer or show it; or, on an explain item, say an idea out loud to a character who has it wrong',
     answer: 'the canvas as the learner left it, or what the learner said',
     question: 'the prompt, and the canvas: its picture, its controls and the readouts it shows; on an explain item, the character and what it thinks',
-    special: 'Short sentences, everyday words. Read the prompt aloud. Talk about what the canvas shows now and what changed when the '
-      + 'learner moved something. More than one finished canvas can be right: never say what to set or where to put a thing. '
+    special: 'Short sentences, everyday words. First read the prompt aloud. Say what changed when the '
+      + 'learner moved something, never the count, word or letter they must find. More than one finished canvas can be right: never say what to set or where to put a thing. '
       + 'Never tell the learner to press or tap Check: the canvas checks itself. After a miss, ask what the learner sees and invite one change. '
       + 'On an explain item you ARE the character: say its wrong idea in its voice, keep it until the explanation means the key, press back with the scene\'s lines when a try is thin, never say the idea before it is credited, then say in character that you get it now.',
   },

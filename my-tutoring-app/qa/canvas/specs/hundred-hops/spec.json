@@ -221,7 +221,7 @@
       "levers": [
         {
           "kind": "help",
-          "when": "the learner makes small hops, hops forward, or says a number that is not 713",
+          "when": "the learner makes small hops, hops forward, or says a wrong number",
           "says": "I put the numbers back under the hundreds. Look at which mark the frog is near after each hop.",
           "params": {
             "labels": true
