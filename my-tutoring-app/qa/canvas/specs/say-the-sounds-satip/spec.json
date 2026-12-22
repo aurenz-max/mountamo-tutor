@@ -259,7 +259,7 @@
     ],
     "place": "garden"
    },
-   "ask": "What does this letter say?",
+   "ask": "Now this one. What is its sound?",
    "goal": "The shell that says /t/ is on the board.",
    "proof": [
     {
@@ -420,8 +420,8 @@
      "says": "Here is its picture. Tap it, and listen to how the word starts.",
      "params": {
       "key": {
-       "word": "insect",
-       "emoji": "🐜"
+       "word": "igloo",
+       "emoji": "igloo"
       }
      },
      "demand": {
@@ -435,8 +435,8 @@
      "says": "Two shells now. Tap the picture, then each shell.",
      "params": {
       "key": {
-       "word": "insect",
-       "emoji": "🐜"
+       "word": "igloo",
+       "emoji": "igloo"
       },
       "shells": [
        "n",

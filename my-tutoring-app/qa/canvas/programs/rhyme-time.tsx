@@ -30,7 +30,7 @@ function Display({ params, lumina }) {
     if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 14) { hear('pic-' + i, pics[i][0]); return; }
     if (p.y < 268) { setPick(i); playSound('pop'); } else if (pick === i) setPick(null);
   };
-  const card = (e, size) => <><rect x="-62" y="-62" width="124" height="124" rx="22" fill="#fff7e0" stroke="#8a5a2b" strokeWidth="5" /><rect x="-62" y="-62" width="124" height="124" rx="22" fill={Art.fill.shade} />{art(e, size)}</>;
+  const card = (e, size, held) => <><rect x="-62" y="-62" width="124" height="124" rx="22" fill="#fff7e0" stroke={held ? '#0891b2' : '#8a5a2b'} strokeWidth={held ? 9 : 5} /><rect x="-62" y="-62" width="124" height="124" rx="22" fill={Art.fill.shade} />{art(e, size)}</>;
   const owl = ends && <g id="owl" onClick={() => hear('owl', ends)} style={{ cursor: 'pointer' }} transform={mode === 'same' ? 'translate(340 360)' : mode === 'odd' ? 'translate(632 48) scale(0.8)' : 'translate(610 90)'}><circle r="50" fill="#fff" fillOpacity="0.9" stroke="#6366f1" strokeWidth="5" /><Art.Bounce play={hop('owl')} kind="hop">{art('🦉', 66)}</Art.Bounce></g>;
 
   const same = () => <>
@@ -48,8 +48,8 @@ function Display({ params, lumina }) {
     <g transform="translate(300 140)"><rect x="-230" y="-104" width="460" height="208" rx="34" fill="#fff" stroke="#38bdf8" strokeWidth="6" style={{ pointerEvents: 'none' }} />
       <g id="line" onClick={() => hear('line', line[0])} style={{ cursor: 'pointer' }} transform="translate(-116 0)"><circle r="76" fill="#e0f2fe" /><Art.Bounce play={hop('line')} kind="hop">{art(line[1], 112)}</Art.Bounce></g>
       <path d="M -24 0 H 14 M 4 -11 L 17 0 L 4 11" stroke="#38bdf8" strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }} />
-      <rect id="gap" x="46" y="-72" width="144" height="144" rx="24" fill="#f8fafc" stroke="#64748b" strokeWidth="4" strokeDasharray="10 8" /></g>
-    {pics.map((p, i) => { const held = drag && drag.i === i, q = held ? drag : pick === i ? { x: 418, y: 140 } : { x: 340 + (i - (pics.length - 1) / 2) * 180, y: 364 }; return <g key={i} id={'pic-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px) scale(${held ? 1.07 : 1})`, transition: held ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}><Art.Bounce play={hop('pic-' + i)} kind="wobble">{card(p[1], 84)}</Art.Bounce></g>; })}
+      <rect id="gap" onClick={() => { const i = Number(String(tap.id).split('pic-')[1]); if (pics[i]) { setPick(i); playSound('pop'); } }} style={{ cursor: 'pointer' }} x="46" y="-72" width="144" height="144" rx="24" fill="#f8fafc" stroke="#64748b" strokeWidth="4" strokeDasharray="10 8" /></g>
+    {pics.map((p, i) => { const held = drag && drag.i === i, q = held ? drag : pick === i ? { x: 418, y: 140 } : { x: 340 + (i - (pics.length - 1) / 2) * 180, y: 364 }; return <g key={i} id={'pic-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px) scale(${held ? 1.07 : 1})`, transition: held ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}><Art.Bounce play={hop('pic-' + i)} kind="wobble">{card(p[1], 84, tap.id === 'pic-' + i && pick !== i)}</Art.Bounce></g>; })}
   </>;
   const odd = () => pics.map((p, i) => { const x = 140 + i * 200, away = pick === i, c = ['#f87171', '#fbbf24', '#a78bfa'][i]; return <g key={i} id={'balloon-' + i} onClick={() => { setPick(i); hear('balloon-' + i, p[0]); }} style={{ cursor: 'pointer', transform: `translate(${x}px, ${away ? 118 : 190}px)`, transition: 'transform .8s ease-out' }}>
     <path d={`M 0 104 Q ${away ? 26 : 0} 150 ${away ? -14 : 0} ${away ? 190 : 206}`} stroke="#475569" strokeWidth="3.5" fill="none" style={{ pointerEvents: 'none' }} />

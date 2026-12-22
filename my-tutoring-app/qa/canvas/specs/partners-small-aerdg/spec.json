@@ -3,7 +3,7 @@
  "title": "Big and Small: a e r d g",
  "request": {
   "topic": "Big and small letters: a, e, r, d, g",
-  "grade": "kindergarten",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
   "objective": "Find the small partner of the capital letters A, E, R, D, G."
  },
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
@@ -476,6 +476,7 @@
  ],
  "serves": {
   "grades": [
+   "PK",
    "K"
   ],
   "subject": "LANGUAGE_ARTS",

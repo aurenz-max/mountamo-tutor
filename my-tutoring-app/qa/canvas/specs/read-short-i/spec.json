@@ -1,6 +1,6 @@
 {
  "id": "read-short-i",
- "title": "Read with i: pig, six, kid, pin",
+ "title": "Read with i: pig, pin, kid, lip",
  "request": {
   "topic": "Reading short i words",
   "grade": "kindergarten",
@@ -39,7 +39,7 @@
     ],
     "place": "bedroom"
    },
-   "ask": "Read the tag. Tie it to its picture.",
+   "ask": "Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the pig.",
    "proof": [
     {
@@ -94,9 +94,9 @@
         ]
        },
        {
-        "id": "dog",
+        "id": "hat",
         "art": [
-         "🐶"
+         "🎩"
         ]
        }
       ]
@@ -133,31 +133,31 @@
   },
   {
    "params": {
-    "text": "six",
+    "text": "pin",
     "pics": [
      {
-      "id": "fox",
+      "id": "cat",
       "art": [
-       "🦊"
+       "🐱"
       ]
      },
      {
-      "id": "six",
+      "id": "pin",
       "art": [
-       "6️⃣"
+       "📌"
       ]
      },
      {
-      "id": "sun",
+      "id": "pan",
       "art": [
-       "☀️"
+       "🍳"
       ]
      }
     ],
     "place": "kitchen"
    },
    "ask": "What does this tag say?",
-   "goal": "The tag is on the picture of the six.",
+   "goal": "The tag is on the picture of the pin.",
    "proof": [
     {
      "do": "drag",
@@ -205,15 +205,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "sun",
+        "id": "cat",
         "art": [
-         "☀️"
+         "🐱"
         ]
        },
        {
-        "id": "six",
+        "id": "pin",
         "art": [
-         "6️⃣"
+         "📌"
         ]
        }
       ]
@@ -273,7 +273,7 @@
     ],
     "place": "room"
    },
-   "ask": "Read this one. Where does it go?",
+   "ask": "Read this one. What word is it?",
    "goal": "The tag is on the picture of the kid.",
    "proof": [
     {
@@ -328,9 +328,9 @@
         ]
        },
        {
-        "id": "key",
+        "id": "bed",
         "art": [
-         "🔑"
+         "🛏️"
         ]
        }
       ]
@@ -367,12 +367,12 @@
   },
   {
    "params": {
-    "text": "pin",
+    "text": "lip",
     "pics": [
      {
-      "id": "pen",
+      "id": "leg",
       "art": [
-       "🖊️"
+       "🦵"
       ]
      },
      {
@@ -382,16 +382,16 @@
       ]
      },
      {
-      "id": "pin",
+      "id": "lip",
       "art": [
-       "📌"
+       "👄"
       ]
      }
     ],
     "place": "bedroom"
    },
    "ask": "Look at every letter. What does the tag say?",
-   "goal": "The tag is on the picture of the pin.",
+   "goal": "The tag is on the picture of the lip.",
    "proof": [
     {
      "do": "drag",
@@ -439,15 +439,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "pen",
+        "id": "pig",
         "art": [
-         "🖊️"
+         "🐷"
         ]
        },
        {
-        "id": "pin",
+        "id": "lip",
         "art": [
-         "📌"
+         "👄"
         ]
        }
       ]
@@ -492,6 +492,6 @@
    "place"
   ],
   "mechanism": "short i words read from print",
-  "summary": "Reading short words with i: the child reads a printed word (pig, six, kid) and ties it to its picture, or reads it aloud."
+  "summary": "Reading short words with i: the child reads a printed word (pig, pin, kid) and ties it to its picture, or reads it aloud."
  }
 }

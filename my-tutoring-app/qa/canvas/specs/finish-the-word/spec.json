@@ -22,7 +22,7 @@
       "build"
     ],
     "mechanism": "the first letter changes the word",
-    "summary": "The end of a word is already on the mat (_at, _ug, _en, _ig); tap the picture to hear its name and drag in the first letter that makes it. Step 2 of the word ladder."
+    "summary": "The end of a word is already on the mat (_at, _ap, _in, _an); tap the picture to hear its name and drag in the first letter that makes it. Step 2 of the word ladder."
   },
   "problems": [
     {
@@ -32,7 +32,7 @@
             "cat"
           ]
         },
-        "letters": "hcb",
+        "letters": "mcs",
         "frame": "_at"
       },
       "demand": {
@@ -51,28 +51,28 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#bin-h",
+          "target": "#bin-m",
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes hat: a real word, but not the picture; the first sound not checked."
+      "missIs": "Makes mat: a real word, but not the picture; the first sound not checked."
     },
     {
       "params": {
         "want": {
           "pictures": [
-            "mug"
+            "map"
           ]
         },
-        "letters": "mbr",
-        "frame": "_ug"
+        "letters": "cmt",
+        "frame": "_ap"
       },
       "demand": {
         "support": "shown",
         "case": "familiar"
       },
       "ask": "Add the first letter to make the picture's word.",
-      "goal": "The mat reads mug.",
+      "goal": "The mat reads map.",
       "proof": [
         {
           "do": "drag",
@@ -83,60 +83,28 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#bin-b",
+          "target": "#bin-c",
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes bug: a real word, but not the picture."
+      "missIs": "Makes cap: a real word, but not the picture."
     },
     {
       "params": {
         "want": {
           "pictures": [
-            "hen"
+            "pin"
           ]
         },
-        "letters": "tph",
-        "frame": "_en"
+        "letters": "tpd",
+        "frame": "_in"
       },
       "demand": {
         "support": "shown",
         "case": "varied"
       },
       "ask": "Finish the word for this picture.",
-      "goal": "The mat reads hen.",
-      "proof": [
-        {
-          "do": "drag",
-          "target": "#bin-h",
-          "to": "#c0-0"
-        }
-      ],
-      "miss": [
-        {
-          "do": "drag",
-          "target": "#bin-t",
-          "to": "#c0-0"
-        }
-      ],
-      "missIs": "Makes ten: a real word, but not the picture."
-    },
-    {
-      "params": {
-        "want": {
-          "pictures": [
-            "pig"
-          ]
-        },
-        "letters": "wdbp",
-        "frame": "_ig"
-      },
-      "demand": {
-        "support": "shown",
-        "case": "tempting"
-      },
-      "ask": "Finish the word for this picture.",
-      "goal": "The mat reads pig.",
+      "goal": "The mat reads pin.",
       "proof": [
         {
           "do": "drag",
@@ -147,11 +115,43 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#bin-b",
+          "target": "#bin-t",
           "to": "#c0-0"
         }
       ],
-      "missIs": "Makes big, which sounds close: b and p are made the same way in the mouth."
+      "missIs": "Makes tin: a real word, but not the picture."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "pan"
+          ]
+        },
+        "letters": "cmp",
+        "frame": "_an"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Finish the word for this picture.",
+      "goal": "The mat reads pan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c0-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-m",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Makes man, which sounds close: m and p are both made with the lips."
     }
   ]
 }

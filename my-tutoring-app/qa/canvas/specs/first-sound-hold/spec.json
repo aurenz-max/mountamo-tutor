@@ -21,12 +21,11 @@
     "target": "s",
     "of": {
      "word": "sun",
-     "emoji": "☀️",
-     "slow": "sssun"
+     "emoji": "☀️"
     },
     "shells": [
      "m",
-     "f",
+     "l",
      "s"
     ],
     "place": "beach"
@@ -136,8 +135,7 @@
     "target": "m",
     "of": {
      "word": "moon",
-     "emoji": "🌙",
-     "slow": "mmmoon"
+     "emoji": "🌙"
     },
     "shells": [
      "l",
@@ -251,13 +249,12 @@
     "target": "f",
     "of": {
      "word": "fish",
-     "emoji": "🐟",
-     "slow": "fffish"
+     "emoji": "🐟"
     },
     "shells": [
      "f",
      "m",
-     "s"
+     "l"
     ],
     "place": "beach"
    },
@@ -366,8 +363,7 @@
     "target": "n",
     "of": {
      "word": "nose",
-     "emoji": "👃",
-     "slow": "nnnose"
+     "emoji": "👃"
     },
     "shells": [
      "s",
@@ -481,17 +477,16 @@
     "target": "l",
     "of": {
      "word": "lion",
-     "emoji": "🦁",
-     "slow": "llliion"
+     "emoji": "🦁"
     },
     "shells": [
-     "f",
+     "m",
      "l",
      "s"
     ],
     "place": "beach"
    },
-   "ask": "One more: lion. How does it start?",
+   "ask": "One more: lion. What sound does it start with?",
    "goal": "The shell that says lll is on the board.",
    "proof": [
     {

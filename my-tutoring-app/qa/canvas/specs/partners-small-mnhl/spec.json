@@ -3,7 +3,7 @@
  "title": "Big and Small: m n h l b",
  "request": {
   "topic": "Big and small letters: m, n, h, l, b",
-  "grade": "kindergarten",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
   "objective": "Find the small partner of the capital letters M, N, H, L, B."
  },
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
@@ -476,6 +476,7 @@
  ],
  "serves": {
   "grades": [
+   "PK",
    "K"
   ],
   "subject": "LANGUAGE_ARTS",

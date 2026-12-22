@@ -25,22 +25,26 @@ function Display({ params, lumina }) {
   const bits = one ? text.split('') : text.split(/\s+/), long = !one && text.length > 18;
   // A long sentence is printed on two lines, so the print stays big enough to read.
   const cut = long ? bits.reduce((best, _, i) => { const gap = k => Math.abs(bits.slice(0, k).join(' ').length - bits.slice(k).join(' ').length); return i && gap(i) < gap(best) ? i : best; }, 1) : bits.length;
-  const lines = long ? [bits.slice(0, cut), bits.slice(cut)] : [bits], longest = Math.max(...lines.map(l => l.join(' ').length));
-  const size = one ? Math.min(92, 330 / Math.max(3, bits.length)) : Math.min(46, 640 / longest), half = long ? 74 : 58;
-  const wide = one ? Math.max(210, bits.length * size * 0.8 + 90) : Math.min(600, longest * size * 0.56 + 110);
-  const adv = one ? size * 0.8 : 0, spots = one ? bits.map((_, i) => ({ c: (i - (bits.length - 1) / 2) * adv, w: adv, y: 0 })) : lines.flatMap((line, k) => { const w = line.map(b => b.length * size * 0.55), gap = size * 0.34, total = w.reduce((a, b) => a + b, 0) + gap * (w.length - 1); let x = -total / 2; return w.map(v => { const c = x + v / 2; x += v + gap; return { c, w: v, y: long ? (k ? 30 : -38) : 0 }; }); });
+  const lines = long ? [bits.slice(0, cut), bits.slice(cut)] : [bits];
+  // How wide a printed word is, in letter heights: m and w are wide, i and l are narrow. Words must never touch.
+  const em = b => b.split('').reduce((n, c) => n + (/[mwMW]/.test(c) ? 0.92 : /[iljtfI.,]/.test(c) ? 0.38 : 0.62), 0), GAP = 0.5;
+  const lineEm = line => line.reduce((n, b) => n + em(b), 0) + GAP * (line.length - 1), longest = Math.max(...lines.map(lineEm));
+  const size = one ? Math.min(92, 330 / Math.max(3, bits.length)) : Math.min(48, 480 / longest), half = long ? 74 : 58;
+  const wide = one ? Math.max(210, bits.length * size * 0.8 + 90) : longest * size + 100;
+  const adv = one ? size * 0.8 : 0, spots = one ? bits.map((_, i) => ({ c: (i - (bits.length - 1) / 2) * adv, w: adv, y: 0 })) : lines.flatMap((line, k) => { let x = -lineEm(line) * size / 2; return line.map(b => { const w = em(b) * size, c = x + w / 2; x += w + GAP * size; return { c, w, y: long ? (k ? 30 : -38) : 0 }; }); });
   const sayBit = i => { setTap(t => ({ id: 'dot-' + i, n: t.n + 1 })); lumina.say(one ? { sound: bits[i].toLowerCase() } : bits[i].replace(/[^A-Za-z]/g, '')); };
   const picture = p => { const a = p.art || ['❓'], T = (e, x, y, s) => <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</text>;
     if (a.length === 1) return T(a[0], 0, 0, 112);
-    if (p.how === 'on') return <>{T(a[1], 0, 38, 82)}{T(a[0], 0, -36, 72)}</>;
+    if (p.how === 'on') return <>{T(a[1], 0, 40, 84)}{T(a[0], 0, -26, 70)}</>;
     if (p.how === 'in') return <>{T(a[0], 0, -26, 74)}<g style={{ pointerEvents: 'none' }}><path d="M -56 2 H 56 L 48 68 H -48 Z" fill="#c2843f" stroke="#5b3410" strokeWidth="4" /><path d="M -56 2 H 56 L 48 68 H -48 Z" fill={Art.fill.shade} /></g></>;
+    if (a.length > 2) return <>{T(a[0], -44, 34, 68)}{T(a[1], 44, 34, 68)}{T(a[2], 0, -42, 64)}</>;
     return <>{a.map((e, i) => <g key={i}>{T(e, (i - (a.length - 1) / 2) * (a.length > 2 ? 60 : 78), 2, a.length > 2 ? 46 : 74)}</g>)}</>; };
   const home = { x: 340, y: long ? 340 : 356 }, at = drag ? { x: drag.x, y: drag.y } : on !== null ? { x: Math.max(wide * 0.36 + 8, Math.min(W - wide * 0.36 - 8, px(on))), y: PY + 118 } : home, scale = drag ? 0.9 : on !== null ? 0.72 : 1;
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'room'} ground={276} decor={false} life={false} window={false} sun={false}>
-          {pics.map((p, i) => <g key={i} id={'pic-' + i} transform={`translate(${px(i)} ${PY})`}>
+          {pics.map((p, i) => <g key={i} id={'pic-' + i} onClick={() => { setOn(i); setTap(t => ({ id: 'pic-' + i, n: t.n + 1 })); playSound('pop'); }} style={{ cursor: 'pointer' }} transform={`translate(${px(i)} ${PY})`}>
             <Art.Bounce play={tap.id === 'pic-' + i ? tap.n : 0} kind="squash">
               {params.book ? <><path d="M -98 -100 Q -50 -114 0 -100 Q 50 -114 98 -100 V 96 Q 50 82 0 96 Q -50 82 -98 96 Z" fill="#fffdf5" stroke="#b45309" strokeWidth="6" strokeLinejoin="round" /><path d="M 88 84 L 98 96" stroke="#b45309" strokeWidth="3" /></>
                 : <><rect x="-96" y="-104" width="192" height="200" rx="24" fill="#fff7e0" stroke="#8a5a2b" strokeWidth="6" /><rect x="-96" y="-104" width="192" height="200" rx="24" fill={Art.fill.shade} /></>}

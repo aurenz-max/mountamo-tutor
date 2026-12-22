@@ -87,12 +87,14 @@ function Display({ params, lumina }) {
   const onMove = e => {
     if (!drag || e.pointerId !== drag.finger || !cur) return;
     const p = point(e);
+    if (drag.onTheWay) { if (Math.hypot(cur.pts[0][0] - p.x, cur.pts[0][1] - p.y) < 26) setDrag({ ...drag, onTheWay: false }); return; }
     let best = -1, bd = NEAR;
     for (let i = idx; i < cur.pts.length && cur.cum[i] <= prog + AHEAD; i++) { const d = Math.hypot(cur.pts[i][0] - p.x, cur.pts[i][1] - p.y); if (d <= bd) { bd = d; best = i; } }
     if (best < 0 || cur.cum[best] <= prog) return;
     if (cur.cum[best] >= cur.len - END) {
-      setProg(0); setDrag(null);
-      if (done + 1 >= strokes.length) { setDone(0); setLi(n => n + 1); } else setDone(n => n + 1);
+      setProg(0);
+      // The finger may stay down between strokes: the next one starts when it reaches the next start.
+      if (done + 1 >= strokes.length) { setDrag(null); setDone(0); setLi(n => n + 1); } else { setDrag({ ...drag, onTheWay: true }); setDone(n => n + 1); }
       return;
     }
     setProg(cur.cum[best]);

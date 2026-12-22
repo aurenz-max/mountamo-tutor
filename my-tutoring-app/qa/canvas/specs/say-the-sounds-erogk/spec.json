@@ -19,8 +19,8 @@
     "ask": "sound",
     "target": "e",
     "shells": [
-     "o",
-     "k",
+     "g",
+     "a",
      "e"
     ],
     "place": "space"
@@ -68,8 +68,8 @@
      "says": "Here is its picture. Tap it, and listen to how the word starts.",
      "params": {
       "key": {
-       "word": "egg",
-       "emoji": "🥚"
+       "word": "elephant",
+       "emoji": "🐘"
       }
      },
      "demand": {
@@ -83,12 +83,12 @@
      "says": "Two shells now. Tap the picture, then each shell.",
      "params": {
       "key": {
-       "word": "egg",
-       "emoji": "🥚"
+       "word": "elephant",
+       "emoji": "🐘"
       },
       "shells": [
        "e",
-       "o"
+       "g"
       ]
      },
      "ask": "Which shell makes the sound this picture starts with?",
@@ -254,12 +254,12 @@
     "target": "o",
     "shells": [
      "o",
-     "k",
-     "e"
+     "r",
+     "k"
     ],
     "place": "space"
    },
-   "ask": "What does this letter say?",
+   "ask": "Now this one. What is its sound?",
    "goal": "The shell that says ooo is on the board.",
    "proof": [
     {
@@ -322,7 +322,7 @@
       },
       "shells": [
        "o",
-       "k"
+       "r"
       ]
      },
      "ask": "Which shell makes the sound this picture starts with?",
@@ -369,7 +369,7 @@
     "ask": "sound",
     "target": "g",
     "shells": [
-     "a",
+     "e",
      {
       "name": "g"
      },
@@ -439,7 +439,7 @@
        "emoji": "🐐"
       },
       "shells": [
-       "a",
+       "e",
        "g"
       ]
      },
@@ -491,7 +491,7 @@
       "name": "k"
      },
      "k",
-     "e"
+     "r"
     ],
     "place": "space"
    },
@@ -558,7 +558,7 @@
       },
       "shells": [
        "k",
-       "e"
+       "r"
       ]
      },
      "ask": "Which shell makes the sound this picture starts with?",

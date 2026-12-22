@@ -10,7 +10,7 @@
  "program": "../../programs/letter-friends.tsx",
  "polish": [
   "One new idea: the names of three capital letters. The hands are already known (tap a sign; drag to one place).",
-  "Problems 1 to 3 meet one letter each with its card beside the friend, so nothing has to be remembered yet. Problem 4 asks for a name out loud, or the shell that says it. Problem 5 says a name and shows no card. A play day shows the first four, then the last four after an easy time.",
+  "Problems 1 and 2 meet a letter each with its card beside the friend. Problem 3 names the third letter with no card: the other two are known, so it is the one left. Problem 4 asks for a name out loud, or the shell that says it. A play day shows the first four, then the last four after an easy time.",
   "A tap on a shell only plays it; only a drag chooses, so a child who listens to all three has not guessed."
  ],
  "problems": [
@@ -102,27 +102,16 @@
     "ask": "name",
     "target": "S",
     "cards": [
+     "S",
      "X",
-     "Q",
-     "S"
+     "Q"
     ],
-    "show": "S",
     "place": "space",
     "friend": "dog"
    },
-   "ask": "This one is S. Can you find S?",
+   "ask": "One more new letter: S. Hop to S!",
    "goal": "The friend stands at the sign with S.",
    "proof": [
-    {
-     "do": "click",
-     "target": "#post-2"
-    },
-    {
-     "do": "wait",
-     "ms": 800
-    }
-   ],
-   "miss": [
     {
      "do": "click",
      "target": "#post-0"
@@ -132,10 +121,71 @@
      "ms": 800
     }
    ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
    "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "S"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "S",
+       "X"
+      ],
+      "show": "S"
+     },
+     "ask": "Here is S. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
   },
   {
    "params": {
@@ -190,7 +240,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name",
-     "says": "Here is the alphabet song, up to our letter. Sing along and stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing these letters, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -201,7 +251,7 @@
      "says": "Now there are only two shells. Tap each one and listen.",
      "params": {
       "shells": [
-       "s",
+       "q",
        "x"
       ]
      },
@@ -249,19 +299,19 @@
     "ask": "name",
     "target": "Q",
     "cards": [
-     "X",
      "S",
-     "Q"
+     "Q",
+     "X"
     ],
     "place": "space",
     "friend": "dog"
    },
-   "ask": "No card this time! Hop to Q.",
+   "ask": "Which one is Q? Hop there.",
    "goal": "The friend stands at the sign with Q.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -271,7 +321,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -301,7 +351,7 @@
      "says": "Now there are only two signs.",
      "params": {
       "cards": [
-       "X",
+       "S",
        "Q"
       ],
       "show": "Q"

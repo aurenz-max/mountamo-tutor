@@ -127,7 +127,7 @@ const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').r
  */
 export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { candidates: BlindCandidate[]; setting: string } | null {
   const first = key.answers[0]?.trim().toLowerCase() ?? '';
-  const letter = key.letterName ? undefined : LETTER_OF_SOUND.get(first);
+  const letter = key.letterName ? undefined : key.letterSound ?? LETTER_OF_SOUND.get(first);
   const base = key.letterName ? blindLetterCandidates(key.letterName, 'name')
     : letter ? blindLetterCandidates(letter, 'sound')
     : WORD.test(first) && first.length >= 2 && first.length <= 12 ? blindWordCandidates(first, misses.length ? misses : undefined)
@@ -149,7 +149,10 @@ export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { ca
     if (had && had.reading !== 'correct') out.set(had.key, { ...had, reading: m.id });
   }
   // A letter's own sound forms are already its option; every other accepted answer is one more right option.
-  if (!key.letterName) for (const a of key.answers) if (!(letter && LETTER_OF_SOUND.get(a.trim().toLowerCase()) === letter)) add(a, 'correct');
+  if (!key.letterName) for (const a of key.answers) {
+    const same = LETTER_OF_SOUND.get(a.trim().toLowerCase());
+    if (!(letter && same && soundKey(same) === soundKey(letter))) add(a, 'correct');
+  }
   // The word and letter lists already hold the misses; any other answer is heard among its misses' examples.
   if (!base.length) for (const m of misses) for (const e of m.examples ?? []) add(e, m.id);
   for (const w of key.menu ?? []) add(w, 'other');

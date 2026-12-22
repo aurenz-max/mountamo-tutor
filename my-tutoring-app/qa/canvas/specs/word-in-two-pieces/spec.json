@@ -87,7 +87,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "mmmoon"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -109,7 +109,7 @@
         "🥄"
        ]
       ],
-      "slow": "mmmoon"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -179,7 +179,7 @@
      }
     ]
    },
-   "ask": "What do these two cars say together?",
+   "ask": "What word do these cars make? Find its picture.",
    "goal": "The picture of the sun is tapped.",
    "proof": [
     {
@@ -211,7 +211,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "sssun"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -233,7 +233,7 @@
         "☀️"
        ]
       ],
-      "slow": "sssun"
+      "slow": true
      },
      "demand": {
       "support": "shown",
@@ -303,7 +303,7 @@
      }
     ]
    },
-   "ask": "Listen to the cars. Which word is it?",
+   "ask": "Listen to the cars. Which picture do they say?",
    "goal": "The picture of the fish is tapped.",
    "proof": [
     {
@@ -335,7 +335,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "fffish"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -357,7 +357,7 @@
         "🍽️"
        ]
       ],
-      "slow": "fffish"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -429,7 +429,7 @@
      }
     ]
    },
-   "ask": "Push the pieces together. What is the word?",
+   "ask": "Push the pieces together. Which picture is it?",
    "goal": "The picture of the dog is tapped.",
    "proof": [
     {
@@ -461,7 +461,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "d-og"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -483,7 +483,7 @@
         "🐶"
        ]
       ],
-      "slow": "d-og"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -555,7 +555,7 @@
      }
     ]
    },
-   "ask": "One more train. What word do the cars make?",
+   "ask": "One more train. Find the word the cars make.",
    "goal": "The picture of the cat is tapped.",
    "proof": [
     {
@@ -587,7 +587,7 @@
      "when": "the learner says the pieces and no word",
      "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
      "params": {
-      "slow": "c-at"
+      "slow": true
      },
      "demand": {
       "support": "partial",
@@ -609,7 +609,7 @@
         "🎩"
        ]
       ],
-      "slow": "c-at"
+      "slow": true
      },
      "demand": {
       "support": "partial",

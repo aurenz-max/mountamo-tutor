@@ -22,8 +22,7 @@
     "of": {
      "word": "cat",
      "emoji": "🐱",
-     "at": "middle",
-     "slow": "c-aaa-t"
+     "at": "middle"
     },
     "shells": [
      "c",
@@ -138,8 +137,7 @@
     "of": {
      "word": "pig",
      "emoji": "🐷",
-     "at": "middle",
-     "slow": "p-iii-g"
+     "at": "middle"
     },
     "shells": [
      "a",
@@ -252,19 +250,18 @@
     "ask": "sound",
     "target": "o",
     "of": {
-     "word": "dog",
-     "emoji": "🐶",
-     "at": "middle",
-     "slow": "d-ooo-g"
+     "word": "sock",
+     "emoji": "🧦",
+     "at": "middle"
     },
     "shells": [
      "o",
-     "d",
+     "s",
      "i"
     ],
     "place": "park"
    },
-   "ask": "What do you hear in the middle of dog?",
+   "ask": "What do you hear in the middle of sock?",
    "goal": "The shell that says ooo is on the board.",
    "proof": [
     {
@@ -321,10 +318,10 @@
       "slow": true,
       "shells": [
        "o",
-       "d"
+       "s"
       ]
      },
-     "ask": "Which shell makes the middle sound in dog?",
+     "ask": "Which shell makes the middle sound in sock?",
      "demand": {
       "support": "partial",
       "case": "familiar"
@@ -370,8 +367,7 @@
     "of": {
      "word": "bus",
      "emoji": "🚌",
-     "at": "middle",
-     "slow": "b-uuu-s"
+     "at": "middle"
     },
     "shells": [
      "s",
@@ -486,8 +482,7 @@
     "of": {
      "word": "bed",
      "emoji": "🛏️",
-     "at": "middle",
-     "slow": "b-eee-d"
+     "at": "middle"
     },
     "shells": [
      "o",
@@ -496,7 +491,7 @@
     ],
     "place": "park"
    },
-   "ask": "One more: bed. What is in the middle?",
+   "ask": "One more: bed. What sound is in the middle?",
    "goal": "The shell that says eee is on the board.",
    "proof": [
     {

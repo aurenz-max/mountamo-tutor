@@ -38,7 +38,7 @@
     ],
     "place": "kitchen"
    },
-   "ask": "Read the tag. Watch the middle letter.",
+   "ask": "Read the tag. Put it on its picture.",
    "goal": "The tag is on the picture of the cup.",
    "proof": [
     {
@@ -93,9 +93,9 @@
         ]
        },
        {
-        "id": "cap",
+        "id": "bus",
         "art": [
-         "🧢"
+         "🚌"
         ]
        }
       ]
@@ -132,31 +132,31 @@
   },
   {
    "params": {
-    "text": "pen",
+    "text": "leg",
     "pics": [
      {
-      "id": "pan",
+      "id": "bed",
       "art": [
-       "🍳"
+       "🛏️"
       ]
      },
      {
-      "id": "pen",
+      "id": "leg",
       "art": [
-       "🖊️"
+       "🦵"
       ]
      },
      {
-      "id": "pin",
+      "id": "log",
       "art": [
-       "📌"
+       "🪵"
       ]
      }
     ],
     "place": "room"
    },
    "ask": "What does this tag say?",
-   "goal": "The tag is on the picture of the pen.",
+   "goal": "The tag is on the picture of the leg.",
    "proof": [
     {
      "do": "drag",
@@ -204,15 +204,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "pin",
+        "id": "bed",
         "art": [
-         "📌"
+         "🛏️"
         ]
        },
        {
-        "id": "pen",
+        "id": "leg",
         "art": [
-         "🖊️"
+         "🦵"
         ]
        }
       ]
@@ -254,7 +254,7 @@
      {
       "id": "bug",
       "art": [
-       "🐛"
+       "🪲"
       ]
      },
      {
@@ -272,7 +272,7 @@
     ],
     "place": "bedroom"
    },
-   "ask": "Read this one. Where does it go?",
+   "ask": "Read this one. What word is it?",
    "goal": "The tag is on the picture of the bug.",
    "proof": [
     {
@@ -323,13 +323,13 @@
        {
         "id": "bug",
         "art": [
-         "🐛"
+         "🪲"
         ]
        },
        {
-        "id": "bag",
+        "id": "bus",
         "art": [
-         "👜"
+         "🚌"
         ]
        }
       ]
@@ -366,31 +366,31 @@
   },
   {
    "params": {
-    "text": "net",
+    "text": "pan",
     "pics": [
      {
-      "id": "nut",
+      "id": "pin",
       "art": [
-       "🥜"
+       "📌"
       ]
      },
      {
-      "id": "jet",
+      "id": "pen",
       "art": [
-       "✈️"
+       "🖊️"
       ]
      },
      {
-      "id": "net",
+      "id": "pan",
       "art": [
-       "🥅"
+       "🍳"
       ]
      }
     ],
     "place": "kitchen"
    },
    "ask": "Look at every letter. What does it say?",
-   "goal": "The tag is on the picture of the net.",
+   "goal": "The tag is on the picture of the pan.",
    "proof": [
     {
      "do": "drag",
@@ -438,15 +438,15 @@
       "dots": "letters",
       "pics": [
        {
-        "id": "nut",
+        "id": "pen",
         "art": [
-         "🥜"
+         "🖊️"
         ]
        },
        {
-        "id": "net",
+        "id": "pan",
         "art": [
-         "🥅"
+         "🍳"
         ]
        }
       ]
@@ -561,9 +561,9 @@
         ]
        },
        {
-        "id": "cup",
+        "id": "cat",
         "art": [
-         "🥤"
+         "🐱"
         ]
        }
       ]

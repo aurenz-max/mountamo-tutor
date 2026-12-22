@@ -9,7 +9,7 @@
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/letter-friends.tsx",
  "polish": [
-  "One new idea: three common words, known as whole words. Problems 1 to 3 meet one word each with its card. Problem 4 asks the child to read one. Problem 5 takes the card away."
+  "One new idea: three common words, known as whole words. Problems 1 and 2 meet a word each with its card. Problem 3 says the third word with no card: it is the one left. Problem 4 asks the child to read one, and problem 5 to find another with no card."
  ],
  "problems": [
   {
@@ -104,11 +104,10 @@
      "we",
      "like"
     ],
-    "show": "like",
     "place": "forest",
     "friend": "cat"
    },
-   "ask": "This one says \"like\". Can you find it?",
+   "ask": "The new word is \"like\". Hop to \"like\"!",
    "goal": "The friend stands at the sign with like.",
    "proof": [
     {
@@ -131,15 +130,29 @@
     }
    ],
    "demand": {
-    "support": "shown",
+    "support": "none",
     "case": "familiar"
-   }
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another word",
+     "says": "Here is the word on the card. Find one that is the same.",
+     "params": {
+      "show": "like"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    }
+   ]
   },
   {
    "params": {
     "mode": "say",
     "ask": "word",
-    "target": "like",
+    "target": "we",
     "shells": [
      "like",
      "can",
@@ -149,11 +162,11 @@
     "friend": "cat"
    },
    "ask": "Read this word out loud, or bring its shell.",
-   "goal": "The shell that says like is on the board.",
+   "goal": "The shell that says we is on the board.",
    "proof": [
     {
      "do": "drag",
-     "target": "#shell-0",
+     "target": "#shell-2",
      "to": "#board"
     },
     {
@@ -164,7 +177,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#shell-1"
+     "target": "#shell-0"
     },
     {
      "do": "wait",
@@ -172,7 +185,7 @@
     },
     {
      "do": "drag",
-     "target": "#shell-1",
+     "target": "#shell-0",
      "to": "#board"
     },
     {
@@ -188,13 +201,12 @@
     {
      "kind": "help",
      "when": "the learner does not know the word",
-     "says": "Look, a sentence with a gap! Our word fits the gap.",
+     "says": "Tap the picture. It says a sentence, and hums where our word goes.",
      "params": {
-      "line": [
-       "I",
-       "_",
-       "🍎"
-      ]
+      "key": {
+       "word": "You and I are friends, hmm can play",
+       "emoji": "🧒"
+      }
      }
     },
     {
@@ -203,7 +215,7 @@
      "says": "Two shells now. Tap them both and listen.",
      "params": {
       "shells": [
-       "like",
+       "we",
        "can"
       ]
      },
@@ -249,7 +261,7 @@
    "params": {
     "mode": "find",
     "ask": "word",
-    "target": "we",
+    "target": "can",
     "cards": [
      "like",
      "can",
@@ -258,12 +270,12 @@
     "place": "forest",
     "friend": "cat"
    },
-   "ask": "No card this time! Hop to the word \"we\".",
-   "goal": "The friend stands at the sign with we.",
+   "ask": "No card this time! Hop to the word \"can\".",
+   "goal": "The friend stands at the sign with can.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",
@@ -273,7 +285,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-0"
+     "target": "#post-2"
     },
     {
      "do": "wait",
@@ -290,7 +302,7 @@
      "when": "the learner taps another word",
      "says": "Here is the word on the card. Look at its first letter.",
      "params": {
-      "show": "we"
+      "show": "can"
      },
      "demand": {
       "support": "shown",
@@ -306,7 +318,7 @@
        "can",
        "we"
       ],
-      "show": "we"
+      "show": "can"
      },
      "ask": "Hop to the word that is the same as the card.",
      "demand": {
@@ -316,7 +328,7 @@
      "proof": [
       {
        "do": "click",
-       "target": "#post-1"
+       "target": "#post-0"
       },
       {
        "do": "wait",
@@ -326,7 +338,7 @@
      "miss": [
       {
        "do": "click",
-       "target": "#post-0"
+       "target": "#post-1"
       },
       {
        "do": "wait",

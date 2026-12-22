@@ -44,11 +44,11 @@
     "wrong": [
      {
       "says": "the fox is on a bed",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the hen is on a bus",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "hen bed",
@@ -127,11 +127,15 @@
       "wrong": [
        {
         "says": "the fox is on a bed",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the hen is on a bus",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "hen bed",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -196,11 +200,11 @@
     "wrong": [
      {
       "says": "the hen is in a box",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the fox is on a box",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "fox box",
@@ -279,11 +283,15 @@
       "wrong": [
        {
         "says": "the hen is in a box",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the fox is on a box",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "fox box",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -345,11 +353,11 @@
     "wrong": [
      {
       "says": "the cat can see the fox",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the hen can see the pig",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "hen fox",
@@ -360,7 +368,7 @@
     "book": true,
     "page": 3
    },
-   "ask": "Read the next page. Who is there?",
+   "ask": "Read the next page out loud.",
    "goal": "The words are on the picture they tell about: The hen can see the fox.",
    "proof": [
     {
@@ -426,11 +434,15 @@
       "wrong": [
        {
         "says": "the cat can see the fox",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the hen can see the pig",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "hen fox",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -495,11 +507,11 @@
     "wrong": [
      {
       "says": "the fox is on the box",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the box is on the hen",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "box fox",
@@ -578,11 +590,15 @@
       "wrong": [
        {
         "says": "the fox is on the box",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the box is on the hen",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "box fox",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -647,11 +663,11 @@
     "wrong": [
      {
       "says": "the hen and the pig go to bed",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the hen and the fox go to the bus",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "hen fox bed",
@@ -662,7 +678,7 @@
     "book": true,
     "page": 5
    },
-   "ask": "The last page! How does the story end?",
+   "ask": "The last page! Read it all.",
    "goal": "The words are on the picture they tell about: The hen and the fox go to bed.",
    "proof": [
     {
@@ -730,11 +746,15 @@
       "wrong": [
        {
         "says": "the hen and the pig go to bed",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the hen and the fox go to the bus",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "hen fox bed",
+        "because": "leaves out the small words"
        }
       ]
      },

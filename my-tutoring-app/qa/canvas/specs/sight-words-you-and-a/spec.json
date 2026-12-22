@@ -9,7 +9,7 @@
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/letter-friends.tsx",
  "polish": [
-  "One new idea: three common words, known as whole words. Problems 1 to 3 meet one word each with its card. Problem 4 asks the child to read one. Problem 5 takes the card away."
+  "One new idea: three common words, known as whole words. Problems 1 and 2 meet a word each with its card. Problem 3 says the third word with no card: it is the one left. Problem 4 asks the child to read one, and problem 5 to find another with no card."
  ],
  "problems": [
   {
@@ -104,11 +104,10 @@
      "and",
      "a"
     ],
-    "show": "a",
     "place": "bedroom",
     "friend": "frog"
    },
-   "ask": "This one says \"a\". Can you find it?",
+   "ask": "The new word is \"a\". Hop to \"a\"!",
    "goal": "The friend stands at the sign with a.",
    "proof": [
     {
@@ -131,9 +130,23 @@
     }
    ],
    "demand": {
-    "support": "shown",
+    "support": "none",
     "case": "familiar"
-   }
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another word",
+     "says": "Here is the word on the card. Find one that is the same.",
+     "params": {
+      "show": "a"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    }
+   ]
   },
   {
    "params": {
@@ -188,13 +201,12 @@
     {
      "kind": "help",
      "when": "the learner does not know the word",
-     "says": "Look, a sentence with a gap! Our word fits the gap.",
+     "says": "Tap the picture. It says a sentence, and hums where our word goes.",
      "params": {
-      "line": [
-       "I like",
-       "_",
-       "❤️"
-      ]
+      "key": {
+       "word": "My friend, I like hmm",
+       "emoji": "❤️"
+      }
      }
     },
     {

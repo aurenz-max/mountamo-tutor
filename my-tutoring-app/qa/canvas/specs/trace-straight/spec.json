@@ -23,7 +23,7 @@
     "numbers": true,
     "plain": true
    },
-   "ask": "Trace l. Start on the green dot.",
+   "ask": "Trace l. Start where the ladybug is.",
    "goal": "Every stroke of l is traced from its start.",
    "proof": [
     {
@@ -130,10 +130,10 @@
      "i"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
-   "ask": "Now trace i from the green dot.",
+   "ask": "Now trace i with the ladybug.",
    "goal": "Every stroke of i is traced from its start.",
    "proof": [
     {
@@ -249,7 +249,7 @@
      "t"
     ],
     "guide": "full",
-    "numbers": false,
+    "numbers": true,
     "plain": true
    },
    "ask": "This is t. Take the ladybug along it.",
@@ -623,6 +623,6 @@
    "build"
   ],
   "mechanism": "letters made with one kind of stroke",
-  "summary": "Writing, one kind of stroke: the child traces the small letters l, i, t, each made with straight lines, down and across, from the start dot."
+  "summary": "Writing, one kind of stroke: the child traces the small letters l, i, t, each made with straight lines, down and across, starting in the right place."
  }
 }

@@ -51,7 +51,7 @@
      }
     ]
    },
-   "ask": "The cat has a silly... Which picture rhymes with cat?",
+   "ask": "The cat has a silly... What rhymes with cat? Put it in the gap.",
    "goal": "The hat is in the gap.",
    "proof": [
     {
@@ -194,7 +194,7 @@
      }
     ]
    },
-   "ask": "The bee lost her... Which picture rhymes with bee?",
+   "ask": "The bee lost her... What rhymes with bee? Put it in the gap.",
    "goal": "The key is in the gap.",
    "proof": [
     {
@@ -337,7 +337,7 @@
      }
     ]
    },
-   "ask": "The goat drives a... Which picture rhymes with goat?",
+   "ask": "The goat drives a... What rhymes with goat? Put it in the gap.",
    "goal": "The boat is in the gap.",
    "proof": [
     {
@@ -480,7 +480,7 @@
      }
     ]
    },
-   "ask": "The bear sat on a... Which picture rhymes with bear?",
+   "ask": "The bear sat on a... What rhymes with bear? Put it in the gap.",
    "goal": "The chair is in the gap.",
    "proof": [
     {
@@ -623,7 +623,7 @@
      }
     ]
    },
-   "ask": "The fox jumped on a... Which picture rhymes with fox?",
+   "ask": "The fox jumped on a... What rhymes with fox? Put it in the gap.",
    "goal": "The box is in the gap.",
    "proof": [
     {

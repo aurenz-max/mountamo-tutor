@@ -122,6 +122,10 @@
        {
         "says": "I see a hen",
         "because": "does not read the last word"
+       },
+       {
+        "says": "pig",
+        "because": "names the animal and reads no sentence"
        }
       ]
      },
@@ -186,11 +190,11 @@
     "wrong": [
      {
       "says": "the cat is on a bus",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the pig is in a box",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "pig bus",
@@ -269,11 +273,15 @@
       "wrong": [
        {
         "says": "the cat is on a bus",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the pig is in a box",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "pig bus",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -335,11 +343,11 @@
     "wrong": [
      {
       "says": "the hen can see a cat",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the pig can see a dog",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "pig cat",
@@ -350,7 +358,7 @@
     "book": true,
     "page": 3
    },
-   "ask": "Read the next page. Who is there?",
+   "ask": "Read the next page out loud.",
    "goal": "The words are on the picture they tell about: The pig can see a cat.",
    "proof": [
     {
@@ -416,11 +424,15 @@
       "wrong": [
        {
         "says": "the hen can see a cat",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the pig can see a dog",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "pig cat",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -485,11 +497,11 @@
     "wrong": [
      {
       "says": "the pig is in a box",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the cat is on a box",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "cat box",
@@ -500,7 +512,7 @@
     "book": true,
     "page": 4
    },
-   "ask": "Page four. Where is the cat now?",
+   "ask": "Page four. What does this page say?",
    "goal": "The words are on the picture they tell about: The cat is in a box.",
    "proof": [
     {
@@ -568,11 +580,15 @@
       "wrong": [
        {
         "says": "the pig is in a box",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the cat is on a box",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "cat box",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -637,11 +653,11 @@
     "wrong": [
      {
       "says": "the pig and the hen like the sun",
-      "because": "does not read the first name"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "the pig and the cat like the box",
-      "because": "does not read to the end"
+      "because": "changes one word of the sentence"
      },
      {
       "says": "pig cat sun",
@@ -652,7 +668,7 @@
     "book": true,
     "page": 5
    },
-   "ask": "The last page! How does the story end?",
+   "ask": "The last page! Read it all.",
    "goal": "The words are on the picture they tell about: The pig and the cat like the sun.",
    "proof": [
     {
@@ -720,11 +736,15 @@
       "wrong": [
        {
         "says": "the pig and the hen like the sun",
-        "because": "does not read the first name"
+        "because": "changes one word of the sentence"
        },
        {
         "says": "the pig and the cat like the box",
-        "because": "does not read to the end"
+        "because": "changes one word of the sentence"
+       },
+       {
+        "says": "pig cat sun",
+        "because": "leaves out the small words"
        }
       ]
      },

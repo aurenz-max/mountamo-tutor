@@ -9,7 +9,7 @@
  "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
  "program": "../../programs/rhyme-time.tsx",
  "polish": [
-  "One new idea: some words end the same. One pair at a time, before any choosing among pictures.",
+  "One new idea: some words end the same. The first problem says how the two words end, so the child hears what a rhyme is before judging one.",
   "Problem 4 is a pair that STARTS the same and does not rhyme, the usual mix-up.",
   "Bunny nods for yes and Bear shakes his head for no, so the child needs no print."
  ],
@@ -30,7 +30,7 @@
     "rhyme": true,
     "place": "meadow"
    },
-   "ask": "Cat, hat. Do they rhyme? Yes for Bunny, no for Bear.",
+   "ask": "Cat, hat. Both end in at! Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bunny nods: the two words rhyme.",
    "proof": [
     {
@@ -87,7 +87,7 @@
     "rhyme": false,
     "place": "farm"
    },
-   "ask": "Dog, sun. Do they rhyme, yes or no?",
+   "ask": "Dog, sun. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bear shakes his head: the two words do not rhyme.",
    "proof": [
     {
@@ -144,7 +144,7 @@
     "rhyme": true,
     "place": "beach"
    },
-   "ask": "Bee, key. Yes or no: do they rhyme?",
+   "ask": "Now bee, key. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bunny nods: the two words rhyme.",
    "proof": [
     {
@@ -201,7 +201,7 @@
     "rhyme": false,
     "place": "snow"
    },
-   "ask": "Listen: sun, sock. Do they rhyme, yes or no?",
+   "ask": "Listen: sun, sock. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bear shakes his head: the two words do not rhyme.",
    "proof": [
     {
@@ -258,7 +258,7 @@
     "rhyme": true,
     "place": "park"
    },
-   "ask": "Bear, chair. Do these two rhyme, yes or no?",
+   "ask": "Bear and chair. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bunny nods: the two words rhyme.",
    "proof": [
     {

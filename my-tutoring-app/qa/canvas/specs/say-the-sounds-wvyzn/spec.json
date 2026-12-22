@@ -259,7 +259,7 @@
     ],
     "place": "farm"
    },
-   "ask": "What does this letter say?",
+   "ask": "Now this one. What is its sound?",
    "goal": "The shell that says /y/ is on the board.",
    "proof": [
     {
@@ -491,7 +491,7 @@
       "name": "n"
      },
      "n",
-     "w"
+     "v"
     ],
     "place": "farm"
    },
@@ -558,7 +558,7 @@
       },
       "shells": [
        "n",
-       "w"
+       "v"
       ]
      },
      "ask": "Which shell makes the sound this picture starts with?",

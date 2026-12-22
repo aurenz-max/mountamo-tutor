@@ -8,7 +8,7 @@ function Display({ params, lumina }) {
   useEffect(() => { lumina.answer(n, (params.wrong || []).slice(0, 3)); }, []);
   // Wait for the hands to rest: the right count is passed on the way to a bigger one.
   const [rested, setRested] = useState(0);
-  useEffect(() => { const t = setTimeout(() => setRested(count), 1300); return () => clearTimeout(t); }, [count]);
+  useEffect(() => { const t = setTimeout(() => setRested(count), 1000); return () => clearTimeout(t); }, [count]);
   useEffect(() => { lumina.goal(rested === count && count === n); lumina.scene({ picture: word, stonesPutDown: count, ...(params.slow ? { snail: 'the picture says one sound for each tap' } : {}) }); }, [count, rested]);
   const poke = id => setTap(t => ({ id, n: t.n + 1 })), hop = id => (tap.id === id ? tap.n : 0);
   const COL = ['#f472b6', '#38bdf8', '#fbbf24', '#a78bfa', '#34d399'];

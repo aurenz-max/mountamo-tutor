@@ -65,7 +65,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -124,7 +124,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -185,7 +185,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -292,7 +292,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -399,7 +399,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }

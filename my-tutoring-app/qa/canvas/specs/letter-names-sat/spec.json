@@ -10,7 +10,7 @@
  "program": "../../programs/letter-friends.tsx",
  "polish": [
   "One new idea: the names of three capital letters. The hands are already known (tap a sign; drag to one place).",
-  "Problems 1 to 3 meet one letter each with its card beside the friend, so nothing has to be remembered yet. Problem 4 asks for a name out loud, or the shell that says it. Problem 5 says a name and shows no card. A play day shows the first four, then the last four after an easy time.",
+  "Problems 1 and 2 meet a letter each with its card beside the friend. Problem 3 names the third letter with no card: the other two are known, so it is the one left. Problem 4 asks for a name out loud, or the shell that says it. A play day shows the first four, then the last four after an easy time.",
   "A tap on a shell only plays it; only a drag chooses, so a child who listens to all three has not guessed."
  ],
  "problems": [
@@ -106,11 +106,10 @@
      "A",
      "T"
     ],
-    "show": "T",
     "place": "meadow",
     "friend": "frog"
    },
-   "ask": "This one is T. Can you find T?",
+   "ask": "One more new letter: T. Hop to T!",
    "goal": "The friend stands at the sign with T.",
    "proof": [
     {
@@ -133,9 +132,60 @@
     }
    ],
    "demand": {
-    "support": "shown",
-    "case": "familiar"
-   }
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "T"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "S",
+       "T"
+      ],
+      "show": "T"
+     },
+     "ask": "Here is T. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
   },
   {
    "params": {
@@ -190,7 +240,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name",
-     "says": "Here is the alphabet song, up to our letter. Sing along and stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing these letters, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -249,19 +299,19 @@
     "ask": "name",
     "target": "A",
     "cards": [
-     "T",
      "A",
-     "S"
+     "S",
+     "T"
     ],
     "place": "meadow",
     "friend": "frog"
    },
-   "ask": "No card this time! Hop to A.",
+   "ask": "Which one is A? Hop there.",
    "goal": "The friend stands at the sign with A.",
    "proof": [
     {
      "do": "click",
-     "target": "#post-1"
+     "target": "#post-0"
     },
     {
      "do": "wait",
@@ -271,7 +321,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#post-2"
+     "target": "#post-1"
     },
     {
      "do": "wait",

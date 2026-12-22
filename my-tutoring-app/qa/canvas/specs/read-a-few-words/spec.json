@@ -42,11 +42,11 @@
     "wrong": [
      {
       "says": "a cat and a pig",
-      "because": "reads only the first word"
+      "because": "changes some of the words"
      },
      {
       "says": "a hen and a dog",
-      "because": "reads only the last word"
+      "because": "changes some of the words"
      },
      {
       "says": "cat dog",
@@ -55,7 +55,7 @@
     ],
     "place": "room"
    },
-   "ask": "Read the whole tag. Tie it to its picture.",
+   "ask": "Read the whole tag. Put it on its picture.",
    "goal": "The words are on the picture they tell about: a cat and a dog",
    "proof": [
     {
@@ -121,11 +121,15 @@
       "wrong": [
        {
         "says": "a cat and a pig",
-        "because": "reads only the first word"
+        "because": "changes some of the words"
        },
        {
         "says": "a hen and a dog",
-        "because": "reads only the last word"
+        "because": "changes some of the words"
+       },
+       {
+        "says": "cat dog",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -189,11 +193,11 @@
     "wrong": [
      {
       "says": "a hen in a box",
-      "because": "does not read the first animal"
+      "because": "changes some of the words"
      },
      {
       "says": "a pig and a hen",
-      "because": "reads only the first word"
+      "because": "changes some of the words"
      },
      {
       "says": "pig box",
@@ -270,11 +274,15 @@
       "wrong": [
        {
         "says": "a hen in a box",
-        "because": "does not read the first animal"
+        "because": "changes some of the words"
        },
        {
         "says": "a pig and a hen",
-        "because": "reads only the first word"
+        "because": "changes some of the words"
+       },
+       {
+        "says": "pig box",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -352,7 +360,7 @@
     ],
     "place": "kitchen"
    },
-   "ask": "Read every word. Which picture is it?",
+   "ask": "Read every word. What does it say?",
    "goal": "The words are on the picture they tell about: a hat on a dog",
    "proof": [
     {
@@ -425,6 +433,10 @@
        {
         "says": "a hat on a pig",
         "because": "does not read to the end"
+       },
+       {
+        "says": "hat dog",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -575,6 +587,10 @@
        {
         "says": "a box on a cat",
         "because": "reads the words out of order"
+       },
+       {
+        "says": "cat box",
+        "because": "leaves out the small words"
        }
       ]
      },
@@ -614,14 +630,14 @@
      {
       "id": "a bug and a bus",
       "art": [
-       "🐛",
+       "🪲",
        "🚌"
       ]
      },
      {
       "id": "a bug on a bus",
       "art": [
-       "🐛",
+       "🪲",
        "🚌"
       ],
       "how": "on"
@@ -630,7 +646,7 @@
       "id": "a bus on a bug",
       "art": [
        "🚌",
-       "🐛"
+       "🪲"
       ],
       "how": "on"
      }
@@ -702,7 +718,7 @@
        {
         "id": "a bug on a bus",
         "art": [
-         "🐛",
+         "🪲",
          "🚌"
         ],
         "how": "on"
@@ -711,7 +727,7 @@
         "id": "a bus on a bug",
         "art": [
          "🚌",
-         "🐛"
+         "🪲"
         ],
         "how": "on"
        }
@@ -724,6 +740,10 @@
        {
         "says": "a bug and a bus",
         "because": "skips the small word on"
+       },
+       {
+        "says": "bug bus",
+        "because": "leaves out the small words"
        }
       ]
      },

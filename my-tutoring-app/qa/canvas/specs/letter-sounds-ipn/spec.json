@@ -25,14 +25,14 @@
      "i"
     ],
     "key": {
-     "word": "insect",
-     "emoji": "🐜"
+     "word": "igloo",
+     "emoji": "igloo"
     },
     "told": true,
     "place": "snow",
     "friend": "dog"
    },
-   "ask": "This letter says iii, like insect. Bring the shell that says iii.",
+   "ask": "This letter says iii, like igloo. Bring the shell that says iii.",
    "goal": "The shell that says iii is on the board.",
    "proof": [
     {
@@ -237,8 +237,8 @@
      "says": "Here is its picture. Tap it, and listen to how the word starts.",
      "params": {
       "key": {
-       "word": "insect",
-       "emoji": "🐜"
+       "word": "igloo",
+       "emoji": "igloo"
       }
      },
      "demand": {
@@ -252,8 +252,8 @@
      "says": "Two shells now. Tap the picture, then each shell.",
      "params": {
       "key": {
-       "word": "insect",
-       "emoji": "🐜"
+       "word": "igloo",
+       "emoji": "igloo"
       },
       "shells": [
        "n",

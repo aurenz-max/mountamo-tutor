@@ -13,8 +13,8 @@ function Display({ params, lumina }) {
   // params.shells (say): 2-3 things the shells say, each a letter (said as params.ask) or { name: 'm' } | { sound: 'm' } | 'word'.
   // params.told (say): the ask itself says the sound, so the child only listens for it and there is nothing to answer aloud.
   // params.of: { word, emoji, at }: a picture whose first, middle or last sound is asked; no letter is shown then.
-  // Helps: params.show (find) | params.strip: the alphabet up to the letter | params.key: { word, emoji }, a picture that
-  // starts with the letter | params.line: the word's place in a short sentence, ['I', '_', 'the', '🐱'] | params.slow: the picture says its word stretched | params.dots: tap each letter of the word to hear it.
+  // Helps: params.show (find) | params.strip: the three letters before it, then the letter | params.key: { word, emoji }, a picture that
+  // starts with the letter; for a word, what its picture says when tapped is a sentence with the word left out | params.slow: the picture says its word stretched | params.dots: tap each letter of the word to hear it.
   const W = 680, H = 450;
   const mode = params.mode === 'say' ? 'say' : 'find', kind = ['name', 'sound', 'word'].includes(params.ask) ? params.ask : 'name';
   const target = String(params.target || 's'), of = params.of && params.of.word ? params.of : null, key = params.key && params.key.word ? params.key : null;
@@ -44,14 +44,23 @@ function Display({ params, lumina }) {
     } else {
       lumina.goal(at !== null && keyOf(shells[at]) === want);
       lumina.scene({ ...(of ? { pictureOnTheBoard: of.word, soundAskedFor: of.at || 'first' } : { onTheBoard: target }), shellOnTheBoard: at === null ? 'none' : ['pink shell', 'blue shell', 'yellow shell'][at],
-        ...(key ? { helpPicture: key.word } : {}), ...(params.strip ? { alphabetStrip: 'shown up to this letter' } : {}), ...(params.dots ? { soundDots: 'under each letter' } : {}), ...(params.line ? { sentenceWithAGap: params.line.join(' ').replace('_', '...') } : {}) });
+        ...(key ? { helpPicture: key.word } : {}), ...(params.strip ? { alphabetStrip: 'the letters just before this one, then this one' } : {}), ...(params.dots ? { soundDots: 'under each letter' } : {}) });
     }
   }, [at]);
 
   const poke = id => setTap(t => ({ id, n: t.n + 1 }));
   const hop = id => (tap.id === id ? tap.n : 0);
-  const glyph = (s, size, fill) => <text y={size * 0.03} textAnchor="middle" dominantBaseline="central" fontSize={size} fontWeight="700" fontFamily="Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill={fill || '#1e293b'} style={{ pointerEvents: 'none' }}>{s}</text>;
-  const art = (e, size) => <text y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</text>;
+  // Capital I with its bars and small l with its tail: in many fonts the two are the same bare line.
+  const glyph = (s, size, fill) => {
+    const c = fill || '#1e293b', w = size * 0.13, h = size * 0.36;
+    if (/^\S \S$/.test(s)) return <>{[0, 2].map(k => <g key={k} transform={`translate(${(k - 1) * size * 0.36} 0)`}>{glyph(s[k], size, fill)}</g>)}</>;
+    if (s === 'I') return <path d={`M ${-size * 0.2} ${-h} H ${size * 0.2} M 0 ${-h} V ${h} M ${-size * 0.2} ${h} H ${size * 0.2}`} stroke={c} strokeWidth={w} fill="none" style={{ pointerEvents: 'none' }} />;
+    if (s === 'l') return <path d={`M ${-size * 0.05} ${-h - size * 0.04} V ${h - size * 0.14} Q ${-size * 0.05} ${h} ${size * 0.13} ${h - size * 0.03}`} stroke={c} strokeWidth={w} fill="none" style={{ pointerEvents: 'none' }} />;
+    return print(s, size, c);
+  };
+  const print = (s, size, fill) => <text y={size * 0.03} textAnchor="middle" dominantBaseline="central" fontSize={size} fontWeight="700" fontFamily="Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill={fill || '#1e293b'} style={{ pointerEvents: 'none' }}>{s}</text>;
+  const igloo = size => <g transform={`scale(${size / 100})`} stroke="#64748b" strokeWidth="4" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -48 34 C -48 -56 48 -56 48 34 Z" fill="#e0f2fe" /><path d="M -45 8 H 45 M -34 -16 H 34 M -14 -33 V -16 M 14 -33 V -16 M -26 -16 V 8 M 0 -16 V 8 M 26 -16 V 8 M -36 8 V 34 M 36 8 V 34" fill="none" strokeWidth="3" /><path d="M -20 34 V 18 C -20 -4 20 -4 20 18 V 34 Z" fill="#1e3a5f" /></g>;
+  const art = (e, size) => e === 'igloo' ? igloo(size) : <text y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</text>;
   const solid = (el, fill) => <>{React.cloneElement(el, { fill })}{React.cloneElement(el, { fill: Art.fill.shade, stroke: 'none', style: { pointerEvents: 'none' } })}</>;
 
   // ── find ──
@@ -101,17 +110,17 @@ function Display({ params, lumina }) {
     {[-32, -17, 0, 17, 32].map(a => <path key={a} d={`M 0 32 Q ${a * 0.7} -4 ${a * 1.15} ${-42 + Math.abs(a) * 0.35}`} fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="3.5" strokeLinecap="round" />)}
     {tap.id === 'shell-' + i && <g key={tap.n}><Art.Burst x={0} y={-50} kind="notes" play={tap.n} /></g>}
   </Art.Bounce>;
-  const letters = word ? word.split('') : [], step = Math.min(66, 230 / Math.max(1, letters.length));
+  const letters = word ? word.split('') : [], step = Math.min(56, 230 / Math.max(1, letters.length));
   const sayView = () => <>
     <g transform={`translate(${BX} ${BY})`}>
       <path d="M -96 118 L -112 196 M 96 118 L 112 196" stroke="#8a5a2b" strokeWidth="12" strokeLinecap="round" />
-      <g id="board" onClick={() => { if (of) { poke('board'); if (params.slow && of.slow) lumina.say(of.slow); else lumina.say(of.word); } }} style={{ cursor: of ? 'pointer' : 'default' }}>
+      <g id="board" onClick={() => { if (of) { poke('board'); if (params.slow) lumina.say({ slow: low(of.word) }); else lumina.say(of.word); } }} style={{ cursor: of ? 'pointer' : 'default' }}>
         {solid(<rect x="-140" y="-128" width="280" height="250" rx="24" stroke="#8a5a2b" strokeWidth="8" />, '#fff7e0')}
         {!word && !of && <g transform="translate(0 -22)">{glyph(target, 160)}</g>}
         {of && <Art.Bounce play={hop('board')} kind="hop"><g transform="translate(0 -20)">{art(of.emoji, 128)}</g></Art.Bounce>}
       </g>
       {word && <g transform="translate(0 -26)">{letters.map((l, i) => <g key={i} transform={`translate(${(i - (letters.length - 1) / 2) * step} 0)`}>
-        {glyph(l, Math.min(96, step * 1.45))}
+        {glyph(l, Math.min(84, step * 1.5))}
         {params.dots && <g id={'dot-' + i} onClick={() => { poke('dot-' + i); lumina.say({ sound: low(l) }); }} style={{ cursor: 'pointer' }}>
           <rect x={-step / 2} y="-56" width={step} height="130" fill="transparent" /><Art.Bounce play={hop('dot-' + i)} kind="hop"><circle cy="66" r="11" fill="#6366f1" /></Art.Bounce></g>}
       </g>)}</g>}
@@ -121,9 +130,8 @@ function Display({ params, lumina }) {
     </g>
     {key && <g id="key" onClick={() => { poke('key'); lumina.say(key.word); }} style={{ cursor: 'pointer' }} transform="translate(96 150)">
       <circle r="66" fill="#fff" stroke="#6366f1" strokeWidth="5" /><Art.Bounce play={hop('key')} kind="hop">{art(key.emoji, 82)}</Art.Bounce></g>}
-    {params.strip && (() => { const up = target === target.toUpperCase(), abc = 'abcdefghijklmnopqrstuvwxyz'.slice(0, 'abcdefghijklmnopqrstuvwxyz'.indexOf(low(target)) + 1).split(''); return <g style={{ pointerEvents: 'none' }}>
-      <rect x="6" y="2" width="668" height="30" rx="8" fill="#312e81" />{abc.map((l, i) => <text key={l} x={24 + i * 25.2} y="18" textAnchor="middle" dominantBaseline="central" fontSize={i === abc.length - 1 ? 25 : 19} fontWeight="700" fill={i === abc.length - 1 ? '#fde047' : '#e0e7ff'}>{up ? l.toUpperCase() : l}</text>)}</g>; })()}
-    {Array.isArray(params.line) && <g style={{ pointerEvents: 'none' }}><rect x="190" y="2" width="300" height="34" rx="10" fill="#1e293b" />{params.line.map((w, i) => { const x = 340 + (i - (params.line.length - 1) / 2) * (270 / params.line.length); return w === '_' ? <rect key={i} x={x - 28} y="7" width="56" height="24" rx="6" fill="none" stroke="#fde047" strokeWidth="2.5" strokeDasharray="6 4" /> : <text key={i} x={x} y="20" textAnchor="middle" dominantBaseline="central" fontSize="22" fontWeight="700" fill="#f1f5f9">{w}</text>; })}</g>}
+    {params.strip && (() => { const up = target === target.toUpperCase(), all = 'abcdefghijklmnopqrstuvwxyz', k = all.indexOf(low(target)), run = all.slice(Math.max(0, k - 3), k + 1).split(''); return <g style={{ pointerEvents: 'none' }} transform="translate(98 150)">
+      <rect x="-90" y="-40" width="180" height="80" rx="18" fill="#312e81" />{run.map((l, i) => <g key={l} transform={`translate(${(i - (run.length - 1) / 2) * 42} 0)`}>{glyph(up ? l.toUpperCase() : l, i === run.length - 1 ? 52 : 38, i === run.length - 1 ? '#fde047' : '#e0e7ff')}</g>)}</g>; })()}
     {shells.map((_, i) => { const held = drag && drag.i === i, on = at === i, p = held ? drag : on ? { x: BX, y: BY + 112 } : { x: sx(i), y: SY }; return (
       <g key={i} id={'shell-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.08 : 1})`, transition: held ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}>
         <rect x="-62" y="-62" width="124" height="112" fill="transparent" />{!held && !on && <Art.Shadow x={0} y={44} w={96} />}{shellArt(i)}

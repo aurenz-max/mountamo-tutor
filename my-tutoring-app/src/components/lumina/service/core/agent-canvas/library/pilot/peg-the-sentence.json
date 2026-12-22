@@ -17,14 +17,14 @@
   "grade": "kindergarten",
   "objective": "Put the words of a short sentence in order."
  },
- "source": "function Display({ params, lumina }) {\n  // Sentence Line: words hang on a washing line in the order we say and read them. The child pegs the word cards in order,\n  // so the line says what the picture shows, or reads the finished sentence out loud.\n  // params.words: the sentence in order, 3-4 words, the first with a capital and the last with its full stop.\n  // params.cards: the order the cards lie in (indexes). params.art: ['🐱', '🎩'] and params.how, the picture.\n  // params.wrong: [{ says, because }] other orders children say. params.start: a help. The first word is pegged already.\n  // params.hear: a help. A tap on a card says its word.\n  const W = 680, H = 450, words = (Array.isArray(params.words) && params.words.length ? params.words : ['I', 'see', 'a', 'cat.']).slice(0, 4), n = words.length;\n  const order = Array.isArray(params.cards) && params.cards.length === n ? params.cards : words.map((_, i) => i), art = params.art || ['🐱'], start = params.start === true;\n  const svgRef = useRef(null), slotX = i => 340 + (i - (n - 1) / 2) * 156, cw = 142;\n  const zones = Object.fromEntries(words.map((_, i) => ['peg-' + i, { x: slotX(i) - 70, y: 172, w: 140, h: 96 }]));\n  const firstCard = order.indexOf(0);\n  const dnd = useDragDrop({ svgRef, zones, reach: 40, start: start ? { ['card-' + firstCard]: 'peg-0' } : {} });\n  // The kit lists what is in a zone from the moves made; a card pegged at the start is read from where it is.\n  const inPeg = i => { const l = dnd.inZone('peg-' + i); return l[l.length - 1] || Object.keys(dnd.at).find(c => dnd.at[c] === 'peg-' + i) || null; };\n  const wordAt = i => { const c = inPeg(i); return c ? words[order[Number(c.slice(5))]] : null; }, line = words.map((_, i) => wordAt(i));\n  const plain = words.join(' ').toLowerCase().replace(/[^a-z ]/g, '');\n  useEffect(() => { lumina.answer(plain, params.wrong || []); }, []);\n  useEffect(() => { lumina.goal(line.every((w, i) => w === words[i])); lumina.scene({ onTheLine: line.map(w => w || 'an empty peg').join(', '), cardsInTheBasket: order.map((_, i) => 'card-' + i).filter(c => !words.some((_, k) => inPeg(k) === c)).map(c => words[order[Number(c.slice(5))]]) }); }, [line.join('|')]);\n  const fs = Math.min(46, 200 / Math.max(...words.map(w => w.length)));\n  return (\n    <Panel>\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'garden'} ground={296} decor={false} life={false} sun={{ x: 636, y: 44 }}>\n          <g style={{ pointerEvents: 'none' }}>\n            <rect x=\"244\" y=\"10\" width=\"192\" height=\"138\" rx=\"24\" fill=\"#fff7e0\" stroke=\"#8a5a2b\" strokeWidth=\"5\" />\n            {art.length === 1 ? <text x=\"340\" y=\"82\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"104\">{art[0]}</text>\n              : params.how === 'on' ? <><text x=\"340\" y=\"112\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"66\">{art[1]}</text><text x=\"340\" y=\"50\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"58\">{art[0]}</text></>\n              : art.map((a, i) => <text key={i} x={340 + (i - (art.length - 1) / 2) * 78} y=\"82\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"70\">{a}</text>)}\n            <path d={`M 14 160 Q 340 186 666 160`} stroke=\"#e2e8f0\" strokeWidth=\"6\" fill=\"none\" />{[14, 666].map(x => <rect key={x} x={x - 7} y=\"140\" width=\"14\" height=\"230\" rx=\"5\" fill=\"#8a5a2b\" />)}\n          </g>\n          {words.map((_, i) => <g key={i}><rect {...dnd.zone('peg-' + i)} x={slotX(i) - cw / 2} y=\"178\" width={cw} height=\"84\" rx=\"12\" fill=\"#ffffff\" fillOpacity=\"0.28\" stroke=\"#475569\" strokeWidth=\"3\" strokeDasharray=\"8 7\" />\n            {[-40, 40].map(d => <rect key={d} x={slotX(i) + d - 5} y=\"160\" width=\"10\" height=\"26\" rx=\"4\" fill=\"#fbbf24\" stroke=\"#92400e\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />)}</g>)}\n          {order.map((w, i) => { const id = 'card-' + i, peg = words.findIndex((_, k) => inPeg(k) === id), held = dnd.held === id, stay = start && i === firstCard, p = dnd.pos(id, peg >= 0 ? { x: slotX(peg), y: 222 } : { x: slotX(i), y: 366 });\n            const own = dnd.item(id);\n            return <g key={id} {...(stay ? { id } : own)} onClick={() => { if (params.hear) lumina.say(words[w].replace(/[^A-Za-z]/g, '')); }} style={{ ...(stay ? {} : own.style), transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.08 : 1})`, transition: held && dnd.dragging ? 'none' : 'transform .25s ease-out' }}>\n              <rect x={-cw / 2} y=\"-42\" width={cw} height=\"84\" rx=\"12\" fill=\"#fffef8\" stroke={held ? '#0891b2' : '#64748b'} strokeWidth={held ? 6 : 4} />\n              <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={fs} fontWeight=\"700\" fontFamily=\"Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\" fill=\"#1e293b\" style={{ pointerEvents: 'none' }}>{words[w]}</text>\n              {params.hear && <circle cx={cw / 2 - 14} cy=\"-28\" r=\"9\" fill=\"#6366f1\" style={{ pointerEvents: 'none' }} />}\n            </g>; })}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "source": "function Display({ params, lumina }) {\n  // Sentence Line: words hang on a washing line in the order we say and read them. The child pegs the word cards in order,\n  // so the line says what the picture shows, or reads the finished sentence out loud.\n  // params.words: the sentence in order, 3-4 words, the first with a capital and the last with its full stop.\n  // params.cards: the order the cards lie in (indexes). params.art: ['🐱', '🎩'] and params.how, the picture.\n  // params.wrong: [{ says, because }] other orders children say. params.start: a help. The first word is pegged already.\n  // params.hear: a help. A tap on a card says its word.\n  const W = 680, H = 450, words = (Array.isArray(params.words) && params.words.length ? params.words : ['I', 'see', 'a', 'cat.']).slice(0, 4), n = words.length;\n  const order = Array.isArray(params.cards) && params.cards.length === n ? params.cards : words.map((_, i) => i), art = params.art || ['🐱'], start = params.start === true;\n  const svgRef = useRef(null), slotX = i => 340 + (i - (n - 1) / 2) * 156, cw = 142;\n  const zones = Object.fromEntries(words.map((_, i) => ['peg-' + i, { x: slotX(i) - 70, y: 172, w: 140, h: 96 }]));\n  const firstCard = order.indexOf(0);\n  const dnd = useDragDrop({ svgRef, zones, reach: 40, start: start ? { ['card-' + firstCard]: 'peg-0' } : {} });\n  // The kit lists what is in a zone from the moves made; a card pegged at the start is read from where it is.\n  const inPeg = i => { const l = dnd.inZone('peg-' + i); return l[l.length - 1] || Object.keys(dnd.at).find(c => dnd.at[c] === 'peg-' + i) || null; };\n  const wordAt = i => { const c = inPeg(i); return c ? words[order[Number(c.slice(5))]] : null; }, line = words.map((_, i) => wordAt(i));\n  const plain = words.join(' ').toLowerCase().replace(/[^a-z ]/g, '');\n  useEffect(() => { lumina.answer(plain, params.wrong || []); }, []);\n  useEffect(() => { lumina.goal(line.every((w, i) => w === words[i])); lumina.scene({ onTheLine: line.map(w => w || 'an empty peg').join(', '), cardsInTheBasket: order.map((_, i) => 'card-' + i).filter(c => !words.some((_, k) => inPeg(k) === c)).map(c => words[order[Number(c.slice(5))]]) }); }, [line.join('|')]);\n  const fs = Math.min(46, 200 / Math.max(...words.map(w => w.length)));\n  return (\n    <Panel>\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'garden'} ground={296} decor={false} life={false} sun={{ x: 636, y: 44 }}>\n          <g style={{ pointerEvents: 'none' }}>\n            <rect x=\"244\" y=\"10\" width=\"192\" height=\"138\" rx=\"24\" fill=\"#fff7e0\" stroke=\"#8a5a2b\" strokeWidth=\"5\" />\n            {art.length === 1 ? <text x=\"340\" y=\"82\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"104\">{art[0]}</text>\n              : params.how === 'on' ? <><text x=\"340\" y=\"112\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"66\">{art[1]}</text><text x=\"340\" y=\"50\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"58\">{art[0]}</text></>\n              : art.map((a, i) => <text key={i} x={340 + (i - (art.length - 1) / 2) * (art.length > 2 ? 58 : 78)} y=\"82\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={art.length > 2 ? 50 : 70}>{a}</text>)}\n            <path d={`M 14 160 Q 340 186 666 160`} stroke=\"#e2e8f0\" strokeWidth=\"6\" fill=\"none\" />{[14, 666].map(x => <rect key={x} x={x - 7} y=\"140\" width=\"14\" height=\"230\" rx=\"5\" fill=\"#8a5a2b\" />)}\n          </g>\n          {words.map((_, i) => <g key={i}><rect {...dnd.zone('peg-' + i)} x={slotX(i) - cw / 2} y=\"178\" width={cw} height=\"84\" rx=\"12\" fill=\"#ffffff\" fillOpacity=\"0.28\" stroke=\"#475569\" strokeWidth=\"3\" strokeDasharray=\"8 7\" />\n            {[-40, 40].map(d => <rect key={d} x={slotX(i) + d - 5} y=\"160\" width=\"10\" height=\"26\" rx=\"4\" fill=\"#fbbf24\" stroke=\"#92400e\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />)}</g>)}\n          {order.map((w, i) => { const id = 'card-' + i, peg = words.findIndex((_, k) => inPeg(k) === id), held = dnd.held === id, stay = start && i === firstCard, p = dnd.pos(id, peg >= 0 ? { x: slotX(peg), y: 222 } : { x: slotX(i), y: 366 });\n            const own = dnd.item(id);\n            return <g key={id} {...(stay ? { id } : own)} onClick={() => { if (params.hear) lumina.say(words[w].replace(/[^A-Za-z]/g, '')); }} style={{ ...(stay ? {} : own.style), transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.08 : 1})`, transition: held && dnd.dragging ? 'none' : 'transform .25s ease-out' }}>\n              <rect x={-cw / 2} y=\"-42\" width={cw} height=\"84\" rx=\"12\" fill=\"#fffef8\" stroke={held ? '#0891b2' : '#64748b'} strokeWidth={held ? 6 : 4} />\n              <text y=\"2\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={fs} fontWeight=\"700\" fontFamily=\"Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\" fill=\"#1e293b\" style={{ pointerEvents: 'none' }}>{words[w]}</text>\n              {params.hear && <circle cx={cw / 2 - 14} cy=\"-28\" r=\"9\" fill=\"#6366f1\" style={{ pointerEvents: 'none' }} />}\n            </g>; })}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
  "problems": [
   {
    "params": {
     "words": [
      "I",
-     "can",
-     "run."
+     "hug",
+     "mom."
     ],
     "cards": [
      1,
@@ -32,26 +32,27 @@
      0
     ],
     "art": [
-     "🏃"
+     "🤗",
+     "👩"
     ],
     "place": "meadow",
     "wrong": [
      {
-      "says": "can i run",
+      "says": "mom hug i",
       "because": "puts the words in another order"
      },
      {
-      "says": "run can i",
+      "says": "hug mom i",
       "because": "puts the words in another order"
      },
      {
-      "says": "can run i",
+      "says": "mom i hug",
       "because": "puts the words in another order"
      }
     ]
    },
-   "ask": "Peg the words in order. What does the line say?",
-   "goal": "The line reads: I can run.",
+   "ask": "Peg the words in order. What do they say?",
+   "goal": "The line reads: I hug mom.",
    "proof": [
     {
      "do": "drag",
@@ -113,32 +114,32 @@
    "scene": {
     "onTheLine": "an empty peg, an empty peg, an empty peg",
     "cardsInTheBasket": [
-     "can",
-     "run.",
+     "hug",
+     "mom.",
      "I"
     ]
    },
    "proofScene": {
-    "onTheLine": "I, can, run.",
+    "onTheLine": "I, hug, mom.",
     "cardsInTheBasket": []
    },
    "missScene": {
-    "onTheLine": "can, I, run.",
+    "onTheLine": "hug, I, mom.",
     "cardsInTheBasket": []
    },
    "spoken": {
-    "answer": "i can run",
+    "answer": "i hug mom",
     "misrules": [
      {
-      "says": "can i run",
+      "says": "mom hug i",
       "because": "puts the words in another order"
      },
      {
-      "says": "run can i",
+      "says": "hug mom i",
       "because": "puts the words in another order"
      },
      {
-      "says": "can run i",
+      "says": "mom i hug",
       "because": "puts the words in another order"
      }
     ]
@@ -163,8 +164,8 @@
      "params": {
       "words": [
        "I",
-       "can",
-       "run."
+       "hug",
+       "mom."
       ],
       "cards": [
        1,
@@ -172,20 +173,21 @@
        0
       ],
       "art": [
-       "🏃"
+       "🤗",
+       "👩"
       ],
       "place": "meadow",
       "wrong": [
        {
-        "says": "can i run",
+        "says": "mom hug i",
         "because": "puts the words in another order"
        },
        {
-        "says": "run can i",
+        "says": "hug mom i",
         "because": "puts the words in another order"
        },
        {
-        "says": "can run i",
+        "says": "mom i hug",
         "because": "puts the words in another order"
        }
       ],
@@ -252,32 +254,32 @@
      "scene": {
       "onTheLine": "an empty peg, an empty peg, an empty peg",
       "cardsInTheBasket": [
-       "can",
-       "run.",
+       "hug",
+       "mom.",
        "I"
       ]
      },
      "proofScene": {
-      "onTheLine": "I, can, run.",
+      "onTheLine": "I, hug, mom.",
       "cardsInTheBasket": []
      },
      "missScene": {
-      "onTheLine": "can, I, run.",
+      "onTheLine": "hug, I, mom.",
       "cardsInTheBasket": []
      },
      "spoken": {
-      "answer": "i can run",
+      "answer": "i hug mom",
       "misrules": [
        {
-        "says": "can i run",
+        "says": "mom hug i",
         "because": "puts the words in another order"
        },
        {
-        "says": "run can i",
+        "says": "hug mom i",
         "because": "puts the words in another order"
        },
        {
-        "says": "can run i",
+        "says": "mom i hug",
         "because": "puts the words in another order"
        }
       ]
@@ -298,8 +300,8 @@
      "params": {
       "words": [
        "I",
-       "can",
-       "run."
+       "hug",
+       "mom."
       ],
       "cards": [
        1,
@@ -307,20 +309,21 @@
        0
       ],
       "art": [
-       "🏃"
+       "🤗",
+       "👩"
       ],
       "place": "meadow",
       "wrong": [
        {
-        "says": "can i run",
+        "says": "mom hug i",
         "because": "puts the words in another order"
        },
        {
-        "says": "run can i",
+        "says": "hug mom i",
         "because": "puts the words in another order"
        },
        {
-        "says": "can run i",
+        "says": "mom i hug",
         "because": "puts the words in another order"
        }
       ],
@@ -369,31 +372,31 @@
      "scene": {
       "onTheLine": "I, an empty peg, an empty peg",
       "cardsInTheBasket": [
-       "can",
-       "run."
+       "hug",
+       "mom."
       ]
      },
      "proofScene": {
-      "onTheLine": "I, can, run.",
+      "onTheLine": "I, hug, mom.",
       "cardsInTheBasket": []
      },
      "missScene": {
-      "onTheLine": "I, run., can",
+      "onTheLine": "I, mom., hug",
       "cardsInTheBasket": []
      },
      "spoken": {
-      "answer": "i can run",
+      "answer": "i hug mom",
       "misrules": [
        {
-        "says": "can i run",
+        "says": "mom hug i",
         "because": "puts the words in another order"
        },
        {
-        "says": "run can i",
+        "says": "hug mom i",
         "because": "puts the words in another order"
        },
        {
-        "says": "can run i",
+        "says": "mom i hug",
         "because": "puts the words in another order"
        }
       ]
@@ -1356,7 +1359,7 @@
      }
     ]
    },
-   "ask": "Which word comes first? Peg them all.",
+   "ask": "Peg the words, big letter first. Read the line.",
    "goal": "The line reads: We see the sun.",
    "proof": [
     {
@@ -1786,10 +1789,10 @@
   {
    "params": {
     "words": [
-     "The",
-     "hen",
-     "can",
-     "go."
+     "We",
+     "go",
+     "to",
+     "bed."
     ],
     "cards": [
      3,
@@ -1798,27 +1801,28 @@
      2
     ],
     "art": [
-     "🐔",
-     "💨"
+     "🧒",
+     "👧",
+     "🛏️"
     ],
     "place": "park",
     "wrong": [
      {
-      "says": "can the hen go",
+      "says": "to bed we go",
       "because": "puts the words in another order"
      },
      {
-      "says": "go can the hen",
+      "says": "we to go bed",
       "because": "puts the words in another order"
      },
      {
-      "says": "hen the can go",
+      "says": "bed we go to",
       "because": "puts the words in another order"
      }
     ]
    },
    "ask": "One more line. Make it a sentence.",
-   "goal": "The line reads: The hen can go.",
+   "goal": "The line reads: We go to bed.",
    "proof": [
     {
      "do": "drag",
@@ -1898,33 +1902,33 @@
    "scene": {
     "onTheLine": "an empty peg, an empty peg, an empty peg, an empty peg",
     "cardsInTheBasket": [
-     "go.",
-     "hen",
-     "The",
-     "can"
+     "bed.",
+     "go",
+     "We",
+     "to"
     ]
    },
    "proofScene": {
-    "onTheLine": "The, hen, can, go.",
+    "onTheLine": "We, go, to, bed.",
     "cardsInTheBasket": []
    },
    "missScene": {
-    "onTheLine": "hen, The, can, go.",
+    "onTheLine": "go, We, to, bed.",
     "cardsInTheBasket": []
    },
    "spoken": {
-    "answer": "the hen can go",
+    "answer": "we go to bed",
     "misrules": [
      {
-      "says": "can the hen go",
+      "says": "to bed we go",
       "because": "puts the words in another order"
      },
      {
-      "says": "go can the hen",
+      "says": "we to go bed",
       "because": "puts the words in another order"
      },
      {
-      "says": "hen the can go",
+      "says": "bed we go to",
       "because": "puts the words in another order"
      }
     ]
@@ -1949,10 +1953,10 @@
      "says": "Tap a card to hear its word.",
      "params": {
       "words": [
-       "The",
-       "hen",
-       "can",
-       "go."
+       "We",
+       "go",
+       "to",
+       "bed."
       ],
       "cards": [
        3,
@@ -1961,21 +1965,22 @@
        2
       ],
       "art": [
-       "🐔",
-       "💨"
+       "🧒",
+       "👧",
+       "🛏️"
       ],
       "place": "park",
       "wrong": [
        {
-        "says": "can the hen go",
+        "says": "to bed we go",
         "because": "puts the words in another order"
        },
        {
-        "says": "go can the hen",
+        "says": "we to go bed",
         "because": "puts the words in another order"
        },
        {
-        "says": "hen the can go",
+        "says": "bed we go to",
         "because": "puts the words in another order"
        }
       ],
@@ -2060,33 +2065,33 @@
      "scene": {
       "onTheLine": "an empty peg, an empty peg, an empty peg, an empty peg",
       "cardsInTheBasket": [
-       "go.",
-       "hen",
-       "The",
-       "can"
+       "bed.",
+       "go",
+       "We",
+       "to"
       ]
      },
      "proofScene": {
-      "onTheLine": "The, hen, can, go.",
+      "onTheLine": "We, go, to, bed.",
       "cardsInTheBasket": []
      },
      "missScene": {
-      "onTheLine": "hen, The, can, go.",
+      "onTheLine": "go, We, to, bed.",
       "cardsInTheBasket": []
      },
      "spoken": {
-      "answer": "the hen can go",
+      "answer": "we go to bed",
       "misrules": [
        {
-        "says": "can the hen go",
+        "says": "to bed we go",
         "because": "puts the words in another order"
        },
        {
-        "says": "go can the hen",
+        "says": "we to go bed",
         "because": "puts the words in another order"
        },
        {
-        "says": "hen the can go",
+        "says": "bed we go to",
         "because": "puts the words in another order"
        }
       ]
@@ -2107,10 +2112,10 @@
      "says": "The first word is pegged. It has a big letter. What comes next?",
      "params": {
       "words": [
-       "The",
-       "hen",
-       "can",
-       "go."
+       "We",
+       "go",
+       "to",
+       "bed."
       ],
       "cards": [
        3,
@@ -2119,21 +2124,22 @@
        2
       ],
       "art": [
-       "🐔",
-       "💨"
+       "🧒",
+       "👧",
+       "🛏️"
       ],
       "place": "park",
       "wrong": [
        {
-        "says": "can the hen go",
+        "says": "to bed we go",
         "because": "puts the words in another order"
        },
        {
-        "says": "go can the hen",
+        "says": "we to go bed",
         "because": "puts the words in another order"
        },
        {
-        "says": "hen the can go",
+        "says": "bed we go to",
         "because": "puts the words in another order"
        }
       ],
@@ -2198,34 +2204,34 @@
       }
      ],
      "scene": {
-      "onTheLine": "The, an empty peg, an empty peg, an empty peg",
+      "onTheLine": "We, an empty peg, an empty peg, an empty peg",
       "cardsInTheBasket": [
-       "go.",
-       "hen",
-       "can"
+       "bed.",
+       "go",
+       "to"
       ]
      },
      "proofScene": {
-      "onTheLine": "The, hen, can, go.",
+      "onTheLine": "We, go, to, bed.",
       "cardsInTheBasket": []
      },
      "missScene": {
-      "onTheLine": "The, can, hen, go.",
+      "onTheLine": "We, to, go, bed.",
       "cardsInTheBasket": []
      },
      "spoken": {
-      "answer": "the hen can go",
+      "answer": "we go to bed",
       "misrules": [
        {
-        "says": "can the hen go",
+        "says": "to bed we go",
         "because": "puts the words in another order"
        },
        {
-        "says": "go can the hen",
+        "says": "we to go bed",
         "because": "puts the words in another order"
        },
        {
-        "says": "hen the can go",
+        "says": "bed we go to",
         "because": "puts the words in another order"
        }
       ]

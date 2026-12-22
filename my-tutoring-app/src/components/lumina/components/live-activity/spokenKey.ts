@@ -22,6 +22,8 @@ export interface SpokenKey {
   meaning?: { idea: string; notIt: string };
   /** The answer is this letter's NAME: the clip is heard among every letter's name and sound (`hearCandidates`). */
   letterName?: string;
+  /** The answer is the sound of this letter, when its spoken form could be another letter's (c and k both say /k/). */
+  letterSound?: string;
 }
 
 const quoted = (words: readonly string[]) => words.map(word => `"${word}"`).join(', ');

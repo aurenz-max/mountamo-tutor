@@ -65,7 +65,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -79,7 +79,7 @@
     "target": "v",
     "shells": [
      "y",
-     "x",
+     "k",
      "v"
     ],
     "place": "space"
@@ -124,7 +124,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -185,7 +185,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -245,7 +245,7 @@
     "target": "z",
     "shells": [
      "z",
-     "x",
+     "k",
      {
       "sound": "z"
      }
@@ -292,7 +292,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }
@@ -303,7 +303,7 @@
      "says": "Two shells now. Tap each one and listen.",
      "params": {
       "shells": [
-       "x",
+       "k",
        "z"
       ]
      },
@@ -397,7 +397,7 @@
     {
      "kind": "help",
      "when": "the learner does not know the name or says its sound",
-     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "says": "Here is some of the alphabet song. Sing it, and stop at the yellow one.",
      "params": {
       "strip": true
      }

@@ -6,12 +6,14 @@ function Display({ params, lumina }) {
   // text drawn on the car (a letter, for reading) or pic (a help: a picture of that piece).
   // params.pics: [[name, emoji], ...] 2-3 pictures, their names never said, so the child does the joining.
   // params.off: the car that drives away (mode 'off'). params.wrong: [{ says, because }] the wrong words children say.
-  // params.slow: a help. The cars start joined and the train says the word stretched when tapped.
+  // params.slow: a help. The cars start joined and the train says the word slowly when tapped.
+  // params.whole (mode 'off'): the whole word. Every car says it when tapped, so no tap says what is left; with
+  // params.slow each car says its own piece.
   // params.read: true when the cars carry letters, so the said answer is a printed word read aloud.
   const W = 680, H = 460, RAIL = 398;
   const cars = (Array.isArray(params.cars) && params.cars.length ? params.cars : [{ say: 'mmm' }, { say: 'oon' }]).slice(0, 3), n = cars.length;
   const pics = (Array.isArray(params.pics) && params.pics.length ? params.pics : [['moon', '🌙'], ['spoon', '🥄'], ['mouse', '🐭']]).slice(0, 3);
-  const word = String(params.word || pics[0][0]), off = params.mode === 'off' ? Number(params.off) || 0 : null, slow = params.slow ? String(params.slow) : null;
+  const word = String(params.word || pics[0][0]), off = params.mode === 'off' ? Number(params.off) || 0 : null, slow = !!params.slow;
   const [pick, setPick] = useState(null);
   const [gap, setGap] = useState(off === null && !slow ? 1 : 0); // 1: far apart, 0: joined
   const [gone, setGone] = useState(0);                        // off: how far the car has driven away, 0 to 1
@@ -36,7 +38,7 @@ function Display({ params, lumina }) {
   const up = e => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; setDrag(null);
-    if (d.far < 10) { setTap(t => ({ id: 'car-' + d.i, n: t.n + 1 })); lumina.say(slow || cars[d.i].say); return; }
+    if (d.far < 10) { setTap(t => ({ id: 'car-' + d.i, n: t.n + 1 })); lumina.say(off !== null ? (slow ? cars[d.i].say : String(params.whole || word)) : slow ? { slow: word } : cars[d.i].say); return; }
     if (off === null) { setGap(g => (g < 0.3 ? 0 : g)); if (gap < 0.3) playSound('click'); } else setGone(g => (g > 0.35 ? 1 : 0));
   };
   const choose = i => { setPick(i); setTap(t => ({ id: 'pic-' + i, n: t.n + 1 })); playSound('pop'); };
@@ -61,7 +63,7 @@ function Display({ params, lumina }) {
           </g>
           {cars.map((c, i) => <g key={i} id={'car-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${carX(i)}px, 0px)`, transition: drag ? 'none' : 'transform .35s ease-out' }}>
             <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={RAIL + 8} w={96} /><path d={`M -62 ${RAIL - 34} H -48`} stroke="#334155" strokeWidth="8" strokeLinecap="round" /></g>
-            <Art.Bounce play={tap.id === 'car-' + i || (slow && tap.id && tap.id.startsWith('car')) ? tap.n : 0} kind="hop">
+            <Art.Bounce play={tap.id === 'car-' + i || (slow && off === null && tap.id && tap.id.startsWith('car')) ? tap.n : 0} kind="hop">
               <rect x="-50" y={RAIL - 112} width="100" height="88" rx="14" fill={COL[i]} stroke="#1f2937" strokeWidth="4" /><rect x="-50" y={RAIL - 112} width="100" height="88" rx="14" fill={Art.fill.shade} />
               {c.text ? <><rect x="-36" y={RAIL - 104} width="72" height="70" rx="12" fill="#fffdf5" /><text y={RAIL - 67} textAnchor="middle" dominantBaseline="central" fontSize="58" fontWeight="700" fontFamily="Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill="#1e293b">{c.text}</text></>
                 : c.pic ? <><rect x="-36" y={RAIL - 104} width="72" height="70" rx="12" fill="#fffdf5" /><text y={RAIL - 66} textAnchor="middle" dominantBaseline="central" fontSize="52">{c.pic}</text></>

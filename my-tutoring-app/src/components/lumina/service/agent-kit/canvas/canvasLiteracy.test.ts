@@ -4,7 +4,7 @@ import { missOfHearing, validHearKey } from '../../../components/live-activity/r
 import { CANVAS_MISSES } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvas.card';
 import { hearCandidates } from '../../typesafe/blindWordCandidates';
 import { heardLetter } from './canvasLiteracy';
-import { canvasSay, canvasSpokenKey, canvasSpokenMisses, readSpoken, spokenIssues } from './canvasSpoken';
+import { blindSaidIssues, canvasSay, canvasSpokenKey, canvasSpokenMisses, readSpoken, spokenIssues } from './canvasSpoken';
 
 const report = (value: unknown, more: object = {}) => ({ value, misrules: [], choices: null, ...more });
 const read = (value: unknown) => readSpoken(report(value))!;
@@ -40,6 +40,16 @@ describe('letters and printed words said on a canvas', () => {
   it('names the other end of the word as the miss when a last or first sound is asked', () => {
     expect(heard({ sound: 'n', of: 'sun', at: 'last' }, 'sound_s')).toEqual({ right: ['sound_n'], miss: 'first_sound' });
     expect(heard({ sound: 's', of: 'sun' }, 'sound_n')).toEqual({ right: ['sound_s'], miss: 'last_sound' });
+  });
+
+  it('says which short vowel is meant, hears c as c, and reads a sound written either way as the same answer', () => {
+    const e = canvasSpokenKey(read({ sound: 'e' }));
+    expect(e.acceptRule).toMatch(/SHORT vowel, the short sound at the start of "egg"/);
+    expect(heard({ sound: 'c' }, 'name_c')).toEqual({ right: ['sound_k'], miss: 'letter_name' });
+    expect(blindSaidIssues(read({ sound: 'm' }), { said: '/m/' }).verdict).toBe('right');
+    expect(blindSaidIssues(read({ sound: 'm' }), { said: '/n/' }).verdict).toBe('wrong');
+    expect(heardLetter({ slow: 'sun' })).toContain('"sun" once, very slowly');
+    expect(heardLetter({ slow: 'sun. Say cat' })).toBeNull();
   });
 
   it('asks the tutor for one letter sound or name, and reads nothing else from the page', () => {

@@ -132,45 +132,45 @@
    "params": {
     "want": {
      "pictures": [
-      "bus"
+      "pin"
      ]
     },
-    "letters": "tbs",
+    "letters": "tpn",
     "frame": "_"
    },
    "ask": "What letter does this picture start with? Put it on the mat.",
-   "goal": "The mat reads b.",
+   "goal": "The mat reads p.",
    "proof": [
     {
      "do": "drag",
-     "target": "#bin-b",
+     "target": "#bin-p",
      "to": "#c0-0"
     }
    ],
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-s",
+     "target": "#bin-n",
      "to": "#c0-0"
     }
    ],
    "scene": {
     "onTheMat": "_",
     "emptyPlaces": 1,
-    "pictures": "bus",
-    "lettersInTheBin": "t b s"
+    "pictures": "pin",
+    "lettersInTheBin": "t p n"
    },
    "proofScene": {
-    "onTheMat": "b",
+    "onTheMat": "p",
     "emptyPlaces": 0,
-    "pictures": "bus",
-    "lettersInTheBin": "t s"
+    "pictures": "pin",
+    "lettersInTheBin": "t n"
    },
    "missScene": {
-    "onTheMat": "s",
+    "onTheMat": "n",
     "emptyPlaces": 0,
-    "pictures": "bus",
-    "lettersInTheBin": "t b"
+    "pictures": "pin",
+    "lettersInTheBin": "t p"
    },
    "demand": {
     "support": "shown",
@@ -191,7 +191,7 @@
       "dog"
      ]
     },
-    "letters": "bdg",
+    "letters": "pdt",
     "frame": "_"
    },
    "ask": "Find the first letter of this picture and put it on the mat.",
@@ -206,7 +206,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#bin-b",
+     "target": "#bin-t",
      "to": "#c0-0"
     }
    ],
@@ -214,19 +214,19 @@
     "onTheMat": "_",
     "emptyPlaces": 1,
     "pictures": "dog",
-    "lettersInTheBin": "b d g"
+    "lettersInTheBin": "p d t"
    },
    "proofScene": {
     "onTheMat": "d",
     "emptyPlaces": 0,
     "pictures": "dog",
-    "lettersInTheBin": "b g"
+    "lettersInTheBin": "p t"
    },
    "missScene": {
-    "onTheMat": "b",
+    "onTheMat": "t",
     "emptyPlaces": 0,
     "pictures": "dog",
-    "lettersInTheBin": "d g"
+    "lettersInTheBin": "p d"
    },
    "demand": {
     "support": "shown",
