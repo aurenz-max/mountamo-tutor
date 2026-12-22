@@ -1,0 +1,24 @@
+{
+ "id": "brick",
+ "words": [
+  "brick"
+ ],
+ "emoji": [
+  "🧱"
+ ],
+ "kind": "object",
+ "subject": "one red brick with three holes",
+ "about": "A hard block of baked clay for building walls.",
+ "shows": [
+  "building",
+  "rectangle",
+  "hard and soft",
+  "letter B",
+  "rhymes with stick"
+ ],
+ "lesson": {
+  "category": "building",
+  "clue": "it is hard and red and you build a wall with it",
+  "stand_in": "🧱"
+ }
+}

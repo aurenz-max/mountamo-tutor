@@ -1,0 +1,25 @@
+{
+ "id": "house",
+ "words": [
+  "house",
+  "home"
+ ],
+ "emoji": [
+  "🏠",
+  "🏡"
+ ],
+ "kind": "place",
+ "subject": "a small house with a red roof, a blue door and a chimney",
+ "about": "A building where people live.",
+ "shows": [
+  "homes",
+  "places",
+  "letter H",
+  "shapes in buildings"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "people live inside it",
+  "stand_in": "🏠"
+ }
+}
