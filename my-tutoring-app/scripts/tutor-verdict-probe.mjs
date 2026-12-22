@@ -319,9 +319,10 @@ const FACT_CASES = [
 ];
 
 // ── Number train ────────────────────────────────────────────────────────────
+const { numberSequencerBoss: trainBoss } = await domain('math/numberSequencer.boss.ts');
 const trainItem = challenge => {
   const item = only(trains.buildSequencerItems([challenge]).items, challenge.id);
-  return { assignment: trains.workspaceAssignment(item), scene: trains.workspaceScene(item, { shown: item.sequence, placed: [] }) };
+  return { assignment: trainBoss.assignment(item), scene: trains.workspaceScene(item, { shown: item.sequence, placed: [] }) };
 };
 const TRAIN_ITEMS = {
   next: trainItem({ id: 'after-7', type: 'before-after', sequence: [7, null], correctAnswers: [8], rangeMin: 7, rangeMax: 8 }),
@@ -978,9 +979,9 @@ function requestFor({ assignment, scene }, [, learner, tutor, , , , priorTutor, 
 const results = [];
 try {
   if (process.argv.includes('--dry')) {
-    for (const c of chosen.cases) console.log(JSON.stringify({ name: c[0], input: requestFor(chosen.items[c[5]], c) }));
+    for (const c of chosen.cases) console.log(JSON.stringify({ name: c[0], verdict: c[3], transition: c[4], also: c[7]?.alsoAccept, input: requestFor(chosen.items[c[5]], c) }));
   } else {
-    for (let repetition = 1; repetition <= 3; repetition++) for (const c of chosen.cases) {
+    for (let repetition = 1; repetition <= (process.env.REPS ?? 3); repetition++) for (const c of chosen.cases) {
       const [name, , , verdict, transition, itemKey, , extra = {}] = c;
       const input = requestFor(chosen.items[itemKey], c);
       const response = await fetch('http://localhost:3000/api/lumina/live-activity/observe-dialogue', {

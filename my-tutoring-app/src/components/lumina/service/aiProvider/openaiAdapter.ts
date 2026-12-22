@@ -17,6 +17,8 @@ const RETRIES = 2;
 export const openaiModels = () => ({
   fast: process.env.LUMINA_OPENAI_FAST || 'gpt-6-luna',
   smart: process.env.LUMINA_OPENAI_SMART || 'gpt-6.1-terra',
+  /** The one Responses model that takes sound. */
+  hear: process.env.LUMINA_OPENAI_HEAR || 'gpt-6.3-astra',
   image: process.env.LUMINA_OPENAI_IMAGE || 'gpt-image-2.6-flare',
 });
 
@@ -55,14 +57,17 @@ function toContents(contents: unknown): Content[] {
 
 const parts = (contents: unknown) => toContents(contents).flatMap(c => c.parts ?? []);
 
-/** Why this call cannot run on OpenAI, or null. Google Maps, Gemini's code runner and anything but text and pictures stay. */
+const SOUND = /^audio\/(x-)?(wav|wave|mpeg|mp3)\b/;
+const hasSound = (p: GenerateContentParameters) => parts(p.contents).some(x => SOUND.test(x.inlineData?.mimeType ?? ''));
+
+/** Why this call cannot run on OpenAI, or null. Google Maps, Gemini's code runner and files that are not text, pictures or WAV/MP3 sound stay. */
 export function unsupported(p: GenerateContentParameters): string | null {
   const tool = (p.config?.tools ?? []).find(t => !('functionDeclarations' in (t as Json)));
   if (tool) return `the ${Object.keys(tool)[0]} tool`;
   for (const part of parts(p.contents)) {
     if (part.fileData) return 'a file reference';
     const mime = part.inlineData?.mimeType;
-    if (mime && !mime.startsWith('image/')) return mime;
+    if (mime && !mime.startsWith('image/') && !SOUND.test(mime)) return mime;
   }
   if (/tts|embedding|decision|live/.test(p.model)) return p.model;
   return null;
@@ -84,6 +89,8 @@ function toInput(contents: unknown): Json[] {
         flush();
         const r = part.functionResponse;
         items.push({ type: 'function_call_output', call_id: r.id ?? r.name, output: JSON.stringify(r.response?.output ?? r.response ?? {}) });
+      } else if (part.inlineData && SOUND.test(part.inlineData.mimeType ?? '')) {
+        message.push({ type: 'input_audio', audio_url: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}` });
       } else if (part.inlineData) {
         message.push({ type: 'input_image', image_url: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`, detail: 'auto' });
       } else if (part.text && !part.thought) {
@@ -103,7 +110,7 @@ export function buildRequest(p: GenerateContentParameters): Built {
   const config = p.config ?? {};
   const names = openaiModels();
   const fast = /lite/.test(p.model);
-  const model = fast ? names.fast : names.smart;
+  const model = hasSound(p) ? names.hear : fast ? names.fast : names.smart;
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // Only Luna runs without reasoning; the others start at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).

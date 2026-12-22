@@ -71,7 +71,7 @@ console.log(`${CLIPS.length} clips, ${work.length} calls`);
 const rows = await pool(work, 6, async ({ model, rep, c }) => {
   const input = { scope: { sessionEpoch: 'bench', instanceId: 'voice', itemId: c.id }, audioBase64: c.wav.toString('base64') };
   try {
-    const r = await systemOne(spokenVoiceKind.state(input), spokenVoiceKind.questions, { model, media: spokenVoiceKind.media(input), signal: AbortSignal.timeout(20000) });
+    const r = await systemOne(spokenVoiceKind.state(input), (model.startsWith("gpt-") ? spokenVoiceKind.openai.questions : spokenVoiceKind.questions), { model, media: spokenVoiceKind.media(input), signal: AbortSignal.timeout(20000) });
     const d = spokenVoiceKind.decide(input, r.answers, r.ms, r.model);
     return { model, rep, id: c.id, level: c.level, label: c.label, reading: d.reading, voice: d.voice, p: d.p, ms: r.ms, tokens: r.usage?.input_tokens,
       pass: d.voice === c.label, wrongVoice: d.voice === 'soft' || d.voice === 'loud', falseNone: c.label !== 'none' && d.voice === 'none',
