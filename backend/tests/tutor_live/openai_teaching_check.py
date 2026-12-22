@@ -51,7 +51,7 @@ def opening(task: str, key: str | None, facts: dict | None = None, pose: str = "
     state = {"task": {"task": task, "phase": "working", "demand": {"response": "speech" if key else "gesture", **(facts or {})},
                       "workspace": {"progression": "observer", **({"expectedAnswer": key} if key else {})}}}
     # The app's own words: poseTask in live-activity/runtime/contract.ts.
-    pose = pose or f'Say the task to the learner now, all of it, in its own words: "{task}" Those are your first words. Add nothing before or after them.'
+    pose = pose or f'Say the task to the learner now, all of it, in its own words: "{task}" Say it once, with nothing before or after it, in this turn only.'
     return ("screen", f"(For you only, never to be spoken. Where the student is right now: liveRuntime: {json.dumps(state)})\n"
                       f"The next task is on screen. {pose}")
 

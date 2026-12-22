@@ -73,7 +73,10 @@ def test_cards_shown_together_are_all_drawings_or_all_photographs(shelf):
 @pytest.mark.parametrize("things,said,words,ordered", [
     (["excavator", "hammer"], [], ["excavator", "hammer"], []),  # both drawn: nothing made
     (["kite", "digging machine"], ["excavator-photo"], ["kite", "excavator"], []),  # the shelf has it under another name
+    (["digging machine", "kite"], ["excavator-photo"], ["excavator", "kite"], []),
     (["kite", "horse"], ["none"], ["kite"], ["horse"]),
+    (["kite", "hammer"], ["none"], ["kite"], []),  # we have drawn a hammer, so no photograph of one is bought
+    (["hammer", "kite"], ["none"], ["kite"], ["hammer"]),  # unless the lesson is about hammers
 ])
 def test_a_lesson_looks_on_the_shelf_before_anything_is_made(shelf, monkeypatch, things, said, words, ordered):
     from app.api.endpoints import pictures as endpoint

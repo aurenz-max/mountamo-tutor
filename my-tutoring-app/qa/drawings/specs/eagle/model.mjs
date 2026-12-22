@@ -5,16 +5,6 @@ import { add, cross, unit } from '../../kit/solids.mjs';
 const TAU = 2 * Math.PI, R = Math.PI / 180, clamp = (t, a = 0, b = 1) => Math.max(a, Math.min(b, t)), mix = (a, b, t) => a + (b - a) * t, lerp = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 const ease = (t) => t * t * (3 - 2 * t);
 
-/** One feather: a long blade with a shaft, from `root` along `d`. `n` is its upper face, `bend` lifts its tip. */
-function feather(b, name, root, d, n, len, wide, { bend = 0, narrow = 0, rows = 14 } = {}) {
-  const s = unit(cross(n, d)), pts = [];
-  for (let i = 0; i < rows; i++) {
-    const t = 1 - (1 - i / (rows - 1)) ** 1.9, w = wide * (0.55 + 0.45 * ease(clamp(t * 3))) * (1 - narrow * ease(clamp((t - 0.35) / 0.4))) * Math.sqrt(1 - clamp((t - 0.8) / 0.202) ** 2), c = add(add(root, d, t * len), n, bend * len * t * t);
-    pts.push([-1, -0.5, 0, 0.5, 1].map(v => add(add(c, s, v * w), n, -0.1 * wide * v * v)));
-  }
-  b.sheet(name, pts);
-}
-
 function wing(b, t, side, dy) {
   const beat = Math.cos(TAU * t), push = Math.sin(TAU * t), fold = Math.max(0, -push) ** 1.2; // push > 0 on the way down
   const e1 = 12 + 40 * beat, e2 = e1 - 4 + 9 * push - 6 * fold, e3 = e1 - 8 + 24 * push - 10 * fold, a1 = 10 + 13 * fold - 6 * Math.max(0, push), a2 = -20 - 9 * fold, a3 = 6 + 22 * fold;
@@ -30,15 +20,15 @@ function wing(b, t, side, dy) {
   // Flight feathers: ten long ones on the hand that spread like fingers, then the broad ones along the arm.
   for (let i = 0; i < 10; i++) {
     const q = i / 9, o = add(W, d3, 0.17 * (0.15 + 0.85 * q)), a = mix(104, 12 + 14 * fold, q ** 0.85) * R, d = unit(add(d3.map(v => v * Math.cos(a)), c3, Math.sin(a)));
-    feather(b, 'primary', add(o, n3, -0.004 * i), d, n3, mix(0.34, 0.47, Math.sin(q * 2.4)) - 0.05 * q ** 4, 0.034, { bend: lift * (0.5 + q) + 0.03, narrow: 0.45 * clamp(q * 1.6) });
+    b.feather('primary', add(o, n3, -0.004 * i), d, n3, mix(0.34, 0.47, Math.sin(q * 2.4)) - 0.05 * q ** 4, 0.034, { bend: lift * (0.5 + q) + 0.03, narrow: 0.45 * clamp(q * 1.6) });
   }
   for (let i = 0; i < 13; i++) {
     const q = i / 12, o = add(E, d2, 0.3 * q), d = unit(add(lerp(c2, c3, 0.5 * clamp(q * 3 - 2)), d2, mix(-0.06, 0.12, q)));
-    feather(b, 'secondary', add(add(o, c2, 0.01), n2, 0.003 * (i % 2) - 0.002), d, n2, mix(0.3, 0.33, q), 0.026, { bend: lift * 0.5 - 0.05 });
+    b.feather('secondary', add(add(o, c2, 0.01), n2, 0.003 * (i % 2) - 0.002), d, n2, mix(0.3, 0.33, q), 0.026, { bend: lift * 0.5 - 0.05 });
   }
   for (let i = 0; i < 9; i++) {
     const q = i / 8, o = add(S, d1, 0.25 * mix(0.1, 1, q)), d = unit(add(c1, d2, mix(-0.1, -0.02, q)));
-    feather(b, 'secondary', add(o, n1, 0.003 * (i % 2)), d, n1, mix(0.24, 0.3, q), 0.028, { bend: -0.06 });
+    b.feather('secondary', add(o, n1, 0.003 * (i % 2)), d, n1, mix(0.24, 0.3, q), 0.028, { bend: -0.06 });
   }
   // Rows of short feathers cover their roots, above and below.
   for (const [row, len, at, high] of [[0, 0.15, 0.03, 0.011], [1, 0.11, 0.004, 0.0165], [2, 0.075, -0.018, 0.02]]) for (const face of [1, -1]) {
@@ -46,7 +36,7 @@ function wing(b, t, side, dy) {
     for (let i = 0; i < many; i++) {
       const s = ((i + (row % 2) * 0.5) / many) * 0.72, [P, d, n, c, l] = s < 0.25 ? [S, d1, n1, c1, s] : s < 0.55 ? [E, d2, n2, c2, s - 0.25] : [W, d3, n3, lerp(c2, c3, clamp((s - 0.53) / 0.06)), s - 0.55], tip = clamp((s - 0.55) / 0.17);
       const blend = clamp((s - 0.5) / 0.1), slope = unit(add(c, d, 0.15 + 0.5 * tip));
-      feather(b, face > 0 ? 'covert' : 'lining', add(add(add(P, d, l), c, at * (1 - 0.6 * tip)), n, face * (high * (1 - 0.35 * tip) - 0.0015 * (i % 2))), slope, over(n, face), len * (1 - 0.25 * blend * (1 - tip)) * (1 + 0.25 * tip), 0.03 - row * 0.004, { bend: -0.08 - row * 0.05, rows: 7 });
+      b.feather(face > 0 ? 'covert' : 'lining', add(add(add(P, d, l), c, at * (1 - 0.6 * tip)), n, face * (high * (1 - 0.35 * tip) - 0.0015 * (i % 2))), slope, over(n, face), len * (1 - 0.25 * blend * (1 - tip)) * (1 + 0.25 * tip), 0.03 - row * 0.004, { bend: -0.08 - row * 0.05, rows: 7 });
     }
   }
 }
@@ -69,7 +59,7 @@ export function build(t = 0) {
     wing(b, t, s, dy);
   }
   const tilt = 0.12 * Math.sin(TAU * t - 0.5);
-  for (let i = 0; i < 12; i++) { const q = (i - 5.5) / 5.5, a = q * 21 * R; feather(b, 'tail', [0.27, 0.014 + dy - 0.004 * Math.abs(q) - 0.002 * (i % 2), q * 0.032], unit([Math.cos(a), -0.02 + tilt * 0.6 - 0.05 * Math.abs(q), Math.sin(a)]), unit([-tilt * 0.5, 1, 0]), 0.29 - 0.02 * q * q, 0.032, { bend: tilt * 0.4 }); }
+  for (let i = 0; i < 12; i++) { const q = (i - 5.5) / 5.5, a = q * 21 * R; b.feather('tail', [0.27, 0.014 + dy - 0.004 * Math.abs(q) - 0.002 * (i % 2), q * 0.032], unit([Math.cos(a), -0.02 + tilt * 0.6 - 0.05 * Math.abs(q), Math.sin(a)]), unit([-tilt * 0.5, 1, 0]), 0.29 - 0.02 * q * q, 0.032, { bend: tilt * 0.4 }); }
   return b;
 }
 

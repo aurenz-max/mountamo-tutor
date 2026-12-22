@@ -1,0 +1,25 @@
+{
+ "id": "sheep",
+ "kind": "animal",
+ "words": [
+  "sheep"
+ ],
+ "emoji": [
+  "🐑"
+ ],
+ "subject": "a woolly sheep with a black face and black legs, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has a thick woolly coat, and it says baa",
+  "stand_in": "🐑"
+ },
+ "about": "A Suffolk sheep in full wool. Its face and legs have short black hair and no wool.",
+ "shows": [
+  "farm animals",
+  "mammals",
+  "four legs",
+  "where wool comes from",
+  "how animals move"
+ ],
+ "moves": "It walks on the spot, one leg at a time."
+}

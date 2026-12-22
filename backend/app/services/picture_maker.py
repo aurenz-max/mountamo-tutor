@@ -13,7 +13,6 @@ import hashlib
 import io
 import json
 import logging
-import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -23,7 +22,8 @@ import numpy as np
 from PIL import Image
 
 from .openai_text import BASE_URL, OpenAIError, RETRIES, _can_retry, _failure
-from .picture_library import COMMON_WORDS, PictureLibrary, picture_library, plain_emoji, plain_word, write_whole
+from .picture_cloud import PictureCloud, picture_cloud
+from .picture_library import COMMON_WORDS, PictureLibrary, index_lock, picture_library, plain_emoji, plain_word, read_index, write_whole
 
 logger = logging.getLogger(__name__)
 
@@ -243,16 +243,8 @@ def words_of(spec: Dict[str, Any]) -> Dict[str, Any]:
     return {k: spec[k] for k in ("id", "words", "emoji", "subject", "two_meanings", "lesson") if k in spec}
 
 
-def read_index(folder: Path) -> Dict[str, Any]:
-    path = folder / "index.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"pictures": []}
-
-
-_keeping = threading.Lock()
-
-
 def keep(folder: Path, spec: Dict[str, Any], forms: Dict[str, Image.Image], named: str) -> None:
-    with _keeping:  # two orders that finish together must not lose each other's picture
+    with index_lock:
         _keep(folder, spec, forms, named)
 
 
@@ -444,8 +436,8 @@ ASK_AGAIN_DAYS = 7
 class Workshop:
     """Makes what lessons ask for and the library lacks, each word once at a time and under a daily limit."""
 
-    def __init__(self, library: PictureLibrary = picture_library):
-        self.library = library
+    def __init__(self, library: PictureLibrary = picture_library, cloud: PictureCloud = picture_cloud):
+        self.library, self.cloud = library, cloud
         self.making: Dict[str, "asyncio.Task[None]"] = {}
 
     @staticmethod
@@ -454,8 +446,9 @@ class Workshop:
         return settings.OPENAI_API_KEY, settings.LUMINA_PICTURES_DAILY_USD
 
     def left_today(self) -> float:
-        spent = self.library.state().get("spent", {}).get(_today(), 0.0)
-        return self._settings()[1] - spent
+        """The larger of what this computer and the shared record say was spent, because either may have missed the other."""
+        here = self.library.state().get("spent", {}).get(_today(), 0.0)
+        return self._settings()[1] - max(here, self.cloud.spent(_today()))
 
     def order(self, wants: Sequence[Dict[str, Any]]) -> List[str]:
         """Starts making a picture for each word that may have one. Returns the words now being made. Must run on the event loop."""
@@ -477,7 +470,14 @@ class Workshop:
     async def _make(self, key: str, wants: List[Dict[str, Any]]) -> None:
         maker = Maker(key)
         no: List[str] = []
+        had = {w["word"]: len(self.library.all_of(w["word"], w["emoji"])) for w in wants}
         try:
+            # Another computer may have made it already, or spent the day's money.
+            if self.cloud.sync():
+                refused = self.library.state().get("refused", {})
+                wants = [w for w in wants if len(self.library.all_of(w["word"], w["emoji"])) == had[w["word"]] and refused.get(w["word"], "") < _today(-ASK_AGAIN_DAYS)]
+                if not wants or self.left_today() <= 0.05:
+                    return
             specs, no = await write_specs(maker, wants, self.library)
             left = await Batch(maker, self.library.made, self.left_today()).make(specs)
             if maker.usd < self.left_today():  # not for want of money
@@ -492,9 +492,12 @@ class Workshop:
                 spent[_today()] = round(spent.get(_today(), 0.0) + maker.usd, 4)
                 state.setdefault("refused", {}).update({plain_word(w): _today() for w in no})
             self.library.remember(note)
-            for w in wants:
-                self.making.pop(w["word"], None)
-            logger.info("[pictures] $%.3f for %s", maker.usd, ", ".join(w["word"] for w in wants))
+            self.cloud.note_order(_today(), maker.usd, [plain_word(w) for w in no])
+            if maker.usd:
+                self.cloud.sync()
+            for word in had:
+                self.making.pop(word, None)
+            logger.info("[pictures] $%.3f for %s", maker.usd, ", ".join(w["word"] for w in wants) or "nothing: already made elsewhere")
 
     async def wait(self, words: Sequence[str], seconds: float) -> None:
         tasks = {self.making[plain_word(w)] for w in words if plain_word(w) in self.making}
@@ -523,6 +526,7 @@ class Workshop:
             await maker.http.aclose()
             if maker.usd:
                 self.library.remember(lambda s: s.setdefault("spent", {}).update({_today(): round(s["spent"].get(_today(), 0.0) + maker.usd, 4)}))
+                await asyncio.to_thread(self.cloud.note_order, _today(), maker.usd, [])
 
 
 def _today(days: int = 0) -> str:
