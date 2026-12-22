@@ -4,7 +4,9 @@ import type { Question } from './typesafeClient';
 import { withDataScope } from '../../aiProvider/dataScope';
 import { runObservation } from '../../typesafe/observationKinds';
 import { decideDialogue, assignmentOutcomeKind } from '../../typesafe/observeDialogue';
-import { isSilentWav } from '../../typesafe/hearWordBlind';
+import { evenWav, hearBlind, isSilentWav } from '../../typesafe/hearWordBlind';
+import { observeSpokenHear } from '../../typesafe/observeSpokenHear';
+import { blindLetterCandidates, blindWordCandidates } from '../../typesafe/blindWordCandidates';
 
 vi.mock('../../spend/spendMeter', async load => ({ ...await load<object>(), assertBudget: () => {}, recordCall: () => {} }));
 
@@ -66,4 +68,52 @@ describe('the dialogue observer on OpenAI', () => {
 it('a silent clip is known before any call', () => {
   const wav = (v: number) => { const b = Buffer.alloc(64); b.write('RIFF'); b.write('WAVEfmt ', 8); b.write('data', 36); b.writeInt16LE(v, 50); return b.toString('base64'); };
   expect([isSilentWav(wav(0)), isSilentWav(wav(60)), isSilentWav(wav(900)), isSilentWav('AAAA')]).toEqual([true, true, false, false]);
+});
+
+/** `quiet` silence, then `loud` samples at `v`, then silence: 16 kHz mono 16-bit. */
+const tone = (v: number, quiet = 16000, loud = 1600) => { const n = quiet * 2 + loud, b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF'); b.writeUInt32LE(b.length - 8, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(16000, 24); b.writeUInt32LE(32000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = quiet; i < quiet + loud; i++) b.writeInt16LE(i % 2 ? v : -v, 44 + i * 2);
+  return b.toString('base64'); };
+const picks = (pick1: string, p1: number, pick2 = 'said_something_else', p2 = .05) => written({ pick1, p1, pick2, p2 });
+const letterItem = (l: string) => ({ scope: { sessionEpoch: 's', instanceId: 'i', itemId: 'x', revision: 1 }, hear: { answers: [l.repeat(3)], letterSound: l },
+  misses: [{ id: 'other_sound', pattern: 'another sound' }, { id: 'letter_name', pattern: 'its name' }], audioBase64: tone(900) }) as any;
+
+describe('one letter sound on OpenAI', () => {
+  it('asks for two picks from a list that does not show which letter is on the screen', async () => {
+    answerWith(picks('sound_m', .9));
+    for (const l of ['m', 's', 't']) await hearBlind(blindLetterCandidates(l, 'sound'), tone(900), 'A child spoke.', undefined, 'gpt-6.3-astra');
+    expect(Object.keys(sent[0].body.text.format.schema.properties)).toEqual(['pick1', 'p1', 'pick2', 'p2']);
+    const asked = sent.map(s => s.body.input[0].content[0].text);
+    expect(new Set(asked).size).toBe(1);
+    expect(asked[0]).toContain('sound_m_with_vowel');
+  });
+
+  it('a word item still gets a number for every option', async () => {
+    answerWith(written({ which: { o0: 1 } }));
+    await hearBlind(blindWordCandidates('cat'), tone(900), 'A child spoke.', undefined, 'gpt-6.3-astra');
+    expect(sent[0].body.text.format.schema.required).toEqual(['which']);
+  });
+
+  it.each([
+    ['the right sound', 'sound_n', .9, { accepted: true, reading: 'correct', miss: null }],
+    ['a clearly different sound', 'sound_t', .9, { accepted: true, reading: 'other_sound', miss: 'other_sound' }],
+    ['m for n, which it mixes up', 'sound_m', .95, { accepted: false, miss: null }],
+    ['another letter with a vowel', 'sound_v_with_vowel', .9, { accepted: true, reading: 'other_sound', miss: 'other_sound' }],
+    ['a pick that is not on the list', 'nnn', .9, { accepted: false, heard: 'said_something_else', miss: null }],
+    ['an unsure pick', 'sound_t', .4, { accepted: false, miss: null }],
+  ])('on an n item, %s', async (_n, pick, p, want) => {
+    vi.stubEnv('LUMINA_LEARNER_AI', 'openai'); vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
+    answerWith(picks(pick, p));
+    expect(await withDataScope('learner', () => observeSpokenHear(letterItem('n')))).toMatchObject(want);
+  });
+});
+
+it('a clip is raised to an even loudness and loses its silent edges; anything else is left alone', () => {
+  const out = Buffer.from(evenWav(tone(900)), 'base64');
+  expect(out.length).toBe(44 + (1600 + 8000) * 2);
+  expect(out.readUInt32LE(40)).toBe(out.length - 44);
+  expect(Math.abs(out.readInt16LE(44 + 4000 * 2))).toBeCloseTo(.7 * 32767, -1);
+  expect([evenWav('AAAA'), evenWav(tone(0))]).toEqual(['AAAA', tone(0)]);
 });

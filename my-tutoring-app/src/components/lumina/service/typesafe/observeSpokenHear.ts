@@ -1,6 +1,6 @@
 import 'server-only';
 import { hearBlind } from './hearWordBlind';
-import { hearCandidates } from './blindWordCandidates';
+import { heardAlike, hearCandidates } from './blindWordCandidates';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_GATE, missOfHearing, type SpokenHearDecision, type SpokenHearRequest }
   from '../../components/live-activity/runtime/spokenHearContract';
 
@@ -11,9 +11,10 @@ export async function observeSpokenHear(input: SpokenHearRequest, signal?: Abort
   const { candidates, setting } = options;
   const h = await hearBlind(candidates, input.audioBase64, setting, signal);
   if (h.error || !h.heard || h.p === null) return abstainSpokenHear(h.error ? `unavailable: ${h.error}` : 'no pick', h.ms);
-  const accepted = h.p >= HEAR_GATE;
+  const alike = candidates.some(c => c.reading === 'correct' && heardAlike(c.key, h.heard!));
+  const accepted = h.p >= HEAR_GATE && !alike;
   const miss = accepted ? missOfHearing(h.reading, h.heard, input.misses) : null;
   const said = candidates.find(c => c.key === h.heard)?.says ?? h.heard;
   return { miss, reading: h.reading, p: h.p, accepted, heard: h.heard, top: h.top, ms: h.ms, model: DECISIONS_HEAR_MODEL,
-    reason: `Heard "${h.heard}" (${h.p.toFixed(2)}): ${said} Read as ${h.reading}${accepted ? '' : `, below the ${HEAR_GATE} gate`}.` };
+    reason: `Heard "${h.heard}" (${h.p.toFixed(2)}): ${said} Read as ${h.reading}${accepted ? '' : alike ? ', which a clip cannot tell from the right sound' : `, below the ${HEAR_GATE} gate`}.` };
 }
