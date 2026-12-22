@@ -186,9 +186,10 @@ def test_a_quiet_tool_answer_ends_the_turn_and_later_updates_are_notes():
         await s.send_tool_response(function_responses=[reply(will_continue=True)])
         assert seen(s) == ["turn_complete"]
         await s.send_tool_response(function_responses=[reply(will_continue=True)])
-        assert [e["item"].get("role") or e["item"]["type"] for e in ws.sent if "item" in e] == ["user", "function_call_output", "system"]
         assert ws.kinds().count("response.create") == 1
         assert seen(s) == []
+        await s.send_realtime_input(text="go on")
+        assert [e["item"].get("role") or e["item"]["type"] for e in ws.sent if "item" in e] == ["user", "function_call_output", "system", "user"]
     run(go)
 
 
@@ -288,8 +289,10 @@ def config(**kw):
                                    speech_config=types.SpeechConfig(language_code="en-US"), **kw)
 
 
-def test_session_config():
+def test_session_config(monkeypatch):
     manual = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True))
+    assert openai_live.session_config(config(realtime_input_config=manual))["audio"]["input"]["turn_detection"]["type"] == "semantic_vad"
+    monkeypatch.setattr(openai_live.settings, "LUMINA_OPENAI_TURNS", "app")
     c = openai_live.session_config(config(realtime_input_config=manual, tools=[runtime_tool({"teachingMoves": True})]))
     assert c["audio"]["input"]["turn_detection"] is None and c["instructions"].startswith("You are the tutor.")
     move = next(t for t in c["tools"] if t["name"] == "compose_move")["parameters"]
@@ -343,7 +346,7 @@ def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
     thread.start()
     ready.wait(5)
     monkeypatch.setattr(openai_live, "URL", f"ws://127.0.0.1:{box['port']}/?model=")
-    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k").items():
+    for k, v in dict(LUMINA_LIVE_PROVIDER="openai", LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k", LUMINA_OPENAI_TURNS="app").items():
         monkeypatch.setattr(openai_live.settings, k, v)
     monkeypatch.setattr(auth, "verify_id_token", lambda *a, **k: {"uid": "u1"})
     app = FastAPI()
@@ -439,3 +442,156 @@ def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
         assert seen(s) == ["audio", "tutor:Okay, got it.", "call:observe_runtime"]
     for scenario in (followed, alone, before_a_tool):
         run(scenario)
+
+
+def held(ws):
+    """The characters OpenAI still has: everything created and not deleted."""
+    items = {}
+    for e in ws.sent:
+        if e["type"] == "conversation.item.create":
+            items[e["item"]["id"]] = json.dumps(e["item"])
+        elif e["type"] == "conversation.item.delete":
+            items.pop(e["item_id"], None)
+    return items
+
+
+def test_a_busy_lesson_does_not_grow_the_conversation():
+    """The session of 2026-12-22: 150 screen updates and 48 long messages in six minutes, until each request was over the limit."""
+    def screen(n):
+        return types.FunctionResponse(id="c1", name="observe_runtime", response={"liveRuntime": f"screen {n} " + "x" * 9000}, scheduling="SILENT")
+
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created("r0"), {**call(i="r0"), "item": {**call()["item"], "id": "f1"}})
+        await s.send_tool_response(function_responses=[screen(0)])
+        await server(done("r0"))
+        largest = 0
+        for n in range(1, 49):
+            for k in range(3):
+                await s.send_tool_response(function_responses=[screen(f"{n}-{k}")])
+            await s.send_realtime_input(text=f"[PRIMITIVE SWITCH] activity {n} " + "y" * 6700)
+            largest = max(largest, sum(map(len, held(ws).values())))
+            await server(created(f"r{n}"), words("Go!", f"r{n}"), done(f"r{n}"))
+        assert largest < 3.5 * openai_live.CONTEXT_MAX
+        left = " ".join(held(ws).values())
+        assert "screen 48-2 " in left and "activity 48 " in left
+        assert left.count("Update from") == 1 and '"call_id": "c1"' not in left
+        # A long time in one activity: its description stays while the talk around it goes.
+        for n in range(400):
+            await s.send_realtime_input(text=f"note {n} " + "z" * 300)
+            await server(created(f"t{n}"), done(f"t{n}"))
+        left = " ".join(held(ws).values())
+        assert "screen 48-2 " in left and "activity 48 " in left and "note 399 " in left and "note 0 " not in left
+    run(go)
+
+
+def refused(i="r1", wait="10ms"):
+    return {"type": "response.done", "response": {"id": i, "status": "failed", "status_details": {"error": {
+        "code": "rate_limit_exceeded", "message": f"Rate limit reached: Limit 200000, Used 182910, Requested 42981. Please try again in {wait}."}}}}
+
+
+def test_a_refused_reply_is_asked_for_again_and_the_turn_stays_open(monkeypatch):
+    monkeypatch.setattr(openai_live, "RETRY_WAIT_S", (0.01, 0.02))
+
+    async def go(s, ws, server):
+        await speak(s)
+        await server({"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("five"), created(), refused())
+        assert seen(s) == ["child:five"]
+        await asyncio.sleep(0.05)
+        assert ws.kinds().count("response.create") == 2
+        await server(created("r2"), words("Yes!", "r2"), done("r2"))
+        assert seen(s)[:2] == ["tutor:Yes!", "turn_complete"] and s.refusals == 0
+
+    async def spoken_over(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created(), refused())
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await asyncio.sleep(0.05)
+        assert seen(s) == ["interrupted"] and ws.kinds().count("response.create") == 1
+
+    async def never(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        for n in range(openai_live.REPLY_RETRIES + 1):
+            await server(created(f"r{n}"), refused(f"r{n}"))
+            await asyncio.sleep(0.05)
+        assert seen(s) == ["ConnectionError"]
+    for scenario in (go, spoken_over, never):
+        run(scenario)
+
+
+def test_a_bump_is_not_answered_and_does_not_cost_the_child_their_answer():
+    async def bump(s):
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await s.send_realtime_input(audio=BLOB)
+        await s.send_realtime_input(activity_end=types.ActivityEnd(), blip=True)
+
+    async def alone(s, ws, server):
+        await bump(s)
+        assert ws.kinds()[-1] == "input_audio_buffer.clear" and seen(s) == ["turn_complete"]
+
+    async def while_the_tutor_thinks(s, ws, server):
+        await speak(s)
+        await server({"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("five"), created())
+        await bump(s)
+        await server(done(status="cancelled"))
+        assert ws.kinds().count("response.create") == 2 and ws.kinds().count("input_audio_buffer.commit") == 1
+        await server(created("r2"), audio("r2"), words("Yes!", "r2"), done("r2"))
+        assert seen(s)[:5] == ["child:five", "interrupted", "audio", "tutor:Yes!", "turn_complete"]
+    run(alone)
+    run(while_the_tutor_thinks)
+
+
+def test_a_turn_starts_with_the_sound_just_before_it():
+    async def go(s, ws, server):
+        for n in range(20):
+            await s.send_realtime_input(audio=types.Blob(data=bytes([n, 0]) * 1360, mime_type="audio/pcm;rate=16000"))  # 85 ms
+        assert ws.sent == []
+        await speak(s)
+        assert ws.kinds() == ["input_audio_buffer.clear", "input_audio_buffer.append", "input_audio_buffer.append", "input_audio_buffer.commit", "response.create"]
+        assert abs(len(base64.b64decode(ws.sent[1]["audio"])) / 48 - 340) < 2
+    run(go)
+
+
+def test_openai_can_be_given_the_turns(monkeypatch):
+    manual = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True))
+    for kind in ("semantic_vad", "server_vad"):
+        monkeypatch.setattr(openai_live.settings, "LUMINA_OPENAI_TURNS", kind)
+        assert openai_live.session_config(config(realtime_input_config=manual))["audio"]["input"]["turn_detection"]["type"] == kind
+
+    async def go(s, ws, server):
+        await speak(s)
+        await s.send_realtime_input(audio=BLOB)
+        assert ws.kinds() == ["input_audio_buffer.append"] * 2
+    run(go, manual=False)
+
+
+def test_with_openais_turns_the_app_still_steers():
+    started, stopped = ({"type": f"input_audio_buffer.speech_{k}", **t} for k, t in (("started", {"audio_start_ms": 1000}), ("stopped", {"audio_end_ms": 2500})))
+
+    async def cue_while_the_child_talks(s, ws, server):
+        await server(started)
+        await s.send_realtime_input(text="[NEXT_ITEM] ask the next one")
+        assert "response.create" not in ws.kinds()
+        await server(stopped, {"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("five"), created(), words("Yes!"), done())
+        assert seen(s)[:3] == ["child:five", "tutor:Yes!", "turn_complete"] and s.items["u1"][0] == 15
+        await s.send_realtime_input(text="another")
+        assert ws.kinds()[-1] == "response.create"
+
+    async def by_hand(s, ws, server):
+        await s.hold_turns(True)
+        await s.send_realtime_input(audio=BLOB)
+        assert ws.kinds() == ["input_audio_buffer.clear"]
+        await s.hold_turns(False)
+        await s.send_realtime_input(audio=BLOB)
+        assert ws.kinds()[-1] == "input_audio_buffer.append"
+
+    async def screen_changes(s, ws, server):
+        s.answered.add("c1")
+        for _ in range(3):
+            await s.send_tool_response(function_responses=[reply(will_continue=True)])
+        assert ws.sent == []
+        await server(started)
+        await s.send_tool_response(function_responses=[reply(will_continue=True)])
+        assert ws.kinds() == ["conversation.item.create", "conversation.item.delete", "conversation.item.create"]
+    for scenario in (cue_while_the_child_talks, by_hand, screen_changes):
+        run(scenario, manual=False)

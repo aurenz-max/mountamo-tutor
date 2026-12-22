@@ -74,6 +74,14 @@ export function observeVoiceFloor(
   };
 }
 
+/** A steady sound held a turn open: it is the room now, so its level replaces what was learned before it started. */
+export function learnSteadyFloor(state: VoiceCalibrationState, level: number, tutorAudible: boolean): VoiceCalibrationState {
+  const samples = Array<number>(VOICE_CALIBRATION_MIN_SAMPLES * 2).fill(Math.min(1, level));
+  return tutorAudible
+    ? { ...state, echoSamples: samples, echoFloor: samples[0] }
+    : { ...state, ambientSamples: samples, ambientFloor: samples[0] };
+}
+
 const clamp = (value: number) => Math.min(MAX_OPEN_BAR, Math.max(MIN_OPEN_BAR, value));
 
 export function deriveVoiceThresholds(
