@@ -103,7 +103,7 @@ async def main():
     try:
         async with websockets.connect(openai_live.URL + settings.LUMINA_OPENAI_LIVE_MODEL, max_size=None,
                                       additional_headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}) as ws:
-            started: dict = {}
+            started: list = []
             sound = bytearray()
 
             async def until(kind: str) -> dict:
@@ -112,8 +112,7 @@ async def main():
                     if e["type"] == "error":
                         raise RuntimeError(e["error"].get("message"))
                     if e["type"] == "response.output_item.added":
-                        started.clear()
-                        started.update(e["item"])
+                        started.append(e["item"].get("phase"))
                     if e["type"] == "response.output_audio.delta":
                         sound.extend(base64.b64decode(e["delta"]))
                     if e["type"] == kind:
@@ -128,6 +127,7 @@ async def main():
                 print(f"\n== {name}: child says {says!r}\n   want: {want}")
                 for n in range(args.repeat):
                     sound.clear()
+                    started.clear()
                     await ws.send(json.dumps({"type": "response.create", "response": {
                         "conversation": "none", "output_modalities": mode, "instructions": told[name.startswith("robot")],
                         "input": [*(item(*m) for m in before), *heard]}}))
@@ -135,7 +135,7 @@ async def main():
                     counter._count(r.get("usage") or {})
                     # A "commentary" item is a lead-in the model speaks before its answer.
                     said = [f"[{i.get('phase') or i['type']}] " + "".join(c.get("text") or c.get("transcript") or "" for c in i.get("content") or []) for i in r["output"]]
-                    print("   tutor:", " ".join(said).replace("\n", " ") or r["status"], f"(phase known at start: {started.get('phase')})",
+                    print("   tutor:", " ".join(said).replace("\n", " ") or r["status"], f"(phase known at start: {started})",
                           f"{len(sound) / 2 / openai_live.OUT_RATE:.1f}s of sound" if sound else "")
                     if sound:
                         with wave.open(str(OUT / f"teach-reply-{name}-{n + 1}.wav"), "wb") as w:
