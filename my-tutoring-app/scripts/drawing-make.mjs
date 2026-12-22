@@ -1,0 +1,74 @@
+// Draws the picture library's SVGs from their specs, with no model call. How to write one: .claude/skills/draw-picture/SKILL.md
+//   node scripts/drawing-make.mjs excavator hammer     look: writes qa/drawings/previews/<id>.svg and .png (and -moving.svg)
+//   node scripts/drawing-make.mjs excavator --keep     ...and puts it in the library (backend/assets/pictures-drawn)
+//   node scripts/drawing-make.mjs --all --keep         every spec
+//   node scripts/drawing-make.mjs --list               what is in the library, as one table
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { Resvg } from '@resvg/resvg-js';
+import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
+
+const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
+const library = resolve(root, '../backend/assets/pictures-drawn'), indexFile = resolve(library, 'index.json');
+const args = process.argv.slice(2), keep = args.includes('--keep');
+const index = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : { pictures: [] };
+
+if (args.includes('--list')) {
+  for (const p of index.pictures) console.log(`${p.id.padEnd(16)} ${p.kind.padEnd(9)} ${p.words.join(', ')}${p.moves ? '  (moves)' : ''}\n${' '.repeat(17)}${p.subject}`);
+  process.exit(0);
+}
+
+/** Zipped size limit. A page may show several at once. */
+const MAX_KB = 180;
+
+/** What keeps a drawing out of the library. */
+export function problems(spec, svg) {
+  const out = [];
+  for (const k of ['id', 'kind', 'subject', 'about']) if (typeof spec[k] !== 'string' || !spec[k].trim()) out.push(`spec.json has no ${k}`);
+  for (const k of ['words', 'shows']) if (!Array.isArray(spec[k]) || !spec[k].length) out.push(`spec.json has no ${k}`);
+  if (/<script|<image|<foreignObject|\son\w+=|(?:href|src)=|url\((?!#)/i.test(svg)) out.push('the SVG may hold only its own shapes: no script, picture or link');
+  if (/NaN|Infinity|undefined|null/.test(svg)) out.push('a number in the SVG is broken');
+  const kb = gzipSync(svg).length / 1024;
+  if (kb > MAX_KB) out.push(`${Math.round(kb)} KB zipped, over ${MAX_KB}: leave out small pieces`);
+  return out;
+}
+
+const ids = args.includes('--all') ? readdirSync(specs) : args.filter(a => !a.startsWith('--'));
+if (!ids.length) throw new Error('give spec ids, or --all');
+mkdirSync(previews, { recursive: true });
+let failed = 0;
+for (const id of ids) {
+  const t = Date.now(), spec = JSON.parse(readFileSync(resolve(specs, id, 'spec.json'), 'utf8'));
+  const { build, view, motion } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
+  const model = build(), drawn = drawSvg(model, camera(view), { motion, title: undefined });
+  const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
+  writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
+  if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving);
+  writeFileSync(resolve(previews, `${id}.png`), new Resvg(drawn.svg, { background: '#1e293b', fitTo: { mode: 'width', value: 1200 } }).render().asPng());
+  const bad = problems({ ...spec, id: spec.id === id ? id : '' }, drawn.moving || drawn.svg);
+  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model.solids.length} pieces, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
+  if (bad.length) { failed++; continue; }
+  if (!keep) continue;
+  mkdirSync(library, { recursive: true });
+  const forms = {};
+  for (const [form, svg] of [['drawing', drawn.svg], ['moving', drawn.moving]]) {
+    if (!svg) continue;
+    const file = `${createHash('sha256').update(svg).digest('hex').slice(0, 16)}.svg`;
+    writeFileSync(resolve(library, file), svg);
+    forms[form] = { file, width: drawn.width, height: drawn.height };
+  }
+  const { words, emoji = [], two_meanings, subject, about, kind, shows, moves } = spec, old = index.pictures.find(p => p.id === id);
+  index.pictures = [...index.pictures.filter(p => p.id !== id), {
+    id, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, about, kind, shows, parts, ...(drawn.moving && moves ? { moves } : {}), forms,
+    ...(old?.named && old.forms.drawing.file === forms.drawing.file ? { named: old.named } : {}), source: { kind: 'drawn', spec: `my-tutoring-app/qa/drawings/specs/${id}` },
+  }].sort((a, b) => (a.id < b.id ? -1 : 1));
+  writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
+}
+if (keep) {
+  const used = new Set(index.pictures.flatMap(p => Object.values(p.forms).map(f => f.file)));
+  for (const f of readdirSync(library)) if (f.endsWith('.svg') && !used.has(f)) rmSync(resolve(library, f));
+}
+process.exit(failed ? 1 : 0);

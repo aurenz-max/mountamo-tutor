@@ -1,0 +1,63 @@
+---
+name: draw-picture
+description: >-
+  Draw a picture for Lumina's picture library as SVG, offline and with no image model: build the thing as a small 3D model
+  from its real measurements, let the kit work out perspective, light, shadows and glass, look at it, fix it, and put it in
+  the catalog that lessons search. Also draws the moving form (an excavator's arm lifts) as an SVG that animates by itself.
+  Use to add a drawing, fix or restyle one, make one move, or fill gaps from the words lessons asked for. Not for photos
+  (backend/scripts/make_pictures.py) or for a canvas a child works (/canvas-primitive).
+---
+
+# Draw a picture
+
+Free, apart from the last check (under 0.1 cents a drawing). Chris asked for this look on 2026-12-22: architectural, with
+real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
+
+| Piece | Path |
+|---|---|
+| One drawing | `my-tutoring-app/qa/drawings/specs/<id>/` (`model.mjs`, `spec.json`) |
+| Solid pieces, materials, light, SVG writer | `my-tutoring-app/qa/drawings/kit/` |
+| Draw, check and keep | `my-tutoring-app/scripts/drawing-make.mjs` |
+| The library | `backend/assets/pictures-drawn/` (`index.json` and the SVGs; written by the script only) |
+| Search and choose | `backend/app/services/picture_choice.py`, `backend/scripts/find_pictures.py` |
+
+## Steps
+
+1. **See if it is there.** `python scripts/find_pictures.py <words>` from `backend/`. It covers photos too.
+2. **Get the facts.** Look up real dimensions and the parts someone who loves the thing would check. Build in metres at true
+   proportions. This is what keeps a drawing from looking generic.
+3. **Write `model.mjs`.** Export `view` (camera) and `build()`, which returns a `Model`. x runs left to right, y is up, z
+   comes toward the child. A vehicle faces left. Show a front quarter from a little above. Copy the nearest existing spec.
+4. **Look.** `node scripts/drawing-make.mjs <id>`, then open `qa/drawings/previews/<id>.png`. Compare it with what you know of
+   the real thing, part by part, and fix it. Three or four rounds is normal.
+5. **Write `spec.json`.** `words` are what the picture truly is: exact lookup uses them, so a locomotive is not a "freight
+   train". `subject`, `about` and `shows` are what the search and the choosing model read.
+6. **Keep it.** `node scripts/drawing-make.mjs <id> --keep`.
+7. **Have it named blind.** `python scripts/check_drawings.py` shows the drawing to a model that is not told the word. A wrong
+   name means redraw. Its "look at" remarks are hints: it is often wrong about parts, so check each against the real thing.
+8. **See it small.** On a card it is about 200 px wide. It has to read at once for a 3-year-old.
+
+## The kit
+
+- `ext` pushes a flat outline along an axis; `round` rounds its corners; `bevel` cuts the rims. Always bevel metal and paint:
+  the lit edge is most of what makes it look solid.
+- `box`, `rod`, `ball`, `lathe` (turned shapes: an apple, a cone), `hose`, and `paint` for seams, vents, stripes and wear.
+- `part(name, fn)` names what a canvas can recolour, hide or point at. Use the real name ("boom", "bucket").
+- Materials are in `materials.mjs`. `crystal(colour)` is Lumina's glass, for shapes and counters. Real things keep their real
+  paint and metal. `dust` settles low on machines that work outdoors.
+- Pieces are painted far to near. The order is worked out from flat walls between pieces, so **do not let pieces run through each
+  other**: put a pin's heads on the plates, not a bar through them. Where one must sit in another, give it a `tag` and the
+  outer piece `over: '<tag>'`.
+- A black patch means the spot is inside another piece.
+
+## Movement
+
+Export `motion = { seconds, frames, build: (t) => Model }` with the same pieces at every `t`, ending where it began. Pieces may
+slide and turn in the side plane (x, y) only; they keep the light they were drawn with, so keep turns under about 20 degrees.
+The still drawing is the default everywhere. Use `moving` only when the motion is the lesson, never beside a question the child
+has to concentrate on. It holds still when the device asks for less motion.
+
+## Limits
+
+An SVG may hold only its own shapes (no script, link or picture) and at most 180 KB zipped. The kit suits built and turned
+things. Animals and people need another method, which has not been worked out: do not force them out of boxes.
