@@ -1,0 +1,24 @@
+{
+ "id": "ring",
+ "words": [
+  "ring",
+  "diamond ring"
+ ],
+ "emoji": [
+  "💍"
+ ],
+ "kind": "object",
+ "subject": "a gold ring with a sparkling blue stone",
+ "about": "A round gold band that fits a finger, with a cut stone on top.",
+ "shows": [
+  "jewellery",
+  "circle",
+  "letter R",
+  "rhymes with king"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "you wear it on your finger",
+  "stand_in": "💍"
+ }
+}

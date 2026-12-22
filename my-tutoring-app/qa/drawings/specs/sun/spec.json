@@ -1,0 +1,27 @@
+{
+ "id": "sun",
+ "words": [
+  "sun"
+ ],
+ "emoji": [
+  "☀️",
+  "🌞"
+ ],
+ "kind": "nature",
+ "subject": "the sun, a glowing gold ball with twelve rays",
+ "about": "A round hot ball of light with rays all round it.",
+ "shows": [
+  "sky",
+  "weather",
+  "day and night",
+  "letter S",
+  "short u",
+  "rhymes with run"
+ ],
+ "moves": "its rays turn slowly round it",
+ "lesson": {
+  "category": "nature",
+  "clue": "it shines in the sky and keeps us warm",
+  "stand_in": "☀️"
+ }
+}

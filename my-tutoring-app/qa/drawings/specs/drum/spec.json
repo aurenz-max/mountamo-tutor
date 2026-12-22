@@ -1,0 +1,25 @@
+{
+ "id": "drum",
+ "words": [
+  "drum"
+ ],
+ "emoji": [
+  "🥁"
+ ],
+ "kind": "instrument",
+ "subject": "a red marching drum with white cords and two wooden sticks",
+ "about": "A tight white skin over a red shell, with gold hoops and zigzag cords.",
+ "shows": [
+  "music",
+  "sounds",
+  "letter D",
+  "short u",
+  "cylinder"
+ ],
+ "moves": "two sticks play it, one after the other",
+ "lesson": {
+  "category": "instrument",
+  "clue": "you tap it with sticks to make a beat",
+  "stand_in": "🥁"
+ }
+}

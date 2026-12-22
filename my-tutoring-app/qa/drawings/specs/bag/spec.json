@@ -1,0 +1,26 @@
+{
+ "id": "bag",
+ "words": [
+  "bag",
+  "handbag"
+ ],
+ "emoji": [
+  "👜",
+  "🛍️"
+ ],
+ "kind": "object",
+ "subject": "a red bag with two tan handles and a front pocket",
+ "about": "A soft bag with handles, a pocket and a zip.",
+ "shows": [
+  "containers",
+  "carrying",
+  "letter B",
+  "short a",
+  "rhymes with tag"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "you carry your things in it",
+  "stand_in": "👜"
+ }
+}

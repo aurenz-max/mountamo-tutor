@@ -1,0 +1,25 @@
+{
+ "id": "cup",
+ "words": [
+  "cup",
+  "paper cup"
+ ],
+ "emoji": [
+  "🥤"
+ ],
+ "kind": "kitchen",
+ "subject": "a blue paper cup of orange juice with a striped straw",
+ "about": "A cup with no handle, wider at the top, with a rolled white rim.",
+ "shows": [
+  "drinks",
+  "party",
+  "containers",
+  "letter C",
+  "short u"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "you drink juice from it",
+  "stand_in": "🥤"
+ }
+}

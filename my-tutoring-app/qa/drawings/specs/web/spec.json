@@ -1,0 +1,25 @@
+{
+ "id": "web",
+ "words": [
+  "web",
+  "spider web"
+ ],
+ "emoji": [
+  "🕸️"
+ ],
+ "kind": "nature",
+ "subject": "a spider's web with drops of dew, hung between twigs",
+ "about": "Straight threads from the middle, crossed by rounds of sticky thread.",
+ "shows": [
+  "spiders",
+  "garden",
+  "letter W",
+  "short e"
+ ],
+ "moves": "it sways in the breeze",
+ "lesson": {
+  "category": "nature",
+  "clue": "a spider makes it from sticky thread",
+  "stand_in": "🕸️"
+ }
+}
