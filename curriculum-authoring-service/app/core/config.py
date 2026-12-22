@@ -36,10 +36,14 @@ class Settings(BaseSettings):
     FIREBASE_AUTH_DOMAIN: str = ""
 
     # Gemini AI Configuration
-    GEMINI_API_KEY: str
+    GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-flash-latest"
     GEMINI_TEMPERATURE: float = 0.7
     GEMINI_MAX_TOKENS: int = 2048
+
+    # OpenAI, for every call when LUMINA_CONTENT_AI=openai (services/genai_client.py)
+    OPENAI_API_KEY: str = Field(default="", repr=False)
+    LUMINA_CONTENT_AI: str = "gemini"
 
 
     # CORS Configuration

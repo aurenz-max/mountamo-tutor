@@ -18,7 +18,7 @@ import json
 import logging
 from typing import Any, Dict, List
 
-from google import genai
+from app.services.genai_client import ai_client
 from google.genai import types as genai_types
 
 from app.core.config import settings
@@ -64,7 +64,7 @@ def needs_summary(ss: Dict[str, Any]) -> bool:
 
 async def _summarize(items: List[Dict[str, str]]) -> Dict[str, str]:
     try:
-        resp = await genai.Client(api_key=settings.GEMINI_API_KEY).aio.models.generate_content(
+        resp = await ai_client().aio.models.generate_content(
             model=MODEL,
             contents=PROMPT.format(items=json.dumps(items, indent=1)),
             config=genai_types.GenerateContentConfig(
