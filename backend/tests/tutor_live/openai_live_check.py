@@ -118,7 +118,7 @@ async def session(name: str, file: str) -> float:
         response_modalities=["AUDIO"], speech_config=types.SpeechConfig(language_code="en-US"),
         system_instruction=types.Content(parts=[types.Part(text=TUTOR + (RUNTIME_INSTRUCTION if tools else ""))]),
         realtime_input_config=types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True)),
-        tools=[runtime_tool()] if tools else None)
+        tools=[runtime_tool({"lesson": True})] if tools else None)
     print(f"\n== {name}")
     voice = bytearray()
     async with openai_live.connect(config) as s:
