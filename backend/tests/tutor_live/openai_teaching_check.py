@@ -1,11 +1,11 @@
 """How the OpenAI live tutor answers a child: right, wrong, near, off the point, asking for help. PAID, but only 1 to 3 cents a run:
 the made-up child speaks and the tutor answers in text, so no tutor voice is paid for. Read the replies; nothing here scores them.
 
-    cd backend && venv/Scripts/python tests/tutor_live/openai_teaching_check.py [--rev GIT_REV] [--repeat 3] [--only NAME ...]
+    cd backend && venv/Scripts/python tests/tutor_live/openai_teaching_check.py [--rev GIT_REV] [--repeat 3] [--only NAME ...] [--sound]
 
 The tutor gets the real lesson instructions (lumina_tutor.py, tutor_instructions.py) and the real workspace rules. --rev takes the
 instructions of an older commit instead, for a before and after. Adds its cost to openai_live_check.py's running total and stops at
-the same limit. It cannot show timing, tool use or tone of voice; openai_live_check.py and scripts/openai-app-check.mjs do.
+the same limit. --sound has the tutor speak instead (about a third of a cent a reply) and saves each reply as a WAV. It cannot show turn timing or tool use; openai_live_check.py and scripts/openai-app-check.mjs do.
 """
 import argparse
 import asyncio
@@ -14,6 +14,7 @@ import json
 import subprocess
 import sys
 import types as pytypes
+import wave
 
 import websockets
 
@@ -87,19 +88,23 @@ async def main():
     p = argparse.ArgumentParser()
     p.add_argument("--rev")
     p.add_argument("--repeat", type=int, default=3)
+    p.add_argument("--sound", action="store_true")
     p.add_argument("--only", nargs="+", choices=MOMENTS)
     args = p.parse_args()
+    mode = ["audio"] if args.sound else ["text"]
     if spent() + RUN_USD > MAX_USD:
         sys.exit(f"stopped: ${spent():.2f} of ${MAX_USD:.2f} spent")
     OUT.mkdir(parents=True, exist_ok=True)
     counter = openai_live.OpenAILiveSession(None, manual=True)  # its price list
-    session = {"type": "realtime", "output_modalities": ["text"],
+    session = {"type": "realtime", "output_modalities": mode,
                "reasoning": {"effort": settings.LUMINA_OPENAI_LIVE_EFFORT},
-               "audio": {"input": {"format": {"type": "audio/pcm", "rate": openai_live.OUT_RATE}, "turn_detection": None}}}
+               "audio": {"input": {"format": {"type": "audio/pcm", "rate": openai_live.OUT_RATE}, "turn_detection": None},
+                         "output": {"format": {"type": "audio/pcm", "rate": openai_live.OUT_RATE}, "voice": settings.LUMINA_OPENAI_VOICE}}}
     try:
         async with websockets.connect(openai_live.URL + settings.LUMINA_OPENAI_LIVE_MODEL, max_size=None,
                                       additional_headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}) as ws:
             started: dict = {}
+            sound = bytearray()
 
             async def until(kind: str) -> dict:
                 while True:
@@ -109,6 +114,8 @@ async def main():
                     if e["type"] == "response.output_item.added":
                         started.clear()
                         started.update(e["item"])
+                    if e["type"] == "response.output_audio.delta":
+                        sound.extend(base64.b64decode(e["delta"]))
                     if e["type"] == kind:
                         return e
             await ws.send(json.dumps({"type": "session.update", "session": session}))
@@ -119,15 +126,21 @@ async def main():
                 heard = [{"type": "message", "role": "user", "content": [{"type": "input_audio", "audio": base64.b64encode(
                     openai_live.Upsampler()(clip(f"teach-{name}", says))).decode()}]}] if says else []
                 print(f"\n== {name}: child says {says!r}\n   want: {want}")
-                for _ in range(args.repeat):
+                for n in range(args.repeat):
+                    sound.clear()
                     await ws.send(json.dumps({"type": "response.create", "response": {
-                        "conversation": "none", "output_modalities": ["text"], "instructions": told[name.startswith("robot")],
+                        "conversation": "none", "output_modalities": mode, "instructions": told[name.startswith("robot")],
                         "input": [*(item(*m) for m in before), *heard]}}))
                     r = (await until("response.done"))["response"]
                     counter._count(r.get("usage") or {})
                     # A "commentary" item is a lead-in the model speaks before its answer.
-                    said = [f"[{i.get('phase') or i['type']}] " + "".join(c.get("text") or "" for c in i.get("content") or []) for i in r["output"]]
-                    print("   tutor:", " ".join(said).replace("\n", " ") or r["status"], f"(phase known at start: {started.get('phase')})")
+                    said = [f"[{i.get('phase') or i['type']}] " + "".join(c.get("text") or c.get("transcript") or "" for c in i.get("content") or []) for i in r["output"]]
+                    print("   tutor:", " ".join(said).replace("\n", " ") or r["status"], f"(phase known at start: {started.get('phase')})",
+                          f"{len(sound) / 2 / openai_live.OUT_RATE:.1f}s of sound" if sound else "")
+                    if sound:
+                        with wave.open(str(OUT / f"teach-reply-{name}-{n + 1}.wav"), "wb") as w:
+                            w.setparams((1, 2, openai_live.OUT_RATE, 0, "NONE", ""))
+                            w.writeframes(bytes(sound))
                     if counter.usage["usd"] > RUN_USD:
                         raise RuntimeError("this run reached its limit")
     finally:
