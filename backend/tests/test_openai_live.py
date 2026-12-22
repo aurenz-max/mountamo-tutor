@@ -269,6 +269,16 @@ def test_talk_is_not_taken_for_a_stuck_sound():
     assert not openai_live.StuckSound()(held)
 
 
+def test_a_voice_that_goes_silent_is_noticed_but_a_pause_is_not():
+    rng, t = np.random.default_rng(0), np.arange(4800) / 24000
+    word = b"".join((3000 * np.sin(2 * np.pi * rng.uniform(120, 3000) * t)).astype("<i2").tobytes() for _ in range(3))
+
+    def hush(seconds):
+        return rng.normal(0, 50, int(24000 * seconds)).astype("<i2").tobytes()
+    assert openai_live.StuckSound()(word + hush(5))
+    assert not openai_live.StuckSound()(word + hush(2) + word + hush(2))
+
+
 def test_resampling_keeps_high_sounds_and_does_not_depend_on_chunk_size():
     t = np.arange(16000) / 16000
     for hz in (300, 3000, 6500):  # "s" and "f" live near the top of this range

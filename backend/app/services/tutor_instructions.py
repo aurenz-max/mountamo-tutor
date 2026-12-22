@@ -90,7 +90,7 @@ Talk to them as a capable learner, not a small child. Use the right word for an 
 
 
 def how_you_sound(rules: str, grade_level: str) -> str:
-    """The delivery Chris chose with the coral voice (2026-12-22). It was recorded for a three year old; an older child gets it without
+    """The delivery Chris chose for the tutor's voice (2026-12-22). It was recorded for a three year old; an older child gets it without
     the sing-song. It also cut the "Okay, let me help with that" lead-ins."""
     young = rules in (PRESCHOOL, EARLY)
     where = "playing on the floor beside" if young else "sitting beside"
