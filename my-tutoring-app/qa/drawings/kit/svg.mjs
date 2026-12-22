@@ -390,8 +390,10 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
   const smooth = (p) => { let d = `M${f1(p[0][0])} ${f1(p[0][1])}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] ?? p[i], b = p[i], c = p[i + 1], e = p[i + 2] ?? c; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(f1).join(' ')}`; } return d; };
 
   const drawn = [], uses = new Map();
-  for (const s of order(everything, cam, among)) {
-    ({ solids, air } = s.span ? worldAt(s.span[2]) : alone);
+  const turnedWorlds = new Map();
+  for (const s of order(everything, cam, among).flatMap(s => (s.turned ? [s, s.turned] : [s]))) {
+    if (s.stands && !turnedWorlds.has(s.stands)) turnedWorlds.set(s.stands, world(s.stands));
+    ({ solids, air } = s.stands ? turnedWorlds.get(s.stands) : s.span ? worldAt(s.span[2]) : alone);
     const out = [];
     if (s.mat.crystal) drawCrystal(s, out);
     else if (s.sphere) drawBall(s, out);
@@ -411,6 +413,10 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
       if (tiles.length) drawPatch(s, tiles, out);
     }
     if (!out.length) continue;
+    // A bolt head on a wheel's face looks the same all the way round, so one drawing does.
+    const colours = out.join('').match(/#[0-9a-f]{6}|url/g)?.join() ?? '';
+    if (s.stands && colours === s.before.colours && !colours.includes('url')) continue;
+    if (s.turned) s.colours = colours;
     // What looks the same at several moments is written once.
     const own = s.span ? out.join('') : '';
     if (own.length > 160) { const n = uses.get(own); if (n) { n.count++; out.splice(0, out.length, n); } else { const u = { id: `u${uses.size.toString(36)}`, body: own, count: 1 }; uses.set(own, u); out.splice(0, out.length, u); } }
@@ -472,7 +478,7 @@ const some = (list, n = 160) => (list.length <= n ? list : Array.from({ length: 
  * turn any way in space, with true light, and most of a moving picture is still drawn only once.
  *
  * A piece with `loop: n` repeats a short movement n times (track shoes, sleepers, wheel bolts) and may end where the next one
- * began. It is drawn once. A piece with `when: [a, b]` is there only from
+ * began. It is drawn once, or twice when it turns (its light at the start and at the end). A piece with `when: [a, b]` is there only from
  * time a to time b (0..1; past the end when a > b). A `loose` piece (a tumbling stone) shades nothing and may turn further before it is drawn afresh.
  * A piece with `blink: 0` or `1` is a lamp that is lit half the time.
  */
@@ -501,17 +507,25 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
     groups.has(k) ? groups.get(k).push(i) : groups.set(k, [i]);
   });
 
+  const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, (dot(a.x, b.x) + dot(a.y, b.y) + dot(a.z, b.z) - 1) / 2))) * 180 / Math.PI;
+
   let L = 0;
   for (const [k, list] of looped) {
     const n = +k.split(':')[0], cls = `l${L++}`, pts = (l) => some(list.flatMap(i => vertsOf(l[i]))).map(P), from = pts(first);
     const keys = Array.from({ length: steps + 1 }, (_, j) => { const to = pts(loopAt(n, j)); reachOf.push(...to); return `${pct(j, steps)}%{transform:matrix(${fit(from, to).m.join()})}`; });
     rules.push(`@keyframes ${cls}{${keys.join('')}}.${cls}{animation:${cls} ${+(seconds / n).toFixed(3)}s linear infinite}`);
     for (const i of list) first[i].cls = cls;
+    // A piece that turns ends in another light than it began in, and would jump back to the first when the loop starts again.
+    // So it is drawn a second time as it stands at the end, and that drawing comes up over the first one as it turns.
+    const last = loopAt(n, steps), lead = list[0];
+    if (first[lead].hose || angle(basis(vertsOf(first[lead]), pose(first[lead])), basis(vertsOf(last[lead]), pose(first[lead]))) < 3) continue;
+    const back = pts(last);
+    rules.push(`@keyframes ${cls}e{${Array.from({ length: steps + 1 }, (_, j) => `${pct(j, steps)}%{transform:matrix(${fit(back, pts(loopAt(n, j))).m.join()});opacity:${j / steps}}`).join('')}}.${cls}e{opacity:0;animation:${cls}e ${+(seconds / n).toFixed(3)}s linear infinite}`);
+    for (const i of list) first[i].turned = { ...last[i], cls: `${cls}e`, stands: last, before: first[i], outline: undefined };
   }
 
   const teams = [...groups.values()].map(list => ({ list, pts: at.map(l => some(list.flatMap(i => vertsOf(l[i]))).map(P)), way: at.map(l => basis(vertsOf(l[list[0]]), pose(first[list[0]]))) }));
   teams.forEach(t => t.pts.forEach(p => reachOf.push(...p)));
-  const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, (dot(a.x, b.x) + dot(a.y, b.y) + dot(a.z, b.z) - 1) / 2))) * 180 / Math.PI;
   const passing = [], floors = [], seenIn = new Map();
   /** The rule that shows a drawing from frame i to frame j. */
   const during = (i, j) => {

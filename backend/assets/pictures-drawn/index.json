@@ -349,16 +349,16 @@
      "height": 535
     },
     "moving": {
-     "file": "df506aeeb72ff59c.svg",
+     "file": "860549497ad1d6ee.svg",
      "width": 806,
      "height": 535
     }
    },
+   "named": "Bulldozer",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bulldozer"
-   },
-   "named": "Bulldozer"
+   }
   },
   {
    "id": "bun-drawing",
@@ -1220,11 +1220,11 @@
      "height": 881
     }
    },
+   "named": "Freight train",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
-   },
-   "named": "Freight train"
+   }
   },
   {
    "id": "hammer-drawing",
@@ -2479,16 +2479,16 @@
      "height": 532
     },
     "moving": {
-     "file": "8354b9e7ef3330ab.svg",
+     "file": "70bb6f3bd969ab0c.svg",
      "width": 697,
      "height": 532
     }
    },
+   "named": "Farm tractor",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/tractor"
-   },
-   "named": "Farm tractor"
+   }
   },
   {
    "id": "trash-truck-drawing",
