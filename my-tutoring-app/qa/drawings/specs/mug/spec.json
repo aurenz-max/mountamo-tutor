@@ -1,0 +1,25 @@
+{
+ "id": "mug",
+ "words": [
+  "mug"
+ ],
+ "emoji": [
+  "☕"
+ ],
+ "kind": "kitchen",
+ "subject": "a blue mug of cocoa with a big handle",
+ "about": "A heavy glazed cup with one handle, for hot drinks.",
+ "shows": [
+  "kitchen",
+  "hot drinks",
+  "containers",
+  "letter M",
+  "short u",
+  "rhymes with bug"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "it has a handle and holds a hot drink",
+  "stand_in": "☕"
+ }
+}

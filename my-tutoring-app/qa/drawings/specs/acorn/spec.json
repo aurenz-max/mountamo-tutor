@@ -1,0 +1,24 @@
+{
+ "id": "acorn",
+ "words": [
+  "acorn"
+ ],
+ "emoji": [
+  "🌰"
+ ],
+ "kind": "nature",
+ "subject": "an acorn, brown and shiny, in its rough cup",
+ "about": "The seed of an oak tree, pointed at one end, in a scaly cup.",
+ "shows": [
+  "trees",
+  "autumn",
+  "squirrels",
+  "seeds",
+  "letter A"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "a squirrel hides it for the winter",
+  "stand_in": "🌰"
+ }
+}

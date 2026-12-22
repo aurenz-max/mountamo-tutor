@@ -1,0 +1,26 @@
+{
+ "id": "egg",
+ "words": [
+  "egg"
+ ],
+ "emoji": [
+  "🥚"
+ ],
+ "kind": "food",
+ "subject": "a brown hen egg with small speckles",
+ "about": "A whole egg in its shell, wider at the bottom.",
+ "shows": [
+  "food",
+  "farm",
+  "what hatches",
+  "letter E",
+  "short e",
+  "oval"
+ ],
+ "moves": "it rocks from side to side",
+ "lesson": {
+  "category": "food",
+  "clue": "a hen lays it",
+  "stand_in": "🥚"
+ }
+}

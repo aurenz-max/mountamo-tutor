@@ -36,6 +36,9 @@ function overlap(a, b) {
 /** Flat walls of a piece that can stand between it and another piece. */
 const walls = (s) => s.walls ??= s.faces.flatMap(f => (f.kind === 'cap' ? [{ o: f.p[0], n: f.n }] : f.kind === 'patch' ? [] : f.quads.map(q => ({ o: q.p[0], n: q.n }))));
 
+/** Does piece a say it lies over b? `over` is one tag or a list of them. */
+const lies = (a, b) => !!b.tag && (Array.isArray(a.over) ? a.over.includes(b.tag) : a.over === b.tag);
+
 /** 1: a is in front of b. -1: behind. 0: no flat wall separates them. */
 function inFront(a, b, eye) {
   for (const [s, t, sign] of [[a, b, 1], [b, a, -1]]) {
@@ -72,8 +75,8 @@ export function order(every, cam, among) {
     }
     if (outlineOf(a).length < 3 || outlineOf(b).length < 3 || !overlap(outlineOf(a), outlineOf(b))) continue;
     let side = inFront(a, b, cam.eye), sure = side !== 0;
-    if (a.over === b.tag && b.tag) { side = 1; sure = true; }
-    if (b.over === a.tag && a.tag) { side = -1; sure = true; }
+    if (lies(a, b)) { side = 1; sure = true; }
+    if (lies(b, a)) { side = -1; sure = true; }
     if (!side) side = midOf(a) < midOf(b) ? 1 : -1;
     (side > 0 ? over[i] : over[j]).push({ s: side > 0 ? j : i, sure });
   }

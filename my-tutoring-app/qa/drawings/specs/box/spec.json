@@ -1,0 +1,27 @@
+{
+ "id": "box",
+ "words": [
+  "box",
+  "cardboard box"
+ ],
+ "emoji": [
+  "📦"
+ ],
+ "kind": "object",
+ "subject": "an open brown cardboard box",
+ "about": "Four walls and four flaps that fold over to shut it.",
+ "shows": [
+  "containers",
+  "inside and outside",
+  "packing",
+  "letter B",
+  "short o",
+  "rhymes with fox"
+ ],
+ "moves": "its flaps fold shut and open again",
+ "lesson": {
+  "category": "container",
+  "clue": "you put things inside it and fold it shut",
+  "stand_in": "📦"
+ }
+}
