@@ -1,0 +1,26 @@
+{
+ "id": "wheel",
+ "words": [
+  "wheel",
+  "wagon wheel"
+ ],
+ "emoji": [
+  "🛞"
+ ],
+ "kind": "object",
+ "subject": "a big wooden wagon wheel with ten spokes and an iron band round it",
+ "about": "A round wooden rim with an iron band outside, ten turned wooden spokes and a thick hub in the middle with a hole for the axle.",
+ "shows": [
+  "circles",
+  "things that roll",
+  "simple machines",
+  "long ago",
+  "counting spokes"
+ ],
+ "moves": "it turns round and round",
+ "lesson": {
+  "category": "machine part",
+  "clue": "it is round and helps things roll",
+  "stand_in": "🛞"
+ }
+}

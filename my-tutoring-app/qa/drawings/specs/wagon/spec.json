@@ -1,0 +1,23 @@
+{
+ "id": "wagon",
+ "words": [
+  "wagon",
+  "red wagon"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a red toy wagon with a long black handle and colored blocks inside",
+ "about": "A shallow red metal box on four black wheels with white hubs, with a long handle in front and toy blocks riding in it.",
+ "shows": [
+  "toys",
+  "pulling",
+  "counting four wheels",
+  "carrying things"
+ ],
+ "moves": "it rolls along while its handle dips and lifts",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "you pull it by its long handle",
+  "stand_in": "🛒"
+ }
+}

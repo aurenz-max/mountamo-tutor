@@ -1,0 +1,26 @@
+{
+ "id": "taxi",
+ "words": [
+  "taxi",
+  "cab",
+  "taxi cab"
+ ],
+ "emoji": [
+  "🚕"
+ ],
+ "kind": "vehicle",
+ "subject": "a yellow taxi cab with a lit sign on its roof, seen from its front left",
+ "about": "A bright yellow car with a band of black and white checks along its doors and a lit TAXI sign on the roof.",
+ "shows": [
+  "transport",
+  "community helpers",
+  "going places in the city",
+  "vehicle parts"
+ ],
+ "moves": "its wheels go round as it drives",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "you pay the driver to take you somewhere",
+  "stand_in": "🚕"
+ }
+}
