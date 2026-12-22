@@ -1,0 +1,24 @@
+{
+ "id": "gift",
+ "words": [
+  "gift",
+  "present"
+ ],
+ "emoji": [
+  "🎁"
+ ],
+ "kind": "object",
+ "subject": "a blue gift box with a yellow ribbon and bow",
+ "about": "A box wrapped up to give to someone.",
+ "shows": [
+  "birthdays",
+  "cube",
+  "letter G"
+ ],
+ "moves": "its lid lifts and drops back",
+ "lesson": {
+  "category": "things",
+  "clue": "it is wrapped with a bow and you open it",
+  "stand_in": "🎁"
+ }
+}

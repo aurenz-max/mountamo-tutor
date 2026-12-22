@@ -1,0 +1,26 @@
+{
+ "id": "van",
+ "words": [
+  "van",
+  "delivery van"
+ ],
+ "emoji": [
+  "🚐"
+ ],
+ "kind": "vehicle",
+ "subject": "a white and blue delivery van with parcels inside its side door, seen from its front left",
+ "about": "A tall white body with a blue band, a short sloping hood and a big windshield. Its side door slides back to show brown parcels on the floor and shelf.",
+ "shows": [
+  "community helpers",
+  "transport",
+  "delivering parcels",
+  "vehicle parts",
+  "inside and outside"
+ ],
+ "moves": "its side door slides back to show the parcels, then slides shut",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it brings parcels to your door",
+  "stand_in": "🚐"
+ }
+}

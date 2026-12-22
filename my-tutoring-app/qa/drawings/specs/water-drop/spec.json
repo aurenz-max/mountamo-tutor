@@ -1,0 +1,25 @@
+{
+ "id": "water-drop",
+ "words": [
+  "water drop",
+  "drop",
+  "raindrop"
+ ],
+ "emoji": [
+  "💧"
+ ],
+ "kind": "nature",
+ "subject": "one clear blue drop of water",
+ "about": "A little bit of water, the way it falls as rain.",
+ "shows": [
+  "water",
+  "weather",
+  "letter D",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it is wet and falls from a rain cloud",
+  "stand_in": "💧"
+ }
+}

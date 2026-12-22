@@ -1,0 +1,23 @@
+{
+ "id": "chair",
+ "words": [
+  "chair"
+ ],
+ "emoji": [
+  "🪑"
+ ],
+ "kind": "object",
+ "subject": "a wooden chair with a tall back",
+ "about": "A seat with four legs and a back.",
+ "shows": [
+  "furniture",
+  "home",
+  "counting to four",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "furniture",
+  "clue": "it has four legs and you sit on it",
+  "stand_in": "🪑"
+ }
+}

@@ -64,3 +64,12 @@ export function cushion(m, { x, y, z, sq = 4, edge = 2.4, mat, shape = (p) => p,
 /** Linear colour from '#rrggbb', to mix in a material's skin(p). */
 export { linear } from './light.mjs';
 export const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
+
+/** A shape turned from [radius, height] points, bottom first. `k(angle, y)` swells it: ridges, bumps, a pumpkin's ribs. */
+export const turned = (m, line, { n = 64, k = () => 1, ...more }) => mesh(m, line.map(([r, y]) => Array.from({ length: n }, (_, j) => { const a = (j / n) * 2 * Math.PI, q = Math.max(1e-4, r) * k(a, y); return [q * Math.cos(a), y, q * Math.sin(a)]; })), more);
+
+/** An egg shape: middle, half sizes. */
+export const oval = (m, [x, y, z], [a, b, c], mat, more = {}) => cushion(m, { x: [x - a, x + a], y: [y - b, y + b], z: [z - c, z + c], sq: 2, edge: 2, mat, ...more });
+
+/** True when a spot is turned to the camera. Small marks laid `over` a piece must be left out where they would be behind it. */
+export const seen = (m, view, p, n) => dot(m.dir(n), sub(view.from, m.point(p))) > 0;
