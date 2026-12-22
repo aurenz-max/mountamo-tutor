@@ -805,3 +805,33 @@ def test_output_transcript_drops_transcriber_placeholders_only():
     assert _spoken([('<no ', 0), ('speech>{pause}', 17)]) == []
     # Words around a placeholder in the same turn are kept.
     assert _spoken([('Ooh, look ', 3), ('{pause}', 5), ('at your butterflies!', 9)]) == ['Ooh, look ', 'at your butterflies!']
+
+
+# ── What the child's next words count as (2026-12-22) ─────────────────────────
+
+def _packet(progression, **task):
+    key = task.pop("key", None)
+    workspace = {"progression": progression, **({"expectedAnswer": key} if key else {})}
+    return {"task": {"phase": "working", "task": "t", **task, "workspace": workspace}}
+
+
+def test_the_note_says_what_the_next_words_count_as():
+    from app.services.tutor_instructions import if_the_child_speaks as next_words
+    assert "The right answer is: three." in next_words(_packet("observer", key="three"))
+    by_hand = next_words(_packet("observer"))
+    assert "not an answer" in by_hand and "The right answer is" not in by_hand
+    assert "every choice" in by_hand and "letters" not in by_hand
+    assert "letters" in next_words(_packet("observer", task="Read the tag. Put it on its picture."))
+    assert "Nothing was asked" in next_words(_packet("learner"))
+    # A script owns the words, or the item is over: say nothing.
+    for state in (_packet(None), _packet("observer", key="three", phase="checked"), {"task": None}, {}, None):
+        assert next_words(state) == ""
+
+
+def test_the_note_rides_with_the_state():
+    s = PrimitiveState()
+    s.reset({})
+    s.merge({"liveRuntime": _packet("observer")})
+    note, _, ask = s.attach("The next task is on screen.").partition("\n)\n\n")
+    assert "If the child speaks next: They answer this with their hands" in note
+    assert ask == "The next task is on screen."

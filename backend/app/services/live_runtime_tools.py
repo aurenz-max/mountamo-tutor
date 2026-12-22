@@ -7,6 +7,8 @@ import json
 from types import SimpleNamespace
 from . import ai_types as types
 
+from .tutor_instructions import if_the_child_speaks
+
 RUNTIME_INSTRUCTION = """
 The mounted liveRuntime packet provides executable controls for the real activity.
 Use perform_runtime_action with the exact actionId ticket from a currently advertised
@@ -203,12 +205,16 @@ class LiveRuntimeTools:
 
     async def respond(self, call, status, scheduling="WHEN_IDLE", **extra):
         await self.reply(types.FunctionResponse(id=call.id, name=call.name,
-            response={"status": status, "liveRuntime": self.state, **extra}, scheduling=scheduling))
+            response={"status": status, "liveRuntime": self.state, **extra, **self.next_words()}, scheduling=scheduling))
+
+    def next_words(self):
+        said = if_the_child_speaks(self.state)
+        return {"ifTheChildSpeaksNext": said} if said else {}
 
     async def publish_observation(self, *, initial=False):
         if self.observation_call:
             await self.reply(types.FunctionResponse(id=self.observation_call.id, name="observe_runtime",
-                response={"status": "observing", "liveRuntime": self.state}, will_continue=True,
+                response={"status": "observing", "liveRuntime": self.state, **self.next_words()}, will_continue=True,
                 scheduling="WHEN_IDLE" if initial else "SILENT"))
 
     async def call(self, call):

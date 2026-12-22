@@ -47,7 +47,11 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
   paint and metal. `dust` settles low on machines that work outdoors.
 - Pieces are painted far to near. The order is worked out from flat walls between pieces, so **do not let pieces run through each
   other**: put a pin's heads on the plates, not a bar through them. Where one must sit in another, give it a `tag` and the
-  outer piece `over: '<tag>'`.
+  outer piece `over: '<tag>'` (or a list of tags).
+- `shapes.mjs` is for soft and turned things: `smooth` rounds an outline, `vessel` makes a cup or pan with a hollow inside,
+  `cushion` a pillow shape, `tube` a sleeve or handle, `mesh` any skin with its own colours, and `decal` a sharp-edged mark laid on
+  a curved skin. A skin's colours are blurred, so anything with a crisp edge needs a `decal` or its own mesh.
+- `export const ground = false` leaves out the shadow on the floor, for things in the air or sky (a kite, the sun).
 - A black patch means the spot is inside another piece.
 
 ## Movement
@@ -60,21 +64,30 @@ wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs
 
 | Option | Use |
 |---|---|
-| `loop: n` | A short movement repeated n times, such as track shoes, sleepers or wheel bolts. Drawn once, so cheap |
+| `loop: n` | A short movement repeated n times, such as track shoes, sleepers or wheel bolts. It must end where the next identical piece began: holes set two lugs apart move two lugs a round, not one. A piece that turns is drawn twice, so its light flows into its neighbour's |
 | `when: [a, b]` | There only from time a to time b; past the end when a > b |
 | `loose: true` | A tumbling lump. It shades nothing, and may turn further before it is redrawn |
 | `blink: 0` or `1` | A lamp lit half the time |
 | `on: '<tag>'` | Fixed to the piece with that tag and painted straight after it: windows, vents, trim |
 
 Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
-(`model.time` is the moment the still shows). An activity shows the still until the question is answered, then the moving form
+(`model.time` is the moment the still shows). Then look just before and just after every loop starts again, for each loop in the
+file: nothing may jump there. (A tractor shipped with holes that jumped back; stills at four moments had not shown it.)
+Run `--keep` for one drawing at a time: two at once overwrite each other in the catalog. An activity shows the still until the question is answered, then the moving form
 (`moves` on `LuminaPicture`). It holds still when the device asks for less motion, and for `file.svg#still`.
 
 ## Scenes a child works
 
-`qa/drawings/scenes/<id>/` holds `scene.mjs` (layers that share one camera, each with its own `motion`) and `page.html` (the
-task). `node scripts/drawing-scene.mjs <id>` writes `qa/drawings/previews/<id>.html`. The first, `load-the-truck`, is a trial:
-the child holds Dig, counts the scoops, and drives the truck away. It is not in the library or any lesson.
+`qa/drawings/scenes/<id>/scene.mjs` holds layers that share one camera, each with its own `motion`. `node
+scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.json`. A canvas shows them with the kit's
+`DrawnScene` (`gen-display/sdkSource.ts`): the program sets each layer's moment, place and hidden parts, so the child's hand runs
+the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
+`digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day). Give things that are counted room between them.
+
+## What to draw next
+
+`node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.
+The list is `qa/drawings/words.json`. A drawing also has to be called by its own word when it is named blind, or sound lessons skip it.
 
 ## Limits
 
@@ -85,7 +98,9 @@ things. Do not force an animal out of boxes; use the method below.
 
 `kit/flesh.mjs` builds the body and `kit/living.mjs` draws it, under the same light. Copy `specs/horse` (legs, hair), `specs/eagle`
 (feathers), `specs/hen` (feathers laid on a body), `specs/sheep` (wool) or `specs/trout` (skin pattern, fins). `kit/legs.mjs` gives any
-hoofed animal its four legs and its walk from a few joints and bone lengths. `model.mjs` exports one `creature`; the commands and checks above stay the same.
+animal on hooves or paws (`paw: true`, see `specs/dog`) its four legs and its walk from a few joints and bone lengths; `order` and
+`down` make a trot or a gallop (`specs/horse-gallop`). An elephant's pillar legs are in its own spec. For fur, darken
+one material smoothly with `gain` (`specs/cat`); a second colour with a hard edge looks painted on. `model.mjs` exports one `creature`; the commands and checks above stay the same.
 
 - **Bones first.** Look up the real joint heights and lengths, in metres. `tube` lays flesh along a bone, with a height and a width at
   each station; add a tube for each muscle that shows. Tubes melt together over `k`, so a leg that swings stays joined.

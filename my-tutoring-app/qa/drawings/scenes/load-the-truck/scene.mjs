@@ -16,18 +16,18 @@ export const LANDED = 0.79;
 
 export const layers = {
   truck: { motion: { seconds: 2, frames: 2, build: rolling } },
-  excavator: { motion: { seconds: 7, frames: 63, turn: 14, build: (t) => { const m = excavator({ ...pose(t), load: false }); dug(m, t, { pose, heapX: -5.85, heapR: 1.0, from: 0.26, tip: 0.675, fall: 0.06, land: [-8.9, 2.3], spread: 0.9 }); return m; } } },
+  excavator: { motion: { seconds: 7, frames: 45, turn: 20, build: (t) => { const m = excavator({ ...pose(t), load: false }); dug(m, t, { pose, heapX: -5.85, heapR: 1.0, from: 0.26, tip: 0.675, fall: 0.06, land: [-8.9, 2.3], spread: 0.9 }); return m; } } },
 };
 
-/** The truck, and the earth of each scoop as its own part, `scoop-1` and on, for the page to show. */
+/** The truck, and the earth of each scoop as its own part, `scoop-1` to `scoop-5`, for the page to show. */
 function rolling(t) {
   const m = new Model(), rnd = dice(17);
   m.move(at(TRUCK, 0), () => {
     truck({ tip: 0, roll: { t, loop: 8 }, m });
     // Each scoop is a heap of its own along the box, so the child can count them.
-    [2.18, 2.84, 1.52, 3.46, 0.86, 0.2].forEach((x, k) => m.part(`scoop-${k + 1}`, () => {
+    [1.95, 2.8, 1.1, 3.6, 0.25].forEach((x, k) => m.part(`scoop-${k + 1}`, () => {
       m.ext({ pts: [[-0.3, 1.35], [0.3, 1.35], [0.14, 2.55], [-0.14, 2.55]].map(p => [p[0] + x, p[1]]), from: -0.85, to: 0.85, bevel: 0.2, mat: EARTH[2], loose: true, noShadow: true, tag: `core${k}` });
-      for (let i = 0; i < 26; i++) { const u = rnd() * 2 - 1, v = rnd() * 2 - 1, r = 0.11 + rnd() * 0.09; lump(m, [x + u * 0.21, 2.8 - 0.42 * u * u - 0.4 * v * v, v * 0.85], r, i + k, EARTH, 0, { loose: true, noShadow: true, over: `core${k}` }); }
+      for (let i = 0; i < 26; i++) { const u = rnd() * 2 - 1, v = rnd() * 2 - 1, r = 0.11 + rnd() * 0.09; lump(m, [x + u * 0.19, 2.8 - 0.42 * u * u - 0.4 * v * v, v * 0.85], r, i + k, EARTH, 0, { loose: true, noShadow: true, over: `core${k}` }); }
     }));
   });
   return m;

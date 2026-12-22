@@ -9,7 +9,8 @@
  *
  * Authoring-time only: students load a finished canvas in a sandboxed iframe and no lesson server needs a browser.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
 import { TEST_BROWSER_ARGS } from '../testBrowser.mjs';
 
@@ -115,6 +116,11 @@ export class CanvasStage {
       page.on('console', m => { if (m.type() === 'error') pageErrors.push(`console: ${m.text()}`); });
       await page.setContent(html, { waitUntil: 'load' });
       await page.waitForTimeout(SETTLE_MS);
+      // A drawn scene the page asked for, sent the way the host sends it (`CanvasFrame`).
+      for (const name of await page.evaluate(() => (window as unknown as { __lumina?: { drawn?: string[] } }).__lumina?.drawn ?? [])) {
+        const file = join(process.cwd(), 'public', 'drawn-scenes', `${name}.json`), art = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+        await page.evaluate(data => new Promise<void>(done => { window.postMessage({ source: 'lumina-host', kind: 'drawn', data }, '*'); setTimeout(done, 400); }), { name, art });
+      }
       const snap = async (): Promise<Snapshot> => {
         const s = await page.evaluate(() => {
           const l = (window as unknown as { __lumina?: { errors: string[]; scene: unknown; goal: boolean | null; answer?: unknown } }).__lumina;

@@ -1,0 +1,26 @@
+{
+ "id": "kite",
+ "words": [
+  "kite"
+ ],
+ "emoji": [
+  "🪁"
+ ],
+ "kind": "toy",
+ "subject": "a red and yellow diamond kite on a string, flying, with a tail of bows",
+ "about": "Cloth over two crossed sticks, with a tail that keeps it steady.",
+ "shows": [
+  "wind",
+  "weather",
+  "toys",
+  "letter K",
+  "diamond shape",
+  "colours"
+ ],
+ "moves": "it sways in the wind and its tail waves",
+ "lesson": {
+  "category": "toy",
+  "clue": "it flies high on a windy day",
+  "stand_in": "🪁"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "star",
+ "words": [
+  "star",
+  "gold star"
+ ],
+ "emoji": [
+  "⭐",
+  "🌟"
+ ],
+ "kind": "shape",
+ "subject": "a gold five-pointed star with a ridge down each point",
+ "about": "Five points round a middle, each with a sharp ridge.",
+ "shows": [
+  "sky",
+  "night",
+  "shapes",
+  "letter S",
+  "rhymes with car",
+  "counting five"
+ ],
+ "moves": "it turns from side to side and glints",
+ "lesson": {
+  "category": "shape",
+  "clue": "it has five points and twinkles at night",
+  "stand_in": "⭐"
+ }
+}

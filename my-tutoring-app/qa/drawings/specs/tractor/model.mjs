@@ -56,6 +56,6 @@ function tyre(m, { x, r, z, w, side, lugs, t, loop }) {
     m.ext({ pts: circle(r * 0.5, 40), from: f + 0.015, to: f + 0.02, mat: M.dark });
     m.ext({ pts: circle(r * 0.44, 40), from: f + 0.02, to: f + 0.035, bevel: 0.012, mat: rim });
     m.ext({ pts: circle(r * 0.17, 28), from: f + 0.035, to: f + 0.1, bevel: 0.025, mat: red });
-    for (let i = 0; i < lugs; i += 2) { const a = (i * step + deg) * D; m.ext({ pts: circle(r * 0.035, 12, r * 0.32 * Math.cos(a), r * 0.32 * Math.sin(a)), from: f + 0.035, to: f + 0.038, mat: M.gap, loop }); }
+    for (let i = 0; i < lugs; i += 2) { const a = (i + ((t * loop) % 1) * 2) * step * D; m.ext({ pts: circle(r * 0.035, 12, r * 0.32 * Math.cos(a), r * 0.32 * Math.sin(a)), from: f + 0.035, to: f + 0.038, mat: M.gap, loop }); }
   }));
 }

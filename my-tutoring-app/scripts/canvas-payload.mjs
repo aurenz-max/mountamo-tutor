@@ -17,7 +17,7 @@ const server = await vite.createServer({ root, configFile: false, logLevel: 'err
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { canvasLesson } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasLesson.ts');
-  const data = canvasLesson(saved, { grade: saved.request?.grade, rebuild: true });
+  const data = canvasLesson(saved, { grade: saved.request?.grade, rebuild: true, id: saved.agentDebug?.spec?.split('/').at(-1) });
   delete data.agentDebug;
   const slug = String(saved.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   const out = arg('out') ?? resolve(root, 'src/components/lumina/components/live-activity/runtime/testing/w1-payloads', `agent-canvas.canvas-${slug}.json`);

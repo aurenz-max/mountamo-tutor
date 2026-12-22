@@ -1,0 +1,24 @@
+{
+ "id": "pen",
+ "words": [
+  "pen"
+ ],
+ "emoji": [
+  "🖊️"
+ ],
+ "kind": "school",
+ "subject": "a blue ballpoint pen with a steel tip and clip",
+ "about": "A thin tube with a rubber grip, a metal tip and a button to click.",
+ "shows": [
+  "writing",
+  "school",
+  "letter P",
+  "short e",
+  "rhymes with ten"
+ ],
+ "lesson": {
+  "category": "school thing",
+  "clue": "you write with it in ink",
+  "stand_in": "🖊️"
+ }
+}

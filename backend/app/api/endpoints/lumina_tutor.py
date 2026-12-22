@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import tutor_rules
+from ...services.tutor_instructions import if_the_child_speaks, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -376,6 +376,9 @@ class PrimitiveState:
         self._conveyed = signature
         self.attached += 1
         lines = "\n".join(f"  {k}: {v}" for k, v in self._state.items())
+        said = if_the_child_speaks(self._state.get("liveRuntime"))
+        if said:
+            lines += f"\n  If the child speaks next: {said}"
         return f"{STATE_NOTE_OPEN}\n{lines}\n)\n\n{text}"
 
 

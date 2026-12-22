@@ -1,0 +1,25 @@
+{
+ "id": "bun",
+ "words": [
+  "bun",
+  "burger bun"
+ ],
+ "emoji": [
+  "🍞"
+ ],
+ "kind": "food",
+ "subject": "a round shiny bun with sesame seeds",
+ "about": "A soft round piece of bread with seeds on top.",
+ "shows": [
+  "food",
+  "baking",
+  "letter B",
+  "short u",
+  "rhymes with sun"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is soft and round and holds a burger",
+  "stand_in": "🍞"
+ }
+}

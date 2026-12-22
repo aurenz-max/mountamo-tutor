@@ -11,8 +11,8 @@
   "polish": [
     "Preschool bar (age 4): one object family, one hand action, no camera, nothing to read, one step per problem, large targets.",
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
-    "Whichever car goes in, the cars hop in turn behind the engine, one kind high and the other low, each with a puff of its colour. Right and wrong get the same reaction, so nothing on screen is a verdict and the first Check counts as the first try.",
-    "12-17: restyled onto the art kit (Art.Scene meadow, Art.Burst dust on each car put down, beside the train's own hops and puffs); goals and plays unchanged."
+    "12-17: restyled onto the art kit (Art.Scene meadow, Art.Burst dust on each car put down, beside the train's own hops and puffs); goals and plays unchanged.",
+    "12-22: the picture is now the drawn scene rail-yard (qa/drawings/scenes), asked for by Chris. The trains, choices and asks are unchanged. Whichever car goes in, the pull runs down the train from the engine: each car is tugged, lights up in its colour and sounds a low or a high note, one for each kind, so the pattern or its break is seen and heard. Right and wrong get the same reaction. The goal is met once the pull has reached the last car."
   ],
   "problems": [
     {

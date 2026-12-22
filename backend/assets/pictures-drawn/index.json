@@ -1,6 +1,47 @@
 {
  "pictures": [
   {
+   "id": "acorn-drawing",
+   "words": [
+    "acorn"
+   ],
+   "emoji": [
+    "🌰"
+   ],
+   "subject": "an acorn, brown and shiny, in its rough cup",
+   "lesson": {
+    "category": "nature",
+    "clue": "a squirrel hides it for the winter",
+    "stand_in": "🌰"
+   },
+   "about": "The seed of an oak tree, pointed at one end, in a scaly cup.",
+   "kind": "nature",
+   "shows": [
+    "trees",
+    "autumn",
+    "squirrels",
+    "seeds",
+    "letter A"
+   ],
+   "parts": [
+    "shadow",
+    "nut",
+    "cup"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5b7e935d3f5c2baf.svg",
+     "width": 720,
+     "height": 585
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/acorn"
+   },
+   "named": "Acorn"
+  },
+  {
    "id": "apple-drawing",
    "words": [
     "apple"
@@ -43,6 +84,52 @@
    "named": "Apple"
   },
   {
+   "id": "bag-drawing",
+   "words": [
+    "bag",
+    "handbag"
+   ],
+   "emoji": [
+    "👜",
+    "🛍️"
+   ],
+   "subject": "a red bag with two tan handles and a front pocket",
+   "lesson": {
+    "category": "object",
+    "clue": "you carry your things in it",
+    "stand_in": "👜"
+   },
+   "about": "A soft bag with handles, a pocket and a zip.",
+   "kind": "object",
+   "shows": [
+    "containers",
+    "carrying",
+    "letter B",
+    "short a",
+    "rhymes with tag"
+   ],
+   "parts": [
+    "shadow",
+    "handle",
+    "bag",
+    "rings",
+    "pocket",
+    "zip"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "60ff4158ed6ea790.svg",
+     "width": 714,
+     "height": 767
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bag"
+   },
+   "named": "Handbag"
+  },
+  {
    "id": "ball-drawing",
    "words": [
     "sphere",
@@ -78,6 +165,150 @@
     "spec": "my-tutoring-app/qa/drawings/specs/ball"
    },
    "named": "Soap bubble"
+  },
+  {
+   "id": "bed-drawing",
+   "words": [
+    "bed"
+   ],
+   "emoji": [
+    "🛏️",
+    "🛌"
+   ],
+   "subject": "a wooden bed with a white pillow and a blue patchwork quilt",
+   "lesson": {
+    "category": "furniture",
+    "clue": "you sleep in it at night",
+    "stand_in": "🛏️"
+   },
+   "about": "A wooden frame that holds a mattress, a pillow and a quilt.",
+   "kind": "furniture",
+   "shows": [
+    "home",
+    "bedtime",
+    "furniture",
+    "letter B",
+    "short e",
+    "rhymes with red"
+   ],
+   "parts": [
+    "shadow",
+    "frame",
+    "mattress",
+    "pillow",
+    "quilt",
+    "foot"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7b51673aad12f42c.svg",
+     "width": 912,
+     "height": 684
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bed"
+   },
+   "named": "wooden bed"
+  },
+  {
+   "id": "bell-drawing",
+   "words": [
+    "bell"
+   ],
+   "emoji": [
+    "🔔"
+   ],
+   "subject": "a brass bell hanging in a wooden stand",
+   "lesson": {
+    "category": "instrument",
+    "clue": "it goes ding dong when it swings",
+    "stand_in": "🔔"
+   },
+   "about": "A brass bell with a flared mouth, on a hook under a beam.",
+   "kind": "object",
+   "shows": [
+    "sounds",
+    "music",
+    "letter B",
+    "short e",
+    "rhymes with shell"
+   ],
+   "parts": [
+    "shadow",
+    "stand",
+    "bell",
+    "clapper",
+    "hook"
+   ],
+   "moves": "it swings from side to side and its clapper follows",
+   "forms": {
+    "drawing": {
+     "file": "9e88ede16768d6e3.svg",
+     "width": 938,
+     "height": 853
+    },
+    "moving": {
+     "file": "7059be1117374de2.svg",
+     "width": 938,
+     "height": 853
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bell"
+   },
+   "named": "Hanging bell"
+  },
+  {
+   "id": "box-drawing",
+   "words": [
+    "box",
+    "cardboard box"
+   ],
+   "emoji": [
+    "📦"
+   ],
+   "subject": "an open brown cardboard box",
+   "lesson": {
+    "category": "container",
+    "clue": "you put things inside it and fold it shut",
+    "stand_in": "📦"
+   },
+   "about": "Four walls and four flaps that fold over to shut it.",
+   "kind": "object",
+   "shows": [
+    "containers",
+    "inside and outside",
+    "packing",
+    "letter B",
+    "short o",
+    "rhymes with fox"
+   ],
+   "parts": [
+    "shadow",
+    "flaps",
+    "box"
+   ],
+   "moves": "its flaps fold shut and open again",
+   "forms": {
+    "drawing": {
+     "file": "d474076ddf66a437.svg",
+     "width": 1138,
+     "height": 682
+    },
+    "moving": {
+     "file": "1457b05f95c53e72.svg",
+     "width": 1260,
+     "height": 899
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/box"
+   },
+   "named": "Cardboard box"
   },
   {
    "id": "bulldozer-drawing",
@@ -118,16 +349,200 @@
      "height": 535
     },
     "moving": {
-     "file": "df506aeeb72ff59c.svg",
+     "file": "860549497ad1d6ee.svg",
      "width": 806,
      "height": 535
     }
    },
+   "named": "Bulldozer",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bulldozer"
+   }
+  },
+  {
+   "id": "bun-drawing",
+   "words": [
+    "bun",
+    "burger bun"
+   ],
+   "emoji": [
+    "🍞"
+   ],
+   "subject": "a round shiny bun with sesame seeds",
+   "lesson": {
+    "category": "food",
+    "clue": "it is soft and round and holds a burger",
+    "stand_in": "🍞"
    },
-   "named": "Bulldozer"
+   "about": "A soft round piece of bread with seeds on top.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "baking",
+    "letter B",
+    "short u",
+    "rhymes with sun"
+   ],
+   "parts": [
+    "shadow",
+    "bottom",
+    "top",
+    "seeds"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d18fe151e487c5ed.svg",
+     "width": 884,
+     "height": 606
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bun"
+   },
+   "named": "Sesame hamburger bun"
+  },
+  {
+   "id": "can-drawing",
+   "words": [
+    "can",
+    "tin can"
+   ],
+   "emoji": [
+    "🥫"
+   ],
+   "subject": "a steel can of tomatoes with a paper label and a pull ring",
+   "lesson": {
+    "category": "container",
+    "clue": "it is made of metal and keeps food inside",
+    "stand_in": "🥫"
+   },
+   "about": "A sealed steel can with ridges on its lid and a ring to open it.",
+   "kind": "container",
+   "shows": [
+    "kitchen",
+    "food",
+    "recycling",
+    "cylinder",
+    "letter C",
+    "short a",
+    "rhymes with pan"
+   ],
+   "parts": [
+    "shadow",
+    "can",
+    "lid",
+    "label",
+    "tomato"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "99ed8cf481cf0c89.svg",
+     "width": 770,
+     "height": 818
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/can"
+   },
+   "named": "Tomato can"
+  },
+  {
+   "id": "cap-drawing",
+   "words": [
+    "cap",
+    "baseball cap"
+   ],
+   "emoji": [
+    "🧢"
+   ],
+   "subject": "a blue baseball cap with a red bill",
+   "lesson": {
+    "category": "clothing",
+    "clue": "you wear it on your head and its bill keeps the sun out of your eyes",
+    "stand_in": "🧢"
+   },
+   "about": "A round soft cap with a stiff bill that shades the eyes.",
+   "kind": "clothing",
+   "shows": [
+    "clothes",
+    "sunny weather",
+    "baseball",
+    "letter C",
+    "short a",
+    "rhymes with map"
+   ],
+   "parts": [
+    "shadow",
+    "seams",
+    "button",
+    "bill",
+    "cap"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a11fb35d7214ef39.svg",
+     "width": 890,
+     "height": 503
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cap"
+   },
+   "named": "Baseball cap"
+  },
+  {
+   "id": "cat-drawing",
+   "words": [
+    "cat"
+   ],
+   "emoji": [
+    "🐈",
+    "🐱"
+   ],
+   "subject": "a grey tabby cat with dark stripes and green eyes, walking with its tail up",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has whiskers, and it says meow",
+    "stand_in": "🐈"
+   },
+   "about": "A short-haired tabby cat. It walks by moving one leg at a time and holds its head level. A tail held up is a friendly sign.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "mammals",
+    "four legs",
+    "paws",
+    "stripes",
+    "whiskers",
+    "how animals move",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, softly, with its head level and its tail curling.",
+   "forms": {
+    "drawing": {
+     "file": "89528bacecf17b03.svg",
+     "width": 781,
+     "height": 732
+    },
+    "moving": {
+     "file": "61051cfbc1c31b11.svg",
+     "width": 815,
+     "height": 738
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cat"
+   },
+   "named": "Cat"
   },
   {
    "id": "cement-mixer-drawing",
@@ -220,6 +635,53 @@
    "named": "Cone"
   },
   {
+   "id": "cow-drawing",
+   "words": [
+    "cow"
+   ],
+   "emoji": [
+    "🐄",
+    "🐮"
+   ],
+   "subject": "a black and white dairy cow with a pink udder, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it gives milk, and it says moo",
+    "stand_in": "🐄"
+   },
+   "about": "A Holstein dairy cow, 1.45 m at the withers, with split hooves and a tuft at the end of its tail.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "where milk comes from",
+    "how animals move"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, one leg at a time: left back, left front, right back, right front.",
+   "forms": {
+    "drawing": {
+     "file": "f92e4771db1ea7c5.svg",
+     "width": 854,
+     "height": 598
+    },
+    "moving": {
+     "file": "e825d120ed86fad7.svg",
+     "width": 863,
+     "height": 600
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cow"
+   },
+   "named": "Holstein cow"
+  },
+  {
    "id": "crane-truck-drawing",
    "words": [
     "crane",
@@ -277,53 +739,6 @@
    "named": "Truck-mounted crane"
   },
   {
-   "id": "cow-drawing",
-   "words": [
-    "cow"
-   ],
-   "emoji": [
-    "🐄",
-    "🐮"
-   ],
-   "subject": "a black and white dairy cow with a pink udder, walking",
-   "lesson": {
-    "category": "animal",
-    "clue": "it gives milk, and it says moo",
-    "stand_in": "🐄"
-   },
-   "about": "A Holstein dairy cow, 1.45 m at the withers, with split hooves and a tuft at the end of its tail.",
-   "kind": "animal",
-   "shows": [
-    "farm animals",
-    "mammals",
-    "four legs",
-    "where milk comes from",
-    "how animals move"
-   ],
-   "parts": [
-    "shadow",
-    "body"
-   ],
-   "moves": "It walks on the spot, one leg at a time: left back, left front, right back, right front.",
-   "forms": {
-    "drawing": {
-     "file": "b8ab45f9d5d8d3a2.svg",
-     "width": 854,
-     "height": 598
-    },
-    "moving": {
-     "file": "dcc60acdb0a48d0e.svg",
-     "width": 874,
-     "height": 600
-    }
-   },
-   "source": {
-    "kind": "drawn",
-    "spec": "my-tutoring-app/qa/drawings/specs/cow"
-   },
-   "named": "Cow"
-  },
-  {
    "id": "cube-drawing",
    "words": [
     "cube"
@@ -361,6 +776,50 @@
    "named": "Transparent cube"
   },
   {
+   "id": "cup-drawing",
+   "words": [
+    "cup",
+    "paper cup"
+   ],
+   "emoji": [
+    "🥤"
+   ],
+   "subject": "a blue paper cup of orange juice with a striped straw",
+   "lesson": {
+    "category": "kitchen thing",
+    "clue": "you drink juice from it",
+    "stand_in": "🥤"
+   },
+   "about": "A cup with no handle, wider at the top, with a rolled white rim.",
+   "kind": "kitchen",
+   "shows": [
+    "drinks",
+    "party",
+    "containers",
+    "letter C",
+    "short u"
+   ],
+   "parts": [
+    "shadow",
+    "cup",
+    "drink",
+    "straw",
+    "wave"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e2828f0d438349b9.svg",
+     "width": 727,
+     "height": 902
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cup"
+   },
+   "named": "Takeaway cup with straw"
+  },
+  {
    "id": "cylinder-drawing",
    "words": [
     "cylinder"
@@ -396,6 +855,104 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cylinder"
    },
    "named": "Glass cylinder"
+  },
+  {
+   "id": "dog-drawing",
+   "words": [
+    "dog"
+   ],
+   "emoji": [
+    "🐕",
+    "🐶"
+   ],
+   "subject": "a yellow Labrador dog trotting, with folded ears and its tail up",
+   "lesson": {
+    "category": "animal",
+    "clue": "it wags its tail, and it says woof",
+    "stand_in": "🐕"
+   },
+   "about": "A grown yellow Labrador. At a trot its feet land in pairs: one front foot with the back foot on the other side.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "mammals",
+    "four legs",
+    "paws",
+    "how animals move",
+    "letter D"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It trots on the spot. Its ears bounce and its tail sways.",
+   "forms": {
+    "drawing": {
+     "file": "2c4c56f92724f318.svg",
+     "width": 850,
+     "height": 651
+    },
+    "moving": {
+     "file": "381226a6a1a2180f.svg",
+     "width": 873,
+     "height": 676
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/dog"
+   },
+   "named": "Dog"
+  },
+  {
+   "id": "drum-drawing",
+   "words": [
+    "drum"
+   ],
+   "emoji": [
+    "🥁"
+   ],
+   "subject": "a red marching drum with white cords and two wooden sticks",
+   "lesson": {
+    "category": "instrument",
+    "clue": "you tap it with sticks to make a beat",
+    "stand_in": "🥁"
+   },
+   "about": "A tight white skin over a red shell, with gold hoops and zigzag cords.",
+   "kind": "instrument",
+   "shows": [
+    "music",
+    "sounds",
+    "letter D",
+    "short u",
+    "cylinder"
+   ],
+   "parts": [
+    "shadow",
+    "hoops",
+    "shell",
+    "cords",
+    "skin",
+    "sticks"
+   ],
+   "moves": "two sticks play it, one after the other",
+   "forms": {
+    "drawing": {
+     "file": "6ec3beb676fdef19.svg",
+     "width": 951,
+     "height": 667
+    },
+    "moving": {
+     "file": "c92ef893e9300e0d.svg",
+     "width": 957,
+     "height": 690
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/drum"
+   },
+   "named": "Rope-tension drum"
   },
   {
    "id": "dump-truck-drawing",
@@ -500,6 +1057,102 @@
    "named": "Bald eagle"
   },
   {
+   "id": "egg-drawing",
+   "words": [
+    "egg"
+   ],
+   "emoji": [
+    "🥚"
+   ],
+   "subject": "a brown hen egg with small speckles",
+   "lesson": {
+    "category": "food",
+    "clue": "a hen lays it",
+    "stand_in": "🥚"
+   },
+   "about": "A whole egg in its shell, wider at the bottom.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "farm",
+    "what hatches",
+    "letter E",
+    "short e",
+    "oval"
+   ],
+   "parts": [
+    "shadow",
+    "egg"
+   ],
+   "moves": "it rocks from side to side",
+   "forms": {
+    "drawing": {
+     "file": "4a0cc3dd2f69dde7.svg",
+     "width": 651,
+     "height": 734
+    },
+    "moving": {
+     "file": "5c3603dc62f58b67.svg",
+     "width": 730,
+     "height": 738
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/egg"
+   },
+   "named": "Egg"
+  },
+  {
+   "id": "elephant-drawing",
+   "words": [
+    "elephant"
+   ],
+   "emoji": [
+    "🐘"
+   ],
+   "subject": "an African elephant with big ears, a long trunk and two tusks, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is very big and has a long trunk",
+    "stand_in": "🐘"
+   },
+   "about": "A grown African savanna elephant, 3.2 m at the shoulder. It never has all four feet off the ground.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "mammals",
+    "four legs",
+    "trunk",
+    "tusks",
+    "big and small",
+    "how animals move",
+    "letter E"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot. Its trunk swings and its ears fan slowly.",
+   "forms": {
+    "drawing": {
+     "file": "3de037da5e3f2602.svg",
+     "width": 826,
+     "height": 635
+    },
+    "moving": {
+     "file": "cc0e6e1383e4ff6c.svg",
+     "width": 828,
+     "height": 637
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/elephant"
+   },
+   "named": "Elephant"
+  },
+  {
    "id": "excavator-drawing",
    "words": [
     "excavator",
@@ -552,6 +1205,58 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/excavator"
    }
+  },
+  {
+   "id": "fan-drawing",
+   "words": [
+    "fan",
+    "electric fan"
+   ],
+   "emoji": [
+    "🪭"
+   ],
+   "subject": "an electric desk fan with three blue blades behind a wire guard",
+   "lesson": {
+    "category": "object",
+    "clue": "it blows air to keep you cool",
+    "stand_in": "🪭"
+   },
+   "about": "Three blades turn behind a round wire guard and push the air.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "keeping cool",
+    "wind",
+    "machines",
+    "letter F",
+    "short a",
+    "rhymes with van"
+   ],
+   "parts": [
+    "shadow",
+    "guard",
+    "base",
+    "motor",
+    "blades"
+   ],
+   "moves": "its blades spin round",
+   "forms": {
+    "drawing": {
+     "file": "85427de41958f718.svg",
+     "width": 662,
+     "height": 913
+    },
+    "moving": {
+     "file": "e86854aaf731a5ff.svg",
+     "width": 662,
+     "height": 913
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fan"
+   },
+   "named": "Pedestal fan"
   },
   {
    "id": "fire-truck-drawing",
@@ -662,11 +1367,11 @@
      "height": 881
     }
    },
+   "named": "Freight train",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
-   },
-   "named": "Freight train"
+   }
   },
   {
    "id": "hammer-drawing",
@@ -708,6 +1413,51 @@
     "spec": "my-tutoring-app/qa/drawings/specs/hammer"
    },
    "named": "Claw hammer"
+  },
+  {
+   "id": "hat-drawing",
+   "words": [
+    "hat",
+    "sun hat",
+    "straw hat"
+   ],
+   "emoji": [
+    "👒",
+    "🎩"
+   ],
+   "subject": "a straw sun hat with a wide brim and a red ribbon",
+   "lesson": {
+    "category": "clothing",
+    "clue": "you wear it on your head",
+    "stand_in": "👒"
+   },
+   "about": "A round crown above a wide brim that keeps the sun off.",
+   "kind": "clothing",
+   "shows": [
+    "clothes",
+    "sunny weather",
+    "letter H",
+    "short a",
+    "rhymes with cat"
+   ],
+   "parts": [
+    "shadow",
+    "brim",
+    "crown",
+    "ribbon"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3a96b7bc4e5e41b2.svg",
+     "width": 974,
+     "height": 625
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hat"
+   },
+   "named": "Straw sun hat"
   },
   {
    "id": "hen-drawing",
@@ -787,13 +1537,13 @@
    "moves": "It walks on the spot with a real four-beat walk, and its head nods with each front step.",
    "forms": {
     "drawing": {
-     "file": "2d7261f77bf1caed.svg",
+     "file": "91f7eaf6d605b491.svg",
      "width": 821,
      "height": 732
     },
     "moving": {
-     "file": "51daa13c6dc7561b.svg",
-     "width": 833,
+     "file": "05256ec424572074.svg",
+     "width": 823,
      "height": 739
     }
    },
@@ -802,6 +1552,185 @@
     "spec": "my-tutoring-app/qa/drawings/specs/horse"
    },
    "named": "Horse"
+  },
+  {
+   "id": "horse-gallop-drawing",
+   "words": [
+    "gallop",
+    "galloping horse"
+   ],
+   "emoji": [],
+   "subject": "a bay horse galloping, with its mane and tail blown back",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is how a horse runs when it goes as fast as it can",
+    "stand_in": "🐎"
+   },
+   "about": "The fastest way a horse runs. The back feet land, then the front feet, then all four are off the ground at once, folded under the body.",
+   "kind": "animal",
+   "shows": [
+    "how animals move",
+    "fast and slow",
+    "running",
+    "mammals",
+    "farm animals"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It gallops on the spot, and once in each stride all four feet are in the air.",
+   "forms": {
+    "drawing": {
+     "file": "858557e9c06ce650.svg",
+     "width": 810,
+     "height": 525
+    },
+    "moving": {
+     "file": "79d9b5b4947a61d1.svg",
+     "width": 838,
+     "height": 600
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/horse-gallop"
+   },
+   "named": null
+  },
+  {
+   "id": "jam-drawing",
+   "words": [
+    "jam",
+    "strawberry jam"
+   ],
+   "emoji": [
+    "🍓"
+   ],
+   "subject": "a glass jar of strawberry jam with a red checked cloth top",
+   "lesson": {
+    "category": "food",
+    "clue": "it is sweet and red and you spread it on bread",
+    "stand_in": "🍓"
+   },
+   "about": "Cooked sweet strawberries in a glass jar, with a strawberry on the label.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "breakfast",
+    "sweet",
+    "letter J",
+    "short a"
+   ],
+   "parts": [
+    "shadow",
+    "jam",
+    "lid",
+    "label"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "ecc0ea150907a5d2.svg",
+     "width": 940,
+     "height": 827
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/jam"
+   },
+   "named": "Strawberry jam jar"
+  },
+  {
+   "id": "key-drawing",
+   "words": [
+    "key"
+   ],
+   "emoji": [
+    "🔑",
+    "🗝️"
+   ],
+   "subject": "an old brass door key with a clover-shaped handle",
+   "lesson": {
+    "category": "object",
+    "clue": "it opens a locked door",
+    "stand_in": "🔑"
+   },
+   "about": "A round bar with teeth at one end and rings to turn at the other.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "opening a door",
+    "letter K",
+    "metal"
+   ],
+   "parts": [
+    "shadow",
+    "bow",
+    "shank",
+    "bit"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "14a242f5d4bc4764.svg",
+     "width": 825,
+     "height": 545
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/key"
+   },
+   "named": "Ornate key"
+  },
+  {
+   "id": "kite-drawing",
+   "words": [
+    "kite"
+   ],
+   "emoji": [
+    "🪁"
+   ],
+   "subject": "a red and yellow diamond kite on a string, flying, with a tail of bows",
+   "lesson": {
+    "category": "toy",
+    "clue": "it flies high on a windy day",
+    "stand_in": "🪁"
+   },
+   "about": "Cloth over two crossed sticks, with a tail that keeps it steady.",
+   "kind": "toy",
+   "shows": [
+    "wind",
+    "weather",
+    "toys",
+    "letter K",
+    "diamond shape",
+    "colours"
+   ],
+   "parts": [
+    "sail",
+    "sticks",
+    "tail",
+    "string"
+   ],
+   "moves": "it sways in the wind and its tail waves",
+   "forms": {
+    "drawing": {
+     "file": "671be59239be3e50.svg",
+     "width": 472,
+     "height": 959
+    },
+    "moving": {
+     "file": "47d20ff93127a9b9.svg",
+     "width": 484,
+     "height": 998
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/kite"
+   },
+   "named": "Diamond kite"
   },
   {
    "id": "locomotive-drawing",
@@ -855,6 +1784,540 @@
    "named": "Diesel locomotive"
   },
   {
+   "id": "log-drawing",
+   "words": [
+    "log"
+   ],
+   "emoji": [
+    "🪵"
+   ],
+   "subject": "a cut log with rough bark and rings on its end",
+   "lesson": {
+    "category": "nature",
+    "clue": "it is cut from a tree trunk",
+    "stand_in": "🪵"
+   },
+   "about": "A piece of a tree trunk with one ring for each year it grew.",
+   "kind": "nature",
+   "shows": [
+    "trees",
+    "wood",
+    "forest",
+    "cylinder",
+    "letter L",
+    "short o",
+    "rhymes with dog"
+   ],
+   "parts": [
+    "shadow",
+    "bark",
+    "knot",
+    "end"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c3a002f25e59de4c.svg",
+     "width": 898,
+     "height": 595
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/log"
+   },
+   "named": "Log"
+  },
+  {
+   "id": "map-drawing",
+   "words": [
+    "map",
+    "treasure map"
+   ],
+   "emoji": [
+    "🗺️"
+   ],
+   "subject": "a folded paper map of an island with a path to a red cross",
+   "lesson": {
+    "category": "object",
+    "clue": "it shows you which way to go",
+    "stand_in": "🗺️"
+   },
+   "about": "A picture of a place from above, with sea, land, hills and a path.",
+   "kind": "object",
+   "shows": [
+    "finding the way",
+    "places",
+    "islands",
+    "letter M",
+    "short a",
+    "rhymes with cap"
+   ],
+   "parts": [
+    "shadow",
+    "paper",
+    "sea",
+    "land",
+    "cross",
+    "path",
+    "hills"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b2a4915d9a2d8b03.svg",
+     "width": 901,
+     "height": 535
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/map"
+   },
+   "named": "Treasure map"
+  },
+  {
+   "id": "moon-drawing",
+   "words": [
+    "moon",
+    "crescent moon"
+   ],
+   "emoji": [
+    "🌙"
+   ],
+   "subject": "a crescent moon with grey craters",
+   "lesson": {
+    "category": "nature",
+    "clue": "you see it in the sky at night",
+    "stand_in": "🌙"
+   },
+   "about": "The lit part of the moon, curved like a banana, with round craters.",
+   "kind": "nature",
+   "shows": [
+    "sky",
+    "night",
+    "space",
+    "letter M",
+    "rhymes with spoon"
+   ],
+   "parts": [
+    "moon",
+    "craters"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b35944b5482a52ba.svg",
+     "width": 673,
+     "height": 768
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/moon"
+   },
+   "named": "Crescent Moon"
+  },
+  {
+   "id": "mop-drawing",
+   "words": [
+    "mop"
+   ],
+   "emoji": [
+    "🧹"
+   ],
+   "subject": "a white string mop with a wooden handle",
+   "lesson": {
+    "category": "object",
+    "clue": "you wash the floor with it",
+    "stand_in": "🧹"
+   },
+   "about": "Thick cotton strings on a long handle, for washing a floor.",
+   "kind": "object",
+   "shows": [
+    "cleaning",
+    "home",
+    "letter M",
+    "short o",
+    "rhymes with hop"
+   ],
+   "parts": [
+    "shadow",
+    "strings",
+    "head",
+    "handle"
+   ],
+   "moves": "it swishes from side to side and its strings follow",
+   "forms": {
+    "drawing": {
+     "file": "1da24a9beb6c4509.svg",
+     "width": 738,
+     "height": 1003
+    },
+    "moving": {
+     "file": "c603cb9a75c43ee4.svg",
+     "width": 764,
+     "height": 1006
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mop"
+   },
+   "named": "String mop"
+  },
+  {
+   "id": "mug-drawing",
+   "words": [
+    "mug"
+   ],
+   "emoji": [
+    "☕"
+   ],
+   "subject": "a blue mug of cocoa with a big handle",
+   "lesson": {
+    "category": "kitchen thing",
+    "clue": "it has a handle and holds a hot drink",
+    "stand_in": "☕"
+   },
+   "about": "A heavy glazed cup with one handle, for hot drinks.",
+   "kind": "kitchen",
+   "shows": [
+    "kitchen",
+    "hot drinks",
+    "containers",
+    "letter M",
+    "short u",
+    "rhymes with bug"
+   ],
+   "parts": [
+    "shadow",
+    "handle",
+    "mug",
+    "cocoa"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "52e18a069591a362.svg",
+     "width": 847,
+     "height": 729
+    }
+   },
+   "named": "Mug",
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mug"
+   }
+  },
+  {
+   "id": "nest-drawing",
+   "words": [
+    "nest",
+    "bird's nest"
+   ],
+   "emoji": [
+    "🪺",
+    "🪹"
+   ],
+   "subject": "a round nest of twigs with three blue eggs",
+   "lesson": {
+    "category": "nature",
+    "clue": "a bird builds it and lays eggs in it",
+    "stand_in": "🪺"
+   },
+   "about": "Twigs wound into a deep bowl that keeps eggs together.",
+   "kind": "nature",
+   "shows": [
+    "birds",
+    "spring",
+    "animal homes",
+    "letter N",
+    "short e",
+    "counting three"
+   ],
+   "parts": [
+    "shadow",
+    "nest",
+    "eggs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3ee5a2139c11e344.svg",
+     "width": 868,
+     "height": 599
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/nest"
+   },
+   "named": "Bird nest"
+  },
+  {
+   "id": "pan-drawing",
+   "words": [
+    "pan",
+    "frying pan"
+   ],
+   "emoji": [
+    "🍳"
+   ],
+   "subject": "a red frying pan with a grey cooking surface and a wooden handle",
+   "lesson": {
+    "category": "kitchen thing",
+    "clue": "you fry an egg in it",
+    "stand_in": "🍳"
+   },
+   "about": "A wide shallow pan with sloping sides and one long handle.",
+   "kind": "kitchen",
+   "shows": [
+    "kitchen",
+    "cooking",
+    "letter P",
+    "short a",
+    "rhymes with fan"
+   ],
+   "parts": [
+    "shadow",
+    "pan",
+    "handle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a4a5236b8c0a8b3f.svg",
+     "width": 1195,
+     "height": 454
+    }
+   },
+   "named": "Frying pan",
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pan"
+   }
+  },
+  {
+   "id": "pen-drawing",
+   "words": [
+    "pen"
+   ],
+   "emoji": [
+    "🖊️"
+   ],
+   "subject": "a blue ballpoint pen with a steel tip and clip",
+   "lesson": {
+    "category": "school thing",
+    "clue": "you write with it in ink",
+    "stand_in": "🖊️"
+   },
+   "about": "A thin tube with a rubber grip, a metal tip and a button to click.",
+   "kind": "school",
+   "shows": [
+    "writing",
+    "school",
+    "letter P",
+    "short e",
+    "rhymes with ten"
+   ],
+   "parts": [
+    "shadow",
+    "button",
+    "barrel",
+    "clip",
+    "band",
+    "grip",
+    "ink",
+    "tip"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d6595efda9357559.svg",
+     "width": 842,
+     "height": 702
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pen"
+   },
+   "named": "Ballpoint pen"
+  },
+  {
+   "id": "pig-drawing",
+   "words": [
+    "pig"
+   ],
+   "emoji": [
+    "🐖",
+    "🐷"
+   ],
+   "subject": "a pink farm pig with a flat snout and a curly tail, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has a flat snout and a curly tail, and it says oink",
+    "stand_in": "🐖"
+   },
+   "about": "A Large White pig with standing ears, short legs and split hooves.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "snout",
+    "how animals move"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot with short steps.",
+   "forms": {
+    "drawing": {
+     "file": "1e35c88aeace46d0.svg",
+     "width": 824,
+     "height": 526
+    },
+    "moving": {
+     "file": "3aa3d567a9e41b4b.svg",
+     "width": 824,
+     "height": 527
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pig"
+   },
+   "named": "Pig"
+  },
+  {
+   "id": "pot-drawing",
+   "words": [
+    "pot",
+    "cooking pot",
+    "soup pot"
+   ],
+   "emoji": [
+    "🍲"
+   ],
+   "subject": "a steel cooking pot of vegetable soup with two black handles",
+   "lesson": {
+    "category": "kitchen thing",
+    "clue": "you cook soup in it",
+    "stand_in": "🍲"
+   },
+   "about": "A deep pot with straight sides and a handle on each side.",
+   "kind": "kitchen",
+   "shows": [
+    "kitchen",
+    "cooking",
+    "soup",
+    "letter P",
+    "short o",
+    "rhymes with dot"
+   ],
+   "parts": [
+    "shadow",
+    "handles",
+    "pot",
+    "soup",
+    "vegetables"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a3894a6d4f271a02.svg",
+     "width": 975,
+     "height": 660
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pot"
+   },
+   "named": "Stockpot"
+  },
+  {
+   "id": "ring-drawing",
+   "words": [
+    "ring",
+    "diamond ring"
+   ],
+   "emoji": [
+    "💍"
+   ],
+   "subject": "a gold ring with a sparkling blue stone",
+   "lesson": {
+    "category": "object",
+    "clue": "you wear it on your finger",
+    "stand_in": "💍"
+   },
+   "about": "A round gold band that fits a finger, with a cut stone on top.",
+   "kind": "object",
+   "shows": [
+    "jewellery",
+    "circle",
+    "letter R",
+    "rhymes with king"
+   ],
+   "parts": [
+    "shadow",
+    "band",
+    "setting",
+    "stone"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f40e08bcfdb31fed.svg",
+     "width": 738,
+     "height": 803
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ring"
+   },
+   "named": "Gemstone engagement ring"
+  },
+  {
+   "id": "rock-drawing",
+   "words": [
+    "rock",
+    "stone",
+    "boulder"
+   ],
+   "emoji": [
+    "🪨"
+   ],
+   "subject": "a big grey rock with flat worn faces, and three pebbles",
+   "lesson": {
+    "category": "nature",
+    "clue": "it is hard and heavy and lies on the ground",
+    "stand_in": "🪨"
+   },
+   "about": "Hard, heavy stone with flat faces and rough edges.",
+   "kind": "nature",
+   "shows": [
+    "ground",
+    "nature",
+    "hard and soft",
+    "letter R",
+    "short o",
+    "rhymes with sock"
+   ],
+   "parts": [
+    "shadow",
+    "rock",
+    "pebbles"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "08003e720c3e7af7.svg",
+     "width": 1098,
+     "height": 626
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rock"
+   },
+   "named": "Boulder"
+  },
+  {
    "id": "school-bus-drawing",
    "words": [
     "school bus",
@@ -906,53 +2369,6 @@
    "named": "School bus"
   },
   {
-   "id": "pig-drawing",
-   "words": [
-    "pig"
-   ],
-   "emoji": [
-    "🐖",
-    "🐷"
-   ],
-   "subject": "a pink farm pig with a flat snout and a curly tail, walking",
-   "lesson": {
-    "category": "animal",
-    "clue": "it has a flat snout and a curly tail, and it says oink",
-    "stand_in": "🐖"
-   },
-   "about": "A Large White pig with standing ears, short legs and split hooves.",
-   "kind": "animal",
-   "shows": [
-    "farm animals",
-    "mammals",
-    "four legs",
-    "snout",
-    "how animals move"
-   ],
-   "parts": [
-    "shadow",
-    "body"
-   ],
-   "moves": "It walks on the spot with short steps.",
-   "forms": {
-    "drawing": {
-     "file": "8918f236fc68807d.svg",
-     "width": 824,
-     "height": 526
-    },
-    "moving": {
-     "file": "ec3b488b1be5f206.svg",
-     "width": 824,
-     "height": 527
-    }
-   },
-   "source": {
-    "kind": "drawn",
-    "spec": "my-tutoring-app/qa/drawings/specs/pig"
-   },
-   "named": "Pig"
-  },
-  {
    "id": "sheep-drawing",
    "words": [
     "sheep"
@@ -982,13 +2398,13 @@
    "moves": "It walks on the spot, one leg at a time.",
    "forms": {
     "drawing": {
-     "file": "97fd29a9589657ec.svg",
+     "file": "7249106baeb0beb9.svg",
      "width": 794,
      "height": 648
     },
     "moving": {
-     "file": "4a10783245b8b6c5.svg",
-     "width": 801,
+     "file": "a30519b45690e8c8.svg",
+     "width": 795,
      "height": 650
     }
    },
@@ -996,7 +2412,136 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sheep"
    },
-   "named": "Domestic sheep"
+   "named": "Black-faced sheep"
+  },
+  {
+   "id": "sock-drawing",
+   "words": [
+    "sock"
+   ],
+   "emoji": [
+    "🧦"
+   ],
+   "subject": "a blue and white striped wool sock with a red heel and toe",
+   "lesson": {
+    "category": "clothing",
+    "clue": "you pull it on your foot before your shoe",
+    "stand_in": "🧦"
+   },
+   "about": "A knitted sock with a ribbed top.",
+   "kind": "clothing",
+   "shows": [
+    "clothes",
+    "feet",
+    "getting dressed",
+    "letter S",
+    "short o",
+    "rhymes with rock"
+   ],
+   "parts": [
+    "shadow",
+    "inside",
+    "sock"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "613d2b3d4b199fda.svg",
+     "width": 911,
+     "height": 779
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sock"
+   },
+   "named": "Striped sock"
+  },
+  {
+   "id": "spoon-drawing",
+   "words": [
+    "spoon"
+   ],
+   "emoji": [
+    "🥄"
+   ],
+   "subject": "a shiny steel spoon",
+   "lesson": {
+    "category": "kitchen thing",
+    "clue": "you eat soup with it",
+    "stand_in": "🥄"
+   },
+   "about": "A round shallow bowl at the end of a long handle.",
+   "kind": "kitchen",
+   "shows": [
+    "kitchen",
+    "eating",
+    "letter S",
+    "rhymes with moon"
+   ],
+   "parts": [
+    "shadow",
+    "spoon"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e17b6a008518e456.svg",
+     "width": 717,
+     "height": 630
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/spoon"
+   },
+   "named": "Spoon"
+  },
+  {
+   "id": "star-drawing",
+   "words": [
+    "star",
+    "gold star"
+   ],
+   "emoji": [
+    "⭐",
+    "🌟"
+   ],
+   "subject": "a gold five-pointed star with a ridge down each point",
+   "lesson": {
+    "category": "shape",
+    "clue": "it has five points and twinkles at night",
+    "stand_in": "⭐"
+   },
+   "about": "Five points round a middle, each with a sharp ridge.",
+   "kind": "shape",
+   "shows": [
+    "sky",
+    "night",
+    "shapes",
+    "letter S",
+    "rhymes with car",
+    "counting five"
+   ],
+   "parts": [
+    "star"
+   ],
+   "moves": "it turns from side to side and glints",
+   "forms": {
+    "drawing": {
+     "file": "89b5bc8062e6c9a6.svg",
+     "width": 860,
+     "height": 825
+    },
+    "moving": {
+     "file": "73e9dbb050c3a246.svg",
+     "width": 873,
+     "height": 850
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/star"
+   },
+   "named": "Five-pointed star"
   },
   {
    "id": "stop-sign-drawing",
@@ -1040,6 +2585,54 @@
    "named": "Stop sign"
   },
   {
+   "id": "sun-drawing",
+   "words": [
+    "sun"
+   ],
+   "emoji": [
+    "☀️",
+    "🌞"
+   ],
+   "subject": "the sun, a glowing gold ball with twelve rays",
+   "lesson": {
+    "category": "nature",
+    "clue": "it shines in the sky and keeps us warm",
+    "stand_in": "☀️"
+   },
+   "about": "A round hot ball of light with rays all round it.",
+   "kind": "nature",
+   "shows": [
+    "sky",
+    "weather",
+    "day and night",
+    "letter S",
+    "short u",
+    "rhymes with run"
+   ],
+   "parts": [
+    "rays",
+    "sun"
+   ],
+   "moves": "its rays turn slowly round it",
+   "forms": {
+    "drawing": {
+     "file": "e032a21444dd2337.svg",
+     "width": 842,
+     "height": 734
+    },
+    "moving": {
+     "file": "e59dd35d7a4c4d24.svg",
+     "width": 842,
+     "height": 842
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sun"
+   },
+   "named": "Sun"
+  },
+  {
    "id": "tractor-drawing",
    "words": [
     "tractor"
@@ -1078,16 +2671,16 @@
      "height": 532
     },
     "moving": {
-     "file": "8354b9e7ef3330ab.svg",
+     "file": "70bb6f3bd969ab0c.svg",
      "width": 697,
      "height": 532
     }
    },
+   "named": "Farm tractor",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/tractor"
-   },
-   "named": "Farm tractor"
+   }
   },
   {
    "id": "trash-truck-drawing",
@@ -1192,6 +2785,52 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trout"
    }
+  },
+  {
+   "id": "web-drawing",
+   "words": [
+    "web",
+    "spider web"
+   ],
+   "emoji": [
+    "🕸️"
+   ],
+   "subject": "a spider's web with drops of dew, hung between twigs",
+   "lesson": {
+    "category": "nature",
+    "clue": "a spider makes it from sticky thread",
+    "stand_in": "🕸️"
+   },
+   "about": "Straight threads from the middle, crossed by rounds of sticky thread.",
+   "kind": "nature",
+   "shows": [
+    "spiders",
+    "garden",
+    "letter W",
+    "short e"
+   ],
+   "parts": [
+    "twigs",
+    "web"
+   ],
+   "moves": "it sways in the breeze",
+   "forms": {
+    "drawing": {
+     "file": "c881ca4bc9868f0f.svg",
+     "width": 867,
+     "height": 917
+    },
+    "moving": {
+     "file": "f88a5670ae457e36.svg",
+     "width": 867,
+     "height": 917
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/web"
+   },
+   "named": "Orb-weaver spider web"
   },
   {
    "id": "wheel-loader-drawing",
