@@ -1,5 +1,6 @@
 import type { ContentOracle, OracleResult, OracleViolation } from './types';
 import { asRecordArray } from './helpers';
+import { rhymes, rhymingPairs } from '../../wordSpace/rhymePairs';
 
 const norm = (value: unknown): string => String(value ?? '').trim().toLowerCase();
 
@@ -149,6 +150,10 @@ const verifyRhymeHunt = (data: Record<string, unknown>, violations: OracleViolat
     const b = norm(round.rhymeWordB);
     if (!a || !b || a === b || !endingSet.has(a) || !endingSet.has(b)) {
       violations.push({ check: 'answer-key-desync', where, detail: 'the two distinct declared rhyme words must both be derived line endings' });
+    } else if (!rhymes(a, b)) {
+      violations.push({ check: 'answer-key-desync', where, detail: `the key "${a}" / "${b}" does not rhyme` });
+    } else if (rhymingPairs(endings).length > 1) {
+      violations.push({ check: 'answer-key-desync', where, detail: `more than one pair rhymes: ${rhymingPairs(endings).map((p) => p.join('/')).join(', ')}` });
     }
   }
 

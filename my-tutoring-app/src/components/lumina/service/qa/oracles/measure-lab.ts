@@ -56,6 +56,10 @@ function isInt(v: unknown): v is number {
   return Number.isInteger(v);
 }
 
+/** Everyday things nobody would mistake for heavy, and ones nobody would mistake for light. */
+const LIGHT_THING = /\b(?:feather|leaf|paper|napkin|tissue|cotton ball|balloon|sticker|straw)\b/i;
+const HEAVY_THING = /\b(?:brick|rock|stone|book|ball|melon|watermelon|pumpkin|hammer|backpack|boot|spoon|apple|shoe)\b/i;
+
 interface ObjLike { id: string; name: string; weight: number }
 interface ContainerLike { id: string; name: string; shape: string; capacity: number; filled?: number }
 
@@ -135,6 +139,14 @@ export const measureLabOracle: ContentOracle = {
           }
           // Leak: the prompt must not say which one wins.
           const lighter = left.weight > right.weight ? right : left;
+          // Independence from the shipped weights: things whose real weight everyone knows.
+          if (LIGHT_THING.test(heavier.name) && HEAVY_THING.test(lighter.name)) {
+            violations.push({
+              check: 'answer-key-desync',
+              where: id,
+              detail: `the "${heavier.name}" is keyed as heavier than the "${lighter.name}" — a real one is lighter`,
+            });
+          }
           for (const [label, text] of [['prompt', prompt], ['hint', hint]] as const) {
             if (/\bheavier than\b|\bis the heaviest\b/i.test(text)
               || (containsWord(text, heavier.name) && /\bheavier\b/i.test(text.split(heavier.name)[1] ?? ''))) {
