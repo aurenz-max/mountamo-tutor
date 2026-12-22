@@ -4,15 +4,16 @@
 // no tier, or a multi-digit objective no space fits, keeps selectFacts.
 //
 //   node scripts/difficulty-lab/mx-tier-wiring-probe.mjs --run [--runs 2] [--mode fluency|build|missing_factor]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 process.env.LUMINA_FIT_GATE = 'off';
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : dflt; };

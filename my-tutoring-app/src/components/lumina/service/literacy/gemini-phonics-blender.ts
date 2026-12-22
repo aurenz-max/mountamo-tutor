@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import { makeLetterItems } from '../../primitives/visual-primitives/literacy/letterBuild';
 import type { GenerationContext, SupportTier } from "../generation/generationContext";

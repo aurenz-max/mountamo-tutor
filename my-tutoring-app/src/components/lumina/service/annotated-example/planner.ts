@@ -16,7 +16,7 @@
  * a 1:1 algebra plan that always works.
  */
 
-import { Type, Schema, ThinkingLevel } from '@google/genai';
+import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type { SolverBlock } from './blocks';
 import type { StepType, StepSpec, PlannerDebugPayload } from '../../primitives/annotated-example/types';

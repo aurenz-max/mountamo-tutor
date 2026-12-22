@@ -3,7 +3,7 @@
  * writes the spec, code checks it, a failing spec is sent back with its problems, and after the
  * last attempt the generator throws rather than show something wrong.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { brief, generateChecked, type DrawerAsk } from './gemini-drawers';
 import {
   bandScaleProblems, magnitudeLadderProblems, metricSwitchProblems, rangeBarsProblems,

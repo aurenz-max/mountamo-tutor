@@ -1,5 +1,5 @@
 import { normalizeSupportTier, resolveSupportStructure, resolveProblemShape, buildTierPromptSection, letterStructure } from '../../primitives/visual-primitives/literacy/letterWorkshopDifficulty';
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { resolveEvalModes, constrainChallengeTypeEnum, buildModeConstraintSection, type ChallengeTypeDoc } from '../evalMode';
 import { LETTER_WORKSHOP_MODES, isLetterWorkshopMode, type LetterWorkshopMode } from '../../primitives/visual-primitives/literacy/letterWorkshopModes';

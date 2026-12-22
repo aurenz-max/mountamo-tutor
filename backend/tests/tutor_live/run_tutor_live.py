@@ -3324,13 +3324,13 @@ JUDGE_MODEL = "gemini-flash-latest"
 
 
 def _judge_api_key() -> Optional[str]:
-    key = os.getenv("GEMINI_API_KEY")
+    key = os.getenv("OPENAI_API_KEY")
     if key:
         return key
     # backend/.env carries the backend's key; loaded lazily so journeys with no
     # judged beats never need it.
     load_dotenv(os.path.join(REPO_ROOT, "backend", ".env"))
-    return os.getenv("GEMINI_API_KEY")
+    return os.getenv("OPENAI_API_KEY")
 
 
 def judge_beats(results: List["BeatResult"]) -> List[Dict[str, str]]:
@@ -3343,7 +3343,7 @@ def judge_beats(results: List["BeatResult"]) -> List[Dict[str, str]]:
     findings: List[Dict[str, str]] = []
     if not key:
         return [{"severity": "WARN", "check": "judge-unavailable", "beat": "*",
-                 "detail": "GEMINI_API_KEY not found — judged beats were NOT evaluated"}]
+                 "detail": "OPENAI_API_KEY not found — judged beats were NOT evaluated"}]
     client = _genai.Client(api_key=key)
     for r in judged:
         student_texts = [m.get("content", "") for m in r.beat.sends if m.get("type") == "text"]

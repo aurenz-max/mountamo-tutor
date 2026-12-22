@@ -16,7 +16,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 from app.services.genai_client import ai_client
-from google.genai import types as genai_types
+from app.services import ai_types as genai_types
 
 from app.core.config import settings
 from app.core.security import require_designer
@@ -46,7 +46,7 @@ from app.models.authoring import (
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-LLM_MODEL = "gemini-3.1-flash-lite-preview"
+LLM_MODEL = "fast"
 
 
 # ------------------------------------------------------------------ #

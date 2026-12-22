@@ -4,7 +4,7 @@
  * second picture that also fits means the stop's answer is not settled by what the child meets. Code cannot judge
  * that; a second reader can.
  */
-import { Type, ThinkingLevel, type Schema } from '@google/genai';
+import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import type { WonderWalkStop } from '../../../primitives/visual-primitives/core/wonder-walk/WonderWalk';
 

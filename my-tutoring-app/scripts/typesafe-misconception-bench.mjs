@@ -27,9 +27,10 @@
  * Usage:
  *   node scripts/typesafe-misconception-bench.mjs [--probes A,B,C] [--limit N]
  *        [--base http://localhost:3000] [--out qa/typesafe]
- * Needs the dev server on :3000 (distiller route) and GEMINI_API_KEY +
+ * Needs the dev server on :3000 (distiller route) and OPENAI_API_KEY +
  * TYPESAFE_API_KEY in .env.local.
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import * as vite from 'vite';
@@ -46,8 +47,8 @@ const TS_MODEL = process.env.TYPESAFE_MODEL || 'jev-latest';
 const envText = readFileSync('.env.local', 'utf8');
 const readEnv = (k) => process.env[k] || envText.match(new RegExp(`^${k}=(.*)$`, 'm'))?.[1].trim().replace(/^["']|["']$/g, '');
 const TS_KEY = readEnv('TYPESAFE_API_KEY');
-process.env.GEMINI_API_KEY = readEnv('GEMINI_API_KEY');
-if (!TS_KEY || !process.env.GEMINI_API_KEY) { console.error('need TYPESAFE_API_KEY and GEMINI_API_KEY'); process.exit(2); }
+process.env.OPENAI_API_KEY = readEnv('OPENAI_API_KEY');
+if (!TS_KEY || !process.env.OPENAI_API_KEY) { console.error('need TYPESAFE_API_KEY and OPENAI_API_KEY'); process.exit(2); }
 
 const mean = (xs) => { xs = xs.map((x) => (typeof x === 'boolean' ? Number(x) : x)).filter((x) => typeof x === 'number' && !Number.isNaN(x)); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN; };
 const pct = (x) => (Number.isNaN(x) ? '-' : `${Math.round(x * 100)}%`);

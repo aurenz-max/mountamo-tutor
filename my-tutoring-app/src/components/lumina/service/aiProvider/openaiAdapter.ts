@@ -5,7 +5,7 @@
  * Text and tool loops go to the Responses API, pictures to the Images API. Every text request sets `store: false`.
  * Docs: https://developers.openai.com/api/docs/guides/reasoning, .../guides/structured-outputs, .../guides/image-generation
  */
-import type { Content, FunctionCall, GenerateContentParameters, GenerateContentResponse, Part } from '@google/genai';
+import type { Content, FunctionCall, GenerateContentParameters, GenerateContentResponse, Part } from './aiTypes';
 import { dropAbsent, toOpenAISchema, toToolSchema, type GeminiSchema } from './openaiSchema';
 
 type Json = Record<string, any>;

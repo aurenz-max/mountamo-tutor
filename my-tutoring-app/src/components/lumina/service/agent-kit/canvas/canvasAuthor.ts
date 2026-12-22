@@ -14,7 +14,7 @@
  * A preset on `runAuthor`, as `itemLoop.ts` is the kit's item preset: a primitive that offers a canvas calls
  * `authorCanvas` and draws `CanvasData.html` in an iframe with `sandbox="allow-scripts"`.
  */
-import type { FunctionDeclaration } from '@google/genai';
+import type { FunctionDeclaration } from '../../aiProvider/aiTypes';
 import { compileDisplay } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import { SDK_REFERENCE } from '../../gen-display/sdkSource';

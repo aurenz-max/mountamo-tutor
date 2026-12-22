@@ -12,7 +12,7 @@
  *    challenge variance comes from local randomness, not the prompt.
  */
 
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import {
   AreaModelData,
   AreaModelChallenge,

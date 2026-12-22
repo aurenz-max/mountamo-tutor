@@ -6,7 +6,7 @@
  * was on screen. `config.difficulty` picks the structural band (easy: 2 pictures or boxes, a capital letter; medium: 3,
  * a small letter on a capital key; hard: 4 smaller, a three-letter word in order).
  */
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import type { DigitalSkillsSimData } from '../../primitives/visual-primitives/core/DigitalSkillsSim';

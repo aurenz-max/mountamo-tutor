@@ -1,9 +1,10 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import { pathToFileURL } from 'node:url';
 const vite = await import(pathToFileURL(resolve(process.cwd(), 'node_modules/vite/dist/node/index.js')).href);
-for (const key of ['GEMINI_API_KEY', 'TYPESAFE_API_KEY']) {
+for (const key of ['OPENAI_API_KEY', 'TYPESAFE_API_KEY']) {
   const m = readFileSync('.env.local', 'utf8').match(new RegExp(`^${key}=(.*)$`, 'm'));
   if (m) process.env[key] = m[1].trim().replace(/^["']|["']$/g, '');
 }

@@ -7,6 +7,7 @@
 // or login is needed. Costs a few Flash calls per session.
 //
 //   node scripts/pulse-handoff-probe.mjs --run [--hydrate]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { format } from 'node:util';
@@ -16,16 +17,16 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to build Pulse manifests for sampled engine sessions.');
   process.exit(0);
 }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 const hydrate = process.argv.includes('--hydrate');
 const out = console.log.bind(console);
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
-  console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]'));
+  console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
 }
 
 const root = process.cwd();

@@ -1,4 +1,4 @@
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { IntroBriefingData } from "../../types";
 import { ai } from "../geminiClient";
 import { HOOK_VISUAL_THEMES, emojiForHookTheme } from "../../utils/hookVisual";

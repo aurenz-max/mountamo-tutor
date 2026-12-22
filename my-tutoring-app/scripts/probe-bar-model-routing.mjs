@@ -1,13 +1,14 @@
 // Live Gemini routing checks: pinned modes are covered by probe-bar-model-explanations.mjs.
 // node scripts/probe-bar-model-routing.mjs
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const server = await createServer({
   configFile: false, root, logLevel: 'error', appType: 'custom',

@@ -1,6 +1,6 @@
 /**
- * Daily Gemini spend meter (USER RULING 2026-10-17). Gemini has no daily cap, and on 10-15/10-16 automated test
- * runs spent ~$90 a day before anyone saw it. Every call through the shared `ai` client is priced from its
+ * Daily Gemini spend meter (USER RULING 2026-10-17). On 10-15/10-16 automated test runs spent
+ * ~$90 a day before anyone saw it. Every call through the shared `ai` client is priced from its
  * usageMetadata and appended to `<repo>/.gemini-spend/<PST date>.jsonl`; a call from an automated source is refused
  * once that source's spend today reaches its cap.
  *
@@ -10,8 +10,8 @@
  *   app     — everything else: the real app. Uncapped unless LUMINA_APP_DAILY_USD is set.
  * Cap: LUMINA_AGENT_DAILY_USD (default 5) covers agent + harness together.
  *
- * The meter fails open: a ledger read or write error never blocks a call. Prices are list estimates (USD per 1M
- * tokens, thinking billed as output, cached input at 10%); the Google bill is the truth. `node scripts/gemini-spend.mjs`
+ * The meter fails open: a ledger read or write error never blocks a call. The OpenAI adapter prices each call from
+ * its list prices (`openaiUsd`); the OpenAI bill is the truth. `node scripts/gemini-spend.mjs`
  * prints today's totals.
  */
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -25,34 +25,13 @@ interface Usage {
   cachedContentTokenCount?: number;
   candidatesTokenCount?: number;
   thoughtsTokenCount?: number;
-  /** Set by the OpenAI adapter: the model that ran and its price, since the caller named a Gemini tier. */
+  /** Set by the OpenAI adapter: the model that ran and its price. The caller names only a tier. */
   billedModel?: string;
   usd?: number;
 }
 
-// [input, output] USD per 1M tokens. First match wins; aliases resolve as Google bills them (10-17).
-const PRICES: Array<[RegExp, number, number]> = [
-  [/gemini-decision/, 0.1, 0],
-  [/gemini-4-hydrogen/, 1.5, 7.5],
-  [/gemini-4-neon/, 3, 15],
-  // Carbon intro rate through 2026-11-30; $4 / $20 from 12-01.
-  [/gemini-4-carbon/, 2, 10],
-  [/image/, 0.3, 30],
-  [/2\.5-flash-lite/, 0.1, 0.4],
-  [/flash-lite/, 0.3, 2.5],
-  [/2\.5-flash/, 0.3, 2.5],
-  [/flash/, 0.75, 3.75],
-];
-const FALLBACK: [number, number] = [0.75, 3.75];
-
-export function priceCall(model: string, u: Usage | undefined): number {
-  if (!u) return 0;
-  if (u.usd !== undefined) return u.usd;
-  const [inP, outP] = PRICES.find(([re]) => re.test(model))?.slice(1) as [number, number] ?? FALLBACK;
-  const cached = u.cachedContentTokenCount ?? 0;
-  const fresh = Math.max(0, (u.promptTokenCount ?? 0) - cached);
-  const out = (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0);
-  return (fresh * inP + cached * inP * 0.1 + out * outP) / 1e6;
+export function priceCall(u: Usage | undefined): number {
+  return u?.usd ?? 0;
 }
 
 const scope = new AsyncLocalStorage<{ source: SpendSource; label?: string }>();
@@ -160,7 +139,7 @@ export function assertBudget(source: SpendSource): void {
 export function recordCall(asked: string, usage: Usage | undefined, src: { source: SpendSource; label?: string }): void {
   const model = usage?.billedModel ?? asked;
   try {
-    const usd = priceCall(model, usage);
+    const usd = priceCall(usage);
     const tally = tallies.getStore();
     if (tally) {
       tally.usd += usd;

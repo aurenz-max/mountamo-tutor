@@ -10,11 +10,17 @@ import json
 import os
 from typing import Dict, Any, List, Optional
 from datetime import datetime
-from google import genai
-from google.genai.types import GenerateContentConfig
+import importlib.util
+from pathlib import Path
 from .rubrics import GeminiJudgment
 
 logger = logging.getLogger(__name__)
+
+# The backend's own OpenAI client. The file imports nothing from the backend.
+_spec = importlib.util.spec_from_file_location(
+    "openai_text", Path(__file__).resolve().parents[2] / "backend" / "app" / "services" / "openai_text.py")
+_openai_text = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_openai_text)
 
 
 class GeminiJudge:
@@ -25,17 +31,16 @@ class GeminiJudge:
         api_key: Optional[str] = None,
         model: str = "flash"  # "flash" or "flash-lite"
     ):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
         if not self.api_key:
-            raise ValueError("GEMINI_API_KEY not found in environment")
+            raise ValueError("OPENAI_API_KEY not found in environment")
 
         self.model = model
-        self.client = genai.Client(api_key=self.api_key)
 
         # Map friendly names to actual model IDs
         self.model_map = {
-            "flash": "gemini-flash-latest",
-            "flash-lite": "gemini-flash-lite-latest"
+            "flash": "smart",
+            "flash-lite": "fast"
         }
 
         logger.info(f"Initialized GeminiJudge with model: {self.model}")
@@ -155,14 +160,15 @@ SCORING RUBRIC (1-10 scale):
             logger.debug(f"Evaluating problem {problem.get('id', 'unknown')} with {model_id}")
 
             # Call Gemini
-            response = await self.client.aio.models.generate_content(
-                model=model_id,
-                contents=prompt,
-                config=GenerateContentConfig(
-                    response_mime_type='application/json',
-                    temperature=0.3,  # Lower temperature for more consistent evaluation
-                    max_output_tokens=2000
-                )
+            response = await _openai_text.openai_generate(
+                self.api_key,
+                model_id,
+                prompt,
+                {
+                    "response_mime_type": "application/json",
+                    "temperature": 0.3,  # Lower temperature for more consistent evaluation
+                    "max_output_tokens": 2000
+                }
             )
 
             # Parse response

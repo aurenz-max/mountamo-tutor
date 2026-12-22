@@ -7,7 +7,7 @@
  * Flat strings only: `alsoAccept` is ONE comma-separated string the generator splits, because a nested
  * array in a per-item schema is where the model's JSON breaks.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from './aiProvider/aiTypes';
 
 export function spokenKeyProperties(answer: string): Record<string, Schema> {
   return {

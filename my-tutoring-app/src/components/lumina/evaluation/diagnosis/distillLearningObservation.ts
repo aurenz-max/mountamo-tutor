@@ -1,5 +1,5 @@
 import 'server-only';
-import { Type } from '@google/genai';
+import { Type } from '../../service/aiProvider/aiTypes';
 import { ai } from '../../service/geminiClient';
 import { eligibleLearningResponses, type LearningObservationDraft } from '../learningResponseEvidence';
 import { OBSERVATION_CHECKS, verify } from '../../service/typesafe/verify';

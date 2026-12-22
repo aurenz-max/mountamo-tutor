@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join, relative, isAbsolute } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -34,11 +35,11 @@ if (options.catalog && !['fixture', 'all'].includes(options.catalog)) throw new 
 if (!['descriptions', 'mode-cards'].includes(representation)) throw new Error('Representation must be descriptions or mode-cards');
 
 // Same environment-key convention as scripts/lesson-coverage.mjs. Never persist env contents.
-if (!process.env.GEMINI_API_KEY && existsSync(join(root, '.env.local'))) {
-  const m = readFileSync(join(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY && existsSync(join(root, '.env.local'))) {
+  const m = readFileSync(join(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!options.dryRun && !process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing; use --dry-run to inspect inputs offline');
+if (!options.dryRun && !process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY missing; use --dry-run to inspect inputs offline');
 
 // Use the same Vite SSR mechanism as lesson-coverage, without starting a web server.
 const vite = await import('vite');
@@ -124,7 +125,7 @@ try {
       record.latencyMs = Math.round(performance.now() - start);
       record.status = 'error';
       // Redact the credential even if a transport error embeds its request URL.
-      record.error = String(error?.message ?? error).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+      record.error = String(error?.message ?? error).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
     }
     persist();
     writeFileSync(join(out, `${stem}.md`), renderReview(record));
@@ -136,7 +137,7 @@ try {
   const message = String(error?.message ?? error);
   const failure = { status: 'error', pipeline, discovery, model, input: fixture, stages: [],
     createdAt: new Date().toISOString(), phase: 'setup-or-discovery',
-    error: process.env.GEMINI_API_KEY ? message.replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]') : message };
+    error: process.env.OPENAI_API_KEY ? message.replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]') : message };
   mkdirSync(out, { recursive: true });
   const path = join(out, `discovery-error-${randomUUID()}.json`);
   writeFileSync(path, JSON.stringify(failure, null, 2) + '\n');

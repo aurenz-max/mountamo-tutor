@@ -464,7 +464,7 @@ class TestAIRecommendationsServiceMethods:
             assert health['status'] == 'healthy'
             assert health['bigquery_connection'] == 'healthy'
             assert health['gemini_connection'] == 'healthy'
-            assert health['model'] == 'gemini-2.5-flash'
+            assert health['model'] == 'smart'
 
     @pytest.mark.asyncio
     async def test_health_check_failure(self, service):

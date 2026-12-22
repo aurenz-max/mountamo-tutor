@@ -17,15 +17,14 @@ import os
 from typing import Any, Dict
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-from google.genai import types
 
 from ...core.config import settings
+from ...services import ai_types as types
 from ...services.openai_live import open_live
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-VOICE = "Leda"
 
 INSTRUCTION = """You are Pip, a friendly helper sitting beside {name}, who is 4 years old.
 You can SEE the screen (images arrive about once a second) and HEAR {name}.
@@ -91,13 +90,9 @@ async def screen_tutor(websocket: WebSocket):
 
     name = str(auth_data.get("name") or "the child")[:40]
     config = types.LiveConnectConfig(
-        response_modalities=["AUDIO"],
         speech_config=types.SpeechConfig(
-            voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICE)),
             language_code="en-US",
         ),
-        input_audio_transcription=types.AudioTranscriptionConfig(),
-        output_audio_transcription=types.AudioTranscriptionConfig(),
         system_instruction=types.Content(parts=[types.Part(text=INSTRUCTION.format(name=name))]),
         tools=TOOLS,
     )

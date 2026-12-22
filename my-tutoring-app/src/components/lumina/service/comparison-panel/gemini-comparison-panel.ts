@@ -9,7 +9,7 @@
  * returned data so the component can render the pre-reader (PRE) treatment at K.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import { buildScopePromptSection, buildGradeLine } from "../scopeContext";

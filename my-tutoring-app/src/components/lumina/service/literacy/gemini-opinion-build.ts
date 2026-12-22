@@ -3,7 +3,7 @@
  * of, and for EACH side an opinion, two reasons, an example and a restatement, plus off-topic sentences. Code turns
  * them into cards with roles and sides and keeps a set only when `askableOpinion` passes.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { MAX_CARD_CHARS, opinionsFrom, type OpinionBuildData, type OpinionCard, type OpinionItem, type Side } from '../../primitives/visual-primitives/literacy/opinionBuild';
 

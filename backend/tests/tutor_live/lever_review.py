@@ -40,11 +40,11 @@ LAYERS = {
 
 
 def _api_key():
-    key = os.getenv('GEMINI_API_KEY')
+    key = os.getenv('OPENAI_API_KEY')
     if not key:
         from dotenv import load_dotenv
         load_dotenv(ROOT / 'backend/.env')
-        key = os.getenv('GEMINI_API_KEY')
+        key = os.getenv('OPENAI_API_KEY')
     return key
 
 
@@ -114,7 +114,7 @@ def judge(run, facts, primitive, items, queue_rows):
     from google import genai
     key = _api_key()
     if not key:
-        return None, 'GEMINI_API_KEY not found; the run was NOT reviewed'
+        return None, 'OPENAI_API_KEY not found; the run was NOT reviewed'
     prompt = f"""You review ONE recorded live tutoring journey on the "{primitive}" primitive for a young child. The journey tests
 in-item support levers: the child answers wrong, says "I'm stuck", and a lever (a change the screen makes on the same item) should
 be pulled, by the tutor's own tool or by the host observer, and then the child finishes the full item.

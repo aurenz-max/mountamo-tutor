@@ -4,17 +4,18 @@
 // times is a clash candidate: it must never share a board (CLASH / KIND_CLASH in picturePairBuild.ts). The model never
 // judges a child; this only checks the code-owned table. Writes clash-audit.json beside this file.
 // Usage (from my-tutoring-app): node qa/open-build/picture-vocabulary-2026-10-08/clash-audit.mjs --env <path to .env.local>
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
 const envArg = process.argv.indexOf('--env');
 const envFile = envArg > 0 ? process.argv[envArg + 1] : '.env.local';
-if (!process.env.GEMINI_API_KEY && existsSync(envFile)) {
-  const m = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY && existsSync(envFile)) {
+  const m = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 const root = process.cwd();
 const server = await vite.createServer({ root, configFile: false, appType: 'custom',
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
@@ -22,8 +23,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const T = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/picturePairBuild.ts');
-  const { GoogleGenAI, Type } = await import('@google/genai');
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const { ai, Type } = await import('../../../scripts/lib/ai.mjs');
   const QUESTION = {
     opposite: 'Would a kindergarten teacher accept these two pictures as OPPOSITES (one means the opposite of the other)?',
     goes_with: 'Would a kindergarten teacher accept these two pictures as things that GO TOGETHER (used together, one eats '

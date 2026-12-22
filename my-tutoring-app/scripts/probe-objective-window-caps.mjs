@@ -8,14 +8,15 @@
 // asserts the raise happens AND the no-window path is unchanged.
 //
 //   node scripts/probe-objective-window-caps.mjs [out.json] [--draws=2]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const args = process.argv.slice(2);
 const output = resolve(root, args.find((a) => a.endsWith('.json') && !a.startsWith('--'))

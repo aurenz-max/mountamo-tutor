@@ -6,7 +6,7 @@
  * but produces a flat problem list instead of objective-centric blocks.
  */
 
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { PracticeManifest, CURRICULUM_SUBJECT_IDS, type VisualPrimitiveSpec } from "../../types";
 import { ai } from "../geminiClient";
 import { buildPracticeVisualCatalogContext } from "./practice-visual-catalog";

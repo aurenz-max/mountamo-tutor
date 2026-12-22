@@ -7,7 +7,7 @@
  * (chemFigure.ts), so the figure cannot contradict the chemistry.
  */
 
-import { Type, ThinkingLevel, type Schema } from '@google/genai';
+import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { parseChemFigure } from '../../../primitives/annotated-example/chemFigure';
 import { generateVerifiedStep } from '../content-review';

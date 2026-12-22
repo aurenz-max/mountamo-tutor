@@ -87,7 +87,7 @@ describe('requests', () => {
     const p = { model: 'gemini-flash-lite-latest', contents: 'hi', config: { tools: [{ googleSearch: {} }] } };
     expect(unsupported(p)).toBeNull();
     expect(buildRequest(p).body).toMatchObject({ tools: [{ type: 'web_search' }], reasoning: { effort: 'low' } });
-    expect(unsupported({ ...p, config: { tools: [{ googleMaps: {} }] } })).toBe('the googleMaps tool');
+    expect(unsupported({ ...p, config: { tools: [{ googleMaps: {} } as never] } })).toBe('the googleMaps tool');
   });
 
   it('a tool loop gets its calls back with their ids and returns the model\'s own output', async () => {

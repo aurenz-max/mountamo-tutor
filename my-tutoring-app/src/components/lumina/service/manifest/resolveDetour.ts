@@ -10,7 +10,7 @@
  * Nothing here maps needs to primitives; the pick is made against the live
  * catalog at call time (see LIVE_LESSON_ROADMAP.md LA-15).
  */
-import { Type, type Schema, ThinkingLevel } from '@google/genai';
+import { Type, type Schema, ThinkingLevel } from '../aiProvider/aiTypes';
 import type { ManifestItem } from '../../types';
 import { ai } from '../geminiClient';
 import { UNIVERSAL_CATALOG } from './catalog';

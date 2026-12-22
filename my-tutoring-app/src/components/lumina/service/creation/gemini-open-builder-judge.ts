@@ -1,4 +1,4 @@
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { OPEN_BUILDER_MISSES, SCENES, type OpenBuilderVerdict, type SceneId } from '../../primitives/visual-primitives/creation/openBuilderModel';
 

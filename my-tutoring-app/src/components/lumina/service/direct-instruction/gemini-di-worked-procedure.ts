@@ -25,7 +25,7 @@
  * construction, and `itemsFromProblems` re-checks them on the way to the stage.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { resolveEvalModes } from '../evalMode';
 import { normalizeObjectiveGrade } from '../generation/resolveGenerationContext';

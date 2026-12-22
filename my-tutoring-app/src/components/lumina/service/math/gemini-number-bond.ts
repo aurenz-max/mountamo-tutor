@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { NumberBondData } from "../../primitives/visual-primitives/math/NumberBond";
 // The ONE shared validity predicate for a bond's known part (1..whole−1),
 // IMPORTED from the script module — the DI build gates drop against the same

@@ -8,7 +8,7 @@
  * The scope follows the lesson grade (user ruling R11, 10-07): grade 1-2 gets short decodable roots and the common
  * affixes, older grades a wider set. No grade floor.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { buildItemsFrom, MAX_ASK_CHARS, type AffixBuildItem, type BuildPart } from '../../primitives/visual-primitives/literacy/affixBuild';
 import type { WordBuilderData } from './gemini-word-builder';

@@ -17,7 +17,7 @@
  * deadline stops the loop and ships what passes the checks.
  */
 
-import { ThinkingLevel, type Content, type FunctionCall, type Part } from '@google/genai';
+import { ThinkingLevel, type Content, type FunctionCall, type Part } from '../../aiProvider/aiTypes';
 import { create, all } from 'mathjs';
 import { ai } from '../../geminiClient';
 import { PRIMITIVE_REGISTRY } from '../registry';

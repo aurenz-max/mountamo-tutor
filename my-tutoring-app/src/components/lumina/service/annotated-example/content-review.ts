@@ -1,4 +1,4 @@
-import { Type, ThinkingLevel } from '@google/genai';
+import { Type, ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { chemSummary } from '../../primitives/annotated-example/chemFigure';
 import type { GeneratedStep, StepGeneratorContext } from './generators/_shared';

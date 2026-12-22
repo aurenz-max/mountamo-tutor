@@ -6,14 +6,15 @@
 // backspace bytes in place of their `\b` escapes, so every one of them was dead
 // and the unit fell back to a random draw — the exact 2026-09-09 defect the
 // docblock says was fixed. This drives the live generator per named unit.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const args = process.argv.slice(2);
 const draws = Number((args.find((a) => a.startsWith('--draws=')) || '--draws=2').slice(8));

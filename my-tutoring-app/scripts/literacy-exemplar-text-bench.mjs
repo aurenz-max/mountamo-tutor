@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
+import {embed} from './lib/embed.mjs';
 import {prepareSemanticDiscovery, cosine} from './lib/lesson-planner-discovery.mjs';
 import {buildInput, hash} from './lib/lesson-planner-pilot.mjs';
 import {taskCards} from './lib/lesson-planner-pairs.mjs';
@@ -11,9 +12,8 @@ const read=p=>JSON.parse(readFileSync(join(out,p),'utf8'));
 const literacy=read('catalog.json');
 const all=buildInput({candidateIds:literacy.map(c=>c.id)},literacy).candidates;
 const cards=taskCards(all),queries=read('protocol.json').queries;
-if(!process.env.GEMINI_API_KEY)process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-const {GoogleGenAI}=await import('@google/genai');const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
-  const docs=[];
+if(!process.env.OPENAI_API_KEY)process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+const {ai}=await import('./lib/ai.mjs');  const docs=[];
   for(const c of literacy) {
     if(!existsSync(join(out,`reviewed/${c.id}.json`)))continue;
     const r=read(`reviewed/${c.id}.json`);
@@ -29,9 +29,7 @@ const {GoogleGenAI}=await import('@google/genai');const ai=new GoogleGenAI({apiK
   else {
     vectors=[];
     for(let i=0;i<docs.length;i+=50){
-      const response=await ai.models.embedContent({model:'gemini-embedding-001',contents:docs.slice(i,i+50).map(d=>d.text),config:{taskType:'RETRIEVAL_DOCUMENT',outputDimensionality:768,httpOptions:{timeout:60000}}});
-      if(response.embeddings?.length!==docs.slice(i,i+50).length)throw Error('Embedding count mismatch');
-      vectors.push(...response.embeddings.map(e=>e.values));
+      vectors.push(...await embed(docs.slice(i,i+50).map(d=>d.text),768));
     }
     writeFileSync(indexPath,JSON.stringify({indexHash,vectors,documents:docs})+'\n');
   }

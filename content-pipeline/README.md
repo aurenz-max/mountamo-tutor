@@ -62,7 +62,7 @@ BACKEND_URL=http://localhost:8000
 AUTH_TOKEN=your_auth_token_here  # Optional, if your backend requires auth
 
 # Gemini API Configuration
-GEMINI_API_KEY=your_gemini_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
 
 # Evaluation Settings
 DEFAULT_MODEL=flash  # Options: flash, flash-lite
@@ -349,8 +349,8 @@ AUTH_TOKEN=your_firebase_jwt_or_api_key
 ### Gemini API Errors
 ```bash
 # Verify API key is set
-echo $GEMINI_API_KEY  # Linux/Mac
-echo %GEMINI_API_KEY%  # Windows
+echo $OPENAI_API_KEY  # Linux/Mac
+echo %OPENAI_API_KEY%  # Windows
 
 # Test with a small batch first
 python content_ops.py test-generation --subject math --max-tests 2 --model flash

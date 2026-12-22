@@ -10,7 +10,7 @@
  * Uses a FLAT Gemini schema (one term type) to avoid malformed nested JSON.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import { buildScopePromptSection, gradeToBand, buildGradeLine } from "../scopeContext";

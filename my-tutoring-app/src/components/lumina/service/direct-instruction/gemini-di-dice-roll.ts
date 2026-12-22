@@ -6,7 +6,7 @@
  * and aliases.
  */
 
-import { Schema, Type } from '@google/genai';
+import { Schema, Type } from '../aiProvider/aiTypes';
 import type {
   DiceComparison,
   DiDiceRollChallenge,

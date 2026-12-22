@@ -17,7 +17,7 @@
  * Model: gemini-flash-latest — judge-quality rulings never run on flash-lite
  * (distillMisconception, gemini-choice-judge, Lesson Bench item 7).
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../../aiProvider/aiTypes';
 import type { ExhibitData } from '../../../types';
 import { ai } from '../../geminiClient';
 import { mintLessonPackageId } from '../lessonBench/lessonPackage';

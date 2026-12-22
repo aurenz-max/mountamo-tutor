@@ -2,16 +2,17 @@
 // One generation per (case, primitive, arm). Arms: `spec` = objective + evidence spec; `base` = objective only.
 // Usage: node scripts/evidence-spec-probe.mjs [--cases=a,b] [--runs=studio:spec,studio:base,deep:spec] [--out=name]
 // Image-model calls are stubbed. Writes qa/evidence-spec/<out>.json and prints a digest.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 
 // Objective text is the published subskill description (design reviews science-k-2026-10-17, math-g2-2026-10-28).
@@ -95,7 +96,7 @@ try {
   ai.models.generateContent = async (params) => {
     if (/image/.test(params.model)) return { candidates: [{ content: { parts: [] } }] };
     const res = await inner(params);
-    calls.push({ run: scope.getStore(), model: params.model, usd: priceCall(params.model, res?.usageMetadata) });
+    calls.push({ run: scope.getStore(), model: params.model, usd: priceCall(res?.usageMetadata) });
     return res;
   };
 

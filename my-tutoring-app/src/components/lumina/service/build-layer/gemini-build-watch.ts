@@ -1,4 +1,4 @@
-import { Type } from '@google/genai';
+import { Type } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 
 /**

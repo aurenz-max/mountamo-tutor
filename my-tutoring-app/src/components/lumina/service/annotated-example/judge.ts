@@ -12,7 +12,7 @@
  * mathematically-equivalent alternate path gets `aligned`, not `error`.
  */
 
-import { Type, Schema, ThinkingLevel } from '@google/genai';
+import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { geometrySummary } from '../../primitives/annotated-example/geometryFigure';
 import { chemSummary } from '../../primitives/annotated-example/chemFigure';

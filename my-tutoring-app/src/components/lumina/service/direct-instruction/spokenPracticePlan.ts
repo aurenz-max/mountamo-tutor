@@ -1,4 +1,4 @@
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   CONCEPT_ANCHOR_MAX_WORDS, CONCEPT_STATEMENT_MAX_WORDS, CONCEPT_STATEMENT_MIN_WORDS,

@@ -13,7 +13,7 @@
  * - Sequencing Activity
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import { difficultyBand, resolveItemSpace } from '../itemSpace';
 import { buildKcTierPrompt, checkTierShape, normalizeKcTier, type KcTier, type KcTierRequest } from './knowledgeCheckTier';

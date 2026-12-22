@@ -67,7 +67,7 @@ if (COMMAND === 'notes') {
   // The same activity description the dispatch site passes, so the reported picks are the ones generation used.
   const activityOf = (item) => { const entry = getComponentById?.(item.componentId); const pinned = item.config?.targetEvalMode;
     return { name: item.componentId, does: entry?.description, mode: entry?.evalModes?.find((m) => m.evalMode === pinned)?.label ?? pinned }; };
-  const { Type } = await import('@google/genai');
+  const { Type } = await import('./lib/ai.mjs');
   const cases = await json(casesPath), items = await json(itemsPath);
   const KEY = process.env.LUMINA_GENERATION_SIGNING_KEY;
 

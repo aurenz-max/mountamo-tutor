@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Dict, Any, Optional
 
 from app.services.genai_client import ai_client
-from google.genai import types
+from ..services import ai_types as types
 
 from ..core.config import settings
 

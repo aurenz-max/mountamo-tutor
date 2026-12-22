@@ -9,7 +9,7 @@
  * The manifest no longer decides problem types — the orchestrator owns that.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { CURRICULUM_SUBJECT_IDS } from '../../types';
 import type {

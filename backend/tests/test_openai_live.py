@@ -6,7 +6,7 @@ from types import SimpleNamespace as N
 
 import numpy as np
 import pytest
-from google.genai import types
+from app.services import ai_types as types
 
 from app.services import ai_provider, openai_live
 from app.services.live_runtime_tools import runtime_tool
@@ -284,7 +284,7 @@ def test_resampling_keeps_high_sounds_and_does_not_depend_on_chunk_size():
 
 
 def config(**kw):
-    return types.LiveConnectConfig(response_modalities=["AUDIO"], system_instruction=types.Content(parts=[types.Part(text="You are the tutor.")]),
+    return types.LiveConnectConfig(system_instruction=types.Content(parts=[types.Part(text="You are the tutor.")]),
                                    speech_config=types.SpeechConfig(language_code="en-US"), **kw)
 
 

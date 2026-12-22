@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real-model probe for the PROTOTYPE `spoken_miss_audio` kind (gemini-decision-1 hears the learner's clip) against
+ * Real-model probe for the PROTOTYPE `spoken_miss_audio` kind (gpt-6.3-astra hears the learner's clip) against
  * today's `spoken_miss` on Jev (reads the transcript), on letter-sound-link see_hear items from the saved W1
  * payload, with the misses the runtime sends (`letterSoundLinkBoss.assignment(item).misses`).
  *
@@ -10,6 +10,7 @@
  *
  *   node scripts/spoken-audio-probe.mjs [--runs 1] [out.json]
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -18,7 +19,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
 for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY)=(.*)$/);
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);

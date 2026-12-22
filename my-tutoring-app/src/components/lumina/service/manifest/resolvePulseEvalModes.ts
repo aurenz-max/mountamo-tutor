@@ -15,7 +15,7 @@
  * across all modes — that is the defect this stage exists to prevent.
  */
 
-import { Type, Schema, ThinkingLevel } from '@google/genai';
+import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { getComponentById } from './catalog';
 import type { PracticeManifest } from '../../types';

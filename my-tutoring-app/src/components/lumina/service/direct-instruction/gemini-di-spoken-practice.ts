@@ -37,7 +37,7 @@
  * tester rather than into a lesson.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { spokenKeyProperties } from '../spokenKeySchema';
 import { resolveEvalModes } from '../evalMode';

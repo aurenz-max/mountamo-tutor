@@ -1,6 +1,6 @@
 import { ImageComparisonData } from '../../types';
 import { ai } from '../geminiClient';
-import { Type } from '@google/genai';
+import { Type } from '../aiProvider/aiTypes';
 import type { GenerationContext } from '../generation/generationContext';
 
 type ImageComparisonConfig = {

@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import type { PropulsionLabData } from "../../primitives/visual-primitives/engineering/PropulsionLab";

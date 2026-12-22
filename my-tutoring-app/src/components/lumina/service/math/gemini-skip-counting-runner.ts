@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { SkipCountingRunnerData } from "../../primitives/visual-primitives/math/SkipCountingRunner";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";

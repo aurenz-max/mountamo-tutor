@@ -24,7 +24,7 @@
  * IS the answer, in context.
  */
 
-import { ThinkingLevel } from '@google/genai';
+import { ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { serializeInsetForPrompt } from './inset-helpers';
 import type { Inset } from '../../types';

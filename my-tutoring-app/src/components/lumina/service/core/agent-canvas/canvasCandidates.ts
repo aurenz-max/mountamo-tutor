@@ -14,7 +14,7 @@ import 'server-only';
  * Failsafe: an enhancement, never a gate. No key, an error or the time budget returns no offers, and the lesson is built
  * from the specialists alone.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { CANVAS_PILOT } from './library/pilot';

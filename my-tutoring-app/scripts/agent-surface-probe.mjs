@@ -4,15 +4,16 @@
 // would see it (no key), screenshots it, and a blind solver answers from the picture alone and rates difficulty.
 // Usage: node scripts/agent-surface-probe.mjs [--cases=a,b] [--out=name]
 // Writes qa/agent-surfaces/<out>/results.json + PNGs. Every call goes through the metered client.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import * as vite from 'vite';
 import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 const PW = process.env.PLAYWRIGHT_CORE ?? 'C:/Users/xbox3/AppData/Local/Temp/claude/bd44a33f9b494d15/5fd5802b-8121-42f6-9a42-8dd4dee1a9b5/scratchpad/node_modules/playwright-core';
@@ -233,7 +234,7 @@ try {
   let usd = 0;
   const gen = async (contents) => {
     const res = await ai.models.generateContent({ model: MODEL, contents, config: { responseMimeType: 'application/json' } });
-    usd += priceCall(MODEL, res?.usageMetadata);
+    usd += priceCall(res?.usageMetadata);
     return { json: JSON.parse(res.text), content: res.candidates?.[0]?.content };
   };
   const nil = v => (v == null || /^(null|none|n\/a)?$/i.test(String(v).trim()) ? null : v);

@@ -22,7 +22,7 @@
  *   the caller's existing grade-band default stays in place → no regression.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "./aiProvider/aiTypes";
 import { ai } from "./geminiClient";
 import type { PedagogicalScope } from "./scopeContext";
 

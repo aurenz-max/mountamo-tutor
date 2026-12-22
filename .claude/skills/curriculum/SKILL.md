@@ -84,7 +84,7 @@ Explore the curriculum hierarchy and author new content via the AI-powered autho
 from google import genai
 from google.genai import types
 
-client = genai.Client(api_key=settings.GEMINI_API_KEY)
+client = genai.Client(api_key=settings.OPENAI_API_KEY)
 response = client.models.generate_content(
     model="gemini-3.1-flash-lite-preview",
     contents=prompt,

@@ -34,7 +34,7 @@
  * silent defaults for anything the component renders.
  */
 
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   resolveEvalModes,

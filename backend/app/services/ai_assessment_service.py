@@ -8,7 +8,7 @@ following the Enhanced Assessment Feedback PRD requirements and existing structu
 import logging
 from typing import Dict, Any, Optional, List
 from datetime import datetime
-from google.genai.types import Schema, GenerateContentConfig
+from .ai_types import Schema, GenerateContentConfig
 
 from .ai_service_factory import AIServiceFactory
 from ..schemas.assessment_review import (

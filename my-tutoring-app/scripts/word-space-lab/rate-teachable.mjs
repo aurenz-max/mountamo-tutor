@@ -4,13 +4,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ai } from '../lib/ai.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', '..');
-if (!process.env.GEMINI_API_KEY) {
-  const m = fs.readFileSync(path.join(APP, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
-}
 const OUT = path.join(HERE, '.cache', 'ratings.json');
 const ratings = JSON.parse(fs.readFileSync(OUT, 'utf8'));
 const todo = Object.entries(ratings).filter(([w, r]) => ['K', 'G1'].includes(r.knownBy) && r.kidSafe && r.teachable === undefined).map(([w]) => w);
@@ -25,12 +22,9 @@ teachable words (cats, jumped) are teachable. Return one object per word, same o
 
 ${batch.join('\n')}`;
   for (let a = 0; a < 3; a++) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${process.env.GEMINI_API_KEY}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0 } }),
-    });
-    if (!res.ok) { await new Promise((r) => setTimeout(r, 2000)); continue; }
-    try { return JSON.parse((await res.json()).candidates[0].content.parts[0].text); } catch { /* retry */ }
+    try {
+      return JSON.parse((await ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0 } })).text);
+    } catch { await new Promise((r) => setTimeout(r, 2000)); }
   }
   return [];
 }

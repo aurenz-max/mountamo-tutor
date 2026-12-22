@@ -1,6 +1,6 @@
 import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, PRESCHOOL_LESSON, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
 import { MISCONCEPTIONS } from '../misconceptions/registry';
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 
 import {
   ExhibitManifest,

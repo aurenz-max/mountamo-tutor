@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Any
 
 from google.cloud import bigquery
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig
+from .ai_types import GenerateContentConfig
 
 from ..core.config import settings
 from ..models.weekly_plan import (
@@ -128,7 +128,7 @@ class WeeklyPlannerService:
                 planned_activities=[PlannedActivity(**act) for act in weekly_plan_data['planned_activities']],
                 generated_at=datetime.utcnow().isoformat(),
                 last_updated_at=datetime.utcnow().isoformat(),
-                generation_model="gemini-2.5-flash",
+                generation_model="smart",
                 total_activities=len(weekly_plan_data['planned_activities']),
                 completed_activities=0,
                 assigned_activities=0
@@ -452,7 +452,7 @@ class WeeklyPlannerService:
 
             # Call Gemini with structured output
             response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',

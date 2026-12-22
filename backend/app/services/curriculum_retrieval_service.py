@@ -28,7 +28,7 @@ Three faults the old generation path had, and how this fixes them:
      unrelated skills, so the shape test catches it where a bare threshold would not.
 
 Reuses the exact embedding technique as the authoring-service SuggestionEngine
-(`gemini-embedding-2-preview` + cosine + threshold). The abstain rule below is a
+(`embedding` + cosine + threshold). The abstain rule below is a
 sensible default; the cross-primitive calibration sweep is the deferred §11
 "open next step".
 """

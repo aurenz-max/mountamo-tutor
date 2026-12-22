@@ -19,6 +19,7 @@
  *
  * Writes qa/typesafe/manifest-probe-<stamp>.json and .md.
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
@@ -42,7 +43,7 @@ const readEnv = (key) => {
 };
 process.env.TYPESAFE_API_KEY = readEnv('TYPESAFE_API_KEY');
 if (!process.env.TYPESAFE_API_KEY) { console.error('TYPESAFE_API_KEY missing (env or .env.local)'); process.exit(2); }
-if (COMPARE) process.env.GEMINI_API_KEY = readEnv('GEMINI_API_KEY');
+if (COMPARE) process.env.OPENAI_API_KEY = readEnv('OPENAI_API_KEY');
 
 const root = process.cwd();
 const server = await vite.createServer({

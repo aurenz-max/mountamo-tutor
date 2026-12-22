@@ -6,7 +6,7 @@
  * qa/lesson-coverage/evals.jsonl with source `live-test`, so the model's
  * drift over time is queryable with `scripts/lesson-coverage.mjs report`.
  *
- * Run:  GEMINI_API_KEY=... LIVE_GEMINI=1 npx vitest run lessonCoverage.live
+ * Run:  OPENAI_API_KEY=... LIVE_GEMINI=1 npx vitest run lessonCoverage.live
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

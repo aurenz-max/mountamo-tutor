@@ -7,7 +7,7 @@
  *   LUMINA_HOME_SERVER=yes    this server serves only Chris's own household (his choice, 2026-12-22). Ignored on Vercel, which
  *                             other families can reach.
  */
-import type { GenerateContentParameters, GoogleGenAI } from '@google/genai';
+import type { AiClient, GenerateContentParameters } from './aiTypes';
 import { currentDataScope, type DataScope } from './dataScope';
 import { openaiClient, unsupported } from './openaiAdapter';
 
@@ -34,9 +34,6 @@ function check(p: GenerateContentParameters): void {
   const why = unsupported(p);
   if (why) throw new Error(`OpenAI cannot take ${why}`);
 }
-
-/** The app's two model calls, typed as the SDK's `models` so every generator keeps its types. */
-export type AiClient = { models: Pick<GoogleGenAI['models'], 'generateContent' | 'generateContentStream'> };
 
 export const createAiClient = (): AiClient => ({
   models: {

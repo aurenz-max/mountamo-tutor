@@ -1,16 +1,17 @@
 // Wall-clock and per-call timing for one annotated-example generation per case.
 // Usage: node scripts/annotated-example-bench.mjs [--pipeline=legacy|agent] [--cases=a,b] [--out=name]
 // Writes qa/annotated-example-bench/<out>.json. Every call goes through the metered client.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 const pipeline = arg('pipeline', 'legacy');
 const outName = arg('out', `${pipeline}-${new Date().toISOString().slice(0, 10)}`);
@@ -53,7 +54,7 @@ try {
     const started = Date.now();
     const text = typeof params.contents === 'string' ? params.contents : JSON.stringify(params.contents).slice(0, 400);
     const res = await inner(params);
-    calls.push({ case: caseScope.getStore(), model: params.model, startMs: started, ms: Date.now() - started, usd: priceCall(params.model, res?.usageMetadata), head: text.replace(/\s+/g, ' ').slice(0, 90) });
+    calls.push({ case: caseScope.getStore(), model: params.model, startMs: started, ms: Date.now() - started, usd: priceCall(res?.usageMetadata), head: text.replace(/\s+/g, ' ').slice(0, 90) });
     return res;
   };
 

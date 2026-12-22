@@ -360,8 +360,8 @@ Coming soon:
 
 ## API Key Setup
 
-Ensure `NEXT_PUBLIC_GEMINI_API_KEY` is set in your `.env.local` file:
+Ensure `NEXT_PUBLIC_OPENAI_API_KEY` is set in your `.env.local` file:
 
 ```bash
-NEXT_PUBLIC_GEMINI_API_KEY=your_api_key_here
+NEXT_PUBLIC_OPENAI_API_KEY=your_api_key_here
 ```

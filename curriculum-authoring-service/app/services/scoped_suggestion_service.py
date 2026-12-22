@@ -23,7 +23,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from app.services.genai_client import ai_client
-from google.genai import types
+from app.services import ai_types as types
 
 from app.core.config import settings
 from app.db.firestore_curriculum_reader import firestore_reader
@@ -46,7 +46,7 @@ from app.services.edge_manager import EdgeManager
 
 logger = logging.getLogger(__name__)
 
-LLM_MODEL = "gemini-3.1-flash-lite-preview"
+LLM_MODEL = "fast"
 
 
 def _parse_json_lenient(text: str) -> list:

@@ -8,7 +8,7 @@
  * The ask says the two choices at the easy tier. Agreement and tense frames say them on every tier: without them the
  * sentence cannot name its verb ("run or runs") except by saying one of the answers.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { mulberry32, tierPick } from '../wordSpace/pick';
 import { filledSentence, grammarSpace, type FrameItem, type GrammarFrame } from '../wordSpace/grammarSpaces';

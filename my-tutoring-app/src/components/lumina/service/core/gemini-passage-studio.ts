@@ -12,7 +12,7 @@
  * resolve are dropped and the block falls back to anchor-less rendering.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { buildScopePromptSection } from '../scopeContext';
 import type { GenerationContext } from '../generation/generationContext';

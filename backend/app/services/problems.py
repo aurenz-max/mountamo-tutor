@@ -6,7 +6,7 @@ import logging
 import json
 import random
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig, Schema
+from .ai_types import GenerateContentConfig, Schema
 from ..generators.content_schemas import (
     PRACTICE_PROBLEMS_SCHEMA,
     PRACTICE_PROBLEMS_SCHEMA_STEP1,  # DEPRECATED - kept for reference only
@@ -220,11 +220,11 @@ class ProblemService:
 
             prompt = "\n".join(prompt_parts)
 
-            logger.info(f"Calling Gemini Flash for batch visual generation (model: gemini-flash-lite)")
+            logger.info(f"Calling Gemini Flash for batch visual generation (model: fast)")
 
             # Call Gemini 1.5 Flash for visual generation (cheaper, faster model)
             response = await self.client.aio.models.generate_content(
-                model='gemini-flash-lite-latest',
+                model='fast',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -550,7 +550,7 @@ Think about what will be most effective and engaging for 5-6 year olds learning 
 
             # Call Gemini Flash Fast (cheapest, fastest model for this simple task)
             response = await self.client.aio.models.generate_content(
-                model='gemini-flash-lite-latest',
+                model='fast',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',

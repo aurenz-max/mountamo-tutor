@@ -1,16 +1,17 @@
 // Wall-clock, cost and block sequence for one DeepDive generation per case.
 // Usage: node scripts/deep-dive-bench.mjs [--pipeline=legacy|agent] [--cases=a,b] [--out=name] [--images=1]
 // Image-model calls are stubbed (no image) unless --images=1. Writes qa/deep-dive-bench/<out>.json.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 const pipeline = arg('pipeline', 'agent');
 const images = arg('images', '0') === '1';
@@ -62,7 +63,7 @@ try {
     if (!images && /image/.test(params.model)) return { candidates: [{ content: { parts: [] } }] };
     const started = Date.now();
     const res = await inner(params);
-    calls.push({ case: caseScope.getStore(), model: params.model, ms: Date.now() - started, usd: priceCall(params.model, res?.usageMetadata) });
+    calls.push({ case: caseScope.getStore(), model: params.model, ms: Date.now() - started, usd: priceCall(res?.usageMetadata) });
     return res;
   };
 

@@ -19,7 +19,7 @@
  * (90 chars vs 100) until the copies were deleted.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   resolveEvalModes,

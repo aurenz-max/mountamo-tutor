@@ -4,7 +4,7 @@
  * Renders validated mathematical data as an SVG figure with callouts.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { parseDiagramVisual, numberLineFromTicks } from '../../../primitives/annotated-example/diagramVisual';
 import { generateVerifiedStep } from '../content-review';

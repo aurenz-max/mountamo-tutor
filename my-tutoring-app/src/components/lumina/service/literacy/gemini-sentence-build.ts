@@ -4,7 +4,7 @@
  * makes. Code adds the end marks to the bank and keeps an item only when `askableSentence` passes. The examples are
  * hidden; the shared judge reads whatever sentence is made.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { END_MARKS, sentencesFrom, type SentenceBuildData, type SentenceItem } from '../../primitives/visual-primitives/literacy/sentenceBuild';
 

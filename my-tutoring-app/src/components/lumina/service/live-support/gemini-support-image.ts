@@ -7,7 +7,7 @@
  * The check is a separate vision read that reports what it SEES first and only then
  * compares that with the description.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 
 /**

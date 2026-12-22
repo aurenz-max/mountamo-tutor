@@ -2,7 +2,7 @@
  * figurative-language-finder `build_figurative` generator (open build, OB-7L). Code picks the figures by grade; the
  * model writes only the subjects (short things from the topic a child can describe). The learner writes the figure.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { figItems, type FigMake, type FigType } from '../../primitives/visual-primitives/literacy/figurativeSteps';
 

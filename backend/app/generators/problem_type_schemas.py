@@ -8,7 +8,7 @@ This module provides focused schemas for each problem type, enabling:
 - Parallel generation without state-space explosion
 """
 
-from google.genai.types import Schema
+from ..services.ai_types import Schema
 from .content_schemas import (
     VISUAL_INTENT_SCHEMA,
     LIVE_INTERACTION_SCHEMA_STEP1,
@@ -359,63 +359,63 @@ TYPE_SELECTION_SCHEMA = Schema(
 PROBLEM_TYPE_METADATA = {
     "multiple_choice": {
         "schema": MULTIPLE_CHOICE_GENERATION_SCHEMA,
-        "model": "gemini-flash-latest",  # Medium complexity - use Flash
+        "model": "smart",  # Medium complexity
         "complexity": "medium",
         "max_tokens": 10000,
         "best_for": "Comprehension testing, concept assessment, identifying correct answers from options"
     },
     "true_false": {
         "schema": TRUE_FALSE_GENERATION_SCHEMA,
-        "model": "gemini-flash-lite-latest",  # Simple - use Flash Fast
+        "model": "fast",  # Simple
         "complexity": "simple",
         "max_tokens": 10000,
         "best_for": "Quick fact checking, misconception identification, binary understanding"
     },
     "fill_in_blanks": {
         "schema": FILL_IN_BLANKS_GENERATION_SCHEMA,
-        "model": "gemini-flash-lite-latest",  # Simple - use Flash Fast
+        "model": "fast",  # Simple
         "complexity": "simple",
         "max_tokens": 10000,
         "best_for": "Vocabulary practice, key term recall, context-based learning"
     },
     "matching_activity": {
         "schema": MATCHING_ACTIVITY_GENERATION_SCHEMA,
-        "model": "gemini-flash-latest",  # Complex - use Flash
+        "model": "smart",  # Complex
         "complexity": "complex",
         "max_tokens": 10000,
         "best_for": "Building relationships, connecting concepts, pairing terms with definitions"
     },
     "sequencing_activity": {
         "schema": SEQUENCING_ACTIVITY_GENERATION_SCHEMA,
-        "model": "gemini-flash-lite-latest",  # Simple - use Flash Fast
+        "model": "fast",  # Simple
         "complexity": "simple",
         "max_tokens": 10000,
         "best_for": "Process understanding, chronological ordering, step-by-step thinking"
     },
     "categorization_activity": {
         "schema": CATEGORIZATION_ACTIVITY_GENERATION_SCHEMA,
-        "model": "gemini-flash-latest",  # Complex - use Flash
+        "model": "smart",  # Complex
         "complexity": "complex",
         "max_tokens": 10000,
         "best_for": "Classification skills, grouping by attributes, organizing concepts"
     },
     "scenario_question": {
         "schema": SCENARIO_QUESTION_GENERATION_SCHEMA,
-        "model": "gemini-flash-latest",  # Complex - use Flash
+        "model": "smart",  # Complex
         "complexity": "complex",
         "max_tokens": 10000,
         "best_for": "Real-world application, critical thinking, contextual problem solving"
     },
     "short_answer": {
         "schema": SHORT_ANSWER_GENERATION_SCHEMA,
-        "model": "gemini-flash-lite-latest",  # Simple - use Flash Fast
+        "model": "fast",  # Simple
         "complexity": "simple",
         "max_tokens": 10000,
         "best_for": "Open-ended responses, explanation practice, brief written expression"
     },
     "live_interaction": {
         "schema": LIVE_INTERACTION_GENERATION_SCHEMA,
-        "model": "gemini-flash-latest",  # Very complex - use Flash
+        "model": "smart",  # Very complex
         "complexity": "very_complex",
         "max_tokens": 10000,
         "best_for": "Interactive learning, phonics practice, real-time AI guidance, verbal/click responses"

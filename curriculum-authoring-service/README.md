@@ -615,7 +615,7 @@ uvicorn app.main:app --reload --port 8001
 GOOGLE_CLOUD_PROJECT=your-project-id
 GOOGLE_APPLICATION_CREDENTIALS=path/to/credentials.json
 FIREBASE_PROJECT_ID=your-firebase-project
-GEMINI_API_KEY=your-gemini-api-key
+OPENAI_API_KEY=your-gemini-api-key
 ```
 
 **Optional:**

@@ -61,7 +61,7 @@
  * qa/topic-traces/order-audit-2026-08-08.md.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { getComponentById } from './catalog';
 import type { ExhibitManifest } from '../../types';

@@ -14,14 +14,15 @@
 //     session-wide concept (ah5w) and the per-instance rule (f00i)?
 //   REFUSAL — a PROCEDURE ("explain how to solve") is not one proposition and
 //     must still ship nothing, not launder a method through an idea slot.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const output = resolve(root, process.argv[2] || 'qa/eval-reports/di-spoken-practice-explain-2026-09-07.json');
 const server = await createServer({ configFile: false, root, logLevel: 'error', appType: 'custom',

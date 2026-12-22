@@ -1,5 +1,5 @@
 import 'server-only';
-import { ThinkingLevel, Type } from '@google/genai';
+import { ThinkingLevel, Type } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { deliveredLearningObservations, requestMemo } from '../generation/generationRequest';
 import { scopedNotes, type OfferedNote, type TaskScope } from '../generation/learningObservationPacket';

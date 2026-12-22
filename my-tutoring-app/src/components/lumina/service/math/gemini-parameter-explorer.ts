@@ -8,7 +8,7 @@
  *    a tight schema and the formula context from Stage 1.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ParameterExplorerData, ParameterExplorerChallenge } from "../../primitives/visual-primitives/math/ParameterExplorer";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";

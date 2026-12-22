@@ -1,6 +1,7 @@
 // Real di-deduction generation per mode, with the generator's own log: how many rules were written, how many the
 // truth review kept, which the session used, and which became lever spares (ruling R3). No student data, no Live.
 //   node scripts/di-deduction-spares-probe.mjs --run [--runs N]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -8,12 +9,12 @@ import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run to generate conclude, deny and cannot_tell.'); process.exit(0); }
 const runs = Number(process.argv[process.argv.indexOf('--runs') + 1]) || 1;
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const print = console.log.bind(console);
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));

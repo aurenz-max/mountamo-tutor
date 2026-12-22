@@ -22,7 +22,7 @@
  *   right fields required for the chosen variant.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   isAuthorableInsetType,

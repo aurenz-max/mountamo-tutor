@@ -6,8 +6,8 @@ import logging
 from typing import Dict, Any, Optional, List
 import traceback
 
-from google.genai import types
-from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
+from ...services import ai_types as types
+from ...services.ai_types import LiveConnectConfig, Content
 
 from ...core.config import settings
 from ...services.openai_live import open_live
@@ -32,37 +32,12 @@ websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
 
-DEFAULT_VOICE = "Leda"
 
 # Audio constants
 FORMAT = "audio/pcm"
 SEND_SAMPLE_RATE = 16000
 RECEIVE_SAMPLE_RATE = 24000
 CHANNELS = 1
-
-# Define the send_answer_feedback tool for Gemini Live
-send_answer_feedback_tool = types.Tool(
-    function_declarations=[
-        types.FunctionDeclaration(
-            name='send_answer_feedback',
-            description="Sends a notification to the user interface about the correctness of their answer. Use this tool ONLY when you have evaluated the user's spoken response and determined if it is correct or incorrect.",
-            parameters=types.Schema(
-                type=types.Type.OBJECT,
-                properties={
-                    'is_correct': types.Schema(
-                        type=types.Type.BOOLEAN,
-                        description="True if the answer is correct, false otherwise"
-                    ),
-                    'feedback_message': types.Schema(
-                        type=types.Type.STRING,
-                        description="A brief, encouraging message for the student (e.g., 'Great job!', 'That's it!')"
-                    )
-                },
-                required=['is_correct']
-            )
-        )
-    ]
-)
 
 # Router setup
 router = APIRouter()
@@ -336,23 +311,10 @@ async def practice_tutor_session(websocket: WebSocket):
         logger.info(f"📋 System instruction built for {topic_context.get('subject', 'unknown')} - {topic_context.get('skill_description', 'unknown skill')}")
 
         # Step 3: Configure Gemini session
-        speech_config = SpeechConfig(
-            voice_config=VoiceConfig(
-                prebuilt_voice_config=PrebuiltVoiceConfig(voice_name=DEFAULT_VOICE)
-            )
-        )
         
         # Fixed: Use only AUDIO response modality with complete configuration
         config = LiveConnectConfig(
-            response_modalities=["AUDIO"],
-            speech_config=speech_config,
-            realtime_input_config=types.RealtimeInputConfig(turn_coverage="TURN_INCLUDES_ALL_INPUT"),
-            context_window_compression=types.ContextWindowCompressionConfig(
-                trigger_tokens=25600,
-                sliding_window=types.SlidingWindow(target_tokens=12800),
-            ),
             system_instruction=Content(parts=[{"text": system_instruction}]),
-            #tools=[send_answer_feedback_tool]
         )
 
         logger.info("🎤 Starting Gemini Live session with tool calling enabled for practice tutoring...")
@@ -570,43 +532,8 @@ Problem: "{problem_text}" """
 
                                     if hasattr(model_turn, 'parts') and model_turn.parts:
                                         for part in model_turn.parts:
-                                            # Handle tool calls
-                                            if hasattr(part, 'tool_call') and part.tool_call:
-                                                tool_call = part.tool_call
-                                                function_name = tool_call.name
-                                                args = tool_call.args
-
-                                                gemini_logger.info(f"🛠️ Received tool call: {function_name} with args: {args}")
-
-                                                if function_name == 'send_answer_feedback':
-                                                    # This is where you execute your tool's logic
-                                                    is_correct = args.get('is_correct', False)
-                                                    message = args.get('feedback_message', 'Correct!' if is_correct else 'Try again.')
-
-                                                    # 1. Send feedback to the frontend client
-                                                    await websocket.send_json({
-                                                        "type": "answer_feedback",
-                                                        "payload": {
-                                                            "is_correct": is_correct,
-                                                            "message": message
-                                                        }
-                                                    })
-                                                    logger.info(f"✅ Sent answer_feedback to frontend: is_correct={is_correct}")
-
-                                                    # 2. Send the result back to Gemini
-                                                    tool_response = types.ToolCallResult(
-                                                        name=function_name,
-                                                        output=json.dumps({"status": "success", "message_sent": message})
-                                                    )
-                                                    await session.send(input=tool_response)
-                                                    logger.info("✅ Sent tool execution result back to Gemini.")
-
-                                                    # 🔥 THIS IS THE MISSING LINE THAT FIXES EVERYTHING
-                                                    await session.send(input="Continue please", end_of_turn=True)
-                                                    logger.info("🔥 Sent explicit 'Continue please' nudge after tool response")
-
                                             # Handle text parts
-                                            elif hasattr(part, 'text') and part.text:
+                                            if hasattr(part, 'text') and part.text:
                                                 gemini_logger.info(f"📥 Received text from Gemini: {part.text[:100]}...")
                                                 clean_text = part.text.strip()
                                                 if clean_text:

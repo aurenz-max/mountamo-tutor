@@ -2,10 +2,9 @@
 const fs = require('node:fs');
 const ts = require('typescript');
 require('@next/env').loadEnvConfig(process.cwd());
-const { GoogleGenAI } = require('@google/genai');
-const client = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const calls = [];
 const ai = { models: { generateContent: async args => {
+  const { ai: client } = await import('./lib/ai.mjs');
   const result = await client.models.generateContent(args);
   calls.push({ text: result.text, finishReason: result.candidates?.[0]?.finishReason,
     usage: result.usageMetadata });

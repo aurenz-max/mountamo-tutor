@@ -5,7 +5,7 @@
  * did not write it judges the screenshots. Only a display that runs clean, passes every probe and
  * passes the judge is saved as a template.
  */
-import { ThinkingLevel, Type, type Content, type FunctionDeclaration, type Part } from '@google/genai';
+import { ThinkingLevel, Type, type Content, type FunctionDeclaration, type Part } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { compileDisplay } from './compile';
 import { displayDocument } from './document';

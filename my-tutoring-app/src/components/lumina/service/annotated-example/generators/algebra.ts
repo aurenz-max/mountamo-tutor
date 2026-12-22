@@ -6,7 +6,7 @@
  * apply an inverse operation. The most general renderer; default fallback.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { tryEvaluateKatex, patchResultString } from '../mathEvaluator';
 import type { AlgebraStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';

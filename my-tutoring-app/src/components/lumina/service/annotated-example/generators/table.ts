@@ -5,7 +5,7 @@
  * for several inputs (e.g. test points, sign analysis across intervals).
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { generateVerifiedStep } from '../content-review';
 import type { TableStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';

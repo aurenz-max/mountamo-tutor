@@ -3,6 +3,7 @@
 // no target written, and every ask passable by at least two different elements inside the band's proton limit.
 // One unpinned run (flash-lite) checks the classic path never yields make_atom. Writes
 // qa/open-build/atom-builder-overnight/generation.json. No student data, no Live.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -12,11 +13,11 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate make_atom sessions (grades 3-8) and one unpinned session.');
   process.exit(0);
 }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-const key = process.env.GEMINI_API_KEY ?? '';
+const key = process.env.OPENAI_API_KEY ?? '';
 const clean = (value) => (key ? String(value).replaceAll(key, '[REDACTED]') : String(value));
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
@@ -70,7 +71,7 @@ try {
     runs.push({ grade: '7', rep: 'unpinned', issues, types });
     print(`${issues.length ? 'FAIL' : 'PASS'} grade 7 unpinned: ${types.join(', ')}`);
   } else {
-    print('SKIP unpinned run: no GEMINI_API_KEY');
+    print('SKIP unpinned run: no OPENAI_API_KEY');
   }
 } finally {
   await server.close();

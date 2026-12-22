@@ -20,7 +20,7 @@
  * honest.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type { GenerationContext } from '../generation/generationContext';
 import { fillLevelKeyOk } from '../../primitives/visual-primitives/math/measureLabWorkspace';

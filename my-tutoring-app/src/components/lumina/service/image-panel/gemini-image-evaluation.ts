@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { ImageAnnotation } from "../../primitives/ImagePanel";
 import type { StudentPlacement } from "../../primitives/ImagePanel";

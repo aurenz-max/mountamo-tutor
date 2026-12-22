@@ -10,7 +10,7 @@
  * Image blocks use gemini-flash-lite-latest-image for real AI-generated images.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { buildScopePromptSection } from '../scopeContext';
 import { shuffleIndexedChoices } from '../../utils/choiceOrder';

@@ -19,13 +19,13 @@ import logging
 from typing import Any, Dict, List
 
 from app.services.genai_client import ai_client
-from google.genai import types as genai_types
+from app.services import ai_types as genai_types
 
 from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
-MODEL = "gemini-flash-latest"
+MODEL = "smart"
 BATCH = 40
 MAX_WORDS = 20
 

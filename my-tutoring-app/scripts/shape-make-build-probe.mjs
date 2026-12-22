@@ -2,6 +2,7 @@
 // for passing shapes under the board's judge) and the live adapter over every session. With --payload it also writes
 // the first pinned 3-5 session as the w1 sweep payload.
 // Usage (from my-tutoring-app): node scripts/shape-make-build-probe.mjs --run [--env <path to .env.local>] [--payload]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -13,12 +14,12 @@ if (!process.argv.includes('--run')) {
 }
 const envArg = process.argv.indexOf('--env');
 const envFile = envArg > 0 ? process.argv[envArg + 1] : '.env.local';
-if (!process.env.GEMINI_API_KEY && existsSync(envFile)) {
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY && existsSync(envFile)) {
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const root = process.cwd();

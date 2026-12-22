@@ -1,7 +1,7 @@
 # backend/app/core/generators/master_context.py
 import json
 import logging
-from google.genai.types import GenerateContentConfig
+from ..services.ai_types import GenerateContentConfig
 
 from .base_generator import BaseContentGenerator
 from .content import ContentGenerationRequest, MasterContext
@@ -90,7 +90,7 @@ class MasterContextGenerator(BaseContentGenerator):
         
         try:
             response = await self.client.aio.models.generate_content(
-                model='gemini-flash-latest',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',

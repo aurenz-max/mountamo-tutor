@@ -5,7 +5,7 @@ from datetime import datetime
 import json
 import logging
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig
+from .ai_types import GenerateContentConfig
 from ..core.config import settings
 from ..schemas.composable_problems import (
     ComposableProblem, 
@@ -206,7 +206,7 @@ Format:
         
         try:
             response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -252,7 +252,7 @@ Format:
         
         try:
             response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -954,7 +954,7 @@ Replace the prompt appropriately, but keep the exact JSON structure.
             }
             
             test_response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+                model='smart',
                 contents="Return JSON with test field set to 'success'",
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -968,7 +968,7 @@ Replace the prompt appropriately, but keep the exact JSON structure.
             return {
                 "status": "healthy" if gemini_healthy else "degraded",
                 "gemini_connection": "healthy" if gemini_healthy else "unhealthy",
-                "model": "gemini-2.5-flash",
+                "model": "smart",
                 "service": "composable_problem_generation",
                 "timestamp": datetime.utcnow().isoformat()
             }

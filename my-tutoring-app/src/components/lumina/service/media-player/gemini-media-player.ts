@@ -1,4 +1,4 @@
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { MediaPlayerData, FullLessonSegment, SegmentKnowledgeCheck } from "../../types";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";

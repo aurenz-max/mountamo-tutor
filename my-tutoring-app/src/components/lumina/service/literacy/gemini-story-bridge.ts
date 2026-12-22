@@ -1,6 +1,6 @@
 /** Fork B story-pair orchestrator for Story Bridge. */
 
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type { GenerationContext } from '../generation/generationContext';
 import { buildScopePromptSection } from '../scopeContext';

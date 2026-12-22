@@ -16,7 +16,7 @@
  *   (qa/fit-gate/axis-gaps-*.jsonl), never faked. `scripts/axis-gap-report.mjs` ranks them.
  */
 
-import type { Schema } from "@google/genai";
+import type { Schema } from "./aiProvider/aiTypes";
 import { ai } from "./geminiClient";
 import type { PedagogicalScope } from "./scopeContext";
 import { appendAxisGap } from "./fitGate/fitLedger";

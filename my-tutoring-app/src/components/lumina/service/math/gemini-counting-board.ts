@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { CountingBoardData } from "../../primitives/visual-primitives/math/CountingBoard";
 import { buildPlaceFor, numberWordFor } from "../../primitives/visual-primitives/math/countingBoardDomain";
 import { ai } from "../geminiClient";

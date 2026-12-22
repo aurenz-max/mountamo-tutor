@@ -15,7 +15,7 @@
  *
  * `agentKit.guard.test.ts` fails any new service file that runs its own tool loop, and any author with no look stage.
  */
-import { ThinkingLevel, type Content, type FunctionCall, type FunctionDeclaration, type Part } from '@google/genai';
+import { ThinkingLevel, type Content, type FunctionCall, type FunctionDeclaration, type Part } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { priceCall } from '../spend/spendMeter';
 import { resolveEvalModes, type ChallengeTypeDoc } from '../evalMode';
@@ -286,7 +286,7 @@ async function runStages<S, I, D>(spec: AgentAuthor<S, I, D>, state: S, debugExt
       contents,
       config: { systemInstruction: spec.system, thinkingConfig: { thinkingLevel }, tools: [{ functionDeclarations: tools }] },
     });
-    trace.addCost(priceCall(model, response.usageMetadata));
+    trace.addCost(priceCall(response.usageMetadata));
     const modelContent = response.candidates?.[0]?.content;
     if (!modelContent) break;
     contents.push(modelContent);

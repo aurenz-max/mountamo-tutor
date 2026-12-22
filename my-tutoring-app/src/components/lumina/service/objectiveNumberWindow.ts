@@ -31,7 +31,7 @@
  *   band default — all three paths leave the caller byte-identical to before.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "./aiProvider/aiTypes";
 import { ai } from "./geminiClient";
 
 /** The smallest ceiling with enough distinct problems under it to fill a session

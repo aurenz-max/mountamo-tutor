@@ -3,7 +3,7 @@
  * per paragraph, a topic sentence, four facts that belong, two facts about a DIFFERENT topic, and a closing sentence
  * with no new fact. Code turns them into cards with roles and keeps a set only when `askableParagraph` passes.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { MAX_CARD_CHARS, paragraphsFrom, type ParagraphBuildData, type ParagraphItem } from '../../primitives/visual-primitives/literacy/paragraphBuild';
 

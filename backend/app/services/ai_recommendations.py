@@ -7,7 +7,7 @@ from typing import Dict, List, Optional, Any
 from datetime import datetime
 from google.cloud import bigquery
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig
+from .ai_types import GenerateContentConfig
 from google.cloud.exceptions import NotFound
 
 from ..core.config import settings
@@ -363,7 +363,7 @@ Select specific subskill_ids for each activity type. Provide brief, student-frie
             logger.debug(f"🤖 LLM_GENERATION: Full prompt: {prompt[:500]}...")
 
             response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -755,7 +755,7 @@ Focus on:
 Rank by priority (1 = highest priority). Provide engaging, age-appropriate reasons why each skill would help them catch up."""
 
         response = await self.gemini_client.aio.models.generate_content(
-            model='gemini-2.5-flash',
+            model='smart',
             contents=prompt,
             config=GenerateContentConfig(
                 response_mime_type='application/json',
@@ -836,7 +836,7 @@ Rank by priority (1 = highest priority). Provide engaging, age-appropriate reaso
             }
             
             test_response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+                model='smart',
                 contents="Return JSON with test field set to 'success'",
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -851,7 +851,7 @@ Rank by priority (1 = highest priority). Provide engaging, age-appropriate reaso
                 "status": "healthy" if gemini_healthy else "degraded",
                 "bigquery_connection": "healthy",
                 "gemini_connection": "healthy" if gemini_healthy else "unhealthy",
-                "model": "gemini-2.5-flash",
+                "model": "smart",
                 "timestamp": datetime.utcnow().isoformat()
             }
             

@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import { generateParagraphBuild } from './gemini-paragraph-build';
 import type { GenerationContext } from "../generation/generationContext";

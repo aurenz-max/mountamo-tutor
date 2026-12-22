@@ -8,14 +8,15 @@
 //
 //   node scripts/word-space-lab/build-sentences.mjs --run [--per 24] [--match "Short"] [--prune] [--judge]
 //   --prune re-checks the bank against today's rules only; --judge runs the sense check on every sentence not yet judged.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 const PER = Number(process.argv[process.argv.indexOf('--per') + 1]) || 24;
 const MATCH = process.argv.includes('--match') ? process.argv[process.argv.indexOf('--match') + 1] : null;
@@ -54,8 +55,7 @@ try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { sentenceFits, scopeVocabulary } = await loader.import('/src/components/lumina/service/wordSpace/sentenceSpaces.ts');
   const { scopeFromObjective } = await loader.import('/src/components/lumina/service/wordSpace/scope.ts');
-  const { GoogleGenAI } = await import('@google/genai');
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const { ai } = await import('../lib/ai.mjs');
   const previous = JSON.parse(readFileSync(OUT, 'utf8'));
   // A sentence stays only while it still fits the scope it was drafted for (the rule may have tightened since).
   const scopeOf = new Map(SCOPES.map(([mode, grade, objective]) => [objective, [mode, grade, scopeFromObjective([objective])]]));

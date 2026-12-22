@@ -1,12 +1,13 @@
 // Asks the item-space resolver about each objective (one flash-lite call each) and prints the strand.
 //   node scripts/difficulty-lab/resolver-check.mjs <grade> "<objective>" ["<objective>" ...] [--only id,id]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 const args = process.argv.slice(2);
 const oi = args.indexOf('--only');

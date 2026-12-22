@@ -5,7 +5,7 @@
  * This reduces context window requirements when adding new primitives.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { EquationData, FormulaSegment, FormulaParameter, FormulaRelationship, FormulaExample } from "../../types";
 import { ai } from "../geminiClient";
 import { stableShuffle } from '../../utils/choiceOrder';

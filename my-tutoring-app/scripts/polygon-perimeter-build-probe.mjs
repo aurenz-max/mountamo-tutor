@@ -4,6 +4,7 @@
 // and for every item two DIFFERENT shapes (rectangles) that the judge passes, plus one off by two that it names.
 // Writes qa/open-build/polygon-area-builder-overnight/generation.json and, with --payloads, the sweep payload.
 // No student data, no Live session (one flash-lite wrapper call and one scope call per case).
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -14,14 +15,14 @@ if (!process.argv.includes('--run')) {
   process.exit(0);
 }
 for (const file of ['.env.local', '../../../../my-tutoring-app/.env.local']) {
-  if (process.env.GEMINI_API_KEY) break;
+  if (process.env.OPENAI_API_KEY) break;
   try {
-    const match = readFileSync(resolve(process.cwd(), file), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-    if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+    const match = readFileSync(resolve(process.cwd(), file), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+    if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
   } catch { /* try the next */ }
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const print = (...args) => process.stdout.write(`${format(...args)}\n`);

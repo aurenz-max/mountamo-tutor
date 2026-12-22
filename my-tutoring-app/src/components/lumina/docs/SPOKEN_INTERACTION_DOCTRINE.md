@@ -66,7 +66,7 @@ memory `no-live-audio-judging`). The judge is request/response: it cannot stall 
 interaction, and every rung degrades into the next.
 
 **Env (server-side, `my-tutoring-app/.env.local`):** `AZURE_SPEECH_KEY`,
-`AZURE_SPEECH_REGION` (same subscription as backend TTS), `GEMINI_API_KEY`.
+`AZURE_SPEECH_REGION` (same subscription as backend TTS), `OPENAI_API_KEY`.
 
 > **Note on the DI family.** DI runs a *different* truth channel: the Live tutor judges
 > the AUDIO in-band per the cue's judging contract, and a sentinel scan reads which

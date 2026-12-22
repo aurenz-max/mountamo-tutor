@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { RatioTableData, RatioTableChallenge } from "../../primitives/visual-primitives/math/RatioTable";
 import { buildRatioAsk } from "../../primitives/visual-primitives/math/ratioTableWorkspace";
 import { ai } from "../geminiClient";

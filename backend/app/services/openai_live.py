@@ -121,7 +121,7 @@ class StuckSound:
 
 
 def json_schema(schema: Any) -> Dict[str, Any]:
-    """A google.genai Schema as JSON Schema."""
+    """A Schema as JSON Schema."""
     raw = schema.model_dump(exclude_none=True, mode="json") if hasattr(schema, "model_dump") else dict(schema or {})
 
     def walk(s):
@@ -357,7 +357,7 @@ class OpenAILiveSession:
     # ── Receiving ─────────────────────────────────────────────────────────────
 
     async def receive(self) -> AsyncIterator[N]:
-        """One tutor turn, as google.genai's own receive()."""
+        """The messages of one tutor turn."""
         while True:
             message = await self.out.get()
             if isinstance(message, Exception):

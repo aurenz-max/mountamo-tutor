@@ -2,6 +2,7 @@
 // picture per target word that is not one of the scene's own pictures, so `word_pictures` can be offered? Checks per
 // session: picture coverage, the leak rule (`wordPicturesLeak`), which levers each item declares, and that every
 // challenge still passes the build gate. Does not submit student data or open a live session.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -11,12 +12,12 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate one session per mode on two topics.');
   process.exit(0);
 }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
   console[method] = (...args) => logs.push(clean(format(...args)));

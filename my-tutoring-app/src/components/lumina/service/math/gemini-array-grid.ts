@@ -12,7 +12,7 @@
  *    per-challenge variance comes from local randomness, not the prompt.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import { resolveScopeRange } from "../scopeRangeResolver";

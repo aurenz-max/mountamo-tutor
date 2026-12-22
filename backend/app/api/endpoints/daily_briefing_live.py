@@ -9,8 +9,8 @@ import base64
 from datetime import datetime
 from typing import Optional
 
-from google.genai import types  # Add this import for types module
-from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
+from ...services import ai_types as types
+from ...services.ai_types import LiveConnectConfig, Content
 
 from ...core.config import settings
 from ...services.openai_live import open_live
@@ -34,7 +34,6 @@ websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)  # Only show warnings and errors
 
 
-DEFAULT_VOICE = "Leda"
 FORMAT = "audio/pcm"
 SEND_SAMPLE_RATE = 16000
 RECEIVE_SAMPLE_RATE = 24000
@@ -338,17 +337,6 @@ async def daily_briefing_session(websocket: WebSocket, student_id: Optional[int]
         logger.info(f"💬 Welcome message prepared (length: {len(welcome_message)})")
         
         config = LiveConnectConfig(
-            response_modalities=["AUDIO"],
-            speech_config=SpeechConfig(
-                voice_config=VoiceConfig(
-                    prebuilt_voice_config=PrebuiltVoiceConfig(voice_name=DEFAULT_VOICE)
-                )
-            ),
-            realtime_input_config=types.RealtimeInputConfig(turn_coverage="TURN_INCLUDES_ALL_INPUT"),
-            context_window_compression=types.ContextWindowCompressionConfig(
-                trigger_tokens=25600,
-                sliding_window=types.SlidingWindow(target_tokens=12800),
-            ),
             system_instruction=Content(parts=[{"text": system_instruction}])
         )
         logger.info("🔧 Gemini config created")

@@ -10,7 +10,7 @@
  * face + read-aloud-on-flip at kindergarten.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ConceptCardData } from "../../types";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";

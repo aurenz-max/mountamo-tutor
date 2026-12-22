@@ -3,13 +3,14 @@
 //   node scripts/canvas-author.mjs --topic="..." --grade="grade 4" [--objective="..."] [--name=bridge]
 // Writes <date>-<name>.json (the canvas and its run record), .html (open it to play: ask, sandboxed canvas, Check) and
 // -rest.png / -proof.png (the canvas at rest and after the author's own playthrough).
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const arg = (name) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=');
 const ask = { topic: arg('topic'), grade: arg('grade') ?? 'grade 4', objective: arg('objective') };

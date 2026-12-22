@@ -2,7 +2,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Body
 from typing import Optional, Dict, Any, List
 from app.services.genai_client import ai_client
-from google.genai import types  # Import types for ThinkingConfig
+from ...services import ai_types as types
 import os
 import re
 import logging

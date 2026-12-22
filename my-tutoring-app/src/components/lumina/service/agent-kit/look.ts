@@ -209,7 +209,7 @@ Return JSON: {"expresses": true|false, "why": "one short sentence"}` }] }],
       config: { responseMimeType: 'application/json' },
     });
     const j = JSON.parse(res.text ?? '{}') as { expresses?: unknown; why?: unknown };
-    return { agrees: j.expresses === true, costUsd: priceCall(SOLVER_MODEL, res.usageMetadata), why: nil(j.why) };
+    return { agrees: j.expresses === true, costUsd: priceCall(res.usageMetadata), why: nil(j.why) };
   } catch (e) {
     return { agrees: true, costUsd: 0, why: `meaning judge failed: ${(e as Error).message}` };
   }
@@ -252,7 +252,7 @@ Return JSON: {"answer": "what you would do, in a few words", ${view.solve ? `"so
     const tier = String(j.difficulty_for_grade ?? '');
     const disagrees = view.solve && !view.solve.agrees(j.solved)
       ? `a careful reader who saw only the screen answered ${JSON.stringify(j.solved)}, but your key is ${view.solve.key}. The screen may not show what decides it, or two answers fit.` : null;
-    return { png, answer: nil(j.answer), ...(['easy', 'medium', 'hard'].includes(tier) ? { difficulty: tier as Tier } : {}), shortcut: nil(j.shortcut), issues: nil(j.issues), ...(opts.objective ? { offObjective: nil(j.off_objective) } : {}), ...(view.taught !== undefined ? { untaught: nil(j.untaught) } : {}), ...(disagrees ? { disagrees } : {}), costUsd: priceCall(SOLVER_MODEL, res.usageMetadata) };
+    return { png, answer: nil(j.answer), ...(['easy', 'medium', 'hard'].includes(tier) ? { difficulty: tier as Tier } : {}), shortcut: nil(j.shortcut), issues: nil(j.issues), ...(opts.objective ? { offObjective: nil(j.off_objective) } : {}), ...(view.taught !== undefined ? { untaught: nil(j.untaught) } : {}), ...(disagrees ? { disagrees } : {}), costUsd: priceCall(res.usageMetadata) };
   } catch (e) {
     return { png, answer: null, shortcut: null, issues: null, error: (e as Error).message, costUsd: 0 };
   }
@@ -311,7 +311,7 @@ export async function lookAtDrawing(d: DrawingToRead, timeoutMs = 20_000): Promi
     });
     const res = await Promise.race([call, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('drawing look timed out')), timeoutMs); })]);
     const j = JSON.parse(res.text ?? '{}') as Record<string, unknown>;
-    return { problems: drawingProblems(j, d), seen: nil(j.seen), costUsd: priceCall(SOLVER_MODEL, res.usageMetadata) };
+    return { problems: drawingProblems(j, d), seen: nil(j.seen), costUsd: priceCall(res.usageMetadata) };
   } catch (e) {
     return { problems: [], seen: null, error: (e as Error).message, costUsd: 0 };
   } finally {
@@ -341,7 +341,7 @@ export async function lookAt(item: SurfaceItem, opts: { grade: string; looker: L
   for (let attempt = 0; attempt < 2 && solved.error; attempt++) {
     try {
       const res = await ai.models.generateContent({ model: SOLVER_MODEL, contents: [{ role: 'user', parts }], config: { responseMimeType: 'application/json' } });
-      costUsd += priceCall(SOLVER_MODEL, res.usageMetadata);
+      costUsd += priceCall(res.usageMetadata);
       const j = JSON.parse(res.text ?? '{}') as Record<string, unknown>;
       const tier = String(j.difficulty_for_grade ?? '');
       solved = { answer: j.answer, ...(['easy', 'medium', 'hard'].includes(tier) ? { difficulty: tier as Tier } : {}), shortcut: nil(j.shortcut), issues: nil(j.issues), falseFact: nil(j.false_fact), ...(opts.evidence ? { evidenceGap: nil(j.evidence_gap) } : {}) };

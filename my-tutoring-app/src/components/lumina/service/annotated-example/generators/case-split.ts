@@ -5,7 +5,7 @@
  * Renders each case in parallel.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import type { CaseSplitStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
 import {

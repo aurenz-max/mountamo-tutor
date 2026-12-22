@@ -37,7 +37,7 @@
  * ALL THREE modes — never one Gemini-picked type (SP-21 Fork-A discipline).
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import { resolveEvalModes } from "../evalMode";
 import { supportForSingleDiMode } from '../../hooks/diModeContract';

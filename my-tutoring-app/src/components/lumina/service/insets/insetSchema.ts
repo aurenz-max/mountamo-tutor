@@ -16,7 +16,7 @@
  * scope (`./build.ts`) so the answer is never rendered on the stimulus.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import type { InsetType } from '../../types';
 
 /** Inset variants a model may be asked to author. Excludes `image` (no base64

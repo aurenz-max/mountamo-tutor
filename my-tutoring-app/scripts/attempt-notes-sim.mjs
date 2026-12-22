@@ -28,7 +28,7 @@ const server = await vite.createServer({ configFile: false, root: ROOT, logLevel
   resolve: { alias: { '@': resolve(ROOT, 'src'), 'server-only': resolve(ROOT, 'vitest.stubs/server-only.ts') } } });
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
 const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
-const { Type } = await import('@google/genai');
+const { Type } = await import('./lib/ai.mjs');
 
 // Deterministic sampling.
 let seed = 20261111;

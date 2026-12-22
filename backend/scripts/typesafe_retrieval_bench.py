@@ -23,7 +23,7 @@ doctrine is that the subskill "wobbles" while unit and skill are stationary.
 Usage (from backend/):
   PYTHONPATH=$(pwd) venv/Scripts/python.exe scripts/typesafe_retrieval_bench.py \
       [--from ../my-tutoring-app/qa/typesafe/bench-<stamp>.json] [--limit N] [--k 20]
-Needs GEMINI_API_KEY in backend/.env (embeddings, Firestore curriculum) and
+Needs OPENAI_API_KEY in backend/.env (embeddings, Firestore curriculum) and
 TYPESAFE_API_KEY in env or ../my-tutoring-app/.env.local.
 """
 import argparse

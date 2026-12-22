@@ -9,14 +9,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ai } from '../lib/ai.mjs';
 import { loadLexicon, harvestRepoPictures } from './lexicon.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', '..');
-if (!process.env.GEMINI_API_KEY) {
-  const m = fs.readFileSync(path.join(APP, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
-}
 const MODEL = 'gemini-flash-lite-latest';
 const OUT = path.join(HERE, '.cache', 'ratings.json');
 const limitArg = process.argv.indexOf('--limit');
@@ -65,14 +62,12 @@ Return one object per input word, same order, with "w" equal to the input word.
 
 ${lines}`;
   for (let attempt = 0; attempt < 3; attempt++) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${process.env.GEMINI_API_KEY}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0 } }),
-    });
-    if (!res.ok) { console.warn('http', res.status, (await res.text()).slice(0, 200)); await new Promise((r) => setTimeout(r, 2000)); continue; }
-    const j = await res.json();
+    let text;
     try {
-      const arr = JSON.parse(j.candidates[0].content.parts[0].text);
+      text = (await ai.models.generateContent({ model: MODEL, contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0 } })).text;
+    } catch (e) { console.warn(String(e.message ?? e).slice(0, 200)); await new Promise((r) => setTimeout(r, 2000)); continue; }
+    try {
+      const arr = JSON.parse(text);
       const names = new Set(batch.map((e) => e.w));
       return arr.filter((x) => names.has(x.w));
     } catch { /* retry */ }

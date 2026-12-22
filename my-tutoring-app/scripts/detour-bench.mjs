@@ -6,6 +6,7 @@
 //              then resolveLessonEvalModes, then the same generator.
 // A judge (gemini-flash-latest, blind to arm) scores each pick + generated content.
 // Usage: node scripts/detour-bench.mjs --run [--only id,id] [--reps N]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
@@ -60,11 +61,11 @@ const SCENARIOS = [
 ];
 
 if (!argv.includes('--run')) { console.log(JSON.stringify({ scenarios: SCENARIOS.map(s => s.id), reps, out })); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 mkdirSync(join(out, 'runs'), { recursive: true });
 
 const only = arg('--only')?.split(',');
@@ -82,7 +83,7 @@ try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const [{ ai }, { Type, ThinkingLevel }, service, { resolveDetour }, { buildLiveActivitySpec }, { LIVE_ADAPTERS }, catalog, { composeDemonstration }] = await Promise.all([
     runner.import('/src/components/lumina/service/geminiClient.ts'),
-    import('@google/genai'),
+    import('./lib/ai.mjs'),
     runner.import('/src/components/lumina/service/geminiService.ts'),
     runner.import('/src/components/lumina/service/manifest/resolveDetour.ts'),
     runner.import('/src/components/lumina/components/live-activity/liveActivitySpec.ts'),

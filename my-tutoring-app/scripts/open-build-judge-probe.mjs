@@ -3,11 +3,9 @@
 // facts, Gemini judges an OPEN goal against them and writes one nudge naming the child's pieces.
 // Usage: node scripts/open-build-judge-probe.mjs [runs=3]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { GoogleGenAI, Type } from '@google/genai';
+import { ai, Type } from './lib/ai.mjs';
 import { pathToFileURL } from 'node:url';
 
-const key = readFileSync(new URL('../.env.local', import.meta.url), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m)[1].trim();
-const ai = new GoogleGenAI({ apiKey: key });
 const RUNS = Number(process.argv[2] || 3);
 const MODELS = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
 

@@ -5,14 +5,12 @@
 // Usage: node scripts/open-build-judge-compare.mjs [runs=3] [model=gemini-flash-latest] [playwright-core dir]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { GoogleGenAI, Type } from '@google/genai';
+import { ai, Type } from './lib/ai.mjs';
 import { cases as baseCases, worldFacts, builderFacts, SIZE, SYSTEM, LEAK } from './open-build-judge-probe.mjs';
 import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 const cases = process.argv[5] ? (await import(process.argv[5])).cases : baseCases;
 const TAG = process.argv[5] ? 'hard' : 'compare';
 
-const key = readFileSync(new URL('../.env.local', import.meta.url), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m)[1].trim();
-const ai = new GoogleGenAI({ apiKey: key });
 const RUNS = Number(process.argv[2] || 3);
 const MODEL = process.argv[3] || 'gemini-flash-latest';
 const { chromium } = createRequire(`${process.argv[4]}/`)('playwright-core');

@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { StrategyPickerData, StrategyPickerChallenge, StrategyId } from "../../primitives/visual-primitives/math/StrategyPicker";
 import { fits, strategyMisfits } from "../../primitives/visual-primitives/math/strategyPickerLevers";
 import { ai } from "../geminiClient";

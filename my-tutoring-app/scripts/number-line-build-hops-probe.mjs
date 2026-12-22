@@ -4,6 +4,7 @@
 // build, the live adapter and the oracle accepting the session. The only model call is the topic range resolver
 // (flash-lite). Writes qa/open-build/number-line-overnight/generation.json and, with --payload, the saved journey
 // payload. No student data, no Live.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -13,14 +14,14 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate build_hops sessions (K, Grade 1, Grade 2 hard). --payload also saves the G1 session as a journey payload.');
   process.exit(0);
 }
-if (!process.env.GEMINI_API_KEY) {
+if (!process.env.OPENAI_API_KEY) {
   // A worktree has no .env.local of its own; the main checkout's is read when it is not here.
   const file = ['.env.local', resolve(process.cwd(), '../../../../my-tutoring-app/.env.local')].find(f => existsSync(f));
-  const match = file && readFileSync(file, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  const match = file && readFileSync(file, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const print = (...args) => process.stdout.write(`${format(...args)}\n`);

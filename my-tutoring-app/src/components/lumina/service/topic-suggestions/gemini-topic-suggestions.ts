@@ -1,5 +1,5 @@
 import { ai } from '../geminiClient';
-import { Type } from '@google/genai';
+import { Type } from '../aiProvider/aiTypes';
 
 export type TopicCategory = 'investigate' | 'connect' | 'wonder';
 

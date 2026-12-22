@@ -1,5 +1,5 @@
 # backend/app/core/schemas/content_schemas.py
-from google.genai.types import Schema
+from ..services.ai_types import Schema
 
 # Master Context Schema
 MASTER_CONTEXT_SCHEMA = Schema(

@@ -1,4 +1,4 @@
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { systemOne, typesafeConfigured } from '../manifest/typesafe/typesafeClient';
 import {

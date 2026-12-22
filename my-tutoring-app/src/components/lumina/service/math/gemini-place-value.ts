@@ -17,7 +17,7 @@
  *    challenge variance must come from local randomness, not the prompt.
  */
 
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import {
   PlaceValueChartData,
   PlaceValueChartChallenge,

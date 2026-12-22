@@ -1,5 +1,5 @@
 import 'server-only';
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../service/aiProvider/aiTypes';
 import { ai } from '../../service/geminiClient';
 import { HYPOTHESIS_CHECKS, verify } from '../../service/typesafe/verify';
 import { knownMisconceptions, type KnownMisconception } from '../../service/misconceptions/registry';

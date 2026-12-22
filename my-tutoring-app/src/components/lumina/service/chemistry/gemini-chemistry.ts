@@ -1,4 +1,4 @@
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { MoleculeViewerData } from "../../types";
 import { ai } from "../geminiClient";
 

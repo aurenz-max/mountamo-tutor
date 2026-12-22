@@ -8,7 +8,7 @@
  * lessons set it, and Pulse sets it in code from its target beta (practice-manifest.ts). Pulse's beta
  * is on its own 0-10 mode scale, not this one, so it is never passed here raw.
  */
-import { Type } from '@google/genai';
+import { Type } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { ADD_SUB_20 } from './addSub20';
 import { BONDS_10 } from './bonds10';

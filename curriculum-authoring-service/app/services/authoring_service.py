@@ -17,7 +17,7 @@ from datetime import datetime
 from typing import Dict, List, Optional, Any
 
 from app.services.genai_client import ai_client
-from google.genai import types
+from app.services import ai_types as types
 
 from app.core.config import settings
 from app.db.draft_curriculum_service import draft_curriculum
@@ -233,7 +233,7 @@ class AuthoringService:
     """
 
     # Model for structured curriculum generation
-    AUTHORING_MODEL = "gemini-3.1-flash-lite-preview"
+    AUTHORING_MODEL = "fast"
 
     def __init__(self):
         self.client = ai_client()

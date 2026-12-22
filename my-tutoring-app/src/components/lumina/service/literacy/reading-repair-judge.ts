@@ -1,4 +1,4 @@
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { compareReading, type ReadingTranscript } from '../../primitives/visual-primitives/literacy/readingRepairEvidence';
 

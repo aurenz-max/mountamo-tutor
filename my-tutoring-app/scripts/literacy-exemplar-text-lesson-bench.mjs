@@ -1,3 +1,4 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import {readFileSync,writeFileSync,mkdirSync,appendFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -9,8 +10,8 @@ mkdirSync(join(out,'lessons-text-only'),{recursive:true});
 const save=(p,v)=>writeFileSync(join(out,p),JSON.stringify(v,null,2)+'\n');
 const read=p=>JSON.parse(readFileSync(join(out,p),'utf8'));
 const say=v=>process.stdout.write(JSON.stringify(v)+'\n');
-if(!process.env.GEMINI_API_KEY)process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-for(const name of ['log','warn','error','debug','info'])console[name]=(...args)=>appendFileSync(join(out,'lessons-text-only/runtime.log'),format(...args).replaceAll(process.env.GEMINI_API_KEY,'[REDACTED]')+'\n');
+if(!process.env.OPENAI_API_KEY)process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+for(const name of ['log','warn','error','debug','info'])console[name]=(...args)=>appendFileSync(join(out,'lessons-text-only/runtime.log'),format(...args).replaceAll(process.env.OPENAI_API_KEY,'[REDACTED]')+'\n');
 const topic='Kindergarten phonics using only the letters s, i, t, p, n: their common sounds, and reading and spelling short-i CVC words such as sit, pin, tip and tin.';
 const objectives=[
  {id:'sounds',text:'Associate the written letters s, i, t, p, n with their common sounds.',verb:'identify',grade:'K',icon:'🔤'},

@@ -1,6 +1,7 @@
 // Real production generation of tower-stacker (three open builds), pinned and intent-routed, checked by the oracle,
 // the live adapter and the build's own check on the journey's pass and wrong towers. Pass --run. Writes
 // qa/open-build/tower-stacker-2026-10-08/generator-run.json and, with --payloads, the W1 payloads. Text model only.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -11,14 +12,14 @@ if (!process.argv.includes('--run')) {
   process.exit(0);
 }
 for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean)) {
-  if (process.env.GEMINI_API_KEY || !existsSync(envFile)) continue;
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  if (process.env.OPENAI_API_KEY || !existsSync(envFile)) continue;
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key (set GEMINI_API_KEY or LUMINA_ENV_FILE)');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
 const log = console.log;
 const logs = [];
-for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]'));
+for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
 const root = process.cwd();
 const out = resolve(root, 'qa/open-build/tower-stacker-2026-10-08');
 const payloadDir = resolve(root, 'src/components/lumina/components/live-activity/runtime/testing/w1-payloads');

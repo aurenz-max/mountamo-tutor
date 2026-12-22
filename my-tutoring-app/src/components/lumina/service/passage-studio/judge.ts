@@ -9,7 +9,7 @@
  * so the LLM grades against a stable spec, not an open-ended "is this good".
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type {
   ThemeRubricCriterion,

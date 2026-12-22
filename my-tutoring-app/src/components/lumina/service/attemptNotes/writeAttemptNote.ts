@@ -1,5 +1,5 @@
 import 'server-only';
-import { Type } from '@google/genai';
+import { Type } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { workText, type AttemptNote, type AttemptRecord, type NoteSignal } from './notes';
 

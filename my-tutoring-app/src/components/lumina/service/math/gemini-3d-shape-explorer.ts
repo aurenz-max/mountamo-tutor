@@ -1,4 +1,4 @@
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import type { ThreeDShapeExplorerData } from '../../primitives/visual-primitives/math/ThreeDShapeExplorer';
 import {
   COLLECTION_ITEM_CAP,

@@ -14,7 +14,7 @@
  * background as soon as an image block is written.
  */
 
-import { ThinkingLevel, type Content, type FunctionCall, type Part } from '@google/genai';
+import { ThinkingLevel, type Content, type FunctionCall, type Part } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { startTrace, type KitTrace } from '../../agent-kit/trace';
 import { svgToPng } from '../../agent-kit/svgPng';

@@ -16,7 +16,7 @@
  *   coerced per `type`; mirrors the inset-bag pattern in the AE orchestrator.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   resolveEvalModeConstraint,

@@ -11,7 +11,7 @@ import asyncio
 import json
 import re
 import uuid
-from google.genai import types
+from . import ai_types as types
 # Only session/ownership protocol belongs here. Activity content, modes and
 # guidance are supplied by the host's registered adapters.
 SANDBOX_INSTRUCTION = """

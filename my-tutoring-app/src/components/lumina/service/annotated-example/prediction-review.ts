@@ -1,4 +1,4 @@
-import { Type, ThinkingLevel } from '@google/genai';
+import { Type, ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type { Inset } from '../../types';
 import type { ChallengeAssignment, RichExampleStep } from '../../primitives/annotated-example/types';

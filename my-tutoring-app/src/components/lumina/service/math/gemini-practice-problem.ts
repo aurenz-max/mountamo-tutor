@@ -29,7 +29,7 @@
  *   a broken interaction.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { runAnnotatedExampleOrchestrator } from '../annotated-example/orchestrator';
 import { serializeInsetForPrompt } from '../annotated-example/inset-helpers';

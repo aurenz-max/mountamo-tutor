@@ -9,7 +9,7 @@
  * KaTeX RHS expressions in `x` (see canvas-2d-sample.ts).
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import type { GraphSketchStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
 import {

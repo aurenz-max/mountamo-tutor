@@ -30,7 +30,7 @@
  * live on what a sayable sentence was).
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type { GenerationContext } from '../generation/generationContext';
 import type {

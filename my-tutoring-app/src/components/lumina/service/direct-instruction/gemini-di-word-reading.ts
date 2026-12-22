@@ -20,7 +20,7 @@
  * explicitly interleaves curated blends / mixed sessions.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import {
   buildModeConstraintSection,

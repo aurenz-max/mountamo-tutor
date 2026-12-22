@@ -232,7 +232,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 NEXT_PUBLIC_WS_URL=ws://localhost:8000
 LUMINA_BACKEND_URL=http://localhost:8000
 LUMINA_GENERATION_SIGNING_KEY=          # must match the backend
-GEMINI_API_KEY=
+OPENAI_API_KEY=
 ```
 
 ### Backend
@@ -247,7 +247,7 @@ python -m uvicorn app.main:app --reload --port 8000
 `backend/.env` needs at least (ASCII only; the loader is strict UTF-8):
 
 ```text
-GEMINI_API_KEY=
+OPENAI_API_KEY=
 FIREBASE_PROJECT_ID=
 FIREBASE_ADMIN_CREDENTIALS_PATH=credentials/service-account.json
 GCP_PROJECT_ID=

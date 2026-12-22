@@ -5,7 +5,7 @@ No primitive tables, grading, mutations or capability invention live here.
 import asyncio
 import json
 from types import SimpleNamespace
-from google.genai import types
+from . import ai_types as types
 
 RUNTIME_INSTRUCTION = """
 The mounted liveRuntime packet provides executable controls for the real activity.

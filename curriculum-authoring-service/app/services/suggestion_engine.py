@@ -8,8 +8,7 @@ Hierarchical search pipeline:
   4. Subskill LLM refinement — relationship typing, strength, gating decisions
   5. Impact simulation + validation
 
-Uses google.genai client with gemini-embedding-2-preview for embeddings
-and gemini-flash-latest for LLM refinement.
+Uses OpenAI embeddings, and the smart tier for LLM refinement.
 
 Checkpointing: Each phase saves results to Firestore so the pipeline can
 resume from the last completed phase if something fails mid-run.
@@ -22,8 +21,8 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
-from app.services.genai_client import ai_client, on_openai
-from google.genai import types
+from app.services.genai_client import ai_client
+from app.services import ai_types as types
 import numpy as np
 
 from app.core.config import settings
@@ -33,16 +32,16 @@ from app.services.graph_analysis import GraphAnalysisEngine
 
 logger = logging.getLogger(__name__)
 
-EMBEDDING_MODEL = "gemini-embedding-2-preview"
+EMBEDDING_MODEL = "embedding"
 
 
 def _similarity_floor(level: str) -> float:
     """OpenAI's embeddings score the same texts lower. On the Kindergarten math skills, 0.50 keeps 55 of 56 same-unit pairs and the
     0.05 lower cross-unit floor passes 81 of 244 (2026-12-22)."""
-    return {"skill": 0.50, "subskill": 0.45}[level] if on_openai() else {"skill": 0.70, "subskill": 0.60}[level]
+    return {"skill": 0.50, "subskill": 0.45}[level]
 
-LLM_MODEL = "gemini-flash-latest"
-LLM_MODEL_LITE = "gemini-3.1-flash-lite-preview"
+LLM_MODEL = "smart"
+LLM_MODEL_LITE = "fast"
 
 
 class PipelineCheckpoint:

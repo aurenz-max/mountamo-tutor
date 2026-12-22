@@ -17,7 +17,7 @@
  * computed difficulty so the author can aim at the walk's tier (agent-primitive invariants,
  * `.claude/skills/agent-primitive/SKILL.md`). Math stops are drawn by code: no scene image and no review round.
  */
-import type { FunctionDeclaration } from '@google/genai';
+import type { FunctionDeclaration } from '../../aiProvider/aiTypes';
 import { authorTools, openModes, runAuthor, str, strs, arr, num, optStr, type Args, type WriteOutcome } from '../../agent-kit/authorLoop';
 import { leverPrompt, slotLevers, type LeverCapability } from '../../agent-kit/levers';
 import { buildScopePromptSection } from '../../scopeContext';

@@ -1,3 +1,4 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { hash, buildInput } from './lib/lesson-planner-pilot.mjs';
@@ -8,9 +9,8 @@ const root=process.cwd(), out=resolve('qa/lesson-planner/literacy-exemplars/v1')
 for (const dir of ['capabilities','generation','bench','sources']) mkdirSync(join(out,dir),{recursive:true});
 const save=(name,data)=>writeFileSync(join(out,name),JSON.stringify(data,null,2)+'\n');
 const read=name=>JSON.parse(readFileSync(join(out,name),'utf8'));
-if (!process.env.GEMINI_API_KEY) process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-const {GoogleGenAI}=await import('@google/genai');
-const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
+if (!process.env.OPENAI_API_KEY) process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+const {ai}=await import('./lib/ai.mjs');
 const vite=await import('vite');
 const server=await vite.createServer({configFile:false,root,logLevel:'error',appType:'custom',server:{middlewareMode:true,hmr:false,ws:false,watch:null},resolve:{alias:{'@':resolve(root,'src'),'server-only':resolve(root,'vitest.stubs/server-only.ts')}}});
 const str={type:'STRING'};

@@ -7,7 +7,7 @@
  * lesson path. It runs in the tester and the scripts, and here only when LUMINA_CANVAS_LIVE=1 and nothing in the library
  * fits. The path from an authored canvas to the library is `/canvas-primitive`.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';

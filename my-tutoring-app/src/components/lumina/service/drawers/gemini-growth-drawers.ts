@@ -3,7 +3,7 @@
  * gemini-drawers.ts: code checks the spec, failures go back to the model, and the generator
  * throws after the last attempt.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { brief, generateChecked, parseSettings, type DrawerAsk } from './gemini-drawers';
 import {
   chanceRunProblems, growthRaceProblems, ratioScalerProblems, unitChainProblems,

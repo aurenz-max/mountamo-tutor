@@ -3,6 +3,7 @@
 // different machines per pair that the judge accepts, the oracle clean, and no machine named in the prose.
 // Writes qa/open-build/function-machine-overnight/generation.json. No student data, no Live.
 // Run from my-tutoring-app:  node scripts/function-machine-make-rule-probe.mjs --run
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -13,12 +14,12 @@ if (!process.argv.includes('--run')) {
   process.exit(0);
 }
 for (const envPath of ['.env.local', 'C:/Users/xbox3/claude web tutor/my-tutoring-app/.env.local']) {
-  if (process.env.GEMINI_API_KEY || !existsSync(envPath)) continue;
-  const match = readFileSync(envPath, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  if (process.env.OPENAI_API_KEY || !existsSync(envPath)) continue;
+  const match = readFileSync(envPath, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const print = (...args) => process.stdout.write(`${format(...args)}\n`);

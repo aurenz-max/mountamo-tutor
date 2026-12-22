@@ -1,6 +1,7 @@
 import 'server-only';
 import { assertBudget, currentSource, recordCall } from '../../spend/spendMeter';
 import { openaiUsd } from '../../aiProvider/openaiAdapter';
+import { DECISIONS_HEAR_MODEL } from '../../../components/live-activity/runtime/spokenHearContract';
 import type { MediaBlock, Question } from './typesafeClient';
 
 /**
@@ -12,7 +13,7 @@ import type { MediaBlock, Question } from './typesafeClient';
  * Docs: https://developers.openai.com/api/docs/guides/decisions.md, .../guides/audio-understanding
  */
 export const OPENAI_DECISION_MODEL = 'gpt-6-luna';
-export const OPENAI_HEAR_MODEL = 'gpt-6.3-astra';
+export const OPENAI_HEAR_MODEL = DECISIONS_HEAR_MODEL;
 
 /** Text questions a kind sends to a reasoning model instead (`model:effort`): slower (about 1.6 s against 0.2 s), and it reads
  *  what a tutor's reply credits far better (156 of 163 right answers against 44, scripts/tutor-verdict-probe.mjs cases, 2026-12-22). */

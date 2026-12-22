@@ -10,7 +10,7 @@
  * same for practice-studio, 2026-11-07 probe).
  */
 
-import { Type, ThinkingLevel, type Schema } from '@google/genai';
+import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { choiceOf, drawnValues, isEvaluableBlock } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
 import type { CheckBlockData, DeepDiveBlock, DeepDiveSection, MisconceptionBlockData, WorkedExampleBlockData } from '../../../primitives/visual-primitives/core/deep-dive/types';

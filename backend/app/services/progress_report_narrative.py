@@ -27,13 +27,13 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig, ThinkingConfig
+from .ai_types import GenerateContentConfig, ThinkingConfig
 
 from ..core.config import settings
 
 logger = logging.getLogger(__name__)
 
-MODEL = "gemini-flash-latest"
+MODEL = "smart"
 LEARNING_BAND = (70, 85)
 # A difficulty verdict needs this much recent evidence (2 answers in 1 week is not a pattern).
 MIN_VERDICT_WEEKS = 3

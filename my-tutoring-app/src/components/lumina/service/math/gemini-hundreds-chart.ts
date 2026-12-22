@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { HundredsChartData, HundredsChartChallenge } from '../../primitives/visual-primitives/math/HundredsChart';
 import { PATTERN_DESCRIPTIONS } from '../../primitives/visual-primitives/math/hundredsChartLevers';
 import { ai } from "../geminiClient";

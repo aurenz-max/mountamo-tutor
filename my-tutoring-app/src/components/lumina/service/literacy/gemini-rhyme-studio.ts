@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import { makePairItems } from '../../primitives/visual-primitives/literacy/rhymePairBuild';
 import { themedFocusLine } from './themeFocus';

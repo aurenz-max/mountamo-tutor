@@ -12,7 +12,7 @@
  * machine still wrong after that is replaced by the atlas's own words for a machine that fits the lesson, so a
  * lesson never breaks. Code owns every number (`buildItem`); the agent writes no size, stroke or answer.
  */
-import { Type, type Schema } from "@google/genai";
+import { Type, type Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import {
   CHAIN_KINDS, KIND_NAMES, MOTION, assemblyErrors, isConverter, type ChainKind, type ItemWords, type Rng,

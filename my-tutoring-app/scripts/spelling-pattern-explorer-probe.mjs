@@ -2,8 +2,9 @@
 // each), checked by the oracle, the live adapter and the build's own check; then a labelled set of made words through
 // the real build check (code) and the real word judge (judgeWordBuild, only: 'real_word').
 // Usage: node scripts/spelling-pattern-explorer-probe.mjs --run [--payloads] [--judge]
-// Keys: GEMINI_API_KEY / TYPESAFE_API_KEY from the env, or from the file LUMINA_ENV_FILE names.
+// Keys: OPENAI_API_KEY / TYPESAFE_API_KEY from the env, or from the file LUMINA_ENV_FILE names.
 // Writes qa/open-build/spelling-pattern-explorer-2026-10-08/{generations,judge-labelled}.json.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -16,13 +17,13 @@ if (!process.argv.includes('--run')) {
 for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean)) {
   if (!existsSync(envFile)) continue;
   const text = readFileSync(envFile, 'utf8');
-  for (const key of ['GEMINI_API_KEY', 'TYPESAFE_API_KEY', 'TYPESAFE_ENDPOINT', 'TYPESAFE_MODEL']) {
+  for (const key of ['OPENAI_API_KEY', 'TYPESAFE_API_KEY', 'TYPESAFE_ENDPOINT', 'TYPESAFE_MODEL']) {
     const m = text.match(new RegExp(`^${key}=(.*)$`, 'm'));
     if (m && !process.env[key]) process.env[key] = m[1].trim().replace(/^["']|["']$/g, '');
   }
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key (set GEMINI_API_KEY or LUMINA_ENV_FILE)');
-const secrets = [process.env.GEMINI_API_KEY, process.env.TYPESAFE_API_KEY].filter(Boolean);
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
+const secrets = [process.env.OPENAI_API_KEY, process.env.TYPESAFE_API_KEY].filter(Boolean);
 const redact = s => secrets.reduce((t, k) => t.replaceAll(k, '[REDACTED]'), s);
 const log = (...a) => process.stdout.write(redact(format(...a)) + '\n');
 const logs = [];

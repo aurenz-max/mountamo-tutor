@@ -1,7 +1,7 @@
 # backend/app/services/gemini_service.py
 # Using the new Google Gen AI SDK for Gemini 2.0
 from app.services.genai_client import ai_client
-from google.genai import types
+from . import ai_types as types
 from ..core.config import settings
 from typing import List, Dict, Any, Optional, Union
 import json
@@ -21,9 +21,9 @@ class GeminiGenerateService(BaseAIService):
             self.client = ai_client()
             
             # Store model ID for reference.
-            # gemini-2.0-flash-lite was retired (404); 2.5-flash-lite is the
+            # fast was retired (404); 2.5-flash-lite is the
             # current lite tier used elsewhere in the codebase.
-            self.model_id = 'gemini-2.5-flash-lite'
+            self.model_id = 'fast'
             logger.info("Gemini Generate service initialized successfully")
         except Exception as e:
             logger.error(f"Failed to initialize Gemini Generate service: {str(e)}")

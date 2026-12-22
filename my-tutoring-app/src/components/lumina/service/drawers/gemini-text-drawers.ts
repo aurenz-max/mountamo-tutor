@@ -2,7 +2,7 @@
  * Generators for the drawers without numbers (textSpecs.ts). Code checks structure only; the
  * prompts ask for accurate, well-established content in words the audience knows.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { brief, generateChecked, type DrawerAsk } from './gemini-drawers';
 import {
   cycleWheelProblems, perspectiveLensProblems, rhythmGridProblems, RHYTHM_SOUNDS, shadesOfMeaningProblems, storyArcProblems,

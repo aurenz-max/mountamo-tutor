@@ -6,7 +6,7 @@
  * Model: gemini-flash-lite-latest, as most generators use. Array sizes are bounded in the
  * prompt and checked in code, not with maxItems.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   causeChainProblems, modelSliderProblems, partWholeProblems,

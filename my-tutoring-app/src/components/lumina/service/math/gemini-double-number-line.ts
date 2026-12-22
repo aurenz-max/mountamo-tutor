@@ -20,7 +20,7 @@
  * 3-6 distinct ratio challenges with shared topLabel/bottomLabel coherence.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import {

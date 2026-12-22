@@ -1,6 +1,6 @@
 """The one place the backend makes a text-model client. Every call goes to OpenAI.
 
-Services write their request as `client.aio.models.generate_content(...)` in the `google.genai` shapes and read an answer in the same
+Services write their request as `client.aio.models.generate_content(...)` in the shapes of `ai_types.py` and read an answer in the same
 shapes; `openai_text.py` translates both ways.
 
 A generated text may carry a child's answers or records, so it runs only for the accounts `ai_provider.openai_allowed_for` lets

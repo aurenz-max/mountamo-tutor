@@ -7,7 +7,7 @@
  * drawing and the figure cannot contradict the work.
  */
 
-import { Type, ThinkingLevel, type Schema } from '@google/genai';
+import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../geminiClient';
 import { parseGeometryFigure } from '../../../primitives/annotated-example/geometryFigure';
 import { generateVerifiedStep } from '../content-review';

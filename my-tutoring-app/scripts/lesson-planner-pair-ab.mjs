@@ -1,3 +1,4 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { resolve, join, relative, isAbsolute } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -16,14 +17,14 @@ const rel = relative(root, out);
 if (isAbsolute(rel) || rel.startsWith('..')) throw new Error('Output must stay in the app');
 const cases = ['ordinal-name', 'ordinal-tenth', 'teen-represent-16-19', 'teen-decompose-16-19', 'teen-equations'];
 if (!argv.includes('--run')) { console.log(JSON.stringify({ cases, repetitions: 2, arms: ['production', 'experimental'], out })); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing Gemini key');
 mkdirSync(out, { recursive: true });
 for (const folder of ['.raw/records', '.raw/packages', 'fixtures']) mkdirSync(join(out, folder), { recursive: true });
-const clean = text => String(text).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+const clean = text => String(text).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const save = (path, value) => writeFileSync(path, clean(JSON.stringify(value, null, 2)) + '\n');
 const say = value => process.stdout.write(JSON.stringify(value) + '\n');
 for (const name of ['log', 'warn', 'error', 'debug', 'info']) console[name] = (...args) => appendFileSync(join(out, 'runtime.log'), clean(format(...args)) + '\n');
@@ -36,7 +37,7 @@ try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
   // Instrument the shared client in this process only. No production source edits.
-  for (const method of ['generateContent', 'generateContentStream', 'embedContent']) {
+  for (const method of ['generateContent', 'generateContentStream']) {
     const original = ai.models[method].bind(ai.models);
     ai.models[method] = async args => {
       const rec = context.getStore();

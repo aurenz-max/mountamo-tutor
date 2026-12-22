@@ -6,7 +6,7 @@
  * the bare JSON.parse threw `Unterminated string in JSON` — which, under
  * Promise.all in buildCompleteExhibitFromManifest, failed the WHOLE exhibit.
  *
- * Run:  GEMINI_API_KEY=... LIVE_GEMINI=1 npx vitest run gemini-letter-spotter.live
+ * Run:  OPENAI_API_KEY=... LIVE_GEMINI=1 npx vitest run gemini-letter-spotter.live
  */
 import { describe, it, expect } from 'vitest';
 import { generateLetterSpotter } from './gemini-letter-spotter';

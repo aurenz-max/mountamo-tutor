@@ -5,7 +5,7 @@
  * quantity, an extra number, the answer stated, no question) is replaced by the space's plain question,
  * so a problem never ships off its spec. Works for any space; nothing here is strand-specific.
  */
-import { Type } from '@google/genai';
+import { Type } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import type { MultipleChoiceProblemData, ProblemDifficulty } from '../../types';
 import { getItemSpace, tierPick, type ItemSpaceId } from '../itemSpace';

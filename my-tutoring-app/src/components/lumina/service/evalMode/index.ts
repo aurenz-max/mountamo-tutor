@@ -11,7 +11,7 @@
  * 3. Read challenge type lists from the catalog's EvalModeDefinition (single source of truth)
  */
 
-import { Schema, Type } from '@google/genai';
+import { Schema, Type } from '../aiProvider/aiTypes';
 import { getComponentById } from '../manifest/catalog';
 import { ai } from '../geminiClient';
 import type { EvalModeDefinition } from '../../types';

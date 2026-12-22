@@ -1,4 +1,4 @@
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { AdditionSubtractionSceneData, AddSubChallenge } from "../../primitives/visual-primitives/math/AdditionSubtractionScene";
 import { ai } from "../geminiClient";
 import type { GenerationContext } from "../generation/generationContext";

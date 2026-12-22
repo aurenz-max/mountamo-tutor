@@ -11,7 +11,7 @@
  * retry with the refusal), then builds every frame and caption. 'none' still carries the
  * diagnosis, so the tutor can teach the step in words.
  */
-import { Type, type Schema, ThinkingLevel } from '@google/genai';
+import { Type, type Schema, ThinkingLevel } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import {
   DEMO_MENU, DEMO_OPERATIONS, DEMO_PIECES, buildDemonstration, demoRefusal, repairScript,

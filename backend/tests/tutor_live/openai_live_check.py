@@ -17,7 +17,7 @@ from pathlib import Path
 
 import httpx
 import numpy as np
-from google.genai import types
+from app.services import ai_types as types
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from app.core.config import settings  # noqa: E402
@@ -115,7 +115,7 @@ async def play(s, step, voice: bytearray) -> None:
 async def session(name: str, file: str) -> float:
     tools, steps = SESSIONS[name]
     config = types.LiveConnectConfig(
-        response_modalities=["AUDIO"], speech_config=types.SpeechConfig(language_code="en-US"),
+        speech_config=types.SpeechConfig(language_code="en-US"),
         system_instruction=types.Content(parts=[types.Part(text=TUTOR + (RUNTIME_INSTRUCTION if tools else ""))]),
         realtime_input_config=types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True)),
         tools=[runtime_tool({"lesson": True})] if tools else None)

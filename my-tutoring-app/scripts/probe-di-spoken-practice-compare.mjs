@@ -9,14 +9,15 @@
 //     EVERY word the objective named, three independent draws running?
 // Plus a refusal case: the explain-shaped objective the handoff put out of
 // scope must still ship nothing, not launder open production through a menu.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const output = resolve(root, process.argv[2] || 'qa/eval-reports/di-spoken-practice-compare-2026-09-06.json');
 const server = await createServer({ configFile: false, root, logLevel: 'error', appType: 'custom',

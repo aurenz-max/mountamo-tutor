@@ -6,8 +6,8 @@ import base64
 import logging
 from datetime import datetime
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig, Content, Part, Blob
-from google.genai import types
+from .ai_types import GenerateContentConfig, Content, Part, Blob
+from . import ai_types as types
 from .base_ai_service import BaseAIService
 from .ai_service_factory import AIServiceFactory
 from ..generators.content_schemas import PROBLEM_REVIEW_SCHEMA
@@ -23,7 +23,7 @@ class ReviewService:
         # Initialize Gemini client directly (similar to practice problems generator)
         try:
             self.client = ai_client()
-            self.model_id = 'gemini-flash-lite-latest'
+            self.model_id = 'fast'
             logger.info("Review service initialized with Gemini Flash")
         except Exception as e:
             logger.error(f"Failed to initialize Gemini client for review service: {str(e)}")

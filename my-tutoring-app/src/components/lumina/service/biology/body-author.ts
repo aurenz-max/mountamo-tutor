@@ -11,7 +11,7 @@
  * Errors go back to the agent once as a repair turn; an animal still wrong after that gets the atlas's own words, so a
  * lesson never breaks. Code owns the bench, the goal and every check.
  */
-import { Type, type Schema } from "@google/genai";
+import { Type, type Schema } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 import {
   BODY_PARTS, FLOW, PART_NAMES, TOKEN_WORDS, flowErrors, type BodyGoal, type BodyPart, type BodyTask, type Rng, type Token,

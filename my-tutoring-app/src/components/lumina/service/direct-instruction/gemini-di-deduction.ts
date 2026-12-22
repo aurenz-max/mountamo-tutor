@@ -28,7 +28,7 @@
  * gates, and `itemsFromRules` re-checks structure on the way in.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../geminiClient';
 import { resolveEvalModes } from '../evalMode';
 import { supportForSingleDiMode } from '../../hooks/diModeContract';

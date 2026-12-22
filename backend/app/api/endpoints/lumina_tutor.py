@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from typing import Callable, Dict, Any, Optional, List
 import traceback
 
-from google.genai import types
-from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
+from ...services import ai_types as types
+from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 
 from ...core.config import settings
 from ...services import openai_live
@@ -37,7 +37,6 @@ websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
 
-DEFAULT_VOICE = "Leda"
 # Live speech language. Unset, the model infers the language from the audio and
 # the prompt, and can drift into Spanish mid-session.
 # LUMINA_LIVE_LANGUAGE (process env) overrides it for non-English drives.
@@ -1092,9 +1091,6 @@ async def lumina_tutor_session(websocket: WebSocket):
             system_instruction += "\n" + RUNTIME_INSTRUCTION + (MOVE_INSTRUCTION if runtime_spec.get("teachingMoves") else "") + (DEMONSTRATION_INSTRUCTION if runtime_spec.get("demonstrations") else "")
 
         speech_config = SpeechConfig(
-            voice_config=VoiceConfig(
-                prebuilt_voice_config=PrebuiltVoiceConfig(voice_name=DEFAULT_VOICE)
-            ),
             language_code=DEFAULT_LANGUAGE,
         )
 
@@ -1151,15 +1147,8 @@ async def lumina_tutor_session(websocket: WebSocket):
               after a drop, instead of restarting cold. handle=None starts fresh.
             """
             return LiveConnectConfig(
-                response_modalities=["AUDIO"],
                 speech_config=speech_config,
                 realtime_input_config=realtime_input_config,
-                input_audio_transcription=types.AudioTranscriptionConfig(),
-                output_audio_transcription=types.AudioTranscriptionConfig(),
-                context_window_compression=types.ContextWindowCompressionConfig(
-                    trigger_tokens=104857,
-                    sliding_window=types.SlidingWindow(target_tokens=52428),
-                ),
                 session_resumption=types.SessionResumptionConfig(handle=handle),
                 system_instruction=Content(parts=[{"text": system_instruction}]),
                 tools=((([runtime_tool(runtime_spec)] if runtime_spec else []) +

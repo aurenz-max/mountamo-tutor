@@ -7,7 +7,7 @@
  * (and, for say_why, that the model and code both read as an opinion with no right answer), and the session draws
  * from the pool. A short pool is topped up from a small fallback bank built from the same library.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from '../aiProvider/aiTypes';
 import type { OralOpenChallenge, OralOpenType, OralPicture } from '../../primitives/visual-primitives/literacy/OralSentenceStudio';
 import { claimIsOpinion, nameOf, openChallengeAskable } from '../../primitives/visual-primitives/literacy/oralSentenceStudioOpen';
 import { nounPool } from '../wordSpace/categorySpaces';

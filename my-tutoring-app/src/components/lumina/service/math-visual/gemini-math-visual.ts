@@ -5,7 +5,7 @@
  * This generates dynamic math visualizations based on visual type.
  */
 
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { ai } from "../geminiClient";
 
 export type MathVisualType =

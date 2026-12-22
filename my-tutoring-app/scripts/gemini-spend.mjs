@@ -22,7 +22,7 @@ const show = (title, m, top = 10) => {
   console.log(`\n${title}`);
   for (const [k, v] of [...m].sort((a, b) => b[1].usd - a[1].usd).slice(0, top)) console.log(`  $${v.usd.toFixed(2).padStart(7)}  ${String(v.n).padStart(6)} calls  ${k}`);
 };
-console.log(`Gemini spend ${day} (PST): $${total.toFixed(2)} over ${calls} calls (estimate; the Google bill is the truth)`);
+console.log(`Gemini spend ${day} (PST): $${total.toFixed(2)} over ${calls} calls (estimate; the OpenAI bill is the truth)`);
 const auto = (sources.get('agent')?.usd ?? 0) + (sources.get('harness')?.usd ?? 0);
 console.log(`Automated (agent + test routes): $${auto.toFixed(2)} of the $${cap.toFixed(2)} cap`);
 show('By source', sources); show('By model', models); show('Top labels', labels);
