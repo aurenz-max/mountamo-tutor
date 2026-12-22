@@ -117,7 +117,7 @@ export async function GET(request: NextRequest) {
     if (!NAME.test(name) || !existsSync(file)) return NextResponse.json({ error: 'no such saved canvas' }, { status: 404 });
     // The lesson is rebuilt from the saved source, so an older run plays in the current page shell.
     const saved = JSON.parse(readFileSync(file, 'utf8'));
-    try { return NextResponse.json({ ...saved, lesson: canvasLesson(saved, { grade: saved.request?.grade, rebuild: true, ...(isCanvasSet(query.get('set')) ? { set: query.get('set') as CanvasSet } : {}) }) }); }
+    try { return NextResponse.json({ ...saved, lesson: canvasLesson(saved, { grade: saved.request?.grade, rebuild: true, id: name, ...(isCanvasSet(query.get('set')) ? { set: query.get('set') as CanvasSet } : {}) }) }); }
     catch (e) { return NextResponse.json({ ...saved, lessonError: e instanceof Error ? e.message : String(e) }); }
   }
 
