@@ -405,6 +405,18 @@ export interface ComponentMasteryResponse {
   updated_at?: string | null;
 }
 
+/** One attempt that says which letters or words it was about (`FirestoreService.get_part_tries`). */
+export interface PartTriesAttempt {
+  id: string;
+  at: string;
+  game?: string | null;
+  game_id?: string | null;
+  primitive_type?: string | null;
+  tries: Array<{ ask: string; letter?: string; word?: string; by?: string; right: boolean; picked?: string; helped?: boolean; seconds?: number }>;
+  evidence: Array<{ kind: string; id: string; attempts: number; correct: number; mixed?: Record<string, number> }>;
+}
+export interface PartTriesResponse { attempts: PartTriesAttempt[]; more: boolean }
+
 export interface StudentProfileResponse {
   student_id: number;
   /** The student's grade of record — the Snapshot's default grade filter. Null if unset. */
@@ -946,6 +958,11 @@ export const analyticsApi = {
     return authApi.get<ComponentMasteryResponse>(
       `/api/analytics/student/${studentId}/components?kind=${encodeURIComponent(kind)}`
     );
+  },
+
+  // Each letter or word a child was asked, with the first answer: what "How is she doing with...?" reads.
+  async getPartTries(studentId: number): Promise<PartTriesResponse> {
+    return authApi.get<PartTriesResponse>(`/api/analytics/student/${studentId}/part-tries`);
   },
 
   // Two-layer learner model state (shadow): mastered / ready-next / working-on

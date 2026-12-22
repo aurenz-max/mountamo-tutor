@@ -1220,6 +1220,32 @@ async def get_student_profile(
         )
 
 
+@router.get("/student/{student_id}/part-tries")
+async def get_part_tries(
+    student_id: int,
+    user_context: dict = Depends(get_user_context),
+    analytics_service: FirestoreAnalyticsService = Depends(get_firestore_analytics_service)
+):
+    """The tries behind "How is she doing with...?": each letter or word asked, and the child's first answer.
+
+    Returns FirestoreService.get_part_tries. The frontend owns what the tries mean and what is said about them.
+    """
+    if user_context["student_id"] != student_id:
+        if not getattr(settings, 'ALLOW_ANY_STUDENT_ANALYTICS', False):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Access denied to student {student_id} tries"
+            )
+    try:
+        return await analytics_service.fs.get_part_tries(student_id)
+    except Exception as e:
+        logger.error(f"Part tries error for student {student_id}: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Error retrieving tries"
+        )
+
+
 @router.get("/student/{student_id}/components")
 async def get_component_mastery(
     student_id: int,

@@ -223,6 +223,7 @@ class CompetencyService:
         first_try: Optional[List[bool]] = None,
         grade: Optional[str] = None,
         component_evidence: Optional[List[Dict[str, Any]]] = None,
+        part_tries: Optional[List[Dict[str, Any]]] = None,
         activity: Optional[Dict[str, str]] = None,
     ) -> Dict[str, Any]:
         """Update competency based on problem evaluation.
@@ -234,6 +235,7 @@ class CompetencyService:
         `component_evidence` (cleaned rows, app/services/component_mastery.py) is
         stored on the attempt; save_attempt folds it into the student's
         component tallies. It feeds no ability, gate or learner state here.
+        `part_tries` (clean_part_tries, same module) is only stored on the attempt.
 
         `attempt_id` is the shared submission id (also stamped on the review
         doc by submission_service) so attempt and review join directly.
@@ -352,6 +354,8 @@ class CompetencyService:
                 attempt_extra["lesson_grade"] = grade
             if component_evidence:
                 attempt_extra["component_evidence"] = component_evidence
+            if part_tries:
+                attempt_extra["part_tries"] = part_tries
             for key in ("id", "title"):
                 if activity and activity.get(key):
                     attempt_extra[f"activity_{key}"] = activity[key]

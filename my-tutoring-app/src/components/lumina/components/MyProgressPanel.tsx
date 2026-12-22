@@ -23,6 +23,7 @@ import { LuminaSectionLabel, LuminaBadge } from '../ui';
 import ForecastTimeline from './ForecastTimeline';
 import StudentActivityPanel from './StudentActivityPanel';
 import StudentProfileSummary from './StudentProfileSummary';
+import AskAboutChild from './AskAboutChild';
 import ComponentMasteryGrid from './ComponentMasteryGrid';
 import LearnerModelSection from './LearnerModelSection';
 import SavedLearningObservations from './SavedLearningObservations';
@@ -93,6 +94,9 @@ export default function MyProgressPanel({ studentId, onBack }: MyProgressPanelPr
           &larr; Back
         </button>
       )}
+
+      {/* ── "How is my child doing with...?", answered from the saved tries (service/progressAnswer) ── */}
+      <AskAboutChild key={`ask-${studentId}`} studentId={studentId} />
 
       {/* ── Progress report — "how is my child doing?" (GET .../report) ── */}
       <ProgressReport studentId={studentId} />

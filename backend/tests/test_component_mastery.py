@@ -102,3 +102,34 @@ def test_firestore_increments_each_mix_up():
     entry = doc.set.call_args.args[0]["components"]["b"]
     assert entry["mixed"]["d"].value == 1 and entry["attempts"].value == 2
     assert doc.set.call_args.kwargs == {"merge": True}
+
+
+def test_part_tries_are_cleaned():
+    from app.services.component_mastery import clean_part_tries
+
+    good = {"ask": "sound", "letter": "p", "by": "picked", "right": False, "picked": "t", "helped": True, "seconds": 7}
+    assert clean_part_tries([{**good, "challengeId": "c1", "junk": {"x": 1}}]) == [good]
+    assert clean_part_tries([{**good, "picked": "x" * 41, "helped": "yes", "seconds": -1}]) == [{"ask": "sound", "letter": "p", "by": "picked", "right": False}]
+    for bad in (None, "x", [None], [{"ask": "sound", "letter": "p"}], [{"ask": "sound", "right": True}], [{"letter": "p", "right": True}]):
+        assert clean_part_tries(bad) == []
+    assert len(clean_part_tries([good] * 100)) == 40
+
+
+def test_part_tries_read_back_newest_first_and_only_where_there_are_any():
+    import asyncio
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    from app.db.firestore_service import FirestoreService
+
+    docs = [{"id": "3", "timestamp": "t3", "activity_title": "Letter Hunt", "part_tries": [{"ask": "name"}]}, {"id": "2", "timestamp": "t2"},
+            {"id": "1", "timestamp": "t1", "primitive_type": "di-letter-sounds", "component_evidence": [{"kind": "letter_sound"}]}]
+    query = MagicMock()
+    query.order_by.return_value = query.select.return_value = query
+    query.limit.side_effect = lambda n: SimpleNamespace(stream=lambda: [SimpleNamespace(to_dict=lambda d=d: d) for d in docs[:n]])
+    fs = FirestoreService.__new__(FirestoreService)
+    fs._attempts_subcollection = lambda _sid: query
+    got = asyncio.run(fs.get_part_tries(7))
+    assert [(a["id"], a["game"], len(a["tries"]), len(a["evidence"])) for a in got["attempts"]] == [("3", "Letter Hunt", 1, 0), ("1", None, 0, 1)]
+    assert got["more"] is False
+    assert asyncio.run(fs.get_part_tries(7, limit=1))["more"] is True
