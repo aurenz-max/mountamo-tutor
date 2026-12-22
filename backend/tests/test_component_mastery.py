@@ -74,3 +74,31 @@ def test_packet_components_keeps_every_kind_and_drops_bad_rows():
         {"kind": "empty", "components": {}},
     ]
     assert packet_components(docs) == {"letter_sound": {"s/S": [4, 3]}, "some_future_kind": {"7x8": [2, 1]}}
+
+
+def test_mix_ups_are_cleaned_added_and_replayed():
+    from backfill_component_mastery import rebuild
+
+    row = {"kind": "letter_sound_pick", "id": "p/P", "attempts": 2, "correct": 0}
+    good = {**row, "mixed": {"t": 1, "name p": 1}}
+    assert clean_component_evidence([good, {**row, "mixed": {"t": 2}}]) == [{**row, "attempts": 4, "mixed": {"t": 3, "name p": 1}}]
+    # A bad mix-up is dropped and the row kept: more than were wrong, not a count, not printable.
+    for bad in ({"t": 3}, {"t": True}, {"t": 0}, {"": 1}, {"a\n": 1}, ["t"], {}):
+        assert clean_component_evidence([{**row, "mixed": bad}]) == [row]
+    assert tally_by_kind(clean_component_evidence([good]))["letter_sound_pick"]["p/P"]["mixed"] == {"t": 1, "name p": 1}
+    docs = rebuild([{"timestamp": "2026-12-22T01", "component_evidence": [good]}, {"timestamp": "2026-12-22T02", "component_evidence": [good]}])
+    assert docs["letter_sound_pick"]["components"]["p/P"] == {"attempts": 4, "correct": 0, "last_at": "2026-12-22T02", "mixed": {"t": 2, "name p": 2}}
+
+
+def test_firestore_increments_each_mix_up():
+    import asyncio
+    from unittest.mock import MagicMock
+
+    from app.db.firestore_service import FirestoreService
+
+    fs, doc = FirestoreService.__new__(FirestoreService), MagicMock()
+    fs._component_mastery_subcollection = lambda _sid: MagicMock(document=lambda _kind: doc)
+    asyncio.run(fs.apply_component_evidence(7, [{"kind": "letter_name", "id": "b", "attempts": 2, "correct": 1, "mixed": {"d": 1}}], "t"))
+    entry = doc.set.call_args.args[0]["components"]["b"]
+    assert entry["mixed"]["d"].value == 1 and entry["attempts"].value == 2
+    assert doc.set.call_args.kwargs == {"merge": True}
