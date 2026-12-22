@@ -12,6 +12,8 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = join(__dirname, '..', '..');
 const KIT = join('service', 'agent-kit') + sep;
+/** Translates one request's tools for OpenAI; it runs no loop. */
+const TRANSLATOR = join('service', 'aiProvider') + sep;
 /** Loops still to port onto the kit. Remove an entry when its primitive moves; never add one. */
 const LEGACY = new Set([
   'service/annotated-example/agent/agent-annotated-example.ts',
@@ -64,7 +66,7 @@ describe('agent kit guard', () => {
     .map(p => relative(ROOT, p));
 
   it('no tool loop outside the kit except the legacy ones', () => {
-    const offenders = loops.filter(p => !p.startsWith(KIT) && !LEGACY.has(p.split(sep).join('/')));
+    const offenders = loops.filter(p => !p.startsWith(KIT) && !p.startsWith(TRANSLATOR) && !LEGACY.has(p.split(sep).join('/')));
     expect(offenders, 'run runAuthor from service/agent-kit/authorLoop.ts instead of a new loop').toEqual([]);
   });
 

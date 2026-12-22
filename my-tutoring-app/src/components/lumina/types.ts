@@ -2222,6 +2222,9 @@ export interface ExhibitManifest {
   // Optional final assessment covering all objectives
   finalAssessment?: FinalAssessmentManifest;
 
+  /** Stamped by the manifest route when nothing about a child went into this manifest (service/aiProvider/dataScope.ts). */
+  learnerFree?: boolean;
+
   // Legacy flat layout - computed from objectiveBlocks for backward compatibility
   layout?: ManifestItem[];
 }

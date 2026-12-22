@@ -13,6 +13,7 @@ import {
   generateComponentContent,
   generateIntroBriefing,
 } from '@/components/lumina/service/geminiService';
+import { carriesLearner, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { getComponentById } from '@/components/lumina/service/manifest/catalog';
 import { AFFORDANCE_TAGS_DEFAULT, resolveAffordances } from '@/components/lumina/service/manifest/catalog/affordances';
 import type { ExhibitManifest, IntroBriefingData, ManifestItem } from '@/components/lumina/types';
@@ -199,7 +200,10 @@ interface TraceParams {
   affordanceTags: boolean | undefined;
 }
 
-async function runTrace(params: TraceParams) {
+const runTrace = (params: TraceParams) =>
+  withDataScope(carriesLearner(params.studentContext) ? 'learner' : 'content', () => trace(params));
+
+async function trace(params: TraceParams) {
   const {
     topic,
     gradeLevel,

@@ -1,5 +1,6 @@
 import { CHILD_HEADER } from '@/lib/activeChild';
 import { NextRequest } from 'next/server';
+import { manifestScope, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withGenerationRequest } from '@/components/lumina/service/generation/generationRequest';
 import { buildCompleteExhibitFromManifest } from '@/components/lumina/service/geminiService';
 
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
   // The learner's token and the backend-signed observation packet are request-local;
   // consumers read the verified packet instead of calling the backend during generation.
   return withGenerationRequest({ authorization: request.headers.get('authorization'), learningObservations: body.learningObservations, child: request.headers.get(CHILD_HEADER) },
-    () => handlePost(body));
+    () => withDataScope(manifestScope(body.manifest as { learnerFree?: unknown } | undefined), () => handlePost(body)));
 }
 
 async function handlePost(body: Record<string, unknown>) {
