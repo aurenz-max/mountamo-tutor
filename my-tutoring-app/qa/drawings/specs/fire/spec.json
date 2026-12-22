@@ -1,0 +1,25 @@
+{
+ "id": "fire",
+ "words": [
+  "fire",
+  "campfire"
+ ],
+ "emoji": [
+  "🔥"
+ ],
+ "kind": "nature",
+ "subject": "a campfire burning on three logs",
+ "about": "Burning wood. It gives heat and light, and it can hurt you.",
+ "shows": [
+  "camping",
+  "hot and cold",
+  "safety",
+  "letter F"
+ ],
+ "moves": "its flames flicker",
+ "lesson": {
+  "category": "nature",
+  "clue": "it is hot and bright and it burns",
+  "stand_in": "🔥"
+ }
+}

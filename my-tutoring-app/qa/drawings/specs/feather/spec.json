@@ -1,0 +1,23 @@
+{
+ "id": "feather",
+ "words": [
+  "feather"
+ ],
+ "emoji": [
+  "🪶"
+ ],
+ "kind": "nature",
+ "subject": "one blue feather",
+ "about": "Birds are covered in them. They are light and soft.",
+ "shows": [
+  "birds",
+  "light and heavy",
+  "letter F"
+ ],
+ "moves": "it floats down and up",
+ "lesson": {
+  "category": "nature",
+  "clue": "it is light and soft and comes from a bird",
+  "stand_in": "🪶"
+ }
+}

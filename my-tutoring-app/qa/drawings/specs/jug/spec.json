@@ -1,0 +1,23 @@
+{
+ "id": "jug",
+ "words": [
+  "jug",
+  "pitcher"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a blue jug with a handle and a spout",
+ "about": "You pour water or milk from it.",
+ "shows": [
+  "home",
+  "drinks",
+  "letter J",
+  "short u",
+  "rhymes with bug"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you pour a drink from it",
+  "stand_in": ""
+ }
+}
