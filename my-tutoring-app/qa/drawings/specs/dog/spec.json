@@ -1,0 +1,27 @@
+{
+ "id": "dog",
+ "kind": "animal",
+ "words": [
+  "dog"
+ ],
+ "emoji": [
+  "🐕",
+  "🐶"
+ ],
+ "subject": "a yellow Labrador dog trotting, with folded ears and its tail up",
+ "lesson": {
+  "category": "animal",
+  "clue": "it wags its tail, and it says woof",
+  "stand_in": "🐕"
+ },
+ "about": "A grown yellow Labrador. At a trot its feet land in pairs: one front foot with the back foot on the other side.",
+ "shows": [
+  "pets",
+  "mammals",
+  "four legs",
+  "paws",
+  "how animals move",
+  "letter D"
+ ],
+ "moves": "It trots on the spot. Its ears bounce and its tail sways."
+}

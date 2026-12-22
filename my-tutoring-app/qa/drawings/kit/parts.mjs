@@ -55,7 +55,7 @@ export function trackShoes(m, { half, r, yc, zc, w, count, travel = 0, loop }) {
  * one bolt further each time; `t` is the movement's time.
  */
 export function wheel(m, { x, r = 0.5, z, width = 0.3, side = 1, rim = M.chrome, dish = M.steel, bolts = 10, dual = false, t = 0, loop }) {
-  const step = 360 / bolts, deg = loop ? ((t * loop) % 1) * step : 0, k = r / 0.5;
+  const step = 360 / bolts, deg = loop ? ((t * loop) % 1) * step : 0, turned = loop ? ((t * loop / 2) % 1) * 2 * step : 0, k = r / 0.5; // the hand holes are two bolts apart, so they go two steps a round
   m.part('wheels', () => m.move(at(x, r), () => {
     if (side < 0) { m.ext({ pts: circle(r, 40), from: -z, to: -z + width, bevel: 0.05, mat: M.rubber, crease: 60 }); return; }
     const tread = Array.from({ length: 120 }, (_, i) => { const a = (i / 120) * 2 * Math.PI, q = i % 4 < 2 ? r : r - 0.018 * k; return [q * Math.cos(a), q * Math.sin(a)]; });
@@ -66,7 +66,7 @@ export function wheel(m, { x, r = 0.5, z, width = 0.3, side = 1, rim = M.chrome,
     m.ext({ pts: circle(0.2 * k, 36), from: z + 0.024, to: z + 0.037, bevel: 0.012, mat: dish });
     m.ext({ pts: circle(0.085 * k, 28), from: z + 0.037, to: z + 0.1, bevel: 0.02, mat: rim });
     for (let i = 0; i < bolts; i++) { const a = (i * step - deg) * -D; m.ext({ pts: circle(0.019 * k, 6, 0.125 * k * Math.cos(a), 0.125 * k * Math.sin(a)), from: z + 0.037, to: z + 0.057, mat: M.chrome, loop }); }
-    for (let i = 0; i < bolts; i += 2) { const a = ((i + 0.5) * step - deg) * -D; m.ext({ pts: circle(0.02 * k, 12, 0.17 * k * Math.cos(a), 0.17 * k * Math.sin(a)), from: z + 0.037, to: z + 0.039, mat: M.gap, loop: loop && loop / 2 }); }
+    for (let i = 0; i < bolts; i += 2) { const a = ((i + 0.5) * step - turned) * -D; m.ext({ pts: circle(0.02 * k, 12, 0.17 * k * Math.cos(a), 0.17 * k * Math.sin(a)), from: z + 0.037, to: z + 0.039, mat: M.gap, loop: loop && loop / 2 }); }
   }));
 }
 

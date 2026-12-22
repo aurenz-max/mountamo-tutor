@@ -12,12 +12,12 @@
   "Preschool bar (age 4): one object family, one hand action (tap), no camera, nothing to read, at most 3 to count, one step per problem.",
   "Every tap is one scoop, however fast: the arm works through the taps in turn, so a child who says one, two, three and taps three times gets three. Taps under 0.18 s apart are one. A scoop counts from the tap, so Check during a swing is judged fairly.",
   "Too many is fixed in the world: a tap on the truck tips the dirt out and the child counts again. A sixth scoop rolls off.",
-  "The machine art is written once in machine-art.tsx; inline-art.mjs copies it into program.tsx from body.tsx. Edit those, not program.tsx.",
   "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
   "A tap the digger has not got to yet shows at once as a lump waiting beside the pile. A tap on the truck during a swing does nothing, so the arm passing over it is safe to touch.",
   "Problems run easiest first with a demand on each, so a play day shows the easy, normal or stretch run of four (USER 2026-12-16, the number ladder).",
   "Scoops already in the truck are the stretch run only: counting on from some already there is a new step, not more of counting out, so the normal run no longer ends on it. Its miss counts from scratch and puts one too many in.",
-  "12-17: restyled onto the art kit (Art.Scene meadow by day with a dug-earth patch, dust bursts on each dig, landing and tip); goals and plays unchanged."
+  "12-17: restyled onto the art kit (Art.Scene meadow by day with a dug-earth patch, dust bursts on each dig, landing and tip); goals and plays unchanged.",
+  "12-22: the picture is now the drawn scene load-the-truck (qa/drawings/scenes), asked for by Chris. The tasks, cards and counts are unchanged. A tap on the truck drives it away and it comes back empty, in place of tipping. The goal is met once the last scoop is in the truck, so the child sees it full before the lesson says yes. A dig takes 2.9 s."
  ],
  "problems": [
   {
@@ -40,7 +40,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -50,7 +50,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -58,7 +58,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -82,7 +82,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -90,7 +90,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -100,7 +100,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -124,7 +124,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -132,7 +132,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -140,7 +140,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -150,7 +150,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -158,7 +158,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -166,7 +166,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -174,7 +174,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -198,7 +198,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -206,7 +206,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -216,7 +216,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -224,7 +224,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -232,7 +232,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -256,7 +256,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -264,7 +264,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -274,7 +274,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -282,7 +282,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -290,7 +290,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -314,7 +314,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -322,7 +322,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -330,7 +330,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -340,7 +340,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -348,7 +348,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -372,7 +372,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -382,7 +382,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -390,7 +390,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   },
@@ -414,7 +414,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -422,7 +422,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ],
    "miss": [
@@ -432,7 +432,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -440,7 +440,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     },
     {
      "do": "click",
@@ -448,7 +448,7 @@
     },
     {
      "do": "wait",
-     "ms": 1900
+     "ms": 3200
     }
    ]
   }
