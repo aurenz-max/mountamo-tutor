@@ -75,6 +75,17 @@ What is never made: people, feelings, actions, brands and characters, anything f
 
 `PictureVocabulary` is the first activity on it.
 
+## Shared between computers
+
+Set `LUMINA_PICTURES_BUCKET` in the backend settings to a Google Cloud Storage bucket, and pictures made on demand are shared through it (`services/picture_cloud.py`). The folder stays the working copy, so lessons go on when the bucket cannot be reached. What ships with the app is not copied there.
+
+- A computer syncs when a lesson asks for pictures and ten minutes have passed, and always just before and after it makes one. What another computer already made is not bought again.
+- The daily limit and the refused words are shared too. Without that, a hosted backend would forget what it spent each time it restarted.
+- A hosted backend (Cloud Run) keeps the list and fetches a file when a page asks for it.
+- Times shown stay on each computer.
+- The backend signs in with the Firebase admin key if it is there, or else as the account it runs under. That account needs `roles/storage.objectUser` on the bucket. The bucket stays private: pages get files from the backend.
+- To take a picture away everywhere, mark it and do not delete it: `gcloud storage objects update gs://BUCKET/files/HASH.webp --update-custom-metadata=removed=yes`
+
 ## Drawings
 
 `assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. Animals are built from bones and muscles instead of solid pieces, and a moving one is redrawn at every moment. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
@@ -96,6 +107,5 @@ On demand a photo took 40 to 50 seconds from word to kept, with four made at onc
 
 - **More activities.** Picture Vocabulary, Rhyme Studio, Letter Sound Link, Phoneme Explorer, CVC Speller, Word Sorter and Flashcards ask. Another one calls `useActivityPictures` when showing, and `lessonPictureWords` when writing if its words can follow the pictures.
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
-- **A shared store.** Pictures made on demand stay on the computer that made them. A hosted backend would need a storage bucket.
 - **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.
 - **Moving drawings in more activities.** Only Picture Vocabulary shows one, on a card that has been answered. Another activity passes `moves` to `LuminaPicture` once its question is done.
