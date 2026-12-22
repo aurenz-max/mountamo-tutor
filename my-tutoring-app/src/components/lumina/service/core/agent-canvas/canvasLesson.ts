@@ -69,7 +69,8 @@ export const isCanvasSet = (v: unknown): v is CanvasSet => CANVAS_SETS.includes(
 export function pickSet<P extends { difficulty?: CanvasDifficulty }>(problems: readonly P[], max: number, set: CanvasSet): P[] {
   if (problems.length <= max || problems.some(p => !p.difficulty)) return problems.slice(0, max);
   const last = problems.length - max;
-  const start = set === 'easy' ? 0 : set === 'stretch' ? last : Math.round(last / 2);
+  // One problem over the limit: the normal run starts at the start, so a first meeting never skips the problem that brings the idea in.
+  const start = set === 'easy' ? 0 : set === 'stretch' ? last : Math.floor(last / 2);
   return problems.slice(start, start + max);
 }
 

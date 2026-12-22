@@ -1,0 +1,424 @@
+{
+ "id": "partners-look-alikes-2",
+ "title": "Just Like Big: w v u k p",
+ "request": {
+  "topic": "Big and small letters: w, v, u, k, p",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Find the small partner of the capital letters W, V, U, K, P."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the small one is the same shape. One pair a problem, and only this kind of pair in the whole canvas.",
+  "The capital is on the friend's card and its name is in the ask, so the only thing to find is the small shape."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "w",
+    "cards": [
+     "v",
+     "k",
+     "w"
+    ],
+    "show": "W",
+    "place": "beach",
+    "friend": "cat"
+   },
+   "ask": "This is big W. Hop to small W.",
+   "goal": "The friend stands at the sign with small w.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "w",
+       "v"
+      ]
+     },
+     "ask": "Which small letter looks like big W?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "v",
+    "cards": [
+     "p",
+     "v",
+     "u"
+    ],
+    "show": "V",
+    "place": "beach",
+    "friend": "cat"
+   },
+   "ask": "Big V needs its small partner. Where is it?",
+   "goal": "The friend stands at the sign with small v.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "u",
+       "v"
+      ]
+     },
+     "ask": "Which small letter looks like big V?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "u",
+    "cards": [
+     "u",
+     "k",
+     "w"
+    ],
+    "show": "U",
+    "place": "beach",
+    "friend": "cat"
+   },
+   "ask": "Where is the small U?",
+   "goal": "The friend stands at the sign with small u.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "u",
+       "k"
+      ]
+     },
+     "ask": "Which small letter looks like big U?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "k",
+    "cards": [
+     "p",
+     "v",
+     "k"
+    ],
+    "show": "K",
+    "place": "beach",
+    "friend": "cat"
+   },
+   "ask": "Hop from big K to small K.",
+   "goal": "The friend stands at the sign with small k.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "p",
+       "k"
+      ]
+     },
+     "ask": "Which small letter looks like big K?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "p",
+    "cards": [
+     "u",
+     "p",
+     "w"
+    ],
+    "show": "P",
+    "place": "beach",
+    "friend": "cat"
+   },
+   "ask": "One more! Find small P.",
+   "goal": "The friend stands at the sign with small p.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "simplify",
+     "when": "the learner taps a letter of another shape",
+     "says": "Only two signs now.",
+     "params": {
+      "cards": [
+       "p",
+       "w"
+      ]
+     },
+     "ask": "Which small letter looks like big P?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a big letter has a small partner",
+  "summary": "Big and small letters, one kind of pair: the child finds the small partner of W, V, U, K, P, where the small one is the same shape."
+ }
+}

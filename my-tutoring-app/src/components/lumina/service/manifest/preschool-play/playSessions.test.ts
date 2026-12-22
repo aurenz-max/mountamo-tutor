@@ -9,8 +9,9 @@ import { PLAY_TRACKS, SESSION_NEW, SESSION_SIZE, TRACK_ORDER, getPlaySession, se
 import { nextSession, rollUpSessions } from './playDayProgress';
 import { buildPlayDayManifest } from './play-day-manifest';
 import { planPlayDay } from './playSets';
+import { LITERACY_NEEDS } from './literacySteps';
 
-const TIERS = ['age-3', 'age-4', 'ready-for-k'];
+const TIERS = ['age-3', 'age-4', 'ready-for-k', 'kindergarten'];
 
 describe('play sessions', () => {
   it('puts every ladder strand in exactly one track', () => {
@@ -66,6 +67,21 @@ describe('play sessions', () => {
       const c = sessionsOf(dayId).flatMap(s => s.canvases).find(x => x.id === id);
       expect(c, `${id} on ${dayId}`).toMatchObject({ isNew: true, ofDay: false });
     }
+  });
+
+  it('plays a letter, sound or reading canvas only on a later day than every canvas it needs (literacySteps.ts)', () => {
+    const first = new Map<string, number>();
+    PLAY_DAYS.forEach((d, i) => sessionsOf(d).forEach(s => s.canvases.forEach(c => { if (!first.has(c.id)) first.set(c.id, i); })));
+    const early = Object.entries(LITERACY_NEEDS).flatMap(([id, needs]) => needs
+      .filter(n => !(first.get(n)! < first.get(id)!)).map(n => `${id} (day ${first.get(id)! + 1}) needs ${n} (day ${first.get(n)! + 1})`));
+    expect(early).toEqual([]);
+    const literacy = Object.entries(PLAY_CANVASES).filter(([id, c]) => c.tier !== 'age-3' && (c.strand === 'Letters' || c.strand === 'Sounds' || /^(trace-(?!the)|book-)/.test(id)));
+    expect(literacy.map(([id]) => id).filter(id => !LITERACY_NEEDS[id]), 'every literacy canvas from age 4 names what it needs').toEqual([]);
+  });
+
+  it('brings in at most two new things in one Letters and words session', () => {
+    const crowded = PLAY_DAYS.slice(5).flatMap(d => sessionsOf(d).filter(s => s.track === 'words' && s.canvases.filter(c => c.isNew).length > 2).map(s => s.id));
+    expect(crowded).toEqual([]);
   });
 
   it('plays every canvas in some session', () => {

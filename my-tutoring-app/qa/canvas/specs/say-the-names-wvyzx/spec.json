@@ -1,0 +1,465 @@
+{
+ "id": "say-the-names-wvyzx",
+ "title": "Name the Letters: w v y z x",
+ "request": {
+  "topic": "Letter names: small w, v, y, z, x",
+  "grade": "kindergarten",
+  "objective": "Say the name of the small letters w, v, y, z, x, mixed up."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: saying names mixed up. Every letter here was met as a capital, and its small form in the big and small canvases.",
+  "From problem 3 one shell says the letter's sound, the answer a child gives when name and sound are still one thing."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "w",
+    "shells": [
+     "w",
+     "v",
+     "z"
+    ],
+    "place": "space"
+   },
+   "ask": "What is this letter called?",
+   "goal": "The shell that says the name of w is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name or says its sound",
+     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "v",
+    "shells": [
+     "y",
+     "x",
+     "v"
+    ],
+    "place": "space"
+   },
+   "ask": "And this one? What is its name?",
+   "goal": "The shell that says the name of v is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name or says its sound",
+     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "y",
+    "shells": [
+     {
+      "sound": "y"
+     },
+     "y",
+     "z"
+    ],
+    "place": "space"
+   },
+   "ask": "Say this letter's name, not its sound.",
+   "goal": "The shell that says the name of y is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name or says its sound",
+     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the song did not help",
+     "says": "Two shells now. Tap each one and listen.",
+     "params": {
+      "shells": [
+       "y",
+       "z"
+      ]
+     },
+     "ask": "Which shell says this letter's name?",
+     "demand": {
+      "support": "none",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "z",
+    "shells": [
+     "z",
+     "x",
+     {
+      "sound": "z"
+     }
+    ],
+    "place": "space"
+   },
+   "ask": "Which name goes with this letter?",
+   "goal": "The shell that says the name of z is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name or says its sound",
+     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the song did not help",
+     "says": "Two shells now. Tap each one and listen.",
+     "params": {
+      "shells": [
+       "x",
+       "z"
+      ]
+     },
+     "ask": "Which shell says this letter's name?",
+     "demand": {
+      "support": "none",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "x",
+    "shells": [
+     "k",
+     "v",
+     "x"
+    ],
+    "place": "space"
+   },
+   "ask": "Last letter! What is its name?",
+   "goal": "The shell that says the name of x is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name or says its sound",
+     "says": "Here is the alphabet song, up to our letter. Stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the song did not help",
+     "says": "Two shells now. Tap each one and listen.",
+     "params": {
+      "shells": [
+       "x",
+       "k"
+      ]
+     },
+     "ask": "Which shell says this letter's name?",
+     "demand": {
+      "support": "none",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "saying letter names from memory",
+  "summary": "Letter naming, mixed: the child says the names of the small letters w, v, y, z, x from memory, and tells a letter's name from its sound."
+ }
+}

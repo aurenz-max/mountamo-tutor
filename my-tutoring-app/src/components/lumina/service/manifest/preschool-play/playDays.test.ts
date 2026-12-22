@@ -17,22 +17,23 @@ import { finishedPlayDays, localDate, mergeLogs, todaysPlayDay } from './playDay
 
 const THINKING = ['Number', 'Size, shape and pattern', 'Letters', 'Sorting and the world', 'Memory and attention', 'Building'];
 const FINISHERS = ['Listening and doing', 'Words', 'Stories', 'Feelings and friends'];
-const TIERS = ['age-3', 'age-4', 'ready-for-k'] as const;
+const TIERS = ['age-3', 'age-4', 'ready-for-k', 'kindergarten'] as const;
 const rank = (t: (typeof TIERS)[number]) => TIERS.indexOf(t);
 const ladder = JSON.parse(readFileSync('qa/canvas/ladder/ladder.json', 'utf8')) as Array<
-  { strand: string } & Record<'three' | 'four' | 'five', Array<[string, string]>>>;
+  { strand: string } & Record<'three' | 'four' | 'five', Array<[string, string]>> & { k: string[] }>;
 
 describe('play canvases', () => {
   it('describes every ladder canvas as the ladder and the library do', () => {
     const rungs = ladder.flatMap(s => (['three', 'four', 'five'] as const).flatMap((age, i) =>
       s[age].map(([id]) => ({ id, strand: s.strand, tier: TIERS[i] }))));
+    for (const s of ladder) for (const id of s.k) if (PLAY_CANVASES[id]) expect(PLAY_CANVASES[id], id).toMatchObject({ strand: s.strand, tier: 'kindergarten' });
     // A rung still being built has no library entry, so it cannot be played yet.
     for (const r of rungs.filter(r => findCanvas(r.id))) expect(PLAY_CANVASES[r.id], `${r.id} is on the ladder: add it to playCanvases.ts and a play day`).toMatchObject({ strand: r.strand, tier: r.tier });
     const library = [...CANVAS_LIBRARY, ...CANVAS_PILOT];
     for (const [id, c] of Object.entries(PLAY_CANVASES)) {
       const entry = library.find(e => e.id === id);
       expect(entry, id).toBeDefined();
-      expect(isPreschoolCanvas(entry!), id).toBe(true);
+      expect(c.tier === 'kindergarten' ? entry!.grades.includes('K') : isPreschoolCanvas(entry!), id).toBe(true);
       expect({ title: c.title, subject: c.subject }).toEqual({ title: entry!.title, subject: entry!.subject });
     }
   });

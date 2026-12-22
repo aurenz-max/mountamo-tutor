@@ -1,0 +1,359 @@
+{
+ "id": "let-go-the-odd-one",
+ "title": "Which One Does Not Rhyme?",
+ "request": {
+  "topic": "Rhyme: the one that does not",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Find the one word of three that does not rhyme."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/rhyme-time.tsx",
+ "polish": [
+  "One new idea: holding three words in mind and finding the one that ends differently.",
+  "In problems 3 to 5 the odd one starts like the others, so starting the same is no help."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "odd",
+    "pics": [
+     [
+      "cat",
+      "🐱"
+     ],
+     [
+      "dog",
+      "🐶"
+     ],
+     [
+      "hat",
+      "🎩"
+     ]
+    ],
+    "word": "dog",
+    "place": "park",
+    "choices": [
+     "cat",
+     "dog",
+     "hat"
+    ]
+   },
+   "ask": "Cat, dog, hat. Which one does not rhyme?",
+   "goal": "The balloon with the dog is let go.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#balloon-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#balloon-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner lets go of a word that rhymes",
+     "says": "Owl says how two of them end. Tap Owl, and find the one that does not end like that.",
+     "params": {
+      "ends": "at"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "odd",
+    "pics": [
+     [
+      "sun",
+      "☀️"
+     ],
+     [
+      "key",
+      "🔑"
+     ],
+     [
+      "bee",
+      "🐝"
+     ]
+    ],
+    "word": "sun",
+    "place": "forest",
+    "choices": [
+     "sun",
+     "key",
+     "bee"
+    ]
+   },
+   "ask": "Sun, key, bee. Which one does not rhyme?",
+   "goal": "The balloon with the sun is let go.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#balloon-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#balloon-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner lets go of a word that rhymes",
+     "says": "Owl says how two of them end. Tap Owl, and find the one that does not end like that.",
+     "params": {
+      "ends": "ee"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "odd",
+    "pics": [
+     [
+      "spoon",
+      "🥄"
+     ],
+     [
+      "moon",
+      "🌙"
+     ],
+     [
+      "mouse",
+      "🐭"
+     ]
+    ],
+    "word": "mouse",
+    "place": "garden",
+    "choices": [
+     "spoon",
+     "moon",
+     "mouse"
+    ]
+   },
+   "ask": "Spoon, moon, mouse. Which one does not rhyme?",
+   "goal": "The balloon with the mouse is let go.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#balloon-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#balloon-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner lets go of a word that rhymes",
+     "says": "Owl says how two of them end. Tap Owl, and find the one that does not end like that.",
+     "params": {
+      "ends": "oon"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "odd",
+    "pics": [
+     [
+      "goat",
+      "🐐"
+     ],
+     [
+      "bus",
+      "🚌"
+     ],
+     [
+      "boat",
+      "⛵"
+     ]
+    ],
+    "word": "bus",
+    "place": "meadow",
+    "choices": [
+     "goat",
+     "bus",
+     "boat"
+    ]
+   },
+   "ask": "Goat, bus, boat. Which one does not rhyme?",
+   "goal": "The balloon with the bus is let go.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#balloon-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#balloon-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner lets go of a word that rhymes",
+     "says": "Owl says how two of them end. Tap Owl, and find the one that does not end like that.",
+     "params": {
+      "ends": "oat"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "odd",
+    "pics": [
+     [
+      "fish",
+      "🐟"
+     ],
+     [
+      "box",
+      "📦"
+     ],
+     [
+      "fox",
+      "🦊"
+     ]
+    ],
+    "word": "fish",
+    "place": "farm",
+    "choices": [
+     "fish",
+     "box",
+     "fox"
+    ]
+   },
+   "ask": "Fish, box, fox. Which one does not rhyme?",
+   "goal": "The balloon with the fish is let go.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#balloon-0"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#balloon-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner lets go of a word that rhymes",
+     "says": "Owl says how two of them end. Tap Owl, and find the one that does not end like that.",
+     "params": {
+      "ends": "ox"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "two words rhyme and one does not",
+  "summary": "Rhyme, odd one out: the child hears three words and lets go of the balloon whose word does not rhyme with the other two."
+ }
+}

@@ -190,7 +190,8 @@ export function defineBoss<D extends { title: string }, I, M extends string>(bos
  *  any closed key with enough options (`hearCandidates`), never on a meaning key. No primitive declares it. */
 export function hearKeyOf(key: SpokenKey, misses: readonly KnownMiss[]): HearKey | undefined {
   if (key.meaning) return undefined;
-  const hear: HearKey = { answers: keyAnswers(key), ...(key.menu?.length ? { menu: [...key.menu] } : {}) };
+  const hear: HearKey = { answers: keyAnswers(key), ...(key.menu?.length ? { menu: [...key.menu] } : {}),
+    ...(key.letterName ? { letterName: key.letterName } : {}) };
   return hear.answers.length && hearCandidates(hear, misses) ? hear : undefined;
 }
 

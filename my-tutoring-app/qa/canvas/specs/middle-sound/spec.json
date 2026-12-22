@@ -1,0 +1,609 @@
+{
+ "id": "middle-sound",
+ "title": "The Middle Sound",
+ "request": {
+  "topic": "The Middle Sound",
+  "grade": "kindergarten",
+  "objective": "Say the middle sound of a short word you hear."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: listening for the vowel in the middle of a short word. No letter is on screen: this is listening.",
+  "The said answer is the sound alone. The word said back, and the sound at the word's other end, are the wrong answers to listen for.",
+  "Help says the word slowly, with a snail and a lit dot for the part to listen to."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "a",
+    "of": {
+     "word": "cat",
+     "emoji": "🐱",
+     "at": "middle",
+     "slow": "c-aaa-t"
+    },
+    "shells": [
+     "c",
+     "o",
+     "a"
+    ],
+    "place": "park"
+   },
+   "ask": "This is a cat. What sound is in the middle of cat?",
+   "goal": "The shell that says aaa is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "a",
+       "c"
+      ]
+     },
+     "ask": "Which shell makes the middle sound in cat?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "i",
+    "of": {
+     "word": "pig",
+     "emoji": "🐷",
+     "at": "middle",
+     "slow": "p-iii-g"
+    },
+    "shells": [
+     "a",
+     "i",
+     "g"
+    ],
+    "place": "park"
+   },
+   "ask": "Say pig. What is its middle sound?",
+   "goal": "The shell that says iii is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "g",
+       "i"
+      ]
+     },
+     "ask": "Which shell makes the middle sound in pig?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "o",
+    "of": {
+     "word": "dog",
+     "emoji": "🐶",
+     "at": "middle",
+     "slow": "d-ooo-g"
+    },
+    "shells": [
+     "o",
+     "d",
+     "i"
+    ],
+    "place": "park"
+   },
+   "ask": "What do you hear in the middle of dog?",
+   "goal": "The shell that says ooo is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-1"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "o",
+       "d"
+      ]
+     },
+     "ask": "Which shell makes the middle sound in dog?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "u",
+    "of": {
+     "word": "bus",
+     "emoji": "🚌",
+     "at": "middle",
+     "slow": "b-uuu-s"
+    },
+    "shells": [
+     "s",
+     "a",
+     "u"
+    ],
+    "place": "park"
+   },
+   "ask": "Listen: bus. Which shell makes its middle sound?",
+   "goal": "The shell that says uuu is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "s",
+       "u"
+      ]
+     },
+     "ask": "Which shell makes the middle sound in bus?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "e",
+    "of": {
+     "word": "bed",
+     "emoji": "🛏️",
+     "at": "middle",
+     "slow": "b-eee-d"
+    },
+    "shells": [
+     "o",
+     "e",
+     "b"
+    ],
+    "place": "park"
+   },
+   "ask": "One more: bed. What is in the middle?",
+   "goal": "The shell that says eee is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word or another of its sounds",
+     "says": "Snail says it slowly. Tap the picture, and listen to the big dot.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the slow word did not help",
+     "says": "Two shells now, and Snail says it slowly.",
+     "params": {
+      "slow": true,
+      "shells": [
+       "e",
+       "b"
+      ]
+     },
+     "ask": "Which shell makes the middle sound in bed?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "the middle sound in a spoken word",
+  "summary": "Middle sounds: the child says the vowel sound in the middle of a spoken short word (aaa for cat)."
+ }
+}

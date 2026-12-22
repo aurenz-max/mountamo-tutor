@@ -18,7 +18,10 @@ export type AgentCanvasMode = typeof CANVAS_MODES[number];
  * imports no behavior.
  */
 export const CANVAS_MISSES = ['goal_unmet', 'misrule_first', 'misrule_second', 'misrule_third',
-  'agreed_with_character', 'read_back', 'named_only', 'opposite_idea'] as const;
+  'agreed_with_character', 'read_back', 'named_only', 'opposite_idea',
+  // Letters and printed words (`canvasLiteracy.ts`), the ids the native spoken families use.
+  'letter_name', 'said_the_sound', 'keyword_word', 'added_vowel', 'last_sound', 'first_sound', 'other_sound', 'other_name', 'sounds_no_word',
+  'read_backwards', 'similar_word', 'first_sound_changed', 'middle_sound_changed', 'last_sound_changed'] as const;
 export type CanvasMiss = typeof CANVAS_MISSES[number];
 
 export const agentCanvasCard = defineCard<CanvasMiss>({

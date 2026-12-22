@@ -11,11 +11,12 @@
 //   add --smoke=N to --changed: when shared code changed, check the changed specs plus an even sample of N
 import { spawn, spawnSync } from 'node:child_process';
 import { cpus } from 'node:os';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
 const specsDir = resolve(root, 'qa/canvas/specs');
+const PROGRAM = /qa\/canvas\/programs\/([^/]+\.tsx)$/;
 const SPEC = /qa\/canvas\/specs\/([^/]+)\//;
 // A change here can break a canvas that did not change itself.
 const SHARED = [
@@ -43,7 +44,10 @@ else if (range) {
   const files = diff.stdout.split('\n').filter(Boolean);
   if (tree) { files.push(...git('ls-files', '--others', '--exclude-standard', '--full-name', '.').stdout.split('\n').filter(Boolean)); head = 'working tree'; }
   const shared = files.filter(f => SHARED.some(s => f.includes(s)));
-  const touched = [...new Set(files.map(f => f.match(SPEC)?.[1]).filter(Boolean))].filter(id => existsSync(resolve(specsDir, id))).sort();
+  // A small-step family shares one program (qa/canvas/programs/<name>.tsx): a change to it changes every spec that names it.
+  const programs = files.map(f => f.match(PROGRAM)?.[1]).filter(Boolean);
+  const users = programs.length ? allIds().filter(id => { const f = resolve(specsDir, id, 'spec.json'); return existsSync(f) && programs.some(p => readFileSync(f, 'utf8').includes(`programs/${p}`)); }) : [];
+  const touched = [...new Set([...files.map(f => f.match(SPEC)?.[1]).filter(Boolean), ...users])].filter(id => existsSync(resolve(specsDir, id))).sort();
   const sharedWhy = `shared canvas code changed (${shared[0]}${shared.length > 1 ? `, +${shared.length - 1}` : ''})`;
   if (shared.length && smoke) {
     // A full sweep is about 45 minutes; before a push, play the changed specs plus an even sample of the rest.

@@ -1,0 +1,994 @@
+{
+ "id": "peg-the-sentence",
+ "title": "Peg the Sentence",
+ "request": {
+  "topic": "Sentences: words in order",
+  "grade": "kindergarten",
+  "objective": "Put the words of a short sentence in order."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/sentence-line.tsx",
+ "polish": [
+  "One new idea: the order of the words makes the sentence. The words are ones the child reads already.",
+  "The first word has a capital and the last has its full stop. Problem 5 uses both of these to choose between two orders that sound alike."
+ ],
+ "problems": [
+  {
+   "params": {
+    "words": [
+     "I",
+     "can",
+     "run."
+    ],
+    "cards": [
+     1,
+     2,
+     0
+    ],
+    "art": [
+     "🏃"
+    ],
+    "place": "meadow",
+    "wrong": [
+     {
+      "says": "can i run",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "run can i",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "can run i",
+      "because": "puts the words in another order"
+     }
+    ]
+   },
+   "ask": "Peg the words in order. What does the line say?",
+   "goal": "The line reads: I can run.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word",
+     "says": "Tap a card to hear its word.",
+     "params": {
+      "hear": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner does not know which word starts",
+     "says": "The first word is pegged. It has a big letter. What comes next?",
+     "params": {
+      "start": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     "I",
+     "see",
+     "a",
+     "cat."
+    ],
+    "cards": [
+     3,
+     0,
+     2,
+     1
+    ],
+    "art": [
+     "🐱"
+    ],
+    "place": "farm",
+    "wrong": [
+     {
+      "says": "see i a cat",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "a cat i see",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "cat a see i",
+      "because": "puts the words in another order"
+     }
+    ]
+   },
+   "ask": "Make the words say what the picture shows.",
+   "goal": "The line reads: I see a cat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word",
+     "says": "Tap a card to hear its word.",
+     "params": {
+      "hear": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner does not know which word starts",
+     "says": "The first word is pegged. It has a big letter. What comes next?",
+     "params": {
+      "start": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-2",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-2",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     "I",
+     "like",
+     "my",
+     "dog."
+    ],
+    "cards": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "art": [
+     "❤️",
+     "🐶"
+    ],
+    "place": "beach",
+    "wrong": [
+     {
+      "says": "like i my dog",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "my dog like i",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "dog my like i",
+      "because": "puts the words in another order"
+     }
+    ]
+   },
+   "ask": "Put these words in order and read them.",
+   "goal": "The line reads: I like my dog.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word",
+     "says": "Tap a card to hear its word.",
+     "params": {
+      "hear": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner does not know which word starts",
+     "says": "The first word is pegged. It has a big letter. What comes next?",
+     "params": {
+      "start": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     "We",
+     "see",
+     "the",
+     "sun."
+    ],
+    "cards": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "art": [
+     "🧒",
+     "👧",
+     "☀️"
+    ],
+    "place": "snow",
+    "wrong": [
+     {
+      "says": "the sun see we",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "see we the sun",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "we the sun see",
+      "because": "puts the words in another order"
+     }
+    ]
+   },
+   "ask": "Which word comes first? Peg them all.",
+   "goal": "The line reads: We see the sun.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word",
+     "says": "Tap a card to hear its word.",
+     "params": {
+      "hear": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner does not know which word starts",
+     "says": "The first word is pegged. It has a big letter. What comes next?",
+     "params": {
+      "start": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-2",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-2",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "words": [
+     "The",
+     "hen",
+     "can",
+     "go."
+    ],
+    "cards": [
+     3,
+     1,
+     0,
+     2
+    ],
+    "art": [
+     "🐔",
+     "💨"
+    ],
+    "place": "park",
+    "wrong": [
+     {
+      "says": "can the hen go",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "go can the hen",
+      "because": "puts the words in another order"
+     },
+     {
+      "says": "hen the can go",
+      "because": "puts the words in another order"
+     }
+    ]
+   },
+   "ask": "One more line. Make it a sentence.",
+   "goal": "The line reads: The hen can go.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#peg-0"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#peg-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#peg-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    },
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#peg-3"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word",
+     "says": "Tap a card to hear its word.",
+     "params": {
+      "hear": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "help",
+     "when": "the learner does not know which word starts",
+     "says": "The first word is pegged. It has a big letter. What comes next?",
+     "params": {
+      "start": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-3",
+       "to": "#peg-1"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#peg-2"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      },
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#peg-3"
+      },
+      {
+       "do": "wait",
+       "ms": 200
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "words go in order to make a sentence",
+  "summary": "Sentence order: the child pegs three or four word cards on a line so they make the sentence the picture shows, then can read it."
+ }
+}

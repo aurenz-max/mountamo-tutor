@@ -1,0 +1,448 @@
+{
+ "id": "count-the-sounds",
+ "title": "Count the Sounds",
+ "request": {
+  "topic": "Sounds in a word: how many?",
+  "grade": "kindergarten",
+  "objective": "Tell how many sounds a short spoken word has, two or three."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/count-the-sounds.tsx",
+ "polish": [
+  "One new idea: pulling a word apart into every one of its sounds. After taking one sound off.",
+  "Two or three sounds only. Shoe has four letters and two sounds, fish four letters and three, so counting letters fails.",
+  "The plank never shows how many stones it wants."
+ ],
+ "problems": [
+  {
+   "params": {
+    "word": "bee",
+    "emoji": "🐝",
+    "sounds": [
+     {
+      "sound": "b"
+     },
+     "ee"
+    ],
+    "place": "garden",
+    "wrong": [
+     {
+      "says": 1,
+      "because": "counts the whole word or its beat"
+     },
+     {
+      "says": 3,
+      "because": "counts the letters"
+     },
+     {
+      "says": 4,
+      "because": "adds a sound that is not there"
+     }
+    ]
+   },
+   "ask": "Say bee. Put down a stone for each sound you hear.",
+   "goal": "2 stones are on the plank, one for each sound in bee.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts down one stone for the whole word, or counts letters",
+     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "dog",
+    "emoji": "🐶",
+    "sounds": [
+     {
+      "sound": "d"
+     },
+     {
+      "sound": "o"
+     },
+     {
+      "sound": "g"
+     }
+    ],
+    "place": "meadow",
+    "wrong": [
+     {
+      "says": 1,
+      "because": "counts the whole word or its beat"
+     },
+     {
+      "says": 2,
+      "because": "counts the first sound and the rest"
+     },
+     {
+      "says": 4,
+      "because": "adds a sound that is not there"
+     }
+    ]
+   },
+   "ask": "Dog. A stone for each sound. How many sounds?",
+   "goal": "3 stones are on the plank, one for each sound in dog.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts down one stone for the whole word, or counts letters",
+     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "shoe",
+    "emoji": "👟",
+    "sounds": [
+     "sh",
+     "oo"
+    ],
+    "place": "farm",
+    "wrong": [
+     {
+      "says": 1,
+      "because": "counts the whole word or its beat"
+     },
+     {
+      "says": 4,
+      "because": "counts the letters"
+     },
+     {
+      "says": 3,
+      "because": "adds a sound that is not there"
+     }
+    ]
+   },
+   "ask": "How many sounds do you hear in shoe?",
+   "goal": "2 stones are on the plank, one for each sound in shoe.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts down one stone for the whole word, or counts letters",
+     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "sun",
+    "emoji": "☀️",
+    "sounds": [
+     {
+      "sound": "s"
+     },
+     {
+      "sound": "u"
+     },
+     {
+      "sound": "n"
+     }
+    ],
+    "place": "beach",
+    "wrong": [
+     {
+      "says": 1,
+      "because": "counts the whole word or its beat"
+     },
+     {
+      "says": 2,
+      "because": "counts the first sound and the rest"
+     },
+     {
+      "says": 4,
+      "because": "adds a sound that is not there"
+     }
+    ]
+   },
+   "ask": "Sun. How many sounds is that?",
+   "goal": "3 stones are on the plank, one for each sound in sun.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts down one stone for the whole word, or counts letters",
+     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "fish",
+    "emoji": "🐟",
+    "sounds": [
+     {
+      "sound": "f"
+     },
+     {
+      "sound": "i"
+     },
+     "sh"
+    ],
+    "place": "snow",
+    "wrong": [
+     {
+      "says": 1,
+      "because": "counts the whole word or its beat"
+     },
+     {
+      "says": 4,
+      "because": "counts the letters"
+     },
+     {
+      "says": 2,
+      "because": "counts the first sound and the rest"
+     }
+    ]
+   },
+   "ask": "Last one: fish. How many sounds?",
+   "goal": "3 stones are on the plank, one for each sound in fish.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "click",
+     "target": "#bag"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner puts down one stone for the whole word, or counts letters",
+     "says": "Snail says one sound for each tap on the picture. Put a stone down for each one.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "count",
+   "build"
+  ],
+  "mechanism": "a word is made of single sounds",
+  "summary": "Counting sounds: the child puts down one stone for each sound in a short word (dog: three) or says how many, two or three."
+ }
+}

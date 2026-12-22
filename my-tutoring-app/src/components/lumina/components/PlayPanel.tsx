@@ -18,6 +18,7 @@ const TIERS: Array<{ tier: PlayTier; label: string; accent: LuminaAccent }> = [
   { tier: 'age-3', label: 'Age 3', accent: 'amber' },
   { tier: 'age-4', label: 'Age 4', accent: 'cyan' },
   { tier: 'ready-for-k', label: 'Ready for kindergarten', accent: 'purple' },
+  { tier: 'kindergarten', label: 'Kindergarten reading', accent: 'emerald' },
 ];
 const tierOf = (tier: PlayTier) => TIERS.find(t => t.tier === tier)!;
 const TRACK_ACCENT: Record<PlayTrack, LuminaAccent> = { hands: 'orange', numbers: 'cyan', words: 'emerald' };

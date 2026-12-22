@@ -1,0 +1,702 @@
+{
+ "id": "letter-sounds-vyz",
+ "title": "Sounds of v, y and z",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a letter makes a sound",
+  "summary": "Letter sounds, one small set: the child hears the sounds of v, y, z with a picture for each, finds the letter for a sound, and says the sound of a letter."
+ },
+ "request": {
+  "topic": "Letter sounds: v, y, z",
+  "grade": "kindergarten",
+  "objective": "Say the sound that each of the letters v, y, z makes."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Letter Friends: one small step at a time through letters, sounds and first words. Shared by many specs, each with\n  // only a few letters (qa/canvas/programs: one program, several specs that name it).\n  //\n  // mode 'find': a friend stands by some signposts, each with a letter (or a word). The child hears a name or a sound in\n  //   the ask and taps the signpost; the friend hops there. params.show puts the letter on a card beside the friend, so\n  //   the task is to match it (meeting a letter, or a big letter's small partner). Without it a horn repeats what to find.\n  // mode 'say': one big board holds a letter, a printed word or a picture. The child says its name, its sound or the word\n  //   (lumina.answer), or drags up the shell that says it. A tap on a shell only plays it, so listening is never a choice.\n  //\n  // params.ask: 'name' | 'sound' | 'word': what is said. params.target: what it is about: a letter, a word, or for a\n  // picture's sound the letter that spells it. params.cards (find): 2-3 letters or words on the posts.\n  // params.shells (say): 2-3 things the shells say, each a letter (said as params.ask) or { name: 'm' } | { sound: 'm' } | 'word'.\n  // params.told (say): the ask itself says the sound, so the child only listens for it and there is nothing to answer aloud.\n  // params.of: { word, emoji, at }: a picture whose first, middle or last sound is asked; no letter is shown then.\n  // Helps: params.show (find) | params.strip: the alphabet up to the letter | params.key: { word, emoji }, a picture that\n  // starts with the letter | params.line: the word's place in a short sentence, ['I', '_', 'the', '🐱'] | params.slow: the picture says its word stretched | params.dots: tap each letter of the word to hear it.\n  const W = 680, H = 450;\n  const mode = params.mode === 'say' ? 'say' : 'find', kind = ['name', 'sound', 'word'].includes(params.ask) ? params.ask : 'name';\n  const target = String(params.target || 's'), of = params.of && params.of.word ? params.of : null, key = params.key && params.key.word ? params.key : null;\n  const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['s', 'a', 't']).slice(0, 3).map(String);\n  const shells = (Array.isArray(params.shells) && params.shells.length ? params.shells : ['s', 'a', 't']).slice(0, 3);\n  const place = Art.places.includes(params.place) ? params.place : 'meadow', friend = params.friend || 'frog';\n  const low = s => String(s).toLowerCase();\n  const say = v => { if (v && typeof v === 'object') lumina.say(v); else if (kind === 'word') lumina.say(low(v)); else lumina.say(kind === 'sound' ? { sound: low(v) } : { name: low(v) }); };\n  const keyOf = v => (v && typeof v === 'object' ? (v.name ? 'name ' + low(v.name) : 'sound ' + low(v.sound)) : kind + ' ' + low(v));\n  const want = kind + ' ' + low(target);\n\n  const [at, setAt] = useState(null);       // find: the post the friend is at. say: the shell on the board\n  const [hops, setHops] = useState(0);\n  const [tap, setTap] = useState({ id: null, n: 0 });\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    if (params.told) return;\n    if (of) lumina.answer({ sound: low(target), of: low(of.word), ...(of.at === 'last' || of.at === 'middle' ? { at: of.at } : {}) });\n    else if (mode === 'say') lumina.answer(kind === 'word' ? { read: low(target) } : { [kind]: low(target) });\n  }, []);\n  useEffect(() => {\n    if (mode === 'find') {\n      lumina.goal(at !== null && low(cards[at]) === low(target));\n      lumina.scene({ onTheSignposts: cards, ...(params.show ? { onTheFriendsCard: String(params.show) } : {}), friendIsAt: at === null ? 'the start' : `the sign with ${cards[at]}` });\n    } else {\n      lumina.goal(at !== null && keyOf(shells[at]) === want);\n      lumina.scene({ ...(of ? { pictureOnTheBoard: of.word, soundAskedFor: of.at || 'first' } : { onTheBoard: target }), shellOnTheBoard: at === null ? 'none' : ['pink shell', 'blue shell', 'yellow shell'][at],\n        ...(key ? { helpPicture: key.word } : {}), ...(params.strip ? { alphabetStrip: 'shown up to this letter' } : {}), ...(params.dots ? { soundDots: 'under each letter' } : {}), ...(params.line ? { sentenceWithAGap: params.line.join(' ').replace('_', '...') } : {}) });\n    }\n  }, [at]);\n\n  const poke = id => setTap(t => ({ id, n: t.n + 1 }));\n  const hop = id => (tap.id === id ? tap.n : 0);\n  const glyph = (s, size, fill) => <text y={size * 0.03} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={size} fontWeight=\"700\" fontFamily=\"Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\" fill={fill || '#1e293b'} style={{ pointerEvents: 'none' }}>{s}</text>;\n  const art = (e, size) => <text y=\"3\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</text>;\n  const solid = (el, fill) => <>{React.cloneElement(el, { fill })}{React.cloneElement(el, { fill: Art.fill.shade, stroke: 'none', style: { pointerEvents: 'none' } })}</>;\n\n  // ── find ──\n  const n = cards.length, px = i => (n === 2 ? 330 + i * 200 : 286 + i * 148), long = kind === 'word' ? Math.max(...cards.map(c => c.length)) : 1;\n  const signSize = kind === 'word' ? Math.min(54, 150 / long) : 84;\n  const go = i => { setAt(i); setHops(h => h + 1); playSound('boing'); };\n  const findView = () => <>\n    {cards.map((c, i) => <g key={i} id={'post-' + i} onClick={() => go(i)} style={{ cursor: 'pointer' }} transform={`translate(${px(i)} 0)`}>\n      <Art.Shadow x={0} y={352} w={70} />\n      <rect x=\"-9\" y=\"210\" width=\"18\" height=\"142\" rx=\"5\" fill=\"#8a5a2b\" /><rect x=\"-9\" y=\"210\" width=\"18\" height=\"142\" rx=\"5\" fill={Art.fill.cylinder} />\n      <Art.Bounce play={at === i ? hops : 0} kind=\"wobble\">\n        <g transform=\"translate(0 148)\">\n          {solid(<rect x=\"-66\" y=\"-66\" width=\"132\" height=\"132\" rx=\"18\" stroke=\"#8a5a2b\" strokeWidth=\"6\" />, '#fff7e0')}\n          {glyph(c, signSize)}\n        </g>\n      </Art.Bounce>\n    </g>)}\n    {params.show ? <g transform=\"translate(110 118)\" style={{ pointerEvents: 'none' }}>\n      <path d=\"M -30 62 L -14 92 L 6 62 Z\" fill=\"#fff\" />\n      <rect x=\"-72\" y=\"-72\" width=\"144\" height=\"138\" rx=\"26\" fill=\"#fff\" stroke=\"#38bdf8\" strokeWidth=\"5\" />\n      {glyph(String(params.show), String(params.show).length > 1 ? Math.min(64, 190 / String(params.show).length) : 92, '#0369a1')}\n    </g> : <g id=\"hear\" onClick={() => { poke('hear'); say(target); }} style={{ cursor: 'pointer' }} transform=\"translate(110 118)\">\n      <path d=\"M -30 62 L -14 92 L 6 62 Z\" fill=\"#fff\" />\n      <rect x=\"-60\" y=\"-56\" width=\"120\" height=\"120\" rx=\"26\" fill=\"#fff\" stroke=\"#38bdf8\" strokeWidth=\"5\" />\n      <Art.Bounce play={hop('hear')} kind=\"hop\">{art('📣', 64)}</Art.Bounce>\n    </g>}\n    <g style={{ pointerEvents: 'none', transform: `translate(${at === null ? 110 : px(at)}px, 0px)`, transition: 'transform .5s cubic-bezier(.3,.9,.4,1)' }}>\n      <Art.Shadow x={0} y={428} w={84} />\n      <Buddy kind={friend} x={0} y={426} size={0.72} mood=\"happy\" act={hops ? 'jump' : null} actKey={hops} />\n    </g>\n  </>;\n\n  // ── say ──\n  const sx = i => 340 + (i - (shells.length - 1) / 2) * 176, SY = 384, COL = ['#f472b6', '#38bdf8', '#fbbf24'];\n  const BX = 340, BY = 158, word = kind === 'word' ? target : null;\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), i = drag.i; setDrag(null);\n    if (Math.abs(p.x - drag.x0) + Math.abs(p.y - drag.y0) < 14) { poke('shell-' + i); say(shells[i]); return; }\n    if (p.y < 312) { setAt(i); setHops(h => h + 1); playSound('pop'); } else if (at === i) setAt(null);\n  };\n  const shellArt = i => <Art.Bounce play={hop('shell-' + i)} kind=\"wobble\">\n    {solid(<path d=\"M 0 40 C -22 40 -26 30 -30 22 C -62 10 -62 -40 -30 -46 C -18 -62 18 -62 30 -46 C 62 -40 62 10 30 22 C 26 30 22 40 0 40 Z\" stroke=\"#fff\" strokeWidth=\"4\" strokeLinejoin=\"round\" />, COL[i])}\n    {[-32, -17, 0, 17, 32].map(a => <path key={a} d={`M 0 32 Q ${a * 0.7} -4 ${a * 1.15} ${-42 + Math.abs(a) * 0.35}`} fill=\"none\" stroke=\"#fff\" strokeOpacity=\"0.7\" strokeWidth=\"3.5\" strokeLinecap=\"round\" />)}\n    {tap.id === 'shell-' + i && <g key={tap.n}><Art.Burst x={0} y={-50} kind=\"notes\" play={tap.n} /></g>}\n  </Art.Bounce>;\n  const letters = word ? word.split('') : [], step = Math.min(66, 230 / Math.max(1, letters.length));\n  const sayView = () => <>\n    <g transform={`translate(${BX} ${BY})`}>\n      <path d=\"M -96 118 L -112 196 M 96 118 L 112 196\" stroke=\"#8a5a2b\" strokeWidth=\"12\" strokeLinecap=\"round\" />\n      <g id=\"board\" onClick={() => { if (of) { poke('board'); if (params.slow && of.slow) lumina.say(of.slow); else lumina.say(of.word); } }} style={{ cursor: of ? 'pointer' : 'default' }}>\n        {solid(<rect x=\"-140\" y=\"-128\" width=\"280\" height=\"250\" rx=\"24\" stroke=\"#8a5a2b\" strokeWidth=\"8\" />, '#fff7e0')}\n        {!word && !of && <g transform=\"translate(0 -22)\">{glyph(target, 160)}</g>}\n        {of && <Art.Bounce play={hop('board')} kind=\"hop\"><g transform=\"translate(0 -20)\">{art(of.emoji, 128)}</g></Art.Bounce>}\n      </g>\n      {word && <g transform=\"translate(0 -26)\">{letters.map((l, i) => <g key={i} transform={`translate(${(i - (letters.length - 1) / 2) * step} 0)`}>\n        {glyph(l, Math.min(96, step * 1.45))}\n        {params.dots && <g id={'dot-' + i} onClick={() => { poke('dot-' + i); lumina.say({ sound: low(l) }); }} style={{ cursor: 'pointer' }}>\n          <rect x={-step / 2} y=\"-56\" width={step} height=\"130\" fill=\"transparent\" /><Art.Bounce play={hop('dot-' + i)} kind=\"hop\"><circle cy=\"66\" r=\"11\" fill=\"#6366f1\" /></Art.Bounce></g>}\n      </g>)}</g>}\n      {of && params.slow && <g style={{ pointerEvents: 'none' }}>{[0, 1, 2].map(k => { const on = k === (of.at === 'last' ? 2 : of.at === 'middle' ? 1 : 0); return <circle key={k} cx={(k - 1) * 40} cy=\"66\" r={on ? 14 : 9} fill={on ? '#6366f1' : '#cbd5e1'} />; })}<text x=\"-104\" y=\"-92\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"40\">🐌</text></g>}\n      {/* the place a shell goes */}\n      <g transform=\"translate(0 122)\" style={{ pointerEvents: 'none' }}><ellipse rx=\"74\" ry=\"26\" fill=\"#e7c08a\" stroke=\"#8a5a2b\" strokeWidth=\"4\" strokeDasharray={at === null ? '9 8' : 'none'} /></g>\n    </g>\n    {key && <g id=\"key\" onClick={() => { poke('key'); lumina.say(key.word); }} style={{ cursor: 'pointer' }} transform=\"translate(96 150)\">\n      <circle r=\"66\" fill=\"#fff\" stroke=\"#6366f1\" strokeWidth=\"5\" /><Art.Bounce play={hop('key')} kind=\"hop\">{art(key.emoji, 82)}</Art.Bounce></g>}\n    {params.strip && (() => { const up = target === target.toUpperCase(), abc = 'abcdefghijklmnopqrstuvwxyz'.slice(0, 'abcdefghijklmnopqrstuvwxyz'.indexOf(low(target)) + 1).split(''); return <g style={{ pointerEvents: 'none' }}>\n      <rect x=\"6\" y=\"2\" width=\"668\" height=\"30\" rx=\"8\" fill=\"#312e81\" />{abc.map((l, i) => <text key={l} x={24 + i * 25.2} y=\"18\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={i === abc.length - 1 ? 25 : 19} fontWeight=\"700\" fill={i === abc.length - 1 ? '#fde047' : '#e0e7ff'}>{up ? l.toUpperCase() : l}</text>)}</g>; })()}\n    {Array.isArray(params.line) && <g style={{ pointerEvents: 'none' }}><rect x=\"190\" y=\"2\" width=\"300\" height=\"34\" rx=\"10\" fill=\"#1e293b\" />{params.line.map((w, i) => { const x = 340 + (i - (params.line.length - 1) / 2) * (270 / params.line.length); return w === '_' ? <rect key={i} x={x - 28} y=\"7\" width=\"56\" height=\"24\" rx=\"6\" fill=\"none\" stroke=\"#fde047\" strokeWidth=\"2.5\" strokeDasharray=\"6 4\" /> : <text key={i} x={x} y=\"20\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"22\" fontWeight=\"700\" fill=\"#f1f5f9\">{w}</text>; })}</g>}\n    {shells.map((_, i) => { const held = drag && drag.i === i, on = at === i, p = held ? drag : on ? { x: BX, y: BY + 112 } : { x: sx(i), y: SY }; return (\n      <g key={i} id={'shell-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.08 : 1})`, transition: held ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}>\n        <rect x=\"-62\" y=\"-62\" width=\"124\" height=\"112\" fill=\"transparent\" />{!held && !on && <Art.Shadow x={0} y={44} w={96} />}{shellArt(i)}\n      </g>); }).sort((a, b) => (drag ? (Number(a.key) === drag.i ? 1 : 0) - (Number(b.key) === drag.i ? 1 : 0) : 0))}\n  </>;\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place={place} ground={mode === 'say' ? 290 : 312} decor={false} life={false} sun={{ x: 640, y: 40 }}>\n          {mode === 'find' ? findView() : sayView()}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "v",
+    "shells": [
+     "y",
+     "z",
+     "v"
+    ],
+    "key": {
+     "word": "van",
+     "emoji": "🚐"
+    },
+    "told": true,
+    "place": "meadow",
+    "friend": "dog"
+   },
+   "ask": "This letter says vvv, like van. Bring the shell that says vvv.",
+   "goal": "The shell that says vvv is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "onTheBoard": "v",
+    "shellOnTheBoard": "none",
+    "helpPicture": "van"
+   },
+   "proofScene": {
+    "onTheBoard": "v",
+    "shellOnTheBoard": "yellow shell",
+    "helpPicture": "van"
+   },
+   "missScene": {
+    "onTheBoard": "v",
+    "shellOnTheBoard": "pink shell",
+    "helpPicture": "van"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "y",
+    "shells": [
+     "v",
+     "y",
+     "z"
+    ],
+    "key": {
+     "word": "yarn",
+     "emoji": "🧶"
+    },
+    "told": true,
+    "place": "meadow",
+    "friend": "dog"
+   },
+   "ask": "This one says /y/, like yarn. Which shell says it?",
+   "goal": "The shell that says /y/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "onTheBoard": "y",
+    "shellOnTheBoard": "none",
+    "helpPicture": "yarn"
+   },
+   "proofScene": {
+    "onTheBoard": "y",
+    "shellOnTheBoard": "blue shell",
+    "helpPicture": "yarn"
+   },
+   "missScene": {
+    "onTheBoard": "y",
+    "shellOnTheBoard": "yellow shell",
+    "helpPicture": "yarn"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "z",
+    "shells": [
+     "v",
+     "y",
+     "z"
+    ],
+    "key": {
+     "word": "zebra",
+     "emoji": "🦓"
+    },
+    "told": true,
+    "place": "meadow",
+    "friend": "dog"
+   },
+   "ask": "Listen for zzz, like zebra. Which shell makes it?",
+   "goal": "The shell that says zzz is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "onTheBoard": "z",
+    "shellOnTheBoard": "none",
+    "helpPicture": "zebra"
+   },
+   "proofScene": {
+    "onTheBoard": "z",
+    "shellOnTheBoard": "yellow shell",
+    "helpPicture": "zebra"
+   },
+   "missScene": {
+    "onTheBoard": "z",
+    "shellOnTheBoard": "pink shell",
+    "helpPicture": "zebra"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "v",
+    "shells": [
+     {
+      "name": "v"
+     },
+     "z",
+     "v"
+    ],
+    "place": "meadow",
+    "friend": "dog"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says vvv is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "onTheBoard": "v",
+    "shellOnTheBoard": "none"
+   },
+   "proofScene": {
+    "onTheBoard": "v",
+    "shellOnTheBoard": "yellow shell"
+   },
+   "missScene": {
+    "onTheBoard": "v",
+    "shellOnTheBoard": "pink shell"
+   },
+   "spoken": {
+    "answer": "vvv",
+    "literacy": {
+     "type": "sound",
+     "letter": "v"
+    }
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the letter's name, or does not know",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "mode": "say",
+      "ask": "sound",
+      "target": "v",
+      "shells": [
+       {
+        "name": "v"
+       },
+       "z",
+       "v"
+      ],
+      "place": "meadow",
+      "friend": "dog",
+      "key": {
+       "word": "van",
+       "emoji": "🚐"
+      }
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-2",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "onTheBoard": "v",
+      "shellOnTheBoard": "none",
+      "helpPicture": "van"
+     },
+     "proofScene": {
+      "onTheBoard": "v",
+      "shellOnTheBoard": "yellow shell",
+      "helpPicture": "van"
+     },
+     "missScene": {
+      "onTheBoard": "v",
+      "shellOnTheBoard": "pink shell",
+      "helpPicture": "van"
+     },
+     "spoken": {
+      "answer": "vvv",
+      "literacy": {
+       "type": "sound",
+       "letter": "v"
+      }
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.6,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "a neighbouring rule fits the screen +1"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "mode": "say",
+      "ask": "sound",
+      "target": "v",
+      "shells": [
+       "z",
+       "v"
+      ],
+      "place": "meadow",
+      "friend": "dog",
+      "key": {
+       "word": "van",
+       "emoji": "🚐"
+      }
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "onTheBoard": "v",
+      "shellOnTheBoard": "none",
+      "helpPicture": "van"
+     },
+     "proofScene": {
+      "onTheBoard": "v",
+      "shellOnTheBoard": "blue shell",
+      "helpPicture": "van"
+     },
+     "missScene": {
+      "onTheBoard": "v",
+      "shellOnTheBoard": "pink shell",
+      "helpPicture": "van"
+     },
+     "spoken": {
+      "answer": "vvv",
+      "literacy": {
+       "type": "sound",
+       "letter": "v"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0.6,
+      "reasons": [
+       "part of the structure is drawn +0.6"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "sound",
+    "target": "y",
+    "cards": [
+     "v",
+     "y",
+     "z"
+    ],
+    "place": "meadow",
+    "friend": "dog"
+   },
+   "ask": "Which letter says /y/, like yarn? Hop to it.",
+   "goal": "The friend stands at the sign with y.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "scene": {
+    "onTheSignposts": [
+     "v",
+     "y",
+     "z"
+    ],
+    "friendIsAt": "the start"
+   },
+   "proofScene": {
+    "onTheSignposts": [
+     "v",
+     "y",
+     "z"
+    ],
+    "friendIsAt": "the sign with y"
+   },
+   "missScene": {
+    "onTheSignposts": [
+     "v",
+     "y",
+     "z"
+    ],
+    "friendIsAt": "the sign with z"
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.2,
+    "reasons": [
+     "the structure is not drawn +1.2"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps a letter with another sound",
+     "says": "Here is the letter that makes it. Find one that is the same.",
+     "params": {
+      "mode": "find",
+      "ask": "sound",
+      "target": "y",
+      "cards": [
+       "v",
+       "y",
+       "z"
+      ],
+      "place": "meadow",
+      "friend": "dog",
+      "show": "y"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-2"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "scene": {
+      "onTheSignposts": [
+       "v",
+       "y",
+       "z"
+      ],
+      "onTheFriendsCard": "y",
+      "friendIsAt": "the start"
+     },
+     "proofScene": {
+      "onTheSignposts": [
+       "v",
+       "y",
+       "z"
+      ],
+      "onTheFriendsCard": "y",
+      "friendIsAt": "the sign with y"
+     },
+     "missScene": {
+      "onTheSignposts": [
+       "v",
+       "y",
+       "z"
+      ],
+      "onTheFriendsCard": "y",
+      "friendIsAt": "the sign with z"
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "mode": "find",
+      "ask": "sound",
+      "target": "y",
+      "cards": [
+       "v",
+       "y"
+      ],
+      "place": "meadow",
+      "friend": "dog",
+      "show": "y"
+     },
+     "ask": "Here is the letter. Hop to the same one.",
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "scene": {
+      "onTheSignposts": [
+       "v",
+       "y"
+      ],
+      "onTheFriendsCard": "y",
+      "friendIsAt": "the start"
+     },
+     "proofScene": {
+      "onTheSignposts": [
+       "v",
+       "y"
+      ],
+      "onTheFriendsCard": "y",
+      "friendIsAt": "the sign with y"
+     },
+     "missScene": {
+      "onTheSignposts": [
+       "v",
+       "y"
+      ],
+      "onTheFriendsCard": "y",
+      "friendIsAt": "the sign with v"
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  }
+ ]
+}
