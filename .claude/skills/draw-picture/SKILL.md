@@ -85,7 +85,8 @@ things. Do not force an animal out of boxes; use the method below.
 
 `kit/flesh.mjs` builds the body and `kit/living.mjs` draws it, under the same light. Copy `specs/horse` (legs, hair), `specs/eagle`
 (feathers), `specs/hen` (feathers laid on a body), `specs/sheep` (wool) or `specs/trout` (skin pattern, fins). `kit/legs.mjs` gives any
-hoofed animal its four legs and its walk from a few joints and bone lengths. `model.mjs` exports one `creature`; the commands and checks above stay the same.
+animal on hooves or paws (`paw: true`, see `specs/dog`) its four legs and its walk from a few joints and bone lengths; `order` and
+`down` make a trot or a gallop (`specs/horse-gallop`). An elephant's pillar legs are in its own spec. `model.mjs` exports one `creature`; the commands and checks above stay the same.
 
 - **Bones first.** Look up the real joint heights and lengths, in metres. `tube` lays flesh along a bone, with a height and a width at
   each station; add a tube for each muscle that shows. Tubes melt together over `k`, so a leg that swings stays joined.
