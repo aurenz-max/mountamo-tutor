@@ -495,6 +495,56 @@
    "named": "Baseball cap"
   },
   {
+   "id": "cat-drawing",
+   "words": [
+    "cat"
+   ],
+   "emoji": [
+    "🐈",
+    "🐱"
+   ],
+   "subject": "a grey tabby cat with dark stripes and green eyes, walking with its tail up",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has whiskers, and it says meow",
+    "stand_in": "🐈"
+   },
+   "about": "A short-haired tabby cat. It walks by moving one leg at a time and holds its head level. A tail held up is a friendly sign.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "mammals",
+    "four legs",
+    "paws",
+    "stripes",
+    "whiskers",
+    "how animals move",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, softly, with its head level and its tail curling.",
+   "forms": {
+    "drawing": {
+     "file": "89528bacecf17b03.svg",
+     "width": 781,
+     "height": 732
+    },
+    "moving": {
+     "file": "61051cfbc1c31b11.svg",
+     "width": 815,
+     "height": 738
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cat"
+   },
+   "named": "Cat"
+  },
+  {
    "id": "cement-mixer-drawing",
    "words": [
     "cement mixer",
@@ -615,13 +665,13 @@
    "moves": "It walks on the spot, one leg at a time: left back, left front, right back, right front.",
    "forms": {
     "drawing": {
-     "file": "b8ab45f9d5d8d3a2.svg",
+     "file": "f92e4771db1ea7c5.svg",
      "width": 854,
      "height": 598
     },
     "moving": {
-     "file": "dcc60acdb0a48d0e.svg",
-     "width": 874,
+     "file": "e825d120ed86fad7.svg",
+     "width": 863,
      "height": 600
     }
    },
@@ -629,7 +679,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cow"
    },
-   "named": "Cow"
+   "named": "Holstein cow"
   },
   {
    "id": "crane-truck-drawing",
@@ -805,6 +855,54 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cylinder"
    },
    "named": "Glass cylinder"
+  },
+  {
+   "id": "dog-drawing",
+   "words": [
+    "dog"
+   ],
+   "emoji": [
+    "🐕",
+    "🐶"
+   ],
+   "subject": "a yellow Labrador dog trotting, with folded ears and its tail up",
+   "lesson": {
+    "category": "animal",
+    "clue": "it wags its tail, and it says woof",
+    "stand_in": "🐕"
+   },
+   "about": "A grown yellow Labrador. At a trot its feet land in pairs: one front foot with the back foot on the other side.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "mammals",
+    "four legs",
+    "paws",
+    "how animals move",
+    "letter D"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It trots on the spot. Its ears bounce and its tail sways.",
+   "forms": {
+    "drawing": {
+     "file": "2c4c56f92724f318.svg",
+     "width": 850,
+     "height": 651
+    },
+    "moving": {
+     "file": "381226a6a1a2180f.svg",
+     "width": 873,
+     "height": 676
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/dog"
+   },
+   "named": "Dog"
   },
   {
    "id": "drum-drawing",
@@ -1004,6 +1102,55 @@
     "spec": "my-tutoring-app/qa/drawings/specs/egg"
    },
    "named": "Egg"
+  },
+  {
+   "id": "elephant-drawing",
+   "words": [
+    "elephant"
+   ],
+   "emoji": [
+    "🐘"
+   ],
+   "subject": "an African elephant with big ears, a long trunk and two tusks, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is very big and has a long trunk",
+    "stand_in": "🐘"
+   },
+   "about": "A grown African savanna elephant, 3.2 m at the shoulder. It never has all four feet off the ground.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "mammals",
+    "four legs",
+    "trunk",
+    "tusks",
+    "big and small",
+    "how animals move",
+    "letter E"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot. Its trunk swings and its ears fan slowly.",
+   "forms": {
+    "drawing": {
+     "file": "3de037da5e3f2602.svg",
+     "width": 826,
+     "height": 635
+    },
+    "moving": {
+     "file": "cc0e6e1383e4ff6c.svg",
+     "width": 828,
+     "height": 637
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/elephant"
+   },
+   "named": "Elephant"
   },
   {
    "id": "excavator-drawing",
@@ -1390,13 +1537,13 @@
    "moves": "It walks on the spot with a real four-beat walk, and its head nods with each front step.",
    "forms": {
     "drawing": {
-     "file": "2d7261f77bf1caed.svg",
+     "file": "91f7eaf6d605b491.svg",
      "width": 821,
      "height": 732
     },
     "moving": {
-     "file": "51daa13c6dc7561b.svg",
-     "width": 833,
+     "file": "05256ec424572074.svg",
+     "width": 823,
      "height": 739
     }
    },
@@ -1405,6 +1552,51 @@
     "spec": "my-tutoring-app/qa/drawings/specs/horse"
    },
    "named": "Horse"
+  },
+  {
+   "id": "horse-gallop-drawing",
+   "words": [
+    "gallop",
+    "galloping horse"
+   ],
+   "emoji": [],
+   "subject": "a bay horse galloping, with its mane and tail blown back",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is how a horse runs when it goes as fast as it can",
+    "stand_in": "🐎"
+   },
+   "about": "The fastest way a horse runs. The back feet land, then the front feet, then all four are off the ground at once, folded under the body.",
+   "kind": "animal",
+   "shows": [
+    "how animals move",
+    "fast and slow",
+    "running",
+    "mammals",
+    "farm animals"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It gallops on the spot, and once in each stride all four feet are in the air.",
+   "forms": {
+    "drawing": {
+     "file": "858557e9c06ce650.svg",
+     "width": 810,
+     "height": 525
+    },
+    "moving": {
+     "file": "79d9b5b4947a61d1.svg",
+     "width": 838,
+     "height": 600
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/horse-gallop"
+   },
+   "named": null
   },
   {
    "id": "jam-drawing",
@@ -1977,12 +2169,12 @@
    "moves": "It walks on the spot with short steps.",
    "forms": {
     "drawing": {
-     "file": "8918f236fc68807d.svg",
+     "file": "1e35c88aeace46d0.svg",
      "width": 824,
      "height": 526
     },
     "moving": {
-     "file": "ec3b488b1be5f206.svg",
+     "file": "3aa3d567a9e41b4b.svg",
      "width": 824,
      "height": 527
     }
@@ -2206,13 +2398,13 @@
    "moves": "It walks on the spot, one leg at a time.",
    "forms": {
     "drawing": {
-     "file": "97fd29a9589657ec.svg",
+     "file": "7249106baeb0beb9.svg",
      "width": 794,
      "height": 648
     },
     "moving": {
-     "file": "4a10783245b8b6c5.svg",
-     "width": 801,
+     "file": "a30519b45690e8c8.svg",
+     "width": 795,
      "height": 650
     }
    },
@@ -2220,7 +2412,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sheep"
    },
-   "named": "Domestic sheep"
+   "named": "Black-faced sheep"
   },
   {
    "id": "sock-drawing",
