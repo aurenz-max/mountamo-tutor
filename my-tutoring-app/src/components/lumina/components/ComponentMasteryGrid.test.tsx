@@ -5,7 +5,7 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 const getComponentMastery = vi.fn();
 vi.mock('@/lib/studentAnalyticsAPI', () => ({ analyticsApi: { getComponentMastery: (...a: unknown[]) => getComponentMastery(...a) } }));
 
-import ComponentMasteryGrid, { cellState, cellTally, gridRows } from './ComponentMasteryGrid';
+import ComponentMasteryGrid, { cellState, cellTally, gridRows, mixUps } from './ComponentMasteryGrid';
 
 const CATALOG = { kind: 'letter_sound', title: 'Letter sounds', components: [
   { id: 's/S', label: 's', detail: 's', group: 'Letter group 1' },
@@ -73,4 +73,13 @@ describe('ComponentMasteryGrid', () => {
     await waitFor(() => expect(getComponentMastery).toHaveBeenCalledTimes(2));
     expect(second.container.innerHTML).toBe('');
   });
+});
+
+it('names a mix-up seen twice or more, the most common first', async () => {
+  serve(CATALOG);
+  const components = { 's/S': { attempts: 6, correct: 1, mixed: { a: 2, t: 1, 'name s': 2 } }, 'a/AE': { attempts: 5, correct: 1, mixed: { i: 4 } } };
+  expect(mixUps(CATALOG.components, components)).toEqual(['a with i, 4 times', 's with a, 2 times', 's with its name, 2 times']);
+  getComponentMastery.mockResolvedValue({ kind: 'letter_sound', components });
+  const { container } = render(<ComponentMasteryGrid studentId={7} kind="letter_sound" />);
+  await waitFor(() => expect(container.querySelector('[data-mix-ups]')?.textContent).toBe('Mixed up: a with i, 4 times; s with a, 2 times; s with its name, 2 times.'));
 });

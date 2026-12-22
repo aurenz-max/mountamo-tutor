@@ -35,7 +35,7 @@ def get_service():
 
 def rebuild(attempts):
     """{kind: doc-without-student-id} from attempt dicts, oldest first."""
-    from app.services.component_mastery import clean_component_evidence
+    from app.services.component_mastery import add_mixed, clean_component_evidence
 
     docs = {}
     for attempt in sorted(attempts, key=lambda a: a.get("timestamp") or ""):
@@ -45,6 +45,7 @@ def rebuild(attempts):
             entry = doc["components"].setdefault(row["id"], {"attempts": 0, "correct": 0, "last_at": ts})
             entry["attempts"] += row["attempts"]
             entry["correct"] += row["correct"]
+            add_mixed(entry, row.get("mixed") or {})
             entry["last_at"] = ts
             doc["updated_at"] = ts
     return docs
