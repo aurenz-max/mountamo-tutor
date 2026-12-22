@@ -258,6 +258,49 @@ class CosmosDBService:
         else:
             return await self.create_student_mapping(firebase_uid, email, display_name)
 
+    # A login's other children. Each is a student mapping of its own, kept under the login's `child:` partition, so
+    # `get_student_mapping` never finds one in place of the login's own student, and the ids share one sequence.
+
+    @staticmethod
+    def _children_key(firebase_uid: str) -> str:
+        return f"child:{firebase_uid}"
+
+    async def list_child_mappings(self, firebase_uid: str) -> List[Dict[str, Any]]:
+        """The children added to this login, oldest first. Raises when the database cannot be read."""
+        key = self._children_key(firebase_uid)
+        return sorted(self.student_mappings.query_items(
+            query="SELECT * FROM c WHERE c.firebase_uid = @key AND c.active = true",
+            parameters=[{"name": "@key", "value": key}],
+            partition_key=key,
+        ), key=lambda c: c["student_id"])
+
+    async def get_child_mapping(self, firebase_uid: str, student_id: int) -> Optional[Dict[str, Any]]:
+        """One of this login's children, or None when the student is not theirs."""
+        return next((c for c in await self.list_child_mappings(firebase_uid) if c["student_id"] == student_id), None)
+
+    async def create_child_mapping(self, firebase_uid: str, name: str, play_start: Optional[str]) -> Dict[str, Any]:
+        """Give this login another child, with a new student record."""
+        student_id = await self._generate_unique_numeric_student_id()
+        timestamp = datetime.utcnow().isoformat()
+        return self.student_mappings.create_item(body={
+            "id": str(uuid.uuid4()),
+            "firebase_uid": self._children_key(firebase_uid),
+            "student_id": student_id,
+            "student_uuid": str(uuid.uuid4()),
+            # The container allows one of each email per partition. A child has none, so this only keeps them apart.
+            "email": f"child-{student_id}",
+            "display_name": name,
+            "play_start": play_start,
+            "created_at": timestamp,
+            "updated_at": timestamp,
+            "active": True,
+        })
+
+    async def update_child_mapping(self, child: Dict[str, Any], name: str, play_start: Optional[str]) -> Dict[str, Any]:
+        return self.student_mappings.upsert_item(body={
+            **child, "display_name": name, "play_start": play_start, "updated_at": datetime.utcnow().isoformat(),
+        })
+
     async def _generate_unique_numeric_student_id(self) -> int:
         """Generate a unique numeric student ID for backward compatibility"""
         try:
