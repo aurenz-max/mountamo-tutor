@@ -61,7 +61,7 @@ A picture that fails is checked once more, because the check sometimes misreads 
 1. The activity calls `useActivityPictures(activity, open, all)` (`utils/pictures.ts`) with the open item's words and every item's words, and draws each with `LuminaPicture`. In a lesson on a word's sounds it marks each word `exact`: a cup photo that looks like a drinking glass would teach the wrong first sound, so it is left out.
 2. `POST /api/pictures/find` looks up each word, and its emoji where the word has two meanings. Only an exact word or a listed other name matches. There is no "closest" match, because the picture is often the question.
 3. The files come from `/api/pictures/file/...`. Each name is a hash of its file, so browsers keep them for good.
-4. A word with no picture is made now and kept (`Workshop.order`). The answer says it is being made, and the activity asks again when a later item opens.
+4. A word with no picture is made now and kept (`Workshop.order`). A word we have drawn is not: no photograph is bought for it, unless a lesson is about that very thing and the other pictures in it are photographs. The answer says it is being made, and the activity asks again when a later item opens.
 
 A lesson writer asks before the activity exists: `POST /api/pictures/for-lesson` with the topic. It answers with the few things the topic is about, each with its picture, and waits up to a minute for ones being made. "Excavators at work" gave excavator, bulldozer and dump truck. "Counting to ten" gave none, and the lesson used its usual words.
 
