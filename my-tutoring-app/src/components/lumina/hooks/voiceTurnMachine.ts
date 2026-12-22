@@ -25,6 +25,10 @@
  *   turn opens only at the barge-in bar and an open turn holds only at that bar's hold floor, so the echo of
  *   a tap is never a learner turn and taps every half second never keep one open (agent-canvas: a turn held
  *   27 s while the child shaded parts, and the tutor could not answer until it closed).
+ * - A sound that stays at one loudness for `steadyCloseMs` closes the turn (2026-12-22). A fan or a heater that starts
+ *   after calibration sits above the hold floor for good, and the floor is only learned between turns, so the turn
+ *   stayed open and the tutor never got to answer. Speech rises and falls with every syllable. The close event
+ *   carries that loudness so the caller can raise the bar over it.
  * - A turn closes after `silenceCloseMs` below the hold floor. Turns with less
  *   than `minVoiceMs` of VOICED audio are flagged `belowMinVoice` — the activity
  *   brackets were already sent, but consumers should not anchor attempts on them.
@@ -60,6 +64,8 @@ export interface VoiceTurnConfig {
   hysteresisHoldRatio: number;
   /** Continuous ms below the hold floor that closes the turn. */
   silenceCloseMs: number;
+  /** Continuous ms at one loudness (`STEADY_RATIO`) that closes the turn. Longer than a child holds "sss". */
+  steadyCloseMs: number;
   /** Turns with less than this much VOICED audio are flagged belowMinVoice. */
   minVoiceMs: number;
   /**
@@ -79,6 +85,9 @@ export interface VoiceTurnConfig {
   bargeInCommitMs: number;
 }
 
+/** Loudest over quietest frame in a stretch that counts as one steady sound. */
+const STEADY_RATIO = 1.8;
+
 export const DEFAULT_VOICE_TURN_CONFIG: VoiceTurnConfig = {
   // Three 85.3 ms capture frames (256 ms): the third frame over the bar opens.
   bargeInCommitMs: 250,
@@ -86,6 +95,7 @@ export const DEFAULT_VOICE_TURN_CONFIG: VoiceTurnConfig = {
   bargeInMultiplier: 2,
   hysteresisHoldRatio: 0.6,
   silenceCloseMs: 500,
+  steadyCloseMs: 3000,
   // Two capture frames of speech. Unchanged since the bench tuned it in runs
   // 3–4 — what changed is that `voicedMs` now measures what this always meant.
   minVoiceMs: 120,
@@ -103,6 +113,8 @@ export interface VoiceTurnState {
   duringTutorAudio: boolean;
   /** The bar this turn opened at; hysteresis holds relative to it. */
   openBar: number;
+  /** The current stretch of steady sound: when it began, its quietest and its loudest frame. */
+  steady?: { since: number; min: number; max: number };
 }
 
 export const IDLE_VOICE_TURN: VoiceTurnState = {
@@ -144,6 +156,8 @@ export type VoiceTurnEvent =
       peak: number;
       duringTutorAudio: boolean;
       belowMinVoice: boolean;
+      /** Closed on a steady sound of this level (RMS), not on silence. */
+      steadyLevel?: number;
     };
 
 export interface VoiceTurnStep {
@@ -231,9 +245,17 @@ export function stepVoiceTurn(
   const overOutput = tutorAudible || !!frame.appAudible;
   const holdFloor = (overOutput ? Math.max(state.openBar, echoBar) : state.openBar) * config.hysteresisHoldRatio;
   if (level >= holdFloor) {
+    const last = state.steady;
+    const min = Math.min(last?.min ?? level, level);
+    const max = Math.max(last?.max ?? level, level);
+    const steady = last && max <= min * STEADY_RATIO ? { since: last.since, min, max } : { since: now, min: level, max: level };
+    if (now - steady.since >= config.steadyCloseMs) {
+      return { state: IDLE_VOICE_TURN, event: { ...buildClose({ ...state, lastAboveAt: now }, config), steadyLevel: (min + max) / 2 } };
+    }
     return {
       state: {
         ...state,
+        steady,
         lastAboveAt: now,
         peak: Math.max(state.peak, level),
       },
@@ -245,7 +267,7 @@ export function stepVoiceTurn(
     return { state: IDLE_VOICE_TURN, event: buildClose(state, config) };
   }
 
-  return { state, event: null };
+  return { state: state.steady ? { ...state, steady: undefined } : state, event: null };
 }
 
 export interface VoiceTurnCloseStep {

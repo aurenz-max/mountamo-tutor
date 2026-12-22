@@ -18,7 +18,7 @@ import re
 import threading
 from itertools import zip_longest
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +46,15 @@ def write_whole(path: Path, value: Any) -> None:
     beside = path.with_suffix(".tmp")
     beside.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     beside.replace(path)
+
+
+def read_index(folder: Path) -> Dict[str, Any]:
+    path = folder / "index.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"pictures": []}
+
+
+# Held while an index is read, changed and written, so two that change it together lose nothing.
+index_lock = threading.Lock()
 
 
 def called_by(picture: Dict[str, Any], word: str) -> bool:
@@ -137,6 +146,10 @@ class PictureLibrary:
         """Only files on the lists are served, so a made-up name cannot reach another folder."""
         self._load()
         return self._files.get(name)
+
+    def file_names(self) -> Set[str]:
+        self._load()
+        return set(self._files)
 
     # ── What is remembered: times shown, words nobody could draw, money spent. Never who asked. ──
 

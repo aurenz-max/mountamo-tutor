@@ -585,6 +585,53 @@
    "named": "Cone"
   },
   {
+   "id": "cow-drawing",
+   "words": [
+    "cow"
+   ],
+   "emoji": [
+    "🐄",
+    "🐮"
+   ],
+   "subject": "a black and white dairy cow with a pink udder, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it gives milk, and it says moo",
+    "stand_in": "🐄"
+   },
+   "about": "A Holstein dairy cow, 1.45 m at the withers, with split hooves and a tuft at the end of its tail.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "where milk comes from",
+    "how animals move"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, one leg at a time: left back, left front, right back, right front.",
+   "forms": {
+    "drawing": {
+     "file": "b8ab45f9d5d8d3a2.svg",
+     "width": 854,
+     "height": 598
+    },
+    "moving": {
+     "file": "dcc60acdb0a48d0e.svg",
+     "width": 874,
+     "height": 600
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cow"
+   },
+   "named": "Cow"
+  },
+  {
    "id": "crane-truck-drawing",
    "words": [
     "crane",
@@ -1266,6 +1313,53 @@
    "named": "Straw sun hat"
   },
   {
+   "id": "hen-drawing",
+   "words": [
+    "hen",
+    "chicken"
+   ],
+   "emoji": [
+    "🐔"
+   ],
+   "subject": "a red-brown hen with a small red comb and a short dark tail, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it lays eggs, and it says cluck",
+    "stand_in": "🐔"
+   },
+   "about": "A Rhode Island Red hen with a comb, wattles, a folded wing and three toes forward and one back.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "birds",
+    "two legs",
+    "where eggs come from",
+    "how animals move"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot. Its head holds still while the body catches up, then darts forward, twice in each stride.",
+   "forms": {
+    "drawing": {
+     "file": "02b4f0629762a1d6.svg",
+     "width": 554,
+     "height": 712
+    },
+    "moving": {
+     "file": "97e9ef0254506dbd.svg",
+     "width": 636,
+     "height": 717
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hen"
+   },
+   "named": "Chicken"
+  },
+  {
    "id": "horse-drawing",
    "words": [
     "horse"
@@ -1853,6 +1947,53 @@
    "named": "Ballpoint pen"
   },
   {
+   "id": "pig-drawing",
+   "words": [
+    "pig"
+   ],
+   "emoji": [
+    "🐖",
+    "🐷"
+   ],
+   "subject": "a pink farm pig with a flat snout and a curly tail, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has a flat snout and a curly tail, and it says oink",
+    "stand_in": "🐖"
+   },
+   "about": "A Large White pig with standing ears, short legs and split hooves.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "snout",
+    "how animals move"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot with short steps.",
+   "forms": {
+    "drawing": {
+     "file": "8918f236fc68807d.svg",
+     "width": 824,
+     "height": 526
+    },
+    "moving": {
+     "file": "ec3b488b1be5f206.svg",
+     "width": 824,
+     "height": 527
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pig"
+   },
+   "named": "Pig"
+  },
+  {
    "id": "pot-drawing",
    "words": [
     "pot",
@@ -2034,6 +2175,52 @@
     "spec": "my-tutoring-app/qa/drawings/specs/school-bus"
    },
    "named": "School bus"
+  },
+  {
+   "id": "sheep-drawing",
+   "words": [
+    "sheep"
+   ],
+   "emoji": [
+    "🐑"
+   ],
+   "subject": "a woolly sheep with a black face and black legs, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has a thick woolly coat, and it says baa",
+    "stand_in": "🐑"
+   },
+   "about": "A Suffolk sheep in full wool. Its face and legs have short black hair and no wool.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "where wool comes from",
+    "how animals move"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, one leg at a time.",
+   "forms": {
+    "drawing": {
+     "file": "97fd29a9589657ec.svg",
+     "width": 794,
+     "height": 648
+    },
+    "moving": {
+     "file": "4a10783245b8b6c5.svg",
+     "width": 801,
+     "height": 650
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sheep"
+   },
+   "named": "Domestic sheep"
   },
   {
    "id": "sock-drawing",

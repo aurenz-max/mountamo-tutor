@@ -80,6 +80,11 @@ Look at it at five or six moments, not only at the start: a piece in the wrong o
 task). `node scripts/drawing-scene.mjs <id>` writes `qa/drawings/previews/<id>.html`. The first, `load-the-truck`, is a trial:
 the child holds Dig, counts the scoops, and drives the truck away. It is not in the library or any lesson.
 
+## What to draw next
+
+`node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.
+The list is `qa/drawings/words.json`. A drawing also has to be called by its own word when it is named blind, or sound lessons skip it.
+
 ## Limits
 
 An SVG may hold only its own shapes (no script, link or picture) and at most 220 KB zipped, or 700 KB when it moves. The kit suits built and turned
@@ -88,7 +93,8 @@ things. Do not force an animal out of boxes; use the method below.
 ## Animals
 
 `kit/flesh.mjs` builds the body and `kit/living.mjs` draws it, under the same light. Copy `specs/horse` (legs, hair), `specs/eagle`
-(feathers) or `specs/trout` (skin pattern, fins). `model.mjs` exports one `creature`; the commands and checks above stay the same.
+(feathers), `specs/hen` (feathers laid on a body), `specs/sheep` (wool) or `specs/trout` (skin pattern, fins). `kit/legs.mjs` gives any
+hoofed animal its four legs and its walk from a few joints and bone lengths. `model.mjs` exports one `creature`; the commands and checks above stay the same.
 
 - **Bones first.** Look up the real joint heights and lengths, in metres. `tube` lays flesh along a bone, with a height and a width at
   each station; add a tube for each muscle that shows. Tubes melt together over `k`, so a leg that swings stays joined.
