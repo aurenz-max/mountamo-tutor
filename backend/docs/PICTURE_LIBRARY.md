@@ -75,7 +75,7 @@ What is never made: people, feelings, actions, brands and characters, anything f
 
 ## Drawings
 
-`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
+`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. Animals are built from bones and muscles instead of solid pieces, and a moving one is redrawn at every moment. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
 
 ## Cost
 

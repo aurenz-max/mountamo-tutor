@@ -239,6 +239,54 @@
    }
   },
   {
+   "id": "eagle-drawing",
+   "words": [
+    "eagle",
+    "bald eagle",
+    "bird"
+   ],
+   "emoji": [
+    "🦅"
+   ],
+   "subject": "a bald eagle with a white head and tail and a hooked yellow beak, flying",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has feathers and wings and flies high in the sky",
+    "stand_in": "🦅"
+   },
+   "about": "A grown bald eagle, about 2.1 m across the wings, with spread feathers like fingers at each wing tip.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "wings and feathers",
+    "flying",
+    "how animals move",
+    "letter E"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It flaps, slowed to about a third of real speed: the wings push down spread wide and fold on the way up.",
+   "forms": {
+    "drawing": {
+     "file": "0dda091d921eed26.svg",
+     "width": 590,
+     "height": 525
+    },
+    "moving": {
+     "file": "26381982588bd20c.svg",
+     "width": 823,
+     "height": 783
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/eagle"
+   },
+   "named": "Bald eagle"
+  },
+  {
    "id": "excavator-drawing",
    "words": [
     "excavator",
@@ -332,6 +380,53 @@
    }
   },
   {
+   "id": "horse-drawing",
+   "words": [
+    "horse"
+   ],
+   "emoji": [
+    "🐎",
+    "🐴"
+   ],
+   "subject": "a bay horse with black legs, mane and tail, one white sock, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "you can ride it, and it says neigh",
+    "stand_in": "🐎"
+   },
+   "about": "A grown riding horse, 1.6 m at the withers. It walks by moving one leg at a time: left back, left front, right back, right front.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "how animals move",
+    "letter H"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot with a real four-beat walk, and its head nods with each front step.",
+   "forms": {
+    "drawing": {
+     "file": "2d7261f77bf1caed.svg",
+     "width": 821,
+     "height": 732
+    },
+    "moving": {
+     "file": "51daa13c6dc7561b.svg",
+     "width": 833,
+     "height": 739
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/horse"
+   },
+   "named": "Horse"
+  },
+  {
    "id": "locomotive-drawing",
    "words": [
     "locomotive",
@@ -420,6 +515,54 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/stop-sign"
    }
+  },
+  {
+   "id": "trout-drawing",
+   "words": [
+    "trout",
+    "rainbow trout",
+    "fish"
+   ],
+   "emoji": [
+    "🐟"
+   ],
+   "subject": "a rainbow trout with a pink stripe and black spots, swimming",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has fins and breathes under the water",
+    "stand_in": "🐟"
+   },
+   "about": "A rainbow trout with eight fins, a gill cover and a spotted back.",
+   "kind": "animal",
+   "shows": [
+    "fins and gills",
+    "river animals",
+    "swimming",
+    "how animals move",
+    "letter T"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It swims: a wave runs down its body and grows toward the tail.",
+   "forms": {
+    "drawing": {
+     "file": "0df9fa238009b128.svg",
+     "width": 992,
+     "height": 316
+    },
+    "moving": {
+     "file": "2116fc92c883b4d4.svg",
+     "width": 997,
+     "height": 319
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/trout"
+   },
+   "named": "Rainbow trout"
   }
  ]
 }
