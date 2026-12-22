@@ -1,0 +1,405 @@
+{
+ "id": "letter-sounds-ipn",
+ "title": "Sounds of i, p and n",
+ "request": {
+  "topic": "Letter sounds: i, p, n",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Say the sound that each of the letters i, p, n makes."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the sound each of three letters makes. The child already knows their names.",
+  "Problems 1 to 3 tell the sound with a picture that starts with it, and the child listens for the shell that makes it. Problem 4 asks for the sound of a letter, with its name as one of the shells. Problem 5 asks for the letter of a sound.",
+  "A sound that can be held is written held; a stop is written in slashes, which the tutor voice reads as the bare sound."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "i",
+    "shells": [
+     "p",
+     "n",
+     "i"
+    ],
+    "key": {
+     "word": "insect",
+     "emoji": "🐜"
+    },
+    "told": true,
+    "place": "snow",
+    "friend": "dog"
+   },
+   "ask": "This letter says iii, like insect. Bring the shell that says iii.",
+   "goal": "The shell that says iii is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "p",
+    "shells": [
+     "i",
+     "p",
+     "n"
+    ],
+    "key": {
+     "word": "pig",
+     "emoji": "🐷"
+    },
+    "told": true,
+    "place": "snow",
+    "friend": "dog"
+   },
+   "ask": "This one says /p/, like pig. Which shell says it?",
+   "goal": "The shell that says /p/ is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "n",
+    "shells": [
+     "i",
+     "p",
+     "n"
+    ],
+    "key": {
+     "word": "nose",
+     "emoji": "👃"
+    },
+    "told": true,
+    "place": "snow",
+    "friend": "dog"
+   },
+   "ask": "Listen for nnn, like nose. Which shell makes it?",
+   "goal": "The shell that says nnn is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "i",
+    "shells": [
+     {
+      "name": "i"
+     },
+     "n",
+     "i"
+    ],
+    "place": "snow",
+    "friend": "dog"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says iii is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the letter's name, or does not know",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "insect",
+       "emoji": "🐜"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "insect",
+       "emoji": "🐜"
+      },
+      "shells": [
+       "n",
+       "i"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "sound",
+    "target": "p",
+    "cards": [
+     "i",
+     "p",
+     "n"
+    ],
+    "place": "snow",
+    "friend": "dog"
+   },
+   "ask": "Which letter says /p/, like pig? Hop to it.",
+   "goal": "The friend stands at the sign with p.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps a letter with another sound",
+     "says": "Here is the letter that makes it. Find one that is the same.",
+     "params": {
+      "show": "p"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "i",
+       "p"
+      ],
+      "show": "p"
+     },
+     "ask": "Here is the letter. Hop to the same one.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a letter makes a sound",
+  "summary": "Letter sounds, one small set: the child hears the sounds of i, p, n with a picture for each, finds the letter for a sound, and says the sound of a letter."
+ }
+}

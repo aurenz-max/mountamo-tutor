@@ -1,0 +1,350 @@
+{
+ "id": "letter-names-rgo",
+ "title": "Meet R, G and O",
+ "request": {
+  "topic": "Letter names: R, G and O",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Name the capital letters R, G and O: match each one, find one when its name is said, then say one."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the names of three capital letters. The hands are already known (tap a sign; drag to one place).",
+  "Problems 1 to 3 meet one letter each with its card beside the friend, so nothing has to be remembered yet. Problem 4 asks for a name out loud, or the shell that says it. Problem 5 says a name and shows no card. A play day shows the first four, then the last four after an easy time.",
+  "A tap on a shell only plays it; only a drag chooses, so a child who listens to all three has not guessed."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "R",
+    "cards": [
+     "G",
+     "O",
+     "R"
+    ],
+    "show": "R",
+    "place": "park",
+    "friend": "cat"
+   },
+   "ask": "This is R. Hop to another R.",
+   "goal": "The friend stands at the sign with R.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "G",
+    "cards": [
+     "R",
+     "G",
+     "O"
+    ],
+    "show": "G",
+    "place": "park",
+    "friend": "cat"
+   },
+   "ask": "Now meet G. Where is another G?",
+   "goal": "The friend stands at the sign with G.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "O",
+    "cards": [
+     "R",
+     "G",
+     "O"
+    ],
+    "show": "O",
+    "place": "park",
+    "friend": "cat"
+   },
+   "ask": "This one is O. Can you find O?",
+   "goal": "The friend stands at the sign with O.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "R",
+    "shells": [
+     "g",
+     "o",
+     "r"
+    ],
+    "place": "park",
+    "friend": "cat"
+   },
+   "ask": "What is this letter called? Say it, or bring its shell.",
+   "goal": "The shell that says the name of R is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name",
+     "says": "Here is the alphabet song, up to our letter. Sing along and stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing up to the letter did not help",
+     "says": "Now there are only two shells. Tap each one and listen.",
+     "params": {
+      "shells": [
+       "o",
+       "r"
+      ]
+     },
+     "ask": "Which shell says the name of this letter?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "G",
+    "cards": [
+     "G",
+     "R",
+     "O"
+    ],
+    "place": "park",
+    "friend": "cat"
+   },
+   "ask": "No card this time! Hop to G.",
+   "goal": "The friend stands at the sign with G.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "G"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "G",
+       "R"
+      ],
+      "show": "G"
+     },
+     "ask": "Here is G. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a letter has a name",
+  "summary": "Letter names, one small set: the child meets the capital letters R, G and O, says the name of one, and finds one when the tutor says its name."
+ }
+}

@@ -192,6 +192,10 @@ each bar item hold, is each problem a fair stretch for the youngest grade served
 the screen does not give, aim, waiting, recovery from a wrong try), and what one change would help most. It returns a
 verdict (`ready | heal | reject`), a fit (`right | hard | too-hard`) and notes; record them with `--judge`.
 
+For a ladder of small canvases, give the judge the list of what each canvas needs (`LITERACY_NEEDS` in
+`service/manifest/preschool-play/literacySteps.ts`) and ask one more thing: does any problem ask for two new things at
+once, or for something no listed canvas taught? A yes is a split or a missing step, not a reworded ask.
+
 When the fit is `hard` or `too-hard` and the canvas is otherwise sound, the usual heal is in the spec, not the
 program: raise `serves.grades`, shorten the ask, or split a many-step problem in two.
 

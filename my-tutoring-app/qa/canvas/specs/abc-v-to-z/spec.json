@@ -1,0 +1,521 @@
+{
+ "id": "abc-v-to-z",
+ "title": "ABC Bug: V to Z",
+ "request": {
+  "topic": "The alphabet in order: V to Z",
+  "grade": "kindergarten",
+  "objective": "Say which letter comes next, from V to Z."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/alphabet-bug.tsx",
+ "polish": [
+  "One new idea: this short run of the alphabet, in order.",
+  "Problems 1 to 3 ask what comes next at the end of the run, the way the song goes. Then a letter falls out of the middle.",
+  "Help hangs the whole alphabet above the bug to sing along."
+ ],
+ "problems": [
+  {
+   "params": {
+    "letters": [
+     "S",
+     "T",
+     "U",
+     "V"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "Y",
+     "Q",
+     "V"
+    ]
+   },
+   "ask": "Sing the letters on the bug. What comes next?",
+   "goal": "V is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "params": {
+      "song": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the whole alphabet to sing.",
+     "params": {
+      "song": true,
+      "choices": [
+       "V",
+       "Y"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "T",
+     "U",
+     "V",
+     "W"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "R",
+     "W",
+     "Z"
+    ]
+   },
+   "ask": "What letter comes next here?",
+   "goal": "W is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "params": {
+      "song": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the whole alphabet to sing.",
+     "params": {
+      "song": true,
+      "choices": [
+       "Z",
+       "W"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "gaps": [
+     3
+    ],
+    "choices": [
+     "Z",
+     "C",
+     "U"
+    ]
+   },
+   "ask": "Sing along. What is the last letter?",
+   "goal": "Z is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "params": {
+      "song": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the whole alphabet to sing.",
+     "params": {
+      "song": true,
+      "choices": [
+       "Z",
+       "C"
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-3"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "V",
+     "W",
+     "X",
+     "Y",
+     "Z"
+    ],
+    "gaps": [
+     2
+    ],
+    "choices": [
+     "A",
+     "S",
+     "X"
+    ]
+   },
+   "ask": "One letter fell off! Which one?",
+   "goal": "X is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-0",
+     "to": "#gap-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "params": {
+      "song": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the whole alphabet to sing.",
+     "params": {
+      "song": true,
+      "choices": [
+       "A",
+       "X"
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "letters": [
+     "U",
+     "V",
+     "W",
+     "X",
+     "Y"
+    ],
+    "gaps": [
+     1
+    ],
+    "choices": [
+     "L",
+     "V",
+     "Q"
+    ]
+   },
+   "ask": "Which letter is missing now?",
+   "goal": "V is back on the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#gap-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#gap-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses or does not know",
+     "says": "Here is the whole alphabet. Sing from the start, and stop at the empty place.",
+     "params": {
+      "song": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing along did not help",
+     "says": "Two letters now, and the whole alphabet to sing.",
+     "params": {
+      "song": true,
+      "choices": [
+       "V",
+       "Q"
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#card-0",
+       "to": "#gap-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#card-1",
+       "to": "#gap-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "order"
+  ],
+  "mechanism": "letters come in one fixed order",
+  "summary": "ABC order, one short run: the child fills in or says the missing letter from V to Z."
+ }
+}

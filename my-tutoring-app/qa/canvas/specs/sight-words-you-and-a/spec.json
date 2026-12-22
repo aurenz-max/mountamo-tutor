@@ -1,0 +1,351 @@
+{
+ "id": "sight-words-you-and-a",
+ "title": "Words I Know: you, and, a",
+ "request": {
+  "topic": "Sight words: you, and, a",
+  "grade": "kindergarten",
+  "objective": "Read the common words you, and, a at a glance."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: three common words, known as whole words. Problems 1 to 3 meet one word each with its card. Problem 4 asks the child to read one. Problem 5 takes the card away."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "you",
+    "cards": [
+     "and",
+     "a",
+     "you"
+    ],
+    "show": "you",
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "This word is \"you\". Hop to the same word.",
+   "goal": "The friend stands at the sign with you.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "and",
+    "cards": [
+     "you",
+     "and",
+     "a"
+    ],
+    "show": "and",
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "Here is the word \"and\". Where is another one?",
+   "goal": "The friend stands at the sign with and.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "a",
+    "cards": [
+     "you",
+     "and",
+     "a"
+    ],
+    "show": "a",
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "This one says \"a\". Can you find it?",
+   "goal": "The friend stands at the sign with a.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "word",
+    "target": "you",
+    "shells": [
+     "and",
+     "a",
+     "you"
+    ],
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "Read this word out loud, or bring its shell.",
+   "goal": "The shell that says you is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the word",
+     "says": "Look, a sentence with a gap! Our word fits the gap.",
+     "params": {
+      "line": [
+       "I like",
+       "_",
+       "❤️"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sentence did not help",
+     "says": "Two shells now. Tap them both and listen.",
+     "params": {
+      "shells": [
+       "you",
+       "and"
+      ]
+     },
+     "ask": "Which shell says this word?",
+     "demand": {
+      "support": "none",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-1"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "word",
+    "target": "and",
+    "cards": [
+     "and",
+     "a",
+     "you"
+    ],
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "No card this time! Hop to the word \"and\".",
+   "goal": "The friend stands at the sign with and.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another word",
+     "says": "Here is the word on the card. Look at its first letter.",
+     "params": {
+      "show": "and"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "and",
+       "you"
+      ],
+      "show": "and"
+     },
+     "ask": "Hop to the word that is the same as the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a common word is known at a glance",
+  "summary": "Sight words, one small set: the child meets the words you, and, a, finds one when it is said, and reads one aloud."
+ }
+}

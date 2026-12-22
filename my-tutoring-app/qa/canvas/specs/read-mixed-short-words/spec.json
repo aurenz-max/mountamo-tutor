@@ -1,0 +1,613 @@
+{
+ "id": "read-mixed-short-words",
+ "title": "Read Every Letter",
+ "request": {
+  "topic": "Reading short words, vowels mixed",
+  "grade": "kindergarten",
+  "objective": "Read three-letter words where one letter makes the difference."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/read-the-tag.tsx",
+ "polish": [
+  "One new idea: the vowel changes from word to word, so the middle letter has to be read. Each vowel was read on its own first.",
+  "Every wrong picture is one letter away from the word."
+ ],
+ "problems": [
+  {
+   "params": {
+    "text": "cup",
+    "pics": [
+     {
+      "id": "cap",
+      "art": [
+       "🧢"
+      ]
+     },
+     {
+      "id": "bus",
+      "art": [
+       "🚌"
+      ]
+     },
+     {
+      "id": "cup",
+      "art": [
+       "🥤"
+      ]
+     }
+    ],
+    "place": "kitchen"
+   },
+   "ask": "Read the tag. Watch the middle letter.",
+   "goal": "The tag is on the picture of the cup.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "dots": "letters"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "dots": "letters",
+      "pics": [
+       {
+        "id": "cup",
+        "art": [
+         "🥤"
+        ]
+       },
+       {
+        "id": "cap",
+        "art": [
+         "🧢"
+        ]
+       }
+      ]
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "pen",
+    "pics": [
+     {
+      "id": "pan",
+      "art": [
+       "🍳"
+      ]
+     },
+     {
+      "id": "pen",
+      "art": [
+       "🖊️"
+      ]
+     },
+     {
+      "id": "pin",
+      "art": [
+       "📌"
+      ]
+     }
+    ],
+    "place": "room"
+   },
+   "ask": "What does this tag say?",
+   "goal": "The tag is on the picture of the pen.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "dots": "letters"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "dots": "letters",
+      "pics": [
+       {
+        "id": "pin",
+        "art": [
+         "📌"
+        ]
+       },
+       {
+        "id": "pen",
+        "art": [
+         "🖊️"
+        ]
+       }
+      ]
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "bug",
+    "pics": [
+     {
+      "id": "bug",
+      "art": [
+       "🐛"
+      ]
+     },
+     {
+      "id": "bag",
+      "art": [
+       "👜"
+      ]
+     },
+     {
+      "id": "bus",
+      "art": [
+       "🚌"
+      ]
+     }
+    ],
+    "place": "bedroom"
+   },
+   "ask": "Read this one. Where does it go?",
+   "goal": "The tag is on the picture of the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "dots": "letters"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "dots": "letters",
+      "pics": [
+       {
+        "id": "bug",
+        "art": [
+         "🐛"
+        ]
+       },
+       {
+        "id": "bag",
+        "art": [
+         "👜"
+        ]
+       }
+      ]
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "net",
+    "pics": [
+     {
+      "id": "nut",
+      "art": [
+       "🥜"
+      ]
+     },
+     {
+      "id": "jet",
+      "art": [
+       "✈️"
+      ]
+     },
+     {
+      "id": "net",
+      "art": [
+       "🥅"
+      ]
+     }
+    ],
+    "place": "kitchen"
+   },
+   "ask": "Look at every letter. What does it say?",
+   "goal": "The tag is on the picture of the net.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "dots": "letters"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "dots": "letters",
+      "pics": [
+       {
+        "id": "nut",
+        "art": [
+         "🥜"
+        ]
+       },
+       {
+        "id": "net",
+        "art": [
+         "🥅"
+        ]
+       }
+      ]
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "cap",
+    "pics": [
+     {
+      "id": "cat",
+      "art": [
+       "🐱"
+      ]
+     },
+     {
+      "id": "cap",
+      "art": [
+       "🧢"
+      ]
+     },
+     {
+      "id": "cup",
+      "art": [
+       "🥤"
+      ]
+     }
+    ],
+    "place": "room"
+   },
+   "ask": "One more. Read it all the way to the end.",
+   "goal": "The tag is on the picture of the cap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "dots": "letters"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "dots": "letters",
+      "pics": [
+       {
+        "id": "cap",
+        "art": [
+         "🧢"
+        ]
+       },
+       {
+        "id": "cup",
+        "art": [
+         "🥤"
+        ]
+       }
+      ]
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "one letter changes the word",
+  "summary": "Reading short words with mixed vowels: the child reads a word when the other pictures are one letter away (cup, cap, cat)."
+ }
+}

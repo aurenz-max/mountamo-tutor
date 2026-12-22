@@ -1,0 +1,404 @@
+{
+ "id": "letter-sounds-ulf",
+ "title": "Sounds of u, l and f",
+ "request": {
+  "topic": "Letter sounds: u, l, f",
+  "grade": "kindergarten",
+  "objective": "Say the sound that each of the letters u, l, f makes."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the sound each of three letters makes. The child already knows their names.",
+  "Problems 1 to 3 tell the sound with a picture that starts with it, and the child listens for the shell that makes it. Problem 4 asks for the sound of a letter, with its name as one of the shells. Problem 5 asks for the letter of a sound.",
+  "A sound that can be held is written held; a stop is written in slashes, which the tutor voice reads as the bare sound."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "u",
+    "shells": [
+     "l",
+     "f",
+     "u"
+    ],
+    "key": {
+     "word": "umbrella",
+     "emoji": "☂️"
+    },
+    "told": true,
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "This letter says uuu, like umbrella. Bring the shell that says uuu.",
+   "goal": "The shell that says uuu is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "l",
+    "shells": [
+     "u",
+     "l",
+     "f"
+    ],
+    "key": {
+     "word": "leaf",
+     "emoji": "🍃"
+    },
+    "told": true,
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "This one says lll, like leaf. Which shell says it?",
+   "goal": "The shell that says lll is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "f",
+    "shells": [
+     "u",
+     "l",
+     "f"
+    ],
+    "key": {
+     "word": "fish",
+     "emoji": "🐟"
+    },
+    "told": true,
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "Listen for fff, like fish. Which shell makes it?",
+   "goal": "The shell that says fff is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "sound",
+    "target": "u",
+    "shells": [
+     "f",
+     "u",
+     {
+      "name": "u"
+     }
+    ],
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "What sound does this letter make? Say it, or bring its shell.",
+   "goal": "The shell that says uuu is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the letter's name, or does not know",
+     "says": "Here is its picture. Tap it, and listen to how the word starts.",
+     "params": {
+      "key": {
+       "word": "umbrella",
+       "emoji": "☂️"
+      }
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the picture did not help",
+     "says": "Two shells now. Tap the picture, then each shell.",
+     "params": {
+      "key": {
+       "word": "umbrella",
+       "emoji": "☂️"
+      },
+      "shells": [
+       "f",
+       "u"
+      ]
+     },
+     "ask": "Which shell makes the sound this picture starts with?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "sound",
+    "target": "l",
+    "cards": [
+     "l",
+     "f",
+     "u"
+    ],
+    "place": "bedroom",
+    "friend": "frog"
+   },
+   "ask": "Which letter says lll, like leaf? Hop to it.",
+   "goal": "The friend stands at the sign with l.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps a letter with another sound",
+     "says": "Here is the letter that makes it. Find one that is the same.",
+     "params": {
+      "show": "l"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "l",
+       "u"
+      ],
+      "show": "l"
+     },
+     "ask": "Here is the letter. Hop to the same one.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a letter makes a sound",
+  "summary": "Letter sounds, one small set: the child hears the sounds of u, l, f with a picture for each, finds the letter for a sound, and says the sound of a letter."
+ }
+}

@@ -1,0 +1,1426 @@
+{
+ "id": "read-mixed-short-words",
+ "title": "Read Every Letter",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "one letter changes the word",
+  "summary": "Reading short words with mixed vowels: the child reads a word when the other pictures are one letter away (cup, cap, cat)."
+ },
+ "request": {
+  "topic": "Reading short words, vowels mixed",
+  "grade": "kindergarten",
+  "objective": "Read three-letter words where one letter makes the difference."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Read the Tag: a printed word (or a few words) on a gift tag, and three pictures. The child reads the tag and ties it to\n  // its picture, or reads it out loud. Nothing says a picture's name, so the print is the only clue.\n  // params.text: what the tag says. params.pics: 3 of { id, art: ['🐱'] | ['🐱', '📦'], how: 'on' | 'in' | 'and' }; id is what\n  // the picture shows, in the tag's own words. params.wrong: [{ says, because }] for a tag of several words.\n  // params.dots: a help. 'letters': a tap on each letter says its sound. 'words': a tap on a word says it.\n  // params.book: true draws the pictures as pages of a little book. params.page: its page number.\n  const W = 680, H = 450, text = String(params.text || 'cat'), one = !/\\s/.test(text);\n  const pics = (Array.isArray(params.pics) && params.pics.length ? params.pics : [{ id: 'cat', art: ['🐱'] }, { id: 'hat', art: ['🎩'] }, { id: 'cup', art: ['🥤'] }]).slice(0, 3);\n  const [on, setOn] = useState(null), [drag, setDrag] = useState(null), [tap, setTap] = useState({ id: null, n: 0 });\n  const svgRef = useRef(null), plain = s => String(s).toLowerCase().replace(/[^a-z ]/g, '');\n  useEffect(() => { if (one) lumina.answer({ read: plain(text) }); else lumina.answer(plain(text), params.wrong || []); }, []);\n  useEffect(() => { lumina.goal(on !== null && plain(pics[on].id) === plain(text)); lumina.scene({ tagSays: text, pictures: pics.map(p => p.id), tagIsOn: on === null ? 'no picture yet' : pics[on].id, ...(params.dots ? { dots: `a tap says each ${params.dots === 'words' ? 'word' : 'sound'}` } : {}) }); }, [on]);\n  const px = i => 340 + (i - (pics.length - 1) / 2) * 214, PY = 132;\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = e => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };\n  const move = e => { if (!drag || e.pointerId !== drag.id) return; const p = point(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); };\n  const up = e => {\n    if (!drag || e.pointerId !== drag.id) return;\n    const p = point(e), d = drag; setDrag(null);\n    if (Math.abs(p.x - d.x0) + Math.abs(p.y - d.y0) < 14) { if (params.dots && on === null) { const i = spots.findIndex(b => Math.abs(p.x - home.x - 14 - b.c) < b.w / 2 + 8 && (!long || Math.abs(p.y - home.y - b.y - 8) < 34)); if (i >= 0) sayBit(i); } return; }\n    let best = null; pics.forEach((_, i) => { if (Math.abs(p.x - px(i)) < 112 && p.y < 276) best = i; });\n    setOn(best); if (best !== null) { playSound('pop'); setTap(t => ({ id: 'pic-' + best, n: t.n + 1 })); }\n  };\n  const bits = one ? text.split('') : text.split(/\\s+/), long = !one && text.length > 18;\n  // A long sentence is printed on two lines, so the print stays big enough to read.\n  const cut = long ? bits.reduce((best, _, i) => { const gap = k => Math.abs(bits.slice(0, k).join(' ').length - bits.slice(k).join(' ').length); return i && gap(i) < gap(best) ? i : best; }, 1) : bits.length;\n  const lines = long ? [bits.slice(0, cut), bits.slice(cut)] : [bits], longest = Math.max(...lines.map(l => l.join(' ').length));\n  const size = one ? Math.min(92, 330 / Math.max(3, bits.length)) : Math.min(46, 640 / longest), half = long ? 74 : 58;\n  const wide = one ? Math.max(210, bits.length * size * 0.8 + 90) : Math.min(600, longest * size * 0.56 + 110);\n  const adv = one ? size * 0.8 : 0, spots = one ? bits.map((_, i) => ({ c: (i - (bits.length - 1) / 2) * adv, w: adv, y: 0 })) : lines.flatMap((line, k) => { const w = line.map(b => b.length * size * 0.55), gap = size * 0.34, total = w.reduce((a, b) => a + b, 0) + gap * (w.length - 1); let x = -total / 2; return w.map(v => { const c = x + v / 2; x += v + gap; return { c, w: v, y: long ? (k ? 30 : -38) : 0 }; }); });\n  const sayBit = i => { setTap(t => ({ id: 'dot-' + i, n: t.n + 1 })); lumina.say(one ? { sound: bits[i].toLowerCase() } : bits[i].replace(/[^A-Za-z]/g, '')); };\n  const picture = p => { const a = p.art || ['❓'], T = (e, x, y, s) => <text x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</text>;\n    if (a.length === 1) return T(a[0], 0, 0, 112);\n    if (p.how === 'on') return <>{T(a[1], 0, 38, 82)}{T(a[0], 0, -36, 72)}</>;\n    if (p.how === 'in') return <>{T(a[0], 0, -26, 74)}<g style={{ pointerEvents: 'none' }}><path d=\"M -56 2 H 56 L 48 68 H -48 Z\" fill=\"#c2843f\" stroke=\"#5b3410\" strokeWidth=\"4\" /><path d=\"M -56 2 H 56 L 48 68 H -48 Z\" fill={Art.fill.shade} /></g></>;\n    return <>{a.map((e, i) => <g key={i}>{T(e, (i - (a.length - 1) / 2) * (a.length > 2 ? 60 : 78), 2, a.length > 2 ? 46 : 74)}</g>)}</>; };\n  const home = { x: 340, y: long ? 340 : 356 }, at = drag ? { x: drag.x, y: drag.y } : on !== null ? { x: Math.max(wide * 0.36 + 8, Math.min(W - wide * 0.36 - 8, px(on))), y: PY + 118 } : home, scale = drag ? 0.9 : on !== null ? 0.72 : 1;\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'room'} ground={276} decor={false} life={false} window={false} sun={false}>\n          {pics.map((p, i) => <g key={i} id={'pic-' + i} transform={`translate(${px(i)} ${PY})`}>\n            <Art.Bounce play={tap.id === 'pic-' + i ? tap.n : 0} kind=\"squash\">\n              {params.book ? <><path d=\"M -98 -100 Q -50 -114 0 -100 Q 50 -114 98 -100 V 96 Q 50 82 0 96 Q -50 82 -98 96 Z\" fill=\"#fffdf5\" stroke=\"#b45309\" strokeWidth=\"6\" strokeLinejoin=\"round\" /><path d=\"M 88 84 L 98 96\" stroke=\"#b45309\" strokeWidth=\"3\" /></>\n                : <><rect x=\"-96\" y=\"-104\" width=\"192\" height=\"200\" rx=\"24\" fill=\"#fff7e0\" stroke=\"#8a5a2b\" strokeWidth=\"6\" /><rect x=\"-96\" y=\"-104\" width=\"192\" height=\"200\" rx=\"24\" fill={Art.fill.shade} /></>}\n              <g transform=\"translate(0 -10)\">{picture(p)}</g>\n            </Art.Bounce>\n          </g>)}\n          {params.page && <text x=\"652\" y=\"432\" textAnchor=\"middle\" fontSize=\"22\" fontWeight=\"700\" fill=\"#fff7e0\" style={{ pointerEvents: 'none' }}>{String(params.page)}</text>}\n          <g id=\"tag\" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${at.x}px, ${at.y}px) scale(${scale})`, transition: drag ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}>\n            <path d={`M ${-wide / 2 + 26} ${-half} H ${wide / 2} V ${half} H ${-wide / 2 + 26} L ${-wide / 2 - 8} 0 Z`} fill=\"#fffef8\" stroke=\"#dc2626\" strokeWidth=\"6\" strokeLinejoin=\"round\" /><circle cx={-wide / 2 + 18} r=\"8\" fill=\"#dc2626\" />\n            {bits.map((b, i) => { return <text key={i} x={spots[i].c + 14} y={spots[i].y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={size} fontWeight=\"700\" fontFamily=\"Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif\" fill=\"#1e293b\" style={{ pointerEvents: 'none' }}>{b}</text>; })}\n            {params.dots && long && on === null && bits.map((b, i) => <g key={'u' + i} transform={`translate(${spots[i].c + 14} ${spots[i].y + 29})`} style={{ pointerEvents: 'none' }}><Art.Bounce play={tap.id === 'dot-' + i ? tap.n : 0} kind=\"hop\"><circle r=\"7\" fill=\"#6366f1\" /></Art.Bounce></g>)}\n          </g>\n          {params.dots && !long && on === null && !drag && bits.map((b, i) => <g key={i} id={'dot-' + i} onClick={() => sayBit(i)} style={{ cursor: 'pointer' }}>\n            <rect x={354 + spots[i].c - spots[i].w / 2 - 5} y=\"408\" width={spots[i].w + 10} height=\"40\" fill=\"transparent\" /><Art.Bounce play={tap.id === 'dot-' + i ? tap.n : 0} kind=\"hop\"><circle cx={354 + spots[i].c} cy=\"430\" r=\"14\" fill=\"#6366f1\" stroke=\"#fff\" strokeWidth=\"3\" /></Art.Bounce></g>)}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "text": "cup",
+    "pics": [
+     {
+      "id": "cap",
+      "art": [
+       "🧢"
+      ]
+     },
+     {
+      "id": "bus",
+      "art": [
+       "🚌"
+      ]
+     },
+     {
+      "id": "cup",
+      "art": [
+       "🥤"
+      ]
+     }
+    ],
+    "place": "kitchen"
+   },
+   "ask": "Read the tag. Watch the middle letter.",
+   "goal": "The tag is on the picture of the cup.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "tagSays": "cup",
+    "pictures": [
+     "cap",
+     "bus",
+     "cup"
+    ],
+    "tagIsOn": "no picture yet"
+   },
+   "proofScene": {
+    "tagSays": "cup",
+    "pictures": [
+     "cap",
+     "bus",
+     "cup"
+    ],
+    "tagIsOn": "cup"
+   },
+   "missScene": {
+    "tagSays": "cup",
+    "pictures": [
+     "cap",
+     "bus",
+     "cup"
+    ],
+    "tagIsOn": "cap"
+   },
+   "spoken": {
+    "answer": "cup",
+    "literacy": {
+     "type": "read",
+     "word": "cup"
+    }
+   },
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.2,
+    "reasons": [
+     "the structure is not drawn +1.2"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "text": "cup",
+      "pics": [
+       {
+        "id": "cap",
+        "art": [
+         "🧢"
+        ]
+       },
+       {
+        "id": "bus",
+        "art": [
+         "🚌"
+        ]
+       },
+       {
+        "id": "cup",
+        "art": [
+         "🥤"
+        ]
+       }
+      ],
+      "place": "kitchen",
+      "dots": "letters"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "cup",
+      "pictures": [
+       "cap",
+       "bus",
+       "cup"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "cup",
+      "pictures": [
+       "cap",
+       "bus",
+       "cup"
+      ],
+      "tagIsOn": "cup",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "cup",
+      "pictures": [
+       "cap",
+       "bus",
+       "cup"
+      ],
+      "tagIsOn": "cap",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "cup",
+      "literacy": {
+       "type": "read",
+       "word": "cup"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0.6,
+      "reasons": [
+       "part of the structure is drawn +0.6"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "text": "cup",
+      "pics": [
+       {
+        "id": "cup",
+        "art": [
+         "🥤"
+        ]
+       },
+       {
+        "id": "cap",
+        "art": [
+         "🧢"
+        ]
+       }
+      ],
+      "place": "kitchen",
+      "dots": "letters"
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "cup",
+      "pictures": [
+       "cup",
+       "cap"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "cup",
+      "pictures": [
+       "cup",
+       "cap"
+      ],
+      "tagIsOn": "cup",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "cup",
+      "pictures": [
+       "cup",
+       "cap"
+      ],
+      "tagIsOn": "cap",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "cup",
+      "literacy": {
+       "type": "read",
+       "word": "cup"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "pen",
+    "pics": [
+     {
+      "id": "pan",
+      "art": [
+       "🍳"
+      ]
+     },
+     {
+      "id": "pen",
+      "art": [
+       "🖊️"
+      ]
+     },
+     {
+      "id": "pin",
+      "art": [
+       "📌"
+      ]
+     }
+    ],
+    "place": "room"
+   },
+   "ask": "What does this tag say?",
+   "goal": "The tag is on the picture of the pen.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "tagSays": "pen",
+    "pictures": [
+     "pan",
+     "pen",
+     "pin"
+    ],
+    "tagIsOn": "no picture yet"
+   },
+   "proofScene": {
+    "tagSays": "pen",
+    "pictures": [
+     "pan",
+     "pen",
+     "pin"
+    ],
+    "tagIsOn": "pen"
+   },
+   "missScene": {
+    "tagSays": "pen",
+    "pictures": [
+     "pan",
+     "pen",
+     "pin"
+    ],
+    "tagIsOn": "pin"
+   },
+   "spoken": {
+    "answer": "pen",
+    "literacy": {
+     "type": "read",
+     "word": "pen"
+    }
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "text": "pen",
+      "pics": [
+       {
+        "id": "pan",
+        "art": [
+         "🍳"
+        ]
+       },
+       {
+        "id": "pen",
+        "art": [
+         "🖊️"
+        ]
+       },
+       {
+        "id": "pin",
+        "art": [
+         "📌"
+        ]
+       }
+      ],
+      "place": "room",
+      "dots": "letters"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "pen",
+      "pictures": [
+       "pan",
+       "pen",
+       "pin"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "pen",
+      "pictures": [
+       "pan",
+       "pen",
+       "pin"
+      ],
+      "tagIsOn": "pen",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "pen",
+      "pictures": [
+       "pan",
+       "pen",
+       "pin"
+      ],
+      "tagIsOn": "pin",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "pen",
+      "literacy": {
+       "type": "read",
+       "word": "pen"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.2,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "text": "pen",
+      "pics": [
+       {
+        "id": "pin",
+        "art": [
+         "📌"
+        ]
+       },
+       {
+        "id": "pen",
+        "art": [
+         "🖊️"
+        ]
+       }
+      ],
+      "place": "room",
+      "dots": "letters"
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "pen",
+      "pictures": [
+       "pin",
+       "pen"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "pen",
+      "pictures": [
+       "pin",
+       "pen"
+      ],
+      "tagIsOn": "pen",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "pen",
+      "pictures": [
+       "pin",
+       "pen"
+      ],
+      "tagIsOn": "pin",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "pen",
+      "literacy": {
+       "type": "read",
+       "word": "pen"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "bug",
+    "pics": [
+     {
+      "id": "bug",
+      "art": [
+       "🐛"
+      ]
+     },
+     {
+      "id": "bag",
+      "art": [
+       "👜"
+      ]
+     },
+     {
+      "id": "bus",
+      "art": [
+       "🚌"
+      ]
+     }
+    ],
+    "place": "bedroom"
+   },
+   "ask": "Read this one. Where does it go?",
+   "goal": "The tag is on the picture of the bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "tagSays": "bug",
+    "pictures": [
+     "bug",
+     "bag",
+     "bus"
+    ],
+    "tagIsOn": "no picture yet"
+   },
+   "proofScene": {
+    "tagSays": "bug",
+    "pictures": [
+     "bug",
+     "bag",
+     "bus"
+    ],
+    "tagIsOn": "bug"
+   },
+   "missScene": {
+    "tagSays": "bug",
+    "pictures": [
+     "bug",
+     "bag",
+     "bus"
+    ],
+    "tagIsOn": "bag"
+   },
+   "spoken": {
+    "answer": "bug",
+    "literacy": {
+     "type": "read",
+     "word": "bug"
+    }
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "text": "bug",
+      "pics": [
+       {
+        "id": "bug",
+        "art": [
+         "🐛"
+        ]
+       },
+       {
+        "id": "bag",
+        "art": [
+         "👜"
+        ]
+       },
+       {
+        "id": "bus",
+        "art": [
+         "🚌"
+        ]
+       }
+      ],
+      "place": "bedroom",
+      "dots": "letters"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "bug",
+      "pictures": [
+       "bug",
+       "bag",
+       "bus"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "bug",
+      "pictures": [
+       "bug",
+       "bag",
+       "bus"
+      ],
+      "tagIsOn": "bug",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "bug",
+      "pictures": [
+       "bug",
+       "bag",
+       "bus"
+      ],
+      "tagIsOn": "bag",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "bug",
+      "literacy": {
+       "type": "read",
+       "word": "bug"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.2,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "text": "bug",
+      "pics": [
+       {
+        "id": "bug",
+        "art": [
+         "🐛"
+        ]
+       },
+       {
+        "id": "bag",
+        "art": [
+         "👜"
+        ]
+       }
+      ],
+      "place": "bedroom",
+      "dots": "letters"
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "bug",
+      "pictures": [
+       "bug",
+       "bag"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "bug",
+      "pictures": [
+       "bug",
+       "bag"
+      ],
+      "tagIsOn": "bug",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "bug",
+      "pictures": [
+       "bug",
+       "bag"
+      ],
+      "tagIsOn": "bag",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "bug",
+      "literacy": {
+       "type": "read",
+       "word": "bug"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "net",
+    "pics": [
+     {
+      "id": "nut",
+      "art": [
+       "🥜"
+      ]
+     },
+     {
+      "id": "jet",
+      "art": [
+       "✈️"
+      ]
+     },
+     {
+      "id": "net",
+      "art": [
+       "🥅"
+      ]
+     }
+    ],
+    "place": "kitchen"
+   },
+   "ask": "Look at every letter. What does it say?",
+   "goal": "The tag is on the picture of the net.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "tagSays": "net",
+    "pictures": [
+     "nut",
+     "jet",
+     "net"
+    ],
+    "tagIsOn": "no picture yet"
+   },
+   "proofScene": {
+    "tagSays": "net",
+    "pictures": [
+     "nut",
+     "jet",
+     "net"
+    ],
+    "tagIsOn": "net"
+   },
+   "missScene": {
+    "tagSays": "net",
+    "pictures": [
+     "nut",
+     "jet",
+     "net"
+    ],
+    "tagIsOn": "nut"
+   },
+   "spoken": {
+    "answer": "net",
+    "literacy": {
+     "type": "read",
+     "word": "net"
+    }
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "text": "net",
+      "pics": [
+       {
+        "id": "nut",
+        "art": [
+         "🥜"
+        ]
+       },
+       {
+        "id": "jet",
+        "art": [
+         "✈️"
+        ]
+       },
+       {
+        "id": "net",
+        "art": [
+         "🥅"
+        ]
+       }
+      ],
+      "place": "kitchen",
+      "dots": "letters"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "net",
+      "pictures": [
+       "nut",
+       "jet",
+       "net"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "net",
+      "pictures": [
+       "nut",
+       "jet",
+       "net"
+      ],
+      "tagIsOn": "net",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "net",
+      "pictures": [
+       "nut",
+       "jet",
+       "net"
+      ],
+      "tagIsOn": "nut",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "net",
+      "literacy": {
+       "type": "read",
+       "word": "net"
+      }
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.6,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "a neighbouring rule fits the screen +1"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "text": "net",
+      "pics": [
+       {
+        "id": "nut",
+        "art": [
+         "🥜"
+        ]
+       },
+       {
+        "id": "net",
+        "art": [
+         "🥅"
+        ]
+       }
+      ],
+      "place": "kitchen",
+      "dots": "letters"
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "net",
+      "pictures": [
+       "nut",
+       "net"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "net",
+      "pictures": [
+       "nut",
+       "net"
+      ],
+      "tagIsOn": "net",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "net",
+      "pictures": [
+       "nut",
+       "net"
+      ],
+      "tagIsOn": "nut",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "net",
+      "literacy": {
+       "type": "read",
+       "word": "net"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "cap",
+    "pics": [
+     {
+      "id": "cat",
+      "art": [
+       "🐱"
+      ]
+     },
+     {
+      "id": "cap",
+      "art": [
+       "🧢"
+      ]
+     },
+     {
+      "id": "cup",
+      "art": [
+       "🥤"
+      ]
+     }
+    ],
+    "place": "room"
+   },
+   "ask": "One more. Read it all the way to the end.",
+   "goal": "The tag is on the picture of the cap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "tagSays": "cap",
+    "pictures": [
+     "cat",
+     "cap",
+     "cup"
+    ],
+    "tagIsOn": "no picture yet"
+   },
+   "proofScene": {
+    "tagSays": "cap",
+    "pictures": [
+     "cat",
+     "cap",
+     "cup"
+    ],
+    "tagIsOn": "cap"
+   },
+   "missScene": {
+    "tagSays": "cap",
+    "pictures": [
+     "cat",
+     "cap",
+     "cup"
+    ],
+    "tagIsOn": "cup"
+   },
+   "spoken": {
+    "answer": "cap",
+    "literacy": {
+     "type": "read",
+     "word": "cap"
+    }
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner guesses, or does not know a letter's sound",
+     "says": "Tap a dot, and its letter says its sound. Slide the sounds together.",
+     "params": {
+      "text": "cap",
+      "pics": [
+       {
+        "id": "cat",
+        "art": [
+         "🐱"
+        ]
+       },
+       {
+        "id": "cap",
+        "art": [
+         "🧢"
+        ]
+       },
+       {
+        "id": "cup",
+        "art": [
+         "🥤"
+        ]
+       }
+      ],
+      "place": "room",
+      "dots": "letters"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-2"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "cap",
+      "pictures": [
+       "cat",
+       "cap",
+       "cup"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "cap",
+      "pictures": [
+       "cat",
+       "cap",
+       "cup"
+      ],
+      "tagIsOn": "cap",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "cap",
+      "pictures": [
+       "cat",
+       "cap",
+       "cup"
+      ],
+      "tagIsOn": "cup",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "cap",
+      "literacy": {
+       "type": "read",
+       "word": "cap"
+      }
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.6,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "a neighbouring rule fits the screen +1"
+      ]
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the sounds did not come together",
+     "says": "Two pictures now. Tap the dots, left to right.",
+     "params": {
+      "text": "cap",
+      "pics": [
+       {
+        "id": "cap",
+        "art": [
+         "🧢"
+        ]
+       },
+       {
+        "id": "cup",
+        "art": [
+         "🥤"
+        ]
+       }
+      ],
+      "place": "room",
+      "dots": "letters"
+     },
+     "ask": "Slide the sounds. Which picture does the tag name?",
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "tagSays": "cap",
+      "pictures": [
+       "cap",
+       "cup"
+      ],
+      "tagIsOn": "no picture yet",
+      "dots": "a tap says each sound"
+     },
+     "proofScene": {
+      "tagSays": "cap",
+      "pictures": [
+       "cap",
+       "cup"
+      ],
+      "tagIsOn": "cap",
+      "dots": "a tap says each sound"
+     },
+     "missScene": {
+      "tagSays": "cap",
+      "pictures": [
+       "cap",
+       "cup"
+      ],
+      "tagIsOn": "cup",
+      "dots": "a tap says each sound"
+     },
+     "spoken": {
+      "answer": "cap",
+      "literacy": {
+       "type": "read",
+       "word": "cap"
+      }
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 0,
+      "reasons": []
+     }
+    }
+   ]
+  }
+ ]
+}

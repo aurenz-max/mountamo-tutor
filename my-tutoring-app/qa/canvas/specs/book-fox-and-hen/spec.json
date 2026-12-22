@@ -1,0 +1,782 @@
+{
+ "id": "book-fox-and-hen",
+ "title": "A Little Book: Fox and Hen",
+ "request": {
+  "topic": "Reading: a second little book",
+  "grade": "kindergarten",
+  "objective": "Read a second little book of five short sentences and give each page its picture."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/read-the-tag.tsx",
+ "polish": [
+  "One new idea: the same names change places from page to page, so who comes first has to be read. The words are the ones of the first book and the short words."
+ ],
+ "problems": [
+  {
+   "params": {
+    "text": "The hen is on a bed.",
+    "pics": [
+     {
+      "id": "The fox is on a bed.",
+      "art": [
+       "🦊",
+       "🛏️"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The hen is on a bus.",
+      "art": [
+       "🐔",
+       "🚌"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The hen is on a bed.",
+      "art": [
+       "🐔",
+       "🛏️"
+      ],
+      "how": "on"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the fox is on a bed",
+      "because": "does not read the first name"
+     },
+     {
+      "says": "the hen is on a bus",
+      "because": "does not read to the end"
+     },
+     {
+      "says": "hen bed",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "meadow",
+    "book": true,
+    "page": 1
+   },
+   "ask": "Page one. Read it, and give it its picture.",
+   "goal": "The words are on the picture they tell about: The hen is on a bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The hen is on a bed.",
+        "art": [
+         "🐔",
+         "🛏️"
+        ],
+        "how": "on"
+       },
+       {
+        "id": "The fox is on a bed.",
+        "art": [
+         "🦊",
+         "🛏️"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the fox is on a bed",
+        "because": "does not read the first name"
+       },
+       {
+        "says": "the hen is on a bus",
+        "because": "does not read to the end"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The fox is in a box.",
+    "pics": [
+     {
+      "id": "The fox is on a box.",
+      "art": [
+       "🦊",
+       "📦"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The fox is in a box.",
+      "art": [
+       "🦊",
+       "📦"
+      ],
+      "how": "in"
+     },
+     {
+      "id": "The hen is in a box.",
+      "art": [
+       "🐔",
+       "📦"
+      ],
+      "how": "in"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the hen is in a box",
+      "because": "does not read the first name"
+     },
+     {
+      "says": "the fox is on a box",
+      "because": "does not read to the end"
+     },
+     {
+      "says": "fox box",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "farm",
+    "book": true,
+    "page": 2
+   },
+   "ask": "Turn the page. What does it say?",
+   "goal": "The words are on the picture they tell about: The fox is in a box.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The hen is in a box.",
+        "art": [
+         "🐔",
+         "📦"
+        ],
+        "how": "in"
+       },
+       {
+        "id": "The fox is in a box.",
+        "art": [
+         "🦊",
+         "📦"
+        ],
+        "how": "in"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the hen is in a box",
+        "because": "does not read the first name"
+       },
+       {
+        "says": "the fox is on a box",
+        "because": "does not read to the end"
+       }
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The hen can see the fox.",
+    "pics": [
+     {
+      "id": "The hen can see the fox.",
+      "art": [
+       "🐔",
+       "🦊"
+      ]
+     },
+     {
+      "id": "The hen can see the pig.",
+      "art": [
+       "🐔",
+       "🐷"
+      ]
+     },
+     {
+      "id": "The cat can see the fox.",
+      "art": [
+       "🐱",
+       "🦊"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the cat can see the fox",
+      "because": "does not read the first name"
+     },
+     {
+      "says": "the hen can see the pig",
+      "because": "does not read to the end"
+     },
+     {
+      "says": "hen fox",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "park",
+    "book": true,
+    "page": 3
+   },
+   "ask": "Read the next page. Who is there?",
+   "goal": "The words are on the picture they tell about: The hen can see the fox.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The hen can see the fox.",
+        "art": [
+         "🐔",
+         "🦊"
+        ]
+       },
+       {
+        "id": "The hen can see the pig.",
+        "art": [
+         "🐔",
+         "🐷"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the cat can see the fox",
+        "because": "does not read the first name"
+       },
+       {
+        "says": "the hen can see the pig",
+        "because": "does not read to the end"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The box is on the fox!",
+    "pics": [
+     {
+      "id": "The fox is on the box!",
+      "art": [
+       "🦊",
+       "📦"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The box is on the hen!",
+      "art": [
+       "📦",
+       "🐔"
+      ],
+      "how": "on"
+     },
+     {
+      "id": "The box is on the fox!",
+      "art": [
+       "📦",
+       "🦊"
+      ],
+      "how": "on"
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the fox is on the box",
+      "because": "does not read the first name"
+     },
+     {
+      "says": "the box is on the hen",
+      "because": "does not read to the end"
+     },
+     {
+      "says": "box fox",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "garden",
+    "book": true,
+    "page": 4
+   },
+   "ask": "Page four is silly! What does it say?",
+   "goal": "The words are on the picture they tell about: The box is on the fox!",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The fox is on the box!",
+        "art": [
+         "🦊",
+         "📦"
+        ],
+        "how": "on"
+       },
+       {
+        "id": "The box is on the fox!",
+        "art": [
+         "📦",
+         "🦊"
+        ],
+        "how": "on"
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the fox is on the box",
+        "because": "does not read the first name"
+       },
+       {
+        "says": "the box is on the hen",
+        "because": "does not read to the end"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The hen and the fox go to bed.",
+    "pics": [
+     {
+      "id": "The hen and the fox go to the bus.",
+      "art": [
+       "🐔",
+       "🦊",
+       "🚌"
+      ]
+     },
+     {
+      "id": "The hen and the fox go to bed.",
+      "art": [
+       "🐔",
+       "🦊",
+       "🛏️"
+      ]
+     },
+     {
+      "id": "The hen and the pig go to bed.",
+      "art": [
+       "🐔",
+       "🐷",
+       "🛏️"
+      ]
+     }
+    ],
+    "wrong": [
+     {
+      "says": "the hen and the pig go to bed",
+      "because": "does not read the first name"
+     },
+     {
+      "says": "the hen and the fox go to the bus",
+      "because": "does not read to the end"
+     },
+     {
+      "says": "hen fox bed",
+      "because": "leaves out the small words"
+     }
+    ],
+    "place": "beach",
+    "book": true,
+    "page": 5
+   },
+   "ask": "The last page! How does the story end?",
+   "goal": "The words are on the picture they tell about: The hen and the fox go to bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tag",
+     "to": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner stops at a word or skips one",
+     "says": "Tap a dot to hear its word. Then read them all in a row.",
+     "params": {
+      "dots": "words"
+     },
+     "demand": {
+      "support": "partial",
+      "case": "tempting"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the words did not come together",
+     "says": "Two pictures now. Touch each word and read.",
+     "params": {
+      "dots": "words",
+      "pics": [
+       {
+        "id": "The hen and the fox go to bed.",
+        "art": [
+         "🐔",
+         "🦊",
+         "🛏️"
+        ]
+       },
+       {
+        "id": "The hen and the pig go to bed.",
+        "art": [
+         "🐔",
+         "🐷",
+         "🛏️"
+        ]
+       }
+      ],
+      "wrong": [
+       {
+        "says": "the hen and the pig go to bed",
+        "because": "does not read the first name"
+       },
+       {
+        "says": "the hen and the fox go to the bus",
+        "because": "does not read to the end"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "drag",
+       "target": "#tag",
+       "to": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "sentences read page by page",
+  "summary": "A second little book: the child reads five short sentences about a fox and a hen and gives each page its picture."
+ }
+}

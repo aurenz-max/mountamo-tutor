@@ -1,0 +1,714 @@
+{
+ "id": "drive-a-sound-away",
+ "title": "Drive a Sound Away",
+ "request": {
+  "topic": "Taking the first sound off a word",
+  "grade": "kindergarten",
+  "objective": "Say what is left when the first sound is taken off a word."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/sound-train.tsx",
+ "polish": [
+  "One new idea: the piece that leaves is one single sound. The task is the same as with whole words.",
+  "In problems 3 to 5 the first sound is one of two that sit together (train without /t/), which is harder to pull apart."
+ ],
+ "problems": [
+  {
+   "params": {
+    "word": "ox",
+    "cars": [
+     {
+      "say": {
+       "sound": "f"
+      }
+     },
+     {
+      "say": "ox"
+     }
+    ],
+    "pics": [
+     [
+      "fox",
+      "🦊"
+     ],
+     [
+      "pig",
+      "🐷"
+     ],
+     [
+      "ox",
+      "🐂"
+     ]
+    ],
+    "place": "forest",
+    "wrong": [
+     {
+      "says": "fox",
+      "because": "says the whole word"
+     },
+     {
+      "says": "pig",
+      "because": "names something that goes with it"
+     },
+     {
+      "says": "fff",
+      "because": "says the sound that drove away"
+     }
+    ],
+    "mode": "off",
+    "off": 0
+   },
+   "ask": "Fox. Drive fff away. What is left?",
+   "goal": "The picture of the ox is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "Look at the car. It shows the piece that drives away.",
+     "params": {
+      "cars": [
+       {
+        "say": {
+         "sound": "f"
+        },
+        "text": "f"
+       },
+       {
+        "say": "ox"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "ox",
+        "🐂"
+       ],
+       [
+        "fox",
+        "🦊"
+       ]
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "arm",
+    "cars": [
+     {
+      "say": {
+       "sound": "f"
+      }
+     },
+     {
+      "say": "arm"
+     }
+    ],
+    "pics": [
+     [
+      "ear",
+      "👂"
+     ],
+     [
+      "arm",
+      "💪"
+     ],
+     [
+      "farm",
+      "🚜"
+     ]
+    ],
+    "place": "garden",
+    "wrong": [
+     {
+      "says": "farm",
+      "because": "says the whole word"
+     },
+     {
+      "says": "ear",
+      "because": "names something that goes with it"
+     },
+     {
+      "says": "fff",
+      "because": "says the sound that drove away"
+     }
+    ],
+    "mode": "off",
+    "off": 0
+   },
+   "ask": "Farm. Drive fff away. What is left?",
+   "goal": "The picture of the arm is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "Look at the car. It shows the piece that drives away.",
+     "params": {
+      "cars": [
+       {
+        "say": {
+         "sound": "f"
+        },
+        "text": "f"
+       },
+       {
+        "say": "arm"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "farm",
+        "🚜"
+       ],
+       [
+        "arm",
+        "💪"
+       ]
+      ]
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "rain",
+    "cars": [
+     {
+      "say": {
+       "sound": "t"
+      }
+     },
+     {
+      "say": "rain"
+     }
+    ],
+    "pics": [
+     [
+      "rain",
+      "🌧️"
+     ],
+     [
+      "train",
+      "🚂"
+     ],
+     [
+      "snow",
+      "❄️"
+     ]
+    ],
+    "place": "meadow",
+    "wrong": [
+     {
+      "says": "train",
+      "because": "says the whole word"
+     },
+     {
+      "says": "snow",
+      "because": "names something that goes with it"
+     },
+     {
+      "says": "tuh",
+      "because": "says the sound that drove away"
+     }
+    ],
+    "mode": "off",
+    "off": 0
+   },
+   "ask": "Train. Drive /t/ away. What is left?",
+   "goal": "The picture of the rain is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "Look at the car. It shows the piece that drives away.",
+     "params": {
+      "cars": [
+       {
+        "say": {
+         "sound": "t"
+        },
+        "text": "t"
+       },
+       {
+        "say": "rain"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "rain",
+        "🌧️"
+       ],
+       [
+        "train",
+        "🚂"
+       ]
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "lock",
+    "cars": [
+     {
+      "say": {
+       "sound": "c"
+      }
+     },
+     {
+      "say": "lock"
+     }
+    ],
+    "pics": [
+     [
+      "clock",
+      "⏰"
+     ],
+     [
+      "key",
+      "🔑"
+     ],
+     [
+      "lock",
+      "🔒"
+     ]
+    ],
+    "place": "farm",
+    "wrong": [
+     {
+      "says": "clock",
+      "because": "says the whole word"
+     },
+     {
+      "says": "key",
+      "because": "names something that goes with it"
+     },
+     {
+      "says": "kuh",
+      "because": "says the sound that drove away"
+     }
+    ],
+    "mode": "off",
+    "off": 0
+   },
+   "ask": "Clock. Drive /k/ away. What is left?",
+   "goal": "The picture of the lock is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "Look at the car. It shows the piece that drives away.",
+     "params": {
+      "cars": [
+       {
+        "say": {
+         "sound": "c"
+        },
+        "text": "c"
+       },
+       {
+        "say": "lock"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "clock",
+        "⏰"
+       ],
+       [
+        "lock",
+        "🔒"
+       ]
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "nail",
+    "cars": [
+     {
+      "say": {
+       "sound": "s"
+      }
+     },
+     {
+      "say": "nail"
+     }
+    ],
+    "pics": [
+     [
+      "arm",
+      "💪"
+     ],
+     [
+      "nail",
+      "💅"
+     ],
+     [
+      "snail",
+      "🐌"
+     ]
+    ],
+    "place": "beach",
+    "wrong": [
+     {
+      "says": "snail",
+      "because": "says the whole word"
+     },
+     {
+      "says": "arm",
+      "because": "names something that goes with it"
+     },
+     {
+      "says": "sss",
+      "because": "says the sound that drove away"
+     }
+    ],
+    "mode": "off",
+    "off": 0
+   },
+   "ask": "Snail. Drive sss away. What is left?",
+   "goal": "The picture of the nail is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the whole word, or the piece that drove away",
+     "says": "Look at the car. It shows the piece that drives away.",
+     "params": {
+      "cars": [
+       {
+        "say": {
+         "sound": "s"
+        },
+        "text": "s"
+       },
+       {
+        "say": "nail"
+       }
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "nail",
+        "💅"
+       ],
+       [
+        "snail",
+        "🐌"
+       ]
+      ]
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "a word with its first sound taken off",
+  "summary": "Taking a sound off: the child takes the first sound off a word (fox without /f/) and says or finds the word that is left."
+ }
+}

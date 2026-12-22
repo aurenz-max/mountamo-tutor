@@ -52,12 +52,56 @@ export const trackOf = (canvasId: string): PlayTrack =>
 /** Canvases no hand-written day plays, brought in new by a session on the day named (by its id). */
 export const SESSION_NEW: Record<string, string> = {
   // The word ladder (USER 2026-12-21): its two preschool rungs, after big and little letters and the letter keys.
-  'first-letter': 'play-which-is-heavier',
-  'finish-the-word': 'play-shape-hunt',
-  // All-Letter Post (12-21): every letter sound, one group per problem, after Letter Board.
-  'all-letter-post': 'play-letter-board',
-  // Case Jars (12-21): all 26 capital and small pairs, on Birthday Day.
-  'case-jars': 'play-birthday-candles',
+  // It waits for the sounds of its letters (USER 2026-12-22, `literacySteps.ts`).
+  'first-letter': 'play-leave-some',
+  'finish-the-word': 'play-toy-map',
+  // The literacy ladder (USER 2026-12-22): one small new thing a session. Age 4: twelve capital letters by name, first rhymes.
+  'letter-names-sat': 'play-ladder-up',
+  'letter-names-ipn': 'play-fuel-the-rocket',
+  'do-they-rhyme': 'play-picture-puzzle',
+  'letter-names-mdc': 'play-give-the-same',
+  'finish-the-rhyme': 'play-cup-shuffle',
+  'letter-names-keh': 'play-puppy-needs',
+  // Ready for kindergarten: the other letters, small letters that look like the big ones, then the first sounds.
+  'partners-look-alikes': 'play-number-doors',
+  'letter-names-rgo': 'play-build-the-house',
+  'letter-names-ulf': 'play-day-or-night',
+  'partners-look-alikes-2': 'play-tree-through-the-year',
+  'letter-names-bjw': 'play-what-is-missing',
+  'letter-names-vyz': 'play-switch-the-rule',
+  'letter-names-xqs': 'play-bear-board',
+  'letter-sounds-sat': 'play-shape-hunt',
+  'first-sound-hold': 'play-alive-or-not',
+  'partners-small-tfijy': 'play-fill-five-seats',
+  'say-the-names-satip': 'play-little-shop',
+  'letter-sounds-ipn': 'play-number-train',
+  'drive-a-word-away': 'play-count-out-loud',
+  'letter-sounds-mdc': 'play-copy-the-tower',
+  'trace-straight': 'play-count-out-loud',
+  'word-in-two-pieces': 'play-how-it-grows',
+  'say-the-sounds-satip': 'play-follow-the-arrows',
+  'abc-a-to-g': 'play-five-senses',
+  'let-go-the-odd-one': 'play-party-flags',
+  'trace-round': 'play-domino-match',
+  // Kindergarten: sounds pulled apart and joined, and the letter strokes one kind at a time.
+  'first-sound-quick': 'play-letter-sounds-keh',
+  'two-sounds-one-word': 'play-letter-sounds-rgo',
+  'trace-humps': 'play-partners-small-mnhl',
+  'three-sounds-one-word': 'play-say-the-names-nmdck',
+  'rhyme-house': 'play-say-the-sounds-erogk',
+  'last-sound': 'play-read-short-a',
+  'trace-slants': 'play-letter-sounds-ulf',
+  'middle-sound': 'play-partners-small-aerdg',
+  'abc-o-to-u': 'play-say-the-names-ehrgo',
+  'count-the-sounds': 'play-read-short-o',
+  'trace-tails': 'play-say-the-sounds-ulfbj',
+  'letter-post': 'play-say-the-names-ulfbj',
+  'abc-v-to-z': 'play-letter-sounds-vyz',
+  'drive-a-sound-away': 'play-sight-words-can-we-like',
+  'trace-curves': 'play-say-the-sounds-wvyzn',
+  // All-Letter Post and Case Jars (12-21): every letter sound, every pair, once each has had its small set.
+  'all-letter-post': 'play-say-the-names-wvyzx',
+  'case-jars': 'play-sight-words-is-it-in',
   // Two canvases from the Opus specs (12-22): one more and one fewer out of sight, and who does what by word order.
   'in-the-tent': 'play-lunch-for-friends',
   'who-pulls': 'play-who-lives-here',
@@ -85,7 +129,7 @@ export interface PlaySession {
 const SEP = '--';
 export const sessionId = (dayId: string, track: PlayTrack): string => `${dayId}${SEP}${track}`;
 
-const TIER_RANK: Record<PlayTier, number> = { 'age-3': 0, 'age-4': 1, 'ready-for-k': 2 };
+const TIER_RANK: Record<PlayTier, number> = { 'age-3': 0, 'age-4': 1, 'ready-for-k': 2, kindergarten: 3 };
 
 /** A hand skill the child can use without thinking: it needs no move below it, or has been played `BAR` times. */
 const settled = (move: MotorStep, plays: Partial<Record<MotorStep, number>>) => !MOTOR_LADDER[move].after || (plays[move] ?? 0) >= BAR;
