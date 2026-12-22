@@ -62,6 +62,20 @@ export function gridRows(components: readonly ComponentInfo[], tallies: Componen
   return rows;
 }
 
+/** The group whose unobserved cells are not drawn: spellings no lesson teaches in order. */
+const CATCH_ALL = 'Other spellings';
+
+/** Mix-ups seen at least twice, the most common first: "p with t, 3 times". Once can be a slip. */
+export function mixUps(components: readonly ComponentInfo[], tallies: ComponentMasteryResponse['components']): string[] {
+  return components.flatMap(c => Object.entries(tallies[c.id]?.mixed ?? {}).map(([other, n]) => ({ label: c.label, other, n })))
+    .filter(m => m.n >= 2).sort((a, b) => b.n - a.n).slice(0, 6)
+    .map(({ label, other, n }) => {
+      const [says, letter] = other.split(' ');
+      const what = !letter ? other : letter === label.toLowerCase() ? `its ${says}` : `the ${says} of ${letter}`;
+      return `${label} with ${what}, ${n} times`;
+    });
+}
+
 export default function ComponentMasteryGrid({ studentId, kind }: ComponentMasteryGridProps) {
   const [catalog, setCatalog] = useState<{ title: string; counted: string; outcome: string; components: ComponentInfo[] } | null>(null);
   const [mastery, setMastery] = useState<ComponentMasteryResponse | null>(null);
@@ -82,13 +96,13 @@ export default function ComponentMasteryGrid({ studentId, kind }: ComponentMaste
 
   const rows = useMemo(() => {
     if (!catalog || !mastery) return [];
-    const groups = catalog.components.map(c => c.group);
-    return gridRows(catalog.components, mastery.components, groups[groups.length - 1]);
+    return gridRows(catalog.components, mastery.components, CATCH_ALL);
   }, [catalog, mastery]);
 
   if (!catalog || !mastery) return null;
   const observed = catalog.components.map(c => cellTally(c, mastery.components)).filter((t): t is NonNullable<typeof t> => !!t);
   if (!observed.length) return null;
+  const mixed = mixUps(catalog.components, mastery.components);
   const total = observed.reduce((n, t) => n + t.attempts, 0);
 
   return (
@@ -122,6 +136,7 @@ export default function ComponentMasteryGrid({ studentId, kind }: ComponentMaste
             </div>
           ))}
         </div>
+        {mixed.length > 0 && <p className="text-sm text-slate-300" data-mix-ups="">Mixed up: {mixed.join('; ')}.</p>}
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
           {LEGEND.map(([state, text]) => (
             <span key={state} className="flex items-center gap-1.5">

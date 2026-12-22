@@ -7,10 +7,11 @@ knows neither: it cleans the rows a submission carries and folds them into
 counters keyed by (kind, id). No primitive and no subject is named here.
 
 Storage (FirestoreService):
-  L0  attempt doc field `component_evidence`: [{kind, id, attempts, correct}]
+  L0  attempt doc field `component_evidence`: [{kind, id, attempts, correct, mixed?}]
   L2  students/{sid}/component_mastery/{kind}:
         {kind, student_id, updated_at,
-         components: {id: {attempts, correct, last_at}}}
+         components: {id: {attempts, correct, last_at, mixed?}}}
+  `mixed` is what was answered in its place: {other: count}.
 The L2 doc is incremented inside save_attempt and is rebuildable from L0 by
 scripts/backfill_component_mastery.py.
 
@@ -25,6 +26,26 @@ KIND_PATTERN = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
 MAX_ROWS = 200
 MAX_ID_LENGTH = 40
 MAX_COUNT = 1000
+MAX_MIXED = 12
+
+
+def _clean_mixed(raw: Any, wrong: int) -> Dict[str, int]:
+    """{other: count} of a row's wrong answers; {} when malformed or more than the row got wrong."""
+    if not isinstance(raw, dict) or not raw or len(raw) > MAX_MIXED:
+        return {}
+    for other, n in raw.items():
+        if not isinstance(other, str) or not other or len(other) > MAX_ID_LENGTH or not other.isprintable():
+            return {}
+        if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+            return {}
+    return dict(raw) if sum(raw.values()) <= wrong else {}
+
+
+def add_mixed(entry: Dict[str, Any], mixed: Dict[str, int]) -> None:
+    """Add a row's mix-ups to a tally entry; an entry with none has no `mixed` key."""
+    for other, n in mixed.items():
+        at = entry.setdefault("mixed", {})
+        at[other] = at.get(other, 0) + n
 
 
 def clean_component_evidence(raw: Any) -> List[Dict[str, Any]]:
@@ -33,6 +54,7 @@ def clean_component_evidence(raw: Any) -> List[Dict[str, Any]]:
     A row needs a kind matching KIND_PATTERN, a printable id of at most
     MAX_ID_LENGTH characters, 1 <= attempts <= MAX_COUNT and
     0 <= correct <= attempts. Rows for the same (kind, id) are added together.
+    A malformed `mixed` is dropped and its row kept.
     """
     if not isinstance(raw, list):
         return []
@@ -55,16 +77,18 @@ def clean_component_evidence(raw: Any) -> List[Dict[str, Any]]:
         entry = merged.setdefault((kind, cid), {"kind": kind, "id": cid, "attempts": 0, "correct": 0})
         entry["attempts"] += attempts
         entry["correct"] += correct
+        add_mixed(entry, _clean_mixed(row.get("mixed"), attempts - correct))
     return list(merged.values())
 
 
-def tally_by_kind(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, int]]]:
-    """Cleaned rows as {kind: {id: {attempts, correct}}}."""
-    out: Dict[str, Dict[str, Dict[str, int]]] = {}
+def tally_by_kind(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """Cleaned rows as {kind: {id: {attempts, correct, mixed?}}}."""
+    out: Dict[str, Dict[str, Dict[str, Any]]] = {}
     for row in rows:
         entry = out.setdefault(row["kind"], {}).setdefault(row["id"], {"attempts": 0, "correct": 0})
         entry["attempts"] += row["attempts"]
         entry["correct"] += row["correct"]
+        add_mixed(entry, row.get("mixed") or {})
     return out
 
 
