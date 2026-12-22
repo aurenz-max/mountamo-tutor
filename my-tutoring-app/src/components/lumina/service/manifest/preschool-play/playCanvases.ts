@@ -91,6 +91,10 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   // Words
   "copy-kitty": { title: "Copy Kitty", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-4",
     skill: "Watch Kitty do a move, then say the action word or tap its picture so Puppy does it, ending with two moves in order. Naming action words for a four-year-old." },
+  "who-pulls": { title: "Who Pulls the Wagon?", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-4",
+    skill: "Hear a sentence like 'the dog pulls the cat' and put each friend in the right place. The order of the words tells who does what, for age 4." },
+  "in-the-tent": { title: "In the Tent", subject: "MATHEMATICS", strand: "Number", tier: "age-3",
+    skill: "Watch bunnies hop in and out of a tent, then pick a carrot for each one inside, up to three. First adding and taking away for a three-year-old." },
   "who-is-sleeping": { title: "Who Is Sleeping?", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",
     skill: "Hear an action word (sleeping, jumping, eating, taking a bath) and find who is doing it. First action words for a three-year-old." },
   "sticker-on-teddy": { title: "A Sticker on Teddy", subject: "LANGUAGE_ARTS", strand: "Words", tier: "age-3",

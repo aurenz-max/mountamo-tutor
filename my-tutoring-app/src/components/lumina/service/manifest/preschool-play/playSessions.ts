@@ -58,6 +58,9 @@ export const SESSION_NEW: Record<string, string> = {
   'all-letter-post': 'play-letter-board',
   // Case Jars (12-21): all 26 capital and small pairs, on Birthday Day.
   'case-jars': 'play-birthday-candles',
+  // Two canvases from the Opus specs (12-22): one more and one fewer out of sight, and who does what by word order.
+  'in-the-tent': 'play-lunch-for-friends',
+  'who-pulls': 'play-who-lives-here',
 };
 
 /** A session is at most this many canvases, like a day used to be. */
