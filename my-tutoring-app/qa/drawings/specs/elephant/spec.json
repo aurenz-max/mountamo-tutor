@@ -1,0 +1,28 @@
+{
+ "id": "elephant",
+ "kind": "animal",
+ "words": [
+  "elephant"
+ ],
+ "emoji": [
+  "🐘"
+ ],
+ "subject": "an African elephant with big ears, a long trunk and two tusks, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is very big and has a long trunk",
+  "stand_in": "🐘"
+ },
+ "about": "A grown African savanna elephant, 3.2 m at the shoulder. It never has all four feet off the ground.",
+ "shows": [
+  "wild animals",
+  "mammals",
+  "four legs",
+  "trunk",
+  "tusks",
+  "big and small",
+  "how animals move",
+  "letter E"
+ ],
+ "moves": "It walks on the spot. Its trunk swings and its ears fan slowly."
+}
