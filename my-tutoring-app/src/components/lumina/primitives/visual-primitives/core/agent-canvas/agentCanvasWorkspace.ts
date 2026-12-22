@@ -59,10 +59,10 @@ export function canvasPage(item: Pick<CanvasChallenge, 'html' | 'params'>, page?
 }
 
 /** What a tapped picture asks the tutor to say (`lumina.say`): that word only, once. Question-side audio, never an answer. */
-export const canvasHearRequest = (word: string) => `The learner tapped a picture on the canvas. Say only this word, once: "${word}".`;
+export const canvasHearRequest = (word: string) => `The learner tapped a picture on the screen. Say only this word, once: "${word}".`;
 
 /** The same for a letter's sound or name (`heardLetter`). */
-export const canvasHearLetterRequest = (request: string) => `The learner tapped something on the canvas to hear it. ${request}`;
+export const canvasHearLetterRequest = (request: string) => `The learner tapped something on the screen to hear it. ${request}`;
 
 export interface CanvasTry { work: string; correct: boolean }
 
@@ -109,11 +109,11 @@ export function withoutAnswers(item: CanvasChallenge, scene: unknown, canvasId?:
 }
 
 /** The canvas's name, unless it says an answer ("Read with a: cat, pan, hat"). */
-const safeTitle = (item: CanvasChallenge): { canvas?: string } =>
-  item.spoken && !item.spoken.open && keyAnswers(canvasSpokenKey(item.spoken)).some(a => containsPhrase(item.title, a)) ? {} : { canvas: item.title };
+const safeTitle = (item: CanvasChallenge): { name?: string } =>
+  item.spoken && !item.spoken.open && keyAnswers(canvasSpokenKey(item.spoken)).some(a => containsPhrase(item.title, a)) ? {} : { name: item.title };
 
 /** The learner's work in words: what the canvas shows now. Never the goal. */
-export const describeCanvasWork = (scene: unknown): string => `the canvas now: ${sceneWords(scene)}`.slice(0, 300);
+export const describeCanvasWork = (scene: unknown): string => `on the screen: ${sceneWords(scene)}`.slice(0, 300);
 
 export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries: readonly CanvasTry[]; solved: boolean; canvasId?: string }): SceneOf {
   // An explain item: the tutor is the character (the kit's teach scene, `surfaceScene.ts`), and the canvas is what the
@@ -121,9 +121,9 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
   if (item.teach) {
     const t = item.teach;
     return { objects: [], facts: {
-      task: `the learner explains out loud to ${t.character}; you play ${t.character}. The learner may move things on the canvas to show what they mean`,
-      prompt: item.ask,
-      canvas: item.title,
+      task: `the learner explains out loud to ${t.character}; you play ${t.character}. The learner may move things on the screen to show what they mean`,
+      question: item.ask,
+      name: item.title,
       character: `${t.character}, who thinks: "${t.holds}"`.slice(0, 400),
       ...(t.presses.length ? { presses: t.presses.map((p, i) => `press ${i + 1}: "${p}"`).join('; ').slice(0, 500) } : {}),
       shownWork: sceneWords(view.scene ?? item.scene),
@@ -137,17 +137,17 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
   const byVoice = !!item.proof?.some(step => step.do === 'voice' || step.do === 'voiceHeard');
   return { objects: [], facts: {
     task: byVoice
-      ? 'the learner works this canvas with their own voice, and the canvas checks itself as soon as it does what the prompt asks; there is nothing on the screen to touch for the voice. After each of their turns the lesson hears how they used their voice (soft, ordinary or loud) and the canvas answers; shownWork says what it heard. Never praise or judge the voice yourself: say what the canvas did'
+      ? 'the learner plays with their own voice, and the screen moves on by itself as soon as the voice does what the question asks; there is nothing on the screen to touch for the voice. After each of their turns the lesson hears how they used their voice (soft, ordinary or loud) and the screen answers; shownWork says what it heard. Never praise or judge the voice yourself: say what happened on the screen'
       : item.spoken
-      ? 'answer the prompt out loud, or show the answer on the canvas (drag, place, set, run); the canvas checks itself as soon as it shows the answer'
-      : 'operate the canvas (drag, place, set, run) until it does what the prompt asks; the canvas checks itself the moment it does, so there is nothing to press. More than one finished canvas can be right',
-    prompt: item.ask,
+      ? 'say the answer out loud, or show it on the screen by moving, tapping or holding things; the screen moves on by itself as soon as it shows the answer'
+      : 'do what the question asks by moving, tapping or holding things on the screen; the screen moves on by itself the moment it is right. More than one way can be right',
+    question: item.ask,
     ...safeTitle(item),
     // `shownWork`, not `now`: the observer leaves the shown path's state out when the answer was said (observeDialogue.ts).
     shownWork: sceneWords(view.solved ? view.scene ?? item.scene : withoutAnswers(item, view.scene ?? item.scene, view.canvasId)),
     step: view.solved ? 'it worked' : view.tries.length ? 'trying again' : 'not started',
     tries: view.tries.length ? view.tries.map((t, i) => `try ${i + 1}: ${t.work}`).join('; ').slice(0, 400) : 'none yet',
-    constraints: 'The canvas judges itself and moves on when it is right: never tell the learner to press or tap Check. If they seem finished and nothing happened, it is not right yet: ask what they see. You may name the things on the canvas and say what changed when the learner acted. How many, which one or what something says is theirs to find when the prompt asks it: never say it, count it for them or hint at it. Never say what to set, where to put a thing, or which values meet the goal.',
+    constraints: 'The screen moves on by itself when it is right: never tell the learner to press or tap Check. If they seem finished and nothing happened, it is not right yet: ask what they see. You may name the things on the screen and say what changed when the learner acted. How many, which one or what something says is theirs to find when the question asks it: never say it, count it for them or hint at it. Never say what to set, where to put a thing, or which values meet the goal.',
   } };
 }
 
