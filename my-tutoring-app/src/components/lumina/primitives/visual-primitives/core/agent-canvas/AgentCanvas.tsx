@@ -32,6 +32,8 @@ import { CanvasPilotVote } from './CanvasPilotVote';
 import { namedEvidence, reportNamedEvidence } from './namedMisconception';
 import { mergeVoice, pretendVoice, voiceFeed } from '../../../../service/agent-kit/canvas/canvasVoice';
 import { LessonVoiceBridge } from './LessonVoiceBridge';
+import { letterPicked } from '../../../../service/core/agent-canvas/letterAsk';
+import { letterTallies, letterTries, type LetterHands } from './letterTries';
 import { movesNeeded, reportHands, tellsWrongPicks, watchHands, type HandsWatch } from './canvasHands';
 
 // ============================================================================
@@ -167,9 +169,18 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   // The play note's record of the child's hands (`canvasHands.ts`): one watcher per problem on screen.
   const hands = useRef<HandsWatch | null>(null);
+  // The same watch, for a problem about one letter: what the child did first (`letterTries.ts`).
+  const letterHands = useRef(new Map<string, LetterHands>());
+  useEffect(() => {
+    if (session && !letterHands.current.has(session.id)) letterHands.current.set(session.id, { shownAt: Date.now() });
+  }, [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- once per problem
   useEffect(() => {
     if (!current || !session || !canvasId) return;
-    const watch = watchHands(current, what => reportHands({ kind: 'wrong', canvasId, problem: session.id, what }));
+    const watch = watchHands(current, (what, id) => {
+      const picked = letterPicked(current.params, id), seen = letterHands.current.get(session.id);
+      if (seen && picked && !seen.wrong) { seen.wrong = { picked, helped: current.id !== session.id }; seen.answeredAt ??= Date.now(); }
+      reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? `picked ${picked} for ${String(current.params?.target)}` : what });
+    });
     hands.current = watch;
     return () => { watch.stop(); if (hands.current === watch) hands.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a new problem or a lever's version of it, never a new object for the same one
@@ -197,6 +208,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: correct ? 'Yes, that works.' : 'Not yet. Look at what the canvas shows, then change something.', status: correct ? 'correct' : 'incorrect' });
     const work = describeCanvasWork(scene);
+    const seen = session ? letterHands.current.get(session.id) : undefined;
+    if (seen) seen.answeredAt ??= Date.now();
     // A problem built to test a named misconception: this Check is evidence for or against it.
     const named = session ? namedEvidence(current, { correct, scene, earlierTries: tries.length, helped: current.id !== session.id }) : null;
     if (named && current.missId) reportNamedEvidence(named, { missId: current.missId, source: `canvas:${canvasId ?? title}#${current.id}`, subskillId });
@@ -220,6 +233,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     setActs(n => n + 1);
     if (canvasId) reportHands({ kind: 'move', canvasId });
     hands.current?.act(act);
+    const seen = session ? letterHands.current.get(session.id) : undefined;
+    if (seen) seen.touched = true;
     setFeedback(null);
     SoundManager.playById(act.type === 'drop' ? 'snap' : 'tap');
   };
@@ -227,11 +242,13 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   finish.current = (result) => {
     if (hasSubmitted || progress.recordsEvaluation === false) return;
     const total = challenges.length;
+    const letters = letterTries(challenges, letterHands.current, result.teachingAttempts ?? []), tallies = letterTallies(letters);
     const metrics: AgentCanvasMetrics = {
       type: 'agent-canvas', challengeType, totalChallenges: total, correctCount: result.solvedCount, attemptsCount: result.attemptsCount,
       firstTryCount: result.firstTryCount, hintsViewed: 0, overallAccuracy: result.accuracy,
       averageAttemptsPerChallenge: total ? Math.round((result.attemptsCount / total) * 10) / 10 : 0,
       ...(data.set ? { set: data.set } : {}),
+      ...(letters.length ? { letterTries: letters } : {}), ...(tallies.length ? { componentTallies: tallies } : {}),
       // Each problem's own difficulty, for per-problem analysis; the set's score is never stamped on its parts.
       ...(challenges.some(c => c.difficulty) ? { problemDifficulty: challenges.map(c => ({ challengeId: c.id, ...(c.difficulty ? { band: c.difficulty.band, score: c.difficulty.score } : {}), ...(c.teach ? { explain: true } : {}) })) } : {}),
     };

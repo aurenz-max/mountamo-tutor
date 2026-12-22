@@ -172,7 +172,49 @@ const SPELLING: ComponentKind = {
     attempts: u.attempts, correct: u.unit.includes('>') ? (p.right ? u.attempts : 0) : u.correct })))),
 };
 
-export const COMPONENT_KINDS: readonly ComponentKind[] = [LETTER_SOUND, SPELLING];
+/** A unit `p` or `p>t` (t was picked for p) as one row. */
+const pickRow = (kind: string, u: ComponentTally['units'][number], idOf: (letter: string) => string | undefined): ComponentEvidence[] => {
+  const [asked, picked] = u.unit.split('>'), id = idOf(asked);
+  return id ? [{ kind, id, attempts: u.attempts, correct: u.correct, ...(picked && u.attempts > u.correct ? { mixed: { [picked]: u.attempts - u.correct } } : {}) }] : [];
+};
+
+const singleLetters = (): ComponentInfo[] => letterSoundComponents().filter(c => /^[a-z]$/.test(c.label) && c.group.startsWith('Letter group'));
+
+/**
+ * A letter and its sound matched by picking, one of two or three, in a preschool letter game. Kept apart from
+ * `letter_sound`: a pick can be right by luck, and a lesson draws its weak sounds from what the child said out loud.
+ */
+const LETTER_SOUND_PICK: ComponentKind = {
+  kind: 'letter_sound_pick',
+  title: 'Letter sounds picked in games',
+  unit: 'a letter whose sound was picked, or found from its sound, on the first try; `p>t` when t was picked for p',
+  library: 'service/wordSpace/lexicon.json',
+  display: 'ComponentMasteryGrid',
+  counted: 'first picks counted, with no help',
+  outcome: 'picked right first',
+  components: singleLetters,
+  expand: units => mergeEvidence(units.flatMap(u => pickRow('letter_sound_pick', u, l => singleLetters().find(c => c.label === l)?.id))),
+};
+
+const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const letterNames: ComponentInfo[] = [
+  ...ALPHABET.map(l => ({ id: l.toUpperCase(), label: l.toUpperCase(), group: 'Capital letters' })),
+  ...ALPHABET.map(l => ({ id: l, label: l, group: 'Small letters' })),
+];
+/** Letters by name, said or picked. A capital and its small letter are two shapes to know. */
+const LETTER_NAME: ComponentKind = {
+  kind: 'letter_name',
+  title: 'Letter names',
+  unit: 'a letter as printed (`S`, `s`) named or found by name on the first try; `b>d` when d was picked for b',
+  library: 'service/componentMastery/registry.ts',
+  display: 'ComponentMasteryGrid',
+  counted: 'first answers counted, with no help',
+  outcome: 'right first',
+  components: () => letterNames,
+  expand: units => mergeEvidence(units.flatMap(u => pickRow('letter_name', u, l => letterNames.find(c => c.id === l)?.id))),
+};
+
+export const COMPONENT_KINDS: readonly ComponentKind[] = [LETTER_SOUND, LETTER_SOUND_PICK, LETTER_NAME, SPELLING];
 
 export const componentKind = (kind: string): ComponentKind | undefined => COMPONENT_KINDS.find(k => k.kind === kind);
 

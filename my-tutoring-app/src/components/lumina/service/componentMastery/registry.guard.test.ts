@@ -5,7 +5,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { KIND_PATTERN, MAX_COMPONENT_ID, validTallies } from './contract';
+import { KIND_PATTERN, MAX_COMPONENT_ID, mergeEvidence, validTallies } from './contract';
 import { COMPONENT_KINDS, componentKind, expandTallies } from './registry';
 
 const LUMINA = resolve(__dirname, '../..');
@@ -131,5 +131,29 @@ describe('tally validation', () => {
     expect(validTallies([{ kind: 'letter_sound', units: [{ unit: 'ship', attempts: 1, correct: 2 }] }])).toBe(false);
     expect(validTallies([{ kind: 'letter_sound', units: [{ unit: '', attempts: 1, correct: 1 }] }])).toBe(false);
     expect(validTallies('x')).toBe(false);
+  });
+});
+
+describe('letters in the preschool games', () => {
+  it('a wrong pick counts against the letter asked and keeps what was picked', () => {
+    const k = componentKind('letter_sound_pick')!;
+    expect(k.expand([{ unit: 'p', attempts: 2, correct: 2 }, { unit: 'p>t', attempts: 1, correct: 0 }, { unit: 'i>a', attempts: 2, correct: 0 }, { unit: 'sh', attempts: 1, correct: 1 }]))
+      .toEqual([{ kind: 'letter_sound_pick', id: 'p/P', attempts: 3, correct: 2, mixed: { t: 1 } }, { kind: 'letter_sound_pick', id: 'i/IH', attempts: 2, correct: 0, mixed: { a: 2 } }]);
+    // Every letter a sound canvas teaches has a cell (x and q have no sound canvas).
+    const labels = k.components().map(c => c.label);
+    for (const l of 'abcdefghijklmnoprstuvwyz') expect(labels, l).toContain(l);
+  });
+
+  it('a capital and its small letter are named apart', () => {
+    const k = componentKind('letter_name')!;
+    expect(k.components()).toHaveLength(52);
+    expect(k.expand([{ unit: 'B', attempts: 1, correct: 1 }, { unit: 'b>d', attempts: 1, correct: 0 }]).map(r => [r.id, r.correct, r.mixed])).toEqual([['B', 1, undefined], ['b', 0, { d: 1 }]]);
+  });
+
+  it('merging rows adds their mix-ups', () => {
+    const row = (n: number) => ({ kind: 'letter_name', id: 'b', attempts: n, correct: 0, mixed: { d: n } });
+    const rows = [row(1), row(2)];
+    expect(mergeEvidence(rows)).toEqual([row(3)]);
+    expect(rows[0].mixed).toEqual({ d: 1 });
   });
 });

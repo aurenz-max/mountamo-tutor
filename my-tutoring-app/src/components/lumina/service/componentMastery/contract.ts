@@ -25,6 +25,8 @@ export interface ComponentEvidence {
   id: string;
   attempts: number;
   correct: number;
+  /** What was answered in its place, and how often: `{ a: 2 }`. Counts wrong answers only. */
+  mixed?: Record<string, number>;
 }
 
 /** One component of a kind, in the order the grid shows it. */
@@ -59,7 +61,9 @@ export function mergeEvidence(rows: readonly ComponentEvidence[]): ComponentEvid
   const by = new Map<string, ComponentEvidence>();
   for (const r of rows) {
     const key = `${r.kind}\n${r.id}`, at = by.get(key);
-    if (at) { at.attempts += r.attempts; at.correct += r.correct; } else by.set(key, { ...r });
+    if (!at) { by.set(key, { ...r, ...(r.mixed ? { mixed: { ...r.mixed } } : {}) }); continue; }
+    at.attempts += r.attempts; at.correct += r.correct;
+    for (const [other, n] of Object.entries(r.mixed ?? {})) at.mixed = { ...at.mixed, [other]: (at.mixed?.[other] ?? 0) + n };
   }
   return Array.from(by.values()).sort((a, b) => b.attempts - a.attempts).slice(0, MAX_EVIDENCE);
 }
