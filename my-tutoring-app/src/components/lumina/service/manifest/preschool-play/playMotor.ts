@@ -16,7 +16,7 @@
 export type MotorStep =
   | 'tap' | 'hold' | 'pull' | 'drag-to-one' | 'drag-to-choice' | 'fit'
   | 'dab' | 'draw' | 'trace'
-  | 'tap-in-time' | 'keys' | 'speak';
+  | 'tap-in-time' | 'keys' | 'speak' | 'build';
 
 export interface MotorRung {
   /** What the child does, in Chris's words for the ladder. */
@@ -45,6 +45,8 @@ export const MOTOR_LADDER: Record<MotorStep, MotorRung> = {
   // Sorting a few things into two or three baskets is this same move, more times.
   'drag-to-choice': { does: 'drag a thing to the right one of a few places', after: 'drag-to-one', bar: BAR, moving: true, intro: 'puddle-jump' },
   fit: { does: 'drag a piece into a gap, a hole, a slot or a line that only it fits', after: 'drag-to-choice', bar: BAR, moving: true, intro: 'string-the-beads' },
+  // An open build (USER 2026-12-17): many pieces, each dragged anywhere, moved again or given back, until the thing works.
+  build: { does: 'put blocks anywhere to make something, move them and take them back', after: 'fit', bar: BAR, moving: true, intro: 'puppy-house' },
   // Drawing
   dab: { does: 'press to make a dot where it is wanted', after: 'tap', bar: BAR, intro: 'ladybug-spots' },
   draw: { does: 'draw a line, a ring or a shape freehand', after: 'pull', bar: BAR, moving: true, intro: 'ring-around' },
@@ -56,6 +58,7 @@ export const MOTOR_LADDER: Record<MotorStep, MotorRung> = {
 
 /** The hardest move each play canvas asks for. Taps to press Check are not counted: every canvas has those. */
 export const CANVAS_MOTOR: Record<string, MotorStep> = {
+  'who-pulls': 'drag-to-choice',
   // tap
   'pop-the-bubbles': 'tap', 'wake-the-puppy': 'tap', 'first-this-then-that': 'tap', 'find-my-friend': 'tap',
   'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
@@ -70,12 +73,12 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'memory-pairs': 'tap', 'odd-one-out': 'tap', 'what-is-missing': 'tap', 'little-shop': 'tap', 'lost-hat': 'tap',
   'follow-the-arrows': 'tap', 'peekaboo-box': 'tap', 'firefly-lights': 'tap', 'cup-shuffle': 'tap',
   'pop-the-balloon': 'tap', 'loud-and-soft': 'tap', 'paint-pots': 'tap', 'copy-the-tune': 'tap', 'drum-machine': 'tap',
-  'big-bell-little-bell': 'tap', 'make-a-monster': 'tap', 'count-the-chicks': 'tap', 'how-many-bugs': 'tap',
+  'big-bell-little-bell': 'tap', 'make-a-monster': 'tap', 'count-the-chicks': 'tap', 'how-many-bugs': 'tap', 'in-the-tent': 'tap',
   // tap in time
   'simon-bear': 'tap-in-time', 'echo-drums': 'tap-in-time', 'march-with-the-band': 'tap-in-time',
   'freeze-dance': 'tap-in-time', 'my-turn-your-turn': 'tap-in-time',
   // hold
-  'power-up-robot': 'hold', 'blow-up-balloon': 'hold', 'fill-the-cup': 'hold', 'smell-the-flower': 'hold', 'stop-and-go': 'hold',
+  'power-up-robot': 'hold', 'blow-up-balloon': 'hold', 'fill-the-cup': 'hold', 'smell-the-flower': 'hold', 'stop-and-go': 'hold', 'grow-a-flower': 'hold',
   // pull
   'open-the-curtains': 'pull', 'wipe-the-window': 'pull',
   // drag to one place
@@ -84,6 +87,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'leave-some': 'drag-to-one', 'fill-the-dump-truck': 'drag-to-one', 'pack-for-grandma': 'drag-to-one',
   'load-the-truck': 'drag-to-one', 'silly-soup': 'drag-to-one',
   // drag to the right one of a few places
+  'ice-pops': 'drag-to-choice', 'tree-through-the-year': 'drag-to-choice',
   'hungry-chicks': 'drag-to-choice', 'puppy-needs': 'drag-to-choice', 'bear-senses': 'drag-to-one',
   'puddle-jump': 'drag-to-choice', 'octopus-hide': 'drag-to-choice', 'where-is-kitty': 'drag-to-choice',
   'behind-the-tree': 'drag-to-choice', 'lunch-line': 'drag-to-choice', 'up-and-down': 'drag-to-choice',
@@ -99,6 +103,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-is-alone': 'drag-to-choice', 'make-it-right': 'drag-to-choice', 'toy-map': 'drag-to-choice',
   'hide-by-color': 'drag-to-choice',
   // drag to a choice of places, several times over (sorting)
+  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice', 'all-letter-post': 'tap', 'case-jars': 'tap',
   'first-sound-basket': 'drag-to-choice', 'big-and-little-letters': 'drag-to-choice', 'letter-board': 'drag-to-choice', 'fire-truck-each': 'drag-to-choice',
   'bone-for-each-dog': 'drag-to-choice', 'hard-hats': 'drag-to-choice', 'big-bed-small-bed': 'drag-to-choice', 'three-bears-beds': 'drag-to-choice',
   'boat-or-truck': 'drag-to-choice', 'oops-move-it': 'drag-to-choice', 'dino-bedtime': 'drag-to-choice', 'sock-baskets': 'drag-to-choice',
@@ -112,6 +117,9 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'two-halves': 'fit', 'next-train-car': 'fit', 'build-the-house': 'fit', 'longer-snake': 'fit',
   'copy-the-tower': 'fit', 'tower-to-the-nest': 'fit', 'party-flags': 'fit', 'how-it-grows': 'fit',
   'make-a-snowman': 'fit', 'butterfly-wings': 'fit', 'rainbow-gap': 'fit',
+  // build: blocks anywhere, many builds right
+  'puppy-house': 'build', 'turtle-steps': 'build', 'teddy-raft': 'build', 'snowman-shade': 'build', 'river-bridge': 'build',
+  'chick-pen': 'build', 'marble-run': 'build',
   // drawing
   'ladybug-spots': 'dab',
   'ring-around': 'draw', 'chalk-shapes': 'draw', 'fence-the-lambs': 'draw', 'fence-the-sheep': 'draw', 'draw-a-face': 'draw',
@@ -120,4 +128,37 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   // keys and voice
   'frog-keys': 'keys', 'key-letters': 'keys',
   'tell-puppy': 'speak', 'copy-kitty': 'speak', 'soft-voice-big-voice': 'speak', 'count-out-loud': 'speak',
+  // the literacy ladder (USER 2026-12-22)
+  'abc-a-to-g': 'fit', 'abc-h-to-n': 'fit', 'abc-o-to-u': 'fit', 'abc-v-to-z': 'fit', 'peg-the-sentence': 'fit',
+  'book-fox-and-hen': 'drag-to-choice', 'book-pig-and-cat': 'drag-to-choice', 'read-a-few-words': 'drag-to-choice',
+  'read-mixed-short-words': 'drag-to-choice', 'read-short-a': 'drag-to-choice', 'read-short-e': 'drag-to-choice',
+  'read-short-i': 'drag-to-choice', 'read-short-o': 'drag-to-choice', 'read-short-u': 'drag-to-choice',
+  'letter-post': 'drag-to-choice', 'label-it': 'drag-to-choice',
+  'count-the-sounds': 'drag-to-one', 'finish-the-rhyme': 'drag-to-one', 'letter-names-bjw': 'drag-to-one',
+  'letter-names-ipn': 'drag-to-one', 'letter-names-keh': 'drag-to-one', 'letter-names-mdc': 'drag-to-one',
+  'letter-names-rgo': 'drag-to-one', 'letter-names-sat': 'drag-to-one', 'letter-names-ulf': 'drag-to-one',
+  'letter-names-vyz': 'drag-to-one', 'letter-names-xqs': 'drag-to-one', 'letter-sounds-bjw': 'drag-to-one',
+  'letter-sounds-ipn': 'drag-to-one', 'letter-sounds-keh': 'drag-to-one', 'letter-sounds-mdc': 'drag-to-one',
+  'letter-sounds-rgo': 'drag-to-one', 'letter-sounds-sat': 'drag-to-one', 'letter-sounds-ulf': 'drag-to-one',
+  'letter-sounds-vyz': 'drag-to-one', 'sight-words-can-we-like': 'drag-to-one',
+  'sight-words-i-see-the': 'drag-to-one', 'sight-words-is-it-in': 'drag-to-one',
+  'sight-words-my-go-to': 'drag-to-one', 'sight-words-you-and-a': 'drag-to-one', 'rhyme-house': 'drag-to-one',
+  'do-they-rhyme': 'tap', 'drive-a-sound-away': 'tap', 'drive-a-word-away': 'tap', 'let-go-the-odd-one': 'tap',
+  'partners-look-alikes': 'tap', 'partners-look-alikes-2': 'tap', 'partners-small-aerdg': 'tap',
+  'partners-small-mnhl': 'tap', 'partners-small-tfijy': 'tap', 'slide-and-read': 'tap',
+  'three-sounds-one-word': 'tap', 'two-sounds-one-word': 'tap', 'word-in-two-pieces': 'tap', 'print-page': 'tap',
+  'make-the-opposite': 'tap', 'riddle-cards': 'tap',
+  'first-sound-hold': 'speak', 'first-sound-quick': 'speak', 'last-sound': 'speak', 'middle-sound': 'speak',
+  'say-the-names-ehrgo': 'speak', 'say-the-names-nmdck': 'speak', 'say-the-names-satip': 'speak',
+  'say-the-names-ulfbj': 'speak', 'say-the-names-wvyzx': 'speak', 'say-the-sounds-erogk': 'speak',
+  'say-the-sounds-nmdch': 'speak', 'say-the-sounds-satip': 'speak', 'say-the-sounds-ulfbj': 'speak',
+  'say-the-sounds-wvyzn': 'speak',
+  'trace-curves': 'trace', 'trace-humps': 'trace', 'trace-round': 'trace', 'trace-slants': 'trace',
+  'trace-straight': 'trace', 'trace-tails': 'trace',
+  'partners-tricky-bdpq': 'tap', 'middle-sound-2': 'speak', 'read-two-letters': 'speak',
+  'read-x-at-the-end': 'drag-to-choice', 'read-two-words': 'drag-to-choice', 'read-one-sentence': 'drag-to-choice',
+  'more-two-words': 'drag-to-choice', 'more-sentences': 'drag-to-choice', 'read-a-or-i': 'drag-to-choice',
+  'read-o-or-u': 'drag-to-choice', 'read-e-or-i': 'drag-to-choice', 'last-letter': 'drag-to-one', 'middle-letter': 'drag-to-one',
+  'short-a-words': 'fit', 'short-e-words': 'fit', 'short-i-words': 'fit', 'short-o-words': 'fit', 'short-u-words': 'fit',
+  'change-a-letter': 'fit', 'word-family': 'drag-to-one', 'make-a-word': 'fit',
 };

@@ -1,0 +1,489 @@
+{
+ "id": "partners-small-aerdg",
+ "title": "Big and Small: a e r d g",
+ "request": {
+  "topic": "Big and small letters: a, e, r, d, g",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Find the small partner of the capital letters A, E, R, D, G."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the small one looks very different. One pair a problem, and only this kind of pair in the whole canvas.",
+  "The capital is on the friend's card and its name is in the ask, so the only thing to find is the small shape."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "a",
+    "cards": [
+     "d",
+     "a",
+     "e"
+    ],
+    "show": "A",
+    "place": "forest",
+    "friend": "bunny"
+   },
+   "ask": "This is big A. Hop to small A.",
+   "goal": "The friend stands at the sign with small a.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "A a"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "A a",
+      "cards": [
+       "a",
+       "e"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "e",
+    "cards": [
+     "e",
+     "r",
+     "g"
+    ],
+    "show": "E",
+    "place": "forest",
+    "friend": "bunny"
+   },
+   "ask": "Big E needs its small partner. Where is it?",
+   "goal": "The friend stands at the sign with small e.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "E e"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "E e",
+      "cards": [
+       "r",
+       "e"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "r",
+    "cards": [
+     "d",
+     "a",
+     "r"
+    ],
+    "show": "R",
+    "place": "forest",
+    "friend": "bunny"
+   },
+   "ask": "Where is the small R?",
+   "goal": "The friend stands at the sign with small r.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "R r"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "R r",
+      "cards": [
+       "r",
+       "d"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "d",
+    "cards": [
+     "e",
+     "d",
+     "g"
+    ],
+    "show": "D",
+    "place": "forest",
+    "friend": "bunny"
+   },
+   "ask": "Hop from big D to small D.",
+   "goal": "The friend stands at the sign with small d.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "D d"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "D d",
+      "cards": [
+       "g",
+       "d"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "g",
+    "cards": [
+     "g",
+     "a",
+     "r"
+    ],
+    "show": "G",
+    "place": "forest",
+    "friend": "bunny"
+   },
+   "ask": "One more! Find small G.",
+   "goal": "The friend stands at the sign with small g.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another small letter",
+     "says": "Now the card shows both of them, big and small. Find the small one.",
+     "params": {
+      "show": "G g"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "seeing both did not help",
+     "says": "Only two signs now, and both letters on the card.",
+     "params": {
+      "show": "G g",
+      "cards": [
+       "g",
+       "a"
+      ]
+     },
+     "ask": "Find the small letter from the card.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a big letter has a small partner",
+  "summary": "Big and small letters, one kind of pair: the child finds the small partner of A, E, R, D, G, where the small one looks very different."
+ }
+}

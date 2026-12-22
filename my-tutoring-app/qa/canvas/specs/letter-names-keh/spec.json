@@ -1,0 +1,399 @@
+{
+ "id": "letter-names-keh",
+ "title": "Meet K, E and H",
+ "request": {
+  "topic": "Letter names: K, E and H",
+  "grade": "preschool (age 4)",
+  "objective": "Name the capital letters K, E and H: match each one, find one when its name is said, then say one."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the names of three capital letters. The hands are already known (tap a sign; drag to one place).",
+  "Problems 1 and 2 meet a letter each with its card beside the friend. Problem 3 names the third letter with no card: the other two are known, so it is the one left. Problem 4 asks for a name out loud, or the shell that says it. A play day shows the first four, then the last four after an easy time.",
+  "A tap on a shell only plays it; only a drag chooses, so a child who listens to all three has not guessed."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "K",
+    "cards": [
+     "E",
+     "H",
+     "K"
+    ],
+    "show": "K",
+    "place": "snow",
+    "friend": "bear"
+   },
+   "ask": "This is K. Hop to another K.",
+   "goal": "The friend stands at the sign with K.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "E",
+    "cards": [
+     "K",
+     "E",
+     "H"
+    ],
+    "show": "E",
+    "place": "snow",
+    "friend": "bear"
+   },
+   "ask": "Now meet E. Where is another E?",
+   "goal": "The friend stands at the sign with E.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "H",
+    "cards": [
+     "K",
+     "E",
+     "H"
+    ],
+    "place": "snow",
+    "friend": "bear"
+   },
+   "ask": "One more new letter: H. Hop to H!",
+   "goal": "The friend stands at the sign with H.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "H"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "K",
+       "H"
+      ],
+      "show": "H"
+     },
+     "ask": "Here is H. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "K",
+    "shells": [
+     "h",
+     "k",
+     "e"
+    ],
+    "place": "snow",
+    "friend": "bear"
+   },
+   "ask": "What is this letter called? Say it, or bring its shell.",
+   "goal": "The shell that says the name of K is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-2"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name",
+     "says": "Here is some of the alphabet song. Sing these letters, and stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing up to the letter did not help",
+     "says": "Now there are only two shells. Tap each one and listen.",
+     "params": {
+      "shells": [
+       "h",
+       "k"
+      ]
+     },
+     "ask": "Which shell says the name of this letter?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "E",
+    "cards": [
+     "E",
+     "K",
+     "H"
+    ],
+    "place": "snow",
+    "friend": "bear"
+   },
+   "ask": "Which one is E? Hop there.",
+   "goal": "The friend stands at the sign with E.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "E"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "E",
+       "K"
+      ],
+      "show": "E"
+     },
+     "ask": "Here is E. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a letter has a name",
+  "summary": "Letter names, one small set: the child meets the capital letters K, E and H, says the name of one, and finds one when the tutor says its name."
+ }
+}

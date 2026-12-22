@@ -1,0 +1,308 @@
+{
+ "id": "suffix-press",
+ "title": "Ending Press",
+ "request": {
+  "topic": "Spelling words with endings",
+  "grade": "3",
+  "objective": "Add endings to base words using the spelling rules: drop a final silent e before a vowel ending, double the last consonant after one short vowel, change y to i after a consonant (not before -ing), and change nothing when the ending starts with a consonant."
+ },
+ "from": "qa/canvas/hopper/entries/curriculum-literacy-4-5.json suffix-press (literacy roadmap LR-24)",
+ "program": "program.tsx",
+ "polish": [
+  "Problem 1 is the grade 1 step the roadmap asked for: -ing, -er, -ed on words that need no change, with one e-drop word, so the plain endings come before the rules",
+  "The rule is derived by code from the base word's last letters and the ending's first letter; params only override a word the rule does not fit",
+  "The levers start up, so every row first shows the plain base-plus-ending spelling (runing, makeing) for the child to judge"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "spelling changes when adding endings",
+  "grades": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "summary": "The child pulls a lever on a word press (drop the e, double the last letter, change y to i) or none, so a base word plus an ending comes out spelled right (jumping, hoping, hopping, happiness, played, careful, biggest), which shows they know when an ending changes a base word's spelling and when it does not."
+ },
+ "problems": [
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "jump",
+      "end": "ing"
+     },
+     {
+      "id": "r1",
+      "base": "help",
+      "end": "er"
+     },
+     {
+      "id": "r2",
+      "base": "hope",
+      "end": "ing"
+     },
+     {
+      "id": "r3",
+      "base": "kick",
+      "end": "ed"
+     }
+    ]
+   },
+   "ask": "Each word gets its ending. Pull a lever only where the spelling needs one.",
+   "goal": "jumping, helper, hoping, kicked: only hope needs a lever (drop the e). Pulling drop e on every row is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r2-drop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-drop"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "hop",
+      "end": "ing"
+     },
+     {
+      "id": "r1",
+      "base": "hope",
+      "end": "ing"
+     },
+     {
+      "id": "r2",
+      "base": "rain",
+      "end": "ing"
+     }
+    ]
+   },
+   "ask": "Make hopping, hoping and raining. Watch how each base word ends.",
+   "goal": "hop doubles (hopping), hope drops its e (hoping), rain needs nothing. Doubling after two vowels (rainning) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "happy",
+      "end": "ness"
+     },
+     {
+      "id": "r1",
+      "base": "play",
+      "end": "ed"
+     },
+     {
+      "id": "r2",
+      "base": "cry",
+      "end": "ed"
+     },
+     {
+      "id": "r3",
+      "base": "cry",
+      "end": "ing"
+     }
+    ]
+   },
+   "ask": "Add the endings. Some y words change and some do not.",
+   "goal": "happiness and cried change y to i; played keeps its y (a vowel before it) and crying keeps it before -ing. Changing every y is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r0-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-yi"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-yi"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-yi"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "care",
+      "end": "ful"
+     },
+     {
+      "id": "r1",
+      "base": "bake",
+      "end": "er"
+     },
+     {
+      "id": "r2",
+      "base": "sad",
+      "end": "ness"
+     },
+     {
+      "id": "r3",
+      "base": "big",
+      "end": "est"
+     }
+    ]
+   },
+   "ask": "Add the endings. Check whether each ending starts with a vowel or a consonant.",
+   "goal": "careful and sadness need no lever (the ending starts with a consonant); baker drops the e; biggest doubles. Dropping the e in careful (carful) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-double"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-double"
+    }
+   ]
+  },
+  {
+   "params": {
+    "rows": [
+     {
+      "id": "r0",
+      "base": "run",
+      "end": "ing"
+     },
+     {
+      "id": "r1",
+      "base": "make",
+      "end": "ing"
+     },
+     {
+      "id": "r2",
+      "base": "swim",
+      "end": "er"
+     },
+     {
+      "id": "r3",
+      "base": "shine",
+      "end": "ing"
+     }
+    ]
+   },
+   "ask": "The press made runing, makeing, swimer and shineing. Pull the lever each word was missing.",
+   "goal": "running and swimmer double, making and shining drop the e. Pulling double on make (makking) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-drop"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-drop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#lever-r0-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r1-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r2-double"
+    },
+    {
+     "do": "click",
+     "target": "#lever-r3-drop"
+    }
+   ]
+  }
+ ]
+}

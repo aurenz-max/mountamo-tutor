@@ -1,0 +1,527 @@
+{
+ "id": "clue-words",
+ "title": "Clue Words",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "context clues around an unknown word",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child lights up the words around a made-up word that give its meaning away, picks the meaning those words force, and names the kind of clue (says what it is, gives examples, says the opposite, shows what happens), or says the passage gives no clue, which shows they use context to work out unknown words."
+ },
+ "request": {
+  "topic": "Context clues",
+  "grade": "4",
+  "objective": "Use context (a meaning set off in commas, examples, an opposite, or what a character does) to work out the meaning of an unknown word, find the words that give it away, name the kind of clue, and tell when a sentence gives no clue."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Clue Words: the meaning of a word you do not know can come from the words around it: a meaning set off in commas,\n  // examples, an opposite, or what a character does next. A short passage holds a made-up word in bold. The child taps\n  // the words that give its meaning away (they light up; tap again to let go), taps the meaning it must have, and taps\n  // the kind of clue. Some passages give no clue at all. Tapping the bold word reads the passage aloud.\n  // params.text: the passage; the made-up word is wrapped in *stars*. params.clue: [first, last] word indexes of the\n  //   clue span (read by the goal only; null when there is no clue). params.meanings: [{ id, pic, text }].\n  // params.want: the right meaning id. params.type: 'def' | 'ex' | 'opp' | 'act' | 'none' (read by the goal only).\n  const words = String(params.text || 'We rowed across the lake in a *blen,* a small boat, and fished until dark.').split(/\\s+/);\n  const isMade = w => /^\\*.*\\*[.,!?]?$/.test(w) || /^\\*/.test(w);\n  const show = w => w.replace(/\\*/g, '');\n  const meanings = Array.isArray(params.meanings) ? params.meanings.slice(0, 4) : [{ id: 'a', pic: '🚣', text: 'a small boat' }, { id: 'b', pic: '🐟', text: 'a fish' }];\n  const TYPES = [{ k: 'def', label: ['says what', 'it is'] }, { k: 'ex', label: ['gives', 'examples'] }, { k: 'opp', label: ['says the', 'opposite'] },\n    { k: 'act', label: ['shows what', 'happens'] }, { k: 'none', label: ['no clue', 'here'] }];\n\n  const [lit, setLit] = useState([]);\n  const [mean, setMean] = useState(null);\n  const [type, setType] = useState(null);\n  const span = Array.isArray(params.clue) ? params.clue : null;\n  const inSpan = i => span && i >= span[0] && i <= span[1];\n  const goalMet = mean === params.want && type === params.type\n    && (span ? lit.length > 0 && lit.some(inSpan) && lit.every(inSpan) : lit.length === 0);\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      passage: words.map(show).join(' '),\n      wordsLit: lit.length ? lit.slice().sort((a, b) => a - b).map(i => show(words[i])).join(' ') : 'none',\n      meaningPicked: mean ? meanings.find(m => m.id === mean).text : 'none',\n      clueKind: type ? TYPES.find(t => t.k === type).label.join(' ') : 'none',\n    });\n  }, [lit, mean, type, goalMet]);\n\n  const tapWord = i => {\n    if (isMade(words[i])) { lumina.say(words.map(show).join(' ')); return; }\n    setLit(o => (o.includes(i) ? o.filter(v => v !== i) : [...o, i]));\n  };\n\n  const W = 700, FS = 25, LH = 46, X0 = 26, XMAX = W - 26;\n  let x = X0, ln = 0;\n  const laid = words.map((w, i) => {\n    const ww = show(w).length * FS * 0.5 + 12;\n    if (x + ww > XMAX) { x = X0; ln += 1; }\n    const at = { i, w, x, ln, ww };\n    x += ww + 6;\n    return at;\n  });\n  const PY = 22, passH = (ln + 1) * LH + 24;\n  const MY = PY + passH + 40, TYy = MY + 146, H = TYy + 100;\n  const mw = (W - 40 - (meanings.length - 1) * 12) / meanings.length;\n  const tw = (W - 40 - 4 * 10) / 5;\n\n  return (\n    <Panel title=\"Clue Words\" caption=\"Tap the words that give away what the bold word means. Then tap its meaning and the kind of clue.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"12\" y={PY - 8} width={W - 24} height={passH} rx=\"14\" fill=\"#f8fafc\" />\n        {laid.map(p => {\n          const y = PY + p.ln * LH + 8, on = lit.includes(p.i), made = isMade(p.w);\n          return <g key={p.i} id={'w-' + p.i} onClick={() => tapWord(p.i)} style={{ cursor: 'pointer' }}>\n            <rect x={p.x - 2} y={y} width={p.ww} height={LH - 8} rx=\"8\" fill={on ? '#fde047' : 'transparent'} stroke={on ? '#a16207' : 'none'} strokeWidth=\"2\" />\n            <text x={p.x + p.ww / 2 - 2} y={y + (LH - 8) / 2 + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS}\n              fontWeight={made ? 800 : 500} fill={made ? '#7c2d12' : '#0f172a'} textDecoration={made ? 'underline' : 'none'}>{show(p.w)}</text>\n          </g>;\n        })}\n        <text x=\"20\" y={MY - 12} fontSize=\"18\" fontWeight=\"700\" fill=\"#cbd5e1\">It means:</text>\n        {meanings.map((m, k) => {\n          const mx = 20 + k * (mw + 12), on = mean === m.id;\n          return <g key={m.id} id={'m-' + m.id} onClick={() => setMean(m.id)} style={{ cursor: 'pointer' }}>\n            <rect x={mx} y={MY} width={mw} height=\"104\" rx=\"14\" fill={on ? '#1d4ed8' : '#1e293b'} stroke={on ? '#93c5fd' : '#475569'} strokeWidth={on ? 4 : 2} />\n            <text x={mx + mw / 2} y={MY + 38} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"38\">{m.pic}</text>\n            <text x={mx + mw / 2} y={MY + 82} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={Math.min(19, (mw - 12) / (m.text.length * 0.55))} fontWeight=\"700\" fill=\"#f1f5f9\">{m.text}</text>\n          </g>;\n        })}\n        <text x=\"20\" y={TYy - 12} fontSize=\"18\" fontWeight=\"700\" fill=\"#cbd5e1\">The clue:</text>\n        {TYPES.map((t, k) => {\n          const tx = 20 + k * (tw + 10), on = type === t.k;\n          return <g key={t.k} id={'t-' + t.k} onClick={() => setType(t.k)} style={{ cursor: 'pointer' }}>\n            <rect x={tx} y={TYy} width={tw} height=\"76\" rx=\"12\" fill={on ? '#7c3aed' : '#1e293b'} stroke={on ? '#ddd6fe' : '#475569'} strokeWidth={on ? 4 : 2} />\n            <text x={tx + tw / 2} y={TYy + 30} textAnchor=\"middle\" fontSize=\"17\" fontWeight=\"700\" fill=\"#f1f5f9\">{t.label[0]}</text>\n            <text x={tx + tw / 2} y={TYy + 54} textAnchor=\"middle\" fontSize=\"17\" fontWeight=\"700\" fill=\"#f1f5f9\">{t.label[1]}</text>\n          </g>;\n        })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "text": "We rowed across the lake in a *blen,* a small boat, and fished until dark.",
+    "clue": [
+     8,
+     10
+    ],
+    "meanings": [
+     {
+      "id": "h",
+      "pic": "🏠",
+      "text": "a house"
+     },
+     {
+      "id": "b",
+      "pic": "🚣",
+      "text": "a small boat"
+     },
+     {
+      "id": "f",
+      "pic": "🐟",
+      "text": "a fish"
+     },
+     {
+      "id": "n",
+      "pic": "🌙",
+      "text": "the night"
+     }
+    ],
+    "want": "b",
+    "type": "def"
+   },
+   "ask": "Blen is a made-up word. Light up the words that tell what a blen is, then pick its meaning and the kind of clue.",
+   "goal": "The words a small boat, set off by commas, say what a blen is. Lighting up only the word blen itself is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-8"
+    },
+    {
+     "do": "click",
+     "target": "#w-9"
+    },
+    {
+     "do": "click",
+     "target": "#w-10"
+    },
+    {
+     "do": "click",
+     "target": "#m-b"
+    },
+    {
+     "do": "click",
+     "target": "#t-def"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-7"
+    },
+    {
+     "do": "click",
+     "target": "#m-b"
+    },
+    {
+     "do": "click",
+     "target": "#t-def"
+    }
+   ],
+   "scene": {
+    "passage": "We rowed across the lake in a blen, a small boat, and fished until dark.",
+    "wordsLit": "none",
+    "meaningPicked": "none",
+    "clueKind": "none"
+   },
+   "proofScene": {
+    "passage": "We rowed across the lake in a blen, a small boat, and fished until dark.",
+    "wordsLit": "a small boat,",
+    "meaningPicked": "a small boat",
+    "clueKind": "says what it is"
+   },
+   "missScene": {
+    "passage": "We rowed across the lake in a blen, a small boat, and fished until dark.",
+    "wordsLit": "none",
+    "meaningPicked": "a small boat",
+    "clueKind": "says what it is"
+   }
+  },
+  {
+   "params": {
+    "text": "At the market, Gran filled her bag with *dorfs* such as apples, pears and plums.",
+    "clue": [
+     9,
+     14
+    ],
+    "meanings": [
+     {
+      "id": "t",
+      "pic": "🧸",
+      "text": "toys"
+     },
+     {
+      "id": "fl",
+      "pic": "🌷",
+      "text": "flowers"
+     },
+     {
+      "id": "fr",
+      "pic": "🍎",
+      "text": "fruits"
+     },
+     {
+      "id": "s",
+      "pic": "🥖",
+      "text": "bread"
+     }
+    ],
+    "want": "fr",
+    "type": "ex"
+   },
+   "ask": "What are dorfs? Light up the clue words, then pick the meaning and the kind of clue.",
+   "goal": "Apples, pears and plums are examples, so dorfs are fruits. Picking a meaning that fits the bag but not the examples (bread) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-9"
+    },
+    {
+     "do": "click",
+     "target": "#w-10"
+    },
+    {
+     "do": "click",
+     "target": "#w-11"
+    },
+    {
+     "do": "click",
+     "target": "#w-12"
+    },
+    {
+     "do": "click",
+     "target": "#w-13"
+    },
+    {
+     "do": "click",
+     "target": "#w-14"
+    },
+    {
+     "do": "click",
+     "target": "#m-fr"
+    },
+    {
+     "do": "click",
+     "target": "#t-ex"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-11"
+    },
+    {
+     "do": "click",
+     "target": "#w-12"
+    },
+    {
+     "do": "click",
+     "target": "#w-14"
+    },
+    {
+     "do": "click",
+     "target": "#m-s"
+    },
+    {
+     "do": "click",
+     "target": "#t-ex"
+    }
+   ],
+   "scene": {
+    "passage": "At the market, Gran filled her bag with dorfs such as apples, pears and plums.",
+    "wordsLit": "none",
+    "meaningPicked": "none",
+    "clueKind": "none"
+   },
+   "proofScene": {
+    "passage": "At the market, Gran filled her bag with dorfs such as apples, pears and plums.",
+    "wordsLit": "such as apples, pears and plums.",
+    "meaningPicked": "fruits",
+    "clueKind": "gives examples"
+   },
+   "missScene": {
+    "passage": "At the market, Gran filled her bag with dorfs such as apples, pears and plums.",
+    "wordsLit": "apples, pears plums.",
+    "meaningPicked": "bread",
+    "clueKind": "gives examples"
+   }
+  },
+  {
+   "params": {
+    "text": "Unlike his tidy sister, Tom was *frimp.* His socks and toys lay all over the floor.",
+    "clue": [
+     0,
+     3
+    ],
+    "meanings": [
+     {
+      "id": "ta",
+      "pic": "🦒",
+      "text": "tall"
+     },
+     {
+      "id": "m",
+      "pic": "🧦",
+      "text": "messy"
+     },
+     {
+      "id": "ha",
+      "pic": "😄",
+      "text": "happy"
+     },
+     {
+      "id": "q",
+      "pic": "🤫",
+      "text": "quiet"
+     }
+    ],
+    "want": "m",
+    "type": "opp"
+   },
+   "ask": "What does frimp mean? Light up the clue words, then pick the meaning and the kind of clue.",
+   "goal": "Unlike his tidy sister sets frimp against tidy, so frimp means messy. Calling it an example clue is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-0"
+    },
+    {
+     "do": "click",
+     "target": "#w-1"
+    },
+    {
+     "do": "click",
+     "target": "#w-2"
+    },
+    {
+     "do": "click",
+     "target": "#w-3"
+    },
+    {
+     "do": "click",
+     "target": "#m-m"
+    },
+    {
+     "do": "click",
+     "target": "#t-opp"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-0"
+    },
+    {
+     "do": "click",
+     "target": "#w-1"
+    },
+    {
+     "do": "click",
+     "target": "#w-2"
+    },
+    {
+     "do": "click",
+     "target": "#w-3"
+    },
+    {
+     "do": "click",
+     "target": "#m-m"
+    },
+    {
+     "do": "click",
+     "target": "#t-ex"
+    }
+   ],
+   "scene": {
+    "passage": "Unlike his tidy sister, Tom was frimp. His socks and toys lay all over the floor.",
+    "wordsLit": "none",
+    "meaningPicked": "none",
+    "clueKind": "none"
+   },
+   "proofScene": {
+    "passage": "Unlike his tidy sister, Tom was frimp. His socks and toys lay all over the floor.",
+    "wordsLit": "Unlike his tidy sister,",
+    "meaningPicked": "messy",
+    "clueKind": "says the opposite"
+   },
+   "missScene": {
+    "passage": "Unlike his tidy sister, Tom was frimp. His socks and toys lay all over the floor.",
+    "wordsLit": "Unlike his tidy sister,",
+    "meaningPicked": "messy",
+    "clueKind": "gives examples"
+   }
+  },
+  {
+   "params": {
+    "text": "Jai felt *zarbish* after the long hike. At home he ate two sandwiches, three apples and a big bowl of soup.",
+    "clue": [
+     10,
+     20
+    ],
+    "meanings": [
+     {
+      "id": "ti",
+      "pic": "😴",
+      "text": "very tired"
+     },
+     {
+      "id": "hu",
+      "pic": "🍽️",
+      "text": "very hungry"
+     },
+     {
+      "id": "co",
+      "pic": "🥶",
+      "text": "very cold"
+     },
+     {
+      "id": "an",
+      "pic": "😠",
+      "text": "very angry"
+     }
+    ],
+    "want": "hu",
+    "type": "act"
+   },
+   "ask": "What does zarbish mean? The clue is not in the same sentence. Light it up, then pick the meaning and the kind of clue.",
+   "goal": "What Jai does next (eats a huge meal) shows zarbish means very hungry. Very tired fits after a long hike but ignores the clue, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-10"
+    },
+    {
+     "do": "click",
+     "target": "#w-11"
+    },
+    {
+     "do": "click",
+     "target": "#w-12"
+    },
+    {
+     "do": "click",
+     "target": "#w-13"
+    },
+    {
+     "do": "click",
+     "target": "#w-14"
+    },
+    {
+     "do": "click",
+     "target": "#w-15"
+    },
+    {
+     "do": "click",
+     "target": "#w-16"
+    },
+    {
+     "do": "click",
+     "target": "#w-17"
+    },
+    {
+     "do": "click",
+     "target": "#w-18"
+    },
+    {
+     "do": "click",
+     "target": "#w-19"
+    },
+    {
+     "do": "click",
+     "target": "#w-20"
+    },
+    {
+     "do": "click",
+     "target": "#m-hu"
+    },
+    {
+     "do": "click",
+     "target": "#t-act"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-5"
+    },
+    {
+     "do": "click",
+     "target": "#w-6"
+    },
+    {
+     "do": "click",
+     "target": "#m-ti"
+    },
+    {
+     "do": "click",
+     "target": "#t-act"
+    }
+   ],
+   "scene": {
+    "passage": "Jai felt zarbish after the long hike. At home he ate two sandwiches, three apples and a big bowl of soup.",
+    "wordsLit": "none",
+    "meaningPicked": "none",
+    "clueKind": "none"
+   },
+   "proofScene": {
+    "passage": "Jai felt zarbish after the long hike. At home he ate two sandwiches, three apples and a big bowl of soup.",
+    "wordsLit": "ate two sandwiches, three apples and a big bowl of soup.",
+    "meaningPicked": "very hungry",
+    "clueKind": "shows what happens"
+   },
+   "missScene": {
+    "passage": "Jai felt zarbish after the long hike. At home he ate two sandwiches, three apples and a big bowl of soup.",
+    "wordsLit": "long hike.",
+    "meaningPicked": "very tired",
+    "clueKind": "shows what happens"
+   }
+  },
+  {
+   "params": {
+    "text": "The children stood and looked at the *plimmet* for a long time.",
+    "clue": null,
+    "meanings": [
+     {
+      "id": "a",
+      "pic": "🖼️",
+      "text": "a picture"
+     },
+     {
+      "id": "b",
+      "pic": "🐘",
+      "text": "an animal"
+     },
+     {
+      "id": "c",
+      "pic": "❓",
+      "text": "cannot tell from here"
+     },
+     {
+      "id": "d",
+      "pic": "🌳",
+      "text": "a tree"
+     }
+    ],
+    "want": "c",
+    "type": "none"
+   },
+   "ask": "What is a plimmet? Read carefully: does the passage give a clue?",
+   "goal": "Nothing in the sentence tells what a plimmet is, so the answer is cannot tell, with no words lit. Guessing a picture from looked at is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#m-c"
+    },
+    {
+     "do": "click",
+     "target": "#t-none"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-4"
+    },
+    {
+     "do": "click",
+     "target": "#m-a"
+    },
+    {
+     "do": "click",
+     "target": "#t-act"
+    }
+   ],
+   "scene": {
+    "passage": "The children stood and looked at the plimmet for a long time.",
+    "wordsLit": "none",
+    "meaningPicked": "none",
+    "clueKind": "none"
+   },
+   "proofScene": {
+    "passage": "The children stood and looked at the plimmet for a long time.",
+    "wordsLit": "none",
+    "meaningPicked": "cannot tell from here",
+    "clueKind": "no clue here"
+   },
+   "missScene": {
+    "passage": "The children stood and looked at the plimmet for a long time.",
+    "wordsLit": "looked",
+    "meaningPicked": "a picture",
+    "clueKind": "shows what happens"
+   }
+  }
+ ]
+}

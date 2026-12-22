@@ -1,0 +1,293 @@
+{
+  "id": "pick-the-path",
+  "title": "Pick the Path",
+  "request": {
+    "topic": "Position words: over, under, through, around, across",
+    "grade": "kindergarten",
+    "objective": "Follow a direction with a position word by choosing the route it names: over or under, through or around, across or around, and two in a row (LA004-05-H)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry pick-the-path, written by Claude Code (no model call), LITERACY_ROADMAP LR-2",
+  "program": "program.tsx",
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "which route the position word names",
+    "summary": "Tap the route a sentence names from the rabbit to the tree: over or under a log, through a tunnel or around the hill, across or around a pond, under a bridge, then through a log and around a pond."
+  },
+  "polish": [
+    "Built from the hopper entry to give Spatial Path a canvas (substitution queue R3). Every route ends at the same tree, so only the way it passes each thing can be right.",
+    "Side view for over, under and through a hollow log, a map from above for through, across and around (around on either side counts).",
+    "Each route has a paw flag (the only thing to tap) where it differs from every other route, so each flag is its own tap target.",
+    "Shown only. The ask says the position word: understanding it is the skill.",
+    "Eval heal 12-21: the wide invisible tap line on each trail was removed (flags are the controls); every problem now has 3 routes or more (through a hollow log added; the bridge problem became over the log, then under the bridge).",
+    "Eval heal 12-21 round 2: the caption says paw (the controls are paw circles); each paw sits just before its thing, so it never hides the tunnel or the stones; the hill is a brown mound and the top-view log lies along the path with open ends, so through reads differently from across.",
+    "Eval judge 12-21: in the side view the log is drawn over the through route, with both ends open, so through reads as inside the log; side-view paws sit at the top (over), below (under) and at the log's open end (through), apart from each other."
+  ],
+  "problems": [
+    {
+      "params": {
+        "view": "side",
+        "things": [
+          "log"
+        ],
+        "routes": [
+          {
+            "id": "a",
+            "via": [
+              "under"
+            ]
+          },
+          {
+            "id": "b",
+            "via": [
+              "over"
+            ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "through"
+            ]
+          }
+        ],
+        "want": [
+          "over"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "The rabbit wants to hop over the log to get to the tree. Tap the path that goes over the log.",
+      "goal": "The path that goes over the log is chosen.",
+      "missIs": "Picks the path through the hollow log.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#route-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#route-c"
+        }
+      ]
+    },
+    {
+      "params": {
+        "view": "top",
+        "things": [
+          "hill"
+        ],
+        "routes": [
+          {
+            "id": "a",
+            "via": [
+              "around-n"
+            ]
+          },
+          {
+            "id": "b",
+            "via": [
+              "through"
+            ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "around-s"
+            ]
+          }
+        ],
+        "want": [
+          "through"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "This is a map. The rabbit wants to go through the tunnel in the hill. Tap that path.",
+      "goal": "The path through the tunnel is chosen.",
+      "missIs": "Picks a path that goes around the hill.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#route-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#route-a"
+        }
+      ]
+    },
+    {
+      "params": {
+        "view": "top",
+        "things": [
+          "pond"
+        ],
+        "routes": [
+          {
+            "id": "a",
+            "via": [
+              "around-s"
+            ]
+          },
+          {
+            "id": "b",
+            "via": [
+              "around-n"
+            ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "across"
+            ]
+          }
+        ],
+        "want": [
+          "across"
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "The rabbit wants to hop across the pond on the stones. Tap that path.",
+      "goal": "The path across the pond is chosen.",
+      "missIs": "Picks a path around the pond.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#route-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#route-a"
+        }
+      ]
+    },
+    {
+      "params": {
+        "view": "side",
+        "things": [
+          "log",
+          "bridge"
+        ],
+        "routes": [
+          {
+            "id": "a",
+            "via": [
+              "over",
+              "under"
+            ]
+          },
+          {
+            "id": "b",
+            "via": [
+              "under",
+              "over"
+            ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "through",
+              "over"
+            ]
+          }
+        ],
+        "want": [
+          "over",
+          "under"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "The rabbit hops over the log, then goes under the bridge. Tap that path.",
+      "goal": "The path over the log and then under the bridge is chosen.",
+      "missIs": "Picks under the log and over the bridge: swaps the two words.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#route-a"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#route-b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "view": "top",
+        "things": [
+          "log",
+          "pond"
+        ],
+        "routes": [
+          {
+            "id": "a",
+            "via": [
+              "through",
+              "across"
+            ]
+          },
+          {
+            "id": "b",
+            "via": [
+              "around-s",
+              "around-s"
+            ]
+          },
+          {
+            "id": "c",
+            "via": [
+              "through",
+              "around-n"
+            ]
+          }
+        ],
+        "want": [
+          "through",
+          "around"
+        ]
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Two things are on the way. The rabbit goes through the log first, then around the pond. Tap that path.",
+      "goal": "The path through the log and then around the pond is chosen.",
+      "missIs": "Picks through the log, then across the pond: follows the first word only.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#route-c"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#route-a"
+        }
+      ]
+    }
+  ]
+}

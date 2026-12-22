@@ -587,5 +587,437 @@
   "nearest": "di-sentence-reading (native), decodable-reader (native), recipe-card (canvas idea)",
   "size": "S",
   "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='16' y='8' width='208' height='26' rx='5' stroke='#94a3b8'/><text x='38' y='26' fill='#e2e8f0' stroke='none' font-size='13'>The cat is on the mat.</text><rect x='16' y='42' width='208' height='64' rx='6' fill='#1e293b' stroke='#94a3b8' stroke-dasharray='4 3'/><g stroke='#38bdf8'><rect x='16' y='118' width='36' height='32' rx='4'/><rect x='58' y='118' width='36' height='32' rx='4'/><rect x='100' y='118' width='36' height='32' rx='4'/><rect x='142' y='118' width='36' height='32' rx='4'/><rect x='184' y='118' width='36' height='32' rx='4'/></g><circle cx='34' cy='136' r='8' stroke='#e2e8f0'/><path d='M28 130 l2 -6 l3 5 M40 130 l-2 -6 l-3 5' stroke='#e2e8f0'/><path d='M66 142 q10 -18 20 0 h4' stroke='#e2e8f0'/><rect x='104' y='134' width='28' height='6' fill='#a16207' stroke='none'/><rect x='146' y='126' width='28' height='18' stroke='#e2e8f0'/><path d='M152 132 l6 6 l8 -8' stroke='#4ade80'/><path d='M196 124 v22 M192 128 h8' stroke='#e2e8f0' stroke-width='3'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "short-a-words",
+  "title": "Short A Words",
+  "modality": "make",
+  "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
+   "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823512648-v409wkeud"
+  ],
+  "idea": "A word with the short a sound in the middle is spelled with the letter a in the middle box, and the first and last sounds each have their own letter.",
+  "hands": "A picture shows the word (van, jam, yak, wag, cab). The child drags letter tiles from a tray into three boxes on the shared word-ladder letter mat, then the picture lights when the word is spelled. Tiles go back to the tray when dragged off.",
+  "draws": "Nearest is cvc-speller (native: spell_word, short a) and the word ladder canvases (make-a-word, word-in-order). The ladder never spells v, j, y, w, c, b; this canvas spells them, so the five short-vowel canvases together spell every consonant and qu. Built so cvc-speller's short-a subskill keeps a home when the native retires.",
+  "ladder": [
+   "van: the a is already in the middle box; place the first and last letters (3 tiles)",
+   "jam: empty boxes, the three right tiles and one extra",
+   "yak: a decoy vowel tile (e) next to a",
+   "wag: two decoy consonants that look alike (b/d or p/q where they fit)",
+   "cab: no tile sits near its box; the tray holds every letter of the group"
+  ],
+  "miss": "Puts a vowel it hears as close (e for short a when a is a or i) in the middle box, or spells the first and last sounds and leaves the middle empty.",
+  "goal": "The three boxes hold the target word's letters in order (qu counts as one tile in quiz).",
+  "nearest": "cvc-speller (native), make-a-word (canvas), word-in-order (canvas), middle-letter (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>short a</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "short-e-words",
+  "title": "Short E Words",
+  "modality": "make",
+  "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
+   "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824038874-zmdv6z9zk"
+  ],
+  "idea": "A word with the short e sound in the middle is spelled with the letter e in the middle box, and the first and last sounds each have their own letter.",
+  "hands": "A picture shows the word (web, jet, vet, ten, leg). The child drags letter tiles from a tray into three boxes on the shared word-ladder letter mat, then the picture lights when the word is spelled. Tiles go back to the tray when dragged off.",
+  "draws": "Nearest is cvc-speller (native: spell_word, short e) and the word ladder canvases (make-a-word, word-in-order). The ladder never spells w, j, v, t, l; this canvas spells them, so the five short-vowel canvases together spell every consonant and qu. Built so cvc-speller's short-e subskill keeps a home when the native retires.",
+  "ladder": [
+   "web: the e is already in the middle box; place the first and last letters (3 tiles)",
+   "jet: empty boxes, the three right tiles and one extra",
+   "vet: a decoy vowel tile (i) next to e",
+   "ten: two decoy consonants that look alike (b/d or p/q where they fit)",
+   "leg: no tile sits near its box; the tray holds every letter of the group"
+  ],
+  "miss": "Puts a vowel it hears as close (e for short e when e is a or i) in the middle box, or spells the first and last sounds and leaves the middle empty.",
+  "goal": "The three boxes hold the target word's letters in order (qu counts as one tile in quiz).",
+  "nearest": "cvc-speller (native), make-a-word (canvas), word-in-order (canvas), middle-letter (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>short e</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "short-i-words",
+  "title": "Short I Words",
+  "modality": "make",
+  "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
+   "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760823729451-bbdsv1vew"
+  ],
+  "idea": "A word with the short i sound in the middle is spelled with the letter i in the middle box, and the first and last sounds each have their own letter.",
+  "hands": "A picture shows the word (zip, wig, kid, six, quiz). The child drags letter tiles from a tray into three boxes on the shared word-ladder letter mat, then the picture lights when the word is spelled. Tiles go back to the tray when dragged off.",
+  "draws": "Nearest is cvc-speller (native: spell_word, short i) and the word ladder canvases (make-a-word, word-in-order). The ladder never spells z, w, k, x, qu; this canvas spells them, so the five short-vowel canvases together spell every consonant and qu. Built so cvc-speller's short-i subskill keeps a home when the native retires.",
+  "ladder": [
+   "zip: the i is already in the middle box; place the first and last letters (3 tiles)",
+   "wig: empty boxes, the three right tiles and one extra",
+   "kid: a decoy vowel tile (e) next to i",
+   "six: two decoy consonants that look alike (b/d or p/q where they fit)",
+   "quiz: no tile sits near its box; the tray holds every letter of the group"
+  ],
+  "miss": "Puts a vowel it hears as close (e for short i when i is a or i) in the middle box, or spells the first and last sounds and leaves the middle empty.",
+  "goal": "The three boxes hold the target word's letters in order (qu counts as one tile in quiz).",
+  "nearest": "cvc-speller (native), make-a-word (canvas), word-in-order (canvas), middle-letter (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>short i</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "short-o-words",
+  "title": "Short O Words",
+  "modality": "make",
+  "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
+   "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824110585-svywqtmer"
+  ],
+  "idea": "A word with the short o sound in the middle is spelled with the letter o in the middle box, and the first and last sounds each have their own letter.",
+  "hands": "A picture shows the word (fox, mop, hog, jog, cot). The child drags letter tiles from a tray into three boxes on the shared word-ladder letter mat, then the picture lights when the word is spelled. Tiles go back to the tray when dragged off.",
+  "draws": "Nearest is cvc-speller (native: spell_word, short o) and the word ladder canvases (make-a-word, word-in-order). The ladder never spells f, x, h, j, c; this canvas spells them, so the five short-vowel canvases together spell every consonant and qu. Built so cvc-speller's short-o subskill keeps a home when the native retires.",
+  "ladder": [
+   "fox: the o is already in the middle box; place the first and last letters (3 tiles)",
+   "mop: empty boxes, the three right tiles and one extra",
+   "hog: a decoy vowel tile (e) next to o",
+   "jog: two decoy consonants that look alike (b/d or p/q where they fit)",
+   "cot: no tile sits near its box; the tray holds every letter of the group"
+  ],
+  "miss": "Puts a vowel it hears as close (e for short o when o is a or i) in the middle box, or spells the first and last sounds and leaves the middle empty.",
+  "goal": "The three boxes hold the target word's letters in order (qu counts as one tile in quiz).",
+  "nearest": "cvc-speller (native), make-a-word (canvas), word-in-order (canvas), middle-letter (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>short o</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "short-u-words",
+  "title": "Short U Words",
+  "modality": "make",
+  "covers": [
+   "la-g1:LA002-02-b",
+   "la-g1:LA006-07-a",
+   "la-k:LANGUAGE_ARTS-U1760822592346-2hk0tywwd-1760823322284-unz76uio0-1760824164207-ev93fnk9j"
+  ],
+  "idea": "A word with the short u sound in the middle is spelled with the letter u in the middle box, and the first and last sounds each have their own letter.",
+  "hands": "A picture shows the word (bug, cup, mud, rug, hut). The child drags letter tiles from a tray into three boxes on the shared word-ladder letter mat, then the picture lights when the word is spelled. Tiles go back to the tray when dragged off.",
+  "draws": "Nearest is cvc-speller (native: spell_word, short u) and the word ladder canvases (make-a-word, word-in-order). The ladder never spells r, m, d, p, h; this canvas spells them, so the five short-vowel canvases together spell every consonant and qu. Built so cvc-speller's short-u subskill keeps a home when the native retires.",
+  "ladder": [
+   "bug: the u is already in the middle box; place the first and last letters (3 tiles)",
+   "cup: empty boxes, the three right tiles and one extra",
+   "mud: a decoy vowel tile (e) next to u",
+   "rug: two decoy consonants that look alike (b/d or p/q where they fit)",
+   "hut: no tile sits near its box; the tray holds every letter of the group"
+  ],
+  "miss": "Puts a vowel it hears as close (e for short u when u is a or i) in the middle box, or spells the first and last sounds and leaves the middle empty.",
+  "goal": "The three boxes hold the target word's letters in order (qu counts as one tile in quiz).",
+  "nearest": "cvc-speller (native), make-a-word (canvas), word-in-order (canvas), middle-letter (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>short u</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "vowel-sort",
+  "title": "Vowel Sort",
+  "modality": "place",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1759890612122-ura6j995z-1759893648419-uaxot7g1e-1759893982742-qjrqi2rzn"
+  ],
+  "idea": "Words sort by their middle sound: cat, map and van all have short a in the middle, whatever their first and last sounds.",
+  "hands": "Picture cards (with the printed word on later problems) drop from a chute. The child drags each into the bin labelled with a short vowel; a bin holds a letter and a key picture (a: apple, i: igloo, o: octopus, u: umbrella, e: egg).",
+  "draws": "Nearest is cvc-speller word_sort (native, spoken: says the group) and middle-letter (canvas: one word, pick its vowel). Here many words are sorted at once, so the child compares middle sounds across words that share first or last letters.",
+  "ladder": [
+   "Two bins (a, o), four pictures with different first letters",
+   "Two bins (a, i), words that share the first letter (cap, kit, cat, kid)",
+   "Three bins (a, i, u), words that share the last letter (bug, big, bag)",
+   "Five bins, eight cards, printed words under the pictures",
+   "Five bins, printed words only, no pictures"
+  ],
+  "miss": "Sorts by the first letter (cat with cup) or by the end (bug with big), not by the middle sound.",
+  "goal": "Every card is in the bin of its middle vowel.",
+  "nearest": "cvc-speller (native), middle-letter (canvas), sound-boxes (canvas), word-sorter (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='70' width='34' height='80' rx='6' stroke-dasharray='4 3'/><text x='16' y='86' fill='#94a3b8' stroke='none' font-size='11'>a</text><rect x='54' y='70' width='34' height='80' rx='6' stroke-dasharray='4 3'/><text x='60' y='86' fill='#94a3b8' stroke='none' font-size='11'>i</text><rect x='98' y='70' width='34' height='80' rx='6' stroke-dasharray='4 3'/><text x='104' y='86' fill='#94a3b8' stroke='none' font-size='11'>o</text><rect x='142' y='70' width='34' height='80' rx='6' stroke-dasharray='4 3'/><text x='148' y='86' fill='#94a3b8' stroke='none' font-size='11'>u</text><rect x='186' y='70' width='34' height='80' rx='6' stroke-dasharray='4 3'/><text x='192' y='86' fill='#94a3b8' stroke='none' font-size='11'>e</text><rect x='30' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='78' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='126' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='174' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "long-or-short",
+  "title": "Long or Short",
+  "modality": "machine",
+  "covers": [
+   "la-g1:P02",
+   "la-k:LA001-03-C"
+  ],
+  "idea": "A vowel can say its short sound (cap, kit) or its long sound, its own name (cape, kite); an e at the end of the word makes the long sound.",
+  "hands": "A word machine holds a printed word and its picture. The child drags it to the Short track (a little bug that hops) or the Long track (a long train), and can press an e onto the end of a word to see its picture change.",
+  "draws": "Nearest is e-on-the-end (canvas: add an e and watch the word change) and phonics-blender cvce (native, spoken). That canvas teaches the e; this one asks the child to decide long or short for words they meet, with and without the e, which is the curriculum's discrimination skill (LA001-03-C).",
+  "ladder": [
+   "Pairs side by side: cap and cape, sort both",
+   "Single words with pictures, short or long",
+   "Words without pictures (tub, tube, pin, pine)",
+   "Add an e to make the word fit the Long track (hop to hope)",
+   "Mixed words, one of them a long word with no e (go, me)"
+  ],
+  "miss": "Calls a word long because it has more letters, or puts every word with an e on the long track including bed.",
+  "goal": "Each word is on the track of its vowel sound, and on problem 4 the made word is the long-vowel partner.",
+  "nearest": "e-on-the-end (canvas), phonics-blender (native), cvc-speller (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='70' width='100' height='80' rx='6' stroke-dasharray='4 3'/><text x='16' y='86' fill='#94a3b8' stroke='none' font-size='11'>short</text><rect x='120' y='70' width='100' height='80' rx='6' stroke-dasharray='4 3'/><text x='126' y='86' fill='#94a3b8' stroke='none' font-size='11'>long</text><rect x='30' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='78' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='126' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='174' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-12-21",
+  "id": "case-jars",
+  "title": "Case Jars",
+  "modality": "place",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1760799101964-1722qk9rw",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981601103-mom86mx2s",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981636116-uef9lnfjv",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1759981508842-oqxxd334r-1759981695758-qaft5lhrx",
+   "la-k:LA001-03-A"
+  ],
+  "idea": "Every capital letter has one lowercase partner, and some pairs look alike (S s) while others look different (G g, Q q).",
+  "hands": "A shelf of jars, one capital letter on each lid. The child drags lowercase letter lids onto their jars. Each problem is one whole letter group, so the four problems together pair all 26 letters.",
+  "draws": "Nearest is big-and-little-letters (canvas, 12 letters), letter-spotter match_it (native, every group) and letter-cookies (canvas). The canvases cover about half the alphabet; this one is built group by group to cover every letter, so letter-spotter's tap modes can move to canvases without losing letters.",
+  "ladder": [
+   "Group 1: s a t i p n (six jars, pairs that look alike)",
+   "Group 2: c k e h r m d (seven jars, h and n, r and n tempt)",
+   "Group 3: g o u l f b (b and d, g and q from the other groups mixed in as decoys)",
+   "Group 4: j z w v y x q (all seven, plus u for qu)"
+  ],
+  "miss": "Puts the lowercase letter that looks most like the capital on it (n on H, q on G), or b on D.",
+  "goal": "Every jar holds its own lowercase letter.",
+  "nearest": "big-and-little-letters (canvas), letter-spotter (native), letter-cookies (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='16' y='86' fill='#94a3b8' stroke='none' font-size='11'>S</text><rect x='65' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='71' y='86' fill='#94a3b8' stroke='none' font-size='11'>A</text><rect x='120' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='126' y='86' fill='#94a3b8' stroke='none' font-size='11'>T</text><rect x='175' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='181' y='86' fill='#94a3b8' stroke='none' font-size='11'>I</text><rect x='30' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='78' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='126' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='174' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-12-21",
+  "id": "all-letter-post",
+  "title": "All-Letter Post",
+  "modality": "shop-post",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760799526213-qiw0u6nh9",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800254700-4p435buil",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800328901-57eoonn7e",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760799187620-rng2mqi5w-1760800444663-9kwcg9gy1",
+   "la-k:LA001-03-B"
+  ],
+  "idea": "Each letter stands for a sound, and a picture goes to the letter its first sound is spelled with, even when the letter's name sounds different (w for web, y for yak).",
+  "hands": "A row of post boxes, one per letter of the group. Picture parcels come down a belt; the child drags each parcel into the box of its first letter. Each problem is one letter group, so the four problems post every letter.",
+  "draws": "Nearest is letter-post (canvas, 15 letters), letter-board (canvas, 5) and letter-sound-link hear_see (native). Those leave out j, q, v, w, x, y, z or most of them; this canvas posts every letter once, group by group, so letter-sound-link's tap mode has a full-alphabet canvas.",
+  "ladder": [
+   "Group 1: s a t i p n, one parcel per box",
+   "Group 2: c k e h r m d, and c and k both take a /k/ picture (cat, kite)",
+   "Group 3: g o u l f b, two parcels per box",
+   "Group 4: j z w v y x qu, with x posted by its end sound (fox) and qu by queen"
+  ],
+  "miss": "Posts a picture by the letter's name, not its sound (web into y because 'double-u'; yak into w), or posts kite into c.",
+  "goal": "Every parcel is in the box of the letter its word begins with (x: the letter it ends with).",
+  "nearest": "letter-post (canvas), letter-board (canvas), letter-sound-link (native), first-letter (canvas)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='10' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='16' y='86' fill='#94a3b8' stroke='none' font-size='11'>s</text><rect x='65' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='71' y='86' fill='#94a3b8' stroke='none' font-size='11'>a</text><rect x='120' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='126' y='86' fill='#94a3b8' stroke='none' font-size='11'>t</text><rect x='175' y='70' width='45' height='80' rx='6' stroke-dasharray='4 3'/><text x='181' y='86' fill='#94a3b8' stroke='none' font-size='11'>i</text><rect x='30' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='78' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='126' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/><rect x='174' y='14' width='36' height='36' rx='6' stroke='#38bdf8'/></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-12-21",
+  "id": "trace-every-letter",
+  "title": "Trace Every Letter",
+  "modality": "trace",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800702280-4ydx8kdjo",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800722776-oukhhpfgf",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800754456-0gn2dt6jx",
+   "la-k:LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800776650-y2fm5tl6a"
+  ],
+  "idea": "Each letter is made the same way every time: start at the green dot and draw its strokes in order.",
+  "hands": "A letter rail on writing lines with a green start dot. The child drags a crayon along each stroke in order; the stroke fills as it is followed. Each problem is one letter group traced in a row.",
+  "draws": "Nearest is letter-trails (canvas: c, o, a, t, d) and letter-workshop trace (native, all groups). The canvas covers five letters; this one traces every letter of each group, so letter-workshop's trace mode has a full-alphabet canvas. Copy and write stay native (freehand form).",
+  "ladder": [
+   "Group 1, with arrows and numbered starts",
+   "Group 2, arrows only",
+   "Group 3, start dots only",
+   "Group 4, start dot shown after a wrong start"
+  ],
+  "miss": "Starts the o at the bottom, or draws the d stick first then the circle on the wrong side.",
+  "goal": "Every stroke of every letter in the group was followed from its start, in order, within the rail.",
+  "nearest": "letter-trails (canvas), letter-workshop (native), chalk-shapes (canvas)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>group 1</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-12-21",
+  "id": "pick-the-path",
+  "title": "Pick the Path",
+  "modality": "choose",
+  "covers": [
+   "la-k:LA004-05-H"
+  ],
+  "idea": "A position word names the shape of a route, not where it ends: over the bridge and under the bridge reach the same tree by different paths.",
+  "hands": "A rabbit, a landmark (a log, a bridge, a tunnel, a pond) and a tree. Three or four routes are drawn from the rabbit to the tree. The child taps the route the sentence names and the rabbit follows it.",
+  "draws": "Nearest is spatial-path (native, same action, hand-written scenes) and treasure-map, same-spot (canvases). Built to retire spatial-path under R3; the end point is the same for every route, so only the route shape can be right.",
+  "ladder": [
+   "Over or under a log (two routes)",
+   "Through or around a tunnel (three routes)",
+   "Across or around a pond, the across route looks longer",
+   "Two words: over the log, then through the tunnel"
+  ],
+  "miss": "Taps the shortest route, or the route that ends nearest the named thing.",
+  "goal": "The chosen route passes the landmark in the named relation.",
+  "nearest": "spatial-path (native), treasure-map (canvas), same-spot (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='30' cy='120' r='10'/><rect x='100' y='100' width='50' height='16' rx='4'/><circle cx='210' cy='110' r='16'/><path d='M40 116 Q125 40 196 106' stroke='#38bdf8' stroke-dasharray='5 4'/><path d='M40 124 Q125 150 196 116' stroke-dasharray='5 4'/><text x='96' y='94' fill='#94a3b8' stroke='none' font-size='10'>log</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K"
+  ],
+  "added": "2026-12-21",
+  "id": "three-beat-word",
+  "title": "Beat Builder",
+  "modality": "make",
+  "covers": [
+   "la-k:LANGUAGE_ARTS-U1759890612122-ura6j995z-1759892796584-kahj6kjfp-1759893001368-0fkezo1j7"
+  ],
+  "idea": "A word is made of beats (syllables), and words with more beats are not always bigger things: butterfly has three, whale has one.",
+  "hands": "Syllable cards show a picture part and a drum mark. The child drags cards onto a drum track to make the pictured word, then the track plays one beat per card. Later problems ask for a word with a set number of beats from a card pile.",
+  "draws": "Nearest is clap-the-word and robot-talk (canvases, PK) and syllable-clapper build_parts (native). The canvases count; this one builds words to a beat count, a K step up.",
+  "ladder": [
+   "Build rainbow from rain and bow",
+   "Build butterfly from three cards in a shuffled pile",
+   "Make any word with two beats from the pile",
+   "Make a word with three beats when the one-beat cards are big animals"
+  ],
+  "miss": "Picks the biggest animal for the longest word, or counts letters instead of beats.",
+  "goal": "The track holds a real word from the pile with the asked number of beats.",
+  "nearest": "clap-the-word (canvas), robot-talk (canvas), syllable-clapper (native)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='20' y='20' width='200' height='40' rx='8' stroke-dasharray='4 3'/><circle cx='60' cy='40' r='8'/><circle cx='120' cy='40' r='8'/><circle cx='180' cy='40' r='8'/><rect x='24' y='100' width='44' height='40' rx='6' stroke='#38bdf8'/><rect x='76' y='100' width='44' height='40' rx='6' stroke='#38bdf8'/><rect x='128' y='100' width='44' height='40' rx='6' stroke='#38bdf8'/><rect x='180' y='100' width='44' height='40' rx='6' stroke='#38bdf8'/><text x='20' y='90' fill='#94a3b8' stroke='none' font-size='10'>beats: 3</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "blend-tiles",
+  "title": "Blend Tiles",
+  "modality": "make",
+  "covers": [
+   "la-g1:LA001-02-a",
+   "la-k:LA001-03-F"
+  ],
+  "idea": "Two consonants side by side keep both their sounds in a blend (st in stop), and two letters can also make one new sound in a digraph (sh in ship).",
+  "hands": "On the letter mat, the child joins a start tile (bl, st, sh, ch) to an ending tile (-op, -ip, -amp) to spell the pictured word. Later the start tile is split into two letters to place one by one.",
+  "draws": "Nearest is phonics-blender build_blend (native) and word-with-extras (canvas). Uses the word-ladder mat so the blend step follows make-a-word.",
+  "ladder": [
+   "stop: pick the st tile",
+   "ship: sh and s and h are all in the tray",
+   "lamp: the blend is at the end",
+   "Split tiles: place s and t separately for star"
+  ],
+  "miss": "Uses s for ship, or puts the two blend letters in the wrong order (ts).",
+  "goal": "The mat spells the pictured word.",
+  "nearest": "phonics-blender (native), word-with-extras (canvas), make-a-word (canvas)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='90' y='14' width='60' height='44' rx='8'/><circle cx='120' cy='36' r='12'/><rect x='48' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='100' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='152' y='74' width='40' height='40' rx='4' stroke-dasharray='4 3'/><rect x='30' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='68' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='106' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='144' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><rect x='182' y='126' width='28' height='26' rx='4' stroke='#38bdf8'/><text x='4' y='12' fill='#94a3b8' stroke='none' font-size='10'>st + op</text></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "literacy",
+  "grades": [
+   "K",
+   "1"
+  ],
+  "added": "2026-12-21",
+  "id": "ed-press",
+  "title": "Then and Now Press",
+  "modality": "machine",
+  "covers": [
+   "la-g1:LA001-04-a",
+   "la-k:LA001-03-G"
+  ],
+  "idea": "An ending changes what a word means: -s says more than one, -ing says happening now, -ed says it already happened.",
+  "hands": "A press holds a word (jump, play, dog). Three ending stamps sit by it. A picture shows the scene (two dogs; a girl jumping now; footprints after a jump); the child stamps the ending that makes the word match.",
+  "draws": "Nearest is word-flip build_inflect (native) and one-and-many (canvas, plurals only). Adds -ing and -ed, the other two endings in LA001-03-G.",
+  "ladder": [
+   "dog to dogs",
+   "jump to jumping (now)",
+   "jump to jumped (footprints)",
+   "A word with no ending fits (the picture shows one dog)"
+  ],
+  "miss": "Adds -s to every word for more, or uses -ing for something already done.",
+  "goal": "The pressed word matches the picture.",
+  "nearest": "word-flip (native), one-and-many (canvas), suffix-press (hopper)",
+  "size": "S",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='70' y='20' width='100' height='30' rx='4'/><rect x='60' y='90' width='120' height='36' rx='6'/><text x='96' y='113' fill='#94a3b8' stroke='none' font-size='12'>jump</text><rect x='190' y='60' width='40' height='24' rx='4' stroke='#38bdf8'/><rect x='190' y='92' width='40' height='24' rx='4' stroke='#38bdf8'/><rect x='190' y='124' width='40' height='24' rx='4' stroke='#38bdf8'/><rect x='10' y='60' width='40' height='60' rx='4'/></svg>"
  }
 ]

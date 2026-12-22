@@ -1,0 +1,644 @@
+{
+ "id": "slide-and-read",
+ "title": "Slide and Read",
+ "request": {
+  "topic": "Reading: slide three letters together",
+  "grade": "kindergarten",
+  "objective": "Read a short word by sliding its three letter sounds together."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/sound-train.tsx",
+ "polish": [
+  "One new idea: the pieces are letters. The child knows the letters' sounds and has put three spoken sounds together; here the print carries them. Every word has a in the middle, the vowel of the next canvas.",
+  "A tap on a car says its letter's sound, so a forgotten sound does not stop the sliding."
+ ],
+ "problems": [
+  {
+   "params": {
+    "word": "map",
+    "cars": [
+     {
+      "say": {
+       "sound": "m"
+      },
+      "text": "m"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
+     {
+      "say": {
+       "sound": "p"
+      },
+      "text": "p"
+     }
+    ],
+    "pics": [
+     [
+      "mom",
+      "👩"
+     ],
+     [
+      "cat",
+      "🐱"
+     ],
+     [
+      "map",
+      "🗺️"
+     ]
+    ],
+    "place": "farm",
+    "read": true
+   },
+   "ask": "Slide the letters together. Tap the picture they name.",
+   "goal": "The picture of the map is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "map",
+        "🗺️"
+       ],
+       [
+        "mom",
+        "👩"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "hat",
+    "cars": [
+     {
+      "say": {
+       "sound": "h"
+      },
+      "text": "h"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
+     {
+      "say": {
+       "sound": "t"
+      },
+      "text": "t"
+     }
+    ],
+    "pics": [
+     [
+      "cat",
+      "🐱"
+     ],
+     [
+      "hen",
+      "🐔"
+     ],
+     [
+      "hat",
+      "🎩"
+     ]
+    ],
+    "place": "beach",
+    "read": true
+   },
+   "ask": "What word do the letters make? Find its picture.",
+   "goal": "The picture of the hat is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "hen",
+        "🐔"
+       ],
+       [
+        "hat",
+        "🎩"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "pan",
+    "cars": [
+     {
+      "say": {
+       "sound": "p"
+      },
+      "text": "p"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
+     {
+      "say": {
+       "sound": "n"
+      },
+      "text": "n"
+     }
+    ],
+    "pics": [
+     [
+      "pan",
+      "🍳"
+     ],
+     [
+      "pin",
+      "📌"
+     ],
+     [
+      "man",
+      "👨"
+     ]
+    ],
+    "place": "snow",
+    "read": true
+   },
+   "ask": "Read the train. Which picture is it?",
+   "goal": "The picture of the pan is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "pan",
+        "🍳"
+       ],
+       [
+        "pin",
+        "📌"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "cat",
+    "cars": [
+     {
+      "say": {
+       "sound": "c"
+      },
+      "text": "c"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
+     {
+      "say": {
+       "sound": "t"
+      },
+      "text": "t"
+     }
+    ],
+    "pics": [
+     [
+      "hat",
+      "🎩"
+     ],
+     [
+      "cat",
+      "🐱"
+     ],
+     [
+      "cap",
+      "🧢"
+     ]
+    ],
+    "place": "park",
+    "read": true
+   },
+   "ask": "Slide the sounds together. Find the picture of the word.",
+   "goal": "The picture of the cat is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-2"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "cap",
+        "🧢"
+       ],
+       [
+        "cat",
+        "🐱"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "word": "man",
+    "cars": [
+     {
+      "say": {
+       "sound": "m"
+      },
+      "text": "m"
+     },
+     {
+      "say": {
+       "sound": "a"
+      },
+      "text": "a"
+     },
+     {
+      "say": {
+       "sound": "n"
+      },
+      "text": "n"
+     }
+    ],
+    "pics": [
+     [
+      "man",
+      "👨"
+     ],
+     [
+      "map",
+      "🗺️"
+     ],
+     [
+      "pan",
+      "🍳"
+     ]
+    ],
+    "place": "forest",
+    "read": true
+   },
+   "ask": "One more train to read! Which picture is it?",
+   "goal": "The picture of the man is tapped.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pic-0"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pic-1"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner says the pieces and no word",
+     "says": "The cars are joined now, and Snail reads slowly. Tap the train and say it with Snail, faster and faster.",
+     "params": {
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the help did not land",
+     "says": "Two pictures now. Try the cars again.",
+     "params": {
+      "pics": [
+       [
+        "man",
+        "👨"
+       ],
+       [
+        "map",
+        "🗺️"
+       ]
+      ],
+      "slow": true
+     },
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#pic-0"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#pic-1"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "letter sounds slide into a word",
+  "summary": "First reading: the child slides the sounds of three printed letters together and reads the short word."
+ }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canvasSay, canvasSpokenKey, canvasSpokenMisses, readSpoken, ruleIssues, spokenForms, spokenIssues } from './canvasSpoken';
+import { blindSaidIssues, canvasSay, canvasSpokenKey, canvasSpokenMisses, readSpoken, ruleIssues, spokenForms, spokenIssues } from './canvasSpoken';
 
 const report = (value: unknown, misrules: unknown[] = []) => ({ value, misrules });
 const ASK = 'How many parts are in each whole?';
@@ -101,5 +101,37 @@ describe('say and show on a canvas', () => {
     expect(canvasSpokenKey({ answer: '2/11' }).alsoAccept).toEqual(['two over eleven']);
     // The ask may not say an equal amount either.
     expect(spokenIssues('Shade two fourths of the bar. How much is shaded?', report('1/2')).join()).toMatch(/two fourths/);
+  });
+});
+
+describe('the blind answer to a said question', () => {
+  const frac = readSpoken(report('3/4', [{ says: '3/8', because: 'added the top numbers and added the bottom numbers' }]))!;
+  const menu = readSpoken({ value: 'second', misrules: [{ says: 'first', because: 'picked the bigger picture' }], choices: ['first', 'second', 'same'] })!;
+
+  it('passes an answer the tutor accepts, in any form a child says it', () => {
+    expect(blindSaidIssues(frac, { said: '3/4' })).toEqual({ verdict: 'right', issues: [] });
+    expect(blindSaidIssues(frac, { said: 'three fourths' }).verdict).toBe('right');
+    expect(blindSaidIssues(frac, { said: '6/8' }).verdict).toBe('right');
+    expect(blindSaidIssues(menu, { said: 'Second.' }).verdict).toBe('right');
+    expect(blindSaidIssues(readSpoken(report(4))!, { said: 'four', alsoRight: ['4'] })).toEqual({ verdict: 'right', issues: [] });
+  });
+
+  it('names the misrule a blind wrong answer matches, and any other wrong answer', () => {
+    const m = blindSaidIssues(frac, { said: 'three eighths' });
+    expect(m.verdict).toBe('misrule');
+    expect(m.issues[0]).toContain('added the top numbers');
+    expect(blindSaidIssues(menu, { said: 'same' }).verdict).toBe('wrong');
+    expect(blindSaidIssues(menu, { said: '' })).toMatchObject({ verdict: 'missing', issues: [expect.stringContaining('no answer')] });
+  });
+
+  it('fails an ambiguous question or a given-away answer even when the answer is right', () => {
+    expect(blindSaidIssues(menu, { said: 'second', alsoRight: ['same'] }).issues).toEqual([expect.stringContaining('another right answer (same)')]);
+    expect(blindSaidIssues(menu, { said: 'second', givenAway: 'the second jar is labelled "more"' }).issues).toEqual([expect.stringContaining('labelled')]);
+  });
+
+  it('leaves an open answer outside its library examples to the judge', () => {
+    const open = { answer: 'any real word that rhymes with cat', open: { say: { type: 'rhymes', word: 'cat' } }, examples: ['hat', 'bat'] } as never;
+    expect(blindSaidIssues(open, { said: 'hat', alsoRight: ['mat'] })).toEqual({ verdict: 'right', issues: [] });
+    expect(blindSaidIssues(open, { said: 'splat' }).verdict).toBe('not-compared');
   });
 });

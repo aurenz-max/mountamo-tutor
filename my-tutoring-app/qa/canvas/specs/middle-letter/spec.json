@@ -1,0 +1,266 @@
+{
+  "id": "middle-letter",
+  "title": "Middle Letter",
+  "request": {
+    "topic": "Phonics: building three-letter words, one step at a time",
+    "grade": "kindergarten to grade 1",
+    "objective": "Hear the vowel in the middle of a word and add its letter: pan or pen, bug or bag."
+  },
+  "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "Only vowels in the bin, drawn red as in class; every choice makes a real word (pen, pin, cap, mop, peg), so the child must hear the middle sound."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "the middle vowel changes the word",
+    "summary": "The first and last letters are on the mat (p_n, c_p, m_p, p_g); hear the picture's name and drag in the vowel. Step 4 of the word ladder: the short vowels, the hardest sound to hear."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "pan"
+          ]
+        },
+        "letters": "aei",
+        "frame": "p_n"
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "Add the middle letter to make the picture's word.",
+      "goal": "The mat reads pan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes pen: short a and short e are close.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the middle.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "ai"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-a",
+              "to": "#c1-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-i",
+              "to": "#c1-0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "cup"
+          ]
+        },
+        "letters": "au",
+        "frame": "c_p"
+      },
+      "demand": {
+        "support": "none",
+        "case": "familiar"
+      },
+      "ask": "Add the middle letter to make the picture's word.",
+      "goal": "The mat reads cup.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-u",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes cap: short u and short a are close.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the middle.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "map"
+          ]
+        },
+        "letters": "oa",
+        "frame": "m_p"
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Finish the word for this picture.",
+      "goal": "The mat reads map.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-o",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes mop, another picture word.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the middle.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "varied"
+          }
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "pig"
+          ]
+        },
+        "letters": "aeiu",
+        "frame": "p_g"
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Finish the word for this picture.",
+      "goal": "The mat reads pig.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-e",
+          "to": "#c1-0"
+        }
+      ],
+      "missIs": "Makes peg: short i and short e are close.",
+      "levers": [
+        {
+          "kind": "help",
+          "when": "the learner does not hear the sound",
+          "says": "Snail says it slowly now. Tap the picture, and listen to the middle.",
+          "params": {
+            "slow": true
+          },
+          "demand": {
+            "support": "partial",
+            "case": "tempting"
+          }
+        },
+        {
+          "kind": "simplify",
+          "when": "the slow word did not help",
+          "says": "Two letters now. Tap the picture, and Snail helps.",
+          "params": {
+            "slow": true,
+            "letters": "ai"
+          },
+          "demand": {
+            "support": "partial",
+            "case": "familiar"
+          },
+          "proof": [
+            {
+              "do": "drag",
+              "target": "#bin-i",
+              "to": "#c1-0"
+            }
+          ],
+          "miss": [
+            {
+              "do": "drag",
+              "target": "#bin-a",
+              "to": "#c1-0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

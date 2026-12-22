@@ -47,7 +47,10 @@
   "nearest": "word-build-affix, picture-pair",
   "size": "S",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": [
+   "la-g2:V02"
+  ]
  },
  {
   "id": "post-office",
@@ -172,7 +175,10 @@
   "nearest": "picture-chain, word-sorter",
   "size": "S",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": [
+   "la-g2:V05"
+  ]
  },
  {
   "id": "headline-desk",
@@ -222,7 +228,10 @@
   "nearest": "sentence-builder, sentence-analyzer",
   "size": "S",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": [
+   "la-g1:G06"
+  ]
  },
  {
   "id": "contraction-press",
@@ -247,7 +256,10 @@
   "nearest": "word-build-affix",
   "size": "S",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": [
+   "la-g2:LA004-04-b"
+  ]
  },
  {
   "id": "root-tree",
@@ -347,7 +359,10 @@
   "nearest": "alphabet-sequence",
   "size": "S",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": [
+   "la-g2:V03"
+  ]
  },
  {
   "id": "setting-map",
@@ -422,7 +437,8 @@
   "nearest": "cvc-speller, spelling-pattern-explorer",
   "size": "M",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": []
  },
  {
   "id": "grocery-commas",
@@ -430,6 +446,7 @@
   "modality": "world-sim",
   "subject": "literacy",
   "grades": [
+   "1",
    "2",
    "3"
   ],
@@ -447,7 +464,11 @@
   "nearest": "sentence-analyzer",
   "size": "S",
   "lane": "curriculum",
-  "added": "2026-11-14"
+  "added": "2026-11-14",
+  "covers": [
+   "la-g1:G07",
+   "la-g2:G05"
+  ]
  },
  {
   "id": "action-theater",

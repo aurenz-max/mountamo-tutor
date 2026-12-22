@@ -12,6 +12,7 @@
  * is given `swap` (`acceptsParams`); an older saved page is reloaded per problem as before.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { heardLetter } from './canvasLiteracy';
 import { heardText, voiceHeard, type CanvasVoiceSource } from './canvasVoice';
 
 /** A tap on a named element or button, or a drag that ended somewhere else. */
@@ -44,6 +45,8 @@ export interface CanvasFrameProps {
   onWrongTry?: (what: string) => void;
   /** The program asked for a word to be said aloud (`lumina.say`, a tapped picture's name). */
   onSay?: (word: string) => void;
+  /** The same for a letter's sound or name (`lumina.say({ sound: 't' })`): the request in the tutor's words. */
+  onSayLetter?: (request: string) => void;
   onError?: (message: string) => void;
   /**
    * The child's voice (`canvasVoice.ts`). Passed into the page only while the page listens (`lumina.listen`, which the
@@ -57,12 +60,12 @@ export interface CanvasFrameProps {
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onError, voice, onHearing }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onError, voice, onHearing }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
   const [listening, setListening] = useState(false);
-  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onError });
-  handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onError };
+  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onError });
+  handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onError };
   // With `swap` the page loads once; what it shows is tracked as `<problem id>#<run>`.
   const firstRun = useRef(run);
   const [loaded, setLoaded] = useState(false);
@@ -81,6 +84,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
       else if (msg.kind === 'event' && (msg.data as { type?: unknown } | null)?.type === 'wrong-try') h.onWrongTry?.(String((msg.data as { payload?: unknown }).payload ?? '').slice(0, 120));
       else if (msg.kind === 'say' && typeof msg.data === 'string') { const w = canvasWord(msg.data); if (w) h.onSay?.(w); }
+      else if (msg.kind === 'say') { const letter = heardLetter(msg.data); if (letter) h.onSayLetter?.(letter); }
       else if (msg.kind === 'listen') setListening(msg.data === true);
       else if (msg.kind === 'error') h.onError?.(String(msg.data));
     };

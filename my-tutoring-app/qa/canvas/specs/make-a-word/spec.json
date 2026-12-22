@@ -1,0 +1,447 @@
+{
+  "id": "make-a-word",
+  "title": "Make a Word",
+  "request": {
+    "topic": "Phonics: building three-letter words from letters",
+    "grade": "kindergarten to grade 1",
+    "objective": "Build three-letter words (consonant, vowel, consonant) from letter tiles: spell a picture's name, change one letter to make a new word, and make any real word that rhymes with a word, starts like a word, or can be made from the letters given."
+  },
+  "from": "written by Claude Code (no model call) on the open-build tools (useBuild) with the say-any answers (sayAny.ts), USER 2026-12-21",
+  "program": "program.tsx",
+  "build": "open",
+  "polish": [
+    "An open build on useBuild: one row of three places, no gravity, a letter bin with a count per letter. The goal reads the word on the mat, so every right word is met and the scene tells the tutor which word was made.",
+    "No verdict on screen: a real word does not get a picture, and the pictures carry no printed names (the child spells from the sound; a tap says the name in the tutor's voice).",
+    "Problems 3 and 4 take a said answer through the say-any boss mode: any real word that rhymes with cat, or starts like sun, is credited by the tutor; the misrule is the neighbouring sound rule.",
+    "Progression: spell one of three pictures; change one letter (the last) of a built word; any rhyme (the end stays, the start changes); any word with a given start (the start stays); any real word with no picture.",
+    "Vowels are red tiles, the class's own support, on every problem (USER 2026-12-21: problem 5 with no colour and no picture was too big a jump).",
+    "The top step of the word ladder: first-letter, finish-the-word, last-letter, middle-letter, word-in-order, word-with-extras, change-a-letter and word-family come before it."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "letters in order spell sounds",
+    "summary": "Drag letter tiles onto a three-place mat to build words: spell a picture's name, change one letter to make a new word, then make any real word that rhymes with cat, starts like sun, or uses the letters given. Building and reading CVC words, with rhymes and first sounds."
+  },
+  "problems": [
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "cat",
+            "hat",
+            "bat"
+          ]
+        },
+        "letters": "chbat"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make the name of one of the pictures.",
+      "goal": "cat, hat or bat is on the mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-h",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-a",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c2-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-b",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-a",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c2-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Puts in the right letters in the wrong order: the sounds are heard but not placed first to last."
+    },
+    {
+      "params": {
+        "want": {
+          "pictures": [
+            "cap",
+            "can"
+          ]
+        },
+        "letters": "pn",
+        "start": "cat"
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Change one letter to make the name of a new picture.",
+      "goal": "cap or can is on the mat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c2-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c2-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#c2-0",
+            "dy": 200
+          },
+          {
+            "do": "drag",
+            "target": "#bin-n",
+            "to": "#c2-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c0-0",
+          "dy": 200
+        },
+        {
+          "do": "drag",
+          "target": "#bin-p",
+          "to": "#c0-0"
+        }
+      ],
+      "missIs": "Changes the first letter (pat), the habit from rhyming, when the pictures differ at the end."
+    },
+    {
+      "params": {
+        "want": {
+          "rhymes": "cat"
+        },
+        "letters": "cmsroat",
+        "misrules": [
+          {
+            "says": "cot",
+            "because": "starts like cat but does not end the same"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Make a word that rhymes with cat, or say one.",
+      "goal": "A real word ending in -at other than cat is on the mat (mat, sat, rat).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-m",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-a",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-s",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-a",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c2-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-r",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-a",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c2-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-c",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-o",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Keeps the start of cat and changes the vowel: same first sound taken for a rhyme."
+    },
+    {
+      "params": {
+        "want": {
+          "starts": "sun"
+        },
+        "letters": "sbfaiunt",
+        "misrules": [
+          {
+            "says": "bun",
+            "because": "ends like sun but does not start the same"
+          }
+        ]
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Make a word that starts like sun, or say one.",
+      "goal": "A real word starting with s other than sun is on the mat (sit, sat, sub).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-s",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-i",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-s",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-a",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c2-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-s",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-u",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-b",
+            "to": "#c2-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-b",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-u",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-n",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Makes a rhyme of sun (bun): the end kept instead of the start."
+    },
+    {
+      "params": {
+        "want": {
+          "real": true
+        },
+        "letters": "dgpbtou"
+      },
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "ask": "Make a real word with these letters.",
+      "goal": "Any real three-letter word is on the mat (dog, tub, pot).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-o",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-g",
+          "to": "#c2-0"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-u",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-b",
+            "to": "#c2-0"
+          }
+        ],
+        [
+          {
+            "do": "drag",
+            "target": "#bin-p",
+            "to": "#c0-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-o",
+            "to": "#c1-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bin-t",
+            "to": "#c2-0"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bin-d",
+          "to": "#c0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-b",
+          "to": "#c1-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bin-t",
+          "to": "#c2-0"
+        }
+      ],
+      "missIs": "Three consonants with no vowel: a word needs a vowel in the middle."
+    }
+  ]
+}

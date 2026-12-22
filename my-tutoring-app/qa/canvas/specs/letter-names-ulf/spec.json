@@ -1,0 +1,400 @@
+{
+ "id": "letter-names-ulf",
+ "title": "Meet U, L and F",
+ "request": {
+  "topic": "Letter names: U, L and F",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Name the capital letters U, L and F: match each one, find one when its name is said, then say one."
+ },
+ "from": "written by Claude Code (no model call), USER 2026-12-22: the preschool to kindergarten literacy ladder, one new idea a canvas",
+ "program": "../../programs/letter-friends.tsx",
+ "polish": [
+  "One new idea: the names of three capital letters. The hands are already known (tap a sign; drag to one place).",
+  "Problems 1 and 2 meet a letter each with its card beside the friend. Problem 3 names the third letter with no card: the other two are known, so it is the one left. Problem 4 asks for a name out loud, or the shell that says it. A play day shows the first four, then the last four after an easy time.",
+  "A tap on a shell only plays it; only a drag chooses, so a child who listens to all three has not guessed."
+ ],
+ "problems": [
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "U",
+    "cards": [
+     "U",
+     "L",
+     "F"
+    ],
+    "show": "U",
+    "place": "forest",
+    "friend": "lion"
+   },
+   "ask": "This is U. Hop to another U.",
+   "goal": "The friend stands at the sign with U.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "L",
+    "cards": [
+     "F",
+     "U",
+     "L"
+    ],
+    "show": "L",
+    "place": "forest",
+    "friend": "lion"
+   },
+   "ask": "Now meet L. Where is another L?",
+   "goal": "The friend stands at the sign with L.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-0"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   }
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "F",
+    "cards": [
+     "L",
+     "F",
+     "U"
+    ],
+    "place": "forest",
+    "friend": "lion"
+   },
+   "ask": "One more new letter: F. Hop to F!",
+   "goal": "The friend stands at the sign with F.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "F"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "L",
+       "F"
+      ],
+      "show": "F"
+     },
+     "ask": "Here is F. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "say",
+    "ask": "name",
+    "target": "U",
+    "shells": [
+     "l",
+     "f",
+     "u"
+    ],
+    "place": "forest",
+    "friend": "lion"
+   },
+   "ask": "What is this letter called? Say it, or bring its shell.",
+   "goal": "The shell that says the name of U is on the board.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#shell-0"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "to": "#board"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "familiar"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner does not know the name",
+     "says": "Here is some of the alphabet song. Sing these letters, and stop at the yellow one.",
+     "params": {
+      "strip": true
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "singing up to the letter did not help",
+     "says": "Now there are only two shells. Tap each one and listen.",
+     "params": {
+      "shells": [
+       "f",
+       "u"
+      ]
+     },
+     "ask": "Which shell says the name of this letter?",
+     "demand": {
+      "support": "partial",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "drag",
+       "target": "#shell-1",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#shell-0"
+      },
+      {
+       "do": "wait",
+       "ms": 300
+      },
+      {
+       "do": "drag",
+       "target": "#shell-0",
+       "to": "#board"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "params": {
+    "mode": "find",
+    "ask": "name",
+    "target": "L",
+    "cards": [
+     "F",
+     "L",
+     "U"
+    ],
+    "place": "forest",
+    "friend": "lion"
+   },
+   "ask": "Which one is L? Hop there.",
+   "goal": "The friend stands at the sign with L.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#post-1"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#post-2"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    }
+   ],
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the learner taps another letter or does not start",
+     "says": "Here is the card. Look for the one that is the same.",
+     "params": {
+      "show": "L"
+     },
+     "demand": {
+      "support": "shown",
+      "case": "varied"
+     }
+    },
+    {
+     "kind": "simplify",
+     "when": "the card did not help",
+     "says": "Now there are only two signs.",
+     "params": {
+      "cards": [
+       "F",
+       "L"
+      ],
+      "show": "L"
+     },
+     "ask": "Here is L. Hop to the same letter.",
+     "demand": {
+      "support": "shown",
+      "case": "familiar"
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#post-1"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#post-0"
+      },
+      {
+       "do": "wait",
+       "ms": 800
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK",
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a letter has a name",
+  "summary": "Letter names, one small set: the child meets the capital letters U, L and F, says the name of one, and finds one when the tutor says its name."
+ }
+}

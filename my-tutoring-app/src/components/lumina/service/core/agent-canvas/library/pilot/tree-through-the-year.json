@@ -1,0 +1,264 @@
+{
+ "id": "tree-through-the-year",
+ "title": "Tree Through the Year",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "order"
+  ],
+  "mechanism": "the seasons change a tree in order",
+  "summary": "Turn a year dial and watch one apple tree go through the seasons: find fall for a leaf pile to jump in, winter for snow, the end of summer for ripe red apples, and say and show which season comes after winter. The four seasons in order and what each does to a tree and the weather, ready for kindergarten."
+ },
+ "request": {
+  "topic": "The four seasons: how a tree and the weather change through the year",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Turn a year dial and watch one apple tree change through winter, spring, summer and fall; find the time of year a friend wants by what the tree and the weather show, and say which season comes next."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Tree Through the Year (preschool, ready for kindergarten): one apple tree and a round year dial. The child turns\n  // the dial (drag the little sun around it, or tap a part of the ring and the year rolls forward to it) and the tree\n  // changes with the year, live: bare and snowy in winter, blossoms and new leaves in spring, a full green crown with\n  // apples ripening to red at the end of summer, then orange leaves that fall into a pile. The seasons come in one\n  // order, round and round, and each brings its own weather and its own tree.\n  // params.start: where the dial points at the start, in degrees clockwise from the top (0 the middle of winter, 90\n  //   the middle of spring, 180 the middle of summer, 270 the middle of fall).\n  // params.want: what the friend wants: 'leaf-pile' (fallen leaves to jump in), 'snow' (snow to play in), 'apples'\n  //   (red apples ripe on the tree), 'spring' (it is spring).\n  // params.friend: 'bunny' | 'bear' | 'dog' | 'cat', the kit's Buddy waiting by the tree.\n  // params.say: true asks the child to say which season comes next before turning the dial.\n  const W = 680, H = 460, GROUND = 392;\n  const norm = a => ((a % 360) + 360) % 360;\n  const start = norm(Number(params.start) || 0);\n  const want = ['leaf-pile', 'snow', 'apples', 'spring'].includes(params.want) ? params.want : 'snow';\n  const friend = ['bunny', 'bear', 'dog', 'cat'].includes(params.friend) ? params.friend : 'bunny';\n  const [deg, setDeg] = useState(start);\n  const [goal, setGoal] = useState(null); // a tapped place the year is rolling forward to\n  const [drag, setDrag] = useState(false);\n  const svgRef = useRef(null);\n  const DIAL = { x: 116, y: 330, r: 86 };\n\n  // The year rolls forward to a tapped place, a few degrees a frame.\n  useEffect(() => {\n    if (goal === null) return;\n    let raf = 0;\n    const step = () => {\n      setDeg(d => {\n        const left = norm(goal - d);\n        if (left < 4) { setGoal(null); return goal; }\n        return norm(d + Math.min(6, left));\n      });\n      raf = requestAnimationFrame(step);\n    };\n    raf = requestAnimationFrame(step);\n    return () => cancelAnimationFrame(raf);\n  }, [goal]);\n\n  const angleAt = e => { const p = svgPoint(svgRef.current, e); return norm((Math.atan2(p.x - DIAL.x, -(p.y - DIAL.y)) * 180) / Math.PI); };\n  const onDown = e => { e.preventDefault(); e.stopPropagation(); svgRef.current.setPointerCapture(e.pointerId); setGoal(null); setDrag(true); };\n  const onMove = e => { if (drag) setDeg(angleAt(e)); };\n  const onUp = e => { if (drag) { setDeg(angleAt(e)); setDrag(false); } };\n  const onRing = e => { if (!drag) setGoal(angleAt(e)); };\n\n  // What the year looks like at this point of the dial.\n  const SEASONS = ['winter', 'spring', 'summer', 'fall'];\n  const season = SEASONS[Math.floor(norm(deg + 45) / 90) % 4];\n  const part = (() => { const p = (norm(deg + 45) % 90) / 90; return p < 0.34 ? 'early' : p < 0.67 ? 'middle' : 'late'; })();\n  const inside = (a, b) => (a <= b ? deg >= a && deg <= b : deg >= a || deg <= b);\n  const leaves = season === 'winter' ? 0 : season === 'spring' ? Math.min(0.75, (norm(deg - 45) / 90) * 0.9) : season === 'summer' ? 1 : Math.max(0, 1 - norm(deg - 225) / 80);\n  const leafColor = season === 'spring' ? '#86efac' : season === 'summer' ? '#16a34a' : deg < 255 ? '#f59e0b' : deg < 285 ? '#ea580c' : '#b91c1c';\n  const blossoms = season === 'spring' ? Math.max(0, 1 - Math.abs(deg - 85) / 50) : 0;\n  const apples = inside(150, 292) ? 1 : 0;\n  const red = inside(205, 292);\n  const pile = inside(250, 328);\n  const snow = inside(322, 40);\n  const falling = inside(232, 312);\n  const sky = { winter: '#cbd5e1', spring: '#7dd3fc', summer: '#38bdf8', fall: '#93c5fd' }[season];\n  const grass = snow ? '#f1f5f9' : season === 'fall' ? '#a3a33a' : '#22c55e';\n\n  const met = { 'leaf-pile': pile && season === 'fall', snow, apples: red && apples > 0, spring: season === 'spring' }[want];\n  const key = (() => {\n    if (!params.say) return null;\n    return SEASONS[(SEASONS.indexOf(SEASONS[Math.floor(norm(start + 45) / 90) % 4]) + 1) % 4];\n  })();\n  useEffect(() => {\n    if (!key) return;\n    const i = SEASONS.indexOf(key), skip = SEASONS[(i + 1) % 4], back = SEASONS[(i + 2) % 4];\n    lumina.answer(key, [\n      { says: skip, because: 'thinks the seasons jump from cold to hot, skipping one' },\n      { says: back, because: 'thinks the seasons go backwards' },\n    ], ['spring', 'summer', 'fall', 'winter']);\n  }, []);\n\n  const treeWords = [\n    leaves === 0 ? 'bare branches with no leaves' : `${leaves > 0.9 ? 'a full crown of' : 'some'} ${season === 'fall' ? 'orange and red' : season === 'spring' ? 'small new green' : 'dark green'} leaves`,\n    blossoms > 0.2 ? 'pink blossoms' : null,\n    apples ? (red ? 'ripe red apples' : 'small green apples') : null,\n    snow ? 'snow on the branches' : null,\n  ].filter(Boolean).join(', ');\n  useEffect(() => {\n    lumina.goal(!!met && !drag && goal === null);\n    lumina.scene({\n      yearDial: `points to ${part} ${season}`,\n      tree: treeWords,\n      ground: snow ? 'covered in snow' : pile ? 'a big pile of fallen leaves under the tree' : season === 'spring' ? 'green grass with little flowers' : 'grass',\n      weather: { winter: 'cold, snow falling', spring: 'mild, a little rain', summer: 'hot and sunny', fall: 'cool and windy, leaves blowing' }[season],\n      friend: `${friend} waiting by the tree`,\n      turning: drag || goal !== null ? 'yes' : 'no',\n    });\n  }, [season, part, treeWords, pile, snow, drag, goal !== null]);\n\n  const T = 'all .6s ease';\n  // The crown: the same clumps every season; their size and colour come from the year.\n  const CLUMPS = [[0, -232, 62], [-64, -206, 50], [64, -206, 50], [-96, -160, 42], [96, -160, 42], [-40, -170, 54], [40, -170, 54], [0, -150, 48], [0, -286, 40]];\n  const APPLES = [[-60, -186], [36, -214], [78, -150], [-24, -140], [-86, -136], [20, -262]];\n  const BLOOM = [[-70, -220], [-20, -258], [30, -240], [80, -196], [-100, -170], [50, -150], [-40, -150], [10, -196], [-60, -260], [90, -238], [100, -150], [-10, -300]];\n  const tree = <g transform={`translate(430 ${GROUND})`} style={{ pointerEvents: 'none' }}>\n    <ellipse cx=\"0\" cy=\"4\" rx=\"130\" ry=\"14\" fill=\"#0f172a\" opacity=\"0.25\" filter=\"url(#tySoft)\" />\n    {/* the trunk and its branches */}\n    <path d=\"M -22 0 C -18 -60 -14 -110 -10 -150 L -60 -210 L -52 -216 L -4 -164 L 0 -250 L 10 -250 L 12 -170 L 66 -222 L 74 -214 L 18 -150 C 20 -100 24 -50 28 0 Z\" fill=\"url(#tyBark)\" />\n    <path d=\"M -40 -190 L -96 -176 L -92 -168 L -36 -180 Z M 40 -190 L 104 -178 L 100 -170 L 36 -180 Z\" fill=\"#78350f\" />\n    <path d=\"M -8 -40 q 6 -20 0 -40 M 8 -90 q -6 -20 0 -40\" stroke=\"#451a03\" strokeWidth=\"3\" fill=\"none\" opacity=\"0.5\" />\n    <path d=\"M -60 -212 L -52 -218 M 0 -252 L 10 -252 M 66 -224 L 74 -216 M -96 -178 L -92 -170 M 104 -180 L 100 -172\" stroke=\"#fff\" strokeWidth=\"9\" strokeLinecap=\"round\" opacity={snow ? 0.95 : 0} style={{ transition: T }} />\n    <g style={{ transform: `scale(${0.25 + 0.75 * leaves})`, transformOrigin: '0px -200px', opacity: leaves > 0.02 ? 1 : 0, transition: T }}>\n      {CLUMPS.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill={leafColor} stroke=\"#14532d\" strokeOpacity=\"0.25\" strokeWidth=\"2\" style={{ transition: 'fill .8s ease' }} />)}\n      {CLUMPS.map(([x, y, r], k) => <circle key={'h' + k} cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.45} fill=\"#fff\" opacity=\"0.12\" />)}\n    </g>\n    <g opacity={blossoms} style={{ transition: T }}>\n      {BLOOM.map(([x, y], k) => <g key={k} transform={`translate(${x} ${y})`}>\n        {[0, 72, 144, 216, 288].map(a => <circle key={a} cx=\"0\" cy=\"-6\" r=\"6\" fill=\"#fbcfe8\" transform={`rotate(${a})`} />)}\n        <circle r=\"3.5\" fill=\"#f472b6\" />\n      </g>)}\n    </g>\n    <g opacity={apples} style={{ transition: T }}>\n      {APPLES.map(([x, y], k) => <g key={k} transform={`translate(${x} ${y}) scale(${red ? 1 : 0.7})`} style={{ transition: T }}>\n        <circle r=\"13\" fill={red ? '#dc2626' : '#84cc16'} stroke=\"#7f1d1d\" strokeOpacity=\"0.4\" strokeWidth=\"2\" style={{ transition: 'fill .8s ease' }} />\n        <circle cx=\"-4\" cy=\"-4\" r=\"4\" fill=\"#fff\" opacity=\"0.5\" />\n        <path d=\"M 0 -12 l 2 -7\" stroke=\"#78350f\" strokeWidth=\"2.5\" />\n      </g>)}\n    </g>\n  </g>;\n\n  const dial = (() => {\n    const QUARTERS = [\n      { s: 'winter', a: 0, fill: '#bfdbfe', icon: '❄️' },\n      { s: 'spring', a: 90, fill: '#bbf7d0', icon: '🌸' },\n      { s: 'summer', a: 180, fill: '#fde68a', icon: '☀️' },\n      { s: 'fall', a: 270, fill: '#fdba74', icon: '🍂' },\n    ];\n    const pt = (a, r) => [DIAL.x + r * Math.sin((a * Math.PI) / 180), DIAL.y - r * Math.cos((a * Math.PI) / 180)];\n    const wedge = (a0, a1, r0, r1) => { const [x0, y0] = pt(a0, r1), [x1, y1] = pt(a1, r1), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0); return `M ${x0} ${y0} A ${r1} ${r1} 0 0 1 ${x1} ${y1} L ${x2} ${y2} A ${r0} ${r0} 0 0 0 ${x3} ${y3} Z`; };\n    const [hx, hy] = pt(deg, DIAL.r - 26);\n    return <g>\n      <circle cx={DIAL.x} cy={DIAL.y + 6} r={DIAL.r + 8} fill=\"#0f172a\" opacity=\"0.3\" filter=\"url(#tySoft)\" style={{ pointerEvents: 'none' }} />\n      <circle cx={DIAL.x} cy={DIAL.y} r={DIAL.r + 6} fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"3\" style={{ pointerEvents: 'none' }} />\n      <g id=\"ring\" onClick={onRing} style={{ cursor: 'pointer' }}>\n        {QUARTERS.map(q => <path key={q.s} d={wedge(q.a - 44, q.a + 44, 30, DIAL.r)} fill={q.fill} stroke=\"#0f172a\" strokeOpacity=\"0.2\" strokeWidth=\"2\" />)}\n        {QUARTERS.map(q => { const [x, y] = pt(q.a, DIAL.r - 26); return <text key={'i' + q.s} x={x} y={y + 12} textAnchor=\"middle\" fontSize=\"32\" style={{ pointerEvents: 'none' }}>{q.icon}</text>; })}\n      </g>\n      {/* the arrow from the middle round to the little sun on the ring */}\n      <g style={{ pointerEvents: 'none' }}>\n        <line x1={DIAL.x} y1={DIAL.y} x2={hx} y2={hy} stroke=\"#e2e8f0\" strokeWidth=\"6\" strokeLinecap=\"round\" />\n        <circle cx={DIAL.x} cy={DIAL.y} r=\"14\" fill=\"#e2e8f0\" stroke=\"#64748b\" strokeWidth=\"3\" />\n      </g>\n      {Array.from({ length: 12 }, (_, k) => { const [x, y] = pt(k * 30, DIAL.r - 26); return <circle key={k} id={'month-' + k} cx={x} cy={y} r=\"2\" fill=\"transparent\" style={{ pointerEvents: 'none' }} />; })}\n      <g id=\"year-handle\" onPointerDown={onDown} transform={`translate(${hx} ${hy})`} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <circle r=\"36\" fill=\"transparent\" />\n        <circle r=\"27\" fill=\"none\" stroke=\"#f8fafc\" strokeWidth=\"5\" />\n        <circle r=\"27\" fill=\"none\" stroke=\"#0ea5e9\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />\n      </g>\n    </g>;\n  })();\n\n  return (\n    <Panel>\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(false)}\n        style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <defs>\n          <linearGradient id=\"tyBark\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stopColor=\"#78350f\" /><stop offset=\"0.45\" stopColor=\"#a16207\" /><stop offset=\"1\" stopColor=\"#713f12\" /></linearGradient>\n          <radialGradient id=\"tyGlow\"><stop offset=\"0\" stopColor=\"#fef9c3\" stopOpacity=\"0.9\" /><stop offset=\"0.5\" stopColor=\"#fde047\" stopOpacity=\"0.35\" /><stop offset=\"1\" stopColor=\"#fde047\" stopOpacity=\"0\" /></radialGradient>\n          <linearGradient id=\"tyHaze\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fff\" stopOpacity=\"0\" /><stop offset=\"1\" stopColor=\"#fff\" stopOpacity=\"0.55\" /></linearGradient>\n          <filter id=\"tySoft\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"3\" /></filter>\n        </defs>\n        <style>{`.tySnow{animation:tySnow 5s linear infinite}@keyframes tySnow{from{transform:translateY(-20px)}to{transform:translateY(420px)}}\n.tyLeaf{animation:tyLeaf 4.5s ease-in infinite}@keyframes tyLeaf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(-70px,200px) rotate(320deg);opacity:0}}\n.tyRain{animation:tyRain .9s linear infinite}@keyframes tyRain{from{transform:translateY(0);opacity:.8}to{transform:translateY(120px);opacity:0}}\n.tyCloud{animation:tyDrift 26s ease-in-out infinite alternate}@keyframes tyDrift{to{transform:translateX(50px)}}\n.tyRays{transform-origin:590px 70px;animation:tySpin 24s linear infinite}@keyframes tySpin{to{transform:rotate(360deg)}}`}</style>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect width={W} height={H} rx=\"14\" fill={sky} style={{ transition: 'fill .8s ease' }} />\n        <rect width={W} height={GROUND} rx=\"14\" fill=\"url(#tyHaze)\" style={{ pointerEvents: 'none' }} />\n        <g style={{ pointerEvents: 'none' }}>\n          {/* the sun: high and hot in summer, low and pale in winter */}\n          <g style={{ transform: `translateY(${{ winter: 70, spring: 24, summer: 0, fall: 40 }[season]}px)`, opacity: season === 'winter' ? 0.55 : 1, transition: T }}>\n            <circle cx=\"590\" cy=\"70\" r=\"90\" fill=\"url(#tyGlow)\" />\n            <g className=\"tyRays\">{Array.from({ length: 12 }, (_, k) => <path key={k} d=\"M 590 22 L 584 6 L 596 6 Z\" fill=\"#facc15\" transform={`rotate(${k * 30} 590 70)`} />)}</g>\n            <circle cx=\"590\" cy=\"70\" r=\"32\" fill=\"#fde047\" stroke=\"#f59e0b\" strokeWidth=\"3\" />\n          </g>\n          <g className=\"tyCloud\" fill={season === 'winter' || season === 'spring' ? '#e2e8f0' : '#fff'} opacity=\"0.95\">\n            <circle cx=\"300\" cy=\"64\" r=\"22\" /><circle cx=\"328\" cy=\"52\" r=\"28\" /><circle cx=\"358\" cy=\"66\" r=\"20\" /><rect x=\"296\" y=\"64\" width=\"66\" height=\"22\" rx=\"11\" />\n          </g>\n          {season === 'spring' && Array.from({ length: 8 }, (_, k) => <line key={k} className=\"tyRain\" x1={300 + k * 9} y1=\"92\" x2={296 + k * 9} y2=\"104\" stroke=\"#60a5fa\" strokeWidth=\"2.5\" strokeLinecap=\"round\" style={{ animationDelay: (k * 0.11).toFixed(2) + 's' }} />)}\n          <path d=\"M 220 330 Q 360 270 500 310 T 680 290 V 400 H 220 Z\" fill={snow ? '#e2e8f0' : season === 'fall' ? '#bef264' : '#86efac'} opacity=\"0.7\" style={{ transition: 'fill .8s ease' }} />\n          <path d={`M 0 ${GROUND - 10} Q 340 ${GROUND - 24} ${W} ${GROUND - 10} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={grass} style={{ transition: 'fill .8s ease' }} />\n          {!snow && Array.from({ length: 30 }, (_, k) => <path key={k} d={`M ${236 + k * 15} ${448 - (k % 3) * 5} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill={season === 'fall' ? '#65a30d' : '#15803d'} />)}\n          {season === 'spring' && [270, 330, 540, 610, 640].map((x, k) => <g key={k} transform={`translate(${x} ${420 + (k % 2) * 14})`}>{[0, 72, 144, 216, 288].map(a => <circle key={a} cx=\"0\" cy=\"-5\" r=\"5\" fill={k % 2 ? '#fde047' : '#f9a8d4'} transform={`rotate(${a})`} />)}<circle r=\"3\" fill=\"#f59e0b\" /></g>)}\n        </g>\n        {tree}\n        <g opacity={pile ? 1 : 0} style={{ transition: T, pointerEvents: 'none' }}>\n          {Array.from({ length: 26 }, (_, k) => <ellipse key={k} cx={346 + (k * 37) % 170} cy={GROUND + 6 - (k % 4) * 7} rx=\"16\" ry=\"8\" fill={['#f59e0b', '#ea580c', '#b91c1c', '#facc15'][k % 4]} transform={`rotate(${(k * 47) % 60 - 30} ${346 + (k * 37) % 170} ${GROUND + 6 - (k % 4) * 7})`} />)}\n        </g>\n        {snow && <g style={{ pointerEvents: 'none' }}>\n          <path d={`M 230 ${GROUND - 4} Q 430 ${GROUND - 30} 640 ${GROUND - 4} Z`} fill=\"#fff\" />\n          {Array.from({ length: 18 }, (_, k) => <circle key={k} className=\"tySnow\" cx={240 + ((k * 53) % 430)} cy={-10 - (k % 5) * 60} r={3 + (k % 3)} fill=\"#fff\" style={{ animationDelay: (k * 0.28).toFixed(2) + 's' }} />)}\n        </g>}\n        {falling && <g style={{ pointerEvents: 'none' }}>\n          {Array.from({ length: 7 }, (_, k) => <ellipse key={k} className=\"tyLeaf\" cx={380 + k * 22} cy={190 + (k % 3) * 20} rx=\"9\" ry=\"5\" fill={['#f59e0b', '#ea580c', '#b91c1c'][k % 3]} style={{ animationDelay: (k * 0.6).toFixed(1) + 's' }} />)}\n        </g>}\n        <g style={{ pointerEvents: 'none' }}>\n          <Buddy kind={friend} x={606} y={GROUND + 4} size={0.62} mood=\"happy\" />\n        </g>\n        {dial}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": 165,
+    "want": "leaf-pile",
+    "friend": "bunny"
+   },
+   "ask": "Bunny wants to jump in a big pile of leaves. Turn the year!",
+   "goal": "The dial points to fall, when the leaves have fallen into a pile under the tree.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-9"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-0"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "yearDial": "points to early summer",
+    "tree": "a full crown of dark green leaves, small green apples",
+    "ground": "grass",
+    "weather": "hot and sunny",
+    "friend": "bunny waiting by the tree",
+    "turning": "no"
+   },
+   "proofScene": {
+    "yearDial": "points to middle fall",
+    "tree": "some orange and red leaves, ripe red apples",
+    "ground": "a big pile of fallen leaves under the tree",
+    "weather": "cool and windy, leaves blowing",
+    "friend": "bunny waiting by the tree",
+    "turning": "no"
+   },
+   "missScene": {
+    "yearDial": "points to middle winter",
+    "tree": "bare branches with no leaves, snow on the branches",
+    "ground": "covered in snow",
+    "weather": "cold, snow falling",
+    "friend": "bunny waiting by the tree",
+    "turning": "no"
+   }
+  },
+  {
+   "params": {
+    "start": 100,
+    "want": "snow",
+    "friend": "bear"
+   },
+   "ask": "Bear wants to play in the snow. Turn the year to snow time!",
+   "goal": "The dial points to winter, when snow covers the ground.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-0"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-9"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "yearDial": "points to middle spring",
+    "tree": "some small new green leaves, pink blossoms",
+    "ground": "green grass with little flowers",
+    "weather": "mild, a little rain",
+    "friend": "bear waiting by the tree",
+    "turning": "no"
+   },
+   "proofScene": {
+    "yearDial": "points to middle winter",
+    "tree": "bare branches with no leaves, snow on the branches",
+    "ground": "covered in snow",
+    "weather": "cold, snow falling",
+    "friend": "bear waiting by the tree",
+    "turning": "no"
+   },
+   "missScene": {
+    "yearDial": "points to middle fall",
+    "tree": "some orange and red leaves, ripe red apples",
+    "ground": "a big pile of fallen leaves under the tree",
+    "weather": "cool and windy, leaves blowing",
+    "friend": "bear waiting by the tree",
+    "turning": "no"
+   }
+  },
+  {
+   "params": {
+    "start": 60,
+    "want": "apples",
+    "friend": "dog"
+   },
+   "ask": "Puppy wants to pick red apples. Turn the year until they are ready!",
+   "goal": "The dial points to the end of summer or early fall, when the apples on the tree are ripe and red.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-8"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "yearDial": "points to early spring",
+    "tree": "some small new green leaves, pink blossoms",
+    "ground": "green grass with little flowers",
+    "weather": "mild, a little rain",
+    "friend": "dog waiting by the tree",
+    "turning": "no"
+   },
+   "proofScene": {
+    "yearDial": "points to early fall",
+    "tree": "some orange and red leaves, ripe red apples",
+    "ground": "grass",
+    "weather": "cool and windy, leaves blowing",
+    "friend": "dog waiting by the tree",
+    "turning": "no"
+   },
+   "missScene": {
+    "yearDial": "points to middle spring",
+    "tree": "some small new green leaves, pink blossoms",
+    "ground": "green grass with little flowers",
+    "weather": "mild, a little rain",
+    "friend": "dog waiting by the tree",
+    "turning": "no"
+   }
+  },
+  {
+   "params": {
+    "start": 10,
+    "want": "spring",
+    "friend": "cat",
+    "say": true
+   },
+   "ask": "It is winter. What comes next: spring, summer or fall? Turn to it.",
+   "goal": "The dial points to spring, the season after winter.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#year-handle",
+     "to": "#month-6"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "yearDial": "points to middle winter",
+    "tree": "bare branches with no leaves, snow on the branches",
+    "ground": "covered in snow",
+    "weather": "cold, snow falling",
+    "friend": "cat waiting by the tree",
+    "turning": "no"
+   },
+   "proofScene": {
+    "yearDial": "points to middle spring",
+    "tree": "some small new green leaves, pink blossoms",
+    "ground": "green grass with little flowers",
+    "weather": "mild, a little rain",
+    "friend": "cat waiting by the tree",
+    "turning": "no"
+   },
+   "missScene": {
+    "yearDial": "points to middle summer",
+    "tree": "a full crown of dark green leaves, small green apples",
+    "ground": "grass",
+    "weather": "hot and sunny",
+    "friend": "cat waiting by the tree",
+    "turning": "no"
+   },
+   "spoken": {
+    "answer": "spring",
+    "misrules": [
+     {
+      "says": "summer",
+      "because": "thinks the seasons jump from cold to hot, skipping one"
+     },
+     {
+      "says": "fall",
+      "because": "thinks the seasons go backwards"
+     }
+    ],
+    "choices": [
+     "spring",
+     "summer",
+     "fall",
+     "winter"
+    ]
+   }
+  }
+ ]
+}

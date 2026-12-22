@@ -20,6 +20,8 @@ import { fetchDailySessionPlan, localPlanDate, markSessionBlockComplete, markSes
 import SessionBreakScreen from './components/SessionBreakScreen';
 import { recordPlayDay } from './service/manifest/preschool-play/playDayProgress';
 import { StudentProvider, useStudent } from './contexts/StudentContext';
+import { EndOfPlayNote } from './components/PlayNoteCard';
+import { finishPlayNote } from './service/manifest/preschool-play/playNotes';
 import StudentBadge from './components/StudentBadge';
 import { SaveProgressPrompt } from './components/SaveProgressPrompt';
 import { LuminaMark } from './ui';
@@ -35,22 +37,38 @@ export interface AppProps {
 export default function App({ initialTopic, initialGrade }: AppProps = {}) {
   return (
     <StudentProvider>
-      <LuminaApp initialTopic={initialTopic} initialGrade={initialGrade} />
+      <ChildsApp initialTopic={initialTopic} initialGrade={initialGrade} />
     </StudentProvider>
   );
+}
+
+/** A grown-up switching to another child starts the app fresh: no lesson, plan or score of the last child stays. */
+function ChildsApp({ initialTopic, initialGrade }: AppProps) {
+  const { switches } = useStudent();
+  return <LuminaApp key={switches} {...(switches === 0 ? { initialTopic, initialGrade } : {})} />;
 }
 
 function LuminaApp({ initialTopic, initialGrade }: AppProps) {
   // Student identity — resolved once by StudentProvider, never a literal.
   // `ready` gates student-scoped data surfaces so they never fetch (and cache)
   // the fallback student's data while the profile is still in flight.
-  const { studentId, isAnonymous, ready: studentReady } = useStudent();
+  const { studentId, isAnonymous, ready: studentReady, child } = useStudent();
 
   // Core lesson pipeline (brief → manifest → exhibit), personalized per student
   const { phase, brief, exhibit, progress, generate, reset: resetSession } = useExhibitSession(studentId);
 
   const [topic, setTopic] = useState(initialTopic ?? '');
   const [gradeLevel, setGradeLevel] = useState<GradeLevel>(initialGrade ?? 'elementary');
+
+  // A child with a play level opens on their play days. Once: after that the grade is the grown-up's to change.
+  const gradeSetRef = useRef(!!initialGrade || !!initialTopic);
+  const playStart = child?.play_start;
+  useEffect(() => {
+    if (!playStart || gradeSetRef.current) return;
+    gradeSetRef.current = true;
+    setGradeLevel('preschool');
+  }, [playStart]);
+  const handleGradeChange = useCallback((grade: GradeLevel) => { gradeSetRef.current = true; setGradeLevel(grade); }, []);
 
   // Single panel state replaces 17 individual booleans
   const [activePanel, setActivePanel] = useState<string | null>(null);
@@ -457,7 +475,7 @@ function LuminaApp({ initialTopic, initialGrade }: AppProps) {
             {phase === GameState.IDLE && activePanel === null && !sessionPhase && (
               <GradeLevelSelector
                 value={gradeLevel}
-                onChange={setGradeLevel}
+                onChange={handleGradeChange}
                 variant="compact"
               />
             )}
@@ -638,8 +656,12 @@ function LuminaApp({ initialTopic, initialGrade }: AppProps) {
             onExhibitComplete={handleExhibitComplete}
             onStageFinished={() => {
               const played = lastGenerateRef.current;
-              if (played?.sessionShape === 'play' && played.playDayId) void recordPlayDay(studentId, played.playDayId, 'finished');
+              if (played?.sessionShape === 'play' && played.playDayId) {
+                void recordPlayDay(studentId, played.playDayId, 'finished');
+                finishPlayNote();
+              }
             }}
+            stageEnd={<EndOfPlayNote studentId={studentId} />}
             onGenerateRelated={startGenerate}
             onExitLesson={reset}
           />

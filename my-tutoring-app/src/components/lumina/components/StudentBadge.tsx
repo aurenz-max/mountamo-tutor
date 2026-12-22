@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronDown, BarChart3, LogIn, LogOut, Flame } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useStudent } from '../contexts/StudentContext';
+import { childName } from './WhoIsPlaying';
 
 // ═══════════════════════════════════════════════════════════════════════
 // StudentBadge — the header user menu. Shows who is signed in and, on click,
@@ -15,8 +16,8 @@ import { useStudent } from '../contexts/StudentContext';
 // Identity comes from two places:
 //   - useAuth().userProfile  → the authenticated Firebase user (+ their
 //     backend student_id mapping, plus engagement totals: XP/level/streak)
-//   - useStudent().studentId → the student the Lumina app actually drives
-//     (auth-resolved since step 4; NEXT_PUBLIC_LUMINA_DEV_STUDENT_ID pins it)
+//   - useStudent() → the child who is playing, the student the Lumina app
+//     actually drives (one login can hold several children; NEXT_PUBLIC_LUMINA_DEV_STUDENT_ID pins it)
 // They agree in production. When a dev pin diverges from the signed-in
 // user's mapping, the chip shows a small amber "dev" marker so the pinning
 // is visible instead of silently misleading.
@@ -40,7 +41,7 @@ const QuickStat: React.FC<{ label: string; value: React.ReactNode }> = ({ label,
 
 export const StudentBadge: React.FC<StudentBadgeProps> = ({ onOpenActivity }) => {
   const { user, userProfile, loading, logout } = useAuth();
-  const { studentId } = useStudent();
+  const { studentId, child, children, choose, pinned } = useStudent();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -76,6 +77,7 @@ export const StudentBadge: React.FC<StudentBadgeProps> = ({ onOpenActivity }) =>
   }
 
   const name =
+    child?.name ||
     userProfile?.displayName ||
     user.displayName ||
     user.email?.split('@')[0] ||
@@ -85,7 +87,7 @@ export const StudentBadge: React.FC<StudentBadgeProps> = ({ onOpenActivity }) =>
   // The authenticated user's own student mapping vs. the student the app drives
   const authStudentId = userProfile?.student_id;
   const isDevPinned =
-    authStudentId !== undefined && String(authStudentId) !== studentId;
+    pinned && authStudentId !== undefined && String(authStudentId) !== studentId;
 
   // Engagement totals (may be absent for a brand-new profile).
   const level = userProfile?.current_level ?? userProfile?.level;
@@ -154,6 +156,29 @@ export const StudentBadge: React.FC<StudentBadgeProps> = ({ onOpenActivity }) =>
               />
             </div>
           </div>
+
+          {/* Who is playing: a child is added or changed on the preschool home screen */}
+          {children.length > 1 && (
+            <div className="border-b border-white/5 py-1">
+              {children.map(c => {
+                const on = c.student_id === child?.student_id;
+                return (
+                  <button
+                    key={c.student_id}
+                    role="menuitemradio"
+                    aria-checked={on}
+                    onClick={() => {
+                      setOpen(false);
+                      choose(c);
+                    }}
+                    className={`w-full px-4 py-2 text-left text-sm transition-colors hover:bg-white/5 ${on ? 'text-cyan-200' : 'text-slate-300'}`}
+                  >
+                    {childName(c)}{on ? ' ✓' : ''}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Actions */}
           <div className="py-1">

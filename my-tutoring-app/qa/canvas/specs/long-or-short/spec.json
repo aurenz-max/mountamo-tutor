@@ -1,0 +1,761 @@
+{
+  "id": "long-or-short",
+  "title": "Long or Short",
+  "request": {
+    "topic": "Phonics: long and short vowel sounds",
+    "grade": "kindergarten to grade 1",
+    "objective": "Distinguish between long and short vowel sounds in single-syllable words (LA001-03-C)"
+  },
+  "from": "qa/canvas/hopper/entries/curriculum-literacy-K-1.json entry long-or-short, written by Claude Code (no model call), USER 2026-12-21",
+  "program": "program.tsx",
+  "polish": [
+    "Built on the mailbox program (Short and Long boxes). The hopper's \"press an e on\" step is left to e-on-the-end; the last problem has long vowels with no e (go, me, hi) and a short word with an e in it (bed).",
+    "Eval heal 12-21 (blind play): the two printed-word problems (too hard to read at K) became pictures (pin, pine, tub, tube, cone, sock; bee, bed, tree, egg, goat, duck); kit (a toolbox picture) was swapped for can, cane and pig; the box labels print at one size.",
+    "Eval heal 12-21 round 2: pictures a child cannot name without a tap (cape as a superhero, cane, pine, tube, cone) swapped for cat, cake, pig, kite, nose, bee, rose, rock and the numbers six, ten, nine and five."
+  ],
+  "serves": {
+    "grades": [
+      "K",
+      "1"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "short vowel sound or long (its own name)",
+    "summary": "Post pictures into a Short box or a Long box by the vowel sound: cat and cake, pig and kite, then rope, nose and bee against short words, six and ten against nine and five, and long vowels with no e (bee, tree, goat)."
+  },
+  "problems": [
+    {
+      "params": {
+        "boxes": [
+          "short",
+          "long"
+        ],
+        "parcels": [
+          {
+            "k": "cake",
+            "e": "🎂",
+            "name": "cake"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "kite",
+            "e": "🪁",
+            "name": "kite"
+          }
+        ],
+        "goes": {
+          "cake": "long",
+          "cat": "short",
+          "pig": "short",
+          "kite": "long"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+      "goal": "short: cat, pig; long: cake, kite.",
+      "missIs": "Posts cake in short: hears the a and calls it short because cat is short.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-cake"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-cat"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-kite"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-cake"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-cat"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-kite"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "short",
+          "long"
+        ],
+        "parcels": [
+          {
+            "k": "rope",
+            "e": "🪢",
+            "name": "rope"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "dog",
+            "e": "🐶",
+            "name": "dog"
+          },
+          {
+            "k": "cat",
+            "e": "🐱",
+            "name": "cat"
+          },
+          {
+            "k": "nose",
+            "e": "👃",
+            "name": "nose"
+          },
+          {
+            "k": "bee",
+            "e": "🐝",
+            "name": "bee"
+          }
+        ],
+        "goes": {
+          "bee": "long",
+          "cat": "short",
+          "nose": "long",
+          "pig": "short",
+          "rope": "long",
+          "dog": "short"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+      "goal": "Short: cat, pig, dog. Long: bee, nose, rope.",
+      "missIs": "Posts rope in short: says the o as in dog.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-rope"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-dog"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-cat"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-nose"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bee"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-rope"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-dog"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-cat"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-nose"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bee"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "short",
+          "long"
+        ],
+        "parcels": [
+          {
+            "k": "cube",
+            "e": "🧊",
+            "name": "cube"
+          },
+          {
+            "k": "bus",
+            "e": "🚌",
+            "name": "bus"
+          },
+          {
+            "k": "pig",
+            "e": "🐷",
+            "name": "pig"
+          },
+          {
+            "k": "fox",
+            "e": "🦊",
+            "name": "fox"
+          },
+          {
+            "k": "bone",
+            "e": "🦴",
+            "name": "bone"
+          },
+          {
+            "k": "bike",
+            "e": "🚲",
+            "name": "bike"
+          }
+        ],
+        "goes": {
+          "cube": "long",
+          "bus": "short",
+          "pig": "short",
+          "fox": "short",
+          "bone": "long",
+          "bike": "long"
+        }
+      },
+      "demand": {
+        "support": "shown",
+        "case": "tempting"
+      },
+      "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+      "goal": "short: bus, pig, fox; long: cube, bone, bike.",
+      "missIs": "Posts bus in long: calls a word long because the picture is big.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-cube"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bus"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-fox"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bone"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bike"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-cube"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bus"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-pig"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-fox"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bone"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bike"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "short",
+          "long"
+        ],
+        "parcels": [
+          {
+            "k": "rose",
+            "e": "🌹",
+            "name": "rose"
+          },
+          {
+            "k": "six",
+            "e": "6️⃣",
+            "name": "six"
+          },
+          {
+            "k": "nine",
+            "e": "9️⃣",
+            "name": "nine"
+          },
+          {
+            "k": "ten",
+            "e": "🔟",
+            "name": "ten"
+          },
+          {
+            "k": "five",
+            "e": "5️⃣",
+            "name": "five"
+          },
+          {
+            "k": "rock",
+            "e": "🪨",
+            "name": "rock"
+          }
+        ],
+        "goes": {
+          "rose": "long",
+          "six": "short",
+          "nine": "long",
+          "ten": "short",
+          "five": "long",
+          "rock": "short"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+      "goal": "short: six, ten, rock; long: rose, nine, five.",
+      "missIs": "Posts nine in short: hears the i and calls it short because six is short.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-rose"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-six"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-nine"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-ten"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-five"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-rock"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-rose"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-six"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-nine"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-ten"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-five"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-rock"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "boxes": [
+          "short",
+          "long"
+        ],
+        "parcels": [
+          {
+            "k": "bee",
+            "e": "🐝",
+            "name": "bee"
+          },
+          {
+            "k": "bed",
+            "e": "🛏️",
+            "name": "bed"
+          },
+          {
+            "k": "tree",
+            "e": "🌳",
+            "name": "tree"
+          },
+          {
+            "k": "egg",
+            "e": "🥚",
+            "name": "egg"
+          },
+          {
+            "k": "goat",
+            "e": "🐐",
+            "name": "goat"
+          },
+          {
+            "k": "duck",
+            "e": "🦆",
+            "name": "duck"
+          }
+        ],
+        "goes": {
+          "bee": "long",
+          "bed": "short",
+          "tree": "long",
+          "egg": "short",
+          "goat": "long",
+          "duck": "short"
+        }
+      },
+      "demand": {
+        "support": "none",
+        "case": "tempting"
+      },
+      "ask": "Say each picture to yourself. Is its vowel short or long? Post it in that box.",
+      "goal": "short: bed, egg, duck; long: bee, tree, goat.",
+      "missIs": "Posts goat in short: thinks a long vowel needs an e on the end.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#parcel-bee"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bed"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-tree"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-egg"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-goat"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-duck"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#parcel-bee"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-bed"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-tree"
+        },
+        {
+          "do": "click",
+          "target": "#box-long"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-egg"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-goat"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        },
+        {
+          "do": "click",
+          "target": "#parcel-duck"
+        },
+        {
+          "do": "click",
+          "target": "#box-short"
+        }
+      ]
+    }
+  ]
+}

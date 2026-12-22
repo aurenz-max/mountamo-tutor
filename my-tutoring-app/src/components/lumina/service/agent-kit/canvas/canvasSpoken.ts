@@ -7,9 +7,11 @@
  *
  * One pure module for both authors' gates (`canvasAuthor.ts`, `scripts/canvas-check.mjs`), the boss and the tests.
  */
-import { askLeaks, containsPhrase, type SpokenKey } from '../../../components/live-activity/spokenKey';
+import { askLeaks, containsPhrase, tokenize, type SpokenKey } from '../../../components/live-activity/spokenKey';
 import { spokenNumber, type KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
+import { childSound } from '../../../primitives/visual-primitives/literacy/spokenReadingMisses';
 import { sayAnyAnswer, sayAnyRuleText, useInSentenceMeaning, type SayAnyRule, type UseInSentence } from '../sayAny';
+import { literacyAnswer, literacyKey, literacyMisses, literacySay, readLiteracy, type CanvasLiteracy } from './canvasLiteracy';
 
 /** A wrong answer a child holding one misrule says, and the misrule in a few words. */
 export interface CanvasMisrule { says: string | number; because: string }
@@ -23,6 +25,9 @@ export interface CanvasSpoken {
   /** An open answer (2026-11-29): any word the rule holds for, or a sentence that uses a word. `answer` is then the
    *  key's description ("any real word that rhymes with cat") or the sentence's example. */
   open?: CanvasOpen;
+  /** A letter's sound, a letter's name, or a printed word read aloud (`canvasLiteracy.ts`): code writes the key and the
+   *  known misses, and the clip is heard blind among every letter or every word one sound away. */
+  literacy?: CanvasLiteracy;
   /** Library words the rule holds for, written by the gate (`sayAnyWords.ts`), never by the program. */
   examples?: string[];
 }
@@ -66,10 +71,12 @@ const same = (a: unknown, b: unknown) => String(a).trim().toLowerCase() === Stri
 
 /** The page's report as a `CanvasSpoken`, or null when it reported none or one that cannot be read. */
 export function readSpoken(reported: unknown): CanvasSpoken | null {
-  const r = reported as { value?: unknown; answer?: unknown; misrules?: unknown; choices?: unknown; open?: unknown; examples?: unknown } | null;
+  const r = reported as { value?: unknown; answer?: unknown; misrules?: unknown; choices?: unknown; open?: unknown; examples?: unknown; literacy?: unknown } | null;
   const raw = r && typeof r === 'object' ? r.value ?? r.answer : undefined;
   // An open answer: the page passes the rule as the value; a stored problem holds it as `open`.
   const open = r && typeof r === 'object' ? readOpen(r.open) ?? readOpen(raw) : null;
+  const literacy = r && typeof r === 'object' && !open ? readLiteracy(r.literacy) ?? readLiteracy(raw) : null;
+  if (literacy) return { answer: literacyAnswer(literacy), literacy };
   const value = open ? openAnswer(open) : raw;
   if (!(open ? typeof value === 'string' && !!value : sayable(value))) return null;
   const misrules = (Array.isArray(r!.misrules) ? r!.misrules : []).flatMap((m): CanvasMisrule[] => {
@@ -177,6 +184,7 @@ function equalFractionForms(v: string | number): string[] {
 
 /** The key the tutor judges by. Never written by an author: read from what the page reported. */
 export function canvasSpokenKey(s: CanvasSpoken): SpokenKey {
+  if (s.literacy) return literacyKey(s.literacy);
   if (s.open) {
     if ('use' in s.open) return { answer: s.open.example, alsoAccept: [], meaning: useInSentenceMeaning(s.open.use) };
     return { answer: sayAnyAnswer(s.open.say), alsoAccept: s.examples ?? [], ...sayAnyRuleText(s.open.say) };
@@ -188,6 +196,7 @@ export function canvasSpokenKey(s: CanvasSpoken): SpokenKey {
 
 /** The known wrong answers of this problem, one per misrule the program named. */
 export function canvasSpokenMisses(s: CanvasSpoken): KnownMiss[] {
+  if (s.literacy) return literacyMisses(s.literacy);
   // An open answer's misses carry no examples: with no closed set of options, the blind hearing must not run on it.
   return (s.misrules ?? []).slice(0, MISRULE_IDS.length).map((m, i) => ({
     id: MISRULE_IDS[i], pattern: `The learner's answer is ${String(m.says)}: ${m.because}.`, ...(s.open ? {} : { examples: forms(m.says).slice(-1) }),
@@ -196,6 +205,7 @@ export function canvasSpokenMisses(s: CanvasSpoken): KnownMiss[] {
 
 /** The harness's spoken answers: the key's own words, and a misrule's answer or a plainly different one. */
 export function canvasSay(s: CanvasSpoken): { correct: string; plainWrong: string } {
+  if (s.literacy) return literacySay(s.literacy);
   if (s.open) {
     const ref = 'use' in s.open ? s.open.use.word : s.open.say.type === 'kind' ? 'blue' : s.open.say.word;
     return { correct: 'use' in s.open ? s.open.example : s.examples?.[0] ?? '', plainWrong: String(s.misrules?.[0]?.says ?? ref) };
@@ -211,8 +221,10 @@ export function canvasSay(s: CanvasSpoken): { correct: string; plainWrong: strin
 export function spokenIssues(ask: string, rest: unknown, reports: readonly unknown[] = []): string[] {
   if (rest == null) return reports.some(r => r != null) ? ['lumina.answer is reported only after the child acts: report it from the first render, from params'] : [];
   const s = readSpoken(rest);
-  if (!s) return ["lumina.answer takes one value a child can say (a number or a few words, under 40 characters), or an open answer: { any: 'rhymes', with }, { any: 'same-sound', at: 'first' | 'last', as }, { any: 'kind', is }, or { use, means, example }"];
+  if (!s) return ["lumina.answer takes one value a child can say (a number or a few words, under 40 characters), a letter or a printed word ({ sound: 'm' }, { sound: 'm', of: 'moon' }, { name: 'm' }, { read: 'cat' }), or an open answer: { any: 'rhymes', with }, { any: 'same-sound', at: 'first' | 'last', as }, { any: 'kind', is }, or { use, means, example }"];
   const e: string[] = [];
+  if (s.literacy && (((rest as { misrules?: unknown[] }).misrules ?? []).length || (rest as { choices?: unknown }).choices != null))
+    e.push('a letter or a printed word takes no misrules and no choices: code knows the wrong answers children give');
   if (s.open) {
     if ((rest as { choices?: unknown }).choices != null) e.push('an open answer takes no choices: any word that fits is right');
     if ('use' in s.open && !containsPhrase(s.open.example, s.open.use.word)) e.push(`the example sentence does not use "${s.open.use.word}"`);
@@ -222,13 +234,13 @@ export function spokenIssues(ask: string, rest: unknown, reports: readonly unkno
   if (reports.some(r => !same(readSpoken(r)?.answer, s.answer)))
     e.push('the said answer changed when the child acted: lumina.answer must be the one answer to the ask for these params, computed from params, not from the child\'s work');
   const raw = (rest as { misrules?: unknown }).misrules;
-  const listed = Array.isArray(raw) ? raw.length : 0;
+  const listed = Array.isArray(raw) && !s.literacy ? raw.length : 0;
   if (listed > MISRULE_IDS.length) e.push(`at most ${MISRULE_IDS.length} misrules: keep the wrong answers children most often give`);
   if (listed !== (s.misrules?.length ?? 0)) e.push('each misrule needs { says, because }: the wrong value a child says, and the wrong rule behind it in a few words');
   for (const m of s.misrules ?? []) if (sameValue(m.says, s.answer)) e.push(`a misrule says ${String(m.says)}, which is the right answer`);
   if (new Set((s.misrules ?? []).map(m => String(m.says).toLowerCase())).size !== (s.misrules?.length ?? 0)) e.push('two misrules say the same value');
   const rawChoices = (rest as { choices?: unknown }).choices;
-  if (rawChoices != null) {
+  if (rawChoices != null && !s.literacy) {
     const c = s.choices ?? [];
     if (!Array.isArray(rawChoices) || c.length !== rawChoices.length || c.length < 2 || c.length > 4 || new Set(c.map(x => x.toLowerCase())).size !== c.length)
       e.push('choices takes 2 to 4 different words the child chooses from ("first", "second", "same")');
@@ -237,7 +249,7 @@ export function spokenIssues(ask: string, rest: unknown, reports: readonly unkno
       for (const m of s.misrules ?? []) if (!c.some(x => same(x, m.says))) e.push(`a misrule says ${String(m.says)}, which is not one of the choices`);
       e.push(...askLeaks(ask, canvasSpokenKey(s)).map(problem => `the ask ${problem}: an ask with choices says every choice, so the child knows what to pick from`));
     }
-  } else e.push(...askLeaks(ask, canvasSpokenKey(s)).map(problem => `the ask ${problem}, and the child may answer out loud`));
+  } else e.push(...askLeaks(ask, canvasSpokenKey(s), s.literacy?.type === 'sound' && s.literacy.of ? [s.literacy.of] : []).map(problem => `the ask ${problem}, and the child may answer out loud`));
   return e;
 }
 
@@ -255,4 +267,53 @@ export function ruleIssues(problems: ReadonlyArray<CanvasSpoken | null>): string
   const run = said.findIndex((a, i) => a !== null && a === said[i + 1] && a === said[i + 2]);
   if (run >= 0) e.push(`problems ${run + 1} to ${run + 3} have the same answer (${said[run]}): a child can repeat it without using the rule`);
   return e;
+}
+
+/**
+ * A blind player's answer to one problem's said question (USER 2026-12-18, from Speedrun's blind solver): a fresh
+ * subagent that never saw the key reads the ask and the first screen, says its answer, names any other answer it
+ * thinks is also right, and says what on screen or in the ask states the answer outright. `/canvas-eval` records it
+ * with the blind play.
+ */
+export interface BlindSaid { said?: string | number | null; alsoRight?: ReadonlyArray<string | number> | null; givenAway?: string | null }
+export type BlindSaidVerdict = 'right' | 'misrule' | 'wrong' | 'missing' | 'not-compared';
+
+/** Whether `said` is one of `accepted`, as a child would say it: word tokens equal, or the same fraction. */
+const saysOneOf = (said: string | number, accepted: ReadonlyArray<string | number>) => {
+  const t = tokenize(String(said)).join(' ');
+  return !!t && accepted.some(a => tokenize(String(a)).join(' ') === t || sameValue(said, a));
+};
+
+/**
+ * The blind answer checked against the key the page reported. `right`: an answer the tutor accepts. `misrule`: the
+ * wrong answer of a misrule the program named. `wrong`: any other answer. `missing`: none given. `not-compared`: an
+ * open answer with no library examples, or a sentence judged on meaning, which the judge reads instead. `issues` are
+ * the reasons the blind play does not pass, as sentences an author can act on: a wrong answer, a second right
+ * answer (the question is ambiguous), or an answer the screen or the ask states outright.
+ */
+export function blindSaidIssues(key: CanvasSpoken, blind: BlindSaid): { verdict: BlindSaidVerdict; issues: string[] } {
+  const k = canvasSpokenKey(key);
+  // A letter's sound is written "/m/" by a blind player and "mmm" by the key.
+  const accepted = [k.answer, ...k.alsoAccept, ...(k.letterSound ? [k.letterSound, childSound(k.letterSound)] : [])];
+  const said = blind.said == null || String(blind.said).trim() === '' ? null : blind.said;
+  const issues: string[] = [];
+  let verdict: BlindSaidVerdict;
+  if (said == null) verdict = 'missing';
+  else if (key.open && 'use' in key.open) verdict = 'not-compared';
+  else if (saysOneOf(said, key.open ? k.alsoAccept : accepted)) verdict = 'right';
+  else if ((key.misrules ?? []).some(m => saysOneOf(said, forms(m.says)))) verdict = 'misrule';
+  // An open answer holds for words past the library's examples, so another word is for the judge to read.
+  else verdict = key.open ? 'not-compared' : 'wrong';
+  if (verdict === 'missing') issues.push('the blind player gave no answer to the said question: brief it to say one from the ask and the first screen, before acting');
+  if (verdict === 'misrule') {
+    const m = (key.misrules ?? []).find(x => saysOneOf(said!, forms(x.says)))!;
+    issues.push(`the blind player said ${String(said)}, the answer of a child who ${m.because}: the first screen or the ask leads there (an unclear ask, a picture that draws the wrong case, or a key that answers another question)`);
+  }
+  if (verdict === 'wrong') issues.push(`the blind player said ${String(said)}, which the key does not accept: the ask or the first screen does not lead to the answer (unclear wording, something hidden, or a key that answers another question)`);
+  // A second answer the player thinks is right is a fault only when the key does not accept it too ("four" beside "4").
+  // An open answer has many right words by design.
+  const others = key.open ? [] : (blind.alsoRight ?? []).filter(a => String(a).trim() && !saysOneOf(a, accepted));
+  if (others.length) issues.push(`the blind player found another right answer (${others.map(String).join(', ')}): the question can be read two ways, so rewrite the ask or the picture until one answer is right`);
+  if (blind.givenAway?.trim()) issues.push(`the blind player says the answer is given away: ${blind.givenAway.trim()}`);
+  return { verdict, issues };
 }

@@ -1,0 +1,443 @@
+{
+ "id": "clue-words",
+ "title": "Clue Words",
+ "request": {
+  "topic": "Context clues",
+  "grade": "4",
+  "objective": "Use context (a meaning set off in commas, examples, an opposite, or what a character does) to work out the meaning of an unknown word, find the words that give it away, name the kind of clue, and tell when a sentence gives no clue."
+ },
+ "from": "qa/canvas/hopper/entries/curriculum-literacy-4-5.json clue-words (literacy roadmap LR-27)",
+ "program": "program.tsx",
+ "polish": [
+  "Made-up words, so the child cannot already know the meaning and must use the clue",
+  "Tapping the made-up word reads the passage instead of lighting it, and the goal needs the lit words inside the clue and none outside, so lighting the whole passage fails",
+  "Problem 4's wrong meaning (very tired) fits the first sentence; only the clue two sentences on gives very hungry"
+ ],
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "context clues around an unknown word",
+  "grades": [
+   "3",
+   "4",
+   "5"
+  ],
+  "summary": "The child lights up the words around a made-up word that give its meaning away, picks the meaning those words force, and names the kind of clue (says what it is, gives examples, says the opposite, shows what happens), or says the passage gives no clue, which shows they use context to work out unknown words."
+ },
+ "problems": [
+  {
+   "params": {
+    "text": "We rowed across the lake in a *blen,* a small boat, and fished until dark.",
+    "clue": [
+     8,
+     10
+    ],
+    "meanings": [
+     {
+      "id": "h",
+      "pic": "🏠",
+      "text": "a house"
+     },
+     {
+      "id": "b",
+      "pic": "🚣",
+      "text": "a small boat"
+     },
+     {
+      "id": "f",
+      "pic": "🐟",
+      "text": "a fish"
+     },
+     {
+      "id": "n",
+      "pic": "🌙",
+      "text": "the night"
+     }
+    ],
+    "want": "b",
+    "type": "def"
+   },
+   "ask": "Blen is a made-up word. Light up the words that tell what a blen is, then pick its meaning and the kind of clue.",
+   "goal": "The words a small boat, set off by commas, say what a blen is. Lighting up only the word blen itself is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-8"
+    },
+    {
+     "do": "click",
+     "target": "#w-9"
+    },
+    {
+     "do": "click",
+     "target": "#w-10"
+    },
+    {
+     "do": "click",
+     "target": "#m-b"
+    },
+    {
+     "do": "click",
+     "target": "#t-def"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-7"
+    },
+    {
+     "do": "click",
+     "target": "#m-b"
+    },
+    {
+     "do": "click",
+     "target": "#t-def"
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "At the market, Gran filled her bag with *dorfs* such as apples, pears and plums.",
+    "clue": [
+     9,
+     14
+    ],
+    "meanings": [
+     {
+      "id": "t",
+      "pic": "🧸",
+      "text": "toys"
+     },
+     {
+      "id": "fl",
+      "pic": "🌷",
+      "text": "flowers"
+     },
+     {
+      "id": "fr",
+      "pic": "🍎",
+      "text": "fruits"
+     },
+     {
+      "id": "s",
+      "pic": "🥖",
+      "text": "bread"
+     }
+    ],
+    "want": "fr",
+    "type": "ex"
+   },
+   "ask": "What are dorfs? Light up the clue words, then pick the meaning and the kind of clue.",
+   "goal": "Apples, pears and plums are examples, so dorfs are fruits. Picking a meaning that fits the bag but not the examples (bread) is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-9"
+    },
+    {
+     "do": "click",
+     "target": "#w-10"
+    },
+    {
+     "do": "click",
+     "target": "#w-11"
+    },
+    {
+     "do": "click",
+     "target": "#w-12"
+    },
+    {
+     "do": "click",
+     "target": "#w-13"
+    },
+    {
+     "do": "click",
+     "target": "#w-14"
+    },
+    {
+     "do": "click",
+     "target": "#m-fr"
+    },
+    {
+     "do": "click",
+     "target": "#t-ex"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-11"
+    },
+    {
+     "do": "click",
+     "target": "#w-12"
+    },
+    {
+     "do": "click",
+     "target": "#w-14"
+    },
+    {
+     "do": "click",
+     "target": "#m-s"
+    },
+    {
+     "do": "click",
+     "target": "#t-ex"
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "Unlike his tidy sister, Tom was *frimp.* His socks and toys lay all over the floor.",
+    "clue": [
+     0,
+     3
+    ],
+    "meanings": [
+     {
+      "id": "ta",
+      "pic": "🦒",
+      "text": "tall"
+     },
+     {
+      "id": "m",
+      "pic": "🧦",
+      "text": "messy"
+     },
+     {
+      "id": "ha",
+      "pic": "😄",
+      "text": "happy"
+     },
+     {
+      "id": "q",
+      "pic": "🤫",
+      "text": "quiet"
+     }
+    ],
+    "want": "m",
+    "type": "opp"
+   },
+   "ask": "What does frimp mean? Light up the clue words, then pick the meaning and the kind of clue.",
+   "goal": "Unlike his tidy sister sets frimp against tidy, so frimp means messy. Calling it an example clue is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-0"
+    },
+    {
+     "do": "click",
+     "target": "#w-1"
+    },
+    {
+     "do": "click",
+     "target": "#w-2"
+    },
+    {
+     "do": "click",
+     "target": "#w-3"
+    },
+    {
+     "do": "click",
+     "target": "#m-m"
+    },
+    {
+     "do": "click",
+     "target": "#t-opp"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-0"
+    },
+    {
+     "do": "click",
+     "target": "#w-1"
+    },
+    {
+     "do": "click",
+     "target": "#w-2"
+    },
+    {
+     "do": "click",
+     "target": "#w-3"
+    },
+    {
+     "do": "click",
+     "target": "#m-m"
+    },
+    {
+     "do": "click",
+     "target": "#t-ex"
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "Jai felt *zarbish* after the long hike. At home he ate two sandwiches, three apples and a big bowl of soup.",
+    "clue": [
+     10,
+     20
+    ],
+    "meanings": [
+     {
+      "id": "ti",
+      "pic": "😴",
+      "text": "very tired"
+     },
+     {
+      "id": "hu",
+      "pic": "🍽️",
+      "text": "very hungry"
+     },
+     {
+      "id": "co",
+      "pic": "🥶",
+      "text": "very cold"
+     },
+     {
+      "id": "an",
+      "pic": "😠",
+      "text": "very angry"
+     }
+    ],
+    "want": "hu",
+    "type": "act"
+   },
+   "ask": "What does zarbish mean? The clue is not in the same sentence. Light it up, then pick the meaning and the kind of clue.",
+   "goal": "What Jai does next (eats a huge meal) shows zarbish means very hungry. Very tired fits after a long hike but ignores the clue, so it is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#w-10"
+    },
+    {
+     "do": "click",
+     "target": "#w-11"
+    },
+    {
+     "do": "click",
+     "target": "#w-12"
+    },
+    {
+     "do": "click",
+     "target": "#w-13"
+    },
+    {
+     "do": "click",
+     "target": "#w-14"
+    },
+    {
+     "do": "click",
+     "target": "#w-15"
+    },
+    {
+     "do": "click",
+     "target": "#w-16"
+    },
+    {
+     "do": "click",
+     "target": "#w-17"
+    },
+    {
+     "do": "click",
+     "target": "#w-18"
+    },
+    {
+     "do": "click",
+     "target": "#w-19"
+    },
+    {
+     "do": "click",
+     "target": "#w-20"
+    },
+    {
+     "do": "click",
+     "target": "#m-hu"
+    },
+    {
+     "do": "click",
+     "target": "#t-act"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-5"
+    },
+    {
+     "do": "click",
+     "target": "#w-6"
+    },
+    {
+     "do": "click",
+     "target": "#m-ti"
+    },
+    {
+     "do": "click",
+     "target": "#t-act"
+    }
+   ]
+  },
+  {
+   "params": {
+    "text": "The children stood and looked at the *plimmet* for a long time.",
+    "clue": null,
+    "meanings": [
+     {
+      "id": "a",
+      "pic": "🖼️",
+      "text": "a picture"
+     },
+     {
+      "id": "b",
+      "pic": "🐘",
+      "text": "an animal"
+     },
+     {
+      "id": "c",
+      "pic": "❓",
+      "text": "cannot tell from here"
+     },
+     {
+      "id": "d",
+      "pic": "🌳",
+      "text": "a tree"
+     }
+    ],
+    "want": "c",
+    "type": "none"
+   },
+   "ask": "What is a plimmet? Read carefully: does the passage give a clue?",
+   "goal": "Nothing in the sentence tells what a plimmet is, so the answer is cannot tell, with no words lit. Guessing a picture from looked at is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#m-c"
+    },
+    {
+     "do": "click",
+     "target": "#t-none"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#w-4"
+    },
+    {
+     "do": "click",
+     "target": "#m-a"
+    },
+    {
+     "do": "click",
+     "target": "#t-act"
+    }
+   ]
+  }
+ ]
+}

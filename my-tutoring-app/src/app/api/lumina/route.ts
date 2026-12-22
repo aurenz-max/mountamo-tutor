@@ -1,3 +1,4 @@
+import { CHILD_HEADER } from '@/lib/activeChild';
 import { NextRequest, NextResponse } from 'next/server';
 import { withGenerationRequest } from '@/components/lumina/service/generation/generationRequest';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
   }
   // The learner's token and the backend-signed observation packet are request-local;
   // consumers read the verified packet instead of calling the backend during generation.
-  return withGenerationRequest({ authorization: request.headers.get('authorization'), learningObservations: body.learningObservations },
+  return withGenerationRequest({ authorization: request.headers.get('authorization'), learningObservations: body.learningObservations, child: request.headers.get(CHILD_HEADER) },
     () => handlePost(body));
 }
 

@@ -59,6 +59,9 @@ export function canvasPage(item: Pick<CanvasChallenge, 'html' | 'params'>, page?
 /** What a tapped picture asks the tutor to say (`lumina.say`): that word only, once. Question-side audio, never an answer. */
 export const canvasHearRequest = (word: string) => `The learner tapped a picture on the canvas. Say only this word, once: "${word}".`;
 
+/** The same for a letter's sound or name (`heardLetter`). */
+export const canvasHearLetterRequest = (request: string) => `The learner tapped something on the canvas to hear it. ${request}`;
+
 export interface CanvasTry { work: string; correct: boolean }
 
 /** The page's scene facts as one line. */
@@ -90,17 +93,17 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
   const byVoice = !!item.proof?.some(step => step.do === 'voice' || step.do === 'voiceHeard');
   return { objects: [], facts: {
     task: byVoice
-      ? 'the learner works this canvas with their own voice, then presses Check; there is nothing on the screen to touch for the voice. After each of their turns the lesson hears how they used their voice (soft, ordinary or loud) and the canvas answers; shownWork says what it heard. Never praise or judge the voice yourself: say what the canvas did'
+      ? 'the learner works this canvas with their own voice, and the canvas checks itself as soon as it does what the prompt asks; there is nothing on the screen to touch for the voice. After each of their turns the lesson hears how they used their voice (soft, ordinary or loud) and the canvas answers; shownWork says what it heard. Never praise or judge the voice yourself: say what the canvas did'
       : item.spoken
-      ? 'answer the prompt out loud, or show the answer on the canvas (drag, place, set, run) and press Check'
-      : 'operate the canvas (drag, place, set, run) until it does what the prompt asks, then press Check; more than one finished canvas can be right',
+      ? 'answer the prompt out loud, or show the answer on the canvas (drag, place, set, run); the canvas checks itself as soon as it shows the answer'
+      : 'operate the canvas (drag, place, set, run) until it does what the prompt asks; the canvas checks itself the moment it does, so there is nothing to press. More than one finished canvas can be right',
     prompt: item.ask,
     canvas: item.title,
     // `shownWork`, not `now`: the observer leaves the shown path's state out when the answer was said (observeDialogue.ts).
     shownWork: sceneWords(view.scene ?? item.scene),
     step: view.solved ? 'it worked' : view.tries.length ? 'trying again' : 'not started',
     tries: view.tries.length ? view.tries.map((t, i) => `try ${i + 1}: ${t.work}`).join('; ').slice(0, 400) : 'none yet',
-    constraints: 'Check judges the canvas. Say what the canvas shows and what changed when the learner acted; never say what to set, where to put a thing, or which values meet the goal.',
+    constraints: 'The canvas judges itself: it moves on by itself when it is right, so never tell the learner to press or tap Check. If the learner seems finished and nothing happened, it is not right yet: ask what they see. Say what the canvas shows and what changed when the learner acted; never say what to set, where to put a thing, or which values meet the goal.',
   } };
 }
 

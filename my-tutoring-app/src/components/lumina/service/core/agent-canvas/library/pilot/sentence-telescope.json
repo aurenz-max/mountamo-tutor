@@ -1,0 +1,722 @@
+{
+ "id": "sentence-telescope",
+ "title": "Sentence Telescope",
+ "serves": {
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "phrases that tell where, when, how",
+  "grades": [
+   "2",
+   "3"
+  ],
+  "summary": "The child grows a short sentence by slotting phrase cards into telescope sections that ask where, when and how, choosing the phrases the picture shows (across the park, not in the house; at night, not at lunch), which shows they can expand a simple sentence with adverbial phrases that add detail."
+ },
+ "request": {
+  "topic": "Expanding sentences",
+  "grade": "2",
+  "objective": "Expand a short sentence with phrases that tell where, when and how, choosing the phrases the picture shows and putting each where it answers its question."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Sentence Telescope: a short sentence grows with parts that tell where, when and how. The picture shows the scene;\n  // the kernel (\"The dog ran\") stays fixed and each telescope section after it asks one question. The child taps a\n  // phrase card (it is read aloud) and then a section to slot it there; tapping a filled section with no card picked\n  // sends its phrase back to the tray. Some cards tell what the picture does not show, or answer a different question.\n  // params.kernel: the fixed start. params.scene: [{ pic, x, y, size }] drawn in a 640x150 picture box.\n  // params.sections: [{ q ('where' | 'when' | 'how'), want (phrase id) }] in sentence order; want is read by the goal only.\n  // params.sky: the picture's background colour (a night scene passes a dark one). params.phrases: [{ id, text }] in tray order.\n  const kernel = params.kernel || 'The dog ran';\n  const scene = Array.isArray(params.scene) ? params.scene : [{ pic: '🐕', x: 320, y: 80, size: 60 }];\n  const sections = (Array.isArray(params.sections) && params.sections.length ? params.sections : [{ q: 'where', want: 'a' }]).slice(0, 3);\n  const phrases = (Array.isArray(params.phrases) ? params.phrases : [{ id: 'a', text: 'across the park' }, { id: 'b', text: 'in the house' }]).slice(0, 6);\n\n  const [put, setPut] = useState(() => sections.map(() => null));\n  const [pick, setPick] = useState(null);\n  const picked = useRef(null);\n  const choose = id => { picked.current = id; setPick(id); };\n  const byId = id => phrases.find(p => p.id === id);\n  const goalMet = sections.every((s, i) => put[i] === s.want);\n  const sentence = kernel + put.map(id => (id ? ' ' + byId(id).text : '')).join('') + '.';\n\n  useEffect(() => {\n    lumina.goal(goalMet);\n    lumina.scene({\n      sentence: kernel + put.map((id, i) => ' [' + sections[i].q + '? ' + (id ? byId(id).text : 'empty') + ']').join('') + '.',\n      tray: phrases.filter(p => !put.includes(p.id)).map(p => p.text),\n      picked: pick ? byId(pick).text : 'none',\n    });\n  }, [put, pick, goalMet]);\n\n  const tapCard = id => { lumina.say(byId(id).text); choose(picked.current === id ? null : id); };\n  const tapSection = i => {\n    const id = picked.current;\n    if (id === null) { if (put[i]) setPut(o => o.map((v, k) => (k === i ? null : v))); return; }\n    setPut(o => o.map((v, k) => (k === i ? id : v === id ? null : v)));\n    choose(null);\n  };\n\n  const W = 680, FS = 24, PIC_H = 156, ROW0 = PIC_H + 40, ROW_H = 84;\n  const textW = t => t.length * FS * 0.56 + 28;\n  const parts = [{ kind: 'k', w: textW(kernel) }, ...sections.map((s, i) => ({ kind: 's', i, w: Math.max(170, put[i] ? textW(byId(put[i]).text) : 0) }))];\n  let x = 20, row = 0;\n  const placed = parts.map(p => {\n    if (x + p.w > W - 34 && x > 20) { x = 20; row += 1; }\n    const at = { ...p, x, row };\n    x += p.w + 10;\n    return at;\n  });\n  const last = placed[placed.length - 1];\n  const rows = row + 1;\n  const TRAY_Y = ROW0 + rows * ROW_H + 10;\n  const cardsLeft = phrases.filter(p => !put.includes(p.id));\n  const CW = 200, CHt = 50;\n  const H = TRAY_Y + Math.max(1, Math.ceil(phrases.length / 3)) * 62 + 24;\n  const cardPos = k => ({ x: 20 + (k % 3) * (CW + 20) + 10, y: TRAY_Y + 14 + Math.floor(k / 3) * 62 });\n\n  return (\n    <Panel title=\"Sentence Telescope\" caption=\"Tap a phrase to hear it, then tap a section of the telescope to put it there.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect x=\"0\" y=\"0\" width={W} height={H} fill=\"#0f172a\" />\n        <rect x=\"20\" y=\"10\" width={W - 40} height={PIC_H} rx=\"16\" fill={params.sky || '#dbeafe'} stroke=\"#475569\" strokeWidth=\"2\" />\n        {scene.map((s, k) => <text key={k} x={20 + s.x} y={10 + s.y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s.size || 50}>{s.pic}</text>)}\n        <rect x=\"14\" y={ROW0 - 18} width={W - 28} height={rows * ROW_H + 8} rx=\"14\" fill=\"#1e1b4b\" opacity=\"0.55\" />\n        {placed.map(p => {\n          const y = ROW0 + p.row * ROW_H;\n          if (p.kind === 'k') return <g key=\"k\">\n            <rect x={p.x} y={y + 10} width={p.w} height=\"54\" rx=\"10\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"2.5\" />\n            <text x={p.x + p.w / 2} y={y + 38} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS} fontWeight=\"700\" fill=\"#f8fafc\">{kernel}</text>\n          </g>;\n          const id = put[p.i], s = sections[p.i];\n          return <g key={'s' + p.i} id={'sec-' + p.i} onClick={() => tapSection(p.i)} style={{ cursor: 'pointer' }}>\n            <text x={p.x + p.w / 2} y={y - 2} textAnchor=\"middle\" fontSize=\"17\" fontWeight=\"700\" fill=\"#fbbf24\">{s.q}?</text>\n            <rect x={p.x} y={y + 10} width={p.w} height=\"54\" rx=\"10\" fill={id ? '#fef3c7' : '#0f172a'} stroke={id ? '#b45309' : '#64748b'}\n              strokeWidth=\"2.5\" strokeDasharray={id ? '' : '8 6'} />\n            {id ? <text x={p.x + p.w / 2} y={y + 38} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={FS} fontWeight=\"700\" fill=\"#1c1917\">{byId(id).text}</text> : null}\n          </g>;\n        })}\n        <text x={last.x + last.w + 4} y={ROW0 + last.row * ROW_H + 44} fontSize=\"48\" fontWeight=\"800\" fill=\"#f8fafc\">.</text>\n        {phrases.map((p, k) => {\n          if (put.includes(p.id)) return null;\n          const c = cardPos(k), on = pick === p.id;\n          const fs = Math.min(FS, (CW - 20) / (p.text.length * 0.56));\n          return <g key={p.id} id={'card-' + p.id} onClick={() => tapCard(p.id)} style={{ cursor: 'pointer' }}>\n            <rect x={c.x} y={c.y} width={CW} height={CHt} rx=\"10\" fill=\"#fef3c7\" stroke={on ? '#38bdf8' : '#b45309'} strokeWidth={on ? 5 : 2} />\n            <text x={c.x + CW / 2} y={c.y + CHt / 2 + 1} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={fs} fontWeight=\"700\" fill=\"#1c1917\">{p.text}</text>\n          </g>;\n        })}\n      </svg>\n      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>\n        <button id=\"read-sentence\" type=\"button\" onClick={() => lumina.say(sentence)} style={{ fontSize: 18, padding: '8px 18px', borderRadius: 10, background: '#334155', color: '#f8fafc', border: '1px solid #64748b' }}>🔊 Read my sentence</button>\n      </div>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "kernel": "The dog ran",
+    "scene": [
+     {
+      "pic": "🌳",
+      "x": 90,
+      "y": 70,
+      "size": 70
+     },
+     {
+      "pic": "🌳",
+      "x": 550,
+      "y": 70,
+      "size": 70
+     },
+     {
+      "pic": "🐕",
+      "x": 320,
+      "y": 100,
+      "size": 60
+     },
+     {
+      "pic": "🌼",
+      "x": 200,
+      "y": 125,
+      "size": 28
+     },
+     {
+      "pic": "🌼",
+      "x": 450,
+      "y": 125,
+      "size": 28
+     }
+    ],
+    "sections": [
+     {
+      "q": "where",
+      "want": "a"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "b",
+      "text": "in the house"
+     },
+     {
+      "id": "a",
+      "text": "across the park"
+     },
+     {
+      "id": "c",
+      "text": "into the pond"
+     }
+    ]
+   },
+   "ask": "Look at the picture. Make the sentence tell where the dog ran.",
+   "goal": "The dog ran across the park. In the house and into the pond are not in the picture.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-b"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    }
+   ],
+   "scene": {
+    "sentence": "The dog ran [where? empty].",
+    "tray": [
+     "in the house",
+     "across the park",
+     "into the pond"
+    ],
+    "picked": "none"
+   },
+   "proofScene": {
+    "sentence": "The dog ran [where? across the park].",
+    "tray": [
+     "in the house",
+     "into the pond"
+    ],
+    "picked": "none"
+   },
+   "missScene": {
+    "sentence": "The dog ran [where? in the house].",
+    "tray": [
+     "across the park",
+     "into the pond"
+    ],
+    "picked": "none"
+   }
+  },
+  {
+   "params": {
+    "kernel": "The cat slept",
+    "scene": [
+     {
+      "pic": "🛏️",
+      "x": 300,
+      "y": 100,
+      "size": 90
+     },
+     {
+      "pic": "🐈",
+      "x": 300,
+      "y": 62,
+      "size": 44
+     },
+     {
+      "pic": "🌙",
+      "x": 560,
+      "y": 40,
+      "size": 48
+     },
+     {
+      "pic": "⭐",
+      "x": 470,
+      "y": 30,
+      "size": 24
+     },
+     {
+      "pic": "⭐",
+      "x": 610,
+      "y": 95,
+      "size": 24
+     }
+    ],
+    "sections": [
+     {
+      "q": "where",
+      "want": "a"
+     },
+     {
+      "q": "when",
+      "want": "c"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "d",
+      "text": "at lunch"
+     },
+     {
+      "id": "a",
+      "text": "on the bed"
+     },
+     {
+      "id": "c",
+      "text": "at night"
+     },
+     {
+      "id": "b",
+      "text": "in the garden"
+     }
+    ],
+    "sky": "#1e293b"
+   },
+   "ask": "Make the sentence tell where the cat slept and when.",
+   "goal": "The cat slept on the bed at night. Putting at night in the where section, or in the garden, is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ],
+   "scene": {
+    "sentence": "The cat slept [where? empty] [when? empty].",
+    "tray": [
+     "at lunch",
+     "on the bed",
+     "at night",
+     "in the garden"
+    ],
+    "picked": "none"
+   },
+   "proofScene": {
+    "sentence": "The cat slept [where? on the bed] [when? at night].",
+    "tray": [
+     "at lunch",
+     "in the garden"
+    ],
+    "picked": "none"
+   },
+   "missScene": {
+    "sentence": "The cat slept [where? at night] [when? on the bed].",
+    "tray": [
+     "at lunch",
+     "in the garden"
+    ],
+    "picked": "none"
+   }
+  },
+  {
+   "params": {
+    "kernel": "The turtle walked",
+    "scene": [
+     {
+      "pic": "🏖️",
+      "x": 110,
+      "y": 80,
+      "size": 72
+     },
+     {
+      "pic": "🐢",
+      "x": 330,
+      "y": 100,
+      "size": 56
+     },
+     {
+      "pic": "🌊",
+      "x": 540,
+      "y": 95,
+      "size": 64
+     }
+    ],
+    "sections": [
+     {
+      "q": "how",
+      "want": "a"
+     },
+     {
+      "q": "where",
+      "want": "c"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "c",
+      "text": "on the sand"
+     },
+     {
+      "id": "b",
+      "text": "quickly"
+     },
+     {
+      "id": "d",
+      "text": "in the snow"
+     },
+     {
+      "id": "a",
+      "text": "slowly"
+     }
+    ]
+   },
+   "ask": "Make the sentence tell how the turtle walked and where.",
+   "goal": "The turtle walked slowly on the sand. Quickly, or in the snow, is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-b"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-d"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    }
+   ],
+   "scene": {
+    "sentence": "The turtle walked [how? empty] [where? empty].",
+    "tray": [
+     "on the sand",
+     "quickly",
+     "in the snow",
+     "slowly"
+    ],
+    "picked": "none"
+   },
+   "proofScene": {
+    "sentence": "The turtle walked [how? slowly] [where? on the sand].",
+    "tray": [
+     "quickly",
+     "in the snow"
+    ],
+    "picked": "none"
+   },
+   "missScene": {
+    "sentence": "The turtle walked [how? quickly] [where? in the snow].",
+    "tray": [
+     "on the sand",
+     "slowly"
+    ],
+    "picked": "none"
+   }
+  },
+  {
+   "params": {
+    "kernel": "The children played",
+    "scene": [
+     {
+      "pic": "☃️",
+      "x": 110,
+      "y": 85,
+      "size": 66
+     },
+     {
+      "pic": "🧒",
+      "x": 290,
+      "y": 100,
+      "size": 54
+     },
+     {
+      "pic": "👧",
+      "x": 370,
+      "y": 100,
+      "size": 54
+     },
+     {
+      "pic": "😄",
+      "x": 330,
+      "y": 40,
+      "size": 34
+     },
+     {
+      "pic": "🌅",
+      "x": 560,
+      "y": 70,
+      "size": 64
+     },
+     {
+      "pic": "❄️",
+      "x": 200,
+      "y": 30,
+      "size": 26
+     },
+     {
+      "pic": "❄️",
+      "x": 460,
+      "y": 35,
+      "size": 26
+     }
+    ],
+    "sections": [
+     {
+      "q": "how",
+      "want": "e"
+     },
+     {
+      "q": "where",
+      "want": "a"
+     },
+     {
+      "q": "when",
+      "want": "d"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "b",
+      "text": "at the beach"
+     },
+     {
+      "id": "e",
+      "text": "happily"
+     },
+     {
+      "id": "c",
+      "text": "at night"
+     },
+     {
+      "id": "a",
+      "text": "in the snow"
+     },
+     {
+      "id": "f",
+      "text": "sadly"
+     },
+     {
+      "id": "d",
+      "text": "in the morning"
+     }
+    ]
+   },
+   "ask": "Use the picture to make the sentence tell how the children played, where, and when.",
+   "goal": "The children played happily in the snow in the morning. At the beach, at night and sadly are not what the picture shows.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-e"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-d"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-e"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ],
+   "scene": {
+    "sentence": "The children played [how? empty] [where? empty] [when? empty].",
+    "tray": [
+     "at the beach",
+     "happily",
+     "at night",
+     "in the snow",
+     "sadly",
+     "in the morning"
+    ],
+    "picked": "none"
+   },
+   "proofScene": {
+    "sentence": "The children played [how? happily] [where? in the snow] [when? in the morning].",
+    "tray": [
+     "at the beach",
+     "at night",
+     "sadly"
+    ],
+    "picked": "none"
+   },
+   "missScene": {
+    "sentence": "The children played [how? happily] [where? in the snow] [when? at night].",
+    "tray": [
+     "at the beach",
+     "sadly",
+     "in the morning"
+    ],
+    "picked": "none"
+   }
+  },
+  {
+   "params": {
+    "kernel": "The bird sang",
+    "scene": [
+     {
+      "pic": "🌳",
+      "x": 290,
+      "y": 88,
+      "size": 110
+     },
+     {
+      "pic": "🐦",
+      "x": 320,
+      "y": 44,
+      "size": 40
+     },
+     {
+      "pic": "🎶",
+      "x": 400,
+      "y": 30,
+      "size": 44
+     },
+     {
+      "pic": "🎶",
+      "x": 450,
+      "y": 70,
+      "size": 40
+     },
+     {
+      "pic": "🌈",
+      "x": 565,
+      "y": 70,
+      "size": 72
+     },
+     {
+      "pic": "💧",
+      "x": 140,
+      "y": 120,
+      "size": 26
+     },
+     {
+      "pic": "💧",
+      "x": 200,
+      "y": 130,
+      "size": 22
+     }
+    ],
+    "sections": [
+     {
+      "q": "how",
+      "want": "a"
+     },
+     {
+      "q": "where",
+      "want": "c"
+     },
+     {
+      "q": "when",
+      "want": "e"
+     }
+    ],
+    "phrases": [
+     {
+      "id": "c",
+      "text": "in a tree"
+     },
+     {
+      "id": "f",
+      "text": "before the rain"
+     },
+     {
+      "id": "a",
+      "text": "loudly"
+     },
+     {
+      "id": "d",
+      "text": "in a cage"
+     },
+     {
+      "id": "b",
+      "text": "softly"
+     },
+     {
+      "id": "e",
+      "text": "after the rain"
+     }
+    ]
+   },
+   "ask": "Use the picture to make the sentence tell how the bird sang, where, and when.",
+   "goal": "The bird sang loudly in a tree after the rain. The rainbow and puddles show the rain is over, so before the rain is the miss.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-e"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#card-a"
+    },
+    {
+     "do": "click",
+     "target": "#sec-0"
+    },
+    {
+     "do": "click",
+     "target": "#card-c"
+    },
+    {
+     "do": "click",
+     "target": "#sec-1"
+    },
+    {
+     "do": "click",
+     "target": "#card-f"
+    },
+    {
+     "do": "click",
+     "target": "#sec-2"
+    }
+   ],
+   "scene": {
+    "sentence": "The bird sang [how? empty] [where? empty] [when? empty].",
+    "tray": [
+     "in a tree",
+     "before the rain",
+     "loudly",
+     "in a cage",
+     "softly",
+     "after the rain"
+    ],
+    "picked": "none"
+   },
+   "proofScene": {
+    "sentence": "The bird sang [how? loudly] [where? in a tree] [when? after the rain].",
+    "tray": [
+     "before the rain",
+     "in a cage",
+     "softly"
+    ],
+    "picked": "none"
+   },
+   "missScene": {
+    "sentence": "The bird sang [how? loudly] [where? in a tree] [when? before the rain].",
+    "tray": [
+     "in a cage",
+     "softly",
+     "after the rain"
+    ],
+    "picked": "none"
+   }
+  }
+ ]
+}

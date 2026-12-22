@@ -1,5 +1,6 @@
 'use client';
 
+import { childKey } from '@/lib/activeChild';
 import React, { useState, useCallback, useEffect } from 'react';
 import {
   LineChart,
@@ -58,14 +59,14 @@ interface PulseSessionStorage {
 }
 
 function saveToStorage(data: PulseSessionStorage) {
-  try { localStorage.setItem(PULSE_STORAGE_KEY, JSON.stringify(data)); } catch { /* */ }
+  try { localStorage.setItem(childKey(PULSE_STORAGE_KEY), JSON.stringify(data)); } catch { /* */ }
 }
 function clearStorage() {
-  try { localStorage.removeItem(PULSE_STORAGE_KEY); } catch { /* */ }
+  try { localStorage.removeItem(childKey(PULSE_STORAGE_KEY)); } catch { /* */ }
 }
 function loadFromStorage(): PulseSessionStorage | null {
   try {
-    const raw = localStorage.getItem(PULSE_STORAGE_KEY);
+    const raw = localStorage.getItem(childKey(PULSE_STORAGE_KEY));
     if (!raw) return null;
     const data = JSON.parse(raw) as PulseSessionStorage;
     const age = Date.now() - new Date(data.startedAt).getTime();

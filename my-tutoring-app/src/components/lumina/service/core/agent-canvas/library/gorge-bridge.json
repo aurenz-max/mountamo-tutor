@@ -9,16 +9,18 @@
   ],
   "mechanism": "design to a requirement and a budget",
   "grades": [
-   "4"
+   "3",
+   "4",
+   "5"
   ],
-  "summary": "The learner designs a bridge that carries a truck of a given weight across a gorge within a budget and tests it, practising engineering design against a requirement and a constraint."
+  "summary": "Build a bridge from wood beams, steel beams and concrete piers that carries a truck of a given weight across a gorge within a budget; trade piers against stronger beams, and test it with a drive."
  },
  "request": {
   "topic": "Bridge design",
   "grade": "grade 4",
   "objective": "Design a bridge that meets a load requirement within a budget, and test it (3-5-ETS1)"
  },
- "source": "function Display({ params, lumina }) {\n  const truckWeight = params?.truckWeight ?? 12; // tons\n  const budget = params?.budget ?? null;\n  const canTest = params?.canTest !== false;\n  // params.tests: how many test drives the child gets (absent: as many as they like). The goal still judges the build.\n  const testLimit = typeof params?.tests === \"number\" ? params.tests : null;\n  const [testsUsed, setTestsUsed] = useState(0);\n  const testsLeft = testLimit === null ? null : Math.max(0, testLimit - testsUsed);\n\n  // Design state\n  const [material, setMaterial] = useState(\"Wood\");\n  const [thickness, setThickness] = useState(1); // 1 thin, 2 medium, 3 thick\n  const [support, setSupport] = useState(\"None\");\n\n  // Simulation state\n  const [animState, setAnimState] = useState(\"idle\"); // idle, driving, broken, crossed\n  const [truckPos, setTruckPos] = useState(40);\n  const [sag, setSag] = useState(0);\n\n  const animRef = useRef(null);\n\n  const materialProps = {\n    \"Wood\": { stiffness: 1.0, maxSag: 45, color: \"#d97706\", label: \"Pine Wood\", cost: 1 },\n    \"Hardwood\": { stiffness: 2.2, maxSag: 40, color: \"#92400e\", label: \"Oak Hardwood\", cost: 3 },\n    \"Steel\": { stiffness: 6.0, maxSag: 35, color: \"#64748b\", label: \"Steel I-Beam\", cost: 6 }\n  };\n  const thicknessOptions = [{ val: 1, label: \"Thin\", cost: 1 }, { val: 2, label: \"Medium\", cost: 2 }, { val: 3, label: \"Thick\", cost: 3 }];\n  const supportOptions = [{ type: \"None\", label: \"Flat Beam Only\", cost: 0 }, { type: \"Truss\", label: \"Truss Frame\", cost: 3 }, { type: \"Center Pier\", label: \"Center Pier\", cost: 6 }];\n\n  const leftBank = 120;\n  const rightBank = 560;\n  const gapWidth = rightBank - leftBank;\n  const bridgeY = 220;\n\n  const thicknessFactor = Math.pow(thickness, 2.5);\n  const supportBonus = support === \"Center Pier\" ? 8 : (support === \"Truss\" ? 4.5 : 1);\n  const effectiveStiffness = materialProps[material].stiffness * thicknessFactor * supportBonus;\n  const baseDeflection = (truckWeight * 85) / effectiveStiffness;\n  const maxSagAllowed = materialProps[material].maxSag;\n  const willBreak = baseDeflection > maxSagAllowed;\n  const cost = materialProps[material].cost + thickness + supportOptions.find(s => s.type === support).cost;\n\n  const resetSim = () => {\n    if (animRef.current) cancelAnimationFrame(animRef.current);\n    setAnimState(\"idle\");\n    setTruckPos(40);\n    setSag(0);\n  };\n\n  const handleTest = () => {\n    if (testsLeft !== null && testsLeft <= 0) return;\n    if (testLimit !== null) setTestsUsed((n) => n + 1);\n    resetSim();\n    setAnimState(\"driving\");\n    let currentX = 40;\n    const targetX = 600;\n    let lastTime = performance.now();\n    const breakAt = support === \"Center Pier\" ? 0.25 : 0.5;\n\n    const step = (now) => {\n      const dt = Math.min((now - lastTime) / 1000, 0.1);\n      lastTime = now;\n      currentX += 380 * dt;\n      setTruckPos(currentX);\n\n      if (currentX > leftBank && currentX < rightBank) {\n        const progressOnBridge = (currentX - leftBank) / gapWidth;\n        const positionFactor = support === \"Center Pier\"\n          ? Math.abs(Math.sin(progressOnBridge * 2 * Math.PI))\n          : Math.sin(progressOnBridge * Math.PI);\n        setSag(baseDeflection * positionFactor);\n        // The same rule as the design: a bridge that cannot take the truck fails at its weakest point.\n        if (willBreak && progressOnBridge >= breakAt) {\n          setAnimState(\"broken\");\n          return;\n        }\n      } else {\n        setSag(0);\n      }\n\n      if (currentX < targetX) {\n        animRef.current = requestAnimationFrame(step);\n      } else {\n        setAnimState(\"crossed\");\n        setSag(0);\n      }\n    };\n\n    animRef.current = requestAnimationFrame(step);\n  };\n\n  useEffect(() => () => { if (animRef.current) cancelAnimationFrame(animRef.current); }, []);\n\n  // A right design is right whether or not the child has driven the truck, so the crossing is not the verdict.\n  const designWorks = !willBreak && (budget === null || cost <= budget);\n\n  useEffect(() => {\n    lumina.goal(designWorks);\n    lumina.scene({\n      truckTons: truckWeight,\n      material,\n      thickness: thicknessOptions[thickness - 1].label,\n      support,\n      ...(budget !== null ? { cost, budget } : {}),\n      ...(testLimit !== null ? { testDrivesLeft: testsLeft } : {}),\n      lastTest: animState === \"idle\" ? \"none yet\" : animState === \"broken\" ? \"the bridge collapsed\" : animState === \"crossed\" ? \"the truck reached the far bank\" : \"the truck is driving\",\n    });\n  }, [designWorks, truckWeight, material, thickness, support, cost, budget, animState, testsLeft]);\n\n  // Beam drawing coordinates\n  const midX = (leftBank + rightBank) / 2;\n  const midY = bridgeY + sag;\n  const beamThicknessPx = 10 + thickness * 8;\n\n  // Path for deflected beam\n  let beamPath = \"\";\n  if (animState === \"broken\") {\n    beamPath = `M ${leftBank} ${bridgeY} L ${midX - 10} ${bridgeY + maxSagAllowed * 1.5} M ${midX + 10} ${bridgeY + maxSagAllowed * 1.5} L ${rightBank} ${bridgeY}`;\n  } else if (support === \"Center Pier\") {\n    const q1X = leftBank + gapWidth * 0.25;\n    const q3X = leftBank + gapWidth * 0.75;\n    const q1Y = bridgeY + sag * 0.8;\n    const q3Y = bridgeY + sag * 0.8;\n    beamPath = `M ${leftBank} ${bridgeY} Q ${q1X} ${q1Y} ${midX} ${bridgeY} Q ${q3X} ${q3Y} ${rightBank} ${bridgeY}`;\n  } else {\n    beamPath = `M ${leftBank} ${bridgeY} Q ${midX} ${midY + (sag * 0.4)} ${rightBank} ${bridgeY}`;\n  }\n\n  // Calculate truck rotation & y coordinate to stay seated on deflected beam\n  let truckY = bridgeY - 32;\n  let truckAngle = 0;\n  if (truckPos >= leftBank && truckPos <= rightBank) {\n    if (animState === \"broken\") {\n      truckY = bridgeY + maxSagAllowed * 0.9;\n      truckAngle = 25;\n    } else {\n      const u = (truckPos - leftBank) / gapWidth;\n      truckY = bridgeY + 4 * sag * u * (1 - u) - 32;\n      const slope = 4 * sag * (1 - 2 * u) / gapWidth;\n      truckAngle = Math.atan(slope) * (180 / Math.PI);\n    }\n  }\n\n  const optionStyle = (on) => ({\n    padding: \"8px 10px\", minHeight: 44, borderRadius: 6, fontSize: 13, fontWeight: on ? 700 : 500, width: \"100%\",\n    display: \"flex\", justifyContent: \"space-between\", alignItems: \"center\", cursor: \"pointer\",\n    backgroundColor: on ? \"#0c4a6e\" : \"#0f172a\", color: on ? \"#e0f2fe\" : \"#cbd5e1\", border: \"2px solid \" + (on ? \"#38bdf8\" : \"#334155\"),\n  });\n  const showDrive = canTest && (testsLeft === null || testsLeft > 0 || animState === \"driving\");\n  const costTag = (c) => (budget !== null ? <span>{\"$\" + c}</span> : null);\n  const groupHead = { fontSize: 13, fontWeight: 700, color: \"#e2e8f0\", marginBottom: 8 };\n  const group = { background: \"#1e293b\", padding: 12, borderRadius: 8, border: \"1px solid #334155\", display: \"flex\", flexDirection: \"column\", gap: 6 };\n\n  return (\n    <Panel title=\"Supply Gorge Crossing\" caption={!canTest ? \"Choose the beam and its support.\" : testLimit === 1 ? \"Choose the beam and its support. You can drive the truck once to test it.\" : \"Choose the beam and its support. Drive the truck to test it.\"}>\n      <Stack gap={12}>\n      <Row gap={14}>\n        {budget !== null && <Readout label=\"Budget\" value={\"$\" + budget} color=\"white\" />}\n        {budget !== null && <Readout label=\"This design\" value={\"$\" + cost} color=\"white\" />}\n        {showDrive && <button id=\"test-btn\" onClick={handleTest} disabled={animState === \"driving\"} style={{ padding: \"10px 20px\", minHeight: 44, backgroundColor: animState === \"driving\" ? \"#475569\" : \"#0284c7\", color: \"#fff\", border: \"none\", borderRadius: 8, fontSize: 15, fontWeight: 600, cursor: \"pointer\" }}>Drive the Truck</button>}\n      </Row>\n      {/* SVG Canvas World */}\n      <div style={{ position: \"relative\", width: \"100%\", height: 320, background: \"linear-gradient(to bottom, #bae6fd, #e0f2fe)\", borderRadius: 12, overflow: \"hidden\", border: \"1px solid #93c5fd\" }}>\n        <svg viewBox=\"0 0 680 320\" style={{ width: \"100%\", height: \"100%\", display: \"block\" }}>\n          <defs>\n            <linearGradient id=\"rockGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n              <stop offset=\"0%\" stopColor=\"#78716c\" />\n              <stop offset=\"100%\" stopColor=\"#44403c\" />\n            </linearGradient>\n          </defs>\n\n          {/* Mountains & Clouds */}\n          <path d=\"M 20 180 Q 90 90 160 180\" fill=\"#93c5fd\" opacity=\"0.4\" />\n          <path d=\"M 500 180 Q 580 100 660 180\" fill=\"#93c5fd\" opacity=\"0.4\" />\n          <circle cx=\"90\" cy=\"50\" r=\"22\" fill=\"#fff\" opacity=\"0.8\" />\n          <circle cx=\"115\" cy=\"45\" r=\"30\" fill=\"#fff\" opacity=\"0.8\" />\n          <circle cx=\"140\" cy=\"52\" r=\"20\" fill=\"#fff\" opacity=\"0.8\" />\n          <circle cx=\"560\" cy=\"60\" r=\"26\" fill=\"#fff\" opacity=\"0.8\" />\n          <circle cx=\"590\" cy=\"55\" r=\"32\" fill=\"#fff\" opacity=\"0.8\" />\n\n          {/* Canyon Cliffs */}\n          <path d=\"M 0 220 L 120 220 L 115 320 L 0 320 Z\" fill=\"url(#rockGrad)\" />\n          <rect x=\"0\" y=\"220\" width=\"120\" height=\"8\" fill=\"#15803d\" />\n          <path d=\"M 560 220 L 680 220 L 680 320 L 565 320 Z\" fill=\"url(#rockGrad)\" />\n          <rect x=\"560\" y=\"220\" width=\"120\" height=\"8\" fill=\"#15803d\" />\n\n          {/* Canyon Floor / River */}\n          <rect x=\"110\" y=\"295\" width=\"460\" height=\"25\" fill=\"#38bdf8\" />\n          <path d=\"M 120 300 Q 200 292 280 302 T 440 295 T 560 302\" stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" />\n\n          {/* Optional Reinforcement: Truss or Pier */}\n          {support === \"Center Pier\" && (\n            <g id=\"pier-support\">\n              <rect x={midX - 16} y={bridgeY} width=\"32\" height={300 - bridgeY} fill=\"#64748b\" rx=\"2\" />\n              <line x1={midX - 16} y1={bridgeY + 30} x2={midX + 16} y2={bridgeY + 30} stroke=\"#475569\" strokeWidth=\"2\" />\n              <line x1={midX - 16} y1={bridgeY + 50} x2={midX + 16} y2={bridgeY + 50} stroke=\"#475569\" strokeWidth=\"2\" />\n              <rect x={midX - 22} y={290} width=\"44\" height=\"15\" fill=\"#334155\" rx=\"3\" />\n            </g>\n          )}\n\n          {support === \"Truss\" && animState !== \"broken\" && (\n            <g id=\"truss-support\">\n              {Array.from({ length: 11 }).map((_, i) => {\n                const x1 = leftBank + i * 40;\n                const x2 = leftBank + (i + 1) * 40;\n                const xm = (x1 + x2) / 2;\n                const trussBottomY = bridgeY + 35 + (sag * 0.8);\n                return (\n                  <g key={i}>\n                    <line x1={x1} y1={bridgeY + sag * 0.3} x2={xm} y2={trussBottomY} stroke=\"#475569\" strokeWidth=\"3\" />\n                    <line x1={x2} y1={bridgeY + sag * 0.3} x2={xm} y2={trussBottomY} stroke=\"#475569\" strokeWidth=\"3\" />\n                    <line x1={x1} y1={trussBottomY} x2={x2} y2={trussBottomY} stroke=\"#334155\" strokeWidth=\"3.5\" />\n                  </g>\n                );\n              })}\n            </g>\n          )}\n\n          {/* Main Bridge Beam */}\n          <path\n            id=\"bridge-beam\"\n            d={beamPath}\n            fill=\"none\"\n            stroke={materialProps[material].color}\n            strokeWidth={beamThicknessPx}\n            strokeLinecap=\"round\"\n          />\n\n          {/* Beam surface road markings */}\n          {animState !== \"broken\" && (\n            <path\n              d={beamPath}\n              fill=\"none\"\n              stroke=\"#ffffff\"\n              strokeWidth=\"2\"\n              strokeDasharray=\"6 8\"\n              opacity=\"0.8\"\n            />\n          )}\n\n          {/* Deflection / Stress indicator */}\n          {animState === \"driving\" && sag > 3 && (\n            <g>\n              <line x1={midX} y1={bridgeY} x2={midX} y2={midY} stroke=\"#ef4444\" strokeWidth=\"2\" strokeDasharray=\"3 3\" />\n              <text x={midX + 8} y={midY - 4} fontSize=\"14\" fill=\"#ef4444\" fontWeight=\"bold\">\n                Sag: {Math.round(sag)}cm\n              </text>\n            </g>\n          )}\n\n          {/* Supply Truck */}\n          <g\n            id=\"truck-group\"\n            transform={`translate(${truckPos}, ${truckY}) rotate(${truckAngle}, 30, 25)`}\n          >\n            {/* Cargo Box */}\n            <rect x=\"0\" y=\"0\" width=\"46\" height=\"24\" rx=\"3\" fill=\"#ea580c\" />\n            <rect x=\"4\" y=\"4\" width=\"38\" height=\"16\" fill=\"#f97316\" rx=\"2\" />\n            <text x=\"23\" y=\"17\" textAnchor=\"middle\" fill=\"#fff\" fontSize=\"14\" fontWeight=\"bold\">{truckWeight} T</text>\n            \n            {/* Cab */}\n            <path d=\"M 46 8 L 58 8 L 64 16 L 64 24 L 46 24 Z\" fill=\"#2563eb\" />\n            <polygon points=\"50,11 56,11 60,16 50,16\" fill=\"#93c5fd\" />\n            <rect x=\"62\" y=\"17\" width=\"3\" height=\"4\" fill=\"#facc15\" />\n\n            {/* Wheels */}\n            <circle cx=\"12\" cy=\"26\" r=\"6\" fill=\"#1e293b\" />\n            <circle cx=\"12\" cy=\"26\" r=\"2.5\" fill=\"#94a3b8\" />\n            <circle cx=\"34\" cy=\"26\" r=\"6\" fill=\"#1e293b\" />\n            <circle cx=\"34\" cy=\"26\" r=\"2.5\" fill=\"#94a3b8\" />\n            <circle cx=\"54\" cy=\"26\" r=\"6\" fill=\"#1e293b\" />\n            <circle cx=\"54\" cy=\"26\" r=\"2.5\" fill=\"#94a3b8\" />\n          </g>\n          {animState === \"broken\" && <circle cx={midX} cy={bridgeY + 30} r=\"22\" fill=\"#ef4444\" opacity=\"0.3\" />}\n        </svg>\n      </div>\n\n      <div style={{ display: \"grid\", gridTemplateColumns: \"1fr 1fr 1fr\", gap: 12 }}>\n        <div style={group}>\n          <div style={groupHead}>Beam material</div>\n          {[\"Wood\", \"Hardwood\", \"Steel\"].map((mat) => (\n            <button key={mat} id={\"mat-\" + mat.toLowerCase()} disabled={animState === \"driving\"} onClick={() => { setMaterial(mat); resetSim(); }} style={optionStyle(material === mat)}>\n              <span>{materialProps[mat].label}</span>{costTag(materialProps[mat].cost)}\n            </button>\n          ))}\n        </div>\n        <div style={group}>\n          <div style={groupHead}>Beam thickness</div>\n          {thicknessOptions.map((th) => (\n            <button key={th.val} id={\"thickness-\" + th.val} disabled={animState === \"driving\"} onClick={() => { setThickness(th.val); resetSim(); }} style={optionStyle(thickness === th.val)}>\n              <span>{th.label}</span>{costTag(th.cost)}\n            </button>\n          ))}\n        </div>\n        <div style={group}>\n          <div style={groupHead}>Reinforcement</div>\n          {supportOptions.map((sup) => (\n            <button key={sup.type} id={\"support-\" + sup.type.toLowerCase().replace(\" \", \"-\")} disabled={animState === \"driving\"} onClick={() => { setSupport(sup.type); resetSim(); }} style={optionStyle(support === sup.type)}>\n              <span>{sup.label}</span>{costTag(sup.cost)}\n            </button>\n          ))}\n        </div>\n      </div>\n      </Stack>\n    </Panel>\n  );\n}\n",
+ "source": "function Display({ params, lumina }) {\n  // Supply Gorge Crossing (grade 3-5 engineering design, 3-5-ETS1): an open build. The child builds a bridge from\n  // wood beams, steel beams and concrete piers to carry a truck of a given weight across a gorge, within a budget.\n  // A beam holds the truck when the longest stretch of it with nothing underneath is short enough for its material and\n  // the truck's weight (wood: 2 squares under 12 t, 1 under 20 t, none under 30 t; steel: 2 squares under any of\n  // them); a beam hanging past its last support counts double. Many bridges pass: steel on two piers, wood on more.\n  // The kit's useBuild, settleBlocks (gravity) and buildTop (a road from bank to bank) read the build.\n  // params.truckWeight: tons. params.budget: dollars (absent: no limit). params.tests: test drives (absent: no limit).\n  const truckWeight = Number(params?.truckWeight) || 12;\n  const budget = params?.budget == null ? null : Number(params.budget);\n  const testLimit = typeof params?.tests === 'number' ? params.tests : null;\n  const COLS = 14, ROWS = 5, CELL = 44, BX = 32, BY = 44, W = 680, H = 446;\n  const BANK = 2, L = 4, GAP = 6;\n  const ground = Array.from({ length: COLS }, (_, c) => (c >= L && c < L + GAP ? 0 : BANK));\n  const KINDS = { wood: { w: 4, h: 1, cost: 1 }, steel: { w: 4, h: 1, cost: 2 }, pier: { w: 1, h: 2, cost: 1 } };\n  const NAME = { wood: 'Wood beam', steel: 'Steel beam', pier: 'Concrete pier' };\n  const svgRef = useRef(null);\n  const b = useBuild({ svgRef, board: { x: BX, y: BY, cols: COLS, rows: ROWS, cell: CELL }, parts: KINDS, ground, settle: (ps) => settleBlocks(ps, { ground, cols: COLS }) });\n  const t = buildTop(b.pieces, { ground, cols: COLS });\n  // How far a beam reaches with nothing under it: the longest gap between two supports, or twice an overhang.\n  const reachOf = (p) => {\n    const held = [];\n    for (let c = p.col; c < p.col + p.w; c++) if (p.row === 0 || t.filled(c, p.row - 1)) held.push(c);\n    if (!held.length) return 99;\n    let worst = 2 * Math.max(held[0] - p.col, p.col + p.w - 1 - held[held.length - 1]);\n    for (let i = 1; i < held.length; i++) worst = Math.max(worst, held[i] - held[i - 1] - 1);\n    return worst;\n  };\n  const limit = (kind) => (kind === 'steel' ? 2 : truckWeight >= 30 ? 0 : truckWeight >= 20 ? 1 : 2);\n  const beams = b.standing.filter((p) => p.kind !== 'pier');\n  const weak = beams.filter((p) => reachOf(p) > limit(p.kind));\n  const cost = b.pieces.reduce((s, p) => s + KINDS[p.kind].cost, 0);\n  const road = t.path(0, COLS - 1, 1);\n  const holds = road && !weak.length && (budget === null || cost <= budget);\n\n  const [testsUsed, setTestsUsed] = useState(0);\n  const testsLeft = testLimit === null ? null : Math.max(0, testLimit - testsUsed);\n  useEffect(() => {\n    lumina.goal(holds);\n    lumina.scene({\n      truckTons: truckWeight, ...(budget === null ? {} : { budgetDollars: budget }),\n      piersStanding: b.standing.filter((p) => p.kind === 'pier').length,\n      beamsStanding: beams.map((p) => `${p.kind} beam, longest stretch with nothing under it: ${reachOf(p)} square${reachOf(p) === 1 ? '' : 's'}`),\n      piecesFellIn: b.pieces.filter((p) => p.fell).length,\n      gorgeColumnsWithAPier: Array.from({ length: GAP }, (_, i) => L + i).filter((c) => b.standing.some((p) => p.kind === 'pier' && p.col === c)).map((c) => c - L + 1),\n      ...(testLimit === null ? {} : { testDrivesLeft: testsLeft }),\n    });\n  }, [b.pieces, testsUsed]);\n\n  // A test drive: the truck rolls along the road until it reaches a gap, a step, or a beam that gives way.\n  const [drive, setDrive] = useState(null);\n  const raf = useRef(0);\n  const go = () => {\n    if (testsLeft !== null && testsLeft <= 0) return;\n    if (testLimit !== null) setTestsUsed((n) => n + 1);\n    cancelAnimationFrame(raf.current);\n    let stop = COLS - 1, broke = null;\n    for (let c = 0; c < COLS - 1; c++) {\n      const under = weak.find((p) => c + 1 >= p.col && c + 1 < p.col + p.w && p.row + 1 === t.top[c + 1]);\n      if (under) { stop = c + 1; broke = under.id; break; }\n      if (Math.abs(t.top[c + 1] - t.top[c]) > 1) { stop = c; break; }\n    }\n    const t0 = performance.now(), ms = 420 * (stop + 1);\n    const tick = (now) => {\n      const k = Math.min(1, (now - t0) / ms);\n      setDrive({ x: k * stop, broke: k >= 1 ? broke : null, done: k >= 1 });\n      if (k < 1) raf.current = requestAnimationFrame(tick); else playSound(broke || stop < COLS - 1 ? 'boing' : 'chime');\n    };\n    playSound('whoosh');\n    raf.current = requestAnimationFrame(tick);\n  };\n  useEffect(() => { setDrive(null); }, [b.pieces]);\n  useEffect(() => () => cancelAnimationFrame(raf.current), []);\n\n  const bottom = BY + ROWS * CELL, yOf = (row) => bottom - row * CELL, D = 6;\n  const LOOK = { wood: ['#a16207', '#ca8a04', '#fde68a'], steel: ['#475569', '#94a3b8', '#e2e8f0'], pier: ['#78716c', '#a8a29e', '#e7e5e4'] };\n  const block = (kind, x, y, w, h, cracked) => (\n    <g>\n      <path d={`M ${x} ${y} l ${D} ${-D} h ${w} v ${h} l ${-D} ${D} Z`} fill={LOOK[kind][1]} opacity=\"0.75\" />\n      <rect x={x} y={y} width={w} height={h} rx=\"3\" fill={LOOK[kind][0]} stroke=\"#1f2937\" strokeWidth=\"2\" />\n      {kind === 'steel' && Array.from({ length: Math.round(w / 22) }, (_, i) => <path key={i} d={`M ${x + i * 22 + 4} ${y + h - 4} L ${x + i * 22 + 15} ${y + 4}`} stroke={LOOK.steel[2]} strokeOpacity=\"0.45\" strokeWidth=\"3\" />)}\n      {kind === 'wood' && <path d={`M ${x + 6} ${y + h / 2} H ${x + w - 6}`} stroke={LOOK.wood[2]} strokeOpacity=\"0.3\" strokeWidth=\"3\" />}\n      {cracked && <path d={`M ${x + w / 2 - 8} ${y} l 10 ${h / 2} l -8 4 l 10 ${h / 2 - 4}`} stroke=\"#0f172a\" strokeWidth=\"3\" fill=\"none\" />}\n    </g>\n  );\n  const truckX = drive ? drive.x : 0, truckC = Math.min(COLS - 1, Math.floor(truckX + 0.5));\n  const binKinds = Object.keys(KINDS);\n  const binX = (i) => 40 + binKinds.slice(0, i).reduce((s, k) => s + KINDS[k].w * CELL * 0.7 + 54, 0);\n  const canDrive = testsLeft === null || testsLeft > 0;\n\n  return (\n    <Panel title=\"Supply Gorge Crossing\" caption=\"Drag beams and piers from the yard onto the gorge. Drag a piece back to the yard to take it off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 14} rx=\"14\" fill=\"#fde68a\" opacity=\"0.25\" />\n        <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill=\"transparent\" />\n        <rect x={BX + L * CELL} y={bottom - 10} width={GAP * CELL} height=\"10\" fill=\"#57534e\" style={{ pointerEvents: 'none' }} />\n        {[0, 1].map((s) => {\n          const x0 = s ? BX + (L + GAP) * CELL : BX, w = s ? (COLS - L - GAP) * CELL : L * CELL;\n          return <g key={s} style={{ pointerEvents: 'none' }}>\n            <rect x={x0} y={yOf(BANK)} width={w} height={BANK * CELL} fill=\"#9a3412\" />\n            <rect x={x0} y={yOf(BANK)} width={w} height=\"10\" fill=\"#c2410c\" />\n          </g>;\n        })}\n        <text x={BX + (COLS - 1) * CELL - 10} y={yOf(BANK) - 10} fontSize=\"36\" style={{ pointerEvents: 'none' }}>🏗️</text>\n        {budget !== null && <g style={{ pointerEvents: 'none' }}>\n          <rect x={BX + 6} y={22} width={150} height={40} rx=\"10\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n          <text x={BX + 81} y={48} textAnchor=\"middle\" fontSize=\"18\" fill=\"#e2e8f0\">Budget ${budget}</text>\n        </g>}\n        {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill=\"none\" style={{ pointerEvents: 'none' }} />; })}\n        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx=\"4\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"3\" strokeDasharray=\"6 5\" style={{ pointerEvents: 'none' }} />}\n        {b.pieces.map((p) => {\n          if (b.held && b.held.id === p.id) return null;\n          const r = b.rect(p), broken = drive && drive.broke === p.id;\n          const tilt = p.fell ? `rotate(${(p.side || 1) * 24} ${r.x + r.w / 2} ${r.y + r.h})` : broken ? `rotate(8 ${r.x} ${r.y})` : undefined;\n          return <g key={p.id} {...b.piece(p.id)} transform={tilt}>{block(p.kind, r.x, r.y, r.w, r.h, broken)}</g>;\n        })}\n        <g transform={`translate(${BX + truckX * CELL + CELL / 2}, ${yOf(t.top[truckC]) + (drive && drive.broke ? 18 : 0)})`} style={{ pointerEvents: 'none' }}>\n          <text x=\"-24\" y=\"-6\" fontSize=\"40\">🚚</text>\n          <rect x=\"-22\" y=\"-62\" width=\"44\" height=\"22\" rx=\"6\" fill=\"#1e293b\" />\n          <text x=\"0\" y=\"-46\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#e2e8f0\">{truckWeight} t</text>\n        </g>\n        {canDrive && <g id=\"test-btn\" onClick={go} style={{ cursor: 'pointer' }}>\n          <rect x={W - 200} y={20} width={170} height={46} rx=\"12\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          <text x={W - 115} y={50} textAnchor=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\">{testsLeft === null ? 'Drive the truck' : `Drive (${testsLeft} left)`}</text>\n        </g>}\n        <rect x={20} y={bottom + 20} width={W - 40} height={H - bottom - 30} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {binKinds.map((k, i) => {\n          const s = 0.7, w = KINDS[k].w * CELL * s, h = KINDS[k].h * CELL * s, x = binX(i), y = bottom + 32 + (2 * CELL * s - h) / 2;\n          return <g key={k} {...b.bin(k)}>\n            <rect x={x - 8} y={bottom + 26} width={w + 16} height={H - bottom - 42} fill=\"transparent\" />\n            {b.picked === k && <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx=\"8\" fill=\"none\" stroke=\"#22d3ee\" strokeWidth=\"3\" strokeDasharray=\"6 5\" />}\n            {block(k, x, y, w, h)}\n            <text x={x + w / 2} y={H - 18} textAnchor=\"middle\" fontSize=\"15\" fill=\"#cbd5e1\">{NAME[k]} ${KINDS[k].cost}</text>\n          </g>;\n        })}\n        {b.held && <g style={{ pointerEvents: 'none' }} opacity=\"0.9\">{block(b.held.kind, b.held.x - b.held.w / 2, b.held.y - b.held.h / 2, b.held.w, b.held.h)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
  "problems": [
   {
    "params": {
@@ -28,12 +30,27 @@
    "goal": "The bridge holds the truck.",
    "proof": [
     {
-     "do": "click",
-     "target": "#thickness-2"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
     },
     {
-     "do": "click",
-     "target": "#support-truss"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c4-2",
+     "ox": 22,
+     "shot": "bridge"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c8-2",
+     "ox": 22
     },
     {
      "do": "click",
@@ -41,13 +58,21 @@
     },
     {
      "do": "wait",
-     "ms": 2200
+     "ms": 2500
     }
    ],
    "miss": [
     {
-     "do": "click",
-     "target": "#thickness-3"
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c8-2",
+     "ox": 22
     },
     {
      "do": "click",
@@ -55,29 +80,35 @@
     },
     {
      "do": "wait",
-     "ms": 2200
+     "ms": 2500
     }
    ],
    "scene": {
     "truckTons": 12,
-    "material": "Wood",
-    "thickness": "Thin",
-    "support": "None",
-    "lastTest": "none yet"
+    "piersStanding": 0,
+    "beamsStanding": [],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": []
    },
    "proofScene": {
     "truckTons": 12,
-    "material": "Wood",
-    "thickness": "Medium",
-    "support": "Truss",
-    "lastTest": "the truck reached the far bank"
+    "piersStanding": 2,
+    "beamsStanding": [
+     "wood beam, longest stretch with nothing under it: 2 squares",
+     "wood beam, longest stretch with nothing under it: 2 squares"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     3,
+     4
+    ]
    },
    "missScene": {
     "truckTons": 12,
-    "material": "Wood",
-    "thickness": "Thick",
-    "support": "None",
-    "lastTest": "the bridge collapsed"
+    "piersStanding": 0,
+    "beamsStanding": [],
+    "piecesFellIn": 2,
+    "gorgeColumnsWithAPier": []
    }
   },
   {
@@ -89,54 +120,111 @@
    "goal": "The bridge holds the truck and costs at most $6.",
    "proof": [
     {
-     "do": "click",
-     "target": "#thickness-2"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
     },
     {
-     "do": "click",
-     "target": "#support-truss"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c8-2",
+     "ox": 22
     }
    ],
    "miss": [
     {
-     "do": "click",
-     "target": "#mat-steel"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c4-0"
     },
     {
-     "do": "click",
-     "target": "#thickness-3"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c5-0"
     },
     {
-     "do": "click",
-     "target": "#support-center-pier"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c8-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c9-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-steel",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-steel",
+     "to": "#c8-2",
+     "ox": 22
     }
    ],
    "scene": {
     "truckTons": 12,
-    "material": "Wood",
-    "thickness": "Thin",
-    "support": "None",
-    "cost": 2,
-    "budget": 6,
-    "lastTest": "none yet"
+    "budgetDollars": 6,
+    "piersStanding": 0,
+    "beamsStanding": [],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": []
    },
    "proofScene": {
     "truckTons": 12,
-    "material": "Wood",
-    "thickness": "Medium",
-    "support": "Truss",
-    "cost": 6,
-    "budget": 6,
-    "lastTest": "none yet"
+    "budgetDollars": 6,
+    "piersStanding": 2,
+    "beamsStanding": [
+     "wood beam, longest stretch with nothing under it: 2 squares",
+     "wood beam, longest stretch with nothing under it: 2 squares"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     3,
+     4
+    ]
    },
    "missScene": {
     "truckTons": 12,
-    "material": "Steel",
-    "thickness": "Thick",
-    "support": "Center Pier",
-    "cost": 15,
-    "budget": 6,
-    "lastTest": "none yet"
+    "budgetDollars": 6,
+    "piersStanding": 6,
+    "beamsStanding": [
+     "steel beam, longest stretch with nothing under it: 0 squares",
+     "steel beam, longest stretch with nothing under it: 0 squares"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   },
   {
@@ -145,57 +233,98 @@
     "budget": 8
    },
    "ask": "A heavier truck is coming. Design a bridge that can carry it and stays within the budget.",
-   "goal": "The bridge holds the truck and costs at most $8.",
+   "goal": "The bridge holds the 20-ton truck and costs at most $8.",
    "proof": [
     {
-     "do": "click",
-     "target": "#mat-hardwood"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
     },
     {
-     "do": "click",
-     "target": "#thickness-2"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
     },
     {
-     "do": "click",
-     "target": "#support-truss"
+     "do": "drag",
+     "target": "#bin-steel",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-steel",
+     "to": "#c8-2",
+     "ox": 22
     }
    ],
    "miss": [
     {
-     "do": "click",
-     "target": "#thickness-2"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c8-2",
+     "ox": 22
     },
     {
      "do": "click",
-     "target": "#support-truss"
+     "target": "#test-btn"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
     }
    ],
    "scene": {
     "truckTons": 20,
-    "material": "Wood",
-    "thickness": "Thin",
-    "support": "None",
-    "cost": 2,
-    "budget": 8,
-    "lastTest": "none yet"
+    "budgetDollars": 8,
+    "piersStanding": 0,
+    "beamsStanding": [],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": []
    },
    "proofScene": {
     "truckTons": 20,
-    "material": "Hardwood",
-    "thickness": "Medium",
-    "support": "Truss",
-    "cost": 8,
-    "budget": 8,
-    "lastTest": "none yet"
+    "budgetDollars": 8,
+    "piersStanding": 2,
+    "beamsStanding": [
+     "steel beam, longest stretch with nothing under it: 2 squares",
+     "steel beam, longest stretch with nothing under it: 2 squares"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     3,
+     4
+    ]
    },
    "missScene": {
     "truckTons": 20,
-    "material": "Wood",
-    "thickness": "Medium",
-    "support": "Truss",
-    "cost": 6,
-    "budget": 8,
-    "lastTest": "none yet"
+    "budgetDollars": 8,
+    "piersStanding": 2,
+    "beamsStanding": [
+     "wood beam, longest stretch with nothing under it: 2 squares",
+     "wood beam, longest stretch with nothing under it: 2 squares"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     3,
+     4
+    ]
    }
   },
   {
@@ -205,52 +334,105 @@
     "tests": 1
    },
    "ask": "You get one test drive this time. Design a bridge that can carry this truck and stays within the budget.",
-   "goal": "The bridge holds the truck and costs at most $7.",
+   "goal": "The bridge holds the 30-ton truck and costs at most $7.",
    "proof": [
     {
-     "do": "click",
-     "target": "#thickness-3"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
     },
     {
-     "do": "click",
-     "target": "#support-truss"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-steel",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-steel",
+     "to": "#c8-2",
+     "ox": 22
     }
    ],
    "miss": [
     {
-     "do": "click",
-     "target": "#mat-steel"
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c5-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c6-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c7-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-pier",
+     "to": "#c9-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c4-2",
+     "ox": 22
+    },
+    {
+     "do": "drag",
+     "target": "#bin-wood",
+     "to": "#c8-2",
+     "ox": 22
     }
    ],
    "scene": {
     "truckTons": 30,
-    "material": "Wood",
-    "thickness": "Thin",
-    "support": "None",
-    "cost": 2,
-    "budget": 7,
-    "testDrivesLeft": 1,
-    "lastTest": "none yet"
+    "budgetDollars": 7,
+    "piersStanding": 0,
+    "beamsStanding": [],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [],
+    "testDrivesLeft": 1
    },
    "proofScene": {
     "truckTons": 30,
-    "material": "Wood",
-    "thickness": "Thick",
-    "support": "Truss",
-    "cost": 7,
-    "budget": 7,
-    "testDrivesLeft": 1,
-    "lastTest": "none yet"
+    "budgetDollars": 7,
+    "piersStanding": 2,
+    "beamsStanding": [
+     "steel beam, longest stretch with nothing under it: 2 squares",
+     "steel beam, longest stretch with nothing under it: 2 squares"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     3,
+     4
+    ],
+    "testDrivesLeft": 1
    },
    "missScene": {
     "truckTons": 30,
-    "material": "Steel",
-    "thickness": "Thin",
-    "support": "None",
-    "cost": 7,
-    "budget": 7,
-    "testDrivesLeft": 1,
-    "lastTest": "none yet"
+    "budgetDollars": 7,
+    "piersStanding": 4,
+    "beamsStanding": [
+     "wood beam, longest stretch with nothing under it: 1 square",
+     "wood beam, longest stretch with nothing under it: 1 square"
+    ],
+    "piecesFellIn": 0,
+    "gorgeColumnsWithAPier": [
+     2,
+     3,
+     4,
+     6
+    ],
+    "testDrivesLeft": 1
    }
   }
  ]
