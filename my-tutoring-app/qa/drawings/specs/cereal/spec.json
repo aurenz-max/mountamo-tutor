@@ -1,0 +1,23 @@
+{
+ "id": "cereal",
+ "words": [
+  "cereal"
+ ],
+ "emoji": [
+  "🥣"
+ ],
+ "kind": "food",
+ "subject": "a blue bowl of cereal hoops in milk",
+ "about": "Toasted grain that people eat with milk, often in the morning.",
+ "shows": [
+  "breakfast",
+  "food",
+  "milk",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "you pour milk on it for breakfast",
+  "stand_in": "🥣"
+ }
+}

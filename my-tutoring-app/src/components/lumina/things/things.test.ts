@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import index from '../../../../../backend/assets/pictures-drawn/index.json';
 import list from './things.json';
 import { drawnIssues, drawnSet, drawnThing, namesColour } from './things';
+import { storyPlaceFor } from '../ui/LuminaPlace';
 
 describe('the drawn things', () => {
   it('hold a light copy of every library drawing, made from the drawing as it is now', () => {
@@ -21,10 +22,11 @@ describe('the drawn things', () => {
     expect(drawnThing('🍎')?.id).toBe('apple');
     expect(drawnThing('✈️')?.id).toBe('jet');
     expect(drawnThing('🍓')?.id).toBe('strawberry');
+    expect(drawnThing('⚽')?.id).toBe('soccer-ball');
   });
 
   it('never stand for one when they show several, or for another thing', () => {
-    for (const e of ['🍊', '🪙', '🎲', '💡', '🧹']) expect(drawnThing(e), e).toBeNull();
+    for (const e of ['🍊', '🪙', '🎲', '💡', '🧹', '☁️']) expect(drawnThing(e), e).toBeNull();
   });
 
   it('are shown all or none, and never the same one twice', () => {
@@ -38,5 +40,13 @@ describe('the drawn things', () => {
   it('stay out of an activity about colour', () => {
     expect(namesColour(['color', 'red'])).toBe(true);
     expect(namesColour(['kind', 'animal', undefined, 'bored'])).toBe(false);
+  });
+});
+
+describe('a story\'s place', () => {
+  it('is painted for a scene picture it knows, and null for any other, so no story gets a default place', () => {
+    expect(storyPlaceFor('🏖️')).toBe('beach');
+    expect(storyPlaceFor('🚜')).toBe('farm');
+    expect(storyPlaceFor('🎪')).toBeNull();
   });
 });

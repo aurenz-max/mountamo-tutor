@@ -890,6 +890,55 @@
    "named": "Recycling bin"
   },
   {
+   "id": "bird-drawing",
+   "words": [
+    "bird",
+    "bluebird"
+   ],
+   "emoji": [
+    "🐦"
+   ],
+   "subject": "a small blue songbird with a rust-red breast, standing",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has wings and feathers, and it sings",
+    "stand_in": "🐦"
+   },
+   "about": "An eastern bluebird, a songbird of fields and gardens. It eats insects and berries.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "feathers",
+    "wings",
+    "beak",
+    "garden animals",
+    "how animals move",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It bobs and flicks its tail.",
+   "forms": {
+    "drawing": {
+     "file": "dcfb6f1b97510877.svg",
+     "width": 745,
+     "height": 803
+    },
+    "moving": {
+     "file": "b0ecdfcaa6fb8e36.svg",
+     "width": 761,
+     "height": 806
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bird"
+   },
+   "named": "Eastern bluebird"
+  },
+  {
    "id": "block-drawing",
    "words": [
     "block",
@@ -2088,6 +2137,54 @@
    "named": "Cat"
   },
   {
+   "id": "caterpillar-drawing",
+   "words": [
+    "caterpillar"
+   ],
+   "emoji": [
+    "🐛"
+   ],
+   "subject": "a green caterpillar with black bands and yellow dots, crawling",
+   "lesson": {
+    "category": "animal",
+    "clue": "it eats leaves, then turns into a butterfly",
+    "stand_in": "🐛"
+   },
+   "about": "A young swallowtail butterfly. It has three pairs of real legs at the front and soft stumpy ones behind.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "bug",
+    "butterfly life cycle",
+    "garden",
+    "how animals move",
+    "stripes",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It crawls on the spot. A hump travels along its body.",
+   "forms": {
+    "drawing": {
+     "file": "9f9b9105acdfd553.svg",
+     "width": 870,
+     "height": 385
+    },
+    "moving": {
+     "file": "db61ac8db309fe2a.svg",
+     "width": 870,
+     "height": 401
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/caterpillar"
+   },
+   "named": "Caterpillar"
+  },
+  {
    "id": "cement-mixer-drawing",
    "words": [
     "cement mixer",
@@ -2139,6 +2236,50 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cement-mixer"
    },
    "named": "Concrete mixer truck"
+  },
+  {
+   "id": "cereal-drawing",
+   "words": [
+    "cereal"
+   ],
+   "emoji": [
+    "🥣"
+   ],
+   "subject": "a blue bowl of cereal hoops in milk",
+   "lesson": {
+    "category": "food",
+    "clue": "you pour milk on it for breakfast",
+    "stand_in": "🥣"
+   },
+   "about": "Toasted grain that people eat with milk, often in the morning.",
+   "kind": "food",
+   "shows": [
+    "breakfast",
+    "food",
+    "milk",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "milk",
+    "hoops",
+    "bowl",
+    "rim",
+    "spoon"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "605134ad77303303.svg",
+     "width": 921,
+     "height": 782
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cereal"
+   },
+   "named": "Cereal bowl"
   },
   {
    "id": "chair-drawing",
@@ -4285,6 +4426,48 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
    }
+  },
+  {
+   "id": "fried-egg-drawing",
+   "words": [
+    "fried egg"
+   ],
+   "emoji": [
+    "🍳"
+   ],
+   "subject": "a fried egg in a red frying pan",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a breakfast from a hen, cooked in a pan",
+    "stand_in": "🍳"
+   },
+   "about": "An egg cooked in a hot pan. The white sets first and the yolk stays yellow in the middle.",
+   "kind": "food",
+   "shows": [
+    "breakfast",
+    "cooking",
+    "food",
+    "letter E"
+   ],
+   "parts": [
+    "shadow",
+    "pan",
+    "egg white",
+    "yolk",
+    "handle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b9c498ed4c19de79.svg",
+     "width": 1206,
+     "height": 509
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fried-egg"
+   },
+   "named": null
   },
   {
    "id": "frog-drawing",
@@ -7261,6 +7444,49 @@
    "named": "Ox"
   },
   {
+   "id": "paint-palette-drawing",
+   "words": [
+    "paint palette",
+    "palette",
+    "paint"
+   ],
+   "emoji": [
+    "🎨"
+   ],
+   "subject": "a wooden palette with six blobs of colour and a brush",
+   "lesson": {
+    "category": "art thing",
+    "clue": "an artist mixes colours on it",
+    "stand_in": "🎨"
+   },
+   "about": "A flat board a painter holds to mix colours on. The thumb goes through the hole.",
+   "kind": "tool",
+   "shows": [
+    "art",
+    "colours",
+    "making a picture",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "board",
+    "paint",
+    "brush"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e62d4cad47a7644a.svg",
+     "width": 872,
+     "height": 538
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/paint-palette"
+   },
+   "named": "Artist’s palette"
+  },
+  {
    "id": "pan-drawing",
    "words": [
     "pan",
@@ -9837,6 +10063,49 @@
    "named": "Bar soap"
   },
   {
+   "id": "soccer-ball-drawing",
+   "words": [
+    "soccer ball"
+   ],
+   "emoji": [
+    "⚽"
+   ],
+   "subject": "a black and white soccer ball",
+   "lesson": {
+    "category": "toys",
+    "clue": "you kick it into a goal",
+    "stand_in": "⚽"
+   },
+   "about": "A ball you kick. Twelve black patches with five sides and twenty white patches with six sides are sewn together.",
+   "kind": "toy",
+   "shows": [
+    "sports",
+    "balls",
+    "sphere",
+    "kick",
+    "pentagons and hexagons",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "ball",
+    "patches",
+    "seams"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5956de7a2a60bd3a.svg",
+     "width": 1053,
+     "height": 972
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/soccer-ball"
+   },
+   "named": "Soccer ball"
+  },
+  {
    "id": "sock-drawing",
    "words": [
     "sock"
@@ -10323,6 +10592,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/sunglasses"
    },
    "named": "Sunglasses"
+  },
+  {
+   "id": "sunrise-drawing",
+   "words": [
+    "sunrise"
+   ],
+   "emoji": [
+    "🌅"
+   ],
+   "subject": "the sun coming up behind green hills",
+   "lesson": {
+    "category": "sky",
+    "clue": "it happens every morning when night ends",
+    "stand_in": "🌅"
+   },
+   "about": "The start of the day, when the sun first shows over the edge of the land.",
+   "kind": "nature",
+   "shows": [
+    "morning",
+    "sun",
+    "day and night",
+    "parts of the day",
+    "letter S"
+   ],
+   "parts": [
+    "rays",
+    "sun",
+    "hills"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7bf863bdd8d5a10d.svg",
+     "width": 1302,
+     "height": 602
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sunrise"
+   },
+   "named": "Sunrise over hills"
   },
   {
    "id": "tag-drawing",

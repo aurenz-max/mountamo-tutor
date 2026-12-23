@@ -321,6 +321,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Predict and test: the child puts each toy on a float or sink mat, watches it float or sink in a tub of water, and sorts it by what it did, learning that size does not decide." },
   "which-truck": { title: "Which Truck?", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "Match construction machines to their jobs: the child picks the excavator to dig, the dump truck to carry, the crane to lift or the road roller to flatten, and watches it work." },
+  "find-behind-digger": { title: "Hiding Behind the Digger", subject: "MATHEMATICS", strand: "Sorting and the world", tier: "age-4",
+    skill: "Turn a 3D digger to see its other side and find the animal that was hiding behind it. Another side shows what could not be seen, for a four-year-old." },
   "whose-footprint": { title: "Whose Footprint?", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "Match by shape and size: the child finds which dinosaur made a footprint, comparing three-toed, round and webbed feet, big and small. Preschool matching." },
   "who-lives-here": { title: "Who Lives Here?", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
