@@ -889,8 +889,10 @@ function lxLiveUp(thing, options) {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
   L.thing = thing; L.canvas = canvas; L.handle = null;
-  L.wait = new Promise((ok) => {
-    const name = 'live/' + thing, on = (e) => { if (e.detail.name === name) { window.removeEventListener('lumina-drawn', on); ok(e.detail.art); } };
+  L.wait = new Promise((ok, no) => {
+    const name = 'live/' + thing, on = (e) => { if (e.detail.name === name) end(e.detail.art); };
+    const end = (art) => { clearTimeout(late); window.removeEventListener('lumina-drawn', on); if (art) ok(art); else no(new Error('the live 3D "' + thing + '" did not load')); };
+    const late = setTimeout(() => end(null), 12000); // a child does not wait longer for a slow network
     window.addEventListener('lumina-drawn', on);
     window.lumina.drawn(name);
   }).then((art) => {
@@ -914,8 +916,7 @@ function Live3D({ id, thing, w, h, options, onReady, onFail, style, children }) 
       if (again && handle.reset) handle.reset(options || {});
       if (tell.current.onReady) tell.current.onReady(handle);
     }, (e) => {
-      window.__lumina.live = 'failed';
-      if (lxLive.wait === wait) lxLive.thing = null;
+      window.__lumina.live = 'failed'; // and it stays failed: the next problem is told at once
       if (gone) return;
       if (tell.current.onFail) tell.current.onFail(e); else setTimeout(() => { throw e; });
     });

@@ -107,7 +107,8 @@ window.addEventListener('message', function (e) {
     window.__lumina.voiceHeard.push(vh.voice);
     window.dispatchEvent(new CustomEvent('lumina-voice-heard', { detail: vh }));
   } else if (m.kind === 'drawn' && m.data && typeof m.data === 'object') {
-    if (!m.data.art) { var why = 'the drawing "' + String(m.data.name) + '" did not load'; window.__lumina.errors.push(why); __post('error', why); return; }
+    // Live 3D that did not load goes to the kit, so the program can draw the thing flat instead.
+    if (!m.data.art && String(m.data.name).indexOf('live/') !== 0) { var why = 'the drawing "' + String(m.data.name) + '" did not load'; window.__lumina.errors.push(why); __post('error', why); return; }
     window.dispatchEvent(new CustomEvent('lumina-drawn', { detail: m.data }));
   } else if (m.kind === 'pics' && m.data && typeof m.data === 'object') {
     window.dispatchEvent(new CustomEvent('lumina-pics', { detail: m.data }));

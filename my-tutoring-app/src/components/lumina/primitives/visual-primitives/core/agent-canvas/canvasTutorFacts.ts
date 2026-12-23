@@ -13,6 +13,7 @@ export const TUTOR_HIDES: Readonly<Record<string, readonly string[]>> = {
   'bead-rack': ['numberCard', 'cardTopRow', 'cardBottomRow'],
   'bear-board': ['diceDots'],
   'birthday-candles': ['numberOnTheCard'],
+  'biscuits-for-the-dog': ['card'],
   'count-out-loud': ['frogsOnTheLog'],
   'count-the-chicks': ['chicks', 'ducks', 'bugs'],
   'digger-scoops': ['card'],
