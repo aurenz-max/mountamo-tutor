@@ -116,9 +116,9 @@ export class CanvasStage {
       page.on('console', m => { if (m.type() === 'error') pageErrors.push(`console: ${m.text()}`); });
       await page.setContent(html, { waitUntil: 'load' });
       await page.waitForTimeout(SETTLE_MS);
-      // A drawn scene the page asked for, sent the way the host sends it (`CanvasFrame`).
+      // A drawn scene or a thing to turn that the page asked for, sent the way the host sends it (`CanvasFrame`).
       for (const name of await page.evaluate(() => (window as unknown as { __lumina?: { drawn?: string[] } }).__lumina?.drawn ?? [])) {
-        const file = join(process.cwd(), 'public', 'drawn-scenes', `${name}.json`), art = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+        const file = join(process.cwd(), 'public', name.startsWith('spin/') ? 'drawn-spins' : 'drawn-scenes', `${name.replace('spin/', '')}.json`), art = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
         await page.evaluate(data => new Promise<void>(done => { window.postMessage({ source: 'lumina-host', kind: 'drawn', data }, '*'); setTimeout(done, 400); }), { name, art });
       }
       const snap = async (): Promise<Snapshot> => {

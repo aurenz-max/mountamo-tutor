@@ -85,6 +85,20 @@ scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.
 the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
 `digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day), `harbour` in `load-the-ship` (Ship Day: one container layer used many times, carried up with `dy`, its `shadow` hidden while it hangs). Give things that are counted room between them.
 
+## Things a child turns
+
+A drawing's model can be turned by hand and seen from every side, as live SVG: `node scripts/drawing-spin.mjs <id>` (from
+`my-tutoring-app`), then open `qa/drawings/previews/<id>-spin.png`, which shows eight sides. `--keep` writes `public/drawn-spins/<id>.json`; add the id
+to the `Spin` line of `SDK_REFERENCE` (`gen-display/sdkSource.ts`), or the test fails. A canvas shows it with the kit's `Spin`, which also
+says what side faces the child. `qa/drawings/kit/spin.mjs` turns the model into skins of triangles and works out their paint order and
+light once; `gen-display/spinSource.ts` draws them at each turn.
+
+- Most drawings were made for one side. Look at the far side first. A symmetrical vehicle can take its near side's detail on both
+  (`bothSides`, as in `qa/drawings/spins/fire-truck.mjs`). A file in `qa/drawings/spins/` replaces the spec only for turning.
+- "Painted out of order" must stay under 1%. Over that, a far piece shows through a near one.
+- Things that face the child, not left, need `front: 0` (`qa/drawings/spins/robot.mjs`).
+- Keep a file under 340 KB zipped. More pieces mean a slower turn: the excavator (3,000 shapes) is the heaviest so far. No tablet has been tried.
+
 ## Living scenes
 
 A place you move through, with a sun, weather and animals that live in it, is drawn live with WebGL 2 from the same models

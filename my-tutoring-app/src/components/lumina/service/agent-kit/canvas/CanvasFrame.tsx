@@ -57,8 +57,11 @@ export interface CanvasFrameProps {
   onHearing?: (on: boolean) => void;
 }
 
-/** A drawn scene the page may ask for: a file of ours in public/drawn-scenes (`scripts/drawing-scene.mjs`). */
-const DRAWN_NAME = /^[a-z0-9-]{1,60}$/;
+/**
+ * A drawing the page may ask for, a file of ours: a scene in public/drawn-scenes (`scripts/drawing-scene.mjs`), or, as
+ * `spin/<id>`, a thing to turn in public/drawn-spins (`scripts/drawing-spin.mjs`).
+ */
+const DRAWN_NAME = /^(spin\/)?[a-z0-9-]{1,60}$/;
 
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
@@ -91,7 +94,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'drawn' && typeof msg.data === 'string' && DRAWN_NAME.test(msg.data)) {
         const name = msg.data;
         const send = (art: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind: 'drawn', data: { name, art } }, '*');
-        fetch(`/drawn-scenes/${name}.json`).then(r => (r.ok ? r.json() : null)).then(send, () => send(null));
+        fetch(name.startsWith('spin/') ? `/drawn-spins/${name.slice(5)}.json` : `/drawn-scenes/${name}.json`).then(r => (r.ok ? r.json() : null)).then(send, () => send(null));
       }
       else if (msg.kind === 'listen') setListening(msg.data === true);
       else if (msg.kind === 'error') h.onError?.(String(msg.data));
