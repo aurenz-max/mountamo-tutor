@@ -1,0 +1,24 @@
+{
+ "id": "cart",
+ "words": [
+  "cart",
+  "shopping cart"
+ ],
+ "emoji": [
+  "🛒"
+ ],
+ "kind": "object",
+ "subject": "an empty shopping cart with a red handle",
+ "about": "You push it round the shop and fill it with food.",
+ "shows": [
+  "shopping",
+  "community",
+  "wheels",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "shop",
+  "clue": "you push it round the shop and fill it with food",
+  "stand_in": "🛒"
+ }
+}

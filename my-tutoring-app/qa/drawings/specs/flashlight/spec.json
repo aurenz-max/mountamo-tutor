@@ -1,0 +1,24 @@
+{
+ "id": "flashlight",
+ "words": [
+  "flashlight",
+  "torch"
+ ],
+ "emoji": [
+  "🔦"
+ ],
+ "kind": "object",
+ "subject": "a yellow flashlight, switched on",
+ "about": "A light you hold in your hand.",
+ "shows": [
+  "light",
+  "tools",
+  "night",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you hold it to see in the dark",
+  "stand_in": "🔦"
+ }
+}
