@@ -274,7 +274,10 @@ export async function shortcuts(stage: CanvasStage, html: string, interactive: s
         return { met: after.goal === true && !after.missed, errors: [...pageErrors, ...after.errors] };
       },
     });
-    const results = await Promise.all(Array.from({ length: runs }, (_, k) => monkey(k)));
+    // Live 3D has no graphics card here: eight pages at once are too slow to photograph, so they go two at a time.
+    const atOnce = /\bLive3D,\s*\{/.test(html) ? 2 : runs;
+    const results: Awaited<ReturnType<typeof monkey>>[] = [];
+    for (let k = 0; k < runs; k += atOnce) results.push(...await Promise.all(Array.from({ length: Math.min(atOnce, runs - k) }, (_, j) => monkey(k + j))));
     for (const r of results) {
       const m = r.inspected as { met: boolean; errors: string[] } | undefined;
       if (m?.met) met++;

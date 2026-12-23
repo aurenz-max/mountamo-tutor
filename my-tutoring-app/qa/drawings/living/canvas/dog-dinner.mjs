@@ -8,9 +8,9 @@ import * as dog from '../../../../public/live-animals/dog.js';
 import { live } from '../../../../public/live-animals/live.js';
 
 export const file = '/live-animals/dog.bin';
-const BOWL = [-1.24, 0, 0.42], BELL = [0.42, 0, 1.3], MAT = [-0.5, 0, 1.42], TURN = 0.45;
-const IN_BOWL = [[-0.2, -0.13], [0.17, -0.17], [-0.17, 0.17], [0.2, 0.13], [0, 0], [0.02, 0.02]];
-const spot = { mat: (k) => { const u = ((k % 3) - 1) * 0.42, v = k < 3 ? -0.17 : 0.17; return [MAT[0] + u * Math.cos(TURN) - v * Math.sin(TURN), 0.02, MAT[2] + u * Math.sin(TURN) + v * Math.cos(TURN)]; }, bowl: (k) => [BOWL[0] + IN_BOWL[k][0], k > 3 ? 0.1 + (k - 4) * 0.055 : 0.05, BOWL[2] + IN_BOWL[k][1]] };
+const BOWL = [-1.3, 0, 0.42], BELL = [0.74, 0, 1.18], MAT = [-0.52, 0, 1.66], TURN = 0.45;
+const IN_BOWL = [[-0.296, -0.162], [0.296, 0.162], [0.107, -0.278], [-0.254, 0.156], [0.067, 0.331], [0, 0]];
+const spot = { mat: (k) => { const u = ((k % 3) - 1) * 0.47, v = k < 3 ? -0.28 : 0.28; return [MAT[0] + u * Math.cos(TURN) - v * Math.sin(TURN), 0.02, MAT[2] + u * Math.sin(TURN) + v * Math.cos(TURN)]; }, bowl: (k) => [BOWL[0] + IN_BOWL[k][0], k > 4 ? 0.1 : 0.05, BOWL[2] + IN_BOWL[k][1]] };
 const dish = () => lathe([[0, 0], [0.8, 0], [1, 0.16], [1.03, 0.19], [1.0, 0.2], [0.82, 0.09], [0, 0.09]], 56);
 /** A biscuit shaped like a bone: a bar with two round knobs at each end. */
 const reach = (q) => { const c = Math.abs(Math.cos(q)), d = Math.abs(Math.sin(q)), bar = Math.min(0.8 / Math.max(c, 1e-3), 0.27 / Math.max(d, 1e-3)), x = 0.74, y = 0.27, R = 0.27, b = c * x + d * y, k = b * b - x * x - y * y + R * R; return Math.max(bar, k > 0 ? b + Math.sqrt(k) : 0); };
@@ -21,15 +21,15 @@ const bone = () => {
   return m;
 };
 const dome = () => lathe([[1.12, 0], [1.12, 0.1], [1, 0.14], [0.97, 0.4], [0.82, 0.68], [0.52, 0.88], [0.14, 0.95], [0, 0.95]], 36), knob = () => lathe([[0.1, 0], [0.1, 0.12], [0.2, 0.17], [0.23, 0.26], [0.16, 0.36], [0, 0.39]], 20);
-const mat = () => { const w = 0.66, d = 0.37, h = 0.012, p = [[-w, h, -d], [w, h, -d], [w, h, d], [-w, h, d]], q = [[-w, 0, d], [w, 0, d], [w, h, d], [-w, h, d]]; return { pos: [...p.flat(), ...q.flat()], nor: [...p.flatMap(() => [0, 1, 0]), ...q.flatMap(() => [0, 0, 1])], tri: [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7] }; };
+const mat = () => { const w = 0.76, d = 0.5, h = 0.012, p = [[-w, h, -d], [w, h, -d], [w, h, d], [-w, h, d]], q = [[-w, 0, d], [w, 0, d], [w, h, d], [-w, h, d]]; return { pos: [...p.flat(), ...q.flat()], nor: [...p.flatMap(() => [0, 1, 0]), ...q.flatMap(() => [0, 0, 1])], tri: [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7] }; };
 
 export async function mount(canvas, bytes) {
   const s = { items: [], biting: false, look: 0, press: 0, at: {} };
   const animal = { ...dog, shapes: { ...dog.shapes, dish, bone, dome, knob, mat }, mind: { ...dog.mind, props: () => [
-    { shape: 'mat', m: put(MAT, 1, { yaw: -TURN }), color: [0.62, 0.2, 0.2], gloss: 0.05 }, { shape: 'dish', m: put(BOWL, 0.47), color: [0.16, 0.42, 0.72], gloss: 0.62 },
+    { shape: 'mat', m: put(MAT, 1, { yaw: -TURN }), color: [0.62, 0.2, 0.2], gloss: 0.05 }, { shape: 'dish', m: put(BOWL, 0.54), color: [0.16, 0.42, 0.72], gloss: 0.62 },
     { shape: 'dome', m: put(BELL, 0.17), color: [0.72, 0.47, 0.13], gloss: 0.74 }, { shape: 'knob', m: put(add3(BELL, [0, 0.161 - 0.024 * s.press, 0]), 0.17), color: [0.8, 0.56, 0.2], gloss: 0.72 },
-    ...s.items.filter(i => i.place !== 'gone' && s.at[i.id]).map(i => ({ shape: 'bone', m: put(s.at[i.id], [0.165, 0.045, 0.165], { yaw: 0.35 + ((i.id * 7) % 5) * 0.22 - (i.place === 'bowl' ? 0.5 : 0), pitch: i.place === 'held' ? 0.9 : 0 }), color: [0.72, 0.45, 0.2], gloss: 0.16 }))] } };
-  const a = await live(canvas, 'dog', { animal, file: bytes, base: '', view: { from: [-4.6, 4.2, 9.0], to: [-0.42, 0.46, 0.42], fov: 14.6 } }), { pet, player } = a, step = pet.step.bind(pet);
+    ...s.items.filter(i => i.place !== 'gone' && s.at[i.id]).map(i => ({ shape: 'bone', m: put(s.at[i.id], [0.165, 0.045, 0.165], { yaw: -TURN + 0.16 * (((i.id * 7) % 5) - 2), pitch: i.place === 'held' ? 0.9 : 0 }), color: [0.72, 0.45, 0.2], gloss: 0.16 }))] } };
+  const a = await live(canvas, 'dog', { animal, file: bytes, base: '', view: { from: [-4.6, 4.2, 9.0], to: [-0.3, 0.36, 0.5], fov: 15.4 } }), { pet, player } = a, step = pet.step.bind(pet);
   const goal = (i) => i.place === 'held' ? player.under(i.x, i.y, [-1.1, 0.35, 0.8]).map((v, k) => (k === 1 ? Math.max(0.09, v) : v)) : spot[i.place]?.(i.slot);
   pet.step = (dt) => {
     s.look = Math.max(0, s.look - dt); s.press = Math.max(0, s.press - dt * 4);

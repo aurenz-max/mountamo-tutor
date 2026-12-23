@@ -100,6 +100,8 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['✏️', 'Is It Writing Day', 'age-4', 'fence-the-sheep', 'is-it-writing', 'what-could-help'],
   ['🥛', 'Cup Shuffle Day', 'age-4', 'make-a-monster', 'cup-shuffle', 'pack-for-grandma'],
   ['🧃', 'Juice Machine Day', 'age-4', 'frog-keys', 'fill-the-cup', 'stop-and-go'],
+  // The first day with a living 3D animal (USER 2026-12-23): the child says when the set is finished, by ringing the bell.
+  ['🦴', 'Dinner for the Dog Day', 'age-4', 'string-the-beads', 'biscuits-for-the-dog', 'just-right'],
   // Building (USER 2026-12-17): the open-build move comes in on a warm-up (Puppy's Rain House), then the build worlds
   // are the day's new idea, each on a day after a build was played.
   ['🐕', 'Puppy Day', 'age-4', 'puppy-house', 'puppy-needs', 'how-would-it-feel'],
