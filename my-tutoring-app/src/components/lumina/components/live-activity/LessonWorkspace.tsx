@@ -87,11 +87,11 @@ export function workspaceMountProps(binding: LessonWorkspaceItem | undefined) {
 export function WorkspaceSection({ instanceId, children }: { instanceId: string; children: React.ReactNode }) {
   const host = useLessonWorkspace();
   const ai = useLuminaAIContext();
-  const { tutor: tutorOff } = useHelpOff();
+  const help = useHelpOff();
   if (!host) return <>{children}</>;
   const bound = host.items.has(instanceId);
-  // With the tutor off for this account the activity still runs: touch answers are checked by code.
-  const active = host.activeId === instanceId && (ai.isConnected || tutorOff);
+  // With the tutor off, or its connection gone, the activity still runs: touch answers are checked by code.
+  const active = host.activeId === instanceId && (ai.isConnected || help.tutor || help.lost);
   return <LiveRuntimeContext.Provider value={bound ? host.runtime : null}>
     <LiveRuntimeActiveContext.Provider value={bound && active}>
       <LiveRuntimeConnectionContext.Provider value={ai.sessionResumeCount ?? 0}>
@@ -121,13 +121,13 @@ function LessonWorkspaceBridge({ handler, progress }: {
   const aiRef = useRef(ai); aiRef.current = ai;
   const transport = useRef<RuntimeTransport | null>(null);
   const [ready, setReady] = useState(0);
-  const { tutor: tutorOff } = useHelpOff();
+  const [closed, setClosed] = useState(0);
   // Recreate on a focus or connection boundary: late feedback belongs to the old turn.
   useLayoutEffect(() => {
     const current = new RuntimeTransport(host.runtime, message => aiRef.current.sendActivityMessage(message));
     transport.current = current;
     return () => { current.close(); transport.current = null; };
-  }, [host.runtime, host.activeId, ai.isConnected, ready, tutorOff]);
+  }, [host.runtime, host.activeId, ai.isConnected, ready, closed]);
   useLayoutEffect(() => {
     handler.current = event => {
       const t = transport.current;
@@ -143,7 +143,9 @@ function LessonWorkspaceBridge({ handler, progress }: {
         case 'runtime_audio_idle': t?.audioChanged(false); break;
         case 'runtime_interrupted': t?.dialogue.interrupt(); t?.endTurn(false); break;
         case 'session_ready': case 'session_resumed': setReady(n => n + 1); break;
-        case 'session_resuming': case 'session_ended': case 'activity_session_closed': t?.close(); break;
+        case 'session_resuming': case 'session_ended': t?.close(); break;
+        // A new transport, because the activity goes on without the tutor and Next challenge runs through it.
+        case 'activity_session_closed': t?.close(); setClosed(n => n + 1); break;
       }
     };
     progress.current = type => {

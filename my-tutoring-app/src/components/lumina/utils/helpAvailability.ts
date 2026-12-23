@@ -7,24 +7,30 @@
 
 /** The WebSocket close code of a refused tutor. Same value as `LIVE_NOT_ALLOWED_CODE` in backend `ai_provider.py`. */
 export const TUTOR_NOT_ALLOWED_CODE = 4030;
+/** The close code of a sign-in the server won't take. Same value as `LIVE_SIGN_IN_CODE` in backend `ai_provider.py`. */
+export const TUTOR_SIGN_IN_CODE = 4001;
 /** The `code` a refused request carries in its 403 body. */
 export const CHECK_NOT_ALLOWED = 'learner_data_not_allowed';
 
 export const TUTOR_OFF_LINE = 'Your talking tutor isn’t ready yet. You can still play and learn!';
 export const CHECK_OFF_LINE = 'We can’t check this one yet. You can go on!';
 
-export interface HelpOff { tutor: boolean; checks: boolean }
-export const HELP_ON: HelpOff = { tutor: false, checks: false };
+/** `tutor`: off, and trying again can't help. `lost`: the tutor's connection ended, and waking Pip may bring it back. Touch
+ *  activities go on either way. `checks`: answer checks are off. */
+export interface HelpOff { tutor: boolean; lost: boolean; checks: boolean }
+export const HELP_ON: HelpOff = { tutor: false, lost: false, checks: false };
 let state = HELP_ON;
 const listeners = new Set<() => void>();
 
 export function setHelpOff(next: Partial<HelpOff>): void {
   const merged = { ...state, ...next };
-  if (merged.tutor === state.tutor && merged.checks === state.checks) return;
+  if (merged.tutor === state.tutor && merged.lost === state.lost && merged.checks === state.checks) return;
   state = merged;
   listeners.forEach(l => l());
 }
 export const helpOff = (): HelpOff => state;
+/** Whether a section may wait for a tutor or a check that will not come, so the child gets a way past it. */
+export const mayNotFinish = (help: HelpOff): boolean => help.tutor || help.lost || help.checks;
 export const subscribeHelpOff = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
 /** POST an answer check to `/api/lumina`. A refusal is remembered, so the screen can say so and let the child go on. */
