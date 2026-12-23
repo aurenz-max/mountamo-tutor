@@ -112,6 +112,12 @@ class Upsampler:
         return np.clip(np.rint(out), -32768, 32767).astype("<i2").tobytes()
 
 
+# One sound held this long may be a stuck voice, so the child does not get it until it changes.
+KEEP_BACK_S = 1.0
+# The least time a spoken word takes.
+WORD_MS = 220
+
+
 class StuckSound:
     """Notices a voice that has stopped talking and only holds one sound, or none. The model, asked for "sss", once hissed for 25
     seconds, and once said "Listen." and then sent 5 seconds of silence, under a transcript of the whole line."""
@@ -266,6 +272,7 @@ class OpenAILiveSession:
         self.item_started = 0.0
         self.plays_until = 0.0                 # when the client runs out of the tutor's sound
         self.stuck = StuckSound()
+        self.kept: List[bytes] = []            # sound that may be a stuck voice, kept back until it changes
         self.retried = False                   # a stuck line is said again once
         self.said = ""
         self.lead_in: Optional[str] = None     # a commentary item whose sound and words are waiting in `lead_events`
@@ -404,7 +411,7 @@ class OpenAILiveSession:
 
     def _interrupted(self) -> None:
         self._hold_turn(False)
-        self.plays_until = 0.0
+        self.plays_until, self.kept = 0.0, []
         # Her words still waiting for the last transcript belong to the turn that just ended.
         self.waiting = [m for m in self.waiting if m.server_content is None]
         self._remember("assistant", self.said)
@@ -640,6 +647,7 @@ class OpenAILiveSession:
             pcm = base64.b64decode(e["delta"])
             self.voiced = True
             if e["item_id"] != self.item:
+                self._play_kept()
                 self.stuck = StuckSound()
                 # A line that comes while the last one still plays waits its turn.
                 self.item, self.item_ms, self.item_started = e["item_id"], 0.0, max(time.monotonic(), self.plays_until)
@@ -649,7 +657,9 @@ class OpenAILiveSession:
             if self.stuck(pcm):
                 await self._unstick()
                 return
-            self._deliver(_server(model_turn=N(parts=[N(text=None, inline_data=N(data=pcm))])))
+            self.kept.append(pcm)
+            if self.stuck.held < KEEP_BACK_S:
+                self._play_kept()
         elif kind == "response.output_audio_transcript.delta":
             self.said += e["delta"]
             self._holds(e.get("item_id"), len(e["delta"]) / 3)
@@ -658,6 +668,7 @@ class OpenAILiveSession:
             await self._called(e["item"])
         elif kind == "response.done":
             r = e["response"]
+            self._play_kept()
             if self.lead_in and not self.said and not self.asked_again and r.get("status") == "completed" and r["id"] not in self.stopped:
                 logger.info("The reply was only a lead-in; asking for the line: %s", self._lead_words())
                 await self._forget(self.lead_in)  # else the model believes it has spoken
@@ -722,8 +733,32 @@ class OpenAILiveSession:
         for e in events:
             await self._on(e)
 
+    def _play_kept(self) -> None:
+        kept, self.kept = self.kept, []
+        for pcm in kept:
+            self._deliver(_server(model_turn=N(parts=[N(text=None, inline_data=N(data=pcm))])))
+
     async def _unstick(self) -> None:
-        """Stop a line stuck on one sound, take it out of the conversation and have it said again, once."""
+        """Stop a line stuck on one sound. A line that had been said already just ends there; any other is taken out of the conversation and
+        said again, once. Said again after its last word, a praise reached the child twice (say-or-show, 2026-12-23)."""
+        held, self.kept = self.stuck.held * 1000, []
+        spoken = self.item_ms - held
+        # A transcript can run ahead of the voice, so the sound has to be long enough for the words.
+        if re.search(r"[.!?][\"\u201d']?\s*$", self.said) and spoken >= len(self.said.split()) * WORD_MS:
+            logger.warning("The tutor's voice stuck on one sound after the line; ending the line")
+            async with self.lock:
+                self.stopped.add(self.active)
+                await self._send("response.cancel")
+                await self._send("conversation.item.truncate", item_id=self.item, content_index=0, audio_end_ms=int(spoken))
+                self.plays_until -= held / 1000
+                self.item, self.retried = None, False
+                self._remember("assistant", self.said)
+                self.said = ""
+                if self.open_calls:
+                    self._hold_turn(True)
+                elif not self.wanted:
+                    self._deliver(_server(turn_complete=True))
+            return
         logger.warning("The tutor's voice stuck on one sound; %s", "ending the turn" if self.retried else "saying the line again")
         async with self.lock:
             self.stopped.add(self.active)

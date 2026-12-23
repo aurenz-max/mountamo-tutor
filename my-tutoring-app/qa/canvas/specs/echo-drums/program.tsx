@@ -142,8 +142,14 @@ function Display({ params, lumina }) {
         <g id="bear" onPointerDown={e => down('bear', e)} style={{ cursor: 'pointer', touchAction: 'none' }}>
           <rect x="30" y="74" width="276" height="300" rx="30" fill="transparent" />
           <g transform="translate(168 214)">
-            {/* the bear, sitting */}
-            <Buddy kind="bear" x={0} y={92} size={1.22} sit arms="none" />
+            {/* legs and body */}
+            {[-36, 36].map(x => <g key={x}><ellipse cx={x} cy="62" rx="26" ry="20" fill="#a16207" stroke="#713f12" strokeWidth="2" /><ellipse cx={x} cy="64" rx="14" ry="10" fill="#e7c78f" /></g>)}
+            <ellipse cy="30" rx="50" ry="46" fill="#b7791f" stroke="#713f12" strokeWidth="2" /><ellipse cy="36" rx="30" ry="28" fill="#e7c78f" />
+            {[-34, 34].map(x => <g key={x}><circle cx={x} cy="-82" r="20" fill="#a16207" stroke="#713f12" strokeWidth="2" /><circle cx={x} cy="-81" r="10" fill="#e7c78f" /></g>)}
+            <circle cy="-50" r="46" fill="#b7791f" stroke="#713f12" strokeWidth="2" /><circle cy="-50" r="46" fill="url(#edBall)" opacity="0.6" />
+            <ellipse cy="-34" rx="22" ry="17" fill="#f3dcae" />
+            <circle cx="-16" cy="-58" r="6" fill="#1c1917" /><circle cx="16" cy="-58" r="6" fill="#1c1917" /><circle cx="-14" cy="-60" r="2" fill="#fff" /><circle cx="18" cy="-60" r="2" fill="#fff" />
+            <ellipse cy="-41" rx="8" ry="6" fill="#1c1917" /><path d="M 0 -35 V -28 M -10 -25 Q 0 -18 10 -25" fill="none" stroke="#1c1917" strokeWidth="3" strokeLinecap="round" />
             {/* paws holding sticks: the paw over the sounding drum comes down */}
             {[-1, 1].map(s => {
               const side = drums.length === 1 ? true : s < 0 ? 'little' : 'big';
@@ -151,7 +157,7 @@ function Display({ params, lumina }) {
               return <g key={s + (down2 ? '-' + bearBeat.n : '')} className={down2 ? 'edPaw' : ''}>
                 <path d={`M ${s * 20} ${30} L ${s * 52} ${64}`} stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
                 <circle cx={s * 54} cy="66" r="6" fill="#fde68a" stroke="#78350f" strokeWidth="2" />
-                <Buddy part="arm" kind="bear" x={s * 46} y={24} size={1.22} turn={s * -10} />
+                <ellipse cx={s * 40} cy="24" rx="15" ry="22" fill="#a16207" stroke="#713f12" strokeWidth="2" transform={`rotate(${s * -30} ${s * 40} 24)`} />
               </g>;
             })}
           </g>

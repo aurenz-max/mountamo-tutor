@@ -829,3 +829,35 @@ def test_the_watched_screen_is_a_note_from_the_first_update():
         await s.send_realtime_input(text="Hello")
         assert "Update from observe_runtime" in ws.sent[0]["item"]["content"][0]["text"]
     run(scenario)
+
+
+def test_a_voice_that_sticks_after_the_line_ends_there_and_is_not_heard():
+    hiss = (np.random.default_rng(0).normal(0, 1500, 24000 * 5)).astype("<i2").tobytes()
+    stuck = [{**audio(), "delta": base64.b64encode(hiss[k:k + 9600]).decode()} for k in range(0, len(hiss), 9600)]
+
+    async def go(s, ws, server, line="Yes, four pigs!", replies=1):
+        await s.send_realtime_input(text="right")
+        await server(created(), audio(ms=1500), words(line), *stuck)
+        for _ in range(60):
+            await asyncio.sleep(0)
+        got = seen(s)
+        assert got.count("audio") <= 8  # the line and about a second, not three seconds of hiss
+        assert ("interrupted" in got) == (replies == 2) and ("turn_complete" in got) == (replies == 1)
+        await server(done(status="cancelled"))
+        assert ws.kinds().count("response.create") == replies
+
+    async def cut_short(s, ws, server):  # the words ran ahead of the voice: most of the line was never heard
+        await go(s, ws, server, "Listen. The first sound in moon is mmm, and the first sound in sun is sss.", 2)
+    run(go)
+    run(cut_short)
+
+
+def test_a_sound_held_on_purpose_is_heard_whole():
+    held = (np.random.default_rng(0).normal(0, 1500, 24000 * 2)).astype("<i2").tobytes()
+
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="say sss")
+        await server(created(), *[{**audio(), "delta": base64.b64encode(held[k:k + 9600]).decode()} for k in range(0, len(held), 9600)], words("Sss."), done())
+        got = seen(s)
+        assert got.count("audio") == 10 and "turn_complete" in got and "interrupted" not in got
+    run(go)

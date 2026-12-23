@@ -197,7 +197,7 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     if alone:
         stuck = ""
     if key:
-        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, it is not that yet: "
+        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, open with \"Hmm, not quite!\", never say yes, "
                 "give one small thing to try, and never say the right answer, not even to rule it out." + stuck)
     by_hand = ("Their last try is not right yet. You may say so once, cheerfully. " if checked is False else "") + (
         "The child answers this with their hands, so their words are not an answer. Do not judge their words: no "
@@ -255,6 +255,10 @@ def just_the_line(line: str, grade_level: str) -> Dict[str, str]:
     return {"instructions": alone(grade_level), "text": f"Say exactly this to the child, every word of it, and nothing else:\n\"{line}\""}
 
 
+NOT_YET = ("Uh-oh, not yet! Try again!", "Hmm, not quite! One more try!", "Not yet! Let's have another go!")
+TASK_AGAIN_WORDS = 25  # a longer task, such as a story, is not told again after each try
+
+
 def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: Any = False) -> Optional[Dict[str, str]]:
     """A reply that gets only the facts it is about: the task, what the child did, what is on the screen. With everything else beside it,
     the reply to a checked answer ran to 14 seconds and made up what the child had done. `helped`: a lever has just changed the screen; its id, or True."""
@@ -268,7 +272,10 @@ def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: An
         if workspace.get("practice"):
             return just_the_line(f"Let's try a little one first! {task['task']}", grade_level)
         pulled = [x for x in workspace.get("levers") or [] if x.get("pulled")]
-        does = next((x.get("does") or "" for x in [*(x for x in pulled if x.get("id") == helped), *reversed(pulled)]), "")
+        lever = next(iter([*(x for x in pulled if x.get("id") == helped), *reversed(pulled)]), {})
+        if lever.get("say"):
+            return just_the_line(lever["say"], grade_level)
+        does = lever.get("does") or ""
         reply = EXAMPLE_IS_ON_SCREEN if re.search(r"[Mm]y turn|\bDIFFERENT\b", does) else HELP_IS_ON_SCREEN
         shown = demand.get("onScreen") or does
         if not shown:
@@ -280,6 +287,10 @@ def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: An
         if not right and last.get("correct") is False:
             work = any(demand.get(k) for k in ("shownWork", "lastHold", "restOfTask"))
             young = age_rules(grade_level) in (PRESCHOOL, EARLY)
+            if young and not work and len(task["task"].split()) <= TASK_AGAIN_WORDS:
+                # Nothing to add that the app knows is true: asked for one thing to do, she said "tap the letter S when it pops up".
+                tries = int((task.get("evidence") or {}).get("attemptNumber") or 1)
+                return just_the_line(f"{NOT_YET[(tries - 1) % len(NOT_YET)]} {task['task']}", grade_level)
             counts = " It asks how many, so touching and counting each one is a good step." if _HOW_MANY.search(task["task"]) else ""
             reply = "Their try is not right yet. Say so once, cheerfully, then give one thing to do. " + (
                 "Start from what they did: too much, too little, or part of it done." if work else

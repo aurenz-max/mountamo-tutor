@@ -11,17 +11,19 @@ function Display({ params, lumina }) {
   const [taps, setTaps] = useState(0);
   const X = i => W / 2 + (i - (on.length - 1) / 2) * 210, Y = 300;
   const CUSH = { red: ['#f87171', '#991b1b'], blue: ['#60a5fa', '#1e40af'], yellow: ['#fcd34d', '#a16207'], green: ['#4ade80', '#166534'] };
-  const FUR = { puppy: { kind: 'dog', fur: '#cfa468' }, kitty: { kind: 'cat', coat: '#9aa5b5', fur: '#9aa5b5' }, bunny: { kind: 'bunny', fur: '#dfe2e8' } };
+  const FUR = { puppy: ['#d19a5b', '#7a4a1e'], kitty: ['#a8b2c1', '#475569'], bunny: ['#f8fafc', '#94a3b8'] };
 
   useEffect(() => { lumina.goal(up === Number(params.wake)); lumina.scene({ onTheCushions: on.map(o => `${o.kind} on the ${o.cushion} cushion`), tapped: up === null ? 'nothing yet' : on[up].kind, ...(up !== null && FUR[on[up].kind] ? { awake: on[up].kind } : {}) }); }, [up]);
 
-  // Asleep: curled up, its head on the cushion. Awake: up on its feet.
-  const animal = (name, awake) => { const { kind, coat, fur } = FUR[name]; return awake
-    ? <Art.Bounce play={taps} kind="pop-in"><Buddy kind={kind} x={0} y={42} size={0.78} color={coat} mood="happy" floor={false} /></Art.Bounce>
-    : <g><path d="M 78 10 Q 108 28 66 34" fill="none" stroke={fur} strokeWidth="13" strokeLinecap="round" opacity={name === 'bunny' ? 0 : 1} />
-      <ellipse cx="34" cy="2" rx="58" ry="34" fill={fur} /><ellipse cx="34" cy="2" rx="58" ry="34" fill={Art.fill.shade} />
-      <Buddy part="head" kind={kind} x={-40} y={-6} size={1.05} turn={-8} color={coat} mood="sleepy" />
-      <path d="M 50 -62 h 16 l -16 17 h 16 M 76 -88 h 12 l -12 13 h 12" fill="none" stroke="#4f46e5" strokeWidth="5" strokeLinecap="round" /></g>; };
+  const animal = (kind, awake) => { const [c, d] = FUR[kind]; return <g style={{ transform: awake ? 'translate(0px, -26px)' : 'translate(0px, 0px)', transition: 'transform .35s cubic-bezier(.4,1.6,.6,1)' }} stroke={d} strokeWidth="3.5" strokeLinejoin="round">
+    {awake && [-8, 14, 56, 76].map((x, k) => <path key={x} d={`M ${x - 8} 16 V 50 q 0 8 8 8 q 8 0 8 -8 V 16 Z`} fill={k % 2 ? c : d} />)}<ellipse cx="34" cy="2" rx="58" ry="34" fill={c} /><ellipse cx="34" cy="2" rx="58" ry="34" fill={Art.fill.shade} stroke="none" /><path d={kind === 'bunny' ? 'M 88 -8 a 13 13 0 1 1 2 18 Z' : awake ? 'M 84 -4 Q 112 -20 102 -56' : 'M 84 8 Q 112 26 72 34'} fill={kind === 'bunny' ? c : 'none'} stroke={kind === 'bunny' ? d : d} strokeWidth={kind === 'bunny' ? 3.5 : 15} strokeLinecap="round" />
+    {kind !== 'bunny' && <path d={awake ? 'M 84 -4 Q 112 -20 102 -56' : 'M 84 8 Q 112 26 72 34'} fill="none" stroke={c} strokeWidth="9" strokeLinecap="round" />}
+    <g style={{ transform: awake ? 'translate(-34px, -40px)' : 'translate(-40px, -8px) rotate(-6deg)', transition: 'transform .35s ease-out' }}>
+      {kind === 'bunny' && [-1, 1].map(s => <g key={s} transform={`translate(${s * 17} -32) rotate(${awake ? s * 8 : s * 62})`}><ellipse cy="-28" rx="12" ry="34" fill={c} /><ellipse cy="-26" rx="5" ry="23" fill="#fbcfe8" stroke="none" /></g>)}{kind === 'kitty' && [-1, 1].map(s => <path key={s} d={`M ${s * 14} -34 L ${s * 40} -60 L ${s * 42} -16 Z`} fill={c} />)}
+      <circle r="44" fill={c} />{kind === 'puppy' && [-1, 1].map(s => <path key={s} d={`M ${s * 26} -32 Q ${s * 64} -34 ${s * 58} 18 Q ${s * 44} 26 ${s * 36} -4 Z`} fill={d} />)}<ellipse cy="16" rx="23" ry="17" fill="#fff" stroke="none" opacity="0.85" />
+      {[-17, 17].map(x => (awake ? <g key={x} stroke="none"><circle cx={x} cy="-6" r="7.5" fill="#1c1917" /><circle cx={x + 2.5} cy="-9" r="2.6" fill="#fff" /></g> : <path key={x} d={`M ${x - 8} -5 q 8 8 16 0`} fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />))}
+      <ellipse cy="9" rx="7.5" ry="5.5" fill={kind === 'puppy' ? '#1c1917' : '#ec7aa5'} stroke="none" />{awake ? <path d="M -11 18 Q 0 34 11 18 Z" fill="#b91c1c" stroke="#1c1917" strokeWidth="2.5" /> : <path d="M -7 20 Q 0 25 7 20" fill="none" stroke="#1c1917" strokeWidth="3" strokeLinecap="round" />}{kind === 'kitty' && [-1, 1].map(s => <path key={s} d={`M ${s * 22} 10 h ${s * 24} M ${s * 22} 17 l ${s * 23} 6`} strokeWidth="2.5" strokeLinecap="round" />)}</g>
+    {!awake && <path d="M 50 -62 h 16 l -16 17 h 16 M 76 -88 h 12 l -12 13 h 12" fill="none" stroke="#4f46e5" strokeWidth="5" strokeLinecap="round" />}</g>; };
   const toy = (kind, hop) => <g style={{ transform: hop ? 'translate(0px, -34px) rotate(14deg)' : 'none', transition: 'transform .3s cubic-bezier(.4,1.8,.6,1)' }}>{kind === 'ball' ? <g transform="translate(0 -12)"><circle r="47" fill="#f472b6" stroke="#831843" strokeWidth="3.5" /><path d="M -45 -12 Q 0 12 45 -12 L 43 18 Q 0 40 -43 18 Z" fill="#fef08a" stroke="#831843" strokeWidth="3" /><circle r="47" fill={Art.fill.sheen} /><ellipse cx="-15" cy="-26" rx="13" ry="7" fill="#fff" opacity="0.6" transform="rotate(-24 -15 -26)" /></g> : <Drawn y="-8" textAnchor="middle" dominantBaseline="central" fontSize="100">👟</Drawn>}</g>;
 
   return (
