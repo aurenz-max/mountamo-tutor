@@ -875,3 +875,36 @@ def test_every_boss_mode_says_what_the_next_words_count_as():
             else:
                 assert ("Nothing was asked" if mode["mode"] == "not graded" else "The child answers this out loud" if key
                                        else "The child answers this with their hands") in said, (mode["mode"], m["kind"])
+
+
+# ── A preschooler who stops: the task again, with joy (2026-12-23) ──────────
+
+PAUSED = "The learner changed their work and has stopped for 5 seconds without submitting it."
+
+
+def _paused_state(preschool=True, expected=None, **demand):
+    s = PrimitiveState(preschool=preschool)
+    s.merge({"liveRuntime": {"task": {"task": "Give Bear the cookie.", "phase": "working", "demand": demand},
+                             "workspace": {}}})
+    s._state["liveRuntime"]["task"]["workspace"] = {"progression": "observer", "expectedAnswer": expected}
+    return s
+
+
+def test_a_preschooler_who_stops_hears_the_task_again_and_no_made_up_step():
+    said = _paused_state().attach(PAUSED)
+    assert 'in its own words: "Give Bear the cookie."' in said
+    assert "no left, right, up or down, no new step" in said
+    assert "Their last hold" not in said
+    assert said.count("For your next reply:") == 1 and said.endswith(PAUSED)
+
+
+def test_a_pause_after_a_hold_says_how_the_hold_went():
+    assert "Their last hold: too short." in _paused_state(lastHold="too short").attach(PAUSED)
+    assert "Their last hold" not in _paused_state(lastHold="none yet").attach(PAUSED)
+
+
+def test_only_a_preschoolers_pause_gets_the_cheer():
+    cheer = "The child has stopped for a moment."
+    assert cheer not in _paused_state(preschool=False).attach(PAUSED)
+    assert cheer not in _paused_state().attach("The learner asked for help.")
+    assert cheer not in _paused_state(expected="cookie").attach(PAUSED)
