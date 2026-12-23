@@ -908,3 +908,19 @@ def test_only_a_preschoolers_pause_gets_the_cheer():
     assert cheer not in _paused_state(preschool=False).attach(PAUSED)
     assert cheer not in _paused_state().attach("The learner asked for help.")
     assert cheer not in _paused_state(expected="cookie").attach(PAUSED)
+
+
+def test_each_pause_opens_differently():
+    s = _paused_state()
+    said = []
+    for n in range(3):
+        s.merge({"pause": n})
+        said.append(s.attach(PAUSED))
+    assert '"Keep going!"' in said[0] and '"You can do it!"' in said[1] and '"Let\'s go!"' in said[2]
+
+
+def test_a_half_done_task_sends_them_to_the_part_that_is_left():
+    said = _paused_state(shownWork="left curtain: open, right curtain: closed").attach(PAUSED)
+    assert "The screen now: left curtain: open, right curtain: closed." in said
+    assert "send them to the part that is left" in said
+    assert "The screen now" not in _paused_state().attach(PAUSED)
