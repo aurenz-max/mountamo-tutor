@@ -1,0 +1,23 @@
+{
+ "id": "trophy",
+ "words": [
+  "trophy",
+  "cup"
+ ],
+ "emoji": [
+  "🏆"
+ ],
+ "kind": "object",
+ "subject": "a gold trophy cup with two handles",
+ "about": "A prize for the winner.",
+ "shows": [
+  "prizes",
+  "sports",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "the winner lifts it up high",
+  "stand_in": "🏆"
+ }
+}

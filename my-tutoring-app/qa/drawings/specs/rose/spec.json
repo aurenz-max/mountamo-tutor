@@ -1,0 +1,24 @@
+{
+ "id": "rose",
+ "words": [
+  "rose"
+ ],
+ "emoji": [
+  "🌹"
+ ],
+ "kind": "plant",
+ "subject": "one red rose on a green stalk",
+ "about": "A flower with soft petals and sharp thorns.",
+ "shows": [
+  "flowers",
+  "plants",
+  "letter R",
+  "silent e",
+  "rhymes with nose"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it is a sweet flower with thorns on its stalk",
+  "stand_in": "🌹"
+ }
+}

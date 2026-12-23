@@ -84,6 +84,45 @@
    "named": "Apple"
   },
   {
+   "id": "axe-drawing",
+   "words": [
+    "axe"
+   ],
+   "emoji": [
+    "🪓"
+   ],
+   "subject": "an axe with a wooden handle",
+   "lesson": {
+    "category": "tools",
+    "clue": "a grown-up chops wood with it",
+    "stand_in": "🪓"
+   },
+   "about": "A sharp tool for chopping wood. Only for grown-ups.",
+   "kind": "object",
+   "shows": [
+    "tools",
+    "wedge",
+    "letter A",
+    "short a"
+   ],
+   "parts": [
+    "handle",
+    "head"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7e58830dc5d174e7.svg",
+     "width": 485,
+     "height": 853
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/axe"
+   },
+   "named": "Axe"
+  },
+  {
    "id": "backpack-drawing",
    "words": [
     "backpack",
@@ -628,6 +667,91 @@
    }
   },
   {
+   "id": "bin-drawing",
+   "words": [
+    "bin",
+    "recycling bin"
+   ],
+   "emoji": [
+    "🗑️"
+   ],
+   "subject": "a blue recycling bin with wheels",
+   "lesson": {
+    "category": "things",
+    "clue": "you lift its lid and drop your rubbish in",
+    "stand_in": "🗑️"
+   },
+   "about": "You put rubbish or recycling in it.",
+   "kind": "object",
+   "shows": [
+    "recycling",
+    "community",
+    "letter B",
+    "short i",
+    "rhymes with pin"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "bin",
+    "lid",
+    "arrows"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "dd04c625948e0943.svg",
+     "width": 531,
+     "height": 556
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bin"
+   },
+   "named": "Recycling bin"
+  },
+  {
+   "id": "blueberries-drawing",
+   "words": [
+    "blueberries",
+    "blueberry"
+   ],
+   "emoji": [
+    "🫐"
+   ],
+   "subject": "a small heap of blueberries with two leaves",
+   "lesson": {
+    "category": "food",
+    "clue": "they are small and round and grow on a bush",
+    "stand_in": "🫐"
+   },
+   "about": "Small round blue fruit.",
+   "kind": "food",
+   "shows": [
+    "fruit",
+    "food",
+    "blue",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "leaves",
+    "berries"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "53a35dfa7458c52b.svg",
+     "width": 1053,
+     "height": 532
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/blueberries"
+   },
+   "named": "Blueberries"
+  },
+  {
    "id": "bone-drawing",
    "words": [
     "bone",
@@ -929,6 +1053,92 @@
    "named": "Three-hole brick"
   },
   {
+   "id": "broccoli-drawing",
+   "words": [
+    "broccoli"
+   ],
+   "emoji": [
+    "🥦"
+   ],
+   "subject": "one piece of green broccoli",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a green vegetable that looks like a tiny tree",
+    "stand_in": "🥦"
+   },
+   "about": "A green vegetable that looks like a tiny tree.",
+   "kind": "food",
+   "shows": [
+    "vegetables",
+    "food",
+    "green",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "head",
+    "stalk"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e33cce2c5f4f0c2a.svg",
+     "width": 838,
+     "height": 646
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/broccoli"
+   },
+   "named": "Broccoli"
+  },
+  {
+   "id": "bucket-drawing",
+   "words": [
+    "bucket",
+    "pail"
+   ],
+   "emoji": [
+    "🪣"
+   ],
+   "subject": "a blue bucket full of water",
+   "lesson": {
+    "category": "things",
+    "clue": "you carry water or sand in it",
+    "stand_in": "🪣"
+   },
+   "about": "It carries water or sand.",
+   "kind": "object",
+   "shows": [
+    "beach",
+    "water",
+    "full and empty",
+    "letter B",
+    "short u"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "water",
+    "bucket",
+    "bands",
+    "rim",
+    "handle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a7d9e5c3d0ccded6.svg",
+     "width": 636,
+     "height": 752
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bucket"
+   },
+   "named": "Plastic bucket"
+  },
+  {
    "id": "bug-drawing",
    "words": [
     "bug"
@@ -1071,6 +1281,48 @@
    "named": "Sesame hamburger bun"
   },
   {
+   "id": "cactus-drawing",
+   "words": [
+    "cactus"
+   ],
+   "emoji": [
+    "🌵"
+   ],
+   "subject": "a green cactus in a clay pot",
+   "lesson": {
+    "category": "plants",
+    "clue": "it is prickly and grows in the desert",
+    "stand_in": "🌵"
+   },
+   "about": "A desert plant that stores water and has sharp spines.",
+   "kind": "plant",
+   "shows": [
+    "plants",
+    "desert",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "pot",
+    "soil",
+    "cactus",
+    "rim",
+    "flower"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a29b2995bcffe5c3.svg",
+     "width": 665,
+     "height": 712
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cactus"
+   },
+   "named": "Potted cactus"
+  },
+  {
    "id": "cake-drawing",
    "words": [
     "cake",
@@ -1166,6 +1418,53 @@
     "spec": "my-tutoring-app/qa/drawings/specs/can"
    },
    "named": "Tomato can"
+  },
+  {
+   "id": "candle-drawing",
+   "words": [
+    "candle"
+   ],
+   "emoji": [
+    "🕯️"
+   ],
+   "subject": "a lit candle on a small brass plate",
+   "lesson": {
+    "category": "things",
+    "clue": "it gives light when its flame burns",
+    "stand_in": "🕯️"
+   },
+   "about": "Wax with a string in it that burns and gives light.",
+   "kind": "object",
+   "shows": [
+    "light",
+    "heat",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "dish",
+    "candle",
+    "wick",
+    "flame"
+   ],
+   "moves": "its flame flickers",
+   "forms": {
+    "drawing": {
+     "file": "62c97c69cf5005a4.svg",
+     "width": 488,
+     "height": 749
+    },
+    "moving": {
+     "file": "d7d55b38548d8430.svg",
+     "width": 488,
+     "height": 756
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/candle"
+   },
+   "named": "Lit pillar candle"
   },
   {
    "id": "candy-drawing",
@@ -1573,6 +1872,49 @@
    "named": "Swiss cheese"
   },
   {
+   "id": "cherries-drawing",
+   "words": [
+    "cherries",
+    "cherry"
+   ],
+   "emoji": [
+    "🍒"
+   ],
+   "subject": "two red cherries on one stalk",
+   "lesson": {
+    "category": "food",
+    "clue": "they are small and red and hang in pairs",
+    "stand_in": "🍒"
+   },
+   "about": "Small round red fruit with a stone inside.",
+   "kind": "food",
+   "shows": [
+    "fruit",
+    "food",
+    "red",
+    "counting to two",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "cherries",
+    "stalks",
+    "leaf"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2f9d1bb9a0f1ac3c.svg",
+     "width": 884,
+     "height": 776
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cherries"
+   },
+   "named": "Pair of cherries"
+  },
+  {
    "id": "chick-drawing",
    "words": [
     "chick"
@@ -1622,6 +1964,57 @@
    "named": "Yellow chick"
   },
   {
+   "id": "clock-drawing",
+   "words": [
+    "clock",
+    "alarm clock"
+   ],
+   "emoji": [
+    "⏰",
+    "🕰️"
+   ],
+   "subject": "a red alarm clock with two bells",
+   "lesson": {
+    "category": "home",
+    "clue": "it goes tick tock and tells you the time",
+    "stand_in": "⏰"
+   },
+   "about": "It shows the time and wakes you up.",
+   "kind": "object",
+   "shows": [
+    "time",
+    "numbers",
+    "letter C",
+    "short o",
+    "rhymes with sock"
+   ],
+   "parts": [
+    "shadow",
+    "legs",
+    "bells",
+    "case",
+    "face"
+   ],
+   "moves": "its second hand ticks round",
+   "forms": {
+    "drawing": {
+     "file": "74574dd57cab97f5.svg",
+     "width": 624,
+     "height": 648
+    },
+    "moving": {
+     "file": "91a08763d26ef60f.svg",
+     "width": 624,
+     "height": 648
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/clock"
+   },
+   "named": "Alarm clock"
+  },
+  {
    "id": "coat-drawing",
    "words": [
     "coat"
@@ -1666,6 +2059,87 @@
     "spec": "my-tutoring-app/qa/drawings/specs/coat"
    },
    "named": "Fur-trimmed coat"
+  },
+  {
+   "id": "coin-drawing",
+   "words": [
+    "coin",
+    "coins"
+   ],
+   "emoji": [
+    "🪙"
+   ],
+   "subject": "gold coins, one standing up",
+   "lesson": {
+    "category": "things",
+    "clue": "it is round metal money",
+    "stand_in": "🪙"
+   },
+   "about": "A small round piece of metal money.",
+   "kind": "object",
+   "shows": [
+    "money",
+    "circle",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "stack",
+    "coin"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "132860d0ab7a62c5.svg",
+     "width": 874,
+     "height": 551
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/coin"
+   },
+   "named": "Star coins"
+  },
+  {
+   "id": "computer-drawing",
+   "words": [
+    "computer",
+    "laptop"
+   ],
+   "emoji": [
+    "💻"
+   ],
+   "subject": "an open laptop computer",
+   "lesson": {
+    "category": "things",
+    "clue": "it has a screen and keys to type on",
+    "stand_in": "💻"
+   },
+   "about": "A machine for writing, drawing and finding things out.",
+   "kind": "object",
+   "shows": [
+    "technology",
+    "school",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "screen",
+    "base",
+    "keys"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1bb3855ae442580a.svg",
+     "width": 939,
+     "height": 734
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/computer"
+   },
+   "named": "Laptop"
   },
   {
    "id": "cone-drawing",
@@ -2270,6 +2744,49 @@
     "spec": "my-tutoring-app/qa/drawings/specs/door"
    },
    "named": "Front door"
+  },
+  {
+   "id": "dress-drawing",
+   "words": [
+    "dress"
+   ],
+   "emoji": [
+    "👗"
+   ],
+   "subject": "a pink dress with white spots and a bow",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it has a top and a skirt all in one",
+    "stand_in": "👗"
+   },
+   "about": "Clothing with a top and a skirt in one piece.",
+   "kind": "clothes",
+   "shows": [
+    "clothes",
+    "letter D",
+    "short e"
+   ],
+   "parts": [
+    "inside",
+    "skirt",
+    "top",
+    "sleeves",
+    "sash",
+    "spots",
+    "hem"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b9cc3eb9e1e8a738.svg",
+     "width": 651,
+     "height": 673
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/dress"
+   },
+   "named": "Polka-dot dress"
   },
   {
    "id": "drum-drawing",
@@ -3073,6 +3590,50 @@
    "named": "Frog"
   },
   {
+   "id": "gem-drawing",
+   "words": [
+    "gem",
+    "gemstone",
+    "jewel"
+   ],
+   "emoji": [
+    "💎"
+   ],
+   "subject": "a shiny red gem with many flat sides",
+   "lesson": {
+    "category": "things",
+    "clue": "it is a sparkly stone in a crown",
+    "stand_in": "💎"
+   },
+   "about": "A sparkling stone cut into flat sides.",
+   "kind": "object",
+   "shows": [
+    "shapes",
+    "rocks",
+    "letter G",
+    "short e"
+   ],
+   "parts": [
+    "shadow",
+    "crown",
+    "under",
+    "edge",
+    "sparkle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0cad6038bbb32a52.svg",
+     "width": 971,
+     "height": 638
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/gem"
+   },
+   "named": "Faceted gemstone"
+  },
+  {
    "id": "gift-drawing",
    "words": [
     "gift",
@@ -3827,6 +4388,49 @@
    "named": "Strawberry jam jar"
   },
   {
+   "id": "jar-drawing",
+   "words": [
+    "jar",
+    "glass jar"
+   ],
+   "emoji": [
+    "🫙"
+   ],
+   "subject": "an empty glass jar with a metal lid",
+   "lesson": {
+    "category": "home",
+    "clue": "it is made of glass and has a lid you twist",
+    "stand_in": "🫙"
+   },
+   "about": "A glass pot with a lid for keeping things in.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "containers",
+    "letter J",
+    "rhymes with car"
+   ],
+   "parts": [
+    "shadow",
+    "back",
+    "floor",
+    "front",
+    "lid"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "fb808b0362973536.svg",
+     "width": 581,
+     "height": 624
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/jar"
+   },
+   "named": "Glass storage jar"
+  },
+  {
    "id": "jet-drawing",
    "words": [
     "jet",
@@ -4450,6 +5054,48 @@
    "named": "Magnifying glass"
   },
   {
+   "id": "mail-drawing",
+   "words": [
+    "mail",
+    "letter",
+    "envelope"
+   ],
+   "emoji": [
+    "✉️"
+   ],
+   "subject": "a white envelope with a stamp and a red seal",
+   "lesson": {
+    "category": "things",
+    "clue": "it has a stamp and someone brings it to your house",
+    "stand_in": "✉️"
+   },
+   "about": "A note you send to someone far away.",
+   "kind": "object",
+   "shows": [
+    "community",
+    "post office",
+    "letter M"
+   ],
+   "parts": [
+    "back",
+    "front",
+    "folds",
+    "seal"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f000e5eaa4e92abe.svg",
+     "width": 862,
+     "height": 761
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mail"
+   },
+   "named": "Sealed envelope"
+  },
+  {
    "id": "map-drawing",
    "words": [
     "map",
@@ -4667,6 +5313,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/mop"
    },
    "named": "String mop"
+  },
+  {
+   "id": "mountain-drawing",
+   "words": [
+    "mountain"
+   ],
+   "emoji": [
+    "⛰️",
+    "🏔️"
+   ],
+   "subject": "a high mountain with snow on top",
+   "lesson": {
+    "category": "nature",
+    "clue": "it is very high and has snow at the top",
+    "stand_in": "⛰️"
+   },
+   "about": "Very high rocky land.",
+   "kind": "place",
+   "shows": [
+    "nature",
+    "landforms",
+    "letter M"
+   ],
+   "parts": [
+    "shadow",
+    "far",
+    "mountain",
+    "trees"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3086c583e15c2027.svg",
+     "width": 919,
+     "height": 638
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mountain"
+   },
+   "named": "Snow-capped mountain range"
   },
   {
    "id": "mouse-drawing",
@@ -5246,6 +5933,47 @@
    "named": "Pickup truck"
   },
   {
+   "id": "pie-drawing",
+   "words": [
+    "pie"
+   ],
+   "emoji": [
+    "🥧"
+   ],
+   "subject": "a round pie with a woven crust and red fruit inside",
+   "lesson": {
+    "category": "food",
+    "clue": "it is baked with a crust and fruit inside",
+    "stand_in": "🥧"
+   },
+   "about": "A baked dish with a crust and a filling.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "circle",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "tin",
+    "filling",
+    "lattice",
+    "edge"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "de7be74bed56d6f2.svg",
+     "width": 871,
+     "height": 521
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pie"
+   },
+   "named": "Cherry pie"
+  },
+  {
    "id": "pig-drawing",
    "words": [
     "pig"
@@ -5463,6 +6191,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/pot"
    },
    "named": "Stockpot"
+  },
+  {
+   "id": "pumpkin-drawing",
+   "words": [
+    "pumpkin"
+   ],
+   "emoji": [
+    "🎃"
+   ],
+   "subject": "one round orange pumpkin",
+   "lesson": {
+    "category": "food",
+    "clue": "it is big and orange and you see it in autumn",
+    "stand_in": "🎃"
+   },
+   "about": "A big orange vegetable that grows on a vine.",
+   "kind": "food",
+   "shows": [
+    "autumn",
+    "vegetables",
+    "orange",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "pumpkin",
+    "stalk",
+    "vine"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0f3cc60c370a3764.svg",
+     "width": 786,
+     "height": 643
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pumpkin"
+   },
+   "named": "Pumpkin"
   },
   {
    "id": "purse-drawing",
@@ -5740,6 +6509,89 @@
    "named": "Rat"
   },
   {
+   "id": "ribbon-drawing",
+   "words": [
+    "ribbon",
+    "award ribbon"
+   ],
+   "emoji": [
+    "🎀"
+   ],
+   "subject": "a blue prize ribbon with a gold star",
+   "lesson": {
+    "category": "things",
+    "clue": "you win a blue one for coming first",
+    "stand_in": "🎀"
+   },
+   "about": "A strip of shiny cloth. This one is a prize.",
+   "kind": "object",
+   "shows": [
+    "prizes",
+    "letter R"
+   ],
+   "parts": [
+    "tails",
+    "frill",
+    "button",
+    "star"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "55c0b045f36c2b93.svg",
+     "width": 561,
+     "height": 784
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ribbon"
+   },
+   "named": "Award rosette"
+  },
+  {
+   "id": "rice-drawing",
+   "words": [
+    "rice",
+    "bowl of rice"
+   ],
+   "emoji": [
+    "🍚"
+   ],
+   "subject": "a red bowl full of white rice",
+   "lesson": {
+    "category": "food",
+    "clue": "it is lots of tiny white grains in a bowl",
+    "stand_in": "🍚"
+   },
+   "about": "Small white grains that you cook and eat.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "letter R",
+    "silent e",
+    "rhymes with mice"
+   ],
+   "parts": [
+    "shadow",
+    "rim",
+    "rice",
+    "bowl",
+    "chopsticks"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2af57f7358cb922b.svg",
+     "width": 886,
+     "height": 610
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rice"
+   },
+   "named": "Rice bowl with chopsticks"
+  },
+  {
    "id": "ring-drawing",
    "words": [
     "ring",
@@ -5925,6 +6777,48 @@
    "named": "Rocket"
   },
   {
+   "id": "rose-drawing",
+   "words": [
+    "rose"
+   ],
+   "emoji": [
+    "🌹"
+   ],
+   "subject": "one red rose on a green stalk",
+   "lesson": {
+    "category": "plants",
+    "clue": "it is a sweet flower with thorns on its stalk",
+    "stand_in": "🌹"
+   },
+   "about": "A flower with soft petals and sharp thorns.",
+   "kind": "plant",
+   "shows": [
+    "flowers",
+    "plants",
+    "letter R",
+    "silent e",
+    "rhymes with nose"
+   ],
+   "parts": [
+    "stalk",
+    "flower",
+    "leaves",
+    "cup"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "68c46c50e7db34fa.svg",
+     "width": 594,
+     "height": 801
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rose"
+   },
+   "named": "Rose"
+  },
+  {
    "id": "rug-drawing",
    "words": [
     "rug",
@@ -5964,6 +6858,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/rug"
    },
    "named": "Striped woven rug"
+  },
+  {
+   "id": "ruler-drawing",
+   "words": [
+    "ruler"
+   ],
+   "emoji": [
+    "📏"
+   ],
+   "subject": "a wooden ruler with numbers",
+   "lesson": {
+    "category": "school things",
+    "clue": "it tells you how long something is",
+    "stand_in": "📏"
+   },
+   "about": "You use it to measure how long things are.",
+   "kind": "object",
+   "shows": [
+    "measuring",
+    "length",
+    "school",
+    "letter R"
+   ],
+   "parts": [
+    "shadow",
+    "ruler"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a263adf762d67e6a.svg",
+     "width": 1348,
+     "height": 688
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ruler"
+   },
+   "named": "12-inch ruler"
   },
   {
    "id": "sailboat-drawing",
@@ -7182,6 +8115,48 @@
    "named": "Taxi"
   },
   {
+   "id": "teapot-drawing",
+   "words": [
+    "teapot"
+   ],
+   "emoji": [
+    "🫖"
+   ],
+   "subject": "a round blue teapot",
+   "lesson": {
+    "category": "home",
+    "clue": "it is short and stout and you pour from its spout",
+    "stand_in": "🫖"
+   },
+   "about": "You make a hot drink in it and pour it out.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "kitchen",
+    "letter T"
+   ],
+   "parts": [
+    "shadow",
+    "handle",
+    "spout",
+    "pot",
+    "band",
+    "lid"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "72e716f3a6ecbb98.svg",
+     "width": 940,
+     "height": 564
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/teapot"
+   },
+   "named": "Teapot"
+  },
+  {
    "id": "teddy-bear-drawing",
    "words": [
     "teddy bear",
@@ -7584,6 +8559,51 @@
     "spec": "my-tutoring-app/qa/drawings/specs/tree"
    },
    "named": "Leafy tree"
+  },
+  {
+   "id": "trophy-drawing",
+   "words": [
+    "trophy",
+    "cup"
+   ],
+   "emoji": [
+    "🏆"
+   ],
+   "subject": "a gold trophy cup with two handles",
+   "lesson": {
+    "category": "things",
+    "clue": "the winner lifts it up high",
+    "stand_in": "🏆"
+   },
+   "about": "A prize for the winner.",
+   "kind": "object",
+   "shows": [
+    "prizes",
+    "sports",
+    "letter T"
+   ],
+   "parts": [
+    "shadow",
+    "base",
+    "handles",
+    "stem",
+    "body",
+    "cup",
+    "rim",
+    "star"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "eba47a24782947a6.svg",
+     "width": 800,
+     "height": 699
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/trophy"
+   },
+   "named": "Trophy"
   },
   {
    "id": "trout-drawing",
