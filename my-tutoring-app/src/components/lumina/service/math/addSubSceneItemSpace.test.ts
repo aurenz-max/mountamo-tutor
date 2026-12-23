@@ -3,7 +3,7 @@ import { ADD_SUB_20, addSub20Items, pickAddSub20 } from '../itemSpace/addSub20';
 import { TIER_BANDS, tierPick } from '../itemSpace';
 import { itemFromChallenge } from '../../primitives/visual-primitives/math/additionSubtractionSceneScript';
 import type { AddSubChallenge } from '../../primitives/visual-primitives/math/AdditionSubtractionScene';
-import { VALID_OBJECT_TYPES } from './gemini-addition-subtraction-scene';
+import { VALID_OBJECT_TYPES } from './generate-addition-subtraction-scene';
 import {
   applySpaceStory, hiddenCount, itemAsStory, pickSpaceStories, storyFitsItem, templateStory,
 } from './addSubSceneItemSpace';

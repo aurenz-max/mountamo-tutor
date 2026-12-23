@@ -1,7 +1,7 @@
 # Contract: coordinate-graph
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C19) for the workspace and lever requirements only. A full `/primitive-contract coordinate-graph` derivation (consumers per skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/CoordinateGraph.tsx` · **Workspace:** `coordinateGraphWorkspace.ts` · **Levers:** `coordinateGraphLevers.ts` · **Generator:** `service/math/gemini-coordinate-graph.ts` · **Oracle:** `service/qa/oracles/coordinate-graph.ts` · **Boss:** `coordinateGraph.card.ts` + `coordinateGraph.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`coordinate-graph`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/CoordinateGraph.tsx` · **Workspace:** `coordinateGraphWorkspace.ts` · **Levers:** `coordinateGraphLevers.ts` · **Generator:** `service/math/generate-coordinate-graph.ts` · **Oracle:** `service/qa/oracles/coordinate-graph.ts` · **Boss:** `coordinateGraph.card.ts` + `coordinateGraph.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`coordinate-graph`)
 
 ## Requirements
 

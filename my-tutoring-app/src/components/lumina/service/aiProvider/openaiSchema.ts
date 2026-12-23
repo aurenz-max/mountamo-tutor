@@ -1,7 +1,7 @@
-/** Gemini response schemas in the form OpenAI's strict structured outputs accept, and the answer turned back. */
-export interface GeminiSchema {
-  type?: string; description?: string; enum?: unknown[]; nullable?: boolean; required?: string[]; properties?: Record<string, GeminiSchema>;
-  items?: GeminiSchema; anyOf?: GeminiSchema[]; minItems?: number | string; maxItems?: number | string; minimum?: number; maximum?: number;
+/** AI response schemas in the form OpenAI's strict structured outputs accept, and the answer turned back. */
+export interface AISchema {
+  type?: string; description?: string; enum?: unknown[]; nullable?: boolean; required?: string[]; properties?: Record<string, AISchema>;
+  items?: AISchema; anyOf?: AISchema[]; minItems?: number | string; maxItems?: number | string; minimum?: number; maximum?: number;
   minLength?: number | string; maxLength?: number | string; pattern?: string; additionalProperties?: unknown; propertyOrdering?: string[];
 }
 type Json = Record<string, unknown>;
@@ -11,9 +11,9 @@ const num = (v: unknown) => (v === undefined || v === null || v === '' || !Numbe
 
 export interface OpenAISchema { schema: Json; strict: boolean; /** The root was not an object, so the answer sits under `value`. */ wrapped: boolean }
 
-export function toOpenAISchema(root: GeminiSchema): OpenAISchema {
+export function toOpenAISchema(root: AISchema): OpenAISchema {
   let strict = true;
-  const convert = (s: GeminiSchema, optional: boolean, depth: number): Json => {
+  const convert = (s: AISchema, optional: boolean, depth: number): Json => {
     if (depth > MAX_DEPTH) strict = false;
     const type = String(s.type ?? '').toLowerCase();
     const orNull = optional || !!s.nullable;
@@ -31,7 +31,7 @@ export function toOpenAISchema(root: GeminiSchema): OpenAISchema {
     }
     if (!type) { strict = false; return out; }
     out.type = orNull ? [type, 'null'] : type;
-    // An empty string is a legal Gemini enum member; the null stands for "absent".
+    // An empty string is a legal the model enum member; the null stands for "absent".
     if (s.enum) out.enum = Array.from(new Set([...s.enum, ...(orNull ? [null] : [])]));
     if (type === 'object') {
       const props = s.properties ?? {};
@@ -59,9 +59,9 @@ export function toOpenAISchema(root: GeminiSchema): OpenAISchema {
   return { schema, strict, wrapped };
 }
 
-/** Removes the nulls strict mode writes for a field the generator left optional: Gemini omits such a field. A null where the
+/** Removes the nulls strict mode writes for a field the generator left optional: the model omits such a field. A null where the
  *  schema says `nullable` stays. */
-export function dropAbsent(value: unknown, s: GeminiSchema | undefined): unknown {
+export function dropAbsent(value: unknown, s: AISchema | undefined): unknown {
   if (!s || value === null || typeof value !== 'object') return value;
   if (Array.isArray(value)) return value.map(v => dropAbsent(v, s.items));
   const out: Json = {};
@@ -73,7 +73,7 @@ export function dropAbsent(value: unknown, s: GeminiSchema | undefined): unknown
   return out;
 }
 
-/** Tool parameters: lower-case types, nothing else changed (tools run non-strict, as on Gemini). */
+/** Tool parameters: lower-case types, nothing else changed (tools run non-strict, as on the model). */
 export function toToolSchema(s: unknown): unknown {
   if (Array.isArray(s)) return s.map(toToolSchema);
   if (!s || typeof s !== 'object') return s;

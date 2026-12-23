@@ -1,7 +1,7 @@
 # Contract: factor-tree
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C15) for the workspace and lever requirements only. A full `/primitive-contract factor-tree` derivation (consumers per number-theory skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/FactorTree.tsx` · **Workspace:** `factorTreeWorkspace.ts` · **Levers:** `factorTreeLevers.ts` · **Generator:** `service/math/gemini-factor-tree.ts` · **Oracle:** `service/qa/oracles/factor-tree.ts` · **Boss:** `primitives/visual-primitives/math/factorTree.card.ts` + `factorTree.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`factor-tree`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/FactorTree.tsx` · **Workspace:** `factorTreeWorkspace.ts` · **Levers:** `factorTreeLevers.ts` · **Generator:** `service/math/generate-factor-tree.ts` · **Oracle:** `service/qa/oracles/factor-tree.ts` · **Boss:** `primitives/visual-primitives/math/factorTree.card.ts` + `factorTree.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`factor-tree`)
 
 ## Requirements
 

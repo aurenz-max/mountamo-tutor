@@ -8,7 +8,7 @@ import {
   pairMarks, practiceItem, practiceLeaks, ruleSteps, simplerMachine, type MachineLeverContext,
 } from './functionMachineLevers';
 import type { FunctionMachineItem } from './functionMachineWorkspace';
-import { buildMakeRuleChallenges } from '../../../service/math/gemini-function-machine';
+import { buildMakeRuleChallenges } from '../../../service/math/generate-function-machine';
 
 const RULES = ['x + 1', 'x + 4', 'x + 7', 'x - 2', 'x - 5', '2*x', '3*x', '4*x', '10*x', 'x/2', 'x/5', '2*x + 1', '3*x - 2',
   '5*x + 3', 'x^2', 'x^2 + 1'];

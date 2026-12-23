@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (W1 workspace binding, C10). Not a full `/primitive-contract` census: it records what the
   binding relies on and the requirements already in the code.
 - **Component:** `primitives/visual-primitives/math/AnalogClock.tsx` · **Domain:** `analogClockWorkspace.ts` ·
-  **Generator:** `service/math/gemini-analog-clock.ts` · **Oracle:** `service/qa/oracles/analog-clock.ts` ·
+  **Generator:** `service/math/generate-analog-clock.ts` · **Oracle:** `service/qa/oracles/analog-clock.ts` ·
   **Card / boss:** `analogClock.card.ts` · `analogClock.boss.ts` (spoken preset; the adapter is `bossAdapter`)
 - **Modes (7):** `hand_name`, `count_face`, `hear_time` (K clock parts), `read`, `set_time`, `match`, `elapsed`.
 
@@ -85,7 +85,7 @@
 
 ### R9 — an o'clock lesson keeps every time on the hour (NEW 2026-11-11)
 - `resolveWholeHours` (one schema flash-lite call over topic, intent and objective) decides whether the lesson is about whole hours. Asked only for read, set_time, match, elapsed or a blend, and only when the lesson names no finer grid. True: the grid is 60 (`clockFromItemSpace` picks from the twelve o'clock times at every tier, since three tiers cannot split them; the tier still sets the reading aids); on the generated path every time and elapsed start is forced to :00, code rewrites the set_time instruction and any read/match instruction that names a number, and every wrong option is another whole hour. False or failure: the existing grid (K half hours) unchanged.
-- Demanded by K TIME001-03-C, -E, -F (math-k audit 2026-11-10). Probe: `service/math/gemini-analog-clock.wholeHours.test.ts`.
+- Demanded by K TIME001-03-C, -E, -F (math-k audit 2026-11-10). Probe: `service/math/generate-analog-clock.wholeHours.test.ts`.
 
 ### R10 — K o'clock set_time: the minute hand stays on 12 (NEW 2026-11-11)
 - `minuteHandFixed` (AnalogClock.tsx): on `set_time`, `gradeBand==='K'`, target minute 0, the drag turns the hour hand to the nearest number and the minute hand stays on 12; the scene says so. A K half hour, other bands and set_time_ampm drag the minute hand as before.

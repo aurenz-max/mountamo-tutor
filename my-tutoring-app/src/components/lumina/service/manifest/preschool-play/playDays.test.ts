@@ -7,7 +7,7 @@ vi.mock('@/lib/authApiClient', () => ({ authApi: {} })); // Firebase needs a key
 import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
 import { CANVAS_PILOT } from '../../core/agent-canvas/library/pilot';
 import { PRESCHOOL_LESSON, findCanvas, isPreschoolCanvas, preschoolRun } from '../../core/agent-canvas/canvasCandidates';
-import { generateComponentContent } from '../../geminiService';
+import { generateComponentContent } from '../../lessonService';
 import { PLAY_CANVASES } from './playCanvases';
 import { PLAY_DAYS, PLAY_PROBLEMS_PER_CANVAS, REST_DAYS, getPlayDay, oneCanvasPlayId, playableCanvases } from './playDays';
 import { buildPlayDayBrief, buildPlayDayManifest } from './play-day-manifest';

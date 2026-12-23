@@ -93,7 +93,7 @@ A primitive with all high-a modes (e.g., TenFrame a≈1.6) converges to mastery 
 These are the reference implementations. No action needed.
 
 ### 1. TenFrame
-- **File:** `gemini-ten-frame.ts`
+- **File:** `generate-ten-frame.ts`
 - **Challenge types:** `build`, `subitize`, `make_ten`, `add`, `subtract`
 
 | Eval Mode | β | a | c | Scaffold | Challenge Types | Description |
@@ -104,7 +104,7 @@ These are the reference implementations. No action needed.
 | `operate` | 5.0 | 1.6 | 0 | 4 | `['add', 'subtract']` | Addition/subtraction with frames |
 
 ### 2. CountingBoard
-- **File:** `gemini-counting-board.ts`
+- **File:** `generate-counting-board.ts`
 - **Challenge types:** `count_all`, `subitize`, `count_on`, `group_count`, `compare`
 
 | Eval Mode | β | a | c | Scaffold | Challenge Types | Description |
@@ -116,7 +116,7 @@ These are the reference implementations. No action needed.
 | `compare` | 2.5 | 1.4 | 0 | 3 | `['compare']` | Compare two quantities |
 
 ### 3. BaseTenBlocks
-- **File:** `gemini-base-ten-blocks.ts`
+- **File:** `generate-base-ten-blocks.ts`
 - **Challenge types:** `build_number`, `read_blocks`, `regroup`, `add_with_blocks`, `subtract_with_blocks`
 
 | Eval Mode | β | a | c | Scaffold | Challenge Types | Description |
@@ -133,7 +133,7 @@ These are the reference implementations. No action needed.
 High-priority primitives with existing challenge type enums. Run `/add-eval-modes` directly.
 
 ### 4. NumberLine
-- **File:** `gemini-number-line.ts`
+- **File:** `generate-number-line.ts`
 - **Challenge types:** `plot_point`, `show_jump`, `order_values`, `find_between`
 - **Status:** DONE
 
@@ -145,7 +145,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `between` | 5.0 | 1.2 | 0 | 4 | `['find_between']` | Estimate/find values between marks |
 
 ### 5. FractionCircles
-- **File:** `gemini-fraction-circles.ts`
+- **File:** `generate-fraction-circles.ts`
 - **Challenge types:** `identify`, `build`, `compare`, `equivalent`
 - **Status:** DONE
 
@@ -157,7 +157,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `equivalent` | 5.0 | 1.2 | 0 | 4 | `['equivalent']` | Find equivalent fractions |
 
 ### 6. PatternBuilder
-- **File:** `gemini-pattern-builder.ts`
+- **File:** `generate-pattern-builder.ts`
 - **Challenge types:** `extend`, `identify_core`, `create`, `translate`, `find_rule`
 - **Status:** DONE
 
@@ -170,7 +170,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `find_rule` | 6.5 | 1.2 | 0 | 5 | `['find_rule']` | Discover underlying rule |
 
 ### 7. NumberBond
-- **File:** `gemini-number-bond.ts`
+- **File:** `generate-number-bond.ts`
 - **Challenge types:** `decompose`, `missing-part`, `fact-family`, `build-equation`
 - **Status:** DONE
 
@@ -182,7 +182,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `build_equation` | 5.0 | 1.6 | 0 | 4 | `['build-equation']` | Write symbolic equation |
 
 ### 8. ComparisonBuilder
-- **File:** `gemini-comparison-builder.ts`
+- **File:** `generate-comparison-builder.ts`
 - **Challenge types:** `compare-groups`, `compare-numbers`, `order`, `one-more-one-less`
 - **Status:** DONE
 
@@ -194,7 +194,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `order` | 5.0 | 1.4 | 0 | 4 | `['order']` | Order multiple values |
 
 ### 9. AdditionSubtractionScene
-- **File:** `gemini-addition-subtraction-scene.ts`
+- **File:** `generate-addition-subtraction-scene.ts`
 - **Challenge types:** `act-out`, `build-equation`, `solve-story`, `create-story`
 - **Status:** DONE
 
@@ -206,7 +206,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `create_story` | 5.0 | 1.0 | 0 | 4 | `['create-story']` | Write story for given equation |
 
 ### 10. OrdinalLine
-- **File:** `gemini-ordinal-line.ts`
+- **File:** `generate-ordinal-line.ts`
 - **Challenge types:** `identify`, `match`, `relative-position`, `sequence-story`, `build-sequence`
 - **Status:** DONE
 
@@ -219,7 +219,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `build_sequence` | 6.5 | 1.4 | 0 | 5 | `['build-sequence']` | Construct ordering from scratch |
 
 ### 11. ShapeSorter
-- **File:** `gemini-shape-sorter.ts`
+- **File:** `generate-shape-sorter.ts`
 - **Challenge types:** `identify`, `count`, `sort`
 - **Status:** DONE
 
@@ -230,7 +230,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 | `sort` | 3.5 | 1.4 | 0 | 3 | `['sort']` | Classify by geometric property |
 
 ### 12. BalanceScale
-- **File:** `gemini-balance-scale.ts`
+- **File:** `generate-balance-scale.ts`
 - **Challenge types:** `equality`, `one_step`, `two_step`
 - **Status:** DONE
 
@@ -247,7 +247,7 @@ High-priority primitives with existing challenge type enums. Run `/add-eval-mode
 Important primitives for elementary progression. All have challenge type enums.
 
 ### 13. MathFactFluency
-- **File:** `gemini-math-fact-fluency.ts`
+- **File:** `generate-math-fact-fluency.ts`
 - **Challenge types:** `visual-fact`, `equation-solve`, `missing-number`, `match`, `speed-round`
 - **Status:** DONE
 
@@ -260,7 +260,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `speed_round` | 6.5 | 1.4 | 0 | 5 | `['speed-round']` | Timed fluency assessment |
 
 ### 14. MultiplicationExplorer
-- **File:** `gemini-multiplication-explorer.ts`
+- **File:** `generate-multiplication-explorer.ts`
 - **Challenge types:** `build`, `connect`, `commutative`, `distributive`, `missing_factor`, `fluency`
 - **Status:** DONE
 
@@ -274,7 +274,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `fluency` | 8.0 | 1.6 | 0 | 6 | `['fluency']` | Rapid fact recall |
 
 ### 15. NumberSequencer
-- **File:** `gemini-number-sequencer.ts`
+- **File:** `generate-number-sequencer.ts`
 - **Challenge types:** `fill-missing`, `before-after`, `order-cards`, `count-from`, `decade-fill`
 - **Status:** DONE
 
@@ -287,7 +287,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `decade_fill` | 6.5 | 1.4 | 0 | 5 | `['decade-fill']` | Cross decade boundaries |
 
 ### 16. SkipCountingRunner
-- **File:** `gemini-skip-counting-runner.ts`
+- **File:** `generate-skip-counting-runner.ts`
 - **Challenge types:** `count_along`, `predict`, `fill_missing`, `find_skip_value`, `connect_multiplication`
 - **Status:** DONE
 
@@ -300,7 +300,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `connect_multiplication` | 6.5 | 1.2 | 0 | 5 | `['connect_multiplication']` | Link to multiplication facts |
 
 ### 17. ShapeBuilder
-- **File:** `gemini-shape-builder.ts`
+- **File:** `generate-shape-builder.ts`
 - **Challenge types:** `build`, `measure`, `classify`, `compose`, `find_symmetry`, `coordinate_shape`
 - **Status:** DONE
 
@@ -314,7 +314,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `coordinate_shape` | 8.0 | 1.6 | 0 | 6 | `['coordinate_shape']` | Build shapes on coordinate plane |
 
 ### 18. ShapeTracer
-- **File:** `gemini-shape-tracer.ts`
+- **File:** `generate-shape-tracer.ts`
 - **Challenge types:** `trace`, `complete`, `draw-from-description`, `connect-dots`
 - **Status:** DONE
 
@@ -326,7 +326,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `draw_from_description` | 5.0 | 1.0 | 0 | 4 | `['draw-from-description']` | Construct from verbal cues |
 
 ### 19. SortingStation
-- **File:** `gemini-sorting-station.ts`
+- **File:** `generate-sorting-station.ts`
 - **Challenge types:** `sort-by-one`, `sort-by-attribute`, `count-and-compare`, `two-attributes`, `odd-one-out`, `tally-record`
 - **Status:** DONE
 
@@ -340,7 +340,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `tally_record` | 5.5 | 1.4 | 0 | 4 | `['tally-record']` | Record data with tallies |
 
 ### 20. 3DShapeExplorer
-- **File:** `gemini-3d-shape-explorer.ts`
+- **File:** `generate-3d-shape-explorer.ts`
 - **Challenge types:** `identify-3d`, `2d-vs-3d`, `match-to-real-world`, `faces-and-properties`, `shape-riddle`
 - **Status:** DONE
 
@@ -353,7 +353,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `shape_riddle` | 6.5 | 1.2 | 0 | 5 | `['shape-riddle']` | Deductive identification |
 
 ### 21. StrategyPicker
-- **File:** `gemini-strategy-picker.ts`
+- **File:** `generate-strategy-picker.ts`
 - **Challenge types:** `guided-strategy`, `try-another`, `compare`, `choose-your-strategy`, `match-strategy`
 - **Status:** DONE
 
@@ -366,7 +366,7 @@ Important primitives for elementary progression. All have challenge type enums.
 | `choose` | 6.5 | 1.0 | 0 | 5 | `['choose-your-strategy']` | Autonomous strategy selection |
 
 ### 22. RatioTable
-- **File:** `gemini-ratio-table.ts`
+- **File:** `generate-ratio-table.ts`
 - **Challenge types:** `missing-value`, `find-multiplier`, `build-ratio`, `unit-rate`
 - **Status:** DONE
 
@@ -446,7 +446,7 @@ The primitive is purely visual with no interactive challenge or scorable task. A
 Each entry below includes the audit findings and proposed eval modes.
 
 #### 23. PlaceValueChart — Pattern B (PHASE-CONVERT)
-- **File:** `gemini-place-value.ts`
+- **File:** `generate-place-value.ts`
 - **Current schema:** Single object with `targetNumber`, `highlightedDigitPlace`, `placeNameChoices[]`, `digitValueChoices[]`, `showExpandedForm`, `showMultipliers`
 - **Current structure:** 3-phase flow (Phase 1: Identify the Place via MC → Phase 2: Find the Value via MC → Phase 3: Build the Number interactively)
 - **Existing differentiation:** None — phases are hardcoded in data layout
@@ -460,7 +460,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `expanded_form` | 5.0 | 1.6 | 0 | 4 | `['expanded_form']` | Write expanded notation |
 
 #### 24. FractionBar — Pattern B (PHASE-CONVERT)
-- **File:** `gemini-fraction-bar.ts`
+- **File:** `generate-fraction-bar.ts`
 - **Current schema:** Single object with `numerator`, `denominator`, `numeratorChoices[]`, `denominatorChoices[]`, `showDecimal`
 - **Current structure:** 3-phase flow (Phase 1: Identify Numerator via MC → Phase 2: Identify Denominator via MC → Phase 3: Build the Fraction interactively)
 - **Existing differentiation:** None
@@ -474,7 +474,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `add_subtract` | 5.0 | 1.4 | 0 | 4 | `['add_subtract']` | Operations with fraction bars |
 
 #### 25. PercentBar — Pattern A (ADAPT)
-- **File:** `gemini-percent-bar.ts`
+- **File:** `generate-percent-bar.ts`
 - **Current schema:** Nested structure with `exploreQuestion`, `practiceQuestions[]`, `mainQuestion`. Each has `context.problemType: 'addition' | 'subtraction' | 'direct' | 'comparison'`
 - **Current structure:** 3-phase flow (Explore → Practice → Apply)
 - **Existing differentiation:** `problemType` enum in context objects distinguishes problem categories
@@ -488,7 +488,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `convert` | 6.5 | 1.4 | 0 | 5 | `['comparison']` | Convert between %, fraction, decimal |
 
 #### 26. RegroupingWorkbench — Pattern A (ADAPT)
-- **File:** `gemini-regrouping-workbench.ts`
+- **File:** `generate-regrouping-workbench.ts`
 - **Current schema:** Has `challenges[]` array with `type: 'carry' | 'borrow'`, plus `requiresRegrouping: boolean` and `regroupCount: number`
 - **Current structure:** Progressive challenges array (3-5 items)
 - **Existing differentiation:** `type` field + `requiresRegrouping` flag = 4 distinct difficulty combinations
@@ -502,7 +502,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `subtract_regroup` | 5.0 | 1.4 | 0 | 4 | `['subtract_regroup']` | Subtract with borrowing |
 
 #### 27. AreaModel — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-area-model.ts`
+- **File:** `generate-area-model.ts`
 - **Current schema:** Single object with `factor1Parts[]`, `factor2Parts[]`, `algebraicMode: boolean`, `highlightCell`, `labels`, `showAnimation`
 - **Current structure:** Single visualization — one area model grid
 - **Existing differentiation:** `algebraicMode` boolean only
@@ -516,7 +516,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `factor` | 5.0 | 1.2 | 0 | 4 | `['factor']` | Reverse: find factors from area |
 
 #### 28. ArrayGrid — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-array-grid.ts`
+- **File:** `generate-array-grid.ts`
 - **Current schema:** Single object with `targetRows`, `targetColumns`, `iconType: 'dot' | 'square' | 'star'`, `showLabels`, `maxRows`, `maxColumns`
 - **Current structure:** Single task — build array with specific dimensions
 - **Existing differentiation:** `iconType` is visual variety only
@@ -529,14 +529,14 @@ Each entry below includes the audit findings and proposed eval modes.
 | `multiply_array` | 3.5 | 1.6 | 0 | 3 | `['multiply_array']` | Write multiplication sentence |
 
 #### 29. BarModel — SKIP
-- **File:** `gemini-bar-model.ts`
+- **File:** `generate-bar-model.ts`
 - **Current schema:** Simple structure with `title`, `description`, `values[]` (each has `label`, `value`, optional `color`)
 - **Current structure:** Display-only — renders proportional bars from values
 - **Existing differentiation:** None
 - **Recommendation:** **Skip eval modes.** This is a visualization primitive, not an interactive challenge. No scorable task exists. If word problem solving is needed, use TapeDiagram instead.
 
 #### 30. TapeDiagram — Pattern B (PHASE-CONVERT)
-- **File:** `gemini-tape-diagram.ts`
+- **File:** `generate-tape-diagram.ts`
 - **Current schema:** Fixed 4-part structure with `knownPart1Value/Label`, `knownPart2Value/Label`, `unknown1Value/Label`, `unknown2Value/Label`
 - **Current structure:** 3-phase flow (Phase 1: find total from known parts → Phase 2: find unknown given one known → Phase 3: find both unknowns)
 - **Existing differentiation:** `isUnknown` boolean flags on segments for progressive revelation
@@ -550,7 +550,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `multi_step` | 5.0 | 1.0 | 0 | 4 | `['multi_step']` | Multi-step word problem |
 
 #### 31. FunctionMachine — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-function-machine.ts`
+- **File:** `generate-function-machine.ts`
 - **Current schema:** Single object with `rule`, `showRule: boolean`, `inputQueue[]`, `ruleComplexity: 'oneStep' | 'twoStep' | 'expression'`, optional `chainedMachines[]`
 - **Current structure:** Single visualization — one function machine with input/output queue
 - **Existing differentiation:** `ruleComplexity` is config metadata, not a challenge type. `showRule` toggles visibility but isn't an enum.
@@ -564,7 +564,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `create_rule` | 6.5 | 1.0 | 0 | 5 | `['create_rule']` | Write rule for given I/O pairs |
 
 #### 32. MeasurementTools — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-measurement-tools.ts`
+- **File:** `generate-measurement-tools.ts`
 - **Current schema:** Single object with `shapes[]` array (each shape has `type: 'rectangle' | 'square'` and `widthInches`)
 - **Current structure:** Single visualization — 3-5 shapes measured on one ruler
 - **Existing differentiation:** Shape `type` is visual variety, not challenge type
@@ -578,7 +578,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `convert` | 5.0 | 1.4 | 0 | 4 | `['convert']` | Convert between units |
 
 #### 33. FactorTree — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-factor-tree.ts`
+- **File:** `generate-factor-tree.ts`
 - **Current schema:** Single object with `rootValue`, `highlightPrimes: boolean`, `showExponentForm: boolean`, `guidedMode: boolean`
 - **Current structure:** Single visualization — one composite number to factor interactively
 - **Existing differentiation:** `guidedMode` flag only
@@ -592,7 +592,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `lcm` | 6.5 | 1.2 | 0 | 5 | `['lcm']` | Find LCM via prime factorization |
 
 #### 34. CoordinateGraph — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-coordinate-graph.ts`
+- **File:** `generate-coordinate-graph.ts`
 - **Current schema:** Single object with `plotMode: 'points' | 'freehand' | 'equation'`, `equations[]`, `points[]`, `lines[]`, `regions[]`
 - **Current structure:** Single visualization — one graph with static equations/points/lines
 - **Existing differentiation:** `plotMode` is interaction style, not challenge type
@@ -606,7 +606,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `identify_equation` | 6.5 | 1.2 | 0 | 5 | `['identify_equation']` | Write equation from graph |
 
 #### 35. SlopeTriangle — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-slope-triangle.ts`
+- **File:** `generate-slope-triangle.ts`
 - **Current schema:** Single object with `attachedLine` (equation), `triangles[]` (configuration for each triangle)
 - **Current structure:** Single visualization — one line with 1-3 pre-positioned slope triangles
 - **Existing differentiation:** Triangles are size/position variants of same task
@@ -619,7 +619,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `draw_triangle` | 6.5 | 1.4 | 0 | 5 | `['draw_triangle']` | Construct triangle on given line |
 
 #### 36. SystemsEquations — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-systems-equations.ts`
+- **File:** `generate-systems-equations.ts`
 - **Current schema:** Single object with `equations[]`, `solutionMethod: 'graphing' | 'substitution' | 'elimination'`, `systemType: 'one-solution' | 'no-solution' | 'infinite-solutions'`, `algebraicSteps[]`
 - **Current structure:** Single visualization — one system with graph + algebraic steps
 - **Existing differentiation:** `solutionMethod` is config, `systemType` is classification metadata
@@ -632,7 +632,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `elimination` | 6.5 | 1.2 | 0 | 5 | `['elimination']` | Solve via elimination method |
 
 #### 37. Matrix — Pattern A (ADAPT)
-- **File:** `gemini-matrix.ts`
+- **File:** `generate-matrix.ts`
 - **Current schema:** Single object with `values[][]`, optional `secondMatrix`, `operationType: 'determinant' | 'inverse' | 'transpose' | 'add' | 'subtract' | 'multiply'`
 - **Current structure:** Single visualization — one matrix (or pair) with operation visualization
 - **Existing differentiation:** `operationType` enum already encodes meaningful difficulty progression
@@ -646,7 +646,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `determinant_inverse` | 6.5 | 1.2 | 0 | 5 | `['determinant', 'inverse']` | Advanced operations |
 
 #### 38. DotPlot — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-dot-plot.ts`
+- **File:** `generate-dot-plot.ts`
 - **Current schema:** Single object with `dataPoints[]`, optional `secondaryDataPoints[]`, `stackStyle: 'dots' | 'x' | 'icons'`, `showStatistics: boolean`, `editable: boolean`
 - **Current structure:** Single visualization — one dot plot with optional comparison dataset
 - **Existing differentiation:** `stackStyle` is visual, `showStatistics` is feature toggle
@@ -659,7 +659,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `compare_sets` | 5.0 | 1.2 | 0 | 4 | `['compare_sets']` | Compare two datasets |
 
 #### 39. Histogram — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-histogram.ts`
+- **File:** `generate-histogram.ts`
 - **Current schema:** Single object with `data[]`, `binWidth`, `binStart`, `showFrequency: boolean`, `showCurve: boolean`, `editable: boolean`
 - **Current structure:** Single visualization — one histogram with optional curve overlay
 - **Existing differentiation:** Feature toggles only
@@ -672,7 +672,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `analyze` | 5.0 | 1.2 | 0 | 4 | `['analyze']` | Analyze outliers, tail behavior |
 
 #### 40. DoubleNumberLine — Pattern B (PHASE-CONVERT)
-- **File:** `gemini-double-number-line.ts`
+- **File:** `generate-double-number-line.ts`
 - **Current schema:** Single object with `givenPoints[]`, `targetPoints[]`, `unitRateInput`, `unitRateOutput`
 - **Current structure:** Already 3-phase (Phase 1: unit rate discovery → Phase 2: practice scaling → Phase 3: apply to remaining points). Phases implicit via `targetPoints` labels.
 - **Existing differentiation:** Implicit phase progression via point ordering — closest to eval-ready in this tier
@@ -685,7 +685,7 @@ Each entry below includes the audit findings and proposed eval modes.
 | `unit_rate` | 5.0 | 1.4 | 0 | 4 | `['unit_rate']` | Reduce to unit rate |
 
 #### 41. TwoWayTable — Pattern C (SINGLE-VIZ)
-- **File:** `gemini-two-way-table.ts`
+- **File:** `generate-two-way-table.ts`
 - **Current schema:** Single object with `frequencies[][]`, `rowCategories[]`, `columnCategories[]`, `displayMode: 'table' | 'venn' | 'both'`, `showTotals: boolean`, `showProbabilities: boolean`
 - **Current structure:** Single visualization — one table with optional Venn diagram view
 - **Existing differentiation:** `displayMode` and feature toggles only

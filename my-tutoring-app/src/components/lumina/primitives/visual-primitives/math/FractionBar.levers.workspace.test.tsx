@@ -28,7 +28,7 @@ afterEach(() => { cleanup(); restoreRuntimeTimers(); });
 
 type Step = Exclude<FractionBarChallengeType, 'build_equal' | 'compare'>;
 const range = (lo: number, hi: number) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
-/** Every fraction the generator can make per mode (`gemini-fraction-bar.ts` *Operands). */
+/** Every fraction the generator can make per mode (`generate-fraction-bar.ts` *Operands). */
 const WINDOWS: Record<Step, Array<[number, number]>> = {
   identify: [2, 3, 4, 6, 8].map(d => [1, d]),
   build: range(3, 6).flatMap(d => range(2, d - 1).map(n => [n, d] as [number, number])),

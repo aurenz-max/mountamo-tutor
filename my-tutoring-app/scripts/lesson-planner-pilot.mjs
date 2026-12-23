@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join, relative, isAbsolute } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -17,13 +18,13 @@ for (let i = 0; i < args.length; i++) {
   else if (['--fixture', '--model', '--out', '--representation', '--pipeline', '--catalog', '--discovery'].includes(arg) && args[i + 1] && !args[i + 1].startsWith('--')) options[arg.slice(2)] = args[++i];
   else throw new Error(`Unknown or incomplete argument: ${arg}`);
 }
-if (!existsSync(join(root, 'src/components/lumina/service/geminiClient.ts'))) throw new Error('Run from my-tutoring-app');
+if (!existsSync(join(root, 'src/components/lumina/service/aiClient.ts'))) throw new Error('Run from my-tutoring-app');
 const fixturePath = resolve(root, options.fixture ?? 'qa/lesson-planner/fixtures/direct-attribute-comparison.json');
 const out = resolve(root, options.out ?? 'qa/lesson-planner/runs');
 const rel = relative(root, out);
 if (rel === '..' || rel.startsWith(`..\\`) || rel.startsWith('../') || isAbsolute(rel)) throw new Error('Output must stay within my-tutoring-app');
 const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
-const model = options.model ?? 'gemini-flash-latest';
+const model = options.model ?? 'smart';
 const representation = options.representation ?? 'descriptions';
 const pipeline = options.pipeline ?? 'single';
 const discovery = options.discovery ?? 'lexical';
@@ -34,11 +35,11 @@ if (options.catalog && !['fixture', 'all'].includes(options.catalog)) throw new 
 if (!['descriptions', 'mode-cards'].includes(representation)) throw new Error('Representation must be descriptions or mode-cards');
 
 // Same environment-key convention as scripts/lesson-coverage.mjs. Never persist env contents.
-if (!process.env.GEMINI_API_KEY && existsSync(join(root, '.env.local'))) {
-  const m = readFileSync(join(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY && existsSync(join(root, '.env.local'))) {
+  const m = readFileSync(join(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!options.dryRun && !process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing; use --dry-run to inspect inputs offline');
+if (!options.dryRun && !process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY missing; use --dry-run to inspect inputs offline');
 
 // Use the same Vite SSR mechanism as lesson-coverage, without starting a web server.
 const vite = await import('vite');
@@ -53,7 +54,7 @@ try {
   const effectiveFixture = options.catalog === 'all' ? { ...fixture, candidateGroups: [], candidateIds: UNIVERSAL_CATALOG.map(c => c.id), candidateSource: 'Entire live universal catalog; no candidate filtering before staged retrieval' } : fixture;
   const input = buildInput(effectiveFixture, UNIVERSAL_CATALOG, { core: CORE_CATALOG, assessment: ASSESSMENT_CATALOG });
   if (['topic', 'objective'].includes(pipeline)) input.generalPurposeCandidateIds = [...CORE_CATALOG, ...ASSESSMENT_CATALOG].map(c => c.id);
-  const semantic = discovery === 'semantic' ? await prepareSemanticDiscovery(input, (await runner.import('/src/components/lumina/service/geminiClient.ts')).ai, join(root, 'qa/lesson-planner/discovery-cache')) : null;
+  const semantic = discovery === 'semantic' ? await prepareSemanticDiscovery(input, (await runner.import('/src/components/lumina/service/aiClient.ts')).ai, join(root, 'qa/lesson-planner/discovery-cache')) : null;
   const neighborhood = pipeline === 'topic' ? topicNeighborhood(input, 10, semantic) : pipeline === 'objective' ? objectiveNeighborhood(input, 10, semantic) : null;
   const planInput = pipeline === 'objective' ? { ...input, candidates: neighborhood.candidates } : input;
   const presentation = pipeline === 'single' ? buildPresentation(input, representation) : null;
@@ -79,7 +80,7 @@ try {
   const persist = () => writeFileSync(jsonPath, JSON.stringify(record, null, 2) + '\n');
   persist();
   if (!options.dryRun) {
-    const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+    const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
     const start = performance.now();
     const call = async (name, contents, schema) => {
       const stage = { name, prompt: contents, promptChars: contents.length, promptHash: hash(contents), schema, startedAt: new Date().toISOString() };
@@ -124,7 +125,7 @@ try {
       record.latencyMs = Math.round(performance.now() - start);
       record.status = 'error';
       // Redact the credential even if a transport error embeds its request URL.
-      record.error = String(error?.message ?? error).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+      record.error = String(error?.message ?? error).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
     }
     persist();
     writeFileSync(join(out, `${stem}.md`), renderReview(record));
@@ -136,7 +137,7 @@ try {
   const message = String(error?.message ?? error);
   const failure = { status: 'error', pipeline, discovery, model, input: fixture, stages: [],
     createdAt: new Date().toISOString(), phase: 'setup-or-discovery',
-    error: process.env.GEMINI_API_KEY ? message.replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]') : message };
+    error: process.env.OPENAI_API_KEY ? message.replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]') : message };
   mkdirSync(out, { recursive: true });
   const path = join(out, `discovery-error-${randomUUID()}.json`);
   writeFileSync(path, JSON.stringify(failure, null, 2) + '\n');

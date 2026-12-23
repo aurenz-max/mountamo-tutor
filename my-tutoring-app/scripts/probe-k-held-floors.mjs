@@ -14,14 +14,15 @@
 // rather than against the catalog prose.
 //
 //   node scripts/probe-k-held-floors.mjs [out.json] [--draws=2]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const args = process.argv.slice(2);
 const output = resolve(
@@ -75,9 +76,9 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateNumberBond } = await runner.import(`${base}service/math/gemini-number-bond.ts`);
-  const { generateAnalogClock } = await runner.import(`${base}service/math/gemini-analog-clock.ts`);
-  const { generateTimeSequencer } = await runner.import(`${base}service/math/gemini-time-sequencer.ts`);
+  const { generateNumberBond } = await runner.import(`${base}service/math/generate-number-bond.ts`);
+  const { generateAnalogClock } = await runner.import(`${base}service/math/generate-analog-clock.ts`);
+  const { generateTimeSequencer } = await runner.import(`${base}service/math/generate-time-sequencer.ts`);
   const { buildBondItems, itemCue } = await runner.import(`${base}primitives/visual-primitives/math/numberBondScript.ts`);
 
   const GENERATORS = {

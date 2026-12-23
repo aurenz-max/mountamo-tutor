@@ -3,7 +3,7 @@
 /**
  * Mission Planner (rebuilt 2026-10-16 under the 10-15 ruling and the 10-16 ruling for this primitive). The old planner
  * was a four-step wizard that always passed, with a "Best!" badge on the right launch window, window descriptions that
- * stated the answer, a supply table that ticked "enough" and travel times from Gemini.
+ * stated the answer, a supply table that ticked "enough" and travel times from the model.
  *
  * Grades 2-5, graded, one code-keyed choice per eval mode (`missionWorkspace.ts`):
  * - farther_closer: say or tap the place farthest (or closest) from Earth; no map until the answer.

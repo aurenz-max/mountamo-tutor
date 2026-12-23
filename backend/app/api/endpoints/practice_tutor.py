@@ -6,9 +6,8 @@ import logging
 from typing import Dict, Any, Optional, List
 import traceback
 
-from google import genai
-from google.genai import types
-from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
+from ...services import ai_types as types
+from ...services.ai_types import LiveConnectConfig, Content
 
 from ...core.config import settings
 from ...services.openai_live import open_live
@@ -24,55 +23,21 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Create separate logger for Gemini interactions
-gemini_logger = logging.getLogger('gemini_practice_tutor')
-gemini_logger.setLevel(logging.INFO)
+# Create separate logger for AI interactions
+ai_logger = logging.getLogger('ai_practice_tutor')
+ai_logger.setLevel(logging.INFO)
 
 # Suppress verbose logging
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)
 
-# Gemini configuration
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1beta"},
-)
-
-DEFAULT_VOICE = "Leda"
-MODEL = "gemini-2.5-flash-native-audio-preview-09-2025"
 
 # Audio constants
 FORMAT = "audio/pcm"
 SEND_SAMPLE_RATE = 16000
 RECEIVE_SAMPLE_RATE = 24000
 CHANNELS = 1
-
-# Define the send_answer_feedback tool for Gemini Live
-send_answer_feedback_tool = types.Tool(
-    function_declarations=[
-        types.FunctionDeclaration(
-            name='send_answer_feedback',
-            description="Sends a notification to the user interface about the correctness of their answer. Use this tool ONLY when you have evaluated the user's spoken response and determined if it is correct or incorrect.",
-            parameters=types.Schema(
-                type=types.Type.OBJECT,
-                properties={
-                    'is_correct': types.Schema(
-                        type=types.Type.BOOLEAN,
-                        description="True if the answer is correct, false otherwise"
-                    ),
-                    'feedback_message': types.Schema(
-                        type=types.Type.STRING,
-                        description="A brief, encouraging message for the student (e.g., 'Great job!', 'That's it!')"
-                    )
-                },
-                required=['is_correct']
-            )
-        )
-    ]
-)
 
 # Router setup
 router = APIRouter()
@@ -279,7 +244,7 @@ async def practice_tutor_session(websocket: WebSocket):
     await websocket.accept()
     logger.info("🎯 Practice Tutor WebSocket connection accepted")
     
-    gemini_session = None
+    ai_session = None
     user_context = None
     
     try:
@@ -345,33 +310,20 @@ async def practice_tutor_session(websocket: WebSocket):
         system_instruction = await build_topic_tutor_instruction(topic_context, live_problem)
         logger.info(f"📋 System instruction built for {topic_context.get('subject', 'unknown')} - {topic_context.get('skill_description', 'unknown skill')}")
 
-        # Step 3: Configure Gemini session
-        speech_config = SpeechConfig(
-            voice_config=VoiceConfig(
-                prebuilt_voice_config=PrebuiltVoiceConfig(voice_name=DEFAULT_VOICE)
-            )
-        )
+        # Step 3: Configure AI session
         
         # Fixed: Use only AUDIO response modality with complete configuration
         config = LiveConnectConfig(
-            response_modalities=["AUDIO"],
-            speech_config=speech_config,
-            realtime_input_config=types.RealtimeInputConfig(turn_coverage="TURN_INCLUDES_ALL_INPUT"),
-            context_window_compression=types.ContextWindowCompressionConfig(
-                trigger_tokens=25600,
-                sliding_window=types.SlidingWindow(target_tokens=12800),
-            ),
             system_instruction=Content(parts=[{"text": system_instruction}]),
-            #tools=[send_answer_feedback_tool]
         )
 
-        logger.info("🎤 Starting Gemini Live session with tool calling enabled for practice tutoring...")
+        logger.info("🎤 Starting Live voice session with tool calling enabled for practice tutoring...")
         
-        logger.info("🔄 About to create Gemini Live session...")
+        logger.info("🔄 About to create Live voice session...")
         
-        async with open_live(client, MODEL, config, decoded_token) as session:
-            gemini_session = session
-            logger.info("✅ Gemini Live session connected successfully")
+        async with open_live(config, decoded_token) as session:
+            ai_session = session
+            logger.info("✅ Live voice session connected successfully")
             
             # Send initial success message to client (non-blocking)
             asyncio.create_task(websocket.send_json({
@@ -476,7 +428,7 @@ async def practice_tutor_session(websocket: WebSocket):
                             options = problem_data.get("options", [])
                             
                             # Build dynamic turn-based instruction
-                            prompt_for_gemini = f"""The student has moved to a new problem. Your first and only task right now is to read the following problem aloud clearly. After reading it, wait for the student to respond or ask for help. Do not solve it or provide any guidance yet.
+                            prompt_for_ai = f"""The student has moved to a new problem. Your first and only task right now is to read the following problem aloud clearly. After reading it, wait for the student to respond or ask for help. Do not solve it or provide any guidance yet.
 
 Problem: "{problem_text}" """
                             
@@ -487,10 +439,10 @@ Problem: "{problem_text}" """
                                 else:
                                     # Simple array format
                                     options_text = ". ".join([f"Option {chr(65+i)}: {opt}" for i, opt in enumerate(options)])
-                                prompt_for_gemini += f"The available options are: {options_text}"
+                                prompt_for_ai += f"The available options are: {options_text}"
                             
-                            # Send instruction to Gemini
-                            await text_queue.put(prompt_for_gemini)
+                            # Send instruction to the model
+                            await text_queue.put(prompt_for_ai)
                             
                         elif message_type == "text":
                             # Handle regular text interaction
@@ -528,7 +480,7 @@ Problem: "{problem_text}" """
                             audio_data = message.get("data") or message.get("audio_data")
                             if audio_data:
                                 await audio_queue.put(audio_data)
-                                logger.debug(f"📨 Queued audio data for Gemini ({len(audio_data)} bytes base64)")
+                                logger.debug(f"📨 Queued audio data for the model ({len(audio_data)} bytes base64)")
                                 
                 except WebSocketDisconnect:
                     logger.info("🔌 Client disconnected")
@@ -536,23 +488,23 @@ Problem: "{problem_text}" """
                     logger.error(f"❌ Error in client message handler: {e}")
                     await websocket.close(code=1011, reason="Internal server error")
 
-            async def handle_text_to_gemini():
-                """Send text messages to Gemini"""
+            async def handle_text_to_ai():
+                """Send text messages to the model"""
                 try:
                     while True:
                         text = await text_queue.get()
-                        logger.info(f"📤 Sending text to Gemini: {text[:100]}...")
+                        logger.info(f"📤 Sending text to the model: {text[:100]}...")
                         await session.send(input=text, end_of_turn=True)
                 except Exception as e:
-                    logger.error(f"❌ Error sending text to Gemini: {e}")
+                    logger.error(f"❌ Error sending text to the model: {e}")
 
-            async def handle_audio_to_gemini():
-                """Send audio data to Gemini"""
+            async def handle_audio_to_ai():
+                """Send audio data to the model"""
                 try:
                     while True:
                         audio_data = await audio_queue.get()
                         # ✅ CORRECT WAY: Send base64 string directly with MIME type
-                        # Gemini's v1 SDK expects the base64 string, NOT decoded bytes
+                        # The model's v1 SDK expects the base64 string, NOT decoded bytes
                         await session.send(
                             input={
                                 "data": audio_data,
@@ -560,12 +512,12 @@ Problem: "{problem_text}" """
                             },
                             end_of_turn=False  # Keep turn open for streaming
                         )
-                        logger.debug(f"📤 Sent audio chunk to Gemini ({len(audio_data)} bytes base64)")
+                        logger.debug(f"📤 Sent audio chunk to the model ({len(audio_data)} bytes base64)")
                 except Exception as e:
-                    logger.error(f"❌ Error sending audio to Gemini: {e}")
+                    logger.error(f"❌ Error sending audio to the model: {e}")
 
-            async def handle_gemini_responses():
-                """Handle responses from Gemini and send to client"""
+            async def handle_ai_responses():
+                """Handle responses from the model and send to client"""
                 try:
                     # Keep the session alive by continuously listening for turns
                     while True:
@@ -580,44 +532,9 @@ Problem: "{problem_text}" """
 
                                     if hasattr(model_turn, 'parts') and model_turn.parts:
                                         for part in model_turn.parts:
-                                            # Handle tool calls
-                                            if hasattr(part, 'tool_call') and part.tool_call:
-                                                tool_call = part.tool_call
-                                                function_name = tool_call.name
-                                                args = tool_call.args
-
-                                                gemini_logger.info(f"🛠️ Received tool call: {function_name} with args: {args}")
-
-                                                if function_name == 'send_answer_feedback':
-                                                    # This is where you execute your tool's logic
-                                                    is_correct = args.get('is_correct', False)
-                                                    message = args.get('feedback_message', 'Correct!' if is_correct else 'Try again.')
-
-                                                    # 1. Send feedback to the frontend client
-                                                    await websocket.send_json({
-                                                        "type": "answer_feedback",
-                                                        "payload": {
-                                                            "is_correct": is_correct,
-                                                            "message": message
-                                                        }
-                                                    })
-                                                    logger.info(f"✅ Sent answer_feedback to frontend: is_correct={is_correct}")
-
-                                                    # 2. Send the result back to Gemini
-                                                    tool_response = types.ToolCallResult(
-                                                        name=function_name,
-                                                        output=json.dumps({"status": "success", "message_sent": message})
-                                                    )
-                                                    await session.send(input=tool_response)
-                                                    logger.info("✅ Sent tool execution result back to Gemini.")
-
-                                                    # 🔥 THIS IS THE MISSING LINE THAT FIXES EVERYTHING
-                                                    await session.send(input="Continue please", end_of_turn=True)
-                                                    logger.info("🔥 Sent explicit 'Continue please' nudge after tool response")
-
                                             # Handle text parts
-                                            elif hasattr(part, 'text') and part.text:
-                                                gemini_logger.info(f"📥 Received text from Gemini: {part.text[:100]}...")
+                                            if hasattr(part, 'text') and part.text:
+                                                ai_logger.info(f"📥 Received text from the model: {part.text[:100]}...")
                                                 clean_text = part.text.strip()
                                                 if clean_text:
                                                     logger.info(f"🎯 AI speaking: {clean_text}")
@@ -673,18 +590,18 @@ Problem: "{problem_text}" """
                                     asyncio.create_task(websocket.send_json({"type": "ai_turn_end"}))
 
                 except WebSocketDisconnect:
-                    logger.info("🔌 WebSocket disconnected while receiving from Gemini.")
+                    logger.info("🔌 WebSocket disconnected while receiving from the model.")
                 except asyncio.CancelledError:
-                    logger.info("🚫 Gemini response handler task was cancelled.")
+                    logger.info("🚫 AI response handler task was cancelled.")
                 except Exception as e:
-                    logger.error(f"❌ Error handling Gemini responses: {e}")
+                    logger.error(f"❌ Error handling AI responses: {e}")
                     logger.error(f"❌ Full traceback: {traceback.format_exc()}")
 
             # Start all communication tasks
             tasks.append(asyncio.create_task(handle_client_messages()))
-            tasks.append(asyncio.create_task(handle_text_to_gemini()))
-            tasks.append(asyncio.create_task(handle_audio_to_gemini()))
-            tasks.append(asyncio.create_task(handle_gemini_responses()))
+            tasks.append(asyncio.create_task(handle_text_to_ai()))
+            tasks.append(asyncio.create_task(handle_audio_to_ai()))
+            tasks.append(asyncio.create_task(handle_ai_responses()))
             
             logger.info("🚀 All practice tutor communication tasks started")
 
@@ -693,7 +610,7 @@ Problem: "{problem_text}" """
                 "Start the session by greeting the student warmly and letting them "
                 "know you're ready to help with their practice problems."
             )
-            logger.info("✅ Initial greeting prompt sent to Gemini session")
+            logger.info("✅ Initial greeting prompt sent to AI session")
             
             # Wait for any task to complete (usually means an error or disconnect)
             done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -723,10 +640,10 @@ Problem: "{problem_text}" """
         except:
             pass
     finally:
-        if gemini_session:
+        if ai_session:
             try:
-                await gemini_session.end()
-                logger.info("🔚 Gemini session ended")
+                await ai_session.end()
+                logger.info("🔚 AI session ended")
             except:
                 pass
         logger.info("🔚 Practice tutor session cleanup completed")

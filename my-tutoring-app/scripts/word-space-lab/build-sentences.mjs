@@ -1,6 +1,6 @@
 // Draft the di-sentence-reading sentence bank once, at build time (service/wordSpace/sentenceBank.json).
 //
-// For each scope a K-1 sentence lesson names (letter groups 1-4, each short vowel, mixed CVC, sight words), Gemini
+// For each scope a K-1 sentence lesson names (letter groups 1-4, each short vowel, mixed CVC, sight words), the model
 // is given the only words the scope lets a sentence use (the word library's decodable words, the scope's tricky
 // words, decodable names) and asked for sentences at three lengths. Code then keeps a sentence only when
 // `sentenceFits` accepts it for that scope, the same check the runtime space runs. Nothing is drafted while a
@@ -8,14 +8,15 @@
 //
 //   node scripts/word-space-lab/build-sentences.mjs --run [--per 24] [--match "Short"] [--prune] [--judge]
 //   --prune re-checks the bank against today's rules only; --judge runs the sense check on every sentence not yet judged.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 const PER = Number(process.argv[process.argv.indexOf('--per') + 1]) || 24;
 const MATCH = process.argv.includes('--match') ? process.argv[process.argv.indexOf('--match') + 1] : null;
@@ -54,8 +55,7 @@ try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { sentenceFits, scopeVocabulary } = await loader.import('/src/components/lumina/service/wordSpace/sentenceSpaces.ts');
   const { scopeFromObjective } = await loader.import('/src/components/lumina/service/wordSpace/scope.ts');
-  const { GoogleGenAI } = await import('@google/genai');
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const { ai } = await import('../lib/ai.mjs');
   const previous = JSON.parse(readFileSync(OUT, 'utf8'));
   // A sentence stays only while it still fits the scope it was drafted for (the rule may have tightened since).
   const scopeOf = new Map(SCOPES.map(([mode, grade, objective]) => [objective, [mode, grade, scopeFromObjective([objective])]]));
@@ -88,7 +88,7 @@ try {
         'Return JSON: {"verdicts": [{"i": 0, "keep": true, "why": ""}]} with one entry per sentence; "why" says what is wrong when keep is false.',
       ].join(NEWLINE);
       try {
-        const res = await ai.models.generateContent({ model: 'gemini-flash-latest', contents: prompt, config: { responseMimeType: 'application/json', temperature: 0 } });
+        const res = await ai.models.generateContent({ model: 'smart', contents: prompt, config: { responseMimeType: 'application/json', temperature: 0 } });
         for (const v of JSON.parse(res.text).verdicts ?? []) if (batch[v.i] !== undefined) verdicts.set(batch[v.i], v);
       } catch (e) { console.log(`  JUDGE ERROR: ${e.message}`); }
     }
@@ -131,7 +131,7 @@ Each sentence is a complete, sensible sentence a five-year-old would understand:
 Return JSON: {"sentences": ["..."]}`;
     let drafted = [];
     try {
-      const res = await ai.models.generateContent({ model: 'gemini-flash-latest', contents: prompt, config: { responseMimeType: 'application/json', temperature: 1 } });
+      const res = await ai.models.generateContent({ model: 'smart', contents: prompt, config: { responseMimeType: 'application/json', temperature: 1 } });
       drafted = JSON.parse(res.text).sentences ?? [];
     } catch (e) { console.log(`  ERROR ${objective}: ${e.message}`); }
     const fit = drafted.map((t) => String(t).trim()).filter((t) => sentenceFits(t, mode, grade, parsed) && !unkind(t));

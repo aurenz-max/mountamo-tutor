@@ -10,7 +10,7 @@ from .rubrics import (
     StructuralResult,
     HeuristicReport,
     VisualCoherence,
-    GeminiJudgment,
+    AIJudgment,
     EvaluationReport
 )
 
@@ -18,6 +18,6 @@ __all__ = [
     "StructuralResult",
     "HeuristicReport",
     "VisualCoherence",
-    "GeminiJudgment",
+    "AIJudgment",
     "EvaluationReport"
 ]

@@ -10,6 +10,7 @@
  * (`<PipDock />`, `<PipWorkspace>`).
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
@@ -92,7 +93,7 @@ const useProgress = useWorkspaceProgressFor('figurative-language-finder');
 const assignment = figurativeLanguageFinderBoss.assignment!;
 
 async function askJudge(body: WordBuildJudgeRequest): Promise<WordBuildVerdict> {
-  const res = await fetch('/api/lumina', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const res = await checkFetch({ method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeWordBuild', params: body }) });
   if (!res.ok) throw new Error(`Judge failed: ${res.status}`);
   return res.json() as Promise<WordBuildVerdict>;
@@ -161,7 +162,7 @@ function FigurativeLanguageFinderSurface({ data, className, runtimePlanItemId }:
       const v = await askJudge(body);
       return opened === openCount.current ? v : null;
     } catch {
-      if (opened === openCount.current) { setPhase('working'); setNotice('The checker could not look just now. Press "I\'m done!" again.'); }
+      if (opened === openCount.current) { setPhase('working'); setNotice(checkNotice('The checker could not look just now. Press "I\'m done!" again.')); }
       return null;
     }
   };

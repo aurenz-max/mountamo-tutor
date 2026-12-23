@@ -24,7 +24,7 @@ const int = (r: () => number, lo: number, hi: number) => lo + Math.floor(r() * (
 const matrix = (r: () => number, rows: number, cols: number, lo: number, hi: number) =>
   Array.from({ length: rows }, () => Array.from({ length: cols }, () => int(r, lo, hi)));
 
-/** Items of a type as the generator draws them: every band's range and every tier's shape (gemini-matrix.ts). */
+/** Items of a type as the generator draws them: every band's range and every tier's shape (generate-matrix.ts). */
 function items(type: MatrixChallengeType, n = 60): MatrixDisplayChallenge[] {
   const r = rng(type.length * 7919 + 13), out: MatrixDisplayChallenge[] = [];
   const ranges: Array<[number, number]> = [[1, 9], [-9, 9], [-10, 10], [-12, 12]];

@@ -1,6 +1,6 @@
 // Delivery replay: the production catalog branch (generateComponentContent → generateWithLearningObservations
 // → verified delivery packet → planner → generator) with a packet signed under a throwaway key. No Firebase
-// user, no Firestore writes, no running backend, no stub server: the packet is the credential. Real Gemini for
+// user, no Firestore writes, no running backend, no stub server: the packet is the credential. Real AI for
 // the planner and generator.
 //
 //   node scripts/misconception-harness/replay-delivery.mjs <case.json> [--draws N] [--key HEX] [--out report.json]
@@ -35,7 +35,7 @@ const server = await vite.createServer({ configFile: false, root: ROOT, logLevel
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   resolve: { alias: { '@': resolve(ROOT, 'src'), 'server-only': resolve(ROOT, 'vitest.stubs/server-only.ts') } } });
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-const { generateComponentContent } = await runner.import('/src/components/lumina/service/geminiService.ts');
+const { generateComponentContent } = await runner.import('/src/components/lumina/service/lessonService.ts');
 const { withGenerationRequest } = await runner.import('/src/components/lumina/service/generation/generationRequest.ts');
 const { signLearningObservations, openLearningObservations, scopedObservations } = await runner.import('/src/components/lumina/service/generation/learningObservationPacket.ts');
 

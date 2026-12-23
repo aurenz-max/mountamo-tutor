@@ -27,7 +27,7 @@ async def test_ai_recommendations():
     load_dotenv(env_path)
     
     # Check required environment variables
-    required_vars = ['GEMINI_API_KEY', 'GCP_PROJECT_ID']
+    required_vars = ['OPENAI_API_KEY', 'GCP_PROJECT_ID']
     missing_vars = [var for var in required_vars if not os.getenv(var)]
     
     if missing_vars:

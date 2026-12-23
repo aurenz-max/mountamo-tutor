@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { multDivItems, pickMultDiv } from '../itemSpace/multDivFacts';
 import { TIER_BANDS } from '../itemSpace';
-import { FACT_BAND } from './gemini-multiplication-explorer';
+import { FACT_BAND } from './generate-multiplication-explorer';
 import { itemAsFact, pickSpaceFacts } from './multiplicationExplorerItemSpace';
 
 const pick = (opts: Partial<Parameters<typeof pickSpaceFacts>[0]> & { band: [number, number] }) =>

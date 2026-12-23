@@ -691,24 +691,24 @@ New directory: `service/literacy/` with individual generator files. New `literac
 
 | # | Primitive | Component File | Generator File |
 |---|-----------|---------------|---------------|
-| 1 | `phonics-blender` | `primitives/visual-primitives/literacy/PhonicsBlender.tsx` | `service/literacy/gemini-phonics-blender.ts` |
-| 2 | `decodable-reader` | `primitives/visual-primitives/literacy/DecodableReader.tsx` | `service/literacy/gemini-decodable-reader.ts` |
-| 3 | `story-map` | `primitives/visual-primitives/literacy/StoryMap.tsx` | `service/literacy/gemini-story-map.ts` |
-| 4 | `character-web` | `primitives/visual-primitives/literacy/CharacterWeb.tsx` | `service/literacy/gemini-character-web.ts` |
-| 5 | `poetry-lab` | `primitives/visual-primitives/literacy/PoetryLab.tsx` | `service/literacy/gemini-poetry-lab.ts` |
-| 6 | `genre-explorer` | `primitives/visual-primitives/literacy/GenreExplorer.tsx` | `service/literacy/gemini-genre-explorer.ts` |
-| 7 | `text-structure-analyzer` | `primitives/visual-primitives/literacy/TextStructureAnalyzer.tsx` | `service/literacy/gemini-text-structure-analyzer.ts` |
-| 8 | `evidence-finder` | `primitives/visual-primitives/literacy/EvidenceFinder.tsx` | `service/literacy/gemini-evidence-finder.ts` |
-| 9 | `paragraph-architect` | `primitives/visual-primitives/literacy/ParagraphArchitect.tsx` | `service/literacy/gemini-paragraph-architect.ts` |
-| 10 | `story-planner` | `primitives/visual-primitives/literacy/StoryPlanner.tsx` | `service/literacy/gemini-story-planner.ts` |
-| 11 | `opinion-builder` | `primitives/visual-primitives/literacy/OpinionBuilder.tsx` | `service/literacy/gemini-opinion-builder.ts` |
-| 12 | `revision-workshop` | `primitives/visual-primitives/literacy/RevisionWorkshop.tsx` | `service/literacy/gemini-revision-workshop.ts` |
+| 1 | `phonics-blender` | `primitives/visual-primitives/literacy/PhonicsBlender.tsx` | `service/literacy/generate-phonics-blender.ts` |
+| 2 | `decodable-reader` | `primitives/visual-primitives/literacy/DecodableReader.tsx` | `service/literacy/generate-decodable-reader.ts` |
+| 3 | `story-map` | `primitives/visual-primitives/literacy/StoryMap.tsx` | `service/literacy/generate-story-map.ts` |
+| 4 | `character-web` | `primitives/visual-primitives/literacy/CharacterWeb.tsx` | `service/literacy/generate-character-web.ts` |
+| 5 | `poetry-lab` | `primitives/visual-primitives/literacy/PoetryLab.tsx` | `service/literacy/generate-poetry-lab.ts` |
+| 6 | `genre-explorer` | `primitives/visual-primitives/literacy/GenreExplorer.tsx` | `service/literacy/generate-genre-explorer.ts` |
+| 7 | `text-structure-analyzer` | `primitives/visual-primitives/literacy/TextStructureAnalyzer.tsx` | `service/literacy/generate-text-structure-analyzer.ts` |
+| 8 | `evidence-finder` | `primitives/visual-primitives/literacy/EvidenceFinder.tsx` | `service/literacy/generate-evidence-finder.ts` |
+| 9 | `paragraph-architect` | `primitives/visual-primitives/literacy/ParagraphArchitect.tsx` | `service/literacy/generate-paragraph-architect.ts` |
+| 10 | `story-planner` | `primitives/visual-primitives/literacy/StoryPlanner.tsx` | `service/literacy/generate-story-planner.ts` |
+| 11 | `opinion-builder` | `primitives/visual-primitives/literacy/OpinionBuilder.tsx` | `service/literacy/generate-opinion-builder.ts` |
+| 12 | `revision-workshop` | `primitives/visual-primitives/literacy/RevisionWorkshop.tsx` | `service/literacy/generate-revision-workshop.ts` |
 | 13 | `listen-and-respond` | `primitives/visual-primitives/literacy/ListenAndRespond.tsx` | `service/literacy/gemini-listen-and-respond.ts` |
-| 14 | `read-aloud-studio` | `primitives/visual-primitives/literacy/ReadAloudStudio.tsx` | `service/literacy/gemini-read-aloud-studio.ts` |
-| 15 | `sentence-builder` | `primitives/visual-primitives/literacy/SentenceBuilder.tsx` | `service/literacy/gemini-sentence-builder.ts` |
-| 16 | `context-clues-detective` | `primitives/visual-primitives/literacy/ContextCluesDetective.tsx` | `service/literacy/gemini-context-clues-detective.ts` |
-| 17 | `figurative-language-finder` | `primitives/visual-primitives/literacy/FigurativeLanguageFinder.tsx` | `service/literacy/gemini-figurative-language-finder.ts` |
-| 18 | `spelling-pattern-explorer` | `primitives/visual-primitives/literacy/SpellingPatternExplorer.tsx` | `service/literacy/gemini-spelling-pattern-explorer.ts` |
+| 14 | `read-aloud-studio` | `primitives/visual-primitives/literacy/ReadAloudStudio.tsx` | `service/literacy/generate-read-aloud-studio.ts` |
+| 15 | `sentence-builder` | `primitives/visual-primitives/literacy/SentenceBuilder.tsx` | `service/literacy/generate-sentence-builder.ts` |
+| 16 | `context-clues-detective` | `primitives/visual-primitives/literacy/ContextCluesDetective.tsx` | `service/literacy/generate-context-clues-detective.ts` |
+| 17 | `figurative-language-finder` | `primitives/visual-primitives/literacy/FigurativeLanguageFinder.tsx` | `service/literacy/generate-figurative-language-finder.ts` |
+| 18 | `spelling-pattern-explorer` | `primitives/visual-primitives/literacy/SpellingPatternExplorer.tsx` | `service/literacy/generate-spelling-pattern-explorer.ts` |
 
 ### Shared Files (created once)
 

@@ -80,7 +80,7 @@ Three failure mechanisms to look for:
 ### Phase 0 — Locate and read the generator
 
 ```
-Generator:  src/components/lumina/service/<domain>/gemini-<name>.ts
+Generator:  src/components/lumina/service/<domain>/generate-<name>.ts
 Component:  src/components/lumina/primitives/visual-primitives/<domain>/<Name>.tsx
 Catalog:    src/components/lumina/service/manifest/catalog/<domain>.ts
 Registry:   src/components/lumina/service/registry/generators/<domain>Generators.ts
@@ -160,7 +160,7 @@ it adds ~1 flash-lite call per render, and that it only fires when the field is
 absent (no-op otherwise).
 
 The pattern (the number-line `resolveTopicNumberRange` is the reference
-implementation in `gemini-number-line.ts`):
+implementation in `generate-number-line.ts`):
 1. A tiny schema-constrained call (2–4 fields max — Flash Lite drops fields on big
    schemas, see SP-14) that reads `topic` + `intent` + `gradeLevel` and returns the
    structured value the code-picker needs (a `numberRange`, a `themeNoun`, etc.).
@@ -285,7 +285,7 @@ still a FIDELITY BUG.
 ### Grade fix (single tier — no resolver needed)
 
 Grade arrives already structured, so there is no Tier-2 micro-LLM step. The fix is
-the `ctx.grade` consumption pattern (reference: `gemini-poetry-lab.ts`):
+the `ctx.grade` consumption pattern (reference: `generate-poetry-lab.ts`):
 1. Replace the legacy string-match with: use `ctx.grade` when it's on the
    primitive's ladder; clamp above-ceiling numeric grades to the top rung; else
    band fallback (map 'kindergarten'/'preschool' → 'K' where the ladder has K,
@@ -320,10 +320,10 @@ same table shape (probe | grade | structural signals | verdict).
 | File | Purpose |
 |------|---------|
 | `src/app/api/lumina/eval-test/route.ts` | Test engine (forwards `topic`, `intent`, `difficulty`, `verb`, `grade`) |
-| `src/components/lumina/service/<domain>/gemini-*.ts` | The generator under test |
-| `src/components/lumina/service/math/gemini-number-line.ts` | Reference Tier-2 resolver (`resolveTopicNumberRange`) |
+| `src/components/lumina/service/<domain>/generate-*.ts` | The generator under test |
+| `src/components/lumina/service/math/generate-number-line.ts` | Reference Tier-2 resolver (`resolveTopicNumberRange`) |
 | `src/components/lumina/service/generation/resolveGenerationContext.ts` | `normalizeObjectiveGrade` — the ONLY grade-string parser (→ `ctx.grade`) |
-| `src/components/lumina/service/literacy/gemini-poetry-lab.ts` | Reference `ctx.grade` consumption + K rung (the grade-fix pattern) |
+| `src/components/lumina/service/literacy/generate-poetry-lab.ts` | Reference `ctx.grade` consumption + K rung (the grade-fix pattern) |
 | `src/components/lumina/service/**/scopeContext.ts` | `buildScopePromptSection` — shared scope binding (long-term Tier-2 home) |
 | `src/components/lumina/service/registry/generators/*Generators.ts` | Where `intent` is injected into `config` |
 | `my-tutoring-app/qa/topic-fidelity/` | Report output directory |

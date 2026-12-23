@@ -117,7 +117,7 @@ export interface BenchEvent {
    *  readout for whether open-mic (no echo gate) holds on this hardware. */
   duringTutorAudio?: boolean;
   /** Local voice start -> Live input transcription arrival ('learner' events).
-   *  The direct measurement of "did Gemini hear me, and how late". */
+   *  The direct measurement of "did the model hear me, and how late". */
   commitLagMs?: number | null;
   /** Transcript logged but excluded from judging (e.g. no local voice backed
    *  it — a phantom commit from noise, echo, or stale pre-run audio). */
@@ -142,7 +142,7 @@ export interface BenchSummary {
   tutorEvents: number;
   learnerEvents: number;
   judgeEvents: number;
-  /** Locally detected utterances. micEvents > learnerEvents ⇒ Gemini dropped attempts. */
+  /** Locally detected utterances. micEvents > learnerEvents ⇒ the model dropped attempts. */
   micEvents: number;
   /** Turns opened while tutor audio played. On a headset ≈ true barge-ins;
    *  on speakers, the excess over intentional interruptions ≈ echo leakage. */

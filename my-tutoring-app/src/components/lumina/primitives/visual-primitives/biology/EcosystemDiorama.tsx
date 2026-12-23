@@ -37,7 +37,7 @@ export type { EcosystemChallenge } from './ecosystemModel';
 export interface EcosystemDioramaData {
   title: string;
   description: string;
-  /** 4-6 items. REQUIRED. Every thing, record, plant, animal and result is chosen by code; Gemini supplies the words. */
+  /** 4-6 items. REQUIRED. Every thing, record, plant, animal and result is chosen by code; the model supplies the words. */
   challenges: EcosystemChallenge[];
   /** The session's task (one mode), or the last task of a mixed session; each item carries its own `type`. */
   challengeType: EcosystemTask;

@@ -22,7 +22,7 @@ pip install -r requirements.txt
 cp .env.example .env
 
 # Edit .env and add your Gemini API key
-# GEMINI_API_KEY=your_key_here
+# OPENAI_API_KEY=your_key_here
 ```
 
 ## Step 3: Start Your Backend
@@ -89,9 +89,9 @@ This will run all three tiers:
 - Make sure your backend is running on `http://localhost:8000`
 - Try: `python content_ops.py health-check --backend-url http://localhost:8000`
 
-### "GEMINI_API_KEY not found"
+### "OPENAI_API_KEY not found"
 - Make sure you created the `.env` file
-- Verify the API key is set: `cat .env | grep GEMINI_API_KEY`
+- Verify the API key is set: `cat .env | grep OPENAI_API_KEY`
 
 ### "No curriculum nodes found"
 - Check available subjects: `python content_ops.py list-curriculum`

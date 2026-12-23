@@ -49,7 +49,7 @@ describe('noun pictures', () => {
 
 describe('word-sorter concept sorts', () => {
   it('every space sort passes the generator gate, named categories are honored, grammar sorts stay on the model', async () => {
-    const { conceptSortsForTest } = await import('../literacy/gemini-word-sorter');
+    const { conceptSortsForTest } = await import('../literacy/generate-word-sorter');
     for (const tier of TIERS) {
       const sorts = conceptSortsForTest('binary_sort', 'Sort common objects into categories such as animals and food', 'K', tier)!;
       expect(sorts).toHaveLength(3);

@@ -624,7 +624,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
   },
   {
     id: 'agent-canvas',
-    // Generic on purpose. The lesson manifest never sees this entry: `withCanvasOffers` (gemini-manifest.ts) swaps it
+    // Generic on purpose. The lesson manifest never sees this entry: `withCanvasOffers` (generate-manifest.ts) swaps it
     // for one `canvas:<id>` entry per canvas that `canvasCandidates` matched to the lesson's objectives. Other catalog
     // readers (the detour resolver, practice catalogs) get this text, so it names no canvas and does not grow with the
     // library.

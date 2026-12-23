@@ -104,7 +104,7 @@ const itemKey = (category: string, value: string) => `${category}: ${value}`;
  *    strings matched, one identical card carried two different correct answers
  *    and a perfect player was capped below 100%. Run the generator's OWN K-2
  *    example (Dog vs Cat) through the old builder and the ceiling is **60%**.
- *    It stayed hidden on the three live draws only because Gemini wrote longer,
+ *    It stayed hidden on the three live draws only because the model wrote longer,
  *    distinct prose for the shared entries — the shorter the values, the likelier
  *    it fires, i.e. it fires hardest at the youngest band.
  *

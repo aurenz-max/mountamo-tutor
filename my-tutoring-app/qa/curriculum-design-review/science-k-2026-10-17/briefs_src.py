@@ -13,7 +13,7 @@ What exists now:
 - **bar-model** already has K picture-graph modes, and a tutor that judges a spoken comparison against facts computed in code. But:
   - The counts are random, so snowy days can win in July.
   - `make_graph` uses a fixed weather theme with invented counts.
-  - `compare_two_graphs` is hardcoded to "Morning" vs "Afternoon" surveys (gemini-bar-model.ts:1743-1750). The K probe of compare_two_graphs for SCI003-01-G returned toys and snacks.
+  - `compare_two_graphs` is hardcoded to "Morning" vs "Afternoon" surveys (generate-bar-model.ts:1743-1750). The K probe of compare_two_graphs for SCI003-01-G returned toys and snacks.
 - **knowledge-check and media-player** can ask "which season has snow?". That is recall of a season fact, not a conclusion drawn from recorded weather.
 - **No primitive** shows a child a record of daily weather and asks what it tells us.
 

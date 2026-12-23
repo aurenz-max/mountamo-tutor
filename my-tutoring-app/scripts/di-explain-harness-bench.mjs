@@ -2,6 +2,7 @@
 // against an agent harness (one model, code gates and the semantic review as tools, loops until
 // its items pass). Same objectives, same independent judge, per-run wall time and spend.
 //   node scripts/di-explain-harness-bench.mjs --run --harness rails|agent [--reps 2] [--tag name]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { format } from 'node:util';
@@ -13,11 +14,11 @@ const HARNESS = arg('harness', 'rails');
 const REPS = Number(arg('reps', '2'));
 const TAG = arg('tag', HARNESS);
 const ONLY = arg('only', '');
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-const clean = (v) => String(v).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+const clean = (v) => String(v).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 const print = console.log.bind(console);
 for (const m of ['log', 'warn', 'error', 'info', 'debug']) console[m] = (...a) => logs.push(clean(format(...a)));
@@ -36,8 +37,8 @@ const CASES = [
     objectiveText: 'Explain why plants need sunlight and water to grow', intent: 'The child sees a plant in a situation and says why it is growing well or poorly.' },
 ].filter((c) => !ONLY || ONLY.split(',').includes(c.id));
 const COUNT = 4;
-const AGENT_MODEL = arg('model', 'gemini-flash-latest');
-const JUDGE_MODEL = 'gemini-flash-latest';
+const AGENT_MODEL = arg('model', 'smart');
+const JUDGE_MODEL = 'smart';
 const MAX_TURNS = 8;
 
 const root = process.cwd();
@@ -50,11 +51,11 @@ const L = '/src/components/lumina';
 let results = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import(`${L}/service/geminiClient.ts`);
+  const { ai } = await loader.import(`${L}/service/aiClient.ts`);
   const { withSpendSource } = await loader.import(`${L}/service/spend/spendMeter.ts`);
-  const gen = await loader.import(`${L}/service/direct-instruction/gemini-di-spoken-practice.ts`);
+  const gen = await loader.import(`${L}/service/direct-instruction/generate-di-spoken-practice.ts`);
   const script = await loader.import(`${L}/primitives/visual-primitives/direct-instruction/diSpokenPracticeScript.ts`);
-  const { Type } = await import('@google/genai');
+  const { Type } = await import('./lib/ai.mjs');
 
   // ── The agent harness ────────────────────────────────────────────────────
   const build = (raws) => raws.map((r, i) => script.buildSpokenItem(r, i, 'explain_concept'));
@@ -161,8 +162,8 @@ For each item answer pass=true only if ALL hold: (1) the idea is factually true 
 
   const ledger = () => {
     const d = new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10);
-    const f = join(root, '..', '.gemini-spend', `${d}.jsonl`);
-    const alt = join(root, '.gemini-spend', `${d}.jsonl`);
+    const f = join(root, '..', '.ai-spend', `${d}.jsonl`);
+    const alt = join(root, '.ai-spend', `${d}.jsonl`);
     const file = existsSync(f) ? f : alt;
     return existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
   };

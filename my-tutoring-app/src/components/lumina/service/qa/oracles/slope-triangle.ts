@@ -47,7 +47,7 @@ import { asRecordArray, checkAnswerVariety } from './helpers';
  *          parse back to the same slope and y-intercept the canvas draws —
  *          a student reading "y = 2x + 1" above a line drawn with slope 3 is
  *          being lied to. Label slopes are rounded to 2 dp (labelEquation,
- *          gemini-slope-triangle.ts:518-530), so tolerance 0.011.
+ *          generate-slope-triangle.ts:518-530), so tolerance 0.011.
  *  - answer-leak       : for identify_slope the asked answer literally IS the
  *      rise and run, so the numeric leg labels must be OFF (the component
  *      falls back showRiseRunLabels ?? showMeasurements — both leak) and the

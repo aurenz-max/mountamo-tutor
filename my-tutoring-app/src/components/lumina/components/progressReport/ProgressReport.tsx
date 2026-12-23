@@ -4,7 +4,7 @@
  * ProgressReport — "how is my child doing?".
  *
  * Two calls: GET .../report returns the numbers (fast) and renders at once with
- * templated sentences; GET .../report/narrative then returns Gemini-written
+ * templated sentences; GET .../report/narrative then returns the model-written
  * text over those numbers, parent-facing skill sentences, and at-home tips,
  * and each replaces its template when it arrives. A missing part keeps the
  * template, so the report never waits on or breaks from the model.

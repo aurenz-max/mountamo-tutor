@@ -1,5 +1,5 @@
 import type { AdaptationTask, TeachingCapability } from '../generation/planLearningAdaptation';
-import type { BarModelChallenge } from './gemini-bar-model';
+import type { BarModelChallenge } from './generate-bar-model';
 
 export type BarModelRemediationMove = 'contrast_icon_count_and_row_value';
 

@@ -1,7 +1,7 @@
 """
-Tier 3: Gemini-as-Judge Evaluator
+Tier 3: the model-as-Judge Evaluator
 
-Uses Gemini AI to evaluate pedagogical quality, correctness, clarity, and bias.
+Uses AI to evaluate pedagogical quality, correctness, clarity, and bias.
 Supports both real-time and batch evaluation modes.
 """
 
@@ -10,35 +10,40 @@ import json
 import os
 from typing import Dict, Any, List, Optional
 from datetime import datetime
-from google import genai
-from google.genai.types import GenerateContentConfig
-from .rubrics import GeminiJudgment
+import importlib.util
+from pathlib import Path
+from .rubrics import AIJudgment
 
 logger = logging.getLogger(__name__)
 
+# The backend's own OpenAI client. The file imports nothing from the backend.
+_spec = importlib.util.spec_from_file_location(
+    "openai_text", Path(__file__).resolve().parents[2] / "backend" / "app" / "services" / "openai_text.py")
+_openai_text = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_openai_text)
 
-class GeminiJudge:
-    """LLM-as-judge using Gemini for pedagogical evaluation"""
+
+class AIJudge:
+    """LLM-as-judge using the model for pedagogical evaluation"""
 
     def __init__(
         self,
         api_key: Optional[str] = None,
         model: str = "flash"  # "flash" or "flash-lite"
     ):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
         if not self.api_key:
-            raise ValueError("GEMINI_API_KEY not found in environment")
+            raise ValueError("OPENAI_API_KEY not found in environment")
 
         self.model = model
-        self.client = genai.Client(api_key=self.api_key)
 
         # Map friendly names to actual model IDs
         self.model_map = {
-            "flash": "gemini-flash-latest",
-            "flash-lite": "gemini-flash-lite-latest"
+            "flash": "smart",
+            "flash-lite": "fast"
         }
 
-        logger.info(f"Initialized GeminiJudge with model: {self.model}")
+        logger.info(f"Initialized AIJudge with model: {self.model}")
 
     def _build_evaluation_prompt(
         self,
@@ -46,7 +51,7 @@ class GeminiJudge:
         curriculum_context: Dict[str, Any]
     ) -> str:
         """
-        Build the evaluation prompt for Gemini
+        Build the evaluation prompt for the model
 
         Args:
             problem: Problem to evaluate
@@ -137,16 +142,16 @@ SCORING RUBRIC (1-10 scale):
         self,
         problem: Dict[str, Any],
         curriculum_context: Dict[str, Any]
-    ) -> GeminiJudgment:
+    ) -> AIJudgment:
         """
-        Evaluate a single problem using Gemini
+        Evaluate a single problem using the model
 
         Args:
             problem: Problem dict to evaluate
             curriculum_context: Curriculum metadata
 
         Returns:
-            GeminiJudgment with evaluation results
+            AIJudgment with evaluation results
         """
         try:
             prompt = self._build_evaluation_prompt(problem, curriculum_context)
@@ -154,22 +159,23 @@ SCORING RUBRIC (1-10 scale):
             model_id = self.model_map.get(self.model)
             logger.debug(f"Evaluating problem {problem.get('id', 'unknown')} with {model_id}")
 
-            # Call Gemini
-            response = await self.client.aio.models.generate_content(
-                model=model_id,
-                contents=prompt,
-                config=GenerateContentConfig(
-                    response_mime_type='application/json',
-                    temperature=0.3,  # Lower temperature for more consistent evaluation
-                    max_output_tokens=2000
-                )
+            # Call the model
+            response = await _openai_text.openai_generate(
+                self.api_key,
+                model_id,
+                prompt,
+                {
+                    "response_mime_type": "application/json",
+                    "temperature": 0.3,  # Lower temperature for more consistent evaluation
+                    "max_output_tokens": 2000
+                }
             )
 
             # Parse response
             evaluation_data = json.loads(response.text)
 
-            # Create GeminiJudgment object with new fields
-            judgment = GeminiJudgment(
+            # Create AIJudgment object with new fields
+            judgment = AIJudgment(
                 reasoning=evaluation_data["reasoning"],
                 pedagogical_approach_score=evaluation_data["pedagogical_approach_score"],
                 pedagogical_approach_justification=evaluation_data["pedagogical_approach_justification"],
@@ -198,21 +204,21 @@ SCORING RUBRIC (1-10 scale):
             return judgment
 
         except json.JSONDecodeError as e:
-            logger.error(f"Failed to parse Gemini response as JSON: {str(e)}")
+            logger.error(f"Failed to parse AI response as JSON: {str(e)}")
             logger.error(f"Raw response: {response.text if 'response' in locals() else 'N/A'}")
             raise
         except Exception as e:
-            logger.error(f"Error during Gemini evaluation: {str(e)}")
+            logger.error(f"Error during the model evaluation: {str(e)}")
             raise
 
     async def evaluate_batch(
         self,
         problems_with_context: List[tuple[Dict[str, Any], Dict[str, Any]]]
-    ) -> List[GeminiJudgment]:
+    ) -> List[AIJudgment]:
         """
         Evaluate multiple problems in batch mode
 
-        NOTE: This is a sequential implementation. For true Gemini Batch API integration,
+        NOTE: This is a sequential implementation. For true the model Batch API integration,
         you would need to use the batch submission workflow which is asynchronous
         and can take minutes to hours depending on volume.
 
@@ -220,7 +226,7 @@ SCORING RUBRIC (1-10 scale):
             problems_with_context: List of (problem, curriculum_context) tuples
 
         Returns:
-            List of GeminiJudgment results
+            List of AIJudgment results
         """
         results = []
 
@@ -235,7 +241,7 @@ SCORING RUBRIC (1-10 scale):
             except Exception as e:
                 logger.error(f"Failed to evaluate problem {problem.get('id', 'unknown')}: {str(e)}")
                 # Add a failed judgment
-                results.append(GeminiJudgment(
+                results.append(AIJudgment(
                     reasoning=f"Evaluation failed: {str(e)}",
                     pedagogical_approach_score=0,
                     pedagogical_approach_justification="Evaluation failed",
@@ -259,14 +265,14 @@ SCORING RUBRIC (1-10 scale):
 
 
 # Convenience function
-async def evaluate_with_gemini(
+async def evaluate_with_ai(
     problem: Dict[str, Any],
     curriculum_context: Dict[str, Any],
     model: str = "flash",
     api_key: Optional[str] = None
-) -> GeminiJudgment:
+) -> AIJudgment:
     """
-    Evaluate a single problem with Gemini
+    Evaluate a single problem with the model
 
     Args:
         problem: Problem to evaluate
@@ -275,7 +281,7 @@ async def evaluate_with_gemini(
         api_key: Optional API key (uses env var if not provided)
 
     Returns:
-        GeminiJudgment
+        AIJudgment
     """
-    judge = GeminiJudge(api_key=api_key, model=model)
+    judge = AIJudge(api_key=api_key, model=model)
     return await judge.evaluate_problem(problem, curriculum_context)

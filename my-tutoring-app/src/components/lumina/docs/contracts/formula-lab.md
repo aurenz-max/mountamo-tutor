@@ -1,7 +1,7 @@
 # Contract: formula-lab
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C17) for the workspace requirements only. A full `/primitive-contract formula-lab` derivation (consumers per formula skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/FormulaLab.tsx` · **Workspace:** `formulaLabWorkspace.ts` · **Math:** `formulaLabMath.ts` · **Generator:** `service/math/gemini-formula-lab.ts` · **Boss:** `formulaLab.card.ts` + `formulaLab.boss.ts` (levers `formulaLabLevers.ts`) · **Catalog:** `service/manifest/catalog/math.ts` (`formula-lab`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/FormulaLab.tsx` · **Workspace:** `formulaLabWorkspace.ts` · **Math:** `formulaLabMath.ts` · **Generator:** `service/math/generate-formula-lab.ts` · **Boss:** `formulaLab.card.ts` + `formulaLab.boss.ts` (levers `formulaLabLevers.ts`) · **Catalog:** `service/manifest/catalog/math.ts` (`formula-lab`)
 
 ## Requirements
 

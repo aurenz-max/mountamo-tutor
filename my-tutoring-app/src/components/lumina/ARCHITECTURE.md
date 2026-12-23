@@ -98,7 +98,7 @@ application state belong here; content rendering and primitive interaction do no
 ```
 
 The manifest and build steps stream progress to the browser. The client wrappers live
-in `service/geminiClient-api.ts`; server-only generation lives under `service/` and is
+in `service/lessonApi.ts`; server-only generation lives under `service/` and is
 exposed through routes under `src/app/api/lumina/`.
 
 Important streaming routes:
@@ -181,7 +181,7 @@ server-side content generator. Most domain implementations live in directories s
 as `service/math/`, `service/literacy/`, `service/biology/`, and
 `service/engineering/`.
 
-`service/geminiService.ts` is the build coordinator. It normalizes grade context,
+`service/lessonService.ts` is the build coordinator. It normalizes grade context,
 looks up generators, builds components, tolerates component-level failures where
 appropriate, and assembles `ExhibitData`.
 
@@ -306,7 +306,7 @@ hooks rather than recreating phase bookkeeping.
 
 Lumina is a Next.js client/server system:
 
-- React components, contexts, hooks, and `geminiClient-api.ts` run in the browser;
+- React components, contexts, hooks, and `lessonApi.ts` run in the browser;
 - API routes provide the network boundary;
 - Gemini SDK calls, prompts, generator registries, and content hydration run on the
   server; and

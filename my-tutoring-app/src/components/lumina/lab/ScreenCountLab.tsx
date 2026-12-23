@@ -3,10 +3,10 @@
 /**
  * Screen-share lab (2026-10-06): one count -> total -> numeral item, run by code.
  *
- * The stage is a <canvas> so the same pixels the child sees go to Gemini Live
+ * The stage is a <canvas> so the same pixels the child sees go to Live voice
  * as JPEG frames. Two voices to compare:
  *   - "script": code says fixed lines with the browser voice (free, instant).
- *   - "live":   Gemini Live sees the frames, hears the mic, and can point.
+ *   - "live":   Live voice sees the frames, hears the mic, and can point.
  * In both, CODE owns the steps: the glowing next truck, the number badge on each
  * touch, the loop around the group, and hiding the numbers until the total is said.
  */
@@ -418,7 +418,7 @@ export default function ScreenCountLab() {
         <label className="flex items-center gap-1">Voice
           <select className="rounded bg-slate-800 px-2 py-1" value={voice} onChange={e => { disconnect(); setVoice(e.target.value as Voice); }}>
             <option value="script">Script (browser voice, free)</option>
-            <option value="live">Gemini Live (sees screen, paid)</option>
+            <option value="live">Live voice (sees screen, paid)</option>
           </select>
         </label>
         <label className="flex items-center gap-1">Name

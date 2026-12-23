@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import AudioCaptureService from '@/lib/AudioCaptureService';
 import { Card } from '@/components/ui/card';
-import GeminiControlPanel from './GeminiControlPanel';
+import TutorControlPanel from './TutorControlPanel';
 import TranscriptionManager from './TranscriptionManager';
 import webSocketService from '@/lib/WebSocketService';
 
@@ -25,7 +25,7 @@ const TutoringInterface = ({ studentId, currentTopic }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [isMicOn, setIsMicOn] = useState(false);
-  const [geminiSpeaking, setGeminiSpeaking] = useState(false);
+  const [aiSpeaking, setAISpeaking] = useState(false);
   const currentUtteranceRef = useRef<string | null>(null);
 
   // TRANSCRIPTION state managed here with useState
@@ -291,7 +291,7 @@ const TutoringInterface = ({ studentId, currentTopic }) => {
       setIsPlaying(true);
       
       // Update speaking state
-      setGeminiSpeaking(true);
+      setAISpeaking(true);
       
       // Updated source.onended callback
       source.onended = () => {
@@ -305,7 +305,7 @@ const TutoringInterface = ({ studentId, currentTopic }) => {
           // Add a grace period before considering the utterance complete
           setTimeout(() => {
             // After grace period, update speaking state and clear utterance ID
-            setGeminiSpeaking(false);
+            setAISpeaking(false);
             currentUtteranceRef.current = null;
           }, 300); // 300ms grace period
         }
@@ -422,7 +422,7 @@ const TutoringInterface = ({ studentId, currentTopic }) => {
 
   return (
     <div className="flex flex-col space-y-4">
-      <GeminiControlPanel
+      <TutorControlPanel
         onSessionChange={handleSessionChange}
         onMicToggle={handleMicToggle}
         onListeningStateChange={handleListeningStateChange}
@@ -458,7 +458,7 @@ const TutoringInterface = ({ studentId, currentTopic }) => {
           sessionId={sessionId}
           currentProblem={currentProblem}
           currentScene={currentScene}
-          geminiSpeaking={geminiSpeaking} // Pass the speaking state to the workspace
+          aiSpeaking={aiSpeaking} // Pass the speaking state to the workspace
           onSubmit={(response) => console.log('Workspace submission:', response)}
         />
       </React.Suspense>

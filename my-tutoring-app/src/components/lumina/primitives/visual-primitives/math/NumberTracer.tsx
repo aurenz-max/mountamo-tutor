@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { CHECK_OFF_LINE, checkFetch, helpOff } from '../../../utils/helpAvailability';
 import {
   LuminaCard,
   LuminaCardContent,
@@ -20,7 +21,7 @@ import {
   type PrimitiveEvaluationResult,
 } from '../../../evaluation';
 import type { NumberTracerMetrics } from '../../../evaluation/types';
-import type { DigitEvaluationResult } from '../../../service/math/gemini-digit-evaluation';
+import type { DigitEvaluationResult } from '../../../service/math/generate-digit-evaluation';
 import { numberTracerDiagnosisEvidence, type NumberTracerResponse } from './numberTracerEvidence';
 
 async function evaluateDigitDrawing(
@@ -28,7 +29,7 @@ async function evaluateDigitDrawing(
   targetDigit: number,
   challengeType: string,
 ): Promise<DigitEvaluationResult> {
-  const res = await fetch('/api/lumina', {
+  const res = await checkFetch({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -71,7 +72,7 @@ export interface NumberTracerChallenge {
   // generator only when a support tier is active; when absent the canvas falls back
   // to the original behaviour (derived from showArrows / showModel), so a no-tier
   // generation is byte-identical to before. They NEVER affect what is scored — the
-  // stroke-geometry + Gemini Vision evaluation is independent of these flags.
+  // stroke-geometry + image input evaluation is independent of these flags.
   showGhostDigit?: boolean;   // the dotted ghost numeral to trace over
   showStrokeArrows?: boolean; // directional stroke-order arrows
   showStartDot?: boolean;     // the green "start here" dot
@@ -763,24 +764,31 @@ const NumberTracerSurface = ({ data, className, runtimePlanItemId }: NumberTrace
       const base64 = renderInkForJudge(allStrokes);
 
       // A failed request falls back to geometry below, like a low-confidence reading.
-      const geminiResult = base64
+      const aiResult = base64
         ? await evaluateDigitDrawing(base64, currentChallenge.digit, currentChallenge.type).catch(() => null)
         : null;
 
-      // Use Gemini score if it has reasonable confidence, otherwise fall back to geo score
-      const trusted = !!geminiResult && geminiResult.confidence >= 60;
-      const finalScore = trusted ? geminiResult!.score : geoScore;
+      // Use the model score if it has reasonable confidence, otherwise fall back to geo score
+      const trusted = !!aiResult && aiResult.confidence >= 60;
+      const finalScore = trusted ? aiResult!.score : geoScore;
+
+      // With the check switched off, the path comparison is all that is left, and it cannot tell which numeral was written
+      // (a straight line passes for a 0). A copy or write is left unscored, neither right nor wrong. Trace keeps its path rule.
+      if (!aiResult && helpOff().checks && currentChallenge.type !== 'trace') {
+        setFeedback(CHECK_OFF_LINE);
+        return;
+      }
 
       setLastScore(finalScore);
       const isCorrect = finalScore >= 50;
-      record(trusted ? geminiResult!.writtenAs ?? '?' : null, finalScore, isCorrect);
-      const writtenAs = trusted ? geminiResult!.writtenAs ?? null : null;
+      record(trusted ? aiResult!.writtenAs ?? '?' : null, finalScore, isCorrect);
+      const writtenAs = trusted ? aiResult!.writtenAs ?? null : null;
       progress.commitCheck(describeWriting(finalScore, writtenAs), isCorrect,
         isCorrect ? undefined : numberTracerMiss(currentChallenge.digit, { writtenAs, accuracy, coverage }));
 
       if (isCorrect) {
         SoundManager.playCorrect();
-        const feedbackMsg = geminiResult?.feedback
+        const feedbackMsg = aiResult?.feedback
           ?? (finalScore >= 80 ? 'Excellent writing!' : 'Good job! You wrote the number!');
         setFeedback(feedbackMsg);
         setFeedbackType('success');
@@ -791,12 +799,12 @@ const NumberTracerSurface = ({ data, className, runtimePlanItemId }: NumberTrace
           score: finalScore,
           accuracy,
           coverage,
-          geminiScore: geminiResult?.score,
-          geminiVariant: geminiResult?.variant,
+          aiScore: aiResult?.score,
+          aiVariant: aiResult?.variant,
         });
       } else {
         SoundManager.playIncorrect();
-        const feedbackMsg = geminiResult?.feedback
+        const feedbackMsg = aiResult?.feedback
           ?? (currentChallenge.type === 'trace'
             ? 'Follow the dotted path more closely.'
             : 'Try again — write the whole number clearly.');

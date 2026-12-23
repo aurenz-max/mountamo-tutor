@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
-import { generateComponentContent } from '../geminiService';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
+import { generateComponentContent } from '../lessonService';
 import { withGenerationRequest } from './generationRequest';
 import { TEST_SIGNING_KEY, signedObservation } from './learningObservationPacket.fixtures';
 import { compiledStartContrast } from '../math/numberLineRemediation';

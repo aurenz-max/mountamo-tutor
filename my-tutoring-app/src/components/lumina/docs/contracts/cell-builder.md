@@ -44,7 +44,7 @@ The 2026-08-18 redesign is **compatible by eval-mode fork**. It preserves all fo
 
 - Lumina typecheck: 0 errors.
 - Focused generator/component suites: 10/10 passing.
-- Real `/api/lumina/eval-test` draw is currently blocked before registry load by the unrelated missing `service/literacy/gemini-word-flip` module.
+- Real `/api/lumina/eval-test` draw is currently blocked before registry load by the unrelated missing `service/literacy/generate-word-flip` module.
 
 ## History
 

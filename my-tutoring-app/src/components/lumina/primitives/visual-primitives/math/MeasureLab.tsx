@@ -6,7 +6,7 @@
  * A living simulation, not a picture with a question under it: the component
  * owns the physics and the child owns the objects. A pan balance TIPS because
  * of what the child put on it; a container FILLS because the child poured a cup
- * in. Gemini supplies only the vocabulary — what the things are called and how
+ * in. The model supplies only the vocabulary — what the things are called and how
  * the question is worded. Every weight and every capacity is code-owned and
  * never printed, so the only way to know is to test it.
  *

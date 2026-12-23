@@ -6,7 +6,7 @@
  * them. `/eval-test` could never catch this because it injects `config.intent`
  * directly and bypasses the production `flattenManifestToLayout →
  * resolveGenerationContext` path. These tests exercise the real resolver in
- * isolation (pure — no Gemini, no env, no network) and pin the exact contract every
+ * isolation (pure — no the model, no env, no network) and pin the exact contract every
  * context-native generator now relies on.
  */
 

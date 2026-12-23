@@ -7,8 +7,8 @@ system. The switch fallback and migration feature flags described below are gone
 
 **Why did we reach this conclusion?**
 Currently, adding a single primitive requires an AI (or developer) to load and reason about three massive files:
-1.  `geminiService.ts` (~5,753 lines) - Contains **50 cases** in `generateComponentContent` + **50 cases** in `assembleExhibitFromComponents`
-2.  `gemini-manifest.ts` (~782 lines) - Contains **49 component definitions** in UNIVERSAL_CATALOG
+1.  `lessonService.ts` (~5,753 lines) - Contains **50 cases** in `generateComponentContent` + **50 cases** in `assembleExhibitFromComponents`
+2.  `generate-manifest.ts` (~782 lines) - Contains **49 component definitions** in UNIVERSAL_CATALOG
 3.  `route.ts` (~452 lines) - Contains **51 cases** in the API dispatcher
 
 **Total Context Cost:** ~7,000 lines and **~151 switch cases** just to wire up *one* new component. This "Context Debt" makes AI assistance slower, more expensive, and more prone to hallucination as the file grows.
@@ -26,9 +26,9 @@ Currently, adding a single primitive requires an AI (or developer) to load and r
 ```mermaid
 graph TD
     User[User] -->|1. Request Topic| App[App.tsx]
-    App -->|2. Generate Manifest| ManifestService[gemini-manifest.ts]
+    App -->|2. Generate Manifest| ManifestService[generate-manifest.ts]
     ManifestService -->|3. Return Blueprint| App
-    App -->|4. Build Exhibit| GeminiService[geminiService.ts]
+    App -->|4. Build Exhibit| GeminiService[lessonService.ts]
 
     subgraph "Current State (The Bottleneck)"
         GeminiService -->|Huge Switch Statement| GenBar[generateBarModel]
@@ -52,12 +52,12 @@ graph TD
 
 ### Identified "Un-needed Steps" (To Delete)
 
-1.  **❌ The Assembly Switch:** In `geminiService.ts`, the second loop that pushes data into `exhibit.barModels`, `exhibit.numberLines`, etc.
+1.  **❌ The Assembly Switch:** In `lessonService.ts`, the second loop that pushes data into `exhibit.barModels`, `exhibit.numberLines`, etc.
     *   **Why it's un-needed:** `ManifestOrderRenderer` renders exclusively from `orderedComponents`. The specific arrays are dead code for new primitives.
     *   **⚠️ VERIFY FIRST:** Run dead code analysis before deletion (see Phase 1).
 2.  **❌ The API Route Switch:** In `route.ts`, adding `case 'generateMyPrimitive':`.
     *   **Why it's un-needed:** The existing `generateComponentContent` endpoint acts as a universal router.
-3.  **❌ The Generation Switch:** In `geminiService.ts`, the massive `switch (item.componentId)` block.
+3.  **❌ The Generation Switch:** In `lessonService.ts`, the massive `switch (item.componentId)` block.
     *   **Why it's un-needed:** Can be replaced by a dynamic registry lookup.
 
 ---
@@ -163,7 +163,7 @@ export function getGenerator(id: ComponentId): ContentGenerator | undefined {
 }
 ```
 
-**1.2 Refactor `geminiService.ts` with Fallback (Incremental Migration)**
+**1.2 Refactor `lessonService.ts` with Fallback (Incremental Migration)**
 Keep the old switch as fallback during migration:
 
 ```typescript
@@ -204,8 +204,8 @@ export const generateComponentContent = async (
 `src/components/lumina/service/registry/generators/mathGenerators.ts`
 ```typescript
 import { registerGenerator } from '../contentRegistry';
-import { generateBarModel } from '../../math/gemini-bar-model';
-import { generateNumberLine } from '../../math/gemini-number-line';
+import { generateBarModel } from '../../math/generate-bar-model';
+import { generateNumberLine } from '../../math/generate-number-line';
 // ... other imports
 
 // Self-register on import
@@ -338,7 +338,7 @@ export const CATALOGS_BY_DOMAIN = {
 };
 ```
 
-**3.3 Update gemini-manifest.ts**
+**3.3 Update generate-manifest.ts**
 ```typescript
 import { UNIVERSAL_CATALOG } from './catalog';
 // Remove inline catalog definition
@@ -427,7 +427,7 @@ If issues arise:
 3. **Register UI:** `config/primitiveRegistry.tsx`
 4. **Add to Catalog:** `service/manifest/catalog/[domain].ts`
 
-**That's it.** No changes to `geminiService.ts` or `route.ts`.
+**That's it.** No changes to `lessonService.ts` or `route.ts`.
 
 ## Verification
 \`\`\`bash
@@ -482,9 +482,9 @@ Delete individual `case 'generateBarModel':` etc. from `route.ts`.
 | Metric | Before | After | Target |
 |--------|--------|-------|--------|
 | Lines to add a primitive | ~150 (across 6 files) | ~30 (across 4 files) | 80% reduction |
-| Files to modify | 6 | 4 | No geminiService.ts or route.ts |
+| Files to modify | 6 | 4 | No lessonService.ts or route.ts |
 | Context for AI assistance | ~7,000 lines | ~100 lines | 99% reduction |
-| Switch cases in geminiService.ts | 100 | 0 | Complete elimination |
+| Switch cases in lessonService.ts | 100 | 0 | Complete elimination |
 | Time to add primitive | ~30 min | ~10 min | 66% faster |
 
 ---
@@ -520,17 +520,17 @@ Delete individual `case 'generateBarModel':` etc. from `route.ts`.
   - `foundationGenerators.ts`: 1 generator (foundation-explorer)
 - **Dead Code Analysis**: Confirmed legacy arrays (`exhibit.barModels`, etc.) are NEVER read
 
-#### Phase 2: geminiService.ts Major Cleanup ✅ COMPLETE
+#### Phase 2: lessonService.ts Major Cleanup ✅ COMPLETE
 **Result: Reduced from ~4,100 lines to ~1,018 lines (~75% reduction)**
 
 Deleted:
 - ✅ Legacy fallback switch in `generateComponentContent()`
 - ✅ All inline `generate*Content` functions (moved to dedicated service files)
-- ✅ All knowledge-check problem generators (moved to `gemini-knowledge-check.ts`)
+- ✅ All knowledge-check problem generators (moved to `generate-knowledge-check.ts`)
 - ✅ Assembly switch in `buildCompleteExhibitFromManifest()`
 - ✅ Unused imports
 
-#### Current geminiService.ts Structure (~1,018 lines)
+#### Current lessonService.ts Structure (~1,018 lines)
 What remains:
 - **Helper functions**: `getGradeLevelContext()`, `getObjectiveContext()` (lines 31-66)
 - **Schema definitions**: `detailSchema` (lines 71-81)
@@ -564,7 +564,7 @@ export const UNIVERSAL_CATALOG: ComponentDefinition[] = [
 ];
 ```
 
-Then update geminiService.ts:
+Then update lessonService.ts:
 ```typescript
 import { UNIVERSAL_CATALOG } from './manifest/catalog';
 export { UNIVERSAL_CATALOG }; // Re-export for backward compatibility
@@ -580,11 +580,11 @@ service/specialized/
 ├── gemini-custom-web.ts      (~275 lines)
 ├── gemini-custom-svg.ts      (~80 lines)
 ├── gemini-sentence.ts        (~65 lines)
-├── gemini-math-visual.ts     (~155 lines)
+├── generate-math-visual.ts     (~155 lines)
 └── index.ts                  (orchestrator)
 ```
 
-**Impact:** Would reduce geminiService.ts to ~450 lines (core orchestration only)
+**Impact:** Would reduce lessonService.ts to ~450 lines (core orchestration only)
 
 #### Step 3: Remove Feature Flag (Optional)
 Since `USE_CONTENT_REGISTRY = true` is permanent:
@@ -630,7 +630,7 @@ service/manifest/catalog/
 
 | Metric | Original | After Phase 1 | After Phase 2 | Target |
 |--------|----------|---------------|---------------|--------|
-| geminiService.ts lines | ~5,753 | ~4,100 | **~1,018** | ~500-700 |
+| lessonService.ts lines | ~5,753 | ~4,100 | **~1,018** | ~500-700 |
 | Switch cases | ~100 | ~50 | **0** | 0 |
 | Files to modify for new primitive | 6 | 4 | **4** | 4 |
 | Context for AI (adding primitive) | ~7,000 lines | ~3,000 lines | **~100 lines** | ~100 lines |
@@ -640,4 +640,4 @@ service/manifest/catalog/
 2. **generateComponentContent**: Clean 20-line function using registry lookup
 3. **buildCompleteExhibitFromManifest**: Streamlined without legacy arrays
 4. **Knowledge-check**: Fully migrated to dedicated service
-5. **Route.ts**: Imports from dedicated services, not geminiService.ts
+5. **Route.ts**: Imports from dedicated services, not lessonService.ts

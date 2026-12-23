@@ -16,16 +16,17 @@
 // it, tutor and all) under qa/objective-agent-bench/packages/, and indexed in
 // qa/objective-agent-bench/library.jsonl so a later agent can search past lessons.
 // Image-model calls are stubbed. Spend is metered by the shared client (daily cap applies).
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const arg = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
 const outName = arg('out', `run-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}`);
 const arms = arg('arms', 'manifest,agent').split(',');
@@ -38,7 +39,7 @@ const CASES = {
 };
 const selected = arg('cases', Object.keys(CASES).join(',')).split(',');
 
-const AGENT_MODEL = 'gemini-flash-latest';
+const AGENT_MODEL = 'smart';
 const MAX_TURNS = 5;
 const SOFT_MS = 60_000;
 const HARD_MS = 90_000;
@@ -61,10 +62,10 @@ mkdirSync(pkgDir, { recursive: true });
 const server = await vite.createServer({ root, configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const load = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await load.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await load.import('/src/components/lumina/service/aiClient.ts');
   const { priceCall, withSpendSource } = await load.import('/src/components/lumina/service/spend/spendMeter.ts');
-  const { generateComponentContent, generateIntroBriefing } = await load.import('/src/components/lumina/service/geminiService.ts');
-  const { generateExhibitManifestStreaming, buildCatalogContext } = await load.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
+  const { generateComponentContent, generateIntroBriefing } = await load.import('/src/components/lumina/service/lessonService.ts');
+  const { generateExhibitManifestStreaming, buildCatalogContext } = await load.import('/src/components/lumina/service/manifest/generate-manifest.ts');
   const { flattenManifestToLayout } = await load.import('/src/components/lumina/service/manifest/flattenManifest.ts');
   const { UNIVERSAL_CATALOG, getComponentById } = await load.import('/src/components/lumina/service/manifest/catalog/index.ts');
   const { buildLessonPackage } = await load.import('/src/components/lumina/service/qa/lessonBench/lessonPackage.ts');
@@ -78,7 +79,7 @@ try {
     if (/image/.test(params.model)) return { candidates: [{ content: { parts: [] } }] };
     const t = Date.now();
     const res = await inner(params);
-    calls.push({ ...(scope.getStore() ?? {}), model: params.model, ms: Date.now() - t, usd: priceCall(params.model, res?.usageMetadata) });
+    calls.push({ ...(scope.getStore() ?? {}), model: params.model, ms: Date.now() - t, usd: priceCall(res?.usageMetadata) });
     return res;
   };
   if (ai.models.generateContentStream) {
@@ -90,7 +91,7 @@ try {
       return (async function* () {
         let usage;
         for await (const chunk of stream) { if (chunk?.usageMetadata) usage = chunk.usageMetadata; yield chunk; }
-        calls.push({ ...store, model: params.model, ms: Date.now() - t, usd: priceCall(params.model, usage), stream: true });
+        calls.push({ ...store, model: params.model, ms: Date.now() - t, usd: priceCall(usage), stream: true });
       })();
     };
   }

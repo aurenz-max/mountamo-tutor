@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Open-mic turn authority over a Gemini Live session.
+ * Open-mic turn authority over a Live voice session.
  *
  * The public hook consumes LuminaAIContext for standalone surfaces. The
  * transport-taking variant lets LuminaAIProvider own the single lesson-level
@@ -70,7 +70,7 @@ export interface LiveVoiceTurnTransport {
 }
 
 export interface LiveVoiceTurnsOptions {
-  /** Disabling force-closes an open turn so Gemini is never left mid-turn. */
+  /** Disabling force-closes an open turn so the model is never left mid-turn. */
   enabled: boolean;
   config?: Partial<VoiceTurnConfig>;
   onTurnOpen?: (event: Extract<VoiceTurnEvent, { kind: 'open' }>) => void;

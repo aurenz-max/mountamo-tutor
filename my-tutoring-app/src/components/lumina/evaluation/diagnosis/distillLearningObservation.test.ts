@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
-vi.mock('../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../../service/geminiClient';
+vi.mock('../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../../service/aiClient';
 import { distillLearningObservation } from './distillLearningObservation';
 import { eligibleLearningResponses, type LearningResponseEvidence } from '../learningResponseEvidence';
 

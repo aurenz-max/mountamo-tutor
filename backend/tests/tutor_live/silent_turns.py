@@ -1,7 +1,7 @@
 """Count tutor turns that should have spoken and did not, from saved session logs. Free: reads
 `backend/logs/lumina-sessions/*.jsonl`, opens no Live session.
 
-A silent turn is one Gemini Live transcribes as markup (`<no speech>{pause}`, `<no speech detected>`)
+A silent turn is one Live voice transcribes as markup (`<no speech>{pause}`, `<no speech detected>`)
 instead of words. Two moments must always speak: the turn after an `observe_runtime` call (the lesson
 opener) and the first turn after a primitive switch. Before 2026-09-23 neither was ever silent; on
 2026-09-28 4 of 8 lesson openings were.
@@ -17,7 +17,7 @@ import os
 import sys
 
 LOGS = os.path.join(os.path.dirname(__file__), "..", "..", "logs", "lumina-sessions")
-STOP = {"user-transcript", "client-disconnected", "text-to-gemini"}
+STOP = {"user-transcript", "client-disconnected", "text-to-ai"}
 
 
 def silent(text):
@@ -43,7 +43,7 @@ def scan(path):
             primitive = e.get("to_primitive")
         if kind == "switch-announced":
             switched = True
-        elif kind == "text-to-gemini" and switched:
+        elif kind == "text-to-ai" and switched:
             switched = False
             yield "switch", primitive, next_outcome(events, i)
         elif kind == "activity-tool-call" and e.get("name") == "observe_runtime":

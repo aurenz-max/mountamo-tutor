@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
-import { STORY_RIBBON_FALLBACKS, buildTellOwnChallenge } from '../../../service/literacy/gemini-story-ribbon';
+import { STORY_RIBBON_FALLBACKS, buildTellOwnChallenge } from '../../../service/literacy/generate-story-ribbon';
 import type { StoryRibbonChallengeType } from './StoryRibbon';
 import { STORY_RIBBON_MISSES, storyRibbonCard } from './storyRibbon.card';
 import { storyRibbonBoss } from './storyRibbon.boss';

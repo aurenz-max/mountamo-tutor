@@ -15,13 +15,14 @@ import 'server-only';
  * never reaches a client bundle.
  */
 
-import { geminiDecisions, isGeminiDecisionModel, type MediaBlock } from './geminiDecisions';
-import { currentDataScope } from '../../aiProvider/dataScope';
-import { providerFor } from '../../aiProvider/router';
+import { assertAiAllowed } from '../../aiProvider/router';
 import { isOpenAIDecisionModel, openaiDecisions } from './openaiDecisions';
 
 const ENDPOINT = process.env.TYPESAFE_ENDPOINT || 'https://api.typesafe.ai/v1/systemone';
 const MODEL = process.env.TYPESAFE_MODEL || 'jev-latest';
+
+/** What a hearing or seeing model reads beside the state. */
+export interface MediaBlock { type: 'audio' | 'image'; mime_type: string; data: string }
 
 export type Instructions = string | Record<string, unknown> | unknown[];
 
@@ -96,22 +97,14 @@ export function typesafeConfigured(): boolean {
   return Boolean(process.env.TYPESAFE_API_KEY);
 }
 
-/** A kind that names a Gemini decision model runs on OpenAI once this server's learner calls do. */
-export const runsOnOpenAI = (model: string | undefined) =>
-  isOpenAIDecisionModel(model) || (isGeminiDecisionModel(model) && providerFor(currentDataScope()) === 'openai');
-
 export async function systemOne<Q extends Record<string, Question>>(
   state: unknown,
   questions: Q,
   opts: { signal?: AbortSignal; model?: string; media?: MediaBlock[] } = {},
 ): Promise<SystemOneResponse<Q>> {
-  const model = opts.model ?? process.env.LUMINA_SYSTEM_ONE_MODEL;
-  const onOpenAI = runsOnOpenAI(model);
-  if (!onOpenAI && isGeminiDecisionModel(model)) {
-    return geminiDecisions(state, questions, { signal: opts.signal, model: model!, media: opts.media }) as Promise<SystemOneResponse<Q>>;
-  }
-  if (onOpenAI) {
-    return openaiDecisions(state, questions, { signal: opts.signal, media: opts.media, model }) as unknown as Promise<SystemOneResponse<Q>>;
+  if (isOpenAIDecisionModel(opts.model)) {
+    assertAiAllowed();
+    return openaiDecisions(state, questions, { signal: opts.signal, media: opts.media, model: opts.model }) as unknown as Promise<SystemOneResponse<Q>>;
   }
   const apiKey = process.env.TYPESAFE_API_KEY;
   if (!apiKey) throw new Error('TYPESAFE_API_KEY is not set');

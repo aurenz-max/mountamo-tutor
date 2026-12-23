@@ -10,9 +10,9 @@
 import { registerContextGenerator } from '../contentRegistry';
 
 // History Generator Imports
-import { generateCauseEffectChain } from '../../history/gemini-cause-effect-chain';
-import { generateEraExplorer } from '../../history/gemini-era-explorer';
-import { generateMapExplorer } from '../../history/gemini-map-explorer';
+import { generateCauseEffectChain } from '../../history/generate-cause-effect-chain';
+import { generateEraExplorer } from '../../history/generate-era-explorer';
+import { generateMapExplorer } from '../../history/generate-map-explorer';
 
 // ============================================================================
 // History Primitives Registration (K-6)

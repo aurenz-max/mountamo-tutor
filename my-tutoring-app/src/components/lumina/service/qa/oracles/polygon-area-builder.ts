@@ -139,7 +139,7 @@ const FIGURES_BY_TYPE: Record<string, Set<string>> = {
 };
 
 // Intrinsic ceilings on the produced AREA, from the generator's uncapped
-// randInt bands (gemini-polygon-area-builder.ts): decompose 12×9=108;
+// randInt bands (generate-polygon-area-builder.ts): decompose 12×9=108;
 // tri/para max = parallelogram 14×10=140 (triangle ≤ 17·12/2=102); trapezoid
 // ½(16+8)·10=120; composite 10·5+9·5=95; coordinate rectangle 8·6=48 — each
 // rounded up so a legitimate max-range generation never trips scope when no

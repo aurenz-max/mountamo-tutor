@@ -5,11 +5,11 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn(() => { throw new Error('no model call'); }) } } }));
+vi.mock('../../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn(() => { throw new Error('no model call'); }) } } }));
 
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { getComponentById } from '../../../service/manifest/catalog';
-import { selectPolygonAreaChallenges } from '../../../service/math/gemini-polygon-area-builder';
+import { selectPolygonAreaChallenges } from '../../../service/math/generate-polygon-area-builder';
 import type { PolygonAreaChallenge, PolygonAreaChallengeType } from './PolygonAreaBuilder';
 import {
   CUT_LEVER, GRID_LEVER, LEFT_OUT_LEVER, OUTSIDE_LEVER, POLYGON_LEVERS, RECTANGLE_FIRST_LEVER, ROWS_LEVER, SLOT_LEVER,

@@ -7,12 +7,12 @@ datas = [(str(backend / "assets" / folder), f"assets/{folder}") for folder in ("
 binaries = []
 hidden = collect_submodules("uvicorn") + collect_submodules("websockets") + ["multipart", "email_validator"]
 # Packages that load data files, plugins or native libraries at run time.
-for package in ("azure.cognitiveservices.speech", "google.genai", "grpc", "firebase_admin", "tzdata", "certifi"):
+for package in ("azure.cognitiveservices.speech", "grpc", "firebase_admin", "tzdata", "certifi"):
     d, b, h = collect_all(package)
     datas += d
     binaries += b
     hidden += h
-for dist in ("google-cloud-bigquery", "google-cloud-firestore", "google-cloud-core", "google-api-core", "google-genai"):
+for dist in ("google-cloud-bigquery", "google-cloud-firestore", "google-cloud-core", "google-api-core"):
     datas += copy_metadata(dist)
 
 a = Analysis(

@@ -7,7 +7,7 @@
  * from a rule. For that to be honest the LOGIC must come from code: the model
  * emits ONE rule ("All insects have six legs") and a handful of entity facts,
  * and this module assembles every case, its ask, and its answer. Nothing in
- * here knows about cues, React, or Gemini — the LLM-window / code-structure
+ * here knows about cues, React, or the model — the LLM-window / code-structure
  * rule.
  *
  * THE THREE CASE SHAPES (Corrective Reading Comprehension "deductions"):

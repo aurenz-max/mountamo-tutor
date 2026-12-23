@@ -1,8 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import type { GenerationContext } from '../generation/generationContext';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
-import { generateBarModel, type BarModelChallenge } from './gemini-bar-model';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
+import { generateBarModel, type BarModelChallenge } from './generate-bar-model';
 import {
   compiledIconCountContrast, eligibleBarModelTeaching, pictureGraphItems, pictureGraphOptions, selectIconCountContrast,
 } from './barModelRemediation';

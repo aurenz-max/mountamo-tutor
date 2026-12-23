@@ -1,5 +1,5 @@
 # backend/app/api/endpoints/lumina_lab_screen.py
-"""Screen-share lab: the smallest Gemini Live session that SEES the activity.
+"""Screen-share lab: the smallest Live voice session that SEES the activity.
 
 Experiment (2026-10-06): does a tutor that sees the screen, hears the child and
 can point make a count -> total -> numeral item land for a 4-year-old? The page
@@ -17,19 +17,14 @@ import os
 from typing import Any, Dict
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-from google import genai
-from google.genai import types
 
 from ...core.config import settings
+from ...services import ai_types as types
 from ...services.openai_live import open_live
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-3.8-live"
-VOICE = "Leda"
-
-client = genai.Client(api_key=settings.GEMINI_API_KEY, http_options={"api_version": "v1beta"})
 
 INSTRUCTION = """You are Pip, a friendly helper sitting beside {name}, who is 4 years old.
 You can SEE the screen (images arrive about once a second) and HEAR {name}.
@@ -95,21 +90,17 @@ async def screen_tutor(websocket: WebSocket):
 
     name = str(auth_data.get("name") or "the child")[:40]
     config = types.LiveConnectConfig(
-        response_modalities=["AUDIO"],
         speech_config=types.SpeechConfig(
-            voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICE)),
             language_code="en-US",
         ),
-        input_audio_transcription=types.AudioTranscriptionConfig(),
-        output_audio_transcription=types.AudioTranscriptionConfig(),
         system_instruction=types.Content(parts=[types.Part(text=INSTRUCTION.format(name=name))]),
         tools=TOOLS,
     )
     counts = {"frames": 0, "audio": 0, "events": 0}
 
     try:
-        async with open_live(client, MODEL, config, decoded_token) as session:
-            await websocket.send_json({"type": "ready", "model": MODEL})
+        async with open_live(config, decoded_token) as session:
+            await websocket.send_json({"type": "ready", "model": settings.LUMINA_OPENAI_LIVE_MODEL})
 
             async def from_client():
                 while True:
@@ -131,7 +122,7 @@ async def screen_tutor(websocket: WebSocket):
                         await session.send_tool_response(function_responses=[types.FunctionResponse(
                             id=msg.get("id"), name=msg.get("name"), response={"result": msg.get("result", "ok")})])
 
-            async def from_gemini():
+            async def from_ai():
                 while True:
                     async for response in session.receive():
                         content = response.server_content
@@ -155,7 +146,7 @@ async def screen_tutor(websocket: WebSocket):
                         if content.turn_complete:
                             await websocket.send_json({"type": "turn_end"})
 
-            tasks = [asyncio.create_task(from_client()), asyncio.create_task(from_gemini())]
+            tasks = [asyncio.create_task(from_client()), asyncio.create_task(from_ai())]
             done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_EXCEPTION)
             for task in pending:
                 task.cancel()

@@ -1,6 +1,6 @@
 """
 Jev prerequisite-edge pilot — a parallel graph built from typed judgments,
-for comparison against the published (Gemini-authored) graphs. READ-ONLY on
+for comparison against the published (the model-authored) graphs. READ-ONLY on
 Firestore; writes only to the output directory.
 
 For every target subskill, every subskill in the same or an earlier grade of the

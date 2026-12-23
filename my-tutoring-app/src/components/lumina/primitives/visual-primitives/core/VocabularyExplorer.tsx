@@ -8,7 +8,7 @@
  * - fill_blank: a sentence with the word blanked; choose the word.
  * - context: a situation that never names the word; choose the word.
  *
- * Every item and key comes from `vocabularyExplorerWorkspace.ts`; Gemini writes only the word bank. Nothing on screen
+ * Every item and key comes from `vocabularyExplorerWorkspace.ts`; the model writes only the word bank. Nothing on screen
  * marks the answer before a check. Taught only on the shared tutor/JEV workspace (`withWorkspaceOnly`; its wiring is
  * `vocabularyExplorer.card.ts` + `vocabularyExplorer.boss.ts`): every check commits through `progress.commitCheck` with
  * a named miss, a word said aloud is judged by the tutor, and the runtime moves on. The levers are one lever set in

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { carriesLearner, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
-import { generateExhibitManifestStreaming } from '@/components/lumina/service/manifest/gemini-manifest';
+import { aiAllowed } from '@/components/lumina/service/aiProvider/router';
+import { generateExhibitManifestStreaming } from '@/components/lumina/service/manifest/generate-manifest';
 
 export async function POST(request: NextRequest) {
   try {
@@ -43,12 +44,14 @@ export async function POST(request: NextRequest) {
     // Start the manifest generation in the background
     (async () => {
       try {
-        const learnerFree = !carriesLearner(studentContext);
+        // A server that may not send a child's data still writes the lesson, without the child's record.
+        const forChild = aiAllowed('learner') ? studentContext : undefined;
+        const learnerFree = !carriesLearner(forChild);
         const manifest = await withDataScope(learnerFree ? 'content' : 'learner', () => generateExhibitManifestStreaming(
           topic,
           gradeLevel,
           objectives,
-          studentContext ?? undefined,
+          forChild ?? undefined,
           {
             onProgress: (message: string) => safeWrite({ type: 'progress', message }),
             onThinking: (thought: string) => safeWrite({ type: 'thinking', thought }),

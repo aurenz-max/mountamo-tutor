@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
 import { planLearningAdaptation } from './planLearningAdaptation';
 import { placeValueTeaching, baseTenTeaching, eligiblePlaceValueTeaching, eligibleBaseTenTeaching } from '../math/placeValueTeachingCapabilities';
 import { selectPlaceValueContrast, placeValueRemediationMoveFor } from '../math/placeValueRemediation';

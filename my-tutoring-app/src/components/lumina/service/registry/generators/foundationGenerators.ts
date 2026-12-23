@@ -10,7 +10,7 @@
 import { registerContextGenerator } from '../contentRegistry';
 
 // Foundation Generator Imports
-import { generateFoundationExplorer } from '../../foundation-explorer/gemini-foundation-explorer';
+import { generateFoundationExplorer } from '../../foundation-explorer/generate-foundation-explorer';
 
 // ============================================================================
 // Foundational Concept Primitives Registration

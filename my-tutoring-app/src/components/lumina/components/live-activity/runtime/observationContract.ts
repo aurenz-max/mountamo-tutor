@@ -3,6 +3,7 @@
  * to, and the bounds a request or a model answer is rechecked against. Client-safe —
  * the routes, the client observers and the server kinds all import it.
  */
+import { setHelpOff } from '../../../utils/helpAvailability';
 import type { RuntimeSnapshot } from './contract';
 
 export interface ItemScope { sessionEpoch: string; instanceId: string; itemId: string }
@@ -31,7 +32,11 @@ export const postObservation = <Request, Decision>(path: string, abstain: (reaso
     const response = await fetch(path, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request), signal,
     });
-    return response.ok ? response.json() : abstain('unavailable');
+    if (!response.ok) return abstain('unavailable');
+    const decision = await response.json();
+    // No reader is set up for this server, so a spoken answer gets no verdict: the lesson lets the child go on.
+    if (decision?.reason === 'not_configured') setHelpOff({ checks: true });
+    return decision;
   };
 
 /** The observation routes a lesson reads. */

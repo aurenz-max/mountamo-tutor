@@ -1,7 +1,7 @@
 /**
  * The candidates for a BLIND hearing of one spoken word: what the model chooses among when it is never told the answer.
  *
- * 11-13 bench: told the answer is "mat", gemini-decision-1 credits "hat" (0.89); asked which word it heard, it hears
+ * 11-13 bench: told the answer is "mat", an audio model credits "hat" (0.89); asked which word it heard, it hears
  * "hat" (0.95). So the model picks the word and code decides. The target is hidden among the item's known wrong reads
  * (`wordReadingMisses`) and every real CVC word one sound away, so the target is never simply the nearest word on the
  * list; each candidate carries the reading code assigns it. Client-safe: the bench shows the list.

@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Any
 
 from google.cloud import bigquery
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig
+from .ai_types import GenerateContentConfig
 
 from ..core.config import settings
 from ..models.weekly_plan import (
@@ -41,11 +41,9 @@ class WeeklyPlannerService:
         self.learning_paths_service = learning_paths_service
         self.bigquery_client = bigquery.Client(project=project_id)
 
-        # Initialize Gemini client
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required for weekly planner")
+        # Initialize AI client
 
-        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
+        self.ai_client = ai_client()
 
         logger.info("📅 WeeklyPlannerService initialized")
         if learning_paths_service:
@@ -130,7 +128,7 @@ class WeeklyPlannerService:
                 planned_activities=[PlannedActivity(**act) for act in weekly_plan_data['planned_activities']],
                 generated_at=datetime.utcnow().isoformat(),
                 last_updated_at=datetime.utcnow().isoformat(),
-                generation_model="gemini-2.5-flash",
+                generation_model="smart",
                 total_activities=len(weekly_plan_data['planned_activities']),
                 completed_activities=0,
                 assigned_activities=0
@@ -385,10 +383,10 @@ class WeeklyPlannerService:
         assessment_feedback: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
         """
-        Call Gemini LLM to generate structured weekly learning plan
+        Call the model LLM to generate structured weekly learning plan
         Uses strict JSON schema output for reliability
         """
-        logger.info(f"🤖 LLM_WEEKLY: Generating weekly plan via Gemini")
+        logger.info(f"🤖 LLM_WEEKLY: Generating weekly plan via the model")
 
         try:
             # Define strict JSON schema for weekly plan generation
@@ -449,12 +447,12 @@ class WeeklyPlannerService:
                 assessment_feedback=assessment_feedback
             )
 
-            logger.info(f"🤖 LLM_WEEKLY: Calling Gemini with prompt length: {len(prompt)} chars")
+            logger.info(f"🤖 LLM_WEEKLY: Calling the model with prompt length: {len(prompt)} chars")
             logger.debug(f"🤖 LLM_WEEKLY: Prompt preview: {prompt[:500]}...")
 
-            # Call Gemini with structured output
-            response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+            # Call the model with structured output
+            response = await self.ai_client.aio.models.generate_content(
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -465,7 +463,7 @@ class WeeklyPlannerService:
             )
 
             if not response or not response.text:
-                raise Exception("Empty response from Gemini")
+                raise Exception("Empty response from the model")
 
             logger.info(f"🤖 LLM_WEEKLY: Received response: {len(response.text)} chars")
 
@@ -499,7 +497,7 @@ class WeeklyPlannerService:
             return weekly_plan_data
 
         except Exception as e:
-            logger.error(f"❌ LLM_WEEKLY: Error calling Gemini: {e}")
+            logger.error(f"❌ LLM_WEEKLY: Error calling the model: {e}")
             import traceback
             logger.error(f"❌ LLM_WEEKLY: Stack trace: {traceback.format_exc()}")
             raise

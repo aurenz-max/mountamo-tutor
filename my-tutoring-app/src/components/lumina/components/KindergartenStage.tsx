@@ -10,7 +10,7 @@
  * must decode, no section headers, no objective badges, no adult chrome
  * (pre-reader contract, reader-fit Audit C).
  *
- * The Gemini Live tutor session is per-exhibit (owned by LuminaAIProvider in
+ * The Live voice tutor session is per-exhibit (owned by LuminaAIProvider in
  * LessonScreen), so mounting one section at a time is safe: on each advance we
  * switch on the same socket when the incoming frame mounts. The switch owns
  * orientation unless the primitive supplies its own scripted opening.
@@ -20,6 +20,7 @@ import React, { useCallback, useEffect, useMemo, useLayoutEffect, useState } fro
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { useHelpOff } from '../utils/useHelpOff';
 import { OrderedComponent } from '../types';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { OrderedSection } from './ManifestOrderRenderer';
@@ -38,6 +39,9 @@ const DISPLAY_DWELL_MS = 2500;
 /** Pause between an evaluable section completing and the arrow appearing, so
  * the primitive's own feedback moment lands before the navigation affordance. */
 const CELEBRATE_DELAY_MS = 1200;
+
+/** Wait before the arrow comes without a finished section, when the tutor or the answer checks are off. */
+const HELP_OFF_DWELL_MS = 6000;
 
 interface KindergartenStageProps {
   orderedComponents: OrderedComponent[];
@@ -109,6 +113,15 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
     return () => clearTimeout(dwellTimer);
   }, [activeIndex]);
 
+  // With no tutor or no answer check a section may never report, so the arrow comes anyway and nothing is scored.
+  const help = useHelpOff();
+  const helpIsOff = help.tutor || help.checks;
+  useEffect(() => {
+    if (!helpIsOff) return;
+    const t = setTimeout(() => setArrowReady(true), HELP_OFF_DWELL_MS);
+    return () => clearTimeout(t);
+  }, [helpIsOff, activeIndex]);
+
   useEffect(() => {
     if (arrowReady) return;
     if (isEvaluable) {
@@ -159,7 +172,8 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
             className={
               i === activeIndex
                 ? 'w-3.5 h-3.5 rounded-full bg-amber-300 ring-4 ring-amber-300/25 transition-all duration-500'
-                : i < activeIndex || sectionDone(s)
+                // Green means finished: a section gone past with no answer checked stays grey.
+                : sectionDone(s) || (i < activeIndex && !getPrimitive(s.componentId)?.supportsEvaluation)
                   ? 'w-2.5 h-2.5 rounded-full bg-emerald-400/90 transition-all duration-500'
                   : 'w-2.5 h-2.5 rounded-full bg-slate-600/60 transition-all duration-500'
             }

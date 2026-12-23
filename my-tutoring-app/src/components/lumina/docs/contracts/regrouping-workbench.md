@@ -4,7 +4,7 @@
   `service/qa/oracles/regrouping-workbench.ts`, W1 payloads 2026-10-09
 - **Component:** `primitives/visual-primitives/math/RegroupingWorkbench.tsx` · **Domain:** `regroupingWorkbenchWorkspace.ts`,
   `regroupingWorkbenchLevers.ts` · **Boss:** `regroupingWorkbench.card.ts` + `regroupingWorkbench.boss.ts` · **Generator:**
-  `service/math/gemini-regrouping-workbench.ts` · **Catalog:** `catalog/math.ts`
+  `service/math/generate-regrouping-workbench.ts` · **Catalog:** `catalog/math.ts`
 - **Modes:** `add_no_regroup` (β1.5), `subtract_no_regroup` (β2.5), `add_regroup` (β3.5), `subtract_regroup` (β4.5). The
   component grades on the session `operation` with operands parsed from each `problem` string.
 

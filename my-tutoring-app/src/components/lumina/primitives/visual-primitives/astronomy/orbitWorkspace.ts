@@ -6,7 +6,7 @@
  * orbit, so outcomes could not be keyed; K-1 always had the middle "Medium" picture as the answer, attempts were
  * retried until right, and a session with no challenge scored 100. The rebuild uses Newton's cannon: the rocket is
  * already above the air and gets one sideways push, and gravity alone decides the path. Every item and key is built by
- * code from that physics (`calculateOrbitalElements` in `orbitPhysics.ts`); Gemini writes the title and an overview.
+ * code from that physics (`calculateOrbitalElements` in `orbitPhysics.ts`); the model writes the title and an overview.
  * The flight is drawn only after the answer is checked, so the first answer is a committed prediction, never a trial.
  *
  * - pick_speed: 2-4 pushes drawn as sideways arrows; say or tap the one that makes the rocket fall back, go around in a

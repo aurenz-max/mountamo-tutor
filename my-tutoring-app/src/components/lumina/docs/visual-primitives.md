@@ -18,7 +18,7 @@ my-tutoring-app/src/components/lumina/
 │   ├── KnowledgeCheck.tsx            # Integrates visual primitives
 │   └── ...
 ├── service/
-│   └── geminiService.ts              # AI generation logic
+│   └── lessonService.ts              # AI generation logic
 ├── types.ts                          # TypeScript definitions
 └── docs/
     └── visual-primitives.md          # This file
@@ -27,7 +27,7 @@ my-tutoring-app/src/components/lumina/
 ### Data Flow
 
 ```
-1. AI Generation (geminiService.ts)
+1. AI Generation (lessonService.ts)
    ↓
 2. Schema Definition (Gemini API)
    ↓
@@ -166,7 +166,7 @@ export interface VisualPrimitive {
 }
 ```
 
-### 2. AI Schema (`geminiService.ts`)
+### 2. AI Schema (`lessonService.ts`)
 
 Define the Gemini API schema for AI generation:
 
@@ -325,7 +325,7 @@ export { YourNewPrimitive, type YourNewPrimitiveData } from './YourNewPrimitive'
 
 #### 4. Update Gemini Schema
 
-In `geminiService.ts`, update `generateKnowledgeCheckContent`:
+In `lessonService.ts`, update `generateKnowledgeCheckContent`:
 
 ```typescript
 // Add your schema definitions
@@ -532,7 +532,7 @@ import { YourNewPrimitiveData } from '../types';
    - **Check**: Data structure matches interface
 
 3. **Type mismatch errors**
-   - **Solution**: Update both `types.ts` AND `geminiService.ts`
+   - **Solution**: Update both `types.ts` AND `lessonService.ts`
    - **Solution**: Use type assertions `as YourType` carefully
 
 4. **AI generates wrong structure**
@@ -854,7 +854,7 @@ Based on `backend/app/generators/content_schemas.py`, consider adding:
 - **Backend Schema**: `backend/app/generators/content_schemas.py`
 - **Visual Metadata**: `VISUAL_TYPE_METADATA` dictionary
 - **Component Types**: `my-tutoring-app/src/components/lumina/types.ts`
-- **AI Service**: `my-tutoring-app/src/components/lumina/service/geminiService.ts`
+- **AI Service**: `my-tutoring-app/src/components/lumina/service/lessonService.ts`
 - **Gemini API**: [Google Generative AI Documentation](https://ai.google.dev/docs)
 
 ---

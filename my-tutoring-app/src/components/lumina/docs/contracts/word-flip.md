@@ -1,7 +1,7 @@
 # Contract: word-flip
 
 - **Derived:** 2026-09-28 · evidence window: DI port 3 (2026-08) + reader-fit (`WordFlip.reader-fit.test.tsx`) + workspace rollout B2 + w1 payload + git
-- **Component:** `primitives/visual-primitives/literacy/WordFlip.tsx` (workspace only) + boss `wordFlip.card.ts` / `wordFlip.boss.ts` + `wordFlipDomain.ts` (ask, key, misses, model pairs) + `wordFlipLevers.ts` (lever set) · **Generator:** `service/literacy/gemini-word-flip.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(wordFlipCard)`)
+- **Component:** `primitives/visual-primitives/literacy/WordFlip.tsx` (workspace only) + boss `wordFlip.card.ts` / `wordFlip.boss.ts` + `wordFlipDomain.ts` (ask, key, misses, model pairs) + `wordFlipLevers.ts` (lever set) · **Generator:** `service/literacy/generate-word-flip.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(wordFlipCard)`)
 - **Status:** ACTIVE (no open conflicts)
 
 Static derivation for the word-flip slice of handoff 22 L2.

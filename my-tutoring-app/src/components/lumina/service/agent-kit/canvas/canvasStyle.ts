@@ -1,9 +1,9 @@
 /**
- * The canvas style guide (USER 2026-11-14): one written look for every canvas, whoever writes it. Gemini reads
+ * The canvas style guide (USER 2026-11-14): one written look for every canvas, whoever writes it. The model reads
  * CANVAS_STYLE, CANVAS_MANIPULATIVES and CANVAS_EXAMPLE in its prompt (`canvasAuthor.ts`); Claude Code reads this file through
  * `/canvas-primitive`; `scripts/canvas-check.mjs` and the author's play result report `styleNotes` for both.
  *
- * Before this, the prompt said only "dark page, light text, 720px, 44px targets", and Gemini runs differed from each
+ * Before this, the prompt said only "dark page, light text, 720px, 44px targets", and AI runs differed from each
  * other and from the canvases Claude wrote (which copied an existing spec): instruction captions that said what to make, tip lines, kit
  * buttons and readouts under the picture, and a new colour set and gradients on each run.
  */

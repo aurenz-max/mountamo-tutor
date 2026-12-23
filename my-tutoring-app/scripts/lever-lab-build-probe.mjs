@@ -3,6 +3,7 @@
 // target levels/lifts many builds, a reference build passes and a one-over build misses, the ask names no seat or
 // weight it should not, and an unpinned broad lesson still gets the sandbox. Writes
 // qa/open-build/lever-lab-overnight/generation.json. Flash-lite only (title + intent routing). No student data, no Live.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -13,12 +14,12 @@ if (!process.argv.includes('--run')) {
   process.exit(0);
 }
 for (const envFile of ['.env.local', 'C:/Users/xbox3/claude web tutor/my-tutoring-app/.env.local']) {
-  if (process.env.GEMINI_API_KEY || !existsSync(envFile)) continue;
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  if (process.env.OPENAI_API_KEY || !existsSync(envFile)) continue;
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const print = (...args) => process.stdout.write(`${format(...args)}\n`);
@@ -34,7 +35,7 @@ const server = await vite.createServer({
 const runs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateLeverLab } = await loader.import('/src/components/lumina/service/engineering/gemini-lever-lab.ts');
+  const { generateLeverLab } = await loader.import('/src/components/lumina/service/engineering/generate-lever-lab.ts');
   const L = await loader.import('/src/components/lumina/primitives/visual-primitives/engineering/leverLabBuild.ts');
   const cases = [
     ['k-balance', 'K', 'Kindergarten', 'build_balance', 'Balance a seesaw', ['build_balance']],

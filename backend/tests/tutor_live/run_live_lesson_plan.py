@@ -1,6 +1,6 @@
 """Planned live lesson drive (LIVE_LESSON_ROADMAP phase 1, LA-02/LA-03).
 
-Real backend, real Gemini Live, real plan bridge. The browser is SIMULATED and
+Real backend, real Live voice, real plan bridge. The browser is SIMULATED and
 labeled as such: mount receipts, the ten-frame DI runner's cues (production
 strings from scripts/live-lesson-plan-fixture.mjs), NumberLine's check cues and
 completion report, and text student answers. It checks the planned route and

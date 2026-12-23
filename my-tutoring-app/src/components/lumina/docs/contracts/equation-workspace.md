@@ -1,7 +1,7 @@
 # Contract: equation-workspace
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C17) for the workspace and lever requirements only. A full `/primitive-contract equation-workspace` derivation (consumers per algebra skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/EquationWorkspace.tsx` · **Workspace:** `equationWorkspaceDomain.ts` · **Levers:** `equationWorkspaceLevers.ts` · **Generator:** `service/math/gemini-equation-workspace.ts` · **Oracle:** `service/qa/oracles/equation-workspace.ts` · **Boss:** `primitives/visual-primitives/math/equationWorkspace.card.ts` + `equationWorkspace.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`equation-workspace`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/EquationWorkspace.tsx` · **Workspace:** `equationWorkspaceDomain.ts` · **Levers:** `equationWorkspaceLevers.ts` · **Generator:** `service/math/generate-equation-workspace.ts` · **Oracle:** `service/qa/oracles/equation-workspace.ts` · **Boss:** `primitives/visual-primitives/math/equationWorkspace.card.ts` + `equationWorkspace.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`equation-workspace`)
 
 ## Requirements
 

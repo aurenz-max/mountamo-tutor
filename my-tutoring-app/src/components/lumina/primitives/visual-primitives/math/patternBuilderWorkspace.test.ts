@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { patternBuilderMiss, repeatKey, shownRow, type PatternBuilderView } from './patternBuilderWorkspace';
-import { buildRowChallenge, rowShapesFor } from '../../../service/math/gemini-pattern-builder';
+import { buildRowChallenge, rowShapesFor } from '../../../service/math/generate-pattern-builder';
 import { groupsFact, practiceItem, practiceLeaks } from './patternBuilderLevers';
 import { validatePatternBuilderData } from './patternBuilder.boss';
 import type { PatternBuilderChallenge } from './PatternBuilder';

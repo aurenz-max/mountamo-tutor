@@ -1,7 +1,7 @@
 # Contract: word-sorter
 
 - **Derived:** 2026-09-28 · evidence window: workspace rollout C2 + w1 payloads + `WordSorter.workspace.test.tsx` + git
-- **Component:** `primitives/visual-primitives/literacy/WordSorter.tsx` (workspace only) + `wordSorter.card.ts` + `wordSorter.boss.ts` (spoken preset) + `wordSorterDomain.ts` (build gates, ask, key, misses, scene) + `wordSorterLevers.ts` (lever set) · **Generator:** `service/literacy/gemini-word-sorter.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`word-sorter`)
+- **Component:** `primitives/visual-primitives/literacy/WordSorter.tsx` (workspace only) + `wordSorter.card.ts` + `wordSorter.boss.ts` (spoken preset) + `wordSorterDomain.ts` (build gates, ask, key, misses, scene) + `wordSorterLevers.ts` (lever set) · **Generator:** `service/literacy/generate-word-sorter.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`word-sorter`)
 - **Status:** ACTIVE (no open conflicts)
 
 Static derivation for the word-sorter slice of handoff 22 L4.

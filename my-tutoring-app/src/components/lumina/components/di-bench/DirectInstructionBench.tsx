@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * DirectInstructionBench — Live-judged Direct Instruction over one Gemini Live
+ * DirectInstructionBench — Live-judged Direct Instruction over one Live voice
  * session; pilot consumer of the judged-loop engine.
  *
  * The engine (useJudgedSpeechLoop → judgedLoopModel + useLiveVoiceTurns) owns
@@ -37,11 +37,11 @@ interface DirectInstructionBenchProps {
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-/** Manual voice-activity mode. Run 3 proved Gemini's automatic VAD gates on
+/** Manual voice-activity mode. Run 3 proved the model's automatic VAD gates on
  *  speech-likeness, not energy: it ignored sustained hums louder than words it
  *  committed, while promoting noise/echo into phantom turns. So the engine's
  *  amplitude detector brackets every learner turn via activityStart/End, and
- *  Gemini's VAD is disabled entirely. */
+ *  The model's VAD is disabled entirely. */
 const DI_AUDIO_INPUT = {
   manual_activity: true,
 };
@@ -402,11 +402,11 @@ const DirectInstructionBenchContent: React.FC<DirectInstructionBenchProps> = ({ 
       at: new Date().toISOString(),
       config: {
         architecture: 'judged-speech-loop-engine-with-di-progression-policy',
-        live: 'gemini-3.1-flash-live-preview-audio-with-input-output-transcription',
-        judge: 'gemini-live-in-band (affirm="Yes", correct="My turn")',
+        live: 'openai-realtime-audio-with-input-output-transcription',
+        judge: 'live-tutor-in-band (affirm="Yes", correct="My turn")',
         crossCheck: 'whole-token-asr-alias-match-on-input-transcript (passive)',
         timing: 'frontend:tutor-audio-fall-to-live-input-transcription-arrival',
-        geminiVad: { ...DI_AUDIO_INPUT, note: 'automatic VAD disabled; client brackets turns' },
+        aiVad: { ...DI_AUDIO_INPUT, note: 'automatic VAD disabled; client brackets turns' },
         engine: {
           attemptAnchor: 'local-voice-turn-close (DI-1); transcripts annotate, never anchor',
           verdictScan: 'sentence-opener sentinels over post-attempt tutor output',
@@ -460,7 +460,7 @@ const DirectInstructionBenchContent: React.FC<DirectInstructionBenchProps> = ({ 
           <div>
             <h2 className="text-sm font-semibold text-slate-200">Live lesson set</h2>
             <p className="mt-1 max-w-2xl text-xs text-slate-500">
-              Manual VAD: the local mic detector brackets every turn (Gemini’s auto-VAD is off) — speak above the RMS threshold and the turn is yours, even over the tutor: talking while she speaks interrupts her mid-line. Affirmations begin “Yes”, corrections begin “My turn”; the alias match stays a passive disagreement meter.
+              Manual VAD: the local mic detector brackets every turn (the model’s auto-VAD is off) — speak above the RMS threshold and the turn is yours, even over the tutor: talking while she speaks interrupts her mid-line. Affirmations begin “Yes”, corrections begin “My turn”; the alias match stays a passive disagreement meter.
             </p>
           </div>
           <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-[10px] uppercase tracking-wide text-cyan-200">

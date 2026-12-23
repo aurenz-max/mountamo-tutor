@@ -24,7 +24,7 @@ const remediation = await runner.import('/src/components/lumina/service/math/are
 const { areaModelOracle } = await runner.import('/src/components/lumina/service/qa/oracles/area-model.ts');
 const { planLearningAdaptation } = await runner.import('/src/components/lumina/service/generation/planLearningAdaptation.ts');
 // Importing the generation service registers every generator in the shared registry instance.
-const { normalizeGradeLevel } = await runner.import('/src/components/lumina/service/geminiService.ts');
+const { normalizeGradeLevel } = await runner.import('/src/components/lumina/service/lessonService.ts');
 const { getGenerator } = await runner.import('/src/components/lumina/service/registry/contentRegistry.ts');
 
 // REPEAT=1: reuse the distilled texts saved in OUT, skip D and P, and draw the borderline generation cases REPEAT_DRAWS times.

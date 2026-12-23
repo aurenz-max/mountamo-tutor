@@ -1,6 +1,6 @@
 import 'server-only';
-import { ThinkingLevel, Type } from '@google/genai';
-import { ai } from '../geminiClient';
+import { ThinkingLevel, Type } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import { deliveredLearningObservations, requestMemo } from '../generation/generationRequest';
 import { scopedNotes, type OfferedNote, type TaskScope } from '../generation/learningObservationPacket';
 import { attemptNotesOff, cleanLearnerNotes, type LearnerNote } from './notes';
@@ -22,7 +22,7 @@ const APPLY_SCHEMA = { type: Type.OBJECT, properties: { applicable: { type: Type
 export async function pickApplicableNotes(assignment: NoteAssignment, offered: readonly OfferedNote[]): Promise<LearnerNote[]> {
   if (!offered.length || !assignment.objective.trim()) return [];
   try {
-    const response = await ai.models.generateContent({ model: 'gemini-flash-latest',
+    const response = await ai.models.generateContent({ model: 'smart',
       contents: `A child is about to do an assignment. Below are notes from the child's earlier activities.
 Pick the notes that should change what THIS assignment contains. A note applies only when both hold:
 1. The specific thing it names (a sound, a word, a number range, a kind of item, a step) is part of what the assignment's objective asks the child to do, or a direct prerequisite of it. Shared subject or a similar activity is not enough.

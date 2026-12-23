@@ -13,8 +13,8 @@
  *
  * Any agent primitive whose items are surface items runs this; it supplies the prompt and the lesson, never a loop.
  */
-import type { Content, Part } from '@google/genai';
-import { ai } from '../geminiClient';
+import type { Content, Part } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import { priceCall } from '../spend/spendMeter';
 import { startTrace, tallyDisplays, type KitTrace, type RunRecord } from './trace';
 import { ALL_DISPLAYS, displayMenu, displayPrompt, displayText, readDisplay, sameState, withHighlight, type Display } from './displays';
@@ -252,7 +252,7 @@ interface Generated { json: Args; content: Content; seconds: number; tokens: num
 async function gen(contents: Content[], trace: KitTrace): Promise<Generated> {
   const started = Date.now();
   const res = await ai.models.generateContent({ model: MODEL, contents, config: { responseMimeType: 'application/json' } });
-  const costUsd = priceCall(MODEL, res.usageMetadata);
+  const costUsd = priceCall(res.usageMetadata);
   trace.addCost(costUsd);
   const json = JSON.parse(res.text ?? '{}') as Args;
   const usage = res.usageMetadata;

@@ -139,7 +139,7 @@ fn start(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
         .env("HOSTNAME", "127.0.0.1")
         .env("NODE_ENV", "production")
         .env("LUMINA_BACKEND_URL", format!("http://127.0.0.1:{API_PORT}"))
-        .env("LUMINA_SPEND_DIR", data.join("gemini-spend"))
+        .env("LUMINA_SPEND_DIR", data.join("ai-spend"))
         .env("LUMINA_FIT_LEDGER_DIR", data.join("fit-gate"))
         .env("LUMINA_GEN_DISPLAY_DIR", data.join("gen-display"));
 

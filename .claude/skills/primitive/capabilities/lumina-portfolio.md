@@ -71,7 +71,7 @@ Primitive components: `my-tutoring-app/src/components/lumina/primitives/`
 - Glob `**/*.tsx` to find all built primitives by domain subdirectory
 
 ### Generators (what produces content)
-Generator files: `my-tutoring-app/src/components/lumina/service/*/gemini-*.ts`
+Generator files: `my-tutoring-app/src/components/lumina/service/*/generate-*.ts`
 Generator registry: `my-tutoring-app/src/components/lumina/service/registry/generators/`
 
 ### Backend Registry (what's calibrated)
@@ -105,7 +105,7 @@ Full portfolio overview. This is your "state of the union" view.
 
 1. **Read all catalog files** — extract every registered primitive with domain, eval mode count, eval support flag
 2. **Glob all built components** — `my-tutoring-app/src/components/lumina/primitives/**/*.tsx`
-3. **Glob all generators** — `my-tutoring-app/src/components/lumina/service/*/gemini-*.ts`
+3. **Glob all generators** — `my-tutoring-app/src/components/lumina/service/*/generate-*.ts`
 4. **Read backend registry** — extract all primitives with calibrated eval modes
 5. **Scan PRD directory** — list all PRDs, extract planned primitive counts (scan for `## ` headers that name primitives, or tables listing primitives)
 
@@ -195,7 +195,7 @@ For each planned primitive, check:
 
 1. **Component exists?** — Glob `primitives/*/<Name>.tsx` or similar
 2. **Catalog entry?** — Search domain catalog file for the ID
-3. **Generator?** — Check for `gemini-<id>.ts` in the domain service folder
+3. **Generator?** — Check for `generate-<id>.ts` in the domain service folder
 4. **Backend registry?** — Search `problem_type_registry.py` for the ID
 5. **Eval modes wired?** — Count eval modes in catalog vs planned in PRD
 6. **Eval tested?** — Check `qa/eval-reports/<id>-*.md` for reports
@@ -420,7 +420,7 @@ Guided PRD development workflow. For creating new PRDs or enhancing existing one
      - Grade band progression
      - Interaction model
      - Eval modes (with difficulty tiers)
-     - Gemini generation constraints
+     - AI generation constraints
      - Standards alignment
    - Implementation Roadmap
 
@@ -561,7 +561,7 @@ The scope document must be **self-contained** — a new chat window with no conv
 
 ### Design Constraints
 - Living simulation pattern (if applicable)
-- Gemini schema simplicity (3-4 types max)
+- AI schema simplicity (3-4 types max)
 - Multi-phase hooks (useChallengeProgress, usePhaseResults)
 - Any domain-specific requirements
 

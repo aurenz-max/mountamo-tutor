@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 import { authorMachines, authoredErrors, type AuthoredMachine } from './machine-author';
 import { assembleMachineWorkshop } from './machine-workshop-generator';
 import { validateMachineWorkshopData } from '../../primitives/visual-primitives/engineering/machineWorkshop.boss';

@@ -1679,18 +1679,18 @@ New directory: `service/vehicles/` with individual generator files. New `vehicle
 
 | # | Primitive | Component File | Generator File |
 |---|-----------|---------------|---------------|
-| 1 | `flight-forces-explorer` | `primitives/visual-primitives/vehicles/FlightForcesExplorer.tsx` | `service/vehicles/gemini-flight-forces-explorer.ts` |
-| 2 | `airfoil-lab` | `primitives/visual-primitives/vehicles/AirfoilLab.tsx` | `service/vehicles/gemini-airfoil-lab.ts` |
-| 3 | `paper-airplane-designer` | `primitives/visual-primitives/vehicles/PaperAirplaneDesigner.tsx` | `service/vehicles/gemini-paper-airplane-designer.ts` |
+| 1 | `flight-forces-explorer` | `primitives/visual-primitives/vehicles/FlightForcesExplorer.tsx` | `service/vehicles/generate-flight-forces-explorer.ts` |
+| 2 | `airfoil-lab` | `primitives/visual-primitives/vehicles/AirfoilLab.tsx` | `service/vehicles/generate-airfoil-lab.ts` |
+| 3 | `paper-airplane-designer` | `primitives/visual-primitives/vehicles/PaperAirplaneDesigner.tsx` | `service/vehicles/generate-paper-airplane-designer.ts` |
 | 4 | `flight-control-surfaces` | `primitives/visual-primitives/vehicles/FlightControlSurfaces.tsx` | `service/vehicles/gemini-flight-control-surfaces.ts` |
 | 5 | `wind-tunnel-simulator` | `primitives/visual-primitives/vehicles/WindTunnelSimulator.tsx` | `service/vehicles/gemini-wind-tunnel-simulator.ts` |
-| 6 | `machine-profile` | `primitives/visual-primitives/vehicles/MachineProfile.tsx` | `service/vehicles/gemini-machine-profile.ts` |
-| 7 | `engine-explorer` | `primitives/visual-primitives/vehicles/EngineExplorer.tsx` | `service/vehicles/gemini-engine-explorer.ts` |
+| 6 | `machine-profile` | `primitives/visual-primitives/vehicles/MachineProfile.tsx` | `service/vehicles/generate-machine-profile.ts` |
+| 7 | `engine-explorer` | `primitives/visual-primitives/vehicles/EngineExplorer.tsx` | `service/vehicles/generate-engine-explorer.ts` |
 | 8 | `cockpit-explorer` | `primitives/visual-primitives/vehicles/CockpitExplorer.tsx` | `service/vehicles/gemini-cockpit-explorer.ts` |
-| 9 | `vehicle-comparison-lab` | `primitives/visual-primitives/vehicles/VehicleComparisonLab.tsx` | `service/vehicles/gemini-vehicle-comparison-lab.ts` |
-| 10 | `propulsion-lab` | `primitives/visual-primitives/vehicles/PropulsionLab.tsx` | `service/vehicles/gemini-propulsion-lab.ts` |
-| 11 | `propulsion-timeline` | `primitives/visual-primitives/vehicles/PropulsionTimeline.tsx` | `service/vehicles/gemini-propulsion-timeline.ts` |
-| 12 | `vehicle-design-studio` | `primitives/visual-primitives/vehicles/VehicleDesignStudio.tsx` | `service/vehicles/gemini-vehicle-design-studio.ts` |
+| 9 | `vehicle-comparison-lab` | `primitives/visual-primitives/vehicles/VehicleComparisonLab.tsx` | `service/vehicles/generate-vehicle-comparison-lab.ts` |
+| 10 | `propulsion-lab` | `primitives/visual-primitives/vehicles/PropulsionLab.tsx` | `service/vehicles/generate-propulsion-lab.ts` |
+| 11 | `propulsion-timeline` | `primitives/visual-primitives/vehicles/PropulsionTimeline.tsx` | `service/vehicles/generate-propulsion-timeline.ts` |
+| 12 | `vehicle-design-studio` | `primitives/visual-primitives/vehicles/VehicleDesignStudio.tsx` | `service/vehicles/generate-vehicle-design-studio.ts` |
 | 13 | `cargo-loading-challenge` | `primitives/visual-primitives/vehicles/CargoLoadingChallenge.tsx` | `service/vehicles/gemini-cargo-loading-challenge.ts` |
 | 14 | `journey-planner` | `primitives/visual-primitives/vehicles/JourneyPlanner.tsx` | `service/vehicles/gemini-journey-planner.ts` |
 | 15 | `how-it-moves` | `primitives/visual-primitives/vehicles/HowItMoves.tsx` | `service/vehicles/gemini-how-it-moves.ts` |

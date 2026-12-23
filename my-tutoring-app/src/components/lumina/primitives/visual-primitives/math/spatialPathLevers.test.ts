@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
-import { selectSpatialPathChallenges } from '../../../service/math/gemini-spatial-path';
+import { selectSpatialPathChallenges } from '../../../service/math/generate-spatial-path';
 import type { SpatialPathChallenge } from './SpatialPath';
 import { ROUTE_MISSES } from './spatialPath.card';
 import {

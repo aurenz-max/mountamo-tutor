@@ -1,5 +1,6 @@
 // Real production generation plus deterministic model verification and the workspace asks.
 // Does not submit student data or simulate a live microphone session.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -9,12 +10,12 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate all six weight modes at easy, medium and hard.');
   process.exit(0);
 }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const root = process.cwd();
@@ -26,7 +27,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateBalanceScale } = await loader.import('/src/components/lumina/service/math/gemini-balance-scale.ts');
+  const { generateBalanceScale } = await loader.import('/src/components/lumina/service/math/generate-balance-scale.ts');
   const model = await loader.import('/src/components/lumina/primitives/visual-primitives/math/balanceEqualityModel.ts');
   const workshop = await loader.import('/src/components/lumina/primitives/visual-primitives/math/balanceWorkshopModel.ts');
   const { balanceScaleBoss } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/balanceScale.boss.ts');

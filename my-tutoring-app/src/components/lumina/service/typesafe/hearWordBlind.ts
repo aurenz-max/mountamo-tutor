@@ -1,5 +1,6 @@
 import 'server-only';
-import { runsOnOpenAI, systemOne } from '../manifest/typesafe/typesafeClient';
+import { systemOne } from '../manifest/typesafe/typesafeClient';
+import { assertAiAllowed } from '../aiProvider/router';
 import { hearPick } from '../manifest/typesafe/openaiDecisions';
 import { blindWordCandidates, letterOptionsText, otherHeldWithVowel, type BlindCandidate } from './blindWordCandidates';
 import { DECISIONS_HEAR_MODEL } from '../../components/live-activity/runtime/spokenHearContract';
@@ -69,8 +70,9 @@ export async function hearBlind(candidates: BlindCandidate[], audioBase64: strin
   // A silent clip never reaches the model: GPT-6.3 Astra "heard" the target in one at 0.94 (2026-12-22 bench).
   if (isSilentWav(audioBase64)) return { heard: null, p: null, reading: null, top: [], ms: 0, error: 'silent clip' };
   try {
-    // A letter's 54 options on OpenAI: a short list and two picks, instead of a number for each.
-    if (runsOnOpenAI(model) && candidates.some(c => c.brief)) {
+    // A letter's 54 options: a short list and two picks, instead of a number for each.
+    if (candidates.some(c => c.brief)) {
+      assertAiAllowed();
       const listed = new Set(candidates.map(c => c.key));
       const { top } = await hearPick(setting, letterOptionsText(candidates), k => listed.has(k) || otherHeldWithVowel(k),
         { type: 'audio', mime_type: 'audio/wav', data: evenWav(audioBase64) }, signal);

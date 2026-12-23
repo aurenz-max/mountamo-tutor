@@ -2,14 +2,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PRESCHOOL_LESSON, canvasPool, findCanvas, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';
 import { CANVAS_PILOT } from './library/pilot';
-import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/gemini-manifest';
+import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/generate-manifest';
 import { flattenManifestToLayout } from '../../manifest/flattenManifest';
 import type { ExhibitManifest } from '../../../types';
 
 vi.mock('./pilotVotes', async (orig) => ({ ...(await orig<typeof import('./pilotVotes')>()), heldCanvasIds: () => held }));
 // Generated ids come from the model; only the schema's reply is faked, and code's own filters run for real.
 const { generateContent } = vi.hoisted(() => ({ generateContent: vi.fn() }));
-vi.mock('../../geminiClient', () => ({ ai: { models: { generateContent } } }));
+vi.mock('../../aiClient', () => ({ ai: { models: { generateContent } } }));
 let held = new Set<string>();
 afterEach(() => { held = new Set(); generateContent.mockReset(); });
 

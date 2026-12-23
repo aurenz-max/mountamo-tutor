@@ -12,7 +12,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { SHAPE_MENU, isPolygon } from '../../../service/direct-instruction/gemini-di-shapes';
+import { SHAPE_MENU, isPolygon } from '../../../service/direct-instruction/generate-di-shapes';
 import {
   SAFE_ROTATION_DEG,
   SHAPE_GEOMETRY,

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { CuratorCompanion } from './CuratorCompanion';
 import { getPrimitive } from '../config/primitiveRegistry';
-import type { FeatureExhibitData } from '../service/feature-exhibit/gemini-feature-exhibit';
+import type { FeatureExhibitData } from '../service/feature-exhibit/generate-feature-exhibit';
 import {
   EvaluationProvider,
   useEvaluationContext,

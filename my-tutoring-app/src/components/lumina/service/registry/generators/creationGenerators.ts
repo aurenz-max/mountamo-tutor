@@ -5,7 +5,7 @@
  */
 
 import { registerContextGenerator } from '../contentRegistry';
-import { generateOpenBuilder } from '../../creation/gemini-open-builder';
+import { generateOpenBuilder } from '../../creation/generate-open-builder';
 
 // Open Builder (build freely from a hopper to meet a goal; an inspector judges the build)
 registerContextGenerator('open-builder', async (ctx) => ({

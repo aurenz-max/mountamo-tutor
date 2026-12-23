@@ -215,7 +215,7 @@ service/
 ├── literacy/
 │   └── gemini-literacy-fast-fact.ts   ← NEW
 ├── math/
-│   └── gemini-math-fast-fact.ts       ← NEW (separate from gemini-math-fact-fluency.ts)
+│   └── gemini-math-fast-fact.ts       ← NEW (separate from generate-math-fact-fluency.ts)
 ```
 
 ### 6.2 Generator Contract
@@ -247,7 +247,7 @@ that `acceptableAnswers` would also accept is removed.
 **The correct option must move.** Parking it in one slot makes the drill winnable by
 position; distribute it across slots over the challenge set.
 
-Enforced in code by `gemini-fast-fact.ts` (`normalizeOptions`, `visualLeaksAnswer`,
+Enforced in code by `generate-fast-fact.ts` (`normalizeOptions`, `visualLeaksAnswer`,
 `stemLeaksAnswer`, `placeAnswerAtSlot`) and verified independently by the fast-fact
 oracle (`service/qa/oracles/fast-fact.ts`). Every rule above was written from a live
 2026-08-06 failure, not from theory.

@@ -4,7 +4,7 @@
  * Diagnosis Lab — the mock-first bench for the Misconception Loop (PRD Phase 0).
  *
  * Feeds the golden evidence set (evaluation/diagnosis/scenarios.ts) through the
- * live distiller (real Gemini flash, via the `/api/lumina` `distillMisconception`
+ * live distiller (real the model, via the `/api/lumina` `distillMisconception`
  * action) and shows evidence vs. verdict side by side. This is where we tune the
  * distiller's honesty BEFORE any backend exists.
  *

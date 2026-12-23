@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { KnowledgeCheck } from '../primitives/KnowledgeCheck';
 import { ProblemData, ProblemType, InsetType } from '../types';
-import { generateKnowledgeCheckProblems } from '../service/geminiClient-api';
+import { generateKnowledgeCheckProblems } from '../service/lessonApi';
 import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
 import { CuratorCompanion } from './CuratorCompanion';
 

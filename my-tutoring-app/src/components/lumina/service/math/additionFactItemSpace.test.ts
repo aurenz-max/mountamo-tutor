@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { factItem, factStamp, tierFactPool } from './additionFactItemSpace';
-import { buildAdditionFactSession, sessionCount, strategyPool } from './gemini-addition-fact-strategies';
+import { buildAdditionFactSession, sessionCount, strategyPool } from './generate-addition-fact-strategies';
 import type { AdditionFactStrategy } from '../../primitives/visual-primitives/math/AdditionFactStrategies';
 
 const TIERS = ['easy', 'medium', 'hard'] as const;

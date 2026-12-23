@@ -1,39 +1,43 @@
 /**
- * Picks the company for each AI call, by what the call carries (`dataScope.ts`).
+ * Every AI call goes to OpenAI. This file decides whether a call may be made at all, by what it carries (`dataScope.ts`).
  *
- *   LUMINA_CONTENT_AI=openai   lessons and pictures with nothing about a child
- *   LUMINA_LEARNER_AI=openai   everything else, and only with one of these beside it:
- *                                OPENAI_ZDR_APPROVED=yes   OpenAI has confirmed zero data retention for the account
- *                                LUMINA_HOME_SERVER=yes    this server serves only Chris's own household (his choice, 2026-12-22).
- *                                                          Ignored on Vercel, which other families can reach.
- *
- * Both default to Gemini. A call OpenAI cannot run stays on Gemini (none is known today).
+ * `content` always may. `learner` may only with one of these set, because OpenAI may not receive a young child's data before it
+ * has confirmed that it stores none of it:
+ *   OPENAI_ZDR_APPROVED=yes   OpenAI has confirmed zero data retention for the account
+ *   LUMINA_HOME_SERVER=yes    this server serves only Chris's own household (his choice, 2026-12-22). Ignored on Vercel, which
+ *                             other families can reach.
  */
-import type { GenerateContentParameters, GoogleGenAI } from '@google/genai';
+import type { AiClient, GenerateContentParameters } from './aiTypes';
 import { currentDataScope, type DataScope } from './dataScope';
 import { openaiClient, unsupported } from './openaiAdapter';
 
-export function providerFor(scope: DataScope): 'openai' | 'gemini' {
-  if (scope === 'content') return process.env.LUMINA_CONTENT_AI === 'openai' ? 'openai' : 'gemini';
+export function aiAllowed(scope: DataScope): boolean {
+  if (scope === 'content') return true;
   const env = process.env;
-  const allowed = env.OPENAI_ZDR_APPROVED === 'yes' || (env.LUMINA_HOME_SERVER === 'yes' && !env.VERCEL);
-  return env.LUMINA_LEARNER_AI === 'openai' && allowed ? 'openai' : 'gemini';
+  return env.OPENAI_ZDR_APPROVED === 'yes' || (env.LUMINA_HOME_SERVER === 'yes' && !env.VERCEL);
 }
 
-const said = new Set<string>();
-function useOpenAI(p: GenerateContentParameters): boolean {
-  if (providerFor(currentDataScope()) !== 'openai') return false;
+/** A call about a child on a server that may not send one. Nothing was sent. */
+export class LearnerDataNotAllowed extends Error {
+  constructor() {
+    super('This server may not send a child\'s data to OpenAI: set LUMINA_HOME_SERVER=yes at home, or OPENAI_ZDR_APPROVED=yes once OpenAI has approved it.');
+    this.name = 'LearnerDataNotAllowed';
+  }
+}
+
+export function assertAiAllowed(scope: DataScope = currentDataScope()): void {
+  if (!aiAllowed(scope)) throw new LearnerDataNotAllowed();
+}
+
+function check(p: GenerateContentParameters): void {
+  assertAiAllowed();
   const why = unsupported(p);
-  if (why && !said.has(why)) { said.add(why); console.warn(`[ai] ${why} is not on OpenAI: that call stays on Gemini`); }
-  return !why;
+  if (why) throw new Error(`OpenAI cannot take ${why}`);
 }
 
-/** Puts the choice in front of the client's two calls and returns the client. */
-export function routeClient(client: GoogleGenAI): GoogleGenAI {
-  const models = client.models;
-  const generate = models.generateContent.bind(models);
-  const stream = models.generateContentStream.bind(models);
-  models.generateContent = async p => (useOpenAI(p) ? openaiClient.generateContent(p) : generate(p));
-  models.generateContentStream = async p => (useOpenAI(p) ? openaiClient.generateContentStream(p) : stream(p));
-  return client;
-}
+export const createAiClient = (): AiClient => ({
+  models: {
+    generateContent: async p => { check(p); return openaiClient.generateContent(p); },
+    generateContentStream: async p => { check(p); return openaiClient.generateContentStream(p); },
+  },
+});

@@ -1405,17 +1405,17 @@ New directory: `service/math-phase2/` with individual generator files. Alternati
 
 | # | Primitive | Component File | Generator File |
 |---|-----------|---------------|---------------|
-| 1 | `ten-frame` | `primitives/visual-primitives/math/TenFrame.tsx` | `service/math-phase2/gemini-ten-frame.ts` |
-| 2 | `counting-board` | `primitives/visual-primitives/math/CountingBoard.tsx` | `service/math-phase2/gemini-counting-board.ts` |
-| 3 | `pattern-builder` | `primitives/visual-primitives/math/PatternBuilder.tsx` | `service/math-phase2/gemini-pattern-builder.ts` |
-| 4 | `skip-counting-runner` | `primitives/visual-primitives/math/SkipCountingRunner.tsx` | `service/math-phase2/gemini-skip-counting-runner.ts` |
-| 5 | `regrouping-workbench` | `primitives/visual-primitives/math/RegroupingWorkbench.tsx` | `service/math-phase2/gemini-regrouping-workbench.ts` |
-| 6 | `multiplication-explorer` | `primitives/visual-primitives/math/MultiplicationExplorer.tsx` | `service/math-phase2/gemini-multiplication-explorer.ts` |
+| 1 | `ten-frame` | `primitives/visual-primitives/math/TenFrame.tsx` | `service/math-phase2/generate-ten-frame.ts` |
+| 2 | `counting-board` | `primitives/visual-primitives/math/CountingBoard.tsx` | `service/math-phase2/generate-counting-board.ts` |
+| 3 | `pattern-builder` | `primitives/visual-primitives/math/PatternBuilder.tsx` | `service/math-phase2/generate-pattern-builder.ts` |
+| 4 | `skip-counting-runner` | `primitives/visual-primitives/math/SkipCountingRunner.tsx` | `service/math-phase2/generate-skip-counting-runner.ts` |
+| 5 | `regrouping-workbench` | `primitives/visual-primitives/math/RegroupingWorkbench.tsx` | `service/math-phase2/generate-regrouping-workbench.ts` |
+| 6 | `multiplication-explorer` | `primitives/visual-primitives/math/MultiplicationExplorer.tsx` | `service/math-phase2/generate-multiplication-explorer.ts` |
 | 7 | `clock-explorer` | `primitives/visual-primitives/math/ClockExplorer.tsx` | `service/math-phase2/gemini-clock-explorer.ts` |
-| 8 | `measurement-tools` | `primitives/visual-primitives/math/MeasurementTools.tsx` | `service/math-phase2/gemini-measurement-tools.ts` |
+| 8 | `measurement-tools` | `primitives/visual-primitives/math/MeasurementTools.tsx` | `service/math-phase2/generate-measurement-tools.ts` |
 | 9 | `money-counter` | `primitives/visual-primitives/math/MoneyCounter.tsx` | `service/math-phase2/gemini-money-counter.ts` |
-| 10 | `shape-builder` | `primitives/visual-primitives/math/ShapeBuilder.tsx` | `service/math-phase2/gemini-shape-builder.ts` |
-| 11 | `net-folder` | `primitives/visual-primitives/math/NetFolder.tsx` | `service/math-phase2/gemini-net-folder.ts` |
+| 10 | `shape-builder` | `primitives/visual-primitives/math/ShapeBuilder.tsx` | `service/math-phase2/generate-shape-builder.ts` |
+| 11 | `net-folder` | `primitives/visual-primitives/math/NetFolder.tsx` | `service/math-phase2/generate-net-folder.ts` |
 | 12 | `angle-explorer` | `primitives/visual-primitives/math/AngleExplorer.tsx` | `service/math-phase2/gemini-angle-explorer.ts` |
 
 ### Existing Files Modified

@@ -4,7 +4,7 @@ import {
   generateExhibitManifestWithObjectivesStreaming,
   buildCompleteExhibitFromManifestStreaming,
   type ManifestProgressCallback,
-} from '../service/geminiClient-api';
+} from '../service/lessonApi';
 import { GameState, type ExhibitData, type ExhibitManifest, type IntroBriefingData } from '../types';
 import type { GradeLevel } from '../components/GradeLevelSelector';
 import { fetchGenerationContext, fetchStudentPersona } from '../service/studentContext/fetchGenerationContext';

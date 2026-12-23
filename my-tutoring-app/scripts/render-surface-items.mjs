@@ -8,6 +8,7 @@
 // Needs playwright-core, which is not in the repo: set PLAYWRIGHT_CORE to an install (`npm install playwright-core@1.52.0`
 // in a scratchpad, never the project); the default below is one session's scratchpad and will not exist elsewhere.
 // Also needs the cached chromium-1169 (or LUMINA_CHROME_PATH).
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -26,10 +27,10 @@ const CHROME = process.env.LUMINA_CHROME_PATH ?? 'C:/Users/xbox3/AppData/Local/m
 if (!PW || !existsSync(PW)) throw new Error(`playwright-core not found at '${PW}'; set PLAYWRIGHT_CORE`);
 if (!existsSync(CHROME)) throw new Error(`chromium not found at ${CHROME}; set LUMINA_CHROME_PATH`);
 
-// The look stage's module imports the metered Gemini client, which reads the key at import time.
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync(join(ROOT, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+// The look stage's module imports the metered AI client, which reads the key at import time.
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync(join(ROOT, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 const vite = await import(pathToFileURL(join(ROOT, 'node_modules/vite/dist/node/index.js')).href);
 const server = await vite.createServer({ configFile: false, root: ROOT, logLevel: 'error', appType: 'custom',

@@ -2,7 +2,7 @@
  * Templated sentences for the progress report. Every number comes from the
  * report payload; the wording changes with what the numbers say, so a learner
  * who struggles never reads "ready for harder material". PR-3 replaces these
- * with Gemini prose over the same payload (my-tutoring-app/qa/parent-report/ROADMAP.md).
+ * with the model prose over the same payload (my-tutoring-app/qa/parent-report/ROADMAP.md).
  */
 
 import type { ProgressReportResponse } from '@/lib/studentAnalyticsAPI';

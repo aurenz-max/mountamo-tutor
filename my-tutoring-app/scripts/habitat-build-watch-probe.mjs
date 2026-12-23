@@ -3,6 +3,7 @@
 // (flash-lite, `watchBuild`) for its line, with the habitat's neverSay list. Each line is re-checked against the leak
 // rules: no need named, no advice, no verdict. Usage (from my-tutoring-app):
 //   node scripts/habitat-build-watch-probe.mjs --run [--env <path to .env.local>] [--playwright <path to playwright-core>]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,11 +13,11 @@ import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/te
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const envFile = arg('--env', '.env.local');
-if (!process.env.GEMINI_API_KEY && existsSync(envFile)) {
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY && existsSync(envFile)) {
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const pwPath = arg('--playwright', 'C:/Users/xbox3/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs');
 const { chromium } = await import(pathToFileURL(pwPath).href);
 const EXE = 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
@@ -36,7 +37,7 @@ try {
   const { renderToStaticMarkup } = await import('react-dom/server');
   const { HabitatBuildScene } = await loader.import('/src/components/lumina/primitives/visual-primitives/biology/HabitatBuildScene.tsx');
   const hb = await loader.import('/src/components/lumina/primitives/visual-primitives/biology/habitatBuild.ts');
-  const { watchBuild, keepWatchLine } = await loader.import('/src/components/lumina/service/build-layer/gemini-build-watch.ts');
+  const { watchBuild, keepWatchLine } = await loader.import('/src/components/lumina/service/build-layer/generate-build-watch.ts');
   const page = await browser.newPage({ viewport: { width: 600, height: 400 } });
   // A build at several stages: partial, one need short, another animal's piece, a harmful piece, complete.
   const builds = [
@@ -73,7 +74,7 @@ try {
   }
   const total = lines.reduce((s, l) => s + l.seeing.length, 0), kept = lines.reduce((s, l) => s + l.kept, 0);
   const leaks = lines.flatMap(l => l.leaks);
-  writeFileSync(resolve(out, 'watcher-lines.json'), JSON.stringify({ generatedAt: new Date().toISOString(), model: 'gemini-flash-lite-latest',
+  writeFileSync(resolve(out, 'watcher-lines.json'), JSON.stringify({ generatedAt: new Date().toISOString(), model: 'fast',
     asked: total, kept, droppedByFilter: total - kept, leaksInKeptLines: leaks, lines }, null, 1) + '\n');
   process.stdout.write(JSON.stringify({ asked: total, kept, leaks: leaks.length }) + '\n');
   if (leaks.length) process.exitCode = 1;

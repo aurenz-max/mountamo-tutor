@@ -10,7 +10,7 @@ vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await 
 vi.mock('@/components/lumina/hooks/useLuminaAI', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).legacyAISeam());
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
-vi.mock('@/components/lumina/service/geminiClient-api', () => ({ generateConceptImage: vi.fn(async () => 'data:image/png;base64,AA') }));
+vi.mock('@/components/lumina/service/lessonApi', () => ({ generateConceptImage: vi.fn(async () => 'data:image/png;base64,AA') }));
 
 import React from 'react';
 import { act, cleanup, render, screen } from '@testing-library/react';
@@ -19,7 +19,7 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../components/
 import { mountWorkspace } from '../components/live-activity/runtime/testing/workspaceHarness';
 import { lessonPrimitiveContext, workspaceBinding } from '../components/live-activity/lessonWorkspacePlan';
 import { LIVE_ADAPTERS } from '../components/live-activity/activityContract';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { generateConceptImage } from '../service/lessonApi';
 import { finishOpeningFields, hookPicturePrompt } from '../service/curator-brief/briefOpening';
 import { BRIEF_START_EVENT } from './curatorBriefWorkspace';
 import CuratorBrief from './CuratorBrief';

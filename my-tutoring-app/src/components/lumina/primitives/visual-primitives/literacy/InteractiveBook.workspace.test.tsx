@@ -8,7 +8,7 @@ vi.mock('@/contexts/LuminaAIContext', async () => (await import('@/components/lu
 vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).voiceTurnsSeam(original as any));
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
-vi.mock('@/components/lumina/service/geminiClient-api', () => ({ generateConceptImage: vi.fn(async () => null) }));
+vi.mock('@/components/lumina/service/lessonApi', () => ({ generateConceptImage: vi.fn(async () => null) }));
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';

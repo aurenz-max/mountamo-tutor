@@ -2,7 +2,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Body
 from typing import Optional, Dict, Any, List
 from app.services.genai_client import ai_client
-from google.genai import types  # Import types for ThinkingConfig
+from ...services import ai_types as types
 import os
 import re
 import logging
@@ -106,7 +106,7 @@ class StudentEvaluationResponse(BaseModel):
     timestamp: str
     exerciseData: Dict[str, str]
 
-# Helper function to extract code from Gemini's response
+# Helper function to extract code from the model's response
 def extract_code(text: str) -> str:
     """Extract JavaScript code from the response text with enhanced logging."""
     logger.info(f"Extracting code from response of length {len(text)}")
@@ -176,7 +176,7 @@ def log_code_diff(old_code, new_code):
         logger.info(f"Changes appear after line {min(len(old_lines), len(new_lines))}")
 
 # Enhanced version of your process_playground_request function with better logging and auth
-@router.post("/gemini")
+@router.post("/ai")
 async def process_playground_request(
     message: str = Body(..., description="User message"),
     role: str = Body(..., description="Message role (user, system, etc.)"),
@@ -185,7 +185,7 @@ async def process_playground_request(
     conversationHistory: Optional[List[Dict[str, str]]] = Body(None, description="Previous conversation messages"),
     user_context: dict = Depends(get_user_context)
 ):
-    """Process P5js playground requests using Gemini API with auth and simplified code context handling."""
+    """Process P5js playground requests using AI API with auth and simplified code context handling."""
     start_time = time.time()
     request_id = f"req_{int(start_time * 1000)}"
     code_hash = hashlib.md5(code.encode('utf-8')).hexdigest() if code else "no_code"
@@ -207,8 +207,8 @@ async def process_playground_request(
         else:
             logger.info(f"[{request_id}] No code provided")
         
-        # Configure Gemini
-        client = ai_client(api_key=settings.GEMINI_API_KEY)
+        # Configure the model
+        client = ai_client()
         
         # Prepare the message - SIMPLIFIED APPROACH
         message_text = message
@@ -242,39 +242,39 @@ async def process_playground_request(
                     last_msg = conversationHistory[-1]
                     logger.info(f"[{request_id}] Last history message: role={last_msg['role']}, text={last_msg['text'][:50]}...")
             
-            # Create conversation content for Gemini
+            # Create conversation content for the model
             gen_contents = []
             
             # Add previous messages if available
             for idx, msg in enumerate(conversationHistory):
-                # Map roles to Gemini format (user -> user, assistant -> model)
-                gemini_role = "user" if msg["role"] == "user" else "model"
+                # Map roles to the model format (user -> user, assistant -> model)
+                ai_role = "user" if msg["role"] == "user" else "model"
                 
                 # Each part needs a dict with "text" key, not direct string
                 gen_contents.append({
-                    "role": gemini_role,
+                    "role": ai_role,
                     "parts": [{"text": msg["text"]}]
                 })
                 
-                logger.debug(f"[{request_id}] History message {idx}: role={gemini_role}, length={len(msg['text'])}")
+                logger.debug(f"[{request_id}] History message {idx}: role={ai_role}, length={len(msg['text'])}")
             
             # Add current message
-            current_gemini_role = "user" if role.lower() == "user" else "model"
+            current_ai_role = "user" if role.lower() == "user" else "model"
             gen_contents.append({
-                "role": current_gemini_role,
+                "role": current_ai_role,
                 "parts": [{"text": message_text}]
             })
             
-            logger.info(f"[{request_id}] Formatted {len(gen_contents)} messages for Gemini API")
+            logger.info(f"[{request_id}] Formatted {len(gen_contents)} messages for AI API")
             
             # Log API call start time
             api_call_start = time.time()
-            logger.info(f"[{request_id}] Calling Gemini API with conversation history...")
+            logger.info(f"[{request_id}] Calling AI API with conversation history...")
             
             try:
-                # Call the Gemini API with conversation history
+                # Call the AI API with conversation history
                 response = await client.aio.models.generate_content(
-                    model='gemini-2.5-pro-preview-05-06',
+                    model='smart',
                     contents=gen_contents,  # Send the entire conversation
                     config=types.GenerateContentConfig(
                         temperature=0.7,
@@ -287,22 +287,22 @@ async def process_playground_request(
                 
                 # Log API call duration
                 api_duration = time.time() - api_call_start
-                logger.info(f"[{request_id}] Gemini API call completed in {api_duration:.2f}s")
+                logger.info(f"[{request_id}] AI API call completed in {api_duration:.2f}s")
             except Exception as e:
-                logger.error(f"[{request_id}] Gemini API call failed: {str(e)}")
+                logger.error(f"[{request_id}] AI API call failed: {str(e)}")
                 logger.error(f"[{request_id}] Traceback: {traceback.format_exc()}")
-                raise HTTPException(status_code=500, detail=f"Gemini API error: {str(e)}")
+                raise HTTPException(status_code=500, detail=f"AI API error: {str(e)}")
         else:
             logger.info(f"[{request_id}] No conversation history received, sending single message")
             
             # Log API call start time
             api_call_start = time.time()
-            logger.info(f"[{request_id}] Calling Gemini API with single message...")
+            logger.info(f"[{request_id}] Calling AI API with single message...")
             
             # No conversation history, just send the single message
             try:
                 response = await client.aio.models.generate_content(
-                    model='gemini-2.5-pro-preview-05-06',
+                    model='smart',
                     contents=message_text,
                     config=types.GenerateContentConfig(
                         temperature=0.7,
@@ -315,17 +315,17 @@ async def process_playground_request(
                 
                 # Log API call duration
                 api_duration = time.time() - api_call_start
-                logger.info(f"[{request_id}] Gemini API call completed in {api_duration:.2f}s")
+                logger.info(f"[{request_id}] AI API call completed in {api_duration:.2f}s")
             except Exception as e:
-                logger.error(f"[{request_id}] Gemini API call failed: {str(e)}")
+                logger.error(f"[{request_id}] AI API call failed: {str(e)}")
                 logger.error(f"[{request_id}] Traceback: {traceback.format_exc()}")
-                raise HTTPException(status_code=500, detail=f"Gemini API error: {str(e)}")
+                raise HTTPException(status_code=500, detail=f"AI API error: {str(e)}")
             
         # Extract code from the response
         full_text = response.text
         
         # Log the size of the response
-        logger.info(f"[{request_id}] Received response from Gemini: {len(full_text)} chars")
+        logger.info(f"[{request_id}] Received response from the model: {len(full_text)} chars")
         
         # Enhanced code extraction with better logging
         code_block = extract_code(full_text)
@@ -583,7 +583,7 @@ async def evaluate_student_work(
     evaluation_request: StudentEvaluationRequest,
     user_context: dict = Depends(get_user_context)
 ):
-    """Evaluate a student's work based on their P5js code and interactions with Gemini."""
+    """Evaluate a student's work based on their P5js code and interactions with the model."""
     start_time = time.time()
     request_id = f"eval_{int(start_time * 1000)}"
     code_hash = compute_code_hash(evaluation_request.finalCode)
@@ -621,8 +621,8 @@ async def evaluate_student_work(
             logger.info(f"[{request_id}] No chat interactions provided")
             raise HTTPException(status_code=400, detail="Chat interactions are required for evaluation")
             
-        # Configure Gemini
-        client = ai_client(api_key=settings.GEMINI_API_KEY)
+        # Configure the model
+        client = ai_client()
         
         # Retrieve exercise details (if available from the request)
         exercise_details = evaluation_request.exerciseMetadata or {}
@@ -632,7 +632,7 @@ async def evaluate_student_work(
         Evaluate this student's project for {evaluation_request.conceptDomain} exercise {evaluation_request.exerciseId}.
         
         CONTEXT:
-        In this learning environment, students collaborate with an AI (Gemini) to create 
+        In this learning environment, students collaborate with an AI (the model) to create 
         p5js visualizations that demonstrate {evaluation_request.conceptDomain} concepts. The student's 
         evaluation should reflect their ability to effectively use AI as a learning tool while 
         demonstrating understanding of the underlying concepts.
@@ -672,13 +672,13 @@ async def evaluate_student_work(
         
         logger.info(f"[{request_id}] Prepared evaluation prompt of length {len(evaluation_prompt)}")
         
-        # Call Gemini API for evaluation
+        # Call AI API for evaluation
         api_call_start = time.time()
-        logger.info(f"[{request_id}] Calling Gemini API for evaluation...")
+        logger.info(f"[{request_id}] Calling AI API for evaluation...")
         
         try:
             response = await client.aio.models.generate_content(
-                model='gemini-2.5-pro-preview-03-25',
+                model='smart',
                 contents=evaluation_prompt,
                 config=types.GenerateContentConfig(
                     temperature=0.2,  # Lower temperature for more consistent evaluations
@@ -690,9 +690,9 @@ async def evaluate_student_work(
             
             # Log API call duration
             api_duration = time.time() - api_call_start
-            logger.info(f"[{request_id}] Gemini API evaluation completed in {api_duration:.2f}s")
+            logger.info(f"[{request_id}] AI API evaluation completed in {api_duration:.2f}s")
         except Exception as e:
-            logger.error(f"[{request_id}] Gemini API evaluation failed: {str(e)}")
+            logger.error(f"[{request_id}] AI API evaluation failed: {str(e)}")
             logger.error(f"[{request_id}] Traceback: {traceback.format_exc()}")
             raise HTTPException(status_code=500, detail=f"Evaluation engine error: {str(e)}")
         
@@ -831,8 +831,8 @@ async def get_evaluation_by_id(
 async def playground_health_check():
     """Health check for playground service"""
     try:
-        # Test Gemini API key availability
-        gemini_available = bool(settings.GEMINI_API_KEY)
+        # Test AI key availability
+        ai_available = bool(settings.OPENAI_API_KEY)
         
         # Test Cosmos DB connection
         cosmos_db = get_cosmos_db_service()
@@ -841,7 +841,7 @@ async def playground_health_check():
         return {
             "status": "healthy",
             "service": "p5js_playground",
-            "gemini_available": gemini_available,
+            "ai_available": ai_available,
             "cosmos_db_connected": cosmos_connected,
             "auth_method": "firebase_with_user_context",
             "features": [
@@ -856,7 +856,7 @@ async def playground_health_check():
             "status": "unhealthy",
             "service": "p5js_playground",
             "error": str(e),
-            "gemini_available": bool(settings.GEMINI_API_KEY),
+            "ai_available": bool(settings.OPENAI_API_KEY),
             "cosmos_db_connected": False,
             "auth_method": "firebase_with_user_context"
         }

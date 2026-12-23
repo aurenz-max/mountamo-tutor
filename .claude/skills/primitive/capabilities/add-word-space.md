@@ -13,7 +13,7 @@ description: >-
   (/add-eval-modes).
 ---
 
-> **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
+> **Paid AI runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
 
 # Add a Word Space
 
@@ -83,7 +83,7 @@ the tier becomes a structural ladder (principle 10).
 **10. Prose difficulty is structure the prompt asks for and code counts.** decodable-reader
 (`decodableReaderLadder.ts`) maps grade x tier to words per sentence, sentences per story, decoding load and
 syntax. One table feeds the prompt, the retry gate and the script's askable-line check, so they cannot
-disagree. No tier keeps the old behaviour byte for byte. Gemini writes near the bottom of a wide window
+disagree. No tier keeps the old behaviour byte for byte. The model writes near the bottom of a wide window
 (grade 3 hard: 9-10 of 9-15); ask for an average if the top matters.
 
 **11. The pattern is the pair, not the letters.** A pattern word spells the pattern's own GPC (ai/EY, never the

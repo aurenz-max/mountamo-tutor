@@ -98,7 +98,7 @@ export const OrderedSection: React.FC<OrderedSectionProps> = ({
 
     // Curriculum ID resolution: prefer authoritative EvaluationContext IDs
     // (set from CurriculumBrowser or daily session planner) over manifest
-    // config IDs (which are Gemini-generated and may be hallucinated).
+    // config IDs (which are the model-generated and may be hallucinated).
     additionalProps.skillId =
       evaluationContext?.curriculumSkillId || manifestItem?.config?.skillId;
     additionalProps.subskillId =

@@ -32,7 +32,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  *  For add_with_blocks / subtract_with_blocks the generator's contract is
  *  targetNumber = the SUM / DIFFERENCE (the answer) and the INSTRUCTION names
  *  the two operands the student works from ("Add 347 + 285 using blocks.",
- *  "Subtract 168 from 500 using blocks.", gemini-base-ten-blocks.ts:67-82,
+ *  "Subtract 168 from 500 using blocks.", generate-base-ten-blocks.ts:67-82,
  *  :853-855). The first operand lives ONLY in the instruction text, so the
  *  oracle re-derives the answer the way the STUDENT does — it parses the two
  *  named operands out of the instruction and computes op1+op2 (add) or
@@ -92,7 +92,7 @@ const OPERATE_TYPES = new Set(['add_with_blocks', 'subtract_with_blocks']);
 const BARE_TARGET_TYPES = new Set(['build_number', 'read_blocks', 'regroup', 'build_two_ways']);
 
 // Intrinsic magnitude ceiling per grade band when neither harness nor topic names one
-// (matches the generator's bandMax at gemini-base-ten-blocks.ts:788).
+// (matches the generator's bandMax at generate-base-ten-blocks.ts:788).
 const INTRINSIC_BY_BAND: Record<string, number> = { 'K-1': 20, '2-3': 999, '4-5': 9999 };
 const DEFAULT_INTRINSIC = 999;
 
