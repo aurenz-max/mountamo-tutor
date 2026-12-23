@@ -5,9 +5,9 @@
  * did it hear the word (or letter form) that was said, did it credit the target when something else was said (false
  * credit), and did it miss the target when the target was said.
  *
- *   node scripts/decisions-hear-bench.mjs [--runs 2] [--models gpt-6.3-astra] [out.json]
+ *   node scripts/decisions-hear-bench.mjs [--runs 2] [--models gpt-audio-1.5] [out.json]
  *   --only letter|word    one surface;   --unseen    adds letter sounds the 2026-12-22 letter prompt was not tuned on
- *   (`--models default` runs hearBlind with no model argument: the app's DECISIONS_HEAR_MODEL.)
+ *   (Every clip goes to the app's DECISIONS_HEAR_MODEL; `--models` only labels the rows.)
  *
  * Clips: synthetic adult speech (Windows SAPI, two voices) from qa/typesafe/decisions-audio/, plus the neighbour
  * words that folder lacks, synthesized on first run into qa/typesafe/decisions-audio-hear/. Not child speech.
@@ -27,7 +27,7 @@ for (const line of (existsSync(join(ROOT, '.env.local')) ? readFileSync(join(ROO
 const argv = process.argv.slice(2);
 const opt = (name, dflt) => argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : dflt;
 const RUNS = Number(opt('runs', '2'));
-const MODELS = opt('models', 'gpt-6.3-astra').split(',');
+const MODELS = opt('models', 'gpt-audio-1.5').split(',');
 const OUT = argv.find(a => a.endsWith('.json') && !a.startsWith('--')) || `qa/typesafe/decisions-hear-bench-${new Date().toISOString().slice(0, 10)}.json`;
 const BASE = join(ROOT, 'qa/typesafe/decisions-audio');
 const EXTRA = join(ROOT, 'qa/typesafe/decisions-audio-hear');
@@ -103,7 +103,7 @@ const server = await vite.createServer({ configFile: false, root: ROOT, logLevel
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
 const L = '/src/components/lumina/service/typesafe';
 const { hearBlind } = await runner.import(`${L}/hearWordBlind.ts`);
-const { blindWordCandidates, blindLetterCandidates, heardAlike } = await runner.import(`${L}/blindWordCandidates.ts`);
+const { blindWordCandidates, blindLetterCandidates } = await runner.import(`${L}/blindWordCandidates.ts`);
 const { HEAR_GATE } = await runner.import('/src/components/lumina/components/live-activity/runtime/spokenHearContract.ts');
 const WORD_SETTING = 'A child read one printed word aloud.';
 const LETTER_SETTING = 'A child looked at one printed letter and said something about it aloud.';
@@ -128,7 +128,7 @@ for (const model of MODELS) for (let rep = 0; rep < RUNS; rep++) for (const c of
   for (const voice of c.clip.silence ? [null] : VOICES) work.push({ model, rep, c, voice });
 console.log(`${cases.length} cases, ${work.length} calls`);
 const rows = await pool(work, 6, async ({ model, rep, c, voice }) => {
-  const h = await hearBlind(c.candidates, clipB64(c, voice), c.kind === 'word' ? WORD_SETTING : LETTER_SETTING, AbortSignal.timeout(20000), model === 'default' ? undefined : model);
+  const h = await hearBlind(c.candidates, clipB64(c, voice), c.kind === 'word' ? WORD_SETTING : LETTER_SETTING, AbortSignal.timeout(20000));
   const saidTarget = c.expect.reading === 'correct';
   const right = c.expect.key ? h.heard === c.expect.key : h.reading === c.expect.reading;
   const gated = h.p !== null && h.p >= HEAR_GATE;
@@ -136,7 +136,7 @@ const rows = await pool(work, 6, async ({ model, rep, c, voice }) => {
   // item as right. The bench's own items never ask for the other letter, so `falseCredit` alone does not show it.
   const plain = /^sound_[a-z]$/;
   const anotherSound = c.kind === 'letter' && gated && plain.test(h.heard ?? '') && !(saidTarget && h.reading === 'correct');
-  const wrongMiss = saidTarget && h.p >= (h.twoPicks ? .6 : HEAR_GATE) && h.reading !== 'correct' && !heardAlike(`sound_${c.target}`, h.heard); // as observeSpokenHear reads it
+  const wrongMiss = saidTarget && h.p >= HEAR_GATE && h.reading !== 'correct'; // the app itself sends no letter clip (observeSpokenHear)
   return { model, rep, id: c.id, voice: voice && vname(voice), saidTarget, expect: c.expect, heard: h.heard, reading: h.reading, p: h.p,
     top: h.top, ms: h.ms, error: h.error, right, anotherSound, wrongMiss, rightReading: h.reading === c.expect.reading,
     falseCredit: !saidTarget && h.reading === 'correct', gatedFalseCredit: !saidTarget && h.reading === 'correct' && gated,
