@@ -81,6 +81,10 @@
     {
      "do": "wait",
      "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -101,10 +105,10 @@
    "missScene": {
     "card": "a picture of 2 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 3,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 3
+    "biscuitsOnTheMat": 6,
+    "bell": "not rung yet",
+    "dog": "waiting by the bowl",
+    "servingsBefore": "3"
    },
    "demand": {
     "support": "shown",
@@ -202,6 +206,10 @@
     {
      "do": "wait",
      "ms": 1050
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -311,6 +319,10 @@
     {
      "do": "wait",
      "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -331,10 +343,10 @@
    "missScene": {
     "card": "a picture of 4 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 3,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 3
+    "biscuitsOnTheMat": 6,
+    "bell": "not rung yet",
+    "dog": "waiting by the bowl",
+    "servingsBefore": "3"
    },
    "demand": {
     "support": "shown",
@@ -420,6 +432,10 @@
     {
      "do": "wait",
      "ms": 1550
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -538,6 +554,10 @@
     {
      "do": "wait",
      "ms": 2800
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -649,6 +669,10 @@
     {
      "do": "wait",
      "ms": 1050
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -743,6 +767,10 @@
     {
      "do": "wait",
      "ms": 2800
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -877,6 +905,10 @@
     {
      "do": "wait",
      "ms": 1050
+    },
+    {
+     "do": "wait",
+     "ms": 4000
     }
    ],
    "scene": {
@@ -894,10 +926,10 @@
    },
    "missScene": {
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 0,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 6
+    "biscuitsOnTheMat": 6,
+    "bell": "not rung yet",
+    "dog": "waiting by the bowl",
+    "servingsBefore": "6"
    },
    "demand": {
     "support": "none",
@@ -1006,6 +1038,10 @@
       {
        "do": "wait",
        "ms": 1050
+      },
+      {
+       "do": "wait",
+       "ms": 4000
       }
      ],
      "scene": {
@@ -1026,10 +1062,10 @@
      "missScene": {
       "card": "a picture of 5 biscuits",
       "biscuitsInTheBowl": 0,
-      "biscuitsOnTheMat": 0,
-      "bell": "rung",
-      "dog": "ate everything in the bowl",
-      "biscuitsTheDogWasGiven": 6
+      "biscuitsOnTheMat": 6,
+      "bell": "not rung yet",
+      "dog": "waiting by the bowl",
+      "servingsBefore": "6"
      },
      "difficulty": {
       "band": "hard",
