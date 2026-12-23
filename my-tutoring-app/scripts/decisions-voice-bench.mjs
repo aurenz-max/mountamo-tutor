@@ -7,7 +7,7 @@
  * measures: does the model hear "no voice" right, and does it stay off soft/loud when only the level changed. It does
  * not measure whether it hears a real whisper or shout.
  *
- *   node scripts/decisions-voice-bench.mjs [--runs 2] [--models gpt-6.3-astra] [out.json]
+ *   node scripts/decisions-voice-bench.mjs [--runs 2] [--models gpt-audio-1.5] [out.json]
  */
 process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)
 const argv = process.argv.slice(2);
 const opt = (name, dflt) => argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : dflt;
 const RUNS = Number(opt('runs', '2'));
-const MODELS = opt('models', 'gpt-6.3-astra').split(',');
+const MODELS = opt('models', 'gpt-audio-1.5').split(',');
 const OUT = argv.find(a => a.endsWith('.json') && !a.startsWith('--')) || `qa/typesafe/decisions-voice-bench-${new Date().toISOString().slice(0, 10)}.json`;
 const DIR = join(ROOT, 'qa/typesafe/decisions-audio');
 

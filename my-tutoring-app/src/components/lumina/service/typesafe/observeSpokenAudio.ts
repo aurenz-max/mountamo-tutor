@@ -10,6 +10,8 @@ import { DECISIONS_HEAR_MODEL } from '../../components/live-activity/runtime/spo
  * transcript reading Jev makes. Same misses, same questions, same decision; only the evidence differs. Advisory
  * and shadow-only: the runtime records it in the trace and nothing reads it.
  *
+ * Told the answer, GPT-Audio 1.5 read "hat" as the right word for "cat" at 0.80 (2026-12-23): do not let this reading credit anything.
+ *
  * Audio only, no transcript: on the 11-11 bench (qa/typesafe/decisions-bench-2026-11-11.md) the model anchored on
  * a wrong transcript when it had both (Brier 0.23), and judged well from the clip alone (0.07).
  */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real-model probe for the PROTOTYPE `spoken_miss_audio` kind (gpt-6.3-astra hears the learner's clip) against
+ * Real-model probe for the PROTOTYPE `spoken_miss_audio` kind (gpt-audio-1.5 hears the learner's clip) against
  * today's `spoken_miss` on Jev (reads the transcript), on letter-sound-link see_hear items from the saved W1
  * payload, with the misses the runtime sends (`letterSoundLinkBoss.assignment(item).misses`).
  *

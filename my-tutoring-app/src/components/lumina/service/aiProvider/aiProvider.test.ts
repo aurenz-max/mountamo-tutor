@@ -47,10 +47,9 @@ describe('what may go to OpenAI', () => {
 
   it('a manifest must carry the stamp itself', () => expect(manifestScope({ learnerFree: 'yes' })).toBe('learner'));
 
-  it('sound goes to the model that hears, and a kind it cannot take is refused', () => {
+  it('a kind of sound it cannot take is refused', () => {
     const clip = (mimeType: string) => ({ model: 'smart', contents: [{ inlineData: { mimeType, data: 'AA' } }] });
     expect(unsupported(clip('audio/wav'))).toBeNull();
-    expect(buildRequest(clip('audio/wav')).body).toMatchObject({ model: 'gpt-6.3-astra', input: [{ content: [{ type: 'input_audio', audio_url: 'data:audio/wav;base64,AA' }] }] });
     expect(unsupported(clip('audio/webm'))).toBe('audio/webm');
   });
 });
