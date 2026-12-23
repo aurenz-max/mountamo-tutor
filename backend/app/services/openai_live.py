@@ -765,6 +765,11 @@ async def connect(config: Any, rules: str = ""):
         while True:
             e = json.loads(await asyncio.wait_for(ws.recv(), 15))
             if e["type"] == "session.updated":
+                # What OpenAI says it will use, so a log answers "which voice was that?".
+                used = e.get("session") or {}
+                logger.info("OpenAI live session: model %s, voice %s, delivery rules %s", used.get("model"),
+                            ((used.get("audio") or {}).get("output") or {}).get("voice"),
+                            "sent" if "# HOW YOU SOUND" in session["instructions"] else "not sent")
                 break
             if e["type"] == "error":
                 raise ConnectionError(f"OpenAI live refused the session: {e['error'].get('message')}")
