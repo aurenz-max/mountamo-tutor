@@ -30,7 +30,7 @@ function Display({ params, lumina }) {
   };
   const spot = i => { if (!on[i]) return { x: 340 + (i - (out - 1) / 2) * 132, y: 388 }; const k = on.slice(0, i).filter(Boolean).length, m = rings && n <= want ? want : n; return { x: 340 + (k - (m - 1) / 2) * 88, y: 246 }; };
   const C = { hippo: ['#94a3b8', '#e2b6c6', '#475569'], bunny: ['#e7e5e4', '#fbcfe8', '#78716c'], bear: ['#b7791f', '#e7c78f', '#713f12'] }[eater];
-  const food = i => { const held = drag && drag.i === i, p = held ? drag : spot(i); return <g key={i} id={'food-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x="-43" y="-43" width="86" height="86" fill="transparent" /><ellipse cy="36" rx="30" ry="6" fill="#000" opacity="0.2" /><text textAnchor="middle" dominantBaseline="central" fontSize="74">{params.food || '🍎'}</text></g>; };
+  const food = i => { const held = drag && drag.i === i, p = held ? drag : spot(i); return <g key={i} id={'food-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x="-43" y="-43" width="86" height="86" fill="transparent" /><ellipse cy="36" rx="30" ry="6" fill="#000" opacity="0.2" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="74">{params.food || '🍎'}</Drawn></g>; };
   const all = on.map((_, i) => i);
 
   return (

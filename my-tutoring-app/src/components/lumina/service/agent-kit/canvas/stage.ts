@@ -12,6 +12,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
+import { drawnThing } from '../../../things/things';
 import { TEST_BROWSER_ARGS } from '../testBrowser.mjs';
 
 const CHROME_DEFAULT = 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
@@ -68,6 +69,8 @@ export interface PlayResult {
   restPng?: Buffer;
   /** Screenshots taken after steps that carry `shot`, in step order. */
   shots: Array<{ name: string; png: Buffer }>;
+  /** Every emoji the page showed through the kit's Drawn (`drawnIssues` in things/things.ts judges them). */
+  pics: string[];
   /** What `opts.inspect` returned after the last step (the canvas QA probes read layout here). */
   inspected?: unknown;
 }
@@ -128,6 +131,20 @@ export class CanvasStage {
         // Live 3D starts slowly without a graphics card: wait until it is up, or has said it cannot be.
         if (live && art) await page.waitForFunction(() => (window as unknown as { __lumina?: { live?: string } }).__lumina?.live, null, { timeout: 30_000 }).catch(() => pageErrors.push(`the live 3D "${name}" did not start`));
       }
+      // The drawings the kit's Drawn asked for, at rest and after any step that brings in a new thing.
+      const pics = new Set<string>();
+      const sendPics = async () => {
+        const asked = await page.evaluate(() => (window as unknown as { __lumina?: { pics?: string[] } }).__lumina?.pics ?? []), fresh = asked.filter(e => !pics.has(e));
+        if (!fresh.length) return;
+        const data: Record<string, unknown> = {};
+        for (const e of fresh) {
+          pics.add(e);
+          const t = drawnThing(e);
+          data[e] = t && { id: t.id, w: t.w, h: t.h, src: `data:image/webp;base64,${readFileSync(join(process.cwd(), 'public', t.src)).toString('base64')}` };
+        }
+        await page.evaluate(d => new Promise<void>(done => { window.postMessage({ source: 'lumina-host', kind: 'pics', data: d }, '*'); setTimeout(done, 150); }), data);
+      };
+      await sendPics();
       const snap = async (): Promise<Snapshot> => {
         const s = await page.evaluate(() => {
           const l = (window as unknown as { __lumina?: { errors: string[]; scene: unknown; goal: boolean | null; answer?: unknown } }).__lumina;
@@ -143,12 +160,14 @@ export class CanvasStage {
         const step = steps[i];
         try { await this.act(page, step); } catch (e) { stepErrors.push(`step ${i + 1} (${describe(step)}): ${(e instanceof Error ? e.message : String(e)).split('\n')[0].slice(0, 200)}`); }
         await page.waitForTimeout(80);
+        await sendPics();
         if (step.shot) {
           await page.waitForTimeout(SETTLE_MS);
           shots.push({ name: String(step.shot), png: await page.locator('#root').screenshot({ timeout: 20_000 }) });
         }
       }
       await page.waitForTimeout(SETTLE_MS);
+      await sendPics();
       const after = await snap();
       const boxes = await page.evaluate(() => Array.from(document.querySelectorAll('#root [id]')).slice(0, 60).map(el => {
         const r = el.getBoundingClientRect();
@@ -156,7 +175,7 @@ export class CanvasStage {
       }));
       const png = await page.locator('#root').screenshot({ timeout: 20_000 });
       const inspected = opts.inspect ? await opts.inspect(page) : undefined;
-      return { rest, after, stepErrors, boxes, png, shots, ...(restPng ? { restPng } : {}), ...(opts.inspect ? { inspected } : {}) };
+      return { rest, after, stepErrors, boxes, png, shots, pics: Array.from(pics), ...(restPng ? { restPng } : {}), ...(opts.inspect ? { inspected } : {}) };
     } finally {
       await context.close();
     }

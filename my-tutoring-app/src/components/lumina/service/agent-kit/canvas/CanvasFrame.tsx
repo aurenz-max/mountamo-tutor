@@ -13,6 +13,7 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { heardLetter } from './canvasLiteracy';
+import { drawnPics } from '../../../things/things';
 import { heardText, voiceHeard, type CanvasVoiceSource } from './canvasVoice';
 
 /** A tap on a named element or button, or a drag that ended somewhere else. */
@@ -105,6 +106,10 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
         const name = msg.data;
         const send = (art: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind: 'drawn', data: { name, art } }, '*');
         fetchDrawn(name).then(send, () => send(null));
+      }
+      else if (msg.kind === 'pics' && Array.isArray(msg.data)) {
+        const send = (data: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind: 'pics', data }, '*');
+        void drawnPics(msg.data.slice(0, 60).map(String)).then(send);
       }
       else if (msg.kind === 'listen') setListening(msg.data === true);
       else if (msg.kind === 'error') h.onError?.(String(msg.data));

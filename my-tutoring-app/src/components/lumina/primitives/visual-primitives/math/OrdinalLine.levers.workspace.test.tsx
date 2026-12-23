@@ -55,7 +55,7 @@ it('build_sequence: the easier line is three new pictures, ungraded, and returns
   expect(h.state().task!.itemId).toBe('c0~simpler');
   expect(h.offer('pull_lever')).toBeUndefined();
   expect(q(h, '[data-pip-object^="slot-"]')).toHaveLength(3);
-  expect(h.view.container.querySelector('[data-pip-object="picture-Cat"]')!.textContent).toBe('🐱');
+  expect(h.view.container.querySelector('[data-pip-object="picture-Cat"] img')!.getAttribute('alt')).toBe('🐱');
   // Spoken second, third, first: Cat second, Frog third, Owl first.
   build(h, 'Owl', 'Cat', 'Frog'); h.settle();
   expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true });

@@ -25,6 +25,8 @@ export {
 export { LuminaButton, type LuminaButtonProps } from './LuminaButton';
 export { LuminaBadge, type LuminaBadgeProps } from './LuminaBadge';
 export { LuminaPanel, type LuminaPanelProps } from './LuminaPanel';
+export { LuminaDrawn, LuminaDrawnSvg, type LuminaDrawnProps } from './LuminaDrawn';
+export { LuminaPlace, type PlaceName } from './LuminaPlace';
 export { LuminaPicture, type LuminaPictureProps } from './LuminaPicture';
 
 // Tier 2 — richer chrome extracted from MachineProfile + ComparisonPanel.

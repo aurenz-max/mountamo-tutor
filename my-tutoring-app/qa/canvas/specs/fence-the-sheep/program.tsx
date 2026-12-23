@@ -22,7 +22,7 @@ function Display({ params, lumina }) {
   // posts along the fence, one every 30 or so
   const posts = []; let run = 30; fence.forEach((p, i) => { if (i) run += gap(p, fence[i - 1]); if (run >= 30) { posts.push(p); run = 0; } });
   const line = closed ? [...fence, fence[0]] : fence, d = line.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-  const animal = (who, a, i) => <g key={who + i} transform={`translate(${a.x} ${a.y})`}><Art.Shadow x={0} y={30} w={72} /><Art.Bounce play={lines} kind="hop"><text textAnchor="middle" dominantBaseline="central" fontSize="66">{{ sheep: '🐑', wolf: '🐺', fox: '🦊' }[who]}</text></Art.Bounce></g>;
+  const animal = (who, a, i) => <g key={who + i} transform={`translate(${a.x} ${a.y})`}><Art.Shadow x={0} y={30} w={72} /><Art.Bounce play={lines} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="66">{{ sheep: '🐑', wolf: '🐺', fox: '🦊' }[who]}</Drawn></Art.Bounce></g>;
 
   return (
     <Panel>
