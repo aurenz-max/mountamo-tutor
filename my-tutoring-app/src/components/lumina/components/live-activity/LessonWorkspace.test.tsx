@@ -230,3 +230,21 @@ it('lets a child go past a spoken activity with the tutor refused, and records n
   // Its progress dot does not turn green.
   expect(view.container.querySelectorAll('[class*="bg-emerald-400/90"]')).toHaveLength(0);
 });
+
+it('gives the child the arrow when a finished activity could not be saved', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  seam.submit.mockRejectedValueOnce(new Error('offline'));
+  const handover = { ...board, data: { ...board.data, challenges: [{ id: 'g1', type: 'give_me_n', count: 8, targetAnswer: 3,
+    arrangement: 'scattered', instruction: 'Give me three blocks.', hint: '', narration: '' }] } };
+  const h = await mount(false, false, { section: handover, mode: 'give_me_n' });
+  for (const index of [0, 1, 2]) fireEvent.click(h.view.container.querySelector(`[data-pip-object="object-${index}"]`)!);
+  fireEvent.click(screen.getByRole('button', { name: /give/i }));
+  await act(async () => { await vi.advanceTimersByTimeAsync(90); });
+  const next = screen.queryByRole('button', { name: 'Next challenge' });
+  if (next) fireEvent.click(next);
+  await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+  await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+  expect(seam.submit).toHaveBeenCalledTimes(1);
+  expect(seam.evaluations.submittedResults).toHaveLength(0);
+  expect(screen.getByRole('button', { name: 'Next' })).toBeTruthy();
+});
