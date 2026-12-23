@@ -807,3 +807,25 @@ def test_the_page_is_told_to_stop_a_line_talked_over_after_its_turn_ended_and_th
         until("ai_interrupted")
         until("ai_turn_end")
     assert order == ["A long story.", "ai_turn_end", "ai_interrupted", "I want a turn", "Your turn!", "ai_turn_end"]
+
+
+def test_a_reply_that_gets_only_its_line():
+    """The app knows the words, so the reply gets them without the conversation, and a refused reply is asked for the same way."""
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="A task opened. " + "notes " * 50, alone={"instructions": "Be Pip.", "text": 'Say exactly this: "Find S."'})
+        asked = ws.sent[-1]["response"]
+        assert asked["instructions"] == "Be Pip." and asked["tool_choice"] == "none" and "conversation" not in asked
+        assert [c["text"] for i in asked["input"] for c in i["content"]] == ['Say exactly this: "Find S."']
+        await server(created(), audio(), words("Find S."), done())
+        await s.send_realtime_input(text="The next message has the whole conversation again.")
+        assert "response" not in ws.sent[-1]
+    run(scenario)
+
+
+def test_the_watched_screen_is_a_note_from_the_first_update():
+    async def scenario(s, ws, server):
+        await s.send_tool_response(function_responses=[types.FunctionResponse(id="watch", name="observe_runtime", response={"n": 1}, scheduling="SILENT")])
+        assert ws.sent == []  # no call to answer, and nothing to say
+        await s.send_realtime_input(text="Hello")
+        assert "Update from observe_runtime" in ws.sent[0]["item"]["content"][0]["text"]
+    run(scenario)

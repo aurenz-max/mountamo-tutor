@@ -44,6 +44,7 @@ import websockets
 
 from ..core.config import settings
 from .ai_provider import LearnerDataNotAllowed, live_allowed
+from .live_runtime_tools import WATCH
 from .tutor_instructions import VOICE_RULES
 
 logger = logging.getLogger(__name__)
@@ -258,6 +259,7 @@ class OpenAILiveSession:
         # The model's response.
         self.active: Optional[str] = None      # id of the running response, or "asked" between the request and its start
         self.wanted = False                    # another response is due when this one ends
+        self.alone: Optional[Dict[str, str]] = None  # the next reply gets only this: its own `instructions` and one `text`
         self.stopped: set = set()              # responses reported as interrupted; their leftovers are dropped
         self.item: Optional[str] = None        # the spoken item, for truncation
         self.item_ms = 0.0
@@ -346,7 +348,10 @@ class OpenAILiveSession:
             return
         self.active, self.wanted, self.voiced = "asked", False, False
         await self._trim(CONTEXT_MAX, CONTEXT_KEEP)
-        await self._send("response.create", event_id="ask")
+        # `input` here stands in for the conversation, for this reply only; the reply still joins the conversation.
+        only = {"response": {"instructions": self.alone["instructions"], "tools": [], "tool_choice": "none", "input": [
+            {"type": "message", "role": "user", "content": [{"type": "input_text", "text": self.alone["text"]}]}]}} if self.alone else {}
+        await self._send("response.create", event_id="ask", **only)
 
     async def _stop_speaking(self) -> None:
         """End the running response and cut what the child has not heard from the model's memory of it."""
@@ -407,7 +412,7 @@ class OpenAILiveSession:
         self._deliver(_server(interrupted=True))
 
     async def send_realtime_input(self, *, text: Optional[str] = None, audio: Any = None, activity_start: Any = None, activity_end: Any = None,
-                                  video: Any = None, blip: bool = False) -> None:
+                                  video: Any = None, blip: bool = False, alone: Optional[Dict[str, str]] = None) -> None:
         async with self.lock:
             if video is not None:
                 await self._look(video)
@@ -415,6 +420,7 @@ class OpenAILiveSession:
             if text is not None:
                 if self.active:
                     await self._stop_speaking()
+                self.alone = alone
                 self._remember("user", text)
                 await self._update_notes()
                 await self._message("user", text)
@@ -446,6 +452,7 @@ class OpenAILiveSession:
                     else:
                         self._deliver(_server(turn_complete=True))
                     return
+                self.alone = None
                 await self._update_notes()
                 await self._send("input_audio_buffer.commit")
                 await self._respond()
@@ -519,7 +526,7 @@ class OpenAILiveSession:
         async with self.lock:
             for r in function_responses:
                 body = json.dumps(r.response, default=str)
-                first = r.id not in self.answered
+                first = r.id not in self.answered and r.id != WATCH
                 if not first:
                     # Kept until the model is next asked to speak. A child's taps change the screen many times between two replies.
                     self.notes[r.name] = body
@@ -539,6 +546,7 @@ class OpenAILiveSession:
                     self.owes_line = False
                 if (owed or not silent) and not self.speaking:
                     self._hold_turn(False)
+                    self.alone = getattr(r, "alone", None)
                     await self._respond()
                 elif self.held and not self.open_calls:
                     self._end_held_turn()  # answered quietly

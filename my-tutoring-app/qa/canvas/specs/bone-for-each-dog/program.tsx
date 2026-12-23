@@ -38,19 +38,13 @@ function Display({ params, lumina }) {
   const home = b => ({ x: W / 2 + (b - (bones - 1) / 2) * 112, y: 374 });
   const inBowl = b => { const same = at.map((x, i) => (x === at[b] ? i : -1)).filter(i => i >= 0), k = same.indexOf(b); return { x: dx(at[b]) + (k - (same.length - 1) / 2) * 34, y: BOWL - 14 - k * 10 }; };
 
-  const COAT = [['#c98a4b', '#8a5426'], ['#f1f5f9', '#475569'], ['#78716c', '#44403c']];
+  const COAT = [[undefined, '#c79a5e'], ['#f1f5f9', '#d9dee5'], ['#78716c', '#6b645f']];
   const dog = i => {
-    const [c, dark] = COAT[i % 3], w = wag && wag.d === i;
+    const [coat, tail] = COAT[i % 3], w = wag && wag.d === i;
     return <g key={i} id={'dog-' + i} transform={`translate(${dx(i)} 0)`}>
-      <Art.Shadow x={0} y={236} w={170} />
       <Art.Bounce play={w ? wag.n : 0} kind="hop">
-      <g key={w ? 'w' + wag.n : 's'} className={w ? 'bdWag' : ''}><path d="M 46 196 Q 92 182 82 138" fill="none" stroke={c} strokeWidth="16" strokeLinecap="round" /></g>
-      <path d="M -46 232 Q -56 150 0 146 Q 56 150 46 232 Z" fill={c} /><path d="M -46 232 Q -56 150 0 146 Q 56 150 46 232 Z" fill="url(#bdShade)" /><ellipse cy="206" rx="22" ry="30" fill="#fff" opacity="0.5" />
-      {[-1, 1].map(s => <path key={s} d={`M ${s * 34} 62 Q ${s * 78} 64 ${s * 68} 126 Q ${s * 50} 134 ${s * 40} 100 Z`} fill={dark} />)}
-      <circle cy="98" r="52" fill={c} /><circle cy="98" r="52" fill="url(#bdBall)" />
-      {i % 3 === 1 && <path d="M 8 52 Q 46 58 44 98 Q 26 112 14 92 Z" fill={dark} />}
-      <ellipse cy="120" rx="28" ry="21" fill="#fff7ed" />{[-19, 19].map(a => <g key={a}><circle cx={a} cy="90" r="7.5" fill="#1c1917" stroke="#fff" strokeWidth="1.5" /><circle cx={a + 2} cy="87" r="2.5" fill="#fff" /></g>)}
-      <ellipse cy="110" rx="10" ry="7" fill="#1c1917" /><path d="M 0 117 V 125 M -12 124 Q 0 134 12 124" fill="none" stroke="#1c1917" strokeWidth="3" strokeLinecap="round" />
+      <g key={w ? 'w' + wag.n : 's'} className={w ? 'bdWag' : ''}><path d="M 46 196 Q 92 182 82 138" fill="none" stroke={tail} strokeWidth="15" strokeLinecap="round" /></g>
+      <Buddy kind="dog" x={0} y={236} size={1.25} color={coat} />
       </Art.Bounce>
     </g>;
   };

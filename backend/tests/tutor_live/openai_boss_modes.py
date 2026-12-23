@@ -22,7 +22,7 @@ from openai_live_check import MAX_USD, OUT, settings, spend, spent
 from app.api.endpoints.lumina_tutor import PrimitiveState, build_lesson_system_instruction
 from app.services import openai_live
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool
-from app.services.tutor_instructions import HELP_IS_ON_SCREEN, for_your_next_reply
+from app.services.tutor_instructions import HELP_IS_ON_SCREEN, for_your_next_reply, just_the_facts, just_the_line
 
 RUN_USD = 0.06
 MODES = json.loads((Path(__file__).parent / "boss_modes.json").read_text(encoding="utf-8"))
@@ -71,8 +71,11 @@ async def play(mode: dict, ask) -> None:
         history.append(message("user", state.attach(trigger)))
         state.reset({})  # the app sends the guidance with every note; once is enough here, and cheaper
         said, did = "", []
+        # The app's own replies to these moments get only their line or their facts (reply_alone, lumina_tutor.py).
+        alone = just_the_line(mode["ask"], LESSON["grade_level"]) if m["kind"] == "start" else just_the_facts(m["packet"], LESSON["grade_level"]) if m.get("host") else None
         for turn in range(3):
-            text, calls = await ask(history)
+            text, calls = await ask(history, alone)
+            alone = None
             if text and any(c["name"] == "perform_runtime_action" for c in calls):
                 pass  # openai_live drops it (QUICK_TOOLS)
             elif text:
@@ -86,6 +89,7 @@ async def play(mode: dict, ask) -> None:
                 did.append(f"{name} {args.get('lever') or ''}".strip() + (f" (dropped before it: {text})" if text and name != "observe_runtime" else ""))
                 if name == "pull_lever" and "lever" in moments:
                     packet = moments["lever"]["packet"]
+                    alone = just_the_facts(packet, LESSON["grade_level"], helped=args.get("lever") or True)
                 history += [{k: c[k] for k in ("type", "call_id", "name", "arguments")},
                             {"type": "function_call_output", "call_id": c["call_id"],
                              "output": json.dumps({"status": "observing" if name == "observe_runtime" else "visible" if choice else "stale", "liveRuntime": packet,
@@ -106,9 +110,9 @@ async def main():
     if args.dry:
         sent = []
 
-        async def nothing(history):
-            sent.append(sum(len(json.dumps(i)) for i in history))
-            print("     ...", history[-1]["content"][0]["text"][-420:].replace("\n", " "))
+        async def nothing(history, alone=None):
+            sent.append(len(json.dumps(alone)) if alone else sum(len(json.dumps(i)) for i in history))
+            print("     ...", (alone["text"] if alone else history[-1]["content"][0]["text"])[-420:].replace("\n", " "))
             return "(the tutor's line)", []
         for mode in modes:
             await play(mode, nothing)
@@ -129,11 +133,12 @@ async def main():
                     if e["type"] == kind:
                         return e
 
-            async def ask(history):
+            async def ask(history, alone=None):
                 if counter.usage["usd"] > RUN_USD:
                     raise RuntimeError("this run reached its limit")
+                only = {"instructions": alone["instructions"], "tools": [], "tool_choice": "none", "input": [message("user", alone["text"])]} if alone else {"input": history}
                 for _ in range(4):
-                    await ws.send(json.dumps({"type": "response.create", "response": {"conversation": "none", "output_modalities": ["text"], "input": history}}))
+                    await ws.send(json.dumps({"type": "response.create", "response": {"conversation": "none", "output_modalities": ["text"], **only}}))
                     r = (await until("response.done"))["response"]
                     counter._count(r.get("usage") or {})
                     # 200,000 tokens a minute, cached ones included. A refused reply costs nothing.

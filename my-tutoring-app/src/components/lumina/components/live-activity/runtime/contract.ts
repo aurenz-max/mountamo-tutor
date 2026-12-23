@@ -233,6 +233,10 @@ export const poseTask = (task: { task?: string; workspace?: { progression?: stri
     : !task?.task ? POSE_TASK
     : `Say the task to the learner now, all of it, in its own words: "${task.task}" Say it once, with nothing before or after it, in this turn only.`;
 
+/** The same task as the exact line to speak, for the message's `say`: the reply then gets this line and nothing else. */
+export const taskLine = (task: { task?: string; workspace?: { progression?: string } } | null | undefined): { say?: string } =>
+  task?.task && task.workspace?.progression === 'observer' ? { say: task.task } : {};
+
 export const SUPPORT_PURPOSE: Record<SupportArtifact['kind'], string> = {
   'counter-example': 'Worked example',
   'contrast-pair': 'Contrast',

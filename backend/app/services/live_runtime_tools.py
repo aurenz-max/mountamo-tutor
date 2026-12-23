@@ -7,7 +7,11 @@ import json
 from types import SimpleNamespace
 from . import ai_types as types
 
-from .tutor_instructions import EASIER_ONE_FIRST, HELP_IS_ON_SCREEN, for_your_next_reply
+from .tutor_instructions import EASIER_ONE_FIRST, HELP_IS_ON_SCREEN, for_your_next_reply, just_the_facts
+
+# The lesson screen is watched from the start under this id, so her first turn needs no tool call: asked to say the task and then call
+# observe_runtime, she talked about the lesson instead of the task (2026-12-22, 2026-12-23).
+WATCH = "watch"
 
 RUNTIME_INSTRUCTION = """
 The mounted liveRuntime packet provides executable controls for the real activity.
@@ -139,7 +143,7 @@ def runtime_tool(spec=None):
     )] if spec and spec.get("demonstrations") else []
     observe = [types.FunctionDeclaration(
         name="observe_runtime", behavior=types.Behavior.NON_BLOCKING,
-        description="Read the mounted lesson workspace and subscribe to silent task updates. Call at lesson entry or after reconnect. This does not grade, advance, or change the screen.",
+        description="Read the mounted lesson workspace again. You already get its updates silently, so call it only when you are not sure what is on the screen. This does not grade, advance, or change the screen.",
         parameters=types.Schema(type="OBJECT", properties={}),
     )] if spec and spec.get("lesson") else []
     return types.Tool(function_declarations=observe + moves + demonstrate + [types.FunctionDeclaration(
@@ -179,12 +183,13 @@ def parse_runtime_spec(spec, *, activity_enabled, lesson_enabled=False):
 
 
 class LiveRuntimeTools:
-    def __init__(self, emit, reply, spec, timeout=8, picture_timeout=60, demonstration_timeout=30):
+    def __init__(self, emit, reply, spec, timeout=8, picture_timeout=60, demonstration_timeout=30, grade_level=""):
         self.emit, self.reply, self.timeout, self.picture_timeout = emit, reply, timeout, picture_timeout
         self.demonstration_timeout = demonstration_timeout
         self.demonstrations = bool(spec.get("demonstrations"))
         self.lesson = bool(spec.get("lesson"))
-        self.observation_call = None
+        self.grade_level = grade_level
+        self.observation_call = self.watch()
         # Set by the session before each tool call: has the tutor already spoken in the turn that made it? The lesson
         # opener poses the task and then calls observe_runtime in the same turn; a WHEN_IDLE first answer then gave
         # the model a second turn with nothing new in it, which Live voiced as wordless audio ("<no speech>{pause}",
@@ -203,9 +208,12 @@ class LiveRuntimeTools:
         self.state = packet
         return True
 
-    async def respond(self, call, status, scheduling="WHEN_IDLE", **extra):
-        await self.reply(types.FunctionResponse(id=call.id, name=call.name,
+    async def respond(self, call, status, scheduling="WHEN_IDLE", alone=None, **extra):
+        await self.reply(types.FunctionResponse(id=call.id, name=call.name, **({"alone": alone} if alone else {}),
             response={"status": status, "liveRuntime": self.state, **self.next_reply(), **extra}, scheduling=scheduling))
+
+    def watch(self):
+        return SimpleNamespace(id=WATCH) if self.lesson else None
 
     def next_reply(self):
         said = for_your_next_reply(self.state)
@@ -229,7 +237,7 @@ class LiveRuntimeTools:
             if not self.lesson or args:
                 await self.respond(call, "invalid")
                 return
-            if self.observation_call:
+            if self.observation_call and self.observation_call.id != WATCH:
                 await self.reply(types.FunctionResponse(id=self.observation_call.id, name="observe_runtime",
                     response={"status": "replaced"}, will_continue=False, scheduling="SILENT"))
             self.observation_call = call
@@ -268,7 +276,7 @@ class LiveRuntimeTools:
         scope = {"sessionEpoch": self.epoch, "instanceId": self.state["instanceId"],
                  "itemId": self.state["task"]["itemId"], "expectedRevision": self.state["revision"]}
         self.pending = SimpleNamespace(id=call.id, name=call.name, args=scope, response_speech=choice.get("responseSpeech"),
-                                       lever=choice["action"].get("operation") == "pull_lever")
+                                       lever=choice["action"].get("operation") == "pull_lever" and (args.get("lever") or True))
         self.timer = asyncio.create_task(self.expire(call.id))
         await self.emit({"type": "runtime_command", "command": {
             **scope, "commandId": call.id, "action": action}})
@@ -361,7 +369,8 @@ class LiveRuntimeTools:
         shown = {}
         if status == "visible" and getattr(call, "lever", False):
             easier = ((self.state.get("task") or {}).get("workspace") or {}).get("practice")
-            shown = {"forYourNextReply": EASIER_ONE_FIRST if easier else HELP_IS_ON_SCREEN}
+            shown = {"forYourNextReply": EASIER_ONE_FIRST if easier else HELP_IS_ON_SCREEN,
+                     "alone": just_the_facts(self.state, self.grade_level, helped=call.lever)}
         await self.respond(call, status, scheduling='SILENT' if status == 'visible' and call.response_speech == 'runner' else 'WHEN_IDLE',
                            reason=message.get("reason"), elapsedMs=message.get("elapsedMs"), **shown)
         return True
@@ -382,14 +391,14 @@ class LiveRuntimeTools:
 
     async def cancelled_by_model(self, ids):
         if self.observation_call and self.observation_call.id in ids:
-            self.observation_call = None
+            self.observation_call = self.watch()
         if self.pending and self.pending.id in ids:
             call_id = self.pending.id
             self.clear_pending()
             await self.emit({"type": "runtime_cancelled", "commandId": call_id})
 
     async def reset(self):
-        self.observation_call = None
+        self.observation_call = self.watch()
         if self.pending:
             await self.emit({"type": "runtime_cancelled", "commandId": self.pending.id})
         self.clear_pending()
