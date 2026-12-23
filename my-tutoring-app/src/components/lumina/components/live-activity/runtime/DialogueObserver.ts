@@ -10,6 +10,15 @@ export const classifyDialogue: DialogueClassifier = postObservation('/api/lumina
  *  correctly read item. Markup is not speech, so it is not an exchange to observe. */
 const hasSpokenWords = (text: string) => /[^\s!-/:-@[-`{-~]/.test(text.replace(/<[^>]*>|\{[^}]*\}/g, ''));
 
+/** The activity checked the learner's own work and it is right. The check is the verdict and the lesson moves on by
+ *  itself (`RuntimeTransport.moveOnWhenSolved`), so no reading of the tutor's words may advance or reopen the item. A
+ *  "Let's try a tiny step together" begun before the check once reopened a robot the child had just woken (2026-12-23). */
+export const solvedByHand = (s: RuntimeSnapshot): boolean => {
+  const w = s.task?.workspace;
+  return s.task?.phase === 'checked' && w?.progression === 'observer' && !w.pendingResponse
+    && w.lastResponse?.correct === true && w.lastResponse.source === 'gesture';
+};
+
 /** Observes tutor feedback and commits only the mounted observer capabilities. */
 export class DialogueObserver {
   private generation = 0;
@@ -72,6 +81,7 @@ export class DialogueObserver {
   audio(pending: boolean) {
     this.audioPending = pending;
     if (this.closed || !this.ended || this.consumed) return;
+    if (solvedByHand(this.snapshot())) { this.waitingForAudio = false; return; }
     if (pending) {
       if (!this.waitingForAudio && this.snapshot().task?.workspace?.progression === 'observer') this.status('waiting', 'audio_playing');
       this.waitingForAudio = true;
@@ -124,7 +134,7 @@ export class DialogueObserver {
       const state = this.snapshot(), itemKey = snapshotScopeKey(state);
       // Same item, still active. The revision is not compared: learner speech and re-renders move it without
       // changing what is being judged.
-      const current = sameItemScope(state, request.scope) && state.status === 'active';
+      const current = sameItemScope(state, request.scope) && state.status === 'active' && !solvedByHand(state);
       let status: string | undefined = current ? 'abstained' : 'stale';
       const spoken = !!request.pendingResponse && request.activity?.facts.response === 'speech';
       // A below-gate "not credited" resolution may only ever reopen the item, never credit it.

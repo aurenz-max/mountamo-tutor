@@ -5,6 +5,8 @@ function Display({ params, lumina }) {
   // sun grows it tall and green with an open flower. Plants need water and light, and not too much water.
   // params.pots: one entry per pot, left to right: { at: 'sun' | 'shed', water: 0-1.4 (0 dry, 0.6 damp), size: 'big' | 'little',
   //   plant: 'daisy' | 'tulip' | 'sunflower' }.
+  // params.canHolds: how much water a can has in it (0.4-1.6, default 1.6). Under 1 the can runs dry before the soil floods,
+  // for the first drink: a child who keeps pouring is right, and the flower opens while the can is still tipped.
   // params.say: true asks the child to say what the first pot is missing (water or sun) before helping it.
   const W = 680, H = 460, BASE = 412, DRY = 0.35, WET = 1.0;
   const SIZE = { big: { w: 104, h: 76, rate: 0.00025 }, little: { w: 72, h: 54, rate: 0.0005 } };
@@ -20,16 +22,17 @@ function Display({ params, lumina }) {
   const ZONES = { shed: { x: 34, y: 180, w: 206, h: 240 }, garden: { x: 290, y: 180, w: 376, h: 240 } };
   const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 40, start: Object.fromEntries(pots.map((p, i) => [ids[i], p.at])) });
   const [water, setWater] = useState(() => pots.map(p => p.water));
+  const CAN = Math.max(0.4, Math.min(1.6, Number(params.canHolds) || 1.6)), gentle = CAN < WET;
   const [spills, setSpills] = useState(0);
   const hold = useHold({
     max: 8000,
     onRelease: (id, ms) => {
       const i = Number(String(id).split('-')[1]);
-      setWater(w => w.map((x, k) => (k === i ? Math.min(1.6, x + ms * SIZE[pots[i].size].rate) : x)));
+      setWater(w => w.map((x, k) => (k === i ? Math.min(Math.max(x, CAN), x + ms * SIZE[pots[i].size].rate) : x)));
     },
   });
   const heldI = hold.held && String(hold.held).startsWith('can-') ? Number(String(hold.held).split('-')[1]) : null;
-  const live = i => Math.min(1.6, water[i] + (heldI === i ? hold.ms * SIZE[pots[i].size].rate : 0));
+  const live = i => Math.min(Math.max(water[i], CAN), water[i] + (heldI === i ? hold.ms * SIZE[pots[i].size].rate : 0));
   const zoneOf = i => dnd.at[ids[i]] || pots[i].at;
   const sunny = i => zoneOf(i) === 'garden';
   const soil = w => (w < DRY ? 'dry' : w > WET ? 'soaked' : 'damp');
@@ -73,7 +76,7 @@ function Display({ params, lumina }) {
     if (key === 'water') lumina.answer('water', [{ says: 'sun', because: 'thinks a drooping plant needs more sun' }], ['water', 'sun']);
   }, []);
 
-  const committed = water.map(w => soil(w));
+  const committed = water.map((w, i) => soil(gentle ? live(i) : w));
   useEffect(() => {
     lumina.goal(pots.every((_, i) => committed[i] === 'damp' && zoneOf(i) === 'garden'));
     lumina.scene({
@@ -149,7 +152,7 @@ function Display({ params, lumina }) {
     const p = pots[i], s = SIZE[p.size], at = dnd.pos(ids[i], { x: slotX(i), y: BASE }), pouring = heldI === i;
     const side = at.x > 230 ? -1 : 1, cx = at.x + side * 92, cy = at.y - s.h - 150, soilY = at.y - s.h - 4;
     return <g key={'can' + i}>
-      {pouring && <g style={{ pointerEvents: 'none' }}>
+      {pouring && !(gentle && live(i) >= CAN) && <g style={{ pointerEvents: 'none' }}>
         {Array.from({ length: 9 }, (_, k) => <circle key={k} className="gfDrop" cx={at.x + side * 22 + ((k % 3) - 1) * 7} cy={cy + 26} r="4" fill="#7dd3fc"
           style={{ animationDelay: `${(k * 0.07).toFixed(2)}s`, '--fall': `${soilY - cy - 26}px` }} />)}
       </g>}
