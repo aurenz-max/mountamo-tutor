@@ -1,0 +1,28 @@
+{
+ "id": "chick",
+ "kind": "animal",
+ "words": [
+  "chick"
+ ],
+ "emoji": [
+  "🐥",
+  "🐤",
+  "🐣"
+ ],
+ "subject": "a fluffy yellow chick, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a baby hen, and it says peep",
+  "stand_in": "🐥"
+ },
+ "about": "A chicken a few days old. It is covered in soft down, because its feathers have not grown yet.",
+ "shows": [
+  "farm animals",
+  "birds",
+  "baby animals",
+  "how animals move",
+  "letter C",
+  "short i"
+ ],
+ "moves": "It walks on the spot with quick little steps."
+}
