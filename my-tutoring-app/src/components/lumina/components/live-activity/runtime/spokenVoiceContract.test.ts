@@ -6,7 +6,7 @@ const choice = (pick: string, probabilities: Record<string, number>) => ({ how: 
 
 describe('decideSpokenVoice', () => {
   it('names the voice at the gate and holds back below it', () => {
-    const soft = decideSpokenVoice(choice('soft', { soft: 0.8, ordinary: 0.15, loud: 0.03, none: 0.02 }), 900, 'gpt-6.3-astra');
+    const soft = decideSpokenVoice(choice('soft', { soft: 0.8, ordinary: 0.15, loud: 0.03, none: 0.02 }), 900, 'gpt-audio-1.5');
     expect(soft).toMatchObject({ voice: 'soft', reading: 'soft', p: 0.8, accepted: true });
     const unsure = decideSpokenVoice(choice('ordinary', { soft: 0.35, ordinary: 0.4, loud: 0.2, none: 0.05 }), 900);
     expect(unsure).toMatchObject({ voice: null, reading: 'ordinary', accepted: true, reason: 'below_gate' });

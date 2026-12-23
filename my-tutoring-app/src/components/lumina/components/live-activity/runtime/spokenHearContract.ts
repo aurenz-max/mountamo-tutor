@@ -35,7 +35,7 @@ export interface SpokenHearDecision extends SpokenMissDecision {
 
 /** The model that hears the learner's clip (`spoken_hear`, `spoken_miss_audio`, `spoken_voice`): the one OpenAI Responses model
  *  that takes sound. */
-export const DECISIONS_HEAR_MODEL = 'gpt-6.3-astra';
+export const DECISIONS_HEAR_MODEL = 'gpt-audio-1.5';
 
 /** A pick names a miss (or settles the answer as correct) at this probability. The miss steers the lever, never credit. */
 export const HEAR_GATE = 0.5;
