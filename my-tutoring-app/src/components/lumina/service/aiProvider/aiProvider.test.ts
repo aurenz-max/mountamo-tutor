@@ -114,3 +114,19 @@ describe('requests', () => {
     expect(sent).toEqual([true, false]);
   });
 });
+
+it('a clip is asked on Chat Completions, and an optional answer field is left optional instead of null', async () => {
+  const bodies: any[] = [];
+  vi.stubEnv('OPENAI_API_KEY', 'k');
+  vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => { bodies.push(JSON.parse(String(init.body)));
+    return new Response(JSON.stringify({ choices: [{ message: { tool_calls: [{ function: { name: 'answer', arguments: '{"heard":"cat"}' } }] } }],
+      usage: { prompt_tokens: 110, completion_tokens: 10, prompt_tokens_details: { audio_tokens: 10 } } })); }));
+  try {
+    const r = await openaiClient.generateContent({ model: 'smart', contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: 'AA' } }, { text: 'What?' }] }],
+      config: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { heard: { type: 'STRING' }, note: { type: 'STRING' } }, required: ['heard'] } } } as any);
+    expect(JSON.parse(r.text!)).toEqual({ heard: 'cat' });
+    expect((r.usageMetadata as any).usd).toBeCloseTo((100 * 2.5 + 10 * 32 + 10 * 10) / 1e6, 8);
+    expect(bodies[0]).toMatchObject({ model: 'gpt-audio-1.5', store: false });
+    expect(bodies[0].tools[0].function).toMatchObject({ strict: false, parameters: { properties: { note: { type: 'string' } }, required: ['heard'] } });
+  } finally { vi.unstubAllEnvs(); vi.unstubAllGlobals(); }
+});

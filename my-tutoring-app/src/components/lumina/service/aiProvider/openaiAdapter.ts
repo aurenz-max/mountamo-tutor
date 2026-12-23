@@ -251,7 +251,7 @@ export interface SoundClip { mimeType: string; data: string }
 
 /**
  * One question about a clip. GPT-Audio takes sound only on Chat Completions and has no answer format there, so a `schema` is
- * sent as the one tool it must call, strictly unless it has optional fields (a tool refuses those: 400, 2026-12-23). (Luna, Terra and Sol refuse sound; the one Responses model that takes it costs about four times
+ * sent as the one tool it must call. (Luna, Terra and Sol refuse sound; the one Responses model that takes it costs about four times
  * as much, and Chris ruled it out on 2026-12-23.)
  */
 export async function hearClip(ask: { system?: string; text: string; clips: SoundClip[]; schema?: Json; strict?: boolean }, signal: AbortSignal) {
@@ -260,7 +260,7 @@ export async function hearClip(ask: { system?: string; text: string; clips: Soun
     model, store: false, modalities: ['text'], temperature: 0,
     messages: [...(ask.system ? [{ role: 'system', content: ask.system }] : []), { role: 'user', content: [...(ask.text ? [{ type: 'text', text: ask.text }] : []),
       ...ask.clips.map(c => ({ type: 'input_audio', input_audio: { data: c.data, format: /mp/.test(c.mimeType) ? 'mp3' : 'wav' } }))] }],
-    ...(ask.schema ? { tools: [{ type: 'function', function: { name: ANSWER, strict: (ask.strict ?? true) && !JSON.stringify(ask.schema).includes('"anyOf"'), parameters: ask.schema } }],
+    ...(ask.schema ? { tools: [{ type: 'function', function: { name: ANSWER, strict: ask.strict ?? true, parameters: ask.schema } }],
       tool_choice: { type: 'function', function: { name: ANSWER } } } : {}),
   }, signal)).json() as Json;
   const message = r.choices?.[0]?.message ?? {};
@@ -271,9 +271,11 @@ export async function hearClip(ask: { system?: string; text: string; clips: Soun
 
 async function soundAnswer(p: GenerateContentParameters): Promise<GenerateContentResponse> {
   const b = buildRequest(p), given = parts(p.contents), format = b.body.text?.format;
+  // GPT-Audio refuses a tool field that may be null (400, 2026-12-23), so optional fields are left optional and the schema is a guide.
+  const optional = !!format && !b.wrapped && JSON.stringify(format.schema).includes('"null"');
   const { model, text, usage: u } = await hearClip({ system: b.body.instructions, text: given.map(x => x.text ?? '').filter(Boolean).join('\n\n'),
     clips: given.flatMap(x => (SOUND.test(x.inlineData?.mimeType ?? '') ? [{ mimeType: x.inlineData!.mimeType!, data: x.inlineData!.data! }] : [])),
-    schema: format?.schema, strict: format?.strict }, signalOf(p));
+    schema: optional ? toToolSchema(b.schema) as Json : format?.schema, strict: optional ? false : format?.strict }, signalOf(p));
   return { ...toResponse({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] }, b), modelVersion: model,
     usageMetadata: { promptTokenCount: u.input_tokens, candidatesTokenCount: u.output_tokens, billedModel: model, usd: u.usd } } as unknown as GenerateContentResponse;
 }
