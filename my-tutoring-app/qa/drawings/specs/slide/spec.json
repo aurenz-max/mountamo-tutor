@@ -1,0 +1,25 @@
+{
+ "id": "slide",
+ "words": [
+  "slide",
+  "playground slide"
+ ],
+ "emoji": [
+  "🛝"
+ ],
+ "kind": "object",
+ "subject": "a red playground slide with a ladder",
+ "about": "You climb up and whoosh down.",
+ "shows": [
+  "playground",
+  "ramp",
+  "push and pull",
+  "letter S",
+  "silent e"
+ ],
+ "lesson": {
+  "category": "playground",
+  "clue": "you climb up the steps and whoosh down",
+  "stand_in": "🛝"
+ }
+}

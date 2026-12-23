@@ -1,0 +1,23 @@
+{
+ "id": "pizza",
+ "words": [
+  "pizza",
+  "slice of pizza"
+ ],
+ "emoji": [
+  "🍕"
+ ],
+ "kind": "food",
+ "subject": "one slice of pizza with melted cheese",
+ "about": "Flat bread baked with tomato and cheese.",
+ "shows": [
+  "food",
+  "triangle",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a cheesy slice shaped like a triangle",
+  "stand_in": "🍕"
+ }
+}

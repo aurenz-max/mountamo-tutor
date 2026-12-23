@@ -1,0 +1,23 @@
+{
+ "id": "scarf",
+ "words": [
+  "scarf"
+ ],
+ "emoji": [
+  "🧣"
+ ],
+ "kind": "clothes",
+ "subject": "a red and white striped scarf",
+ "about": "You wrap it round your neck to keep warm.",
+ "shows": [
+  "clothes",
+  "winter",
+  "stripes",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wrap it round your neck when it is cold",
+  "stand_in": "🧣"
+ }
+}

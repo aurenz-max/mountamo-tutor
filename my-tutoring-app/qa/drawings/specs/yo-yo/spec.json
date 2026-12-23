@@ -1,0 +1,24 @@
+{
+ "id": "yo-yo",
+ "words": [
+  "yo-yo",
+  "yoyo"
+ ],
+ "emoji": [
+  "🪀"
+ ],
+ "kind": "toy",
+ "subject": "a red yo-yo hanging on its string",
+ "about": "A toy that rolls down a string and back up.",
+ "shows": [
+  "toys",
+  "up and down",
+  "letter Y"
+ ],
+ "moves": "it goes down its string and back up",
+ "lesson": {
+  "category": "toys",
+  "clue": "it rolls down its string and climbs back up",
+  "stand_in": "🪀"
+ }
+}

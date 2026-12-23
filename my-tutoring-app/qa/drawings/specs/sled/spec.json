@@ -1,0 +1,26 @@
+{
+ "id": "sled",
+ "words": [
+  "sled",
+  "sledge"
+ ],
+ "emoji": [
+  "🛷"
+ ],
+ "kind": "object",
+ "subject": "a wooden sled with red runners",
+ "about": "You sit on it and slide down a snowy hill.",
+ "shows": [
+  "winter",
+  "snow",
+  "ramp",
+  "letter S",
+  "short e",
+  "rhymes with bed"
+ ],
+ "lesson": {
+  "category": "winter",
+  "clue": "you ride it down a snowy hill",
+  "stand_in": "🛷"
+ }
+}

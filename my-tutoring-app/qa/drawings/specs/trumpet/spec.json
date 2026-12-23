@@ -1,0 +1,22 @@
+{
+ "id": "trumpet",
+ "words": [
+  "trumpet"
+ ],
+ "emoji": [
+  "🎺"
+ ],
+ "kind": "instrument",
+ "subject": "a shiny brass trumpet",
+ "about": "You blow into it and press the buttons to play notes.",
+ "shows": [
+  "music",
+  "sound",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "music",
+  "clue": "you blow into it to play loud notes",
+  "stand_in": "🎺"
+ }
+}

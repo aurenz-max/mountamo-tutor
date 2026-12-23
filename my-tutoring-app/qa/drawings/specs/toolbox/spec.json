@@ -1,0 +1,23 @@
+{
+ "id": "toolbox",
+ "words": [
+  "toolbox",
+  "tool box"
+ ],
+ "emoji": [
+  "🧰"
+ ],
+ "kind": "object",
+ "subject": "a red toolbox with a hammer and a screwdriver inside",
+ "about": "A box for carrying tools.",
+ "shows": [
+  "tools",
+  "fixing things",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it holds a hammer and a screwdriver",
+  "stand_in": "🧰"
+ }
+}
