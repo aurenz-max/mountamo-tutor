@@ -119,3 +119,25 @@ one material smoothly with `gain` (`specs/cat`); a second colour with a hard edg
 - A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
   over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
 - People have not been tried.
+
+## Living animals
+
+A dog, a cat and an elephant also exist as live 3D, not SVG: they look at the child's finger, enjoy being stroked, take food and show how they
+feel. They need WebGL 2; the drawing in the library stays the still picture, and the fallback.
+
+| Piece | Path |
+|---|---|
+| Show one in the app | `<LivingAnimal animal="dog" />` (`src/components/lumina/components/LivingAnimal.tsx`) |
+| Load, touch, sound, frame rate | `public/live-animals/live.js` |
+| Springs, gaze, blinking, stroking, food | `public/live-animals/alive.js` |
+| Drawing: fur, light, shadow, eyes | `public/live-animals/player.js` |
+| One animal: bones, colours, habits | `public/live-animals/<id>.js` (dog and cat share `body.js` for legs) |
+| Its skin | `public/live-animals/<id>.bin`, written only by `node scripts/live-animal-bake.mjs <id>` |
+
+- The bones are the same tubes as in `kit/flesh.mjs`. `pose(P)` turns a set of numbers into bones; `mind.act` sets the numbers, always through
+  `a.spring`, so nothing jumps.
+- **Grow the skin again** after a change to the tubes, to `REST`, to `paint` or to `look.cell` and `look.detail`. `REST` holds the ears, mouth and
+  trunk away from the body, because parts that touch there stay joined. A test fails when the skin and the bones no longer match.
+- Slow devices get thinner fur first, then a less sharp picture. It stops off the screen and calms down for reduced motion.
+- A canvas runs in a frame with no network, so `LivingAnimal` does not work inside one: the host has to hand in the module and the file
+  (`live(canvas, id, { animal, file })`). No canvas does this yet.
