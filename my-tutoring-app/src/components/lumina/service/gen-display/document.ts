@@ -81,9 +81,9 @@ var lumina = {
   // Ask the host for the child's voice (12-12). While listening, the host posts how loud the child is (0-1) and the
   // words it heard; the kit's useVoice and useHeard read them. The host shows the child it is listening.
   listen: function (on) { on = !!on; if (window.__lumina.listening === on) return; window.__lumina.listening = on; __post('listen', on); },
-  // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes) or, as spin/<id>, a thing to turn (Spin). The page has no network, so the host
+  // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes) or, as spin/<id>, a thing to turn (Spin) or, as live/<id>, live 3D (Live3D). The page has no network, so the host
   // fetches the file and posts it back.
-  drawn: function (name) { name = String(name); if (!/^(spin\\/)?[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); }
+  drawn: function (name) { name = String(name); if (!/^(spin\\/|live\\/)?[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); }
 };
 // The child's voice, from the host (or the stage's 'voice' and 'hear' steps): loudness 0-1, and what was heard.
 window.addEventListener('message', function (e) {

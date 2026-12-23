@@ -827,6 +827,57 @@ function Spin({ id, thing, yaw, pitch, idle, zoom, turnTo, onTurn, label, style 
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Live3D (12-23): live 3D drawn with WebGL (scripts/live-canvas.mjs), such as a dog that watches the child's hand. The
+// program keeps the truth in React state and tells the handle; the handle only shows it. The drawing stays up between
+// the problems of a canvas: the next problem gets the same handle, after its reset(options).
+// ---------------------------------------------------------------------------------------------------------------
+const lxLive = { thing: null, canvas: null, handle: null, wait: null };
+function lxLiveUp(thing, options) {
+  const L = lxLive;
+  if (L.thing === thing) return L.wait;
+  if (L.handle && L.handle.stop) L.handle.stop();
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
+  L.thing = thing; L.canvas = canvas; L.handle = null;
+  L.wait = new Promise((ok) => {
+    const name = 'live/' + thing, on = (e) => { if (e.detail.name === name) { window.removeEventListener('lumina-drawn', on); ok(e.detail.art); } };
+    window.addEventListener('lumina-drawn', on);
+    window.lumina.drawn(name);
+  }).then((art) => {
+    const s = document.createElement('script');
+    s.textContent = art.js;
+    document.head.appendChild(s);
+    return window.LuminaLive[thing].mount(canvas, art.bytes, options || {});
+  }).then((handle) => { if (L.canvas === canvas) L.handle = handle; else if (handle.stop) handle.stop(); return handle; });
+  return L.wait;
+}
+function Live3D({ id, thing, w, h, options, onReady, onFail, style, children }) {
+  const box = React.useRef(null), tell = React.useRef({});
+  tell.current = { onReady, onFail };
+  React.useEffect(() => {
+    let gone = false;
+    const again = lxLive.thing === thing, wait = lxLiveUp(thing, options);
+    box.current.appendChild(lxLive.canvas);
+    wait.then((handle) => {
+      window.__lumina.live = 'ready';
+      if (gone) return;
+      if (again && handle.reset) handle.reset(options || {});
+      if (tell.current.onReady) tell.current.onReady(handle);
+    }, (e) => {
+      window.__lumina.live = 'failed';
+      if (lxLive.wait === wait) lxLive.thing = null;
+      if (gone) return;
+      if (tell.current.onFail) tell.current.onFail(e); else setTimeout(() => { throw e; });
+    });
+    return () => { gone = true; if (lxLive.handle && lxLive.handle.pause) lxLive.handle.pause(); };
+  }, [thing]);
+  return <div id={id} style={Object.assign({ position: 'relative', width: '100%', aspectRatio: w + ' / ' + h, overflow: 'hidden', isolation: 'isolate', borderRadius: 14, userSelect: 'none', WebkitUserSelect: 'none', background: 'radial-gradient(120% 90% at 50% 0,#17335f,#0f2345 55%,#0f172a)' }, style)}>
+    <div ref={box} style={{ position: 'absolute', inset: 0 }} />
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>{children}</div>
+  </div>;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Keys (12-13): a first keyboard for a child learning the computer. useKeys calls onKey(name, from) for a key pressed on
 // a real keyboard ('space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is
 // 'keyboard') and for a key the child taps on a keyboard drawn on the screen (press(name); from is 'screen'), so a
@@ -1055,7 +1106,7 @@ function useBuild(opts) {
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Spin', 'Art'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Spin', 'Live3D', 'Art'];
 
 /** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
 export const SDK_SOURCE = SPIN_SOURCE + SDK_CORE + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
@@ -1091,5 +1142,6 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
 - DrawnScene({ scene, w, h, box: { x, y, w }, layers: { name: { time, hide: [part], x, y, size, ms, use, at: [x, z], z } }, onReady, children }): a scene of real machines drawn in 3D, in place of the svg and Art.Scene. time is the moment of the layer's movement (0 to 1, and on past 1 for the next round), so the program runs the machine or lets the child's hand run it; hide names the parts not there yet; x and y (percent) and size move the whole layer over ms. When any layer has use, only those are drawn, in order, each showing the drawing it names, so one drawing can stand in several places; at puts it that many metres along the scene's own axes, dx and dy move it with a hand, and a layer with a higher z is painted over the others. Children are SVG in a w by h viewBox on top, or a function given place(x, z, y), which turns metres into a point there. Only the scenes in public/drawn-scenes exist.
 - Spin({ id, thing, yaw, pitch, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath', onTurn: ({ side, yaw, pitch, held }) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur; no others exist.
+- Live3D({ thing, w, h, options, onReady: (handle) => void, onFail: (error) => void, children }): live 3D that moves and answers the child's hand. handle's methods are the thing's own. Children lie over the picture at the same size and let the finger through, so give an element the child acts on style pointerEvents: 'auto'. The next problem gets the same handle, so onReady must set everything. Without onFail a device that cannot draw it shows an error. Each thing is made for one canvas (public/live-canvas); do not use it in a new one.
 - useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`
   + '\n' + ART_REFERENCE;
