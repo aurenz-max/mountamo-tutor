@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Does sending the learner's AUDIO to gpt-6.3-astra grade a spoken answer better than the transcript alone?
+ * Does sending the learner's AUDIO to gpt-audio-1.5 grade a spoken answer better than the transcript alone?
  * The item_score kind (its own question and decision) over spoken-audio-cases.mjs, where the transcript is a
  * plausible ASR error of what was said and the gold label is the spoken answer. The tutor reply is neutral, so
  * the transcript and the clip are the only evidence. Arms:
@@ -9,7 +9,7 @@
  *   <model>/text+audio  transcript + clip
  *   <model>/audio       clip only (no transcript)
  *
- *   node scripts/decisions-audio-bench.mjs [--runs 2] [--models gpt-6.3-astra] [out.json]
+ *   node scripts/decisions-audio-bench.mjs [--runs 2] [--models gpt-audio-1.5] [out.json]
  *
  * Clips: synthetic adult speech from Windows SAPI (scripts/decisions-audio-synth.ps1), two voices, synthesized on
  * first run into qa/typesafe/decisions-audio/. Not child speech: a pass here shows the channel works, not that it
@@ -61,7 +61,7 @@ const { itemScoreKind } = await runner.import('/src/components/lumina/service/ty
 
 const AUDIO_NOTE = 'The attached audio clip is the learner\'s own spoken answer. `learner` is a machine transcript of that clip '
   + 'and may be wrong; where the two disagree, judge what the learner says in the audio.';
-const MODELS = (argv.includes('--models') ? argv[argv.indexOf('--models') + 1] : 'gpt-6.3-astra').split(',');
+const MODELS = (argv.includes('--models') ? argv[argv.indexOf('--models') + 1] : 'gpt-audio-1.5').split(',');
 const ARMS = { 'jev/text': { model: 'jev-latest', audio: false, transcript: true } };
 for (const m of MODELS) Object.assign(ARMS, {
   [`${m}/text`]: { model: m, audio: false, transcript: true },

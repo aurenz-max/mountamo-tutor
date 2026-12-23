@@ -22,8 +22,8 @@ export const openaiModels = () => ({
   /** Writes canvas programs. Luna's were cheaper but one of three failed and two gave the answer away or drew the scale wrong;
    *  Terra's three all passed for 2 to 5 cents each (2026-12-22). */
   author: process.env.LUMINA_OPENAI_AUTHOR || 'gpt-6.1-terra',
-  /** The one Responses model that takes sound. */
-  hear: process.env.LUMINA_OPENAI_HEAR || 'gpt-6.3-astra',
+  /** Takes sound (`hearClip`). */
+  hear: process.env.LUMINA_OPENAI_HEAR || 'gpt-audio-1.5',
   image: process.env.LUMINA_OPENAI_IMAGE || 'gpt-image-2.6-flare',
 });
 
@@ -33,7 +33,9 @@ const PRICES: Array<[RegExp, number, number, number]> = [
   [/luna/, 0.1, 0.01, 0.5],
   [/terra/, 1, 0.05, 5],
   [/sol/, 2, 0.1, 10],
-  [/astra/, 8, 0.4, 40],
+  [/^gpt-audio/, 2.5, 2.5, 10],
+  // Any other model is counted at the highest text price, so the meter never reads low.
+  [/./, 8, 0.4, 40],
 ];
 export function openaiUsd(model: string, input: number, cached: number, output: number): number {
   const [, i, c, o] = PRICES.find(([re]) => re.test(model)) ?? PRICES[PRICES.length - 1];
@@ -94,8 +96,6 @@ function toInput(contents: unknown): Json[] {
         flush();
         const r = part.functionResponse;
         items.push({ type: 'function_call_output', call_id: r.id ?? r.name, output: JSON.stringify(r.response?.output ?? r.response ?? {}) });
-      } else if (part.inlineData && SOUND.test(part.inlineData.mimeType ?? '')) {
-        message.push({ type: 'input_audio', audio_url: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}` });
       } else if (part.inlineData) {
         message.push({ type: 'input_image', image_url: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`, detail: 'auto' });
       } else if (part.text && !part.thought) {
@@ -115,7 +115,7 @@ export function buildRequest(p: GenerateContentParameters): Built {
   const config = p.config ?? {};
   const names = openaiModels();
   const fast = p.model === 'fast';
-  const [model, own] = (hasSound(p) ? names.hear : fast ? names.fast : p.model === 'author' ? names.author : names.smart).split(':');
+  const [model, own] = (fast ? names.fast : p.model === 'author' ? names.author : names.smart).split(':');
   const level = String(config.thinkingConfig?.thinkingLevel ?? '').toLowerCase();
   // The light tier runs without reasoning, the smart tier starts at low.
   // `high` took over 150 s to write one media-player lesson; `medium` took 38 s and passed the same checks (2026-12-22).
@@ -242,6 +242,44 @@ async function respond(p: GenerateContentParameters, b: Built, stream: boolean):
   }
 }
 
+// ── Sound ───────────────────────────────────────────────────────────────────────
+
+/** Audio input, USD per 1M tokens. The model's text price is in PRICES. */
+const SOUND_USD = 32;
+const ANSWER = 'answer';
+export interface SoundClip { mimeType: string; data: string }
+
+/**
+ * One question about a clip. GPT-Audio takes sound only on Chat Completions and has no answer format there, so a `schema` is
+ * sent as the one tool it must call. (Luna, Terra and Sol refuse sound; the one Responses model that takes it costs about four times
+ * as much, and Chris ruled it out on 2026-12-23.)
+ */
+export async function hearClip(ask: { system?: string; text: string; clips: SoundClip[]; schema?: Json; strict?: boolean }, signal: AbortSignal) {
+  const model = openaiModels().hear;
+  const r = await (await send('/chat/completions', {
+    model, store: false, modalities: ['text'], temperature: 0,
+    messages: [...(ask.system ? [{ role: 'system', content: ask.system }] : []), { role: 'user', content: [...(ask.text ? [{ type: 'text', text: ask.text }] : []),
+      ...ask.clips.map(c => ({ type: 'input_audio', input_audio: { data: c.data, format: /mp/.test(c.mimeType) ? 'mp3' : 'wav' } }))] }],
+    ...(ask.schema ? { tools: [{ type: 'function', function: { name: ANSWER, strict: ask.strict ?? true, parameters: ask.schema } }],
+      tool_choice: { type: 'function', function: { name: ANSWER } } } : {}),
+  }, signal)).json() as Json;
+  const message = r.choices?.[0]?.message ?? {};
+  const input = r.usage?.prompt_tokens ?? 0, output = r.usage?.completion_tokens ?? 0, sound = r.usage?.prompt_tokens_details?.audio_tokens ?? 0;
+  return { model, text: String((ask.schema ? message.tool_calls?.[0]?.function?.arguments : message.content) ?? ''),
+    usage: { input_tokens: input, output_tokens: output, usd: openaiUsd(model, input - sound, 0, output) + sound * SOUND_USD / 1e6 } };
+}
+
+async function soundAnswer(p: GenerateContentParameters): Promise<GenerateContentResponse> {
+  const b = buildRequest(p), given = parts(p.contents), format = b.body.text?.format;
+  // GPT-Audio refuses a tool field that may be null (400, 2026-12-23), so optional fields are left optional and the schema is a guide.
+  const optional = !!format && !b.wrapped && JSON.stringify(format.schema).includes('"null"');
+  const { model, text, usage: u } = await hearClip({ system: b.body.instructions, text: given.map(x => x.text ?? '').filter(Boolean).join('\n\n'),
+    clips: given.flatMap(x => (SOUND.test(x.inlineData?.mimeType ?? '') ? [{ mimeType: x.inlineData!.mimeType!, data: x.inlineData!.data! }] : [])),
+    schema: optional ? toToolSchema(b.schema) as Json : format?.schema, strict: optional ? false : format?.strict }, signalOf(p));
+  return { ...toResponse({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] }, b), modelVersion: model,
+    usageMetadata: { promptTokenCount: u.input_tokens, candidatesTokenCount: u.output_tokens, billedModel: model, usd: u.usd } } as unknown as GenerateContentResponse;
+}
+
 // ── Pictures ────────────────────────────────────────────────────────────────────
 
 // Edges are multiples of 16; each is close to a million pixels.
@@ -285,6 +323,7 @@ const chunk = (part: Part) => ({ candidates: [{ content: { role: 'model', parts:
 export const openaiClient = {
   async generateContent(p: GenerateContentParameters): Promise<GenerateContentResponse> {
     if (wantsImage(p)) return image(p);
+    if (hasSound(p)) return soundAnswer(p);
     const b = buildRequest(p);
     const r = await (await respond(p, b, false)).json() as Json;
     if (r.status === 'failed') throw new OpenAIError(500, r.error?.message ?? 'the response failed');
@@ -293,6 +332,7 @@ export const openaiClient = {
 
   /** Thought summaries stream as they arrive. A JSON answer comes whole at the end, because its unused fields are removed first. */
   async generateContentStream(p: GenerateContentParameters): Promise<AsyncGenerator<GenerateContentResponse>> {
+    if (hasSound(p)) { const whole = await soundAnswer(p); return (async function* () { yield whole; })(); }
     const b = buildRequest(p);
     const res = await respond(p, b, true);
     return (async function* () {
