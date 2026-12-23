@@ -27,7 +27,7 @@ SPEAKING = """# SPEAKING
 - If a sound was not clearly words, ask for it again in one short sentence. Never guess what was said and never mark it right."""
 
 ANSWERS = """# WHEN THE CHILD ANSWERS
-The lesson often tells you what the child's next words count as ("If the child speaks next"). That comes first; the rest is for how to say it.
+The lesson often says what your next reply is for ("For your next reply"). That comes first; the rest is for how to say it.
 Before you speak, compare two things silently: the words the child said, and the lesson's answer (`expectedAnswer`, or the key it gives).
 They must match in meaning. "Is it four?" is an answer too: compare it the same way. A word that only sounds close is not a match. If you
 are not sure they match, they do not. Never agree with a child just because they said something.
@@ -128,32 +128,56 @@ def age_rules(grade_level: str) -> str:
     return "" if not n else EARLY if int(n[0]) <= 2 else OLDER
 
 
-def if_the_child_speaks(state: Optional[Dict[str, Any]]) -> str:
-    """What the child's next words count as on this screen, worked out from the live runtime packet and sent beside it.
+# Beside the result of a lever, the moment she tends to talk longest.
+HELP_IS_ON_SCREEN = ("The picture changed to help the child. Say one short sentence about where to look and one about what to do, then stop. Never "
+                     "say the answer, and never call it help, a helper or a lever: name what they see.")
+EASIER_ONE_FIRST = ("An easier one is on the screen first. Say its task, liveRuntime.task.task, once in its own words, then stop. Never say the "
+                    "answer.")
+
+
+def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
+    """What the tutor's next reply is for on this screen, worked out from the live runtime packet and sent beside it: whether the
+    child's words count as an answer, what to do when they are stuck, and when to stop.
 
     Mini took any word for an answer: "Five." on a page that asked nothing got "Yes, five!", and on a tank the screen checks "Not five.
     Touch the left tank", the right one (2026-12-22). Rewording the standing rules moved the mistake from case to case; the app knows
-    which case it is, so it says so. "" when a script owns the words, or the task is over.
+    which case it is, so it says so. The first run over the boss modes (openai_boss_modes.py) added the rest: she announced help before
+    it came, described help that never came, and invited the child to a next task of her own. "" when a script owns the words.
     """
-    task = (state or {}).get("task") or {}
+    state = state or {}
+    task = state.get("task") or {}
     workspace = task.get("workspace") or {}
     owner, key = workspace.get("progression"), workspace.get("expectedAnswer")
+    short = " One or two short sentences in all."
     if owner == "learner":
-        return ("Nothing was asked here, so their words are not an answer. Do not say yes, do not praise and do not say how they did. If "
-                "they asked something, answer it. If not, say in one short sentence what they can tap or look at now.")
-    if owner != "observer" or task.get("phase") != "working":
+        return ("Nothing was asked here, so the child's words are not an answer. Do not say yes, do not praise and do not say how they did. If "
+                "they asked something, answer it. If not, say what they can tap or look at now." + short)
+    if owner != "observer":
         return ""
+    credit = "Say yes and what they did in a few words, in one short sentence, without listing every part. Then stop: the app moves on, so say nothing about what comes next."
+    checked = (workspace.get("lastResponse") or {}).get("correct") if task.get("phase") == "checked" else None
+    if checked is True:
+        return f"The screen checked their try and it is right. {credit}"
+    # A checked try that was wrong leaves the item open: the child is still on it, and often says so ("I'm stuck").
+    if task.get("phase") != "working" and checked is not False:
+        return ""
+    lever = (any(not x.get("pulled") for x in workspace.get("levers") or [])
+             and any((c.get("action") or {}).get("operation") == "pull_lever" for c in state.get("choices") or []))
+    stuck = (" If they are stuck or ask for help, call pull_lever first and say nothing before it. When its result is visible, say where to "
+             "look and one thing to do." if lever else
+             " If they are stuck, give a smaller first step. Do not say the screen changed: only a tool result can tell you that.") + short
     if key:
-        return (f"They are answering out loud. The right answer is: {key}. If their words match it, start with yes. If not, it is not "
-                "that yet: give one small thing to try, and never say the right answer, not even to rule it out.")
-    by_hand = ("They answer this with their hands and the screen checks it, so their words are not an answer. Do not say yes, no or \"not "
-               "that\". ")
+        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, it is not that yet: "
+                "give one small thing to try, and never say the right answer, not even to rule it out." + stuck)
+    by_hand = ("The screen checked their last try and it is not right yet. You may say so once, gently. " if checked is False else "") + (
+        "The child answers this with their hands and the screen checks it, so their words are not an answer. Do not judge their words: no "
+        "yes, no \"not that\". ")
     asked = f"{task.get('task') or ''} {(task.get('demand') or {}).get('question') or ''}"
-    if re.search(r"\bread\b", asked, re.I):
-        return by_hand + ("They have a word to read. Say one short sentence that sends them to its letters, like \"Put your finger under the "
-                          "first letter. What sound does it make?\" Never read it to them and do not talk about the pictures.")
+    if re.search(r"\bread (the|this|each|a|your) (tag|word|sign|label|card)", asked, re.I):
+        return by_hand + ("They have a word to read. Send them to its letters, like \"Put your finger under the first letter. What sound "
+                          "does it make?\" Never read it to them and do not talk about the pictures." + stuck)
     return by_hand + ("Give one small step that helps them work it out, such as counting or looking at every choice in turn. Never say "
-                      "which one, and never send them to just one: that gives the answer away.")
+                      "which one, and never send them to just one: that gives the answer away." + stuck)
 
 
 VOICE_RULES = "\n\n".join((SPEAKING, ANSWERS, LESSON_MESSAGES))
