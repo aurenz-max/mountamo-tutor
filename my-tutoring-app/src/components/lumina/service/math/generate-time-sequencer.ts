@@ -452,7 +452,7 @@ export function keyTimeOfDay(flat: Record<string, unknown>, i: number): TimeSequ
     type: "match-time-of-day",
     instruction: say(flat.instruction, "When does this happen?"),
     hint: say(flat.hint, "Picture yourself doing it. Is the sun up high, going down, or is it dark?"),
-    event: { id: `evt${i + 1}`, label, emoji: activityPicture(label, flat.eventEmoji), typicalTime: time },
+    event: { id: `evt${i + 1}`, label, emoji: activityPictureNoSky(label, flat.eventEmoji), typicalTime: time },
     correctPeriod: period as Period,
   };
 }
@@ -541,7 +541,17 @@ const ACTIVITY_PICTURES: readonly [RegExp, string][] = [
   [/\b(?:coat|jacket)\b/i, "🧥"], [/\bget dressed\b|\bclothes\b/i, "👕"], [/\btoast\b/i, "🍞"],
   [/\bcereal\b/i, "🥣"], [/\bsandwich\b/i, "🥪"], [/\bwash (?:my |your )?hands\b/i, "🧼"], [/\bbrush (?:my |your )?teeth\b/i, "🪥"],
   [/\b(?:pack|backpack)\b.*\bbag\b|\bbackpack\b/i, "🎒"], [/\bbath\b/i, "🛁"], [/\bshower\b/i, "🚿"], [/\bbus\b/i, "🚌"],
+  [/\b(?:sleep|asleep|nap)\b|\bto bed\b|\bbedtime\b/i, "🛏️"], [/\b(?:go|walk|get|drive|ride) to school\b/i, "🏫"],
+  [/\bat the park\b|\bplayground\b|\bplay outside\b/i, "🛝"], [/\b(?:clean|tidy|put away)\b.*\b(?:room|toys?|up)\b/i, "🧺"],
+  [/\bpaint(?:ing)?\b/i, "🎨"], [/\bjuice\b/i, "🧃"], [/\bdrink\b.*\bmilk\b/i, "🥛"],
 ];
+/** Pictures of the sky. On the card of a part-of-the-day question one of these would be the answer. */
+const SKY_PICTURES = /[🌅🌄🌇🌆🌃🌙🌛🌜🌝🌞🌚🌠🌌☀🌑🌕]/u;
+/** The card's picture for a part-of-the-day question: never a sky. */
+export const activityPictureNoSky = (label: string, emoji: unknown): string => {
+  const picture = activityPicture(label, emoji);
+  return !SKY_PICTURES.test(picture) ? picture : /\bwake\b|\bget up\b/i.test(label) ? "⏰" : "🧒";
+};
 /** The card's picture: code's own for an activity in the table, else the model's. */
 export const activityPicture = (label: string, emoji: unknown): string =>
   ACTIVITY_PICTURES.find(([re]) => re.test(label))?.[1] ?? (typeof emoji === "string" && emoji.trim() ? emoji : "🌟");

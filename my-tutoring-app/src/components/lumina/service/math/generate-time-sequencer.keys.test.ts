@@ -5,7 +5,7 @@
  * item from a five-step routine.
  */
 import { describe, expect, it } from 'vitest';
-import { activityPicture, keyBeforeAfter, keyDurationCompare, keyDurationOrder, keyMissingMiddle, keyTimeOfDay, periodOfTime, periodPlan, sharedPicture } from './generate-time-sequencer';
+import { activityPicture, activityPictureNoSky, keyBeforeAfter, keyDurationCompare, keyDurationOrder, keyMissingMiddle, keyTimeOfDay, periodOfTime, periodPlan, sharedPicture } from './generate-time-sequencer';
 import { validateTimeSequencerData } from '../../primitives/visual-primitives/math/timeSequencer.boss';
 import type { TimeSequencerChallenge } from '../../primitives/visual-primitives/math/TimeSequencer';
 
@@ -124,6 +124,13 @@ describe('pictures a child who cannot read depends on', () => {
     expect(activityPicture('Grab umbrella', '🎒')).toBe('☂️');
     expect(activityPicture('Feed the dog', '🐕')).toBe('🐕');
     expect(activityPicture('Feed the dog', '')).toBe('🌟');
+  });
+  it('never pictures a part-of-the-day card with a sky, which would be the answer', () => {
+    expect(activityPictureNoSky('Wake up', '🌅')).toBe('⏰');
+    expect(activityPictureNoSky('Look at the stars', '🌙')).toBe('🧒');
+    expect(activityPictureNoSky('Fly a kite', '☀️')).toBe('🧒');
+    expect(activityPictureNoSky('Go to sleep', '🌙')).toBe('🛏️');
+    expect(activityPictureNoSky('Feed the dog', '🐕')).toBe('🐕');
   });
   it('finds two cards with one picture', () => {
     const events = [{ id: 'a', label: 'Wake up', emoji: '🌅' }, { id: 'b', label: 'Go outside', emoji: '🌅' }];

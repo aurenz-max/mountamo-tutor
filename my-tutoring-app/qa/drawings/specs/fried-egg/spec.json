@@ -1,0 +1,23 @@
+{
+ "id": "fried-egg",
+ "words": [
+  "fried egg"
+ ],
+ "emoji": [
+  "🍳"
+ ],
+ "kind": "food",
+ "subject": "a fried egg in a red frying pan",
+ "about": "An egg cooked in a hot pan. The white sets first and the yolk stays yellow in the middle.",
+ "shows": [
+  "breakfast",
+  "cooking",
+  "food",
+  "letter E"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a breakfast from a hen, cooked in a pan",
+  "stand_in": "🍳"
+ }
+}
