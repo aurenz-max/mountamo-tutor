@@ -19,7 +19,8 @@
  *    text phrase is a caption the tutor voices.
  *  - Rule 5 (feedback on the touched object): a wrong tap marks THAT tile and
  *    disables it (eliminate-until-correct — gentlest for K, no forced answer reveal),
- *    plus an eyes-free spoken hint. No transient error prose.
+ *    plus an eyes-free spoken hint. No transient error prose, except a short
+ *    "Try again!" when no tutor is there to speak.
  *
  * The read-aloud SCRIPT is supplied by the parent (only the parent knows the section
  * prose to read first) and enacted by a catalog PRE-READER READ-ALOUD aiDirective, so
@@ -35,7 +36,9 @@ import {
   type AnswerChoiceState,
   type LuminaAccent,
 } from '../../ui';
+import { TRY_AGAIN_LINE } from '../../utils/helpAvailability';
 import { SoundManager } from '../../utils/SoundManager';
+import { useHelpOff } from '../../utils/useHelpOff';
 
 /**
  * Fire `onRead` exactly once, when `el` first scrolls ≥40% into view. Primitives
@@ -152,6 +155,7 @@ export const PreReaderSelfCheck: React.FC<PreReaderSelfCheckProps> = ({
   const [wrongPicks, setWrongPicks] = React.useState<number[]>([]);
   const [resolved, setResolved] = React.useState(mastered);
   const [attempts, setAttempts] = React.useState(0);
+  const { tutor: tutorOff, lost: tutorLost } = useHelpOff();
   const resolvedRef = useRef(resolved);
   resolvedRef.current = resolved;
 
@@ -228,6 +232,12 @@ export const PreReaderSelfCheck: React.FC<PreReaderSelfCheckProps> = ({
           );
         })}
       </div>
+
+      {!resolved && wrongPicks.length > 0 && (tutorOff || tutorLost) && (
+        <p key={wrongPicks.length} role="status" className="mt-4 text-center text-xl font-semibold text-amber-300">
+          {TRY_AGAIN_LINE}
+        </p>
+      )}
 
       {resolved && explanation && (
         <LuminaFeedbackCard status="correct" label="🎉 You did it!" className="mt-4">
