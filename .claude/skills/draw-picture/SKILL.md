@@ -108,7 +108,8 @@ light once; `gen-display/spinSource.ts` draws them at each turn.
   bevels, pieces and wheel teeth too small to see; copy that for other machines. No tablet has been tried.
 - Small things can stand around it and be truly hidden by it. Export `spin = { slots: { far: { at, size, turn } } }` from the file in
   `qa/drawings/spins/`: each slot keeps its place in the paint order. The kit's `Spin` puts another model there (`riders`), rings it (`marks`),
-  and says what was tapped (`onTap`) and how much of each shows at rest (`onRest`). `qa/canvas/specs/find-behind-digger` is the example.
+  and says what was tapped (`onTap`) and how much of each shows at rest (`onRest`). The `Spin` line of `SDK_REFERENCE` lists the
+  places. No lesson uses it now: the first one was hide and seek, which taught no curriculum skill, and was taken out (Chris, 2026-12-23).
 
 ## Living scenes
 
