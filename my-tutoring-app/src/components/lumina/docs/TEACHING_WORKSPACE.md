@@ -273,7 +273,9 @@ Each adoption must exercise the same behavioral matrix with its own domain examp
 |---|---|
 | Correct intermediate step | Assignment stays open; no final success credit or sound |
 | Final result consistent with assignment, feedback finished | Record success and advance visibly |
-| Correct final result followed by an explanation question | Record success, remain on the item |
+| Success the activity checked itself (a gesture) | Advance by itself once the tutor's reply to it has played, whatever that reply says; with no reply, after 5 s |
+| Correct spoken result followed by an explanation question | Record success, remain on the item |
+| Checked gesture followed by a tutor question | Leave 8 s for an answer, and more while the learner speaks; never past 25 s |
 | Tutor affirms a final result that conflicts with expected answer | No success commit |
 | Help, example, or generic encouragement | Conversation continues without a graded answer |
 | Accepted multilingual/noisy speech | Same outcome as an equivalent clear answer |
@@ -325,7 +327,9 @@ flowchart LR
 | Existing runtime and transport | Scope, revisions, policy, deduplication, commit/visibility receipts, closing speech settlement | Teaching strategy |
 
 There is no second teaching planner. One bounded TypeSafe/JEV call observes each completed
-exchange with pending learner speech or an activity-checked response. There is no
+exchange with pending learner speech or a wrong activity-checked response. A right one is not
+observed: the check is the verdict, and `RuntimeTransport.moveOnWhenSolved` advances it, so neither
+a mistaken sentence from the tutor nor a missed reading can hold or reopen a solved item (2026-12-23). There is no
 separate spoken-answer extraction service. The existing
 `perform_runtime_action` tool accepts bounded `targets` parameters
 for workspace actions; its action tickets retain instance/item/revision scope.
@@ -410,8 +414,8 @@ the next tutor feedback can record a correction while retaining prior attempts a
 assistance. Verdict recording and an accepted retry/advance commit atomically through
 an observer-only workspace operation. Explicit learner Try again / Next challenge controls use
 the same scope and visibility checks, so service failure/abstention does not trap the learner.
-Automated progression still fails closed; ambiguous discussion or unanswered questions do
-not move the board. After a visible advance, one factual cue requests the next task's
+Automated progression on a spoken answer still fails closed; ambiguous discussion or unanswered
+questions do not move the board. After a visible advance, one factual cue requests the next task's
 introduction. Final completion follows its visible receipt without another progression call.
 
 This is enabled only in the development live host. It does not eliminate all tutor tools:

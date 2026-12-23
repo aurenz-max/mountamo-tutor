@@ -1,0 +1,23 @@
+{
+ "id": "mountain",
+ "words": [
+  "mountain"
+ ],
+ "emoji": [
+  "⛰️",
+  "🏔️"
+ ],
+ "kind": "place",
+ "subject": "a high mountain with snow on top",
+ "about": "Very high rocky land.",
+ "shows": [
+  "nature",
+  "landforms",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it is very high and has snow at the top",
+  "stand_in": "⛰️"
+ }
+}

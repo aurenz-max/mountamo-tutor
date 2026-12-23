@@ -1,6 +1,7 @@
 function Display({ params, lumina }) {
   // Blow Up the Balloon (preschool, age 3): press and hold the pump and the balloon grows; let go and it stays that big.
   // Hold too long and it pops, and a new flat balloon goes on. Big and little, and stopping in time, with one hand action.
+  // When any balloon will do ('any'), a pop is a balloon blown all the way up: the scraps stay on the pump and it is done.
   // The kit's useHold turns the time held into the balloon; Buddy is the friend each balloon is for.
   // params.want: one entry per pump, left to right: 'any' | 'big' | 'little'. params.friends: who each balloon is for
   // ('bear' | 'bunny' | 'none'), same order. params.colors: balloon colours, same order.
@@ -13,25 +14,28 @@ function Display({ params, lumina }) {
   const [base, setBase] = useState(() => want.map(() => FLAT));
   const [pops, setPops] = useState(0);
   const [burst, setBurst] = useState(null);
+  const [popped, setPopped] = useState(() => want.map(() => false));
   const spent = useRef(null);
   const hold = useHold({
     max: 8000,
     onRelease: (id, ms) => {
       const i = Number(String(id).split('-')[1]);
       if (spent.current === i) { spent.current = null; return; }
+      if (popped[i]) return;
       setBase(b => b.map((r, k) => (k === i ? Math.min(POP, r + ms * RATE) : r)));
     },
   });
   const heldI = hold.held ? Number(String(hold.held).split('-')[1]) : null;
-  const size = i => (heldI === i && spent.current !== i ? base[i] + hold.ms * RATE : base[i]);
+  const size = i => (heldI === i && spent.current !== i && !popped[i] ? base[i] + hold.ms * RATE : base[i]);
   useEffect(() => {
-    if (heldI === null || spent.current === heldI) return;
+    if (heldI === null || spent.current === heldI || popped[heldI]) return;
     if (size(heldI) >= POP) {
       spent.current = heldI;
       playSound('pop');
       setPops(p => p + 1);
       setBurst({ i: heldI, k: Date.now() });
       setBase(b => b.map((r, k) => (k === heldI ? FLAT : r)));
+      if (want[heldI] === 'any') setPopped(p => p.map((x, k) => x || k === heldI));
     }
   }, [hold.ms]);
   useEffect(() => { if (!burst) return; const t = setTimeout(() => setBurst(null), 700); return () => clearTimeout(t); }, [burst]);
@@ -39,21 +43,23 @@ function Display({ params, lumina }) {
   const fits = (w, r) => (w === 'big' ? r >= 88 : w === 'little' ? r >= 40 && r <= 62 : r >= 55);
   const word = r => (r < 38 ? 'flat' : r < 63 ? 'little' : r < 88 ? 'middle-sized' : 'big');
   useEffect(() => {
-    lumina.goal(base.every((r, i) => fits(want[i], r)));
+    lumina.goal(base.every((r, i) => popped[i] || fits(want[i], r)));
     lumina.scene({
-      balloons: base.map((r, i) => `${friends[i] && friends[i] !== 'none' ? friends[i] + "'s" : 'the'} balloon is ${word(r)}`),
+      balloons: base.map((r, i) => `${friends[i] && friends[i] !== 'none' ? friends[i] + "'s" : 'the'} balloon ${popped[i] ? 'got as big as it could and popped, which is fine here' : 'is ' + word(r)}`),
       someoneIsPumping: heldI !== null ? 'yes' : 'no',
       balloonsThatPopped: pops,
     });
-  }, [base, heldI !== null, pops]);
+  }, [base, heldI !== null, pops, popped]);
 
   const balloon = (i) => {
     const r = size(i), x = X[i], knotY = 300, cy = knotY - r * 1.15, c = colors[i % colors.length];
     return <g key={'b' + i} style={{ pointerEvents: 'none' }}>
       <path d={`M ${x} ${knotY} Q ${x - 10} ${knotY + 20} ${x} ${knotY + 38}`} fill="none" stroke="#e2e8f0" strokeWidth="3" />
-      <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" />
-      <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={Art.fill.sheen} />
-      <ellipse cx={x - r * 0.35} cy={cy - r * 0.45} rx={r * 0.18} ry={r * 0.3} fill="#fff" opacity="0.45" transform={`rotate(-25 ${x - r * 0.35} ${cy - r * 0.45})`} />
+      {popped[i] ? <path d={`M ${x - 6} ${knotY} Q ${x - 34} ${knotY - 16} ${x - 40} ${knotY + 14} L ${x - 24} ${knotY + 6} L ${x - 20} ${knotY + 26} Q ${x - 8} ${knotY + 16} ${x} ${knotY + 6} Q ${x + 10} ${knotY + 20} ${x + 24} ${knotY + 24} L ${x + 24} ${knotY + 6} L ${x + 42} ${knotY + 8} Q ${x + 30} ${knotY - 18} ${x + 6} ${knotY} Z`} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" strokeLinejoin="round" /> : <g>
+        <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" />
+        <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={Art.fill.sheen} />
+        <ellipse cx={x - r * 0.35} cy={cy - r * 0.45} rx={r * 0.18} ry={r * 0.3} fill="#fff" opacity="0.45" transform={`rotate(-25 ${x - r * 0.35} ${cy - r * 0.45})`} />
+      </g>}
       <path d={`M ${x - 7} ${knotY + 4} L ${x} ${knotY - 4} L ${x + 7} ${knotY + 4} Z`} fill={c} />
       {burst && burst.i === i && <g key={burst.k}>{Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return <path key={k} d={`M ${x + Math.cos(a) * 40} ${150 + Math.sin(a) * 40} L ${x + Math.cos(a) * 90} ${150 + Math.sin(a) * 90}`} stroke="#fde047" strokeWidth="6" strokeLinecap="round" />; })}</g>}
       <Art.Burst x={x} y={150} kind="pop" play={burst && burst.i === i ? burst.k : 0} color={c} size={1.6} />

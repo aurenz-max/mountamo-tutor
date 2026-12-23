@@ -1,0 +1,26 @@
+{
+ "id": "ant",
+ "kind": "animal",
+ "words": [
+  "ant"
+ ],
+ "emoji": [
+  "🐜"
+ ],
+ "subject": "a dark brown ant, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is tiny, has six legs, and lives in a big group underground",
+  "stand_in": "🐜"
+ },
+ "about": "A worker ant. Its body has three parts, and it always keeps three of its six feet on the ground as it walks.",
+ "shows": [
+  "insects",
+  "small animals",
+  "six legs",
+  "how animals move",
+  "letter A",
+  "short a"
+ ],
+ "moves": "It walks on the spot, three legs at a time."
+}

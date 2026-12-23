@@ -1,0 +1,25 @@
+{
+ "id": "peas",
+ "words": [
+  "peas",
+  "pea pod"
+ ],
+ "emoji": [
+  "🫛"
+ ],
+ "kind": "food",
+ "subject": "an open green pod with six peas",
+ "about": "Small round green vegetables that grow in a pod.",
+ "shows": [
+  "vegetables",
+  "food",
+  "green",
+  "counting",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are small and round and green",
+  "stand_in": "🫛"
+ }
+}

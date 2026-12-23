@@ -1,0 +1,23 @@
+{
+ "id": "broccoli",
+ "words": [
+  "broccoli"
+ ],
+ "emoji": [
+  "🥦"
+ ],
+ "kind": "food",
+ "subject": "one piece of green broccoli",
+ "about": "A green vegetable that looks like a tiny tree.",
+ "shows": [
+  "vegetables",
+  "food",
+  "green",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a green vegetable that looks like a tiny tree",
+  "stand_in": "🥦"
+ }
+}

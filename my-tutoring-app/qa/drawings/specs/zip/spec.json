@@ -1,0 +1,24 @@
+{
+ "id": "zip",
+ "words": [
+  "zip",
+  "zipper"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a blue zip, half open",
+ "about": "Two rows of teeth that join when you pull it up.",
+ "shows": [
+  "clothes",
+  "up and down",
+  "letter Z",
+  "short i",
+  "rhymes with lip"
+ ],
+ "moves": "its slider goes up and down",
+ "lesson": {
+  "category": "clothes",
+  "clue": "you pull it up to close your coat",
+  "stand_in": ""
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "tiger",
+ "kind": "animal",
+ "words": [
+  "tiger"
+ ],
+ "emoji": [
+  "🐅",
+  "🐯"
+ ],
+ "subject": "an orange tiger with black stripes, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a big wild cat with stripes",
+  "stand_in": "🐅"
+ },
+ "about": "A Bengal tiger. No two tigers have the same stripes.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "big cats",
+  "four legs",
+  "stripes",
+  "pattern",
+  "how animals move",
+  "letter T",
+  "long i"
+ ],
+ "moves": "It walks on the spot, smooth and steady."
+}

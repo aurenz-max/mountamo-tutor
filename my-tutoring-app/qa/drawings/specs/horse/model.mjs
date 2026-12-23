@@ -40,6 +40,8 @@ export function build(t = 0, gait = WALK) {
   T('mouth', [[0.44, -0.083, 0.05, 0.004, 0.012], [0.57, -0.086, 0.03, 0.004, 0.02]], { k: 0.006, cut: true });
   // Legs.
   legs(b, t, up, gait.legs);
+  Object.assign(b, { poll, mid, up, H });
+  if (gait.bare) return b; // another animal of this build, with hair of its own
   hair(b, t, poll, mid, up, drop - 0.03 * 5 * reach * 0.8, H, W);
   return b;
 }

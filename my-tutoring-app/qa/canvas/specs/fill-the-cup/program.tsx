@@ -3,6 +3,8 @@ function Display({ params, lumina }) {
   // and it stops. Fill a cup to the top without spilling, to a line, and a big and a little cup (the little one fills
   // sooner). How much a cup holds, and stopping in time. The kit's useHold pours.
   // params.cups: one entry per cup, left to right: { size: 'big' | 'little' | 'tall', want: 'full' | 'line', line: 0-1 }.
+  // params.spillOk: true when the ask is only to fill the cup, so a child who keeps pouring is done as soon as it is full,
+  // finger still down, spilt or not. Without it a spilt cup is wrong and full counts when the pour stops.
   // params.drink: 'juice' | 'milk' | 'water'. It stands in the kit's Art.Scene (a room with the same yellow wall); a cup
   // splashes each time a pour stops.
   const W = 680, H = 450, FLOW = 0.04, TOP = 120, FLOOR = 370;
@@ -18,12 +20,13 @@ function Display({ params, lumina }) {
   const live = cups.map((c, i) => vol[i] + (heldI === i ? hold.ms * FLOW : 0));
   const cap = i => SIZES[cups[i].size].cap;
   const spilt = i => live[i] > cap(i) + 25;
-  const fits = i => { const f = vol[i] / cap(i); return vol[i] <= cap(i) + 25 && (cups[i].want === 'full' ? f >= 0.86 : Math.abs(f - cups[i].line) <= 0.12); };
+  const spillOk = params.spillOk === true;
+  const fits = i => { if (spillOk && cups[i].want === 'full') return live[i] / cap(i) >= 0.86; const f = vol[i] / cap(i); return vol[i] <= cap(i) + 25 && (cups[i].want === 'full' ? f >= 0.86 : Math.abs(f - cups[i].line) <= 0.12); };
   const word = i => { const f = vol[i] / cap(i); return vol[i] > cap(i) + 25 ? 'so full it spilt over' : f >= 0.86 ? 'full to the top' : f > 0.6 ? 'more than half full' : f > 0.4 ? 'about half full' : f > 0.05 ? 'a little in it' : 'empty'; };
   useEffect(() => {
     lumina.goal(cups.every((_, i) => fits(i)));
     lumina.scene({ cups: cups.map((c, i) => `the ${c.size} cup${c.want === 'line' ? ' with a line on it' : ''} is ${word(i)}`), pouring: heldI === null ? 'no' : 'yes' });
-  }, [vol, heldI !== null]);
+  }, [vol, heldI !== null, spillOk && cups.map((_, i) => fits(i)).join()]);
 
   const cup = i => {
     const s = SIZES[cups[i].size], x = X[i], top = FLOOR - s.h, f = Math.min(1, live[i] / s.cap), lvl = FLOOR - s.h * f;

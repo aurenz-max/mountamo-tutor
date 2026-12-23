@@ -1,0 +1,27 @@
+{
+ "id": "clock",
+ "words": [
+  "clock",
+  "alarm clock"
+ ],
+ "emoji": [
+  "⏰",
+  "🕰️"
+ ],
+ "kind": "object",
+ "subject": "a red alarm clock with two bells",
+ "about": "It shows the time and wakes you up.",
+ "shows": [
+  "time",
+  "numbers",
+  "letter C",
+  "short o",
+  "rhymes with sock"
+ ],
+ "moves": "its second hand ticks round",
+ "lesson": {
+  "category": "home",
+  "clue": "it goes tick tock and tells you the time",
+  "stand_in": "⏰"
+ }
+}

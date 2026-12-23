@@ -1,0 +1,22 @@
+{
+ "id": "pie",
+ "words": [
+  "pie"
+ ],
+ "emoji": [
+  "🥧"
+ ],
+ "kind": "food",
+ "subject": "a round pie with a woven crust and red fruit inside",
+ "about": "A baked dish with a crust and a filling.",
+ "shows": [
+  "food",
+  "circle",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is baked with a crust and fruit inside",
+  "stand_in": "🥧"
+ }
+}

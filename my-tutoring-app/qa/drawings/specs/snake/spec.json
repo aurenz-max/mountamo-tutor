@@ -1,0 +1,29 @@
+{
+ "id": "snake",
+ "kind": "animal",
+ "words": [
+  "snake"
+ ],
+ "emoji": [
+  "🐍"
+ ],
+ "subject": "a yellow and red snake with its tongue out",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is long and has no legs, and it says hiss",
+  "stand_in": "🐍"
+ },
+ "about": "A corn snake. It has no legs, and pushes itself along with the bends of its body.",
+ "shows": [
+  "reptiles",
+  "wild animals",
+  "no legs",
+  "pattern",
+  "how animals move",
+  "letter S",
+  "sn blend",
+  "long a",
+  "rhymes with cake"
+ ],
+ "moves": "It slides along, with bends running down its body, and flicks its tongue."
+}

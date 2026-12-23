@@ -1,0 +1,23 @@
+{
+ "id": "nose",
+ "words": [
+  "nose"
+ ],
+ "emoji": [
+  "👃"
+ ],
+ "kind": "object",
+ "subject": "a nose with two nostrils",
+ "about": "You smell and breathe with it.",
+ "shows": [
+  "body",
+  "five senses",
+  "letter N",
+  "rhymes with rose"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you smell with it",
+  "stand_in": "👃"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "squirrel",
+ "kind": "animal",
+ "words": [
+  "squirrel"
+ ],
+ "emoji": [
+  "🐿️"
+ ],
+ "subject": "a red squirrel sitting up and eating an acorn",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has a big bushy tail, climbs trees, and hides nuts",
+  "stand_in": "🐿️"
+ },
+ "about": "A red squirrel. Its big tail helps it balance, and keeps it warm when it sleeps.",
+ "shows": [
+  "forest animals",
+  "small animals",
+  "mammals",
+  "bushy tail",
+  "nuts",
+  "autumn",
+  "letter S"
+ ],
+ "moves": "It sits and nibbles an acorn, and its tail flicks."
+}

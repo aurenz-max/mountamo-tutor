@@ -1,0 +1,30 @@
+{
+ "id": "mouse",
+ "kind": "animal",
+ "words": [
+  "mouse"
+ ],
+ "emoji": [
+  "🐁",
+  "🐭"
+ ],
+ "subject": "a small grey mouse with big round ears and a long thin tail, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is very small, with big round ears, and it likes cheese",
+  "stand_in": "🐁"
+ },
+ "about": "A house mouse. It is much smaller than a rat, with bigger ears for its size.",
+ "shows": [
+  "small animals",
+  "mammals",
+  "rodents",
+  "four legs",
+  "whiskers",
+  "how animals move",
+  "letter M",
+  "rhymes with house"
+ ],
+ "moves": "It scurries on the spot with tiny quick steps.",
+ "two_meanings": true
+}

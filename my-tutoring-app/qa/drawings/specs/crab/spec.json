@@ -1,0 +1,29 @@
+{
+ "id": "crab",
+ "kind": "animal",
+ "words": [
+  "crab"
+ ],
+ "emoji": [
+  "🦀"
+ ],
+ "subject": "a red crab with two big claws, facing you",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has a hard shell, two big claws, and it walks sideways",
+  "stand_in": "🦀"
+ },
+ "about": "A shore crab. It has ten legs, and the front two are claws.",
+ "shows": [
+  "ocean animals",
+  "beach",
+  "shell",
+  "claws",
+  "ten legs",
+  "how animals move",
+  "letter C",
+  "cr blend",
+  "short a"
+ ],
+ "moves": "It steps sideways on the spot and opens and shuts its claws."
+}

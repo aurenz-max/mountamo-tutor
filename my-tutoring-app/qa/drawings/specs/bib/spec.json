@@ -1,0 +1,21 @@
+{
+ "id": "bib",
+ "words": [
+  "bib"
+ ],
+ "emoji": [],
+ "kind": "clothes",
+ "subject": "a yellow baby bib with a blue edge",
+ "about": "A baby wears it to keep clean at meals.",
+ "shows": [
+  "clothes",
+  "babies",
+  "letter B",
+  "short i"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "a baby wears it at dinner to keep clean",
+  "stand_in": ""
+ }
+}

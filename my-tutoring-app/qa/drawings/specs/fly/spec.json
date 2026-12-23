@@ -1,0 +1,29 @@
+{
+ "id": "fly",
+ "kind": "animal",
+ "words": [
+  "fly",
+  "housefly"
+ ],
+ "emoji": [
+  "🪰"
+ ],
+ "subject": "a grey housefly with big red eyes and clear wings",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is small and buzzes around food in summer",
+  "stand_in": "🪰"
+ },
+ "about": "A housefly. It tastes with its feet, so it rubs them clean.",
+ "shows": [
+  "insects",
+  "small animals",
+  "six legs",
+  "wings",
+  "letter F",
+  "fl blend",
+  "long i"
+ ],
+ "two_meanings": true,
+ "moves": "It rubs its two front feet together."
+}

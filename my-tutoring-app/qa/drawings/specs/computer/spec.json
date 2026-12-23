@@ -1,0 +1,23 @@
+{
+ "id": "computer",
+ "words": [
+  "computer",
+  "laptop"
+ ],
+ "emoji": [
+  "💻"
+ ],
+ "kind": "object",
+ "subject": "an open laptop computer",
+ "about": "A machine for writing, drawing and finding things out.",
+ "shows": [
+  "technology",
+  "school",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it has a screen and keys to type on",
+  "stand_in": "💻"
+ }
+}

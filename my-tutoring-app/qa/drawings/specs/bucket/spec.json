@@ -1,0 +1,25 @@
+{
+ "id": "bucket",
+ "words": [
+  "bucket",
+  "pail"
+ ],
+ "emoji": [
+  "🪣"
+ ],
+ "kind": "object",
+ "subject": "a blue bucket full of water",
+ "about": "It carries water or sand.",
+ "shows": [
+  "beach",
+  "water",
+  "full and empty",
+  "letter B",
+  "short u"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you carry water or sand in it",
+  "stand_in": "🪣"
+ }
+}
