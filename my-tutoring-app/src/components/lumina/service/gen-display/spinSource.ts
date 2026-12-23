@@ -150,13 +150,13 @@ const Spin3D = (function () {
     m.eye = [ex * c - ez * s, ey, ex * s + ez * c];
   }
 
-  // The shadow on the floor: three lamps a little apart make its soft edge.
+  // The shadow on the floor: three lamps a little apart make its soft edge (one while it moves on a slow device).
   function shadow(m, pose, cam, out) {
-    const fade = Math.min(1, cam.pitch / 0.12), key = Math.round(pose.turn * 2000), c = Math.cos(pose.turn), s = Math.sin(pose.turn), k = pose.k, off = pose.off, floor = cam.m.floor;
+    const fade = Math.min(1, cam.pitch / 0.12), lamps = cam.tones > 16 ? [0] : [-0.05, 0, 0.05], key = Math.round(pose.turn * 2000) + '/' + lamps.length, c = Math.cos(pose.turn), s = Math.sin(pose.turn), k = pose.k, off = pose.off, floor = cam.m.floor;
     if (m.shadeAt !== key) {
-      m.shadeAt = key; m.shadow = [-0.05, 0, 0.05].map((w) => m.shade.map((h) => { const pts = []; for (let i = 0; i < h.length; i += 3) { const x = h[i] * m.unit, y = h[i + 1] * m.unit, z = h[i + 2] * m.unit, t = Math.max(0, y - m.floor); pts.push([x * c + z * s - t * (KEY[0] / KEY[1] + w), z * c - x * s - t * (KEY[2] / KEY[1] + w)]); } return hull(pts); }));
+      m.shadeAt = key; m.shadow = lamps.map((w) => m.shade.map((h) => { const pts = []; for (let i = 0; i < h.length; i += 3) { const x = h[i] * m.unit, y = h[i + 1] * m.unit, z = h[i + 2] * m.unit, t = Math.max(0, y - m.floor); pts.push([x * c + z * s - t * (KEY[0] / KEY[1] + w), z * c - x * s - t * (KEY[2] / KEY[1] + w)]); } return hull(pts); }));
     }
-    for (const set of m.shadow) { let d = ''; for (const h of set) { for (let i = 0; i < h.length; i++) { const x = h[i][0] * k + off[0], z = h[i][1] * k + off[2], q = cam.zoom / (cam.far - floor * cam.sp - z * cam.cp); d += (i ? ' ' : 'M') + Math.round(5000 + x * q) + ' ' + Math.round(5000 - (floor * cam.cp - z * cam.sp) * q); } d += 'Z'; } out.push(['#020617', 0.2 * fade, d, 0]); }
+    for (const set of m.shadow) { let d = ''; for (const h of set) { for (let i = 0; i < h.length; i++) { const x = h[i][0] * k + off[0], z = h[i][1] * k + off[2], q = cam.zoom / (cam.far - floor * cam.sp - z * cam.cp); d += (i ? ' ' : 'M') + Math.round(5000 + x * q) + ' ' + Math.round(5000 - (floor * cam.cp - z * cam.sp) * q); } d += 'Z'; } out.push(['#020617', (lamps.length === 1 ? 0.45 : 0.2) * fade, d, 0]); }
   }
 
   function disc(r, cam, out) {
@@ -176,7 +176,7 @@ const Spin3D = (function () {
   function skins(m, pose, cam, out, riders) {
     const yaw = pose.turn, tones = cam.tones, X = m.X, Y = m.Y, eye = [0, cam.sp * cam.far, cam.cp * cam.far], ex = m.eye[0], ey = m.eye[1], ez = m.eye[2];
     const turnAt = (((yaw / (2 * Math.PI)) % 1) + 1) % 1 * m.yaws, slot = Math.floor(turnAt) % m.yaws, mix = turnAt - Math.floor(turnAt);
-    const tiny = tones > 16 ? Math.min(240, 90 + (tones - 16) * 11) : 8, near = tones > 8 ? 26 : 14; // a slow device leaves out specks while the thing moves
+    const tiny = tones > 16 ? Math.min(240, 90 + (tones - 16) * 11) : 8, near = tones > 8 ? (tones > 16 && pose.k !== 1 ? 48 : 26) : 14; // a slow device leaves out specks while the thing moves
     const paint = (s, matId, mask) => {
       const q = s.face, dx = ex - q[3], dy = ey - q[4], dz = ez - q[5]; if (q[0] * dx + q[1] * dy + q[2] * dz < s.away * Math.sqrt(dx * dx + dy * dy + dz * dz)) return;
       const mat = m.mats[matId], r = light(m, s, mat, eye, slot, mix), F = m.F, f = m.f, v0 = s.v0, v1 = s.v0 + s.nv;

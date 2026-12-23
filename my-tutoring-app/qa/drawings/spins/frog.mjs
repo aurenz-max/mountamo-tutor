@@ -2,5 +2,5 @@
 import { skinsOfCreature } from '../kit/spin.mjs';
 import { creature } from '../specs/frog/model.mjs';
 
-export const skins = () => skinsOfCreature(creature, { cell: creature.cell * 2.6 });
-export const spin = { smooth: 0.012, fine: 0.3 };
+export const skins = () => skinsOfCreature(creature, { cell: creature.cell * 4.4 });
+export const spin = { smooth: 0.018, fine: 0.4 };
