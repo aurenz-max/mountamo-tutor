@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../geminiClient', () => ({ ai: {} }));
+vi.mock('../../aiClient', () => ({ ai: {} }));
 
 import { readVerdicts, studentView, verdictIssues } from './review';
 import type { DeepDiveBlock } from '../../../primitives/visual-primitives/core/deep-dive/types';

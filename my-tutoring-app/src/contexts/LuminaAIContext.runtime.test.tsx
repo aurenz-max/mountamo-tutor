@@ -5,6 +5,7 @@ import React from 'react';
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { LuminaAIProvider, useLuminaAIContext } from './LuminaAIContext';
+import { helpOff } from '@/components/lumina/utils/helpAvailability';
 import { LiveLessonRuntime } from '@/components/lumina/components/live-activity/runtime/LiveLessonRuntime';
 
 vi.mock('@/lib/AudioCaptureService', () => ({ default: class {
@@ -47,4 +48,20 @@ it('sends host-written text to the runtime as a host turn, learner text as learn
   const wire = sockets.at(-1)!.sent.map(m => JSON.parse(m)).filter(m => m.type === 'text');
   expect(wire.map(m => m.content)).toEqual(['The learner submitted their selection.', 'which one is red', '[ACTIVITY_START]']);
   expect(wire.some(m => 'author' in m)).toBe(false);
+});
+
+it('tells the app when the server refuses this account, and forgets it once a session opens', async () => {
+  vi.spyOn(console, 'log').mockImplementation(() => {});
+  render(<LuminaAIProvider><Probe /></LuminaAIProvider>);
+  const connect = () => act(async () => { void ai.connect({ primitive_type: 'counting-board', instance_id: 'board', primitive_data: {} } as never); });
+  const socket = () => sockets.at(-1) as any;
+  await connect();
+  act(() => socket().onclose({ code: 1006, reason: '' }));
+  expect(helpOff().tutor).toBe(false);
+  await connect();
+  act(() => socket().onclose({ code: 4030, reason: '' }));
+  expect(helpOff().tutor).toBe(true);
+  await connect();
+  await act(async () => { await socket().onmessage({ data: JSON.stringify({ type: 'session_ready' }) }); });
+  expect(helpOff().tutor).toBe(false);
 });

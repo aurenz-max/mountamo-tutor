@@ -10,7 +10,7 @@
  * so the buttons adapt as the student works — generative-feeling without free
  * LLM generation.
  *
- * Tapping a button drives the existing lesson-mode Gemini Live session:
+ * Tapping a button drives the existing lesson-mode Live voice session:
  *   - kind 'hint'  → requestHint(level)  (tiered scaffold)
  *   - otherwise    → sendText(prompt)    (student-voiced; the AI speaks back)
  *
@@ -22,6 +22,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLuminaAIContext, shownConversation } from '@/contexts/LuminaAIContext';
+import { TUTOR_OFF_LINE } from '../utils/helpAvailability';
+import { useHelpOff } from '../utils/useHelpOff';
 import { getComponentById } from '../service/manifest/catalog';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { interpolateTemplate } from '../utils/interpolateTemplate';
@@ -99,6 +101,7 @@ interface CuratorConsoleProps {
 
 export const CuratorConsole: React.FC<CuratorConsoleProps> = ({ defaultExpanded = true }) => {
   const ctx = useLuminaAIContext();
+  const { tutor: tutorOff } = useHelpOff();
   const {
     isConnected,
     isAIResponding,
@@ -300,7 +303,9 @@ export const CuratorConsole: React.FC<CuratorConsoleProps> = ({ defaultExpanded 
           </div>
           <p className="w-20 text-right text-xs font-medium text-slate-400">
             {!isConnected
-              ? sessionEnded
+              ? tutorOff
+                ? 'Not ready yet'
+                : sessionEnded
                 ? 'Ended'
                 : 'Connecting…'
               : isAIResponding
@@ -328,7 +333,8 @@ export const CuratorConsole: React.FC<CuratorConsoleProps> = ({ defaultExpanded 
               className="overflow-hidden"
             >
               {!isConnected ? (
-                sessionEnded ? (
+                tutorOff ? <p className="px-1 py-2 text-xs text-slate-300">{TUTOR_OFF_LINE}</p>
+                : sessionEnded ? (
                   <div className="flex flex-col gap-2.5 px-1 py-1">
                     <p className="text-xs text-slate-400">
                       The tutor session ended. Reconnect to keep going.

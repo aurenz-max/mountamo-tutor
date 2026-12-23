@@ -7,8 +7,8 @@
  * lesson path. It runs in the tester and the scripts, and here only when LUMINA_CANVAS_LIVE=1 and nothing in the library
  * fits. The path from an authored canvas to the library is `/canvas-primitive`.
  */
-import { Type, type Schema } from '@google/genai';
-import { ai } from '../../geminiClient';
+import { Type, type Schema } from '../../aiProvider/aiTypes';
+import { ai } from '../../aiClient';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
 import { canvasLesson, isCanvasSet, pickProblems, pickSet, type CanvasProblem, type CanvasSet } from './canvasLesson';
@@ -53,7 +53,7 @@ Objective: ${ask.objective || '(none given: use the topic)'}
 
 Canvases:
 ${library.map(canvasLine).join('\n')}`;
-  const response = await ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
+  const response = await ai.models.generateContent({ model: 'fast', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
   const picked = JSON.parse(response.text ?? '{}') as { canvas?: string; why?: string };
   console.log(`[AgentCanvas] library pick for "${ask.topic}": ${picked.canvas} (${picked.why ?? ''})`);
   return library.find(c => c.id === picked.canvas) ?? null;

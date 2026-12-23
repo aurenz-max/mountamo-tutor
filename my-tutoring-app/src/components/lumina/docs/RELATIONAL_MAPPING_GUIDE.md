@@ -46,7 +46,7 @@ Located in: `primitives/RelationalMapping.tsx`
 **Future:** Replace hardcoded routing with registry-based adapter resolution.
 
 ### 4. LLM Prompt ✓
-Located in: `service/geminiService.ts`
+Located in: `service/lessonService.ts`
 
 **Function:** `generateRelationalMappingChemistry(molecule, gradeLevel, topic?)`
 
@@ -116,7 +116,7 @@ function MyComponent() {
 ### Option 2: Generate with LLM
 
 ```tsx
-import { generateRelationalMappingChemistry } from './service/geminiService';
+import { generateRelationalMappingChemistry } from './service/lessonService';
 import RelationalMapping from './primitives/RelationalMapping';
 
 function MyComponent() {
@@ -260,7 +260,7 @@ lumina/
 │   └── chemistry/
 │       └── molecular-bonding.tsx     # Three.js 3D visualization
 ├── service/
-│   └── geminiService.ts              # LLM generation
+│   └── lessonService.ts              # LLM generation
 ├── components/
 │   └── RelationalMappingTester.tsx   # Testing component
 └── config/

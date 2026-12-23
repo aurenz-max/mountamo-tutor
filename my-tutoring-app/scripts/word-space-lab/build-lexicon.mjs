@@ -42,7 +42,7 @@ fs.writeFileSync(OUT, JSON.stringify({
   about: 'Built by scripts/word-space-lab/build-lexicon.mjs. p = CMU phonemes (stress removed); g = grapheme/phoneme pairs; '
     + 's = sound shape; y = syllables; e = emoji that shows the word (null if none fits); k = grade known by; c = category; '
     + 'v = checked by a person. Phonemes from the CMU Pronouncing Dictionary and emoji from Unicode data; see NOTICE. '
-    + 'Ratings by gemini-flash-lite, reviewed in part.',
+    + 'Ratings by fast, reviewed in part.',
   words,
 }));
 const by = (k) => words.filter((x) => x.k === k).length;

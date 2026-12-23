@@ -413,7 +413,7 @@ Completed: FractionCircles, RatioTable, ShapeBuilder. Remaining: AreaModel, Arra
 | 2 | Name the Fraction | MC | "What fraction does this represent?" with visual showing shaded circle | Correct fraction selected |
 | 3 | Build the Fraction | Interactive | Given a target fraction, shade the correct number of sectors | Correct sectors shaded |
 
-**Generator update:** `gemini-fraction-circles.ts` must produce `numeratorChoices`, `denominatorChoices` (like FractionBar), and pre-shade some sectors for Phase 1 visual reference.
+**Generator update:** `generate-fraction-circles.ts` must produce `numeratorChoices`, `denominatorChoices` (like FractionBar), and pre-shade some sectors for Phase 1 visual reference.
 
 ---
 
@@ -528,10 +528,10 @@ All 5 primitives upgraded with standardized hooks and PhaseSummaryPanel.
 6. Render PhaseSummaryPanel
 
 **Generator updates required:**
-- `gemini-area-model.ts` — add `dimensionChoices`, `areaChoices`
-- `gemini-array-grid.ts` — add `rowChoices`, `columnChoices`, `productChoices`
-- `gemini-multiplication-explorer.ts` — add `groupChoices`, `factChoices`
-- `gemini-factor-tree.ts` — add `primeClassificationChoices`, `factorPairChoices`
+- `generate-area-model.ts` — add `dimensionChoices`, `areaChoices`
+- `generate-array-grid.ts` — add `rowChoices`, `columnChoices`, `productChoices`
+- `generate-multiplication-explorer.ts` — add `groupChoices`, `factChoices`
+- `generate-factor-tree.ts` — add `primeClassificationChoices`, `factorPairChoices`
 
 **Order of implementation:**
 1. AreaModel — high impact for multiplication understanding
@@ -624,7 +624,7 @@ Using BalanceScale as the template:
 |------|--------|
 | `primitives/visual-primitives/math/BalanceScale.tsx` | Import PhaseSummaryPanel, add PhaseResult computation, render panel |
 | `evaluation/types.ts` | Add `allPhasesCompleted`, `phaseScores` to BalanceScaleMetrics |
-| `service/math/gemini-balance-scale.ts` | Ensure MC choices generated for identification phase |
+| `service/math/generate-balance-scale.ts` | Ensure MC choices generated for identification phase |
 
 Tier 2 and 3 additionally touch:
 | `service/math/gemini-{primitive}.ts` | Add MC choice generation |

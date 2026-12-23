@@ -1,7 +1,7 @@
 # Contract: genre-explorer
 
 - **Derived:** 2026-10-04 (static: lever table, QA reports, tests, git history; no live census) · evidence window: 2026-08-17 → 2026-10-04
-- **Component:** `primitives/visual-primitives/literacy/GenreExplorer.tsx` · **Domain:** `genreExplorerDomain.ts`, `genreExplorerLevers.ts`, `genreExplorer.card.ts` + `genreExplorer.boss.ts`, `genreModels.ts` · **Generator:** `service/literacy/gemini-genre-explorer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (genre-explorer)
+- **Component:** `primitives/visual-primitives/literacy/GenreExplorer.tsx` · **Domain:** `genreExplorerDomain.ts`, `genreExplorerLevers.ts`, `genreExplorer.card.ts` + `genreExplorer.boss.ts`, `genreModels.ts` · **Generator:** `service/literacy/generate-genre-explorer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (genre-explorer)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

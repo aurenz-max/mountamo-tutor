@@ -79,7 +79,7 @@ The loop is broken in three places on the live Lumina path:
 |---|---|---|
 | **Capture** | `backend/app/services/submission_service.py:359` (`_handle_lumina_primitive`) | Wrong answer stores `success=false`, score, generic prose. Stored answer is literally `"primitive_interaction"` (line 608). Review docs in `students/{id}/reviews` are write-only (history display is the only reader). |
 | **Context** | `backend/app/api/endpoints/student_profile.py:349` (generation-context) | Per-objective payload is IRT aggregates only (θ, pCorrect, gate, competency, credibility, attempts). Zero error data, by design. |
-| **Consumption** | `manifest/gemini-manifest.ts:320` → `registry/contentRegistry.ts:134` | Student context's last hop is the manifest prompt. `GenerationContext` has no student fields. Fossil at `flattenManifest.ts:20`: the retired `studentTheta` stamp, pulled because "it changed which in-scope numbers got picked, not difficulty." |
+| **Consumption** | `manifest/generate-manifest.ts:320` → `registry/contentRegistry.ts:134` | Student context's last hop is the manifest prompt. `GenerationContext` has no student fields. Fossil at `flattenManifest.ts:20`: the retired `studentTheta` stamp, pulled because "it changed which in-scope numbers got picked, not difficulty." |
 
 **The orphaned engine (backend, legacy path only):** a complete diagnose → target
 → resolve loop already exists:

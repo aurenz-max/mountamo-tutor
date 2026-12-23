@@ -4,7 +4,7 @@
  * This module registers all chemistry content generators (molecule-viewer,
  * periodic-table, matter-explorer, reaction-lab, etc.) with the ContentRegistry.
  *
- * Each generator imports from its DEDICATED service file, NOT from geminiService.ts.
+ * Each generator imports from its DEDICATED service file, NOT from lessonService.ts.
  * This follows the design pattern for reducing context window requirements.
  *
  * Import this file for side-effects to register the generators.
@@ -17,19 +17,19 @@ import { registerContextGenerator } from '../contentRegistry';
 // ============================================================================
 // Chemistry Component Imports (from dedicated service files)
 // ============================================================================
-import { generateMoleculeData } from '../../chemistry/gemini-chemistry';
-import { generateMatterExplorer } from '../../chemistry/gemini-matter-explorer';
-import { generateReactionLab } from '../../chemistry/gemini-reaction-lab';
-import { generateStatesOfMatter } from '../../chemistry/gemini-states-of-matter';
-import { generateAtomBuilder } from '../../chemistry/gemini-atom-builder';
-import { generateMoleculeConstructor } from '../../chemistry/gemini-molecule-constructor';
-import { generateEquationBalancer } from '../../chemistry/gemini-equation-balancer';
-import { generateEnergyOfReactions } from '../../chemistry/gemini-energy-of-reactions';
-import { generateMixingAndDissolving } from '../../chemistry/gemini-mixing-and-dissolving';
-import { generatePhExplorer } from '../../chemistry/gemini-ph-explorer';
-import { generateSafetyLab } from '../../chemistry/gemini-safety-lab';
-import { generateStoichiometryLab } from '../../chemistry/gemini-stoichiometry-lab';
-import { generateGasLawsSimulator } from '../../chemistry/gemini-gas-laws-simulator';
+import { generateMoleculeData } from '../../chemistry/generate-chemistry';
+import { generateMatterExplorer } from '../../chemistry/generate-matter-explorer';
+import { generateReactionLab } from '../../chemistry/generate-reaction-lab';
+import { generateStatesOfMatter } from '../../chemistry/generate-states-of-matter';
+import { generateAtomBuilder } from '../../chemistry/generate-atom-builder';
+import { generateMoleculeConstructor } from '../../chemistry/generate-molecule-constructor';
+import { generateEquationBalancer } from '../../chemistry/generate-equation-balancer';
+import { generateEnergyOfReactions } from '../../chemistry/generate-energy-of-reactions';
+import { generateMixingAndDissolving } from '../../chemistry/generate-mixing-and-dissolving';
+import { generatePhExplorer } from '../../chemistry/generate-ph-explorer';
+import { generateSafetyLab } from '../../chemistry/generate-safety-lab';
+import { generateStoichiometryLab } from '../../chemistry/generate-stoichiometry-lab';
+import { generateGasLawsSimulator } from '../../chemistry/generate-gas-laws-simulator';
 import { buildPeriodicChallenges } from '../../chemistry/periodic-table-challenges';
 import { buildStatesOfMatterChallenges } from '../../chemistry/states-of-matter-challenges';
 import type { StatesChallengeType } from '../../../primitives/visual-primitives/chemistry/statesOfMatterDomain';
@@ -141,7 +141,7 @@ registerContextGenerator('reaction-lab', async (ctx) => ({
   data: await generateReactionLab(ctx),
 }));
 
-// States of Matter (DI judged particle simulation). Gemini writes the
+// States of Matter (DI judged particle simulation). The model writes the
 // EXPLORATION payload only — title, substance, particle config, image prompt.
 // Every judged challenge is CODE-DRAWN from the substance table and every
 // answer key is computed (states-of-matter-challenges.ts), so no LLM writes

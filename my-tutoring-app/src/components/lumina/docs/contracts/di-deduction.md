@@ -1,7 +1,7 @@
 # Contract: di-deduction
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-09-07 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiDeduction.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diDeductionPlan.ts`, `diDeductionScript.ts`, `diDeductionWorkspace.ts`, `diDeductionLevers.ts` · **Generator:** `service/direct-instruction/gemini-di-deduction.ts` · **Catalog:** `service/manifest/catalog/di.ts` · **Probe:** `scripts/di-deduction-spares-probe.mjs`
+- **Component:** `primitives/visual-primitives/direct-instruction/DiDeduction.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diDeductionPlan.ts`, `diDeductionScript.ts`, `diDeductionWorkspace.ts`, `diDeductionLevers.ts` · **Generator:** `service/direct-instruction/generate-di-deduction.ts` · **Catalog:** `service/manifest/catalog/di.ts` · **Probe:** `scripts/di-deduction-spares-probe.mjs`
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

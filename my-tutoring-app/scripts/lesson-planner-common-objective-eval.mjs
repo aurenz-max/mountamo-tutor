@@ -1,10 +1,11 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 const root = process.cwd();
 const out = resolve(process.argv[2] ?? 'qa/lesson-planner/production-ab/first-controlled-run');
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g,'');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g,'');
 }
 const vite = await import('vite');
 const server = await vite.createServer({configFile:false,root,logLevel:'error',appType:'custom',server:{middlewareMode:true,hmr:false,ws:false,watch:null},resolve:{alias:{'@':resolve(root,'src'),'server-only':resolve(root,'vitest.stubs/server-only.ts')}}});

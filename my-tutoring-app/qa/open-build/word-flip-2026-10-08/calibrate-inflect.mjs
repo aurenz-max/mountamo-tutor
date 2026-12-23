@@ -2,6 +2,7 @@
 // no dev server), once as production runs it (Jev, flash second opinion on a rejection) and once forced to flash-latest
 // alone. Prints raw probabilities and agreement; "reported" cases are read, not scored.
 // Usage (from my-tutoring-app): node qa/open-build/word-flip-2026-10-08/calibrate-inflect.mjs <tag> [--env <.env.local>]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
@@ -9,7 +10,7 @@ import * as vite from 'vite';
 const envArg = process.argv.indexOf('--env');
 const envFile = envArg > 0 ? process.argv[envArg + 1] : '.env.local';
 if (existsSync(envFile)) {
-  for (const key of ['GEMINI_API_KEY', 'TYPESAFE_API_KEY']) {
+  for (const key of ['OPENAI_API_KEY', 'TYPESAFE_API_KEY']) {
     const m = readFileSync(envFile, 'utf8').match(new RegExp(`^${key}=(.*)$`, 'm'));
     if (m && !process.env[key]) process.env[key] = m[1].trim().replace(/^["']|["']$/g, '');
   }

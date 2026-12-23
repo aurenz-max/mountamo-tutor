@@ -60,7 +60,7 @@ class AIRecommendationsValidator:
             if health['status'] == 'healthy':
                 print("✅ AI Recommendation Service is healthy")
                 print(f"   - BigQuery: {health['bigquery_connection']}")
-                print(f"   - Gemini: {health['gemini_connection']}")
+                print(f"   - the model: {health['ai_connection']}")
                 print(f"   - Model: {health['model']}")
             else:
                 print("❌ AI Recommendation Service is unhealthy")

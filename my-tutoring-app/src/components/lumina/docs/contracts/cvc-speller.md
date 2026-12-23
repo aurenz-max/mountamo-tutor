@@ -1,7 +1,7 @@
 # Contract: cvc-speller
 
 - **Derived:** 2026-09-27 · evidence window: eval-reports 2026-03-15→2026-06-25 + misconception-test 2026-07-12 + reader-fit PRE 2026-07-14 + K census trace 2026-07-14 + workspace rollout B2 live 2026-09-24 + authored map (live backend, 2026-09-27) + git to 2026-03
-- **Component:** `primitives/visual-primitives/literacy/CvcSpeller.tsx` (+ `cvcSpellerDomain.ts`, `cvcSpellerLevers.ts`) · **Boss:** `cvcSpeller.card.ts` + `cvcSpeller.boss.ts` (spokenBoss) · **Generator:** `service/literacy/gemini-cvc-speller.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(cvcSpellerCard)`) · **Live adapter:** `bossAdapter(cvcSpellerBoss)`
+- **Component:** `primitives/visual-primitives/literacy/CvcSpeller.tsx` (+ `cvcSpellerDomain.ts`, `cvcSpellerLevers.ts`) · **Boss:** `cvcSpeller.card.ts` + `cvcSpeller.boss.ts` (spokenBoss) · **Generator:** `service/literacy/generate-cvc-speller.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(cvcSpellerCard)`) · **Live adapter:** `bossAdapter(cvcSpellerBoss)`
 - **Status:** ACTIVE (no open conflicts; 2 catalog divergences flagged below)
 
 Derived as step 1 of handoff 22 (`qa/live-runtime-handoffs/22-literacy-levers.md`), before
@@ -29,7 +29,7 @@ Real-usage channel [4]: unknown (auth), not zero.
 ### R1 — Letter-group scope and word variety · OBSERVED
 - **Property:** every word is 3 letters (CVC) and every letter comes from the cumulative letter group (1-4); a vowel focus applies only when the objective names a vowel, otherwise words spread across the group's vowels; a named vowel can only raise the group. No repeated word and no repeated rime in a session (`enforceCvcScopeAndVariety`, code-owned, remove-only, floor of 3 challenges). The manifest never supplies words.
 - **Demanded by:** K CVC spelling / short-vowel objectives; LA006-07-a.
-- **Evidence:** `gemini-cvc-speller.ts:496-560` (live probe caught `jam`, `fox`, `pat`/`sat`); `qa/topic-traces/k-cvc-short-a-2026-07-14.md:12-13`; `gemini-cvc-speller.test.ts` "topic scope".
+- **Evidence:** `generate-cvc-speller.ts:496-560` (live probe caught `jam`, `fox`, `pat`/`sat`); `qa/topic-traces/k-cvc-short-a-2026-07-14.md:12-13`; `generate-cvc-speller.test.ts` "topic scope".
 - **Probe:** `GET /api/lumina/eval-test?componentId=cvc-speller&evalMode=spell_word&grade=K&topic=short a words` → every letter ∈ group letters, all short-a, no shared rime; generic topic → vowels spread across the group.
 
 ### R2 — Mode identity and answer modality · OBSERVED
@@ -59,7 +59,7 @@ Real-usage channel [4]: unknown (auth), not zero.
 ### R6 — Support-tier invariants · OBSERVED
 - **Property:** absent/unknown `config.difficulty` → no-op. With a tier: `showPictureCue` is withdrawn at hard (spell-word, word-sort); spell-word distractor count clean 1 / some 3 / full 5, similarity far → near; word-sort contrast vowel far → near. On the model path a tier never changes the words, the vowel focus or the answer; on the word-space path (R13) it changes the words, never the vowel focus or the mode.
 - **Demanded by:** support-tier + structural-difficulty campaign; adaptive difficulty.
-- **Evidence:** `qa/eval-reports/cvc-speller-2026-06-25.md`; `gemini-cvc-speller.ts:57-160,794-835`.
+- **Evidence:** `qa/eval-reports/cvc-speller-2026-06-25.md`; `generate-cvc-speller.ts:57-160,794-835`.
 - **Probe:** eval-test `evalMode=spell_word&grade=K&difficulty=easy|hard|none` → distractor counts 1/5/LLM, picture cue true/false/undefined, same word scope.
 
 ### R7 — Checked build, named miss, Elkonin retry · OBSERVED
@@ -83,14 +83,14 @@ Real-usage channel [4]: unknown (auth), not zero.
 ### R10 — Pre-reader band presentation · OBSERVED
 - **Property:** at K the grade/mode/vowel badges, the challenge counter and the reader hint line are hidden; the picture cue is emoji-only (no `imageDescription` sentence); titles with IPA or `short-x` slugs are replaced in code. At Grade 1 the hint line shows.
 - **Demanded by:** K PRE band (RF-3, RF-4).
-- **Evidence:** `CvcSpeller.reader-fit.test.tsx:163-175`; `gemini-cvc-speller.ts` title sanitizer.
+- **Evidence:** `CvcSpeller.reader-fit.test.tsx:163-175`; `generate-cvc-speller.ts` title sanitizer.
 - **Probe:** `npm test -- CvcSpeller.reader-fit` pre-reader band.
 
 ### R11 — Misconception remediation · OBSERVED
 - **Property:** a `remediationFocus` stamps a per-mode `remediationMove` (`contrast_vowel` / `phoneme_slots` / `minimal_pair_sort`) and steers word choice inside R1 scope; without a focus the output is untagged. The move is a private trace, never rendered.
 - **Demanded by:** misconception loop.
-- **Evidence:** `qa/misconception/cvc-speller-letter-sound-link-2026-07-12.md` (0 LEAK, 0 OVERREACH); `gemini-cvc-speller.test.ts`.
-- **Probe:** `npm test -- gemini-cvc-speller`; eval-test with `remediationFocus` → move set, words in group.
+- **Evidence:** `qa/misconception/cvc-speller-letter-sound-link-2026-07-12.md` (0 LEAK, 0 OVERREACH); `generate-cvc-speller.test.ts`.
+- **Probe:** `npm test -- generate-cvc-speller`; eval-test with `remediationFocus` → move set, words in group.
 
 ### R12 — In-item levers on spell_word · OBSERVED
 - **Property:** `spell_word` declares four levers (`cvcSpellerLevers.ts`); the spoken modes declare one, `middle_model` (a model word outside the item, middle box lit, its middle sound none the session asks): `vowel_keywords` (every group vowel with its keyword picture, at least two, none marked), `consonant_keywords` (a keyword picture under every bank consonant; no keyword pictures a word or picture of the session), `sound_tokens` (three blank tokens moved only by the learner's taps, never feeding the check), and `small_word` (simplify: an in-group picturable CVC word sharing no session word or rime and at most one box with the item, bank = its 3 letters + 1 far consonant, ungraded, out of metrics). Since 2026-10-20 they are one lever set (`CVC_LEVERS`: vowel_keywords and consonant_keywords `legend`, sound_tokens `custom`, small_word `easier`, middle_model `model` with the tier's `support` fact; make_word's pattern_card `clue`, model_word `model`, small_bank `easier` through `LetterBuildSurface`'s `boss` prop). A pull is a synchronous commit that changes the screen and the scene (`onScreen`, `tokens_pushed`); the next attempt records the lever. easy starts with `vowel_keywords` up, which is not a pull.

@@ -5,8 +5,8 @@
  * Renders each case in parallel.
  */
 
-import { Type, Schema } from '@google/genai';
-import { ai } from '../../geminiClient';
+import { Type, Schema } from '../../aiProvider/aiTypes';
+import { ai } from '../../aiClient';
 import type { CaseSplitStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
 import {
   ANNOTATIONS_SCHEMA_FIELDS,
@@ -44,7 +44,7 @@ async function generateCaseSplitStep(
   const contextPrefix = buildStepContextPrefix(ctx);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: `Generate a CASE SPLIT step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${contextPrefix}

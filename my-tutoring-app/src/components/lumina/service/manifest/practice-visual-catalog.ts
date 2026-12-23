@@ -2,7 +2,7 @@
  * Practice Visual Catalog
  *
  * Builds a focused catalog of visual primitives that support evaluation,
- * for use in the practice manifest Gemini prompt. Only includes primitives
+ * for use in the practice manifest AI prompt. Only includes primitives
  * that can serve as interactive answer mechanisms.
  */
 
@@ -16,12 +16,12 @@ export interface PracticeVisualEntry {
   domains: string[];
   /** What task types the primitive supports (e.g., build, identify, compare) */
   taskTypes: string[];
-  /** What config fields Gemini should set */
+  /** What config fields the model should set */
   configHints: string;
 }
 
 /**
- * Subject-to-visual mapping for the Gemini prompt.
+ * Subject-to-visual mapping for the AI prompt.
  * Maps topic keywords to the best visual primitives.
  */
 const SUBJECT_VISUAL_MAP: Record<string, { componentIds: ComponentId[]; intentHint: string }> = {
@@ -142,7 +142,7 @@ export function getEvaluableVisualPrimitives(): PracticeVisualEntry[] {
 }
 
 /**
- * Builds the Gemini prompt context string listing available visual primitives
+ * Builds the AI prompt context string listing available visual primitives
  * and the subject-to-visual mapping.
  */
 export function buildPracticeVisualCatalogContext(exclude: readonly string[] = []): string {

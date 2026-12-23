@@ -37,7 +37,7 @@ interface MediaPlayerProps {
  * - Reader grades (1+): script text + "I'm Ready" gate + RadioGroup MCQ with
  *   3 attempts then reveal + skip (the original shape — contract R1/R4/R5).
  *
- * All audio is the Gemini Live tutor via tagged sendText beats (contract R2).
+ * All audio is the Live voice tutor via tagged sendText beats (contract R2).
  * Evaluation: single submission with MediaPlayerMetrics at completion (R6).
  * Visuals are generated on-demand only (R7).
  */

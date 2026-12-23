@@ -1,4 +1,4 @@
-import type { BlendJudgeVerdict } from '../../service/literacy/gemini-blend-judge';
+import type { BlendJudgeVerdict } from '../../service/literacy/generate-blend-judge';
 import type { CapturedUtterance, VoiceModality, VoiceCaptureTiming } from '../../hooks/useVoiceCapture';
 
 /**
@@ -97,8 +97,8 @@ export const AUTO_LADDER = 'auto:ladder';
 export const PRESET_MODELS = [
   AUTO_LADDER,
   'azure:pronunciation-assessment',
-  'gemini-flash-latest',
-  'gemini-flash-lite-latest',
+  'smart',
+  'fast',
   'gemma-4-26b-a4b-it',
 ];
 export const THINKING_LEVELS = ['MINIMAL', 'LOW', 'default'] as const;

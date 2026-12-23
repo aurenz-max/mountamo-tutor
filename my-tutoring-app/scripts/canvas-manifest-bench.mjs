@@ -1,6 +1,6 @@
 // Does the manifest place a canvas where one fits? Runs canvas retrieval and the real manifest call for each objective a
 // canvas spec was built for, as the pilot student (pilot + library pool) or as another student (library only), and
-// reports what was offered and what the curator placed. Calls Gemini (one flash-lite match + the manifest + eval-mode
+// reports what was offered and what the curator placed. Calls the model (one flash-lite match + the manifest + eval-mode
 // resolution per run, metered by the shared client).
 //
 // Usage: node scripts/canvas-manifest-bench.mjs --ids=ten-first,sound-sort [--student=1004] [--extra=slope|negative|excavator]
@@ -10,13 +10,14 @@
 // exist. With --topic and --band=preschool, passes when the lesson places two or more canvases.
 // --offer=<ids>: skip retrieval and offer these canvases for every objective (tests the curator's text alone).
 // --extra=excavator: a three-objective excavator lesson at grades 1 and 2 (the 12-09 lesson that got practice-studio twice).
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const arg = (n) => process.argv.find(a => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const root = process.cwd();
@@ -47,9 +48,9 @@ const server = await vite.createServer({ root, configFile: false, logLevel: 'err
 const rows = [];
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
+  const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/generate-manifest.ts');
   const { practiceCandidates, findCanvas } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
-  const { generateIntroBriefing } = await runner.import('/src/components/lumina/service/geminiService.ts');
+  const { generateIntroBriefing } = await runner.import('/src/components/lumina/service/lessonService.ts');
   if (arg('pk')) {
     for (const id of arg('pk').split(',')) {
       const found = findCanvas(id);

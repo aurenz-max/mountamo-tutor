@@ -292,7 +292,7 @@ const WonderWalkTesterInner: React.FC<WonderWalkTesterProps> = ({ onBack }) => {
               className="w-full py-2.5 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white font-semibold text-sm">
               {isGenerating ? 'Authoring the walk…' : 'Generate walk'}
             </button>
-            <p className="text-[10px] text-slate-500">Paid: ~3-6 author turns + 1 review + {images ? 'one image per stop' : 'no images'}. Spend: <code>node scripts/gemini-spend.mjs</code></p>
+            <p className="text-[10px] text-slate-500">Paid: ~3-6 author turns + 1 review + {images ? 'one image per stop' : 'no images'}. Spend: <code>node scripts/ai-spend.mjs</code></p>
             {error && <p className="text-xs text-rose-300 break-words">{error}</p>}
           </div>
 

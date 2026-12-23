@@ -61,7 +61,7 @@ import { asRecordArray, checkAnswerVariety, checkUniqueOptions, parseScopeCeilin
  *    challenge is skip-by-5" — checkAnswerVariety). Deliberately NOT an
  *    exact-duplicate-card check: in a single-mode session the grade skip pool is
  *    small (grade 2 = {2,5,10}), so the generator's own variety rule
- *    (gemini-hundreds-chart.ts:231, 572) legitimately reuses a (type, skipValue)
+ *    (generate-hundreds-chart.ts:231, 572) legitimately reuses a (type, skipValue)
  *    card — real generations repeat c1≡c4, c2≡c5 by design. Flagging those would
  *    false-fire on correct content, worse than an honest gap; spread is guarded
  *    by the variety fraction instead.

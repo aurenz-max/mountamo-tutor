@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 vi.mock('../evalMode', () => ({ resolveEvalModes: vi.fn(async () => null) }));
 import { authorAnimals, authoredErrors, type AuthoredAnimal } from './body-author';
 import { assembleBodyWorkshop, goalFor, gradeNumber } from './body-workshop-generator';

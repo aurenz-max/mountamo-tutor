@@ -2,8 +2,8 @@
 Scoped Suggestion Service — Lightweight Edge Suggestions During Authoring
 
 Separate from the bulk SuggestionEngine because the design goals differ:
-  - Bulk: 5 phases, 20-100+ Gemini calls, 2-10 minutes, periodic audit
-  - Scoped: 1-2 Gemini calls, 2-5 seconds, inline during authoring
+  - Bulk: 5 phases, 20-100+ AI calls, 2-10 minutes, periodic audit
+  - Scoped: 1-2 AI calls, 2-5 seconds, inline during authoring
 
 The author defines exactly which skills/subskills to analyze. No full-subject
 sweeps, no embedding pipeline. Goes directly to a single rich LLM call with
@@ -23,7 +23,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from app.services.genai_client import ai_client
-from google.genai import types
+from app.services import ai_types as types
 
 from app.core.config import settings
 from app.db.firestore_curriculum_reader import firestore_reader
@@ -46,13 +46,13 @@ from app.services.edge_manager import EdgeManager
 
 logger = logging.getLogger(__name__)
 
-LLM_MODEL = "gemini-3.1-flash-lite-preview"
+LLM_MODEL = "fast"
 
 
 def _parse_json_lenient(text: str) -> list:
     """Parse a JSON array, recovering partial results from truncated output.
 
-    Gemini sometimes truncates long structured-output responses mid-object,
+    The model sometimes truncates long structured-output responses mid-object,
     producing invalid JSON.  This salvages all complete objects before the
     truncation point.
     """
@@ -72,7 +72,7 @@ def _parse_json_lenient(text: str) -> list:
             try:
                 result = json.loads(candidate[start:])
                 logger.warning(
-                    f"Recovered {len(result)} items from truncated Gemini JSON "
+                    f"Recovered {len(result)} items from truncated AI JSON "
                     f"(original {len(text)} chars, used {last_complete + 1})"
                 )
                 return result
@@ -80,8 +80,8 @@ def _parse_json_lenient(text: str) -> list:
                 pass
         last_complete = text.rfind("}", 0, last_complete)
 
-    logger.error("Could not recover any items from malformed Gemini JSON")
-    raise ValueError(f"Unparseable Gemini response ({len(text)} chars)")
+    logger.error("Could not recover any items from malformed AI JSON")
+    raise ValueError(f"Unparseable AI response ({len(text)} chars)")
 
 
 class ScopedSuggestionService:
@@ -107,7 +107,7 @@ class ScopedSuggestionService:
 
         1. Load metadata for scoped nodes
         2. Load existing edges between them (dedup)
-        3. Single Gemini call with full context
+        3. Single AI call with full context
         4. Validate and return
         """
         start = time.monotonic()
@@ -145,7 +145,7 @@ class ScopedSuggestionService:
             request.grade, request.subject_id, node_ids
         )
 
-        # 3. Single Gemini call
+        # 3. Single AI call
         suggestions = await self._generate_scoped_suggestions(
             all_nodes,
             existing_edges,
@@ -170,7 +170,7 @@ class ScopedSuggestionService:
                 source_nodes_analyzed=len(source_nodes),
                 target_nodes_analyzed=len(cross_grade_nodes),
                 cross_grade_nodes_included=len(cross_grade_nodes),
-                gemini_calls=1,
+                ai_calls=1,
                 elapsed_ms=elapsed,
             ),
         )
@@ -209,7 +209,7 @@ class ScopedSuggestionService:
             request.source_grade, request.source_subject_id, all_ids
         )
 
-        # Single Gemini call for pairwise analysis
+        # Single AI call for pairwise analysis
         connections = await self._generate_pairwise_connections(
             source_nodes,
             target_nodes,
@@ -249,7 +249,7 @@ class ScopedSuggestionService:
                 source_subskills=len(source_nodes),
                 target_subskills=len(target_nodes),
                 connections_found=len(connections),
-                gemini_calls=1,
+                ai_calls=1,
                 elapsed_ms=elapsed,
             ),
         )
@@ -447,7 +447,7 @@ class ScopedSuggestionService:
         max_suggestions: int,
         depth: str,
     ) -> List[ScopedEdgeSuggestion]:
-        """Single Gemini call to generate scoped edge suggestions."""
+        """Single AI call to generate scoped edge suggestions."""
         logger.info(
             f"[SCOPED] Generating suggestions: {len(nodes)} nodes, "
             f"{len(existing_edges)} existing edges, max={max_suggestions}"
@@ -530,7 +530,7 @@ For each connection, specify:
             logger.error(f"Scoped suggestion LLM call failed: {e}")
             return []
 
-        logger.info(f"[SCOPED] Gemini returned {len(raw)} raw items ({len(response.text)} chars)")
+        logger.info(f"[SCOPED] the model returned {len(raw)} raw items ({len(response.text)} chars)")
 
         node_map = {n["id"]: n for n in nodes}
 
@@ -587,7 +587,7 @@ For each connection, specify:
         existing_edges: List[Dict],
         relationship_types: List[RelationshipType],
     ) -> List[SkillConnection]:
-        """Single Gemini call for pairwise skill connection analysis."""
+        """Single AI call for pairwise skill connection analysis."""
         src_skill = source_nodes[0].get("skill_id", "?") if source_nodes else "?"
         tgt_skill = target_nodes[0].get("skill_id", "?") if target_nodes else "?"
         logger.info(
@@ -681,7 +681,7 @@ For each connection, specify:
 
         logger.info(
             f"[PAIRWISE] {src_skill} → {tgt_skill}: "
-            f"Gemini returned {len(raw)} raw items ({len(response.text)} chars)"
+            f"the model returned {len(raw)} raw items ({len(response.text)} chars)"
         )
 
         source_ids = {n["id"] for n in source_nodes}

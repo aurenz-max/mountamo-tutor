@@ -49,7 +49,7 @@ export default function PlaygroundPage() {
       {/* Footer */}
       <footer className="py-2 px-6 text-center text-sm text-muted-foreground border-t">
         <p>
-          Made with ♥ using Next.js, p5.js, and Google Gemini AI • 
+          Made with ♥ using Next.js, p5.js, and AI • 
           <a href="https://p5js.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline ml-1">
             Learn more about p5.js
           </a>

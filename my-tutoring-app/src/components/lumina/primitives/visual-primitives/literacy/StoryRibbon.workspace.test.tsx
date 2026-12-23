@@ -14,7 +14,7 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../compo
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
-import { STORY_RIBBON_FALLBACKS } from '../../../service/literacy/gemini-story-ribbon';
+import { STORY_RIBBON_FALLBACKS } from '../../../service/literacy/generate-story-ribbon';
 import type { StoryRibbonChallenge, StoryRibbonChallengeType } from './StoryRibbon';
 
 beforeEach(() => { installRuntimeTimers(); });

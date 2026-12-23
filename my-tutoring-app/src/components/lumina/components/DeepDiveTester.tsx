@@ -497,7 +497,7 @@ const DeepDiveTesterInner: React.FC<DeepDiveTesterProps> = ({ onBack }) => {
       <div className="text-center mb-6">
         <h2 className="text-3xl font-bold text-white mb-1">DeepDive Tester</h2>
         <p className="text-sm text-slate-400">
-          Orchestrated multi-block learning experiences with parallel Gemini generation
+          Orchestrated multi-block learning experiences with parallel AI generation
         </p>
       </div>
 

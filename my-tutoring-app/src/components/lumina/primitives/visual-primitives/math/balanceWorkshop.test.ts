@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectBalanceScaleChallenges } from '../../../service/math/gemini-balance-scale';
+import { selectBalanceScaleChallenges } from '../../../service/math/generate-balance-scale';
 import { enterWorkshopStage, groupCounts, initialWorkshopBoard, isHands, modelStage, moveWorkshopUnit, placeWorkshopWeight,
   scene, signature, stageSolved, STAGES, workshopAsk, workshopBalance, workshopItems, workshopProblem, WORKSHOP_MODES,
   type WorkshopProblem } from './balanceWorkshopModel';

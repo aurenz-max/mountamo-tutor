@@ -33,9 +33,9 @@ export interface SpokenHearDecision extends SpokenMissDecision {
   top: { key: string; p: number }[];
 }
 
-/** The Gemini Decisions model that hears the learner's clip (`spoken_hear`, `spoken_miss_audio`). gemini-decision-2 since
- *  12-16: half the blind false credit of gemini-decision-1 and none on audio item_score (qa/typesafe/decisions-bench-2026-12-16.md). */
-export const DECISIONS_HEAR_MODEL = 'gemini-decision-2';
+/** The model that hears the learner's clip (`spoken_hear`, `spoken_miss_audio`, `spoken_voice`): the one OpenAI Responses model
+ *  that takes sound. */
+export const DECISIONS_HEAR_MODEL = 'gpt-6.3-astra';
 
 /** A pick names a miss (or settles the answer as correct) at this probability. The miss steers the lever, never credit. */
 export const HEAR_GATE = 0.5;

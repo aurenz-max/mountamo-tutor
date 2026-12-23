@@ -116,7 +116,7 @@ export const useScreenSharing = ({
         stopScreenSharing();
       });
       
-      // Set up interval to capture screen and send to Gemini
+      // Set up interval to capture screen and send to the model
       screenCaptureIntervalRef.current = setInterval(async () => {
         try {
           // Capture and optimize screen content

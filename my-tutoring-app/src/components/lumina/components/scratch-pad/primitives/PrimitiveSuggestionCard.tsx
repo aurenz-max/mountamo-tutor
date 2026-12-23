@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { PrimitiveSuggestion } from '../../../service/scratch-pad/gemini-scratch-pad-enhanced';
+import { PrimitiveSuggestion } from '../../../service/scratch-pad/generate-scratch-pad-enhanced';
 
 interface PrimitiveSuggestionCardProps {
   suggestion: PrimitiveSuggestion;

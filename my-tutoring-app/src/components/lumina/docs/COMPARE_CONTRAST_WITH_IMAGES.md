@@ -7,7 +7,7 @@ The Biology Compare & Contrast primitive now supports AI-generated images for vi
 ### Basic Usage (Text Only)
 
 ```typescript
-import { generateCompareContrast } from '../service/biology/gemini-compare-contrast';
+import { generateCompareContrast } from '../service/biology/generate-compare-contrast';
 
 const data = await generateCompareContrast(
   'Frog',
@@ -20,7 +20,7 @@ const data = await generateCompareContrast(
 ### With AI-Generated Images
 
 ```typescript
-import { generateCompareContrastWithImages } from '../service/biology/gemini-compare-contrast-with-images';
+import { generateCompareContrastWithImages } from '../service/biology/generate-compare-contrast-with-images';
 
 const data = await generateCompareContrastWithImages(
   'Frog',
@@ -34,7 +34,7 @@ const data = await generateCompareContrastWithImages(
 ### From Topic String
 
 ```typescript
-import { generateCompareContrastWithImagesFromTopic } from '../service/biology/gemini-compare-contrast-with-images';
+import { generateCompareContrastWithImagesFromTopic } from '../service/biology/generate-compare-contrast-with-images';
 
 const data = await generateCompareContrastWithImagesFromTopic(
   'Plant Cell vs Animal Cell',
@@ -125,7 +125,7 @@ The CompareContrast component automatically handles both cases:
 
 This follows the same pattern as the general ImageComparison primitive:
 
-1. **Generator service** ([gemini-compare-contrast-with-images.ts](../service/biology/gemini-compare-contrast-with-images.ts))
+1. **Generator service** ([generate-compare-contrast-with-images.ts](../service/biology/generate-compare-contrast-with-images.ts))
    - Wraps the base comparison generator
    - Adds parallel image generation
    - Handles errors gracefully

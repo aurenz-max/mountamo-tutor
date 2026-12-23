@@ -130,7 +130,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Ask Gemini to create p5.js code for you..."
+            placeholder="Ask the model to create p5.js code for you..."
             disabled={chatState !== ChatState.IDLE}
             className="flex-1"
           />

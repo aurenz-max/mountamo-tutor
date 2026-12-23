@@ -154,7 +154,7 @@ describe('voiceTurnMachine', () => {
     // 48kHz/4096 — so `durationMs` spans first-above to last-above and misses
     // the closing frame's dwell. Against minVoiceMs=120 that quietly demanded
     // THREE frames of speech, and one-word answers ("five", "four") arrive in
-    // two. Their activityEnd had already gone to Gemini, so the judge affirmed
+    // two. Their activityEnd had already gone to the model, so the judge affirmed
     // answers the client then refused to own.
     const FRAME = 85.3;
     const quantised = { ...config, framePeriodMs: FRAME };

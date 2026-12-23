@@ -1,7 +1,7 @@
 # Contract: tape-diagram
 
 - **Derived:** 2026-10-14, from the item-space slice (partial: the item-space path and the comparison prompt only; run `/primitive-contract tape-diagram` for the full derivation).
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/TapeDiagram.tsx` · **Generator:** `src/components/lumina/service/math/gemini-tape-diagram.ts` · **Item-space adapter:** `service/math/tapeDiagramItemSpace.ts`
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/TapeDiagram.tsx` · **Generator:** `src/components/lumina/service/math/generate-tape-diagram.ts` · **Item-space adapter:** `service/math/tapeDiagramItemSpace.ts`
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

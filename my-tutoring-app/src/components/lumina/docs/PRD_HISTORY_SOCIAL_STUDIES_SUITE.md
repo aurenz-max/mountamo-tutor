@@ -804,8 +804,8 @@ The judge, mic, read-aloud, and live-tutor infrastructure this suite needs alrea
 |---|-----------|---------------|---------------|
 | 1 | `inquiry-builder` | `primitives/visual-primitives/history/InquiryBuilder.tsx` | `service/history/gemini-inquiry-builder.ts` |
 | 2 | `investigation-planner` | `primitives/visual-primitives/history/InvestigationPlanner.tsx` | `service/history/gemini-investigation-planner.ts` |
-| 3 | `era-explorer` | `primitives/visual-primitives/history/EraExplorer.tsx` | `service/history/gemini-era-explorer.ts` |
-| 4 | `cause-effect-chain` | `primitives/visual-primitives/history/CauseEffectChain.tsx` | `service/history/gemini-cause-effect-chain.ts` |
+| 3 | `era-explorer` | `primitives/visual-primitives/history/EraExplorer.tsx` | `service/history/generate-era-explorer.ts` |
+| 4 | `cause-effect-chain` | `primitives/visual-primitives/history/CauseEffectChain.tsx` | `service/history/generate-cause-effect-chain.ts` |
 | 5 | `perspective-lens` | `primitives/visual-primitives/history/PerspectiveLens.tsx` | `service/history/gemini-perspective-lens.ts` |
 | 6 | `change-over-time` | `primitives/visual-primitives/history/ChangeOverTime.tsx` | `service/history/gemini-change-over-time.ts` |
 | 7 | `map-lab` | `primitives/visual-primitives/history/MapLab.tsx` | `service/history/gemini-map-lab.ts` |

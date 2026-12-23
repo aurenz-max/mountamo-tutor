@@ -30,7 +30,7 @@ import {
   validateResponse,
   type BuiltChallenge,
   type RawChallenge,
-} from '../../../service/history/gemini-cause-effect-chain';
+} from '../../../service/history/generate-cause-effect-chain';
 
 // ---------------------------------------------------------------------------
 // Fixtures

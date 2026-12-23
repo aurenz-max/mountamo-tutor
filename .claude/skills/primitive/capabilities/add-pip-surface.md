@@ -29,7 +29,7 @@ Moving a legacy family onto a boss deletes its hand wiring and its surface test.
 
 ## How Pip attaches (the canonical path)
 
-**Primitive events → pure pose policy → surface store → one actor.** No step waits for a Gemini session.
+**Primitive events → pure pose policy → surface store → one actor.** No step waits for an AI session.
 
 - **Activation is event-driven** (`pip/PipSurfaceStore.ts`): the first surface to register gets Pip; after that, whichever surface's pose last changed into a non-idle phase (a start, a touch, a check, a cue) claims it. Hosts add claims — the lesson's focused section (`ManifestOrderRenderer`) and the tutor's active block (`LuminaAIProvider`) — but neither is a gate. A claim on a block with no surface parks Pip on its perch.
 - **Tutor speech is an input, not a precondition.** It can put a surface into `introducing` (and so trigger a point); without a session there is simply no spoken cue. Classic primitives count speech only when `activePrimitiveId === instanceId` and it began on the current item (`useSpeechScope`).

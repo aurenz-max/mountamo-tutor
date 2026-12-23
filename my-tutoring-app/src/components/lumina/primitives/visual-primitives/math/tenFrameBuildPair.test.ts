@@ -3,7 +3,7 @@ import { askFor, frameVerdictCue, itemsFromChallenges } from './tenFrameScript';
 import { TEN_FRAME_LEVERS } from './tenFrameLevers';
 import { frameMiss } from './tenFrameWorkspace';
 import { tenFrameBoss } from './tenFrame.boss';
-import { pairTotals } from '../../../service/math/gemini-ten-frame';
+import { pairTotals } from '../../../service/math/generate-ten-frame';
 
 const items = (totals: number[]) => itemsFromChallenges(
   totals.map((t, i) => ({ id: `c${i}`, type: 'build_pair' as const, targetCount: t })), { capacity: 10, band: 'K' });

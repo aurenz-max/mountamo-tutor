@@ -365,7 +365,7 @@ Gemini generates 6–8 challenges:
 
 **Changes required:**
 - Move component file: `astronomy/RocketBuilder.tsx` → `engineering/RocketBuilder.tsx`
-- Move generator: `service/astronomy/gemini-rocket-builder.ts` → `service/engineering/gemini-rocket-builder.ts`
+- Move generator: `service/astronomy/generate-rocket-builder.ts` → `service/engineering/generate-rocket-builder.ts`
 - Remove from `catalog/astronomy.ts`, add to `catalog/engineering.ts`
 - Remove from `generators/astronomyGenerators.ts`, add to `generators/engineeringGenerators.ts`
 - Update import in `primitiveRegistry.tsx`
@@ -505,7 +505,7 @@ const PLANET_VISUALS: Record<string, { color: string; radiusScale: number; orbit
 
 **New files:**
 - `primitives/visual-primitives/astronomy/PlanetaryExplorer.tsx`
-- `service/astronomy/gemini-planetary-explorer.ts`
+- `service/astronomy/generate-planetary-explorer.ts`
 
 **Modified files:**
 - `types.ts` — add `'planetary-explorer'` to ComponentId, add type export

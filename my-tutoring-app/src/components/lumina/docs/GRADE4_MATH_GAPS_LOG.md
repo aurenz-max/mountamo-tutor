@@ -128,7 +128,7 @@ After each item: `/eval-test <primitive>` before marking complete.
 
 **Files changed:**
 - `service/manifest/catalog/math.ts` — new `evalModes` entry, ordered by β
-- `service/math/gemini-shape-builder.ts` — added `CHALLENGE_TYPE_DOCS` entry; added `classify_by_lines` to `challenges[].type` enum; opened up `correctCategory` and `classificationCategories` enums (were hardcoded to Triangles/Quads/Pentagons); canonical category enforcement logic now branches on challenge type; added fallback; auto-enables `parallelMarker` tool for the mode
+- `service/math/generate-shape-builder.ts` — added `CHALLENGE_TYPE_DOCS` entry; added `classify_by_lines` to `challenges[].type` enum; opened up `correctCategory` and `classificationCategories` enums (were hardcoded to Triangles/Quads/Pentagons); canonical category enforcement logic now branches on challenge type; added fallback; auto-enables `parallelMarker` tool for the mode
 - `primitives/visual-primitives/math/ShapeBuilder.tsx` — added `ShapeBuilderChallenge.type` to union; added `isClassifyChallenge` helper and replaced 5 `activeMode === 'classify'` usages so classify UI (shape selection, category buttons, feedback) works for line-based sorting too; added `PHASE_TYPE_CONFIG` entry
 - `backend/app/services/calibration/problem_type_registry.py` — added `classify_by_lines: PriorConfig(3.0, ...)` prior to `shape-builder` block
 
@@ -148,7 +148,7 @@ Once verified, move this row into Closed and update the Progress Snapshot.
 
 **Files changed:**
 - `service/manifest/catalog/math.ts` — new `evalModes` entry, ordered by β, between `find_area` and `multiply`
-- `service/math/gemini-area-model.ts` — added `CHALLENGE_TYPE_DOC` (instructing Gemini to use single-element factor arrays, whole-number side lengths, perimeter-oriented title); added `'perimeter'` to the root-level `challengeType` enum; added post-validation that collapses any LLM-provided decomposition back to single side lengths, forces `showPartialProducts=false` / `algebraicMode=false`, and rewrites the title/description if Gemini slipped back into area/multiplication language
+- `service/math/generate-area-model.ts` — added `CHALLENGE_TYPE_DOC` (instructing Gemini to use single-element factor arrays, whole-number side lengths, perimeter-oriented title); added `'perimeter'` to the root-level `challengeType` enum; added post-validation that collapses any LLM-provided decomposition back to single side lengths, forces `showPartialProducts=false` / `algebraicMode=false`, and rewrites the title/description if Gemini slipped back into area/multiplication language
 - `primitives/visual-primitives/math/AreaModel.tsx` — added `'perimeter'` to `challengeType` union; added `isPerimeterMode` flag, perimeter state (`perimeterInput`, `perimeterAttempts`, `perimeterCorrect`), submit handler with `AreaModelMetrics` shaped for perimeter (targetProduct = perimeter value, zero cell metrics); guarded all forward-mode UI (progress indicator, step 1 cell input, step 2 sum section, forward-mode feedback) with `!isPerimeterMode`; added new perimeter-specific progress line, equation display (`P = 2×(L+W) = ?`), input card, feedback card, and "How to Use" branch; cell interior is rendered empty in perimeter mode (no `?`, no equation) so the rectangle visually reads as a pure shape with labeled dimensions
 - `backend/app/services/calibration/problem_type_registry.py` — added `perimeter: PriorConfig(3.0, ...)` prior to `area-model` block
 

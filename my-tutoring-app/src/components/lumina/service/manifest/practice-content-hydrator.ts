@@ -10,8 +10,8 @@
  */
 
 import { PracticeManifest, HydratedPracticeItem, ProblemType } from '../../types';
-import { generateComponentContent, normalizeGradeLevel } from '../geminiService';
-import { generateKnowledgeCheck, BloomsTier } from '../knowledge-check/gemini-knowledge-check';
+import { generateComponentContent, normalizeGradeLevel } from '../lessonService';
+import { generateKnowledgeCheck, BloomsTier } from '../knowledge-check/generate-knowledge-check';
 import { normalizeObjectiveGrade } from '../generation/resolveGenerationContext';
 
 type ManifestItem = PracticeManifest['items'][0];

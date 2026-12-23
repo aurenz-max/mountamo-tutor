@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lexWord } from './lexicon';
 import { mulberry32, tierPick } from './pick';
 import { soundSwapSpace, type SwapOperation } from './soundSwapSpaces';
-import { deriveOperationFields } from '../literacy/gemini-sound-swap';
+import { deriveOperationFields } from '../literacy/generate-sound-swap';
 import { moveAsk } from '../../primitives/visual-primitives/literacy/soundSwapDomain';
 import type { SupportTier } from '../generation/generationContext';
 

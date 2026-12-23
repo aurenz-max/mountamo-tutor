@@ -1,7 +1,7 @@
 # Contract: comparison-builder
 
 - **Derived:** 2026-07-16 · evidence window: reader-fit 2026-07-14/07-16 (Pulse walk), eval-reports 2026-03/06, topic-fidelity 2026-06-28, oracle registry, git log through `7cb5e5f`
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/ComparisonBuilder.tsx` · **Generator:** `src/components/lumina/service/math/gemini-comparison-builder.ts` · **Catalog:** `service/manifest/catalog/math.ts:2110`
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/ComparisonBuilder.tsx` · **Generator:** `src/components/lumina/service/math/generate-comparison-builder.ts` · **Catalog:** `service/manifest/catalog/math.ts:2110`
 - **Status:** ACTIVE (static derivation — no live census this run; refresh with `--census K` when the dev server is up)
 
 ## Consumers (blast radius)
@@ -38,7 +38,7 @@
 ### R4 — correctAnswer/correctSymbol computed from the actual quantities (code, never LLM) · OBSERVED
 - **Property:** compare-groups `correctAnswer` and compare-numbers `correctSymbol` are recomputed in the generator from `leftGroup/rightGroup` counts and `leftNumber/rightNumber`. order ships no key (component sorts); one-more-one-less answer = target±1. No stored relation may disagree with its quantities.
 - **Demanded by:** oracle (answer-key-desync), all consumers.
-- **Evidence:** generator per-type validation (`gemini-comparison-builder.ts:641`); `service/qa/oracles/comparison-builder.ts` independence rule.
+- **Evidence:** generator per-type validation (`generate-comparison-builder.ts:641`); `service/qa/oracles/comparison-builder.ts` independence rule.
 - **Probe:** `/oracle-test comparison-builder` — answer-key-desync 0 across draws.
 
 ### R5 — support tier (config.difficulty) drives scaffolding withdrawal + structural shape, NOT magnitude · OBSERVED
@@ -67,7 +67,7 @@
 ### R8 — compare-groups counts are code-rolled, distinct, and include an equal case · OBSERVED
 - **Property:** The two group counts come from a pool rolled in code per generation and injected into the prompt — never invented by the model. Magnitude stays inside the range the OBJECTIVE names — resolved through the shared Tier-2 micro-call (`resolveScopeRange`, `{min,max}` schema over topic/intent/objective) with the grade band as the OUTER ceiling (K 1-10, G1 1-20); a lesson that names no range keeps the band. The gap comes from the tier (R5), refitted downward when a window is too narrow to supply a session's worth of distinct pairs, so the two axes stay separate and scope outranks structure. Every session includes at least one equal pair wherever the tier allows one (withheld at `hard`, which excludes gap=0 by contract), orientation is rolled so the key is not "more" every time, and no two comparisons in a session use the same pair of counts — a repeat is reassigned to an unused pooled pair. The grade band itself comes from `config.gradeBand` → `ctx.grade` → grade prose, never from the model.
 - **Demanded by:** K `COUNT001-03-A` + `MEAS001-02-B` (atlas finding CB-4: the same five comparisons — 5v1, 1v4, 3v3, 1v5 — across two objectives and two draws, only the objectType changing).
-- **Evidence:** `gemini-comparison-builder.ts` (`buildCountPairPool`, `pickUnusedPair`, the distinct-problem gate); `gemini-comparison-builder.variety.test.ts` 7/7; five live `eval-test` draws 5/5 distinct each.
+- **Evidence:** `generate-comparison-builder.ts` (`buildCountPairPool`, `pickUnusedPair`, the distinct-problem gate); `generate-comparison-builder.variety.test.ts` 7/7; five live `eval-test` draws 5/5 distinct each.
 - **Probe:** two `/api/lumina/eval-test?componentId=comparison-builder&evalMode=compare_groups&grade=K` draws — pairs differ between draws, one equal case per session, every count inside the objective's range (the band when it names none).
 
 ### R9 — in-item levers on every mode state no answer · OBSERVED (2026-09-28)
@@ -85,7 +85,7 @@
 ### R11 — at K the numeral range is the lesson's, 1-10 only as the default · OBSERVED (NEW 2026-11-11)
 - **Property:** compare-numbers and order at `gradeBand==='K'` read their window through the shared `resolveObjectiveRange` (`service/objectiveNumberWindow.ts`), bounded by what the primitive draws (1-100), not by the band. A lesson that names no range gets null and keeps 1-10 byte for byte; a K lesson that names "11-20" gets pairs and sets inside 11-20. An untiered compare-numbers card the model wrote outside a named window is re-picked in code from the `compare-numbers` space inside it (clamping 3 vs 5 into 11-20 gave 11 vs 11), and the prompt is told the window. Grade 1 keeps `resolveScopeRange` with the 100 ceiling (R10).
 - **Demanded by:** K `COUNT001-03-G` "compare two numbers between 11-20" (math-k audit 2026-11-10: every teen pair became 10 vs 10).
-- **Probe:** `service/math/gemini-comparison-builder.objectiveRange.test.ts` (resolver mocked: 11-20 untiered/easy/hard, no scope stays 1-10, order both ways); eval-test `compare_numbers` at K on a COUNT001-03-G objective.
+- **Probe:** `service/math/generate-comparison-builder.objectiveRange.test.ts` (resolver mocked: 11-20 untiered/easy/hard, no scope stays 1-10, order both ways); eval-test `compare_numbers` at K on a COUNT001-03-G objective.
 
 ## Conflicts
 

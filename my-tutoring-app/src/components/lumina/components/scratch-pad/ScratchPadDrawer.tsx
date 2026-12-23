@@ -38,7 +38,7 @@ export interface ScratchPadDrawerProps {
   isOpen: boolean;
   /** Toggle drawer open/closed */
   onToggle: () => void;
-  /** Called with analysis results from Gemini Flash Lite vision review */
+  /** Called with analysis results from the model vision review */
   onAnalysisComplete?: (result: AIAnalysisResult) => void;
   /** Topic context for the analysis */
   topic?: string;

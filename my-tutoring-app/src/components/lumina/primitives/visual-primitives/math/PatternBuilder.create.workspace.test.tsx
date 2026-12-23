@@ -15,7 +15,7 @@ import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import type { PatternBuilderChallenge, PatternBuilderData } from './PatternBuilder';
 import { createInstruction, makesShape, patternBuilderMiss, ruleChoices, ruleKeyIndex, shapeOf, type PatternBuilderView } from './patternBuilderWorkspace';
-import { createShapesFor } from '../../../service/math/gemini-pattern-builder';
+import { createShapesFor } from '../../../service/math/generate-pattern-builder';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });

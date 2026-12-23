@@ -373,7 +373,7 @@ function LuminaApp({ initialTopic, initialGrade }: AppProps) {
     // the narrative brief + manifest LLM entirely (code-built quick check).
     // Their topic stays subject-neutral — a pulse beat can span subjects, and
     // the subskill scope rides on the objectives, not the topic string.
-    // The topic string reaches the student (exhibit title) AND the Gemini
+    // The topic string reaches the student (exhibit title) AND the model
     // prompts — always the pretty subject name, never a raw graph key like
     // "SOCIAL_STUDIES". curriculumContext keeps the raw spelling: it is an
     // attribution key, not display text.

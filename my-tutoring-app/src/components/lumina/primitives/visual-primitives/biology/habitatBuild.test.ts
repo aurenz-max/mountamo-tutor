@@ -3,7 +3,7 @@ import {
   HABITAT_ANIMALS, HABITAT_WATCH_NEVER_SAY, animalById, buildAsk, needsForBand, pieceTag, readHabitatBuild, trayFor,
 } from './habitatBuild';
 import { itemFromChallenge } from './habitatDioramaDomain';
-import { keepWatchLine } from '../../../service/build-layer/gemini-build-watch';
+import { keepWatchLine } from '../../../service/build-layer/generate-build-watch';
 import { habitatDioramaOracle, passingHabitats } from '../../../service/qa/oracles/habitat-diorama';
 
 const frog = animalById('frog')!;

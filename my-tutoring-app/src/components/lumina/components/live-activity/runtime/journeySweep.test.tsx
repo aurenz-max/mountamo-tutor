@@ -547,7 +547,7 @@ async function drive({ primitiveId, evalMode, data, file }: Payload & { file: st
  * Tutor replay moments (handoff 20 Part C). With `TUTOR_REPLAY_OUT=<file>`, each payload's first item is driven once
  * more and every point where the Live tutor would take a turn is saved: lesson start, the miss, "I'm stuck", the lever
  * the observer pulls, and the credit. Each moment carries the packet and host text the tutor would get, and the key
- * phrases a reply must not say before a try. `backend/tests/tutor_live/tutor_replay.py` sends them to a Gemini text
+ * phrases a reply must not say before a try. `backend/tests/tutor_live/tutor_replay.py` sends them to an AI text
  * model with the Live session's real instructions and scores the replies in code.
  */
 const LESSON_ENTRY = '[LESSON_START] The current lesson workspace is mounted. Call observe_runtime for its task and ongoing state updates, then teach naturally.';

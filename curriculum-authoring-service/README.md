@@ -2,7 +2,7 @@
 
 FastAPI microservice (port 8001) that owns curriculum structure and the knowledge graph. Defines **what** students learn; [Lumina](../my-tutoring-app/src/components/lumina/) handles **how**.
 
-4-level hierarchy (Subject > Unit > Skill > Subskill), typed knowledge graph (5 relationship types), AI-powered authoring via Gemini, and draft/publish version control.
+4-level hierarchy (Subject > Unit > Skill > Subskill), typed knowledge graph (5 relationship types), AI-powered authoring via the model, and draft/publish version control.
 
 ---
 
@@ -15,7 +15,7 @@ FastAPI microservice (port 8001) that owns curriculum structure and the knowledg
 | Framework | FastAPI 0.109.0 |
 | Auth | Firebase Auth (Bearer token), disable with `DISABLE_AUTH=true` |
 | Storage | Firestore (hierarchical documents + graph subcollections) |
-| AI | Gemini (content generation, graph suggestions) |
+| AI | the model (content generation, graph suggestions) |
 | Grade codes | `PK`, `K`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |
 
 ### Subject ID Format
@@ -274,7 +274,7 @@ Backend (port 8000) — JIT graph flattening
 }
 ```
 
-> **Critical:** `prd_context` must explicitly list EVERY skill with subskill counts and primitive assignments. Do NOT let Gemini infer -- it will hallucinate primitives and invent IDs. Include valid primitive IDs from the Lumina catalog.
+> **Critical:** `prd_context` must explicitly list EVERY skill with subskill counts and primitive assignments. Do NOT let the model infer -- it will hallucinate primitives and invent IDs. Include valid primitive IDs from the Lumina catalog.
 
 #### Skill-Level Generation
 
@@ -286,7 +286,7 @@ Backend (port 8000) — JIT graph flattening
 
 | Method | Path | Body | Purpose |
 |--------|------|------|---------|
-| `POST` | `/api/ai/suggest-edges` | `ScopedSuggestionRequest` | 1-2 Gemini calls, scoped to specific skills |
+| `POST` | `/api/ai/suggest-edges` | `ScopedSuggestionRequest` | 1-2 AI calls, scoped to specific skills |
 | `POST` | `/api/ai/connect-skills` | `ConnectSkillsRequest` | Pairwise subskill connections (cross-grade OK) |
 | `POST` | `/api/ai/suggest-edges/accept` | `AcceptScopedSuggestionsRequest` | Accept suggestions -> create draft edges |
 
@@ -308,7 +308,7 @@ Backend (port 8000) — JIT graph flattening
 }
 ```
 
-> **Gotcha:** Avoid passing >6 skill IDs at once -- too many subskills overflows Gemini context and causes truncated/missed suggestions. Use pairwise `connect-skills` instead.
+> **Gotcha:** Avoid passing >6 skill IDs at once -- too many subskills overflows the model context and causes truncated/missed suggestions. Use pairwise `connect-skills` instead.
 
 **ConnectSkillsRequest:**
 ```json
@@ -349,7 +349,7 @@ Backend (port 8000) — JIT graph flattening
 | Method | Path | Query Params | Body | Purpose |
 |--------|------|-------------|------|---------|
 | `GET` | `/api/agent/{subject_id}/health` | -- | -- | Graph health report (authoritative) |
-| `POST` | `/api/agent/{subject_id}/suggest` | `max_suggestions?` | -- | Gemini-powered bulk suggestions |
+| `POST` | `/api/agent/{subject_id}/suggest` | `max_suggestions?` | -- | the model-powered bulk suggestions |
 | `GET` | `/api/agent/{subject_id}/suggestions` | `status?` | -- | List suggestions |
 | `POST` | `/api/agent/{subject_id}/suggestions/accept-all` | -- | -- | Bulk accept all pending |
 | `POST` | `/api/agent/{subject_id}/suggestions/{id}/accept` | -- | -- | Accept one |
@@ -490,9 +490,9 @@ The `/api/ai/connect-skills` endpoint creates pending suggestions in Firestore. 
 POST /api/agent/{subject_id}/suggestions/accept-all
 ```
 
-### 3. Gemini output truncation
+### 3. AI output truncation
 
-When `prd_context` is vague, Gemini will hallucinate primitive names ("phantom primitives"). Always include valid primitive IDs from the Lumina catalog in the `prd_context` field. Keep `num_skills * num_subskills_per_skill` reasonable -- very large units may hit output token limits.
+When `prd_context` is vague, the model will hallucinate primitive names ("phantom primitives"). Always include valid primitive IDs from the Lumina catalog in the `prd_context` field. Keep `num_skills * num_subskills_per_skill` reasonable -- very large units may hit output token limits.
 
 ### 4. Skill-level orphans are expected
 
@@ -524,10 +524,10 @@ null / absent              -> IRT searches all modes (assessment use case)
 |---------|------|---------|
 | `CurriculumManager` | `services/curriculum_manager.py` | Hierarchy CRUD, tree/flatten views, primitive assignment |
 | `EdgeManager` | `services/edge_manager.py` | Edge CRUD, validation (cycle check), parallel auto-reversal |
-| `AuthoringService` | `services/authoring_service.py` | PRD-driven Gemini authoring, preview lifecycle |
-| `ScopedSuggestionService` | `services/scoped_suggestion_service.py` | Lightweight scoped edge suggestions (1-2 Gemini calls) |
+| `AuthoringService` | `services/authoring_service.py` | PRD-driven the model authoring, preview lifecycle |
+| `ScopedSuggestionService` | `services/scoped_suggestion_service.py` | Lightweight scoped edge suggestions (1-2 AI calls) |
 | `GraphAnalysisEngine` | `services/graph_analysis.py` | Pure structural analysis: health metrics, anomalies, impact |
-| `SuggestionEngine` | `services/suggestion_engine.py` | Bulk Gemini pipeline: embeddings + LLM refinement |
+| `SuggestionEngine` | `services/suggestion_engine.py` | Bulk the model pipeline: embeddings + LLM refinement |
 | `CurriculumGraphAgentService` | `services/graph_agent.py` | Orchestrator: health reports, suggestion workflow, event hooks |
 | `GraphCacheManager` | `services/graph_cache_manager.py` | Firestore caching of knowledge graphs |
 | `GraphFlattening` | `services/graph_flattening.py` | Flatten hierarchical graph to flat cache for Pulse/LearningPaths |
@@ -576,10 +576,10 @@ app/
 |-- services/
 |   |-- curriculum_manager.py          # Hierarchy CRUD
 |   |-- edge_manager.py                # Edge CRUD + validation
-|   |-- authoring_service.py           # PRD-driven Gemini authoring
+|   |-- authoring_service.py           # PRD-driven the model authoring
 |   |-- scoped_suggestion_service.py   # Lightweight edge suggestions
 |   |-- graph_analysis.py              # Structural health analysis
-|   |-- suggestion_engine.py           # Bulk Gemini suggestion pipeline
+|   |-- suggestion_engine.py           # Bulk the model suggestion pipeline
 |   |-- graph_agent.py                 # Agent orchestrator
 |   |-- graph_cache_manager.py         # Graph caching
 |   |-- graph_flattening.py            # Graph flattening
@@ -598,7 +598,7 @@ docs/              # Architecture docs, PRDs
 - Python 3.9+
 - Google Cloud credentials (Firestore)
 - Firebase project for authentication
-- Gemini API key for AI features
+- AI API key for AI features
 
 ### Installation
 
@@ -615,13 +615,11 @@ uvicorn app.main:app --reload --port 8001
 GOOGLE_CLOUD_PROJECT=your-project-id
 GOOGLE_APPLICATION_CREDENTIALS=path/to/credentials.json
 FIREBASE_PROJECT_ID=your-firebase-project
-GEMINI_API_KEY=your-gemini-api-key
+OPENAI_API_KEY=your-openai-api-key
 ```
 
 **Optional:**
 ```
-GEMINI_MODEL=gemini-flash-latest    # default model
-GEMINI_TEMPERATURE=0.7                  # generation temperature
 LOG_LEVEL=INFO                          # logging level
 ALLOWED_ORIGINS=http://localhost:3000   # CORS origins
 DISABLE_AUTH=false                      # disable Firebase auth (dev only)

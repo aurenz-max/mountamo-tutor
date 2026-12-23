@@ -1,6 +1,6 @@
 /**
  * Open builder: the child builds freely from an unlimited supply of plain blocks to meet an open goal
- * set in a scene (a river to cross, a giraffe to match, a puppy who needs a house). Gemini vision reads a
+ * set in a scene (a river to cross, a giraffe to match, a puppy who needs a house). AI vision reads a
  * picture of the board, the same picture the child sees, and says whether the build does what the goal
  * asks. Pure, so the component, the generator, the server judge and tests share it.
  *

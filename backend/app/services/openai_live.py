@@ -1,4 +1,4 @@
-"""OpenAI's Realtime API behind the Gemini Live session the tutor endpoint already drives.
+"""OpenAI's Realtime API behind the Live voice session the tutor endpoint already drives.
 
 `connect(config)` takes the same LiveConnectConfig and yields a session with the four calls lumina_tutor.py makes
 (`send_realtime_input`, `send_tool_response`, `receive`, `close`); `receive()` yields the same LiveServerMessage fields. The
@@ -43,7 +43,7 @@ import numpy as np
 import websockets
 
 from ..core.config import settings
-from .ai_provider import live_provider
+from .ai_provider import LearnerDataNotAllowed, live_allowed
 from .tutor_instructions import VOICE_RULES
 
 logger = logging.getLogger(__name__)
@@ -143,7 +143,7 @@ class StuckSound:
 
 
 def json_schema(schema: Any) -> Dict[str, Any]:
-    """A google.genai Schema as JSON Schema."""
+    """A Schema as JSON Schema."""
     raw = schema.model_dump(exclude_none=True, mode="json") if hasattr(schema, "model_dump") else dict(schema or {})
 
     def walk(s):
@@ -546,7 +546,7 @@ class OpenAILiveSession:
     # ── Receiving ─────────────────────────────────────────────────────────────
 
     async def receive(self) -> AsyncIterator[N]:
-        """One tutor turn, as google.genai's own receive()."""
+        """The messages of one tutor turn."""
         while True:
             message = await self.out.get()
             if isinstance(message, Exception):
@@ -839,8 +839,8 @@ async def connect(config: Any, rules: str = ""):
             await live.close()
 
 
-def open_live(client: Any, model: str, config: Any, token: Dict[str, Any]):
-    """The live session for one signed-in account, on the company that account may use. `token` is its verified Firebase token."""
-    if live_provider(token.get("uid"), token.get("email"), token.get("email_verified") is True) == "openai":
-        return connect(config, VOICE_RULES)
-    return client.aio.live.connect(model=model, config=config)
+def open_live(config: Any, token: Dict[str, Any]):
+    """The live session for one signed-in account. `token` is its verified Firebase token."""
+    if not live_allowed(token):
+        raise LearnerDataNotAllowed()
+    return connect(config, VOICE_RULES)

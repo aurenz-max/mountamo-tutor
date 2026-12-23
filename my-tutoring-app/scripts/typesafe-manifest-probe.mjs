@@ -10,7 +10,7 @@
  *   src/components/lumina/service/manifest/typesafe/selectPrimitives.ts
  * (shared with the TypeSafe Select dev panel via /api/lumina/typesafe-select).
  * This script loads it through the Vite module runner, runs it on one topic,
- * and — with --compare — runs the CURRENT Gemini curator on the same topic so
+ * and — with --compare — runs the CURRENT the model curator on the same topic so
  * the two selections sit side by side.
  *
  * Usage:
@@ -19,6 +19,7 @@
  *
  * Writes qa/typesafe/manifest-probe-<stamp>.json and .md.
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
@@ -42,7 +43,7 @@ const readEnv = (key) => {
 };
 process.env.TYPESAFE_API_KEY = readEnv('TYPESAFE_API_KEY');
 if (!process.env.TYPESAFE_API_KEY) { console.error('TYPESAFE_API_KEY missing (env or .env.local)'); process.exit(2); }
-if (COMPARE) process.env.GEMINI_API_KEY = readEnv('GEMINI_API_KEY');
+if (COMPARE) process.env.OPENAI_API_KEY = readEnv('OPENAI_API_KEY');
 
 const root = process.cwd();
 const server = await vite.createServer({
@@ -56,11 +57,11 @@ try {
 
   const result = await selectPrimitives({ topic: TOPIC, grade: GRADE, objectives: OBJECTIVES ?? undefined, k: K });
 
-  // ---- Optional: what does the CURRENT Gemini curator pick? -------------------
-  let gemini = null;
+  // ---- Optional: what does the CURRENT the model curator pick? -------------------
+  let curator = null;
   if (COMPARE) {
     const t0 = performance.now();
-    const { generateExhibitManifestStreaming } = await loader.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
+    const { generateExhibitManifestStreaming } = await loader.import('/src/components/lumina/service/manifest/curator-manifest.ts');
     const objectives = OBJECTIVES
       ? OBJECTIVES.map((text, i) => ({ id: `obj${i + 1}`, text, verb: 'understand', icon: 'book', grade: GRADE }))
       : undefined;
@@ -72,7 +73,7 @@ try {
     }
     if (manifest.finalAssessment) picks.push({ objectiveId: 'final', componentId: manifest.finalAssessment.componentId, targetEvalMode: null });
     const roleWinners = new Set(result.roles.map((r) => r.id));
-    gemini = {
+    curator = {
       ms: Math.round(performance.now() - t0),
       picks: picks.map((p) => ({
         ...p,
@@ -96,13 +97,13 @@ try {
   md.push(``, `## Verified shortlist`, ``, `| fit | id | skim rank | skim p | role | mode (of N) | mode conf |`, `|---|---|---|---|---|---|---|`);
   for (const s of result.shortlist) md.push(`| ${s.fit.toFixed(2)} | ${s.id} | ${s.skimRank ?? 'role'} | ${s.skimP.toFixed(3)} | ${s.role} | ${s.mode ?? '-'} (${s.modeCandidates}) | ${s.modeConfidence?.toFixed(2) ?? '-'} |`);
   md.push(``, `Overall skim top ${result.overall.length}: ${result.overall.map((r) => `${r.id} ${r.p.toFixed(3)}`).join(', ')}`);
-  if (gemini) {
-    md.push(``, `## Current Gemini curator on the same topic (${gemini.ms} ms)`, ``, `| objective | componentId | targetEvalMode | TypeSafe skim rank | TypeSafe role winner |`, `|---|---|---|---|---|`);
-    for (const p of gemini.picks) md.push(`| ${p.objectiveId} | ${p.componentId} | ${p.targetEvalMode ?? '-'} | ${p.typesafeRank ?? 'unranked'} | ${p.typesafeRole ?? '-'} |`);
+  if (curator) {
+    md.push(``, `## Current curator on the same topic (${curator.ms} ms)`, ``, `| objective | componentId | targetEvalMode | TypeSafe skim rank | TypeSafe role winner |`, `|---|---|---|---|---|`);
+    for (const p of curator.picks) md.push(`| ${p.objectiveId} | ${p.componentId} | ${p.targetEvalMode ?? '-'} | ${p.typesafeRank ?? 'unranked'} | ${p.typesafeRole ?? '-'} |`);
   }
   const text = md.join('\n');
   mkdirSync('qa/typesafe', { recursive: true });
-  writeFileSync(`qa/typesafe/manifest-probe-${stamp}.json`, JSON.stringify({ ...result, gemini }, null, 2));
+  writeFileSync(`qa/typesafe/manifest-probe-${stamp}.json`, JSON.stringify({ ...result, curator }, null, 2));
   writeFileSync(`qa/typesafe/manifest-probe-${stamp}.md`, text);
   console.log(text);
   console.log(`\nsaved qa/typesafe/manifest-probe-${stamp}.{json,md}`);

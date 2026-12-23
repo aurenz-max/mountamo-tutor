@@ -14,7 +14,7 @@ import {
 import { validateSlopeTriangleData } from './slopeTriangle.boss';
 
 const MODES = Object.keys(SLOPE_TRIANGLE_MISSES_BY_MODE) as SlopeTriangleMode[];
-/** The generator's slope pools and run bands (gemini-slope-triangle.ts), with the tier overlays as starting positions. */
+/** The generator's slope pools and run bands (generate-slope-triangle.ts), with the tier overlays as starting positions. */
 const POOLS: Record<SlopeTriangleMode, { pairs: Array<[number, number]>; runs: number[] }> = {
   identify_slope: { pairs: [[1, 1], [2, 1], [3, 1], [4, 1], [-1, 1], [-2, 1], [-3, 1], [1, 2], [-1, 2]], runs: [2, 3, 4] },
   calculate: { pairs: [[1, 2], [2, 3], [3, 4], [1, 3], [3, 2], [4, 3], [-1, 2], [-2, 3], [-1, 3], [-3, 4], [2, 1], [3, 1], [-2, 1], [-3, 1]],

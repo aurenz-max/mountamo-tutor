@@ -1,7 +1,7 @@
 # Contract: you-and-me
 
 - **Derived:** 2026-09-28 · evidence window: workspace rollout B3 + w1 payload + `YouAndMe.test.tsx` + git
-- **Component:** `primitives/visual-primitives/literacy/YouAndMe.tsx` (workspace only) + `youAndMe.card.ts` + `youAndMe.boss.ts` + `youAndMeDomain.ts` + `youAndMeSupport.ts` + `youAndMeLevers.ts` · **Generator:** `service/literacy/gemini-you-and-me.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`you-and-me`)
+- **Component:** `primitives/visual-primitives/literacy/YouAndMe.tsx` (workspace only) + `youAndMe.card.ts` + `youAndMe.boss.ts` + `youAndMeDomain.ts` + `youAndMeSupport.ts` + `youAndMeLevers.ts` · **Generator:** `service/literacy/generate-you-and-me.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`you-and-me`)
 - **Status:** ACTIVE (no open conflicts)
 
 Static derivation for the you-and-me slice of handoff 22 L4.

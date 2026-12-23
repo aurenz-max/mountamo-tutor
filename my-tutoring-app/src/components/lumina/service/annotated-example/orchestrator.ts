@@ -3,30 +3,30 @@
  *
  * Two-stage pipeline (mirrors the knowledge-check orchestrator):
  *
- *   STAGE 1 — PLAN. One Gemini Lite call frames a single worked-example
+ *   STAGE 1 — PLAN. One model call frames a single worked-example
  *   problem on a topic. It picks insetType and authors the *problem
  *   statement*, but it does NOT author the structured inset payload — the
- *   planning schema is intentionally light so Gemini Lite can produce valid
+ *   planning schema is intentionally light so the model can produce valid
  *   JSON reliably.
  *
  *   STAGE 2 — AUTHOR INSET. When the planned insetType is non-null, a
- *   per-type Gemini call with a *monomorphic* schema authors the inset
+ *   per-type AI call with a *monomorphic* schema authors the inset
  *   payload. Required fields are properly marked because each schema covers
  *   exactly one inset variant.
  *
  * Why two stages?
  *   A flat union schema (where `inset` could be any variant) can only mark
  *   `insetType` as required — every variant-specific field must be optional,
- *   so Gemini Lite frequently drops them and the slot falls back to plain
+ *   so the model frequently drops them and the slot falls back to plain
  *   text. The monomorphic per-type schema in `inset-helpers.ts` marks the
  *   right fields required for the chosen variant.
  */
 
-import { Type, Schema } from '@google/genai';
-import { ai } from '../geminiClient';
+import { Type, Schema } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import {
   isAuthorableInsetType,
-  getInsetGeminiSchema,
+  getInsetAISchema,
   buildInsetPromptGuidance,
   type AuthorableInsetType,
 } from './inset-helpers';
@@ -195,12 +195,12 @@ export async function authorInset(
   problemStatement: string,
   insetBrief: string,
 ): Promise<Inset | undefined> {
-  const schema = getInsetGeminiSchema(insetType);
+  const schema = getInsetAISchema(insetType);
   const prompt = buildInsetAuthorPrompt(insetType, topic, gradeLevel, problemStatement, insetBrief);
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
@@ -449,7 +449,7 @@ async function runPlanningStage(
   const prompt = buildPlanningPrompt(topic, gradeLevel, context, authoringContract, repair);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',

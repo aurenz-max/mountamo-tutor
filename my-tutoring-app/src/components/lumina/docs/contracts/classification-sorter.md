@@ -1,7 +1,7 @@
 # Contract: classification-sorter
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C14) for the workspace and lever requirements only. A full `/primitive-contract classification-sorter` derivation (consumers per curriculum skill, the K-2 reader-fit stage, the generator's band rules) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/biology/ClassificationSorter.tsx` · **Workspace:** `classificationSorterWorkspace.ts` · **Levers:** `classificationSorterLevers.ts` · **Card (facts the catalog reads):** `classificationSorter.card.ts` · **Boss (`tapBoss`; adapter, assignment and journey are built from it):** `classificationSorter.boss.ts` · **Generator:** `service/biology/gemini-classification-sorter.ts` · **Catalog:** `service/manifest/catalog/biology.ts` (`classification-sorter`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/biology/ClassificationSorter.tsx` · **Workspace:** `classificationSorterWorkspace.ts` · **Levers:** `classificationSorterLevers.ts` · **Card (facts the catalog reads):** `classificationSorter.card.ts` · **Boss (`tapBoss`; adapter, assignment and journey are built from it):** `classificationSorter.boss.ts` · **Generator:** `service/biology/generate-classification-sorter.ts` · **Catalog:** `service/manifest/catalog/biology.ts` (`classification-sorter`)
 
 ## Requirements
 

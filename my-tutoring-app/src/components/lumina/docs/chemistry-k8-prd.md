@@ -1340,7 +1340,7 @@ All 12 new primitives (10 new + 2 upgraded) are added to the existing `SCIENCE_C
 
 ### Generator Files
 
-New directory: `service/chemistry/` (extends existing `gemini-chemistry.ts`)
+New directory: `service/chemistry/` (extends existing `generate-chemistry.ts`)
 
 ---
 
@@ -1350,17 +1350,17 @@ New directory: `service/chemistry/` (extends existing `gemini-chemistry.ts`)
 
 | # | Primitive | Component File | Generator File |
 |---|-----------|---------------|---------------|
-| 1 | `matter-explorer` | `primitives/visual-primitives/chemistry/MatterExplorer.tsx` | `service/chemistry/gemini-matter-explorer.ts` |
-| 2 | `reaction-lab` | `primitives/visual-primitives/chemistry/ReactionLab.tsx` | `service/chemistry/gemini-reaction-lab.ts` |
-| 3 | `states-of-matter` | `primitives/visual-primitives/chemistry/StatesOfMatter.tsx` | `service/chemistry/gemini-states-of-matter.ts` |
-| 4 | `atom-builder` | `primitives/visual-primitives/chemistry/AtomBuilder.tsx` | `service/chemistry/gemini-atom-builder.ts` |
-| 5 | `molecule-constructor` | `primitives/visual-primitives/chemistry/MoleculeConstructor.tsx` | `service/chemistry/gemini-molecule-constructor.ts` |
-| 6 | `equation-balancer` | `primitives/visual-primitives/chemistry/EquationBalancer.tsx` | `service/chemistry/gemini-equation-balancer.ts` |
-| 7 | `energy-of-reactions` | `primitives/visual-primitives/chemistry/EnergyOfReactions.tsx` | `service/chemistry/gemini-energy-of-reactions.ts` |
-| 8 | `mixing-and-dissolving` | `primitives/visual-primitives/chemistry/MixingAndDissolving.tsx` | `service/chemistry/gemini-mixing-and-dissolving.ts` |
-| 9 | `ph-explorer` | `primitives/visual-primitives/chemistry/PHExplorer.tsx` | `service/chemistry/gemini-ph-explorer.ts` |
+| 1 | `matter-explorer` | `primitives/visual-primitives/chemistry/MatterExplorer.tsx` | `service/chemistry/generate-matter-explorer.ts` |
+| 2 | `reaction-lab` | `primitives/visual-primitives/chemistry/ReactionLab.tsx` | `service/chemistry/generate-reaction-lab.ts` |
+| 3 | `states-of-matter` | `primitives/visual-primitives/chemistry/StatesOfMatter.tsx` | `service/chemistry/generate-states-of-matter.ts` |
+| 4 | `atom-builder` | `primitives/visual-primitives/chemistry/AtomBuilder.tsx` | `service/chemistry/generate-atom-builder.ts` |
+| 5 | `molecule-constructor` | `primitives/visual-primitives/chemistry/MoleculeConstructor.tsx` | `service/chemistry/generate-molecule-constructor.ts` |
+| 6 | `equation-balancer` | `primitives/visual-primitives/chemistry/EquationBalancer.tsx` | `service/chemistry/generate-equation-balancer.ts` |
+| 7 | `energy-of-reactions` | `primitives/visual-primitives/chemistry/EnergyOfReactions.tsx` | `service/chemistry/generate-energy-of-reactions.ts` |
+| 8 | `mixing-and-dissolving` | `primitives/visual-primitives/chemistry/MixingAndDissolving.tsx` | `service/chemistry/generate-mixing-and-dissolving.ts` |
+| 9 | `ph-explorer` | `primitives/visual-primitives/chemistry/PHExplorer.tsx` | `service/chemistry/generate-ph-explorer.ts` |
 | 10 | `element-quest` | `primitives/visual-primitives/chemistry/ElementQuest.tsx` | `service/chemistry/gemini-element-quest.ts` |
-| 11 | `safety-lab` | `primitives/visual-primitives/chemistry/SafetyLab.tsx` | `service/chemistry/gemini-safety-lab.ts` |
+| 11 | `safety-lab` | `primitives/visual-primitives/chemistry/SafetyLab.tsx` | `service/chemistry/generate-safety-lab.ts` |
 
 ### Existing Files Modified
 

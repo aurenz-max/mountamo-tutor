@@ -4,7 +4,7 @@
  * This module registers all core content generators (curator-brief, concept-card-grid,
  * feature-exhibit, comparison-panel, etc.) with the ContentRegistry.
  *
- * Each generator imports from its DEDICATED service file, NOT from geminiService.ts.
+ * Each generator imports from its DEDICATED service file, NOT from lessonService.ts.
  * This is the key design pattern for reducing context window requirements.
  *
  * Import this file for side-effects to register the generators.
@@ -18,56 +18,56 @@ import type { ComponentId } from '../../../types';
 // ============================================================================
 // Core Narrative Component Imports (from dedicated service files)
 // ============================================================================
-import { generateIntroBriefing } from '../../curator-brief/gemini-curator-brief';
-import { generateConceptCards } from '../../concept-cards/gemini-concept-cards';
-import { generateFeatureExhibit } from '../../feature-exhibit/gemini-feature-exhibit';
-import { generateComparisonPanel } from '../../comparison-panel/gemini-comparison-panel';
-import { generateGenerativeTable } from '../../generative-table/gemini-generative-table';
+import { generateIntroBriefing } from '../../curator-brief/generate-curator-brief';
+import { generateConceptCards } from '../../concept-cards/generate-concept-cards';
+import { generateFeatureExhibit } from '../../feature-exhibit/generate-feature-exhibit';
+import { generateComparisonPanel } from '../../comparison-panel/generate-comparison-panel';
+import { generateGenerativeTable } from '../../generative-table/generate-generative-table';
 import { DRAWER_GENERATORS } from '../../drawers';
 
 
 // ============================================================================
 // Interactive Component Imports (from dedicated service files)
 // ============================================================================
-import { generateScaleSpectrum } from '../../scale-spectrum/gemini-scale-spectrum';
+import { generateScaleSpectrum } from '../../scale-spectrum/generate-scale-spectrum';
 import { generateWorkedExample } from '../../annotated-example/generate-worked-example';
-import { generateGraphBoard } from '../../graph-board/gemini-graph-board';
-import { generateFormulaCard } from '../../formula-card/gemini-formula-card';
+import { generateGraphBoard } from '../../graph-board/generate-graph-board';
+import { generateFormulaCard } from '../../formula-card/generate-formula-card';
 
 // ============================================================================
 // Media/Visual Component Imports (from dedicated service files)
 // NOTE: flashcard-deck, image-comparison, media-player are in mediaGenerators.ts
 // ============================================================================
-import { generateImagePanel } from '../../image-panel/gemini-image-panel';
+import { generateImagePanel } from '../../image-panel/generate-image-panel';
 
 // ============================================================================
 // Learning Tool Imports (from dedicated service files)
 // ============================================================================
-import { generateTakeHomeActivity } from '../../take-home-activity/gemini-take-home-activity';
-import { generateInteractivePassage } from '../../interactive-passage/gemini-interactive-passage';
-import { generateWordBuilder } from '../../word-builder/gemini-word-builder';
+import { generateTakeHomeActivity } from '../../take-home-activity/generate-take-home-activity';
+import { generateInteractivePassage } from '../../interactive-passage/generate-interactive-passage';
+import { generateWordBuilder } from '../../word-builder/generate-word-builder';
 
 // ============================================================================
 // Specialized Visual/Interactive Component Imports (from dedicated service files)
 // ============================================================================
-import { generateMathVisual } from '../../math-visual/gemini-math-visual';
-import { generateSentenceAnalyzer } from '../../sentence-analyzer/gemini-sentence-analyzer';
+import { generateMathVisual } from '../../math-visual/generate-math-visual';
+import { generateSentenceAnalyzer } from '../../sentence-analyzer/generate-sentence-analyzer';
 
 // ============================================================================
 // Assessment Component Imports (from dedicated service files)
 // ============================================================================
-import { generateKnowledgeCheck, type BloomsTier } from '../../knowledge-check/gemini-knowledge-check';
-import { generateFastFact } from '../../core/gemini-fast-fact';
-import { generateFactFile } from '../../core/gemini-fact-file';
-import { generateHowItWorks } from '../../core/gemini-how-it-works';
-import { generateTimelineExplorer } from '../../core/gemini-timeline-explorer';
-import { generateVocabularyExplorer } from '../../core/gemini-vocabulary-explorer';
-import { generateDigitalSkillsSim } from '../../core/gemini-digital-skills-sim';
+import { generateKnowledgeCheck, type BloomsTier } from '../../knowledge-check/generate-knowledge-check';
+import { generateFastFact } from '../../core/generate-fast-fact';
+import { generateFactFile } from '../../core/generate-fact-file';
+import { generateHowItWorks } from '../../core/generate-how-it-works';
+import { generateTimelineExplorer } from '../../core/generate-timeline-explorer';
+import { generateVocabularyExplorer } from '../../core/generate-vocabulary-explorer';
+import { generateDigitalSkillsSim } from '../../core/generate-digital-skills-sim';
 import { generateDeepDiveEntry } from '../../core/deep-dive-agent/generate-deep-dive';
 import { generateWonderWalk } from '../../core/wonder-walk/agent-wonder-walk';
 import { generatePracticeStudio } from '../../core/practice-studio/agent-practice-studio';
 import { generateAgentCanvas } from '../../core/agent-canvas/agent-canvas';
-import { generatePassageStudio } from '../../core/gemini-passage-studio';
+import { generatePassageStudio } from '../../core/generate-passage-studio';
 
 
 // ============================================================================
@@ -474,5 +474,5 @@ registerContextGenerator('passage-studio', async (ctx) => ({
 // ============================================================================
 // Migration status: 27 core components registered from dedicated service files
 // Math primitives (bar-model, number-line, etc.) moved to mathGenerators.ts
-// NO IMPORTS FROM geminiService.ts - all generators use dedicated files
+// NO IMPORTS FROM lessonService.ts - all generators use dedicated files
 // ============================================================================

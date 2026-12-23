@@ -10,7 +10,7 @@
  * ([[trust-intent-over-hardcoded-caps]]).
  *
  * These tests drive the REAL resolver through the REAL generator. Both the resolver and
- * the scene sub-generators call `gemini-flash-lite-latest`, so the mock dispatches on a
+ * the scene sub-generators call `fast`, so the mock dispatches on a
  * prompt SIGNATURE rather than a model id.
  *
  * Contract: `docs/contracts/spatial-scene.md` — R1 (band window) is the guarded
@@ -18,16 +18,16 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../geminiClient', () => ({
+vi.mock('../../aiClient', () => ({
   ai: { models: { generateContent: vi.fn() } },
 }));
 
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import {
   buildPerspectiveDescriptionChallenges,
   generateSpatialScene,
   perspectiveRelationHolds,
-} from '../gemini-spatial-scene';
+} from '../generate-spatial-scene';
 import {
   resolvePrepositionScope,
   composePositionWindow,

@@ -10,9 +10,9 @@
 import { registerContextGenerator } from '../contentRegistry';
 
 // Media Generator Imports
-import { generateMediaPlayer } from '../../media-player/gemini-media-player';
-import { generateFlashcardDeck } from '../../flashcard-deck/gemini-flashcard';
-import { generateImageComparison } from '../../image-comparison/gemini-image-comparison';
+import { generateMediaPlayer } from '../../media-player/generate-media-player';
+import { generateFlashcardDeck } from '../../flashcard-deck/generate-flashcard';
+import { generateImageComparison } from '../../image-comparison/generate-image-comparison';
 
 // ============================================================================
 // Media/Multimedia Primitives Registration

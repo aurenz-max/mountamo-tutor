@@ -64,7 +64,7 @@ from `backend`, with `--reverse` for the tutor-led → DI order. Its fixture com
 ### Full Ten Frame lesson
 
 Start queues one hidden `[LESSON_START]` intent after the real session-ready event.
-Gemini calls `request_activity(primitiveId=ten-frame, mode=...)`; the same generation
+AI calls `request_activity(primitiveId=ten-frame, mode=...)`; the same generation
 registry supplies the full component payload. Validation runs the actual DI item
 builder and rejects payloads whose challenges would be dropped. The first item's
 `challengeType` and `stimulus` ground the catalog scaffold.
@@ -113,7 +113,7 @@ word.” The full number-line generator and its guarded Next control remain avai
 
 ### Generated number line
 
-1. Gemini Live calls `request_activity(primitiveId, topic, intent, mode)` with
+1. Live voice calls `request_activity(primitiveId, topic, intent, mode)` with
    `NON_BLOCKING`. Only number-line and its five existing modes are allowed.
 2. The backend correlates the call ID and sends `activity_request` to the browser.
    It also returns a continuing `preparing` tool response with `WHEN_IDLE`, letting
@@ -139,7 +139,7 @@ in `qa/tutor-reports/live-activity-pause-fix-2026-09-16.md`.
 Newer requests supersede pending generation. Model cancellation, learner cancel,
 disconnect, and timeouts invalidate pending work. Aborting a fetch prevents a late
 mount; it does not guarantee cancellation of an already-started generator API call.
-On a Gemini connection restart, pending requests and tool streams are discarded.
+On an AI connection restart, pending requests and tool streams are discarded.
 The existing session resume mechanism retains conversation; a new activity request
 opens a new state stream. This first slice does not restore in-flight tool work.
 
@@ -176,7 +176,7 @@ Frontend: run Vitest on this directory, `NumberLine.jump-evidence.test.tsx`, and
 
 With both services running, from `backend` run
 `python tests/tutor_live/run_live_activity.py --runs 3`. It uses the existing test
-account, the real Gemini Live endpoint, and real primitive generation. It explicitly
+account, the real Live voice endpoint, and real primitive generation. It explicitly
 simulates the browser mount receipt; React tests separately exercise the mount and
 cancellation contract. The saved report must be read for tutor grounding, timing,
 and answer leakage. Browser microphone/audio quality still requires a human try.

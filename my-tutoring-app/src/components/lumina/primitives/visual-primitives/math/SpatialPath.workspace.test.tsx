@@ -17,7 +17,7 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../compo
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { validateSpatialPathData } from './spatialPath.boss';
 import { getComponentById } from '../../../service/manifest/catalog';
-import { selectSpatialPathChallenges } from '../../../service/math/gemini-spatial-path';
+import { selectSpatialPathChallenges } from '../../../service/math/generate-spatial-path';
 import type { SpatialPathData } from './SpatialPath';
 import { routeMiss } from './spatialPathWorkspace';
 

@@ -1,13 +1,13 @@
 ---
 name: tutor-test
 description: >-
-  Verify a primitive's tutoring scaffold reaches the Gemini Live tutor intact —
+  Verify a primitive's tutoring scaffold reaches the Live voice tutor intact —
   catalog block, {{key}} interpolation, and with --di the judged loop — driven
   headlessly. Use after wiring or editing a tutoring block, or when the tutor goes
   silent or off-script on one primitive.
 ---
 
-> **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
+> **Paid AI runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
 
 # Tutor Test — Verify the AI Tutoring Connection for a Primitive
 
@@ -26,12 +26,12 @@ Confirm that a primitive's tutoring scaffold actually reaches the AI tutor intac
 | Tier | What | Cost | Judged by |
 |------|------|------|-----------|
 | 1 — Static contract audit | orphan check, `{{var}}`/contextKey resolvability, sendText silent flags, directive tags, answer-leak lint | free, CI-able | code |
-| 2 — Prompt-assembly probe (`&probe=1`) | real generator output → assembled system-prompt preview, per-var resolution source | 1 Gemini generation | code + you |
-| 3 — Live journey harness | headless synthetic student drives the REAL backend WS + Gemini Live session through the primitive's natural interaction order; per-beat `ai_transcription` captured + code oracles | 1 generation + 1 Live session (~4 min) | code + you (read the transcript report) |
+| 2 — Prompt-assembly probe (`&probe=1`) | real generator output → assembled system-prompt preview, per-var resolution source | 1 AI generation | code + you |
+| 3 — Live journey harness | headless synthetic student drives the REAL backend WS + Live voice session through the primitive's natural interaction order; per-beat `ai_transcription` captured + code oracles | 1 generation + 1 Live session (~4 min) | code + you (read the transcript report) |
 | **3-DI — Judged-loop harness (`--di`)** | **the same session, driven as a DI loop: real cues from the primitive's own script module, answered WRONG on purpose then right, in TEXT** | 1 generation + 1 Live session (~6 min) | code + you (read the judgment matrix) |
-| 3b — Manual bench | edge behaviors the scripted journey doesn't cover; actual audio quality | Gemini Live session | human, in the Lumina Tutor Tester dev panel |
+| 3b — Manual bench | edge behaviors the scripted journey doesn't cover; actual audio quality | Live voice session | human, in the Lumina Tutor Tester dev panel |
 
-Tiers 1–2 are this skill's fast path. Tier 3 runs on demand for scaffolds that are new, materially changed, or Tier 1/2-green but "tutor feels off". Every Tier 3 run is a paid Gemini Live session: `backend/tests/tutor_live/LIVE_TESTING.md` sets how many a change needs (a finding confirmed 2 of 2 needs no third run).
+Tiers 1–2 are this skill's fast path. Tier 3 runs on demand for scaffolds that are new, materially changed, or Tier 1/2-green but "tutor feels off". Every Tier 3 run is a paid Live voice session: `backend/tests/tutor_live/LIVE_TESTING.md` sets how many a change needs (a finding confirmed 2 of 2 needs no third run).
 
 ### Tier 3-DI: the judged loop, headless
 
@@ -49,7 +49,7 @@ Report: `qa/tutor-reports/<id>-live-di-<wrong-kind>-<date>.md`; read the **judgm
 first (per item: was the wrong answer refused, was the right one affirmed), then the transcript.
 
 **No TTS, and that is the whole trick.** The student's answer goes back as a plain text turn,
-which reaches Gemini through the same `send_realtime_input` floor a spoken answer does
+which reaches the model through the same `send_realtime_input` floor a spoken answer does
 (`classify_cue` returns `"text"` for anything untagged, so it is not a cue and arms no mute
 window) and is judged under the identical contract. Synthesizing audio would make every
 finding a question about our synthesizer's diction instead of the judge's.
@@ -153,7 +153,7 @@ cd backend/tests/tutor_live && python run_tutor_live.py --component <id> --plumb
 cd backend/tests/tutor_live && python run_tutor_live.py --component <id> --runs 3
 ```
 
-**Run it with the backend venv's python** — `backend/venv/Scripts/python.exe run_tutor_live.py …` on Windows. A `judge:` beat imports `google.genai`, which the ambient conda/miniforge python does not have; the import runs AFTER every Live session is spent, so the wrong interpreter costs you the whole drive and writes no report (2026-09-03, cause-effect-chain).
+**Run it with the backend venv's python** — `backend/venv/Scripts/python.exe run_tutor_live.py …` on Windows. A `judge:` beat imports the backend's OpenAI client, whose packages the ambient conda/miniforge python may not have; the import runs AFTER every Live session is spent, so the wrong interpreter costs you the whole drive and writes no report (2026-09-03, cause-effect-chain).
 
 Needs backend :8000 + frontend :3000 running, and `content-pipeline/.env` Firebase test creds. The harness fetches real generated content + the raw tutoring block via `&probe=1&live=1`, authenticates on `/api/lumina-tutor` exactly like `LuminaAIContext`, replays the component's sendText `[TAG]` templates and `update_context` slider moves beat by beat, and judges the per-beat transcript with the code oracles below. Report: `qa/tutor-reports/<id>-live-<date>.md` with all runs' transcripts — always read it; oracles are tripwires, the transcript is the evidence.
 
@@ -185,7 +185,7 @@ The report's **style metrics** row (words/turn, ends-with-? rate, stacked-? rate
 **Triage by layer — every finding must name where the fix lives:**
 1. **CATALOG script** (`indirect-script`, `stacked-questions-script`, leak-in-scaffold): the scaffold text itself is bad — copy edit, caught free in Tier 1.
 2. **Backend system prompt** (`quiet-by-default-violation`, cadence/praise habits): cross-primitive model behavior — fix once in `lumina_tutor.py` prompt, benefits all 130 scaffolds.
-3. **Model improv** (`indirect-utterance`, `stale-state-utterance` on otherwise-clean scripts): what Gemini adds around a good script — prompt phrasing rules ("at most one question per turn", "praise the strategy, not the student").
+3. **Model improv** (`indirect-utterance`, `stale-state-utterance` on otherwise-clean scripts): what the model adds around a good script — prompt phrasing rules ("at most one question per turn", "praise the strategy, not the student").
 
 The harness knows exactly what script it fed each beat, so diff the utterance against the script before blaming the model: if the bad phrase is IN the script, it's layer 1.
 
@@ -196,7 +196,7 @@ Gotchas: sessions are nondeterministic — rerun before trusting a single-run fi
 ### Step 1: Curl the API
 
 ```bash
-# Full sweep (Tier 1 only, fast, no Gemini)
+# Full sweep (Tier 1 only, fast, no the model)
 curl -s "http://localhost:3000/api/lumina/tutor-test"
 
 # Single primitive
@@ -237,7 +237,7 @@ Read `probe.varResolution`:
 - `generator-only` — the value exists in generated content but the component never forwards it to `aiPrimitiveData`. Broken at runtime; fix in COMPONENT.
 - `unresolved` — no source anywhere. Fix the name in CATALOG.
 
-Then skim `probe.promptPreview` — this is (byte-faithfully) the scaffold section the backend will hand Gemini. Any literal `(not set)` is a break; `«runtime:key»` placeholders are fine (component-provided values the probe can't compute).
+Then skim `probe.promptPreview` — this is (byte-faithfully) the scaffold section the backend will hand the model. Any literal `(not set)` is a break; `«runtime:key»` placeholders are fine (component-provided values the probe can't compute).
 
 ### Step 4: Save report + tracker
 

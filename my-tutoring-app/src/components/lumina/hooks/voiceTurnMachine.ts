@@ -2,7 +2,7 @@
  * voiceTurnMachine — pure amplitude turn authority for open-mic Live sessions.
  *
  * Extracted from the DI bench (runs 3–4 tuned the constants; the 2026-07-19
- * probe run motivated the dual threshold). Under Gemini `manual_activity`,
+ * probe run motivated the dual threshold). Under the model `manual_activity`,
  * no learner turn exists unless the client opens one: this machine decides,
  * frame by frame, when a turn opens and closes. The consuming hook translates
  * its events into activityStart/activityEnd signals.
@@ -32,7 +32,7 @@
  * - A turn closes after `silenceCloseMs` below the hold floor. Turns with less
  *   than `minVoiceMs` of VOICED audio are flagged `belowMinVoice` — the activity
  *   brackets were already sent, but consumers should not anchor attempts on them.
- * - Deferred commit (2026-11-15). Gemini cancels the tutor's sentence the moment
+ * - Deferred commit (2026-11-15). The model cancels the tutor's sentence the moment
  *   it receives activityStart, so a one-frame noise over the echo bar (a cough,
  *   a chair) used to cut her off. While the tutor is audible a turn is now
  *   PENDING until `bargeInCommitMs` of frames at or above the opening bar have
@@ -49,7 +49,7 @@
  * occupying N frames measures (N−1) × period, and a one-frame blip measures 0.
  * Against a 120 ms `minVoiceMs` that silently demanded THREE frames (~256 ms) of
  * speech, so single-word answers were rejected as blips while their activityEnd
- * had already gone to Gemini — the judge ruled on turns the client then refused
+ * had already gone to the model — the judge ruled on turns the client then refused
  * to own (DI sitting 2026-07-26: "five" and "four" measured 89 ms and 81 ms).
  * `voicedMs` adds the closing frame back and is what the gate now reads;
  * `durationMs` is left as the raw inter-edge span it always was.

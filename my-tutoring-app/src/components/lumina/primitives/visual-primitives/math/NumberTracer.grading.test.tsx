@@ -10,6 +10,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 vi.mock('../../../components/PhaseSummaryPanel', () => ({ default: () => <div>summary</div> }));
 
+import { setHelpOff } from '../../../utils/helpAvailability';
 import React from 'react';
 import { act, cleanup, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -114,4 +115,19 @@ it('NT-7: a sequence item never paints a guide for its hidden answer, even with 
   const trace = mount([item({ type: 'trace', digit: 1, supportTier: 'easy', showGhostDigit: true, showStartDot: true, showStrokeArrows: true })]);
   expect(guideCalls(screenCanvas(trace))).toBeGreaterThan(0);
   trace.close();
+});
+
+it('with checks switched off, a written numeral is left unscored, neither right nor wrong', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ code: 'learner_data_not_allowed' }), { status: 403 })));
+  const h = mount([item({ type: 'write', digit: 0, showArrows: false })]);
+  const canvas = screenCanvas(h);
+  await act(async () => { fireEvent.mouseDown(canvas, { clientX: 20, clientY: 20 }); });
+  for (let x = 21; x < 400; x += 10) await act(async () => { fireEvent.mouseMove(canvas, { clientX: x, clientY: 20 }); });
+  await act(async () => { fireEvent.mouseUp(canvas); });
+  await check(h);
+  expect(h.view.getByText(/You can go on/)).toBeTruthy();
+  expect(last(h)).toBeFalsy();
+  expect(h.state().task!.evidence.attemptNumber).toBe(0);
+  setHelpOff({ checks: false });
+  h.close();
 });

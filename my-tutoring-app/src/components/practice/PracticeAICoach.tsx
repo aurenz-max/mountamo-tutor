@@ -250,7 +250,7 @@ const PracticeAICoach = React.forwardRef<{ sendSubmissionResult: (result: any) =
             break;
 
           case 'answer_feedback':
-            // Handle real-time spoken answer validation from Gemini Live
+            // Handle real-time spoken answer validation from Live voice
             handleAnswerFeedback(data.payload);
             break;
 

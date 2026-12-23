@@ -181,7 +181,7 @@ The same L1 state the profile displays is what selects the next problem: the
 learner model selects (above), lifecycle P(correct) gate checks record mastery
 (pure IRT — no hand-tuned urgency formulas), and the generation-context endpoint
 (`POST /api/student-profile/generation-context`) folds ability + lifecycle
-into the STUDENT PROFILE block Gemini sees when generating content. A
+into the STUDENT PROFILE block the model sees when generating content. A
 submission literally changes what the student sees next.
 
 How lessons get launched is governed by three rules (the Lesson Entry
@@ -347,7 +347,7 @@ Before building ANY next-activity/recommendation feature, read this list.
   imported by `daily_activities.py` (old service, not `planning_service.py`)
   and `parent_portal.py`; dies when those migrate.
 - `GET .../recommendations` (BigQuery, `analytics.py`) — consumed only by
-  legacy `/gemini` `/tutoring` `/practice` SyllabusSelectors via
+  legacy `/ai` `/tutoring` `/practice` SyllabusSelectors via
   `api.ts getAdvancedRecommendations`; dies with those routes.
 - `ProblemRecommender` (`app/services/recommender.py`) — injected only into
   deprecated `POST /problems/generate` (which legacy pages still call).
@@ -355,7 +355,7 @@ Before building ANY next-activity/recommendation feature, read this list.
   page (`VelocityMetricsCard`).
 - `/briefing` page (WebSocket daily briefing) and `/daily-learning/[subskillId]`
   stub — URL-only, no nav path from Lumina, no Lumina launch.
-- Legacy launcher stacks `/gemini` `/tutoring` `/practice` — parallel
+- Legacy launcher stacks `/ai` `/tutoring` `/practice` — parallel
   pre-Lumina engines; no path from the Lumina app reaches them. Deletion is
   its own future slice.
 

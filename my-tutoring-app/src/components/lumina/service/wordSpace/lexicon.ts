@@ -2,7 +2,7 @@
  * The word library (service/wordSpace): every word a K-2 literacy item may use, with its sounds.
  *
  * WHY THIS EXISTS (2026-10-13 lab, `qa/word-space-lab/2026-10-13/FINDINGS.md`). A literacy generator that
- * asks Gemini for "an easy beginning-sound word" gets the same few words at every tier, and a scope like
+ * asks the model for "an easy beginning-sound word" gets the same few words at every tier, and a scope like
  * "s a t i p n" cannot be held by prompt: the model reaches for words that use those LETTERS but other
  * SOUNDS (is = s/z/, pain = ai). Here every word carries its phonemes (CMU Pronouncing Dictionary) and how
  * its letters map to them, so code can say exactly which words a scope allows and how hard an item is.

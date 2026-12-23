@@ -24,7 +24,7 @@ const splitHundreds = (n: number) => [Math.floor(n / 100) * 100, Math.floor((n %
 const item = (id: string, f1: number[], f2: number[]): AreaModelChallenge =>
   ({ id, factor1Parts: f1, factor2Parts: f2, showPartialProducts: false, showDimensions: true, algebraicMode: false, highlightCell: null });
 
-// Shaped like the generator's operand builders (`gemini-area-model.ts`).
+// Shaped like the generator's operand builders (`generate-area-model.ts`).
 const GENERATED: Record<AreaModelChallengeType, AreaModelChallenge[]> = { build_model: [], find_area: [], multiply: [], perimeter: [], factor: [] };
 for (let a = 3; a <= 9; a++) for (let b = 11; b <= 25; b++) GENERATED.build_model.push(item(`b${a}-${b}`, [a], split(b)));
 for (let a = 11; a <= 49; a += 3) for (let b = 11; b <= 49; b += 4) if (a % 10 && b % 10) {

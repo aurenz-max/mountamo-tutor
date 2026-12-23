@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+vi.mock('../../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 
 import { fillPlan, planProblems } from './studioPlan';
 import { STUDIO_PLANS } from './plans';

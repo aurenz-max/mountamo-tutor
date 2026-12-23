@@ -26,7 +26,7 @@ This framework provides a **schema-driven, three-tier evaluation pipeline** for 
 └──────────────┬──────────────────────────────────┬───────────┘
                │                                   │
         ┌──────▼──────┐                    ┌──────▼──────┐
-        │   Backend   │                    │   Gemini    │
+        │   Backend   │                    │   the model    │
         │  API Client │                    │  AI Judge   │
         └──────┬──────┘                    └─────────────┘
                │
@@ -61,8 +61,8 @@ Edit `.env`:
 BACKEND_URL=http://localhost:8000
 AUTH_TOKEN=your_auth_token_here  # Optional, if your backend requires auth
 
-# Gemini API Configuration
-GEMINI_API_KEY=your_gemini_api_key_here
+# AI API Configuration
+OPENAI_API_KEY=your_openai_api_key_here
 
 # Evaluation Settings
 DEFAULT_MODEL=flash  # Options: flash, flash-lite
@@ -111,10 +111,10 @@ python content_ops.py test-generation --subject reading --max-tests 20 --skip-ll
 ### Model Selection
 
 ```bash
-# High-quality evaluation (Gemini 1.5 Flash)
+# High-quality evaluation (the model 1.5 Flash)
 python content_ops.py test-generation --subject math --max-tests 10 --model flash
 
-# Fast, cost-effective evaluation (Gemini Flash Lite)
+# Fast, cost-effective evaluation (the model)
 python content_ops.py test-generation --subject math --max-tests 50 --model flash-lite
 
 # Heuristic-only (no LLM cost)
@@ -222,7 +222,7 @@ Issues:
 
 ## Cost Estimation
 
-### Gemini Pricing (as of 2024)
+### The model Pricing (as of 2024)
 - **Flash Lite:** ~$0.0015 per 1000 problems (batch mode)
 - **Flash:** ~$0.003 per 1000 problems (batch mode)
 - **Flash (real-time):** ~$0.006 per 1000 problems
@@ -346,11 +346,11 @@ If your backend requires authentication, ensure `AUTH_TOKEN` is set in `.env`:
 AUTH_TOKEN=your_firebase_jwt_or_api_key
 ```
 
-### Gemini API Errors
+### AI API Errors
 ```bash
 # Verify API key is set
-echo $GEMINI_API_KEY  # Linux/Mac
-echo %GEMINI_API_KEY%  # Windows
+echo $OPENAI_API_KEY  # Linux/Mac
+echo %OPENAI_API_KEY%  # Windows
 
 # Test with a small batch first
 python content_ops.py test-generation --subject math --max-tests 2 --model flash
@@ -423,7 +423,7 @@ content-pipeline/
 │   ├── rubrics.py              # Pydantic models for evaluation data
 │   ├── structural_validator.py # ⭐ Tier 1: Schema-driven validation (V2)
 │   ├── heuristics_validator.py # ⭐ Tier 2: Readability + visual coherence (V2)
-│   └── llm_judge.py            # Tier 3: Gemini-based evaluation
+│   └── llm_judge.py            # Tier 3: the model-based evaluation
 ├── content_ops.py              # Main CLI entry point
 ├── api_client.py               # Backend API communication
 ├── reports/                    # Generated CSV reports (gitignored)

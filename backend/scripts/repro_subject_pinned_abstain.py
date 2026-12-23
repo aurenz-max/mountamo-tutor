@@ -25,7 +25,7 @@ logging.basicConfig(level=logging.WARNING, format="%(levelname)s:%(name)s:%(mess
 from dotenv import load_dotenv
 load_dotenv()
 
-from app.dependencies import get_curriculum_service, get_gemini_generate_service
+from app.dependencies import get_curriculum_service, get_ai_generate_service
 from app.services.curriculum_mapping_service import CurriculumMappingService
 
 # Domain-bound math primitives. 'expect' is what a correct system should do.
@@ -64,8 +64,8 @@ Rules:
 
 async def main():
     curriculum_service = await get_curriculum_service()
-    gemini_service = get_gemini_generate_service()
-    svc = CurriculumMappingService(curriculum_service, gemini_service)
+    ai_service = get_ai_generate_service()
+    svc = CurriculumMappingService(curriculum_service, ai_service)
 
     # Pinned, single-subject, deduped summary (the dup bug can't bite a 1-elem list).
     math_summary = await svc._build_curriculum_summary([PINNED_SUBJECT])
@@ -77,7 +77,7 @@ async def main():
     for case in CASES:
         prompt = build_prompt(case["topic"], case["grade"], case["primitive"], math_summary)
         for i in range(1, RUNS + 1):
-            raw = await gemini_service.generate_response(prompt, clean_json=True)
+            raw = await ai_service.generate_response(prompt, clean_json=True)
             try:
                 d = json.loads(raw)
             except json.JSONDecodeError:
@@ -92,7 +92,7 @@ async def main():
             else:
                 results.append((case, i, "NO_FIELD", json.dumps(d)[:90]))
 
-    # Clean summary block (printed last, after all the Gemini stdout noise).
+    # Clean summary block (printed last, after all the AI stdout noise).
     print("\n\nRESULT::" + "=" * 64)
     last = None
     for case, i, verdict, detail in results:

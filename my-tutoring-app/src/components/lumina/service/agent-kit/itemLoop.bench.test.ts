@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const generateContent = vi.hoisted(() => vi.fn());
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent } } }));
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent } } }));
 // The review settings decide the calls; whether Chromium exists on this host does not.
 vi.mock('node:fs', async importOriginal => ({ ...(await importOriginal<typeof import('node:fs')>()), existsSync: () => false }));
 

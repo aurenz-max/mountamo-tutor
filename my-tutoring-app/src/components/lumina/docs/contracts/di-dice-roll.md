@@ -1,7 +1,7 @@
 # Contract: di-dice-roll
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-09-02 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiDiceRoll.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diDiceRollWorkspace.ts`, `diDiceRollLevers.ts`, `diDiceRollScript.ts` · **Generator:** `service/direct-instruction/gemini-di-dice-roll.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-dice-roll'`)
+- **Component:** `primitives/visual-primitives/direct-instruction/DiDiceRoll.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diDiceRollWorkspace.ts`, `diDiceRollLevers.ts`, `diDiceRollScript.ts` · **Generator:** `service/direct-instruction/generate-di-dice-roll.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-dice-roll'`)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)
@@ -35,7 +35,7 @@
 ### R5 — Tier shapes the roll, not the mode · OBSERVED
 - **Property:** count_pips unchanged by tier; non-tie compare gap 3/2/1; sum keeps its total while the count-on path lengthens.
 - **Evidence:** `qa/eval-reports/di-dice-roll-structural-difficulty-2026-09-03.md`.
-- **Probe:** `gemini-di-dice-roll.test.ts`.
+- **Probe:** `generate-di-dice-roll.test.ts`.
 
 ### R6 — Roll feel · OBSERVED
 - **Property:** answerable from the tap; tap once, four ticks, one snap; a rolled die cannot be rolled again.

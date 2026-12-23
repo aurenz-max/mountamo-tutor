@@ -484,7 +484,7 @@ const PracticeStudioTesterInner: React.FC<{ onBack: () => void }> = ({ onBack })
               {isGenerating ? 'Writing, looking, revising… (1-3 min)' : 'Generate session'}
             </button>
             <p className="text-[11px] text-slate-400">Model (author and solver): <code className="text-cyan-200">{debugOf(shown).model?.served ?? KIT_MODEL}</code>{debugOf(shown).model?.served ? ` (requested as ${KIT_MODEL})` : ''}</p>
-            <p className="text-[10px] text-slate-500">Paid: $0.02-0.06 for a first draft with no review, up to $0.30 with solver and difficulty notes. Spend: <code>node scripts/gemini-spend.mjs</code></p>
+            <p className="text-[10px] text-slate-500">Paid: $0.02-0.06 for a first draft with no review, up to $0.30 with solver and difficulty notes. Spend: <code>node scripts/ai-spend.mjs</code></p>
             <fieldset className="space-y-1 rounded-lg border border-slate-700 p-2 text-xs text-slate-300">
               <legend className="px-1 font-semibold text-slate-400">Compare settings side by side</legend>
               {REVIEW_VARIANTS.map(v => (

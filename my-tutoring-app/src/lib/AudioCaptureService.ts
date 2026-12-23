@@ -171,7 +171,7 @@ class AudioCaptureService {
             // Convert to base64
             const base64Data = this.convertToBase64(pcmData);
     
-            // Format to match Gemini API requirements
+            // Format to match AI API requirements
             const message = {
                 type: "audio",
                 mime_type: "audio/pcm;rate=16000",

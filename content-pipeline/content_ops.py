@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 from api_client import BackendAPIClient
 from evaluation.structural_validator import StructuralValidator
 from evaluation.heuristics_validator import HeuristicValidator
-from evaluation.llm_judge import GeminiJudge
+from evaluation.llm_judge import AIJudge
 from evaluation.rubrics import EvaluationReport
 
 # Load environment variables
@@ -56,7 +56,7 @@ def test_generation(
     subskill_id: Optional[str] = typer.Option(None, help="Specific subskill ID to test"),
     grade: Optional[str] = typer.Option(None, help="Filter by grade level (e.g., 'K', '1')"),
     max_tests: int = typer.Option(10, help="Maximum number of problems to test"),
-    model: str = typer.Option("flash", help="Gemini model to use: 'flash' or 'flash-lite'"),
+    model: str = typer.Option("flash", help="AI model to use: 'flash' or 'flash-lite'"),
     skip_llm: bool = typer.Option(False, help="Skip LLM evaluation (Tier 3) for faster testing"),
     output_dir: Path = typer.Option(Path("reports"), help="Output directory for reports"),
     backend_url: Optional[str] = typer.Option(None, help="Backend API URL"),
@@ -130,7 +130,7 @@ async def _run_test_generation(
     api_client = BackendAPIClient(base_url=backend_url)
     structural_validator = StructuralValidator()
     heuristic_validator = HeuristicValidator()
-    llm_judge = GeminiJudge(model=model) if not skip_llm else None
+    llm_judge = AIJudge(model=model) if not skip_llm else None
 
     # Check backend health
     if not await api_client.health_check():
@@ -226,7 +226,7 @@ async def _evaluate_single_node(
     api_client: BackendAPIClient,
     structural_validator: StructuralValidator,
     heuristic_validator: HeuristicValidator,
-    llm_judge: Optional[GeminiJudge]
+    llm_judge: Optional[AIJudge]
 ) -> List[EvaluationReport]:
     """
     Evaluate a single curriculum node through all three tiers.

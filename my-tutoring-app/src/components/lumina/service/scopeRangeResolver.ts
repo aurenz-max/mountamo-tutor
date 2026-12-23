@@ -5,11 +5,11 @@
  * ---------------
  * `buildScopePromptSection` (scopeContext.ts) binds intent for generators where the
  * LLM authors the student-facing values (CLASS-1). But many generators pick their
- * values in CODE — from a per-mode range table or pool — to avoid Gemini's structured-
+ * values in CODE — from a per-mode range table or pool — to avoid the model's structured-
  * output mode-collapse (CLASS-3: array-grid dims, circle radius, factor-tree roots, …).
  * For those, a prompt block changes nothing: the code never sees the intent's scope.
  *
- * This is the generalized form of gemini-number-line's `resolveTopicNumberRange`: one
+ * This is the generalized form of generate-number-line's `resolveTopicNumberRange`: one
  * tiny schema-constrained flash-lite call that turns the pedagogical scope's topic +
  * intent + objective into the `{min,max}` the code-owned band-picker needs.
  *
@@ -22,8 +22,8 @@
  *   the caller's existing grade-band default stays in place → no regression.
  */
 
-import { Type, Schema } from "@google/genai";
-import { ai } from "./geminiClient";
+import { Type, Schema } from "./aiProvider/aiTypes";
+import { ai } from "./aiClient";
 import type { PedagogicalScope } from "./scopeContext";
 
 const rangeSchema: Schema = {
@@ -72,7 +72,7 @@ Return the integer range for ${quantity} the student actually works with in THIS
 - The grade CEILING for ${quantity} is ${ceiling.min}..${ceiling.max} — NEVER return a max above ${ceiling.max} or a min below ${ceiling.min}.
 - If the topic/intent/objective give no narrower bound, return the ceiling ${ceiling.min}..${ceiling.max} unchanged.`;
     const result = await ai.models.generateContent({
-      model: "gemini-flash-lite-latest",
+      model: "fast",
       contents: prompt,
       config: { temperature: 0, responseMimeType: "application/json", responseSchema: rangeSchema },
     });
