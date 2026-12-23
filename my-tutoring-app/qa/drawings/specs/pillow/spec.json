@@ -1,0 +1,20 @@
+{
+ "id": "pillow",
+ "words": [
+  "pillow"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a soft pale blue pillow",
+ "about": "You rest your head on it in bed.",
+ "shows": [
+  "bedtime",
+  "home",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you rest your head on it in bed",
+  "stand_in": ""
+ }
+}

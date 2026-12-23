@@ -1,0 +1,23 @@
+{
+ "id": "couch",
+ "words": [
+  "couch",
+  "sofa"
+ ],
+ "emoji": [
+  "🛋️"
+ ],
+ "kind": "furniture",
+ "subject": "a green couch with two cushions",
+ "about": "A long soft seat for more than one person.",
+ "shows": [
+  "home",
+  "furniture",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it is a long soft seat for the whole family",
+  "stand_in": "🛋️"
+ }
+}

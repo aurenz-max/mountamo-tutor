@@ -1,0 +1,25 @@
+{
+ "id": "lock",
+ "words": [
+  "lock",
+  "padlock"
+ ],
+ "emoji": [
+  "🔒"
+ ],
+ "kind": "object",
+ "subject": "a brass padlock",
+ "about": "It keeps a door or box shut until you use the key.",
+ "shows": [
+  "home",
+  "keys",
+  "letter L",
+  "short o",
+  "rhymes with sock"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you need a key to open it",
+  "stand_in": "🔒"
+ }
+}

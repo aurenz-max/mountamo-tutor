@@ -1,0 +1,23 @@
+{
+ "id": "glasses",
+ "words": [
+  "glasses",
+  "eyeglasses"
+ ],
+ "emoji": [
+  "👓"
+ ],
+ "kind": "clothes",
+ "subject": "a pair of blue glasses with clear lenses",
+ "about": "They help people see clearly.",
+ "shows": [
+  "clothes",
+  "seeing",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear them on your nose to see better",
+  "stand_in": "👓"
+ }
+}

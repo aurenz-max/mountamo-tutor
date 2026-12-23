@@ -471,6 +471,49 @@
    "named": "Bat"
   },
   {
+   "id": "beans-drawing",
+   "words": [
+    "beans",
+    "kidney beans"
+   ],
+   "emoji": [
+    "🫘"
+   ],
+   "subject": "a white bowl full of red kidney beans",
+   "lesson": {
+    "category": "food",
+    "clue": "they are small smooth seeds that grow in a pod",
+    "stand_in": "🫘"
+   },
+   "about": "Small seeds from a pod that you cook and eat.",
+   "kind": "food",
+   "shows": [
+    "vegetables",
+    "food",
+    "red",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "beans",
+    "bowl",
+    "rim"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e2ce546f26db5293.svg",
+     "width": 648,
+     "height": 411
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/beans"
+   },
+   "named": "Kidney beans"
+  },
+  {
    "id": "bed-drawing",
    "words": [
     "bed"
@@ -617,6 +660,45 @@
    "named": "Hanging bell"
   },
   {
+   "id": "bib-drawing",
+   "words": [
+    "bib"
+   ],
+   "emoji": [],
+   "subject": "a yellow baby bib with a blue edge",
+   "lesson": {
+    "category": "clothes",
+    "clue": "a baby wears it at dinner to keep clean",
+    "stand_in": ""
+   },
+   "about": "A baby wears it to keep clean at meals.",
+   "kind": "clothes",
+   "shows": [
+    "clothes",
+    "babies",
+    "letter B",
+    "short i"
+   ],
+   "parts": [
+    "cloth",
+    "edge",
+    "duck",
+    "stud"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0f8a3fdf94b2d619.svg",
+     "width": 543,
+     "height": 716
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bib"
+   },
+   "named": "Baby bib"
+  },
+  {
    "id": "bike-drawing",
    "words": [
     "bike"
@@ -709,6 +791,48 @@
     "spec": "my-tutoring-app/qa/drawings/specs/bin"
    },
    "named": "Recycling bin"
+  },
+  {
+   "id": "block-drawing",
+   "words": [
+    "block",
+    "toy block",
+    "alphabet block"
+   ],
+   "emoji": [
+    "🧱"
+   ],
+   "subject": "a wooden toy block with letters on it",
+   "lesson": {
+    "category": "toys",
+    "clue": "you stack lots of them to build a tower",
+    "stand_in": "🧱"
+   },
+   "about": "You stack them to build a tower.",
+   "kind": "toy",
+   "shows": [
+    "toys",
+    "cube",
+    "building",
+    "letter B",
+    "rhymes with sock"
+   ],
+   "parts": [
+    "shadow",
+    "block"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a2a3ab80beb68d77.svg",
+     "width": 743,
+     "height": 679
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/block"
+   },
+   "named": "Alphabet block"
   },
   {
    "id": "blueberries-drawing",
@@ -879,6 +1003,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/boot"
    },
    "named": "Rubber rain boot"
+  },
+  {
+   "id": "bow-drawing",
+   "words": [
+    "bow"
+   ],
+   "emoji": [
+    "🎀"
+   ],
+   "subject": "a big red bow",
+   "lesson": {
+    "category": "things",
+    "clue": "it has two loops and you tie it on a present",
+    "stand_in": "🎀"
+   },
+   "about": "A ribbon tied with two loops.",
+   "kind": "object",
+   "shows": [
+    "gifts",
+    "clothes",
+    "letter B"
+   ],
+   "parts": [
+    "tails",
+    "loops",
+    "knot"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0c54789dc7a91915.svg",
+     "width": 757,
+     "height": 559
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bow"
+   },
+   "named": "Decorative ribbon bow"
   },
   {
    "id": "bowl-drawing",
@@ -1279,6 +1442,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/bun"
    },
    "named": "Sesame hamburger bun"
+  },
+  {
+   "id": "butter-drawing",
+   "words": [
+    "butter"
+   ],
+   "emoji": [
+    "🧈"
+   ],
+   "subject": "a block of yellow butter on a dish, with slices cut",
+   "lesson": {
+    "category": "food",
+    "clue": "it is yellow and you spread it on toast",
+    "stand_in": "🧈"
+   },
+   "about": "Made from cream. You spread it on bread.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "dish",
+    "butter"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "43feccb8b9b31c1b.svg",
+     "width": 1072,
+     "height": 419
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/butter"
+   },
+   "named": "Butter dish"
   },
   {
    "id": "cactus-drawing",
@@ -2262,6 +2463,51 @@
    "named": "Corn on the cob"
   },
   {
+   "id": "couch-drawing",
+   "words": [
+    "couch",
+    "sofa"
+   ],
+   "emoji": [
+    "🛋️"
+   ],
+   "subject": "a green couch with two cushions",
+   "lesson": {
+    "category": "home",
+    "clue": "it is a long soft seat for the whole family",
+    "stand_in": "🛋️"
+   },
+   "about": "A long soft seat for more than one person.",
+   "kind": "furniture",
+   "shows": [
+    "home",
+    "furniture",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "legs",
+    "back",
+    "backs",
+    "base",
+    "arms",
+    "seats",
+    "cushions"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b1c84f753dcc00fc.svg",
+     "width": 1007,
+     "height": 519
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/couch"
+   },
+   "named": "Two-seat sofa"
+  },
+  {
    "id": "cow-drawing",
    "words": [
     "cow"
@@ -2445,6 +2691,48 @@
    "named": "Transparent cube"
   },
   {
+   "id": "cucumber-drawing",
+   "words": [
+    "cucumber"
+   ],
+   "emoji": [
+    "🥒"
+   ],
+   "subject": "a green cucumber with slices cut from it",
+   "lesson": {
+    "category": "food",
+    "clue": "it is long and green and crunchy in a salad",
+    "stand_in": "🥒"
+   },
+   "about": "A long, cool, crunchy vegetable.",
+   "kind": "food",
+   "shows": [
+    "vegetables",
+    "food",
+    "green",
+    "cylinder",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "cucumber",
+    "body",
+    "slices"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4b197ceaf5cb7c46.svg",
+     "width": 1061,
+     "height": 528
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cucumber"
+   },
+   "named": "Cucumber"
+  },
+  {
    "id": "cup-drawing",
    "words": [
     "cup",
@@ -2566,6 +2854,48 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cylinder"
    },
    "named": "Glass cylinder"
+  },
+  {
+   "id": "dice-drawing",
+   "words": [
+    "dice",
+    "die"
+   ],
+   "emoji": [
+    "🎲"
+   ],
+   "subject": "two red dice with white spots",
+   "lesson": {
+    "category": "toys",
+    "clue": "you roll them in a game and count the spots",
+    "stand_in": "🎲"
+   },
+   "about": "Cubes with one to six spots. You roll them in games.",
+   "kind": "toy",
+   "shows": [
+    "toys",
+    "numbers",
+    "counting",
+    "cube",
+    "letter D",
+    "silent e"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "db0d772fc0a62135.svg",
+     "width": 807,
+     "height": 582
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/dice"
+   },
+   "named": "Dice"
   },
   {
    "id": "dish-drawing",
@@ -3433,6 +3763,45 @@
    "named": "Flashlight"
   },
   {
+   "id": "fork-drawing",
+   "words": [
+    "fork"
+   ],
+   "emoji": [
+    "🍴"
+   ],
+   "subject": "one steel fork",
+   "lesson": {
+    "category": "kitchen thing",
+    "clue": "you pick up your food with its points",
+    "stand_in": "🍴"
+   },
+   "about": "You pick up food with it.",
+   "kind": "object",
+   "shows": [
+    "kitchen",
+    "eating",
+    "letter F"
+   ],
+   "parts": [
+    "shadow",
+    "points",
+    "fork"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "72db4fffae2495e5.svg",
+     "width": 1019,
+     "height": 508
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fork"
+   },
+   "named": "Fork"
+  },
+  {
    "id": "fox-drawing",
    "words": [
     "fox",
@@ -3681,6 +4050,47 @@
    "named": "Wrapped present"
   },
   {
+   "id": "glasses-drawing",
+   "words": [
+    "glasses",
+    "eyeglasses"
+   ],
+   "emoji": [
+    "👓"
+   ],
+   "subject": "a pair of blue glasses with clear lenses",
+   "lesson": {
+    "category": "clothes",
+    "clue": "you wear them on your nose to see better",
+    "stand_in": "👓"
+   },
+   "about": "They help people see clearly.",
+   "kind": "clothes",
+   "shows": [
+    "clothes",
+    "seeing",
+    "letter G"
+   ],
+   "parts": [
+    "shadow",
+    "arms",
+    "lenses",
+    "frame"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "937567c0ddd27928.svg",
+     "width": 872,
+     "height": 407
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/glasses"
+   },
+   "named": "Eyeglasses"
+  },
+  {
    "id": "glove-drawing",
    "words": [
     "glove",
@@ -3855,6 +4265,50 @@
     "spec": "my-tutoring-app/qa/drawings/specs/guitar"
    },
    "named": "Acoustic guitar"
+  },
+  {
+   "id": "ham-drawing",
+   "words": [
+    "ham"
+   ],
+   "emoji": [
+    "🍖"
+   ],
+   "subject": "a baked ham with a slice cut",
+   "lesson": {
+    "category": "food",
+    "clue": "it is pink meat you put in a sandwich",
+    "stand_in": "🍖"
+   },
+   "about": "Meat that you can put in a sandwich.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "letter H",
+    "short a",
+    "rhymes with jam"
+   ],
+   "parts": [
+    "shadow",
+    "bone",
+    "dish",
+    "ham",
+    "cuts",
+    "face",
+    "slice"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8e4663e4bb000501.svg",
+     "width": 1011,
+     "height": 556
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ham"
+   },
+   "named": "Netted ham"
   },
   {
    "id": "hammer-drawing",
@@ -4079,6 +4533,48 @@
     "spec": "my-tutoring-app/qa/drawings/specs/honey"
    },
    "named": "Honey jar"
+  },
+  {
+   "id": "hook-drawing",
+   "words": [
+    "hook",
+    "metal hook"
+   ],
+   "emoji": [
+    "🪝"
+   ],
+   "subject": "a steel hook hanging from a ring",
+   "lesson": {
+    "category": "things",
+    "clue": "it is bent at the end so you can hang things on it",
+    "stand_in": "🪝"
+   },
+   "about": "You hang things on its curved end.",
+   "kind": "object",
+   "shows": [
+    "tools",
+    "home",
+    "letter H",
+    "rhymes with book"
+   ],
+   "parts": [
+    "ring",
+    "eye",
+    "hook",
+    "collar"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d70fd3916d07e141.svg",
+     "width": 430,
+     "height": 794
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hook"
+   },
+   "named": "Lifting hook"
   },
   {
    "id": "horse-drawing",
@@ -4878,6 +5374,91 @@
    "named": "Lemon"
   },
   {
+   "id": "lid-drawing",
+   "words": [
+    "lid",
+    "pot lid"
+   ],
+   "emoji": [],
+   "subject": "a round glass pot lid with a black knob",
+   "lesson": {
+    "category": "home",
+    "clue": "it covers the top of a pot",
+    "stand_in": ""
+   },
+   "about": "It covers the top of a pot.",
+   "kind": "object",
+   "shows": [
+    "kitchen",
+    "home",
+    "letter L",
+    "short i"
+   ],
+   "parts": [
+    "shadow",
+    "glass",
+    "edge",
+    "shine",
+    "knob",
+    "vent"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "88e20c78142f91fd.svg",
+     "width": 741,
+     "height": 456
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lid"
+   },
+   "named": "Glass pot lid"
+  },
+  {
+   "id": "lock-drawing",
+   "words": [
+    "lock",
+    "padlock"
+   ],
+   "emoji": [
+    "🔒"
+   ],
+   "subject": "a brass padlock",
+   "lesson": {
+    "category": "things",
+    "clue": "you need a key to open it",
+    "stand_in": "🔒"
+   },
+   "about": "It keeps a door or box shut until you use the key.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "keys",
+    "letter L",
+    "short o",
+    "rhymes with sock"
+   ],
+   "parts": [
+    "shadow",
+    "shackle",
+    "body",
+    "plate"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "66009ed6fc09f3d9.svg",
+     "width": 586,
+     "height": 638
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lock"
+   },
+   "named": "Padlock"
+  },
+  {
    "id": "locomotive-drawing",
    "words": [
     "locomotive",
@@ -5011,6 +5592,46 @@
     "spec": "my-tutoring-app/qa/drawings/specs/lollipop"
    },
    "named": "Swirl lollipop"
+  },
+  {
+   "id": "magnet-drawing",
+   "words": [
+    "magnet",
+    "horseshoe magnet"
+   ],
+   "emoji": [
+    "🧲"
+   ],
+   "subject": "a red magnet shaped like a horseshoe, with paper clips stuck to it",
+   "lesson": {
+    "category": "science",
+    "clue": "it pulls paper clips and sticks to the fridge",
+    "stand_in": "🧲"
+   },
+   "about": "It pulls on things made of iron and steel.",
+   "kind": "object",
+   "shows": [
+    "science",
+    "push and pull",
+    "metal",
+    "letter M"
+   ],
+   "parts": [
+    "magnet",
+    "clips"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8adbb3660d8eb08a.svg",
+     "width": 517,
+     "height": 879
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/magnet"
+   },
+   "named": "Horseshoe magnet"
   },
   {
    "id": "magnifying-glass-drawing",
@@ -5579,6 +6200,50 @@
    "named": "Butterfly net"
   },
   {
+   "id": "nut-drawing",
+   "words": [
+    "nut",
+    "hex nut"
+   ],
+   "emoji": [
+    "🔩"
+   ],
+   "subject": "a steel nut with six sides",
+   "lesson": {
+    "category": "tools",
+    "clue": "it has six sides and screws on to a bolt",
+    "stand_in": "🔩"
+   },
+   "about": "It screws on to a bolt to hold things together.",
+   "kind": "object",
+   "shows": [
+    "tools",
+    "fixing things",
+    "hexagon",
+    "letter N",
+    "short u",
+    "rhymes with cut"
+   ],
+   "parts": [
+    "shadow",
+    "sides",
+    "top",
+    "hole"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b726841330f5769b.svg",
+     "width": 768,
+     "height": 567
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/nut"
+   },
+   "named": "Hex nut"
+  },
+  {
    "id": "orange-drawing",
    "words": [
     "orange"
@@ -5713,6 +6378,89 @@
    }
   },
   {
+   "id": "pancakes-drawing",
+   "words": [
+    "pancakes",
+    "pancake"
+   ],
+   "emoji": [
+    "🥞"
+   ],
+   "subject": "a stack of pancakes with syrup and butter",
+   "lesson": {
+    "category": "food",
+    "clue": "they are flat and round and you pour syrup on them",
+    "stand_in": "🥞"
+   },
+   "about": "Flat round cakes cooked in a pan.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "circle",
+    "counting",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "plate",
+    "pancakes",
+    "syrup",
+    "butter"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "429d1fbea7f34be2.svg",
+     "width": 870,
+     "height": 532
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pancakes"
+   },
+   "named": "Pancake stack"
+  },
+  {
+   "id": "peach-drawing",
+   "words": [
+    "peach"
+   ],
+   "emoji": [
+    "🍑"
+   ],
+   "subject": "a ripe peach beside a cut half",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a sweet fruit with soft fuzzy skin",
+    "stand_in": "🍑"
+   },
+   "about": "A soft, sweet fruit with fuzzy skin.",
+   "kind": "food",
+   "shows": [
+    "fruit",
+    "food",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "peach",
+    "half",
+    "leaf"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a971b181be9e1477.svg",
+     "width": 860,
+     "height": 610
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/peach"
+   },
+   "named": "Peach"
+  },
+  {
    "id": "peanut-drawing",
    "words": [
     "peanut"
@@ -5793,6 +6541,49 @@
     "spec": "my-tutoring-app/qa/drawings/specs/pear"
    },
    "named": "Pear"
+  },
+  {
+   "id": "peas-drawing",
+   "words": [
+    "peas",
+    "pea pod"
+   ],
+   "emoji": [
+    "🫛"
+   ],
+   "subject": "an open green pod with six peas",
+   "lesson": {
+    "category": "food",
+    "clue": "they are small and round and green",
+    "stand_in": "🫛"
+   },
+   "about": "Small round green vegetables that grow in a pod.",
+   "kind": "food",
+   "shows": [
+    "vegetables",
+    "food",
+    "green",
+    "counting",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "pod",
+    "peas",
+    "stalk"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "aeb546759f54276d.svg",
+     "width": 1358,
+     "height": 464
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/peas"
+   },
+   "named": "Pea pod"
   },
   {
    "id": "pen-drawing",
@@ -6021,6 +6812,43 @@
    "named": "Pig"
   },
   {
+   "id": "pillow-drawing",
+   "words": [
+    "pillow"
+   ],
+   "emoji": [],
+   "subject": "a soft pale blue pillow",
+   "lesson": {
+    "category": "home",
+    "clue": "you rest your head on it in bed",
+    "stand_in": ""
+   },
+   "about": "You rest your head on it in bed.",
+   "kind": "object",
+   "shows": [
+    "bedtime",
+    "home",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "pillow",
+    "seam"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "73c92e5936a36890.svg",
+     "width": 929,
+     "height": 457
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pillow"
+   },
+   "named": "Bed pillow"
+  },
+  {
    "id": "pin-drawing",
    "words": [
     "pin",
@@ -6107,6 +6935,47 @@
    "named": "Pizza slice"
   },
   {
+   "id": "plum-drawing",
+   "words": [
+    "plum"
+   ],
+   "emoji": [],
+   "subject": "one purple plum beside a cut half",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a sweet purple fruit with a stone inside",
+    "stand_in": ""
+   },
+   "about": "A sweet juicy fruit with a stone inside.",
+   "kind": "food",
+   "shows": [
+    "fruit",
+    "food",
+    "purple",
+    "letter P",
+    "short u"
+   ],
+   "parts": [
+    "shadow",
+    "plum",
+    "half",
+    "stalk",
+    "leaf"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6456ffd192978ed5.svg",
+     "width": 914,
+     "height": 668
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/plum"
+   },
+   "named": "Plum"
+  },
+  {
    "id": "popcorn-drawing",
    "words": [
     "popcorn"
@@ -6191,6 +7060,46 @@
     "spec": "my-tutoring-app/qa/drawings/specs/pot"
    },
    "named": "Stockpot"
+  },
+  {
+   "id": "potato-drawing",
+   "words": [
+    "potato"
+   ],
+   "emoji": [
+    "🥔"
+   ],
+   "subject": "one brown potato beside a cut half",
+   "lesson": {
+    "category": "food",
+    "clue": "it grows under the ground and makes chips",
+    "stand_in": "🥔"
+   },
+   "about": "A vegetable that grows under the ground.",
+   "kind": "food",
+   "shows": [
+    "vegetables",
+    "food",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "potato",
+    "eyes",
+    "half"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b47820e4c400e9c8.svg",
+     "width": 941,
+     "height": 470
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/potato"
+   },
+   "named": "Potato"
   },
   {
    "id": "pumpkin-drawing",
@@ -6988,6 +7897,46 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sandwich"
    }
+  },
+  {
+   "id": "saw-drawing",
+   "words": [
+    "saw",
+    "hand saw"
+   ],
+   "emoji": [
+    "🪚"
+   ],
+   "subject": "a saw with a wooden handle",
+   "lesson": {
+    "category": "tools",
+    "clue": "its sharp teeth cut through wood",
+    "stand_in": "🪚"
+   },
+   "about": "A tool with sharp teeth for cutting wood. Only for grown-ups.",
+   "kind": "object",
+   "shows": [
+    "tools",
+    "letter S",
+    "push and pull"
+   ],
+   "parts": [
+    "blade",
+    "handle",
+    "bolts"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6d85a80c43868f15.svg",
+     "width": 977,
+     "height": 474
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/saw"
+   },
+   "named": "Hand saw"
   },
   {
    "id": "scarf-drawing",
@@ -8063,6 +9012,50 @@
    "named": "Sunglasses"
   },
   {
+   "id": "tag-drawing",
+   "words": [
+    "tag",
+    "price tag",
+    "label"
+   ],
+   "emoji": [
+    "🏷️"
+   ],
+   "subject": "a yellow tag on a loop of string",
+   "lesson": {
+    "category": "things",
+    "clue": "it is a small card tied on with string",
+    "stand_in": "🏷️"
+   },
+   "about": "A small label tied to something.",
+   "kind": "object",
+   "shows": [
+    "shopping",
+    "letter T",
+    "short a",
+    "rhymes with bag"
+   ],
+   "parts": [
+    "string",
+    "card",
+    "mark",
+    "ring",
+    "knot"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "eb916304478b6e0a.svg",
+     "width": 685,
+     "height": 644
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tag"
+   },
+   "named": "Gift tag"
+  },
+  {
    "id": "taxi-drawing",
    "words": [
     "taxi",
@@ -8248,6 +9241,47 @@
    "named": "A-frame camping tent"
   },
   {
+   "id": "tie-drawing",
+   "words": [
+    "tie",
+    "necktie"
+   ],
+   "emoji": [
+    "👔"
+   ],
+   "subject": "a blue and red striped tie on a white shirt collar",
+   "lesson": {
+    "category": "clothes",
+    "clue": "you knot it around your neck",
+    "stand_in": "👔"
+   },
+   "about": "People wear it around the neck.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "letter T",
+    "rhymes with pie"
+   ],
+   "parts": [
+    "collar",
+    "thin",
+    "wide",
+    "knot"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7672ae3fe484fb56.svg",
+     "width": 301,
+     "height": 691
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tie"
+   },
+   "named": "Necktie"
+  },
+  {
    "id": "tomato-drawing",
    "words": [
     "tomato"
@@ -8413,6 +9447,56 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/toothbrush"
    }
+  },
+  {
+   "id": "top-drawing",
+   "words": [
+    "top",
+    "spinning top"
+   ],
+   "emoji": [
+    "🪀"
+   ],
+   "subject": "a wooden spinning top with bright stripes",
+   "lesson": {
+    "category": "toys",
+    "clue": "it is a toy that spins round and round on its point",
+    "stand_in": "🪀"
+   },
+   "about": "A toy that balances on its point while it spins.",
+   "kind": "toy",
+   "shows": [
+    "toys",
+    "spinning",
+    "letter T",
+    "short o",
+    "rhymes with mop"
+   ],
+   "parts": [
+    "shadow",
+    "point",
+    "top",
+    "stem",
+    "stars"
+   ],
+   "moves": "it spins",
+   "forms": {
+    "drawing": {
+     "file": "60ed96db3d895ff0.svg",
+     "width": 550,
+     "height": 488
+    },
+    "moving": {
+     "file": "030f6c3c8266089a.svg",
+     "width": 589,
+     "height": 506
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/top"
+   },
+   "named": "Spinning top"
   },
   {
    "id": "tractor-drawing",
@@ -9163,6 +10247,45 @@
    "named": "Wheel loader"
   },
   {
+   "id": "wig-drawing",
+   "words": [
+    "wig"
+   ],
+   "emoji": [],
+   "subject": "a long pink wig on a white stand",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it is hair that you can put on and take off",
+    "stand_in": ""
+   },
+   "about": "Hair that you can put on and take off.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "dress up",
+    "letter W",
+    "short i"
+   ],
+   "parts": [
+    "back",
+    "stand",
+    "fringe",
+    "sides"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "bca728aeb57f48c5.svg",
+     "width": 387,
+     "height": 533
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wig"
+   },
+   "named": null
+  },
+  {
    "id": "wrench-drawing",
    "words": [
     "wrench",
@@ -9289,6 +10412,52 @@
     "spec": "my-tutoring-app/qa/drawings/specs/yo-yo"
    },
    "named": "Yo-yo"
+  },
+  {
+   "id": "zip-drawing",
+   "words": [
+    "zip",
+    "zipper"
+   ],
+   "emoji": [],
+   "subject": "a blue zip, half open",
+   "lesson": {
+    "category": "clothes",
+    "clue": "you pull it up to close your coat",
+    "stand_in": ""
+   },
+   "about": "Two rows of teeth that join when you pull it up.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "up and down",
+    "letter Z",
+    "short i",
+    "rhymes with lip"
+   ],
+   "parts": [
+    "cloth",
+    "teeth",
+    "slider"
+   ],
+   "moves": "its slider goes up and down",
+   "forms": {
+    "drawing": {
+     "file": "df7e8f9ec50893fa.svg",
+     "width": 364,
+     "height": 724
+    },
+    "moving": {
+     "file": "cca07cb322e5dc3c.svg",
+     "width": 446,
+     "height": 724
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/zip"
+   },
+   "named": "Zipper"
   }
  ]
 }

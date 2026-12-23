@@ -1,0 +1,22 @@
+{
+ "id": "peach",
+ "words": [
+  "peach"
+ ],
+ "emoji": [
+  "🍑"
+ ],
+ "kind": "food",
+ "subject": "a ripe peach beside a cut half",
+ "about": "A soft, sweet fruit with fuzzy skin.",
+ "shows": [
+  "fruit",
+  "food",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a sweet fruit with soft fuzzy skin",
+  "stand_in": "🍑"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "lid",
+ "words": [
+  "lid",
+  "pot lid"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a round glass pot lid with a black knob",
+ "about": "It covers the top of a pot.",
+ "shows": [
+  "kitchen",
+  "home",
+  "letter L",
+  "short i"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it covers the top of a pot",
+  "stand_in": ""
+ }
+}

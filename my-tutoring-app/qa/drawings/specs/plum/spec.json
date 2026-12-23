@@ -1,0 +1,22 @@
+{
+ "id": "plum",
+ "words": [
+  "plum"
+ ],
+ "emoji": [],
+ "kind": "food",
+ "subject": "one purple plum beside a cut half",
+ "about": "A sweet juicy fruit with a stone inside.",
+ "shows": [
+  "fruit",
+  "food",
+  "purple",
+  "letter P",
+  "short u"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a sweet purple fruit with a stone inside",
+  "stand_in": ""
+ }
+}

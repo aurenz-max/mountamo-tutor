@@ -1,0 +1,24 @@
+{
+ "id": "hook",
+ "words": [
+  "hook",
+  "metal hook"
+ ],
+ "emoji": [
+  "🪝"
+ ],
+ "kind": "object",
+ "subject": "a steel hook hanging from a ring",
+ "about": "You hang things on its curved end.",
+ "shows": [
+  "tools",
+  "home",
+  "letter H",
+  "rhymes with book"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is bent at the end so you can hang things on it",
+  "stand_in": "🪝"
+ }
+}
