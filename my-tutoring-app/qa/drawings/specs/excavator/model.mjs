@@ -16,8 +16,8 @@ const dig = (t) => ({
 export const motion = { seconds: 11, frames: 66, turn: 14, build: (t) => { const m = build({ ...dig(t), load: false }); dug(m, t); return m; } };
 
 /** `boom`, `stick` and `bucket` are the angles of the three arms, in degrees from level. */
-export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load = true, m = new Model() } = {}) {
-  for (const z of [-1.19, 1.19]) track(m, z, travel);
+export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load = true, shoes = 46, m = new Model() } = {}) {
+  for (const z of [-1.19, 1.19]) track(m, z, travel, shoes);
   carBody(m);
   house(m);
   cab(m);
@@ -25,9 +25,9 @@ export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load 
   return m;
 }
 
-function track(m, zc, travel) {
+function track(m, zc, travel, count) {
   const half = 1.72, yc = 0.47;
-  trackShoes(m, { half, r: 0.4, yc, zc, w: 0.3, count: 46, travel });
+  trackShoes(m, { half, r: 0.4, yc, zc, w: 0.3, count, travel });
   m.part('undercarriage', () => {
     const z0 = zc - 0.2, z1 = zc + 0.2;
     m.ext({ pts: round([[-1.34, 0.24], [1.3, 0.24], [1.34, 0.42], [1.16, 0.66], [-1.16, 0.66], [-1.34, 0.46]], 0.05), from: z0, to: z1, bevel: 0.03, mat: M.frame, over: 'roller' });
