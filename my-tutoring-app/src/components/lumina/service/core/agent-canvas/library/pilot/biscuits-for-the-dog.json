@@ -9,15 +9,15 @@
   "action": [
    "count"
   ],
-  "mechanism": "put in that many, then say that is all",
-  "summary": "Count out a set to 5: the child puts exactly two to five biscuits in a dog's bowl to match a picture card, dots or a said number, stops, and rings a bell to feed the dog (dogs, pets and feeding animals)."
+  "mechanism": "count out a set, then mend it",
+  "summary": "Count out a set to 5 and mend it: the child puts two to five biscuits in a dog's bowl to match a picture, dots or a said number, pushes the bowl to the dog, and adds what is missing or puts back what is left over (dogs, pets and feeding animals)."
  },
  "request": {
   "topic": "Feeding a dog: count out biscuits",
   "grade": "preschool (age 4)",
-  "objective": "Count out a set of 2 to 5: put exactly that many biscuits in the bowl, then say that is all by ringing the bell."
+  "objective": "Count out a set of 2 to 5, decide it is finished, and put it right when it is not: add the ones that are missing, or put back the ones too many."
  },
- "source": "function Display({ params, lumina }) {\n  // Preschool, age 4. A living dog (the kit's Live3D, qa/drawings/living/canvas/dog-dinner.mjs) waits by its bowl. The\n  // child puts biscuits in the bowl, drags or taps one to take it back, and rings the bell when that is all. Then the\n  // dog eats every biscuit in the bowl. A number that is not the one asked for is eaten too, and the bowl starts again.\n  // params.want: biscuits asked for (1-5). params.card: 'biscuits', 'dots' or 'none' (what the card shows).\n  // params.place: 'row' or 'scatter' (how the card lays them out). params.start: biscuits in the bowl already.\n  const ALL = 6, want = Math.max(1, Math.min(5, Number(params.want) || 2));\n  const card = ['biscuits', 'dots', 'none'].includes(params.card) ? params.card : 'biscuits', scatter = params.place === 'scatter';\n  const began = Math.max(0, Math.min(ALL, Number(params.start) || 0));\n  const W = 680, H = 440, FIRST = 2100, EACH = 1250, LAST = 1200; // ms: getting to the bowl, each biscuit, the last mouthful\n\n  const fresh = () => Array.from({ length: ALL }, (_, i) => ({ id: i, place: i < began ? 'bowl' : 'mat', slot: i < began ? i : i }));\n  const [items, setItems] = useState(fresh);\n  const [held, setHeld] = useState(null);        // { id, finger, x, y, x0, y0 }\n  const [phase, setPhase] = useState('fill');    // fill, eat (after the bell), fed (all eaten)\n  const [given, setGiven] = useState(0);         // how many were in the bowl when the bell rang\n  const [servings, setServings] = useState([]);  // how many it ate each time before\n  const [spots, setSpots] = useState(null);\n  const [flat, setFlat] = useState(false);       // no live 3D on this device: everything is drawn flat\n  const dog = useRef(null), svgRef = useRef(null), clock = useRef([]);\n  const inBowl = items.filter(i => i.place === 'bowl').length, eaten = items.filter(i => i.place === 'gone').length;\n\n  const FLAT = { bowl: { x: 0.28, y: 0.69 }, bell: { x: 0.84, y: 0.7 }, mat: [0, 1, 2, 3, 4, 5].map(k => ({ x: 0.45 + (k % 3) * 0.12, y: 0.82 + (k > 2 ? 0.1 : 0) })), inBowl: [[-9, -1], [9, -1], [0, -6], [-5, 5.5], [5, 5.5], [0, 0]].map(([x, y]) => ({ x: 0.28 + x / 100, y: 0.69 + y / 100 })) };\n  const S = spots || FLAT;\n\n  useEffect(() => () => clock.current.forEach(clearTimeout), []);\n  useEffect(() => {\n    if (dog.current) dog.current.set(items.map(i => (held && held.id === i.id && held.moved ? { ...i, place: 'held', x: held.x / W, y: held.y / H } : i)));\n  }, [items, held, spots]);\n\n  useEffect(() => {\n    lumina.goal(phase === 'fed' && given === want);\n    lumina.scene({\n      ...(card === 'none' ? {} : { card: `a picture of ${want} ${card === 'dots' ? 'dots' : 'biscuits'}` }),\n      biscuitsInTheBowl: inBowl, biscuitsOnTheMat: items.filter(i => i.place === 'mat').length,\n      bell: phase === 'fill' ? 'not rung yet' : 'rung', dog: phase === 'eat' ? 'eating what was in the bowl' : phase === 'fed' ? 'ate everything in the bowl' : 'waiting by the bowl',\n      ...(phase === 'fill' ? {} : { biscuitsTheDogWasGiven: given }), ...(servings.length ? { servingsBefore: servings.join(', then ') } : {}), ...(began ? { biscuitsInTheBowlAtTheStart: began } : {}),\n    });\n  }, [items, phase, given, servings]);\n\n  // The first free place, so nothing lands on another biscuit.\n  const free = (list, place, id) => { for (let k = 0; k < ALL; k++) if (!list.some(i => i.id !== id && i.place === place && i.slot === k)) return k; return 0; };\n  const move = (id, place) => setItems(list => list.map(i => (i.id === id && i.place !== place ? { ...i, place, slot: free(list, place, id) } : i)));\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => {\n    if (phase !== 'fill' || held) return;\n    e.preventDefault(); if (dog.current) dog.current.wake();\n    svgRef.current.setPointerCapture(e.pointerId);\n    const p = point(e); setHeld({ id, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, moved: false });\n  };\n  const drag = e => { if (!held || e.pointerId !== held.finger) return; const p = point(e); setHeld(h => (h ? { ...h, x: p.x, y: p.y, moved: h.moved || Math.abs(p.x - h.x0) + Math.abs(p.y - h.y0) > 12 } : null)); };\n  const drop = e => {\n    if (!held || e.pointerId !== held.finger) return;\n    const p = point(e), item = items.find(i => i.id === held.id), far = Math.abs(p.x - held.x0) + Math.abs(p.y - held.y0) > 12;\n    setHeld(null);\n    // A tap sends a biscuit across; a drag lands in the bowl or anywhere near the bowl and the dog, and else on the mat.\n    const b = { x: S.bowl.x * W, y: S.bowl.y * H }, near = ((p.x - b.x) / 145) ** 2 + ((p.y - b.y) / (p.y < b.y ? 230 : 62)) ** 2 < 1;\n    const to = far ? (near ? 'bowl' : 'mat') : item.place === 'bowl' ? 'mat' : 'bowl';\n    if (to !== item.place) playSound('pop');\n    move(item.id, to);\n  };\n\n  const ring = () => {\n    if (phase !== 'fill' || held) return;\n    playNote('G5', { voice: 'bell' });\n    const line = items.filter(i => i.place === 'bowl').sort((p, q) => q.slot - p.slot).map(i => i.id), n = line.length;\n    if (dog.current) { dog.current.wake(); dog.current.ring(n > 0); }\n    if (!n) return;\n    setGiven(n); setPhase('eat');\n    const later = (ms, f) => clock.current.push(setTimeout(f, ms));\n    line.forEach((id, k) => later(FIRST + k * EACH, () => {\n      if (dog.current) dog.current.bite(); else playSound('munch');\n      setItems(list => list.map(i => (i.id === id ? { ...i, place: 'gone' } : i)));\n    }));\n    later(FIRST + (n - 1) * EACH + LAST, () => {\n      if (dog.current) dog.current.done();\n      setPhase('fed');\n      if (n === want) return;\n      lumina.event('wrong-try', `gave the dog ${n}`);\n      later(1700, () => { setServings(s => [...s, n].slice(-3)); setItems(fresh()); setPhase('fill'); });\n    });\n  };\n\n  const px = p => ({ x: p.x * W, y: p.y * H });\n  const bone = (x, y, k, turn) => <g transform={`translate(${x} ${y}) rotate(${turn || 0}) scale(${k})`}>\n    {[['#7c4a1c', 2.5], ['#d08f4a', 0]].map(([c, dy]) => <g key={c} fill={c} transform={`translate(0 ${dy})`}><rect x=\"-17\" y=\"-6\" width=\"34\" height=\"12\" />{[[-17, -6], [-17, 6], [17, -6], [17, 6]].map(([cx, cy]) => <circle key={cx + ',' + cy} cx={cx} cy={cy} r=\"7.4\" />)}</g>)}\n  </g>;\n  const CX = 566, CY = 74, marks = scatter\n    ? [[[0, 0]], [[-36, -16], [32, 16]], [[-46, 14], [0, -20], [46, 12]], [[-54, -18], [18, -22], [-20, 20], [52, 14]], [[-56, -20], [4, -24], [56, -12], [-30, 20], [30, 22]]][want - 1]\n    : want < 4 ? Array.from({ length: want }, (_, i) => [(i - (want - 1) / 2) * 56, 0]) : Array.from({ length: want }, (_, i) => [((i % 3) - 1) * 54 + (i > 2 ? (6 - want) * 27 : 0), i < 3 ? -20 : 20]);\n  const target = i => px(i.place === 'bowl' ? S.inBowl[i.slot] : S.mat[i.slot]);\n\n  return (\n    <Panel>\n      <Live3D thing=\"dog-dinner\" w={W} h={H} onReady={h => { dog.current = h; setSpots(h.spots()); }} onFail={() => setFlat(true)}>\n        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={drag} onPointerUp={drop} onPointerCancel={() => setHeld(null)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'none', pointerEvents: 'none' }}>\n          {flat && <g>\n            <Buddy kind=\"dog\" x={350} y={262} size={1.3} mood=\"happy\" act={phase === 'eat' ? 'eat' : undefined} actKey={eaten} />\n            <ellipse cx={FLAT.bowl.x * W} cy={FLAT.bowl.y * H} rx=\"104\" ry=\"44\" fill=\"#2f8fd8\" stroke=\"#1d5f9c\" strokeWidth=\"5\" />\n            <rect x=\"262\" y=\"334\" width=\"248\" height=\"96\" rx=\"8\" fill=\"#b93a3a\" />\n            <path d=\"M 531 322 a 40 40 0 0 1 80 0 z M 526 322 h 90 v 9 h -90 z\" fill=\"#d99a2b\" /><circle cx=\"571\" cy=\"277\" r=\"8\" fill=\"#f0bf5a\" />\n          </g>}\n          {card !== 'none' && <g id=\"card\">\n            <rect x={CX - 94} y={CY - 52} width=\"188\" height=\"104\" rx=\"20\" fill=\"#1d4ed8\" fillOpacity=\"0.35\" stroke=\"#93c5fd\" strokeOpacity=\"0.75\" strokeWidth=\"2\" />\n            {marks.map(([x, y], i) => (card === 'dots' ? <circle key={i} cx={CX + x} cy={CY + y} r=\"15\" fill=\"#e0f2fe\" /> : <g key={i}>{bone(CX + x, CY + y, 0.95, -14)}</g>))}\n          </g>}\n          <g id=\"bowl\"><ellipse cx={S.bowl.x * W} cy={S.bowl.y * H} rx=\"96\" ry=\"44\" fill=\"transparent\" /></g>\n          <g id=\"bell\" onClick={ring} style={{ cursor: 'pointer', pointerEvents: 'auto' }}>\n            <rect x={S.bell.x * W - 48} y={S.bell.y * H - 42} width=\"96\" height=\"84\" fill=\"transparent\" />\n            {phase === 'fill' && inBowl > 0 && <ellipse cx={S.bell.x * W} cy={S.bell.y * H + 16} rx=\"54\" ry=\"24\" fill=\"none\" stroke=\"#67e8f9\" strokeWidth=\"4\"><animate attributeName=\"opacity\" values=\"0;.9;0\" dur=\"1.8s\" repeatCount=\"indefinite\" /></ellipse>}\n          </g>\n          {items.filter(i => i.place !== 'gone').map(i => { const mine = held && held.id === i.id && held.moved, p = mine ? held : target(i); return (\n            <g key={i.id} id={'biscuit-' + i.id} onPointerDown={e => grab(i.id, e)} style={{ cursor: 'grab', pointerEvents: phase === 'fill' ? 'auto' : 'none', touchAction: 'none' }}>\n              <ellipse cx={p.x} cy={p.y} rx={i.place === 'bowl' ? 33 : 40} ry=\"33\" fill=\"transparent\" />{/* finger-sized: they may overlap, one biscuit is as good as another */}{flat && bone(p.x, p.y, 0.95, -14)}\n            </g>); })}\n        </svg>\n      </Live3D>\n    </Panel>\n  );\n}\n",
+ "source": "function Display({ params, lumina }) {\n  // Preschool, age 4. A dog waits in a kitchen (the kit's Live3D, qa/drawings/living/canvas/dog-kitchen.mjs). The child puts\n  // biscuits in the bowl, takes one back with a tap or a drag, and slides the bowl to the dog when that is all. The dog eats\n  // up to the number that was asked for, and each one it eats puts a paw print on the note. Too few: it looks up for more,\n  // and the child adds what is missing. Too many: it turns away, and the child puts back what is left.\n  // params.want: biscuits asked for (1-5). params.card: 'biscuits', 'dots' or 'none' (what the note shows).\n  // params.place: 'row' or 'scatter' (how the note lays them out). params.start: biscuits in the bowl already.\n  const ALL = 6, want = Math.max(1, Math.min(5, Number(params.want) || 2));\n  const card = ['biscuits', 'dots', 'none'].includes(params.card) ? params.card : 'biscuits', scatter = params.place === 'scatter';\n  const began = Math.max(0, Math.min(ALL, Number(params.start) || 0));\n  const W = 680, H = 440, SLIDE = 1050, EACH = 950, LOOK = 1900; // ms: the bowl and the head going down, each biscuit, the dog's look\n\n  const [items, setItems] = useState(() => Array.from({ length: ALL }, (_, i) => ({ id: i, place: i < began ? 'bowl' : 'tray', slot: i })));\n  const [held, setHeld] = useState(null);         // { id, finger, x, y, x0, y0, moved }\n  const [pull, setPull] = useState(null);         // { finger, y0 }: a finger on the bowl\n  const [phase, setPhase] = useState('fill');     // fill, eat (the bowl is with the dog), look (the dog shows what it thinks)\n  const [eaten, setEaten] = useState(0);\n  const [given, setGiven] = useState([]);         // how many were in the bowl each time it went to the dog\n  const [spots, setSpots] = useState(null);\n  const [flat, setFlat] = useState(false);        // the pictures did not load: everything is drawn flat\n  const dog = useRef(null), svgRef = useRef(null), clock = useRef([]);\n  const inBowl = items.filter(i => i.place === 'bowl').length, done = phase === 'fill' && eaten === want && inBowl === 0;\n\n  const FLAT = { tray: [0, 1, 2, 3, 4, 5].map(k => ({ x: 0.61 + (k % 3) * 0.105, y: 0.785 + (k > 2 ? 0.09 : 0) })), inBowl: [[0, -8], [-33, 11], [34, -26], [32, 11], [-33, -26], [62, -8]].map(([x, y]) => ({ x: (223 + x) / W, y: (361 + y) / H })) };\n  const S = spots || FLAT, BOWL = { x: 223, y: 358 };\n\n  useEffect(() => () => clock.current.forEach(clearTimeout), []);\n  useEffect(() => {\n    if (dog.current) dog.current.set(items.map(i => (held && held.id === i.id && held.moved ? { ...i, place: 'held', x: held.x / W, y: held.y / H } : i)));\n  }, [items, held, spots]);\n  // What the dog is doing says how the count stands, but only after the bowl has been given.\n  const mood = phase === 'eat' ? 'eat' : done ? 'happy' : phase === 'look' || (given.length && !(held && held.moved)) ? (eaten < want ? 'more' : 'full') : held && held.moved ? 'watch' : 'wait';\n  useEffect(() => { if (dog.current) dog.current.act(mood); }, [mood, spots]);\n\n  useEffect(() => {\n    lumina.goal(done);\n    lumina.scene({\n      ...(card === 'none' ? {} : { card: `a picture of ${want} ${card === 'dots' ? 'dots' : 'biscuits'}` }),\n      biscuitsInTheBowl: inBowl, biscuitsOnTheTray: items.filter(i => i.place === 'tray').length, biscuitsTheDogHasEaten: eaten,\n      dog: phase === 'eat' ? 'eating' : done ? 'happy, it has had what it wanted' : !given.length ? 'waiting for the bowl' : eaten < want ? 'looking up for more' : 'turned away, it has had enough and there are biscuits left in the bowl',\n      ...(given.length ? { bowlsGiven: given.join(', then ') } : {}), ...(began ? { biscuitsInTheBowlAtTheStart: began } : {}),\n    });\n  }, [items, phase, eaten, given, done]);\n\n  // The first free place, so nothing lands on another biscuit.\n  const free = (list, place, id) => { for (let k = 0; k < ALL; k++) if (!list.some(i => i.id !== id && i.place === place && i.slot === k)) return k; return 0; };\n  const move = (id, place) => setItems(list => list.map(i => (i.id === id && i.place !== place ? { ...i, place, slot: free(list, place, id) } : i)));\n  const point = e => svgPoint(svgRef.current, e);\n  const grab = (id, e) => {\n    if (phase !== 'fill' || held || pull || done) return;\n    e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId);\n    const p = point(e); setHeld({ id, finger: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y, moved: false });\n  };\n  const drag = e => { if (!held || e.pointerId !== held.finger) return; const p = point(e); setHeld(h => (h ? { ...h, x: p.x, y: p.y, moved: h.moved || Math.abs(p.x - h.x0) + Math.abs(p.y - h.y0) > 12 } : null)); };\n  const drop = e => {\n    if (pull && e.pointerId === pull.finger) { setPull(null); if (point(e).y < pull.y0 + 20) give(); return; }\n    if (!held || e.pointerId !== held.finger) return;\n    const p = point(e), item = items.find(i => i.id === held.id), far = Math.abs(p.x - held.x0) + Math.abs(p.y - held.y0) > 12;\n    setHeld(null);\n    // A tap sends a biscuit across; a drag lands in the bowl or anywhere near the bowl and the dog, and else on the tray.\n    const near = ((p.x - BOWL.x) / 145) ** 2 + ((p.y - BOWL.y) / (p.y < BOWL.y ? 300 : 80)) ** 2 < 1;\n    const to = far ? (near ? 'bowl' : 'tray') : item.place === 'bowl' ? 'tray' : 'bowl';\n    if (to !== item.place) playSound('pop');\n    move(item.id, to);\n  };\n  const push = e => { if (phase !== 'fill' || held || pull || !inBowl || done) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); setPull({ finger: e.pointerId, y0: point(e).y }); };\n\n  const give = () => {\n    const line = items.filter(i => i.place === 'bowl').map(i => i.id), n = line.length, eats = Math.min(n, want - eaten), right = n === want - eaten;\n    const later = (ms, f) => clock.current.push(setTimeout(f, ms));\n    playSound('whoosh'); setGiven(s => [...s, n].slice(-4)); setPhase(eats ? 'eat' : 'look');\n    if (dog.current) dog.current.slide(false);\n    line.slice(0, eats).forEach((id, k) => later(SLIDE + k * EACH, () => {\n      playSound('munch'); setEaten(c => c + 1);\n      setItems(list => list.map(i => (i.id === id ? { ...i, place: 'gone' } : i)));\n    }));\n    const end = eats ? SLIDE + eats * EACH : SLIDE;\n    if (right) { later(end, () => setPhase('fill')); return; }\n    lumina.event('wrong-try', `gave the dog ${n} when it wanted ${want - eaten}`);\n    later(end, () => setPhase('look'));\n    later(end + LOOK, () => { if (dog.current) dog.current.slide(true); });\n    later(end + LOOK + 560, () => setPhase('fill'));\n  };\n\n  const bone = (x, y, k, turn) => <g transform={`translate(${x} ${y}) rotate(${turn || 0}) scale(${k})`}>\n    {[['#8a5523', 2], ['#c98a45', 0]].map(([c, dy]) => <g key={c} fill={c} transform={`translate(0 ${dy})`}><rect x=\"-17\" y=\"-6\" width=\"34\" height=\"12\" />{[[-17, -6], [-17, 6], [17, -6], [17, 6]].map(([cx, cy]) => <circle key={cx + ',' + cy} cx={cx} cy={cy} r=\"7.4\" />)}</g>)}\n  </g>;\n  const paw = (x, y, k) => <g key={'paw' + x + ',' + y} transform={`translate(${x} ${y}) scale(${k})`} fill=\"#4a2f1b\"><ellipse cx=\"0\" cy=\"5\" rx=\"8.5\" ry=\"7\" />{[[-9.5, -3], [-3.6, -8.5], [3.6, -8.5], [9.5, -3]].map(([a, b]) => <ellipse key={a} cx={a} cy={b} rx=\"3\" ry=\"4\" />)}</g>;\n  const CX = 507, CY = 67, marks = scatter\n    ? [[[0, 0]], [[-30, -14], [28, 14]], [[-42, 14], [0, -16], [42, 12]], [[-50, -16], [16, -20], [-20, 18], [48, 14]], [[-52, -18], [2, -22], [52, -10], [-28, 20], [28, 20]]][want - 1]\n    : want < 4 ? Array.from({ length: want }, (_, i) => [(i - (want - 1) / 2) * 52, 0]) : Array.from({ length: want }, (_, i) => [((i % 3) - 1) * 50 + (i > 2 ? (6 - want) * 25 : 0), i < 3 ? -20 : 20]);\n  const target = i => { const p = i.place === 'bowl' ? S.inBowl[i.slot] : S.tray[i.slot]; return { x: p.x * W, y: p.y * H }; };\n  const open = phase === 'fill' && !done, away = phase !== 'fill';\n\n  return (\n    <Panel>\n      <Live3D thing=\"dog-kitchen\" w={W} h={H} onReady={h => { dog.current = h; setSpots(h.spots()); }} onFail={() => setFlat(true)}>\n        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={drag} onPointerUp={drop} onPointerCancel={() => { setHeld(null); setPull(null); }} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'none', pointerEvents: 'none' }}>\n          {flat && <g>\n            <rect width={W} height=\"150\" fill=\"#8fa88c\" /><rect y=\"150\" width={W} height=\"290\" fill=\"#c9a47c\" /><rect x=\"418\" y=\"15\" width=\"178\" height=\"103\" fill=\"#efe7d8\" />\n            <Buddy kind=\"dog\" x={215} y={250} size={1.25} mood={mood === 'more' ? 'sad' : 'happy'} act={phase === 'eat' ? 'eat' : undefined} actKey={eaten} />\n            <g transform={`translate(0 ${away ? -46 : 0})`}><ellipse cx=\"223\" cy=\"368\" rx=\"108\" ry=\"50\" fill=\"#2b7fb0\" /><ellipse cx=\"223\" cy=\"354\" rx=\"98\" ry=\"40\" fill=\"#f1ece0\" /></g>\n            <path d=\"M 368 328 h 218 l 38 84 h -256 z\" fill=\"#efe9dd\" stroke=\"#33363b\" strokeWidth=\"5\" />\n          </g>}\n          <g id=\"card\">\n            {card !== 'none' && marks.map(([x, y], i) => (i < eaten ? null : card === 'dots' ? <circle key={i} cx={CX + x} cy={CY + y} r=\"14\" fill=\"#2f5f86\" /> : <g key={i}>{bone(CX + x, CY + y, 0.92, -10)}</g>))}\n            {Array.from({ length: eaten }, (_, i) => { const [x, y] = card === 'none' ? [(i - 2) * 33, 0] : marks[i]; return paw(CX + x, CY + y, 1.15); })}\n          </g>\n          <g id=\"bowl\" transform={`translate(0 ${flat && away ? -46 : 0})`}>\n            <g id=\"push\" onPointerDown={push} style={{ cursor: open && inBowl ? 'pointer' : 'default', pointerEvents: open && inBowl ? 'auto' : 'none', touchAction: 'none' }}>\n              <path d=\"M 112 350 A 112 92 0 0 0 334 350 Z\" fill=\"transparent\" />\n              {open && inBowl > 0 && <path d=\"M 203 409 L 223 397 L 243 409\" fill=\"none\" stroke=\"#fff\" strokeWidth=\"6\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 3;0 -3;0 3\" dur=\"1.6s\" repeatCount=\"indefinite\" /></path>}\n            </g>\n          </g>\n          {items.filter(i => i.place !== 'gone').map(i => { const mine = held && held.id === i.id && held.moved, p = mine ? held : target(i); return (\n            <g key={i.id} id={'biscuit-' + i.id} onPointerDown={e => grab(i.id, e)} style={{ cursor: 'grab', pointerEvents: open ? 'auto' : 'none', touchAction: 'none' }}>\n              <ellipse cx={p.x} cy={i.place === 'bowl' ? p.y - 6 : p.y} rx={i.place === 'bowl' ? 33 : 36} ry={i.place === 'bowl' ? 25 : 33} fill=\"transparent\" />{flat && bone(p.x, p.y - (away && i.place === 'bowl' ? 46 : 0), 0.95, -8)}\n            </g>); })}\n        </svg>\n      </Live3D>\n    </Panel>\n  );\n}\n",
  "problems": [
   {
    "params": {
@@ -26,8 +26,8 @@
     "place": "row",
     "start": 0
    },
-   "ask": "Give the dog two biscuits. Then ring the bell.",
-   "goal": "The dog has been given exactly two biscuits, and the bell was rung.",
+   "ask": "The dog wants two biscuits. Put them in, then push the bowl.",
+   "goal": "The dog has eaten exactly two biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "drag",
@@ -41,16 +41,14 @@
      "shot": "bowl-full"
     },
     {
-     "do": "click",
-     "target": "#bell"
+     "do": "drag",
+     "target": "#push",
+     "dx": 0,
+     "dy": -40
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 2050
+     "ms": 3850
     }
    ],
    "miss": [
@@ -68,47 +66,39 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 4450
     }
    ],
    "scene": {
     "card": "a picture of 2 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl"
+    "biscuitsOnTheTray": 6,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl"
    },
    "proofScene": {
     "card": "a picture of 2 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 4,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 2
+    "biscuitsOnTheTray": 4,
+    "biscuitsTheDogHasEaten": 2,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "2"
    },
    "missScene": {
     "card": "a picture of 2 biscuits",
-    "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "3"
+    "biscuitsInTheBowl": 1,
+    "biscuitsOnTheTray": 3,
+    "biscuitsTheDogHasEaten": 2,
+    "dog": "turned away, it has had enough and there are biscuits left in the bowl",
+    "bowlsGiven": "3"
    },
    "demand": {
     "support": "shown",
@@ -129,8 +119,8 @@
     "place": "row",
     "start": 0
    },
-   "ask": "Give the dog three biscuits. Then ring the bell.",
-   "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+   "ask": "Now it wants three biscuits. Then push the bowl.",
+   "goal": "The dog has eaten exactly three biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -147,19 +137,11 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
+     "ms": 4800
     }
    ],
    "miss": [
@@ -173,67 +155,39 @@
     },
     {
      "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1050
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 4450
     }
    ],
    "scene": {
     "card": "a picture of 3 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl"
+    "biscuitsOnTheTray": 6,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl"
    },
    "proofScene": {
     "card": "a picture of 3 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 3,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 3
+    "biscuitsOnTheTray": 3,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "3"
    },
    "missScene": {
     "card": "a picture of 3 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "6"
+    "biscuitsOnTheTray": 4,
+    "biscuitsTheDogHasEaten": 2,
+    "dog": "looking up for more",
+    "bowlsGiven": "2"
    },
    "demand": {
     "support": "shown",
@@ -254,8 +208,8 @@
     "place": "row",
     "start": 0
    },
-   "ask": "Give the dog four biscuits. Then ring the bell.",
-   "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+   "ask": "Can you give it four biscuits? Then push the bowl.",
+   "goal": "The dog has eaten exactly four biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -276,19 +230,15 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
+     "ms": 750
     }
    ],
    "miss": [
@@ -306,47 +256,43 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 300
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 400
     }
    ],
    "scene": {
     "card": "a picture of 4 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl"
+    "biscuitsOnTheTray": 6,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl"
    },
    "proofScene": {
     "card": "a picture of 4 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 2,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 4
+    "biscuitsOnTheTray": 2,
+    "biscuitsTheDogHasEaten": 4,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "4"
    },
    "missScene": {
     "card": "a picture of 4 biscuits",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "3"
+    "biscuitsOnTheTray": 3,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "looking up for more",
+    "bowlsGiven": "3"
    },
    "demand": {
     "support": "shown",
@@ -367,8 +313,8 @@
     "place": "row",
     "start": 0
    },
-   "ask": "Look at the dots. Give the dog that many biscuits, then ring the bell.",
-   "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+   "ask": "One biscuit for each dot. Then push the bowl.",
+   "goal": "The dog has eaten exactly three biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -385,19 +331,11 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
+     "ms": 4800
     }
    ],
    "miss": [
@@ -419,47 +357,43 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 1550
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 400
     }
    ],
    "scene": {
     "card": "a picture of 3 dots",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl"
+    "biscuitsOnTheTray": 6,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl"
    },
    "proofScene": {
     "card": "a picture of 3 dots",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 3,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 3
+    "biscuitsOnTheTray": 3,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "3"
    },
    "missScene": {
     "card": "a picture of 3 dots",
-    "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "4"
+    "biscuitsInTheBowl": 1,
+    "biscuitsOnTheTray": 2,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "turned away, it has had enough and there are biscuits left in the bowl",
+    "bowlsGiven": "4"
    },
    "demand": {
     "support": "shown",
@@ -481,8 +415,8 @@
     "place": "scatter",
     "start": 0
    },
-   "ask": "One biscuit for every dot. Then ring the bell.",
-   "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+   "ask": "One biscuit for each dot. How many is that?",
+   "goal": "The dog has eaten exactly four biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -503,19 +437,15 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
+     "ms": 750
     }
    ],
    "miss": [
@@ -541,47 +471,43 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 2800
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 1350
     }
    ],
    "scene": {
     "card": "a picture of 4 dots",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl"
+    "biscuitsOnTheTray": 6,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl"
    },
    "proofScene": {
     "card": "a picture of 4 dots",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 2,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 4
+    "biscuitsOnTheTray": 2,
+    "biscuitsTheDogHasEaten": 4,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "4"
    },
    "missScene": {
     "card": "a picture of 4 dots",
-    "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "5"
+    "biscuitsInTheBowl": 1,
+    "biscuitsOnTheTray": 1,
+    "biscuitsTheDogHasEaten": 4,
+    "dog": "turned away, it has had enough and there are biscuits left in the bowl",
+    "bowlsGiven": "5"
    },
    "demand": {
     "support": "partial",
@@ -604,8 +530,8 @@
     "place": "scatter",
     "start": 2
    },
-   "ask": "Two biscuits are in the bowl already. Make it four, then ring the bell.",
-   "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+   "ask": "Two are in the bowl already. Make it four, then push.",
+   "goal": "The dog has eaten exactly four biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -618,19 +544,15 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
+     "ms": 750
     }
    ],
    "miss": [
@@ -640,65 +562,45 @@
     },
     {
      "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1050
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 400
     }
    ],
    "scene": {
     "card": "a picture of 4 dots",
     "biscuitsInTheBowl": 2,
-    "biscuitsOnTheMat": 4,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
+    "biscuitsOnTheTray": 4,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl",
     "biscuitsInTheBowlAtTheStart": 2
    },
    "proofScene": {
     "card": "a picture of 4 dots",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 2,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 4,
+    "biscuitsOnTheTray": 2,
+    "biscuitsTheDogHasEaten": 4,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "4",
     "biscuitsInTheBowlAtTheStart": 2
    },
    "missScene": {
     "card": "a picture of 4 dots",
-    "biscuitsInTheBowl": 2,
-    "biscuitsOnTheMat": 4,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "6",
+    "biscuitsInTheBowl": 0,
+    "biscuitsOnTheTray": 3,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "looking up for more",
+    "bowlsGiven": "3",
     "biscuitsInTheBowlAtTheStart": 2
    },
    "demand": {
@@ -722,8 +624,8 @@
     "place": "row",
     "start": 5
    },
-   "ask": "Oh no, too many! The dog wants only three. Then ring the bell.",
-   "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+   "ask": "Too many! The dog only wants three. Then push the bowl.",
+   "goal": "The dog has eaten exactly three biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -736,67 +638,55 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
+     "ms": 4800
     }
    ],
    "miss": [
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 2800
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 400
     }
    ],
    "scene": {
     "card": "a picture of 3 dots",
     "biscuitsInTheBowl": 5,
-    "biscuitsOnTheMat": 1,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
+    "biscuitsOnTheTray": 1,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl",
     "biscuitsInTheBowlAtTheStart": 5
    },
    "proofScene": {
     "card": "a picture of 3 dots",
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 3,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 3,
+    "biscuitsOnTheTray": 3,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "3",
     "biscuitsInTheBowlAtTheStart": 5
    },
    "missScene": {
     "card": "a picture of 3 dots",
-    "biscuitsInTheBowl": 5,
-    "biscuitsOnTheMat": 1,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "5",
+    "biscuitsInTheBowl": 2,
+    "biscuitsOnTheTray": 1,
+    "biscuitsTheDogHasEaten": 3,
+    "dog": "turned away, it has had enough and there are biscuits left in the bowl",
+    "bowlsGiven": "5",
     "biscuitsInTheBowlAtTheStart": 5
    },
    "demand": {
@@ -820,8 +710,8 @@
     "place": "row",
     "start": 0
    },
-   "ask": "The dog is very hungry. Give it five biscuits, then ring the bell.",
-   "goal": "The dog has been given exactly five biscuits, and the bell was rung.",
+   "ask": "No picture now. The dog wants five biscuits!",
+   "goal": "The dog has eaten exactly five biscuits, and none are left in the bowl.",
    "proof": [
     {
      "do": "click",
@@ -846,19 +736,15 @@
     },
     {
      "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 2800
+     "ms": 1700
     }
    ],
    "miss": [
@@ -880,56 +766,40 @@
     },
     {
      "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
+     "target": "#push"
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
+     "ms": 5000
     },
     {
      "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1050
-    },
-    {
-     "do": "wait",
-     "ms": 4000
+     "ms": 1350
     }
    ],
    "scene": {
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl"
+    "biscuitsOnTheTray": 6,
+    "biscuitsTheDogHasEaten": 0,
+    "dog": "waiting for the bowl"
    },
    "proofScene": {
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 1,
-    "bell": "rung",
-    "dog": "ate everything in the bowl",
-    "biscuitsTheDogWasGiven": 5
+    "biscuitsOnTheTray": 1,
+    "biscuitsTheDogHasEaten": 5,
+    "dog": "happy, it has had what it wanted",
+    "bowlsGiven": "5"
    },
    "missScene": {
     "biscuitsInTheBowl": 0,
-    "biscuitsOnTheMat": 6,
-    "bell": "not rung yet",
-    "dog": "waiting by the bowl",
-    "servingsBefore": "6"
+    "biscuitsOnTheTray": 2,
+    "biscuitsTheDogHasEaten": 4,
+    "dog": "looking up for more",
+    "bowlsGiven": "4"
    },
    "demand": {
     "support": "none",
@@ -947,7 +817,7 @@
    "levers": [
     {
      "kind": "help",
-     "when": "The child loses count, or rings the bell with too few or too many.",
+     "when": "The child loses count, or gives the dog too few or too many.",
      "says": "Look, here is a picture of the biscuits the dog wants.",
      "params": {
       "want": 5,
@@ -979,19 +849,15 @@
       },
       {
        "do": "click",
-       "target": "#bell"
+       "target": "#push"
       },
       {
        "do": "wait",
-       "ms": 3000
+       "ms": 5000
       },
       {
        "do": "wait",
-       "ms": 3000
-      },
-      {
-       "do": "wait",
-       "ms": 2800
+       "ms": 1700
       }
      ],
      "miss": [
@@ -1013,59 +879,43 @@
       },
       {
        "do": "click",
-       "target": "#biscuit-4"
-      },
-      {
-       "do": "click",
-       "target": "#biscuit-5"
-      },
-      {
-       "do": "click",
-       "target": "#bell"
+       "target": "#push"
       },
       {
        "do": "wait",
-       "ms": 3000
+       "ms": 5000
       },
       {
        "do": "wait",
-       "ms": 3000
+       "ms": 5000
       },
       {
        "do": "wait",
-       "ms": 3000
-      },
-      {
-       "do": "wait",
-       "ms": 1050
-      },
-      {
-       "do": "wait",
-       "ms": 4000
+       "ms": 1350
       }
      ],
      "scene": {
       "card": "a picture of 5 biscuits",
       "biscuitsInTheBowl": 0,
-      "biscuitsOnTheMat": 6,
-      "bell": "not rung yet",
-      "dog": "waiting by the bowl"
+      "biscuitsOnTheTray": 6,
+      "biscuitsTheDogHasEaten": 0,
+      "dog": "waiting for the bowl"
      },
      "proofScene": {
       "card": "a picture of 5 biscuits",
       "biscuitsInTheBowl": 0,
-      "biscuitsOnTheMat": 1,
-      "bell": "rung",
-      "dog": "ate everything in the bowl",
-      "biscuitsTheDogWasGiven": 5
+      "biscuitsOnTheTray": 1,
+      "biscuitsTheDogHasEaten": 5,
+      "dog": "happy, it has had what it wanted",
+      "bowlsGiven": "5"
      },
      "missScene": {
       "card": "a picture of 5 biscuits",
       "biscuitsInTheBowl": 0,
-      "biscuitsOnTheMat": 6,
-      "bell": "not rung yet",
-      "dog": "waiting by the bowl",
-      "servingsBefore": "6"
+      "biscuitsOnTheTray": 2,
+      "biscuitsTheDogHasEaten": 4,
+      "dog": "looking up for more",
+      "bowlsGiven": "4"
      },
      "difficulty": {
       "band": "hard",
