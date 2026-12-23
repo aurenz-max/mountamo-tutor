@@ -110,6 +110,12 @@ one material smoothly with `gain` (`specs/cat`); a second colour with a hard edg
   `[skin, ['spot']]`. Keep real colours dark: the lamp lifts them.
 - **Move it as the animal moves.** `build(t)` poses the body at any moment and has to end where it began. Take the order of the feet, how
   long each is down, and what folds with what from the real gait. Slow a fast beat down and say so in `moves`.
+- **Which side is the top.** In `paint`, `up` is above on a tube that runs toward the head (right to left) and below on one that
+  runs toward the tail. If a pale belly comes out on the back, flip it. Using the height `p[1]` avoids the question.
+- **Fur is one skin.** Change how light the coat is (`['coat', 1.2]`) and fade it over a tenth of a metre. A second colour with a
+  hard edge looks painted on, and it shows most where the head meets the neck. Loose `lock` tufts look like spikes: build a mane
+  from soft tubes that melt together (see `specs/lion`).
+- **Eyes need clear skin.** Place them with `outside` after the brow and face tubes, and look at the face up close.
 - A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
   over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
 - People have not been tried.

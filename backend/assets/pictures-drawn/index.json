@@ -42,6 +42,53 @@
    "named": "Acorn"
   },
   {
+   "id": "ant-drawing",
+   "words": [
+    "ant"
+   ],
+   "emoji": [
+    "🐜"
+   ],
+   "subject": "a dark brown ant, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is tiny, has six legs, and lives in a big group underground",
+    "stand_in": "🐜"
+   },
+   "about": "A worker ant. Its body has three parts, and it always keeps three of its six feet on the ground as it walks.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "small animals",
+    "six legs",
+    "how animals move",
+    "letter A",
+    "short a"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, three legs at a time.",
+   "forms": {
+    "drawing": {
+     "file": "6c72514fa4cd9f76.svg",
+     "width": 889,
+     "height": 457
+    },
+    "moving": {
+     "file": "8d5cb99031193a34.svg",
+     "width": 928,
+     "height": 466
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ant"
+   },
+   "named": "Ant"
+  },
+  {
    "id": "apple-drawing",
    "words": [
     "apple"
@@ -512,6 +559,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/beans"
    },
    "named": "Kidney beans"
+  },
+  {
+   "id": "bear-drawing",
+   "words": [
+    "bear"
+   ],
+   "emoji": [
+    "🐻"
+   ],
+   "subject": "a big brown bear walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is big and brown and furry, and it sleeps all winter",
+    "stand_in": "🐻"
+   },
+   "about": "A brown bear. The hump on its back is muscle for digging, and it walks flat on its feet as people do.",
+   "kind": "animal",
+   "shows": [
+    "forest animals",
+    "wild animals",
+    "mammals",
+    "big animals",
+    "four legs",
+    "fur",
+    "how animals move",
+    "letter B",
+    "rhymes with chair"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, heavy and slow.",
+   "forms": {
+    "drawing": {
+     "file": "9d98a3379b93f0f8.svg",
+     "width": 784,
+     "height": 534
+    },
+    "moving": {
+     "file": "29a2dd1b7377bd45.svg",
+     "width": 822,
+     "height": 535
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bear"
+   },
+   "named": "Brown bear"
   },
   {
    "id": "bed-drawing",
@@ -1480,6 +1577,58 @@
     "spec": "my-tutoring-app/qa/drawings/specs/butter"
    },
    "named": "Butter dish"
+  },
+  {
+   "id": "butterfly-drawing",
+   "words": [
+    "butterfly"
+   ],
+   "emoji": [
+    "🦋"
+   ],
+   "subject": "an orange and black butterfly with its wings open",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has big colorful wings and used to be a caterpillar",
+    "stand_in": "🦋"
+   },
+   "about": "A monarch butterfly. Each side of its body has two wings, a front one and a back one.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "garden animals",
+    "small animals",
+    "wings",
+    "flying",
+    "pattern",
+    "symmetry",
+    "life cycle",
+    "how animals move",
+    "letter B",
+    "compound word"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It flaps its wings, slowed down so the beat can be seen.",
+   "forms": {
+    "drawing": {
+     "file": "027248ddb8a1e6f5.svg",
+     "width": 914,
+     "height": 661
+    },
+    "moving": {
+     "file": "224638d354c3d919.svg",
+     "width": 921,
+     "height": 860
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/butterfly"
+   },
+   "named": "Monarch butterfly"
   },
   {
    "id": "cactus-drawing",
@@ -2555,6 +2704,56 @@
    "named": "Holstein cow"
   },
   {
+   "id": "crab-drawing",
+   "words": [
+    "crab"
+   ],
+   "emoji": [
+    "🦀"
+   ],
+   "subject": "a red crab with two big claws, facing you",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has a hard shell, two big claws, and it walks sideways",
+    "stand_in": "🦀"
+   },
+   "about": "A shore crab. It has ten legs, and the front two are claws.",
+   "kind": "animal",
+   "shows": [
+    "ocean animals",
+    "beach",
+    "shell",
+    "claws",
+    "ten legs",
+    "how animals move",
+    "letter C",
+    "cr blend",
+    "short a"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It steps sideways on the spot and opens and shuts its claws.",
+   "forms": {
+    "drawing": {
+     "file": "ae7392469497a276.svg",
+     "width": 994,
+     "height": 494
+    },
+    "moving": {
+     "file": "8c991d3f3ec1845d.svg",
+     "width": 1009,
+     "height": 506
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/crab"
+   },
+   "named": "Crab"
+  },
+  {
    "id": "crane-truck-drawing",
    "words": [
     "crane",
@@ -2896,6 +3095,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/dice"
    },
    "named": "Dice"
+  },
+  {
+   "id": "dinosaur-drawing",
+   "words": [
+    "dinosaur",
+    "tyrannosaurus rex",
+    "t rex"
+   ],
+   "emoji": [
+    "🦖"
+   ],
+   "subject": "a big brown dinosaur with sharp teeth and tiny arms, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it lived long, long ago and had huge teeth and tiny arms",
+    "stand_in": "🦖"
+   },
+   "about": "Tyrannosaurus rex. It walked on two legs, with its long tail held out behind for balance.",
+   "kind": "animal",
+   "shows": [
+    "prehistoric animals",
+    "extinct",
+    "big animals",
+    "two legs",
+    "teeth",
+    "how animals move",
+    "letter D"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, and its tail sways.",
+   "forms": {
+    "drawing": {
+     "file": "2faaa8aed25486e9.svg",
+     "width": 805,
+     "height": 581
+    },
+    "moving": {
+     "file": "b051617aec5b14ad.svg",
+     "width": 843,
+     "height": 592
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/dinosaur"
+   },
+   "named": "Tyrannosaurus rex"
   },
   {
    "id": "dish-drawing",
@@ -3802,6 +4051,56 @@
    "named": "Flashlight"
   },
   {
+   "id": "fly-drawing",
+   "words": [
+    "fly",
+    "housefly"
+   ],
+   "emoji": [
+    "🪰"
+   ],
+   "two_meanings": true,
+   "subject": "a grey housefly with big red eyes and clear wings",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is small and buzzes around food in summer",
+    "stand_in": "🪰"
+   },
+   "about": "A housefly. It tastes with its feet, so it rubs them clean.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "small animals",
+    "six legs",
+    "wings",
+    "letter F",
+    "fl blend",
+    "long i"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It rubs its two front feet together.",
+   "forms": {
+    "drawing": {
+     "file": "eefefd43f89bd443.svg",
+     "width": 887,
+     "height": 545
+    },
+    "moving": {
+     "file": "718cfbe6312b99f8.svg",
+     "width": 889,
+     "height": 546
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fly"
+   },
+   "named": "Housefly"
+  },
+  {
    "id": "foot-drawing",
    "words": [
     "foot",
@@ -4125,6 +4424,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/gift"
    },
    "named": "Wrapped present"
+  },
+  {
+   "id": "giraffe-drawing",
+   "words": [
+    "giraffe"
+   ],
+   "emoji": [
+    "🦒"
+   ],
+   "subject": "a tall giraffe with brown patches, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is the tallest animal and has a very long neck",
+    "stand_in": "🦒"
+   },
+   "about": "A giraffe. Its long neck has only seven bones, the same number as yours.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "tall",
+    "four legs",
+    "pattern",
+    "Africa",
+    "how animals move",
+    "letter G"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, moving the two legs on one side almost together.",
+   "forms": {
+    "drawing": {
+     "file": "a47f488078feac3d.svg",
+     "width": 613,
+     "height": 858
+    },
+    "moving": {
+     "file": "54c65b2ddbd236d2.svg",
+     "width": 626,
+     "height": 866
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/giraffe"
+   },
+   "named": "Giraffe"
   },
   {
    "id": "glasses-drawing",
@@ -4608,6 +4957,57 @@
    "named": "Chicken"
   },
   {
+   "id": "hippo-drawing",
+   "words": [
+    "hippo",
+    "hippopotamus"
+   ],
+   "emoji": [
+    "🦛"
+   ],
+   "subject": "a big grey hippo walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is huge and grey and stays in the river to keep cool",
+    "stand_in": "🦛"
+   },
+   "about": "A hippo. Its eyes, ears and nose are on top of its head, so it can breathe while the rest of it is under water.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "big animals",
+    "river",
+    "Africa",
+    "how animals move",
+    "letter H",
+    "short i"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, heavy and slow.",
+   "forms": {
+    "drawing": {
+     "file": "78711f616f979825.svg",
+     "width": 826,
+     "height": 544
+    },
+    "moving": {
+     "file": "5c1cf57f77ec532f.svg",
+     "width": 830,
+     "height": 546
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hippo"
+   },
+   "named": "Hippopotamus"
+  },
+  {
    "id": "honey-drawing",
    "words": [
     "honey",
@@ -5044,6 +5444,53 @@
    "named": "Glass storage jar"
   },
   {
+   "id": "jellyfish-drawing",
+   "words": [
+    "jellyfish"
+   ],
+   "emoji": [
+    "🪼"
+   ],
+   "subject": "a pink see-through jellyfish with long tentacles",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is soft like jelly, floats in the sea, and can sting",
+    "stand_in": "🪼"
+   },
+   "about": "A jellyfish. It has no bones, no brain and no heart, and swims by squeezing its bell.",
+   "kind": "animal",
+   "shows": [
+    "ocean animals",
+    "soft",
+    "swimming",
+    "how animals move",
+    "letter J",
+    "compound word"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "Its bell opens and squeezes shut, and its tentacles trail behind.",
+   "forms": {
+    "drawing": {
+     "file": "002645cfcc3d7659.svg",
+     "width": 600,
+     "height": 838
+    },
+    "moving": {
+     "file": "a16c84c932b8a06a.svg",
+     "width": 629,
+     "height": 930
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/jellyfish"
+   },
+   "named": "Jellyfish"
+  },
+  {
    "id": "jet-drawing",
    "words": [
     "jet",
@@ -5180,6 +5627,54 @@
     "spec": "my-tutoring-app/qa/drawings/specs/juice"
    },
    "named": "Orange juice"
+  },
+  {
+   "id": "kangaroo-drawing",
+   "words": [
+    "kangaroo"
+   ],
+   "emoji": [
+    "🦘"
+   ],
+   "subject": "a red-brown kangaroo with a long thick tail",
+   "lesson": {
+    "category": "animal",
+    "clue": "it hops on big back feet and carries its baby in a pouch",
+    "stand_in": "🦘"
+   },
+   "about": "A red kangaroo. It hops because its two back legs move together, and its heavy tail keeps it steady.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "mammals",
+    "Australia",
+    "hopping",
+    "pouch",
+    "how animals move",
+    "letter K"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It hops on the spot.",
+   "forms": {
+    "drawing": {
+     "file": "79d421a4b60d1c74.svg",
+     "width": 855,
+     "height": 873
+    },
+    "moving": {
+     "file": "8f3305cdd0fa214e.svg",
+     "width": 885,
+     "height": 1021
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/kangaroo"
+   },
+   "named": "Kangaroo"
   },
   {
    "id": "key-drawing",
@@ -5569,6 +6064,57 @@
     "spec": "my-tutoring-app/qa/drawings/specs/lid"
    },
    "named": "Glass pot lid"
+  },
+  {
+   "id": "lion-drawing",
+   "words": [
+    "lion"
+   ],
+   "emoji": [
+    "🦁"
+   ],
+   "subject": "a male lion with a thick brown mane, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a big wild cat with a mane, and it roars",
+    "stand_in": "🦁"
+   },
+   "about": "A male lion. Only grown males have a mane.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "big cats",
+    "four legs",
+    "mane",
+    "Africa",
+    "how animals move",
+    "letter L",
+    "long i"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, smooth and steady.",
+   "forms": {
+    "drawing": {
+     "file": "eaefe15c1ec03574.svg",
+     "width": 806,
+     "height": 597
+    },
+    "moving": {
+     "file": "c816e62293360b16.svg",
+     "width": 838,
+     "height": 598
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lion"
+   },
+   "named": "Lion"
   },
   {
    "id": "lip-drawing",
@@ -6043,6 +6589,56 @@
    "named": "Glass of milk"
   },
   {
+   "id": "monkey-drawing",
+   "words": [
+    "monkey"
+   ],
+   "emoji": [
+    "🐒",
+    "🐵"
+   ],
+   "subject": "a brown monkey sitting and eating a banana",
+   "lesson": {
+    "category": "animal",
+    "clue": "it climbs trees, swings on branches, and likes bananas",
+    "stand_in": "🐒"
+   },
+   "about": "A brown monkey. Its long tail helps it balance in the trees.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "jungle",
+    "tail",
+    "eating",
+    "how animals move",
+    "letter M"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It lifts a banana to its mouth, takes a bite and chews.",
+   "forms": {
+    "drawing": {
+     "file": "91b74017674d174f.svg",
+     "width": 697,
+     "height": 862
+    },
+    "moving": {
+     "file": "7dfd45efb4aae44a.svg",
+     "width": 721,
+     "height": 862
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/monkey"
+   },
+   "named": "Monkey holding banana"
+  },
+  {
    "id": "moon-drawing",
    "words": [
     "moon",
@@ -6479,6 +7075,53 @@
    "named": "Hex nut"
   },
   {
+   "id": "octopus-drawing",
+   "words": [
+    "octopus"
+   ],
+   "emoji": [
+    "🐙"
+   ],
+   "subject": "an orange octopus with eight arms",
+   "lesson": {
+    "category": "animal",
+    "clue": "it lives in the sea and has eight long arms",
+    "stand_in": "🐙"
+   },
+   "about": "A common octopus. It has eight arms covered in suckers, and no bones at all.",
+   "kind": "animal",
+   "shows": [
+    "ocean animals",
+    "eight arms",
+    "suckers",
+    "how animals move",
+    "letter O",
+    "short o"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "Its arms curl and sway, and its body swells as it breathes.",
+   "forms": {
+    "drawing": {
+     "file": "98cf57bf382e6bf0.svg",
+     "width": 795,
+     "height": 639
+    },
+    "moving": {
+     "file": "ffa9f92ca3dde692.svg",
+     "width": 796,
+     "height": 640
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/octopus"
+   },
+   "named": "Octopus"
+  },
+  {
    "id": "orange-drawing",
    "words": [
     "orange"
@@ -6519,6 +7162,53 @@
     "spec": "my-tutoring-app/qa/drawings/specs/orange"
    },
    "named": "Orange"
+  },
+  {
+   "id": "owl-drawing",
+   "words": [
+    "owl"
+   ],
+   "emoji": [
+    "🦉"
+   ],
+   "subject": "a brown owl with orange eyes, sitting on a branch",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a bird that wakes up at night and says hoo",
+    "stand_in": "🦉"
+   },
+   "about": "A great horned owl. It cannot roll its eyes, so it turns its whole head to look around.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "forest animals",
+    "night animals",
+    "feathers",
+    "how animals move",
+    "letter O"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It turns its head to look around, and blinks.",
+   "forms": {
+    "drawing": {
+     "file": "b449879d156ea6fa.svg",
+     "width": 783,
+     "height": 954
+    },
+    "moving": {
+     "file": "4ed24e94f5769fcf.svg",
+     "width": 783,
+     "height": 956
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/owl"
+   },
+   "named": "Great horned owl"
   },
   {
    "id": "ox-drawing",
@@ -6654,6 +7344,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/pancakes"
    },
    "named": "Pancake stack"
+  },
+  {
+   "id": "panda-drawing",
+   "words": [
+    "panda"
+   ],
+   "emoji": [
+    "🐼"
+   ],
+   "subject": "a black and white panda walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a black and white bear that eats bamboo",
+    "stand_in": "🐼"
+   },
+   "about": "A giant panda. It eats bamboo for most of the day.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "bears",
+    "black and white",
+    "China",
+    "how animals move",
+    "letter P",
+    "short a"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, slow and heavy.",
+   "forms": {
+    "drawing": {
+     "file": "678ae5b5760fba94.svg",
+     "width": 785,
+     "height": 560
+    },
+    "moving": {
+     "file": "a81692d0219dcf34.svg",
+     "width": 824,
+     "height": 561
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/panda"
+   },
+   "named": "Giant panda"
   },
   {
    "id": "peach-drawing",
@@ -6905,6 +7645,53 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pencil"
    }
+  },
+  {
+   "id": "penguin-drawing",
+   "words": [
+    "penguin"
+   ],
+   "emoji": [
+    "🐧"
+   ],
+   "subject": "a black and white penguin standing",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a black and white bird that swims but cannot fly",
+    "stand_in": "🐧"
+   },
+   "about": "An emperor penguin. It cannot fly, but its stiff wings make it a fast swimmer.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "cold places",
+    "ocean animals",
+    "black and white",
+    "how animals move",
+    "letter P"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It waddles on the spot, rocking from foot to foot.",
+   "forms": {
+    "drawing": {
+     "file": "19836c9038d9d682.svg",
+     "width": 536,
+     "height": 950
+    },
+    "moving": {
+     "file": "955956baef7b36b1.svg",
+     "width": 553,
+     "height": 960
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/penguin"
+   },
+   "named": "Emperor penguin"
   },
   {
    "id": "pickup-truck-drawing",
@@ -7921,6 +8708,52 @@
    "named": "Rocket"
   },
   {
+   "id": "rooster-drawing",
+   "words": [
+    "rooster"
+   ],
+   "emoji": [
+    "🐓"
+   ],
+   "subject": "a rooster with a red comb and long green tail feathers, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a farm bird that crows cock-a-doodle-doo in the morning",
+    "stand_in": "🐓"
+   },
+   "about": "A rooster, which is a male chicken. The red part on its head is called a comb.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "birds",
+    "feathers",
+    "how animals move",
+    "letter R"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, and its head bobs.",
+   "forms": {
+    "drawing": {
+     "file": "2d4a9177068ac086.svg",
+     "width": 620,
+     "height": 698
+    },
+    "moving": {
+     "file": "8f5c0e84f5bf1749.svg",
+     "width": 697,
+     "height": 703
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rooster"
+   },
+   "named": "Rooster"
+  },
+  {
    "id": "rose-drawing",
    "words": [
     "rose"
@@ -8356,6 +9189,55 @@
    "named": "Scissors"
   },
   {
+   "id": "seal-drawing",
+   "words": [
+    "seal"
+   ],
+   "emoji": [
+    "🦭"
+   ],
+   "two_meanings": true,
+   "subject": "a grey spotted seal lying on its belly",
+   "lesson": {
+    "category": "animal",
+    "clue": "it swims in cold seas and has flippers and whiskers",
+    "stand_in": "🦭"
+   },
+   "about": "A harbor seal. On land it can only wriggle on its belly, but it is a fast swimmer.",
+   "kind": "animal",
+   "shows": [
+    "ocean animals",
+    "mammals",
+    "flippers",
+    "cold places",
+    "how animals move",
+    "letter S",
+    "long e"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It looks around and wags its back flippers.",
+   "forms": {
+    "drawing": {
+     "file": "40bb7a184f363e30.svg",
+     "width": 891,
+     "height": 500
+    },
+    "moving": {
+     "file": "b4b7641a50481273.svg",
+     "width": 892,
+     "height": 502
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/seal"
+   },
+   "named": "Harbor seal"
+  },
+  {
    "id": "seedling-drawing",
    "words": [
     "seedling",
@@ -8719,6 +9601,106 @@
    "named": "Playground slide"
   },
   {
+   "id": "snail-drawing",
+   "words": [
+    "snail"
+   ],
+   "emoji": [
+    "🐌"
+   ],
+   "subject": "a garden snail with a round spiral shell",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is very slow, has a curly shell, and leaves a shiny trail",
+    "stand_in": "🐌"
+   },
+   "about": "A garden snail. Its eyes are at the tips of its long feelers, and it glides on one flat foot.",
+   "kind": "animal",
+   "shows": [
+    "garden animals",
+    "small animals",
+    "slow",
+    "spiral",
+    "shell",
+    "how animals move",
+    "letter S",
+    "sn blend",
+    "long a"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "Its feelers sway and ripples run along its foot.",
+   "forms": {
+    "drawing": {
+     "file": "2f4ff8a5df0f0a8c.svg",
+     "width": 918,
+     "height": 612
+    },
+    "moving": {
+     "file": "69e3d4405705b242.svg",
+     "width": 927,
+     "height": 613
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/snail"
+   },
+   "named": "Snail"
+  },
+  {
+   "id": "snake-drawing",
+   "words": [
+    "snake"
+   ],
+   "emoji": [
+    "🐍"
+   ],
+   "subject": "a yellow and red snake with its tongue out",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is long and has no legs, and it says hiss",
+    "stand_in": "🐍"
+   },
+   "about": "A corn snake. It has no legs, and pushes itself along with the bends of its body.",
+   "kind": "animal",
+   "shows": [
+    "reptiles",
+    "wild animals",
+    "no legs",
+    "pattern",
+    "how animals move",
+    "letter S",
+    "sn blend",
+    "long a",
+    "rhymes with cake"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It slides along, with bends running down its body, and flicks its tongue.",
+   "forms": {
+    "drawing": {
+     "file": "cc8fa2a0b1aa6cf3.svg",
+     "width": 949,
+     "height": 345
+    },
+    "moving": {
+     "file": "5e8706229f8d0d6d.svg",
+     "width": 1036,
+     "height": 362
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/snake"
+   },
+   "named": "Milk snake"
+  },
+  {
    "id": "snowflake-drawing",
    "words": [
     "snowflake",
@@ -8897,6 +9879,54 @@
    "named": "Striped sock"
   },
   {
+   "id": "spider-drawing",
+   "words": [
+    "spider"
+   ],
+   "emoji": [
+    "🕷️"
+   ],
+   "subject": "a brown spider with eight long legs, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has eight legs and spins a web",
+    "stand_in": "🕷️"
+   },
+   "about": "A garden spider. Spiders are not insects: they have eight legs, and insects have six.",
+   "kind": "animal",
+   "shows": [
+    "small animals",
+    "garden animals",
+    "eight legs",
+    "how animals move",
+    "letter S",
+    "sp blend",
+    "long i"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, four legs at a time.",
+   "forms": {
+    "drawing": {
+     "file": "ae75a9f019e15f22.svg",
+     "width": 1021,
+     "height": 578
+    },
+    "moving": {
+     "file": "2caa0c877caaac24.svg",
+     "width": 1095,
+     "height": 602
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/spider"
+   },
+   "named": "Spider"
+  },
+  {
    "id": "sponge-drawing",
    "words": [
     "sponge"
@@ -8976,6 +10006,54 @@
     "spec": "my-tutoring-app/qa/drawings/specs/spoon"
    },
    "named": "Spoon"
+  },
+  {
+   "id": "squirrel-drawing",
+   "words": [
+    "squirrel"
+   ],
+   "emoji": [
+    "🐿️"
+   ],
+   "subject": "a red squirrel sitting up and eating an acorn",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has a big bushy tail, climbs trees, and hides nuts",
+    "stand_in": "🐿️"
+   },
+   "about": "A red squirrel. Its big tail helps it balance, and keeps it warm when it sleeps.",
+   "kind": "animal",
+   "shows": [
+    "forest animals",
+    "small animals",
+    "mammals",
+    "bushy tail",
+    "nuts",
+    "autumn",
+    "letter S"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It sits and nibbles an acorn, and its tail flicks.",
+   "forms": {
+    "drawing": {
+     "file": "dc555ec433b6edac.svg",
+     "width": 666,
+     "height": 882
+    },
+    "moving": {
+     "file": "83211592d09f6ce8.svg",
+     "width": 709,
+     "height": 884
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/squirrel"
+   },
+   "named": "Squirrel"
   },
   {
    "id": "star-drawing",
@@ -9515,6 +10593,58 @@
     "spec": "my-tutoring-app/qa/drawings/specs/tie"
    },
    "named": "Necktie"
+  },
+  {
+   "id": "tiger-drawing",
+   "words": [
+    "tiger"
+   ],
+   "emoji": [
+    "🐅",
+    "🐯"
+   ],
+   "subject": "an orange tiger with black stripes, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a big wild cat with stripes",
+    "stand_in": "🐅"
+   },
+   "about": "A Bengal tiger. No two tigers have the same stripes.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "big cats",
+    "four legs",
+    "stripes",
+    "pattern",
+    "how animals move",
+    "letter T",
+    "long i"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, smooth and steady.",
+   "forms": {
+    "drawing": {
+     "file": "4826e5d25e5e423a.svg",
+     "width": 806,
+     "height": 554
+    },
+    "moving": {
+     "file": "660f64cf6f77b3ab.svg",
+     "width": 826,
+     "height": 560
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tiger"
+   },
+   "named": "Tiger"
   },
   {
    "id": "tomato-drawing",
@@ -10111,6 +11241,55 @@
    "named": "Tulip"
   },
   {
+   "id": "turtle-drawing",
+   "words": [
+    "turtle"
+   ],
+   "emoji": [
+    "🐢"
+   ],
+   "subject": "a green turtle with a domed shell, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is slow and carries a hard shell on its back",
+    "stand_in": "🐢"
+   },
+   "about": "A pond turtle. Its shell is part of its skeleton, so it can never climb out of it.",
+   "kind": "animal",
+   "shows": [
+    "pond animals",
+    "reptiles",
+    "pets",
+    "slow",
+    "shell",
+    "four legs",
+    "how animals move",
+    "letter T"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks slowly on the spot, moving opposite feet together.",
+   "forms": {
+    "drawing": {
+     "file": "2d1d25e682ce328b.svg",
+     "width": 974,
+     "height": 536
+    },
+    "moving": {
+     "file": "cce1499654c6e349.svg",
+     "width": 989,
+     "height": 551
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/turtle"
+   },
+   "named": "Tortoise"
+  },
+  {
    "id": "umbrella-drawing",
    "words": [
     "umbrella"
@@ -10432,6 +11611,55 @@
    "named": "Orb-weaver spider web"
   },
   {
+   "id": "whale-drawing",
+   "words": [
+    "whale"
+   ],
+   "emoji": [
+    "🐋",
+    "🐳"
+   ],
+   "subject": "a blue-grey whale with long flippers, swimming",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is one of the biggest animals of all and lives in the sea",
+    "stand_in": "🐋"
+   },
+   "about": "A humpback whale. It breathes air, so it must come up to the top, and it swims by beating its tail up and down.",
+   "kind": "animal",
+   "shows": [
+    "ocean animals",
+    "mammals",
+    "big animals",
+    "swimming",
+    "how animals move",
+    "letter W",
+    "long a"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It swims, and its tail beats up and down.",
+   "forms": {
+    "drawing": {
+     "file": "f2c8940285b82ba4.svg",
+     "width": 928,
+     "height": 499
+    },
+    "moving": {
+     "file": "2a41ca2436304c4b.svg",
+     "width": 928,
+     "height": 524
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/whale"
+   },
+   "named": "Blue whale"
+  },
+  {
    "id": "wheel-drawing",
    "words": [
     "wheel",
@@ -10568,6 +11796,101 @@
    "named": "Pink bob wig"
   },
   {
+   "id": "wolf-drawing",
+   "words": [
+    "wolf"
+   ],
+   "emoji": [
+    "🐺"
+   ],
+   "subject": "a grey wolf walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it looks like a big grey dog, lives in a pack, and howls",
+    "stand_in": "🐺"
+   },
+   "about": "A grey wolf. Pet dogs are descended from wolves.",
+   "kind": "animal",
+   "shows": [
+    "forest animals",
+    "wild animals",
+    "mammals",
+    "four legs",
+    "how animals move",
+    "letter W"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, smooth and steady.",
+   "forms": {
+    "drawing": {
+     "file": "20f83be413985273.svg",
+     "width": 876,
+     "height": 691
+    },
+    "moving": {
+     "file": "96859d8a0be1e76a.svg",
+     "width": 882,
+     "height": 693
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wolf"
+   },
+   "named": "Gray wolf"
+  },
+  {
+   "id": "worm-drawing",
+   "words": [
+    "worm"
+   ],
+   "emoji": [
+    "🪱"
+   ],
+   "subject": "a pink earthworm crawling",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is long and wriggly and lives in the soil",
+    "stand_in": "🪱"
+   },
+   "about": "An earthworm. It has no legs: it stretches out thin, then pulls the rest of itself up behind.",
+   "kind": "animal",
+   "shows": [
+    "earthworm",
+    "garden animals",
+    "small animals",
+    "soil",
+    "no legs",
+    "how animals move",
+    "letter W"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It crawls: thick and thin parts run along its body.",
+   "forms": {
+    "drawing": {
+     "file": "1cd1fa403ddb55f7.svg",
+     "width": 862,
+     "height": 297
+    },
+    "moving": {
+     "file": "58b5fa55cec4ecc8.svg",
+     "width": 916,
+     "height": 298
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/worm"
+   },
+   "named": "Earthworm"
+  },
+  {
    "id": "wrench-drawing",
    "words": [
     "wrench",
@@ -10694,6 +12017,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/yo-yo"
    },
    "named": "Yo-yo"
+  },
+  {
+   "id": "zebra-drawing",
+   "words": [
+    "zebra"
+   ],
+   "emoji": [
+    "🦓"
+   ],
+   "subject": "a black and white striped zebra, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it looks like a horse with black and white stripes",
+    "stand_in": "🦓"
+   },
+   "about": "A plains zebra. No two zebras have the same stripes.",
+   "kind": "animal",
+   "shows": [
+    "wild animals",
+    "zoo animals",
+    "mammals",
+    "four legs",
+    "stripes",
+    "pattern",
+    "Africa",
+    "how animals move",
+    "letter Z"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot: each foot lands in turn.",
+   "forms": {
+    "drawing": {
+     "file": "5b45dc143088916a.svg",
+     "width": 821,
+     "height": 726
+    },
+    "moving": {
+     "file": "cc05154830c81636.svg",
+     "width": 824,
+     "height": 733
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/zebra"
+   },
+   "named": "Zebra"
   },
   {
    "id": "zip-drawing",

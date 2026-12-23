@@ -1,0 +1,26 @@
+{
+ "id": "owl",
+ "kind": "animal",
+ "words": [
+  "owl"
+ ],
+ "emoji": [
+  "🦉"
+ ],
+ "subject": "a brown owl with orange eyes, sitting on a branch",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a bird that wakes up at night and says hoo",
+  "stand_in": "🦉"
+ },
+ "about": "A great horned owl. It cannot roll its eyes, so it turns its whole head to look around.",
+ "shows": [
+  "birds",
+  "forest animals",
+  "night animals",
+  "feathers",
+  "how animals move",
+  "letter O"
+ ],
+ "moves": "It turns its head to look around, and blinks."
+}

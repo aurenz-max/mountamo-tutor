@@ -1,0 +1,29 @@
+{
+ "id": "dinosaur",
+ "kind": "animal",
+ "words": [
+  "dinosaur",
+  "tyrannosaurus rex",
+  "t rex"
+ ],
+ "emoji": [
+  "🦖"
+ ],
+ "subject": "a big brown dinosaur with sharp teeth and tiny arms, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it lived long, long ago and had huge teeth and tiny arms",
+  "stand_in": "🦖"
+ },
+ "about": "Tyrannosaurus rex. It walked on two legs, with its long tail held out behind for balance.",
+ "shows": [
+  "prehistoric animals",
+  "extinct",
+  "big animals",
+  "two legs",
+  "teeth",
+  "how animals move",
+  "letter D"
+ ],
+ "moves": "It walks on the spot, and its tail sways."
+}

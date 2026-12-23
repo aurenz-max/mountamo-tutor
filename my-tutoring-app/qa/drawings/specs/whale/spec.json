@@ -1,0 +1,28 @@
+{
+ "id": "whale",
+ "kind": "animal",
+ "words": [
+  "whale"
+ ],
+ "emoji": [
+  "🐋",
+  "🐳"
+ ],
+ "subject": "a blue-grey whale with long flippers, swimming",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is one of the biggest animals of all and lives in the sea",
+  "stand_in": "🐋"
+ },
+ "about": "A humpback whale. It breathes air, so it must come up to the top, and it swims by beating its tail up and down.",
+ "shows": [
+  "ocean animals",
+  "mammals",
+  "big animals",
+  "swimming",
+  "how animals move",
+  "letter W",
+  "long a"
+ ],
+ "moves": "It swims, and its tail beats up and down."
+}

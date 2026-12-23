@@ -3,11 +3,11 @@ import { Body } from '../../kit/flesh.mjs';
 import { TAU, clamp, ease, mix } from '../../kit/legs.mjs';
 
 /** Six legs, each given as [where it joins the body, where its foot stands]. Three hold the bug up while the other three step. */
-export function walk(b, t, dy, at, { reach = 1, thick = 1, knees = 0.2 } = {}) {
+export function walk(b, t, dy, at, { reach = 1, thick = 1, knees = 0.2, hips = [0.13, 0.24] } = {}) {
   for (const s of [1, -1]) {
     at.forEach(([hx, fx], i) => { // each foot moves with the two that stand opposite it
       const q = (((t + ((i + (s > 0 ? 0 : 1)) % 2) * 0.5) % 1) + 1) % 1, air = q > 0.55, k = air ? (q - 0.55) / 0.45 : q / 0.55, x = fx + (air ? mix(0.08, -0.08, ease(k)) : mix(-0.08, 0.08, k)), up = air ? 0.07 * Math.sin(Math.PI * k) : 0;
-      const hip = [hx, 0.13 + dy, s * 0.24], knee = [mix(hx, x, 0.55), knees + up * 0.8, s * 0.47 * reach], ankle = [mix(hx, x, 0.92), 0.05 + up, s * 0.57 * reach], foot = [x - 0.02, 0.012 + up, s * 0.625 * reach];
+      const hip = [hx, hips[0] + dy, s * hips[1]], knee = [mix(hx, x, 0.55), knees + up * 0.8, s * 0.47 * reach], ankle = [mix(hx, x, 0.92), 0.05 + up, s * 0.57 * reach], foot = [x - 0.02, 0.012 + up, s * 0.625 * reach];
       b.tube('limb', [[...hip, 0.036 * thick, 0.036 * thick], [...knee, 0.027 * thick, 0.027 * thick]], { k: 0.012 }); b.tube('limb', [[...knee, 0.023 * thick, 0.023 * thick], [...ankle, 0.017 * thick, 0.017 * thick]], { k: 0.01 }); b.tube('limb', [[...ankle, 0.0135, 0.0135], [...foot, 0.0125, 0.0125]], { k: 0.008 });
     });
   }

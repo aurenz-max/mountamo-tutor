@@ -1,0 +1,29 @@
+{
+ "id": "zebra",
+ "kind": "animal",
+ "words": [
+  "zebra"
+ ],
+ "emoji": [
+  "🦓"
+ ],
+ "subject": "a black and white striped zebra, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it looks like a horse with black and white stripes",
+  "stand_in": "🦓"
+ },
+ "about": "A plains zebra. No two zebras have the same stripes.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "four legs",
+  "stripes",
+  "pattern",
+  "Africa",
+  "how animals move",
+  "letter Z"
+ ],
+ "moves": "It walks on the spot: each foot lands in turn."
+}

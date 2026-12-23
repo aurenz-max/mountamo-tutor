@@ -1,0 +1,30 @@
+{
+ "id": "lion",
+ "kind": "animal",
+ "words": [
+  "lion"
+ ],
+ "emoji": [
+  "🦁"
+ ],
+ "subject": "a male lion with a thick brown mane, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a big wild cat with a mane, and it roars",
+  "stand_in": "🦁"
+ },
+ "about": "A male lion. Only grown males have a mane.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "big cats",
+  "four legs",
+  "mane",
+  "Africa",
+  "how animals move",
+  "letter L",
+  "long i"
+ ],
+ "moves": "It walks on the spot, smooth and steady."
+}

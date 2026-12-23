@@ -1,0 +1,30 @@
+{
+ "id": "hippo",
+ "kind": "animal",
+ "words": [
+  "hippo",
+  "hippopotamus"
+ ],
+ "emoji": [
+  "🦛"
+ ],
+ "subject": "a big grey hippo walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is huge and grey and stays in the river to keep cool",
+  "stand_in": "🦛"
+ },
+ "about": "A hippo. Its eyes, ears and nose are on top of its head, so it can breathe while the rest of it is under water.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "big animals",
+  "river",
+  "Africa",
+  "how animals move",
+  "letter H",
+  "short i"
+ ],
+ "moves": "It walks on the spot, heavy and slow."
+}
