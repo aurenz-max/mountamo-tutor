@@ -1,0 +1,24 @@
+{
+ "id": "jar",
+ "words": [
+  "jar",
+  "glass jar"
+ ],
+ "emoji": [
+  "🫙"
+ ],
+ "kind": "object",
+ "subject": "an empty glass jar with a metal lid",
+ "about": "A glass pot with a lid for keeping things in.",
+ "shows": [
+  "home",
+  "containers",
+  "letter J",
+  "rhymes with car"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it is made of glass and has a lid you twist",
+  "stand_in": "🫙"
+ }
+}

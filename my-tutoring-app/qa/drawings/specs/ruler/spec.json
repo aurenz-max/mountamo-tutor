@@ -1,0 +1,23 @@
+{
+ "id": "ruler",
+ "words": [
+  "ruler"
+ ],
+ "emoji": [
+  "📏"
+ ],
+ "kind": "object",
+ "subject": "a wooden ruler with numbers",
+ "about": "You use it to measure how long things are.",
+ "shows": [
+  "measuring",
+  "length",
+  "school",
+  "letter R"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it tells you how long something is",
+  "stand_in": "📏"
+ }
+}

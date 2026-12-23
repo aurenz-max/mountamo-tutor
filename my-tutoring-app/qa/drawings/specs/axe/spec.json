@@ -1,0 +1,23 @@
+{
+ "id": "axe",
+ "words": [
+  "axe"
+ ],
+ "emoji": [
+  "🪓"
+ ],
+ "kind": "object",
+ "subject": "an axe with a wooden handle",
+ "about": "A sharp tool for chopping wood. Only for grown-ups.",
+ "shows": [
+  "tools",
+  "wedge",
+  "letter A",
+  "short a"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "a grown-up chops wood with it",
+  "stand_in": "🪓"
+ }
+}

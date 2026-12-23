@@ -1,0 +1,23 @@
+{
+ "id": "coin",
+ "words": [
+  "coin",
+  "coins"
+ ],
+ "emoji": [
+  "🪙"
+ ],
+ "kind": "object",
+ "subject": "gold coins, one standing up",
+ "about": "A small round piece of metal money.",
+ "shows": [
+  "money",
+  "circle",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is round metal money",
+  "stand_in": "🪙"
+ }
+}

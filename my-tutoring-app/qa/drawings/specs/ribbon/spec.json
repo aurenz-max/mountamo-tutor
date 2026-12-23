@@ -1,0 +1,22 @@
+{
+ "id": "ribbon",
+ "words": [
+  "ribbon",
+  "award ribbon"
+ ],
+ "emoji": [
+  "🎀"
+ ],
+ "kind": "object",
+ "subject": "a blue prize ribbon with a gold star",
+ "about": "A strip of shiny cloth. This one is a prize.",
+ "shows": [
+  "prizes",
+  "letter R"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you win a blue one for coming first",
+  "stand_in": "🎀"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "candle",
+ "words": [
+  "candle"
+ ],
+ "emoji": [
+  "🕯️"
+ ],
+ "kind": "object",
+ "subject": "a lit candle on a small brass plate",
+ "about": "Wax with a string in it that burns and gives light.",
+ "shows": [
+  "light",
+  "heat",
+  "letter C"
+ ],
+ "moves": "its flame flickers",
+ "lesson": {
+  "category": "things",
+  "clue": "it gives light when its flame burns",
+  "stand_in": "🕯️"
+ }
+}
