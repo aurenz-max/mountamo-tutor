@@ -1448,6 +1448,55 @@
    "named": "Swiss cheese"
   },
   {
+   "id": "chick-drawing",
+   "words": [
+    "chick"
+   ],
+   "emoji": [
+    "🐥",
+    "🐤",
+    "🐣"
+   ],
+   "subject": "a fluffy yellow chick, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a baby hen, and it says peep",
+    "stand_in": "🐥"
+   },
+   "about": "A chicken a few days old. It is covered in soft down, because its feathers have not grown yet.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "birds",
+    "baby animals",
+    "how animals move",
+    "letter C",
+    "short i"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot with quick little steps.",
+   "forms": {
+    "drawing": {
+     "file": "6653b97e6b39299b.svg",
+     "width": 674,
+     "height": 879
+    },
+    "moving": {
+     "file": "94018ee6c3a141bf.svg",
+     "width": 702,
+     "height": 884
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/chick"
+   },
+   "named": "Yellow chick"
+  },
+  {
    "id": "coat-drawing",
    "words": [
     "coat"
@@ -4194,6 +4243,57 @@
    "named": "String mop"
   },
   {
+   "id": "mouse-drawing",
+   "words": [
+    "mouse"
+   ],
+   "emoji": [
+    "🐁",
+    "🐭"
+   ],
+   "two_meanings": true,
+   "subject": "a small grey mouse with big round ears and a long thin tail, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is very small, with big round ears, and it likes cheese",
+    "stand_in": "🐁"
+   },
+   "about": "A house mouse. It is much smaller than a rat, with bigger ears for its size.",
+   "kind": "animal",
+   "shows": [
+    "small animals",
+    "mammals",
+    "rodents",
+    "four legs",
+    "whiskers",
+    "how animals move",
+    "letter M",
+    "rhymes with house"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It scurries on the spot with tiny quick steps.",
+   "forms": {
+    "drawing": {
+     "file": "9deaa8f9fa7df7be.svg",
+     "width": 878,
+     "height": 482
+    },
+    "moving": {
+     "file": "33f4c83d611fff87.svg",
+     "width": 925,
+     "height": 484
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mouse"
+   },
+   "named": "Mouse"
+  },
+  {
    "id": "mug-drawing",
    "words": [
     "mug"
@@ -4364,6 +4464,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/orange"
    },
    "named": "Orange"
+  },
+  {
+   "id": "ox-drawing",
+   "words": [
+    "ox"
+   ],
+   "emoji": [
+    "🐂"
+   ],
+   "subject": "a strong brown ox with horns, wearing a wooden yoke, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is big and strong, with horns, and it pulls a plow",
+    "stand_in": "🐂"
+   },
+   "about": "A working ox: a grown male of the cattle family, trained to pull carts and plows. The wooden yoke on its neck is what it pulls with.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "horns",
+    "work",
+    "how animals move",
+    "short o",
+    "rhymes with fox",
+    "yoke"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot with slow heavy steps.",
+   "forms": {
+    "drawing": {
+     "file": "d44ce8cffe9d6a1a.svg",
+     "width": 806,
+     "height": 617
+    },
+    "moving": {
+     "file": "0f5f8c9f8737ab80.svg",
+     "width": 820,
+     "height": 619
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ox"
+   },
+   "named": "Ox"
   },
   {
    "id": "pan-drawing",
@@ -4801,6 +4951,58 @@
     "spec": "my-tutoring-app/qa/drawings/specs/pot"
    },
    "named": "Stockpot"
+  },
+  {
+   "id": "rabbit-drawing",
+   "words": [
+    "rabbit",
+    "bunny"
+   ],
+   "emoji": [
+    "🐇",
+    "🐰"
+   ],
+   "subject": "a brown rabbit with long ears and a white tail, sitting",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has long ears and hops",
+    "stand_in": "🐇"
+   },
+   "about": "A wild rabbit. Its back feet are long and flat, and they push it off when it hops.",
+   "kind": "animal",
+   "shows": [
+    "small animals",
+    "forest animals",
+    "pets",
+    "mammals",
+    "long ears",
+    "hopping",
+    "how animals move",
+    "letter R",
+    "short a"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It sits and twitches its nose, then makes one hop.",
+   "forms": {
+    "drawing": {
+     "file": "a36fccd43d3a7c9f.svg",
+     "width": 746,
+     "height": 765
+    },
+    "moving": {
+     "file": "6ae898c2ec5c5499.svg",
+     "width": 870,
+     "height": 888
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rabbit"
+   },
+   "named": "Rabbit"
   },
   {
    "id": "rain-cloud-drawing",

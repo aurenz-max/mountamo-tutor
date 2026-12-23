@@ -1,0 +1,31 @@
+{
+ "id": "rabbit",
+ "kind": "animal",
+ "words": [
+  "rabbit",
+  "bunny"
+ ],
+ "emoji": [
+  "🐇",
+  "🐰"
+ ],
+ "subject": "a brown rabbit with long ears and a white tail, sitting",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has long ears and hops",
+  "stand_in": "🐇"
+ },
+ "about": "A wild rabbit. Its back feet are long and flat, and they push it off when it hops.",
+ "shows": [
+  "small animals",
+  "forest animals",
+  "pets",
+  "mammals",
+  "long ears",
+  "hopping",
+  "how animals move",
+  "letter R",
+  "short a"
+ ],
+ "moves": "It sits and twitches its nose, then makes one hop."
+}
