@@ -9,6 +9,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
+import { vertsOf } from '../qa/drawings/kit/solids.mjs';
+import { cast } from '../qa/drawings/scenery/cast.mjs';
 import { scenery } from '../qa/drawings/scenery/models.mjs';
 import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
@@ -17,11 +19,11 @@ const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8').match(/ART_
 const again = process.argv.slice(2), pieces = {};
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true, executablePath: process.env.LUMINA_CHROME_PATH || undefined });
 const page = await browser.newPage();
-for (const [id, { view, build, side }] of Object.entries(scenery)) {
+for (const [id, { view, build, side }] of Object.entries({ ...scenery, ...cast })) {
   // A skin is a rule for the colour at each spot, so a few spots of it stand for it.
   const model = build(), from = createHash('sha256').update(JSON.stringify([view, side, model.solids], (_, v) => (typeof v === 'function' ? [[0.1, 0.2, 0.3], [0.7, 0.4, 0.6], [1.75, 0.25, 0]].map((p) => v(p)) : v))).digest('hex').slice(0, 12);
   if (old[id]?.from === from && !again.includes(id)) { pieces[id] = old[id]; continue; }
-  const { svg } = drawSvg(model, camera(view), { ground: false });
+  const cam = camera(view), { svg } = drawSvg(model, cam, { ground: false });
   const made = await page.evaluate(async ([text, side]) => {
     const img = new Image();
     img.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
@@ -34,11 +36,16 @@ for (const [id, { view, build, side }] of Object.entries(scenery)) {
     return { w, h, src: draw(w, h, -x0 * s, -y0 * s, W * s, H * s).toDataURL('image/webp', 0.8) };
   }, [svg, side]);
   pieces[id] = { from, ...made };
+  if (cast[id]) { // where the piece lies about the friend's own origin, in the model's units, y down
+    const [ox, oy] = cam.project([0, 0, 0]), k = cam.scale([0, 0, 0]), at = model.solids.flatMap(vertsOf).map(cam.project), xs = at.map((p) => p[0]), ys = at.map((p) => p[1]);
+    const lo = (v) => v.reduce((a, b) => Math.min(a, b)), hi = (v) => v.reduce((a, b) => Math.max(a, b)), u = (v) => Math.round((v / k) * 1000) / 1000;
+    pieces[id].box = [u(lo(xs) - ox), u(lo(ys) - oy), u(hi(xs) - lo(xs)), u(hi(ys) - lo(ys))];
+  }
   console.log(`${id}: ${made.w}x${made.h}, ${Math.round((made.src.length * 3) / 4 / 1024)} KB`);
 }
 await browser.close();
 writeFileSync(file, `// Made by scripts/scenery-make.mjs from qa/drawings/scenery/models.mjs. Change the models, never this file.
-export const ART_PIECES: Record<string, { from: string; w: number; h: number; src: string }> = {
+export const ART_PIECES: Record<string, { from: string; w: number; h: number; src: string; box?: number[] }> = {
 ${Object.entries(pieces).map(([id, p]) => `${JSON.stringify(id)}: ${JSON.stringify(p)}`).join(',\n')}
 };
 `);

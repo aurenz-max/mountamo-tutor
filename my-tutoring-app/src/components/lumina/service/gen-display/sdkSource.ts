@@ -382,13 +382,9 @@ function steadyTaps(times, period, tol) {
 // Buddy (12-12): one animated animal friend for every canvas, with a face that shows a feeling and moves that act a
 // word out. Drawn standing on (x, y), about 170 units tall at size 1. Play an act again by changing actKey.
 // ---------------------------------------------------------------------------------------------------------------
-const BUDDY_KINDS = {
-  bear: { fur: '#b7793e', belly: '#f3d9a4', ear: 'round', snout: true },
-  dog: { fur: '#d6a36a', belly: '#fdf0d5', ear: 'flop', snout: true },
-  cat: { fur: '#f59e0b', belly: '#fde7c2', ear: 'point', whiskers: true },
-  bunny: { fur: '#e2e8f0', belly: '#ffffff', ear: 'long' },
-  lion: { fur: '#f5b041', belly: '#fde9b5', ear: 'round', mane: '#a0522d', snout: true },
-  frog: { fur: '#4ade80', belly: '#d9f99d', ear: 'none', frog: true },
+const BUDDY_KINDS = { // fur: how bright the modelled coat is, to dye it another colour
+  bear: { fur: '#c08746' }, dog: { fur: '#d9b478' }, cat: { fur: '#e8a030', whiskers: true },
+  bunny: { fur: '#e2e4ea' }, lion: { fur: '#e6b93c' }, frog: { fur: '#55c14a', frog: true },
 };
 const BUDDY_CSS = '.lxb{transform-box:fill-box;transform-origin:50% 100%}'
   + '.lxb-jump{animation:lxbJump .8s ease-out}@keyframes lxbJump{0%{transform:none}15%{transform:scaleY(.88)}50%{transform:translateY(-70px)}80%{transform:none}90%{transform:scaleY(.94)}100%{transform:none}}'
@@ -408,73 +404,101 @@ const BUDDY_CSS = '.lxb{transform-box:fill-box;transform-origin:50% 100%}'
 /**
  * An animal friend. kind: 'bear'|'dog'|'cat'|'bunny'|'lion'|'frog'. mood: 'calm'|'happy'|'sad'|'sleepy'|'surprised'|'scared'|'cross'.
  * act: 'jump'|'spin'|'dance'|'wave'|'nod'|'shake'|'sleep'|'eat'|'hide'|null, played once each time actKey changes ('sleep' loops).
- * talking: true moves the mouth. Use it inside an <svg>; give it an id and onClick when the child can tap it.
+ * talking: true moves the mouth. color dyes its coat; suit dresses it in one colour. sit: true sits it down with its soles out
+ * (bear, bunny, cat). away: true shows a bear from behind. arms: 'down'|'up'|'none'. mood 'blank' leaves the face off. floor={false}: no shadow under it.
+ * part: 'head' or 'arm' draws that alone, its middle on x, y and turned by turn degrees: a paw in front of the thing it holds. Use it inside an <svg>; give it an id and onClick when the child can tap it.
  */
-function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClick, label }) {
-  const k = BUDDY_KINDS[kind] || BUDDY_KINDS.bear, fur = color || k.fur, ink = '#3b2410', m = mood || 'calm';
-  const s = size || 1;
+function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, suit, sit, away, arms, part, turn, floor, onClick, label }) {
+  const k = BUDDY_KINDS[kind] ? kind : 'bear', K = BUDDY_KINDS[k], ink = '#2a1a10', m = mood || 'calm';
+  const back = away && k === 'bear', seat = sit && !!ART_PIECES[k + '-sit'];
+  const only = part, held = arms || 'down', paws = seat ? [48, -60, 46] : [39, -54, 18]; // where the arms hang
+  const s = size || 1, asleep = m === 'sleepy' || act === 'sleep', open = talking || act === 'eat';
+  const named = (c, of) => (c ? 'lxb' + of + k + String(c).replace(/[^a-z0-9]/gi, '') : null), tint = named(color, 'Tint'), cloth = named(suit, 'Suit');
+  // The modelled pieces (qa/drawings/scenery/cast.mjs): each knows where it lies about the friend's own origin.
+  const piece = (name) => { const p = ART_PIECES[k + '-' + name], b = p.box; const dye = cloth && name !== 'head' ? cloth : tint; return <image href={p.src} x={b[0] * 40} y={b[1] * 40} width={b[2] * 40} height={b[3] * 40} preserveAspectRatio="none" style={dye ? { filter: 'url(#' + dye + ')' } : undefined} />; };
+  const line = { fill: 'none', stroke: ink, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const ex = K.frog ? 20 : 14, ey = K.frog ? -138 : -117;
   const eye = (cx) => {
-    if (m === 'sleepy' || act === 'sleep') return <path d={'M ' + (cx - 7) + ' -116 q 7 6 14 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />;
-    if (m === 'happy') return <path d={'M ' + (cx - 7) + ' -114 q 7 -9 14 0'} fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" />;
-    if (m === 'scared' || m === 'surprised') return <g><circle cx={cx} cy={-117} r="9" fill="#fff" stroke={ink} strokeWidth="2.5" /><circle cx={cx} cy={-116} r={m === 'scared' ? 3 : 4.5} fill={ink} /></g>;
-    return <g><circle cx={cx} cy={-116} r="6" fill={ink} /><circle cx={cx + 2} cy={-118} r="2" fill="#fff" /></g>;
+    if (m === 'blank') return null;
+    if (asleep || m === 'happy') return (
+      <g>
+        {K.frog && <g><circle cx={cx} cy={ey} r="10.4" fill={color || '#6fd563'} /><circle cx={cx} cy={ey} r="10.4" fill="url(#lxbSheen)" /></g>}
+        {asleep ? <path d={'M ' + (cx - 7) + ' ' + (ey + 1) + ' q 7 6 14 0'} {...line} strokeWidth="3.6" /> : <path d={'M ' + (cx - 7) + ' ' + (ey + 3) + ' q 7 -10 14 0'} {...line} strokeWidth="4.2" />}
+      </g>
+    );
+    const wide = m === 'scared' || m === 'surprised', r = K.frog ? (m === 'scared' ? 3.4 : 5.6) : wide ? (m === 'scared' ? 3.6 : 5.4) : 6.4;
+    return (
+      <g>
+        {wide && !K.frog && <g><circle cx={cx} cy={ey} r="9.6" fill="#fdfdfb" /><circle cx={cx} cy={ey} r="9.6" fill="url(#lxbBall)" /></g>}
+        <ellipse cx={cx} cy={ey + (wide ? 0.6 : 0)} rx={r} ry={r * (wide || K.frog ? 1 : 1.22)} fill="url(#lxbEye)" />
+        <circle cx={cx - r * 0.3} cy={ey - r * 0.42} r={r * 0.32} fill="#fff" /><circle cx={cx + r * 0.32} cy={ey + r * 0.45} r={r * 0.15} fill="#fff" opacity="0.6" />
+      </g>
+    );
   };
   const brow = (cx, side) => {
-    if (m === 'sad' || m === 'scared') return <path d={'M ' + (cx - 8) + ' ' + (side < 0 ? -128 : -134) + ' L ' + (cx + 8) + ' ' + (side < 0 ? -134 : -128)} stroke={ink} strokeWidth="3.5" strokeLinecap="round" />;
-    if (m === 'cross') return <path d={'M ' + (cx - 8) + ' ' + (side < 0 ? -134 : -127) + ' L ' + (cx + 8) + ' ' + (side < 0 ? -127 : -134)} stroke={ink} strokeWidth="4" strokeLinecap="round" />;
-    if (m === 'surprised') return <path d={'M ' + (cx - 8) + ' -136 q 8 -5 16 0'} fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round" />;
+    const at = K.frog ? -152 : -131, out = m === 'cross' ? -3.5 : 3.5;
+    if (m === 'sad' || m === 'scared' || m === 'cross') return <path d={'M ' + (cx - 8) + ' ' + (at + (side < 0 ? out : -out)) + ' L ' + (cx + 8) + ' ' + (at + (side < 0 ? -out : out))} {...line} strokeWidth="3.8" />;
+    if (m === 'surprised') return <path d={'M ' + (cx - 8) + ' ' + (at - 4) + ' q 8 -5 16 0'} {...line} strokeWidth="3.4" />;
     return null;
   };
-  const my = k.frog ? -100 : -94;
-  const mouth = talking || act === 'eat' ? <ellipse cx="0" cy={my} rx="9" ry="7" fill="#7f1d1d" stroke={ink} strokeWidth="2.5" />
-    : m === 'happy' ? <path d={'M -14 ' + (my - 4) + ' Q 0 ' + (my + 12) + ' 14 ' + (my - 4) + ' Z'} fill="#7f1d1d" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
-    : m === 'sad' ? <path d={'M -11 ' + (my + 5) + ' Q 0 ' + (my - 6) + ' 11 ' + (my + 5)} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />
-    : m === 'surprised' || m === 'scared' ? <ellipse cx="0" cy={my} rx="7" ry={m === 'scared' ? 5 : 9} fill="#7f1d1d" stroke={ink} strokeWidth="2.5" />
-    : m === 'cross' ? <path d={'M -10 ' + (my + 3) + ' L 10 ' + (my + 3)} stroke={ink} strokeWidth="4" strokeLinecap="round" />
-    : m === 'sleepy' ? <ellipse cx="0" cy={my + 1} rx="4" ry="3.5" fill="#7f1d1d" />
-    : <path d={'M -9 ' + (my - 1) + ' Q 0 ' + (my + 7) + ' 9 ' + (my - 1)} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />;
-  const ears = k.ear === 'round' ? [-30, 30].map((ex) => <g key={ex}><circle cx={ex} cy={-146} r="15" fill={fur} stroke={ink} strokeWidth="3" /><circle cx={ex} cy={-146} r="7" fill={k.belly} /></g>)
-    : k.ear === 'point' ? [-1, 1].map((d) => <path key={d} d={'M ' + d * 14 + ' -146 L ' + d * 34 + ' -168 L ' + d * 38 + ' -128 Z'} fill={fur} stroke={ink} strokeWidth="3" strokeLinejoin="round" />)
-    : k.ear === 'long' ? [-1, 1].map((d) => <g key={d}><ellipse cx={d * 16} cy={-180} rx="11" ry="34" fill={fur} stroke={ink} strokeWidth="3" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /><ellipse cx={d * 16} cy={-178} rx="5" ry="24" fill="#fbcfe8" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /></g>)
-    : k.ear === 'flop' ? [-1, 1].map((d) => <ellipse key={d} cx={d * 38} cy={-112} rx="12" ry="26" fill="#8b5a2b" stroke={ink} strokeWidth="3" transform={'rotate(' + d * -14 + ' ' + d * 38 + ' -132)'} />)
-    : null;
+  const my = K.frog ? -98 : -92;
+  const hollow = (rx, ry, tongue) => <g><ellipse cx="0" cy={my} rx={rx} ry={ry} fill="url(#lxbMouth)" />{tongue && <ellipse cx="0" cy={my + ry * 0.55} rx={rx * 0.6} ry={ry * 0.4} fill="#e2687c" />}</g>;
+  const mouth = m === 'blank' ? null : open ? hollow(9.5, 7.5, true)
+    : m === 'happy' ? <g><path d={'M -13 ' + (my - 4) + ' Q 0 ' + (my - 1) + ' 13 ' + (my - 4) + ' Q 11 ' + (my + 9) + ' 0 ' + (my + 9) + ' Q -11 ' + (my + 9) + ' -13 ' + (my - 4) + ' Z'} fill="url(#lxbMouth)" /><ellipse cx="0" cy={my + 5.6} rx="6.4" ry="3" fill="#e2687c" /></g>
+    : m === 'sad' ? <path d={'M -10 ' + (my + 4) + ' Q 0 ' + (my - 6) + ' 10 ' + (my + 4)} {...line} strokeWidth="3.4" />
+    : m === 'surprised' ? hollow(6.5, 8, false) : m === 'scared' ? hollow(7, 4.6, false)
+    : m === 'cross' ? <path d={'M -9 ' + (my + 2) + ' Q 0 ' + my + ' 9 ' + (my + 2)} {...line} strokeWidth="3.8" />
+    : m === 'sleepy' ? hollow(3.8, 3.2, false)
+    : <path d={'M -9 ' + (my - 2) + ' Q 0 ' + (my + 6) + ' 9 ' + (my - 2)} {...line} strokeWidth="3.4" />;
   return (
     <g id={id} transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }} aria-label={label || kind || 'bear'}>
       <style>{BUDDY_CSS}</style>
-      <defs><radialGradient id="lxbSheen" cx="0.36" cy="0.26" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient></defs>
-      <rect x="-60" y="-200" width="120" height="206" fill="transparent" />
-      <ellipse cx="0" cy="2" rx="50" ry="9" fill="#000" opacity="0.2" />
-      <ellipse cx="0" cy="2" rx="34" ry="5" fill="#000" opacity="0.14" />
+      <defs>
+        <radialGradient id="lxbSheen" cx="0.36" cy="0.26" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient>
+        <radialGradient id="lxbBall" cx="0.4" cy="0.35" r="0.7"><stop offset="0.5" stopColor="#1e293b" stopOpacity="0" /><stop offset="1" stopColor="#1e293b" stopOpacity="0.4" /></radialGradient>
+        <radialGradient id="lxbEye" cx="0.42" cy="0.35" r="0.75"><stop offset="0" stopColor="#4a3a34" /><stop offset="0.6" stopColor="#17100d" /><stop offset="1" stopColor="#060403" /></radialGradient>
+        <radialGradient id="lxbMouth" cx="0.5" cy="0.2" r="0.9"><stop offset="0" stopColor="#3b0a12" /><stop offset="1" stopColor="#8d2233" /></radialGradient>
+        <radialGradient id="lxbFloor"><stop offset="0" stopColor="#0f1a14" stopOpacity="0.42" /><stop offset="0.55" stopColor="#0f1a14" stopOpacity="0.22" /><stop offset="1" stopColor="#0f1a14" stopOpacity="0" /></radialGradient>
+        {tint && <BuddyTint id={tint} color={color} own={K.fur} pale={0.85} />}{cloth && <BuddyTint id={cloth} color={suit} own={K.fur} pale={0.12} />}
+      </defs>
+      {!only && <rect x="-60" y="-200" width="120" height="206" fill="transparent" />}
+      {!only && floor !== false && <ellipse cx="4" cy="1" rx={seat ? 78 : 62} ry="12" fill="url(#lxbFloor)" />}
       <g style={{ pointerEvents: 'none' }}>
         <g key={(act || 'still') + ':' + (actKey == null ? '' : actKey)} className={'lxb' + (act ? ' lxb-' + act : '') + (talking ? ' lxb-talk' : '')}>
-          {[-20, 20].map((fx) => <ellipse key={fx} cx={fx} cy={-8} rx="16" ry="10" fill={fur} stroke={ink} strokeWidth="3" />)}
-          <ellipse cx="0" cy="-50" rx="40" ry="44" fill={fur} stroke={ink} strokeWidth="3" />
-          <ellipse cx="0" cy="-44" rx="25" ry="29" fill={k.belly} />
-          <ellipse cx="0" cy="-50" rx="40" ry="44" fill="url(#lxbSheen)" />
-          <ellipse cx="-40" cy="-54" rx="10" ry="22" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(18 -40 -54)" />
-          {act === 'wave'
-            ? <g className="lxb-arm"><ellipse cx="58" cy="-98" rx="10" ry="26" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(28 58 -98)" /></g>
-            : <ellipse cx="40" cy="-54" rx="10" ry="22" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(-18 40 -54)" />}
-          <g className="lxb-head">
-            {k.mane && <g fill={k.mane} stroke={ink} strokeWidth="2.5">{Array.from({ length: 12 }, (_, i) => <circle key={i} cx={Math.cos(i * Math.PI / 6) * 44} cy={-114 + Math.sin(i * Math.PI / 6) * 44} r="16" />)}</g>}
-            {ears}
-            {k.frog && [-1, 1].map((d) => <circle key={d} cx={d * 20} cy={-138} r="16" fill={fur} stroke={ink} strokeWidth="3" />)}
-            <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill={fur} stroke={ink} strokeWidth="3" />
-            <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill="url(#lxbSheen)" />
-            {k.snout && <ellipse cx="0" cy="-99" rx="17" ry="13" fill={k.belly} />}
-            {k.frog ? [-20, 20].map((ex) => <g key={ex}><circle cx={ex} cy={-138} r="9" fill="#fff" />{(m === 'sleepy' || act === 'sleep' || m === 'happy') ? <path d={'M ' + (ex - 6) + ' -138 q 6 ' + (m === 'happy' ? -7 : 5) + ' 12 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" /> : <circle cx={ex} cy={-137} r={m === 'scared' ? 3 : 5} fill={ink} />}</g>)
-              : <g>{eye(-14)}{eye(14)}{brow(-14, -1)}{brow(14, 1)}</g>}
-            {!k.frog && <ellipse cx="0" cy="-106" rx="6" ry="4.5" fill={kind === 'cat' || kind === 'bunny' ? '#f472b6' : ink} />}
-            {k.whiskers && [-1, 1].map((d) => <g key={d} stroke={ink} strokeWidth="2" strokeLinecap="round"><path d={'M ' + d * 14 + ' -102 L ' + d * 36 + ' -106'} /><path d={'M ' + d * 14 + ' -98 L ' + d * 36 + ' -94'} /></g>)}
-            {(m === 'happy' || m === 'scared') && [-26, 26].map((cx) => <circle key={cx} cx={cx} cy={-100} r="6" fill="#fb7185" opacity={m === 'happy' ? 0.55 : 0} />)}
+          {!only && !back && held === 'down' && <g transform={'translate(' + -paws[0] + ' ' + paws[1] + ') rotate(' + paws[2] + ')'}>{piece('arm')}</g>}
+          {!only && !back && held === 'down' && act !== 'wave' && <g transform={'translate(' + paws[0] + ' ' + paws[1] + ') rotate(' + -paws[2] + ')'}>{piece('arm')}</g>}
+          {!only && !back && held === 'up' && [-1, 1].map((d) => <g key={d} transform={'translate(' + d * 47 + ' -92) rotate(' + d * 32 + ')'}>{piece('arm')}</g>)}
+          {only === 'arm' && <g transform={'rotate(' + (turn || 0) + ')'}>{piece('arm')}</g>}
+          {!only && (back ? piece('away') : piece(seat ? 'sit' : 'body'))}
+          {act === 'wave' && <g className="lxb-arm"><g transform="translate(54 -94) rotate(28)">{piece('arm')}</g></g>}
+          {!only && !back && <ellipse cx="0" cy="-78" rx="27" ry="7" fill="#1c0f06" opacity="0.2" />}
+          {only !== 'arm' && !back && <g className="lxb-head"><g transform={only === 'head' ? 'translate(0 112) rotate(' + (turn || 0) + ' 0 -112)' : undefined}>
+            {piece('head')}
+            {eye(-ex)}{eye(ex)}{brow(-ex, -1)}{brow(ex, 1)}
+            {K.whiskers && [-1, 1].map((d) => <g key={d} {...line} strokeWidth="1.7" strokeOpacity="0.75"><path d={'M ' + d * 17 + ' -100 Q ' + d * 28 + ' -105 ' + d * 40 + ' -104'} /><path d={'M ' + d * 17 + ' -97 Q ' + d * 28 + ' -97 ' + d * 39 + ' -93'} /></g>)}
+            {m === 'happy' && [-27, 27].map((cx) => <ellipse key={cx} cx={cx} cy={-104} rx="7" ry="5" fill="#fb7185" opacity="0.38" />)}
             <g className="lxb-mouth">{mouth}</g>
-            {m === 'sad' && <path d="M 20 -108 q 5 9 0 13 q -5 -4 0 -13 Z" fill="#60a5fa" stroke="#1e3a8a" strokeWidth="1.5" />}
-            {m === 'scared' && <path d="M -44 -130 q -6 8 0 12 M 44 -130 q 6 8 0 12" fill="none" stroke="#93c5fd" strokeWidth="3" strokeLinecap="round" />}
-          </g>
+            {m === 'sad' && <g><path d="M 22 -107 q 6 10 0 14.5 q -6 -4.5 0 -14.5 Z" fill="#5aa9ee" /><ellipse cx="20.6" cy="-97" rx="1.3" ry="2.2" fill="#fff" opacity="0.85" /></g>}
+            {m === 'scared' && <path d="M -46 -130 q -6 8 0 12 M 46 -130 q 6 8 0 12" fill="none" stroke="#93c5fd" strokeWidth="3" strokeLinecap="round" />}
+          </g></g>}
         </g>
-        {(act === 'sleep' || m === 'sleepy') && <text className="lxb-z" x="34" y="-150" fontSize="24" fontWeight="700" fill="#e0e7ff">z</text>}
+        {asleep && !only && <text className="lxb-z" x="34" y="-150" fontSize="24" fontWeight="700" fill="#e0e7ff">z</text>}
       </g>
     </g>
+  );
+}
+
+/** Dyes a friend's coat: what was as bright as its own fur becomes the colour, with the same shade below it and light above it. */
+function BuddyTint({ id, color, own, pale }) {
+  const c = document.createElement('canvas').getContext('2d');
+  const rgb = (v) => { let h = '#888888'; if (c) { c.fillStyle = '#888888'; c.fillStyle = v; h = c.fillStyle; } else if (/^#[0-9a-f]{6}$/i.test(v)) h = v; return /^#/.test(h) ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) : [0.53, 0.53, 0.53]; };
+  const to = rgb(color), f = rgb(own), L = 0.3 * f[0] + 0.59 * f[1] + 0.11 * f[2];
+  const steps = (v) => Array.from({ length: 13 }, (_, i) => { const t = i / 12; return (t <= L ? v * t / L : v + (1 - v) * pale * (t - L) / (1 - L)).toFixed(3); }).join(' ');
+  return (
+    <filter id={id} colorInterpolationFilters="sRGB">
+      <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0 0.3 0.59 0.11 0 0 0.3 0.59 0.11 0 0 0 0 0 1 0" />
+      <feComponentTransfer><feFuncR type="table" tableValues={steps(to[0])} /><feFuncG type="table" tableValues={steps(to[1])} /><feFuncB type="table" tableValues={steps(to[2])} /></feComponentTransfer>
+    </filter>
   );
 }
 

@@ -42,12 +42,9 @@ function Display({ params, lumina }) {
           <Art.Rug x={460} y={384} rx={206} ry={50} color="#f9a8d4" />
           <Art.Shadow x={148} y={404} w={230} h={12} /><ellipse cx="148" cy="396" rx="110" ry="27" fill="#5eead4" /><ellipse cx="148" cy="396" rx="110" ry="27" fill={Art.fill.shade} />
           <g id="bear" transform="translate(148 0)"><Art.Bounce play={taps} kind="squash">
-            {[-1, 1].map(s => <g key={s}><circle cx={s * 46} cy="140" r="21" fill={fur} stroke={line} strokeWidth="3" /><circle cx={s * 46} cy="140" r="11" fill="#e7c78f" /><ellipse cx={s * 34} cy="386" rx="31" ry="18" fill={fur} stroke={line} strokeWidth="3" /></g>)}
-            <path d="M -58 380 Q -78 250 0 242 Q 78 250 58 380 Z" fill={pj ? '#a5b4fc' : fur} stroke={pj ? '#4338ca' : line} strokeWidth="3" /><path d="M -58 380 Q -78 250 0 242 Q 78 250 58 380 Z" fill={Art.fill.shade} />{pj ? [[-34, 290], [-38, 340], [36, 296], [40, 346], [0, 366], [4, 268]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" fill="#fde047" />) : <ellipse cy="320" rx="38" ry="48" fill="#e7c78f" />}
-            <circle cy="186" r="66" fill={fur} stroke={line} strokeWidth="3" /><circle cy="186" r="66" fill="url(#bbBall)" /><ellipse cy="208" rx="34" ry="25" fill="#e7c78f" />
-            {pj ? [-26, 26].map(x => <path key={x} d={`M ${x - 11} 178 Q ${x} 187 ${x + 11} 178`} fill="none" stroke="#1c1917" strokeWidth="5" strokeLinecap="round" />) : [-26, 26].map(x => <g key={x}><circle cx={x} cy="176" r="8" fill="#1c1917" /><circle cx={x + 2.5} cy="173" r="2.8" fill="#fff" /></g>)}
-            <ellipse cy="197" rx="10" ry="7" fill="#1c1917" />{pj ? <ellipse cy="220" rx="13" ry="12" fill="#7f1d1d" /> : <path d="M -13 212 Q 0 225 13 212" fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />}
-            {done === 1 && <g fill="#4a2c12">{[[-42, 160, 13], [38, 218, 11], [-30, 270, 14], [44, 300, 12], [-48, 346, 13], [28, 362, 12], [14, 134, 10]].map(([x, y, r], i) => <path key={i} transform={`translate(${x} ${y}) scale(${r / 10})`} d="M -10 0 Q -12 -9 -2 -9 Q 6 -14 10 -4 Q 15 4 6 8 Q 0 13 -6 8 Q -13 8 -10 0 Z" />)}</g>}
+            <Buddy kind="bear" x={0} y={402} size={1.75} mood={pj ? 'sleepy' : 'calm'} suit={pj ? '#a5b4fc' : undefined} />
+            {pj && <g fill="#fde047">{[[-34, 290], [-44, 330], [36, 296], [44, 340], [-14, 364], [4, 280], [8, 326]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" />)}</g>}
+            {done === 1 && <g fill="#4a2c12" transform="translate(0 16)">{[[-42, 160, 13], [38, 218, 11], [-30, 270, 14], [44, 300, 12], [-48, 346, 13], [28, 362, 12], [14, 134, 10]].map(([x, y, r], i) => <path key={i} transform={`translate(${x} ${y}) scale(${r / 10})`} d="M -10 0 Q -12 -9 -2 -9 Q 6 -14 10 -4 Q 15 4 6 8 Q 0 13 -6 8 Q -13 8 -10 0 Z" />)}</g>}
             {done === 2 && <g fill="#7dd3fc" stroke="#0369a1" strokeWidth="1.5">{[[-60, 190], [58, 170], [-22, 128], [24, 126], [-62, 310], [62, 300], [-28, 250], [40, 262]].map(([x, y], i) => <path key={i} className="bbDrip" style={{ animationDelay: `${-i * 0.23}s` }} d={`M ${x} ${y} q 10 15 0 22 q -10 -7 0 -22 Z`} />)}</g>}
           </Art.Bounce></g>
         </g>
@@ -57,7 +54,7 @@ function Display({ params, lumina }) {
             <rect x="-60" y="-60" width="120" height="120" fill="transparent" /><g style={{ pointerEvents: 'none' }}>{held !== i && <Art.Shadow x={0} y={50} w={84} />}{pic(t, 1)}</g>
           </g>;
         })}
-        {held !== null && <g style={{ pointerEvents: 'none' }}>{[-1, 1].map(s => <ellipse key={s} cx={HANDS.x + s * 54} cy="312" rx="18" ry="26" fill={pj ? '#a5b4fc' : fur} stroke={pj ? '#4338ca' : line} strokeWidth="3" transform={`rotate(${s * 24} ${HANDS.x + s * 54} 312)`} />)}</g>}
+        {held !== null && <g style={{ pointerEvents: 'none' }}>{[-1, 1].map(s => <Buddy key={s} part="arm" kind="bear" x={HANDS.x + s * 68} y={318} size={1.5} turn={s * 26} suit={pj ? '#a5b4fc' : undefined} />)}</g>}
         <Art.Burst x={HANDS.x} y={HANDS.y} kind="pop" play={taps} />
         </Art.Scene>
       </svg>

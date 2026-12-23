@@ -29,7 +29,7 @@ function Display({ params, lumina }) {
     hat: <g><path d="M -46 16 Q -44 -40 0 -42 Q 44 -40 46 16 Z" fill="#16a34a" {...L} /><rect x="-52" y="8" width="104" height="22" rx="10" fill="#86efac" {...L} /><circle cy="-46" r="13" fill="#f8fafc" {...L} /></g>,
     ring: <g><path fillRule="evenodd" d="M 0 -46 A 46 46 0 1 0 0 46 A 46 46 0 1 0 0 -46 Z M 0 -18 A 18 18 0 1 1 0 18 A 18 18 0 1 1 0 -18 Z" fill="#f472b6" {...L} />{[0, 90, 180, 270].map(a => <path key={a} transform={`rotate(${a})`} d="M -8 -45 L -5 -19 H 5 L 8 -45 Z" fill="#fff" />)}</g>,
   };
-  const WORN = { umbrella: [430, 112, 1.5], glasses: [BX, 116, 0.95], scarf: [BX, 204, 1], boots: [BX, 286, 1.05], crown: [BX, 54, 0.9], hat: [BX, 62, 1.15], ring: [BX, 238, 1.5] };
+  const WORN = { umbrella: [430, 112, 1.5], glasses: [BX, 116, 0.95], scarf: [BX, 192, 1.1], boots: [BX, 288, 1.2], crown: [BX, 46, 0.95], hat: [BX, 62, 1.15], ring: [BX, 240, 1.7] };
   const thing = i => { const held = drag && drag.i === i, w = WORN[things[i]], p = held ? [drag.x, drag.y, 1.1] : on === i ? w : [BX + (i - 1) * 190, 398, 0.92]; return <g key={i} id={'thing-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p[0]}px, ${p[1]}px) scale(${p[2]})`, transition: held ? 'none' : 'transform .3s ease-out' }}><rect x="-56" y="-56" width="112" height="112" fill="transparent" />{on === i && !held ? <Art.Bounce play={dons} kind="pop-in">{art[things[i]]}</Art.Bounce> : art[things[i]]}</g>; };
   const all = things.map((_, i) => i), fur = 'url(#wtFur)', ln = { stroke: '#713f12', strokeWidth: 3 };
 
@@ -45,10 +45,8 @@ function Display({ params, lumina }) {
           <Art.Shadow x={590} y={290} w={110} /><Art.Tree x={590} y={290} s={0.8} kind={weather === 'snow' ? 'pine' : 'round'} />
           {weather === 'rain' && <g>{[[180, 300, 64, 11], [500, 306, 48, 9]].map(([x, y, rx, ry]) => <g key={x}><ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#93c5fd" /><ellipse cx={x} cy={y} rx={rx} ry={ry} fill={Art.fill.water} opacity="0.7" /></g>)}</g>}
           {/* Bear */}
-          <Art.Shadow x={BX} y={320} w={180} h={12} />
           <g transform={`translate(${BX} 0)`}>
-            {[-1, 1].map(s => <g key={s}><ellipse cx={s * 28} cy="302" rx="27" ry="20" fill={fur} {...ln} /><ellipse cx={s * 62} cy="216" rx="16" ry="40" fill={fur} {...ln} transform={`rotate(${s * -24} ${s * 62} 216)`} /><circle cx={s * 44} cy="72" r="23" fill={fur} {...ln} /><circle cx={s * 44} cy="72" r="12" fill="#f3d9b1" /></g>)}
-            <ellipse cy="236" rx="60" ry="62" fill={fur} {...ln} /><ellipse cy="240" rx="36" ry="42" fill="#f3d9b1" /><circle cy="122" r="62" fill={fur} {...ln} /><ellipse cy="144" rx="31" ry="23" fill="#f3d9b1" /><ellipse cy="134" rx="11" ry="8" fill="#1c1917" /><path d="M -13 150 Q 0 161 13 150" fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />{[-25, 25].map(x => <g key={x}><circle cx={x} cy="114" r="8" fill="#1c1917" /><circle cx={x + 2.5} cy="111" r="2.8" fill="#fff" /></g>)}
+            <Buddy kind="bear" x={0} y={320} size={1.75} />
           </g>
           {/* the pegs */}
           <path d={`M 0 328 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#e9c9a0" /><path d={`M 0 328 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={Art.fill.woodLight} /><rect y="324" width={W} height="14" fill={Art.fill.wood} />{all.map(i => <g key={i}><rect x={BX + (i - 1) * 190 - 68} y="344" width="136" height="108" rx="16" fill="#fff7ed" stroke="#a16207" strokeWidth="3" /></g>)}
