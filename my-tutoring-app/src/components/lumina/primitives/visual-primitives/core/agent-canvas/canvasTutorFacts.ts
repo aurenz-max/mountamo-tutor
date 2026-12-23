@@ -16,6 +16,7 @@ export const TUTOR_HIDES: Readonly<Record<string, readonly string[]>> = {
   'count-out-loud': ['frogsOnTheLog'],
   'count-the-chicks': ['chicks', 'ducks', 'bugs'],
   'digger-scoops': ['card'],
+  'load-the-ship': ['card'],
   'give-the-same': ['bearHas'],
   'how-many-bugs': ['bugs', 'chicks', 'ducks'],
   'key-letters': ['card'],

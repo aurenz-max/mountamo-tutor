@@ -1,0 +1,585 @@
+{
+ "id": "load-the-ship",
+ "title": "Load the Ship",
+ "request": {
+  "topic": "Cargo ships and cranes: count out containers",
+  "grade": "preschool (age 4)",
+  "objective": "Count out a set of 2 to 5: put exactly that many containers on the ship, then stop."
+ },
+ "from": "written by Claude Code (no model call), asked for by Chris's project, 2026-12-22",
+ "program": "program.tsx",
+ "polish": [
+  "The step after digger-scoops (sets to 3): sets to 5, and the child picks each thing to move instead of tapping one machine again and again.",
+  "Every tap on a container is one trip. Taps made while the crane is busy wait in turn, and a waiting container has a ring round it. A second tap on a waiting one takes the first tap back.",
+  "Too many is fixed in the world: a tap on a container on the ship brings it back to the quay.",
+  "Six containers and never more than five asked for, so using them all is always wrong. The ship has room for six, so a full deck is not the answer either.",
+  "The goal is met once the crane has let go and has nothing left to carry, so the child sees the ship as it is before the lesson says yes.",
+  "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
+  "The last two are the stretch run: some are on the ship at the start. One needs more. The other has too many, and its miss takes away only one."
+ ],
+ "problems": [
+  {
+   "params": {
+    "want": 2,
+    "card": "boxes",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Load two containers on the ship.",
+   "goal": "Two containers are on the ship.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 3,
+    "card": "boxes",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Load three containers on the ship.",
+   "goal": "Three containers are on the ship.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 4,
+    "card": "boxes",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Load four containers on the ship.",
+   "goal": "Four containers are on the ship.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 3,
+    "card": "dots",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Look at the dots. Load that many.",
+   "goal": "Three containers are on the ship.",
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 4,
+    "card": "dots",
+    "place": "scatter",
+    "start": 0
+   },
+   "ask": "One container for every dot.",
+   "goal": "Four containers are on the ship.",
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 5,
+    "card": "dots",
+    "place": "scatter",
+    "start": 0
+   },
+   "ask": "One container for each dot on the card.",
+   "goal": "Five containers are on the ship.",
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 4,
+    "card": "dots",
+    "place": "scatter",
+    "start": 2
+   },
+   "ask": "Two are on the ship already. Make it four.",
+   "goal": "Four containers are on the ship.",
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  },
+  {
+   "params": {
+    "want": 3,
+    "card": "dots",
+    "place": "scatter",
+    "start": 5
+   },
+   "ask": "Too many! The ship can only take three.",
+   "goal": "Three containers are on the ship.",
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "one tap, one container carried, stop at the number",
+  "summary": "Count out a set to 5: the child has a crane load exactly two, three, four or five containers onto a cargo ship to match a picture card, one at a time and stopping, and takes one back when there are too many (ships, cranes and containers)."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "rocket",
+ "words": [
+  "rocket",
+  "rocket ship",
+  "spaceship"
+ ],
+ "emoji": [
+  "🚀"
+ ],
+ "kind": "vehicle",
+ "subject": "a white and red rocket flying up with fire coming from its engine",
+ "about": "A tall white body with a pointed red nose, round windows, three red fins and a bright orange flame under its engine.",
+ "shows": [
+  "space",
+  "going up",
+  "shapes: cone and cylinder",
+  "fast"
+ ],
+ "moves": "its flame flickers as it flies up",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it blasts off to space",
+  "stand_in": "🚀"
+ }
+}

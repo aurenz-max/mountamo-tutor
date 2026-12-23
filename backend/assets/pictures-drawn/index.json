@@ -578,6 +578,56 @@
    "named": "Hanging bell"
   },
   {
+   "id": "bike-drawing",
+   "words": [
+    "bike"
+   ],
+   "emoji": [
+    "🚲"
+   ],
+   "subject": "a blue bicycle with two big wheels, seen from the side",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it has two wheels and you pedal it",
+    "stand_in": "🚲"
+   },
+   "about": "Two big wheels with thin silver spokes, a blue frame, a black seat, handlebars, two pedals and a chain.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "exercise",
+    "circles",
+    "counting two wheels"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "frame",
+    "pedals",
+    "handlebars",
+    "chain",
+    "seat"
+   ],
+   "moves": "its wheels and pedals go round",
+   "forms": {
+    "drawing": {
+     "file": "6f3d929f3db8b5e5.svg",
+     "width": 703,
+     "height": 456
+    },
+    "moving": {
+     "file": "0bb9745aafb8d20d.svg",
+     "width": 703,
+     "height": 456
+    }
+   },
+   "named": "Bicycle",
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bike"
+   }
+  },
+  {
    "id": "book-drawing",
    "words": [
     "book"
@@ -2982,6 +3032,53 @@
    "named": "Straw sun hat"
   },
   {
+   "id": "helicopter-drawing",
+   "words": [
+    "helicopter"
+   ],
+   "emoji": [
+    "🚁"
+   ],
+   "subject": "a red and white rescue helicopter with its blades spinning, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "its big blades spin on top so it can fly straight up",
+    "stand_in": "🚁"
+   },
+   "about": "A round body with big windows in front, a long thin tail with a small rotor, four long blades on top and two skids to land on.",
+   "kind": "vehicle",
+   "shows": [
+    "flying",
+    "community helpers",
+    "rescue",
+    "spinning"
+   ],
+   "parts": [
+    "skids",
+    "body",
+    "tail",
+    "rotor"
+   ],
+   "moves": "its blades spin round",
+   "forms": {
+    "drawing": {
+     "file": "433248f7bc21092b.svg",
+     "width": 689,
+     "height": 369
+    },
+    "moving": {
+     "file": "9247c87dc5984b96.svg",
+     "width": 794,
+     "height": 372
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/helicopter"
+   },
+   "named": "Helicopter"
+  },
+  {
    "id": "hen-drawing",
    "words": [
     "hen",
@@ -4479,6 +4576,58 @@
    }
   },
   {
+   "id": "pickup-truck-drawing",
+   "words": [
+    "truck",
+    "pickup truck",
+    "pickup"
+   ],
+   "emoji": [
+    "🛻"
+   ],
+   "subject": "a red pickup truck with crates in its open back, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it has an open back for carrying things",
+    "stand_in": "🛻"
+   },
+   "about": "A red truck with a cab for people in front, a big silver grille and an open bed behind that holds wooden crates.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "carrying things",
+    "vehicle parts",
+    "jobs on a farm"
+   ],
+   "parts": [
+    "shadow",
+    "bed",
+    "body",
+    "front",
+    "wheels",
+    "mirrors",
+    "cab"
+   ],
+   "moves": "its wheels go round as it drives",
+   "forms": {
+    "drawing": {
+     "file": "d20e05f433cf904f.svg",
+     "width": 769,
+     "height": 382
+    },
+    "moving": {
+     "file": "3100096986a922e0.svg",
+     "width": 769,
+     "height": 382
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pickup-truck"
+   },
+   "named": "Pickup truck"
+  },
+  {
    "id": "pig-drawing",
    "words": [
     "pig"
@@ -4924,6 +5073,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/rock"
    },
    "named": "Boulder"
+  },
+  {
+   "id": "rocket-drawing",
+   "words": [
+    "rocket",
+    "rocket ship",
+    "spaceship"
+   ],
+   "emoji": [
+    "🚀"
+   ],
+   "subject": "a white and red rocket flying up with fire coming from its engine",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it blasts off to space",
+    "stand_in": "🚀"
+   },
+   "about": "A tall white body with a pointed red nose, round windows, three red fins and a bright orange flame under its engine.",
+   "kind": "vehicle",
+   "shows": [
+    "space",
+    "going up",
+    "shapes: cone and cylinder",
+    "fast"
+   ],
+   "parts": [
+    "body",
+    "fins",
+    "flame",
+    "engine",
+    "windows"
+   ],
+   "moves": "its flame flickers as it flies up",
+   "forms": {
+    "drawing": {
+     "file": "3c3b2743467236ba.svg",
+     "width": 320,
+     "height": 738
+    },
+    "moving": {
+     "file": "b5328b09c8cdbdbb.svg",
+     "width": 320,
+     "height": 769
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rocket"
+   },
+   "named": "Rocket"
   },
   {
    "id": "rug-drawing",
@@ -5918,6 +6117,58 @@
    "named": "Sunflower"
   },
   {
+   "id": "taxi-drawing",
+   "words": [
+    "taxi",
+    "cab",
+    "taxi cab"
+   ],
+   "emoji": [
+    "🚕"
+   ],
+   "subject": "a yellow taxi cab with a lit sign on its roof, seen from its front left",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "you pay the driver to take you somewhere",
+    "stand_in": "🚕"
+   },
+   "about": "A bright yellow car with a band of black and white checks along its doors and a lit TAXI sign on the roof.",
+   "kind": "vehicle",
+   "shows": [
+    "transport",
+    "community helpers",
+    "going places in the city",
+    "vehicle parts"
+   ],
+   "parts": [
+    "shadow",
+    "body",
+    "front",
+    "wheels",
+    "mirrors",
+    "cabin",
+    "sign"
+   ],
+   "moves": "its wheels go round as it drives",
+   "forms": {
+    "drawing": {
+     "file": "d59767a541274dce.svg",
+     "width": 749,
+     "height": 399
+    },
+    "moving": {
+     "file": "ff9d47d8c0d77732.svg",
+     "width": 749,
+     "height": 399
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/taxi"
+   },
+   "named": "Taxi"
+  },
+  {
    "id": "teddy-bear-drawing",
    "words": [
     "teddy bear",
@@ -6436,6 +6687,54 @@
    "named": "Delivery van"
   },
   {
+   "id": "wagon-drawing",
+   "words": [
+    "wagon",
+    "red wagon"
+   ],
+   "emoji": [],
+   "subject": "a red toy wagon with a long black handle and colored blocks inside",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "you pull it by its long handle",
+    "stand_in": "🛒"
+   },
+   "about": "A shallow red metal box on four black wheels with white hubs, with a long handle in front and toy blocks riding in it.",
+   "kind": "vehicle",
+   "shows": [
+    "toys",
+    "pulling",
+    "counting four wheels",
+    "carrying things"
+   ],
+   "parts": [
+    "shadow",
+    "wheels",
+    "box",
+    "frame",
+    "blocks",
+    "handle"
+   ],
+   "moves": "it rolls along while its handle dips and lifts",
+   "forms": {
+    "drawing": {
+     "file": "b4588b311e7573bc.svg",
+     "width": 789,
+     "height": 347
+    },
+    "moving": {
+     "file": "6cb65aed83e89b69.svg",
+     "width": 807,
+     "height": 347
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wagon"
+   },
+   "named": "Pull wagon"
+  },
+  {
    "id": "water-drop-drawing",
    "words": [
     "water drop",
@@ -6563,6 +6862,54 @@
     "spec": "my-tutoring-app/qa/drawings/specs/web"
    },
    "named": "Orb-weaver spider web"
+  },
+  {
+   "id": "wheel-drawing",
+   "words": [
+    "wheel",
+    "wagon wheel"
+   ],
+   "emoji": [
+    "🛞"
+   ],
+   "subject": "a big wooden wagon wheel with ten spokes and an iron band round it",
+   "lesson": {
+    "category": "machine part",
+    "clue": "it is round and helps things roll",
+    "stand_in": "🛞"
+   },
+   "about": "A round wooden rim with an iron band outside, ten turned wooden spokes and a thick hub in the middle with a hole for the axle.",
+   "kind": "object",
+   "shows": [
+    "circles",
+    "things that roll",
+    "simple machines",
+    "long ago",
+    "counting spokes"
+   ],
+   "parts": [
+    "shadow",
+    "wheel",
+    "hub"
+   ],
+   "moves": "it turns round and round",
+   "forms": {
+    "drawing": {
+     "file": "935bac2c40cfabce.svg",
+     "width": 613,
+     "height": 661
+    },
+    "moving": {
+     "file": "7ea8b139580a5f61.svg",
+     "width": 613,
+     "height": 661
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wheel"
+   },
+   "named": "Wagon wheel"
   },
   {
    "id": "wheel-loader-drawing",
