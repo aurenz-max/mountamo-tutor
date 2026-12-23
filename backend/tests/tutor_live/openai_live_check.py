@@ -26,7 +26,7 @@ from app.services import openai_live  # noqa: E402
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool  # noqa: E402
 
 OUT = Path.cwd() / "tests" / "tutor_live" / "reports" / "openai-live"  # run from backend/
-MAX_USD = 1.00  # all runs together (Chris, 2026-12-22). Raise it only on a new yes.
+MAX_USD = 2.00  # all runs together (Chris raised it from 1.00 on 2026-12-23). Raise it only on a new yes.
 SESSION_USD = 0.15
 SPENT = OUT / "spent.txt"
 
