@@ -832,6 +832,15 @@ def test_the_note_says_what_the_next_words_count_as():
         assert next_words(state) == ""
 
 
+def test_a_hint_starts_from_what_the_child_just_did():
+    # A real session, 2026-12-22: after four popped balloons the hint was "try counting them one by one".
+    from app.services.tutor_instructions import for_your_next_reply as next_words
+    said = next_words(_packet("observer", task="Bunny wants a little balloon."))
+    assert "Start from what they just did" in said and "count" not in said.lower()
+    assert "counting each one" in next_words(_packet("observer", task="How many bugs are on the leaf?"))
+    assert "counting each one" in next_words(_packet("observer", demand={"question": "Count the fish."}))
+
+
 def test_the_note_rides_with_the_state():
     s = PrimitiveState()
     s.reset({})
