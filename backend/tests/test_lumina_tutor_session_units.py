@@ -395,7 +395,12 @@ def test_the_tutor_talks_to_the_child_it_has():
     for grade in ("preschool (age 3)", "Kindergarten", "grade 4"):
         sound = tutor_rules(grade).split("\n\n")[0]
         assert "UPBEAT" in sound and not any(w in sound.lower() for w in ("gentle", "soft", "slow", "calm", "quiet"))
-    assert "sing-song" in tutor_rules("preschool (age 3)") and "sing-song" not in tutor_rules("grade 4")
+    from app.services import tutor_instructions
+    # Cookie for Bear, 2026-12-23: "move one cookie toward Bear, gently" and "the screen showed the bear has a cookie".
+    assert "# HOW YOU TALK WHILE YOU PLAY" in tutor_rules("preschool (age 3)") and "# HOW YOU TALK WHILE YOU PLAY" not in tutor_rules("grade 4")
+    for state in ({"phase": "checked", "workspace": {"progression": "observer", "lastResponse": {"correct": ok}}} for ok in (True, False)):
+        note = tutor_instructions.for_your_next_reply({"task": state}).lower()
+        assert note and not any(w in note for w in ("gently", "screen checked", "softly", "slowly"))
 
 
 def test_prompts_document_session_resumed_tag():
@@ -866,7 +871,40 @@ def test_every_boss_mode_says_what_the_next_words_count_as():
                 offered = "pull_lever" in json.dumps(m["packet"]["choices"])
                 assert ("call pull_lever first" in said) == offered and ("Do not say the screen changed" in said) != offered
             if m["kind"] == "credit" and not key:
-                assert said.startswith("The screen checked their try and it is right."), mode["mode"]
+                assert said.startswith("Their try is right."), mode["mode"]
             else:
                 assert ("Nothing was asked" if mode["mode"] == "not graded" else "The child answers this out loud" if key
                                        else "The child answers this with their hands") in said, (mode["mode"], m["kind"])
+
+
+# ── A preschooler who stops: the task again, with joy (2026-12-23) ──────────
+
+PAUSED = "The learner changed their work and has stopped for 5 seconds without submitting it."
+
+
+def _paused_state(preschool=True, expected=None, **demand):
+    s = PrimitiveState(preschool=preschool)
+    s.merge({"liveRuntime": {"task": {"task": "Give Bear the cookie.", "phase": "working", "demand": demand},
+                             "workspace": {}}})
+    s._state["liveRuntime"]["task"]["workspace"] = {"progression": "observer", "expectedAnswer": expected}
+    return s
+
+
+def test_a_preschooler_who_stops_hears_the_task_again_and_no_made_up_step():
+    said = _paused_state().attach(PAUSED)
+    assert 'in its own words: "Give Bear the cookie."' in said
+    assert "no left, right, up or down, no new step" in said
+    assert "Their last hold" not in said
+    assert said.count("For your next reply:") == 1 and said.endswith(PAUSED)
+
+
+def test_a_pause_after_a_hold_says_how_the_hold_went():
+    assert "Their last hold: too short." in _paused_state(lastHold="too short").attach(PAUSED)
+    assert "Their last hold" not in _paused_state(lastHold="none yet").attach(PAUSED)
+
+
+def test_only_a_preschoolers_pause_gets_the_cheer():
+    cheer = "The child has stopped for a moment."
+    assert cheer not in _paused_state(preschool=False).attach(PAUSED)
+    assert cheer not in _paused_state().attach("The learner asked for help.")
+    assert cheer not in _paused_state(expected="cookie").attach(PAUSED)
