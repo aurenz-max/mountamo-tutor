@@ -28,7 +28,6 @@ export const TUTOR_HIDES: Readonly<Record<string, readonly string[]>> = {
   'who-has-more': ['leftTeddyHas', 'rightTeddyHas'],
   // Preschool and kindergarten: nothing to hide, and the guess hid a fact the tutor needs.
   'chick-pen': [],
-  'find-behind-digger': [],
   'feed-the-hippo': [],
   'pop-the-bubbles': [],
   'star-pictures': [],
