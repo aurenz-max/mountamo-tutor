@@ -1,0 +1,30 @@
+{
+ "id": "ladybug",
+ "kind": "animal",
+ "words": [
+  "ladybug",
+  "ladybird"
+ ],
+ "emoji": [
+  "🐞"
+ ],
+ "subject": "a red ladybug with seven black spots, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is tiny, with six legs and red wings with spots",
+  "stand_in": "🐞"
+ },
+ "about": "A seven-spot ladybug, also called a ladybird. It is a beetle: the red shell is a pair of hard wing covers.",
+ "shows": [
+  "insects",
+  "bug",
+  "beetle",
+  "six legs",
+  "garden",
+  "spots",
+  "counting to seven",
+  "how animals move",
+  "letter L"
+ ],
+ "moves": "It walks on the spot, three legs at a time."
+}

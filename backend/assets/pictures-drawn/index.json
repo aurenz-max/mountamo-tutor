@@ -478,6 +478,57 @@
    "named": "wooden bed"
   },
   {
+   "id": "bee-drawing",
+   "words": [
+    "bee",
+    "honeybee"
+   ],
+   "emoji": [
+    "🐝"
+   ],
+   "subject": "a honeybee with a furry back and a striped body, flying",
+   "lesson": {
+    "category": "animal",
+    "clue": "it buzzes and makes honey",
+    "stand_in": "🐝"
+   },
+   "about": "A worker honeybee with four wings and six legs. Two of the wings on each side work together.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "flying",
+    "flowers",
+    "honey",
+    "six legs",
+    "stripes",
+    "how animals move",
+    "letter B",
+    "long e"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It hovers with its wings beating, slowed down so the beat can be seen.",
+   "forms": {
+    "drawing": {
+     "file": "458241f845f6b686.svg",
+     "width": 628,
+     "height": 678
+    },
+    "moving": {
+     "file": "67fdfbe4a3df9485.svg",
+     "width": 685,
+     "height": 684
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bee"
+   },
+   "named": "Honey bee"
+  },
+  {
    "id": "bell-drawing",
    "words": [
     "bell"
@@ -785,6 +836,55 @@
     "spec": "my-tutoring-app/qa/drawings/specs/brick"
    },
    "named": "Three-hole brick"
+  },
+  {
+   "id": "bug-drawing",
+   "words": [
+    "bug"
+   ],
+   "emoji": [
+    "🪲"
+   ],
+   "subject": "a green shield bug with six legs and long feelers, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is tiny, with six legs, and it crawls on leaves",
+    "stand_in": "🪲"
+   },
+   "about": "A green shield bug, also called a stink bug. It is a true bug: its back is shaped like a shield, and it drinks from plants.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "six legs",
+    "garden",
+    "leaves",
+    "how animals move",
+    "letter B",
+    "short u",
+    "rhymes with rug"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, three legs at a time.",
+   "forms": {
+    "drawing": {
+     "file": "5701ddee1c1ff16b.svg",
+     "width": 1005,
+     "height": 736
+    },
+    "moving": {
+     "file": "006936b52a4a0159.svg",
+     "width": 1072,
+     "height": 752
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bug"
+   },
+   "named": "Green stink bug"
   },
   {
    "id": "bulldozer-drawing",
@@ -1956,6 +2056,56 @@
    "named": "Rope-tension drum"
   },
   {
+   "id": "duck-drawing",
+   "words": [
+    "duck",
+    "mallard"
+   ],
+   "emoji": [
+    "🦆"
+   ],
+   "subject": "a mallard duck with a shiny green head, a yellow bill and orange webbed feet, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has webbed feet and swims, and it says quack",
+    "stand_in": "🦆"
+   },
+   "about": "A male mallard. The skin between its toes makes each foot a paddle.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "pond animals",
+    "farm animals",
+    "webbed feet",
+    "feathers",
+    "how animals move",
+    "letter D",
+    "short u"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It waddles on the spot, rocking from side to side.",
+   "forms": {
+    "drawing": {
+     "file": "7e2d8ec9a4676edb.svg",
+     "width": 758,
+     "height": 688
+    },
+    "moving": {
+     "file": "968e309fddb7a695.svg",
+     "width": 777,
+     "height": 693
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/duck"
+   },
+   "named": "Mallard drake"
+  },
+  {
    "id": "dump-truck-drawing",
    "words": [
     "dump truck"
@@ -2653,6 +2803,55 @@
     "spec": "my-tutoring-app/qa/drawings/specs/glove"
    },
    "named": "Silicone scrub glove"
+  },
+  {
+   "id": "goat-drawing",
+   "words": [
+    "goat"
+   ],
+   "emoji": [
+    "🐐"
+   ],
+   "subject": "a brown goat with curved horns and a beard, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has horns and a beard, and it says maa",
+    "stand_in": "🐐"
+   },
+   "about": "A grown Alpine goat with dark legs, split hooves and horns that curve back.",
+   "kind": "animal",
+   "shows": [
+    "farm animals",
+    "mammals",
+    "four legs",
+    "horns",
+    "how animals move",
+    "letter G",
+    "long o",
+    "rhymes with boat"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, one leg at a time.",
+   "forms": {
+    "drawing": {
+     "file": "aecd344064c30346.svg",
+     "width": 731,
+     "height": 791
+    },
+    "moving": {
+     "file": "1917e2146462beb0.svg",
+     "width": 748,
+     "height": 792
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/goat"
+   },
+   "named": "Wild goat"
   },
   {
    "id": "grapes-drawing",
@@ -3407,6 +3606,57 @@
     "spec": "my-tutoring-app/qa/drawings/specs/ladder"
    },
    "named": "Step ladder"
+  },
+  {
+   "id": "ladybug-drawing",
+   "words": [
+    "ladybug",
+    "ladybird"
+   ],
+   "emoji": [
+    "🐞"
+   ],
+   "subject": "a red ladybug with seven black spots, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is tiny, with six legs and red wings with spots",
+    "stand_in": "🐞"
+   },
+   "about": "A seven-spot ladybug, also called a ladybird. It is a beetle: the red shell is a pair of hard wing covers.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "bug",
+    "beetle",
+    "six legs",
+    "garden",
+    "spots",
+    "counting to seven",
+    "how animals move",
+    "letter L"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It walks on the spot, three legs at a time.",
+   "forms": {
+    "drawing": {
+     "file": "90024565368df43d.svg",
+     "width": 895,
+     "height": 673
+    },
+    "moving": {
+     "file": "4b3f9f2afe2b92c7.svg",
+     "width": 990,
+     "height": 686
+    }
+   },
+   "named": "Ladybug",
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ladybug"
+   }
   },
   {
    "id": "lamp-drawing",
