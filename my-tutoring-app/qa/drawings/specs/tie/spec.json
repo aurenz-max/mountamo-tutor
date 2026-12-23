@@ -1,0 +1,23 @@
+{
+ "id": "tie",
+ "words": [
+  "tie",
+  "necktie"
+ ],
+ "emoji": [
+  "👔"
+ ],
+ "kind": "object",
+ "subject": "a blue and red striped tie on a white shirt collar",
+ "about": "People wear it around the neck.",
+ "shows": [
+  "clothes",
+  "letter T",
+  "rhymes with pie"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you knot it around your neck",
+  "stand_in": "👔"
+ }
+}

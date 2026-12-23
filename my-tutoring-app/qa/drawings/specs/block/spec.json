@@ -1,0 +1,26 @@
+{
+ "id": "block",
+ "words": [
+  "block",
+  "toy block",
+  "alphabet block"
+ ],
+ "emoji": [
+  "🧱"
+ ],
+ "kind": "toy",
+ "subject": "a wooden toy block with letters on it",
+ "about": "You stack them to build a tower.",
+ "shows": [
+  "toys",
+  "cube",
+  "building",
+  "letter B",
+  "rhymes with sock"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you stack lots of them to build a tower",
+  "stand_in": "🧱"
+ }
+}

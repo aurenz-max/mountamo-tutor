@@ -1,0 +1,24 @@
+{
+ "id": "magnet",
+ "words": [
+  "magnet",
+  "horseshoe magnet"
+ ],
+ "emoji": [
+  "🧲"
+ ],
+ "kind": "object",
+ "subject": "a red magnet shaped like a horseshoe, with paper clips stuck to it",
+ "about": "It pulls on things made of iron and steel.",
+ "shows": [
+  "science",
+  "push and pull",
+  "metal",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "science",
+  "clue": "it pulls paper clips and sticks to the fridge",
+  "stand_in": "🧲"
+ }
+}

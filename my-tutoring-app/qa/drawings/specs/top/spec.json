@@ -1,0 +1,26 @@
+{
+ "id": "top",
+ "words": [
+  "top",
+  "spinning top"
+ ],
+ "emoji": [
+  "🪀"
+ ],
+ "kind": "toy",
+ "subject": "a wooden spinning top with bright stripes",
+ "about": "A toy that balances on its point while it spins.",
+ "shows": [
+  "toys",
+  "spinning",
+  "letter T",
+  "short o",
+  "rhymes with mop"
+ ],
+ "moves": "it spins",
+ "lesson": {
+  "category": "toys",
+  "clue": "it is a toy that spins round and round on its point",
+  "stand_in": "🪀"
+ }
+}

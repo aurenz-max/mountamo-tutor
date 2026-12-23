@@ -1,0 +1,24 @@
+{
+ "id": "pancakes",
+ "words": [
+  "pancakes",
+  "pancake"
+ ],
+ "emoji": [
+  "🥞"
+ ],
+ "kind": "food",
+ "subject": "a stack of pancakes with syrup and butter",
+ "about": "Flat round cakes cooked in a pan.",
+ "shows": [
+  "food",
+  "circle",
+  "counting",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are flat and round and you pour syrup on them",
+  "stand_in": "🥞"
+ }
+}

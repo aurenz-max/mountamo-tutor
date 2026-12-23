@@ -1,0 +1,22 @@
+{
+ "id": "potato",
+ "words": [
+  "potato"
+ ],
+ "emoji": [
+  "🥔"
+ ],
+ "kind": "food",
+ "subject": "one brown potato beside a cut half",
+ "about": "A vegetable that grows under the ground.",
+ "shows": [
+  "vegetables",
+  "food",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it grows under the ground and makes chips",
+  "stand_in": "🥔"
+ }
+}

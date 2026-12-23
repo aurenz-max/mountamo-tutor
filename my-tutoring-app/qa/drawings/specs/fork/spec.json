@@ -1,0 +1,22 @@
+{
+ "id": "fork",
+ "words": [
+  "fork"
+ ],
+ "emoji": [
+  "🍴"
+ ],
+ "kind": "object",
+ "subject": "one steel fork",
+ "about": "You pick up food with it.",
+ "shows": [
+  "kitchen",
+  "eating",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "you pick up your food with its points",
+  "stand_in": "🍴"
+ }
+}
