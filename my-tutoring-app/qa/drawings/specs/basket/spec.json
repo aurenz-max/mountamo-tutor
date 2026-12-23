@@ -1,0 +1,22 @@
+{
+ "id": "basket",
+ "words": [
+  "basket"
+ ],
+ "emoji": [
+  "🧺"
+ ],
+ "kind": "object",
+ "subject": "a woven basket with a handle",
+ "about": "A holder woven from thin wood, for carrying things.",
+ "shows": [
+  "home",
+  "picnic",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you carry your picnic in it",
+  "stand_in": "🧺"
+ }
+}
