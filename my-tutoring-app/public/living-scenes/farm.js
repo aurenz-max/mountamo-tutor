@@ -55,7 +55,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   const pump = big('windpump', [at(-11.5, 1, 1, 0.5)], { near: 40, nodes: [turn(1, 0), turn(1, 0), turn(1, 0)] });
   big('fence', fences, { near: 26 }); big('bale', bales, { near: 14 }); big('coop', [at(-9, 12.5, 1.05, 0.5)], { near: 30, window: 0.8 });
   const S = (m, p, near) => stage.scatter(m, p, { near, far: 70 });
-  S('stack', [[-3.4, 0, -5, 1, 0.3, 0, 0.2], [3.5, 0, 4.6, 1, 2, 0, 0.7], [3.5, 0, -5.2, 0.95, 4, 0, 0.4], [-2.75, 4.02, 2, 0.85, 1, 0, 0.4], [2.75, 4.02, -1, 0.85, 5, 0, 0.6], [2.8, 4.02, 4, 0.85, 3, 0, 0.1]], 16); S('trough', [at(18.2, 20, 1, 1.57), at(-7.5, -13, 0.8, 0.4)], 20); S('sunflower', sunflowers, 11); S('pumpkin', pumpkins, 12); S('stone', stones, 14); S('reeds', reeds, 16); S('tulip', tulips, 9); S('wagon', [at(6.8, 10.6, 1.5, 2.6)], 18); S('bucket', [at(2.6, 8.6, 0.17, 1), [-1.95, 0, 3.4, 0.17, 0, 0, 0.5]], 9); S('log', [at(-15.5, 19, 0.8, 0.7), at(-6, -24, 0.8, 2)], 14);
+  S('stack', [[-3.4, 0, -5, 1, 0.3, 0, 0.2], [3.5, 0, 4.6, 1, 2, 0, 0.7], [3.5, 0, -5.2, 0.95, 4, 0, 0.4], [-2.75, 4.02, 2, 0.85, 1, 0, 0.4], [2.75, 4.02, -1, 0.85, 5, 0, 0.6], [2.8, 4.02, 4, 0.85, 3, 0, 0.1]], 16); S('trough', [at(18.2, 20, 1, 1.57), at(-7.5, -13, 0.8, 0.4)], 20); S('sunflower', sunflowers, 11); S('pumpkin', pumpkins, 12); S('stone', stones, 14); S('reeds', reeds, 16); S('tulip', tulips, 9); S('wagon', [at(-4.8, 15.8, 1.5, 2.6)], 18); S('bucket', [at(2.6, 8.6, 0.17, 1), [-1.95, 0, 3.4, 0.17, 0, 0, 0.5]], 9); S('log', [at(-15.5, 19, 0.8, 0.7), at(-6, -24, 0.8, 2)], 14);
 
   // ── The ground: which part is path, crop, mud and long grass, and where trees and walls keep the sky off ──
   const shades = [...oaks.map(p => [p[0], p[2], 3.4 * p[3], 0.5]), ...fruit.map(p => [p[0], p[2], 2.2, 0.45]), ...poplars.map(p => [p[0], p[2], 2, 0.5]), ...bales.map(p => [p[0], p[2], 1.3, 0.6]), [14.5, -11, 6, 0.55], [-9, 12.5, 2, 0.6]];
@@ -69,8 +69,26 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   stage.water([POND[0], POND_Y, POND[1]], (a) => shore(a) + 0.45);
   stage.flies(Array.from({ length: 150 }, (_, i) => { const a = r() * TAU, d = i < 90 ? shore(a) + r() * 6 - 1 : 8 + 26 * r(), c = i < 90 ? POND : [0, 6], x = c[0] + d * Math.cos(a), z = c[1] + d * Math.sin(a); return [x, height(x, z) + 0.5 + 1.5 * r(), z, r()]; }));
 
-  // What an animal walks round: [x, z, how far to stay off].
-  const blocks = [...oaks.map(p => [p[0], p[2], 0.75]), ...fruit.map(p => [p[0], p[2], 0.5]), ...bales.filter(p => p[1] < height(p[0], p[2]) + 0.5).map(p => [p[0], p[2], 1.15]), [-9, 12.5, 1.5], [14.5, -11, 5.2], [-11.5, 1, 1.4], [6.8, 10.6, 1.3], [18.2, 20, 1.3], [-7.5, -13, 1.2], [-15.5, 19, 1.7], [-6, -24, 1.7]];
+  // Where an animal can walk: a grid of half metres, shut where walls, fences, trunks, bales and water are.
+  const G = 0.5, G0 = [-50, -58], GW = 220, GH = 220, shut = new Uint8Array(GW * GH), cellOf = (x, z) => { const i = Math.round((x - G0[0]) / G), j = Math.round((z - G0[1]) / G); return i < 0 || j < 0 || i >= GW || j >= GH ? -1 : j * GW + i; }, spot = (c) => [G0[0] + (c % GW) * G, G0[1] + Math.floor(c / GW) * G];
+  {
+    const disc = (x, z, d) => { for (let i = -d; i <= d; i += G / 2) for (let j = -d; j <= d; j += G / 2) if (i * i + j * j <= d * d) { const c = cellOf(x + i, z + j); if (c >= 0) shut[c] = 1; } }, wall = (x0, z0, x1, z1, d) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.25); for (let i = 0; i <= n; i++) disc(mix(x0, x1, i / n), mix(z0, z1, i / n), d); };
+    for (let c = 0; c < shut.length; c++) if (pondAt(...spot(c)) < 0.6) shut[c] = 1;
+    for (const p of oaks) disc(p[0], p[2], 1.1); for (const p of fruit) disc(p[0], p[2], 0.8); for (const p of bales) if (p[1] < height(p[0], p[2]) + 0.5) disc(p[0], p[2], 1.5);
+    for (const q of [[-9, 12.5, 1.5], [14.5, -11, 5], [-11.5, 1, 1.5], [-4.8, 15.8, 1.5], [18.2, 20, 1.3], [-7.5, -13, 1.2], [-15.5, 19, 1.6], [-6, -24, 1.6]]) disc(...q);
+    for (const f of fences) wall(f[0] - 1.25 * Math.cos(f[4]), f[2] + 1.25 * Math.sin(f[4]), f[0] + 1.25 * Math.cos(f[4]), f[2] - 1.25 * Math.sin(f[4]), 0.45);
+    for (const a of [-1, 1]) { wall(a * 4.6, -7.5, a * 4.6, 7.5, 0.6); for (const b of [-1, 1]) wall(a * 2.1, b * 7.5, a * 4.6, b * 7.5, 0.5); for (const [z0, z1] of [[-4.6, -0.95], [0.95, 4.6]]) wall(a * 2.3, z0, a * 2.3, z1, 0.3); for (const z of [-2, 2]) wall(a * 2.3, z, a * 4.6, z, 0.3); /* the stalls */ }
+  }
+  const free = (x, z) => { const c = cellOf(x, z); if (c >= 0 && !shut[c]) return c; for (let d = 1; d < 9; d++) { let best = -1, far = 1e9; for (let i = -d; i <= d; i++) for (let j = -d; j <= d; j++) { const e = cellOf(x + i * G, z + j * G); if (e >= 0 && !shut[e] && i * i + j * j < far) { far = i * i + j * j; best = e; } } if (best >= 0) return best; } return -1; };
+  const clear = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.2); for (let i = 1; i <= n; i++) { const c = cellOf(mix(x0, x1, i / n), mix(z0, z1, i / n)); if (c < 0 || shut[c]) return false; } return true; };
+  /** The corners to walk by from one place to another (A*), ending as near the place as it can stand. */
+  function route(x0, z0, x1, z1) {
+    const from = free(x0, z0), to = free(x1, z1); if (from < 0 || to < 0) return []; const end = cellOf(x1, z1) === to ? [x1, z1] : spot(to); if (clear(x0, z0, ...end)) return [end];
+    const cost = new Map([[from, 0]]), back = new Map(), open = [[0, from]], [ex, ez] = [to % GW, Math.floor(to / GW)];
+    const push = (q) => { let i = open.push(q) - 1; while (i) { const p = (i - 1) >> 1; if (open[p][0] <= q[0]) break; open[i] = open[p]; i = p; } open[i] = q; }, pop = () => { const top = open[0], q = open.pop(); if (open.length) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= open.length) break; if (c + 1 < open.length && open[c + 1][0] < open[c][0]) c++; if (open[c][0] >= q[0]) break; open[i] = open[c]; i = c; } open[i] = q; } return top; };
+    while (open.length) { const c = pop()[1]; if (c === to) break; const i = c % GW, j = Math.floor(c / GW), g = cost.get(c); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const I = i + a, J = j + b, e = J * GW + I; if ((!a && !b) || I < 0 || J < 0 || I >= GW || J >= GH || shut[e] || (a && b && (shut[c + a] || shut[c + b * GW]))) continue; const n = g + (a && b ? 1.414 : 1); if (n < (cost.get(e) ?? 1e9)) { cost.set(e, n); back.set(e, c); push([n + Math.hypot(I - ex, J - ez), e]); } } }
+    if (!back.has(to)) return []; const all = [end]; for (let c = to; c !== from; c = back.get(c)) all.unshift(spot(c)); const out = []; let at = [x0, z0]; for (let i = 0; i < all.length; ) { let k = i; while (k + 1 < all.length && clear(...at, ...all[k + 1])) k++; at = all[k]; out.push(at); i = k + 1; } return out;
+  }
 
   // ── The animals ──
   const KIND = { // scale, metres in one round of steps, seconds of one round, how far off it can be picked
@@ -84,8 +102,8 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   add('horse', [26, 16, 6], { x: 22, z: 17, yaw: 0.6, bed: [3.35, 0.3, 1.57], dry: [3.35, 0.3, 1.57] });
   for (let i = 0; i < 5; i++) add('sheep', [-21, -20.5, 7], { x: -15 - i * 3, z: -20 + 3 * Math.sin(i * 2.1), size: i === 4 ? 0.62 : 0.95 + 0.1 * r(), bed: [-23.5 + (i % 3) * 1.7, -24.5 + Math.floor(i / 3) * 1.8] });
   add('pig', [10.6, 5.6, 2.2], { x: 10, z: 6, yaw: 1.2, bed: [-3.5, -0.4], dry: [-3.5, -0.4] }); add('pig', [10.6, 5.6, 2.2], { x: 11.5, z: 4.6, yaw: 2.4, size: 0.62, bed: [-3.6, 3.7], dry: [-3.6, 3.7] });
-  add('goat', [-9.5, -16, 4], { x: -9, z: -17, yaw: 2.4, bed: [-7, -11], dry: [-3.4, -4, 1.6] });
-  const hens = [0, 1, 2].map(i => add('hen', [-7.5, 16.5, 4.2], { bed: [-9.1 + i * 0.2, 13.1], indoors: true, size: 0.95 + 0.1 * i })); for (let i = 0; i < 4; i++) add('chick', [0, 0, 0.7], { lead: hens[0], indoors: true, x: hens[0].x + i * 0.2, z: hens[0].z, bed: [-9, 13.1] });
+  add('goat', [-9.5, -16, 4], { x: -9, z: -17, yaw: 2.4, bed: [-7, -11], dry: [-3.4, -3.3, 1.6] });
+  const hens = [0, 1, 2].map(i => add('hen', [-7.5, 16.5, 4.2], { bed: [-8.2 + i * 0.2, 14.4], indoors: true, size: 0.95 + 0.1 * i })); for (let i = 0; i < 4; i++) add('chick', [0, 0, 0.7], { lead: hens[0], indoors: true, x: hens[0].x + i * 0.2, z: hens[0].z, bed: [-8.2, 14.4] });
   const cock = add('rooster', [9.9, 14.9, 0], { x: 9.86, z: 15.2, y: 2.49, perch: true, yaw: 0.9 });
   add('dog', [2, 14, 7], { x: 4, z: 16, yaw: 1.2, bed: [1.55, 8.6], dry: [1.3, 5.5] }); add('cat', [5, 11, 5], { x: 6, z: 12.5, yaw: 0.3, bed: [2.9, 6.6], dry: [2.6, 6.4] });
   for (let i = 0; i < 4; i++) add('duck', [POND[0], POND[1], 5.5], { swim: true, size: i ? 0.95 : 1.05, x: POND[0] + 3 * Math.cos(i * 1.7), z: POND[1] + 3 * Math.sin(i * 1.7) });
@@ -139,17 +157,23 @@ export async function startFarm(canvas, file, { onTick } = {}) {
       else if ((b.wait -= dt) < 0) { const a = r() * TAU, d = b.home[2] * Math.sqrt(r()); b.go = [b.home[0] + d * Math.cos(a), b.home[1] + d * Math.sin(a)]; if (!b.swim && pondAt(...b.go) < 1 || b.stall && Math.abs(b.go[0] + 3.45) > 0.7) b.go = null; }
       rest = b.eat && !b.swim && !b.stall && b.kind !== 'dog' && b.kind !== 'cat' ? 'graze' : 'stand';
     }
-    if (b.indoors && !b.lead) { b.hidden = sleepy && !goal; if (b.hidden && !sleepy) b.hidden = false; }
-    // Round the barn's walls: go by a doorway.
-    if (goal && !b.stall) { const inside = (x, z) => Math.abs(x) < 4.6 && Math.abs(z) < 7.5, a = inside(b.x, b.z), c = inside(...goal), via = (z) => [0, z]; if (a !== c || (a && Math.abs(b.x) > 1.6 && Math.abs(goal[1] - b.z) > 1.8)) { const side = a ? (goal[1] < 0 && !c ? -1 : c ? Math.sign(goal[1] || 1) : 1) : b.z < 0 ? -1 : 1; if (!a) goal = Math.abs(b.x) > 4.4 && Math.abs(b.z) < 9 ? [Math.sign(b.x) * 6.6, 9.8 * side] : Math.abs(b.x) > 1.1 || Math.abs(b.z) > 9.6 ? via(9 * side) : via(6.6 * side); else goal = Math.abs(b.x) > 1.1 && !(c && Math.abs(goal[1] - b.z) < 1.8) ? [0, b.z] : c ? [0, goal[1]] : via(9.2 * side); } }
+    // Round whatever is in the way.
+    if (goal && !b.swim && !b.lead) {
+      if (!b.path || b.for !== goal[0] + goal[1] * 1e3 || b.stuck > 2) { b.path = route(b.x, b.z, ...goal); b.for = goal[0] + goal[1] * 1e3; b.stuck = 0; }
+      while (b.path.length && Math.hypot(b.path[0][0] - b.x, b.path[0][1] - b.z) < (b.path.length > 1 ? 0.4 : 0.3)) b.path.shift();
+      if (b.path.length) goal = b.path[0]; else { goal = null; if (b.go) { b.go = null; b.wait = 5 + 12 * r(); b.eat = r() < 0.72; } }
+    } else b.path = null;
+    if (b.indoors && !b.lead) b.hidden = sleepy && !goal;
     let speed = 0;
     if (goal) { const off = face(b, goal[0], goal[1], dt, b.swim ? 0.8 : 2.4); speed = off < 0.7 ? (b.stride / b.beat) * (b.swim ? 1.1 : sleepy || damp ? 1.35 : 1) * (1 - off * 0.8) : b.swim ? 0.1 : 0; }
     if (b.hop) { // a hop, then a rest
       b.pose.k = 0; if (goal || b.hopping) { const was = b.phase; b.phase += dt / b.beat; const q = b.phase % 1; b.hopping = Math.floor(was) === Math.floor(b.phase); if (q > 0.35 && q < 0.85) speed = b.stride / b.beat * 2; else speed = 0; } else b.phase = Math.floor(b.phase) + ((s.t * 0.05) % 0.3); b.pose = { a: ['move', b.phase], k: 0 };
     }
     const vx = -Math.cos(b.yaw), vz = Math.sin(b.yaw); b.x += vx * speed * dt; b.z += vz * speed * dt;
-    if (speed > 0 && !b.swim && !b.lead) { const R = 0.45 * b.scale * stage.M[b.mesh].scale; for (const [ox, oz, or] of blocks) { const dx = b.x - ox, dz = b.z - oz, d = Math.hypot(dx, dz) || 1, m = or + R; if (d < m && !(goal && Math.hypot(goal[0] - ox, goal[1] - oz) < m && b.go === goal)) { const side = Math.sign(dx * vz - dz * vx) || 1; b.x += (dx / d) * (m - d) - (dz / d) * side * -speed * dt * 0.8; b.z += (dz / d) * (m - d) + (dx / d) * side * -speed * dt * 0.8; } else if (d < m) b.go = null; }
-      for (const o of beasts) if (o !== b && !o.fly && !o.perch && !o.hidden && !o.swim) { const dx = b.x - o.x, dz = b.z - o.z, d = Math.hypot(dx, dz) || 1, m = (R + 0.45 * o.scale * stage.M[o.mesh].scale) * 0.85; if (d < m) { b.x += (dx / d) * (m - d) * Math.min(1, dt * 3); b.z += (dz / d) * (m - d) * Math.min(1, dt * 3); } } }
+    if (speed > 0 && !b.swim && !b.lead) { const R = 0.45 * b.scale * stage.M[b.mesh].scale, X = b.x, Z = b.z; b.stuck = (b.stuck ?? 0) + dt;
+      for (const o of beasts) if (o !== b && !o.fly && !o.perch && !o.hidden && !o.swim) { const dx = b.x - o.x, dz = b.z - o.z, d = Math.hypot(dx, dz) || 1, m = (R + 0.45 * o.scale * stage.M[o.mesh].scale) * 0.85; if (d < m) { b.x += (dx / d) * (m - d) * Math.min(1, dt * 3); b.z += (dz / d) * (m - d) * Math.min(1, dt * 3); } }
+      const c = cellOf(b.x, b.z); if (c < 0 || shut[c]) { b.x = X; b.z = Z; } // nobody is pushed into a wall
+    }
     if (b.swim) { const p = pondAt(b.x, b.z); if (p > -1.2) { b.go = [POND[0], POND[1]]; } b.y = POND_Y - 0.4 * b.scale + 0.012 * Math.sin(s.t * 1.8 + b.own * 9); b.pose = { a: ['stand', 0], b: ['graze', 0], k: smooth(0.86, 1, Math.sin(s.t * 0.4 + b.own * 30)) * (near ? 0 : 0.55) }; return; }
     if (!b.perch) { b.y = height(b.x, b.z); if (Math.abs(b.x) < 4.6 && Math.abs(b.z) < 7.5) b.y = 0; const e = 0.5 * b.scale; b.lean += (Math.atan2(height(b.x - vx * e, b.z - vz * e) - height(b.x + vx * e, b.z + vz * e), 2 * e) - b.lean) * Math.min(1, dt * 4); }
     if (b.hop) return;
@@ -172,7 +196,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
     s.idle += dt; if (!s.hold) { s.way += s.speed * dt; s.speed *= Math.exp(-dt / 0.55); if (s.drift && s.idle > 9 && !s.visit) s.way += dt * 0.05 * smooth(9, 13, s.idle); } s.up += (0 - s.up) * (s.idle > 4 ? Math.min(1, dt) : 0);
     s.way = ((s.way % N) + N) % N; let eye = spline(0, s.way), to = spline(1, s.way); eye[1] += height(eye[0], eye[2]) * (Math.abs(eye[0]) < 5 && Math.abs(eye[2]) < 9 ? 0 : 1); to[1] += height(to[0], to[2]); eye[1] = Math.max(0.5, eye[1] + s.up * 3); 
     if (Math.abs(eye[0]) > 5 || Math.abs(eye[2]) > 9) eye[1] += 0; const v = s.visit; s.blend = clamp(s.blend + (v && !v.leave ? dt / 1.5 : -dt / 1.3));
-    if (v) { if (v.yaw !== undefined && (v.who.swim || v.who === tractor)) s.orbit -= v.who.yaw - v.yaw; v.yaw = v.who.yaw; if (v.leave && s.blend <= 0) s.visit = null; const b = v.who, big = stage.M[b.mesh].r * b.scale, d = Math.max(0.55, big * 2.25) * s.zoom * Math.max(1, 1.15 / Math.sqrt(wide)), a = s.orbit, e = [b.x + Math.cos(a) * d * Math.cos(s.orbitUp), b.y + big * 0.42 + Math.sin(s.orbitUp) * d, b.z + Math.sin(a) * d * Math.cos(s.orbitUp)], barn = Math.abs(b.x) < 4.6 && Math.abs(b.z) < 7.5; if (barn) { e[0] = clamp(e[0], -1.9, 1.9); e[2] = clamp(e[2], -6.8, 6.8); } e[1] = Math.max(e[1], (barn ? 0 : Math.max(height(e[0], e[2]), POND_Y)) + 0.22); const k = smooth(0, 1, s.blend), arc = Math.sin(k * Math.PI) * Math.min(5, Math.hypot(eye[0] - e[0], eye[2] - e[2]) * 0.16), t = [b.x, b.y + big * 0.4, b.z]; eye = mix3(eye, e, k); eye[1] += arc; to = mix3(to, t, smooth(0, 0.75, s.blend)); }
+    if (v) { if (v.yaw !== undefined && (v.who.swim || v.who === tractor)) s.orbit -= v.who.yaw - v.yaw; v.yaw = v.who.yaw; if (v.leave && s.blend <= 0) s.visit = null; const b = v.who, big = stage.M[b.mesh].r * b.scale, d = Math.max(0.55, big * 2.25) * s.zoom * Math.max(1, 0.92 / Math.sqrt(wide)), a = s.orbit, e = [b.x + Math.cos(a) * d * Math.cos(s.orbitUp), b.y + big * 0.42 + Math.sin(s.orbitUp) * d, b.z + Math.sin(a) * d * Math.cos(s.orbitUp)], barn = Math.abs(b.x) < 4.6 && Math.abs(b.z) < 7.5; if (barn) { e[0] = clamp(e[0], -1.9, 1.9); e[2] = clamp(e[2], -6.8, 6.8); } e[1] = Math.max(e[1], (barn ? 0 : Math.max(height(e[0], e[2]), POND_Y)) + 0.22); const k = smooth(0, 1, s.blend), arc = Math.sin(k * Math.PI) * Math.min(5, Math.hypot(eye[0] - e[0], eye[2] - e[2]) * 0.16), t = [b.x, b.y + big * 0.4, b.z]; eye = mix3(eye, e, k); eye[1] += arc; to = mix3(to, t, smooth(0, 0.75, s.blend)); }
     const soft = 1 - Math.exp(-dt / 0.12); s.eye = s.jump ? eye : mix3(s.eye, eye, soft); s.to = s.jump ? to : mix3(s.to, to, soft); s.jump = false; cam.eye = s.eye; cam.to = s.to;
   }
   function rings() { beasts.filter(b => b.swim).slice(0, 6).forEach((b, i) => w.rings.set([b.x, b.z, 0.9, b.yaw], i * 4)); }

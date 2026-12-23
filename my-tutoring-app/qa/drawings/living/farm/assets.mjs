@@ -29,7 +29,7 @@ const leaf = (s) => (s.leaf ? 64 : 0), flame = (s) => (s.mat.flame ? 32 | 128 : 
 /** id: [the drawing or a prop, options for modelMesh]. */
 export const things = {
   tractor: ['drawing', { node: (s) => (s.part === 'wheels' ? (s.tag?.startsWith('tyre1.05') || centre(s)[0] > 0 ? 1 : 2) : 0), tris: [11000, 2200] }],
-  house: ['drawing', { tris: [5000, 900], mark: (m) => (m.color === '#3f8fc4' ? 32 : 0) }], wagon: ['drawing', { tris: [4000, 700] }], pumpkin: ['drawing', { tris: [1500, 200] }], sunflower: ['drawing', { tris: [2200, 620], flag: () => 64 }], tulip: ['drawing', { tris: [900, 150], flag: () => 64 }], bucket: ['drawing', { tris: [1500, 300] }], log: ['drawing', { tris: [2500, 400] }],
+  house: ['drawing', { tris: [5000, 900], mark: (m) => (m.color === '#3f8fc4' ? 32 : 0) }], wagon: ['drawing', { tris: [4000, 700] }], pumpkin: ['drawing', { tris: [1500, 200] }], sunflower: ['drawing', { tris: [2200, 1100], flag: () => 64 }], tulip: ['drawing', { tris: [900, 150], flag: () => 64 }], bucket: ['drawing', { tris: [1500, 300] }], log: ['drawing', { tris: [2500, 400] }],
   barn: [() => props.barn(), { node: (s) => (s.part === 'vane' ? 1 : 0), flag: flame, tris: [60000, 5000], size: 420 }],
   windpump: [() => props.windpump(), { node: (s) => (s.part === 'wheel' ? 1 : 0), tris: [4000, 900] }],
   fence: [() => props.fence(), { tris: [400, 60] }], bale: [() => props.bale(), { tris: [2600, 420] }], stack: [() => props.stack(), { tris: [600, 200] }], coop: [() => props.coop(), { tris: [3000, 500] }], trough: [() => props.trough(), { tris: [400, 100] }],

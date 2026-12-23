@@ -76,7 +76,7 @@ export function barn() {
     for (const x of [-2.3, 2.3]) m.box({ x: [x - 0.12, x + 0.12], y: [3.5, 3.75], z: [-long + 0.1, long - 0.1], mat: inner() });
     for (const z of [-6, -2, 2, 6]) m.box({ x: [-w + 0.42, w - 0.42], y: [3.75, 3.95], z: [z - 0.1, z + 0.1], mat: inner() });
     for (const s of [-1, 1]) for (let i = 0; i < 20; i++) { const z = -long + 0.1 + i * 0.735; m.box({ x: s > 0 ? [2.0, w - 0.55] : [-w + 0.55, -2.0], y: [3.95, 4.02], z: [z, z + 0.72], mat: inner() }); } // lofts either side
-    for (const s of [-1, 1]) for (const [a, b] of [[-5.9, -2.1], [-1.9, 1.9], [2.1, 5.9]]) for (const y of [0.35, 0.8, 1.25]) m.box({ x: [s * 2.3 - 0.03, s * 2.3 + 0.03], y: [y, y + 0.17], z: [a, b], mat: inner() }); // stalls
+    for (const s of [-1, 1]) for (const [a, b] of [[-4.6, -2.1], [-1.9, -0.95], [0.95, 1.9], [2.1, 4.6]]) for (const y of [0.35, 0.8, 1.25]) m.box({ x: [s * 2.3 - 0.03, s * 2.3 + 0.03], y: [y, y + 0.17], z: [a, b], mat: inner() }); // stalls
     for (const s of [-1, 1]) for (const z of [-2, 2]) for (const y of [0.35, 0.8, 1.25]) m.box({ x: s > 0 ? [2.4, w - 0.1] : [-w + 0.1, -2.4], y: [y, y + 0.17], z: [z - 0.03, z + 0.03], mat: inner() });
     m.rod([0, 3.75, 0], [0, 3.0, 0], 0.012, M.black, { n: 6 });
     for (const z of [long + 0.2, -long - 0.2]) { m.rod([0, 3.75, z], [0, 3.75, z + Math.sign(z) * 0.3], 0.02, M.black, { n: 6 }); lantern(m, 0, 3.62, z + Math.sign(z) * 0.3, 0.8); }
