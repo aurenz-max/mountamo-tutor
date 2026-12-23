@@ -1,0 +1,26 @@
+{
+ "id": "octopus",
+ "kind": "animal",
+ "words": [
+  "octopus"
+ ],
+ "emoji": [
+  "🐙"
+ ],
+ "subject": "an orange octopus with eight arms",
+ "lesson": {
+  "category": "animal",
+  "clue": "it lives in the sea and has eight long arms",
+  "stand_in": "🐙"
+ },
+ "about": "A common octopus. It has eight arms covered in suckers, and no bones at all.",
+ "shows": [
+  "ocean animals",
+  "eight arms",
+  "suckers",
+  "how animals move",
+  "letter O",
+  "short o"
+ ],
+ "moves": "Its arms curl and sway, and its body swells as it breathes."
+}

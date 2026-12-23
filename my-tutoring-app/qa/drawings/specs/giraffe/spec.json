@@ -1,0 +1,29 @@
+{
+ "id": "giraffe",
+ "kind": "animal",
+ "words": [
+  "giraffe"
+ ],
+ "emoji": [
+  "🦒"
+ ],
+ "subject": "a tall giraffe with brown patches, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is the tallest animal and has a very long neck",
+  "stand_in": "🦒"
+ },
+ "about": "A giraffe. Its long neck has only seven bones, the same number as yours.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "tall",
+  "four legs",
+  "pattern",
+  "Africa",
+  "how animals move",
+  "letter G"
+ ],
+ "moves": "It walks on the spot, moving the two legs on one side almost together."
+}

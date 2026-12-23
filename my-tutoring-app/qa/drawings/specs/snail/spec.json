@@ -1,0 +1,29 @@
+{
+ "id": "snail",
+ "kind": "animal",
+ "words": [
+  "snail"
+ ],
+ "emoji": [
+  "🐌"
+ ],
+ "subject": "a garden snail with a round spiral shell",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is very slow, has a curly shell, and leaves a shiny trail",
+  "stand_in": "🐌"
+ },
+ "about": "A garden snail. Its eyes are at the tips of its long feelers, and it glides on one flat foot.",
+ "shows": [
+  "garden animals",
+  "small animals",
+  "slow",
+  "spiral",
+  "shell",
+  "how animals move",
+  "letter S",
+  "sn blend",
+  "long a"
+ ],
+ "moves": "Its feelers sway and ripples run along its foot."
+}

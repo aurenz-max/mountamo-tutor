@@ -1,0 +1,26 @@
+{
+ "id": "penguin",
+ "kind": "animal",
+ "words": [
+  "penguin"
+ ],
+ "emoji": [
+  "🐧"
+ ],
+ "subject": "a black and white penguin standing",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a black and white bird that swims but cannot fly",
+  "stand_in": "🐧"
+ },
+ "about": "An emperor penguin. It cannot fly, but its stiff wings make it a fast swimmer.",
+ "shows": [
+  "birds",
+  "cold places",
+  "ocean animals",
+  "black and white",
+  "how animals move",
+  "letter P"
+ ],
+ "moves": "It waddles on the spot, rocking from foot to foot."
+}

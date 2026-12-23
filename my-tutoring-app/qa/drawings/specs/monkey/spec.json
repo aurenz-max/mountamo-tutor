@@ -1,0 +1,29 @@
+{
+ "id": "monkey",
+ "kind": "animal",
+ "words": [
+  "monkey"
+ ],
+ "emoji": [
+  "🐒",
+  "🐵"
+ ],
+ "subject": "a brown monkey sitting and eating a banana",
+ "lesson": {
+  "category": "animal",
+  "clue": "it climbs trees, swings on branches, and likes bananas",
+  "stand_in": "🐒"
+ },
+ "about": "A brown monkey. Its long tail helps it balance in the trees.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "jungle",
+  "tail",
+  "eating",
+  "how animals move",
+  "letter M"
+ ],
+ "moves": "It lifts a banana to its mouth, takes a bite and chews."
+}

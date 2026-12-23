@@ -1,0 +1,29 @@
+{
+ "id": "bear",
+ "kind": "animal",
+ "words": [
+  "bear"
+ ],
+ "emoji": [
+  "🐻"
+ ],
+ "subject": "a big brown bear walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is big and brown and furry, and it sleeps all winter",
+  "stand_in": "🐻"
+ },
+ "about": "A brown bear. The hump on its back is muscle for digging, and it walks flat on its feet as people do.",
+ "shows": [
+  "forest animals",
+  "wild animals",
+  "mammals",
+  "big animals",
+  "four legs",
+  "fur",
+  "how animals move",
+  "letter B",
+  "rhymes with chair"
+ ],
+ "moves": "It walks on the spot, heavy and slow."
+}

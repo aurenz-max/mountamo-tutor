@@ -1,0 +1,27 @@
+{
+ "id": "worm",
+ "kind": "animal",
+ "words": [
+  "worm"
+ ],
+ "emoji": [
+  "🪱"
+ ],
+ "subject": "a pink earthworm crawling",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is long and wriggly and lives in the soil",
+  "stand_in": "🪱"
+ },
+ "about": "An earthworm. It has no legs: it stretches out thin, then pulls the rest of itself up behind.",
+ "shows": [
+  "earthworm",
+  "garden animals",
+  "small animals",
+  "soil",
+  "no legs",
+  "how animals move",
+  "letter W"
+ ],
+ "moves": "It crawls: thick and thin parts run along its body."
+}
