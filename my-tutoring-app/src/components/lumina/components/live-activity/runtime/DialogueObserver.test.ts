@@ -277,3 +277,13 @@ it('holds the plain-verdict request for the item, so a confirmation after new le
   expect((s.classify.mock.calls[1] as unknown[])[0]).toMatchObject({ confirming: true, pendingResponse: { id: 'turn-2' } });
   expect(s.execute).toHaveBeenCalledOnce();
 });
+
+it('does not read a reply begun before the activity checked a gesture right, so it cannot reopen the solved item (2026-12-23)', async () => {
+  const s = setup();
+  s.observer.output("Let's try a tiny step together now.");
+  Object.assign(s.state.task!.workspace!.lastResponse!, { source: 'gesture' });
+  s.observer.end(false);
+  await settle();
+  expect(s.classify).not.toHaveBeenCalled();
+  expect(s.execute).not.toHaveBeenCalled();
+});

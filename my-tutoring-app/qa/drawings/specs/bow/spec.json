@@ -1,0 +1,22 @@
+{
+ "id": "bow",
+ "words": [
+  "bow"
+ ],
+ "emoji": [
+  "🎀"
+ ],
+ "kind": "object",
+ "subject": "a big red bow",
+ "about": "A ribbon tied with two loops.",
+ "shows": [
+  "gifts",
+  "clothes",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it has two loops and you tie it on a present",
+  "stand_in": "🎀"
+ }
+}

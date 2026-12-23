@@ -1,0 +1,25 @@
+{
+ "id": "tag",
+ "words": [
+  "tag",
+  "price tag",
+  "label"
+ ],
+ "emoji": [
+  "🏷️"
+ ],
+ "kind": "object",
+ "subject": "a yellow tag on a loop of string",
+ "about": "A small label tied to something.",
+ "shows": [
+  "shopping",
+  "letter T",
+  "short a",
+  "rhymes with bag"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is a small card tied on with string",
+  "stand_in": "🏷️"
+ }
+}

@@ -1,4 +1,4 @@
-import { DialogueObserver, classifyDialogue, type DialogueClassifier } from './DialogueObserver';
+import { DialogueObserver, classifyDialogue, solvedByHand, type DialogueClassifier } from './DialogueObserver';
 import { LearnerObserver, classifyLearnerIntent, type LearnerIntentClassifier } from './LearnerObserver';
 import { helpBeforeLastWrong, leverTrigger, type LeverEvent } from './observerLever';
 import { LEARNER_FACTS_NOTE, type LearnerSignals } from './learnerSignals';
@@ -50,6 +50,12 @@ export function runtimePacket(state: RuntimeSnapshot,
 /** How long a held host message waits for a tutor reply to begin before it is sent anyway. */
 export const AFTER_TURN_FALLBACK_MS = 3000;
 
+/**
+ * How long a success the activity checked itself stays on screen before the lesson moves on (`moveOnWhenSolved`):
+ * after the tutor's reply to it ends, after a reply that ends on a question, with no reply at all, and at the most.
+ */
+export const SOLVED_WAIT_MS = { replied: 1200, asked: 8000, silent: 5000, most: 25000 } as const;
+
 /** Used by the actual browser host AND the headless live drive (only paint is simulated there). */
 export class RuntimeTransport {
   private pending = new Map<string, AbortController>();
@@ -62,6 +68,11 @@ export class RuntimeTransport {
   private unsubscribe: () => void;
   /** Wrong attempts already answered by the ladder (`<item>#<attempt>`), so a republish never pulls twice. */
   private seenWrong = new Set<string>();
+
+  /** The hand-checked success on screen, and the clock that moves the lesson on from it. */
+  private solved: { key: string; at: number; replied: boolean; refused?: boolean } | null = null;
+  private solvedTimer: ReturnType<typeof setTimeout> | null = null;
+  private turnText = '';
 
   readonly dialogue: DialogueObserver;
   readonly learnerObserver: LearnerObserver;
@@ -81,7 +92,9 @@ export class RuntimeTransport {
         reason: String(message.reason), input: message.input, result: message });
       send(message);
     }, runtime.acceptsMissFromWords);
-    this.unsubscribe = runtime.subscribe(() => { this.publish(); this.dialogue.stateChanged(); this.wrongCommitted(); });
+    this.unsubscribe = runtime.subscribe(() => { this.publish(); this.dialogue.stateChanged(); this.wrongCommitted(); this.watchSolved(); });
+    // A reconnect builds a new transport, and the success may already be on screen.
+    this.watchSolved();
   }
   /** The packet the tutor receives. Every shared-workspace binding carries learner facts; nothing is wired per primitive. */
   private packet(state: RuntimeSnapshot = this.runtime.getSnapshot()) {
@@ -99,6 +112,8 @@ export class RuntimeTransport {
     if (text.trim() && this.afterTurn) this.dropAfterTurn('the learner spoke before it went out');
     this.dialogue.learnerText(text, finished);
     if (this.learnerObserver.learnerText(text, finished)) this.runtime.learner.learnerFinished();
+    // The learner said something about their success: leave room for the reply to it.
+    if (this.solved && text.trim()) { this.solved.replied = false; this.armSolved(); }
   }
   /** The host sent the tutor a message it wrote itself. A new exchange begins; nobody spoke. */
   hostText() {
@@ -109,10 +124,16 @@ export class RuntimeTransport {
     this.dialogue.output(text);
     this.learnerObserver.output(text);
     this.runtime.speech.output();
+    if (!this.releaseTurn) {
+      this.turnText = '';
+      if (this.solved) this.solved.replied = true;
+    }
+    this.turnText += text;
     this.turnEnded = false;
     this.releaseTurn ??= this.runtime.holdTeachingTurn({ allowTutorActions: true });
     // The reply the held message was waiting for has begun; it goes out when that reply settles.
     if (this.afterTurnFallback) { clearTimeout(this.afterTurnFallback); this.afterTurnFallback = null; }
+    this.armSolved();
   }
   endTurn(audioPending: boolean) {
     this.runtime.speech.end(audioPending);
@@ -130,7 +151,7 @@ export class RuntimeTransport {
     if (release) this.runtime.learner.tutorSettled();
     release?.();
     this.dialogue.audio(audioPending);
-    if (release) this.sendAfterTurn();
+    if (release) { this.sendAfterTurn(); this.armSolved(); }
   }
   private dropAfterTurn(reason: string) {
     if (this.afterTurnFallback) { clearTimeout(this.afterTurnFallback); this.afterTurnFallback = null; }
@@ -167,6 +188,47 @@ export class RuntimeTransport {
     if (tellsTutor) this.send({ type: 'text', scripted: false,
       content: type === 'advance' ? `The learner opened the next task. It is on screen. ${poseTask(next.task)}`
         : 'The learner chose to try this task again.' });
+  }
+  /**
+   * An answer the activity checked and found right moves the lesson on by itself. The tutor gets time to say so, and
+   * what it says decides nothing. Until 2026-12-23 the outcome observer had to hear finished praise first: on Power Up
+   * Robot the tutor said "Keep holding the button" over a full bar, the observer rightly heard no praise, and a
+   * three-year-old's solved challenge sat there for 26 seconds. A spoken answer still waits for the tutor's verdict.
+   */
+  private watchSolved() {
+    const s = this.runtime.getSnapshot();
+    const key = !this.closed && s.status === 'active' && solvedByHand(s) ? `${itemScopeKey({ sessionEpoch: s.sessionEpoch,
+      instanceId: s.instanceId!, itemId: s.task!.itemId })}#${s.task!.evidence.attemptNumber}` : null;
+    if (key === (this.solved?.key ?? null)) return;
+    this.solved = key ? { key, at: Date.now(), replied: false } : null;
+    this.armSolved();
+  }
+  private armSolved() {
+    if (this.solvedTimer) clearTimeout(this.solvedTimer);
+    this.solvedTimer = null;
+    if (!this.solved || this.closed) return;
+    const left = Math.max(0, SOLVED_WAIT_MS.most - (Date.now() - this.solved.at));
+    const wait = this.releaseTurn ? left // the tutor is talking; its end arms this again
+      : !this.solved.replied ? SOLVED_WAIT_MS.silent
+        : /[?？]["'”’)\s]*$/.test(this.turnText) ? SOLVED_WAIT_MS.asked : SOLVED_WAIT_MS.replied;
+    this.solvedTimer = setTimeout(() => { void this.moveOnWhenSolved(); }, Math.min(wait, left));
+  }
+  private async moveOnWhenSolved() {
+    this.solvedTimer = null;
+    const s = this.runtime.getSnapshot(), solved = this.solved;
+    if (this.closed || !solved || !s.instanceId || !s.task) return;
+    // Nothing the tutor said about the finished item is read as feedback on the next one.
+    this.dialogue.learnerStart();
+    const status = await this.dispatch({ sessionEpoch: s.sessionEpoch, instanceId: s.instanceId, itemId: s.task.itemId,
+      expectedRevision: s.revision, commandId: `solved:${crypto.randomUUID()}`, action: { type: 'advance' } }, true);
+    if (this.closed) return;
+    if (!solved.refused || this.solved !== solved) this.runtime.trace.record({ stage: 'solved_progress', status: status ?? 'dropped',
+      input: { itemId: s.task.itemId, waitedMs: Date.now() - solved.at, tutorReplied: solved.replied } });
+    // Refused for the moment (a support on screen, another change committing): the success is still there, so ask again.
+    if (this.solved === solved) { solved.refused = true; this.solvedTimer ??= setTimeout(() => { void this.moveOnWhenSolved(); }, 1000); return; }
+    const next = this.runtime.getSnapshot();
+    if (status === 'visible' && next.status === 'active' && next.task?.phase === 'working')
+      this.send({ type: 'text', scripted: false, content: `The next task is on screen. ${poseTask(next.task)}` });
   }
   /**
    * A newly committed wrong attempt on a session item is a rung of the ladder (`leverTrigger`): the second
@@ -299,6 +361,7 @@ export class RuntimeTransport {
   close() {
     this.closed = true;
     if (this.afterTurnFallback) clearTimeout(this.afterTurnFallback);
+    if (this.solvedTimer) clearTimeout(this.solvedTimer);
     this.dialogue.close();
     this.learnerObserver.close();
     this.pending.forEach(abort => abort.abort());

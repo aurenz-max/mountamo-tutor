@@ -1,0 +1,26 @@
+{
+ "id": "nut",
+ "words": [
+  "nut",
+  "hex nut"
+ ],
+ "emoji": [
+  "🔩"
+ ],
+ "kind": "object",
+ "subject": "a steel nut with six sides",
+ "about": "It screws on to a bolt to hold things together.",
+ "shows": [
+  "tools",
+  "fixing things",
+  "hexagon",
+  "letter N",
+  "short u",
+  "rhymes with cut"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "it has six sides and screws on to a bolt",
+  "stand_in": "🔩"
+ }
+}

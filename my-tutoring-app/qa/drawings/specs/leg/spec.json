@@ -1,0 +1,22 @@
+{
+ "id": "leg",
+ "words": [
+  "leg"
+ ],
+ "emoji": [
+  "🦵"
+ ],
+ "kind": "object",
+ "subject": "a bare leg in red shorts",
+ "about": "You have two of them to stand, walk and run.",
+ "shows": [
+  "body",
+  "letter L",
+  "short e"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you have two of them, and they bend at the knee",
+  "stand_in": "🦵"
+ }
+}

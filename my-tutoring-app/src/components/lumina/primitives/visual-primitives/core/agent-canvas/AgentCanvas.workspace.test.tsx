@@ -341,6 +341,30 @@ it('preschool: a wrong canvas never checks itself, a goal met at rest does not e
   h.close();
 });
 
+it('a solved canvas moves on by itself although the tutor says to keep going, and after the last one the set completes (2026-12-23)', async () => {
+  const h = preschool();
+  // Short steps, each its own act, so React renders between timers and the visibility wait sees the render.
+  const pass = async (ms: number) => { for (let t = 0; t < ms; t += 50) { h.settle(50); await act(async () => {}); } };
+  const solve = async () => {
+    post(h, 'goal', false);
+    post(h, 'act', { type: 'tap', id: 'x' });
+    post(h, 'goal', true);
+    await pass(AUTO_CHECK_MS + 100);
+    act(() => { h.transport.beginTurn('Keep holding the button. Wait and see what the bar does.'); });
+    await pass(2000);
+    act(() => { h.transport.endTurn(false); h.transport.audioChanged(false); });
+  };
+  await solve();
+  expect(h.state().task!.itemId).toBe('canvas-1');
+  await pass(3000);
+  expect(h.state().task!.itemId).toBe('canvas-2');
+  expect(h.state().task!.phase).toBe('working');
+  await solve();
+  await pass(4000);
+  expect(h.state().task!.phase).toBe('completed');
+  h.close();
+});
+
 it('auto-check is on for every grade band (USER 2026-12-19), and the data can turn it off', () => {
   const older = mount();
   post(older, 'goal', false); post(older, 'goal', true);

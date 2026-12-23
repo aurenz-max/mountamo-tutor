@@ -12,7 +12,8 @@
   "Two hand actions the child already has: hold a watering can to pour (let go to stop) and drag a pot between a dark shed and a sunny garden.",
   "The plant answers what it gets, live and by the same rules on every problem: dry droops it brown, the dark grows it thin, pale and leaning, too much water drowns it yellow in a puddle, water and sun open its flower. Cause and effect is the lesson, so the world shows it; no word, tick or colour outside the plant changes.",
   "Strong look (USER 2026-12-17 asked for it): layered sky, turning sun with light beams on the garden, hazy hills, picket fence, a plank shed with a dark inside, clay pots with a rim and shade, metal-spouted cans that tilt and pour drops.",
-  "Every miss is the common idea a young child holds: a few drops are enough, a plant in the dark only needs more water, and more water is always better."
+  "Every miss is the common idea a young child holds: a few drops are enough, a plant in the dark only needs more water, and more water is always better.",
+  "12-23: the first can holds one good drink (canHolds 0.9), so a child who keeps pouring for the thirsty flower is right; before, holding on for 4 seconds drowned it and nothing could dry the soil. Too much water starts with the later problems."
  ],
  "serves": {
   "grades": [
@@ -35,7 +36,8 @@
       "water": 0,
       "plant": "daisy"
      }
-    ]
+    ],
+    "canHolds": 0.9
    },
    "ask": "The flower is thirsty! Give it a drink.",
    "goal": "The daisy's soil is damp, not dry and not flooded, and it stands in the sun.",
@@ -43,7 +45,7 @@
     {
      "do": "hold",
      "target": "#can-0",
-     "ms": 2400,
+     "ms": 5200,
      "shot": "watered"
     },
     {

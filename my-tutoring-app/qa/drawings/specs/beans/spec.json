@@ -1,0 +1,24 @@
+{
+ "id": "beans",
+ "words": [
+  "beans",
+  "kidney beans"
+ ],
+ "emoji": [
+  "🫘"
+ ],
+ "kind": "food",
+ "subject": "a white bowl full of red kidney beans",
+ "about": "Small seeds from a pod that you cook and eat.",
+ "shows": [
+  "vegetables",
+  "food",
+  "red",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are small smooth seeds that grow in a pod",
+  "stand_in": "🫘"
+ }
+}

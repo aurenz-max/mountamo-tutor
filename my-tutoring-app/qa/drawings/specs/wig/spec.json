@@ -1,0 +1,21 @@
+{
+ "id": "wig",
+ "words": [
+  "wig"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a long pink wig on a white stand",
+ "about": "Hair that you can put on and take off.",
+ "shows": [
+  "clothes",
+  "dress up",
+  "letter W",
+  "short i"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it is hair that you can put on and take off",
+  "stand_in": ""
+ }
+}
