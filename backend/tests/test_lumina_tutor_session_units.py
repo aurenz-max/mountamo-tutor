@@ -391,6 +391,10 @@ def test_the_tutor_talks_to_the_child_it_has():
     for rules, grades in want.items():
         for g in grades:
             assert age_rules(g) == rules, g
+    # Words that ask for a quiet voice made Pip sound mellow in lessons (Chris, 2026-12-23).
+    for grade in ("preschool (age 3)", "Kindergarten", "grade 4"):
+        sound = tutor_rules(grade).split("\n\n")[0]
+        assert "UPBEAT" in sound and not any(w in sound.lower() for w in ("gentle", "soft", "slow", "calm", "quiet"))
     assert "sing-song" in tutor_rules("preschool (age 3)") and "sing-song" not in tutor_rules("grade 4")
 
 
