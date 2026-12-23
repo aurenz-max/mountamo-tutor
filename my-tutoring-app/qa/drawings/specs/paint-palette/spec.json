@@ -1,0 +1,25 @@
+{
+ "id": "paint-palette",
+ "words": [
+  "paint palette",
+  "palette",
+  "paint"
+ ],
+ "emoji": [
+  "🎨"
+ ],
+ "kind": "tool",
+ "subject": "a wooden palette with six blobs of colour and a brush",
+ "about": "A flat board a painter holds to mix colours on. The thumb goes through the hole.",
+ "shows": [
+  "art",
+  "colours",
+  "making a picture",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "art thing",
+  "clue": "an artist mixes colours on it",
+  "stand_in": "🎨"
+ }
+}

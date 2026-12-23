@@ -10,7 +10,11 @@ import {
   LuminaBadge,
   LuminaPanel,
   LuminaActionButton,
+  LuminaDrawn,
+  LuminaSky,
+  type PartOfDay,
 } from '../../../ui';
+import { drawnSet, type DrawnThing } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -324,8 +328,16 @@ const SkyStrip: React.FC<{ fraction: number; window?: [number, number]; classNam
 // Event Card Visual Component
 // ============================================================================
 
+type Drawings = ReadonlyMap<string, DrawnThing> | null;
+
+/** Every picture the challenge shows, so its cards are all drawings or all emoji. */
+const challengePictures = (c: TimeSequencerChallenge | undefined | null): string[] => c ? [
+  ...(c.events ?? []), ...(c.options ?? []), ...(c.schedule ?? []), c.event, c.referenceEvent, c.firstEvent, c.lastEvent, c.eventA, c.eventB,
+].flatMap((card) => (card?.emoji ? [card.emoji] : [])) : [];
+
 interface EventCardVisualProps {
   event: EventCard;
+  drawn: Drawings;
   index?: number;
   selected?: boolean;
   onClick?: () => void;
@@ -343,7 +355,7 @@ interface EventCardVisualProps {
 }
 
 const EventCardVisual: React.FC<EventCardVisualProps> = ({
-  event, index, selected, onClick, disabled, showTime, showSky, showClock, clockNumbers, skyWindow, className = '',
+  event, drawn, index, selected, onClick, disabled, showTime, showSky, showClock, clockNumbers, skyWindow, className = '',
 }) => (
   <button
     type="button"
@@ -355,7 +367,7 @@ const EventCardVisual: React.FC<EventCardVisualProps> = ({
       ${selected
         ? 'border-emerald-400 bg-emerald-500/10 shadow-lg shadow-emerald-500/10'
         : 'border-white/10 bg-slate-800/30 hover:border-white/20 hover:bg-slate-800/50'}
-      ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
+      ${!onClick ? '' : disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
       ${className}
     `}
   >
@@ -364,7 +376,7 @@ const EventCardVisual: React.FC<EventCardVisualProps> = ({
         {index + 1}
       </span>
     )}
-    <span className="text-2xl flex-shrink-0">{event.emoji}</span>
+    <span className={`flex flex-shrink-0 items-center justify-center text-2xl ${drawn ? 'h-12 w-14' : ''}`}><LuminaDrawn set={drawn} emoji={event.emoji} grow={1.8} /></span>
     {/* The face sits BESIDE the activity picture, not under the label: on
         clock-sequence the pairing of the two is the thing being learned. */}
     {showClock && event.clockHour !== undefined && <ClockFace hour={event.clockHour} numbers={clockNumbers} size={clockNumbers ? 64 : 44} />}
@@ -476,6 +488,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
   const sessionChallenge = challenges[currentChallengeIndex] ?? null;
   /** What is on screen: the easier item while a simplify lever holds it, else the session item. */
   const currentChallenge = practice ?? sessionChallenge;
+  const drawn = useMemo(() => drawnSet(challengePictures(currentChallenge)), [currentChallenge]);
   const pulledLevers = leverState.item === sessionChallenge?.id ? leverState.pulled : [];
   /** A runtime pull on the session item; never on a practice item. */
   const leverOn = (id: string) => !practice && pulledLevers.includes(id);
@@ -859,7 +872,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
           <div className="space-y-2">
             <span className="text-slate-400 text-xs font-medium">{byDuration ? 'Shortest first:' : 'Your order:'}</span>
             {selected.map((event, i) => (
-              <EventCardVisual key={event.id} event={event} index={i} selected {...cardProps}
+              <EventCardVisual key={event.id} event={event} drawn={drawn} index={i} selected {...cardProps}
                 onClick={() => handleToggleSequenceEvent(event.id)} />
             ))}
           </div>
@@ -872,7 +885,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
               {selected.length === 0 ? (byDuration ? 'Tap the quickest one first:' : 'Tap events in order:') : 'Remaining:'}
             </span>
             {unselected.map((event) => (
-              <EventCardVisual key={event.id} event={event} {...cardProps}
+              <EventCardVisual key={event.id} event={event} drawn={drawn} {...cardProps}
                 onClick={() => handleToggleSequenceEvent(event.id)} />
             ))}
           </div>
@@ -889,7 +902,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
         {/* No time anchor and no sky on the activity card — the clock time or the sky at its time would reveal the
             period (the answer). The sky goes on every CHOICE instead: each part of the day with its own sun. */}
         <div className="flex justify-center">
-          <EventCardVisual event={currentChallenge.event} disabled className="max-w-xs" />
+          <EventCardVisual event={currentChallenge.event} drawn={drawn} disabled className="max-w-xs" />
         </div>
         <div className="grid grid-cols-2 gap-3">
           {Object.entries(PERIOD_DISPLAY).filter(([period]) => !currentChallenge.periodChoices
@@ -908,7 +921,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
                 ${isCurrentChallengeCorrect ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
               `}
             >
-              <span className="text-2xl block">{display.emoji}</span>
+              <LuminaSky part={period as PartOfDay} className="mb-1 w-full rounded-lg" />
               <span className="text-sm font-medium">{display.label}</span>
               <span className="flex justify-center" data-period-sky={period}>
                 <SkyStrip fraction={display.sun} className="mx-auto" />
@@ -937,11 +950,11 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
         {/* The relation_model lever: three OTHER cards in day order, the first "before" and the last "after" the middle. */}
         {model && (
           <div data-lever="relation-model" className="flex items-end justify-center gap-2 rounded-xl border border-white/10 bg-slate-800/20 p-2">
-            {model.map((card, i) => (
+            {model.map((card, i, all) => (
               <React.Fragment key={card.label}>
                 {i > 0 && <span className="pb-6 text-slate-500" aria-hidden>→</span>}
                 <div className={`flex flex-col items-center rounded-lg px-2 py-1 ${i === 1 ? 'border border-blue-400/40' : ''}`}>
-                  <span className="text-2xl" aria-hidden>{card.emoji}</span>
+                  <span className="text-2xl" aria-hidden><LuminaDrawn set={drawnSet(all.map((c) => c.emoji))} emoji={card.emoji} grow={1.6} /></span>
                   <span className="text-xs text-slate-300">{card.label}</span>
                   <span className="min-h-4 text-[11px] font-bold text-blue-300">{i === 0 ? 'before' : i === 2 ? 'after' : ''}</span>
                 </div>
@@ -956,6 +969,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
           {ref && (
             <EventCardVisual
               event={ref}
+              drawn={drawn}
               disabled
               showTime={currentChallenge.showTimeAnchors}
               showSky={currentChallenge.showSkyCue}
@@ -968,6 +982,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
             <EventCardVisual
               key={event.id}
               event={event}
+              drawn={drawn}
               selected={selectedEvent === event.id}
               onClick={() => pick(() => setSelectedEvent(event.id))}
               disabled={isCurrentChallengeCorrect}
@@ -986,7 +1001,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
     const model = leverOn(MIDDLE_MODEL_LEVER) ? middleModel(currentChallenge) : null;
     const endCard = (card: EventCard | undefined, key: string) => card && (
       <div key={key} className="flex w-24 flex-col items-center rounded-xl border-2 border-white/10 bg-slate-800/30 px-2 py-2 text-center">
-        <span className="text-2xl" aria-hidden>{card.emoji}</span>
+        <span className="text-2xl" aria-hidden><LuminaDrawn set={drawn} emoji={card.emoji} grow={1.8} /></span>
         <span className="text-xs text-slate-200">{card.label}</span>
       </div>
     );
@@ -996,11 +1011,11 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
         {/* The middle_model lever: three OTHER cards in day order, the middle one marked. */}
         {model && (
           <div data-lever="middle-model" className="flex items-end justify-center gap-2 rounded-xl border border-white/10 bg-slate-800/20 p-2">
-            {model.map((card, i) => (
+            {model.map((card, i, all) => (
               <React.Fragment key={card.label}>
                 {i > 0 && <span className="pb-6 text-slate-500" aria-hidden>→</span>}
                 <div className={`flex flex-col items-center rounded-lg px-2 py-1 ${i === 1 ? 'border border-blue-400/40' : ''}`}>
-                  <span className="text-2xl" aria-hidden>{card.emoji}</span>
+                  <span className="text-2xl" aria-hidden><LuminaDrawn set={drawnSet(all.map((c) => c.emoji))} emoji={card.emoji} grow={1.6} /></span>
                   <span className="text-xs text-slate-300">{card.label}</span>
                   <span className="min-h-4 text-[11px] font-bold text-blue-300">{i === 1 ? 'middle' : ''}</span>
                 </div>
@@ -1014,10 +1029,10 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
           {endCard(firstEvent, 'first')}
           <span className="text-slate-500" aria-hidden>→</span>
           <div data-middle-slot
-            className={`flex h-[72px] w-24 flex-col items-center justify-center rounded-xl border-2 border-dashed px-2 text-center ${
+            className={`flex min-h-[72px] w-24 flex-col items-center justify-center rounded-xl border-2 border-dashed px-2 text-center ${
               placed ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-white/20 bg-slate-800/20'}`}>
             {placed
-              ? <><span className="text-2xl" aria-hidden>{placed.emoji}</span><span className="text-xs text-slate-200">{placed.label}</span></>
+              ? <><span className="text-2xl" aria-hidden><LuminaDrawn set={drawn} emoji={placed.emoji} grow={1.8} /></span><span className="text-xs text-slate-200">{placed.label}</span></>
               : <span className="text-2xl text-slate-500">?</span>}
           </div>
           <span className="text-slate-500" aria-hidden>→</span>
@@ -1028,6 +1043,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
             <EventCardVisual
               key={event.id}
               event={event}
+              drawn={drawn}
               selected={selectedEvent === event.id}
               onClick={() => pick(() => setSelectedEvent(event.id))}
               disabled={isCurrentChallengeCorrect}
@@ -1055,7 +1071,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
             : 'border-white/10 bg-slate-800/30 hover:border-white/20'
         }`}
       >
-        <span className="text-3xl block mb-1">{event.emoji}</span>
+        <span className={`mb-1 flex items-center justify-center text-4xl ${drawn ? 'h-20' : ''}`}><LuminaDrawn set={drawn} emoji={event.emoji} grow={1.8} /></span>
         <span className="text-slate-200 text-sm font-medium">{event.label}</span>
       </button>
     );
@@ -1119,7 +1135,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
             >
               <span className="text-slate-300 text-sm font-mono">{entry.time}</span>
               <span className="text-slate-200 text-sm">
-                {entry.emoji} {entry.activity}
+                <span className={`mr-1 inline-flex items-center justify-center text-lg ${drawn ? 'h-9 w-9' : ''}`}><LuminaDrawn set={drawn} emoji={entry.emoji} grow={1.4} /></span> {entry.activity}
               </span>
             </div>
           ))}
@@ -1148,7 +1164,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
                 ${isCurrentChallengeCorrect ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
               `}
             >
-              {pictures?.[activity] && <span data-lever="option-picture" className="mr-2" aria-hidden>{pictures[activity]}</span>}
+              {pictures?.[activity] && <span data-lever="option-picture" className="mr-2" aria-hidden><LuminaDrawn set={drawn} emoji={pictures[activity]} grow={1.5} /></span>}
               {activity}
             </button>
           ))}
