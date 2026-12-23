@@ -1,0 +1,22 @@
+{
+ "id": "cactus",
+ "words": [
+  "cactus"
+ ],
+ "emoji": [
+  "🌵"
+ ],
+ "kind": "plant",
+ "subject": "a green cactus in a clay pot",
+ "about": "A desert plant that stores water and has sharp spines.",
+ "shows": [
+  "plants",
+  "desert",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it is prickly and grows in the desert",
+  "stand_in": "🌵"
+ }
+}

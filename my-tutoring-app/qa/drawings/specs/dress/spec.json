@@ -1,0 +1,22 @@
+{
+ "id": "dress",
+ "words": [
+  "dress"
+ ],
+ "emoji": [
+  "👗"
+ ],
+ "kind": "clothes",
+ "subject": "a pink dress with white spots and a bow",
+ "about": "Clothing with a top and a skirt in one piece.",
+ "shows": [
+  "clothes",
+  "letter D",
+  "short e"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it has a top and a skirt all in one",
+  "stand_in": "👗"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "pumpkin",
+ "words": [
+  "pumpkin"
+ ],
+ "emoji": [
+  "🎃"
+ ],
+ "kind": "food",
+ "subject": "one round orange pumpkin",
+ "about": "A big orange vegetable that grows on a vine.",
+ "shows": [
+  "autumn",
+  "vegetables",
+  "orange",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is big and orange and you see it in autumn",
+  "stand_in": "🎃"
+ }
+}
