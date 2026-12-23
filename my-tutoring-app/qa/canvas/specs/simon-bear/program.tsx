@@ -84,11 +84,11 @@ function Display({ params, lumina }) {
             {/* the hat: on his head, or down in his paw */}
             <g id="hat" style={{ transform: hatOn ? 'translate(0px, 66px)' : 'translate(-92px, 240px) rotate(-14deg)', transition: 'transform .3s ease-out' }}><path d="M -30 0 L -35 -42 Q 0 -54 35 -42 L 30 0 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="3" /><path d="M -32 -14 H 32" stroke="#fde047" strokeWidth="9" /><path d="M -40 2 Q 0 -10 40 2 Q 0 16 -40 2 Z" fill="#1e293b" /><circle cy="-30" r="7" fill="#fde047" /></g>
           </g>
-          {!over && !pause && <g transform="translate(456 130)"><circle cx="-102" cy="20" r="8" fill="#fff" /><circle cx="-82" cy="8" r="12" fill="#fff" /><path d="M -56 38 Q -82 6 -56 -24 Q -44 -70 4 -62 Q 56 -76 68 -28 Q 92 2 64 36 Q 46 68 4 56 Q -38 68 -56 38 Z" fill="#fff" stroke="#c7d2fe" strokeWidth="3" /><text x="6" y="0" textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[now.play]}</text></g>}
+          {!over && !pause && <g transform="translate(456 130)"><circle cx="-102" cy="20" r="8" fill="#fff" /><circle cx="-82" cy="8" r="12" fill="#fff" /><path d="M -56 38 Q -82 6 -56 -24 Q -44 -70 4 -62 Q 56 -76 68 -28 Q 92 2 64 36 Q 46 68 4 56 Q -38 68 -56 38 Z" fill="#fff" stroke="#c7d2fe" strokeWidth="3" /><Drawn x="6" y="0" textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[now.play]}</Drawn></g>}
         </g>
         {band.map((b, i) => <g key={b} id={'play-' + b} onClick={() => touch(b)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 366)`}>
           <rect x="-76" y="-66" width="152" height="136" fill="transparent" />
-          <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={60} w={160} h={12} /><ellipse cy="50" rx="72" ry="17" fill="#c7d2fe" stroke="#4338ca" strokeWidth="3" /><ellipse cy="50" rx="72" ry="17" fill={Art.fill.sheen} /><g key={hit && hit.what === b ? hit.n : 0} className={hit && hit.what === b ? 'siHit' : ''}><text textAnchor="middle" dominantBaseline="central" fontSize="96">{PIC[b]}</text></g></g>
+          <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={60} w={160} h={12} /><ellipse cy="50" rx="72" ry="17" fill="#c7d2fe" stroke="#4338ca" strokeWidth="3" /><ellipse cy="50" rx="72" ry="17" fill={Art.fill.sheen} /><g key={hit && hit.what === b ? hit.n : 0} className={hit && hit.what === b ? 'siHit' : ''}><Drawn textAnchor="middle" dominantBaseline="central" fontSize="96">{PIC[b]}</Drawn></g></g>
         </g>)}
         {band.map((b, i) => <Art.Burst key={'n' + b} x={X(i)} y={326} kind="notes" play={hit && hit.what === b ? hit.n : 0} />)}
         </Art.Scene>

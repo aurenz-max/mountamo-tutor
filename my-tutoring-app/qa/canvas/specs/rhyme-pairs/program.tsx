@@ -63,7 +63,7 @@ function Display({ params, lumina }) {
   const card = (emoji, hopping, n) => <g key={hopping ? 'h' + n : 'still'} className={hopping ? 'rpHop' : ''}>
     <rect x="-44" y="-44" width="88" height="88" rx="16" fill="#fffaf0" stroke="#64748b" strokeWidth="2.5" />
     <rect x="-44" y="-44" width="88" height="88" rx="16" fill="url(#rpShade)" />
-    <text y="3" textAnchor="middle" dominantBaseline="central" fontSize="54" style={{ pointerEvents: 'none' }}>{emoji}</text>
+    <Drawn y="3" textAnchor="middle" dominantBaseline="central" fontSize="54" style={{ pointerEvents: 'none' }}>{emoji}</Drawn>
   </g>;
   const looseEl = i => {
     const held = drag && drag.who === i, k = placed.indexOf(i);

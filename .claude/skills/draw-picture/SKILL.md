@@ -32,7 +32,9 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
    the real thing, part by part, and fix it. Three or four rounds is normal.
 5. **Write `spec.json`.** `words` are what the picture truly is: exact lookup uses them, so a locomotive is not a "freight
    train". `subject`, `about` and `shows` are what the search and the choosing model read.
-6. **Keep it.** `node scripts/drawing-make.mjs <id> --keep`.
+6. **Keep it.** `node scripts/drawing-make.mjs <id> --keep`, then `node scripts/drawing-things.mjs`, which makes the light
+   copy that canvases and activities show in place of the emoji. `things.test.ts` fails without it. If the drawing shows
+   several of the thing, add its id to `GROUP` in that script, so it never stands for one in a counting activity.
 7. **Have it named blind.** `python scripts/check_drawings.py` shows the drawing to a model that is not told the word. A wrong
    name means redraw. Main's backend tests need every drawing to have its name confirmed: run
    `pytest tests/test_picture_choice.py` from `backend/`, because the pre-push gates leave it out. Its "look at" remarks are hints: it is often wrong about parts, so check each against the real thing.
