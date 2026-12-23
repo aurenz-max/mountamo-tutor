@@ -176,8 +176,13 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
     if re.search(r"\bread (the|this|each|a|your) (tag|word|sign|label|card)", asked, re.I):
         return by_hand + ("They have a word to read. Send them to its letters, like \"Put your finger under the first letter. What sound "
                           "does it make?\" Never read it to them and do not talk about the pictures." + stuck)
-    return by_hand + ("Give one small step that helps them work it out, such as counting or looking at every choice in turn. Never say "
-                      "which one, and never send them to just one: that gives the answer away." + stuck)
+    # From the child's own work: after four popped balloons she said "try counting them one by one", and with one of two curtains
+    # open she explained how to open a curtain (a real session, 2026-12-22).
+    count = " It asks how many, so touching and counting each one is a good step." if re.search(r"\bhow many\b|\bcount\b", asked, re.I) else ""
+    return by_hand + ("Start from what they just did: task.demand says it (shownWork, learnerWork or lastHold). If part of it is done, say so and "
+                      "send them to the rest. If it went too far or not far enough, say to do it for less or for more. If they have done "
+                      "nothing yet, say how to start. Give one small step, with the task's own action." + count + " If they must choose, send them "
+                      "to every choice in turn. Never say which one, and never send them to just one: that gives the answer away." + stuck)
 
 
 VOICE_RULES = "\n\n".join((SPEAKING, ANSWERS, LESSON_MESSAGES))

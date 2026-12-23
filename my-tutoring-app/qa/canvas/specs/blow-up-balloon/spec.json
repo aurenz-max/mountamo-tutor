@@ -13,7 +13,8 @@
   "Holding is the idea: the balloon grows only while the finger stays down, and stays as big as it was when the finger came up.",
   "Hold too long and it pops, and a flat balloon goes on, so stopping in time is the child's own act and a pop is the world's answer, not a verdict.",
   "12-23 (USER: 'the balloon popped, this should just work'): on the first problem any balloon will do, so blowing it up until it pops finishes it, with the finger still down. Stopping in time starts with Bear.",
-  "Nothing marks the size wanted: no ring or line to fill to. Bear is big and Bunny is little, the way a child sizes a present."
+  "Nothing marks the size wanted: no ring or line to fill to. Bear is big and Bunny is little, the way a child sizes a present.",
+  "12-23 (a real session on 12-22): the child popped five balloons on Bunny's problem and never made a little one. A little balloon needed a release between 0.8 and 1.5 seconds. The balloon now grows a third slower and more sizes count as little, so 1 to 2.6 seconds works. The scene tells the tutor what the last hold did, so a hint can start from it."
  ],
  "serves": {
   "grades": [
@@ -41,12 +42,12 @@
     ]
    },
    "ask": "Hold the pump. Blow up the balloon!",
-   "goal": "The balloon is at least middle-sized, or was blown up until it popped.",
+   "goal": "The balloon is well past flat, or was blown up until it popped.",
    "proof": [
     {
      "do": "hold",
      "target": "#pump-0",
-     "ms": 1800,
+     "ms": 2400,
      "shot": "blown"
     },
     {
@@ -70,7 +71,7 @@
      {
       "do": "hold",
       "target": "#pump-0",
-      "ms": 4600,
+      "ms": 5800,
       "shot": "popped"
      },
      {
@@ -98,7 +99,7 @@
     {
      "do": "hold",
      "target": "#pump-0",
-     "ms": 2800,
+     "ms": 4300,
      "shot": "big"
     },
     {
@@ -136,7 +137,7 @@
     {
      "do": "hold",
      "target": "#pump-0",
-     "ms": 1100,
+     "ms": 1700,
      "shot": "little"
     },
     {
@@ -148,7 +149,7 @@
     {
      "do": "hold",
      "target": "#pump-0",
-     "ms": 2600
+     "ms": 3600
     },
     {
      "do": "wait",
@@ -177,7 +178,7 @@
     {
      "do": "hold",
      "target": "#pump-0",
-     "ms": 2800,
+     "ms": 4300,
      "shot": "bear"
     },
     {
@@ -187,7 +188,7 @@
     {
      "do": "hold",
      "target": "#pump-1",
-     "ms": 1100,
+     "ms": 1700,
      "shot": "both"
     },
     {
@@ -199,7 +200,7 @@
     {
      "do": "hold",
      "target": "#pump-0",
-     "ms": 2500
+     "ms": 3600
     },
     {
      "do": "wait",
@@ -208,7 +209,7 @@
     {
      "do": "hold",
      "target": "#pump-1",
-     "ms": 2500
+     "ms": 3600
     },
     {
      "do": "wait",
