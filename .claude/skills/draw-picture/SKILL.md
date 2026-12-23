@@ -85,6 +85,15 @@ scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.
 the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
 `digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day), `harbour` in `load-the-ship` (Ship Day: one container layer used many times, carried up with `dy`, its `shadow` hidden while it hangs). Give things that are counted room between them.
 
+## Living scenes
+
+A place you move through, with a sun, weather and animals that live in it, is drawn live with WebGL 2 from the same models
+(`kit/mesh3d.mjs` keeps their bones, paint and shading). `node scripts/living-scene.mjs farm [ids...]` (from `my-tutoring-app`)
+turns the models listed in `qa/drawings/living/farm/assets.mjs` into `public/living-scenes/farm.meshes`; naming ids remakes only
+those. After fixing an animal that is in the farm, remake it there too. `engine.js` draws any scene, `farm.js` is the farm (its
+land, layout, animals' day and camera), and `farm.html` is its page: Lumina's dev tools, Living Farm. Walls and fences an animal must walk
+round go in `farm.js`'s grid (`shut`). Look at every change by day, at night and in rain.
+
 ## What to draw next
 
 `node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.

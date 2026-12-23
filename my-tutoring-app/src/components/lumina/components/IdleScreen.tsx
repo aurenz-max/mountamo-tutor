@@ -638,6 +638,7 @@ const DEV_TOOL_GROUPS: DevToolGroup[] = [
     tools: [
       { panel: 'analytics-dashboard', icon: '📊', title: 'Analytics' },
       { panel: 'design-studio', icon: '🎨', title: 'Design Studio' },
+      { panel: 'living-farm', icon: '🐄', title: 'Living Farm' },
       { panel: 'sound-lab', icon: '🔊', title: 'Sound Lab' },
       { panel: 'student-activity-panel', icon: '📈', title: 'Student Activity' },
     ],

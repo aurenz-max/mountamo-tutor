@@ -16,7 +16,7 @@ const SS = 2; // the drawing is lit at twice its size, then halved, so its edges
 function basis(d) { const a = unit(Math.abs(d[1]) > 0.9 ? cross(d, [1, 0, 0]) : cross(d, [0, 1, 0])); return [a, cross(a, d), d]; }
 
 /** Depth seen from a far lamp in direction `d`. */
-function lampMap(mesh, d, size) {
+export function lampMap(mesh, d, size) {
   const [a, b] = basis(d), n = mesh.nv, X = new Float32Array(n), Y = new Float32Array(n), Z = new Float32Array(n), P = mesh.pos;
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   for (let i = 0; i < n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], u = x * a[0] + y * a[1] + z * a[2], v = x * b[0] + y * b[1] + z * b[2]; X[i] = u; Y[i] = v; Z[i] = x * d[0] + y * d[1] + z * d[2]; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
@@ -44,7 +44,7 @@ function fill(ax, ay, bx, by, cx, cy, W, H, put) {
   }
 }
 
-const SKY = Array.from({ length: 44 }, (_, i) => { const y = 0.06 + 0.92 * ((i + 0.5) / 44), r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; });
+export const SKY = Array.from({ length: 44 }, (_, i) => { const y = 0.06 + 0.92 * ((i + 0.5) / 44), r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; });
 
 /**
  * One moment, lit. Returns, for each material, how much of each spot it covers and how light it is there, plus the colours.
