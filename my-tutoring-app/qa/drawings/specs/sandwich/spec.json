@@ -1,0 +1,23 @@
+{
+ "id": "sandwich",
+ "words": [
+  "sandwich"
+ ],
+ "emoji": [
+  "🥪"
+ ],
+ "kind": "food",
+ "subject": "a sandwich cut across, with cheese, tomato and lettuce",
+ "about": "Food held between two slices of bread.",
+ "shows": [
+  "food",
+  "triangle",
+  "layers",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it has two slices of bread with food in the middle",
+  "stand_in": "🥪"
+ }
+}

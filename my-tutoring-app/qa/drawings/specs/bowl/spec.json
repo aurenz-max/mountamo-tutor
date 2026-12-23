@@ -1,0 +1,23 @@
+{
+ "id": "bowl",
+ "words": [
+  "bowl"
+ ],
+ "emoji": [
+  "🥣"
+ ],
+ "kind": "object",
+ "subject": "an empty blue bowl",
+ "about": "A deep round dish for soup or cereal.",
+ "shows": [
+  "home",
+  "eating",
+  "letter B",
+  "rhymes with roll"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it is round and deep and holds your soup",
+  "stand_in": "🥣"
+ }
+}

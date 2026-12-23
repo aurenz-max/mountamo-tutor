@@ -1,0 +1,24 @@
+{
+ "id": "robot",
+ "words": [
+  "robot"
+ ],
+ "emoji": [
+  "🤖"
+ ],
+ "kind": "toy",
+ "subject": "a friendly blue and silver robot",
+ "about": "A machine that can move and do jobs.",
+ "shows": [
+  "machines",
+  "toys",
+  "shapes",
+  "letter R"
+ ],
+ "moves": "it waves and its lights blink",
+ "lesson": {
+  "category": "toys",
+  "clue": "it is a machine with a face and beeps",
+  "stand_in": "🤖"
+ }
+}

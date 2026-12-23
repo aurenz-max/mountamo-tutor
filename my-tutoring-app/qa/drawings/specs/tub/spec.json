@@ -1,0 +1,27 @@
+{
+ "id": "tub",
+ "words": [
+  "tub",
+  "bathtub",
+  "bath"
+ ],
+ "emoji": [
+  "🛁"
+ ],
+ "kind": "object",
+ "subject": "a white bathtub full of bubbles",
+ "about": "A big basin you sit in to wash.",
+ "shows": [
+  "bath time",
+  "home",
+  "letter T",
+  "letter B",
+  "short u",
+  "rhymes with rub"
+ ],
+ "lesson": {
+  "category": "bath time",
+  "clue": "you sit in it with bubbles to get clean",
+  "stand_in": "🛁"
+ }
+}

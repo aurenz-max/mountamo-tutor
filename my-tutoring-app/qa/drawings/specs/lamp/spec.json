@@ -1,0 +1,24 @@
+{
+ "id": "lamp",
+ "words": [
+  "lamp"
+ ],
+ "emoji": [
+  "💡"
+ ],
+ "kind": "object",
+ "subject": "a table lamp with a yellow shade, switched on",
+ "about": "It gives light when it is dark.",
+ "shows": [
+  "home",
+  "light and dark",
+  "letter L",
+  "short a",
+  "rhymes with stamp"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you switch it on when it is dark",
+  "stand_in": "💡"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "scissors",
+ "words": [
+  "scissors"
+ ],
+ "emoji": [
+  "✂"
+ ],
+ "kind": "tool",
+ "subject": "a pair of scissors with red handles",
+ "about": "Two sharp blades that cut paper.",
+ "shows": [
+  "tools",
+  "school things",
+  "cutting",
+  "letter S"
+ ],
+ "moves": "they open and close",
+ "lesson": {
+  "category": "school things",
+  "clue": "they cut paper",
+  "stand_in": "✂"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "lemon",
+ "words": [
+  "lemon"
+ ],
+ "emoji": [
+  "🍋"
+ ],
+ "kind": "food",
+ "subject": "one yellow lemon with a leaf",
+ "about": "A yellow fruit that tastes very sour.",
+ "shows": [
+  "fruit",
+  "food",
+  "yellow",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is yellow and tastes sour",
+  "stand_in": "🍋"
+ }
+}
