@@ -21,6 +21,9 @@ What differs, and where it is handled:
   * The API counts the whole conversation against the account's tokens per minute, before its own truncation. Every screen change used
     to add a copy of the workspace, and after six minutes each request alone was over the limit and refused (2026-12-22). Old items
     are deleted here (`_trim`), and a refused reply is asked for again.
+  * A reply arrives in about a second and plays for five or more, and OpenAI only stops a reply it is still making. When a child talks
+    over the rest, `_talked_over` stops it. OpenAI and the client's detector must both have a turn open, with TALK_OVER_MS of loud
+    sound in it, because either one alone can be opened by a cough, a noise or the tutor's own voice from the speakers.
   * No resumption handles and a 60 minute limit: the conversation is kept here as text and replayed into a new connection.
 Docs: https://developers.openai.com/api/docs/guides/realtime-conversations
 """
@@ -31,9 +34,10 @@ import logging
 import re
 import time
 import uuid
+from collections import deque
 from contextlib import asynccontextmanager
 from types import SimpleNamespace as N
-from typing import Any, AsyncIterator, Dict, List, Optional
+from typing import Any, AsyncIterator, Callable, Deque, Dict, List, Optional, Tuple
 
 import numpy as np
 import websockets
@@ -52,6 +56,11 @@ TRANSCRIPT_WAIT_S = 4.0
 # Shorter than this is a click, and the API refuses to take it as a turn.
 MIN_TURN_MS = 100
 LEAD_MS = 300
+# Loud sound, with both detectors agreeing, before a child stops a line that is still playing. The client's detector has already
+# waited for 250 ms of it, so a cough is over by then.
+TALK_OVER_MS = 300
+# A frame this much of the turn's loudest one counts as loud: the voice, not the room behind it.
+LOUD_SHARE = 1 / 3
 TOOL_WAIT_S = 5.0
 # Reconnect between turns before the 60 minute limit cuts a sentence.
 RECONNECT_AFTER_S = 55 * 60
@@ -241,6 +250,11 @@ class OpenAILiveSession:
         self.cut = False                       # this turn stopped a reply before any of it was heard
         self.voiced = False                    # the running reply has made a sound
         self.levels: List[float] = []          # loudness of each frame, 0 to 1
+        # With OpenAI finding the turns: (arrived at, ms, loudness) of the last minute or so of frames, and when each detector's turn opened.
+        self.frames: Deque[Tuple[float, float, float]] = deque(maxlen=800)
+        self.opened: Optional[float] = None
+        self.client_opened: Optional[float] = None
+        self.note: Callable[..., None] = lambda event, **fields: None  # the lesson log; the endpoint sets it
         # The model's response.
         self.active: Optional[str] = None      # id of the running response, or "asked" between the request and its start
         self.wanted = False                    # another response is due when this one ends
@@ -248,6 +262,7 @@ class OpenAILiveSession:
         self.item: Optional[str] = None        # the spoken item, for truncation
         self.item_ms = 0.0
         self.item_started = 0.0
+        self.plays_until = 0.0                 # when the client runs out of the tutor's sound
         self.stuck = StuckSound()
         self.retried = False                   # a stuck line is said again once
         self.said = ""
@@ -344,7 +359,7 @@ class OpenAILiveSession:
 
     async def _truncate(self) -> None:
         # Audio arrives faster than it plays. The client plays it as it comes, so the clock says how much was heard.
-        heard = (time.monotonic() - self.item_started) * 1000
+        heard = max(0.0, (time.monotonic() - self.item_started) * 1000)
         if self.item and heard < self.item_ms:
             await self._send("conversation.item.truncate", item_id=self.item, content_index=0, audio_end_ms=int(heard))
         self.item = None
@@ -384,6 +399,7 @@ class OpenAILiveSession:
 
     def _interrupted(self) -> None:
         self._hold_turn(False)
+        self.plays_until = 0.0
         # Her words still waiting for the last transcript belong to the turn that just ended.
         self.waiting = [m for m in self.waiting if m.server_content is None]
         self._remember("assistant", self.said)
@@ -404,7 +420,8 @@ class OpenAILiveSession:
                 await self._message("user", text)
                 await self._respond()
             elif not self.manual and (activity_start is not None or activity_end is not None):
-                return  # OpenAI finds the turns; the client's own detector only drives its screen
+                # OpenAI finds the turns. The client's detector drives its screen, and has a say in stopping a line (`_talked_over`).
+                self.client_opened = time.monotonic() if activity_start is not None else None
             elif activity_start is not None:
                 self.speaking, self.turn_ms, self.up, self.levels = True, 0.0, Upsampler(), []
                 self.wanted = False
@@ -438,10 +455,35 @@ class OpenAILiveSession:
                     self.lead.pop(0)
             elif audio is not None and not self.deaf:
                 pcm = audio.data
+                level = float(np.sqrt(np.mean((np.frombuffer(pcm[:len(pcm) // 2 * 2], "<i2") / 32768.0) ** 2))) if len(pcm) > 1 else 0.0
                 if self.manual:
                     self.turn_ms += len(pcm) / 32
-                    self.levels.append(float(np.sqrt(np.mean((np.frombuffer(pcm[:len(pcm) // 2 * 2], "<i2") / 32768.0) ** 2))) if len(pcm) > 1 else 0.0)
+                    self.levels.append(level)
+                else:
+                    self.frames.append((time.monotonic(), len(pcm) / 32, level))
                 await self._send("input_audio_buffer.append", audio=base64.b64encode(self.up(pcm)).decode())
+                if self._talked_over():
+                    await self._stop_playing()
+
+    def _loud(self, since: float, counted_from: float) -> Tuple[float, float, float]:
+        """The loudest frame since `since`, the ms of loud frames after `counted_from`, and when the last of them arrived."""
+        frames = [f for f in self.frames if f[0] >= since]
+        most = max((level for _, _, level in frames), default=0.0)
+        loud = [f for f in frames if f[0] >= counted_from and f[2] > 0 and f[2] >= most * LOUD_SHARE]
+        return most, sum(ms for _, ms, _ in loud), loud[-1][0] if loud else counted_from
+
+    def _talked_over(self) -> bool:
+        if not settings.LUMINA_OPENAI_TALK_OVER or self.opened is None or self.client_opened is None or time.monotonic() >= self.plays_until:
+            return False
+        return self._loud(min(self.opened, self.client_opened), max(self.opened, self.client_opened))[1] >= TALK_OVER_MS
+
+    async def _stop_playing(self) -> None:
+        """The reply is finished here and still playing there: silence the rest, and cut it from the model's memory."""
+        self.note("openai-talked-over", unplayed_ms=round((self.plays_until - time.monotonic()) * 1000))
+        self.plays_until = 0.0
+        self._hold_turn(False)
+        self._deliver(_server(interrupted=True))
+        await self._truncate()
 
     async def hold_turns(self, held: bool) -> None:
         """While held, the learner's voice opens no turn: a task done by hand, where the tutor must stay silent."""
@@ -450,7 +492,7 @@ class OpenAILiveSession:
                 return
             self.deaf = held
             if held:
-                self.speaking = False
+                self.speaking, self.opened = False, None
                 await self._send("input_audio_buffer.clear")
 
     def _levels(self) -> tuple:
@@ -591,8 +633,10 @@ class OpenAILiveSession:
             self.voiced = True
             if e["item_id"] != self.item:
                 self.stuck = StuckSound()
-                self.item, self.item_ms, self.item_started = e["item_id"], 0.0, time.monotonic()
+                # A line that comes while the last one still plays waits its turn.
+                self.item, self.item_ms, self.item_started = e["item_id"], 0.0, max(time.monotonic(), self.plays_until)
             self.item_ms += len(pcm) / (OUT_RATE * 2) * 1000
+            self.plays_until = max(time.monotonic(), self.plays_until) + len(pcm) / (OUT_RATE * 2)
             self._holds(e["item_id"], len(pcm) / (OUT_RATE * 2) * 20)
             if self.stuck(pcm):
                 await self._unstick()
@@ -618,19 +662,30 @@ class OpenAILiveSession:
         elif kind == "input_audio_buffer.speech_started":
             # Automatic turns: the server has already cancelled the response.
             async with self.lock:
-                self.speaking, self.turn_ms = True, -float(e.get("audio_start_ms") or 0)
+                self.speaking, self.turn_ms, self.opened = True, -float(e.get("audio_start_ms") or 0), time.monotonic()
+                playing = max(0.0, self.plays_until - self.opened)
+                self.note("openai-turn-start", audio_start_ms=e.get("audio_start_ms"), tutor_playing_ms=round(playing * 1000),
+                          client_open=self.client_opened is not None)
                 if self._stop_retry():
                     self._interrupted()
                 if self.active and self.active not in self.stopped:
                     self.stopped.add(self.active)
                     self._interrupted()
-                await self._truncate()
+                if not (settings.LUMINA_OPENAI_TALK_OVER and self.plays_until > self.opened):  # else it plays on until `_talked_over`
+                    await self._truncate()
                 await self._trim(CONTEXT_MAX, CONTEXT_KEEP)
                 await self._update_notes()
         elif kind == "input_audio_buffer.speech_stopped":
             self.speaking = False
             self.turn_ms = max(0.0, self.turn_ms + float(e.get("audio_end_ms") or 0))
             logger.info("The child's turn, found by OpenAI: %d ms", self.turn_ms)
+            now = time.monotonic()
+            if self.opened is not None:
+                # OpenAI reports a start a moment late, so a short word is already over.
+                most, _, last = self._loud(self.opened - 0.5, self.opened - 0.5)
+                self.note("openai-turn-end", audio_end_ms=e.get("audio_end_ms"), turn_ms=round(self.turn_ms), quiet_ms=round((now - last) * 1000),
+                          loudest=round(most, 4))
+            self.opened = None
         elif kind == "input_audio_buffer.committed":
             self.transcribing[e["item_id"]] = True
             self._holds(e["item_id"], self.turn_ms / 100)
@@ -644,6 +699,7 @@ class OpenAILiveSession:
                 logger.warning("OpenAI could not write down the child's words: %s", e.get("error"))
             if self.transcribing.pop(e["item_id"], None):
                 text = (e.get("transcript") or "").strip()
+                self.note("openai-turn-words", words=len(text.split()))
                 self._remember("user", text)
                 self._deliver(_server(input_transcription=N(text=text, finished=True)))
                 self._release()

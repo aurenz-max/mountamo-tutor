@@ -2,6 +2,8 @@
 import asyncio
 import base64
 import json
+import time
+from contextlib import contextmanager
 from types import SimpleNamespace as N
 
 import numpy as np
@@ -317,15 +319,46 @@ def test_session_config(monkeypatch):
     assert openai_live.session_config(config(realtime_input_config=slow))["audio"]["input"]["turn_detection"]["silence_duration_ms"] == 2500
 
 
-def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
-    """The real endpoint, client messages and all, against a local socket that speaks OpenAI's events."""
+@contextmanager
+def tutor_endpoint(monkeypatch, openai_side, turns):
+    """The real endpoint, client messages and all, against a local socket that speaks OpenAI's events. Yields the client, in a lesson."""
+    import threading
     import websockets
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
     from firebase_admin import auth
     from app.api.endpoints import lumina_tutor
 
-    got, box = [], {}
+    box = {}
+
+    async def serve(ready, stop):
+        async with websockets.serve(openai_side, "127.0.0.1", 0) as server:
+            box["port"] = server.sockets[0].getsockname()[1]
+            box["loop"] = asyncio.get_running_loop()
+            ready.set()
+            await stop.wait()
+
+    ready, stop = threading.Event(), asyncio.Event()
+    thread = threading.Thread(target=lambda: asyncio.run(serve(ready, stop)), daemon=True)
+    thread.start()
+    ready.wait(5)
+    monkeypatch.setattr(openai_live, "URL", f"ws://127.0.0.1:{box['port']}/?model=")
+    for k, v in dict(LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k", LUMINA_OPENAI_TURNS=turns).items():
+        monkeypatch.setattr(openai_live.settings, k, v)
+    monkeypatch.setattr(auth, "verify_id_token", lambda *a, **k: {"uid": "u1"})
+    app = FastAPI()
+    app.include_router(lumina_tutor.router)
+    with TestClient(app).websocket_connect("/lumina-tutor") as c:
+        c.send_json({"type": "authenticate", "token": "t", "session_mode": "standalone", "lesson_context": {"topic": "Counting"},
+                     "primitive_context": {"primitive_type": "agent-canvas", "instance_id": "i", "primitive_data": {}, "owns_opening": True,
+                                           "audio_input": {"manual_activity": True}}})
+        yield c
+    box["loop"].call_soon_threadsafe(stop.set)
+    thread.join(5)
+
+
+def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
+    got = []
 
     async def openai_side(ws):
         async def say(*events):
@@ -346,30 +379,8 @@ def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
                 if n == 2:
                     await say(heard("five"))
 
-    async def serve(ready, stop):
-        async with websockets.serve(openai_side, "127.0.0.1", 0) as server:
-            box["port"] = server.sockets[0].getsockname()[1]
-            box["loop"] = asyncio.get_running_loop()
-            ready.set()
-            await stop.wait()
-
-    import threading
-    ready, stop = threading.Event(), asyncio.Event()
-    thread = threading.Thread(target=lambda: asyncio.run(serve(ready, stop)), daemon=True)
-    thread.start()
-    ready.wait(5)
-    monkeypatch.setattr(openai_live, "URL", f"ws://127.0.0.1:{box['port']}/?model=")
-    for k, v in dict(LUMINA_HOME_ACCOUNTS="u1", OPENAI_API_KEY="k", LUMINA_OPENAI_TURNS="app").items():
-        monkeypatch.setattr(openai_live.settings, k, v)
-    monkeypatch.setattr(auth, "verify_id_token", lambda *a, **k: {"uid": "u1"})
-    app = FastAPI()
-    app.include_router(lumina_tutor.router)
     seen_types, said = [], []
-    with TestClient(app).websocket_connect("/lumina-tutor") as c:
-        c.send_json({"type": "authenticate", "token": "t", "session_mode": "standalone", "lesson_context": {"topic": "Counting"},
-                     "primitive_context": {"primitive_type": "agent-canvas", "instance_id": "i", "primitive_data": {}, "owns_opening": True,
-                                           "audio_input": {"manual_activity": True}}})
-
+    with tutor_endpoint(monkeypatch, openai_side, "app") as c:
         def until(kind, text=None):
             while True:
                 m = c.receive_json()
@@ -387,8 +398,6 @@ def test_the_tutor_endpoint_runs_a_manual_turn_on_openai(monkeypatch):
         c.send_json({"type": "activity_end"})
         until("ai_transcription", "Line 2.")
         until("ai_turn_end")
-    box["loop"].call_soon_threadsafe(stop.set)
-    thread.join(5)
     assert said == [("ai_t", "Line 1."), ("user", "five"), ("ai_t", "Line 2.")]
     assert got[0]["session"]["audio"]["input"]["turn_detection"] is None and "Counting" in got[0]["session"]["instructions"]
     assert "ai_error" not in seen_types
@@ -649,3 +658,130 @@ def test_with_openais_turns_the_app_still_steers():
         assert ws.kinds() == ["conversation.item.create", "conversation.item.delete", "conversation.item.create"]
     for scenario in (cue_while_the_child_talks, by_hand, screen_changes):
         run(scenario, manual=False)
+
+
+def sound(level, ms=100):
+    return types.Blob(data=np.full(16 * ms, int(level * 32768), "<i2").tobytes(), mime_type="audio/pcm;rate=16000")
+
+
+STARTED, STOPPED = {"type": "input_audio_buffer.speech_started", "audio_start_ms": 1000}, {"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 2500}
+
+
+def over_the_end_of_a_line(who, frames, setting=True):
+    """A 5 s line is made at once and still playing. `who` opens a turn over it, then `frames` arrive. Returns what the client got and what OpenAI was sent."""
+    result = {}
+
+    async def go(s, ws, server):
+        notes = []
+        s.note = lambda event, **f: notes.append((event, f))
+        await s.send_realtime_input(text="read the story")
+        await server(created(), audio(ms=5000), words("Once upon a time"), done())
+        assert seen(s)[-2:] == ["turn_complete", "session_resumption_update"]
+        if "client" in who:
+            await s.send_realtime_input(activity_start=types.ActivityStart())
+        if "openai" in who:
+            await server(STARTED)
+        for level in frames:
+            await s.send_realtime_input(audio=sound(level))
+        result.update(got=seen(s), sent=ws.kinds(), notes=notes)
+    openai_live.settings.LUMINA_OPENAI_TALK_OVER, before = setting, openai_live.settings.LUMINA_OPENAI_TALK_OVER
+    try:
+        run(go, manual=False)
+    finally:
+        openai_live.settings.LUMINA_OPENAI_TALK_OVER = before
+    return result
+
+
+def test_a_child_who_talks_over_the_rest_of_a_line_stops_it_once():
+    r = over_the_end_of_a_line(("client", "openai"), [0.2] * 8)
+    assert r["got"] == ["interrupted"] and r["sent"].count("conversation.item.truncate") == 1
+    assert [n for n, _ in r["notes"]] == ["openai-turn-start", "openai-talked-over"] and r["notes"][1][1]["unplayed_ms"] > 4000
+
+
+@pytest.mark.parametrize("who,frames,setting", [
+    (("client", "openai"), [0.3, 0.2] + [0.02] * 10, True),  # a cough, then the room
+    (("openai",), [0.05] * 10, True),                        # OpenAI hears the speakers; the client's higher bar does not open
+    (("client",), [0.2] * 10, True),                         # a noise OpenAI knows is not speech
+    (("client", "openai"), [0.2] * 10, False),
+])
+def test_a_cough_a_noise_or_her_own_voice_does_not_stop_her(who, frames, setting):
+    r = over_the_end_of_a_line(who, frames, setting)
+    assert r["got"] == []
+    if setting:
+        assert "conversation.item.truncate" not in r["sent"]  # she is heard to the end, so the model remembers all of it
+
+
+def test_after_the_line_has_played_nothing_is_stopped(monkeypatch):
+    async def go(s, ws, server):
+        await s.send_realtime_input(text="hi")
+        await server(created(), audio(ms=20), words("Hi"), done())
+        await asyncio.sleep(0.03)
+        seen(s)
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await server(STARTED)
+        for _ in range(8):
+            await s.send_realtime_input(audio=sound(0.2))
+        assert seen(s) == []
+    run(go, manual=False)
+
+
+def test_the_lesson_log_gets_openais_turn_times_and_no_words():
+    async def go(s, ws, server):
+        notes = []
+        s.note = lambda event, **f: notes.append((event, f))
+        await server(STARTED)
+        await s.send_realtime_input(audio=sound(0.2))
+        await asyncio.sleep(0.05)
+        await s.send_realtime_input(audio=sound(0.01))
+        await server(STOPPED, {"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("the red one"))
+        assert [n for n, _ in notes] == ["openai-turn-start", "openai-turn-end", "openai-turn-words"]
+        end = notes[1][1]
+        assert end["turn_ms"] == 1500 and 45 <= end["quiet_ms"] < 500 and end["loudest"] == 0.2
+        assert notes[2][1] == {"words": 3} and "red" not in str(notes)
+    run(go, manual=False)
+
+
+def test_the_page_is_told_to_stop_a_line_talked_over_after_its_turn_ended_and_the_answer_follows(monkeypatch):
+    frames = 0
+
+    async def openai_side(ws):
+        nonlocal frames
+
+        async def say(*events):
+            for e in events:
+                await ws.send(json.dumps(e))
+        async for raw in ws:
+            e = json.loads(raw)
+            if e["type"] == "session.update":
+                await say({"type": "session.updated"})
+            elif e["type"] == "response.create":
+                await say(created(), audio(ms=5000), words("A long story."), done())
+            elif e["type"] == "input_audio_buffer.append":
+                frames += 1
+                if frames == 1:
+                    await say(STARTED)
+            elif e["type"] == "conversation.item.truncate":
+                await say(STOPPED, {"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("I want a turn"),
+                          created("r2"), audio("r2", item="a2"), words("Your turn!", "r2"), done("r2"))
+
+    order = []
+    with tutor_endpoint(monkeypatch, openai_side, "semantic_vad") as c:
+        def until(kind):
+            while True:
+                m = c.receive_json()
+                if m["type"] in ("ai_interrupted", "ai_turn_end") or m["type"].endswith("_transcription") and m["content"]:
+                    entry = m.get("content") or m["type"]
+                    if order[-1:] != [entry]:  # the endpoint sends each turn end twice
+                        order.append(entry)
+                if m["type"] == kind:
+                    return
+        until("auth_success")
+        c.send_json({"type": "text", "content": "[ACTIVITY_START] tell the story", "end_of_turn": True})
+        until("ai_turn_end")
+        c.send_json({"type": "activity_start"})
+        for _ in range(12):
+            c.send_json({"type": "audio", "data": base64.b64encode(sound(0.2).data).decode()})
+            time.sleep(0.02)
+        until("ai_interrupted")
+        until("ai_turn_end")
+    assert order == ["A long story.", "ai_turn_end", "ai_interrupted", "I want a turn", "Your turn!", "ai_turn_end"]

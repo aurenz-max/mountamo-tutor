@@ -74,6 +74,8 @@ class Settings(BaseSettings):
     # On 14 recordings (tests/tutor_live/turn_detection_check.py, 2026-12-22) semantic_vad "auto" got 12 right, ours 10.
     LUMINA_OPENAI_TURNS: str = "semantic_vad"
     LUMINA_OPENAI_EAGERNESS: str = "auto"
+    # A child who talks over a line that is still playing stops it. False: the line plays to its end.
+    LUMINA_OPENAI_TALK_OVER: bool = True
     LUMINA_OPENAI_TRANSCRIBE_MODEL: str = "gpt-transcribe"
 
     IMAGE_LIBRARY_PATH: str
