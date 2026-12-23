@@ -35,17 +35,17 @@ function Display({ params, lumina }) {
   const up = () => { if (drag.current && night.current) looked(); drag.current = null; };
 
   const arrow = (id, n, on, d) => on && <button id={id} aria-label={n < 0 ? 'Walk round to the left' : 'Walk round to the right'} onClick={() => walk(n)}
-    style={{ position: 'absolute', bottom: 14, [n < 0 ? 'left' : 'right']: 12, width: 72, height: 72, borderRadius: 36, border: '2px solid rgba(147,197,253,.6)', background: 'rgba(15,42,99,.82)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,.3)', cursor: 'pointer', padding: 0 }}>
+    style={{ position: 'absolute', bottom: 14, [n < 0 ? 'left' : 'right']: 12, width: 72, height: 72, borderRadius: 36, border: '2px solid rgba(147,197,253,.6)', background: 'rgba(15,42,99,.82)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,.3)', pointerEvents: 'auto', cursor: 'pointer', padding: 0 }}>
     <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: 'auto' }}><path d={d} /></svg>
   </button>;
 
   return (
     <Panel>
       <div style={{ position: 'relative', width: '100%', height: H, borderRadius: 18, overflow: 'hidden', touchAction: 'none', background: '#101a3c' }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up}>
-        <Live3D thing="bedtime" w={W} h={H} options={{ place, who, start }} onReady={ready}>
+        <Live3D thing="bedtime" w={W} h={H} options={{ place, who, start }} onReady={ready} style={{ height: '100%', aspectRatio: 'auto' }}>
           {marks.map((m) => {
             const size = Math.max(76, Math.min(190, m.size * H));
-            return m.seen && <button key={m.id} id={m.id} aria-label={kind} onClick={() => tuck(m.id)} style={{ position: 'absolute', left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: size, height: size, transform: 'translate(-50%, -50%)', borderRadius: '50%', border: 0, background: 'transparent', cursor: 'pointer', padding: 0 }} />;
+            return m.seen && <button key={m.id} id={m.id} aria-label={kind} onClick={() => tuck(m.id)} style={{ position: 'absolute', left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: size, height: size, transform: 'translate(-50%, -50%)', borderRadius: '50%', border: 0, background: 'transparent', pointerEvents: 'auto', cursor: 'pointer', padding: 0 }} />;
           })}
           {night.current && arrow('walk-left', -1, look.left, 'M15 5l-7 7 7 7')}
           {night.current && arrow('walk-right', 1, look.right, 'M9 5l7 7-7 7')}

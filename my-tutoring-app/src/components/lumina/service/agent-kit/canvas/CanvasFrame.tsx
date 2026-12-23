@@ -60,9 +60,19 @@ export interface CanvasFrameProps {
 
 /**
  * A drawing the page may ask for, a file of ours: a scene in public/drawn-scenes (`scripts/drawing-scene.mjs`), or, as
- * `spin/<id>`, a thing to turn in public/drawn-spins (`scripts/drawing-spin.mjs`).
+ * `spin/<id>`, a thing to turn in public/drawn-spins (`scripts/drawing-spin.mjs`), or, as `live/<id>`, live 3D in
+ * public/live-canvas (`scripts/live-canvas.mjs`): its script, and the binary file of ours that it names.
  */
-const DRAWN_NAME = /^(spin\/)?[a-z0-9-]{1,60}$/;
+const DRAWN_NAME = /^(spin\/|live\/)?[a-z0-9-]{1,60}$/;
+const drawnFile = (name: string): string => name.startsWith('spin/') ? `/drawn-spins/${name.slice(5)}.json` : name.startsWith('live/') ? `/live-canvas/${name.slice(5)}.json` : `/drawn-scenes/${name}.json`;
+async function fetchDrawn(name: string): Promise<{ file?: string; bytes?: ArrayBuffer } | null> {
+  const r = await fetch(drawnFile(name));
+  if (!r.ok) return null;
+  const art = await r.json();
+  if (!name.startsWith('live/') || !art.file) return art;
+  const b = await fetch(art.file);
+  return b.ok ? { ...art, bytes: await b.arrayBuffer() } : null;
+}
 
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
@@ -95,7 +105,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'drawn' && typeof msg.data === 'string' && DRAWN_NAME.test(msg.data)) {
         const name = msg.data;
         const send = (art: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind: 'drawn', data: { name, art } }, '*');
-        fetch(name.startsWith('spin/') ? `/drawn-spins/${name.slice(5)}.json` : `/drawn-scenes/${name}.json`).then(r => (r.ok ? r.json() : null)).then(send, () => send(null));
+        fetchDrawn(name).then(send, () => send(null));
       }
       else if (msg.kind === 'pics' && Array.isArray(msg.data)) {
         const send = (data: unknown) => frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind: 'pics', data }, '*');

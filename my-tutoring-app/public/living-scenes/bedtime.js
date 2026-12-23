@@ -3,7 +3,7 @@
  * The page asks for a corner and who stands where; the child walks round it and tucks one animal in.
  *   const night = await mount(canvas, bytes, { place: 'hay', who: [{ id, kind, at: 'behind', ... }] }); night.onFrame = (marks) => {}; night.walk(1); night.tuck('dog-1');
  */
-import { clamp, mix } from './engine.js';
+import { clamp, mix, unzip } from './engine.js';
 import { startFarm } from './farm.js';
 
 const COOP = [-9, 12.5, 0.5], PILE = [9.86, 15.05], BALE = [2.4, 15.4];
@@ -34,8 +34,8 @@ function hidden(eye, p, walls) {
 }
 
 export async function mount(canvas, bytes, options = {}) {
-  const farm = await startFarm(canvas, bytes, { lesson: true }), { s, stage } = farm, gl = stage.gl, info = gl.getExtension('WEBGL_debug_renderer_info'), slowest = /swiftshader|llvmpipe|software|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
-  let place, actors = [], angle = 0, want = 0, running = false, timer = 0, last = 0, times = [];
+  const farm = await startFarm(canvas, await unzip(bytes), { lesson: true }), { s, stage } = farm, gl = stage.gl, info = gl.getExtension('WEBGL_debug_renderer_info'), slowest = /swiftshader|llvmpipe|software|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
+  let calm = 0, place, actors = [], angle = 0, want = 0, running = false, timer = 0, last = 0, times = [];
   if (slowest) { stage.quality = 0.25; farm.sharp = 0.5; }
   const eyeAt = (a) => { const q = place.front - a, wide = canvas.clientWidth / Math.max(1, canvas.clientHeight), far = place.far * (wide < 1.1 ? 1.15 : 1), x = place.mid[0] + far * Math.cos(q), z = place.mid[1] + far * Math.sin(q); return { eye: [x, farm.height(x, z) + place.up, z], to: [place.mid[0], farm.height(...place.mid) + place.look, place.mid[1]], fov: wide > 1.2 ? 0.82 : 1.05 }; };
   const night = {
@@ -47,23 +47,23 @@ export async function mount(canvas, bytes, options = {}) {
       s.hour = o.hour ?? 20.75; s.flow = 0; s.weather = 'sun'; s.cloud = 0.4; s.look = eyeAt(angle); s.jump = true; for (let i = 0; i < 6; i++) farm.step(0.05); night.play();
     },
     /** Walk round: +1 is one stretch to the right. */
-    walk(n) { want = clamp(want + n * (place.ends > 3 ? Math.PI / 4 : place.ends / 2), -place.ends, place.ends); if (place.ends > 3) want = clamp(want, angle - Math.PI, angle + Math.PI); },
+    walk(n) { calm = 0; want = clamp(want + n * (place.ends > 3 ? Math.PI / 4 : place.ends / 2), -place.ends, place.ends); if (place.ends > 3) want = clamp(want, angle - Math.PI, angle + Math.PI); },
     /** Which ways there is still room to walk. */
     room: () => [want > -place.ends + 0.01, want < place.ends - 0.01],
-    drag(share) { want = clamp(want - share * 2.6, -place.ends, place.ends); },
+    drag(share) { calm = 0; want = clamp(want - share * 2.6, -place.ends, place.ends); },
     /** Where the child stands: front, a side or behind. */
     side() { const a = ((want + Math.PI * 7) % (Math.PI * 2)) - Math.PI; return Math.abs(a) < 0.8 ? 'front' : Math.abs(a) > 2.3 ? 'behind' : 'side'; },
     /** Puts the one blanket on this animal, or on none. */
     tuck(id) { for (const b of actors) b.tucked = b.id === id; night.play(); },
     marks: () => actors.map(b => { const m = stage.M[b.mesh], c = [b.x, b.y + 0.62 * b.scale, b.z], p = stage.onScreen(c); return { id: b.id, x: p?.[0] ?? -1, y: p?.[1] ?? -1, size: p ? m.r * b.scale * 1.7 / (p[2] * Math.tan(s.look.fov / 2) * 2) : 0, seen: !!p && p[0] > 0.02 && p[0] < 0.98 && !hidden(s.look.eye, c, place.walls) }; }),
-    play() { if (running) return; running = true; last = 0; timer = requestAnimationFrame(tick); }, pause() { running = false; cancelAnimationFrame(timer); clearTimeout(timer); }, stop() { night.pause(); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+    play() { calm = 0; if (running) return; running = true; last = 0; timer = requestAnimationFrame(tick); }, pause() { running = false; cancelAnimationFrame(timer); clearTimeout(timer); }, stop() { night.pause(); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
   };
   function tick(now) {
     if (!running) return; const raw = last ? (now - last) / 1000 : 0.016; last = now; let dt = Math.min(0.6, raw); angle = Math.abs(want - angle) < 0.002 ? want : angle + (want - angle) * (1 - Math.exp(-dt / 0.35)); s.look = eyeAt(angle);
     for (const b of actors) { b.warm = clamp(b.warm + (b.tucked ? dt : -dt) / 0.7); const [a, c] = b.cover, t = b.warm; b.quilt = t > 0.01 ? [mix(c, a, t), c, 0.055] : null; }
     for (; dt > 0; dt -= 0.05) farm.step(Math.min(0.05, dt)); farm.fit(); farm.draw(); night.onFrame?.(night.marks());
     if (!slowest && raw < 0.4) { times.push(raw); if (times.length >= 40) { const mid = times.sort((a, b) => a - b)[20]; times = []; if (mid > 0.026 && stage.quality > 0.26) { stage.quality -= 0.25; farm.sharp = Math.max(0.6, farm.sharp - 0.13); } } } // a slow tablet gets a softer picture
-    if (slowest) timer = setTimeout(() => { timer = requestAnimationFrame(tick); }, 120); else timer = requestAnimationFrame(tick);
+    if (slowest) timer = setTimeout(() => { timer = requestAnimationFrame(tick); }, angle === want && actors.every(b => b.warm === (b.tucked ? 1 : 0)) && ++calm > 3 ? 900 : 120); else timer = requestAnimationFrame(tick);
   }
   night.reset(options); return night;
 }
