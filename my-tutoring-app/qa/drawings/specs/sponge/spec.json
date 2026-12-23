@@ -1,0 +1,23 @@
+{
+ "id": "sponge",
+ "words": [
+  "sponge"
+ ],
+ "emoji": [
+  "🧽"
+ ],
+ "kind": "object",
+ "subject": "a yellow sponge with a green scrubbing side",
+ "about": "It soaks up water and wipes things clean.",
+ "shows": [
+  "cleaning",
+  "absorb",
+  "water",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it soaks up water when you wash the dishes",
+  "stand_in": "🧽"
+ }
+}

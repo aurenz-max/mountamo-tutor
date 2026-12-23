@@ -1,0 +1,22 @@
+{
+ "id": "mushroom",
+ "words": [
+  "mushroom"
+ ],
+ "emoji": [
+  "🍄"
+ ],
+ "kind": "plant",
+ "subject": "a brown mushroom in the grass",
+ "about": "It grows in damp, shady places. Never pick a wild one.",
+ "shows": [
+  "nature",
+  "forest",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it has a cap and a stalk and grows in the forest",
+  "stand_in": "🍄"
+ }
+}

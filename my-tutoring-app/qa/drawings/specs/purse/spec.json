@@ -1,0 +1,25 @@
+{
+ "id": "purse",
+ "words": [
+  "purse",
+  "handbag"
+ ],
+ "emoji": [
+  "👛",
+  "👜"
+ ],
+ "kind": "clothes",
+ "subject": "a red handbag with a gold clasp",
+ "about": "A small bag for money and keys.",
+ "shows": [
+  "clothes",
+  "shopping",
+  "letter P",
+  "rhymes with nurse"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you carry money and keys in it",
+  "stand_in": "👛"
+ }
+}

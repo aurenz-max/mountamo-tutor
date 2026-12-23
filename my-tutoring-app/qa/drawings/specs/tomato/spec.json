@@ -1,0 +1,23 @@
+{
+ "id": "tomato",
+ "words": [
+  "tomato"
+ ],
+ "emoji": [
+  "🍅"
+ ],
+ "kind": "food",
+ "subject": "one ripe red tomato with a green top",
+ "about": "A red juicy food that grows on a vine.",
+ "shows": [
+  "vegetables",
+  "food",
+  "red",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is red and juicy and goes in a salad",
+  "stand_in": "🍅"
+ }
+}
