@@ -1,0 +1,22 @@
+{
+ "id": "toothbrush",
+ "words": [
+  "toothbrush"
+ ],
+ "emoji": [
+  "🪥"
+ ],
+ "kind": "object",
+ "subject": "a blue toothbrush with toothpaste on it",
+ "about": "A small brush for cleaning your teeth.",
+ "shows": [
+  "health",
+  "bath time",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "bath time",
+  "clue": "you clean your teeth with it",
+  "stand_in": "🪥"
+ }
+}

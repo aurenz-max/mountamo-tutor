@@ -1,0 +1,23 @@
+{
+ "id": "juice",
+ "words": [
+  "juice",
+  "orange juice"
+ ],
+ "emoji": [
+  "🧃"
+ ],
+ "kind": "food",
+ "subject": "a glass of orange juice with a straw",
+ "about": "A drink squeezed out of fruit.",
+ "shows": [
+  "drinks",
+  "food",
+  "letter J"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a sweet drink made from fruit",
+  "stand_in": "🧃"
+ }
+}

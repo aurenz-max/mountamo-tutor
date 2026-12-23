@@ -1,0 +1,23 @@
+{
+ "id": "cheese",
+ "words": [
+  "cheese"
+ ],
+ "emoji": [
+  "🧀"
+ ],
+ "kind": "food",
+ "subject": "a wedge of yellow cheese with holes",
+ "about": "Food made from milk.",
+ "shows": [
+  "food",
+  "triangle",
+  "yellow",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is yellow with holes and a mouse likes it",
+  "stand_in": "🧀"
+ }
+}

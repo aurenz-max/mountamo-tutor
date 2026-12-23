@@ -1,0 +1,23 @@
+{
+ "id": "shirt",
+ "words": [
+  "shirt",
+  "t-shirt"
+ ],
+ "emoji": [
+  "👕"
+ ],
+ "kind": "clothes",
+ "subject": "a blue striped T-shirt",
+ "about": "You wear it on the top half of your body.",
+ "shows": [
+  "clothes",
+  "stripes",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you put it over your head and your arms go in it",
+  "stand_in": "👕"
+ }
+}

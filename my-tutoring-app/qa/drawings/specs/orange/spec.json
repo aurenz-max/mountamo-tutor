@@ -1,0 +1,24 @@
+{
+ "id": "orange",
+ "words": [
+  "orange"
+ ],
+ "emoji": [
+  "🍊"
+ ],
+ "kind": "food",
+ "subject": "a whole orange beside half an orange",
+ "about": "A round juicy fruit with a thick skin.",
+ "shows": [
+  "fruit",
+  "food",
+  "orange",
+  "sphere",
+  "letter O"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is round and juicy and you peel it",
+  "stand_in": "🍊"
+ }
+}
