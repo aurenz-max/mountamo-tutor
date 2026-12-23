@@ -145,10 +145,11 @@ it('clock-sequence never names the hours to the tutor', () => {
   expect(facts).not.toMatch(/\b[789]\b|o'clock/);
 });
 
-it('nothing advances on a clock after a right answer', () => {
+it('the primitive never advances on its own clock after a right answer', () => {
   const d = data([CHALLENGES['time-of-day'], { ...CHALLENGES['time-of-day'], id: 't2' }]);
   const h = mountWorkspace({ primitiveId: 'time-sequencer', evalMode: 'time-of-day', data: d });
   perform(h, d, 'correct');
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe('t');
 });

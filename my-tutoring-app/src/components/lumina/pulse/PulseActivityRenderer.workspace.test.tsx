@@ -222,24 +222,31 @@ it.each(Object.keys(FAMILIES) as Family[])('%s submits once, and Pulse records w
 });
 
 it('tears the scope down between items, and an observation still in flight lands nowhere', async () => {
-  // The one way a result can outlive its item: a checked handover whose tutor reply the observer
-  // is still classifying when the learner presses Next challenge, then Pulse's Next.
+  // The one way a reading can outlive its item: the observer is still classifying the reply to a wrong handover when
+  // the learner tries again, gets it right (which moves on by itself, unread), and presses Pulse's Next.
   const handover = { ...FAMILIES['counting-board'].data, challenges: [{ id: 'g1', type: 'give_me_n', count: 8, targetAnswer: 3,
     arrangement: 'scattered', instruction: 'Give me three blocks.', hint: '', narration: '' }] };
   const h = await mount([{ family: 'counting-board', mode: 'give_me_n', data: handover }, { family: 'di-math-facts' }]);
   await h.ready();
   const first = seam.runtime, oldEvent = seam.event;
-  for (const index of [0, 1, 2]) fireEvent.click(h.view.container.querySelector(`[data-pip-object="object-${index}"]`)!);
-  fireEvent.click(screen.getByRole('button', { name: /give/i, hidden: true }));
-  await act(async () => { await vi.advanceTimersByTimeAsync(90); });
-  expect(first.getSnapshot().task).toMatchObject({ phase: 'checked', evidence: { correctness: 'correct' } });
+  const give = async (indexes: number[]) => {
+    for (const index of indexes) fireEvent.click(h.view.container.querySelector(`[data-pip-object="object-${index}"]`)!);
+    fireEvent.click(screen.getByRole('button', { name: /give/i, hidden: true }));
+    await act(async () => { await vi.advanceTimersByTimeAsync(90); });
+  };
+  await give([0, 1]);
+  expect(first.getSnapshot().task).toMatchObject({ phase: 'checked', evidence: { correctness: 'incorrect' } });
   let release: (() => void) | undefined;
-  seam.outcome.push(() => new Promise(resolve => { release = () => resolve({ verdict: 'correct', transition: 'advance',
+  seam.outcome.push(() => new Promise(resolve => { release = () => resolve({ verdict: 'incorrect', transition: 'retry',
     accepted: true, confidence: .99, verdictConfidence: .99, grounded: 1, reason: 'late', ms: 1 }); }));
-  await h.feedback('Yes, three blocks!');
+  await h.feedback('That is two blocks. Try again!');
   expect(release, 'no observation in flight').toBeTypeOf('function');
-  fireEvent.click(screen.getByRole('button', { name: 'Next challenge' }));
-  await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  await act(async () => { await vi.advanceTimersByTimeAsync(200); });
+  await give([0, 1, 2]);
+  expect(first.getSnapshot().task).toMatchObject({ phase: 'checked', evidence: { correctness: 'correct' } });
+  await h.feedback('Yes, three blocks!');
+  for (let ms = 0; ms < 6000; ms += 100) await act(async () => { await vi.advanceTimersByTimeAsync(100); });
   expect(first.getSnapshot().status).toBe('completed');
   expect(seam.results).toHaveLength(1);
   const s = first.getSnapshot();
@@ -263,7 +270,7 @@ it('tears the scope down between items, and an observation still in flight lands
   expect(second.getSnapshot().task.workspace.pendingResponse).toBeUndefined();
   expect(seam.results).toHaveLength(1);
   expect(seam.pulseSubmit).toHaveBeenCalledTimes(1);
-  expect(seam.pulseSubmit.mock.calls[0][1]).toMatchObject({ item_id: h.specs[0].item_id, score: 10, eval_mode: 'give_me_n' });
+  expect(seam.pulseSubmit.mock.calls[0][1]).toMatchObject({ item_id: h.specs[0].item_id, score: 6.7, eval_mode: 'give_me_n' }); // right on the second try
 });
 
 it('keeps the surface inert while the tutor is disconnected, and a resume keeps work but not unfinished speech', async () => {

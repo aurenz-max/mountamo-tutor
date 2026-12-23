@@ -87,6 +87,20 @@ scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.
 the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
 `digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day), `harbour` in `load-the-ship` (Ship Day: one container layer used many times, carried up with `dy`, its `shadow` hidden while it hangs). Give things that are counted room between them.
 
+## Things a child turns
+
+A drawing's model can be turned by hand and seen from every side, as live SVG: `node scripts/drawing-spin.mjs <id>` (from
+`my-tutoring-app`), then open `qa/drawings/previews/<id>-spin.png`, which shows eight sides. `--keep` writes `public/drawn-spins/<id>.json`; add the id
+to the `Spin` line of `SDK_REFERENCE` (`gen-display/sdkSource.ts`), or the test fails. A canvas shows it with the kit's `Spin`, which also
+says what side faces the child. `qa/drawings/kit/spin.mjs` turns the model into skins of triangles and works out their paint order and
+light once; `gen-display/spinSource.ts` draws them at each turn.
+
+- Most drawings were made for one side. Look at the far side first. A symmetrical vehicle can take its near side's detail on both
+  (`bothSides`, as in `qa/drawings/spins/fire-truck.mjs`). A file in `qa/drawings/spins/` replaces the spec only for turning.
+- "Painted out of order" must stay under 1%. Over that, a far piece shows through a near one.
+- Things that face the child, not left, need `front: 0` (`qa/drawings/spins/robot.mjs`).
+- Keep a file under 340 KB zipped. More pieces mean a slower turn: the excavator (3,000 shapes) is the heaviest so far. No tablet has been tried.
+
 ## Living scenes
 
 A place you move through, with a sun, weather and animals that live in it, is drawn live with WebGL 2 from the same models
@@ -130,3 +144,25 @@ one material smoothly with `gain` (`specs/cat`); a second colour with a hard edg
 - A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
   over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
 - People have not been tried.
+
+## Living animals
+
+A dog, a cat and an elephant also exist as live 3D, not SVG: they look at the child's finger, enjoy being stroked, take food and show how they
+feel. They need WebGL 2; the drawing in the library stays the still picture, and the fallback.
+
+| Piece | Path |
+|---|---|
+| Show one in the app | `<LivingAnimal animal="dog" />` (`src/components/lumina/components/LivingAnimal.tsx`) |
+| Load, touch, sound, frame rate | `public/live-animals/live.js` |
+| Springs, gaze, blinking, stroking, food | `public/live-animals/alive.js` |
+| Drawing: fur, light, shadow, eyes | `public/live-animals/player.js` |
+| One animal: bones, colours, habits | `public/live-animals/<id>.js` (dog and cat share `body.js` for legs) |
+| Its skin | `public/live-animals/<id>.bin`, written only by `node scripts/live-animal-bake.mjs <id>` |
+
+- The bones are the same tubes as in `kit/flesh.mjs`. `pose(P)` turns a set of numbers into bones; `mind.act` sets the numbers, always through
+  `a.spring`, so nothing jumps.
+- **Grow the skin again** after a change to the tubes, to `REST`, to `paint` or to `look.cell` and `look.detail`. `REST` holds the ears, mouth and
+  trunk away from the body, because parts that touch there stay joined. A test fails when the skin and the bones no longer match.
+- Slow devices get thinner fur first, then a less sharp picture. It stops off the screen and calms down for reduced motion.
+- A canvas runs in a frame with no network, so `LivingAnimal` does not work inside one: the host has to hand in the module and the file
+  (`live(canvas, id, { animal, file })`). No canvas does this yet.

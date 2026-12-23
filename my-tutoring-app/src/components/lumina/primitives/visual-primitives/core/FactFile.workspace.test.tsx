@@ -234,11 +234,12 @@ describe('misses', () => {
   });
 });
 
-it('a right tap shows the explanation and waits for the observer; the next check opens blank', () => {
+it('a right tap shows the explanation and the primitive stays on it; the next check opens blank', () => {
   const d = data([CHECKS.recall, { ...CHECKS.apply, id: 'a2' }]);
   const h = mount('recall', d);
   perform(h, d, 'correct');
   expect(html(h)).toMatch(/Because of Mauna Kea reasons/);
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe('r1');
   h.dispatch('advance'); h.confirmVisible();
