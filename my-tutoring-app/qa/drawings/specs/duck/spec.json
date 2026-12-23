@@ -1,0 +1,29 @@
+{
+ "id": "duck",
+ "kind": "animal",
+ "words": [
+  "duck",
+  "mallard"
+ ],
+ "emoji": [
+  "🦆"
+ ],
+ "subject": "a mallard duck with a shiny green head, a yellow bill and orange webbed feet, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has webbed feet and swims, and it says quack",
+  "stand_in": "🦆"
+ },
+ "about": "A male mallard. The skin between its toes makes each foot a paddle.",
+ "shows": [
+  "birds",
+  "pond animals",
+  "farm animals",
+  "webbed feet",
+  "feathers",
+  "how animals move",
+  "letter D",
+  "short u"
+ ],
+ "moves": "It waddles on the spot, rocking from side to side."
+}

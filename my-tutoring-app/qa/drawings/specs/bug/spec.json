@@ -1,0 +1,28 @@
+{
+ "id": "bug",
+ "kind": "animal",
+ "words": [
+  "bug"
+ ],
+ "emoji": [
+  "🪲"
+ ],
+ "subject": "a green shield bug with six legs and long feelers, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is tiny, with six legs, and it crawls on leaves",
+  "stand_in": "🪲"
+ },
+ "about": "A green shield bug, also called a stink bug. It is a true bug: its back is shaped like a shield, and it drinks from plants.",
+ "shows": [
+  "insects",
+  "six legs",
+  "garden",
+  "leaves",
+  "how animals move",
+  "letter B",
+  "short u",
+  "rhymes with rug"
+ ],
+ "moves": "It walks on the spot, three legs at a time."
+}
