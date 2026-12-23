@@ -34,13 +34,13 @@ function Display({ params, lumina }) {
       }));
     } catch (e) { /* no sound device: the rings still show how loud it was */ }
   };
-  const X = i => 340 + (i - 1) * 204;
+  const X = i => 340 + (i - 1) * 204, fur = 'url(#lsFur)', ln = { stroke: '#713f12', strokeWidth: 3 };
 
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <clipPath id="lsBed"><rect x="150" width="220" height="250" /></clipPath>
+          <radialGradient id="lsFur" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stopColor="#dca35a" /><stop offset="1" stopColor="#b0712a" /></radialGradient>
           <linearGradient id="lsQuilt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f9a8d4" /><stop offset="1" stopColor="#db5b9b" /></linearGradient>
           <style>{`.lsBig{animation:lsB .9s ease-out forwards}@keyframes lsB{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.3);opacity:0}}.lsSmall{animation:lsS .9s ease-out forwards}@keyframes lsS{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.02);opacity:0}}.lsZ{animation:lsZ 3s ease-in-out infinite}@keyframes lsZ{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-5px);opacity:1}}`}</style>
         </defs>
@@ -50,7 +50,9 @@ function Display({ params, lumina }) {
           {/* the bed, seen from the side, and Bear */}
           <Art.Shadow x={360} y={280} w={390} h={10} /><rect x="178" y="84" width="18" height="194" rx="8" fill="#92400e" /><rect x="178" y="84" width="18" height="194" rx="8" fill={Art.fill.cylinder} /><rect x="524" y="140" width="18" height="138" rx="8" fill="#92400e" /><rect x="524" y="140" width="18" height="138" rx="8" fill={Art.fill.cylinder} /><rect x="190" y="206" width="342" height="50" rx="6" fill={Art.fill.wood} stroke="#78350f" strokeWidth="3" /><rect x="192" y="174" width="338" height="42" rx="12" fill="#f8fafc" stroke="#94a3b8" strokeWidth="2.5" /><ellipse cx="248" cy="166" rx="52" ry="23" fill="#e0e7ff" stroke="#94a3b8" strokeWidth="2.5" />
           <g style={{ transform: awake ? 'translate(22px, -34px)' : 'none', transition: 'transform .25s' }}>
-            {awake ? <g clipPath="url(#lsBed)"><Buddy kind="bear" x={254} y={274} size={1.2} mood="surprised" /></g> : <Buddy part="head" kind="bear" x={254} y={140} size={1.2} mood="sleepy" />}
+            {awake && <ellipse cx="256" cy="190" rx="40" ry="44" fill={fur} {...ln} />}
+            {[-1, 1].map(s => <g key={s}><circle cx={254 + s * 36} cy="106" r="18" fill={fur} {...ln} /><circle cx={254 + s * 36} cy="106" r="9" fill="#f3d9b1" /></g>)}<circle cx="254" cy="140" r="49" fill={fur} {...ln} /><ellipse cx="254" cy="158" rx="25" ry="18" fill="#f3d9b1" /><ellipse cx="254" cy="150" rx="9" ry="6" fill="#1c1917" />
+            {awake ? <g>{[234, 274].map(x => <g key={x}><circle cx={x} cy="132" r="11" fill="#fff" stroke="#1c1917" strokeWidth="2" /><circle cx={x} cy="132" r="5.5" fill="#1c1917" /></g>)}<ellipse cx="254" cy="167" rx="7" ry="6" fill="#7f1d1d" /></g> : <path d="M 224 134 q 9 8 18 0 M 266 134 q 9 8 18 0 M 246 163 q 8 5 16 0" fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />}
           </g>
           <path d="M 296 184 Q 350 136 430 158 Q 500 156 534 186 V 236 H 296 Z" fill="url(#lsQuilt)" stroke="#9d174d" strokeWidth="3" /><path d="M 296 184 Q 350 136 430 158 Q 500 156 534 186 V 236 H 296 Z" fill={Art.fill.shade} opacity="0.6" /><path d="M 350 160 V 236 M 410 156 V 236 M 470 160 V 236 M 298 200 H 534" stroke="#fff" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="7 6" />
           {!awake && <path className="lsZ" d="M 318 96 h 18 l -18 20 h 18 M 350 62 h 24 l -24 26 h 24" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />}
