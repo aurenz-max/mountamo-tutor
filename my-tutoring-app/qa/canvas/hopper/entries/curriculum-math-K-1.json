@@ -622,5 +622,36 @@
   "nearest": "shape-sorter (native), sorting-station (native), finish-the-shape (canvas)",
   "size": "M",
   "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='0' y='0' width='240' height='160' fill='#14532d' stroke='none' opacity='.4'/><path d='M24 80 l30 -50 l30 50 z' stroke='#f59e0b' stroke-width='2.5'/><path d='M110 30 h50 v50 h-22 m-8 0 h-20 z' stroke='#e2e8f0' stroke-width='2.5'/><rect x='182' y='34' width='40' height='40' stroke='#ef4444' stroke-width='2.5' transform='rotate(30 202 54)'/><ellipse cx='54' cy='64' rx='9' ry='6' fill='#f8fafc' stroke='none'/><ellipse cx='30' cy='130' rx='11' ry='8' fill='#38bdf8' stroke='none'/><rect x='70' y='108' width='70' height='44' rx='4' stroke='#94a3b8' stroke-dasharray='5 4'/><rect x='156' y='108' width='70' height='44' rx='4' stroke='#94a3b8' stroke-dasharray='5 4'/><g fill='#94a3b8' stroke='none' font-size='9'><text x='76' y='120'>3 corners</text><text x='162' y='120'>4 corners</text></g></svg>"
+ },
+ {
+  "lane": "curriculum",
+  "subject": "math",
+  "grades": [
+   "1"
+  ],
+  "added": "2026-12-23",
+  "id": "turn-and-count",
+  "title": "Turn It and Count",
+  "modality": "manipulate",
+  "covers": [
+   "math-g1:D02"
+  ],
+  "homes": "GEOM001-02-a, GEOM001-02-b and GEOM001-02-c, grade 1 (family D02 of the math-g1 audit: name a solid, count its faces, edges and corners, match it to real things). GEOM001-02-E, kindergarten: analyze and compare 3D shapes by handling them.",
+  "idea": "A solid has faces, edges and corners that cannot all be seen from one side, so to count them you turn it and keep track of the ones you have counted.",
+  "hands": "One solid stands on the stage, drawn in 3D. The child drags it round to see every side and taps each face to put a sticker on it, then later each edge or corner. A sticker stays on its face as the solid turns, so a face counted already can be told from a new one. The child then sets how many there are.",
+  "draws": "Chris chose \"Not now\" for this one on 2026-12-23: ask before building it. 3d-shape-explorer (native) asks for the count from a still drawing, where some faces are hidden. Here the child turns the solid, so the hidden faces are found and not guessed. solid-shapes-test rolls and stacks solids and does not count. Use the kit's Spin; its files are baked from models, and none is a plain solid yet, so cube, box, prism and cylinder models and tapping one face have to be added first.",
+  "ladder": [
+   "A cube: put a sticker on every face, and say how many",
+   "A box: the same, but it starts turned so that only two faces show",
+   "A triangular prism: say how many of its faces are triangles and how many are rectangles",
+   "A cube with no stickers: count its corners, turning it to find the one at the back",
+   "Two solids: which one has more faces? Turn both to find out"
+  ],
+  "miss": "Counts only the three faces in view, or counts a face again after the solid has turned.",
+  "goal": "Every face, edge or corner asked for has its own sticker, and the number the child set is the solid's true count, worked out from its model.",
+  "says": "The number of faces, edges or corners (lumina.answer).",
+  "nearest": "3d-shape-explorer (native), net-folder (native), solid-shapes-test (canvas), block-copy (canvas idea)",
+  "size": "M",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M84 58 L122 74 V126 L84 106 Z M122 74 L160 56 V104 L122 126 M84 58 L122 42 L160 56' stroke='#e2e8f0'/><circle cx='103' cy='91' r='8' fill='#fbbf24' stroke='none'/><path d='M66 128 C86 148 156 148 178 126' stroke='#38bdf8' stroke-width='3'/><path d='M168 124 L180 124 L177 136' stroke='#38bdf8' stroke-width='3'/><g stroke='#94a3b8'><circle cx='30' cy='140' r='8'/><path d='M206 60 h20 M206 100 h20 M216 50 v20'/><rect x='202' y='74' width='28' height='18' rx='4'/></g></svg>"
  }
 ]
