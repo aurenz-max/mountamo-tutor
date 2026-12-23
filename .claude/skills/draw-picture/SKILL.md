@@ -82,7 +82,7 @@ Run `--keep` for one drawing at a time: two at once overwrite each other in the 
 scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.json`. A canvas shows them with the kit's
 `DrawnScene` (`gen-display/sdkSource.ts`): the program sets each layer's moment, place and hidden parts, so the child's hand runs
 the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
-`digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day). Give things that are counted room between them.
+`digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day), `harbour` in `load-the-ship` (Ship Day: one container layer used many times, carried up with `dy`, its `shadow` hidden while it hangs). Give things that are counted room between them.
 
 ## What to draw next
 

@@ -68,7 +68,7 @@ const NUMBER_GAMES: Record<string, (p: Params) => Label[]> = {
   'in-the-tent': p => [`number:${n(p.then) < 0 ? 'take' : 'add'}:${n(p.first) + n(p.then)}`],
   'give-the-same': p => [`number:same:${n(p.bear)}`],
   'all-gone': p => [`number:how-many:${n(p.want)}`],
-  'fuel-the-rocket': give, 'carrots-for-rabbit': give, 'ducks-in-the-pond': give, 'digger-scoops': give,
+  'fuel-the-rocket': give, 'carrots-for-rabbit': give, 'ducks-in-the-pond': give, 'digger-scoops': give, 'load-the-ship': give,
   'feed-the-hippo': p => (p.rings ? [`number:one-each:${n(p.want)}`] : give(p)),
   'more-fish': p => [p.want === 'fewer' ? 'number:fewer' : 'number:more'],
   'who-has-more': p => [count(p.left) === count(p.right) ? 'number:same' : 'number:more'],

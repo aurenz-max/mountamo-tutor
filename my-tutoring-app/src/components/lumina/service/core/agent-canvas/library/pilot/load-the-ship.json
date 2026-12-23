@@ -1,0 +1,790 @@
+{
+ "id": "load-the-ship",
+ "title": "Load the Ship",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count"
+  ],
+  "mechanism": "one tap, one container carried, stop at the number",
+  "summary": "Count out a set to 5: the child has a crane load exactly two, three, four or five containers onto a cargo ship to match a picture card, one at a time and stopping, and takes one back when there are too many (ships, cranes and containers)."
+ },
+ "request": {
+  "topic": "Cargo ships and cranes: count out containers",
+  "grade": "preschool (age 4)",
+  "objective": "Count out a set of 2 to 5: put exactly that many containers on the ship, then stop."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Preschool. A cargo ship at a quay and a crane, in the drawn scene `harbour`. Six containers. A tap on a container on\n  // the quay: the crane carries it onto the ship. A tap on one on the ship: the crane puts it back. A card shows how many.\n  // params.want: containers on the card (1-5). params.card: 'boxes' or 'dots' (what the card draws).\n  // params.place: 'row' or 'scatter' (how the card lays them out). params.start: containers on the ship already.\n  const want = Math.max(1, Math.min(5, Number(params.want) || 2));\n  const dots = params.card === 'dots', scatter = params.place === 'scatter';\n  const COLOURS = ['yellow', 'red', 'blue', 'green', 'yellow', 'red'], ROOM = COLOURS.length;\n  const began = Math.max(0, Math.min(ROOM, Number(params.start) || 0));\n  const HIGH = 5.6, HOIST = 11.5, GRAB = 4; // metres: how high a container travels, the hoist's underside, the grab's top\n  const dock = i => ({ x: -28 + i * 6.3, z: 15.6, y: -2.6 }), deck = i => ({ x: -17.3 + i * 6.3, z: 0, y: 0 });\n\n  const [ready, setReady] = useState(false);\n  const [spots, setSpots] = useState(COLOURS.map((_, i) => (i < began ? i : -1))); // each one's place on the ship, -1 on the quay\n  const [queue, setQueue] = useState([]);     // tapped, waiting for the crane\n  const [held, setHeld] = useState(null);     // on the crane: { id, on } where on is whether it has hold of it\n  const [crane, setCrane] = useState({ x: 8, z: 4, y: HIGH });\n  const [sea, setSea] = useState(0);\n  const [tapped, setTapped] = useState(false);\n  const at = useRef(crane), lastTap = useRef({ t: 0, id: -1 });\n\n  useEffect(() => {\n    if (!ready) return undefined;\n    const t0 = performance.now(), clock = setInterval(() => setSea((performance.now() - t0) / 14000), 70);\n    return () => clearInterval(clock);\n  }, [ready]);\n\n  // One straight movement of the crane to a point, starting and ending gently.\n  const move = (to, ms, then) => {\n    const from = at.current, t0 = performance.now();\n    const tick = () => {\n      const u = Math.min(1, (performance.now() - t0) / ms), e = u * u * (3 - 2 * u);\n      at.current = { x: from.x + (to.x - from.x) * e, z: from.z + (to.z - from.z) * e, y: from.y + (to.y - from.y) * e };\n      setCrane(at.current);\n      if (u < 1) requestAnimationFrame(tick); else then();\n    };\n    requestAnimationFrame(tick);\n  };\n  const across = (a, b) => 260 + 16 * Math.hypot(a.x - b.x, a.z - b.z);\n\n  // The crane works through the taps one at a time, however fast they come.\n  useEffect(() => {\n    if (!ready || held || !queue.length) return;\n    const id = queue[0], aboard = spots[id] >= 0;\n    const free = COLOURS.findIndex((_, k) => !spots.includes(k));\n    const from = aboard ? deck(spots[id]) : dock(id), to = aboard ? dock(id) : deck(free);\n    setQueue(q => q.slice(1));\n    setHeld({ id, on: false });\n    move({ ...from, y: HIGH }, across(at.current, from), () => move(from, 380, () => {\n      setHeld({ id, on: true });\n      setSpots(s => s.map((k, i) => (i === id ? -1 : k)));\n      move({ ...from, y: HIGH }, 420, () => move({ ...to, y: HIGH }, across(from, to), () => move(to, 420, () => {\n        setHeld({ id, on: false });\n        setSpots(s => s.map((k, i) => (i === id ? (aboard ? -1 : free) : k)));\n        move({ ...to, y: HIGH }, 300, () => setHeld(null));\n      })));\n    }));\n  }, [ready, held, queue, spots]);\n\n  const n = spots.filter(k => k >= 0).length;\n  useEffect(() => {\n    // The goal is the ship as the child sees it: that many are on it and the crane has nothing left to carry.\n    lumina.goal(n === want && !held && !queue.length);\n    lumina.scene({ card: `a picture of ${want} ${dots ? 'dots' : want === 1 ? 'container' : 'containers'}`, containersOnTheShip: n, containersOnTheQuay: ROOM - n - (held && held.on ? 1 : 0), containersWaitingForTheCrane: queue.length + (held ? 1 : 0), ...(began ? { containersOnTheShipAtTheStart: began } : {}) });\n  }, [n, held, queue]);\n\n  const tap = (id) => {\n    const t = performance.now();\n    if (lastTap.current.id === id && t - lastTap.current.t < 300) return; // a double tap by accident is one\n    lastTap.current = { t, id }; setTapped(true);\n    if (held && held.id === id) return;\n    setQueue(q => (q.includes(id) ? q.filter(k => k !== id) : [...q, id])); // a second tap takes back the first\n  };\n\n  const W = 680, H = 420, box = { x: -483, y: -71, w: 1677 };\n  const spot = (id) => (held && held.id === id && held.on ? crane : spots[id] >= 0 ? deck(spots[id]) : dock(id));\n  // A layer moves along the ground by itself; its height is a shift up the picture, in stage units a metre.\n  const lift = 9.77;\n  const layer = (use, p, z, more) => ({ use, at: [p.x, p.z], dy: -p.y * lift, z, ...more });\n  const layers = { sea: { use: 'sea', time: sea, z: 0 }, crane: { use: 'crane', z: 1 }, ship: { use: 'ship', z: 2 }, quay: { use: 'quay', z: 4 } };\n  COLOURS.forEach((c, id) => {\n    const flying = held && held.id === id && held.on;\n    layers[`box${id}`] = layer(`box-${c}`, spot(id), flying ? 6 : spots[id] >= 0 ? 3 : 5, { hide: flying ? ['shadow'] : [] });\n  });\n  layers.grab = layer('grab', crane, 7);\n  layers.hoist = { use: 'hoist', at: [crane.x, crane.z], z: 8 };\n  layers.arm = { use: 'arm', at: [crane.x, 0], z: 9 };\n\n  const CX = 572, CY = 350;\n  const row = (gap) => Array.from({ length: want }, (_, i) => [(i - (want - 1) / 2) * gap, 0]);\n  const marks = !scatter ? row(36) : [[[0, 0]], [[-36, -14], [34, 16]], [[-46, 14], [2, -18], [48, 12]], [[-50, -14], [-8, 18], [16, -20], [54, 12]], [[-62, 12], [-34, -20], [0, 16], [30, -18], [64, 14]]][want - 1];\n  const small = (x, y) => <g transform={`translate(${x} ${y}) scale(.88)`}>\n    <path d=\"M -17 -8 L -11 -15 L 17 -15 L 12 -8 Z\" fill=\"#93c5fd\" /><path d=\"M -17 -8 H 12 V 12 H -17 Z\" fill=\"#3b82f6\" /><path d=\"M 12 -8 L 17 -15 V 5 L 12 12 Z\" fill=\"#1e40af\" />\n    <path d=\"M -11 -4 V 8 M -5 -4 V 8 M 1 -4 V 8 M 7 -4 V 8\" stroke=\"#000\" strokeOpacity=\"0.28\" strokeWidth=\"2\" />\n  </g>;\n\n  return (\n    <Panel>\n      <DrawnScene scene=\"harbour\" w={W} h={H} box={box} onReady={() => setReady(true)} layers={layers}>\n        {place => <>\n          {[-0.9, 0.9].map(s => { const a = place(crane.x + s, crane.z, HOIST), b = place(crane.x + s, crane.z, crane.y + GRAB); return <line key={s} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke=\"#0b1220\" strokeWidth=\"1.8\" />; })}\n          <g id=\"card\" style={{ pointerEvents: 'none' }}>\n            <rect x={CX - 98} y={CY - 46} width=\"196\" height=\"92\" rx=\"20\" fill=\"#0f2a63\" fillOpacity=\"0.92\" stroke=\"#93c5fd\" strokeOpacity=\"0.85\" strokeWidth=\"2\" />\n            <path d={`M ${CX - 84} ${CY - 41} H ${CX + 84}`} stroke=\"#fff\" strokeOpacity=\"0.45\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n            {marks.map(([x, y], i) => dots ? <circle key={i} cx={CX + x} cy={CY + y} r=\"14\" fill=\"#e0f2fe\" /> : <g key={i}>{small(CX + x, CY + y + 2)}</g>)}\n          </g>\n          {COLOURS.map((c, id) => {\n            const p = spot(id), low = place(p.x, p.z, p.y), waits = queue.includes(id);\n            const x = low.x - 32.5, y = low.y - 47;\n            return <g key={id} id={`box-${id + 1}`} style={{ cursor: 'pointer' }} onClick={() => tap(id)}>\n              <rect x={x} y={y} width=\"65\" height=\"65\" fill=\"transparent\" />\n              {(waits || (!tapped && !began && id === 0)) && <rect x={x} y={y + 1} width=\"65\" height=\"61\" rx=\"12\" fill=\"none\" stroke=\"#67e8f9\" strokeWidth=\"4\">{!waits && <animate attributeName=\"opacity\" values=\"0;.95;0\" dur=\"1.6s\" repeatCount=\"indefinite\" />}</rect>}\n            </g>;\n          })}\n        </>}\n      </DrawnScene>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "want": 2,
+    "card": "boxes",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Load two containers on the ship.",
+   "goal": "Two containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 2 containers",
+    "containersOnTheShip": 0,
+    "containersOnTheQuay": 6,
+    "containersWaitingForTheCrane": 0
+   },
+   "proofScene": {
+    "card": "a picture of 2 containers",
+    "containersOnTheShip": 2,
+    "containersOnTheQuay": 4,
+    "containersWaitingForTheCrane": 0
+   },
+   "missScene": {
+    "card": "a picture of 2 containers",
+    "containersOnTheShip": 1,
+    "containersOnTheQuay": 5,
+    "containersWaitingForTheCrane": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 3,
+    "card": "boxes",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Load three containers on the ship.",
+   "goal": "Three containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 3 containers",
+    "containersOnTheShip": 0,
+    "containersOnTheQuay": 6,
+    "containersWaitingForTheCrane": 0
+   },
+   "proofScene": {
+    "card": "a picture of 3 containers",
+    "containersOnTheShip": 3,
+    "containersOnTheQuay": 3,
+    "containersWaitingForTheCrane": 0
+   },
+   "missScene": {
+    "card": "a picture of 3 containers",
+    "containersOnTheShip": 4,
+    "containersOnTheQuay": 2,
+    "containersWaitingForTheCrane": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 4,
+    "card": "boxes",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Load four containers on the ship.",
+   "goal": "Four containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 4 containers",
+    "containersOnTheShip": 0,
+    "containersOnTheQuay": 6,
+    "containersWaitingForTheCrane": 0
+   },
+   "proofScene": {
+    "card": "a picture of 4 containers",
+    "containersOnTheShip": 4,
+    "containersOnTheQuay": 2,
+    "containersWaitingForTheCrane": 0
+   },
+   "missScene": {
+    "card": "a picture of 4 containers",
+    "containersOnTheShip": 3,
+    "containersOnTheQuay": 3,
+    "containersWaitingForTheCrane": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.45,
+    "reasons": [
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 3,
+    "card": "dots",
+    "place": "row",
+    "start": 0
+   },
+   "ask": "Look at the dots. Load that many.",
+   "goal": "Three containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 3 dots",
+    "containersOnTheShip": 0,
+    "containersOnTheQuay": 6,
+    "containersWaitingForTheCrane": 0
+   },
+   "proofScene": {
+    "card": "a picture of 3 dots",
+    "containersOnTheShip": 3,
+    "containersOnTheQuay": 3,
+    "containersWaitingForTheCrane": 0
+   },
+   "missScene": {
+    "card": "a picture of 3 dots",
+    "containersOnTheShip": 2,
+    "containersOnTheQuay": 4,
+    "containersWaitingForTheCrane": 0
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 4,
+    "card": "dots",
+    "place": "scatter",
+    "start": 0
+   },
+   "ask": "One container for every dot.",
+   "goal": "Four containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 4 dots",
+    "containersOnTheShip": 0,
+    "containersOnTheQuay": 6,
+    "containersWaitingForTheCrane": 0
+   },
+   "proofScene": {
+    "card": "a picture of 4 dots",
+    "containersOnTheShip": 4,
+    "containersOnTheQuay": 2,
+    "containersWaitingForTheCrane": 0
+   },
+   "missScene": {
+    "card": "a picture of 4 dots",
+    "containersOnTheShip": 5,
+    "containersOnTheQuay": 1,
+    "containersWaitingForTheCrane": 0
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 5,
+    "card": "dots",
+    "place": "scatter",
+    "start": 0
+   },
+   "ask": "One container for each dot on the card.",
+   "goal": "Five containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-1"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-2"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 5 dots",
+    "containersOnTheShip": 0,
+    "containersOnTheQuay": 6,
+    "containersWaitingForTheCrane": 0
+   },
+   "proofScene": {
+    "card": "a picture of 5 dots",
+    "containersOnTheShip": 5,
+    "containersOnTheQuay": 1,
+    "containersWaitingForTheCrane": 0
+   },
+   "missScene": {
+    "card": "a picture of 5 dots",
+    "containersOnTheShip": 6,
+    "containersOnTheQuay": 0,
+    "containersWaitingForTheCrane": 0
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 4,
+    "card": "dots",
+    "place": "scatter",
+    "start": 2
+   },
+   "ask": "Two are on the ship already. Make it four.",
+   "goal": "Four containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-3"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-6"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 4 dots",
+    "containersOnTheShip": 2,
+    "containersOnTheQuay": 4,
+    "containersWaitingForTheCrane": 0,
+    "containersOnTheShipAtTheStart": 2
+   },
+   "proofScene": {
+    "card": "a picture of 4 dots",
+    "containersOnTheShip": 4,
+    "containersOnTheQuay": 2,
+    "containersWaitingForTheCrane": 0,
+    "containersOnTheShipAtTheStart": 2
+   },
+   "missScene": {
+    "card": "a picture of 4 dots",
+    "containersOnTheShip": 6,
+    "containersOnTheQuay": 0,
+    "containersWaitingForTheCrane": 0,
+    "containersOnTheShipAtTheStart": 2
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "want": 3,
+    "card": "dots",
+    "place": "scatter",
+    "start": 5
+   },
+   "ask": "Too many! The ship can only take three.",
+   "goal": "Three containers are on the ship.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    },
+    {
+     "do": "click",
+     "target": "#box-4"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#box-5"
+    },
+    {
+     "do": "wait",
+     "ms": 3900
+    }
+   ],
+   "scene": {
+    "card": "a picture of 3 dots",
+    "containersOnTheShip": 5,
+    "containersOnTheQuay": 1,
+    "containersWaitingForTheCrane": 0,
+    "containersOnTheShipAtTheStart": 5
+   },
+   "proofScene": {
+    "card": "a picture of 3 dots",
+    "containersOnTheShip": 3,
+    "containersOnTheQuay": 3,
+    "containersWaitingForTheCrane": 0,
+    "containersOnTheShipAtTheStart": 5
+   },
+   "missScene": {
+    "card": "a picture of 3 dots",
+    "containersOnTheShip": 4,
+    "containersOnTheQuay": 2,
+    "containersWaitingForTheCrane": 0,
+    "containersOnTheShipAtTheStart": 5
+   },
+   "demand": {
+    "support": "partial",
+    "case": "reversed"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.05,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the task runs backwards or is newly arranged +1.3",
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  }
+ ]
+}
