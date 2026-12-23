@@ -1,0 +1,29 @@
+{
+ "id": "ox",
+ "kind": "animal",
+ "words": [
+  "ox"
+ ],
+ "emoji": [
+  "🐂"
+ ],
+ "subject": "a strong brown ox with horns, wearing a wooden yoke, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is big and strong, with horns, and it pulls a plow",
+  "stand_in": "🐂"
+ },
+ "about": "A working ox: a grown male of the cattle family, trained to pull carts and plows. The wooden yoke on its neck is what it pulls with.",
+ "shows": [
+  "farm animals",
+  "mammals",
+  "four legs",
+  "horns",
+  "work",
+  "how animals move",
+  "short o",
+  "rhymes with fox",
+  "yoke"
+ ],
+ "moves": "It walks on the spot with slow heavy steps."
+}

@@ -1,0 +1,25 @@
+{
+ "id": "lip",
+ "words": [
+  "lip",
+  "lips"
+ ],
+ "emoji": [
+  "👄",
+  "🫦"
+ ],
+ "kind": "object",
+ "subject": "a pair of red lips",
+ "about": "They are the soft edges of your mouth.",
+ "shows": [
+  "body",
+  "letter L",
+  "short i",
+  "rhymes with ship"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it is the soft red edge of your mouth",
+  "stand_in": "👄"
+ }
+}

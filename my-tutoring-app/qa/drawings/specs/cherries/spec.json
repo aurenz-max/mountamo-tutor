@@ -1,0 +1,25 @@
+{
+ "id": "cherries",
+ "words": [
+  "cherries",
+  "cherry"
+ ],
+ "emoji": [
+  "🍒"
+ ],
+ "kind": "food",
+ "subject": "two red cherries on one stalk",
+ "about": "Small round red fruit with a stone inside.",
+ "shows": [
+  "fruit",
+  "food",
+  "red",
+  "counting to two",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are small and red and hang in pairs",
+  "stand_in": "🍒"
+ }
+}

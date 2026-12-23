@@ -1,0 +1,28 @@
+{
+ "id": "wave",
+ "words": [
+  "wave",
+  "ocean wave"
+ ],
+ "emoji": [
+  "🌊"
+ ],
+ "kind": "object",
+ "subject": "a big blue sea wave curling over with white foam",
+ "about": "Water in the sea that rises up and rolls to the beach.",
+ "shows": [
+  "sea",
+  "beach",
+  "water",
+  "letter W",
+  "long a",
+  "rhymes with cave"
+ ],
+ "moves": "It rolls, and its foam splashes.",
+ "lesson": {
+  "category": "nature",
+  "clue": "it is water that rises up and rolls onto the beach",
+  "stand_in": "🌊"
+ },
+ "two_meanings": true
+}

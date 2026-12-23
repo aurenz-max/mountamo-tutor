@@ -1,0 +1,22 @@
+{
+ "id": "teapot",
+ "words": [
+  "teapot"
+ ],
+ "emoji": [
+  "🫖"
+ ],
+ "kind": "object",
+ "subject": "a round blue teapot",
+ "about": "You make a hot drink in it and pour it out.",
+ "shows": [
+  "home",
+  "kitchen",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it is short and stout and you pour from its spout",
+  "stand_in": "🫖"
+ }
+}

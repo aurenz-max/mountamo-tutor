@@ -1,0 +1,22 @@
+{
+ "id": "foot",
+ "words": [
+  "foot",
+  "bare foot"
+ ],
+ "emoji": [
+  "🦶"
+ ],
+ "kind": "object",
+ "subject": "a bare foot with five toes",
+ "about": "You stand and walk on it.",
+ "shows": [
+  "body",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it has five toes and you stand on it",
+  "stand_in": "🦶"
+ }
+}
