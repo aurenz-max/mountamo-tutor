@@ -632,7 +632,7 @@
   "added": "2026-12-23",
   "id": "turn-and-count",
   "title": "Turn It and Count",
-  "modality": "make",
+  "modality": "manipulate",
   "covers": [
    "math-g1:D02"
   ],
