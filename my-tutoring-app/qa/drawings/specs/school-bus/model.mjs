@@ -57,8 +57,8 @@ function body(m) {
 }
 
 /** Block capitals as strokes on a side wall. */
-const GLYPH = { S: [[1, 1, 0, 1, 0, 0.5, 1, 0.5, 1, 0, 0, 0]], C: [[1, 1, 0, 1, 0, 0, 1, 0]], H: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 0.5, 1, 0.5]], O: [[0, 0, 0, 1, 1, 1, 1, 0, 0, 0]], L: [[0, 1, 0, 0, 1, 0]], B: [[0, 0, 0, 1, 0.9, 1, 0.9, 0.5, 0, 0.5, 1, 0.5, 1, 0, 0, 0]], U: [[0, 1, 0, 0, 1, 0, 1, 1]], T: [[0, 1, 1, 1], [0.5, 1, 0.5, 0]], P: [[0, 0, 0, 1, 1, 1, 1, 0.5, 0, 0.5]] };
-const strokes = (word, x, y, h) => [...word].flatMap((ch, i) => (GLYPH[ch] ?? []).map(l => Array.from({ length: l.length / 2 }, (_, k) => [x + i * h * 0.95 + l[k * 2] * h * 0.6, y + l[k * 2 + 1] * h])));
+const GLYPH = { A: [[0, 0, 0, 0.7, 0.5, 1, 1, 0.7, 1, 0], [0, 0.42, 1, 0.42]], X: [[0, 0, 1, 1], [0, 1, 1, 0]], I: [[0.5, 0, 0.5, 1]], S: [[1, 1, 0, 1, 0, 0.5, 1, 0.5, 1, 0, 0, 0]], C: [[1, 1, 0, 1, 0, 0, 1, 0]], H: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 0.5, 1, 0.5]], O: [[0, 0, 0, 1, 1, 1, 1, 0, 0, 0]], L: [[0, 1, 0, 0, 1, 0]], B: [[0, 0, 0, 1, 0.9, 1, 0.9, 0.5, 0, 0.5, 1, 0.5, 1, 0, 0, 0]], U: [[0, 1, 0, 0, 1, 0, 1, 1]], T: [[0, 1, 1, 1], [0.5, 1, 0.5, 0]], P: [[0, 0, 0, 1, 1, 1, 1, 0.5, 0, 0.5]] };
+export const strokes = (word, x, y, h) => [...word].flatMap((ch, i) => (GLYPH[ch] ?? []).map(l => Array.from({ length: l.length / 2 }, (_, k) => [x + i * h * 0.95 + l[k * 2] * h * 0.6, y + l[k * 2 + 1] * h])));
 function letters(m, word, x, y, h, z) { const host = m.solids.find(s => s.tag === 'body'); for (const s of strokes(word, x, y, h)) m.paint({ p: s.map(p => [...p, z]), n: [0, 0, 1], mat: M.black, width: h * 0.2 }, host); }
 
 function sign(m, deg) {

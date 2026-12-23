@@ -1,0 +1,24 @@
+{
+ "id": "helicopter",
+ "words": [
+  "helicopter"
+ ],
+ "emoji": [
+  "🚁"
+ ],
+ "kind": "vehicle",
+ "subject": "a red and white rescue helicopter with its blades spinning, seen from its front left",
+ "about": "A round body with big windows in front, a long thin tail with a small rotor, four long blades on top and two skids to land on.",
+ "shows": [
+  "flying",
+  "community helpers",
+  "rescue",
+  "spinning"
+ ],
+ "moves": "its blades spin round",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "its big blades spin on top so it can fly straight up",
+  "stand_in": "🚁"
+ }
+}

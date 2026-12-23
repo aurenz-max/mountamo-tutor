@@ -1,0 +1,30 @@
+{
+ "id": "bee",
+ "kind": "animal",
+ "words": [
+  "bee",
+  "honeybee"
+ ],
+ "emoji": [
+  "🐝"
+ ],
+ "subject": "a honeybee with a furry back and a striped body, flying",
+ "lesson": {
+  "category": "animal",
+  "clue": "it buzzes and makes honey",
+  "stand_in": "🐝"
+ },
+ "about": "A worker honeybee with four wings and six legs. Two of the wings on each side work together.",
+ "shows": [
+  "insects",
+  "flying",
+  "flowers",
+  "honey",
+  "six legs",
+  "stripes",
+  "how animals move",
+  "letter B",
+  "long e"
+ ],
+ "moves": "It hovers with its wings beating, slowed down so the beat can be seen."
+}
