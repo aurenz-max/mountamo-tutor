@@ -2,7 +2,7 @@
  * Reader-fit: bio-compare-contrast band resolution at the CALL SITE — 15A / S5.
  *
  * The fifth copy of the biology prose-keyed band defect, and the only one that
- * did NOT live inside a generator. `gemini-compare-contrast.ts` takes
+ * did NOT live inside a generator. `generate-compare-contrast.ts` takes
  * `gradeBand: 'K-2' | '3-5' | '6-8' = '3-5'` as a function PARAMETER, so its
  * body is clean and a grep over `service/biology/*.ts` for the other four
  * copies misses this entirely. The defect was in the registry:
@@ -25,7 +25,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const generateContentMock = vi.fn();
-vi.mock('../../geminiClient', () => ({
+vi.mock('../../aiClient', () => ({
   ai: { models: { generateContent: (...a: unknown[]) => generateContentMock(...a) } },
 }));
 
@@ -39,7 +39,7 @@ const K_PROSE = 'kindergarten students (ages 5-6) - Use clear, simple language';
 const G4_PROSE = 'grade 4 students (ages 9-10) - Use grade-appropriate language';
 
 /** A well-formed comparison reply; `gradeBand` is deliberately echoed WRONG so
- *  the assertions can only pass if the call site overrides Gemini's echo. */
+ *  the assertions can only pass if the call site overrides the model's echo. */
 const comparisonReply = () => ({
   text: JSON.stringify({
     title: 'Dogs and Cats',
@@ -52,7 +52,7 @@ const comparisonReply = () => ({
   }),
 });
 
-/** An image reply in the shape `gemini-compare-contrast-with-images` expects. */
+/** An image reply in the shape `generate-compare-contrast-with-images` expects. */
 const imageReply = () => ({
   candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/png', data: 'AAAA' } }] } }],
 });
@@ -119,7 +119,7 @@ describe('bio-compare-contrast — canonical grade drives the band (15A/S5)', ()
     expect(g7.data.gradeBand).toBe('6-8');
   });
 
-  it("overrides Gemini's echoed gradeBand rather than trusting it", async () => {
+  it("overrides the model's echoed gradeBand rather than trusting it", async () => {
     // The stub echoes '6-8'. A band gate keying off `data.gradeBand` would be
     // dead on arrival if the echo won — the S2/S3/S4 "rung never stamped" defect.
     const out = (await run({ grade: 'K', prose: K_PROSE })) as { data: { gradeBand: string } };
@@ -139,7 +139,7 @@ describe('bio-compare-contrast — canonical grade drives the band (15A/S5)', ()
     expect(out.data.gradeBand).toBe('6-8');
   });
 
-  it('sends the K-2 complexity guidelines to Gemini, not the 3-5 ones', async () => {
+  it('sends the K-2 complexity guidelines to the model, not the 3-5 ones', async () => {
     await run({ grade: 'K', prose: K_PROSE });
     const prompt = textPrompt();
     expect(prompt).toContain('GRADE K-2 GUIDELINES');

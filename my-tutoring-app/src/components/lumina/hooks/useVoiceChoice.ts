@@ -78,7 +78,7 @@ export interface UseVoiceChoiceOptions {
   /** Default true. False = queue visible but voice/actuation paused. */
   active?: boolean;
   gradeLevel?: string;
-  /** Replace the default Azure→Gemini ladder (the studio injects benched models). */
+  /** Replace the default Azure→the model ladder (the studio injects benched models). */
   judge?: (utt: CapturedUtterance<VoiceChoiceContext>, pass: VoiceJudgePass) => Promise<SpokenChoiceVerdict | null>;
   /** After any submission (voice or tap). */
   onSubmit?: (idx: number, word: string, correct: boolean) => void;
@@ -217,7 +217,7 @@ export function useVoiceChoice(options: UseVoiceChoiceOptions): VoiceChoiceContr
     submitAt(idx, sel);
   }, [submitAt]);
 
-  // Default judge: the production Azure→Gemini choice ladder.
+  // Default judge: the production Azure→the model choice ladder.
   const defaultJudge = useCallback(
     async (utt: CapturedUtterance<VoiceChoiceContext>, pass: VoiceJudgePass): Promise<SpokenChoiceVerdict | null> => {
       const gradeLevel = o.current.gradeLevel;

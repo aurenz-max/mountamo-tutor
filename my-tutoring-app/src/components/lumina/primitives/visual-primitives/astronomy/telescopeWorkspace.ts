@@ -2,7 +2,7 @@
  * telescope-simulator on the shared tutor/JEV teaching workspace (W1, plain shape; R2 batch B1, rebuilt 2026-10-16
  * under the 10-15 ruling).
  *
- * Code builds every item and its key from a fixed table of real sky objects (`SKY_OBJECTS`, `DETAILS`); Gemini writes
+ * Code builds every item and its key from a fixed table of real sky objects (`SKY_OBJECTS`, `DETAILS`); the model writes
  * only the title and a one-sentence overview. No object wears a name, ring or badge before the learner answers, and
  * nothing is scored for exploring. Each mode is one task:
  * - find_by_look: 3-4 unnamed objects in a telescope view; the ask describes one object's look ("a yellow ball with a

@@ -1,5 +1,5 @@
 import type { CapturedUtterance, VoiceJudgePass } from '../../hooks/useVoiceCapture';
-import type { ChoiceJudgeVerdict } from '../../service/literacy/gemini-choice-judge';
+import type { ChoiceJudgeVerdict } from '../../service/literacy/generate-choice-judge';
 import { AZURE_ENGINE, ESCALATION_MODEL } from '../../utils/spokenWordJudge';
 import { AUTO_LADDER, type LabVerdict, type RecordTrial, type StudioConfig, type TrialPass } from './types';
 
@@ -136,13 +136,13 @@ export async function judgeForPass(
     return judgeOnce(kind, utterance, AZURE_ENGINE, thinking, 'spec', scenario, recordTrial);
   }
   if (pass === 'escalate') {
-    onNote?.('Azure unsure — escalating to Gemini…');
+    onNote?.('Azure unsure — escalating to the model…');
     return judgeOnce(kind, utterance, ESCALATION_MODEL, thinking, 'escalate', scenario, recordTrial);
   }
   // fresh: full ladder — Azure first, LLM second opinion when unsure/errored.
   const azureVerdict = await judgeOnce(kind, utterance, AZURE_ENGINE, thinking, 'fresh', scenario, recordTrial);
   if (azureVerdict && azureVerdict.confidence === 'high') return azureVerdict;
-  onNote?.('Azure unsure — escalating to Gemini…');
+  onNote?.('Azure unsure — escalating to the model…');
   return judgeOnce(kind, utterance, ESCALATION_MODEL, thinking, 'fresh', scenario, recordTrial);
 }
 
@@ -161,6 +161,6 @@ export async function rejudgeClip(
   }
   const azureVerdict = await judgeOnce(kind, utterance, AZURE_ENGINE, thinking, 're-judge', scenario, recordTrial);
   if (azureVerdict && azureVerdict.confidence === 'high') return azureVerdict;
-  onNote?.('Azure unsure — escalating to Gemini…');
+  onNote?.('Azure unsure — escalating to the model…');
   return judgeOnce(kind, utterance, ESCALATION_MODEL, thinking, 're-judge', scenario, recordTrial);
 }

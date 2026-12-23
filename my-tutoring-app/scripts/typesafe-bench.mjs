@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * TypeSafe vs Gemini primitive-selection bench over PUBLISHED subskills.
+ * TypeSafe vs Manifest primitive-selection bench over PUBLISHED subskills.
  *
  * For each sampled subskill the PRODUCTION objective path runs once — curator
- * brief → learning objectives → Gemini manifest → eval-mode resolver — via
+ * brief → learning objectives → manifest → eval-mode resolver — via
  * POST /api/lumina/topic-trace {manifestOnly}. Those same objective texts are
  * then handed, one objective at a time (how the curator selects), to the
  * TypeSafe selector via POST /api/lumina/typesafe-select, once per arm:
@@ -12,13 +12,13 @@
  *                declare that role (untagged stay in)
  *
  * Scored with NO LLM. Per objective:
- *   hit@roles    share of Gemini's picks that are a TypeSafe role winner
+ *   hit@roles    share of Manifest's picks that are a TypeSafe role winner
  *                (introduce / visualize / apply)
- *   hit@top5     share of Gemini's picks in TypeSafe's overall skim top 5
+ *   hit@top5     share of Manifest's picks in TypeSafe's overall skim top 5
  *   modeAgree    on primitives BOTH selected: TypeSafe's single mode is inside
- *                Gemini's resolved pin ('a', 'a|b', or 'mixed')
- * plus a disagreement table (Gemini picks TypeSafe ranks >10; TypeSafe role
- * winners with fit >= 2.5 Gemini skipped) for the caller to judge. Agreement
+ *                Manifest's resolved pin ('a', 'a|b', or 'mixed')
+ * plus a disagreement table (Manifest picks TypeSafe ranks >10; TypeSafe role
+ * winners with fit >= 2.5 Manifest skipped) for the caller to judge. Agreement
  * is not correctness: the disagreements are where the judgment call is.
  *
  * Usage:
@@ -26,7 +26,7 @@
  *        [--base http://localhost:3000] [--backend http://127.0.0.1:8000]
  *        [--subjects "Mathematics,Language Arts,Science,Social Studies"] [--grades K,1,2,3,4,5]
  *        [--out qa/typesafe]
- * Needs the dev server on :3000 (Gemini + TypeSafe keys server-side) and the
+ * Needs the dev server on :3000 (Manifest + TypeSafe keys server-side) and the
  * backend on :8000 (published curriculum, public endpoint).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -52,7 +52,7 @@ const SUBJECTS = opt('subjects', 'Mathematics,Language Arts,Science,Social Studi
 const GRADES = opt('grades', 'K,1,2,3,4,5').split(',').map((s) => s.trim());
 const OUT = opt('out', 'qa/typesafe');
 const K = 6;
-const GEMINI_PARALLEL = 3;
+const MANIFEST_PARALLEL = 3;
 const TYPESAFE_PARALLEL = 4;
 
 // ---- helpers ----------------------------------------------------------------
@@ -142,8 +142,8 @@ while (sample.length < N && cellKeys.some((k) => cells.get(k).length)) {
 }
 console.error(`published subskills: ${all.length} · cells: ${cells.size} · sampled: ${sample.length}`);
 
-// ---- 2. Gemini arm: brief → manifest → resolver ------------------------------
-const gemini = await pool(sample, GEMINI_PARALLEL, async (s, i) => {
+// ---- 2. Manifest arm: brief → manifest → resolver ------------------------------
+const manifest = await pool(sample, MANIFEST_PARALLEL, async (s, i) => {
   try {
     const { json, ms } = await postJson(`${BASE}/api/lumina/topic-trace`, { topic: s.description, gradeLevel: bandOf(s.grade), manifestOnly: true });
     const objectives = (json.objectives ?? []).map((o) => ({
@@ -151,17 +151,17 @@ const gemini = await pool(sample, GEMINI_PARALLEL, async (s, i) => {
       picks: (o.componentConfigs ?? []).map((c) => ({ componentId: c.componentId, pin: c.targetEvalMode ?? null, evalModeCount: c.evalModeCount ?? 0 })),
     }));
     const finalAssessment = json.finalAssessment?.componentId ?? null;
-    console.error(`[gemini ${i + 1}/${sample.length}] ${s.subskillId} ${ms} ms · ${objectives.length} objectives · ${objectives.reduce((a, o) => a + o.picks.length, 0)} picks`);
+    console.error(`[manifest ${i + 1}/${sample.length}] ${s.subskillId} ${ms} ms · ${objectives.length} objectives · ${objectives.reduce((a, o) => a + o.picks.length, 0)} picks`);
     return { ms, objectives, finalAssessment, error: null };
   } catch (e) {
-    console.error(`[gemini ${i + 1}/${sample.length}] ${s.subskillId} FAILED ${e.message}`);
+    console.error(`[manifest ${i + 1}/${sample.length}] ${s.subskillId} FAILED ${e.message}`);
     return { ms: null, objectives: [], finalAssessment: null, error: e.message };
   }
 });
 
 // ---- 3. TypeSafe arms: one call per objective per arm ------------------------
 const jobs = [];
-sample.forEach((s, si) => gemini[si].objectives.forEach((o, oi) => ARMS.forEach((arm) => jobs.push({ si, oi, arm, s, o }))));
+sample.forEach((s, si) => manifest[si].objectives.forEach((o, oi) => ARMS.forEach((arm) => jobs.push({ si, oi, arm, s, o }))));
 const tsResults = await pool(jobs, TYPESAFE_PARALLEL, async (job, i) => {
   try {
     const { json, ms } = await postJson(`${BASE}/api/lumina/typesafe-select`, { topic: job.s.description, grade: job.s.grade, objectives: [job.o.text], k: K, ...armParams(job.arm) }, { timeoutMs: 90_000 });
@@ -190,9 +190,9 @@ for (const r of tsResults) {
   const hitTop5 = gemIds.length ? gemIds.filter((id) => top5.has(id)).length / gemIds.length : NaN;
   const shared = gemPicks.filter((p) => p.evalModeCount >= 2 && shortlistOf(p.componentId)?.mode);
   const modeAgree = shared.length ? shared.filter((p) => modeInPin(shortlistOf(p.componentId).mode, p.pin)).length / shared.length : NaN;
-  const geminiOnly = gemIds.filter((id) => (rankOf(id) ?? 999) > 10 && !roleWinnerSet.has(id)).map((id) => ({ id, rank: rankOf(id), fit: shortlistOf(id)?.fit ?? null }));
+  const manifestPicksOnly = gemIds.filter((id) => (rankOf(id) ?? 999) > 10 && !roleWinnerSet.has(id)).map((id) => ({ id, rank: rankOf(id), fit: shortlistOf(id)?.fit ?? null }));
   const typesafeOnly = res.roles.filter((x) => x.role !== 'assess' && !gemIds.includes(x.id)).map((x) => ({ id: x.id, role: x.role, p: x.p, fit: shortlistOf(x.id)?.fit ?? null })).filter((x) => (x.fit ?? 0) >= 2.5);
-  perObjective.push({ ...r, scored: { gemIds, roleWinners, hitRoles, hitTop5, modeAgree, sharedModes: shared.length, geminiOnly, typesafeOnly, tokens: res.skim.usage.input_tokens + res.verify.usage.input_tokens, roleOptionCounts: res.roleOptionCounts } });
+  perObjective.push({ ...r, scored: { gemIds, roleWinners, hitRoles, hitTop5, modeAgree, sharedModes: shared.length, manifestPicksOnly, typesafeOnly, tokens: res.skim.usage.input_tokens + res.verify.usage.input_tokens, roleOptionCounts: res.roleOptionCounts } });
 }
 
 const armSummary = {};
@@ -207,49 +207,49 @@ for (const arm of ARMS) {
     sharedModes: rows.reduce((a, r) => a + r.scored.sharedModes, 0),
     msMean: mean(rows.map((r) => r.ms)),
     inputTokensMean: mean(rows.map((r) => r.scored.tokens)),
-    geminiOnly: rows.reduce((a, r) => a + r.scored.geminiOnly.length, 0),
+    manifestPicksOnly: rows.reduce((a, r) => a + r.scored.manifestPicksOnly.length, 0),
     typesafeOnly: rows.reduce((a, r) => a + r.scored.typesafeOnly.length, 0),
     roleOptionCounts: rows[0]?.scored.roleOptionCounts ?? null,
   };
 }
-const geminiOk = gemini.filter((g) => !g.error);
-const geminiMs = mean(geminiOk.map((g) => g.ms));
-const geminiObjectives = geminiOk.reduce((a, g) => a + g.objectives.length, 0);
+const manifestOk = manifest.filter((g) => !g.error);
+const manifestMs = mean(manifestOk.map((g) => g.ms));
+const manifestObjectives = manifestOk.reduce((a, g) => a + g.objectives.length, 0);
 
 // ---- 5. report ------------------------------------------------------------------
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const md = [];
-md.push(`# TypeSafe vs Gemini selection bench — ${sample.length} published subskills`, ``);
+md.push(`# TypeSafe vs Manifest selection bench — ${sample.length} published subskills`, ``);
 md.push(`seed ${SEED} · subjects ${SUBJECTS.join(', ')} · grades ${GRADES.join(',')} · k ${K} · arms ${ARMS.join(', ')}`, ``);
-md.push(`Gemini path (brief → manifest → resolver, manifestOnly): ${geminiOk.length}/${sample.length} ok · mean ${Math.round(geminiMs)} ms per subskill · ${geminiObjectives} objectives.`, ``);
-md.push(`| arm | objectives | hit@roles | hit@top5 | modeAgree (n) | ms/objective | in-tokens/objective | Gemini-only picks | TypeSafe-only winners | role options |`);
+md.push(`Manifest path (brief → manifest → resolver, manifestOnly): ${manifestOk.length}/${sample.length} ok · mean ${Math.round(manifestMs)} ms per subskill · ${manifestObjectives} objectives.`, ``);
+md.push(`| arm | objectives | hit@roles | hit@top5 | modeAgree (n) | ms/objective | in-tokens/objective | Manifest-only picks | TypeSafe-only winners | role options |`);
 md.push(`|---|---|---|---|---|---|---|---|---|---|`);
 for (const arm of ARMS) {
   const a = armSummary[arm];
   const ro = a.roleOptionCounts ? Object.entries(a.roleOptionCounts).map(([k, v]) => `${k[0]}${v}`).join(' ') : '-';
-  md.push(`| ${arm} | ${a.objectives}${a.failed ? ` (+${a.failed} failed)` : ''} | ${pct(a.hitRoles)} | ${pct(a.hitTop5)} | ${pct(a.modeAgree)} (${a.sharedModes}) | ${Math.round(a.msMean)} | ${Math.round(a.inputTokensMean)} | ${a.geminiOnly} | ${a.typesafeOnly} | ${ro} |`);
+  md.push(`| ${arm} | ${a.objectives}${a.failed ? ` (+${a.failed} failed)` : ''} | ${pct(a.hitRoles)} | ${pct(a.hitTop5)} | ${pct(a.modeAgree)} (${a.sharedModes}) | ${Math.round(a.msMean)} | ${Math.round(a.inputTokensMean)} | ${a.manifestPicksOnly} | ${a.typesafeOnly} | ${ro} |`);
 }
-md.push(``, `hit@roles: Gemini's picks that TypeSafe made a role winner (introduce/visualize/apply). hit@top5: Gemini's picks in TypeSafe's overall top 5. modeAgree: on primitives both chose, TypeSafe's mode is inside Gemini's resolved pin. Agreement is not correctness — judge the disagreements below.`);
+md.push(``, `hit@roles: Manifest's picks that TypeSafe made a role winner (introduce/visualize/apply). hit@top5: Manifest's picks in TypeSafe's overall top 5. modeAgree: on primitives both chose, TypeSafe's mode is inside Manifest's resolved pin. Agreement is not correctness — judge the disagreements below.`);
 
 md.push(``, `## Per objective`, ``);
-md.push(`| subskill | grade | objective | Gemini picks (pin) | ${ARMS.map((a) => `TypeSafe ${a}: introduce / visualize / apply`).join(' | ')} | ${ARMS.map((a) => `hit@roles ${a}`).join(' | ')} |`);
+md.push(`| subskill | grade | objective | Manifest picks (pin) | ${ARMS.map((a) => `TypeSafe ${a}: introduce / visualize / apply`).join(' | ')} | ${ARMS.map((a) => `hit@roles ${a}`).join(' | ')} |`);
 md.push(`|---|---|---|---|${ARMS.map(() => '---').join('|')}|${ARMS.map(() => '---').join('|')}|`);
 sample.forEach((s, si) => {
-  gemini[si].objectives.forEach((o, oi) => {
+  manifest[si].objectives.forEach((o, oi) => {
     const rows = ARMS.map((arm) => perObjective.find((r) => r.si === si && r.oi === oi && r.arm === arm));
     const gem = o.picks.map((p) => `${p.componentId}${p.pin ? ` (${p.pin})` : ''}`).join(', ');
     const ts = rows.map((r) => (r?.result ? r.result.roles.filter((x) => x.role !== 'assess').map((x) => `${x.id} ${x.p.toFixed(2)}`).join(' / ') : 'FAILED'));
     const hits = rows.map((r) => (r?.scored ? pct(r.scored.hitRoles) : '-'));
     md.push(`| ${s.subskillId} | ${s.grade} | ${o.text.replace(/\|/g, '/').slice(0, 90)} | ${gem} | ${ts.join(' | ')} | ${hits.join(' | ')} |`);
   });
-  if (gemini[si].error) md.push(`| ${s.subskillId} | ${s.grade} | GEMINI FAILED: ${gemini[si].error.slice(0, 80)} | | ${ARMS.map(() => '').join(' | ')} | ${ARMS.map(() => '').join(' | ')} |`);
+  if (manifest[si].error) md.push(`| ${s.subskillId} | ${s.grade} | Manifest FAILED: ${manifest[si].error.slice(0, 80)} | | ${ARMS.map(() => '').join(' | ')} | ${ARMS.map(() => '').join(' | ')} |`);
 });
 
 md.push(``, `## Disagreements to judge`, ``);
-md.push(`| arm | subskill | objective | Gemini chose, TypeSafe ranked >10 (rank, fit) | TypeSafe role winner fit >= 2.5, Gemini skipped |`, `|---|---|---|---|---|`);
+md.push(`| arm | subskill | objective | Manifest chose, TypeSafe ranked >10 (rank, fit) | TypeSafe role winner fit >= 2.5, Manifest skipped |`, `|---|---|---|---|---|`);
 for (const r of perObjective) {
-  if (!r.scored || (!r.scored.geminiOnly.length && !r.scored.typesafeOnly.length)) continue;
-  md.push(`| ${r.arm} | ${r.s.subskillId} | ${r.o.text.replace(/\|/g, '/').slice(0, 70)} | ${r.scored.geminiOnly.map((x) => `${x.id} (${x.rank ?? '>30'}, ${x.fit?.toFixed(2) ?? '-'})`).join(', ') || '-'} | ${r.scored.typesafeOnly.map((x) => `${x.id} [${x.role}] fit ${x.fit.toFixed(2)}`).join(', ') || '-'} |`);
+  if (!r.scored || (!r.scored.manifestPicksOnly.length && !r.scored.typesafeOnly.length)) continue;
+  md.push(`| ${r.arm} | ${r.s.subskillId} | ${r.o.text.replace(/\|/g, '/').slice(0, 70)} | ${r.scored.manifestPicksOnly.map((x) => `${x.id} (${x.rank ?? '>30'}, ${x.fit?.toFixed(2) ?? '-'})`).join(', ') || '-'} | ${r.scored.typesafeOnly.map((x) => `${x.id} [${x.role}] fit ${x.fit.toFixed(2)}`).join(', ') || '-'} |`);
 }
 
 md.push(``, `## Sample`, ``, `| # | subject | grade | subskill | description |`, `|---|---|---|---|---|`);
@@ -258,6 +258,6 @@ sample.forEach((s, i) => md.push(`| ${i + 1} | ${s.subject} | ${s.grade} | ${s.s
 mkdirSync(OUT, { recursive: true });
 const text = md.join('\n');
 writeFileSync(join(OUT, `bench-${stamp}.md`), text);
-writeFileSync(join(OUT, `bench-${stamp}.json`), JSON.stringify({ seed: SEED, arms: ARMS, k: K, sample, gemini, armSummary, perObjective: perObjective.map(({ s, o, ...rest }) => ({ subskillId: s.subskillId, objective: o.text, ...rest })) }, null, 2));
+writeFileSync(join(OUT, `bench-${stamp}.json`), JSON.stringify({ seed: SEED, arms: ARMS, k: K, sample, manifest, armSummary, perObjective: perObjective.map(({ s, o, ...rest }) => ({ subskillId: s.subskillId, objective: o.text, ...rest })) }, null, 2));
 console.log(text);
 console.log(`\nsaved ${join(OUT, `bench-${stamp}`)}.{md,json}`);

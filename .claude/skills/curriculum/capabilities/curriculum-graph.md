@@ -19,10 +19,10 @@ Two graph layers live here, with different jobs:
    labels, one graph per subject spanning grades (user ruling 10-11). Commands:
    `jev-estimate`, `jev-build`, `jev-validate`. See the next section.
 2. **Typed-edge graph (published)** — `prerequisite / builds_on / reinforces /
-   parallel / applies` edges authored by Gemini and humans, used by Pulse for
+   parallel / applies` edges authored by the model and humans, used by Pulse for
    discovery and session variety. Commands: `diagnose`, `pulse-sim`,
    `suggest`, `scoped-suggest`, `connect-skills`, `add-edge`, `compare`. For
-   prerequisite structure the Jev graph replaces the Gemini suggest path
+   prerequisite structure the Jev graph replaces the AI suggest path
    (Jev found 33/36 related literacy pairs vs 11/36 published); the soft
    builds_on/reinforces/parallel edges stay as the variety layer.
 
@@ -32,8 +32,8 @@ Two graph layers live here, with different jobs:
 - `/curriculum curriculum-graph jev-validate MATHEMATICS` — AUC against a hand-labelled sheet (makes the sheet if none)
 - `/curriculum curriculum-graph diagnose Mathematics` — full structural diagnosis + health score
 - `/curriculum curriculum-graph pulse-sim Mathematics` — simulate Pulse candidate pools across sessions
-- `/curriculum curriculum-graph suggest Mathematics` — generate Gemini-powered edge suggestions (bulk pipeline)
-- `/curriculum curriculum-graph scoped-suggest SKILL_ID1 SKILL_ID2` — lightweight scoped edge suggestions (1-2 Gemini calls, < 5s)
+- `/curriculum curriculum-graph suggest Mathematics` — generate the model-powered edge suggestions (bulk pipeline)
+- `/curriculum curriculum-graph scoped-suggest SKILL_ID1 SKILL_ID2` — lightweight scoped edge suggestions (1-2 AI calls, < 5s)
 - `/curriculum curriculum-graph connect-skills SOURCE_SKILL TARGET_SKILL` — pairwise subskill connections (including cross-grade)
 - `/curriculum curriculum-graph add-edge SOURCE TARGET [relationship]` — create a typed edge (with validation)
 - `/curriculum curriculum-graph compare Mathematics` — before/after impact comparison
@@ -58,8 +58,8 @@ Only edges with `is_prerequisite: true` enforce mastery gates. All types are tra
 **Key services:**
 - `curriculum-authoring-service/app/services/edge_manager.py` — `EdgeManager`: edge CRUD, validation (cycle check on prereq subgraph only), parallel edge auto-reversal
 - `curriculum-authoring-service/app/services/graph_analysis.py` — `GraphAnalysisEngine`: pure structural analysis (health metrics, anomalies, impact projection, validation)
-- `curriculum-authoring-service/app/services/suggestion_engine.py` — `SuggestionEngine`: Gemini-powered bulk pipeline (embeddings + LLM refinement)
-- `curriculum-authoring-service/app/services/scoped_suggestion_service.py` — `ScopedSuggestionService`: lightweight scoped suggestions (1-2 Gemini calls, inline authoring)
+- `curriculum-authoring-service/app/services/suggestion_engine.py` — `SuggestionEngine`: the model-powered bulk pipeline (embeddings + LLM refinement)
+- `curriculum-authoring-service/app/services/scoped_suggestion_service.py` — `ScopedSuggestionService`: lightweight scoped suggestions (1-2 AI calls, inline authoring)
 - `curriculum-authoring-service/app/services/graph_agent.py` — `CurriculumGraphAgentService`: orchestrator (health reports, suggestion workflow, event hooks)
 - `curriculum-authoring-service/app/api/agent.py` — Agent REST endpoints
 - `curriculum-authoring-service/app/api/edges.py` — Edge CRUD REST endpoints
@@ -162,8 +162,8 @@ science and social studies unvalidated.
 |---------|---------|
 | `diagnose` | Full structural analysis + health score via GraphAnalysisEngine |
 | `pulse-sim` | Simulate Pulse sessions and measure candidate diversity |
-| `suggest` | Generate Gemini-powered edge suggestions via bulk agent API |
-| `scoped-suggest` | Lightweight scoped suggestions (1-2 Gemini calls, < 5s) |
+| `suggest` | Generate the model-powered edge suggestions via bulk agent API |
+| `scoped-suggest` | Lightweight scoped suggestions (1-2 AI calls, < 5s) |
 | `connect-skills` | Pairwise subskill connections between two skills (cross-grade OK) |
 | `add-edge` | Create a typed edge via EdgeManager API |
 | `compare` | Before/after impact using agent's impact-preview |
@@ -346,9 +346,9 @@ Same format. Key difference: diversity cliff should be later with rich knowledge
 curl -s -X POST http://localhost:8001/api/agent/{subject_id}/suggest?max_suggestions=10
 ```
 
-This runs the full Gemini-powered pipeline:
+This runs the full the model-powered pipeline:
 1. Structural gap analysis (orphans, isolated units, dead ends)
-2. Semantic similarity via Gemini embeddings
+2. Semantic similarity via AI embeddings
 3. LLM refinement (pedagogical coherence, relationship typing)
 4. Impact simulation (BFS reach delta, health score delta)
 5. Validation (cycle check, redundancy)
@@ -411,7 +411,7 @@ curl -s http://localhost:8001/api/agent/{subject_id}/impact-preview
 
 ## Command: `scoped-suggest`
 
-Lightweight scoped edge suggestions — the primary inline authoring tool. Runs 1-2 Gemini calls against a narrow, author-defined scope instead of the bulk 5-phase pipeline.
+Lightweight scoped edge suggestions — the primary inline authoring tool. Runs 1-2 AI calls against a narrow, author-defined scope instead of the bulk 5-phase pipeline.
 
 **Syntax:** `/curriculum curriculum-graph scoped-suggest SKILL_ID1 [SKILL_ID2 ...] [--subject SUBJECT_ID]`
 
@@ -435,12 +435,12 @@ curl -s -X POST http://localhost:8001/api/ai/suggest-edges \
   }'
 ```
 
-Returns `ScopedSuggestionResponse` with suggestions and scope_summary (nodes analyzed, Gemini calls, elapsed_ms).
+Returns `ScopedSuggestionResponse` with suggestions and scope_summary (nodes analyzed, AI calls, elapsed_ms).
 
 ### Step 2: Present suggestions
 
 ```
-## Scoped Suggestions (2.8s, 1 Gemini call)
+## Scoped Suggestions (2.8s, 1 AI call)
 
 ### 1. OPS001-01-D → OPS002-01-A (builds_on, strength: 0.85)
    Confidence: 0.90
@@ -498,7 +498,7 @@ curl -s -X POST http://localhost:8001/api/ai/connect-skills \
 ### Step 2: Present connections
 
 ```
-## Skill Connections: OPS001-01 → OPS002-01 (3.1s, 1 Gemini call)
+## Skill Connections: OPS001-01 → OPS002-01 (3.1s, 1 AI call)
 
 Source: 6 subskills | Target: 5 subskills | Connections found: 4
 
@@ -668,7 +668,7 @@ Removed edges: 0
 | `curriculum-authoring-service/app/models/suggestions.py` | Suggestion, health report, anomaly models |
 | `curriculum-authoring-service/app/services/edge_manager.py` | Edge CRUD, validation, parallel auto-reversal |
 | `curriculum-authoring-service/app/services/graph_analysis.py` | `GraphAnalysisEngine` — pure structural analysis |
-| `curriculum-authoring-service/app/services/suggestion_engine.py` | `SuggestionEngine` — Gemini embeddings + LLM refinement (bulk) |
+| `curriculum-authoring-service/app/services/suggestion_engine.py` | `SuggestionEngine` — AI embeddings + LLM refinement (bulk) |
 | `curriculum-authoring-service/app/services/scoped_suggestion_service.py` | `ScopedSuggestionService` — lightweight scoped suggestions (inline authoring) |
 | `curriculum-authoring-service/app/models/scoped_suggestions.py` | Request/response models for scoped suggestions |
 | `curriculum-authoring-service/app/services/graph_agent.py` | `CurriculumGraphAgentService` — orchestrator + event hooks |

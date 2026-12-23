@@ -2,12 +2,13 @@
 // (`judgeWordBuild` with the exact request the surface sends: `letterJudgeRequest`, `only: 'real_word'`) in-process
 // through vite's module runner, so no dev server is needed.
 // Usage (from my-tutoring-app): node qa/open-build/syllable-clapper-2026-10-08/calibrate-syllables.mjs <tag> [<.env.local>]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
 const envFile = process.argv[3] ?? '.env.local';
-if (existsSync(envFile)) for (const key of ['GEMINI_API_KEY', 'TYPESAFE_API_KEY']) {
+if (existsSync(envFile)) for (const key of ['OPENAI_API_KEY', 'TYPESAFE_API_KEY']) {
   const m = readFileSync(envFile, 'utf8').match(new RegExp(`^${key}=(.*)$`, 'm'));
   if (m && !process.env[key]) process.env[key] = m[1].trim().replace(/^["']|["']$/g, '');
 }

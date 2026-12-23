@@ -1,7 +1,7 @@
 # Contract: transformation-lab
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C18) for the workspace and lever requirements only. A full `/primitive-contract transformation-lab` derivation (consumers per 8.G skill, tiers) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/TransformationLab.tsx` · **Workspace:** `transformationLabWorkspace.ts` · **Levers:** `transformationLabLevers.ts` · **Generator:** `service/math/gemini-transformation-lab.ts` · **Boss:** `transformationLab.card.ts` + `transformationLab.boss.ts` (adapter, journey and catalog wiring) · **Catalog:** `service/manifest/catalog/math.ts` (`transformation-lab`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/TransformationLab.tsx` · **Workspace:** `transformationLabWorkspace.ts` · **Levers:** `transformationLabLevers.ts` · **Generator:** `service/math/generate-transformation-lab.ts` · **Boss:** `transformationLab.card.ts` + `transformationLab.boss.ts` (adapter, journey and catalog wiring) · **Catalog:** `service/manifest/catalog/math.ts` (`transformation-lab`)
 
 ## Requirements
 

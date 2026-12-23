@@ -56,7 +56,7 @@ const DrawingCanvas = forwardRef<any, DrawingCanvasProps>(({
     combinedCanvas.width = canvas.width;
     combinedCanvas.height = canvas.height;
     
-    // Fill with white background first to ensure Gemini can see content clearly
+    // Fill with white background first to ensure the model can see content clearly
     combinedCtx.fillStyle = '#FFFFFF';
     combinedCtx.fillRect(0, 0, combinedCanvas.width, combinedCanvas.height);
     

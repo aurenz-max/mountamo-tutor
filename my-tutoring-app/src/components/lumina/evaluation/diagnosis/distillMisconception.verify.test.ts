@@ -6,14 +6,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
-vi.mock('../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+vi.mock('../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 const verify = vi.fn();
 vi.mock('../../service/typesafe/verify', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../service/typesafe/verify')>();
   return { ...actual, verify: (...args: unknown[]) => verify(...args) };
 });
 
-import { ai } from '../../service/geminiClient';
+import { ai } from '../../service/aiClient';
 import { distillMisconception } from './distillMisconception';
 
 const evidence = {

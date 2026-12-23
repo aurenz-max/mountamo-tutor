@@ -2,14 +2,15 @@
 // checking that nothing on screen states the answer before the child answers:
 // correspondenceMode is never 'live', and the instruction names no count and no
 // winning side. Pass --run. Does not submit student data.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const quiet = console.log; for (const m of ['log', 'warn', 'info', 'debug']) console[m] = () => {};
 const root = process.cwd();
@@ -21,7 +22,7 @@ const server = await vite.createServer({
 let failures = 0;
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComparisonBuilder } = await loader.import('/src/components/lumina/service/math/gemini-comparison-builder.ts');
+  const { generateComparisonBuilder } = await loader.import('/src/components/lumina/service/math/generate-comparison-builder.ts');
   const cases = [['K', 'easy'], ['K', 'medium'], ['1', 'easy'], ['1', 'hard']];
   for (const [grade, difficulty] of cases) {
     const data = await generateComparisonBuilder({

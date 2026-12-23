@@ -26,7 +26,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   const original = ai.models.generateContent.bind(ai.models);
   ai.models.generateContent = async args => {
     const planner = String(args.contents).startsWith('Select ONE');
@@ -46,7 +46,7 @@ try {
     void prior;
   }
   const { withGenerationRequest } = await loader.import('/src/components/lumina/service/generation/generationRequest.ts');
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   const item = JSON.parse(configJson);
   const result = await withGenerationRequest(authorization, () => generateComponentContent(item, item.topic, item.gradeLevel));
   process.stdout.write(JSON.stringify({ trace, adaptation: result?.data?.learningAdaptation ?? null,

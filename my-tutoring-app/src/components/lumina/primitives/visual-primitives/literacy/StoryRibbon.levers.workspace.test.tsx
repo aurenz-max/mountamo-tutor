@@ -12,7 +12,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
-import { STORY_RIBBON_FALLBACKS } from '../../../service/literacy/gemini-story-ribbon';
+import { STORY_RIBBON_FALLBACKS } from '../../../service/literacy/generate-story-ribbon';
 import type { StoryRibbonChallengeType } from './StoryRibbon';
 
 beforeEach(() => { installRuntimeTimers(); });

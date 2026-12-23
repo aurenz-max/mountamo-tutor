@@ -1,7 +1,7 @@
 /**
  * periodic-table-challenges — the judged-session DRAW for periodic-table.
  *
- * Deliberately NOT a Gemini generator (no `gemini-` prefix): all 118 elements
+ * Deliberately NOT an AI generator (no `generate-` prefix): all 118 elements
  * live in code with name, symbol, group, period and shells, so an LLM in this
  * path could only add hallucination risk to facts we already hold. The draw
  * picks WHICH elements; every answer key is computed by the script module's

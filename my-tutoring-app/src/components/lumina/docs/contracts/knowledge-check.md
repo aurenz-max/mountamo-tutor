@@ -4,8 +4,8 @@
   reports 2026-06-07 → 2026-07-14, Grade-1 census 2026-08-01, 15 saved Flash payloads 2026-09-29, git log to `9720f987`
 - **Component:** `primitives/KnowledgeCheck.tsx` plus
   `primitives/problem-primitives/*` · **Generator:**
-  `service/knowledge-check/gemini-knowledge-check.ts` +
-  `gemini-knowledge-check-orchestrator.ts` · **Oracle:**
+  `service/knowledge-check/generate-knowledge-check.ts` +
+  `generate-knowledge-check-orchestrator.ts` · **Oracle:**
   `service/qa/oracles/knowledge-check.ts` · **Catalog:**
   `service/manifest/catalog/assessment.ts:11`
 - **Status:** ACTIVE (C1 and C2 resolved by band/task gates; no open conflict)
@@ -186,7 +186,7 @@ manifest.
 - **Property:** a learner who has learned the topic can work the key out from the question, the inset/visual and the option pictures, and no other choice is as defensible. The Jev `solvable` review (`reviewKnowledgeCheck.ts`) blocks when `missing_information + several_answers >= 0.5`; `reviewAndRedraw` redraws once and drops a problem still blocking, keeping at least one problem per set. True/false is not judged (true statements scored as missing information).
 - **Demanded by:** every MCQ consumer; found on K measuring ("hands long", nothing drawn) and wheel-and-axle ("more muscle", load unstated) items, KC-3.
 - **Evidence:** `qa/eval-reports/knowledge-check-solvable-2026-10-17.md` (4/4 bad vs 8/8 good K cases, 33 saved MC <= 0.09). Known miss: tall-glass vs wide-bowl capacity (0.21).
-- **Probe:** `reviewKnowledgeCheck.test.ts`, `gemini-knowledge-check.review.test.ts`; rescore a K set's MC items with `solvable`.
+- **Probe:** `reviewKnowledgeCheck.test.ts`, `generate-knowledge-check.review.test.ts`; rescore a K set's MC items with `solvable`.
 
 ## Conflicts
 

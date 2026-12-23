@@ -1,8 +1,9 @@
+import { embed as embedTexts, embeddingModel } from './embed.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { hash } from './lesson-planner-pilot.mjs';
 
-export const embeddingModel = 'gemini-embedding-001';
+export { embeddingModel };
 const dimensions = 768;
 
 // A source-derived projection, not model-authored claims about component behavior.
@@ -45,11 +46,9 @@ export async function prepareSemanticDiscovery(input, ai, cacheDir) {
   const indexStart = performance.now();
   const cacheHit = existsSync(path);
   let vectors;
-  async function embed(contents, taskType) {
-    const response = await ai.models.embedContent({ model: embeddingModel, contents,
-      config: { taskType, outputDimensionality: dimensions, httpOptions: { timeout: 60000 } } });
-    const values = response.embeddings?.map(e => e.values);
-    if (values?.length !== contents.length || values.some(v => v?.length !== dimensions)) throw new Error('Unexpected embedding response shape');
+  async function embed(contents) {
+    const values = await embedTexts(contents, dimensions);
+    if (values.some(v => v?.length !== dimensions)) throw new Error('Unexpected embedding response shape');
     values.forEach(v => cosine(v, v));
     return values;
   }
@@ -59,14 +58,14 @@ export async function prepareSemanticDiscovery(input, ai, cacheDir) {
     vectors = saved.vectors;
   } else {
     vectors = [];
-    for (let i = 0; i < texts.length; i += 50) vectors.push(...await embed(texts.slice(i, i + 50), 'RETRIEVAL_DOCUMENT'));
+    for (let i = 0; i < texts.length; i += 50) vectors.push(...await embed(texts.slice(i, i + 50)));
     writeFileSync(path, JSON.stringify({ indexHash, model: embeddingModel, dimensions, cards, vectors }) + '\n');
   }
   const indexLatencyMs = Math.round(performance.now() - indexStart);
   const queryStart = performance.now();
   const query = input.objective?.text ?? input.topic;
   if (!query?.trim()) throw new Error('Discovery requires a topic or objective');
-  const [queryVector] = await embed([query], 'RETRIEVAL_QUERY');
+  const [queryVector] = await embed([query]);
   const queryLatencyMs = Math.round(performance.now() - queryStart);
   const rankStart = performance.now();
   const ranked = semanticRanking(cards, vectors, queryVector);

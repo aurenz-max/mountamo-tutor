@@ -1,6 +1,6 @@
 /**
  * Ecosystem diorama, the living world: weather records, seasons, plants and animals. Pure (no three.js). Code
- * owns every record, every plant's needs and every animal's winter place; Gemini writes words only.
+ * owns every record, every plant's needs and every animal's winter place; the model writes words only.
  *
  * - Weather: each school day has one picture weather (sunny, cloudy, rainy, snowy, windy). A month of 20 school days
  *   is drawn for a season so the season's weather is clearly the most common (winter snowy, spring rainy, summer

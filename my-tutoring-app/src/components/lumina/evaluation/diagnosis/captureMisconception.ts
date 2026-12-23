@@ -9,7 +9,7 @@
  *
  * Pipeline per failure:
  *   gate (failed + evidence tier A/B + once per subskill+session)
- *     → /api/lumina `distillMisconception` (real Gemini flash, server-side)
+ *     → /api/lumina `distillMisconception` (real the model, server-side)
  *     → generative diagnosis → POST /api/student-profile/misconceptions
  *     → abstain → nothing (abstain is success)
  *

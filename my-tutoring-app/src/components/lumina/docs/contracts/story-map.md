@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (workspace W1 binding, batch C13; no earlier contract)
 - **Component:** `primitives/visual-primitives/literacy/StoryMap.tsx` · **Domain:** `literacy/storyMapWorkspace.ts` ·
   **Boss:** `literacy/storyMap.card.ts` + `literacy/storyMap.boss.ts` (levers `literacy/storyMapLevers.ts`) ·
-  **Generator:** `service/literacy/gemini-story-map.ts` · **Catalog:** `service/manifest/catalog/literacy.ts`
+  **Generator:** `service/literacy/generate-story-map.ts` · **Catalog:** `service/manifest/catalog/literacy.ts`
 - **Modes:** `bme` · `story_mountain` · `plot_diagram` · `heros_journey`; one generated story each, mapped in phases.
 
 ## Requirements

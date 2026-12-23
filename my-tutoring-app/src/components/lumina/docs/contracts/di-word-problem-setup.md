@@ -1,7 +1,7 @@
 # Contract: di-word-problem-setup
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-09-07 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiWordProblemSetup.tsx` (own `useWorkspaceRunner`, not the DI stage) · **Domain:** `diWordProblemPlan.ts`, `diWordProblemScript.ts`, `diWordProblemWorkspace.ts`, `diWordProblemLevers.ts` · **Generator:** `service/direct-instruction/gemini-di-word-problem-setup.ts` · **Catalog:** `service/manifest/catalog/di.ts`
+- **Component:** `primitives/visual-primitives/direct-instruction/DiWordProblemSetup.tsx` (own `useWorkspaceRunner`, not the DI stage) · **Domain:** `diWordProblemPlan.ts`, `diWordProblemScript.ts`, `diWordProblemWorkspace.ts`, `diWordProblemLevers.ts` · **Generator:** `service/direct-instruction/generate-di-word-problem-setup.ts` · **Catalog:** `service/manifest/catalog/di.ts`
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

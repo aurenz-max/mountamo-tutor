@@ -1,6 +1,6 @@
 # app/services/tool_config.py
 """
-Centralized tool configuration for Gemini service.
+Centralized tool configuration for AI service.
 This module provides tool configurations without circular imports.
 """
 
@@ -111,7 +111,7 @@ def get_tool_config_for_unit(unit_id: Optional[str], session_id: Optional[str] =
         session_id: Optional session ID for logging purposes
     
     Returns:
-        A dictionary containing the tool configuration for Gemini
+        A dictionary containing the tool configuration for the model
     """
     # For counting units, include visual tools
     if unit_id == 'COUNT001':

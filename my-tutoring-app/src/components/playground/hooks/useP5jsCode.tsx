@@ -153,7 +153,7 @@ export function useP5jsCode(initialCode: string) {
                     }),
                     '*'
                   );
-                  document.body.innerHTML = '<pre class="console">Error: ' + error.message + '\\n\\nCheck the browser console for details or ask Gemini to fix it.</pre>';
+                  document.body.innerHTML = '<pre class="console">Error: ' + error.message + '\\n\\nCheck the browser console for details or ask the model to fix it.</pre>';
               }
           </script>
       </body>

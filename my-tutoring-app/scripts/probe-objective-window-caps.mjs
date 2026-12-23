@@ -3,19 +3,20 @@
 // Run from my-tutoring-app.
 //
 // Both P1s are the same defect: a Kindergarten cap silently rewrote the lesson the
-// objective asked for. This drives the LIVE generators (real Gemini) on the exact
+// objective asked for. This drives the LIVE generators (real the model) on the exact
 // objective wording that produced each finding, plus a no-window control, and
 // asserts the raise happens AND the no-window path is unchanged.
 //
 //   node scripts/probe-objective-window-caps.mjs [out.json] [--draws=2]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const args = process.argv.slice(2);
 const output = resolve(root, args.find((a) => a.endsWith('.json') && !a.startsWith('--'))
@@ -45,9 +46,9 @@ const askedPositions = (ch) => {
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateOrdinalLine } = await runner.import(`${base}service/math/gemini-ordinal-line.ts`);
-  const { generateAdditionSubtractionScene } = await runner.import(`${base}service/math/gemini-addition-subtraction-scene.ts`);
-  const { generateStrategyPicker } = await runner.import(`${base}service/math/gemini-strategy-picker.ts`);
+  const { generateOrdinalLine } = await runner.import(`${base}service/math/generate-ordinal-line.ts`);
+  const { generateAdditionSubtractionScene } = await runner.import(`${base}service/math/generate-addition-subtraction-scene.ts`);
+  const { generateStrategyPicker } = await runner.import(`${base}service/math/generate-strategy-picker.ts`);
 
   const CASES = [
     {

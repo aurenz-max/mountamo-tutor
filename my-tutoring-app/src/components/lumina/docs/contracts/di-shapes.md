@@ -1,7 +1,7 @@
 # Contract: di-shapes
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-08-07 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiShapes.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diShapesWorkspace.ts`, `diShapesLevers.ts`, `diShapesMenu.ts`, `diShapesGeometry.ts`, `diShapesScript.ts` · **Generator:** `service/direct-instruction/gemini-di-shapes.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-shapes'`)
+- **Component:** `primitives/visual-primitives/direct-instruction/DiShapes.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diShapesWorkspace.ts`, `diShapesLevers.ts`, `diShapesMenu.ts`, `diShapesGeometry.ts`, `diShapesScript.ts` · **Generator:** `service/direct-instruction/generate-di-shapes.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-shapes'`)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)
@@ -27,7 +27,7 @@
 
 ### R3 — Tier shapes the drawing, not the mode · OBSERVED
 - **Property:** exemplar, rotation band and scale move with the tier; the answer and the mode never do.
-- **Probe:** `gemini-di-shapes.test.ts`.
+- **Probe:** `generate-di-shapes.test.ts`.
 
 ### R4 — DI's model is a different shape · OBSERVED (user ruling 2026-10-02)
 - **Property:** `model_shape` / `model_object` / `model_count` show a DIFFERENT item of the mode, solved. `shapeLeaks` holds false: never the item's shape, its look-alike either way round (`NEAR_SHAPE`), or a shape sharing an accepted name (rhombus/diamond). Never a shape (or object) of a session item still to come. A counting model's count is more than one from the item's and is no count a later item asks; the model is never counted aloud and no shape is named on a counting item.

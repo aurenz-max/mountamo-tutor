@@ -1,22 +1,22 @@
 /**
  * Direct Instruction Generators — self-registering module for the DI primitive
- * family (live-judged spoken call-response over Gemini Live).
+ * family (live-judged spoken call-response over Live voice).
  *
  * Import this file for side-effects to register the generators.
  * Usage: import './registry/generators/diGenerators';
  */
 
 import { registerContextGenerator } from '../contentRegistry';
-import { generateDiLetterSounds } from '../../direct-instruction/gemini-di-letter-sounds';
-import { generateDiWordReading } from '../../direct-instruction/gemini-di-word-reading';
-import { generateDiMathFacts } from '../../direct-instruction/gemini-di-math-facts';
-import { generateDiShapes } from '../../direct-instruction/gemini-di-shapes';
-import { generateDiSentenceReading } from '../../direct-instruction/gemini-di-sentence-reading';
-import { generateDiSpokenPractice } from '../../direct-instruction/gemini-di-spoken-practice';
-import { generateDiDiceRoll } from '../../direct-instruction/gemini-di-dice-roll';
-import { generateDiWorkedProcedure } from '../../direct-instruction/gemini-di-worked-procedure';
-import { generateDiDeduction } from '../../direct-instruction/gemini-di-deduction';
-import { generateDiWordProblemSetup } from '../../direct-instruction/gemini-di-word-problem-setup';
+import { generateDiLetterSounds } from '../../direct-instruction/generate-di-letter-sounds';
+import { generateDiWordReading } from '../../direct-instruction/generate-di-word-reading';
+import { generateDiMathFacts } from '../../direct-instruction/generate-di-math-facts';
+import { generateDiShapes } from '../../direct-instruction/generate-di-shapes';
+import { generateDiSentenceReading } from '../../direct-instruction/generate-di-sentence-reading';
+import { generateDiSpokenPractice } from '../../direct-instruction/generate-di-spoken-practice';
+import { generateDiDiceRoll } from '../../direct-instruction/generate-di-dice-roll';
+import { generateDiWorkedProcedure } from '../../direct-instruction/generate-di-worked-procedure';
+import { generateDiDeduction } from '../../direct-instruction/generate-di-deduction';
+import { generateDiWordProblemSetup } from '../../direct-instruction/generate-di-word-problem-setup';
 
 // di-letter-sounds — continuous letter sounds, menu-scoped to the objective.
 registerContextGenerator('di-letter-sounds', async (ctx) => ({
@@ -90,7 +90,7 @@ registerContextGenerator('di-sentence-reading', async (ctx) => ({
   }),
 }));
 
-// di-spoken-practice — the content-generic pack: Gemini writes the items AND
+// di-spoken-practice — the content-generic pack: the model writes the items AND
 // their per-skill judging clauses, code holds the gates (benched response
 // class, answer-leak scan, code-computed counting answers).
 registerContextGenerator('di-spoken-practice', async (ctx) => ({
@@ -104,7 +104,7 @@ registerContextGenerator('di-spoken-practice', async (ctx) => ({
   }),
 }));
 
-// di-dice-roll -- code-owned six-sided die values and spoken answers; Gemini
+// di-dice-roll -- code-owned six-sided die values and spoken answers; the model
 // writes only answer-free session chrome.
 registerContextGenerator('di-dice-roll', async (ctx) => ({
   type: 'di-dice-roll',
@@ -119,7 +119,7 @@ registerContextGenerator('di-dice-roll', async (ctx) => ({
 }));
 
 // di-worked-procedure -- talk-through subtraction, the first "DI for Older
-// Learners" pack. The step chain is planned in code; Gemini writes only the
+// Learners" pack. The step chain is planned in code; the model writes only the
 // answer-free wrapper and a number-range hint. The canonical grade rides
 // explicitly (the generator never parses grade out of the prose context).
 registerContextGenerator('di-worked-procedure', async (ctx) => ({
@@ -136,7 +136,7 @@ registerContextGenerator('di-worked-procedure', async (ctx) => ({
 }));
 
 // di-deduction -- a rule and a case, the second "DI for Older Learners" pack.
-// Gemini emits the scope (a category, a property, entity lists); code builds
+// The model emits the scope (a category, a property, entity lists); code builds
 // every case, ask and answer, and a separate review call gates truth.
 registerContextGenerator('di-deduction', async (ctx) => ({
   type: 'di-deduction',
@@ -153,7 +153,7 @@ registerContextGenerator('di-deduction', async (ctx) => ({
 
 // di-word-problem-setup -- name the problem, build the family, the third "DI
 // for Older Learners" pack and the family's first hands+voice math pack. Code
-// owns every story, number, family and answer; Gemini supplies only the
+// owns every story, number, family and answer; the model supplies only the
 // themes (names, a noun, a verb pair) and the answer-free wrapper.
 registerContextGenerator('di-word-problem-setup', async (ctx) => ({
   type: 'di-word-problem-setup',

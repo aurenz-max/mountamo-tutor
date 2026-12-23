@@ -1,7 +1,7 @@
 # Contract: annotated-example
 
 - **Derived:** 2026-08-04 · evidence window: Grade-1 reader-fit census (2026-08-01), eval report (2026-04-24), service pipeline, catalog, and both orchestrator consumers
-- **Component:** `primitives/AnnotatedExample.tsx` · **Generator:** `service/annotated-example/gemini-annotated-example.ts` · **Problem author:** `service/annotated-example/orchestrator.ts` · **Catalog:** `service/manifest/catalog/core.ts`
+- **Component:** `primitives/AnnotatedExample.tsx` · **Generator:** `service/annotated-example/generate-annotated-example.ts` · **Problem author:** `service/annotated-example/orchestrator.ts` · **Catalog:** `service/manifest/catalog/core.ts`
 - **Status:** COMPATIBLE WITH A CONSTRAINT-PRESENCE FORK (reader-fit 14j)
 
 This contract was derived before editing the 14j problem-authoring boundary. The
@@ -17,7 +17,7 @@ gate was performed directly from source and saved QA evidence.
 | Grade-1 `NBT001-01-a` counting control | `qa/topic-traces/g1-count-forward-to-120-2026-08-01.md` | Preserve the exact `108, 109, ?, 111` example. |
 | Generic annotated examples | catalog + `qa/eval-reports/annotated-example-2026-04-24.md` | When no concrete scenario is supplied, the orchestrator may author a representative problem. |
 | Upper-grade algebra/calculus | `qa/eval-reports/annotated-example-2026-04-24.md` | Multiplication, algebra, graphing, case splits, and calculus remain legal when the objective requires them. |
-| `practice-problem` sibling | `service/math/gemini-practice-problem.ts` | Existing generic `context` steering and orchestrator output remain source-compatible unless structured constraints are deliberately supplied. |
+| `practice-problem` sibling | `service/math/generate-practice-problem.ts` | Existing generic `context` steering and orchestrator output remain source-compatible unless structured constraints are deliberately supplied. |
 | Advanced inset authoring | `service/annotated-example/inset-helpers.ts` | Inset selection and per-type payload authoring remain unchanged and coherent with the accepted problem statement. |
 
 ## Requirements

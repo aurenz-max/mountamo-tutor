@@ -54,12 +54,12 @@ tier and explicit anchors — never the meaning of an observation.
 | Piece | File |
 |---|---|
 | Shared planner (prompt, validation, abstention) | `service/generation/planLearningAdaptation.ts` |
-| Catalog-declared delivery, one generic branch | `service/generation/learningObservationServer.ts`, called from `service/geminiService.ts` |
+| Catalog-declared delivery, one generic branch | `service/generation/learningObservationServer.ts`, called from `service/lessonService.ts` |
 | Evidence contract and failure gate | `evaluation/diagnosis/types.ts` (`DiagnosisEvidence`, `isDiagnosableFailure`) |
 | Capture relay to the store | `evaluation/diagnosis/captureMisconception.ts` |
 | Named misconceptions per subskill (the distiller picks an id or none) | `service/misconceptions/` (`registry.ts`, `scopes/`), probe `scripts/misconception-registry-probe.mjs` |
 | Store and delivery limits | `backend/app/services/learning_observations.py` |
-| Worked consumer to copy | `service/math/areaModelRemediation.ts`, `primitives/visual-primitives/math/areaModelEvidence.ts`, `service/math/gemini-area-model.ts` |
+| Worked consumer to copy | `service/math/areaModelRemediation.ts`, `primitives/visual-primitives/math/areaModelEvidence.ts`, `service/math/generate-area-model.ts` |
 | Identity and resolution policy | `docs/PRD_MISCONCEPTION_LOOP.md` |
 | Current status and residual work | `my-tutoring-app/qa/di/BACKLOG.md` item 18, `WORKSTREAMS.md` |
 
@@ -229,7 +229,7 @@ that look like a capability failure.
 | File | Must show |
 |---|---|
 | `<id>Remediation.test.ts` | gates per mode/grade; compiled recheck positives and negatives; selector keeps count, ids, flags, uniqueness; capacity miss returns the baseline |
-| `gemini-<id>.adaptation.test.ts` | seeded baseline without the contrast gains it; **fails with the selector removed (check it)**; abstain and unknown move leave a byte-identical baseline; no planner call without observations or when ineligible; private text absent from wrapper and output; oracle clean |
+| `generate-<id>.adaptation.test.ts` | seeded baseline without the contrast gains it; **fails with the selector removed (check it)**; abstain and unknown move leave a byte-identical baseline; no planner call without observations or when ineligible; private text absent from wrapper and output; oracle clean |
 | `<Component>.capture.test.tsx` | mounted: wrong first responses recorded factually, submitted outcome unchanged, gate fires; all-correct attaches no evidence |
 | `<id>Evidence.test.ts` | non-judged builders: phase cap and ordering. Judged packs: the `evidenceSummary` text per kind; cap and ordering are the runner's (`hooks/judgedRunEvidence.test.ts`) |
 | `service/generation/<id>ObservationServer.test.ts` | real registry path with a packet from `learningObservationPacket.fixtures.ts` (`signedObservation`): the delivered id reaches the planner, private text stays out, ineligible tasks and requests without a packet never plan, abstention claims no origin |
@@ -248,7 +248,7 @@ login → capture → signed packet → generation for the shared path and runs 
 when shared capture, store, packet or delivery code changes.
 
 - **Generate through the registry, not the eval-test URL.** Through the Vite
-  module runner, import `service/geminiService.ts` (registers every generator and
+  module runner, import `service/lessonService.ts` (registers every generator and
   exports `normalizeGradeLevel`) and `service/registry/contentRegistry.ts`, then call
   `getGenerator(id)(item, topic, gradeContext, normalizeGradeLevel(gradeLevel))`
   with `config.learningObservations` set — what the consumer branch passes after

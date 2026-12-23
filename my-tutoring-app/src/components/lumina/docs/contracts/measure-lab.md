@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (W1 workspace binding; no earlier contract)
 - **Component:** `primitives/visual-primitives/math/MeasureLab.tsx` · **Boss:** `measureLab.card.ts` +
   `measureLab.boss.ts` (bespoke) · **Domain:** `measureLabWorkspace.ts` · **Levers:** `measureLabLevers.ts` ·
-  **Generator:** `service/math/gemini-measure-lab.ts` · **Oracle:** `service/qa/oracles/measure-lab.ts` ·
+  **Generator:** `service/math/generate-measure-lab.ts` · **Oracle:** `service/qa/oracles/measure-lab.ts` ·
   **Catalog:** `service/manifest/catalog/math.ts` (`measure-lab`)
 - **Modes:** `fill_level` · `balance_predict` · `capacity_predict` · `pour_count` · `order_capacity` (K.MD.A.1, K.MD.A.2, MEAS001-08)
 

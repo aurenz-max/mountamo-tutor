@@ -2,7 +2,7 @@
 
 - **Component:** `primitives/visual-primitives/math/TimeSequencer.tsx` ·
   **Domain:** `primitives/visual-primitives/math/timeSequencerWorkspace.ts` ·
-  **Generator:** `service/math/gemini-time-sequencer.ts` ·
+  **Generator:** `service/math/generate-time-sequencer.ts` ·
   **Card / boss:** `timeSequencer.card.ts` · `timeSequencer.boss.ts` (spoken preset; the adapter is `bossAdapter`) ·
   **Catalog:** `service/manifest/catalog/math.ts` (`id: 'time-sequencer'`)
 - **Status:** ACTIVE. Seeded 2026-10-09 by the W1 workspace binding; not a full `/primitive-contract` derivation.
@@ -58,7 +58,7 @@
   choice draws its own sky strip with the sun or moon at that part of the day (`PERIOD_DISPLAY.sun`); the activity card
   draws none, and no label, instruction or hint may name a part of the day.
 - **Demanded by:** K TIME001-01-A (`qa/curriculum-coverage/math-k/REPORT.md`, Repairs).
-- **Probe:** `service/math/gemini-time-sequencer.keys.test.ts`; payload `time-sequencer.time-of-day-evening.json`.
+- **Probe:** `service/math/generate-time-sequencer.keys.test.ts`; payload `time-sequencer.time-of-day-evening.json`.
 
 ### R6 — duration-order's key is the minutes, checked twice · OBSERVED 2026-11-11
 - **Property:** three activities ordered shortest to longest (MEAS001-07-C). The model gives each activity's minutes and
@@ -66,14 +66,14 @@
   missing, not each at least `DURATION_GAP` (3) times the one before, or disagree with the stated order, or whose label
   prints a duration. The boss refuses an order that does not rise in minutes. Minutes are never drawn or published; no
   sky strip or clock time is drawn on its cards. Tap-only board, no key to the tutor.
-- **Probe:** `gemini-time-sequencer.keys.test.ts`, `timeSequencerLevers.test.ts`; payload `time-sequencer.duration-order.json`.
+- **Probe:** `generate-time-sequencer.keys.test.ts`, `timeSequencerLevers.test.ts`; payload `time-sequencer.duration-order.json`.
 
 ### R7 — missing-middle is built from a five-step routine · OBSERVED 2026-11-11
 - **Property:** the first and last cards are steps 2 and 4 of a routine the model writes in order; the key is step 3 and
   the other two choices are steps 1 and 5, recorded as before the first card and after the last (`optionPlaces`, misses
   `before_first` / `after_last`). The empty middle place looks the same whatever the answer; instruction is code copy.
   A SAY_OR_SHOW item, keyed like before-after (`timeKey`).
-- **Probe:** `gemini-time-sequencer.keys.test.ts`, `TimeSequencer.spoken.workspace.test.tsx`; payload `time-sequencer.missing-middle.json`.
+- **Probe:** `generate-time-sequencer.keys.test.ts`, `TimeSequencer.spoken.workspace.test.tsx`; payload `time-sequencer.missing-middle.json`.
 
 ## Changelog
 

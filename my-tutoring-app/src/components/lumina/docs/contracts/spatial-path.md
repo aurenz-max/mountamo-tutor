@@ -2,7 +2,7 @@
 
 - **Born:** 2026-09-09
 - **Component:** `primitives/visual-primitives/math/SpatialPath.tsx`
-- **Generator:** `service/math/gemini-spatial-path.ts`
+- **Generator:** `service/math/generate-spatial-path.ts`
 - **Catalog:** `service/manifest/catalog/literacy.ts`
 - **Status:** ACTIVE — L1 `choose_route` (one eval mode, beta 2.5), boss (tap preset + commit) + lever set (2026-10-20)
 

@@ -56,8 +56,8 @@ describe('the dialogue observer on OpenAI', () => {
     expect(decideDialogue(spoken({ confirming: true }), credited(.95), 1)).toMatchObject({ accepted: true, verdict: 'correct' });
   });
 
-  it('asks its own questions of the reasoning model only when learner calls run on OpenAI at home', async () => {
-    vi.stubEnv('LUMINA_LEARNER_AI', 'openai'); vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
+  it('asks its own questions of the reasoning model at home', async () => {
+    vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
     answerWith(written({}));
     await withDataScope('learner', () => runObservation(assignmentOutcomeKind, spoken()));
     expect(sent[0].body.text.format.schema.required).toEqual(['verdict', 'feedback', 'transition', 'support']);
@@ -106,7 +106,7 @@ describe('one letter sound on OpenAI', () => {
     ['another sound, just over the gate', 'sound_t', .55, { accepted: false, miss: null }],
     ['an unsure pick', 'sound_t', .4, { accepted: false, miss: null }],
   ])('on an n item, %s', async (_n, pick, p, want) => {
-    vi.stubEnv('LUMINA_LEARNER_AI', 'openai'); vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
+    vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
     answerWith(picks(pick, p));
     expect(await withDataScope('learner', () => observeSpokenHear(letterItem('n')))).toMatchObject(want);
   });

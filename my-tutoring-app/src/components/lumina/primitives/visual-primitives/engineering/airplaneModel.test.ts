@@ -4,7 +4,7 @@ import {
   flightMiss, flyTrip, pickFlightNumbers, selectParts, tanksNeeded, tapFeedback,
 } from './airplaneModel';
 import { airplaneScene } from './airplaneWorkspace';
-import { cleanAirline, cleanFocus, cleanTrips, framingNamesPart } from '../../../service/engineering/gemini-airplane-diorama';
+import { cleanAirline, cleanFocus, cleanTrips, framingNamesPart } from '../../../service/engineering/generate-airplane-diorama';
 
 describe('airplane diorama model', () => {
   it('a job ask never names its part (or any part); a name ask does', () => {

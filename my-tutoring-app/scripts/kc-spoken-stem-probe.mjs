@@ -1,14 +1,15 @@
 // KC-UB (handoff 28): real orchestrated generations -> the judged build gate.
 // Records, per set, whether the teaching workspace can carry it, each stem's
 // word count, and every redraw the generator made.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const logs = [];
 const realLog = console.log.bind(console);
@@ -34,7 +35,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 const rows = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateKnowledgeCheck } = await loader.import('/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts');
+  const { generateKnowledgeCheck } = await loader.import('/src/components/lumina/service/knowledge-check/generate-knowledge-check.ts');
   const script = await loader.import('/src/components/lumina/primitives/knowledgeCheckScript.ts');
   for (const [subject, topic, mode, grade, band] of CELLS) {
     const before = logs.length;

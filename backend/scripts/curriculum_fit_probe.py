@@ -2,7 +2,7 @@
 Curriculum-Fit Probe — does a Lumina primitive have a curriculum home?
 
 Drives the REAL CurriculumRetrievalMatcher (live Firestore curriculum + live
-Gemini embeddings) — the same scoped-retrieval path /api/problems/submit uses —
+AI embeddings) — the same scoped-retrieval path /api/problems/submit uses —
 for one primitive across one or more grades, and prints the top-k curriculum
 match per grade plus a verdict. This is the engine behind the /curriculum-fit
 skill; the skill interprets the output and writes the report.

@@ -1,7 +1,7 @@
 # Contract: rhyme-studio
 
 - **Derived:** 2026-09-28 · evidence window: eval-report 2026-03-15 + reader-fit PRE 2026-07-15 (live `--lesson` 3/3 ×2) + DI bench `open_set_word` 2026-08-19 + live DI reports 2026-08-19 + workspace rollout C1 2026-09-24 + w1 payloads 2026-09-24/26 + git to 2026-03
-- **Component:** `primitives/visual-primitives/literacy/RhymeStudio.tsx` (workspace only, `withWorkspaceOnly`) · **Boss (2026-10-20):** `rhymeStudio.card.ts` (modes, misses, words) + `rhymeStudio.boss.ts` (spoken preset) + `rhymeStudioDomain.ts` (items, ask, spoken key, misses, scene, hear request, content gate, harness) + `rhymeStudioLevers.ts` (one lever set) · **pair_build:** shared `RhymePairSurface.tsx` (`boss` prop) + `rhymePairBuild.ts` · **Generator:** `service/literacy/gemini-rhyme-studio.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(rhymeStudioCard)`) · **Live adapter:** `bossAdapter(rhymeStudioBoss)` · **Journey:** `bossJourney(rhymeStudioBoss)`
+- **Component:** `primitives/visual-primitives/literacy/RhymeStudio.tsx` (workspace only, `withWorkspaceOnly`) · **Boss (2026-10-20):** `rhymeStudio.card.ts` (modes, misses, words) + `rhymeStudio.boss.ts` (spoken preset) + `rhymeStudioDomain.ts` (items, ask, spoken key, misses, scene, hear request, content gate, harness) + `rhymeStudioLevers.ts` (one lever set) · **pair_build:** shared `RhymePairSurface.tsx` (`boss` prop) + `rhymePairBuild.ts` · **Generator:** `service/literacy/generate-rhyme-studio.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(rhymeStudioCard)`) · **Live adapter:** `bossAdapter(rhymeStudioBoss)` · **Journey:** `bossJourney(rhymeStudioBoss)`
 - **Status:** ACTIVE (one open conflict on the easy tier, C1)
 
 Derived as step 1 of handoff 22 L2 (`qa/live-runtime-handoffs/22-literacy-levers.md:57`), before in-item
@@ -16,8 +16,8 @@ and [4] not attempted (as for the L1 contracts, same day).
 | K PRE band (pre-reader), READY (RF-1..RF-3) | reader-fit [2] | `qa/EVAL_TRACKER.md:708-710` | 2026-07-15 |
 | Free rhyme generation ("tell me a word that rhymes with cat"), production + collection | catalog constraints + DI bench [2] | `qa/di-bench/run-2026-08-19-open-set-word.md`; `c3b30098` | 2026-08-19 |
 | Shared teaching workspace (tutor/JEV, rollout C1; boss framework 2026-10-20) + live journey harness | live [2] + code | `qa/tutor-reports/workspace-rollout-C1-2026-09-24.md`; `bossJourney(rhymeStudioBoss)` | 2026-10-20 |
-| Misconception loop (`contrast_rime` / `diagnostic_option` / `constrained_production`) | code [5] | `gemini-rhyme-studio.ts:18,522,583` | 2026-07 |
-| Support tiers (easy / medium / hard) | code [5] | `gemini-rhyme-studio.ts:225-305`; `423c58f5` | 2026-08 |
+| Misconception loop (`contrast_rime` / `diagnostic_option` / `constrained_production`) | code [5] | `generate-rhyme-studio.ts:18,522,583` | 2026-07 |
+| Support tiers (easy / medium / hard) | code [5] | `generate-rhyme-studio.ts:225-305`; `423c58f5` | 2026-08 |
 | Pip shared surface (runner-published since 2026-10-20: `<PipDock />` + `<PipWorkspace>`) | code [5] | `pip/WorkspacePip.surface.test.tsx` | 2026-10-20 |
 | Learner interests theming | code [5] | `704fa9cc` | 2026-09 |
 
@@ -44,25 +44,25 @@ and [4] not attempted (as for the L1 contracts, same day).
 ### R4 — Pre-reader picture surface · OBSERVED
 - **Property:** at K every word the learner must tell apart (target, comparison, every option) carries a depicting emoji from the curated `K_RHYME_FAMILIES` menu, attached in code (never asked of the model); the picture is primary and the word a caption; no rime colouring, no prose image caption, no adult chrome. `tutorNamesOptions` and `showWordImage` are forced true at K.
 - **Demanded by:** K PRE band (RF-2, RF-3).
-- **Evidence:** `gemini-rhyme-studio.ts:40-78,680-690,300-302`; `RhymeStudio.tsx:318-340`; `RhymeStudio.reader-fit.test.tsx`.
-- **Probe:** `npm test -- RhymeStudio.reader-fit gemini-rhyme-studio`.
+- **Evidence:** `generate-rhyme-studio.ts:40-78,680-690,300-302`; `RhymeStudio.tsx:318-340`; `RhymeStudio.reader-fit.test.tsx`.
+- **Probe:** `npm test -- RhymeStudio.reader-fit generate-rhyme-studio`.
 
 ### R5 — Recognition content integrity · OBSERVED
 - **Property:** recognition pairs never use irregular-spelling words (`IRREGULAR_RHYME_WORDS`); `doesRhyme` is trusted from the model, not recomputed from spelling (RS-3 removed suffix validators that flipped "eight"/"gate"). Identification carries one onset-sharing distractor (cat → cap).
 - **Demanded by:** eval-test 2026-03-15 (RS-1..RS-5).
-- **Evidence:** `qa/EVAL_TRACKER.md:977-987`; `gemini-rhyme-studio.ts:28-37,529,714`.
+- **Evidence:** `qa/EVAL_TRACKER.md:977-987`; `generate-rhyme-studio.ts:28-37,529,714`.
 - **Probe:** eval-test `componentId=rhyme-studio&evalMode=recognition` → no irregular word in any pair.
 
 ### R6 — Sentinel-safe words · OBSERVED
 - **Property:** no generated word that could open a verdict sentence ("yes", "my", "turn") reaches a choice or a spoken line (`isSentinelSafeWord`).
 - **Demanded by:** DI port 8 (a hardcoded pool once held "yes").
-- **Evidence:** `rhymeModels.ts` (`isSentinelSafeWord`, moved from the deleted script module 2026-10-20); `rhymeStudioDomain.ts` (`itemFromChallenge` filters choices); `gemini-rhyme-studio.ts`, `rhymeSpaces.ts` (pools).
-- **Probe:** `npm test -- rhymeSpaces gemini-rhyme-studio`.
+- **Evidence:** `rhymeModels.ts` (`isSentinelSafeWord`, moved from the deleted script module 2026-10-20); `rhymeStudioDomain.ts` (`itemFromChallenge` filters choices); `generate-rhyme-studio.ts`, `rhymeSpaces.ts` (pools).
+- **Probe:** `npm test -- rhymeSpaces generate-rhyme-studio`.
 
 ### R7 — Support tier invariants · OBSERVED
 - **Property:** on the model path the tier never changes words, families or the correct choice (on the word-space path, R10, it picks the words; families stay the target's own ending and the key stays computed). easy: rime highlight on the target card and the prose image caption; medium: neither; hard: the tutor also may not read the choices (`namesChoices` false, readers only). At K the picture and the read-aloud are forced on.
 - **Demanded by:** support-tier campaign; K PRE band.
-- **Evidence:** `gemini-rhyme-studio.ts:225-305`; `RhymeStudio.tsx` (`showRhymeFamilyHighlight`, `showWordImage`); `rhymeStudioDomain.ts` (`rhymeScene` `namingChoices`).
+- **Evidence:** `generate-rhyme-studio.ts:225-305`; `RhymeStudio.tsx` (`showRhymeFamilyHighlight`, `showWordImage`); `rhymeStudioDomain.ts` (`rhymeScene` `namingChoices`).
 - **Probe:** eval-test `evalMode=identification&difficulty=easy|hard&grade=1` → scaffold fields stamped, words unchanged.
 
 ### R8 — One workspace path and one evaluation · OBSERVED

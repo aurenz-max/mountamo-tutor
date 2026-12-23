@@ -1,11 +1,11 @@
 /**
  * Client-safe types for the AnnotatedExample judge.
  *
- * `judge.ts` itself transitively imports `server-only` (via `geminiClient`),
+ * `judge.ts` itself transitively imports `server-only` (via `aiClient`),
  * so client components can't import from it directly. This module re-exports
  * just the result/payload shapes so the Reveal view, transcription rail, and
  * the TryItYourself state machine can type their props without dragging the
- * server-only Gemini client into the bundle.
+ * server-only AI client into the bundle.
  *
  * Keep in sync with `judge.ts` — these are the wire shapes returned by the
  * `/api/lumina` `compareWork` and `transcribeWork` actions.

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { getComponentById } from '../../../service/manifest/catalog';
 import type { PercentBarChallenge, PercentBarChallengeType } from './PercentBar';
-import { percentOfChallenge } from '../../../service/math/gemini-percent-bar';
+import { percentOfChallenge } from '../../../service/math/generate-percent-bar';
 import { percentItems } from '../../../service/itemSpace/percentOf';
 import {
   ADDED_MODEL_LEVER, COMPARE_MODEL_LEVER, DISCOUNT_MODEL_LEVER, FILL_NAMES_LEVER, PART_COPIES_LEVER, PERCENT_LEVERS, SIMPLER_LEVER,
@@ -20,7 +20,7 @@ const place = (prompt: string, whole: number, target: number, max = 100, recap?:
   ({ kind: 'place' as const, prompt, wholeValue: whole, wholeValueLabel: 'Price ($)', targetPercent: target, maxPercent: max, hint: '',
     ...(recap ? { recapLabel: recap } : {}) });
 
-/** The generator's pools (`gemini-percent-bar.ts`), every combination. */
+/** The generator's pools (`generate-percent-bar.ts`), every combination. */
 function items(type: PercentBarChallengeType): PercentBarChallenge[] {
   const out: PercentBarChallenge[] = [];
   const one = (id: string, scenario: string, whole: number, target: number): PercentBarChallenge => ({

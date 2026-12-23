@@ -3,6 +3,7 @@
 // once for topic words; the intent case is routed by the eval-mode resolver; the blend must drop the build.
 // With --payload it writes the pinned grade 2 session as the w1 sweep payload.
 // Usage (from my-tutoring-app): node scripts/word-flip-build-probe.mjs --run [--env <path to .env.local>] [--payload]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -14,12 +15,12 @@ if (!process.argv.includes('--run')) {
 }
 const envArg = process.argv.indexOf('--env');
 const envFile = envArg > 0 ? process.argv[envArg + 1] : '.env.local';
-if (!process.env.GEMINI_API_KEY && existsSync(envFile)) {
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY && existsSync(envFile)) {
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
-const clean = (value) => String(value).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
+const clean = (value) => String(value).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(clean(format(...args)));
 const root = process.cwd();
@@ -31,7 +32,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateWordFlip } = await loader.import('/src/components/lumina/service/literacy/gemini-word-flip.ts');
+  const { generateWordFlip } = await loader.import('/src/components/lumina/service/literacy/generate-word-flip.ts');
   const { validateWordFlipData } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/wordFlipDomain.ts');
   const { wordFlipOracle } = await loader.import('/src/components/lumina/service/qa/oracles/word-flip.ts');
   const cases = [

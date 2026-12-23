@@ -9,7 +9,7 @@
  * `service/biology/gradeBand.ts` (four generators had independently written the
  * same wrong lookup); obtain the behaviour by import.
  *
- * Pure: no React, no Gemini. Safe on both sides of the client boundary.
+ * Pure: no React, no the model. Safe on both sides of the client boundary.
  */
 
 /**

@@ -7,7 +7,7 @@ import 'server-only';
  * what is shown agree with the choices, does this problem repeat an earlier one, would a learner who half-understands
  * the idea pick any wrong choice. Jev answers each as a typed probability over the problem as the learner sees it;
  * `decideReview` turns the answers into a pass or a list of notes, and the generator redraws a failing problem once
- * with those notes (gemini-knowledge-check.ts). Thresholds come from a hand-labelled set of real generations
+ * with those notes (generate-knowledge-check.ts). Thresholds come from a hand-labelled set of real generations
  * (qa/eval-reports/knowledge-check-jev-review/).
  */
 

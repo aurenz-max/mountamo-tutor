@@ -115,7 +115,7 @@ const snap = (p: ParameterDef, v: number) => {
 };
 
 /**
- * The generator's challenge made answerable by the activity's own check, or null to drop it (`gemini-parameter-explorer`;
+ * The generator's challenge made answerable by the activity's own check, or null to drop it (`generate-parameter-explorer`;
  * the boss's validate refuses what this would drop). Code owns the key:
  * - predict-direction: the setting is the generator's `newValue` when it lies on the slider and the formula agrees with
  *   its direction word; otherwise a quarter of the slider up or down, whichever gives that word. The key is the formula's.

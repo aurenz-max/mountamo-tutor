@@ -1,7 +1,7 @@
 # Contract: story-ribbon
 
 - **Derived:** 2026-09-28 · evidence window: workspace rollout C3 + w1 payloads + `StoryRibbon.workspace.test.tsx` + `storyRibbonSupport.test.ts` + git
-- **Component:** `primitives/visual-primitives/literacy/StoryRibbon.tsx` (workspace only) + `storyRibbon.card.ts` + `storyRibbon.boss.ts` + `storyRibbonDomain.ts` + `storyRibbonSupport.ts` + `storyRibbonLevers.ts` · **Generator:** `service/literacy/gemini-story-ribbon.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`story-ribbon`)
+- **Component:** `primitives/visual-primitives/literacy/StoryRibbon.tsx` (workspace only) + `storyRibbon.card.ts` + `storyRibbon.boss.ts` + `storyRibbonDomain.ts` + `storyRibbonSupport.ts` + `storyRibbonLevers.ts` · **Generator:** `service/literacy/generate-story-ribbon.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`story-ribbon`)
 - **Status:** ACTIVE · one open finding (R5)
 
 Static derivation for the story-ribbon slice of handoff 22 L4.
@@ -37,7 +37,7 @@ Static derivation for the story-ribbon slice of handoff 22 L4.
 ### R6 — listen_retell and tell_own · OBSERVED (generation 11-10)
 - **Property:** listen_retell reads its event sentences aloud in the ask (an eval-mode split from R2: here the story is the stimulus) and starts the cards mixed; three events on easy, four on medium and hard, alternating when untiered; the live order self-check never shows (it would light on the remembered order). Credit: events in order with an order word on two; misses out_of_order, one_event, no_order_words (the `order_words` lever answers the last). tell_own is code-only: six library cards (two animals, three carryable things, one place), any pick of up to three, never graded; credit: a connected story with a beginning, something that happens and an end; misses describes_cards, one_event, both unanswered by decision. Mixed sessions still schedule only the five original modes.
 - **Demanded by:** handoff H2 (K LA audit SP6: #61, #186, #187, #189).
-- **Probe:** `npm test -- storyRibbonLevers gemini-story-ribbon.shape journeySweep -t story-ribbon` (w1 payloads `story-ribbon.{listen_retell,tell_own}.json`).
+- **Probe:** `npm test -- storyRibbonLevers generate-story-ribbon.shape journeySweep -t story-ribbon` (w1 payloads `story-ribbon.{listen_retell,tell_own}.json`).
 
 ## History
 

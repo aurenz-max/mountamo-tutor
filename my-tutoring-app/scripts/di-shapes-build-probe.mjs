@@ -1,6 +1,7 @@
 // Real production generation of di-shapes `build_shape` (the open build: the tutor names a shape, the child makes it on
 // dots), checked by the live adapter and the build's own judge on every item's witnesses. Pass --run. Writes
 // qa/open-build/di-shapes-2026-10-11/generations.json and, with --payloads, the W1 payload. Text model only.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -11,14 +12,14 @@ if (!process.argv.includes('--run')) {
   process.exit(0);
 }
 for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean)) {
-  if (process.env.GEMINI_API_KEY || !existsSync(envFile)) continue;
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  if (process.env.OPENAI_API_KEY || !existsSync(envFile)) continue;
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key (set GEMINI_API_KEY or LUMINA_ENV_FILE)');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key (set OPENAI_API_KEY or LUMINA_ENV_FILE)');
 const log = console.log;
 const logs = [];
-for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]'));
+for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
 const root = process.cwd();
 const out = resolve(root, 'qa/open-build/di-shapes-2026-10-11');
 const payloadDir = resolve(root, 'src/components/lumina/components/live-activity/runtime/testing/w1-payloads');
@@ -35,7 +36,7 @@ const LESSONS = [
 ];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateDiShapes } = await loader.import('/src/components/lumina/service/direct-instruction/gemini-di-shapes.ts');
+  const { generateDiShapes } = await loader.import('/src/components/lumina/service/direct-instruction/generate-di-shapes.ts');
   const { validateDiShapesData } = await loader.import('/src/components/lumina/components/live-activity/adapters/diShapesLive.ts');
   const b = await loader.import('/src/components/lumina/primitives/visual-primitives/direct-instruction/diShapesBuild.ts');
   const ws = await loader.import('/src/components/lumina/primitives/visual-primitives/direct-instruction/diShapesWorkspace.ts');

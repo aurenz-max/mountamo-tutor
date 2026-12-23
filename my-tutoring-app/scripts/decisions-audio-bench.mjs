@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 /**
- * Does sending the learner's AUDIO to gemini-decision-1 grade a spoken answer better than the transcript alone?
+ * Does sending the learner's AUDIO to gpt-6.3-astra grade a spoken answer better than the transcript alone?
  * The item_score kind (its own question and decision) over spoken-audio-cases.mjs, where the transcript is a
  * plausible ASR error of what was said and the gold label is the spoken answer. The tutor reply is neutral, so
  * the transcript and the clip are the only evidence. Arms:
  *   jev/text            today: transcript only, Jev
- *   <model>/text        transcript only, per Gemini Decisions model
+ *   <model>/text        transcript only, per OpenAI model
  *   <model>/text+audio  transcript + clip
  *   <model>/audio       clip only (no transcript)
  *
- *   node scripts/decisions-audio-bench.mjs [--runs 2] [--models gemini-decision-1,gemini-decision-2] [out.json]
+ *   node scripts/decisions-audio-bench.mjs [--runs 2] [--models gpt-6.3-astra] [out.json]
  *
  * Clips: synthetic adult speech from Windows SAPI (scripts/decisions-audio-synth.ps1), two voices, synthesized on
  * first run into qa/typesafe/decisions-audio/. Not child speech: a pass here shows the channel works, not that it
  * hears five-year-olds.
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -24,7 +25,7 @@ import { AUDIO_CASES, NEUTRAL_TUTOR, VOICES } from './cases/spoken-audio-cases.m
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
 for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY)=(.*)$/);
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);
@@ -60,7 +61,7 @@ const { itemScoreKind } = await runner.import('/src/components/lumina/service/ty
 
 const AUDIO_NOTE = 'The attached audio clip is the learner\'s own spoken answer. `learner` is a machine transcript of that clip '
   + 'and may be wrong; where the two disagree, judge what the learner says in the audio.';
-const MODELS = (argv.includes('--models') ? argv[argv.indexOf('--models') + 1] : 'gemini-decision-1').split(',');
+const MODELS = (argv.includes('--models') ? argv[argv.indexOf('--models') + 1] : 'gpt-6.3-astra').split(',');
 const ARMS = { 'jev/text': { model: 'jev-latest', audio: false, transcript: true } };
 for (const m of MODELS) Object.assign(ARMS, {
   [`${m}/text`]: { model: m, audio: false, transcript: true },

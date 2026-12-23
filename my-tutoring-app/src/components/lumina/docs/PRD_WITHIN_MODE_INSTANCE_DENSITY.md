@@ -64,27 +64,27 @@ The generator's data type has no `challenges: ChallengeDef[]` field. The shape c
 
 | Primitive | Generator | Singular field | Grade band |
 |-----------|-----------|----------------|------------|
-| `factor-tree` | [gemini-factor-tree.ts:100](../service/math/gemini-factor-tree.ts#L100) | `rootValue: number` | 3-7 |
-| `percent-bar` | [gemini-percent-bar.ts](../service/math/gemini-percent-bar.ts) | single `scenario` + `challengeType` | 5-8 |
-| `double-number-line` | [gemini-double-number-line.ts](../service/math/gemini-double-number-line.ts) | single `contextQuestion`, given/target points | 5-7 |
-| `tape-diagram` | [gemini-tape-diagram.ts](../service/math/gemini-tape-diagram.ts) | single `wordProblem` + part1/2/3 fields | 2-5 |
-| `bar-model` | [gemini-bar-model.ts:67](../service/math/gemini-bar-model.ts#L67) | `challenge?: BarModelChallenge` (singular) | 2-5 |
-| `place-value-chart` | [gemini-place-value.ts](../service/math/gemini-place-value.ts) | `targetNumber` (singular, multi-phase on one number) | K-5 |
-| `area-model` | [gemini-area-model.ts](../service/math/gemini-area-model.ts) | needs verification — claims "6-10 number pairs for variety" in prompt but data shape unclear | 3-5 |
-| `function-machine` | [gemini-function-machine.ts](../service/math/gemini-function-machine.ts) | single rule with multiple inputs — borderline; processes N inputs per render but the "rule" is one problem | 3-7 |
+| `factor-tree` | [generate-factor-tree.ts:100](../service/math/generate-factor-tree.ts#L100) | `rootValue: number` | 3-7 |
+| `percent-bar` | [generate-percent-bar.ts](../service/math/generate-percent-bar.ts) | single `scenario` + `challengeType` | 5-8 |
+| `double-number-line` | [generate-double-number-line.ts](../service/math/generate-double-number-line.ts) | single `contextQuestion`, given/target points | 5-7 |
+| `tape-diagram` | [generate-tape-diagram.ts](../service/math/generate-tape-diagram.ts) | single `wordProblem` + part1/2/3 fields | 2-5 |
+| `bar-model` | [generate-bar-model.ts:67](../service/math/generate-bar-model.ts#L67) | `challenge?: BarModelChallenge` (singular) | 2-5 |
+| `place-value-chart` | [generate-place-value.ts](../service/math/generate-place-value.ts) | `targetNumber` (singular, multi-phase on one number) | K-5 |
+| `area-model` | [generate-area-model.ts](../service/math/generate-area-model.ts) | needs verification — claims "6-10 number pairs for variety" in prompt but data shape unclear | 3-5 |
+| `function-machine` | [generate-function-machine.ts](../service/math/generate-function-machine.ts) | single rule with multiple inputs — borderline; processes N inputs per render but the "rule" is one problem | 3-7 |
 
 **Additional Bucket A entries identified by §3b static-scan (2026-05-20):**
 
 | Primitive | Generator | Shape | Grade band |
 |-----------|-----------|-------|------------|
-| ~~`function-sketch`~~ ✅ SHIPPED 2026-05-20 (§6i) | ~~[gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711)~~ Orchestrator-same-mode fan-out | ~~Effective Bucket A~~ Fixed | 5-8 |
-| ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | ~~[gemini-balance-scale.ts:200](../service/math/gemini-balance-scale.ts#L200)~~ Pool-service per-mode builders | ~~Effective Bucket A — `challenges?` optional on interface; generator emits flat `leftSide`/`rightSide` from one Gemini call~~ Fixed | K-5+ |
-| ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | ~~[gemini-measurement-tools.ts:150](../service/math/gemini-measurement-tools.ts#L150)~~ Pool-service per-mode width pools | ~~Singular tool-config; "Generate 3 to 5 shapes" is inside one rendered tool, not N pedagogical instances. Reclassified from §5.~~ Fixed | 3-5 |
-| `histogram` | [gemini-histogram.ts:9](../service/math/gemini-histogram.ts#L9) | `data: number[]`, `binWidth`, `binStart` — one histogram per session | 6-8 |
-| ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | ~~[gemini-matrix.ts:22](../service/math/gemini-matrix.ts#L22)~~ Pool-service per-operation builders | ~~`values: number[][]` — one matrix display~~ Fixed | 8-12 |
-| `slope-triangle` | [gemini-slope-triangle.ts:31](../service/math/gemini-slope-triangle.ts#L31) | `attachedLine` + `triangles[]` (visual triangles on one line, not pedagogical instances) | 8 |
-| `systems-equations` | [gemini-systems-equations.ts:30](../service/math/gemini-systems-equations.ts#L30) | `equations: SystemEquation[]` — one system | 8 |
-| `two-way-table` | [gemini-two-way-table.ts:9](../service/math/gemini-two-way-table.ts#L9) | `frequencies: number[][]` — one table | 7-8 |
+| ~~`function-sketch`~~ ✅ SHIPPED 2026-05-20 (§6i) | ~~[generate-function-sketch.ts:711](../service/math/generate-function-sketch.ts#L711)~~ Orchestrator-same-mode fan-out | ~~Effective Bucket A~~ Fixed | 5-8 |
+| ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | ~~[generate-balance-scale.ts:200](../service/math/generate-balance-scale.ts#L200)~~ Pool-service per-mode builders | ~~Effective Bucket A — `challenges?` optional on interface; generator emits flat `leftSide`/`rightSide` from one Gemini call~~ Fixed | K-5+ |
+| ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | ~~[generate-measurement-tools.ts:150](../service/math/generate-measurement-tools.ts#L150)~~ Pool-service per-mode width pools | ~~Singular tool-config; "Generate 3 to 5 shapes" is inside one rendered tool, not N pedagogical instances. Reclassified from §5.~~ Fixed | 3-5 |
+| `histogram` | [generate-histogram.ts:9](../service/math/generate-histogram.ts#L9) | `data: number[]`, `binWidth`, `binStart` — one histogram per session | 6-8 |
+| ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | ~~[generate-matrix.ts:22](../service/math/generate-matrix.ts#L22)~~ Pool-service per-operation builders | ~~`values: number[][]` — one matrix display~~ Fixed | 8-12 |
+| `slope-triangle` | [generate-slope-triangle.ts:31](../service/math/generate-slope-triangle.ts#L31) | `attachedLine` + `triangles[]` (visual triangles on one line, not pedagogical instances) | 8 |
+| `systems-equations` | [generate-systems-equations.ts:30](../service/math/generate-systems-equations.ts#L30) | `equations: SystemEquation[]` — one system | 8 |
+| `two-way-table` | [generate-two-way-table.ts:9](../service/math/generate-two-way-table.ts#L9) | `frequencies: number[][]` — one table | 7-8 |
 
 **K-3 scope from Bucket A:** `factor-tree` (loud, no), `tape-diagram` (loud), `bar-model` (loud), `place-value-chart` (loud), `area-model` (verify). Mid-elementary (3-5) additions from §3b: `function-sketch`, `balance-scale`, `measurement-tools`. Upper-grade additions (6+) from §3b are lower priority — see §3b "Sequencing implications" for the full ordering.
 
@@ -94,16 +94,16 @@ Schema is `challenges: ChallengeDef[]`. Component already loops correctly. Gener
 
 | Primitive | Current floor | File:Line |
 |-----------|---------------|-----------|
-| `pattern-builder` | **2-3** | [gemini-pattern-builder.ts:316](../service/math/gemini-pattern-builder.ts#L316) |
-| `base-ten-blocks` | **2-3** (low range branch) | [gemini-base-ten-blocks.ts:230](../service/math/gemini-base-ten-blocks.ts#L230) |
-| `hundreds-chart` | **3-4** | [gemini-hundreds-chart.ts:253](../service/math/gemini-hundreds-chart.ts#L253) |
-| `number-line` | **3-4** | [gemini-number-line.ts:380](../service/math/gemini-number-line.ts#L380) |
-| `counting-board` | 3-5 (lean) | [gemini-counting-board.ts:283](../service/math/gemini-counting-board.ts#L283) |
-| `skip-counting-runner` | 3-5 (lean) | [gemini-skip-counting-runner.ts:298](../service/math/gemini-skip-counting-runner.ts#L298) |
-| `length-lab` | 3-5 (lean) | [gemini-length-lab.ts:266](../service/math/gemini-length-lab.ts#L266) |
-| `shape-builder` | 3-5 (lean) | [gemini-shape-builder.ts:406](../service/math/gemini-shape-builder.ts#L406) |
-| `3d-shape-explorer` | 3-5 (lean) | [gemini-3d-shape-explorer.ts:279](../service/math/gemini-3d-shape-explorer.ts#L279) |
-| `ratio-table` | 3-5 | [gemini-ratio-table.ts:193](../service/math/gemini-ratio-table.ts#L193) |
+| `pattern-builder` | **2-3** | [generate-pattern-builder.ts:316](../service/math/generate-pattern-builder.ts#L316) |
+| `base-ten-blocks` | **2-3** (low range branch) | [generate-base-ten-blocks.ts:230](../service/math/generate-base-ten-blocks.ts#L230) |
+| `hundreds-chart` | **3-4** | [generate-hundreds-chart.ts:253](../service/math/generate-hundreds-chart.ts#L253) |
+| `number-line` | **3-4** | [generate-number-line.ts:380](../service/math/generate-number-line.ts#L380) |
+| `counting-board` | 3-5 (lean) | [generate-counting-board.ts:283](../service/math/generate-counting-board.ts#L283) |
+| `skip-counting-runner` | 3-5 (lean) | [generate-skip-counting-runner.ts:298](../service/math/generate-skip-counting-runner.ts#L298) |
+| `length-lab` | 3-5 (lean) | [generate-length-lab.ts:266](../service/math/generate-length-lab.ts#L266) |
+| `shape-builder` | 3-5 (lean) | [generate-shape-builder.ts:406](../service/math/generate-shape-builder.ts#L406) |
+| `3d-shape-explorer` | 3-5 (lean) | [generate-3d-shape-explorer.ts:279](../service/math/generate-3d-shape-explorer.ts#L279) |
+| `ratio-table` | 3-5 | [generate-ratio-table.ts:193](../service/math/generate-ratio-table.ts#L193) |
 
 ### Bucket C — Already Healthy (4+ instances per session)
 
@@ -141,7 +141,7 @@ Tested 11 primitives flagged as suspect by the cross-codebase audit. Results bel
 | `hundreds-chart` | `highlight_sequence` | **5** | Healthy | ✅ Already passing |
 | `coordinate-graph` | `plot_point` | **5** | Healthy | ✅ Already passing |
 | `equation-workspace` | `guided-solve` | **5** | Healthy | ✅ Already passing |
-| `strategy-picker` | `guided` | **1** | **Bucket B-single** | ⚠️ Row may be stale per §3b (2026-05-20): code now has `if (allowedTypes.size === 1)` branch with `TARGET_INSTANCE_COUNT=4` at [gemini-strategy-picker.ts:946](../service/math/gemini-strategy-picker.ts#L946). Re-run `/eval-test strategy-picker --evalMode guided` to confirm — likely already ✅. |
+| `strategy-picker` | `guided` | **1** | **Bucket B-single** | ⚠️ Row may be stale per §3b (2026-05-20): code now has `if (allowedTypes.size === 1)` branch with `TARGET_INSTANCE_COUNT=4` at [generate-strategy-picker.ts:946](../service/math/generate-strategy-picker.ts#L946). Re-run `/eval-test strategy-picker --evalMode guided` to confirm — likely already ✅. |
 | `array-grid` | `build_array` | **0** | **Bucket A** | ✅ **Shipped 2026-05-19 (§6h)** — pool-service, default 4 challenges/session |
 | `fraction-bar` | `identify` | **0** | **Bucket A** | ✅ **Shipped 2026-05-19 (§7 row)** — pool-service, default 3 challenges/session |
 | `percent-bar` | `identify_percent` | **0** | **Bucket A** (re-confirmed) | ❌ Singular schema — pending (Workstream 3 entry #5) |
@@ -163,7 +163,7 @@ Tested 11 primitives flagged as suspect by the cross-codebase audit. Results bel
 | ~~`double-number-line`~~ ✅ SHIPPED 2026-05-23 (§6r) | A | Hybrid: 1 Gemini call wrapper (`topLabel` / `bottomLabel` / `unitRateOutput` / `askInputs[]` pool) + local per-mode pool construction | Context coherence enforced by construction — wrapper pins `(topLabel, bottomLabel, unitRate)` once per session; per-challenge code can only sample asks against it. **New "hybrid wrapper + local pool" generator pattern** documented in §6r #1 — sweet spot for primitives where N challenges share a scenario but vary one numeric parameter. |
 | `array-grid` ✅ **SHIPPED** | A | Pool-service (per-mode dimension generators) | Shipped 2026-05-19 (§6h). Pool-service with per-mode `dimensionRangeFor` switch (no `createOperandPairs` dep — see §6h #1). |
 | `fraction-bar` ✅ **SHIPPED** | A | Pool-service (per-mode operand generators) | Shipped 2026-05-19 (§7 row). All four modes (identify, build, compare, add_subtract) turned out value-only — single per-mode operand generator + local MC distractor builder; no per-mode UI dispatch needed. Same template as area-model / array-grid. |
-| `strategy-picker` | B-single | Pool-service (equations) | **§3a:** `challengeCount=1` not 0 — schema already has `challenges[]`, generator just emits one. **§3b update (2026-05-20):** code now has `if (allowedTypes.size === 1)` branch with `TARGET_INSTANCE_COUNT=4` at [gemini-strategy-picker.ts:946](../service/math/gemini-strategy-picker.ts#L946). Re-run `/eval-test strategy-picker --evalMode guided` — likely already shipped, just needs ✅ confirmation. |
+| `strategy-picker` | B-single | Pool-service (equations) | **§3a:** `challengeCount=1` not 0 — schema already has `challenges[]`, generator just emits one. **§3b update (2026-05-20):** code now has `if (allowedTypes.size === 1)` branch with `TARGET_INSTANCE_COUNT=4` at [generate-strategy-picker.ts:946](../service/math/generate-strategy-picker.ts#L946). Re-run `/eval-test strategy-picker --evalMode guided` — likely already shipped, just needs ✅ confirmation. |
 
 ### What this audit does NOT tell us
 
@@ -195,35 +195,35 @@ For each `gemini-*.ts` file (excluding `numberPoolService.ts`):
 
 | Primitive | File:Line | Evidence |
 |---|---|---|
-| `function-sketch` | [gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711) | Returns `challenges: [result.challenge]` literally — exactly one challenge per session, every time. Per-mode sub-generators exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`) but each emits a singular result that gets wrapped in a one-element array. |
-| ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | ~~[gemini-balance-scale.ts:200](../service/math/gemini-balance-scale.ts#L200)~~ Pool-service per-mode builders | ~~Data interface has `challenges?: BalanceScaleChallenge[]` (optional), but the generator never populates it~~ Fixed via per-mode builders + canonical-key dedup |
+| `function-sketch` | [generate-function-sketch.ts:711](../service/math/generate-function-sketch.ts#L711) | Returns `challenges: [result.challenge]` literally — exactly one challenge per session, every time. Per-mode sub-generators exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`) but each emits a singular result that gets wrapped in a one-element array. |
+| ~~`balance-scale`~~ ✅ SHIPPED 2026-05-21 (§6j) | ~~[generate-balance-scale.ts:200](../service/math/generate-balance-scale.ts#L200)~~ Pool-service per-mode builders | ~~Data interface has `challenges?: BalanceScaleChallenge[]` (optional), but the generator never populates it~~ Fixed via per-mode builders + canonical-key dedup |
 
 **Shape 2: Upper-grade Bucket A** — classic singular schema, but in primitives the §3 K-3 scope didn't survey. PRD §11 Open Q #6 ("K-3 only, or all-math sweep?") explicitly flagged this. Resolving it here: yes, the same Bucket A pattern exists in upper grades and is just as pedagogically wasteful.
 
 | Primitive | File:Line | Grade band | Singular field(s) |
 |---|---|---|---|
-| `histogram` | [gemini-histogram.ts:9](../service/math/gemini-histogram.ts#L9) | 6-8 | `data: number[]`, `binWidth`, `binStart` — one histogram per session |
-| ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | ~~[gemini-matrix.ts:22](../service/math/gemini-matrix.ts#L22)~~ Pool-service per-operation builders | 8-12 | ~~`values: number[][]` — one matrix display~~ Fixed |
-| `slope-triangle` | [gemini-slope-triangle.ts:31](../service/math/gemini-slope-triangle.ts#L31) | 8 | `attachedLine`, `triangles: SlopeTriangleConfig[]` (visual triangles on one line, not pedagogical instances) |
-| `systems-equations` | [gemini-systems-equations.ts:30](../service/math/gemini-systems-equations.ts#L30) | 8 | `equations: SystemEquation[]` — one system per session |
-| `two-way-table` | [gemini-two-way-table.ts:9](../service/math/gemini-two-way-table.ts#L9) | 7-8 | `frequencies: number[][]` — one table |
-| ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | ~~[gemini-measurement-tools.ts:150](../service/math/gemini-measurement-tools.ts#L150)~~ Pool-service per-mode width pools | 3-5 | ~~"Generate 3 to 5 shapes" — one tool config with N shapes inside, not N pedagogical instances. **Reclassified from §5 (Workstream 1) to Bucket A.** Bumping the shape count doesn't fix the structural issue that the session is one rendered tool.~~ Fixed via `selectMeasurementChallenges` pool service + `challenges: MeasurementToolsChallenge[]` per the canonical multi-instance pattern. |
+| `histogram` | [generate-histogram.ts:9](../service/math/generate-histogram.ts#L9) | 6-8 | `data: number[]`, `binWidth`, `binStart` — one histogram per session |
+| ~~`matrix`~~ ✅ SHIPPED 2026-05-22 (§6m) | ~~[generate-matrix.ts:22](../service/math/generate-matrix.ts#L22)~~ Pool-service per-operation builders | 8-12 | ~~`values: number[][]` — one matrix display~~ Fixed |
+| `slope-triangle` | [generate-slope-triangle.ts:31](../service/math/generate-slope-triangle.ts#L31) | 8 | `attachedLine`, `triangles: SlopeTriangleConfig[]` (visual triangles on one line, not pedagogical instances) |
+| `systems-equations` | [generate-systems-equations.ts:30](../service/math/generate-systems-equations.ts#L30) | 8 | `equations: SystemEquation[]` — one system per session |
+| `two-way-table` | [generate-two-way-table.ts:9](../service/math/generate-two-way-table.ts#L9) | 7-8 | `frequencies: number[][]` — one table |
+| ~~`measurement-tools`~~ ✅ SHIPPED 2026-05-21 (§6k) | ~~[generate-measurement-tools.ts:150](../service/math/generate-measurement-tools.ts#L150)~~ Pool-service per-mode width pools | 3-5 | ~~"Generate 3 to 5 shapes" — one tool config with N shapes inside, not N pedagogical instances. **Reclassified from §5 (Workstream 1) to Bucket A.** Bumping the shape count doesn't fix the structural issue that the session is one rendered tool.~~ Fixed via `selectMeasurementChallenges` pool service + `challenges: MeasurementToolsChallenge[]` per the canonical multi-instance pattern. |
 
 **Shape 3: §3a stale row** — code updated since the eval-test run.
 
 | Primitive | §3a row | Current code | Action |
 |---|---|---|---|
-| `strategy-picker` | "❌ challengeCount=1 — Bucket B-single, pending" | [gemini-strategy-picker.ts:946](../service/math/gemini-strategy-picker.ts#L946) has `if (allowedTypes.size === 1)` branch with `count = config?.challengeCount ?? TARGET_INSTANCE_COUNT` where `TARGET_INSTANCE_COUNT = 4` ([line 30](../service/math/gemini-strategy-picker.ts#L30)). | **Re-run `/eval-test strategy-picker --evalMode guided`** and update §3a row. Likely already healthy; mark ✅ once confirmed. |
+| `strategy-picker` | "❌ challengeCount=1 — Bucket B-single, pending" | [generate-strategy-picker.ts:946](../service/math/generate-strategy-picker.ts#L946) has `if (allowedTypes.size === 1)` branch with `count = config?.challengeCount ?? TARGET_INSTANCE_COUNT` where `TARGET_INSTANCE_COUNT = 4` ([line 30](../service/math/generate-strategy-picker.ts#L30)). | **Re-run `/eval-test strategy-picker --evalMode guided`** and update §3a row. Likely already healthy; mark ✅ once confirmed. |
 
 ### Workstream 1 status — partially complete
 
 A line-by-line check of current code against the original §5 table:
 
-**Shipped (floor now 4-6):** `pattern-builder` ([line 316](../service/math/gemini-pattern-builder.ts#L316)), `base-ten-blocks` (all branches), `hundreds-chart` ([line 261](../service/math/gemini-hundreds-chart.ts#L261)), `number-line` (multiple lines), `comparison-builder` ([line 249](../service/math/gemini-comparison-builder.ts#L249)), `fraction-circles` ([line 235](../service/math/gemini-fraction-circles.ts#L235)).
+**Shipped (floor now 4-6):** `pattern-builder` ([line 316](../service/math/generate-pattern-builder.ts#L316)), `base-ten-blocks` (all branches), `hundreds-chart` ([line 261](../service/math/generate-hundreds-chart.ts#L261)), `number-line` (multiple lines), `comparison-builder` ([line 249](../service/math/generate-comparison-builder.ts#L249)), `fraction-circles` ([line 235](../service/math/generate-fraction-circles.ts#L235)).
 
 **Still stingy (floor 3-5 or 3-4):** `counting-board`, `length-lab`, `shape-builder`, `skip-counting-runner`, `3d-shape-explorer`, `ratio-table`, `parameter-explorer` (3-4), plus config-defaulted `equation-builder` and `number-bond` (default `3-5`).
 
-**Missing from §5 but stingy** (newly identified, see §5 update below): `ten-frame` ([gemini-ten-frame.ts:291](../service/math/gemini-ten-frame.ts#L291) — "Generate 3-5"), `regrouping-workbench` ([gemini-regrouping-workbench.ts:304](../service/math/gemini-regrouping-workbench.ts#L304) — "Generate 3-5").
+**Missing from §5 but stingy** (newly identified, see §5 update below): `ten-frame` ([generate-ten-frame.ts:291](../service/math/generate-ten-frame.ts#L291) — "Generate 3-5"), `regrouping-workbench` ([generate-regrouping-workbench.ts:304](../service/math/generate-regrouping-workbench.ts#L304) — "Generate 3-5").
 
 ### Already-healthy (no PRD work needed)
 
@@ -234,7 +234,7 @@ The audit confirmed these primitives produce ≥4 in single-mode without any ref
 ### Out-of-scope by design
 
 - **`practice-problem`** ([PracticeProblem.tsx:75](../primitives/visual-primitives/math/PracticeProblem.tsx#L75)) — single annotated worked-example primitive; one solution per session by design. Multi-instance doesn't apply here (this is the production-modality slot per [feedback_production-modality-roadmap.md](../../../../../../C:/Users/xbox3/.claude/projects/c--Users-xbox3-claude-web-tutor/memory/feedback_production-modality-roadmap.md)).
-- **`digit-evaluation`** ([gemini-digit-evaluation.ts:76](../service/math/gemini-digit-evaluation.ts#L76)) — LLM judge for student handwriting. Not a renderable primitive; scores artifacts produced elsewhere.
+- **`digit-evaluation`** ([generate-digit-evaluation.ts:76](../service/math/generate-digit-evaluation.ts#L76)) — LLM judge for student handwriting. Not a renderable primitive; scores artifacts produced elsewhere.
 
 ### Sequencing implications
 
@@ -297,18 +297,18 @@ Ordered by routing volume / grade-band impact (K-3 first, since the engine route
 
 | # | Primitive | Prompt site | Grade band | Notes |
 |---|---|---|---|---|
-| 1 | `ten-frame` | [gemini-ten-frame.ts:291](../service/math/gemini-ten-frame.ts#L291) — `Generate 3-5` | K-1 | Added in §3b; high-routing K-1 primitive |
-| 2 | `number-bond` | [gemini-number-bond.ts:287](../service/math/gemini-number-bond.ts#L287) — `'3-5'` config default | K-3 | Config-driven default — change default, not call sites |
-| 3 | `counting-board` | [gemini-counting-board.ts:283](../service/math/gemini-counting-board.ts#L283) — `Generate 3-5` | K-2 | — |
-| 4 | `regrouping-workbench` | [gemini-regrouping-workbench.ts:304](../service/math/gemini-regrouping-workbench.ts#L304) — `Generate 3-5` | 1-3 | Added in §3b |
-| 5 | `skip-counting-runner` | [gemini-skip-counting-runner.ts:298](../service/math/gemini-skip-counting-runner.ts#L298) — `Generate 3-5` | 1-3 | — |
-| 6 | `length-lab` | [gemini-length-lab.ts:266](../service/math/gemini-length-lab.ts#L266) — `Generate 3-5` | 3-5 | — |
-| 7 | `shape-builder` | [gemini-shape-builder.ts:406](../service/math/gemini-shape-builder.ts#L406) — `Generate 3-5` | 3-5 | — |
-| 8 | `3d-shape-explorer` | [gemini-3d-shape-explorer.ts:279](../service/math/gemini-3d-shape-explorer.ts#L279) — `Generate 3-5` | 3-5 | — |
-| 9 | `equation-builder` | [gemini-equation-builder.ts:967](../service/math/gemini-equation-builder.ts#L967) — `'3-5'` config default | 3+ | Config-driven default |
-| 10 | `ratio-table` | [gemini-ratio-table.ts:193](../service/math/gemini-ratio-table.ts#L193) — `Generate 3-5` | 3-5 | §3a tested at 3 — borderline; prompt bump should resolve |
-| 11 | `parameter-explorer` | [gemini-parameter-explorer.ts:299](../service/math/gemini-parameter-explorer.ts#L299) — `Generate 3-4` | 3-5+ | — |
-| 12 | `strategy-picker` | Bucket B-single per §3a; code already has `TARGET_INSTANCE_COUNT=4` at [gemini-strategy-picker.ts:30](../service/math/gemini-strategy-picker.ts#L30) | 3+ | **Prompt likely already shipped** — needs `/eval-test strategy-picker --evalMode guided` confirmation + §6n audit only |
+| 1 | `ten-frame` | [generate-ten-frame.ts:291](../service/math/generate-ten-frame.ts#L291) — `Generate 3-5` | K-1 | Added in §3b; high-routing K-1 primitive |
+| 2 | `number-bond` | [generate-number-bond.ts:287](../service/math/generate-number-bond.ts#L287) — `'3-5'` config default | K-3 | Config-driven default — change default, not call sites |
+| 3 | `counting-board` | [generate-counting-board.ts:283](../service/math/generate-counting-board.ts#L283) — `Generate 3-5` | K-2 | — |
+| 4 | `regrouping-workbench` | [generate-regrouping-workbench.ts:304](../service/math/generate-regrouping-workbench.ts#L304) — `Generate 3-5` | 1-3 | Added in §3b |
+| 5 | `skip-counting-runner` | [generate-skip-counting-runner.ts:298](../service/math/generate-skip-counting-runner.ts#L298) — `Generate 3-5` | 1-3 | — |
+| 6 | `length-lab` | [generate-length-lab.ts:266](../service/math/generate-length-lab.ts#L266) — `Generate 3-5` | 3-5 | — |
+| 7 | `shape-builder` | [generate-shape-builder.ts:406](../service/math/generate-shape-builder.ts#L406) — `Generate 3-5` | 3-5 | — |
+| 8 | `3d-shape-explorer` | [generate-3d-shape-explorer.ts:279](../service/math/generate-3d-shape-explorer.ts#L279) — `Generate 3-5` | 3-5 | — |
+| 9 | `equation-builder` | [generate-equation-builder.ts:967](../service/math/generate-equation-builder.ts#L967) — `'3-5'` config default | 3+ | Config-driven default |
+| 10 | `ratio-table` | [generate-ratio-table.ts:193](../service/math/generate-ratio-table.ts#L193) — `Generate 3-5` | 3-5 | §3a tested at 3 — borderline; prompt bump should resolve |
+| 11 | `parameter-explorer` | [generate-parameter-explorer.ts:299](../service/math/generate-parameter-explorer.ts#L299) — `Generate 3-4` | 3-5+ | — |
+| 12 | `strategy-picker` | Bucket B-single per §3a; code already has `TARGET_INSTANCE_COUNT=4` at [generate-strategy-picker.ts:30](../service/math/generate-strategy-picker.ts#L30) | 3+ | **Prompt likely already shipped** — needs `/eval-test strategy-picker --evalMode guided` confirmation + §6n audit only |
 
 ### Pending — primitives with prompt floor already at 4-6, needing only the §6n audit
 
@@ -556,7 +556,7 @@ Refactor `factor-tree` to carry **3-6 problem instances per session**, walked se
 
 ### Files changed
 
-- [gemini-factor-tree.ts](../service/math/gemini-factor-tree.ts) — new `FactorTreeChallenge` type; exported `selectFactorTreeRootValues(challengeType, options)` orchestrator; slim Gemini schema (wrapper only); `CANDIDATE_POOLS` per eval mode.
+- [generate-factor-tree.ts](../service/math/generate-factor-tree.ts) — new `FactorTreeChallenge` type; exported `selectFactorTreeRootValues(challengeType, options)` orchestrator; slim Gemini schema (wrapper only); `CANDIDATE_POOLS` per eval mode.
 - [FactorTree.tsx](../primitives/visual-primitives/math/FactorTree.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`; per-challenge tree state with `useEffect`-keyed reset; aggregated `FactorTreeMetrics` at session end.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` and `contextKeys` updated for multi-challenge (`currentChallengeIndex`, `totalChallenges`); `constraints` clarifies manifest must NOT supply specific numbers.
 
@@ -608,7 +608,7 @@ Before writing the schema, classify the per-challenge data:
 | If per-challenge data is… | Use | Examples |
 |---|---|---|
 | **Value-only** (a number, a coordinate, a target) | Local pool service. Gemini emits wrapper only. | `factor-tree` (rootValue), `place-value-chart` (targetNumber), `area-model` (number pairs) |
-| **Content-bearing** (word problem text, scenario context, label sets) | Orchestrated parallel Gemini calls per challenge type — pattern in [gemini-coin-counter.ts](../service/math/gemini-coin-counter.ts) lines 657-755 | `tape-diagram`, `bar-model`, `percent-bar`, `double-number-line` |
+| **Content-bearing** (word problem text, scenario context, label sets) | Orchestrated parallel Gemini calls per challenge type — pattern in [generate-coin-counter.ts](../service/math/generate-coin-counter.ts) lines 657-755 | `tape-diagram`, `bar-model`, `percent-bar`, `double-number-line` |
 
 The orchestrator pattern (one Gemini call per challenge-type, results merged via `Promise.all`) is the right answer when *any* per-instance field requires LLM-quality text. Don't try to one-shot 4-6 word problems in a single response schema — it's exactly the failure mode the user flagged.
 
@@ -763,7 +763,7 @@ Replace with an inline stepper-plus-text-input: `[−] [typeable orange field] [
 
 ### Files changed
 
-- [gemini-bar-model.ts](../service/math/gemini-bar-model.ts) — sub-generators now return `SubGenResult { title, description, challenge }`; new `generateBarModel` orchestrator fans out 4 parallel calls of the selected sub-generator via `Promise.all`; first result's title/description become session-level.
+- [generate-bar-model.ts](../service/math/generate-bar-model.ts) — sub-generators now return `SubGenResult { title, description, challenge }`; new `generateBarModel` orchestrator fans out 4 parallel calls of the selected sub-generator via `Promise.all`; first result's title/description become session-level.
 - [BarModel.tsx](../primitives/visual-primitives/math/BarModel.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`; per-challenge reset useEffect keyed on `currentChallenge?.id`; handler-resident stale-state guard; `usePrimitiveEvaluation` + aggregate `BarModelMetrics` on session complete.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` templates `{{totalChallenges}}` + `{{currentChallengeIndex}}`; `contextKeys` adds both; `constraints` clarifies manifest must NOT supply specific values/scales/datasets.
 - [evaluation/types.ts](../evaluation/types.ts) — new `BarModelMetrics` interface; added to `AnyPrimitiveMetrics`.
@@ -824,7 +824,7 @@ export interface BarModelMetrics extends BasePrimitiveMetrics {
 
 ### Files changed
 
-- [gemini-tape-diagram.ts](../service/math/gemini-tape-diagram.ts) — sub-generators now return `SubGenResult { title, description, challenge }`; new `generateTapeDiagram` orchestrator fans out 4 parallel calls of the selected sub-generator via `Promise.all`; first result's title/description become session-level.
+- [generate-tape-diagram.ts](../service/math/generate-tape-diagram.ts) — sub-generators now return `SubGenResult { title, description, challenge }`; new `generateTapeDiagram` orchestrator fans out 4 parallel calls of the selected sub-generator via `Promise.all`; first result's title/description become session-level.
 - [TapeDiagram.tsx](../primitives/visual-primitives/math/TapeDiagram.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`; new `TapeDiagramChallenge` exported and `TapeDiagramData` reshaped; per-challenge reset useEffect keyed on `currentChallenge?.id` resetting every within-challenge state slot (userAnswers, feedback, segmentAttempts, currentPhase, wholeValue, wholeFound, phaseAttempts, currentStepIndex, challengeHintCount); handler-resident stale-state guard in `completeCurrentChallenge`; new `SegmentStepper` helper replaces CalculatorInput for both segment values and the part-whole "Total =" input.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` templates `{{totalChallenges}}` + `{{currentChallengeIndex}}` + `{{challengeType}}`; `contextKeys` adds session-level keys; `constraints` clarifies the manifest must NOT supply specific values, bars, or word problems.
 - [evaluation/types.ts](../evaluation/types.ts) — `TapeDiagramMetrics` flattened from 25 fields to 9 (mirrors `BarModelMetrics`).
@@ -910,7 +910,7 @@ This pattern probably generalizes to any multi-phase primitive whose final phase
 
 ### Files changed
 
-- [gemini-place-value.ts](../service/math/gemini-place-value.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/mode flags only); per-mode `MODE_PROFILES` table drives `numberRange`/`minPlace`/`maxPlace`; local helpers `selectHighlightedPlace`, `buildPlaceNameChoices`, `buildDigitValueChoices`, `computePlaceRange`, `buildChallenges` deterministically construct N challenges.
+- [generate-place-value.ts](../service/math/generate-place-value.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/mode flags only); per-mode `MODE_PROFILES` table drives `numberRange`/`minPlace`/`maxPlace`; local helpers `selectHighlightedPlace`, `buildPlaceNameChoices`, `buildDigitValueChoices`, `computePlaceRange`, `buildChallenges` deterministically construct N challenges.
 - [PlaceValueChart.tsx](../primitives/visual-primitives/math/PlaceValueChart.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`. New `PlaceValueChartChallenge` exported and `PlaceValueChartData` reshaped with `challenges[]` + session-level `challengeType`. Per-challenge reset useEffect resets eleven state slots; handler-resident stale-state guard in `completeCurrentChallenge`. New `'challenge-done'` between-challenge phase + "Next Number →" affordance.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` templates `{{totalChallenges}}` + `{{currentChallengeIndex}}` + `{{challengeType}}`; `contextKeys` adds `title`, `challengeType`, `currentChallengeIndex`, `totalChallenges`; `constraints` clarifies manifest must NOT supply specific numbers, place ranges, or MC choices; description rewritten to reflect multi-challenge sessions.
 - [evaluation/types.ts](../evaluation/types.ts) — `PlaceValueChartMetrics` flattened from 25 fields to 9 (mirrors `BarModelMetrics` / `TapeDiagramMetrics`).
@@ -961,7 +961,7 @@ Open Question #1 ("session length cap, 12 phases at 4 instances may be too long"
 §7 sequenced area-model fourth pending the Open Q #5 audit. Two signals triggered the pivot to ship now rather than continuing to `percent-bar`/`double-number-line`:
 
 1. **User-observed regression.** "Try Another Problem" replayed the same factor pair — visible Bucket A bug where `handleReset` cleared local state without regenerating data. This is the exact failure mode the PRD's §1 evidence describes ("one composite, factored, done"), surfacing through a misleading UI affordance.
-2. **Audit resolved Open Q #5 cleanly.** The "6-10 number pairs for variety" string in [gemini-area-model.ts:212](../service/math/gemini-area-model.ts) was a prompt-level randomization seed, not multi-instance output. Schema confirmed singular (`factor1Parts: number[]`, `factor2Parts: number[]` at root). Confirmed Bucket A, value-only — second pool-service entry in Workstream 3 after place-value-chart.
+2. **Audit resolved Open Q #5 cleanly.** The "6-10 number pairs for variety" string in [generate-area-model.ts:212](../service/math/generate-area-model.ts) was a prompt-level randomization seed, not multi-instance output. Schema confirmed singular (`factor1Parts: number[]`, `factor2Parts: number[]` at root). Confirmed Bucket A, value-only — second pool-service entry in Workstream 3 after place-value-chart.
 
 ### What shipped (vs the §7 row)
 
@@ -977,7 +977,7 @@ Open Question #1 ("session length cap, 12 phases at 4 instances may be too long"
 
 ### Files changed
 
-- [gemini-area-model.ts](../service/math/gemini-area-model.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/grade only); per-mode operand generators (`buildModelOperands`, `findAreaOperands`, `perimeterOperands`, `multiplyOperands`, `factorOperands`) each enforce mode-specific range + decomposition shape; `decomposeByPlace` helper splits whole numbers into place-value parts; `canonKey` dedups operand pairs by sorted factor totals; `buildChallenges` assembles the final `AreaModelChallenge[]` with mode-appropriate display flags.
+- [generate-area-model.ts](../service/math/generate-area-model.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/grade only); per-mode operand generators (`buildModelOperands`, `findAreaOperands`, `perimeterOperands`, `multiplyOperands`, `factorOperands`) each enforce mode-specific range + decomposition shape; `decomposeByPlace` helper splits whole numbers into place-value parts; `canonKey` dedups operand pairs by sorted factor totals; `buildChallenges` assembles the final `AreaModelChallenge[]` with mode-appropriate display flags.
 - [AreaModel.tsx](../primitives/visual-primitives/math/AreaModel.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`. New `AreaModelChallenge` exported and `AreaModelData` reshaped with `challenges[]` + session-level `challengeType`. Per-challenge reset useEffect resets sixteen state slots; handler-resident stale-state guard in `completeCurrentChallenge`. Between-challenge interstitial card with "Next Problem →" affordance (same pattern as place-value-chart `challenge-done` per §6d). Forward-mode (build_model/find_area/multiply) per-challenge scoring is weighted: 70% partial-product accuracy decayed by avg cell attempts + 30% sum-step decayed by sum attempts.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` templates `{{totalChallenges}}` + `{{currentChallengeIndex}}` + `{{challengeType}}`; `contextKeys` adds `title`, `challengeType`, `currentChallengeIndex`, `totalChallenges`; `constraints` clarifies the manifest must NOT supply specific factor numbers, decompositions, or display flags; description rewritten to reflect multi-challenge sessions.
 - [evaluation/types.ts](../evaluation/types.ts) — `AreaModelMetrics` flattened from 17 fields to 9 (mirrors `BarModelMetrics` / `TapeDiagramMetrics` / `PlaceValueChartMetrics`).
@@ -1135,7 +1135,7 @@ The phase navigator's labels literally duplicated the eval-mode names (`observe`
 
 ### Files changed
 
-- [gemini-function-machine.ts](../service/math/gemini-function-machine.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/ruleComplexity/gradeBand/outputDisplay only). `RULE_POOLS` keyed by complexity (`oneStep` / `twoStep` / `expression`); `MODE_PROFILES` per challengeType drives `showRule` and the standard `inputQueue`. `selectFunctionMachineRules` filters for clean-integer-output rules and enforces operation-family variance.
+- [generate-function-machine.ts](../service/math/generate-function-machine.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/ruleComplexity/gradeBand/outputDisplay only). `RULE_POOLS` keyed by complexity (`oneStep` / `twoStep` / `expression`); `MODE_PROFILES` per challengeType drives `showRule` and the standard `inputQueue`. `selectFunctionMachineRules` filters for clean-integer-output rules and enforces operation-family variance.
 - [FunctionMachine.tsx](../primitives/visual-primitives/math/FunctionMachine.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`. New `FunctionMachineChallenge` and `FunctionMachineChallengeType` exported; `FunctionMachineData` reshaped with `challenges[]` + session-level `challengeType`. Per-challenge reset useEffect resets thirteen state slots; handler-resident stale-state guard in `completeCurrentChallenge` (effect-driven for `predict`, handler-driven for the other three). Between-challenge interstitial card with "Next Function →" affordance (same pattern as place-value-chart's `challenge-done` and area-model's "Next Problem →"). Custom `getScore` averager for `usePhaseResults` since each mode produces a per-challenge score (predict by accuracy, discover/create by attempt-decay, observe by exposure count).
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` templates `{{title}}` + `{{challengeType}}` + `{{currentChallengeIndex}}` + `{{totalChallenges}}`; `contextKeys` updated; `constraints` clarifies the manifest must NOT supply specific rules, inputs, or numeric values; description rewritten to reflect multi-rule sessions and drop the dropped chaining feature; AI-directives section gets a new `MULTI-RULE PACING` entry that references the multi-challenge progress.
 - [evaluation/types.ts](../evaluation/types.ts) — `FunctionMachineMetrics` flattened from 10 fields to 9 (mirrors `BarModelMetrics` / `TapeDiagramMetrics` / `PlaceValueChartMetrics` / `AreaModelMetrics`).
@@ -1266,7 +1266,7 @@ Ordinal-line was not in §3's Bucket A or Bucket B tables. It was discovered as 
 
 ### Files changed
 
-- [gemini-ordinal-line.ts](../service/math/gemini-ordinal-line.ts) — added the multi-instance builders section (`pickDistinctPositions`, `buildIdentifyChallenges`, `buildMatchChallenges`, `buildRelativeChallenges`, `buildBuildSequenceChallenges`, `buildStoryChallenges`, plus a focused `storySchema` and `generateStoryForOrdering` for per-call Gemini fan-out). The main `generateOrdinalLine` now branches on `allowedTypes.size === 1` before the orchestrator block.
+- [generate-ordinal-line.ts](../service/math/generate-ordinal-line.ts) — added the multi-instance builders section (`pickDistinctPositions`, `buildIdentifyChallenges`, `buildMatchChallenges`, `buildRelativeChallenges`, `buildBuildSequenceChallenges`, `buildStoryChallenges`, plus a focused `storySchema` and `generateStoryForOrdering` for per-call Gemini fan-out). The main `generateOrdinalLine` now branches on `allowedTypes.size === 1` before the orchestrator block.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` now templates `{{totalChallenges}}` + `{{currentChallengeIndex}}`; `contextKeys` adds both. AI tutor now knows it's an N-problem session.
 - **No component changes.** OrdinalLine.tsx was already structured around `useChallengeProgress`.
 
@@ -1351,7 +1351,7 @@ Ordinal-line's component was the first Workstream 3 entry where **zero component
 
 ### Files changed
 
-- [gemini-array-grid.ts](../service/math/gemini-array-grid.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/iconType/gradeLevel only). `dimensionRangeFor` per challengeType drives the row/col ranges. `selectDimensionPairs` uses `randInt` + canonical-key dedup + skip-squares heuristic to produce N distinct pairs; falls back to accepting duplicates rather than blocking generation. `buildChallenges` maps pairs to `ArrayGridChallenge[]`.
+- [generate-array-grid.ts](../service/math/generate-array-grid.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/iconType/gradeLevel only). `dimensionRangeFor` per challengeType drives the row/col ranges. `selectDimensionPairs` uses `randInt` + canonical-key dedup + skip-squares heuristic to produce N distinct pairs; falls back to accepting duplicates rather than blocking generation. `buildChallenges` maps pairs to `ArrayGridChallenge[]`.
 - [ArrayGrid.tsx](../primitives/visual-primitives/math/ArrayGrid.tsx) — full rewrite around `useChallengeProgress` + `usePhaseResults` + `PhaseSummaryPanel`. New `ArrayGridChallenge`, `ArrayGridChallengeType`, `ArrayGridIconType` exported; `ArrayGridData` reshaped with `challenges[]` + session-level `challengeType`. Per-challenge reset useEffect resets eight state slots; mode-aware handler-resident stale-state guard in `completeCurrentChallenge`. Between-challenge interstitial card with "Next Array →" affordance (same pattern as place-value-chart's `challenge-done` and area-model's "Next Problem →"). Replaced custom div-based UI with `Card` / `CardHeader` / `Badge` / `Button` shadcn primitives per CLAUDE.md Lumina theming pattern.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `taskDescription` templates `{{challengeType}}` + `{{totalChallenges}}` + `{{currentChallengeIndex}}`; `contextKeys` adds session-level keys; `constraints` clarifies the manifest must NOT supply specific row/column counts; description rewritten to reflect multi-array sessions; new `MULTI-ARRAY PACING` aiDirective.
 - [evaluation/types.ts](../evaluation/types.ts) — `ArrayGridMetrics` flattened from 19 fields to 9 (mirrors `BarModelMetrics` / `TapeDiagramMetrics` / `PlaceValueChartMetrics` / `AreaModelMetrics` / `FunctionMachineMetrics`).
@@ -1448,7 +1448,7 @@ The old `ArrayGridMetrics.taskType` enum had six values: `'build' | 'count' | 'm
 
 ### Why function-sketch next
 
-§3b's full-folder static-scan audit (2026-05-20) flagged `function-sketch` as the lowest-friction Bucket A entry to refactor next, ahead of `balance-scale` and `measurement-tools`. The §3b row predicted: "the per-mode subgenerators already exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`); each emits a singular result that just needs to be called N times in parallel and wrapped as `challenges[0..N-1]`. Same shape as bar-model's pilot refactor." This was confirmed in the file: the schema/component were already multi-instance-aware (`challenges: FunctionSketchChallenge[]`, `useChallengeProgress`, `usePhaseResults`, `PhaseSummaryPanel`, `usePrimitiveEvaluation`, `FunctionSketchMetrics`); only [gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711) was returning `challenges: [result.challenge]`.
+§3b's full-folder static-scan audit (2026-05-20) flagged `function-sketch` as the lowest-friction Bucket A entry to refactor next, ahead of `balance-scale` and `measurement-tools`. The §3b row predicted: "the per-mode subgenerators already exist (`generateIdentifyFeatures`, `generateClassifyShape`, `generateSketchMatch`, `generateCompareFunctions`); each emits a singular result that just needs to be called N times in parallel and wrapped as `challenges[0..N-1]`. Same shape as bar-model's pilot refactor." This was confirmed in the file: the schema/component were already multi-instance-aware (`challenges: FunctionSketchChallenge[]`, `useChallengeProgress`, `usePhaseResults`, `PhaseSummaryPanel`, `usePrimitiveEvaluation`, `FunctionSketchMetrics`); only [generate-function-sketch.ts:711](../service/math/generate-function-sketch.ts#L711) was returning `challenges: [result.challenge]`.
 
 ### What shipped (vs the §3b / §7 row)
 
@@ -1464,7 +1464,7 @@ The old `ArrayGridMetrics.taskType` enum had six values: `'build' | 'count' | 'm
 
 ### Files changed
 
-- [gemini-function-sketch.ts](../service/math/gemini-function-sketch.ts) — added `DEFAULT_INSTANCE_COUNT = 4` / `MAX_INSTANCE_COUNT = 6` constants, `subGeneratorFor` dispatcher, and a `Promise.all` fan-out orchestrator at the bottom. Sub-generators unchanged. Orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` so parallel calls don't collide on `Date.now()`.
+- [generate-function-sketch.ts](../service/math/generate-function-sketch.ts) — added `DEFAULT_INSTANCE_COUNT = 4` / `MAX_INSTANCE_COUNT = 6` constants, `subGeneratorFor` dispatcher, and a `Promise.all` fan-out orchestrator at the bottom. Sub-generators unchanged. Orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` so parallel calls don't collide on `Date.now()`.
 - [FunctionSketch.tsx](../primitives/visual-primitives/math/FunctionSketch.tsx) — re-keyed per-challenge reset effect from `[currentIndex]` to `[challenge?.id]` per §7 #5; added `recordedRef` stale-state guard at the top of `handleCheck` per §6a #8; rewrote `handleNext`'s `submitResult` payload to the flattened `FunctionSketchMetrics` shape; removed unused `controlPoints.length` from the metrics computation dependency list.
 - [evaluation/types.ts](../evaluation/types.ts) — `FunctionSketchMetrics` flattened from 8 fields to 9 (mode-specific → canonical aggregate). Mirrors `BarModelMetrics`.
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-challenge…orchestrator-same-mode pattern"; `constraints` clarifies the manifest must NOT supply specific functions, expressions, curves, or features; `taskDescription` templates `{{challengeType}}` + `{{totalChallenges}}` + `{{currentChallengeIndex}}`; `contextKeys` shrunk to scalar session-level keys; new `MULTI-FUNCTION PACING` aiDirective.
@@ -1490,7 +1490,7 @@ export interface FunctionSketchMetrics extends BasePrimitiveMetrics {
 
 #### §6i #1. "Component already multi-instance, generator already same-mode-dispatched" is the cheapest refactor shape
 
-Function-sketch is the second primitive in Workstream 3 (after fraction-bar) where the heavy lifting — component rewrite, per-challenge reset effect, eval-hook migration, `FunctionSketchMetrics` interface — was already done in a prior pass. The audit ([§3b](#3b-2026-05-20-full-math-folder-static-scan-audit--beyond-validationchallengecount), [gemini-function-sketch.ts:711](../service/math/gemini-function-sketch.ts#L711)) caught a generator that *looked* multi-instance at the type level (`challenges: FunctionSketchChallenge[]`) but was returning a one-element array. The fix was ~30 lines of orchestrator at the bottom of the generator + 5 surgical edits across component / metrics / catalog / tester. Total effort ~45 min vs the §7 "~1.5 days per primitive" estimate.
+Function-sketch is the second primitive in Workstream 3 (after fraction-bar) where the heavy lifting — component rewrite, per-challenge reset effect, eval-hook migration, `FunctionSketchMetrics` interface — was already done in a prior pass. The audit ([§3b](#3b-2026-05-20-full-math-folder-static-scan-audit--beyond-validationchallengecount), [generate-function-sketch.ts:711](../service/math/generate-function-sketch.ts#L711)) caught a generator that *looked* multi-instance at the type level (`challenges: FunctionSketchChallenge[]`) but was returning a one-element array. The fix was ~30 lines of orchestrator at the bottom of the generator + 5 surgical edits across component / metrics / catalog / tester. Total effort ~45 min vs the §7 "~1.5 days per primitive" estimate.
 
 **Generalization:** the static-scan audit shape from §3b (read the public `generateXxx`, check whether it fans out N or returns `[oneThing]`) is a better predictor of refactor difficulty than the §3a `challengeCount` audit. A `challenges?` field on the interface is necessary but not sufficient — the generator can advertise multi-instance shape and still ship singleton sessions. **Audit hook:** for every primitive whose interface has `challenges[]`, grep the generator for `challenges: [` (literal one-element wrap) before assuming it's healthy.
 
@@ -1498,7 +1498,7 @@ Function-sketch is the second primitive in Workstream 3 (after fraction-bar) whe
 
 The pre-refactor sub-generators each assigned `id: '${type}-${Date.now()}'`. With `await` calls in serial this was fine (each `Date.now()` differed by the network round-trip). With `Promise.all` across the same tick, all N calls resolve in the same millisecond and collide. `useChallengeProgress` uses these IDs as React keys and for `getChallengeId`, so collisions would silently break the per-challenge reset effect (effect re-runs on `challenge?.id` change; two challenges with the same ID = no re-run = phantom state from challenge N-1).
 
-**Resolution applied:** the orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` after `Promise.all` returns. This is the same fix bar-model used (`bm-${idx + 1}`, [gemini-bar-model.ts:705](../service/math/gemini-bar-model.ts#L705)).
+**Resolution applied:** the orchestrator reassigns IDs to `fs-${challengeType}-${idx + 1}` after `Promise.all` returns. This is the same fix bar-model used (`bm-${idx + 1}`, [generate-bar-model.ts:705](../service/math/generate-bar-model.ts#L705)).
 
 **Generalization (extension of §6a #7):** when refactoring a singleton sub-generator into a parallel orchestrator, audit any per-call uses of `Date.now()`, `Math.random()`, or other timing-derived identifiers and replace with index-derived IDs. The sub-generators don't need to know about the orchestrator's parallelism — the orchestrator owns ID assignment.
 
@@ -1514,7 +1514,7 @@ The pre-refactor catalog entry exported `contextKeys: ['title', 'context', 'chal
 
 | Step | Status |
 |---|---|
-| `npx tsc --noEmit` on touched files | ✅ Clean (FunctionSketch, gemini-function-sketch, MathPrimitivesTester, evaluation/types, catalog/math all clean; pre-existing scratch-pad variance noise unrelated) |
+| `npx tsc --noEmit` on touched files | ✅ Clean (FunctionSketch, generate-function-sketch, MathPrimitivesTester, evaluation/types, catalog/math all clean; pre-existing scratch-pad variance noise unrelated) |
 | `/eval-test function-sketch` across all 4 eval modes | ⏳ Owed |
 | Manual UI walk: pin `classify-shape`, finish 4 distinct curves, observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
 | Manual UI walk: pin `identify-features`, verify 4 distinct curves with varying feature counts | ⏳ Owed |
@@ -1561,7 +1561,7 @@ The pre-refactor catalog entry exported `contextKeys: ['title', 'context', 'chal
 
 ### Files changed
 
-- [gemini-balance-scale.ts](../service/math/gemini-balance-scale.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand/showTilt only). Six per-mode equation builders (`buildEquality`, `buildEqualityHard`, `buildOneStep`, `buildOneStepHard`, `buildTwoStepIntro`, `buildTwoStep`); `ALLOW_OPS_BY_TYPE` and `GRADE_BAND_BY_TYPE` lookup tables drive mode-derived defaults. `selectBalanceScaleChallenges` runs the selected builder N times with canonical-key dedup; falls back to accepting duplicates rather than blocking generation. Drops the legacy in-prompt `randomEquations` seed array + the post-Gemini balance-validation fallbacks (no longer needed because the pool service is mathematically deterministic and balanced by construction).
+- [generate-balance-scale.ts](../service/math/generate-balance-scale.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand/showTilt only). Six per-mode equation builders (`buildEquality`, `buildEqualityHard`, `buildOneStep`, `buildOneStepHard`, `buildTwoStepIntro`, `buildTwoStep`); `ALLOW_OPS_BY_TYPE` and `GRADE_BAND_BY_TYPE` lookup tables drive mode-derived defaults. `selectBalanceScaleChallenges` runs the selected builder N times with canonical-key dedup; falls back to accepting duplicates rather than blocking generation. Drops the legacy in-prompt `randomEquations` seed array + the post-Gemini balance-validation fallbacks (no longer needed because the pool service is mathematically deterministic and balanced by construction).
 - [BalanceScale.tsx](../primitives/visual-primitives/math/BalanceScale.tsx) — added `BalanceScaleChallengeType` (widened from 3 to 6 modes); extended `PHASE_TYPE_CONFIG` to all 6 modes; replaced the imperative per-challenge reset in `advanceChallenge` with a `useEffect` keyed on `currentChallengeId`; added `recordedRef` + `hintViewedRef` + `hintsViewedRef`; `handleVerify` now uses the standard §6a #11 score formula and stores `score` on `ChallengeResult`; new session-complete useEffect builds flattened metrics and calls `submitEvaluation` exactly once; `usePhaseResults` now passes a custom `getScore` that averages stored per-challenge scores; `aiPrimitiveData` rewritten to use `currentChallenge` (not `initialLeft`/`initialRight`); "Next Challenge" button relabelled to "Next Equation →" to match place-value-chart/area-model interstitial pattern.
 - [evaluation/types.ts](../evaluation/types.ts) — `BalanceScaleMetrics` flattened from 11 fields to 9 (mirrors `BarModelMetrics` / `TapeDiagramMetrics` / `PlaceValueChartMetrics` / `AreaModelMetrics` / `FunctionMachineMetrics` / `ArrayGridMetrics` / `FunctionSketchMetrics`).
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-equation balance scale session (3-6 equations of the same difficulty tier)"; `constraints` clarifies the manifest must NOT supply specific numbers, sides, or solutions; `taskDescription` templates `{{challengeType}}` + `{{currentChallengeIndex}}` + `{{totalChallenges}}`; `contextKeys` dropped per-challenge array fields, added scalar session-level keys; new `MULTI-EQUATION PACING` aiDirective.
@@ -1663,7 +1663,7 @@ The pre-refactor generator had a ~30-line block that detected an unbalanced equa
 
 ### Files changed
 
-- [gemini-measurement-tools.ts](../service/math/gemini-measurement-tools.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/unit/gradeBand only — five fields, no shape data). `poolConfigFor(mode, gradeBandHint)` returns `{widthCandidates, precisionStep, gradeBand}` per challengeType. `selectMeasurementChallenges` shuffles, dedups, sorts widths; `pickShapeType(idx)` enforces deterministic rectangle/square mix; `COLOR_POOL` / `LABEL_PREFIX` / `HINT_POOL` cycle through pre-written content. `estimate` mode filters the width pool to exclude whole numbers (force between-tick reading). Dropped the ~120-line post-Gemini fallback shape-array, color/label/hint defaulting, and precision-alignment loops — pool service is deterministic so the fallbacks are no longer needed (per §6j #4).
+- [generate-measurement-tools.ts](../service/math/generate-measurement-tools.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/unit/gradeBand only — five fields, no shape data). `poolConfigFor(mode, gradeBandHint)` returns `{widthCandidates, precisionStep, gradeBand}` per challengeType. `selectMeasurementChallenges` shuffles, dedups, sorts widths; `pickShapeType(idx)` enforces deterministic rectangle/square mix; `COLOR_POOL` / `LABEL_PREFIX` / `HINT_POOL` cycle through pre-written content. `estimate` mode filters the width pool to exclude whole numbers (force between-tick reading). Dropped the ~120-line post-Gemini fallback shape-array, color/label/hint defaulting, and precision-alignment loops — pool service is deterministic so the fallbacks are no longer needed (per §6j #4).
 - [MeasurementTools.tsx](../primitives/visual-primitives/math/MeasurementTools.tsx) — full rewrite. New `MeasurementToolsChallenge` and `MeasurementToolsChallengeType` exported; `MeasurementToolsData` reshaped with `challenges[]` + session-level keys. Per-challenge reset useEffect resets twelve state slots (answerInput, feedback, showHint, measureAttempts, convertStep, convertInput, convertFeedback, measuredValue, convertAttempts, hintViewedRef, recordedRef, plus shape position re-initialization for the current challenge). Shared `completeChallenge` helper centralizes per-challenge result recording with mode-aware scoring (§6k #2 below). New `PHASE_CONFIG` covers all four modes (measure / compare / estimate / convert). New `submittedRef` prevents double-submission of the session-complete metrics — needed because compare mode's `isFullyComplete` depends on `comparisonDone` flipping, which can cause the effect to fire twice without a ref guard.
 - [evaluation/types.ts](../evaluation/types.ts) — `MeasurementToolsMetrics` flattened from 7 mode-specific fields to 9 canonical aggregate fields (mirrors `BarModelMetrics` / `BalanceScaleMetrics`).
 - [catalog/math.ts](../service/manifest/catalog/math.ts) — `description` rewritten to lead with "Multi-shape ruler measurement session (3-6 distinct shapes of the same challenge type)"; `constraints` clarifies the manifest must NOT supply shape widths, colors, labels, or hints; `taskDescription` templates `{{challengeType}}` + `{{currentChallengeIndex}}` + `{{totalChallenges}}` + active-challenge fields; `contextKeys` reshaped to scalar session-level + active-challenge keys; new `MULTI-SHAPE PACING` aiDirective.
@@ -1753,7 +1753,7 @@ Every other multi-instance primitive in the math tester passes generator output 
 
 | Step | Status |
 |---|---|
-| `npx tsc --noEmit` on touched files | ✅ Clean (MeasurementTools, gemini-measurement-tools, MathPrimitivesTester, evaluation/types, catalog/math all clean; pre-existing scratch-pad `PrimitiveRenderer` variance noise unrelated and unchanged) |
+| `npx tsc --noEmit` on touched files | ✅ Clean (MeasurementTools, generate-measurement-tools, MathPrimitivesTester, evaluation/types, catalog/math all clean; pre-existing scratch-pad `PrimitiveRenderer` variance noise unrelated and unchanged) |
 | `/eval-test measurement-tools` across all 4 eval modes | ⏳ Owed |
 | Manual UI walk: pin `measure`, finish 4 distinct shapes (K-2 widths 1-8), observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
 | Manual UI walk: pin `estimate`, verify all 4 widths land on half-precision tick marks (no whole numbers) | ⏳ Owed |
@@ -1798,7 +1798,7 @@ Every other multi-instance primitive in the math tester passes generator output 
 
 ### Files changed
 
-- [gemini-slope-triangle.ts](../service/math/gemini-slope-triangle.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields, no per-line/triangle data). `SLOPE_POOL_BY_TYPE` / `RUN_POOL_BY_TYPE` per challengeType. `chooseYIntercept` keeps the triangle inside [-10, 10]. `selectSlopeTriangleChallenges` shuffles, dedups via canonical key, and sorts by `|slope|` ascending. Old per-call Gemini-driven generation (300+ lines of prompt + post-processing for one line + 1-3 triangles) replaced with ~400 lines of pure pool-service plumbing.
+- [generate-slope-triangle.ts](../service/math/generate-slope-triangle.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields, no per-line/triangle data). `SLOPE_POOL_BY_TYPE` / `RUN_POOL_BY_TYPE` per challengeType. `chooseYIntercept` keeps the triangle inside [-10, 10]. `selectSlopeTriangleChallenges` shuffles, dedups via canonical key, and sorts by `|slope|` ascending. Old per-call Gemini-driven generation (300+ lines of prompt + post-processing for one line + 1-3 triangles) replaced with ~400 lines of pure pool-service plumbing.
 - [SlopeTriangle.tsx](../primitives/visual-primitives/math/SlopeTriangle.tsx) — full rewrite. New `SlopeTriangleChallenge` and `SlopeTriangleChallengeType` exported; `SlopeTriangleData` reshaped with `challenges[]` + session-level keys + evaluation props. Per-challenge reset useEffect resets twelve state slots. Shared `completeChallenge` helper centralizes per-challenge result recording. New mode-specific submit handlers (`handleSubmitIdentifySlope` / `handleSubmitCalculate` / `handleSubmitDrawTriangle`) — each parses input, scores against `expectedRise` / `expectedRun` / `expectedSlope`, runs the stale-state guard, and calls `completeChallenge(true)` on correct. Calculate mode accepts both decimal and fraction inputs (`2`, `2/3`). Drag handles render only in `draw_triangle` mode. New progress-dots row keyed on `challenges[].id`. Pre-refactor `useState` + 760 lines of canvas-only logic replaced with multi-instance shell + canvas (canvas drawing reduced from the old 300+ lines of multi-triangle rendering to ~100 lines for one triangle per challenge).
 - [evaluation/types.ts](../evaluation/types.ts) — added `SlopeTriangleMetrics` (9 canonical fields, same shape as BalanceScale/MeasurementTools); added to `AnyPrimitiveMetrics` union.
 - [evaluation/index.ts](../evaluation/index.ts) — re-exported `SlopeTriangleMetrics` next to the other math metrics.
@@ -1857,7 +1857,7 @@ Pool-service primitives that don't have a fixed canvas viewport (factor-tree, ba
 
 | Step | Status |
 |---|---|
-| `npx tsc --noEmit` on touched files | ✅ Clean (gemini-slope-triangle.ts, SlopeTriangle.tsx, evaluation/types.ts, evaluation/index.ts, catalog/math.ts, MathPrimitivesTester.tsx all clean; the lone `PrimitiveRenderer.tsx` "LazyExoticComponent" complaint on the slope-triangle row is a pre-existing widespread issue affecting all 22 primitives in that registry and is not new). |
+| `npx tsc --noEmit` on touched files | ✅ Clean (generate-slope-triangle.ts, SlopeTriangle.tsx, evaluation/types.ts, evaluation/index.ts, catalog/math.ts, MathPrimitivesTester.tsx all clean; the lone `PrimitiveRenderer.tsx` "LazyExoticComponent" complaint on the slope-triangle row is a pre-existing widespread issue affecting all 22 primitives in that registry and is not new). |
 | `/eval-test slope-triangle` across all 3 eval modes | ⏳ Owed |
 | Manual UI walk: pin `identify_slope`, finish 4 distinct lines, observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
 | Manual UI walk: pin `calculate`, verify fractional-slope input parses (`2/3` form) and the score scales by attempt count | ⏳ Owed |
@@ -1904,7 +1904,7 @@ This is the most extreme version of §6l #1's "first-time evaluation wiring fits
 
 ### Files changed
 
-- [gemini-matrix.ts](../service/math/gemini-matrix.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/educationalContext/gradeBand only — five fields, no per-matrix data). Per-operation builders (`buildTransposeChallenge`, `buildAddSubtractChallenge`, `buildMultiplyChallenge`, `buildDeterminantChallenge`, `buildInverseChallenge`) each construct one `MatrixDisplayChallenge` with values + pre-computed expected answer. `selectMatrixChallenges` shuffles, dedups via `canonKey`, and falls back to duplicates rather than blocking. `inferGradeBand` parses the gradeLevel string. Dropped the ~250-line pre-refactor Gemini-driven generation + validation block — pool service is deterministic so the post-Gemini fallbacks are no longer needed (§6j #4).
+- [generate-matrix.ts](../service/math/generate-matrix.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/educationalContext/gradeBand only — five fields, no per-matrix data). Per-operation builders (`buildTransposeChallenge`, `buildAddSubtractChallenge`, `buildMultiplyChallenge`, `buildDeterminantChallenge`, `buildInverseChallenge`) each construct one `MatrixDisplayChallenge` with values + pre-computed expected answer. `selectMatrixChallenges` shuffles, dedups via `canonKey`, and falls back to duplicates rather than blocking. `inferGradeBand` parses the gradeLevel string. Dropped the ~250-line pre-refactor Gemini-driven generation + validation block — pool service is deterministic so the post-Gemini fallbacks are no longer needed (§6j #4).
 - [MatrixDisplay.tsx](../primitives/visual-primitives/math/MatrixDisplay.tsx) — **full rewrite**, 1349 lines → ~570 lines. New `MatrixDisplayChallenge` and `MatrixChallengeType` exported; `MatrixDisplayData` reshaped with `challenges[]` + session-level keys + evaluation props. `MatrixRenderer` for read-only display, `MatrixInput` for editable result with per-cell correctness coloring, `StepsReveal` for the on-demand walkthrough. Per-challenge reset useEffect resets six state slots. Shared `handleCheck` does both scalar and matrix-input scoring against `expectedScalar` / `expectedMatrix`. `handleNext` records an unrecorded challenge as incorrect (covers the "Skip" path) before calling `advanceProgress`. Session-complete useEffect submits aggregate metrics exactly once. CLAUDE.md shadcn theming throughout (Card, Button, Badge).
 - [evaluation/types.ts](../evaluation/types.ts) — added `MatrixDisplayMetrics` (9 canonical fields, same shape as BalanceScale/MeasurementTools/SlopeTriangle); added to `AnyPrimitiveMetrics` union.
 - [evaluation/index.ts](../evaluation/index.ts) — re-exported `MatrixDisplayMetrics` next to the other math metrics (auto-resorted by the linter to sit between `HistogramMetrics` and `SlopeTriangleMetrics`).
@@ -1955,7 +1955,7 @@ The 800+ lines of pre-refactor Sarrus / row-by-column / determinant SVG infograp
 
 | Step | Status |
 |---|---|
-| `npx tsc --noEmit` on touched files | ✅ Clean (no new errors in matrix-display, gemini-matrix, MathPrimitivesTester, evaluation/types, catalog/math; the pre-existing scratch-pad `PrimitiveRenderer` variance noise remains and is unrelated — MatrixDisplay joins the same list as BarModel / PlaceValueChart / TapeDiagram / FactorTree / AreaModel / FunctionMachine / ArrayGrid / FunctionSketch / BalanceScale / MeasurementTools / SlopeTriangle per §6e). |
+| `npx tsc --noEmit` on touched files | ✅ Clean (no new errors in matrix-display, generate-matrix, MathPrimitivesTester, evaluation/types, catalog/math; the pre-existing scratch-pad `PrimitiveRenderer` variance noise remains and is unrelated — MatrixDisplay joins the same list as BarModel / PlaceValueChart / TapeDiagram / FactorTree / AreaModel / FunctionMachine / ArrayGrid / FunctionSketch / BalanceScale / MeasurementTools / SlopeTriangle per §6e). |
 | `/eval-test matrix-display` across all 4 eval modes | ⏳ Owed |
 | Manual UI walk: pin `transpose`, finish 3 distinct matrices (alternating 2×3 / 3×2), observe `PhaseSummaryPanel` + tester metrics breakdown | ⏳ Owed |
 | Manual UI walk: pin `add_subtract`, verify per-cell red/green correctness coloring after a wrong submit | ⏳ Owed |
@@ -2093,7 +2093,7 @@ registration / catalog / tester surface edits.
 
 ### Files changed
 
-- [gemini-histogram.ts](../service/math/gemini-histogram.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields, no per-challenge data). Distribution-shape builders (`buildSymmetric`, `buildRightSkewed`, `buildLeftSkewed`, `buildBimodal`, `buildUniform`) emit datasets with named shape signatures. Per-mode builders (`buildIdentifyShape`, `buildFindModalBin`, `buildReadFrequency`, `buildEstimateCenter`) wrap shape builders with mode-specific context (test-score / height / temperature / etc. pools), bin configs, and pre-computed expected answers. `selectHistogramChallenges` runs N challenges with shape + context rotation. `snapToBin` helper rounds estimate-center input to the nearest bin midpoint for tolerance-based scoring. Old per-call Gemini-driven generation replaced.
+- [generate-histogram.ts](../service/math/generate-histogram.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields, no per-challenge data). Distribution-shape builders (`buildSymmetric`, `buildRightSkewed`, `buildLeftSkewed`, `buildBimodal`, `buildUniform`) emit datasets with named shape signatures. Per-mode builders (`buildIdentifyShape`, `buildFindModalBin`, `buildReadFrequency`, `buildEstimateCenter`) wrap shape builders with mode-specific context (test-score / height / temperature / etc. pools), bin configs, and pre-computed expected answers. `selectHistogramChallenges` runs N challenges with shape + context rotation. `snapToBin` helper rounds estimate-center input to the nearest bin midpoint for tolerance-based scoring. Old per-call Gemini-driven generation replaced.
 - [Histogram.tsx](../primitives/visual-primitives/math/Histogram.tsx) — full rewrite. New `HistogramChallenge` and `HistogramChallengeType` exported; `HistogramData` reshaped with `challenges[]` + session-level keys + evaluation props. Per-challenge reset useEffect resets nine state slots. Shared `completeChallenge` helper centralizes per-challenge result recording. Mode-specific submit handlers; `HistogramChart` subcomponent now reads `clickable` / `showFrequency` / `targetBin` / `selectedBinIndex` flags from the active mode. Stats panel auto-hides when `showStatistics === false`. Frequency labels hide for find_modal_bin / read_frequency. New `PHASE_CONFIG` covers all four modes.
 - [evaluation/types.ts](../evaluation/types.ts) — added `HistogramMetrics` (9 canonical fields, same shape as BalanceScale / MeasurementTools / SlopeTriangle / MatrixDisplay); added to `AnyPrimitiveMetrics` union.
 - [evaluation/index.ts](../evaluation/index.ts) — re-exported `HistogramMetrics`.
@@ -2197,7 +2197,7 @@ The gates are session-level (set on `HistogramData` at generation time) for `sho
 
 ### Files changed
 
-- [gemini-systems-equations.ts](../service/math/gemini-systems-equations.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields). `SLOPE_POOL_BY_TYPE` per challengeType; `ELIM_COEF_POOL` for elimination coefficients. `buildSlopeInterceptChallenge` back-solves y-intercepts from a chosen (x₀, y₀); `buildEliminationChallenge` back-solves c from chosen (a, b, x₀, y₀). Both use `inViewport()` to reject lines that wouldn't be drawable. `selectSystemsEquationsChallenges` shuffles, dedups via canonical key, sorts by `|x₀| + |y₀|`.
+- [generate-systems-equations.ts](../service/math/generate-systems-equations.ts) — full rewrite around the pool service. Slim wrapper schema (Gemini emits title/description/challengeType/gradeBand only — four fields). `SLOPE_POOL_BY_TYPE` per challengeType; `ELIM_COEF_POOL` for elimination coefficients. `buildSlopeInterceptChallenge` back-solves y-intercepts from a chosen (x₀, y₀); `buildEliminationChallenge` back-solves c from chosen (a, b, x₀, y₀). Both use `inViewport()` to reject lines that wouldn't be drawable. `selectSystemsEquationsChallenges` shuffles, dedups via canonical key, sorts by `|x₀| + |y₀|`.
 - [SystemsEquationsVisualizer.tsx](../primitives/visual-primitives/math/SystemsEquationsVisualizer.tsx) — full rewrite. New `SystemsEquationsChallenge` and `SystemsEquationsChallengeType` exported; `SystemsEquationsVisualizerData` reshaped with `challenges[]` + session-level keys + evaluation props. Per-challenge reset useEffect resets all per-challenge state. Shared `completeChallenge` helper. New ordered (x, y) input pair with parse + scoring against `expectedX` / `expectedY`. Canvas drawing reads `slope` / `yIntercept` for both forms (one drawing path); equation display reads `display` (form-aware). New `PHASE_CONFIG_BY_TYPE` covers all three modes.
 - [evaluation/types.ts](../evaluation/types.ts) — added `SystemsEquationsMetrics` with `type: 'systems-equations-visualizer'` (matches catalog id, not a shorter slug); added to `AnyPrimitiveMetrics` union.
 - [evaluation/index.ts](../evaluation/index.ts) — re-exported `SystemsEquationsMetrics`.
@@ -2294,11 +2294,11 @@ After `factor-tree` establishes the pattern, apply to:
 | `place-value-chart` ✅ **SHIPPED** | ~~`targetNumber`~~ → `challenges: PlaceValueChartChallenge[]` (default 3, max 6 per §6d pilot decision) | Shipped | **Pool service** (value-only — leverages existing `createNumberPool` per [NUMBER_POOL_SERVICE.md](../service/math/NUMBER_POOL_SERVICE.md)) | Shipped. See §6d for ship details. Pilot at 3 instances. New within-challenge "challenge-done" phase with explicit "Next Number" affordance — candidate pattern for other multi-phase primitives. |
 | `percent-bar` ✅ **SHIPPED** | ~~single `scenario`/`challengeType` + in-component `explore → practice → apply` phase walk on one problem~~ → `challenges: PercentBarChallenge[]` (default 4, max 6) | Shipped | **Pool service** (per-mode scenario builders: 4 modes × 5-7 templates × rate/base pools) | Shipped 2026-05-23. See §6q. Confirmed the §6f #1 in-component phase navigator anti-pattern (explore/practice/apply walk on one shared problem). Refactor: dropped the navigator, made each challenge an independent percent problem of the pinned eval mode (`direct` / `subtraction` / `addition` / `comparison`), and used a pre-authored scenario template pool — scenarios like "$50 shirt, 25% off" are parameterized from `(rate, base) => string` template functions per mode. Per-mode `targetPercent` derivation is now in code (§6q #1) — subtraction targets `100 - rate`, comparison targets `max(rateA, rateB)`. Canonical 9-field metrics collapsed from a 21-field per-phase shape (§6q #4). |
 | `double-number-line` ✅ **SHIPPED** | ~~single `contextQuestion`/labels + 3-phase explore→practice→apply walk~~ → `challenges: DoubleNumberLineChallenge[]` (default 4, max 6) with shared session-level `topLabel` / `bottomLabel` / `unitRate` | Shipped | **Hybrid: 1 Gemini wrapper call + local per-mode pool construction** (new pattern, §6r #1) | Shipped 2026-05-23. See §6r. Context coherence enforced by construction — the wrapper Gemini call pins `(topLabel, bottomLabel, unitRateOutput)` once per session and emits a pool of candidate `askInputs: number[]`; local per-mode builders (`buildEquivalentRatiosChallenge` / `buildFindMissingChallenge` / `buildUnitRateChallenge`) deterministically derive `givenPoints` / `targetPoints` / `prompt` / `hint` per challenge. Same phase-navigator anti-pattern as percent-bar (§6q) — dropped. Includes `correctInvertedRatio` validator catching Gemini emitting `unitRate=1/N` when context states `1 X = N Y` (§6r #2). New "hybrid" generator pattern is now a documented third option alongside Fork A (pool-service) and Fork B (orchestrator). |
-| `area-model` ✅ **SHIPPED** | ~~singular `factor1Parts`/`factor2Parts`~~ → `challenges: AreaModelChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local per-mode operand generators in [gemini-area-model.ts](../service/math/gemini-area-model.ts)) | Shipped. See §6e for ship details. Audit resolved Open Q #5: was confirmed Bucket A (the "6-10 number pairs" was prompt-level seed for ONE call, not a multi-instance array). User-visible "Try Another Problem replays the same problem" bug fixed by replacing reset-local-state with `advance()`. |
-| `function-machine` ✅ **SHIPPED** | ~~single `rule` with multiple inputs~~ → `challenges: FunctionMachineChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local `selectFunctionMachineRules` in [gemini-function-machine.ts](../service/math/gemini-function-machine.ts)) | Shipped. See §6f for ship details. Design Q resolved: N rules per session (not N inputs of one rule). Dropped the in-component 4-phase navigator — eval mode === interaction shape (§6f #1). Dropped orphan chaining feature (§6f #5). |
+| `area-model` ✅ **SHIPPED** | ~~singular `factor1Parts`/`factor2Parts`~~ → `challenges: AreaModelChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local per-mode operand generators in [generate-area-model.ts](../service/math/generate-area-model.ts)) | Shipped. See §6e for ship details. Audit resolved Open Q #5: was confirmed Bucket A (the "6-10 number pairs" was prompt-level seed for ONE call, not a multi-instance array). User-visible "Try Another Problem replays the same problem" bug fixed by replacing reset-local-state with `advance()`. |
+| `function-machine` ✅ **SHIPPED** | ~~single `rule` with multiple inputs~~ → `challenges: FunctionMachineChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local `selectFunctionMachineRules` in [generate-function-machine.ts](../service/math/generate-function-machine.ts)) | Shipped. See §6f for ship details. Design Q resolved: N rules per session (not N inputs of one rule). Dropped the in-component 4-phase navigator — eval mode === interaction shape (§6f #1). Dropped orphan chaining feature (§6f #5). |
 | `ordinal-line` ✅ **SHIPPED** | ~~Bucket B-mixed: orchestrator emitted one challenge per allowed type → 1 challenge in single-mode~~ → branches on `allowedTypes.size === 1` and builds 4 distinct instances of the pinned type | Shipped | **Pool service** for 4 modes (identify, match, relative-position, build-sequence) + **orchestrator (parallel calls with pre-randomized clue orderings)** for sequence-story | Shipped 2026-05-19. See §6g for ship details. **Not in the original §3 audit** — surfaced as the third bucket (B-mixed) via user report. Component required zero changes (already wired to `useChallengeProgress`). |
-| `array-grid` ✅ **SHIPPED** | ~~Bucket A (§3a new) — singular `targetRows`/`targetColumns`~~ → `challenges: ArrayGridChallenge[]` (default 4, max 6) | Shipped | **Pool service** (value-only — local per-mode dimension generators in [gemini-array-grid.ts](../service/math/gemini-array-grid.ts)) | Shipped 2026-05-19. See §6h. Confirmed the §3a prediction — "likely the easiest of the new Bucket A entries." Pool-service pattern matched factor-tree / place-value-chart / area-model. |
-| `fraction-bar` ✅ **SHIPPED** | ~~Bucket A (§3a new) — singular `numerator` / `denominator`~~ → `challenges: FractionBarChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local per-mode operand generators in [gemini-fraction-bar.ts](../service/math/gemini-fraction-bar.ts)) | Shipped 2026-05-19. Per-§3a prediction we expected per-mode shape divergence, but in practice all four modes (identify, build, compare, add_subtract) only differ in operand difficulty — the within-challenge interaction shape is identical (numerator MC → denominator MC → shade bar). So a single per-mode operand generator + local MC distractor builder was sufficient; no per-mode UI dispatch needed. Same pool-service template as area-model / array-grid. |
+| `array-grid` ✅ **SHIPPED** | ~~Bucket A (§3a new) — singular `targetRows`/`targetColumns`~~ → `challenges: ArrayGridChallenge[]` (default 4, max 6) | Shipped | **Pool service** (value-only — local per-mode dimension generators in [generate-array-grid.ts](../service/math/generate-array-grid.ts)) | Shipped 2026-05-19. See §6h. Confirmed the §3a prediction — "likely the easiest of the new Bucket A entries." Pool-service pattern matched factor-tree / place-value-chart / area-model. |
+| `fraction-bar` ✅ **SHIPPED** | ~~Bucket A (§3a new) — singular `numerator` / `denominator`~~ → `challenges: FractionBarChallenge[]` (default 3, max 6) | Shipped | **Pool service** (value-only — local per-mode operand generators in [generate-fraction-bar.ts](../service/math/generate-fraction-bar.ts)) | Shipped 2026-05-19. Per-§3a prediction we expected per-mode shape divergence, but in practice all four modes (identify, build, compare, add_subtract) only differ in operand difficulty — the within-challenge interaction shape is identical (numerator MC → denominator MC → shade bar). So a single per-mode operand generator + local MC distractor builder was sufficient; no per-mode UI dispatch needed. Same pool-service template as area-model / array-grid. |
 | `strategy-picker` | **Bucket B-single** (§3a new) — `challenges[]` exists but generator emits exactly one | bump generator to pre-select N distinct equations per mode | **Pool service** (equations) | Newly identified in §3a re-audit. `challengeCount=1` not 0 — could be a one-line prompt bump if the orchestration shape allows it, or a small refactor. Audit before scoping. |
 
 ### Mandatory checklist for each Bucket A refactor (derived from pilot)
@@ -2376,7 +2376,7 @@ export interface FooData {
 
 Per §6a #1:
 
-**Fork A — pool service (value-only per-challenge data).** Reference: [gemini-factor-tree.ts](../service/math/gemini-factor-tree.ts).
+**Fork A — pool service (value-only per-challenge data).** Reference: [generate-factor-tree.ts](../service/math/generate-factor-tree.ts).
 
 ```ts
 // 1. Gemini call emits ONLY the wrapper (title, description, mode flags).
@@ -2387,7 +2387,7 @@ const challenges = rootValues.map((v, i) => ({ id: `foo-${i + 1}`, value: v }));
 return { ...wrapper, challenges };
 ```
 
-**Fork B — orchestrated parallel Gemini calls (content-bearing per-challenge data).** Reference: [gemini-coin-counter.ts:657-755](../service/math/gemini-coin-counter.ts#L657).
+**Fork B — orchestrated parallel Gemini calls (content-bearing per-challenge data).** Reference: [generate-coin-counter.ts:657-755](../service/math/generate-coin-counter.ts#L657).
 
 ```ts
 // One Gemini call per challenge type; results merged.
@@ -2461,7 +2461,7 @@ This pattern is used by `TenFrame`, `CountingBoard`, `NumberLine`, `FunctionMach
 
 | Day | Task | Deliverable |
 |-----|------|-------------|
-| Mon | Refactor `FactorTreeData` + `gemini-factor-tree.ts` per §6 | New schema + generator |
+| Mon | Refactor `FactorTreeData` + `generate-factor-tree.ts` per §6 | New schema + generator |
 | Tue | Refactor `FactorTree.tsx` to use `useChallengeProgress` | Component working with array |
 | Wed | Update tester; `/eval-test factor-tree` | Pass |
 | Wed | Manual walk: pin guided_small, confirm 4 distinct composites with summary panel | UI verified |
@@ -2519,6 +2519,6 @@ This pattern is used by `TenFrame`, `CountingBoard`, `NumberLine`, `FunctionMach
 2. **Variance enforcement.** ~~How strictly does the generator need to vary surface details across instances?~~ **Resolved by pilot:** for value-only data, deterministic pool selection with a "≥1 odd"-style variance guarantee beats anything prompt-based. Don't rely on Gemini for variance — structured output is convergent. For content-bearing data, the orchestrator pattern (one Gemini call per type) gives natural variance from independent generations.
 3. **Tester UI implications.** ~~The Lumina tester currently renders one configuration.~~ **Resolved by pilot:** the tester forwards generator output via structural typing and worked unchanged after factor-tree's shape change. Existing primitive-internal navigation (Next Challenge button + progress dots) is sufficient — no tester-side affordance needed.
 4. ~~**`function-machine`-specific design.** Is one rule with N inputs already a "multi-instance" session? Or should a single mode visit N rules? Discussion needed before refactor.~~ **Resolved (2026-05-19, §6f):** N rules per session of the SAME eval mode. "N inputs of one rule" was what the pre-refactor primitive already did — and that's what made it Bucket A. Dropped the in-component 4-phase navigator (eval mode === interaction shape) and the orphan chaining feature.
-5. ~~**`area-model` reality check.** Prompt at [gemini-area-model.ts:212](../service/math/gemini-area-model.ts#L212) mentions "6-10 number pairs for variety" — is this primitive already in Bucket B (just with weird wording), or is it generating 6-10 cells *within one* multiplication? Audit before scoping.~~ **Resolved (2026-05-19, §6e):** confirmed Bucket A. The "6-10 number pairs" was a prompt-level randomization seed for ONE Gemini call ([gemini-area-model.ts:212-220](../service/math/gemini-area-model.ts) pre-refactor) — Gemini still emitted one `factor1Parts`/`factor2Parts` pair per response. Component-side "Try Another Problem" reset local state without re-generating, replaying the same problem (user-observed bug). Refactored to pool-service multi-instance per §6e.
+5. ~~**`area-model` reality check.** Prompt at [generate-area-model.ts:212](../service/math/generate-area-model.ts#L212) mentions "6-10 number pairs for variety" — is this primitive already in Bucket B (just with weird wording), or is it generating 6-10 cells *within one* multiplication? Audit before scoping.~~ **Resolved (2026-05-19, §6e):** confirmed Bucket A. The "6-10 number pairs" was a prompt-level randomization seed for ONE Gemini call ([generate-area-model.ts:212-220](../service/math/generate-area-model.ts) pre-refactor) — Gemini still emitted one `factor1Parts`/`factor2Parts` pair per response. Component-side "Try Another Problem" reset local state without re-generating, replaying the same problem (user-observed bug). Refactored to pool-service multi-instance per §6e.
 6. ~~**K-3 only, or all-math sweep?**~~ **Resolved (2026-05-20, §3b):** static-scan across all 57 math generators confirmed the Bucket A pattern persists in upper grades (histogram, matrix, slope-triangle, systems-equations, two-way-table) and mid-elementary (function-sketch, balance-scale, measurement-tools). Workstream 1 prompt-floor updates apply across all math (and §3b added ten-frame / regrouping-workbench / equation-builder / number-bond to the §5 table). Workstream 3 schema refactors are prioritized K-3 first, mid-elementary second, upper-grade last — see §3b sequencing table. The "K-3 only" framing was a useful initial scope; the pattern itself isn't grade-band-specific.
 7. **(New, from pilot)** Should `selectFactorTreeRootValues` be generalized into the shared `numberPoolService` as a `createCandidateSetPool({ candidates, count, varianceGuarantees })` helper? Workstream 3 has two more value-only primitives (`place-value-chart`, `area-model`) — if their selection logic looks similar, generalize after the second use, not before.

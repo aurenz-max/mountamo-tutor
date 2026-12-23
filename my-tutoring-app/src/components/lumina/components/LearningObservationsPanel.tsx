@@ -31,7 +31,7 @@ export default function LearningObservationsPanel({ observations = [], loadStatu
       {(showSample || observations.length > 0) && <div className="space-y-5">
         <div role="status" className="space-y-2">
           <LuminaBadge accent={showSample || draft ? 'amber' : 'emerald'}>{showSample ? 'Sample profile' : draft ? 'Unsaved observation preview' : 'Saved observations'}</LuminaBadge>
-          <p className="text-sm text-amber-200">{showSample ? 'Fictional evidence, not your results. Preview only: nothing here is saved or sent to Gemini.' : draft ? 'Distilled from this activity’s recorded responses. This tentative observation is not saved or used to change your next activity.' : 'Distilled from submitted activity evidence. These are hypotheses, not mastery judgments. The context preview below does not send a new Gemini request.'}</p>
+          <p className="text-sm text-amber-200">{showSample ? 'Fictional evidence, not your results. Preview only: nothing here is saved or sent to the model.' : draft ? 'Distilled from this activity’s recorded responses. This tentative observation is not saved or used to change your next activity.' : 'Distilled from submitted activity evidence. These are hypotheses, not mastery judgments. The context preview below does not send a new AI request.'}</p>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           {decisions.map(({ observation: o, selected, reason }) => <LuminaCard key={o.id}>

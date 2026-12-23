@@ -5,7 +5,7 @@
  * Every item is a job (move a load of people or tons of cargo) and a set of vehicles, each card showing what ONE trip
  * carries and costs (dollars, hours, kg of CO2). A vehicle does every trip itself, one after another, so its totals
  * are trips x the per-trip figure, and trips = the load / what one trip carries, rounded up (a part-full trip is still
- * a trip). Code builds the numbers and the key; Gemini writes only the names (title, places, what is moved, which
+ * a trip). Code builds the numbers and the key; the model writes only the names (title, places, what is moved, which
  * vehicle the lesson is about). Each mode is one task:
  * - single_constraint: one limit (a budget, a time or a CO2 cap); exactly one vehicle can do the job within it.
  * - multi_constraint: two limits; exactly one vehicle keeps both, and the others each break one or both.

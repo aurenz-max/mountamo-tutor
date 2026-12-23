@@ -1,7 +1,7 @@
 # Contract: systems-equations-visualizer
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C20) for the workspace and lever requirements only. A full `/primitive-contract systems-equations-visualizer` derivation (consumers per skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/SystemsEquationsVisualizer.tsx` · **Workspace:** `systemsEquationsWorkspace.ts` · **Levers:** `systemsEquationsLevers.ts` · **Generator:** `service/math/gemini-systems-equations.ts` · **Oracle:** `service/qa/oracles/systems-equations-visualizer.ts` · **Boss:** `systemsEquations.card.ts` + `systemsEquations.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`systems-equations-visualizer`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/SystemsEquationsVisualizer.tsx` · **Workspace:** `systemsEquationsWorkspace.ts` · **Levers:** `systemsEquationsLevers.ts` · **Generator:** `service/math/generate-systems-equations.ts` · **Oracle:** `service/qa/oracles/systems-equations-visualizer.ts` · **Boss:** `systemsEquations.card.ts` + `systemsEquations.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`systems-equations-visualizer`)
 
 ## Requirements
 

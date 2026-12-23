@@ -1,9 +1,10 @@
 // Prints each tier band of an item space: how many items, by structure, with sample computations.
 //   node scripts/difficulty-lab/item-space-table.mjs <space-id>
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-process.env.GEMINI_API_KEY ??= 'unused-no-calls';
+process.env.OPENAI_API_KEY ??= 'unused-no-calls';
 const id = process.argv[2] ?? 'mult-div-facts';
 const root = process.cwd();
 const server = await vite.createServer({

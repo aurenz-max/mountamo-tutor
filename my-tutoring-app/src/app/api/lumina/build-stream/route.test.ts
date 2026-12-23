@@ -2,13 +2,13 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 const { build, judge } = vi.hoisted(() => ({ build: vi.fn(), judge: vi.fn() }));
-vi.mock('@/components/lumina/service/geminiService', () => ({
+vi.mock('@/components/lumina/service/lessonService', () => ({
   buildCompleteExhibitFromManifest: build,
 }));
-vi.mock('@/components/lumina/service/manifest/gemini-manifest', () => ({}));
-vi.mock('@/components/lumina/service/curator-brief/gemini-curator-brief', () => ({}));
-vi.mock('@/components/lumina/service/knowledge-check/gemini-knowledge-check', () => ({}));
-vi.mock('@/components/lumina/service/scratch-pad/gemini-scratch-pad', () => ({}));
+vi.mock('@/components/lumina/service/manifest/generate-manifest', () => ({}));
+vi.mock('@/components/lumina/service/curator-brief/generate-curator-brief', () => ({}));
+vi.mock('@/components/lumina/service/knowledge-check/generate-knowledge-check', () => ({}));
+vi.mock('@/components/lumina/service/scratch-pad/generate-scratch-pad', () => ({}));
 vi.mock('@/components/lumina/service/qa/lessonCoverage/shadow', () => ({
   runLessonCoverageShadowEval: judge,
 }));

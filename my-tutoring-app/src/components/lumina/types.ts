@@ -300,7 +300,7 @@ import type {
   EvidenceClaim,
   SynthesisOption,
   FeatureExhibitData,
-} from './service/feature-exhibit/gemini-feature-exhibit';
+} from './service/feature-exhibit/generate-feature-exhibit';
 export type {
   FeatureSection,
   EvidenceClaim,
@@ -691,7 +691,7 @@ export const K_STIMULUS_INSET_TYPES: readonly InsetType[] =
   ['number-sentence', 'arrangement', 'glyph-card', 'number-line'] as const;
 
 /** The curriculum subject_ids used to scope curriculum attribution. Single source of
- *  truth for the Gemini schema `enum`s (manifest, practice, knowledge-check orchestrator)
+ *  truth for the AI schema `enum`s (manifest, practice, knowledge-check orchestrator)
  *  and runtime validation. See BaseProblemData.subject / ExhibitManifest.subject. */
 export const CURRICULUM_SUBJECT_IDS = ['MATHEMATICS', 'LANGUAGE_ARTS', 'SCIENCE', 'SOCIAL_STUDIES'] as const;
 export type CurriculumSubjectId = typeof CURRICULUM_SUBJECT_IDS[number];
@@ -1357,7 +1357,7 @@ export interface LessonSegment {
 }
 
 export interface GeneratedMediaAsset {
-  audioBase64: string | null; // Raw base64 audio data (PCM) from Gemini TTS
+  audioBase64: string | null; // Raw base64 audio data (PCM) from text-to-speech
   imageUrl: string | null; // Base64 data URL or null if generation failed
 }
 
@@ -1879,11 +1879,11 @@ export interface TutoringScaffold {
 }
 
 /**
- * Optional tuning of Gemini Live's automatic voice-activity detection for
+ * Optional tuning of Live voice's automatic voice-activity detection for
  * sessions hosting a primitive. Generic transport — the backend clamps values
  * and ignores unknown keys. Declared on the catalog entry (like `tutoring`)
  * so BOTH connect paths honor it: a standalone connect falls back to it, and
- * a lesson session scans the manifest and applies it at auth (Gemini audio
+ * a lesson session scans the manifest and applies it at auth (the model audio
  * config is fixed at session creation and cannot change on a primitive switch).
  */
 export interface AudioInputConfig {
@@ -1891,7 +1891,7 @@ export interface AudioInputConfig {
   end_sensitivity?: 'high' | 'low';
   silence_duration_ms?: number;
   prefix_padding_ms?: number;
-  /** Disable Gemini's automatic VAD entirely; the surface brackets every
+  /** Disable the model's automatic VAD entirely; the surface brackets every
    *  learner turn itself via sendActivityStart/sendActivityEnd (DI packs). */
   manual_activity?: boolean;
 }
@@ -2038,7 +2038,7 @@ export interface ComponentDefinition {
   constraints?: string; // e.g. "Max 1 per page" or "Requires numeric data"
   /**
    * A 3D scene the learner works by orbiting, panning or steering a camera (three.js). Too much for a toddler or
-   * preschooler to operate, so `catalogForGradeLevel` (gemini-manifest.ts) never shows it to a toddler or preschool
+   * preschooler to operate, so `catalogForGradeLevel` (generate-manifest.ts) never shows it to a toddler or preschool
    * lesson, its specialist suggestions or its detours.
    */
   scene3d?: true;
@@ -2082,7 +2082,7 @@ export interface ComponentDefinition {
      * transcripts named no right answer wrong (qa/tutor-reports/spoken-miss/rp2-*).
      */
     missFromWords?: readonly string[] };
-  /** Optional Gemini Live audio-input request (e.g. manual voice-activity for
+  /** Optional Live voice audio-input request (e.g. manual voice-activity for
    *  DI live-judged packs). Sent at WebSocket auth; a lesson session applies it
    *  when ANY of its manifest items declares one. */
   audioInput?: AudioInputConfig;
@@ -2353,7 +2353,7 @@ export interface SessionBrief {
 }
 
 /**
- * Complete practice manifest returned by Gemini.
+ * Complete practice manifest returned by the model.
  */
 export interface PracticeManifest {
   topic: string;

@@ -53,7 +53,7 @@ import { cutInto, equalBuildMiss, equalWays, makesEqual, readBuild } from '../..
  *    fractions (numerator always 1), so a numerator-keyed variety check would
  *    false-fire on every clean identify generation. Also flags an exact-duplicate
  *    fraction card, but ONLY outside `identify`: identify draws from a 5-fraction
- *    pool and cycles it at count 7 (identifyOperands, gemini-fraction-bar.ts:270-289),
+ *    pool and cycles it at count 7 (identifyOperands, generate-fraction-bar.ts:270-289),
  *    so a repeated card there is in-contract, not a desync — the other modes dedup.
  *  - schema            : numerator/denominator integers; both choice arrays are
  *    non-empty integer arrays with unique options (checkUniqueOptions); ≥3
@@ -82,7 +82,7 @@ import { cutInto, equalBuildMiss, equalWays, makesEqual, readBuild } from '../..
 
 const KNOWN_TYPES = new Set(['identify', 'build', 'larger_denominators', 'compare', 'add_subtract', 'build_equal']);
 // Intrinsic denominator ceiling when neither the harness nor the topic names one:
-// the top of the larger_denominators denominator window (gemini-fraction-bar.ts:308-323).
+// the top of the larger_denominators denominator window (generate-fraction-bar.ts:308-323).
 const INTRINSIC_MAX_DENOMINATOR = 12;
 
 function isInt(v: unknown): v is number {

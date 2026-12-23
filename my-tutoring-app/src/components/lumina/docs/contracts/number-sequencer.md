@@ -1,7 +1,7 @@
 # Contract: number-sequencer
 
 - **Derived:** 2026-08-04 · evidence window: Grade-1 census 2026-08-01, eval reports 2026-03-15 through 2026-06-14, generator/component/oracle source
-- **Component:** `primitives/visual-primitives/math/NumberSequencer.tsx` · **Generator:** `service/math/gemini-number-sequencer.ts` · **Catalog:** `service/manifest/catalog/math.ts`
+- **Component:** `primitives/visual-primitives/math/NumberSequencer.tsx` · **Generator:** `service/math/generate-number-sequencer.ts` · **Catalog:** `service/manifest/catalog/math.ts`
 - **Status:** VERIFIED — reader-fit 14h compatible 2026-08-04
 
 Derived before widening the Grade-1 ceiling for reader-fit **14h**. The census of
@@ -83,7 +83,7 @@ Sorted pools and rotations of sorted pools (which leave every card but one alrea
 beside its neighbour) are forbidden on every path — model output, support-tier
 reshape, and the deterministic fallback. Code owns this presentation; the shuffle is
 seeded from the card values so the same set always renders the same way. Enforced in
-`gemini-number-sequencer.ts` (`shuffleOrderCards` + the post-generation guard) and
+`generate-number-sequencer.ts` (`shuffleOrderCards` + the post-generation guard) and
 checked by the oracle's `answer-leak` rule, which is scoped to `order-cards` alone.
 
 For the null-fill modes and `count-from` the visible SEQUENCE terms are the intended
@@ -91,7 +91,7 @@ stimulus, so the oracle's pool check does not apply to them. That exemption cove
 the sequence only, never the instruction text: a `count-from` instruction must not
 state every value in `correctAnswers`. One modelled step is easy-tier scaffolding;
 the whole continuation is the answer key written out, and the student is left with
-nothing to produce. Enforced in `gemini-number-sequencer.ts` by the post-parse
+nothing to produce. Enforced in `generate-number-sequencer.ts` by the post-parse
 `instructionLeaksAnswers` filter, which runs after the support-tier reshape (so it
 sees the final run) and drops offending challenges into the deterministic backfill.
 
@@ -109,7 +109,7 @@ end). No two challenges in a session may work the same number WINDOW — the mod
 the values involved, presentation aside — and a rejected duplicate is replaced by a
 distinct in-range window rather than shortening the session.
 
-Enforced in `gemini-number-sequencer.ts` (`chooseBlankIndices` / `placeBlanks` /
+Enforced in `generate-number-sequencer.ts` (`chooseBlankIndices` / `placeBlanks` /
 `windowSignature`). Demanded by K `COUNT001-01-H` (atlas finding NS-4: the blank sat
 in slot two on 10/10 items and `1, _, 3, 4` was served two or three times per
 session). Probe: two `/api/lumina/eval-test?componentId=number-sequencer&evalMode=fill_missing`
@@ -137,7 +137,7 @@ draws — every window distinct, blanks covering at least three slots.
 - **Demanded by:** math-k COUNT001-02-H ("count backwards from 10 to 0"), OPS001-03-A ("forward and backward within 5").
 - **Compatibility:** R1 holds (runs are added only where count-from is in the pin); R3 is Grade 1 and untouched;
   R4/R6 hold (the range derivation and key gate run after); R7 holds (the run length is the tier's count).
-- **Probe:** `gemini-number-sequencer.count-back.test.ts`; live `/eval-test` count_from on a count-back objective.
+- **Probe:** `generate-number-sequencer.count-back.test.ts`; live `/eval-test` count_from on a count-back objective.
 
 ## Conflict resolved by 14h
 

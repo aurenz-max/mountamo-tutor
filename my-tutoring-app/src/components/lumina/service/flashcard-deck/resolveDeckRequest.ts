@@ -27,7 +27,7 @@
  *   exactly today's behavior → no regression.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { resolveContextAxis, cleanStringList, type AxisSpec } from "../contextAxis";
 import type { PedagogicalScope } from "../scopeContext";
 

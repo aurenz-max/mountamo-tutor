@@ -6,8 +6,8 @@ import base64
 import logging
 from datetime import datetime
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig, Content, Part, Blob
-from google.genai import types
+from .ai_types import GenerateContentConfig, Content, Part, Blob
+from . import ai_types as types
 from .base_ai_service import BaseAIService
 from .ai_service_factory import AIServiceFactory
 from ..generators.content_schemas import PROBLEM_REVIEW_SCHEMA
@@ -20,35 +20,19 @@ class ReviewService:
     def __init__(self):
         self.cosmos_db = None  # Will be set by dependency injection
         self.firestore_service = None  # Will be set by dependency injection
-        # Initialize Gemini client directly (similar to practice problems generator)
+        self.ai_service = None  # Made on first use
         try:
-            self.client = ai_client(
-                api_key=settings.GEMINI_GENERATE_KEY,
-                http_options={"api_version": "v1alpha"},
-            )
-            self.model_id = 'gemini-flash-lite-latest'
-            logger.info("Review service initialized with Gemini Flash")
+            self.client = ai_client()
+            self.model_id = 'fast'
+            logger.info("Review service ready")
         except Exception as e:
-            logger.error(f"Failed to initialize Gemini client for review service: {str(e)}")
-            # Fallback to AI service factory approach if direct Gemini fails
-            self._current_ai_service_type = None
-            self.ai_service = None
+            logger.error(f"Failed to make the AI client for review service: {str(e)}")
             self.client = None
         
-    def set_ai_service(self, service_type: str) -> None:
-        """Set the AI service to use for reviews (fallback method)"""
-        self._current_ai_service_type = service_type
-        self.ai_service = AIServiceFactory.get_service(service_type)
-        print(f"[INFO] Review service set to use: {service_type}")
-        
     def get_current_ai_service(self) -> BaseAIService:
-        """Get the current AI service based on the set service type (fallback method)"""
+        """Get the current AI service (fallback method)"""
         if not self.ai_service:
-            if not self._current_ai_service_type:
-                # Use Gemini Flash as the default for review service (better JSON formatting)
-                from ..core.config import settings
-                self._current_ai_service_type = getattr(settings, "DEFAULT_AI_REVIEW_SERVICE", "gemini")
-            self.ai_service = AIServiceFactory.get_service(self._current_ai_service_type)
+            self.ai_service = AIServiceFactory.get_service()
         return self.ai_service
         
     async def review_problem(
@@ -62,7 +46,7 @@ class ReviewService:
         student_answer: str = "",
         canvas_used: bool = True
     ) -> Dict[str, Any]:
-        """Review a student's problem solution using Gemini Flash with structured JSON"""
+        """Review a student's problem solution using the model with structured JSON"""
         try:
             # Ensure cosmos_db service is available
             if not self.cosmos_db:
@@ -103,7 +87,7 @@ Focus on:
 
 Evaluate the student's work holistically, considering both correctness and understanding demonstrated."""
 
-            # Use Gemini Flash with structured JSON response
+            # Use the model with structured JSON response
             if self.client:
                 try:
                     # Decode the base64 image
@@ -118,7 +102,7 @@ Evaluate the student's work holistically, considering both correctness and under
                         prompt_text  # Direct string, no need for Part.from_text
                     ]
                     
-                    logger.info("Sending review request to Gemini Flash with structured JSON...")
+                    logger.info("Sending review request to the model with structured JSON...")
                     
                     # Generate response with structured JSON schema
                     response = await self.client.aio.models.generate_content(
@@ -132,7 +116,7 @@ Evaluate the student's work holistically, considering both correctness and under
                         )
                     )
                     
-                    logger.info("Received structured response from Gemini Flash")
+                    logger.info("Received structured response from the model")
                     
                     # Parse the JSON response directly
                     if response and response.candidates and response.candidates[0].content.parts:
@@ -140,14 +124,14 @@ Evaluate the student's work holistically, considering both correctness and under
                         structured_review = json.loads(response_text)
                         logger.debug(f"Successfully parsed structured JSON: {json.dumps(structured_review, indent=2)}")
                     else:
-                        raise Exception("Empty response from Gemini")
+                        raise Exception("Empty response from the model")
                         
                 except Exception as e:
-                    logger.error(f"Error with Gemini Flash structured review: {str(e)}")
+                    logger.error(f"Error with the model structured review: {str(e)}")
                     # Fall back to the old AI service approach
                     return await self._fallback_review(problem, solution_image_base64, skill_id, subskill_id, student_id, subject)
             else:
-                # Use fallback AI service approach if Gemini client not available
+                # Use fallback AI service approach if AI client not available
                 return await self._fallback_review(problem, solution_image_base64, skill_id, subskill_id, student_id, subject)
             
             # Add required fields for frontend compatibility
@@ -249,7 +233,7 @@ Evaluate the student's work holistically, considering both correctness and under
     
     async def _fallback_review(self, problem: Dict[str, Any], solution_image_base64: str, 
                               skill_id: str, subskill_id: str, student_id: int, subject: str) -> Dict[str, Any]:
-        """Fallback to the original AI service approach if Gemini fails"""
+        """Fallback to the original AI service approach if the model fails"""
         try:
             logger.info("Using fallback AI service for review")
             ai_service = self.get_current_ai_service()
@@ -495,10 +479,10 @@ Your response MUST be a single JSON object with one key: "misconception_text".
 }}
 """
 
-            # Use Gemini client for misconception analysis
+            # Use AI client for misconception analysis
             if self.client:
                 try:
-                    logger.info(f"🚀 [MISCONCEPTION_ANALYSIS] Sending diagnostic request to Gemini AI (model: {self.model_id})...")
+                    logger.info(f"🚀 [MISCONCEPTION_ANALYSIS] Sending diagnostic request to AI (model: {self.model_id})...")
 
                     # Define JSON schema for response
                     response_schema = {
@@ -521,7 +505,7 @@ Your response MUST be a single JSON object with one key: "misconception_text".
                         )
                     )
 
-                    logger.info(f"📥 [MISCONCEPTION_ANALYSIS] Received response from Gemini AI")
+                    logger.info(f"📥 [MISCONCEPTION_ANALYSIS] Received response from AI")
 
                     # Parse the JSON response
                     if response and response.candidates and response.candidates[0].content.parts:
@@ -542,7 +526,7 @@ Your response MUST be a single JSON object with one key: "misconception_text".
                             logger.warning(f"⚠️ [MISCONCEPTION_ANALYSIS] Response data: {response_data}")
                             return None
                     else:
-                        logger.warning(f"⚠️ [MISCONCEPTION_ANALYSIS] Empty or invalid response structure from Gemini")
+                        logger.warning(f"⚠️ [MISCONCEPTION_ANALYSIS] Empty or invalid response structure from the model")
                         logger.warning(f"⚠️ [MISCONCEPTION_ANALYSIS] Response: {response}")
                         return None
 
@@ -551,12 +535,12 @@ Your response MUST be a single JSON object with one key: "misconception_text".
                     logger.error(f"❌ [MISCONCEPTION_ANALYSIS] Raw response text: {response_text if 'response_text' in locals() else 'N/A'}")
                     return None
                 except Exception as e:
-                    logger.error(f"❌ [MISCONCEPTION_ANALYSIS] Error calling Gemini API: {str(e)}")
+                    logger.error(f"❌ [MISCONCEPTION_ANALYSIS] Error calling AI API: {str(e)}")
                     import traceback
                     logger.error(f"❌ [MISCONCEPTION_ANALYSIS] Traceback: {traceback.format_exc()}")
                     return None
             else:
-                logger.error(f"❌ [MISCONCEPTION_ANALYSIS] Gemini client not initialized - cannot perform AI analysis")
+                logger.error(f"❌ [MISCONCEPTION_ANALYSIS] AI client not initialized - cannot perform AI analysis")
                 return None
 
         except Exception as e:

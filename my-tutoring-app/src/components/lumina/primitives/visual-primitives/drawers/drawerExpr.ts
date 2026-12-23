@@ -1,5 +1,5 @@
 /**
- * Safe arithmetic for drawers. Gemini writes a formula as text ("(v/3.6)^2/(2*mu*9.8)"); this
+ * Safe arithmetic for drawers. The model writes a formula as text ("(v/3.6)^2/(2*mu*9.8)"); this
  * compiles it into a function over named inputs. Nothing the model writes is executed: the grammar
  * is numbers, + - * / ^, parentheses, names supplied by the caller and a fixed list of functions.
  */

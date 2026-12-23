@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../geminiClient', () => ({
+vi.mock('../aiClient', () => ({
   ai: { models: { generateContent: vi.fn() } },
 }));
 
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import { resolveTeenWindow, teenSweep } from './teenWindow';
 
 const generateContent = vi.mocked(ai.models.generateContent);
@@ -22,7 +22,7 @@ describe('resolveTeenWindow — schema-backed language translation', () => {
     }, 'Kindergarten')).resolves.toEqual({ start: 11, end: 15 });
 
     const call = generateContent.mock.calls[0][0] as any;
-    expect(call.model).toBe('gemini-flash-lite-latest');
+    expect(call.model).toBe('fast');
     expect(call.config.temperature).toBe(0);
     expect(call.config.responseMimeType).toBe('application/json');
     expect(call.config.responseSchema.required).toEqual(['min', 'max']);

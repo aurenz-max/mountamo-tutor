@@ -20,7 +20,7 @@
  *     cue shapes, and a template carrying any one of them would have shipped
  *     the answer inside the ask on the other two (handoff §3, step 1).
  *
- * What Gemini gets to vary rides in pack ITEMS (menu-scoped content per the
+ * What the model gets to vary rides in pack ITEMS (menu-scoped content per the
  * Fork A pattern); what it never varies is the wording or the judging
  * contract. "Flexible schema" means slots, not sentences.
  */
@@ -52,7 +52,7 @@ import type { ResponseClassId, TeachingItem } from './teachingItemContract';
 // ============================================================================
 
 /** Manual voice-activity mode for the whole family: our amplitude detector
- *  brackets every learner turn; Gemini's speech-likeness VAD is unusable for
+ *  brackets every learner turn; the model's speech-likeness VAD is unusable for
  *  short spoken responses (DI bench run-3 ruling). Every consumer's catalog
  *  entry must declare the same `audioInput` so the lesson path opens the
  *  shared session identically. Lives here (not the runner) so pure di-script

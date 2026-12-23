@@ -21,51 +21,51 @@ import { registerContextGenerator } from '../contentRegistry';
 // ============================================================================
 // Wave 1 Imports (highest priority)
 // ============================================================================
-import { generateParagraphArchitect } from '../../literacy/gemini-paragraph-architect';
-import { generateSentenceBuilder } from '../../literacy/gemini-sentence-builder';
-import { generateStoryMap } from '../../literacy/gemini-story-map';
+import { generateParagraphArchitect } from '../../literacy/generate-paragraph-architect';
+import { generateSentenceBuilder } from '../../literacy/generate-sentence-builder';
+import { generateStoryMap } from '../../literacy/generate-story-map';
 
 // ============================================================================
 // Wave 2 Imports
 // ============================================================================
-import { generatePhonicsBlender } from '../../literacy/gemini-phonics-blender';
-import { generateDecodableReader } from '../../literacy/gemini-decodable-reader';
-import { generateEvidenceFinder } from '../../literacy/gemini-evidence-finder';
-import { generateContextCluesDetective } from '../../literacy/gemini-context-clues-detective';
-import { generateOpinionBuilder } from '../../literacy/gemini-opinion-builder';
-import { generateTextStructureAnalyzer } from '../../literacy/gemini-text-structure-analyzer';
-import { generateCharacterWeb } from '../../literacy/gemini-character-web';
-import { generateFigurativeLanguageFinder } from '../../literacy/gemini-figurative-language-finder';
+import { generatePhonicsBlender } from '../../literacy/generate-phonics-blender';
+import { generateDecodableReader } from '../../literacy/generate-decodable-reader';
+import { generateEvidenceFinder } from '../../literacy/generate-evidence-finder';
+import { generateContextCluesDetective } from '../../literacy/generate-context-clues-detective';
+import { generateOpinionBuilder } from '../../literacy/generate-opinion-builder';
+import { generateTextStructureAnalyzer } from '../../literacy/generate-text-structure-analyzer';
+import { generateCharacterWeb } from '../../literacy/generate-character-web';
+import { generateFigurativeLanguageFinder } from '../../literacy/generate-figurative-language-finder';
 
 // ============================================================================
 // Wave 4 Imports
 // ============================================================================
-import { generatePoetryLab } from '../../literacy/gemini-poetry-lab';
-import { generateReadAloudStudio } from '../../literacy/gemini-read-aloud-studio';
-import { generateReadingRepairStudio } from '../../literacy/gemini-reading-repair-studio';
+import { generatePoetryLab } from '../../literacy/generate-poetry-lab';
+import { generateReadAloudStudio } from '../../literacy/generate-read-aloud-studio';
+import { generateReadingRepairStudio } from '../../literacy/generate-reading-repair-studio';
 
-import { generateStoryPlanner } from '../../literacy/gemini-story-planner';
-import { generateRevisionWorkshop } from '../../literacy/gemini-revision-workshop';
-import { generateGenreExplorer } from '../../literacy/gemini-genre-explorer';
-import { generateSpellingPatternExplorer } from '../../literacy/gemini-spelling-pattern-explorer';
-import { generateRhymeStudio } from '../../literacy/gemini-rhyme-studio';
-import { generateSyllableClapper } from '../../literacy/gemini-syllable-clapper';
-import { generatePhonemeExplorer } from '../../literacy/gemini-phoneme-explorer';
-import { generateSoundSwap } from '../../literacy/gemini-sound-swap';
-import { generateLetterSpotter } from '../../literacy/gemini-letter-spotter';
-import { generateLetterWorkshop } from '../../literacy/gemini-letter-workshop';
-import { generateLetterSoundLink } from '../../literacy/gemini-letter-sound-link';
-import { generateCvcSpeller } from '../../literacy/gemini-cvc-speller';
-import { generateWordWorkout } from '../../literacy/gemini-word-workout';
-import { generateWordSorter } from '../../literacy/gemini-word-sorter';
-import { generatePictureVocabulary } from '../../literacy/gemini-picture-vocabulary';
-import { generateInteractiveBook } from '../../literacy/gemini-interactive-book';
-import { generateStoryTalk } from '../../literacy/gemini-story-talk';
-import { generateWordFlip } from '../../literacy/gemini-word-flip';
-import { generateYouAndMe } from '../../literacy/gemini-you-and-me';
-import { generateStoryBridge } from '../../literacy/gemini-story-bridge';
-import { generateStoryRibbon } from '../../literacy/gemini-story-ribbon';
-import { generateOralSentenceStudio } from '../../literacy/gemini-oral-sentence-studio';
+import { generateStoryPlanner } from '../../literacy/generate-story-planner';
+import { generateRevisionWorkshop } from '../../literacy/generate-revision-workshop';
+import { generateGenreExplorer } from '../../literacy/generate-genre-explorer';
+import { generateSpellingPatternExplorer } from '../../literacy/generate-spelling-pattern-explorer';
+import { generateRhymeStudio } from '../../literacy/generate-rhyme-studio';
+import { generateSyllableClapper } from '../../literacy/generate-syllable-clapper';
+import { generatePhonemeExplorer } from '../../literacy/generate-phoneme-explorer';
+import { generateSoundSwap } from '../../literacy/generate-sound-swap';
+import { generateLetterSpotter } from '../../literacy/generate-letter-spotter';
+import { generateLetterWorkshop } from '../../literacy/generate-letter-workshop';
+import { generateLetterSoundLink } from '../../literacy/generate-letter-sound-link';
+import { generateCvcSpeller } from '../../literacy/generate-cvc-speller';
+import { generateWordWorkout } from '../../literacy/generate-word-workout';
+import { generateWordSorter } from '../../literacy/generate-word-sorter';
+import { generatePictureVocabulary } from '../../literacy/generate-picture-vocabulary';
+import { generateInteractiveBook } from '../../literacy/generate-interactive-book';
+import { generateStoryTalk } from '../../literacy/generate-story-talk';
+import { generateWordFlip } from '../../literacy/generate-word-flip';
+import { generateYouAndMe } from '../../literacy/generate-you-and-me';
+import { generateStoryBridge } from '../../literacy/generate-story-bridge';
+import { generateStoryRibbon } from '../../literacy/generate-story-ribbon';
+import { generateOralSentenceStudio } from '../../literacy/generate-oral-sentence-studio';
 
 registerContextGenerator('reading-repair-studio', async (ctx) => ({
   type: 'reading-repair-studio',

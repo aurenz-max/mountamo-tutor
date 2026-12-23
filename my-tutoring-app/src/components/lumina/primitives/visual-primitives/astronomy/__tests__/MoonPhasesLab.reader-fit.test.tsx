@@ -42,7 +42,7 @@ const TITLE = 'Peek-a-Boo Moon';
 const DESCRIPTION = 'The Moon looks different on different nights. Move it and see!';
 
 // The real K rung the generator now emits (verified via /api/lumina/eval-test
-// at grade=K after the prose-grade fix in gemini-moon-phases-lab.ts).
+// at grade=K after the prose-grade fix in generate-moon-phases-lab.ts).
 const kData = (over: Partial<MoonPhasesLabData> = {}): MoonPhasesLabData => ({
   title: TITLE,
   description: DESCRIPTION,

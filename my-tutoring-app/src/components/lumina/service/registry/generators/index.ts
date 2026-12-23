@@ -4,7 +4,7 @@
  * Import this file to register all content generators with the ContentRegistry.
  * Each domain module self-registers its generators when imported.
  *
- * Usage in geminiService.ts:
+ * Usage in lessonService.ts:
  *   import './registry/generators';
  *
  * This will register all generators from:

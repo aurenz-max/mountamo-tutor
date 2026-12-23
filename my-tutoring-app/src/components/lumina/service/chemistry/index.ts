@@ -1,8 +1,8 @@
 /**
  * Chemistry Service
  *
- * Standalone Gemini service for generating 3D molecular structures
+ * Standalone AI service for generating 3D molecular structures
  * for educational chemistry visualization.
  */
 
-export { generateMoleculeData, generateMoleculeExamples } from './gemini-chemistry';
+export { generateMoleculeData, generateMoleculeExamples } from './generate-chemistry';

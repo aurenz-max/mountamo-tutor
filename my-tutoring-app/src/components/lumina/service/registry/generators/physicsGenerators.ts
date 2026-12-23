@@ -10,11 +10,11 @@
 import { registerContextGenerator } from '../contentRegistry';
 
 // Physics Generator Imports
-import { generateMotionDiagram } from '../../physics/gemini-motion-diagram';
-import { generateSoundWaveExplorer } from '../../physics/gemini-sound-wave-explorer';
-import { generatePushPullArena } from '../../physics/gemini-push-pull-arena';
-import { generateRaceTrackLab } from '../../physics/gemini-race-track-lab';
-import { generateGravityDropTower } from '../../physics/gemini-gravity-drop-tower';
+import { generateMotionDiagram } from '../../physics/generate-motion-diagram';
+import { generateSoundWaveExplorer } from '../../physics/generate-sound-wave-explorer';
+import { generatePushPullArena } from '../../physics/generate-push-pull-arena';
+import { generateRaceTrackLab } from '../../physics/generate-race-track-lab';
+import { generateGravityDropTower } from '../../physics/generate-gravity-drop-tower';
 import { generateBuoyancyHarbor } from '../../physics/buoyancy-harbor-generator';
 import { generateCircuitWorkbench } from '../../physics/circuit-workbench-generator';
 import { generateVolcanoIsland } from '../../physics/volcano-island-generator';

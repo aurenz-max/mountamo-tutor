@@ -383,7 +383,7 @@ export const RESPONSE_CLASSES: Record<ResponseClassId, ResponseClassRecord> = {
       + 'CONTENT: the cannot_tell subject is ANONYMOUS ("this animal") by construction, so a child\'s '
       + 'outside knowledge ("no, a turtle is a reptile") can never be a true answer the contract must '
       + 'refuse; the named lookalike moves to the firm-up. Truth in the world is a generator REVIEW gate '
-      + '(gemini-flash-latest), never a contract clause.',
+      + '(smart), never a contract clause.',
   },
   equation_statement: {
     status: 'accepted-build-ahead',

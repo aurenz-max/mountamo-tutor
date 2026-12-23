@@ -1,11 +1,11 @@
 /**
  * Agentic DeepDive author.
  *
- * One model (gemini-flash-latest) runs a function-calling loop: it states the
+ * One model (smart) runs a function-calling loop: it states the
  * objective, picks a lesson shape from three that code drew for this run,
  * writes every block itself through typed per-block tools, reads each block
  * back with the code checks, revises, and calls finish. The staged pipeline
- * (gemini-deep-dive.ts) has a planner that never sees the blocks and a dozen
+ * (generate-deep-dive.ts) has a planner that never sees the blocks and a dozen
  * parallel writers that never see each other; here one author sees the whole
  * lesson before it ships.
  *
@@ -14,15 +14,15 @@
  * background as soon as an image block is written.
  */
 
-import { ThinkingLevel, type Content, type FunctionCall, type Part } from '@google/genai';
-import { ai } from '../../geminiClient';
+import { ThinkingLevel, type Content, type FunctionCall, type Part } from '../../aiProvider/aiTypes';
+import { ai } from '../../aiClient';
 import { startTrace, type KitTrace } from '../../agent-kit/trace';
 import { svgToPng } from '../../agent-kit/svgPng';
 import { lookAtDrawing } from '../../agent-kit/look';
 import { drawnShows, drawnSvg, isDrawn, pinKey, pinNames } from './drawn';
 import { withSpendTally, type SpendTally } from '../../spend/spendMeter';
 import { buildScopePromptSection } from '../../scopeContext';
-import { generateImage, isPreReaderAudience, placeDiagramLabels } from '../gemini-deep-dive';
+import { generateImage, isPreReaderAudience, placeDiagramLabels } from '../generate-deep-dive';
 import { matchTemplate } from '../../../primitives/visual-primitives/core/deep-dive/composition-templates';
 import type { GenerationContext } from '../../generation/generationContext';
 import type {
@@ -49,7 +49,7 @@ import type { DisplayTemplate } from '../../gen-display/types';
 import { reviewChecks, verdictIssues, type ReviewResult } from './review';
 import { isEvaluableBlock } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
 
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 // A sectioned lesson is 10-16 blocks, about twice the old single-objective one.
 const SOFT_DEADLINE_MS = Number(process.env.LUMINA_DD_AGENT_SOFT_MS ?? 110_000);
 const HARD_DEADLINE_MS = Number(process.env.LUMINA_DD_AGENT_HARD_MS ?? 150_000);

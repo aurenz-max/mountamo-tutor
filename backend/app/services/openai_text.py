@@ -1,4 +1,6 @@
-"""A Gemini-shaped text or embedding request sent to OpenAI, and the answer turned back into Gemini's shape.
+"""A text or embedding request in the shapes of `ai_types.py` sent to OpenAI, and the answer in the same style.
+
+A request names a tier, "fast" or "smart", not a model.
 
 Imports nothing from the app, because curriculum-authoring-service carries the same file: change both (tests/test_genai_client.py
 compares them). Who may use it is each service's own rule (`genai_client.py`).
@@ -30,7 +32,7 @@ def _plain(value: Any) -> Any:
 
 
 def strict_schema(schema: Any) -> Tuple[Dict[str, Any], bool]:
-    """A Gemini schema in the form strict structured output takes, and whether it could be made strict. Every field becomes
+    """A schema in the form strict structured output takes, and whether it could be made strict. Every field becomes
     required; one that was optional may be null, and `drop_absent` takes it out again."""
     strict = True
 
@@ -121,7 +123,7 @@ def _input(contents: Any) -> List[Dict[str, Any]]:
 def build_request(model: str, contents: Any, config: Any = None) -> Dict[str, Any]:
     c = config or SimpleNamespace()
     get = (lambda k: c.get(k)) if isinstance(c, dict) else (lambda k: getattr(c, k, None))
-    fast = "lite" in model
+    fast = model.split("/")[-1] == "fast"
     effort = "none" if fast else "medium"
     body: Dict[str, Any] = {"model": FAST if fast else SMART, "store": False, "input": _input(contents), "reasoning": {"effort": effort}}
     system = get("system_instruction")

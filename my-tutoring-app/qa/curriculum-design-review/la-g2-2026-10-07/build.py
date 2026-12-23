@@ -51,7 +51,7 @@ PROBES = {
     ('LA003-01-a', 'story-talk', 'who_what_where'): ('partial',
         'Five audio-only stories of 22 to 27 words, each asking one who/what/where answer word. Honest listening, but kindergarten length, a quarter of the objective\'s 100-word passages.'),
     ('LA001-02-b', 'phonics-blender', 'cvce_blend'): ('defect',
-        'cake, bike, bone, cute, nine: zero blends. Source check: the generator pins the pattern to allowedTypes[0] = "cvce" (gemini-phonics-blender.ts:318), so this mode can never serve a blend.'),
+        'cake, bike, bone, cute, nine: zero blends. Source check: the generator pins the pattern to allowedTypes[0] = "cvce" (generate-phonics-blender.ts:318), so this mode can never serve a blend.'),
     ('LA001-02-a', 'phonics-blender', 'digraph'): ('usable',
         'ship, chop, thin, dash, rich: initial and final digraphs, each digraph one tile. wh and ph do not appear; the prompt never mentions ph.'),
 }
@@ -107,7 +107,7 @@ LESSONS = [
     minutes=15,
     evidence=['Says the target word from its meaning with the parts board visible (word-builder).',
               'The objective says "attaching": the child never puts parts together; they only say the finished word.'],
-    limits=['word-builder raises simple_affix to a grade 3 floor (gemini-word-builder.ts:197-199) and the workspace says grades 3-8, so the grade 2 vocabulary request is overridden (probe returned "Grade 3").',
+    limits=['word-builder raises simple_affix to a grade 3 floor (generate-word-builder.ts:197-199) and the workspace says grades 3-8, so the grade 2 vocabulary request is overridden (probe returned "Grade 3").',
             'word-workout read_inflected is a code-owned list of 12 CVC words with -s/-ing/-ed. No prefixes and no -ly.',
             'word-workout prints the whole curriculum objective as its title (probe).'],
     decision='new-mode', decisionText='Give word-builder a grade 2 band and a build response: the child taps prefix/root/suffix cards to make the word for a meaning. This is the open-build modality (OB-3 already lists word-builder). See brief 3.'),
@@ -196,7 +196,7 @@ LESSONS = [
     ],
     minutes=12,
     evidence=['Says each blend word aloud from its tiles, judged against the target.'],
-    limits=['As built, cvce_blend can never serve a blend: the generator pins the pattern to allowedTypes[0] = cvce (gemini-phonics-blender.ts:318). The probe got cake, bike, bone, cute, nine.',
+    limits=['As built, cvce_blend can never serve a blend: the generator pins the pattern to allowedTypes[0] = cvce (generate-phonics-blender.ts:318). The probe got cake, bike, bone, cute, nine.',
             'There are no final-blend examples in the prompt, and the UI never groups the blend apart from the vowel-consonant core.'],
     decision='repair', decisionText='Fork the mode: split cvce_blend into cvce and blend (initial + final), the contract-first route for a mode that cannot serve half its name. Route to /eval-fix (PHB-1).'),
   dict(id='LA001-02-a', title='Two Letters, One Sound', verb='apply',
@@ -216,7 +216,7 @@ LESSONS = [
 
 ISSUES = [
   ('PHB-1', 'phonics-blender', 'cvce_blend', 'HIGH', 'Mode never serves blends',
-   'Generator pins Pattern Type to evalConstraint.allowedTypes[0] (= cvce) at gemini-phonics-blender.ts:318/396-398, so cvce_blend returns silent-e words only (G2 probe 2026-10-07: cake, bike, bone, cute, nine). Blend objectives (LA001-02-b) get no blend items. Fork into cvce + blend (initial and final). Also: digraph prompt omits ph.', 'GENERATOR + MODE SPLIT'),
+   'Generator pins Pattern Type to evalConstraint.allowedTypes[0] (= cvce) at generate-phonics-blender.ts:318/396-398, so cvce_blend returns silent-e words only (G2 probe 2026-10-07: cake, bike, bone, cute, nine). Blend objectives (LA001-02-b) get no blend items. Fork into cvce + blend (initial and final). Also: digraph prompt omits ph.', 'GENERATOR + MODE SPLIT'),
   ('SYC-1', 'syllable-clapper', 'count_parts', 'HIGH', 'Constant answer',
    'G2 probe 2026-10-07 copied the curriculum examples: 8/8 words have 2 syllables, so "two" is always right. No code rule spreads counts across a session. Require at least two distinct counts per session.', 'GENERATOR'),
   ('MP-SA1', 'media-player', 'story_analysis', 'HIGH', 'Answer leak',
@@ -336,7 +336,7 @@ Grade 2 readers (LANGUAGE_ARTS, unit LA001 Reading Foundations, skill LA001-03 M
 - **LA001-03-c:** "Students analyze words with affixes by identifying and attaching common prefixes and suffixes to base words. Focus: Decoding words using knowledge of prefixes (un-, re-, pre-) and suffixes (-ed, -ing, -ly). Examples: unhappy, rewrite, preview, jumped, playing, quickly, redo... Constraints: Highlight the base word and affix in different colors."
 
 word-builder `simple_affix` already shows color-coded prefix, root and suffix cards with meanings, and the grade 2 probe drew exactly the curriculum's words (jumped, rewrite, quickly, preview). Two things stop it from serving this objective:
-- **Grade floor:** the generator raises simple_affix to grade 3 (gemini-word-builder.ts:197-199), and the hints used grade 3 vocabulary.
+- **Grade floor:** the generator raises simple_affix to grade 3 (generate-word-builder.ts:197-199), and the hints used grade 3 vocabulary.
 - **No building:** the child only SAYS the finished word. The objective asks them to attach the parts.
 
 word-workout `read_inflected` covers -ing and -ed only, from a fixed list of 12 CVC words.

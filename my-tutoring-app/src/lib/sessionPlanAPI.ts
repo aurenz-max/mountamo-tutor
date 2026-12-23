@@ -116,7 +116,7 @@ export interface DailySessionPlan {
 /**
  * Student-facing subject name: "SOCIAL_STUDIES" / "science" → "Social Studies"
  * / "Science". Plan blocks carry whatever spelling the backend graph or
- * lifecycle doc used — raw keys must never reach the student (or a Gemini
+ * lifecycle doc used — raw keys must never reach the student (or a the model
  * topic string).
  */
 export function prettySubject(s: string): string {

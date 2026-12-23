@@ -115,7 +115,7 @@ export interface DiRunCounters {
   voiceCloses: number;
   echoOpenedTurns: number;
   /** Closes the loop declined to anchor — their activityEnd still reached
-   *  Gemini, so each one is a turn the judge may rule on unanchored. */
+   *  The model, so each one is a turn the judge may rule on unanchored. */
   belowMinVoiceCloses: number;
   cuesQueued: number;
   cuesSent: number;
@@ -412,7 +412,7 @@ export function logDiCue(event: CueLogEvent, ctx: DiRunItemContext = {}): void {
 }
 
 /** Closed voice turns (`onVoiceTurnClose`) — INCLUDING belowMinVoice blips,
- *  whose activity brackets already reached Gemini. See the option's docblock. */
+ *  whose activity brackets already reached the model. See the option's docblock. */
 export function logDiVoiceClose(
   event: Extract<VoiceTurnEvent, { kind: 'close' }>,
   ctx: DiRunItemContext = {},

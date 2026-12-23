@@ -3,7 +3,7 @@ import {
   judgeMakeRule, makeRuleAsk, makeRuleMissWords, makeRulePairs, makeRuleTarget, sameMachine, showRule, tilesToRule,
   evaluateRule, rulesEquivalent, type RuleComplexity,
 } from './functionMachineDomain';
-import { buildMakeRuleChallenges } from '../../../service/math/gemini-function-machine';
+import { buildMakeRuleChallenges } from '../../../service/math/generate-function-machine';
 import { functionMachineOracle } from '../../../service/qa/oracles/function-machine';
 
 const t = (s: string) => s.split(' ');

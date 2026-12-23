@@ -1,6 +1,6 @@
 /**
  * The wire contract of the `spoken_voice` observation (USER 2026-12-13: "trust the established pathway"): HOW the
- * learner said their last turn, soft or loud, from their own audio clip, read by gemini-decision-1. It is the
+ * learner said their last turn, soft or loud, from their own audio clip, read by `DECISIONS_HEAR_MODEL`. It is the
  * decisions read a canvas worked by voice is judged on (`canvasVoice.ts`): the page gets the reading and its program
  * decides whether that voice meets its goal, and Check credits the canvas as for any canvas.
  *

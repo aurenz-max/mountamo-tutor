@@ -4,7 +4,7 @@ import { SketchPad } from './components/SketchPad';
 import { PlanView } from './components/PlanView';
 import { ElevationView } from './components/ElevationView';
 import { RoomDetailView } from './components/RoomDetailView';
-import { generateBlueprint, generateInterior } from './services/geminiService';
+import { generateBlueprint, generateInterior } from './services/lessonService';
 import { AppStatus, BuildingData, Room } from './types';
 
 export default function App() {
@@ -84,7 +84,7 @@ export default function App() {
         
         <div className="flex items-center gap-4">
           <div className="px-3 py-1 bg-slate-800 rounded-full border border-slate-700 text-xs font-mono text-slate-400">
-             v1.1.0 • GEMINI 3 POWERED
+             v1.1.0
           </div>
         </div>
       </header>

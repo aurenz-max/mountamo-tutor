@@ -20,6 +20,7 @@ import { LiveRuntimeContext } from '@/components/lumina/components/live-activity
 import { runtimePacket } from '@/components/lumina/components/live-activity/runtime/runtimeTransport';
 import type { LiveLessonRuntime } from '@/components/lumina/components/live-activity/runtime/LiveLessonRuntime';
 import { appendLearnerFrame, learnerTurnClosed, learnerTurnOpened } from '@/components/lumina/utils/learnerClip';
+import { TUTOR_NOT_ALLOWED_CODE, setHelpOff } from '@/components/lumina/utils/helpAvailability';
 import {
   resolveLessonAudioInput,
   resolveLessonVoiceTurnConfig,
@@ -63,7 +64,7 @@ interface PrimitiveContext {
    *  this to install a custom persona (e.g. the DI script executor) without
    *  registering a catalog entry; primitives should omit it. */
   tutoring?: TutoringScaffold | null;
-  /** Optional tuning of Gemini's automatic voice-activity detection for this
+  /** Optional tuning of the model's automatic voice-activity detection for this
    *  session. Generic transport — the backend clamps values. Explicit override;
    *  when omitted, the connect paths fall back to the catalog entry's
    *  `audioInput` declaration (see AudioInputConfig in lumina/types). */
@@ -76,7 +77,7 @@ interface PrimitiveContext {
    *
    * WHY IT EXISTS (DI-GREET-1, found live 2026-08-10 on word-flip). The backend
    * queues "Greet the student warmly…" with `end_of_turn: true` on every fresh
-   * connect, so Gemini takes a turn immediately — while the client is still
+   * connect, so the model takes a turn immediately — while the client is still
    * waiting for the microphone and has not sent a cue yet. On word-flip that
    * produced 15s of improvised tutoring that ended with the tutor asking its
    * OWN question; the child answered it, which barged in over the scripted ask,
@@ -150,21 +151,21 @@ interface LuminaAIContextType {
   switchPrimitive: (primitiveContext: PrimitiveContext) => void;
   disconnect: () => void;
   /** Re-establish the most recent session (standalone or lesson) after it ended
-   *  unexpectedly — e.g. Gemini Live hit its duration limit. No-op if there was
+   *  unexpectedly — e.g. Live voice hit its duration limit. No-op if there was
    *  never a session to restore. */
   reconnect: () => Promise<void>;
   isConnected: boolean;
   sessionMode: SessionMode;
   /** True once a session ended without the user disconnecting (server close /
-   *  Gemini duration limit / network drop). Drives the reconnect affordance. */
+   *  The model duration limit / network drop). Drives the reconnect affordance. */
   sessionEnded: boolean;
   /** Machine-readable cause of the last unexpected end (e.g.
-   *  'gemini_session_closed', 'disconnected'), or null while connected. */
+   *  'ai_session_closed', 'disconnected'), or null while connected. */
   sessionEndedReason: string | null;
   /** Monotonically increasing count of session RESUMES — bumped on every
    *  server `session_resumed`, which covers both transparent server-side
-   *  Gemini resumes (GoAway / drop) and warm client-socket reconnects (the
-   *  auth-supplied resumption handle makes the backend's first Gemini connect
+   *  The model resumes (GoAway / drop) and warm client-socket reconnects (the
+   *  auth-supplied resumption handle makes the backend's first the model connect
    *  a resume too). A counter, not a callback: consumers effect-key on it, so
    *  a resume across an unmount/remount isn't lost. A resume restores the
    *  CONVERSATION, never the work in flight — consumers that had cued
@@ -244,7 +245,7 @@ const LuminaAIContext = createContext<LuminaAIContextType | null>(null);
 
 // Static lesson/identity metadata that is framing, not live interaction state.
 // It's already delivered in lesson_context at connect and in the switch_primitive
-// scaffold. Re-sending it inside a [CONTEXT UPDATE] tells Gemini the student's
+// scaffold. Re-sending it inside a [CONTEXT UPDATE] tells the model the student's
 // state "changed" when it hasn't — which makes the tutor narrate on every render
 // and appear to jump between primitives. We strip these before forwarding.
 const STATIC_CONTEXT_KEYS = new Set([
@@ -305,7 +306,7 @@ export const LuminaAIProvider: React.FC<{
   const lessonModeRef = useRef(false);
   const sessionStartTimeRef = useRef<number>(0);
 
-  // Gemini session-resumption handle, forwarded by the backend as it rolls.
+  // AI session-resumption handle, forwarded by the backend as it rolls.
   // latestHandleRef = the newest handle for the live session; resumeWithHandleRef
   // = the handle to send on the NEXT connect attempt. reconnect() copies latest
   // into resumeWith so a dropped client socket resumes warm; a fresh connect
@@ -371,7 +372,7 @@ export const LuminaAIProvider: React.FC<{
     };
   }, []);
 
-  // Unexpected-end tracking. sessionEnded flips true on a server/Gemini close or
+  // Unexpected-end tracking. sessionEnded flips true on a server/the model close or
   // network drop (NOT on a user-initiated disconnect), so the UI can offer a
   // reconnect instead of sitting on a perpetual "Connecting…".
   const [sessionEnded, setSessionEnded] = useState(false);
@@ -465,7 +466,7 @@ export const LuminaAIProvider: React.FC<{
     releaseAudio: () => audioServiceRef.current?.releaseAudio(),
   });
 
-  // Signature of the last context update actually forwarded to Gemini. Used to
+  // Signature of the last context update actually forwarded to the model. Used to
   // drop referentially-churned-but-value-identical updates (see updateContext).
   const lastContextSigRef = useRef<string>('');
 
@@ -616,7 +617,7 @@ export const LuminaAIProvider: React.FC<{
         } else if (messageType === 'ai_interrupted') {
           transcriptStreamRef.current.role = null;
           learnerTurnOpened();
-          // Gemini dropped the rest of its turn because the student spoke over
+          // The model dropped the rest of its turn because the student spoke over
           // it (barge-in). The buffered tail is speech the model already
           // abandoned — flush it so isAudioPlaying falls with the model.
           stopAudioPlayback();
@@ -633,13 +634,13 @@ export const LuminaAIProvider: React.FC<{
           setActivePrimitiveType(message.primitive_type ?? null);
           setActivePrimitiveData(currentPrimitiveRef.current?.primitive_data ?? null);
         } else if (messageType === 'resumption_handle') {
-          // Backend forwards Gemini's rolling resumption handle. Stash it so a
+          // Backend forwards the model's rolling resumption handle. Stash it so a
           // full client-socket drop can reconnect warm (server-side resumes are
           // transparent and don't need the client to do anything).
           if (message.handle) latestHandleRef.current = message.handle;
         } else if (messageType === 'session_resuming') {
           inputTranscriptStreamRef.current = null;
-          // Server is transparently reconnecting to Gemini on the SAME socket
+          // Server is transparently reconnecting to the model on the SAME socket
           // (GoAway / drop). Not an end — drop any in-flight audio and keep going.
           console.log('Lumina AI resuming:', message.message);
           stopAudioPlayback();
@@ -656,16 +657,17 @@ export const LuminaAIProvider: React.FC<{
           setSessionResumeCount((count) => count + 1);
         } else if (messageType === 'session_ended') {
           inputTranscriptStreamRef.current = null;
-          // Server told us the Gemini session ended (usually the Live duration
+          // Server told us the AI session ended (usually the Live duration
           // limit). The socket close follows; flag it now so the UI flips to the
           // reconnect state immediately and any in-flight audio stops.
           console.log('Lumina AI session ended by server:', message.reason, message.message);
           setSessionEnded(true);
-          setSessionEndedReason(message.reason ?? 'gemini_session_closed');
+          setSessionEndedReason(message.reason ?? 'ai_session_closed');
           setIsAIResponding(false);
           stopAudioPlayback();
         } else if (messageType === 'auth_success' || messageType === 'session_ready') {
           console.log('Lumina AI session ready:', message.message);
+          setHelpOff({ tutor: false });
         }
       } catch (error) {
         console.error('Error handling Lumina AI message:', error);
@@ -674,6 +676,8 @@ export const LuminaAIProvider: React.FC<{
 
     socket.onclose = (event) => {
       console.log('Lumina AI WebSocket closed:', event.code, event.reason);
+      // Refused for this account: hosts say so and let the activities run without a tutor.
+      if (event.code === TUTOR_NOT_ALLOWED_CODE) setHelpOff({ tutor: true });
 
       // Ignore a stale socket we've already swapped out (reconnect / re-auth) —
       // its late close must not tear down the freshly opened session.
@@ -908,7 +912,7 @@ export const LuminaAIProvider: React.FC<{
 
           const componentDef = getComponentById(info.firstPrimitive.primitive_type);
 
-          // Gemini's audio-input mode is fixed at session creation. Every
+          // The model's audio-input mode is fixed at session creation. Every
           // lesson now uses manual activity because the provider owns the one
           // shared turn authority; catalog fields may still contribute tuning.
           const declaredAudioInput = info.firstPrimitive.audio_input
@@ -985,7 +989,7 @@ export const LuminaAIProvider: React.FC<{
       console.warn('Lumina AI: reconnect() called with no prior session to restore');
       return;
     }
-    // Resume warm: hand the latest Gemini handle to the next connect attempt so
+    // Resume warm: hand the latest the model handle to the next connect attempt so
     // the conversation continues instead of re-greeting from scratch.
     resumeWithHandleRef.current = latestHandleRef.current;
     console.log(`[LuminaAI] reconnect() (${last.mode}, warm=${!!resumeWithHandleRef.current})`);
@@ -1030,7 +1034,7 @@ export const LuminaAIProvider: React.FC<{
         instance_id: primitiveContext.instance_id,
         primitive_data: primitiveContext.primitive_data,
         tutoring: primitiveContext.tutoring !== undefined ? primitiveContext.tutoring : componentDef?.tutoring ?? null,
-        // Informational carry — Gemini's audio config is fixed at session
+        // Informational carry — the model's audio config is fixed at session
         // creation (connectLesson already scanned the manifest and applied it),
         // but the backend sees what the incoming primitive would have asked for.
         audio_input: primitiveContext.audio_input ?? resolvePrimitiveAudioInput(componentDef, primitiveContext.primitive_data) ?? null,
@@ -1227,7 +1231,7 @@ export const LuminaAIProvider: React.FC<{
     }
 
     // Always keep our local mirror of primitive_data current, even when we end
-    // up not forwarding this particular update to Gemini.
+    // up not forwarding this particular update to the model.
     if (currentPrimitiveRef.current) {
       currentPrimitiveRef.current.primitive_data = {
         ...currentPrimitiveRef.current.primitive_data,

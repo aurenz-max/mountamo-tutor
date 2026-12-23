@@ -1,3 +1,4 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { resolve, join, relative, isAbsolute } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -17,14 +18,14 @@ const rel = relative(root, out);
 if (isAbsolute(rel) || rel.startsWith('..')) throw new Error('Output must stay in the app');
 const cases = ['ordinal-name', 'ordinal-tenth', 'teen-represent-16-19', 'teen-decompose-16-19', 'teen-equations'];
 if (!argv.includes('--run')) { console.log(JSON.stringify({ cases, repetitions: 2, arms: ['experimental'], out })); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 mkdirSync(out, { recursive: true });
 for (const folder of ['.raw/records', '.raw/packages', 'fixtures']) mkdirSync(join(out, folder), { recursive: true });
-const clean = text => String(text).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]');
+const clean = text => String(text).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]');
 const save = (path, value) => writeFileSync(path, clean(JSON.stringify(value, null, 2)) + '\n');
 const say = value => process.stdout.write(JSON.stringify(value) + '\n');
 for (const name of ['log', 'warn', 'error', 'debug', 'info']) console[name] = (...args) => appendFileSync(join(out, 'runtime.log'), clean(format(...args)) + '\n');
@@ -35,9 +36,9 @@ const server = await vite.createServer({ configFile: false, root, logLevel: 'err
   resolve: { alias: { '@': resolve(root, 'src'), 'server-only': resolve(root, 'vitest.stubs/server-only.ts') } } });
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
   // Instrument the shared client in this process only. No production source edits.
-  for (const method of ['generateContent', 'generateContentStream', 'embedContent']) {
+  for (const method of ['generateContent', 'generateContentStream']) {
     const original = ai.models[method].bind(ai.models);
     ai.models[method] = async args => {
       const rec = context.getStore();
@@ -63,8 +64,8 @@ try {
     };
   }
   const [{ generateExhibitManifestStreaming }, service, catalog, pkgMod, scorer, evaluator, flatten] = await Promise.all([
-    runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts'),
-    runner.import('/src/components/lumina/service/geminiService.ts'),
+    runner.import('/src/components/lumina/service/manifest/generate-manifest.ts'),
+    runner.import('/src/components/lumina/service/lessonService.ts'),
     runner.import('/src/components/lumina/service/manifest/catalog/index.ts'),
     runner.import('/src/components/lumina/service/qa/lessonBench/lessonPackage.ts'),
     runner.import('/src/components/lumina/service/qa/lessonBench/lessonBenchScorer.ts'),
@@ -72,7 +73,7 @@ try {
     runner.import('/src/components/lumina/service/manifest/flattenManifest.ts'),
   ]);
   const sourcePaths = ['scripts/lesson-planner-requirements-ab.mjs', 'scripts/lib/lesson-planner-family-evidence.mjs', 'scripts/lib/lesson-planner-family-search.mjs', 'scripts/lib/lesson-planner-requirements.mjs', 'scripts/lib/lesson-planner-pairs.mjs', 'scripts/lib/lesson-planner-pilot.mjs', 'scripts/lib/lesson-planner-discovery.mjs', 'scripts/lib/lesson-planner-topic.mjs',
-    'src/components/lumina/service/manifest/gemini-manifest.ts', 'src/components/lumina/service/manifest/flattenManifest.ts', 'src/components/lumina/service/geminiService.ts', 'src/components/lumina/service/qa/lessonCoverage/evaluateLessonCoverage.ts'];
+    'src/components/lumina/service/manifest/generate-manifest.ts', 'src/components/lumina/service/manifest/flattenManifest.ts', 'src/components/lumina/service/lessonService.ts', 'src/components/lumina/service/qa/lessonCoverage/evaluateLessonCoverage.ts'];
   save(join(out, 'protocol.json'), { cases, repetitions: 2, grade: 'kindergarten', fixtureSource: 'curriculum-ab', catalogHash: hash(catalog.UNIVERSAL_CATALOG),
     sourceHashes: Object.fromEntries(sourcePaths.map(path => [path, hash(readFileSync(path, 'utf8'))])),
     caveats: ['Fixed objectives; topic-to-objective authoring not tested.', 'Exploratory 10-lesson follow-up, historical comparator only. Protected family retrieval, all family modes, explicit evidence requirements and supported base-ten numberRange binding change together. No generator or judge changes.', 'Two concurrent lessons, per-lesson parallel hydration.', 'API transport timeout 120 seconds in both arms.', 'Coverage judge is blinded to arm, not a substitute for human review.'] });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deriveWordFlipAnswer } from '../gemini-word-flip';
+import { deriveWordFlipAnswer } from '../generate-word-flip';
 
 describe('word-flip eval-mode transformation oracle', () => {
   it('accepts only clean add-s nouns in plural_s', () => {

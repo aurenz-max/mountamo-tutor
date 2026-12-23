@@ -5,7 +5,7 @@
  *
  * The student says a target word aloud; the hook captures a bounded clip
  * (RMS endpointing with speculative dispatch), runs the judge ladder
- * (Azure dual-signal → gemini-flash-latest, see utils/spokenWordJudge.ts),
+ * (Azure dual-signal → smart, see utils/spokenWordJudge.ts),
  * and hands the primitive one SpokenJudgeResult.
  *
  * What the hook owns:

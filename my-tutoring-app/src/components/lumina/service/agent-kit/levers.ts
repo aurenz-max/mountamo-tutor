@@ -15,7 +15,7 @@
  * own stored levers. A pulled help shows its item in place of the item (same answer, more shown); a simplify opens its
  * item as ungraded practice.
  */
-import type { FunctionDeclaration } from '@google/genai';
+import type { FunctionDeclaration } from '../aiProvider/aiTypes';
 import { leverSet, type LeverSet } from '../../components/live-activity/bossLevers';
 
 export type LeverKind = 'help' | 'simplify';

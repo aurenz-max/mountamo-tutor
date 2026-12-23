@@ -1,6 +1,6 @@
 import 'server-only';
-import { Type } from '@google/genai';
-import { ai } from '../geminiClient';
+import { Type } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import { workText, type AttemptNote, type AttemptRecord, type NoteSignal } from './notes';
 
 const NOTE_SCHEMA = { type: Type.OBJECT, properties: {
@@ -18,7 +18,7 @@ const NOTE_SCHEMA = { type: Type.OBJECT, properties: {
 export async function writeAttemptNote(record: AttemptRecord): Promise<AttemptNote | null> {
   const { work, ...rest } = record;
   try {
-    const response = await ai.models.generateContent({ model: 'gemini-flash-lite-latest',
+    const response = await ai.models.generateContent({ model: 'fast',
       contents: `You are reading the record of ONE finished learning activity by a young child. Write a short factual note for the child's teacher file.
 "did": one sentence, at most 200 characters, saying what the child did in this activity, from the record only.
 "signals": at most 2 things worth remembering the next time this child works on this or a nearby skill. Each is a "strength" or a "struggle".

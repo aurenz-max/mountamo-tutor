@@ -5,16 +5,21 @@ function Display({ params, lumina }) {
   // The kit's useHold turns the time held into the balloon; Buddy is the friend each balloon is for.
   // params.want: one entry per pump, left to right: 'any' | 'big' | 'little'. params.friends: who each balloon is for
   // ('bear' | 'bunny' | 'none'), same order. params.colors: balloon colours, same order.
-  const W = 680, H = 450, FLAT = 16, POP = 120, RATE = 0.03;
+  const W = 680, H = 450, FLAT = 16, POP = 120, RATE = 0.02;
   const want = (Array.isArray(params.want) && params.want.length ? params.want : ['any']).slice(0, 2);
   const friends = Array.isArray(params.friends) ? params.friends : [];
   const colors = Array.isArray(params.colors) && params.colors.length ? params.colors : ['#ef4444', '#3b82f6'];
   const n = want.length;
   const X = n === 1 ? [300] : [190, 470];
+  // A little balloon is a hold of 1 to 2.6 seconds: a three-year-old's shortest hold on Bunny's was 2.4 (2026-12-22).
+  const LITTLE = [36, 68];
+  const word = r => (r < LITTLE[0] ? 'flat' : r <= LITTLE[1] ? 'little' : r < 88 ? 'middle-sized' : 'big');
+  const whose = i => (friends[i] && friends[i] !== 'none' ? friends[i] + "'s balloon" : 'the balloon');
   const [base, setBase] = useState(() => want.map(() => FLAT));
   const [pops, setPops] = useState(0);
   const [burst, setBurst] = useState(null);
   const [popped, setPopped] = useState(() => want.map(() => false));
+  const [lastHold, setLastHold] = useState('none yet');
   const spent = useRef(null);
   const hold = useHold({
     max: 8000,
@@ -22,6 +27,8 @@ function Display({ params, lumina }) {
       const i = Number(String(id).split('-')[1]);
       if (spent.current === i) { spent.current = null; return; }
       if (popped[i]) return;
+      const r = Math.min(POP, base[i] + ms * RATE);
+      setLastHold(`let go before it popped, and ${whose(i)} is now ${word(r)}${r > LITTLE[1] ? '. It cannot shrink: more pumping pops it, and then a new flat one goes on' : ''}`);
       setBase(b => b.map((r, k) => (k === i ? Math.min(POP, r + ms * RATE) : r)));
     },
   });
@@ -33,6 +40,7 @@ function Display({ params, lumina }) {
       spent.current = heldI;
       playSound('pop');
       setPops(p => p + 1);
+      setLastHold(`held so long that ${whose(heldI)} popped${want[heldI] === 'any' ? '' : '; a new flat one is on the pump, and a shorter hold makes a smaller balloon'}`);
       setBurst({ i: heldI, k: Date.now() });
       setBase(b => b.map((r, k) => (k === heldI ? FLAT : r)));
       if (want[heldI] === 'any') setPopped(p => p.map((x, k) => x || k === heldI));
@@ -40,16 +48,16 @@ function Display({ params, lumina }) {
   }, [hold.ms]);
   useEffect(() => { if (!burst) return; const t = setTimeout(() => setBurst(null), 700); return () => clearTimeout(t); }, [burst]);
 
-  const fits = (w, r) => (w === 'big' ? r >= 88 : w === 'little' ? r >= 40 && r <= 62 : r >= 55);
-  const word = r => (r < 38 ? 'flat' : r < 63 ? 'little' : r < 88 ? 'middle-sized' : 'big');
+  const fits = (w, r) => (w === 'big' ? r >= 88 : w === 'little' ? r >= LITTLE[0] && r <= LITTLE[1] : r >= 55);
   useEffect(() => {
     lumina.goal(base.every((r, i) => popped[i] || fits(want[i], r)));
     lumina.scene({
-      balloons: base.map((r, i) => `${friends[i] && friends[i] !== 'none' ? friends[i] + "'s" : 'the'} balloon ${popped[i] ? 'got as big as it could and popped, which is fine here' : 'is ' + word(r)}`),
+      balloons: base.map((r, i) => `${whose(i)} ${popped[i] ? 'got as big as it could and popped, which is fine here' : 'is ' + word(r)}`),
       someoneIsPumping: heldI !== null ? 'yes' : 'no',
       balloonsThatPopped: pops,
+      lastHold,
     });
-  }, [base, heldI !== null, pops, popped]);
+  }, [base, heldI !== null, pops, popped, lastHold]);
 
   const balloon = (i) => {
     const r = size(i), x = X[i], knotY = 300, cy = knotY - r * 1.15, c = colors[i % colors.length];

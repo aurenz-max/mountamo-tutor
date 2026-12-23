@@ -2,7 +2,7 @@
  * Content Registry Module
  *
  * Central registry for component content generators, enabling modular
- * addition of new primitives without modifying geminiService.ts.
+ * addition of new primitives without modifying lessonService.ts.
  *
  * Usage:
  *   // Import registry with all generators registered

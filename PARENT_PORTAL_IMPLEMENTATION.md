@@ -287,7 +287,7 @@ Response: {
 - `GCP_PROJECT_ID` - BigQuery project
 - `BIGQUERY_DATASET_ID` - Analytics dataset
 - `COSMOS_ENDPOINT`, `COSMOS_KEY`, `COSMOS_DATABASE` - Cosmos DB
-- `GEMINI_API_KEY` - For AI recommendations
+- `OPENAI_API_KEY` - For AI recommendations
 
 **Future (Phase 2-4):**
 - `PARENT_PORTAL_ENABLED` - Feature flag

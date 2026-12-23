@@ -58,7 +58,7 @@ import {
 } from './interactiveBookDomain';
 import { interactiveBookBoss, interactiveBookItems } from './interactiveBook.boss';
 import { FOCUS_DOTS_LEVER, INTERACTIVE_BOOK_LEVERS, MODEL_LEVER, modelFor } from './interactiveBookLevers';
-import { generateConceptImage } from '../../../service/geminiClient-api';
+import { generateConceptImage } from '../../../service/lessonApi';
 import { SoundManager } from '../../../utils/SoundManager';
 
 export type InteractiveBookMode = 'text-features' | 'focus-word-reading' | 'mixed';

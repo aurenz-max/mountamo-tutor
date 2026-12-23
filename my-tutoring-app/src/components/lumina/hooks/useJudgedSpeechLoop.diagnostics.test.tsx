@@ -17,7 +17,7 @@
  *
  * - EVERY voice close is reported, `belowMinVoice` blips included. Those blips
  *   have already had `activityEnd` sent for them by `useLiveVoiceTurns` (the
- *   bracket must go out immediately to interrupt), so Gemini hears and may judge
+ *   bracket must go out immediately to interrupt), so the model hears and may judge
  *   a turn this hook deliberately refuses to anchor. That is desync channel (a)
  *   originating on OUR side, and filtering the blip out of the callback — which
  *   this hook did until now — was what made it the one channel with no trace.
@@ -109,7 +109,7 @@ describe('useJudgedSpeechLoop — voice-close reporting', () => {
   afterEach(() => vi.useRealTimers());
 
   it('reports a belowMinVoice blip but opens NO attempt for it', () => {
-    // The blip's activityEnd already reached Gemini, so it can be judged. If the
+    // The blip's activityEnd already reached the model, so it can be judged. If the
     // callback stayed behind the min-voice gate the run log would show a verdict
     // arriving out of nowhere with nothing before it.
     const { emissions, closes, view, learnerTurnCloses } = setup();
@@ -122,7 +122,7 @@ describe('useJudgedSpeechLoop — voice-close reporting', () => {
   });
 
   it('a verdict after a blip-only turn is RETRO-ANCHORED, not discarded', () => {
-    // The exact shape of the 2026-07-26 stall: Gemini judged a turn the client
+    // The exact shape of the 2026-07-26 stall: the model judged a turn the client
     // declined to own. Discarding the verdict lost a correct answer the tutor
     // had already affirmed and froze the run. It is now rebuilt from the blip
     // and flagged, so progression continues and the log still says the turn
@@ -160,7 +160,7 @@ describe('useJudgedSpeechLoop — voice-close reporting', () => {
   });
 
   it('carries the learner’s words when a phantom transcript is the only trace', () => {
-    // Gemini transcribed the answer even though no turn was anchored; that text
+    // The model transcribed the answer even though no turn was anchored; that text
     // is the strongest retro-anchor there is, and evidence consumers need it.
     const { emissions, view } = setup();
     act(() => view.result.current.arm());

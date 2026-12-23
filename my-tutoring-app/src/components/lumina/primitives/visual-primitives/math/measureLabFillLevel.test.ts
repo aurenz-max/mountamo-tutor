@@ -7,9 +7,9 @@ import { describe, expect, it, vi } from 'vitest';
 const words: Record<string, string> = { title: 'Water Table', description: 'Look at the water.', unitName: 'cups', unitEmoji: '🥤' };
 for (let i = 0; i < 8; i++) { words[`object${i}Name`] = `thing ${i}`; words[`object${i}Emoji`] = '🍎'; }
 ['jug', 'bowl', 'pot', 'mug', 'jar', 'bottle'].forEach((n, i) => { words[`container${i}Name`] = n; });
-vi.mock('../../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn(async () => ({ text: JSON.stringify(words) })) } } }));
+vi.mock('../../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn(async () => ({ text: JSON.stringify(words) })) } } }));
 
-import { generateMeasureLab } from '../../../service/math/gemini-measure-lab';
+import { generateMeasureLab } from '../../../service/math/generate-measure-lab';
 import type { GenerationContext } from '../../../service/generation/generationContext';
 import type { MeasureLabChallenge } from './MeasureLab';
 import { EMPTY_VIEW, fillLevelKey, measureCorrect, measureMiss, workspaceScene } from './measureLabWorkspace';

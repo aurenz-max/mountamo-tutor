@@ -28,7 +28,7 @@ cp .env.example .env
 # - BIGQUERY_DATASET_ID
 # - GOOGLE_APPLICATION_CREDENTIALS
 # - FIREBASE_PROJECT_ID
-# - GEMINI_API_KEY
+# - OPENAI_API_KEY
 ```
 
 ### 3. Setup Database

@@ -3,7 +3,7 @@ Agentic Graph Analysis API endpoints.
 
 Exposes the CurriculumGraphAgentService capabilities:
   - Health reports (structural analysis)
-  - Suggestion generation (Gemini-powered)
+  - Suggestion generation (the model-powered)
   - Suggestion review workflow (accept/reject)
   - Impact preview (before/after projection)
 """
@@ -48,9 +48,9 @@ async def generate_suggestions(
     max_suggestions: int = 0,
     grade: Optional[str] = None,
 ):
-    """Trigger suggestion generation (Gemini-powered analysis).
+    """Trigger suggestion generation (the model-powered analysis).
 
-    This is an expensive operation — calls Gemini embeddings + LLM.
+    This is an expensive operation — calls AI embeddings + LLM.
     Results are stored in Firestore and returned.
 
     Pass `?grade=` to disambiguate subjects whose id is shared across grades.

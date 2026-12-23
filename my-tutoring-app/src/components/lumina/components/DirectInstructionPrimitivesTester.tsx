@@ -450,7 +450,7 @@ const DirectInstructionPrimitivesTesterContent: React.FC<Props> = ({ onBack }) =
   );
 };
 
-/** Header toggle for the spoken-miss reader: Jev reads the transcript; Gemini Decisions (the default) also hears the
+/** Header toggle for the spoken-miss reader: Jev reads the transcript; OpenAI (the default) also hears the
  *  clip blind on items that declare `hear`, and that reading names the miss. Credit is the tutor's either way. */
 function AudioJudgeSwitch() {
   const on = useSyncExternalStore(subscribeDecisionsAudio, decisionsAudioEnabled, () => true);
@@ -464,7 +464,7 @@ function AudioJudgeSwitch() {
   return (
     <div role="radiogroup" aria-label="Spoken answer judge" className="inline-flex items-center rounded-full border border-white/10 bg-slate-900/60 p-0.5">
       {option(false, 'Jev only', 'Jev reads the transcript of each spoken answer; no audio is captured.')}
-      {option(true, 'Gemini Decisions', `Hear each spoken answer from its audio clip, blind (${DECISIONS_HEAR_MODEL}): on items that declare what the answer can be, the clip names the miss and the transcript is the fallback. Credits nothing; the tutor does. Starts at the next tutor turn.`)}
+      {option(true, 'OpenAI', `Hear each spoken answer from its audio clip, blind (${DECISIONS_HEAR_MODEL}): on items that declare what the answer can be, the clip names the miss and the transcript is the fallback. Credits nothing; the tutor does. Starts at the next tutor turn.`)}
     </div>
   );
 }
