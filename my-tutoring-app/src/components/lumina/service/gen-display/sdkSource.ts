@@ -797,6 +797,47 @@ function DrawnScene({ scene, w, h, box, layers, onReady, children }) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Drawn things (12-23): <Drawn> is an svg <text> that shows Lumina's own drawing of the thing when its child is an emoji
+// we have drawn (components/lumina/things). Same props, same place, same size as the text. All or none on a page: when
+// one emoji has no drawing, or the drawings do not come, every Drawn shows its emoji, since one drawing among emoji is a
+// hint. Anything else inside it (a word, a number) is drawn as text.
+// ---------------------------------------------------------------------------------------------------------------
+const lxPics = { have: {}, ask: [], plain: false, timer: 0, on: new Set() };
+function lxPicsChanged() { lxPics.on.forEach((f) => f()); }
+function lxGotPics(e) {
+  clearTimeout(lxPics.timer);
+  Object.keys(e.detail).forEach((k) => { if (e.detail[k]) lxPics.have[k] = e.detail[k]; else lxPics.plain = true; });
+  lxPicsChanged();
+}
+function lxWantPic(e) {
+  if (lxPics.have[e] || lxPics.ask.includes(e) || (window.__lumina && window.__lumina.pics.includes(e))) return;
+  window.addEventListener('lumina-pics', lxGotPics); // the same function again is not added twice
+  lxPics.ask.push(e);
+  if (lxPics.ask.length > 1) return;
+  queueMicrotask(() => {
+    const list = lxPics.ask; lxPics.ask = [];
+    if (!window.lumina || !window.lumina.pics) { lxPics.plain = true; lxPicsChanged(); return; }
+    window.lumina.pics(list);
+    clearTimeout(lxPics.timer);
+    lxPics.timer = setTimeout(() => { lxPics.plain = true; lxPicsChanged(); }, 2000);
+  });
+}
+const lxOneEmoji = (c) => { const s = typeof c === 'string' ? c.trim().replace(/\uFE0F/g, '') : ''; return s && /\p{Extended_Pictographic}/u.test(s) && !/[\p{L}\p{N}\s]/u.test(s) ? s : ''; };
+function Drawn(props) {
+  const { children, fontSize, textAnchor, dominantBaseline, x, y, ...rest } = props;
+  const e = lxOneEmoji(children), again = React.useState(0)[1];
+  React.useLayoutEffect(() => { const f = () => again((n) => n + 1); lxPics.on.add(f); return () => { lxPics.on.delete(f); }; }, []);
+  React.useLayoutEffect(() => { if (e) lxWantPic(e); }, [e]);
+  const pic = e && !lxPics.plain ? lxPics.have[e] : null;
+  if (!pic) return <text {...props} opacity={e && !lxPics.plain ? 0 : props.opacity}>{children}</text>;
+  const F = parseFloat(fontSize) || 16, w = pic.w * F, h = pic.h * F, X = parseFloat(x) || 0, Y = parseFloat(y) || 0;
+  const mid = dominantBaseline === 'middle' || dominantBaseline === 'central' ? Y : Y - 0.35 * F;
+  // A thing stands where the emoji's foot was, so a low wide one does not float above its ground.
+  const top = mid + Math.min(0.55 * F - h / 2, 0.15 * F) - h / 2;
+  return <image {...rest} href={pic.src} data-thing={pic.id} x={X - (textAnchor === 'middle' ? w / 2 : textAnchor === 'end' ? w : 0)} y={top} width={w} height={h} preserveAspectRatio="none" />;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Spin (12-23): a real thing the child turns with a finger and sees from every side, as live SVG (spinSource.ts).
 // onTurn(view) tells which side faces the child, for a scene or a goal.
 // ---------------------------------------------------------------------------------------------------------------
@@ -1055,7 +1096,7 @@ function useBuild(opts) {
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Spin', 'Art'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Drawn', 'Spin', 'Art'];
 
 /** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
 export const SDK_SOURCE = SPIN_SOURCE + SDK_CORE + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
@@ -1091,5 +1132,6 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
 - DrawnScene({ scene, w, h, box: { x, y, w }, layers: { name: { time, hide: [part], x, y, size, ms, use, at: [x, z], z } }, onReady, children }): a scene of real machines drawn in 3D, in place of the svg and Art.Scene. time is the moment of the layer's movement (0 to 1, and on past 1 for the next round), so the program runs the machine or lets the child's hand run it; hide names the parts not there yet; x and y (percent) and size move the whole layer over ms. When any layer has use, only those are drawn, in order, each showing the drawing it names, so one drawing can stand in several places; at puts it that many metres along the scene's own axes, dx and dy move it with a hand, and a layer with a higher z is painted over the others. Children are SVG in a w by h viewBox on top, or a function given place(x, z, y), which turns metres into a point there. Only the scenes in public/drawn-scenes exist.
 - Spin({ id, thing, yaw, pitch, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath', onTurn: ({ side, yaw, pitch, held }) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur; no others exist.
-- useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.`
+- useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.
+- Drawn: an svg <text> for one emoji, with the same props (x, y, textAnchor, fontSize): <Drawn x={90} y={120} fontSize={48} textAnchor="middle">🍎</Drawn>. It shows Lumina's own drawing of the thing when every emoji on the canvas has one, and the emoji when not. Never put two emoji for the same animal on one canvas (its face and its body): they share a drawing.`
   + '\n' + ART_REFERENCE;

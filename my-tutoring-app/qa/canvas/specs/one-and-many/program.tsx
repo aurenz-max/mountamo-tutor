@@ -68,7 +68,7 @@ function Display({ params, lumina }) {
       </g>
       {signs[p.id].s && grabbable('s-on-' + p.id, { kind: 's', from: p.id }, heldS ? tile(drag.x - 25, drag.y - 28, 50, 's') : tile(sp.sx, SIGN_Y + 4, 50, 's'))}
       <rect id={'pen-' + p.id} x={x} y={SIGN_Y + SIGN_H + 22} width={PW} height="150" rx="14" fill="#14532d" stroke="#a16207" strokeWidth="4" strokeDasharray="14 6" />
-      {Array.from({ length: n }, (_, k) => <text key={k} x={x + PW / 2 + (k - (n - 1) / 2) * 72} y={SIGN_Y + SIGN_H + 100} textAnchor="middle" dominantBaseline="middle" fontSize="56">{p.pic}</text>)}
+      {Array.from({ length: n }, (_, k) => <Drawn key={k} x={x + PW / 2 + (k - (n - 1) / 2) * 72} y={SIGN_Y + SIGN_H + 100} textAnchor="middle" dominantBaseline="middle" fontSize="56">{p.pic}</Drawn>)}
     </g>;
   };
   const rackPic = (w, k) => {

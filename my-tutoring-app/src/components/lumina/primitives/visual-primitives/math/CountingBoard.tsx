@@ -19,7 +19,9 @@ import {
   LuminaPrompt,
   LuminaChallengeCounter,
   answerStateClass,
+  LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -377,6 +379,7 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
   // work); everything else resolves from the enum exactly as before. `custom`
   // without a themed triple still lands on ⬤ / "objects".
   const emoji = objects.emoji || OBJECT_EMOJI[objects.type] || OBJECT_EMOJI.custom;
+  const drawn = drawnSet([emoji]);
   const objectWord = countingObjectWord(data);
   const objectSingularWord = objectSingularFor(objectWord, objects.wordSingular);
   const isPreReader = gradeBand === 'K';
@@ -1008,7 +1011,7 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
             {/* Open build: the empty scene the child fills (build_n) */}
             {kind === 'build_n' && (
               <div className="flex justify-center">
-                <CountingBuildScene ref={buildSvgRef} objectWord={objectWord} emoji={emoji} built={built} tags={tagsOn}
+                <CountingBuildScene ref={buildSvgRef} objectWord={objectWord} emoji={emoji} drawn={drawn} built={built} tags={tagsOn}
                   disabled={!buildOpen} onPlace={handleBuildPlace} onRemove={handleBuildRemove} />
               </div>
             )}
@@ -1138,17 +1141,8 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                         className="transition-colors duration-150"
                       />
 
-                      <text
-                        x={pos.x}
-                        y={pos.y}
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontSize={drawnSize * 0.6}
-                        className="select-none pointer-events-none"
-                        style={{ opacity: isPendingExtra ? 0.25 : isCounted ? 1 : 0.7 }}
-                      >
-                        {emoji}
-                      </text>
+                      <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={drawnSize * 0.6} grow={1.4}
+                        style={{ opacity: isPendingExtra ? 0.25 : isCounted ? 1 : drawn ? 0.9 : 0.7 }} />
 
                       {kind === 'group_count' && pulledLevers.includes(GROUP_TAG_LEVER) && index < (challengeGroupSize ?? 0) && (
                         <g data-lever="group-tag">
@@ -1247,8 +1241,7 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                         const x = i * cell + cell / 2;
                         return (
                           <g key={i}>
-                            {i < startCount && <text x={x} y={18} textAnchor="middle" dominantBaseline="central" fontSize={22}
-                              className="select-none pointer-events-none" data-pair="object">{emoji}</text>}
+                            {i < startCount && <g data-pair="object"><LuminaDrawnSvg set={drawn} emoji={emoji} x={x} y={18} size={22} grow={1.4} /></g>}
                             {i < startCount && i < pairHand && <line x1={x} y1={34} x2={x} y2={52} stroke="#22d3ee" strokeWidth={3} strokeLinecap="round" />}
                             {i < pairHand && <rect data-pair="finger" x={x - 5} y={56} width={10} height={28} rx={5}
                               fill="#fde7c3" stroke="#c98a52" strokeWidth={2} />}

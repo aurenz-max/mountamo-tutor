@@ -79,7 +79,10 @@ import {
   LuminaPanel,
   LuminaPrompt,
   LuminaChallengeCounter,
+  LuminaDrawn,
+  LuminaDrawnSvg, LuminaPlace, type PlaceName,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -184,13 +187,13 @@ const PHASE_TYPE_CONFIG: Record<string, { label: string; icon: string }> = {
   'create-story':   { label: 'Create Story',   icon: '✨' },
 };
 
-const SCENE_BACKGROUNDS: Record<string, { gradient: string; label: string }> = {
-  pond:       { gradient: 'from-cyan-900/40 to-blue-900/40',    label: 'Pond' },
-  farm:       { gradient: 'from-green-900/40 to-yellow-900/40', label: 'Farm' },
-  playground: { gradient: 'from-amber-900/40 to-orange-900/40', label: 'Playground' },
-  space:      { gradient: 'from-indigo-900/40 to-purple-900/40', label: 'Space' },
-  kitchen:    { gradient: 'from-rose-900/40 to-orange-900/40',  label: 'Kitchen' },
-  garden:     { gradient: 'from-emerald-900/40 to-lime-900/40', label: 'Garden' },
+const SCENE_PLACES: Record<string, { place: PlaceName; label: string }> = {
+  pond:       { place: 'pond',       label: 'Pond' },
+  farm:       { place: 'farm',       label: 'Farm' },
+  playground: { place: 'playground', label: 'Playground' },
+  space:      { place: 'space',      label: 'Space' },
+  kitchen:    { place: 'kitchen',    label: 'Kitchen' },
+  garden:     { place: 'garden',     label: 'Garden' },
 };
 
 const OBJECT_EMOJI: Record<string, string> = {
@@ -493,8 +496,8 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
   const currentSolved = runner.currentSolved;
   const showSummary = evaluation.hasSubmitted || !!runner.practiceSummary;
   const sceneConfig = currentItem
-    ? SCENE_BACKGROUNDS[currentItem.scene] || SCENE_BACKGROUNDS.pond
-    : SCENE_BACKGROUNDS.pond;
+    ? SCENE_PLACES[currentItem.scene] || SCENE_PLACES.pond
+    : SCENE_PLACES.pond;
 
   // Is the scene ENACTED for this item (the child adds/removes objects), or
   // count-driven (the picture is painted from the story)?
@@ -769,6 +772,7 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
   const kind = currentItem?.kind;
   const isGestureItem = currentItem?.answerKind === 'gesture';
   const emoji = currentItem ? getEmoji(currentItem.objectType) : '⭐';
+  const drawn = drawnSet([emoji]);
   const canAddObjects = isEnactedScene
     && !(currentItem?.kind === 'act-out' && currentItem.operation === 'subtraction' && currentItem.answerKind === 'voice');
 
@@ -853,11 +857,11 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
             <div className="flex justify-center">
               <div
                 data-pip-object="scene"
-                className={`relative rounded-xl overflow-hidden border border-white/10 bg-gradient-to-br ${sceneConfig.gradient}`}
+                className="relative rounded-xl overflow-hidden border border-white/10"
                 style={{ width: SCENE_WIDTH, maxWidth: '100%', height: SCENE_HEIGHT }}
               >
-                <div className="absolute top-2 left-2">
-                  <LuminaBadge className="bg-black/30 border-white/10 text-white/70 text-[10px]">
+                <div className="absolute top-2 left-2 z-10 pointer-events-none">
+                  <LuminaBadge className="bg-black/60 border-white/20 text-white text-[10px]">
                     {sceneConfig.label}
                   </LuminaBadge>
                 </div>
@@ -868,17 +872,17 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
                   viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
                   className="absolute inset-0 w-full h-full"
                 >
+                  <LuminaPlace place={sceneConfig.place} w={SCENE_WIDTH} h={SCENE_HEIGHT} />
                   {/* The help lever `story_groups`: a dashed pen around the start group, and a faded outline
                       where each one that went away stood. Not objects: nothing here can be tapped or counted in. */}
                   {groupLayoutNow && (
                     <g data-lever="story-groups" style={{ pointerEvents: 'none' }}>
                       <rect x={groupLayoutNow.pen.x} y={groupLayoutNow.pen.y} width={groupLayoutNow.pen.w} height={groupLayoutNow.pen.h}
-                        rx={14} fill="rgba(255,255,255,0.04)" stroke="rgba(125,211,252,0.7)" strokeWidth={2} strokeDasharray="8 6" />
+                        rx={14} fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.95)" strokeWidth={2.5} strokeDasharray="8 6" />
                       {departed.map(slot => positions[slot] && (
-                        <text key={slot} data-lever="departed" x={positions[slot].x} y={positions[slot].y} textAnchor="middle"
-                          dominantBaseline="central" fontSize={OBJ_SIZE * 0.7} opacity={0.25} className="select-none">
-                          {emoji}
-                        </text>
+                        <g key={slot} data-lever="departed" opacity={0.35}>
+                          <LuminaDrawnSvg set={drawn} emoji={emoji} x={positions[slot].x} y={positions[slot].y} size={OBJ_SIZE * 0.7} grow={1.4} />
+                        </g>
                       ))}
                     </g>
                   )}
@@ -912,18 +916,11 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
                         {isTapped && (
                           <circle
                             cx={pos.x} cy={pos.y} r={OBJ_SIZE / 2 + 3}
-                            fill="none" stroke="rgba(234,179,8,0.5)" strokeWidth={2}
+                            fill="rgba(253,224,71,0.35)" stroke="#fde047" strokeWidth={3}
                             style={{ pointerEvents: 'none' }}
                           />
                         )}
-                        <text
-                          x={pos.x} y={pos.y}
-                          textAnchor="middle" dominantBaseline="central"
-                          fontSize={OBJ_SIZE * 0.7}
-                          className="select-none pointer-events-none"
-                        >
-                          {emoji}
-                        </text>
+                        <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={OBJ_SIZE * 0.7} grow={1.4} />
                         {/* The child's own counting trace — an ordinal in TAP
                             order (K.CC.4). Withdrawn at the hard tier. */}
                         {isTapped && showCountBadges && (
@@ -970,7 +967,7 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
                   disabled={!runner.canAttempt || builtCount >= maxNumber}
                   className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-br from-amber-400/25 to-orange-400/25 border-2 border-amber-300/40 text-amber-100 text-xl font-bold shadow-sm active:scale-95 transition hover:from-amber-400/40 hover:to-orange-400/40 disabled:opacity-40 disabled:pointer-events-none"
                 >
-                  <span className="text-2xl" aria-hidden>{emoji}</span>
+                  <span className="text-2xl" aria-hidden><LuminaDrawn set={drawn} emoji={emoji} grow={1.3} /></span>
                   <span aria-hidden>＋</span>
                   <span className="sr-only">Add one {currentItem.objectType}</span>
                 </button>
