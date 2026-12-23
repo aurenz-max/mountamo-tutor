@@ -1,0 +1,27 @@
+{
+ "id": "spider",
+ "kind": "animal",
+ "words": [
+  "spider"
+ ],
+ "emoji": [
+  "🕷️"
+ ],
+ "subject": "a brown spider with eight long legs, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has eight legs and spins a web",
+  "stand_in": "🕷️"
+ },
+ "about": "A garden spider. Spiders are not insects: they have eight legs, and insects have six.",
+ "shows": [
+  "small animals",
+  "garden animals",
+  "eight legs",
+  "how animals move",
+  "letter S",
+  "sp blend",
+  "long i"
+ ],
+ "moves": "It walks on the spot, four legs at a time."
+}

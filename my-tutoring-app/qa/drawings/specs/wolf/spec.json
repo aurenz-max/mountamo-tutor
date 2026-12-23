@@ -1,0 +1,26 @@
+{
+ "id": "wolf",
+ "kind": "animal",
+ "words": [
+  "wolf"
+ ],
+ "emoji": [
+  "🐺"
+ ],
+ "subject": "a grey wolf walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it looks like a big grey dog, lives in a pack, and howls",
+  "stand_in": "🐺"
+ },
+ "about": "A grey wolf. Pet dogs are descended from wolves.",
+ "shows": [
+  "forest animals",
+  "wild animals",
+  "mammals",
+  "four legs",
+  "how animals move",
+  "letter W"
+ ],
+ "moves": "It walks on the spot, smooth and steady."
+}

@@ -1,0 +1,29 @@
+{
+ "id": "panda",
+ "kind": "animal",
+ "words": [
+  "panda"
+ ],
+ "emoji": [
+  "🐼"
+ ],
+ "subject": "a black and white panda walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a black and white bear that eats bamboo",
+  "stand_in": "🐼"
+ },
+ "about": "A giant panda. It eats bamboo for most of the day.",
+ "shows": [
+  "wild animals",
+  "zoo animals",
+  "mammals",
+  "bears",
+  "black and white",
+  "China",
+  "how animals move",
+  "letter P",
+  "short a"
+ ],
+ "moves": "It walks on the spot, slow and heavy."
+}

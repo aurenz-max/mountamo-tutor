@@ -1,0 +1,25 @@
+{
+ "id": "rooster",
+ "kind": "animal",
+ "words": [
+  "rooster"
+ ],
+ "emoji": [
+  "🐓"
+ ],
+ "subject": "a rooster with a red comb and long green tail feathers, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a farm bird that crows cock-a-doodle-doo in the morning",
+  "stand_in": "🐓"
+ },
+ "about": "A rooster, which is a male chicken. The red part on its head is called a comb.",
+ "shows": [
+  "farm animals",
+  "birds",
+  "feathers",
+  "how animals move",
+  "letter R"
+ ],
+ "moves": "It walks on the spot, and its head bobs."
+}

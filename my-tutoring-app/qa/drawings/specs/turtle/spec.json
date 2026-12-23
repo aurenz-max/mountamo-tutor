@@ -1,0 +1,28 @@
+{
+ "id": "turtle",
+ "kind": "animal",
+ "words": [
+  "turtle"
+ ],
+ "emoji": [
+  "🐢"
+ ],
+ "subject": "a green turtle with a domed shell, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is slow and carries a hard shell on its back",
+  "stand_in": "🐢"
+ },
+ "about": "A pond turtle. Its shell is part of its skeleton, so it can never climb out of it.",
+ "shows": [
+  "pond animals",
+  "reptiles",
+  "pets",
+  "slow",
+  "shell",
+  "four legs",
+  "how animals move",
+  "letter T"
+ ],
+ "moves": "It walks slowly on the spot, moving opposite feet together."
+}
