@@ -4,6 +4,7 @@ import { transform } from 'sucrase';
 export const placeArtModule = (source) => `/* eslint-disable */
 // Made by scripts/place-art.mjs from service/gen-display/artSource.ts. Change that file, never this one.
 import React from 'react';
+import { ART_PIECES } from '../service/gen-display/artPieces';
 ${transform(source, { transforms: ['jsx'], production: true }).code}
 export default Art;
 `;

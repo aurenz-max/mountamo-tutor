@@ -6,6 +6,7 @@
  *
  * Source is a String.raw literal: no backticks and no dollar-brace in it.
  */
+import { ART_PIECES } from './artPieces';
 import { ART_REFERENCE, ART_SOURCE } from './artSource';
 import { SPIN_SOURCE } from './spinSource';
 
@@ -1160,7 +1161,7 @@ export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text',
   'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Drawn', 'Spin', 'Live3D', 'Art'];
 
 /** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
-export const SDK_SOURCE = SPIN_SOURCE + SDK_CORE + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
+export const SDK_SOURCE = SPIN_SOURCE + SDK_CORE + 'const ART_PIECES = ' + JSON.stringify(ART_PIECES) + ';\n' + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
 
 /** What the authoring agent is told about the kit: one line per component. */
 export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame every display starts with.
