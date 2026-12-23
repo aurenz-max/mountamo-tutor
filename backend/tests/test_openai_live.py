@@ -8,6 +8,7 @@ from types import SimpleNamespace as N
 
 import numpy as np
 import pytest
+from firebase_admin import auth as auth_errors
 from app.services import ai_types as types
 
 from app.services import ai_provider, openai_live
@@ -420,6 +421,27 @@ def test_only_the_home_family_gets_the_voice_tutor(monkeypatch, env, token, want
     else:
         with pytest.raises(ai_provider.LearnerDataNotAllowed):
             openai_live.open_live(None, token)
+
+
+@pytest.mark.parametrize("token,problem", [
+    (None, None), ("", None), ("t", auth_errors.InvalidIdTokenError("bad")), ("t", auth_errors.ExpiredIdTokenError("old", None)),
+    ("t", auth_errors.UserDisabledError("off"))])
+def test_a_missing_or_refused_sign_in_closes_with_its_own_code(monkeypatch, token, problem):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from starlette.websockets import WebSocketDisconnect
+    from app.api.endpoints import lumina_tutor
+
+    def verify(*a, **k):
+        raise problem or AssertionError("nothing to verify")
+    monkeypatch.setattr(auth_errors, "verify_id_token", verify)
+    app = FastAPI()
+    app.include_router(lumina_tutor.router)
+    with TestClient(app).websocket_connect("/lumina-tutor") as c:
+        c.send_json({"type": "authenticate", "token": token})
+        with pytest.raises(WebSocketDisconnect) as closed:
+            c.receive_json()
+    assert closed.value.code == ai_provider.LIVE_SIGN_IN_CODE == 4001
 
 
 def test_the_older_pages_send_text_and_voice_and_keep_only_the_newest_picture():
