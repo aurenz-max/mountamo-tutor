@@ -32,6 +32,17 @@ class RuntimeToolsTest(IsolatedAsyncioTestCase):
         self.assertEqual(self.events[-1]['command']['action'], {
             'type': 'workspace', 'operation': 'pull_lever', 'input': {'lever': 'numbered_hops'}})
 
+    async def test_a_lever_result_says_what_to_say_about_it(self):
+        for n, (practice, want) in enumerate([(None, 'where to look'), ({'returnsTo': 'one'}, 'An easier one')]):
+            state = packet(1 + 2 * n)
+            state['choices'][0]['action'] = {'type': 'workspace', 'operation': 'pull_lever'}
+            self.bridge.update(state)
+            await self.bridge.call(SimpleNamespace(id=f'l{n}', name='perform_runtime_action', args={'actionId': f'test/{1 + 2 * n}/0', 'lever': 'hops'}))
+            after = packet(2 + 2 * n)
+            after['task'].update(phase='working', workspace={'progression': 'observer', **({'practice': practice} if practice else {})})
+            await self.bridge.result({'commandId': f'l{n}', 'status': 'visible', 'state': after})
+            self.assertIn(want, self.replies[-1].response['forYourNextReply'])
+
     async def test_non_workspace_action_cannot_receive_parameters(self):
         await self.bridge.call(self.call(utterance='three'))
         self.assertEqual(self.replies[-1].response['status'], 'invalid')

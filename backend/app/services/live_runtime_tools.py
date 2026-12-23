@@ -7,7 +7,7 @@ import json
 from types import SimpleNamespace
 from google.genai import types
 
-from .tutor_instructions import for_your_next_reply
+from .tutor_instructions import EASIER_ONE_FIRST, HELP_IS_ON_SCREEN, for_your_next_reply
 
 RUNTIME_INSTRUCTION = """
 The mounted liveRuntime packet provides executable controls for the real activity.
@@ -205,7 +205,7 @@ class LiveRuntimeTools:
 
     async def respond(self, call, status, scheduling="WHEN_IDLE", **extra):
         await self.reply(types.FunctionResponse(id=call.id, name=call.name,
-            response={"status": status, "liveRuntime": self.state, **extra, **self.next_reply()}, scheduling=scheduling))
+            response={"status": status, "liveRuntime": self.state, **self.next_reply(), **extra}, scheduling=scheduling))
 
     def next_reply(self):
         said = for_your_next_reply(self.state)
@@ -267,7 +267,8 @@ class LiveRuntimeTools:
             action["input"] = parameters
         scope = {"sessionEpoch": self.epoch, "instanceId": self.state["instanceId"],
                  "itemId": self.state["task"]["itemId"], "expectedRevision": self.state["revision"]}
-        self.pending = SimpleNamespace(id=call.id, name=call.name, args=scope, response_speech=choice.get("responseSpeech"))
+        self.pending = SimpleNamespace(id=call.id, name=call.name, args=scope, response_speech=choice.get("responseSpeech"),
+                                       lever=choice["action"].get("operation") == "pull_lever")
         self.timer = asyncio.create_task(self.expire(call.id))
         await self.emit({"type": "runtime_command", "command": {
             **scope, "commandId": call.id, "action": action}})
@@ -357,8 +358,12 @@ class LiveRuntimeTools:
         else:
             self.update(packet)
         self.clear_pending()
+        shown = {}
+        if status == "visible" and getattr(call, "lever", False):
+            easier = ((self.state.get("task") or {}).get("workspace") or {}).get("practice")
+            shown = {"forYourNextReply": EASIER_ONE_FIRST if easier else HELP_IS_ON_SCREEN}
         await self.respond(call, status, scheduling='SILENT' if status == 'visible' and call.response_speech == 'runner' else 'WHEN_IDLE',
-                           reason=message.get("reason"), elapsedMs=message.get("elapsedMs"))
+                           reason=message.get("reason"), elapsedMs=message.get("elapsedMs"), **shown)
         return True
 
     def clear_pending(self):

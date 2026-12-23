@@ -128,6 +128,13 @@ def age_rules(grade_level: str) -> str:
     return "" if not n else EARLY if int(n[0]) <= 2 else OLDER
 
 
+# Beside the result of a lever, the moment she tends to talk longest.
+HELP_IS_ON_SCREEN = ("The picture changed to help the child. Say one short sentence about where to look and one about what to do, then stop. Never "
+                     "say the answer, and never call it help, a helper or a lever: name what they see.")
+EASIER_ONE_FIRST = ("An easier one is on the screen first. Say its task, liveRuntime.task.task, once in its own words, then stop. Never say the "
+                    "answer.")
+
+
 def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
     """What the tutor's next reply is for on this screen, worked out from the live runtime packet and sent beside it: whether the
     child's words count as an answer, what to do when they are stuck, and when to stop.
@@ -147,7 +154,7 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
                 "they asked something, answer it. If not, say what they can tap or look at now." + short)
     if owner != "observer":
         return ""
-    credit = "Say yes and name what they got, in one short sentence. Then stop: the app moves on, so say nothing about what comes next."
+    credit = "Say yes and what they did in a few words, in one short sentence, without listing every part. Then stop: the app moves on, so say nothing about what comes next."
     checked = (workspace.get("lastResponse") or {}).get("correct") if task.get("phase") == "checked" else None
     if checked is True:
         return f"The screen checked their try and it is right. {credit}"

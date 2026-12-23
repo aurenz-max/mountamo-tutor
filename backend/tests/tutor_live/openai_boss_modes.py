@@ -22,6 +22,7 @@ from openai_live_check import MAX_USD, OUT, settings, spend, spent
 from app.api.endpoints.lumina_tutor import PrimitiveState, build_lesson_system_instruction
 from app.services import openai_live
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION, runtime_tool
+from app.services.tutor_instructions import HELP_IS_ON_SCREEN, for_your_next_reply
 
 RUN_USD = 0.06
 MODES = json.loads((Path(__file__).parent / "boss_modes.json").read_text(encoding="utf-8"))
@@ -72,7 +73,9 @@ async def play(mode: dict, ask) -> None:
         said, did = "", []
         for turn in range(3):
             text, calls = await ask(history)
-            if text:
+            if text and any(c["name"] == "perform_runtime_action" for c in calls):
+                pass  # openai_live drops it (QUICK_TOOLS)
+            elif text:
                 said = f"{said} {text}".strip()
                 history.append(message("assistant", text))
             for c in calls:
@@ -80,12 +83,13 @@ async def play(mode: dict, ask) -> None:
                 packet = m["packet"]
                 choice = next((x for x in packet["choices"] if x["actionId"] == args.get("actionId")), None)
                 name = c["name"] if c["name"] != "perform_runtime_action" else (choice or {}).get("action", {}).get("operation", "a stale ticket")
-                did.append(f"{name} {args.get('lever') or ''}".strip() + (f" (after saying: {text})" if text and name != "observe_runtime" else ""))
+                did.append(f"{name} {args.get('lever') or ''}".strip() + (f" (dropped before it: {text})" if text and name != "observe_runtime" else ""))
                 if name == "pull_lever" and "lever" in moments:
                     packet = moments["lever"]["packet"]
                 history += [{k: c[k] for k in ("type", "call_id", "name", "arguments")},
                             {"type": "function_call_output", "call_id": c["call_id"],
-                             "output": json.dumps({"status": "observing" if name == "observe_runtime" else "visible" if choice else "stale", "liveRuntime": packet})}]
+                             "output": json.dumps({"status": "observing" if name == "observe_runtime" else "visible" if choice else "stale", "liveRuntime": packet,
+                                                   "forYourNextReply": HELP_IS_ON_SCREEN if name == "pull_lever" else for_your_next_reply(packet)})}]
             if not calls or said and all(c["name"] == "observe_runtime" for c in calls):
                 break
         child = m.get("learner") or (m["host"][0][:110] if m["kind"] in ("miss", "credit") and m.get("host") else "")
