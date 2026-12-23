@@ -55,7 +55,7 @@ function Display({ params, lumina }) {
           return <g key={id} {...dnd.item(id)} style={{ ...dnd.item(id).style, transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.18 : dnd.at[id] ? 0.8 : 1})`, transition: dnd.dragging && held ? 'none' : 'transform .25s ease-out' }}>
             <circle r="44" fill="transparent" />
             {held && !dnd.dragging && <circle r="40" fill="none" stroke="#22d3ee" strokeWidth="4" strokeDasharray="6 5" />}
-            <text y="18" textAnchor="middle" fontSize="50">{FOOD[k][0]}</text>
+            <Drawn y="18" textAnchor="middle" fontSize="50">{FOOD[k][0]}</Drawn>
           </g>;
         })}
         </Art.Scene>

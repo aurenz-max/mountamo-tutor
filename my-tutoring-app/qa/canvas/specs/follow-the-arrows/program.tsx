@@ -49,7 +49,7 @@ function Display({ params, lumina }) {
             <path d={`M ${X0 + c * S + 14} ${cy(r) - 18} h 64 M ${X0 + c * S + 14} ${cy(r)} h 64 M ${X0 + c * S + 14} ${cy(r) + 18} h 64`} stroke="#b98a50" strokeWidth="3" strokeDasharray="10 8" opacity="0.5" style={{ pointerEvents: 'none' }} /></g>; })}
           <g style={{ pointerEvents: 'none' }}>
             <g style={{ transform: `translate(${cx(at[0])}px, ${cy(at[1])}px)`, transition: 'transform .45s ease-in-out' }}>
-              <ellipse cy="32" rx="34" ry="6" fill="#000" opacity="0.25" /><text textAnchor="middle" dominantBaseline="central" fontSize="70" transform={facesLeft ? undefined : 'scale(-1 1)'}>🚜</text>
+              <ellipse cy="32" rx="34" ry="6" fill="#000" opacity="0.25" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="70" transform={facesLeft ? undefined : 'scale(-1 1)'}>🚜</Drawn>
             </g>
             {/* the strip of arrows, read from the left; driven ones grey, the next one ringed */}
             <rect x={340 - arrows.length * 39 - 34} y="326" width={arrows.length * 78 + 68} height="88" rx="18" fill="#fffaf0" stroke="#8a6236" strokeWidth="5" />

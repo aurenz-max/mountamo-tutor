@@ -59,7 +59,7 @@ function Display({ params, lumina }) {
         </g>)}
         <g style={{ pointerEvents: 'none' }}>
           <g transform="translate(414 366)"><path d="M 0 36 V 64" stroke="#78350f" strokeWidth="9" strokeLinecap="round" />{board(sign, 1)}</g>
-          <g id="dog" style={{ transform: at === null ? 'translate(282px, 372px)' : `translate(${X(at)}px, 262px)`, transition: 'transform .6s ease-in-out' }}><Art.Shadow x={0} y={42} w={88} h={7} /><Art.Bounce play={taps.n} kind="hop"><text textAnchor="middle" dominantBaseline="central" fontSize="92">🐕</text></Art.Bounce></g>
+          <g id="dog" style={{ transform: at === null ? 'translate(282px, 372px)' : `translate(${X(at)}px, 262px)`, transition: 'transform .6s ease-in-out' }}><Art.Shadow x={0} y={42} w={88} h={7} /><Art.Bounce play={taps.n} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="92">🐕</Drawn></Art.Bounce></g>
           {at !== null && <Art.Burst x={X(at)} y={300} kind="dust" play={taps.n} />}
         </g>
         </Art.Scene>

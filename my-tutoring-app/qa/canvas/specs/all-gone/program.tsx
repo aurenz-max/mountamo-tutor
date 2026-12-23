@@ -32,7 +32,7 @@ function Display({ params, lumina }) {
           {ponds ? <g><ellipse cy="10" rx="102" ry="42" fill="#9a7a45" /><ellipse cy="8" rx="92" ry="34" fill="#4fb0e2" /><ellipse cy="8" rx="92" ry="34" fill={Art.fill.water} /><path d="M -60 22 q 12 -7 24 0 t 24 0 M 14 -14 q 12 -7 24 0 t 24 0" fill="none" stroke="#dff3fd" strokeWidth="3.5" strokeLinecap="round" />{SPOT[counts[i]].map(([x], k) => duck(x * 1.02, k % 2 ? 14 : 0))}</g>
             : <g><path d="M -98 4 Q -50 -6 0 2 Q 50 -6 100 2 L 98 14 Q 50 8 0 18 Q -50 8 -98 16 Z" fill="#96602f" stroke="#4a2a10" strokeWidth="3" strokeLinejoin="round" /><ellipse cx="-100" cy="2" rx="13" ry="7" fill="#6fb551" stroke="#3a7d34" strokeWidth="2" transform="rotate(-24 -100 2)" />{SPOT[counts[i]].map(([x]) => bird(x, -26, 0.94))}</g>}
         </g>)}
-        <g style={{ pointerEvents: 'none', transform: `translate(${guest.x}px, ${guest.y}px)`, transition: 'transform .4s ease-out' }}><Art.Shadow x={0} y={30} w={56} /><Art.Bounce play={hops} kind="hop"><text textAnchor="middle" dominantBaseline="central" fontSize="64">{ponds ? '🐸' : '🐿️'}</text></Art.Bounce></g>
+        <g style={{ pointerEvents: 'none', transform: `translate(${guest.x}px, ${guest.y}px)`, transition: 'transform .4s ease-out' }}><Art.Shadow x={0} y={30} w={56} /><Art.Bounce play={hops} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="64">{ponds ? '🐸' : '🐿️'}</Drawn></Art.Bounce></g>
         <Art.Burst x={guest.x} y={guest.y + 24} kind={ponds ? 'splash' : 'leaves'} play={hops} />
         </Art.Scene>
       </svg>

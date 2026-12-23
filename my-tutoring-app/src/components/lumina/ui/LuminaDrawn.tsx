@@ -1,0 +1,32 @@
+'use client';
+
+import React, { useState } from 'react';
+import type { DrawnThing } from '../things/things';
+
+export interface LuminaDrawnProps {
+  /** From `drawnSet`, for everything on screen together. Null shows the emoji. */
+  set: ReadonlyMap<string, DrawnThing> | null;
+  emoji: string;
+  /** How much larger than the emoji the drawing is, where its box has room. Real detail needs more of it than a face does. */
+  grow?: number;
+}
+
+/**
+ * A thing in an activity: Lumina's drawing of it, or its emoji. It is as large as the text around it, so it goes exactly
+ * where the emoji was. Inside an <svg>, use `LuminaDrawnSvg`.
+ */
+export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, grow = 1 }) => {
+  const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
+  if (!thing) return <>{emoji}</>;
+  return <img src={thing.src} alt={emoji} draggable={false} data-thing={thing.id} onError={() => setFailed(true)}
+    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em` }} />;
+};
+
+/** The same inside an <svg>, centred on (x, y). `size` is the emoji's font size. */
+export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; className?: string; style?: React.CSSProperties }> =
+  ({ set, emoji, grow = 1, x, y, size, className = 'select-none pointer-events-none', style }) => {
+    const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
+    if (!thing) return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} data-drawn-size={size} className={className} style={style}>{emoji}</text>;
+    const w = thing.w * size * grow, h = thing.h * size * grow;
+    return <image href={thing.src} data-thing={thing.id} data-drawn-size={size} x={x - w / 2} y={y - h / 2} width={w} height={h} onError={() => setFailed(true)} className={className} style={style} />;
+  };

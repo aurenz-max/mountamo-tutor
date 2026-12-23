@@ -46,7 +46,7 @@ function Display({ params, lumina }) {
             <Art.Hills y={232} w={460} h={290} color="#4ade80" amp={14} n={4} />
             <Art.Tree x={404} y={262} s={0.55} kind="round" />
           </svg>
-          <text x="340" y="190" textAnchor="middle" dominantBaseline="central" fontSize="210">{params.friend || '🐶'}</text>
+          <Drawn x="340" y="190" textAnchor="middle" dominantBaseline="central" fontSize="210">{params.friend || '🐶'}</Drawn>
           <path d="M 130 300 L 250 40 M 160 306 L 280 46" stroke="#fff" strokeOpacity="0.28" strokeWidth="10" />
           <rect x="110" y="32" width="460" height="290" fill={Art.fill.glass} opacity="0.6" />
           <rect x="78" y="334" width="524" height="20" rx="5" fill="#fffaf0" stroke="#92400e" strokeWidth="4" /><rect x="78" y="334" width="524" height="20" rx="5" fill={Art.fill.shade} />

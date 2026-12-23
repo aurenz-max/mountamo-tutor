@@ -23,7 +23,8 @@
 
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LuminaBadge, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
-  LuminaChoiceChip, LuminaPanel, LuminaReadAloudGlyph } from '../../../ui';
+  LuminaChoiceChip, LuminaDrawn, LuminaPanel, LuminaReadAloudGlyph } from '../../../ui';
+import { drawnSet, namesColour } from '../../../things/things';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { SortingStationMetrics } from '../../../evaluation/types';
@@ -289,6 +290,9 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
   /** Every object of the current challenge, in generated order. The bank stays WHOLE for the whole challenge — no
    *  elimination — so the last ask is as hard as the first (word-sorter's elimination-leak lesson). */
   const boardObjects = currentChallenge?.objects ?? [];
+  /** Drawings for the cards, when every card has one. A sort by colour keeps emoji: a card called red may be drawn blue. */
+  const drawn = namesColour(boardObjects.flatMap(o => [o.label, ...Object.entries(o.attributes ?? {}).flat()])) ? null
+    : drawnSet(boardObjects.map(o => o.emoji));
   const isSayRule = currentItem.kind === 'name_rule' || currentItem.kind === 'misfit';
   /** R14: the scale each card is drawn at, or null for the uniform drawing. */
   const scales = currentItem.drawSizes ? sizeScales(boardObjects) : null;
@@ -382,7 +386,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
                   {/* Drawn to size, it sits in a frame the largest card fills, so its size reads against the frame. */}
                   <span data-card-emoji={focusObject.id} className={`${emojiClass('focus')} ${scales ? 'flex items-end justify-center' : ''}`}
                     style={scales ? { height: `${CARD_PX.focus[band]}px` } : undefined}>
-                    <span style={emojiStyle(focusObject.id, 'focus')}>{focusObject.emoji}</span>
+                    <span style={emojiStyle(focusObject.id, 'focus')}><LuminaDrawn set={drawn} emoji={focusObject.emoji} /></span>
                   </span>
                   {/* The label is a caption, never the gate — the tutor said it. */}
                   <span className={`text-slate-300 ${isPreReader ? 'text-base' : 'text-sm'}`}>{focusObject.label}</span>
@@ -406,7 +410,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
                           isPreReader ? 'px-6 py-5 min-w-[128px]' : 'px-3 py-2'} ${
                           isAnswer ? 'bg-emerald-500/20 border-emerald-400 scale-110'
                             : isFocus ? 'bg-white/10 border-cyan-300 ring-2 ring-cyan-300/60' : 'bg-white/5 border-white/10'}`}>
-                        <span data-card-emoji={obj.id} className={emojiClass('row')} style={emojiStyle(obj.id, 'row')}>{obj.emoji}</span>
+                        <span data-card-emoji={obj.id} className={emojiClass('row')} style={emojiStyle(obj.id, 'row')}><LuminaDrawn set={drawn} emoji={obj.emoji} /></span>
                         <span className={`leading-tight text-center break-words ${
                           isPreReader ? 'text-sm text-slate-300 max-w-[120px]' : 'text-[11px] text-slate-400 max-w-[80px]'}`}>
                           {obj.label}
@@ -445,7 +449,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
                           {tray.members.map(obj => {
                             const isAnswer = reveal && currentItem.kind === 'misfit' && obj.label.toLowerCase() === currentItem.answer.toLowerCase();
                             const body = (<>
-                              <span data-card-emoji={obj.id} className={emojiClass('tray')} style={emojiStyle(obj.id, 'tray')}>{obj.emoji}</span>
+                              <span data-card-emoji={obj.id} className={emojiClass('tray')} style={emojiStyle(obj.id, 'tray')}><LuminaDrawn set={drawn} emoji={obj.emoji} /></span>
                               <span className={`leading-tight text-center ${isPreReader ? 'text-xs text-slate-300' : 'text-[10px] text-slate-400'}`}>{obj.label}</span>
                             </>);
                             return tapCards ? (
@@ -469,7 +473,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
               {currentItem.kind === 'name_rule' && on(GROUP_ROW_LEVER) && ruleTrays[askedTray] && (
                 <div data-lever="group-row" className="mx-auto flex w-fit items-end gap-3 rounded-2xl border border-white/10 p-3">
                   {ruleTrays[askedTray].members.map(obj => (
-                    <span key={obj.id} data-row-cell className={emojiClass('row')} style={emojiStyle(obj.id, 'row')}>{obj.emoji}</span>
+                    <span key={obj.id} data-row-cell className={emojiClass('row')} style={emojiStyle(obj.id, 'row')}><LuminaDrawn set={drawn} emoji={obj.emoji} /></span>
                   ))}
                 </div>
               )}
@@ -513,7 +517,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
                         {/* try_each lever: the card's picture with a question mark on EVERY tray; no tray is marked. */}
                         {currentItem.kind === 'sort' && on(TRY_EACH_LEVER) && focusObject && (
                           <div data-lever="try-each" className="mb-1 flex items-center justify-center gap-1 opacity-70">
-                            <span className="text-2xl">{focusObject.emoji || focusObject.label}</span><span className="text-lg">❓</span>
+                            <span className="text-2xl">{focusObject.emoji ? <LuminaDrawn set={drawn} emoji={focusObject.emoji} /> : focusObject.label}</span><span className="text-lg">❓</span>
                           </div>
                         )}
                         {isPreReader ? (
@@ -550,17 +554,17 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
                                 });
                               }}
                               className={`flex flex-col items-center gap-0.5 rounded-full p-1 ${markedIds.includes(obj.id) ? 'ring-2 ring-amber-300' : ''}`}>
-                              <span data-card-emoji={obj.id} className={emojiClass('tray')} style={emojiStyle(obj.id, 'tray')}>{obj.emoji}</span>
+                              <span data-card-emoji={obj.id} className={emojiClass('tray')} style={emojiStyle(obj.id, 'tray')}><LuminaDrawn set={drawn} emoji={obj.emoji} /></span>
                             </button>
                           ) : (
                             <div key={obj.id} className="flex flex-col items-center gap-0.5">
-                              <span data-card-emoji={obj.id} className={emojiClass('tray')} style={emojiStyle(obj.id, 'tray')}>{obj.emoji}</span>
+                              <span data-card-emoji={obj.id} className={emojiClass('tray')} style={emojiStyle(obj.id, 'tray')}><LuminaDrawn set={drawn} emoji={obj.emoji} /></span>
                             </div>
                           ))}
                           {/* tray_examples lever: a card credited in an earlier round, on the tray it went to. */}
                           {example && (
                             <div data-lever="tray-example" className="flex flex-col items-center gap-0.5 opacity-60">
-                              <span className={isPreReader ? 'text-4xl' : 'text-xl'}>{example.emoji}</span>
+                              <span className={isPreReader ? 'text-4xl' : 'text-xl'}><LuminaDrawn set={drawn} emoji={example.emoji} /></span>
                             </div>
                           )}
                         </div>
@@ -577,7 +581,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
                     <div key={cat.label} data-line-row={cat.label.toLowerCase()} className="flex items-center gap-2">
                       <span className="w-10 text-center text-2xl">{cat.bucketEmoji || FALLBACK_BIN_EMOJI[idx % FALLBACK_BIN_EMOJI.length]}</span>
                       {objectsInTray(cat.label).map(obj => (
-                        <span key={obj.id} data-line-cell className="w-10 text-center text-3xl">{obj.emoji}</span>
+                        <span key={obj.id} data-line-cell className="w-10 text-center text-3xl"><LuminaDrawn set={drawn} emoji={obj.emoji} /></span>
                       ))}
                     </div>
                   ))}

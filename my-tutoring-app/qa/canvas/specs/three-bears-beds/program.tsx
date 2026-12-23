@@ -40,7 +40,7 @@ function Display({ params, lumina }) {
     const p = held ? drag : b >= 0 ? { x: BX[b], y: BASE - 82 * K[beds[b]] - f * 0.2 } : home(i);
     return <g key={i} id={'bear-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.06 : 1})`, transition: held ? 'none' : 'transform .35s ease-out' }}>
       <circle r={Math.max(42, f * 0.52)} fill="transparent" />{!held && b < 0 && <ellipse cy={f * 0.49} rx={f * 0.46} ry={f * 0.08} fill="#000" opacity="0.25" />}
-      <Art.Bounce play={land.i === i ? land.n : 0} kind="squash"><text textAnchor="middle" dominantBaseline="central" fontSize={f} style={{ pointerEvents: 'none' }}>🧸</text></Art.Bounce>
+      <Art.Bounce play={land.i === i ? land.n : 0} kind="squash"><Drawn textAnchor="middle" dominantBaseline="central" fontSize={f} style={{ pointerEvents: 'none' }}>🧸</Drawn></Art.Bounce>
     </g>;
   };
   const free = bears.map((_, i) => i).filter(i => at[i] < 0 || (drag && drag.i === i)).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0));
