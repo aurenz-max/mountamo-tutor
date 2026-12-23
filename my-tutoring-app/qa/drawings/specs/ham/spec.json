@@ -1,0 +1,23 @@
+{
+ "id": "ham",
+ "words": [
+  "ham"
+ ],
+ "emoji": [
+  "🍖"
+ ],
+ "kind": "food",
+ "subject": "a baked ham with a slice cut",
+ "about": "Meat that you can put in a sandwich.",
+ "shows": [
+  "food",
+  "letter H",
+  "short a",
+  "rhymes with jam"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is pink meat you put in a sandwich",
+  "stand_in": "🍖"
+ }
+}

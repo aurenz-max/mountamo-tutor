@@ -1,0 +1,21 @@
+{
+ "id": "butter",
+ "words": [
+  "butter"
+ ],
+ "emoji": [
+  "🧈"
+ ],
+ "kind": "food",
+ "subject": "a block of yellow butter on a dish, with slices cut",
+ "about": "Made from cream. You spread it on bread.",
+ "shows": [
+  "food",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is yellow and you spread it on toast",
+  "stand_in": "🧈"
+ }
+}

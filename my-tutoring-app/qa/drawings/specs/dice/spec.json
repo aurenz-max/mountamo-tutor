@@ -1,0 +1,26 @@
+{
+ "id": "dice",
+ "words": [
+  "dice",
+  "die"
+ ],
+ "emoji": [
+  "🎲"
+ ],
+ "kind": "toy",
+ "subject": "two red dice with white spots",
+ "about": "Cubes with one to six spots. You roll them in games.",
+ "shows": [
+  "toys",
+  "numbers",
+  "counting",
+  "cube",
+  "letter D",
+  "silent e"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you roll them in a game and count the spots",
+  "stand_in": "🎲"
+ }
+}

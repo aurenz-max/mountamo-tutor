@@ -1,0 +1,23 @@
+{
+ "id": "saw",
+ "words": [
+  "saw",
+  "hand saw"
+ ],
+ "emoji": [
+  "🪚"
+ ],
+ "kind": "object",
+ "subject": "a saw with a wooden handle",
+ "about": "A tool with sharp teeth for cutting wood. Only for grown-ups.",
+ "shows": [
+  "tools",
+  "letter S",
+  "push and pull"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "its sharp teeth cut through wood",
+  "stand_in": "🪚"
+ }
+}

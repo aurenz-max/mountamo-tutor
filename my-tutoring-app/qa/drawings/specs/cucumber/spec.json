@@ -1,0 +1,24 @@
+{
+ "id": "cucumber",
+ "words": [
+  "cucumber"
+ ],
+ "emoji": [
+  "🥒"
+ ],
+ "kind": "food",
+ "subject": "a green cucumber with slices cut from it",
+ "about": "A long, cool, crunchy vegetable.",
+ "shows": [
+  "vegetables",
+  "food",
+  "green",
+  "cylinder",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is long and green and crunchy in a salad",
+  "stand_in": "🥒"
+ }
+}
