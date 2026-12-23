@@ -36,6 +36,9 @@ htmlcov/
 *.swo
 *~
 
+# Google and Firebase key files (Cloud Run mounts them as secrets)
+credentials/
+
 # Environment files
 .env
 .env.local

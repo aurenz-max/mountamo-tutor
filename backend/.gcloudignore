@@ -1,0 +1,4 @@
+# What gcloud leaves out when it uploads backend/ for a build.
+# Without this file it could upload key files and .env from a working folder.
+.gcloudignore
+#!include:.dockerignore
