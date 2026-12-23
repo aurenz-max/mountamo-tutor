@@ -35,7 +35,7 @@ const mount = (mode: string, data: CountingBoardData) =>
   mountWorkspace({ primitiveId: 'counting-board', evalMode: mode, data: data as unknown as Record<string, unknown>, instanceId: 'board' });
 
 const q = (h: WorkspaceHarness, selector: string) => h.view.container.querySelectorAll(selector);
-const objects = (h: WorkspaceHarness) => q(h, 'svg text[font-size="24"]');
+const objects = (h: WorkspaceHarness) => q(h, 'svg [data-drawn-size="24"]');
 const tappable = (h: WorkspaceHarness) => q(h, 'g.cursor-pointer');
 const countBadges = (h: WorkspaceHarness) => q(h, 'circle[fill="#eab308"]');
 const faint = (h: WorkspaceHarness) => Array.from(objects(h)).filter(el => (el as SVGTextElement).style.opacity === '0.25');
@@ -183,8 +183,8 @@ describe('the K counting-out family on the board', () => {
   });
 
   it('recount_moved: after the move the same objects are drawn bigger or smaller, and nothing on screen says so', () => {
-    const sizes = (h: WorkspaceHarness) => Array.from(q(h, 'g[data-pip-object^="object-"] text'))
-      .map(el => Number(el.getAttribute('font-size')));
+    const sizes = (h: WorkspaceHarness) => Array.from(q(h, 'g[data-pip-object^="object-"] [data-drawn-size]'))
+      .map(el => Number(el.getAttribute('data-drawn-size')));
     for (const [sizeChange, grew] of [['bigger', true], ['smaller', false]] as const) {
       const h = mount('recount_moved', board('K', [ch('m1', 'recount_moved', 4, { sizeChange }), ch('m2', 'recount_moved', 5)]));
       expect(sizes(h)).toEqual([24, 24, 24, 24]);
@@ -216,7 +216,7 @@ describe('compare draws its two groups in board order, so the larger group can b
   const drawn = (compareGroups?: number[]) => {
     const compare = ch('m1', 'compare', 10, { arrangement: 'groups', groupSize: 7, targetAnswer: 7, ...(compareGroups ? { compareGroups } : {}) });
     const h = mount('compare', board('1', [compare], { showOptions: { showGroupCircles: true } }));
-    const xs = Array.from(q(h, '[data-pip-object^="object-"] > text')).map(t => Number(t.getAttribute('x')));
+    const xs = Array.from(q(h, '[data-pip-object^="object-"] > [data-drawn-size]')).map(t => Number(t.getAttribute('x')) + Number(t.getAttribute('width') ?? 0) / 2);
     const rings = Array.from(q(h, '[data-group-ring]')).map(r => Number(r.getAttribute('cx')));
     h.close(); cleanup();
     return { xs, rings };

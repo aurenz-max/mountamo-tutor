@@ -143,9 +143,9 @@ describe('R7 re-based — the commit step is the credited answer, not a button',
 describe('R6 re-based — there is no tap left to latch', () => {
   it('odd-one-out renders cards that are not buttons', () => {
     const h = show(oddOneOut('K'), 'odd_one_out');
-    expect(screen.getByText('🐶')).toBeTruthy();
-    expect(screen.getByText('🚗')).toBeTruthy();
-    const cardButtons = Array.from(h.view.container.querySelectorAll('button')).filter(b => /🐶|🐱|🚗/.test(b.textContent ?? ''));
+    expect(screen.getByAltText('🐶')).toBeTruthy();
+    expect(screen.getByAltText('🚗')).toBeTruthy();
+    const cardButtons = Array.from(h.view.container.querySelectorAll('button')).filter(b => /🐶|🐱|🚗/.test(b.innerHTML));
     expect(cardButtons).toHaveLength(0);
   });
 

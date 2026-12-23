@@ -35,7 +35,7 @@ function Display({ params, lumina }) {
   };
   const plate = (count, what, how) => <g>
     <Art.Shadow x={0} y={26} w={168} h={14} /><ellipse cy="8" rx="84" ry="32" fill="#cbd5e1" /><ellipse rx="84" ry="32" fill="#f8fafc" stroke="#94a3b8" strokeWidth="2" /><ellipse rx="62" ry="22" fill="none" stroke="#bae6fd" strokeWidth="4" />
-    {LIE[how][count].map(([x, y], i) => <text key={i} x={x} y={y - 12} textAnchor="middle" dominantBaseline="central" fontSize="46">{PIC[what]}</text>)}
+    {LIE[how][count].map(([x, y], i) => <Drawn key={i} x={x} y={y - 12} textAnchor="middle" dominantBaseline="central" fontSize="46">{PIC[what]}</Drawn>)}
   </g>;
   const LID = { x: 220, y: 172 }, BESIDE = { x: 470, y: 178 }, home = i => ({ x: 130 + i * 210, y: 372 });
 

@@ -122,6 +122,7 @@ try {
   const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
   const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
   const { CanvasStage, callsGoal, restIssues } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
+  const { drawnIssues } = await runner.import('/src/components/lumina/things/things.ts');
   const { styleNotes } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasStyle.ts');
   const { readSpoken, spokenIssues, ruleIssues, canvasSpokenKey, canvasSpokenMisses } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
   const { spokenKeyText } = await runner.import('/src/components/lumina/components/live-activity/spokenKey.ts');
@@ -167,6 +168,7 @@ try {
       }
       // Advisory: a long proof passes through screens nobody looks at unless some steps are marked `shot`.
       if ((p.proof ?? []).length > 6 && !(p.proof ?? []).some(s => s.shot)) advisories.push(`problem ${n}: the proof has ${p.proof.length} steps and no "shot"; mark the step that ends each phase so its screen can be read`);
+      issues.push(...drawnIssues([...new Set([...proof.pics, ...miss.pics])]));
       issues.push(...restIssues(rest)); // the same rest rules the Gemini author ships under
       if (!(p.proof ?? []).length) { if (!teach) issues.push('no proof steps'); }
       else if (proof.stepErrors.length || proof.after.errors.length) issues.push(`the proof did not run: ${[...proof.stepErrors, ...proof.after.errors].slice(0, 2).join('; ')}`);
@@ -215,7 +217,7 @@ try {
         const [a, b] = await Promise.all([stage.play(lHtml, lProof, { restShot: true }), stage.play(lHtml, lMiss)]);
         writeFileSync(resolve(plays, `${n}-${l.kind}-${k + 1}-rest.png`), a.restPng);
         writeFileSync(resolve(plays, `${n}-${l.kind}-${k + 1}-proof.png`), a.png);
-        const playIssues = [...restIssues(a.rest)];
+        const playIssues = [...restIssues(a.rest), ...drawnIssues([...new Set([...a.pics, ...b.pics])])];
         if (!lProof.length) playIssues.push('no proof steps');
         else if (a.stepErrors.length || a.after.errors.length) playIssues.push(`its proof did not run: ${[...a.stepErrors, ...a.after.errors].slice(0, 2).join('; ')}`);
         else if (a.after.goal !== true) playIssues.push(`its proof ends with the goal unmet (scene ${JSON.stringify(a.after.scene).slice(0, 200)})`);

@@ -63,7 +63,7 @@ scope (`service/gen-display/sdkSource.ts` is the reference: `Panel`, `Stack`, `R
 The host owns: prompt (`ask`), Check, verdict, Try again, Start over, sounds, tutor scene, evaluation submit.
 
 **The look is written once** in `service/agent-kit/canvas/canvasStyle.ts` (USER 11-14): `CANVAS_STYLE` (stage, card,
-line and text colours, dashed drop places, emoji objects, a caption that only says how to work the controls, no
+line and text colours, dashed drop places, emoji objects shown through the kit's `<Drawn>`, a caption that only says how to work the controls, no
 button row, no readout of the checked quantity), `CANVAS_MANIPULATIVES` (USER 11-28: how counters, ten frames, base
 ten blocks, number lines, clocks, coins, arrays, graphs and fraction shapes are drawn, and that a counted amount is
 drawn as that many things, never a number in a box) and `CANVAS_EXAMPLE`. Gemini reads all three in its prompt; read them before writing or polishing a program, so

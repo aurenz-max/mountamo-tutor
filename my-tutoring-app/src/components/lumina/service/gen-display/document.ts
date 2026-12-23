@@ -61,7 +61,7 @@ const safe = (js: string) => js.replace(/<\/script/gi, '<\\/script');
 
 export function displayDocument(js: string, params: Record<string, unknown>): string {
   const bootstrap = `
-window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], drawn: [], controls: {}, listening: false, voice: 0, heard: [], voiceHeard: [] };
+window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], drawn: [], pics: [], controls: {}, listening: false, voice: 0, heard: [], voiceHeard: [] };
 function __post(kind, data) {
   try { var s = JSON.stringify(data); if (s.length > 4000) return; parent.postMessage({ source: 'lumina-display', kind: kind, data: data }, '*'); } catch (e) {}
 }
@@ -83,7 +83,9 @@ var lumina = {
   listen: function (on) { on = !!on; if (window.__lumina.listening === on) return; window.__lumina.listening = on; __post('listen', on); },
   // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes). The page has no network, so the host
   // fetches the file and posts it back.
-  drawn: function (name) { name = String(name); if (!/^[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); }
+  drawn: function (name) { name = String(name); if (!/^[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); },
+  // Ask the host for the drawings of these emoji (the kit's Drawn, components/lumina/things). Answered in one message.
+  pics: function (list) { list = list.filter(function (e) { return window.__lumina.pics.indexOf(e) < 0; }).slice(0, 60); if (!list.length) return; window.__lumina.pics = window.__lumina.pics.concat(list); __post('pics', list); }
 };
 // The child's voice, from the host (or the stage's 'voice' and 'hear' steps): loudness 0-1, and what was heard.
 window.addEventListener('message', function (e) {
@@ -107,6 +109,8 @@ window.addEventListener('message', function (e) {
   } else if (m.kind === 'drawn' && m.data && typeof m.data === 'object') {
     if (!m.data.art) { var why = 'the drawing "' + String(m.data.name) + '" did not load'; window.__lumina.errors.push(why); __post('error', why); return; }
     window.dispatchEvent(new CustomEvent('lumina-drawn', { detail: m.data }));
+  } else if (m.kind === 'pics' && m.data && typeof m.data === 'object') {
+    window.dispatchEvent(new CustomEvent('lumina-pics', { detail: m.data }));
   }
 });
 // What the child's hands did, for the host (its sounds and its record of the work): a tap on a named element or a

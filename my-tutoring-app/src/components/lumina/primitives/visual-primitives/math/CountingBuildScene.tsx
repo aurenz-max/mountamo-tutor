@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import { LuminaDrawnSvg } from '../../../ui';
+import type { DrawnThing } from '../../../things/things';
 
 /**
  * The counting board's open-build surface (`build_n`): an empty scene the child fills by tapping, one
@@ -78,13 +80,14 @@ const Backdrop: React.FC<{ objectWord: string }> = ({ objectWord }) => {
 export const CountingBuildScene = React.forwardRef<SVGSVGElement, {
   objectWord: string;
   emoji: string;
+  drawn: ReadonlyMap<string, DrawnThing> | null;
   built: readonly BuiltSpot[];
   /** The order-tags lever: each object carries the number of the tap that put it in. */
   tags: boolean;
   disabled: boolean;
   onPlace: (spot: BuiltSpot) => void;
   onRemove: (index: number) => void;
-}>(({ objectWord, emoji, built, tags, disabled, onPlace, onRemove }, ref) => {
+}>(({ objectWord, emoji, drawn, built, tags, disabled, onPlace, onRemove }, ref) => {
   const place = (e: React.MouseEvent<SVGSVGElement>) => {
     if (disabled) return;
     const svg = e.currentTarget, ctm = svg.getScreenCTM();
@@ -103,8 +106,8 @@ export const CountingBuildScene = React.forwardRef<SVGSVGElement, {
       {built.map((b, i) => (
         <g key={`${b.x},${b.y}`} data-built-index={i} role="button" aria-label={`Take out ${objectWord} ${i + 1}`}
           onClick={(e) => { e.stopPropagation(); if (!disabled) onRemove(i); }} style={{ cursor: disabled ? 'default' : 'pointer' }}>
-          <text x={b.x} y={b.y} fontSize={OBJ} textAnchor="middle" dominantBaseline="central"
-            style={{ fontFamily: '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif' }}>{emoji}</text>
+          <LuminaDrawnSvg set={drawn} emoji={emoji} x={b.x} y={b.y} size={OBJ} className="select-none"
+            style={{ fontFamily: '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif' }} />
           {tags && (
             <g data-aid="tag">
               <circle cx={b.x + OBJ / 2 - 4} cy={b.y - OBJ / 2 + 4} r={9} fill="#f97316" />
