@@ -46,7 +46,7 @@ const shapes = { componentId: 'shape-sorter', instanceId: 'shape', title: 'Shape
 function Probe() { seam.host = useLessonWorkspace(); seam.evaluations = useEvaluationContext(); return null; }
 let stream = 0;
 beforeEach(() => {
-  setHelpOff({ tutor: false, checks: false });
+  setHelpOff({ tutor: false, lost: false, checks: false });
   vi.useFakeTimers(); vi.clearAllMocks(); stream = 0; seam.ai.conversation = []; seam.ai.isConnected = true; seam.ai.sessionResumeCount = 0;
   vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} });
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -127,6 +127,7 @@ it.each([false, true])('gives the learner a Try again when the observer leaves a
   const handover = { ...board, data: { ...board.data, challenges: [{ id: 'g1', type: 'give_me_n', count: 8, targetAnswer: 3,
     arrangement: 'scattered', instruction: 'Give me three blocks.', hint: '', narration: '' }] } };
   const h = await mount(false, scroll, { section: handover, mode: 'give_me_n' });
+  act(() => seam.event({ type: 'activity_session_closed' })); // The socket closes after the page has said so.
   const runtime = seam.host.runtime;
   expect(runtime.getSnapshot()).toMatchObject({ instanceId: 'count', evalMode: 'give_me_n' });
   for (const index of [0, 1, 2, 3]) fireEvent.click(h.view.container.querySelector(`[data-pip-object="object-${index}"]`)!);
@@ -199,11 +200,12 @@ it('reconnect preserves work, clears unfinished speech and invalidates old actio
   expect(seam.submit).toHaveBeenCalledTimes(1);
 });
 
-it.each([false, true])('runs a touch activity with the tutor refused, checked by code (scroll=%s)', async scroll => {
-  seam.ai.isConnected = false; setHelpOff({ tutor: true });
+it.each([[false, 'tutor'], [true, 'tutor'], [false, 'lost']] as const)('runs a touch activity without a tutor, checked by code (scroll=%s, %s)', async (scroll, why) => {
+  seam.ai.isConnected = false; setHelpOff({ [why]: true });
   const handover = { ...board, data: { ...board.data, challenges: [{ id: 'g1', type: 'give_me_n', count: 8, targetAnswer: 3,
     arrangement: 'scattered', instruction: 'Give me three blocks.', hint: '', narration: '' }] } };
   const h = await mount(false, scroll, { section: handover, mode: 'give_me_n' });
+  act(() => seam.event({ type: 'activity_session_closed' })); // The socket closes after the page has said so.
   for (const index of [0, 1, 2]) fireEvent.click(h.view.container.querySelector(`[data-pip-object="object-${index}"]`)!);
   fireEvent.click(screen.getByRole('button', { name: /give/i }));
   await act(async () => { await vi.advanceTimersByTimeAsync(90); });

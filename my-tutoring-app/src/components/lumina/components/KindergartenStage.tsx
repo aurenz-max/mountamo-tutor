@@ -20,6 +20,7 @@ import React, { useCallback, useEffect, useMemo, useLayoutEffect, useState } fro
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { mayNotFinish } from '../utils/helpAvailability';
 import { useHelpOff } from '../utils/useHelpOff';
 import { OrderedComponent } from '../types';
 import { getPrimitive } from '../config/primitiveRegistry';
@@ -114,8 +115,7 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
   }, [activeIndex]);
 
   // With no tutor or no answer check a section may never report, so the arrow comes anyway and nothing is scored.
-  const help = useHelpOff();
-  const helpIsOff = help.tutor || help.checks;
+  const helpIsOff = mayNotFinish(useHelpOff());
   useEffect(() => {
     if (!helpIsOff) return;
     const t = setTimeout(() => setArrowReady(true), HELP_OFF_DWELL_MS);

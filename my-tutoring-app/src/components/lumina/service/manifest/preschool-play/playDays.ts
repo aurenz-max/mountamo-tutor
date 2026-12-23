@@ -108,7 +108,7 @@ const DAYS: Array<[emoji: string, title: string, tier: PlayTier, warmUp: string,
   ['🐕', 'Puppy Day', 'age-4', 'puppy-house', 'puppy-needs', 'how-would-it-feel'],
   ['🐢', 'Turtle Day', 'age-4', 'paint-pots', 'turtle-steps', 'help-a-friend'],
   ['⛵', 'Raft Day', 'age-4', 'echo-drums', 'teddy-raft', 'what-is-it-for'],
-  ['🐥', 'Chick Pen Day', 'age-4', 'draw-a-face', 'chick-pen', 'find-my-friend'],
+  ['🐥', 'Chick Pen Day', 'age-4', 'draw-a-face', 'chick-pen', 'bedtime-farm'],
   ['🚢', 'Ship Day', 'age-4', 'star-pictures', 'load-the-ship', 'stop-and-go'],
 
   ['🦆', 'Duck Pond Day', 'ready-for-k', 'fence-the-sheep', 'ducks-in-the-pond', 'first-this-then-that'],
