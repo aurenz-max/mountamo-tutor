@@ -1,0 +1,22 @@
+{
+ "id": "pencil",
+ "words": [
+  "pencil"
+ ],
+ "emoji": [
+  "✏"
+ ],
+ "kind": "object",
+ "subject": "a yellow pencil with a pink rubber",
+ "about": "A stick of wood with a dark middle that writes and draws.",
+ "shows": [
+  "school things",
+  "writing",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you sharpen it and write with it",
+  "stand_in": "✏"
+ }
+}

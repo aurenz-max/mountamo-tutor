@@ -1,0 +1,22 @@
+{
+ "id": "school",
+ "words": [
+  "school"
+ ],
+ "emoji": [
+  "🏫"
+ ],
+ "kind": "place",
+ "subject": "a red brick school with a clock tower and a flag",
+ "about": "A place where children go to learn.",
+ "shows": [
+  "places",
+  "community",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "children go there to learn",
+  "stand_in": "🏫"
+ }
+}

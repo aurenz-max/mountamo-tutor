@@ -1,0 +1,23 @@
+{
+ "id": "ladder",
+ "words": [
+  "ladder"
+ ],
+ "emoji": [
+  "🪜"
+ ],
+ "kind": "tool",
+ "subject": "a wooden stepladder standing open",
+ "about": "You climb its steps to reach high places.",
+ "shows": [
+  "tools",
+  "high and low",
+  "counting",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "you climb up it to reach high places",
+  "stand_in": "🪜"
+ }
+}

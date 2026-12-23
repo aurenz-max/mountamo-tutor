@@ -463,8 +463,16 @@ def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
         assert not any(x.startswith("tutor:") for x in seen(s))
 
     async def before_a_tool(s, ws, server):
-        await server(*lead, added("c1", kind="function_call", name="perform_runtime_action"), call("perform_runtime_action"))
-        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:perform_runtime_action"]
+        await server(*lead, added("c1", kind="function_call", name="compose_move"), call("compose_move"))
+        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:compose_move"]
+
+    async def before_an_action(s, ws, server):
+        lever = {**words("I'm going to pull a help lever to change the screen."), "item_id": "a1"}
+        await server(created(), added("a1", "commentary"), audio(), lever, added("c1", kind="function_call", name="perform_runtime_action"),
+                     call("perform_runtime_action"), done())
+        assert seen(s) == ["call:perform_runtime_action"]
+        await s.send_tool_response(function_responses=[types.FunctionResponse(id="c1", name="perform_runtime_action", response={}, scheduling="WHEN_IDLE")])
+        assert ws.kinds()[-1] == "response.create"
 
     async def before_a_look(s, ws, server):
         await server(*lead, added("c1", kind="function_call", name="observe_runtime"), call(), done())
@@ -484,7 +492,7 @@ def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
 
     async def about_updates_before_a_tool(s, ws, server):  # Counting to 5, 2026-12-22
         await about_itself_before_a_tool(s, ws, server, "Okay, listen to what the lesson is about, and then we'll check for updates.")
-    for scenario in (followed, alone, alone_then_stopped, before_a_tool, before_a_look, about_itself_before_a_tool, about_updates_before_a_tool):
+    for scenario in (followed, alone, alone_then_stopped, before_a_tool, before_an_action, before_a_look, about_itself_before_a_tool, about_updates_before_a_tool):
         run(scenario)
 
 

@@ -1,0 +1,24 @@
+{
+ "id": "soap",
+ "words": [
+  "soap",
+  "bar of soap"
+ ],
+ "emoji": [
+  "🧼"
+ ],
+ "kind": "object",
+ "subject": "a pink bar of soap with bubbles",
+ "about": "You rub it with water to wash your hands.",
+ "shows": [
+  "washing",
+  "health",
+  "bath time",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "bath time",
+  "clue": "you rub it with water to wash your hands",
+  "stand_in": "🧼"
+ }
+}

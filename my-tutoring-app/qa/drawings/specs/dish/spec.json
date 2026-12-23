@@ -1,0 +1,26 @@
+{
+ "id": "dish",
+ "words": [
+  "plate",
+  "dish"
+ ],
+ "emoji": [
+  "🍽"
+ ],
+ "kind": "object",
+ "subject": "a white plate with a blue rim",
+ "about": "A flat round thing you eat your dinner from.",
+ "shows": [
+  "home",
+  "eating",
+  "circle",
+  "letter D",
+  "letter P",
+  "rhymes with fish"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you put your dinner on it",
+  "stand_in": "🍽"
+ }
+}

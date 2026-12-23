@@ -1,0 +1,24 @@
+{
+ "id": "donut",
+ "words": [
+  "donut",
+  "doughnut"
+ ],
+ "emoji": [
+  "🍩"
+ ],
+ "kind": "food",
+ "subject": "a doughnut with pink icing and sprinkles",
+ "about": "A sweet ring of fried dough.",
+ "shows": [
+  "food",
+  "circle",
+  "ring",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is round with a hole in the middle",
+  "stand_in": "🍩"
+ }
+}
