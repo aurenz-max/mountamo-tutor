@@ -22,8 +22,8 @@
     "place": "barn",
     "kind": "pig",
     "where": [
-     "beside",
-     "in"
+     "in",
+     "beside"
     ],
     "find": "in",
     "start": 0
@@ -37,7 +37,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#animal-2"
+     "target": "#animal-1"
     },
     {
      "do": "wait",
@@ -47,7 +47,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#animal-1"
+     "target": "#animal-2"
     },
     {
      "do": "wait",
@@ -98,8 +98,8 @@
     "place": "under",
     "kind": "cat",
     "where": [
-     "beside",
-     "under"
+     "under",
+     "beside"
     ],
     "find": "under",
     "start": 0
@@ -113,7 +113,7 @@
    "proof": [
     {
      "do": "click",
-     "target": "#animal-2"
+     "target": "#animal-1"
     },
     {
      "do": "wait",
@@ -123,7 +123,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#animal-1"
+     "target": "#animal-2"
     },
     {
      "do": "wait",
@@ -221,9 +221,9 @@
     "place": "coop",
     "kind": "sheep",
     "where": [
+     "behind",
      "front",
-     "beside",
-     "behind"
+     "beside"
     ],
     "find": "behind",
     "start": 0
@@ -274,7 +274,7 @@
     },
     {
      "do": "click",
-     "target": "#animal-3"
+     "target": "#animal-1"
     },
     {
      "do": "wait",
@@ -284,7 +284,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#animal-2"
+     "target": "#animal-3"
     },
     {
      "do": "wait",

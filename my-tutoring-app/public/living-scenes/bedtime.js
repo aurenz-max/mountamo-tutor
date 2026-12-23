@@ -47,10 +47,10 @@ export async function mount(canvas, bytes, options = {}) {
       s.hour = o.hour ?? 20.75; s.flow = 0; s.weather = 'sun'; s.cloud = 0.4; s.look = eyeAt(angle); s.jump = true; for (let i = 0; i < 6; i++) farm.step(0.05); night.play();
     },
     /** Walk round: +1 is one stretch to the right. */
-    walk(n) { calm = 0; want = clamp(want + n * (place.ends > 3 ? Math.PI / 4 : place.ends / 2), -place.ends, place.ends); if (place.ends > 3) want = clamp(want, angle - Math.PI, angle + Math.PI); },
+    walk(n) { night.play(); want = clamp(want + n * (place.ends > 3 ? Math.PI / 4 : place.ends / 2), -place.ends, place.ends); if (place.ends > 3) want = clamp(want, angle - Math.PI, angle + Math.PI); },
     /** Which ways there is still room to walk. */
     room: () => [want > -place.ends + 0.01, want < place.ends - 0.01],
-    drag(share) { calm = 0; want = clamp(want - share * 2.6, -place.ends, place.ends); },
+    drag(share) { night.play(); want = clamp(want - share * 2.6, -place.ends, place.ends); },
     /** Where the child stands: front, a side or behind. */
     side() { const a = ((want + Math.PI * 7) % (Math.PI * 2)) - Math.PI; return Math.abs(a) < 0.8 ? 'front' : Math.abs(a) > 2.3 ? 'behind' : 'side'; },
     /** Puts the one blanket on this animal, or on none. */
@@ -63,7 +63,8 @@ export async function mount(canvas, bytes, options = {}) {
     for (const b of actors) { b.warm = clamp(b.warm + (b.tucked ? dt : -dt) / 0.7); const [a, c] = b.cover, t = b.warm; b.quilt = t > 0.01 ? [mix(c, a, t), c, 0.055] : null; }
     for (; dt > 0; dt -= 0.05) farm.step(Math.min(0.05, dt)); farm.fit(); farm.draw(); night.onFrame?.(night.marks());
     if (!slowest && raw < 0.4) { times.push(raw); if (times.length >= 40) { const mid = times.sort((a, b) => a - b)[20]; times = []; if (mid > 0.026 && stage.quality > 0.26) { stage.quality -= 0.25; farm.sharp = Math.max(0.6, farm.sharp - 0.13); } } } // a slow tablet gets a softer picture
-    if (slowest) timer = setTimeout(() => { timer = requestAnimationFrame(tick); }, angle === want && actors.every(b => b.warm === (b.tucked ? 1 : 0)) && ++calm > 3 ? 900 : 120); else timer = requestAnimationFrame(tick);
+    if (slowest && angle === want && actors.every(b => b.warm === (b.tucked ? 1 : 0)) && ++calm > 2) { running = false; return; } // with no graphics card the picture rests until the child does something
+    if (slowest) timer = setTimeout(() => { timer = requestAnimationFrame(tick); }, clamp(raw * 1000, 120, 600)); else timer = requestAnimationFrame(tick);
   }
   night.reset(options); return night;
 }
