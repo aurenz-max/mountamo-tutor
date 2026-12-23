@@ -1,0 +1,317 @@
+{
+ "id": "bedtime-farm",
+ "title": "Bedtime at the Farm",
+ "request": {
+  "topic": "Place words: in, on, under, behind",
+  "grade": "preschool (age 4)",
+  "objective": "Follow a place word to find the right one of two or three of the same animal, walking round a thing to see behind it."
+ },
+ "from": "written by Claude Code (no model call), asked for by Chris's project, 2026-12-23",
+ "program": "program.tsx",
+ "polish": [
+  "One new idea: a place word picks one of two animals that are otherwise the same. Behind the Tree taught in front and behind by placing; here the child listens, looks and finds.",
+  "The scene is the living farm at night. Behind is really out of sight: the child has to walk round to see who is there, which a flat picture cannot ask.",
+  "There is one blanket. A tap tucks an animal in, a tap on another moves the blanket to it, and every animal takes it alike, so nothing says which is right.",
+  "The right animal is first, last or in the middle on the screen from problem to problem, and in problems 4 and 5 it is not on the first screen at all.",
+  "The help stands the child at the side, where front and behind can both be seen. It never moves the blanket.",
+  "No word is drawn: a preschool child does not read, and the tutor says the ask."
+ ],
+ "problems": [
+  {
+   "params": {
+    "place": "barn",
+    "kind": "pig",
+    "where": [
+     "beside",
+     "in"
+    ],
+    "find": "in",
+    "start": 0
+   },
+   "ask": "Find the pig in the barn. Tuck that pig in.",
+   "goal": "The pig inside the barn has the blanket.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "bale",
+    "kind": "goat",
+    "where": [
+     "on",
+     "beside"
+    ],
+    "find": "on",
+    "start": 0
+   },
+   "ask": "Find the goat on the hay. Tuck that goat in.",
+   "goal": "The goat on top of the hay has the blanket.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "under",
+    "kind": "cat",
+    "where": [
+     "beside",
+     "under"
+    ],
+    "find": "under",
+    "start": 0
+   },
+   "ask": "Find the cat under the hen house. Tuck that cat in.",
+   "goal": "The cat under the hen house has the blanket.",
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "pile",
+    "kind": "dog",
+    "where": [
+     "behind",
+     "front"
+    ],
+    "find": "behind",
+    "start": 0
+   },
+   "ask": "Find the dog behind the hay. Tuck that dog in.",
+   "goal": "The dog behind the hay has the blanket.",
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 5000,
+     "shot": "behind"
+    },
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the child has not walked round, or taps the one in front",
+     "says": "Look from the side. One is in front of the hay and one is behind it.",
+     "params": {
+      "start": 2
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "coop",
+    "kind": "sheep",
+    "where": [
+     "front",
+     "beside",
+     "behind"
+    ],
+    "find": "behind",
+    "start": 0
+   },
+   "ask": "Find the sheep behind the hen house. Tuck that sheep in.",
+   "goal": "The sheep behind the hen house has the blanket.",
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 5000,
+     "shot": "behind"
+    },
+    {
+     "do": "click",
+     "target": "#animal-3"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the child has not walked round, or taps the one in front",
+     "says": "Let's stand at the side. Now walk to the back of the hen house.",
+     "params": {
+      "start": 2
+     }
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a place word picks one of two like things",
+  "summary": "Hear a place word (in, on, under, behind) and find that animal on a farm at bedtime: two or three of the same animal stand round a barn, hay or a hen house, and the child walks round to look, then tucks the right one in with a blanket."
+ }
+}
