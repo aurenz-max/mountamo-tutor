@@ -1,0 +1,25 @@
+{
+ "id": "mat",
+ "words": [
+  "mat",
+  "exercise mat",
+  "yoga mat"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a green exercise mat, half rolled up",
+ "about": "A flat soft thing you spread on the floor to sit, stretch or nap on.",
+ "shows": [
+  "exercise",
+  "nap time",
+  "letter M",
+  "short a",
+  "rhymes with cat",
+  "spiral"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you unroll it on the floor to stretch or nap on",
+  "stand_in": ""
+ }
+}

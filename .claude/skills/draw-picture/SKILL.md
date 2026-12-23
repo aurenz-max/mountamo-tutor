@@ -34,7 +34,8 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
    train". `subject`, `about` and `shows` are what the search and the choosing model read.
 6. **Keep it.** `node scripts/drawing-make.mjs <id> --keep`.
 7. **Have it named blind.** `python scripts/check_drawings.py` shows the drawing to a model that is not told the word. A wrong
-   name means redraw. Its "look at" remarks are hints: it is often wrong about parts, so check each against the real thing.
+   name means redraw. Main's backend tests need every drawing to have its name confirmed: run
+   `pytest tests/test_picture_choice.py` from `backend/`, because the pre-push gates leave it out. Its "look at" remarks are hints: it is often wrong about parts, so check each against the real thing.
 8. **See it small.** On a card it is about 200 px wide. It has to read at once for a 3-year-old.
 
 ## The kit

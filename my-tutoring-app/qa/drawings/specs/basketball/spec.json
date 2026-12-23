@@ -1,0 +1,24 @@
+{
+ "id": "basketball",
+ "words": [
+  "basketball"
+ ],
+ "emoji": [
+  "🏀"
+ ],
+ "kind": "toy",
+ "subject": "an orange basketball with black lines",
+ "about": "A big orange ball that you bounce and throw through a hoop.",
+ "shows": [
+  "sports",
+  "balls",
+  "sphere",
+  "letter B"
+ ],
+ "moves": "it bounces",
+ "lesson": {
+  "category": "toys",
+  "clue": "you bounce it and throw it in a hoop",
+  "stand_in": "🏀"
+ }
+}
