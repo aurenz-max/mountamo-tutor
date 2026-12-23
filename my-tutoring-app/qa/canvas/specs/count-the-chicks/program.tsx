@@ -69,7 +69,7 @@ function Display({ params, lumina }) {
   const NEST = { x: 590, y: 380 };
   const spot = i => {
     const k = order.indexOf(i);
-    if (mark === 'hop' && k >= 0 && count <= n) return { x: NEST.x - 46 + k * 46, y: NEST.y - 26, s: 0.62 };
+    if (mark === 'hop' && k >= 0 && count <= n) return { x: NEST.x - 60 + k * 46, y: NEST.y - 13, s: 0.62 };
     return { ...home(i), s: 1 };
   };
   const tellUp = tell && done;
@@ -93,13 +93,16 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <radialGradient id="ccGlow"><stop offset="0" stopColor="#fde68a" stopOpacity="0.95" /><stop offset="1" stopColor="#fde68a" stopOpacity="0" /></radialGradient>
+          <clipPath id="ccWall"><path d={`M ${NEST.x - 104} ${NEST.y - 14} Q ${NEST.x - 14} ${NEST.y + 34} ${NEST.x + 76} ${NEST.y - 14} V ${NEST.y + 50} H ${NEST.x - 104} Z`} /></clipPath>
           <style>{`.ccShake{animation:ccShake .5s ease-in-out 2}@keyframes ccShake{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}`}</style>
         </defs>
         <Art.Scene w={W} h={H} place="farm" ground={128} life={false} clouds={2} sun={{ x: 610, y: 52 }}>
         <g style={{ pointerEvents: 'none' }}>
           {who === 'fish' && <path d={`M 0 136 Q 180 110 340 132 T ${W} 128 V ${H} H 0 Z`} fill={Art.fill.water} opacity="0.85" />}
-          {lay === 'ring' && <g><ellipse cx="340" cy="210" rx="96" ry="44" fill={who === 'fish' ? '#38bdf8' : '#93c5fd'} stroke="#0369a1" strokeWidth="3" opacity="0.8" /><ellipse cx="340" cy="210" rx="96" ry="44" fill={Art.fill.water} opacity="0.55" /><ellipse cx="318" cy="196" rx="46" ry="9" fill="#fff" opacity="0.35" /></g>}
-          {mark === 'hop' && <g transform={`translate(${NEST.x} ${NEST.y})`}><Art.Shadow x={0} y={30} w={190} h={9} /><path d="M -90 -8 Q -84 34 0 34 Q 84 34 90 -8 Z" fill="#a16207" stroke="#713f12" strokeWidth="3" /><path d="M -90 -8 Q -84 34 0 34 Q 84 34 90 -8 Z" fill={Art.fill.shade} /><path d="M -90 -8 Q 0 8 90 -8" fill="none" stroke="#713f12" strokeWidth="3" />{[-60, -30, 0, 30, 60].map(x => <path key={x} d={`M ${x - 12} 2 l 24 20`} stroke="#713f12" strokeWidth="2" opacity="0.6" />)}</g>}
+          {lay === 'ring' && <g><ellipse cx="340" cy="213" rx="104" ry="50" fill="#d9b98a" /><ellipse cx="340" cy="213" rx="104" ry="50" fill={Art.fill.shade} /><ellipse cx="340" cy="210" rx="95" ry="43" fill="#0b5f92" /><ellipse cx="340" cy="213" rx="94" ry="41" fill={Art.fill.water} /><ellipse cx="314" cy="198" rx="46" ry="9" fill="#fff" opacity="0.35" /></g>}
+
+          {mark === 'hop' && <g><Art.Shadow x={NEST.x} y={NEST.y + 32} w={176} h={10} /><Art.Prop kind="nest" x={NEST.x - 14} y={NEST.y + 38} w={178} /></g>}
+
         </g>
         <g key={shake} className={shake ? 'ccShake' : ''}>
           {Array.from({ length: n }, (_, i) => {
@@ -113,6 +116,8 @@ function Display({ params, lumina }) {
             </g>;
           })}
         </g>
+        {/* the near wall of the nest again, over the feet of the ones inside it */}
+        {mark === 'hop' && <g clipPath="url(#ccWall)" style={{ pointerEvents: 'none' }}><Art.Prop kind="nest" x={NEST.x - 14} y={NEST.y + 38} w={178} /></g>}
         {taps.n > 0 && <Art.Burst x={home(taps.last).x} y={home(taps.last).y + 40} kind="dust" play={taps.n} />}
         {tellUp && <g>{[1, 2, 3].map(fingers)}</g>}
         </Art.Scene>
