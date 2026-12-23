@@ -13,7 +13,7 @@
  * Needs the app on :3000 and the backend on :8000, and the test account in content-pipeline/.env. The child's voice is a WAV played
  * into the page's microphone when the tutor stops talking. Screenshots and a log go to qa/openai-app/ (not committed).
  * It refuses to start when backend/.env does not put the live tutor on OpenAI, and it adds each session's cost to the running total
- * in backend/tests/tutor_live/reports/openai-live/spent.txt, refusing before the total could pass $1.45, inside Chris's $2 limit.
+ * in backend/tests/tutor_live/reports/openai-live/spent.txt, refusing before the total could pass $1.62, inside Chris's $2 limit.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -55,7 +55,7 @@ const signIn = !process.argv.includes('--signed-out'); // rehearse the clicks wi
 const spentFile = resolve('../backend/tests/tutor_live/reports/openai-live/spent.txt');
 const ledgers = resolve('../backend/logs/lumina-sessions');
 if (signIn) {
-  if (Number(readFileSync(spentFile, 'utf8')) > 1.40) throw new Error('close to the $1.45 stop inside Chris\'s $2 limit for voice tests');
+  if (Number(readFileSync(spentFile, 'utf8')) > 1.57) throw new Error('close to the $1.62 stop inside Chris\'s $2 limit for voice tests');
 }
 
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, ...(process.env.LUMINA_CHROME_PATH && { executablePath: process.env.LUMINA_CHROME_PATH }) });
