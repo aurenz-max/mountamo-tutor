@@ -202,6 +202,23 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
                       "to every choice in turn. Never say which one, and never send them to just one: that gives the answer away." + stuck)
 
 
+def for_a_pause(state: Optional[Dict[str, Any]]) -> str:
+    """The note for a preschooler who changed their work and then stopped, in place of `for_your_next_reply`. Asked for a small step from
+    what they did, mini made steps up for 6 to 13 seconds: "look for the cookie-looking item", "try sliding it more to the left", for a
+    curtain that opens the other way (Shimmer recordings, 2026-12-23). A three year old who paused needs the task again, said with joy.
+    "" when the child answers out loud or the screen has no such task."""
+    task = (state or {}).get("task") or {}
+    workspace = task.get("workspace") or {}
+    if not task.get("task") or task.get("phase") != "working" or workspace.get("progression") != "observer" or workspace.get("expectedAnswer"):
+        return ""
+    held = str((task.get("demand") or {}).get("lastHold") or "none")
+    return ("The child has stopped for a moment. Cheer them on with ONE short, happy line, then stop: two words such as \"Keep going!\", then the "
+            f"task in its own words: \"{task['task']}\" "
+            "If it asks for two things and task.demand.shownWork says one is done, say only the one that is left. "
+            + ("" if held.startswith("none") else f"Their last hold: {held}. If that was too long or too short, say to let go sooner or to hold on longer. ")
+            + "Nothing else: no left, right, up or down, no new step, no other question, and not what they did or what you see.")
+
+
 VOICE_RULES = "\n\n".join((SPEAKING, ANSWERS, LESSON_MESSAGES))
 _TUTOR_RULES = "\n\n".join((TEACHING, ANSWERS, HINTS, QUESTIONS, SPEAKING, LESSON_MESSAGES))
 

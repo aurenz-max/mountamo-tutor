@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import for_your_next_reply, tutor_rules
+from ...services.tutor_instructions import PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -322,7 +322,8 @@ class PrimitiveState:
     answers "where is the student", carries its own scaffold, and still fires.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, preschool: bool = False) -> None:
+        self.preschool = preschool
         self._state: Dict[str, Any] = {}
         # Signature of the state the model has already been shown. Seeded on
         # connect/switch because the scaffold in those announcements already
@@ -376,7 +377,10 @@ class PrimitiveState:
         self._conveyed = signature
         self.attached += 1
         lines = "\n".join(f"  {k}: {v}" for k, v in self._state.items())
-        said = for_your_next_reply(self._state.get("liveRuntime"))
+        live = self._state.get("liveRuntime")
+        # The words useTeachingWorkspace.ts sends when changed work sits still.
+        paused = self.preschool and "changed their work and has stopped" in text
+        said = (paused and for_a_pause(live)) or for_your_next_reply(live)
         if said:
             lines += f"\n  For your next reply: {said}"
         return f"{STATE_NOTE_OPEN}\n{lines}\n)\n\n{text}"
@@ -1159,7 +1163,7 @@ async def lumina_tutor_session(websocket: WebSocket):
 
         # Within-primitive state: kept here, never pushed. Seeded from the
         # primitive the session opened on — the greeting's scaffold carries it.
-        primitive_state = PrimitiveState()
+        primitive_state = PrimitiveState(preschool=age_rules(lesson_context.get("grade_level", "")) == PRESCHOOL)
         primitive_state.reset(note_seed(primitive_data, bool(runtime_bridge)))
         if runtime_bridge:
             primitive_state.merge({"liveRuntime": runtime_bridge.state})
