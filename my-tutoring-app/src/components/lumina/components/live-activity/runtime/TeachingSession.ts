@@ -1,7 +1,8 @@
 /**
  * Teaching state independent of speech, React, subjects, and transport.
  * The activity checks a response; the tutor decides what to do with that result.
- * Neither a sentence, a help request, nor elapsed time is a response or progression.
+ * Neither a sentence, a help request, nor elapsed time is a response. A success the activity checked moves on by itself
+ * (`RuntimeTransport.moveOnWhenSolved`); every other progression waits for the tutor or the learner.
  */
 export interface TeachingAttempt {
   itemId: string;

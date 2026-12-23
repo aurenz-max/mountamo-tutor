@@ -84,7 +84,7 @@ export interface TutorPrimitiveState {
     levers?: WorkspaceLever[];
     /** Present while a simplify lever's simpler item stands in for the session item: ungraded practice. */
     practice?: { returnsTo: string };
-    lastResponse: { response: string; correct: boolean; assisted: boolean } | null;
+    lastResponse: { response: string; correct: boolean; assisted: boolean; source?: 'speech' | 'gesture' } | null;
     /** Recent session-local evidence, including assistance, retained across item changes. Not a mastery write. */
     attempts: Array<{ itemId: string; response: string; source: 'speech' | 'gesture'; correct: boolean; assisted: boolean; answerExposure: AnswerExposure;
       miss?: string;
