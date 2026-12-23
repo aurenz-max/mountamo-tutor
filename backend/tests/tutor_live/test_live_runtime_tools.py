@@ -2,7 +2,7 @@ import asyncio
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock
-from app.services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, parse_runtime_spec, runtime_tool, RUNTIME_INSTRUCTION
+from app.services.live_runtime_tools import WATCH, LiveRuntimeTools, CombinedLiveTools, parse_runtime_spec, runtime_tool, RUNTIME_INSTRUCTION
 
 
 def packet(revision=1):
@@ -303,9 +303,10 @@ class RuntimeToolsTest(IsolatedAsyncioTestCase):
         self.assertEqual(response.response["liveRuntime"]["instanceId"], "second")
         bridge.emit.assert_not_called()
         await bridge.reset()
-        bridge.reply.reset_mock()
+        # The screen is watched without being asked, from the start and after a reset.
         await bridge.publish_observation()
-        bridge.reply.assert_not_called()
+        response = bridge.reply.call_args.args[0]
+        self.assertEqual((response.id, response.scheduling.value), (WATCH, "SILENT"))
 
     async def test_legacy_runtime_cannot_start_lesson_observation_stream(self):
         await self.bridge.call(SimpleNamespace(id="observe", name="observe_runtime", args={}))

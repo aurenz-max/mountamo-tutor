@@ -4,7 +4,7 @@ import { helpBeforeLastWrong, leverTrigger, type LeverEvent } from './observerLe
 import { LEARNER_FACTS_NOTE, type LearnerSignals } from './learnerSignals';
 import type { LearnerObservation } from './learnerIntentContract';
 import { itemScopeKey, warmObservationRoutes } from './observationContract';
-import { parseTutorCommand, poseTask, type RuntimeSnapshot, type TransitionReceipt } from './contract';
+import { parseTutorCommand, poseTask, taskLine, type RuntimeSnapshot, type TransitionReceipt } from './contract';
 import type { LiveLessonRuntime } from './LiveLessonRuntime';
 import type { ComposedMove } from './moveContract';
 import type { Demonstration } from '../demo/demoContract';
@@ -185,7 +185,7 @@ export class RuntimeTransport {
     const tellsTutor = status === 'visible' && !this.closed && next.status === 'active' && next.task?.phase === 'working';
     log(status ?? 'dropped', receipt?.reason, { itemId: next.task?.itemId ?? null, phase: next.task?.phase ?? null,
       runtimeStatus: next.status, revision: next.revision, tutorToldNextTask: tellsTutor });
-    if (tellsTutor) this.send({ type: 'text', scripted: false,
+    if (tellsTutor) this.send({ type: 'text', scripted: false, ...(type === 'advance' ? taskLine(next.task) : {}),
       content: type === 'advance' ? `The learner opened the next task. It is on screen. ${poseTask(next.task)}`
         : 'The learner chose to try this task again.' });
   }
@@ -228,7 +228,7 @@ export class RuntimeTransport {
     if (this.solved === solved) { solved.refused = true; this.solvedTimer ??= setTimeout(() => { void this.moveOnWhenSolved(); }, 1000); return; }
     const next = this.runtime.getSnapshot();
     if (status === 'visible' && next.status === 'active' && next.task?.phase === 'working')
-      this.send({ type: 'text', scripted: false, content: `The next task is on screen. ${poseTask(next.task)}` });
+      this.send({ type: 'text', scripted: false, ...taskLine(next.task), content: `The next task is on screen. ${poseTask(next.task)}` });
   }
   /**
    * A newly committed wrong attempt on a session item is a rung of the ladder (`leverTrigger`): the second

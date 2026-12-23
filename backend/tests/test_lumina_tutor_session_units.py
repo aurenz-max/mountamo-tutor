@@ -4,6 +4,9 @@ honest session counters. Each test names the live failure it pins.
 
 Live evidence: qa/tutor-reports/lumina-session-review-2026-08-05.md.
 """
+import json
+from pathlib import Path
+
 from app.api.endpoints.lumina_tutor import (
     STATE_NOTE_OPEN,
     FloorGate,
@@ -15,6 +18,7 @@ from app.api.endpoints.lumina_tutor import (
     get_primitive_specific_instructions,
     held_back,
     interpolate_line,
+    reply_alone,
     interpolate_template,
     input_transcription_message,
     InputTranscriptBoundary,
@@ -924,3 +928,37 @@ def test_a_half_done_task_gets_the_rest_and_never_the_whole_task_beside_it():
     note = said[said.index("For your next reply:"):]
     assert '"Keep going! Now the other one!"' in note
     assert "Give Bear the cookie" not in note
+
+
+# Replies the app can frame alone (real screens, 2026-12-23).
+
+def _moment(payload, kind):
+    path = Path(__file__).parent / "tutor_live" / "boss_modes.json"
+    modes = json.loads(path.read_text(encoding="utf-8"))
+    return next(m["packet"] for x in modes if x["payload"] == payload for m in x["moments"] if m["kind"] == kind)
+
+
+def test_a_task_that_opens_is_said_word_for_word_and_nothing_else_is_sent():
+    opening = TextQueueEntry(text="The next task is on screen.", say="Find the letter S.")
+    alone = reply_alone([_held_switch(), opening], None, "K")
+    assert '"Find the letter S."' in alone["text"] and "liveRuntime" not in alone["text"] + alone["instructions"]
+    # An answer and the next task in one breath need the whole conversation.
+    assert reply_alone([TextQueueEntry(text="The board checked it: right."), opening], None, "K") is None
+    assert reply_alone([TextQueueEntry(text="The child asked why.")], None, "K") is None
+
+
+def test_a_checked_answer_gets_the_facts_and_no_guess_about_the_work():
+    said = TextQueueEntry(text='The learner submitted "x". The board checked it: not right.')
+    young = reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "K")["text"]
+    assert "not right yet" in young and "Eat breakfast, Brush teeth" not in young
+    assert "Eat breakfast, Brush teeth" in reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "4")["text"]
+    assert "Their try is right" in reply_alone([said], _moment("time-sequencer.sequence-3", "credit"), "K")["text"]
+
+
+def test_help_on_the_screen_a_solved_example_is_the_tutors_own_turn():
+    pulled = TextQueueEntry(text="The learner said they were stuck, so the host pulled model_roll (help). It is on screen now")
+    text = reply_alone([pulled], _moment("di-dice-roll.count_pips", "lever"), "K")["text"]
+    assert "My turn!" in text and "one dot" in text
+    pulled.text = pulled.text.replace("model_roll", "sky_strip")
+    text = reply_alone([pulled], _moment("time-sequencer.sequence-3", "lever"), "K")["text"]
+    assert "sky strip" in text and "My turn!" not in text

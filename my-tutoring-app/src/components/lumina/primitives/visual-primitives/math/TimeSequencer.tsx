@@ -365,7 +365,7 @@ const EventCardVisual: React.FC<EventCardVisualProps> = ({
     className={`
       flex items-center gap-3 px-4 py-3 rounded-xl border-2 transition-all w-full text-left
       ${selected
-        ? 'border-emerald-400 bg-emerald-500/10 shadow-lg shadow-emerald-500/10'
+        ? 'border-cyan-400 bg-cyan-500/10 shadow-lg shadow-cyan-500/10'
         : 'border-white/10 bg-slate-800/30 hover:border-white/20 hover:bg-slate-800/50'}
       ${!onClick ? '' : disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
       ${className}
