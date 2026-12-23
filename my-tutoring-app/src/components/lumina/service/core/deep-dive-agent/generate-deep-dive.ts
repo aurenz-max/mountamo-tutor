@@ -5,7 +5,7 @@
  * agent fails, and LUMINA_DD_PIPELINE=legacy turns the agent off.
  */
 
-import { generateDeepDive } from '../gemini-deep-dive';
+import { generateDeepDive } from '../generate-deep-dive';
 import { generateDeepDiveAgentic } from './agent-deep-dive';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { DeepDiveData } from '../../../primitives/visual-primitives/core/deep-dive/types';

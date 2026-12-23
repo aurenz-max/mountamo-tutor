@@ -4,7 +4,7 @@ import {
   atomAskInstruction, type AtomAsk, type BuiltAtom,
 } from './atomBuild';
 
-vi.mock('../../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn(() => { throw new Error('no model call on make_atom'); }) } } }));
+vi.mock('../../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn(() => { throw new Error('no model call on make_atom'); }) } } }));
 
 const atom = (protons: number, neutrons: number, electrons: number): BuiltAtom => ({ protons, neutrons, electrons });
 const miss = (ask: AtomAsk, a: BuiltAtom, kept?: BuiltAtom) => judgeAtomBuild(ask, a, kept).miss;
@@ -103,7 +103,7 @@ describe('make_atom asks', () => {
 
 describe('generator: pinned make_atom is code-written', () => {
   it('routes every item to make_atom with a code ask and no model call', async () => {
-    const { generateAtomBuilder } = await import('../../../service/chemistry/gemini-atom-builder');
+    const { generateAtomBuilder } = await import('../../../service/chemistry/generate-atom-builder');
     for (const grade of ['4', '7']) {
       const data = await generateAtomBuilder({
         componentId: 'atom-builder', instanceId: 'ab', topic: 'Atoms', grade, gradeLevel: 'elementary', gradeContext: `Grade ${grade}`,

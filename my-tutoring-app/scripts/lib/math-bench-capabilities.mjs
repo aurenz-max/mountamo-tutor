@@ -29,7 +29,7 @@ export async function annotateMathPool(pool,ai,out){
  const notes={};let cursor=0;const families=[...byFamily];
  await Promise.all([0,1,2].map(async()=>{while(cursor<families.length){
   const [id,cards]=families[cursor++];
-  const path=files.find(p=>p.replaceAll('\\','/').endsWith(`/gemini-${id}.ts`));
+  const path=files.find(p=>p.replaceAll('\\','/').endsWith(`/generate-${id}.ts`));
   if(!path)continue;
   const generator=join(service,path),full=readFileSync(generator,'utf8');
   const sources=[{id:'generator',path:generator,text:full}];
@@ -47,7 +47,7 @@ export async function annotateMathPool(pool,ai,out){
    const schema=obj({modes:arr(obj({taskId:{type:'STRING',enum:cards.map(c=>c.taskId)},learnerAction:str,responseForm:str,audienceConditions:str,limitations:arr(str),sourceEvidence:arr(obj({sourceId:str,quote:str}))}))});
    const prompt=`Summarize the actual implementation capabilities of these primitive/mode cards. Include each supplied task exactly once. This is source-assisted metadata, NOT human or runtime certification. Do not generate lesson objectives or choose a lesson. Distinguish what a child produces from what the screen demonstrates; respect actual grade/range constraints and configurable degrees of freedom. Prefer executable code over stale comments. Unknown capabilities must remain unknown. Do not invent configuration guarantees. Give a concise learner action, response form, audience conditions and limitations; 1-2 short exact contiguous source quotes per task. Sources may have omitted middle sections.\nCards: ${JSON.stringify(cards)}\nSources: ${JSON.stringify(windows)}`;
    const start=performance.now();
-   const response=await ai.models.generateContent({model:'gemini-flash-latest',contents:prompt,config:{responseMimeType:'application/json',responseSchema:schema,thinkingConfig:{thinkingLevel:'LOW'},httpOptions:{timeout:120000}}});
+   const response=await ai.models.generateContent({model:'smart',contents:prompt,config:{responseMimeType:'application/json',responseSchema:schema,thinkingConfig:{thinkingLevel:'LOW'},httpOptions:{timeout:120000}}});
    record={id,key,prompt,sources:windows,response:response.text,usage:response.usageMetadata,modelVersion:response.modelVersion,latencyMs:Math.round(performance.now()-start),...JSON.parse(response.text)};
    writeFileSync(cache,JSON.stringify(record,null,2)+'\n');
   }

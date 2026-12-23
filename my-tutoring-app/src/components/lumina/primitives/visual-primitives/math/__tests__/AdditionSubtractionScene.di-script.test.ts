@@ -63,7 +63,7 @@ import {
   checkPackGates,
 } from '../../../../hooks/judgedScriptContract.testkit';
 import { MATH_CATALOG } from '../../../../service/manifest/catalog/math';
-import { fallbackFor, VALID_OBJECT_TYPES } from '../../../../service/math/gemini-addition-subtraction-scene';
+import { fallbackFor, VALID_OBJECT_TYPES } from '../../../../service/math/generate-addition-subtraction-scene';
 import { numberWordFor, objectSingularFor } from '../countingBoardDomain';
 
 // ── Fixtures — one item per mode × band, session-shaped ─────────────────────

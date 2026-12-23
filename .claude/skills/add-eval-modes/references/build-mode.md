@@ -10,10 +10,10 @@ It adds a surface and a live layer; it never replaces the primitive's judgment.
 
 Reference implementations:
 - `counting-board` `build_n` (math, code-judged): `CountingBuildScene.tsx`, `countingBoardDomain.ts` (`makesASet`,
-  `buildPlaceFor`), the `build_n` branches in `CountingBoard.tsx` and `gemini-counting-board.ts`.
-- `open-builder` (creation, vision-judged): the whole primitive is one build mode; `gemini-open-builder-judge.ts`.
+  `buildPlaceFor`), the `build_n` branches in `CountingBoard.tsx` and `generate-counting-board.ts`.
+- `open-builder` (creation, vision-judged): the whole primitive is one build mode; `generate-open-builder-judge.ts`.
 - The shared layer both use: `primitives/build-layer/buildLayer.ts` (`svgPicture`, `useBuildWatcher`) and
-  `service/build-layer/gemini-build-watch.ts` (`watchBuild`, `keepWatchLine`; route action `watchBuild`).
+  `service/build-layer/generate-build-watch.ts` (`watchBuild`, `keepWatchLine`; route action `watchBuild`).
 
 ## When a primitive gets one
 
@@ -27,7 +27,7 @@ or when only one make is correct (then it is the existing mode with a different 
 | The property | Judge | Why |
 |---|---|---|
 | Computable (a count, a value, an area, a length, a pattern rule) | Code, at "I'm done!" | Exact, free, instant; vision miscounts, and counting is often the skill |
-| Only visual ("looks like a bridge", "a house over the puppy") | `gemini-flash-latest` vision on `svgPicture` | The judge sees the picture the learner sees |
+| Only visual ("looks like a bridge", "a house over the puppy") | `smart` vision on `svgPicture` | The judge sees the picture the learner sees |
 | Both ("seven apples, some up high") | Code for the number, vision for the rest | Never ask vision for a number |
 
 Reuse an existing judgment when one fits. `build_n` is `give_me_n`'s judgment on a new surface: the same

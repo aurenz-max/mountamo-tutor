@@ -1,7 +1,7 @@
 /**
  * Agentic annotated-example author.
  *
- * One model (gemini-flash-latest) runs a function-calling loop: it writes the
+ * One model (smart) runs a function-calling loop: it writes the
  * problem, solves it, renders each move through the existing step generators,
  * reads what the renderer produced and the code checks, revises, adds
  * prediction gates, and calls finish. The legacy pipeline runs the same pieces
@@ -17,9 +17,9 @@
  * deadline stops the loop and ships what passes the checks.
  */
 
-import { ThinkingLevel, type Content, type FunctionCall, type Part } from '@google/genai';
+import { ThinkingLevel, type Content, type FunctionCall, type Part } from '../../aiProvider/aiTypes';
 import { create, all } from 'mathjs';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { PRIMITIVE_REGISTRY } from '../registry';
 import { authorInset } from '../orchestrator';
 import { isAuthorableInsetType } from '../inset-helpers';
@@ -46,7 +46,7 @@ import type { Inset } from '../../../types';
 import { measureGeometry } from '../../../primitives/annotated-example/geometryFigure';
 import { bondBetween, elementFacts, formulaFacts, ionShells, measureChem, parseSpecies, speciesLabel } from '../../../primitives/annotated-example/chemFigure';
 
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'smart';
 const SOFT_DEADLINE_MS = Number(process.env.LUMINA_AE_AGENT_SOFT_MS ?? 50_000);
 const HARD_DEADLINE_MS = Number(process.env.LUMINA_AE_AGENT_HARD_MS ?? 90_000);
 const MAX_TURNS = 10;

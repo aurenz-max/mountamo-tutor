@@ -1,5 +1,5 @@
 // Check a canvas spec the way the canvas author's ship checks do, with no model call. Needs Chromium.
-// A spec is a folder: qa/canvas/specs/<id>/spec.json + program.tsx. Any author can write one (Gemini's saved run,
+// A spec is a folder: qa/canvas/specs/<id>/spec.json + program.tsx. Any author can write one (the model's saved run,
 // Claude Code, a person); this script is the gate they all pass. See .claude/skills/canvas-primitive/SKILL.md.
 //
 // Usage:
@@ -167,7 +167,7 @@ try {
       }
       // Advisory: a long proof passes through screens nobody looks at unless some steps are marked `shot`.
       if ((p.proof ?? []).length > 6 && !(p.proof ?? []).some(s => s.shot)) advisories.push(`problem ${n}: the proof has ${p.proof.length} steps and no "shot"; mark the step that ends each phase so its screen can be read`);
-      issues.push(...restIssues(rest)); // the same rest rules the Gemini author ships under
+      issues.push(...restIssues(rest)); // the same rest rules the AI author ships under
       if (!(p.proof ?? []).length) { if (!teach) issues.push('no proof steps'); }
       else if (proof.stepErrors.length || proof.after.errors.length) issues.push(`the proof did not run: ${[...proof.stepErrors, ...proof.after.errors].slice(0, 2).join('; ')}`);
       else if (proof.after.goal !== true) issues.push(`the proof ends with the goal unmet (scene ${JSON.stringify(proof.after.scene).slice(0, 200)})`);
@@ -191,7 +191,7 @@ try {
         endScenes.push(sc);
       }
       if (!p.ask && spec.problems.length > 1) issues.push('each problem needs its own ask');
-      // Say and show: a problem whose page reports lumina.answer can be answered out loud (the Gemini author's rules).
+      // Say and show: a problem whose page reports lumina.answer can be answered out loud (the AI author's rules).
       // An explain item is judged on meaning, so the page's one-value answer is not its key.
       if (!teach) issues.push(...spokenIssues(p.ask ?? spec.ask ?? '', rest.answer, [proof.after.answer, miss.after.answer]));
       let spoken = teach ? null : readSpoken(rest.answer);

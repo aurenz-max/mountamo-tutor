@@ -1,5 +1,5 @@
-import { Type, type Schema } from '@google/genai';
-import { ai } from '../geminiClient';
+import { Type, type Schema } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import { compareReading, type ReadingTranscript } from '../../primitives/visual-primitives/literacy/readingRepairEvidence';
 
 const transcriptSchema: Schema = { type: Type.OBJECT, properties: {
@@ -20,7 +20,7 @@ export function parseReadingTranscript(value: unknown): ReadingTranscript {
 export async function judgeReadingRepair(audioBase64: string, text: string) {
   const transcripts = await Promise.all([0, 1].map(async (index) => {
     const result = await ai.models.generateContent({
-      model: 'gemini-flash-latest',
+      model: 'smart',
       contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: audioBase64 } }, { text:
         `Transcribe this short child's reading from sound alone. ${index ? 'Listen carefully to vowels and endings.' : 'Preserve the exact words you hear.'}
 Do not repair grammar, infer intended words, replace a word with a plausible synonym, or silently remove repetitions or restarts.

@@ -1,12 +1,13 @@
 // A/B the image prompt only, holding the model fixed: is the half-green picture
 // caused by the word "variegated" (and the missing dominance constraint), or by
 // the image model ignoring its prompt?
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 const realLog = console.log;
 for (const m of ['log','warn','error','info','debug']) console[m] = () => {};
@@ -24,10 +25,10 @@ const cases = {
 };
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
   for (const [name, prompt] of Object.entries(cases)) {
     const res = await ai.models.generateContent({
-      model: 'gemini-3.1-flash-lite-image',
+      model: 'image',
       contents: { parts: [{ text: prompt }] },
       config: { imageConfig: { aspectRatio: '1:1' } },
     });

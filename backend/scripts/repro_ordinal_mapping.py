@@ -5,9 +5,9 @@ Drives the REAL CurriculumMappingService with the exact inputs the
 MathPrimitivesTester sends for `ordinal-line`, and surfaces the two pieces of
 evidence missing from the original server log:
 
-  1. Which subjects were loaded into the Gemini prompt (is MATHEMATICS present?)
+  1. Which subjects were loaded into the AI prompt (is MATHEMATICS present?)
   2. Whether an ordinal-positions skill exists in the loaded math curriculum
-  3. The raw Gemini response + final mapping (subject/skill/subskill/confidence)
+  3. The raw AI response + final mapping (subject/skill/subskill/confidence)
 
 Run:
   cd backend && ./venv/Scripts/python.exe scripts/repro_ordinal_mapping.py
@@ -18,13 +18,13 @@ import logging
 import sys
 
 # Make INFO logs from the services visible (this is where "Resolved N subjects"
-# and "Resolved via Gemini" are emitted).
+# and "Resolved via the model" are emitted).
 logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s:%(message)s", stream=sys.stdout)
 
 from dotenv import load_dotenv
 load_dotenv()
 
-from app.dependencies import get_curriculum_service, get_gemini_generate_service
+from app.dependencies import get_curriculum_service, get_ai_generate_service
 from app.services.curriculum_mapping_service import CurriculumMappingService
 
 
@@ -39,11 +39,11 @@ SUBJECT_HINT = None          # subject == 'auto' => hint dropped => full cross-s
 
 async def main():
     curriculum_service = await get_curriculum_service()
-    gemini_service = get_gemini_generate_service()
-    svc = CurriculumMappingService(curriculum_service, gemini_service)
+    ai_service = get_ai_generate_service()
+    svc = CurriculumMappingService(curriculum_service, ai_service)
 
     print("\n" + "=" * 70)
-    print("STEP 1 — which subjects load into the Gemini prompt?")
+    print("STEP 1 — which subjects load into the AI prompt?")
     print("=" * 70)
     subject_dicts = await curriculum_service.get_available_subjects()
     subject_names = [

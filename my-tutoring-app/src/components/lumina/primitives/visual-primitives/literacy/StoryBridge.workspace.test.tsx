@@ -15,7 +15,7 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../compo
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
-import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/gemini-story-bridge';
+import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/generate-story-bridge';
 import { itemsFromChallenges } from './storyBridgeDomain';
 import type { StoryBridgeChallengeType } from './StoryBridge';
 

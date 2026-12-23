@@ -38,7 +38,7 @@ import {
  * Checks:
  *  - answer-key-desync :
  *      (a) plot_point: the instruction must state the judged target as a
- *          "(x, y)" pair (the generator contract, gemini-coordinate-graph.ts
+ *          "(x, y)" pair (the generator contract, generate-coordinate-graph.ts
  *          rule 4). No pair, or a pair that differs from (x1, y1), means the
  *          student is told to plot one point and judged against another.
  *      (b) reachability: every judged coordinate must be an INTEGER inside
@@ -106,7 +106,7 @@ const LABEL_EPS = 0.011;
 const DERIVED_EPS = 1e-6;
 
 const KNOWN_TYPES = new Set(['plot_point', 'read_point', 'find_slope', 'find_intercept']);
-/** The generator's widest grid (getGridRange, gemini-coordinate-graph.ts:242-255). */
+/** The generator's widest grid (getGridRange, generate-coordinate-graph.ts:242-255). */
 const INTRINSIC_COORD_CEILING = 10;
 
 function isNum(v: unknown): v is number {

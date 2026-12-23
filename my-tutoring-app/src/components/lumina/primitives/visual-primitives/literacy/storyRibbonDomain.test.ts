@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { spokenKeyText } from '../../../components/live-activity/spokenKey';
-import { STORY_RIBBON_FALLBACKS } from '../../../service/literacy/gemini-story-ribbon';
+import { STORY_RIBBON_FALLBACKS } from '../../../service/literacy/generate-story-ribbon';
 import { storyRibbonBoss } from './storyRibbon.boss';
 import { askFor, itemsFromChallenges, mixedEventIds, storyRibbonKey } from './storyRibbonDomain';
 import { resolveSupportStructure } from './storyRibbonSupport';

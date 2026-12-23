@@ -509,7 +509,7 @@ export interface SolutionPlan {
 // ═══════════════════════════════════════════════════════════════════════
 // Annotated-Example Orchestrator Output
 //
-// One Gemini Lite call authors a single worked-example problem. The
+// One model call authors a single worked-example problem. The
 // orchestrator is the SOLE problem author — it produces the actual problem
 // statement and structured inset payload. Downstream `generateAnnotatedExample`
 // pins the orchestrator's problem and runs the solver / planner /
@@ -520,7 +520,7 @@ export type AnnotatedExampleDifficulty = 'easy' | 'medium' | 'hard';
 
 /**
  * Inset variants the orchestrator may pick. Matches the authorable subset
- * (no `image` — Gemini text gen can't produce base64). `null` = plain text
+ * (no `image` — AI text gen can't produce base64). `null` = plain text
  * problem with no inset. Keep this in sync with `AuthorableInsetType` in
  * `service/annotated-example/inset-helpers.ts`.
  */

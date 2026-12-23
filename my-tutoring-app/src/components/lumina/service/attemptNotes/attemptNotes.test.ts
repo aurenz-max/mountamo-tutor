@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const generateContent = vi.fn();
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: (...args: unknown[]) => generateContent(...args) } } }));
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: (...args: unknown[]) => generateContent(...args) } } }));
 
 import { withGenerationRequest } from '../generation/generationRequest';
 import { openLearningObservations, scopedNotes, signLearningObservations, type LearningObservationPacket, type PacketNote } from '../generation/learningObservationPacket';

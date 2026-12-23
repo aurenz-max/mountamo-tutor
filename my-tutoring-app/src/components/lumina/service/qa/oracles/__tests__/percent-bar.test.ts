@@ -176,7 +176,7 @@ describe('percent-bar oracle', () => {
 });
 
 // ── find_part / find_whole: the amount step, built the way the generator builds it ──
-import { selectPercentBarChallenges } from '../../../math/gemini-percent-bar';
+import { selectPercentBarChallenges } from '../../../math/generate-percent-bar';
 
 describe('percent-bar oracle — amount steps (find_part, find_whole)', () => {
   const session = (type: 'part_of' | 'whole_of', difficulty: string) =>

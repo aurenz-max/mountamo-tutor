@@ -1,4 +1,4 @@
-"""Progress report prose — Gemini writes words about computed facts, never facts.
+"""Progress report prose — the model writes words about computed facts, never facts.
 
 Three outputs, each cached so a report costs at most a few small calls a day:
   - narrative (PR-3): the short answer, section headlines and ledes, written
@@ -27,13 +27,13 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig, ThinkingConfig
+from .ai_types import GenerateContentConfig, ThinkingConfig
 
 from ..core.config import settings
 
 logger = logging.getLogger(__name__)
 
-MODEL = "gemini-flash-latest"
+MODEL = "smart"
 LEARNING_BAND = (70, 85)
 # A difficulty verdict needs this much recent evidence (2 answers in 1 week is not a pattern).
 MIN_VERDICT_WEEKS = 3
@@ -44,10 +44,10 @@ TIP_GRADE_REACH = 1
 _client: Optional[Any] = None
 
 
-def _gemini() -> Any:
+def _ai() -> Any:
     global _client
     if _client is None:
-        _client = ai_client(api_key=settings.GEMINI_API_KEY)
+        _client = ai_client()
     return _client
 
 
@@ -65,9 +65,9 @@ def _grade_name(g: str) -> str:
 
 
 async def _ask(prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """One structured Gemini call; None on any failure (callers fall back)."""
+    """One structured AI call; None on any failure (callers fall back)."""
     try:
-        resp = await _gemini().aio.models.generate_content(
+        resp = await _ai().aio.models.generate_content(
             model=MODEL,
             contents=prompt,
             config=GenerateContentConfig(response_mime_type="application/json",
@@ -77,7 +77,7 @@ async def _ask(prompt: str, schema: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         )
         return json.loads(resp.text)
     except Exception as e:
-        logger.warning(f"progress report Gemini call failed: {e}")
+        logger.warning(f"progress report AI call failed: {e}")
         return None
 
 

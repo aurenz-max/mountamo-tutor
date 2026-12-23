@@ -1,7 +1,7 @@
 # Contract: di-word-reading
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-08-04 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiWordReadingTeaching.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diWordReadingDomain.ts`, `diWordReadingLevers.ts` · **Generator:** `service/direct-instruction/gemini-di-word-reading.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-word-reading'`)
+- **Component:** `primitives/visual-primitives/direct-instruction/DiWordReadingTeaching.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diWordReadingDomain.ts`, `diWordReadingLevers.ts` · **Generator:** `service/direct-instruction/generate-di-word-reading.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-word-reading'`)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

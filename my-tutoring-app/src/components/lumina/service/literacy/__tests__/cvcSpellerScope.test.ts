@@ -1,6 +1,6 @@
 /**
  * cvc-speller SCOPE resolution — the code-owned half of what the generator
- * sends Gemini, pinned so it cannot silently narrow again.
+ * sends the model, pinned so it cannot silently narrow again.
  *
  * WHY THIS FILE EXISTS. The primitive shipped with a private, vowel-stripped
  * fork of the shared letter-group progression (group 1 = `s t m p`) plus a
@@ -23,7 +23,7 @@ import {
   enforceCvcScopeAndVariety,
   resolveCvcLetterGroup,
   resolveCvcVowelFocus,
-} from '../gemini-cvc-speller';
+} from '../generate-cvc-speller';
 
 const word = (w: string) => ({ targetWord: w, targetLetters: w.split('') });
 

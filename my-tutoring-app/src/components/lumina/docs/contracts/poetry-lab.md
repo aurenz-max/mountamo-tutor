@@ -2,7 +2,7 @@
 
 - **Derived:** 2026-10-09 (W1 binding, batch C22)
 - **Component:** `primitives/visual-primitives/literacy/PoetryLab.tsx` · **Domain:** `poetryLabWorkspace.ts` ·
-  **Generator:** `service/literacy/gemini-poetry-lab.ts` · **Oracle:** `service/qa/oracles/poetry-lab.ts` ·
+  **Generator:** `service/literacy/generate-poetry-lab.ts` · **Oracle:** `service/qa/oracles/poetry-lab.ts` ·
   **Boss:** `poetryLab.card.ts` + `poetryLab.boss.ts` · **Levers:** `poetryLabLevers.ts` (`POETRY_LEVERS`)
 - **Modes:** `rhyme_hunt` (K-1), `analysis` (G2-6), `composition` (G3-6)
 

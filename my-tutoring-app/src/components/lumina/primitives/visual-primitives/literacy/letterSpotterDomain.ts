@@ -238,7 +238,7 @@ export function letterSpotterSpokenMisses(item: LetterSpotterItem): KnownMiss[] 
 
 // ── The taps' own check ──────────────────────────────────────────────────────
 
-// Mirrors `CONFUSABLE_CLUSTERS` in service/literacy/gemini-letter-spotter.ts (not imported: a generator module).
+// Mirrors `CONFUSABLE_CLUSTERS` in service/literacy/generate-letter-spotter.ts (not imported: a generator module).
 export const SHAPE_FAMILIES = ['bdpqg', 'mnhru', 'iltjf', 'ceoas', 'vwyxzk'];
 export const MIRRORS = new Set(['bd', 'pq', 'bp', 'dq', 'nu', 'mw']);
 

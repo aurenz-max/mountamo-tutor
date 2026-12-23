@@ -12,7 +12,7 @@ const DEFAULT_SAMPLE_RATE = 24000;
  * Minimum audio to accumulate (in seconds) before starting playback.
  * Gives the stream a small runway so the first sound isn't a single tiny
  * chunk with an audible gap after it.  150 ms is imperceptible latency
- * but enough to tile 3-4 Gemini chunks into gapless audio.
+ * but enough to tile 3-4 the model chunks into gapless audio.
  */
 const PRE_BUFFER_SECONDS = 0.15;
 

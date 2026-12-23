@@ -83,7 +83,7 @@ export interface WordFlipData {
   title: string;
   /** Session-level mode; mixed means the per-challenge type is authoritative. */
   challengeType: WordFlipChallengeType | 'mixed' | 'build_inflect';
-  /** 4-6 challenges. REQUIRED — assembled by the generator from Gemini's noun pool. Empty on the open build. */
+  /** 4-6 challenges. REQUIRED — assembled by the generator from the model's noun pool. Empty on the open build. */
   challenges: WordFlipChallenge[];
   gradeLevel?: string;
   /** `build_inflect` (open build, `inflectBuild.ts`): the learner makes words from base and ending cards. */

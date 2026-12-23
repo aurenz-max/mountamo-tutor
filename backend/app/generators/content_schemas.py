@@ -1,5 +1,5 @@
 # backend/app/core/schemas/content_schemas.py
-from google.genai.types import Schema
+from ..services.ai_types import Schema
 
 # Master Context Schema
 MASTER_CONTEXT_SCHEMA = Schema(
@@ -1196,7 +1196,7 @@ LIVE_INTERACTION_SCHEMA = Schema(
 # ============================================================================
 # DEPRECATED: Monolithic Schema (Kept for Reference Only)
 # ============================================================================
-# This schema is NO LONGER USED due to Gemini complexity limits (400 errors).
+# This schema is NO LONGER USED due to the model complexity limits (400 errors).
 # It has been replaced by individual per-type schemas in problem_type_schemas.py
 # with a three-phase generation architecture:
 #   Phase 1: LLM selects problem types

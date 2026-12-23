@@ -1,17 +1,18 @@
 // Dry-run the manifest for one topic at one or more levels, several times each: canvas retrieval plus the real manifest
 // call, the way a lesson launches (no hydration, no lesson). Reports what each run placed and flags any 3D scene
-// (`scene3d` in the catalog). Calls Gemini (one flash-lite match + the manifest + eval-mode resolution per run, metered
+// (`scene3d` in the catalog). Calls the model (one flash-lite match + the manifest + eval-mode resolution per run, metered
 // by the shared client).
 //
 // Usage: node scripts/topic-manifest-dryrun.mjs --topic="Excavators and dump trucks" --levels=preschool,elementary [--runs=3] [--student=1004]
 //   --objectives="text|text" overrides the default two objectives (an Identify and a counting Apply).
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const arg = (n) => process.argv.find(a => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const root = process.cwd();
@@ -29,7 +30,7 @@ const server = await vite.createServer({ root, configFile: false, logLevel: 'err
 const rows = [];
 try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/gemini-manifest.ts');
+  const { generateExhibitManifestStreaming } = await runner.import('/src/components/lumina/service/manifest/generate-manifest.ts');
   const { practiceCandidates } = await runner.import('/src/components/lumina/service/core/agent-canvas/canvasCandidates.ts');
   const { UNIVERSAL_CATALOG } = await runner.import('/src/components/lumina/service/manifest/catalog/index.ts');
   const scene3d = new Set(UNIVERSAL_CATALOG.filter(c => c.scene3d).map(c => c.id));

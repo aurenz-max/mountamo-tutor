@@ -210,7 +210,7 @@ export function useLuminaAI({
     // Record the baseline silently on the first qualifying run. A context update
     // is a delta describing student interaction; the backend already has the full
     // primitive_data from connect / switch_primitive. Pushing the mount value here
-    // floods Gemini during the opening greeting and derails it into the last
+    // floods the model during the opening greeting and derails it into the last
     // primitive's content (e.g. presenting the final quiz instead of greeting).
     if (!hasContextBaselineRef.current) {
       hasContextBaselineRef.current = true;
@@ -287,7 +287,7 @@ export function useLuminaAI({
     sessionMode: context.sessionMode,
     activePrimitiveId: context.activePrimitiveId,
 
-    // Unexpected-end + recovery (e.g. Gemini Live duration limit)
+    // Unexpected-end + recovery (e.g. Live voice duration limit)
     sessionEnded: context.sessionEnded,
     reconnect: context.reconnect,
 

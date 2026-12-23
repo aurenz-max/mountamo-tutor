@@ -20,7 +20,7 @@ const CATEGORY_META: Record<TopicSuggestion['category'], { label: string; color:
   wonder:      { label: 'Wonder',           color: '192, 132, 252' },
 };
 
-// Fallback topics shown instantly while Gemini loads
+// Fallback topics shown instantly while the model loads
 const SEED_TOPICS: TopicSuggestion[] = [
   { topic: 'Build a Bridge That Holds 100 Coins',   emoji: '🌉', hook: 'Paper can be stronger than you think',  category: 'investigate' },
   { topic: 'What Shape Egg Is Strongest?',           emoji: '🥚', hook: 'Squeeze one — you might be surprised', category: 'investigate' },

@@ -1,7 +1,7 @@
 /**
  * Content Registry - Central registry for component content generators
  *
- * This registry decouples content generation logic from the monolithic geminiService.ts,
+ * This registry decouples content generation logic from the monolithic lessonService.ts,
  * reducing the "context debt" when adding new primitives from ~7,000 lines to ~100 lines.
  *
  * Pattern mirrors the proven primitiveRegistry.tsx for UI rendering.
@@ -47,7 +47,7 @@ export interface GeneratedComponent<TData = unknown> {
  *
  * @param item - The manifest item describing what to generate
  * @param topic - The learning topic (e.g., "fractions", "photosynthesis")
- * @param gradeContext - Grade-appropriate context string for Gemini prompts
+ * @param gradeContext - Grade-appropriate context string for AI prompts
  * @param gradeLevel - Raw grade level key (e.g., 'undergraduate', 'elementary')
  * @returns Generated component data or null if generation fails
  */

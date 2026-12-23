@@ -1,7 +1,7 @@
 # Contract: matrix-display
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C20) for the workspace and lever requirements only. A full `/primitive-contract matrix-display` derivation (consumers per matrix skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/MatrixDisplay.tsx` · **Workspace:** `matrixDisplayWorkspace.ts` · **Levers:** `matrixDisplayLevers.ts` · **Generator:** `service/math/gemini-matrix.ts` · **Oracle:** `service/qa/oracles/matrix-display.ts` · **Boss:** `matrixDisplay.card.ts` (modes, misses, words) + `matrixDisplay.boss.ts` (validate, items, ask, levers, harness) · **Catalog:** `service/manifest/catalog/math.ts` (`matrix-display`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/MatrixDisplay.tsx` · **Workspace:** `matrixDisplayWorkspace.ts` · **Levers:** `matrixDisplayLevers.ts` · **Generator:** `service/math/generate-matrix.ts` · **Oracle:** `service/qa/oracles/matrix-display.ts` · **Boss:** `matrixDisplay.card.ts` (modes, misses, words) + `matrixDisplay.boss.ts` (validate, items, ask, levers, harness) · **Catalog:** `service/manifest/catalog/math.ts` (`matrix-display`)
 
 ## Requirements
 

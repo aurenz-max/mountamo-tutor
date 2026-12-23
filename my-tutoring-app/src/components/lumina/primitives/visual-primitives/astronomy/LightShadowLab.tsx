@@ -76,7 +76,7 @@ export interface ShadowChallenge {
 
   // ── Within-mode support scaffolds (config.difficulty) — DISPLAY-ONLY, never
   //    read by the answer checker. Set by the generator per challenge; absent =
-  //    no tier applied (legacy default behavior). See gemini-light-shadow-lab.ts. ──
+  //    no tier applied (legacy default behavior). See generate-light-shadow-lab.ts. ──
   /** Was a live "Shadow: <length>, <direction>" readout while working. It printed the answer's words, so the
    *  readout now shows only after a right answer, whatever this says. */
   showLiveShadowReadout?: boolean;

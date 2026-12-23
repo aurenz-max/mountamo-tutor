@@ -2,7 +2,7 @@
  * timeline-explorer's domain: the items, checks, keys, misses and scene (the wiring is `timelineExplorer.card.ts` +
  * `timelineExplorer.boss.ts`).
  *
- * Gemini writes the timeline: 5-8 events, each with a date, a title, a description, a one-sentence clue that names
+ * The model writes the timeline: 5-8 events, each with a date, a title, a description, a one-sentence clue that names
  * neither its title nor its date, and optionally the later event it led to (`ledTo`). Code builds every check item
  * from those events and keys it from their time order (`sortOrder`), so no model writes a question, an option or a key:
  * - identify: a clue; the learner says or taps the event it describes (options are event titles).

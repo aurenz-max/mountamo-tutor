@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LuminaAIProvider, useLuminaAIContext, type LessonConnectionInfo } from '@/contexts/LuminaAIContext';
+import { useHelpOff } from '../../utils/useHelpOff';
 import type { ExhibitData } from '../../types';
 import { LiveLessonRuntime } from './runtime/LiveLessonRuntime';
 import { RuntimeTransport, runtimePacket, type ComposedDemonstration, type DemonstrationNeed } from './runtime/runtimeTransport';
@@ -86,9 +87,11 @@ export function workspaceMountProps(binding: LessonWorkspaceItem | undefined) {
 export function WorkspaceSection({ instanceId, children }: { instanceId: string; children: React.ReactNode }) {
   const host = useLessonWorkspace();
   const ai = useLuminaAIContext();
+  const { tutor: tutorOff } = useHelpOff();
   if (!host) return <>{children}</>;
   const bound = host.items.has(instanceId);
-  const active = host.activeId === instanceId && ai.isConnected;
+  // With the tutor off for this account the activity still runs: touch answers are checked by code.
+  const active = host.activeId === instanceId && (ai.isConnected || tutorOff);
   return <LiveRuntimeContext.Provider value={bound ? host.runtime : null}>
     <LiveRuntimeActiveContext.Provider value={bound && active}>
       <LiveRuntimeConnectionContext.Provider value={ai.sessionResumeCount ?? 0}>
@@ -118,12 +121,13 @@ function LessonWorkspaceBridge({ handler, progress }: {
   const aiRef = useRef(ai); aiRef.current = ai;
   const transport = useRef<RuntimeTransport | null>(null);
   const [ready, setReady] = useState(0);
+  const { tutor: tutorOff } = useHelpOff();
   // Recreate on a focus or connection boundary: late feedback belongs to the old turn.
   useLayoutEffect(() => {
     const current = new RuntimeTransport(host.runtime, message => aiRef.current.sendActivityMessage(message));
     transport.current = current;
     return () => { current.close(); transport.current = null; };
-  }, [host.runtime, host.activeId, ai.isConnected, ready]);
+  }, [host.runtime, host.activeId, ai.isConnected, ready, tutorOff]);
   useLayoutEffect(() => {
     handler.current = event => {
       const t = transport.current;

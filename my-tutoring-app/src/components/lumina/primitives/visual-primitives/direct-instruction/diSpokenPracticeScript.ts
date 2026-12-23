@@ -63,7 +63,7 @@ export interface GrammarFrameFacts {
  * tiers: produce an answer you were not shown / say aloud the thing you were
  * shown / enumerate a set / pick the word that describes a pair.
  * `answerSource` and `stimulusKind` are stamped from the mode in code (Fork A
- * — Gemini never emits a challenge type).
+ * — the model never emits a challenge type).
  *
  * `compare_choice` is the one whose STIMULUS is plural, and that is the whole
  * reason it is a mode rather than a flavour of say_answer: the question is not
@@ -810,7 +810,7 @@ const clampCount = (value: unknown): number => {
  * ask/answer is an item with nothing to judge.
  *
  * Lives in the SCRIPT module rather than the generator so a bench fixture can
- * build through it without importing the Gemini client — the shipped gate is
+ * build through it without importing the AI client — the shipped gate is
  * what a bench must go through, or it benches a contract the primitive does
  * not use (`conceptStatementBench.ts`).
  *

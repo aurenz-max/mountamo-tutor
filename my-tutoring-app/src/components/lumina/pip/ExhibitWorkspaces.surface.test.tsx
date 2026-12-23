@@ -31,7 +31,7 @@ vi.mock('../evaluation', () => ({
 }));
 vi.mock('../utils/SoundManager', () => ({ SoundManager: new Proxy({}, { get: () => vi.fn() }) }));
 vi.mock('../components/PhaseSummaryPanel', () => ({ default: () => <div>summary</div> }));
-vi.mock('../service/geminiClient-api', () => ({ generateConceptImage: vi.fn(async () => null) }));
+vi.mock('../service/lessonApi', () => ({ generateConceptImage: vi.fn(async () => null) }));
 vi.mock('@radix-ui/react-slider', () => {
   const Pass = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
   return { Root: () => <input type="range" />, Track: Pass, Range: Pass, Thumb: Pass };

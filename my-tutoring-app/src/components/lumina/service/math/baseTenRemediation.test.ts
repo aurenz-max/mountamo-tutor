@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
-import { generateBaseTenBlocks } from './gemini-base-ten-blocks';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
+import { generateBaseTenBlocks } from './generate-base-ten-blocks';
 import { compiledBlockWorthContrast, selectBlockWorthContrast } from './baseTenRemediation';
 import type { GenerationContext } from '../generation/generationContext';
 import type { BaseTenBlocksChallenge } from '../../primitives/visual-primitives/math/BaseTenBlocks';

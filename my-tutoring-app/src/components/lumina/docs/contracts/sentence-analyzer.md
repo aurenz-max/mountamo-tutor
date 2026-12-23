@@ -1,7 +1,7 @@
 # Contract: sentence-analyzer
 
 - **Derived:** 2026-10-04 (static: lever table, QA reports, tests, git history; no live census) · evidence window: 2026-08-17 → 2026-10-04
-- **Component:** `primitives/visual-primitives/literacy/SentenceAnalyzer.tsx` · **Domain:** `sentenceAnalyzerDomain.ts`, `sentenceAnalyzerLevers.ts`, `sentenceModels.ts` · **Boss:** `sentenceAnalyzer.card.ts`, `sentenceAnalyzer.boss.ts` · **Generator:** `service/sentence-analyzer/gemini-sentence-analyzer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (sentence-analyzer)
+- **Component:** `primitives/visual-primitives/literacy/SentenceAnalyzer.tsx` · **Domain:** `sentenceAnalyzerDomain.ts`, `sentenceAnalyzerLevers.ts`, `sentenceModels.ts` · **Boss:** `sentenceAnalyzer.card.ts`, `sentenceAnalyzer.boss.ts` · **Generator:** `service/sentence-analyzer/generate-sentence-analyzer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (sentence-analyzer)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

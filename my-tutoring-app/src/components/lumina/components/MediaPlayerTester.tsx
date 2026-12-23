@@ -295,7 +295,7 @@ const MediaPlayerTesterInner: React.FC<MediaPlayerTesterProps> = ({ onBack }) =>
             <ul className="text-slate-300 text-xs space-y-1">
               <li>• <strong>Bands:</strong> Kindergarten renders the PRE picture-check (tap the emoji; everything voiced); Grade 1+ renders the reader MCQ shape. The generator stamps <code>gradeLevel</code> + <code>evalMode</code> from the canonical grade.</li>
               <li>• <strong>Eval mode:</strong> Auto uses the grade default (K→listen_and_look, 1→listen_for_details, 2+→story_analysis); pin one to test it against any grade.</li>
-              <li>• <strong>Narration:</strong> all audio is the live Lumina tutor (Gemini Live) — connect the tutor to hear scripts, questions, and options read aloud. No TTS assets.</li>
+              <li>• <strong>Narration:</strong> all audio is the live Lumina tutor (Live voice) — connect the tutor to hear scripts, questions, and options read aloud. No TTS assets.</li>
               <li>• <strong>Visuals:</strong> generated on-demand per segment via the picture button (16:9, chosen resolution).</li>
             </ul>
           </div>

@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
 import type { GenerationContext } from '../generation/generationContext';
-import { generateBarModel } from './gemini-bar-model';
+import { generateBarModel } from './generate-bar-model';
 import { countsFor, makeOneRowSame, obeysOrder, validateDataset } from './barModelDataset';
 
 const WEATHER = [

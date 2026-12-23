@@ -6,7 +6,7 @@ import { shouldDistill } from '../../../evaluation/diagnosis/distillMisconceptio
 import { vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
-vi.mock('../../../service/geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+vi.mock('../../../service/aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 
 const add = (startValue: number, changeValue: number) => ({ type: 'add' as const, startValue, changeValue, showJumpArc: false });
 const sub = (startValue: number, changeValue: number) => ({ type: 'subtract' as const, startValue, changeValue, showJumpArc: false });

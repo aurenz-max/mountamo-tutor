@@ -14,9 +14,9 @@
  *
  * For that to be honest, everything the judge is handed has to come from code:
  * the story frame, the numbers, which quantity is unknown, the family and the
- * answer. Gemini supplies only a THEME (two names, an object noun, a verb pair)
+ * answer. The model supplies only a THEME (two names, an object noun, a verb pair)
  * and never a number. This module is that plan, and nothing in it knows about
- * cues, React or Gemini.
+ * cues, React or the model.
  *
  * PILOT CONTENT GATES (each a "true by construction" rule, so the judge is
  * never asked to discriminate something the bench cannot see):
@@ -70,7 +70,7 @@ export interface Quantity {
   label: string;
 }
 
-// ── Themes (the only thing Gemini writes) ────────────────────────────────────
+// ── Themes (the only thing the model writes) ────────────────────────────────────
 
 export interface StoryTheme {
   nameA: string;

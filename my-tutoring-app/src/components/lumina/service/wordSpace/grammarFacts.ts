@@ -11,7 +11,7 @@
  *   (`deriveWordFlipAnswer`), so there is one irregular list, not two.
  */
 import 'server-only';
-import { deriveWordFlipAnswer } from '../literacy/gemini-word-flip';
+import { deriveWordFlipAnswer } from '../literacy/generate-word-flip';
 import { isVowel, lexWord, type LexWord } from './lexicon';
 import { SUPPLETIVE_PAST, VOWEL_CHANGE_PAST } from './wordFlipSpaces';
 

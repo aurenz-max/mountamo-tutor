@@ -1,7 +1,6 @@
 # backend/app/api/endpoints/package_session.py
-from google import genai
-from google.genai import types
-from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
+from ...services import ai_types as types
+from ...services.ai_types import LiveConnectConfig, Content
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query, HTTPException, Path, status, Depends
 import asyncio
@@ -31,26 +30,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Create a separate logger for Gemini interactions
-gemini_logger = logging.getLogger('gemini_interaction')
-gemini_logger.setLevel(logging.INFO)
+# Create a separate logger for AI interactions
+ai_logger = logging.getLogger('ai_interaction')
+ai_logger.setLevel(logging.INFO)
 
 # Suppress verbose websockets logging
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
-# Suppress verbose google_genai logging
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)
 
-# Updated Gemini configuration (from daily_briefing_live.py)
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1beta"},  # Updated API version
-)
-
-DEFAULT_VOICE = "Leda"
-MODEL = "gemini-2.5-flash-native-audio-preview-09-2025"
 
 # Audio constants
 FORMAT = "audio/pcm"
@@ -268,7 +256,7 @@ Keep responses conversational and age-appropriate. Focus on helping the student 
         logger.error(f"Error building package instruction: {str(e)}")
         return "You are an AI tutor. Be helpful, encouraging, and adaptive."
 
-# ENHANCED: WebSocket endpoint with improved Gemini Live API usage
+# ENHANCED: WebSocket endpoint with improved Live voice usage
 @router.websocket("/{package_id}/learn")
 async def package_learning_session(
     websocket: WebSocket,
@@ -282,7 +270,7 @@ async def package_learning_session(
     user_id = None
     user_email = None
     session_start_time = asyncio.get_event_loop().time()
-    gemini_session = None
+    ai_session = None
     
     try:
         # Step 1: Authenticate user (same format as daily_briefing_live)
@@ -346,33 +334,22 @@ async def package_learning_session(
         session_id = await session_manager.create_session(package_id, user_id, student_id)
         logger.info(f"📝 Session created: {session_id}")
         
-        # Step 3: Configure Gemini session
-        logger.info("🤖 Configuring Gemini session...")
+        # Step 3: Configure AI session
+        logger.info("🤖 Configuring AI session...")
         system_instruction_text = await build_package_instruction(package_id, user_id, user_email)
         logger.info(f"📋 System instruction prepared (length: {len(system_instruction_text)})")
         
-        # Updated Gemini Live configuration (from daily_briefing_live.py)
+        # Updated Live voice configuration (from daily_briefing_live.py)
         config = LiveConnectConfig(
-            response_modalities=["AUDIO"],
-            speech_config=SpeechConfig(
-                voice_config=VoiceConfig(
-                    prebuilt_voice_config=PrebuiltVoiceConfig(voice_name=DEFAULT_VOICE)
-                )
-            ),
-            realtime_input_config=types.RealtimeInputConfig(turn_coverage="TURN_INCLUDES_ALL_INPUT"),
-            context_window_compression=types.ContextWindowCompressionConfig(
-                trigger_tokens=25600,
-                sliding_window=types.SlidingWindow(target_tokens=12800),
-            ),
             system_instruction=Content(parts=[{"text": system_instruction_text}])
         )
-        logger.info("🔧 Gemini config created")
+        logger.info("🔧 AI config created")
         
-        # Step 4: Start Gemini session
-        logger.info(f"🚀 Starting Gemini session with model {MODEL}...")
-        async with open_live(client, MODEL, config, decoded_token) as session:
-            gemini_session = session
-            gemini_logger.info(f"✅ Gemini session established for package {package_id}")
+        # Step 4: Start AI session
+        logger.info(f"🚀 Starting AI session with model {settings.LUMINA_OPENAI_LIVE_MODEL}...")
+        async with open_live(config, decoded_token) as session:
+            ai_session = session
+            ai_logger.info(f"✅ AI session established for package {package_id}")
             
             # Communication queues - simplified approach from daily_briefing_live.py
             text_queue = asyncio.Queue()
@@ -470,8 +447,8 @@ async def package_learning_session(
                     except Exception as e:
                         logger.error(f"❌ Client message error: {str(e)}")
             
-            # Send to gemini (improved from daily_briefing_live.py)
-            async def send_to_gemini():
+            # Send to the tutor (improved from daily_briefing_live.py)
+            async def send_to_ai():
                 send_count = 0
                 while True:
                     try:
@@ -486,7 +463,7 @@ async def package_learning_session(
 
                         if text_task in done:
                             text = text_task.result()
-                            gemini_logger.info(f"📤 Sending text to Gemini: {text[:100]}...")
+                            ai_logger.info(f"📤 Sending text to the model: {text[:100]}...")
                             await session.send(input=text, end_of_turn=True)
                             # If there was a concurrent audio task, put it back in the queue
                             if not audio_task.done():
@@ -497,7 +474,7 @@ async def package_learning_session(
                                     send_count += 1
                                     # Only log every 10th audio send to reduce spam
                                     if send_count % 10 == 0:
-                                        gemini_logger.debug(f"📤 Sending audio batch #{send_count} to Gemini: {len(audio['data'])} bytes")
+                                        ai_logger.debug(f"📤 Sending audio batch #{send_count} to the model: {len(audio['data'])} bytes")
                                     await session.send(input=audio)
 
                         if audio_task in done:
@@ -506,7 +483,7 @@ async def package_learning_session(
                                 send_count += 1
                                 # Only log every 10th audio send to reduce spam
                                 if send_count % 10 == 0:
-                                    gemini_logger.debug(f"📤 Sending audio batch #{send_count} to Gemini: {len(audio['data'])} bytes")
+                                    ai_logger.debug(f"📤 Sending audio batch #{send_count} to the model: {len(audio['data'])} bytes")
                                 await session.send(input=audio)
                             if not text_task.done():
                                 text_task.cancel()
@@ -514,10 +491,10 @@ async def package_learning_session(
                     except asyncio.CancelledError:
                         break
                     except Exception as e:
-                        gemini_logger.error(f"❌ Gemini send error: {str(e)}")
+                        ai_logger.error(f"❌ the model send error: {str(e)}")
             
-            # Receive responses from Gemini - MAKE NON-BLOCKING (from daily_briefing_live.py)
-            async def receive_from_gemini():
+            # Receive responses from the model - MAKE NON-BLOCKING (from daily_briefing_live.py)
+            async def receive_from_ai():
                 audio_receive_count = 0
                 while True:
                     try:
@@ -532,7 +509,7 @@ async def package_learning_session(
                                         for part in model_turn.parts:
                                             # Handle text parts
                                             if hasattr(part, 'text') and part.text:
-                                                gemini_logger.info(f"📥 Received text from Gemini: {part.text[:100]}...")
+                                                ai_logger.info(f"📥 Received text from the model: {part.text[:100]}...")
                                                 
                                                 # Send without awaiting to prevent blocking
                                                 asyncio.create_task(websocket.send_json({
@@ -554,7 +531,7 @@ async def package_learning_session(
                                                     audio_receive_count += 1
                                                     # Only log every 20th audio message to significantly reduce spam
                                                     if audio_receive_count % 20 == 0:
-                                                        gemini_logger.debug(f"📥 Received audio batch #{audio_receive_count} from Gemini: {len(part.inline_data.data)} bytes")
+                                                        ai_logger.debug(f"📥 Received audio batch #{audio_receive_count} from the model: {len(part.inline_data.data)} bytes")
                                                     
                                                     audio_b64 = base64.b64encode(part.inline_data.data).decode('utf-8')
                                                     
@@ -593,21 +570,21 @@ async def package_learning_session(
                     except asyncio.CancelledError:
                         break
                     except Exception as e:
-                        gemini_logger.error(f"❌ Gemini receive error: {str(e)}")
+                        ai_logger.error(f"❌ the model receive error: {str(e)}")
                         break
             
             # Start all communication tasks
             tasks = [
                 asyncio.create_task(handle_client_messages()),
-                asyncio.create_task(send_to_gemini()),
-                asyncio.create_task(receive_from_gemini())
+                asyncio.create_task(send_to_ai()),
+                asyncio.create_task(receive_from_ai())
             ]
             
             # Send welcome message to start conversation
-            gemini_logger.info("🚀 Sending welcome message to Gemini...")
+            ai_logger.info("🚀 Sending welcome message to the model...")
             welcome_message = await create_welcome_message(package_id, user_email)
             await session.send(input=welcome_message, end_of_turn=True)
-            gemini_logger.info("✅ Welcome message sent")
+            ai_logger.info("✅ Welcome message sent")
             
             # Wait for any task to complete (usually means session ended)
             done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -630,8 +607,8 @@ async def package_learning_session(
     finally:
         session_duration = asyncio.get_event_loop().time() - session_start_time
         logger.info(f"🏁 Package learning session completed for package {package_id} ({session_duration:.1f}s)")
-        if gemini_session:
-            gemini_logger.info("🔚 Gemini session ended")
+        if ai_session:
+            ai_logger.info("🔚 AI session ended")
         
         # Award XP for session duration using engagement service
         if user_id and student_id and session_duration > 30:  # Only award XP if session was meaningful (>30s)
@@ -978,7 +955,7 @@ async def package_learning_health_check():
             "service": "package_learning_enhanced",
             "active_sessions": len(session_manager.active_sessions),
             "active_connections": len(connection_manager.active_connections),
-            "gemini_model": MODEL,
+            "live_model": settings.LUMINA_OPENAI_LIVE_MODEL,
             "audio_format": FORMAT,
             "features": {
                 "authentication": True,
@@ -987,7 +964,7 @@ async def package_learning_health_check():
                 "audio_support": True,
                 "text_support": True,
                 "non_blocking_websocket": True,
-                "enhanced_gemini_api": True,
+                "enhanced_ai_api": True,
                 "content_packages": False  # DEPRECATED: Content package retrieval is deprecated
             }
         }

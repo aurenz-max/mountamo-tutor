@@ -38,7 +38,7 @@ designs how the objective is taught and practised, and code makes everything the
 
 **Why this exists (USER 2026-11-06, wonder-walk):** the first math modes gave the agent one writer per mode
 (`write_count_stop`, `write_compare_stop`). Code picked every number, the task, the layout and the stop type; the agent
-picked two emoji words and three sentences. That is the old Gemini schema split into a function call, plus a retry.
+picked two emoji words and three sentences. That is the old AI schema split into a function call, plus a retry.
 It covered two of the K counting standards and was no stronger than a schema.
 
 The first fix (same day) swapped that for 4 tasks × 4 layouts and covered 5 of ~22 K math standards: still a menu,
@@ -401,7 +401,7 @@ the ask ("Can you think of a word that rhymes with cat?"). With that rule, the n
 3. Author tests: each production fits where it should and is refused where it does not; the key, the examples and the
    misses are derived; the walk rule fires; the scripted loop fixes a refused production.
 4. `npm run test:primitive -- <id>`: the boss guards, the journey sweep (J14 clears), `askLeaks` on every saved payload.
-   Then JEV's spoken-miss observer on the real model (TypeSafe, no Gemini): the sweep with `SPOKEN_MISS_OUT=<f>` and
+   Then JEV's spoken-miss observer on the real model (TypeSafe, no the model): the sweep with `SPOKEN_MISS_OUT=<f>` and
    `node scripts/spoken-miss-probe.mjs --requests <f>`; false positives must be 0. Miss patterns name the exact wrong
    answer on screen and why a child gives it: wonder-walk's first, generic patterns ("a card whose sound is close")
    scored under the fit gate on 7/188 cases; concrete ones on 2/188.

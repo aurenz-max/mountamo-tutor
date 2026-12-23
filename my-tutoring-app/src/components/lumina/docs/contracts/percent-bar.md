@@ -1,7 +1,7 @@
 # Contract: percent-bar
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C15) for the workspace and lever requirements only. A full `/primitive-contract percent-bar` derivation (consumers per percent skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/PercentBar.tsx` · **Workspace:** `percentBarWorkspace.ts` · **Levers:** `percentBarLevers.ts` · **Generator:** `service/math/gemini-percent-bar.ts` · **Oracle:** `service/qa/oracles/percent-bar.ts` · **Boss:** `percentBar.card.ts` + `percentBar.boss.ts` (`bossAdapter`, `bossJourney`) · **Catalog:** `service/manifest/catalog/math.ts` (`percent-bar`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/PercentBar.tsx` · **Workspace:** `percentBarWorkspace.ts` · **Levers:** `percentBarLevers.ts` · **Generator:** `service/math/generate-percent-bar.ts` · **Oracle:** `service/qa/oracles/percent-bar.ts` · **Boss:** `percentBar.card.ts` + `percentBar.boss.ts` (`bossAdapter`, `bossJourney`) · **Catalog:** `service/manifest/catalog/math.ts` (`percent-bar`)
 
 ## Requirements
 

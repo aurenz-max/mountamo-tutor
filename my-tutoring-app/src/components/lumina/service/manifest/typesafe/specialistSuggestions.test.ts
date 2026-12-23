@@ -20,7 +20,7 @@ vi.mock('./selectPrimitives', () => ({
 vi.mock('./typesafeClient', () => ({ typesafeConfigured: () => typesafeConfigured() }));
 
 import { _resetSuggestionBreaker, fetchSpecialistSuggestions, suggestionArmFromEnv } from './specialistSuggestions';
-import { buildSpecialistSuggestionsBlock } from '../gemini-manifest';
+import { buildSpecialistSuggestionsBlock } from '../generate-manifest';
 
 const objectives = [
   { id: 'obj1', text: 'Model two-digit numbers with tens rods and ones', grade: '2' },

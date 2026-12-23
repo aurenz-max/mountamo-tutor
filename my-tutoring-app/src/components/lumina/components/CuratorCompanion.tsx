@@ -53,6 +53,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLuminaAIContext, useMicLevel } from '@/contexts/LuminaAIContext';
+import { TUTOR_OFF_LINE } from '../utils/helpAvailability';
+import { useHelpOff } from '../utils/useHelpOff';
 import { getComponentById } from '../service/manifest/catalog';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { interpolateTemplate } from '../utils/interpolateTemplate';
@@ -200,6 +202,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
     reconnect,
   } = useLuminaAIContext();
 
+  const { tutor: tutorOff } = useHelpOff();
   const reduced = useReducedMotion();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -256,7 +259,9 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
   // Mood priority: asleep → speaking → thinking → celebrating → hearing you → idle.
   // Speaking must outrank thinking; isAIResponding stays true across the whole
   // audio tail, and a "thinking" face while Pip audibly talks reads as broken.
-  const mood: PipMood = !isConnected
+  const mood: PipMood = tutorOff
+    ? (reacting ? 'excited' : 'happy')
+    : !isConnected
     ? 'sleeping'
     : isAudioPlaying
       ? 'speaking'
@@ -343,7 +348,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
    * never interrupt a lesson.
    */
   const handlePoke = () => {
-    if (!isConnected) {
+    if (!isConnected && !tutorOff) {
       if (sessionEnded) void handleReconnect();
       return;
     }
@@ -351,7 +356,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
   };
 
   // What Pip is "saying" right now.
-  const bubbleText: string | null = !isConnected
+  const bubbleText: string | null = tutorOff ? TUTOR_OFF_LINE : !isConnected
     ? sessionEnded
       ? "Let's keep going!"
       : 'Waking up…'
@@ -457,7 +462,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
 
         <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />
 
-        {!perched && (!inScene || (sessionEnded && !isConnected)) && (
+        {!perched && (!inScene || tutorOff || (sessionEnded && !isConnected)) && (
           <AnimatePresence mode="wait">
             <motion.div
               key={bubbleText ?? 'thinking'}
@@ -475,7 +480,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
                 </p>
               )}
 
-              {sessionEnded && !isConnected && (
+              {sessionEnded && !isConnected && !tutorOff && (
                 <button
                   onClick={handleReconnect}
                   disabled={reconnecting}

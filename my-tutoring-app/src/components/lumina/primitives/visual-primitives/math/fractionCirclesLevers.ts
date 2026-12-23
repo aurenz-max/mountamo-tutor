@@ -51,7 +51,7 @@ export const modeOfItem = (item: FractionCirclesItem): FractionCirclesMode =>
   (isTouchItem(item) ? item.challengeType : item.type);
 const circle = (item: FractionCirclesItem) => (isTouchItem(item) ? null : item);
 
-/** The generator's denominator pools (`gemini-fraction-circles.ts` GRADE_BAND_DENOMINATORS). */
+/** The generator's denominator pools (`generate-fraction-circles.ts` GRADE_BAND_DENOMINATORS). */
 const BAND_DENOMINATORS: Record<string, readonly number[]> = { 'K-2': [2, 3, 4], '3-5': [2, 3, 4, 5, 6, 8, 10, 12] };
 const bandDenominators = (band?: string) => BAND_DENOMINATORS[band ?? ''] ?? BAND_DENOMINATORS['3-5'];
 const same = (a: number, b: number, c: number, d: number) => a * d === b * c;

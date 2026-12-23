@@ -1,7 +1,7 @@
 # Contract: text-structure-analyzer
 
 - **Derived:** 2026-10-04 (static: lever table, QA reports, tests, git history; no live census) · evidence window: 2026-08-17 → 2026-10-04
-- **Component:** `primitives/visual-primitives/literacy/TextStructureAnalyzer.tsx` · **Domain:** `textStructureAnalyzerDomain.ts`, `textStructureAnalyzerLevers.ts`, `textStructureAnalyzer.card.ts` + `textStructureAnalyzer.boss.ts`, `textStructureModels.ts` · **Generator:** `service/literacy/gemini-text-structure-analyzer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (text-structure-analyzer)
+- **Component:** `primitives/visual-primitives/literacy/TextStructureAnalyzer.tsx` · **Domain:** `textStructureAnalyzerDomain.ts`, `textStructureAnalyzerLevers.ts`, `textStructureAnalyzer.card.ts` + `textStructureAnalyzer.boss.ts`, `textStructureModels.ts` · **Generator:** `service/literacy/generate-text-structure-analyzer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (text-structure-analyzer)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

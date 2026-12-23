@@ -3,7 +3,7 @@ import { lexWord, isVowel } from './lexicon';
 import { mulberry32, tierPick, tierPickFocus } from './pick';
 import { blendFocus, blendScope, blendSpace, blendTiles, type BlendPattern } from './phonicsSpaces';
 import { scopeFromObjective } from './scope';
-import { isBlendWordUsable, pickBundledPattern } from '../literacy/gemini-phonics-blender';
+import { isBlendWordUsable, pickBundledPattern } from '../literacy/generate-phonics-blender';
 import { blendItems } from '../../primitives/visual-primitives/literacy/phonicsBlenderDomain';
 import { speakableWalk } from '../../primitives/visual-primitives/literacy/phonemeVoice';
 import type { SupportTier } from '../generation/generationContext';

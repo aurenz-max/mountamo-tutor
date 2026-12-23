@@ -47,7 +47,7 @@ export interface ManifestItem<TConfig = ManifestItemConfig> {
 
 ### 2.2 The originating mismatch
 
-`flattenManifestToLayout` (gemini-manifest.ts:73–88) puts `intent` at **top-level `item.intent`**
+`flattenManifestToLayout` (generate-manifest.ts:73–88) puts `intent` at **top-level `item.intent`**
 and injects only `objectiveId/objectiveText/objectiveVerb` into `config` — **never `intent`**.
 Yet `scopeContext.ts`'s `ScopeBearingConfig` comment claims intent *is* injected into config.
 **The documented contract and the actual contract disagree.** Generators reading `config.intent`

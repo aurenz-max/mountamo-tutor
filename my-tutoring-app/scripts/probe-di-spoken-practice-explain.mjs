@@ -1,6 +1,6 @@
 // Pilot probe for di-spoken-practice `explain_concept` (qa/di item 36; handoff
 // qa/HANDOFF-di-spoken-practice-explain-2026-09-07.md §7.4). Run from
-// my-tutoring-app. Real Gemini calls, no student writes.
+// my-tutoring-app. Real AI calls, no student writes.
 //
 // Three halves, because any one alone would be a false pass:
 //   SELECTION — do the two frozen grade-1 draws, stripped of their pins, route
@@ -14,14 +14,15 @@
 //     session-wide concept (ah5w) and the per-instance rule (f00i)?
 //   REFUSAL — a PROCEDURE ("explain how to solve") is not one proposition and
 //     must still ship nothing, not launder a method through an idea slot.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const output = resolve(root, process.argv[2] || 'qa/eval-reports/di-spoken-practice-explain-2026-09-07.json');
 const server = await createServer({ configFile: false, root, logLevel: 'error', appType: 'custom',
@@ -47,7 +48,7 @@ const DRAWS = [
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/gemini-di-spoken-practice.ts`);
+  const { generateDiSpokenPractice } = await runner.import(`${base}service/direct-instruction/generate-di-spoken-practice.ts`);
   const gates = await runner.import(`${base}primitives/visual-primitives/direct-instruction/diSpokenPracticeScript.ts`);
   const { resolveLessonEvalModes } = await runner.import(`${base}service/manifest/resolveLessonEvalModes.ts`);
 

@@ -1,6 +1,6 @@
 /**
  * diLetterSoundsMenu — the curated letter-sound table, pure, so the generator and the runtime
- * levers (`diLetterSoundsLevers.ts`) read one table. Moved out of `gemini-di-letter-sounds.ts` 2026-10-03.
+ * levers (`diLetterSoundsLevers.ts`) read one table. Moved out of `generate-di-letter-sounds.ts` 2026-10-03.
  */
 
 /** One curated menu entry: everything the tutor and the picture need. */

@@ -2,7 +2,7 @@ import { CHILD_HEADER } from '@/lib/activeChild';
 import { NextRequest } from 'next/server';
 import { manifestScope, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withGenerationRequest } from '@/components/lumina/service/generation/generationRequest';
-import { buildCompleteExhibitFromManifest } from '@/components/lumina/service/geminiService';
+import { buildCompleteExhibitFromManifest } from '@/components/lumina/service/lessonService';
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;

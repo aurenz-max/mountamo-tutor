@@ -1,5 +1,5 @@
 // Spoken-answer cases where what the learner SAID and what the transcript SAYS can differ. Gold is the spoken
-// answer. Used by decisions-audio-bench.mjs to ask whether sending the learner's audio to gemini-decision-1
+// answer. Used by decisions-audio-bench.mjs to ask whether sending the learner's audio to a hearing model
 // grades better than the transcript alone. `said` is plain text, or { ups } (Microsoft phone set) for a held phoneme the synthesizer
 // would otherwise spell out. Every clip is synthetic adult speech (Windows SAPI), not a child's voice.
 const count = { task: 'How many fish are on the board?', expectedAnswer: '5' };

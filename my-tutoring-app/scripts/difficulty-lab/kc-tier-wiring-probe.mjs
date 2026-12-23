@@ -3,15 +3,16 @@
 // harder with the tier; an objective no item space fits keeps the orchestrator path.
 //
 //   node scripts/difficulty-lab/kc-tier-wiring-probe.mjs --run [--runs 2]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 process.env.LUMINA_FIT_GATE = 'off';
 const runsArg = process.argv.indexOf('--runs');
@@ -38,7 +39,7 @@ const server = await vite.createServer({
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   for (const c of CASES) for (let run = 0; run < RUNS; run++) {
     const item = { componentId: 'knowledge-check', instanceId: `kc-${run}`, title: c.objective, intent: c.objective,
       config: { intent: c.objective, objectiveText: c.objective, objectiveGrade: GRADE, count: 5, ...(c.difficulty ? { difficulty: c.difficulty } : {}) } };

@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # gets a healthy session (ladder level 2 must END COHERENT); 2 = the
     # reconnected session stalls too (ladder must reach the level-3 card).
     LUMINA_FAULT_MUTE_EPISODES: int = Field(default=1, env="LUMINA_FAULT_MUTE_EPISODES")
-    # Companion fault: forced mid-session Gemini connection drop. When > 0, the
+    # Companion fault: forced mid-session AI connection drop. When > 0, the
     # first cue-classified client text of a session arms a timer; that many
     # seconds later the receive loop raises, reproducing the observed 1011/1008
     # "connection died mid-sentence" class so the transparent-resume path (and
@@ -46,10 +46,6 @@ class Settings(BaseSettings):
     # Database settings
     DATABASE_URL: str = "sqlite:///./ai_tutor.db"
 
-    DEFAULT_AI_SERVICE: str
-
-    DEFAULT_AI_REVIEW_SERVICE: str
-    
     # Azure Text-to-Speech settings
     TTS_KEY: Optional[str] = None
     TTS_REGION: Optional[str] = None
@@ -62,20 +58,9 @@ class Settings(BaseSettings):
     COSMOS_KEY: str 
     COSMOS_DATABASE: str
 
-    GEMINI_API_KEY: str
-    GEMINI_GENERATE_KEY: str
-    GEMINI_ASSESSMENT_PROMPT: str
-    GEMINI_TUTOR_PROMPT: str
-
-    GEMINI_STT_API_KEY: str
-
-    # OpenAI. The live tutor runs on it when LUMINA_LIVE_PROVIDER=openai, for the accounts services/ai_provider.py allows.
+    # OpenAI, for the live tutor and every text call. Who may use it with a child's data: services/ai_provider.py.
     OPENAI_API_KEY: str = Field(default="", repr=False)
-    LUMINA_LIVE_PROVIDER: str = "gemini"
     LUMINA_HOME_ACCOUNTS: str = ""
-    # The backend's text calls: services/genai_client.py.
-    LUMINA_CONTENT_AI: str = "gemini"
-    LUMINA_LEARNER_AI: str = "gemini"
     OPENAI_ZDR_APPROVED: str = ""
     # Most that pictures made on demand may cost in one UTC day (services/picture_maker.py). 0 turns making off.
     LUMINA_PICTURES_DAILY_USD: float = 2.0
@@ -199,5 +184,6 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
+        extra = "ignore"  # an .env may still name settings that are gone (the old AI keys)
 
 settings = Settings()

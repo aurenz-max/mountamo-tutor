@@ -5,7 +5,7 @@
 const CATALOG = 'src/components/lumina/service/manifest/catalog';
 const MATH_GEN = 'src/components/lumina/service/math';
 const MATH_UI = 'src/components/lumina/primitives/visual-primitives/math';
-const math = (gen, ui) => [`${MATH_GEN}/gemini-${gen}.ts`, `${MATH_UI}/${ui}.tsx`];
+const math = (gen, ui) => [`${MATH_GEN}/generate-${gen}.ts`, `${MATH_UI}/${ui}.tsx`];
 /** Shared by ten-frame and number-bond only — the K.NBT.1 teen-window resolver. */
 const TEEN_WINDOW = `${MATH_GEN}/teenWindow.ts`;
 
@@ -28,9 +28,9 @@ export const SCOPES = {
       'src/app/api/lumina/eval-test/route.ts',
       `${CATALOG}/literacy.ts`,
       `${CATALOG}/di.ts`,
-      'src/components/lumina/service/literacy/gemini-picture-vocabulary.ts',
-      'src/components/lumina/service/literacy/gemini-word-sorter.ts',
-      'src/components/lumina/service/direct-instruction/gemini-di-spoken-practice.ts',
+      'src/components/lumina/service/literacy/generate-picture-vocabulary.ts',
+      'src/components/lumina/service/literacy/generate-word-sorter.ts',
+      'src/components/lumina/service/direct-instruction/generate-di-spoken-practice.ts',
       'src/components/lumina/primitives/visual-primitives/literacy/PictureVocabulary.tsx',
       'src/components/lumina/primitives/visual-primitives/literacy/WordSorter.tsx',
       'src/components/lumina/primitives/visual-primitives/direct-instruction/DiSpokenPractice.tsx',
@@ -102,7 +102,7 @@ export const SCOPES = {
       'bar-model': math('bar-model', 'BarModel'),
       'sorting-station': math('sorting-station', 'SortingStation'),
       'time-sequencer': math('time-sequencer', 'TimeSequencer'),
-      'calendar-explorer': ['src/components/lumina/service/calendar/gemini-calendar-explorer.ts', 'src/components/lumina/primitives/visual-primitives/calendar/CalendarExplorer.tsx'],
+      'calendar-explorer': ['src/components/lumina/service/calendar/generate-calendar-explorer.ts', 'src/components/lumina/primitives/visual-primitives/calendar/CalendarExplorer.tsx'],
       'analog-clock': math('analog-clock', 'AnalogClock'),
       'measure-lab': math('measure-lab', 'MeasureLab'),
       'length-lab': math('length-lab', 'LengthLab'),

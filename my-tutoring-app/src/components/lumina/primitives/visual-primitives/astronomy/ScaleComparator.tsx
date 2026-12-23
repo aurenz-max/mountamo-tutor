@@ -47,7 +47,7 @@ export interface ScaleComparatorData {
   referenceObjects: ReferenceObject[];
 
   // Scope determines what types of objects can be compared
-  // Gemini chooses appropriate objects based on scope and topic
+  // The model chooses appropriate objects based on scope and topic
   scope?: 'solar_system' | 'milky_way' | 'local_group' | 'observable_universe' | 'custom';
 
   // Display options

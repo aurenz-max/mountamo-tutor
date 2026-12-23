@@ -2,7 +2,7 @@
  * System prompt and non-block tools for the agentic DeepDive author.
  */
 
-import { Type, type FunctionDeclaration } from '@google/genai';
+import { Type, type FunctionDeclaration } from '../../aiProvider/aiTypes';
 import { lessonBounds, type LessonShape } from './lesson';
 import { CHECK_DISPLAYS, DEEP_DIVE_DISPLAYS, SECTION_FIELDS, tierModes } from './blocks';
 import { displayMenu, displayPrompt, DRAWING_GUIDE } from '../../agent-kit/displays';

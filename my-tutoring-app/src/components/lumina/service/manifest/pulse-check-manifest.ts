@@ -17,8 +17,8 @@
  */
 
 import type { ExhibitManifest, IntroBriefingData } from '../../types';
-// Pure flatten module — NOT gemini-manifest, which imports the server-only
-// Gemini client and would break every client bundle that reaches this file.
+// Pure flatten module — NOT generate-manifest, which imports the server-only
+// AI client and would break every client bundle that reaches this file.
 import { enrichManifestWithLayout } from './flattenManifest';
 
 export interface PulseObjective {

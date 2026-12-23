@@ -12,7 +12,7 @@ import threading
 from pathlib import Path
 
 # The only keys of .env that app code reads from the process environment instead of from settings.
-PROCESS_ENV_KEYS = ("LUMINA_LIVE_MODEL", "LUMINA_LIVE_LANGUAGE")
+PROCESS_ENV_KEYS = ("LUMINA_LIVE_LANGUAGE",)
 CREDENTIAL_KEYS = ("GOOGLE_APPLICATION_CREDENTIALS", "FIREBASE_ADMIN_CREDENTIALS_PATH")
 
 

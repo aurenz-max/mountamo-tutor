@@ -69,7 +69,7 @@ if (STAGES.includes('G')) {
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     resolve: { alias: { '@': resolve(ROOT, 'src'), 'server-only': resolve(ROOT, 'vitest.stubs/server-only.ts') } } });
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await runner.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await runner.import('/src/components/lumina/service/lessonService.ts');
   const { getComponentById } = await runner.import('/src/components/lumina/service/manifest/catalog/index.ts');
   for (const id of ids) {
     const src = SOURCES[id];

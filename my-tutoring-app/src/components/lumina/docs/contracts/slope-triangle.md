@@ -1,7 +1,7 @@
 # Contract: slope-triangle
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C20) for the workspace and lever requirements only. A full `/primitive-contract slope-triangle` derivation (consumers per skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/SlopeTriangle.tsx` · **Workspace:** `slopeTriangleWorkspace.ts` · **Levers:** `slopeTriangleLevers.ts` · **Generator:** `service/math/gemini-slope-triangle.ts` · **Oracle:** `service/qa/oracles/slope-triangle.ts` · **Boss:** `slopeTriangle.card.ts` + `slopeTriangle.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`slope-triangle`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/SlopeTriangle.tsx` · **Workspace:** `slopeTriangleWorkspace.ts` · **Levers:** `slopeTriangleLevers.ts` · **Generator:** `service/math/generate-slope-triangle.ts` · **Oracle:** `service/qa/oracles/slope-triangle.ts` · **Boss:** `slopeTriangle.card.ts` + `slopeTriangle.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`slope-triangle`)
 
 ## Requirements
 

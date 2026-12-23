@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
- * Blind hearing (`hearBlind`, the path `spoken_hear` runs live) per Gemini Decisions model. The model is told no task
+ * Blind hearing (`hearBlind`, the path `spoken_hear` runs live) per OpenAI model. The model is told no task
  * and no answer; it picks among the item's blind candidates and code reads the pick. For each target and each clip:
  * did it hear the word (or letter form) that was said, did it credit the target when something else was said (false
  * credit), and did it miss the target when the target was said.
  *
- *   node scripts/decisions-hear-bench.mjs [--runs 2] [--models gemini-decision-1,gemini-decision-2] [out.json]
+ *   node scripts/decisions-hear-bench.mjs [--runs 2] [--models gpt-6.3-astra] [out.json]
  *   --only letter|word    one surface;   --unseen    adds letter sounds the 2026-12-22 letter prompt was not tuned on
  *   (`--models default` runs hearBlind with no model argument: the app's DECISIONS_HEAR_MODEL.)
  *
  * Clips: synthetic adult speech (Windows SAPI, two voices) from qa/typesafe/decisions-audio/, plus the neighbour
  * words that folder lacks, synthesized on first run into qa/typesafe/decisions-audio-hear/. Not child speech.
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -20,13 +21,13 @@ import { pathToFileURL } from 'node:url';
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
 for (const line of (existsSync(join(ROOT, '.env.local')) ? readFileSync(join(ROOT, '.env.local'), 'utf8') : '').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY|OPENAI_API_KEY)=(.*)$/);
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|OPENAI_API_KEY|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);
 const opt = (name, dflt) => argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : dflt;
 const RUNS = Number(opt('runs', '2'));
-const MODELS = opt('models', 'gemini-decision-1,gemini-decision-2').split(',');
+const MODELS = opt('models', 'gpt-6.3-astra').split(',');
 const OUT = argv.find(a => a.endsWith('.json') && !a.startsWith('--')) || `qa/typesafe/decisions-hear-bench-${new Date().toISOString().slice(0, 10)}.json`;
 const BASE = join(ROOT, 'qa/typesafe/decisions-audio');
 const EXTRA = join(ROOT, 'qa/typesafe/decisions-audio-hear');

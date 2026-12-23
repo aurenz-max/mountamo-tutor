@@ -15,7 +15,7 @@ import { itemErrors, shortcutChecks } from '../../agent-kit/surfaces';
 import { chartAxis, chartDataError, optionsTooClose } from '../../insets/chartView';
 import { viewBoxOf } from '../../../primitives/visual-primitives/core/deep-dive/blocks/drawnDiagram';
 import { visibleStrings, visibleText } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
-import { Type, type FunctionDeclaration, type Schema } from '@google/genai';
+import { Type, type FunctionDeclaration, type Schema } from '../../aiProvider/aiTypes';
 import { shuffleIndexedChoices } from '../../../utils/choiceOrder';
 import { hasMath, mathIssues, splitMath } from '../../../utils/mathText';
 import { tryEvaluateKatex } from '../../annotated-example/mathEvaluator';

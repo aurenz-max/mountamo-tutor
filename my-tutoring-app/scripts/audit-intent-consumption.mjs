@@ -24,9 +24,10 @@ const missing = [];
 
 for (const file of walk(serviceRoot)) {
   const name = path.basename(file);
-  if (!name.startsWith('gemini-') || !name.endsWith('.ts') || name.endsWith('.test.ts')) continue;
+  if (!name.startsWith('generate-') || !name.endsWith('.ts') || name.endsWith('.test.ts')) continue;
   const relative = path.relative(serviceRoot, file).replaceAll('\\', '/');
-  if (relative === 'manifest/gemini-manifest.ts') continue; // curator, not a registered content primitive
+  if (relative === 'manifest/generate-manifest.ts') continue; // curator, not a registered content primitive
+  if (relative === 'core/deep-dive-agent/generate-deep-dive.ts') continue; // only picks which deep-dive generator gets the context
 
   const source = fs.readFileSync(file, 'utf8');
   if (!source.includes('GenerationContext')) continue;

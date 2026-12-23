@@ -1,4 +1,4 @@
-import { PrimitiveSuggestion } from '../../../service/scratch-pad/gemini-scratch-pad-enhanced';
+import { PrimitiveSuggestion } from '../../../service/scratch-pad/generate-scratch-pad-enhanced';
 
 /**
  * Generated primitive result

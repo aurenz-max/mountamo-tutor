@@ -8,7 +8,7 @@ const turns: Array<Array<{ name: string; args: Record<string, unknown> }>> = [];
 const reviews: unknown[] = [];
 const seen: { authorCalls: number; reviewCalls: number; lastToolResults: unknown[] } = { authorCalls: 0, reviewCalls: 0, lastToolResults: [] as unknown[] };
 
-vi.mock('../../geminiClient', () => ({
+vi.mock('../../aiClient', () => ({
   ai: { models: { generateContent: vi.fn(async (req: { config?: { responseMimeType?: string }; contents: unknown }) => {
     if (req.config?.responseMimeType === 'application/json') {
       seen.reviewCalls++;
@@ -24,7 +24,7 @@ vi.mock('../../geminiClient', () => ({
     };
   }) } },
 }));
-vi.mock('../gemini-deep-dive', () => ({ generateImage: vi.fn(async () => 'data:image/png;base64,AAAA') }));
+vi.mock('../generate-deep-dive', () => ({ generateImage: vi.fn(async () => 'data:image/png;base64,AAAA') }));
 vi.mock('../../scopeContext', () => ({ buildScopePromptSection: () => '' }));
 
 import { generateWonderWalk, toolsFor } from './agent-wonder-walk';

@@ -36,7 +36,7 @@ vi.mock('../utils/SoundManager', () => ({
 }));
 
 // The diagram image fetch reaches the network — inert here.
-vi.mock('../service/geminiClient-api', () => ({
+vi.mock('../service/lessonApi', () => ({
   generateConceptImage: vi.fn(async () => null),
 }));
 

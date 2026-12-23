@@ -2,7 +2,7 @@
 
 /**
  * useVoiceAnswer — spoken PRODUCTION controller on the useVoiceCapture
- * engine. The student says a target word; the Azure→Gemini ladder judges it;
+ * engine. The student says a target word; the Azure→the model ladder judges it;
  * the primitive gets one asymmetric SpokenJudgeResult per utterance.
  *
  * This is the successor to useSpokenTurn (window loop, deleted 2026-07-05):

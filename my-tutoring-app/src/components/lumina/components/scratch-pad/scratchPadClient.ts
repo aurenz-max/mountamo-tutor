@@ -1,4 +1,4 @@
-// Client-side API wrapper for Scratch Pad Gemini service
+// Client-side API wrapper for Scratch Pad AI service
 // This file is safe to use in client components ('use client')
 
 import { AIAnalysisResult } from './types';
@@ -29,7 +29,7 @@ async function callAPI(action: string, params: Record<string, unknown>) {
 }
 
 /**
- * Analyze scratch pad content using Gemini Vision
+ * Analyze scratch pad content using image input
  * Supports progress callbacks for UI feedback
  */
 export async function analyzeScratchPad(

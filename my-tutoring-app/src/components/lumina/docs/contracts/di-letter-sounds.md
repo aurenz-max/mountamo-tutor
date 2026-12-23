@@ -1,7 +1,7 @@
 # Contract: di-letter-sounds
 
 - **Derived:** 2026-10-03 (static: QA reports, tests, git history; no live census) · evidence window: 2026-07-20 → 2026-10-03
-- **Component:** `primitives/visual-primitives/direct-instruction/DiLetterSoundsTeaching.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diLetterSoundsDomain.ts`, `diLetterSoundsLevers.ts`, `diLetterSoundsMenu.ts` · **Generator:** `service/direct-instruction/gemini-di-letter-sounds.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-letter-sounds'`)
+- **Component:** `primitives/visual-primitives/direct-instruction/DiLetterSoundsTeaching.tsx` (stage: `DiTeachingStage.tsx`) · **Domain:** `diLetterSoundsDomain.ts`, `diLetterSoundsLevers.ts`, `diLetterSoundsMenu.ts` · **Generator:** `service/direct-instruction/generate-di-letter-sounds.ts` · **Catalog:** `service/manifest/catalog/di.ts` (`id: 'di-letter-sounds'`)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

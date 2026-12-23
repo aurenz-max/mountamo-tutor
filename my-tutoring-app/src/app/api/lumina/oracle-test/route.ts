@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { UNIVERSAL_CATALOG } from '@/components/lumina/service/manifest/catalog';
-import { generateComponentContent } from '@/components/lumina/service/geminiService';
+import { generateComponentContent } from '@/components/lumina/service/lessonService';
 import type { ComponentDefinition } from '@/components/lumina/types';
 import { CONTENT_ORACLES, getOracle } from '@/components/lumina/service/qa/oracles';
 import type { OracleViolation } from '@/components/lumina/service/qa/oracles';
@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
     let totalViolations = 0;
     let firstViolatingData: Record<string, unknown> | null = null;
 
-    // Sequential to avoid Gemini rate limits (mirrors /eval-test POST).
+    // Sequential to avoid the model rate limits (mirrors /eval-test POST).
     for (let run = 1; run <= runs; run++) {
       const item = {
         componentId,

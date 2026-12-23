@@ -14,7 +14,7 @@
  * A preset on `runAuthor`, as `itemLoop.ts` is the kit's item preset: a primitive that offers a canvas calls
  * `authorCanvas` and draws `CanvasData.html` in an iframe with `sandbox="allow-scripts"`.
  */
-import type { FunctionDeclaration } from '@google/genai';
+import type { FunctionDeclaration } from '../../aiProvider/aiTypes';
 import { compileDisplay } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import { SDK_REFERENCE } from '../../gen-display/sdkSource';
@@ -218,7 +218,7 @@ function spec(ask: CanvasAsk): AgentAuthor<CanvasState, CanvasItem, CanvasData> 
   return {
     tag: 'Canvas', label: 'canvas', noun: 'canvas', topic: ask.topic,
     // Hydrogen over flash (bench 11-13: 4 topics, fewer turns, faster, 1.3-2x cost). LUMINA_CANVAS_MODEL overrides it.
-    model: process.env.LUMINA_CANVAS_MODEL || 'gemini-4-hydrogen',
+    model: process.env.LUMINA_CANVAS_MODEL || 'author',
     budget: { softMs: 240_000, hardMs: 330_000, maxTurns: 18, minItems: 1, salvageMin: 1 },
     system: canvasPrompt(ask),
     start: 'Build the canvas now. Start with plan_canvas.',

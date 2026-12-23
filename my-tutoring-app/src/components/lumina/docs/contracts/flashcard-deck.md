@@ -1,7 +1,7 @@
 # Contract: flashcard-deck
 
 - **Derived:** 2026-08-05 · evidence window: G1 census 2026-08-01 + K census 2026-07-14 + reader-fit #9d (2026-07-16) + personalization trace 2026-06-11 + authored map (live backend) + git to 2026-03
-- **Component:** `primitives/FlashcardDeck.tsx` · **Generator:** `service/flashcard-deck/gemini-flashcard.ts` · **Catalog:** `service/manifest/catalog/media.ts:133`
+- **Component:** `primitives/FlashcardDeck.tsx` · **Generator:** `service/flashcard-deck/generate-flashcard.ts` · **Catalog:** `service/manifest/catalog/media.ts:133`
 - **Status:** COMPATIBLE WITH A CONSTRAINT-PRESENCE FORK (reader-fit 14l) · C2 RESOLVED by ruling
 
 Derived as the contract-first step of reader-fit **14l** (final-assessment scope/count
@@ -14,7 +14,7 @@ number-line 2026-08-03 and coin-counter 2026-07-25 runs). Channel [1] = the two 
 censuses (not re-run).
 
 Note the generator filename: the BACKLOG and both censuses name `gemini-flashcard-deck.ts`,
-which **does not exist**. The generator is `service/flashcard-deck/gemini-flashcard.ts`.
+which **does not exist**. The generator is `service/flashcard-deck/generate-flashcard.ts`.
 
 ## Consumers (blast radius)
 
@@ -24,7 +24,7 @@ which **does not exist**. The generator is `service/flashcard-deck/gemini-flashc
 | **G1 EMERGING census — `SS004-05-c` invention-listening finalAssessment** (the 14l failure: 10 review cards requested → 15 announced, expanded to Internet/medicine/patent/prototype) | census [1] | `qa/topic-traces/g1-invention-listening-2026-08-01.md:16,20-24` | 2026-08-01 |
 | **K census — community-helpers finalAssessment** (same class, milder: "recall all four helpers taught" → 15 cards across 8+ helper types) | census [1] | `qa/topic-traces/k-community-helpers-2026-07-14.md:19,26-29` | 2026-07-14 |
 | **Personalization engine — finalAssessment slot** (flashcard-deck is the chosen final assessment in baseline AND the `challenging` variant; the `easy` variant swaps to knowledge-check) | trace [2] | `qa/topic-traces/personalization-ab-counting-2026-06-11.md:24` | 2026-06-11 |
-| **Generic reader-grade study decks** (open topic study, no requested count — all grade levels per catalog) | catalog + code | `media.ts:134-135` · `gemini-flashcard.ts:81` | live |
+| **Generic reader-grade study decks** (open topic study, no requested count — all grade levels per catalog) | catalog + code | `media.ts:134-135` · `generate-flashcard.ts:81` | live |
 | **Live tutor loop** (`[FLASHCARD_SHOWN]` / `[FLASHCARD_READ_ALOUD]` / `[DECK_COMPLETE]`; 7 contextKeys resolving from `aiPrimitiveData`) | tutor-test [2] | `qa/reader-fit/flashcard-deck-PRE-2026-07-16.md:52-54` (probe PASS, 0 findings) | 2026-07-16 |
 | **Open human check** — row 29, K emoji face + read-aloud + new tutor block (live `--lesson` + pixel residual) | HUMAN-CHECKS | `qa/HUMAN-CHECKS.md:112` | open |
 | Authored map [3] | — | zero rows in all 4 subjects (365 mappings inverted 2026-08-05) | n/a |
@@ -42,7 +42,7 @@ Real-usage channel [4]: unknown (403), not zero.
   component's entire PRE presentation (`isPreReaderGrade(data.gradeLevel)`,
   `FlashcardDeck.tsx:30`) hangs off that stamp.
 - **Demanded by:** K PRE band (#9d); K community-helpers census; HUMAN-CHECKS row 29.
-- **Evidence:** `qa/reader-fit/flashcard-deck-PRE-2026-07-16.md:22-27,50-51`; `gemini-flashcard.ts:87-99,146-148,163`; jsdom suite 5/5.
+- **Evidence:** `qa/reader-fit/flashcard-deck-PRE-2026-07-16.md:22-27,50-51`; `generate-flashcard.ts:87-99,146-148,163`; jsdom suite 5/5.
 - **Probe:** eval-test `componentId=flashcard-deck&evalMode=study&grade=K&gradeLevel=kindergarten&topic=Farm Animals` → `gradeLevel:'K'`, exactly ≤6 cards, every `cardEmoji` present and distinct, every definition ≤12 words.
 
 ### R2 — Generic study-deck default · OBSERVED
@@ -51,7 +51,7 @@ Real-usage channel [4]: unknown (403), not zero.
   sub-category, and progression from basic to more advanced. This is the open-study identity
   the catalog advertises; it must not be clamped to review semantics.
 - **Demanded by:** generic reader-grade study decks (all grades); catalog `constraints`.
-- **Evidence:** `gemini-flashcard.ts:81,105-110`; `media.ts:135` ("Typically generates 12-20 cards per deck").
+- **Evidence:** `generate-flashcard.ts:81,105-110`; `media.ts:135` ("Typically generates 12-20 cards per deck").
 - **Probe:** eval-test `grade=5&topic=Photosynthesis` with **no** `intent` → ~15 cards, no error, category grouping intact.
 
 ### R3 — Card payload shape for the component · OBSERVED
@@ -60,7 +60,7 @@ Real-usage channel [4]: unknown (403), not zero.
   `title` and `description`. `data.cards` is read directly into component state
   (`FlashcardDeck.tsx:33,39,43`), so a deck of length 0 breaks the primitive.
 - **Demanded by:** every consumer; the component itself.
-- **Evidence:** `gemini-flashcard.ts:140-164`; `FlashcardDeck.tsx:29-43`.
+- **Evidence:** `generate-flashcard.ts:140-164`; `FlashcardDeck.tsx:29-43`.
 - **Probe:** any eval-test run → all four fields non-empty on every card; `cards.length ≥ 1`.
 
 ### R4 — Tutor scaffold key resolution · OBSERVED
@@ -79,7 +79,7 @@ Real-usage channel [4]: unknown (403), not zero.
   vocabulary silently converts a review into an introduction — the deck is the lesson's final
   assessment, so untaught terms are assessed-but-never-taught.
 - **Demanded by:** G1 invention-listening census; K community-helpers census; personalization finalAssessment slot.
-- **Evidence:** failure `g1-invention-listening-2026-08-01.md:22` (`patent`, `prototype`, `Internet`, `medicine` on a light-bulb narration); failure `k-community-helpers-2026-07-14.md:27` (15 cards over 8+ helper types against 4 taught); mechanism = `ctx.intent` landing only as a weak parenthetical `(focus on: …)` at `gemini-flashcard.ts:101` while rules `:105-110` actively invite expansion ("Cover key terms…", "Progress from basic to more advanced concepts").
+- **Evidence:** failure `g1-invention-listening-2026-08-01.md:22` (`patent`, `prototype`, `Internet`, `medicine` on a light-bulb narration); failure `k-community-helpers-2026-07-14.md:27` (15 cards over 8+ helper types against 4 taught); mechanism = `ctx.intent` landing only as a weak parenthetical `(focus on: …)` at `generate-flashcard.ts:101` while rules `:105-110` actively invite expansion ("Cover key terms…", "Progress from basic to more advanced concepts").
 - **Probe:** eval-test with the census intent → every term traceable to the enumerated taught concepts; `patent`/`prototype`/`Internet` absent.
 
 ### R6 — An explicitly requested card count is honored · OBSERVED (**violated until 2026-08-05 — the 14l edit zone**)
@@ -89,7 +89,7 @@ Real-usage channel [4]: unknown (403), not zero.
   generator's own local config and an unrelated concept-cards log line), so reading `rawConfig`
   alone can never satisfy this requirement.
 - **Demanded by:** G1 invention-listening census (asked 10, got 15); K community-helpers census.
-- **Evidence:** `g1-invention-listening-2026-08-01.md:22`; mechanism `gemini-flashcard.ts:81,83` (`defaultCount = isPreReader ? 6 : 15`; `rawConfig.cardCount || defaultCount`).
+- **Evidence:** `g1-invention-listening-2026-08-01.md:22`; mechanism `generate-flashcard.ts:81,83` (`defaultCount = isPreReader ? 6 : 15`; `rawConfig.cardCount || defaultCount`).
 - **Probe:** eval-test with an intent requesting 10 cards at grade 1 → `cards.length === 10`.
 
 ### R7 — Canonical grade first, prose fallback kept · OBSERVED (partial until 2026-08-05)
@@ -99,7 +99,7 @@ Real-usage channel [4]: unknown (403), not zero.
   Grade 1 and Grade 5 receive identical vocabulary guidance. This is the 14m memo applied to the
   reader-grade path.
 - **Demanded by:** G1 census (Grade-1 review vocabulary must be age-bounded); the 14m systemic class.
-- **Evidence:** `gemini-flashcard.ts:56-62,101-116`; class + template `qa/reader-fit/BACKLOG.md` 14m.
+- **Evidence:** `generate-flashcard.ts:56-62,101-116`; class + template `qa/reader-fit/BACKLOG.md` 14m.
 - **Probe:** eval-test `grade=1` vs `grade=5` on the same topic → grade-1 vocabulary demonstrably simpler; **no `grade` param** → legacy prose path unchanged.
 
 ### R8 — Band load rules are caps, lesson intent is not capped · OBSERVED
@@ -113,11 +113,11 @@ Real-usage channel [4]: unknown (403), not zero.
 
 ### R9 — Unbounded `cards` schema array · OBSERVED (house-rule violation; **the 14l edit zone**)
 - **Property:** the response schema's `cards` array carries no `minItems`/`maxItems`
-  (`gemini-flashcard.ts:18-46`), so nothing but prose constrains deck length — the standing house
+  (`generate-flashcard.ts:18-46`), so nothing but prose constrains deck length — the standing house
   rule is that ALL schema arrays are bounded. Note this SDK types `minItems`/`maxItems` as
-  **strings** (`knowledge-check` precedent, `gemini-knowledge-check.ts:666-667`).
+  **strings** (`knowledge-check` precedent, `generate-knowledge-check.ts:666-667`).
 - **Demanded by:** [[flash-lite-truncation-template]] house rule; R6 (a bound is the enforcement surface for the count).
-- **Evidence:** `gemini-flashcard.ts:15-49`; precedent `gemini-knowledge-check.ts:666-667,1013`.
+- **Evidence:** `generate-flashcard.ts:15-49`; precedent `generate-knowledge-check.ts:666-667,1013`.
 - **Probe:** inspect the built schema → `cards.minItems`/`maxItems` present and equal to the resolved count.
 
 ## Conflicts

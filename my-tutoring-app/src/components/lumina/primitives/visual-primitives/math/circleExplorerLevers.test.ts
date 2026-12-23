@@ -18,7 +18,7 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const tol = (k: number) => Math.max(0.5, Math.abs(k) * 0.02);
 
-/** Every item shape the generator builds (`gemini-circle-explorer.ts`), over its radius bands, both tiers of the reveal. */
+/** Every item shape the generator builds (`generate-circle-explorer.ts`), over its radius bands, both tiers of the reveal. */
 function items(type: CircleExplorerChallengeType): CircleExplorerChallenge[] {
   const out: CircleExplorerChallenge[] = [];
   const base = { narration: 'A pond is shaped like this circle.', hint: '', unitLabel: 'cm', usePiApprox: true };

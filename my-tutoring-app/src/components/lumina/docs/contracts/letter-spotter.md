@@ -1,7 +1,7 @@
 # Contract: letter-spotter
 
 - **Derived:** 2026-09-28 · evidence window: eval-reports 2026-03-15 + 2026-06-21 + DI port reports 2026-08-16 + workspace rollout C2 live 2026-09-24 + authored map (live backend, 2026-09-28) + git to 2026-03
-- **Component:** `primitives/visual-primitives/literacy/LetterSpotter.tsx` (+ `letterSpotterDomain.ts`, `letterSpotterLevers.ts`) · **Boss:** `letterSpotter.card.ts` + `letterSpotter.boss.ts` · **Generator:** `service/literacy/gemini-letter-spotter.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(letterSpotterCard)`) · **Pip:** framework (`<PipDock />` + `<PipWorkspace>`)
+- **Component:** `primitives/visual-primitives/literacy/LetterSpotter.tsx` (+ `letterSpotterDomain.ts`, `letterSpotterLevers.ts`) · **Boss:** `letterSpotter.card.ts` + `letterSpotter.boss.ts` · **Generator:** `service/literacy/generate-letter-spotter.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`...bossEntry(letterSpotterCard)`) · **Pip:** framework (`<PipDock />` + `<PipWorkspace>`)
 - **Status:** CONFLICTED (C1 open: the find_it tier reference prints the same form as the target; edits to the find_it reference must fork, see C1)
 
 Derived as step 1 of handoff 22 L1 (`qa/live-runtime-handoffs/22-literacy-levers.md`), before
@@ -29,7 +29,7 @@ Real-usage channel [4]: unknown (auth), not zero.
 ### R1 — Letter-group scope · OBSERVED
 - **Property:** every target, option and grid cell is one letter from the cumulative letter group (1-4; the schema is enum-locked per request). b and d are separated across groups (d in 2, b in 3). The manifest never supplies letters or sentences.
 - **Demanded by:** every consumer; catalog constraints.
-- **Evidence:** `gemini-letter-spotter.ts` `buildLetterSpotterSchema` (per-request enum), `buildSingleTargetGrid` (pool only), `selectDistractorsBySimilarity` (pool only); catalog `literacy.ts:2388-2394`.
+- **Evidence:** `generate-letter-spotter.ts` `buildLetterSpotterSchema` (per-request enum), `buildSingleTargetGrid` (pool only), `selectDistractorsBySimilarity` (pool only); catalog `literacy.ts:2388-2394`.
 - **Probe:** `GET /api/lumina/eval-test?componentId=letter-spotter&evalMode=find_it&grade=K&topic=letters s a t i p n` (and `match_it`) → every cell/option ∈ group 1.
 
 ### R2 — Mode identity and answer modality · OBSERVED
@@ -55,7 +55,7 @@ Real-usage channel [4]: unknown (auth), not zero.
 - **Property:** absent/unknown `config.difficulty` → no-op. With a tier: distractor similarity easy far / medium mixed / hard near (confusable clusters b d p q g · m n h r u · i l t j f · c e o a s · v w y x z k), saturating inside the group. find_it: `showTargetReference` true at easy and medium ("Looking for X", the SAME uppercase form as the grid), false at hard. match_it option count easy 3 / medium 4 / hard 4. A tier never changes the target, the one-target grid or the answer, except on name_it's key-word path (R11), where it picks the letter and the key word. The tier reaches the tutor as the lever set's `support` fact; at easy the name_it ask also says the word alone (re-based 2026-10-20: the scripted lead-in ladder is deleted).
 - **Note:** the grid cycles through all ranked pool letters, so in a small group (group 1: 6 letters) all five non-targets appear at every tier and the similarity axis barely moves.
 - **Demanded by:** support-tier campaign.
-- **Evidence:** `gemini-letter-spotter.ts:193-240,305-445,1023-1097`; `LetterSpotter.tsx:501-525`.
+- **Evidence:** `generate-letter-spotter.ts:193-240,305-445,1023-1097`; `LetterSpotter.tsx:501-525`.
 - **Probe:** eval-test `evalMode=find_it|match_it&grade=K&difficulty=easy|hard|none` → reference on/off/absent, option counts 3/4/LLM, cells in group, one target.
 
 ### R6 — Named miss on a checked tap · OBSERVED

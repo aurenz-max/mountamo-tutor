@@ -1,7 +1,7 @@
 # Contract: phoneme-explorer
 
 - **Derived:** 2026-09-28 · evidence window: eval-report 2026-03-15 (PE-1) + topic-fidelity 2026-07-14 + DI port 6 live reports 2026-08-11/16 + medial probe 2026-09-05 + workspace rollout C1 2026-09-24 + w1 payloads + git to 2026-03
-- **Component:** `primitives/visual-primitives/literacy/PhonemeExplorer.tsx` (workspace only) + `phonemeExplorerWorkspace.ts` (assignment, scene, tap requests) + `phonemeExplorerScript.ts` (items, session gate, retired DI cue lines) + `phonemeVoice.ts` · **Generator:** `service/literacy/gemini-phoneme-explorer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts:1899` · **Live adapter:** `components/live-activity/adapters/phonemeExplorerLive.ts`
+- **Component:** `primitives/visual-primitives/literacy/PhonemeExplorer.tsx` (workspace only) + `phonemeExplorerWorkspace.ts` (assignment, scene, tap requests) + `phonemeExplorerScript.ts` (items, session gate, retired DI cue lines) + `phonemeVoice.ts` · **Generator:** `service/literacy/generate-phoneme-explorer.ts` · **Catalog:** `service/manifest/catalog/literacy.ts:1899` · **Live adapter:** `components/live-activity/adapters/phonemeExplorerLive.ts`
 - **Status:** ACTIVE (no open conflicts)
 
 Derived as step 1 of the phoneme-explorer slice of handoff 22 L2. Static derivation, same channels as the
@@ -15,7 +15,7 @@ rhyme-studio contract the same day.
 | Medial short-vowel objectives ("identify the short a/e/i/o/u sound") | medial probe [2] | `qa/tutor-reports/phoneme-medial-probe-2026-09-05.json` | 2026-09-05 |
 | DI port 6 (session gate, sayability, no bare-sound answers) | live [2] | `qa/tutor-reports/phoneme-explorer-live-di-*-2026-08-16.md` | 2026-08-16 |
 | Shared teaching workspace + live journey harness | live [2] + code | `e8411569`; `qa/tutor-reports/phoneme-explorer-w1-*-2026-09-24*.json` | 2026-09-24 |
-| Support tiers (easy/medium/hard, K band wins) | code [5] | `gemini-phoneme-explorer.ts:155-250` | 2026-08 |
+| Support tiers (easy/medium/hard, K band wins) | code [5] | `generate-phoneme-explorer.ts:155-250` | 2026-08 |
 | Pip shared surface | code [5] | `c6f608e9` | 2026-09-15 |
 
 ## Requirements
@@ -41,7 +41,7 @@ rhyme-studio contract the same day.
 ### R4 — Support tier invariants · OBSERVED
 - **Property:** the tier never changes the content. easy/medium/hard withdraw, in order: the example card (isolate), the picture cue and the read-aloud (above K only), the blend cue and the printed operation (hard). At K the picture and the read-aloud are never withdrawn; ending always reads its menu.
 - **Demanded by:** support-tier campaign; K band.
-- **Evidence:** `gemini-phoneme-explorer.ts:155-250`; `PhonemeExplorer.support-tiers.test.tsx`.
+- **Evidence:** `generate-phoneme-explorer.ts:155-250`; `PhonemeExplorer.support-tiers.test.tsx`.
 - **Probe:** `npm test -- PhonemeExplorer.support-tiers`.
 
 ### R5 — One workspace path, one evaluation · OBSERVED

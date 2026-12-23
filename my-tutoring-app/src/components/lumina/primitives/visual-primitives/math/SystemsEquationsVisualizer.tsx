@@ -40,7 +40,7 @@ import {
 import { systemsEquationsBoss } from './systemsEquations.boss';
 
 // ============================================================================
-// Data Types (Single Source of Truth — mirrored in gemini-systems-equations.ts)
+// Data Types (Single Source of Truth — mirrored in generate-systems-equations.ts)
 // ============================================================================
 
 export type SystemsEquationsChallengeType =

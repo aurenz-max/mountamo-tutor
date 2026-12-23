@@ -20,7 +20,7 @@ import { CheckCircle2, ChevronRight, Lightbulb, Play, Sparkles, Target } from 'l
 import type { IntroBriefingData, IntroData } from '../types';
 import { SoundManager } from '../utils/SoundManager';
 import { resolveHookVisual } from '../utils/hookVisual';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { generateConceptImage } from '../service/lessonApi';
 import { hookPicturePrompt } from '../service/curator-brief/briefOpening';
 import { PipDock, PipWorkspace, useRunnerPip } from '../pip/WorkspacePip';
 import { withWorkspaceOnly } from '../components/live-activity/runtime/withTeachingWorkspace';

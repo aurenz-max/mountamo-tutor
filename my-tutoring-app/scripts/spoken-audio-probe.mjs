@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real-model probe for the PROTOTYPE `spoken_miss_audio` kind (gemini-decision-1 hears the learner's clip) against
+ * Real-model probe for the PROTOTYPE `spoken_miss_audio` kind (gpt-6.3-astra hears the learner's clip) against
  * today's `spoken_miss` on Jev (reads the transcript), on letter-sound-link see_hear items from the saved W1
  * payload, with the misses the runtime sends (`letterSoundLinkBoss.assignment(item).misses`).
  *
@@ -10,6 +10,7 @@
  *
  *   node scripts/spoken-audio-probe.mjs [--runs 1] [out.json]
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -18,7 +19,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
 for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY)=(.*)$/);
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);
@@ -85,15 +86,15 @@ const clip = (said, voice) => said ? readFileSync(join(DIR, clipFile(said, voice
 const work = [];
 for (let rep = 0; rep < RUNS; rep++) for (const c of cases) {
   work.push({ rep, c, arm: 'jev/transcript' });
-  for (const voice of VOICES) work.push({ rep, c, arm: 'gemini/audio', voice });
+  for (const voice of VOICES) work.push({ rep, c, arm: 'model/audio', voice });
 }
 let next = 0; const rows = [];
 await Promise.all(Array.from({ length: 6 }, async () => {
   while (next < work.length) {
     const { rep, c, arm, voice } = work[next++];
-    const req = arm === 'gemini/audio' ? { ...c.request, audioBase64: clip(c.said, voice).toString('base64') } : c.request;
-    if (arm === 'gemini/audio' && !validSpokenAudioRequest(req)) throw new Error(`invalid request ${c.id}`);
-    const dcs = await runObservation(arm === 'gemini/audio' ? spokenAudioKind : spokenMissKind, req);
+    const req = arm === 'model/audio' ? { ...c.request, audioBase64: clip(c.said, voice).toString('base64') } : c.request;
+    if (arm === 'model/audio' && !validSpokenAudioRequest(req)) throw new Error(`invalid request ${c.id}`);
+    const dcs = await runObservation(arm === 'model/audio' ? spokenAudioKind : spokenMissKind, req);
     // Correct and no_answer are readings, not misses: compare the reading.
     const reading = dcs.accepted ? dcs.miss ?? dcs.reading : 'abstain';
     rows.push({ rep, arm, voice: voice?.split(' ')[1] ?? null, id: c.id, gold: c.gold, reading, miss: dcs.miss, p: dcs.p, ms: dcs.ms, reason: dcs.reason,
@@ -101,7 +102,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 
-const arms = ['jev/transcript', 'gemini/audio'];
+const arms = ['jev/transcript', 'model/audio'];
 const sum = arm => { const rs = rows.filter(r => r.arm === arm); const ms = rs.map(r => r.ms).sort((a, b) => a - b);
   return { arm, n: rs.length, pass: `${rs.filter(r => r.pass).length}/${rs.length}`, falseMiss: rs.filter(r => r.falseMiss).length,
     falseCorrect: rs.filter(r => r.falseCorrect).length, abstain: rs.filter(r => r.reading === 'abstain').length, p50ms: ms[Math.floor(ms.length / 2)] }; };
@@ -110,8 +111,8 @@ console.log('\nBy case kind (pass):');
 for (const kind of [...new Set(cases.map(c => c.id.split('/')[1]))]) {
   console.log(`  ${kind.padEnd(12)} ${arms.map(arm => { const rs = rows.filter(r => r.arm === arm && r.id.endsWith('/' + kind)); return `${arm} ${rs.filter(r => r.pass).length}/${rs.length}`; }).join('   ')}`);
 }
-console.log('\nGemini audio misses:');
-for (const r of rows.filter(r => r.arm === 'gemini/audio' && !r.pass)) console.log(`  ${r.id.padEnd(16)} ${r.voice.padEnd(6)} gold ${r.gold.padEnd(12)} read ${r.reading} (${r.reason}, p ${r.p?.toFixed?.(2)})`);
+console.log('\nAI audio misses:');
+for (const r of rows.filter(r => r.arm === 'model/audio' && !r.pass)) console.log(`  ${r.id.padEnd(16)} ${r.voice.padEnd(6)} gold ${r.gold.padEnd(12)} read ${r.reading} (${r.reason}, p ${r.p?.toFixed?.(2)})`);
 writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), summary: arms.map(sum), rows }, null, 2));
 console.log(`saved ${OUT}`);
 await server.close();

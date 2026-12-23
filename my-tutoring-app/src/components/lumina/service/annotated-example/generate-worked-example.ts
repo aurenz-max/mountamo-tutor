@@ -5,7 +5,7 @@
  * the staged pipeline, which is also the fallback when the agent fails.
  */
 
-import { generateAnnotatedExample, type GenerateAnnotatedExampleInput } from './gemini-annotated-example';
+import { generateAnnotatedExample, type GenerateAnnotatedExampleInput } from './generate-annotated-example';
 import { generateAnnotatedExampleAgentic } from './agent/agent-annotated-example';
 import type { RichAnnotatedExampleData } from '../../primitives/annotated-example/types';
 
