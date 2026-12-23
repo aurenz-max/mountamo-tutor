@@ -2125,6 +2125,8 @@ async def lumina_tutor_session(websocket: WebSocket):
                                     end_of_turn=False,
                                 ))
 
+                        if on_openai:
+                            session.note = ledger.write
                         if on_openai and voice_turns["held"]:
                             await session.hold_turns(True)
 
