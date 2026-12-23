@@ -102,12 +102,13 @@ it('the total said aloud and credited by the tutor completes the card once', asy
   expect(seam.submit).toHaveBeenCalledOnce();
 });
 
-it('nothing advances on a clock after a right answer', () => {
+it('the primitive never advances on its own clock after a right answer', () => {
   const data = session(2);
   const card = data.challenges[0];
   const h = mountWorkspace({ primitiveId: 'dot-cards', evalMode: 'quick_total', data });
   h.press('Flip the card');
   h.press(`Answer ${card.total}`);
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe(card.id);
 });

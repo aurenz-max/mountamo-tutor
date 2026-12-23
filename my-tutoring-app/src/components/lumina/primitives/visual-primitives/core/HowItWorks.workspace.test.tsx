@@ -382,7 +382,7 @@ it('pre-reader: the picture story (read aloud), then the picture order with no C
   h.press('Take back Car stops'); h.settle();
   expect(h.view.container.querySelector('[data-step-id="p0"]')).not.toBeNull();
   for (const c of [0, 1, 2]) h.press(cardText(item.steps, item as never, c));
-  h.settle(); await flush(); h.settle();
+  h.settle(1500); await flush();
   expect(last(h)).toMatchObject({ correct: true });
   h.dispatch('advance'); h.confirmVisible(); h.settle(); await flush(); h.settle();
   expect(h.state().status).toBe('completed');

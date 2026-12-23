@@ -135,10 +135,11 @@ it('the tutor is told what is drawn: the printed fact with its "?", the choices 
     timing: expect.stringContaining('No timer') });
 });
 
-it('nothing advances on a clock after a right answer', () => {
+it('the primitive never advances on its own clock after a right answer', () => {
   const h = mountWorkspace({ primitiveId: 'math-fact-fluency', evalMode: 'equation_solve',
     data: facts([CHALLENGES['equation-solve'], { ...CHALLENGES['equation-solve'], id: 'e2' }]) });
   perform(h, CHALLENGES['equation-solve'], false);
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe('e1');
 });
