@@ -108,7 +108,8 @@ light once; `gen-display/spinSource.ts` draws them at each turn.
   bevels, pieces and wheel teeth too small to see; copy that for other machines. No tablet has been tried.
 - Small things can stand around it and be truly hidden by it. Export `spin = { slots: { far: { at, size, turn } } }` from the file in
   `qa/drawings/spins/`: each slot keeps its place in the paint order. The kit's `Spin` puts another model there (`riders`), rings it (`marks`),
-  and says what was tapped (`onTap`) and how much of each shows at rest (`onRest`). `qa/canvas/specs/find-behind-digger` is the example.
+  and says what was tapped (`onTap`) and how much of each shows at rest (`onRest`). The `Spin` line of `SDK_REFERENCE` lists the
+  places. No lesson uses it now: the first one was hide and seek, which taught no curriculum skill, and was taken out (Chris, 2026-12-23).
 
 ## Living scenes
 
@@ -118,10 +119,6 @@ turns the models listed in `qa/drawings/living/farm/assets.mjs` into `public/liv
 those. After fixing an animal that is in the farm, remake it there too. `engine.js` draws any scene, `farm.js` is the farm (its
 land, layout, animals' day and camera), and `farm.html` is its page: Lumina's dev tools, Living Farm. Walls and fences an animal must walk
 round go in `farm.js`'s grid (`shut`). Look at every change by day, at night and in rain.
-
-A canvas uses a living scene through the kit's `Live3D`. `public/living-scenes/bedtime.js` is the farm for the canvas `bedtime-farm`: it
-puts named animals at named places, holds the camera on one corner, and tells the canvas where each animal is on the screen and whether a
-wall hides it. After changing it, `farm.js` or `engine.js`, run `node scripts/live-canvas.mjs bedtime` to pack it again.
 
 ## What to draw next
 

@@ -61,11 +61,11 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-pulls': 'drag-to-choice',
   // tap
   'pop-the-bubbles': 'tap', 'wake-the-puppy': 'tap', 'first-this-then-that': 'tap', 'find-my-friend': 'tap',
-  'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'bedtime-farm': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
+  'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
   'balloon-size': 'tap', 'bedtime-bear': 'tap', 'three-pigs-next': 'tap', 'start-the-book': 'tap', 'just-right': 'tap',
   'tell-the-tale': 'tap', 'who-said-that': 'tap', 'clap-the-word': 'tap', 'what-makes-it-jump': 'tap', 'robot-talk': 'tap',
   'word-steps': 'tap', 'same-sign': 'tap', 'letter-hunt': 'tap', 'is-it-writing': 'tap', 'all-gone': 'tap',
-  'quick-look': 'tap', 'digger-scoops': 'tap', 'find-behind-digger': 'tap', 'load-the-ship': 'tap', 'carrots-for-rabbit': 'tap', 'ducks-in-the-pond': 'tap',
+  'quick-look': 'tap', 'digger-scoops': 'tap', 'load-the-ship': 'tap', 'carrots-for-rabbit': 'tap', 'ducks-in-the-pond': 'tap',
   'number-doors': 'tap', 'frogs-under-the-log': 'tap', 'bear-board': 'tap', 'fill-five-seats': 'tap',
   'show-fingers': 'tap', 'birthday-candles': 'tap', 'shape-hunt': 'tap', 'block-ruler': 'tap', 'turn-the-tiles': 'tap',
   'crane-pull': 'tap', 'front-or-back': 'tap', 'which-truck': 'tap', 'five-senses': 'tap', 'how-does-bear-feel': 'tap',

@@ -59,30 +59,25 @@ vec3 lit(vec3 base, float metal, float gloss, float glow, vec3 n, vec3 p, float 
 const MESH_V = HEAD + SHARED + `
 layout(location=0) in vec4 aCol; layout(location=1) in vec4 aMat; layout(location=2) in vec3 aA; layout(location=3) in vec2 aAn; layout(location=4) in vec3 aB; layout(location=5) in vec2 aBn;
 layout(location=6) in vec3 aC; layout(location=7) in vec2 aCn; layout(location=8) in vec3 aD; layout(location=9) in vec2 aDn; layout(location=10) in vec4 iPos; layout(location=11) in vec3 iRot;
-uniform mat4 uVP; uniform float uScale; uniform vec3 uMix; uniform mat4 uNode[3]; uniform vec3 uQuilt; // a blanket: from and to along the back, how thick
-out vec3 vP, vN, vL; out vec4 vC; flat out vec4 vM; out float vG; flat out int vF; flat out float vS;
+uniform mat4 uVP; uniform float uScale; uniform vec3 uMix; uniform mat4 uNode[3];
+out vec3 vP, vN; out vec4 vC; flat out vec4 vM; out float vG; flat out int vF; flat out float vS;
 vec3 open3(vec2 e){ vec3 n = vec3(e, 1. - abs(e.x) - abs(e.y)); float t = max(-n.z, 0.); n.xy += mix(vec2(t), vec2(-t), step(0., n.xy)); return normalize(n); }
 void main(){
   vec3 p = mix(mix(aA, aB, uMix.x), mix(aC, aD, uMix.y), uMix.z) * uScale;
   vec3 n = normalize(mix(mix(open3(aAn), open3(aBn), uMix.x), mix(open3(aCn), open3(aDn), uMix.y), uMix.z));
   int flags = int(aMat.w * 255. + .5), node = flags & 15; if (node > 0) { p = (uNode[node] * vec4(p, 1.)).xyz; n = mat3(uNode[node]) * n; }
-  vL = p; if (uQuilt.z > 0.) p += n * uQuilt.z;
   float c = cos(iRot.x), s = sin(iRot.x); mat3 R = mat3(c, 0, -s, 0, 1, 0, s, 0, c); float g = iRot.y, cg = cos(g), sg = sin(g); mat3 T = mat3(cg, sg, 0, -sg, cg, 0, 0, 0, 1);
   float tall = p.y; p = R * (T * (p * iPos.w)) + iPos.xyz; n = R * (T * n);
   if ((flags & 64) > 0) { float q = uW.x * 1.7 + iRot.z * 6.; float gust = noise(p.xz * .013 - uW.x * .03).g; vec3 sway = vec3(sin(q + p.x * .6 + p.y * .4), sin(q * 1.7 + p.z * 1.9) * .35, cos(q * .8 + p.z * .5)); p += sway * uW.y * (.02 + .085 * gust) * min(1.4, tall * .4) + vec3(.16, 0, .05) * uW.y * gust * min(1.6, tall * .22); }
   vP = p; vN = n; vC = vec4(aCol.rgb * aCol.rgb, aCol.a); vM = aMat; vG = aMat.x; vF = flags; vS = iRot.z; gl_Position = uVP * vec4(p, 1.);
 }`;
 const MESH_F = HEAD + SHARED + LIGHT + `
-in vec3 vP, vN, vL; in vec4 vC; flat in vec4 vM; in float vG; flat in int vF; flat in float vS; uniform vec3 uQuilt; uniform vec4 uHow; // window light, highlight, fade, flame
+in vec3 vP, vN; in vec4 vC; flat in vec4 vM; in float vG; flat in int vF; flat in float vS; uniform vec4 uHow; // window light, highlight, fade, flame
 out vec4 o;
 void main(){
   vec3 n = normalize(vN), v = normalize(uEye - vP); if ((vF & 16) > 0 && dot(n, v) < 0.) n = -n;
   vec3 b = vC.rgb; float glow = vM.z * 2., gloss = vG;
   if ((vF & 64) > 0) { b *= .86 + .3 * fract(vS * 7.3); b.r *= .92 + .22 * fract(vS * 3.1); }
-  if (uQuilt.z > 0.) { // patchwork, with a pale hem
-    float hem = min(vL.x - uQuilt.x, uQuilt.y - vL.x) + .02 * sin(vL.z * 14. + vL.y * 9.); if (hem < 0.) discard; vec2 q = vec2(vL.x, abs(vL.z) + max(0., 1. - vL.y)) * 4.6, i = floor(q), f = abs(fract(q) - .5); float k = mod(i.x + 2. * i.y, 4.);
-    b = k < 1. ? vec3(.62, .1, .1) : k < 2. ? vec3(.85, .55, .1) : k < 3. ? vec3(.1, .25, .55) : vec3(.75, .72, .62); b *= 1. - .35 * smoothstep(.42, .5, max(f.x, f.y)); if (hem < .07) b = vec3(.8, .78, .7); gloss = .1; glow = .1;
-  }
   vec3 c = lit(b, vM.y, gloss, (vF & 128) > 0 ? .3 : glow, n, vP, vC.a, (vF & 64) > 0 ? .8 : 1.);
   if ((vF & 64) > 0) c += b * uKeyC * pow(max(0., dot(-v, uKey)), 3.) * .5 * vC.a * (1. - uN.y * .7); // sun through leaves
   if ((vF & 32) > 0) c += ((vF & 128) > 0 ? vec3(2.6, 1.5, .55) * uHow.w : vec3(1.5, .82, .32) * uHow.x * (.75 + .5 * noise(vP.xy * .3).r) + inBarn(vP) * (uSkyC * .8 + uKeyC * .15));
@@ -320,8 +315,7 @@ export class Stage {
     }
     if (small) for (const g of this.agents) { const m = this.M[g.mesh], r = m.r * g.scale, d = Math.hypot(g.x - w.eye[0], g.z - w.eye[2]); if (g.hidden || d > g.far || !seen([g.x, g.y + r * 0.5, g.z], r * 1.15)) continue; jobs.push({ m, l: lod ?? (d < (g.near ?? 9) * this.quality ? 0 : 1), n: 1, at: data.length, s: g, pose: g.pose }); data.push(g.x, g.y, g.z, g.scale, g.yaw, g.lean ?? 0, g.seed ?? 0.5); }
     gl.bindBuffer(gl.ARRAY_BUFFER, this.inst); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STREAM_DRAW);
-    for (const j of jobs) { gl.bindBuffer(gl.ARRAY_BUFFER, this.inst); this.attr(10, 4, gl.FLOAT, false, 28, j.at * 4, 1); this.attr(11, 3, gl.FLOAT, false, 28, j.at * 4 + 16, 1); if (u.uHow) gl.uniform4f(u.uHow, (j.s.window ?? 0) * w.lamp, j.s.glow ?? 0, 0, 0.25 + w.lamp * (0.92 + 0.08 * Math.sin(w.t * 9))); const nodes = j.s.nodes && (j.s.flatNodes ??= new Float32Array(48), j.s.nodes.forEach((q, i) => j.s.flatNodes.set(q, (i) * 16)), j.s.flatNodes); this.put(u, j.m, j.l, j.n, j.pose, nodes);
-      if (j.s.quilt && u.uHow) { gl.uniform3fv(u.uQuilt, j.s.quilt); this.put(u, j.m, j.l, j.n, j.pose, nodes); gl.uniform3f(u.uQuilt, 0, 0, 0); } }
+    for (const j of jobs) { gl.bindBuffer(gl.ARRAY_BUFFER, this.inst); this.attr(10, 4, gl.FLOAT, false, 28, j.at * 4, 1); this.attr(11, 3, gl.FLOAT, false, 28, j.at * 4 + 16, 1); if (u.uHow) gl.uniform4f(u.uHow, (j.s.window ?? 0) * w.lamp, j.s.glow ?? 0, 0, 0.25 + w.lamp * (0.92 + 0.08 * Math.sin(w.t * 9))); this.put(u, j.m, j.l, j.n, j.pose, j.s.nodes && (j.s.flatNodes ??= new Float32Array(48), j.s.nodes.forEach((q, i) => j.s.flatNodes.set(q, (i) * 16)), j.s.flatNodes)); }
     for (let i = 0; i < 12; i++) gl.vertexAttribDivisor(i, 0);
   }
   cast(i, w, center, wide) {
