@@ -1,0 +1,25 @@
+{
+ "id": "gem",
+ "words": [
+  "gem",
+  "gemstone",
+  "jewel"
+ ],
+ "emoji": [
+  "💎"
+ ],
+ "kind": "object",
+ "subject": "a shiny red gem with many flat sides",
+ "about": "A sparkling stone cut into flat sides.",
+ "shows": [
+  "shapes",
+  "rocks",
+  "letter G",
+  "short e"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is a sparkly stone in a crown",
+  "stand_in": "💎"
+ }
+}

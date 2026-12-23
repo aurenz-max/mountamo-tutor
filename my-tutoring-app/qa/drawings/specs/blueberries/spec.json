@@ -1,0 +1,24 @@
+{
+ "id": "blueberries",
+ "words": [
+  "blueberries",
+  "blueberry"
+ ],
+ "emoji": [
+  "🫐"
+ ],
+ "kind": "food",
+ "subject": "a small heap of blueberries with two leaves",
+ "about": "Small round blue fruit.",
+ "shows": [
+  "fruit",
+  "food",
+  "blue",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are small and round and grow on a bush",
+  "stand_in": "🫐"
+ }
+}

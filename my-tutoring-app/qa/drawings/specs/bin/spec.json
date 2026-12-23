@@ -1,0 +1,25 @@
+{
+ "id": "bin",
+ "words": [
+  "bin",
+  "recycling bin"
+ ],
+ "emoji": [
+  "🗑️"
+ ],
+ "kind": "object",
+ "subject": "a blue recycling bin with wheels",
+ "about": "You put rubbish or recycling in it.",
+ "shows": [
+  "recycling",
+  "community",
+  "letter B",
+  "short i",
+  "rhymes with pin"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you lift its lid and drop your rubbish in",
+  "stand_in": "🗑️"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "mail",
+ "words": [
+  "mail",
+  "letter",
+  "envelope"
+ ],
+ "emoji": [
+  "✉️"
+ ],
+ "kind": "object",
+ "subject": "a white envelope with a stamp and a red seal",
+ "about": "A note you send to someone far away.",
+ "shows": [
+  "community",
+  "post office",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it has a stamp and someone brings it to your house",
+  "stand_in": "✉️"
+ }
+}
