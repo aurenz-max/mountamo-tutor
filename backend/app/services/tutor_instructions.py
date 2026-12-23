@@ -216,12 +216,15 @@ def for_a_pause(state: Optional[Dict[str, Any]], pauses: int = 0) -> str:
     if not task.get("task") or task.get("phase") != "working" or workspace.get("progression") != "observer" or workspace.get("expectedAnswer"):
         return ""
     demand = task.get("demand") or {}
+    opener = PAUSE_OPENERS[pauses % len(PAUSE_OPENERS)]
+    # The screen worked out that part of the task is done (`restOfTask`, agentCanvasWorkspace.ts). The whole task is not quoted beside
+    # it: quoted, mini said "Open both curtains!" with one open, though the note asked for the part that was left.
+    if demand.get("restOfTask"):
+        return ("The child has stopped for a moment, with part of the task done. Say only this, with joy, and not the task: "
+                f"\"{opener} {demand['restOfTask']}\"")
     held = str(demand.get("lastHold") or "none")
-    done = demand.get("shownWork")
     return ("The child has stopped for a moment. Cheer them on with ONE short, happy line, then stop: "
-            f"\"{PAUSE_OPENERS[pauses % len(PAUSE_OPENERS)]}\", then the task in its own words: \"{task['task']}\" "
-            + (f"The screen now: {done}. If part of the task is already done there, do not say the whole task: send them to the part that is left, "
-               "such as \"Now the other shoe!\" " if done else "")
+            f"\"{opener}\", then the task in its own words: \"{task['task']}\" "
             + ("" if held.startswith("none") else f"Their last hold: {held}. If that was too long or too short, say to let go sooner or to hold on longer. ")
             + "Nothing else: no left, right, up or down, no new step, no other question, and not what they did or what you see.")
 

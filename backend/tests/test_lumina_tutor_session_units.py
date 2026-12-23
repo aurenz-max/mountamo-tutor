@@ -919,8 +919,8 @@ def test_each_pause_opens_differently():
     assert '"Keep going!"' in said[0] and '"You can do it!"' in said[1] and '"Let\'s go!"' in said[2]
 
 
-def test_a_half_done_task_sends_them_to_the_part_that_is_left():
-    said = _paused_state(shownWork="left curtain: open, right curtain: closed").attach(PAUSED)
-    assert "The screen now: left curtain: open, right curtain: closed." in said
-    assert "send them to the part that is left" in said
-    assert "The screen now" not in _paused_state().attach(PAUSED)
+def test_a_half_done_task_gets_the_rest_and_never_the_whole_task_beside_it():
+    said = _paused_state(restOfTask="Now the other one!").attach(PAUSED)
+    note = said[said.index("For your next reply:"):]
+    assert '"Keep going! Now the other one!"' in note
+    assert "Give Bear the cookie" not in note
