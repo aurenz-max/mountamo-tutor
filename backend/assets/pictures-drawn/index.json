@@ -3321,6 +3321,45 @@
    "named": "Bald eagle"
   },
   {
+   "id": "ear-drawing",
+   "words": [
+    "ear"
+   ],
+   "emoji": [
+    "👂"
+   ],
+   "subject": "an ear seen from the side",
+   "lesson": {
+    "category": "body",
+    "clue": "you hear with it",
+    "stand_in": "👂"
+   },
+   "about": "You hear with it.",
+   "kind": "object",
+   "shows": [
+    "body",
+    "five senses",
+    "letter E",
+    "rhymes with deer"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8e5cd735b2ff6576.svg",
+     "width": 553,
+     "height": 728
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ear"
+   },
+   "named": "Outer ear"
+  },
+  {
    "id": "egg-drawing",
    "words": [
     "egg"
@@ -3761,6 +3800,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/flashlight"
    },
    "named": "Flashlight"
+  },
+  {
+   "id": "foot-drawing",
+   "words": [
+    "foot",
+    "bare foot"
+   ],
+   "emoji": [
+    "🦶"
+   ],
+   "subject": "a bare foot with five toes",
+   "lesson": {
+    "category": "body",
+    "clue": "it has five toes and you stand on it",
+    "stand_in": "🦶"
+   },
+   "about": "You stand and walk on it.",
+   "kind": "object",
+   "shows": [
+    "body",
+    "letter F"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9d55efa0704e321a.svg",
+     "width": 751,
+     "height": 882
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/foot"
+   },
+   "named": "Human foot"
   },
   {
    "id": "fork-drawing",
@@ -4350,6 +4427,46 @@
     "spec": "my-tutoring-app/qa/drawings/specs/hammer"
    },
    "named": "Claw hammer"
+  },
+  {
+   "id": "hand-drawing",
+   "words": [
+    "hand"
+   ],
+   "emoji": [
+    "✋",
+    "🖐️"
+   ],
+   "subject": "an open hand with its palm showing",
+   "lesson": {
+    "category": "body",
+    "clue": "you use it to hold and pick up things",
+    "stand_in": "✋"
+   },
+   "about": "You have two of them, with five fingers each.",
+   "kind": "object",
+   "shows": [
+    "body",
+    "letter H",
+    "short a",
+    "rhymes with sand"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d40ce186ba2d3d10.svg",
+     "width": 710,
+     "height": 937
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hand"
+   },
+   "named": "Left hand"
   },
   {
    "id": "hat-drawing",
@@ -5333,6 +5450,44 @@
    "named": "Simple leaf"
   },
   {
+   "id": "leg-drawing",
+   "words": [
+    "leg"
+   ],
+   "emoji": [
+    "🦵"
+   ],
+   "subject": "a bare leg in red shorts",
+   "lesson": {
+    "category": "body",
+    "clue": "you have two of them, and they bend at the knee",
+    "stand_in": "🦵"
+   },
+   "about": "You have two of them to stand, walk and run.",
+   "kind": "object",
+   "shows": [
+    "body",
+    "letter L",
+    "short e"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d34229af6a1218e2.svg",
+     "width": 341,
+     "height": 940
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/leg"
+   },
+   "named": "Human leg"
+  },
+  {
    "id": "lemon-drawing",
    "words": [
     "lemon"
@@ -5414,6 +5569,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/lid"
    },
    "named": "Glass pot lid"
+  },
+  {
+   "id": "lip-drawing",
+   "words": [
+    "lip",
+    "lips"
+   ],
+   "emoji": [
+    "👄",
+    "🫦"
+   ],
+   "subject": "a pair of red lips",
+   "lesson": {
+    "category": "body",
+    "clue": "it is the soft red edge of your mouth",
+    "stand_in": "👄"
+   },
+   "about": "They are the soft edges of your mouth.",
+   "kind": "object",
+   "shows": [
+    "body",
+    "letter L",
+    "short i",
+    "rhymes with ship"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "19cfe927c8231fed.svg",
+     "width": 755,
+     "height": 309
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lip"
+   },
+   "named": "Human lips"
   },
   {
    "id": "lock-drawing",
@@ -6198,6 +6394,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/net"
    },
    "named": "Butterfly net"
+  },
+  {
+   "id": "nose-drawing",
+   "words": [
+    "nose"
+   ],
+   "emoji": [
+    "👃"
+   ],
+   "subject": "a nose with two nostrils",
+   "lesson": {
+    "category": "body",
+    "clue": "you smell with it",
+    "stand_in": "👃"
+   },
+   "about": "You smell and breathe with it.",
+   "kind": "object",
+   "shows": [
+    "body",
+    "five senses",
+    "letter N",
+    "rhymes with rose"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c9695239653033e4.svg",
+     "width": 426,
+     "height": 532
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/nose"
+   },
+   "named": "Human nose"
   },
   {
    "id": "nut-drawing",
@@ -10100,6 +10335,55 @@
     "spec": "my-tutoring-app/qa/drawings/specs/watermelon"
    },
    "named": "Watermelon slice"
+  },
+  {
+   "id": "wave-drawing",
+   "words": [
+    "wave",
+    "ocean wave"
+   ],
+   "emoji": [
+    "🌊"
+   ],
+   "two_meanings": true,
+   "subject": "a big blue sea wave curling over with white foam",
+   "lesson": {
+    "category": "nature",
+    "clue": "it is water that rises up and rolls onto the beach",
+    "stand_in": "🌊"
+   },
+   "about": "Water in the sea that rises up and rolls to the beach.",
+   "kind": "object",
+   "shows": [
+    "sea",
+    "beach",
+    "water",
+    "letter W",
+    "long a",
+    "rhymes with cave"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It rolls, and its foam splashes.",
+   "forms": {
+    "drawing": {
+     "file": "16da7d8ca09df7cd.svg",
+     "width": 1285,
+     "height": 690
+    },
+    "moving": {
+     "file": "3cfec6ea68bb2227.svg",
+     "width": 1287,
+     "height": 702
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wave"
+   },
+   "named": "Breaking wave"
   },
   {
    "id": "web-drawing",

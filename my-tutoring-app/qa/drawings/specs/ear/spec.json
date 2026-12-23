@@ -1,0 +1,23 @@
+{
+ "id": "ear",
+ "words": [
+  "ear"
+ ],
+ "emoji": [
+  "👂"
+ ],
+ "kind": "object",
+ "subject": "an ear seen from the side",
+ "about": "You hear with it.",
+ "shows": [
+  "body",
+  "five senses",
+  "letter E",
+  "rhymes with deer"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you hear with it",
+  "stand_in": "👂"
+ }
+}
