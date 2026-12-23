@@ -3,7 +3,7 @@
 /**
  * PipLab — audition surface for the Curator's character.
  *
- * Pip only appears inside a live lesson behind auth + an open Gemini session,
+ * Pip only appears inside a live lesson behind auth + an open AI session,
  * which makes "does the new listening pose read right?" an expensive question.
  * This is the same answer Sound Lab gives sounds: every mood side by side, a
  * size dial, and a mic level you can drive by hand OR with your actual voice —

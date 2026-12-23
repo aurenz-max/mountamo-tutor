@@ -15,7 +15,7 @@ export function transcriptTurns(messages: readonly TranscriptMessage[]): Transcr
     if (message.cue) continue;
     const last = turns[turns.length - 1];
     if (message.streamId !== undefined && last?.streamId === message.streamId && last.role === message.role) {
-      // Gemini sends transcript deltas, including its own spaces and word splits.
+      // The model sends transcript deltas, including its own spaces and word splits.
       last.content += message.content;
     } else {
       turns.push({ ...message });

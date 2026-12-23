@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { FeatureExhibitData } from '../service/feature-exhibit/gemini-feature-exhibit';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { FeatureExhibitData } from '../service/feature-exhibit/generate-feature-exhibit';
+import { generateConceptImage } from '../service/lessonApi';
 import {
   usePrimitiveEvaluation,
   type FeatureExhibitMetrics,

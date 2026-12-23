@@ -18,7 +18,7 @@ The first run did 50 subskills: 36 of 44 random ones broke down, 8 did not, and 
 run of 16, with this guide, had 14 break down; 5 needed changes in review.
 
 Results live in `my-tutoring-app/qa/subskill-parts/parts.json`. Nothing in the app reads it yet, and this skill never
-edits the curriculum. No step calls Gemini. Sonnet subagents use the session's own tokens: about 55,000 for each
+edits the curriculum. No step calls the model. Sonnet subagents use the session's own tokens: about 55,000 for each
 batch of 12, measured on the first run.
 
 ## 1. Choose what to break down

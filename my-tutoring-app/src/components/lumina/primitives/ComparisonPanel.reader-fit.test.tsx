@@ -34,7 +34,7 @@ vi.mock('../utils/SoundManager', () => ({
 }));
 
 // The comparison cards fetch AI images on mount — stub the network call.
-vi.mock('../service/geminiClient-api', () => ({
+vi.mock('../service/lessonApi', () => ({
   generateConceptImage: vi.fn(async () => null),
 }));
 

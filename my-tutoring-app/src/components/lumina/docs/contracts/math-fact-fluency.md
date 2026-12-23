@@ -1,7 +1,7 @@
 # Contract: math-fact-fluency
 
 - **Derived:** 2026-10-02 · evidence window: eval-reports 2026-03-17 / 06-27 / 06-29, tutor-reports 2026-09-26 / 09-28 (w1 + runtime payloads), oracle registry, git log through `670039ad`
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/MathFactFluency.tsx` · **Boss:** `mathFactFluency.card.ts` + `mathFactFluency.boss.ts` · **Workspace module:** `mathFactFluencyWorkspace.ts` · **Levers:** `mathFactFluencyLevers.ts` (`FLUENCY_LEVERS`) · **Generator:** `src/components/lumina/service/math/gemini-math-fact-fluency.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`id: 'math-fact-fluency'`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/MathFactFluency.tsx` · **Boss:** `mathFactFluency.card.ts` + `mathFactFluency.boss.ts` · **Workspace module:** `mathFactFluencyWorkspace.ts` · **Levers:** `mathFactFluencyLevers.ts` (`FLUENCY_LEVERS`) · **Generator:** `src/components/lumina/service/math/generate-math-fact-fluency.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`id: 'math-fact-fluency'`)
 - **Status:** ACTIVE (static derivation: no live census this run; refresh with `--census K` when the dev server is up)
 
 ## Consumers (blast radius)
@@ -30,7 +30,7 @@
 ### R3 — missing_number blank assigned in code · OBSERVED
 - **Property:** `missingNumberPosition()` picks the blank after operand reconciliation; easy/medium alternate count-on and start-unknown, hard is start-unknown.
 - **Demanded by:** K Math atlas `missing-difference-form`.
-- **Evidence:** `4341786a`. **Probe:** `gemini-math-fact-fluency.unknown-position.test.ts`.
+- **Evidence:** `4341786a`. **Probe:** `generate-math-fact-fluency.unknown-position.test.ts`.
 
 ### R4 — Answer keys are consistent · OBSERVED
 - **Property:** the answer appears exactly once in `options`; exactly one `equationOptions` entry and one `visualOptions` entry resolve to it; subtraction never goes negative.

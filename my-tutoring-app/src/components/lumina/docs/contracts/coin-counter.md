@@ -3,7 +3,7 @@
 - **Derived:** 2026-07-25 · evidence window: live census 2026-07-25 (`--census`), QA reports
   2026-04-04 → 2026-07-07, git log to `1c3e774`
 - **Component:** `primitives/visual-primitives/math/CoinCounter.tsx` ·
-  **Generator:** `service/math/gemini-coin-counter.ts` ·
+  **Generator:** `service/math/generate-coin-counter.ts` ·
   **Oracle:** `service/qa/oracles/coin-counter.ts` ·
   **Catalog:** `service/manifest/catalog/math.ts:3574`
 - **Status:** ACTIVE (C1 RESOLVED 2026-07-25 via eval-mode split + band gate)
@@ -41,7 +41,7 @@ treat "how many real attempts exist" as unknown, not zero.
 - **Property:** `correctTotal` equals Σ value(type)×count over `displayedCoins`; the generator
   never ships an LLM-authored total.
 - **Demanded by:** every count consumer; the oracle enforces it as `answer-key-desync`.
-- **Evidence:** `gemini-coin-counter.ts` `correctTotal: coinDefTotal(displayed)`; oracle
+- **Evidence:** `generate-coin-counter.ts` `correctTotal: coinDefTotal(displayed)`; oracle
   `sumCoinDefs`; `qa/eval-reports/coin-counter-2026-07-07.md`.
 - **Probe:** eval-test `count-like` + `count-mixed`, recompute every card. **Ran 2026-07-25 —
   18/18 cards across 3 runs, 0 desyncs.**

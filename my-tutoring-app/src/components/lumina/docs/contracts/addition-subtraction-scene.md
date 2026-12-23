@@ -1,7 +1,7 @@
 # Contract: addition-subtraction-scene
 
 - **Derived:** 2026-07-16 · evidence window: reader-fit 2026-07-13 (STIMULUS/ORIENT) + 2026-07-14 (1b typing/create-story) + Pulse walk 2026-07-16 (item 11), eval-reports 2026-03/06, topic-fidelity 2026-06-27, tutor-reports 2026-07-13, oracle registry, support-tier + structural-difficulty campaigns
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/AdditionSubtractionScene.tsx` · **Boss:** `additionSubtractionScene.card.ts` + `additionSubtractionScene.boss.ts` (spoken preset; levers `additionSubtractionSceneLevers.ts`) · **Generator:** `src/components/lumina/service/math/gemini-addition-subtraction-scene.ts` · **Catalog:** `service/manifest/catalog/math.ts:2850`
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/AdditionSubtractionScene.tsx` · **Boss:** `additionSubtractionScene.card.ts` + `additionSubtractionScene.boss.ts` (spoken preset; levers `additionSubtractionSceneLevers.ts`) · **Generator:** `src/components/lumina/service/math/generate-addition-subtraction-scene.ts` · **Catalog:** `service/manifest/catalog/math.ts:2850`
 - **Status:** ACTIVE (static derivation — no live census this run; refresh with `--census K` when the dev server is up)
 
 ## Consumers (blast radius)

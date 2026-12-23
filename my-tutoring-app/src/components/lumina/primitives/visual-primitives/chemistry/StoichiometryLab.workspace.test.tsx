@@ -32,7 +32,7 @@ import {
 } from './stoichiometryLabLevers';
 import { STOICH_MISSES } from './stoichiometryLab.card';
 import { stoichiometryLabBoss } from './stoichiometryLab.boss';
-import { eligibleReactions, reactionByTopic } from '../../../service/chemistry/gemini-stoichiometry-lab';
+import { eligibleReactions, reactionByTopic } from '../../../service/chemistry/generate-stoichiometry-lab';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });

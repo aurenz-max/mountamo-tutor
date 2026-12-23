@@ -1,7 +1,7 @@
 # Contract: function-sketch
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C20) for the workspace requirements only. A full `/primitive-contract function-sketch` derivation (consumers per skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/FunctionSketch.tsx` · **Workspace:** `functionSketchWorkspace.ts` · **Generator:** `service/math/gemini-function-sketch.ts` · **Oracle:** `service/qa/oracles/function-sketch.ts` · **Boss:** `primitives/visual-primitives/math/functionSketch.card.ts` + `functionSketch.boss.ts` (levers: `functionSketchLevers.ts`) · **Catalog:** `service/manifest/catalog/math.ts` (`function-sketch`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/FunctionSketch.tsx` · **Workspace:** `functionSketchWorkspace.ts` · **Generator:** `service/math/generate-function-sketch.ts` · **Oracle:** `service/qa/oracles/function-sketch.ts` · **Boss:** `primitives/visual-primitives/math/functionSketch.card.ts` + `functionSketch.boss.ts` (levers: `functionSketchLevers.ts`) · **Catalog:** `service/manifest/catalog/math.ts` (`function-sketch`)
 
 ## Requirements
 

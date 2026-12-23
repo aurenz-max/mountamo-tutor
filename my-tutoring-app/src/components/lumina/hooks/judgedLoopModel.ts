@@ -88,7 +88,7 @@ export interface JudgedLoopConfig {
    * no attempt to be retro-anchored to it instead of discarded.
    *
    * The safety net for the class of failure the 2026-07-26 sitting exposed: the
-   * client brackets a turn for Gemini and then declines to open an attempt for
+   * client brackets a turn for the model and then declines to open an attempt for
    * it, so a correct answer is heard, judged, affirmed — and dropped. Bounded by
    * time because the window's whole job is to distinguish "the tutor is judging
    * the thing the learner just said" from "the tutor said a sentinel
@@ -176,9 +176,9 @@ export interface LoopAttempt {
    * What the learner DID that the tutor is about to judge.
    *
    * 'voice'   — a closed local voice turn (DI-1, the founding anchor). The
-   *             learner spoke; Gemini heard the audio and judges it in-band.
+   *             learner spoke; the model heard the audio and judges it in-band.
    * 'gesture' — the learner committed a MANIPULATION (tiles placed, cards
-   *             sorted, a build finished). Gemini heard nothing, so the
+   *             sorted, a build finished). The model heard nothing, so the
    *             consumer's cue carries what was done and the tutor speaks the
    *             verdict; the sentinel scan binds it exactly as for voice.
    *
@@ -265,7 +265,7 @@ export type LoopEvent =
   | { type: 'disarm' }
   | { type: 'voice-close'; turn: VoiceTurnRecord }
   /** A sub-minimum voice turn. No attempt opens — but its activity brackets
-   *  already reached Gemini, so it is evidence the learner spoke. */
+   *  already reached the model, so it is evidence the learner spoke. */
   | { type: 'voice-blip'; turn: VoiceTurnRecord }
   /**
    * The learner COMMITTED a manipulation and the ask describing it has gone out
@@ -294,7 +294,7 @@ export type LoopEmission =
       text: string;
       /** Tutor audio-fall → transcript arrival (the lesson-pacing clock). */
       responseMs: number | null;
-      /** Local voice open → transcript arrival ("did Gemini hear me, how late"). */
+      /** Local voice open → transcript arrival ("did the model hear me, how late"). */
       commitLagMs: number;
     }
   | { kind: 'phantom-transcript'; text: string; at: number }
@@ -384,7 +384,7 @@ export type LoopEmission =
   | { kind: 'resync'; misses: number }
   | {
       /**
-       * The Live session was RESUMED — a transparent server-side Gemini resume
+       * The Live session was RESUMED — a transparent server-side the model resume
        * (GoAway / drop) or a warm client-socket reconnect; both end in the
        * server's `session_resumed` message, surfaced by the context as
        * `sessionResumeCount`. Produced by `useJudgedSpeechLoop`, never by the
@@ -497,7 +497,7 @@ export function reduceJudgedLoop(
 
     case 'voice-blip': {
       // Deliberately opens NO attempt — the turn was below the voice bar and
-      // may be noise. But activityEnd went to Gemini regardless, so if a verdict
+      // may be noise. But activityEnd went to the model regardless, so if a verdict
       // arrives with nothing anchored, this is what it was judging.
       if (!state.armed || state.attempt) return { state, emissions };
       return {
@@ -513,7 +513,7 @@ export function reduceJudgedLoop(
       if (!state.armed) return { state, emissions };
       const attempt = state.attempt;
       if (!attempt) {
-        // Gemini heard the learner and the loop has nothing to bind it to. Still
+        // The model heard the learner and the loop has nothing to bind it to. Still
         // reported as a phantom (it IS one), but kept as the strongest possible
         // retro-anchor: it carries the learner's actual words.
         emissions.push({ kind: 'phantom-transcript', text: event.text, at: event.at });
@@ -566,7 +566,7 @@ export function reduceJudgedLoop(
           const retro: LoopAttempt = {
             // Retro-anchoring only ever reconstructs SPEECH — a sub-minimum
             // blip or a transcript. A gesture leaves no unanchored trace
-            // (nothing reaches Gemini but the cue we sent ourselves).
+            // (nothing reaches the model but the cue we sent ourselves).
             source: 'voice',
             turn: signal.turn ?? {
               openedAt: signal.at, closedAt: signal.at, durationMs: 0, peak: 0, duringTutorAudio: false,

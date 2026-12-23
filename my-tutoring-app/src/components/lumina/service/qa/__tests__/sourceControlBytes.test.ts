@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
  *
  * On 2026-09-18 three shipped files were found carrying literal backspace bytes
  * (0x08) where their regexes were meant to read `\b`: `liveJourneySpec.ts` (the
- * counting-board worked-example judge), `gemini-length-lab.ts` (seven unit
+ * counting-board worked-example judge), `generate-length-lab.ts` (seven unit
  * regexes, so a "measure with your hands" objective drew a random unit) and the
  * analog-clock oracle's answer-leak check. Every one of those regexes was dead,
  * and none of them could be seen — an editor, `grep`, a code review and even

@@ -43,7 +43,7 @@ function Display({ params, lumina }) {
         <Art.Scene w={W} h={H} place="room" ground={198} wall="#c4b5fd">
         <g style={{ pointerEvents: 'none' }}>
           {[[170, L, 'left'], [510, R, 'right']].map(([x, b, k]) => <g key={k}>
-            <g id={'teddy-' + k}><ellipse cx={x} cy="212" rx="84" ry="12" fill="#000" opacity="0.25" /><text x={x} y="128" textAnchor="middle" dominantBaseline="central" fontSize="172">🧸</text></g>
+            <g id={'teddy-' + k}><ellipse cx={x} cy="212" rx="84" ry="12" fill="#000" opacity="0.25" /><Drawn x={x} y="128" textAnchor="middle" dominantBaseline="central" fontSize="172">🧸</Drawn></g>
             <ellipse cx={x} cy="298" rx="140" ry="64" fill="#000" opacity="0.18" filter={Art.filter.soft} /><ellipse cx={x} cy="290" rx="138" ry="64" fill="#ecfeff" /><ellipse cx={x} cy="290" rx="138" ry="64" fill={Art.fill.shade} opacity="0.5" /><ellipse cx={x} cy="290" rx="126" ry="56" fill="none" stroke="#22d3ee" strokeWidth="3" strokeDasharray="11 8" />
             <g transform={`translate(${x} 290)`}>{LIE[b.n].map((q, i) => block(b, i, q))}</g>
           </g>)}

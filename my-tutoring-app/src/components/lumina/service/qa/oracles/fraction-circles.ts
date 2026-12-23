@@ -60,7 +60,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  * easy/medium tiers) render numeric labels by design. A leak test would fire on
  * the intended visual/label exposure, worse than an honest gap. The scaffold
  * flags (showTotalPieces/showWorkingCount/showFractionLabels) are DISPLAY-ONLY and
- * never read by any checker (generator comment, gemini-fraction-circles.ts:146-148),
+ * never read by any checker (generator comment, generate-fraction-circles.ts:146-148),
  * so they cannot desync an answer and are not verified here. Leak/quality/tier
  * withdrawal stays with /eval-test.
  */
@@ -69,7 +69,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
 const KNOWN_TYPES = new Set(['touch_fraction', 'identify', 'build', 'compare', 'equivalent', 'build_equal']);
 
 // Intrinsic denominator ceiling when neither the harness nor the topic names one.
-// Mirrors the generator's GRADE_BAND_DENOMINATORS max (gemini-fraction-circles.ts:36-39).
+// Mirrors the generator's GRADE_BAND_DENOMINATORS max (generate-fraction-circles.ts:36-39).
 const INTRINSIC_BY_BAND: Record<string, number> = { 'K-2': 4, '3-5': 12 };
 const DEFAULT_INTRINSIC = 12;
 

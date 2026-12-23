@@ -1,15 +1,15 @@
-# When to run a live Gemini journey
+# When to run a live journey
 
-Every `run_*.py` journey here is a paid Gemini Live session, plus observer, reviewer and (without
+Every `run_*.py` journey here is a paid Live session, plus observer, reviewer and (without
 `--input`) generation calls. `--audio` costs most. On 2026-09-27 the harness account opened ~100 Live
 sessions in a day (~$35); about a dozen answered every question asked. This file decides how many a
 change needs. Skills point here instead of setting their own counts.
 
 **USER RULING 2026-10-17: agents never run a Live session or a tutor replay. The user runs them.** A
-`.claude/hooks/block-paid-gemini.py` PreToolUse hook blocks `run_*.py` and `tutor_replay.py` (except
+`.claude/hooks/block-paid-ai.py` PreToolUse hook blocks `run_*.py` and `tutor_replay.py` (except
 `--rescore`, which is free). An agent finishes the free tiers, then hands the user the exact command and the
 question it answers, and stops. Why: tutor replay was treated as free; on 10-10, 10-15 and 10-16 agents ran
-11-13K replay samples a day on gemini-3.8-flash (117 runs in two days) and the bill was ~$90-105 a day.
+11-13K replay samples a day on the text model (117 runs in two days) and the bill was ~$90-105 a day.
 Generation calls that produce content to run Lumina (`save_payload.py`, `/eval-test`, `/oracle-test`, probes)
 stay allowed.
 
@@ -22,7 +22,7 @@ Live sessions are kept for what only they show: tool-call narration, turn timing
 |---|---|---|
 | Does the screen do the right thing on a right or wrong answer (credit, retry, advance, nothing revealed)? | the dry journey `runtime/journeySweep.test.tsx` (J1-J8 on every saved payload) | free, ~20 s |
 | What does this wrong answer show, and which lever comes next? | the primitive's miss function and `nextLever`, `it.each` tables; catalog `misses` typed by `missLists<Union>` and checked by `catalog/misses.test.ts` | free |
-| Does the tutor say something useful, without the answer, the fix, protocol or an early narration? | **tutor replay** `tutor_replay.py`: the Live session's real instructions, tools and state notes to gemini-3.8-flash, 1 sample per moment by default, scored by `replay_checks.py`; `--observe` sends spoken replies to the real dialogue observer | **paid, user-run**: every request resends instructions, tools and history; a full-family gate at 5 samples is dollars, not cents |
+| Does the tutor say something useful, without the answer, the fix, protocol or an early narration? | **tutor replay** `tutor_replay.py`: the Live session's real instructions, tools and state notes to a text model (gpt-6-luna, not the Live tutor's own model), 1 sample per moment by default, scored by `replay_checks.py`; `--observe` sends spoken replies to the real dialogue observer | **paid, user-run**: every request resends instructions, tools and history; a full-family gate at 5 samples is dollars, not cents |
 | Timing, turn order, transport, real audio, what the tutor says about its own tool call | a Live run | paid |
 | Does the OpenAI tutor teach well: right, wrong and near answers, hints, the opening line, by age? | `openai_teaching_check.py` (`--rev` for a before and after, `--sound` to hear it); wording lives in `app/services/tutor_instructions.py` | paid, 1-3 cents a run, same $1 total |
 | Does the OpenAI tutor handle every boss mode: how the child answers, who judges, one at a time or a board? | `openai_boss_modes.py` (`--only` for one mode, `--dry` to read what is sent); one real activity a mode in `boss_modes.json` | paid, about 5 cents for all ten, same $1 total; `--dry` is free |

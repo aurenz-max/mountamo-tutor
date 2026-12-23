@@ -16,7 +16,7 @@
  * means the caller's pools run unchanged.
  */
 
-import { Type, Schema } from "@google/genai";
+import { Type, Schema } from "../aiProvider/aiTypes";
 import { resolveContextAxis, type AxisSpec } from "../contextAxis";
 import type { PedagogicalScope } from "../scopeContext";
 

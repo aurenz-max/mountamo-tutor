@@ -207,7 +207,7 @@ lumina/utils/
   editorial-layout.ts       -- Pretext wrapper: font loading, cached prepare(), resize debounce
 
 lumina/service/core/
-  gemini-deep-dive.ts       -- Orchestrator + parallel block generators
+  generate-deep-dive.ts       -- Orchestrator + parallel block generators
 
 lumina/components/
   DeepDiveTester.tsx         -- Dedicated tester with inspector UI
@@ -712,7 +712,7 @@ New blocks can be added without changing the orchestrator logic or the DeepDive 
 
 1. **Define interface** in `types.ts` (add to `BlockType` union + create data interface)
 2. **Write block component** in `blocks/` (~100-150 lines of React)
-3. **Add generator function** in `gemini-deep-dive.ts` (schema + Gemini call + validation)
+3. **Add generator function** in `generate-deep-dive.ts` (schema + Gemini call + validation)
 4. **Add to block router** in `generateBlock()` switch statement
 5. **Update orchestrator prompt** to describe the new block type
 6. **Export from `blocks/index.ts`** and **import in `DeepDive.tsx`** render switch

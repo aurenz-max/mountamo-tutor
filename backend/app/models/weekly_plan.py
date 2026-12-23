@@ -114,7 +114,7 @@ class WeeklyPlan(BaseModel):
     # Metadata
     generated_at: str = Field(..., description="Plan generation timestamp (ISO format)")
     last_updated_at: str = Field(..., description="Last update timestamp (ISO format)")
-    generation_model: str = Field(default="gemini-2.5-flash", description="LLM model used")
+    generation_model: str = Field(default="smart", description="LLM model used")
 
     # Parent interaction (Phase 3)
     parent_starred_activities: List[str] = Field(

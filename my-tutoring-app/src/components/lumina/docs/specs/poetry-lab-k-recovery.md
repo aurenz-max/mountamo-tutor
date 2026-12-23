@@ -35,7 +35,7 @@ Phonological rhyme identification delivered aurally. The student hears a nursery
 
 ### Content shape (generator)
 
-New `rhymeHuntSchema` + sub-generator branch in the existing dispatcher (`gemini-poetry-lab.ts`). One invocation = one mode; still no parallel orchestration.
+New `rhymeHuntSchema` + sub-generator branch in the existing dispatcher (`generate-poetry-lab.ts`). One invocation = one mode; still no parallel orchestration.
 
 ```
 rounds: 3-4 (mastery-over-demo: never a single instance)

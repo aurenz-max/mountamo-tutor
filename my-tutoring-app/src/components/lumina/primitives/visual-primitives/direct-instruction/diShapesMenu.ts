@@ -1,6 +1,6 @@
 /**
  * diShapesMenu — the code-owned shape menu, pure, so the generator and the runtime levers
- * (`diShapesLevers.ts`) read one table. Moved out of `gemini-di-shapes.ts` 2026-10-03.
+ * (`diShapesLevers.ts`) read one table. Moved out of `generate-di-shapes.ts` 2026-10-03.
  */
 import type { DiShapeName } from './diShapesScript';
 

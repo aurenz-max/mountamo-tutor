@@ -1,7 +1,7 @@
 # Contract: function-machine
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C17) for the workspace and open-build requirements only. A full `/primitive-contract function-machine` derivation (consumers per patterns/functions skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/FunctionMachine.tsx` · **Domain:** `functionMachineDomain.ts` (rule arithmetic, make_rule judge) · **Workspace:** `functionMachineWorkspace.ts` · **Generator:** `service/math/gemini-function-machine.ts` · **Oracle:** `service/qa/oracles/function-machine.ts` · **Boss:** `functionMachine.card.ts` + `functionMachine.boss.ts` · **Levers:** `functionMachineLevers.ts` (`MACHINE_LEVERS`) · **Catalog:** `service/manifest/catalog/math.ts` (`function-machine`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/FunctionMachine.tsx` · **Domain:** `functionMachineDomain.ts` (rule arithmetic, make_rule judge) · **Workspace:** `functionMachineWorkspace.ts` · **Generator:** `service/math/generate-function-machine.ts` · **Oracle:** `service/qa/oracles/function-machine.ts` · **Boss:** `functionMachine.card.ts` + `functionMachine.boss.ts` · **Levers:** `functionMachineLevers.ts` (`MACHINE_LEVERS`) · **Catalog:** `service/manifest/catalog/math.ts` (`function-machine`)
 
 ## Requirements
 

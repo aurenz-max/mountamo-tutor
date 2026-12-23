@@ -1,9 +1,9 @@
 /**
- * The canvas style guide (USER 2026-11-14): one written look for every canvas, whoever writes it. Gemini reads
+ * The canvas style guide (USER 2026-11-14): one written look for every canvas, whoever writes it. The model reads
  * CANVAS_STYLE, CANVAS_MANIPULATIVES and CANVAS_EXAMPLE in its prompt (`canvasAuthor.ts`); Claude Code reads this file through
  * `/canvas-primitive`; `scripts/canvas-check.mjs` and the author's play result report `styleNotes` for both.
  *
- * Before this, the prompt said only "dark page, light text, 720px, 44px targets", and Gemini runs differed from each
+ * Before this, the prompt said only "dark page, light text, 720px, 44px targets", and AI runs differed from each
  * other and from the canvases Claude wrote (which copied an existing spec): instruction captions that said what to make, tip lines, kit
  * buttons and readouts under the picture, and a new colour set and gradients on each run.
  */
@@ -31,7 +31,7 @@ All Lumina canvases share one look, so a child moving between them sees one worl
 - A place where something can go is a dashed outline (${CANVAS_COLORS.line}, strokeDasharray "6 5"), empty until the child fills it.
 - Words: ${CANVAS_COLORS.text} for what the child must read, ${CANVAS_COLORS.textSoft} for labels, ${CANVAS_COLORS.textMuted} for small marks. Labels 14px or more, never under 12px.
 - Accents for the child's own work (a path walked, a wire, a mark placed): cyan ${CANVAS_COLORS.cyan}, amber ${CANVAS_COLORS.amber}, emerald ${CANVAS_COLORS.emerald}, pink ${CANVAS_COLORS.pink}, indigo ${CANVAS_COLORS.indigo}, rose ${CANVAS_COLORS.rose}. Things in the world keep their natural colours (wood brown, water blue, grass green).
-- Objects are emoji at 30px or more, or simple flat shapes. Use a gradient only for a material that needs it (glass, metal, a glow) and keep them few.
+- Objects are emoji at 30px or more, or simple flat shapes. Put each emoji in the kit's Drawn instead of an svg <text>: it shows Lumina's own drawing of that thing when every emoji on the canvas has one. Give a drawn animal 44px or more. Keep a face emoji (a bear's face) out of Drawn when it plays a character; use the kit's Buddy. Use a gradient only for a material that needs it (glass, metal, a glow) and keep them few.
 - Build worlds are the exception (USER 2026-11-29): when the child builds or runs a machine, vehicle or place (a train, a crane, an engine, a harbour), draw it with depth and detail so it feels state of the art, still in SVG. Give every solid body a front face plus a lighter top face offset up and to the right (the same offset for the whole picture), shade faces and cylinders with one shared overlay gradient over the flat colour (light at the top, dark at the bottom; a highlight band on a cylinder), and add the parts a child who loves the machine knows are there: bogies with springs and axle boxes, spoked or disc wheels with a rim highlight, handrails, ladders, rivets and panel lines, headlights with a glow, exhaust that drifts. Put a soft shadow under everything that stands on the ground and build the scene in layers (sky, far hills in haze, near ground, track bed with ties and two-tone rails). Define the shared gradients and filters once in <defs>. Detail never carries the answer: a right and a wrong build are drawn with the same care.
 - Panel title: a short name for the world ("Circuit Workshop"). Panel caption: one line on how to work the controls ("Tap a sound to hear it. Drag it into a box."), never what to make or how to solve it: the lesson shows the ask above the canvas. No other instruction text, no "Tip:" lines.
 - No row of buttons under the picture, no Reset or Clear (the lesson has Start over), and no live readout of the quantity the goal checks. A Test or Launch button inside the picture is welcome when the world must run before the child sees the result.

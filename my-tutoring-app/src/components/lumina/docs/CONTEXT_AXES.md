@@ -22,7 +22,7 @@ When the manifest routes a different skill to the primitive, the pool overrides 
 
 | Primitive | Fixed in code | What the lesson asked for |
 |---|---|---|
-| bar-model `compare_two_graphs` | labels Morning / Afternoon (`gemini-bar-model.ts` `generateGraphExplanation`) | two places or two months |
+| bar-model `compare_two_graphs` | labels Morning / Afternoon (`generate-bar-model.ts` `generateGraphExplanation`) | two places or two months |
 | bar-model all K modes | random counts; `K_SETTINGS` pulls to toys and playgrounds | weather counts with a real pattern (snow in January) |
 | spatial-scene | ten fixed emoji on a random `SCENARIO_THEMES` pick | objects that belong to the lesson's scene |
 | story-bridge `venn_place` | two 5-sentence stories, three characters | features of two named celebrations, two children's lives |

@@ -8,7 +8,7 @@
  *   node scripts/spoken-miss-probe.mjs --requests <sweep requests.json> [--items 2] [--runs 2] [out.json]   # every wired family
  *
  * Needs TYPESAFE_API_KEY in .env.local; no dev server (the kind runs in-process through vite's module runner,
- * the same loader vitest uses), no Gemini call. Items, tasks and expected answers come from the saved W1 payloads
+ * the same loader vitest uses), no AI call. Items, tasks and expected answers come from the saved W1 payloads
  * and the families' own domain functions; wrong answers from their harness `plainWrong`/`signatureWrong` and the
  * liveJourneySpec wrong input, plus transcripts seen on saved Live audio runs and constructed noisy forms.
  *
@@ -217,7 +217,7 @@ function requestCases() {
 }
 
 // ── Real Live input transcripts (handoff 27, RP-2 pilot) ─────────────────────
-// `--transcripts <file>`: what Gemini Live's input ASR wrote on saved runs, labelled by what the item expected
+// `--transcripts <file>`: what Live voice's input ASR wrote on saved runs, labelled by what the item expected
 // (qa/tutor-reports/spoken-miss/rp2-*). Each distinct (item, transcript, label) runs once per rep, weighted by how often
 // it occurred. Gold is a class, not an id: a right answer, a non-answer or an answer to the tutor's sub-question must
 // name nothing; a wrong answer should name a miss (which one is reported, not gated).

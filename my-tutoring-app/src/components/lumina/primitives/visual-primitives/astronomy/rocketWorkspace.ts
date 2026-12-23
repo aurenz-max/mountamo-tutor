@@ -3,7 +3,7 @@
  * 10-15 ruling).
  *
  * The old builder was a sandbox: a live green/red Thrust/Weight panel and a "(TWR: 0.85)" failure line stated the
- * lift-off answer, two failed launches went unscored and a third-launch success scored 100, and Gemini's parts and target
+ * lift-off answer, two failed launches went unscored and a third-launch success scored 100, and the model's parts and target
  * altitude were never checked for reachability. The rebuild keeps the subject (a rocket is parts with weight, engines
  * push, fuel burns, empty tanks can be dropped) and turns it into four predictions. Every item and key is built by code
  * from one toy flight model (`flightOf`): weight is counted in blocks and push in arrows, a rocket lifts off only when its

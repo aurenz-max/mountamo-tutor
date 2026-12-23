@@ -501,7 +501,7 @@ function routeBlock(b: ScoredBlock, reason: string | null, note: string, reactio
     case 'symbols-first':
       return { layer: 'SELECTION', executor: `/add-affordances ${cid} (representation) + curator legend`, queue: LESSON_BENCH_QUEUE, why: 'the curator opened on notation; the tag tells it where the block sits on the ladder' };
     case 'needs-earlier':
-      return { layer: 'SELECTION', executor: '/topic-trace — curator brief objective order (gemini-manifest.ts)', queue: LESSON_BENCH_QUEUE, why: 'objective order is decided in the brief, not the block' };
+      return { layer: 'SELECTION', executor: '/topic-trace — curator brief objective order (generate-manifest.ts)', queue: LESSON_BENCH_QUEUE, why: 'objective order is decided in the brief, not the block' };
     case 'answer-shown':
       return { layer: 'CONTENT', executor: `/eval-fix ${cid}`, queue: LESSON_BENCH_QUEUE, why: 'a leak in generated data or default state' };
     case 'too-few-problems':

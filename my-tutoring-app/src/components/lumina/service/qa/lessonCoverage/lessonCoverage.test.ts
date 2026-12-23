@@ -6,13 +6,13 @@
  * the code-side rules hold whatever the model says (uncited credit withheld,
  * unassessed = CRITICAL, unknown ids discarded), failures never throw, the
  * kill switch works, and a row lands in evals.jsonl. The judge's own
- * calibration is `lessonCoverage.live.test.ts` (LIVE_GEMINI=1).
+ * calibration is `lessonCoverage.live.test.ts` (LIVE_AI=1).
  */
 import { mkdtempSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ai } from '../../geminiClient';
+import { ai } from '../../aiClient';
 import { exhibitFromPackage, parseLessonPackage } from '../lessonBench/lessonPackage';
 import { buildLessonDigest, renderDigest } from './digest';
 import { assembleEval, buildCoveragePrompt, evaluateLessonCoverage, normalizeObjective, normalizeVerdict } from './evaluateLessonCoverage';
@@ -22,7 +22,7 @@ import { runLessonCoverageShadowEval } from './shadow';
 import { coverageToLessonBenchSignals } from './toLessonBench';
 import type { LessonCoverageEval } from './types';
 
-vi.mock('../../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+vi.mock('../../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 const generateContent = vi.mocked(ai.models.generateContent);
 
 const respond = (verdict: unknown) => generateContent.mockResolvedValueOnce({ text: JSON.stringify(verdict) } as never);
@@ -204,7 +204,7 @@ describe('the five cases, model mocked with valid citations', () => {
     expect(ev.overallObjectiveCoverage).toBe(1);
     expect(generateContent).toHaveBeenCalledTimes(1);
     const call = generateContent.mock.calls[0][0] as { model: string; config: { responseSchema?: unknown } };
-    expect(call.model).toBe('gemini-flash-latest');
+    expect(call.model).toBe('smart');
     expect(call.config.responseSchema).toBeDefined();
   });
 

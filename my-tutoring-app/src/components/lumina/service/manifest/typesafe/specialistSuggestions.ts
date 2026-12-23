@@ -5,7 +5,7 @@ import 'server-only';
  * point for TypeSafe in manifest generation, and the failsafe around it.
  *
  * WHAT IT ADDS. Per objective, TypeSafe's top-fit specialists, rendered by
- * gemini-manifest.ts as a SPECIALIST SUGGESTIONS block the curator may take or
+ * generate-manifest.ts as a SPECIALIST SUGGESTIONS block the curator may take or
  * ignore. Measured 2026-09-15 (qa/typesafe/suggest-ab-*.md): the strict preset
  * is safe (no low-fit candidate displaced a right tool; the curator rejected
  * verb-mismatched candidates), lifts the chance the curator picks a shown
@@ -28,7 +28,7 @@ import 'server-only';
 
 import { POLICY_SCAFFOLD_IDS, selectPrimitives, suggestSpecialists, type PhaseRole } from './selectPrimitives';
 import { typesafeConfigured } from './typesafeClient';
-import type { SpecialistSuggestion } from '../gemini-manifest';
+import type { SpecialistSuggestion } from '../generate-manifest';
 
 export type SuggestionArm = 'strict' | 'loose';
 

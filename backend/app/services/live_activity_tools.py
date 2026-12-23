@@ -11,7 +11,7 @@ import asyncio
 import json
 import re
 import uuid
-from google.genai import types
+from . import ai_types as types
 # Only session/ownership protocol belongs here. Activity content, modes and
 # guidance are supplied by the host's registered adapters.
 SANDBOX_INSTRUCTION = """
@@ -439,7 +439,7 @@ class LiveActivityTools:
             self.active = None
 
     async def reset(self):
-        # A new Gemini connection must never receive an old connection's results.
+        # A new AI connection must never receive an old connection's results.
         self.stop_timer()
         self.command = None
         if self.command_timer:

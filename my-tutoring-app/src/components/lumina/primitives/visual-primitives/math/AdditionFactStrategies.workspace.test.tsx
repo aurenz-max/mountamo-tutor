@@ -149,10 +149,11 @@ it('the worked example sits beside the first fact only, and its total never reac
   expect(h.state().task!.demand).not.toHaveProperty('example');
 });
 
-it('nothing advances on a clock after a right answer', () => {
+it('the primitive never advances on its own clock after a right answer', () => {
   const data = session('plus_one', [[1, 7], [4, 1]]);
   const h = mountWorkspace({ primitiveId: 'addition-fact-strategies', evalMode: 'plus_one', data });
   perform(h, data, false);
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe('afs-1');
 });

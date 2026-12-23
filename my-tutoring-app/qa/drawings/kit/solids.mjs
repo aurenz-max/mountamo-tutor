@@ -57,6 +57,8 @@ function inset(p, d) {
 const PLACE = { z: (u, v, w) => [u, v, w], y: (u, v, w) => [u, w, -v], x: (u, v, w) => [w, v, -u] };
 
 export class Model {
+  /** Bevels narrower than this are left off: a thing a child can spin (spin.mjs) is redrawn all the time, and they would not show. */
+  static fine = 0;
   constructor() { this.solids = []; this.stack = [new THREE.Matrix4()]; this.name = 'body'; }
   part(name, fn) { const was = this.name; this.name = name; fn(); this.name = was; }
   move(matrix, fn) { this.stack.push(this.stack.at(-1).clone().multiply(matrix)); fn(); this.stack.pop(); }
@@ -70,7 +72,7 @@ export class Model {
   ext({ pts, holes = [], axis = 'z', from, to, bevel = 0, mat, crease = 28, ...more }) {
     const place = (p, w) => this.point(PLACE[axis](p[0], p[1], w)), faces = [];
     const outer = ccw(pts), inner = holes.map(h => ccw(h).reverse());
-    const b = Math.min(bevel, Math.abs(to - from) * 0.45);
+    const b = bevel < Model.fine ? 0 : Math.min(bevel, Math.abs(to - from) * 0.45);
     const rings = [outer, ...inner], shrunk = b ? rings.map(r => inset(r, b)) : rings;
     faces.push({ kind: 'cap', p: shrunk[0].map(q => place(q, to)), holes: shrunk.slice(1).map(h => h.map(q => place(q, to))), n: this.dir(PLACE[axis](0, 0, 1)) });
     faces.push({ kind: 'cap', p: shrunk[0].map(q => place(q, from)).reverse(), holes: shrunk.slice(1).map(h => h.map(q => place(q, from)).reverse()), n: this.dir(PLACE[axis](0, 0, -1)) });

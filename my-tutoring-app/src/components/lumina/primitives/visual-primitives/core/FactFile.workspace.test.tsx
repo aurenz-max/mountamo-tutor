@@ -8,7 +8,7 @@ vi.mock('@/contexts/LuminaAIContext', async () => (await import('@/components/lu
 vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).voiceTurnsSeam(original as any));
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
-vi.mock('@/components/lumina/service/geminiClient', () => ({ ai: {} }));
+vi.mock('@/components/lumina/service/aiClient', () => ({ ai: {} }));
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup } from '@testing-library/react';
@@ -17,7 +17,7 @@ import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { getComponentById } from '../../../service/manifest/catalog';
-import { pickSelfChecks, checkDefect } from '../../../service/core/gemini-fact-file';
+import { pickSelfChecks, checkDefect } from '../../../service/core/generate-fact-file';
 import type { FactFileCheck, FactFileData } from './FactFile';
 import { SECTION_LABEL, factFileHarnessAnswers, factFileMiss, factFileSpokenMisses, fileTabs, fileText, workspaceScene }
   from './factFileWorkspace';
@@ -234,11 +234,12 @@ describe('misses', () => {
   });
 });
 
-it('a right tap shows the explanation and waits for the observer; the next check opens blank', () => {
+it('a right tap shows the explanation and the primitive stays on it; the next check opens blank', () => {
   const d = data([CHECKS.recall, { ...CHECKS.apply, id: 'a2' }]);
   const h = mount('recall', d);
   perform(h, d, 'correct');
   expect(html(h)).toMatch(/Because of Mauna Kea reasons/);
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe('r1');
   h.dispatch('advance'); h.confirmVisible();

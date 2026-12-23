@@ -2,12 +2,12 @@
 Curriculum Mapping Service
 
 Resolves Lumina lesson context (topic, intent, grade level) to curriculum
-skill/subskill IDs using Gemini AI. Handles the case where generic primitives
+skill/subskill IDs using AI. Handles the case where generic primitives
 (e.g. compare-contrast) are used to test specific curriculum skills
 (e.g. rhyming → phonological awareness).
 
 Results are cached in-memory so each unique topic+intent combination only
-triggers one Gemini call.
+triggers one AI call.
 """
 
 import json
@@ -16,7 +16,7 @@ from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional
 
 from app.services.curriculum_service import CurriculumService
-from app.services.gemini_generate import GeminiGenerateService
+from app.services.ai_generate import AIGenerateService
 
 logger = logging.getLogger(__name__)
 
@@ -30,10 +30,10 @@ class CurriculumMapping:
     subskill_id: str
     subskill_description: str
     confidence: float  # 0.0–1.0
-    resolved_by: str   # "cache", "gemini", "fallback", "retrieval"
+    resolved_by: str   # "cache", "model", "fallback", "retrieval"
     # Parent curriculum UNIT (the level above skill: Subject > Unit > Skill > Subskill).
     # Populated by the retrieval path; the generation/fallback paths leave it blank
-    # (Gemini only returns skill/subskill), so treat empty as "unit unknown".
+    # (the model only returns skill/subskill), so treat empty as "unit unknown".
     unit_id: str = ""
     unit_title: str = ""
 
@@ -41,7 +41,7 @@ class CurriculumMapping:
         return asdict(self)
 
 
-# Minimum confidence to accept a Gemini mapping
+# Minimum confidence to accept an AI mapping
 _CONFIDENCE_THRESHOLD = 0.3
 
 
@@ -51,10 +51,10 @@ class CurriculumMappingService:
     def __init__(
         self,
         curriculum_service: CurriculumService,
-        gemini_service: GeminiGenerateService,
+        ai_service: AIGenerateService,
     ):
         self.curriculum_service = curriculum_service
-        self.gemini_service = gemini_service
+        self.ai_service = ai_service
         # In-memory cache: normalised key → CurriculumMapping
         self._cache: Dict[str, CurriculumMapping] = {}
         # Scoped embedding retrieval (the QA §8 root-cause fix). Lazily imported to
@@ -81,7 +81,7 @@ class CurriculumMappingService:
 
         1. Check in-memory cache.
         2. On miss, load curriculum hierarchy from BigQuery.
-        3. Ask Gemini to match topic+intent against the hierarchy.
+        3. Ask the model to match topic+intent against the hierarchy.
         4. Cache and return.
 
         Returns a CurriculumMapping. If confidence < threshold the caller
@@ -128,9 +128,9 @@ class CurriculumMappingService:
             logger.warning("[CURRICULUM_MAPPING] Empty curriculum — falling back")
             return self._fallback(primitive_type)
 
-        # 3. Ask Gemini
+        # 3. Ask the model
         try:
-            mapping = await self._resolve_with_gemini(
+            mapping = await self._resolve_with_ai(
                 topic=topic,
                 component_intent=component_intent,
                 grade_level=grade_level,
@@ -138,13 +138,13 @@ class CurriculumMappingService:
                 curriculum_summary=curriculum_summary,
             )
         except Exception as e:
-            logger.warning(f"[CURRICULUM_MAPPING] Gemini resolution failed: {e}")
+            logger.warning(f"[CURRICULUM_MAPPING] the model resolution failed: {e}")
             return self._fallback(primitive_type)
 
         # 4. Cache and return
         self._cache[cache_key] = mapping
         logger.info(
-            f"[CURRICULUM_MAPPING] Resolved via Gemini: "
+            f"[CURRICULUM_MAPPING] Resolved via the model: "
             f"{mapping.subject}/{mapping.skill_id}/{mapping.subskill_id} "
             f"(confidence={mapping.confidence:.2f})"
         )
@@ -286,7 +286,7 @@ class CurriculumMappingService:
         return f"{topic.strip().lower()}|{intent.strip().lower()}|{grade.strip().lower()}"
 
     async def _build_curriculum_summary(self, subjects: List[str]) -> str:
-        """Build a compact JSON summary of the curriculum hierarchy for the Gemini prompt."""
+        """Build a compact JSON summary of the curriculum hierarchy for the AI prompt."""
         summary = []
         for subject in subjects:
             try:
@@ -310,7 +310,7 @@ class CurriculumMappingService:
                 logger.warning(f"[CURRICULUM_MAPPING] Skipping subject {subject}: {e}")
         return json.dumps(summary, indent=None)
 
-    async def _resolve_with_gemini(
+    async def _resolve_with_ai(
         self,
         topic: str,
         component_intent: str,
@@ -318,7 +318,7 @@ class CurriculumMappingService:
         primitive_type: str,
         curriculum_summary: str,
     ) -> CurriculumMapping:
-        """Call Gemini to match lesson context against the curriculum."""
+        """Call the model to match lesson context against the curriculum."""
         prompt = f"""You are a curriculum alignment assistant. Given a lesson context and a curriculum hierarchy, find the single best matching curriculum subskill.
 
 LESSON CONTEXT:
@@ -345,12 +345,12 @@ Rules:
 - The primitive type is generic (e.g. "compare-contrast" can test many skills). Focus on the topic and intent to determine the actual curriculum skill being assessed.
 - Return ONLY valid JSON, no explanation."""
 
-        raw = await self.gemini_service.generate_response(prompt, clean_json=True)
+        raw = await self.ai_service.generate_response(prompt, clean_json=True)
 
         try:
             data = json.loads(raw)
         except json.JSONDecodeError:
-            logger.error(f"[CURRICULUM_MAPPING] Failed to parse Gemini response: {raw[:200]}")
+            logger.error(f"[CURRICULUM_MAPPING] Failed to parse AI response: {raw[:200]}")
             return self._fallback(primitive_type)
 
         return CurriculumMapping(
@@ -360,7 +360,7 @@ Rules:
             subskill_id=data.get("subskill_id", f"{primitive_type}_subskill"),
             subskill_description=data.get("subskill_description", ""),
             confidence=float(data.get("confidence", 0.0)),
-            resolved_by="gemini",
+            resolved_by="model",
         )
 
     @staticmethod

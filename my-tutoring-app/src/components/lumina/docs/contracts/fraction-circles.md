@@ -1,7 +1,7 @@
 # Contract: fraction-circles
 
 - **Derived:** 2026-09-27 · evidence window: 2026-03-17 to 2026-09-27 (eval reports, misconception, fraction-touch, workspace rollout, lever brief); census 2026-09-27 (8 objectives, manifestOnly)
-- **Component:** `primitives/visual-primitives/math/FractionCircles.tsx` · **Generator:** `service/math/gemini-fraction-circles.ts` · **Boss:** `primitives/visual-primitives/math/fractionCircles.card.ts` + `fractionCircles.boss.ts` (levers `fractionCirclesLevers.ts`, scene `fractionCirclesWorkspace.ts`) · **Catalog:** `service/manifest/catalog/math.ts:373`
+- **Component:** `primitives/visual-primitives/math/FractionCircles.tsx` · **Generator:** `service/math/generate-fraction-circles.ts` · **Boss:** `primitives/visual-primitives/math/fractionCircles.card.ts` + `fractionCircles.boss.ts` (levers `fractionCirclesLevers.ts`, scene `fractionCirclesWorkspace.ts`) · **Catalog:** `service/manifest/catalog/math.ts:373`
 - **Status:** ACTIVE (no open conflict)
 
 ## Consumers (blast radius)
@@ -24,8 +24,8 @@ Authored curriculum map (channel 3): no fraction-circles subskills (2026-09-27).
 ### R1 — Denominators fit the grade band · OBSERVED
 - **Property:** K-2 draws denominators from {2,3,4}; 3-5 from {2,3,4,5,6,8,10,12}. The band comes from the canonical grade (G1/G2 → K-2), never from prose. The first item is not always 1/2.
 - **Demanded by:** G1, G2 consumers; every band.
-- **Evidence:** FC-1 `qa/eval-reports/fraction-circles-2026-06-18.md:19-48`; `qa/reader-fit/14m-sweep-2026-08-04.md:27,41-43`; `gemini-fraction-circles.grade-band.test.ts`.
-- **Probe:** `npm test -- src/components/lumina/service/math/gemini-fraction-circles.grade-band`; oracle `service/qa/oracles/fraction-circles.ts` (scope ceiling) via `/oracle-test fraction-circles`.
+- **Evidence:** FC-1 `qa/eval-reports/fraction-circles-2026-06-18.md:19-48`; `qa/reader-fit/14m-sweep-2026-08-04.md:27,41-43`; `generate-fraction-circles.grade-band.test.ts`.
+- **Probe:** `npm test -- src/components/lumina/service/math/generate-fraction-circles.grade-band`; oracle `service/qa/oracles/fraction-circles.ts` (scope ceiling) via `/oracle-test fraction-circles`.
 
 ### R2 — A named fraction family is honoured · OBSERVED
 - **Property:** a topic or intent naming a family ("tenths and twelfths", "halves and thirds") draws denominators from that family.

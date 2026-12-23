@@ -10,7 +10,7 @@ description: >-
 
 # Oracle Test — Deterministic Content-Contract QA
 
-Give a primitive a machine-checkable guarantee that its generated content honors its own answer contract — then run that check N times against real Gemini generations for a pass/fail signal that is free, repeatable, and CI-able. This is the harness that lets QA scale past a human clicking through lessons: the four recurring bug classes it catches all shipped to students during June 2026 and were caught by hand.
+Give a primitive a machine-checkable guarantee that its generated content honors its own answer contract — then run that check N times against real AI generations for a pass/fail signal that is free, repeatable, and CI-able. This is the harness that lets QA scale past a human clicking through lessons: the four recurring bug classes it catches all shipped to students during June 2026 and were caught by hand.
 
 | Check class | The bug it makes unshippable |
 |---|---|
@@ -41,7 +41,7 @@ GET /api/lumina/oracle-test?componentId=X&evalMode=Y → run it
     &includeData=1    attach fullData of the first violating run
 ```
 
-HTTP status IS the signal: **200** all runs clean · **422** violations or generation failures (body has `violationsByCheck`, `runResults`, `flakinessRate`) · **400** no oracle registered. `flakinessRate` counts generations that crashed outright (e.g. Gemini emitting unterminated JSON) — a real student-facing failure mode, tracked per run.
+HTTP status IS the signal: **200** all runs clean · **422** violations or generation failures (body has `violationsByCheck`, `runResults`, `flakinessRate`) · **400** no oracle registered. `flakinessRate` counts generations that crashed outright (e.g. The model emitting unterminated JSON) — a real student-facing failure mode, tracked per run.
 
 ## Workflow
 
@@ -70,7 +70,7 @@ Use a **scope-bearing topic** ("Counting to 10") when the primitive has a numeri
 ### Phase 3 — Interpret
 
 - **Violations** → real content bugs. Hand the JSON evidence (`violationsByCheck`, `&includeData=1` payload) to `/eval-test eval-fix`. `answer-key-desync` is always CRITICAL — it marks correct students wrong.
-- **`flakinessRate` > 0** → the generator crashes on some generations (malformed Gemini JSON, no retry). Note the rate; a persistent >10% earns an `/eval-test eval-fix` of its own (retry/fallback in the generator).
+- **`flakinessRate` > 0** → the generator crashes on some generations (malformed AI JSON, no retry). Note the rate; a persistent >10% earns an `/eval-test eval-fix` of its own (retry/fallback in the generator).
 - **`uncheckedTypes` non-empty** → the oracle has a coverage gap for types the generator actually emits. Extend the oracle or record the gap in the report — never read PASS as covering types the oracle skipped.
 
 ### Phase 4 — Verify & report

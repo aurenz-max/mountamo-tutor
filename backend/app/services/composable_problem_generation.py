@@ -5,7 +5,7 @@ from datetime import datetime
 import json
 import logging
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig
+from .ai_types import GenerateContentConfig
 from ..core.config import settings
 from ..schemas.composable_problems import (
     ComposableProblem, 
@@ -34,12 +34,10 @@ class ComposableProblemGenerationService:
     def __init__(self):
         self.problem_service = None
         
-        # Initialize Gemini client
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required")
+        # Initialize AI client
         
-        self.gemini_client = ai_client(api_key=settings.GEMINI_API_KEY)
-        logger.info("ComposableProblemGenerationService initialized with Gemini 2.5 Flash")
+        self.ai_client = ai_client()
+        logger.info("ComposableProblemGenerationService initialized with the model 2.5 Flash")
     
     def set_problem_service(self, problem_service: ProblemService) -> None:
         """Inject the existing ProblemService for Step 1"""
@@ -186,7 +184,7 @@ Format:
 }}
 """
         
-        # Use Gemini 2.5 Flash with JSON mode
+        # Use the model 2.5 Flash with JSON mode
         schema = {
             "type": "object",
             "properties": {
@@ -207,8 +205,8 @@ Format:
         }
         
         try:
-            response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+            response = await self.ai_client.aio.models.generate_content(
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -219,7 +217,7 @@ Format:
             return json.loads(response.text)
             
         except Exception as e:
-            logger.error(f"Step 2 Gemini call failed: {e}")
+            logger.error(f"Step 2 AI call failed: {e}")
             
             # Fallback: create a basic decomposition with MultipleChoice as common option
             return {
@@ -253,8 +251,8 @@ Format:
         schema = self._get_schema_for_primitive(primitive_type)
         
         try:
-            response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+            response = await self.ai_client.aio.models.generate_content(
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -946,7 +944,7 @@ Replace the prompt appropriately, but keep the exact JSON structure.
     async def health_check(self) -> Dict[str, Any]:
         """Check service health"""
         try:
-            # Test Gemini connectivity
+            # Test the model connectivity
             test_schema = {
                 "type": "object",
                 "properties": {
@@ -955,8 +953,8 @@ Replace the prompt appropriately, but keep the exact JSON structure.
                 "required": ["test"]
             }
             
-            test_response = await self.gemini_client.aio.models.generate_content(
-                model='gemini-2.5-flash',
+            test_response = await self.ai_client.aio.models.generate_content(
+                model='smart',
                 contents="Return JSON with test field set to 'success'",
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -965,12 +963,12 @@ Replace the prompt appropriately, but keep the exact JSON structure.
                 )
             )
             
-            gemini_healthy = test_response and "success" in test_response.text
+            ai_healthy = test_response and "success" in test_response.text
             
             return {
-                "status": "healthy" if gemini_healthy else "degraded",
-                "gemini_connection": "healthy" if gemini_healthy else "unhealthy",
-                "model": "gemini-2.5-flash",
+                "status": "healthy" if ai_healthy else "degraded",
+                "ai_connection": "healthy" if ai_healthy else "unhealthy",
+                "model": "smart",
                 "service": "composable_problem_generation",
                 "timestamp": datetime.utcnow().isoformat()
             }

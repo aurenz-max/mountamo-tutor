@@ -108,8 +108,8 @@ function Display({ params, lumina }) {
               <rect x="-50" y="-50" width="100" height="100" fill="transparent" />
               {lastOne === i && <circle r="62" fill="url(#ccGlow)" style={{ pointerEvents: 'none' }} />}
               <Art.Shadow x={0} y={40} w={70} h={6} />
-              <Art.Bounce play={taps.by[i] || 0} kind="hop"><text textAnchor="middle" dominantBaseline="central" fontSize="80" style={{ pointerEvents: 'none' }}>{PIC[who]}</text></Art.Bounce>
-              {mark === 'star' && touched && <text x="30" y="-42" textAnchor="middle" dominantBaseline="central" fontSize="34" style={{ pointerEvents: 'none' }}>⭐</text>}
+              <Art.Bounce play={taps.by[i] || 0} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="80" style={{ pointerEvents: 'none' }}>{PIC[who]}</Drawn></Art.Bounce>
+              {mark === 'star' && touched && <Drawn x="30" y="-42" textAnchor="middle" dominantBaseline="central" fontSize="34" style={{ pointerEvents: 'none' }}>⭐</Drawn>}
             </g>;
           })}
         </g>

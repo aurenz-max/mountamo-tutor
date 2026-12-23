@@ -43,7 +43,7 @@ function Display({ params, lumina }) {
     const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? spot(i) : home(i);
     return <g key={i} id={'baby-' + babies[i]} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.1 : 1})`, transition: held ? 'none' : 'transform .35s ease-out' }}>
       <circle r="48" fill="transparent" />{!held && <Art.Shadow x={0} y={34} w={64} h={6} />}
-      <Art.Bounce play={hop[i]} kind="hop"><text textAnchor="middle" dominantBaseline="central" fontSize="70" style={{ pointerEvents: 'none' }}>{babies[i] === 'hen' ? '🐤' : PIC[babies[i]]}</text></Art.Bounce>
+      <Art.Bounce play={hop[i]} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="70" style={{ pointerEvents: 'none' }}>{babies[i] === 'hen' ? '🐤' : PIC[babies[i]]}</Drawn></Art.Bounce>
     </g>;
   };
   const order = babies.map((_, i) => i).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0));
@@ -58,7 +58,7 @@ function Display({ params, lumina }) {
         </g>
         {mothers.map((m, i) => <g key={i} id={'mother-' + m} style={{ pointerEvents: 'none' }} transform={`translate(${X(i)} 0)`}>
           <ellipse cy="274" rx="104" ry="34" fill="#f2d98b" /><ellipse cy="274" rx="104" ry="34" fill="none" stroke="#c99a3c" strokeWidth="3" strokeDasharray="7 9" /><Art.Shadow x={0} y={GROUND} w={130} h={9} />
-          {m === 'hen' ? <g transform="translate(-4 186)">{hen}</g> : <text y="192" textAnchor="middle" dominantBaseline="central" fontSize="132">{PIC[m]}</text>}
+          {m === 'hen' ? <g transform="translate(-4 186)">{hen}</g> : <Drawn y="192" textAnchor="middle" dominantBaseline="central" fontSize="132">{PIC[m]}</Drawn>}
         </g>)}
         {order.map(baby)}
         {babies.map((b, i) => { const p = at[i] >= 0 ? spot(i) : home(i); return <Art.Burst key={'d' + i} x={p.x} y={p.y + 34} kind="dust" play={hop[i] || null} />; })}

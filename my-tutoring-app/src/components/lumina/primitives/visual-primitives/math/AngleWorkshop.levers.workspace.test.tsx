@@ -11,7 +11,7 @@ vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await 
 vi.mock('@/components/lumina/hooks/useLuminaAI', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).legacyAISeam());
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
-vi.mock('@/components/lumina/service/geminiClient', () => ({ ai: {} }));
+vi.mock('@/components/lumina/service/aiClient', () => ({ ai: {} }));
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent } from '@testing-library/react';
@@ -19,7 +19,7 @@ import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { getComponentById } from '../../../service/manifest/catalog';
-import { selectAngleWorkshopChallenges } from '../../../service/math/gemini-angle-workshop';
+import { selectAngleWorkshopChallenges } from '../../../service/math/generate-angle-workshop';
 import type { AngleWorkshopChallenge, AngleWorkshopChallengeType } from './AngleWorkshop';
 import { CLASSIC_MISSES, algebraicAngles, angleWorkshopHarnessInputs, classicMiss, solveTotal } from './angleWorkshopWorkspace';
 import {

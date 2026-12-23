@@ -40,8 +40,8 @@ it('registers the existing outcome observation unchanged: same questions, same d
     activity: { responseSource: null, attemptNumber: 0, objects: [], demonstration: [], facts: { response: 'speech' },
       assistance: { level: 0, answerExposure: 'none' as const } } };
   expect(assignmentOutcomeKind.state(spoken)).toEqual({ assignment: 'Count', expectedAnswer: '8', priorTutor: 'How many?', tutor: 'Yes, eight!',
-    activity: spoken.activity, responseAuthority: 'tutor_feedback', learnerTurnPresent: true });
+    activity: spoken.activity, responseAuthority: 'tutor_feedback', learnerTurnPresent: true, learnerWords: 'ocho' });
   const gesture = { ...spoken, pendingResponse: undefined, phase: 'checked', lastResponse: { response: '8', correct: true, assisted: false } };
   expect(assignmentOutcomeKind.state(gesture)).toEqual({ assignment: 'Count', expectedAnswer: '8', priorTutor: 'How many?', tutor: 'Yes, eight!',
-    activity: spoken.activity, responseAuthority: 'activity_check', learner: 'ocho', checkedResponse: gesture.lastResponse });
+    activity: spoken.activity, responseAuthority: 'activity_check', learner: 'ocho', learnerWords: 'ocho', checkedResponse: gesture.lastResponse });
 });

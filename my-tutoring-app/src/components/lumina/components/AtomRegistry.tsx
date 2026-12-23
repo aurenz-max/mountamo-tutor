@@ -34,7 +34,7 @@ import type { ComponentDefinition, EvalModeDefinition } from '../types';
  * Atom = (primitive, eval_mode) pair — the foundational unit of teachable
  * content. Specialized atoms encode their cognitive task in the primitive UI
  * (e.g. ten-frame:missing-addend). Universal atoms use a content-agnostic
- * primitive whose eval_mode encodes cognitive demand, with Gemini filling in
+ * primitive whose eval_mode encodes cognitive demand, with the model filling in
  * the subject matter at runtime (e.g. knowledge-check:recall on any topic).
  */
 interface Atom {
@@ -68,7 +68,7 @@ interface AtomRegistryProps {
 // Migration plan (deferred — see PRD discussion):
 //   1. Move storage to `atom_edges/{edgeId}` collection in Firestore.
 //   2. Add `POST /api/atom-graph/suggest-edges` backend endpoint that mirrors
-//      the `/curriculum-graph` scoped-suggestion pattern (Gemini, <5s, 1-2 calls).
+//      the `/curriculum-graph` scoped-suggestion pattern (the model, <5s, 1-2 calls).
 //   3. Replace the manual picker with an "Suggest prereqs" call → accept/reject
 //      flow that writes accepted edges directly to Firestore.
 

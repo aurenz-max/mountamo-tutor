@@ -1,7 +1,7 @@
 # Contract: ratio-table
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C15) for the workspace and lever requirements only. A full `/primitive-contract ratio-table` derivation (consumers per ratio skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/RatioTable.tsx` · **Workspace:** `ratioTableWorkspace.ts` · **Levers:** `ratioTableLevers.ts` · **Generator:** `service/math/gemini-ratio-table.ts` · **Oracle:** `service/qa/oracles/ratio-table.ts` · **Boss:** `ratioTable.card.ts` + `ratioTable.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`ratio-table`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/RatioTable.tsx` · **Workspace:** `ratioTableWorkspace.ts` · **Levers:** `ratioTableLevers.ts` · **Generator:** `service/math/generate-ratio-table.ts` · **Oracle:** `service/qa/oracles/ratio-table.ts` · **Boss:** `ratioTable.card.ts` + `ratioTable.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`ratio-table`)
 
 ## Requirements
 

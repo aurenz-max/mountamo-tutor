@@ -34,7 +34,7 @@ LESSONS = [
               'Prerequisite evidence: count_array total for a fresh array.'],
     limits=['Every array-grid mode starts from an empty grid or a finished array; none draws a rectangle outline for the child to cut (ArrayGrid.tsx:243, :709, :733-774).',
             'build_array states the dimensions in the ask, and the total field appears only once the build is right, so the screen confirms the build before Check (ArrayGrid.tsx:373, :504, :909).',
-            'build_array caps at 5 x 5 (gemini-array-grid.ts:315): the curriculum example 2 by 6 cannot appear.',
+            'build_array caps at 5 x 5 (generate-array-grid.ts:315): the curriculum example 2 by 6 cannot appear.',
             'Cells are separate star icons with gaps (ArrayGrid.tsx:813-825), which reads as objects in rows, not a rectangle covered by squares.',
             'Not probed: Gemini monthly cap.'],
     decision='new-mode', decisionText='Add a partition mode to array-grid: a rectangle outline the child cuts into a given number of rows and columns of equal squares. The array model, caps and levers already exist.'),
@@ -54,7 +54,7 @@ LESSONS = [
               'Unmet: the objective asks the child to verify by repeated addition; count_array grades the total only (ArrayGrid.tsx:380).',
               'Naming rows and columns is visible (axis labels at easy and medium) but not answered or scored.'],
     limits=['After a correct item the screen shows "R x C = P" (ArrayGrid.tsx:986); multiplication notation is Grade 3.',
-            'The generator prompt says "Motivate arrays-as-multiplication" (gemini-array-grid.ts:666), and the tiered path resolves count to the mult-div-facts item space (gemini-array-grid.ts:44-63).',
+            'The generator prompt says "Motivate arrays-as-multiplication" (generate-array-grid.ts:666), and the tiered path resolves count to the mult-div-facts item space (generate-array-grid.ts:44-63).',
             'Row strips (lever) outline each row, but no row totals or skip-count numbers are ever drawn.',
             'Not probed: Gemini monthly cap.'],
     decision='repair', decisionText='Repair count_array for Grade 2: additive framing (no x sentence, not the mult-div-facts space) and an equal-addends step the child completes and the mode scores.'),
@@ -73,7 +73,7 @@ LESSONS = [
     evidence=['Independent: the operation step and the answer step on a fresh story, judged per step by the tutor (di-word-problem-setup).',
               'The tape diagram is supported practice: it has no operation-choice step.',
               'Needs a microphone; with no microphone there is no independent evidence of operation choice in this lesson.'],
-    limits=['The curriculum names addition-subtraction-scene, which is K-1 and capped at 20 (gemini-addition-subtraction-scene.ts:687, :849-850). It cannot serve within 100.',
+    limits=['The curriculum names addition-subtraction-scene, which is K-1 and capped at 20 (generate-addition-subtraction-scene.ts:687, :849-850). It cannot serve within 100.',
             '10-27 finding: di-word-problem-setup cannot pin addition-only stories, and small numbers can appear in within-100 sessions. For this objective a mix of + and - stories makes the operation choice real, so the first point is not a blocker.',
             'Not probed today: Gemini monthly cap. The generator returned an empty problem list instead of an error (evidence-failed/).'],
     decision='reuse', decisionText='Reuse di-word-problem-setup build_family with tape-diagram as the introduction. Queue the curriculum note: OPS002-01-c names a primitive that cannot meet it, and naming primitives in curriculum data is against the project rule.'),
@@ -111,7 +111,7 @@ LESSONS = [
               'Classify sorting is not valid evidence today: each shape carries its name as a label, and the key can be a wrong model label (see limits).',
               'Unmet: octagon, trapezoid and parallelogram appear in no Grade 2 mode; irregular pentagons and hexagons are never drawn by shape-sorter.'],
     limits=['shape-builder classify labels each unsorted shape with its model-written name ("Pentagon") (ShapeBuilder.tsx:1484), which names the bin.',
-            'classify keeps the model\'s correctCategory when it is a valid category name, even if the vertex count disagrees (gemini-shape-builder.ts:775-778).',
+            'classify keeps the model\'s correctCategory when it is a valid category name, even if the vertex count disagrees (generate-shape-builder.ts:775-778).',
             'shape-sorter is K-1 (gradeBand enum K/1), always draws regular pentagons and hexagons, and has no octagon, trapezoid, parallelogram or quadrilateral (shapeSorterDomain.ts:44-54; shapeSorterDrawing.tsx:38-41).',
             'Not probed: Gemini monthly cap.'],
     decision='repair', decisionText='Repair shape-builder classify: code draws the shapes (regular and irregular, up to 8 sides), code computes the key from the corners, no name on the shape. Then classify carries the objective.'),
@@ -131,7 +131,7 @@ LESSONS = [
               'Unmet: drawing from a shape name ("draw a hexagon") and the octagon and trapezoid examples.'],
     limits=['K-2 asks are 3-6 sides plus square-corner and equal-side variants (shapeMakeBuild.ts:237-245); no 8 sides, no parallel sides below Grade 3.',
             'Asks never use a shape name, so the child never turns a name into a side count.',
-            'shape-tracer draw_from_description (the curriculum target) is not used: it scores the corner count only, accepts three dots in a line and crossed shapes, and pentagons and hexagons must be regular (shapeTracerWorkspace.ts:32-52; gemini-shape-tracer.ts:848-880).'],
+            'shape-tracer draw_from_description (the curriculum target) is not used: it scores the corner count only, accepts three dots in a line and crossed shapes, and pentagons and hexagons must be regular (shapeTracerWorkspace.ts:32-52; generate-shape-tracer.ts:848-880).'],
     decision='new-mode', decisionText='Extend shape-builder make_shape with Grade 2 asks by name (triangle to octagon, quadrilateral, trapezoid), judged by the same code. Queue the shape-tracer draw defects separately.'),
 
   dict(id='GEOM002-03-a', title='Halves, Thirds and Fourths of a Circle', verb='partition',
@@ -178,7 +178,7 @@ LESSONS = [
     minutes=10,
     evidence=['Prerequisite: correct total in cents (count-mixed).',
               'Unmet: the objective itself. No mode accepts "$0.78"; every answer field is a whole number of cents (CoinCounter.tsx:881-892, :410).'],
-    limits=['Amounts above 99c never occur at Grade 2 on the tier path (gemini-coin-counter.ts:795-796, :960); $1.05 and $2.50 cannot appear. There are no bills.',
+    limits=['Amounts above 99c never occur at Grade 2 on the tier path (generate-coin-counter.ts:795-796, :960); $1.05 and $2.50 cannot appear. There are no bills.',
             'formatCents shows $d.cc only for 100c and over (CoinCounter.tsx:198-205), so the child never sees $0.78 written.',
             'Not probed: Gemini monthly cap.'],
     decision='new-mode', decisionText='Add a dollar-notation mode to coin-counter: count, then write the total with $ and a decimal point, including amounts over a dollar (brief 6).'),
@@ -202,17 +202,17 @@ LESSONS = [
 ]
 
 ISSUES = [
-    ('array-grid', 'Grade 2 count and build show "R x C = P"; prompt motivates multiplication; tiered count resolves to mult-div-facts.', 'source', 'ArrayGrid.tsx:986, :391; gemini-array-grid.ts:44-63, :666'),
+    ('array-grid', 'Grade 2 count and build show "R x C = P"; prompt motivates multiplication; tiered count resolves to mult-div-facts.', 'source', 'ArrayGrid.tsx:986, :391; generate-array-grid.ts:44-63, :666'),
     ('array-grid', 'build_array confirms the build before Check (total field appears only when correct); the !correctArray && correctTotal branch is dead.', 'source', 'ArrayGrid.tsx:373, :406, :504, :909'),
-    ('shape-builder', 'classify labels each shape with its name and keeps a model key that disagrees with the corners.', 'source', 'ShapeBuilder.tsx:1484; gemini-shape-builder.ts:775-778'),
+    ('shape-builder', 'classify labels each shape with its name and keeps a model key that disagrees with the corners.', 'source', 'ShapeBuilder.tsx:1484; generate-shape-builder.ts:775-778'),
     ('shape-tracer', 'draw_from_description scores corner count only (no right angles), accepts collinear and crossed shapes.', 'source', 'shapeTracerWorkspace.ts:32-52; ShapeTracer.tsx:394'),
-    ('shape-tracer', 'An unknown target shape (e.g. octagon) is drawn silently as a triangle while the instruction names it.', 'source', 'gemini-shape-tracer.ts:448, :858'),
+    ('shape-tracer', 'An unknown target shape (e.g. octagon) is drawn silently as a triangle while the instruction names it.', 'source', 'generate-shape-tracer.ts:448, :858'),
     ('fraction-circles', 'build_equal at Grade 2 credits sixths, eighths and twelfths.', 'source', 'fractionEqualBuild.ts:70-77'),
-    ('fraction-bar', 'identify and build ignore the grade (fifths, sixths, eighths for Grade 2).', 'source', 'gemini-fraction-bar.ts:306-317, :333'),
+    ('fraction-bar', 'identify and build ignore the grade (fifths, sixths, eighths for Grade 2).', 'source', 'generate-fraction-bar.ts:306-317, :333'),
     ('coin-counter', 'make-change prints the subtraction on screen and takes a typed number; the child never makes change with coins.', 'source', 'CoinCounter.tsx:1150-1180'),
     ('coin-counter', 'fewest-coins never checks the number of coins (contract gap G8 open); contract G2 grade-band gap is fixed in code but still marked OPEN.', 'source', 'CoinCounter.tsx:419-428; docs/contracts/coin-counter.md'),
     ('di-word-problem-setup', 'Under a Gemini error the generator returns an empty problem list (status fail) instead of the error.', 'probe', 'evidence-failed/OPS002-01-c-di-word-problem-setup-classify_and_build.json'),
-    ('curriculum', 'OPS002-01-c names addition-subtraction-scene (K-1, capped at 20) for a within-100 objective.', 'source', 'gemini-addition-subtraction-scene.ts:687, :849-850'),
+    ('curriculum', 'OPS002-01-c names addition-subtraction-scene (K-1, capped at 20) for a within-100 objective.', 'source', 'generate-addition-subtraction-scene.ts:687, :849-850'),
 ]
 
 BRIEFS = [
@@ -281,7 +281,7 @@ Grade 2 students recognise and name triangles, quadrilaterals, pentagons, hexago
 
 The two candidates fall short:
 - `shape-sorter` `count` asks the child to say a side or corner count, but it is K-1, requires a microphone, draws pentagons and hexagons regular only, and has no octagon, trapezoid, parallelogram or quadrilateral.
-- `shape-builder` `classify` sorts shapes into Triangles / Quadrilaterals / Pentagons & More by side count and can show irregular shapes. But each shape carries its model-written name as a label ("Pentagon"), which names the bin. And the key is the model's own label unless it is missing; a wrong label is kept even when the corners disagree (gemini-shape-builder.ts:775-778).
+- `shape-builder` `classify` sorts shapes into Triangles / Quadrilaterals / Pentagons & More by side count and can show irregular shapes. But each shape carries its model-written name as a label ("Pentagon"), which names the bin. And the key is the model's own label unless it is missing; a wrong label is kept even when the corners disagree (generate-shape-builder.ts:775-778).
 
 Recommendation: repair `classify` so code draws the shapes and computes the key from the corners, with no name on the shape; extend its range to 8 sides. A new primitive is not needed; the sort is the right action.
 
@@ -393,7 +393,7 @@ Coin count: "Make 35 cents with 5 coins." Good: 2 dimes + 3 nickels. Misconcepti
 - Cents written as "78c" is correct money but not the target notation; record it as such.
 
 ## Constraints and open questions
-- Observation to recheck: the Grade 2 tier ceiling is 99c (gemini-coin-counter.ts:795-796); "make $1.00" and dollar notation need it raised for these modes.
+- Observation to recheck: the Grade 2 tier ceiling is 99c (generate-coin-counter.ts:795-796); "make $1.00" and dollar notation need it raised for these modes.
 - Observation: the coin-counter contract (docs/contracts/coin-counter.md) lists gap G8 (fewest-coins count) open and still marks the G2 grade-band gap OPEN although code fixed it.
 - Queue separately: make-change prints the subtraction and takes a typed number; the child should make the change with coins.
 - Open: bills at Grade 2 (the standard says dollar bills).

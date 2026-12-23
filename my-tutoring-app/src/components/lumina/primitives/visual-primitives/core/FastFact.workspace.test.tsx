@@ -132,13 +132,14 @@ it('a counting picture is never counted for the tutor', () => {
   expect(JSON.stringify({ ...rest, choices: '' })).not.toMatch(/\b4\b/);
 });
 
-it('nothing advances or grades on a clock: an untouched item stays, and a right answer waits for the observer', () => {
+it('the primitive never advances or grades on its own clock: an untouched item and a right answer both stay', () => {
   const d = data([CHALLENGES.recall, { ...CHALLENGES.recall, id: 'c2' }]);
   const h = mountWorkspace({ primitiveId: 'fast-fact', evalMode: 'recall', data: d });
   h.settle(60000);
   expect(h.state().task!.itemId).toBe('c');
   expect(h.state().task!.workspace!.attempts).toHaveLength(0);
   perform(h, d, 'correct');
+  h.close(); // the lesson's transport moves a solved item on by itself; the primitive has no clock of its own
   h.settle(30000);
   expect(h.state().task!.itemId).toBe('c');
 });

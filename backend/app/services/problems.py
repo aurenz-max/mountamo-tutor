@@ -6,7 +6,7 @@ import logging
 import json
 import random
 from app.services.genai_client import ai_client
-from google.genai.types import GenerateContentConfig, Schema
+from .ai_types import GenerateContentConfig, Schema
 from ..generators.content_schemas import (
     PRACTICE_PROBLEMS_SCHEMA,
     PRACTICE_PROBLEMS_SCHEMA_STEP1,  # DEPRECATED - kept for reference only
@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 class ProblemService:
     def __init__(self, curriculum_service=None):
         # Dependencies will be injected - don't initialize here
-        self.ai_service = None  # Will be set by dependency injection
+        self.ai_service = None  # Made on first use
         self.competency_service = None  # Will be set by dependency injection
         self.recommender = None  # Will be set by dependency injection
         self.cosmos_db = None  # Will be set by dependency injection
@@ -37,19 +37,16 @@ class ProblemService:
         self.user_profiles_service = None  # Will be set by dependency injection (for misconceptions)
         self.curriculum_service = curriculum_service  # For BigQuery TIER 1 foundations
         self._problem_history = {}  # In-memory storage for now
-        self._current_ai_service_type = "gemini"  # Default to Gemini for JSON schema support
 
-        # Initialize Gemini client like the generators do
+        # Initialize AI client like the generators do
         self.client = None
-        self._initialize_gemini()
+        self._initialize_ai()
     
-    def _initialize_gemini(self):
-        """Initialize Gemini client with configuration"""
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
+    def _initialize_ai(self):
+        """Initialize AI client with configuration"""
 
-        self.client = ai_client(api_key=settings.GEMINI_API_KEY)
-        logger.info(f"Gemini client initialized for {self.__class__.__name__}")
+        self.client = ai_client()
+        logger.info(f"AI client initialized for {self.__class__.__name__}")
 
     # ============================================================================
     # VISUAL GENERATION PIPELINE - Two-Step Architecture
@@ -222,11 +219,11 @@ class ProblemService:
 
             prompt = "\n".join(prompt_parts)
 
-            logger.info(f"Calling Gemini Flash for batch visual generation (model: gemini-flash-lite)")
+            logger.info(f"Calling the model for batch visual generation (model: fast)")
 
-            # Call Gemini 1.5 Flash for visual generation (cheaper, faster model)
+            # Call the model 1.5 Flash for visual generation (cheaper, faster model)
             response = await self.client.aio.models.generate_content(
-                model='gemini-flash-lite-latest',
+                model='fast',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -421,27 +418,15 @@ class ProblemService:
         logger.info(f"Visual generation complete for {len(updated_problems)} problems")
         return updated_problems
 
-    def set_ai_service(self, service_type: str) -> None:
-        """
-        Set the AI service to use for generating problems
-        
-        Args:
-            service_type: 'gemini' (the only backend LLM service)
-        """
-        self._current_ai_service_type = service_type
-        # Update the current service instance
-        self.ai_service = AIServiceFactory.get_service(service_type)
-        print(f"[INFO] Set AI service to: {service_type}")
-
     def get_current_ai_service(self) -> BaseAIService:
         """
-        Get the current AI service based on the set service type
+        Get the current AI service for problems
 
         Returns:
             The current AI service instance implementing BaseAIService
         """
         if not self.ai_service:
-            self.ai_service = AIServiceFactory.get_service(self._current_ai_service_type)
+            self.ai_service = AIServiceFactory.get_service()
         return self.ai_service
 
     # ============================================================================
@@ -458,7 +443,7 @@ class ProblemService:
         """
         PHASE 1: Use LLM to select optimal problem types for the learning objectives.
 
-        This phase calls Gemini Flash Fast to intelligently choose which problem types
+        This phase calls the model Fast to intelligently choose which problem types
         to generate based on subject, learning objectives, and pedagogical best practices.
 
         Args:
@@ -548,11 +533,11 @@ For each problem type you select, also decide whether to enable the AI Coach fea
 
 Think about what will be most effective and engaging for 5-6 year olds learning these specific concepts."""
 
-            logger.info(f"[PHASE_1] Calling Gemini Flash Fast for type selection")
+            logger.info(f"[PHASE_1] Calling the model Fast for type selection")
 
-            # Call Gemini Flash Fast (cheapest, fastest model for this simple task)
+            # Call the model Fast (cheapest, fastest model for this simple task)
             response = await self.client.aio.models.generate_content(
-                model='gemini-flash-lite-latest',
+                model='fast',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',
@@ -608,7 +593,7 @@ Think about what will be most effective and engaging for 5-6 year olds learning 
         PHASE 2: Generate problems of a single type using focused schema.
 
         This phase generates problems for one specific type, using the appropriate
-        Gemini model (Flash Fast for simple, Flash for complex) and focused schema.
+        AI model (Flash Fast for simple, Flash for complex) and focused schema.
 
         Args:
             problem_type: The specific problem type to generate (e.g., "multiple_choice")
@@ -704,7 +689,7 @@ CRITICAL REQUIREMENTS:
 
             logger.info(f"[PHASE_2] Calling {model} for {problem_type} generation")
 
-            # Call appropriate Gemini model
+            # Call appropriate AI model
             response = await self.client.aio.models.generate_content(
                 model=model,
                 contents=prompt,
@@ -913,7 +898,7 @@ This problem type typically doesn't use complex visuals, but simple illustration
         """
         THREE-PHASE problem generation using scalable per-type architecture.
 
-        PHASE 1: LLM selects optimal problem types (Gemini Flash Fast)
+        PHASE 1: LLM selects optimal problem types (the model Fast)
         PHASE 2: Generate each type with focused schemas (Sequential - Dev Mode)
         PHASE 3: Visual generation (UNCHANGED - existing pipeline)
 
@@ -1206,7 +1191,7 @@ This problem type typically doesn't use complex visuals, but simple illustration
                         response_data = json.loads(raw_response)
                         logger.info(f"[PROBLEMS_SERVICE] Generated problems with types: {list(response_data.keys())}")
                         
-                        # Use Gemini's structured response directly - just add our metadata
+                        # Use the model's structured response directly - just add our metadata
                         problem_types = ["multiple_choice", "true_false", "fill_in_blanks", "matching_activity",
                                        "sequencing_activity", "categorization_activity", "scenario_question",
                                        "short_answer", "live_interaction"]
@@ -1216,7 +1201,7 @@ This problem type typically doesn't use complex visuals, but simple illustration
                             if problem_type in response_data and response_data[problem_type]:
                                 logger.info(f"[PROBLEMS_SERVICE] Processing {len(response_data[problem_type])} {problem_type} problems")
                                 
-                                for gemini_problem in response_data[problem_type]:
+                                for ai_problem in response_data[problem_type]:
                                     if problem_counter < len(formatted_recs):
                                         # MISCONCEPTION-DRIVEN PRACTICE ENGINE
                                         # Add remediation metadata if this problem targets a misconception
@@ -1234,13 +1219,13 @@ This problem type typically doesn't use complex visuals, but simple illustration
                                             subskill_id = formatted_recs[problem_counter]['subskill']['id']
                                             metadata['remediation_for_subskill_id'] = subskill_id
                                             logger.info(f"🏷️ [MISCONCEPTION_ENGINE] ✅ Tagged problem #{problem_counter+1} as REMEDIAL for subskill {subskill_id}")
-                                            logger.info(f"🏷️ [MISCONCEPTION_ENGINE] Problem type: {problem_type}, Problem ID: {gemini_problem.get('id', 'unknown')}")
+                                            logger.info(f"🏷️ [MISCONCEPTION_ENGINE] Problem type: {problem_type}, Problem ID: {ai_problem.get('id', 'unknown')}")
                                         else:
                                             logger.info(f"📝 [PROBLEM_SERVICE] Problem #{problem_counter+1} is standard (not remedial)")
 
-                                        # Take Gemini's structured problem and just add our metadata
+                                        # Take the model's structured problem and just add our metadata
                                         enriched_problem = {
-                                            **gemini_problem,  # Keep all of Gemini's rich structure
+                                            **ai_problem,  # Keep all of the model's rich structure
                                             'problem_type': problem_type,
                                             'student_id': student_id,
                                             # Don't set user_id here - let endpoint handle it
@@ -1439,16 +1424,16 @@ This problem type typically doesn't use complex visuals, but simple illustration
                 for problem_type in problem_types:
                     if problem_type in schema_data and schema_data[problem_type]:
                         # Return the first problem of this type
-                        gemini_problem = schema_data[problem_type][0]
+                        ai_problem = schema_data[problem_type][0]
                         # Add the problem type to the response
-                        gemini_problem['problem_type'] = problem_type
-                        return gemini_problem
+                        ai_problem['problem_type'] = problem_type
+                        return ai_problem
                 
                 logger.error("No problems found in any problem type arrays")
                 return None
                 
             except json.JSONDecodeError as e:
-                logger.error(f"Failed to parse Gemini JSON response: {e}")
+                logger.error(f"Failed to parse AI JSON response: {e}")
                 return None
             
         except Exception as e:

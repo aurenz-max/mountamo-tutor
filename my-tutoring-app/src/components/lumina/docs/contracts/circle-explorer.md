@@ -1,7 +1,7 @@
 # Contract: circle-explorer
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C18) for the workspace and lever requirements only. A full `/primitive-contract circle-explorer` derivation (consumers per 7.G.B.4 skill) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/CircleExplorer.tsx` · **Workspace:** `circleExplorerWorkspace.ts` · **Levers:** `circleExplorerLevers.ts` · **Generator:** `service/math/gemini-circle-explorer.ts` · **Oracle:** `service/qa/oracles/circle-explorer.ts` · **Boss:** `circleExplorer.card.ts` + `circleExplorer.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`circle-explorer`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/CircleExplorer.tsx` · **Workspace:** `circleExplorerWorkspace.ts` · **Levers:** `circleExplorerLevers.ts` · **Generator:** `service/math/generate-circle-explorer.ts` · **Oracle:** `service/qa/oracles/circle-explorer.ts` · **Boss:** `circleExplorer.card.ts` + `circleExplorer.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`circle-explorer`)
 
 ## Requirements
 

@@ -32,7 +32,7 @@ function Display({ params, lumina }) {
   const thing = i => {
     const t = things[i], held = drag && drag.i === i, p = held ? drag : spot(i), s = Number(t.size) || 1;
     return <g key={i} id={'thing-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .45s ease-in-out' }}><circle r="46" fill="transparent" />
-      {t.pic === 'box' ? <g><rect x="-38" y="-36" width="76" height="76" rx="6" fill={{ red: '#f87171', blue: '#60a5fa', green: '#4ade80' }[t.colour] || '#f87171'} stroke="#1e293b" strokeOpacity="0.6" strokeWidth="3" /><rect x="-7" y="-36" width="14" height="76" fill="#fef3c7" /><rect x="-38" y="-5" width="76" height="13" fill="#fef3c7" /><path d="M 0 -36 Q -28 -62 -30 -42 Q -26 -32 0 -36 Q 28 -62 30 -42 Q 26 -32 0 -36 Z" fill="#fde68a" stroke="#1e293b" strokeOpacity="0.5" strokeWidth="2" /></g> : <text y={40 - 40 * s} textAnchor="middle" dominantBaseline="central" fontSize={82 * s}>{t.pic}</text>}</g>;
+      {t.pic === 'box' ? <g><rect x="-38" y="-36" width="76" height="76" rx="6" fill={{ red: '#f87171', blue: '#60a5fa', green: '#4ade80' }[t.colour] || '#f87171'} stroke="#1e293b" strokeOpacity="0.6" strokeWidth="3" /><rect x="-7" y="-36" width="14" height="76" fill="#fef3c7" /><rect x="-38" y="-5" width="76" height="13" fill="#fef3c7" /><path d="M 0 -36 Q -28 -62 -30 -42 Q -26 -32 0 -36 Q 28 -62 30 -42 Q 26 -32 0 -36 Z" fill="#fde68a" stroke="#1e293b" strokeOpacity="0.5" strokeWidth="2" /></g> : <Drawn y={40 - 40 * s} textAnchor="middle" dominantBaseline="central" fontSize={82 * s}>{t.pic}</Drawn>}</g>;
   };
   const all = things.map((_, i) => i);
 

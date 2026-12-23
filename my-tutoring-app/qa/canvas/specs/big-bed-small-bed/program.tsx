@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
     return <g key={i} id={"friend-" + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.06 : 1})`, transition: held ? 'none' : 'transform .35s ease-out' }}>
       <circle r={Math.max(50, font(f) * 0.52)} fill="transparent" />
       {!held && b < 0 && <Art.Shadow x={0} y={font(f) * 0.49} w={font(f) * 0.92} />}
-      <Art.Bounce play={puff && puff.i === i ? drops : 0} kind="squash"><text textAnchor="middle" dominantBaseline="central" fontSize={font(f)} style={{ pointerEvents: 'none' }}>{PIC[f.who] || PIC.bear}</text></Art.Bounce>
+      <Art.Bounce play={puff && puff.i === i ? drops : 0} kind="squash"><Drawn textAnchor="middle" dominantBaseline="central" fontSize={font(f)} style={{ pointerEvents: 'none' }}>{PIC[f.who] || PIC.bear}</Drawn></Art.Bounce>
     </g>;
   };
   const inBed = b => friends.map((_, i) => i).filter(i => at[i] === b && !(drag && drag.i === i));

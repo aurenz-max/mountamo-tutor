@@ -26,7 +26,7 @@ export const useLessonContent = (curriculum: {
   useEffect(() => {
     const fetchLesson = async () => {
       try {
-        const response = await fetch('/api/gemini/generate_lesson', {
+        const response = await fetch('/api/ai/generate_lesson', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

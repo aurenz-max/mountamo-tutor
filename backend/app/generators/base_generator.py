@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Dict, Any, Optional
 
 from app.services.genai_client import ai_client
-from google.genai import types
+from ..services import ai_types as types
 
 from ..core.config import settings
 
@@ -20,15 +20,13 @@ class BaseContentGenerator(ABC):
         self.types = types
         self.cosmos_service = cosmos_service
         self.blob_service = blob_service
-        self._initialize_gemini()
+        self._initialize_ai()
     
-    def _initialize_gemini(self):
-        """Initialize Gemini client with configuration"""
-        if not settings.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY is required. Please check your configuration.")
+    def _initialize_ai(self):
+        """Initialize AI client with configuration"""
         
-        self.client = ai_client(api_key=settings.GEMINI_API_KEY)
-        logger.info(f"Gemini client initialized for {self.__class__.__name__}")
+        self.client = ai_client()
+        logger.info(f"AI client initialized for {self.__class__.__name__}")
     
     def _extract_grade_info(self, request) -> str:
         """Extract grade information from request with fallback"""

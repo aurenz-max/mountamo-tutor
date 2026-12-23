@@ -3,7 +3,7 @@ import { coordinateGraphOracle, parseEquationLabel } from '../coordinate-graph';
 
 /**
  * Seeded-violation tests — every check class must be proven to fire. Fixtures
- * mirror the generator's real output shape (gemini-coordinate-graph.ts:
+ * mirror the generator's real output shape (generate-coordinate-graph.ts:
  * flat challenges with x1/y1/x2/y2, option0..option3 strings,
  * correctOptionIndex, top-level gridMin/gridMax).
  */

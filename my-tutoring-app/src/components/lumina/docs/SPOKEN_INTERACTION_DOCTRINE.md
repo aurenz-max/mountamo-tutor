@@ -66,7 +66,7 @@ memory `no-live-audio-judging`). The judge is request/response: it cannot stall 
 interaction, and every rung degrades into the next.
 
 **Env (server-side, `my-tutoring-app/.env.local`):** `AZURE_SPEECH_KEY`,
-`AZURE_SPEECH_REGION` (same subscription as backend TTS), `GEMINI_API_KEY`.
+`AZURE_SPEECH_REGION` (same subscription as backend TTS), `OPENAI_API_KEY`.
 
 > **Note on the DI family.** DI runs a *different* truth channel: the Live tutor judges
 > the AUDIO in-band per the cue's judging contract, and a sentinel scan reads which
@@ -235,5 +235,5 @@ handler. A live mic must never carry across items.
 | `hooks/useSpokenWordCapture.ts` | The push-to-talk capability — capture, endpointing, ladder, outcome mapping |
 | `utils/spokenWordJudge.ts` | Ladder policy + outcome semantics |
 | `service/literacy/azure-blend-judge.ts` | Azure dual-signal ('say') + plain-recognition choice lane; tunable thresholds |
-| `service/literacy/gemini-blend-judge.ts` / `gemini-choice-judge.ts` | LLM rungs: production yes/no + closed-set option discrimination |
+| `service/literacy/generate-blend-judge.ts` / `generate-choice-judge.ts` | LLM rungs: production yes/no + closed-set option discrimination |
 | `components/voice-studio/` | The Voice Studio — design bench, scenario plug-ins, spec export. Not a wiring template; the spec it exports IS the wiring input |

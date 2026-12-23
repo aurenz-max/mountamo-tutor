@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (workspace W1 binding; no earlier contract)
 - **Component:** `primitives/visual-primitives/calendar/TimelineBuilder.tsx` · **Domain:** `calendar/timelineBuilderWorkspace.ts` ·
   **Boss:** `calendar/timelineBuilder.card.ts` + `calendar/timelineBuilder.boss.ts` (levers `calendar/timelineBuilderLevers.ts`) ·
-  **Generator:** `service/calendar/gemini-timeline-builder.ts` · **Catalog:** `service/manifest/catalog/calendar.ts`
+  **Generator:** `service/calendar/generate-timeline-builder.ts` · **Catalog:** `service/manifest/catalog/calendar.ts`
 - **Modes:** `sequence-daily` (daily) · `sequence-yearly` (yearly) · `place-historical` (historical); one challenge type each.
 
 ## Requirements

@@ -27,14 +27,9 @@ azure-storage-blob==12.25.1
 # ============================================================================
 # GOOGLE CLOUD PLATFORM
 # ============================================================================
-# AI & Gemini
-google-genai==1.16.1
-google-generativeai==0.8.3
-google-ai-generativelanguage==0.6.10
 google-api-python-client==2.159.0
 google-auth==2.38.0
 google-auth-httplib2==0.2.0
-google-adk==0.3.0
 
 # BigQuery
 google-cloud-bigquery==3.31.0

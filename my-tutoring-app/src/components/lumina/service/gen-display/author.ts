@@ -5,8 +5,8 @@
  * did not write it judges the screenshots. Only a display that runs clean, passes every probe and
  * passes the judge is saved as a template.
  */
-import { ThinkingLevel, Type, type Content, type FunctionDeclaration, type Part } from '@google/genai';
-import { ai } from '../geminiClient';
+import { ThinkingLevel, Type, type Content, type FunctionDeclaration, type Part } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import { compileDisplay } from './compile';
 import { displayDocument } from './document';
 import { runDisplay, type DisplayRun } from './harness';
@@ -14,7 +14,7 @@ import { SDK_REFERENCE } from './sdkSource';
 import { saveTemplate } from './library';
 import type { DisplayParam, DisplayProbe, DisplayTemplate } from './types';
 
-const MODEL = process.env.LUMINA_GD_MODEL ?? 'gemini-flash-latest';
+const MODEL = process.env.LUMINA_GD_MODEL ?? 'smart';
 const MAX_TURNS = 6;
 const MIN_PROBES = 2;
 
@@ -125,7 +125,7 @@ async function judge(ask: DisplayAsk, run: DisplayRun): Promise<Verdict> {
   const images: Part[] = [run.screenshot, ...run.probes.slice(0, 3).map((p) => p.screenshot)]
     .map((data) => ({ inlineData: { mimeType: 'image/png', data } }));
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: [{ role: 'user', parts: [
       { text: `You review an interactive display for a ${ask.gradeLevel} on "${ask.topic}". It must show: ${ask.idea}
 The first screenshot is the display at rest; the others are after these probes: ${run.probes.slice(0, 3).map((p) => `"${p.name}"`).join(', ')}.

@@ -2,7 +2,7 @@
  * vocabulary-explorer's domain: the code that builds and keys its items, the checks, misses and scene (the wiring is
  * `vocabularyExplorer.card.ts` + `vocabularyExplorer.boss.ts`).
  *
- * Gemini writes the word bank only: each word's meaning, an example sentence (on its card), a second sentence that
+ * The model writes the word bank only: each word's meaning, an example sentence (on its card), a second sentence that
  * uses it (`clozeSentence`) and a short situation where it applies without naming it (`scenario`). Code builds every
  * item from that bank, from the eval-mode pin (its challenge types) and `config.difficulty`, and keys it by the word's
  * id, so no model picks an answer or an option list.

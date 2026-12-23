@@ -125,12 +125,12 @@ function ArtMoon({ x, y, r }) {
   );
 }
 
-function ArtStars({ w, h, n, seed }) {
+function ArtStars({ w, h, n, seed, dots }) {
   const rnd = lxaRand(seed || 7), W = w || 680, H = h || 260;
   return (
     <g style={lxaNone}>
       {Array.from({ length: n || 26 }, (_, i) => {
-        const x = rnd() * W, y = rnd() * H, r = 1.2 + rnd() * 2.2, big = r > 2.8;
+        const x = rnd() * W, y = rnd() * H, r = 1.2 + rnd() * 2.2, big = r > 2.8 && !dots;
         return big
           ? <path key={i} className="lxaTwinkle" style={{ animationDelay: (rnd() * 2.5).toFixed(2) + 's' }} d={'M ' + x + ' ' + (y - r * 2.4) + ' L ' + (x + r * 0.6) + ' ' + (y - r * 0.6) + ' L ' + (x + r * 2.4) + ' ' + y + ' L ' + (x + r * 0.6) + ' ' + (y + r * 0.6) + ' L ' + x + ' ' + (y + r * 2.4) + ' L ' + (x - r * 0.6) + ' ' + (y + r * 0.6) + ' L ' + (x - r * 2.4) + ' ' + y + ' L ' + (x - r * 0.6) + ' ' + (y - r * 0.6) + ' Z'} fill="#fef9c3" />
           : <circle key={i} className="lxaTwinkle" style={{ animationDelay: (rnd() * 2.5).toFixed(2) + 's' }} cx={x} cy={y} r={r} fill="#fff" />;
@@ -384,7 +384,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
     back = (
       <g style={lxaNone}>
         <rect width={W} height={H} fill="url(#lxaSkyNight)" />
-        <ArtStars w={W} h={G} n={46} seed={seed || 11} />
+        <ArtStars w={W} h={G} n={46} seed={seed || 11} dots={!decorOn} />
         <circle cx={W * 0.18} cy={H * 0.22} r="34" fill="#f97316" /><circle cx={W * 0.18} cy={H * 0.22} r="34" fill="url(#lxaSheen)" />
         <ellipse cx={W * 0.18} cy={H * 0.22} rx="56" ry="12" fill="none" stroke="#fde68a" strokeWidth="4" transform={'rotate(-18 ' + (W * 0.18) + ' ' + (H * 0.22) + ')'} />
         <ArtHills y={G} w={W} h={H} color="url(#lxaMoonGround)" amp={10} n={4} />

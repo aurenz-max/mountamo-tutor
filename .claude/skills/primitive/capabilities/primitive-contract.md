@@ -188,7 +188,7 @@ contract against the live catalog entry: does `description` claim what the evide
 supports? Does `constraints` warn what consumers learned the hard way? Do
 `evalModes[].description` strings match the task identities the resolver needs to
 discriminate? Propose the projection as explicit before/after — **the curator prompt
-only sees `id`/`description`/`constraints` (`gemini-manifest.ts` catalogContext), and
+only sees `id`/`description`/`constraints` (`generate-manifest.ts` catalogContext), and
 its cognitive-load budget is deliberately tight, so projections sharpen prose, never
 append essays.** Apply projection edits only when the contract run's purpose includes
 it or the user approves; catalog edits re-route lessons.
@@ -295,6 +295,6 @@ side effect of an edit.
 | `src/app/api/lumina/topic-trace/route.ts` | census engine (POST, fixed objectives) |
 | `src/app/api/lumina/eval-test/route.ts` | probe engine (topic/intent/grade params) |
 | `service/manifest/catalog/*.ts` + `types.ts` `ComponentDefinition` | projection target |
-| `service/manifest/gemini-manifest.ts` (catalogContext) | what the curator actually sees |
+| `service/manifest/generate-manifest.ts` (catalogContext) | what the curator actually sees |
 | `backend: /api/curriculum/primitive-mappings/{subject}` | authored long-tail consumers |
 | `backend: /api/calibration/items?primitive_type=` | real-usage consumers |

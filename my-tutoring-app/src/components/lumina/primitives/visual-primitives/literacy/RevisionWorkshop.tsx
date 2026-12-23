@@ -9,6 +9,7 @@
  * (`<PipDock />`, `<PipWorkspace>`).
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
@@ -65,7 +66,7 @@ const useProgress = useWorkspaceProgressFor('revision-workshop');
 const assignment = revisionWorkshopBoss.assignment!;
 
 async function askJudge(body: ReturnType<typeof revisionJudgeRequest>): Promise<WordBuildVerdict> {
-  const res = await fetch('/api/lumina', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const res = await checkFetch({ method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeWordBuild', params: body }) });
   if (!res.ok) throw new Error(`Judge failed: ${res.status}`);
   return res.json() as Promise<WordBuildVerdict>;
@@ -142,7 +143,7 @@ function RevisionWorkshopSurface({ data, className, runtimePlanItemId }: Revisio
     try { reading = await askJudge(revisionJudgeRequest(item, text, data.draft, data.gradeLevel)); }
     catch {
       if (opened !== openCount.current) return;
-      setPhase('writing'); setNotice('The writing checker could not look just now. Press "I\'m done!" again.');
+      setPhase('writing'); setNotice(checkNotice('The writing checker could not look just now. Press "I\'m done!" again.'));
       return;
     }
     if (opened !== openCount.current) return;

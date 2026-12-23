@@ -1,7 +1,7 @@
 # Contract: context-clues-detective
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C21) for the workspace requirements only. A full `/primitive-contract context-clues-detective` derivation (consumers per vocabulary skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/literacy/ContextCluesDetective.tsx` · **Workspace:** `contextCluesWorkspace.ts` · **Generator:** `service/literacy/gemini-context-clues-detective.ts` · **Boss:** `literacy/contextClues.card.ts` + `literacy/contextClues.boss.ts` (levers `literacy/contextCluesLevers.ts`) · **Catalog:** `service/manifest/catalog/literacy.ts` (`context-clues-detective`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/literacy/ContextCluesDetective.tsx` · **Workspace:** `contextCluesWorkspace.ts` · **Generator:** `service/literacy/generate-context-clues-detective.ts` · **Boss:** `literacy/contextClues.card.ts` + `literacy/contextClues.boss.ts` (levers `literacy/contextCluesLevers.ts`) · **Catalog:** `service/manifest/catalog/literacy.ts` (`context-clues-detective`)
 
 ## Requirements
 

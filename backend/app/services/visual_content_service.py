@@ -14,7 +14,7 @@ logger.setLevel(logging.INFO)
 class VisualContentService:
     """
     Service to manage visual content (SVGs, images) for educational purposes.
-    Integrates with GeminiService to handle image-based tool requests.
+    Integrates with AIService to handle image-based tool requests.
     Uses async operations and thread pools for non-blocking image processing.
     """
 

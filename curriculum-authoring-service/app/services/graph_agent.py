@@ -46,7 +46,7 @@ class CurriculumGraphAgentService:
 
     Initialized at app startup. Provides:
       - Graph health analysis (cached, event-driven refresh)
-      - Connection suggestion generation (Gemini-powered)
+      - Connection suggestion generation (the model-powered)
       - Suggestion approval workflow
       - Event hook for graph mutations
     """

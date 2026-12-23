@@ -60,7 +60,7 @@ Adding a new primitive involves these files:
 | 7 | `evaluation/types.ts` | Add metrics type (interactive primitives) |
 
 **No changes needed to:**
-- ~~`geminiService.ts`~~ - Registry pattern handles all component generation
+- ~~`lessonService.ts`~~ - Registry pattern handles all component generation
 - ~~`route.ts`~~ - Universal endpoint handles all components
 
 ---
@@ -398,8 +398,8 @@ Create an AI-powered generator that produces content for your primitive.
 
 ```tsx
 // service/math/gemini-my-primitive.ts
-import { Type, Schema } from "@google/genai";
-import { ai } from "../geminiClient";
+import { Type, type Schema } from "../aiProvider/aiTypes";
+import { ai } from "../aiClient";
 
 // ✅ IMPORT the data type from the component - single source of truth
 import { MyPrimitiveData } from '../../primitives/visual-primitives/math/MyPrimitive';
@@ -1127,7 +1127,7 @@ The registry-based architecture provides:
 
 | Metric | Before (Switch-based) | After (Registry) |
 |--------|----------------------|------------------|
-| Files to modify | 6 (including geminiService.ts & route.ts) | 6 (small, focused files) |
+| Files to modify | 6 (including lessonService.ts & route.ts) | 6 (small, focused files) |
 | Lines to add | ~150 | ~50 |
 | Switch cases to update | 3 | 0 |
 | AI context required | ~7,000 lines | ~100 lines |

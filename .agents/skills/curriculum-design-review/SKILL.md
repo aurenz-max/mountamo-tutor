@@ -35,7 +35,7 @@ Do not redraw because the result is inconvenient or lacks variety. Record intent
 All primitive code is under `my-tutoring-app/src/components/lumina/`:
 
 - Catalog: `service/manifest/catalog/index.ts` and domain catalogs.
-- Generators: `service/<domain>/gemini-<id>.ts`.
+- Generators: `service/<domain>/generate-<id>.ts`.
 - Components: `primitives/visual-primitives/<domain>/<Name>.tsx`.
 - Generator registrations: `service/registry/generators/`.
 - Manifest types: `types.ts` (`ExhibitManifest`, `ManifestItem`, `ObjectiveBlock`).

@@ -3,7 +3,7 @@ import {
   generateExhibitManifestStreaming,
   buildStudentContextBlock,
   buildStudentVoiceBlock,
-} from '@/components/lumina/service/manifest/gemini-manifest';
+} from '@/components/lumina/service/manifest/generate-manifest';
 import {
   fetchSpecialistSuggestions,
   type SuggestionArm,
@@ -12,7 +12,7 @@ import {
 import {
   generateComponentContent,
   generateIntroBriefing,
-} from '@/components/lumina/service/geminiService';
+} from '@/components/lumina/service/lessonService';
 import { carriesLearner, withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { getComponentById } from '@/components/lumina/service/manifest/catalog';
 import { AFFORDANCE_TAGS_DEFAULT, resolveAffordances } from '@/components/lumina/service/manifest/catalog/affordances';

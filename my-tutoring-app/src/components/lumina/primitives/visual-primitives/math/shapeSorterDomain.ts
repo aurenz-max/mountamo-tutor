@@ -33,7 +33,7 @@ export { numberWordFor };
 
 /**
  * Shape → its defining attributes. Previously duplicated in `ShapeSorter.tsx`
- * and again in `gemini-shape-sorter.ts` (whose copy carries an SS-1 comment
+ * and again in `generate-shape-sorter.ts` (whose copy carries an SS-1 comment
  * explaining that it could not import a `'use client'` module). This module is
  * not a client module, so both now import from here and the third copy is gone.
  */

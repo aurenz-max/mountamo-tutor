@@ -11,13 +11,12 @@ from dataclasses import dataclass
 from typing import Callable, Dict, Any, Optional, List
 import traceback
 
-from google import genai
-from google.genai import types
-from google.genai.types import LiveConnectConfig, SpeechConfig, VoiceConfig, PrebuiltVoiceConfig, Content
+from ...services import ai_types as types
+from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 
 from ...core.config import settings
 from ...services import openai_live
-from ...services.ai_provider import live_provider
+from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LearnerDataNotAllowed, live_allowed
 from ...services.tutor_instructions import for_your_next_reply, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
@@ -30,32 +29,17 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Create separate logger for Gemini interactions
-gemini_logger = logging.getLogger('gemini_lumina_tutor')
-gemini_logger.setLevel(logging.INFO)
+# Create separate logger for AI interactions
+ai_logger = logging.getLogger('ai_lumina_tutor')
+ai_logger.setLevel(logging.INFO)
 
 # Suppress verbose logging
 websockets_logger = logging.getLogger('websockets')
 websockets_logger.setLevel(logging.WARNING)
 
-google_genai_logger = logging.getLogger('google_genai')
-google_genai_logger.setLevel(logging.WARNING)
 
-# Gemini configuration
-client = genai.Client(
-    api_key=settings.GEMINI_API_KEY,
-    http_options={"api_version": "v1beta"},
-)
-
-DEFAULT_VOICE = "Leda"
-# LUMINA_LIVE_MODEL (process env) overrides the Live model for A/B drives.
-# Default flipped to gemini-4-live on the user's 2026-12-15 request (hands-on trial).
-# Before that, gemini-3.8-live from the user's 2026-09-15 ruling (A/B report:
-# qa/tutor-reports/live-model-ab-gemini-3.8-live-2026-09-15.md). Rollback = the
-# 3.8 default, "gemini-3.8-live" (or 3.1: "gemini-3.1-flash-live-preview"), here or via the env override.
-MODEL = os.environ.get("LUMINA_LIVE_MODEL") or "gemini-4-live"
 # Live speech language. Unset, the model infers the language from the audio and
-# the prompt, and gemini-3.8-live drifts into Spanish mid-session.
+# the prompt, and can drift into Spanish mid-session.
 # LUMINA_LIVE_LANGUAGE (process env) overrides it for non-English drives.
 DEFAULT_LANGUAGE = os.environ.get("LUMINA_LIVE_LANGUAGE") or "en-US"
 # Audio constants
@@ -74,7 +58,7 @@ router = APIRouter()
 # With LUMINA_FAULT_MUTE_S > 0 (and ENVIRONMENT explicitly dev), the FIRST
 # cue-classified client text of a session arms a mute window: model output
 # (audio, output transcription, text) is dropped on the way to the client for
-# that many seconds. The session is otherwise fully live — Gemini still hears
+# that many seconds. The session is otherwise fully live — the model still hears
 # and responds — which is exactly the observed stall shape: a dead tutor
 # behind a healthy socket and a silent "Listening…". One-shot per session;
 # LUMINA_FAULT_MUTE_EPISODES caps how many sessions arm per server process
@@ -128,7 +112,7 @@ def _fault_mute_allowed() -> bool:
 
 
 def _fault_drop_allowed() -> bool:
-    """Companion fault: forced mid-session Gemini connection drop
+    """Companion fault: forced mid-session AI connection drop
     (LUMINA_FAULT_DROP_S). Reproduces the observed 1011/1008 "connection died
     mid-sentence" class so the transparent-resume path and its
     continue-don't-regreet steering can be exercised without waiting for
@@ -147,7 +131,7 @@ def _fault_drop_allowed() -> bool:
 # ---------------------------------------------------------------------------
 @dataclass
 class TextQueueEntry:
-    """Entry for the text queue with control over Gemini turn behavior."""
+    """Entry for the text queue with control over AI turn behavior."""
     text: str = ""
     end_of_turn: bool = True  # True = asking for a response; False = not asking
     # Does this message get to cut the tutor off mid-sentence?
@@ -253,7 +237,7 @@ class FloorGate:
     our own text 40-55ms after it landed.
 
     This tracks whether the model is mid-utterance so the single sender can
-    wait its turn. Held OUTSIDE any one Gemini connection: a transparent
+    wait its turn. Held OUTSIDE any one AI connection: a transparent
     resume must not leave the gate believing a dead turn still holds the floor.
     """
 
@@ -269,7 +253,7 @@ class FloorGate:
 
     def take(self) -> None:
         """The model has the floor (or is about to — we set this at SEND time,
-        before Gemini has answered, because the gap between our send and its
+        before the model has answered, because the gap between our send and its
         first audio frame is exactly the window the old code stampeded)."""
         self._quiet.clear()
 
@@ -317,7 +301,7 @@ class PrimitiveState:
     """The student's CURRENT state inside the primitive they are on.
 
     Held server-side and never pushed. Until 2026-08-07 every state change was
-    forwarded to Gemini as a `[CONTEXT UPDATE]` message, nominally "silent". The
+    forwarded to the model as a `[CONTEXT UPDATE]` message, nominally "silent". The
     Live API has no silent mode — send_realtime_input(text=...) always closes the
     turn AND registers as user activity (see :204) — so a slider tick landing
     mid-generation interrupted the tutor. A real session showed 9 of 17 barge-ins
@@ -504,12 +488,12 @@ def should_queue_greeting(
 
     Two reasons it must NOT be queued, and they are different in kind:
 
-    1. ``resumption_handle`` — a WARM RECONNECT. Gemini restores the prior
+    1. ``resumption_handle`` — a WARM RECONNECT. The model restores the prior
        conversation, so a greeting would duplicate one the child already heard.
 
     2. ``owns_opening`` — THE PACK OWNS ITS OPENING LINE (DI-GREET-1, found live
        2026-08-10 on word-flip, session ``5269fc87d6da``). The greeting is queued
-       with ``end_of_turn=True``, so Gemini takes a turn the instant it connects
+       with ``end_of_turn=True``, so the model takes a turn the instant it connects
        — while the client is still waiting for the microphone and has not sent a
        cue yet. A Direct Instruction pack's first spoken words are a
        hand-authored script that arrives seconds later, and the greeting turn
@@ -853,8 +837,8 @@ async def lumina_tutor_session(websocket: WebSocket):
     """
     WebSocket endpoint for Lumina AI Assistant sessions.
     Supports two modes:
-      - standalone: One Gemini session per primitive (tester / single-primitive use)
-      - lesson: One Gemini session per exhibit/lesson (production multi-primitive use)
+      - standalone: One AI session per primitive (tester / single-primitive use)
+      - lesson: One AI session per exhibit/lesson (production multi-primitive use)
     """
     logger.info(f"Lumina Tutor WebSocket connection attempt from: {websocket.client}")
 
@@ -865,7 +849,7 @@ async def lumina_tutor_session(websocket: WebSocket):
     ledger = SessionLedger()
     ledger.write("connection-accepted", client=str(websocket.client))
 
-    gemini_session = None
+    ai_session = None
 
     # Metrics tracking
     counters = SessionCounters()
@@ -902,8 +886,11 @@ async def lumina_tutor_session(websocket: WebSocket):
         user_email = decoded_token.get('email', 'Unknown')
         logger.info(f"Authentication successful for user {user_id} ({user_email})")
         ledger.write("auth-ok", uid=user_id, email=user_email)
-        on_openai = live_provider(user_id, decoded_token.get('email'), decoded_token.get('email_verified') is True) == "openai"
-        live_model = settings.LUMINA_OPENAI_LIVE_MODEL if on_openai else MODEL
+        if not live_allowed(decoded_token):
+            ledger.write("live-not-allowed", uid=user_id)
+            await websocket.close(code=LIVE_NOT_ALLOWED_CODE, reason=str(LearnerDataNotAllowed()))
+            return
+        live_model = settings.LUMINA_OPENAI_LIVE_MODEL
         # This coroutine frame lives for the whole session; without this, the
         # raw auth frame (the full serialized lesson_context, tens of KB in
         # lesson mode) and the JWT stay pinned alongside the parsed copies.
@@ -946,14 +933,14 @@ async def lumina_tutor_session(websocket: WebSocket):
         student_progress = auth_data.get("student_progress", {})
         # Optional resumption handle: present when the client reconnects after its
         # own WebSocket dropped (vs. the server-side transparent resume below).
-        # Seeds the Gemini session so the conversation continues warm, not cold.
+        # Seeds the AI session so the conversation continues warm, not cold.
         initial_resumption_handle = auth_data.get("resumption_handle")
 
         primitive_type = primitive_context.get("primitive_type", "unknown")
         instance_id = primitive_context.get("instance_id", "unknown")
         primitive_data = primitive_context.get("primitive_data", {})
         tutoring_scaffold = primitive_context.get("tutoring")
-        # Optional client-requested tuning of Gemini's automatic voice-activity
+        # Optional client-requested tuning of the model's automatic voice-activity
         # detection. Generic transport: any surface may send it; values are
         # clamped here and unknown keys ignored.
         audio_input = primitive_context.get("audio_input") or {}
@@ -1011,21 +998,18 @@ async def lumina_tutor_session(websocket: WebSocket):
             system_instruction += "\n" + RUNTIME_INSTRUCTION + (MOVE_INSTRUCTION if runtime_spec.get("teachingMoves") else "") + (DEMONSTRATION_INSTRUCTION if runtime_spec.get("demonstrations") else "")
 
         speech_config = SpeechConfig(
-            voice_config=VoiceConfig(
-                prebuilt_voice_config=PrebuiltVoiceConfig(voice_name=DEFAULT_VOICE)
-            ),
             language_code=DEFAULT_LANGUAGE,
         )
 
         def build_realtime_input_config() -> Optional[types.RealtimeInputConfig]:
-            """Map the client's optional audio_input request onto Gemini's
+            """Map the client's optional audio_input request onto the model's
             automatic-VAD knobs. Returns None when nothing was requested so
             default sessions keep default detection."""
             if not isinstance(audio_input, dict) or not audio_input:
                 return None
             # Manual mode: the client's own voice-activity detector brackets
             # every learner turn with activity_start/activity_end messages.
-            # Gemini's automatic VAD is fully disabled — no turn exists unless
+            # The model's automatic VAD is fully disabled — no turn exists unless
             # the client opened one, and turns close when the client says so.
             if audio_input.get("manual_activity") is True:
                 logger.info("Client requested manual voice-activity signaling; automatic VAD disabled")
@@ -1058,38 +1042,31 @@ async def lumina_tutor_session(websocket: WebSocket):
 
         realtime_input_config = build_realtime_input_config()
 
-        def build_gemini_config(handle: Optional[str]) -> LiveConnectConfig:
+        def build_ai_config(handle: Optional[str]) -> LiveConnectConfig:
             """Build the Live config. Two long-session features are always on:
 
             - context_window_compression: slides a window over old context so the
               session never hits the context/duration ceiling that triggers the
               1008 "operation was aborted" close. (Audio-only sessions are capped
               at ~15 min WITHOUT this; enabling it removes the duration limit.)
-            - session_resumption: asks Gemini to emit resumption handles. Passing
+            - session_resumption: asks the model to emit resumption handles. Passing
               the latest handle back on `handle` resumes the SAME conversation
               after a drop, instead of restarting cold. handle=None starts fresh.
             """
             return LiveConnectConfig(
-                response_modalities=["AUDIO"],
                 speech_config=speech_config,
                 realtime_input_config=realtime_input_config,
-                input_audio_transcription=types.AudioTranscriptionConfig(),
-                output_audio_transcription=types.AudioTranscriptionConfig(),
-                context_window_compression=types.ContextWindowCompressionConfig(
-                    trigger_tokens=104857,
-                    sliding_window=types.SlidingWindow(target_tokens=52428),
-                ),
                 session_resumption=types.SessionResumptionConfig(handle=handle),
                 system_instruction=Content(parts=[{"text": system_instruction}]),
                 tools=((([runtime_tool(runtime_spec)] if runtime_spec else []) +
                         ([activity_tool(sandbox_spec)] if sandbox_enabled else [])) or None),
             )
 
-        logger.info("Starting Gemini Live session for Lumina tutoring...")
+        logger.info("Starting Live voice session for Lumina tutoring...")
 
-        # --- Shared state that persists ACROSS Gemini (re)connections ---------
+        # --- Shared state that persists ACROSS the model (re)connections ---------
         # The client WebSocket, queues, and the latest resumption handle all
-        # outlive any single Gemini connection so a transparent resume keeps the
+        # outlive any single AI connection so a transparent resume keeps the
         # student's session unbroken.
         text_queue: asyncio.Queue = asyncio.Queue()
         audio_queue: asyncio.Queue = asyncio.Queue()
@@ -1107,7 +1084,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         # Set when the client disconnects or a fatal error makes resuming moot —
         # breaks the reconnection loop below.
         stop_event = asyncio.Event()
-        # Latest resumption handle from Gemini (mutable holder so closures share it).
+        # Latest resumption handle from the model (mutable holder so closures share it).
         resumption_handle: Dict[str, Optional[str]] = {"value": initial_resumption_handle}
         # Fault-injection mute window for THIS session (see module docblock).
         # until=0.0 means never armed; armed once, by the first cue-classified
@@ -1126,7 +1103,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                 f"LUMINA_FAULT_DROP_S={settings.LUMINA_FAULT_DROP_S} is armed-able "
                 f"(ENVIRONMENT={settings.ENVIRONMENT}) — forced-drop fault active"
             )
-        # Whether the LAST Gemini connection died while a model turn was
+        # Whether the LAST AI connection died while a model turn was
         # streaming — decides how the resume steers the tutor (finish the
         # thought vs. silently keep waiting).
         interrupt_state: Dict[str, bool] = {"mid_turn": False}
@@ -1186,12 +1163,12 @@ async def lumina_tutor_session(websocket: WebSocket):
         })
 
         # Queue initial greeting based on session mode.
-        # Skip it entirely on a warm client reconnect (handle supplied): Gemini
+        # Skip it entirely on a warm client reconnect (handle supplied): the model
         # restores the prior conversation, so a fresh greeting would duplicate.
         #
         # ⚠️ ALSO SKIP IT WHEN THE PACK OWNS ITS OPENING LINE (DI-GREET-1, found
         # live 2026-08-10 on word-flip, session 5269fc87d6da). This block sends
-        # "Greet the student warmly…" with end_of_turn=True, so Gemini TAKES A
+        # "Greet the student warmly…" with end_of_turn=True, so the model TAKES A
         # TURN the moment it connects. For a Direct Instruction pack the first
         # spoken words are a hand-authored script sent seconds later (the client
         # is still waiting on the mic), and the greeting turn gets there first:
@@ -1254,7 +1231,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                 logger.error(f"Error in ws_sender: {e}")
 
         async def handle_client_messages():
-            """Client protocol — the minimal set that drives Gemini Live.
+            """Client protocol — the minimal set that drives Live voice.
 
             Anything that is only WORDS for the model arrives as `text`,
             composed by the frontend (hint requests included — the client
@@ -1510,10 +1487,10 @@ async def lumina_tutor_session(websocket: WebSocket):
                 except asyncio.QueueEmpty:
                     return True
 
-        async def handle_text_to_gemini(session):
-            """The floor gate: the ONE place text reaches Gemini.
+        async def handle_text_to_ai(session):
+            """The floor gate: the ONE place text reaches the model.
 
-            Gemini 3.1+ rejects send_client_content mid-session (1007), so
+            The model 3.1+ rejects send_client_content mid-session (1007), so
             every message here is a send_realtime_input — which always
             closes the turn. That makes the model's turn the scarce
             resource, and this loop is what rations it:
@@ -1522,7 +1499,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                  whatever the lesson fires meanwhile;
               2. settle briefly so a burst of cues becomes one turn;
               3. drop cues a newer one of the same kind superseded;
-              4. send ONE message and assume the floor until Gemini's
+              4. send ONE message and assume the floor until the model's
                  turn ends.
 
             Before this existed, each cue source sent the instant it fired:
@@ -1564,7 +1541,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                                     floor.wedged += 1
                                     logger.error(
                                         f"Floor watchdog fired after {FLOOR_WATCHDOG_S}s — "
-                                        "a Gemini turn never reported an end. Sending "
+                                        "an AI turn never reported an end. Sending "
                                         "anyway; this is a bug, not backpressure."
                                     )
                                     break
@@ -1653,7 +1630,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                     if cut_in:
                         floor.interrupted += 1
                     logger.info(
-                        f"Sending text to Gemini (end_of_turn={end_of_turn}, "
+                        f"Sending text to the model (end_of_turn={end_of_turn}, "
                         f"cues={len(parts)}, waited={waited_ms}ms"
                         f"{', CUT IN on the tutor (caller asked)' if cut_in else ''}"
                         f"{', WATCHDOG' if wedged else ''}): {text[:100]}..."
@@ -1661,9 +1638,9 @@ async def lumina_tutor_session(websocket: WebSocket):
                     cue_turn["on"] = any(e.scripted for e in kept.values())
                     cue_turn["through_interrupt"] = cut_in and cue_turn["on"]
                     await session.send_realtime_input(text=text)
-                    logger.info(f"Text sent to Gemini successfully")
+                    logger.info(f"Text sent to the model successfully")
                     ledger.write(
-                        "text-to-gemini",
+                        "text-to-ai",
                         kind=text_kind,
                         end_of_turn=end_of_turn,
                         cue_turn=cue_turn["on"],
@@ -1725,7 +1702,7 @@ async def lumina_tutor_session(websocket: WebSocket):
 
                     # Companion fault (dev only): forced connection drop N
                     # seconds after the first cue-classified text — drives
-                    # the real gemini-error → transparent-resume path.
+                    # the real ai-error → transparent-resume path.
                     if (
                         fault_drop["at"] == 0.0
                         and text_kind != "text"
@@ -1736,7 +1713,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                         _FAULT_DROP_SESSIONS_ARMED["count"] += 1
                         fault_drop["at"] = time.monotonic() + settings.LUMINA_FAULT_DROP_S
                         logger.warning(
-                            f"FAULT INJECTION: Gemini connection will be force-dropped in "
+                            f"FAULT INJECTION: AI connection will be force-dropped in "
                             f"{settings.LUMINA_FAULT_DROP_S}s (episode "
                             f"{_FAULT_DROP_SESSIONS_ARMED['count']})"
                         )
@@ -1747,28 +1724,27 @@ async def lumina_tutor_session(websocket: WebSocket):
                             trigger=text_kind,
                         )
             except Exception as e:
-                logger.error(f"Error sending text to Gemini: {e}")
+                logger.error(f"Error sending text to the model: {e}")
                 logger.error(f"Full traceback: {traceback.format_exc()}")
 
-        async def handle_audio_to_gemini(session):
+        async def handle_audio_to_ai(session):
             """Send audio frames and client activity brackets, in order."""
             try:
                 while True:
                     item = await audio_queue.get()
                     if isinstance(item, dict) and "held" in item:
                         voice_turns["held"] = item["held"]
-                        if on_openai:
-                            await session.hold_turns(item["held"])
+                        await session.hold_turns(item["held"])
                         ledger.write("voice-turns", held=item["held"])
                         continue
                     if isinstance(item, dict) and "activity" in item:
                         if item["activity"] == "activity_start":
                             await session.send_realtime_input(activity_start=types.ActivityStart())
                         else:
-                            # A blip is a click or a bump: OpenAI is not asked to answer it. Gemini decides that itself.
-                            await session.send_realtime_input(activity_end=types.ActivityEnd(), **({"blip": True} if on_openai and item["blip"] else {}))
+                            # A blip is a click or a bump: the model is not asked to answer it.
+                            await session.send_realtime_input(activity_end=types.ActivityEnd(), **({"blip": True} if item["blip"] else {}))
                             floor.expect_reply(FLOOR_REPLY_EXPECT_S)
-                        logger.info(f"Sent {item['activity']} to Gemini")
+                        logger.info(f"Sent {item['activity']} to the model")
                         ledger.write("activity-signal", signal=item["activity"], blip=item["blip"])
                         continue
                     await session.send_realtime_input(
@@ -1777,15 +1753,15 @@ async def lumina_tutor_session(websocket: WebSocket):
                             mime_type=f"{FORMAT};rate={SEND_SAMPLE_RATE}"
                         )
                     )
-                    logger.debug("Sent audio chunk to Gemini (%d bytes base64)", len(item))
+                    logger.debug("Sent audio chunk to the model (%d bytes base64)", len(item))
             except Exception as e:
-                logger.error(f"Error sending audio to Gemini: {e}")
+                logger.error(f"Error sending audio to the model: {e}")
 
-        async def handle_gemini_responses(session) -> str:
-            """Handle responses from Gemini and send to client via ws_send_queue.
+        async def handle_ai_responses(session) -> str:
+            """Handle responses from the model and send to client via ws_send_queue.
 
             Returns a signal for the reconnection loop:
-              - 'reconnect': Gemini sent GoAway, or the connection aborted while
+              - 'reconnect': the model sent GoAway, or the connection aborted while
                 we hold a resumption handle — resume the SAME conversation.
               - 'stop': nothing left to resume (no handle) or terminal error.
             """
@@ -1821,7 +1797,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                     f"{audio_frames} audio frames, {audio_bytes} bytes."
                 )
                 ledger.write(
-                    "gemini-turn-end", turn=turn_count, via=via,
+                    "ai-turn-end", turn=turn_count, via=via,
                     audio_frames=audio_frames, audio_bytes=audio_bytes,
                 )
                 floor.release()
@@ -1830,8 +1806,8 @@ async def lumina_tutor_session(websocket: WebSocket):
             try:
                 while True:
                     turn_count += 1
-                    logger.info(f"Waiting for Gemini response (turn {turn_count})...")
-                    ledger.write("gemini-turn-start", turn=turn_count, resume=resume_count)
+                    logger.info(f"Waiting for AI response (turn {turn_count})...")
+                    ledger.write("ai-turn-start", turn=turn_count, resume=resume_count)
                     go_away_pending = False
                     turn_had_content = False
                     # Per-turn audio accounting. Without this, "the tutor
@@ -1869,7 +1845,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                             fault_drop["at"] = 0.0
                             ledger.write("fault-drop-fired", turn=turn_count)
                             raise RuntimeError(
-                                "FAULT INJECTION: forced Gemini connection drop "
+                                "FAULT INJECTION: forced AI connection drop "
                                 "(LUMINA_FAULT_DROP_S)"
                             )
 
@@ -1878,7 +1854,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                         sru = getattr(response, 'session_resumption_update', None)
                         if sru is not None and getattr(sru, 'new_handle', None):
                             resumption_handle["value"] = sru.new_handle
-                            gemini_logger.debug("Stored session resumption handle")
+                            ai_logger.debug("Stored session resumption handle")
                             # Forward to the client too, so that if the whole
                             # client socket drops, its reconnect can resume warm.
                             await ws_send_queue.put({
@@ -1886,15 +1862,15 @@ async def lumina_tutor_session(websocket: WebSocket):
                                 "handle": sru.new_handle,
                             })
 
-                        # GoAway = Gemini's native "this connection is about to
+                        # GoAway = the model's native "this connection is about to
                         # close" signal (the real liveness check). Flag it; we
                         # finish processing THIS response, then resume.
                         go_away = getattr(response, 'go_away', None)
                         if go_away is not None:
                             time_left = getattr(go_away, 'time_left', None)
-                            logger.warning(f"Gemini GoAway received (time_left={time_left}); will resume")
+                            logger.warning(f"the model GoAway received (time_left={time_left}); will resume")
                             # mid_turn=True means a generation was in flight when
-                            # Gemini said goodbye — the resume path currently does
+                            # The model said goodbye — the resume path currently does
                             # NOT re-cue it (DI BACKLOG item 5 suspect (a)).
                             ledger.write(
                                 "go-away",
@@ -1909,13 +1885,13 @@ async def lumina_tutor_session(websocket: WebSocket):
                         sc = getattr(response, 'server_content', None)
                         if sc:
                             turn_had_content = True
-                            # Barge-in: Gemini cancelled the rest of its generation
+                            # Barge-in: the model cancelled the rest of its generation
                             # because the user started speaking (activity_start under
                             # manual VAD, or automatic VAD detection). Forward it
                             # immediately so the client flushes buffered tutor audio
                             # instead of playing a tail the model already abandoned.
                             if getattr(sc, 'interrupted', False):
-                                logger.info("Gemini generation interrupted by user activity (barge-in)")
+                                logger.info("AI generation interrupted by user activity (barge-in)")
                                 ledger.write("barge-in", turn=turn_count)
                                 if cue_turn["through_interrupt"]:
                                     cue_turn["through_interrupt"] = False
@@ -1933,10 +1909,10 @@ async def lumina_tutor_session(websocket: WebSocket):
                                 if getattr(part, 'text', None):
                                     # Model thinking is not student-facing
                                     if getattr(part, 'thought', False):
-                                        gemini_logger.info(f"Model thinking: {part.text[:100]}...")
+                                        ai_logger.info(f"Model thinking: {part.text[:100]}...")
                                         continue
 
-                                    gemini_logger.info(f"Received text from Gemini: {part.text[:100]}...")
+                                    ai_logger.info(f"Received text from the model: {part.text[:100]}...")
                                     clean_text = part.text.strip()
                                     if clean_text and not fault_muted():
                                         logger.info(f"AI text response: {clean_text}")
@@ -1969,7 +1945,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                                                 "data": audio_b64
                                             })
                                     else:
-                                        gemini_logger.warning(f"inline_data present but no data: {part.inline_data}")
+                                        ai_logger.warning(f"inline_data present but no data: {part.inline_data}")
 
                             # Handle output transcription
                             ai_text = getattr(getattr(sc, 'output_transcription', None), 'text', None)
@@ -1979,7 +1955,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                             elif ai_text:
                                 logger.info(f"AI transcription: {ai_text}")
                                 # Still ledgered when fault-muted: the ledger
-                                # must show what Gemini SAID while the client
+                                # must show what the model SAID while the client
                                 # heard nothing — that asymmetry IS the
                                 # induced stall's diagnosable signature.
                                 ledger.write("ai-transcript", turn=turn_count, text=ai_text)
@@ -2013,23 +1989,23 @@ async def lumina_tutor_session(websocket: WebSocket):
                     await turn_end("iterator")
 
             except WebSocketDisconnect:
-                logger.info("WebSocket disconnected while receiving from Gemini.")
+                logger.info("WebSocket disconnected while receiving from the model.")
                 return 'stop'
             except asyncio.CancelledError:
-                logger.info("Gemini response handler task was cancelled.")
+                logger.info("AI response handler task was cancelled.")
                 raise
             except Exception as e:
-                # The Gemini connection dropped (e.g. 1008 abort, network).
+                # The AI connection dropped (e.g. 1008 abort, network).
                 # If we hold a resumption handle, resume the conversation;
                 # otherwise there's nothing to continue from.
                 # Free the floor first: a turn that died with its
                 # connection holds it forever otherwise, and every queued
                 # cue would sit out the full ceiling before shipping.
                 floor.release()
-                logger.error(f"Error handling Gemini responses: {e}")
+                logger.error(f"Error handling AI responses: {e}")
                 logger.error(f"Full traceback: {traceback.format_exc()}")
                 ledger.write(
-                    "gemini-error",
+                    "ai-error",
                     error=str(e),
                     will_resume=bool(resumption_handle["value"]),
                 )
@@ -2048,8 +2024,8 @@ async def lumina_tutor_session(websocket: WebSocket):
 
         # ------------------------------------------------------------------
         # Client-facing tasks live for the WHOLE session — they read/write the
-        # client WebSocket and queues, independent of any single Gemini
-        # connection, so they survive transparent Gemini resumes.
+        # client WebSocket and queues, independent of any single the model
+        # connection, so they survive transparent the model resumes.
         # ------------------------------------------------------------------
         client_tasks = [
             asyncio.create_task(handle_client_messages()),
@@ -2062,23 +2038,22 @@ async def lumina_tutor_session(websocket: WebSocket):
         resume_count = 0
 
         try:
-            # Transparent reconnection loop. Each iteration owns one Gemini
+            # Transparent reconnection loop. Each iteration owns one the model
             # connection; on GoAway / drop (with a handle) we loop and resume
             # the same conversation without the client noticing.
             while not stop_event.is_set():
                 resuming = resumption_handle["value"] is not None
-                config = build_gemini_config(resumption_handle["value"])
+                config = build_ai_config(resumption_handle["value"])
 
                 try:
-                    live = openai_live.connect(config) if on_openai else client.aio.live.connect(model=MODEL, config=config)
-                    async with live as session:
-                        gemini_session = session
+                    async with openai_live.connect(config) as session:
+                        ai_session = session
                         logger.info(
-                            f"Gemini Live session connected "
+                            f"Live voice session connected "
                             f"({'resuming' if resuming else 'fresh'}, resume #{resume_count}, model={live_model})"
                         )
                         ledger.write(
-                            "gemini-connected",
+                            "ai-connected",
                             model=live_model,
                             fresh=not resuming,
                             resume=resume_count,
@@ -2126,46 +2101,46 @@ async def lumina_tutor_session(websocket: WebSocket):
                                     end_of_turn=False,
                                 ))
 
-                        if on_openai and voice_turns["held"]:
+                        session.note = ledger.write
+                        if voice_turns["held"]:
                             await session.hold_turns(True)
 
-                        # Per-connection Gemini I/O tasks. Queues persist across
+                        # Per-connection the model I/O tasks. Queues persist across
                         # reconnects, so any text/audio queued mid-drop still sends.
-                        gemini_tasks = [
-                            asyncio.create_task(handle_text_to_gemini(session)),
-                            asyncio.create_task(handle_audio_to_gemini(session)),
+                        ai_tasks = [
+                            asyncio.create_task(handle_text_to_ai(session)),
+                            asyncio.create_task(handle_audio_to_ai(session)),
                         ]
                         if tool_bridge:
-                            gemini_tasks.append(asyncio.create_task(handle_tool_responses(session)))
-                        response_task = asyncio.create_task(handle_gemini_responses(session))
+                            ai_tasks.append(asyncio.create_task(handle_tool_responses(session)))
+                        response_task = asyncio.create_task(handle_ai_responses(session))
                         stop_task = asyncio.create_task(stop_event.wait())
 
-                        # End this connection when Gemini's response handler returns
+                        # End this connection when the model's response handler returns
                         # (turn loop ended / GoAway / drop) OR the client disconnects.
                         done, _ = await asyncio.wait(
                             {response_task, stop_task},
                             return_when=asyncio.FIRST_COMPLETED,
                         )
 
-                        for t in (*gemini_tasks, response_task, stop_task):
+                        for t in (*ai_tasks, response_task, stop_task):
                             if not t.done():
                                 t.cancel()
-                        await asyncio.gather(*gemini_tasks, response_task, stop_task,
+                        await asyncio.gather(*ai_tasks, response_task, stop_task,
                                              return_exceptions=True)
                         if tool_bridge:
                             await tool_bridge.reset()
                             while not tool_response_queue.empty():
                                 tool_response_queue.get_nowait()
 
-                        if on_openai:
-                            ledger.write("live-spend", model=live_model, **session.usage)
+                        ledger.write("live-spend", model=live_model, **session.usage)
                         outcome = response_task.result() if response_task in done else 'stop'
                 except Exception as connect_err:
                     # connect() (or its teardown) failed. If we were resuming,
                     # the handle is likely stale/expired — drop it and retry cold
                     # so the student keeps a working tutor instead of a dead one.
-                    logger.error(f"Gemini connect failed (resuming={resuming}): {connect_err}")
-                    ledger.write("gemini-connect-failed", resuming=resuming, error=str(connect_err))
+                    logger.error(f"the model connect failed (resuming={resuming}): {connect_err}")
+                    ledger.write("ai-connect-failed", resuming=resuming, error=str(connect_err))
                     if resuming:
                         logger.info("Discarding stale resumption handle; retrying cold")
                         resumption_handle["value"] = None
@@ -2182,12 +2157,12 @@ async def lumina_tutor_session(websocket: WebSocket):
                 if outcome == 'reconnect' and resumption_handle["value"]:
                     resume_count += 1
                     if resume_count > MAX_RESUMES:
-                        logger.warning("Max Gemini resumes reached — ending session")
+                        logger.warning("Max the model resumes reached — ending session")
                         ledger.write("max-resumes", resumes=resume_count)
                         break
-                    logger.info(f"Resuming Gemini session (attempt {resume_count})")
+                    logger.info(f"Resuming AI session (attempt {resume_count})")
                     ledger.write(
-                        "gemini-resume",
+                        "ai-resume",
                         attempt=resume_count,
                         pending_text=text_queue.qsize(),
                         pending_audio=audio_queue.qsize(),
@@ -2221,7 +2196,7 @@ async def lumina_tutor_session(websocket: WebSocket):
             try:
                 await websocket.send_json({
                     "type": "session_ended",
-                    "reason": "gemini_session_closed",
+                    "reason": "ai_session_closed",
                     "message": "The tutor session has ended. Reconnect to keep going.",
                 })
                 logger.info("Sent session_ended notification to client")
@@ -2247,16 +2222,16 @@ async def lumina_tutor_session(websocket: WebSocket):
         except:
             pass
     finally:
-        if gemini_session:
+        if ai_session:
             try:
-                await gemini_session.close()
-                logger.info("Gemini session ended")
+                await ai_session.close()
+                logger.info("AI session ended")
             except:
                 pass
 
         # Log final metrics. Hint counts live client-side now (hints arrive as
         # composed `text`); per-send detail is already in the ledger's
-        # text-to-gemini events.
+        # text-to-ai events.
         logger.info(f"Session metrics (mode={session_mode}) - Interactions: {counters.total_interactions}, Turns: {counters.conversation_turns}, Voice: {counters.voice_interactions}")
         ledger.write(
             "session-end",

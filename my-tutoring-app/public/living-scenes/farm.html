@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The living farm</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="A 3D farm to explore. Drag to travel past the barn, pond, sheep and fields, or tap an animal to visit it. A slider moves the sun from morning to night, and buttons bring rain, snow or wind. Animals graze, shelter and sleep. Painted, toy-like look; a small open world for young children.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#8fb8dc;color:#fff;font:600 17px/1.35 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+canvas.held{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%;width:60px;height:60px;background:#0f2a63b8;box-shadow:inset 0 0 0 2px #93c5fd66,inset 0 2px 0 #ffffff40}
+button svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+button:hover{background:#17407fd0}
+button[aria-pressed=true]{background:#e0f2fe;color:#0f2a63;box-shadow:inset 0 0 0 2px #fff}
+button:focus-visible,input:focus-visible{outline:4px solid #67e8f9;outline-offset:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;max-width:1120px;margin:auto;padding:16px max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));pointer-events:none}
+.bar>*{pointer-events:auto}
+.sky{display:block;position:relative;height:60px}
+.sky input{position:relative;appearance:none;-webkit-appearance:none;width:100%;height:60px;margin:0;background:none;cursor:pointer;touch-action:none}
+.sky::before{content:"";position:absolute;inset:16px 0;border-radius:14px;background:linear-gradient(90deg,#0b1640,#1b2a66 12%,#e58a5e 21%,#9cc9ef 31%,#4d9be6 50%,#9cc9ef 70%,#e2785a 82%,#2a2c6e 90%,#0b1640);box-shadow:inset 0 0 0 2px #ffffff59}
+.sky input::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:58px;border:0;background:var(--orb) center/contain no-repeat}
+.sky input::-moz-range-thumb{width:58px;height:58px;border:0;background:var(--orb) center/contain no-repeat}
+.sky input::-webkit-slider-runnable-track{height:60px}
+.row{display:flex;gap:10px}
+.side{position:fixed;top:50%;margin-top:-34px;width:68px;height:68px}
+.side svg{width:38px;height:38px}
+#left{left:max(14px,env(safe-area-inset-left))}#right{right:max(14px,env(safe-area-inset-right))}
+#name{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;transition:opacity .35s}
+#name b{font-size:40px;line-height:60px;padding:0 28px;border-radius:30px;background:#0f2a63b8;box-shadow:inset 0 0 0 2px #93c5fd66}
+#name[hidden]{display:none}
+#sound{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right))}
+#hint{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 36px);margin:0;padding:10px 20px;border-radius:22px;background:#0b1f4dcc;text-align:center;transition:opacity .6s;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:linear-gradient(#5d9fdd,#cfe4f3 62%,#86b256 62.2%,#5f9138);transition:opacity .8s;text-shadow:0 1px 6px #0b2a5580;padding:24px;text-align:center}
+#load h1{margin:0;font-size:clamp(36px,7vw,52px);line-height:1.05}
+#load i{display:block;width:min(320px,70vw);height:16px;border-radius:8px;background:#0f2a6366;overflow:hidden}
+#load i::before{content:"";display:block;height:100%;width:var(--p,4%);border-radius:8px;background:#fff;transition:width .2s}
+@media(max-width:700px){.bar{grid-template-columns:1fr;justify-items:center}.sky{width:100%}#hint{bottom:196px}.side{width:56px;height:56px}#name b{font-size:32px}button{width:56px;height:56px}}
+@media(max-height:430px){.bar{grid-template-columns:minmax(0,1fr) auto}#hint{bottom:96px}button{width:50px;height:50px}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A farm in 3D. Arrow keys travel; Enter visits the nearest animal; Escape goes back."></canvas>
+<button id="left" class="side" aria-label="Go back along the path"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="right" class="side" aria-label="Go on along the path"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="name" hidden aria-live="polite"><button id="back" aria-label="Back to the path"><svg viewBox="0 0 24 24"><path d="M9 6l-5 5 5 5M4.5 11H14a5 5 0 010 10h-2"/></svg></button><b></b></div>
+<button id="sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.500zM15.5 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/></svg></button>
+<p id="hint">Drag to travel. Tap an animal to visit it. Slide the sun.</p>
+<div class="bar">
+  <label class="sky"><input id="hour" type="range" min="0" max="24" step="0.02" value="9.2" aria-label="Time of day"></label>
+  <div class="row" id="weather" role="group" aria-label="Weather">
+    <button data-w="sun" aria-label="Sunny" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.500M12 19v2.500M2.5 12H5M19 12h2.500M5.3 5.300L7 7M17 17l1.7 1.700M18.7 5.300L17 7M7 17l-1.7 1.7"/></svg></button>
+    <button data-w="rain" aria-label="Rain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 14.500a4 4 0 01.3-8A5.5 5.5 0 0117.6 8a3.3 3.3 0 01-.300 6.500zM8 18l-1 3M12.5 18l-1 3M17 18l-1 3"/></svg></button>
+    <button data-w="snow" aria-label="Snow" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9M9.5 4.500L12 7l2.5-2.500M9.5 19.500L12 17l2.5 2.5"/></svg></button>
+    <button data-w="wind" aria-label="Windy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h11a2.8 2.8 0 10-2.8-2.800M3 13h15.500a2.8 2.8 0 11-2.8 2.800M3 17h7a2.2 2.2 0 11-2.2 2.2"/></svg></button>
+  </div>
+</div>
+<div id="load"><h1>The living farm</h1><i role="progressbar" aria-label="Loading"></i><span id="say">Waking the animals</span></div>
+<script type="module">
+import { loadMeshes } from './engine.js';
+import { farmSound, startFarm } from './farm.js';
+const $ = (i) => document.getElementById(i), view = $('view'), hour = $('hour'), load = $('load');
+const orb = (body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'>${body}</svg>`)}")`;
+const SUN = orb("<g stroke='#fff3b8' stroke-width='5' stroke-linecap='round'><path d='M30 3v5M30 52v5M3 30h5M52 30h5M11 11l3.5 3.500M45.5 45.500L49 49M49 11l-3.5 3.500M14.5 45.500L11 49'/></g><circle cx='30' cy='30' r='17' fill='#ffc62e' stroke='#fff' stroke-width='3'/>"), MOON = orb("<circle cx='30' cy='30' r='21' fill='#dfe7f7' stroke='#fff' stroke-width='3'/><circle cx='23' cy='24' r='4.5' fill='#b9c6e2'/><circle cx='36' cy='36' r='6' fill='#b9c6e2'/><circle cx='37' cy='21' r='3' fill='#b9c6e2'/>");
+try {
+  const farm = window.farm = await startFarm(view, await loadMeshes('./farm.meshes', p => load.style.setProperty('--p', `${4 + 96 * p}%`)), { onTick });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) farm.s.drift = false;
+  let sliding = false, face = '', shown = null, sound = null;
+  function onTick(s) {
+    if (!sliding && s.want === null) hour.value = s.hour; const f = +hour.value > 5.6 && +hour.value < 20.4 ? 'sun' : 'moon'; if (f !== face) hour.style.setProperty('--orb', (face = f) === 'sun' ? SUN : MOON);
+    const who = s.visit && !s.visit.leave ? s.visit.who : null; if (who !== shown) { shown = who; $('name').hidden = !who; if (who) $('name').lastElementChild.textContent = who.kind; }
+  }
+  const met = () => { $('hint').style.opacity = 0; };
+  hour.style.setProperty('--orb', SUN); farm.start(); load.style.opacity = 0; setTimeout(() => load.remove(), 900);
+  // One finger travels, or walks round the animal being visited. Two fingers, or the wheel, come closer.
+  const P = new Map(); let moved = 0, v = 0, apart = 0, t0 = 0;
+  view.addEventListener('pointerdown', e => { try { view.setPointerCapture(e.pointerId); } catch {} P.set(e.pointerId, [e.clientX, e.clientY, e.timeStamp]); if (P.size === 1) { moved = v = 0; t0 = e.timeStamp; farm.s.hold = true; farm.s.speed = 0; view.classList.add('held'); } apart = 0; });
+  view.addEventListener('pointermove', e => {
+    const p = P.get(e.pointerId); if (!p) return; const w = view.clientWidth, h = view.clientHeight, dx = (e.clientX - p[0]) / w, dy = (e.clientY - p[1]) / h, dt = Math.max(1, e.timeStamp - p[2]) / 1000; P.set(e.pointerId, [e.clientX, e.clientY, e.timeStamp]);
+    if (P.size > 1) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (apart) farm.zoom(apart / d); apart = d; moved = 1; return; }
+    moved += Math.hypot(e.clientX - p[0], e.clientY - p[1]); if (moved > 8) { farm.drag(dx, dy); v = v * 0.7 + (dx / dt) * 0.3; met(); }
+  });
+  const up = (e) => { if (!P.delete(e.pointerId) || P.size) return; farm.s.hold = false; view.classList.remove('held'); if (e.type === 'pointercancel') return; if (moved > 8) { if (e.timeStamp - t0 < 1200) farm.fling(v); return; } const r = view.getBoundingClientRect(), b = farm.at((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (b) { farm.visitThing(b); met(); } else farm.leave(); };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('wheel', e => { e.preventDefault(); farm.s.visit ? farm.zoom(Math.exp(e.deltaY * 0.0012)) : farm.go(-Math.sign(e.deltaY) * 0.22); met(); }, { passive: false });
+  const go = (n) => { farm.go(n); met(); }; $('left').onclick = () => go(-1.15); $('right').onclick = () => go(1.15); $('back').onclick = () => farm.leave();
+  addEventListener('keydown', e => { if (e.target === hour) return; const k = { ArrowLeft: () => go(-0.6), ArrowDown: () => go(-0.6), ArrowRight: () => go(0.6), ArrowUp: () => go(0.6), Escape: () => farm.leave() }[e.key]; if (k) { k(); e.preventDefault(); } else if (e.key === 'Enter' && e.target === view) { const b = farm.near(); if (b) farm.visitThing(b); } });
+  hour.addEventListener('pointerdown', () => { sliding = true; }); for (const n of ['pointerup', 'pointercancel', 'change']) hour.addEventListener(n, () => { sliding = false; }); hour.addEventListener('input', () => { farm.setHour(+hour.value); met(); });
+  $('weather').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; farm.setWeather(b.dataset.w); for (const q of $('weather').children) q.setAttribute('aria-pressed', q === b); met(); };
+  $('sound').onclick = () => { const on = $('sound').getAttribute('aria-pressed') !== 'true'; $('sound').setAttribute('aria-pressed', on); try { (sound ??= farmSound(farm)).on(on); } catch {} };
+} catch (e) { $('say').textContent = e.message; load.querySelector('i').remove(); console.error(e); }
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
  * render, compute and check, and every result comes back for the agent to read.
  */
 
-import { Type, type FunctionDeclaration } from '@google/genai';
+import { Type, type FunctionDeclaration } from '../../aiProvider/aiTypes';
 import { formatCatalogForPrompt, REGISTERED_STEP_TYPES } from '../registry';
 import {
   formatAuthoringContractForPrompt,

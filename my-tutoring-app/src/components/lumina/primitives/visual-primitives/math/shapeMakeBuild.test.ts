@@ -3,7 +3,7 @@
  * oracle, without a component.
  */
 import { describe, expect, it } from 'vitest';
-import { keepWatchLine } from '../../../service/build-layer/gemini-build-watch';
+import { keepWatchLine } from '../../../service/build-layer/generate-build-watch';
 import { shapeBuilderOracle, searchForms } from '../../../service/qa/oracles/shape-builder';
 import {
   EMPTY_BUILD, SHAPE_ASK_MENU, SHAPE_WATCH_NEVER_SAY, askIsOpen, asksFor, fewerProperties, formKey, readShape,

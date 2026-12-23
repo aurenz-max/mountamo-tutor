@@ -1,7 +1,7 @@
 # Contract: story-bridge
 
 - **Derived:** 2026-09-29 · evidence window: workspace rollout C3 + w1 payloads + `StoryBridge.workspace.test.tsx` + `storyBridgeDomain.test.ts` + git; re-based onto the boss 2026-10-20
-- **Component:** `primitives/visual-primitives/literacy/StoryBridge.tsx` (workspace only) + `storyBridge.card.ts` + `storyBridge.boss.ts` + `storyBridgeDomain.ts` (build gates, ask, key, misses, scene) + `storyBridgeLevers.ts` (lever set) · **Generator:** `service/literacy/gemini-story-bridge.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`story-bridge`)
+- **Component:** `primitives/visual-primitives/literacy/StoryBridge.tsx` (workspace only) + `storyBridge.card.ts` + `storyBridge.boss.ts` + `storyBridgeDomain.ts` (build gates, ask, key, misses, scene) + `storyBridgeLevers.ts` (lever set) · **Generator:** `service/literacy/generate-story-bridge.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`story-bridge`)
 - **Status:** ACTIVE (no open conflicts)
 
 Static derivation for the story-bridge slice of handoff 22 L4.

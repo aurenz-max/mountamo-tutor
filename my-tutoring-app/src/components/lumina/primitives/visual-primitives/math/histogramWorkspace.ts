@@ -23,7 +23,7 @@ export interface Bin {
  * The bars the learner sees: bins of `binWidth` from `binStart` (or the first edge at or below the smallest value).
  * Each bar holds its left edge up to, not including, its right edge, except the LAST bar, which also holds its right
  * edge: a value equal to the axis maximum (a quiz score of 100) is in the top bar. Before 2026-10-09 it was in no bar.
- * The one bin function for the component, the generator (`gemini-histogram.ts`) and the oracle.
+ * The one bin function for the component, the generator (`generate-histogram.ts`) and the oracle.
  */
 export function computeBins(data: number[], binWidth: number, binStart: number): Bin[] {
   if (data.length === 0 || binWidth <= 0) return [];

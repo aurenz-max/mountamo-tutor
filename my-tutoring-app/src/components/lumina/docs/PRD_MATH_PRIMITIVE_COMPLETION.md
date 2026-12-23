@@ -116,27 +116,27 @@ Per-primitive: 4 touches (~30 min coding + `/eval-test` per eval mode). Template
 
 | # | Primitive | Grade | Prompt site | Eval modes |
 |---|---|---|---|---|
-| 1 | `ten-frame` | K-1 | [gemini-ten-frame.ts:291](../service/math/gemini-ten-frame.ts#L291) — `Generate 3-5` → `Generate 4-6` | build, subitize, make_ten, add, subtract |
-| 2 | `number-bond` | K-3 | [gemini-number-bond.ts:287](../service/math/gemini-number-bond.ts#L287) — config default `'3-5'` → `'4-6'` | decompose, missing-part, fact-family, build-equation |
-| 3 | `counting-board` | K-2 | [gemini-counting-board.ts:283](../service/math/gemini-counting-board.ts#L283) — `Generate 3-5` → `Generate 4-6` | per-mode count pools |
-| 4 | `regrouping-workbench` | 1-3 | [gemini-regrouping-workbench.ts:304](../service/math/gemini-regrouping-workbench.ts#L304) — `Generate 3-5` → `Generate 4-6` | add, subtract, mixed |
+| 1 | `ten-frame` | K-1 | [generate-ten-frame.ts:291](../service/math/generate-ten-frame.ts#L291) — `Generate 3-5` → `Generate 4-6` | build, subitize, make_ten, add, subtract |
+| 2 | `number-bond` | K-3 | [generate-number-bond.ts:287](../service/math/generate-number-bond.ts#L287) — config default `'3-5'` → `'4-6'` | decompose, missing-part, fact-family, build-equation |
+| 3 | `counting-board` | K-2 | [generate-counting-board.ts:283](../service/math/generate-counting-board.ts#L283) — `Generate 3-5` → `Generate 4-6` | per-mode count pools |
+| 4 | `regrouping-workbench` | 1-3 | [generate-regrouping-workbench.ts:304](../service/math/generate-regrouping-workbench.ts#L304) — `Generate 3-5` → `Generate 4-6` | add, subtract, mixed |
 
 ### Mid-elementary batch (3-5)
 
 | # | Primitive | Grade | Prompt site | Eval modes |
 |---|---|---|---|---|
-| 5 | `skip-counting-runner` | 1-3 | [gemini-skip-counting-runner.ts:298](../service/math/gemini-skip-counting-runner.ts#L298) — `Generate 3-5` → `Generate 4-6` | by-2, by-5, by-10, by-100, mixed |
-| 6 | `length-lab` | 3-5 | [gemini-length-lab.ts:266](../service/math/gemini-length-lab.ts#L266) — `Generate 3-5` → `Generate 4-6` | per-mode unit + dimension pools |
-| 7 | `shape-builder` | 3-5 | [gemini-shape-builder.ts:406](../service/math/gemini-shape-builder.ts#L406) — `Generate 3-5` → `Generate 4-6` | quadrilateral property sets |
-| 8 | `3d-shape-explorer` | 3-5 | [gemini-3d-shape-explorer.ts:279](../service/math/gemini-3d-shape-explorer.ts#L279) — `Generate 3-5` → `Generate 4-6` | per-mode 3D shape categories |
+| 5 | `skip-counting-runner` | 1-3 | [generate-skip-counting-runner.ts:298](../service/math/generate-skip-counting-runner.ts#L298) — `Generate 3-5` → `Generate 4-6` | by-2, by-5, by-10, by-100, mixed |
+| 6 | `length-lab` | 3-5 | [generate-length-lab.ts:266](../service/math/generate-length-lab.ts#L266) — `Generate 3-5` → `Generate 4-6` | per-mode unit + dimension pools |
+| 7 | `shape-builder` | 3-5 | [generate-shape-builder.ts:406](../service/math/generate-shape-builder.ts#L406) — `Generate 3-5` → `Generate 4-6` | quadrilateral property sets |
+| 8 | `3d-shape-explorer` | 3-5 | [generate-3d-shape-explorer.ts:279](../service/math/generate-3d-shape-explorer.ts#L279) — `Generate 3-5` → `Generate 4-6` | per-mode 3D shape categories |
 
 ### Mid-grade batch (3-5+)
 
 | # | Primitive | Grade | Prompt site | Eval modes |
 |---|---|---|---|---|
-| 9 | `equation-builder` | 3+ | [gemini-equation-builder.ts:967](../service/math/gemini-equation-builder.ts#L967) — config default `'3-5'` → `'4-6'` | multi-mode |
-| 10 | `ratio-table` | 3-5 | [gemini-ratio-table.ts:193](../service/math/gemini-ratio-table.ts#L193) — `Generate 3-5` → `Generate 4-6` | per-mode ratio pools |
-| 11 | `parameter-explorer` | 3-5+ | [gemini-parameter-explorer.ts:299](../service/math/gemini-parameter-explorer.ts#L299) — `Generate 3-4` → `Generate 4-6` | function parameter variance |
+| 9 | `equation-builder` | 3+ | [generate-equation-builder.ts:967](../service/math/generate-equation-builder.ts#L967) — config default `'3-5'` → `'4-6'` | multi-mode |
+| 10 | `ratio-table` | 3-5 | [generate-ratio-table.ts:193](../service/math/generate-ratio-table.ts#L193) — `Generate 3-5` → `Generate 4-6` | per-mode ratio pools |
+| 11 | `parameter-explorer` | 3-5+ | [generate-parameter-explorer.ts:299](../service/math/generate-parameter-explorer.ts#L299) — `Generate 3-4` → `Generate 4-6` | function parameter variance |
 
 ### 4-touch template (per primitive)
 

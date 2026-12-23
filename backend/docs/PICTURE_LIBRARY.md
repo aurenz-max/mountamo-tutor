@@ -103,9 +103,26 @@ Measured on 2026-12-22, at full price:
 
 On demand a photo took 40 to 50 seconds from word to kept, with four made at once in the same time. `LUMINA_PICTURES_DAILY_USD` in the backend settings is the most a day may cost: 2 dollars unless changed, about 40 photos, and 0 turns making off. It needs `OPENAI_API_KEY` there too; without one, lessons use what is stored. The limit is read when an order starts, so orders running side by side can pass it by a few cents.
 
+## Drawings as things in an activity
+
+A canvas or an activity shows a drawing in place of an emoji: something to count, sort or drag. The library's SVGs are too heavy for that (324 KB in the middle), so `scripts/drawing-things.mjs` makes a light copy of each: 400 pixels, trimmed, no floor shadow, 4 MB for all of them. They are in `my-tutoring-app/public/things/`, listed in `components/lumina/things/things.json` under the library's own ids and found by emoji.
+
+- **Canvases:** the kit's `<Drawn>` in place of an svg `<text>`. The frame has no network, so the page asks the host and the host sends the pictures in. `scripts/canvas-drawn.mjs <id>` rewrites a canvas; run `canvas-check` and look at it afterwards.
+- **Native activities:** `drawnSet` for everything on screen together, then `LuminaDrawn`, or `LuminaDrawnSvg` inside an svg. `LuminaPlace` paints a place behind them, from the canvases' own art kit (`service/gen-display/artSource.ts`; run `scripts/place-art.mjs` after changing it).
+
+Rules, so a drawing never gives an answer away:
+
+- Either everything on a screen is a drawing or nothing is. One drawing among emoji stands out.
+- Two emoji on one screen never share a drawing (🐶 and 🐕).
+- A drawing of several (dice, coins) never stands for one thing.
+- An activity about colour keeps its emoji, since a drawing's colours are its own.
+- A painted place holds nothing the child could count as one of the things.
+
+A real animal needs about 44 pixels to be told apart. A face emoji that plays a character stays a character (`Buddy`), not a real animal.
+
 ## Still to do
 
 - **More activities.** Picture Vocabulary, Rhyme Studio, Letter Sound Link, Phoneme Explorer, CVC Speller, Word Sorter and Flashcards ask. Another one calls `useActivityPictures` when showing, and `lessonPictureWords` when writing if its words can follow the pictures.
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
-- **Canvases.** Their frame has no network, so the host has to pass pictures in with the page.
+- **Canvases and activities that still show emoji.** `node scripts/canvas-drawn.mjs` lists the canvases that can change and the emoji the others have no drawing for.
 - **Moving drawings in more activities.** Only Picture Vocabulary shows one, on a card that has been answered. Another activity passes `moves` to `LuminaPicture` once its question is done.

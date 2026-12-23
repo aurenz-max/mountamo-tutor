@@ -5,9 +5,9 @@
  * The old planner was a four-step wizard that always passed: a "Best!" badge sat on the optimal launch window, the
  * window descriptions stated the answer ("Earth and Mars are closest!"), the supply rows showed packed and needed days
  * with a check mark, every destination's travel time was printed, and travel days, the optimal flag and the multipliers
- * all came from Gemini unchecked. The rebuild keeps the subject (places are different distances away, planets move so
+ * all came from the model unchecked. The rebuild keeps the subject (places are different distances away, planets move so
  * launch timing matters, a trip needs supplies for the way home too, flybys trade time for fuel) and turns it into four
- * code-keyed choices. Gemini writes the title and overview only.
+ * code-keyed choices. The model writes the title and overview only.
  *
  * - farther_closer: 2-4 places (the Moon, Mars, the asteroid belt, the giant planets) drawn as same-size pictures with
  *   their names; which is farthest (or closest) from Earth. The key is the real order of distances (`PLACE_AU`); no map

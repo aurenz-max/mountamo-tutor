@@ -15,8 +15,8 @@
  *
  * `agentKit.guard.test.ts` fails any new service file that runs its own tool loop, and any author with no look stage.
  */
-import { ThinkingLevel, type Content, type FunctionCall, type FunctionDeclaration, type Part } from '@google/genai';
-import { ai } from '../geminiClient';
+import { ThinkingLevel, type Content, type FunctionCall, type FunctionDeclaration, type Part } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import { priceCall } from '../spend/spendMeter';
 import { resolveEvalModes, type ChallengeTypeDoc } from '../evalMode';
 import type { GenerationContext, GenerationObjective } from '../generation/generationContext';
@@ -160,7 +160,7 @@ async function runStages<S, I, D>(spec: AgentAuthor<S, I, D>, state: S, debugExt
   const started = Date.now();
   const elapsed = () => Date.now() - started;
   const { budget } = spec;
-  const model = spec.model ?? 'gemini-flash-latest';
+  const model = spec.model ?? 'smart';
   // LOW by default; LUMINA_AUTHOR_THINKING=MINIMAL|LOW|MEDIUM|HIGH overrides it for a bench.
   const thinkingLevel = (ThinkingLevel as Record<string, ThinkingLevel>)[(process.env.LUMINA_AUTHOR_THINKING ?? 'LOW').toUpperCase()] ?? ThinkingLevel.LOW;
   const debug: AuthorDebug = { turns: 0, seconds: 0, ...debugExtra, toolCalls: [], advisories: [] };
@@ -286,7 +286,7 @@ async function runStages<S, I, D>(spec: AgentAuthor<S, I, D>, state: S, debugExt
       contents,
       config: { systemInstruction: spec.system, thinkingConfig: { thinkingLevel }, tools: [{ functionDeclarations: tools }] },
     });
-    trace.addCost(priceCall(model, response.usageMetadata));
+    trace.addCost(priceCall(response.usageMetadata));
     const modelContent = response.candidates?.[0]?.content;
     if (!modelContent) break;
     contents.push(modelContent);

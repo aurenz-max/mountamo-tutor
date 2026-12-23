@@ -12,7 +12,7 @@ and DUPLICATE EDGES.
 Each test below asserts the FIXED, grade-aware behavior. Run against the pre-fix
 code the grade assertions FAIL (grade dropped / first-grade resolved / fresh uuid
 each insert); against the fixed code they PASS. Tests are unit-level — every
-collaborator is spied or faked, so no live Firestore or Gemini is required.
+collaborator is spied or faked, so no live Firestore or the model is required.
 
 Run:
   python -m pytest tests/test_grade_blindness.py -q

@@ -69,8 +69,8 @@ class HeuristicReport(BaseModel):
 # TIER 3: LLM-AS-JUDGE
 # ============================================================================
 
-class GeminiJudgment(BaseModel):
-    """Gemini-powered pedagogical evaluation"""
+class AIJudgment(BaseModel):
+    """the model-powered pedagogical evaluation"""
     # Chain-of-thought reasoning
     reasoning: str = Field(description="Step-by-step critical analysis from the model")
 
@@ -111,7 +111,7 @@ class GeminiJudgment(BaseModel):
     )
 
     # Model metadata
-    model_used: str = Field(description="Gemini model used for evaluation")
+    model_used: str = Field(description="AI model used for evaluation")
     evaluation_timestamp: str = Field(description="ISO timestamp of evaluation")
 
 
@@ -142,7 +142,7 @@ class EvaluationReport(BaseModel):
     heuristics: HeuristicReport = Field(description="Heuristic quality metrics")
 
     # Tier 3: LLM Judge
-    llm_judgment: Optional[GeminiJudgment] = Field(None, description="LLM evaluation (if applicable)")
+    llm_judgment: Optional[AIJudgment] = Field(None, description="LLM evaluation (if applicable)")
 
     # Final Recommendation
     final_recommendation: Literal["approve", "revise", "reject"] = Field(

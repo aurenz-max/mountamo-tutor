@@ -1,0 +1,20 @@
+/** The small noises an animal makes, worked out on the spot: no sound files. Nothing plays until the child has touched something. */
+export function sounds() {
+  let ctx = null, out = null, noise = null, on = true; const held = {};
+  const wake = () => { if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; } const A = globalThis.AudioContext ?? globalThis.webkitAudioContext; if (!A) return; ctx = new A(); out = ctx.createGain(); out.gain.value = 0.55; out.connect(ctx.destination); noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; };
+  const puff = (at, long, from, to, loud, q = 1, type = 'bandpass') => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(from, at); f.frequency.exponentialRampToValueAtTime(to, at + long); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + Math.min(0.02, long * 0.2)); g.gain.exponentialRampToValueAtTime(0.001, at + long); s.connect(f).connect(g).connect(out); s.start(at, Math.random()); s.stop(at + long + 0.05); };
+  /** A sound that goes on: a purr beats about 25 times a second, a rumble is a very low hum. */
+  const keep = (name, level) => {
+    let h = held[name]; if (!h) { if (level < 0.02) return; const g = ctx.createGain(); g.gain.value = 0; g.connect(out);
+      if (name === 'purr') { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), beat = ctx.createGain(), o = ctx.createOscillator(), k = ctx.createGain(), slow = ctx.createOscillator(), sg = ctx.createGain(); s.buffer = noise; s.loop = true; f.type = 'lowpass'; f.frequency.value = 340; f.Q.value = 2; beat.gain.value = 0.5; o.type = 'sawtooth'; o.frequency.value = 25; k.gain.value = 0.5; slow.frequency.value = 0.55; sg.gain.value = 3; slow.connect(sg).connect(o.frequency); o.connect(k).connect(beat.gain); s.connect(f).connect(beat).connect(g); s.start(); o.start(); slow.start(); h = { g, top: 0.9 }; }
+      else { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220; f.connect(g); for (const [hz, v] of [[34, 0.5], [68, 0.45], [102, 0.3], [137, 0.14]]) { const o = ctx.createOscillator(), k = ctx.createGain(), w = ctx.createOscillator(), wg = ctx.createGain(); o.type = 'triangle'; o.frequency.value = hz; k.gain.value = v; w.frequency.value = 6.5; wg.gain.value = hz * 0.02; w.connect(wg).connect(o.frequency); o.connect(k).connect(f); o.start(); w.start(); } h = { g, top: 0.7 }; }
+      held[name] = h; }
+    h.g.gain.setTargetAtTime(level * h.top, ctx.currentTime, 0.12);
+  };
+  const play = (name, level) => {
+    if (!ctx || !on) return; const t = ctx.currentTime; if (level !== undefined) return keep(name, level);
+    if (name === 'crunch') { for (let i = 0; i < 4; i++) puff(t + i * 0.018 + Math.random() * 0.01, 0.05, 2600 - i * 300, 900, 0.5, 1.4); } else if (name === 'munch') puff(t, 0.11, 900, 260, 0.35, 1.2); else if (name === 'pat') puff(t, 0.09, 420, 120, 0.5, 0.8, 'lowpass'); else if (name === 'splash') { puff(t, 1.7, 1500, 3800, 0.34, 0.5); puff(t, 1.5, 700, 1800, 0.2, 0.7); }
+    else if (name === 'trumpet') { const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'bandpass'; f.frequency.value = 1150; f.Q.value = 0.8; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.26, t + 0.09); g.gain.setValueAtTime(0.26, t + 0.75); g.gain.exponentialRampToValueAtTime(0.001, t + 1.25); f.connect(g).connect(out); for (const m of [1, 1.503, 2.01]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(260 * m, t); o.frequency.exponentialRampToValueAtTime(520 * m, t + 0.22); o.frequency.linearRampToValueAtTime(480 * m, t + 0.7); o.frequency.exponentialRampToValueAtTime(300 * m, t + 1.25); o.connect(f); o.start(t); o.stop(t + 1.3); } }
+  };
+  return { wake, play, mute(v) { on = !v; if (v && ctx) for (const h of Object.values(held)) h.g.gain.setTargetAtTime(0, ctx.currentTime, 0.05); }, free() { ctx?.close(); ctx = null; } };
+}

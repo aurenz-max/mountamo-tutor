@@ -78,7 +78,7 @@ it('compare: line_up, then far_compare opens an ungraded easier compare, and the
   expect(['Animal', 'Fruit']).not.toContain(easier);
   // The easier page: new pictures, no help drawn from the full item.
   expect(q(h, '[data-lever="line-up"]')).toHaveLength(0);
-  expect(h.view.container.textContent).not.toMatch(/🐶|🍎/);
+  expect(h.view.container.innerHTML).not.toMatch(/🐶|🍎/);
   expect(levers(h)).toEqual([]);
   h.say(easier!); h.feedback('correct', 'advance'); h.confirmVisible(); h.settle();
   expect(h.state().task!.itemId).toBe(full);

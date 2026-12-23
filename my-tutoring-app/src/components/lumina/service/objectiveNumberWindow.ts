@@ -31,8 +31,8 @@
  *   band default — all three paths leave the caller byte-identical to before.
  */
 
-import { Type, Schema } from "@google/genai";
-import { ai } from "./geminiClient";
+import { Type, Schema } from "./aiProvider/aiTypes";
+import { ai } from "./aiClient";
 
 /** The smallest ceiling with enough distinct problems under it to fill a session
  *  (mirrors ordinal-line's MIN_LINE_LENGTH: three items, not one repeated). */
@@ -100,7 +100,7 @@ Return the largest number any count in THIS lesson may reach.
 - If the lesson is general addition/subtraction practice with NO stated range, set hasExplicitScope=false.
 - Numbers run from 0 to ${ceiling}. Report what THIS lesson's words ask for, even when that sits above the usual ${gradeLevel} range — the objective is the authority on its own scope.`;
     const result = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: prompt,
       config: {
         temperature: 0,
@@ -190,7 +190,7 @@ ${objectiveText ? `OBJECTIVE: "${objectiveText}"\n` : ''}${intent ? `INTENT: "${
 - If no range is stated for ${quantity}, set hasExplicitScope=false.
 - Values can run from ${capacity.min} to ${capacity.max}. Report what the lesson's words ask for, even above the usual ${gradeLevel} range: the objective is the authority on its own scope.`;
     const result = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: prompt,
       config: { temperature: 0, responseMimeType: 'application/json', responseSchema: objectiveRangeSchema },
     });

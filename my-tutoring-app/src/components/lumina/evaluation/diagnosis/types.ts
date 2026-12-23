@@ -7,7 +7,7 @@
  * diagnose. The shared distiller (distillMisconception.ts) turns evidence into
  * a one-sentence student-model diagnosis, or honestly abstains.
  *
- * Nothing in this module imports the Gemini client, so it is safe to import
+ * Nothing in this module imports the AI client, so it is safe to import
  * from client components (the Diagnosis Lab) and from evaluation/types.ts.
  */
 

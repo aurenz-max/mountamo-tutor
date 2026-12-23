@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * `spoken_voice` (observeSpokenVoice.ts: soft / ordinary / loud / none) per Gemini Decisions model, with the kind's own
+ * `spoken_voice` (observeSpokenVoice.ts: soft / ordinary / loud / none) per OpenAI model, with the kind's own
  * question and gate. SAPI cannot whisper or shout, so the speech clips are ordinary adult speech scaled to three levels
  * (x0.06 quiet, x1, x4 clipped loud); the kind is told the mic runs with gain control and to judge the voice, not the
  * level, so every speech clip's label is `ordinary`. Plus silence and low white noise, labelled `none`. What this
  * measures: does the model hear "no voice" right, and does it stay off soft/loud when only the level changed. It does
  * not measure whether it hears a real whisper or shout.
  *
- *   node scripts/decisions-voice-bench.mjs [--runs 2] [--models gemini-decision-1,gemini-decision-2] [out.json]
+ *   node scripts/decisions-voice-bench.mjs [--runs 2] [--models gpt-6.3-astra] [out.json]
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -16,13 +17,13 @@ import { pathToFileURL } from 'node:url';
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
 for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY)=(.*)$/);
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);
 const opt = (name, dflt) => argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : dflt;
 const RUNS = Number(opt('runs', '2'));
-const MODELS = opt('models', 'gemini-decision-1,gemini-decision-2').split(',');
+const MODELS = opt('models', 'gpt-6.3-astra').split(',');
 const OUT = argv.find(a => a.endsWith('.json') && !a.startsWith('--')) || `qa/typesafe/decisions-voice-bench-${new Date().toISOString().slice(0, 10)}.json`;
 const DIR = join(ROOT, 'qa/typesafe/decisions-audio');
 

@@ -36,7 +36,9 @@ import {
   LuminaChallengeCounter,
   dropZoneStateClass,
   type DropZoneState,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -335,6 +337,9 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
   /** What is drawn: on a practice item only the flag, the dots and the taps stay. */
   const drawnLevers = practice ? pulledLevers.filter(id => PRACTICE_DRAWN.includes(id)) : pulledLevers;
   const emojiOf = (name: string) => (practice ? castEmoji(name) : undefined) ?? emojiByName.get(name) ?? castEmoji(name) ?? '⬤';
+  /** The line's characters as drawings when every one of them has one, else as emoji. */
+  const drawn = currentItem ? drawnSet([...currentItem.lineNames, ...currentItem.clues.map(c => c.name), ...currentItem.answerOrder].map(emojiOf)) : null;
+  const pictureOf = (name: string) => <LuminaDrawn set={drawn} emoji={emojiOf(name)} grow={1.4} />;
   const tappedNames = tapped.item === currentItem?.id ? tapped.names : [];
   const tapPicture = (name: string) => {
     const id = displayItemRef.current?.id ?? '';
@@ -437,7 +442,7 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
                 ? 'bg-blue-500/20 border-2 border-blue-400/60 shadow-lg shadow-blue-500/20'
                 : 'bg-white/5 border border-white/10'
             } ${ringed ? 'ring-2 ring-amber-300' : ''}`}>
-              {emojiOf(name)}
+              {pictureOf(name)}
             </div>
 
             {/* The name prints for a reader; a pre-reader reads the picture. */}
@@ -470,7 +475,7 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
       {seededShuffle(item.clues.map((c) => c.name), item.id).map((name) => (
         <div key={name} className="flex flex-col items-center">
           <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl">
-            {emojiOf(name)}
+            {pictureOf(name)}
           </div>
           {!isPreReader && <span className="text-[10px] mt-1 text-slate-500">{name}</span>}
         </div>
@@ -505,7 +510,7 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
                   {currentChallenge?.showSlotLabels === false ? '·' : getOrdinalLabel(pos, labelFormat)}
                 </span>
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl transition-all ${dropZoneStateClass((placed ? 'filled' : 'idle') as DropZoneState)}`}>
-                  {placed ? emojiOf(placed) : ''}
+                  {placed ? pictureOf(placed) : ''}
                 </div>
                 {/* place_dots lever: one dot under first, two under second; places only, never a picture. */}
                 {drawnLevers.includes(DOTS_LEVER) && (
@@ -532,7 +537,7 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
                 onClick={() => holdPicture(name)}
                 title={name}
               >
-                {emojiOf(name)}
+                {pictureOf(name)}
               </div>
             ))}
           </div>

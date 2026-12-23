@@ -119,7 +119,7 @@ Verification).
 **List or sample.** When the space is small (add/subtract within 20 is about 6,000 items) build it
 once and filter by band. When it is large (4-digit by 1-digit multiplication) write `pick` as a
 constrained sampler: choose the structure first (which columns regroup, where the zero is), then draw
-digits that produce exactly that structure, as `gemini-regrouping-workbench.ts`'s operand builders do.
+digits that produce exactly that structure, as `generate-regrouping-workbench.ts`'s operand builders do.
 Both meet the same interface.
 
 **Not a fit:** strands with no computable answer (explain a strategy, describe a pattern in words),
@@ -200,7 +200,7 @@ fits an objective to a strand, code picks the problems) offers it to every consu
 - **A primitive** (number-line, a scene, a fact drill): in its generator, when `config.difficulty` is set
   and `resolveItemSpace` returns a space, take the challenge parameters from `space.pick` and let the
   LLM write only the instruction text. Reference: `service/math/numberLineItemSpace.ts` (pure, tested
-  without Gemini) and `jumpsFromItemSpace` in `gemini-number-line.ts`.
+  without the model) and `jumpsFromItemSpace` in `generate-number-line.ts`.
   - **Resolve on the mode's task, scoped by the lesson.** The eval mode already fixes the task, so
     the resolver objective names it and the line or scene it runs in: "Jump forward or back on a
     number line from 0 to 20 to add or subtract (lesson: Numbers 11 to 20)". A topic alone ("numbers
@@ -257,8 +257,8 @@ fits an objective to a strand, code picks the problems) offers it to every consu
   non-drawable one to null; every tier fills a session of distinct items across several structures;
   harder tiers carry more structure.
 - A jitter control: items of one structure with different digits should be rated alike.
-- Optional, cheap: a blind rater per band (`scripts/difficulty-demo-probe.mjs`). It is Gemini rating
-  Gemini, so it checks direction, not weights.
+- Optional, cheap: a blind rater per band (`scripts/difficulty-demo-probe.mjs`). It is the model rating
+  The model, so it checks direction, not weights.
 - `typecheck:lumina` 0 and the consumer's tests.
 
 ### 6. Record
@@ -340,7 +340,7 @@ mode verdicts from 0b: every mode of the primitive, wired / left alone / not a f
   28 of 30 items; a read-mode answer position must rotate through the session. `scripts/difficulty-lab/tier-probe.mjs`
   probes any primitive per tier (add a printer for its challenge shape). Run each probe to its own
   file and wait for it: a second run into the same file interleaves with the first.
-  `scripts/difficulty-lab/item-space-table.mjs <space>` prints each band's picks without Gemini.
+  `scripts/difficulty-lab/item-space-table.mjs <space>` prints each band's picks without the model.
 - **The answer may legitimately appear in the text** when it is also a given quantity (8 − 4 + 4 = 8).
   `questionFitsSpec` allows that in a knowledge-check; do not "fix" it there. A primitive differs
   when its text or screen names that quantity as something else: the number-line start marker is

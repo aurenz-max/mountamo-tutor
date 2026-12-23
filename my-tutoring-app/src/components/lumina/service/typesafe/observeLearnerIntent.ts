@@ -1,7 +1,7 @@
 import 'server-only';
 import type { NoulQuestion } from '../manifest/typesafe/typesafeClient';
 import { runObservation, type ObservationKind } from './observationKinds';
-import { DECISIONS_TEXT_MODEL } from '../manifest/typesafe/geminiDecisions';
+import { OPENAI_REASONED_MODEL } from '../manifest/typesafe/openaiDecisions';
 import { abstainIntent, type LearnerIntentDecision, type LearnerIntentRequest }
   from '../../components/live-activity/runtime/learnerIntentContract';
 import { probability } from '../../components/live-activity/runtime/observationContract';
@@ -46,7 +46,7 @@ export function decideLearnerIntent(_input: LearnerIntentRequest, answers: any, 
 
 /** Advisory kind: its decision reaches the tutor as packet facts and commits nothing. */
 export const learnerIntentKind: ObservationKind<LearnerIntentRequest, LearnerIntentDecision> = {
-  id: 'learner_intent', model: DECISIONS_TEXT_MODEL, timeoutMs: 3000, questions: LEARNER_INTENT_QUESTIONS,
+  id: 'learner_intent', model: OPENAI_REASONED_MODEL, timeoutMs: 3000, questions: LEARNER_INTENT_QUESTIONS,
   state: input => ({ task: input.task, priorTutor: input.priorTutor, learner: input.learner }),
   decide: decideLearnerIntent, abstain: abstainIntent,
 };

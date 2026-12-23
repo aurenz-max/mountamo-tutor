@@ -2,9 +2,9 @@
  * exhibitAssembly — the ONE place a manifest + curator brief + per-instance
  * generated content become an `ExhibitData`.
  *
- * Extracted from `buildCompleteExhibitFromManifest` (geminiService.ts, phase 3)
+ * Extracted from `buildCompleteExhibitFromManifest` (lessonService.ts, phase 3)
  * so the production build and a Lesson Bench REPLAY assemble through the same
- * code path. Pure: no Gemini, no fetch, no React — safe on server and client.
+ * code path. Pure: no the model, no fetch, no React — safe on server and client.
  *
  * Replay contract: given the same manifest, brief and content map, this
  * returns the exhibit the student saw. Anything a primitive draws at MOUNT

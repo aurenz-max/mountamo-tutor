@@ -7,8 +7,8 @@
  * drawing and the figure cannot contradict the work.
  */
 
-import { Type, ThinkingLevel, type Schema } from '@google/genai';
-import { ai } from '../../geminiClient';
+import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
+import { ai } from '../../aiClient';
 import { parseGeometryFigure } from '../../../primitives/annotated-example/geometryFigure';
 import { generateVerifiedStep } from '../content-review';
 import type { GeometryStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
@@ -44,7 +44,7 @@ const GEOMETRY_SCHEMA: Schema = {
 
 async function generateGeometryStep(ctx: StepGeneratorContext): Promise<{ content: GeometryStepContent; annotations: StepAnnotations; result: string }> {
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: `Generate a GEOMETRY step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${buildStepContextPrefix(ctx)}

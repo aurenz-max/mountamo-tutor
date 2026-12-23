@@ -11,6 +11,7 @@
 // of the same arm in random order. Math items also get code features (largest number, operations).
 //
 //   node scripts/difficulty-demo-probe.mjs --run [--n 6]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -20,17 +21,17 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate and judge items (about 150 Flash calls).');
   process.exit(0);
 }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const nArg = process.argv.indexOf('--n');
 const N = nArg > 0 ? Number(process.argv[nArg + 1]) : 6;
 const out = console.log.bind(console);
 const logs = [];
 for (const method of ['log', 'warn', 'error', 'info', 'debug']) {
-  console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.GEMINI_API_KEY, '[REDACTED]'));
+  console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY, '[REDACTED]'));
 }
 
 const rand = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
@@ -90,13 +91,13 @@ const items = [];
 const pairs = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateMultipleChoiceProblems } = await loader.import('/src/components/lumina/service/knowledge-check/gemini-knowledge-check.ts');
-  const { ai } = await loader.import('/src/components/lumina/service/geminiClient.ts');
+  const { generateMultipleChoiceProblems } = await loader.import('/src/components/lumina/service/knowledge-check/generate-knowledge-check.ts');
+  const { ai } = await loader.import('/src/components/lumina/service/aiClient.ts');
 
   const json = async (prompt, schema) => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const r = await ai.models.generateContent({ model: 'gemini-flash-latest', contents: prompt,
+        const r = await ai.models.generateContent({ model: 'smart', contents: prompt,
           config: { responseMimeType: 'application/json', responseSchema: schema } });
         return JSON.parse(r.text);
       } catch (e) { if (attempt === 2) throw e; }

@@ -2,6 +2,7 @@
 // live adapter over every session. pair_build makes no model call: the boards are code-owned. With --payload it also
 // writes the neutral-intent session as the w1 sweep payload.
 // Usage (from my-tutoring-app): node scripts/picture-pair-build-probe.mjs --run [--sessions N] [--payload]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
@@ -11,8 +12,8 @@ if (!process.argv.includes('--run')) {
   console.log('Pass --run to generate pair_build sessions (neutral, opposites and goes-together intents, easy tier).');
   process.exit(0);
 }
-// The generator module builds the shared Gemini client at import; pair_build never calls it, so no real key is needed.
-process.env.GEMINI_API_KEY ??= 'unused-pair-build-makes-no-model-call';
+// The generator module builds the shared AI client at import; pair_build never calls it, so no real key is needed.
+process.env.OPENAI_API_KEY ??= 'unused-pair-build-makes-no-model-call';
 const sessionsArg = process.argv.indexOf('--sessions');
 const repeat = sessionsArg > 0 ? Number(process.argv[sessionsArg + 1]) : 10;
 const logs = [];
@@ -27,7 +28,7 @@ const server = await vite.createServer({ root, configFile: false, appType: 'cust
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generatePictureVocabulary } = await loader.import('/src/components/lumina/service/literacy/gemini-picture-vocabulary.ts');
+  const { generatePictureVocabulary } = await loader.import('/src/components/lumina/service/literacy/generate-picture-vocabulary.ts');
   const { validatePictureVocabularyData } = await loader.import('/src/components/lumina/primitives/visual-primitives/literacy/pictureVocabularyDomain.ts');
   const { pictureVocabularyOracle } = await loader.import('/src/components/lumina/service/qa/oracles/picture-vocabulary.ts');
   const cases = [

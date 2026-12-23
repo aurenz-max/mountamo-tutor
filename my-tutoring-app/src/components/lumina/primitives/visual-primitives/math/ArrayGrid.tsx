@@ -43,7 +43,7 @@ import { ArrayBuildGrid, FirstArray } from './ArrayBuildGrid';
  * Session walks the student through 3-6 distinct (rows, columns) pairs in the
  * SAME eval mode. Per PRD §6h (array-grid post-mortem), per-challenge state
  * must reset on advance; the stale-state guard lives in submit handlers
- * (§6a #8). Pool-service generator owns dimension variance — Gemini emits
+ * (§6a #8). Pool-service generator owns dimension variance — the model emits
  * only wrapper metadata.
  *
  * Taught only on the shared teaching workspace (`arrayGrid.card.ts`, `arrayGrid.boss.ts`): the check commits through

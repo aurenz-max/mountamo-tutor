@@ -1,7 +1,7 @@
 /**
  * states-of-matter-challenges — the judged-session DRAW for states-of-matter.
  *
- * Deliberately NOT a Gemini generator (no `gemini-` prefix): every melting and
+ * Deliberately NOT an AI generator (no `generate-` prefix): every melting and
  * boiling point this primitive can ask about lives in code, so an LLM in this
  * path could only add hallucination risk to facts we already hold. The draw
  * picks WHICH substances and WHICH temperatures; every answer key is computed

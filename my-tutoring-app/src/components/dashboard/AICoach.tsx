@@ -326,7 +326,7 @@ const AICoach: React.FC<AICoachProps> = ({
     };
   }, []);
 
-  // Audio processing methods - copied exactly from DailyBriefingGemini
+  // Audio processing methods - copied exactly from DailyBriefingAI
   const processAndPlayRawAudio = (base64Data: string, sampleRate: number = PLAYBACK_SAMPLE_RATE): void => {
     if (state.audio.isMuted) return; // Don't play audio if muted
     

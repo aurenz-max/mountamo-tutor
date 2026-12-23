@@ -19,7 +19,7 @@ const server = await vite.createServer({ configFile: false, plugins: [react()], 
   resolve: { alias: { '@': resolve(ROOT, 'src'), 'server-only': resolve(ROOT, 'vitest.stubs/server-only.ts') } } });
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
 const geo = await runner.import('/src/components/lumina/primitives/visual-primitives/math/NumberTracer.tsx');
-const { evaluateDigitDrawing } = await runner.import('/src/components/lumina/service/math/gemini-digit-evaluation.ts');
+const { evaluateDigitDrawing } = await runner.import('/src/components/lumina/service/math/generate-digit-evaluation.ts');
 
 const require = createRequire(join(SCRATCH, 'package.json'));
 const { chromium } = require('playwright-core');

@@ -44,7 +44,7 @@ import os
 
 # Configure root logging.
 # force=True is load-bearing: endpoint modules imported above call basicConfig
-# at import time (gemini.py wins, with NO format string), and without force
+# at import time (the first one wins, with NO format string), and without force
 # this call is a no-op — which is why backend logs had no timestamps.
 logging.basicConfig(
     level=logging.INFO,

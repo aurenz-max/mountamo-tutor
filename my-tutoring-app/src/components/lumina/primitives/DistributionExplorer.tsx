@@ -38,7 +38,7 @@ import type {
 //
 // Discrete + continuous families with interactive parameter sliders, live moment readout, PDF/CDF view toggle, and
 // a challenge strip authored by the orchestrator. The math engine in `lumina/lib/probability` evaluates the chosen
-// family at the current parameters — Gemini never invents PMF values, only narrative + challenges.
+// family at the current parameters — the model never invents PMF values, only narrative + challenges.
 //
 // Taught only on the shared tutor/JEV workspace (its boss is `distribution-explorer/distributionExplorer.boss.ts`):
 // the runtime advances, and the checks in `distributionExplorerWorkspace.ts` commit.

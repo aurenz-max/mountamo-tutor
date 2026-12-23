@@ -1,3 +1,4 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import {readFileSync,writeFileSync,mkdirSync,appendFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -9,8 +10,8 @@ mkdirSync(join(out,'lessons-text-only'),{recursive:true});
 const save=(p,v)=>writeFileSync(join(out,p),JSON.stringify(v,null,2)+'\n');
 const read=p=>JSON.parse(readFileSync(join(out,p),'utf8'));
 const say=v=>process.stdout.write(JSON.stringify(v)+'\n');
-if(!process.env.GEMINI_API_KEY)process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-for(const name of ['log','warn','error','debug','info'])console[name]=(...args)=>appendFileSync(join(out,'lessons-text-only/runtime.log'),format(...args).replaceAll(process.env.GEMINI_API_KEY,'[REDACTED]')+'\n');
+if(!process.env.OPENAI_API_KEY)process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+for(const name of ['log','warn','error','debug','info'])console[name]=(...args)=>appendFileSync(join(out,'lessons-text-only/runtime.log'),format(...args).replaceAll(process.env.OPENAI_API_KEY,'[REDACTED]')+'\n');
 const topic='Kindergarten phonics using only the letters s, i, t, p, n: their common sounds, and reading and spelling short-i CVC words such as sit, pin, tip and tin.';
 const objectives=[
  {id:'sounds',text:'Associate the written letters s, i, t, p, n with their common sounds.',verb:'identify',grade:'K',icon:'🔤'},
@@ -23,7 +24,7 @@ const vite=await import('vite');
 const server=await vite.createServer({configFile:false,root,logLevel:'error',appType:'custom',server:{middlewareMode:true,hmr:false,ws:false,watch:null},resolve:{alias:{'@':resolve(root,'src'),'server-only':resolve(root,'vitest.stubs/server-only.ts')}}});
 try{
  const runner=vite.createServerModuleRunner(server.environments.ssr,{hmr:false});
- const [{ai},catalog,service,pkgMod]=await Promise.all([runner.import('/src/components/lumina/service/geminiClient.ts'),runner.import('/src/components/lumina/service/manifest/catalog/index.ts'),runner.import('/src/components/lumina/service/geminiService.ts'),runner.import('/src/components/lumina/service/qa/lessonBench/lessonPackage.ts')]);
+ const [{ai},catalog,service,pkgMod]=await Promise.all([runner.import('/src/components/lumina/service/aiClient.ts'),runner.import('/src/components/lumina/service/manifest/catalog/index.ts'),runner.import('/src/components/lumina/service/lessonService.ts'),runner.import('/src/components/lumina/service/qa/lessonBench/lessonPackage.ts')]);
  const general=['foundation-explorer','fast-fact','knowledge-check'];
  const candidates=buildInput({candidateIds:catalog.UNIVERSAL_CATALOG.map(c=>c.id)},catalog.UNIVERSAL_CATALOG).candidates;
  const allCards=taskCards(candidates);
@@ -46,7 +47,7 @@ try{
 Use 4-6 activities including meaningful introduction/modeling, supported practice, and a fresh independent check where supported. Select exact task IDs jointly with order; do not invent or re-select modes. Do not force variety for its own sake. For each activity describe the learner action and which objectives it actually serves. Distinguish letter naming from sound production, oral blending from printed decoding, and recognizing spelling from constructing it. Prefer current source-reviewed behavior over stale catalog text when they conflict. General tools can support instruction but do not automatically establish independent evidence. Do not assume an intent can expand an unsupported generator capability.
 State limitations and uncovered requirements honestly. Intent must explicitly preserve the five-letter set and short-i scope for reading/spelling. Do not add a or other letters as targets. Pictures or narration may contain other words; the constraint concerns target letters and words used for phonics practice. JSON only.`;
   const start=performance.now();
-  const response=await ai.models.generateContent({model:'gemini-flash-latest',contents:prompt,config:{responseMimeType:'application/json',responseSchema:activeSchema,thinkingConfig:{thinkingLevel:'LOW'},temperature:0.2,httpOptions:{timeout:120000}}});
+  const response=await ai.models.generateContent({model:'smart',contents:prompt,config:{responseMimeType:'application/json',responseSchema:activeSchema,thinkingConfig:{thinkingLevel:'LOW'},temperature:0.2,httpOptions:{timeout:120000}}});
   const plan=JSON.parse(response.text),blindId=`lesson-${randomUUID().slice(0,12)}`;
   for(const a of plan.activities)if(!cards.some(c=>c.taskId===a.taskId)||a.objectiveIds.some(id=>!objectives.some(o=>o.id===id)))throw Error('Invalid task/objective binding');
   const record={arm,blindId,topic,objectives,retrieved,plan,prompt,modelVersion:response.modelVersion,usage:response.usageMetadata,planningMs:Math.round(performance.now()-start)};

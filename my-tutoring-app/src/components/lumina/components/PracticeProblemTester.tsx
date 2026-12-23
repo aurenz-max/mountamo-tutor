@@ -447,7 +447,7 @@ const PracticeProblemTesterContent: React.FC<PracticeProblemTesterProps> = ({ on
                   <div className="text-6xl mb-4">✏️</div>
                   <h3 className="text-xl font-semibold text-white mb-2">Practice Problem</h3>
                   <p className="text-slate-400 max-w-lg mb-6">
-                    Two Gemini calls: orchestrator authors the problem statement (and inset
+                    Two AI calls: orchestrator authors the problem statement (and inset
                     when warranted), then a single canonical-solution call produces the lean
                     PracticeStep[] the canvas + judge consume. No solver, no planner, no
                     challenger.
