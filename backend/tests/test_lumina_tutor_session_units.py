@@ -952,6 +952,9 @@ def test_a_checked_answer_gets_the_facts_and_no_guess_about_the_work():
     young = reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "K")["text"]
     assert "not right yet" in young and "Eat breakfast, Brush teeth" not in young
     assert "Eat breakfast, Brush teeth" in reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "4")["text"]
+    # The screen has moved on from what this message says: no framed reply.
+    assert reply_alone([said], _moment("time-sequencer.sequence-3", "credit"), "K") is None
+    said.text = said.text.replace("not right", "right")
     assert "Their try is right" in reply_alone([said], _moment("time-sequencer.sequence-3", "credit"), "K")["text"]
 
 

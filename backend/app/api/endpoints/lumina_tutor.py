@@ -219,7 +219,7 @@ def reply_alone(batch: List[TextQueueEntry], live: Optional[Dict[str, Any]], gra
         # Only when the screen still says the same: a child who has already moved on needs the whole conversation.
         task = (live or {}).get("task") or {}
         last = (task.get("workspace") or {}).get("lastResponse") or {}
-        same = task.get("phase") == "checked" and last.get("correct") is not bool(checked[1])
+        same = task.get("phase") == "checked" and last.get("correct") is (not checked[1])
         return just_the_facts(live, grade_level) if same else None
     pulled = re.search(r"so the host pulled (\S+)", entry.text)
     if pulled:
