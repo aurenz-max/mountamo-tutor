@@ -950,7 +950,7 @@ def test_a_task_that_opens_is_said_word_for_word_and_nothing_else_is_sent():
 def test_a_checked_answer_gets_the_facts_and_no_guess_about_the_work():
     said = TextQueueEntry(text='The learner submitted "x". The board checked it: not right.')
     young = reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "K")["text"]
-    assert "not right yet" in young and "Eat breakfast, Brush teeth" not in young
+    assert '"Uh-oh, not yet! Try again! Put the cards in order.' in young and "Eat breakfast, Brush teeth" not in young
     assert "Eat breakfast, Brush teeth" in reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "4")["text"]
     # The screen has moved on from what this message says: no framed reply.
     assert reply_alone([said], _moment("time-sequencer.sequence-3", "credit"), "K") is None
@@ -965,3 +965,6 @@ def test_help_on_the_screen_a_solved_example_is_the_tutors_own_turn():
     pulled.text = pulled.text.replace("model_roll", "sky_strip")
     text = reply_alone([pulled], _moment("time-sequencer.sequence-3", "lever"), "K")["text"]
     assert "sky strip" in text and "My turn!" not in text
+    packet = json.loads(json.dumps(_moment("time-sequencer.sequence-3", "lever")))
+    packet["task"]["workspace"]["levers"][0]["say"] = "Look at the little sun on every card!"
+    assert 'Say exactly this to the child, every word of it, and nothing else:\n"Look at the little sun' in reply_alone([pulled], packet, "K")["text"]

@@ -32,6 +32,8 @@ export interface WorkspaceLever {
   when: string;
   /** What changes on screen when it is pulled. Never the answer. */
   does: string;
+  /** The exact line the tutor says when it comes up, where one line points to the clue on every item. Never the answer. */
+  say?: string;
   carrier: 'shown' | 'voiced' | 'both';
   pulled: boolean;
   /** The misses (`TeachingAttempt.miss`) this lever is for. The next lever after a named miss is the first open one listing it. */
