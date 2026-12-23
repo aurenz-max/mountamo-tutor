@@ -1,0 +1,28 @@
+{
+ "id": "seal",
+ "kind": "animal",
+ "words": [
+  "seal"
+ ],
+ "emoji": [
+  "🦭"
+ ],
+ "subject": "a grey spotted seal lying on its belly",
+ "lesson": {
+  "category": "animal",
+  "clue": "it swims in cold seas and has flippers and whiskers",
+  "stand_in": "🦭"
+ },
+ "about": "A harbor seal. On land it can only wriggle on its belly, but it is a fast swimmer.",
+ "shows": [
+  "ocean animals",
+  "mammals",
+  "flippers",
+  "cold places",
+  "how animals move",
+  "letter S",
+  "long e"
+ ],
+ "two_meanings": true,
+ "moves": "It looks around and wags its back flippers."
+}

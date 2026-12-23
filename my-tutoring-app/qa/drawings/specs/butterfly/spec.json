@@ -1,0 +1,31 @@
+{
+ "id": "butterfly",
+ "kind": "animal",
+ "words": [
+  "butterfly"
+ ],
+ "emoji": [
+  "🦋"
+ ],
+ "subject": "an orange and black butterfly with its wings open",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has big colorful wings and used to be a caterpillar",
+  "stand_in": "🦋"
+ },
+ "about": "A monarch butterfly. Each side of its body has two wings, a front one and a back one.",
+ "shows": [
+  "insects",
+  "garden animals",
+  "small animals",
+  "wings",
+  "flying",
+  "pattern",
+  "symmetry",
+  "life cycle",
+  "how animals move",
+  "letter B",
+  "compound word"
+ ],
+ "moves": "It flaps its wings, slowed down so the beat can be seen."
+}

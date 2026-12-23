@@ -1,0 +1,27 @@
+{
+ "id": "kangaroo",
+ "kind": "animal",
+ "words": [
+  "kangaroo"
+ ],
+ "emoji": [
+  "🦘"
+ ],
+ "subject": "a red-brown kangaroo with a long thick tail",
+ "lesson": {
+  "category": "animal",
+  "clue": "it hops on big back feet and carries its baby in a pouch",
+  "stand_in": "🦘"
+ },
+ "about": "A red kangaroo. It hops because its two back legs move together, and its heavy tail keeps it steady.",
+ "shows": [
+  "wild animals",
+  "mammals",
+  "Australia",
+  "hopping",
+  "pouch",
+  "how animals move",
+  "letter K"
+ ],
+ "moves": "It hops on the spot."
+}

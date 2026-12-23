@@ -1,0 +1,26 @@
+{
+ "id": "jellyfish",
+ "kind": "animal",
+ "words": [
+  "jellyfish"
+ ],
+ "emoji": [
+  "🪼"
+ ],
+ "subject": "a pink see-through jellyfish with long tentacles",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is soft like jelly, floats in the sea, and can sting",
+  "stand_in": "🪼"
+ },
+ "about": "A jellyfish. It has no bones, no brain and no heart, and swims by squeezing its bell.",
+ "shows": [
+  "ocean animals",
+  "soft",
+  "swimming",
+  "how animals move",
+  "letter J",
+  "compound word"
+ ],
+ "moves": "Its bell opens and squeezes shut, and its tentacles trail behind."
+}

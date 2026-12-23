@@ -22,8 +22,9 @@ function leg(b, t, side, dy) {
 }
 
 const BODY = [[-0.33, 0.66, 0.1, 0.09], [-0.24, 0.62, 0.18, 0.15], [-0.08, 0.6, 0.225, 0.185], [0.1, 0.62, 0.215, 0.18], [0.27, 0.69, 0.155, 0.135], [0.4, 0.78, 0.085, 0.08]];
-export function build(t = 0) {
-  const b = new Body(), dy = 0.014 * Math.cos(2 * TAU * (t + 0.08)), r = seeded(23), hx = bob(t), hy = -dy * 0.7;
+/** `cock` gives it a rooster's tall comb, long wattles and arching tail. */
+export function bird(t, cock = false) {
+  const big = cock ? 1.75 : 1, b = new Body(), dy = 0.014 * Math.cos(2 * TAU * (t + 0.08)), r = seeded(23), hx = bob(t), hy = -dy * 0.7;
   b.tube('body', BODY.map(([x, y, h, w]) => [x, y + dy, 0, h, w]), { k: 0.05, steps: 8 });
   const N = [[-0.2, 0.74 + dy, 0, 0.16, 0.125], [-0.3 + hx * 0.4, 0.88 + dy * 0.6, 0, 0.105, 0.09], [-0.355 + hx * 0.85, 1.01 + hy, 0, 0.072, 0.064], [-0.375 + hx, 1.055 + hy, 0, 0.056, 0.048]];
   b.tube('neck', N, { k: 0.05, steps: 8 });
@@ -32,11 +33,11 @@ export function build(t = 0) {
   b.tube('beak', [[...h(0.075, -0.004), 0.025, 0.02], [...h(0.115, -0.014), 0.014, 0.011], [...h(0.138, -0.027), 0.004, 0.004]], { k: 0.008, steps: 6 });
   b.tube('beak', [[...h(0.075, -0.024), 0.012, 0.014], [...h(0.115, -0.031), 0.005, 0.007]], { k: 0.004 });
   // The comb: one thin blade with five points. The wattles hang under the beak.
-  b.tube('comb', [[...h(0.07, 0.035), 0.016, 0.01], [...h(0.02, 0.058), 0.02, 0.0105], [...h(-0.035, 0.056), 0.016, 0.0095]], { k: 0.015 });
-  [[0.062, 0.062], [0.036, 0.079], [0.008, 0.085], [-0.022, 0.08], [-0.048, 0.066]].forEach(([x, y], i) => b.tube('comb', [[...h(x * 0.75, 0.055), 0.0125, 0.009], [...h(x - 0.004 * i, y), 0.006, 0.006]], { k: 0.01 }));
+  b.tube('comb', [[...h(0.07, 0.035), 0.016, 0.01], [...h(0.02, 0.058), 0.02 * big, 0.0105], [...h(-0.035, 0.056), 0.016 * big, 0.0095]], { k: 0.015 });
+  [[0.062, 0.062], [0.036, 0.079], [0.008, 0.085], [-0.022, 0.08], [-0.048, 0.066]].forEach(([x, y], i) => b.tube('comb', [[...h(x * 0.75, 0.055), 0.0125 * big ** 0.5, 0.009], [...h((x - 0.004 * i) * big ** 0.6, 0.05 + (y - 0.05) * big ** 1.5), 0.006 * big, 0.006 * big ** 0.6]], { k: 0.01 }));
   for (const s of [1, -1]) {
     const w = 0.012 * Math.sin(2 * TAU * t - 1.2);
-    b.tube('comb', [[...h(0.055, -0.045, s * 0.02), 0.015, 0.009], [...h(0.053 + w * 0.4, -0.066, s * 0.023), 0.016, 0.009], [...h(0.052 + w * 0.6, -0.078, s * 0.024), 0.012, 0.0085]], { k: 0.012 });
+    b.tube('comb', [[...h(0.055, -0.045, s * 0.02), 0.015, 0.009], [...h(0.053 + w * 0.4, -0.045 - 0.021 * big ** 1.4, s * 0.023), 0.016 * big ** 0.5, 0.009], [...h(0.052 + w * 0.6, -0.045 - 0.033 * big ** 1.4, s * 0.024), 0.012 * big ** 0.6, 0.0085]], { k: 0.012 });
     b.tube('comb', [[...h(-0.02, -0.03, s * 0.05), 0.016, 0.008]], { k: 0.01 }); // ear lobe
     b.eye('eye', h(0.022, 0.012, s * 0.0445), 0.0145);
     leg(b, t - (s > 0 ? 0 : 0.5), s, dy);
@@ -60,10 +61,15 @@ export function build(t = 0) {
     }
   }
   const wag = 0.03 * Math.sin(2 * TAU * t);
-  for (let i = 0; i < 14; i++) { const s = i % 2 ? 1 : -1, q = Math.floor(i / 2) / 6, a = mix(0.95, 0.2, q) + wag; b.feather('tail', [0.3 + 0.05 * q, 0.79 - 0.05 * q + dy, s * 0.022], unit([Math.cos(a), Math.sin(a), s * 0.12]), unit([-Math.sin(a) * 0.3, Math.cos(a) * 0.3, s]), 0.235 - 0.05 * q, 0.04, { bend: 0.06 }); }
+  if (cock) for (let i = 0; i < 26; i++) { // long feathers arch up and over, then fall
+    const s = i % 2 ? 1 : -1, q = Math.floor(i / 2) / 12, a = mix(1.35, 0.35, q) + wag, l = 0.34 - 0.13 * Math.abs(q - 0.35), P = (d, f) => [0.31 + 0.05 * q + d * Math.cos(a - f), 0.8 - 0.07 * q + dy + d * Math.sin(a - f), s * (0.02 + 0.05 * q + 0.12 * d * (0.3 + q))];
+    b.lock('sickle', [P(0, 0), P(l * 0.6, 0.05), P(l * 1.05, 0.38), P(l * 1.3, 0.85), P(l * 1.4, 1.25)], 0.033 - 0.008 * q, { flat: 0.22, n: 16, root: 0.6, tip: 0.12 });
+  }
+  else for (let i = 0; i < 14; i++) { const s = i % 2 ? 1 : -1, q = Math.floor(i / 2) / 6, a = mix(0.95, 0.2, q) + wag; b.feather('tail', [0.3 + 0.05 * q, 0.79 - 0.05 * q + dy, s * 0.022], unit([Math.cos(a), Math.sin(a), s * 0.12]), unit([-Math.sin(a) * 0.3, Math.cos(a) * 0.3, s]), 0.235 - 0.05 * q, 0.04, { bend: 0.06 }); }
   for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1, q = Math.floor(i / 2) / 7, a = mix(0.9, 0.05, q) + wag; b.feather('plume', [0.26 + 0.05 * q, 0.79 - 0.09 * q + dy, s * 0.05], unit([Math.cos(a), Math.sin(a), s * 0.15]), unit([-Math.sin(a) * 0.4, Math.cos(a) * 0.4, s]), 0.16, 0.036, { bend: 0.02 }); }
   return b;
 }
+export const build = (t = 0) => bird(t);
 
 export const mats = {
   red: { color: '#6a2c12', gloss: 0.3 }, cape: { color: '#7a3714', gloss: 0.42 }, tail: { color: '#2a1d18', gloss: 0.55 }, comb: { color: '#a81818', gloss: 0.35 }, leg: { color: '#c08a2a', gloss: 0.35 }, beak: { color: '#a8783a', gloss: 0.45 }, iris: { color: '#c4641a', gloss: 0.8 }, pupil: { color: '#080606', gloss: 0.95 }, claw: { color: '#4a3a2a', gloss: 0.5 },
