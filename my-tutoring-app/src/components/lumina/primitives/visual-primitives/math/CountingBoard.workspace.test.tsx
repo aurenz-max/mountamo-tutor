@@ -38,7 +38,7 @@ const q = (h: WorkspaceHarness, selector: string) => h.view.container.querySelec
 const objects = (h: WorkspaceHarness) => q(h, 'svg [data-drawn-size="24"]');
 const tappable = (h: WorkspaceHarness) => q(h, 'g.cursor-pointer');
 const countBadges = (h: WorkspaceHarness) => q(h, 'circle[fill="#eab308"]');
-const faint = (h: WorkspaceHarness) => Array.from(objects(h)).filter(el => (el as SVGTextElement).style.opacity === '0.25');
+const faint = (h: WorkspaceHarness) => Array.from(objects(h)).filter(el => (el as SVGTextElement).style.opacity === '0.4');
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 
 /** One hand-built board per catalog mode: the payloads do not cover every mode. */

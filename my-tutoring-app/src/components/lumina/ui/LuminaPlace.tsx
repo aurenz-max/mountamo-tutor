@@ -3,7 +3,18 @@
 import React from 'react';
 import Art from '../things/placeArt';
 
-export type PlaceName = 'pond' | 'farm' | 'playground' | 'space' | 'kitchen' | 'garden';
+export type PlaceName = 'pond' | 'farm' | 'playground' | 'space' | 'kitchen' | 'garden' | 'lawn' | 'sea';
+
+/** Where a thing belongs, for an activity whose data names the thing but no place. A plain lawn suits anything else. */
+const HOME: [PlaceName, string][] = [
+  ['space', '⭐🌟🚀🛸🌙🪐👽'],
+  ['sea', '🐟🐠🐡🐳🐋🐬🐙🦀🦈🐚🪼🦞'],
+  ['pond', '🦆🐸🐢🦢⛵'],
+  ['garden', '🦋🐝🐞🐛🐌🌷🌹🌻🌸🌼🐇'],
+  ['kitchen', '🍎🍏🍐🍊🍋🍌🍉🍇🍓🍒🍑🥕🌽🍅🥚🍞🍕🧁🍩🎂🥛🥄🍓🍴🧀🍔🥪'],
+];
+const homes = new Map(HOME.flatMap(([place, all]) => Array.from(all, (e) => [e, place] as const)));
+export const placeFor = (emoji: string): PlaceName => homes.get(emoji.replaceAll('\uFE0F', '')) ?? 'lawn';
 
 /** How much of the picture is sky. Things may stand anywhere in an activity's scene, so the ground takes most of it. */
 const SKY = 0.3;
@@ -27,6 +38,8 @@ export const LuminaPlace = React.memo(function LuminaPlace({ place, w, h }: { pl
           </g>
         </Art.Scene>
       );
+    case 'lawn': return <Art.Scene {...scene} place="lawn" />;
+    case 'sea': return <Art.Scene {...scene} place="underwater" ground={h * 0.9} />;
     case 'kitchen': return <Art.Scene {...scene} place="table" />;
     case 'space': return <Art.Scene {...scene} place="space" ground={h * 0.86} />;
     case 'playground': return <Art.Scene {...scene} place="park" ground={h * SKY} sun={false} clouds={1} />;

@@ -25,8 +25,8 @@ const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice'
 /** Emoji a drawing also stands for, beside the ones its own spec lists. */
 const ALSO = { 'school-bus': ['🚌'] };
 
-/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a light bulb is not a lamp. */
-const NOT = new Set(['💡', '🧹']);
+/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a light bulb is not a lamp, and a cloud need not rain. */
+const NOT = new Set(['💡', '🧹', '☁']);
 
 const plain = (e) => e.replaceAll('\uFE0F', '');
 const { pictures } = JSON.parse(readFileSync(resolve(library, 'index.json'), 'utf8'));

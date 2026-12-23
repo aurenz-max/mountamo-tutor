@@ -21,10 +21,11 @@ describe('the drawn things', () => {
     expect(drawnThing('🍎')?.id).toBe('apple');
     expect(drawnThing('✈️')?.id).toBe('jet');
     expect(drawnThing('🍓')?.id).toBe('strawberry');
+    expect(drawnThing('⚽')?.id).toBe('soccer-ball');
   });
 
   it('never stand for one when they show several, or for another thing', () => {
-    for (const e of ['🍊', '🪙', '🎲', '💡', '🧹']) expect(drawnThing(e), e).toBeNull();
+    for (const e of ['🍊', '🪙', '🎲', '💡', '🧹', '☁️']) expect(drawnThing(e), e).toBeNull();
   });
 
   it('are shown all or none, and never the same one twice', () => {
