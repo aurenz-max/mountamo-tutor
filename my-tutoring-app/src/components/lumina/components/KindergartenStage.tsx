@@ -94,9 +94,10 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
   // A knowledge-check never submits under its own id: each inner problem
   // reports under a derived `${instanceId}::pN` id (stamped by KnowledgeCheck),
   // so the section completes only when EVERY inner problem has reported.
+  // Saved or not: a save that fails must not leave the child without an arrow.
   const submittedIds = useMemo(
-    () => new Set((evaluationContext?.submittedResults ?? []).map((r) => r.instanceId)),
-    [evaluationContext?.submittedResults],
+    () => new Set((evaluationContext?.finishedResults ?? []).map((r) => r.instanceId)),
+    [evaluationContext?.finishedResults],
   );
   const sectionDone = useCallback(
     (section: OrderedComponent): boolean => isSectionDone(section, submittedIds),

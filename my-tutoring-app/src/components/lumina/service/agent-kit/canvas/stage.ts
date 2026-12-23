@@ -121,8 +121,15 @@ export class CanvasStage {
       await page.waitForTimeout(SETTLE_MS);
       // A drawn scene or a thing to turn that the page asked for, sent the way the host sends it (`CanvasFrame`).
       for (const name of await page.evaluate(() => (window as unknown as { __lumina?: { drawn?: string[] } }).__lumina?.drawn ?? [])) {
-        const file = join(process.cwd(), 'public', name.startsWith('spin/') ? 'drawn-spins' : 'drawn-scenes', `${name.replace('spin/', '')}.json`), art = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
-        await page.evaluate(data => new Promise<void>(done => { window.postMessage({ source: 'lumina-host', kind: 'drawn', data }, '*'); setTimeout(done, 400); }), { name, art });
+        const read = (path: string) => { const file = join(process.cwd(), 'public', path); return existsSync(file) ? readFileSync(file) : null; };
+        const live = name.startsWith('live/'), text = read(live ? `live-canvas/${name.slice(5)}.json` : name.startsWith('spin/') ? `drawn-spins/${name.slice(5)}.json` : `drawn-scenes/${name}.json`);
+        const art = text ? JSON.parse(text.toString('utf8')) : null, bytes = live && art?.file ? read(art.file)?.toString('base64') : undefined;
+        await page.evaluate(({ data, bytes }) => new Promise<void>(done => {
+          if (bytes && data.art) data.art.bytes = Uint8Array.from(atob(bytes), c => c.charCodeAt(0)).buffer;
+          window.postMessage({ source: 'lumina-host', kind: 'drawn', data }, '*'); setTimeout(done, 400);
+        }), { data: { name, art }, bytes });
+        // Live 3D starts slowly without a graphics card: wait until it is up, or has said it cannot be.
+        if (live && art) await page.waitForFunction(() => (window as unknown as { __lumina?: { live?: string } }).__lumina?.live, null, { timeout: 30_000 }).catch(() => pageErrors.push(`the live 3D "${name}" did not start`));
       }
       // The drawings the kit's Drawn asked for, at rest and after any step that brings in a new thing.
       const pics = new Set<string>();
@@ -146,7 +153,7 @@ export class CanvasStage {
         return { ...s, text: s.text.replace(/\s+/g, ' ').trim().slice(0, 700), errors: Array.from(new Set([...pageErrors, ...s.errors])).map(e => e.slice(0, 300)) };
       };
       const rest = await snap();
-      const restPng = opts.restShot ? await page.locator('#root').screenshot({ timeout: 5000 }) : undefined;
+      const restPng = opts.restShot ? await page.locator('#root').screenshot({ timeout: 20_000 }) : undefined;
       const stepErrors: string[] = [];
       const shots: PlayResult['shots'] = [];
       for (let i = 0; i < steps.length; i++) {
@@ -156,7 +163,7 @@ export class CanvasStage {
         await sendPics();
         if (step.shot) {
           await page.waitForTimeout(SETTLE_MS);
-          shots.push({ name: String(step.shot), png: await page.locator('#root').screenshot({ timeout: 5000 }) });
+          shots.push({ name: String(step.shot), png: await page.locator('#root').screenshot({ timeout: 20_000 }) });
         }
       }
       await page.waitForTimeout(SETTLE_MS);
@@ -166,7 +173,7 @@ export class CanvasStage {
         const r = el.getBoundingClientRect();
         return { id: el.id, x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) };
       }));
-      const png = await page.locator('#root').screenshot({ timeout: 5000 });
+      const png = await page.locator('#root').screenshot({ timeout: 20_000 });
       const inspected = opts.inspect ? await opts.inspect(page) : undefined;
       return { rest, after, stepErrors, boxes, png, shots, pics: Array.from(pics), ...(restPng ? { restPng } : {}), ...(opts.inspect ? { inspected } : {}) };
     } finally {

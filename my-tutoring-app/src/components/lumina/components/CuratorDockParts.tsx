@@ -44,7 +44,7 @@ interface SectionTrackerProps {
  */
 export const SectionTracker: React.FC<SectionTrackerProps> = ({ activeId, fallbackName }) => {
   const { sections: all } = useExhibitContext();
-  const submitted = useEvaluationContext()?.submittedResults;
+  const submitted = useEvaluationContext()?.finishedResults;
 
   const sections = useMemo(
     () =>

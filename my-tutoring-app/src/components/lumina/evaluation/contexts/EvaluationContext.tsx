@@ -52,7 +52,10 @@ export interface EvaluationContextType {
 
   // State
   pendingSubmissions: QueuedEvaluation[];
+  /** Results the server has saved. */
   submittedResults: PrimitiveEvaluationResult[];
+  /** Every result of this lesson, saved or not. What the child sees goes by this, so a failed save never holds them up. */
+  finishedResults: PrimitiveEvaluationResult[];
   failedSubmissions: QueuedEvaluation[];
 
   // Status
@@ -169,6 +172,7 @@ export function EvaluationProvider({
   // State
   const [pendingSubmissions, setPendingSubmissions] = useState<QueuedEvaluation[]>([]);
   const [submittedResults, setSubmittedResults] = useState<PrimitiveEvaluationResult[]>([]);
+  const [finishedResults, setFinishedResults] = useState<PrimitiveEvaluationResult[]>([]);
   const [failedSubmissions, setFailedSubmissions] = useState<QueuedEvaluation[]>([]);
   const [isOnline, setIsOnline] = useState(true);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -253,6 +257,7 @@ export function EvaluationProvider({
   const submitEvaluation = useCallback(async (result: PrimitiveEvaluationResult): Promise<void> => {
     // A preschool play canvas also keeps its latest result, so the next play day can pick its run (`playSets.ts`).
     notePlayCanvasResult(studentId, result);
+    setFinishedResults(prev => prev.some(r => r.attemptId === result.attemptId) ? prev : [...prev, result]);
     // LOCAL-ONLY MODE: Skip backend and immediately add to submitted results
     if (localOnly) {
       console.log('[EvaluationContext] Local-only mode - adding result directly to submitted');
@@ -535,6 +540,7 @@ export function EvaluationProvider({
     submitEvaluation,
     pendingSubmissions,
     submittedResults,
+    finishedResults,
     failedSubmissions,
     isOnline,
     isSyncing,
@@ -550,7 +556,7 @@ export function EvaluationProvider({
   }), [
     sessionId, exhibitId, studentId, topic, gradeLevel,
     curriculumSubject, curriculumSkillId, curriculumSubskillId,
-    submitEvaluation, pendingSubmissions, submittedResults, failedSubmissions,
+    submitEvaluation, pendingSubmissions, submittedResults, finishedResults, failedSubmissions,
     isOnline, isSyncing, getSessionSummary, flushToBackend, retryFailed,
     competencyUpdates, demonstratedSkills, demonstratedSkillLog, sessionEngagement, captureStatuses, learningCaptureStatuses,
   ]);

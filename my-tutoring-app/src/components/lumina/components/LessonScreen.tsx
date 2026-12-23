@@ -17,6 +17,7 @@ import { ExhibitProvider } from '../contexts/ExhibitContext';
 import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import type { LessonConnectionInfo } from '@/contexts/LuminaAIContext';
 import ExhibitCompleteFooter from './ExhibitCompleteFooter';
+import { LessonEnding } from './LessonEnding';
 import { LessonSummary } from './LessonSummary';
 import { LessonExitConfirmModal } from './LessonExitConfirmModal';
 import { useLessonExitGuard } from '../hooks/useLessonExitGuard';
@@ -190,6 +191,11 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
             )}
 
             {!stageActive && <EvaluationResultsIndicator />}
+
+            {/* A daily-session block ends on ExhibitCompleteFooter instead, which has its own way on. */}
+            {stageActive && stageFinished && !(sessionReturn === 'daily-session' && sessionCurrentBlock) && (
+              <LessonEnding onwardLabel={sessionReturn ? 'Go back' : 'Pick something new'} onOnward={onExitLesson} />
+            )}
 
             {stageActive && stageFinished && stageEnd}
 

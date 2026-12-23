@@ -1,0 +1,616 @@
+{
+ "id": "bedtime-farm",
+ "title": "Bedtime at the Farm",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a place word picks one of two like things",
+  "summary": "Hear a place word (in, on, under, behind) and find that animal on a farm at bedtime: two or three of the same animal stand round a barn, hay or a hen house, and the child walks round to look, then tucks the right one in with a blanket."
+ },
+ "request": {
+  "topic": "Place words: in, on, under, behind",
+  "grade": "preschool (age 4)",
+  "objective": "Follow a place word to find the right one of two or three of the same animal, walking round a thing to see behind it."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Preschool. The living farm at night: two or three of one animal are still up, round a barn, hay or a hen house, and\n  // there is one blanket. A tap tucks an animal in; a tap on it again takes the blanket off. The child walks round to look.\n  // params.place: 'barn', 'bale', 'under', 'pile' or 'coop'. params.kind: the animal. params.where: where each one stands.\n  // params.find: the place the ask names. params.start: how many stretches round the child starts (2 is the side).\n  const place = String(params.place || 'pile'), kind = String(params.kind || 'dog'), find = String(params.find || 'behind');\n  const where = Array.isArray(params.where) && params.where.length ? params.where.map(String) : ['behind', 'front'];\n  const start = Number(params.start) || 0, W = 680, H = 440;\n  const THING = { barn: 'barn', bale: 'hay', under: 'hen house', pile: 'hay', coop: 'hen house' }[place] || 'hay';\n  const SPOT = { in: 'in', on: 'on', under: 'under', behind: 'behind', front: 'in front of', beside: 'next to' };\n  const who = useMemo(() => where.map((at, i) => ({ id: `animal-${i + 1}`, kind, at })), []);\n\n  const night = useRef(null), drag = useRef(null);\n  const [marks, setMarks] = useState([]);\n  const [tucked, setTucked] = useState(null);\n  const [look, setLook] = useState({ side: Math.abs(start) >= 2 ? 'side' : 'front', left: true, right: true });\n\n  const looked = () => { const n = night.current, [left, right] = n.room(); setLook({ side: n.side(), left, right }); };\n  const ready = (n) => {\n    night.current = n; looked();\n    n.onFrame = (m) => setMarks(was => (was.length === m.length && m.every((q, i) => q.seen === was[i].seen && Math.abs(q.x - was[i].x) * W < 1.5 && Math.abs(q.y - was[i].y) * H < 1.5) ? was : m));\n  };\n  const walk = (n) => { if (!night.current) return; night.current.walk(n); looked(); };\n  const tuck = (id) => { const next = tucked === id ? null : id; setTucked(next); night.current.tuck(next); };\n\n  const at = tucked ? where[who.findIndex(q => q.id === tucked)] : null;\n  useEffect(() => {\n    lumina.goal(at !== null && at === find);\n    lumina.scene({ place: `the farm at night, by the ${THING}`, childIsLookingFrom: look.side === 'side' ? 'the side' : look.side === 'behind' ? 'behind it' : 'the front', animalsInSight: `${marks.filter(m => m.seen).length} ${kind}`, blanketIsOn: at ? `the ${kind} ${SPOT[at]} the ${THING}` : 'nobody yet' });\n  }, [at, look.side, marks]);\n\n  // A finger drawn across the picture walks round as well as the arrows do.\n  const down = (e) => { drag.current = { x: e.clientX }; };\n  const move = (e) => { if (!drag.current || !night.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) < 3) return; drag.current.x = e.clientX; night.current.drag(dx / W); };\n  const up = () => { if (drag.current && night.current) looked(); drag.current = null; };\n\n  const arrow = (id, n, on, d) => on && <button id={id} aria-label={n < 0 ? 'Walk round to the left' : 'Walk round to the right'} onClick={() => walk(n)}\n    style={{ position: 'absolute', bottom: 14, [n < 0 ? 'left' : 'right']: 12, width: 72, height: 72, borderRadius: 36, border: '2px solid rgba(147,197,253,.6)', background: 'rgba(15,42,99,.82)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,.3)', pointerEvents: 'auto', cursor: 'pointer', padding: 0 }}>\n    <svg viewBox=\"0 0 24 24\" width=\"42\" height=\"42\" fill=\"none\" stroke=\"#fff\" strokeWidth=\"2.4\" strokeLinecap=\"round\" strokeLinejoin=\"round\" style={{ display: 'block', margin: 'auto' }}><path d={d} /></svg>\n  </button>;\n\n  return (\n    <Panel>\n      <div style={{ position: 'relative', width: '100%', height: H, borderRadius: 18, overflow: 'hidden', touchAction: 'none', background: '#101a3c' }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up}>\n        <Live3D thing=\"bedtime\" w={W} h={H} options={{ place, who, start }} onReady={ready} style={{ height: '100%', aspectRatio: 'auto' }}>\n          {marks.map((m) => {\n            const size = Math.max(76, Math.min(190, m.size * H));\n            return m.seen && <button key={m.id} id={m.id} aria-label={kind} onClick={() => tuck(m.id)} style={{ position: 'absolute', left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: size, height: size, transform: 'translate(-50%, -50%)', borderRadius: '50%', border: 0, background: 'transparent', pointerEvents: 'auto', cursor: 'pointer', padding: 0 }} />;\n          })}\n          {night.current && arrow('walk-left', -1, look.left, 'M15 5l-7 7 7 7')}\n          {night.current && arrow('walk-right', 1, look.right, 'M9 5l7 7-7 7')}\n        </Live3D>\n      </div>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "place": "barn",
+    "kind": "pig",
+    "where": [
+     "in",
+     "beside"
+    ],
+    "find": "in",
+    "start": 0
+   },
+   "ask": "Find the pig in the barn. Tuck that pig in.",
+   "goal": "The pig inside the barn has the blanket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "place": "the farm at night, by the barn",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 pig",
+    "blanketIsOn": "nobody yet"
+   },
+   "proofScene": {
+    "place": "the farm at night, by the barn",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 pig",
+    "blanketIsOn": "the pig in the barn"
+   },
+   "missScene": {
+    "place": "the farm at night, by the barn",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 pig",
+    "blanketIsOn": "the pig next to the barn"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "place": "bale",
+    "kind": "goat",
+    "where": [
+     "on",
+     "beside"
+    ],
+    "find": "on",
+    "start": 0
+   },
+   "ask": "Find the goat on the hay. Tuck that goat in.",
+   "goal": "The goat on top of the hay has the blanket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "place": "the farm at night, by the hay",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 goat",
+    "blanketIsOn": "nobody yet"
+   },
+   "proofScene": {
+    "place": "the farm at night, by the hay",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 goat",
+    "blanketIsOn": "the goat on the hay"
+   },
+   "missScene": {
+    "place": "the farm at night, by the hay",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 goat",
+    "blanketIsOn": "the goat next to the hay"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0,
+    "reasons": []
+   }
+  },
+  {
+   "params": {
+    "place": "under",
+    "kind": "cat",
+    "where": [
+     "under",
+     "beside"
+    ],
+    "find": "under",
+    "start": 0
+   },
+   "ask": "Find the cat under the hen house. Tuck that cat in.",
+   "goal": "The cat under the hen house has the blanket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "place": "the farm at night, by the hen house",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 cat",
+    "blanketIsOn": "nobody yet"
+   },
+   "proofScene": {
+    "place": "the farm at night, by the hen house",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 cat",
+    "blanketIsOn": "the cat under the hen house"
+   },
+   "missScene": {
+    "place": "the farm at night, by the hen house",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 cat",
+    "blanketIsOn": "the cat next to the hen house"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "the case looks different from the taught one +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "place": "pile",
+    "kind": "dog",
+    "where": [
+     "behind",
+     "front"
+    ],
+    "find": "behind",
+    "start": 0
+   },
+   "ask": "Find the dog behind the hay. Tuck that dog in.",
+   "goal": "The dog behind the hay has the blanket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 5000,
+     "shot": "behind"
+    },
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-2"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "place": "the farm at night, by the hay",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "1 dog",
+    "blanketIsOn": "nobody yet"
+   },
+   "proofScene": {
+    "place": "the farm at night, by the hay",
+    "childIsLookingFrom": "behind it",
+    "animalsInSight": "1 dog",
+    "blanketIsOn": "the dog behind the hay"
+   },
+   "missScene": {
+    "place": "the farm at night, by the hay",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "1 dog",
+    "blanketIsOn": "the dog in front of the hay"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.2,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "a neighbouring rule fits the screen +1",
+     "5 actions to build the answer +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the child has not walked round, or taps the one in front",
+     "says": "Look from the side. One is in front of the hay and one is behind it.",
+     "params": {
+      "place": "pile",
+      "kind": "dog",
+      "where": [
+       "behind",
+       "front"
+      ],
+      "find": "behind",
+      "start": 2
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "wait",
+       "ms": 5000,
+       "shot": "behind"
+      },
+      {
+       "do": "click",
+       "target": "#animal-1"
+      },
+      {
+       "do": "wait",
+       "ms": 2500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#animal-2"
+      },
+      {
+       "do": "wait",
+       "ms": 2500
+      }
+     ],
+     "scene": {
+      "place": "the farm at night, by the hay",
+      "childIsLookingFrom": "the side",
+      "animalsInSight": "2 dog",
+      "blanketIsOn": "nobody yet"
+     },
+     "proofScene": {
+      "place": "the farm at night, by the hay",
+      "childIsLookingFrom": "the side",
+      "animalsInSight": "2 dog",
+      "blanketIsOn": "the dog behind the hay"
+     },
+     "missScene": {
+      "place": "the farm at night, by the hay",
+      "childIsLookingFrom": "the side",
+      "animalsInSight": "2 dog",
+      "blanketIsOn": "the dog in front of the hay"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 2.2,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "a neighbouring rule fits the screen +1",
+       "5 actions to build the answer +0.6"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "place": "coop",
+    "kind": "sheep",
+    "where": [
+     "behind",
+     "front",
+     "beside"
+    ],
+    "find": "behind",
+    "start": 0
+   },
+   "ask": "Find the sheep behind the hen house. Tuck that sheep in.",
+   "goal": "The sheep behind the hen house has the blanket.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#walk-right"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 5000,
+     "shot": "behind"
+    },
+    {
+     "do": "click",
+     "target": "#animal-1"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#animal-3"
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    }
+   ],
+   "scene": {
+    "place": "the farm at night, by the hen house",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 sheep",
+    "blanketIsOn": "nobody yet"
+   },
+   "proofScene": {
+    "place": "the farm at night, by the hen house",
+    "childIsLookingFrom": "behind it",
+    "animalsInSight": "2 sheep",
+    "blanketIsOn": "the sheep behind the hen house"
+   },
+   "missScene": {
+    "place": "the farm at night, by the hen house",
+    "childIsLookingFrom": "the front",
+    "animalsInSight": "2 sheep",
+    "blanketIsOn": "the sheep next to the hen house"
+   },
+   "demand": {
+    "support": "none",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "hard",
+    "score": 2.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "a neighbouring rule fits the screen +1",
+     "5 actions to build the answer +0.6"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "the child has not walked round, or taps the one in front",
+     "says": "Let's stand at the side. Now walk to the back of the hen house.",
+     "params": {
+      "place": "coop",
+      "kind": "sheep",
+      "where": [
+       "behind",
+       "front",
+       "beside"
+      ],
+      "find": "behind",
+      "start": 2
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "click",
+       "target": "#walk-right"
+      },
+      {
+       "do": "wait",
+       "ms": 700
+      },
+      {
+       "do": "wait",
+       "ms": 5000,
+       "shot": "behind"
+      },
+      {
+       "do": "click",
+       "target": "#animal-1"
+      },
+      {
+       "do": "wait",
+       "ms": 2500
+      }
+     ],
+     "miss": [
+      {
+       "do": "click",
+       "target": "#animal-3"
+      },
+      {
+       "do": "wait",
+       "ms": 2500
+      }
+     ],
+     "scene": {
+      "place": "the farm at night, by the hen house",
+      "childIsLookingFrom": "the side",
+      "animalsInSight": "3 sheep",
+      "blanketIsOn": "nobody yet"
+     },
+     "proofScene": {
+      "place": "the farm at night, by the hen house",
+      "childIsLookingFrom": "the side",
+      "animalsInSight": "2 sheep",
+      "blanketIsOn": "the sheep behind the hen house"
+     },
+     "missScene": {
+      "place": "the farm at night, by the hen house",
+      "childIsLookingFrom": "the side",
+      "animalsInSight": "3 sheep",
+      "blanketIsOn": "the sheep next to the hen house"
+     },
+     "difficulty": {
+      "band": "hard",
+      "score": 2.8,
+      "reasons": [
+       "the structure is not drawn +1.2",
+       "a neighbouring rule fits the screen +1",
+       "5 actions to build the answer +0.6"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

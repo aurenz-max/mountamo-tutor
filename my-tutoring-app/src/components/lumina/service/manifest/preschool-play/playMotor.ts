@@ -61,7 +61,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-pulls': 'drag-to-choice',
   // tap
   'pop-the-bubbles': 'tap', 'wake-the-puppy': 'tap', 'first-this-then-that': 'tap', 'find-my-friend': 'tap',
-  'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
+  'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'bedtime-farm': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
   'balloon-size': 'tap', 'bedtime-bear': 'tap', 'three-pigs-next': 'tap', 'start-the-book': 'tap', 'just-right': 'tap',
   'tell-the-tale': 'tap', 'who-said-that': 'tap', 'clap-the-word': 'tap', 'what-makes-it-jump': 'tap', 'robot-talk': 'tap',
   'word-steps': 'tap', 'same-sign': 'tap', 'letter-hunt': 'tap', 'is-it-writing': 'tap', 'all-gone': 'tap',
@@ -83,7 +83,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'open-the-curtains': 'pull', 'wipe-the-window': 'pull',
   // drag to one place
   'cookie-for-bear': 'drag-to-one', 'ball-in-the-box': 'drag-to-one', 'press-the-button': 'drag-to-one',
-  'feed-the-hippo': 'drag-to-one', 'fuel-the-rocket': 'drag-to-one', 'give-the-same': 'drag-to-one',
+  'feed-the-hippo': 'drag-to-one', 'biscuits-for-the-dog': 'drag-to-one', 'fuel-the-rocket': 'drag-to-one', 'give-the-same': 'drag-to-one',
   'leave-some': 'drag-to-one', 'fill-the-dump-truck': 'drag-to-one', 'pack-for-grandma': 'drag-to-one',
   'load-the-truck': 'drag-to-one', 'silly-soup': 'drag-to-one',
   // drag to the right one of a few places

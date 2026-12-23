@@ -81,9 +81,9 @@ var lumina = {
   // Ask the host for the child's voice (12-12). While listening, the host posts how loud the child is (0-1) and the
   // words it heard; the kit's useVoice and useHeard read them. The host shows the child it is listening.
   listen: function (on) { on = !!on; if (window.__lumina.listening === on) return; window.__lumina.listening = on; __post('listen', on); },
-  // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes) or, as spin/<id>, a thing to turn (Spin). The page has no network, so the host
+  // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes) or, as spin/<id>, a thing to turn (Spin) or, as live/<id>, live 3D (Live3D). The page has no network, so the host
   // fetches the file and posts it back.
-  drawn: function (name) { name = String(name); if (!/^(spin\\/)?[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); },
+  drawn: function (name) { name = String(name); if (!/^(spin\\/|live\\/)?[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); },
   // Ask the host for the drawings of these emoji (the kit's Drawn, components/lumina/things). Answered in one message.
   pics: function (list) { list = list.filter(function (e) { return window.__lumina.pics.indexOf(e) < 0; }).slice(0, 60); if (!list.length) return; window.__lumina.pics = window.__lumina.pics.concat(list); __post('pics', list); }
 };
@@ -107,7 +107,8 @@ window.addEventListener('message', function (e) {
     window.__lumina.voiceHeard.push(vh.voice);
     window.dispatchEvent(new CustomEvent('lumina-voice-heard', { detail: vh }));
   } else if (m.kind === 'drawn' && m.data && typeof m.data === 'object') {
-    if (!m.data.art) { var why = 'the drawing "' + String(m.data.name) + '" did not load'; window.__lumina.errors.push(why); __post('error', why); return; }
+    // Live 3D that did not load goes to the kit, so the program can draw the thing flat instead.
+    if (!m.data.art && String(m.data.name).indexOf('live/') !== 0) { var why = 'the drawing "' + String(m.data.name) + '" did not load'; window.__lumina.errors.push(why); __post('error', why); return; }
     window.dispatchEvent(new CustomEvent('lumina-drawn', { detail: m.data }));
   } else if (m.kind === 'pics' && m.data && typeof m.data === 'object') {
     window.dispatchEvent(new CustomEvent('lumina-pics', { detail: m.data }));
