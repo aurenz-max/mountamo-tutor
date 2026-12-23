@@ -70,8 +70,6 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Play the drum, bell or horn Bear asks for when his hat is on, and keep still when it is off. Listening and self-control for a four-year-old." },
   "behind-the-tree": { title: "Behind the Tree", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-4",
     skill: "Hide a mouse behind a tree, put a dog in front of a house and a bunny between two things. Place words for a four-year-old." },
-  "bedtime-farm": { title: "Bedtime at the Farm", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "age-4",
-    skill: "Hear in, on, under or behind and find that animal on a farm at night, walking round the hay or the hen house to look, then tuck it in. Place words for a four-year-old." },
   "first-this-then-that": { title: "First This, Then That", subject: "LANGUAGE_ARTS", strand: "Listening and doing", tier: "ready-for-k",
     skill: "Hear two or three things to do in a room and do them in that order, also when the order is said with before. Following directions, ready for kindergarten." },
   "lunch-line": { title: "Lunch Line", subject: "MATHEMATICS", strand: "Listening and doing", tier: "ready-for-k",

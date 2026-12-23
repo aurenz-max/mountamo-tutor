@@ -120,10 +120,6 @@ those. After fixing an animal that is in the farm, remake it there too. `engine.
 land, layout, animals' day and camera), and `farm.html` is its page: Lumina's dev tools, Living Farm. Walls and fences an animal must walk
 round go in `farm.js`'s grid (`shut`). Look at every change by day, at night and in rain.
 
-A canvas uses a living scene through the kit's `Live3D`. `public/living-scenes/bedtime.js` is the farm for the canvas `bedtime-farm`: it
-puts named animals at named places, holds the camera on one corner, and tells the canvas where each animal is on the screen and whether a
-wall hides it. After changing it, `farm.js` or `engine.js`, run `node scripts/live-canvas.mjs bedtime` to pack it again.
-
 ## What to draw next
 
 `node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.
