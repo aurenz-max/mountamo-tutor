@@ -114,6 +114,10 @@ those. After fixing an animal that is in the farm, remake it there too. `engine.
 land, layout, animals' day and camera), and `farm.html` is its page: Lumina's dev tools, Living Farm. Walls and fences an animal must walk
 round go in `farm.js`'s grid (`shut`). Look at every change by day, at night and in rain.
 
+A canvas uses a living scene through the kit's `Live3D`. `public/living-scenes/bedtime.js` is the farm for the canvas `bedtime-farm`: it
+puts named animals at named places, holds the camera on one corner, and tells the canvas where each animal is on the screen and whether a
+wall hides it. After changing it, `farm.js` or `engine.js`, run `node scripts/live-canvas.mjs bedtime` to pack it again.
+
 ## What to draw next
 
 `node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.
@@ -168,5 +172,5 @@ feel. They need WebGL 2; the drawing in the library stays the still picture, and
 - **Grow the skin again** after a change to the tubes, to `REST`, to `paint` or to `look.cell` and `look.detail`. `REST` holds the ears, mouth and
   trunk away from the body, because parts that touch there stay joined. A test fails when the skin and the bones no longer match.
 - Slow devices get thinner fur first, then a less sharp picture. It stops off the screen and calms down for reduced motion.
-- A canvas runs in a frame with no network, so `LivingAnimal` does not work inside one: the host has to hand in the module and the file
-  (`live(canvas, id, { animal, file })`). No canvas does this yet.
+- A canvas runs in a frame with no network, so it uses the kit's `Live3D` in place of `LivingAnimal` (`/canvas-primitive`); `qa/drawings/living/canvas/dog-dinner.mjs`
+  is the model. After a change to any file in `public/live-animals/`, run `node scripts/live-canvas.mjs dog-dinner` again; a test fails until you do.

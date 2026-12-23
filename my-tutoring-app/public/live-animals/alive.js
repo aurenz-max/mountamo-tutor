@@ -98,7 +98,8 @@ export class Alive {
   toward(p) { return unit3(sub3(this.player.from, p)); }
 
   moveFood(dt, mouth, out) {
-    const f = this.food; if (!f) return; f.age += dt; f.spin += dt * (f.held ? 0.8 : f.eaten ? 0 : 3);
+    const f = this.food; if (!f) return; f.age += dt; if (f.wait) return; // a scene that sets the table says where the food is, and when it is bitten
+    f.spin += dt * (f.held ? 0.8 : f.eaten ? 0 : 3);
     if (f.held) { const p = this.under(f), was = f.at ?? p; f.at = f.at ? mix3(f.at, p, 1 - Math.exp(-dt * 22)) : p; this.vel = sub3(f.at, was).map(v => v / Math.max(dt, 0.004)); }
     else if (!f.eaten) {
       f.v[1] -= 5.2 * dt; f.at = add3(f.at, f.v, dt); const s = this.mind.bowl; if (f.at[1] < f.r) { f.at[1] = f.r; f.v[1] = Math.abs(f.v[1]) > 0.5 ? -f.v[1] * 0.35 : 0; f.v[0] *= 0.6; f.landed = true; }

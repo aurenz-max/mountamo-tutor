@@ -29,7 +29,7 @@ const FIELD = [13, -47, 56, -13], PEN = [16, 11, 46, 34]; // x0, z0, x1, z1
 const toLine = (x, z, L) => { let m = 1e9; for (let i = 0; i < L.length - 1; i++) { const [a, b] = [L[i], L[i + 1]], dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz)); m = Math.min(m, Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t)); } return m; };
 const inBox = (x, z, [a, b, c, d], soft) => smooth(0, soft, Math.min(x - a, c - x, z - b, d - z));
 
-export async function startFarm(canvas, file, { onTick } = {}) {
+export async function startFarm(canvas, file, { onTick, lesson } = {}) {
   const stage = new Stage(canvas), r = dice(41), list = readMeshes(file); stage.meshes(list);
   const at = (x, z, s = 1, t = 0, lean = 0, dy = 0) => [x, height(x, z) + dy, z, s, t, lean, r()];
 
@@ -45,7 +45,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   run(-38, -33, -8, -33); run(-38, -33, -42, -14); run(5.5, -9.5, 11, -9.5); run(-5.2, 7.2, -5.2, 1, () => true);
   const sunflowers = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 22; i++) sunflowers.push(at(16 + i * 1.02 + r() * 0.3, -14.6 - j * 1.05 + r() * 0.3, 0.42 + 0.1 * r(), 0.25 + (r() - 0.5) * 0.7));
   const pumpkins = []; for (let i = 0; i < 26; i++) pumpkins.push(at(41 + 12 * r(), -14.5 - 7 * r(), 0.13 + 0.11 * r(), r() * TAU, 0, -0.02));
-  const bales = [[-9, -14], [39, -36], [47, -28], [30, -41], [50, -40], [-31, -24]].map(([x, z]) => at(x, z, 1, r() * TAU)).concat([[9.2, 15, 0], [10.53, 15.1, 0], [9.86, 15.05, 1.13]].map(([x, z, y]) => at(x, z, 1, 0.12, 0, y)));
+  const bales = [[-9, -14], [39, -36], [47, -28], [30, -41], [50, -40], [-31, -24]].map(([x, z]) => at(x, z, 1, r() * TAU)).concat([[9.2, 15, 0], [10.53, 15.1, 0], [9.86, 15.05, 1.13], ...(lesson ? [[2.4, 15.4, 0]] : [])].map(([x, z, y]) => at(x, z, 1, 0.12, 0, y)));
   const stones = Array.from({ length: 34 }, (_, i) => { const a = (i / 34) * TAU + r() * 0.15, d = shore(a) + 0.15 + r() * 0.7; return at(POND[0] + d * Math.cos(a), POND[1] + d * Math.sin(a), 0.35 + 0.8 * r() ** 2, r() * TAU, 0, -0.05); });
   const reeds = Array.from({ length: 26 }, (_, i) => { const a = 2.4 + (i / 26) * 3.1 + r() * 0.1, d = shore(a) - 0.4 + r() * 0.9; return at(POND[0] + d * Math.cos(a), POND[1] + d * Math.sin(a), 0.7 + 0.4 * r(), r() * TAU, 0, -0.1); });
   const tulips = Array.from({ length: 46 }, (_, i) => at(9.6 + (i % 23) * 0.42 + r() * 0.12, -6.6 + (i > 22 ? 0.4 : 0) + r() * 0.15, 0.13 + 0.03 * r(), r() * 0.8));
@@ -55,7 +55,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   const pump = big('windpump', [at(-11.5, 1, 1, 0.5)], { near: 40, nodes: [turn(1, 0), turn(1, 0), turn(1, 0)] });
   big('fence', fences, { near: 26 }); big('bale', bales, { near: 14 }); big('coop', [at(-9, 12.5, 1.05, 0.5)], { near: 30, window: 0.8 });
   const S = (m, p, near) => stage.scatter(m, p, { near, far: 70 });
-  S('stack', [[-3.4, 0, -5, 1, 0.3, 0, 0.2], [3.5, 0, 4.6, 1, 2, 0, 0.7], [3.5, 0, -5.2, 0.95, 4, 0, 0.4], [-2.75, 4.02, 2, 0.85, 1, 0, 0.4], [2.75, 4.02, -1, 0.85, 5, 0, 0.6], [2.8, 4.02, 4, 0.85, 3, 0, 0.1]], 16); S('trough', [at(18.2, 20, 1, 1.57), at(-7.5, -13, 0.8, 0.4)], 20); S('sunflower', sunflowers, 11); S('pumpkin', pumpkins, 12); S('stone', stones, 14); S('reeds', reeds, 16); S('tulip', tulips, 9); S('wagon', [at(-4.8, 15.8, 1.5, 2.6)], 18); S('bucket', [at(2.6, 8.6, 0.17, 1), [-1.95, 0, 3.4, 0.17, 0, 0, 0.5]], 9); S('log', [at(-15.5, 19, 0.8, 0.7), at(-6, -24, 0.8, 2)], 14);
+  S('stack', [[-3.4, 0, -5, 1, 0.3, 0, 0.2], [3.5, 0, 4.6, 1, 2, 0, 0.7], [3.5, 0, -5.2, 0.95, 4, 0, 0.4], [-2.75, 4.02, 2, 0.85, 1, 0, 0.4], [2.75, 4.02, -1, 0.85, 5, 0, 0.6], [2.8, 4.02, 4, 0.85, 3, 0, 0.1]], 16); S('trough', [at(18.2, 20, 1, 1.57), at(-7.5, -13, 0.8, 0.4)], 20); S('sunflower', sunflowers, 11); S('pumpkin', pumpkins, 12); S('stone', stones, 14); S('reeds', reeds, 16); S('tulip', tulips, 9); S('wagon', [lesson ? at(13.6, 6.5, 1.5, 2.6) : at(-4.8, 15.8, 1.5, 2.6)], 18); S('bucket', [at(2.6, 8.6, 0.17, 1), [-1.95, 0, 3.4, 0.17, 0, 0, 0.5]], 9); S('log', [at(-15.5, 19, 0.8, 0.7), at(-6, -24, 0.8, 2)], 14);
 
   // ── The ground: which part is path, crop, mud and long grass, and where trees and walls keep the sky off ──
   const shades = [...oaks.map(p => [p[0], p[2], 3.4 * p[3], 0.5]), ...fruit.map(p => [p[0], p[2], 2.2, 0.45]), ...poplars.map(p => [p[0], p[2], 2, 0.5]), ...bales.map(p => [p[0], p[2], 1.3, 0.6]), [14.5, -11, 6, 0.55], [-9, 12.5, 2, 0.6]];
@@ -110,6 +110,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   add('rabbit', [-13, -13, 5], { hop: true }); add('rabbit', [11, 24, 5], { hop: true, size: 0.9 });
   add('owl', [-14, -8, 0], { x: -13.45, z: -7.7, y: height(-14, -8) + 2.35, perch: true, yaw: 2.4, still: true }); // its branch grows from the oak
   for (let i = 0; i < 7; i++) add('butterfly', i < 4 ? [15, -6.2, 5] : [-14, 21, 6], { fly: 'day' }); for (let i = 0; i < 5; i++) add('bat', [0, 6, 13], { fly: 'night' });
+  if (lesson) for (const b of beasts.splice(0)) { stage.agents.splice(stage.agents.indexOf(b), 1); if (['cow', 'duck', 'owl', 'bat'].includes(b.kind)) { beasts.push(b); stage.agents.push(b); } } // a lesson brings its own animals
   const tractor = { mesh: 'tractor', kind: 'tractor', scale: 1, x: 30, z: -30, y: 0, yaw: 0, near: 24, far: 160, pick: 1.8, window: 0.5, pose: { a: ['still', 0], k: 0 }, nodes: [turn(1, 0), turn(1, 0), turn(1, 0)], seed: 0.5, go: 0, roll: 0 }; stage.agents.push(tractor);
   const FURROW = []; for (let i = 0; i < 6; i++) { const z = -20.5 - i * 4.2, e = i % 2 ? [51, 18] : [18, 51]; FURROW.push([e[0], z], [e[1], z]); } FURROW.push([15.5, -41.5], [14.6, -30]);
 
@@ -128,6 +129,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
     w.sun = sun; w.moon = moon; w.key = up > 0.001 ? sun : moon[1] > 0.02 ? moon : [0.2, 0.95, 0.2]; w.night = night; s.night = night;
     w.keyC = up > 0.001 ? mix3([1.85, 0.72, 0.26], [1.95, 1.72, 1.4], high).map(v => v * up * clear * (1 - grey * 0.35)) : [0.27, 0.37, 0.62].map(v => v * mo * (1 - grey * 0.7));
     w.skyC = mix3(mix3([0.115, 0.15, 0.265], [0.52, 0.44, 0.52], day), [0.47, 0.55, 0.69], day * high); w.skyC = mix3(w.skyC, mix3([0.075, 0.09, 0.135], [0.52, 0.56, 0.61], day), grey); w.groundC = mix3([0.03, 0.035, 0.05], [0.2, 0.19, 0.14], day * (0.4 + 0.6 * high)); if (s.snow > 0.02) w.groundC = mix3(w.groundC, w.skyC.map(v => v * 0.7), s.snow);
+    if (s.look) w.skyC = w.skyC.map(v => v * (1 + 0.5 * night)); // a lesson's night is one a child can see in
     w.zen = mix3(mix3([0.006, 0.012, 0.045], [0.1, 0.15, 0.36], day), [0.06, 0.2, 0.62], day * high); w.hor = mix3(mix3([0.03, 0.05, 0.115], [0.78, 0.43, 0.29], day), [0.42, 0.62, 0.86], day * high);
     const dull = mix3([0.02, 0.027, 0.045], [0.4, 0.45, 0.51], day), k = grey * (0.55 + 0.45 * Math.max(s.rain, s.flakes)); w.zen = mix3(w.zen, dull.map(v => v * 0.8), k); w.hor = mix3(w.hor, dull.map(v => v * 1.25), k);
     s.bow += ((s.sinceRain > 0.5 && s.sinceRain < 45 && h > 0.05 && h < 0.8 && s.rain < 0.6 && s.weather !== 'snow' ? 1 : 0) - s.bow) * (1 - Math.exp(-dt / 2)); w.bow = s.bow * (1 - grey * 0.6);
@@ -136,7 +138,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
     const hx = -Math.cos(tractor.yaw), hz = Math.sin(tractor.yaw);
     L(0, 0, 2.7, 0, 13, [4.2, 2.5, 1.1], (0.5 + 0.5 * w.lamp) * f); L(1, 0, 3.2, 8.7, 13, [2.5, 1.35, 0.5], w.lamp * f); L(2, 11.6, 2.2, -7.6, 10, [1.9, 1.05, 0.42], w.lamp); L(3, tractor.x + hx * 5.5, tractor.y + 1.3, tractor.z + hz * 5.5, 9, [2.2, 2, 1.5], w.lamp * (tractor.go > 0.1 ? 1 : 0));
     if (Math.hypot(tractor.x - s.eye[0], tractor.z - s.eye[2]) > 45) L(3, 0, 3.2, -8.7, 12, [2.3, 1.25, 0.48], w.lamp * f);
-    if (s.visit) L(3, s.eye[0], s.eye[1] + 0.5, s.eye[2], 9, [1.5, 1.25, 0.9], night * 0.9 * s.blend); // you carry a lantern when you visit at night
+    if (s.look) L(3, s.eye[0], s.eye[1] + 0.8, s.eye[2], 13, [3.4, 2.7, 1.9], night); else if (s.visit) L(3, s.eye[0], s.eye[1] + 0.5, s.eye[2], 9, [1.5, 1.25, 0.9], night * 0.9 * s.blend); // you carry a lantern when you visit at night
   }
 
   const face = (b, x, z, dt, rate = 2.2) => { const want = Math.atan2(z - b.z, -(x - b.x)); let d = ((want - b.yaw + Math.PI * 3) % TAU) - Math.PI; b.yaw += clamp(d, -rate * dt, rate * dt); return Math.abs(d); };
@@ -148,7 +150,8 @@ export async function startFarm(canvas, file, { onTick } = {}) {
     b.crow = Math.max(0, (b.crow ?? 0) - dt);
     // What it wants to do now.
     let goal = null, rest = 'stand';
-    if (b.lead) { const q = b.own * TAU + s.t * 0.15, d = b.lead; goal = [d.x + Math.cos(q) * 0.42, d.z + Math.sin(q) * 0.42]; if (Math.hypot(goal[0] - b.x, goal[1] - b.z) < 0.22) goal = null; rest = Math.sin(s.t * 0.7 + b.own * 20) > 0.2 ? 'graze' : 'stand'; b.hidden = d.hidden; }
+    if (b.actor) rest = b.tucked ? 'lie' : 'stand';
+    else if (b.lead) { const q = b.own * TAU + s.t * 0.15, d = b.lead; goal = [d.x + Math.cos(q) * 0.42, d.z + Math.sin(q) * 0.42]; if (Math.hypot(goal[0] - b.x, goal[1] - b.z) < 0.22) goal = null; rest = Math.sin(s.t * 0.7 + b.own * 20) > 0.2 ? 'graze' : 'stand'; b.hidden = d.hidden; }
     else if (near && !b.swim) { b.wait = 2; if (!b.perch) { const ex = s.eye[0] - b.x, ez = s.eye[2] - b.z, t = (b.own > 0.5 ? 1 : -1) * 0.62, c = Math.cos(t), q = Math.sin(t); face(b, b.x + ex * c - ez * q, b.z + ex * q + ez * c, dt, 1.1); } /* three quarters on, so its shape shows */ rest = 'stand'; if (Math.abs(b.yaw) < 1e9 && b.lead) rest = 'stand'; }
     else if (sleepy && b.bed) { goal = Math.hypot(b.bed[0] - b.x, b.bed[1] - b.z) > (b.indoors ? 0.5 : 0.35) ? b.bed : null; rest = 'lie'; if (!goal && b.bed[2] !== undefined) { let d = ((b.bed[2] - b.yaw + Math.PI * 3) % TAU) - Math.PI; b.yaw += clamp(d, -dt, dt); } }
     else if (damp && b.dry) { goal = Math.hypot(b.dry[0] - b.x, b.dry[1] - b.z) > 0.35 ? b.dry : null; if (!goal && b.dry[2] !== undefined) { let d = ((b.dry[2] - b.yaw + Math.PI * 3) % TAU) - Math.PI; b.yaw += clamp(d, -dt, dt); } }
@@ -192,6 +195,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
 
   const cam = { eye: s.eye, to: s.to, fov: 0.85 };
   function travel(dt) {
+    if (s.look) { const k = s.jump ? 1 : 1 - Math.exp(-dt / 0.16); s.jump = false; s.eye = mix3(s.eye, s.look.eye, k); s.to = mix3(s.to, s.look.to, k); cam.eye = s.eye; cam.to = s.to; cam.fov = s.look.fov; return; } // a lesson holds the camera
     const wide = canvas.width / canvas.height; cam.fov = clamp(0.92 / Math.sqrt(Math.max(0.5, wide)), 0.72, 1.18);
     s.idle += dt; if (!s.hold) { s.way += s.speed * dt; s.speed *= Math.exp(-dt / 0.55); if (s.drift && s.idle > 9 && !s.visit) s.way += dt * 0.05 * smooth(9, 13, s.idle); } s.up += (0 - s.up) * (s.idle > 4 ? Math.min(1, dt) : 0);
     s.way = ((s.way % N) + N) % N; let eye = spline(0, s.way), to = spline(1, s.way); eye[1] += height(eye[0], eye[2]) * (Math.abs(eye[0]) < 5 && Math.abs(eye[2]) < 9 ? 0 : 1); to[1] += height(to[0], to[2]); eye[1] = Math.max(0.5, eye[1] + s.up * 3); 
@@ -208,7 +212,7 @@ export async function startFarm(canvas, file, { onTick } = {}) {
   const step = (dt) => { light(dt); for (const b of beasts) life(b, dt); drive(dt); travel(dt); rings(); }, draw = () => stage.frame(w, cam);
   const fit = () => { const p = Math.min(2, globalThis.devicePixelRatio || 1) * api.sharp, W = Math.max(2, Math.round(canvas.clientWidth * p)), H = Math.max(2, Math.round(canvas.clientHeight * p)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } };
   const api = {
-    s, stage, beasts, tractor, sharp: 1, names: Object.keys(KIND),
+    s, stage, beasts, tractor, height, fit, add, sharp: 1, names: Object.keys(KIND),
     setHour(h, quick) { if (quick) { s.hour = h; s.want = null; } else s.want = ((h % 24) + 24) % 24; }, setWeather(k) { if (SKY[k]) s.weather = k; },
     drag(dx, dy) { s.idle = 0; if (s.visit && !s.visit.leave) { s.orbit += dx * 3.2; s.orbitUp = clamp(s.orbitUp + dy * 1.4, 0.02, 1.1); } else { s.way -= dx * 1.7; s.up = clamp(s.up + dy * 1.1, -0.35, 1.6); } }, fling(v) { if (!s.visit) s.speed = clamp(-v * 1.7, -1.6, 1.6); }, zoom(k) { s.zoom = clamp(s.zoom * k, 0.55, 2.2); s.idle = 0; },
     go(n) { s.idle = 0; if (s.visit) api.leave(); s.speed = clamp(s.speed + n, -1.5, 1.5); }, leave() { if (s.visit) s.visit.leave = true; },
