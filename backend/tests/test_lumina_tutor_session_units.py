@@ -395,7 +395,12 @@ def test_the_tutor_talks_to_the_child_it_has():
     for grade in ("preschool (age 3)", "Kindergarten", "grade 4"):
         sound = tutor_rules(grade).split("\n\n")[0]
         assert "UPBEAT" in sound and not any(w in sound.lower() for w in ("gentle", "soft", "slow", "calm", "quiet"))
-    assert "sing-song" in tutor_rules("preschool (age 3)") and "sing-song" not in tutor_rules("grade 4")
+    from app.services import tutor_instructions
+    # Cookie for Bear, 2026-12-23: "move one cookie toward Bear, gently" and "the screen showed the bear has a cookie".
+    assert "# HOW YOU TALK WHILE YOU PLAY" in tutor_rules("preschool (age 3)") and "# HOW YOU TALK WHILE YOU PLAY" not in tutor_rules("grade 4")
+    for state in ({"phase": "checked", "workspace": {"progression": "observer", "lastResponse": {"correct": ok}}} for ok in (True, False)):
+        note = tutor_instructions.for_your_next_reply({"task": state}).lower()
+        assert note and not any(w in note for w in ("gently", "screen checked", "softly", "slowly"))
 
 
 def test_prompts_document_session_resumed_tag():
@@ -866,7 +871,7 @@ def test_every_boss_mode_says_what_the_next_words_count_as():
                 offered = "pull_lever" in json.dumps(m["packet"]["choices"])
                 assert ("call pull_lever first" in said) == offered and ("Do not say the screen changed" in said) != offered
             if m["kind"] == "credit" and not key:
-                assert said.startswith("The screen checked their try and it is right."), mode["mode"]
+                assert said.startswith("Their try is right."), mode["mode"]
             else:
                 assert ("Nothing was asked" if mode["mode"] == "not graded" else "The child answers this out loud" if key
                                        else "The child answers this with their hands") in said, (mode["mode"], m["kind"])
