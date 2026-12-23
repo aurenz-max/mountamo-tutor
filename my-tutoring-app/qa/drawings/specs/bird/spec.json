@@ -1,0 +1,28 @@
+{
+ "id": "bird",
+ "kind": "animal",
+ "words": [
+  "bird",
+  "bluebird"
+ ],
+ "emoji": [
+  "🐦"
+ ],
+ "subject": "a small blue songbird with a rust-red breast, standing",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has wings and feathers, and it sings",
+  "stand_in": "🐦"
+ },
+ "about": "An eastern bluebird, a songbird of fields and gardens. It eats insects and berries.",
+ "shows": [
+  "birds",
+  "feathers",
+  "wings",
+  "beak",
+  "garden animals",
+  "how animals move",
+  "letter B"
+ ],
+ "moves": "It bobs and flicks its tail."
+}

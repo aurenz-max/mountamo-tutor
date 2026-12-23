@@ -11,7 +11,7 @@ import { SDK_NAMES, SDK_REFERENCE } from './sdkSource';
 import { SPIN_SOURCE } from './spinSource';
 
 type Path = [fill: string, opacity: number, d: string, edge: number];
-const Spin3D = new Function(`${SPIN_SOURCE}; return Spin3D;`)() as { read(json: unknown): { n: number; front: number }; frame(m: unknown, view: Record<string, unknown>): Path[] };
+const Spin3D = new Function(`${SPIN_SOURCE}; return Spin3D;`)() as { read(json: unknown): { n: number; front: number }; frame(m: unknown, view: Record<string, unknown>): Path[]; seen(m: unknown, slot: string): { seen: number; x: number; y: number }; meant(m: unknown, x: number, y: number): string | null };
 const dir = resolve(process.cwd(), 'public/drawn-spins'), ids = readdirSync(dir).map(f => f.replace('.json', '')), text = (id: string) => readFileSync(resolve(dir, `${id}.json`), 'utf8');
 
 describe('things to spin', () => {
@@ -40,5 +40,14 @@ describe('things to spin', () => {
     expect(m.front).toBe(0);
     expect(at(180)).not.toBe(at(0));
     expect(at(360)).toBe(at(0));
+  });
+
+  it('hides what stands behind it: an animal on the far side cannot be seen or tapped until the digger is turned', () => {
+    const m = Spin3D.read(JSON.parse(text('excavator'))), model = Spin3D.read(JSON.parse(text('frog')));
+    const look = (yaw: number) => { Spin3D.frame(m, { yaw, pitch: 14, riders: [{ slot: 'far', model }] }); return Spin3D.seen(m, 'far'); };
+    expect(look(0).seen).toBe(0);
+    const turned = look(180);
+    expect(turned.seen).toBeGreaterThan(0.5);
+    expect(Spin3D.meant(m, turned.x, turned.y)).toBe('far');
   });
 });

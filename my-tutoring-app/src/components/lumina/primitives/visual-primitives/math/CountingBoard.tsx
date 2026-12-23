@@ -20,6 +20,8 @@ import {
   LuminaChallengeCounter,
   answerStateClass,
   LuminaDrawnSvg,
+  LuminaPlace,
+  placeFor,
 } from '../../../ui';
 import { drawnSet } from '../../../things/things';
 import {
@@ -1024,8 +1026,8 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                 height={WORKSPACE_HEIGHT}
                 viewBox={`0 0 ${WORKSPACE_WIDTH} ${WORKSPACE_HEIGHT}`}
                 className="max-w-full h-auto rounded-xl"
-                style={{ background: 'rgba(255,255,255,0.02)' }}
               >
+                <LuminaPlace place={placeFor(emoji)} w={WORKSPACE_WIDTH} h={WORKSPACE_HEIGHT} />
                 <rect
                   x={1}
                   y={1}
@@ -1047,9 +1049,9 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                     cy={ring.cy}
                     rx={ring.rx}
                     ry={ring.ry}
-                    fill="rgba(234,179,8,0.05)"
-                    stroke="rgba(234,179,8,0.2)"
-                    strokeWidth={1.5}
+                    fill="rgba(255,255,255,0.16)"
+                    stroke="rgba(255,255,255,0.9)"
+                    strokeWidth={2}
                     strokeDasharray="6 3"
                   />
                 ))}
@@ -1067,8 +1069,8 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                       <rect
                         x={x0} y={y0} width={x1 - x0} height={y1 - y0}
                         rx={16}
-                        fill="rgba(59,130,246,0.18)"
-                        stroke="rgba(59,130,246,0.45)"
+                        fill="rgba(30,64,175,0.6)"
+                        stroke="#bfdbfe"
                         strokeWidth={2}
                         strokeDasharray="8 4"
                       />
@@ -1119,30 +1121,30 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                           cy={pos.y}
                           r={OBJECT_SIZE / 2 + 4}
                           fill="none"
-                          stroke={isPreCounted ? 'rgba(59,130,246,0.5)' : 'rgba(234,179,8,0.5)'}
+                          stroke={isPreCounted ? '#2563eb' : '#fde047'}
                           strokeWidth={2.5}
                           className="transition-all duration-200"
                         />
                       )}
 
                       {demonstration.includes(`object-${index}`) && <circle cx={pos.x} cy={pos.y}
-                        r={OBJECT_SIZE / 2 + 9} fill="rgba(34,211,238,0.15)" stroke="#22d3ee" strokeWidth={4} />}
+                        r={OBJECT_SIZE / 2 + 9} fill="rgba(255,255,255,0.35)" stroke="#0e7490" strokeWidth={4} />}
                       <circle
                         cx={pos.x}
                         cy={pos.y}
                         r={drawnSize / 2}
                         fill={isCounted
-                          ? (isPreCounted ? 'rgba(59,130,246,0.15)' : 'rgba(234,179,8,0.12)')
-                          : 'rgba(255,255,255,0.04)'
+                          ? (isPreCounted ? 'rgba(191,219,254,0.6)' : 'rgba(253,224,71,0.45)')
+                          : 'transparent'
                         }
-                        stroke={isPendingExtra ? 'rgba(255,255,255,0.35)' : undefined}
+                        stroke={isPendingExtra ? 'rgba(255,255,255,0.95)' : undefined}
                         strokeWidth={isPendingExtra ? 2 : undefined}
                         strokeDasharray={isPendingExtra ? '5 4' : undefined}
                         className="transition-colors duration-150"
                       />
 
                       <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={drawnSize * 0.6} grow={1.4}
-                        style={{ opacity: isPendingExtra ? 0.25 : isCounted ? 1 : drawn ? 0.9 : 0.7 }} />
+                        style={{ opacity: isPendingExtra ? 0.4 : 1 }} />
 
                       {kind === 'group_count' && pulledLevers.includes(GROUP_TAG_LEVER) && index < (challengeGroupSize ?? 0) && (
                         <g data-lever="group-tag">

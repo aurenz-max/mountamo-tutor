@@ -890,6 +890,55 @@
    "named": "Recycling bin"
   },
   {
+   "id": "bird-drawing",
+   "words": [
+    "bird",
+    "bluebird"
+   ],
+   "emoji": [
+    "🐦"
+   ],
+   "subject": "a small blue songbird with a rust-red breast, standing",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has wings and feathers, and it sings",
+    "stand_in": "🐦"
+   },
+   "about": "An eastern bluebird, a songbird of fields and gardens. It eats insects and berries.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "feathers",
+    "wings",
+    "beak",
+    "garden animals",
+    "how animals move",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It bobs and flicks its tail.",
+   "forms": {
+    "drawing": {
+     "file": "dcfb6f1b97510877.svg",
+     "width": 745,
+     "height": 803
+    },
+    "moving": {
+     "file": "b0ecdfcaa6fb8e36.svg",
+     "width": 761,
+     "height": 806
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bird"
+   },
+   "named": "Eastern bluebird"
+  },
+  {
    "id": "block-drawing",
    "words": [
     "block",
@@ -2086,6 +2135,54 @@
     "spec": "my-tutoring-app/qa/drawings/specs/cat"
    },
    "named": "Cat"
+  },
+  {
+   "id": "caterpillar-drawing",
+   "words": [
+    "caterpillar"
+   ],
+   "emoji": [
+    "🐛"
+   ],
+   "subject": "a green caterpillar with black bands and yellow dots, crawling",
+   "lesson": {
+    "category": "animal",
+    "clue": "it eats leaves, then turns into a butterfly",
+    "stand_in": "🐛"
+   },
+   "about": "A young swallowtail butterfly. It has three pairs of real legs at the front and soft stumpy ones behind.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "bug",
+    "butterfly life cycle",
+    "garden",
+    "how animals move",
+    "stripes",
+    "letter C"
+   ],
+   "parts": [
+    "shadow",
+    "body"
+   ],
+   "moves": "It crawls on the spot. A hump travels along its body.",
+   "forms": {
+    "drawing": {
+     "file": "9f9b9105acdfd553.svg",
+     "width": 870,
+     "height": 385
+    },
+    "moving": {
+     "file": "db61ac8db309fe2a.svg",
+     "width": 870,
+     "height": 401
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/caterpillar"
+   },
+   "named": "Caterpillar"
   },
   {
    "id": "cement-mixer-drawing",
@@ -9835,6 +9932,49 @@
     "spec": "my-tutoring-app/qa/drawings/specs/soap"
    },
    "named": "Bar soap"
+  },
+  {
+   "id": "soccer-ball-drawing",
+   "words": [
+    "soccer ball"
+   ],
+   "emoji": [
+    "⚽"
+   ],
+   "subject": "a black and white soccer ball",
+   "lesson": {
+    "category": "toys",
+    "clue": "you kick it into a goal",
+    "stand_in": "⚽"
+   },
+   "about": "A ball you kick. Twelve black patches with five sides and twenty white patches with six sides are sewn together.",
+   "kind": "toy",
+   "shows": [
+    "sports",
+    "balls",
+    "sphere",
+    "kick",
+    "pentagons and hexagons",
+    "letter B"
+   ],
+   "parts": [
+    "shadow",
+    "ball",
+    "patches",
+    "seams"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5956de7a2a60bd3a.svg",
+     "width": 1053,
+     "height": 972
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/soccer-ball"
+   },
+   "named": "Soccer ball"
   },
   {
    "id": "sock-drawing",

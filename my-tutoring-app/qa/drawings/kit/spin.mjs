@@ -76,14 +76,16 @@ function masks(skin, who, k) {
   return m;
 }
 
-/** Builds a model without the bevels too narrow to see. */
-export function built(build) {
+/** Builds a model without the bevels narrower than `fine`, a share of its size: too narrow to see, or not worth their cost. */
+export function built(build, fine = 0.004) {
   Model.fine = 0; const pts = build().solids.flatMap(vertsOf), wide = Math.hypot(...[0, 1, 2].map(i => pts.reduce((m, p) => Math.max(m, p[i]), -1e9) - pts.reduce((m, p) => Math.min(m, p[i]), 1e9))) / 2;
-  Model.fine = wide * 0.004; try { return build(); } finally { Model.fine = 0; }
+  Model.fine = wide * fine; try { return build(); } finally { Model.fine = 0; }
 }
 
-/** `leave(solid)`: pieces to leave out, such as small ones that cost more than they show. */
-export function skinsOfModel(model, { leave = () => false } = {}) {
+/**
+ * `leave(solid)`: pieces to leave out, such as small ones that cost more than they show. `crease(solid)`: how sharp, in
+ * degrees, an edge must be to part two skins; a rough lump drawn as one skin is one shape, not a hundred. */
+export function skinsOfModel(model, { leave = () => false, crease = () => 34 } = {}) {
   const all = model.solids.flatMap(s => (s.sphere ? [s.sphere.c] : s.hose ? s.hose.pts : s.faces.flatMap(f => f.kind === 'cap' ? f.p : f.quads.flatMap(q => q.p)))), lo = [0, 1, 2].map(i => Math.min(...all.map(p => p[i]))), hi = [0, 1, 2].map(i => Math.max(...all.map(p => p[i])));
   model.big = Math.hypot(...sub(hi, lo)) / 2;
   const skins = [], shades = [];
@@ -93,7 +95,7 @@ export function skinsOfModel(model, { leave = () => false } = {}) {
     if (s.hose) { const was = model.solids.length, stack = model.stack; model.stack = [new THREE.Matrix4()]; tube(model, s.hose.pts, s.hose.r, s.mat, { n: 8 }); from = model.solids.splice(was); model.stack = stack; }
     for (const q of from) {
       const tris = trisOf(q, model), keep = (list, mat, more = {}) => {
-        for (const k of skinsOf(list)) {
+        for (const k of skinsOf(list, crease(s))) {
           k.part = s.part; k.mat = mat; k.solid = s.id; Object.assign(k, more);
           if (mat.skin) { const { who, colours } = palette(k.pos.map(p => mat.skin(p))), use = colours.map((_, i) => who.filter(w => w === i).length), base = use.indexOf(Math.max(...use)); k.mat = { ...mat, skin: undefined, rgb: undefined, color: toHex(colours[base]) }; k.over = colours.flatMap((c, i) => (i === base || !use[i] ? [] : [{ mat: { ...mat, skin: undefined, rgb: undefined, color: toHex(c) }, mask: masks(k, who, i) }])); }
           skins.push(k);
@@ -378,19 +380,30 @@ function lit(skins, shaders, big, floor, fine) {
   });
 }
 
+/** A box that keeps a place for something else in the paint order. */
+function boxOf(slot, [x, y, z], w) {
+  const h = w / 2, pos = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [x + (i & 1 ? h : -h), y + (i & 2 ? w : 0), z + (i & 4 ? h : -h)]);
+  return { slot, mat: {}, pos, nrm: pos.map(p => unit(sub(p, [x, y + h, z]))), tri: [[0, 2, 3], [0, 3, 1], [4, 5, 7], [4, 7, 6], [0, 4, 6], [0, 6, 2], [1, 3, 7], [1, 7, 5], [0, 1, 5], [0, 5, 4], [2, 6, 7], [2, 7, 3]] };
+}
+
 // ── The file ─────────────────────────────────────────────────────────────────
 
 const b64 = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64');
 
 /** `fine`: the smallest triangle a shadow's edge is cut to, as a share of the thing's size. `level`: the floor's height.
- * `front`: the turn, in degrees, that shows its front; 90 for all that face left, as vehicles and animals do. */
-export function bake({ skins, shades, soft = 1 }, { fine = 0.06, smooth = 0.003 * soft, level, front } = {}) {
+ * `front`: the turn, in degrees, that shows its front; 90 for all that face left, as vehicles and animals do.
+ * `slots`: { name: { at: [x, y, z], size, turn } }, places in the model's own measures where another thing can stand, its feet at
+ * `at`, no wider or higher than `size`, facing `turn`. An unseen box takes its place in the paint order. */
+export function bake({ skins, shades, soft = 1 }, { fine = 0.06, smooth = 0.003 * soft, level, front, slots = {} } = {}) {
   const pts = skins.flatMap(s => s.pos), lo = [0, 1, 2].map(i => pts.reduce((m, p) => Math.min(m, p[i]), 1e9)), hi = [0, 1, 2].map(i => pts.reduce((m, p) => Math.max(m, p[i]), -1e9)), mid = lo.map((l, i) => (l + hi[i]) / 2);
   const move = (p) => sub(p, mid); skins = skins.map(s => ({ ...s, pos: s.pos.map(move), ...(s.eye ? { eye: { ...s.eye, at: move(s.eye.at) } } : {}) })); shades = shades.map(h => h.map(move));
   const size = pts.reduce((m, p) => Math.max(m, Math.hypot(...sub(p, mid))), 0), floor = (level ?? lo[1]) - mid[1];
   const shaders = skins.filter(s => !s.mat.clear && !s.mark); // before anything is cut
   const count = (l) => l.reduce((m, s) => m + s.tri.length, 0), raw0 = count(skins); skins = skins.map(s => lighter(s, size * smooth, size));
-  const light0 = count(skins); let live = unseen(skins, size * 1e-4).filter(s => s.tri.reduce((m, [a, b, c]) => m + Math.hypot(...cross(sub(s.pos[b], s.pos[a]), sub(s.pos[c], s.pos[a]))) / 2, 0) > size * size * 6e-6); const seen0 = count(live), { order, cuts, given } = inOrder(live, size); live = live.map(s => lighter(s, size * 0.00045, size)); const cut0 = count(live); live = lit(live, shaders, size, floor, fine);
+  const light0 = count(skins); let live = unseen(skins, size * 1e-4).filter(s => s.tri.reduce((m, [a, b, c]) => m + Math.hypot(...cross(sub(s.pos[b], s.pos[a]), sub(s.pos[c], s.pos[a]))) / 2, 0) > size * size * 6e-6); const seen0 = count(live);
+  live.push(...Object.entries(slots).map(([slot, q]) => boxOf(slot, move(q.at), q.size)));
+  const { order: whole, cuts, given } = inOrder(live, size), named = new Map(), solid = []; live.forEach((s, i) => { if (s.slot) named.set(i, s.slot); else { named.set(i, solid.length); solid.push(s); } });
+  const name = (list) => list.map(it => (Array.isArray(it) ? [...it.slice(0, 4), name(it[4]), name(it[5])] : named.get(it))), order = name(whole), places = Object.fromEntries(Object.entries(slots).map(([k, q]) => [k, { at: move(q.at).map(v => +v.toFixed(4)), size: q.size, turn: q.turn ?? 0 }])); live = solid; live = live.map(s => lighter(s, size * 0.00045, size)); const cut0 = count(live); live = lit(live, shaders, size, floor, fine);
   const mats = [], matAt = (m) => { const q = { color: m.color }; for (const k of ['gloss', 'metal', 'glow', 'dust']) if (m[k]) q[k] = m[k]; if (m.clear) q.clear = 1; if (m.gloss === 0) q.gloss = 0; const key = JSON.stringify(q); let i = mats.findIndex(x => JSON.stringify(x) === key); if (i < 0) { i = mats.length; mats.push(q); } return i; };
   const unitOf = (size * 1.02) / 32767, P = [], N = [], O = [], G = [], Q = [], T = [], rows = []; let v = 0, t = 0;
   for (const s of live) {
@@ -403,7 +416,7 @@ export function bake({ skins, shades, soft = 1 }, { fine = 0.06, smooth = 0.003 
   // For the shadow on the floor: a few outer points of each piece, and of each small block of a large one.
   const hulls = []; for (const h of shades) { const w = size * 0.16, wide = Math.max(...[0, 1, 2].map(i => h.reduce((m, p) => Math.max(m, p[i]), -1e9) - h.reduce((m, p) => Math.min(m, p[i]), 1e9))), bins = new Map(); if (h.length < 700 || wide < w * 2) bins.set(0, h); else for (let i = 0; i < h.length; i += 3) { const c = [0, 1, 2].map(k => Math.floor(h[i][k] / w)).join(); (bins.get(c) ?? bins.set(c, []).get(c)).push(h[i], h[i + 1], h[i + 2]); } for (const b of bins.values()) { const far = new Set(); for (let i = 0; i < DIRS.length; i += 6) { let m = -1e9, at = 0; b.forEach((p, k) => { const d = dot(p, DIRS[i]); if (d > m) { m = d; at = k; } }); far.add(b[at].map(x => Math.round(x / unitOf)).join()); } const list = [...far].map(k => k.split(',').map(Number)), d = Math.hypot(...[0, 1, 2].map(i => Math.max(...list.map(p => p[i])) - Math.min(...list.map(p => p[i])))) * unitOf; if (list.length > 2 && d > size * 0.07) hulls.push(b64(Int16Array.from(list.flat()))); } }
   const steps = [raw0, light0, seen0].map(n => n).join(' > ');
-  return { file: { size: +size.toFixed(5), floor: +floor.toFixed(5), unit: unitOf, yaws: YAWS, ...(front === undefined ? {} : { front }), mats, pos: b64(Int16Array.from(P)), nrm: b64(Int8Array.from(N)), open: b64(Uint8Array.from(O)), gain: b64(Uint8Array.from(G)), lit: b64(Uint8Array.from(Q)), tri: b64(Uint16Array.from(T)), surfs: rows, order, shade: hulls }, facts: { steps, cut0, skins: live.length, corners: v, triangles: t, cuts, given } };
+  return { file: { size: +size.toFixed(5), floor: +floor.toFixed(5), unit: unitOf, yaws: YAWS, ...(front === undefined ? {} : { front }), ...(Object.keys(places).length ? { slots: places } : {}), mats, pos: b64(Int16Array.from(P)), nrm: b64(Int8Array.from(N)), open: b64(Uint8Array.from(O)), gain: b64(Uint8Array.from(G)), lit: b64(Uint8Array.from(Q)), tri: b64(Uint16Array.from(T)), surfs: rows, order, shade: hulls }, facts: { steps, cut0, skins: live.length, corners: v, triangles: t, cuts, given } };
 }
 
 /**
@@ -415,7 +428,7 @@ export function misplaced(m, { looks = 60, spots = 500 } = {}) {
   let seen = 0; const bad = [];
   for (let l = 0; l < looks; l++) {
     const yaw = (l / looks) * 2 * Math.PI, pitch = ((-25 + rnd() * 100) * Math.PI) / 180, far = m.size * 4.6, eye = [-Math.sin(yaw) * Math.cos(pitch) * far, Math.sin(pitch) * far, Math.cos(yaw) * Math.cos(pitch) * far];
-    let at = 0; const walk = (list) => { for (const it of list) if (typeof it === 'number') place[it] = at++; else { const up = dot(it, eye) > it[3]; walk(it[up ? 4 : 5]); walk(it[up ? 5 : 4]); } }; walk(m.order);
+    let at = 0; const walk = (list) => { for (const it of list) if (typeof it === 'number') place[it] = at++; else if (typeof it !== 'string') { const up = dot(it, eye) > it[3]; walk(it[up ? 4 : 5]); walk(it[up ? 5 : 4]); } }; walk(m.order);
     for (let i = 0; i < spots; i++) {
       let lo = 0, hi = sums.length - 1; for (const want = rnd() * all; lo < hi;) { const q = (lo + hi) >> 1; if (sums[q] < want) lo = q + 1; else hi = q; }
       const s = skins[where[lo][0]], t = s.tri[where[lo][1]], u = rnd(), v = rnd() * (1 - u), p = add(add(s.pos[t[0]], sub(s.pos[t[1]], s.pos[t[0]]), u), sub(s.pos[t[2]], s.pos[t[0]]), v), d = unit(sub(p, eye)), hits = [];
