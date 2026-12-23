@@ -1,0 +1,24 @@
+{
+ "id": "watermelon",
+ "words": [
+  "watermelon",
+  "melon"
+ ],
+ "emoji": [
+  "🍉"
+ ],
+ "kind": "food",
+ "subject": "a slice of red watermelon with black seeds",
+ "about": "A big green fruit that is red and wet inside.",
+ "shows": [
+  "fruit",
+  "food",
+  "summer",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is green outside and red inside with black seeds",
+  "stand_in": "🍉"
+ }
+}

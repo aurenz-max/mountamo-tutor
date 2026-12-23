@@ -1,0 +1,23 @@
+{
+ "id": "cupcake",
+ "words": [
+  "cupcake"
+ ],
+ "emoji": [
+  "🧁"
+ ],
+ "kind": "food",
+ "subject": "a cupcake with swirled pink icing and a cherry",
+ "about": "A small cake for one person, baked in a paper cup.",
+ "shows": [
+  "food",
+  "baking",
+  "birthdays",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is tiny with swirly icing on top",
+  "stand_in": "🧁"
+ }
+}

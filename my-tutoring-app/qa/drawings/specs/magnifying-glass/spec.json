@@ -1,0 +1,23 @@
+{
+ "id": "magnifying-glass",
+ "words": [
+  "magnifying glass",
+  "magnifier"
+ ],
+ "emoji": [
+  "🔍"
+ ],
+ "kind": "object",
+ "subject": "a magnifying glass with a wooden handle",
+ "about": "It makes small things look bigger.",
+ "shows": [
+  "science",
+  "looking closely",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "science",
+  "clue": "it makes tiny things look bigger",
+  "stand_in": "🔍"
+ }
+}

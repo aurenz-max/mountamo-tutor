@@ -1,0 +1,24 @@
+{
+ "id": "bike",
+ "words": [
+  "bike"
+ ],
+ "emoji": [
+  "🚲"
+ ],
+ "kind": "vehicle",
+ "subject": "a blue bicycle with two big wheels, seen from the side",
+ "about": "Two big wheels with thin silver spokes, a blue frame, a black seat, handlebars, two pedals and a chain.",
+ "shows": [
+  "transport",
+  "exercise",
+  "circles",
+  "counting two wheels"
+ ],
+ "moves": "its wheels and pedals go round",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it has two wheels and you pedal it",
+  "stand_in": "🚲"
+ }
+}

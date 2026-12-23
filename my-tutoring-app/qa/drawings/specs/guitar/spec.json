@@ -1,0 +1,22 @@
+{
+ "id": "guitar",
+ "words": [
+  "guitar"
+ ],
+ "emoji": [
+  "🎸"
+ ],
+ "kind": "instrument",
+ "subject": "a wooden guitar with six strings",
+ "about": "You pluck its strings to make music.",
+ "shows": [
+  "music",
+  "sound",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "music",
+  "clue": "you pluck its six strings",
+  "stand_in": "🎸"
+ }
+}

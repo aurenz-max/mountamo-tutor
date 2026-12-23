@@ -1,0 +1,23 @@
+{
+ "id": "crayon",
+ "words": [
+  "crayon"
+ ],
+ "emoji": [
+  "🖍️"
+ ],
+ "kind": "object",
+ "subject": "one red crayon and the line it has drawn",
+ "about": "A stick of coloured wax for drawing.",
+ "shows": [
+  "school",
+  "art",
+  "colors",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "school",
+  "clue": "you colour pictures with it and it is made of wax",
+  "stand_in": "🖍️"
+ }
+}

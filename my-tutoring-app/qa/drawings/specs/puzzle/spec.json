@@ -1,0 +1,25 @@
+{
+ "id": "puzzle",
+ "words": [
+  "puzzle",
+  "jigsaw",
+  "jigsaw puzzle"
+ ],
+ "emoji": [
+  "🧩"
+ ],
+ "kind": "toy",
+ "subject": "four jigsaw pieces, one not yet in place",
+ "about": "Pieces that fit together to make a picture.",
+ "shows": [
+  "toys",
+  "shapes",
+  "fit together",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you fit all its pieces together to make a picture",
+  "stand_in": "🧩"
+ }
+}

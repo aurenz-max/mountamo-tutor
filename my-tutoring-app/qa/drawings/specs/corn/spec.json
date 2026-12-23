@@ -1,0 +1,24 @@
+{
+ "id": "corn",
+ "words": [
+  "corn",
+  "corn on the cob"
+ ],
+ "emoji": [
+  "🌽"
+ ],
+ "kind": "food",
+ "subject": "an ear of yellow corn with green husks",
+ "about": "A vegetable with rows of yellow seeds you can eat.",
+ "shows": [
+  "vegetables",
+  "food",
+  "yellow",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is yellow and grows in rows on a cob",
+  "stand_in": "🌽"
+ }
+}

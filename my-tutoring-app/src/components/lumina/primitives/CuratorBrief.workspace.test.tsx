@@ -77,6 +77,15 @@ describe('the lesson opening on the workspace', () => {
     h.close();
   });
 
+  it('opens in one or two sentences for a child who cannot read, and names the button they see', () => {
+    const h = mountWorkspace({ primitiveId: 'curator-brief', evalMode: 'mixed', data: { ...data, gradeLevel: 'Kindergarten' } });
+    expect(h.state().task!.task).toMatch(/one or two short sentences.*big round arrow button/);
+    h.close();
+    const older = mount();
+    expect(older.state().task!.task).toMatch(/its big idea, and what the learner will do today/);
+    older.close();
+  });
+
   it('rings what the tutor shows, hears an "I wonder" tap once, and completes on Start without a submission', () => {
     seam.evaluationContext = { lesson: 'test' };
     const onStart = vi.fn();

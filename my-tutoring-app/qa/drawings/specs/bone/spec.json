@@ -1,0 +1,24 @@
+{
+ "id": "bone",
+ "words": [
+  "bone",
+  "dog bone"
+ ],
+ "emoji": [
+  "🦴"
+ ],
+ "kind": "object",
+ "subject": "one white bone with a knob at each end",
+ "about": "A hard part from inside a body. Dogs like to chew them.",
+ "shows": [
+  "body",
+  "pets",
+  "letter B",
+  "silent e"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is hard and white and a dog likes to chew it",
+  "stand_in": "🦴"
+ }
+}

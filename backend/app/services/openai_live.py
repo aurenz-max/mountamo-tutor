@@ -13,8 +13,9 @@ What differs, and where it is handled:
     of a new exchange, so the tutor's words and turn end wait for it. Her voice does not wait.
   * The model may say a lead-in to the grown-up in the room ("Okay, got it. I'll say the task and then stop.") as an item of its own,
     marked `phase: commentary`. It waits here and is dropped when the real line follows. With nothing after it, it is dropped and the
-    line is asked for once more; a second one in a row is played. Before a look at the screen it is dropped too, and the look always
-    gets a reply. Before any other tool call it is played, unless it is about the tutor's own work ("Let me check the workspace").
+    line is asked for once more; a second one in a row is played. Before a look at the screen or an action on it, it is dropped too: the
+    look always gets a reply, and an action gets one unless the lesson speaks ("I'm going to pull a help lever" came before all four
+    levers in a check, 2026-12-22). Before a slower tool, a drawn picture, it fills the wait and is played, unless it is about the tutor's own work ("Let me check the workspace").
     A lesson once opened with "let me talk through the lesson prompts out loud" and nothing after it (2026-12-22).
   * A call takes one result. Later updates to it (a watched workspace) go in as system messages, and each replaces the one before.
   * The API counts the whole conversation against the account's tokens per minute, before its own truncation. Every screen change used
@@ -68,6 +69,9 @@ HANDLE_TTL_S = 2 * 60 * 60
 # A line about what the tutor is going to do, not for the child. Read only on a lead-in before a tool call.
 SELF_TALK = re.compile(r"\b(let me (?:take|check|get|look|see|watch|think|help|say|read)|i'?(?:ll| will) (?:say|read|check|watch|take|look)|"
                        r"i(?:'m| am) going to|we'?(?:ll| will) (?:check|watch)|for updates|get(?:ting)? ready to|workspace|canvas)\b", re.I)
+
+# Answered in about a second, so nothing needs saying first.
+QUICK_TOOLS = ("observe_runtime", "perform_runtime_action")
 
 # USD per 1M tokens: text in, cached text in, audio in, cached audio in, text out, audio out (pricing page, 2026-12-22).
 PRICES = {"mini": (0.60, 0.06, 10.0, 0.30, 2.40, 20.0), "full": (4.0, 0.40, 32.0, 0.40, 24.0, 64.0)}
@@ -572,7 +576,7 @@ class OpenAILiveSession:
             lead = self._lead_words()
             line_follows = e["item"].get("type") == "message" and e["item"].get("phase") != "commentary"
             call = e["item"].get("type") == "function_call"
-            if self.lead_in and (line_follows or call and (e["item"].get("name") == "observe_runtime" or SELF_TALK.search(lead.replace("\u2019", "'")))):
+            if self.lead_in and (line_follows or call and (e["item"].get("name") in QUICK_TOOLS or SELF_TALK.search(lead.replace("\u2019", "'")))):
                 logger.info("Dropped the tutor's lead-in: %s", lead)
                 self.lead_in, self.lead_events = None, []
                 self.owes_line = not line_follows and not self.said

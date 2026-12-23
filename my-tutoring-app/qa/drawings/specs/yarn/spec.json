@@ -1,0 +1,23 @@
+{
+ "id": "yarn",
+ "words": [
+  "yarn",
+  "ball of yarn"
+ ],
+ "emoji": [
+  "🧶"
+ ],
+ "kind": "object",
+ "subject": "a ball of red yarn with a loose end",
+ "about": "Long soft thread for knitting.",
+ "shows": [
+  "making things",
+  "sphere",
+  "letter Y"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you knit with it and a kitten chases it",
+  "stand_in": "🧶"
+ }
+}

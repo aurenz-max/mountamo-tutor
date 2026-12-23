@@ -1,0 +1,25 @@
+{
+ "id": "grapes",
+ "words": [
+  "grapes",
+  "bunch of grapes"
+ ],
+ "emoji": [
+  "🍇"
+ ],
+ "kind": "food",
+ "subject": "a bunch of purple grapes with a green leaf",
+ "about": "Small round fruit that grow in a bunch.",
+ "shows": [
+  "fruit",
+  "food",
+  "purple",
+  "counting",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are small and round and grow in a bunch",
+  "stand_in": "🍇"
+ }
+}

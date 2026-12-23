@@ -1,0 +1,25 @@
+{
+ "id": "milk",
+ "words": [
+  "milk",
+  "glass of milk"
+ ],
+ "emoji": [
+  "🥛"
+ ],
+ "kind": "food",
+ "subject": "a tall glass of white milk",
+ "about": "A white drink that comes from cows.",
+ "shows": [
+  "drinks",
+  "food",
+  "white",
+  "letter M",
+  "short i"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a white drink that comes from a cow",
+  "stand_in": "🥛"
+ }
+}

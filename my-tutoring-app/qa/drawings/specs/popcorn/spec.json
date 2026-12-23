@@ -1,0 +1,23 @@
+{
+ "id": "popcorn",
+ "words": [
+  "popcorn"
+ ],
+ "emoji": [
+  "🍿"
+ ],
+ "kind": "food",
+ "subject": "a red and white striped tub full of popcorn",
+ "about": "Corn that pops open when it gets very hot.",
+ "shows": [
+  "food",
+  "movies",
+  "hot and cold",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it goes pop when it is hot and you eat it at a movie",
+  "stand_in": "🍿"
+ }
+}

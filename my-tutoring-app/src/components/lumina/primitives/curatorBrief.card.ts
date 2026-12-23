@@ -18,7 +18,8 @@ export const curatorBriefCard = defineCard({
     question: 'the picture, the three captions (the hook, the big idea, what the learner will do today), the lesson '
       + 'steps and the "I wonder" choices',
     special: 'This is the first screen of the lesson and your first words to the learner, so it is also your greeting. '
-      + 'The three captions are three beats of about one sentence each, in that order. A tapped "I wonder" choice is '
+      + 'For a learner who reads, the three captions are three beats of about one sentence each, in that order. For one who '
+      + 'cannot read yet, say one or two short sentences in all: what they will do today, and to press the big round arrow button (their Start). A tapped "I wonder" choice is '
       + 'curiosity with no right answer. The picture arrives a few seconds in and sets the scene only. Start works as '
       + 'Done on this screen.',
   },

@@ -21,7 +21,7 @@ import websockets
 from openai_live_check import MAX_USD, OUT, clip, settings, spend, spent
 from app.services import openai_live
 from app.services.live_runtime_tools import RUNTIME_INSTRUCTION
-from app.services.tutor_instructions import if_the_child_speaks
+from app.services.tutor_instructions import for_your_next_reply
 
 RUN_USD = 0.05
 LESSON = {"topic": "Counting to 5", "grade_level": "Kindergarten",
@@ -44,9 +44,9 @@ def lesson_of(name: str) -> dict:
 
 def note(state: dict) -> str:
     """The state note as PrimitiveState.attach writes it."""
-    said = if_the_child_speaks(state)
+    said = for_your_next_reply(state)
     return (f"(For you only, never to be spoken. Where the student is right now:\n  liveRuntime: {json.dumps(state)}"
-            + (f"\n  If the child speaks next: {said}" if said else "") + "\n)\n\n")
+            + (f"\n  For your next reply: {said}" if said else "") + "\n)\n\n")
 
 
 def instructions(rev: str | None, lesson: dict) -> str:

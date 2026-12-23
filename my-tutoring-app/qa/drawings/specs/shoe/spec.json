@@ -1,0 +1,25 @@
+{
+ "id": "shoe",
+ "words": [
+  "shoe",
+  "sneaker"
+ ],
+ "emoji": [
+  "👟"
+ ],
+ "kind": "clothes",
+ "subject": "one blue shoe with white laces",
+ "about": "You wear it on your foot when you walk or run.",
+ "shows": [
+  "clothes",
+  "feet",
+  "pairs",
+  "letter S",
+  "rhymes with blue"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear it on your foot and tie its laces",
+  "stand_in": "👟"
+ }
+}

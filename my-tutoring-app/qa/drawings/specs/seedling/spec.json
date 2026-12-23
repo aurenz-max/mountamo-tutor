@@ -1,0 +1,26 @@
+{
+ "id": "seedling",
+ "words": [
+  "seedling",
+  "sprout",
+  "plant"
+ ],
+ "emoji": [
+  "🌱"
+ ],
+ "kind": "nature",
+ "subject": "a tiny green plant with two leaves in a mound of soil",
+ "about": "A baby plant that has just come up from its seed.",
+ "shows": [
+  "plants",
+  "growing",
+  "spring",
+  "letter S"
+ ],
+ "moves": "it grows up out of the soil",
+ "lesson": {
+  "category": "plants",
+  "clue": "it is a baby that grows up from the soil",
+  "stand_in": "🌱"
+ }
+}
