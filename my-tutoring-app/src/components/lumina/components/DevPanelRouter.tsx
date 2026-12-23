@@ -30,6 +30,7 @@ import CalibrationSimulator from './CalibrationSimulator';
 import AtomRegistry from './AtomRegistry';
 import SoundLab from './SoundLab';
 import PipLab from './PipLab';
+import LivingFarm from './LivingFarm';
 import BlendJudgeLab from './BlendJudgeLab';
 import DirectInstructionBench from './di-bench/DirectInstructionBench';
 import DirectInstructionPrimitivesTester from './DirectInstructionPrimitivesTester';
@@ -76,6 +77,7 @@ const PANELS: Record<string, ComponentType<DevPanelProps>> = {
   'calibration-simulator': CalibrationSimulator,
   'sound-lab': SoundLab,
   'pip-lab': PipLab,
+  'living-farm': LivingFarm,
   'blend-judge-lab': BlendJudgeLab,
   'di-bench': DirectInstructionBench,
   'direct-instruction-tester': DirectInstructionPrimitivesTester,
