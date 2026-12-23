@@ -1,14 +1,14 @@
 # Physics Generator Services
 
-This directory contains Gemini AI-powered generator services for physics primitives.
+This directory contains AI-powered generator services for physics primitives.
 
 ## Purpose
 
-Each generator service creates educational content for a specific physics primitive using the Gemini API with structured outputs.
+Each generator service creates educational content for a specific physics primitive using the AI API with structured outputs.
 
 ## File Naming Convention
 
-`gemini-[primitive-name].ts`
+`generate-[primitive-name].ts`
 
 Examples:
 - `gemini-force-diagram.ts`
@@ -19,8 +19,8 @@ Examples:
 ## Generator Structure
 
 ```typescript
-import { Type, Schema } from "@google/genai";
-import { ai } from "../geminiClient";
+import { Type, type Schema } from "../aiProvider/aiTypes";
+import { ai } from "../aiClient";
 import { MyPrimitiveData } from '../../primitives/visual-primitives/physics/MyPrimitive';
 
 const myPrimitiveSchema: Schema = {
@@ -39,7 +39,7 @@ export const generateMyPrimitive = async (
   const prompt = `Create physics content for "${topic}" at ${gradeLevel} level...`;
 
   const result = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',

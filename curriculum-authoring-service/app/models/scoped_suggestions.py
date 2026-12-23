@@ -2,7 +2,7 @@
 Pydantic models for scoped edge suggestion during curriculum authoring.
 
 Lightweight alternative to the bulk suggestion pipeline — runs 1-2
-targeted Gemini calls against a narrow, author-defined scope instead
+targeted AI calls against a narrow, author-defined scope instead
 of 5 phases across the entire subject graph.
 
 See docs/prds/GRAPH_AWARE_AUTHORING.md for full design.
@@ -90,7 +90,7 @@ class ScopeSummary(BaseModel):
     source_nodes_analyzed: int = 0
     target_nodes_analyzed: int = 0
     cross_grade_nodes_included: int = 0
-    gemini_calls: int = 0
+    ai_calls: int = 0
     elapsed_ms: int = 0
 
 
@@ -118,7 +118,7 @@ class SkillConnectionSummary(BaseModel):
     source_subskills: int = 0
     target_subskills: int = 0
     connections_found: int = 0
-    gemini_calls: int = 0
+    ai_calls: int = 0
     elapsed_ms: int = 0
 
 

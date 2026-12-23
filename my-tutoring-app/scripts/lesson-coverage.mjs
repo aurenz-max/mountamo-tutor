@@ -12,12 +12,13 @@
  *
  * `eval` loads the TS evaluator through vite's SSR module runner (the loader
  * vitest uses) so the script and the runtime share one digest, one prompt and
- * one catalog. Needs GEMINI_API_KEY — read from .env.local when unset. Run
+ * one catalog. Needs OPENAI_API_KEY — read from .env.local when unset. Run
  * from my-tutoring-app.
  *
  * The runtime path needs no script: every assembled lesson is judged in shadow
  * after `/api/lumina/build-stream` closes its stream (LUMINA_COVERAGE_EVAL).
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -47,11 +48,11 @@ const EVALS = join('qa', 'lesson-coverage', 'evals.jsonl');
 const PKG_DIR = join('qa', 'lesson-bench', 'packages');
 
 function loadEnvKey() {
-  if (process.env.GEMINI_API_KEY) return;
+  if (process.env.OPENAI_API_KEY) return;
   const envFile = join(ROOT, '.env.local');
   if (!existsSync(envFile)) return;
-  const m = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+  const m = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 
 async function loadEvaluator() {
@@ -98,7 +99,7 @@ function printEval(ev) {
 
 async function evalCmd() {
   loadEnvKey();
-  if (!process.env.GEMINI_API_KEY) { console.error('GEMINI_API_KEY is not set and .env.local has none'); process.exit(2); }
+  if (!process.env.OPENAI_API_KEY) { console.error('OPENAI_API_KEY is not set and .env.local has none'); process.exit(2); }
   const files = (positional.length ? positional : [PKG_DIR]).flatMap(expand).filter((f) => !f.endsWith('.labeled.json') || positional.length);
   if (!files.length) { console.error('no packages found'); process.exit(1); }
   const bench = await loadEvaluator();

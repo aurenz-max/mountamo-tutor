@@ -1322,7 +1322,7 @@ async def get_progress_report_narrative(
     user_context: dict = Depends(get_user_context),
     analytics_service: FirestoreAnalyticsService = Depends(get_firestore_analytics_service)
 ):
-    """Prose for the progress report: Gemini narrative over the report facts,
+    """Prose for the progress report: the model narrative over the report facts,
     parent-facing skill sentences, and at-home tips. Every part may be absent;
     the page keeps its templated text for anything missing.
     See app/services/progress_report_narrative.py.

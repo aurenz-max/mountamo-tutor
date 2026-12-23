@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { resolveProblemShape } from '../direct-instruction/gemini-di-sentence-reading';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { resolveProblemShape } from '../direct-instruction/generate-di-sentence-reading';
 import { lexWord } from './lexicon';
 import { mulberry32, tierPick } from './pick';
 import { scopeFromObjective, type LetterScope } from './scope';

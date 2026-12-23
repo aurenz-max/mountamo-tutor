@@ -1,7 +1,7 @@
 # Contract: curator-brief
 
 - **Derived:** 2026-10-11 · evidence window: static read of all 37 referencing files, git log of component + generator (2026-07-14 → 2026-09-16), qa/HUMAN-CHECKS #71, qa/HANDOFF_read-aloud-sweep, qa/HANDOFF-student-interests-themed-lessons-2026-09-16. No census needed: the manifest places this primitive first in every lesson (catalog `core.ts`, `flattenManifest.ts` step 1).
-- **Component:** `primitives/CuratorBrief.tsx` · **Generator:** `service/curator-brief/gemini-curator-brief.ts` (registered in `service/registry/generators/coreGenerators.ts`; also called by `app/api/lumina/build-stream/route.ts` and `app/api/lumina/route.ts`) · **Catalog:** `service/manifest/catalog/core.ts` (first entry)
+- **Component:** `primitives/CuratorBrief.tsx` · **Generator:** `service/curator-brief/generate-curator-brief.ts` (registered in `service/registry/generators/coreGenerators.ts`; also called by `app/api/lumina/build-stream/route.ts` and `app/api/lumina/route.ts`) · **Catalog:** `service/manifest/catalog/core.ts` (first entry)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

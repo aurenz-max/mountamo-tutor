@@ -15,12 +15,9 @@
 //   node scripts/difficulty-lab/item-space-addsub20.mjs --run [--per 4]
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { GoogleGenAI, Type } from '@google/genai';
+import { ai, Type } from '../lib/ai.mjs';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-const key = process.env.GEMINI_API_KEY
-  ?? readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g, '');
-const ai = new GoogleGenAI({ apiKey: key, httpOptions: { timeout: 90000 } });
 const perArg = process.argv.indexOf('--per');
 const PER = perArg > 0 ? Number(process.argv[perArg + 1]) : 4;
 
@@ -107,7 +104,7 @@ function distractors(it, answer, shown) {
 }
 
 // ── 5. LLM writes the story; blind judge ───────────────────────────────────
-async function json(prompt, schema, model = 'gemini-flash-lite-latest') {
+async function json(prompt, schema, model = 'fast') {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await ai.models.generateContent({ model, contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });

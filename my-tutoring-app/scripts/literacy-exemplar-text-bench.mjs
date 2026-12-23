@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
+import {embed, embeddingModel} from './lib/embed.mjs';
 import {prepareSemanticDiscovery, cosine} from './lib/lesson-planner-discovery.mjs';
 import {buildInput, hash} from './lib/lesson-planner-pilot.mjs';
 import {taskCards} from './lib/lesson-planner-pairs.mjs';
@@ -11,9 +12,8 @@ const read=p=>JSON.parse(readFileSync(join(out,p),'utf8'));
 const literacy=read('catalog.json');
 const all=buildInput({candidateIds:literacy.map(c=>c.id)},literacy).candidates;
 const cards=taskCards(all),queries=read('protocol.json').queries;
-if(!process.env.GEMINI_API_KEY)process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-const {GoogleGenAI}=await import('@google/genai');const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
-  const docs=[];
+if(!process.env.OPENAI_API_KEY)process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+const {ai}=await import('./lib/ai.mjs');  const docs=[];
   for(const c of literacy) {
     if(!existsSync(join(out,`reviewed/${c.id}.json`)))continue;
     const r=read(`reviewed/${c.id}.json`);
@@ -22,16 +22,14 @@ const {GoogleGenAI}=await import('@google/genai');const ai=new GoogleGenAI({apiK
   save('reviewed-index-documents.json',docs);
   const descriptionCandidates=cards.map(c=>({componentId:c.taskId,description:`${c.description}\nTask: ${c.modeDescription}`,affordances:c.affordances,modes:[]}));
   const exemplarCandidates=docs.map(d=>({componentId:d.id,description:d.text,affordances:null,modes:[]}));
-  const indexHash=hash({version:1,model:'gemini-embedding-001',dimensions:768,texts:docs.map(d=>d.text)});
+  const indexHash=hash({version:1,model:embeddingModel,dimensions:768,texts:docs.map(d=>d.text)});
   const indexPath=resolve('qa/lesson-planner/discovery-cache',`${indexHash}.json`);
   let vectors;
   if(existsSync(indexPath))vectors=JSON.parse(readFileSync(indexPath,'utf8')).vectors;
   else {
     vectors=[];
     for(let i=0;i<docs.length;i+=50){
-      const response=await ai.models.embedContent({model:'gemini-embedding-001',contents:docs.slice(i,i+50).map(d=>d.text),config:{taskType:'RETRIEVAL_DOCUMENT',outputDimensionality:768,httpOptions:{timeout:60000}}});
-      if(response.embeddings?.length!==docs.slice(i,i+50).length)throw Error('Embedding count mismatch');
-      vectors.push(...response.embeddings.map(e=>e.values));
+      vectors.push(...await embed(docs.slice(i,i+50).map(d=>d.text),768));
     }
     writeFileSync(indexPath,JSON.stringify({indexHash,vectors,documents:docs})+'\n');
   }
@@ -58,4 +56,4 @@ const metrics=Object.fromEntries(['descriptions','exemplars','hybrid'].map(arm=>
 }));
 save('teacher-text-bench/metrics.json',metrics);console.log(JSON.stringify({indexedExamples:docs.length,metrics},null,2));
 
-save('teacher-text-bench/index-provenance.json',{indexHash,documentText:'Objective text only; primitive/mode IDs and audience metadata are NOT embedded.',model:'gemini-embedding-001',dimensions:768});
+save('teacher-text-bench/index-provenance.json',{indexHash,documentText:'Objective text only; primitive/mode IDs and audience metadata are NOT embedded.',model:embeddingModel,dimensions:768});

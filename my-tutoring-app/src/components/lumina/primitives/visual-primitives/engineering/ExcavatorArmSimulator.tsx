@@ -34,7 +34,7 @@ import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
  *
  * Correctness is code-owned: dig zones are positioned as fractions of the
  * actual (boom + stick + bucket) reach, so every job is solvable for any
- * generator-produced arm dimensions. Gemini may re-theme the WORDS via
+ * generator-produced arm dimensions. The model may re-theme the WORDS via
  * `missionThemes`; the numbers never leave this file.
  *
  * Core mechanics that make the arm itself the skill:

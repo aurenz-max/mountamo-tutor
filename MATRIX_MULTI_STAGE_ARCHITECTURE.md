@@ -451,7 +451,7 @@ function validateFinalMatrix(data: MatrixDisplayData): MatrixDisplayData {
 3. Test end-to-end
 
 ### Phase 3: Switch Over
-1. Update `gemini-matrix.ts` to use new `generateMatrix()`
+1. Update `generate-matrix.ts` to use new `generateMatrix()`
 2. Keep old function as fallback initially
 3. Monitor for errors
 
@@ -588,7 +588,7 @@ Return 5-7 steps with proper highlighting.
 
 ```
 service/math/
-├── gemini-matrix.ts              # Main orchestrator (generateMatrix)
+├── generate-matrix.ts              # Main orchestrator (generateMatrix)
 ├── gemini-matrix-core.ts         # Stage 1: Core matrix generation
 ├── gemini-matrix-determinant.ts  # Stage 2a: Determinant steps
 ├── gemini-matrix-multiply.ts     # Stage 2b: Multiplication steps

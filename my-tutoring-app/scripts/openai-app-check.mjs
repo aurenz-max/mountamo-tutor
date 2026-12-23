@@ -35,7 +35,6 @@ const signIn = !process.argv.includes('--signed-out'); // rehearse the clicks wi
 const spentFile = resolve('../backend/tests/tutor_live/reports/openai-live/spent.txt');
 const ledgers = resolve('../backend/logs/lumina-sessions');
 if (signIn) {
-  if (readEnv(resolve('../backend/.env')).LUMINA_LIVE_PROVIDER !== 'openai') throw new Error('the live tutor is not on OpenAI in backend/.env');
   if (Number(readFileSync(spentFile, 'utf8')) > 0.85) throw new Error('close to the $1 limit for voice tests');
 }
 

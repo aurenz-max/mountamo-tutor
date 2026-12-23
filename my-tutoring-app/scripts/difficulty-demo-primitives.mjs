@@ -2,15 +2,16 @@
 // easy / medium / hard. Prints every challenge's numbers so the change (or none) is visible.
 //
 //   node scripts/difficulty-demo-primitives.mjs --run [--n 3]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 process.env.LUMINA_FIT_GATE = 'off';
 const nArg = process.argv.indexOf('--n');
@@ -38,7 +39,7 @@ const rows = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   await loader.import('/src/components/lumina/service/registry/generators/index.ts').catch(() => null);
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   for (const c of CASES) for (const difficulty of ['easy', 'medium', 'hard']) {
     await Promise.all(Array.from({ length: N }, async (_, run) => {
       const item = { componentId: c.componentId, instanceId: `${c.componentId}-${difficulty}-${run}`, title: OBJECTIVE,

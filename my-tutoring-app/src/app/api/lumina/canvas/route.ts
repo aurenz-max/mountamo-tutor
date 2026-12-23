@@ -2,7 +2,7 @@
  * The canvas tester's route: author one agent canvas (streamed, one JSON object per line: `progress` for each kit step,
  * then `result` or `error`), list the saved canvases in qa/canvas with what the gallery shows of each, serve one
  * screenshot of a saved canvas (`?shot=<name>&problem=<n>&kind=rest|miss|proof`), and read one back as a lesson
- * (`?name=`). Authoring calls Gemini and needs Chromium on the host, so this is a development tool, not a lesson path.
+ * (`?name=`). Authoring calls the model and needs Chromium on the host, so this is a development tool, not a lesson path.
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';

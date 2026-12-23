@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { LITERACY_CATALOG } from '../../../service/manifest/catalog/literacy';
-import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/gemini-story-bridge';
+import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/generate-story-bridge';
 import type { StoryBridgeChallengeType } from './StoryBridge';
 import { itemsFromChallenges, storyBridgeSpokenMisses, type StoryBridgeItem } from './storyBridgeDomain';
 import {

@@ -1,7 +1,7 @@
 /**
  * Drawer specs: what each drawer kind's generator emits, and the code checks a spec must pass
  * before a learner sees it. Pure, so the generator, the component and the tests share one
- * definition. A drawer is ungraded exposition: Gemini writes data, the renderer draws it, and
+ * definition. A drawer is ungraded exposition: the model writes data, the renderer draws it, and
  * code computes every number shown.
  */
 import { compileExpr, type Env } from './drawerExpr';

@@ -6,7 +6,7 @@ This document outlines the structure and functionality of the P5.js AI Playgroun
 
 The P5.js AI Playground is an interactive web application designed to help students learn creative coding with P5.js. It provides a dynamic environment where students can:
 - Explore coding concepts from a predefined curriculum.
-- Interact with an AI tutor (powered by Google Gemini) to generate P5.js sketches and explanations.
+- Interact with an AI tutor (powered by the model) to generate P5.js sketches and explanations.
 - Write and modify P5.js code in a live editor.
 - See the results of their code in a real-time preview panel.
 - Save their code snippets for future reference.
@@ -23,7 +23,7 @@ The frontend is built using Next.js and React, with several key components formi
 This is the main orchestrating component for the playground. It integrates all other sub-components and manages the overall state and layout.
 - **Responsibilities**:
     - Manages the active view (e.g., welcome, explore topics, create with AI, edit code).
-    - Initializes and coordinates the custom hooks (`useP5jsCode`, `useChatWithGemini`, `useSnippets`).
+    - Initializes and coordinates the custom hooks (`useP5jsCode`, `useChatWithAI`, `useSnippets`).
     - Handles curriculum selection and triggers AI interaction based on it.
     - Provides UI elements for navigation, sketch controls (play, pause, reload), and saving snippets.
     - Displays a contextual help overlay for new users.
@@ -77,9 +77,9 @@ Manages the state and lifecycle of the P5.js code and the sketch preview.
     - Registers the iframe reference for the `PreviewPanel`.
     - Handles runtime errors from the P5.js sketch.
 
-### 2. `useChatWithGemini` (`my-tutoring-app/src/components/playground/hooks/useChatWithGemini.ts`)
+### 2. `useChatWithAI` (`my-tutoring-app/src/components/playground/hooks/useChatWithAI.ts`)
 
-Manages the chat interaction with the backend Gemini AI service.
+Manages the chat interaction with the backend AI service.
 - **Responsibilities**:
     - Stores the history of chat messages.
     - Tracks the current state of the chat interaction (e.g., `ChatState.IDLE`, `ChatState.GENERATING`).
@@ -97,17 +97,17 @@ Manages the functionality related to saving, loading, and deleting P5.js code sn
     - Manages the state of the "Save Snippet" dialog.
     - Interacts with the `apiClient` to persist snippet data.
 
-## Backend Interaction (`GeminiService`)
+## Backend Interaction (`AIService`)
 
-The frontend communicates with the backend, specifically the `GeminiService`, primarily through the `/api/playground/gemini` endpoint. This interaction is facilitated by the `apiClient` module (`my-tutoring-app/src/lib/playground-api.ts`).
+The frontend communicates with the backend, specifically the `AIService`, primarily through the `/api/playground/ai` endpoint. This interaction is facilitated by the `apiClient` module (`my-tutoring-app/src/lib/playground-api.ts`).
 
 - **Flow**:
-    1. When a user sends a message in the `ChatPanel` (e.g., asking the AI to create a sketch based on a selected curriculum topic), the `useChatWithGemini` hook is invoked.
-    2. The `sendMessage` function within `useChatWithGemini` constructs a payload (`GeminiPayload`) containing the user's message, current code (if any), code change status, and conversation history.
-    3. This payload is sent to the `/api/playground/gemini` endpoint using the `apiClient.sendToGemini` method.
-    4. On the backend, this request is typically routed to a handler that interacts with the `GeminiService`. The `GeminiService` processes the request, potentially calls the actual Google Gemini API, and may use its tool-calling capabilities (e.g., to generate problem descriptions or visual scenes, though the P5.js generation is the core here).
-    5. The backend `GeminiService` then sends a response (`GeminiResponse`) back to the frontend, which includes an explanation and the generated P5.js code.
-    6. The `useChatWithGemini` hook receives this response. It updates the chat messages with the AI's explanation and uses the `updateCode` function (from `useP5jsCode`) to load the new P5.js code into the editor and trigger a preview refresh.
+    1. When a user sends a message in the `ChatPanel` (e.g., asking the AI to create a sketch based on a selected curriculum topic), the `useChatWithAI` hook is invoked.
+    2. The `sendMessage` function within `useChatWithAI` constructs a payload (`AIPayload`) containing the user's message, current code (if any), code change status, and conversation history.
+    3. This payload is sent to the `/api/playground/ai` endpoint using the `apiClient.sendToAI` method.
+    4. On the backend, this request is typically routed to a handler that interacts with the `AIService`. The `AIService` processes the request, potentially calls the actual AI API, and may use its tool-calling capabilities (e.g., to generate problem descriptions or visual scenes, though the P5.js generation is the core here).
+    5. The backend `AIService` then sends a response (`AIResponse`) back to the frontend, which includes an explanation and the generated P5.js code.
+    6. The `useChatWithAI` hook receives this response. It updates the chat messages with the AI's explanation and uses the `updateCode` function (from `useP5jsCode`) to load the new P5.js code into the editor and trigger a preview refresh.
 
 ## Other Functionalities
 

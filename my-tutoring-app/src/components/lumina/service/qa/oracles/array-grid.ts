@@ -44,7 +44,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  * targetRows×targetColumns items for the student to count, and build_array
  * states the target dimensions in its instruction ("Build an array with N rows
  * and M columns", :677) — both by design. The product itself never appears as
- * text (title/description are number-free by schema, gemini-array-grid.ts:162-169),
+ * text (title/description are number-free by schema, generate-array-grid.ts:162-169),
  * so there is no textual answer field to leak. A leak test would fire on the
  * intended visual/dimension exposure — worse than an honest gap. Leak/quality
  * stays with /eval-test.

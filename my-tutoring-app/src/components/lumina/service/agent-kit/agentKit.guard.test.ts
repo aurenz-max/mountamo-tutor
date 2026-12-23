@@ -3,7 +3,7 @@
  *
  * The live-tutor history is why this exists: each primitive wired its own tutor path until the boss framework moved
  * them onto presets and `boss.test.ts` stopped new copies. Agent primitives repeated the pattern (four copies of the
- * same tool loop by 11-07). Any file under `components/lumina/` that hands Gemini `functionDeclarations` outside the
+ * same tool loop by 11-07). Any file under `components/lumina/` that hands the model `functionDeclarations` outside the
  * kit fails here. LEGACY lists the loops not yet ported; it only shrinks.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';

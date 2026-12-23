@@ -5,7 +5,7 @@
  *   orchestrate (1 call) → stimulus + N blocks (parallel calls) → student → judge → summary
  *
  * For now, content is fixture-driven. Schema is intentionally narrow (5 block
- * types, max 1 level of nesting) per CLAUDE.md's Gemini-schema discipline.
+ * types, max 1 level of nesting) per CLAUDE.md's AI-schema discipline.
  */
 
 import type { PrimitiveEvaluationResult } from '../../../../evaluation';

@@ -26,7 +26,7 @@ emission needs an experiment rather than assertion.
 
 Read these under `my-tutoring-app/src/components/lumina/`:
 
-- `service/direct-instruction/gemini-di-spoken-practice.ts`: mode docs, schema,
+- `service/direct-instruction/generate-di-spoken-practice.ts`: mode docs, schema,
   `buildPrompt`, `buildItem`, filtering, and retry loop.
 - `service/manifest/catalog/di.ts` and `service/evalMode/index.ts`: candidate task
   identities and explicit-pin versus automatic behavior.
@@ -103,7 +103,7 @@ eval report; the observations above describe the pre-fix source.
 - A planner/reviewer pair using Flash Lite sometimes approved an empty generic
   plan for symbol naming. That routed back to the old all-`+` generator path.
   The plan and review now use the repository's semantic-judging model,
-  `gemini-flash-latest`; source references and post-filter coverage remain code-owned.
+  `smart`; source references and post-filter coverage remain code-owned.
 - Reviewing every plan initially rejected valid arithmetic/counting plans because
   the reviewer mistook a task plan for a finished session. The reviewer needs the
   same precise distinction between enumerated targets and open practice.

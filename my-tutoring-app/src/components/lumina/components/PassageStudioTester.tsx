@@ -384,7 +384,7 @@ const PassageStudioTesterInner: React.FC<PassageStudioTesterProps> = ({ onBack }
       <div className="text-center mb-6">
         <h2 className="text-3xl font-bold text-white mb-1">Passage Studio Tester</h2>
         <p className="text-sm text-slate-400">
-          Multi-block close-reading orchestrator. Live Gemini generation or hand-authored fixtures.
+          Multi-block close-reading orchestrator. Live AI generation or hand-authored fixtures.
         </p>
       </div>
 

@@ -1,7 +1,7 @@
 # Contract: two-way-table
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C19) for the workspace and lever requirements only. A full `/primitive-contract two-way-table` derivation (consumers per probability skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/TwoWayTable.tsx` · **Workspace:** `twoWayTableWorkspace.ts` · **Levers:** `twoWayTableLevers.ts` · **Generator:** `service/math/gemini-two-way-table.ts` · **Oracle:** `service/qa/oracles/two-way-table.ts` · **Boss:** `twoWayTable.card.ts` + `twoWayTable.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`two-way-table`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/TwoWayTable.tsx` · **Workspace:** `twoWayTableWorkspace.ts` · **Levers:** `twoWayTableLevers.ts` · **Generator:** `service/math/generate-two-way-table.ts` · **Oracle:** `service/qa/oracles/two-way-table.ts` · **Boss:** `twoWayTable.card.ts` + `twoWayTable.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`two-way-table`)
 
 ## Requirements
 

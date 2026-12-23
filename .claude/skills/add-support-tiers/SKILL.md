@@ -9,7 +9,7 @@ description: >-
   identity or harder-than-full content (/add-eval-modes, /primitive lumina-densify-primitives).
 ---
 
-> **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
+> **Paid AI runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live journey (`run_*.py`) or `tutor_replay.py`, do not run it: a hook blocks it. Finish the free checks, then give the user the exact command, its request count, and the question it answers. See `backend/tests/tutor_live/LIVE_TESTING.md`.
 
 # Add Support Levers to a Primitive
 
@@ -145,7 +145,7 @@ A simplify lever replaces the current item with a simpler item of the same mode,
 3. **Never the learner's own item.** The simpler item must not repeat the item the learner is stuck on or reveal its answer, and code checks it. The parked LA-15 branch (`park/la15-prerequisite-detour`, `composeDetourActivity.ts` `dropParentRepeats`) has a generic check, and its measured result: a prompt instruction alone still repeated the learner's item in 3 of 5 generations; the code check brought it to 0 of 5.
 4. **A new item, and the full item stays open.** The simpler item gets its own item id. Work on it is ungraded: no mastery write (user ruling 1, handoff 17: detour work is ungraded; a fresh parent item checks transfer). The learner then returns to the full item, or to a fresh item of the same mode, and only that answer, given without the lever, is credited.
 5. **Retry on the simpler item keeps it.** The workspace's retry reopens the practice item; only `endPractice` (called when the observer's advance returns to the full item) removes it. Do not clear the simpler item in the primitive's `onItemOpened` on a retry.
-6. **Where the builders live.** A generation-time builder that already exists (`gemini-regrouping-workbench.ts` operand re-selection, `gemini-bar-model.ts` gap/step clamps) is the starting point. Move the pure part into a module the component can call at runtime. Do not call the LLM at runtime for a simplify lever.
+6. **Where the builders live.** A generation-time builder that already exists (`generate-regrouping-workbench.ts` operand re-selection, `generate-bar-model.ts` gap/step clamps) is the starting point. Move the pure part into a module the component can call at runtime. Do not call the LLM at runtime for a simplify lever.
 
 ## Phase 6: Starting positions from `config.difficulty`
 
@@ -160,7 +160,7 @@ function normalizeSupportTier(difficulty?: string): SupportTier | null {
 }
 ```
 
-- New tier code applies per challenge at the end of the generator, from each challenge's own mode, gated only on a tier being present. No tier means the output is unchanged. Some existing harnesses do not do this (ten-frame writes session-level `showOptions` and is gated on a pinned mode, `gemini-ten-frame.ts:510-513`); leave them as they are unless your lever work has to change the same code.
+- New tier code applies per challenge at the end of the generator, from each challenge's own mode, gated only on a tier being present. No tier means the output is unchanged. Some existing harnesses do not do this (ten-frame writes session-level `showOptions` and is gated on a pinned mode, `generate-ten-frame.ts:510-513`); leave them as they are unless your lever work has to change the same code.
 - easy = the help levers that make self-checking possible start pulled; hard = all released. A starting position is not a pull: record only runtime pulls on the attempt, or every easy item reads as assisted. A tier never changes the numbers, the eval mode, or makes the item harder than the manifest chose.
 - Existing tier implementations (ten-frame, counting-board, angle-workshop, bar-model, skip-counting-runner, regrouping-workbench) remain valid as starting positions. They are not runtime levers until Phases 4-5 are done.
 
@@ -188,5 +188,5 @@ The sweep's class rules (J1-J<n>) run on every primitive; a new primitive inheri
 
 - Design brief and the three audits: `my-tutoring-app/src/components/lumina/docs/SUPPORT_LEVERS_BRIEF.md`.
 - Workspace binding rules: `/add-live-tutor-tools`, `docs/TEACHING_WORKSPACE.md`.
-- Generation-time starting positions: the tier harness above; `gemini-bar-model.ts` (`resolveSupportStructure`, `resolveProblemShape`), `gemini-regrouping-workbench.ts` (code-enforced operand builders), `gemini-skip-counting-runner.ts` (answer-bearing `hiddenPositions`).
+- Generation-time starting positions: the tier harness above; `generate-bar-model.ts` (`resolveSupportStructure`, `resolveProblemShape`), `generate-regrouping-workbench.ts` (code-enforced operand builders), `generate-skip-counting-runner.ts` (answer-bearing `hiddenPositions`).
 - Runtime lever reference: `NUMBER_LINE_LEVERS` in `numberLineLevers.ts` on `numberLine.boss.ts` (the Status note above), and `bossLevers.ts` for the lever types.

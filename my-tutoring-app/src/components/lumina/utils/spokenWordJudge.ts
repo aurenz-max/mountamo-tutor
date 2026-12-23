@@ -2,12 +2,12 @@
  * Spoken-word judge client — the "truth channel" for spoken production.
  *
  * Stateless clip judging over /api/lumina (action: judgeBlendAudio). The
- * Gemini Live tutor session is never involved — it stays the warmth channel.
+ * Live voice tutor session is never involved — it stays the warmth channel.
  *
  * Ladder (bench-validated 2026-07-04, see Blend Judge Lab to re-tune):
  *   1. Azure dual-signal (~400ms): unbiased transcript + per-phoneme
  *      Pronunciation Assessment scores. High-confidence verdicts are final.
- *   2. gemini-flash-latest clip judge (~1.9s): second opinion when Azure is
+ *   2. smart clip judge (~1.9s): second opinion when Azure is
  *      unsure or errored. NEVER flash-lite — it false-positives minimal pairs.
  *   3. 'unclear' outcome: the calling primitive falls back to its
  *      deterministic interaction (tap-the-picture / Blend button).
@@ -18,13 +18,13 @@
  * who said the word right but got misheard must never see a red X.
  */
 
-import type { BlendJudgeVerdict } from '../service/literacy/gemini-blend-judge';
-import type { ChoiceJudgeVerdict } from '../service/literacy/gemini-choice-judge';
+import type { BlendJudgeVerdict } from '../service/literacy/generate-blend-judge';
+import type { ChoiceJudgeVerdict } from '../service/literacy/generate-choice-judge';
 
 export type { BlendJudgeVerdict, ChoiceJudgeVerdict };
 
 export const AZURE_ENGINE = 'azure:pronunciation-assessment';
-export const ESCALATION_MODEL = 'gemini-flash-latest';
+export const ESCALATION_MODEL = 'smart';
 
 export type SpokenJudgeOutcome = 'match' | 'no-match' | 'unclear';
 

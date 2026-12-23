@@ -46,7 +46,7 @@ type StepType = Exclude<FractionBarChallengeType, 'build_equal' | 'compare'>;
 const STEP_MODES: readonly StepType[] = ['identify', 'build', 'larger_denominators', 'add_subtract'];
 const range = (lo: number, hi: number) => Array.from({ length: Math.max(0, hi - lo + 1) }, (_, i) => lo + i);
 
-/** The generator's fraction window per mode (`gemini-fraction-bar.ts` *Operands): the practice item stays inside it. */
+/** The generator's fraction window per mode (`generate-fraction-bar.ts` *Operands): the practice item stays inside it. */
 const WINDOW: Record<StepType, { denominators: readonly number[]; numerators: (d: number) => number[] }> = {
   identify: { denominators: [2, 3, 4, 6, 8], numerators: () => [1] },
   build: { denominators: range(3, 6), numerators: d => range(2, d - 1) },

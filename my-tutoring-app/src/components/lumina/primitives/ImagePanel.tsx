@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ImageIcon, MapIcon, Beaker, BookIcon, GlobeIcon, HelpCircle, CheckCircle, XCircle } from 'lucide-react';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { checkFetch, checkNotice } from '../utils/helpAvailability';
+import { generateConceptImage } from '../service/lessonApi';
 import { usePrimitiveEvaluation, type ImagePanelMetrics } from '../evaluation';
 import { SoundManager } from '../utils/SoundManager';
 import html2canvas from 'html2canvas';
@@ -114,6 +115,7 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
   // Evaluation state
   const [evaluationFeedback, setEvaluationFeedback] = useState<any>(null);
   const [isEvaluating, setIsEvaluating] = useState(false);
+  const [checkLine, setCheckLine] = useState('');
 
   // Extract evaluation props
   const {
@@ -346,13 +348,14 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
     }
 
     setIsEvaluating(true);
+    setCheckLine('');
 
     try {
       // Capture image with student placements rendered
       const imageBase64 = await captureAnnotatedImage();
 
       // Call LLM evaluation service via API
-      const response = await fetch('/api/lumina', {
+      const response = await checkFetch({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -383,7 +386,7 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
       }
     } catch (error) {
       console.error('Evaluation error:', error);
-      alert('Failed to evaluate annotations. Please try again.');
+      setCheckLine(checkNotice('We could not check your labels just now. Please try again.'));
     } finally {
       setIsEvaluating(false);
     }
@@ -603,6 +606,7 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
                           {isEvaluating ? 'Evaluating with AI...' : 'Submit for Evaluation'}
                         </LuminaButton>
                       )}
+                      {checkLine && <p role="status" className="mt-3 text-sm text-amber-200">{checkLine}</p>}
                     </div>
 
                     {/* Image with Drop Zone */}

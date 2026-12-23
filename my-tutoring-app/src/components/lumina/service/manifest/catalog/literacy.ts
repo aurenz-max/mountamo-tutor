@@ -1301,7 +1301,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'its last sound cannot be scored). Word Chains must follow the one-letter-change rule. Sentences use only '
       + 'mastered CVC words + approved sight words and must fit the benched 3-8 word read-aloud window; the '
       + 'comprehension answer must be a word IN the sentence and must NOT appear in the question. Inflected and '
-      + 'compound modes select only from the code-owned Kindergarten early-decoding pool; Gemini cannot invent a '
+      + 'compound modes select only from the code-owned Kindergarten early-decoding pool; the model cannot invent a '
       + 'harder word, its decoding parts, or its meaning key. Context trials likewise use only code-owned CVC '
       + 'near-word pairs with exactly one sentence fit. All printed targets stay visible; tutor pronunciation and '
       + 'answer-identifying pictures stay withheld before the cold read. Word parts are shown only after an '

@@ -31,7 +31,7 @@ The Manifest-First Architecture is a new approach to generating educational exhi
 
 ### 1. Universal Component Catalog
 
-Located in `geminiService.ts`, the `UNIVERSAL_CATALOG` defines all available building blocks:
+Located in `lessonService.ts`, the `UNIVERSAL_CATALOG` defines all available building blocks:
 
 ```typescript
 export const UNIVERSAL_CATALOG: ComponentDefinition[] = [
@@ -114,7 +114,7 @@ interface ManifestItem {
 
 ### 3. Component Content Generators
 
-Each component type has a dedicated generator function in `geminiService.ts`:
+Each component type has a dedicated generator function in `lessonService.ts`:
 
 - `generateCuratorBriefContent()` - Hook + learning objectives
 - `generateConceptCardsContent()` - Array of concept cards
@@ -134,7 +134,7 @@ Each component type has a dedicated generator function in `geminiService.ts`:
 Use this to see the exhibit blueprint before generating content:
 
 ```typescript
-import { generateExhibitManifest } from './service/geminiService';
+import { generateExhibitManifest } from './service/lessonService';
 
 const manifest = await generateExhibitManifest('Photosynthesis', 'middle-school');
 console.log(manifest);
@@ -148,7 +148,7 @@ console.log(manifest);
 Use this for the full end-to-end generation:
 
 ```typescript
-import { buildCompleteExhibitFromTopic } from './service/geminiService';
+import { buildCompleteExhibitFromTopic } from './service/lessonService';
 
 const exhibit = await buildCompleteExhibitFromTopic('Photosynthesis', 'middle-school');
 setExhibitData(exhibit);
@@ -184,7 +184,7 @@ setExhibitData(exhibit);
 The original single-call generation is still available:
 
 ```typescript
-import { generateExhibitContent } from './service/geminiService';
+import { generateExhibitContent } from './service/lessonService';
 
 const exhibit = await generateExhibitContent('Photosynthesis', 'middle-school');
 ```
@@ -209,7 +209,7 @@ export type ComponentId =
 
 ### 2. Register in Universal Catalog
 
-Edit `geminiService.ts`:
+Edit `lessonService.ts`:
 
 ```typescript
 export const UNIVERSAL_CATALOG: ComponentDefinition[] = [
@@ -224,7 +224,7 @@ export const UNIVERSAL_CATALOG: ComponentDefinition[] = [
 
 ### 3. Create Content Generator
 
-Add to `geminiService.ts`:
+Add to `lessonService.ts`:
 
 ```typescript
 const generateYourNewComponentContent = async (
@@ -367,7 +367,7 @@ Potential improvements to the architecture:
 
 ## Related Files
 
-- `geminiService.ts` - Core generation logic
+- `lessonService.ts` - Core generation logic
 - `types.ts` - TypeScript interfaces
 - `App.tsx` - UI integration
 - `components/ManifestViewer.tsx` - Manifest preview component

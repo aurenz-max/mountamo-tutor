@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { UNIVERSAL_CATALOG, getComponentById } from '@/components/lumina/service/manifest/catalog';
-import { generateComponentContent } from '@/components/lumina/service/geminiService';
+import { generateComponentContent } from '@/components/lumina/service/lessonService';
 import { normalizeObjectiveGrade } from '@/components/lumina/service/generation/resolveGenerationContext';
 import type { ComponentDefinition, TutoringScaffold } from '@/components/lumina/types';
 import {

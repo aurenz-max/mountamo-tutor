@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (workspace W1 binding; no earlier contract) · **Re-based:** 2026-10-19 (boss framework)
 - **Component:** `primitives/visual-primitives/astronomy/LightShadowLab.tsx` · **Domain:** `astronomy/lightShadowWorkspace.ts` ·
   **Card / boss:** `astronomy/lightShadowLab.card.ts` + `astronomy/lightShadowLab.boss.ts` (`tapBoss`, commit `Check Answer`) ·
-  **Generator:** `service/astronomy/gemini-light-shadow-lab.ts` · **Catalog:** `service/manifest/catalog/astronomy.ts`
+  **Generator:** `service/astronomy/generate-light-shadow-lab.ts` · **Catalog:** `service/manifest/catalog/astronomy.ts`
 - **Modes:** `observe` · `predict` · `measure` · `apply`; one challenge type each.
 
 ## Requirements

@@ -36,8 +36,8 @@ class WebSocketService {
         this.status = 'connecting';
         this.events.emit('statusChange', 'connecting');
 
-        // Build URL with query params for Gemini WebSocket
-        const baseUrl = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000/api/gemini/bidirectional';
+        // Build URL with query params for the model WebSocket
+        const baseUrl = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000/api/ai/bidirectional';
         const queryParams = new URLSearchParams();
         
         // Add curriculum parameters if provided
@@ -63,7 +63,7 @@ class WebSocketService {
           this.events.emit('statusChange', 'connected');
           this.reconnectAttempts = 0; // Reset reconnect attempts on successful connection
           
-          // No need to send separate initialization for Gemini - the query params handle this
+          // No need to send separate initialization for the model - the query params handle this
           resolve(true);
         };
 
@@ -108,7 +108,7 @@ class WebSocketService {
   async handleMessage(event) {
     try {
       if (event.data instanceof ArrayBuffer) {
-        // Handle binary audio data from Gemini
+        // Handle binary audio data from the model
         this.events.emit('binaryData', event.data);
         this.playAudio(event.data);
         return;
@@ -183,7 +183,7 @@ class WebSocketService {
         this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
       }
       
-      // For raw PCM data (like what Gemini sends)
+      // For raw PCM data (like what the model sends)
       const audioBuffer = this.audioContext.createBuffer(1, audioData.byteLength / 2, sampleRate);
       const channelData = audioBuffer.getChannelData(0);
       const dataView = new DataView(audioData);
@@ -274,7 +274,7 @@ class WebSocketService {
     return true;
   }
 
-  // End the conversation with Gemini
+  // End the conversation with the model
   endConversation() {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
       console.error('WebSocket is not connected');

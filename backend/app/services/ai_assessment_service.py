@@ -8,7 +8,7 @@ following the Enhanced Assessment Feedback PRD requirements and existing structu
 import logging
 from typing import Dict, Any, Optional, List
 from datetime import datetime
-from google.genai.types import Schema, GenerateContentConfig
+from .ai_types import Schema, GenerateContentConfig
 
 from .ai_service_factory import AIServiceFactory
 from ..schemas.assessment_review import (
@@ -110,7 +110,7 @@ class AIAssessmentService:
     """Service for generating AI-powered assessment feedback and summaries"""
 
     def __init__(self):
-        self.ai_service = AIServiceFactory.get_service("gemini")
+        self.ai_service = AIServiceFactory.get_service()
 
     async def generate_enhanced_assessment_summary(
         self,
@@ -196,7 +196,7 @@ HOLISTIC ANALYSIS PRIORITIES:
 
             # Generate AI insights using optimized schema
             response = await self.ai_service.client.aio.models.generate_content(
-                model='gemini-2.5-flash-preview-05-20',
+                model='smart',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',

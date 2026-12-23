@@ -187,7 +187,7 @@ export interface WordWorkoutChallengeLike {
   comprehensionQuestion?: string;
   comprehensionAnswer?: string;
   // Early decoding beyond isolated CVC. Content is hydrated from the
-  // code-owned pool; Gemini supplies only one of these keys.
+  // code-owned pool; the model supplies only one of these keys.
   includeMeaning?: boolean;
   contextTrialId?: string;
 }

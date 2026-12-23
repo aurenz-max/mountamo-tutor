@@ -1,5 +1,5 @@
 /**
- * Audio utility functions for decoding and playing Gemini TTS audio
+ * Audio utility functions for decoding and playing text-to-speech audio
  */
 
 export const decodeBase64 = (base64: string): Uint8Array => {
@@ -19,7 +19,7 @@ export const decodeAudioData = async (
   numChannels: number = 1
 ): Promise<AudioBuffer> => {
   // Create an empty buffer with the correct size
-  // Note: The raw PCM data from Gemini is usually 16-bit integers (Int16)
+  // Note: The raw PCM data from the model is usually 16-bit integers (Int16)
   const dataInt16 = new Int16Array(data.buffer);
   const frameCount = dataInt16.length / numChannels;
 
@@ -42,7 +42,7 @@ export const getAudioContext = (): AudioContext => {
   if (!sharedAudioContext) {
     // @ts-ignore - webkitAudioContext for Safari
     sharedAudioContext = new (window.AudioContext || window.webkitAudioContext)({
-      sampleRate: 24000, // Gemini TTS default
+      sampleRate: 24000, // text-to-speech default
     });
   }
   if (sharedAudioContext.state === 'suspended') {

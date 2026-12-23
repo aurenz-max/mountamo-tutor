@@ -9,7 +9,7 @@ import { DRAWER_FILLS, DrawerFrame, niceCeiling } from './DrawerFrame';
 export type { DrawerModelSliderData } from './drawerSpecs';
 
 /**
- * Model slider drawer: move an input, watch the consequence. Gemini supplies the inputs, the
+ * Model slider drawer: move an input, watch the consequence. The model supplies the inputs, the
  * formulas and one known fact; code evaluates every output and drops a spec whose formula
  * contradicts its own fact. Ungraded.
  */

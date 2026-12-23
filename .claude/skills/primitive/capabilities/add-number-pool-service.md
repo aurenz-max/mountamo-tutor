@@ -2,7 +2,7 @@
 name: add-number-pool-service
 description: >-
   Wire a generator to the number pool service so numeric values it controls
-  differ every run, within and across sessions, fixing Gemini's convergent
+  differ every run, within and across sessions, fixing the model's convergent
   numeric output. Use when repeated generations cluster on the same values,
   especially answers. Not for categorical variety, or for values the LLM is
   meant to author by design.
@@ -18,11 +18,11 @@ A generator wired to the number pool service produces **different numbers every 
 - When the adaptive engine re-serves a skill, it should feel like a fresh problem, not one the student already memorized.
 - Clustered values make a primitive feel broken — the canonical tell is every "hard" word problem resolving to `answer = 5`.
 
-You reach that outcome by moving the number-*choosing* out of the LLM and into code: **we own the randomness, Gemini owns the pedagogy.** The service pre-rolls a pool of candidate values and tells Gemini to pick from them instead of inventing its own.
+You reach that outcome by moving the number-*choosing* out of the LLM and into code: **we own the randomness, the model owns the pedagogy.** The service pre-rolls a pool of candidate values and tells the model to pick from them instead of inventing its own.
 
 ## Why the LLM can't do this itself (the failure it fixes)
 
-Gemini's structured-output mode is **convergent for numeric values regardless of temperature.** Asked to choose a target/operand/answer, it returns the same clean value run after run — and for *answers* it often chooses the answer first and back-solves the operands to fit it (that is why every "hard" `graph_word_problem` landed on `expected = 5`). Turning temperature up does not fix it; the convergence is in how constrained decoding resolves a free numeric field, not in the sampler.
+The model's structured-output mode is **convergent for numeric values regardless of temperature.** Asked to choose a target/operand/answer, it returns the same clean value run after run — and for *answers* it often chooses the answer first and back-solves the operands to fit it (that is why every "hard" `graph_word_problem` landed on `expected = 5`). Turning temperature up does not fix it; the convergence is in how constrained decoding resolves a free numeric field, not in the sampler.
 
 So don't ask the model to be random. Roll the numbers in code, inject them, and let the LLM do what it is actually good at: reading the topic and writing pedagogy *around* the numbers you handed it. **The entropy lives in the prompt (a pre-rolled pool the LLM selects from), never in post-LLM rewriting** of the value it returned.
 
@@ -61,7 +61,7 @@ The core insight — *constrained decoding converges on a free choice, so own th
 | `createDiscretePool(legalSet, { count? })` | a TARGET drawn from a **fixed curated set** — shuffles the set, never invents in-between values | `DiscretePool \| null` |
 | `createOperandPairs(range, '+' \| '-' \| '×', count)` | arithmetic primitives needing consistent `{a, b, result}` triples | `OperandPair[] \| null` |
 
-Each pool exposes `pool.toPromptSection(opts)` → the prompt block to inject (it tells Gemini *"do NOT invent your own numbers — select from this pool only"*). Each returns `null` when its input is absent, so the generator falls back to its own grade-band logic cleanly.
+Each pool exposes `pool.toPromptSection(opts)` → the prompt block to inject (it tells the model *"do NOT invent your own numbers — select from this pool only"*). Each returns `null` when its input is absent, so the generator falls back to its own grade-band logic cleanly.
 
 - `createNumberPool` / `createSubRangePool` `toPromptSection` options: `label`, `usePrimaryInstruction` (set `false` when there's no single "primary" value), `extraInstructions` (per-primitive assignment rules + the answer-derivation instruction).
 - `createDiscretePool` `toPromptSection` options: `label`, `noun` (e.g. `'skip value'`), `authoritativeSource` (e.g. `'the topic'` — emits "the topic is AUTHORITATIVE: if it names a {noun} use THAT, else use the first candidate; don't go outside this list"), `extraInstructions`. The shuffle reorders the set each call (a different suggested first value) — that reordering *is* the entropy; `pool.suggested` is `values[0]` if code ever needs it.
@@ -118,15 +118,15 @@ Each pool exposes `pool.toPromptSection(opts)` → the prompt block to inject (i
 
 | The pooled number is… | Tool | Range/set source | Live call site |
 |---|---|---|---|
-| **incidental data** (graph magnitudes) | `createNumberPool` (flat band) | a literal mode band, no scope ceiling needed | `gemini-bar-model.ts` → `graph_word_problem` |
-| **continuous target** on a display window (number line / sequence) | `createSubRangePool` | `config.numberRange` + a `maxSpan` | `gemini-number-line.ts` |
-| **continuous target** = the quantity itself (place value, base-ten) | `createNumberPool` (scope-bound) | the per-mode scope range / `config.numberRange` | `gemini-place-value.ts` (per-mode `numberRange` profile), `gemini-base-ten-blocks.ts` (`minNonZeroDigits: 2` to avoid round-number boredom) |
-| **discrete target** from a legal set | `createDiscretePool` | the curated legal set (== scope) | `gemini-skip-counting-runner.ts` → `skipValue` |
-| **target in a CONTENT-GENERIC generator** (topic may not be numeric at all; scope lives only in the topic text) | `createDiscretePool` over the full benched band, bespoke CONDITIONAL prompt copy | the full legal band (every value present — shuffle order alone is the entropy), topic authoritative for range AND for applicability ("ignore this section for a non-number topic") | `gemini-di-spoken-practice.ts` → `buildSeedSection` |
+| **incidental data** (graph magnitudes) | `createNumberPool` (flat band) | a literal mode band, no scope ceiling needed | `generate-bar-model.ts` → `graph_word_problem` |
+| **continuous target** on a display window (number line / sequence) | `createSubRangePool` | `config.numberRange` + a `maxSpan` | `generate-number-line.ts` |
+| **continuous target** = the quantity itself (place value, base-ten) | `createNumberPool` (scope-bound) | the per-mode scope range / `config.numberRange` | `generate-place-value.ts` (per-mode `numberRange` profile), `generate-base-ten-blocks.ts` (`minNonZeroDigits: 2` to avoid round-number boredom) |
+| **discrete target** from a legal set | `createDiscretePool` | the curated legal set (== scope) | `generate-skip-counting-runner.ts` → `skipValue` |
+| **target in a CONTENT-GENERIC generator** (topic may not be numeric at all; scope lives only in the topic text) | `createDiscretePool` over the full benched band, bespoke CONDITIONAL prompt copy | the full legal band (every value present — shuffle order alone is the entropy), topic authoritative for range AND for applicability ("ignore this section for a non-number topic") | `generate-di-spoken-practice.ts` → `buildSeedSection` |
 
 Three of these carry the load-bearing lessons:
 
-- **bar-model (`graph_word_problem`)** — *the answer-derivation lesson.* Answers clustered at 5 because the sub-generator let Gemini pick the bars *and* the answer. One `createNumberPool({min:2,max:40},{count:8})` per sub-generator call moved answers from 1/4 distinct to 3–4/4. Safe with no scope ceiling because the bar magnitudes are **incidental** — the pedagogy is the two-step operation, which the support tier owns. The other bar-model reading modes never needed a pool: they already derive `expectedValue` from the targeted bar (`bars[targetIdx].value`), so the answer was always code-derived.
+- **bar-model (`graph_word_problem`)** — *the answer-derivation lesson.* Answers clustered at 5 because the sub-generator let the model pick the bars *and* the answer. One `createNumberPool({min:2,max:40},{count:8})` per sub-generator call moved answers from 1/4 distinct to 3–4/4. Safe with no scope ceiling because the bar magnitudes are **incidental** — the pedagogy is the two-step operation, which the support tier owns. The other bar-model reading modes never needed a pool: they already derive `expectedValue` from the targeted bar (`bars[targetIdx].value`), so the answer was always code-derived.
 
 - **skip-counting-runner (`skipValue`)** — *the entropy-belongs-in-the-prompt lesson.* Every open objective collapsed onto `+2`/`+5`. The target is the skip interval, so a contiguous pool is wrong (emits illegal 6/7/8/9); `createDiscretePool` shuffles the grade-band legal set and the prompt keeps the topic authoritative. **The first attempt was the cautionary tale:** it regex-parsed the topic ("by Ns") and pinned the value *after* the LLM ran — brittle (misses "by fives"), and it put entropy in code *fighting* the model instead of in the prompt *seeding* it. See [[schema-over-regex-and-prompt]].
 

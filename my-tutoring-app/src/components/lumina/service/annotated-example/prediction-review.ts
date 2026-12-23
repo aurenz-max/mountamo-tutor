@@ -1,5 +1,5 @@
-import { Type, ThinkingLevel } from '@google/genai';
-import { ai } from '../geminiClient';
+import { Type, ThinkingLevel } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import type { Inset } from '../../types';
 import type { ChallengeAssignment, RichExampleStep } from '../../primitives/annotated-example/types';
 
@@ -57,7 +57,7 @@ export async function reviewPredictions(input: PredictionContext, assignments: C
   if (!candidates.length) return { safe: [], dropped };
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-flash-latest',
+      model: 'smart',
       contents: `Audit prediction questions for a worked example. For each candidate, independently check:
 1. Its answer is correct and the question can be answered from the visible information. The hidden body cannot be required to solve it.
 2. Its answer has NOT already been stated, labeled, worked out, or revealed in the prompt, visible problem/inset, strategy, previous steps, previous annotations or previous transitions. A question about a result already computed in an earlier representation is a recall question, not a prediction. Reject it. Interpret numeric labels, equivalent wording, equations, and operation names semantically. Inset scales/ticks alone are not an answer; a labeled answer point is.

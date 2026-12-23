@@ -6,7 +6,7 @@
  * step summaries) and the annotation schema appended to every step's response.
  */
 
-import { Type, Schema } from '@google/genai';
+import { Type, Schema } from '../../aiProvider/aiTypes';
 import type { StepAnnotations } from '../../../primitives/annotated-example/types';
 
 // ── Generator input context ──────────────────────────────────────────

@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../geminiClient', () => ({
+vi.mock('../aiClient', () => ({
   ai: { models: { generateContent: vi.fn() } },
 }));
 
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 import {
   buildAnnotatedExampleAuthoringContract,
   deriveDeterministicRepeatedAdditionModel,

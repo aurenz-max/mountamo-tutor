@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 const src = readFileSync(new URL('./grader-probe.mjs', import.meta.url), 'utf8');
 const head = src.split('// Expected outcomes written before running.')[0];
 const body = `
-const { ai } = await runner.import('/src/components/lumina/service/geminiClient.ts');
-const { Type } = await import(pathToFileURL(join(ROOT, 'node_modules/@google/genai/dist/node/index.mjs')).href);
+const { ai } = await runner.import('/src/components/lumina/service/aiClient.ts');
+const { Type } = await import(pathToFileURL(join(ROOT, 'scripts/lib/ai.mjs')).href);
 async function readAs(png) {
-  const r = await ai.models.generateContent({ model: 'gemini-flash-lite-latest', contents: [{ parts: [
+  const r = await ai.models.generateContent({ model: 'fast', contents: [{ parts: [
     { inlineData: { mimeType: 'image/png', data: png.split(',')[1] } },
     { text: 'A kindergarten student wrote a number on this canvas. The background is dark; the student strokes are white. Ignore faint grid lines and the dashed baseline. Which number did the student write? Answer with the digits you see, or ? if nothing readable is drawn. Say whether any digit is written mirror-reversed.' }] }],
     config: { responseMimeType: 'application/json', responseSchema: { type: Type.OBJECT, properties: { readAs: { type: Type.STRING }, mirrored: { type: Type.BOOLEAN } }, required: ['readAs', 'mirrored'] } } });

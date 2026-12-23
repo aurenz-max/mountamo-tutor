@@ -1196,14 +1196,14 @@ tutoring: {
 
 | # | Primitive | Component File | Generator File |
 |---|---|---|---|
-| 1 | `rhyme-studio` | `primitives/visual-primitives/literacy/RhymeStudio.tsx` | `service/literacy/gemini-rhyme-studio.ts` |
-| 2 | `syllable-clapper` | `primitives/visual-primitives/literacy/SyllableClapper.tsx` | `service/literacy/gemini-syllable-clapper.ts` |
-| 3 | `phoneme-explorer` | `primitives/visual-primitives/literacy/PhonemeExplorer.tsx` | `service/literacy/gemini-phoneme-explorer.ts` |
-| 4 | `sound-swap` | `primitives/visual-primitives/literacy/SoundSwap.tsx` | `service/literacy/gemini-sound-swap.ts` |
-| 5 | `letter-spotter` | `primitives/visual-primitives/literacy/LetterSpotter.tsx` | `service/literacy/gemini-letter-spotter.ts` |
-| 6 | `letter-sound-link` | `primitives/visual-primitives/literacy/LetterSoundLink.tsx` | `service/literacy/gemini-letter-sound-link.ts` |
-| 7 | `cvc-speller` | `primitives/visual-primitives/literacy/CVCSpeller.tsx` | `service/literacy/gemini-cvc-speller.ts` |
-| 8 | `word-workout` | `primitives/visual-primitives/literacy/WordWorkout.tsx` | `service/literacy/gemini-word-workout.ts` |
+| 1 | `rhyme-studio` | `primitives/visual-primitives/literacy/RhymeStudio.tsx` | `service/literacy/generate-rhyme-studio.ts` |
+| 2 | `syllable-clapper` | `primitives/visual-primitives/literacy/SyllableClapper.tsx` | `service/literacy/generate-syllable-clapper.ts` |
+| 3 | `phoneme-explorer` | `primitives/visual-primitives/literacy/PhonemeExplorer.tsx` | `service/literacy/generate-phoneme-explorer.ts` |
+| 4 | `sound-swap` | `primitives/visual-primitives/literacy/SoundSwap.tsx` | `service/literacy/generate-sound-swap.ts` |
+| 5 | `letter-spotter` | `primitives/visual-primitives/literacy/LetterSpotter.tsx` | `service/literacy/generate-letter-spotter.ts` |
+| 6 | `letter-sound-link` | `primitives/visual-primitives/literacy/LetterSoundLink.tsx` | `service/literacy/generate-letter-sound-link.ts` |
+| 7 | `cvc-speller` | `primitives/visual-primitives/literacy/CVCSpeller.tsx` | `service/literacy/generate-cvc-speller.ts` |
+| 8 | `word-workout` | `primitives/visual-primitives/literacy/WordWorkout.tsx` | `service/literacy/generate-word-workout.ts` |
 
 ### New Generator Files
 
@@ -1221,8 +1221,8 @@ tutoring: {
 | `evaluation/index.ts` | Export new metrics types |
 | `service/manifest/catalog/literacy.ts` | Add 8 catalog entries **with tutoring scaffolds** |
 | `service/registry/generators/literacyGenerators.ts` | Register 9 generators (8 new + letter-tracing) |
-| `service/literacy/gemini-phonics-blender.ts` | Add `vowelFocus` parameter |
-| `service/literacy/gemini-decodable-reader.ts` | Add `vowelFocus` parameter |
+| `service/literacy/generate-phonics-blender.ts` | Add `vowelFocus` parameter |
+| `service/literacy/generate-decodable-reader.ts` | Add `vowelFocus` parameter |
 
 **Total: 17 new files + 8 existing file modifications.**
 

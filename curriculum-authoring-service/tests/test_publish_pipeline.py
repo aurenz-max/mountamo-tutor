@@ -3,7 +3,7 @@ Publish pipeline: draft -> curriculum_published, run for real against an in-memo
 
 Every collaborator that matters runs as production code: get_draft/save_draft,
 publish(), the lineage diff and coverage check, and CurriculumFirestore.deploy_curriculum
-(which writes to the grade named INSIDE the doc). Only Firestore and Gemini are faked.
+(which writes to the grade named INSIDE the doc). Only Firestore and the model are faked.
 
 Each test pins a failure seen on 2026-10-08 or a rule publish must keep:
   - a draft labelled with another grade overwrote published K Social Studies with
@@ -11,7 +11,7 @@ Each test pins a failure seen on 2026-10-08 or a rule publish must keep:
   - publish writes only to its own grade and only accepted units;
   - a removed subskill without lineage blocks publish; an unchanged republish writes
     no lineage;
-  - parent summaries are filled on publish, and a Gemini failure never blocks it;
+  - parent summaries are filled on publish, and an AI failure never blocks it;
   - the backfill never treats an empty draft as identical to a published subject.
 
 Run:
@@ -227,9 +227,9 @@ def test_publish_fills_parent_summaries_into_draft_and_index(fs):
     assert draft["curriculum"][0]["skills"][0]["subskills"][1]["parent_summary"] == "Plain: Do B"
 
 
-def test_a_gemini_failure_never_blocks_publish(fs, monkeypatch):
+def test_a_ai_failure_never_blocks_publish(fs, monkeypatch):
     async def broken(items):
-        return {}  # what _summarize returns when the Gemini call fails
+        return {}  # what _summarize returns when the AI call fails
 
     monkeypatch.setattr(summaries_module, "_summarize", broken)
     svc = DraftCurriculumService()

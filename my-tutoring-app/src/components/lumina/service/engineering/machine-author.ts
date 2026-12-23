@@ -12,8 +12,8 @@
  * machine still wrong after that is replaced by the atlas's own words for a machine that fits the lesson, so a
  * lesson never breaks. Code owns every number (`buildItem`); the agent writes no size, stroke or answer.
  */
-import { Type, type Schema } from "@google/genai";
-import { ai } from "../geminiClient";
+import { Type, type Schema } from "../aiProvider/aiTypes";
+import { ai } from "../aiClient";
 import {
   CHAIN_KINDS, KIND_NAMES, MOTION, assemblyErrors, isConverter, type ChainKind, type ItemWords, type Rng,
 } from "../../primitives/visual-primitives/engineering/machineModel";
@@ -21,7 +21,7 @@ import {
   ATLAS_IDS, MACHINE_ATLAS, atlasMachine, atlasWords, fidelityErrors, type AtlasMachine,
 } from "../../primitives/visual-primitives/engineering/machineAtlas";
 
-export const AUTHOR_MODEL = "gemini-flash-latest";
+export const AUTHOR_MODEL = "smart";
 
 /** What the agent returns for one machine. */
 export interface AuthoredMachine {

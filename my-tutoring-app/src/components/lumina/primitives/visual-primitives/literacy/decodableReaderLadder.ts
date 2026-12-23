@@ -5,7 +5,7 @@
  *
  * WHY THIS SHAPE (2026-10-14). Before, `config.difficulty` changed nothing: every passage at a grade had the same
  * 3-8 word window, sentence count and pattern list. Connected-text difficulty is structural (sentence length,
- * story length, decoding load), so the tier moves those, and Gemini writes the story inside them. Code counts the
+ * story length, decoding load), so the tier moves those, and the model writes the story inside them. Code counts the
  * words of every sentence; nothing here trusts the model's own phonics tags.
  *
  * The ladder runs K-5. Above grade 2 the passage is no longer phonics-controlled: it is grade-level connected

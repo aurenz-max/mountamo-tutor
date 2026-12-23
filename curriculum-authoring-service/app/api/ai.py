@@ -16,7 +16,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 from app.services.genai_client import ai_client
-from google.genai import types as genai_types
+from app.services import ai_types as genai_types
 
 from app.core.config import settings
 from app.core.security import require_designer
@@ -46,7 +46,7 @@ from app.models.authoring import (
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-LLM_MODEL = "gemini-3.1-flash-lite-preview"
+LLM_MODEL = "fast"
 
 
 # ------------------------------------------------------------------ #
@@ -81,7 +81,7 @@ class PrimitiveSuggestionResponse(BaseModel):
 
 @router.post("/ai/suggest-primitives", response_model=PrimitiveSuggestionResponse)
 async def suggest_primitives(body: PrimitiveSuggestionRequest):
-    """Recommend primitives and eval modes for a subskill using Gemini.
+    """Recommend primitives and eval modes for a subskill using the model.
 
     The frontend sends the available catalog (with eval modes) so the LLM
     can reason about the best visual + eval-mode pairing for the subskill.
@@ -193,7 +193,7 @@ async def generate_skill(
     body: AuthoringGenerateSkillRequest,
     request: Request,
 ):
-    """Generate a skill with subskills using the Gemini authoring pipeline.
+    """Generate a skill with subskills using the AI authoring pipeline.
 
     Uses the same rich schema, primitive catalog, and description format
     as author-unit. The generated skill is appended to the specified unit
@@ -233,7 +233,7 @@ async def suggest_edges(
     """Generate scoped edge suggestions for a narrow set of skills/subskills.
 
     Lightweight alternative to the bulk suggestion pipeline — runs 1-2
-    Gemini calls against the author-defined scope in < 5 seconds.
+    AI calls against the author-defined scope in < 5 seconds.
     """
     service = _get_scoped_service(request)
     try:

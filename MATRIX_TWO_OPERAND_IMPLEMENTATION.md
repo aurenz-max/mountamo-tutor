@@ -15,7 +15,7 @@ Currently, the MatrixDisplay component only shows a single matrix. For binary op
 #### 1.1 Update TypeScript Interfaces
 
 **File:** `my-tutoring-app/src/components/lumina/primitives/visual-primitives/math/MatrixDisplay.tsx`
-**File:** `my-tutoring-app/src/components/lumina/service/math/gemini-matrix.ts`
+**File:** `my-tutoring-app/src/components/lumina/service/math/generate-matrix.ts`
 
 ```typescript
 export interface MatrixDisplayData {
@@ -155,7 +155,7 @@ Add this code after the "Main Matrix Display" section (around line 425):
 
 #### 1.3 Update Gemini Prompt
 
-**File:** `my-tutoring-app/src/components/lumina/service/math/gemini-matrix.ts`
+**File:** `my-tutoring-app/src/components/lumina/service/math/generate-matrix.ts`
 
 Update the schema to include `secondMatrix`:
 
@@ -278,7 +278,7 @@ For **MULTIPLICATION** (${config?.operation === 'multiply' ? 'SELECTED' : ''}):
 
 #### 1.4 Update Gemini Response Validation
 
-**File:** `my-tutoring-app/src/components/lumina/service/math/gemini-matrix.ts`
+**File:** `my-tutoring-app/src/components/lumina/service/math/generate-matrix.ts`
 
 After the existing validation, add:
 

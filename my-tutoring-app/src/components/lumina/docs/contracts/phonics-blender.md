@@ -1,7 +1,7 @@
 # Contract: phonics-blender
 
 - **Derived:** 2026-07-15 · evidence window: curriculum-fit probe 2026-07-15 (live Firestore + Gemini embeddings) + reader-fit PRE 2026-07-15 + grade-fidelity close-out 2026-07-15 + EVAL_TRACKER (RF-1/RF-2, PB2-1..4, SP-7) + K census tally (`qa/reader-fit/BACKLOG.md`) + git to 2026-03.
-- **Component:** `primitives/visual-primitives/literacy/PhonicsBlender.tsx` · **Generator:** `service/literacy/gemini-phonics-blender.ts` · **Catalog:** `service/manifest/catalog/literacy.ts:117`
+- **Component:** `primitives/visual-primitives/literacy/PhonicsBlender.tsx` · **Generator:** `service/literacy/generate-phonics-blender.ts` · **Catalog:** `service/manifest/catalog/literacy.ts:117`
 - **Status:** ACTIVE (no open conflicts; 2 resolved on record; 4 gap requirements OPEN; 2 catalog divergences flagged; 1 queued live-probe follow-up — see R2).
 - **jsdom band tests:** `.../literacy/__tests__/PhonicsBlender.reader-fit.test.tsx` (7/7 as of 2026-07-15).
 
@@ -71,26 +71,26 @@ C3 there) are the same two conflicts, resolved the same two ways (band gate + sc
 ### R5 — grade ladder tracks the canonical grade (K is not the default) · OBSERVED (probe-confirmed, committed 7cb5e5f)
 - **Property:** the pattern ladder reads the canonical curriculum grade `ctx.grade` via `clampGradeToK2` — Grade K → `cvc`, Grade 1 → `blend` (default), Grade 2 → `r-controlled`; grade > 2 clamps to `'2'` (a K-2 primitive tops out by design — grade-above is WRONG-PRIMITIVE, not a taller rung). Grades 1–2 must **NOT** be served pinned-K CVC content. This was a real dead lever before `7cb5e5f`: the generator read the PROSE band (`ctx.gradeContext`, "kindergarten students…") and matched it against `['K','1','2']`, which never equaled a grade key, so every objective fell to the `'K'` fallback — and it destructured `objectiveGrade` then immediately `void`ed it.
 - **Demanded by:** grade-fidelity sweep (`7cb5e5f`); Grade 1 and Grade 2 reader consumers.
-- **Evidence:** generator `clampGradeToK2(ctx.grade, …)` (`gemini-phonics-blender.ts:228–232`); grade-fidelity close-out Task 4 (before: `grade 1 → cvc/K`; after: `grade 1 → blend/1`, `grade 2 → r-controlled/2`).
+- **Evidence:** generator `clampGradeToK2(ctx.grade, …)` (`generate-phonics-blender.ts:228–232`); grade-fidelity close-out Task 4 (before: `grade 1 → cvc/K`; after: `grade 1 → blend/1`, `grade 2 → r-controlled/2`).
 - **Probe:** grade-discrimination draw via `eval-test?...&grade=K|1|2` with NO pinned mode → K emits `cvc`/K, 1 emits `blend`/1, 2 emits `r-controlled`/2 (the close-out's confirmation line). tsc is never this probe.
 
 ### R6 — phoneme letters concatenate exactly to the target word · OBSERVED
 - **Property:** every word's `phonemes[]` is in blending order and the concatenation of all `letters` fields (no separator) exactly spells `targetWord`; every sound gets its own phoneme entry (no skipped sounds — "nine" = 4 phonemes, not 2). This is not cosmetic: the build mechanic IS "arrange the tiles to spell the word," so a broken concatenation makes the challenge unsolvable or mis-keyed.
 - **Demanded by:** every eval mode (the interaction depends on it); content-contract consumer (PB2-2, SP-7).
-- **Evidence:** generator CRITICAL PHONEME RULES (`gemini-phonics-blender.ts:276–292`); EVAL_TRACKER PB2-2, SP-7; jsdom fixture (letters `c`+`a`+`t` = `cat`).
+- **Evidence:** generator CRITICAL PHONEME RULES (`generate-phonics-blender.ts:276–292`); EVAL_TRACKER PB2-2, SP-7; jsdom fixture (letters `c`+`a`+`t` = `cat`).
 - **Probe:** oracle-style — for every generated word, `word.phonemes.map(p => p.letters).join('') === word.targetWord`. eval-test `cvc` @ K passes today (5 CVC words, letters concatenate).
-- **⚠ Note:** SP-7's status line claims phonics-blender cvce has *post-generation validation*, but the current generator enforces the concatenation rule via **prompt only** (no code-level validator in `gemini-phonics-blender.ts`). Treat R6/R7 as prompt-enforced; the probe is the oracle check above, not a code path. A code-level validator is a candidate hardening (not a demand — no consumer has reported a failure since the 2026-03 prompt fix).
+- **⚠ Note:** SP-7's status line claims phonics-blender cvce has *post-generation validation*, but the current generator enforces the concatenation rule via **prompt only** (no code-level validator in `generate-phonics-blender.ts`). Treat R6/R7 as prompt-enforced; the probe is the oracle check above, not a code path. A code-level validator is a candidate hardening (not a demand — no consumer has reported a failure since the 2026-03 prompt fix).
 
 ### R7 — silent-e is its own phoneme; irregular words excluded (cvce) · OBSERVED
 - **Property:** in `cvce` words the silent-e is its **own** phoneme (sound `"//"`, letters `"e"`) and the vowel before it uses its long sound; **never** underscore notation (`a_e`, `i_e`) in the `letters` field; irregular words that don't follow the pattern are excluded (one, done, gone, come, some, love, have, give, live).
 - **Demanded by:** `cvce_blend` mode consumer (Grade 1); content-contract (PB2-1, PB2-3).
-- **Evidence:** generator guidelines + rules (`gemini-phonics-blender.ts:198–201,285–290`), CHALLENGE_TYPE_DOCS.cvce (`:27–36`), schema `letters` description (`:113–116`); EVAL_TRACKER PB2-1, PB2-3.
+- **Evidence:** generator guidelines + rules (`generate-phonics-blender.ts:198–201,285–290`), CHALLENGE_TYPE_DOCS.cvce (`:27–36`), schema `letters` description (`:113–116`); EVAL_TRACKER PB2-1, PB2-3.
 - **Probe:** pin `cvce_blend` → each cvce word carries a silent-e phoneme with `letters:'e'` and `sound:'//'`; no `letters` field contains `_`; no word is in the irregular-exclusion list.
 
 ### R8 — one emoji per word (the visual anchor) · OBSERVED
 - **Property:** every word carries exactly one emoji as the picture anchor for young/pre-readers; it is schema-`required`. At K this is load-bearing (the word emoji is the picture surface the reader-fit audit relies on when text is hidden).
 - **Demanded by:** K PRE band (picture stimulus); schema contract.
-- **Evidence:** schema `emoji` required (`gemini-phonics-blender.ts:122–125,131`); prompt emoji rules (`:269–273`); reader-fit Audit A (word emoji COVERED — "emoji is schema-REQUIRED"); jsdom "the word emoji still shows".
+- **Evidence:** schema `emoji` required (`generate-phonics-blender.ts:122–125,131`); prompt emoji rules (`:269–273`); reader-fit Audit A (word emoji COVERED — "emoji is schema-REQUIRED"); jsdom "the word emoji still shows".
 - **Probe:** every generated word has a non-empty single-emoji `emoji`; jsdom renders `🐱` at K.
 
 ### R9 — mode purity under a pinned targetEvalMode · OBSERVED
@@ -178,7 +178,7 @@ core blend identity is served; the gaps are the adjacent tasks the neighborhood 
 
 ## Catalog projection
 
-Curator prompt sees `id`/`description`/`constraints` only (`gemini-manifest.ts` catalogContext).
+Curator prompt sees `id`/`description`/`constraints` only (`generate-manifest.ts` catalogContext).
 **These are proposals — NOT applied in this derive-only run** (phonics-blender catalog is out of
 scope per the handoff; only the sorting-station rider was authorized). Queue the apply behind a
 `--check` run.

@@ -8,9 +8,9 @@ import {
   removeAtom, simplerAskFor, type MoleculeBuild,
 } from './moleculeBuild';
 import { moleculeConstructorOracle, searchMolecules } from '../../../service/qa/oracles/molecule-constructor';
-import { makeMoleculeChallenges, pickMakeAsks } from '../../../service/chemistry/gemini-molecule-constructor';
+import { makeMoleculeChallenges, pickMakeAsks } from '../../../service/chemistry/generate-molecule-constructor';
 import { describeBuild, moleculeHarnessInputs, specForAtoms } from './moleculeConstructorWorkspace';
-import { keepWatchLine } from '../../../service/build-layer/gemini-build-watch';
+import { keepWatchLine } from '../../../service/build-layer/generate-build-watch';
 
 const DOUBLE = { doubleBonds: 1 };
 

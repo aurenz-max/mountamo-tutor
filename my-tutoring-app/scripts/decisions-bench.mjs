@@ -1,18 +1,19 @@
 #!/usr/bin/env node
 /**
- * Jev (TypeSafe System One) vs Gemini Decisions (`gemini-decision-1`) on the JEV observation kinds, with the
+ * Jev (TypeSafe System One) vs OpenAI (`gpt-6-luna`) on the JEV observation kinds, with the
  * kinds' own questions, decisions and labelled case sets: item_score, learner_intent (every domain), and
  * assignment_outcome (the dialogue observer, the one kind with a runtime consumer). Runs in-process through
  * vite's module runner; no dev server.
  *
- *   node scripts/decisions-bench.mjs [--runs 2] [--models jev-latest,gemini-decision-1] [--kinds item,intent,dialogue] [out.json]
+ *   node scripts/decisions-bench.mjs [--runs 2] [--models jev-latest,gpt-6-luna] [--kinds item,intent,dialogue] [out.json]
  *
  * spoken_miss has its own generator of cases; run it per model with
- *   LUMINA_SYSTEM_ONE_MODEL=gemini-decision-1 node scripts/spoken-miss-probe.mjs
+ *   LUMINA_SYSTEM_ONE_MODEL=gpt-6-luna node scripts/spoken-miss-probe.mjs
  *
  * Per kind and model: pass rate, the safety count each probe treats as must-be-zero (false credit, false
  * help/stop request, false advance), run-to-run flips, latency, and for item_score the Brier score.
  */
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -23,13 +24,13 @@ import { DIALOGUE_CASES, dialogueRequest } from './cases/dialogue-cases.mjs';
 const ROOT = process.cwd();
 if (!existsSync(join(ROOT, 'node_modules', 'vite'))) { console.error('run from my-tutoring-app'); process.exit(1); }
 for (const line of readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/)) {
-  const m = line.match(/^(TYPESAFE_[A-Z_]+|GEMINI_API_KEY)=(.*)$/);
+  const m = line.match(/^(TYPESAFE_[A-Z_]+|OPENAI_API_KEY)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
 const argv = process.argv.slice(2);
 const opt = (name, dflt) => argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : dflt;
 const RUNS = Number(opt('runs', '2'));
-const MODELS = opt('models', 'jev-latest,gemini-decision-1').split(',');
+const MODELS = opt('models', 'jev-latest,gpt-6-luna').split(',');
 const KINDS = opt('kinds', 'item,intent,dialogue').split(',');
 const OUT = argv.find(a => a.endsWith('.json')) || `qa/typesafe/decisions-bench-${new Date().toISOString().slice(0, 10)}.json`;
 

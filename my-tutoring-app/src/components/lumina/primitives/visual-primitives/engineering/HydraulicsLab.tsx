@@ -160,7 +160,7 @@ const DEFAULT_ZONE_DESCS: Record<string, ZoneDescription> = {
 // Missions — code-owned engineering puzzles (numbers = correctness).
 //
 // Each mission hands the student a real machine job with constraints. The
-// physics engine judges success (the load actually lifts). Gemini may theme
+// physics engine judges success (the load actually lifts). The model may theme
 // the *words* around this skeleton, but the numbers live in code so every
 // mission is guaranteed solvable within the slider ranges.
 //

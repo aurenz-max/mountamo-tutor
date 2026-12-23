@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { UNIVERSAL_CATALOG } from './catalog';
-import { catalogForGradeLevel } from './gemini-manifest';
+import { catalogForGradeLevel } from './generate-manifest';
 import { isPreschoolLesson } from '../core/agent-canvas/canvasCandidates';
 
 const ids = (c: ReadonlyArray<{ id: string }>) => new Set(c.map(x => x.id));

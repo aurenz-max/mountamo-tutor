@@ -13,7 +13,7 @@ description: >-
 
 # Curriculum to Lumina audit
 
-> **Paid Gemini runs are the user's.** The snapshot, the records, the routing and both lists call no model. A
+> **Paid AI runs are the user's.** The snapshot, the records, the routing and both lists call no model. A
 > generation through `/api/lumina/eval-test` is metered against the daily cap: report the spend.
 
 ## What this is (USER 2026-11-10)

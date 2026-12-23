@@ -300,7 +300,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="relative p-4 border-t border-slate-700/50 text-xs text-slate-500 text-center">
         <span className="flex items-center justify-center gap-2">
           <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-          Powered by Gemini AI
+          Powered by AI
         </span>
       </div>
 

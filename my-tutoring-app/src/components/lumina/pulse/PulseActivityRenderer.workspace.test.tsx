@@ -10,6 +10,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LiveRuntimeContext } from '../components/live-activity/runtime/LiveRuntimeContext';
 import { useJudgedScriptRunner } from '../hooks/useJudgedScriptRunner';
+import { setHelpOff } from '../utils/helpAvailability';
 import type { PulseItemSpec } from './types';
 
 const seam = vi.hoisted(() => ({ event: null as any, runtime: null as any, outcome: [] as any[], results: [] as any[],
@@ -295,4 +296,15 @@ it('keeps the surface inert while the tutor is disconnected, and a resume keeps 
   expect(seam.results).toHaveLength(1);
   expect(seam.results[0]).toMatchObject({ success: true, score: 100 });
   expect(seam.ai.connectLesson).toHaveBeenCalledTimes(1);
+});
+
+it('goes past an item nobody can check without sending a score, and still finishes the session', async () => {
+  setHelpOff({ tutor: true });
+  try {
+    seam.ai.isConnected = false;
+    const h = await mount([{ family: 'di-math-facts' }, { family: 'counting-board' }]);
+    await h.next('Next'); await h.next('Finish Session');
+    expect(seam.pulseSubmit).not.toHaveBeenCalled();
+    expect(h.complete).toHaveBeenCalledTimes(1);
+  } finally { setHelpOff({ tutor: false }); }
 });

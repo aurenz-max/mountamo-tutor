@@ -1,17 +1,18 @@
 // Real generation of parameter-explorer per mode, with the generator's logs, the adapter verdict and the keys.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
 for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean)) {
-  if (process.env.GEMINI_API_KEY || !existsSync(envFile)) continue;
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  if (process.env.OPENAI_API_KEY || !existsSync(envFile)) continue;
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const log = console.log;
 const logs = [];
-for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.GEMINI_API_KEY ?? '@@', '[REDACTED]'));
+for (const method of ['log', 'warn', 'error', 'info', 'debug']) console[method] = (...args) => logs.push(format(...args).replaceAll(process.env.OPENAI_API_KEY ?? '@@', '[REDACTED]'));
 const root = process.cwd();
 const server = await vite.createServer({ root, configFile: false, appType: 'custom',
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
@@ -23,7 +24,7 @@ const out = process.argv.find(a => a.startsWith('--out='))?.slice(6);
 const results = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   const { validateParameterExplorerData } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/parameterExplorer.boss.ts');
   const ws = await loader.import('/src/components/lumina/primitives/visual-primitives/math/parameterExplorerWorkspace.ts');
   for (const mode of modes) {

@@ -3076,7 +3076,7 @@ class CosmosDBService:
                 "planned_activities": plan_data.get("planned_activities", []),
                 "generated_at": plan_data.get("generated_at", timestamp),
                 "last_updated_at": timestamp,
-                "generation_model": plan_data.get("generation_model", "gemini-2.5-flash"),
+                "generation_model": plan_data.get("generation_model", "unknown"),
                 "parent_starred_activities": plan_data.get("parent_starred_activities", []),
                 "total_activities": plan_data.get("total_activities", len(plan_data.get("planned_activities", []))),
                 "completed_activities": plan_data.get("completed_activities", 0),

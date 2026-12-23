@@ -5,7 +5,7 @@
  *
  * This file owns only the lesson around the kit: the objective, grade, scope, remediation focus and tier plan.
  */
-import { isPreReaderAudience } from '../gemini-deep-dive';
+import { isPreReaderAudience } from '../generate-deep-dive';
 import { buildScopePromptSection } from '../../scopeContext';
 import type { GenerationContext } from '../../generation/generationContext';
 import { evidencePrompt, readEvidence, splitEvidenceIntent, type EvidenceSpec } from '../../agent-kit/evidence';

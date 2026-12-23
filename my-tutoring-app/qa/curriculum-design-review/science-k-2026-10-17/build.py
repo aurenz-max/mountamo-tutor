@@ -32,7 +32,7 @@ PROBES = {
     ('SCI003-01-G', 'bar-model', 'say_what_it_shows'): ('partial',
         '2 of 4 graphs are weather (sunny, rainy, windy days); the other two are toys and playground equipment from the code-owned K settings. Every graph is labelled "Our survey", with no place or time.'),
     ('SCI003-01-G', 'bar-model', 'compare_two_graphs'): ('unfit',
-        'No weather at all: toys, snacks, playground, vegetables. Every pair is labelled Morning vs Afternoon, which is hardcoded (gemini-bar-model.ts:1743-1750), so the mode cannot compare two places or two months.'),
+        'No weather at all: toys, snacks, playground, vegetables. Every pair is labelled Morning vs Afternoon, which is hardcoded (generate-bar-model.ts:1743-1750), so the mode cannot compare two places or two months.'),
     ('SCI001-03-G', 'how-it-works', 'guided'): ('partial',
         'Three picture steps: put a white and a black paper in the sun, wait, feel which got hotter. The questions ask which step a sentence describes. The result (the black paper gets warmer) is never shown or asked. The eval-test "fail" is the tester checking the item mode field; the items are identify items.'),
     ('SCI001-03-G', 'knowledge-check', 'recall'): ('usable',
@@ -250,7 +250,7 @@ LESSONS = [
 
 ISSUES = [
   ('PPA-G1', 'push-pull-arena', 'all', 'MEDIUM', 'K served the grade 1 config',
-   'The generator reads the grade from prose (`ctx.gradeContext.match(/grade\\s*(\\d|K)/i)`, gemini-push-pull-arena.ts:396, 410). The K prose ("kindergarten students (ages 5-6)...") has no "grade", so K falls to the "1" default. generationContext.ts:68 says never parse the grade from gradeContext; read ctx.grade. Source-confirmed, not probed.', 'GENERATOR'),
+   'The generator reads the grade from prose (`ctx.gradeContext.match(/grade\\s*(\\d|K)/i)`, generate-push-pull-arena.ts:396, 410). The K prose ("kindergarten students (ages 5-6)...") has no "grade", so K falls to the "1" default. generationContext.ts:68 says never parse the grade from gradeContext; read ctx.grade. Source-confirmed, not probed.', 'GENERATOR'),
   ('RL-C1', 'ramp-lab', 'compare_conditions', 'MEDIUM', 'Confounded pair',
    'K probe 2026-10-17: "Wheel or Box?" says only the load changes, but the box has frictionLevel medium and the wheel low (rampChallenges.ts:200-212), so two things change in a lesson about fair tests. Also: briefs are adult text and setup labels ("Gentle ramp", "Smooth surface") name the variable.', 'CONTENT (code pool)'),
   ('RXL-K1', 'reaction-lab', 'observe', 'MEDIUM', 'Typed open item at K',

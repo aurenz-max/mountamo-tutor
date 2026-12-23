@@ -3,15 +3,16 @@
 // --out <dir> as <label>.json plus a compact summary.txt, to judge whether the tiers differ by subject.
 //
 //   node scripts/difficulty-lab/kc-subject-tier-probe.mjs --run --out qa/difficulty-demo/<date>/kc-subjects [--only math] [--count 4]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { format } from 'node:util';
 import * as vite from 'vite';
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
 process.env.LUMINA_FIT_GATE = 'off';
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : dflt; };
@@ -60,7 +61,7 @@ const server = await vite.createServer({
 const summary = [];
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateComponentContent } = await loader.import('/src/components/lumina/service/geminiService.ts');
+  const { generateComponentContent } = await loader.import('/src/components/lumina/service/lessonService.ts');
   const { checkTierShape } = await loader.import('/src/components/lumina/service/knowledge-check/knowledgeCheckTier.ts');
   const gradeBand = (g) => (g === 'K' ? 'kindergarten' : 'elementary');
   await Promise.all(ROWS.map(async ([subject, grade, objective]) => {

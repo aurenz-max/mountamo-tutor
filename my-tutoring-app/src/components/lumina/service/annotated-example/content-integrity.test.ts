@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
 import { generateVerifiedStep } from './content-review';
 import { reviewPredictions, directPredictionDisclosure, predictionExposure } from './prediction-review';
 import { consolidateRepeatedAlgebra } from './step-ownership';

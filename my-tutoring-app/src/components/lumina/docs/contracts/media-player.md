@@ -1,7 +1,7 @@
 # Contract: media-player
 
 - **Derived:** 2026-07-16 · evidence window: fresh 9-lesson census 2026-07-16 (`qa/topic-traces/media-player-census-2026-07-16.md`) + K census 2026-07-14 + curriculum-fit probe 2026-07-16 (LANGUAGE_ARTS K/1/2) + authored social_studies map + Firestore `item_calibration` + EVAL_TRACKER (MP-1..3, SP-13) + eval report 2026-04-02 + tutor sweep 2026-07-08 + git to 2026-03.
-- **Component:** `primitives/MediaPlayer.tsx` · **Generator:** `service/media-player/gemini-media-player.ts` (registered context-native, `service/registry/generators/mediaGenerators.ts:22`) · **Catalog:** `service/manifest/catalog/media.ts:10` · **Types:** `types.ts:1086–1120`
+- **Component:** `primitives/MediaPlayer.tsx` · **Generator:** `service/media-player/generate-media-player.ts` (registered context-native, `service/registry/generators/mediaGenerators.ts:22`) · **Catalog:** `service/manifest/catalog/media.ts:10` · **Types:** `types.ts:1086–1120`
 - **Status:** ACTIVE — C1 RESOLVED 2026-07-16 via fork rungs 1+2 (eval-mode split `listen_and_look`/`listen_for_details`/`story_analysis` + `isPreReaderGrade(data.gradeLevel)` presentation gate). EMERGING/ESTABLISHED polish continues in the media-player-reimagining workstream (B2/B3); edits there still read this contract first.
 
 Derived as Step 1 of the #9a reimagining — this contract is the "what must survive" ledger
@@ -27,7 +27,7 @@ catalog written before the K–2 band system existed.
 ### R1 — multi-segment narrated walkthrough with a per-segment comprehension gate · OBSERVED
 - **Property:** the lesson is N sequential segments (`config.segmentCount`, default 4; curator intents typically ask for 3), each carrying `title` (3–5 words), `script` (2–3 spoken-style sentences), `imagePrompt`, and an MCQ `knowledgeCheck` (`question`, 2–4 `options`, `correctOptionIndex`, optional `explanation`). The student must answer the current segment's check correctly — or exhaust 3 attempts — before the next segment unlocks (`handleNext` gate, `MediaPlayer.tsx:207–228`). This progressive listen→check→unlock loop IS the primitive's identity; both authored G1 homes describe exactly it.
 - **Demanded by:** G1 social_studies listening consumers; K explainer consumer; curator (its intents are written segment-by-segment against this shape).
-- **Evidence:** schema `gemini-media-player.ts:55–99`; component gate + phase machine (`SegmentPhase`, `MediaPlayer.tsx:42`); SS001-05-c/SS004-05-c constraints; census intents 07-16.
+- **Evidence:** schema `generate-media-player.ts:55–99`; component gate + phase machine (`SegmentPhase`, `MediaPlayer.tsx:42`); SS001-05-c/SS004-05-c constraints; census intents 07-16.
 - **Probe:** replay a census body → `segments.length === segmentCount`, every segment has a `knowledgeCheck` with `correctOptionIndex` in range; driven flow: Next stays disabled until the current KC is answered.
 
 ### R2 — narration is the Gemini Live tutor, triggered by tagged sendText beats · OBSERVED
@@ -39,7 +39,7 @@ catalog written before the K–2 band system existed.
 ### R3 — checks are answerable from that segment's narration alone · OBSERVED (prompt-enforced)
 - **Property:** each `knowledgeCheck` tests the KEY concept of ITS segment and is answerable ONLY from that segment's script — a student who only listened can answer. Distractors plausible, not trivial-recall.
 - **Demanded by:** G1 listening consumers ("check-for-understanding questions" about what was heard); pedagogy.
-- **Evidence:** generator KNOWLEDGE CHECK REQUIREMENTS block (`gemini-media-player.ts:110–117`).
+- **Evidence:** generator KNOWLEDGE CHECK REQUIREMENTS block (`generate-media-player.ts:110–117`).
 - **Probe:** eval-test-style judge on a draw: for each segment, the correct option is derivable from `script` alone (no outside knowledge), distractors are wrong-on-reflection. Prompt-enforced only — no code validator; treat like phonics-blender R6.
 
 ### R4 — no answer leak before evaluation · OBSERVED
@@ -63,18 +63,18 @@ catalog written before the K–2 band system existed.
 ### R7 — visuals are on-demand, never upfront · OBSERVED
 - **Property:** the generator ships `imagePrompt` + `imageUrl: null` for every segment; images are generated only when the student clicks "Generate Visual" (`/api/lumina` action `generateMediaImage`, 16:9, `imageResolution` config default 1K) — the MachineProfile pattern, deliberately avoiding slow/expensive upfront generation for segments never reached. Failure is non-fatal (error state + retry).
 - **Demanded by:** platform cost/latency; the visual channel for the K/G1 consumers.
-- **Evidence:** generator doc-comment + `generateMediaImage` export (`gemini-media-player.ts:150–189, 191–220`); component `handleGenerateImage` (`MediaPlayer.tsx:432–467`).
+- **Evidence:** generator doc-comment + `generateMediaImage` export (`generate-media-player.ts:150–189, 191–220`); component `handleGenerateImage` (`MediaPlayer.tsx:432–467`).
 - **Probe:** generator draw → all `imageUrl === null`, non-empty `imagePrompt`; runtime click → image renders or error+retry.
 
 ### R8 — grade-banded script language · INFERRED (fragile mechanism — verify by probe when challenged)
 - **Property:** scripts/questions adapt to the audience band ("kindergarten students (ages 5-6)…" vs older). Mechanism today: `inferGradeLevel(ctx.gradeContext)` string-matches the PROSE band line, then `getGradeLevelContext` writes the audience sentence. This resolves K correctly when the prose names kindergarten, but grades 1–5 all collapse to generic "elementary" (the prose says "elementary students (grades 1-5)"), and **no `gradeLevel` is stamped into the data** — the component cannot band-gate anything. Same dead-lever class `clampGradeToK2`/`normalizeObjectiveGrade` fixed elsewhere ([[grade-fidelity-dead-band]]); BACKLOG #9a already orders the move to `ctx.grade` + a `gradeLevel` stamp.
 - **Demanded by:** K + G1 consumers (age-appropriate oral language).
-- **Evidence:** `gemini-media-player.ts:6–19, 29–43, 207`; BACKLOG #9a "Preserved from the old plan".
+- **Evidence:** `generate-media-player.ts:6–19, 29–43, 207`; BACKLOG #9a "Preserved from the old plan".
 - **Probe:** trace/generator draw at K vs G2 with realistic `gradeContext` → K script is simpler; today expect NO discrimination between 1 and 2 (that's the recorded shortfall, not a pass).
 
 ## Standing defects (consumer demands currently violated — carried from EVAL_TRACKER, still live in code)
 
-- **MP-1 (CRITICAL, GENERATOR):** `title: \`Interactive Lesson: ${topic}\`` (`gemini-media-player.ts:223`) echoes the full curator intent — census 07-16 intents are multi-sentence, so the intro renders a paragraph at 3xl. Also observed verbatim in the 07-14 community-helpers trace.
+- **MP-1 (CRITICAL, GENERATOR):** `title: \`Interactive Lesson: ${topic}\`` (`generate-media-player.ts:223`) echoes the full curator intent — census 07-16 intents are multi-sentence, so the intro renders a paragraph at 3xl. Also observed verbatim in the 07-14 community-helpers trace.
 - **MP-2 (HIGH, COMPONENT):** intro overlay (`MediaPlayer.tsx:520–591`) has no scroll — an oversized title pushes "Begin Lesson" below the fold.
 - **MP-3 (HIGH, CATALOG):** `supportsEvaluation: true` with **no `evalModes`** — SP-13 class (adaptive-session deadlock risk; invisible to the eval-mode resolver; one undifferentiated `default` β bucket). See G4.
 

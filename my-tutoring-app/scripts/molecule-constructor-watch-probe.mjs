@@ -3,6 +3,7 @@
 // svg, less its `data-aid` parts, is drawn to a PNG in headless Chromium (what `svgPicture` does in the app) and sent to
 // the real `watchBuild` (flash-lite). Pass --run; needs PLAYWRIGHT_CORE (a playwright-core install) and the cached
 // ms-playwright Chromium. Writes qa/open-build/molecule-constructor-2026-10-07/watcher-lines.json.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -11,11 +12,11 @@ import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/te
 
 if (!process.argv.includes('--run')) { console.log('Pass --run.'); process.exit(0); }
 for (const envFile of ['.env.local', process.env.LUMINA_ENV_FILE].filter(Boolean)) {
-  if (process.env.GEMINI_API_KEY || !existsSync(envFile)) continue;
-  const match = readFileSync(envFile, 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+  if (process.env.OPENAI_API_KEY || !existsSync(envFile)) continue;
+  const match = readFileSync(envFile, 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE);
 const CHROME = 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
 const BOARDS = JSON.parse(readFileSync(process.env.BOARDS, 'utf8'));
@@ -34,7 +35,7 @@ const NEVER_SAY = ['water', 'methane', 'ethane', 'ethene', 'ethylene', 'ethyne',
 const SCENE_NOTE = 'A dark board. The learner adds coloured circles marked with element letters and joins them with lines.';
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { watchBuild, keepWatchLine } = await loader.import('/src/components/lumina/service/build-layer/gemini-build-watch.ts');
+  const { watchBuild, keepWatchLine } = await loader.import('/src/components/lumina/service/build-layer/generate-build-watch.ts');
   const page = await browser.newPage();
   const lines = [];
   for (const [n, b] of BOARDS.entries()) {

@@ -1,9 +1,10 @@
-// Per-tier picks of equivalence-20 inside equation-builder balance-both-sides' scope (no Gemini).
+// Per-tier picks of equivalence-20 inside equation-builder balance-both-sides' scope (no the model).
 //   node scripts/difficulty-lab/eq-scope-table.mjs [maxNumber]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-process.env.GEMINI_API_KEY ??= 'unused-no-calls';
+process.env.OPENAI_API_KEY ??= 'unused-no-calls';
 const max = Number(process.argv[2] ?? 20);
 const root = process.cwd();
 const server = await vite.createServer({

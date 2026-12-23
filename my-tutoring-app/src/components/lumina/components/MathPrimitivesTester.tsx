@@ -1747,7 +1747,7 @@ const MathPrimitivesTesterInner: React.FC<MathPrimitivesTesterProps> = ({ onBack
 
           {/* Info */}
           <p className="text-xs text-slate-500 text-center">
-            Gemini will generate a {selectedOption.label.toLowerCase()} appropriate for {gradeLevel} level
+            The model will generate a {selectedOption.label.toLowerCase()} appropriate for {gradeLevel} level
             {selectedEvalMode && evalModes.length > 0 && (() => {
               const mode = evalModes.find(m => m.evalMode === selectedEvalMode);
               return mode ? (
@@ -1810,7 +1810,7 @@ const MathPrimitivesTesterInner: React.FC<MathPrimitivesTesterProps> = ({ onBack
             <div>
           <EvaluationResultsPanel />
 
-          {/* Generated Data (Gemini Output) */}
+          {/* Generated Data (the model Output) */}
           {generatedData != null && (() => {
             const d = generatedData as Record<string, unknown>;
             const title = typeof d.title === 'string' ? d.title : selectedOption.label;

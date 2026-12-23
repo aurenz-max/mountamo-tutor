@@ -85,12 +85,12 @@ const AudioProcessor: React.FC<AudioProcessorProps> = ({
       // Update state
       if (!isPlayingRef.current) {
         isPlayingRef.current = true;
-        setAudioState(prev => ({ ...prev, isGeminiSpeaking: true }));
+        setAudioState(prev => ({ ...prev, isAISpeaking: true }));
         onPlaybackStart();
         
         // Start a new utterance if needed
         if (!currentUtteranceRef.current) {
-          currentUtteranceRef.current = `gemini-${Date.now()}`;
+          currentUtteranceRef.current = `generate-${Date.now()}`;
         }
       }
       
@@ -114,7 +114,7 @@ const AudioProcessor: React.FC<AudioProcessorProps> = ({
           setTimeout(() => {
             if (currentT >= endTimeRef.current - 0.05) {
               isPlayingRef.current = false;
-              setAudioState(prev => ({ ...prev, isGeminiSpeaking: false }));
+              setAudioState(prev => ({ ...prev, isAISpeaking: false }));
               currentUtteranceRef.current = null;
               onPlaybackEnd();
             }
@@ -125,7 +125,7 @@ const AudioProcessor: React.FC<AudioProcessorProps> = ({
     } catch (error) {
       console.error('Error processing audio:', error);
       isPlayingRef.current = false;
-      setAudioState(prev => ({ ...prev, isGeminiSpeaking: false }));
+      setAudioState(prev => ({ ...prev, isAISpeaking: false }));
       onPlaybackEnd();
     }
   }, [onPlaybackStart, onPlaybackEnd, setAudioState]);

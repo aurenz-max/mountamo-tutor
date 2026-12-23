@@ -16,8 +16,8 @@
  * a 1:1 algebra plan that always works.
  */
 
-import { Type, Schema, ThinkingLevel } from '@google/genai';
-import { ai } from '../geminiClient';
+import { Type, Schema, ThinkingLevel } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import type { SolverBlock } from './blocks';
 import type { StepType, StepSpec, PlannerDebugPayload } from '../../primitives/annotated-example/types';
 import { REGISTERED_STEP_TYPES, formatCatalogForPrompt } from './registry';
@@ -27,7 +27,7 @@ import { REGISTERED_STEP_TYPES, formatCatalogForPrompt } from './registry';
 // Nested array of step objects. Each item is fully required so the model
 // can't ship a step with empty title/goal/seed. groundingBlockIndices is a
 // real INTEGER[] — no CSV parsing, no "empty string means injected" footgun.
-// gemini-flash-latest handles nested object schemas reliably; the prior
+// smart handles nested object schemas reliably; the prior
 // flat-fielded design was a flash-lite workaround we no longer need.
 
 const PLANNER_SCHEMA: Schema = {
@@ -217,7 +217,7 @@ export async function planSteps(input: PlannerInput): Promise<PlannerDebugPayloa
   console.log(`[Planner] Planning ${input.blocks.length} block(s) globally with thinking model...`);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: buildPlannerPrompt(input),
     config: {
       thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },

@@ -1,7 +1,7 @@
 # Contract: sound-swap
 
 - **Derived:** 2026-09-28 · evidence window: DI port (2026-08-09, purely verbal) + workspace rollout B2 + w1 payload 2026-09-24 + git
-- **Component:** `primitives/visual-primitives/literacy/SoundSwap.tsx` (workspace only) + boss `soundSwap.card.ts` / `soundSwap.boss.ts` + `soundSwapDomain.ts` (items, ask, key, misses, scene, gate) + `soundSwapLevers.ts` + `phonemeVoice.ts` · **Generator:** `service/literacy/gemini-sound-swap.ts` · **Catalog:** `service/manifest/catalog/literacy.ts:2173`
+- **Component:** `primitives/visual-primitives/literacy/SoundSwap.tsx` (workspace only) + boss `soundSwap.card.ts` / `soundSwap.boss.ts` + `soundSwapDomain.ts` (items, ask, key, misses, scene, gate) + `soundSwapLevers.ts` + `phonemeVoice.ts` · **Generator:** `service/literacy/generate-sound-swap.ts` · **Catalog:** `service/manifest/catalog/literacy.ts:2173`
 - **Status:** ACTIVE (no open conflicts)
 
 Static derivation for the sound-swap slice of handoff 22 L2.

@@ -73,20 +73,19 @@ Explore the curriculum hierarchy and author new content via the AI-powered autho
 **Key files:**
 | File | Purpose |
 |------|---------|
-| `curriculum-authoring-service/app/services/authoring_service.py` | `AuthoringService` — Gemini generation, lifecycle |
+| `curriculum-authoring-service/app/services/authoring_service.py` | `AuthoringService` — AI generation, lifecycle |
 | `curriculum-authoring-service/app/db/draft_curriculum_service.py` | `DraftCurriculumService` — status-aware CRUD on draft docs |
 | `curriculum-authoring-service/app/models/authoring.py` | Request/response models (`AuthorUnitRequest`, `UnitPreview`, etc.) |
 | `curriculum-authoring-service/app/api/ai.py` | API endpoints for authoring workflow |
 | `curriculum-authoring-service/docs/prds/GRADE_XX.md` | Per-grade PRDs with unit definitions and primitive mappings |
 
-**Gemini integration:** Uses `google.genai` client (same as `suggestion_engine.py`):
+**Model calls:** through `app/services/genai_client.py` (same as `suggestion_engine.py`), with the request shapes of `ai_types.py`:
 ```python
-from google import genai
-from google.genai import types
+from app.services import ai_types as types
+from app.services.genai_client import ai_client
 
-client = genai.Client(api_key=settings.GEMINI_API_KEY)
-response = client.models.generate_content(
-    model="gemini-3.1-flash-lite-preview",
+response = await ai_client().aio.models.generate_content(
+    model="fast",
     contents=prompt,
     config=types.GenerateContentConfig(
         response_mime_type="application/json",
@@ -97,7 +96,7 @@ response = client.models.generate_content(
 )
 ```
 
-**Response schema:** Defined as `UNIT_RESPONSE_SCHEMA` using `types.Schema(type=types.Type.OBJECT, ...)` with field-level descriptions. This enforces structured JSON output from Gemini. Every field needs a `description` that guides generation quality.
+**Response schema:** Defined as `UNIT_RESPONSE_SCHEMA` using `types.Schema(type=types.Type.OBJECT, ...)` with field-level descriptions. This enforces structured JSON output. Every field needs a `description` that guides generation quality.
 
 ---
 
@@ -123,7 +122,7 @@ Author curriculum units for a subject using the AI-powered authoring service.
 
 1. **PRD is the source of truth.** Read the grade PRD file (`curriculum-authoring-service/docs/prds/GRADE_XX.md`) first. It defines units, skill areas, target primitives, and subskill counts.
 
-2. **Be prescriptive with Gemini.** The `prd_context` field in the request must spell out EXACTLY which skills and subskills to generate. Vague instructions produce thin results. Specify:
+2. **Be prescriptive with the model.** The `prd_context` field in the request must spell out EXACTLY which skills and subskills to generate. Vague instructions produce thin results. Specify:
    - Exact skill IDs and their names (e.g., "LA001-01: Short Vowel CVC Decoding")
    - Exact subskill count per skill (e.g., "2 subskills")
    - Subskill letters and what each covers (e.g., "Subskill a: Blend phonemes to read CVC words")
@@ -186,7 +185,7 @@ Build a **prescriptive** request from the PRD's primitive mapping table. Example
 }
 ```
 
-**Key:** The `prd_context` must explicitly list every skill with its subskills, primitive targets, and subskill count. Do NOT rely on Gemini to infer structure from a generic table.
+**Key:** The `prd_context` must explicitly list every skill with its subskills, primitive targets, and subskill count. Do NOT rely on the model to infer structure from a generic table.
 
 ### Step 4: Review preview
 

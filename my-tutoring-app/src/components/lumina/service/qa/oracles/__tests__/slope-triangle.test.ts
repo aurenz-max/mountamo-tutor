@@ -3,7 +3,7 @@ import { parseLineEquation, slopeTriangleOracle } from '../slope-triangle';
 
 /**
  * Seeded-violation tests — every check class must be proven to fire. Fixtures
- * mirror the generator's real output shape (gemini-slope-triangle.ts builds all
+ * mirror the generator's real output shape (generate-slope-triangle.ts builds all
  * numbers in code; the LLM only writes the wrapper).
  */
 

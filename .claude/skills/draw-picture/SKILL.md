@@ -99,6 +99,15 @@ light once; `gen-display/spinSource.ts` draws them at each turn.
 - Things that face the child, not left, need `front: 0` (`qa/drawings/spins/robot.mjs`).
 - Keep a file under 340 KB zipped. More pieces mean a slower turn: the excavator (3,000 shapes) is the heaviest so far. No tablet has been tried.
 
+## Living scenes
+
+A place you move through, with a sun, weather and animals that live in it, is drawn live with WebGL 2 from the same models
+(`kit/mesh3d.mjs` keeps their bones, paint and shading). `node scripts/living-scene.mjs farm [ids...]` (from `my-tutoring-app`)
+turns the models listed in `qa/drawings/living/farm/assets.mjs` into `public/living-scenes/farm.meshes`; naming ids remakes only
+those. After fixing an animal that is in the farm, remake it there too. `engine.js` draws any scene, `farm.js` is the farm (its
+land, layout, animals' day and camera), and `farm.html` is its page: Lumina's dev tools, Living Farm. Walls and fences an animal must walk
+round go in `farm.js`'s grid (`shut`). Look at every change by day, at night and in rain.
+
 ## What to draw next
 
 `node scripts/drawing-words.mjs` (from `my-tutoring-app`) lists the preschool and kindergarten words with no drawing yet, most used first.

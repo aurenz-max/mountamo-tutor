@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('./geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from './geminiClient';
+vi.mock('./aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from './aiClient';
 import { resolveObjectiveRange } from './objectiveNumberWindow';
 
 const reply = (body: unknown) =>

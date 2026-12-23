@@ -68,7 +68,7 @@ Use this skill when:
 ┌─────────────────────────────────────────────────────────────┐
 │  lumina_tutor.py (GENERIC — NO PRIMITIVE-SPECIFIC CODE)      │
 │  interpolate_template(scaffold, primitive_data) →            │
-│  builds Gemini system prompt section                         │
+│  builds the model system prompt section                         │
 └─────────────────────────────────────────────────────────────┘
 ```
 

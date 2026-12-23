@@ -1,15 +1,16 @@
 // Real production generation for bar-model `make_graph` (open build), K and Grade 1, then the code checks over what came
 // back: live validation, the oracle, and a made graph that fits each ask passing the check while one that does not fails.
 // Writes qa/open-build/bar-model-2026-10-07/generated-<grade>.json. No student data, no Live session.
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as vite from 'vite';
 
-if (!process.env.GEMINI_API_KEY) {
-  const m = readFileSync('.env.local', 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (m) process.env.GEMINI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const m = readFileSync('.env.local', 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (m) process.env.OPENAI_API_KEY = m[1].trim().replace(/^["']|["']$/g, '');
 }
-if (!process.env.GEMINI_API_KEY) throw new Error('Missing Gemini key');
+if (!process.env.OPENAI_API_KEY) throw new Error('Missing AI key');
 const root = process.cwd();
 const out = resolve(root, 'qa/open-build/bar-model-2026-10-07');
 mkdirSync(out, { recursive: true });
@@ -20,7 +21,7 @@ const server = await vite.createServer({
 });
 try {
   const loader = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
-  const { generateBarModel } = await loader.import('/src/components/lumina/service/math/gemini-bar-model.ts');
+  const { generateBarModel } = await loader.import('/src/components/lumina/service/math/generate-bar-model.ts');
   const { validateBarModelData } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/barModel.boss.ts');
   const { barModelOracle } = await loader.import('/src/components/lumina/service/qa/oracles/bar-model.ts');
   const { makeGraphMiss } = await loader.import('/src/components/lumina/primitives/visual-primitives/math/barModelBuild.ts');

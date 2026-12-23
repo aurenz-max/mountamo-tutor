@@ -120,7 +120,7 @@ export function constrainChallengeTypeEnum(
 ### Reading Foundations (RF) — 10 primitives
 
 #### 1. LetterSpotter
-- **File:** `gemini-letter-spotter.ts`
+- **File:** `generate-letter-spotter.ts`
 - **Schema field:** `challenges.items.properties.mode` → `["name-it", "find-it", "match-it"]`
 - **Status:** DONE
 - **Backend:** Not registered (has no per-mode priors)
@@ -132,7 +132,7 @@ export function constrainChallengeTypeEnum(
 | `match_it` | 3.5 | 3 | `['match-it']` | Match upper/lowercase pairs |
 
 #### 2. LetterSoundLink
-- **File:** `gemini-letter-sound-link.ts`
+- **File:** `generate-letter-sound-link.ts`
 - **Schema field:** `challenges.items.properties.mode` → `["see-hear", "hear-see", "keyword-match"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -144,7 +144,7 @@ export function constrainChallengeTypeEnum(
 | `keyword_match` | 3.5 | 3 | `['keyword-match']` | Match letter-sound to keyword image |
 
 #### 3. PhonemeExplorer
-- **File:** `gemini-phoneme-explorer.ts`
+- **File:** `generate-phoneme-explorer.ts`
 - **Schema field:** `challenges.items.properties.mode` → `["isolate", "blend", "segment", "manipulate"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -157,7 +157,7 @@ export function constrainChallengeTypeEnum(
 | `manipulate` | 5.0 | 4 | `['manipulate']` | Add/delete/substitute phoneme |
 
 #### 4. PhonicsBlender
-- **File:** `gemini-phonics-blender.ts`
+- **File:** `generate-phonics-blender.ts`
 - **Schema field:** root `patternType` → `["cvc", "cvce", "blend", "digraph", "r-controlled", "diphthong"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -170,7 +170,7 @@ export function constrainChallengeTypeEnum(
 | `advanced` | 5.0 | 4 | `['r-controlled', 'diphthong']` | R-controlled vowels and diphthongs |
 
 #### 5. RhymeStudio
-- **File:** `gemini-rhyme-studio.ts`
+- **File:** `generate-rhyme-studio.ts`
 - **Schema field:** `challenges.items.properties.mode` → `["recognition", "identification", "production"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -182,7 +182,7 @@ export function constrainChallengeTypeEnum(
 | `production` | 5.0 | 4 | `['production']` | Generate a word that rhymes |
 
 #### 6. SoundSwap
-- **File:** `gemini-sound-swap.ts`
+- **File:** `generate-sound-swap.ts`
 - **Schema field:** `challenges.items.properties.operation` → `["addition", "deletion", "substitution"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -194,7 +194,7 @@ export function constrainChallengeTypeEnum(
 | `substitution` | 4.0 | 3 | `['substitution']` | Swap a phoneme to change the word |
 
 #### 7. SyllableClapper
-- **File:** `gemini-syllable-clapper.ts`
+- **File:** `generate-syllable-clapper.ts`
 - **Schema field:** `challenges.items.properties.challengeType` → `["easy", "medium", "hard"]`
 - **Status:** DONE (audit 2026-03-14: already fully wired with `CHALLENGE_TYPE_DOCS`, `resolveEvalModeConstraint()`, and `constrainChallengeTypeEnum()`)
 - **Backend:** `"syllable-clapper": {"default": PriorConfig(2.0)}` — needs per-mode update
@@ -206,7 +206,7 @@ export function constrainChallengeTypeEnum(
 | `compound` | 3.5 | 3 | `['hard']` | Multi-syllable words (3-4 syllables) |
 
 #### 8. CvcSpeller
-- **File:** `gemini-cvc-speller.ts`
+- **File:** `generate-cvc-speller.ts`
 - **Schema field:** `challenges.items.properties.taskType` → `["fill-vowel", "spell-word", "word-sort"]` + root `vowelFocus` (content axis)
 - **Status:** DONE (audit 2026-03-14: already has `taskType` enum + `CHALLENGE_TYPE_DOCS` + eval mode constraint wired)
 - **Backend:** Not registered — needs per-mode entries
@@ -219,7 +219,7 @@ export function constrainChallengeTypeEnum(
 | `word_sort` | 3.5 | 3 | `['word-sort']` | Sort words by vowel pattern |
 
 #### 9. DecodableReader
-- **File:** `gemini-decodable-reader.ts`
+- **File:** `generate-decodable-reader.ts`
 - **Schema field:** per-word `phonicsPattern` (content annotation, not challenge type) + `comprehensionQuestion.type` → `["multiple-choice", "short-answer"]` (response format)
 - **Status:** NEEDS TYPES (audit 2026-03-14: confirmed no task-type enum exists. `phonicsPattern` is content axis.)
 - **Backend:** Not registered
@@ -232,7 +232,7 @@ export function constrainChallengeTypeEnum(
 | `fluency` | 5.0 | 4 | `['fluency']` | Read passage independently with accuracy tracking |
 
 #### 10. WordWorkout
-- **File:** `gemini-word-workout.ts`
+- **File:** `generate-word-workout.ts`
 - **Schema field:** `challenges.items.properties.mode` → `["real-vs-nonsense", "picture-match", "word-chains", "sentence-reading"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -249,7 +249,7 @@ export function constrainChallengeTypeEnum(
 ### Reading Literature (RL) — 4 primitives
 
 #### 11. StoryMap
-- **File:** `gemini-story-map.ts`
+- **File:** `generate-story-map.ts`
 - **Schema field:** root `structureType` → `["bme", "story-mountain", "plot-diagram", "heros-journey"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -262,7 +262,7 @@ export function constrainChallengeTypeEnum(
 | `heros_journey` | 6.5 | 5 | `['heros-journey']` | Complex narrative structure (5-6) |
 
 #### 12. CharacterWeb
-- **File:** `gemini-character-web.ts`
+- **File:** `generate-character-web.ts`
 - **Schema field:** Needs challenge type enum. Current schema: `characters[]` (with `suggestedTraits`, `traitEvidence`), `relationships[]` (with `relationshipType: friend|rival|family|mentor|enemy|ally`), `changePrompt`, `expectedChange`
 - **Status:** NEEDS TYPES (audit 2026-03-14: confirmed no challenge type enum. `relationshipType` is edge metadata, not a task type. Multi-task single viz — all components presented at once with no scaffolding progression.)
 - **Backend:** Not registered
@@ -276,7 +276,7 @@ export function constrainChallengeTypeEnum(
 | `analyze_change` | 6.0 | 5 | `['analyze_change']` | Track character development over story |
 
 #### 13. PoetryLab
-- **File:** `gemini-poetry-lab.ts`
+- **File:** `generate-poetry-lab.ts`
 - **Schema field:** `challenges.items.properties.mode` → `["analysis", "composition"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -287,7 +287,7 @@ export function constrainChallengeTypeEnum(
 | `composition` | 6.0 | 5 | `['composition']` | Compose poem using template structure |
 
 #### 14. GenreExplorer
-- **File:** `gemini-genre-explorer.ts`
+- **File:** `generate-genre-explorer.ts`
 - **Schema field:** Needs challenge type enum. Current schema: `excerpts[]` (with `genre`, `features[]` with `present: boolean`), `genreOptions[]`, `comparisonEnabled: boolean`
 - **Status:** NEEDS TYPES (audit 2026-03-14: confirmed no challenge type enum. `genre` is answer metadata. Features are pre-computed for student verification.)
 - **Backend:** Not registered
@@ -304,7 +304,7 @@ export function constrainChallengeTypeEnum(
 ### Reading Informational (RI) — 2 primitives
 
 #### 15. EvidenceFinder
-- **File:** `gemini-evidence-finder.ts`
+- **File:** `generate-evidence-finder.ts`
 - **Schema field:** Needs challenge type enum. Current schema: `passage` (with `sentences[]`, each tagged `isEvidence`, `evidenceStrength: strong|moderate|weak`, `claimIndex`), `claims[]`, `cerEnabled: boolean`
 - **Status:** NEEDS TYPES (audit 2026-03-14: confirmed no challenge type enum. `evidenceStrength` is output ranking metadata. `cerEnabled` is binary feature flag, not progressive difficulty.)
 - **Backend:** Not registered
@@ -317,7 +317,7 @@ export function constrainChallengeTypeEnum(
 | `cer` | 5.5 | 4 | `['cer']` | Construct Claim-Evidence-Reasoning response |
 
 #### 16. TextStructureAnalyzer
-- **File:** `gemini-text-structure-analyzer.ts`
+- **File:** `generate-text-structure-analyzer.ts`
 - **Schema field:** root `structureType` → `["cause-effect", "compare-contrast", "problem-solution", "chronological", "description"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -335,7 +335,7 @@ export function constrainChallengeTypeEnum(
 ### Language (L) — 4 primitives
 
 #### 17. SentenceBuilder
-- **File:** `gemini-sentence-builder.ts`
+- **File:** `generate-sentence-builder.ts`
 - **Schema field:** root `sentenceType` → `["simple", "compound", "complex", "compound-complex"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -348,7 +348,7 @@ export function constrainChallengeTypeEnum(
 | `compound_complex` | 7.0 | 5 | `['compound-complex']` | Multi-clause sentence building |
 
 #### 18. ContextCluesDetective
-- **File:** `gemini-context-clues-detective.ts`
+- **File:** `generate-context-clues-detective.ts`
 - **Schema field:** `challenges.items.properties.clueType` → `["definition", "synonym", "antonym", "example", "inference"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -361,7 +361,7 @@ export function constrainChallengeTypeEnum(
 | `inference` | 5.5 | 4 | `['inference']` | Meaning from broader context |
 
 #### 19. FigurativeLanguageFinder
-- **File:** `gemini-figurative-language-finder.ts`
+- **File:** `generate-figurative-language-finder.ts`
 - **Schema field:** `instances.items.properties.type` → `["simile", "metaphor", "personification", "hyperbole", "idiom", "alliteration", "onomatopoeia", "imagery"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -374,7 +374,7 @@ export function constrainChallengeTypeEnum(
 | `idiom` | 6.0 | 5 | `['idiom']` | Interpret culturally specific expressions |
 
 #### 20. SpellingPatternExplorer
-- **File:** `gemini-spelling-pattern-explorer.ts`
+- **File:** `generate-spelling-pattern-explorer.ts`
 - **Schema field:** root `patternType` → `["short-vowel", "long-vowel", "r-controlled", "suffix-change", "latin-root", "silent-letter"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -392,7 +392,7 @@ export function constrainChallengeTypeEnum(
 ### Writing (W) — 4 primitives
 
 #### 21. ParagraphArchitect
-- **File:** `gemini-paragraph-architect.ts`
+- **File:** `generate-paragraph-architect.ts`
 - **Schema field:** root `paragraphType` → `["informational", "narrative", "opinion"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -404,7 +404,7 @@ export function constrainChallengeTypeEnum(
 | `opinion` | 5.0 | 4 | `['opinion']` | Opinion with claim + support |
 
 #### 22. StoryPlanner
-- **File:** `gemini-story-planner.ts`
+- **File:** `generate-story-planner.ts`
 - **Schema field:** Needs challenge type enum. Current schema: `elements[]` (with `elementId`, `label`, `prompt`, `required`), `storyArcLabels[]`, optional `conflictTypes[]`, `dialoguePrompt`
 - **Status:** NEEDS TYPES (audit 2026-03-14: confirmed no challenge type enum. Grade level controls which elements appear, but no fine-grained difficulty axis within a grade.)
 - **Backend:** Not registered
@@ -417,7 +417,7 @@ export function constrainChallengeTypeEnum(
 | `arc_design` | 6.0 | 5 | `['arc_design']` | Design story arc with rising action |
 
 #### 23. OpinionBuilder
-- **File:** `gemini-opinion-builder.ts`
+- **File:** `generate-opinion-builder.ts`
 - **Schema field:** root `framework` → `["oreo", "cer"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -428,7 +428,7 @@ export function constrainChallengeTypeEnum(
 | `cer` | 5.5 | 4 | `['cer']` | Claim-Evidence-Reasoning (grades 5-6) |
 
 #### 24. RevisionWorkshop
-- **File:** `gemini-revision-workshop.ts`
+- **File:** `generate-revision-workshop.ts`
 - **Schema field:** root `revisionSkill` → `["add-details", "word-choice", "combine-sentences", "transitions", "reorganize", "concision"]`
 - **Status:** DONE
 - **Backend:** Per-mode priors registered
@@ -460,7 +460,7 @@ export function constrainChallengeTypeEnum(
 | `evaluative` | 5.5 | 4 | `['evaluative']` | Sequencing + analytical questions |
 
 #### 26. ReadAloudStudio
-- **File:** `gemini-read-aloud-studio.ts`
+- **File:** `generate-read-aloud-studio.ts`
 - **Schema field:** Needs challenge type enum. Current schema: `passage`, `passageWords[]`, `targetWPM`, `lexileLevel`, `expressionMarkers[]` (with `type: pause|emphasis|question|exclamation|slow`), `comprehensionQuestion`
 - **Status:** NEEDS TYPES (audit 2026-03-14: confirmed no task-type enum. Expression marker `type` is annotation category, not challenge type.)
 - **Backend:** `"read-aloud-studio": {"default": PriorConfig(3.0)}` — needs per-mode update

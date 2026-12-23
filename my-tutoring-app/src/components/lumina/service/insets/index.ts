@@ -8,7 +8,7 @@
 export {
   type AuthorableInsetType,
   isAuthorableInsetType,
-  getInsetGeminiSchema,
+  getInsetAISchema,
   getInsetSchema,
   buildInsetPromptGuidance,
   buildInsetPrompt,

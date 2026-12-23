@@ -533,7 +533,7 @@ const PhysicsPrimitivesTesterInner: React.FC<PhysicsPrimitivesTesterProps> = ({ 
 
           {/* Info */}
           <p className="mt-4 text-xs text-slate-500 text-center">
-            Gemini will generate a {selectedOption.label.toLowerCase()} appropriate for grade {gradeLevel}
+            The model will generate a {selectedOption.label.toLowerCase()} appropriate for grade {gradeLevel}
             {selectedEvalMode && evalModes.length > 0 && (() => {
               const mode = evalModes.find(m => m.evalMode === selectedEvalMode);
               return mode ? (

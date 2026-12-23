@@ -3,7 +3,7 @@
 - **Derived:** 2026-10-09 (workspace W1 binding + levers, batch C21; no earlier contract)
 - **Component:** `primitives/visual-primitives/literacy/EvidenceFinder.tsx` · **Domain:** `literacy/evidenceFinderWorkspace.ts` ·
   **Levers:** `literacy/evidenceFinderLevers.ts` · **Boss:** `literacy/evidenceFinder.card.ts` + `literacy/evidenceFinder.boss.ts` ·
-  **Generator:** `service/literacy/gemini-evidence-finder.ts` · **Catalog:** `service/manifest/catalog/literacy.ts`
+  **Generator:** `service/literacy/generate-evidence-finder.ts` · **Catalog:** `service/manifest/catalog/literacy.ts`
 - **Modes:** `locate_evidence` (1 claim) · `match_evidence_to_claim` (2 claims) · `evaluate_evidence_strength` (CER on).
 
 ## Requirements

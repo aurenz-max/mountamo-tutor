@@ -1,6 +1,6 @@
 /**
  * Direct Instruction Catalog — the DI primitive family. Live-judged
- * call-response over Gemini Live: the tutor models/guides/tests a spoken
+ * call-response over Live voice: the tutor models/guides/tests a spoken
  * response and judges the audio in-band. Custom-made scripts per pack.
  *
  * MISCONCEPTION SCOPE — family ruling, 2026-07-25. Every pack declares
@@ -9,7 +9,7 @@
  * packs are the opposite — each is a hand-authored DISTAR script for ONE
  * response class, so the interaction model IS the concept. Primitive scope
  * also survives the standalone tester, where the subskill is unreliable (the
- * 2026-07-21 run had the runtime Gemini re-mapper land on a different subskill
+ * 2026-07-21 run had the runtime the model re-mapper land on a different subskill
  * than the birth-cert home) and `'skill'` would gate those runs out entirely.
  *
  * The declaration is gate 3 of `captureMisconception` — without it the packets
@@ -309,7 +309,7 @@ export const DI_CATALOG: ComponentDefinition[] = [
     // three story parts into small + small = big. The family is then SAID in
     // modes that include the `equation_statement` class. Stories,
     // numbers, families and answers are code-built (diWordProblemPlan.ts);
-    // Gemini supplies only the themes.
+    // The model supplies only the themes.
     id: 'di-word-problem-setup',
     // How it is wired to the live tutor: `diWordProblemSetup.card.ts` (behavior: `diWordProblemSetup.boss.ts`).
     ...bossEntry(diWordProblemSetupCard),
@@ -328,7 +328,7 @@ export const DI_CATALOG: ComponentDefinition[] = [
       + 'division, no two-step problems, no stories with more than three quantities; numbers within 20 '
       + 'unless the objective says within 100. Two to four stories per block, each worked as 2-5 judged '
       + 'steps; a session runs ONE mode. The manifest must NOT supply stories or numbers: the pool builds '
-      + 'them in code from the objective (range, story kinds) and Gemini supplies only names, an object '
+      + 'them in code from the objective (range, story kinds) and the model supplies only names, an object '
       + 'noun, and a verb pair. Prefer addition-subtraction-scene when the child should act the story out '
       + 'with objects, and bar-model for drawing the model itself.',
     affordances: { representation: 'symbolic', reader: 'developing', answers: ['spoken', 'manipulate'], role: 'apply', minutes: 6 },
