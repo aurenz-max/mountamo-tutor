@@ -25,6 +25,7 @@ Live sessions are kept for what only they show: tool-call narration, turn timing
 | Does the tutor say something useful, without the answer, the fix, protocol or an early narration? | **tutor replay** `tutor_replay.py`: the Live session's real instructions, tools and state notes to gemini-3.8-flash, 1 sample per moment by default, scored by `replay_checks.py`; `--observe` sends spoken replies to the real dialogue observer | **paid, user-run**: every request resends instructions, tools and history; a full-family gate at 5 samples is dollars, not cents |
 | Timing, turn order, transport, real audio, what the tutor says about its own tool call | a Live run | paid |
 | Does the OpenAI tutor teach well: right, wrong and near answers, hints, the opening line, by age? | `openai_teaching_check.py` (`--rev` for a before and after, `--sound` to hear it); wording lives in `app/services/tutor_instructions.py` | paid, 1-3 cents a run, same $1 total |
+| Does the OpenAI tutor handle every boss mode: how the child answers, who judges, one at a time or a board? | `openai_boss_modes.py` (`--only` for one mode, `--dry` to read what is sent); one real activity a mode in `boss_modes.json` | paid, about 5 cents for all ten, same $1 total; `--dry` is free |
 | Does the OpenAI live tutor connect, keep a manual turn, hear, wait and call tools? | `openai_live_check.py`: five made-up sessions, all runs together stop at $1 | paid, ~$0.10-0.30 |
 
 Replay is calibrated against saved Live runs (`my-tutoring-app/qa/tutor-reports/replay/calibration-2026-09-27.md`):

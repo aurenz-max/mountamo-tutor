@@ -1,0 +1,24 @@
+{
+ "id": "glove",
+ "words": [
+  "glove",
+  "mitten"
+ ],
+ "emoji": [
+  "🧤"
+ ],
+ "kind": "clothes",
+ "subject": "one red knitted glove",
+ "about": "It keeps your hand and your five fingers warm.",
+ "shows": [
+  "clothes",
+  "winter",
+  "counting to five",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it keeps your hand warm in winter",
+  "stand_in": "🧤"
+ }
+}

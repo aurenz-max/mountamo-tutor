@@ -1,0 +1,27 @@
+{
+ "id": "frog",
+ "kind": "animal",
+ "words": [
+  "frog"
+ ],
+ "emoji": [
+  "🐸"
+ ],
+ "subject": "a green frog with big gold eyes and webbed back feet, sitting",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is green and hops, and it says ribbit",
+  "stand_in": "🐸"
+ },
+ "about": "A green pond frog. Its long back legs fold up when it sits and push it off when it jumps.",
+ "shows": [
+  "pond animals",
+  "amphibians",
+  "jumping",
+  "how animals move",
+  "letter F",
+  "short o",
+  "rhymes with log"
+ ],
+ "moves": "It sits and breathes, then jumps straight up and lands."
+}

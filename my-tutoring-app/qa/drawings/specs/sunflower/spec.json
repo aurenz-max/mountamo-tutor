@@ -1,0 +1,24 @@
+{
+ "id": "sunflower",
+ "words": [
+  "sunflower"
+ ],
+ "emoji": [
+  "🌻"
+ ],
+ "kind": "nature",
+ "subject": "one tall yellow sunflower with a brown middle",
+ "about": "A tall yellow flower full of seeds. It turns to face the sun.",
+ "shows": [
+  "plants",
+  "flowers",
+  "yellow",
+  "letter S"
+ ],
+ "moves": "it nods in the wind",
+ "lesson": {
+  "category": "plants",
+  "clue": "it is tall and yellow and full of seeds",
+  "stand_in": "🌻"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "wrench",
+ "words": [
+  "wrench",
+  "spanner"
+ ],
+ "emoji": [
+  "🔧"
+ ],
+ "kind": "tool",
+ "subject": "a steel wrench",
+ "about": "A tool that turns nuts and bolts.",
+ "shows": [
+  "tools",
+  "building",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "it grips a bolt and turns it",
+  "stand_in": "🔧"
+ }
+}

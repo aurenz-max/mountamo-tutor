@@ -1,0 +1,25 @@
+{
+ "id": "snowman",
+ "words": [
+  "snowman"
+ ],
+ "emoji": [
+  "⛄",
+  "☃"
+ ],
+ "kind": "object",
+ "subject": "a snowman with a carrot nose, a red scarf and a black hat",
+ "about": "A person made of big balls of snow.",
+ "shows": [
+  "winter",
+  "snow",
+  "counting to three",
+  "letter S",
+  "sphere"
+ ],
+ "lesson": {
+  "category": "winter",
+  "clue": "it is made of three cold white balls",
+  "stand_in": "⛄"
+ }
+}

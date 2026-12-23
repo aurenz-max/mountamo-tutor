@@ -1,0 +1,24 @@
+{
+ "id": "door",
+ "words": [
+  "door"
+ ],
+ "emoji": [
+  "🚪"
+ ],
+ "kind": "object",
+ "subject": "a red door in a white frame, with a round handle",
+ "about": "You open it to go in and close it behind you.",
+ "shows": [
+  "home",
+  "rectangle",
+  "open and shut",
+  "letter D"
+ ],
+ "moves": "it opens and shuts",
+ "lesson": {
+  "category": "home",
+  "clue": "you open it to walk into a room",
+  "stand_in": "🚪"
+ }
+}

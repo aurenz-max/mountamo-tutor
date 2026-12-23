@@ -1,0 +1,29 @@
+{
+ "id": "bat",
+ "kind": "animal",
+ "words": [
+  "bat"
+ ],
+ "emoji": [
+  "🦇"
+ ],
+ "subject": "a brown bat flying with its wings spread",
+ "lesson": {
+  "category": "animal",
+  "clue": "it flies at night and sleeps upside down",
+  "stand_in": "🦇"
+ },
+ "about": "A small brown bat. Its wings are thin skin stretched over very long fingers.",
+ "two_meanings": true,
+ "shows": [
+  "night animals",
+  "flying",
+  "mammals",
+  "wings",
+  "how animals move",
+  "letter B",
+  "short a",
+  "rhymes with cat"
+ ],
+ "moves": "It flaps, slowed down: the wings spread wide on the way down and fold on the way up."
+}

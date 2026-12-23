@@ -8,4 +8,4 @@ const GALLOP = {
   legs: { ...LEGS, down: 0.25, stride: 1.12, lift: 3.4, hindLift: 2.6, curl: 1.3, follow: 1.7, order: { RH: 0, LH: 0.12, RF: 0.3, LF: 0.44 } },
 };
 export const build = (t = 0) => horse(t, GALLOP);
-export const creature = { ...standing, build, view: { from: [-4.6, 2.35, 9.6], to: [-0.05, 1.05, 0], fov: 21, size: 1000 }, motion: { seconds: 0.9, frames: 22 }, still: 0.24, step: 0.045 };
+export const creature = { ...standing, build, view: { from: [-4.6, 2.35, 9.6], to: [-0.05, 1.05, 0], fov: 21, size: 1000 }, motion: { seconds: 0.9, frames: 22 }, still: 0.66, step: 0.045 };

@@ -1,0 +1,24 @@
+{
+ "id": "hut",
+ "words": [
+  "hut"
+ ],
+ "emoji": [
+  "🛖"
+ ],
+ "kind": "place",
+ "subject": "a round mud hut with a straw roof",
+ "about": "A small simple house with one room.",
+ "shows": [
+  "homes",
+  "places",
+  "letter H",
+  "short u",
+  "rhymes with nut"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it is a tiny house with a straw roof",
+  "stand_in": "🛖"
+ }
+}

@@ -432,8 +432,8 @@ def test_a_live_page_opens_on_the_company_its_account_may_use(monkeypatch, token
     assert openai_live.open_live(gemini, "m", None, token) == want
 
 
-def added(item, phase=None, kind="message", i="r1"):
-    return {"type": "response.output_item.added", "response_id": i, "item": {"id": item, "type": kind, **({"phase": phase} if phase else {})}}
+def added(item, phase=None, kind="message", i="r1", name=None):
+    return {"type": "response.output_item.added", "response_id": i, "item": {"id": item, "type": kind, **({"phase": phase} if phase else {}), **({"name": name} if name else {})}}
 
 
 def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
@@ -447,12 +447,38 @@ def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
         assert s.history[-1]["text"] == "Hold the button!"
 
     async def alone(s, ws, server):
+        # Nothing follows: the turn stays open, the lead-in is taken out, and the line is asked for once more.
         await server(*lead, done())
-        assert seen(s)[:3] == ["audio", "tutor:Okay, got it.", "turn_complete"]
+        assert seen(s) == [] and ws.kinds()[-2:] == ["conversation.item.delete", "response.create"]
+        again = [{**e, "response_id": "r2"} for e in lead[1:]]
+        await server(created("r2"), *again, done("r2"))
+        assert seen(s)[:3] == ["audio", "tutor:Okay, got it.", "turn_complete"]  # twice in a row: better than silence
+        assert ws.kinds().count("response.create") == 1
+
+    async def alone_then_stopped(s, ws, server):
+        await server(*lead)
+        await s.send_realtime_input(text="The next task is on screen.")
+        await server(done(status="cancelled"))
+        assert ws.kinds().count("response.create") == 1  # the new message's own reply, and no other
+        assert not any(x.startswith("tutor:") for x in seen(s))
 
     async def before_a_tool(s, ws, server):
-        await server(*lead, added("c1", kind="function_call"), call())
-        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:observe_runtime"]
+        await server(*lead, added("c1", kind="function_call", name="compose_move"), call("compose_move"))
+        assert seen(s) == ["audio", "tutor:Okay, got it.", "call:compose_move"]
+
+    async def before_an_action(s, ws, server):
+        lever = {**words("I'm going to pull a help lever to change the screen."), "item_id": "a1"}
+        await server(created(), added("a1", "commentary"), audio(), lever, added("c1", kind="function_call", name="perform_runtime_action"),
+                     call("perform_runtime_action"), done())
+        assert seen(s) == ["call:perform_runtime_action"]
+        await s.send_tool_response(function_responses=[types.FunctionResponse(id="c1", name="perform_runtime_action", response={}, scheduling="WHEN_IDLE")])
+        assert ws.kinds()[-1] == "response.create"
+
+    async def before_a_look(s, ws, server):
+        await server(*lead, added("c1", kind="function_call", name="observe_runtime"), call(), done())
+        assert seen(s) == ["call:observe_runtime"]
+        await s.send_tool_response(function_responses=[reply(scheduling="SILENT")])
+        assert ws.kinds()[-1] == "response.create"
 
     async def about_itself_before_a_tool(s, ws, server, said="Let me take a quick look at the workspace."):
         about = {**words(said), "item_id": "a1"}
@@ -466,7 +492,7 @@ def test_a_spoken_lead_in_is_dropped_only_when_the_real_line_follows():
 
     async def about_updates_before_a_tool(s, ws, server):  # Counting to 5, 2026-12-22
         await about_itself_before_a_tool(s, ws, server, "Okay, listen to what the lesson is about, and then we'll check for updates.")
-    for scenario in (followed, alone, before_a_tool, about_itself_before_a_tool, about_updates_before_a_tool):
+    for scenario in (followed, alone, alone_then_stopped, before_a_tool, before_an_action, before_a_look, about_itself_before_a_tool, about_updates_before_a_tool):
         run(scenario)
 
 
