@@ -281,7 +281,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   useLayoutEffect(() => {
     if (!current || allChallengesComplete) return;
-    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved }));
+    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved, preschool: isPreschoolBand(gradeBand) }));
   });
 
   const localScore = useMemo(() => phaseResults.length ? Math.round(phaseResults.reduce((s, p) => s + p.score, 0) / phaseResults.length) : 0, [phaseResults]);

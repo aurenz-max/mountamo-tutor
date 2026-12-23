@@ -324,6 +324,7 @@ class PrimitiveState:
 
     def __init__(self, preschool: bool = False) -> None:
         self.preschool = preschool
+        self.pauses = 0  # cheers given, so the next one opens differently
         self._state: Dict[str, Any] = {}
         # Signature of the state the model has already been shown. Seeded on
         # connect/switch because the scaffold in those announcements already
@@ -380,7 +381,9 @@ class PrimitiveState:
         live = self._state.get("liveRuntime")
         # The words useTeachingWorkspace.ts sends when changed work sits still.
         paused = self.preschool and "changed their work and has stopped" in text
-        said = (paused and for_a_pause(live)) or for_your_next_reply(live)
+        cheer = for_a_pause(live, self.pauses) if paused else ""
+        self.pauses += bool(cheer)
+        said = cheer or for_your_next_reply(live)
         if said:
             lines += f"\n  For your next reply: {said}"
         return f"{STATE_NOTE_OPEN}\n{lines}\n)\n\n{text}"
