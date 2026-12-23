@@ -61,7 +61,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-pulls': 'drag-to-choice',
   // tap
   'pop-the-bubbles': 'tap', 'wake-the-puppy': 'tap', 'first-this-then-that': 'tap', 'find-my-friend': 'tap',
-  'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'bedtime-farm': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
+  'sandwich-shop': 'tap', 'who-is-sleeping': 'tap', 'not-that-one': 'tap', 'silly-picture': 'tap', 'open-and-shut': 'tap',
   'balloon-size': 'tap', 'bedtime-bear': 'tap', 'three-pigs-next': 'tap', 'start-the-book': 'tap', 'just-right': 'tap',
   'tell-the-tale': 'tap', 'who-said-that': 'tap', 'clap-the-word': 'tap', 'what-makes-it-jump': 'tap', 'robot-talk': 'tap',
   'word-steps': 'tap', 'same-sign': 'tap', 'letter-hunt': 'tap', 'is-it-writing': 'tap', 'all-gone': 'tap',
