@@ -1,0 +1,24 @@
+{
+ "id": "sunglasses",
+ "words": [
+  "sunglasses",
+  "shades"
+ ],
+ "emoji": [
+  "🕶️"
+ ],
+ "kind": "clothes",
+ "subject": "red sunglasses with dark lenses",
+ "about": "They keep bright light out of your eyes.",
+ "shows": [
+  "clothes",
+  "summer",
+  "light",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear them on your face on a bright day",
+  "stand_in": "🕶️"
+ }
+}

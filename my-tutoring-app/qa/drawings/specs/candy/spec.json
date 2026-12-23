@@ -1,0 +1,23 @@
+{
+ "id": "candy",
+ "words": [
+  "candy",
+  "sweets"
+ ],
+ "emoji": [
+  "🍬"
+ ],
+ "kind": "food",
+ "subject": "three sweets in shiny wrappers",
+ "about": "Small sugary treats.",
+ "shows": [
+  "food",
+  "counting to three",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a small sugary treat in a twisty wrapper",
+  "stand_in": "🍬"
+ }
+}

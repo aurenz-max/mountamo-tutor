@@ -1,0 +1,23 @@
+{
+ "id": "honey",
+ "words": [
+  "honey",
+  "jar of honey"
+ ],
+ "emoji": [
+  "🍯"
+ ],
+ "kind": "food",
+ "subject": "a jar of golden honey and a wooden dipper",
+ "about": "A sweet, sticky food that bees make.",
+ "shows": [
+  "food",
+  "bees",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is sweet and sticky and bees make it",
+  "stand_in": "🍯"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "lollipop",
+ "words": [
+  "lollipop"
+ ],
+ "emoji": [
+  "🍭"
+ ],
+ "kind": "food",
+ "subject": "a round swirly lollipop on a stick",
+ "about": "A hard sweet on a stick.",
+ "shows": [
+  "food",
+  "spiral",
+  "circle",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a sweet on a stick that you lick",
+  "stand_in": "🍭"
+ }
+}

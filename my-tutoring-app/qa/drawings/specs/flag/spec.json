@@ -1,0 +1,24 @@
+{
+ "id": "flag",
+ "words": [
+  "flag"
+ ],
+ "emoji": [
+  "🚩"
+ ],
+ "kind": "object",
+ "subject": "a red flag on a pole, blowing in the wind",
+ "about": "A piece of cloth on a pole that flaps in the wind.",
+ "shows": [
+  "wind",
+  "community",
+  "letter F",
+  "rhymes with bag"
+ ],
+ "moves": "it ripples in the wind",
+ "lesson": {
+  "category": "things",
+  "clue": "it flaps in the wind at the top of a pole",
+  "stand_in": "🚩"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "tooth",
+ "words": [
+  "tooth"
+ ],
+ "emoji": [
+  "🦷"
+ ],
+ "kind": "object",
+ "subject": "one big white tooth",
+ "about": "You use them to bite and chew.",
+ "shows": [
+  "body",
+  "health",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it is white and hard and helps you chew",
+  "stand_in": "🦷"
+ }
+}
