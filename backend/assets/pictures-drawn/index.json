@@ -10536,7 +10536,7 @@
     "wig"
    ],
    "emoji": [],
-   "subject": "a long pink wig on a white stand",
+   "subject": "a long pink wig lifted off a white head-shaped stand",
    "lesson": {
     "category": "clothes",
     "clue": "it is hair that you can put on and take off",
@@ -10551,23 +10551,21 @@
     "short i"
    ],
    "parts": [
-    "back",
-    "stand",
-    "fringe",
-    "sides"
+    "shadow",
+    "body"
    ],
    "forms": {
     "drawing": {
-     "file": "bca728aeb57f48c5.svg",
-     "width": 387,
-     "height": 533
+     "file": "6277ef428c0f4f88.svg",
+     "width": 722,
+     "height": 915
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/wig"
    },
-   "named": null
+   "named": "Pink bob wig"
   },
   {
    "id": "wrench-drawing",
