@@ -841,30 +841,39 @@ function Drawn(props) {
 // Spin (12-23): a real thing the child turns with a finger and sees from every side, as live SVG (spinSource.ts).
 // onTurn(view) tells which side faces the child, for a scene or a goal.
 // ---------------------------------------------------------------------------------------------------------------
+// riders are small animals standing around it (slot: thing); onTap says who was tapped, onRest who can be seen now.
 const lxSpins = {};
 /** The side the child sees of a thing whose front shows at yaw front. */
 function lxSide(yaw, pitch, front) { if (pitch > 55) return 'top'; if (pitch < -18) return 'underneath'; const a = (((yaw - front) % 360) + 540) % 360 - 180; return Math.abs(a) <= 45 ? 'front' : Math.abs(a) >= 135 ? 'back' : 'side'; }
-function Spin({ id, thing, yaw, pitch, idle, zoom, turnTo, onTurn, label, style }) {
-  const svg = React.useRef(null), spin = React.useRef(null), tell = React.useRef(onTurn), [model, setModel] = React.useState(lxSpins[thing] || null);
-  tell.current = onTurn;
+function Spin({ id, thing, yaw, pitch, idle, low, high, zoom, turnTo, onTurn, riders, marks, onTap, onRest, label, style }) {
+  const name = id || 'spin', who = Object.entries(riders || {}), want = [thing].concat(who.map((r) => r[1])), key = want.join(), stand = who.map((r) => r.join(':')).join(), lit = (marks || []).join();
+  const svg = React.useRef(null), spin = React.useRef(null), tell = React.useRef({}), [got, setGot] = React.useState(0), [model, setModel] = React.useState(null), [at, setAt] = React.useState({});
+  tell.current = { onTurn, onTap, onRest };
   React.useEffect(() => {
-    if (lxSpins[thing]) { setModel(lxSpins[thing]); return; }
-    setModel(null);
-    const name = 'spin/' + thing, on = (e) => { if (e.detail.name === name) { lxSpins[thing] = Spin3D.read(e.detail.art); setModel(lxSpins[thing]); } };
+    const on = (e) => { const n = e.detail.name; if (n.slice(0, 5) === 'spin/') { lxSpins[n.slice(5)] = e.detail.art; setGot((k) => k + 1); } };
     window.addEventListener('lumina-drawn', on);
-    if (window.lumina && window.lumina.drawn) window.lumina.drawn(name);
+    want.forEach((t) => { if (!lxSpins[t] && window.lumina && window.lumina.drawn) window.lumina.drawn('spin/' + t); });
     return () => window.removeEventListener('lumina-drawn', on);
-  }, [thing]);
+  }, [key]);
+  const ready = want.every((t) => lxSpins[t]);
+  React.useEffect(() => { setModel(ready ? Spin3D.read(lxSpins[thing]) : null); }, [ready, thing]);
+  // Each rider is read for its own place, so two of one animal can stand at once.
+  const ride = React.useMemo(() => (ready ? who.map((r) => ({ slot: r[0], model: Spin3D.read(lxSpins[r[1]]) })) : []), [ready, stand]);
+  const list = () => ride.map((r) => Object.assign({ mark: lit.split(',').indexOf(r.slot) >= 0 }, r));
   React.useEffect(() => {
     if (!model) return;
-    const front = model.front, say = (v) => { if (tell.current) tell.current({ side: lxSide(v.yaw, v.pitch, front), yaw: v.yaw, pitch: v.pitch, held: v.held }); };
-    const s = spin.current = Spin3D.mount(svg.current, model, { yaw: front + (yaw == null ? -60 : yaw), pitch, idle, zoom, onTurn: say });
+    const front = model.front, say = (v) => { setAt({}); if (tell.current.onTurn) tell.current.onTurn({ side: lxSide(v.yaw, v.pitch, front), yaw: v.yaw - front, pitch: v.pitch, held: v.held }); };
+    const s = spin.current = Spin3D.mount(svg.current, model, { yaw: front + (yaw == null ? -60 : yaw), pitch, idle, low, high, zoom, riders: list(), onTurn: say,
+      onTap: (w) => { if (tell.current.onTap) tell.current.onTap(w); }, onRest: (a) => { setAt(a); if (tell.current.onRest) tell.current.onRest(Object.keys(a).filter((k) => a[k].seen > 0.2)); } });
     say(Object.assign({ held: false }, s.view));
     return () => { spin.current = null; s.stop(); };
   }, [model]);
-  const to = turnTo && { front: [0, 10], side: [-90, 10], back: [180, 10], top: [-60, 72], underneath: [-60, -26] }[turnTo];
-  React.useEffect(() => { const s = spin.current; if (!to || !s) return; const now = s.view.yaw, want = model.front + to[0]; s.turnTo({ yaw: now + ((((want - now) % 360) + 540) % 360) - 180, pitch: to[1] }); }, [turnTo, model]);
-  return <svg id={id || 'spin'} ref={svg} viewBox="0 0 10000 10000" tabIndex={0} role="img" aria-label={label || thing} style={Object.assign({ width: '100%', aspectRatio: '1 / 1', display: 'block', touchAction: 'none' }, style)} />;
+  React.useEffect(() => { if (spin.current) spin.current.ride(list()); }, [ride, lit, model]);
+  const to = !turnTo ? null : typeof turnTo === 'object' ? turnTo : { front: { yaw: 0, pitch: 10 }, side: { yaw: -90, pitch: 10 }, back: { yaw: 180, pitch: 10 }, top: { yaw: -60, pitch: 72 }, underneath: { yaw: -60, pitch: -26 } }[turnTo];
+  React.useEffect(() => { const s = spin.current; if (!to || !s) return; const now = s.view.yaw, goal = model.front + to.yaw; s.turnTo({ yaw: now + ((((goal - now) % 360) + 540) % 360) - 180, pitch: to.pitch }); }, [to && to.yaw, to && to.pitch, model]);
+  return <svg id={name} ref={svg} viewBox="0 0 10000 10000" tabIndex={0} role="img" aria-label={label || thing} style={Object.assign({ width: '100%', aspectRatio: '1 / 1', display: 'block', touchAction: 'none' }, style)}>
+    <g style={{ cursor: 'pointer' }}>{Object.keys(at).filter((k) => at[k].seen > 0.2).map((k) => <circle key={k} id={name + '-' + k} cx={at[k].x} cy={at[k].y} r="750" fill="transparent" />)}</g>
+  </svg>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1131,7 +1140,7 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - settleBlocks(pieces, { ground, cols }): gravity for a build. Each piece drops until it rests on the ground or a standing piece; it stays when its middle is over what holds it (a plank on two banks stays, a plank with one end on a bank falls in) and falls when what holds it is a cap or round. Returns the pieces with row, fell, on (ids under it), side.
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
 - DrawnScene({ scene, w, h, box: { x, y, w }, layers: { name: { time, hide: [part], x, y, size, ms, use, at: [x, z], z } }, onReady, children }): a scene of real machines drawn in 3D, in place of the svg and Art.Scene. time is the moment of the layer's movement (0 to 1, and on past 1 for the next round), so the program runs the machine or lets the child's hand run it; hide names the parts not there yet; x and y (percent) and size move the whole layer over ms. When any layer has use, only those are drawn, in order, each showing the drawing it names, so one drawing can stand in several places; at puts it that many metres along the scene's own axes, dx and dy move it with a hand, and a layer with a higher z is painted over the others. Children are SVG in a w by h viewBox on top, or a function given place(x, z, y), which turns metres into a point there. Only the scenes in public/drawn-scenes exist.
-- Spin({ id, thing, yaw, pitch, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath', onTurn: ({ side, yaw, pitch, held }) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur; no others exist.
+- Spin({ id, thing, yaw, pitch, low, high, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath'|{ yaw, pitch }, onTurn: ({ side, yaw, pitch, held }) => void, riders: { slot: thing }, marks: [slot], onTap: (slot | 'thing' | null) => void, onRest: ([slots in view]) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; low and high limit how far down and up the child can look (-28 and 78); idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur, frog, rabbit, penguin; no others exist. The excavator also has places where a small animal (frog, rabbit, penguin) stands as a rider, hidden or in view as it turns: slot is one of top (on the cab), near (the cab side), far and far-end (the other side), back, front (under the arm). A rider in view is #<id>-<slot> once it rests; marks puts a white disc under one, to show the child's own pick.
 - useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.
 - Drawn: an svg <text> for one emoji, with the same props (x, y, textAnchor, fontSize): <Drawn x={90} y={120} fontSize={48} textAnchor="middle">🍎</Drawn>. It shows Lumina's own drawing of the thing when every emoji on the canvas has one, and the emoji when not. Never put two emoji for the same animal on one canvas (its face and its body): they share a drawing.`
   + '\n' + ART_REFERENCE;
