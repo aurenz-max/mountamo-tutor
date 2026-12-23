@@ -1,4 +1,4 @@
-/** A family car, driving. Metres; it faces left. */
+/** A family car, driving. Metres; it faces left. The taxi is the same car in yellow, with its sign and checks. */
 import * as THREE from 'three';
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
@@ -8,18 +8,20 @@ import { glassDark, line } from '../../kit/parts.mjs';
 const flow = (pts, n = 22) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(n).map(p => [p.x, p.y]);
 
 export const view = { from: [-7.2, 2.7, 8.6], to: [0.02, 0.7, 0], fov: 30, size: 1000 };
-const blue = paint('#1c62d6', 0.92, 0), trim = paint('#141a26', 0.5), D = Math.PI / 180;
+const trim = paint('#141a26', 0.5), D = Math.PI / 180;
 const W = 0.9, C = 0.77, FX = -1.36, RX = 1.32, R = 0.335; // W, C: half the width of the body and of the cabin
 const SPIN = 5; // spokes passing, so many times five in one round of the movement
 export const motion = { seconds: 6, frames: 24, build };
 
 const arch = (cx, r, lo, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI - (i / n) * Math.PI; return [cx + r * Math.cos(a), Math.max(lo, R + r * Math.sin(a))]; });
 
-export function build(t = 0) {
+export function build(t = 0) { return car(t, paint('#1c62d6', 0.92, 0)); }
+
+export function car(t, coat, dress = () => {}) {
   const m = new Model();
   m.time = t;
   m.part('wheels', () => { for (const x of [FX, RX]) { m.ext({ pts: circle(R, 40, x, R), from: -0.88, to: -0.66, bevel: 0.05, mat: M.rubber, crease: 60 }); wheel(m, x, t); } });
-  body(m); cabin(m); face(m);
+  body(m, coat); cabin(m, coat); face(m); dress(m);
   return m;
 }
 
@@ -35,10 +37,10 @@ function wheel(m, x, t) {
   });
 }
 
-function body(m) {
+function body(m, coat) {
   m.part('body', () => {
     const top = [[2.12, 0.24], ...flow([[2.17, 0.4], [2.2, 0.66], [2.12, 0.92], [1.7, 1.0], [0.6, 0.99], [-0.85, 0.94], [-1.5, 0.86], [-2.0, 0.71], [-2.15, 0.55], [-2.16, 0.36]], 30), [-2.12, 0.24]];
-    m.ext({ pts: [...arch(FX, 0.4, 0.24), ...arch(RX, 0.4, 0.24), ...top], from: -W, to: W, bevel: 0.09, mat: blue, crease: 50, tag: 'body' });
+    m.ext({ pts: [...arch(FX, 0.4, 0.24), ...arch(RX, 0.4, 0.24), ...top], from: -W, to: W, bevel: 0.09, mat: coat, crease: 50, tag: 'body' });
     // Door seams, handles and the dark sill.
     line(m, [[-0.86, 0.9], [-0.9, 0.46], [-0.8, 0.375], [0.2, 0.375], [0.2, 0.93]], W, 0.018); line(m, [[0.2, 0.375], [0.84, 0.375], [1.0, 0.72], [1.14, 0.94]], W, 0.018);
     for (const x of [FX, RX]) m.ext({ pts: arch(x, 0.395, 0.27), from: W - 0.36, to: W - 0.28, mat: paint('#10151f', 0.1), on: 'body' });
@@ -46,10 +48,10 @@ function body(m) {
   });
 }
 
-function cabin(m) {
+function cabin(m, coat) {
   m.part('cabin', () => {
     const roof = [[-0.98, 0.88], [1.78, 0.9], ...flow([[1.3, 1.26], [0.98, 1.42], [0.4, 1.485], [-0.02, 1.48], [-0.24, 1.43]], 16)];
-    m.ext({ pts: roof, from: -C, to: C, bevel: 0.12, mat: blue, crease: 50, tag: 'cabin', over: 'body' });
+    m.ext({ pts: roof, from: -C, to: C, bevel: 0.12, mat: coat, crease: 50, tag: 'cabin', over: 'body' });
     // Side windows, front and back, with a dark post between them.
     const glass = (pts, r) => { m.ext({ pts: round(pts, r), from: C, to: C + 0.012, bevel: 0.004, mat: glassDark, on: 'cabin' }); };
     m.ext({ pts: round([[-0.74, 0.97], [1.42, 0.99], [1.02, 1.34], [-0.17, 1.37]], [0.03, 0.05, 0.12, 0.14]), from: C, to: C + 0.006, mat: trim, on: 'cabin' });
@@ -62,7 +64,7 @@ function cabin(m) {
       m.ext({ pts: round([[-0.64, 0.14], [0.64, 0.14], [0.585, long - 0.17], [-0.585, long - 0.17]], 0.05), axis: 'x', from: -0.018, to: -0.013, mat: glassDark, on: 'cabin' });
     });
   });
-  m.part('mirrors', () => { for (const s of [-1, 1]) m.box({ x: [-0.72, -0.58], y: [0.95, 1.08], z: s > 0 ? [0.84, 1.04] : [-1.04, -0.84], bevel: 0.04, r: 0.03, mat: blue }); });
+  m.part('mirrors', () => { for (const s of [-1, 1]) m.box({ x: [-0.72, -0.58], y: [0.95, 1.08], z: s > 0 ? [0.84, 1.04] : [-1.04, -0.84], bevel: 0.04, r: 0.03, mat: coat }); });
 }
 
 function face(m) {

@@ -1,0 +1,28 @@
+{
+ "id": "goat",
+ "kind": "animal",
+ "words": [
+  "goat"
+ ],
+ "emoji": [
+  "🐐"
+ ],
+ "subject": "a brown goat with curved horns and a beard, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has horns and a beard, and it says maa",
+  "stand_in": "🐐"
+ },
+ "about": "A grown Alpine goat with dark legs, split hooves and horns that curve back.",
+ "shows": [
+  "farm animals",
+  "mammals",
+  "four legs",
+  "horns",
+  "how animals move",
+  "letter G",
+  "long o",
+  "rhymes with boat"
+ ],
+ "moves": "It walks on the spot, one leg at a time."
+}

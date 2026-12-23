@@ -221,6 +221,8 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Give a hungry hippo, bunny or bear one, two or three things to eat, with more food lying there than is asked for. First giving of a number for a three-year-old." },
   "digger-scoops": { title: "Digger Scoops", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Count out a set to 3: the child makes exactly one, two or three digger scoops into a dump truck to match a picture card, counting one at a time and stopping (excavators, diggers and dump trucks)." },
+  "load-the-ship": { title: "Load the Ship", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
+    skill: "Count out a set to 5: the child has a crane load exactly two, three, four or five containers onto a cargo ship to match a picture card, one at a time and stopping, and takes one back when there are too many (ships, cranes and containers)." },
   "hard-hats": { title: "Hard Hats On!", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "One-to-one matching: the child gives each builder exactly one hard hat, with hats left over. Preschool one for each, one each." },
   "who-has-more": { title: "Who Has More?", subject: "MATHEMATICS", strand: "Number", tier: "age-4",

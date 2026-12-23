@@ -44,6 +44,6 @@ export const CANVAS_NUMBER: Record<string, NumberStep> = {
   'in-the-tent': 'in-and-out',
   'all-gone': 'none-and-one',
   'who-has-more': 'compare', 'more-fish': 'compare',
-  'digger-scoops': 'count-out', 'carrots-for-rabbit': 'count-out', 'fuel-the-rocket': 'count-out', 'fill-the-dump-truck': 'count-out',
+  'digger-scoops': 'count-out', 'load-the-ship': 'count-out', 'carrots-for-rabbit': 'count-out', 'fuel-the-rocket': 'count-out', 'fill-the-dump-truck': 'count-out',
   'give-the-same': 'same-as',
 };

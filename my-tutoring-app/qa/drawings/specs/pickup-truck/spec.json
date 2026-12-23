@@ -1,0 +1,26 @@
+{
+ "id": "pickup-truck",
+ "words": [
+  "truck",
+  "pickup truck",
+  "pickup"
+ ],
+ "emoji": [
+  "🛻"
+ ],
+ "kind": "vehicle",
+ "subject": "a red pickup truck with crates in its open back, seen from its front left",
+ "about": "A red truck with a cab for people in front, a big silver grille and an open bed behind that holds wooden crates.",
+ "shows": [
+  "transport",
+  "carrying things",
+  "vehicle parts",
+  "jobs on a farm"
+ ],
+ "moves": "its wheels go round as it drives",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it has an open back for carrying things",
+  "stand_in": "🛻"
+ }
+}
