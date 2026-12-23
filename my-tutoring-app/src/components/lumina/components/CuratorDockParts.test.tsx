@@ -7,7 +7,7 @@ import { DockSwitch, SectionTracker } from './CuratorDockParts';
 const state = vi.hoisted(() => ({ sections: [] as any[], submitted: [] as any[] }));
 vi.mock('@/contexts/LuminaAIContext', () => ({ useMicLevel: () => 0 }));
 vi.mock('../contexts/ExhibitContext', () => ({ useExhibitContext: () => ({ sections: state.sections }) }));
-vi.mock('../evaluation', () => ({ useEvaluationContext: () => ({ submittedResults: state.submitted }) }));
+vi.mock('../evaluation', () => ({ useEvaluationContext: () => ({ finishedResults: state.submitted }) }));
 vi.mock('../config/primitiveRegistry', () => ({ getPrimitive: () => ({ component: () => null, sectionTitle: 'Registry Title' }) }));
 
 const lesson = [

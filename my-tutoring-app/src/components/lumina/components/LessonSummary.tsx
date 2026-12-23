@@ -495,7 +495,7 @@ const LessonSummaryModal: React.FC<{
               Lesson Review
             </div>
             <h2 id="lesson-summary-title" className="text-3xl font-bold text-slate-100">
-              What you demonstrated
+              {skillCount > 0 ? 'What you demonstrated' : 'What you did'}
             </h2>
             <p className="text-sm text-slate-400">
               {topic ? (
@@ -671,7 +671,13 @@ export const LessonSummary: React.FC = () => {
   const [nextPicks, setNextPicks] = useState<SessionTargetObjective[]>([]);
   const [influence, setInfluence] = useState<LearnerInfluenceResponse | null>(null);
 
-  const results = context?.submittedResults ?? [];
+  const results = context?.finishedResults ?? [];
+  // Tried and not saved (signed out, or the save failed). One still being sent isn't counted.
+  const unsaved = useMemo(() => {
+    const saved = new Set((context?.submittedResults ?? []).map((r) => r.attemptId));
+    const sending = new Set((context?.pendingSubmissions ?? []).filter((e) => e.status === 'submitting').map((e) => e.result.attemptId));
+    return results.filter((r) => !saved.has(r.attemptId) && !sending.has(r.attemptId)).length;
+  }, [results, context?.submittedResults, context?.pendingSubmissions]);
   const log = context?.demonstratedSkillLog ?? [];
   const engagement = context?.sessionEngagement ?? {
     xpEarned: 0,
@@ -793,8 +799,13 @@ export const LessonSummary: React.FC = () => {
           )}{' '}
           in this lesson.
         </p>
+        {unsaved > 0 && (
+          <p className="mt-2 text-xs text-slate-500">
+            {unsaved === results.length ? 'These results weren’t saved.' : 'Some of these results weren’t saved.'}
+          </p>
+        )}
         <LuminaButton tone="primary" className="mt-4" onClick={() => setOpen(true)}>
-          Review what you learned
+          {skillCount > 0 ? 'Review what you learned' : 'See what you did'}
         </LuminaButton>
       </div>
 

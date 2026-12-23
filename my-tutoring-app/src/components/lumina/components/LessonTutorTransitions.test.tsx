@@ -12,7 +12,7 @@ const ctx = vi.hoisted(() => ({
 }));
 const openings = vi.hoisted(() => vi.fn());
 vi.mock('@/contexts/LuminaAIContext', () => ({ useLuminaAIContext: () => ctx }));
-vi.mock('../evaluation', () => ({ useEvaluationContext: () => ({ submittedResults: [] }) }));
+vi.mock('../evaluation', () => ({ useEvaluationContext: () => ({ finishedResults: [] }) }));
 vi.mock('../contexts/ExhibitContext', () => ({ useExhibitContext: () => ({
   getObjectivesForComponent: () => [], manifestItems: [],
 }) }));
