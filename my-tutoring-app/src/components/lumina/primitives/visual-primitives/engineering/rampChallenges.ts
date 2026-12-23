@@ -1,7 +1,7 @@
 /**
  * ramp-lab -- code-owned challenge pool and force model.
  *
- * The arithmetic is the answer key, so Gemini only frames the session. Keeping
+ * The arithmetic is the answer key, so the model only frames the session. Keeping
  * the pool beside the component lets the generator, UI, and contract tests all
  * consume the exact same model.
  */

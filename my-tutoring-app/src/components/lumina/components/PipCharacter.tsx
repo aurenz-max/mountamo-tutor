@@ -6,7 +6,7 @@
  * Extracted from CuratorCompanion so the character can be reused (idle screen,
  * completion screen, onboarding) and so its behaviour can be reasoned about on
  * its own. Pure presentation: it takes a mood + a live mic level and owns every
- * pixel of the performance. It knows nothing about Gemini, sessions, or prompts.
+ * pixel of the performance. It knows nothing about the model, sessions, or prompts.
  *
  * What makes it feel alive (in rough order of how much each one buys):
  *

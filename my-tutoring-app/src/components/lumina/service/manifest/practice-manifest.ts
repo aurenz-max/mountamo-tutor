@@ -2,18 +2,18 @@
  * Practice Manifest Generator
  *
  * Generates a structured manifest that pairs practice problems with
- * interactive visual primitives. Follows the same pattern as gemini-manifest.ts
+ * interactive visual primitives. Follows the same pattern as generate-manifest.ts
  * but produces a flat problem list instead of objective-centric blocks.
  */
 
-import { Type, Schema, ThinkingLevel } from "@google/genai";
+import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { PracticeManifest, CURRICULUM_SUBJECT_IDS, type VisualPrimitiveSpec } from "../../types";
-import { ai } from "../geminiClient";
+import { ai } from "../aiClient";
 import { buildPracticeVisualCatalogContext } from "./practice-visual-catalog";
 import { resolvePulseEvalModes } from "./resolvePulseEvalModes";
 import { practiceCandidates, findCanvas, type PracticeOffers } from "../core/agent-canvas/canvasCandidates";
 
-/** The id a Pulse item uses for a matched canvas, as in the lesson manifest (`gemini-manifest.ts`). */
+/** The id a Pulse item uses for a matched canvas, as in the lesson manifest (`generate-manifest.ts`). */
 const CANVAS_PREFIX = 'canvas:';
 
 /**
@@ -69,7 +69,7 @@ const getGradeLevelContext = (gradeLevel: string): string => {
 };
 
 /**
- * Gemini structured output schema for PracticeManifest
+ * AI structured output schema for PracticeManifest
  */
 const practiceManifestSchema: Schema = {
   type: Type.OBJECT,
@@ -213,9 +213,9 @@ export interface PracticeManifestOptions {
 }
 
 /**
- * Mode-based scaffolding descriptions for the Gemini prompt.
+ * Mode-based scaffolding descriptions for the AI prompt.
  * Maps IRT target_mode (1-6) to concrete content generation instructions.
- * This is the bridge between the backend calibration system and Gemini's output.
+ * This is the bridge between the backend calibration system and the model's output.
  *
  * IMPORTANT: mode controls the STRUCTURAL difficulty axis — representation
  * (concrete → pictorial → symbolic), guidance, and step count. It does NOT
@@ -310,7 +310,7 @@ Choose different visual primitives from the catalog to keep the experience fresh
 };
 
 // ===========================================================================
-// Pulse batch manifest — multi-skill, one Gemini call
+// Pulse batch manifest — multi-skill, one AI call
 // ===========================================================================
 
 /**
@@ -333,9 +333,9 @@ export interface PulseManifestItemInput {
 }
 
 /**
- * Generate a practice manifest for ALL Pulse items in one Gemini call.
+ * Generate a practice manifest for ALL Pulse items in one AI call.
  *
- * Sends the full item queue so Gemini can diversify primitive selection
+ * Sends the full item queue so the model can diversify primitive selection
  * across the entire session.
  *
  * Each manifest item's instanceId matches the Pulse item_id, preserving
@@ -454,7 +454,7 @@ Return ONLY valid JSON matching the schema.`;
   callbacks?.onProgress?.('AI is designing your session...');
 
   const responseStream = await ai.models.generateContentStream({
-    model: "gemini-flash-latest",
+    model: "smart",
     contents: prompt,
     config: {
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
@@ -491,7 +491,7 @@ Return ONLY valid JSON matching the schema.`;
 
   const manifest = JSON.parse(jsonStr) as PracticeManifest;
 
-  // Fix instanceIds: Gemini might use "problem-1" instead of the pulse item_id.
+  // Fix instanceIds: the model might use "problem-1" instead of the pulse item_id.
   // Re-stamp to ensure the identity chain is intact.
   // Stamp the subskill each item serves: the generator builds from it, not
   // from the manifest's paraphrase (problemText / intent).

@@ -34,7 +34,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  * STRUCTURALLY (each grid-mode part must be a single non-zero digit times a power
  * of ten, `d·10^k`, with the parts occupying DISTINCT places), which is a
  * different derivation from the generator's top-down subtractive `decomposeByPlace`
- * (gemini-area-model.ts:220-236). A generator whose decomposition routine drifts
+ * (generate-area-model.ts:220-236). A generator whose decomposition routine drifts
  * (e.g. emitting [12, 5] for 17, or [10, 40] with two tens) can no longer
  * false-pass: the model the student sees would label a column/row with a value
  * that is not a valid place of the factor it claims to multiply.
@@ -67,7 +67,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  *  - answer-leak. The manipulative IS the model made visible: showDimensions
  *    labels the factor parts on the headers by design, and factor mode shows the
  *    partial products for the student to reverse. The title/description are
- *    number-free by schema (gemini-area-model.ts:84-93). A leak test would fire on
+ *    number-free by schema (generate-area-model.ts:84-93). A leak test would fire on
  *    the intended visual exposure — worse than an honest gap. Leak/quality stays
  *    with /eval-test.
  *  - "correct click marked wrong" desync in its classic form is STRUCTURALLY

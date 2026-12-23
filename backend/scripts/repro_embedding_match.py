@@ -3,7 +3,7 @@ Experiment for QA §8: is primitive->skill a RETRIEVAL problem (embeddings +
 cosine), not a GENERATION problem (forced LLM best-match)?
 
 Reuses the exact technique from curriculum-authoring-service SuggestionEngine:
-  gemini-embedding-2-preview + cosine similarity + a calibrated threshold.
+  OpenAI embeddings + cosine similarity + a calibrated threshold.
 
 For each domain-bound math primitive, embed its catalog description and rank the
 37 MATHEMATICS subskills by cosine. Abstain if the best score < TAU.
@@ -25,12 +25,11 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import numpy as np
-from google import genai
 from app.core.config import settings
 from app.dependencies import get_curriculum_service
+from app.services.openai_text import openai_embed
 
-EMBEDDING_MODEL = "gemini-embedding-2-preview"
-TAU = 0.60   # same subskill-level threshold SuggestionEngine uses
+TAU = 0.45   # same subskill-level threshold SuggestionEngine uses
 
 # Catalog descriptions (math.ts) + the tester topic — the RICH signal the LLM
 # path drops. Embeddings can use it.
@@ -49,10 +48,10 @@ PRIMITIVES = [
 ]
 
 
-def embed(client, texts):
+def embed(texts):
     out = []
     for i in range(0, len(texts), 100):  # API caps batch at 100
-        resp = client.models.embed_content(model=EMBEDDING_MODEL, contents=texts[i:i + 100])
+        resp = openai_embed(settings.OPENAI_API_KEY, texts[i:i + 100])
         for e in resp.embeddings:
             v = np.array(e.values)
             n = np.linalg.norm(v)
@@ -71,13 +70,12 @@ async def main():
                 nodes.append((sk["description"], ss["id"], ss["description"]))
     print(f"Loaded {len(nodes)} {GRADE} MATHEMATICS subskills\n")
 
-    client = genai.Client(api_key=settings.GEMINI_API_KEY)
     node_texts = [f"{skd}: {ssd}" for skd, _, ssd in nodes]
-    node_vecs = embed(client, node_texts)
+    node_vecs = embed(node_texts)
     node_mat = np.vstack(node_vecs)
 
     for p in PRIMITIVES:
-        qvec = embed(client, [p["text"]])[0]
+        qvec = embed([p["text"]])[0]
         sims = node_mat @ qvec
         order = np.argsort(-sims)[:5]
         best = float(sims[order[0]])

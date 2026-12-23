@@ -40,7 +40,7 @@ Show the user the key file locations for the primitive:
 
 ```
 Component:  src/components/lumina/primitives/visual-primitives/math/<Name>.tsx
-Generator:  src/components/lumina/service/math/gemini-<name>.ts
+Generator:  src/components/lumina/service/math/generate-<name>.ts
 Catalog:    src/components/lumina/service/manifest/catalog/math.ts
 ```
 
@@ -84,7 +84,7 @@ Read the component source and the generated JSON. **Only flag issues that are ac
 ### Step 3: Visual Check
 
 Tell the user:
-> Open MathPrimitivesTester in the app, select **<primitive-id>** and mode **<mode>**, click Generate, then visually confirm the rendering. The "Generated Data (Gemini Output)" panel shows the JSON. Take a screenshot if you want me to review it.
+> Open MathPrimitivesTester in the app, select **<primitive-id>** and mode **<mode>**, click Generate, then visually confirm the rendering. The "Generated Data (the model Output)" panel shows the JSON. Take a screenshot if you want me to review it.
 
 ### Step 4: Save Report
 
@@ -188,7 +188,7 @@ If the generator uses a flattened schema (e.g., `coin0Type`, `coin1Type` instead
 2. In the API response JSON, check if the reconstructed arrays are populated
 3. If arrays are empty/missing for >50% of challenges, flag as **CRITICAL** — the flat schema pattern is unreliable for this field group
 
-**Why this matters:** Gemini Flash Lite frequently skips nullable flat-indexed fields entirely (SP-14 in EVAL_TRACKER). The generator silently produces challenges with missing visual data.
+**Why this matters:** the model frequently skips nullable flat-indexed fields entirely (SP-14 in EVAL_TRACKER). The generator silently produces challenges with missing visual data.
 
 ### Rule G3: Eval mode semantic differentiation
 
@@ -208,7 +208,7 @@ For every challenge, verify that the **correct answer can be derived from what t
 2. If the challenge shows two groups and asks "which is more?" → check `correctGroup` matches the actual values
 3. If the instruction mentions specific items but the data shows different items → flag as **CRITICAL** (instruction-data mismatch)
 
-**Anti-pattern:** Generator computes `correctTotal` from Gemini's claimed value instead of from the actual `displayedCoins`. Always recompute answers from the visual data.
+**Anti-pattern:** Generator computes `correctTotal` from the model's claimed value instead of from the actual `displayedCoins`. Always recompute answers from the visual data.
 
 ### Rule G5: Fallback quality audit
 
@@ -315,7 +315,7 @@ curl -s ".../eval-test?componentId=bar-model&evalMode=$M&topic=Books%20read%20th
 curl -s ".../eval-test?componentId=bar-model&evalMode=$M&topic=Books%20read%20this%20week&gradeLevel=grade%202&difficulty=hard"
 ```
 
-Generation has natural variance (each challenge is an independent Gemini call), so
+Generation has natural variance (each challenge is an independent AI call), so
 judge the DISTRIBUTION across a tier's challenges, not one challenge — and compare
 easy-vs-hard, not adjacent tiers, for the clearest signal.
 
@@ -386,7 +386,7 @@ flag per above.
 | `src/components/lumina/service/manifest/catalog/literacy.ts` | Literacy eval mode definitions |
 | `src/components/lumina/primitives/visual-primitives/math/` | Math components |
 | `src/components/lumina/primitives/visual-primitives/literacy/` | Literacy components |
-| `src/components/lumina/service/math/gemini-*.ts` | Math generators |
-| `src/components/lumina/service/literacy/gemini-*.ts` | Literacy generators |
+| `src/components/lumina/service/math/generate-*.ts` | Math generators |
+| `src/components/lumina/service/literacy/generate-*.ts` | Literacy generators |
 | `my-tutoring-app/qa/eval-reports/` | Report output directory |
 | `my-tutoring-app/qa/EVAL_TRACKER.md` | Central issue tracker for dev team — updated every run |

@@ -11,7 +11,7 @@ import { asRecordArray, checkAnswerVariety, containsWord, parseScopeCeiling } fr
  *      correct = |parsed − expectedAnswer| ≤ tolerance.
  * The π CONVENTION is pinned on screen: the answer panel prints "Use π ≈ 3.14"
  * for every mode except discover_pi (:968-970), and the generator builds every
- * key with PI_APPROX = 3.14 (gemini-circle-explorer.ts:285), with tolerance
+ * key with PI_APPROX = 3.14 (generate-circle-explorer.ts:285), with tolerance
  * max(0.5, 2%·|expected|) for lengths/areas, 0.15 for the discover_pi ratio and
  * 0.2 for reverse radii. So the oracle's question is never "is the key equal to
  * the mathematically pure value" — it is "does a student who follows the
@@ -75,7 +75,7 @@ import { asRecordArray, checkAnswerVariety, containsWord, parseScopeCeiling } fr
  *    and answering is GATED on unrolling (needsUnrollFirst, :236) — the reveal
  *    IS the discovery design, so text stating 3.14 is not a leak there.
  *  - title/description leaks: the wrapper schema instructs number-free text
- *    (gemini-circle-explorer.ts:832) and a π discussion in a description would
+ *    (generate-circle-explorer.ts:832) and a π discussion in a description would
  *    false-fire; per-challenge text is the surface that matters.
  *  - true-π grading beyond discover_pi: the answer panel pins "Use π ≈ 3.14";
  *    whether the tolerance also admits a true-π computation is generator
@@ -114,7 +114,7 @@ const ANSWER_KIND_BY_SHAPE: Record<string, string> = {
 
 /**
  * Intrinsic RADIUS ceilings from the generator's builder ranges
- * (gemini-circle-explorer.ts): discover_pi randInt(3,10); circumference radius
+ * (generate-circle-explorer.ts): discover_pi randInt(3,10); circumference radius
  * variant randInt(2,15) (diameter variant ≤ 12); area randInt(2,12); reverse
  * randInt(3,15); composite semicircles randInt(2,12), circle_in_square
  * randInt(2,8). Used only when no explicit/topic ceiling exists.

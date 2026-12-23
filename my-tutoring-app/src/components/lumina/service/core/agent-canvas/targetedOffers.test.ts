@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
-vi.mock('../../geminiClient', () => ({ ai: {} }));
+vi.mock('../../aiClient', () => ({ ai: {} }));
 
 import { targetedOffers } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';

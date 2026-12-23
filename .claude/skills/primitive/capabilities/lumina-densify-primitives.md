@@ -175,10 +175,10 @@ REVISE: multiplication-explorer
 | Strategy | When | Example | Reliability |
 |----------|------|---------|-------------|
 | **post-filter** | Constrain output by data properties | `elapsed_hour`: filter to whole-hour intervals | High (deterministic) |
-| **prompt-constrain** | Tell Gemini to generate differently | `fluency_small`: "factors ≤5 only" | Medium (~70% compliance) |
+| **prompt-constrain** | Tell the model to generate differently | `fluency_small`: "factors ≤5 only" | Medium (~70% compliance) |
 | **config-param** | Generator already has a narrowing config | `add_regroup_3digit`: set `digitCount: 3` | High (if config exists) |
 
-Prefer post-filter for reliability. Gemini ignores prompt constraints ~30% of the time.
+Prefer post-filter for reliability. The model ignores prompt constraints ~30% of the time.
 
 **If the mode has unique challengeTypes** (not shared with any other mode), no differentiation is needed — the existing `constrainChallengeTypeEnum` machinery handles it automatically.
 
@@ -236,21 +236,21 @@ These are simple find-and-replace edits. No subagent needed for small batches; u
 #### Step 1: Assess generator architecture
 
 Read the existing generator for the primitive:
-`my-tutoring-app/src/components/lumina/service/<domain>/gemini-<id>.ts`
+`my-tutoring-app/src/components/lumina/service/<domain>/generate-<id>.ts`
 
 Determine which pattern it uses:
 - **Orchestrator pattern** (per-mode sub-generators with `Promise.all`): Adding a new mode means adding a new sub-generator function + wiring it into the orchestrator dispatch. This is the preferred pattern for 3+ challenge types.
-- **Single-schema pattern** (one Gemini call): If the primitive has 3+ challenge types and still uses a single monolithic schema, **refactor to the orchestrator pattern first** before adding the new mode. Monolithic schemas with 6+ types cause Gemini to produce malformed JSON.
+- **Single-schema pattern** (one AI call): If the primitive has 3+ challenge types and still uses a single monolithic schema, **refactor to the orchestrator pattern first** before adding the new mode. Monolithic schemas with 6+ types cause the model to produce malformed JSON.
 
 **When to refactor to orchestrator:**
 - The generator uses a single schema with 3+ challenge types
 - The schema has deeply nested arrays (especially operations-within-challenges)
-- Gemini is dropping fields or producing malformed output
+- the model is dropping fields or producing malformed output
 
 See the `/primitive` skill (Phase 4, Task 2) for the orchestrator pattern reference. Key examples:
-- `service/literacy/gemini-word-sorter.ts` — canonical orchestrator
-- `service/math/gemini-number-line.ts` — orchestrator with identify-mode differentiation
-- `service/calendar/gemini-timeline-builder.ts` — per-type schemas
+- `service/literacy/generate-word-sorter.ts` — canonical orchestrator
+- `service/math/generate-number-line.ts` — orchestrator with identify-mode differentiation
+- `service/calendar/generate-timeline-builder.ts` — per-type schemas
 
 #### Step 2: Registration (parallel subagents)
 
@@ -312,7 +312,7 @@ Only needed when the new mode **shares challengeTypes with an existing mode** or
 Modify the generator for a Lumina primitive. Follow the `/primitive` skill's Phase 4 patterns.
 
 Primitive ID: `<id>`
-Generator file: `my-tutoring-app/src/components/lumina/service/<domain>/gemini-<id>.ts`
+Generator file: `my-tutoring-app/src/components/lumina/service/<domain>/generate-<id>.ts`
 
 Generator architecture: <orchestrator | single-schema>
 
@@ -339,7 +339,7 @@ Tasks:
 <if single-schema AND needs refactor to orchestrator>
 The generator uses a single monolithic schema with 3+ types. Refactor to orchestrator pattern:
 
-1. Read the existing generator and ONE orchestrator reference (e.g., `gemini-word-sorter.ts`)
+1. Read the existing generator and ONE orchestrator reference (e.g., `generate-word-sorter.ts`)
 2. Break the schema into per-type sub-schemas (flat fields, no deeply nested arrays)
 3. Create per-type sub-generator functions with focused prompts
 4. Write the orchestrator function that:
@@ -357,10 +357,10 @@ The generator uses a single monolithic schema with 3+ types. Refactor to orchest
 | Strategy | When | Example | Reliability |
 |----------|------|---------|-------------|
 | **post-filter** | Constrain output by data properties | `identify`: all values ≤ 10 and integers | High (deterministic) |
-| **prompt-constrain** | Tell Gemini to generate differently | `identify`: "range 0-10, K-level language" | Medium (~70% compliance) |
+| **prompt-constrain** | Tell the model to generate differently | `identify`: "range 0-10, K-level language" | Medium (~70% compliance) |
 | **config-param** | Generator already has a narrowing config | `add_regroup_3digit`: set `digitCount: 3` | High (if config exists) |
 
-**Best practice: use BOTH prompt-constrain + post-filter together.** The prompt steers Gemini toward correct output, and the post-filter catches the ~30% that Gemini gets wrong. This is more reliable than either strategy alone.
+**Best practice: use BOTH prompt-constrain + post-filter together.** The prompt steers the model toward correct output, and the post-filter catches the ~30% that the model gets wrong. This is more reliable than either strategy alone.
 
 ---
 
@@ -444,7 +444,7 @@ Present the final state:
 ### Files Modified
 - `catalog/<domain>.ts` — revised N betas, added N modes
 - `problem_type_registry.py` — matching changes
-- `gemini-<id>.ts` — added differentiation for N modes (if any)
+- `generate-<id>.ts` — added differentiation for N modes (if any)
 
 ### Updated Ladder
 | Mode | β | Gap | Status |
@@ -486,7 +486,7 @@ When processing multiple primitives (from PRD or domain audit):
 2. **Bilateral edits are mandatory.** Every beta change MUST touch both `catalog/<domain>.ts` AND `problem_type_registry.py` in the same pass. The registry is the source of truth — when mismatches exist, align the catalog to the registry. Missing registry entries for a primitive are always a bug; add them.
 3. **Maintain beta-ascending order** in catalog evalModes arrays.
 4. **Differentiation is mandatory** when two modes share challengeTypes. The IRT model can't distinguish modes that produce identical output.
-5. **Post-filter > prompt-constrain** for reliability (deterministic vs ~70% Gemini compliance).
+5. **Post-filter > prompt-constrain** for reliability (deterministic vs ~70% the model compliance).
 6. **Minimum 3 challenges** must survive any post-filter. Below 3 = generation failure.
 7. **Check ripple effects.** Revising one beta can create a new gap elsewhere in the ladder. Always recompute the full ladder after revisions.
 8. **Cross-primitive transitions matter.** A student finishing `time-sequencer:read-schedule` (β 4.0) starting `analog-clock:read` (β 1.5) is a 2.5 drop — that's fine (easier). But the reverse (graduating from a β 1.5 mode into a β 4.0 mode on another primitive) is a cliff.

@@ -504,7 +504,7 @@ ref_beta = min_calibrated_beta + (max_calibrated_beta - min_calibrated_beta) * f
 
 **Escalation pattern:** When the system selects MC items, it should prefer higher tiers as θ rises — recall items have maximum information near θ=1.5, while evaluate items peak near θ=6.0. This aligns naturally with the existing `select_best_mode()` information-maximizing logic.
 
-**Files:** `CalibrationSimulator.tsx`, `calibration-sim/route.ts`, `config/discrimination_priors.py`, `problem_type_registry.py`, `gemini-knowledge-check.ts`, `practice-manifest.ts`, `practice-content-hydrator.ts`, `PulseActivityRenderer.tsx`
+**Files:** `CalibrationSimulator.tsx`, `calibration-sim/route.ts`, `config/discrimination_priors.py`, `problem_type_registry.py`, `generate-knowledge-check.ts`, `practice-manifest.ts`, `practice-content-hydrator.ts`, `PulseActivityRenderer.tsx`
 
 ### 6.6 Response Time as Signal (Future)
 

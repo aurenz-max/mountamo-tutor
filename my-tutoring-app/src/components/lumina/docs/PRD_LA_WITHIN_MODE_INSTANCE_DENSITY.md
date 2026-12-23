@@ -3,7 +3,7 @@
 **Status:** Draft (2026-05-26 — primitive-by-primitive audit completed)
 **Priority:** High — affects every K-6 literacy primitive's ability to legitimately measure mastery
 **Audience:** Product, Engineering
-**Scope:** K-6 language arts. 27 generators in [service/literacy/](../service/literacy/), plus [sentence-analyzer](../service/sentence-analyzer/gemini-sentence-analyzer.ts), [word-builder](../service/word-builder/gemini-word-builder.ts), [interactive-passage](../service/interactive-passage/gemini-interactive-passage.ts), and [passage-studio/judge.ts](../service/passage-studio/judge.ts). Mirrors [PRD_WITHIN_MODE_INSTANCE_DENSITY](PRD_WITHIN_MODE_INSTANCE_DENSITY.md) §5a for math.
+**Scope:** K-6 language arts. 27 generators in [service/literacy/](../service/literacy/), plus [sentence-analyzer](../service/sentence-analyzer/generate-sentence-analyzer.ts), [word-builder](../service/word-builder/generate-word-builder.ts), [interactive-passage](../service/interactive-passage/generate-interactive-passage.ts), and [passage-studio/judge.ts](../service/passage-studio/judge.ts). Mirrors [PRD_WITHIN_MODE_INSTANCE_DENSITY](PRD_WITHIN_MODE_INSTANCE_DENSITY.md) §5a for math.
 **Companion:** [PLAN_LA_INSTANCE_COUNT_TIER_SWEEP.md](PLAN_LA_INSTANCE_COUNT_TIER_SWEEP.md) — per-primitive worksheet, refactor recipe, status tracker. Use it at the start of every session; this PRD owns the rationale, the plan owns the execution.
 
 **Headline finding from the 2026-05-26 audit (see [§11](#11-per-primitive-audit-summary-2026-05-26)):** of 30 LA generators, **15 currently emit exactly 1 instance per session** — almost every passage-shaped, production-shaped, and analysis-shaped primitive. The suite-wide instance density is the inverse of the math suite's pre-sweep state. This is the single largest mastery-measurement gap in the literacy catalog.
@@ -22,24 +22,24 @@ The current count landscape (2026-05-26 audit of all 30 generators — full tabl
 
 | Primitive | Current count | Pattern site |
 |---|---|---|
-| `rhyme-studio` | **9** | [gemini-rhyme-studio.ts:185](../service/literacy/gemini-rhyme-studio.ts#L185) — `config?.challengeCount ?? 9` |
-| `sound-swap` | **9** | [gemini-sound-swap.ts:439](../service/literacy/gemini-sound-swap.ts#L439) — `config?.challengeCount ?? 9` |
-| `syllable-clapper` | **8** | [gemini-syllable-clapper.ts:138](../service/literacy/gemini-syllable-clapper.ts#L138) — `config?.challengeCount ?? 8` |
-| `phoneme-explorer` | **5** | [gemini-phoneme-explorer.ts](../service/literacy/gemini-phoneme-explorer.ts) — sub-T1, bump needed |
-| `word-workout` | **5** | [gemini-word-workout.ts:457](../service/literacy/gemini-word-workout.ts#L457) — `config?.challengeCount \|\| 5` |
+| `rhyme-studio` | **9** | [generate-rhyme-studio.ts:185](../service/literacy/generate-rhyme-studio.ts#L185) — `config?.challengeCount ?? 9` |
+| `sound-swap` | **9** | [generate-sound-swap.ts:439](../service/literacy/generate-sound-swap.ts#L439) — `config?.challengeCount ?? 9` |
+| `syllable-clapper` | **8** | [generate-syllable-clapper.ts:138](../service/literacy/generate-syllable-clapper.ts#L138) — `config?.challengeCount ?? 8` |
+| `phoneme-explorer` | **5** | [generate-phoneme-explorer.ts](../service/literacy/generate-phoneme-explorer.ts) — sub-T1, bump needed |
+| `word-workout` | **5** | [generate-word-workout.ts:457](../service/literacy/generate-word-workout.ts#L457) — `config?.challengeCount \|\| 5` |
 
 **Bucket B — "Range in the prompt, no pinning." Count only constrained by an English phrase Gemini may ignore.**
 
 | Primitive | Prompt range | Pattern site | Audit note |
 |---|---|---|---|
-| `letter-spotter` | "Generate 6-8 challenges" | [gemini-letter-spotter.ts:221](../service/literacy/gemini-letter-spotter.ts#L221) | But per-mode docs say "2-3 challenges per session" ([L27,33,40](../service/literacy/gemini-letter-spotter.ts#L27)) — **prompt is internally contradictory.** |
-| `letter-sound-link` | "Generate 6-8 challenges" | [gemini-letter-sound-link.ts:306](../service/literacy/gemini-letter-sound-link.ts#L306) | Same contradiction with per-mode "2-3 challenges per session" ([L23,30,38](../service/literacy/gemini-letter-sound-link.ts#L23)). |
-| `cvc-speller` | "4-6 challenges total" | [gemini-cvc-speller.ts:265](../service/literacy/gemini-cvc-speller.ts#L265) | Schema-level range, no pin. |
-| `word-sorter` | "Generate 3-4 challenges" | [gemini-word-sorter.ts:304](../service/literacy/gemini-word-sorter.ts#L304) | Three prompt sites (binary/ternary/match_pairs each repeat). |
-| `sentence-builder` | "3-4 challenges per session" | [gemini-sentence-builder.ts:192](../service/literacy/gemini-sentence-builder.ts#L192) | Per-grade ranges 3-4 across modes, varying with grade. |
-| `context-clues-detective` | "3-4 challenges" | [gemini-context-clues-detective.ts:243](../service/literacy/gemini-context-clues-detective.ts#L243) | Per-grade override (3 for G2, 3-4 for G3+). |
-| `word-builder` | 4-6 `targets` per activity | [gemini-word-builder.ts](../service/word-builder/gemini-word-builder.ts) | Uses `targets[]`, not `challenges[]`. |
-| `sentence-analyzer` | unspecified | [gemini-sentence-analyzer.ts](../service/sentence-analyzer/gemini-sentence-analyzer.ts) | No count instruction; Gemini decides. **Worst form of Bucket B.** |
+| `letter-spotter` | "Generate 6-8 challenges" | [generate-letter-spotter.ts:221](../service/literacy/generate-letter-spotter.ts#L221) | But per-mode docs say "2-3 challenges per session" ([L27,33,40](../service/literacy/generate-letter-spotter.ts#L27)) — **prompt is internally contradictory.** |
+| `letter-sound-link` | "Generate 6-8 challenges" | [generate-letter-sound-link.ts:306](../service/literacy/generate-letter-sound-link.ts#L306) | Same contradiction with per-mode "2-3 challenges per session" ([L23,30,38](../service/literacy/generate-letter-sound-link.ts#L23)). |
+| `cvc-speller` | "4-6 challenges total" | [generate-cvc-speller.ts:265](../service/literacy/generate-cvc-speller.ts#L265) | Schema-level range, no pin. |
+| `word-sorter` | "Generate 3-4 challenges" | [generate-word-sorter.ts:304](../service/literacy/generate-word-sorter.ts#L304) | Three prompt sites (binary/ternary/match_pairs each repeat). |
+| `sentence-builder` | "3-4 challenges per session" | [generate-sentence-builder.ts:192](../service/literacy/generate-sentence-builder.ts#L192) | Per-grade ranges 3-4 across modes, varying with grade. |
+| `context-clues-detective` | "3-4 challenges" | [generate-context-clues-detective.ts:243](../service/literacy/generate-context-clues-detective.ts#L243) | Per-grade override (3 for G2, 3-4 for G3+). |
+| `word-builder` | 4-6 `targets` per activity | [generate-word-builder.ts](../service/word-builder/generate-word-builder.ts) | Uses `targets[]`, not `challenges[]`. |
+| `sentence-analyzer` | unspecified | [generate-sentence-analyzer.ts](../service/sentence-analyzer/generate-sentence-analyzer.ts) | No count instruction; Gemini decides. **Worst form of Bucket B.** |
 
 **Bucket C — "Structurally 1 instance per session." The mastery-measurement crisis.** Every passage-shaped, production-shaped, and single-artifact analysis primitive. See [§11](#11-per-primitive-audit-summary-2026-05-26) for the full list — `interactive-passage`, `listen-and-respond`, `read-aloud-studio`, `decodable-reader`, `story-map`, `text-structure-analyzer`, `character-web`, `evidence-finder`, `figurative-language-finder`, `genre-explorer`, `poetry-lab` (both modes), `paragraph-architect`, `story-planner`, `opinion-builder`, `revision-workshop`, `spelling-pattern-explorer`. **Fifteen of thirty.**
 
@@ -375,23 +375,23 @@ Verified by reading each generator's `CHALLENGE_TYPE_DOCS` (or schema enum), `se
 
 | Primitive | Generator pattern site | Modes | Current | Tier | Recommended | Audio | Speech |
 |---|---|---|---|---|---|---|---|
-| `rhyme-studio` | [L185](../service/literacy/gemini-rhyme-studio.ts#L185) | `recognition`, `identification`, `production` | 9 | T1 (prod → T2) | 9 / 9 / 6 | Yes (pool) | `production` only |
-| `sound-swap` | [L439](../service/literacy/gemini-sound-swap.ts#L439) | `addition`, `deletion`, `substitution` | 9 | T1 | 9 (hold) | Yes (pool) | — |
-| `syllable-clapper` | [L138](../service/literacy/gemini-syllable-clapper.ts#L138) | `easy`, `medium`, `hard` | 8 | T1 | 8 (hold) | Yes (pool) | — |
-| `phoneme-explorer` | [L302](../service/literacy/gemini-phoneme-explorer.ts) | `isolate`, `blend`, `segment`, `manipulate` | 5 | T1 | 7 ↑ | Yes (pool) | — |
-| `word-workout` | [L457](../service/literacy/gemini-word-workout.ts#L457) | `real_vs_nonsense`, `picture_match`, `word_chains`, `sentence_reading` | 5 | T1 / T3 split | 8 / 7 / 4 / 4 | Yes (TTS directives) | — |
+| `rhyme-studio` | [L185](../service/literacy/generate-rhyme-studio.ts#L185) | `recognition`, `identification`, `production` | 9 | T1 (prod → T2) | 9 / 9 / 6 | Yes (pool) | `production` only |
+| `sound-swap` | [L439](../service/literacy/generate-sound-swap.ts#L439) | `addition`, `deletion`, `substitution` | 9 | T1 | 9 (hold) | Yes (pool) | — |
+| `syllable-clapper` | [L138](../service/literacy/generate-syllable-clapper.ts#L138) | `easy`, `medium`, `hard` | 8 | T1 | 8 (hold) | Yes (pool) | — |
+| `phoneme-explorer` | [L302](../service/literacy/generate-phoneme-explorer.ts) | `isolate`, `blend`, `segment`, `manipulate` | 5 | T1 | 7 ↑ | Yes (pool) | — |
+| `word-workout` | [L457](../service/literacy/generate-word-workout.ts#L457) | `real_vs_nonsense`, `picture_match`, `word_chains`, `sentence_reading` | 5 | T1 / T3 split | 8 / 7 / 4 / 4 | Yes (TTS directives) | — |
 
 **Bucket B — Range in prompt or unspecified. Disambiguation sweep targets.**
 
 | Primitive | Source of "count" | Modes | Current | Tier | Recommended | Audit note |
 |---|---|---|---|---|---|---|
-| `letter-spotter` | [L221](../service/literacy/gemini-letter-spotter.ts#L221) outer + per-mode docs | `name_it`, `find_it`, `match_it` | 6-8 outer / 2-3 per-mode | T1 | 8 / 8 / 10 | **Prompt contradicts itself**; resolve in PR |
-| `letter-sound-link` | [L306](../service/literacy/gemini-letter-sound-link.ts#L306) outer + per-mode docs | `see_hear`, `hear_see`, `keyword_match` | 6-8 outer / 2-3 per-mode | T1 | 8 / 8 / 8 | Same contradiction; Phase 0 audio gated |
-| `cvc-speller` | [L265 prompt](../service/literacy/gemini-cvc-speller.ts#L265) | `fill_vowel`, `spell_word`, `word_sort` | 4-6 prompt | T2 | 6 / 5 / 5 | Audio per word (pool-able) |
-| `word-sorter` | [L304](../service/literacy/gemini-word-sorter.ts#L304), [L357](../service/literacy/gemini-word-sorter.ts#L357), [L411](../service/literacy/gemini-word-sorter.ts#L411) | `binary_sort`, `ternary_sort`, `match_pairs` | 3-4 prompt | T2 / T3 | 5 / 4 / 5 | Each sort has 6-10 within-challenge cards |
-| `word-builder` | `targets[]` length per [generator](../service/word-builder/gemini-word-builder.ts) | `simple_affix`, `compound_affix`, `greek_latin`, `multi_morpheme` | 4-6 targets | T2 / T3 | 6 / 5 / 4 / 4 | Uses `targets`, not `challenges` |
-| `sentence-builder` | [L180-237 per-grade](../service/literacy/gemini-sentence-builder.ts#L180) | `simple`, `compound`, `complex`, `compound_complex` | 3-4 prompt | T2 / T3 | 5 / 4 / 4 / 4 | Per-grade ranges currently |
-| `context-clues-detective` | [L159-200 per-grade](../service/literacy/gemini-context-clues-detective.ts#L159) | `definition`, `synonym`, `antonym`, `example`, `inference` | 3-4 prompt | T3 | 4 (all modes) | Each "challenge" has its own 3-8s passage |
+| `letter-spotter` | [L221](../service/literacy/generate-letter-spotter.ts#L221) outer + per-mode docs | `name_it`, `find_it`, `match_it` | 6-8 outer / 2-3 per-mode | T1 | 8 / 8 / 10 | **Prompt contradicts itself**; resolve in PR |
+| `letter-sound-link` | [L306](../service/literacy/generate-letter-sound-link.ts#L306) outer + per-mode docs | `see_hear`, `hear_see`, `keyword_match` | 6-8 outer / 2-3 per-mode | T1 | 8 / 8 / 8 | Same contradiction; Phase 0 audio gated |
+| `cvc-speller` | [L265 prompt](../service/literacy/generate-cvc-speller.ts#L265) | `fill_vowel`, `spell_word`, `word_sort` | 4-6 prompt | T2 | 6 / 5 / 5 | Audio per word (pool-able) |
+| `word-sorter` | [L304](../service/literacy/generate-word-sorter.ts#L304), [L357](../service/literacy/generate-word-sorter.ts#L357), [L411](../service/literacy/generate-word-sorter.ts#L411) | `binary_sort`, `ternary_sort`, `match_pairs` | 3-4 prompt | T2 / T3 | 5 / 4 / 5 | Each sort has 6-10 within-challenge cards |
+| `word-builder` | `targets[]` length per [generator](../service/word-builder/generate-word-builder.ts) | `simple_affix`, `compound_affix`, `greek_latin`, `multi_morpheme` | 4-6 targets | T2 / T3 | 6 / 5 / 4 / 4 | Uses `targets`, not `challenges` |
+| `sentence-builder` | [L180-237 per-grade](../service/literacy/generate-sentence-builder.ts#L180) | `simple`, `compound`, `complex`, `compound_complex` | 3-4 prompt | T2 / T3 | 5 / 4 / 4 / 4 | Per-grade ranges currently |
+| `context-clues-detective` | [L159-200 per-grade](../service/literacy/generate-context-clues-detective.ts#L159) | `definition`, `synonym`, `antonym`, `example`, `inference` | 3-4 prompt | T3 | 4 (all modes) | Each "challenge" has its own 3-8s passage |
 | `sentence-analyzer` | _none_ | `identify_pos`, `identify_role`, `label_all`, `parse_structure` | unspecified | T2 / T3 | 5 / 5 / 4 / 4 | **No count instruction in code** — worst Bucket B |
 
 **Bucket C — Structurally 1 instance per session. Refactor required.**

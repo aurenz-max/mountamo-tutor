@@ -26,7 +26,7 @@ interface InteractiveWorkspaceProps {
   sessionId?: string | null;
   currentProblem?: any;
   currentScene?: any;
-  geminiSpeaking?: boolean; // Add this prop to know when the tutor is speaking
+  aiSpeaking?: boolean; // Add this prop to know when the tutor is speaking
 }
 
 const InteractiveWorkspace = forwardRef(({ 
@@ -36,7 +36,7 @@ const InteractiveWorkspace = forwardRef(({
   sessionId = null,
   currentProblem: externalProblem = null,
   currentScene: externalScene = null,
-  geminiSpeaking = false
+  aiSpeaking = false
 }, ref) => {
   // Problem state
   const [currentProblem, setCurrentProblem] = useState<any>(externalProblem);
@@ -54,7 +54,7 @@ const InteractiveWorkspace = forwardRef(({
   const [showTutor, setShowTutor] = useState(true);
   const [tutorPosition, setTutorPosition] = useState<'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'>('bottom-right');
   const [tutorMood, setTutorMood] = useState<'idle' | 'talking' | 'waving' | 'happy' | 'questioning'>(
-    geminiSpeaking ? 'talking' : 'idle'
+    aiSpeaking ? 'talking' : 'idle'
   );
 
   // Flag to track initial connection
@@ -63,7 +63,7 @@ const InteractiveWorkspace = forwardRef(({
   
   // Store previous tutor states for comparison
   const prevProblemRef = useRef(null);
-  const prevGeminiSpeakingRef = useRef(geminiSpeaking);
+  const prevAISpeakingRef = useRef(aiSpeaking);
   
   // Timer references for mood state management
   const moodTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -112,8 +112,8 @@ const InteractiveWorkspace = forwardRef(({
         
         // Schedule return to default state
         moodTimerRef.current = setTimeout(() => {
-          console.log(`Mood duration elapsed (${duration}ms), returning to ${geminiSpeaking ? 'talking' : 'idle'}`);
-          setTutorMood(geminiSpeaking ? 'talking' : 'idle');
+          console.log(`Mood duration elapsed (${duration}ms), returning to ${aiSpeaking ? 'talking' : 'idle'}`);
+          setTutorMood(aiSpeaking ? 'talking' : 'idle');
           moodFlagsRef.current.inTransition = false;
           moodFlagsRef.current.forceOverride = false;
           moodTimerRef.current = null;
@@ -142,24 +142,24 @@ const InteractiveWorkspace = forwardRef(({
     }
   }, [sessionId]);
 
-  // Handle geminiSpeaking changes
+  // Handle aiSpeaking changes
   useEffect(() => {
     // If speaking state changed and we're not in a special animation
-    if (geminiSpeaking !== prevGeminiSpeakingRef.current) {
-      console.log(`Speaking state changed: ${prevGeminiSpeakingRef.current} → ${geminiSpeaking}`);
-      prevGeminiSpeakingRef.current = geminiSpeaking;
+    if (aiSpeaking !== prevAISpeakingRef.current) {
+      console.log(`Speaking state changed: ${prevAISpeakingRef.current} → ${aiSpeaking}`);
+      prevAISpeakingRef.current = aiSpeaking;
       
       // Only change mood if we're not in a temporary transition
       // or if it's been more than 2 seconds since the last mood change
       const timeSinceLastChange = Date.now() - moodFlagsRef.current.lastMoodChange;
       if (!moodFlagsRef.current.inTransition || timeSinceLastChange > 2000) {
-        setTutorMoodSafely(geminiSpeaking ? 'talking' : 'idle');
+        setTutorMoodSafely(aiSpeaking ? 'talking' : 'idle');
       } else {
         // Flag that we should force override after current transition
         moodFlagsRef.current.forceOverride = true;
       }
     }
-  }, [geminiSpeaking]);
+  }, [aiSpeaking]);
 
   // Handle problem changes
   useEffect(() => {
@@ -606,7 +606,7 @@ const InteractiveWorkspace = forwardRef(({
             {showTutor && (
               <div className={`tutor-character-position tutor-position-${tutorPosition}`}>
                 <TutorCharacter 
-                  isSpeaking={geminiSpeaking}
+                  isSpeaking={aiSpeaking}
                   mood={tutorMood}
                   size="large"
                   isTheaterMode={isTheaterMode}

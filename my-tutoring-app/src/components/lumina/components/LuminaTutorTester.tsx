@@ -543,7 +543,7 @@ const LuminaTutorTesterContent: React.FC<LuminaTutorTesterProps> = ({ onBack }) 
                 Live Connection
               </h3>
               <p className="text-slate-500 text-xs mb-3">
-                Connect to the backend WebSocket to test scaffolding in real-time with Gemini.
+                Connect to the backend WebSocket to test scaffolding in real-time with the model.
               </p>
             </div>
 

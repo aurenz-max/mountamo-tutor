@@ -1,5 +1,5 @@
 /**
- * The spoken key's fields as a Gemini schema fragment, the generation half of `components/live-activity/spokenKey.ts`
+ * The spoken key's fields as an AI schema fragment, the generation half of `components/live-activity/spokenKey.ts`
  * (2026-10-18). A spoken generator spreads it into its item schema, so every spoken primitive asks the model for
  * the same key and `spokenKeyText` writes the same judging sentence from it. `answer` describes `expectedAnswer`
  * for this generator (what a five-year-old says, a number left empty for code, an anchor wording of an idea).
@@ -7,7 +7,7 @@
  * Flat strings only: `alsoAccept` is ONE comma-separated string the generator splits, because a nested
  * array in a per-item schema is where the model's JSON breaks.
  */
-import { Type, type Schema } from '@google/genai';
+import { Type, type Schema } from './aiProvider/aiTypes';
 
 export function spokenKeyProperties(answer: string): Record<string, Schema> {
   return {

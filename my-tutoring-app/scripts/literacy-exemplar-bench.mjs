@@ -11,9 +11,8 @@ const read=p=>JSON.parse(readFileSync(join(out,p),'utf8'));
 const literacy=read('catalog.json');
 const all=buildInput({candidateIds:literacy.map(c=>c.id)},literacy).candidates;
 const cards=taskCards(all),queries=read('protocol.json').queries;
-if(!process.env.GEMINI_API_KEY)process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-const {GoogleGenAI}=await import('@google/genai');const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
-  const docs=[];
+if(!process.env.OPENAI_API_KEY)process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+const {ai}=await import('./lib/ai.mjs');  const docs=[];
   for(const c of literacy) {
     if(!existsSync(join(out,`reviewed/${c.id}.json`)))continue;
     const r=read(`reviewed/${c.id}.json`);

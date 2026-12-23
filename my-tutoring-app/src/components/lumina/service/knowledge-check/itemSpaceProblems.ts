@@ -5,8 +5,8 @@
  * quantity, an extra number, the answer stated, no question) is replaced by the space's plain question,
  * so a problem never ships off its spec. Works for any space; nothing here is strand-specific.
  */
-import { Type } from '@google/genai';
-import { ai } from '../geminiClient';
+import { Type } from '../aiProvider/aiTypes';
+import { ai } from '../aiClient';
 import type { MultipleChoiceProblemData, ProblemDifficulty } from '../../types';
 import { getItemSpace, tierPick, type ItemSpaceId } from '../itemSpace';
 
@@ -63,7 +63,7 @@ export async function buildItemSpaceMcProblems(opts: {
   let written: Record<string, { question: string; rationale: string }> = {};
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-flash-lite-latest',
+      model: 'fast',
       contents: `Write one short word problem for each spec, for a ${space.wordingGrade} learner: one to three short sentences `
         + 'about everyday things, ending with a question. Each problem must be exactly its computation, using ONLY the '
         + 'given quantities (every one of them, written as given), and must never state the answer. Vary the people and '

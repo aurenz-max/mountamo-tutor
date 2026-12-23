@@ -20,10 +20,10 @@ const server = await vite.createServer({ configFile: false, root: ROOT, logLevel
 const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
 const { numberTracerDiagnosisEvidence } = await runner.import('/src/components/lumina/primitives/visual-primitives/math/numberTracerEvidence.ts');
 const remediation = await runner.import('/src/components/lumina/service/math/numberTracerRemediation.ts');
-const { buildSequenceChallenges } = await runner.import('/src/components/lumina/service/math/gemini-number-tracer.ts');
+const { buildSequenceChallenges } = await runner.import('/src/components/lumina/service/math/generate-number-tracer.ts');
 const { planLearningAdaptation } = await runner.import('/src/components/lumina/service/generation/planLearningAdaptation.ts');
 // Importing the generation service registers every generator in the shared registry instance.
-const { normalizeGradeLevel } = await runner.import('/src/components/lumina/service/geminiService.ts');
+const { normalizeGradeLevel } = await runner.import('/src/components/lumina/service/lessonService.ts');
 const { getGenerator } = await runner.import('/src/components/lumina/service/registry/contentRegistry.ts');
 
 const STAGES = (process.env.STAGES ?? 'R,P0,D,P,G').split(',');

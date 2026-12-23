@@ -252,9 +252,9 @@ pool.toPromptSection({
 
 | Generator | Function used | Notes |
 |---|---|---|
-| `gemini-base-ten-blocks.ts` | `createNumberPool` | `minNonZeroDigits: 2` |
-| `gemini-place-value.ts` | `createNumberPool` | `minNonZeroDigits: 2`, primary = targetNumber |
-| `gemini-number-line.ts` | `createSubRangePool` | `sorted: true, unique: true` |
+| `generate-base-ten-blocks.ts` | `createNumberPool` | `minNonZeroDigits: 2` |
+| `generate-place-value.ts` | `createNumberPool` | `minNonZeroDigits: 2`, primary = targetNumber |
+| `generate-number-line.ts` | `createSubRangePool` | `sorted: true, unique: true` |
 
 ## Not yet migrated (20+ generators)
 

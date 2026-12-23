@@ -15,7 +15,7 @@ import { RATIO_LINE_MISSES_BY_MODE, asksForRate, ratioLineMiss, valuesCorrect } 
 const LABELS = { topLabel: 'Hours', bottomLabel: 'Miles' };
 const ORIGIN: LinkedPoint = { topValue: 0, bottomValue: 0, label: 'Start' };
 
-/** The generator's builders (`gemini-double-number-line.ts`) over its rate, scale and ask ranges. */
+/** The generator's builders (`generate-double-number-line.ts`) over its rate, scale and ask ranges. */
 function items(mode: DoubleNumberLineChallengeType): DoubleNumberLineChallenge[] {
   const out: DoubleNumberLineChallenge[] = [];
   for (const r of [0.5, 2, 3, 3.5, 4, 7, 12, 15, 45, 60]) for (const max of [5, 8, 10]) for (const g of [2, 3]) {

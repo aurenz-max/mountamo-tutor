@@ -13,7 +13,7 @@ description: >-
 # Studio plans
 
 > **Free.** Filling a plan, the gate and opening a plan from the tester's gallery call no model. Live practice-studio authoring
-> (the tester's Generate) calls Gemini and is metered against the daily cap: report the spend if you run it.
+> (the tester's Generate) calls the model and is metered against the daily cap: report the spend if you run it.
 
 ## What this is (USER 2026-11-14, PROTOTYPE)
 

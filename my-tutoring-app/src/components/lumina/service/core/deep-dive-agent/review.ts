@@ -10,8 +10,8 @@
  * same for practice-studio, 2026-11-07 probe).
  */
 
-import { Type, ThinkingLevel, type Schema } from '@google/genai';
-import { ai } from '../../geminiClient';
+import { Type, ThinkingLevel, type Schema } from '../../aiProvider/aiTypes';
+import { ai } from '../../aiClient';
 import { choiceOf, drawnValues, isEvaluableBlock } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
 import type { CheckBlockData, DeepDiveBlock, DeepDiveSection, MisconceptionBlockData, WorkedExampleBlockData } from '../../../primitives/visual-primitives/core/deep-dive/types';
 import { displayParts } from '../../agent-kit/displays';
@@ -160,7 +160,7 @@ For every CHECK, judge it as the student meets it:
 ${studentView(blocks)}`;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const call = ai.models.generateContent({
-    model: 'gemini-flash-latest',
+    model: 'smart',
     contents: prompt,
     config: { responseMimeType: 'application/json', responseSchema: SCHEMA, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } },
   });

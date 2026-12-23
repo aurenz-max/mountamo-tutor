@@ -8,6 +8,7 @@ vi.mock('../../../../../utils/SoundManager', () => ({
   SoundManager: { tap: vi.fn(), snap: vi.fn(), playCorrect: vi.fn(), playIncorrect: vi.fn() },
 }));
 
+import { setHelpOff } from '../../../../../utils/helpAvailability';
 import DiagramBlock from './DiagramBlock';
 import type { DiagramBlockData } from '../types';
 
@@ -73,4 +74,24 @@ describe('DiagramBlock explore pins', () => {
     fireEvent.click(pin(/Boom/));
     expect(screen.getByText('The long arm that lifts.')).toBeTruthy();
   });
+});
+
+describe('DiagramBlock label check with no verdict', () => {
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); setHelpOff({ checks: false }); });
+
+  it.each([[403, { code: 'learner_data_not_allowed' }, /You can go on/], [500, {}, /Press Check Placement again/]])(
+    'records nothing and shows no score on a %s', async (status, body, line) => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status })));
+      const onAnswer = vi.fn();
+      const { container } = render(<DiagramBlock data={{ ...data, interactionMode: 'label' } as never} index={0} onAnswer={onAnswer} />);
+      for (const name of ['Cab', 'Boom']) {
+        fireEvent.dragStart(screen.getAllByText(name)[0].closest('[draggable]')!, { dataTransfer: { setData: vi.fn() } });
+        fireEvent.drop(container.querySelector('img')!.parentElement!, { clientX: 5, clientY: 5 });
+      }
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Check Placement' })); });
+      expect(await screen.findByText(line)).toBeTruthy();
+      expect(onAnswer).not.toHaveBeenCalled();
+      expect(screen.queryByText(/%/)).toBeNull();
+    });
 });

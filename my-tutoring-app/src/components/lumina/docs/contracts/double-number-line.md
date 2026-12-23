@@ -1,7 +1,7 @@
 # Contract: double-number-line
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C15) for the workspace, leak and lever requirements only. A full `/primitive-contract double-number-line` derivation (consumers per ratio skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/DoubleNumberLine.tsx` · **Workspace:** `doubleNumberLineWorkspace.ts` · **Levers:** `doubleNumberLineLevers.ts` · **Generator:** `service/math/gemini-double-number-line.ts` · **Oracle:** `service/qa/oracles/double-number-line.ts` · **Boss:** `doubleNumberLine.card.ts` + `doubleNumberLine.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`double-number-line`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/DoubleNumberLine.tsx` · **Workspace:** `doubleNumberLineWorkspace.ts` · **Levers:** `doubleNumberLineLevers.ts` · **Generator:** `service/math/generate-double-number-line.ts` · **Oracle:** `service/qa/oracles/double-number-line.ts` · **Boss:** `doubleNumberLine.card.ts` + `doubleNumberLine.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`double-number-line`)
 
 ## Requirements
 

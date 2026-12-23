@@ -5,7 +5,7 @@ No primitive tables, grading, mutations or capability invention live here.
 import asyncio
 import json
 from types import SimpleNamespace
-from google.genai import types
+from . import ai_types as types
 
 from .tutor_instructions import EASIER_ONE_FIRST, HELP_IS_ON_SCREEN, for_your_next_reply
 

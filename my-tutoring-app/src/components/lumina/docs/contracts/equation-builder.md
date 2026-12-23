@@ -3,7 +3,7 @@
 - **Derived:** 2026-09-29 (static, as the contract-first step of handoff 28 row 5, RP-4) · evidence window: catalog, generator,
   workspace, oracle, w1 payloads, tests to 2026-09-29. No census run.
 - **Component:** `primitives/visual-primitives/math/EquationBuilder.tsx` + `equationBuilderWorkspace.ts` · **Generator:**
-  `service/math/gemini-equation-builder.ts` · **Oracle:** `service/qa/oracles/equation-builder.ts` · **Catalog:**
+  `service/math/generate-equation-builder.ts` · **Oracle:** `service/qa/oracles/equation-builder.ts` · **Catalog:**
   `service/manifest/catalog/math.ts` (`equation-builder`) · **Boss:** `equationBuilder.card.ts` + `equationBuilder.boss.ts`
   (levers: `EQUATION_BUILDER_LEVERS` in `equationBuilderLevers.ts`)
 - **Status:** ACTIVE (no open conflicts)
@@ -23,8 +23,8 @@
   rewrite accepted form is true; missing-value and balance answers are solved in code. Equation strings are normalized to an
   ASCII `-` at ingest, so a Unicode minus or en dash cannot mis-key a statement or reject a true target.
 - **Demanded by:** all modes (rule #1).
-- **Evidence:** `validateTrueFalse` ("never trust Gemini"), `validateBuild`, `validateRewrite`; `gemini-equation-builder.minus.test.ts`.
-- **Probe:** `npm test -- gemini-equation-builder.minus`; eval-test each mode, recompute every key.
+- **Evidence:** `validateTrueFalse` ("never trust Gemini"), `validateBuild`, `validateRewrite`; `generate-equation-builder.minus.test.ts`.
+- **Probe:** `npm test -- generate-equation-builder.minus`; eval-test each mode, recompute every key.
 
 ### R2 — the palette holds every needed tile · OBSERVED
 - **Property:** build/rewrite tiles are derived from the target/accepted forms (EB-2), then distractors are added by tier.

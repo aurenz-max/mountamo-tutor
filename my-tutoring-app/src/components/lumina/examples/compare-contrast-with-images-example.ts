@@ -5,7 +5,7 @@
  * Run this to see how AI-generated images enhance biological comparisons.
  */
 
-import { generateCompareContrastWithImages, generateCompareContrastWithImagesFromTopic } from '../service/biology/gemini-compare-contrast-with-images';
+import { generateCompareContrastWithImages, generateCompareContrastWithImagesFromTopic } from '../service/biology/generate-compare-contrast-with-images';
 
 /**
  * Example 1: Basic comparison with images

@@ -2,7 +2,7 @@
 
 - **Derived:** 2026-08-05 · evidence window: eval report 2026-04-04 → C3 exclusivity probe 2026-08-05
 - **Component:** `primitives/visual-primitives/math/SpatialScene.tsx` ·
-  **Generator:** `service/math/gemini-spatial-scene.ts` ·
+  **Generator:** `service/math/generate-spatial-scene.ts` ·
   **Catalog:** `service/manifest/catalog/math.ts:3743`
 - **Status:** ACTIVE (C1/C2/C3 RESOLVED; fixed-perspective spoken descriptions added
   2026-09-09; path relations intentionally forked to `spatial-path`)
@@ -27,7 +27,7 @@ curriculum row to break. Channel [4] (calibration) requires auth and was not rea
   {above, below, beside, next_to}; Grade 1 adds {left_of, right_of}. No other
   position word may appear in `correctPosition` or in `options`.
 - **Demanded by:** Math K.G.1 consumer.
-- **Evidence:** `gemini-spatial-scene.ts` band lines (pre-2026-08-05 `SHARED_CONTEXT`);
+- **Evidence:** `generate-spatial-scene.ts` band lines (pre-2026-08-05 `SHARED_CONTEXT`);
   probe C 2026-08-05 (11 challenges, 0 out-of-window); probe E post-edit (same).
 - **Probe:** POST `/api/lumina/topic-trace` with objective *"Describe the relative
   positions of objects using above, below, beside, and next to"*, grade kindergarten,
@@ -305,7 +305,7 @@ decides which *one* of the window's words is the key for a given arrangement.
 
 The 2026-06-07 curriculum-fit sweep scored this entry **0.766 "diffuse"** and flagged
 "inspect `spatial-scene`" — and the description is what the manifest curator routes on
-(`gemini-manifest.ts` catalogContext sees `id`/`description`/`constraints` only).
+(`generate-manifest.ts` catalogContext sees `id`/`description`/`constraints` only).
 
 - **description:** current copy is math-only ("Grade-band K-1 geometry", "K.G.1"), yet
   the primitive demonstrably serves K Language Arts prepositions. **Proposed:** name

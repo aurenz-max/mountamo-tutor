@@ -4,7 +4,7 @@
  * objective (one SPECIALIST SUGGESTIONS block in the manifest prompt) change
  * what it SELECTS, and is the change more than run-to-run noise?
  *
- * Objectives are FIXED from a prior scripts/typesafe-bench.mjs run (its Gemini
+ * Objectives are FIXED from a prior scripts/typesafe-bench.mjs run (its the model
  * path already ran the curator brief), so every arm sees the same lesson:
  *   control    the production prompt, run --runs more times (noise floor;
  *              the bench run itself is control run 0)
@@ -44,7 +44,7 @@ const PARALLEL = 3;
 
 const bench = JSON.parse(readFileSync(FROM, 'utf8'));
 const cases = bench.sample
-  .map((s, i) => ({ s, g: bench.gemini[i] }))
+  .map((s, i) => ({ s, g: (bench.manifest ?? bench.gemini)[i] }))
   .filter(({ g }) => !g.error && g.objectives.length)
   .slice(0, LIMIT);
 console.error(`from ${FROM}: ${cases.length} subskills, ${cases.reduce((a, c) => a + c.g.objectives.length, 0)} objectives`);

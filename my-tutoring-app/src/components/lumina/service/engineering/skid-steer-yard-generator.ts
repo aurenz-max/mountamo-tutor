@@ -1,6 +1,6 @@
 import type { GenerationContext } from "../generation/generationContext";
 import { resolveEvalModes, type ChallengeTypeDoc } from "../evalMode";
-import { airplaneBand } from "./gemini-airplane-diorama";
+import { airplaneBand } from "./generate-airplane-diorama";
 import type { SkidSteerYardData } from "../../primitives/visual-primitives/engineering/SkidSteerYard";
 import {
   pickMatchAttachment, pickSetLevers, SKID_STEER_TASKS, type SkidSteerChallenge, type SkidSteerTask,

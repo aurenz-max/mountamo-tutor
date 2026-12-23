@@ -1,6 +1,6 @@
 /**
  * diSentenceReadingMenu — the curated sentence menu, pure, so the generator and the runtime levers
- * (`diSentenceReadingLevers.ts`) read one table. Moved out of `gemini-di-sentence-reading.ts` 2026-10-03.
+ * (`diSentenceReadingLevers.ts`) read one table. Moved out of `generate-di-sentence-reading.ts` 2026-10-03.
  */
 
 export type ShortVowel = 'a' | 'e' | 'i' | 'o' | 'u';

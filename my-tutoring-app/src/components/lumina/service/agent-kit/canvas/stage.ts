@@ -75,7 +75,7 @@ export interface PlayResult {
   inspected?: unknown;
 }
 
-/** Whether a program reports its goal at all. Both authors (the Gemini loop and `canvas-check`) refuse one that never does. */
+/** Whether a program reports its goal at all. Both authors (the AI loop and `canvas-check`) refuse one that never does. */
 export const callsGoal = (source: string): boolean => /lumina\.goal\s*\(/.test(source);
 
 /** What the canvas at rest says is wrong with it, before anyone plays it. The one rule both authors' gates share. */

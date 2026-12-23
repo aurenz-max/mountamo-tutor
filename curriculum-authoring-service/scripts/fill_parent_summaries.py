@@ -58,7 +58,7 @@ async def main():
     firestore_graph_service.initialize()
     firestore_curriculum_sync.initialize()
 
-    # List first: a stream left open across slow Gemini calls times out (504).
+    # List first: a stream left open across slow AI calls times out (504).
     targets = []
     for grade_doc in list(firestore_curriculum_sync.client.collection("curriculum_drafts").list_documents()):
         grade = grade_doc.id

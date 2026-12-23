@@ -1009,7 +1009,7 @@ export const analyticsApi = {
     return authApi.get<ProgressReportResponse>(`/api/analytics/student/${studentId}/report${query}`);
   },
 
-  // Gemini-written text for the progress report (slow on first daily load; cached after).
+  // The model-written text for the progress report (slow on first daily load; cached after).
   async getProgressReportNarrative(
     studentId: number,
     options: { grade?: string; name?: string } = {}

@@ -694,6 +694,6 @@ Inset-backed questions directly enable assessment of these cross-cutting standar
 | `primitives/problem-primitives/ShortAnswerProblem.tsx` | Render inset via InsetRenderer |
 | `primitives/KnowledgeCheck.tsx` | Detect and render ItemSetData |
 | `components/KnowledgeCheckTester.tsx` | Inset mode, type/sub-type selectors, generation wiring, preview panel, regeneration controls |
-| `service/geminiClient-api.ts` | Export new inset generator functions |
+| `service/lessonApi.ts` | Export new inset generator functions |
 | `service/manifest/catalog/assessment.ts` | Add `-exhibit` eval mode variants |
 | `package.json` | Add `katex` / `react-katex` dependency |

@@ -5,8 +5,8 @@
  * for several inputs (e.g. test points, sign analysis across intervals).
  */
 
-import { Type, Schema } from '@google/genai';
-import { ai } from '../../geminiClient';
+import { Type, Schema } from '../../aiProvider/aiTypes';
+import { ai } from '../../aiClient';
 import { generateVerifiedStep } from '../content-review';
 import type { TableStepContent, StepAnnotations } from '../../../primitives/annotated-example/types';
 import {
@@ -59,7 +59,7 @@ async function generateTableStep(
   const contextPrefix = buildStepContextPrefix(ctx);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-flash-lite-latest',
+    model: 'fast',
     contents: `Generate a TABLE step for a worked example on "${ctx.topic}" (${ctx.gradeContext}).
 
 ${contextPrefix}

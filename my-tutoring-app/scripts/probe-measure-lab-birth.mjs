@@ -7,14 +7,15 @@
 // the capacities, the order from the water levels.
 //
 //   node scripts/probe-measure-lab-birth.mjs [out.json] [--draws=1]
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createServer, createServerModuleRunner } from 'vite';
 
 const root = process.cwd();
-if (!process.env.GEMINI_API_KEY) {
-  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^GEMINI_API_KEY=(.*)$/m);
-  if (match) process.env.GEMINI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
+if (!process.env.OPENAI_API_KEY) {
+  const match = readFileSync(resolve(root, '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.*)$/m);
+  if (match) process.env.OPENAI_API_KEY = match[1].trim().replace(/^["']|["']$/g, '');
 }
 const args = process.argv.slice(2);
 const output = resolve(
@@ -60,7 +61,7 @@ const save = () => { mkdirSync(dirname(output), { recursive: true }); writeFileS
 try {
   const runner = createServerModuleRunner(server.environments.ssr, { hmr: false });
   const base = '/src/components/lumina/';
-  const { generateMeasureLab } = await runner.import(`${base}service/math/gemini-measure-lab.ts`);
+  const { generateMeasureLab } = await runner.import(`${base}service/math/generate-measure-lab.ts`);
   const { measureLabOracle } = await runner.import(`${base}service/qa/oracles/measure-lab.ts`);
 
   for (const kase of CASES) {

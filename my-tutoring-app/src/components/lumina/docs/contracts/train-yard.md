@@ -1,7 +1,7 @@
 # Contract: train-yard
 
 - **Derived:** 2026-10-06 · evidence: birth certificate and eval report `qa/eval-reports/train-yard-birth.md`, `train-yard-2026-10-05.md`, levers report `train-yard-levers-2026-10-06.md`
-- **Component:** `primitives/visual-primitives/engineering/TrainYard.tsx` · **Model:** `trainYardModel.ts` · **Levers:** `trainYardLevers.ts` (`TRAIN_LEVERS`) · **Boss:** `trainYard.card.ts` + `trainYard.boss.ts` · **Generator:** `service/engineering/gemini-train-yard.ts`
+- **Component:** `primitives/visual-primitives/engineering/TrainYard.tsx` · **Model:** `trainYardModel.ts` · **Levers:** `trainYardLevers.ts` (`TRAIN_LEVERS`) · **Boss:** `trainYard.card.ts` + `trainYard.boss.ts` · **Generator:** `service/engineering/generate-train-yard.ts`
 - **Status:** ACTIVE (L0 born, L1 four modes, L3 levers)
 
 ## Consumers
@@ -17,11 +17,11 @@
 
 ### R1 — numbers are code-built; one model file for run, key and check
 - **Property:** amount, grade and distance come from `buildTrainYardChallenge`; the component's run, the check (`trainYardMiss`) and the generator read `trainYardModel.ts`.
-- **Probe:** `gemini-train-yard.test.ts`, `trainYardModel.test.ts`.
+- **Probe:** `generate-train-yard.test.ts`, `trainYardModel.test.ts`.
 
 ### R2 — the screen never shows the key before a run
 - **Property:** car cards say how a car is built, never what it carries; match_car hides capacity; the train weight and the pull the hill needs show only after a run (except the `train_weight` lever, below); no instruction names a car kind or count; no default consist.
-- **Probe:** `TrainYard.workspace.test.tsx`; instruction test in `gemini-train-yard.test.ts`.
+- **Probe:** `TrainYard.workspace.test.tsx`; instruction test in `generate-train-yard.test.ts`.
 
 ### R3 — lever leak rules (`/add-support-tiers`)
 - `cargo_picture`: draws only the cargo; its words share none with any car card (`trainYardLevers.test.ts`).

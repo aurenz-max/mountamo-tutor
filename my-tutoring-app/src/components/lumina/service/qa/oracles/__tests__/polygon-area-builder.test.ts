@@ -3,7 +3,7 @@ import { leakedAreaValues, polygonAreaBuilderOracle } from '../polygon-area-buil
 
 /**
  * Seeded-violation tests — every check class must be proven to fire. Fixtures
- * mirror the generator's real output shape (gemini-polygon-area-builder.ts
+ * mirror the generator's real output shape (generate-polygon-area-builder.ts
  * builds ALL figures in code — dimensions, parts, vertices, expectedArea; the
  * LLM writes only the wrapper title/description/challengeType/gradeBand).
  */

@@ -30,7 +30,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  *  For all modes EXCEPT compare the oracle computes the number of objects the
  *  board shows (`challenge.count`) and checks it equals the stored `targetAnswer`.
  *  This is a different source than the generator's own `targetAnswer = count`
- *  assignment (gemini-counting-board.ts:572-575): a generation that ships count 8
+ *  assignment (generate-counting-board.ts:572-575): a generation that ships count 8
  *  with targetAnswer 7 can no longer false-pass — the student who taps all 8 and
  *  is marked wrong is exactly what fires. For count_on the total the student
  *  produces is still `count` (startFrom is only the pre-counted head), so the
@@ -38,7 +38,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  *
  *  compare is the ONE mode where targetAnswer ≠ count by contract: the answer is
  *  the LARGER group's size, stored as `groupSize`, while `count` is BOTH groups'
- *  total (gemini-counting-board.ts:534-543). There the oracle re-derives the
+ *  total (generate-counting-board.ts:534-543). There the oracle re-derives the
  *  answer as `groupSize` and checks (a) targetAnswer === groupSize and (b)
  *  groupSize is genuinely the larger group — the smaller group (count − groupSize)
  *  is ≥ 1 and strictly smaller — so "which has more" has a real, unique answer.
@@ -52,7 +52,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  *    displayed count AND targetAnswer) honors the objective ceiling. "Counting to
  *    10" rendering a 12-object board is content past the objective. Ceiling =
  *    ctx.scopeMax ?? topic ceiling ?? gradeBand intrinsic (K→20, 1→30 — the
- *    generator's own clamps, gemini-counting-board.ts:549-554).
+ *    generator's own clamps, generate-counting-board.ts:549-554).
  *  - answer-leak (compare) : the board draws `compareGroups` in order (absent →
  *    larger first). Across 3+ compare boards the larger group must not sit on
  *    one side, or the child reads "the group with more" from position (CNB-2).
@@ -67,7 +67,7 @@ import { asRecordArray, checkAnswerVariety, parseScopeCeiling } from './helpers'
  * Deliberately NOT checked: answer-leak. The manipulative IS the answer made
  * visible — the board renders exactly `count` objects for the student to count,
  * by design — and the generator strips numerals from every subitize_perceptual
- * string (gemini-counting-board.ts:565-569). A leak test would fire on the
+ * string (generate-counting-board.ts:565-569). A leak test would fire on the
  * intended stimulus, worse than an honest gap. Arrangement/position QUALITY
  * (overlap, legibility) is not a content contract and stays with /eval-test.
  */
@@ -98,7 +98,7 @@ const NUMERAL_MAX = 10;
 const PERCEPTUAL_MAX = 3;
 
 // Intrinsic count ceiling per grade band when neither harness nor topic names one
-// (matches the generator's clamps, gemini-counting-board.ts:549-554).
+// (matches the generator's clamps, generate-counting-board.ts:549-554).
 const INTRINSIC_BY_BAND: Record<string, number> = { K: 20, '1': 30 };
 const DEFAULT_INTRINSIC = 30;
 

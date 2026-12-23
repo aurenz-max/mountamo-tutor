@@ -2,7 +2,7 @@
 
     python analyze_run.py <report.json> [<report.json> ...]    # code checks, free; prints and compares to the saved verdict
     python analyze_run.py <report.json> --write                # also store the new analysis and verdict in the report
-    python analyze_run.py <report.json> --review               # also re-run the judged reviewer (a Gemini text call; files to QUEUE.md)
+    python analyze_run.py <report.json> --review               # also re-run the judged reviewer (an AI text call; files to QUEUE.md)
 
 A harness or check fix is verified here, against runs already paid for, never by a new run
 (backend/tests/tutor_live/LIVE_TESTING.md).

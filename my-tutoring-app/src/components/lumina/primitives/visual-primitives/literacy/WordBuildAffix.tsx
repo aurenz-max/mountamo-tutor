@@ -11,6 +11,7 @@
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
+import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
@@ -39,7 +40,7 @@ const TYPE_TEXT: Record<string, string> = { prefix: 'text-purple-300', root: 'te
 
 /** The shared literacy judge, server side. */
 async function askJudge(body: WordBuildJudgeRequest): Promise<WordBuildVerdict> {
-  const res = await fetch('/api/lumina', {
+  const res = await checkFetch({
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'judgeWordBuild', params: body }),
   });
@@ -189,7 +190,7 @@ export default function WordBuildAffix({ data, className, runtimePlanItemId, pri
       reading = await askJudge(rules.judgeRequest(item, view, onBoard, data.gradeLevel));
     } catch {
       if (opened !== openCount.current) return;
-      setPhase('building'); setNotice('The word checker could not look just now. Press "I\'m done!" again.');
+      setPhase('building'); setNotice(checkNotice('The word checker could not look just now. Press "I\'m done!" again.'));
       return;
     }
     if (opened !== openCount.current) return;

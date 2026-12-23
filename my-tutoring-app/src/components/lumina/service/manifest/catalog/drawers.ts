@@ -1,6 +1,6 @@
 /**
  * Drawers: ungraded displays that show one idea in the best visual form for it, with a control
- * or two the learner can move. Gemini writes a small spec; a fixed renderer draws it; code checks
+ * or two the learner can move. The model writes a small spec; a fixed renderer draws it; code checks
  * the spec (drawerSpecs.ts) and computes every number shown. No eval modes and no score.
  */
 import { ComponentDefinition } from '../../../types';

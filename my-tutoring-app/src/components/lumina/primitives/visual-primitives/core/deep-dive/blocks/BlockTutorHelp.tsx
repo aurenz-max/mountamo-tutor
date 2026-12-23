@@ -6,7 +6,7 @@ import { SoundManager } from '../../../../../utils/SoundManager';
 
 interface BlockTutorHelpProps {
   /**
-   * Bridge to the DeepDive live tutor (Gemini Live). Provided by DeepDive; when
+   * Bridge to the DeepDive live tutor (Live voice). Provided by DeepDive; when
    * absent (standalone/preview contexts with no tutor) the affordance is hidden.
    */
   onAskTutor?: (message: string) => void;

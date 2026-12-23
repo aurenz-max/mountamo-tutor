@@ -135,7 +135,7 @@ export const cap = (value: string) => value.charAt(0).toUpperCase() + value.slic
  * singularise these by rule: `bunnies` → bunny and `cookies` → cookie are the
  * same three letters with different answers, and `fish` must not move at all.
  * Both consumers' ENUM nouns are closed and short
- * (`gemini-counting-board`'s object list and `gemini-addition-subtraction-scene`'s
+ * (`generate-counting-board`'s object list and `generate-addition-subtraction-scene`'s
  * `VALID_OBJECT_TYPES`), so an exhaustive map is achievable there and a rule is
  * not. The di-script suites assert this covers both enums, so adding an object
  * type to either generator fails a gate rather than reaching a child as "one

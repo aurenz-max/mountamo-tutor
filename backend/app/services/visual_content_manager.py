@@ -4,7 +4,7 @@ from typing import Dict, Any, Optional, List, AsyncGenerator
 import uuid
 
 from .visual_content_service import VisualContentService
-from .gemini_image import GeminiImageIntegration
+from .ai_image import AIImageIntegration
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -12,7 +12,7 @@ logger.setLevel(logging.INFO)
 class VisualContentManager:
     """
     Manager class that handles visual content for tutoring sessions.
-    Coordinates between the VisualContentService and GeminiImageIntegration.
+    Coordinates between the VisualContentService and AIImageIntegration.
     """
     
     def __init__(self, visual_content_service: VisualContentService):
@@ -24,7 +24,7 @@ class VisualContentManager:
         """
         self.visual_service = visual_content_service
         self.sessions: Dict[str, Dict[str, Any]] = {}
-        self.integration_by_session: Dict[str, GeminiImageIntegration] = {}
+        self.integration_by_session: Dict[str, AIImageIntegration] = {}
         
         logger.info("VisualContentManager initialized")
         
@@ -36,8 +36,8 @@ class VisualContentManager:
         # Initialize the underlying service first
         await self.visual_service.initialize_session(session_id)
         
-        # Create a GeminiImageIntegration for this session
-        integration = GeminiImageIntegration(self, session_id)  # Pass self, not self.visual_service
+        # Create a AIImageIntegration for this session
+        integration = AIImageIntegration(self, session_id)  # Pass self, not self.visual_service
         
         # Store session info
         self.sessions[session_id] = {
@@ -54,27 +54,27 @@ class VisualContentManager:
         
         logger.info(f"Initialized visual content session {session_id}")
         
-    async def get_integration(self, session_id: str) -> Optional[GeminiImageIntegration]:
+    async def get_integration(self, session_id: str) -> Optional[AIImageIntegration]:
         """
-        Get the GeminiImageIntegration for a session.
+        Get the AIImageIntegration for a session.
         
         Args:
             session_id: Session ID
             
         Returns:
-            GeminiImageIntegration instance or None if not found
+            AIImageIntegration instance or None if not found
         """
         return self.integration_by_session.get(session_id)
 
-    async def create_image_integration(self, session_id: str) -> GeminiImageIntegration:
+    async def create_image_integration(self, session_id: str) -> AIImageIntegration:
         """
-        Create a new GeminiImageIntegration for a session.
+        Create a new AIImageIntegration for a session.
         
         Args:
             session_id: Session ID to associate with the integration
             
         Returns:
-            Configured GeminiImageIntegration instance
+            Configured AIImageIntegration instance
         """
         if session_id not in self.sessions:
             await self.initialize_session(session_id)
@@ -84,7 +84,7 @@ class VisualContentManager:
             
         # Create a new integration for this session
         # Pass 'self' as the visual_content_manager, not self.visual_service
-        integration = GeminiImageIntegration(self, session_id)
+        integration = AIImageIntegration(self, session_id)
         
         # Store the integration
         self.integration_by_session[session_id] = integration

@@ -1,5 +1,5 @@
 """
-Connection Suggestion Engine — Gemini-Powered Edge Recommendations
+Connection Suggestion Engine — the model-Powered Edge Recommendations
 
 Hierarchical search pipeline:
   1. Skill-level embedding (25 skills → 300 pairs) — fast coarse filter
@@ -8,8 +8,7 @@ Hierarchical search pipeline:
   4. Subskill LLM refinement — relationship typing, strength, gating decisions
   5. Impact simulation + validation
 
-Uses google.genai client with gemini-embedding-2-preview for embeddings
-and gemini-flash-latest for LLM refinement.
+Uses OpenAI embeddings, and the smart tier for LLM refinement.
 
 Checkpointing: Each phase saves results to Firestore so the pipeline can
 resume from the last completed phase if something fails mid-run.
@@ -22,8 +21,8 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
-from app.services.genai_client import ai_client, on_openai
-from google.genai import types
+from app.services.genai_client import ai_client
+from app.services import ai_types as types
 import numpy as np
 
 from app.core.config import settings
@@ -33,16 +32,16 @@ from app.services.graph_analysis import GraphAnalysisEngine
 
 logger = logging.getLogger(__name__)
 
-EMBEDDING_MODEL = "gemini-embedding-2-preview"
+EMBEDDING_MODEL = "embedding"
 
 
 def _similarity_floor(level: str) -> float:
     """OpenAI's embeddings score the same texts lower. On the Kindergarten math skills, 0.50 keeps 55 of 56 same-unit pairs and the
     0.05 lower cross-unit floor passes 81 of 244 (2026-12-22)."""
-    return {"skill": 0.50, "subskill": 0.45}[level] if on_openai() else {"skill": 0.70, "subskill": 0.60}[level]
+    return {"skill": 0.50, "subskill": 0.45}[level]
 
-LLM_MODEL = "gemini-flash-latest"
-LLM_MODEL_LITE = "gemini-3.1-flash-lite-preview"
+LLM_MODEL = "smart"
+LLM_MODEL_LITE = "fast"
 
 
 class PipelineCheckpoint:
@@ -133,7 +132,7 @@ class PipelineCheckpoint:
 
 
 class SuggestionEngine:
-    """Generates edge suggestions using hierarchical embedding search + Gemini."""
+    """Generates edge suggestions using hierarchical embedding search + the model."""
 
     def __init__(self, firestore_client: Optional[Any] = None):
         self.client = ai_client()
@@ -741,7 +740,7 @@ Accept if there is a real pedagogical connection (shared concepts, progressive d
         return f"\"{label}\"{diff}"
 
     async def _compute_embeddings(self, texts: List[str]) -> List[List[float]]:
-        """Compute Gemini embeddings in batches of 100."""
+        """Compute AI embeddings in batches of 100."""
         results = []
         batch_size = 100
         for i in range(0, len(texts), batch_size):
@@ -761,7 +760,7 @@ Accept if there is a real pedagogical connection (shared concepts, progressive d
         nodes: List[Dict],
         subject_id: str,
     ) -> List[EdgeSuggestion]:
-        """Refine a single batch of subskill candidates via Gemini JSON mode."""
+        """Refine a single batch of subskill candidates via AI JSON mode."""
         node_map = {n["id"]: n for n in nodes}
 
         candidate_text = "\n".join(

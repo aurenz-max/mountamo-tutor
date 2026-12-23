@@ -68,7 +68,7 @@ After validating the interaction model, the next step is to:
 
 1. Create an AI evaluation service that:
    - Receives the image + expected annotations + student placements
-   - Uses vision AI (Gemini with vision) to analyze correctness
+   - Uses vision AI (the model with vision) to analyze correctness
    - Returns accuracy scores and feedback per annotation
    - Provides overall assessment with improvement suggestions
 

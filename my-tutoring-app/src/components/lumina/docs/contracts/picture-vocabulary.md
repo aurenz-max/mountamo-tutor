@@ -1,7 +1,7 @@
 # Contract: picture-vocabulary
 
 - **Derived:** 2026-09-29 · evidence window: DI port (items 16, 25) + workspace rollout C2 + w1 payloads + `PictureVocabulary.workspace.test.tsx` + git
-- **Component:** `primitives/visual-primitives/literacy/PictureVocabulary.tsx` (workspace only, boss: `pictureVocabulary.card.ts` + `pictureVocabulary.boss.ts`) + `pictureVocabularyDomain.ts` (build gates, `clueLeak`, ask, key, scene) + `pictureVocabularyLevers.ts` (lever set) · **Generator:** `service/literacy/gemini-picture-vocabulary.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`picture-vocabulary`)
+- **Component:** `primitives/visual-primitives/literacy/PictureVocabulary.tsx` (workspace only, boss: `pictureVocabulary.card.ts` + `pictureVocabulary.boss.ts`) + `pictureVocabularyDomain.ts` (build gates, `clueLeak`, ask, key, scene) + `pictureVocabularyLevers.ts` (lever set) · **Generator:** `service/literacy/generate-picture-vocabulary.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (`picture-vocabulary`)
 - **Status:** ACTIVE (no open conflicts)
 
 Static derivation for the picture-vocabulary slice of handoff 22 L4.

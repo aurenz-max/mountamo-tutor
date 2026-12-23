@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildKcTierPrompt, checkTierShape, tierShape } from './knowledgeCheckTier';
-import { uniqueOptionIds } from './gemini-knowledge-check';
+import { uniqueOptionIds } from './generate-knowledge-check';
 
 describe('knowledge-check requested tier', () => {
   it('ramps countable shape within the grade, and Grade 1 keeps its bounds', () => {

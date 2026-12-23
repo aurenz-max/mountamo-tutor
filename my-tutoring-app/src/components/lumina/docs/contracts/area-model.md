@@ -2,7 +2,7 @@
 
 - **Derived:** 2026-10-09 (W1 workspace binding; no earlier contract)
 - **Component:** `primitives/visual-primitives/math/AreaModel.tsx` · **Domain:** `areaModelWorkspace.ts` ·
-  **Evidence:** `areaModelEvidence.ts` · **Generator:** `service/math/gemini-area-model.ts` ·
+  **Evidence:** `areaModelEvidence.ts` · **Generator:** `service/math/generate-area-model.ts` ·
   **Remediation:** `service/math/areaModelRemediation.ts` · **Oracle:** `service/qa/oracles/area-model.ts` ·
   **Levers:** `areaModelLevers.ts` · **Boss:** `areaModel.card.ts` + `areaModel.boss.ts` · **Catalog:** `service/manifest/catalog/math.ts` (`area-model`)
 - **Modes:** `build_model` · `find_area` · `multiply` (forward: cells, then the sum) · `perimeter` · `factor`
@@ -22,7 +22,7 @@
 - **Amendment note:** the earlier wording ("the tier changes scaffolding only") protected code ownership of the
   numbers, which holds; no consumer relied on the tier leaving the numbers alone. R4's starting position (the tier's
   aids count as pulled) is unchanged.
-- **Probe:** `gemini-area-model.adaptation.test.ts`, `areaModelItemSpace.test.ts`, oracle `area-model` (intrinsic
+- **Probe:** `generate-area-model.adaptation.test.ts`, `areaModelItemSpace.test.ts`, oracle `area-model` (intrinsic
   ceilings raised to the new windows: 900, 10,000, 100,000); `qa/difficulty-demo/2026-10-13/am/`.
 
 ### R2 — every checked entry is evidence for the misconception loop · OBSERVED

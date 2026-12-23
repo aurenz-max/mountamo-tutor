@@ -1,6 +1,6 @@
 # backend/app/generators/context_primitives.py
 import logging
-from google.genai.types import GenerateContentConfig
+from ..services.ai_types import GenerateContentConfig
 
 from .base_generator import BaseContentGenerator
 from .content import ContentGenerationRequest, MasterContext
@@ -26,7 +26,7 @@ class ContextPrimitivesGenerator(BaseContentGenerator):
 
         TIER 1: BigQuery authored primitives (if provided)
         TIER 2: CosmosDB cached primitives
-        TIER 3: Generate new with Gemini AI
+        TIER 3: Generate new with AI
         """
 
         # TIER 1: Check BigQuery foundations first (highest priority)
@@ -106,7 +106,7 @@ Generate rich, varied primitives that will enable hundreds of unique problem com
             logger.info(f"Generating context primitives for {request.subject} subskill: {request.subskill}")
 
             response = await self.client.aio.models.generate_content(
-                model='gemini-flash-lite-latest',
+                model='fast',
                 contents=prompt,
                 config=GenerateContentConfig(
                     response_mime_type='application/json',

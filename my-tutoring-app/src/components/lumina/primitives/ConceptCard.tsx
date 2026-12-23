@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, MouseEvent } from 'react';
 import { ConceptCardData } from '../types';
-import { generateConceptImage } from '../service/geminiClient-api';
+import { generateConceptImage } from '../service/lessonApi';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { SoundManager } from '../utils/SoundManager';
 import { isPreReaderGrade } from '../utils/kindergartenMode';

@@ -108,7 +108,7 @@ For each scope drop, classify the **broken link** so the fix lands in the right 
 
 | Broken link | Symptom | Fix target |
 |---|---|---|
-| **OBJECTIVE** | `objectiveText` already dropped the scope | Manifest/curator prompt (`gemini-manifest.ts`, `gemini-curator-brief.ts`) |
+| **OBJECTIVE** | `objectiveText` already dropped the scope | Manifest/curator prompt (`generate-manifest.ts`, `generate-curator-brief.ts`) |
 | **INTENT** | Objective kept scope, but `intent` went generic | Manifest prompt — intent must restate the parent objective's scope |
 | **GENERATOR** | Intent/config carried scope, but `data` blew past it | The generator prompt. Check whether it calls `buildScopePromptSection` (`scopeContext.ts`); if not, it's a rollout target; if it does, the binding needs strengthening |
 
@@ -137,7 +137,7 @@ Scope intended by the topic: <e.g. "values ≤ 10">
 ### number-line — generates values to 87 for a "to 10" topic
 - **Chain:** objective "count to 10" ✓ → intent "plot numbers on a line" (scope dropped) → data max 87
 - **Broken link:** INTENT then GENERATOR — intent didn't restate the ceiling, and the generator has no scope binding
-- **Fix target:** GENERATOR (`gemini-number-line.ts` — wire `buildScopePromptSection`) + tighten manifest intent
+- **Fix target:** GENERATOR (`generate-number-line.ts` — wire `buildScopePromptSection`) + tighten manifest intent
 
 <If every component stays in scope, state that and skip this section.>
 ```
@@ -151,9 +151,9 @@ After saving, tell the user the file path and a one-line summary (e.g. "5 compon
 | File | Purpose |
 |------|---------|
 | `src/app/api/lumina/topic-trace/route.ts` | The API endpoint (this skill's engine) |
-| `src/components/lumina/service/manifest/gemini-manifest.ts` | Manifest + objective/intent prompt |
-| `src/components/lumina/service/curator-brief/gemini-curator-brief.ts` | Curator brief / objective prompt |
-| `src/components/lumina/service/**/gemini-*.ts` | Per-primitive generator prompts (the assessment target) |
+| `src/components/lumina/service/manifest/generate-manifest.ts` | Manifest + objective/intent prompt |
+| `src/components/lumina/service/curator-brief/generate-curator-brief.ts` | Curator brief / objective prompt |
+| `src/components/lumina/service/**/generate-*.ts` | Per-primitive generator prompts (the assessment target) |
 | `src/components/lumina/service/**/scopeContext.ts` | `buildScopePromptSection` — the scope-binding helper generators should call |
 | `src/components/lumina/service/studentContext/types.ts` | `StudentGenerationContext` shape (what `studentContext` must look like) |
 | `backend/app/api/endpoints/student_profile.py` | Generation-context endpoint (objectives → retrieval → IRT/mastery state) |

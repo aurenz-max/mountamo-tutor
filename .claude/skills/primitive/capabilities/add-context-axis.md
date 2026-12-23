@@ -17,7 +17,7 @@ description: >-
 
 Plan and status: `my-tutoring-app/src/components/lumina/docs/CONTEXT_AXES.md`.
 Helper: `service/contextAxis.ts`. Worked example: `service/math/barModelDataset.ts`
-and its wiring in `gemini-bar-model.ts` (search `bar-model.dataset`).
+and its wiring in `generate-bar-model.ts` (search `bar-model.dataset`).
 
 ## The split
 
@@ -83,7 +83,7 @@ Rules:
 
 ## Phase 3 — Tests (`<primitive><Axis>.test.ts`)
 
-Mock `../geminiClient` and route by prompt prefix (`'<activity> is being generated'`).
+Mock `../aiClient` and route by prompt prefix (`'<activity> is being generated'`).
 
 1. `validate…`: no request → empty; bad orderings dropped; word emoji and duplicates dropped.
 2. Code invariants on the content path (counts obey the order, the comparison focus is true

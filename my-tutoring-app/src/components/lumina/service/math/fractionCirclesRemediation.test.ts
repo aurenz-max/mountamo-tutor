@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-vi.mock('../geminiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
-import { ai } from '../geminiClient';
-import { generateFractionCircles } from './gemini-fraction-circles';
+vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
+import { ai } from '../aiClient';
+import { generateFractionCircles } from './generate-fraction-circles';
 import {
   compiledSameNumeratorContrast, eligibleFractionCompareTeaching, fractionCompareDeliveryEligible,
   isSameNumeratorContrast, legalDenominators, selectSameNumeratorContrast,

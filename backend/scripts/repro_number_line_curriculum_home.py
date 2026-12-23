@@ -43,7 +43,7 @@ async def main():
     failures = []
     with contextlib.redirect_stdout(sys.stderr):
         cs = await get_curriculum_service()
-        svc = CurriculumMappingService(cs, gemini_service=None)
+        svc = CurriculumMappingService(cs, ai_service=None)
 
         async def resolve(**kw):
             svc.clear_cache()  # avoid cross-case cache bleed
@@ -74,7 +74,7 @@ async def main():
                                          "Count on along the number line to find the sum.")
 
         # D. ten-frame omnibus — expect MATCH (unaffected)
-        d = await CurriculumMappingService(cs, gemini_service=None).resolve_by_retrieval(
+        d = await CurriculumMappingService(cs, ai_service=None).resolve_by_retrieval(
             primitive_domain="math", primitive_type="ten-frame", topic="", grade_level="Kindergarten",
             objective_text="", primitive_description=TEN_FRAME_OMNIBUS, eval_mode="")
 

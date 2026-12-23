@@ -479,7 +479,7 @@ const CanvasTesterInner: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               className="w-full py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-semibold text-sm">
               {isGenerating ? 'Writing, playing, fixing… (2-4 min)' : 'Author a canvas'}
             </button>
-            <p className="text-[10px] text-slate-500">Paid: the first three runs cost $0.08-0.20 each. Needs Chromium on this machine. Spend: <code>node scripts/gemini-spend.mjs</code></p>
+            <p className="text-[10px] text-slate-500">Paid: the first three runs cost $0.08-0.20 each. Needs Chromium on this machine. Spend: <code>node scripts/ai-spend.mjs</code></p>
           </div>
 
           {!!events.length && (

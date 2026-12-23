@@ -32,7 +32,7 @@ export type { ConstructionChallenge } from './constructionModel';
 export interface ConstructionSiteDioramaData {
   title: string;
   description: string;
-  /** 4-6 loads. REQUIRED. Numbers and asks written by code; Gemini supplies the destinations. */
+  /** 4-6 loads. REQUIRED. Numbers and asks written by code; the model supplies the destinations. */
   challenges: ConstructionChallenge[];
   challengeType: ConstructionTask;
   gradeBand: ConstructionBand;

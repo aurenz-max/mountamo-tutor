@@ -107,7 +107,7 @@ case 'generatePracticeAssessment':
 
 ### Client API
 
-#### geminiClient-api.ts
+#### lessonApi.ts
 ```typescript
 export const generatePracticeAssessment = async (
   subject: string,
@@ -202,7 +202,7 @@ export const generatePracticeAssessment = async (
 - **Component**: `my-tutoring-app/src/components/lumina/components/PracticeMode.tsx`
 - **Assessment Service**: `my-tutoring-app/src/components/lumina/service/problems/assessment-generator.ts`
 - **API Route**: `my-tutoring-app/src/app/api/lumina/route.ts`
-- **Client API**: `my-tutoring-app/src/components/lumina/service/geminiClient-api.ts`
+- **Client API**: `my-tutoring-app/src/components/lumina/service/lessonApi.ts`
 - **Tailwind Config**: `my-tutoring-app/tailwind.config.ts` (bounce-in animation)
 
 ## Testing Recommendations

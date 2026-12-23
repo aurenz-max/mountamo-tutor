@@ -13,7 +13,7 @@ description: >-
   task identity (/add-eval-modes), levers alone (/add-support-tiers), or a canvas (/canvas-primitive).
 ---
 
-> **Paid Gemini runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live session (`run_live_runtime.py --audio`), do not run it: a hook blocks it. Finish the free gates and the author traces, then give the user the exact command and the question it answers. Author traces and `topic-trace` calls are ordinary generation and are allowed under the daily cap (`node scripts/gemini-spend.mjs`).
+> **Paid AI runs are the user's (USER RULING 2026-10-17).** Wherever this skill says to run a Live session (`run_live_runtime.py --audio`), do not run it: a hook blocks it. Finish the free gates and the author traces, then give the user the exact command and the question it answers. Author traces and `topic-trace` calls are ordinary generation and are allowed under the daily cap (`node scripts/ai-spend.mjs`).
 
 # Lesson Evidence
 
@@ -36,7 +36,7 @@ first run the author built 4 of 4 teach items and the record read 2 of 4 met, up
 ## The dataflow
 
 ```
-curriculum / Lesson Builder            curator brief (gemini-curator-brief.ts)
+curriculum / Lesson Builder            curator brief (generate-curator-brief.ts)
   preBuiltObjectives ───────────────▶  objectives kept verbatim, + evidence per objective
   (or none: free-form topic)           (EVIDENCE_WRITING_RULES, evidence.ts)
                                                 │

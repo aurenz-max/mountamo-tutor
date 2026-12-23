@@ -1,6 +1,6 @@
 """
 Integration check for the QA §8 fix: drive the REAL CurriculumRetrievalMatcher
-(live Firestore curriculum + live Gemini embeddings) end-to-end, exactly as
+(live Firestore curriculum + live AI embeddings) end-to-end, exactly as
 submission_service now calls it.
 
 Expectations (from QA §11.3):

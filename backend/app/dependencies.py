@@ -12,11 +12,11 @@ from .services.curriculum_mapping_service import CurriculumMappingService
 from .services.recommender import ProblemRecommender
 from .services.visual_content_service import VisualContentService
 from .services.visual_content_manager import VisualContentManager
-from .services.gemini_generate import GeminiGenerateService
+from .services.ai_generate import AIGenerateService
 from .services.base_ai_service import BaseAIService
 from .services.ai_service_factory import AIServiceFactory
 
-from .services.gemini_problem import GeminiProblemIntegration
+from .services.ai_problem import AIProblemIntegration
 from .services.learning_paths import LearningPathsService
 from .services.review import ReviewService
 
@@ -49,7 +49,7 @@ logger.setLevel(logging.INFO)
 _cosmos_db: Optional[CosmosDBService] = None
 _firestore_service: Optional[FirestoreService] = None
 _curriculum_service: Optional[CurriculumService] = None
-_gemini_generate_service: Optional[GeminiGenerateService] = None
+_ai_generate_service: Optional[AIGenerateService] = None
 _visual_content_service: Optional[VisualContentService] = None
 _visual_content_manager: Optional[VisualContentManager] = None
 
@@ -154,19 +154,16 @@ def get_blob_storage_service():
 
 
 
-def get_ai_service(service_type: str = None) -> BaseAIService:
-    """Get AI service instance based on type or default configuration"""
-    if service_type is None:
-        service_type = getattr(settings, "DEFAULT_AI_SERVICE", "gemini")
-    return AIServiceFactory.get_service(service_type)
+def get_ai_service() -> BaseAIService:
+    return AIServiceFactory.get_service()
 
-def get_gemini_generate_service() -> GeminiGenerateService:
-    """Get or create GeminiGenerateService singleton."""
-    global _gemini_generate_service
-    if _gemini_generate_service is None:
-        logger.info("Initializing GeminiGenerateService")
-        _gemini_generate_service = GeminiGenerateService()
-    return _gemini_generate_service
+def get_ai_generate_service() -> AIGenerateService:
+    """Get or create AIGenerateService singleton."""
+    global _ai_generate_service
+    if _ai_generate_service is None:
+        logger.info("Initializing AIGenerateService")
+        _ai_generate_service = AIGenerateService()
+    return _ai_generate_service
 
 def get_visual_content_service() -> VisualContentService:
     """Get or create VisualContentService singleton."""
@@ -230,8 +227,8 @@ async def get_curriculum_mapping_service() -> CurriculumMappingService:
     if _curriculum_mapping_service is None:
         logger.info("Initializing CurriculumMappingService")
         curriculum_service = await get_curriculum_service()
-        gemini_service = get_gemini_generate_service()
-        _curriculum_mapping_service = CurriculumMappingService(curriculum_service, gemini_service)
+        ai_service = get_ai_generate_service()
+        _curriculum_mapping_service = CurriculumMappingService(curriculum_service, ai_service)
         logger.info("✅ CurriculumMappingService initialized successfully")
     return _curriculum_mapping_service
 
@@ -333,12 +330,6 @@ async def get_problem_service(
         logger.info("Setting competency_service on ProblemService")
         _problem_service.competency_service = competency_service
     
-    # Set AI service using factory
-    if _problem_service.ai_service is None:
-        default_ai_service = getattr(settings, "DEFAULT_AI_SERVICE", "gemini").lower()
-        logger.info(f"Setting AI service to {default_ai_service} on ProblemService")
-        _problem_service.set_ai_service(default_ai_service)
-        
     # Add CosmosDB service for problem review storage
     if _problem_service.cosmos_db is None:
         logger.info("Setting cosmos_db on ProblemService")
@@ -376,11 +367,7 @@ def get_review_service(
     if _review_service is None:
         logger.info("Initializing ReviewService")
         _review_service = ReviewService()
-        
-        # Set default AI service from config
-        default_review_service = getattr(settings, "DEFAULT_AI_REVIEW_SERVICE", "gemini")
-        logger.info(f"Setting default AI service to {default_review_service} for ReviewService")
-        _review_service.set_ai_service(default_review_service)
+
     
     # Make sure the database services are set
     if _review_service.cosmos_db is None:
@@ -592,14 +579,14 @@ def get_daily_activities_service(
     
     return _daily_activities_service
 
-def get_gemini_problem_integration(
+def get_ai_problem_integration(
     problem_service: ProblemService = Depends(get_problem_service)
-) -> GeminiProblemIntegration:
-    """Create a new GeminiProblemIntegration instance with injected dependencies."""
-    logger.debug("Creating new GeminiProblemIntegration")
-    gemini_problem = GeminiProblemIntegration()
-    gemini_problem.problem_service = problem_service
-    return gemini_problem
+) -> AIProblemIntegration:
+    """Create a new AIProblemIntegration instance with injected dependencies."""
+    logger.debug("Creating new AIProblemIntegration")
+    ai_problem = AIProblemIntegration()
+    ai_problem.problem_service = problem_service
+    return ai_problem
 
 
 async def initialize_services():

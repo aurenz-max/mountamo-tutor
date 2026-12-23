@@ -6,7 +6,7 @@
  */
 
 import { ProblemData } from '../../types';
-import { ai } from '../geminiClient';
+import { ai } from '../aiClient';
 
 /**
  * Generate contextual hints for a problem without giving away the answer
@@ -80,7 +80,7 @@ Provide your hint now:`;
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-flash-lite-latest",
+      model: "fast",
       contents: prompt
     });
 

@@ -35,7 +35,7 @@ row. A loop of runs works the queue top to bottom and stops when nothing is left
    (`C:\Users\xbox3\claude web tutor`) uses, when this session can reach it. Never run the loop inside that folder:
    it is his dev server's working tree. If the folder can't be reached, say so in the report.
 7. **Report** in 3 to 5 lines: the row, what a child now does, the checks, the PR, the next row. Put model spend in
-   it if any step called a model (`node scripts/gemini-spend.mjs`).
+   it if any step called a model (`node scripts/ai-spend.mjs`).
 
 ## By section
 
@@ -48,7 +48,7 @@ row. A loop of runs works the queue top to bottom and stops when nothing is left
   report and in the row.
 - **3 and 4. Retire and split.** First visit, the packet: confirm `serves` covers the native's grades (name dropped
   grades in the row), `/canvas-eval` cleared, run `node scripts/canvas-manifest-bench.mjs` on the native's
-  objectives (it calls Gemini; it stops on a `LUMINA_BUDGET` error). Write the results and the canvases Chris should
+  objectives (it calls the model; it stops on a `LUMINA_BUDGET` error). Write the results and the canvases Chris should
   play into the row, set it to `waiting Chris`, ship the queue change, and move on to the next row in the same run.
   Second visit, only once the row records Chris's play and yes: remove the moving modes (retire: catalog, registry,
   generator, component and tester row in one slice; split: the modes, their eval-mode registrations and IRT priors),

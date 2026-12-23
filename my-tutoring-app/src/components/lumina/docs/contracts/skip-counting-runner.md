@@ -1,7 +1,7 @@
 # Contract: skip-counting-runner
 
 - **Derived:** 2026-10-09, PARTIAL: written by the W1 workspace binding (ROLLOUT C12) for the workspace and lever requirements only. A full `/primitive-contract skip-counting-runner` derivation (consumers per skip-counting / multiplication-foundation skill, grade bands) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/SkipCountingRunner.tsx` · **Workspace:** `skipCountingWorkspace.ts` · **Levers:** `skipCountingLevers.ts` · **Generator:** `service/math/gemini-skip-counting-runner.ts` · **Oracle:** `service/qa/oracles/skip-counting-runner.ts` · **Card / boss:** `skipCounting.card.ts`, `skipCounting.boss.ts` (`bossAdapter`, `bossJourney`) · **Catalog:** `service/manifest/catalog/math.ts` (`skip-counting-runner`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/SkipCountingRunner.tsx` · **Workspace:** `skipCountingWorkspace.ts` · **Levers:** `skipCountingLevers.ts` · **Generator:** `service/math/generate-skip-counting-runner.ts` · **Oracle:** `service/qa/oracles/skip-counting-runner.ts` · **Card / boss:** `skipCounting.card.ts`, `skipCounting.boss.ts` (`bossAdapter`, `bossJourney`) · **Catalog:** `service/manifest/catalog/math.ts` (`skip-counting-runner`)
 
 ## Requirements
 

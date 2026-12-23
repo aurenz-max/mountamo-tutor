@@ -17,7 +17,7 @@ import {
   challengesFromPair,
   scheduleStoryBridgeTypes,
   validateStoryPair,
-} from '../../../service/literacy/gemini-story-bridge';
+} from '../../../service/literacy/generate-story-bridge';
 import type { StoryBridgeChallenge, StoryBridgeStory } from './StoryBridge';
 import { getComponentById } from '../../../service/manifest/catalog';
 import { spokenKeyText } from '../../../components/live-activity/spokenKey';

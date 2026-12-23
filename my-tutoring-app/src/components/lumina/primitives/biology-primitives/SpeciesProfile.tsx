@@ -72,7 +72,7 @@ export interface SpeciesProfileData {
   interestingFacts?: InterestingFact[];
   discoveryInfo?: string;     // "First discovered in Montana in 1902"
 
-  // Band rung, STAMPED by the generator from ctx.grade (never Gemini's echo).
+  // Band rung, STAMPED by the generator from ctx.grade (never the model's echo).
   // Without it every gate below would be dead on arrival.
   gradeBand?: 'K-2' | '3-5' | '6-8';
 

@@ -4,7 +4,7 @@
  * tutor teaches in its own words, so nothing here writes a cue, a correction or a judging contract (those went with
  * the scripted runner, 2026-10-19).
  *
- * Gemini owns the scene and vocabulary content. This module owns the semantic boundary: the child must say one
+ * The model owns the scene and vocabulary content. This module owns the semantic boundary: the child must say one
  * complete, task-relevant sentence and use both visible vocabulary words meaningfully. The three example sentences
  * are judging anchors in the key, never a script displayed or spoken before credit.
  */

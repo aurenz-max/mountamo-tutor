@@ -1,7 +1,7 @@
 # Contract: word-builder
 
 - **Derived:** 2026-10-04 (static: lever table, QA reports, tests, git history; no live census) · evidence window: 2026-08-16 → 2026-10-04
-- **Component:** `primitives/WordBuilder.tsx` · **Domain:** `wordBuilderScript.ts`, `wordBuilderWorkspace.ts`, `wordBuilderLevers.ts` · **Generator:** `service/word-builder/gemini-word-builder.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (word-builder)
+- **Component:** `primitives/WordBuilder.tsx` · **Domain:** `wordBuilderScript.ts`, `wordBuilderWorkspace.ts`, `wordBuilderLevers.ts` · **Generator:** `service/word-builder/generate-word-builder.ts` · **Catalog:** `service/manifest/catalog/literacy.ts` (word-builder)
 - **Status:** ACTIVE
 
 ## Consumers (blast radius)

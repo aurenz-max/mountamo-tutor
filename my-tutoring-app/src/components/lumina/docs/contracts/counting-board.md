@@ -1,7 +1,7 @@
 # Contract: counting-board
 
 - **Derived:** 2026-07-20 · evidence window: eval report 2026-03-15 (+ CB-1/CB-2 notes 2026-07-03), topic-fidelity 2026-06-27, counting-board oracle, reader-fit direct-manipulation census 2026-07-16, catalog/generator/component source
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/CountingBoard.tsx` · **Generator:** `src/components/lumina/service/math/gemini-counting-board.ts` · **Catalog:** `src/components/lumina/service/manifest/catalog/math.ts` (`id: 'counting-board'`, ~:2030)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/CountingBoard.tsx` · **Generator:** `src/components/lumina/service/math/generate-counting-board.ts` · **Catalog:** `src/components/lumina/service/manifest/catalog/math.ts` (`id: 'counting-board'`, ~:2030)
 - **Status:** ACTIVE (static derivation; no live census — the 2026-07-16 sibling census is declared complete and this run serves the item-13 display fix)
 
 ## Consumers (blast radius)
@@ -74,7 +74,7 @@
   `take_away` (`targetAnswer === count − changeBy`); `add_more` (`targetAnswer === count + changeBy`, where `count` is what STARTS on the board and the objective's bound caps the total).
   In `take_away`/`add_more` the ask SPEAKS `changeBy`, so a draw where `changeBy === targetAnswer` is refused — the question would recite its answer. `give_me_n` is a gesture item: the ask states the number and the child hands a set back, so its ask is exempt from the answer-leak rule and its `leakTokens` are empty by contract.
 - **Demanded by:** K.CC.B.4b (conservation), K.CC.B.5 (count out a named number), K.OA.A.1 foundations; the five K rows in `qa/curriculum-coverage/math-k` item `counting-extensions`.
-- **Evidence:** `countingBoardDomain.ts` (kinds, asks, `publicValuesFor`, build gate); `gemini-counting-board.ts` (code-owned `changeBy`/pile/`movedCounts`, scope ceiling read in code); `CountingBoard.tsx` (handover commit, removal, faint extras, the move); `counting-board.ts` oracle (per-mode re-derivation + the `answer-leak` check on `changeBy === targetAnswer`).
+- **Evidence:** `countingBoardDomain.ts` (kinds, asks, `publicValuesFor`, build gate); `generate-counting-board.ts` (code-owned `changeBy`/pile/`movedCounts`, scope ceiling read in code); `CountingBoard.tsx` (handover commit, removal, faint extras, the move); `counting-board.ts` oracle (per-mode re-derivation + the `answer-leak` check on `changeBy === targetAnswer`).
 - **Probe:** `scripts/probe-counting-board-k-family.mjs` — 15/15 live draws clean across three tiers; `CountingBoard.counting-out.test.tsx` drives the board on the real runner; `countingBoardScript.di-script.test.ts` 64/64.
 
 ### R10 — count_on at K covers the started group · OBSERVED
@@ -86,8 +86,8 @@
 ### R11 — saved-observation adaptation rewrites one board and keeps every identity above · OBSERVED
 - **Property:** with a delivered observation and a validated move, `take_away`/`add_more` rewrite one later board to its neighbour's start with a different change (1–3, never spoken as the answer, add_more total within the lesson bound and the session's largest board), and `count_on` shrinks one later board to `startFrom + 1` with its spoken start unchanged. R2/R6/R9/R10 hold on the rewritten board: the key is recomputed from start and change, the build gate accepts every board, the oracle stays clean. Abstention or no observation leaves the baseline byte-identical. Baseline add_more draws prefer a start unlike the previous board's, so the contrast is not already present by chance.
 - **Demanded by:** misconception loop consumer (`qa/misconception/counting-board-2026-09-14.md`).
-- **Evidence:** `service/math/countingBoardRemediation.ts`; `gemini-counting-board.ts` selector block; catalog `learningObservations`.
-- **Probe:** `countingBoardRemediation.test.ts`, `gemini-counting-board.adaptation.test.ts` (fails with the selector removed), `scripts/probe-counting-board-applicability.mjs`.
+- **Evidence:** `service/math/countingBoardRemediation.ts`; `generate-counting-board.ts` selector block; catalog `learningObservations`.
+- **Probe:** `countingBoardRemediation.test.ts`, `generate-counting-board.adaptation.test.ts` (fails with the selector removed), `scripts/probe-counting-board-applicability.mjs`.
 
 ### R12 — the board's object vocabulary is a complete triple, and the enum is its floor · OBSERVED
 - **Property:** the six enum types are the FALLBACK, never the ceiling. When the lesson intent names a concrete thing to count, `objects.type` is `'custom'` carrying ALL THREE of `emoji` (exactly one grapheme cluster, no ASCII), `word` (1-2 lowercase words, plural) and `wordSingular`. The three travel together or not at all: the emoji is what the board DRAWS and the two words are what the tutor SAYS on every ask, so a partial triple is refused back to a random enum type rather than shipped as ⬤ / "objects". An enum board never carries the themed fields. The singular ARRIVES with the plural and is never derived — `SINGULAR` in `countingBoardScript.ts` is an exact map over closed enums, and a themed noun is open by construction.
@@ -135,7 +135,7 @@ The following records the 2026-09-17 implementation, not the current live contra
   keeps the count and clears the card. The ask names no number. The item gate admits target 0 for this kind only.
 - **Demanded by:** math-k COUNT001-01-A ("count and recognize numbers 0-10", including 0 for an empty set).
 - **Compatibility:** a new eval mode (fork by mode): R2's `targetAnswer === count` holds; no other kind admits 0.
-- **Probe:** `gemini-counting-board.k-window.test.ts`, `CountingBoard.workspace.test.tsx` name_numeral block.
+- **Probe:** `generate-counting-board.k-window.test.ts`, `CountingBoard.workspace.test.tsx` name_numeral block.
 
 ### R18 — the K windows come from the objective, and recount_moved changes size · OBSERVED (2026-11-11)
 - **Property:** give_me_n, group_count and name_numeral read the objective's window through `resolveObjectiveRange`
@@ -150,7 +150,7 @@ The following records the 2026-09-17 implementation, not the current live contra
   COUNT001-02-C (the count does not change when objects are bigger or smaller).
 - **Compatibility:** R6 holds (the scope ceiling still caps every pile); R9's identities hold (pile > request;
   recount `targetAnswer === count`, freeze after the move); R16's recount levers act before the move, at full size.
-- **Probe:** `gemini-counting-board.k-window.test.ts`, `CountingBoard.workspace.test.tsx` recount size case.
+- **Probe:** `generate-counting-board.k-window.test.ts`, `CountingBoard.workspace.test.tsx` recount size case.
 
 ## Conflicts
 

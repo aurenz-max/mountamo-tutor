@@ -16,7 +16,7 @@ import ImprovedSyllabusSelector from '@/components/tutoring/SyllabusSelector';
 
 // Import hooks
 import { useP5jsCode } from '@/components/playground/hooks/useP5jsCode';
-import { useChatWithGemini } from '@/components/playground/hooks/useChatWithGemini';
+import { useChatWithAI } from '@/components/playground/hooks/useChatWithAI';
 import { useSnippets } from '@/components/playground/hooks/useSnippets';
 
 // Default empty code
@@ -74,7 +74,7 @@ export default function UpdatedP5jsPlayground() {
     chatState,
     sendMessage,
     addMessage,
-  } = useChatWithGemini(code, codeHasChanged, updateCode, selectedCurriculum);
+  } = useChatWithAI(code, codeHasChanged, updateCode, selectedCurriculum);
   
   const {
     snippets,
@@ -179,7 +179,7 @@ export default function UpdatedP5jsPlayground() {
       contextDescription = `This is part of the unit: "${selectedData.unit.title}".`;
     }
     
-    // Craft an enhanced prompt for Gemini
+    // Craft an enhanced prompt for the model
     const message = `I've selected the learning topic: "${selectedItemDescription}". ${contextDescription}
     
   Please create an interactive P5.js exhibit that:

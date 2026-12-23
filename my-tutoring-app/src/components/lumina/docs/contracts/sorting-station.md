@@ -1,7 +1,7 @@
 # Contract: sorting-station
 
 - **Derived:** 2026-07-15 · evidence window: K topic-trace census 2026-07-14 + QA reports through 2026-07-15 + git history to 2026-03
-- **Component:** `primitives/visual-primitives/math/SortingStation.tsx` · **Generator:** `service/math/gemini-sorting-station.ts` · **Catalog:** `service/manifest/catalog/math.ts:2988`
+- **Component:** `primitives/visual-primitives/math/SortingStation.tsx` · **Generator:** `service/math/generate-sorting-station.ts` · **Catalog:** `service/manifest/catalog/math.ts:2988`
 - **Status:** ACTIVE (no open conflicts; 3 resolved on record; 4 gap requirements OPEN, G3 LANDED 2026-07-21). ⚠️ **DI JUDGED-LOOP PORT 2026-08-18 — read the changelog before editing:** R6 and R7 are RE-BASED (the controls they named are gone; what they PROTECT is satisfied structurally), R5 is superseded in kind by the scripted ask, and **G2 + G3(a) are now UNBLOCKED** — their shortfall was the written/numeric medium, which the spoken port removed. **R3's K band floor is deliberately UNMOVED and pinned by a test**; moving it is a `/reader-fit` re-audit, never a catalog edit.
 - 2026-07-15 (later same day): the PRE presentation layer (R4–R7) LANDED — reader-fit 1e
   committed in `7cb5e5f`, jsdom 6/6 + live `--lesson` 3/3

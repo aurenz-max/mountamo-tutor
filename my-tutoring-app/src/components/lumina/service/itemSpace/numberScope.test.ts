@@ -3,7 +3,7 @@ import { namedNumberRange } from './numberScope';
 import { COMPARE_NUMBERS } from './compareNumbers';
 import { COMPARE_100 } from './compareStories';
 import { tierPick, TIER_BANDS } from './index';
-import { mathSymbolOptions } from '../knowledge-check/gemini-knowledge-check';
+import { mathSymbolOptions } from '../knowledge-check/generate-knowledge-check';
 
 describe('8.1c: compare spaces take the range an objective names', () => {
   it('reads the range words', () => {

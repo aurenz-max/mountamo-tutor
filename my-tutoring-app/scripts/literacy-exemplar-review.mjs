@@ -5,9 +5,8 @@ const out=resolve('qa/lesson-planner/literacy-exemplars/v1');
 for(const d of ['reviewed','review'])mkdirSync(join(out,d),{recursive:true});
 const save=(p,v)=>writeFileSync(join(out,p),JSON.stringify(v,null,2)+'\n');
 const read=p=>JSON.parse(readFileSync(join(out,p),'utf8'));
-if(!process.env.GEMINI_API_KEY)process.env.GEMINI_API_KEY=readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-const {GoogleGenAI}=await import('@google/genai');const ai=new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
-const str={type:'STRING'};
+if(!process.env.OPENAI_API_KEY)process.env.OPENAI_API_KEY=readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+const {ai}=await import('./lib/ai.mjs');const str={type:'STRING'};
 const obj=properties=>({type:'OBJECT',properties,required:Object.keys(properties)});
 const arr=items=>({type:'ARRAY',items});
 const choice=(...values)=>({type:'STRING',enum:values});
@@ -39,7 +38,7 @@ Prefer operative code and current helper constants over stale comments/catalog p
 For each mode retain or author up to 8 diverse teacher-language objectives, only where the learner action/response actually supports them. Check direct assessment vs instruction vs partial support. Avoid claiming full mastery or unsupported transfer from one narrow task. Audience describes LEARNERS, never teachers; retain real multi-grade conditions. Do not invent letter/range configuration guarantees. Preserve boundaries between phoneme manipulation, decoding print, identifying letters, spelling, morphology, and comprehension.
 Check every claimed restriction against actual code, especially sound production and grade-dependent branches. Give 1-3 short EXACT source substrings per mode; choose a contiguous code/comment fragment with no paraphrasing or added prefix. Cite sourceId. If capability is unknown, say so; do not certify missing behavior. Boundary examples remain non-indexed negative/partial examples. JSON only.`;
  const started=performance.now();
- const result=await ai.models.generateContent({model:'gemini-flash-latest',contents:prompt,config:{responseMimeType:'application/json',responseSchema:schemaFor,thinkingConfig:{thinkingLevel:'LOW'},maxOutputTokens:20000,httpOptions:{timeout:120000}}});
+ const result=await ai.models.generateContent({model:'smart',contents:prompt,config:{responseMimeType:'application/json',responseSchema:schemaFor,thinkingConfig:{thinkingLevel:'LOW'},maxOutputTokens:20000,httpOptions:{timeout:120000}}});
  save(`review/${c.id}.json`,{prompt,response:result.text,modelVersion:result.modelVersion,usage:result.usageMetadata,latencyMs:Math.round(performance.now()-started)});
  const record=JSON.parse(result.text);
  const keys=c.evalModes.map(m=>m.evalMode);

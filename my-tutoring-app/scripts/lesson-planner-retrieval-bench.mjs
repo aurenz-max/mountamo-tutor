@@ -1,5 +1,7 @@
+process.env.LUMINA_HOME_SERVER ??= 'yes'; // made-up content, never a real child's
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { embeddingModel } from './lib/embed.mjs';
 import { buildInput, hash } from './lib/lesson-planner-pilot.mjs';
 import { pairHopper } from './lib/lesson-planner-pairs.mjs';
 import { familyHopper } from './lib/lesson-planner-family-search.mjs';
@@ -16,13 +18,12 @@ for (const group of ['discovery-ab', 'curriculum-ab']) {
   }
 }
 const save = (name, data) => writeFileSync(join(out,name), JSON.stringify(data,null,2)+'\n');
-save('protocol.json', { cases, model: 'gemini-embedding-001', dimensions: 768,
+save('protocol.json', { cases, model: embeddingModel, dimensions: 768,
   policy: 'Unchanged flat pair baseline vs family hybrid / mode-focused search. No manifest generation or scorer changes. Existing consideration labels plus three explicit task regression probes, frozen before execution.',
   sourceHashes: Object.fromEntries(['scripts/lib/lesson-planner-pairs.mjs','scripts/lib/lesson-planner-family-search.mjs','scripts/lesson-planner-retrieval-bench.mjs'].map(p => [p,hash(readFileSync(p,'utf8'))])) });
 if (!process.argv.includes('--run')) { console.log(JSON.stringify({ cases: cases.length, out })); process.exit(0); }
-if (!process.env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = readFileSync('.env.local','utf8').match(/^GEMINI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
-const { GoogleGenAI } = await import('@google/genai');
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+if (!process.env.OPENAI_API_KEY) process.env.OPENAI_API_KEY = readFileSync('.env.local','utf8').match(/^OPENAI_API_KEY=(.*)$/m)?.[1].trim().replace(/^["']|["']$/g,'');
+const { ai } = await import('./lib/ai.mjs');
 const vite = await import('vite');
 const server = await vite.createServer({ configFile:false,root,logLevel:'error',appType:'custom',server:{middlewareMode:true,hmr:false,ws:false,watch:null},resolve:{alias:{'@':resolve(root,'src'),'server-only':resolve(root,'vitest.stubs/server-only.ts')}} });
 try {

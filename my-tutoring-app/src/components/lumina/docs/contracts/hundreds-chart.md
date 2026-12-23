@@ -1,7 +1,7 @@
 # Contract: hundreds-chart
 
 - **Derived:** 2026-10-13, PARTIAL: written by the VB-1 voice slice for the workspace answer channels only. A full `/primitive-contract hundreds-chart` derivation (consumers per counting / skip-counting skill, grade bands, board ceiling) is still owed.
-- **Component:** `src/components/lumina/primitives/visual-primitives/math/HundredsChart.tsx` · **Workspace:** `hundredsChartWorkspace.ts` · **Levers:** `hundredsChartLevers.ts` · **Generator:** `service/math/gemini-hundreds-chart.ts` · **Oracle:** `service/qa/oracles/hundreds-chart.ts` · **Card / boss:** `hundredsChart.card.ts`, `hundredsChart.boss.ts` (spoken preset) · **Catalog:** `service/manifest/catalog/math.ts` (`hundreds-chart`)
+- **Component:** `src/components/lumina/primitives/visual-primitives/math/HundredsChart.tsx` · **Workspace:** `hundredsChartWorkspace.ts` · **Levers:** `hundredsChartLevers.ts` · **Generator:** `service/math/generate-hundreds-chart.ts` · **Oracle:** `service/qa/oracles/hundreds-chart.ts` · **Card / boss:** `hundredsChart.card.ts`, `hundredsChart.boss.ts` (spoken preset) · **Catalog:** `service/manifest/catalog/math.ts` (`hundreds-chart`)
 
 ## Requirements
 

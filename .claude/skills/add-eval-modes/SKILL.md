@@ -50,7 +50,7 @@ Use this skill when:
 ## Prerequisites
 
 The primitive must already have:
-- A working generator in `service/[domain]/gemini-[primitive].ts`
+- A working generator in `service/[domain]/generate-[primitive].ts`
 - A catalog entry in `catalog/[domain].ts` with `supportsEvaluation: true`
 
 For **multi-mode** primitives, additionally:
@@ -86,7 +86,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
    - Confirm the domain (math, literacy, etc.)
 
 2. **Read the generator file**
-   - `my-tutoring-app/src/components/lumina/service/[domain]/gemini-[primitive].ts`
+   - `my-tutoring-app/src/components/lumina/service/[domain]/generate-[primitive].ts`
    - Identify all challenge types in the schema and prompt
    - Note the schema structure — identify the challenge type field path (see **Schema Field Variants** in Prerequisites)
    - **Determine if this is multi-mode or single-mode:**
@@ -187,7 +187,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
 > **Use this phase for multi-mode primitives** with 2+ constrainable challenge types.
 
 7. **Read the reference implementation** for the pattern:
-   - `my-tutoring-app/src/components/lumina/service/math/gemini-ten-frame.ts`
+   - `my-tutoring-app/src/components/lumina/service/math/generate-ten-frame.ts`
 
 8. **Add imports from the shared eval mode utility**
 
@@ -201,7 +201,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
    } from '../evalMode';
    ```
 
-   > **The generator function must be `async`** (it already is — it awaits the Gemini call). `resolveEvalModes` makes its own micro-call, so it's awaited too.
+   > **The generator function must be `async`** (it already is — it awaits the AI call). `resolveEvalModes` makes its own micro-call, so it's awaited too.
 
 9. **Define `CHALLENGE_TYPE_DOCS`** — one entry per challenge type
 
@@ -240,7 +240,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
     - **intent resolution** (no pin, primitive has ≥2 modes) → one flash-lite enum micro-call scoped to THIS primitive's modes → single | blend.
     - **`null`** → mixed (no constraint). `resolution.allowedTypes` is the union of the selected modes' challenge types; `resolution.modes` are the selected definitions; `resolution.source` is `'explicit' | 'resolved'`.
 
-11. **Constrain the schema** before the Gemini call
+11. **Constrain the schema** before the AI call
 
     For **math primitives** (default `challenges[].type` path):
     ```typescript
@@ -286,11 +286,11 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
 
     Also wrap any grade-level guidelines in `${!resolution ? `...` : ''}` so they're only included for the mixed (unconstrained) case.
 
-13. **Pass the constrained schema to Gemini**
+13. **Pass the constrained schema to the model**
 
     ```typescript
     const result = await ai.models.generateContent({
-      model: "gemini-flash-lite-latest",
+      model: "fast",
       contents: prompt,
       config: {
         responseMimeType: "application/json",
@@ -309,10 +309,10 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
     ```
 
 14b. **⚠️ Fork A pool-service generators — build the mixed path explicitly (SP-21).**
-    If the generator is Fork A (Gemini emits only a session wrapper; local code builds all N
+    If the generator is Fork A (the model emits only a session wrapper; local code builds all N
     challenges from ONE root-level `challengeType`), constraining the schema enum handles the
     pinned and blend cases — but the unconstrained path (`resolution === null`: the tester's
-    "Auto (mixed)" button and the manifest's no-pin path) does NOT mix tiers. Gemini picks one
+    "Auto (mixed)" button and the manifest's no-pin path) does NOT mix tiers. The model picks one
     enum value and every challenge in the session is that type: the "mixed" label is a lie, and
     per-mode eval-test won't catch it (each pinned mode is correctly single-type).
 
@@ -325,8 +325,8 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
 
     The component must already render per-challenge from `currentChallenge.type` — never the
     top-level `challengeType`, which on the mixed path is representative metadata only.
-    Reference fixes: `service/math/gemini-polygon-area-builder.ts`
-    (`selectMixedPolygonAreaChallenges`), `service/math/gemini-circle-explorer.ts`
+    Reference fixes: `service/math/generate-polygon-area-builder.ts`
+    (`selectMixedPolygonAreaChallenges`), `service/math/generate-circle-explorer.ts`
     (`selectMixedCircleExplorerChallenges`). See EVAL_TRACKER SP-21.
 
 15. **Apply the within-mode support tier ONLY for a single resolved mode**
@@ -433,7 +433,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
 |------|------|
 | `service/evalMode/index.ts` | Shared utilities (do NOT modify) |
 | `service/manifest/catalog/[domain].ts` | Catalog eval mode definitions |
-| `service/[domain]/gemini-[primitive].ts` | Generator with CHALLENGE_TYPE_DOCS |
+| `service/[domain]/generate-[primitive].ts` | Generator with CHALLENGE_TYPE_DOCS |
 | `service/registry/generators/[domain]Generators.ts` | Registration — must spread `item.config` + pass `intent` |
 | `types.ts` | `EvalModeDefinition` interface |
 | `components/[Domain]PrimitivesTester.tsx` | Auto-reads evalModes for UI selector |
@@ -442,7 +442,7 @@ Math primitives use `challenges.items.properties.type`. Literacy primitives use 
 ## Reference Implementation
 
 Ten Frame is the reference. Read these files for the complete pattern:
-- Generator: `my-tutoring-app/src/components/lumina/service/math/gemini-ten-frame.ts`
+- Generator: `my-tutoring-app/src/components/lumina/service/math/generate-ten-frame.ts`
 - Catalog: `my-tutoring-app/src/components/lumina/service/manifest/catalog/math.ts` (search `id: 'ten-frame'`)
 - Full guide: `my-tutoring-app/src/components/lumina/docs/ADDING_EVAL_MODES.md`
 
@@ -468,9 +468,9 @@ Ten Frame is the reference. Read these files for the complete pattern:
 - [ ] `challengeTypes` values match the generator's schema type strings
 - [ ] Added `CHALLENGE_TYPE_DOCS` with `promptDoc` + `schemaDescription` per type
 - [ ] Generator function is `async` and `await`s `resolveEvalModes(componentId, { targetEvalMode, intent, objectiveText }, CHALLENGE_TYPE_DOCS)`
-- [ ] Schema constrained via `constrainChallengeTypeEnum(baseSchema, resolution.allowedTypes, ...)` before Gemini call
+- [ ] Schema constrained via `constrainChallengeTypeEnum(baseSchema, resolution.allowedTypes, ...)` before AI call
 - [ ] Prompt built with `buildModeConstraintSection(resolution, ...)` (no hardcoded mode hints)
 - [ ] Removed old eval mode code (constraint maps, post-filtering, mode hint strings, legacy `resolveEvalModeConstraint`/`buildChallengeTypePromptSection` calls)
 - [ ] Fallback uses `resolution?.allowedTypes[0]` for correct fallback type
-- [ ] **Fork A pool-service: unconstrained (mixed) path routes to a `selectMixed<Name>Challenges` builder covering all tiers (SP-21)** — never built from one Gemini-picked tier
+- [ ] **Fork A pool-service: unconstrained (mixed) path routes to a `selectMixed<Name>Challenges` builder covering all tiers (SP-21)** — never built from one AI-picked tier
 - [ ] Support tier gated on `resolution.modes.length === 1` (single mode only)

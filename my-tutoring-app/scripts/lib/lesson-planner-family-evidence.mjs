@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { familyHopper } from './lesson-planner-family-search.mjs';
+import { embed } from './embed.mjs';
 import { semanticRanking } from './lesson-planner-discovery.mjs';
 import { taskCards } from './lesson-planner-pairs.mjs';
 
@@ -38,10 +39,9 @@ export async function familyEvidenceHopper(input, ai, cacheDir, generalIds) {
   const facetRanks = [];
   const start = performance.now();
   if (evidence.length) {
-    const response = await ai.models.embedContent({ model:'gemini-embedding-001', contents:evidence.map(([,text])=>text), config:{taskType:'RETRIEVAL_QUERY',outputDimensionality:768,httpOptions:{timeout:60000}} });
-    if (response.embeddings?.length !== evidence.length) throw new Error('Facet embedding count mismatch');
+    const facets = await embed(evidence.map(([,text])=>text), 768);
     const index = JSON.parse(readFileSync(join(cacheDir, `${discovery.task.indexHash}.json`), 'utf8'));
-    for (let i=0;i<evidence.length;i++) facetRanks.push({ requirementId:evidence[i][0], query:evidence[i][1], ranked:semanticRanking(index.cards,index.vectors,response.embeddings[i].values) });
+    for (let i=0;i<evidence.length;i++) facetRanks.push({ requirementId:evidence[i][0], query:evidence[i][1], ranked:semanticRanking(index.cards,index.vectors,facets[i]) });
   }
   const selected = cards.filter(c=>families.includes(c.componentId)).map(c=>({ ...c,
     evidenceMatches:facetRanks.filter(f=>f.ranked.filter(r=>r.componentId.startsWith(`${c.componentId}::`)).slice(0,2).some(r=>r.componentId===c.taskId)).map(f=>f.requirementId) }));

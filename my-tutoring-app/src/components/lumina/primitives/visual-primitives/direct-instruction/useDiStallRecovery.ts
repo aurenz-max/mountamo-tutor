@@ -6,7 +6,7 @@
  * this hook owns the pack's RESPONSE, shared by all four packs:
  *
  *  - Level 2: first 'session-dead' on an item → warm transport reconnect via
- *    `ctx.reconnect()` (the stashed Gemini handle resumes the conversation;
+ *    `ctx.reconnect()` (the stashed the model handle resumes the conversation;
  *    the mic and audio service are kept — `disconnect()` would destroy them,
  *    and recovery must never force-mute). The server's `session_resumed` then
  *    bumps `sessionResumeCount`, the engine emits 'session-resumed', and the
@@ -30,7 +30,7 @@ import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { flushDiRunLog, logDiStage } from './diRunLog';
 
 /** How long after a level-2 reconnect the resume signal may take before the
- *  recovery is declared failed. Generous: WS connect + Gemini connect +
+ *  recovery is declared failed. Generous: WS connect + the model connect +
  *  session_resumed is normally ~2-4s. */
 const RECONNECT_GRACE_MS = 12_000;
 

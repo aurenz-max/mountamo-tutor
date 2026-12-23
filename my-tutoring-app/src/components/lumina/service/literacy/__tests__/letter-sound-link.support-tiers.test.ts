@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveLetterSoundSupportScaffold } from '../gemini-letter-sound-link';
+import { resolveLetterSoundSupportScaffold } from '../generate-letter-sound-link';
 
 /**
  * Support-tier resolver contract for letter-sound-link (/add-support-tiers).

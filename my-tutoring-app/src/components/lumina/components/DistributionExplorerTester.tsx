@@ -369,7 +369,7 @@ const DistributionExplorerTesterContent: React.FC<DistributionExplorerTesterProp
                   <h3 className="text-xl font-semibold text-white mb-2">Distribution Explorer</h3>
                   <p className="text-slate-400 max-w-lg mb-6">
                     A live workbench for any probability distribution. Pick an eval mode + topic and
-                    Gemini authors a lesson with framing, initial parameters, and phase-gated
+                    AI authors a lesson with framing, initial parameters, and phase-gated
                     challenges. The math runs client-side from the chosen family.
                   </p>
                   <div className="flex flex-wrap justify-center gap-2">
