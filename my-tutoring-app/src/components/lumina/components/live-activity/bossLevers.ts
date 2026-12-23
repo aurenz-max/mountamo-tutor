@@ -52,6 +52,8 @@ export interface LeverSpec<I, C> {
   /** What changes on screen when it is pulled. Never the answer. A function when the words differ by item within one
    *  mode (a decodable word is sounded out, a sight word said whole). */
   does: string | ((item: I, ctx: C) => string);
+  /** `WorkspaceLever.say`: at most two short sentences for the child, with where to look and what to do. */
+  say?: string;
   /** What it shows on this item; null or undefined and it is not offered. Absent: it always shows the same thing. */
   content?: (item: I, ctx: C, lastMiss?: string) => unknown;
   /** A condition on the screen's state, beside having content ("a group already holds a card"). */
@@ -182,7 +184,8 @@ export function leverSet<I, C>(def: LeverSetDef<I, C>): LeverSet<I, C> {
         pulled: pulled.includes(spec.id),
         answers: onItem ? listed.filter(miss => onItem.includes(miss)) : [...listed],
         when: typeof spec.when === 'function' ? spec.when(item, ctx) : spec.when,
-        does: typeof spec.does === 'function' ? spec.does(item, ctx) : spec.does }];
+        does: typeof spec.does === 'function' ? spec.does(item, ctx) : spec.does,
+        ...(spec.say ? { say: spec.say } : {}) }];
     });
   };
 

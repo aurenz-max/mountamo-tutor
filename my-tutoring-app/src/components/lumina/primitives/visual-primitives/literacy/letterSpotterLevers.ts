@@ -148,6 +148,7 @@ export const LETTER_SPOTTER_LEVERS = leverSet<LetterSpotterItem, LetterSpotterLe
     { id: SCAN_LEVER, type: 'marks', modes: ['find_it'], answers: ['other_letter'],
       when: 'The learner taps a letter that looks nothing like the named one, as if not searching.',
       does: 'A highlight sweeps the rows of the grid one at a time, over and over, so the learner can check each row in turn.',
+      say: 'Look, the rows light up one by one! Look at every letter in each bright row.',
       fact: 'A highlight sweeps the rows of the grid one at a time, over and over.' },
     { id: SMALL_GRID_LEVER, type: 'easier', modes: ['find_it'], carrier: 'shown', answers: 'all',
       when: 'The learner cannot yet pick this letter out from letters like it.',

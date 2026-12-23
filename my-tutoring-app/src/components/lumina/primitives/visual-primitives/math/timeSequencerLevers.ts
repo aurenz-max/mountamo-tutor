@@ -450,6 +450,7 @@ export const TIME_LEVERS = leverSet<TimeSequencerChallenge, null>({
       when: 'The learner puts the day in the wrong order: backwards, two cards traded, or the wrong card first.',
       does: 'Puts a sky strip on every card: the sun or moon drawn where it is at that card\'s time of day. The cards stay '
         + 'where they are; none is placed or numbered.',
+      say: 'Look at the little sun on every card! Which sun comes up first?',
       fact: 'Every card now has a sky strip with the sun or moon drawn at that card\'s time of day.' },
     { id: FACE_NUMBERS_LEVER, type: 'marks', modes: ['clock-sequence'], answers: 'all', offer: facesOffered,
       when: 'The learner puts the clock cards in the wrong order, or cannot read where the short hand points.',
