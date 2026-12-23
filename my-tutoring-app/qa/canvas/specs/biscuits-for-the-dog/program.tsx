@@ -111,7 +111,7 @@ function Display({ params, lumina }) {
           </g>
           {items.filter(i => i.place !== 'gone').map(i => { const mine = held && held.id === i.id && held.moved, p = mine ? held : target(i); return (
             <g key={i.id} id={'biscuit-' + i.id} onPointerDown={e => grab(i.id, e)} style={{ cursor: 'grab', pointerEvents: phase === 'fill' ? 'auto' : 'none', touchAction: 'none' }}>
-              <ellipse cx={p.x} cy={p.y} rx={i.place === 'bowl' ? 30 : 40} ry="22" fill="transparent" />{flat && bone(p.x, p.y, 0.95, -14)}
+              <ellipse cx={p.x} cy={p.y} rx={i.place === 'bowl' ? 33 : 40} ry="33" fill="transparent" />{/* finger-sized: they may overlap, one biscuit is as good as another */}{flat && bone(p.x, p.y, 0.95, -14)}
             </g>); })}
         </svg>
       </Live3D>
