@@ -1,6 +1,7 @@
 /* eslint-disable */
 // Made by scripts/place-art.mjs from service/gen-display/artSource.ts. Change that file, never this one.
 import React from 'react';
+import { ART_PIECES } from '../service/gen-display/artPieces';
 
 // ---------------------------------------------------------------------------------------------------------------
 // The art kit (12-17). Everything is SVG in the svg's own viewBox units, and nothing here takes a pointer event
@@ -34,10 +35,19 @@ const lxaNone = { pointerEvents: 'none' };
 function lxaRand(seed) { let s = (seed * 9301 + 49297) % 233280; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 
 const ART_TIME = {
-  day: { sky: ['#38bdf8', '#7dd3fc', '#e0f2fe'], far: '#a7f3d0', mid: '#86efac', ground: ['#4ade80', '#16a34a'], lip: '#86efac', tuft: '#15803d', haze: '#e0f2fe', wall: ['#fde7c7', '#f8d3a5'] },
-  dusk: { sky: ['#5b21b6', '#f472b6', '#fdba74'], far: '#c4b5fd', mid: '#a78bfa', ground: ['#65a30d', '#3f6212'], lip: '#84cc16', tuft: '#365314', haze: '#fbcfe8', wall: ['#f5c9a8', '#e0a77f'] },
-  night: { sky: ['#0b1033', '#1e1b4b', '#3730a3'], far: '#312e81', mid: '#3b3f8f', ground: ['#166534', '#052e16'], lip: '#15803d', tuft: '#052e16', haze: '#4338ca', wall: ['#4c4f8f', '#363a75'] },
+  day: { sky: ['#4aa8e8', '#8fcff5', '#e6f5fd'], far: ['#cfe8cf', '#a3cfb4', '#86b9a4'], mid: ['#c3e29a', '#93c767', '#6ba64a'], ground: ['#94cd62', '#4f9c3c'], tuft: '#3f8425', haze: '#e6f5fd', wall: ['#fde9cd', '#f3cfa3'] },
+  dusk: { sky: ['#5b3a94', '#e88aa8', '#fcc48a'], far: ['#d9b8d8', '#a98cc4', '#8570ac'], mid: ['#b99ac4', '#8b75ad', '#6a5a92'], ground: ['#93a553', '#4f6a30'], tuft: '#365314', haze: '#fbcfe8', wall: ['#f5c9a8', '#dca276'] },
+  night: { sky: ['#0d1238', '#242a63', '#46519a'], far: ['#4a5596', '#363f7c', '#2a3166'], mid: ['#3f5a82', '#2c4468', '#203352'], ground: ['#356b4b', '#123024'], tuft: '#052e16', haze: '#4338ca', wall: ['#565a9c', '#383c78'] },
 };
+/** What the furniture of a place looks like in the light of the hour. */
+const ART_LIGHT = { day: undefined, dusk: 'brightness(0.86) sepia(0.22) saturate(1.05)', night: 'brightness(0.5) saturate(0.75) hue-rotate(12deg)' };
+
+/** One modelled piece of scenery (qa/drawings/scenery), standing on (x, y), h units tall. */
+function ArtPiece({ id, x, y, h, w }) {
+  const p = ART_PIECES[id], H = h || (w * p.h) / p.w, W = w || (h * p.w) / p.h;
+  return React.createElement('image', { href: p.src, x: x - W / 2, y: y - H, width: W, height: H, preserveAspectRatio: "none", style: lxaNone,} );
+}
+
 
 /** The shared gradients, filters and motion. Art.Scene draws it; draw it once yourself when you use pieces without a Scene. */
 function ArtDefs() {
@@ -48,7 +58,14 @@ function ArtDefs() {
       , React.createElement('defs', null
         , sky('lxaSkyDay', ART_TIME.day.sky), sky('lxaSkyDusk', ART_TIME.dusk.sky), sky('lxaSkyNight', ART_TIME.night.sky)
         , two('lxaGroundDay', ART_TIME.day.ground[0], ART_TIME.day.ground[1]), two('lxaGroundDusk', ART_TIME.dusk.ground[0], ART_TIME.dusk.ground[1]), two('lxaGroundNight', ART_TIME.night.ground[0], ART_TIME.night.ground[1])
-        , two('lxaSnowGround', '#f8fafc', '#cbd5e1'), two('lxaSand', '#fde68a', '#f59e0b'), two('lxaSea', '#38bdf8', '#0369a1'), two('lxaMoonGround', '#94a3b8', '#475569')
+        , two('lxaSnowGround', '#f6f9fd', '#bccbe0'), two('lxaSand', '#f8e2ab', '#dda556'), two('lxaSea', '#5cc3ee', '#0f73ad')
+        , ['day', 'dusk', 'night'].map(t => ['far', 'mid'].map(k => React.createElement('radialGradient', { key: t + k, id: 'lxaHill' + t + k, cx: "0.36", cy: "0", r: "0.85",}, React.createElement('stop', { offset: "0", stopColor: ART_TIME[t][k][0],} ), React.createElement('stop', { offset: "0.45", stopColor: ART_TIME[t][k][1],} ), React.createElement('stop', { offset: "1", stopColor: ART_TIME[t][k][2],} ))))
+        , React.createElement('radialGradient', { id: "lxaHillSnow", cx: "0.36", cy: "0", r: "0.85",}, React.createElement('stop', { offset: "0", stopColor: "#ffffff",} ), React.createElement('stop', { offset: "0.45", stopColor: "#e6eef8",} ), React.createElement('stop', { offset: "1", stopColor: "#b9c9e0",} ))
+        , React.createElement('radialGradient', { id: "lxaPool", cx: "0.5", cy: "0.5", r: "0.5",}, React.createElement('stop', { offset: "0", stopColor: "#fff", stopOpacity: "0.34",} ), React.createElement('stop', { offset: "1", stopColor: "#fff", stopOpacity: "0",} ))
+        , React.createElement('radialGradient', { id: "lxaDip", cx: "0.5", cy: "0.5", r: "0.5",}, React.createElement('stop', { offset: "0", stopColor: "#0f2a18", stopOpacity: "0.3",} ), React.createElement('stop', { offset: "1", stopColor: "#0f2a18", stopOpacity: "0",} ))
+        , React.createElement('linearGradient', { id: "lxaEdge", x1: "0", y1: "0", x2: "0", y2: "1",}, React.createElement('stop', { offset: "0", stopColor: "#fff", stopOpacity: "0.42",} ), React.createElement('stop', { offset: "1", stopColor: "#fff", stopOpacity: "0",} ))
+        , React.createElement('radialGradient', { id: "lxaSunBall", cx: "0.36", cy: "0.3", r: "0.8",}, React.createElement('stop', { offset: "0", stopColor: "#fffbe0",} ), React.createElement('stop', { offset: "0.35", stopColor: "#ffe066",} ), React.createElement('stop', { offset: "0.8", stopColor: "#f9b61a",} ), React.createElement('stop', { offset: "1", stopColor: "#e8930c",} ))
+        , React.createElement('linearGradient', { id: "lxaFolds", x1: "0", y1: "0", x2: "14", y2: "0", gradientUnits: "userSpaceOnUse", spreadMethod: "reflect",}, React.createElement('stop', { offset: "0", stopColor: "#fff", stopOpacity: "0.38",} ), React.createElement('stop', { offset: "0.45", stopColor: "#fff", stopOpacity: "0",} ), React.createElement('stop', { offset: "1", stopColor: "#000", stopOpacity: "0.28",} )), two('lxaMoonGround', '#94a3b8', '#475569')
         , React.createElement('linearGradient', { id: "lxaShade", x1: "0", y1: "0", x2: "0", y2: "1",}, React.createElement('stop', { offset: "0", stopColor: "#fff", stopOpacity: "0.28",} ), React.createElement('stop', { offset: "0.45", stopColor: "#fff", stopOpacity: "0",} ), React.createElement('stop', { offset: "1", stopColor: "#000", stopOpacity: "0.3",} ))
         , React.createElement('linearGradient', { id: "lxaCylinder", x1: "0", y1: "0", x2: "1", y2: "0",}, React.createElement('stop', { offset: "0", stopColor: "#000", stopOpacity: "0.25",} ), React.createElement('stop', { offset: "0.3", stopColor: "#fff", stopOpacity: "0.32",} ), React.createElement('stop', { offset: "0.55", stopColor: "#fff", stopOpacity: "0",} ), React.createElement('stop', { offset: "1", stopColor: "#000", stopOpacity: "0.32",} ))
         , React.createElement('radialGradient', { id: "lxaSheen", cx: "0.35", cy: "0.3", r: "0.8",}, React.createElement('stop', { offset: "0", stopColor: "#fff", stopOpacity: "0.6",} ), React.createElement('stop', { offset: "0.38", stopColor: "#fff", stopOpacity: "0",} ), React.createElement('stop', { offset: "1", stopColor: "#000", stopOpacity: "0.25",} ))
@@ -89,10 +106,9 @@ function ArtSun({ x, y, r }) {
     React.createElement('g', { style: lxaNone,}
       , React.createElement('circle', { cx: x, cy: y, r: R * 2.8, fill: "url(#lxaGlow)", className: "lxaPulse",} )
       , React.createElement('g', { className: "lxaSpin", style: { transformOrigin: x + 'px ' + y + 'px' },}
-        , Array.from({ length: 12 }, (_, k) => React.createElement('path', { key: k, d: 'M ' + x + ' ' + (y - R - 14) + ' l -6 -14 h 12 Z', fill: "#facc15", transform: 'rotate(' + (k * 30) + ' ' + x + ' ' + y + ')',} ))
+        , Array.from({ length: 12 }, (_, k) => React.createElement('path', { key: k, d: 'M ' + (x - R * 0.17) + ' ' + (y - R - 5) + ' Q ' + x + ' ' + (y - R - 9) + ' ' + (x + R * 0.17) + ' ' + (y - R - 5) + ' Q ' + (x + R * 0.08) + ' ' + (y - R - 16) + ' ' + x + ' ' + (y - R - (k % 2 ? 17 : 25)) + ' Q ' + (x - R * 0.08) + ' ' + (y - R - 16) + ' ' + (x - R * 0.17) + ' ' + (y - R - 5) + ' Z', fill: "url(#lxaSunBall)", transform: 'rotate(' + (k * 30) + ' ' + x + ' ' + y + ')',} ))
       )
-      , React.createElement('circle', { cx: x, cy: y, r: R, fill: "#fde047", stroke: "#f59e0b", strokeWidth: "3",} )
-      , React.createElement('circle', { cx: x - R * 0.3, cy: y - R * 0.3, r: R * 0.3, fill: "#fff", opacity: "0.45",} )
+      , React.createElement('circle', { cx: x, cy: y, r: R, fill: "url(#lxaSunBall)",} )
     )
   );
 }
@@ -124,32 +140,46 @@ function ArtStars({ w, h, n, seed, dots }) {
 
 function ArtCloud({ x, y, s, drift, opacity, tint }) {
   const k = s || 1;
-  const body = (
-    React.createElement('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')', opacity: opacity == null ? 0.95 : opacity,}
-      , React.createElement('ellipse', { cx: "4", cy: "22", rx: "58", ry: "10", fill: tint || '#cbd5e1', opacity: "0.5",} )
-      , React.createElement('circle', { cx: "-30", cy: "6", r: "20", fill: "#fff",} ), React.createElement('circle', { cx: "-4", cy: "-6", r: "28", fill: "#fff",} ), React.createElement('circle', { cx: "26", cy: "4", r: "22", fill: "#fff",} )
-      , React.createElement('rect', { x: "-50", y: "4", width: "98", height: "22", rx: "11", fill: "#fff",} )
-      , React.createElement('ellipse', { cx: "0", cy: "20", rx: "46", ry: "6", fill: tint || '#e2e8f0',} )
-    )
-  );
+  const body = React.createElement('g', { opacity: opacity == null ? 0.96 : opacity, style: tint && tint !== '#e2e8f0' ? { filter: 'sepia(0.35) saturate(1.6) hue-rotate(-50deg)' } : undefined,}, React.createElement(ArtPiece, { id: "cloud", x: x, y: y + 32 * k, w: 126 * k,} ));
   return React.createElement('g', { style: lxaNone,}, drift === false ? body : React.createElement('g', { className: "lxaDrift", style: { animationDuration: (30 + ((x * 7) % 20)) + 's' },}, body));
 }
 
 function ArtHills({ y, w, h, color, amp, n, phase, haze }) {
-  return React.createElement('path', { d: lxaWave(y, amp == null ? 30 : amp, n || 3, w || 680, h || 440, phase), fill: color || '#86efac', opacity: haze ? 0.7 : 1, filter: haze ? 'url(#lxaHaze)' : undefined, style: lxaNone,} );
+  const d = lxaWave(y, amp == null ? 30 : amp, n || 3, w || 680, h || 440, phase);
+  return (
+    React.createElement('g', { opacity: haze ? 0.8 : 1, filter: haze ? 'url(#lxaHaze)' : undefined, style: lxaNone,}
+      , React.createElement('path', { d: d, fill: color || '#93c767',} )
+      , React.createElement('path', { d: d, fill: "url(#lxaShade)",} )
+    )
+  );
+}
+
+/** Rounded hills side by side along a ground line, each lit from the upper left, so they stand as solid mounds. */
+function lxaMounds({ w, y, tall, n, fill, seed }) {
+  const rnd = lxaRand(seed), step = w / n;
+  return Array.from({ length: n + 1 }, (_, i) => { const rx = step * (0.72 + rnd() * 0.3), ry = tall * (0.72 + rnd() * 0.4); return { x: step * (i + (rnd() - 0.5) * 0.3), rx, ry }; })
+    .sort((a, b) => b.ry - a.ry).map((m, i) => React.createElement('ellipse', { key: i, cx: m.x, cy: y + m.ry * 0.12, rx: m.rx, ry: m.ry * 1.12, fill: fill,} ));
 }
 
 function ArtGrass({ x, y, w, n, color, seed }) {
-  const rnd = lxaRand(seed || 3), N = n || Math.max(3, Math.round((w || 200) / 22));
+  const rnd = lxaRand(seed || 3), N = color ? (n || Math.max(3, Math.round((w || 200) / 22))) : Math.max(2, Math.round((w || 200) / 46));
+  if (!color) return React.createElement('g', { style: lxaNone,}, Array.from({ length: N }, (_, i) => React.createElement(ArtPiece, { key: i, id: "tuft", x: x + (i + 0.15 + rnd() * 0.7) * ((w || 200) / N), y: y + rnd() * 3, h: 12 + rnd() * 10,} )));
   return (
-    React.createElement('g', { style: lxaNone, fill: color || '#15803d',}
+    React.createElement('g', { style: lxaNone, fill: color,}
       , Array.from({ length: N }, (_, i) => { const gx = x + (i + rnd() * 0.6) * ((w || 200) / N), hh = 9 + rnd() * 8; return React.createElement('path', { key: i, d: 'M ' + gx + ' ' + y + ' l 3 -' + hh + ' l 3 ' + hh + ' l 4 -' + (hh * 0.75) + ' l 2 ' + (hh * 0.75) + ' Z',} ); })
     )
   );
 }
 
 function ArtShadow({ x, y, w, h, opacity }) {
-  return React.createElement('ellipse', { cx: x, cy: y, rx: (w || 80) / 2, ry: h || 8, fill: "#0f172a", opacity: opacity == null ? 0.28 : opacity, filter: "url(#lxaSoft)", style: lxaNone,} );
+  // The light comes from the upper left: a dark core right under the thing, and a wider shade falling a little to the right.
+  const W = (w || 80) / 2, H = h || 8, o = opacity == null ? 0.28 : opacity;
+  return (
+    React.createElement('g', { filter: "url(#lxaSoft)", fill: "#0f2318", style: lxaNone,}
+      , React.createElement('ellipse', { cx: x + W * 0.1, cy: y + H * 0.15, rx: W * 1.06, ry: H * 1.15, opacity: o * 0.75,} )
+      , React.createElement('ellipse', { cx: x, cy: y, rx: W * 0.7, ry: H * 0.62, opacity: o * 0.9,} )
+    )
+  );
 }
 
 function ArtGlow({ x, y, r, color, pulse }) {
@@ -163,40 +193,30 @@ function ArtGlow({ x, y, r, color, pulse }) {
 }
 
 function ArtTree({ x, y, s, kind, sway }) {
-  const k = s || 1, swayIt = sway !== false;
-  const crown = kind === 'pine'
-    ? React.createElement('g', null, [0, 1, 2].map(i => React.createElement('path', { key: i, d: 'M 0 ' + (-200 + i * 46) + ' L ' + (46 + i * 14) + ' ' + (-110 + i * 46) + ' H ' + (-46 - i * 14) + ' Z', fill: ['#166534', '#15803d', '#16a34a'][i], stroke: "#14532d", strokeWidth: "3", strokeLinejoin: "round",} ))
-        , React.createElement('path', { d: "M 0 -200 L 20 -160 L -6 -150 Z"         , fill: "#fff", opacity: "0.18",} ))
-    : React.createElement('g', null
-        , React.createElement('circle', { cx: "-38", cy: "-118", r: "40", fill: "#15803d",} ), React.createElement('circle', { cx: "38", cy: "-122", r: "42", fill: "#15803d",} ), React.createElement('circle', { cx: "0", cy: "-160", r: "50", fill: "#16a34a",} )
-        , React.createElement('circle', { cx: "-20", cy: "-118", r: "44", fill: "#22c55e",} ), React.createElement('circle', { cx: "20", cy: "-134", r: "40", fill: "#22c55e",} )
-        , React.createElement('ellipse', { cx: "-18", cy: "-176", rx: "22", ry: "14", fill: "#86efac", opacity: "0.55",} )
-        , React.createElement('path', { d: "M -76 -110 Q 0 -70 80 -112 Q 60 -84 0 -82 Q -60 -84 -76 -110 Z"                  , fill: "#14532d", opacity: "0.35",} )
-        , kind === 'apple' && [[-40, -126], [6, -112], [34, -146], [-10, -160], [48, -108]].map(([ax, ay]) => React.createElement('g', { key: ax,}, React.createElement('circle', { cx: ax, cy: ay, r: "8", fill: "#ef4444", stroke: "#7f1d1d", strokeWidth: "1.5",} ), React.createElement('circle', { cx: ax - 2.5, cy: ay - 2.5, r: "2.5", fill: "#fff", opacity: "0.6",} )))
-      );
+  const k = s || 1, id = kind === 'pine' ? 'pine' : kind === 'apple' ? 'apple-tree' : 'tree';
   return (
-    React.createElement('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')', style: lxaNone,}
-      , React.createElement('ellipse', { cx: "0", cy: "2", rx: "56", ry: "9", fill: "#0f172a", opacity: "0.25", filter: "url(#lxaSoft)",} )
-      , React.createElement('path', { d: "M -12 0 L -9 -96 H 9 L 12 0 Z"           , fill: "url(#lxaWood)",} ), React.createElement('path', { d: "M -12 0 L -9 -96 H 9 L 12 0 Z"           , fill: "url(#lxaCylinder)",} )
-      , React.createElement('g', { className: swayIt ? 'lxaSway' : undefined, style: { '--lxa-deg': '1.6deg', animationDuration: (4 + (Math.abs(x) % 3)) + 's' },}, crown)
+    React.createElement('g', { style: lxaNone,}
+      , React.createElement(ArtShadow, { x: x + 6 * k, y: y - 1, w: 120 * k, h: 9 * k + 1,} )
+      , React.createElement('g', { className: sway === false ? undefined : 'lxaSway', style: { '--lxa-deg': '0.8deg', animationDuration: (4 + (Math.abs(x) % 3)) + 's' },}, React.createElement(ArtPiece, { id: id, x: x, y: y + 3 * k, h: 208 * k,} ))
     )
   );
 }
 
 function ArtBush({ x, y, s, color, berries }) {
-  const k = s || 1, c = color || '#22c55e';
+  const k = s || 1, own = color && !/^#(22c55e|16a34a|15803d|4ade80)$/i.test(color);
   return (
-    React.createElement('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')', style: lxaNone,}
-      , React.createElement('ellipse', { cx: "0", cy: "2", rx: "48", ry: "7", fill: "#0f172a", opacity: "0.25", filter: "url(#lxaSoft)",} )
-      , React.createElement('circle', { cx: "-26", cy: "-18", r: "22", fill: "#15803d",} ), React.createElement('circle', { cx: "24", cy: "-18", r: "22", fill: "#15803d",} ), React.createElement('circle', { cx: "0", cy: "-32", r: "28", fill: c,} )
-      , React.createElement('circle', { cx: "-14", cy: "-22", r: "20", fill: c,} ), React.createElement('circle', { cx: "16", cy: "-24", r: "18", fill: c,} )
-      , React.createElement('ellipse', { cx: "-8", cy: "-46", rx: "12", ry: "7", fill: "#fff", opacity: "0.25",} )
-      , berries && [[-20, -24], [10, -36], [22, -16], [-4, -14]].map(([bx, by]) => React.createElement('circle', { key: bx, cx: bx, cy: by, r: "4.5", fill: berries === true ? '#ef4444' : berries,} ))
+    React.createElement('g', { style: lxaNone,}
+      , React.createElement(ArtShadow, { x: x + 3 * k, y: y - 1, w: 96 * k, h: 7 * k,} )
+      , React.createElement('g', { style: own ? { filter: 'saturate(0.85) brightness(1.08)' } : undefined,}, React.createElement(ArtPiece, { id: berries ? 'berry-bush' : 'bush', x: x, y: y + 3 * k, w: 104 * k,} ))
     )
   );
 }
 
+/** The modelled flowers, by kind and colour. Any other colour is painted, so a flower is always the colour asked for. */
+const ART_FLOWERS = { 'daisy#f472b6': 'pink-daisy', 'daisy#ffffff': 'white-daisy', 'daisy#fff': 'white-daisy', 'tulip#fde047': 'yellow-tulip', 'tulip#fb7185': 'red-tulip', 'tulip#ef4444': 'red-tulip', 'tulip#c084fc': 'purple-tulip' };
 function ArtFlower({ x, y, s, color, kind, sway }) {
+  const made = ART_FLOWERS[(kind || 'daisy') + String(color || '#f472b6').toLowerCase()];
+  if (made) return React.createElement('g', { className: sway === false ? undefined : 'lxaSway', style: { ...lxaNone, '--lxa-deg': '4deg', animationDuration: (2.6 + (Math.abs(x) % 2)) + 's' },}, React.createElement(ArtPiece, { id: made, x: x, y: y, h: 60 * (s || 1),} ));
   const k = s || 1, c = color || '#f472b6';
   const head = kind === 'tulip'
     ? React.createElement('path', { d: "M -11 -4 Q -14 -22 -6 -26 L 0 -16 L 6 -26 Q 14 -22 11 -4 Q 0 4 -11 -4 Z"                        , fill: c, stroke: "#0f172a", strokeOpacity: "0.2",} )
@@ -213,12 +233,11 @@ function ArtFlower({ x, y, s, color, kind, sway }) {
 }
 
 function ArtFence({ x, y, w, color, h }) {
-  const H = h || 64, n = Math.max(2, Math.floor((w || 300) / 30)), c = color || '#f8fafc';
+  const H = h || 64, id = !color || /^#(f|e)/i.test(color) ? 'white-fence' : 'wood-fence', p = ART_PIECES[id], W = w || 300, n = Math.max(1, Math.round(W / ((H * p.w) / p.h))), t = W / n;
   return (
     React.createElement('g', { style: lxaNone,}
-      , Array.from({ length: n }, (_, k) => React.createElement('path', { key: k, d: 'M ' + (x + k * 30) + ' ' + y + ' v -' + (H - 10) + ' l 8 -10 l 8 10 v ' + (H - 10) + ' Z', fill: c, stroke: "#0f172a", strokeOpacity: "0.12",} ))
-      , React.createElement('rect', { x: x - 6, y: y - H * 0.75, width: n * 30, height: "8", rx: "2", fill: c,} ), React.createElement('rect', { x: x - 6, y: y - H * 0.32, width: n * 30, height: "8", rx: "2", fill: c,} )
-      , React.createElement('rect', { x: x - 6, y: y - H * 0.75 + 5, width: n * 30, height: "3", fill: "#0f172a", opacity: "0.1",} )
+      , React.createElement('rect', { x: x, y: y - 3, width: W, height: "6", fill: "#0f2318", opacity: "0.25", filter: "url(#lxaSoft)",} )
+      , Array.from({ length: n }, (_, k) => React.createElement(ArtPiece, { key: k, id: id, x: x + (k + 0.5) * t, y: y, w: t + 0.8, h: H,} ))
     )
   );
 }
@@ -226,13 +245,18 @@ function ArtFence({ x, y, w, color, h }) {
 function ArtRock({ x, y, s, color }) {
   const k = s || 1;
   return (
-    React.createElement('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')', style: lxaNone,}
-      , React.createElement('ellipse', { cx: "0", cy: "2", rx: "34", ry: "6", fill: "#0f172a", opacity: "0.25", filter: "url(#lxaSoft)",} )
-      , React.createElement('path', { d: "M -32 0 Q -36 -22 -14 -30 Q 6 -40 24 -26 Q 38 -14 32 0 Z"                  , fill: color || '#94a3b8', stroke: "#475569", strokeWidth: "2.5",} )
-      , React.createElement('path', { d: "M -32 0 Q -36 -22 -14 -30 Q 6 -40 24 -26 Q 38 -14 32 0 Z"                  , fill: "url(#lxaShade)",} )
-      , React.createElement('path', { d: "M -16 -24 Q -4 -32 8 -28"       , stroke: "#fff", strokeOpacity: "0.5", strokeWidth: "3", fill: "none", strokeLinecap: "round",} )
+    React.createElement('g', { style: lxaNone,}
+      , React.createElement(ArtShadow, { x: x + 2 * k, y: y, w: 74 * k, h: 6 * k,} )
+      , React.createElement('g', { style: color ? { filter: 'sepia(0.4) brightness(1.1)' } : undefined,}, React.createElement(ArtPiece, { id: "rock", x: x, y: y + 4 * k, w: 74 * k,} ))
     )
   );
+}
+
+const ART_PROPS = { plate: 'plate', cloth: 'cloth', nest: 'nest', hippo: 'hippo-eater', bear: 'bear-eater', bunny: 'bunny-eater' };
+/** A modelled thing for the child's work to happen on or beside, standing on (x, y). */
+function ArtProp({ kind, x, y, w, h }) {
+  const id = ART_PROPS[kind];
+  return id ? React.createElement(ArtPiece, { id: id, x: x, y: y, w: w, h: h || (w ? undefined : 100),} ) : null;
 }
 
 function ArtButterfly({ x, y, color }) {
@@ -240,7 +264,8 @@ function ArtButterfly({ x, y, color }) {
   return (
     React.createElement('g', { className: "lxaFly", style: { ...lxaNone, animationDuration: (9 + (x % 5)) + 's' },}
       , React.createElement('g', { transform: 'translate(' + x + ' ' + y + ')',}
-        , React.createElement('ellipse', { className: "lxaWing", cx: "-7", cy: "-4", rx: "8", ry: "10", fill: c,} ), React.createElement('ellipse', { className: "lxaWing", cx: "7", cy: "-4", rx: "8", ry: "10", fill: c, opacity: "0.85",} )
+        , React.createElement('ellipse', { className: "lxaWing", cx: "-7", cy: "-4", rx: "8", ry: "10", fill: c,} ), React.createElement('ellipse', { className: "lxaWing", cx: "7", cy: "-4", rx: "8", ry: "10", fill: c,} )
+        , React.createElement('ellipse', { className: "lxaWing", cx: "-7", cy: "-4", rx: "8", ry: "10", fill: "url(#lxaSheen)",} ), React.createElement('ellipse', { className: "lxaWing", cx: "7", cy: "-4", rx: "8", ry: "10", fill: "url(#lxaSheen)",} )
         , React.createElement('rect', { x: "-1.5", y: "-10", width: "3", height: "14", rx: "1.5", fill: "#3b0764",} )
       )
     )
@@ -255,15 +280,17 @@ function ArtWindow({ x, y, w, h, time, curtains }) {
       , React.createElement('g', { clipPath: 'url(#' + id + ')',}
         , React.createElement('rect', { x: x, y: y, width: W2, height: H2, fill: 'url(#lxaSky' + (t === 'night' ? 'Night' : t === 'dusk' ? 'Dusk' : 'Day') + ')',} )
         , t === 'night' ? React.createElement('g', null, React.createElement(ArtMoon, { x: x + W2 * 0.7, y: y + H2 * 0.32, r: H2 * 0.16,} ), React.createElement('circle', { cx: x + W2 * 0.2, cy: y + H2 * 0.2, r: "2", fill: "#fff",} ), React.createElement('circle', { cx: x + W2 * 0.4, cy: y + H2 * 0.45, r: "1.6", fill: "#fff",} ), React.createElement('circle', { cx: x + W2 * 0.15, cy: y + H2 * 0.6, r: "1.8", fill: "#fff",} ))
-          : React.createElement('g', null, React.createElement('circle', { cx: x + W2 * 0.72, cy: y + H2 * 0.35, r: H2 * 0.15, fill: t === 'dusk' ? '#fb923c' : '#fde047',} ), React.createElement(ArtCloud, { x: x + W2 * 0.3, y: y + H2 * 0.3, s: 0.35,} ))
-        , React.createElement('path', { d: 'M ' + x + ' ' + (y + H2 * 0.8) + ' Q ' + (x + W2 * 0.3) + ' ' + (y + H2 * 0.62) + ' ' + (x + W2 * 0.55) + ' ' + (y + H2 * 0.78) + ' T ' + (x + W2) + ' ' + (y + H2 * 0.74) + ' V ' + (y + H2) + ' H ' + x + ' Z', fill: t === 'night' ? '#1e3a8a' : '#4ade80',} )
+          : React.createElement('g', null, React.createElement('circle', { cx: x + W2 * 0.72, cy: y + H2 * 0.35, r: H2 * 0.15, fill: "url(#lxaSunBall)",} ), React.createElement(ArtCloud, { x: x + W2 * 0.3, y: y + H2 * 0.3, s: 0.35,} ))
+        , React.createElement('path', { d: 'M ' + x + ' ' + (y + H2 * 0.8) + ' Q ' + (x + W2 * 0.3) + ' ' + (y + H2 * 0.62) + ' ' + (x + W2 * 0.55) + ' ' + (y + H2 * 0.78) + ' T ' + (x + W2) + ' ' + (y + H2 * 0.74) + ' V ' + (y + H2) + ' H ' + x + ' Z', fill: 'url(#lxaHill' + t + 'mid)',} )
         , React.createElement('rect', { x: x, y: y, width: W2, height: H2, fill: "url(#lxaGlass)",} )
       )
-      , React.createElement('rect', { x: x - 6, y: y - 6, width: W2 + 12, height: H2 + 12, rx: "6", fill: "none", stroke: "#f8fafc", strokeWidth: "10",} )
+      , React.createElement('rect', { x: x - 6, y: y - 3, width: W2 + 16, height: H2 + 14, rx: "6", fill: "none", stroke: "#0f172a", strokeOpacity: "0.22", strokeWidth: "11", filter: "url(#lxaSoft)",} )
+      , React.createElement('rect', { x: x - 6, y: y - 6, width: W2 + 12, height: H2 + 12, rx: "6", fill: "none", stroke: "#dfe5ee", strokeWidth: "11",} ), React.createElement('rect', { x: x - 7.5, y: y - 7.5, width: W2 + 13, height: H2 + 13, rx: "6", fill: "none", stroke: "#ffffff", strokeWidth: "5",} )
       , React.createElement('path', { d: 'M ' + (x + W2 / 2) + ' ' + y + ' V ' + (y + H2) + ' M ' + x + ' ' + (y + H2 / 2) + ' H ' + (x + W2), stroke: "#f8fafc", strokeWidth: "6",} )
       , React.createElement('rect', { x: x - 14, y: y + H2 + 4, width: W2 + 28, height: "10", rx: "3", fill: "#e2e8f0",} )
-      , curtains !== false && [-1, 1].map(d => React.createElement('path', { key: d, d: d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z', fill: curtains || '#f472b6', opacity: "0.9",} ))
-      , curtains !== false && React.createElement('rect', { x: x - 30, y: y - 22, width: W2 + 60, height: "8", rx: "4", fill: "#78350f",} )
+      , curtains !== false && [-1, 1].map(d => React.createElement('path', { key: d, d: d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z', fill: curtains || '#f472b6',} ))
+      , curtains !== false && [-1, 1].map(d => React.createElement('path', { key: 'f' + d, d: d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z', fill: "url(#lxaFolds)",} ))
+      , curtains !== false && React.createElement('rect', { x: x - 30, y: y - 22, width: W2 + 60, height: "8", rx: "4", fill: "url(#lxaWood)",} )
     )
   );
 }
@@ -273,7 +300,8 @@ function ArtRug({ x, y, rx, ry, color }) {
   return (
     React.createElement('g', { style: lxaNone,}
       , React.createElement('ellipse', { cx: x, cy: y + 4, rx: rx || 220, ry: (ry || 44) + 2, fill: "#0f172a", opacity: "0.18", filter: "url(#lxaSoft)",} )
-      , React.createElement('ellipse', { cx: x, cy: y, rx: rx || 220, ry: ry || 44, fill: c,} )
+      , React.createElement('ellipse', { cx: x, cy: y + 5, rx: rx || 220, ry: ry || 44, fill: c,} ), React.createElement('ellipse', { cx: x, cy: y + 5, rx: rx || 220, ry: ry || 44, fill: "#000", opacity: "0.28",} )
+      , React.createElement('ellipse', { cx: x, cy: y, rx: rx || 220, ry: ry || 44, fill: c,} ), React.createElement('ellipse', { cx: x, cy: y, rx: rx || 220, ry: ry || 44, fill: "url(#lxaShade)", opacity: "0.6",} )
       , React.createElement('ellipse', { cx: x, cy: y, rx: (rx || 220) - 18, ry: (ry || 44) - 9, fill: "none", stroke: "#fff", strokeOpacity: "0.5", strokeWidth: "4", strokeDasharray: "14 10" ,} )
       , React.createElement('ellipse', { cx: x, cy: y, rx: (rx || 220) * 0.5, ry: (ry || 44) * 0.45, fill: "#fff", opacity: "0.12",} )
     )
@@ -309,7 +337,8 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
       React.createElement('g', { style: lxaNone,}
         , React.createElement('defs', null, React.createElement('linearGradient', { id: 'lxaWall' + P, x1: "0", y1: "0", x2: "0", y2: "1",}, React.createElement('stop', { offset: "0", stopColor: wall[0],} ), React.createElement('stop', { offset: "1", stopColor: wall[1],} )))
         , React.createElement('rect', { width: W, height: G, fill: 'url(#lxaWall' + P + ')',} )
-        , wallColor && React.createElement('rect', { width: W, height: G, fill: "url(#lxaShade)", opacity: "0.5",} )
+        , React.createElement('rect', { width: W, height: G, fill: "url(#lxaShade)", opacity: "0.4",} )
+        , React.createElement('ellipse', { cx: W * 0.36, cy: G * 0.3, rx: W * 0.5, ry: G * 0.7, fill: "url(#lxaPool)",} )
         , P === 'kitchen'
           ? React.createElement('g', null
               , React.createElement('rect', { y: G - 84, width: W, height: "84", fill: "#ccfbf1",} )
@@ -328,7 +357,8 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
               , [0.12, 0.3, 0.55, 0.85].map(f => React.createElement('path', { key: f, d: 'M 0 ' + (G + (H - G) * f) + ' H ' + W,} ))
               , Array.from({ length: 11 }, (_, i) => { const bx = (i - 5) * (W / 7) + vpX; const tx = vpX + (bx - vpX) * ((G - vpY) / (H - vpY)); return React.createElement('path', { key: i, d: 'M ' + tx + ' ' + G + ' L ' + bx + ' ' + H,} ); })
             )
-        , React.createElement('rect', { y: G - 8, width: W, height: "12", fill: "#f8fafc",} ), React.createElement('rect', { y: G + 2, width: W, height: "3", fill: "#0f172a", opacity: "0.12",} )
+        , React.createElement('rect', { y: G, width: W, height: (H - G) * 0.5, fill: "url(#lxaEdge)", opacity: T === 'night' ? 0.15 : 0.5,} ), T === 'night' && React.createElement('rect', { y: G, width: W, height: H - G, fill: "#1b1f4a", opacity: "0.32",} ), React.createElement('rect', { y: G - 4, width: W, height: "14", fill: "#1c1208", opacity: "0.3", filter: "url(#lxaSoft)",} )
+        , React.createElement('rect', { y: G - 12, width: W, height: "15", fill: "#e3e8ef",} ), React.createElement('rect', { y: G - 12, width: W, height: "4", fill: "#fff",} )
         , winAt && T === 'day' && showLife && [0, 1, 2, 3].map(i => React.createElement('circle', { key: i, className: "lxaMote", style: { animationDelay: (i * 1.6) + 's' }, cx: winAt.x + 20 + i * 34, cy: winAt.y + winAt.h + 30 + (i % 2) * 40, r: "2", fill: "#fff",} ))
         , rug && React.createElement(ArtRug, { x: W / 2, y: G + (H - G) * 0.55, rx: W * 0.36, ry: (H - G) * 0.3, color: typeof rug === 'string' ? rug : (P === 'bedroom' ? '#c4b5fd' : '#fda4af'),} )
       )
@@ -340,14 +370,14 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
           , React.createElement('rect', { width: W, height: H, fill: "#c98b52",} )
           , Array.from({ length: Math.ceil(H / 56) }, (_, i) => React.createElement('g', { key: i,}, React.createElement('rect', { y: i * 56, width: W, height: "56", fill: i % 2 ? '#c4844a' : '#cf9459',} ), React.createElement('path', { d: 'M 0 ' + (i * 56 + 20) + ' Q ' + (W * 0.3) + ' ' + (i * 56 + 12 + (i % 3) * 6) + ' ' + (W * 0.6) + ' ' + (i * 56 + 24) + ' T ' + W + ' ' + (i * 56 + 18), stroke: "#9a5b2a", strokeOpacity: "0.28", strokeWidth: "2", fill: "none",} ), React.createElement('rect', { y: i * 56 + 54, width: W, height: "2", fill: "#7c4a1e", opacity: "0.35",} )))
           , [[0.18, 0.3], [0.72, 0.68]].map(([fx, fy]) => React.createElement('ellipse', { key: fx, cx: W * fx, cy: H * fy, rx: "26", ry: "9", fill: "none", stroke: "#8a4f22", strokeOpacity: "0.3", strokeWidth: "2",} ))
-          , React.createElement('ellipse', { cx: W * 0.3, cy: H * 0.2, rx: W * 0.45, ry: H * 0.4, fill: "#fff", opacity: "0.08",} )
+          , React.createElement('ellipse', { cx: W * 0.3, cy: H * 0.2, rx: W * 0.7, ry: H * 0.7, fill: "url(#lxaPool)", opacity: "0.7",} ), React.createElement('rect', { width: W, height: H, fill: "url(#lxaShade)", opacity: "0.3",} )
         )
       : React.createElement('g', { style: lxaNone,}
           , React.createElement('rect', { width: W, height: H, fill: "url(#lxaGroundDay)",} )
-          , Array.from({ length: 90 }, (_, i) => { const x = rnd() * W, y = rnd() * H; return React.createElement('path', { key: i, d: 'M ' + x + ' ' + y + ' l 3 -9 l 3 9 l 3 -7 l 2 7', fill: "#15803d", opacity: "0.55",} ); })
-          , Array.from({ length: 12 }, (_, i) => React.createElement('ellipse', { key: 'p' + i, cx: rnd() * W, cy: rnd() * H, rx: 30 + rnd() * 40, ry: 14 + rnd() * 16, fill: "#86efac", opacity: "0.18",} ))
+          , Array.from({ length: 90 }, (_, i) => { const x = rnd() * W, y = rnd() * H; return React.createElement('path', { key: i, d: 'M ' + x + ' ' + y + ' l 3 -9 l 3 9 l 3 -7 l 2 7', fill: i % 3 ? '#3f8a35' : '#a5d873', opacity: "0.6",} ); })
+          , Array.from({ length: 12 }, (_, i) => React.createElement('ellipse', { key: 'p' + i, cx: rnd() * W, cy: rnd() * H, rx: 30 + rnd() * 40, ry: 14 + rnd() * 16, fill: i % 2 ? 'url(#lxaPool)' : 'url(#lxaDip)', opacity: "0.6",} ))
           , decorOn && [[0.04, 0.08], [0.95, 0.1], [0.06, 0.92], [0.93, 0.9], [0.5, 0.05]].map(([fx, fy], i) => React.createElement('g', { key: 'd' + i, transform: 'translate(' + (W * fx) + ' ' + (H * fy) + ')',}, Array.from({ length: 6 }, (_, k) => React.createElement('ellipse', { key: k, cx: "0", cy: "-6", rx: "3.5", ry: "6", fill: "#fff", transform: 'rotate(' + (k * 60) + ')',} )), React.createElement('circle', { r: "3.5", fill: "#fde047",} )))
-          , React.createElement('ellipse', { cx: W * 0.35, cy: H * 0.25, rx: W * 0.5, ry: H * 0.45, fill: "#fff", opacity: "0.07",} )
+          , React.createElement('ellipse', { cx: W * 0.35, cy: H * 0.25, rx: W * 0.7, ry: H * 0.7, fill: "url(#lxaPool)", opacity: "0.7",} )
         );
   } else if (P === 'underwater') {
     // Under the sea: light from the surface, rays, a sand floor at ground, weed that sways, bubbles that rise.
@@ -359,7 +389,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
         , React.createElement('g', { className: "lxaPulse",}, [0.12, 0.3, 0.52, 0.74, 0.9].map((f, i) => React.createElement('path', { key: f, d: 'M ' + (W * f) + ' 0 L ' + (W * f + 40 + i * 6) + ' 0 L ' + (W * f + 120) + ' ' + G + ' L ' + (W * f + 60) + ' ' + G + ' Z', fill: "#fff", opacity: 0.08 + (i % 2) * 0.04,} )))
         , React.createElement('path', { d: 'M 0 ' + G + ' Q ' + (W * 0.3) + ' ' + (G - 14) + ' ' + (W * 0.6) + ' ' + G + ' T ' + W + ' ' + (G - 4) + ' V ' + H + ' H 0 Z', fill: "url(#lxaSand)",} )
         , [0.08, 0.2, 0.62, 0.93].map((f, i) => React.createElement(ArtRock, { key: f, x: W * f, y: G + 16 + (i % 2) * 10, s: 0.5 + (i % 2) * 0.2, color: "#a8a29e",} ))
-        , decorOn && [0.04, 0.15, 0.27, 0.71, 0.84, 0.96].map((f, i) => React.createElement('g', { key: 'w' + f, className: "lxaSway", style: { '--lxa-deg': '6deg', animationDuration: (2.6 + i * 0.4) + 's' },}, React.createElement('path', { d: 'M ' + (W * f) + ' ' + (G + 12) + ' q -14 -30 0 -60 q 14 -30 0 -' + (40 + (i % 3) * 18), stroke: i % 2 ? '#16a34a' : '#22c55e', strokeWidth: "8", fill: "none", strokeLinecap: "round",} )))
+        , decorOn && [0.04, 0.15, 0.27, 0.71, 0.84, 0.96].map((f, i) => React.createElement('g', { key: 'w' + f, className: "lxaSway", style: { '--lxa-deg': '6deg', animationDuration: (2.6 + i * 0.4) + 's' },}, React.createElement('path', { d: 'M ' + (W * f) + ' ' + (G + 12) + ' q -14 -30 0 -60 q 14 -30 0 -' + (40 + (i % 3) * 18), stroke: i % 2 ? '#2f7d3a' : '#4a9a3c', strokeWidth: "9", fill: "none", strokeLinecap: "round",} ), React.createElement('path', { d: 'M ' + (W * f) + ' ' + (G + 12) + ' q -14 -30 0 -60 q 14 -30 0 -' + (40 + (i % 3) * 18), transform: "translate(-1.8 0)" , stroke: "#c8f08e", strokeOpacity: "0.6", strokeWidth: "2.6", fill: "none", strokeLinecap: "round",} )))
         , showLife && Array.from({ length: 10 }, (_, i) => React.createElement('circle', { key: 'b' + i, className: "lxaBubble", style: { animationDelay: (-rnd() * 6).toFixed(2) + 's', animationDuration: (5 + rnd() * 4).toFixed(1) + 's' }, cx: rnd() * W, cy: G, r: 3 + rnd() * 5, fill: "none", stroke: "#e0f2fe", strokeWidth: "2", opacity: "0.8",} ))
       )
     );
@@ -376,7 +406,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
     );
   } else {
     const groundFill = P === 'snow' ? 'url(#lxaSnowGround)' : P === 'beach' ? 'url(#lxaSand)' : 'url(#lxaGround' + tn + ')';
-    const far = P === 'snow' ? '#e2e8f0' : pal.far, mid = P === 'snow' ? '#f1f5f9' : pal.mid;
+    const lit = { filter: ART_LIGHT[T] };
     back = (
       React.createElement('g', { style: lxaNone,}
         , React.createElement(ArtSky, { w: W, h: H, time: T,} )
@@ -394,24 +424,26 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
               , React.createElement('path', { d: 'M 0 ' + (G + 4) + ' Q ' + (W * 0.3) + ' ' + (G - 10) + ' ' + (W * 0.6) + ' ' + (G + 2) + ' T ' + W + ' ' + (G - 2) + ' V ' + (G + 8) + ' H 0 Z', fill: "#f0f9ff", opacity: "0.85",} )
             )
           : React.createElement('g', null
-              , React.createElement(ArtHills, { y: G - 64, w: W, h: H, color: far, amp: 34, n: 3, haze: true,} )
-              , React.createElement(ArtHills, { y: G - 30, w: W, h: H, color: mid, amp: 24, n: 4, phase: true,} )
+              , React.createElement('g', { filter: "url(#lxaHaze)", opacity: "0.9",}, lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.62, 92), n: 3, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'far)', seed: 3 }))
+              , lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.36, 52), n: 4, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'mid)', seed: 8 })
             )
+        , React.createElement('g', { style: lit,}
         , P === 'forest' && [0.06, 0.2, 0.33, 0.68, 0.8, 0.94].map((f, i) => React.createElement(ArtTree, { key: f, x: W * f, y: G - 14 + (i % 2) * 8, s: 0.55 + (i % 3) * 0.08, kind: i % 2 ? 'round' : 'pine',} ))
-        , P === 'park' && [0.08, 0.92].map((f, i) => React.createElement(ArtTree, { key: f, x: W * f, y: G + 6, s: 0.8, kind: i ? 'apple' : 'round',} ))
+        , P === 'park' && [0.08, 0.92].map((f, i) => React.createElement(ArtTree, { key: f, x: W * f, y: G + 6, s: 0.8, kind: i && decorOn ? 'apple' : 'round',} ))
         , P === 'farm' && React.createElement('g', null
-          , React.createElement('g', { transform: 'translate(' + (W * 0.12) + ' ' + (G - 26) + ') scale(0.7)',}
-            , React.createElement('rect', { x: "-60", y: "-80", width: "120", height: "80", fill: "#b91c1c",} ), React.createElement('rect', { x: "-60", y: "-80", width: "120", height: "80", fill: "url(#lxaShade)",} )
-            , React.createElement('path', { d: "M -72 -78 L 0 -130 L 72 -78 Z"         , fill: "#7f1d1d",} ), React.createElement('rect', { x: "-20", y: "-50", width: "40", height: "50", fill: "#fef3c7",} ), React.createElement('path', { d: "M -20 -50 L 20 0 M 20 -50 L -20 0"           , stroke: "#b91c1c", strokeWidth: "5",} )
-            , React.createElement('rect', { x: "72", y: "-120", width: "36", height: "120", rx: "18", fill: "#cbd5e1",} ), React.createElement('rect', { x: "72", y: "-120", width: "36", height: "120", rx: "18", fill: "url(#lxaCylinder)",} )
-          )
-          , React.createElement(ArtFence, { x: W * 0.32, y: G - 4, w: W * 0.68, color: "#d6a36a", h: 46,} )
+          , React.createElement(ArtPiece, { id: "barn", x: W * 0.15, y: G + 1, h: Math.min(G * 0.86, 124),} )
+          , React.createElement(ArtFence, { x: W * 0.3, y: G + 1, w: W * 0.72, color: "#d6a36a", h: 42,} )
         )
-        , P === 'garden' && React.createElement(ArtFence, { x: W * 0.04, y: G + 2, w: W * 0.92,} )
+        , P === 'garden' && React.createElement(ArtFence, { x: W * 0.02, y: G + 2, w: W * 0.96, h: 56,} )
+        )
         , React.createElement('path', { d: 'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + H + ' H 0 Z', fill: groundFill,} )
-        , React.createElement('path', { d: 'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + (G + 10) + ' Q ' + (W * 0.75) + ' ' + (G + 2) + ' ' + (W * 0.5) + ' ' + (G + 10) + ' T 0 ' + (G + 10) + ' Z', fill: P === 'snow' ? '#fff' : P === 'beach' ? '#fef3c7' : pal.lip, opacity: "0.8",} )
-        , decorOn && (P === 'meadow' || P === 'garden' || P === 'park') && [0.05, 0.16, 0.85, 0.95].map((f, i) => React.createElement(ArtFlower, { key: f, x: W * f, y: G + 22 + (i % 2) * 14, s: 0.7, color: ['#f472b6', '#fde047', '#c084fc', '#fb7185'][i], kind: i % 2 ? 'tulip' : 'daisy',} ))
-        , P !== 'snow' && P !== 'beach' && React.createElement(ArtGrass, { x: 0, y: H - 4, w: W, n: Math.round(W / 20), color: pal.tuft, seed: seed || 9,} )
+        , React.createElement('path', { d: 'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + (G + 34) + ' H 0 Z', fill: "url(#lxaEdge)",} )
+        , React.createElement('ellipse', { cx: W * 0.32, cy: G + (H - G) * 0.36, rx: W * 0.52, ry: (H - G) * 0.42, fill: "url(#lxaPool)", opacity: T === 'day' ? 0.9 : 0.35,} )
+        , [[0.1, 0.8, 0.3], [0.66, 0.95, 0.44]].map(([fx, fy, fr]) => React.createElement('ellipse', { key: fx, cx: W * fx, cy: G + (H - G) * fy, rx: W * fr, ry: (H - G) * 0.2, fill: "url(#lxaDip)", opacity: P === 'snow' || P === 'beach' ? 0.25 : 0.5,} ))
+        , React.createElement('g', { style: lit,}
+        , decorOn && (P === 'meadow' || P === 'garden' || P === 'park') && [0.05, 0.16, 0.85, 0.95].map((f, i) => React.createElement(ArtFlower, { key: f, x: W * f, y: G + 22 + (i % 2) * 14, s: 0.8, color: ['#f472b6', '#fde047', '#ffffff', '#fb7185'][i], kind: i % 2 ? 'tulip' : 'daisy',} ))
+        , P !== 'snow' && P !== 'beach' && React.createElement(ArtGrass, { x: 0, y: H + 2, w: W, seed: seed || 9,} )
+        )
         , showLife && decorOn && T === 'day' && P !== 'snow' && P !== 'beach' && !rain && React.createElement(ArtButterfly, { x: W * 0.7, y: G - 90,} )
         , showLife && T === 'night' && Array.from({ length: 7 }, (_, i) => React.createElement('circle', { key: i, className: "lxaFirefly", style: { animationDelay: (i * 0.7) + 's' }, cx: 40 + rnd() * (W - 80), cy: G - 40 + rnd() * 80, r: "3", fill: "#fef08a",} ))
       )
@@ -428,7 +460,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
         , children
         , rain && React.createElement('g', { style: lxaNone,}, Array.from({ length: 46 }, (_, i) => React.createElement('path', { key: i, className: "lxaRain", style: { animationDelay: (-rnd()).toFixed(2) + 's' }, d: 'M ' + (rnd() * (W + 40)) + ' ' + (rnd() * H) + ' l -5 16', stroke: "#e0f2fe", strokeOpacity: "0.7", strokeWidth: "2.2", strokeLinecap: "round",} )))
         , snowing && React.createElement('g', { style: lxaNone,}, Array.from({ length: 22 }, (_, i) => React.createElement('circle', { key: i, className: "lxaSnow", style: { animationDelay: (-rnd() * 9).toFixed(2) + 's', animationDuration: (7 + rnd() * 5).toFixed(1) + 's' }, cx: rnd() * W, cy: "0", r: 2 + rnd() * 2.5, fill: "#fff", opacity: "0.9",} )))
-        , front && !indoor && !flat && P !== 'underwater' && P !== 'snow' && P !== 'beach' && P !== 'space' && React.createElement(ArtGrass, { x: -6, y: H + 2, w: W + 12, n: Math.round(W / 14), color: pal.tuft, seed: (seed || 1) + 4,} )
+        , front && !indoor && !flat && P !== 'underwater' && P !== 'snow' && P !== 'beach' && P !== 'space' && React.createElement('g', { style: { filter: ART_LIGHT[T] },}, React.createElement(ArtGrass, { x: -6, y: H + 3, w: W + 12, seed: (seed || 1) + 4,} ))
         , vignette !== false && React.createElement('rect', { width: W, height: H, fill: "url(#lxaVignette)", style: lxaNone,} )
       )
     )
@@ -514,7 +546,7 @@ function ArtSway({ deg, s, delay, children }) {
 const Art = {
   Scene: ArtScene, Defs: ArtDefs, Sky: ArtSky, Sun: ArtSun, Moon: ArtMoon, Stars: ArtStars, Cloud: ArtCloud, Hills: ArtHills,
   Grass: ArtGrass, Shadow: ArtShadow, Glow: ArtGlow, Tree: ArtTree, Bush: ArtBush, Flower: ArtFlower, Fence: ArtFence,
-  Rock: ArtRock, Butterfly: ArtButterfly, Window: ArtWindow, Rug: ArtRug,
+  Rock: ArtRock, Butterfly: ArtButterfly, Prop: ArtProp, Window: ArtWindow, Rug: ArtRug,
   Burst: ArtBurst, Bounce: ArtBounce, Float: ArtFloat, Sway: ArtSway,
   fill: ART_FILL, filter: ART_FILTER,
   places: ['meadow', 'garden', 'farm', 'forest', 'park', 'beach', 'snow', 'space', 'room', 'bedroom', 'kitchen', 'table', 'lawn', 'underwater'],

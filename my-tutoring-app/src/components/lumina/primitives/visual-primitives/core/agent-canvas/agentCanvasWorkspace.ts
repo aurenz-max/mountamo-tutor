@@ -116,7 +116,44 @@ const safeTitle = (item: CanvasChallenge): { name?: string } =>
 /** The learner's work in words: what the canvas shows now. Never the goal. */
 export const describeCanvasWork = (scene: unknown): string => `on the screen: ${sceneWords(scene)}`.slice(0, 300);
 
-export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries: readonly CanvasTry[]; solved: boolean }): SceneOf {
+/** How many parts of the work match the solved scene, and how many do not yet. A part is an entry of a list or of a
+ *  nested record that the playthrough changes (each curtain, each plate, each thing to pack); a top-level value such as
+ *  a count of pulls is no part. */
+function partsMet(start: unknown, solved: unknown, now: unknown, nested = false): { met: number; left: number } {
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const sum = { met: 0, left: 0 };
+  const add = (p: { met: number; left: number }) => { sum.met += p.met; sum.left += p.left; };
+  if (same(start, solved)) return sum;
+  if (Array.isArray(solved)) {
+    const [from, at] = [start, now].map(v => (Array.isArray(v) ? v as unknown[] : []));
+    if (from.length === solved.length) solved.forEach((v, i) => add(partsMet(from[i], v, at[i], true)));
+    else {
+      const without = (list: unknown[], gone: unknown[]) => {
+        const rest = [...gone];
+        return list.filter(v => { const i = rest.findIndex(g => same(g, v)); if (i >= 0) rest.splice(i, 1); return i < 0; });
+      };
+      const wanted = without(solved, from);
+      const left = without(wanted, without(at, from));
+      add({ met: wanted.length - left.length, left: left.length });
+    }
+    return sum;
+  }
+  const to = record(solved);
+  if (to) for (const [k, v] of Object.entries(to)) add(partsMet(record(start)?.[k], v, record(now)?.[k], nested || !!record(v)));
+  else if (nested) add(same(now, solved) ? { met: 1, left: 0 } : { met: 0, left: 1 });
+  return sum;
+}
+
+/** What to say to a preschooler who pauses with part of the task done: the whole task again would tell them to do the
+ *  done part too ("Open both curtains!" with one open). It never says which part, or that a part is right. */
+export function restOfTask(item: CanvasChallenge, scene: unknown): string | null {
+  if (!record(item.scene) || !record(item.proofScene) || !record(scene)) return null;
+  const { met, left } = partsMet(item.scene, item.proofScene, scene);
+  if (!met || !left) return null;
+  return met === 1 && left === 1 && /\bboth\b/i.test(item.ask) ? 'Now the other one!' : "There's more to do!";
+}
+
+export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries: readonly CanvasTry[]; solved: boolean; preschool?: boolean }): SceneOf {
   // An explain item: the tutor is the character (the kit's teach scene, `surfaceScene.ts`), and the canvas is what the
   // two of them look at. The idea travels only in the key.
   if (item.teach) {
@@ -136,6 +173,7 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
   // model's reading of each turn (`spoken_voice`), is the truth about the voice (12-13: the tutor praised a soft voice
   // the canvas never heard and pointed the child at a "voice control on the screen").
   const byVoice = !!item.proof?.some(step => step.do === 'voice' || step.do === 'voiceHeard');
+  const rest = view.preschool && !view.solved && !byVoice && !item.spoken ? restOfTask(item, view.scene) : null;
   return { objects: [], facts: {
     task: byVoice
       ? 'the learner plays with their own voice, and the screen moves on by itself as soon as the voice does what the question asks; there is nothing on the screen to touch for the voice. After each of their turns the lesson hears how they used their voice (soft, ordinary or loud) and the screen answers; shownWork says what it heard. Never praise or judge the voice yourself: say what happened on the screen'
@@ -146,6 +184,7 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
     ...safeTitle(item),
     // `shownWork`, not `now`: the observer leaves the shown path's state out when the answer was said (observeDialogue.ts).
     shownWork: sceneWords(view.solved ? view.scene ?? item.scene : withoutAnswers(item, view.scene ?? item.scene)),
+    ...(rest ? { restOfTask: rest } : {}),
     step: view.solved ? 'it worked' : view.tries.length ? 'trying again' : 'not started',
     tries: view.tries.length ? view.tries.map((t, i) => `try ${i + 1}: ${t.work}`).join('; ').slice(0, 400) : 'none yet',
     constraints: 'The screen moves on by itself when it is right: never tell the learner to press or tap Check. If they seem finished and nothing happened, it is not right yet: say what it shows now. You may name the things on the screen and say what changed when the learner acted. How many, which one or what something says is theirs to find when the question asks it: never say it, count it for them or hint at it. Never say what to set, where to put a thing, or which values meet the goal.',
