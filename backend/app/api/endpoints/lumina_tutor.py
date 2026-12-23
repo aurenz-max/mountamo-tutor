@@ -16,7 +16,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 
 from ...core.config import settings
 from ...services import openai_live
-from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LearnerDataNotAllowed, live_allowed
+from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
 from ...services.tutor_instructions import for_your_next_reply, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
@@ -872,16 +872,24 @@ async def lumina_tutor_session(websocket: WebSocket):
 
         if auth_data.get("type") != "authenticate":
             logger.error("Authentication type mismatch")
-            await websocket.close(code=4001, reason="Authentication required")
+            await websocket.close(code=LIVE_SIGN_IN_CODE, reason="Authentication required")
             return
 
         # Authenticate using Firebase
         from firebase_admin import auth
-        token = auth_data.get("token", "").replace('Bearer ', '')
+        token = (auth_data.get("token") or "").replace('Bearer ', '')
         # clock_skew_seconds: a freshly-minted token can carry iat ~1s ahead of
         # this server's clock, which hard-fails the whole session ("Token used
         # too early"). Tolerate small skew instead of dying on it.
-        decoded_token = auth.verify_id_token(token, clock_skew_seconds=10)
+        try:
+            decoded_token = auth.verify_id_token(token, clock_skew_seconds=10) if token else None
+        except (auth.InvalidIdTokenError, auth.UserDisabledError) as error:
+            logger.warning(f"Lumina tutor sign-in refused: {error}")
+            decoded_token = None
+        if decoded_token is None:
+            ledger.write("sign-in-refused", had_token=bool(token))
+            await websocket.close(code=LIVE_SIGN_IN_CODE, reason="Sign-in missing or not valid")
+            return
         user_id = decoded_token['uid']
         user_email = decoded_token.get('email', 'Unknown')
         logger.info(f"Authentication successful for user {user_id} ({user_email})")

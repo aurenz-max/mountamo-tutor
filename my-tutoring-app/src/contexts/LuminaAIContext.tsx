@@ -20,7 +20,8 @@ import { LiveRuntimeContext } from '@/components/lumina/components/live-activity
 import { runtimePacket } from '@/components/lumina/components/live-activity/runtime/runtimeTransport';
 import type { LiveLessonRuntime } from '@/components/lumina/components/live-activity/runtime/LiveLessonRuntime';
 import { appendLearnerFrame, learnerTurnClosed, learnerTurnOpened } from '@/components/lumina/utils/learnerClip';
-import { TUTOR_NOT_ALLOWED_CODE, setHelpOff } from '@/components/lumina/utils/helpAvailability';
+import { TUTOR_NOT_ALLOWED_CODE, TUTOR_SIGN_IN_CODE, setHelpOff } from '@/components/lumina/utils/helpAvailability';
+import { onNewSignIn, tutorSignIn } from '@/components/lumina/utils/tutorSignIn';
 import {
   resolveLessonAudioInput,
   resolveLessonVoiceTurnConfig,
@@ -534,6 +535,10 @@ export const LuminaAIProvider: React.FC<{
     };
   }, []);
 
+  // Set after the server refused a sign-in, so the next connect asks for a fresh one.
+  const refreshSignInRef = useRef(false);
+  const reconnectRef = useRef<(() => Promise<void>) | null>(null);
+
   // Shared WebSocket setup for both connect modes
   const setupSocket = useCallback((
     socket: WebSocket,
@@ -667,7 +672,8 @@ export const LuminaAIProvider: React.FC<{
           stopAudioPlayback();
         } else if (messageType === 'auth_success' || messageType === 'session_ready') {
           console.log('Lumina AI session ready:', message.message);
-          setHelpOff({ tutor: false });
+          setHelpOff({ tutor: false, lost: false });
+          refreshSignInRef.current = false;
         }
       } catch (error) {
         console.error('Error handling Lumina AI message:', error);
@@ -700,7 +706,15 @@ export const LuminaAIProvider: React.FC<{
       // unexpected one. Only the latter should surface a reconnect affordance.
       // Tagged per-socket so a stale flag can't bleed across sessions.
       const intentional = (socket as unknown as { __intentionalClose?: boolean }).__intentionalClose === true;
-      if (!intentional) {
+      // A sign-in the server won't take: try once with a fresh one, then go on without a tutor.
+      if (event.code === TUTOR_SIGN_IN_CODE && !refreshSignInRef.current) {
+        refreshSignInRef.current = true;
+        void reconnectRef.current?.();
+      } else if (event.code === TUTOR_SIGN_IN_CODE) {
+        refreshSignInRef.current = false;
+        setHelpOff({ tutor: true });
+      } else if (!intentional) {
+        setHelpOff({ lost: true });
         setSessionEnded(true);
         // Keep a reason already set by an explicit session_ended message.
         setSessionEndedReason(prev => prev ?? 'disconnected');
@@ -757,17 +771,22 @@ export const LuminaAIProvider: React.FC<{
     }
   }, [publishMicLevel]);
 
-  // Helper to get Firebase token
-  const getFirebaseToken = useCallback(async (): Promise<string | null> => {
-    try {
-      const { getAuth } = await import('firebase/auth');
-      const auth = getAuth();
-      const token = await auth.currentUser?.getIdToken();
-      return token || null;
-    } catch {
-      return null;
-    }
+  // Read the sign-in for a socket. When there is none, say the tutor is off and close it, even if it never opened.
+  const signInFor = useCallback((socket: WebSocket) => {
+    const signIn = tutorSignIn(refreshSignInRef.current);
+    void signIn.then(result => {
+      if (result !== 'none') return;
+      refreshSignInRef.current = false;
+      setHelpOff({ tutor: true });
+      (socket as unknown as { __intentionalClose?: boolean }).__intentionalClose = true;
+      socket.close();
+    }, () => { /* The open handler reports it. */ });
+    return signIn;
   }, []);
+
+  // Someone signed in while the page was open: the tutor may work now.
+  useEffect(() => onNewSignIn(() => setHelpOff({ tutor: false, lost: true })), []);
+  useEffect(() => () => setHelpOff({ lost: false }), []);
 
   // Standalone connect — one WebSocket per primitive (tester mode)
   const connect = useCallback(async (primitiveContext: PrimitiveContext) => {
@@ -798,11 +817,13 @@ export const LuminaAIProvider: React.FC<{
 
       const socket = new WebSocket(wsUrl);
       socketRef.current = socket;
+      const signIn = signInFor(socket);
 
       setupSocket(socket, async () => {
         try {
-          const token = await getFirebaseToken();
-          if (!token) throw new Error('No authentication token available');
+          const signedIn = await signIn;
+          if (signedIn === 'none') return;
+          const { token } = signedIn;
           if (socketRef.current !== socket) {
             (socket as unknown as { __intentionalClose?: boolean }).__intentionalClose = true;
             socket.close();
@@ -853,8 +874,7 @@ export const LuminaAIProvider: React.FC<{
           console.log('Lumina AI authenticated (standalone)');
         } catch (error) {
           console.error('Error authenticating Lumina AI:', error);
-          (socket as unknown as { __intentionalClose?: boolean }).__intentionalClose = true;
-          socket.close();
+          socket.close(); // Not deliberate: the child can wake Pip to try again.
           setIsConnected(false);
         }
       });
@@ -863,7 +883,7 @@ export const LuminaAIProvider: React.FC<{
       console.error('Error connecting to Lumina AI:', error);
       setIsConnected(false);
     }
-  }, [buildLessonContext, setupSocket, closeExistingSocket, ensureAudioService, getFirebaseToken, liveLessonRuntime]);
+  }, [buildLessonContext, setupSocket, closeExistingSocket, ensureAudioService, signInFor, liveLessonRuntime]);
 
   // Lesson connect — one WebSocket for the entire exhibit
   const connectLesson = useCallback(async (info: LessonConnectionInfo) => {
@@ -899,11 +919,13 @@ export const LuminaAIProvider: React.FC<{
 
       const socket = new WebSocket(wsUrl);
       socketRef.current = socket;
+      const signIn = signInFor(socket);
 
       setupSocket(socket, async () => {
         try {
-          const token = await getFirebaseToken();
-          if (!token) throw new Error('No authentication token available');
+          const signedIn = await signIn;
+          if (signedIn === 'none') return;
+          const { token } = signedIn;
           if (socketRef.current !== socket) {
             (socket as unknown as { __intentionalClose?: boolean }).__intentionalClose = true;
             socket.close();
@@ -968,8 +990,7 @@ export const LuminaAIProvider: React.FC<{
           console.log('Lumina AI authenticated (lesson mode)');
         } catch (error) {
           console.error('Error authenticating Lumina AI (lesson):', error);
-          (socket as unknown as { __intentionalClose?: boolean }).__intentionalClose = true;
-          socket.close();
+          socket.close(); // Not deliberate: the child can wake Pip to try again.
           setIsConnected(false);
         }
       });
@@ -978,7 +999,7 @@ export const LuminaAIProvider: React.FC<{
       console.error('Error connecting to Lumina AI (lesson):', error);
       setIsConnected(false);
     }
-  }, [buildLessonContext, setupSocket, closeExistingSocket, ensureAudioService, getFirebaseToken, liveLessonRuntime]);
+  }, [buildLessonContext, setupSocket, closeExistingSocket, ensureAudioService, signInFor, liveLessonRuntime]);
 
   // Re-establish the most recent session after an unexpected end. Re-runs the
   // exact connect path that was used originally (lesson re-greets; standalone
@@ -999,6 +1020,7 @@ export const LuminaAIProvider: React.FC<{
       await connect(last.ctx);
     }
   }, [connect, connectLesson]);
+  reconnectRef.current = reconnect;
 
   // Switch the active primitive within a lesson session (no new WebSocket).
   // Interrupts by default: the student has left the screen the tutor is
@@ -1088,6 +1110,7 @@ export const LuminaAIProvider: React.FC<{
     latestHandleRef.current = null;
     resumeWithHandleRef.current = null;
     // Not an unexpected drop, so clear the reconnect flag.
+    setHelpOff({ lost: false });
     setSessionEnded(false);
     setSessionEndedReason(null);
 

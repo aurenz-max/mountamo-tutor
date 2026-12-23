@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
+import { mayNotFinish } from '../utils/helpAvailability';
 import { useHelpOff } from '../utils/useHelpOff';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { KnowledgeCheck } from '../primitives/KnowledgeCheck';
@@ -257,8 +258,7 @@ export const PulseActivityRenderer: React.FC<PulseActivityRendererProps> = ({
   const { studentId } = useStudent();
   const didHydrateRef = useRef(false);
 
-  const help = useHelpOff();
-  const canSkip = help.tutor || help.checks;
+  const canSkip = mayNotFinish(useHelpOff());
 
   const currentItem = state.items[state.currentIndex];
   const currentSpec = currentItem?.spec;

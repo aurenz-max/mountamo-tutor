@@ -11,6 +11,8 @@ from ..core.config import settings
 
 # The WebSocket close code of a refused tutor. The app reads it (`helpAvailability.ts`) to tell the child and go on without one.
 LIVE_NOT_ALLOWED_CODE = 4030
+# The close code when the sign-in is missing or not valid. The app tries once with a fresh one, then goes on without a tutor.
+LIVE_SIGN_IN_CODE = 4001
 
 
 class LearnerDataNotAllowed(Exception):

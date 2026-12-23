@@ -17,7 +17,7 @@ const QUALITY = 0.86;
 /** Bump when the way copies are made changes, so all are made again. */
 const RECIPE = 1;
 /** Emoji that two drawings list: the one a child would call it by. */
-const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo' };
+const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal' };
 
 /** Drawings that show more than one of the thing. An activity may count what is on the screen, so these never stand for one. */
 const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato']);
