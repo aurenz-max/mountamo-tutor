@@ -13,6 +13,8 @@ export const TUTOR_SIGN_IN_CODE = 4001;
 export const CHECK_NOT_ALLOWED = 'learner_data_not_allowed';
 
 export const TUTOR_OFF_LINE = 'Your talking tutor isn’t ready yet. You can still play and learn!';
+/** After a wrong tap, where the tutor's spoken hint is otherwise the only thing that says so. */
+export const TRY_AGAIN_LINE = 'Try again!';
 export const CHECK_OFF_LINE = 'We can’t check this one yet. You can go on!';
 
 /** `tutor`: off, and trying again can't help. `lost`: the tutor's connection ended, and waking Pip may bring it back. Touch

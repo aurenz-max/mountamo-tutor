@@ -40,6 +40,7 @@ vi.mock('../service/lessonApi', () => ({
   generateConceptImage: vi.fn(async () => null),
 }));
 
+import { setHelpOff } from '../utils/helpAvailability';
 import FoundationExplorer from './FoundationExplorer';
 import type { FoundationExplorerData } from '../types';
 
@@ -146,6 +147,24 @@ describe('FoundationExplorer @ PRE (kindergarten)', () => {
     expect(retry).toHaveLength(1);
     expect(retry[0]).not.toMatch(/the answer is|correct answer/i);
     expect(completed()).toHaveLength(0); // a miss is not a pass
+  });
+
+  it.each(['tutor', 'lost'] as const)('says "Try again!" on a wrong tap when nobody is there to speak (%s), and names no answer', (why) => {
+    setHelpOff({ [why]: true });
+    try {
+      render(<FoundationExplorer data={makeData()} />);
+      expect(screen.queryByRole('status')).toBeNull();
+      fireEvent.click(screen.getByText('📦'));
+      expect(screen.getByRole('status').textContent).toBe('Try again!');
+      fireEvent.click(screen.getByText('🔺'));
+      expect(screen.queryByText('Try again!')).toBeNull();
+    } finally { setHelpOff({ tutor: false, lost: false }); }
+  });
+
+  it('leaves the words to the tutor while it is there', () => {
+    render(<FoundationExplorer data={makeData()} />);
+    fireEvent.click(screen.getByText('📦'));
+    expect(screen.queryByText('Try again!')).toBeNull();
   });
 });
 
