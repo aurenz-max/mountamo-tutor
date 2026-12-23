@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, tutor_rules
+from ...services.tutor_instructions import PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -179,6 +179,8 @@ class TextQueueEntry:
     # own turn it is context, not a prompt. A later switch still supersedes it
     # (same tag), so a child who walks on through never hears it.
     held: bool = False
+    # The exact line this message asks for: a task as it opens. The reply then gets the line and nothing else (`reply_alone`).
+    say: str = ""
 
     def supersedes_key(self, index: int) -> str:
         """Identity for supersession inside one batch.
@@ -199,6 +201,30 @@ class TextQueueEntry:
         if self.render and tag != "text":
             return tag
         return f"#{index}"
+
+
+def reply_alone(batch: List[TextQueueEntry], live: Optional[Dict[str, Any]], grade_level: str) -> Optional[Dict[str, str]]:
+    """What the reply to this batch gets instead of the whole conversation, or None. The app knows what three kinds of reply are about:
+    a task as it opens, an answer the board checked, and help that has just been drawn. A batch with anything more in it, such as an
+    answer and the next task together, needs the whole conversation."""
+    asking = [e for e in batch if not e.render]
+    if len(asking) != 1:
+        return None
+    [entry] = asking
+    if entry.say:
+        return just_the_line(entry.say, grade_level)
+    # The words of useTeachingWorkspace.ts and runtimeTransport.ts.
+    checked = re.search(r"The board checked it: (not )?right", entry.text)
+    if checked:
+        # Only when the screen still says the same: a child who has already moved on needs the whole conversation.
+        task = (live or {}).get("task") or {}
+        last = (task.get("workspace") or {}).get("lastResponse") or {}
+        same = task.get("phase") == "checked" and last.get("correct") is (not checked[1])
+        return just_the_facts(live, grade_level) if same else None
+    pulled = re.search(r"so the host pulled (\S+)", entry.text)
+    if pulled:
+        return just_the_facts(live, grade_level, helped=pulled[1])
+    return None
 
 
 class SessionCounters:
@@ -1088,7 +1114,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         ws_send_queue: asyncio.Queue[dict] = asyncio.Queue()
         tool_response_queue: asyncio.Queue = asyncio.Queue()
         sandbox = LiveActivityTools(ws_send_queue.put, tool_response_queue.put, sandbox_spec) if sandbox_enabled else None
-        runtime_bridge = LiveRuntimeTools(ws_send_queue.put, tool_response_queue.put, runtime_spec) if runtime_spec else None
+        runtime_bridge = LiveRuntimeTools(ws_send_queue.put, tool_response_queue.put, runtime_spec, grade_level=str((lesson_context or {}).get("grade_level") or "")) if runtime_spec else None
         tool_bridge = CombinedLiveTools(sandbox, runtime_bridge) if sandbox and runtime_bridge else runtime_bridge or sandbox
 
         async def handle_tool_responses(session):
@@ -1457,6 +1483,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                             end_of_turn=True,
                             interrupt=interrupt,
                             scripted=bool(message.get("scripted")),
+                            say=str(message.get("say") or "")[:1000],
                         ))
 
                     elif message_type == "audio":
@@ -1652,13 +1679,16 @@ async def lumina_tutor_session(websocket: WebSocket):
                     )
                     cue_turn["on"] = any(e.scripted for e in kept.values())
                     cue_turn["through_interrupt"] = cut_in and cue_turn["on"]
-                    await session.send_realtime_input(text=text)
+                    alone = reply_alone(list(kept.values()), runtime_bridge.state if runtime_bridge else None,
+                                        str((lesson_context or {}).get("grade_level") or ""))
+                    await session.send_realtime_input(text=text, **({"alone": alone} if alone else {}))
                     logger.info(f"Text sent to the model successfully")
                     ledger.write(
                         "text-to-ai",
                         kind=text_kind,
                         end_of_turn=end_of_turn,
                         cue_turn=cue_turn["on"],
+                        alone=bool(alone),
                         chars=len(text),
                         state_attached=primitive_state.attached,
                         # What the gate did to get here: how many cues went

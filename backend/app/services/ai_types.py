@@ -133,6 +133,8 @@ class FunctionResponse(_Shape):
     scheduling: Optional[FunctionResponseScheduling] = None
     # Another answer to the same call will follow.
     will_continue: Optional[bool] = None
+    # The reply to this answer gets only these `instructions` and this `text` (tutor_instructions.just_the_facts).
+    alone: Optional[Dict[str, str]] = None
 
 
 # ── Live voice sessions ──────────────────────────────────────────────────────

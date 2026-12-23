@@ -9,7 +9,7 @@ import { RuntimeTransport, runtimePacket, type ComposedDemonstration, type Demon
 import { demonstrationEvidence, requestDemonstration } from './demo/demonstrationEvidence';
 import { lessonPrimitiveContext, lessonWorkspaceItems, type LessonWorkspaceItem } from './lessonWorkspacePlan';
 import { waitForVisible } from './runtime/waitForVisible';
-import { poseTask } from './runtime/contract';
+import { poseTask, taskLine } from './runtime/contract';
 import { LiveRuntimeActiveContext, LiveRuntimeConnectionContext, LiveRuntimeContext } from './runtime/LiveRuntimeContext';
 import { LiveRuntimeSurface } from './runtime/LiveRuntimeSurface';
 
@@ -167,10 +167,9 @@ function LessonWorkspaceBridge({ handler, progress }: {
       if (abort.signal.aborted) return;
       if (receipt.status !== 'visible') { opened = false; return; }
       transport.current?.publish();
-      // Speech first, tool second: a turn whose only speech is the reply to observe_runtime's result
-      // came back as `<no speech>{pause}` in 4 of 8 lesson openings on 2026-09-28 (counting-board,
-      // phoneme-explorer). The task is already in this turn's attached state, so the tool can follow.
-      aiRef.current.sendText(`The learner is viewing the current lesson workspace; its current task is on screen. In this turn, before any tool call: ${poseTask(state.task)} Then call observe_runtime to receive ongoing updates. If completed, let the learner use Next.`, { silent: true });
+      // No tool call: the backend sends the tutor every screen update from the start (WATCH, live_runtime_tools.py).
+      aiRef.current.sendText(`The learner is viewing the current lesson workspace; its current task is on screen. ${poseTask(state.task)} If completed, let the learner use Next.`,
+        { silent: true, ...taskLine(state.task) });
     };
     const off = host.runtime.subscribe(() => { void introduce(); });
     void introduce();

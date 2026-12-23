@@ -1,4 +1,4 @@
-import { poseTask, type RuntimeSnapshot, type TutorCommand } from './contract';
+import { poseTask, taskLine, type RuntimeSnapshot, type TutorCommand } from './contract';
 import { abstain, type DialogueDecision, type DialogueRequest } from './dialogueContract';
 import { OBSERVATION_RETRY_TIMEOUT_MS, OBSERVATION_TIMEOUT_MS, postObservation, sameItemScope, snapshotScopeKey } from './observationContract';
 
@@ -175,7 +175,7 @@ export class DialogueObserver {
           const next = this.snapshot();
           if (next.status === 'active' && next.task?.phase === 'working' && next.instanceId === request.scope.instanceId
               && next.task.itemId !== request.scope.itemId)
-            this.report({ type: 'text', scripted: false, source: 'dialogue_progression',
+            this.report({ type: 'text', scripted: false, source: 'dialogue_progression', ...taskLine(next.task),
               content: `The next task is on screen. ${poseTask(next.task)}` });
         }
       }

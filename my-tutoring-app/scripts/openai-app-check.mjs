@@ -5,11 +5,15 @@
  *
  *   node scripts/openai-app-check.mjs --lesson "Counting to 5" --grade K [--say five.wav] [--steps 2]
  *   node scripts/openai-app-check.mjs --canvas apple-orchard [--say five.wav]
+ *   node scripts/openai-app-check.mjs --boss say-it | say-or-show | tap-one | tap-board
+ *
+ * --boss plays one boss mode as a one-screen lesson with saved content (nothing is generated): the opening, a wrong answer,
+ * "I'm stuck", then the right answer. One screen stands for every screen with that mode (BOSS_MODES below).
  *
  * Needs the app on :3000 and the backend on :8000, and the test account in content-pipeline/.env. The child's voice is a WAV played
  * into the page's microphone when the tutor stops talking. Screenshots and a log go to qa/openai-app/ (not committed).
  * It refuses to start when backend/.env does not put the live tutor on OpenAI, and it adds each session's cost to the running total
- * in backend/tests/tutor_live/reports/openai-live/spent.txt, refusing once that is close to Chris's $1 limit.
+ * in backend/tests/tutor_live/reports/openai-live/spent.txt, refusing before the total could pass $1.45, inside Chris's $2 limit.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,9 +23,25 @@ import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/te
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require('playwright'); } catch { return require('playwright-core'); } })();
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
-const [lesson, canvas] = [arg('lesson'), arg('canvas')];
-if (!lesson === !canvas) throw new Error('give --lesson "<topic>" or --canvas <id>');
-const name = (lesson ?? canvas).toLowerCase().replace(/\W+/g, '-');
+const [lesson, canvas, boss] = [arg('lesson'), arg('canvas'), arg('boss')];
+
+const speak = word => ({ say: `../backend/tests/tutor_live/clips/child-${word}.wav`, words: word === 'stuck' ? "I'm stuck." : word });
+const STUCK = ['stuck', speak('stuck')];
+/** Each mode: the saved content it plays, and the child's steps on its first problem. A tap is the start of a button's words or label. */
+const BOSS_MODES = {
+  'say-it': { payload: 'di-dice-roll.count_pips', first: 'Roll the die', // three dots
+    steps: [['wrong', speak('five')], STUCK, ['right', speak('three')]] },
+  'say-or-show': { payload: 'wonder-walk.how-many-respond', // four pigs
+    steps: [['wrong', speak('five')], STUCK, ['right', speak('four')]] },
+  'tap-one': { payload: 'letter-spotter.find_it', // find S
+    steps: [['wrong', { tap: ['P'] }], STUCK, ['right', { tap: ['S'] }]] },
+  'tap-board': { payload: 'time-sequencer.sequence-3',
+    steps: [['wrong', { tap: ['Eat breakfast', 'Wake up', 'Brush teeth', 'Check'] }], STUCK,
+      ['right', { tap: ['Wake up', 'Brush teeth', 'Eat breakfast', 'Check'] }]] },
+};
+if ([lesson, canvas, boss].filter(Boolean).length !== 1 || boss && !BOSS_MODES[boss])
+  throw new Error(`give --lesson "<topic>", --canvas <id> or --boss ${Object.keys(BOSS_MODES).join('|')}`);
+const name = (lesson ?? canvas ?? `boss-${boss}`).toLowerCase().replace(/\W+/g, '-');
 const out = resolve('qa/openai-app', name);
 mkdirSync(out, { recursive: true });
 const started = Date.now();
@@ -35,7 +55,7 @@ const signIn = !process.argv.includes('--signed-out'); // rehearse the clicks wi
 const spentFile = resolve('../backend/tests/tutor_live/reports/openai-live/spent.txt');
 const ledgers = resolve('../backend/logs/lumina-sessions');
 if (signIn) {
-  if (Number(readFileSync(spentFile, 'utf8')) > 0.85) throw new Error('close to the $1 limit for voice tests');
+  if (Number(readFileSync(spentFile, 'utf8')) > 1.40) throw new Error('close to the $1.45 stop inside Chris\'s $2 limit for voice tests');
 }
 
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, ...(process.env.LUMINA_CHROME_PATH && { executablePath: process.env.LUMINA_CHROME_PATH }) });
@@ -91,18 +111,72 @@ page.on('websocket', ws => {
 const shot = async label => { await page.screenshot({ path: resolve(out, `${label}.png`), fullPage: true }); };
 /** Waits until the tutor has spoken since `since` and its voice has finished playing. */
 const spoken = async (since, limit = 25) => {
+  if (!signIn) return false; // a rehearsal has no tutor to wait for
   for (const until = Date.now() + limit * 1000; Date.now() < until; await page.waitForTimeout(200))
     if (tutor.ended > since && Date.now() > tutor.playsUntil + 400) return true;
   say('the tutor did not finish a turn in', limit, 'seconds');
   return false;
 };
-const answer = async () => {
-  if (!arg('say')) return;
+const answer = async (file = arg('say')) => {
+  if (!file) return;
   const since = Date.now();
-  const seconds = await page.evaluate(b => window.__say(b), readFileSync(arg('say')).toString('base64'));
+  const seconds = await page.evaluate(b => window.__say(b), readFileSync(file).toString('base64'));
   say(`child: speaks ${seconds.toFixed(1)}s`);
   tutor.askedAt = Date.now() + seconds * 1000;
   await spoken(since + 500, 20);
+};
+/** Opens a saved payload as a lesson of one screen, through the Lesson Bench. */
+const openBoss = async () => {
+  const { primitiveId, evalMode, data } = JSON.parse(readFileSync(
+    resolve(`src/components/lumina/components/live-activity/runtime/testing/w1-payloads/${BOSS_MODES[boss].payload}.json`), 'utf8'));
+  const objective = { id: 'obj1', text: data.title, verb: 'identify', icon: 'star' };
+  const lessonFile = { benchVersion: 1, id: `boss-${boss}`,
+    manifest: { topic: data.title, gradeLevel: 'kindergarten', themeColor: '#22d3ee', layout: [
+      { componentId: primitiveId, instanceId: 'boss-1', title: data.title, intent: data.title, objectiveIds: ['obj1'], config: { targetEvalMode: evalMode } }] },
+    curatorBrief: { topic: data.title, hook: { type: 'question', content: data.title }, objectives: [objective] },
+    components: [{ instanceId: 'boss-1', componentId: primitiveId, data }] };
+  await page.goto('http://localhost:3000/lumina?grade=kindergarten', { waitUntil: 'load', timeout: 120000 });
+  await page.waitForTimeout(1500);
+  await page.getByText('Developer Tools').click();
+  await page.getByRole('button', { name: 'Lesson Bench' }).first().click();
+  await page.locator('input[type=file]').setInputFiles({ name: 'boss.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(lessonFile)) });
+  await page.getByRole('button', { name: /Play this lesson/ }).click();
+  await page.locator('[data-primitive-instance-id="boss-1"], [data-instance-id="boss-1"]').first().waitFor();
+  await page.locator('button:text-is("–")').click(); // the Lesson Bench's own panel covers part of the screen
+  say('boss mode opened:', BOSS_MODES[boss].payload);
+};
+const playBoss = async () => {
+  await spoken(started, 40);
+  await page.waitForTimeout(1000);
+  await shot('1-opening');
+  if (signIn && !tutor.audioChunks) return;
+  if (BOSS_MODES[boss].first) { // nothing can be answered before this tap
+    say('the child taps', BOSS_MODES[boss].first);
+    await page.getByRole('button', { name: BOSS_MODES[boss].first }).click({ timeout: 15000 });
+    await page.waitForTimeout(2500);
+    if (Date.now() < tutor.playsUntil) await spoken(Date.now() - 3000, 20);
+  }
+  for (const [index, [label, step]] of BOSS_MODES[boss].steps.entries()) {
+    if (step.say) {
+      say(`--- ${label}: the child says "${step.words}"`);
+      await answer(step.say);
+    } else {
+      say(`--- ${label}: the child taps ${step.tap.join(', ')}`);
+      const since = Date.now();
+      // A checked wrong answer waits for this button, unless the tutor has already opened the problem again.
+      const again = page.getByRole('button', { name: 'Try again', exact: true });
+      if (await again.isVisible()) { await again.click(); await page.waitForTimeout(500); say('the child taps Try again first'); }
+      for (const words of step.tap) await page.getByRole('button', { name: new RegExp(`^\\s*${words}\\b`) }).first().click({ timeout: 15000 });
+      tutor.askedAt = Date.now();
+      if (signIn) await spoken(since, 20);
+    }
+    await page.waitForTimeout(500);
+    await shot(`${index + 2}-${label}`);
+  }
+  if (!signIn) return;
+  const since = Date.now(); // the next problem, when the lesson moves on by itself
+  say(await spoken(since, 12) ? 'and it opened the next problem' : 'no more speech after the right answer');
+  await shot('5-next');
 };
 
 try {
@@ -120,6 +194,9 @@ try {
     const next = page.getByRole('button', { name: /new topic/i });
     await next.waitFor({ timeout: 300000 });
     say('lesson built');
+  } else if (boss) {
+    await openBoss();
+    await playBoss();
   } else {
     await page.goto('http://localhost:3000/lumina', { waitUntil: 'load', timeout: 120000 });
     await page.waitForTimeout(1500);
@@ -130,7 +207,7 @@ try {
     say('canvas opened');
   }
   let since = started;
-  for (let step = 1; step <= Number(arg('steps', '1')); step++) {
+  for (let step = 1; !boss && step <= Number(arg('steps', '1')); step++) {
     if (step > 1) {
       since = Date.now();
       await page.getByRole('button', { name: /next|continue|start|let.s go/i }).last().click();
@@ -159,6 +236,6 @@ try {
     const usd = rows.reduce((sum, r) => sum + r.usd, 0);
     const total = Number(readFileSync(spentFile, 'utf8')) + usd;
     writeFileSync(spentFile, total.toFixed(5));
-    console.log(rows.length ? `live tutor: ${rows.map(r => r.model).join(', ')}, $${usd.toFixed(4)}; all voice tests $${total.toFixed(4)} of $1` : 'NO OPENAI LIVE COST WAS RECORDED: check which provider answered');
+    console.log(rows.length ? `live tutor: ${rows.map(r => r.model).join(', ')}, $${usd.toFixed(4)}; all voice tests $${total.toFixed(4)} of $2` : 'NO OPENAI LIVE COST WAS RECORDED: check which provider answered');
   }
 }

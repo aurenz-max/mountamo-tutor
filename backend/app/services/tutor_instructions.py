@@ -152,7 +152,17 @@ EASIER_ONE_FIRST = ("An easier one is on the screen first. Say its task, liveRun
                     "answer.")
 
 
-def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
+# The help is a solved example beside the child's own problem. Told to look at it "and say it as your turn", a child says the example's
+# answer (say-it on a real screen, 2026-12-23: a one on the card, a three on the die).
+EXAMPLE_IS_ON_SCREEN = ("A solved example is beside the child's own task. It is a DIFFERENT one. Say it as YOUR turn, from what is on the screen now: "
+                        "\"My turn! I see one dot. One!\" Then send the child back to their own: \"Now you count yours!\" Never ask the child to say "
+                        "the example, and never say the answer to theirs.")
+
+
+_HOW_MANY = re.compile(r"\bhow many\b|\bcount\b", re.I)
+
+
+def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) -> str:
     """What the tutor's next reply is for on this screen, worked out from the live runtime packet and sent beside it: whether the
     child's words count as an answer, what to do when they are stuck, and when to stop.
 
@@ -160,6 +170,7 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
     Touch the left tank", the right one (2026-12-22). Rewording the standing rules moved the mistake from case to case; the app knows
     which case it is, so it says so. The first run over the boss modes (openai_boss_modes.py) added the rest: she announced help before
     it came, described help that never came, and invited the child to a next task of her own. "" when a script owns the words.
+    `alone` leaves out what to do when the child is stuck, for a reply that has no tools (`just_the_facts`).
     """
     state = state or {}
     task = state.get("task") or {}
@@ -171,7 +182,7 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
                 "they asked something, answer it. If not, say what they can tap or look at now." + short)
     if owner != "observer":
         return ""
-    credit = "Say yes and the good thing that just happened, in one short, happy sentence, without listing every part or saying that it was checked. Then stop: the app moves on, so say nothing about what comes next."
+    credit = "Say yes and the good thing that just happened, in one short, happy sentence of ten words at most, without listing every part or saying that it was checked. Then stop: the app moves on, so say nothing about what comes next."
     checked = (workspace.get("lastResponse") or {}).get("correct") if task.get("phase") == "checked" else None
     if checked is True:
         return f"Their try is right. {credit}"
@@ -183,6 +194,8 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
     stuck = (" If they are stuck or ask for help, call pull_lever first and say nothing before it. When its result is visible, say where to "
              "look and one thing to do." if lever else
              " If they are stuck, give a smaller first step. Do not say the screen changed: only a tool result can tell you that.") + short
+    if alone:
+        stuck = ""
     if key:
         return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, it is not that yet: "
                 "give one small thing to try, and never say the right answer, not even to rule it out." + stuck)
@@ -195,7 +208,7 @@ def for_your_next_reply(state: Optional[Dict[str, Any]]) -> str:
                           "does it make?\" Never read it to them and do not talk about the pictures." + stuck)
     # From the child's own work: after four popped balloons she said "try counting them one by one", and with one of two curtains
     # open she explained how to open a curtain (a real session, 2026-12-22).
-    count = " It asks how many, so touching and counting each one is a good step." if re.search(r"\bhow many\b|\bcount\b", asked, re.I) else ""
+    count = " It asks how many, so touching and counting each one is a good step." if _HOW_MANY.search(asked) else ""
     return by_hand + ("Start from what they just did: task.demand says it (shownWork, learnerWork or lastHold). If part of it is done, say so and "
                       "send them to the rest. If it went too far or not far enough, say to do it for less or for more. If they have done "
                       "nothing yet, say how to start. Give one small step, with the task's own action, as part of the play." + count + " If they must choose, send them "
@@ -227,6 +240,66 @@ def for_a_pause(state: Optional[Dict[str, Any]], pauses: int = 0) -> str:
             f"\"{opener}\", then the task in its own words: \"{task['task']}\" "
             + ("" if held.startswith("none") else f"Their last hold: {held}. If that was too long or too short, say to let go sooner or to hold on longer. ")
             + "Nothing else: no left, right, up or down, no new step, no other question, and not what they did or what you see.")
+
+
+def alone(grade_level: str) -> str:
+    """The instructions of a reply that gets nothing else: how she sounds and the few rules that hold for every line."""
+    age = age_rules(grade_level)
+    return "\n\n".join(filter(None, (how_you_sound(age, grade_level), age, """# THIS REPLY
+Every word you produce is spoken to the child, in English. No lead-in, no greeting, no brackets, nothing about yourself or the message. Then stop.""")))
+
+
+def just_the_line(line: str, grade_level: str) -> Dict[str, str]:
+    """A reply that is one exact line. The words to say when a task opens sat under a page of notes, and three of four first tasks were
+    never said: "Start with the boxes on the picture. Tap the letter you want to see" for "Find the letter S" (real screens, 2026-12-23)."""
+    return {"instructions": alone(grade_level), "text": f"Say exactly this to the child, every word of it, and nothing else:\n\"{line}\""}
+
+
+def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: Any = False) -> Optional[Dict[str, str]]:
+    """A reply that gets only the facts it is about: the task, what the child did, what is on the screen. With everything else beside it,
+    the reply to a checked answer ran to 14 seconds and made up what the child had done. `helped`: a lever has just changed the screen; its id, or True."""
+    task = (state or {}).get("task") or {}
+    workspace, demand = task.get("workspace") or {}, task.get("demand") or {}
+    last = workspace.get("lastResponse") or {}
+    if not task.get("task") or workspace.get("progression") != "observer":
+        return None
+    right = task.get("phase") == "checked" and last.get("correct") is True
+    if helped and not right:
+        if workspace.get("practice"):
+            return just_the_line(f"Let's try a little one first! {task['task']}", grade_level)
+        pulled = [x for x in workspace.get("levers") or [] if x.get("pulled")]
+        does = next((x.get("does") or "" for x in [*(x for x in pulled if x.get("id") == helped), *reversed(pulled)]), "")
+        reply = EXAMPLE_IS_ON_SCREEN if re.search(r"[Mm]y turn|\bDIFFERENT\b", does) else HELP_IS_ON_SCREEN
+        shown = demand.get("onScreen") or does
+        if not shown:
+            return None
+    else:
+        reply, shown = for_your_next_reply(state, alone=True), demand.get("onScreen")
+        if not reply:
+            return None
+        if not right and last.get("correct") is False:
+            work = any(demand.get(k) for k in ("shownWork", "lastHold", "restOfTask"))
+            young = age_rules(grade_level) in (PRESCHOOL, EARLY)
+            counts = " It asks how many, so touching and counting each one is a good step." if _HOW_MANY.search(task["task"]) else ""
+            reply = "Their try is not right yet. Say so once, cheerfully, then give one thing to do. " + (
+                "Start from what they did: too much, too little, or part of it done." if work else
+                # A tap or a whole board, checked at once. Asked to start from the child's work, she made some up: "you placed two cards
+                # near each other", with all three placed (tap-board on a real screen, 2026-12-23). So she is not told it either.
+                "Send them back to the task for another try, looking at every choice or the whole board. Do not say or guess what they did." if young else
+                "Give one small step that uses what they did.") + counts + " Never say the answer, which choice is right or which part is wrong."
+            if young and not work:
+                last, demand = {}, {k: v for k, v in demand.items() if k != "learnerWork"}
+    facts = [f"The child's task: \"{task['task']}\""]
+    if not helped or right:
+        facts += [f"What they just did: {last['response']}"] if last.get("response") else []
+        facts += [f"{k}: {demand[k]}" for k in ("shownWork", "learnerWork", "lastHold", "restOfTask") if demand.get(k) and not right]
+    if shown and not right:
+        facts.append(f"On the screen now: {shown}")
+    if demand.get("constraints") and not right:
+        facts.append(f"Keep to this: {demand['constraints']}")
+    words = "one sentence, ten words at most" if right else "two short sentences, twenty words at most in all"
+    return {"instructions": alone(grade_level),
+            "text": "\n".join(facts) + f"\n\nThese facts are for you; the child hears only your line. Your line: {reply} Use {words}."}
 
 
 VOICE_RULES = "\n\n".join((SPEAKING, ANSWERS, LESSON_MESSAGES))
