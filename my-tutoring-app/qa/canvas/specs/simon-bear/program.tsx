@@ -74,13 +74,8 @@ function Display({ params, lumina }) {
           <ellipse cx="340" cy="300" rx="230" ry="40" fill="#fef9c3" opacity="0.18" />
           {/* one lamp for each turn; a lamp goes out as its turn ends */}
           {turns.map((_, i) => <circle key={i} cx={W / 2 + (i - (turns.length - 1) / 2) * 34} cy="20" r="9" fill={i < turn ? '#475569' : '#fde68a'} stroke="#1e1b4b" strokeWidth="2.5" />)}
-          <Art.Shadow x={250} y={276} w={200} h={12} />
           <g id="bear" transform="translate(250 20)">
-            {[-1, 1].map(s => <g key={s}><circle cx={s * 42} cy="76" r="19" fill={fur} stroke={line} strokeWidth="3" /><circle cx={s * 42} cy="76" r="10" fill="#e7c78f" /><ellipse cx={s * 28} cy="252" rx="27" ry="15" fill={fur} stroke={line} strokeWidth="3" /></g>)}
-            <path d="M -50 248 Q -66 166 0 160 Q 66 166 50 248 Z" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="3" />{[186, 208, 230].map(y => <circle key={y} cy={y} r="4.5" fill="#fde047" />)}
-            <circle cy="114" r="58" fill={fur} stroke={line} strokeWidth="3" /><circle cy="114" r="58" fill="url(#siBall)" /><ellipse cy="134" rx="30" ry="21" fill="#e7c78f" />
-            {[-22, 22].map(x => <g key={x}><circle cx={x} cy="106" r="7.5" fill="#1c1917" /><circle cx={x + 2.5} cy="103" r="2.6" fill="#fff" /></g>)}<ellipse cy="124" rx="9" ry="6.5" fill="#1c1917" /><path d="M -12 138 Q 0 148 12 138" fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />
-            <ellipse cx="-50" cy="204" rx="13" ry="28" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="3" transform="rotate(20 -50 204)" />
+            <Buddy kind="bear" x={0} y={262} size={1.32} suit="#1d4ed8" />{[184, 206, 228].map(y => <circle key={y} cy={y} r="4.5" fill="#fde047" />)}
             {/* the hat: on his head, or down in his paw */}
             <g id="hat" style={{ transform: hatOn ? 'translate(0px, 66px)' : 'translate(-92px, 240px) rotate(-14deg)', transition: 'transform .3s ease-out' }}><path d="M -30 0 L -35 -42 Q 0 -54 35 -42 L 30 0 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="3" /><path d="M -32 -14 H 32" stroke="#fde047" strokeWidth="9" /><path d="M -40 2 Q 0 -10 40 2 Q 0 16 -40 2 Z" fill="#1e293b" /><circle cy="-30" r="7" fill="#fde047" /></g>
           </g>
