@@ -17,7 +17,7 @@ const QUALITY = 0.86;
 /** Bump when the way copies are made changes, so all are made again. */
 const RECIPE = 1;
 /** Emoji that two drawings list: the one a child would call it by. */
-const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo' };
+const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal' };
 
 /** Drawings that show more than one of the thing. An activity may count what is on the screen, so these never stand for one. */
 const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato']);
@@ -25,8 +25,8 @@ const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice'
 /** Emoji a drawing also stands for, beside the ones its own spec lists. */
 const ALSO = { 'school-bus': ['🚌'] };
 
-/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a light bulb is not a lamp. */
-const NOT = new Set(['💡', '🧹']);
+/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a light bulb is not a lamp, and a cloud need not rain. */
+const NOT = new Set(['💡', '🧹', '☁']);
 
 const plain = (e) => e.replaceAll('\uFE0F', '');
 const { pictures } = JSON.parse(readFileSync(resolve(library, 'index.json'), 'utf8'));

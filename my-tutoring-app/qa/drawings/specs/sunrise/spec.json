@@ -1,0 +1,24 @@
+{
+ "id": "sunrise",
+ "words": [
+  "sunrise"
+ ],
+ "emoji": [
+  "🌅"
+ ],
+ "kind": "nature",
+ "subject": "the sun coming up behind green hills",
+ "about": "The start of the day, when the sun first shows over the edge of the land.",
+ "shows": [
+  "morning",
+  "sun",
+  "day and night",
+  "parts of the day",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "sky",
+  "clue": "it happens every morning when night ends",
+  "stand_in": "🌅"
+ }
+}

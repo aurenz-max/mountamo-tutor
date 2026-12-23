@@ -1,0 +1,27 @@
+{
+ "id": "caterpillar",
+ "kind": "animal",
+ "words": [
+  "caterpillar"
+ ],
+ "emoji": [
+  "🐛"
+ ],
+ "subject": "a green caterpillar with black bands and yellow dots, crawling",
+ "lesson": {
+  "category": "animal",
+  "clue": "it eats leaves, then turns into a butterfly",
+  "stand_in": "🐛"
+ },
+ "about": "A young swallowtail butterfly. It has three pairs of real legs at the front and soft stumpy ones behind.",
+ "shows": [
+  "insects",
+  "bug",
+  "butterfly life cycle",
+  "garden",
+  "how animals move",
+  "stripes",
+  "letter C"
+ ],
+ "moves": "It crawls on the spot. A hump travels along its body."
+}

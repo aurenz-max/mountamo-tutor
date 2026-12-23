@@ -16,8 +16,10 @@ import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from '
 import {
   LuminaBadge, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle,
   LuminaChallengeCounter, LuminaPanel, LuminaReadAloudGlyph, answerStateClass,
+  LuminaDrawnSvg, LuminaStage, storyPlaceFor,
   type AnswerChoiceState,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { StoryBridgeMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -299,6 +301,15 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
     );
   };
 
+  // Both stories stand in painted places, or neither does. Two different pictures that would get one painted place (a
+  // classroom and a library) keep their emoji, because "are the places the same?" is one of the questions.
+  const painted = useMemo((): [string, string] | null => {
+    if (!currentItem) return null;
+    const a = currentItem.anchorStory.sceneEmoji, b = currentItem.targetStory.sceneEmoji;
+    const placeA = storyPlaceFor(a), placeB = storyPlaceFor(b);
+    return placeA && placeB && (placeA !== placeB || a === b) ? [placeA, placeB] : null;
+  }, [currentItem]);
+
   const renderStoryPanel = (story: StoryBridgeStory) => {
     if (!currentItem) return null;
     const isAnchor = story.id === currentItem.anchorStory.id;
@@ -308,8 +319,13 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
     const ordered = characters.length ? characters : story.characters;
     return (
       <LuminaPanel key={story.id} accent={isAnchor ? 'cyan' : 'amber'} className="flex flex-col items-center gap-3">
+        {painted && (
+          <LuminaStage place={painted[isAnchor ? 0 : 1]} className="w-full rounded-xl">
+            {drawnSet([story.sceneEmoji]) && <LuminaDrawnSvg set={drawnSet([story.sceneEmoji])} emoji={story.sceneEmoji} x={200} y={82} size={62} />}
+          </LuminaStage>
+        )}
         <div className="flex items-center gap-2">
-          <span className="text-4xl" role="img" aria-hidden>{story.sceneEmoji}</span>
+          {!painted && <span className="text-4xl" role="img" aria-hidden>{story.sceneEmoji}</span>}
           <span className="text-base font-semibold text-slate-100">{story.title}</span>
         </div>
         {pulled(SETTING_LEVER) && (
