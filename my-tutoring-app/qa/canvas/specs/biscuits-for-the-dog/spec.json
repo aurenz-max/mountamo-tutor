@@ -1,686 +1,686 @@
 {
- "id": "biscuits-for-the-dog",
- "title": "Biscuits for the Dog",
- "request": {
-  "topic": "Feeding a dog: count out biscuits",
-  "grade": "preschool (age 4)",
-  "objective": "Count out a set of 2 to 5: put exactly that many biscuits in the bowl, then say that is all by ringing the bell."
- },
- "from": "written by Claude Code (no model call), chosen by Chris 2026-12-23: the first lesson with a living 3D animal",
- "program": "program.tsx",
- "polish": [
-  "The one new idea: the child decides when the set is finished. Ringing the bell says that is all, so stopping at the number is the child's own act; Digger Scoops taught making a set of up to three.",
-  "The dog is live 3D (the kit's Live3D): it watches the biscuit in the child's hand, looks at the bowl, can be stroked at any time, and eats what is in the bowl when the bell rings. A device that cannot draw it shows a flat dog, bowl, mat and bell with the same task.",
-  "The dog eats any number just as gladly, so its joy never says the number was right. After a number that was not asked for, the bowl and the mat start again.",
-  "Too many is fixed before the bell: a tap or a drag takes a biscuit back out.",
-  "A tap sends a biscuit across, so a child who cannot hold a drag can play; a drop near the bowl or on the dog lands in the bowl.",
-  "The mat always holds more biscuits than were asked for, so emptying it is never right.",
-  "The ring of light on the bell shows once anything is in the bowl, the same for every number.",
-  "Problems run easiest first: two, three and four with a picture to match, then dots, then the number said with no picture, then some in the bowl already, then too many to take back."
- ],
- "serves": {
-  "grades": [
-   "PK"
+  "id": "biscuits-for-the-dog",
+  "title": "Biscuits for the Dog",
+  "request": {
+    "topic": "Feeding a dog: count out biscuits",
+    "grade": "preschool (age 4)",
+    "objective": "Count out a set of 2 to 5: put exactly that many biscuits in the bowl, then say that is all by ringing the bell."
+  },
+  "from": "written by Claude Code (no model call), chosen by Chris 2026-12-23: the first lesson with a living 3D animal",
+  "program": "program.tsx",
+  "polish": [
+    "The one new idea: the child decides when the set is finished. Ringing the bell says that is all, so stopping at the number is the child's own act; Digger Scoops taught making a set of up to three.",
+    "The dog is live 3D (the kit's Live3D): it watches the biscuit in the child's hand, looks at the bowl, can be stroked at any time, and eats what is in the bowl when the bell rings. A device that cannot draw it shows a flat dog, bowl, mat and bell with the same task.",
+    "The dog eats any number just as gladly, so its joy never says the number was right. After a number that was not asked for, the bowl and the mat start again.",
+    "Too many is fixed before the bell: a tap or a drag takes a biscuit back out.",
+    "A tap sends a biscuit across, so a child who cannot hold a drag can play; a drop near the bowl or on the dog lands in the bowl.",
+    "The mat always holds more biscuits than were asked for, so emptying it is never right.",
+    "The ring of light on the bell shows once anything is in the bowl, the same for every number.",
+    "Problems run easiest first: two, three and four with a picture to match, then dots, then some in the bowl already, then too many to take back, then the number said with no picture."
   ],
-  "subject": "MATHEMATICS",
-  "action": [
-   "count"
-  ],
-  "mechanism": "put in that many, then say that is all",
-  "summary": "Count out a set to 5: the child puts exactly two to five biscuits in a dog's bowl to match a picture card, dots or a said number, stops, and rings a bell to feed the dog (dogs, pets and feeding animals)."
- },
- "problems": [
-  {
-   "params": {
-    "want": 2,
-    "card": "biscuits",
-    "place": "row",
-    "start": 0
-   },
-   "ask": "Give the dog two biscuits. Then ring the bell.",
-   "goal": "The dog has been given exactly two biscuits, and the bell was rung.",
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   },
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#biscuit-0",
-     "to": "#bowl"
-    },
-    {
-     "do": "drag",
-     "target": "#biscuit-1",
-     "to": "#bowl",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 2050
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    }
-   ]
+  "serves": {
+    "grades": [
+      "PK"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "put in that many, then say that is all",
+    "summary": "Count out a set to 5: the child puts exactly two to five biscuits in a dog's bowl to match a picture card, dots or a said number, stops, and rings a bell to feed the dog (dogs, pets and feeding animals)."
   },
-  {
-   "params": {
-    "want": 3,
-    "card": "biscuits",
-    "place": "row",
-    "start": 0
-   },
-   "ask": "Give the dog three biscuits. Then ring the bell.",
-   "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   },
-   "proof": [
+  "problems": [
     {
-     "do": "click",
-     "target": "#biscuit-0"
+      "params": {
+        "want": 2,
+        "card": "biscuits",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Give the dog two biscuits. Then ring the bell.",
+      "goal": "The dog has been given exactly two biscuits, and the bell was rung.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#biscuit-0",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#biscuit-1",
+          "to": "#bowl",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 2050
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
     },
     {
-     "do": "click",
-     "target": "#biscuit-1"
+      "params": {
+        "want": 3,
+        "card": "biscuits",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Give the dog three biscuits. Then ring the bell.",
+      "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-4"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-5"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1050
+        }
+      ]
     },
     {
-     "do": "click",
-     "target": "#biscuit-2",
-     "shot": "bowl-full"
+      "params": {
+        "want": 4,
+        "card": "biscuits",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Give the dog four biscuits. Then ring the bell.",
+      "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+      "demand": {
+        "support": "shown",
+        "case": "familiar"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1550
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
     },
     {
-     "do": "click",
-     "target": "#bell"
+      "params": {
+        "want": 3,
+        "card": "dots",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "Look at the dots. Give the dog that many biscuits, then ring the bell.",
+      "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+      "demand": {
+        "support": "shown",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-5"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1550
+        }
+      ]
     },
     {
-     "do": "wait",
-     "ms": 3000
+      "params": {
+        "want": 4,
+        "card": "dots",
+        "place": "scatter",
+        "start": 0
+      },
+      "ask": "One biscuit for every dot. Then ring the bell.",
+      "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+      "demand": {
+        "support": "partial",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1550
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-4"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 2800
+        }
+      ]
     },
     {
-     "do": "wait",
-     "ms": 3000
+      "params": {
+        "want": 4,
+        "card": "dots",
+        "place": "scatter",
+        "start": 2
+      },
+      "ask": "Two biscuits are in the bowl already. Make it four, then ring the bell.",
+      "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1550
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-4"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-5"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1050
+        }
+      ]
     },
     {
-     "do": "wait",
-     "ms": 300
+      "params": {
+        "want": 3,
+        "card": "dots",
+        "place": "row",
+        "start": 5
+      },
+      "ask": "Oh no, too many! The dog wants only three. Then ring the bell.",
+      "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+      "demand": {
+        "support": "partial",
+        "case": "reversed"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-4"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 2800
+        }
+      ]
+    },
+    {
+      "params": {
+        "want": 5,
+        "card": "none",
+        "place": "row",
+        "start": 0
+      },
+      "ask": "The dog is very hungry. Give it five biscuits, then ring the bell.",
+      "goal": "The dog has been given exactly five biscuits, and the bell was rung.",
+      "demand": {
+        "support": "none",
+        "case": "varied"
+      },
+      "proof": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-4",
+          "shot": "bowl-full"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 2800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#biscuit-0"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-1"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-2"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-3"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-4"
+        },
+        {
+          "do": "click",
+          "target": "#biscuit-5"
+        },
+        {
+          "do": "click",
+          "target": "#bell"
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 3000
+        },
+        {
+          "do": "wait",
+          "ms": 1050
+        }
+      ],
+      "levers": [
+        {
+          "kind": "help",
+          "when": "The child loses count, or rings the bell with too few or too many.",
+          "says": "Look, here is a picture of the biscuits the dog wants.",
+          "params": {
+            "card": "biscuits"
+          }
+        }
+      ]
     }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1050
-    }
-   ]
-  },
-  {
-   "params": {
-    "want": 4,
-    "card": "biscuits",
-    "place": "row",
-    "start": 0
-   },
-   "ask": "Give the dog four biscuits. Then ring the bell.",
-   "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
-   "demand": {
-    "support": "shown",
-    "case": "familiar"
-   },
-   "proof": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    }
-   ]
-  },
-  {
-   "params": {
-    "want": 3,
-    "card": "dots",
-    "place": "row",
-    "start": 0
-   },
-   "ask": "Look at the dots. Give the dog that many biscuits, then ring the bell.",
-   "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
-   "demand": {
-    "support": "shown",
-    "case": "varied"
-   },
-   "proof": [
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
-    }
-   ]
-  },
-  {
-   "params": {
-    "want": 4,
-    "card": "dots",
-    "place": "scatter",
-    "start": 0
-   },
-   "ask": "One biscuit for every dot. Then ring the bell.",
-   "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
-   "demand": {
-    "support": "partial",
-    "case": "varied"
-   },
-   "proof": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 2800
-    }
-   ]
-  },
-  {
-   "params": {
-    "want": 5,
-    "card": "none",
-    "place": "row",
-    "start": 0
-   },
-   "ask": "The dog is very hungry. Give it five biscuits, then ring the bell.",
-   "goal": "The dog has been given exactly five biscuits, and the bell was rung.",
-   "demand": {
-    "support": "none",
-    "case": "varied"
-   },
-   "proof": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 2800
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-0"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-1"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1050
-    }
-   ],
-   "levers": [
-    {
-     "kind": "help",
-     "when": "The child loses count, or rings the bell with too few or too many.",
-     "says": "Look, here is a picture of the biscuits the dog wants.",
-     "params": {
-      "card": "biscuits"
-     }
-    }
-   ]
-  },
-  {
-   "params": {
-    "want": 4,
-    "card": "dots",
-    "place": "scatter",
-    "start": 2
-   },
-   "ask": "Two biscuits are in the bowl already. Make it four, then ring the bell.",
-   "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
-   "demand": {
-    "support": "partial",
-    "case": "reversed"
-   },
-   "proof": [
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1550
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#biscuit-2"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-5"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 1050
-    }
-   ]
-  },
-  {
-   "params": {
-    "want": 3,
-    "card": "dots",
-    "place": "row",
-    "start": 5
-   },
-   "ask": "Oh no, too many! The dog wants only three. Then ring the bell.",
-   "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
-   "demand": {
-    "support": "partial",
-    "case": "reversed"
-   },
-   "proof": [
-    {
-     "do": "click",
-     "target": "#biscuit-4"
-    },
-    {
-     "do": "click",
-     "target": "#biscuit-3",
-     "shot": "bowl-full"
-    },
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 300
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#bell"
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 3000
-    },
-    {
-     "do": "wait",
-     "ms": 2800
-    }
-   ]
-  }
- ]
+  ]
 }

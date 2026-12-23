@@ -20,7 +20,7 @@ function Display({ params, lumina }) {
   const dog = useRef(null), svgRef = useRef(null), clock = useRef([]);
   const inBowl = items.filter(i => i.place === 'bowl').length, eaten = items.filter(i => i.place === 'gone').length;
 
-  const FLAT = { bowl: { x: 0.28, y: 0.69 }, bell: { x: 0.84, y: 0.7 }, mat: [0, 1, 2, 3, 4, 5].map(k => ({ x: 0.45 + (k % 3) * 0.12, y: 0.82 + (k > 2 ? 0.1 : 0) })), inBowl: [[-7, -3], [6, -5], [-5, 5], [7, 3], [0, 0], [1, -4]].map(([x, y]) => ({ x: 0.28 + x / 100, y: 0.69 + y / 100 })) };
+  const FLAT = { bowl: { x: 0.28, y: 0.69 }, bell: { x: 0.84, y: 0.7 }, mat: [0, 1, 2, 3, 4, 5].map(k => ({ x: 0.45 + (k % 3) * 0.12, y: 0.82 + (k > 2 ? 0.1 : 0) })), inBowl: [[-9, -1], [9, -1], [0, -6], [-5, 5.5], [5, 5.5], [0, 0]].map(([x, y]) => ({ x: 0.28 + x / 100, y: 0.69 + y / 100 })) };
   const S = spots || FLAT;
 
   useEffect(() => () => clock.current.forEach(clearTimeout), []);
@@ -54,7 +54,7 @@ function Display({ params, lumina }) {
     const p = point(e), item = items.find(i => i.id === held.id), far = Math.abs(p.x - held.x0) + Math.abs(p.y - held.y0) > 12;
     setHeld(null);
     // A tap sends a biscuit across; a drag lands in the bowl or anywhere near the bowl and the dog, and else on the mat.
-    const b = { x: S.bowl.x * W, y: S.bowl.y * H }, near = ((p.x - b.x) / 165) ** 2 + ((p.y - b.y) / (p.y < b.y ? 230 : 62)) ** 2 < 1;
+    const b = { x: S.bowl.x * W, y: S.bowl.y * H }, near = ((p.x - b.x) / 145) ** 2 + ((p.y - b.y) / (p.y < b.y ? 230 : 62)) ** 2 < 1;
     const to = far ? (near ? 'bowl' : 'mat') : item.place === 'bowl' ? 'mat' : 'bowl';
     if (to !== item.place) playSound('pop');
     move(item.id, to);
@@ -111,7 +111,7 @@ function Display({ params, lumina }) {
           </g>
           {items.filter(i => i.place !== 'gone').map(i => { const mine = held && held.id === i.id && held.moved, p = mine ? held : target(i); return (
             <g key={i.id} id={'biscuit-' + i.id} onPointerDown={e => grab(i.id, e)} style={{ cursor: 'grab', pointerEvents: phase === 'fill' ? 'auto' : 'none', touchAction: 'none' }}>
-              <ellipse cx={p.x} cy={p.y} rx={i.place === 'bowl' ? 30 : 40} ry="22" fill="transparent" />{flat && bone(p.x, p.y, 1.15, -14)}
+              <ellipse cx={p.x} cy={p.y} rx={i.place === 'bowl' ? 30 : 40} ry="22" fill="transparent" />{flat && bone(p.x, p.y, 0.95, -14)}
             </g>); })}
         </svg>
       </Live3D>
