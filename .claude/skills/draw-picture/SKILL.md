@@ -99,7 +99,11 @@ light once; `gen-display/spinSource.ts` draws them at each turn.
   (`bothSides`, as in `qa/drawings/spins/fire-truck.mjs`). A file in `qa/drawings/spins/` replaces the spec only for turning.
 - "Painted out of order" must stay under 1%. Over that, a far piece shows through a near one.
 - Things that face the child, not left, need `front: 0` (`qa/drawings/spins/robot.mjs`).
-- Keep a file under 340 KB zipped. More pieces mean a slower turn: the excavator (3,000 shapes) is the heaviest so far. No tablet has been tried.
+- Keep a file under 340 KB zipped. More pieces mean a slower turn. The excavator is the heaviest, so `qa/drawings/spins/excavator.mjs` leaves out
+  bevels, pieces and wheel teeth too small to see; copy that for other machines. No tablet has been tried.
+- Small things can stand around it and be truly hidden by it. Export `spin = { slots: { far: { at, size, turn } } }` from the file in
+  `qa/drawings/spins/`: each slot keeps its place in the paint order. The kit's `Spin` puts another model there (`riders`), rings it (`marks`),
+  and says what was tapped (`onTap`) and how much of each shows at rest (`onRest`). `qa/canvas/specs/find-behind-digger` is the example.
 
 ## Living scenes
 

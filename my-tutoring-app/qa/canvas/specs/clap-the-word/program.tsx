@@ -76,7 +76,7 @@ function Display({ params, lumina }) {
         <g id="picture" onClick={() => lumina.say(word)} style={{ cursor: 'pointer' }}>
           <rect x="44" y="34" width="232" height="226" rx="16" fill="#000" opacity="0.18" transform="translate(6 8)" filter={Art.filter.soft} />
           <rect x="44" y="34" width="232" height="226" rx="16" fill="#fffbeb" stroke="#92400e" strokeWidth="8" />
-          <text x="160" y="150" textAnchor="middle" dominantBaseline="middle" fontSize="120">{emoji}</text>
+          <Drawn x="160" y="150" textAnchor="middle" dominantBaseline="middle" fontSize="120">{emoji}</Drawn>
         </g>
         {/* the drum */}
         <g id="drum" onClick={drum} style={{ cursor: 'pointer' }}>
