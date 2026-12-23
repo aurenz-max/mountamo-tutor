@@ -4,9 +4,8 @@ import type { Question } from './typesafeClient';
 import { withDataScope } from '../../aiProvider/dataScope';
 import { runObservation } from '../../typesafe/observationKinds';
 import { decideDialogue, assignmentOutcomeKind } from '../../typesafe/observeDialogue';
-import { evenWav, hearBlind, isSilentWav } from '../../typesafe/hearWordBlind';
+import { evenWav, isSilentWav } from '../../typesafe/hearWordBlind';
 import { observeSpokenHear } from '../../typesafe/observeSpokenHear';
-import { blindLetterCandidates, blindWordCandidates } from '../../typesafe/blindWordCandidates';
 
 vi.mock('../../spend/spendMeter', async load => ({ ...await load<object>(), assertBudget: () => {}, recordCall: () => {} }));
 
@@ -20,6 +19,8 @@ function answerWith(json: unknown) {
   }));
 }
 const written = (o: unknown) => ({ output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(o) }] }], usage: { input_tokens: 1, output_tokens: 1 } });
+const heard = (o: unknown) => ({ choices: [{ message: { tool_calls: [{ function: { name: 'answer', arguments: JSON.stringify(o) } }] } }],
+  usage: { prompt_tokens: 300, completion_tokens: 30, prompt_tokens_details: { audio_tokens: 10 } } });
 afterEach(() => { sent.length = 0; vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 describe('openaiDecisions', () => {
@@ -31,14 +32,22 @@ describe('openaiDecisions', () => {
     expect(r.answers.pick).toMatchObject({ choice: 'b', probabilities: { a: .2, b: .8 } });
   });
 
-  it.each([['sound', { media: [{ type: 'audio' as const, mime_type: 'audio/wav', data: 'AA' }] }, 'gpt-6.3-astra'], ['a reasoned question', { model: OPENAI_REASONED_MODEL }, 'gpt-6-luna']])(
-    '%s goes to the Responses API, stores nothing, and its probabilities add up to 1', async (_n, opts, model) => {
-      answerWith(written({ pick: { o0: .9, o1: .9 } }));
-      const r = await openaiDecisions('s', ASK, opts);
-      expect(sent[0].url).toMatch(/\/responses$/);
-      expect(sent[0].body).toMatchObject({ model, store: false, reasoning: { effort: 'low' } });
-      expect(r.answers.pick.probabilities).toEqual({ a: .5, b: .5 });
-    });
+  it('a reasoned question goes to the Responses API, stores nothing, and its probabilities add up to 1', async () => {
+    answerWith(written({ pick: { o0: .9, o1: .9 } }));
+    const r = await openaiDecisions('s', ASK, { model: OPENAI_REASONED_MODEL });
+    expect(sent[0].url).toMatch(/\/responses$/);
+    expect(sent[0].body).toMatchObject({ model: 'gpt-6-luna', store: false, reasoning: { effort: 'low' } });
+    expect(r.answers.pick.probabilities).toEqual({ a: .5, b: .5 });
+  });
+
+  it('a clip goes to GPT-Audio on Chat Completions, stores nothing, and must fill the answer', async () => {
+    answerWith(heard({ pick: { o0: .2, o1: .8 } }));
+    const r = await openaiDecisions('s', ASK, { media: [{ type: 'audio', mime_type: 'audio/wav', data: 'AA' }] });
+    expect(sent[0].url).toMatch(/\/chat\/completions$/);
+    expect(sent[0].body).toMatchObject({ model: 'gpt-audio-1.5', store: false, tool_choice: { function: { name: 'answer' } } });
+    expect(sent[0].body.messages[1].content[1]).toEqual({ type: 'input_audio', input_audio: { data: 'AA', format: 'wav' } });
+    expect(r).toMatchObject({ model: 'gpt-audio-1.5', answers: { pick: { choice: 'b' } } });
+  });
 });
 
 const spoken = (over = {}) => ({ scope: { sessionEpoch: 's', instanceId: 'i', itemId: 'x', revision: 1 }, task: 'What day is it?', expectedAnswer: 'Saturday',
@@ -76,39 +85,28 @@ const tone = (v: number, quiet = 16000, loud = 1600) => { const n = quiet * 2 + 
   b.writeUInt32LE(16000, 24); b.writeUInt32LE(32000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
   for (let i = quiet; i < quiet + loud; i++) b.writeInt16LE(i % 2 ? v : -v, 44 + i * 2);
   return b.toString('base64'); };
-const picks = (pick1: string, p1: number, pick2 = 'said_something_else', p2 = .05) => written({ pick1, p1, pick2, p2 });
-const letterItem = (l: string) => ({ scope: { sessionEpoch: 's', instanceId: 'i', itemId: 'x', revision: 1 }, hear: { answers: [l.repeat(3)], letterSound: l },
-  misses: [{ id: 'other_sound', pattern: 'another sound' }, { id: 'letter_name', pattern: 'its name' }], audioBase64: tone(900) }) as any;
+const picks = (pick1: string, p1: number, pick2 = 'said_something_else', p2 = .05) => heard({ pick1, p1, pick2, p2 });
+const item = (hear: object) => ({ scope: { sessionEpoch: 's', instanceId: 'i', itemId: 'x', revision: 1 }, hear, misses: [], audioBase64: tone(900) }) as any;
+const observe = (hear: object) => { vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', ''); return withDataScope('learner', () => observeSpokenHear(item(hear))); };
 
-describe('one letter sound on OpenAI', () => {
-  it('asks for two picks from a list that does not show which letter is on the screen', async () => {
-    answerWith(picks('sound_m', .9));
-    for (const l of ['m', 's', 't']) await hearBlind(blindLetterCandidates(l, 'sound'), tone(900), 'A child spoke.', undefined, 'gpt-6.3-astra');
-    expect(Object.keys(sent[0].body.text.format.schema.properties)).toEqual(['pick1', 'p1', 'pick2', 'p2']);
-    const asked = sent.map(s => s.body.input[0].content[0].text);
-    expect(new Set(asked).size).toBe(1);
-    expect(asked[0]).toContain('sound_m_with_vowel');
-  });
-
-  it('a word item still gets a number for every option', async () => {
-    answerWith(written({ which: { o0: 1 } }));
-    await hearBlind(blindWordCandidates('cat'), tone(900), 'A child spoke.', undefined, 'gpt-6.3-astra');
-    expect(sent[0].body.text.format.schema.required).toEqual(['which']);
+describe('a spoken answer heard from its clip', () => {
+  it('sends no clip for a single letter, sound or name', async () => {
+    answerWith(picks('sound_n', .9));
+    for (const hear of [{ answers: ['nnn'], letterSound: 'n' }, { answers: ['nnn'] }, { answers: ['en'], letterName: 'n' }])
+      expect(await observe(hear)).toMatchObject({ accepted: false, miss: null });
+    expect(sent).toEqual([]);
   });
 
   it.each([
-    ['the right sound', 'sound_n', .9, { accepted: true, reading: 'correct', miss: null }],
-    ['a clearly different sound', 'sound_t', .9, { accepted: true, reading: 'other_sound', miss: 'other_sound' }],
-    ['m for n, which it mixes up', 'sound_m', .95, { accepted: false, miss: null }],
-    ['another letter with a vowel', 'sound_v_with_vowel', .9, { accepted: true, reading: 'other_sound', miss: 'other_sound' }],
-    ['a pick that is not on the list', 'nnn', .9, { accepted: false, heard: 'said_something_else', miss: null }],
-    ['the right sound, just over the gate', 'sound_n', .55, { accepted: true, miss: null }],
-    ['another sound, just over the gate', 'sound_t', .55, { accepted: false, miss: null }],
-    ['an unsure pick', 'sound_t', .4, { accepted: false, miss: null }],
-  ])('on an n item, %s', async (_n, pick, p, want) => {
-    vi.stubEnv('LUMINA_HOME_SERVER', 'yes'); vi.stubEnv('VERCEL', '');
+    ['the right word, clearly', 'cat', .85, { accepted: true, reading: 'correct' }],
+    ['the right word, unsure', 'cat', .65, { accepted: false, reading: 'correct' }],
+    ['a neighbour word', 'hat', .55, { accepted: true, reading: 'first_sound_changed' }],
+    ['a neighbour word, unsure', 'hat', .4, { accepted: false }],
+    ['a pick that is not on the list', 'dog', .9, { accepted: false, heard: 'said_something_else' }],
+  ])('%s', async (_n, pick, p, want) => {
     answerWith(picks(pick, p));
-    expect(await withDataScope('learner', () => observeSpokenHear(letterItem('n')))).toMatchObject(want);
+    expect(await observe({ answers: ['cat'] })).toMatchObject(want);
+    expect(Object.keys(sent[0].body.tools[0].function.parameters.properties)).toEqual(['pick1', 'p1', 'pick2', 'p2']);
   });
 });
 

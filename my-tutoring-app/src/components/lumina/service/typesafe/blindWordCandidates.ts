@@ -18,8 +18,6 @@ export interface BlindCandidate {
   says: string;
   /** What code reads that choice as: `correct`, a miss id, or `other`. */
   reading: string;
-  /** The same option in a few words. A list that has these is short enough for `hearPick` to ask OpenAI as one line each. */
-  brief?: string;
 }
 
 const POSITION_IDS = ['first_sound_changed', 'middle_sound_changed', 'last_sound_changed'];
@@ -59,35 +57,6 @@ export type LetterAsk = 'sound' | 'name';
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
 /** Held consonants: a vowel after one is `added_vowel`. */
 const HELD = new Set(['s', 'n', 'm', 'f', 'l', 'r', 'v', 'z']);
-/** A sound named by a word it is in: "ih" and "eh" read alike on paper. Held sounds are written held. */
-const SOUND_IN: Readonly<Record<string, string>> = { a: 'a in apple', b: 'b in ball', d: 'd in dog', e: 'e in egg', g: 'g in go', h: 'h in hat, a breath',
-  i: 'i in igloo', j: 'j in jam', k: 'k in cat', o: 'o in octopus', p: 'p in pig', q: 'kw in queen', t: 't in top', u: 'u in up', w: 'w in wet', x: 'ks in fox', y: 'y in yes' };
-const soundBrief = (l: string) => SOUND_IN[l] ?? `"${childSound(l)}"`;
-
-/**
- * The letter options as one short text. Every held sound gets its "with a vowel" line, not only the item's own as in the
- * candidate list: one such line would tell the model which letter is on the screen.
- */
-export function letterOptionsText(candidates: readonly BlindCandidate[]): string {
-  const line = (c: BlindCandidate) => `${c.key}: ${c.brief ?? c.says}`;
-  const of = (test: RegExp) => candidates.filter(c => test.test(c.key));
-  const vowel = Array.from(HELD).map(l => `sound_${l}_with_vowel "${l}uh"`).join(', ');
-  return ['One letter sound alone, held or a short burst:', ...of(/^sound_[a-z]$/).map(line),
-    `A held sound with a vowel after it: ${vowel}`,
-    `A letter name: ${of(/^name_[a-z]$/).map(c => `${c.key} "${c.brief}"`).join(', ')}`,
-    'Anything else:', ...candidates.filter(c => !/^(name_[a-z]|sound_[a-z](_with_vowel)?)$/.test(c.key)).map(line)].join('\n');
-}
-const HELD_WITH_VOWEL = /^sound_([a-z])_with_vowel$/;
-/** Another letter's "with a vowel" line, which `letterOptionsText` lists and the candidate list does not. */
-export const otherHeldWithVowel = (key: string) => HELD.has(HELD_WITH_VOWEL.exec(key)?.[1] ?? '');
-
-/**
- * Sounds the hearing models take for one another in a clip that said the right one (n heard as m, and a
- * quiet f as s or h; synthetic clips, 2026-12-22). When the item asks for one and the clip is heard as the other, the pick settles nothing: naming it as a
- * miss would correct a child who was right.
- */
-const ALIKE = [['sound_m', 'sound_n'], ['sound_f', 'sound_h'], ['sound_f', 'sound_s']];
-export const heardAlike = (a: string, b: string) => a !== b && ALIKE.some(pair => pair.includes(a) && pair.includes(b));
 /** Letters whose sound alone is another letter's (c says k): one sound option each. */
 const SAME_SOUND: Readonly<Record<string, string>> = { c: 'k' };
 const soundKey = (l: string) => `sound_${SAME_SOUND[l] ?? l}`;
@@ -105,10 +74,10 @@ export function blindLetterCandidates(letter: string, ask: LetterAsk): BlindCand
     const key = soundKey(x);
     if (!sounds.has(key)) {
       sounds.add(key);
-      out.push({ key, says: `The speaker says a single letter SOUND, "${childSound(x)}", not a letter name or a word.`, brief: soundBrief(SAME_SOUND[x] ?? x),
+      out.push({ key, says: `The speaker says a single letter SOUND, "${childSound(x)}", not a letter name or a word.`,
         reading: key === soundKey(l) ? (ask === 'sound' ? 'correct' : 'said_the_sound') : 'other_sound' });
     }
-    out.push({ key: `name_${x}`, says: `The speaker says the letter NAME "${LETTER_NAME[x]}" (the letter ${x.toUpperCase()}).`, brief: LETTER_NAME[x],
+    out.push({ key: `name_${x}`, says: `The speaker says the letter NAME "${LETTER_NAME[x]}" (the letter ${x.toUpperCase()}).`,
       reading: x === l ? (ask === 'name' ? 'correct' : 'letter_name') : 'other_name' });
   }
   if (HELD.has(l)) out.push({ key: `sound_${l}_with_vowel`, reading: 'added_vowel',
@@ -156,7 +125,7 @@ const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').r
  * name, one word among its misreads and every CVC word one sound away; any other answer among the misses' examples
  * and the menu. Null when the options are too few to hear blind (`MIN_WRONG_OPTIONS`). Same input on client and server.
  */
-export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { candidates: BlindCandidate[]; setting: string } | null {
+export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { candidates: BlindCandidate[]; setting: string; /** The answer is one letter's sound or name. */ letter: boolean } | null {
   const first = key.answers[0]?.trim().toLowerCase() ?? '';
   const letter = key.letterName ? undefined : key.letterSound ?? LETTER_OF_SOUND.get(first);
   const base = key.letterName ? blindLetterCandidates(key.letterName, 'name')
@@ -190,5 +159,5 @@ export function hearCandidates(key: HearKey, misses: readonly KnownMiss[]): { ca
   if (Array.from(out.values()).filter(c => c.reading !== 'correct').length < MIN_WRONG_OPTIONS) return null;
   out.set('said_something_else', { key: 'said_something_else', reading: 'other',
     says: 'The speaker says something different from every option listed, several things, or nothing that can be heard.' });
-  return { candidates: Array.from(out.values()).sort((a, b) => a.key.localeCompare(b.key)), setting };
+  return { candidates: Array.from(out.values()).sort((a, b) => a.key.localeCompare(b.key)), setting, letter: !!(letter || key.letterName) };
 }
