@@ -1,0 +1,859 @@
+{
+ "id": "find-behind-digger",
+ "title": "Hiding Behind the Digger",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "another side shows what was hidden",
+  "summary": "Look at a solid thing from another side: the child turns a 3D digger to find which animal was hidden behind it, and tells it from the animals that were in view (front, back, behind, points of view)."
+ },
+ "request": {
+  "topic": "Hide and seek behind a real digger: look from another side",
+  "grade": "preschool (age 4)",
+  "objective": "Turn a solid thing to see its other side, and find what could not be seen from the first side."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Preschool. A digger in 3D with one or more small animals around it. The child turns it with a finger (or the two\n  // round arrows) to see what was behind it, and taps the animal that was hiding. Tapping again takes the pick back.\n  // params.friends: { slot: animal }, who stands where. params.hiding: the slots that cannot be seen at the start.\n  // params.start: how far from its front the digger is turned at the start, in degrees.\n  const friends = params.friends || { far: 'frog' }, hiding = params.hiding || ['far'], start = params.start == null ? -90 : Number(params.start);\n  const [picked, setPicked] = useState([]);\n  const [inView, setInView] = useState([]);\n  const [view, setView] = useState({ yaw: start, pitch: 14 });\n  const [turnTo, setTurnTo] = useState(null);\n  const [turned, setTurned] = useState(false);\n  const names = (slots) => slots.map(s => friends[s]).filter(Boolean).sort();\n\n  useEffect(() => {\n    lumina.goal(picked.length === hiding.length && hiding.every(s => picked.includes(s)));\n    lumina.scene({ animalsInViewNow: names(inView), animalsTheChildPicked: names(picked), howManyWereHidingAtTheStart: hiding.length, childHasTurnedTheDigger: turned ? 'yes' : 'no' });\n  }, [picked, inView, turned]);\n\n  const tap = (slot) => {\n    if (!slot || slot === 'thing') return;\n    playSound('pop');\n    setPicked(p => p.includes(slot) ? p.filter(s => s !== slot) : hiding.length === 1 ? [slot] : [...p, slot]);\n  };\n  const seen = (v) => {\n    if (Math.abs(v.yaw - start) > 8) setTurned(true);\n    setView(k => (Math.abs(k.yaw - v.yaw) + Math.abs(k.pitch - v.pitch) > 0.5 ? { yaw: v.yaw, pitch: v.pitch } : k));\n  };\n  const turn = (by) => setTurnTo({ yaw: view.yaw + by, pitch: 14 });\n  const horizon = 47 - (view.pitch - 14) * 0.9; // the ground tips with the digger\n\n  const arrow = (id, by, side) => (\n    <button id={id} aria-label={by > 0 ? 'Turn it one way' : 'Turn it the other way'} onClick={() => turn(by)}\n      style={{ position: 'absolute', top: 16, [side]: 16, width: 80, height: 80, borderRadius: 40, border: '3px solid #e0f2fe', background: '#0f3a5f', cursor: 'pointer', padding: 0 }}>\n      <svg viewBox=\"0 0 80 80\" width=\"74\" height=\"74\" style={{ display: 'block', transform: side === 'left' ? 'scaleX(-1)' : 'none' }}>\n        <path d=\"M 16 32 C 18 58, 46 62, 58 42\" fill=\"none\" stroke=\"#e0f2fe\" strokeWidth=\"8\" strokeLinecap=\"round\" /><path d=\"M 44 38 L 64 28 L 64 51 Z\" fill=\"#e0f2fe\" stroke=\"#e0f2fe\" strokeWidth=\"4\" strokeLinejoin=\"round\" />\n        {!turned && <circle cx=\"40\" cy=\"40\" r=\"36\" fill=\"none\" stroke=\"#67e8f9\" strokeWidth=\"4\"><animate attributeName=\"opacity\" values=\"0;1;0\" dur=\"1.8s\" repeatCount=\"indefinite\" /></circle>}\n      </svg>\n    </button>\n  );\n\n  return (\n    <Panel>\n      <div style={{ position: 'relative', height: 470, borderRadius: 16, overflow: 'hidden', userSelect: 'none', WebkitUserSelect: 'none', background: `linear-gradient(#5aa9dc 0, #b9e0f4 ${horizon}%, #c9a878 ${horizon}%, #a98351 100%)` }}>\n        <Spin id=\"digger\" thing=\"excavator\" riders={friends} marks={picked} yaw={start} pitch={14} low={5} high={38} zoom={1.22} turnTo={turnTo}\n          onTurn={seen} onTap={tap} onRest={setInView} label=\"A digger to turn\" style={{ height: 470, aspectRatio: 'auto', overflow: 'visible' }} />\n        {arrow('turn-left', -60, 'left')}\n        {arrow('turn-right', 60, 'right')}\n      </div>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "friends": {
+     "far": "frog"
+    },
+    "hiding": [
+     "far"
+    ],
+    "start": -90
+   },
+   "ask": "Frog is hiding behind the digger. Turn the digger and tap Frog.",
+   "goal": "The frog that was behind the digger is picked.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#digger",
+     "dx": 300,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 2500
+    },
+    {
+     "do": "click",
+     "target": "#digger-far",
+     "shot": "found"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#digger"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "scene": {
+    "animalsInViewNow": [],
+    "animalsTheChildPicked": [],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "proofScene": {
+    "animalsInViewNow": [
+     "frog"
+    ],
+    "animalsTheChildPicked": [
+     "frog"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "yes"
+   },
+   "missScene": {
+    "animalsInViewNow": [],
+    "animalsTheChildPicked": [],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.15,
+    "reasons": [
+     "2 actions to build the answer +0.15"
+    ]
+   }
+  },
+  {
+   "params": {
+    "friends": {
+     "near": "penguin",
+     "far": "rabbit"
+    },
+    "hiding": [
+     "far"
+    ],
+    "start": -90
+   },
+   "ask": "Penguin is here. Who is hiding? Turn the digger and tap them.",
+   "goal": "The rabbit, which could not be seen at first, is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900,
+     "shot": "turned"
+    },
+    {
+     "do": "click",
+     "target": "#digger-far"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#digger-near"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "animalsInViewNow": [
+     "penguin"
+    ],
+    "animalsTheChildPicked": [],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "proofScene": {
+    "animalsInViewNow": [
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [
+     "rabbit"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "yes"
+   },
+   "missScene": {
+    "animalsInViewNow": [
+     "penguin"
+    ],
+    "animalsTheChildPicked": [
+     "penguin"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "demand": {
+    "support": "shown",
+    "case": "tempting"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 1.45,
+    "reasons": [
+     "a neighbouring rule fits the screen +1",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child does not turn the digger, or turns it back too soon.",
+     "says": "I turned it a little. Look, someone is peeking out!",
+     "params": {
+      "friends": {
+       "near": "penguin",
+       "far": "rabbit"
+      },
+      "hiding": [
+       "far"
+      ],
+      "start": -50
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#turn-right"
+      },
+      {
+       "do": "wait",
+       "ms": 1900
+      },
+      {
+       "do": "click",
+       "target": "#turn-right"
+      },
+      {
+       "do": "wait",
+       "ms": 1900
+      },
+      {
+       "do": "click",
+       "target": "#turn-right"
+      },
+      {
+       "do": "wait",
+       "ms": 1900,
+       "shot": "turned"
+      },
+      {
+       "do": "click",
+       "target": "#digger-far"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "wait",
+       "ms": 400
+      },
+      {
+       "do": "click",
+       "target": "#digger-near"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "animalsInViewNow": [
+       "penguin"
+      ],
+      "animalsTheChildPicked": [],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "no"
+     },
+     "proofScene": {
+      "animalsInViewNow": [
+       "rabbit"
+      ],
+      "animalsTheChildPicked": [
+       "rabbit"
+      ],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "yes"
+     },
+     "missScene": {
+      "animalsInViewNow": [
+       "penguin"
+      ],
+      "animalsTheChildPicked": [
+       "penguin"
+      ],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "no"
+     },
+     "difficulty": {
+      "band": "easy",
+      "score": 1.45,
+      "reasons": [
+       "a neighbouring rule fits the screen +1",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": {
+     "near": "penguin",
+     "far": "frog",
+     "top": "rabbit"
+    },
+    "hiding": [
+     "near"
+    ],
+    "start": 90
+   },
+   "ask": "Two friends are here. One is hiding. Turn the digger and tap that one.",
+   "goal": "The penguin, which could not be seen at first, is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-left"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-left"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-left"
+    },
+    {
+     "do": "wait",
+     "ms": 1900,
+     "shot": "turned"
+    },
+    {
+     "do": "click",
+     "target": "#digger-near"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#digger-top"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "animalsInViewNow": [
+     "frog",
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "proofScene": {
+    "animalsInViewNow": [
+     "penguin",
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [
+     "penguin"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "yes"
+   },
+   "missScene": {
+    "animalsInViewNow": [
+     "frog",
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [
+     "rabbit"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.65,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "4 actions to build the answer +0.45"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child does not turn the digger, or turns it back too soon.",
+     "says": "I turned it a little. Look, someone is peeking out!",
+     "params": {
+      "friends": {
+       "near": "penguin",
+       "far": "frog",
+       "top": "rabbit"
+      },
+      "hiding": [
+       "near"
+      ],
+      "start": 140
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#turn-left"
+      },
+      {
+       "do": "wait",
+       "ms": 1900
+      },
+      {
+       "do": "click",
+       "target": "#turn-left"
+      },
+      {
+       "do": "wait",
+       "ms": 1900
+      },
+      {
+       "do": "click",
+       "target": "#turn-left"
+      },
+      {
+       "do": "wait",
+       "ms": 1900,
+       "shot": "turned"
+      },
+      {
+       "do": "click",
+       "target": "#digger-near"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "wait",
+       "ms": 400
+      },
+      {
+       "do": "click",
+       "target": "#digger-top"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "animalsInViewNow": [
+       "frog",
+       "rabbit"
+      ],
+      "animalsTheChildPicked": [],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "no"
+     },
+     "proofScene": {
+      "animalsInViewNow": [
+       "frog",
+       "penguin",
+       "rabbit"
+      ],
+      "animalsTheChildPicked": [
+       "penguin"
+      ],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "yes"
+     },
+     "missScene": {
+      "animalsInViewNow": [
+       "frog",
+       "rabbit"
+      ],
+      "animalsTheChildPicked": [
+       "rabbit"
+      ],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "no"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.65,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6",
+       "4 actions to build the answer +0.45"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": {
+     "back": "rabbit",
+     "near": "frog",
+     "far": "penguin"
+    },
+    "hiding": [
+     "back"
+    ],
+    "start": 0
+   },
+   "ask": "Now look from the front. Who is hiding at the back? Turn and tap.",
+   "goal": "The rabbit at the back of the digger is picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900,
+     "shot": "turned"
+    },
+    {
+     "do": "click",
+     "target": "#digger-back"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 400
+    },
+    {
+     "do": "click",
+     "target": "#digger-near"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "animalsInViewNow": [
+     "frog",
+     "penguin"
+    ],
+    "animalsTheChildPicked": [],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "proofScene": {
+    "animalsInViewNow": [
+     "penguin",
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [
+     "rabbit"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "yes"
+   },
+   "missScene": {
+    "animalsInViewNow": [
+     "frog",
+     "penguin"
+    ],
+    "animalsTheChildPicked": [
+     "frog"
+    ],
+    "howManyWereHidingAtTheStart": 1,
+    "childHasTurnedTheDigger": "no"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.5,
+    "reasons": [
+     "part of the structure is drawn +0.6",
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   },
+   "levers": [
+    {
+     "kind": "help",
+     "when": "The child does not turn the digger, or turns it back too soon.",
+     "says": "I turned it a little. Look, someone is peeking out!",
+     "params": {
+      "friends": {
+       "back": "rabbit",
+       "near": "frog",
+       "far": "penguin"
+      },
+      "hiding": [
+       "back"
+      ],
+      "start": 28
+     },
+     "proof": [
+      {
+       "do": "click",
+       "target": "#turn-right"
+      },
+      {
+       "do": "wait",
+       "ms": 1900
+      },
+      {
+       "do": "click",
+       "target": "#turn-right"
+      },
+      {
+       "do": "wait",
+       "ms": 1900,
+       "shot": "turned"
+      },
+      {
+       "do": "click",
+       "target": "#digger-back"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "miss": [
+      {
+       "do": "wait",
+       "ms": 400
+      },
+      {
+       "do": "click",
+       "target": "#digger-near"
+      },
+      {
+       "do": "wait",
+       "ms": 500
+      }
+     ],
+     "scene": {
+      "animalsInViewNow": [
+       "frog",
+       "penguin"
+      ],
+      "animalsTheChildPicked": [],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "no"
+     },
+     "proofScene": {
+      "animalsInViewNow": [
+       "frog",
+       "penguin",
+       "rabbit"
+      ],
+      "animalsTheChildPicked": [
+       "rabbit"
+      ],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "yes"
+     },
+     "missScene": {
+      "animalsInViewNow": [
+       "frog",
+       "penguin"
+      ],
+      "animalsTheChildPicked": [
+       "frog"
+      ],
+      "howManyWereHidingAtTheStart": 1,
+      "childHasTurnedTheDigger": "no"
+     },
+     "difficulty": {
+      "band": "medium",
+      "score": 1.5,
+      "reasons": [
+       "part of the structure is drawn +0.6",
+       "the case looks different from the taught one +0.6",
+       "3 actions to build the answer +0.3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "params": {
+    "friends": {
+     "far": "frog",
+     "far-end": "rabbit",
+     "near": "penguin"
+    },
+    "hiding": [
+     "far",
+     "far-end"
+    ],
+    "start": -90
+   },
+   "ask": "Two friends are hiding this time. Turn the digger and tap them both.",
+   "goal": "The frog and the rabbit, both behind the digger at first, are picked.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900,
+     "shot": "turned"
+    },
+    {
+     "do": "click",
+     "target": "#digger-far"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#digger-far-end"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#turn-right"
+    },
+    {
+     "do": "wait",
+     "ms": 1900
+    },
+    {
+     "do": "click",
+     "target": "#digger-far"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "animalsInViewNow": [
+     "penguin"
+    ],
+    "animalsTheChildPicked": [],
+    "howManyWereHidingAtTheStart": 2,
+    "childHasTurnedTheDigger": "no"
+   },
+   "proofScene": {
+    "animalsInViewNow": [
+     "frog",
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [
+     "frog",
+     "rabbit"
+    ],
+    "howManyWereHidingAtTheStart": 2,
+    "childHasTurnedTheDigger": "yes"
+   },
+   "missScene": {
+    "animalsInViewNow": [
+     "frog",
+     "rabbit"
+    ],
+    "animalsTheChildPicked": [
+     "frog"
+    ],
+    "howManyWereHidingAtTheStart": 2,
+    "childHasTurnedTheDigger": "yes"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 2.4,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6",
+     "5 actions to build the answer +0.6"
+    ]
+   }
+  }
+ ]
+}
