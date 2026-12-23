@@ -29,7 +29,7 @@ const speak = word => ({ say: `../backend/tests/tutor_live/clips/child-${word}.w
 const STUCK = ['stuck', speak('stuck')];
 /** Each mode: the saved content it plays, and the child's steps on its first problem. A tap is the start of a button's words or label. */
 const BOSS_MODES = {
-  'say-it': { payload: 'di-dice-roll.count_pips', // three dots
+  'say-it': { payload: 'di-dice-roll.count_pips', first: 'Roll the die', // three dots
     steps: [['wrong', speak('five')], STUCK, ['right', speak('three')]] },
   'say-or-show': { payload: 'wonder-walk.how-many-respond', // four pigs
     steps: [['wrong', speak('five')], STUCK, ['right', speak('four')]] },
@@ -150,6 +150,12 @@ const playBoss = async () => {
   await page.waitForTimeout(1000);
   await shot('1-opening');
   if (signIn && !tutor.audioChunks) return;
+  if (BOSS_MODES[boss].first) { // nothing can be answered before this tap
+    say('the child taps', BOSS_MODES[boss].first);
+    await page.getByRole('button', { name: BOSS_MODES[boss].first }).click({ timeout: 15000 });
+    await page.waitForTimeout(2500);
+    if (Date.now() < tutor.playsUntil) await spoken(Date.now() - 3000, 20);
+  }
   for (const [index, [label, step]] of BOSS_MODES[boss].steps.entries()) {
     if (step.say) {
       say(`--- ${label}: the child says "${step.words}"`);
