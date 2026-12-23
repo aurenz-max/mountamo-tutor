@@ -546,11 +546,11 @@ const ACTIVITY_PICTURES: readonly [RegExp, string][] = [
   [/\bpaint(?:ing)?\b/i, "🎨"], [/\bjuice\b/i, "🧃"], [/\bdrink\b.*\bmilk\b/i, "🥛"],
 ];
 /** Pictures of the sky. On the card of a part-of-the-day question one of these would be the answer. */
-const SKY_PICTURES = /[🌅🌄🌇🌆🌃🌙🌛🌜🌝🌞🌚🌠🌌☀🌑🌕]/u;
+const SKY_PICTURES = Array.from("🌅🌄🌇🌆🌃🌙🌛🌜🌝🌞🌚🌠🌌☀🌑🌕");
 /** The card's picture for a part-of-the-day question: never a sky. */
 export const activityPictureNoSky = (label: string, emoji: unknown): string => {
   const picture = activityPicture(label, emoji);
-  return !SKY_PICTURES.test(picture) ? picture : /\bwake\b|\bget up\b/i.test(label) ? "⏰" : "🧒";
+  return !SKY_PICTURES.some((sky) => picture.includes(sky)) ? picture : /\bwake\b|\bget up\b/i.test(label) ? "⏰" : "🧒";
 };
 /** The card's picture: code's own for an activity in the table, else the model's. */
 export const activityPicture = (label: string, emoji: unknown): string =>
