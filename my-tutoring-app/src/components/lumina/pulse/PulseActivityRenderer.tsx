@@ -189,8 +189,8 @@ function reducer(state: RendererState, action: RendererAction): RendererState {
       return { ...state, phase: 'error', error: action.error };
 
     case 'ADVANCE': {
-      // Items are already hydrated — just move the pointer
-      const items = [...state.items];
+      // Items are already hydrated — just move the pointer. An item gone past with no score is not completed.
+      const items = state.items.map(item => (item.status === 'active' ? { ...item, status: 'pending' as ItemStatus } : item));
       items[action.nextIndex] = { ...items[action.nextIndex], status: 'active' };
       return { ...state, phase: 'practicing', currentIndex: action.nextIndex, items, pendingEval: null };
     }

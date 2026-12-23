@@ -217,11 +217,14 @@ it.each([false, true])('runs a touch activity with the tutor refused, checked by
 
 it('lets a child go past a spoken activity with the tutor refused, and records nothing', async () => {
   seam.ai.isConnected = false; setHelpOff({ tutor: true });
-  await mount();
+  const { view } = await mount();
   expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
   await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   await act(async () => { await vi.advanceTimersByTimeAsync(100); });
   expect(seam.host.runtime.getSnapshot().instanceId).toBe('shape');
   expect(seam.submit).not.toHaveBeenCalled();
+  expect(seam.evaluations.submittedResults).toHaveLength(0);
+  // Its progress dot does not turn green.
+  expect(view.container.querySelectorAll('[class*="bg-emerald-400/90"]')).toHaveLength(0);
 });

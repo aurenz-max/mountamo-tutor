@@ -172,7 +172,8 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
             className={
               i === activeIndex
                 ? 'w-3.5 h-3.5 rounded-full bg-amber-300 ring-4 ring-amber-300/25 transition-all duration-500'
-                : i < activeIndex || sectionDone(s)
+                // Green means finished: a section gone past with no answer checked stays grey.
+                : sectionDone(s) || (i < activeIndex && !getPrimitive(s.componentId)?.supportsEvaluation)
                   ? 'w-2.5 h-2.5 rounded-full bg-emerald-400/90 transition-all duration-500'
                   : 'w-2.5 h-2.5 rounded-full bg-slate-600/60 transition-all duration-500'
             }
