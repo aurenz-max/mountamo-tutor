@@ -1,0 +1,24 @@
+{
+ "id": "ice",
+ "words": [
+  "ice",
+  "ice cube"
+ ],
+ "emoji": [
+  "🧊"
+ ],
+ "kind": "object",
+ "subject": "three clear cubes of ice",
+ "about": "Frozen water. It melts when it gets warm.",
+ "shows": [
+  "cold and hot",
+  "water",
+  "cube",
+  "letter I"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is frozen water that melts in the sun",
+  "stand_in": "🧊"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "coat",
+ "words": [
+  "coat"
+ ],
+ "emoji": [
+  "🧥"
+ ],
+ "kind": "clothes",
+ "subject": "a blue winter coat with four buttons",
+ "about": "You wear it over your clothes to keep warm.",
+ "shows": [
+  "clothes",
+  "winter",
+  "weather",
+  "letter C",
+  "rhymes with boat"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you button it up when it is cold outside",
+  "stand_in": "🧥"
+ }
+}

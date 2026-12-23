@@ -1,0 +1,25 @@
+{
+ "id": "boot",
+ "words": [
+  "boot",
+  "rain boot"
+ ],
+ "emoji": [
+  "🥾"
+ ],
+ "kind": "clothes",
+ "subject": "one yellow rubber rain boot",
+ "about": "A tall shoe that keeps your foot dry.",
+ "shows": [
+  "clothes",
+  "rain",
+  "weather",
+  "letter B",
+  "rhymes with suit"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear it to jump in puddles",
+  "stand_in": "🥾"
+ }
+}

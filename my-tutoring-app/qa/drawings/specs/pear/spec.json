@@ -1,0 +1,24 @@
+{
+ "id": "pear",
+ "words": [
+  "pear"
+ ],
+ "emoji": [
+  "🍐"
+ ],
+ "kind": "food",
+ "subject": "one green pear with a leaf",
+ "about": "A sweet fruit, narrow at the top and round at the bottom.",
+ "shows": [
+  "fruit",
+  "food",
+  "green",
+  "letter P",
+  "rhymes with bear"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a green fruit that is fat at the bottom",
+  "stand_in": "🍐"
+ }
+}
