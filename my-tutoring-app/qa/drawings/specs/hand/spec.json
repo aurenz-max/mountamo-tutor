@@ -1,0 +1,24 @@
+{
+ "id": "hand",
+ "words": [
+  "hand"
+ ],
+ "emoji": [
+  "✋",
+  "🖐️"
+ ],
+ "kind": "object",
+ "subject": "an open hand with its palm showing",
+ "about": "You have two of them, with five fingers each.",
+ "shows": [
+  "body",
+  "letter H",
+  "short a",
+  "rhymes with sand"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you use it to hold and pick up things",
+  "stand_in": "✋"
+ }
+}
