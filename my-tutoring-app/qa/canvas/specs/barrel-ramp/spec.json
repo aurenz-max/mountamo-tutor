@@ -22,7 +22,8 @@
   "polish": [
     "Written by Claude Code from hopper entry barrel-ramp (12-08). Push strength is a drawn arrow (long or short) and the barrel is tagged HEAVY; no numbers. Roll animates the barrel reaching the bed or rolling back from part way, but the goal is the ramp's steepness against what the push allows, so Check needs no Roll. The hopper's two-ramp problem became the heavy barrel, and its 'pick the lower truck' became a truck bed that lowers.",
     "Sweep 12-08: worker figure mirrored to face the barrel; problem 4 proof checks the build without Roll (age-moves counted the optional test as a third kind of move).",
-    "Blind round 1 (12-08): the barrel waits on the plank above its foot and the worker stands behind it on the plank or the ground, so a failed roll no longer drops the worker below the ground and nothing overlaps the wall; on the bed the worker stands behind the barrel; the push arrow rides above the barrel; the bed's lower/raise control is a 44px round button; problem 1 starts at run 40."
+    "Blind round 1 (12-08): the barrel waits on the plank above its foot and the worker stands behind it on the plank or the ground, so a failed roll no longer drops the worker below the ground and nothing overlaps the wall; on the bed the worker stands behind the barrel; the push arrow rides above the barrel; the bed's lower/raise control is a 44px round button; problem 1 starts at run 40.",
+    "12-24: a real truck, a timber plank, a hooped barrel and a drawn worker, in a yard at night. Only the drawing changed."
   ],
   "problems": [
     {

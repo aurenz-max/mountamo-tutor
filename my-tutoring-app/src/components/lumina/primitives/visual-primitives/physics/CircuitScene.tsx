@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { nightBackground } from '../../../things/nightSky3d';
 import { buildWorkbench, CIRCUIT_VIEW, type CircuitSceneState, type CircuitTarget, type CircuitWorld, type PoleBench, type DistBench } from './circuit3d';
 import type { ElectroBench } from './electro3d';
 import type { BulbColor, Clip, Wire } from './circuitModel';
@@ -69,8 +70,9 @@ const World: React.FC<Omit<CircuitSceneProps, 'className'>> = props => {
 
   useEffect(() => () => world.dispose(), [world]);
   useEffect(() => {
-    scene.background = new THREE.Color(0x1e2a3a);
-    return () => { scene.background = null; };
+    const night = nightBackground();
+    scene.background = night;
+    return () => { scene.background = null; night.dispose(); };
   }, [scene]);
 
   useFrame((_, dt) => {

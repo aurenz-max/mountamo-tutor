@@ -132,23 +132,28 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Wind Tunnel" caption={'Drag the back edge to tilt the wing, the dot on top to curve it' + (fanLocked ? '.' : ', and the lever to set the fan.') + (tests !== 0 ? ' Tap Wind.' : '')}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x="120" y="96" width="550" height="360" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
+        <rect x="120" y="96" width="550" height="360" rx="16" fill="#0d1730" stroke="#a5c4e8" strokeWidth="2.5" /><path d="M 210 98 V 454 M 580 98 V 454" stroke="#a5c4e8" strokeOpacity="0.16" strokeWidth="5" />{[96, 456].map(y => <g key={y}><rect x="120" y={y - 6} width="550" height="12" rx="4" fill={Art.fill.metal} stroke="#dbe5f5" strokeWidth="1" />{[150, 270, 450, 570, 645].map(x => <circle key={x} cx={x} cy={y} r="2.4" fill="#334155" />)}</g>)}
         {[0, 1, 2, 3, 4, 5, 6].map(stream)}
 
-        <line x1={CX} y1="110" x2={CX} y2="440" stroke="#475569" strokeWidth="6" />
-        <rect x={CX - 40} y={CY + 96} width="80" height="12" rx="4" fill="#64748b" />
+        <line x1={CX} y1="110" x2={CX} y2="440" stroke="#8ea3c7" strokeWidth="8" /><line x1={CX} y1="110" x2={CX} y2="440" stroke="#3b4a66" strokeWidth="5" />
+        <rect x={CX - 40} y={CY + 96} width="80" height="12" rx="4" fill={Art.fill.metal} stroke="#dbe5f5" strokeWidth="1.2" />
         <line x1={CX} y1={CY + lift0} x2={CX} y2={basketY} stroke="#94a3b8" strokeWidth="2" />
-        <path d={'M ' + (CX - 46) + ' ' + basketY + ' L ' + (CX + 46) + ' ' + basketY + ' L ' + (CX + 36) + ' ' + (basketY + 34) + ' L ' + (CX - 36) + ' ' + (basketY + 34) + ' Z'} fill="#92400e" stroke="#78350f" strokeWidth="2" />
+        <path d={'M ' + (CX - 46) + ' ' + basketY + ' L ' + (CX + 46) + ' ' + basketY + ' L ' + (CX + 36) + ' ' + (basketY + 34) + ' L ' + (CX - 36) + ' ' + (basketY + 34) + ' Z'} fill="#5b3212" stroke="#f0b574" strokeWidth="2" /><path d={'M ' + (CX - 41) + ' ' + (basketY + 17) + ' H ' + (CX + 41) + ' M ' + (CX - 38) + ' ' + (basketY + 27) + ' H ' + (CX + 38)} stroke="#c98d5c" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="7 4" />
         {Array.from({ length: blocks }, (_, k) => (
-          <rect key={k} x={CX - 40 + (k % 8) * 10} y={basketY + 4 + Math.floor(k / 8) * 12} width="9" height="10" fill="#94a3b8" stroke="#475569" strokeWidth="1" />
+          <rect key={k} x={CX - 40 + (k % 8) * 10} y={basketY + 4 + Math.floor(k / 8) * 12} width="9" height="10" rx="1" fill="#aab7cd" stroke="#1e293b" strokeWidth="1.2" />
         ))}
 
-        <path d={wingPath()} fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
+        <path d={wingPath()} fill="#9fb0ca" stroke="#f1f5f9" strokeWidth="2" strokeLinejoin="round" /><path d={wingPath()} fill={Art.fill.shade} opacity="0.8" />{[-60, -10, 45].map(x => { const p = toScreen(x, 3 + curve * 4); return <circle key={x} cx={p.x} cy={p.y} r="1.8" fill="#475569" />; })}
         {swirls}
 
         <rect x={FAN_X - 44} y="110" width="88" height="330" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <text x={FAN_X} y="140" fontSize="34" textAnchor="middle">🌀</text>
+        <g transform={`translate(${FAN_X} 134)`}>
+          <circle r="22" fill="#0f1b33" stroke="#cbd5e1" strokeWidth="2.4" />
+          {[0, 90, 180, 270].map(a => <path key={a} d="M 0 0 C -9 -5 -8 -18 1 -19 C 7 -18 6 -8 0 0 Z" fill="#2784b8" stroke="#a5e3ff" strokeWidth="1.1" transform={`rotate(${a + (run ? phase * 24 : 0)})`} />)}
+          <circle r="13" fill="none" stroke="#e2e8f0" strokeOpacity="0.3" /><circle r="4" fill={Art.fill.metal} stroke="#f1f5f9" />
+        </g>
         <line x1={FAN_X} y1={fanY(4)} x2={FAN_X} y2={fanY(1)} stroke="#475569" strokeWidth="6" strokeLinecap="round" />
         {[1, 2, 3, 4].map((v) => (
           <text key={v} x={FAN_X + 30} y={fanY(v) + 5} fill="#94a3b8" fontSize="14" textAnchor="middle">{v}</text>

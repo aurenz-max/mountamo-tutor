@@ -50,16 +50,16 @@ function Display({ params, lumina }) {
   };
 
   const OFF = { above: [0, -48], below: [0, 48], beside: [52, 0] };
-  const em = (x, y, pic, size, key) => <text key={key} x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={size} style={{ pointerEvents: 'none' }}>{pic}</text>;
+  const em = (x, y, pic, size, key) => <Drawn key={key} x={x} y={y + 2} lift textAnchor="middle" dominantBaseline="middle" fontSize={size} style={{ pointerEvents: 'none' }}>{pic}</Drawn>;
   const rowPic = (row, r) => {
     const mb = cardBox(r, 0), mc = centre(r, 0), off = OFF[row.model.rel] || OFF.above;
     return <g key={r}>
       <rect x={mb.x} y={mb.y} width={CW} height={CH} rx="14" fill="#334155" stroke="#e2e8f0" strokeWidth="3" />
-      {em(mc.x, mc.y, row.model.big, 52, 'mb')}{em(mc.x + off[0], mc.y + off[1], row.model.small, 36, 'ms')}
-      <text x={mb.x + CW / 2} y={mb.y + CH + 34} textAnchor="middle" fontSize="16" fill="#e2e8f0">like this  👉</text>
+      {em(mc.x, mc.y, row.model.big, 54, 'mb')}{em(mc.x + off[0], mc.y + off[1], row.model.small, 37, 'ms')}
+      <text x={mb.x + CW / 2} y={mb.y + CH + 34} textAnchor="middle" fontSize="16" fill="#e2e8f0">like this</text><path d={`M ${mb.x + CW / 2 + 42} ${mb.y + CH + 29} h 20 m -7 -7 l 7 7 l -7 7`} fill="none" stroke="#e2e8f0" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       {row.pairs.map((p, k) => { const b = cardBox(r, k + 1), c = centre(r, k + 1); return <g key={p.id}>
         <rect id={'card-' + p.id} x={b.x} y={b.y} width={CW} height={CH} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
-        <g id={'big-' + p.id}>{em(c.x, c.y, p.big, Number(p.bigSize) || 52, 'b')}</g>
+        <g id={'big-' + p.id}>{em(c.x, c.y, p.big, (Number(p.bigSize) || 52) * 1.04, 'b')}</g>
         {[['above', 0, -50], ['below', 0, 50], ['left', -54, 0], ['right', 54, 0]].map(q => <circle key={q[0]} id={'place-' + p.id + '-' + q[0]} cx={c.x + q[1]} cy={c.y + q[2]} r="6" fill="transparent" style={{ pointerEvents: 'none' }} />)}
         <rect x={b.x + 30} y={b.y + CH + 6} width={CW - 60} height={TRAY - 8} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
       </g>; })}
@@ -70,7 +70,7 @@ function Display({ params, lumina }) {
     return <g key={p.id} id={'small-' + p.id} transform={`translate(${pos.x}, ${pos.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(p.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <circle r="24" fill="#334155" fillOpacity={at[p.id] && !held ? 0 : 1} stroke="#64748b" strokeWidth={at[p.id] && !held ? 0 : 2} />
-      {em(0, 0, p.small, 36, 's')}
+      {em(0, 0, p.small, 37, 's')}
     </g>;
   };
   const order = [...all].sort((a, b) => (drag && drag.id === a.id ? 1 : drag && drag.id === b.id ? -1 : 0));

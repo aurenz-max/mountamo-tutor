@@ -39,6 +39,7 @@ vi.mock('../utils/SoundManager', () => ({
 
 import MediaPlayer from './MediaPlayer';
 import type { MediaPlayerData } from '../types';
+import { shownText } from '../components/live-activity/runtime/testing/shownText';
 
 // jsdom has no IntersectionObserver — capture instances to drive visibility.
 type IOCallback = (entries: Array<{ isIntersecting: boolean }>) => void;
@@ -110,9 +111,9 @@ describe('MediaPlayer @ PRE (kindergarten)', () => {
   it('renders the picture check (emoji tiles, tap=choose) and hides the reader MCQ shape + text chrome', () => {
     render(<MediaPlayer data={makeData('K')} />);
     begin();
-    expect(screen.getByText('🚒')).toBeTruthy();
-    expect(screen.getByText('⛵')).toBeTruthy();
-    expect(screen.getByText('✈️')).toBeTruthy();
+    expect(screen.getByAltText('🚒')).toBeTruthy();
+    expect(screen.getByAltText('⛵')).toBeTruthy();
+    expect(screen.getByAltText('✈️')).toBeTruthy();
     expect(screen.queryByText(/I.m Ready/i)).toBeNull();
     expect(screen.queryByText(/Submit Answer/i)).toBeNull();
     expect(screen.queryByRole('radio')).toBeNull();
@@ -141,11 +142,11 @@ describe('MediaPlayer @ PRE (kindergarten)', () => {
   it('wrong tap fires [MEDIA_CHECK_RETRY] without revealing the answer; correct tap celebrates', () => {
     render(<MediaPlayer data={makeData('K')} />);
     begin();
-    fireEvent.click(screen.getByText('⛵'));
+    fireEvent.click(screen.getByAltText('⛵'));
     const retries = tagged('[MEDIA_CHECK_RETRY]');
     expect(retries).toHaveLength(1);
     expect(retries[0]).not.toContain('A red truck'); // never names the correct option
-    fireEvent.click(screen.getByText('🚒'));
+    fireEvent.click(screen.getByAltText('🚒'));
     expect(tagged('[ANSWER_CORRECT]')).toHaveLength(1);
     expect(screen.getByText(/Firefighters ride the big red truck/i)).toBeTruthy();
   });
@@ -168,7 +169,7 @@ describe('MediaPlayer @ Grade 2 (reader control — contract R1/R4/R5 unchanged)
     fireEvent.click(ready);
     expect(screen.getAllByRole('radio').length).toBe(3);
     expect(screen.getByText(/Submit Answer/i)).toBeTruthy();
-    expect(screen.queryByText('🚒')).toBeNull(); // no emoji tiles for readers
+    expect(shownText(document.body)).not.toContain('🚒'); // no emoji tiles for readers
     // the segment-entry narration beat fires for readers
     expect(tagged('[READ_ALOUD]')).toHaveLength(1);
     expect(tagged('[READ_KNOWLEDGE_CHECK]')).toHaveLength(1);

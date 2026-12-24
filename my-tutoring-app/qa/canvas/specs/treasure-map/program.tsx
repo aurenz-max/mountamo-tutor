@@ -71,16 +71,27 @@ function Display({ params, lumina }) {
   const cx = c => OX + c * CELL + CELL / 2, cy = r => OY + r * CELL + CELL / 2;
   const fillOf = (r, c) => {
     const l = lmAt[key(r, c)];
-    if (l && l.ground === 'water') return '#1d4ed8';
-    if (l && l.ground === 'hill') return '#78350f';
-    return (r + c) % 2 ? '#166534' : '#15803d';
+    if (l && l.ground === 'water') return '#124b80';
+    if (l && l.ground === 'hill') return '#4a3423';
+    return (r + c) % 2 ? '#14432f' : '#1a5039';
   };
+
+  // What lies on a square: tufts of grass, ripples, or the stones of a hill. The squares take the taps.
+  const groundArt = (r, c) => { const l = lmAt[key(r, c)], x = OX + c * CELL, y = OY + r * CELL, g = l && l.ground;
+    return <path key={'g' + r + c} opacity={r === start[0] && c === start[1] ? 0 : 1} pointerEvents="none" fill="none" strokeLinecap="round" strokeWidth="1.6" stroke={g === 'water' ? '#8fd4ff' : g === 'hill' ? '#c79a70' : '#4fae80'} strokeOpacity={g === 'water' ? 0.75 : 0.6}
+      d={g === 'water' ? `M ${x + 8} ${y + 14} q 8 -6 16 0 t 16 0 M ${x + 42} ${y + 68} q 8 -6 16 0 t 14 0` : g === 'hill' ? `M ${x + 6} ${y + 16} q 9 -9 18 0 M ${x + 54} ${y + 70} q 9 -9 18 0` : `M ${x + 10 + (r * 7 + c * 5) % 9} ${y + 17} l 3 -7 l 2 7 l 4 -5 M ${x + 60 - (r * 5 + c * 3) % 9} ${y + 70} l 3 -7 l 2 7 l 4 -5`} />; };
+  // One landmark's picture. The library has no leafy bush, no hill with a tunnel and no bridge, so those are drawn here.
+  const markArt = (pic, x, y, s, k) => (pic === '🌿' ? <g key={k} pointerEvents="none"><Art.Bush x={x} y={y + s * 0.42} s={s / 46} /></g>
+    : pic === '🕳️' ? <g key={k} pointerEvents="none"><path d={`M ${x - s * 0.62} ${y + s * 0.46} Q ${x - s * 0.5} ${y - s * 0.5} ${x} ${y - s * 0.52} Q ${x + s * 0.5} ${y - s * 0.5} ${x + s * 0.62} ${y + s * 0.46} Z`} fill="#7d5a3c" /><path d={`M ${x - s * 0.62} ${y + s * 0.46} Q ${x - s * 0.5} ${y - s * 0.5} ${x} ${y - s * 0.52} Q ${x + s * 0.5} ${y - s * 0.5} ${x + s * 0.62} ${y + s * 0.46} Z`} fill={Art.fill.shade} stroke="#e6bd92" strokeWidth="1.8" />
+      <path d={`M ${x - s * 0.3} ${y + s * 0.46} V ${y + s * 0.08} a ${s * 0.3} ${s * 0.3} 0 0 1 ${s * 0.6} 0 V ${y + s * 0.46} Z`} fill="#05070d" stroke="#c4cddd" strokeWidth={s * 0.08} strokeDasharray={`${s * 0.13} ${s * 0.03}`} /></g>
+    : pic === '🌉' ? <g key={k} pointerEvents="none"><path d={`M ${x - s * 0.72} ${y + s * 0.34} Q ${x} ${y - s * 0.22} ${x + s * 0.72} ${y + s * 0.34} L ${x + s * 0.72} ${y + s * 0.12} Q ${x} ${y - s * 0.46} ${x - s * 0.72} ${y + s * 0.12} Z`} fill="#a56a35" /><path d={[-0.55, -0.37, -0.18, 0, 0.18, 0.37, 0.55].map(d => `M ${x + s * d} ${y - s * 0.17 + s * 0.29 * d * d / 0.52} v ${s * 0.22}`).join(' ')} stroke="#4a2a12" strokeWidth="1.8" /><path d={`M ${x - s * 0.72} ${y + s * 0.34} Q ${x} ${y - s * 0.22} ${x + s * 0.72} ${y + s * 0.34} M ${x - s * 0.72} ${y - s * 0.14} Q ${x} ${y - s * 0.72} ${x + s * 0.72} ${y - s * 0.14}`} fill="none" stroke="#ffcf96" strokeWidth="2.4" strokeLinecap="round" /><path d={[-0.68, -0.34, 0, 0.34, 0.68].map(d => `M ${x + s * d} ${y - s * 0.43 + s * 0.29 * d * d / 0.52} v ${s * 0.27}`).join(' ')} stroke="#e0a563" strokeWidth="2.6" /></g>
+    : <Drawn key={k} lift x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={s * 1.25} pointerEvents="none">{pic}</Drawn>);
 
   // The clues as picture cards, in order, so a child who cannot read keeps them in view after the ask is spoken.
   const picOf = id => (lms.find(l => l.id === id) || { pic: '?' }).pic;
   const clueCard = (cl, i) => {
     const w = 132, x = (W - clues.length * (w + 12) + 12) / 2 + i * (w + 12);
-    const t = (dx, s, fs) => <text x={x + dx} y={46} textAnchor="middle" dominantBaseline="middle" fontSize={fs || 30}>{s}</text>;
+    const t = (dx, s, fs) => markArt(s, x + dx, 46, cl.rel === 'through' || cl.rel === 'across' ? 25 : fs || 30, 'p' + dx);
     let body;
     if (cl.rel === 'next') body = [t(44, '🧒'), t(88, picOf(cl.ref[0]))];
     else if (cl.rel === 'between') body = [t(30, picOf(cl.ref[0])), t(66, '🧒'), t(102, picOf(cl.ref[1]))];
@@ -97,18 +108,19 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {clues.map(clueCard)}
         {Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => (
           <rect key={key(r, c)} id={`cell-${r}-${c}`} x={OX + c * CELL} y={OY + r * CELL} width={CELL} height={CELL}
             fill={fillOf(r, c)} stroke="#0f172a" strokeWidth="1.5" style={{ cursor: 'pointer' }} onClick={() => tap(r, c)} />)))}
+        {Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => groundArt(r, c)))}
         {lms.map(l => (l.picEach || l.cells.length === 1 ? l.cells : [l.cells[0]]).map(([r, c]) => (
-          <text key={l.id + r + c} x={cx(c)} y={cy(r) + 2} textAnchor="middle" dominantBaseline="middle" fontSize="44" pointerEvents="none">{l.pic}</text>)))}
-        <text x={cx(treasure[1])} y={cy(treasure[0]) + 2} textAnchor="middle" dominantBaseline="middle" fontSize="44" pointerEvents="none">💰</text>
+          markArt(l.pic, cx(c), cy(r), 46, l.id + r + c))))}
+        <Drawn x={cx(treasure[1])} y={cy(treasure[0]) + 2} textAnchor="middle" dominantBaseline="middle" lift fontSize="58" pointerEvents="none">💰</Drawn>
         <polyline points={path.map(p => cx(p[1]) + ',' + cy(p[0])).join(' ')} fill="none" stroke="#fde68a" strokeWidth="6" strokeDasharray="2 12" strokeLinecap="round" pointerEvents="none" />
         {path.slice(1, -1).map((p, i) => <circle key={i} cx={cx(p[1])} cy={cy(p[0])} r="7" fill="#fde68a" pointerEvents="none" />)}
         <text x={cx(start[1])} y={cy(start[0]) + 30} textAnchor="middle" fontSize="14" fill="#fde68a" pointerEvents="none">start</text>
-        <text x={cx(end[1])} y={cy(end[0])} textAnchor="middle" dominantBaseline="middle" fontSize="42" pointerEvents="none">🧒</text>
+        <Drawn x={cx(end[1])} y={cy(end[0])} textAnchor="middle" dominantBaseline="middle" lift fontSize="56" pointerEvents="none">🧒</Drawn>
       </svg>
     </Panel>
   );

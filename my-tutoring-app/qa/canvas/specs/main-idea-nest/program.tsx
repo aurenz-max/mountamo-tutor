@@ -59,8 +59,8 @@ function Display({ params, lumina }) {
       onPointerDown={e => grab(c.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x={-S / 2} y={-S / 2} width={S} height={S} rx="14" fill={held ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
       {four
-        ? c.pics.slice(0, 4).map((e, k) => <text key={k} x={(k % 2) * 38 - 19} y={Math.floor(k / 2) * 38 - 17} textAnchor="middle" dominantBaseline="middle" fontSize="30">{e}</text>)
-        : <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="48">{c.pics[0]}</text>}
+        ? c.pics.slice(0, 4).map((e, k) => <Drawn lift key={k} x={(k % 2) * 40 - 20} y={Math.floor(k / 2) * 39 - 19} textAnchor="middle" dominantBaseline="middle" fontSize="33">{e}</Drawn>)
+        : <Drawn y="3" textAnchor="middle" dominantBaseline="middle" lift fontSize="60">{c.pics[0]}</Drawn>}
     </g>;
   };
   const order = cards.map((c, i) => [c, i]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));

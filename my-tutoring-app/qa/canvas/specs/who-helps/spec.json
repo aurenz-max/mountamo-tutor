@@ -22,7 +22,8 @@
     "canvas-eval 12-06: problem 3's house signs are the problem, not the tool: a hurt face for the knee and an empty mailbox for the lost letter (they were the bandage and the envelope, the same icons as the right tools).",
     "canvas-eval 12-06: the vet's building is a dog face, not a paw, so it does not read as a second clinic.",
     "canvas-eval 12-06: the scene carries howToUndo (tap the building again) so the tutor can say it.",
-    "canvas-eval 12-06: the caption drops 'tap a tool' when the problem has no shelf; resting tool icons are at 0.55 opacity, not 0.4."
+    "canvas-eval 12-06: the caption drops 'tap a tool' when the problem has no shelf; resting tool icons are at 0.55 opacity, not 0.4.",
+    "2026-12-24: redrawn in Lumina's look: a night town with kerbed roads and grass lots, and library drawings for the buildings, helpers, tools and signs. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

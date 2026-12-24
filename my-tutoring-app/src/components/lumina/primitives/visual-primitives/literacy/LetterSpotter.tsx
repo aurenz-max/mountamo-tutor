@@ -29,7 +29,9 @@ import {
   LuminaChallengeCounter,
   answerStateClass,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import {
   usePrimitiveEvaluation,
@@ -483,7 +485,7 @@ function LetterSpotterSurface({ data, className, runtimePlanItemId }: LetterSpot
             {firstModel && (
               <div data-lever="first-letter-model" aria-label="First letter model"
                 className="mx-auto flex w-fit items-center gap-4 rounded-2xl border border-cyan-300/20 bg-cyan-950/10 px-5 py-3">
-                <span className="text-4xl" role="img" aria-label={firstModel.word}>{firstModel.emoji}</span>
+                <span className="text-4xl" role="img" aria-label={firstModel.word}><LuminaDrawn set={drawnSet([firstModel.emoji])} emoji={firstModel.emoji} grow={1.25} /></span>
                 <span className="text-3xl font-bold text-slate-300">
                   <span data-lit="true" className="rounded-md bg-cyan-400/25 px-1 text-cyan-100">{firstModel.word[0]}</span>
                   {firstModel.word.slice(1)}

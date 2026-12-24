@@ -41,11 +41,11 @@ function Display({ params, lumina }) {
   };
 
   const card = (c, x, y, id) => <g key={id} id={id}>
-    <rect x={x - CW / 2} y={y} width={CW} height={CH} rx="14" fill="#1e3a5f" stroke="#475569" strokeWidth="2.5" />
-    <text x={x} y={y + CH / 2 + 3} textAnchor="middle" dominantBaseline="middle" fontSize="56" style={{ pointerEvents: 'none' }}>{c.pic}</text>
+    <rect x={x - CW / 2} y={y} width={CW} height={CH} rx="14" fill="#142b52" stroke="#475569" strokeWidth="2.5" />
+    <Drawn x={x} y={y + CH / 2 + 3} textAnchor="middle" dominantBaseline="middle" lift fontSize="70" style={{ pointerEvents: 'none' }}>{c.pic}</Drawn>
   </g>;
   const kid = (k, y) => <g>
-    <text x="50" y={y + CH / 2 - 8} textAnchor="middle" dominantBaseline="middle" fontSize="48">{k.pic}</text>
+    <Drawn x="50" y={y + CH / 2 - 8} textAnchor="middle" dominantBaseline="middle" fontSize="64">{k.pic}</Drawn>
     <text x="50" y={y + CH - 4} textAnchor="middle" fontSize="17" fontWeight="700" fill="#e2e8f0">{k.name}</text>
   </g>;
   const peg = (t, k) => {
@@ -56,7 +56,7 @@ function Display({ params, lumina }) {
       <g id={'peg-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
         onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
         <circle r="26" fill="transparent" />
-        <circle r="16" fill="#22d3ee" stroke="#0f172a" strokeWidth="3" />
+        <circle r="15" fill="#22a7c9" /><circle r="15" fill={Art.fill.sheen} stroke="#a5f3fc" strokeWidth="2" />
       </g>
     </g>;
   };
@@ -66,7 +66,7 @@ function Display({ params, lumina }) {
     <Panel title="Pen Pal Day" caption="Pull a blue dot down onto a card in the bottom row. Pull it away to undo the string.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {kid(kids[0], TY)}{kid(kids[1], BY)}
         {top.map((c, k) => card(c, cx(k, top.length), TY, 'top-' + c.id))}
         {bottom.map((c, k) => card(c, cx(k, bottom.length), BY, 'card-' + c.id))}

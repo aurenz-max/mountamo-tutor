@@ -66,7 +66,7 @@ function Display({ params, lumina }) {
         onClick={() => tap('pic-' + p)}
         style={{ border: 'none', background: '#f3e7c4', borderRadius: 12, width: two ? 180 : 220, height: two ? 120 : 130, fontSize: two ? 72 : 84, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 0 }}
       >
-        <span>{pg.picture}</span>
+        <svg viewBox="0 0 180 120" width={two ? 180 : 195} height={two ? 120 : 130} style={{ display: 'block' }}><Drawn x={90} y={59} textAnchor="middle" dominantBaseline="central" fontSize={84}>{pg.picture}</Drawn></svg>
       </button>
       {dots(marks('pic-' + p))}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, width: '100%' }}>

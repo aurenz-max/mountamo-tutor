@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "One place on the mat: the child adds only the first letter. A picture's name is matched from its start, so the goal reads the letter.",
-    "Two letters to choose from, then three. In problem 3 the last sound of the word is there too, and in problem 4 a letter whose sound is made in the same place (t for d)."
+    "Two letters to choose from, then three. In problem 3 the last sound of the word is there too, and in problem 4 a letter whose sound is made in the same place (t for d).",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

@@ -15,7 +15,8 @@
     "No count, no number and no verdict colour is printed. A tied thing's disc turns a little lighter, the same for every tied thing whether or not the goal is met, so the child can see which ones still have no partner (that is the child's own work, not the key). The scene names each row's look (big or small, close together or spread apart) and the strings tied, never how many are in a group or left over.",
     "Problems (record order kept except the minimal pair, written as 6 v 6 then 6 v 7 shown as 7 v 6, so the pair differs only in one more fish and the group with more moves to the top row): 4 big dogs in a long row v 6 small bones (key bones, misrule dogs); 5 apples spread far apart v 5 worms close together, all small (key same, misrule apples: the longer row); 7 small fish v 6 big boats (key fish, top row, misrule boats); 6 small fish v 6 big boats (key same, misrule boats); transfer: 5 big leaves spread out v 8 small ladybugs, how many more ladybugs (key 3, misrules 8: counted every ladybug, and 5: counted the leaves).",
     "Each miss is the child holding the misrule: strings tied only straight down where things line up, so the ends of the long or big row look left over and the goal (every possible match) is unmet.",
-    "What the picture leaves out: real matching is often by sharing out one at a time; here any thing can be tied to any thing, in any order, and nothing is counted on screen."
+    "What the picture leaves out: real matching is often by sharing out one at a time; here any thing can be tied to any thing, in any order, and nothing is counted on screen.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were. The caterpillar emoji shown as a worm is now the worm."
   ],
   "problems": [
     {
@@ -86,7 +87,7 @@
           "gap": 125
         },
         "bottom": {
-          "pic": "🐛",
+          "pic": "🪱",
           "name": "worms",
           "one": "worm",
           "n": 5,

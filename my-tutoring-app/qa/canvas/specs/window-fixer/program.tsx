@@ -131,14 +131,15 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Window Fixer" caption="Tap a glass piece, then a pane. Turn turns the piece you picked.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x={GX - 16} y={GY - 16} width={cols * S + 32} height={rows * S + 32} rx="6" fill="#78350f" stroke="#a16207" strokeWidth="3" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
+        <rect x={GX - 16} y={GY - 16} width={cols * S + 32} height={rows * S + 32} rx="6" fill="#6f3d14" stroke="#f0b574" strokeWidth="2.4" /><rect x={GX - 16} y={GY - 16} width={cols * S + 32} height={rows * S + 32} rx="6" fill={Art.fill.shade} /><path d={`M ${GX - 10} ${GY - 10} H ${GX + cols * S * 0.6} M ${GX + cols * S * 0.3} ${GY + rows * S + 9} H ${GX + cols * S + 8}`} stroke="#3b1f08" strokeWidth="1.8" strokeLinecap="round" />
         <g id="window" onClick={tapGrid}>
           <rect x={GX} y={GY} width={cols * S} height={rows * S} fill="#0b1120" />
           {glassQuarters.map(([c, r, q], k) => <polygon key={'g' + k} points={tri(GX + c * S, GY + r * S, q)} fill="#3b5b7a" stroke="#3b5b7a" strokeWidth="1.5" />)}
           {holes.map((h, k) => <path key={'h' + k} d={outline(h.flatMap(([c, r, s]) => s.split('').map(q => [c, r, q])), GX, GY)} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="6 5" />)}
-          {Array.from({ length: cols - 1 }, (_, c) => <path key={'v' + c} d={`M${GX + (c + 1) * S} ${GY} V${GY + rows * S}`} stroke="#a16207" strokeWidth="3" opacity="0.7" />)}
-          {Array.from({ length: rows - 1 }, (_, r) => <path key={'hz' + r} d={`M${GX} ${GY + (r + 1) * S} H${GX + cols * S}`} stroke="#a16207" strokeWidth="3" opacity="0.7" />)}
+          {Array.from({ length: cols - 1 }, (_, c) => <path key={'v' + c} d={`M${GX + (c + 1) * S} ${GY} V${GY + rows * S}`} stroke="#c98d5c" strokeWidth="3" opacity="0.7" />)}
+          {Array.from({ length: rows - 1 }, (_, r) => <path key={'hz' + r} d={`M${GX} ${GY + (r + 1) * S} H${GX + cols * S}`} stroke="#c98d5c" strokeWidth="3" opacity="0.7" />)}
           {guide.map(([kind, t, c, r], k) => <path key={'gd' + k} d={outline(shape(kind, t), GX + c * S, GY + r * S)} fill="none" stroke="#cbd5e1" strokeWidth="1.5" strokeDasharray="3 5" />)}
           {Array.from({ length: cols * rows }, (_, k) => { const c = k % cols, r = Math.floor(k / cols); return <rect key={'c' + k} id={`cell-${c}-${r}`} x={GX + c * S} y={GY + r * S} width={S} height={S} fill="transparent" />; })}
           {pieces.map((p, i) => (p.at ? drawPiece(i, GX + p.at[0] * S, GY + p.at[1] * S) : null))}

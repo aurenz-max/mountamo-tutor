@@ -472,13 +472,18 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
 
     // Sky
     const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-    skyGrad.addColorStop(0, '#0f1923');
-    skyGrad.addColorStop(1, '#1a2d3d');
+    skyGrad.addColorStop(0, '#0f1b3a');
+    skyGrad.addColorStop(1, '#2c4a7e');
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, H);
 
+    for (let i = 0; i < 40; i++) {
+      ctx.fillStyle = `rgba(226,240,255,${0.3 + (i % 4) * 0.15})`;
+      ctx.beginPath(); ctx.arc((i * 211) % W, (i * 67) % (GROUND_Y * 0.7), 0.8 + (i % 3) * 0.5, 0, Math.PI * 2); ctx.fill();
+    }
+
     // Distant hills
-    ctx.fillStyle = '#162530';
+    ctx.fillStyle = '#16294d';
     ctx.beginPath();
     ctx.moveTo(0, GROUND_Y - 20);
     for (let x = 0; x <= W; x += 40) {
@@ -491,8 +496,8 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
 
     // Ground
     const groundGrad = ctx.createLinearGradient(0, ROAD_Y, 0, H);
-    groundGrad.addColorStop(0, '#3d5a3d');
-    groundGrad.addColorStop(1, '#2a4a2a');
+    groundGrad.addColorStop(0, '#2f6b45');
+    groundGrad.addColorStop(1, '#12301f');
     ctx.fillStyle = groundGrad;
     ctx.fillRect(0, ROAD_Y, W, H - ROAD_Y);
 

@@ -12,7 +12,8 @@
   "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
   "Eval 11-22: problem 1's basket went from 2 to 3 blocks (load 6). At load 4 a stalled wing (tilt 20-25) still lifted the basket, and 4 of 8 random plays met the goal; now a stall stays down and a 5 degree tilt alone is not enough.",
   "Eval 11-22 judge round 1: problem 4 (no test run) went from 30 to 20 (10 blocks). At 30 only tilt 15 lifted at fan 4 and tilt 20 stalled, a 9px difference a 7-year-old could only guess; now several tilt and curve builds at fan 4 lift it, and fan 2 and any stall still fail. Problem 1's goal text no longer claims every stall stays down.",
-  "Eval 11-22 judge round 2: problem 4 load 20 -> 18 (9 blocks), so fan 4 with the most curve and no tilt (19.2) lifts it too; it failed by 4 percent with no test to show why. Fan 2, a flat level wing and every stall still fail."
+  "Eval 11-22 judge round 2: problem 4 load 20 -> 18 (9 blocks), so fan 4 with the most curve and no tilt (19.2) lifts it too; it failed by 4 percent with no test to show why. Fan 2, a flat level wing and every stall still fail.",
+  "12-24: a glass and steel wind tunnel, a riveted metal wing, a wicker basket and a real fan in place of the swirl. Only the drawing changed."
  ],
  "problems": [
   {

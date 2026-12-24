@@ -36,7 +36,7 @@ const dotRing: Record<LuminaAccent, string> = {
 
 export interface LuminaChoiceChipProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  label: string;
+  label: React.ReactNode;
   accent?: LuminaAccent;
   selected?: boolean;
 }

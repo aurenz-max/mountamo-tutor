@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { NIGHT_CSS, NIGHT_EXPOSURE } from '../../../things/nightSky3d';
 import {
   buildConstructionSite, makeSkyEnvironment, SITE_VIEW,
   type ConstructionSite, type SiteAction, type SiteTarget,
@@ -57,6 +58,7 @@ const Site: React.FC<Omit<ConstructionSceneProps, 'className'>> = props => {
   useEffect(() => {
     const env = makeSkyEnvironment(gl);
     scene.environment = env;
+    gl.toneMappingExposure = NIGHT_EXPOSURE;
     return () => { scene.environment = null; env.dispose(); };
   }, [gl, scene]);
 
@@ -163,7 +165,7 @@ export const ConstructionScene: React.FC<ConstructionSceneProps> = ({ className,
     <div className={className} style={{ touchAction: 'none' }} data-construction-scene="3d">
       <Canvas shadows dpr={[1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
         camera={{ fov: 40, near: 0.1, far: 400, position: [initial.pos.x, initial.pos.y, initial.pos.z] }}
-        style={{ background: 'radial-gradient(130% 90% at 70% -10%, #ffffff 0%, #e6f0f8 38%, #b9d3ea 78%, #9cc0de 100%)', cursor: 'grab' }}
+        style={{ background: NIGHT_CSS, cursor: 'grab' }}
         fallback={<div className="flex h-full items-center justify-center p-6 text-center text-sm text-slate-300">{NO_WEBGL}</div>}>
         <Site {...props} />
       </Canvas>

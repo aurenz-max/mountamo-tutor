@@ -59,21 +59,30 @@ function Display({ params, lumina }) {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const q = pic(c, r), d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d < bd) { bd = d; best = { c, r }; } }
     return p.y > BACK.y - 30 && p.y < FRONT.y + 30 && p.x > 0 && p.x < 360 ? best : null;
   };
+  // A wooden shelf of books, for the bookshelf in the picture and in the key.
+  const bookshelf = (x, y, s) => <g transform={`translate(${x}, ${y}) scale(${s / 34})`} style={{ pointerEvents: 'none' }}>
+    <rect x="-22" y="-23" width="44" height="46" rx="2" fill="#5b371b" />
+    {[-19, 2].map((sy, r) => <g key={sy}><rect x="-19" y={sy} width="38" height="18" fill="#1f1209" />
+      {[['#d9534a', 6], ['#e6b23f', 5], ['#4f8fdc', 7], ['#5fae6b', 5], ['#b374d6', 6], ['#e58a4a', 6]].map(([c, w], k, all) => { const bx = -18 + all.slice(0, k).reduce((a, b) => a + b[1], 0), h = 13 + ((k * 3 + r) % 4); return <rect key={k} x={bx} y={sy + 18 - h} width={w - 0.6} height={h} rx="0.8" fill={r ? all[(k + 2) % 6][0] : c} />; })}</g>)}
+    <rect x="-22" y="-23" width="44" height="46" rx="2" fill="none" stroke="#e0a563" strokeWidth="2.5" /><path d="M -20 0.5 H 20" stroke="#e0a563" strokeWidth="2.5" /></g>;
+  const pondArt = (x, y, s) => <g style={{ pointerEvents: 'none' }}><ellipse cx={x} cy={y} rx={s * 0.85} ry={s * 0.42} fill="#1c6ea8" /><ellipse cx={x} cy={y} rx={s * 0.85} ry={s * 0.42} fill={Art.fill.water} stroke="#a9e2ff" strokeWidth="2" /><path d={`M ${x - s * 0.45} ${y - s * 0.08} h ${s * 0.4} M ${x} ${y + s * 0.14} h ${s * 0.4}`} stroke="#d8f3ff" strokeWidth="1.5" strokeLinecap="round" /></g>;
+  // One thing of the picture: the library's drawing, or the shelf (books alone would look like the plan's blue book).
+  const drawPic = (l, x, y, s, k) => (l.pic === '📚' ? <g key={k}>{bookshelf(x, y, s)}</g> : l.pic === '💧' ? <g key={k}>{pondArt(x, y, s)}</g> : <Drawn key={k} lift x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={s * 1.2}>{l.pic}</Drawn>);
   const picture = () => <g id="picture">
     {place === 'room'
-      ? <g><rect x={BACK.l} y="64" width={BACK.r - BACK.l} height={BACK.y - 64} fill="#e7e5e4" opacity="0.85" />
-        <path d={`M ${BACK.l} 64 L ${FRONT.l} 100 L ${FRONT.l} ${FRONT.y} L ${BACK.l} ${BACK.y} Z`} fill="#d6d3d1" opacity="0.7" />
-        <path d={`M ${BACK.r} 64 L ${FRONT.r} 100 L ${FRONT.r} ${FRONT.y} L ${BACK.r} ${BACK.y} Z`} fill="#d6d3d1" opacity="0.7" />
-        <rect x={(BACK.l + BACK.r) / 2 - 18} y={BACK.y - 58} width="36" height="58" rx="3" fill="#92400e" stroke="#451a03" strokeWidth="2" />
+      ? <g><rect x={BACK.l} y="64" width={BACK.r - BACK.l} height={BACK.y - 64} fill="#24406b" stroke="#7fa6dd" strokeWidth="1.5" />
+        <path d={`M ${BACK.l} 64 L ${FRONT.l} 100 L ${FRONT.l} ${FRONT.y} L ${BACK.l} ${BACK.y} Z`} fill="#1a3056" stroke="#7fa6dd" strokeWidth="1.5" />
+        <path d={`M ${BACK.r} 64 L ${FRONT.r} 100 L ${FRONT.r} ${FRONT.y} L ${BACK.r} ${BACK.y} Z`} fill="#1a3056" stroke="#7fa6dd" strokeWidth="1.5" />
+        <rect x={(BACK.l + BACK.r) / 2 - 18} y={BACK.y - 58} width="36" height="58" rx="3" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1.5" />{[-50, -26].map(d => <rect key={d} x={(BACK.l + BACK.r) / 2 - 12} y={BACK.y + d} width="24" height="19" rx="2" fill="none" stroke="#5e3817" strokeWidth="1.5" />)}
         <circle cx={(BACK.l + BACK.r) / 2 + 10} cy={BACK.y - 28} r="3" fill="#facc15" />
-        <path d={`M ${BACK.l} ${BACK.y} L ${BACK.r} ${BACK.y} L ${FRONT.r} ${FRONT.y} L ${FRONT.l} ${FRONT.y} Z`} fill="#a8a29e" /></g>
-      : <g><rect x="10" y="64" width="340" height={BACK.y - 64} fill="#38bdf8" opacity="0.35" />
-        <path d={`M ${BACK.l} ${BACK.y} L ${BACK.r} ${BACK.y} L ${FRONT.r} ${FRONT.y} L ${FRONT.l} ${FRONT.y} Z`} fill="#4d7c0f" />
-        <path d={`M ${BACK.l - 6} ${BACK.y - 14} L ${BACK.r + 6} ${BACK.y - 14} L ${BACK.r} ${BACK.y} L ${BACK.l} ${BACK.y} Z`} fill="#57534e" />
+        <path d={`M ${BACK.l} ${BACK.y} L ${BACK.r} ${BACK.y} L ${FRONT.r} ${FRONT.y} L ${FRONT.l} ${FRONT.y} Z`} fill="#3b2b22" /><g stroke="#8a6a4c" strokeOpacity="0.55" strokeWidth="1">{Array.from({ length: 9 }, (_, k) => <line key={k} x1={BACK.l + (k + 1) * (BACK.r - BACK.l) / 10} y1={BACK.y} x2={FRONT.l + (k + 1) * (FRONT.r - FRONT.l) / 10} y2={FRONT.y} />)}</g><path d={`M ${BACK.l} ${BACK.y} L ${BACK.r} ${BACK.y} L ${FRONT.r} ${FRONT.y} L ${FRONT.l} ${FRONT.y} Z`} fill="none" stroke="#c99a6c" strokeWidth="1.5" /></g>
+      : <g><rect x="10" y="64" width="340" height={BACK.y - 64} fill="#10264a" /><path d={`M 10 ${BACK.y - 14} V 118 q 60 -30 120 -8 q 70 -30 130 0 q 50 -16 90 4 V ${BACK.y - 14} Z`} fill="#173f4d" stroke="#4fa3b8" strokeOpacity="0.6" strokeWidth="1.5" />{[[40, 82], [96, 92], [170, 76], [232, 90], [304, 80]].map(([a, b]) => <circle key={a} cx={a} cy={b} r="1.3" fill="#dbeafe" />)}
+        <path d={`M ${BACK.l} ${BACK.y} L ${BACK.r} ${BACK.y} L ${FRONT.r} ${FRONT.y} L ${FRONT.l} ${FRONT.y} Z`} fill="#1d5138" stroke="#5fd6a4" strokeWidth="1.5" />
+        <path d={`M ${BACK.l - 6} ${BACK.y - 14} L ${BACK.r + 6} ${BACK.y - 14} L ${BACK.r} ${BACK.y} L ${BACK.l} ${BACK.y} Z`} fill="#141c2c" stroke="#a9b9d6" strokeWidth="1.2" />
         <line x1={BACK.l} y1={BACK.y - 7} x2={BACK.r} y2={BACK.y - 7} stroke="#facc15" strokeWidth="2" strokeDasharray="8 8" /></g>}
     {task === 'read' && Array.from({ length: rows * cols }, (_, k) => { const c = k % cols, r = Math.floor(k / cols), q = pic(c, r); return <rect key={'spot' + k} id={'spot-' + c + '-' + r}
       x={q.x - 4} y={q.y - 4} width="8" height="8" fill="none" style={{ pointerEvents: 'none' }} />; })}
-    {things.map((t, i) => { const p = pic(t.c, t.r); return <text key={i} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle" fontSize={34 * p.s}>{legendOf(t.kind).pic}</text>; })}
+    {things.map((t, i) => { const p = pic(t.c, t.r); return drawPic(legendOf(t.kind), p.x, p.y, 34 * p.s, i); })}
   </g>;
 
   // ---- the plan and its symbols ----
@@ -91,7 +100,7 @@ function Display({ params, lumina }) {
   const planCell = p => (p.x >= PLAN.x && p.x <= PLAN.x + PLAN.w && p.y >= PLAN.y && p.y <= PLAN.y + PLAN.h
     ? { c: Math.min(cols - 1, Math.floor((p.x - PLAN.x) / cw)), r: Math.min(rows - 1, Math.floor((p.y - PLAN.y) / ch)) } : null);
   const plan = () => <g id="plan">
-    <rect x={PLAN.x} y={PLAN.y} width={PLAN.w} height={PLAN.h} fill={place === 'room' ? '#e7e5e4' : '#bef264'} />
+    <rect x={PLAN.x} y={PLAN.y} width={PLAN.w} height={PLAN.h} fill={place === 'room' ? '#e7e5e4' : '#cfe3c0'} />
     {Array.from({ length: cols - 1 }, (_, k) => <line key={'c' + k} x1={PLAN.x + (k + 1) * cw} y1={PLAN.y} x2={PLAN.x + (k + 1) * cw} y2={PLAN.y + PLAN.h} stroke="#78716c" strokeWidth="1" strokeDasharray="3 5" />)}
     {Array.from({ length: rows - 1 }, (_, k) => <line key={'r' + k} x1={PLAN.x} y1={PLAN.y + (k + 1) * ch} x2={PLAN.x + PLAN.w} y2={PLAN.y + (k + 1) * ch} stroke="#78716c" strokeWidth="1" strokeDasharray="3 5" />)}
     {place === 'room'
@@ -131,7 +140,7 @@ function Display({ params, lumina }) {
   const legendRow = () => <g id="legend">
     <rect x="20" y={LG_Y} width={W - 40} height="128" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
     {legend.map((l, i) => { const x = colX(i); return <g key={l.kind}>
-      <text x={x} y={LG_Y + 98} textAnchor="middle" dominantBaseline="middle" fontSize="30">{l.pic}</text>
+      {drawPic(l, x, LG_Y + 98, 32)}
       <text x={x} y={LG_Y + 70} textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#94a3b8">=</text>
       {task === 'make'
         ? <g id={'legend-' + l.kind} transform={`translate(${x}, ${LG_Y + 36})`} {...dragProps({ from: 'legend', kind: l.kind })}>
@@ -158,7 +167,7 @@ function Display({ params, lumina }) {
     const home = ball ? pic(ball.c, ball.r) : { x: TRAY.x, y: TRAY.y, s: 1 };
     const p = heldAt(d => d.from === 'ball', home);
     return <g id="hidden-thing" transform={`translate(${p.x}, ${p.y})`} {...dragProps({ from: 'ball' })}>
-      <circle r="24" fill="transparent" /><text textAnchor="middle" dominantBaseline="middle" fontSize={34 * (home.s || 1)}>{hidden.pic}</text></g>;
+      <circle r="24" fill="transparent" /><Drawn textAnchor="middle" dominantBaseline="middle" lift fontSize={38 * (home.s || 1)}>{hidden.pic}</Drawn></g>;
   };
 
   const caption = task === 'make'
@@ -168,7 +177,7 @@ function Display({ params, lumina }) {
     <Panel title="Map Maker" caption={caption}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {picture()}
         {plan()}
         {legendRow()}

@@ -15,7 +15,8 @@
     "Ladder: above with pairs like the model; below; beside with pairs of very different sizes (a ladybug and a mountain); then two rows at once with two different models.",
     "Misses: the position from the problem before (above when the model shows below), a drop on the wrong side of level, and on the two-row problem making every pair like the first model.",
     "Shown only: the answer is a placement. The scene names each relation as drawn, which is on screen.",
-    "Eval heal 11-28 (age-precision): the diagonal gap between above and beside was removed and the on-top radius cut from 34px to 22px, because a drop 20px off its mark was refused."
+    "Eval heal 11-28 (age-precision): the diagonal gap between above and beside was removed and the on-top radius cut from 34px to 22px, because a drop 20px off its mark was refused.",
+    "2026-12-24: redrawn in Lumina's look: library drawings, and a plain arrow in place of the pointing hand. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

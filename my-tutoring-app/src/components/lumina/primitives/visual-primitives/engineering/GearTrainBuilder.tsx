@@ -289,7 +289,7 @@ const GearTrainBuilderSurface = ({ data, className, runtimePlanItemId }: GearTra
     svg: sceneRef,
     request: {
       task: currentChallenge?.instruction ?? '',
-      sceneNote: 'A dark track with a dashed line. The learner adds coloured gears in a row; the first gear has a white crank handle.',
+      sceneNote: 'A steel rail on a wooden bench. The learner adds metal gears in a row; the first gear has a crank with a wooden handle.',
       numbers: 'never',
       neverSay: WATCH_NEVER_SAY,
     },

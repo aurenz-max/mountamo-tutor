@@ -19,7 +19,8 @@
     "canvas-eval 11-29: before/after clue cards 176 to 152 wide so four of them fit the stage (P3 ran 30px past each edge).",
     "canvas-eval 12-06: tray order shuffled in problems 1, 2, 3 and 5 (params.cards was the answer order, so filling left to right passed without the skies or clues); the new order is not the answer, its reverse or the miss.",
     "canvas-eval 12-06: problem 2 ask says Use the clues, not Read the clues, for a child who cannot read.",
-    "canvas-eval 12-06: the scene names which card belongs under which sky (params.parts) for the tutor."
+    "canvas-eval 12-06: the scene names which card belongs under which sky (params.parts) for the tutor.",
+    "2026-12-24: redrawn in Lumina's look: library drawings, and over each place a small lit sky of dawn, day, evening or night. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

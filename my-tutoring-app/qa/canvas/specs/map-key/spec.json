@@ -19,7 +19,8 @@
     "Deviation from the record: 'one symbol' (problem 1) is a two-entry key with no look-alike (school is a star, house a square): a key of one symbol leaves either every plot the same (random drags fill it) or plots that must stay empty, which a grade 1 child reads as unfinished.",
     "Random play: keyed problems need five plots each matched from 2-3 symbols (at best 1 in 32 by chance); the no-key problem needs a consistent street from 4 symbols (about 1 in 40).",
     "Left out: real maps are drawn from above; here the picture is a street front and the map a grid of plots, and roads are drawn under every row of the map so the street row is found by its empty plots and the picture's order, not by a highlighted road.",
-    "Eval heal 11-22 (judge round 1): problem 5 has its own ask, saying the map has no key and the child picks a symbol for each kind of place; it had repeated the keyed ask."
+    "Eval heal 11-22 (judge round 1): problem 5 has its own ask, saying the map has no key and the child picks a symbol for each kind of place; it had repeated the keyed ask.",
+    "2026-12-24: redrawn in Lumina's look: the places on our street and in the key are library drawings beside a night road; the map and its symbols stay plain because reading them is the task. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

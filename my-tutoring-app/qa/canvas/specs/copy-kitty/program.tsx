@@ -7,7 +7,7 @@ function Display({ params, lumina }) {
   // params.place: 'room' | 'garden'. It stands in the kit's Art.Scene (that room or garden); a tapped card hops and pops.
   const W = 680, H = 450;
   const MOVES = { jump: ['jump', 'hop'], spin: ['spin', 'turn'], wave: ['wave'], sleep: ['sleep', 'nap'], dance: ['dance'], eat: ['eat', 'munch'] };
-  const ICON = { jump: '⤴️', spin: '🔄', wave: '👋', sleep: '😴', dance: '💃', eat: '🍪' };
+  const ICON = { wave: '👋', sleep: '😴', dance: '💃', eat: '🍪' };
   const show = (Array.isArray(params.show) && params.show.length ? params.show : ['jump']).filter(m => MOVES[m]);
   const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['jump', 'sleep', 'wave']).filter(m => MOVES[m]).slice(0, 3);
   const garden = params.place === 'garden';
@@ -57,7 +57,9 @@ function Display({ params, lumina }) {
             <Art.Bounce play={tap.m === m ? tap.n : 0} kind="hop">
               <rect x="-50" y="-46" width="100" height="92" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="3" />
               <rect x="-50" y="-46" width="100" height="92" rx="14" fill={Art.fill.shade} style={{ pointerEvents: 'none' }} />
-              <text y="18" textAnchor="middle" fontSize="48">{ICON[m]}</text>
+              {m === 'jump' ? <g fill="none" stroke="#8fd0ff" strokeLinecap="round" strokeLinejoin="round"><path d="M -24 22 Q 8 22 8 -8" strokeWidth="9" /><path d="M -8 -10 L 8 -28 L 24 -10 Z" fill="#8fd0ff" strokeWidth="5" /></g>
+                : m === 'spin' ? <g fill="none" stroke="#8fd0ff" strokeWidth="8" strokeLinecap="round"><path d="M -24 -4 A 25 25 0 0 1 20 -15 M 24 4 A 25 25 0 0 1 -20 15" /><path d="M 25 -29 V -10 H 7 Z M -25 29 V 10 H -7 Z" fill="#8fd0ff" strokeWidth="3" strokeLinejoin="round" /></g>
+                  : <Drawn lift y="0" textAnchor="middle" dominantBaseline="central" fontSize="62">{ICON[m]}</Drawn>}
             </Art.Bounce>
           </g>;
         })}

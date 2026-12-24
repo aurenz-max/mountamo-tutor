@@ -22,7 +22,10 @@
 
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LuminaBadge, LuminaCard, LuminaCardContent, LuminaCardDescription, LuminaCardHeader,
-  LuminaCardTitle, LuminaChallengeCounter, LuminaPicture, LuminaReadAloudGlyph, answerStateClass } from '../../../ui';
+  LuminaCardTitle, LuminaChallengeCounter, LuminaPicture, LuminaReadAloudGlyph, answerStateClass,
+  LuminaDrawn,
+} from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { LetterSoundLinkMetrics } from '../../../evaluation/types';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
@@ -308,7 +311,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
           {letterModel && <div data-lever="letter-model" aria-label="Letter model"
             className="flex items-center justify-center gap-4 rounded-2xl border border-cyan-300/20 bg-cyan-950/10 px-5 py-3">
             <span className={`text-5xl font-bold ${letterColor(letterModel.letter)}`}>{letterModel.letter}</span>
-            {modelPicture && <span role="img" aria-label={letterModel.word} className="text-4xl">{letterModel.emoji}</span>}
+            {modelPicture && <span role="img" aria-label={letterModel.word} className="text-4xl"><LuminaDrawn set={drawnSet([letterModel.emoji])} emoji={letterModel.emoji} grow={1.25} /></span>}
           </div>}
 
           {/* pair_model: two letters the session never uses, each with its picture, of the item's sound kinds. */}
@@ -316,7 +319,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
             className="flex items-center justify-center gap-8 rounded-2xl border border-cyan-300/20 bg-cyan-950/10 px-5 py-3">
             {pairModel.map(m => <div key={m.letter} data-pair-model={m.letter} className="flex items-center gap-2">
               <span className={`text-4xl font-bold ${letterColor(m.letter)}`}>{m.letter}</span>
-              <span role="img" aria-label={m.word} className="text-3xl">{m.emoji}</span>
+              <span role="img" aria-label={m.word} className="text-3xl"><LuminaDrawn set={drawnSet(pairModel.map(p => p.emoji))} emoji={m.emoji} grow={1.25} /></span>
             </div>)}
           </div>}
 
@@ -325,7 +328,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
             <span aria-hidden="true" className="text-2xl">✋</span>
             {[{ ...voiceModel.quiet, buzz: false }, { ...voiceModel.buzz, buzz: true }].map(m => (
               <div key={m.word} data-voice-model={m.buzz ? 'buzz' : 'quiet'} className="flex flex-col items-center gap-1">
-                <span role="img" aria-label={m.word} className="text-4xl">{m.emoji}</span>
+                <span role="img" aria-label={m.word} className="text-4xl"><LuminaDrawn set={drawnSet([voiceModel.quiet.emoji, voiceModel.buzz.emoji])} emoji={m.emoji} grow={1.25} /></span>
                 <span aria-hidden="true" className={`text-lg ${m.buzz ? 'text-amber-300' : 'text-slate-500'}`}>{m.buzz ? '〰〰' : '—'}</span>
               </div>
             ))}
@@ -347,7 +350,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
                 {option.value.toUpperCase()}
                 {/* keyword_under_both: the same size under both cards. */}
                 {keyword && <span data-lever="card-keyword" role="img" aria-label={keyword.word}
-                  className="mt-1 block text-3xl">{keyword.emoji}</span>}
+                  className="mt-1 block text-3xl"><LuminaDrawn set={drawnSet(keywords.map(k => k.emoji))} emoji={keyword.emoji} grow={1.25} /></span>}
               </button>;
             })}
           </div>}

@@ -80,7 +80,7 @@ function Display({ params, lumina }) {
           <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx="14" fill="#fffbeb" stroke="#64748b" strokeWidth="3" />
           <rect x={-CW / 2 + 9} y={-CH / 2 + 9} width={CW - 18} height={CH - 18} rx="9" fill="none" stroke="#fcd34d" strokeWidth="2" />
           <ellipse cy={c.small ? 34 : 44} rx={c.small ? 22 : 38} ry="6" fill="#000" opacity="0.12" />
-          <text y={c.small ? 14 : 6} textAnchor="middle" dominantBaseline="middle" fontSize={c.small ? 46 : 72}>{c.pic}</text>
+          {params.emoji ? <text y={c.small ? 14 : 6} textAnchor="middle" dominantBaseline="middle" fontSize={c.small ? 46 : 72}>{c.pic}</text> : <Drawn y={c.small ? 4 : -2} textAnchor="middle" dominantBaseline="middle" fontSize={c.small ? 54 : 84}>{c.pic}</Drawn>}
         </g> : <g>
           <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx="14" fill={back} stroke="#64748b" strokeWidth="3" />
           <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx="14" fill="url(#mpShade)" />
@@ -97,7 +97,7 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="mpShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.32" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <radialGradient id="mpFelt" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#16a34a" /><stop offset="1" stopColor="#14532d" /></radialGradient>
+          <radialGradient id="mpFelt" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#17613a" /><stop offset="1" stopColor="#0a2f1d" /></radialGradient>
           <style>{`.mpFlip{animation:mpF .28s ease-out;transform-box:fill-box;transform-origin:center}@keyframes mpF{0%{transform:scaleX(0.05)}100%{transform:scaleX(1)}}.mpWig{animation:mpW .5s ease-in-out .25s;transform-box:fill-box;transform-origin:center}@keyframes mpW{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}.mpHop{animation:mpH .4s ease-out}@keyframes mpH{40%{transform:translateY(-14px)}}`}</style>
         </defs>
         <Art.Scene w={W} h={H} place="table">

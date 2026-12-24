@@ -9,8 +9,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaBadge, LuminaPrompt,
-  LuminaButton, LuminaActionButton, LuminaFeedbackCard,
+  LuminaButton, LuminaActionButton, LuminaFeedbackCard, LuminaDrawn, LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+import Art from '../../../things/placeArt';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { LeverLabMetrics } from '../../../evaluation/types';
 import type { DiagnosisEvidence } from '../../../evaluation/diagnosis/types';
@@ -50,12 +52,17 @@ const barX = (p: number) => 60 + p * 52;
 const KID_COLORS = ['#38bdf8', '#a78bfa', '#f472b6', '#facc15', '#34d399'];
 const kidR = (weight: number) => 12 + weight * 3;
 
-function Kid({ x, weight, icon, color, onTap, ...rest }: { x: number; weight: number; icon: string; color: string; onTap?: () => void }) {
-  const r = kidR(weight);
+type Drawn = ReturnType<typeof drawnSet>;
+
+function Kid({ x, weight, icon, color, set, onTap, ...rest }: { x: number; weight: number; icon: string; color: string; set: Drawn; onTap?: () => void }) {
+  const r = kidR(weight), thing = set?.get(icon);
   return (
     <g transform={`translate(${x}, ${BEAM_Y - 15 - r})`} onClick={onTap} style={{ cursor: onTap ? 'pointer' : 'default' }} {...rest}>
-      <circle r={r} fill={color} stroke="rgba(255,255,255,0.6)" strokeWidth={2} />
-      <text y={r * 0.35} textAnchor="middle" fontSize={r * 1.05} style={{ pointerEvents: 'none' }}>{icon}</text>
+      {/* A drawn kid sits on the bar, larger the more they weigh; the round target behind stays the same size. */}
+      <circle r={r} fill={thing ? 'transparent' : color} stroke={thing ? 'none' : 'rgba(255,255,255,0.6)'} strokeWidth={2} style={{ pointerEvents: 'all' }} />
+      {thing
+        ? <LuminaDrawnSvg set={set} emoji={icon} x={0} y={r + 4 - (thing.h * r * 2.4) / 2} size={r * 2.4} />
+        : <text y={r * 0.35} textAnchor="middle" fontSize={r * 1.05} style={{ pointerEvents: 'none' }}>{icon}</text>}
       <circle cx={r * 0.8} cy={-r * 0.8} r={10} fill="#0f172a" stroke="white" strokeWidth={1.5} />
       <text x={r * 0.8} y={-r * 0.8 + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill="white" style={{ pointerEvents: 'none' }}>{weight}</text>
     </g>
@@ -209,16 +216,19 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
     transform: `rotate(${angle}deg)`, transformOrigin: `${pivotX}px ${BEAM_Y}px`, transformBox: 'view-box', transition: 'transform 0.7s ease-in',
   };
 
+  const kids = drawnSet([...(ch?.given ?? []).map(k => k.icon), '🧒']), rock = drawnSet(['🪨']);
+
   const renderBalance = () => {
     const given = ch!.given ?? [];
     return (
       <>
         <g style={beamStyle} data-beam data-tilt={checked ? verdict!.tilt : 0}>
-          <rect x={MID - (SEATS + 0.5) * STEP} y={BEAM_Y - 9} width={(2 * SEATS + 1) * STEP} height={18} rx={6} fill="#8B5A2B" stroke="rgba(255,255,255,0.25)" />
+          <rect x={MID - (SEATS + 0.5) * STEP} y={BEAM_Y - 9} width={(2 * SEATS + 1) * STEP} height={18} rx={6} fill={Art.fill.woodLight} stroke="#3b2312" strokeWidth={1.5} />
+          <rect x={MID - (SEATS + 0.5) * STEP + 4} y={BEAM_Y - 7} width={(2 * SEATS + 1) * STEP - 8} height={4} rx={2} fill="#fff" opacity={0.35} />
           {Array.from({ length: 2 * SEATS + 1 }, (_, i) => i - SEATS).filter(d => d !== 0).map(d => (
             <g key={d}>
               <rect x={seatX(d) - 14} y={BEAM_Y - 12} width={28} height={6} rx={3} fill="#5b3a1a" />
-              <text data-aid x={seatX(d)} y={BEAM_Y + 26} textAnchor="middle" fontSize={12} fill="#94a3b8">{Math.abs(d)}</text>
+              <text data-aid x={seatX(d)} y={BEAM_Y + 26} textAnchor="middle" fontSize={12} fill="#e2e8f0">{Math.abs(d)}</text>
             </g>
           ))}
           {/* Empty right seats: ghost targets (help, not work). */}
@@ -229,13 +239,14 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
               <circle cx={seatX(d)} cy={BEAM_Y - 30} r={20} fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.35)" strokeDasharray="4 4" />
             </g>
           ))}
-          {given.map((k, i) => <Kid key={`g${i}`} data-given x={seatX(k.seat)} weight={k.weight} icon={k.icon} color="#fb923c" />)}
+          {given.map((k, i) => <Kid key={`g${i}`} data-given x={seatX(k.seat)} weight={k.weight} icon={k.icon} set={kids} color="#fb923c" />)}
           {placed.map(k => (
-            <Kid key={`p${k.seat}`} data-placed={k.seat} x={seatX(k.seat)} weight={k.weight} icon={k.icon || '🧒'}
+            <Kid key={`p${k.seat}`} data-placed={k.seat} x={seatX(k.seat)} weight={k.weight} icon={k.icon || '🧒'} set={kids}
               color={KID_COLORS[(k.weight - 1) % KID_COLORS.length]} onTap={() => removeKid(k.seat)} />
           ))}
         </g>
-        <polygon points={`${MID},${BEAM_Y + 9} ${MID - 34},${GROUND_Y} ${MID + 34},${GROUND_Y}`} fill="#475569" stroke="#64748b" strokeWidth={2} />
+        <polygon points={`${MID},${BEAM_Y + 9} ${MID - 34},${GROUND_Y} ${MID + 34},${GROUND_Y}`} fill={Art.fill.metal} stroke="#1e293b" strokeWidth={2} />
+        <circle cx={MID} cy={BEAM_Y + 22} r={4} fill="#334155" stroke="#e2e8f0" />
       </>
     );
   };
@@ -243,14 +254,13 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
   const renderLift = () => (
     <>
       <g style={beamStyle} data-beam data-tilt={checked ? verdict!.tilt : 0}>
-        <rect x={barX(0) - 30} y={BEAM_Y - 8} width={barX(LIFT_BAR) - barX(0) + 50} height={16} rx={5} fill="#64748b" stroke="rgba(255,255,255,0.3)" />
+        <rect x={barX(0) - 30} y={BEAM_Y - 8} width={barX(LIFT_BAR) - barX(0) + 50} height={16} rx={5} fill={Art.fill.woodLight} stroke="#3b2312" strokeWidth={1.5} />
         {Array.from({ length: LIFT_BAR + 1 }, (_, p) => (
-          <text key={p} data-aid x={barX(p)} y={BEAM_Y + 24} textAnchor="middle" fontSize={11} fill="#94a3b8">{p}</text>
+          <text key={p} data-aid x={barX(p)} y={BEAM_Y + 24} textAnchor="middle" fontSize={11} fill="#e2e8f0">{p}</text>
         ))}
         {/* The rock on the left end. */}
         <g data-rock transform={`translate(${barX(0)}, ${BEAM_Y - 34})`}>
-          <ellipse rx={34} ry={26} fill="#78716c" stroke="#a8a29e" strokeWidth={2} />
-          <text y={9} textAnchor="middle" fontSize={26} style={{ pointerEvents: 'none' }}>🪨</text>
+          <LuminaDrawnSvg set={rock} emoji="🪨" x={0} y={0} size={62} />
           <circle cx={26} cy={-20} r={11} fill="#0f172a" stroke="white" strokeWidth={1.5} />
           <text x={26} y={-16} textAnchor="middle" fontSize={12} fontWeight={700} fill="white">{ch!.rockWeight}</text>
         </g>
@@ -261,7 +271,7 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
           </g>
         ))}
         {pusherAt !== null && (
-          <Kid data-pusher={pusherAt} x={barX(pusherAt)} weight={ch!.pusherWeight ?? 1} icon="🧒" color="#38bdf8" onTap={() => tapSpot(pusherAt)} />
+          <Kid data-pusher={pusherAt} x={barX(pusherAt)} weight={ch!.pusherWeight ?? 1} icon="🧒" set={kids} color="#38bdf8" onTap={() => tapSpot(pusherAt)} />
         )}
       </g>
       {building && Array.from({ length: LIFT_BAR - 1 }, (_, i) => i + 1).filter(p => p !== fulcrum && p !== pusherAt).map(p => (
@@ -271,7 +281,7 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
       ))}
       {fulcrum !== null && (
         <polygon data-fulcrum={fulcrum} points={`${barX(fulcrum)},${BEAM_Y + 8} ${barX(fulcrum) - 26},${GROUND_Y} ${barX(fulcrum) + 26},${GROUND_Y}`}
-          fill="#475569" stroke="#94a3b8" strokeWidth={2} style={{ cursor: building ? 'pointer' : 'default' }} onClick={() => tapFulcrumSlot(fulcrum)} />
+          fill={Art.fill.metal} stroke="#1e293b" strokeWidth={2} style={{ cursor: building ? 'pointer' : 'default' }} onClick={() => tapFulcrumSlot(fulcrum)} />
       )}
     </>
   );
@@ -307,14 +317,13 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
             <div className="rounded-2xl border border-slate-700/50 bg-slate-800/40 overflow-hidden">
               <svg ref={svgRef} data-build-scene={isBalance ? 'seesaw' : 'lift'} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none"
                 style={{ maxHeight: 380, touchAction: 'manipulation' }} role="img" aria-label={isBalance ? 'Seesaw' : 'Lever and rock'}>
-                <rect width={W} height={H} fill="#0f172a" />
-                <rect y={GROUND_Y} width={W} height={H - GROUND_Y} fill="#14532d" opacity={0.5} />
+                <Art.Scene w={W} h={H} place="meadow" ground={GROUND_Y} time="night" moon={{ x: MID, y: 46 }} clouds={0} life={false} decor={false} />
                 {/* Blocks hold the bar still while the learner builds; "I'm done!" takes them away. */}
                 {!checked && (isBalance
                   ? [MID - (SEATS + 0.1) * STEP, MID + (SEATS - 0.6) * STEP].map(x => (
-                    <rect key={x} data-chock x={x} y={BEAM_Y + 9} width={30} height={GROUND_Y - BEAM_Y - 9} fill="#a16207" stroke="#ca8a04" />))
+                    <rect key={x} data-chock x={x} y={BEAM_Y + 9} width={30} height={GROUND_Y - BEAM_Y - 9} fill={Art.fill.wood} stroke="#e0b07a" />))
                   : [barX(0) - 22, barX(LIFT_BAR) - 30].map(x => (
-                    <rect key={x} data-chock x={x} y={BEAM_Y + 8} width={22} height={GROUND_Y - BEAM_Y - 8} fill="#a16207" stroke="#ca8a04" />)))}
+                    <rect key={x} data-chock x={x} y={BEAM_Y + 8} width={22} height={GROUND_Y - BEAM_Y - 8} fill={Art.fill.wood} stroke="#e0b07a" />)))}
                 {isBalance ? renderBalance() : renderLift()}
               </svg>
             </div>
@@ -326,7 +335,7 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
                     onClick={() => { SoundManager.select(); setWeight(w); }}
                     className={`min-h-[44px] min-w-[64px] rounded-xl border px-3 py-1.5 text-sm transition ${weight === w
                       ? 'border-orange-400 bg-orange-500/20 text-orange-100' : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'}`}>
-                    <span className="mr-1" style={{ fontSize: 14 + w * 2 }}>🧒</span>{w}
+                    <span className="mr-1" style={{ fontSize: 14 + w * 2 }}><LuminaDrawn set={kids} emoji="🧒" grow={1.3} /></span>{w}
                   </button>
                 ))}
               </div>

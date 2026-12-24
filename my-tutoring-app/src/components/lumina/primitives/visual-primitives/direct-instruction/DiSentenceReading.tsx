@@ -59,6 +59,8 @@
  * The workspace binding, evaluation and recap are `DiTeachingStage`.
  */
 
+import { LuminaDrawn } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import React, { useMemo } from 'react';
 import { LuminaPrintSupport } from '../../../ui/LuminaPrintSupport';
 import DiTeachingStage, { diStageMetrics, type DiStageView } from './DiTeachingStage';
@@ -142,7 +144,7 @@ function readSentences(read: SentenceReadingItem[]) {
     {read.map(done => <div key={done.id} data-sentence-read={done.text}
       className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-3 py-1">
       <span className="text-sm font-semibold text-white">{done.text}</span>
-      <span className="text-xl leading-none" aria-hidden="true">{done.emoji || '✅'}</span>
+      <span className="text-xl leading-none" aria-hidden="true">{done.emoji ? <LuminaDrawn set={drawnSet(read.flatMap(r => r.emoji ? [r.emoji] : []))} emoji={done.emoji} grow={1.5} /> : '✅'}</span>
     </div>)}
   </div>;
 }

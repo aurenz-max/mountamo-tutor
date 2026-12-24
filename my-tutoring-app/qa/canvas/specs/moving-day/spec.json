@@ -35,7 +35,8 @@
     "Blind round 2: the last unit's take-back target covered the lane's middle, so tapping there stalled at 4-5 units. Take-back removed: laying units never changes the goal, a unit past the end is ordinary measuring, and the lesson has Start over.",
     "Judge 12-07 (must): on problems 2, 3 and 5 the gaps and the furniture were on one screen at one scale, so they could be compared by eye. With `split` the room and the hall are two places (a door button in each); in the hall each gap is a door tile showing the units laid along it, small, so the laid units are the only bridge. Lying pieces' grab area is 48px tall.",
     "Judge round 4 (must): the piece that fit was always the shortest (or the two shortest). Problem 2 is now an exact fit with the middle piece (5, 6, 7 for a 6 gap); problem 3's answer is 3 and 6, while the two shortest make 8; problem 4 is an exact fit with the middle piece in long blocks, and its miss is the bed whose block count is nearest the card's 6.",
-    "Judge round 4 (should, taken): standing pieces are now things carried and laid down in the gap (a ladder, a mirror), not a bookcase that would stand there on its width."
+    "Judge round 4 (should, taken): standing pieces are now things carried and laid down in the gap (a ladder, a mirror), not a bookcase that would stand there on its width.",
+    "2026-12-24: redrawn in Lumina's look: library drawings on wooden crates that keep their exact lengths, a lit back wall and wooden doors. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

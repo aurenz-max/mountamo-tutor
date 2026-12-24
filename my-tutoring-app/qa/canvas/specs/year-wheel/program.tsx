@@ -44,6 +44,9 @@ function Display({ params, lumina }) {
     : mode === 'events' ? events.every((e, i) => place[i] !== null && seasonOf(place[i]) === e[2])
     : steps.length === forward.length && forward.every(k => steps.includes(k));
 
+  // An autumn leaf, orange and brown: the library's leaf is a green one, which would show the wrong season.
+  const autumnLeaf = (x, y, s) => <g transform={`translate(${x}, ${y}) scale(${s / 40}) rotate(28)`} style={{ pointerEvents: 'none' }}><path d="M 0 19 C -17 10 -17 -8 0 -20 C 17 -8 17 10 0 19 Z" fill="#d9691e" /><path d="M 0 19 C -17 10 -17 -8 0 -20 C 17 -8 17 10 0 19 Z" fill={Art.fill.shade} stroke="#ffc58a" strokeWidth="1.8" /><path d="M 0 26 V -14 M 0 9 L -9 2 M 0 9 L 9 2 M 0 0 L -9 -7 M 0 0 L 9 -7 M 0 -8 L -5 -12 M 0 -8 L 5 -12" fill="none" stroke="#7a3410" strokeWidth="1.7" strokeLinecap="round" /></g>;
+  const seasonPic = (e, x, y, s) => (e === '🍂' ? autumnLeaf(x, y, s) : <Drawn lift x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</Drawn>);
   const cardWord = i => (mode === 'seasons' ? cardsInit[i] : mode === 'months' ? MONTH[cardsInit[i]] : events[i][1]);
   useEffect(() => {
     lumina.goal(goalMet);
@@ -100,10 +103,10 @@ function Display({ params, lumina }) {
     return <g key={'k' + i} id={'card-' + i} onClick={e => { e.stopPropagation(); tapCard(i); }} style={{ cursor: 'pointer' }}>
       <rect x={x} y={y} width={w} height={h} rx="10" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
       {mode === 'events'
-        ? <g><text x={x + 30} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="32">{events[i][0]}</text>
+        ? <g><Drawn lift x={x + 30} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="38">{events[i][0]}</Drawn>
           <text x={x + 56} y={y + h / 2 + 5} fontSize="15" fill="#e2e8f0">{events[i][1]}</text></g>
         : mode === 'seasons'
-          ? <g><text x={x + 28} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="24">{SEASON[cardsInit[i]].e}</text>
+          ? <g>{seasonPic(SEASON[cardsInit[i]].e, x + 28, y + h / 2, 32)}
             <text x={x + 52} y={y + h / 2 + 6} fontSize="17" fill="#e2e8f0">{cardsInit[i]}</text></g>
           : <text x={x + w / 2} y={y + h / 2 + 6} textAnchor="middle" fontSize={perCol > 1 ? 15 : 18} fill="#e2e8f0">{MONTH[cardsInit[i]]}</text>}
     </g>;
@@ -112,7 +115,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Year Wheel" caption={mode === 'count' ? 'Tap a month to put a footprint on it. Tap again to take it off.' : 'Tap a card, then a place on the ring. Tap the tray to take a card back.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         {mode === 'seasons'
           ? [0, 1, 2, 3].map(q => {
             const a0 = ang(q * 3) - 3 * half, a1 = ang(q * 3) + 3 * half;
@@ -121,7 +124,7 @@ function Display({ params, lumina }) {
             return <g key={'q' + q}>
               <path id={'slot-' + q} d={wedgePath(a0, a1, RO, RI)} fill={s ? '#1e293b' : '#0f172a'} stroke="#94a3b8" strokeWidth="2" strokeDasharray={s ? 'none' : '6 5'} onClick={() => tapSlot(q)} style={{ cursor: 'pointer' }} />
               {s && <g onClick={() => tapSlot(q)} style={{ cursor: 'pointer' }}>
-                <text x={lx} y={ly - 10} textAnchor="middle" dominantBaseline="central" fontSize="30">{SEASON[s].e}</text>
+                {seasonPic(SEASON[s].e, lx, ly - 16, 42)}
                 <text x={lx} y={ly + 22} textAnchor="middle" fontSize="16" fill={pick === i && !g ? '#22d3ee' : '#e2e8f0'}>{s}</text></g>}
             </g>;
           })
@@ -136,10 +139,10 @@ function Display({ params, lumina }) {
               {label
                 ? <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight={given.includes(k) || mode !== 'months' ? 400 : 600} fill={mode === 'months' && i >= 0 && pick === i ? '#22d3ee' : '#e2e8f0'}>{label}</text>
                 : <circle cx={lx} cy={ly} r="16" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />}
-              {evs.map((j, n) => <text key={'e' + j} x={ex + n * 14} y={ey} textAnchor="middle" dominantBaseline="central" fontSize="28">{events[j][0]}</text>)}
-              {mode === 'count' && k === target && <text x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize="24">{markE}</text>}
+              {evs.map((j, n) => <Drawn lift key={'e' + j} x={ex + n * 14} y={ey} textAnchor="middle" dominantBaseline="central" fontSize="36">{events[j][0]}</Drawn>)}
+              {mode === 'count' && k === target && <Drawn lift x={mx} y={my} textAnchor="middle" dominantBaseline="central" fontSize="32">{markE}</Drawn>}
               {mode === 'count' && steps.includes(k) && <g><circle cx={fx} cy={fy} r="15" fill="#f1f5f9" />
-                <text x={fx} y={fy} textAnchor="middle" dominantBaseline="central" fontSize="24">👣</text></g>}
+                {[[-5, 2.5], [5, -2.5]].map(([a, b]) => <g key={a} fill="#1c2b4d"><ellipse cx={fx + a} cy={fy + b - 2.5} rx="3.4" ry="4.6" /><ellipse cx={fx + a} cy={fy + b + 5} rx="2.5" ry="2.8" /></g>)}</g>}
             </g>;
           })}
         <circle cx={CX} cy={CY} r={RI - 6} fill="#0f172a" stroke="#475569" strokeWidth="2" />
@@ -149,7 +152,7 @@ function Display({ params, lumina }) {
           const tx = -Math.sin(s1), ty = Math.cos(s1), nx = Math.cos(s1), ny = Math.sin(s1);
           return <g><path d={`M${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1}`} fill="none" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
             <path d={`M${x1 + tx * 20} ${y1 + ty * 20} L${x1 + nx * 12} ${y1 + ny * 12} L${x1 - nx * 12} ${y1 - ny * 12} Z`} fill="#e2e8f0" /></g>; })()}
-        {mode === 'events' && shade && SEASONS.map(sn => { const [sx, sy] = pt(ang(SEASON[sn].q * 3), RI - 40); return <text key={'s' + sn} x={sx} y={sy} textAnchor="middle" dominantBaseline="central" fontSize="26">{SEASON[sn].e}</text>; })}
+        {mode === 'events' && shade && SEASONS.map(sn => { const [sx, sy] = pt(ang(SEASON[sn].q * 3), RI - 40); return <g key={'s' + sn}>{seasonPic(SEASON[sn].e, sx, sy, 34)}</g>; })}
         {mode === 'count' && (() => { const [px, py] = pt(ang(now), RI + 6); return <g>
           <path d={`M${CX} ${CY} L${px} ${py}`} stroke="#22d3ee" strokeWidth="5" strokeLinecap="round" />
           <circle cx={CX} cy={CY} r="8" fill="#22d3ee" />

@@ -210,6 +210,30 @@ function getThemeBackground(theme: LabTheme): string {
 // Sun component (draggable along arc)
 // =============================================================================
 
+/** The child whose shadow is measured: feet on the ground, head on the neck, arms held out as the old figure had them. */
+function Child({ x, ground, neck }: { x: number; ground: number; neck: number }) {
+  const at = (t: number) => ground - (ground - neck) * t;
+  return (
+    <g strokeLinecap="round" fill="none">
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <path d={`M${x + s * 2.5} ${at(0.45)} L${x + s * 5} ${ground - 1}`} stroke="#2d4a78" strokeWidth={5} />
+          <path d={`M${x + s * 5} ${ground} h${s * 4}`} stroke="#cbd5e1" strokeWidth={3} />
+          <path d={`M${x + s * 5} ${at(0.88)} L${x + s * 15} ${at(0.66)}`} stroke="#d97b2b" strokeWidth={4.5} />
+          <circle cx={x + s * 16} cy={at(0.64)} r={2.4} fill="#c98a5c" />
+        </g>
+      ))}
+      {['#d97b2b', 'url(#roundShade)'].map((fill) => (
+        <path key={fill} fill={fill} d={`M${x - 6} ${at(0.95)} Q${x} ${at(1.02)} ${x + 6} ${at(0.95)} L${x + 6} ${at(0.4)} H${x - 6} Z`} />
+      ))}
+      <circle cx={x} cy={neck - 9} r={10} fill="url(#faceFill)" />
+      <path d={`M${x - 10} ${neck - 8} A10 10 0 0 1 ${x + 10} ${neck - 8} Q${x + 5} ${neck - 15} ${x - 3} ${neck - 14} Q${x - 8} ${neck - 13} ${x - 10} ${neck - 8} Z`} fill="#4a2c1a" />
+      <circle cx={x - 3.4} cy={neck - 8} r={1.1} fill="#1e1410" /><circle cx={x + 3.4} cy={neck - 8} r={1.1} fill="#1e1410" />
+      <path d={`M${x - 3} ${neck - 4} q3 2.4 6 0`} stroke="#5b2a1c" strokeWidth={1.1} />
+    </g>
+  );
+}
+
 function Sun({ x, y, isDragging }: { x: number; y: number; isDragging: boolean }) {
   return (
     <g>
@@ -256,7 +280,7 @@ function ModelPanel({ altitude, azimuth }: { altitude: number; azimuth: number }
   const tip = azimuth < 80 ? X + len : azimuth > 100 ? X - len : X;
   return (
     <svg width={W} height={74} viewBox={`0 0 ${W} 74`} aria-hidden className="rounded-lg bg-slate-800/60">
-      <rect x={0} y={G} width={W} height={12} fill="rgba(34,197,94,0.35)" />
+      <rect x={0} y={G} width={W} height={12} fill="#33694a" />
       {tip === X ? <ellipse cx={X} cy={G + 1} rx={6} ry={2} fill="rgba(0,0,0,0.6)" />
         : <line x1={X} y1={G + 1} x2={tip} y2={G + 1} stroke="rgba(0,0,0,0.6)" strokeWidth={4} strokeLinecap="round" />}
       <rect x={X - 4} y={G - H} width={8} height={H} fill="#94A3B8" rx={1} />
@@ -569,13 +593,18 @@ const LightShadowLabSurface = ({ data, className = '', runtimePlanItemId }: Ligh
           >
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={drawSun && sunAltitude > 30 ? '#1e40af' : '#0f172a'} />
-                <stop offset="100%" stopColor={drawSun && sunAltitude > 30 ? '#3b82f6' : '#1e293b'} />
+                <stop offset="0%" stopColor={drawSun && sunAltitude > 30 ? '#13294f' : '#0b1226'} />
+                <stop offset="100%" stopColor={drawSun && sunAltitude > 30 ? '#2c5a94' : '#1b2740'} />
               </linearGradient>
               <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={theme === 'playground' ? '#166534' : '#374151'} />
-                <stop offset="100%" stopColor={theme === 'playground' ? '#14532d' : '#1f2937'} />
+                <stop offset="0%" stopColor={theme === 'playground' ? '#3a7a52' : '#5a6678'} />
+                <stop offset="100%" stopColor={theme === 'playground' ? '#12301f' : '#1c2533'} />
               </linearGradient>
+              <linearGradient id="roundShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.35" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#020617" stopOpacity="0.5" />
+              </linearGradient>
+              <radialGradient id="crownFill" cx="0.38" cy="0.28" r="0.8"><stop offset="0" stopColor="#4fae5f" /><stop offset="1" stopColor="#14532d" /></radialGradient>
+              <radialGradient id="faceFill" cx="0.4" cy="0.32" r="0.8"><stop offset="0" stopColor="#e2a878" /><stop offset="1" stopColor="#8a5433" /></radialGradient>
             </defs>
 
             <rect x={0} y={0} width={SVG_WIDTH} height={GROUND_Y} fill="url(#skyGrad)" />
@@ -628,24 +657,33 @@ const LightShadowLabSurface = ({ data, className = '', runtimePlanItemId }: Ligh
             {/* Object */}
             {primaryObject.type === 'tree' ? (
               <g>
-                <rect x={OBJECT_X - 4} y={GROUND_Y - objectHeightPx} width={8} height={objectHeightPx} fill="#92400E" rx={2} />
-                <circle cx={OBJECT_X} cy={GROUND_Y - objectHeightPx - 15} r={22} fill="#22C55E" opacity={0.9} />
+                {[['#6b4426', 1], ['url(#roundShade)', 2]].map(([fill, k]) => (
+                  <path key={k} fill={fill as string} d={`M${OBJECT_X - 7} ${GROUND_Y} Q${OBJECT_X - 3} ${GROUND_Y - 6} ${OBJECT_X - 3} ${GROUND_Y - objectHeightPx} H${OBJECT_X + 3} Q${OBJECT_X + 3} ${GROUND_Y - 6} ${OBJECT_X + 7} ${GROUND_Y} Z`} />
+                ))}
+                {[[-11, -9, 12], [11, -8, 12], [-6, -22, 13], [7, -23, 12], [0, -14, 14]].map(([dx, dy, r]) => (
+                  <circle key={`${dx}${dy}`} cx={OBJECT_X + dx} cy={GROUND_Y - objectHeightPx + dy} r={r} fill="url(#crownFill)" />
+                ))}
               </g>
             ) : primaryObject.type === 'stick_figure' ? (
               <g>
-                <line x1={OBJECT_X} y1={GROUND_Y - objectHeightPx * 0.4} x2={OBJECT_X} y2={GROUND_Y} stroke="#F59E0B" strokeWidth={3} />
-                <circle cx={OBJECT_X} cy={GROUND_Y - objectHeightPx * 0.4 - 12} r={10} fill="#F59E0B" />
-                <line x1={OBJECT_X - 15} y1={GROUND_Y - objectHeightPx * 0.25} x2={OBJECT_X + 15} y2={GROUND_Y - objectHeightPx * 0.25} stroke="#F59E0B" strokeWidth={2.5} />
-                <line x1={OBJECT_X} y1={GROUND_Y} x2={OBJECT_X - 10} y2={GROUND_Y + 2} stroke="#F59E0B" strokeWidth={2.5} />
-                <line x1={OBJECT_X} y1={GROUND_Y} x2={OBJECT_X + 10} y2={GROUND_Y + 2} stroke="#F59E0B" strokeWidth={2.5} />
+                <Child x={OBJECT_X} ground={GROUND_Y} neck={GROUND_Y - objectHeightPx * 0.4 - 3} />
               </g>
             ) : primaryObject.type === 'building' ? (
-              <rect x={OBJECT_X - 15} y={GROUND_Y - objectHeightPx} width={30} height={objectHeightPx}
-                fill="#8B5CF6" stroke="#A78BFA" strokeWidth={1} rx={2} />
+              <g>
+                <rect x={OBJECT_X - 15} y={GROUND_Y - objectHeightPx} width={30} height={objectHeightPx} fill="#7b6a8f" rx={1} />
+                {Array.from({ length: Math.max(1, Math.floor((objectHeightPx - 14) / 13)) }, (_, row) => [-10, -2.5, 5].map((dx) => (
+                  <rect key={`${row}${dx}`} x={OBJECT_X + dx} y={GROUND_Y - objectHeightPx + 6 + row * 13} width={5} height={7} rx={0.5} fill="#22304a" stroke="#a89abb" strokeWidth={0.6} />
+                )))}
+                <rect x={OBJECT_X - 15} y={GROUND_Y - objectHeightPx} width={30} height={objectHeightPx} fill="url(#roundShade)" rx={1} />
+                <rect x={OBJECT_X - 17} y={GROUND_Y - objectHeightPx} width={34} height={3} rx={1} fill="#a89abb" />
+              </g>
             ) : (
               <g>
-                <line x1={OBJECT_X} y1={GROUND_Y} x2={OBJECT_X} y2={GROUND_Y - objectHeightPx} stroke="#94A3B8" strokeWidth={3} />
-                <rect x={OBJECT_X} y={GROUND_Y - objectHeightPx} width={18} height={12} fill="#EF4444" rx={1} />
+                <rect x={OBJECT_X - 1.5} y={GROUND_Y - objectHeightPx} width={3} height={objectHeightPx} rx={1} fill="#aab6c6" />
+                <rect x={OBJECT_X - 1.5} y={GROUND_Y - objectHeightPx} width={3} height={objectHeightPx} rx={1} fill="url(#roundShade)" />
+                {['#c2413f', 'url(#roundShade)'].map((fill) => (
+                  <path key={fill} fill={fill} d={`M${OBJECT_X + 1} ${GROUND_Y - objectHeightPx + 1} q5 -3 9 0 t9 0 v11 q-5 3 -9 0 t-9 0 Z`} />
+                ))}
               </g>
             )}
 

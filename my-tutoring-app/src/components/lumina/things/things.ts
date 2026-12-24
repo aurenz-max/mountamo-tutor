@@ -47,7 +47,8 @@ const COLOURS = /\b(red|orange|yellow|green|blue|purple|violet|pink|brown|black|
 export const namesColour = (words: readonly (string | undefined)[]): boolean => words.some(w => !!w && COLOURS.test(w));
 
 const files = new Map<string, Promise<string | null>>();
-const asData = (src: string): Promise<string | null> => {
+/** A picture file as a data address, or null when it does not load. */
+export const asData = (src: string): Promise<string | null> => {
   let file = files.get(src);
   if (!file) {
     file = fetch(src).then(r => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status))))).then(b => new Promise<string>((done, fail) => {

@@ -13,7 +13,8 @@
     "The number of places on the mat is the number of beats; the ask says the count only when the child chooses the word.",
     "Eval heal 12-21 (blind play): problems 4 and 5 now show one picture each with 5 and 6 cards (were three pictures and 7 and 10 cards, too many for K); no card is coloured differently.",
     "Eval heal 12-21 round 2: grades raised to 1 only: the syllable cards are printed and do not speak, so a K child who cannot read them can only guess. K keeps clap-the-word and robot-talk for counting beats.",
-    "Eval judge 12-21: every card in a problem prints at one size (the longest card sets it), so short decoys do not stand out."
+    "Eval judge 12-21: every card in a problem prints at one size (the longest card sets it), so short decoys do not stand out.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

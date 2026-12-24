@@ -70,7 +70,7 @@ function Display({ params, lumina }) {
     return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.08 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-42" y="-42" width="84" height="84" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-      <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="50">{it.pic}</text>
+      <Drawn y="3" textAnchor="middle" dominantBaseline="middle" lift fontSize="60">{it.pic}</Drawn>
     </g>;
   };
 
@@ -85,7 +85,7 @@ function Display({ params, lumina }) {
         {center
           ? <g id="centre">
               <circle cx={CX} cy={CY} r="62" fill="#334155" stroke="#64748b" strokeWidth="3" />
-              <text x={CX} y={CY + (center.label ? -10 : 3)} textAnchor="middle" dominantBaseline="middle" fontSize={center.label ? 46 : 60}>{center.pic}</text>
+              <Drawn x={CX} y={CY + (center.label ? -14 : 2)} textAnchor="middle" dominantBaseline="middle" lift fontSize={center.label ? 58 : 76}>{center.pic}</Drawn>
               {center.label ? <text x={CX} y={CY + 38} textAnchor="middle" fontSize="22" fontWeight="700" fill="#e2e8f0">{center.label}</text> : null}
             </g>
           : <circle id="place-c" cx={CX} cy={CY} r="62" fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />}

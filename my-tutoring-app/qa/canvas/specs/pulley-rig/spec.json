@@ -18,7 +18,8 @@
     "Problem 5 crate is 8 bricks (was 6): four strands share it 2 each, a whole-brick share, so the one-pull problem asks for counting strands, not a 1.5-brick split (judge round 1 must).",
     "A crate pulley with no beam pulley left to go over now drops its free end loose to the ground, in place of a rope end stopping under the beam that looked like a drawing fault (both blind players).",
     "Crates over 6 bricks lay them 4 to a row so 8 bricks fit inside the crate.",
-    "The last pull counts as soon as the crate starts to rise: a Check tapped while the crate was still going up said not yet for a right rig (blind round 3)."
+    "The last pull counts as soon as the crate starts to rise: a Check tapped while the crate was still going up said not yet for a right rig (blind round 3).",
+    "12-24: a lattice steel crane beam, steel pulleys, a planked crate of bricks and rope, in the yard at night. Only the drawing changed."
   ],
   "problems": [
     {

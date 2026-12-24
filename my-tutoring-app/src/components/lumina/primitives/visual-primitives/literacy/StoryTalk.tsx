@@ -48,7 +48,9 @@ import {
   LuminaCardTitle,
   LuminaChallengeCounter,
   LuminaReadAloudGlyph,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import JudgedMicPanel from '../../../components/JudgedMicPanel';
 import {
   usePrimitiveEvaluation,
@@ -364,7 +366,7 @@ const StoryTalk: React.FC<StoryTalkProps> = ({ data, className }) => {
                         {currentItem.story}
                       </p>
                       <div className="mt-4 flex items-center justify-center gap-2">
-                        <span className="text-4xl">{currentItem.answerEmoji}</span>
+                        <span className="text-4xl"><LuminaDrawn set={drawnSet([currentItem.answerEmoji])} emoji={currentItem.answerEmoji} grow={1.4} /></span>
                         <span className="text-lg font-semibold text-emerald-200">
                           {currentItem.answer}
                         </span>

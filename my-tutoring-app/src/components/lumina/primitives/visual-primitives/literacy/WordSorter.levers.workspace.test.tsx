@@ -12,6 +12,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -33,7 +34,7 @@ it('group_pictures: a picture on every mat in the commit, none marked; the credi
   expect(q(h, '[data-lever="group-picture"]')).toHaveLength(0);
   h.say('dog'); h.feedback('incorrect', 'retry');
   const receipt = h.dispatch('pull_lever', { lever: 'group_pictures' });
-  expect(q(h, '[data-lever="group-picture"]').map(e => e.textContent)).toEqual(['🐾', '🍎']);
+  expect(q(h, '[data-lever="group-picture"]').map(shownText)).toEqual(['🐾', '🍎']);
   expect(String(receipt.state.task!.demand.onScreen)).toMatch(/every group mat/);
   expect(q(h, '.border-emerald-400\\/40')).toHaveLength(0);
   h.say('Animals'); h.feedback('correct');
@@ -48,7 +49,7 @@ it('filed_examples: offered once a word is credited; shows only credited words, 
   expect(levers(h)).toEqual(['group_pictures', 'filed_examples']);
   expect(q(h, '[data-lever="filed-word"]')).toHaveLength(0);
   h.dispatch('pull_lever', { lever: 'filed_examples' });
-  expect(q(h, '[data-lever="filed-word"]').map(e => e.textContent)).toEqual(['🐕dog']);
+  expect(q(h, '[data-lever="filed-word"]').map(shownText)).toEqual(['🐕dog']);
   expect(h.dispatch('pull_lever', { lever: 'filed_examples' }).status).not.toBe('ok');
   h.say('Food'); h.feedback('correct', 'advance'); h.confirmVisible();
   expect(q(h, '[data-lever="filed-word"]')).toHaveLength(0);

@@ -1,5 +1,7 @@
 'use client';
 
+import { LuminaDrawn } from '../../ui';
+import { drawnSet, namesColour } from '../../things/things';
 import React from 'react';
 
 export interface ObjectItem {
@@ -28,6 +30,8 @@ export const ObjectCollection: React.FC<ObjectCollectionProps> = ({ data }) => {
     scattered: 'flex flex-wrap gap-6 justify-center items-center'
   };
 
+  const art = namesColour(items.flatMap((i) => [i.name, ...(i.attributes ?? [])])) ? null : drawnSet(items.map((i) => i.icon || '●'));
+
   const renderObjects = (item: ObjectItem) => {
     const objects = [];
     for (let i = 0; i < item.count; i++) {
@@ -40,7 +44,7 @@ export const ObjectCollection: React.FC<ObjectCollectionProps> = ({ data }) => {
         >
           {/* Object Icon/Emoji */}
           <div className="text-5xl drop-shadow-lg transform transition-transform hover:scale-110">
-            {item.icon || '●'}
+            <LuminaDrawn set={art} emoji={item.icon || '●'} grow={1.2} lift />
           </div>
 
           {/* Optional attributes display */}

@@ -98,7 +98,7 @@ function Display({ params, lumina }) {
         {/* the sign that says where the garages are */}
         <rect x="262" y="66" width="5" height="80" fill="#94a3b8" /><rect x="350" y="66" width="5" height="80" fill="#94a3b8" />
         <path d="M 236 32 l 5 -4 h 144 l -5 4 Z" fill="#93c5fd" /><rect x="236" y="32" width="144" height="58" rx="6" fill="#1d4ed8" stroke="#e2e8f0" strokeWidth="2" />
-        <text x="308" y="56" textAnchor="middle" fontSize="18" fontWeight="700" fill="#ffffff">🔧 Garages</text>
+        <Drawn x="258" y="50" textAnchor="middle" dominantBaseline="middle" fontSize="24">🔧</Drawn><text x="319" y="56" textAnchor="middle" fontSize="18" fontWeight="700" fill="#ffffff">Garages</text>
         <text x="308" y="79" textAnchor="middle" fontSize="17" fill="#ffffff">every {every} km</text>
         <g transform={`translate(28 ${ROAD})`}>{truck()}</g>
         <g transform={`translate(430 ${ROAD})`}>{car(true)}</g>

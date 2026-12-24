@@ -8,7 +8,10 @@ import {
   LuminaPanel,
   LuminaButton,
   LuminaCallout,
+  LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+import Art from '../../../things/placeArt';
 
 /**
  * Pulley System Builder - Interactive pulley system for teaching simple machines
@@ -471,48 +474,15 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
   }, [isPulling, canLift]);
 
   // Get theme-specific styles
+  // The frame, the rope and the wheels as what they are made of. The place behind says where the pulley works.
   const getThemeStyles = () => {
+    const steel = { pulleyColor: Art.fill.metal, ropeColor: '#d9b27c' };
     switch (theme) {
-      case 'crane':
-        return {
-          frameColor: '#FFD700',
-          ropeColor: '#8B4513',
-          backgroundColor: '#87CEEB',
-          groundColor: '#D2B48C',
-          pulleyColor: '#4A4A4A',
-        };
-      case 'flagpole':
-        return {
-          frameColor: '#C0C0C0',
-          ropeColor: '#FFFFFF',
-          backgroundColor: '#87CEEB',
-          groundColor: '#228B22',
-          pulleyColor: '#B8860B',
-        };
-      case 'well':
-        return {
-          frameColor: '#8B4513',
-          ropeColor: '#DEB887',
-          backgroundColor: '#4A90A4',
-          groundColor: '#654321',
-          pulleyColor: '#333333',
-        };
-      case 'construction':
-        return {
-          frameColor: '#FF6600',
-          ropeColor: '#333333',
-          backgroundColor: '#B0C4DE',
-          groundColor: '#808080',
-          pulleyColor: '#2F4F4F',
-        };
-      default:
-        return {
-          frameColor: '#6366F1',
-          ropeColor: '#1F2937',
-          backgroundColor: '#1E293B',
-          groundColor: '#374151',
-          pulleyColor: '#4B5563',
-        };
+      case 'crane': return { ...steel, frameColor: Art.fill.gold, postColor: '#d97706', place: 'meadow' };
+      case 'flagpole': return { frameColor: Art.fill.metal, postColor: '#94a3b8', ropeColor: '#f1f5f9', pulleyColor: Art.fill.gold, place: 'park' };
+      case 'well': return { ...steel, frameColor: Art.fill.woodLight, postColor: '#a9713c', place: 'farm' };
+      case 'construction': return { ...steel, frameColor: Art.fill.metal, postColor: '#94a3b8', place: 'meadow' };
+      default: return { ...steel, frameColor: Art.fill.woodLight, postColor: '#a9713c', place: 'meadow' };
     }
   };
 
@@ -619,7 +589,7 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
             y1={-radius - 5}
             x2={0}
             y2={-radius - 25}
-            stroke={themeStyles.frameColor}
+            stroke={themeStyles.postColor}
             strokeWidth={4}
           />
         )}
@@ -638,7 +608,7 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
           cy={0}
           r={radius}
           fill={themeStyles.pulleyColor}
-          stroke={isHovered ? '#A855F7' : '#666666'}
+          stroke={isHovered ? '#A855F7' : '#1e293b'}
           strokeWidth={isHovered ? 3 : 2}
         />
 
@@ -648,7 +618,8 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
           cy={0}
           r={radius - 5}
           fill="none"
-          stroke="#333333"
+          stroke="#334155"
+          strokeOpacity={0.7}
           strokeWidth={3}
         />
 
@@ -657,7 +628,8 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
           cx={0}
           cy={0}
           r={5}
-          fill="#888888"
+          fill="#0f172a"
+          stroke="#e2e8f0"
         />
 
         {/* Type indicator */}
@@ -1001,40 +973,15 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
     const loadX = loadPos.x;
     const loadY = loadPos.y;
     const loadSize = 60;
+    const loadIcon = theme === 'well' ? '🪣' : theme === 'flagpole' ? ':flag' : '📦';
 
     return (
       <g transform={`translate(${loadX}, ${loadY})`}>
-        {/* Load shadow */}
-        <rect
-          x={-loadSize / 2 + 5}
-          y={5}
-          width={loadSize}
-          height={loadSize}
-          rx={8}
-          fill="rgba(0,0,0,0.3)"
-        />
+        {/* The hook on the end of the rope. A pull that is strong enough lights the load. */}
+        <path d="M 0 -30 V -8 q 9 2 7 10 q -4 8 -12 3" fill="none" stroke="#cbd5e1" strokeWidth={4} strokeLinecap="round" />
+        {canLift && isPulling && <rect x={-loadSize / 2 - 6} y={-4} width={loadSize + 12} height={loadSize + 8} rx={10} fill="rgba(16,185,129,0.12)" stroke="#10B981" strokeWidth={3} />}
 
-        {/* Load box */}
-        <rect
-          x={-loadSize / 2}
-          y={0}
-          width={loadSize}
-          height={loadSize}
-          rx={8}
-          fill={theme === 'well' ? '#8B4513' : '#4F46E5'}
-          stroke={canLift && isPulling ? '#10B981' : '#6366F1'}
-          strokeWidth={canLift && isPulling ? 4 : 2}
-        />
-
-        {/* Load icon */}
-        <text
-          x={0}
-          y={loadSize / 2 + 5}
-          textAnchor="middle"
-          fontSize={30}
-        >
-          {theme === 'well' ? '🪣' : theme === 'flagpole' ? '🚩' : '📦'}
-        </text>
+        <LuminaDrawnSvg set={drawnSet([loadIcon])} emoji={loadIcon} x={0} y={loadSize / 2} size={loadSize * 1.1} />
 
         {/* Weight label */}
         <text
@@ -1139,24 +1086,7 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
               style={{ maxHeight: '450px', touchAction: 'none' }}
               onClick={handleAddPulley}
             >
-              {/* Background gradient */}
-              <defs>
-                <linearGradient id="pulleySkyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor={themeStyles.backgroundColor} stopOpacity={0.3} />
-                  <stop offset="100%" stopColor="#1E293B" />
-                </linearGradient>
-              </defs>
-              <rect x={0} y={0} width={svgWidth} height={svgHeight} fill="url(#pulleySkyGradient)" />
-
-              {/* Grid */}
-              <g opacity="0.1">
-                {Array.from({ length: Math.floor(svgWidth / 50) }).map((_, i) => (
-                  <line key={`v${i}`} x1={i * 50} y1={0} x2={i * 50} y2={svgHeight} stroke="#94A3B8" strokeWidth="0.5" />
-                ))}
-                {Array.from({ length: Math.floor(svgHeight / 50) }).map((_, i) => (
-                  <line key={`h${i}`} x1={0} y1={i * 50} x2={svgWidth} y2={i * 50} stroke="#94A3B8" strokeWidth="0.5" />
-                ))}
-              </g>
+              <Art.Scene w={svgWidth} h={svgHeight} place={themeStyles.place} ground={svgHeight - 50} time="night" moon={{ x: 60, y: 90 }} clouds={0} life={false} decor={false} />
 
               {/* Frame/Ceiling */}
               <rect
@@ -1166,16 +1096,6 @@ const PulleySystemBuilder: React.FC<PulleySystemBuilderProps> = ({ data, classNa
                 height={15}
                 fill={themeStyles.frameColor}
                 rx={3}
-              />
-
-              {/* Ground */}
-              <rect
-                x={0}
-                y={svgHeight - 50}
-                width={svgWidth}
-                height={50}
-                fill={themeStyles.groundColor}
-                opacity={0.3}
               />
 
               {/* Rope */}

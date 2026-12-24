@@ -47,7 +47,7 @@ function Display({ params, lumina }) {
         <circle r={r * 0.2} fill="#52525b" /></g>
       <path d={`M ${-r * 0.84} ${-r * 0.26} A ${r * 0.88} ${r * 0.88} 0 0 1 ${-r * 0.2} ${-r * 0.86}`} fill="none" stroke="#9ca3af" strokeWidth="2" opacity="0.6" />
     </g>;
-    const driver = (x, y, s) => <text x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">👷</text>;
+    const driver = (x, y, s) => <Drawn x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">👷</Drawn>;
     // A hydraulic ram: a dark sleeve and a bright rod.
     const ram = (a, b) => { const m = { x: a.x + (b.x - a.x) * 0.55, y: a.y + (b.y - a.y) * 0.55 }; return <g strokeLinecap="round"><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e5e7eb" strokeWidth="4" /><line x1={a.x} y1={a.y} x2={m.x} y2={m.y} stroke="#3f3f46" strokeWidth="8" /><line x1={a.x} y1={a.y - 1.5} x2={m.x} y2={m.y - 1.5} stroke="#71717a" strokeWidth="2" /></g>; };
     const pin = (p, r) => <g><circle cx={p.x} cy={p.y} r={r} fill="#3f3f46" stroke={Art.line('#3f3f46')} strokeWidth="1" /><circle cx={p.x - r * 0.2} cy={p.y - r * 0.2} r={r * 0.42} fill="#d4d4d8" /></g>;

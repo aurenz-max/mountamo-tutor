@@ -195,6 +195,78 @@
    "named": "A surprised child"
   },
   {
+   "id": "angry-boy-light-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and an angry face",
+   "about": "This child feels angry.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "eca0e88d64e2ae9a.webp",
+     "width": 422,
+     "height": 496
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry boy"
+  },
+  {
+   "id": "angry-boy-medium-dark-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and an angry face",
+   "about": "This child feels angry.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7bef2aa532b37090.webp",
+     "width": 422,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry boy"
+  },
+  {
    "id": "angry-face-drawing",
    "words": [
     "angry",
@@ -223,6 +295,42 @@
      "file": "6e8c40f437da5877.webp",
      "width": 437,
      "height": 478
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry girl"
+  },
+  {
+   "id": "angry-girl-medium-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and an angry face",
+   "about": "This child feels angry.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "efabf1c8504d45bc.webp",
+     "width": 424,
+     "height": 475
     }
    },
    "source": {
@@ -2337,6 +2445,44 @@
    "named": "Bearded man"
   },
   {
+   "id": "beaver-drawing",
+   "words": [
+    "beaver"
+   ],
+   "emoji": [
+    "🦫"
+   ],
+   "subject": "a brown beaver with a flat tail and big front teeth",
+   "lesson": {
+    "category": "animals",
+    "clue": "it builds a dam in the river with sticks",
+    "stand_in": "🦫"
+   },
+   "about": "It cuts down trees with its teeth and builds a dam.",
+   "kind": "animal",
+   "shows": [
+    "river",
+    "building",
+    "wood",
+    "letter B"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b159a3db320e756c.svg",
+     "width": 921,
+     "height": 741
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/beaver"
+   },
+   "named": "Beaver"
+  },
+  {
    "id": "bed-drawing",
    "words": [
     "bed"
@@ -3582,6 +3728,50 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/blueberries"
    }
+  },
+  {
+   "id": "boar-drawing",
+   "words": [
+    "boar",
+    "wild boar",
+    "wild pig"
+   ],
+   "emoji": [
+    "🐗"
+   ],
+   "subject": "a brown hairy boar with white tusks",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lives in the forest and has two sharp tusks",
+    "stand_in": "🐗"
+   },
+   "about": "A wild pig with tusks.",
+   "kind": "animal",
+   "shows": [
+    "forest",
+    "wild",
+    "letter B"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1e76090c40b2c631.svg",
+     "width": 824,
+     "height": 589
+    },
+    "moving": {
+     "file": "bdaa2a76ad705733.svg",
+     "width": 824,
+     "height": 591
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/boar"
+   },
+   "named": "Wild boar"
   },
   {
    "id": "bone-drawing",
@@ -6207,6 +6397,44 @@
    "named": "Smiling young girl"
   },
   {
+   "id": "camel-drawing",
+   "words": [
+    "camel",
+    "dromedary"
+   ],
+   "emoji": [
+    "🐪"
+   ],
+   "subject": "a tan camel with one hump",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lives in the hot desert and has a hump",
+    "stand_in": "🐪"
+   },
+   "about": "It walks across the hot desert and stores fat in its hump.",
+   "kind": "animal",
+   "shows": [
+    "desert",
+    "riding",
+    "letter C"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f33a81f687822d6e.svg",
+     "width": 754,
+     "height": 663
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/camel"
+   },
+   "named": "Dromedary camel"
+  },
+  {
    "id": "camera-drawing",
    "words": [
     "camera"
@@ -6941,6 +7169,51 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/car"
    }
+  },
+  {
+   "id": "carousel-horse-drawing",
+   "words": [
+    "carousel horse",
+    "carousel",
+    "merry-go-round"
+   ],
+   "emoji": [
+    "🎠"
+   ],
+   "subject": "a white carousel horse on a golden pole",
+   "lesson": {
+    "category": "toys",
+    "clue": "you sit on it at the fair and it goes round and round",
+    "stand_in": "🎠"
+   },
+   "about": "A pretend horse that goes round and round at the fair.",
+   "kind": "toy",
+   "shows": [
+    "fair",
+    "rides",
+    "park",
+    "letter C"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b21fe50e4dbf10dd.svg",
+     "width": 778,
+     "height": 730
+    },
+    "moving": {
+     "file": "979452d16dfa144b.svg",
+     "width": 778,
+     "height": 730
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/carousel-horse"
+   },
+   "named": "Carousel horse"
   },
   {
    "id": "carrot-drawing",
@@ -11434,6 +11707,45 @@
    "named": "Girl dancing"
   },
   {
+   "id": "deer-drawing",
+   "words": [
+    "deer",
+    "stag",
+    "buck"
+   ],
+   "emoji": [
+    "🦌"
+   ],
+   "subject": "a brown deer with antlers",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lives in the forest and has antlers on its head",
+    "stand_in": "🦌"
+   },
+   "about": "A forest animal that runs fast on thin legs.",
+   "kind": "animal",
+   "shows": [
+    "forest",
+    "wild",
+    "letter D"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7bf67bca7c029b6d.svg",
+     "width": 630,
+     "height": 823
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/deer"
+   },
+   "named": "White-tailed deer buck"
+  },
+  {
    "id": "delivery-truck-drawing",
    "words": [
     "delivery truck",
@@ -12089,6 +12401,80 @@
    }
   },
   {
+   "id": "disappointed-boy-light-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and eyes cast down",
+   "about": "This child feels disappointed.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f770b6d445befa98.webp",
+     "width": 408,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad boy"
+  },
+  {
+   "id": "disappointed-boy-medium-dark-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and eyes cast down",
+   "about": "This child feels disappointed.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "22f4b5da98ec7af2.webp",
+     "width": 418,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad boy"
+  },
+  {
    "id": "disappointed-face-drawing",
    "words": [
     "disappointed",
@@ -12126,6 +12512,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "A sad child"
+  },
+  {
+   "id": "disappointed-girl-medium-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and eyes cast down",
+   "about": "This child feels disappointed.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6d2a03daf51bf79c.webp",
+     "width": 444,
+     "height": 481
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad girl"
   },
   {
    "id": "dish-drawing",
@@ -15170,6 +15593,50 @@
    "named": "Farmer"
   },
   {
+   "id": "faucet-drawing",
+   "words": [
+    "faucet",
+    "tap",
+    "water tap",
+    "water pipe"
+   ],
+   "emoji": [
+    "🚰"
+   ],
+   "subject": "a silver water faucet with a drop of water",
+   "lesson": {
+    "category": "home",
+    "clue": "turn its handle and water runs out",
+    "stand_in": "🚰"
+   },
+   "about": "Turn its handle and water comes out.",
+   "kind": "object",
+   "shows": [
+    "water",
+    "home",
+    "pipes",
+    "kitchen"
+   ],
+   "parts": [
+    "halo",
+    "pipe",
+    "water",
+    "handle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9bc59a54cc186fb2.svg",
+     "width": 900,
+     "height": 852
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/faucet"
+   },
+   "named": "Water faucet"
+  },
+  {
    "id": "feather-drawing",
    "words": [
     "feather"
@@ -15264,6 +15731,53 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/feather"
    }
+  },
+  {
+   "id": "ferry-drawing",
+   "words": [
+    "ferry",
+    "ferry boat",
+    "passenger ferry",
+    "passenger ship",
+    "cruise ship"
+   ],
+   "emoji": [
+    "⛴️"
+   ],
+   "subject": "a white and blue passenger ferry on the water",
+   "lesson": {
+    "category": "things that go",
+    "clue": "it carries people and cars across the water",
+    "stand_in": "⛴️"
+   },
+   "about": "It carries people and cars across the water.",
+   "kind": "vehicle",
+   "shows": [
+    "water",
+    "boats",
+    "trips",
+    "letter F"
+   ],
+   "parts": [
+    "halo",
+    "water",
+    "hull",
+    "decks",
+    "funnel",
+    "bridge"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "616149c2cd7a7adb.svg",
+     "width": 1163,
+     "height": 618
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ferry"
+   },
+   "named": "Cruise ship"
   },
   {
    "id": "filing-cabinet-drawing",
@@ -19358,6 +19872,47 @@
    }
   },
   {
+   "id": "grasshopper-drawing",
+   "words": [
+    "grasshopper",
+    "cricket",
+    "locust"
+   ],
+   "emoji": [
+    "🦗"
+   ],
+   "subject": "a green grasshopper with long back legs",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a green insect that jumps far in the grass",
+    "stand_in": "🦗"
+   },
+   "about": "An insect that jumps far and sings by rubbing its legs or wings.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "jumping",
+    "garden",
+    "sounds",
+    "letter G"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f34547c1f3f41e75.svg",
+     "width": 971,
+     "height": 627
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/grasshopper"
+   },
+   "named": "Grasshopper"
+  },
+  {
    "id": "green-apple-drawing",
    "words": [
     "green apple",
@@ -19861,6 +20416,85 @@
    }
   },
   {
+   "id": "hamster-drawing",
+   "words": [
+    "hamster",
+    "pet hamster"
+   ],
+   "emoji": [
+    "🐹"
+   ],
+   "subject": "a golden hamster with fat cheeks",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a small pet that runs in a wheel and keeps food in its cheeks",
+    "stand_in": "🐹"
+   },
+   "about": "A small pet that keeps food in its cheeks.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "small",
+    "cage",
+    "letter H"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a17a74e22a3daf96.svg",
+     "width": 625,
+     "height": 940
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hamster"
+   },
+   "named": "Syrian hamster"
+  },
+  {
+   "id": "hand-down-drawing",
+   "words": [
+    "pointing down",
+    "down",
+    "finger pointing down"
+   ],
+   "emoji": [
+    "👇"
+   ],
+   "subject": "a hand with one finger pointing down",
+   "lesson": {
+    "category": "body",
+    "clue": "it shows you to look at the floor",
+    "stand_in": "👇"
+   },
+   "about": "One finger points down to show where to look.",
+   "kind": "body",
+   "shows": [
+    "directions",
+    "look down",
+    "fingers",
+    "letter D"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0a74125d808da1c7.svg",
+     "width": 646,
+     "height": 938
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hand-down"
+   },
+   "named": "Hand pointing down"
+  },
+  {
    "id": "hand-drawing",
    "words": [
     "hand"
@@ -20034,6 +20668,47 @@
    }
   },
   {
+   "id": "hand-up-drawing",
+   "words": [
+    "pointing up",
+    "up",
+    "finger pointing up",
+    "pointing finger"
+   ],
+   "emoji": [
+    "👆"
+   ],
+   "subject": "a hand with one finger pointing up",
+   "lesson": {
+    "category": "body",
+    "clue": "it shows you to look at the sky",
+    "stand_in": "👆"
+   },
+   "about": "One finger points up to show where to look.",
+   "kind": "body",
+   "shows": [
+    "directions",
+    "look up",
+    "fingers",
+    "letter U"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a474a778f7027d05.svg",
+     "width": 647,
+     "height": 948
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hand-up"
+   },
+   "named": "Raised index finger"
+  },
+  {
    "id": "handshake-drawing",
    "words": [
     "handshake",
@@ -20066,6 +20741,80 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Handshake"
+  },
+  {
+   "id": "happy-boy-light-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a big happy smile",
+   "about": "This child feels happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3ef6da64d86d073b.webp",
+     "width": 422,
+     "height": 494
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "happy-boy-medium-dark-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a big happy smile",
+   "about": "This child feels happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5aa482331e1cfecc.webp",
+     "width": 422,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
   },
   {
    "id": "happy-face-drawing",
@@ -20105,6 +20854,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Smiling child"
+  },
+  {
+   "id": "happy-girl-medium-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a big happy smile",
+   "about": "This child feels happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4a6b19b696c928c9.webp",
+     "width": 423,
+     "height": 475
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
   },
   {
    "id": "hat-drawing",
@@ -20428,6 +21214,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/heart-organ"
    },
    "named": "Human heart"
+  },
+  {
+   "id": "hedgehog-drawing",
+   "words": [
+    "hedgehog"
+   ],
+   "emoji": [
+    "🦔"
+   ],
+   "subject": "a small brown hedgehog covered in spines",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is prickly and rolls into a ball when it is scared",
+    "stand_in": "🦔"
+   },
+   "about": "A small animal that rolls into a prickly ball.",
+   "kind": "animal",
+   "shows": [
+    "garden",
+    "forest",
+    "prickly",
+    "letter H"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "cf60c1024f763263.svg",
+     "width": 906,
+     "height": 690
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hedgehog"
+   },
+   "named": "Porcupinefish"
   },
   {
    "id": "helicopter-drawing",
@@ -22828,6 +23652,44 @@
    }
   },
   {
+   "id": "juggle-drawing",
+   "words": [
+    "juggler",
+    "juggling",
+    "juggle"
+   ],
+   "emoji": [
+    "🤹"
+   ],
+   "subject": "a juggler keeping three balls in the air",
+   "about": "You throw and catch many balls, one after another.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "circus",
+    "letter J"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0c4c5fc7649356e5.webp",
+     "width": 239,
+     "height": 493
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Juggling"
+  },
+  {
    "id": "juice-drawing",
    "words": [
     "juice",
@@ -23311,6 +24173,79 @@
    "named": "Computer keyboard"
   },
   {
+   "id": "king-drawing",
+   "words": [
+    "king"
+   ],
+   "emoji": [
+    "🤴"
+   ],
+   "subject": "a king with a gold crown and a blue cloak",
+   "about": "A man who rules a country.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "story",
+    "castle",
+    "letter K"
+   ],
+   "parts": [
+    "crown",
+    "head",
+    "cloak",
+    "chain"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8385dbf6f434ac1c.webp",
+     "width": 533,
+     "height": 564
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "King"
+  },
+  {
+   "id": "king-standing-drawing",
+   "words": [
+    "king",
+    "standing king"
+   ],
+   "emoji": [],
+   "subject": "a king standing in a gold crown and a long blue cloak",
+   "about": "A man who rules a country.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "story",
+    "castle",
+    "letter K"
+   ],
+   "parts": [
+    "crown",
+    "head",
+    "cloak",
+    "boots"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "85a516dfb7531dc3.webp",
+     "width": 309,
+     "height": 560
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "King"
+  },
+  {
    "id": "kitchen-knife-drawing",
    "words": [
     "knife",
@@ -23492,6 +24427,45 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/knot"
    }
+  },
+  {
+   "id": "koala-drawing",
+   "words": [
+    "koala",
+    "koala bear"
+   ],
+   "emoji": [
+    "🐨"
+   ],
+   "subject": "a gray koala holding on to a tree",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is gray and sleeps up in a tree in Australia",
+    "stand_in": "🐨"
+   },
+   "about": "It sleeps in trees and eats leaves in Australia.",
+   "kind": "animal",
+   "shows": [
+    "Australia",
+    "trees",
+    "sleepy",
+    "letter K"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "bf8c4c1cda9832d3.svg",
+     "width": 741,
+     "height": 972
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/koala"
+   },
+   "named": "Koala"
   },
   {
    "id": "ladder-drawing",
@@ -23921,6 +24895,80 @@
    }
   },
   {
+   "id": "laughing-boy-light-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a laughing face",
+   "about": "This child feels very happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e1a5eb91905b4ba5.webp",
+     "width": 413,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing child"
+  },
+  {
+   "id": "laughing-boy-medium-dark-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a laughing face",
+   "about": "This child feels very happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e42664df9140ec8.webp",
+     "width": 418,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing boy"
+  },
+  {
    "id": "laughing-face-drawing",
    "words": [
     "laughing",
@@ -23958,6 +25006,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Laughing child"
+  },
+  {
+   "id": "laughing-girl-medium-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a laughing face",
+   "about": "This child feels very happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d59fe52709e3eba4.webp",
+     "width": 445,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing girl"
   },
   {
    "id": "leaf-drawing",
@@ -24476,6 +25561,41 @@
     "spec": "my-tutoring-app/qa/drawings/specs/lid"
    },
    "named": "Glass pot lid"
+  },
+  {
+   "id": "life-jacket-drawing",
+   "words": [
+    "life jacket",
+    "life vest"
+   ],
+   "emoji": [],
+   "subject": "an orange life jacket",
+   "about": "It holds you up in the water.",
+   "kind": "object",
+   "shows": [
+    "water",
+    "boats",
+    "safety"
+   ],
+   "parts": [
+    "foam",
+    "zip",
+    "straps",
+    "collar"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e1db5632ef0d4b37.webp",
+     "width": 318,
+     "height": 402
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Life jacket"
   },
   {
    "id": "light-bulb-drawing",
@@ -25045,6 +26165,44 @@
    "named": "Lips"
   },
   {
+   "id": "lizard-drawing",
+   "words": [
+    "lizard",
+    "gecko"
+   ],
+   "emoji": [
+    "🦎"
+   ],
+   "subject": "a green lizard with a long tail",
+   "lesson": {
+    "category": "animals",
+    "clue": "it has scales, four short legs and a long tail",
+    "stand_in": "🦎"
+   },
+   "about": "A small animal with dry scales and a long tail.",
+   "kind": "animal",
+   "shows": [
+    "reptiles",
+    "desert",
+    "letter L"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "27ab9dffc9e1807a.svg",
+     "width": 918,
+     "height": 354
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lizard"
+   },
+   "named": "Green gecko"
+  },
+  {
    "id": "lock-drawing",
    "words": [
     "lock",
@@ -25566,6 +26724,49 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/lollipop"
    }
+  },
+  {
+   "id": "long-neck-dinosaur-drawing",
+   "words": [
+    "long-neck dinosaur",
+    "long neck",
+    "sauropod",
+    "brachiosaurus",
+    "brontosaurus",
+    "dinosaur"
+   ],
+   "emoji": [
+    "🦕"
+   ],
+   "subject": "a green dinosaur with a very long neck",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lived long ago and ate leaves from the tops of trees",
+    "stand_in": "🦕"
+   },
+   "about": "A giant plant eater from long ago.",
+   "kind": "animal",
+   "shows": [
+    "dinosaurs",
+    "long ago",
+    "big",
+    "letter D"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c198b37aada8fa20.svg",
+     "width": 744,
+     "height": 663
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/long-neck-dinosaur"
+   },
+   "named": "Brachiosaurus"
   },
   {
    "id": "lotion-drawing",
@@ -30683,6 +31884,45 @@
    "named": "Cargo parachute"
   },
   {
+   "id": "parrot-drawing",
+   "words": [
+    "parrot",
+    "macaw"
+   ],
+   "emoji": [
+    "🦜"
+   ],
+   "subject": "a red parrot with blue and yellow wings on a branch",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a bright bird that can copy what you say",
+    "stand_in": "🦜"
+   },
+   "about": "A bright bird that can copy the sounds people make.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "jungle",
+    "colors",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "21fd56885c72571d.svg",
+     "width": 523,
+     "height": 839
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/parrot"
+   },
+   "named": "Scarlet macaw"
+  },
+  {
    "id": "party-face-drawing",
    "words": [
     "party",
@@ -33193,6 +34433,88 @@
    }
   },
   {
+   "id": "polar-bear-drawing",
+   "words": [
+    "polar bear",
+    "white bear"
+   ],
+   "emoji": [
+    "🐻‍❄️"
+   ],
+   "subject": "a big white polar bear walking",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is white and lives on the ice",
+    "stand_in": "🐻‍❄️"
+   },
+   "about": "A huge white bear that lives on the ice.",
+   "kind": "animal",
+   "shows": [
+    "arctic",
+    "ice",
+    "winter",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e0693ce965158d73.svg",
+     "width": 784,
+     "height": 534
+    },
+    "moving": {
+     "file": "7c4022fb7ca6e75d.svg",
+     "width": 822,
+     "height": 535
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/polar-bear"
+   },
+   "named": "Polar bear"
+  },
+  {
+   "id": "poodle-drawing",
+   "words": [
+    "poodle"
+   ],
+   "emoji": [
+    "🐩"
+   ],
+   "subject": "a white poodle with puffs of curly fur",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a dog with curly fur cut into puffs",
+    "stand_in": "🐩"
+   },
+   "about": "A dog with curly fur that people trim into puffs.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "dogs",
+    "curly",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e7c13ea4570b94b.svg",
+     "width": 692,
+     "height": 792
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/poodle"
+   },
+   "named": "Poodle"
+  },
+  {
    "id": "popcorn-drawing",
    "words": [
     "popcorn"
@@ -33811,6 +35133,44 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pumpkin"
    }
+  },
+  {
+   "id": "puppy-drawing",
+   "words": [
+    "puppy",
+    "baby dog",
+    "beagle",
+    "pup"
+   ],
+   "emoji": [],
+   "subject": "a brown and white puppy sitting down",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is little and it will grow up to bark and guard the house"
+   },
+   "about": "A baby dog.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "babies",
+    "dogs",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0c67b4776fce5fa9.svg",
+     "width": 660,
+     "height": 848
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/puppy"
+   },
+   "named": "Beagle"
   },
   {
    "id": "purse-drawing",
@@ -35604,6 +36964,49 @@
    "named": "Traffic barricade"
   },
   {
+   "id": "road-drawing",
+   "words": [
+    "road",
+    "highway",
+    "street"
+   ],
+   "emoji": [
+    "🛣️"
+   ],
+   "subject": "a gray road with a yellow dashed line between green grass",
+   "lesson": {
+    "category": "places",
+    "clue": "cars and trucks drive on it",
+    "stand_in": "🛣️"
+   },
+   "about": "Cars and trucks drive on it.",
+   "kind": "place",
+   "shows": [
+    "cars",
+    "travel",
+    "town",
+    "letter R"
+   ],
+   "parts": [
+    "halo",
+    "grass",
+    "trees",
+    "road"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6a08f876bf17d460.svg",
+     "width": 1187,
+     "height": 838
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/road"
+   },
+   "named": "Two-lane road"
+  },
+  {
    "id": "robot-drawing",
    "words": [
     "robot"
@@ -36587,6 +37990,78 @@
    "named": "Boy running"
   },
   {
+   "id": "sad-boy-light-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a tear on one cheek",
+   "about": "This child feels sad.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "412f6527d77c93f6.webp",
+     "width": 422,
+     "height": 495
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad boy"
+  },
+  {
+   "id": "sad-boy-medium-dark-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a tear on one cheek",
+   "about": "This child feels sad.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4149b6e59a7aaa73.webp",
+     "width": 420,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Crying boy"
+  },
+  {
    "id": "sad-face-drawing",
    "words": [
     "sad",
@@ -36623,6 +38098,42 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Sad child"
+  },
+  {
+   "id": "sad-girl-medium-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a tear on one cheek",
+   "about": "This child feels sad.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5fabdf238adb521e.webp",
+     "width": 424,
+     "height": 475
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Crying girl"
   },
   {
    "id": "safety-pin-drawing",
@@ -37219,6 +38730,82 @@
    "named": "Saxophone"
   },
   {
+   "id": "scared-boy-light-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a scared face",
+   "about": "This child feels scared.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b1671db258e84b1b.webp",
+     "width": 433,
+     "height": 515
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Scared boy"
+  },
+  {
+   "id": "scared-boy-medium-dark-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a scared face",
+   "about": "This child feels scared.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6ae461c050363256.webp",
+     "width": 422,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Anxious boy"
+  },
+  {
    "id": "scared-face-drawing",
    "words": [
     "scared",
@@ -37257,6 +38844,44 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "A frightened child"
+  },
+  {
+   "id": "scared-girl-medium-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a scared face",
+   "about": "This child feels scared.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e509a495c4009a3d.webp",
+     "width": 391,
+     "height": 472
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Frightened girl"
   },
   {
    "id": "scarf-drawing",
@@ -38626,6 +40251,48 @@
    }
   },
   {
+   "id": "set-square-drawing",
+   "words": [
+    "set square",
+    "triangle ruler",
+    "drafting triangle",
+    "triangle"
+   ],
+   "emoji": [
+    "📐"
+   ],
+   "subject": "a yellow triangle ruler with marks along its edge",
+   "lesson": {
+    "category": "school things",
+    "clue": "it helps you draw straight lines and square corners",
+    "stand_in": "📐"
+   },
+   "about": "It helps you draw straight lines and square corners.",
+   "kind": "tool",
+   "shows": [
+    "measuring",
+    "drawing",
+    "shapes",
+    "building"
+   ],
+   "parts": [
+    "halo",
+    "triangle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f1d69b5e8b4aa733.svg",
+     "width": 874,
+     "height": 892
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/set-square"
+   },
+   "named": "45-degree set square"
+  },
+  {
    "id": "sheep-drawing",
    "words": [
     "sheep"
@@ -39449,6 +41116,46 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/shower"
    }
+  },
+  {
+   "id": "sit-still-drawing",
+   "words": [
+    "sitting still",
+    "meditating",
+    "meditation",
+    "sitting cross-legged",
+    "yoga",
+    "sitting"
+   ],
+   "emoji": [
+    "🧘"
+   ],
+   "subject": "a man sitting still on a purple mat with crossed legs and closed eyes",
+   "about": "You sit quietly and breathe slowly.",
+   "kind": "person",
+   "shows": [
+    "calm",
+    "body"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "legs",
+    "mat"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "351b60f4fb5ac5d9.webp",
+     "width": 640,
+     "height": 522
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Meditation"
   },
   {
    "id": "skeleton-drawing",
@@ -42742,6 +44449,76 @@
    "named": "Sunrise over hills"
   },
   {
+   "id": "surprised-boy-light-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a surprised face",
+   "about": "This child feels surprised.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8afdd1da85d018bb.webp",
+     "width": 413,
+     "height": 491
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised boy"
+  },
+  {
+   "id": "surprised-boy-medium-dark-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a surprised face",
+   "about": "This child feels surprised.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0d41f3b3969ec309.webp",
+     "width": 418,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised boy"
+  },
+  {
    "id": "surprised-face-drawing",
    "words": [
     "surprised",
@@ -42769,6 +44546,41 @@
      "file": "ac65ea20be33658a.webp",
      "width": 436,
      "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised girl"
+  },
+  {
+   "id": "surprised-girl-medium-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a surprised face",
+   "about": "This child feels surprised.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "64032ec034d2708e.webp",
+     "width": 443,
+     "height": 483
     }
    },
    "source": {
@@ -45784,6 +47596,52 @@
    }
   },
   {
+   "id": "traffic-light-drawing",
+   "words": [
+    "traffic light",
+    "stoplight",
+    "traffic signal"
+   ],
+   "emoji": [
+    "🚦"
+   ],
+   "subject": "a traffic light with red, yellow and green lights",
+   "lesson": {
+    "category": "things that go",
+    "clue": "red means stop and green means go",
+    "stand_in": "🚦"
+   },
+   "about": "It tells cars when to stop and when to go.",
+   "kind": "object",
+   "shows": [
+    "town",
+    "safety",
+    "colors",
+    "road"
+   ],
+   "parts": [
+    "halo",
+    "pole",
+    "box",
+    "green",
+    "yellow",
+    "red",
+    "hoods"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3b14bb67c87882df.svg",
+     "width": 387,
+     "height": 880
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/traffic-light"
+   },
+   "named": "Traffic light"
+  },
+  {
    "id": "train-station-drawing",
    "words": [
     "train station",
@@ -47381,6 +49239,49 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/umbrella"
    }
+  },
+  {
+   "id": "unicorn-drawing",
+   "words": [
+    "unicorn"
+   ],
+   "emoji": [
+    "🦄"
+   ],
+   "subject": "a white unicorn with a golden horn and a pink and purple mane",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a pretend horse with one horn",
+    "stand_in": "🦄"
+   },
+   "about": "A pretend horse with one horn.",
+   "kind": "animal",
+   "shows": [
+    "pretend",
+    "stories",
+    "magic",
+    "letter U"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7950edbb27bcdb97.svg",
+     "width": 778,
+     "height": 762
+    },
+    "moving": {
+     "file": "937dfad0648acd8b.svg",
+     "width": 780,
+     "height": 769
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/unicorn"
+   },
+   "named": "Unicorn"
   },
   {
    "id": "van-drawing",
@@ -49635,6 +51536,49 @@
    }
   },
   {
+   "id": "window-drawing",
+   "words": [
+    "window",
+    "house window",
+    "glass window"
+   ],
+   "emoji": [
+    "🪟"
+   ],
+   "subject": "a white window with four glass panes and a sill",
+   "lesson": {
+    "category": "home",
+    "clue": "you look through its glass to see outside",
+    "stand_in": "🪟"
+   },
+   "about": "You look out through its glass.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "glass",
+    "building",
+    "letter W"
+   ],
+   "parts": [
+    "halo",
+    "glass",
+    "frame",
+    "sill"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "46a01c3a940a9990.svg",
+     "width": 840,
+     "height": 895
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/window"
+   },
+   "named": "Window"
+  },
+  {
    "id": "wolf-drawing",
    "words": [
     "wolf"
@@ -50080,6 +52024,80 @@
    }
   },
   {
+   "id": "worried-boy-light-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a worried face",
+   "about": "This child feels worried.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d4c83473e456cd35.webp",
+     "width": 408,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried boy"
+  },
+  {
+   "id": "worried-boy-medium-dark-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a worried face",
+   "about": "This child feels worried.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "813651818d34df69.webp",
+     "width": 417,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried boy"
+  },
+  {
    "id": "worried-face-drawing",
    "words": [
     "worried",
@@ -50117,6 +52135,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Worried"
+  },
+  {
+   "id": "worried-girl-medium-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a worried face",
+   "about": "This child feels worried.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a94003e6b60ce22a.webp",
+     "width": 443,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried girl"
   },
   {
    "id": "wrench-drawing",

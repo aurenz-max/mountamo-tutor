@@ -1078,13 +1078,23 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
 
       // ── Sky ──
       const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.7);
-      skyGrad.addColorStop(0, '#1e3a5f');
-      skyGrad.addColorStop(0.5, '#3b82a0');
-      skyGrad.addColorStop(1, '#87CEEB');
+      skyGrad.addColorStop(0, '#0f1b3a');
+      skyGrad.addColorStop(0.6, '#1b3364');
+      skyGrad.addColorStop(1, '#2c4a7e');
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      // Stars, and hills on the skyline
+      for (let i = 0; i < 40; i++) {
+        ctx.fillStyle = `rgba(226,240,255,${0.3 + (i % 4) * 0.15})`;
+        ctx.beginPath(); ctx.arc((i * 211) % W, (i * 67) % (H * 0.42), 0.8 + (i % 3) * 0.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#16294d'; ctx.strokeStyle = '#4d6fb0'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-5, H);
+      for (let x = -5; x <= W + 5; x += 10) ctx.lineTo(x, GROUND_Y - 38 - Math.sin(x * 0.011) * 20 - Math.sin(x * 0.027 + 1) * 8);
+      ctx.lineTo(W + 5, H); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(180,205,245,0.10)';
       [[120, 60, 50], [350, 40, 35], [600, 80, 45], [750, 55, 30]].forEach(([cx, cy, r]) => {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -1110,9 +1120,9 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
       ctx.clip();
 
       const groundGrad = ctx.createLinearGradient(0, GROUND_Y - 60, 0, H);
-      groundGrad.addColorStop(0, '#8B6914');
-      groundGrad.addColorStop(0.4, '#7A5C12');
-      groundGrad.addColorStop(1, '#5C4410');
+      groundGrad.addColorStop(0, '#7a5226');
+      groundGrad.addColorStop(0.4, '#5f3f1c');
+      groundGrad.addColorStop(1, '#35220f');
       ctx.fillStyle = groundGrad;
       ctx.fillRect(0, 0, W, H);
 

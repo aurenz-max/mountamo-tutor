@@ -23,7 +23,10 @@ import {
   LuminaHintDisclosure,
   LuminaPanel,
   LuminaPrompt,
+  LuminaDrawnSvg,
+  drawnSetAs,
 } from '../../../ui';
+import Art from '../../../things/placeArt';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -113,21 +116,43 @@ interface RouteSceneProps {
   onSelect: (routeId: string) => void;
 }
 
+/** What each landmark is made of: its face, its edge, and the lines that show the stone, brick, planks or leaves. */
+const MATERIAL: Record<string, { face: string; edge: string; line: string; marks: string }> = {
+  stone: { face: '#5d6675', edge: '#aab4c4', line: '#2b3340', marks: 'M0 13 L10 9 L22 14 L36 8 M10 9 L13 0 M22 14 L20 26 M0 24 L20 26 L36 21' },
+  brick: { face: '#9a4a34', edge: '#e39a7d', line: '#4a1d12', marks: 'M0 0 H36 M0 13 H36 M12 0 V13 M30 0 V13 M3 13 V26 M21 13 V26' },
+  wood: { face: '#8a5a30', edge: '#e0b07a', line: '#3f2410', marks: 'M0 6 H36 M0 15 Q18 11 36 15 M0 22 H36' },
+  leaf: { face: '#22613a', edge: '#86d58f', line: '#4fae68', marks: 'M4 8 q5 -7 10 0 M20 5 q5 -7 10 0 M12 19 q5 -7 10 0 M28 20 q5 -7 8 0 M0 21 q3 -4 6 0' },
+};
+const LANDMARK: Record<string, string> = { '⛰️': 'stone', '🧱': 'brick', '🌉': 'wood', '🌳': 'leaf' };
+/** A train here is one engine on one route, so ours is the engine. */
+const REAL_TRAVELER = { '🚂': ':locomotive' };
+
 const RouteScene: React.FC<RouteSceneProps> = ({
   challenge, selectedRouteId, submitted, revealKey, animationNonce, watchEach, onSelect,
 }) => {
   const selected = challenge.routes.find((route) => route.id === selectedRouteId);
+  const made = MATERIAL[LANDMARK[challenge.landmark.emoji] ?? 'stone'];
+  const face = { stroke: made.edge, strokeWidth: 3 };
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-sky-950/40 to-emerald-950/30">
+    <div className="overflow-hidden rounded-3xl border border-white/10">
       <svg viewBox="0 0 600 320" className="h-auto w-full" role="img" aria-label={`Routes around the ${challenge.landmark.name}`}>
-        <rect x="0" y="0" width="600" height="320" fill="transparent" />
-        <rect x="255" y="85" width="90" height="150" rx="28" fill="#334155" stroke="#64748b" strokeWidth="4" />
-        <path d="M278 235 V160 Q300 125 322 160 V235" fill="#0f172a" stroke="#94a3b8" strokeWidth="4" />
-        <rect x="185" y="68" width="230" height="28" rx="14" fill="#475569" stroke="#94a3b8" strokeWidth="3" />
-        <path d="M220 96 V126 M380 96 V126" stroke="#64748b" strokeWidth="7" />
-        <rect x="286" y="226" width="28" height="48" rx="6" fill="#0ea5e9" opacity="0.65" />
+        <Art.Scene w={600} h={320} place="lawn" life={false} decor={false} />
+        <defs>
+          <pattern id={`route-made-${challenge.id}`} width="36" height="26" patternUnits="userSpaceOnUse">
+            <rect width="36" height="26" fill={made.face} />
+            <path d={made.marks} stroke={made.line} strokeWidth="1.6" fill="none" />
+          </pattern>
+        </defs>
+        <Art.Shadow x={300} y={238} w={190} h={26} opacity={0.5} />
+        <path d="M220 90 V126 M380 90 V126" stroke={made.edge} strokeWidth="11" /><path d="M220 90 V126 M380 90 V126" stroke={made.face} strokeWidth="7" />
+        <rect x="255" y="85" width="90" height="150" rx="28" fill={`url(#route-made-${challenge.id})`} {...face} />
+        <rect x="255" y="85" width="90" height="150" rx="28" fill={Art.fill.cylinder} opacity={0.6} />
+        <path d="M278 235 V160 Q300 125 322 160 V235" fill="#070b16" {...face} />
+        <rect x="185" y="68" width="230" height="28" rx="14" fill={`url(#route-made-${challenge.id})`} {...face} />
+        <rect x="185" y="68" width="230" height="28" rx="14" fill={Art.fill.shade} />
+        <rect x="286" y="226" width="28" height="48" rx="6" fill={Art.fill.water} opacity="0.75" />
         <path d="M235 160 H365" stroke="#f8fafc" strokeWidth="9" strokeDasharray="12 8" opacity="0.3" />
-        <text x="300" y="48" textAnchor="middle" fontSize="15" fill="#cbd5e1">{challenge.landmark.emoji} {challenge.landmark.name}</text>
+        <text x="300" y="48" textAnchor="middle" fontSize="15" fill="#f1f5f9">{challenge.landmark.name}</text>
         <circle cx="60" cy="160" r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="3" />
         <circle cx="540" cy="160" r="12" fill="#0f172a" stroke="#cbd5e1" strokeWidth="3" />
         <text x="60" y="195" textAnchor="middle" fontSize="13" fill="#cbd5e1">START</text>
@@ -198,10 +223,10 @@ const RouteScene: React.FC<RouteSceneProps> = ({
         ))}
 
         {submitted && selected && (
-          <text key={`${selected.id}-${animationNonce}`} x="42" y="150" fontSize="28">
-            {challenge.traveler.emoji}
+          <g key={`${selected.id}-${animationNonce}`} data-traveler>
             <animateMotion dur="1.5s" fill="freeze" path={selected.d} />
-          </text>
+            <LuminaDrawnSvg set={drawnSetAs([challenge.traveler.emoji], REAL_TRAVELER)} emoji={challenge.traveler.emoji} x={0} y={-10} size={38} lift />
+          </g>
         )}
       </svg>
     </div>
@@ -213,11 +238,11 @@ const WordPicture: React.FC<{ model: WordModel }> = ({ model }) => (
   <div className="flex items-center justify-center gap-4 rounded-2xl border border-white/10 bg-slate-900/40 p-3" data-lever="word_picture">
     <svg viewBox="0 0 200 110" className="h-24 w-48" role="img" aria-label={`A ball going ${model.relation} a ${model.object}`}>
       <defs><marker id="word-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#e2e8f0" /></marker></defs>
-      {model.relation === 'over' && <rect x="80" y="50" width="40" height="40" rx="4" fill="#92400e" />}
-      {model.relation === 'under' && <g fill="#a16207"><rect x="55" y="30" width="90" height="9" rx="2" /><rect x="60" y="39" width="6" height="58" /><rect x="134" y="39" width="6" height="58" /></g>}
-      {model.relation === 'through' && <ellipse cx="100" cy="58" rx="11" ry="30" fill="none" stroke="#f472b6" strokeWidth="6" />}
-      {model.relation === 'around' && <g><rect x="96" y="58" width="8" height="22" fill="#78350f" /><circle cx="100" cy="46" r="16" fill="#15803d" /></g>}
-      {model.relation === 'across' && <g><rect x="55" y="66" width="90" height="34" fill="#0ea5e9" opacity="0.6" /><rect x="50" y="61" width="100" height="6" fill="#a16207" /></g>}
+      {model.relation === 'over' && <rect x="80" y="50" width="40" height="40" rx="4" fill="#8a5a30" stroke="#e0b07a" strokeWidth="2" />}
+      {model.relation === 'under' && <g fill="#a9713c" stroke="#3b2312"><rect x="55" y="30" width="90" height="9" rx="2" /><rect x="60" y="39" width="6" height="58" /><rect x="134" y="39" width="6" height="58" /></g>}
+      {model.relation === 'through' && <ellipse cx="100" cy="58" rx="11" ry="30" fill="none" stroke="#cbd5e1" strokeWidth="6" />}
+      {model.relation === 'around' && <g><rect x="96" y="58" width="8" height="22" fill="#8a5a30" /><circle cx="100" cy="46" r="16" fill="#22613a" stroke="#86d58f" strokeWidth="2" /></g>}
+      {model.relation === 'across' && <g><rect x="55" y="66" width="90" height="34" fill="#0c5f8f" /><rect x="50" y="61" width="100" height="6" fill="#a9713c" stroke="#3b2312" /></g>}
       <path d={model.path} fill="none" stroke="#e2e8f0" strokeWidth="3" strokeDasharray="7 5" markerEnd="url(#word-arrow)" />
       <circle r="7" fill="#facc15"><animateMotion dur="2s" repeatCount="indefinite" path={model.path} /></circle>
     </svg>

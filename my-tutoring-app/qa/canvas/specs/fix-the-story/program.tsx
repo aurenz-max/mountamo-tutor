@@ -51,12 +51,16 @@ function Display({ params, lumina }) {
   };
   const wrap = (s, n) => { const out = ['']; String(s || '').split(' ').forEach(w => { if ((out[out.length - 1] + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); }); return out.slice(0, 2); };
 
+  // Every frame of the story stands outside at the same place: a night sky, a far hill and grass.
+  const ground = x => <g><path d={`M ${x + 2} ${FY + 106} q 60 -34 118 -8 q 46 -26 86 -4 V ${FY + FH - 16} q 0 14 -14 14 H ${x + 16} q -14 0 -14 -14 Z`} fill="#153f4a" stroke="#4fa3b8" strokeOpacity="0.5" strokeWidth="1.5" /><path d={`M ${x + 2} ${FY + 128} q 100 -14 204 0 V ${FY + FH - 16} q 0 14 -14 14 H ${x + 16} q -14 0 -14 -14 Z`} fill="#1a4d38" stroke="#5fd6a4" strokeOpacity="0.6" strokeWidth="1.5" />
+    {[[30, 142], [92, 150], [150, 144], [186, 151]].map(([a, b]) => <path key={a} d={`M ${x + a} ${FY + b} l -3 -7 M ${x + a} ${FY + b} l 0 -9 M ${x + a} ${FY + b} l 3 -7`} stroke="#5fd6a4" strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" />)}</g>;
   const frame = (p, i) => {
     const x = fx(i), open = mode === 'fix' && i === last, on = mode === 'find' && marked === i;
     return <g key={i} id={'frame-' + (i + 1)} style={mode === 'find' ? { cursor: 'pointer' } : undefined} onClick={mode === 'find' ? () => setMarked(i) : undefined}>
-      <rect x={x} y={FY} width={FW} height={FH} rx="14" fill={open ? '#0f172a' : '#1e3a5f'} stroke={on ? '#22d3ee' : open ? '#64748b' : '#475569'} strokeWidth={on ? 5 : 2.5} strokeDasharray={open || on ? '8 6' : undefined} />
-      {(p.pics || []).map((q, k) => <text key={k} x={x + q.x} y={FY + q.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={q.size || 48}
-        transform={q.rot ? `rotate(${q.rot} ${x + q.x} ${FY + q.y})` : undefined} style={{ pointerEvents: 'none' }}>{q.pic}</text>)}
+      <rect x={x} y={FY} width={FW} height={FH} rx="14" fill={open ? '#0f172a' : '#142b52'} stroke={on ? '#22d3ee' : open ? '#64748b' : '#475569'} strokeWidth={on ? 5 : 2.5} strokeDasharray={open || on ? '8 6' : undefined} />
+      {!open && <g style={{ pointerEvents: 'none' }}>{ground(x)}</g>}{open && <g style={{ pointerEvents: 'none' }} opacity="0.55">{ground(x)}</g>}
+      {(p.pics || []).map((q, k) => <Drawn key={k} lift={q.pic === '⚽' || undefined} x={x + q.x} y={FY + q.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={(q.size || 48) * (q.size >= 90 ? 1.1 : 1.2)}
+        transform={q.rot ? `rotate(${q.rot} ${x + q.x} ${FY + q.y})` : undefined} style={{ pointerEvents: 'none' }}>{q.pic}</Drawn>)}
       <circle cx={x + 22} cy={FY + 22} r="14" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
       <text x={x + 22} y={FY + 23} textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="700" fill="#e2e8f0">{i + 1}</text>
       {open && !used && <circle cx={SLOT.x} cy={SLOT.y} r="40" fill="none" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />}
@@ -69,7 +73,7 @@ function Display({ params, lumina }) {
     return <g key={t.id} id={'thing-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-56" y="-44" width="112" height={inStory ? 88 : 96} rx="14" fill={inStory ? 'transparent' : held ? '#334155' : '#1e293b'} stroke={inStory ? 'none' : '#64748b'} strokeWidth="2" />
-      <text y={inStory ? 2 : -6} textAnchor="middle" dominantBaseline="middle" fontSize={inStory ? 60 : 46}>{t.pic}</text>
+      <Drawn y={inStory ? 2 : -6} textAnchor="middle" dominantBaseline="middle" lift fontSize={inStory ? 68 : 54}>{t.pic}</Drawn>
       {!inStory && <text y="40" textAnchor="middle" fontSize="15" fill="#e2e8f0">{t.name}</text>}
     </g>;
   };
