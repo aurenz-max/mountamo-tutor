@@ -125,8 +125,8 @@ const WorldGlobeSurface: React.FC<WorldGlobeProps> = ({ data, className, runtime
     // A name said out loud and credited by the observer.
     onSolved: index => {
       const c = challenges[index];
-      if (c?.type !== 'name_place') return;
-      celebrate(c, `Yes! It is ${inWords(c.targetId)}.`);
+      if (c?.type !== 'name_place' && c?.type !== 'true_size') return;
+      celebrate(c, c.type === 'true_size' ? globeFeedback(c, { kind: 'tap', id: c.targetId }) : `Yes! It is ${inWords(c.targetId)}.`);
       latestProgress.current?.mergeResult({ challengeId: c.id, correct: true, attempts: (latestProgress.current?.currentAttempts ?? 0) + 1, score: 100 });
     },
   });
@@ -333,7 +333,7 @@ const WorldGlobeSurface: React.FC<WorldGlobeProps> = ({ data, className, runtime
           {type === 'true_size' && current && (
             <div className="grid items-center gap-3 sm:grid-cols-[1fr_240px]">
               <div className="space-y-2">
-                <p className="text-sm text-slate-300">Drag {inWords(current.pair![0])} onto {inWords(current.pair![1])} to compare. Then tap the one that is really bigger.</p>
+                <p className="text-sm text-slate-300">Drag {inWords(current.pair![0])} onto {inWords(current.pair![1])} to compare. Then say or tap the one that is really bigger.</p>
                 <div className="grid grid-cols-2 gap-3">
                   {current.pair!.map((id, i) => (
                     <button key={id} type="button" data-pip-object={`place-${id}`} disabled={blocked} onClick={() => commit(current, { kind: 'tap', id })}

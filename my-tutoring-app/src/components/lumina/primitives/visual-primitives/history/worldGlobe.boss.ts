@@ -1,6 +1,6 @@
 /**
- * world-globe's boss, on the spoken preset (`components/live-activity/boss.ts`): "What is its name?" has a key and is
- * said; every other ask is keyless, done on the globe, and checked by the activity. Card: `worldGlobe.card.ts`.
+ * world-globe's boss, on the spoken preset (`components/live-activity/boss.ts`): "What is its name?" is said,
+ * "Which is really bigger?" is said or tapped, and every other ask is keyless: done on the globe, checked by the activity. Card: `worldGlobe.card.ts`.
  */
 import type { WorldGlobeData } from './WorldGlobe';
 import type { DriverInput } from '../../../components/live-activity/liveJourneySpec';

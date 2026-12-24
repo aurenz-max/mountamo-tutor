@@ -18,6 +18,7 @@ vi.mock('@/contexts/LuminaAIContext', () => ({ useMicLevel: () => 0, useLuminaAI
 vi.mock('../../../evaluation', () => ({ useEvaluationContext: () => null,
   usePrimitiveEvaluation: () => ({ hasSubmitted: false, submitResult: vi.fn(), elapsedMs: 0 }) }));
 vi.mock('../../../utils/SoundManager', () => ({ SoundManager: new Proxy({}, { get: () => () => true }) }));
+vi.mock('canvas-confetti', () => ({ default: () => null }));
 import WorldGlobe, { type GlobeChallenge, type WorldGlobeData } from './WorldGlobe';
 import { LEVER } from './worldGlobeLevers';
 

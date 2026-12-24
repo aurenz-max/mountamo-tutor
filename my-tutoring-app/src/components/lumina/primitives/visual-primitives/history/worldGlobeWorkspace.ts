@@ -18,17 +18,21 @@ const ALSO: Record<string, string[]> = {
   washington: ['Washington State'],
 };
 
-/** "What is its name?" is said out loud, so it has a key; every other ask is answered on the globe. */
+/** A place's name said out loud: its key on "What is its name?" and on "Which is really bigger?" (or tapped). */
 export function globeKey(c: GlobeChallenge): SpokenKey | null {
-  if (c.type !== 'name_place') return null;
+  if (c.type !== 'name_place' && c.type !== 'true_size') return null;
   const p = placeOf(c.targetId)!;
-  return { answer: p.name.replace(/^The /, ''), alsoAccept: ALSO[p.id] ?? [],
+  return { answer: p.name.replace(/^The /, ''), ...(c.pair ? { menu: c.pair.map(id => nameOf(id).replace(/^The /, '')) } : {}), alsoAccept: ALSO[p.id] ?? [],
     acceptRule: 'A young child\'s own way of saying the name counts when it is clearly this place.' };
 }
 
 export function globeSpokenMisses(c: GlobeChallenge): KnownMiss[] {
-  if (c.type !== 'name_place') return [];
   const p = placeOf(c.targetId)!;
+  if (c.type === 'true_size') {
+    const other = nameOf(c.pair!.find(id => id !== c.targetId)!);
+    return [{ id: 'wall_map_size', pattern: `The answer is "${p.name}". The learner names the smaller place, "${other}".`, examples: [other] }];
+  }
+  if (c.type !== 'name_place') return [];
   const near = (p.near ?? []).map(nameOf).slice(0, 6);
   const up = placeOf(p.parent);
   return [
@@ -39,6 +43,7 @@ export function globeSpokenMisses(c: GlobeChallenge): KnownMiss[] {
 
 export function globeHarnessWords(c: GlobeChallenge): { correct: string; plainWrong: string } {
   const key = globeKey(c);
+  if (c.type === 'true_size') return { correct: key!.answer, plainWrong: nameOf(c.pair!.find(id => id !== c.targetId)!) };
   return { correct: key?.answer ?? '', plainWrong: ['Japan', 'Kenya'].find(n => n !== key?.answer)! };
 }
 

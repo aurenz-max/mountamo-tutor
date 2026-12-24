@@ -144,7 +144,7 @@ export const HISTORY_CATALOG: ComponentDefinition[] = [
         beta: -0.5,
         scaffoldingMode: 1,
         challengeTypes: ['true_size'],
-        affordances: { answers: ['tap'] },
+        affordances: { answers: ['spoken', 'tap'] },
         description: 'Slide one place over another at true size and choose the one that is really bigger',
       },
       {

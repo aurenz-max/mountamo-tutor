@@ -3,7 +3,7 @@
 A native primitive, asked for by the user (not a canvas): world, continent, country and state geography on a real globe.
 
 - **Map:** Natural Earth 1:50m outlines and NASA's Blue Marble, both public domain. `scripts/globe/build-atlas.mjs` writes `globe/atlas.json` (344 places, 297 asked) and `globe/shapes.json`, and records every change to the source and why. Disputed places are drawn and named when tapped, never asked for.
-- **Modes:** find_place, true_size, place_piece, name_place (spoken), mystery_place, fly_in, neighbors. Betas -1.0 to 2.0, not calibrated.
+- **Modes:** find_place, true_size (spoken or tapped), place_piece, name_place (spoken), mystery_place, fly_in, neighbors. Betas -1.0 to 2.0, not calibrated.
 - **Teaching:** easy and medium sessions open with a tour of the places about to be asked. Every right answer flies to the place and shows one checked fact.
 - **Generator:** code owns every ask and key. The model picks the region, writes facts and clues; a second call that never sees the answers guesses each riddle and judges each sentence, and what fails is replaced by a fact read off the map.
 - **Tutor:** boss card, seven in-item levers, spoken misses. No live session has been run.
