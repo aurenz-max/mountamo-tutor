@@ -21,9 +21,9 @@ function Display({ params, lumina }) {
   );
 
   const SOILS = {
-    sand: { holds: 2, fill: '#86692f', name: 'sand' },
+    sand: { holds: 2, fill: '#6b5325', name: 'sand' },
     gravel: { holds: 4, fill: '#565b68', name: 'gravel' },
-    clay: { holds: 3, fill: '#6e3722', name: 'clay' },
+    clay: { holds: 3, fill: '#5a2f1f', name: 'clay' },
     mud: { holds: 1, fill: '#33271d', name: 'mud' },
   };
   const lots = (Array.isArray(params?.lots) && params.lots.length ? params.lots : [{ load: 8, soil: 'sand', start: 1 }]).slice(0, 2);
