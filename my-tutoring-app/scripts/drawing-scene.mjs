@@ -1,5 +1,6 @@
 // Builds a scene a child works, from drawing layers that share one camera, as one page. No model call.
 //   node scripts/drawing-scene.mjs load-the-truck      writes qa/drawings/previews/<id>.html
+// `export const night = true` in scene.mjs draws it in Lumina's night look (kit/night.mjs); scenes without it are still in daylight.
 //   ... --keep                                          and public/drawn-scenes/<id>.json, which a canvas shows
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -8,10 +9,10 @@ import { pathToFileURL } from 'node:url';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
 
 const id = process.argv[2], root = resolve(import.meta.dirname, '../qa/drawings'), dir = resolve(root, 'scenes', id);
-const { view, layers, LANDED } = await import(pathToFileURL(resolve(dir, 'scene.mjs')).href);
+const { view, layers, LANDED, night = false } = await import(pathToFileURL(resolve(dir, 'scene.mjs')).href);
 const art = { landed: LANDED }, boxes = [];
 for (const [name, { motion }] of Object.entries(layers)) {
-  const { svg } = drawSvg(motion.build(0), camera(view), { motion }).moving;
+  const { svg } = drawSvg(motion.build(0), camera(view), { motion, night }).moving;
   boxes.push(/viewBox="([^"]+)"/.exec(svg)[1].split(' ').map(Number));
   // A page moves only when the child does something, so it does not stop for a device that asks for less motion.
   art[name] = svg.replace(/@media \(prefers-reduced-motion:reduce\)\{[^}]*\}\}/, '');
@@ -26,7 +27,7 @@ if (process.argv.includes('--keep')) {
   // For an activity: the kit's DrawnScene asks the lesson for this file (service/gen-display/sdkSource.ts).
   const out = resolve(import.meta.dirname, '../public/drawn-scenes'), names = Object.keys(layers);
   mkdirSync(out, { recursive: true });
-  const text = JSON.stringify({ width, height, axes, seconds: Object.fromEntries(names.map(n => [n, layers[n].motion.seconds])), layers: Object.fromEntries(names.map(n => [n, art[n]])) });
+  const text = JSON.stringify({ width, height, axes, ...(night ? { night } : {}), seconds: Object.fromEntries(names.map(n => [n, layers[n].motion.seconds])), layers: Object.fromEntries(names.map(n => [n, art[n]])) });
   writeFileSync(resolve(out, `${id}.json`), text);
   console.log(`kept ${id}: ${Math.round(text.length / 1024)} KB, ${Math.round(gzipSync(text).length / 1024)} KB zipped`);
 }
