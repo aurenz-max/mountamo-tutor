@@ -288,15 +288,15 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
         disabled={!tappable || !runner.canAttempt || showSummary}
         aria-label={role === 'anchor' ? `${character.name}, the friend to compare` : character.name}
         className={`flex min-w-[6rem] flex-col items-center gap-1 rounded-2xl border-2 px-3 py-3 transition-all ${answerStateClass(state)} ${role === 'anchor' ? 'ring-2 ring-cyan-300/70 shadow-lg shadow-cyan-400/20 scale-105' : ''} ${tappable ? 'hover:scale-105 active:scale-95 cursor-pointer' : 'cursor-default'}`}>
-        <span className="text-4xl sm:text-5xl" role="img" aria-hidden><LuminaDrawn set={friendArt} emoji={character.emoji} grow={1.25} /></span>
+        <span className="text-4xl sm:text-5xl" role="img" aria-hidden><LuminaDrawn set={pairArt} emoji={character.emoji} /></span>
         <span className="text-sm font-semibold text-slate-100">{character.name}</span>
         {/* Help: what the first friend did, on that friend's card only; never on a candidate. */}
         {pulled(ANCHOR_LEVER) && character.id === currentItem?.anchor.id && (
-          <span data-lever="anchor-action" className="text-3xl" role="img" aria-label={`what ${character.name} did`}><LuminaDrawn set={eventArt} emoji={character.eventEmoji} grow={1.25} /></span>
+          <span data-lever="anchor-action" className="text-3xl" role="img" aria-label={`what ${character.name} did`}><LuminaDrawn set={pairArt} emoji={character.eventEmoji} grow={1.25} /></span>
         )}
         {/* Help (say alike / different): each named friend's own event picture; the learner still says the comparison. */}
         {showEvent && (
-          <span data-lever="friend-event" className="text-3xl" role="img" aria-label={`what ${character.name} did`}><LuminaDrawn set={eventArt} emoji={character.eventEmoji} grow={1.25} /></span>
+          <span data-lever="friend-event" className="text-3xl" role="img" aria-label={`what ${character.name} did`}><LuminaDrawn set={pairArt} emoji={character.eventEmoji} grow={1.25} /></span>
         )}
       </button>
     );
@@ -313,7 +313,7 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
 
   // Everything of one kind on screen is drawn, or none of it is.
   const everyone = currentItem ? [...currentItem.storyA.characters, ...currentItem.storyB.characters] : [];
-  const friendArt = drawnSet(everyone.map((c) => c.emoji)), eventArt = drawnSet(everyone.map((c) => c.eventEmoji));
+  // One set for the friends and what they did: they share the page, so it is all drawings or all emoji.
   const pairArt = drawnSet(everyone.flatMap((c) => [c.emoji, c.eventEmoji]));
 
   const renderStoryPanel = (story: StoryBridgeStory) => {
@@ -397,7 +397,7 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
           <button key={id} type="button" onClick={() => handleTap(id)} disabled={!runner.canAttempt || revealed}
             data-pip-object={`choice-${id}`}
             className={`rounded-2xl border-2 p-4 text-center transition-all ${answerStateClass(choiceState(id))}`}>
-            <span className="block text-3xl" role="img" aria-hidden>{labels[id] && <LuminaDrawn set={friendArt} emoji={labels[id].icon} grow={1.4} />}</span>
+            <span className="block text-3xl" role="img" aria-hidden>{labels[id] && <LuminaDrawn set={pairArt} emoji={labels[id].icon} grow={1.4} />}</span>
             <span className="mt-1 block text-xs font-semibold text-slate-100">{labels[id]?.label}</span>
           </button>
         ))}
@@ -444,9 +444,9 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
                 {/* Help (say alike / different): the two friends' faces with the ask's sign between them. */}
                 {pulled(ASK_SIGN_LEVER) ? (
                   <span data-lever="ask-sign" className="flex flex-col items-center gap-1 text-3xl">
-                    <span role="img" aria-hidden><LuminaDrawn set={friendArt} emoji={currentItem.anchor.emoji} grow={1.25} /></span>
+                    <span role="img" aria-hidden><LuminaDrawn set={pairArt} emoji={currentItem.anchor.emoji} grow={1.25} /></span>
                     <span role="img" aria-label={currentItem.mode === 'say_different' ? 'different' : 'alike'}>{askSign(currentItem)}</span>
-                    <span role="img" aria-hidden><LuminaDrawn set={friendArt} emoji={currentItem.target.emoji} grow={1.25} /></span>
+                    <span role="img" aria-hidden><LuminaDrawn set={pairArt} emoji={currentItem.target.emoji} grow={1.25} /></span>
                   </span>
                 ) : (
                   <span className={`text-3xl transition-transform duration-500 ${revealed ? 'scale-125' : 'opacity-60'}`}>{revealed ? '🌉' : '🌊'}</span>
@@ -462,7 +462,7 @@ function StoryBridgeSession({ data, className, runtimePlanItemId }: StoryBridgeP
               <div data-lever="two-questions" className="flex justify-center gap-3">
                 {[currentItem.anchor, currentItem.target].map(friend => (
                   <span key={friend.id} className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-slate-100">
-                    <span role="img" aria-hidden><LuminaDrawn set={friendArt} emoji={friend.emoji} grow={1.6} /></span>{friend.name}? <span aria-hidden className="inline-block h-5 w-5 rounded border-2 border-slate-400" />
+                    <span role="img" aria-hidden><LuminaDrawn set={pairArt} emoji={friend.emoji} grow={1.6} /></span>{friend.name}? <span aria-hidden className="inline-block h-5 w-5 rounded border-2 border-slate-400" />
                   </span>
                 ))}
               </div>
