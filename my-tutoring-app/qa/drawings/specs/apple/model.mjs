@@ -18,3 +18,4 @@ export function build() {
   m.part('stem', () => m.hose({ pts: [[0, 0.7, 0], [0.01, 0.84, 0], [0.04, 0.96, 0], [0.1, 1.06, 0]], r: 0.022, mat: paint('#5b3a1e', 0.2) }));
   return m;
 }
+export { views } from './views.mjs';

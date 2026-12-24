@@ -1,0 +1,21 @@
+{
+ "id": "igloo",
+ "words": [
+  "igloo"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "an igloo made of snow blocks with a short tunnel",
+ "about": "A round house built from blocks of snow.",
+ "shows": [
+  "winter",
+  "homes",
+  "snow",
+  "letter I"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it is a house made of snow",
+  "stand_in": ""
+ }
+}

@@ -55,3 +55,4 @@ export function paint(name, u, up, side, p) {
   return ['fur', (1 + 0.13 * hair(p[0] * 2, p[1] * 2 + p[2])) * (p[1] < -0.02 ? 1.3 : 1)];
 }
 export const creature = { view: { from: [-4.6, 1.5, 4.3], to: [-0.02, 0.1, 0], fov: 20, size: 1000 }, motion: { seconds: 0.95, frames: 22 }, still: 0.1, floating: true, fill: 0.42, build, mats, paint, base: 'fur', cell: 0.0055 };
+export { views } from './views.mjs';

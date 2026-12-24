@@ -48,3 +48,4 @@ export function paint(name, u, up, side, p) {
   return Math.sin(side * 6 + up * 2.5) > 0.86 && name === 'leg' ? ['stripe', 0.8] : ['skin', scale];
 }
 export const creature = { view: { from: [-4.6, 2.5, 6.2], to: [-0.08, 0.3, 0], fov: 14, size: 1000 }, motion: { seconds: 2.0, frames: 18 }, still: 0.2, step: 0.05, fill: 0.24, build, mats, paint, base: 'shell', cell: 0.0082 };
+export { views } from './views.mjs';

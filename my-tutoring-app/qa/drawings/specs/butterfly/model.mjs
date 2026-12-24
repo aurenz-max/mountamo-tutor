@@ -48,3 +48,4 @@ export function paint(name, u, up, side, p) {
   return (L > (name === 'front' ? 0.42 : 0.33) ? near : Math.min(...VEINS[name].filter((_, i) => i % 3 === 0).map((v) => Math.abs(a - v) * R * L))) < 0.0085 || cell ? 'black' : ['orange', 1.12 - 0.25 * ease(clamp((0.35 - L) / 0.35))];
 }
 export const creature = { view: { from: [-3.0, 5.8, 4.6], to: [-0.02, 0.1, 0], fov: 15, size: 1000 }, motion: { seconds: 0.8, frames: 18 }, still: 0.98, floating: true, fill: 0.34, build, mats, paint, base: 'orange', cell: 0.0062 };
+export { views } from './views.mjs';

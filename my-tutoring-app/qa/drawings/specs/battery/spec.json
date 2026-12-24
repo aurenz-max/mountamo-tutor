@@ -7,17 +7,16 @@
   "🔋"
  ],
  "kind": "object",
- "subject": "a battery with a copper top and a plus sign",
- "about": "It stores electricity to run toys and flashlights.",
+ "subject": "a battery standing up, with a gold end and a black body",
+ "about": "It holds energy to make toys and flashlights work.",
  "shows": [
   "electricity",
-  "energy",
-  "science",
+  "home",
   "letter B"
  ],
  "lesson": {
-  "category": "science",
-  "clue": "you put it in a toy or a flashlight to make it work",
+  "category": "things",
+  "clue": "you put it in a toy to make it go",
   "stand_in": "🔋"
  }
 }

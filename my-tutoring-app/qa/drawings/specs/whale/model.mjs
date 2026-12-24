@@ -34,3 +34,4 @@ export function paint(name, u, up, side, p, body) {
   return ['skin', mottle * (1 + 0.25 * clamp(-up))];
 }
 export const creature = { view: { from: [-4.6, 3.3, 6.2], to: [0.08, -0.03, 0], fov: 17.5, size: 1000 }, motion: { seconds: 3.2, frames: 24 }, still: 0.62, step: 0.055, floating: true, fill: 0.3, build, mats, paint, base: 'skin', cell: 0.0092 };
+export { views } from './views.mjs';

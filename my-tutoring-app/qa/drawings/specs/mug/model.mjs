@@ -24,7 +24,7 @@ export const views = {
     shows: [
       { name: 'Handle', hue: 'pink', of: ['handle'], tells: 'It stays cooler than the cup.', at: [0.8, 0.41, 0.14] },
       { name: 'Cup', hue: 'blue', of: ['mug'], tells: 'It is thick and keeps the drink warm.', at: [-0.02, 0.53, 0.15] },
-      { name: 'Cocoa', hue: 'amber', of: ['cocoa'], tells: 'It is hot, so sip slowly!', at: [0, 1.27, -0.03] },
+      { name: 'Cocoa', hue: 'amber', of: ['cocoa'], tells: 'It is hot, so sip slowly.', at: [0, 1.27, -0.03] },
     ],
   },
 };

@@ -1,0 +1,24 @@
+{
+ "id": "deer",
+ "words": [
+  "deer",
+  "stag",
+  "buck"
+ ],
+ "emoji": [
+  "🦌"
+ ],
+ "kind": "animal",
+ "subject": "a brown deer with antlers",
+ "about": "A forest animal that runs fast on thin legs.",
+ "shows": [
+  "forest",
+  "wild",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it lives in the forest and has antlers on its head",
+  "stand_in": "🦌"
+ }
+}

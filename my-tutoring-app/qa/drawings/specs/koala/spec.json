@@ -1,0 +1,24 @@
+{
+ "id": "koala",
+ "words": [
+  "koala",
+  "koala bear"
+ ],
+ "emoji": [
+  "🐨"
+ ],
+ "kind": "animal",
+ "subject": "a gray koala holding on to a tree",
+ "about": "It sleeps in trees and eats leaves in Australia.",
+ "shows": [
+  "Australia",
+  "trees",
+  "sleepy",
+  "letter K"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is gray and sleeps up in a tree in Australia",
+  "stand_in": "🐨"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "seesaw",
+ "words": [
+  "seesaw",
+  "teeter-totter"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a red and yellow playground seesaw with one end up",
+ "about": "Two children sit on it and go up and down.",
+ "shows": [
+  "playground",
+  "pushes and pulls",
+  "balance",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "one friend goes up while the other goes down",
+  "stand_in": ""
+ }
+}

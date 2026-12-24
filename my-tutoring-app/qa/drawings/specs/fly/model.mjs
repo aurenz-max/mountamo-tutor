@@ -41,3 +41,4 @@ export function paint(name, u, up, side, p) {
   return ['grey', z < 0.03 && p[1] > 0.4 ? 0.5 : 1.3 * h];
 }
 export const creature = { view: { from: [-4.4, 2.7, 5.6], to: [0.02, 0.27, 0], fov: 14.5, size: 1000 }, motion: { seconds: 0.9, frames: 16 }, still: 0.1, step: 0.05, fill: 0.3, build, mats, paint, base: 'grey', cell: 0.0068 };
+export { views } from './views.mjs';
