@@ -674,6 +674,15 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
     [groupLayout, challengeCount, challengeArrangement, scatterSeed, drawnSize]
   );
 
+  // A drawing is as large as the gap to its nearest neighbour allows, so a thin fish is easy to see and no two touch.
+  // recount_moved keeps one size, because there the size change is the task (`objectScale`).
+  const nearest = useMemo(() => Math.min(...positions.flatMap((a, i) =>
+    positions.slice(i + 1).map(b => Math.hypot(a.x - b.x, a.y - b.y)))), [positions]);
+  const drawnThing = drawn?.get(emoji);
+  const drawnWidth = currentItem?.kind === 'recount_moved' ? OBJECT_SIZE
+    : Math.max(OBJECT_SIZE * 0.8, Math.min(nearest - 5, OBJECT_SIZE * 1.15));
+  const drawnGrow = drawnThing ? Math.min(1.8, drawnWidth / (OBJECT_SIZE * 0.6 * Math.max(drawnThing.w, drawnThing.h))) : 1.4;
+
   // name_numeral: the numeral cards, the answer among its neighbours in a seeded order (never a fixed slot).
   const numeralCards = useMemo<number[]>(
     () => (currentItem?.kind === 'name_numeral' ? numeralOptions(currentItem) : []),
@@ -1143,7 +1152,7 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                         className="transition-colors duration-150"
                       />
 
-                      <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={drawnSize * 0.6} grow={1.4}
+                      <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={drawnSize * 0.6} grow={drawnGrow} lift
                         style={{ opacity: isPendingExtra ? 0.4 : 1 }} />
 
                       {kind === 'group_count' && pulledLevers.includes(GROUP_TAG_LEVER) && index < (challengeGroupSize ?? 0) && (
@@ -1243,7 +1252,7 @@ const CountingBoardSurface = ({ data, className, runtimePlanItemId }: CountingBo
                         const x = i * cell + cell / 2;
                         return (
                           <g key={i}>
-                            {i < startCount && <g data-pair="object"><LuminaDrawnSvg set={drawn} emoji={emoji} x={x} y={18} size={22} grow={1.4} /></g>}
+                            {i < startCount && <g data-pair="object"><LuminaDrawnSvg set={drawn} emoji={emoji} x={x} y={18} size={22} grow={1.4} lift /></g>}
                             {i < startCount && i < pairHand && <line x1={x} y1={34} x2={x} y2={52} stroke="#22d3ee" strokeWidth={3} strokeLinecap="round" />}
                             {i < pairHand && <rect data-pair="finger" x={x - 5} y={56} width={10} height={28} rx={5}
                               fill="#fde7c3" stroke="#c98a52" strokeWidth={2} />}

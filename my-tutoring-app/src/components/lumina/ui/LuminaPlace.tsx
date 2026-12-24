@@ -42,6 +42,15 @@ export const LuminaPlace = React.memo(function LuminaPlace({ place, w, h }: { pl
     case 'sea': return <Art.Scene {...scene} place="underwater" ground={h * 0.9} />;
     case 'kitchen': return <Art.Scene {...scene} place="table" />;
     case 'space': return <Art.Scene {...scene} place="space" ground={h * 0.86} />;
+    // A hedge, not the canvases' white fence: butterflies fly here, and their orange and white is lost on the pickets.
+    case 'garden':
+      return (
+        <Art.Scene {...scene} place="meadow" ground={h * SKY} sun={false} clouds={1}>
+          <g style={{ pointerEvents: 'none' }}>
+            {[0.05, 0.17, 0.83, 0.95].map((f) => <Art.Bush key={f} x={w * f} y={h * SKY + 6} s={0.7} />)}
+          </g>
+        </Art.Scene>
+      );
     case 'playground': return <Art.Scene {...scene} place="park" ground={h * SKY} sun={false} clouds={1} />;
     default: return <Art.Scene {...scene} place={place} ground={h * SKY} sun={false} clouds={1} />;
   }

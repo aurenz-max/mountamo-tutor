@@ -22,11 +22,15 @@ export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, grow = 1 }
     className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em` }} />;
 };
 
-/** The same inside an <svg>, centred on (x, y). `size` is the emoji's font size. */
-export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; className?: string; style?: React.CSSProperties }> =
-  ({ set, emoji, grow = 1, x, y, size, className = 'select-none pointer-events-none', style }) => {
+/** A pale rim close round a drawing, so a dark or thin thing (a fish, a butterfly) is easy to find and count on a deep background. */
+const LIFT = 'brightness(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,0.5))';
+
+/** The same inside an <svg>, centred on (x, y). `size` is the emoji's font size. `lift` gives a drawing its pale rim. */
+export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; lift?: boolean; className?: string; style?: React.CSSProperties }> =
+  ({ set, emoji, grow = 1, x, y, size, lift = false, className = 'select-none pointer-events-none', style }) => {
     const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
     if (!thing) return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} data-drawn-size={size} className={className} style={style}>{emoji}</text>;
     const w = thing.w * size * grow, h = thing.h * size * grow;
-    return <image href={thing.src} data-thing={thing.id} data-drawn-size={size} x={x - w / 2} y={y - h / 2} width={w} height={h} onError={() => setFailed(true)} className={className} style={style} />;
+    return <image href={thing.src} data-thing={thing.id} data-drawn-size={size} x={x - w / 2} y={y - h / 2} width={w} height={h} onError={() => setFailed(true)} className={className}
+      style={lift ? { filter: LIFT, ...style } : style} />;
   };
