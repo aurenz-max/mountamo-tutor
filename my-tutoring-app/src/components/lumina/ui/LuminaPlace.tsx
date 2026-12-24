@@ -21,7 +21,7 @@ const SKY = 0.3;
 
 /**
  * A painted place behind an activity's things, from the same kit the canvases use. Draw it first inside the <svg>.
- * It takes no taps, and holds nothing a child could count as one of the things: no flowers, birds, butterflies or fruit.
+ * It takes no taps, and holds nothing a child could count as one of the things: no flowers, birds, butterflies or fruit, and no planet a thing could stand on.
  */
 export const LuminaPlace = React.memo(function LuminaPlace({ place, w, h }: { place: PlaceName; w: number; h: number }) {
   const scene = { w, h, life: false, decor: false };
