@@ -97,10 +97,17 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - For `inside`, build the real working parts at their real size and place, and join them: a hose ends at what it feeds.
   When a part is moved so that it shows, say so in a comment.
   `kit/workings.mjs` has engines, gearboxes, shafts, axles, pumps, motors, tanks, batteries, pipes and seats to place.
+- A living body (`creature`) gets its views from `kit/living-views.mjs`: `of` names tubes and sheets of its body, and `inside.build(body)`
+  adds bones and soft parts from `kit/insides.mjs` (spine, ribs, skull, legs, bird, fish and insect insides). `specs/bear` is the example.
+  Keep an inside gentle, like a diagram: bones, a heart, a tummy, never blood or a wound.
+- `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
+- Give each part `tells`: one short sentence a 4-year-old follows. It must be true of that very animal.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
-- `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
-- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
-- After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
+- Leave `at` and `put` out: `kit/names.mjs` looks at the drawn view and puts each dot inside its colour and each name where it
+  covers nothing. Look at the result, and set them by hand only where it chose badly. Amber and orange are hard to tell apart there.
+- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant); put a phrase that means
+  something else ("baseball bat") in `OTHER` in `things/views.ts`.
+- To change only the views of a drawing the library has, add `--views`. After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
   shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).
 
 ## Scenes a child works

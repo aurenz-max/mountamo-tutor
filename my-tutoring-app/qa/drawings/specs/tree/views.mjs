@@ -13,7 +13,7 @@ function inside(m) {
 }
 
 export const views = {
-  topics: ["tree", "trunk", "trees drink"],
+  topics: ["tree", "tree trunk", "trees drink"],
   whole: { says: "A tree is a very big plant." },
   parts: {
     says: "Leaves on top, branches to hold them, and one strong trunk.",

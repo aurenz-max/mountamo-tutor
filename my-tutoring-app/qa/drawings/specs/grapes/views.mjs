@@ -27,7 +27,7 @@ export const views = {
     build: () => { const m = build(); inside(m); return m; },
     shows: [
       { name: 'Little stems', hue: 'amber', of: ['stalk', 'stems'], tells: "They bring water to each grape." },
-      { name: 'Seeds', hue: 'orange', of: ['seeds'], tells: "A new vine can grow from one." },
+      { name: 'Seeds', hue: 'cyan', of: ['seeds'], tells: "A new vine can grow from one." },
     ],
   },
 };

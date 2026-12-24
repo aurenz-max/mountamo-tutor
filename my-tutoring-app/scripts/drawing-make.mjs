@@ -14,6 +14,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { drawLiving, room } from '../qa/drawings/kit/living.mjs';
 import { inFrame, livingViews } from '../qa/drawings/kit/living-views.mjs';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
+import { nameSize, nameView } from '../qa/drawings/kit/names.mjs';
 import { dress, labelsOf, pointAt, together } from '../qa/drawings/kit/views.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
@@ -70,6 +71,10 @@ for (const id of ids) {
   // The library's own picture keeps its close frame. `frame` is the one all the views share.
   if (names.length) drawn.frame = /viewBox="([^"]+)"/.exec(whole.svg)[1];
   const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf({ shows: shows[way] }, lens, rest[i].svg) }]);
+  for (const [way, made] of ways) {
+    const chose = (name) => { const p = views[way].shows.find(q => q.name === name); return { at: living || p.at, put: p.put }; };
+    made.labels = nameView(new Resvg(made.svg, { background: '#0b1224', fitTo: nameSize(made) }).render(), made.labels, chose);
+  }
   for (const [way, made] of ways) { writeFileSync(resolve(previews, `${id}-${way}.svg`), made.svg); writeFileSync(resolve(previews, `${id}-${way}.png`), new Resvg(made.svg, { background: '#0b1224', fitTo: { mode: 'width', value: 1200 } }).render().asPng()); }
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
