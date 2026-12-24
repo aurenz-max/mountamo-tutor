@@ -13,7 +13,8 @@
     "USER 12-13: each tap drives the tractor one square. The strip shows the moves (the next one ringed); four drive buttons move the tractor. A button that does not match the next arrow shakes, the tractor stays, and the first slip is a wrong try. Tapping the strip itself would pass without reading a direction, which the probes caught.",
     "Driven arrows grey out in the strip.",
     "One way, then a turn, then up, then two turns, then a step back.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24, new look, second round: the trees are the drawn ones on a painted lawn, the field is ploughed earth with furrows, and the arrow strip and buttons are dark with bright lines. Only the drawing changed."
   ],
   "problems": [
     {

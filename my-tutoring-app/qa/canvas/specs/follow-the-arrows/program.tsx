@@ -29,7 +29,6 @@ function Display({ params, lumina }) {
   };
 
   const cx = c => X0 + S * c + S / 2, cy = r => Y0 + S * r + S / 2;
-  const tree = (x, y, s) => <g key={x + '-' + y} transform={`translate(${x} ${y}) scale(${s})`}><ellipse cy="44" rx="30" ry="6" fill="#000" opacity="0.2" /><rect x="-6" y="14" width="12" height="30" fill="#8a5a2b" /><circle r="26" cy="-4" fill="#4f9a3c" /><circle r="17" cx="-14" cy="8" fill="#5fae49" /><circle r="17" cx="14" cy="6" fill="#458a34" /></g>;
 
   return (
     <Panel>
@@ -39,31 +38,32 @@ function Display({ params, lumina }) {
           <linearGradient id="faGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a412c" /><stop offset="1" stopColor="#1a412c" /></linearGradient>
           <clipPath id="faView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
-        <g clipPath="url(#faView)">
+        <Art.Scene w={W} h={H} place="lawn" decor={false}>
           <g style={{ pointerEvents: 'none' }}>
-            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#faGrass)" />{[[54, 70, 1.2], [50, 180, 1], [56, 280, 1.15], [626, 84, 1.05], [628, 196, 1.25], [624, 296, 0.95]].map(a => tree(...a))}
-            <rect x={X0 - 10} y={Y0 - 6} width={COLS * S + 20} height={ROWS * S + 20} rx="12" fill="#000" opacity="0.16" /><rect x={X0 - 9} y={Y0 - 9} width={COLS * S + 18} height={ROWS * S + 18} rx="12" fill="#8a6236" />
+            {[[54, 70, 1.2], [50, 180, 1], [56, 280, 1.15], [626, 84, 1.05], [628, 196, 1.25], [624, 296, 0.95]].map(([x, y, s]) => <Art.Tree key={y} x={x} y={y + 46} s={0.38 * s} />)}
+            <rect x={X0 - 10} y={Y0 - 6} width={COLS * S + 20} height={ROWS * S + 20} rx="12" fill="#000" opacity="0.16" /><rect x={X0 - 9} y={Y0 - 9} width={COLS * S + 18} height={ROWS * S + 18} rx="12" fill="#6b4526" /><rect x={X0 - 9} y={Y0 - 9} width={COLS * S + 18} height={ROWS * S + 18} rx="12" fill={Art.fill.shade} stroke="#c9935c" strokeWidth="2" />
           </g>
           {Array.from({ length: ROWS * COLS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <g key={i} style={{ pointerEvents: 'none' }}>
-            <rect x={X0 + c * S + 1.5} y={Y0 + r * S + 1.5} width={S - 3} height={S - 3} rx="8" fill={(c + r) % 2 ? '#6b4526' : '#7a5230'} />
-            <path d={`M ${X0 + c * S + 14} ${cy(r) - 18} h 64 M ${X0 + c * S + 14} ${cy(r)} h 64 M ${X0 + c * S + 14} ${cy(r) + 18} h 64`} stroke="#b98a50" strokeWidth="3" strokeDasharray="10 8" opacity="0.5" style={{ pointerEvents: 'none' }} /></g>; })}
+            <rect x={X0 + c * S + 1.5} y={Y0 + r * S + 1.5} width={S - 3} height={S - 3} rx="8" fill={(c + r) % 2 ? '#54351d' : '#6a4527'} />
+            {[-30, -10, 10, 30].map(d => <g key={d}><path d={`M ${X0 + c * S + 9} ${cy(r) + d + 5} q 18 -4 37 0 t 37 0`} stroke="#2f1c0e" strokeOpacity="0.6" strokeWidth="6" fill="none" strokeLinecap="round" /><path d={`M ${X0 + c * S + 9} ${cy(r) + d} q 18 -4 37 0 t 37 0`} stroke="#a8764a" strokeOpacity="0.55" strokeWidth="4" fill="none" strokeLinecap="round" /></g>)}
+          </g>; })}
           <g style={{ pointerEvents: 'none' }}>
             <g style={{ transform: `translate(${cx(at[0])}px, ${cy(at[1])}px)`, transition: 'transform .45s ease-in-out' }}>
-              <ellipse cy="32" rx="34" ry="6" fill="#000" opacity="0.25" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="70" transform={facesLeft ? undefined : 'scale(-1 1)'}>🚜</Drawn>
+              <Art.Shadow x={0} y={30} w={74} /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="70" transform={facesLeft ? undefined : 'scale(-1 1)'}>🚜</Drawn>
             </g>
             {/* the strip of arrows, read from the left; driven ones grey, the next one ringed */}
-            <rect x={340 - arrows.length * 39 - 34} y="326" width={arrows.length * 78 + 68} height="88" rx="18" fill="#fffaf0" stroke="#cbd5e1" strokeWidth="5" />
+            <rect x={340 - arrows.length * 39 - 34} y="326" width={arrows.length * 78 + 68} height="88" rx="18" fill="#1b2a4c" stroke="#8fb4e8" strokeWidth="2.4" />
             <circle cx={340 - arrows.length * 39 - 15} cy="370" r="7" fill="#94a3b8" /><circle cx={340 + arrows.length * 39 + 15} cy="370" r="7" fill="#94a3b8" />
             {arrows.map((a, i) => <g key={i} transform={`translate(${340 + (i - (arrows.length - 1) / 2) * 78} 370)`}>
               {i === done && <rect x="-38" y="-38" width="76" height="76" rx="13" fill="none" stroke="#f59e0b" strokeWidth="5" />}
-              <rect x="-31" y="-31" width="62" height="62" rx="10" fill={i < done ? '#e2e8f0' : '#dbeafe'} stroke={i < done ? '#94a3b8' : '#1d4ed8'} strokeWidth="3" />
-              <path d="M -21 -7 H 2 V -20 L 23 0 L 2 20 V 7 H -21 Z" fill={i < done ? '#94a3b8' : '#1d4ed8'} transform={`rotate(${TURN[a]})`} /></g>)}
+              <rect x="-31" y="-31" width="62" height="62" rx="10" fill={i < done ? '#26334f' : '#dbeafe'} stroke={i < done ? '#475775' : '#93c5fd'} strokeWidth="2.4" />
+              <path d="M -21 -7 H 2 V -20 L 23 0 L 2 20 V 7 H -21 Z" fill={i < done ? '#64748b' : '#1d4ed8'} transform={`rotate(${TURN[a]})`} /></g>)}
           </g>
           {/* the drive buttons */}
           {PAD.map((way, k) => <g key={way} transform={`translate(${340 + (k - 1.5) * 116} 490)`}><g key={shake.i === k ? shake.n : 0} style={{ animation: shake.i === k && shake.n ? 'faShake .35s' : 'none' }}>
-            <rect id={'drive-' + way} onClick={() => drive(way)} style={{ cursor: 'pointer' }} x="-48" y="-48" width="96" height="96" rx="20" fill="#fb923c" stroke="#9a3412" strokeWidth="5" />
+            <rect id={'drive-' + way} onClick={() => drive(way)} style={{ cursor: 'pointer' }} x="-48" y="-48" width="96" height="96" rx="20" fill="#e0701c" stroke="#ffc08a" strokeWidth="2.4" /><rect x="-48" y="-48" width="96" height="96" rx="20" fill={Art.fill.shade} style={{ pointerEvents: 'none' }} />
             <path d="M -28 -10 H 4 V -28 L 32 0 L 4 28 V 10 H -28 Z" fill="#fff" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" transform={`rotate(${TURN[way]})`} style={{ pointerEvents: 'none' }} /></g></g>)}
-        </g>
+        </Art.Scene>
       </svg>
     </Panel>
   );
