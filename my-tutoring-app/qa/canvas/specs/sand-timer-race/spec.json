@@ -13,7 +13,8 @@
     "The flag sits above the middle of a lane, not on the finish pad; the bird lands on its pad instead of hovering.",
     "Problem 5: the turtle walks only while sand is falling and rests while the top bulb is empty, so a late flip no longer lets it arrive in fewer timers than its walk takes (judge must: 2 and 3 were both refused after a late flip).",
     "Dashed places show where the flag can go: on each lane, and under the timer on problem 1 (judge must: the timer as a drop place was not shown).",
-    "Problem 3 judges the guess: the ribbon must have been on the snail when the first timer was flipped, as the goal says (judge must: a ribbon moved after timing passed)."
+    "Problem 3 judges the guess: the ribbon must have been on the snail when the first timer was flipped, as the goal says (judge must: a ribbon moved after timing passed).",
+    "12-24: library drawings for the animals and the medal, and a timber and glass sand timer. Only the drawing changed."
   ],
   "problems": [
     {

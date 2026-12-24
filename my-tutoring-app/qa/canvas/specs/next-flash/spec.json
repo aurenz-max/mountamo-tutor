@@ -10,7 +10,8 @@
  "program": "program.tsx",
  "polish": [
   "The copy's flash number rises above the photo's number when the copy sits on a mark already in the photo: '7' was drawn over '3' on the swing.",
-  "User play 11-18: the swing went 2, 8, 14, which is not even about the lowest point (mark 10), so a child reasoning by symmetry (left end 2, right end 18) was marked wrong. The swing is now 2, 10, 18, 10, 2 and the answer 18; on the swing one mark either side counts."
+  "User play 11-18: the swing went 2, 8, 14, which is not even about the lowest point (mark 10), so a child reasoning by symmetry (left end 2, right end 18) was marked wrong. The swing is now 2, 10, 18, 10, 2 and the answer 18; on the swing one mark either side counts.",
+  "12-24: library drawings for the camera and the moving thing; the ruler stays plain. Only the drawing changed."
  ],
  "problems": [
   {

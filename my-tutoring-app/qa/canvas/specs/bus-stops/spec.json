@@ -30,7 +30,8 @@
     "Blind 12-07: the queue showed 8 people and a child could take 8 as the most that can board (problem 2 needs 12). The queue now runs back into an open depot door, so more are always waiting.",
     "Judge 12-07 (must): problem 4 stacked three stops, working back, no number at the station and no run; cut to two stops (3 off, 4 on) on a 10-seat bus. Problem 2 allows 2 runs, not unlimited, so the tempting case is not solved by run and adjust.",
     "Judge 12-07 (should): riders who get on leave the stop once the bus has been there, so no rider is drawn at the stop and in a window; the stop pole starts below its rider group.",
-    "Blind 12-07: problem 4's caption named Go, which that problem does not have; the caption names Go only when the route can be run."
+    "Blind 12-07: problem 4's caption named Go, which that problem does not have; the caption names Go only when the route can be run.",
+    "12-24: library drawings for the riders, a painted bus with lit windows and tyres, on a street at night. Only the drawing changed."
   ],
   "problems": [
     {

@@ -15,7 +15,8 @@
     "Age fit (K): the two-machine chain (wheat to flour to bread) and glass from sand were cut. The last problem runs the machines the other way instead: the resource is loaded and the child chooses what it can make.",
     "Check reads each machine as a pair and looks the product up in the made-from table. The table is never drawn or put in the scene.",
     "Misses: the wrong farm animal for wool; wheat for popcorn (the wrong grain); a rock for the chair after the tree was used once; wool on the cow machine.",
-    "Shown only: the answer is a placement."
+    "Shown only: the answer is a placement.",
+    "2026-12-24: redrawn in Lumina's look: library drawings and riveted steel machines with real cogs and pipes. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

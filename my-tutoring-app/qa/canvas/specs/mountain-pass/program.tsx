@@ -624,7 +624,7 @@ function Display({ params, lumina }) {
             <path d={`M 34 ${GROUND - 96} L 95 ${GROUND - 138} L 158 ${GROUND - 96} Z`} fill="#44403c" />
             {TA.slab(150, GROUND - 74, 60, 8, '#78716c', { d: 0.6 })}
             <rect x="70" y={GROUND - 50} width="44" height="50" fill="#1c1917" />
-            <text x="92" y={GROUND - 12} textAnchor="middle" fontSize="26">⛏️</text>
+            <Drawn x="92" y={GROUND - 10} textAnchor="middle" fontSize="33">⛏️</Drawn>
           </g>}
           {/* the city at the end, drawn only while the camera shows all of it */}
           {cityX - 340 >= camX && cityX <= camX + W / Z && <g>

@@ -19,7 +19,8 @@
     "Six cards are never counted: the scene says 'two rows of three' and 'all of them', never a number over five.",
     "The card backs change colour between problems so no two problems share a first screen.",
     "Only the first board has four cards: on four, half of all random turns finish it without a memory miss, so it is the warm-up and the look-alike dogs moved to a six-card board (12-11).",
-    "12-17: restyled onto the art kit (Art.Scene table under the felt mat, Art.Burst pop on every card turned); goals and plays unchanged."
+    "12-17: restyled onto the art kit (Art.Scene table under the felt mat, Art.Burst pop on every card turned); goals and plays unchanged.",
+    "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were. Problem 3 keeps its emoji: the library has one drawing for all three dogs."
   ],
   "problems": [
     {
@@ -265,7 +266,8 @@
           }
         ],
         "cols": 3,
-        "back": "#0f766e"
+        "back": "#0f766e",
+        "emoji": true
       },
       "ask": "These dogs look alike. Find the cards that are just the same.",
       "goal": "All three pairs of dogs are face up, each with its own copy.",

@@ -21,6 +21,12 @@ function Display({ params, lumina }) {
     net: '🥅', web: '🕸️', pot: '🍲', jam: '🍓', map: '🗺️', pin: '📌', six: '6️⃣',
   };
   // Real three-letter words a K to 1 child might make from a small bin. Used only to judge { rhymes, starts, real }.
+  // A word whose emoji shows something else takes its drawing by name: an empty pan, a bug that is no caterpillar.
+  const THING = { pan: 'pan', mop: 'mop', zip: 'zip', bun: 'bun', bug: 'bug', cup: 'cup', mug: 'mug', jam: 'jam', lamp: 'lamp', dinosaur: 'dinosaur' };
+  const picture = (p, x, y) => p === 'red' ? <g style={{ pointerEvents: 'none' }}>{['#dc2626', Art.fill.sheen].map(f => <circle key={f} cx={x} cy={y} r="38" fill={f} />)}<circle cx={x} cy={y} r="38" fill="none" stroke="#fca5a5" strokeWidth="2.5" /></g>
+    : <Drawn lift thing={THING[p]} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={ref ? 70 : 78} style={{ pointerEvents: 'none' }}>{PIC[p] || ''}</Drawn>;
+  // The mark for "tap to hear it": a plain speaker, not a picture.
+  const speaker = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -10 -3.5 H -5.5 L 0 -8.5 V 8.5 L -5.5 3.5 H -10 Z" fill="#94a3b8" /><path d="M 4.5 -4.5 Q 7.5 0 4.5 4.5 M 8.5 -8 Q 13.5 0 8.5 8" /></g>;
   const WORDS = new Set((
     'bad bag ban bat bed beg bet bib bid big bin bit bob bog bop bud bug bum bun bus but cab can cap cat cob cod cog ' +
     'cop cot cub cud cup cut dab dad dam den dig dim din dip dog dot dub dug fad fan fat fed fib fig fin fit fix fog fox ' +
@@ -87,6 +93,7 @@ function Display({ params, lumina }) {
     return <g>
       <rect x={x + 3} y={y + 5} width={s - 6} height={s - 6} rx={s * 0.16} fill="#0b1220" opacity="0.6" />
       <rect x={x + 3} y={y + 2} width={s - 6} height={s - 6} rx={s * 0.16} fill="#fef3c7" stroke={v ? '#dc2626' : '#92400e'} strokeWidth="3" />
+      <rect x={x + 5} y={y + 4} width={s - 10} height={s - 10} rx={s * 0.13} fill={Art.fill.shade} opacity="0.5" />
       <text x={x + s / 2} y={y + s / 2 + 2} textAnchor="middle" dominantBaseline="central" fontSize={s * 0.6} fontWeight="700"
         fill={v ? '#dc2626' : '#1e293b'} style={{ fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' }}>{l}</text>
     </g>;
@@ -102,16 +109,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Word with Extras" caption="Drag letters onto the mat. Drag a letter off the mat to put it back. Tap a picture to hear its name.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         {top.map((p, i) => (
           <g key={p} id={'pic-' + p} onClick={() => lumina.say(p)} style={{ cursor: 'pointer' }}>
             <rect x={picX(i)} y={16} width={picW} height={150} rx="16" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-            <text x={picX(i) + picW / 2} y={78} textAnchor="middle" dominantBaseline="central" fontSize="68" style={{ pointerEvents: 'none' }}>{PIC[p] || '🔤'}</text>
+            {picture(p, picX(i) + picW / 2, ref ? 70 : 77)}
             {ref && <text x={picX(i) + picW / 2} y={146} textAnchor="middle" fontSize="26" fontWeight="600" fill="#f8fafc" style={{ pointerEvents: 'none' }}>{p}</text>}
-            {!ref && <text x={picX(i) + picW / 2} y={148} textAnchor="middle" fontSize="20" fill="#94a3b8" style={{ pointerEvents: 'none' }}>🔊</text>}
+            {!ref && speaker(picX(i) + picW / 2, 146, 1.1)}
           </g>
         ))}
-        {!top.length && <text x={W / 2} y={100} textAnchor="middle" dominantBaseline="central" fontSize="60" style={{ pointerEvents: 'none' }}>📝</text>}
+        {!top.length && <Drawn lift x={W / 2} y={92} textAnchor="middle" dominantBaseline="central" fontSize="92" style={{ pointerEvents: 'none' }}>✏️</Drawn>}
         {/* the word mat */}
         <rect x={BX - 18} y={BY - 16} width={SLOTS * CELL + 36} height={CELL + 32} rx="18" fill="#1e3a5f" stroke="#38bdf8" strokeWidth="2" />
         <rect {...b.board()} x={BX} y={BY} width={SLOTS * CELL} height={CELL} fill="transparent" />

@@ -129,7 +129,8 @@ function Display({ params, lumina }) {
           style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}
           onPointerMove={onMove}
         >
-          <rect width="680" height="340" fill="#0f172a" />
+        <Art.Defs />
+          <rect width="680" height="340" fill="#0d1730" />
           {/* Tray */}
           <rect x="205" y="185" width="290" height="125" rx="10" fill="rgba(30,41,59,0.4)" stroke="#334155" strokeDasharray="4 4" />
           <text x="350" y="327" textAnchor="middle" fill="#64748b" fontSize="12" fontWeight="600">WIRE TRAY</text>
@@ -143,9 +144,9 @@ function Display({ params, lumina }) {
                 <path d="M 60 12 q -6 -8 0 -16 q 6 -8 0 -16" />
               </g>
             )}
-            <rect x="0" y="30" width="80" height="150" rx="8" fill="#1e293b" stroke={isShort ? '#f87171' : '#475569'} strokeWidth="2" />
-            <rect x="0" y="30" width="80" height="45" rx="4" fill="#2563eb" />
-            <rect x="28" y="20" width="24" height="12" rx="3" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
+            <rect x="0" y="30" width="80" height="150" rx="8" fill="#26324b" stroke={isShort ? '#f87171' : '#aab7cd'} strokeWidth="2" />
+            <rect x="0" y="30" width="80" height="45" rx="4" fill="#1c4aa3" stroke="#93b7ff" strokeWidth="1.4" /><rect x="0" y="30" width="80" height="150" rx="8" fill={Art.fill.sheen} pointerEvents="none" /><path d="M 58 36 V 174" stroke="#fff" strokeOpacity="0.22" strokeWidth="5" strokeLinecap="round" />
+            <rect x="28" y="20" width="24" height="12" rx="3" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.3" />
             <text x="12" y="52" textAnchor="middle" fill="#ffffff" fontWeight="bold" fontSize="18">+</text>
             <text x="40" y="112" textAnchor="middle" fill="#cbd5e1" fontWeight="600" fontSize="13">BATTERY</text>
             <text x="12" y="172" textAnchor="middle" fill="#ffffff" fontWeight="bold" fontSize="20">-</text>
@@ -153,12 +154,12 @@ function Display({ params, lumina }) {
 
           {/* Switch */}
           <g transform="translate(260, 35)">
-            <rect x="0" y="0" width="160" height="60" rx="8" fill="#1e293b" stroke="#334155" strokeWidth="2" />
-            <circle cx="30" cy="30" r="9" fill="#0f172a" stroke="#475569" strokeWidth="2" />
-            <circle cx="130" cy="30" r="9" fill="#0f172a" stroke="#475569" strokeWidth="2" />
+            <rect x="0" y="0" width="160" height="60" rx="8" fill="#4e2c12" stroke="#d9a066" strokeWidth="2" /><path d="M 8 12 Q 80 7 152 13 M 8 50 Q 60 54 152 49" stroke="#2f1806" strokeWidth="1.6" fill="none" />
+            <circle cx="30" cy="30" r="9" fill="#a87414" stroke="#ffe08a" strokeWidth="2" />
+            <circle cx="130" cy="30" r="9" fill="#a87414" stroke="#ffe08a" strokeWidth="2" />
             {switchClosed
-              ? <path d="M 30 30 L 130 30" stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />
-              : <path d="M 30 30 L 112 4" stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />}
+              ? <path d="M 30 30 L 130 30" stroke="#ffe08a" strokeWidth="8" strokeLinecap="round" />
+              : <path d="M 30 30 L 112 4" stroke="#ffe08a" strokeWidth="8" strokeLinecap="round" />}<path d={switchClosed ? "M 30 30 L 130 30" : "M 30 30 L 112 4"} stroke="#b8861c" strokeWidth="4.5" strokeLinecap="round" />
             <text x="80" y="80" textAnchor="middle" fill="#94a3b8" fontSize="13" fontWeight="700">SWITCH: {switchClosed ? 'CLOSED' : 'OPEN'}</text>
             <rect id="switch-lever" x="48" y="-8" width="64" height="66" fill="transparent" style={{ cursor: 'pointer' }} onClick={() => setSwitchClosed(v => !v)} />
           </g>
@@ -167,12 +168,12 @@ function Display({ params, lumina }) {
           <g transform="translate(510, 70)">
             {bulbLit && <circle cx="40" cy="50" r="90" fill="#facc15" opacity="0.28" />}
             <text x="40" y="8" textAnchor="middle" fill="#cbd5e1" fontSize="13" fontWeight="600">BULB</text>
-            <path d="M 15 55 C 10 20, 70 20, 65 55 C 60 75, 55 85, 55 95 L 25 95 C 25 85, 20 75, 15 55 Z" fill={bulbLit ? '#fef9c3' : 'rgba(255,255,255,0.06)'} stroke={bulbLit ? '#fef08a' : '#64748b'} strokeWidth="2.5" />
+            <path d="M 15 55 C 10 20, 70 20, 65 55 C 60 75, 55 85, 55 95 L 25 95 C 25 85, 20 75, 15 55 Z" fill={bulbLit ? '#fff3b0' : '#17263f'} stroke={bulbLit ? '#fef08a' : '#8ea3c7'} strokeWidth="2.5" /><path d="M 22 50 Q 22 36 35 33" fill="none" stroke="#fff" strokeOpacity={bulbLit ? 0.8 : 0.4} strokeWidth="3.4" strokeLinecap="round" />
             <path d="M 33 95 L 35 55 L 38 48 L 42 48 L 45 55 L 47 95" fill="none" stroke={bulbLit ? '#f59e0b' : '#64748b'} strokeWidth="2" strokeLinecap="round" />
-            <rect x="25" y="95" width="30" height="24" rx="2" fill="#94a3b8" stroke="#475569" strokeWidth="1.5" />
+            <rect x="25" y="95" width="30" height="24" rx="2" fill={Art.fill.cylinder} stroke="#dbe5f5" strokeWidth="1.3" />
             <line x1="25" y1="102" x2="55" y2="102" stroke="#475569" strokeWidth="2" />
             <line x1="25" y1="110" x2="55" y2="110" stroke="#475569" strokeWidth="2" />
-            <path d="M 32 119 Q 40 134 48 119 Z" fill="#cbd5e1" stroke="#475569" strokeWidth="1" />
+            <path d="M 32 119 Q 40 134 48 119 Z" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1" />
           </g>
           {/* Short leads from the bulb's two contacts to its terminals */}
           <line x1="535" y1="187" x2="510" y2="187" stroke="#94a3b8" strokeWidth="3" />

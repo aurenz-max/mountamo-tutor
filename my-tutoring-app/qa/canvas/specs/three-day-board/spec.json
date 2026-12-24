@@ -16,7 +16,8 @@
     "Check wants every card on its day and the sun on the right panel. The scene names the cards on each day and where the sun is, never which day a card belongs on.",
     "Misses: yesterday and tomorrow swapped; two events on one day spread over three days; yesterday put on the first panel; the sun moved back a day after the night.",
     "Shown only: the answer is a placement.",
-    "Eval heal 11-28 (blind play): on problem 4 a child could leave the sun and slide every card one day back, which also shows Grandma under today and is a fair picture of the new day, but Check refused it. The cards are now fixed on that problem, the ask asks only which day is today, the sun has grip dots, and the miss is the sun moved back a day."
+    "Eval heal 11-28 (blind play): on problem 4 a child could leave the sun and slide every card one day back, which also shows Grandma under today and is a fair picture of the new day, but Check refused it. The cards are now fixed on that problem, the ask asks only which day is today, the sun has grip dots, and the miss is the sun moved back a day.",
+    "2026-12-24: redrawn in Lumina's look: the cards and the sun are library drawings and the three days are dark panels; the board stays a plain chart. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

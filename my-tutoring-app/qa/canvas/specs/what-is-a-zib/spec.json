@@ -14,7 +14,8 @@
     "Check needs the thing that fits every clue. The fits flags are never drawn or in the scene. Opening clues is not judged: a child who knows from two clues may bring it.",
     "Said answer: the name of the thing. Misrule on problems 2-4: the thing that fits the first clue only (stopped reading after one clue). Problem 1 has one clue and no misrule.",
     "Age fit (K): the entry's step 4 (the word names an action) and step 5 (a clue about what the word is not) were cut; the ladder is one clue, two clues where the first leaves two things, three clues where the best fit to the first two is wrong, then six things where no single clue is enough.",
-    "Nothing reacts when a thing is brought: Pim does not smile and no clue lights up."
+    "Nothing reacts when a thing is brought: Pim does not smile and no clue lights up.",
+    "2026-12-24: redrawn in Lumina's look: Pim, the clues and the things on the shelf are library drawings. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

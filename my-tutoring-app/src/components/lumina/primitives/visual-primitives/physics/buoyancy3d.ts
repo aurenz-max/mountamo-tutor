@@ -341,7 +341,7 @@ export function buildHarbor(opts: { anisotropy?: number } = {}): HarborWorld {
   root.add(sun);
 
   // Sea and pier
-  const sea = new THREE.Mesh(keep(new THREE.CircleGeometry(120, 48)), keep(new THREE.MeshStandardMaterial({ color: 0x2e7fa6, roughness: 0.35, metalness: 0.1 })));
+  const sea = new THREE.Mesh(keep(new THREE.CircleGeometry(120, 48)), keep(new THREE.MeshStandardMaterial({ color: 0x0c3350, roughness: 0.6, metalness: 0, envMapIntensity: 0.35 })));
   sea.rotation.x = -Math.PI / 2; sea.position.y = -2.4; sea.receiveShadow = true; root.add(sea);
   const plankMat = keep(new THREE.MeshStandardMaterial({ color: 0x9a6b3f, roughness: 0.9 }));
   if (opts.anisotropy) plankMat.needsUpdate = true;

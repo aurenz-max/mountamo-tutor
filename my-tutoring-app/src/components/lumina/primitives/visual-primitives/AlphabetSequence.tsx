@@ -1,5 +1,7 @@
 'use client';
 
+import { LuminaDrawn } from '../../ui';
+import { drawnSet } from '../../things/things';
 import React from 'react';
 import { AlphabetSequenceData } from '../../types';
 
@@ -34,6 +36,8 @@ export const AlphabetSequence: React.FC<AlphabetSequenceProps> = ({ data }) => {
   const isMissing = (letter: string) => {
     return letter === '_' || missing.includes(letter);
   };
+
+  const art = drawnSet(sequence.filter((l) => !isMissing(l)).flatMap((l) => letterToEmoji[l.toUpperCase()] ?? []));
 
   return (
     <div className="w-full my-6 animate-fade-in-up">
@@ -88,7 +92,7 @@ export const AlphabetSequence: React.FC<AlphabetSequenceProps> = ({ data }) => {
                 {/* Optional Image */}
                 {showImages && !isEmpty && letterToEmoji[letter.toUpperCase()] && (
                   <div className="text-xl transform transition-transform hover:scale-125">
-                    {letterToEmoji[letter.toUpperCase()]}
+                    <LuminaDrawn set={art} emoji={letterToEmoji[letter.toUpperCase()]} grow={1.4} />
                   </div>
                 )}
 

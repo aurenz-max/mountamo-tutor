@@ -8,7 +8,7 @@
   },
   "from": "qa/curriculum-coverage/social-studies-k/audit.json family F14",
   "program": "program.tsx",
-  "polish": [],
+  "polish": ["2026-12-24: redrawn in Lumina's look: boarded houses with tiled roofs, lit windows, doors and wooden porches on a night street, with library drawings for the goods and neighbours. Only the drawing changed; the task, sizes and touch areas are the same."],
   "serves": {
     "subject": "SOCIAL_STUDIES",
     "action": ["build"],

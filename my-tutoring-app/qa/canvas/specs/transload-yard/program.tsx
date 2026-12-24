@@ -333,7 +333,7 @@ function Display({ params, lumina }) {
       {slab(0, 0, w, h, colour, { d: 0.9 })}
       {Array.from({ length: Math.floor(w / 6) - 1 }, (_, k) => <rect key={k} x={4 + k * 6} y="3" width="2.4" height={h - 6} fill={k % 2 ? '#000' : '#fff'} opacity={k % 2 ? 0.22 : 0.12} />)}
       {[[0, 0], [w - 5, 0], [0, h - 5], [w - 5, h - 5]].map(([cx, cy], k) => <rect key={k} x={cx} y={cy} width="5" height="5" fill="#18181b" opacity="0.7" />)}
-      {pic && <g><rect x={w / 2 - 24} y="4" width="48" height={h - 8} rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" /><text x={w / 2} y={h / 2 + 11} textAnchor="middle" fontSize={Math.min(32, h - 14)}>{pic}</text></g>}
+      {pic && <g><rect x={w / 2 - 24} y="4" width="48" height={h - 8} rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" /><Drawn x={w / 2} y={h / 2} textAnchor="middle" dominantBaseline="middle" fontSize={Math.min(38, h - 10)}>{pic}</Drawn></g>}
     </g>;
 
     // ---- a low well car for containers (length 160) ----
@@ -509,7 +509,7 @@ function Display({ params, lumina }) {
     <g transform={`scale(${SK})`}>{TA.semi({ cab: town === 'school' ? '#ca8a04' : town === 'farm' ? '#15803d' : town === 'hospital' ? '#f8fafc' : '#e11d48', rot: run ? f * 900 : 0 })}</g>
     <rect x={SK * 168 - 1} y={SK * -96 - 12} width="3" height="12" fill="#a1a1aa" />
     <rect x={SK * 168 - 18} y={SK * -96 - 44} width="36" height="34" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" />
-    <text x={SK * 168} y={SK * -96 - 18} textAnchor="middle" fontSize="22">{TOWN[town].pic}</text>
+    <Drawn x={SK * 168} y={SK * -96 - 16} textAnchor="middle" fontSize="28">{TOWN[town].pic}</Drawn>
   </g>;
 
   const truckDx = k => (run && !done && trucks[k] && boxOnBay(k) ? Math.min(W - bayX(k) - BAY_W, Math.pow(f, 1.6) * 760) : 0);
@@ -592,7 +592,7 @@ function Display({ params, lumina }) {
           const got = boxes.filter(b => done && onTruck[b.id] !== undefined && trucks[onTruck[b.id]] === t);
           return <g key={'town' + t}>
             <rect x={townX(i) - 70} y={TOWN_Y - 44} width="140" height="74" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x={townX(i) - 40} y={TOWN_Y} textAnchor="middle" fontSize="34">{TOWN[t].pic}</text>
+            <Drawn x={townX(i) - 40} y={TOWN_Y + 2} textAnchor="middle" fontSize="44">{TOWN[t].pic}</Drawn>
             {boxes.filter(b => done && onTruck[b.id] !== undefined && trucks[onTruck[b.id]] === t).map((b, j) => <g key={b.id} transform={`translate(${townX(i) - 8} ${TOWN_Y - 38 + j * 23}) scale(0.58 0.42)`}>{TA.container(BOX_W, BOX_H, b.colour, TOWN[b.town].pic)}</g>)}
           </g>;
         })}

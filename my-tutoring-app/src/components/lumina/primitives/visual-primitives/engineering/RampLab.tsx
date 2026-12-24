@@ -6,6 +6,7 @@ import {
   type PrimitiveEvaluationResult,
   type RampLabMetrics,
 } from '../../../evaluation';
+import Art from '../../../things/placeArt';
 import { SoundManager } from '../../../utils/SoundManager';
 import RampInvestigation, { type InvestigationEvidence, type InvestigationPhase } from './RampInvestigation';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -151,12 +152,23 @@ const RampLoad: React.FC<{
 }> = ({ type, x, y, angle, accent }) => (
   <g transform={`translate(${x}, ${y}) rotate(${-angle})`}>
     {type === 'box' || type === 'custom' ? (
-      <rect x={-25} y={-45} width={50} height={45} rx={7} fill="#C084FC" stroke="#E9D5FF" strokeWidth={3} />
+      // A wooden crate: slats, a frame and a brace across.
+      <g strokeLinejoin="round">
+        <rect x={-25} y={-45} width={50} height={45} rx={2} fill={Art.fill.woodLight} stroke="#3b2312" strokeWidth={2} />
+        <path d="M-25 -30H25M-25 -15H25" stroke="#3b2312" strokeOpacity={0.55} strokeWidth={1.5} />
+        <path d="M-19 -6L19 -39" stroke="#3b2312" strokeWidth={9} /><path d="M-19 -6L19 -39" stroke="#c98f55" strokeWidth={6} />
+        <path d="M-21.5 -45V0M21.5 -45V0M-25 -41.5H25M-25 -3.5H25" stroke="#3b2312" strokeWidth={8} />
+        <path d="M-21.5 -44V-1M21.5 -44V-1M-24 -41.5H24M-24 -3.5H24" stroke="#d9a066" strokeWidth={5.5} />
+        <path d="M-23 -43.5H23" stroke="#ffe3bd" strokeOpacity={0.8} strokeWidth={1.5} />
+      </g>
     ) : (
       <>
-        <circle cy={-23} r={25} fill="#A78BFA" stroke="#DDD6FE" strokeWidth={3} />
-        <circle cy={-23} r={12} fill="#334155" stroke={accent} strokeWidth={3} />
-        <path d="M0 -35V-11M-12 -23H12M-8 -31L8 -15M8 -31L-8 -15" stroke="#CBD5E1" strokeWidth={2} />
+        {/* A rubber tyre on a steel wheel. */}
+        <circle cy={-23} r={25} fill="#1f2937" stroke="#94a3b8" strokeWidth={1.5} />
+        <circle cy={-23} r={22.5} fill="none" stroke="#475569" strokeWidth={3} strokeDasharray="5 3" />
+        <circle cy={-23} r={15} fill={Art.fill.metal} stroke="#0f172a" strokeWidth={2} />
+        <path d="M0 -36V-10M-13 -23H13M-9 -32L9 -14M9 -32L-9 -14" stroke="#334155" strokeWidth={2.5} />
+        <circle cy={-23} r={4} fill={accent} stroke="#0f172a" strokeWidth={1.5} />
       </>
     )}
   </g>
@@ -171,16 +183,16 @@ const RampSketchView: React.FC<{ sketch: RampSketch }> = ({ sketch }) => {
     <figure data-lever="ramp-sketch" className="rounded-xl border border-white/10 bg-black/20 p-2 text-center">
       <svg viewBox="0 0 200 120" className="h-auto w-full" role="img"
         aria-label={`Setup ${sketch.side.toUpperCase()}: a ${sketch.angle} degree ${sketch.surface} ramp with a ${sketch.mass} kg ${sketch.load}`}>
-        <polygon points={`20,110 ${20 + run},${110 - rise} ${20 + run},110`} fill="#334155" />
-        <line x1={20} y1={110} x2={20 + run} y2={110 - rise} stroke="#93C5FD" strokeWidth={3} />
+        <polygon points={`20,110 ${20 + run},${110 - rise} ${20 + run},110`} fill="#8a5a30" />
+        <line x1={20} y1={110} x2={20 + run} y2={110 - rise} stroke="#e8bd86" strokeWidth={3} />
         {Array.from({ length: dots }).map((_, i) => {
           const t = (i + 1) / (dots + 1);
           return <circle key={i} cx={20 + run * t} cy={110 - rise * t - 3} r={1.6} fill="#FBBF24" />;
         })}
         <g transform={`translate(${20 + run * 0.15}, ${110 - rise * 0.15}) rotate(${-sketch.angle})`}>
           {sketch.load === 'box' || sketch.load === 'load'
-            ? <rect x={-9} y={-18} width={18} height={18} rx={3} fill="#C084FC" />
-            : <circle cy={-9} r={9} fill="#A78BFA" />}
+            ? <><rect x={-9} y={-18} width={18} height={18} rx={1.5} fill="#d9a066" stroke="#3b2312" strokeWidth={1.5} /><path d="M-7 -2L7 -16" stroke="#3b2312" strokeWidth={1.5} /></>
+            : <><circle cy={-9} r={9} fill="#1f2937" stroke="#94a3b8" /><circle cy={-9} r={4.5} fill="#cbd5e1" /></>}
         </g>
       </svg>
       <figcaption className="font-mono text-xs text-slate-400">SETUP {sketch.side.toUpperCase()}</figcaption>
@@ -323,10 +335,10 @@ function RampLabSurface({ data, className, runtimePlanItemId, useRun }: RampLabP
   const loadY = rampBaseY - progress * rampHeightPx;
 
   const colors = useMemo(() => {
-    if (theme === 'loading_dock') return { ramp: '#64748B', edge: '#94A3B8', accent: '#F59E0B', sky: '#111827' };
-    if (theme === 'dump_truck') return { ramp: '#B45309', edge: '#FBBF24', accent: '#F59E0B', sky: '#1C1917' };
-    if (theme === 'skateboard') return { ramp: '#6D28D9', edge: '#C4B5FD', accent: '#A78BFA', sky: '#14142A' };
-    return { ramp: '#2563EB', edge: '#93C5FD', accent: '#60A5FA', sky: '#0F172A' };
+    if (theme === 'loading_dock') return { ramp: '#4b5563', edge: '#a8b3c2', accent: '#F59E0B' };
+    if (theme === 'dump_truck') return { ramp: '#8a5a12', edge: '#f0c04a', accent: '#F59E0B' };
+    if (theme === 'skateboard') return { ramp: '#8a5a30', edge: '#edc690', accent: '#A78BFA' };
+    return { ramp: '#7a4a24', edge: '#dba567', accent: '#60A5FA' };
   }, [theme]);
 
   const resetInteraction = useCallback((challenge = currentChallenge) => {
@@ -699,18 +711,11 @@ function RampLabSurface({ data, className, runtimePlanItemId, useRun }: RampLabP
 
             <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="h-auto w-full select-none">
               <defs>
-                <linearGradient id="rampLabSky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={colors.sky} /><stop offset="100%" stopColor="#172033" />
-                </linearGradient>
                 <linearGradient id="rampLabRamp" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor={colors.edge} /><stop offset="100%" stopColor={colors.ramp} />
                 </linearGradient>
               </defs>
-              <rect width={svgWidth} height={svgHeight} fill="url(#rampLabSky)" />
-              {Array.from({ length: 20 }).map((_, index) => (
-                <line key={`grid-${index}`} x1={index * 40} y1={0} x2={index * 40} y2={svgHeight} stroke="#94A3B8" opacity={0.06} />
-              ))}
-              <rect y={rampBaseY} width={svgWidth} height={svgHeight - rampBaseY} fill="#273449" />
+              <Art.Scene w={svgWidth} h={svgHeight} place="meadow" ground={rampBaseY} time="night" clouds={0} life={false} decor={false} />
               <polygon points={`${rampBaseX},${rampBaseY} ${rampBaseX + rampWidthPx},${rampBaseY - rampHeightPx} ${rampBaseX + rampWidthPx},${rampBaseY}`} fill="url(#rampLabRamp)" opacity={0.95} />
               <line x1={rampBaseX} y1={rampBaseY} x2={rampBaseX + rampWidthPx} y2={rampBaseY - rampHeightPx} stroke={colors.edge} strokeWidth={5} strokeLinecap="round" />
               {isDesign && (
@@ -722,8 +727,8 @@ function RampLabSurface({ data, className, runtimePlanItemId, useRun }: RampLabP
               <RampLoad type={loadType} x={loadX} y={loadY} angle={rampAngle} accent={colors.accent} />
               {showMeasurements && (
                 <>
-                  <text x={rampBaseX + 8} y={rampBaseY + 26} fill="#E2E8F0" fontSize={12} fontFamily="monospace">{rampAngle} degrees</text>
-                  <text x={rampBaseX + rampWidthPx / 2} y={rampBaseY - rampHeightPx / 2 - 18} fill="#E2E8F0" fontSize={12} fontFamily="monospace">{displayedRampLength.toFixed(1)} units travel</text>
+                  <text x={rampBaseX + 8} y={rampBaseY + 26} fill="#E2E8F0" stroke="#0b1224" strokeWidth={3} paintOrder="stroke" fontSize={12} fontFamily="monospace">{rampAngle} degrees</text>
+                  <text x={rampBaseX + rampWidthPx / 2} y={rampBaseY - rampHeightPx / 2 - 18} fill="#E2E8F0" stroke="#0b1224" strokeWidth={3} paintOrder="stroke" fontSize={12} fontFamily="monospace">{displayedRampLength.toFixed(1)} units travel</text>
                 </>
               )}
               {diagnosticsRevealed && showForceArrows && (

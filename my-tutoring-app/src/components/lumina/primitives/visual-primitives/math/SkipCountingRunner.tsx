@@ -11,7 +11,9 @@ import {
   LuminaPanel,
   LuminaActionButton,
   LuminaInput,
+  LuminaDrawn, LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -676,6 +678,7 @@ const SkipCountingRunnerSurface = ({ data, className, runtimePlanItemId }: SkipC
   // Render
   // -------------------------------------------------------------------------
   const charEmoji = CHARACTER_EMOJI[character.type] || '⭐';
+  const drawn = drawnSet([charEmoji]);
   const inputClosed = allChallengesComplete || blocked || hasSubmittedEvaluation;
 
   const arc = (from: number, to: number, i: number, key: string, stroke: string, label?: string) => {
@@ -695,7 +698,7 @@ const SkipCountingRunnerSurface = ({ data, className, runtimePlanItemId }: SkipC
       <LuminaCardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <LuminaCardTitle className="text-lg">
-            <span className="mr-2">{charEmoji}</span>{title}
+            <span className="mr-2"><LuminaDrawn set={drawn} emoji={charEmoji} grow={1.6} lift /></span>{title}
           </LuminaCardTitle>
           <div className="flex items-center gap-2">
             <LuminaBadge accent="orange" className="text-xs">
@@ -851,9 +854,7 @@ const SkipCountingRunnerSurface = ({ data, className, runtimePlanItemId }: SkipC
             )}
 
             {/* Character */}
-            <text x={posToX(currentPosition)} y={lineY - 22} textAnchor="middle" fontSize={24}>
-              {charEmoji}
-            </text>
+            <LuminaDrawnSvg set={drawn} emoji={charEmoji} x={posToX(currentPosition)} y={lineY - 30} size={24} grow={1.5} lift />
 
             {/* Predicted position marker */}
             {predictedPosition !== null && (
@@ -1023,7 +1024,7 @@ const SkipCountingRunnerSurface = ({ data, className, runtimePlanItemId }: SkipC
                     onClick={() => { if (!learnerBlocked()) performJump(); }}
                     disabled={isAnimating || inputClosed}
                   >
-                    {charEmoji} Jump!{jumpSizeOn ? ` (+${activeLine.skipValue})` : ''}
+                    <LuminaDrawn set={drawn} emoji={charEmoji} grow={1.4} lift />&nbsp;Jump!{jumpSizeOn ? ` (+${activeLine.skipValue})` : ''}
                   </LuminaButton>
                 )}
 

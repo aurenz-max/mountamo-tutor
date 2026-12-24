@@ -15,7 +15,8 @@
   "The last problem keeps the music on and freezes on Bear's sign instead, so the child stops on what they see, not on silence.",
   "12-17: restyled onto the art kit (Art.Scene room, footprints Art.Bounce hop and dust Art.Burst on every mat tap, radio hops on start); goals and plays unchanged.",
   "Problem 3: music stretches 2.5s to 3.5s, the last stop 2s to 3s, and taps placed early in each stretch, so the gate's per-step delay on a slower PC no longer pushes the last dance tap into the freeze (it failed 4 of 4 on Chris's PC; a 400 ms delay reproduced it here).",
-  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+  "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
  ],
  "serves": {
   "grades": [

@@ -44,12 +44,15 @@ function Display({ params, lumina }) {
     setPlaced(m => { const next = {}; open.forEach(i => { if (m[i] && m[i] !== id) next[i] = m[i]; }); if (hit !== undefined) next[hit] = id; return next; });
   };
 
+  // The library has a chick but no hatching one, so this one is drawn here, coming out of its cracked shell.
+  const hatching = fs => <g><path d={`M ${-fs * 0.36} ${fs * 0.06} q ${fs * 0.36} ${-fs * 0.24} ${fs * 0.72} 0 z`} fill="#c9b48e" /><g transform={`scale(${fs / 100})`}><path d="M -29 22 Q -33 -4 -18 -14 Q -24 -46 2 -47 Q 27 -46 21 -14 Q 34 -4 29 22 Z" fill="#f2c22e" /><path d="M -29 22 Q -33 -4 -18 -14 Q -24 -46 2 -47 Q 27 -46 21 -14 Q 34 -4 29 22 Z" fill={Art.fill.sheen} opacity="0.6" stroke="#ffe99a" strokeWidth="2" /><path d="M 0 -47 q -3 -8 -9 -8 M 3 -47 q 1 -9 7 -10" stroke="#ffe99a" strokeWidth="2.5" strokeLinecap="round" fill="none" /><path d="M -31 -31 L -17 -37 L -16 -25 Z" fill="#ee8a22" stroke="#ffc27a" strokeWidth="1.2" strokeLinejoin="round" /><circle cx="-7" cy="-33" r="4" fill="#1d1408" /><circle cx="-8.3" cy="-34.4" r="1.3" fill="#fff" /><path d="M 10 -4 Q 25 0 21 14" fill="none" stroke="#c98f12" strokeWidth="2.5" strokeLinecap="round" /></g>
+    <path d={`M ${-fs * 0.42} ${fs * 0.04} l ${fs * 0.12} ${fs * 0.13} l ${fs * 0.14} ${-fs * 0.15} l ${fs * 0.15} ${fs * 0.16} l ${fs * 0.15} ${-fs * 0.16} l ${fs * 0.14} ${fs * 0.15} l ${fs * 0.14} ${-fs * 0.13} Q ${fs * 0.44} ${fs * 0.52} 0 ${fs * 0.52} Q ${-fs * 0.44} ${fs * 0.52} ${-fs * 0.42} ${fs * 0.04} Z`} fill="#f1e2c6" /><path d={`M ${-fs * 0.42} ${fs * 0.04} l ${fs * 0.12} ${fs * 0.13} l ${fs * 0.14} ${-fs * 0.15} l ${fs * 0.15} ${fs * 0.16} l ${fs * 0.15} ${-fs * 0.16} l ${fs * 0.14} ${fs * 0.15} l ${fs * 0.14} ${-fs * 0.13} Q ${fs * 0.44} ${fs * 0.52} 0 ${fs * 0.52} Q ${-fs * 0.44} ${fs * 0.52} ${-fs * 0.42} ${fs * 0.04} Z`} fill={Art.fill.shade} stroke="#fff6e2" strokeWidth="1.8" strokeLinejoin="round" /></g>;
   const frame = (f, i) => {
     const x = fx(i);
     return <g key={i} id={'frame-' + (i + 1)}>
-      <rect x={x} y={FY} width={FW} height={FH} rx="14" fill={f.pics ? '#1e3a5f' : '#0f172a'} stroke={f.pics ? '#475569' : '#e2e8f0'} strokeWidth="2.5" strokeDasharray={f.pics ? undefined : '8 6'} />
-      {f.ground && <rect x={x + 3} y={FY + FH - 34} width={FW - 6} height="31" rx="10" fill="#78350f" />}
-      {(f.pics || []).map((q, k) => <text key={k} x={x + q.x * K} y={FY + q.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={(q.size || 60) * Math.max(K, 0.8)} style={{ pointerEvents: 'none' }}>{q.pic}</text>)}
+      <rect x={x} y={FY} width={FW} height={FH} rx="14" fill={f.pics ? '#17305a' : '#0f172a'} stroke={f.pics ? '#475569' : '#e2e8f0'} strokeWidth="2.5" strokeDasharray={f.pics ? undefined : '8 6'} />
+      {f.ground && <rect x={x + 3} y={FY + FH - 34} width={FW - 6} height="31" rx="10" fill="#5b371b" />}{f.ground && <rect x={x + 3} y={FY + FH - 34} width={FW - 6} height="31" rx="10" fill={Art.fill.soil} stroke="#c98d55" strokeWidth="1.5" />}
+      {(f.pics || []).map((q, k) => <Drawn key={k} x={x + q.x * K} y={FY + q.y + 2} textAnchor="middle" dominantBaseline="middle" lift fontSize={(q.size || 60) * Math.max(K, 0.8) * (q.size > 100 ? 1.05 : 1.2)} style={{ pointerEvents: 'none' }}>{q.pic}</Drawn>)}
       <circle cx={x + 22} cy={FY + 22} r="14" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
       <text x={x + 22} y={FY + 23} textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="700" fill="#e2e8f0">{i + 1}</text>
       {i < n - 1 && <path d={`M ${x + FW + 2} ${FY + FH / 2} h 10 m -5 -5 l 5 5 l -5 5`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />}
@@ -62,7 +65,7 @@ function Display({ params, lumina }) {
     return <g key={t.id} id={'card-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-58" y="-44" width="116" height="88" rx="14" fill={inFrame ? 'transparent' : held ? '#334155' : '#1e293b'} stroke={inFrame ? 'none' : '#64748b'} strokeWidth="2" />
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize={(inFrame ? 68 : 50) / (glyphs > 1 ? 1.5 : 1)}>{t.pic}</text>
+      {t.pic === '🐣' ? hatching(inFrame ? 84 : 66) : <Drawn lift y="0" textAnchor="middle" dominantBaseline="middle" fontSize={(inFrame ? 84 : 66) / (glyphs > 1 ? 1.5 : 1)}>{t.pic}</Drawn>}
     </g>;
   };
   const order = tray.map((t, k) => [t, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));
@@ -71,7 +74,7 @@ function Display({ params, lumina }) {
     <Panel title="What Came Between?" caption="Drag a card into an empty frame. Drag it back to the tray to take it out.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {frames.map(frame)}
         {order.map(([t, k]) => card(t, k))}
       </svg>

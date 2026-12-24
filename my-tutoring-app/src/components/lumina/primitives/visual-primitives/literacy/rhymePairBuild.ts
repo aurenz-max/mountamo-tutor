@@ -179,7 +179,7 @@ export interface PairBuildRules<I extends PairBoardItem = PairBoardItem> {
   describe(pair: readonly string[]): string;
   scene(item: I, pair: readonly string[], made: readonly string[], inspectorSaid?: string): WorkspaceScene;
   modelLever: string;
-  modelFor(item: I): readonly [{ emoji: string }, { emoji: string }] | null;
+  modelFor(item: I): readonly [{ word?: string; emoji: string }, { word?: string; emoji: string }] | null;
   smallBoardFor(item: I): I | null;
   practiceNote: string;
   sayNameRequest(word: string): string;

@@ -32,6 +32,7 @@ import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import type { PhonemeExplorerData } from './PhonemeExplorer';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 // ── Fixtures — identical CONTENT at every tier; only the flags differ ────────
 type Challenge = PhonemeExplorerData['challenges'][number];
@@ -120,7 +121,7 @@ describe('PhonemeExplorer support tiers — hard withdraws scaffolding', () => {
 
   it('hides the picture cue on the menu cards while keeping every card word', () => {
     renderWith({ ...ISOLATE, showChoiceEmoji: false });
-    expect(screen.queryByText('🌙')).toBeNull();
+    expect(shownText(document.body)).not.toContain('🌙');
     for (const w of ['moon', 'dog', 'fish', 'cake']) {
       expect(screen.getByText(w)).toBeTruthy();
     }
@@ -136,7 +137,7 @@ describe('PhonemeExplorer support tiers — hard withdraws scaffolding', () => {
 
   it('segment swaps the picture for a speaker, and still never prints the word', () => {
     renderWith({ ...SEGMENT, showChoiceEmoji: false });
-    expect(screen.queryByText('🐑')).toBeNull();
+    expect(shownText(document.body)).not.toContain('🐑');
     expect(screen.getByText('🔊')).toBeTruthy();
     expect(screen.queryByText('sheep')).toBeNull();
   });
@@ -180,7 +181,7 @@ describe('PhonemeExplorer DI modality — answers never printed pre-affirm', () 
   it('manipulate never prints the result before the affirmation', () => {
     renderWith(MANIPULATE);
     expect(screen.queryByText('bat')).toBeNull();
-    expect(screen.queryByText('🦇')).toBeNull();
+    expect(shownText(document.body)).not.toContain('🦇');
   });
 
   it('segment never prints its count', () => {

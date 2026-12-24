@@ -7,6 +7,10 @@
 // (a feather, a leaf, a flat sheet) drift behind. The named misrule, heavier lands first, hangs only the things as
 // heavy as the dropped one, so it gives a different count on every problem.
 function Display({ params, lumina }) {
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+
   const KINDS = {
     steel: { name: 'steel ball', mass: 500, label: '500 g', compact: true },
     wood: { name: 'wood ball', mass: 60, label: '60 g', compact: true },
@@ -96,26 +100,29 @@ function Display({ params, lumina }) {
   // A thing drawn centred at (0,0); returns its half height so strings meet its top.
   const half = kind => ({ bowling: 30, marble: 11, sheet: 18, feather: 20, leaf: 20, hammer: 20, rock: 20 }[kind] || 22);
   const art = kind => {
-    if (kind === 'feather') return <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="38">🪶</text>;
-    if (kind === 'leaf') return <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="36">🍂</text>;
-    if (kind === 'hammer') return <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="38">🔨</text>;
-    if (kind === 'rock') return <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="38">🪨</text>;
-    if (kind === 'sheet') return <rect x="-26" y="-18" width="52" height="36" rx="2" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />;
-    if (kind === 'crumpled') return <path d="M-20,-6 L-12,-19 L0,-15 L11,-21 L20,-8 L17,6 L21,15 L6,21 L-6,17 L-17,20 L-21,6 Z" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="1.5" />;
-    const fill = { steel: '#94a3b8', wood: '#a16207', plastic: '#38bdf8', rubber: '#ef4444', marble: '#60a5fa', bowling: '#1f2937' }[kind];
+    if (kind === 'feather') return <Drawn x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="50">🪶</Drawn>;
+    if (kind === 'leaf') return <Drawn x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="50">🍂</Drawn>;
+    if (kind === 'hammer') return <Drawn x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="50">🔨</Drawn>;
+    if (kind === 'rock') return <Drawn x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="50">🪨</Drawn>;
+    if (kind === 'sheet') return <rect x="-26" y="-18" width="52" height="36" rx="2" fill="#dbe3ef" stroke="#fff" strokeWidth="1.5" />;
+    if (kind === 'crumpled') return <g><path d="M-20,-6 L-12,-19 L0,-15 L11,-21 L20,-8 L17,6 L21,15 L6,21 L-6,17 L-17,20 L-21,6 Z" fill="#cfd8e6" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /><path d="M -12 -19 L -5 -4 L -21 6 M 11 -21 L 4 -5 L 17 6 M -5 -4 L 4 -5 L 6 21 M -5 -4 L -6 17" fill="none" stroke="#7d8ba3" strokeWidth="1.5" /></g>;
+    const fill = { steel: '#8494ad', wood: '#8a4d1a', plastic: '#1f86b8', rubber: '#b3262e', marble: '#3a6fc4', bowling: '#26324b' }[kind];
     const r = half(kind);
     return (
       <g>
-        <circle r={r} fill={fill} stroke={kind === 'bowling' ? '#64748b' : '#0f172a'} strokeWidth="2" />
-        <circle cx={-r * 0.35} cy={-r * 0.35} r={r * 0.28} fill="#ffffff" opacity="0.35" />
-        {kind === 'bowling' ? <g fill="#64748b"><circle cx="6" cy="-10" r="3.5" /><circle cx="14" cy="-4" r="3.5" /><circle cx="8" cy="2" r="3.5" /></g> : null}
+        {paint(fill, <circle r={r} />)}
+        {kind === 'wood' ? <path d="M -17 -8 Q 0 -15 18 -7 M -20 2 Q 0 -5 20 4 M -16 12 Q 2 5 17 12" fill="none" stroke="#4e270b" strokeWidth="1.6" strokeLinecap="round" /> : null}
+        {kind === 'marble' ? <path d="M -6 4 Q 0 -7 6 -3" fill="none" stroke="#dcebff" strokeWidth="2.4" strokeLinecap="round" /> : null}
+        {kind === 'rubber' ? <path d="M -21 -3 Q 0 10 21 -3" fill="none" stroke="#6b1016" strokeWidth="2.6" /> : null}
+        <ellipse cx={-r * 0.38} cy={-r * 0.44} rx={r * 0.26} ry={r * 0.16} fill="#fff" opacity={kind === 'steel' || kind === 'marble' ? 0.85 : 0.5} transform={`rotate(-35 ${-r * 0.38} ${-r * 0.44})`} />
+        {kind === 'bowling' ? <g fill="#0b1224" stroke="#8ea3c7" strokeWidth="1"><circle cx="6" cy="-10" r="3.5" /><circle cx="14" cy="-4" r="3.5" /><circle cx="8" cy="2" r="3.5" /></g> : null}
       </g>
     );
   };
   const SHORT = { steel: 'steel ball', wood: 'wood ball', plastic: 'plastic ball', rubber: 'rubber ball', marble: 'marble', bowling: 'bowling ball', crumpled: 'crumpled paper', sheet: 'flat paper', feather: 'feather', leaf: 'dry leaf', hammer: 'hammer', rock: 'rock' };
   const thing = (kind, x, y, label, hung, named, s = 1) => (
     <g>
-      {hung ? <line x1={x} y1={BAR_Y} x2={x} y2={y - half(kind) * s} stroke="#cbd5e1" strokeWidth="1.5" /> : null}
+      {hung ? <line x1={x} y1={BAR_Y} x2={x} y2={y - half(kind) * s} stroke="#dcc7a0" strokeWidth="1.8" /> : null}
       <g transform={`translate(${x}, ${y}) scale(${s})`}>{art(kind)}</g>
       {named ? <text x={x} y={y + 46} textAnchor="middle" fontSize="15" fill="#cbd5e1">{SHORT[kind]}</text> : null}
       <text x={x} y={named ? y + 66 : y + half(kind) * s + 20} textAnchor="middle" fontSize="15" fill="#e2e8f0">{label}</text>
@@ -128,26 +135,27 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Drop Tower" caption="Drag a thing onto the bar to hang it. Drag it back to the shelf to take it off.">
       <svg ref={svgRef} viewBox="0 0 680 430" onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="430" fill="#0f172a" />
+        <Art.Defs />
+        <rect width="680" height="430" fill="#0b1224" />
 
         {world === 'moon' ? (
           <g>
             <rect id="tower" x={TOWER.x} y={TOWER.y} width={TOWER.w} height={TOWER.h} rx="14" fill="#020617" stroke="#475569" strokeWidth="2" />
             {specks.slice(0, 16).map((s, i) => <circle key={i} cx={s.x} cy={s.y * 0.8} r="1.6" fill="#e2e8f0" opacity="0.7" />)}
-            <text x="320" y="96" textAnchor="middle" fontSize="30">🌍</text>
-            <path d={`M${TOWER.x} 380 Q 110 366 190 378 T ${TOWER.x + TOWER.w} 374 L ${TOWER.x + TOWER.w} 402 Q ${TOWER.x + TOWER.w} 416 ${TOWER.x + TOWER.w - 14} 416 L ${TOWER.x + 14} 416 Q ${TOWER.x} 416 ${TOWER.x} 402 Z`} fill="#6b7280" />
-            <circle cx="52" cy="396" r="7" fill="#4b5563" /><circle cx="330" cy="400" r="5" fill="#4b5563" />
+            <Drawn x="318" y="98" textAnchor="middle" fontSize="42">🌍</Drawn>
+            <path d={`M${TOWER.x} 380 Q 110 366 190 378 T ${TOWER.x + TOWER.w} 374 L ${TOWER.x + TOWER.w} 402 Q ${TOWER.x + TOWER.w} 416 ${TOWER.x + TOWER.w - 14} 416 L ${TOWER.x + 14} 416 Q ${TOWER.x} 416 ${TOWER.x} 402 Z`} fill="#5b6579" stroke="#c3cde0" strokeWidth="1.6" />
+            {[[62, 394, 12], [330, 398, 9], [104, 408, 6]].map(([x, y, r]) => <g key={x}><ellipse cx={x} cy={y} rx={r} ry={r * 0.4} fill="#343c4d" /><path d={`M ${x - r} ${y} A ${r} ${r * 0.4} 0 0 0 ${x + r} ${y}`} fill="none" stroke="#aab7cd" strokeWidth="1.2" /></g>)}
           </g>
         ) : (
           <g>
-            <rect id="tower" x={TOWER.x} y={TOWER.y} width={TOWER.w} height={TOWER.h} rx="14" fill="#13213a" stroke="#64748b" strokeWidth="2.5" />
-            <rect x={TOWER.x + 10} y={TOWER.y + 6} width="10" height={TOWER.h - 12} rx="5" fill="#ffffff" opacity="0.06" />
+            <rect id="tower" x={TOWER.x} y={TOWER.y} width={TOWER.w} height={TOWER.h} rx="14" fill="#10203c" stroke="#a5c4e8" strokeWidth="2.5" />
+            <rect x={TOWER.x + 10} y={TOWER.y + 6} width="10" height={TOWER.h - 12} rx="5" fill="#ffffff" opacity="0.12" />
             {world === 'air' ? specks.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r="2" fill="#94a3b8" opacity="0.45" />) : null}
-            <rect x={TOWER.x + 2} y="378" width={TOWER.w - 4} height="36" rx="10" fill="#1e293b" />
+            <rect x={TOWER.x + 2} y="378" width={TOWER.w - 4} height="36" rx="10" fill="#26324b" stroke="#8ea3c7" strokeWidth="1.2" />
             {world === 'vacuum' ? (
               <g>
-                <path d="M362 330 C 372 330 372 300 372 290" stroke="#64748b" strokeWidth="5" fill="none" />
-                <circle cx="372" cy="276" r="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+                <path d="M362 330 C 372 330 372 300 372 290" stroke="#aab7cd" strokeWidth="6" fill="none" /><path d="M362 330 C 372 330 372 300 372 290" stroke="#475569" strokeWidth="3.4" fill="none" />
+                <circle cx="372" cy="276" r="14" fill="#0f1b33" stroke="#dbe5f5" strokeWidth="2.4" />
                 <line x1="372" y1="276" x2="363" y2="268" stroke="#e2e8f0" strokeWidth="2" />
               </g>
             ) : null}
@@ -157,7 +165,7 @@ function Display({ params, lumina }) {
           {world === 'moon' ? 'The Moon: no air' : world === 'vacuum' ? 'Air pumped out' : 'Air in the tower'}
         </text>
 
-        <rect x={TOWER.x + 24} y={BAR_Y - 6} width={TOWER.w - 48} height="12" rx="6" fill="#64748b" />
+        <rect x={TOWER.x + 24} y={BAR_Y - 6} width={TOWER.w - 48} height="12" rx="6" fill={Art.fill.metal} stroke="#dbe5f5" strokeWidth="1.2" />
         {SLOTS.slice(1).map((x, i) => <circle key={i} cx={x} cy={BAR_Y} r="4" fill="#334155" />)}
         {thing(refKind, SLOTS[0], HANG - half(refKind) * HS, ref.label, true, false, HS)}
 

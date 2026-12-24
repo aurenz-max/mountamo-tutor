@@ -49,8 +49,8 @@ function Display({ params, lumina }) {
       <text x={(x1 + W - 16) / 2} y={y + 56} textAnchor="middle" fontSize="16" fontWeight="700" fill="#e2e8f0">now</text>
       <path d={`M ${x0} ${y + 106} H ${x1} m -9 -6 l 9 6 l -9 6`} fill="none" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
       {l.order.map((id, i) => { const c = sxy(li, i), fx = l.fixed.includes(i); return <g key={i} id={'slot-' + (li + 1) + '-' + (i + 1)}>
-        <rect x={c.x - SW / 2} y={c.y - SH / 2} width={SW} height={SH} rx="12" fill={fx ? '#1e3a5f' : '#0f172a'} stroke={fx ? '#475569' : '#e2e8f0'} strokeWidth="2.5" strokeDasharray={fx ? undefined : '8 6'} />
-        {fx && <text x={c.x} y={c.y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="50" style={{ pointerEvents: 'none' }}>{things[id] ? things[id].pic : ''}</text>}
+        <rect x={c.x - SW / 2} y={c.y - SH / 2} width={SW} height={SH} rx="12" fill={fx ? '#142b52' : '#0f172a'} stroke={fx ? '#475569' : '#e2e8f0'} strokeWidth="2.5" strokeDasharray={fx ? undefined : '8 6'} />
+        {fx && <Drawn x={c.x} y={c.y + 3} textAnchor="middle" dominantBaseline="middle" lift fontSize="60" style={{ pointerEvents: 'none' }}>{things[id] ? things[id].pic : ''}</Drawn>}
       </g>; })}
     </g>;
   };
@@ -60,7 +60,7 @@ function Display({ params, lumina }) {
     return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x={-SW / 2 + 4} y={-SH / 2 + 4} width={SW - 8} height={SH - 8} rx="12" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
-      <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="50">{things[id].pic}</text>
+      <Drawn y="3" textAnchor="middle" dominantBaseline="middle" lift fontSize="60">{things[id].pic}</Drawn>
     </g>;
   };
   const order = tray.map((id, k) => [id, k]).sort((a, b) => (drag && drag.id === a[0] ? 1 : drag && drag.id === b[0] ? -1 : 0));

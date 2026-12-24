@@ -18,8 +18,8 @@ function Display({ params, lumina }) {
         <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'garden'} ground={270} decor={false} life={false} sun={{ x: 640, y: 40 }}>
           <g id="picture" onClick={() => { poke('picture'); if (params.slow) { const k = step % (n + 1); lumina.say(k < n ? sounds[k] : word); setStep(s => s + 1); } else lumina.say(word); }} style={{ cursor: 'pointer' }} transform="translate(340 126)">
             <rect x="-100" y="-104" width="200" height="200" rx="30" fill="#fff7e0" stroke="#8a5a2b" strokeWidth="7" /><rect x="-100" y="-104" width="200" height="200" rx="30" fill={Art.fill.shade} />
-            <Art.Bounce play={hop('picture')} kind="hop"><text y="0" textAnchor="middle" dominantBaseline="central" fontSize="132" style={{ pointerEvents: 'none' }}>{String(params.emoji || '🐶')}</text></Art.Bounce>
-            {params.slow && <text x="-104" y="-84" textAnchor="middle" dominantBaseline="central" fontSize="54" style={{ pointerEvents: 'none' }}>🐌</text>}
+            <Art.Bounce play={hop('picture')} kind="hop"><Drawn y="0" textAnchor="middle" dominantBaseline="central" fontSize="136" style={{ pointerEvents: 'none' }}>{String(params.emoji || '🐶')}</Drawn></Art.Bounce>
+            {params.slow && <Drawn lift x="-116" y="-78" textAnchor="middle" dominantBaseline="central" fontSize="66" style={{ pointerEvents: 'none' }}>🐌</Drawn>}
           </g>
           {/* a long plank for the stones: it never shows how many */}
           <g style={{ pointerEvents: 'none' }}><Art.Shadow x={400} y={404} w={480} /><rect x="176" y="372" width="470" height="24" rx="10" fill="#b5763a" /><rect x="176" y="372" width="470" height="24" rx="10" fill={Art.fill.cylinder} /></g>

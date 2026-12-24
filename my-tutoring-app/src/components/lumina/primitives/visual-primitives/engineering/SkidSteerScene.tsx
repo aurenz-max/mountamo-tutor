@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { NIGHT_CSS, NIGHT_EXPOSURE } from '../../../things/nightSky3d';
 import { buildSkidYard, makeSkyEnvironment, YARD_VIEW, type SkidYard, type YardItem } from './skidSteer3d';
 import type { Attachment, Job, Levers, MoveResult } from './skidSteerModel';
 
@@ -47,6 +48,7 @@ const Yard: React.FC<Omit<SkidSteerSceneProps, 'className'>> = props => {
   useEffect(() => {
     const env = makeSkyEnvironment(gl);
     scene.environment = env;
+    gl.toneMappingExposure = NIGHT_EXPOSURE;
     return () => { scene.environment = null; env.dispose(); };
   }, [gl, scene]);
 
@@ -125,7 +127,7 @@ export const SkidSteerScene: React.FC<SkidSteerSceneProps> = ({ className, ...pr
     <div className={className} style={{ touchAction: 'none' }} data-skid-steer-scene="3d">
       <Canvas shadows dpr={[1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
         camera={{ fov: 40, near: 0.1, far: 300, position: [initial.pos.x, initial.pos.y, initial.pos.z] }}
-        style={{ background: 'radial-gradient(130% 90% at 70% -10%, #ffffff 0%, #e6f0f8 38%, #b9d3ea 78%, #9cc0de 100%)', cursor: 'grab' }}
+        style={{ background: NIGHT_CSS, cursor: 'grab' }}
         fallback={<div className="flex h-full items-center justify-center p-6 text-center text-sm text-slate-300">{NO_WEBGL}</div>}>
         <Yard {...props} />
       </Canvas>

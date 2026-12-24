@@ -65,7 +65,7 @@ function Display({ params, lumina }) {
     const on = pick === c;
     return <g key={c} id={'card-' + c} onClick={e => { e.stopPropagation(); place[c] ? tapSpot(place[c]) : tapCard(c); }} style={{ cursor: 'pointer' }}>
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx="12" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-      <text x={x} y={y - 10} textAnchor="middle" dominantBaseline="central" fontSize="36" style={{ pointerEvents: 'none' }}>{CARD[c].e}</text>
+      <Drawn x={x} y={y - 12} textAnchor="middle" dominantBaseline="central" lift fontSize="45" style={{ pointerEvents: 'none' }}>{CARD[c].e}</Drawn>
       <text x={x} y={y + 30} textAnchor="middle" fontSize="14" fill="#cbd5e1" style={{ pointerEvents: 'none' }}>{CARD[c].w}</text>
     </g>;
   };
@@ -82,16 +82,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Then and Now" caption="Tap a card, then a place. Tap the tray to take a card back.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x={OLD_X} y={TOP} width={SCENE_W} height={SCENE_H} rx="14" fill="#57534e" fillOpacity="0.55" stroke="#a8a29e" strokeWidth="2" />
-        <rect x={NEW_X} y={TOP} width={SCENE_W} height={SCENE_H} rx="14" fill="#1e3a8a" fillOpacity="0.55" stroke="#60a5fa" strokeWidth="2" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x={OLD_X} y={TOP} width={SCENE_W} height={SCENE_H} rx="14" fill="#2c2620" stroke="#c9b79c" strokeWidth="2" />
+        <rect x={NEW_X} y={TOP} width={SCENE_W} height={SCENE_H} rx="14" fill="#152a5c" stroke="#8fb4ff" strokeWidth="2" />
         <text x={OLD_X + SCENE_W / 2} y={TOP + 32} textAnchor="middle" fontSize="20" fontWeight="600" fill="#e7e5e4">long ago</text>
         <text x={NEW_X + SCENE_W / 2} y={TOP + 32} textAnchor="middle" fontSize="20" fontWeight="600" fill="#dbeafe">today</text>
         {Array.from({ length: R }, (_, k) => {
           const a = spotXY('old-' + k), b = spotXY('new-' + k);
           return <path key={'r' + k} d={`M${a.x + SPOT_W / 2} ${a.y} H${b.x - SPOT_W / 2}`} stroke="#94a3b8" strokeWidth="2" strokeDasharray="4 6" />;
         })}
-        <rect x={SHELF_X} y={TOP + 60} width={SHELF_W} height={SHELF * (ROWH + 20) + 40} rx="14" fill="#422006" stroke="#a16207" strokeWidth="2" />
+        <rect x={SHELF_X} y={TOP + 60} width={SHELF_W} height={SHELF * (ROWH + 20) + 40} rx="14" fill="#6b4425" /><rect x={SHELF_X} y={TOP + 60} width={SHELF_W} height={SHELF * (ROWH + 20) + 40} rx="14" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="2" />{[0.33, 0.66].map(f => <path key={f} d={`M ${SHELF_X + SHELF_W * f} ${TOP + 63} v ${SHELF * (ROWH + 20) + 34}`} stroke="#4a2a12" strokeWidth="1.5" />)}
         <text x={SHELF_X + SHELF_W / 2} y={TOP + 88} textAnchor="middle" fontSize="18" fontWeight="600" fill="#fef3c7">both</text>
         {Array.from({ length: R }, (_, k) => spot('old-' + k))}
         {Array.from({ length: R }, (_, k) => spot('new-' + k))}

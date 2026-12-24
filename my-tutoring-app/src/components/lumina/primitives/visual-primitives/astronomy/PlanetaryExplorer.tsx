@@ -34,6 +34,9 @@ import {
 } from './planetaryExplorerLevers';
 import { planetaryExplorerBoss } from './planetaryExplorer.boss';
 
+/** A planet's own colour as a ball lit from the upper left. */
+const ball = (color: string) => `radial-gradient(circle at 34% 30%, rgba(255,255,255,0.4), transparent 34%), radial-gradient(circle at 36% 32%, transparent 38%, rgba(2,6,23,0.62) 100%), ${color}`;
+
 // ============================================================================
 // Data Types (Single Source of Truth)
 // ============================================================================
@@ -431,7 +434,7 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
                 className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rounded-full transition-all duration-500 ${
                   isActive ? 'ring-2 ring-white/60 scale-125 z-10' : ''
                 } ${isVisited && !isActive ? 'opacity-60' : ''} ${!isInJourney ? 'opacity-20' : ''}`}
-                style={{ left: `${Math.min(95, xPos / 10)}%`, width: `${size}px`, height: `${size}px`, backgroundColor: vis.color,
+                style={{ left: `${Math.min(95, xPos / 10)}%`, width: `${size}px`, height: `${size}px`, background: ball(vis.color),
                   boxShadow: isActive ? `0 0 16px ${vis.glow}` : undefined }}
               />
               {isInJourney && !hideLabels && (
@@ -503,7 +506,7 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
         <Card className="backdrop-blur-xl bg-slate-900/40 border-white/10">
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full flex-shrink-0" style={{ backgroundColor: vis.color, boxShadow: `0 0 12px ${vis.glow}` }} />
+              <div className="w-10 h-10 rounded-full flex-shrink-0" style={{ background: ball(vis.color), boxShadow: `0 0 12px ${vis.glow}` }} />
               <div>
                 <CardTitle className="text-slate-100 text-lg">{nameOf(currentPlanet.planetId)}</CardTitle>
                 <Badge variant="outline" className="border-white/20 text-slate-400 text-xs bg-white/5">{currentPlanet.focusTheme}</Badge>
@@ -558,7 +561,8 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
           <div data-lever="family-model" className="flex justify-center items-end gap-8 p-3 rounded-lg bg-white/5 border border-white/10">
             <div className="flex flex-col items-center gap-1">
               <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-                <circle cx="20" cy="20" r="12" fill="#8a8a8a" />
+                <defs><radialGradient id="rock-model" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#a9a9a9" /><stop offset="1" stopColor="#4a4a4a" /></radialGradient></defs>
+                <circle cx="20" cy="20" r="12" fill="url(#rock-model)" />
                 <circle cx="15" cy="16" r="2.5" fill="#6b6b6b" /><circle cx="24" cy="23" r="3" fill="#6b6b6b" /><circle cx="22" cy="13" r="1.5" fill="#6b6b6b" />
               </svg>
               <span className="text-[11px] text-slate-400">small, rocky</span>
@@ -638,7 +642,7 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full flex-shrink-0" style={{ backgroundColor: vis.color }} />
+              <div className="w-6 h-6 rounded-full flex-shrink-0" style={{ background: ball(vis.color) }} />
               <span className="text-slate-300 text-sm">{nameOf(currentPlanet.planetId)}</span>
             </div>
             {/* Band contract rule 7: "Q1/2" is a counter a pre-reader cannot use. Conditional render, never `hidden`. */}

@@ -67,18 +67,20 @@ function Display({ params, lumina }) {
   const MX = (W - COLS * T) / 2, MY = 16;
   const H = MY + ROWS * T + 16;
   const ctr = k => { const [r, c] = rc(k); return [MX + c * T + T / 2, MY + r * T + T / 2]; };
-  const FILL = { '.': '#475569', r: '#1f2937', z: '#1f2937', b: '#166534', H: '#475569', S: '#475569', x: '#0f172a' };
+  const FILL = { '.': '#36455f', r: '#121a2a', z: '#121a2a', b: '#1c5637', H: '#23503a', S: '#23503a', x: '#0f172a' };
 
   const tiles = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const k = r + '-' + c, ch = at(k), x = MX + c * T, y = MY + r * T;
     tiles.push(<g key={k} id={'tile-' + k} style={{ cursor: ch === 'x' ? 'default' : 'pointer' }}>
-      <rect x={x} y={y} width={T} height={T} fill={FILL[ch] || '#475569'} stroke={ch === '.' || ch === 'H' || ch === 'S' ? '#334155' : 'none'} strokeWidth="1" />
+      <rect x={x} y={y} width={T} height={T} fill={FILL[ch] || '#475569'} stroke={ch === '.' ? '#5b6d8d' : ch === 'H' || ch === 'S' ? '#4d8a63' : 'none'} strokeWidth="1" />
+      {ch === '.' && <path d={`M${x + 2} ${y + T / 2} H${x + T - 2} M${x + T / 2} ${y + 2} V${y + T - 2}`} stroke="#1d293d" strokeOpacity="0.55" strokeWidth="1" />}
+      {(ch === 'r' || ch === 'z') && <path d={`M${x} ${y + 1.5} H${x + T} M${x} ${y + T - 1.5} H${x + T}`} stroke="#a9b9d6" strokeWidth="3" />}
       {ch === 'r' && at((r) + '-' + (c + 1)) !== 'x' && <path d={`M${x + 8} ${y + T / 2} H${x + T - 8}`} stroke="#fbbf24" strokeWidth="3" strokeDasharray="12 10" />}
       {ch === 'z' && [0, 1, 2, 3, 4].map(i => <rect key={i} x={x + 6 + i * 11} y={y + 4} width="7" height={T - 8} fill="#f8fafc" />)}
-      {ch === 'b' && <text x={x + T / 2} y={y + T / 2} textAnchor="middle" dominantBaseline="central" fontSize="24" opacity="0.8">🚲</text>}
-      {ch === 'H' && <text x={x + T / 2} y={y + T / 2} textAnchor="middle" dominantBaseline="central" fontSize="38">🏠</text>}
-      {ch === 'S' && <text x={x + T / 2} y={y + T / 2} textAnchor="middle" dominantBaseline="central" fontSize="38">🏫</text>}
+      {ch === 'b' && <Drawn x={x + T / 2} y={y + T / 2} textAnchor="middle" dominantBaseline="central" lift fontSize="34" opacity="0.9">🚲</Drawn>}
+      {ch === 'H' && <Drawn x={x + T / 2} y={y + T / 2} textAnchor="middle" dominantBaseline="central" lift fontSize="54">🏠</Drawn>}
+      {ch === 'S' && <Drawn x={x + T / 2} y={y + T / 2} textAnchor="middle" dominantBaseline="central" lift fontSize="54">🏫</Drawn>}
     </g>);
   }
   const extras = Object.keys(waits).map(z => {
@@ -87,12 +89,12 @@ function Display({ params, lumina }) {
     const carX = done ? MX + (c - 3) * T + T / 2 : MX + (c + 2) * T + T / 2, carY = MY + r * T + T / 2;
     return <g key={'w' + z} style={{ pointerEvents: 'none' }}>
       {kind === 'signal' && <g>
-        <rect x={sx} y={sy} width="34" height="50" rx="6" fill="#0f172a" stroke="#94a3b8" strokeWidth="2" />
-        <text x={sx + 17} y={sy + 25} textAnchor="middle" dominantBaseline="central" fontSize="24">{done ? '🚶' : '✋'}</text>
+        <rect x={sx} y={sy} width="34" height="50" rx="6" fill="#0b1220" /><rect x={sx} y={sy} width="34" height="50" rx="6" fill={Art.fill.shade} stroke="#c9d7ee" strokeWidth="2" />
+        <Drawn x={sx + 17} y={sy + 25} textAnchor="middle" dominantBaseline="central" fontSize="30">{done ? '🚶' : '✋'}</Drawn>
         <rect x={sx + 3} y={sy + 3} width="28" height="44" rx="5" fill={done ? '#f8fafc' : '#ef4444'} opacity="0.25" />
       </g>}
-      {kind === 'stop' && <text x={sx + 18} y={sy + 26} textAnchor="middle" dominantBaseline="central" fontSize="32">🛑</text>}
-      {(kind === 'car' || kind === 'stop') && <text x={carX} y={carY} textAnchor="middle" dominantBaseline="central" fontSize="40" style={{ transition: 'all 1.2s' }}>🚗</text>}
+      {kind === 'stop' && <Drawn x={sx + 18} y={sy + 26} textAnchor="middle" dominantBaseline="central" lift fontSize="40">🛑</Drawn>}
+      {(kind === 'car' || kind === 'stop') && <Drawn x={carX} y={carY} textAnchor="middle" dominantBaseline="central" lift fontSize="50" style={{ transition: 'all 1.2s' }}>🚗</Drawn>}
     </g>;
   });
 
@@ -101,15 +103,15 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Walk to School" caption="Slide from home along the tiles to draw the walk. Tap a tile on the walk to go back to it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         {tiles}
         {extras}
         {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="#22d3ee" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" style={{ pointerEvents: 'none' }} />}
-        {end && !reached && <text x={end[0]} y={end[1]} textAnchor="middle" dominantBaseline="central" fontSize="34" style={{ pointerEvents: 'none' }}>🚶</text>}
+        {end && !reached && <Drawn x={end[0]} y={end[1]} textAnchor="middle" dominantBaseline="central" fontSize="48" style={{ pointerEvents: 'none' }}>🚶</Drawn>}
         {kerbOf && (() => { const [kx, ky] = ctr(last); const bx = kx - 118 >= MX ? kx - 118 : Math.min(W - 110, kx + 26), by = ky - 22; // left of the walker: the signal or stop sign is drawn on the right
           return <g id="wait" onPointerDown={e => { e.stopPropagation(); setWaited(W0 => ({ ...W0, [kerbOf]: true })); }} style={{ cursor: 'pointer' }}>
             <rect x={bx} y={by} width="92" height="44" rx="12" fill="#334155" stroke="#e2e8f0" strokeWidth="2" />
-            <text x={bx + 24} y={by + 23} textAnchor="middle" dominantBaseline="central" fontSize="22">✋</text>
+            <Drawn x={bx + 24} y={by + 23} textAnchor="middle" dominantBaseline="central" fontSize="28">✋</Drawn>
             <text x={bx + 58} y={by + 28} textAnchor="middle" fontSize="17" fill="#e2e8f0">wait</text>
           </g>; })()}
       </svg>

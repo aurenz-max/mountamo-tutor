@@ -39,6 +39,8 @@ function Display({ params, lumina }) {
   const H = TOP + cards.length * (CH + GAP) + 130;
   const font = { fontFamily: 'Andika, "Comic Sans MS", system-ui, sans-serif' };
 
+  // The mark for "tap to hear it": a plain speaker, not a picture.
+  const speaker = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -10 -3.5 H -5.5 L 0 -8.5 V 8.5 L -5.5 3.5 H -10 Z" fill="#94a3b8" /><path d="M 4.5 -4.5 Q 7.5 0 4.5 4.5 M 8.5 -8 Q 13.5 0 8.5 8" /></g>;
   const card = (c, i) => {
     const y = TOP + i * (CH + GAP), mid = y + CH / 2;
     const bw = c.before.length * FS * 0.6 + 8, rootW = c.root.length * CW, endW = Math.max(on[c.id].length, 1) * CW;
@@ -48,8 +50,8 @@ function Display({ params, lumina }) {
       <rect x={12} y={y} width={W - 24} height={CH} rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
       <g id={'pic-' + c.id} onClick={() => lumina.say(sentence(c))} style={{ cursor: 'pointer' }}>
         <rect x={24} y={y + 10} width={112} height={CH - 20} rx="12" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
-        <text x={80} y={mid - 6} textAnchor="middle" dominantBaseline="central" fontSize={c.pic.length > 2 ? 34 : 50} style={{ pointerEvents: 'none' }}>{c.pic}</text>
-        <text x={80} y={y + CH - 20} textAnchor="middle" fontSize="16" fill="#94a3b8" style={{ pointerEvents: 'none' }}>🔊</text>
+        {Array.from(String(c.pic).replace(/\uFE0F/g, '')).map((e, k, all) => <Drawn lift key={k} x={80 + (k - (all.length - 1) / 2) * 50} y={mid - 8} textAnchor="middle" dominantBaseline="central" fontSize={all.length > 1 ? 38 : 56} style={{ pointerEvents: 'none' }}>{e}</Drawn>)}
+        {speaker(80, y + CH - 23, 0.95)}
       </g>
       <text x={150} y={mid} dominantBaseline="central" fontSize={FS} fontWeight="600" fill="#f8fafc" style={{ ...font, pointerEvents: 'none' }}>{c.before}</text>
       <g id={'word-' + c.id} onClick={() => tapWord(c.id)} style={{ cursor: pick !== null ? 'pointer' : 'default' }}>
@@ -68,7 +70,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Then and Now Press" caption="Tap a stamp, then tap a word to stamp its ending. Tap a picture to hear its sentence.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         {cards.map(card)}
         <rect x={12} y={SY - 8} width={W - 24} height={104} rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {stamps.map((e, j) => (

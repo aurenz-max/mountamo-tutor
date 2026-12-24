@@ -14,7 +14,8 @@
     "Said answer: the page number. Misrule on every problem: the line's place in the list (the third line, so page 3). On problem 4 that number (4) is also where another part starts.",
     "Age fit (K): page numbers stay within 1 to 12 and every tab is a 50px button. The entry's step 4 (a page in the middle of a part) and step 5 (run backwards) were cut: both need comparing numerals for between, which is beyond a kindergartner reading numbers to 12.",
     "Ladder: the reader shows the same picture as the line; a different picture of the same animal; a contents page with words only, each starting with a different letter; a different book with five lines.",
-    "Asks kept within the K-1 budget of 18 words."
+    "Asks kept within the K-1 budget of 18 words.",
+    "2026-12-24: redrawn in Lumina's look: library drawings, a contents page on dark paper and a cloth-bound book; a long book title now fits its cover. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

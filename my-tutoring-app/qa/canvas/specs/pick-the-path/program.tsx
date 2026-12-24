@@ -87,44 +87,42 @@ function Display({ params, lumina }) {
   };
   useEffect(() => () => cancelAnimationFrame(anim.current), []);
 
+  // A hollow log lying down: bark with ridges, sawn ends with rings, and a dark way through.
+  const logArt = (x, y, half, r) => <g><rect x={x - half} y={y - r} width={half * 2} height={r * 2} rx={r * 0.3} fill="#7a4a25" /><path d={[-0.62, -0.25, 0.15, 0.55].map((f, k) => `M ${x - half + 16} ${y + r * f} q ${half * 0.4} ${k % 2 ? 5 : -5} ${half * 0.8} 0 t ${half - 8} 0`).join(' ')} fill="none" stroke="#4a2a12" strokeWidth="2.2" /><rect x={x - half} y={y - r} width={half * 2} height={r * 2} rx={r * 0.3} fill={Art.fill.shade} stroke="#d69a62" strokeWidth="1.8" />
+    {[-1, 1].map(s => <g key={s}><ellipse cx={x + s * half} cy={y} rx={r * 0.42} ry={r} fill="#d6b37a" stroke="#ffe3b3" strokeWidth="1.8" /><ellipse cx={x + s * half} cy={y} rx={r * 0.33} ry={r * 0.8} fill="none" stroke="#9a6f3c" strokeWidth="1.5" /><ellipse cx={x + s * half} cy={y} rx={r * 0.24} ry={r * 0.62} fill="#0b0d14" /></g>)}</g>;
+  const stoneArt = (x, y, rx, ry) => <g><ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#7487a6" /><ellipse cx={x} cy={y} rx={rx} ry={ry} fill={Art.fill.shade} stroke="#dbe6fb" strokeWidth="1.5" /></g>;
+  // A paw print: one pad and four toes.
+  const pawArt = (x, y, s, color) => <g fill={color} style={{ pointerEvents: 'none' }}><path d={`M ${x} ${y - s * 0.06} C ${x + s * 0.2} ${y - s * 0.06} ${x + s * 0.34} ${y + s * 0.2} ${x + s * 0.27} ${y + s * 0.34} C ${x + s * 0.2} ${y + s * 0.44} ${x + s * 0.1} ${y + s * 0.34} ${x} ${y + s * 0.34} C ${x - s * 0.1} ${y + s * 0.34} ${x - s * 0.2} ${y + s * 0.44} ${x - s * 0.27} ${y + s * 0.34} C ${x - s * 0.34} ${y + s * 0.2} ${x - s * 0.2} ${y - s * 0.06} ${x} ${y - s * 0.06} Z`} />{[[-0.36, -0.03, -24], [-0.14, -0.27, -8], [0.14, -0.27, 8], [0.36, -0.03, 24]].map(([a, b, r]) => <ellipse key={a} cx={x + s * a} cy={y + s * b} rx={s * 0.1} ry={s * 0.145} transform={`rotate(${r} ${x + s * a} ${y + s * b})`} />)}</g>;
   const thing = (t, i) => {
     const x = thingX(i);
     if (view === 'side') {
       if (t === 'bridge') return <g key={i}>
-        <rect x={x - 110} y={GY} width={220} height={70} fill="#1d4ed8" opacity="0.8" />
-        <path d={`M ${x - 120} ${GY} Q ${x} ${GY - 130} ${x + 120} ${GY}`} fill="none" stroke="#a16207" strokeWidth="16" />
-        <path d={`M ${x - 120} ${GY} Q ${x} ${GY - 130} ${x + 120} ${GY}`} fill="none" stroke="#ca8a04" strokeWidth="6" />
+        <path d={`M ${x - 110} ${GY} h 220 l -12 58 q -4 12 -18 12 h -160 q -14 0 -18 -12 z`} fill="#124b80" /><path d={`M ${x - 110} ${GY} h 220 l -12 58 q -4 12 -18 12 h -160 q -14 0 -18 -12 z`} fill={Art.fill.water} fillOpacity="0.45" stroke="#8fd4ff" strokeWidth="1.8" /><path d={`M ${x - 80} ${GY + 20} q 10 -7 20 0 t 20 0 M ${x + 30} ${GY + 30} q 10 -7 20 0 t 20 0`} fill="none" stroke="#d8f3ff" strokeOpacity="0.8" strokeWidth="1.8" />
+        {/* an arched wooden bridge: planks seen from the side, a bright edge, and a hand rail on posts */}
+        <path d={`M ${x - 120} ${GY} Q ${x} ${GY - 130} ${x + 120} ${GY}`} fill="none" stroke="#8a5226" strokeWidth="17" /><path d={`M ${x - 120} ${GY} Q ${x} ${GY - 130} ${x + 120} ${GY}`} fill="none" stroke="#4a2a12" strokeWidth="17" strokeDasharray="2 13" />
+        <path d={`M ${x - 122} ${GY - 8} Q ${x} ${GY - 139} ${x + 122} ${GY - 8}`} fill="none" stroke="#ffcf96" strokeWidth="2.5" /><path d={`M ${x - 116} ${GY + 6} Q ${x} ${GY - 121} ${x + 116} ${GY + 6}`} fill="none" stroke="#d69a62" strokeWidth="1.5" />
       </g>;
       return <g key={i}>
-        <circle cx={x - 60} cy={GY - 12} r="16" fill="#64748b" /><circle cx={x + 60} cy={GY - 12} r="16" fill="#64748b" />
-        <rect x={x - 100} y={GY - 78} width={200} height={50} rx="25" fill="#92400e" stroke="#451a03" strokeWidth="3" />
-        <ellipse cx={x + 100} cy={GY - 53} rx="10" ry="25" fill="#d6b37a" stroke="#451a03" strokeWidth="3" />
-        <ellipse cx={x + 100} cy={GY - 53} rx="5" ry="15" fill="#1c1917" />
-        <ellipse cx={x - 100} cy={GY - 53} rx="10" ry="25" fill="#d6b37a" stroke="#451a03" strokeWidth="3" />
-        <ellipse cx={x - 100} cy={GY - 53} rx="5" ry="15" fill="#1c1917" />
+        {stoneArt(x - 60, GY - 13, 19, 16)}{stoneArt(x + 60, GY - 13, 19, 16)}{logArt(x, GY - 53, 100, 25)}
       </g>;
     }
     if (t === 'pond') return <g key={i}>
-      <ellipse cx={x} cy={GY} rx="80" ry="70" fill="#1d4ed8" opacity="0.85" />
-      {[-45, -15, 15, 45].map(dx => <ellipse key={dx} cx={x + dx} cy={GY + (dx % 30 ? 8 : -8)} rx="12" ry="8" fill="#94a3b8" />)}
+      <ellipse cx={x} cy={GY} rx="80" ry="70" fill="#124b80" /><ellipse cx={x} cy={GY} rx="80" ry="70" fill={Art.fill.water} fillOpacity="0.45" stroke="#8fd4ff" strokeWidth="2.5" /><path d={`M ${x - 40} ${GY - 38} q 10 -7 20 0 t 20 0 M ${x - 4} ${GY + 42} q 10 -7 20 0 t 20 0`} fill="none" stroke="#d8f3ff" strokeOpacity="0.8" strokeWidth="1.8" />
+      {[-45, -15, 15, 45].map(dx => <g key={dx}>{stoneArt(x + dx, GY + (dx % 30 ? 8 : -8), 13, 9)}</g>)}
     </g>;
     if (t === 'hill') return <g key={i}>
-      <ellipse cx={x} cy={GY} rx="70" ry="90" fill="#a16207" stroke="#fde68a" strokeWidth="3" />
-      <rect x={x - 70} y={GY - 18} width={140} height={36} fill="#1c1917" />
+      <ellipse cx={x} cy={GY} rx="70" ry="90" fill="#7d5a3c" /><ellipse cx={x} cy={GY} rx="70" ry="90" fill={Art.fill.shade} stroke="#e6bd92" strokeWidth="3" />{[[52, 68], [32, 43]].map(([a, b]) => <ellipse key={a} cx={x} cy={GY} rx={a} ry={b} fill="none" stroke="#e6bd92" strokeOpacity="0.45" strokeWidth="1.6" />)}
+      <rect x={x - 70} y={GY - 18} width={140} height={36} fill="#0b0d14" /><path d={`M ${x - 70} ${GY - 18} h 140 M ${x - 70} ${GY + 18} h 140`} stroke="#c4cddd" strokeWidth="5" strokeDasharray="12 3" />
     </g>;
-    return <g key={i}>
-      <rect x={x - 75} y={GY - 30} width={150} height={60} rx="28" fill="#92400e" stroke="#451a03" strokeWidth="3" />
-      <ellipse cx={x - 75} cy={GY} rx="12" ry="26" fill="#d6b37a" stroke="#451a03" strokeWidth="3" /><ellipse cx={x - 75} cy={GY} rx="6" ry="16" fill="#1c1917" />
-      <ellipse cx={x + 75} cy={GY} rx="12" ry="26" fill="#d6b37a" stroke="#451a03" strokeWidth="3" /><ellipse cx={x + 75} cy={GY} rx="6" ry="16" fill="#1c1917" />
-    </g>;
+    return <g key={i}>{logArt(x, GY, 75, 28)}</g>;
   };
 
   const rabbit = hop || [SX, GY];
   return (
     <Panel title="Pick the Path" caption="Tap a paw to pick that path. The rabbit hops along it.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill={view === 'side' ? '#0c4a6e' : '#166534'} />
-        {view === 'side' && <rect x="0" y={GY} width={W} height={H - GY} fill="#3f6212" />}
+        {view === 'side' ? <Art.Scene w={W} h={H} place="meadow" time="day" ground={GY} sun={false} clouds={2} life={false} decor={false} />
+          : <g><rect width={W} height={H} rx="12" fill="#14432f" /><Art.Defs /><path d={Array.from({ length: 60 }, (_, k) => `M ${14 + (k * 113) % (W - 40)} ${20 + (k * 67) % (H - 30)} l 3 -8 l 2 8 l 4 -6`).join(' ')} fill="none" stroke="#4fae80" strokeOpacity="0.55" strokeWidth="1.6" strokeLinecap="round" /></g>}
         {things.map(thing)}
         {routes.map((r, k) => {
           const d = curve(points(r)), on = chosen === r.id;
@@ -137,11 +135,11 @@ function Display({ params, lumina }) {
           const [fx, fy] = flagAt(r, k), on = chosen === r.id;
           return <g key={'f' + r.id} id={'route-' + r.id} onClick={() => choose(r.id)} style={{ cursor: 'pointer' }}>
             <circle cx={fx} cy={fy} r="24" fill={COLORS[k]} stroke={on ? '#f8fafc' : '#0f172a'} strokeWidth={on ? 5 : 3} />
-            <text x={fx} y={fy + 1} textAnchor="middle" dominantBaseline="central" fontSize="22" style={{ pointerEvents: 'none' }}>🐾</text>
+            {pawArt(fx, fy, 30, '#0b1220')}
           </g>;
         })}
-        <text x={EX + 18} y={GY - 34} textAnchor="middle" dominantBaseline="central" fontSize="70" style={{ pointerEvents: 'none' }}>🌳</text>
-        <text x={rabbit[0]} y={rabbit[1] - 22} textAnchor="middle" dominantBaseline="central" fontSize="46" style={{ pointerEvents: 'none' }}>🐇</text>
+        <Drawn x={EX + 18} y={GY - 40} textAnchor="middle" dominantBaseline="central" fontSize="90" style={{ pointerEvents: 'none' }}>🌳</Drawn>
+        <Drawn x={rabbit[0]} y={rabbit[1] - 22} textAnchor="middle" dominantBaseline="central" lift fontSize="60" style={{ pointerEvents: 'none' }}>🐇</Drawn>
       </svg>
     </Panel>
   );
