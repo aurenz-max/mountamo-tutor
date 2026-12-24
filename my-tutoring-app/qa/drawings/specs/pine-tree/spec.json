@@ -1,0 +1,28 @@
+{
+ "id": "pine-tree",
+ "words": [
+  "pine tree",
+  "evergreen",
+  "fir tree",
+  "tree",
+  "pine"
+ ],
+ "emoji": [
+  "🌲"
+ ],
+ "kind": "plant",
+ "subject": "a tall green pine tree",
+ "about": "A tree with needles that stay green all winter.",
+ "shows": [
+  "trees",
+  "forest",
+  "winter",
+  "evergreen",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it stays green all winter",
+  "stand_in": "🌲"
+ }
+}

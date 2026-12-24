@@ -1,0 +1,24 @@
+{
+ "id": "wind-chime",
+ "words": [
+  "wind chime",
+  "chimes"
+ ],
+ "emoji": [
+  "🎐"
+ ],
+ "kind": "instrument",
+ "subject": "a wind chime with hanging metal tubes",
+ "about": "It rings softly when the wind blows.",
+ "shows": [
+  "sounds",
+  "wind",
+  "music",
+  "garden"
+ ],
+ "lesson": {
+  "category": "music",
+  "clue": "it hangs outside and rings softly when a breeze blows",
+  "stand_in": "🎐"
+ }
+}

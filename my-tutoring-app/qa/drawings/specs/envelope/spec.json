@@ -1,0 +1,25 @@
+{
+ "id": "envelope",
+ "words": [
+  "envelope",
+  "letter",
+  "mail"
+ ],
+ "emoji": [
+  "✉️"
+ ],
+ "kind": "object",
+ "subject": "a white envelope with a red heart seal",
+ "about": "Paper that holds a letter you send.",
+ "shows": [
+  "mail",
+  "letters",
+  "writing",
+  "post office"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you write to someone, seal it in this and post it",
+  "stand_in": "✉️"
+ }
+}

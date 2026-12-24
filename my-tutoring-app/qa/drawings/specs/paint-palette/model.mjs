@@ -24,3 +24,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['paint palette', 'mixing paint', 'mix paint', 'paint set'],
+  whole: { says: 'A palette holds an artist\u2019s paints.' },
+  parts: {
+    says: 'Put your thumb in the hole to hold the board. Dip the brush in the paint.',
+    shows: [
+      { name: 'Brush', hue: 'pink', of: ['brush'], tells: 'It has soft hairs that hold paint.', at: [-0.66, 0.16, 0.27] },
+      { name: 'Paints', hue: 'cyan', of: ['paint'], tells: 'They can mix to make new colors.', at: [-1.12, -0.1, -0.34] },
+      { name: 'Board', hue: 'amber', of: ['board'], tells: 'It has a hole for your thumb.', at: [-0.07, 0.31, -0.24] },
+    ],
+  },
+};

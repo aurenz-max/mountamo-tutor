@@ -38,11 +38,11 @@ function Display({ params, lumina }) {
     <Panel title="Key Letters" caption="Press a letter key on your keyboard, or tap one here.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="#25397e" />
+        <rect width={W} height={H} rx="14" fill="#16244f" />
         {card && <g style={{ pointerEvents: 'none' }}>
           <rect x="30" y="24" width={word ? 260 : 150} height="160" rx="16" fill="#fff" stroke="#6366f1" strokeWidth="5" />
           <text x={word ? 160 : 105} y={word ? 118 : 140} textAnchor="middle" fontSize={word ? 64 : 110} fontWeight="700" fill="#1e1b4b" fontFamily="Andika, 'Comic Sans MS', sans-serif">{small ? card.toLowerCase() : card.toUpperCase()}</text>
-          {params.pic && <text x="160" y="170" textAnchor="middle" fontSize="40">{params.pic}</text>}
+          {params.pic && <Drawn x="160" y="170" textAnchor="middle" fontSize="54">{params.pic}</Drawn>}
         </g>}
         <g style={{ pointerEvents: 'none' }}>
           <rect x={card ? (word ? 320 : 220) : 140} y="54" width={card ? (word ? 330 : 300) : 400} height="100" rx="12" fill="#1e293b" />

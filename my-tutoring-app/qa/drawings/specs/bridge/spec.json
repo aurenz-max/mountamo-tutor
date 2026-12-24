@@ -1,0 +1,24 @@
+{
+ "id": "bridge",
+ "words": [
+  "bridge",
+  "suspension bridge"
+ ],
+ "emoji": [
+  "🌉"
+ ],
+ "kind": "place",
+ "subject": "a red bridge over blue water",
+ "about": "It lets people and cars cross over water.",
+ "shows": [
+  "crossing",
+  "water",
+  "building",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "cars drive on it to cross over the water",
+  "stand_in": "🌉"
+ }
+}

@@ -22,3 +22,15 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['ice cream cone', 'ice cream cones', 'ice cream'],
+  whole: { says: 'Lick it before it melts!' },
+  parts: {
+    says: 'The scoop is frozen. The cone is crisp, and you can eat it too.',
+    shows: [
+      { name: 'Scoop', hue: 'pink', of: ['scoop'], tells: 'It is frozen cream and melts fast.', at: [0.14, 1, 0] },
+      { name: 'Cone', hue: 'amber', of: ['cone'], tells: 'It is a crisp wafer.', at: [-0.07, -0.36, 0.16] },
+    ],
+  },
+};

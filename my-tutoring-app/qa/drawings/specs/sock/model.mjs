@@ -16,3 +16,17 @@ export function build() {
   m.part('sock', () => cuts.slice(0, -1).forEach(([from, c], i) => mesh(m, rings.slice(from, cuts[i + 1][0] + 1), { mat: wool(c), over: i ? `band${i - 1}` : 'inside', tag: `band${i}` })));
   return m;
 }
+
+export const views = {
+  topics: ['a sock', 'socks'],
+  whole: { says: 'A sock keeps your foot warm in your shoe.' },
+  parts: {
+    says: 'The cuff is stretchy, so the sock stays up. The heel bends to fit your foot.',
+    shows: [
+      { name: 'Cuff', hue: 'purple', of: [(s) => s.tag === 'band0'], tells: 'It is stretchy and stays up.', at: [0.64, 1.7, 0.05] },
+      { name: 'Heel', hue: 'pink', of: [(s) => s.tag === 'band6'], tells: 'It bends to fit your heel.', at: [0.44, 0.38, 0.09] },
+      { name: 'Toe', hue: 'cyan', of: [(s) => s.tag === 'band12'], tells: 'It covers your toes.', at: [-1.05, 0.28, 0.02] },
+      { name: 'Foot and leg', hue: 'amber', of: ['sock'], tells: 'They are soft and warm.', at: [0.55, 0.99, 0.03] },
+    ],
+  },
+};

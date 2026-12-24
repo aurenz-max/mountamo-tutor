@@ -34,3 +34,17 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 3, frames: 30, build };
+
+export const views = {
+  topics: ['a kite', 'kites', 'kite fly', 'kite flies'],
+  whole: { says: 'A kite flies when the wind pushes it.' },
+  parts: {
+    says: 'The wind pushes the sail up. The string stops it blowing away.',
+    shows: [
+      { name: 'Sail', hue: 'blue', of: ['sail'], tells: 'It catches the wind.', at: [-0.37, 0.19, -0.15] },
+      { name: 'Sticks', hue: 'amber', of: ['sticks'], tells: 'They hold the sail flat.', at: [0.09, 0.48, -0.04] },
+      { name: 'Tail', hue: 'pink', of: ['tail'], tells: 'It keeps the kite steady.', at: [-0.05, -2.73, 0.01] },
+      { name: 'String', hue: 'cyan', of: ['string'], tells: 'It is held by the person flying it.', at: [-0.7, -1, 0.9] },
+    ],
+  },
+};

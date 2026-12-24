@@ -96,7 +96,7 @@ function Display({ params, lumina }) {
           <rect x={xOf(0) - 6} y={yOf(shelf)} width={2 * CELL + 6} height="10" rx="3" fill="#c2410c" />
           {box && <g>
             <rect x={xOf(box.col) + 2} y={yOf(box.h)} width={box.w * CELL - 4} height={box.h * CELL} rx="6" fill="#7c3aed" stroke="#a36eff" strokeWidth="2" />
-            <text x={xOf(box.col) + box.w * CELL / 2} y={yOf(box.h) + 30} textAnchor="middle" fontSize="22">🧸</text>
+            <Drawn x={xOf(box.col) + box.w * CELL / 2} y={yOf(box.h) + 30} textAnchor="middle" fontSize="42">🧸</Drawn>
           </g>}
           {cup.stool > 0 && <g>
             <rect x={xOf(cup.col) + 4} y={yOf(cup.stool)} width={CELL - 8} height="8" fill="#b45309" />

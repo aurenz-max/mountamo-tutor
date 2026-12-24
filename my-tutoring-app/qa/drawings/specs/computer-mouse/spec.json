@@ -1,0 +1,24 @@
+{
+ "id": "computer-mouse",
+ "words": [
+  "computer mouse",
+  "mouse"
+ ],
+ "emoji": [
+  "🖱️"
+ ],
+ "kind": "object",
+ "subject": "a white computer mouse with a wheel",
+ "about": "You move it to point at things on a computer.",
+ "shows": [
+  "computers",
+  "technology",
+  "two meanings",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you slide and click it to point at things on a screen",
+  "stand_in": "🖱️"
+ }
+}

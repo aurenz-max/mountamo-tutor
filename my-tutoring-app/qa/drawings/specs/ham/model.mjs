@@ -22,3 +22,18 @@ export function build() {
   m.part('slice', () => m.move(at(-0.98, 0.24, 0.5, 12).multiply(turnX(6)), () => { turned(m, [[0.68, -0.05], [0.7, -0.03], [0.7, 0.03], [0.68, 0.05]], { n: 56, k: (a) => 1 + 0.03 * Math.sin(3 * a + 1), mat: glaze, over: o2, tag: 'slice' }); disc([[0.68, 0.68, fat], [0.61, 0.61, meat], [0.44, 0.4, pale, -0.06, 0.06], [0.4, 0.36, meat, -0.06, 0.06], [0.13, 0.13, bone, 0.16, -0.12], [0.07, 0.07, paint('#b8685a', 0.1), 0.16, -0.12]], 0.052, 's', [...o2, 'slice']); }));
   return m;
 }
+
+export const views = {
+  topics: ['baked ham', 'a ham'],
+  whole: { says: 'Ham is meat from a pig.' },
+  parts: {
+    says: 'Ham is a leg, so there is a bone in the middle.',
+    shows: [
+      { name: 'Bone', hue: 'cyan', of: ['bone', (s) => s.tag === 'f4', (s) => s.tag === 'f5', (s) => s.tag === 's4', (s) => s.tag === 's5'], tells: 'It held up the leg.', at: [1.74, 1.03, 0.17] },
+      { name: 'Meat', hue: 'pink', of: [(s) => s.tag === 'f1', (s) => s.tag === 'f2', (s) => s.tag === 'f3', (s) => s.tag === 's1', (s) => s.tag === 's2', (s) => s.tag === 's3'], tells: 'It is the muscle.', at: [-1.19, 0.17, 0.32] },
+      { name: 'Fat', hue: 'amber', of: [(s) => s.tag === 'f0', (s) => s.tag === 's0'], tells: 'It is a soft white layer.', at: [-0.32, 0.4, 0.45] },
+      { name: 'Skin', hue: 'orange', of: ['ham', 'cuts', (s) => s.tag === 'slice'], tells: 'It is brown and shiny from baking.', at: [0.49, 0.96, 0.2] },
+      { name: 'Dish', hue: 'blue', of: ['dish'], tells: 'It catches the juice.', at: [1.2, 0.16, 0.3] },
+    ],
+  },
+};

@@ -184,7 +184,7 @@ interface LuminaAIContextType {
   // AI interaction
   requestHint: (level: 1 | 2 | 3, currentState?: any) => void;
   sendVoice: (audioData: string) => void;
-  sendText: (text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string }) => void;
+  sendText: (text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string; tapped?: boolean }) => void;
   updateContext: (newState: any, progress?: any) => void;
 
   // State
@@ -1197,7 +1197,7 @@ export const LuminaAIProvider: React.FC<{
   // `author: 'host'` marks a non-silent message the app wrote itself (the facts
   // sent after a checked gesture). The live runtime sees a new exchange begin but
   // never receives the text as learner words or counts it as a learner turn.
-  const sendText = useCallback((text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string }) => {
+  const sendText = useCallback((text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string; tapped?: boolean }) => {
     if (!socketRef.current || socketRef.current.readyState !== WebSocket.OPEN) {
       console.warn('Cannot send text: not connected');
       return;
@@ -1244,6 +1244,7 @@ export const LuminaAIProvider: React.FC<{
       type: 'text',
       content: text,
       ...(options?.say ? { say: options.say } : {}),
+      ...(options?.tapped ? { tapped: true } : {}),
       interrupt: options?.interrupt ?? false,
       scripted: options?.scripted ?? false,
     }));

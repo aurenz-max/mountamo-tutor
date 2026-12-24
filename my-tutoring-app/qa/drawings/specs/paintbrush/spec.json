@@ -1,0 +1,25 @@
+{
+ "id": "paintbrush",
+ "words": [
+  "paintbrush",
+  "paint brush",
+  "brush"
+ ],
+ "emoji": [
+  "🖌️"
+ ],
+ "kind": "tool",
+ "subject": "a paintbrush with blue paint on its tip",
+ "about": "Soft hairs on a handle, for painting pictures.",
+ "shows": [
+  "art",
+  "painting",
+  "colors",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "art thing",
+  "clue": "you dip it in paint to make a picture",
+  "stand_in": "🖌️"
+ }
+}

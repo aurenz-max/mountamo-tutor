@@ -1,0 +1,24 @@
+{
+ "id": "clock-one",
+ "words": [
+  "clock",
+  "wall clock",
+  "one o'clock"
+ ],
+ "emoji": [
+  "🕐"
+ ],
+ "kind": "object",
+ "subject": "a round clock that shows one o'clock",
+ "about": "The short hand points at one.",
+ "shows": [
+  "time",
+  "telling time",
+  "numbers"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it ticks and tells you the time",
+  "stand_in": "🕐"
+ }
+}

@@ -17,7 +17,7 @@ function Display({ params, lumina }) {
   const INK = '#1e3a8a';
   // drawn round 0,0 in a space of 130 by 70
   const mark = c => { const [k, v] = c.split(':'); return k === 'write' || k === 'number' ? <text textAnchor="middle" dominantBaseline="central" fontSize={v.length > 3 ? 38 : 50} fontWeight="700" fontFamily="Verdana, 'Segoe UI', sans-serif" fill={INK}>{v}</text>
-    : k === 'picture' ? <text textAnchor="middle" dominantBaseline="central" fontSize="62">{v}</text>
+    : k === 'picture' ? <Drawn textAnchor="middle" dominantBaseline="central" fontSize="62">{v}</Drawn>
       : k === 'shapes' ? <g fill="none" stroke={INK} strokeWidth="7" strokeLinejoin="round"><circle cx="-42" r="15" /><path d="M 0 -17 L 18 14 H -18 Z" /><rect x="28" y="-15" width="30" height="30" /></g>
         : k === 'zigzag' ? <path d="M -56 10 L -42 -14 L -28 12 L -14 -14 L 0 12 L 14 -14 L 28 12 L 42 -14 L 56 10" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
           : <path d="M -58 10 c 26 4 30 -30 14 -28 c -16 2 -8 32 16 28 c 26 -4 28 -32 14 -28 c -16 4 -6 32 16 28 c 26 -4 28 -32 14 -28 c -16 4 -6 32 16 28 q 14 -3 22 -14" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />; };

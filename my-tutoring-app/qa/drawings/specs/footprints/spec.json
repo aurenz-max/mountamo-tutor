@@ -1,0 +1,25 @@
+{
+ "id": "footprints",
+ "words": [
+  "footprints",
+  "feet",
+  "footsteps"
+ ],
+ "emoji": [
+  "👣"
+ ],
+ "kind": "nature",
+ "subject": "two bare footprints",
+ "about": "The marks that bare feet leave in sand.",
+ "shows": [
+  "feet",
+  "beach",
+  "walking",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you leave them behind you when you walk on wet sand",
+  "stand_in": "👣"
+ }
+}

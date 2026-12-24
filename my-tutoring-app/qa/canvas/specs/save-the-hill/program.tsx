@@ -60,7 +60,7 @@ function Display({ params, lumina }) {
 
   const bottom = BY + ROWS * CELL, yOf = r => bottom - r * CELL;
   const xOf = c => BX + c * CELL;
-  const SOIL = world === 'hill' ? ['#92400e', '#78350f'] : ['#fcd34d', '#f59e0b'];
+  const SOIL = world === 'hill' ? ['#92400e', '#78350f'] : ['#c99a4a', '#8a6227'];
   const D = 6;
   const piece = (kind, x, y, w, h) => {
     if (kind === 'plant') return <g>
@@ -102,19 +102,17 @@ function Display({ params, lumina }) {
         <style>{`.shRain{animation:shRain .6s linear infinite}@keyframes shRain{from{transform:translateY(-40px)}to{transform:translateY(260px)}}
 .shSand{animation:shSand 1.2s linear infinite}@keyframes shSand{from{transform:translateX(0);opacity:.9}to{transform:translateX(var(--go));opacity:0}}
 .shCloud{animation:shDrift 20s ease-in-out infinite alternate}@keyframes shDrift{to{transform:translateX(40px)}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect x="12" y="12" width={W - 24} height={bottom - 12 + 16} rx="14" fill="url(#shSky)" />
-        <g className="shCloud" fill={test && world === 'hill' ? '#cbd5e1' : '#fff'} opacity="0.9" style={{ pointerEvents: 'none' }}>
-          <circle cx="400" cy="46" r="18" /><circle cx="424" cy="36" r="24" /><circle cx="450" cy="48" r="16" /><rect x="396" y="46" width="58" height="18" rx="9" />
-        </g>
+        <g className="shCloud" style={{ pointerEvents: 'none', filter: test && world === 'hill' ? 'brightness(0.7)' : undefined }}><Art.Cloud x={425} y={48} s={0.85} /></g>
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         {/* the land, step by step */}
         <g style={{ pointerEvents: 'none' }}>
-          <rect x="12" y={bottom} width={W - 24} height="16" rx="4" fill={world === 'hill' ? '#65a30d' : '#fde68a'} />
+          <rect x="12" y={bottom} width={W - 24} height="16" rx="4" fill={world === 'hill' ? '#2f7d46' : '#a98549'} />
           {soil.map((g, c) => g > 0 && <g key={c}>
             <rect x={xOf(c)} y={yOf(g)} width={CELL + 0.5} height={g * CELL} fill="url(#shSoil)" />
             {Array.from({ length: g }, (_, r) => <circle key={r} cx={xOf(c) + 10 + ((c * 7 + r * 13) % 22)} cy={yOf(r) - 12} r="2.5" fill={world === 'hill' ? '#451a03' : '#b45309'} opacity="0.5" />)}
-            {world === 'hill' && <rect x={xOf(c)} y={yOf(g)} width={CELL + 0.5} height="5" fill="#a3e635" opacity="0.6" />}
+            {world === 'hill' && <rect x={xOf(c)} y={yOf(g)} width={CELL + 0.5} height="5" fill="#4fae62" opacity="0.9" />}
           </g>)}
           {/* the washed out gullies after a rain test */}
           {washed.map(c => <path key={c} d={`M ${xOf(c) + 6} ${yOf(soil[c])} q 10 ${12 * k} 4 ${CELL * soil[c] * 0.6 * k} M ${xOf(c) + 24} ${yOf(soil[c])} q -6 ${10 * k} 2 ${CELL * soil[c] * 0.5 * k}`} stroke="#451a03" strokeWidth="6" fill="none" strokeLinecap="round" />)}
@@ -122,14 +120,12 @@ function Display({ params, lumina }) {
           {world === 'dune' && <g>
             <rect x={xOf(ROAD[0])} y={bottom - 6} width={(ROAD[1] - ROAD[0] + 1) * CELL} height="12" rx="3" fill="#475569" />
             {[0, 1, 2].map(i => <rect key={i} x={xOf(ROAD[0]) + 16 + i * 52} y={bottom - 1} width="24" height="3" fill="#fef08a" />)}
-            <text x={xOf(ROAD[1]) + 4} y={bottom - 10} fontSize="30">🚌</text>
+            <Drawn lift x={xOf(ROAD[1]) - 20} y={bottom - 13} fontSize="46">🚌</Drawn>
             {sanded && <path d={`M ${xOf(ROAD[0])} ${bottom - 4} Q ${xOf(ROAD[0]) + 60} ${bottom - 4 - 22 * k} ${xOf(ROAD[0]) + 140} ${bottom - 4} Z`} fill="#fcd34d" />}
           </g>}
         </g>
         {world === 'hill' && <g transform={`translate(${xOf(0) + CELL / 2} ${yOf(soil[0])}) rotate(${washed.includes(1) ? 10 * k : 0})`} style={{ pointerEvents: 'none' }}>
-          <rect x="-18" y="-54" width="36" height="54" fill="#fef3c7" stroke="#92400e" strokeWidth="2" />
-          <path d="M -24 -52 L 0 -80 L 24 -52 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
-          <rect x="-6" y="-24" width="12" height="24" fill="#92400e" /><rect x="-14" y="-46" width="10" height="10" fill="#7dd3fc" />
+          <Drawn y="-11" textAnchor="middle" fontSize="60">🏠</Drawn>
         </g>}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={xOf(c)} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
         {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
@@ -144,7 +140,7 @@ function Display({ params, lumina }) {
         {/* the test button */}
         <g id="test" onClick={run} style={{ cursor: 'pointer' }}>
           <rect x={W - 150} y={22} width={118} height={46} rx="12" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-          <text x={W - 91} y={52} textAnchor="middle" fontSize="18" fill="#e2e8f0">{world === 'hill' ? 'Rain 🌧️' : 'Wind 🌬️'}</text>
+          <text x={W - 108} y={52} textAnchor="middle" fontSize="18" fill="#e2e8f0">{world === 'hill' ? 'Rain' : 'Wind'}</text>{world === 'hill' ? <Drawn x={W - 62} y={52} textAnchor="middle" fontSize="30">🌧️</Drawn> : <path d={`M ${W - 78} 41 h 20 q 8 0 8 -6 M ${W - 78} 48 h 30 M ${W - 78} 55 h 16 q 8 0 8 6`} fill="none" stroke="#bae6fd" strokeWidth="3" strokeLinecap="round" />}
         </g>
         {/* the bin */}
         <rect x="20" y={bottom + 30} width={W - 40} height={H - bottom - 42} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

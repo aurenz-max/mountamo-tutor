@@ -2,6 +2,7 @@
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { glassDark, line } from '../../kit/parts.mjs';
+import { axle, engine, gearbox, pipe, shaft, tank } from '../../kit/workings.mjs';
 
 export const view = { from: [-8.4, 3.9, 10.2], to: [0.05, 0.86, 0], fov: 31, size: 1000 };
 const red = paint('#c4202b', 0.88), trim = paint('#141a26', 0.5), wood = paint('#b98450', 0.15), slat = paint('#8a5c33', 0.1), D = Math.PI / 180;
@@ -78,3 +79,41 @@ function front(m) {
     m.box({ x: [-2.86, -2.66], y: [0.36, 0.55], z: [-0.98, 0.98], bevel: 0.045, r: 0.03, mat: M.chrome, over: 'body' });
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine in front turns a long shaft under the floor, and the shaft turns the back wheels. */
+function inside(m) {
+  engine(m, { x: [-2.35, -1.4], y: [0.52, 1.02], w: 0.56, n: 4 });
+  gearbox(m, { x: [-1.38, -0.7], y: 0.72, r: 0.21 });
+  shaft(m, [-0.64, 0.7, 0], [1.55, 0.44, 0], 0.045);
+  axle(m, { x: 1.72, y: 0.4, w: 0.72, r: 0.055 });
+  tank(m, { x: [0.1, 1.05], y: [0.34, 0.6], z: [0.3, 0.8], part: 'fuel' });
+  pipe(m, 'fuel', [[0.1, 0.44, 0.55], [-0.9, 0.44, 0.55], [-1.5, 0.6, 0.4]], 0.02);
+}
+export const views = {
+  topics: ['pickup truck', 'pickup'],
+  whole: { says: 'A pickup truck carries things in its open bed.' },
+  parts: {
+    says: 'People ride in the cab. The boxes ride in the bed.',
+    plain: (s) => s.tag === 'crate',
+    shows: [
+      { name: 'Cab', hue: 'purple', of: ['cab'], at: [0.02, 1.76, 0.86], tells: 'It is where people sit.' },
+      { name: 'Bed', hue: 'orange', of: ['bed', (s) => s.tag === 'side'], at: [1.0, 1.0, 0.98], tells: 'It carries boxes and tools.' },
+      { name: 'Body', hue: 'blue', of: ['body'], at: [-0.3, 0.78, 0.98], tells: 'It is the strong metal outside.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.72, 0.12, 0.97], tells: 'They roll the truck along.' },
+      { name: 'Lights', hue: 'amber', of: ['front'], at: [-2.7, 0.81, 0.75], tells: 'They shine on the road at night.' },
+      { name: 'Mirror', hue: 'pink', of: ['mirrors'], at: [-0.9, 1.27, 1.18], tells: 'It shows what is behind.' },
+    ],
+  },
+  inside: {
+    says: 'The engine turns a long shaft. The shaft turns the back wheels.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [-1.9, 0.95, 0.2], tells: 'It burns fuel to make power.' },
+      { name: 'Gears', hue: 'purple', of: ['gears'], at: [-1.1, 0.76, 0.18], put: [36, 104], tells: 'They change how fast it goes.' },
+      { name: 'Shaft', hue: 'blue', of: ['shaft'], at: [-0.2, 0.65, 0.03], put: [46, 20], tells: 'It spins to turn the back wheels.' },
+      { name: 'Axle', hue: 'cyan', of: ['axle'], at: [1.72, 0.4, 0.78], tells: 'It joins the two back wheels.' },
+      { name: 'Fuel tank', hue: 'pink', of: ['fuel'], at: [0.6, 0.5, 0.81], tells: 'It holds the fuel for the engine.' },
+    ],
+  },
+};

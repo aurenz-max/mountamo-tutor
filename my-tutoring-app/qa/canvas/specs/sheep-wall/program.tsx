@@ -73,13 +73,13 @@ function Display({ params, lumina }) {
     <Panel title="Sheep Wall" caption="Drag blocks from the bin onto the grass. Drag a block back to the bin to take it off. Tap a tall block to turn it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 26} rx="14" fill="#0e2a52" />
+        <g transform={`translate(${BX - 12} 12)`} style={{ pointerEvents: 'none' }}><Art.Scene w={COLS * CELL + 24} h={bottom - 12 + 26} place="meadow" ground={bottom - 12 + 26 - 34} life={false} decor={false} clouds={2} sun={false} /></g>
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
-        <rect x={BX} y={bottom} width={COLS * CELL} height="14" fill="#65a30d" style={{ pointerEvents: 'none' }} />
+        <rect x={BX} y={bottom} width={COLS * CELL} height="14" rx="3" fill="#2f7d46" style={{ pointerEvents: 'none' }} />
         {/* the flower bed */}
         <g style={{ pointerEvents: 'none' }}>
-          <rect x={BX + bed * CELL + 2} y={bottom - 6} width={2 * CELL - 4} height="12" rx="4" fill="#92400e" />
-          {[0, 1, 2].map((i) => <text key={i} x={BX + bed * CELL + 4 + i * 28} y={bottom - 6} fontSize="30">🌷</text>)}
+          <rect x={BX + bed * CELL + 2} y={bottom - 6} width={2 * CELL - 4} height="12" rx="4" fill={Art.fill.soil} />
+          {[0, 1, 2].map((i) => <Drawn key={i} x={BX + bed * CELL + 4 + i * 28} y={bottom - 6} fontSize="38">🌷</Drawn>)}
         </g>
         {/* the animals, each with a dashed mark at how high it jumps */}
         {animals.map((a, i) => {
@@ -88,7 +88,7 @@ function Display({ params, lumina }) {
           const mx = BX + home(a) * CELL + (a.side === 'right' ? -10 : CELL + 10);
           return <g key={i} style={{ pointerEvents: 'none' }}>
             {!walk && <path d={`M ${mx} ${bottom} V ${yOf(JUMP[a.kind])} M ${mx - 12} ${yOf(JUMP[a.kind])} H ${mx + 12}`} stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" />}
-            <text x={cx} y={yOf(top) - 4} textAnchor="middle" fontSize="40" transform={a.side === 'left' ? `translate(${2 * cx} 0) scale(-1 1)` : undefined}>{FACE[a.kind]}</text>
+            <Drawn lift x={cx} y={yOf(top) - 6} textAnchor="middle" fontSize="46" transform={a.side === 'left' ? `translate(${2 * cx} 0) scale(-1 1)` : undefined}>{FACE[a.kind]}</Drawn>
           </g>;
         })}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}

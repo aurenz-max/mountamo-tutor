@@ -18,3 +18,34 @@ export function build() {
   });
   return m;
 }
+
+/** A letter folded once, with lines of writing. */
+function letter(m) {
+  const sheet = paint('#c3ccd8', 0.1);
+  m.move(at(-0.2, -0.3, 0.25, -7), () => {
+    m.part('letter', () => m.ext({ pts: rect(-1.14, -0.72, 1.14, 0.72), from: 0.08, to: 0.1, mat: sheet, tag: 'letter' }));
+    m.part('writing', () => { for (let i = 0; i < 5; i++) { const y = 0.46 - i * 0.2, end = i === 4 ? 0.1 : i % 2 ? 0.92 : 0.8; m.hose({ pts: Array.from({ length: 40 }, (_, k) => { const x = -0.92 + (k / 39) * (end + 0.92); return [x, y + 0.028 * Math.sin(x * 34 + i) * (0.6 + 0.4 * Math.sin(x * 9)), 0.12]; }), r: 0.012, mat: sheet, over: 'letter', noShadow: true }); } });
+  });
+}
+
+export const views = {
+  topics: ['an envelope', 'envelopes', 'mail a letter', 'mailing a letter', 'sending a letter'],
+  whole: { says: 'A letter goes in an envelope.' },
+  parts: {
+    says: 'Fold the flap down and press the seal. Now nobody can peek!',
+    shows: [
+      { name: 'Flap', hue: 'cyan', of: [(s) => s.tag === 'flap'], tells: 'It folds down over the letter.', at: [-0.34, 0.19, 0.24] },
+      { name: 'Seal', hue: 'pink', of: ['seal'], tells: 'It holds the flap shut.', at: [-0.22, -0.39, 0.37] },
+      { name: 'Envelope', hue: 'blue', of: ['front', 'folds'], tells: 'It keeps the letter clean and safe.', at: [-0.96, -0.53, 0.14] },
+      { name: 'Back envelope', hue: 'purple', of: ['back'], tells: 'It has a stamp to pay for posting.', at: [1.11, 0.91, -0.31] },
+    ],
+  },
+  inside: {
+    says: 'The letter is inside. The stamp and the address are on the outside.',
+    build: () => { const m = build(); letter(m); return m; },
+    shows: [
+      { name: 'Letter', hue: 'amber', of: ['letter'], tells: 'It is the paper you write on.', at: [0.09, -0.74, 0.48] },
+      { name: 'Writing', hue: 'purple', of: ['writing'], tells: 'It is what you want to say.', at: [-0.22, -0.64, 0.46] },
+    ],
+  },
+};

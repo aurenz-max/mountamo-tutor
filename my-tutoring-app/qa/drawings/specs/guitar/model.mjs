@@ -19,3 +19,37 @@ export function build() {
   });
   return m;
 }
+
+/** Under the top: the crossed braces and the plate below the bridge. */
+function inside(m) {
+  const pine = paint('#d9b27a', 0.2), brace = (a, b, w = 0.035) => m.rod([a[0], a[1], -0.04], [b[0], b[1], -0.04], w, pine, { n: 10 });
+  m.move(at(0.1, -0.15, 0, -14), () => {
+    m.part('braces', () => { brace([-0.66, -1.62], [0.42, -0.5]); brace([0.66, -1.62], [-0.42, -0.5]); brace([-0.5, -0.02], [0.5, -0.02]); brace([-0.3, -1.72], [0.05, -1.45], 0.028); brace([-0.05, -1.78], [0.3, -1.52], 0.028); for (const s of [-1, 1]) brace([s * 0.78, -1.2], [s * 0.4, -1.05], 0.028); });
+    m.part('plate', () => m.box({ x: [-0.34, 0.34], y: [-1.4, -1.2], z: [-0.02, 0.01], r: 0.03, mat: pine, over: 'none' }));
+  });
+}
+
+export const views = {
+  topics: ['guitar', 'guitars'],
+  whole: { says: 'A guitar makes music when you pluck its strings.' },
+  parts: {
+    says: 'Pluck the strings. Press them on the neck to change the note.',
+    shows: [
+      { name: 'Head', hue: 'pink', of: ['head'], tells: 'It has pegs that tighten the strings.', at: [0.82, 2.62, -0.01] },
+      { name: 'Strings', hue: 'cyan', of: ['strings'], tells: 'They shake and make the notes.', at: [0.63, 2.3, 0] },
+      { name: 'Neck', hue: 'blue', of: ['neck'], tells: 'It is where your fingers press.', at: [0.46, 1.75, -0.05] },
+      { name: 'Sound hole', hue: 'purple', of: ['hole'], tells: 'It lets the sound out.', at: [-0.21, -0.52, 0.02] },
+      { name: 'Bridge', hue: 'orange', of: ['bridge'], tells: 'It holds the strings to the body.', at: [0.03, -1.46, 0.13] },
+      { name: 'Body', hue: 'amber', of: ['body'], tells: 'It is hollow and makes the sound loud.', at: [-0.59, -1, -0.11] },
+    ],
+  },
+  inside: {
+    says: 'The strings shake the bridge. The bridge shakes the thin wooden top and the air in the hollow body.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Strings', hue: 'cyan', of: ['strings'], tells: 'They shake when you pluck them.', at: [0.64, 2.3, 0] },
+      { name: 'Bridge', hue: 'orange', of: ['bridge', 'plate'], tells: 'It passes the shaking to the wood.', at: [0.02, -1.47, 0.09] },
+      { name: 'Braces', hue: 'amber', of: ['braces'], tells: 'They make the thin wood strong.', at: [-0.32, -0.72, -0.13] },
+    ],
+  },
+};

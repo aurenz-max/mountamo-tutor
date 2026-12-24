@@ -35,7 +35,8 @@ describe('the drawn things', () => {
   });
 
   it('never stand for one when they show several, or for another thing', () => {
-    for (const e of ['🍊', '🪙', '🎲', '💡', '🧹', '☁️']) expect(drawnThing(e), e).toBeNull();
+    expect(drawnThing('🎲')).toBeNull();
+    for (const [e, id] of [['🍊', 'one-orange'], ['🪙', 'gold-coin'], ['🥜', 'one-peanut'], ['💡', 'light-bulb'], ['🧹', 'broom'], ['☁️', 'cloud'], ['🍂', 'fall-leaves']]) expect(drawnThing(e)?.id, e).toBe(id);
   });
 
   it('are shown all or none, and never the same one twice', () => {

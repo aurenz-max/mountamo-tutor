@@ -12,7 +12,8 @@
     "Written fresh by Claude Code (no model call). The nearest simpler activity is digging to a line; this one draws a pipe whose layer changes from column to column, so the depth to stop at changes too.",
     "The dashed line is a support on problems 1-2 only. On problem 4 the pipe is hidden until a dig uncovers it and a flag gives its layer as a number.",
     "A dig that comes down on the pipe breaks it (the world reacts); nothing else changes when the trench is right.",
-    "After the first screenshots: the bucket rides higher so it does not cover a flag."
+    "After the first screenshots: the bucket rides higher so it does not cover a flag.",
+    "12-24: a real digger, a jointed yellow gas pipe and earth with stones in it, under a night sky. Only the drawing changed."
   ],
   "problems": [
     {
