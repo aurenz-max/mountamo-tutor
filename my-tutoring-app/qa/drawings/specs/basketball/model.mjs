@@ -19,3 +19,30 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 1.1, frames: 20, build };
+
+/** The rubber bag that holds the air, and the threads wound round it. */
+function inside(m) {
+  const c = [0, 0.92, 0], r = 0.76;
+  m.part('air bag', () => m.lathe({ line: Array.from({ length: 31 }, (_, i) => { const a = (i / 30) * Math.PI; return [Math.max(0, r * Math.sin(a)), c[1] - r * Math.cos(a)]; }), n: 60, mat: paint('#c8d2de', 0.5), tag: 'bag' }));
+  m.part('threads', () => { for (let k = 0; k < 15; k++) { const y = 1 - (2 * (k + 0.5)) / 15, a = k * 2.39996, q = Math.sqrt(1 - y * y), n = [q * Math.cos(a), y, q * Math.sin(a)], u = unit([n[1], -n[0], 0.01]), v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]]; let run = []; const out = () => { if (run.length > 1) m.hose({ pts: run, r: 0.011, mat: paint('#e8edf5'), over: 'bag', noShadow: true }); run = []; }; for (let i = 0; i <= 60; i++) { const t = (i / 60) * 2 * Math.PI, d = [0, 1, 2].map(j => u[j] * Math.cos(t) + v[j] * Math.sin(t)), p = c.map((w, j) => w + d[j] * (r + 0.012)); if (dot(d, sub(view.from, c)) > 0.8) run.push(p); else out(); } out(); } });
+}
+
+export const views = {
+  topics: ['basketball', 'basketballs'],
+  whole: { says: 'A basketball bounces high.' },
+  parts: {
+    says: 'The bumpy skin is easy to grip. Black lines join its pieces.',
+    shows: [
+      { name: 'Bumpy skin', hue: 'amber', of: ['ball'], tells: 'It helps your fingers grip.', at: [-0.33, 1.29, -0.13] },
+      { name: 'Lines', hue: 'blue', of: ['lines'], tells: 'They are where the pieces meet.', at: [-0.03, 0.6, 0.52] },
+    ],
+  },
+  inside: {
+    says: 'Air is squashed into a rubber bag, and strong threads hold its shape. When the ball lands, the air springs back.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Air bag', hue: 'cyan', of: ['air bag'], tells: 'It is full of squashed air.', at: [-0.2, 1.22, -0.09] },
+      { name: 'Threads', hue: 'orange', of: ['threads'], tells: 'They keep the ball round.', at: [-0.63, 1.15, 0.2] },
+    ],
+  },
+};

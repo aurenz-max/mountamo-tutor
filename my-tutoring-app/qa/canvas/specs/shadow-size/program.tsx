@@ -158,38 +158,29 @@ function Display({ params, lumina }) {
   // ---------- pictures ----------
   // Each shape is drawn in a box of height 1 centred on (0, 0), then scaled.
   const shape = (kind, fill, detail) => {
-    if (kind === 'tree') return (
-      <g>
-        <rect x="-0.06" y="0.18" width="0.12" height="0.32" fill={detail ? '#92400e' : fill} />
-        <path d="M 0 -0.5 L 0.3 0.22 L -0.3 0.22 Z" fill={fill} />
-      </g>
-    );
-    if (kind === 'house') return (
-      <g>
-        <rect x="-0.28" y="-0.1" width="0.56" height="0.6" fill={fill} />
-        <path d="M 0 -0.5 L 0.35 -0.08 L -0.35 -0.08 Z" fill={detail ? '#b91c1c' : fill} />
-        {detail && <rect x="-0.08" y="0.2" width="0.16" height="0.3" fill="#78350f" />}
-      </g>
-    );
-    if (kind === 'duck') return (
-      <g>
-        <ellipse cx="0.06" cy="0.18" rx="0.33" ry="0.3" fill={fill} />
-        <circle cx="-0.16" cy="-0.22" r="0.22" fill={fill} />
-        <path d="M -0.36 -0.26 L -0.5 -0.18 L -0.36 -0.12 Z" fill={detail ? '#f97316' : fill} />
-        {detail && <circle cx="-0.2" cy="-0.28" r="0.04" fill="#0f172a" />}
-      </g>
-    );
-    return (
-      <g>
-        <ellipse cx="-0.07" cy="-0.34" rx="0.05" ry="0.16" fill={fill} />
-        <ellipse cx="0.07" cy="-0.34" rx="0.05" ry="0.16" fill={fill} />
-        <circle cx="0" cy="-0.1" r="0.15" fill={fill} />
-        <ellipse cx="0" cy="0.22" rx="0.22" ry="0.28" fill={fill} />
-        {detail && <circle cx="-0.05" cy="-0.12" r="0.025" fill="#0f172a" />}
-      </g>
-    );
+    // One outline for the puppet and its shadow, so the two match; the puppet has its colours and markings on top.
+    const cut = (d, c, k) => <path key={k} d={d} fill={detail ? c : fill} stroke={detail ? Art.line(c) : 'none'} strokeWidth="0.022" strokeLinejoin="round" />;
+    const lit = d => detail && <path d={d} fill={Art.fill.shade} />;
+    if (kind === 'tree') {
+      const trunk = 'M -0.05 0.1 L 0.05 0.1 L 0.08 0.5 L -0.08 0.5 Z', top = 'M 0 -0.5 C 0.1 -0.5 0.15 -0.44 0.17 -0.38 C 0.27 -0.36 0.31 -0.24 0.27 -0.16 C 0.33 -0.06 0.29 0.08 0.19 0.12 C 0.14 0.22 0.04 0.23 0 0.2 C -0.04 0.23 -0.14 0.22 -0.19 0.12 C -0.29 0.08 -0.33 -0.06 -0.27 -0.16 C -0.31 -0.24 -0.27 -0.36 -0.17 -0.38 C -0.15 -0.44 -0.1 -0.5 0 -0.5 Z';
+      return <g>{cut(trunk, '#8a5126')}{lit(trunk)}{cut(top, '#2f8f4a')}{lit(top)}{detail && <path d="M -0.12 -0.28 q 0.05 -0.06 0.1 0 M 0.05 -0.16 q 0.05 -0.06 0.1 0 M -0.16 -0.06 q 0.05 -0.06 0.1 0 M 0 0.05 q 0.05 -0.06 0.1 0" fill="none" stroke="#a7f3c0" strokeWidth="0.02" strokeLinecap="round" />}</g>;
+    }
+    if (kind === 'house') {
+      const wall = 'M -0.28 -0.12 H 0.28 V 0.5 H -0.28 Z', roof = 'M 0 -0.5 L 0.35 -0.08 L -0.35 -0.08 Z';
+      return <g>{cut(wall, '#c99a5b')}{lit(wall)}{cut(roof, '#b4402f')}{lit(roof)}{detail && <g strokeWidth="0.018"><rect x="-0.08" y="0.2" width="0.16" height="0.3" rx="0.01" fill="#5a3418" stroke="#e0a26a" /><circle cx="0.045" cy="0.36" r="0.015" fill="#fde68a" /><rect x="-0.22" y="0.0" width="0.13" height="0.13" fill="#fde68a" stroke="#fff7d6" /><rect x="0.09" y="0.0" width="0.13" height="0.13" fill="#fde68a" stroke="#fff7d6" /></g>}</g>;
+    }
+    if (kind === 'duck') {
+      const beak = 'M -0.34 -0.29 Q -0.45 -0.27 -0.5 -0.2 Q -0.42 -0.15 -0.33 -0.16 Z', body = 'M -0.16 -0.44 C -0.02 -0.44 0.06 -0.33 0.05 -0.2 C 0.04 -0.12 0 -0.08 0.05 -0.05 C 0.16 -0.02 0.26 -0.06 0.38 -0.2 C 0.44 0.1 0.36 0.48 0.04 0.48 C -0.2 0.48 -0.33 0.32 -0.28 0.12 C -0.26 0.04 -0.24 0 -0.27 -0.05 C -0.36 -0.12 -0.38 -0.26 -0.34 -0.33 C -0.3 -0.41 -0.23 -0.44 -0.16 -0.44 Z';
+      return <g>{cut(beak, '#ea7317')}{cut(body, '#eebc1d')}{lit(body)}{detail && <g><path d="M 0.0 0.14 Q 0.14 0.06 0.28 0.1 Q 0.24 0.34 0.06 0.32 Q -0.04 0.28 0 0.14 Z" fill="#c98d0c" stroke="#fde68a" strokeWidth="0.018" /><circle cx="-0.2" cy="-0.29" r="0.035" fill="#0f172a" /><circle cx="-0.21" cy="-0.3" r="0.011" fill="#fff" /></g>}</g>;
+    }
+    const earL = 'M -0.03 -0.2 C -0.05 -0.3 -0.05 -0.5 -0.1 -0.5 C -0.16 -0.5 -0.14 -0.3 -0.1 -0.18 Z', earR = 'M 0.03 -0.2 C 0.05 -0.3 0.05 -0.5 0.1 -0.5 C 0.16 -0.5 0.14 -0.3 0.1 -0.18 Z';
+    const bunny = 'M 0 -0.25 C 0.1 -0.25 0.16 -0.18 0.16 -0.1 C 0.16 -0.03 0.12 0.01 0.1 0.03 C 0.18 0.1 0.23 0.22 0.22 0.36 C 0.22 0.46 0.17 0.5 0.1 0.5 H -0.1 C -0.17 0.5 -0.22 0.46 -0.22 0.36 C -0.23 0.22 -0.18 0.1 -0.1 0.03 C -0.12 0.01 -0.16 -0.03 -0.16 -0.1 C -0.16 -0.18 -0.1 -0.25 0 -0.25 Z';
+    return <g>{cut(earL, '#b98d66')}{cut(earR, '#b98d66')}{cut(bunny, '#b98d66')}{lit(bunny)}{detail && <g>
+      <path d="M -0.07 -0.24 L -0.1 -0.44 M 0.07 -0.24 L 0.1 -0.44" stroke="#f3a6b4" strokeWidth="0.035" strokeLinecap="round" /><ellipse cy="0.28" rx="0.11" ry="0.17" fill="#f0dcc4" />
+      <circle cx="-0.065" cy="-0.12" r="0.024" fill="#0f172a" /><circle cx="0.065" cy="-0.12" r="0.024" fill="#0f172a" /><path d="M -0.022 -0.07 H 0.022 L 0 -0.045 Z" fill="#f3a6b4" />
+      <path d="M -0.1 0.47 q 0.03 -0.06 0.08 0 M 0.02 0.47 q 0.03 -0.06 0.08 0" fill="none" stroke="#f0dcc4" strokeWidth="0.02" strokeLinecap="round" />
+    </g>}</g>;
   };
-  const colourOf = { bunny: '#e2e8f0', tree: '#22c55e', house: '#f59e0b', duck: '#facc15' };
 
   const lane = (l, i) => {
     const t = top(i), fy = floorY(i), ly = lampY(i);
@@ -206,16 +197,16 @@ function Display({ params, lumina }) {
           <clipPath id={`wall-${i}`}><rect x={WALL_X} y={t + 10} width={WALL_R - WALL_X} height={fy - t - 10} /></clipPath>
         </defs>
         {/* floor and track */}
-        <rect x="16" y={fy} width={WALL_R - 16} height="6" rx="3" fill="#334155" />
+        <rect x="16" y={fy - 1} width={WALL_R - 16} height="9" rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.4" />
         {Array.from({ length: LAST + 1 }, (_, k) => (
-          <circle key={k} id={`stop-${i}-${k}`} cx={stopX(k)} cy={fy + 3} r="6" fill="#475569" stroke="#94a3b8" strokeWidth="1.5" pointerEvents="none" />
+          <circle key={k} id={`stop-${i}-${k}`} cx={stopX(k)} cy={fy + 3} r="6" fill="#1e293b" stroke="#cbd5e1" strokeWidth="1.6" pointerEvents="none" />
         ))}
         {/* On the match problem, a ring keeps the mover's start in view: the said answer is the way from there. */}
         {said === 'match' && l.moves === 'object' && (
           <circle cx={stopX(l.obj)} cy={fy + 3} r="11" fill="none" stroke="#facc15" strokeWidth="2" strokeDasharray="4 3" pointerEvents="none" />
         )}
         {/* the wall, face-on */}
-        <rect x={WALL_X} y={t + 10} width={WALL_R - WALL_X} height={fy - t - 10} rx="4" fill={on ? '#fef3c7' : '#44403c'} stroke="#78716c" strokeWidth="2" />
+        <rect x={WALL_X} y={t + 10} width={WALL_R - WALL_X} height={fy - t - 10} rx="4" fill={on ? '#fdeec0' : '#33415c'} stroke={on ? '#fff7d6' : '#8fb4e8'} strokeWidth="2" />{!on && <path d={`M ${WALL_X + 2} ${t + 66} H ${WALL_R - 2} M ${WALL_X + 2} ${t + 122} H ${WALL_R - 2} M ${WALL_X + 2} ${t + 178} H ${WALL_R - 2}`} stroke="#8fb4e8" strokeOpacity="0.14" strokeWidth="2" />}
         <text x={wallMid} y={fy + 24} textAnchor="middle" fontSize="15" fill="#cbd5e1">wall</text>
         {/* the beam */}
         {on && <path d={`M ${lx + 6} ${ly} L ${WALL_X} ${t + 10} L ${WALL_X} ${fy} Z`} fill="#fde68a" opacity="0.13" pointerEvents="none" />}
@@ -233,9 +224,9 @@ function Display({ params, lumina }) {
         <g id={`obj-${i}`} onPointerDown={canObj ? e => grab(i, 'obj', e) : undefined} onPointerUp={canObj ? drop : undefined}
           onPointerCancel={() => setDrag(null)} style={{ cursor: canObj ? 'grab' : 'default', touchAction: 'none' }}>
           <rect x={ox - 30} y={ly - Math.max(l.h / 2, 22) - 6} width="60" height={fy - ly + Math.max(l.h / 2, 22) + 6} fill="transparent" />
-          <line x1={ox} y1={ly + l.h / 2 - 2} x2={ox} y2={fy} stroke="#a16207" strokeWidth="4" />
-          {l.moves === 'none' && <rect x={ox - 14} y={fy - 6} width="28" height="8" rx="2" fill="#475569" />}
-          <g transform={`translate(${ox}, ${ly}) scale(${l.h})`}>{shape(l.kind, colourOf[l.kind], true)}</g>
+          <line x1={ox} y1={ly + l.h / 2 - 2} x2={ox} y2={fy} stroke="#b9793a" strokeWidth="5" strokeLinecap="round" /><line x1={ox - 1} y1={ly + l.h / 2 - 2} x2={ox - 1} y2={fy} stroke="#f2c28a" strokeWidth="1.4" />
+          {l.moves === 'none' && <rect x={ox - 14} y={fy - 6} width="28" height="8" rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />}
+          <g transform={`translate(${ox}, ${ly}) scale(${l.h})`}>{shape(l.kind, '#fff', true)}</g>
           {canObj && <path d={`M ${ox - 22} ${fy - 16} l -7 5 l 7 5 M ${ox + 22} ${fy - 16} l 7 5 l -7 5`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />}
         </g>
         <text x={ox} y={fy + 24} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">{KINDS[l.kind].name}</text>
@@ -243,11 +234,11 @@ function Display({ params, lumina }) {
         <g id={`lamp-${i}`} onPointerDown={canLamp ? e => grab(i, 'lamp', e) : undefined} onPointerUp={canLamp ? drop : undefined}
           onPointerCancel={() => setDrag(null)} style={{ cursor: canLamp ? 'grab' : 'default', touchAction: 'none' }}>
           <rect x={lx - 30} y={ly - 24} width="48" height={fy - ly + 28} fill="transparent" />
-          <ellipse cx={lx - 6} cy={fy} rx="20" ry="5" fill="#475569" />
-          <line x1={lx - 6} y1={fy} x2={lx - 6} y2={ly + 10} stroke="#94a3b8" strokeWidth="4" />
-          <path d={`M ${lx - 26} ${ly - 8} L ${lx + 2} ${ly - 18} L ${lx + 2} ${ly + 18} L ${lx - 26} ${ly + 8} Z`} fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          {on && <circle cx={lx + 4} cy={ly} r="16" fill="#fde047" opacity="0.35" />}
-          <circle cx={lx + 4} cy={ly} r="7" fill={on ? '#fef08a' : '#57534e'} />
+          <ellipse cx={lx - 6} cy={fy - 1} rx="20" ry="5" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.2" />
+          <line x1={lx - 6} y1={fy - 3} x2={lx - 6} y2={ly + 10} stroke="#94a3b8" strokeWidth="5" /><line x1={lx - 7} y1={fy - 3} x2={lx - 7} y2={ly + 10} stroke="#f1f5f9" strokeWidth="1.4" />
+          <path d={`M ${lx - 26} ${ly - 8} L ${lx + 2} ${ly - 18} L ${lx + 2} ${ly + 18} L ${lx - 26} ${ly + 8} Z`} fill="#b4402f" /><path d={`M ${lx - 26} ${ly - 8} L ${lx + 2} ${ly - 18} L ${lx + 2} ${ly + 18} L ${lx - 26} ${ly + 8} Z`} fill={Art.fill.shade} stroke="#fca5a5" strokeWidth="1.8" strokeLinejoin="round" />
+          {on && <circle cx={lx + 4} cy={ly} r="30" fill={Art.fill.glow} />}
+          <circle cx={lx + 4} cy={ly} r="7" fill={on ? '#fef9c3' : '#64748b'} stroke={on ? '#fff' : '#cbd5e1'} strokeWidth="1.2" />
           {canLamp && <path d={`M ${lx - 30} ${fy - 16} l -7 5 l 7 5 M ${lx + 18} ${fy - 16} l 7 5 l -7 5`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />}
         </g>
         <text x={lx - 6} y={fy + 24} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">lamp</text>
@@ -265,6 +256,7 @@ function Display({ params, lumina }) {
     <Panel title="Shadow Stage" caption={caption}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {lanes.map(lane)}
         {/* the switch, on the back wall */}

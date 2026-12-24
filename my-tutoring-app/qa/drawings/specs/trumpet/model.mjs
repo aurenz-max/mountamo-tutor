@@ -2,6 +2,7 @@
 import { Model, at, circle, turnY } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { smooth, tube, turned } from '../../kit/shapes.mjs';
+import { coil } from '../../kit/insides.mjs';
 
 export const view = { from: [-1.6, 2.4, 8.6], to: [0.0, 0.1, 0], fov: 25, size: 1000 }, ground = false;
 const brass = { color: '#d9a326', metal: 1, gloss: 0.85 }, steel = { color: '#b9c3ce', metal: 1, gloss: 0.8 }, pearl = paint('#e2e6ec', 0.7);
@@ -26,3 +27,41 @@ export function build() {
   });
   return m;
 }
+
+/** The way the air goes, the pistons in the three valves, and the springs under them. */
+function inside(m) {
+  const Z = 0.13, air = { color: '#8fd3ff', gloss: 0.5 };
+  m.move(at(0, 0, 0, 6), () => {
+    m.part('air', () => {
+      const run = (pts, tag) => m.hose({ pts: smooth(pts, 50), r: 0.032, mat: air, tag });
+      run([[2.2, 0.35, -Z], [1.7, 0.35, -Z], [0, 0.35, -Z], [-0.85, 0.35, -Z], [-1.12, 0.22, -Z], [-1.2, 0, -Z], [-1.12, -0.22, -Z], [-0.85, -0.35, -Z], [-0.12, -0.35, -Z]], 'in');
+      run([[-0.4, 0.35, Z], [0.7, 0.35, Z], [1.08, 0.24, Z], [1.18, 0, Z], [1.08, -0.24, Z], [0.7, -0.35, Z], [0.42, -0.35, Z]], 'back');
+      m.move(at(-0.3, 0.35, Z).multiply(turnY(-5)).multiply(at(0, 0, 0, 90)), () => turned(m, smooth([[0.032, 0], [0.04, 0.5], [0.06, 0.95], [0.12, 1.3], [0.25, 1.55], [0.44, 1.7]], 30), { n: 44, mat: air }));
+    });
+    m.part('pistons', () => { for (let i = 0; i < 3; i++) { const x = 0.42 - i * 0.27; m.move(at(x, 0, 0), () => { m.lathe({ line: [[0.09, -0.36], [0.09, 0.46]], n: 28, mat: steel, over: ['in', 'back'], tag: 'piston' }); for (const y of [-0.24, -0.02, 0.2]) m.ext({ pts: circle(0.042, 16, 0, y), from: 0.088, to: 0.094, mat: paint('#12161f'), over: 'piston' }); m.rod([0, 0.46, 0], [0, 0.76, 0], 0.03, steel, { over: 'piston' }); }); } });
+    m.part('springs', () => { for (let i = 0; i < 3; i++) { const x = 0.42 - i * 0.27; coil(m, [x, -0.6, 0], [x, -0.37, 0], 0.075, 4, 0.016, steel); } });
+  });
+}
+
+export const views = {
+  topics: ['trumpet', 'trumpets'],
+  whole: { says: 'A trumpet makes music when you blow into it.' },
+  parts: {
+    says: 'Blow in at the small end. The sound comes out of the bell.',
+    shows: [
+      { name: 'Mouthpiece', hue: 'pink', of: ['mouthpiece'], tells: 'It is where you buzz your lips.', at: [2.09, 0.57, -0.12] },
+      { name: 'Valves', hue: 'purple', of: ['valves'], tells: 'They change the note when you push.', at: [-0.11, -0.44, 0.23] },
+      { name: 'Pipe', hue: 'blue', of: ['pipe', (s) => s.tag === 'back'], tells: 'It carries the air round and round.', at: [0.94, 0.44, 0.04] },
+      { name: 'Bell', hue: 'amber', of: ['bell'], tells: 'It sends the sound out loud.', at: [-1.89, 0.15, -0.01] },
+    ],
+  },
+  inside: {
+    says: 'Your lips shake the air in the pipe. Pushing a valve sends the air a longer way, and the note goes lower.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Air', hue: 'cyan', of: ['air'], tells: 'It shakes all the way through the pipe.', at: [-1.88, 0.08, -0.27] },
+      { name: 'Pistons', hue: 'purple', of: ['pistons'], tells: 'They open and close the way for air.', at: [-0.11, -0.27, 0.12] },
+      { name: 'Springs', hue: 'amber', of: ['springs'], tells: 'They push the pistons back up.', at: [-0.05, -0.52, -0.04] },
+    ],
+  },
+};

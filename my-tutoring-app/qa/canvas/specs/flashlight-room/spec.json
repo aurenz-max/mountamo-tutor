@@ -13,7 +13,8 @@
     "Judge heal 11-22: from problem 3 the beam start is 140px and fades out along its axis (was a 58px hard-ended cone), so it reads as light going on in that direction, not light that stops.",
     "Judge heal 11-22: problem 2 draws the whole beam faint (showBeam faint), a bridge between the full beam of problem 1 and the fading start of problems 3-5.",
     "Judge heal 11-22 (round 3): problems 3-5 draw the whole beam faint, like problem 2; the fading start read as light that stops short of every toy and left problems 3 and 5 unsolvable in blind play. The stretch in 3-5 is the white ball, the box and the glow lamp.",
-    "Judge heal 11-22 (round 3): the beam is masked by the box's shadow, so the light visibly stops at the box face and the toy behind it stays dark."
+    "Judge heal 11-22 (round 3): the beam is masked by the box's shadow, so the light visibly stops at the box face and the toy behind it stays dark.",
+    "2026-12-24, new look: the toys are the library's drawings on wooden shelves in a drawn room; the flashlight, ceiling light, glow lamp and box are drawn as real ones. Only the drawing changed."
   ],
   "problems": [
     {

@@ -28,3 +28,37 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 9, frames: 9, build: (t) => build(t * 9) };
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** Electricity goes up the pole to coils of wire. They become magnets that pull the rotor round, and the blades are on its shaft. */
+function inside(m) {
+  m.move(at(0, C, 0), () => {
+    m.part('coils', () => { for (let i = 0; i < 6; i++) m.move(at(0, 0, 0, i * 60 + 30), () => { m.box({ x: [0.17, 0.32], y: [-0.12, 0.12], z: [-0.72, -0.24], bevel: 0.03, r: 0.04, mat: M.chrome }); for (const z of [-0.6, -0.48, -0.36]) m.box({ x: [0.155, 0.335], y: [-0.135, 0.135], z: [z, z + 0.05], bevel: 0.01, r: 0.04, mat: M.steel }); }); });
+    m.rod([0, 0, -0.78], [0, 0, -0.18], 0.13, M.worn, { n: 28, bevel: 0.02 }); m.solids.at(-1).part = 'shaft'; m.rod([0, 0, -0.18], [0, 0, 0.4], 0.05, M.chrome, { n: 18 }); m.solids.at(-1).part = 'shaft';
+  });
+  m.part('wires', () => { for (const x of [-0.035, 0.035]) m.hose({ pts: [[x * 4, 0.2, 0.45], [x * 2, 0.24, 0.1], [x, 0.4, -0.12], [x, 1.2, -0.12], [x, C - 0.42, -0.14], [x, C - 0.28, -0.4]], r: 0.014, mat: M.steel }); m.hose({ pts: [[0.2, 0.08, -0.6], [0.7, 0.05, -1.05], [1.15, 0.04, -0.95], [1.45, 0.04, -0.5]], r: 0.022, mat: M.steel }); });
+}
+const buttons = (s) => s.part === 'base' && s.over === 'base' && s.tag !== 'pole';
+export const views = {
+  whole: { says: 'A fan blows air to keep you cool.' },
+  parts: {
+    says: 'The blades spin and push the air. The guard keeps your fingers safe.',
+    plain: (s) => s.tag === 'pole',
+    shows: [
+      { name: 'Blades', hue: 'orange', of: ['blades'], at: [-0.42, C + 0.8, 0.12], tells: 'They spin and push the air.' },
+      { name: 'Guard', hue: 'cyan', of: ['guard'], at: [0.88, C + 0.88, 0.08], tells: 'It keeps your fingers safe.' },
+      { name: 'Buttons', hue: 'pink', of: [buttons], at: [0.3, 0.24, 0.68], tells: 'They turn it on and off.' },
+      { name: 'Base', hue: 'blue', of: ['base'], at: [-0.7, 0.16, 0.3], tells: 'It stops the fan falling over.' },
+    ],
+  },
+  inside: {
+    says: 'Electricity goes up the wires to the motor. The motor spins the shaft, and the blades spin with it.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Motor', hue: 'purple', of: ['coils'], at: [0.24, C + 0.13, -0.24], put: [88, 14], tells: 'It turns when electricity comes in.' },
+      { name: 'Shaft', hue: 'amber', of: ['shaft'], at: [0, C, 0.38], put: [10, 14], tells: 'It spins the blades.' },
+      { name: 'Wires', hue: 'cyan', of: ['wires'], at: [0.0, 1.1, -0.1], tells: 'They carry the electricity.' },
+      { name: 'Buttons', hue: 'pink', of: [buttons], at: [0.3, 0.24, 0.68], tells: 'They turn it on and off.' },
+    ],
+  },
+};

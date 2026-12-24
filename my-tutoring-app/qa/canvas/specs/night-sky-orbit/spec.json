@@ -13,7 +13,8 @@
     "Labels of patterns in the top half moved above their stars: Earth at 12 o'clock covered the Lion label in problem 1.",
     "canvas-eval 11-15: the picture sits on one svg with a #0f172a stage rect instead of a #0b1226 div wrapper (house look).",
     "Eval judge heal: Earth's night half is indigo with two small stars instead of near-stage black, so the night side can be seen.",
-    "Eval judge heal: problem 3 was a day-sky task (a double inversion for age 6); it is now a night task that starts with the Hunter behind the Sun, so the miss is leaving Earth on the far side."
+    "Eval judge heal: problem 3 was a day-sky task (a double inversion for age 6); it is now a night task that starts with the Hunter behind the Sun, so the miss is leaving Earth on the far side.",
+    "2026-12-24, new look: Earth is a ball with land, clouds and a night half, the Sun glows and the star patterns shine in a deep sky. Only the drawing changed."
   ],
   "problems": [
     {

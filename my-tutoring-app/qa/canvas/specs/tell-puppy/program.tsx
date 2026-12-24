@@ -39,7 +39,7 @@ function Display({ params, lumina }) {
 
   const thing = (k, s) => THINGS[k].ball
     ? <g transform={`scale(${s})`}><circle r="40" fill={THINGS[k].ball} stroke="#0f172a" strokeWidth="4" /><circle r="38" fill={Art.fill.sheen} /><path d="M -38 -6 Q 0 18 38 -6" fill="none" stroke="#fff" strokeWidth="6" /></g>
-    : <text textAnchor="middle" dominantBaseline="central" fontSize={84 * s}>{THINGS[k].pic}</text>;
+    : <Drawn textAnchor="middle" dominantBaseline="central" fontSize={92 * s} style={k === 'red-car' ? { filter: 'hue-rotate(150deg) saturate(1.3)' } : undefined}>{THINGS[k].pic}</Drawn>;
   return (
     <Panel title="Over the Fence" caption="Say what you see, or tap its picture.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>

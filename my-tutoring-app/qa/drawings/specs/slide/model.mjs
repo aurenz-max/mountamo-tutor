@@ -20,3 +20,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['playground slide', 'a slide', 'slides work'],
+  whole: { says: 'Climb up, sit down and slide!' },
+  parts: {
+    says: 'Climb the steps and hold the rails. The slide is smooth, so you go fast.',
+    shows: [
+      { name: 'Steps', hue: 'amber', of: [(s) => s.tag === 'step'], tells: 'They take you up to the top.', at: [-1.17, 0.44, 0.17] },
+      { name: 'Rails', hue: 'cyan', of: ['steps'], tells: 'They are for holding on.', at: [-0.69, 1.82, -0.14] },
+      { name: 'Slide', hue: 'pink', of: ['slide'], tells: 'It is smooth, so you go fast.', at: [1.22, 0.34, 0.01] },
+      { name: 'Posts', hue: 'purple', of: ['posts'], tells: 'They hold the slide up.', at: [-0.39, 0.22, 0.35] },
+    ],
+  },
+};

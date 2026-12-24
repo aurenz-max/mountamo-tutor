@@ -1,0 +1,26 @@
+{
+ "id": "red-circle",
+ "words": [
+  "red circle",
+  "circle",
+  "red",
+  "dot"
+ ],
+ "emoji": [
+  "🔴"
+ ],
+ "kind": "shape",
+ "subject": "a red circle",
+ "about": "A round shape with no corners, colored red.",
+ "shows": [
+  "shapes",
+  "colors",
+  "circle",
+  "red"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it is a shape with no corners",
+  "stand_in": "🔴"
+ }
+}

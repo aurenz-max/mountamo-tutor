@@ -52,10 +52,10 @@ function Display({ params, lumina }) {
           <Art.Shadow x={615} y={FLOOR + 4} w={110} />
           <path d={`M 590 ${FLOOR} Q 600 240 586 40 L 624 36 Q 632 240 640 ${FLOOR} Z`} fill="#92400e" /><path d={`M 590 ${FLOOR} Q 600 240 586 40 L 624 36 Q 632 240 640 ${FLOOR} Z`} fill={Art.fill.cylinder} />
           <path d={`M 600 ${nestY + 8} Q 560 ${nestY + 2} 520 ${nestY + 10}`} stroke="#92400e" strokeWidth="12" fill="none" strokeLinecap="round" />
-          <circle cx="640" cy="40" r="60" fill="#4d9a3a" /><circle cx="640" cy="40" r="60" fill={Art.fill.sheen} /><circle cx="590" cy="20" r="40" fill="#63b04f" /><circle cx="590" cy="20" r="40" fill={Art.fill.sheen} />
+          <Art.Bush x={622} y={104} s={1.75} />
           <path d={`M 504 ${nestY + 4} Q 530 ${nestY + 26} 560 ${nestY + 4} Z`} fill="#a16207" stroke="#ffc46e" strokeWidth="3" />
           <path d={`M 190 ${nestY} H 520`} stroke="#1e293b" strokeOpacity="0.25" strokeWidth="3" strokeDasharray="8 8" />
-          <text x="520" y={FLOOR + 32} fontSize="34">🐣</text>
+          <Drawn lift x="520" y={FLOOR + 32} fontSize="38">🐣</Drawn>
           <Buddy kind="bear" x={556} y={FLOOR + 2} size={0.5} mood="sad" />
           <Art.Shadow x={95} y={FLOOR + 4} w={170} /><rect x="20" y="230" width="150" height={FLOOR - 230} rx="10" fill="#1e293b" stroke="#475569" strokeWidth="2" opacity="0.92" /><rect x="20" y="230" width="150" height={FLOOR - 230} rx="10" fill={Art.fill.shade} />
         </g>

@@ -15,3 +15,16 @@ export function build() {
   m.part('bow', () => { const o = { over: ['stick', 'sweet'] }, rib = paint('#c4141e', 0.4), y = -0.2; for (const s of [-1, 1]) { tube(m, smooth([[0, y, 0.09], [s * 0.26, y + 0.18, 0.12], [s * 0.42, y + 0.06, 0.12], [s * 0.26, y - 0.1, 0.12], [0, y, 0.1]], 22), 0.055, rib, { n: 12, ...o, tag: 'loop' }); tube(m, smooth([[0, y, 0.1], [s * 0.12, y - 0.24, 0.12], [s * 0.26, y - 0.42, 0.1]], 12), (u) => 0.05 + 0.02 * u, rib, { n: 12, ...o, tag: 'loop' }); } oval(m, [0, y, 0.13], [0.1, 0.09, 0.07], rib, { n: 20, rows: 12, over: ['stick', 'sweet', 'loop'] }); });
   return m;
 }
+
+export const views = {
+  topics: ['lollipop', 'lollipops'],
+  whole: { says: 'A lollipop is candy on a stick.' },
+  parts: {
+    says: 'Hold the stick and lick the candy.',
+    shows: [
+      { name: 'Candy', hue: 'pink', of: ['sweet'], tells: 'It is hard sugar that melts slowly.', at: [-0.04, 1.05, 0.11] },
+      { name: 'Bow', hue: 'amber', of: ['bow'], tells: 'It is only there to look nice.', at: [0.02, -0.24, 0.11] },
+      { name: 'Stick', hue: 'cyan', of: ['stick'], tells: 'It keeps your hands clean.', at: [-0.02, -1.67, 0.12] },
+    ],
+  },
+};

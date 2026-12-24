@@ -120,12 +120,12 @@ function Display({ params, lumina }) {
   const bench = (x, y, w) => (
     <g>
       <ellipse cx={x + w / 2} cy={y + 18} rx={w / 2} ry="6" fill="url(#rs-drop)" />
-      {block(x, y, w, 12, '#78350f')}
+      {block(x, y, w, 12, Art.fill.wood)}<line x1={x} y1={y} x2={x + w} y2={y} stroke="#e0a26a" strokeWidth="1.6" />
     </g>
   );
   const strip = (mat, d, wet) => (
     <g>
-      <path d={d} fill={fillOf(mat)} stroke="#0b0f19" strokeOpacity="0.6" strokeWidth="1.2" />
+      <path d={d} fill={fillOf(mat)} stroke="#fff" strokeOpacity="0.7" strokeWidth="1.2" />
       {wet && <path d={d} fill="#1e3a8a" opacity="0.35" />}
     </g>
   );
@@ -136,20 +136,17 @@ function Display({ params, lumina }) {
     return (
       <g>
         {/* rain cloud on an arm */}
-        <rect x={b.x + 18} y={top + 18} width="6" height="150" fill="#64748b" />
-        <rect x={b.x + 18} y={top + 18} width={b.w / 2 - 18} height="6" fill="#64748b" />
+        <rect x={b.x + 18} y={top + 18} width="7" height="156" rx="2" fill="#64748b" stroke="#dbeafe" strokeWidth="1.2" />
+        <rect x={b.x + 18} y={top + 18} width={b.w / 2 - 18} height="7" rx="2" fill="#64748b" stroke="#dbeafe" strokeWidth="1.2" />
         <g transform={'translate(' + cx + ' ' + (top + 34) + ')'}>
-          <ellipse cx="-14" cy="4" rx="20" ry="14" fill="#cbd5e1" />
-          <ellipse cx="12" cy="0" rx="24" ry="18" fill="#e2e8f0" />
-          <ellipse cx="0" cy="10" rx="32" ry="10" fill="#cbd5e1" />
-          <ellipse cx="6" cy="-6" rx="10" ry="6" fill="#ffffff" opacity="0.6" />
+          <path d="M -34 16 a 13 13 0 0 1 2 -24 a 20 20 0 0 1 36 -10 a 16 16 0 0 1 27 14 a 11 11 0 0 1 2 20 Z" fill="#8fb0dc" /><path d="M -34 16 a 13 13 0 0 1 2 -24 a 20 20 0 0 1 36 -10 a 16 16 0 0 1 27 14 a 11 11 0 0 1 2 20 Z" fill={Art.fill.shade} stroke="#e8f2ff" strokeWidth="1.8" strokeLinejoin="round" />
         </g>
         {mat && [-18, -4, 10, 22].map((dx, i) => (
           <path key={i} className={'rsDrop rsDrop' + (i % 3)} d={'M ' + (cx + dx) + ' ' + (top + 54) + ' q -4 8 0 10 q 4 -2 0 -10 z'} fill="#38bdf8" />
         ))}
         {/* the glass cup */}
-        <path d={'M ' + (cx - 38) + ' ' + cupTop + ' L ' + (cx - 32) + ' ' + (cupTop + 76) + ' L ' + (cx + 32) + ' ' + (cupTop + 76) + ' L ' + (cx + 38) + ' ' + cupTop + ' Z'} fill="#e0f2fe" opacity="0.14" stroke="#7dd3fc" strokeWidth="2.5" />
-        {res === 'through' && <path d={'M ' + (cx - 35) + ' ' + (cupTop + 40) + ' L ' + (cx - 32) + ' ' + (cupTop + 74) + ' L ' + (cx + 32) + ' ' + (cupTop + 74) + ' L ' + (cx + 35) + ' ' + (cupTop + 40) + ' Z'} fill="#38bdf8" opacity="0.75" />}
+        <path d={'M ' + (cx - 38) + ' ' + cupTop + ' L ' + (cx - 32) + ' ' + (cupTop + 76) + ' L ' + (cx + 32) + ' ' + (cupTop + 76) + ' L ' + (cx + 38) + ' ' + cupTop + ' Z'} fill="#bae6fd" fillOpacity="0.1" stroke="#dbeafe" strokeWidth="2.6" strokeLinejoin="round" />
+        {res === 'through' && <path d={'M ' + (cx - 35) + ' ' + (cupTop + 40) + ' L ' + (cx - 32) + ' ' + (cupTop + 74) + ' L ' + (cx + 32) + ' ' + (cupTop + 74) + ' L ' + (cx + 35) + ' ' + (cupTop + 40) + ' Z'} fill={Art.fill.water} opacity="0.75" stroke="#bae6fd" strokeWidth="1.2" />}
         <line x1={cx - 28} y1={cupTop + 10} x2={cx - 24} y2={cupTop + 66} stroke="#ffffff" strokeWidth="3" opacity="0.5" />
         {/* the square stretched over the cup's mouth */}
         {!mat && <rect id={'spot-' + s} x={cx - 46} y={cupTop - 8} width="92" height="12" rx="3" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 5" />}
@@ -182,11 +179,11 @@ function Display({ params, lumina }) {
     return (
       <g>
         {/* the clamp on its post */}
-        {block(b.x + 24, y - 22, 34, 58, '#475569')}
+        {block(b.x + 24, y - 22, 34, 58, '#64748b')}<rect x={b.x + 24} y={y - 22} width="34" height="58" fill={Art.fill.metal} opacity="0.35" stroke="#dbeafe" strokeWidth="1.4" />
         <rect x={b.x + 30} y={y - 2} width="28" height="10" fill="#1e293b" />
         <rect x={b.x + 36} y={y - 40} width="8" height="20" fill="#94a3b8" />
         <rect x={b.x + 28} y={y - 46} width="24" height="8" rx="3" fill="#cbd5e1" />
-        <rect x={b.x + 34} y={y + 36} width="12" height="40" fill="#475569" />
+        <rect x={b.x + 34} y={y + 36} width="12" height="40" fill="#64748b" stroke="#cbd5e1" strokeWidth="1.2" />
         {!mat && <rect id={'spot-' + s} x={x0} y={y - 4} width={x1 - x0} height="12" rx="3" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 5" />}
         {res === 'stiff' && strip(mat, 'M ' + x0 + ' ' + (y - 5) + ' L ' + x1 + ' ' + (y - 5) + ' L ' + x1 + ' ' + (y + 7) + ' L ' + x0 + ' ' + (y + 7) + ' Z', false)}
         {res === 'bends' && strip(mat, 'M ' + x0 + ' ' + (y - 5) + ' Q ' + (x0 + 70) + ' ' + (y - 4) + ' ' + (x1 - 8) + ' ' + (y + 58) + ' L ' + (x1 - 20) + ' ' + (y + 62) + ' Q ' + (x0 + 62) + ' ' + (y + 8) + ' ' + x0 + ' ' + (y + 7) + ' Z', false)}
@@ -208,17 +205,18 @@ function Display({ params, lumina }) {
     const weight = (wx, wy) => (
       <g transform={'translate(' + wx + ' ' + wy + ')'}>
         <ellipse cx="0" cy="2" rx="26" ry="4" fill="url(#rs-drop)" />
-        <path d="M -22 0 L -16 -30 L 16 -30 L 22 0 Z" fill="#334155" />
-        <path d="M -22 0 L -16 -30 L 16 -30 L 22 0 Z" fill="url(#rs-shade)" />
-        <path d="M -8 -30 Q 0 -46 8 -30" fill="none" stroke="#475569" strokeWidth="6" />
+        <path d="M -8 -30 Q 0 -46 8 -30" fill="none" stroke="#cbd5e1" strokeWidth="7" /><path d="M -8 -30 Q 0 -46 8 -30" fill="none" stroke="#475569" strokeWidth="4" />
+        <path d="M -22 0 L -16 -30 L 16 -30 L 22 0 Z" fill="#41526e" />
+        <path d="M -22 0 L -16 -30 L 16 -30 L 22 0 Z" fill="url(#rs-shade)" stroke="#cbd5e1" strokeWidth="1.6" strokeLinejoin="round" />
         <rect x="-14" y="-24" width="4" height="20" fill="#ffffff" opacity="0.25" />
       </g>
     );
     return (
       <g>
         {/* two stands, a gap between */}
-        {block(L - 14, deckY + 2, 34, 66, '#64748b')}
-        {block(Rr - 20, deckY + 2, 34, 66, '#64748b')}
+        {block(L - 14, deckY + 2, 34, 66, Art.fill.wood)}
+        {block(Rr - 20, deckY + 2, 34, 66, Art.fill.wood)}
+        <path d={'M ' + (L - 14) + ' ' + (deckY + 2) + ' h 34 v 66 h -34 Z M ' + (Rr - 20) + ' ' + (deckY + 2) + ' h 34 v 66 h -34 Z'} fill="none" stroke="#e0a26a" strokeWidth="1.6" />
         {!mat && <rect id={'spot-' + s} x={L} y={deckY - 10} width={Rr - L} height="12" rx="3" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 5" />}
         {!mat && (
           <g>
@@ -254,7 +252,7 @@ function Display({ params, lumina }) {
     const rig = s === 'drip' ? dripRig : s === 'bend' ? bendRig : loadRig;
     return (
       <g key={s} opacity={canTest || sample[s] ? 1 : 0.45}>
-        <rect id={'station-' + s} x={b.x} y={b.y} width={b.w} height={b.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect id={'station-' + s} x={b.x} y={b.y} width={b.w} height={b.h} rx="14" fill="#22365e" stroke="#8fb4e8" strokeOpacity="0.75" strokeWidth="2" />
         {rig(s, b)}
         {bench(b.x + 10, b.y + b.h - 22, b.w - 28)}
       </g>
@@ -274,10 +272,10 @@ function Display({ params, lumina }) {
     if (k === 'shelf') return (
       <g>
         {/* a wall with two brackets screwed to it */}
-        <rect x={cx - 80} y={b.y + 12} width="160" height={b.h - 40} rx="4" fill="#475569" />
-        {[0, 1, 2, 3, 4].map(r => <line key={r} x1={cx - 80} y1={b.y + 30 + r * 20} x2={cx + 80} y2={b.y + 30 + r * 20} stroke="#334155" strokeWidth="2" />)}
-        <path d={'M ' + (cx - 56) + ' ' + (cy + 2) + ' h 8 v 34 h -8 z M ' + (cx - 48) + ' ' + (cy + 2) + ' h 26 l -26 26 z'} fill="#94a3b8" />
-        <path d={'M ' + (cx + 48) + ' ' + (cy + 2) + ' h 8 v 34 h -8 z M ' + (cx + 48) + ' ' + (cy + 2) + ' h -26 l 26 26 z'} fill="#94a3b8" />
+        <rect x={cx - 80} y={b.y + 12} width="160" height={b.h - 40} rx="4" fill="#6d3f46" stroke="#e3a4a0" strokeWidth="1.4" />
+        {[0, 1, 2, 3, 4].map(r => <path key={r} d={'M ' + (cx - 80) + ' ' + (b.y + 30 + r * 20) + ' h 160 M ' + (cx - 60 + (r % 2) * 20) + ' ' + (b.y + 30 + r * 20) + ' v -18 m 40 18 v -18 m 40 18 v -18' + (r % 2 ? '' : ' m 40 18 v -18')} fill="none" stroke="#3f2329" strokeWidth="2" />)}
+        <path d={'M ' + (cx - 56) + ' ' + (cy + 2) + ' h 8 v 34 h -8 z M ' + (cx - 48) + ' ' + (cy + 2) + ' h 26 l -26 26 z'} fill="#94a3b8" stroke="#f1f5f9" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d={'M ' + (cx + 48) + ' ' + (cy + 2) + ' h 8 v 34 h -8 z M ' + (cx + 48) + ' ' + (cy + 2) + ' h -26 l 26 26 z'} fill="#94a3b8" stroke="#f1f5f9" strokeWidth="1.2" strokeLinejoin="round" />
       </g>
     );
     if (k === 'strap') return (
@@ -290,8 +288,8 @@ function Display({ params, lumina }) {
     );
     if (k === 'boat') return (
       <g>
-        <line x1={cx} y1={cy + 4} x2={cx} y2={b.y + 18} stroke="#e2e8f0" strokeWidth="4" />
-        <path d={'M ' + (cx + 2) + ' ' + (b.y + 20) + ' L ' + (cx + 38) + ' ' + (cy - 6) + ' L ' + (cx + 2) + ' ' + (cy - 6) + ' Z'} fill="#f8fafc" opacity="0.85" />
+        <line x1={cx} y1={cy + 4} x2={cx} y2={b.y + 18} stroke="#e0a26a" strokeWidth="5" strokeLinecap="round" />
+        <path d={'M ' + (cx + 2) + ' ' + (b.y + 20) + ' L ' + (cx + 38) + ' ' + (cy - 6) + ' L ' + (cx + 2) + ' ' + (cy - 6) + ' Z'} fill="#dbe7f7" /><path d={'M ' + (cx + 2) + ' ' + (b.y + 20) + ' L ' + (cx + 38) + ' ' + (cy - 6) + ' L ' + (cx + 2) + ' ' + (cy - 6) + ' Z'} fill={Art.fill.shade} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
       </g>
     );
     return null;
@@ -300,11 +298,11 @@ function Display({ params, lumina }) {
     const b = itemBox(i), mat = made[k], d = itemShape(k, b);
     return (
       <g key={k}>
-        <rect id={'item-' + k} x={b.x} y={b.y} width={b.w} height={b.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect id={'item-' + k} x={b.x} y={b.y} width={b.w} height={b.h} rx="14" fill="#22365e" stroke="#8fb4e8" strokeOpacity="0.75" strokeWidth="2" />
         {itemExtras(k, b)}
         <ellipse cx={b.x + b.w / 2} cy={b.y + b.h - 18} rx="62" ry="5" fill="url(#rs-drop)" />
         {mat
-          ? <g><path d={d} fill={fillOf(mat)} stroke="#0b0f19" strokeOpacity="0.7" strokeWidth="1.5" /><path d={d} fill="url(#rs-shade)" /></g>
+          ? <g><path d={d} fill={fillOf(mat)} /><path d={d} fill="url(#rs-shade)" stroke="#fff" strokeOpacity="0.75" strokeWidth="1.6" strokeLinejoin="round" /></g>
           : <path d={d} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="6 5" />}
       </g>
     );
@@ -366,20 +364,21 @@ function Display({ params, lumina }) {
           </radialGradient>
           <style>{'.rsDrop{animation:rsFall 1.2s linear infinite}.rsDrop1{animation-delay:.4s}.rsDrop2{animation-delay:.8s}@keyframes rsFall{0%{transform:translateY(0);opacity:1}80%{opacity:1}100%{transform:translateY(22px);opacity:0}}'}</style>
         </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {testsLeft !== null && (
           <g>
             {Array.from({ length: testLimit }, (_, i) => (
               <g key={i} id={'test-token-' + (i + 1)} transform={'translate(' + (W / 2 - (testLimit - 1) * 22 + i * 44) + ' 22)'}>
                 <circle r="15" fill={i < testsLeft ? '#fbbf24' : 'none'} stroke={i < testsLeft ? '#fde68a' : '#475569'} strokeWidth="2" strokeDasharray={i < testsLeft ? undefined : '4 4'} />
-                {i < testsLeft && <text y="1" textAnchor="middle" dominantBaseline="middle" fontSize="16">🔍</text>}
+                {i < testsLeft && <Drawn x="0" y="1" textAnchor="middle" dominantBaseline="middle" fontSize="20">🔍</Drawn>}
               </g>
             ))}
           </g>
         )}
         {stations.map(station)}
         {items.map(item)}
-        <rect x="20" y={TY} width={W - 40} height={H - TY - 8} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect x="20" y={TY} width={W - 40} height={H - TY - 8} rx="14" fill="#2b4475" stroke="#8fb4e8" strokeWidth="2" />
         {tray.map(tile)}
       </svg>
     </Panel>

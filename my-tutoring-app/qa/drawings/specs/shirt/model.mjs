@@ -17,3 +17,17 @@ export function build() {
   m.part('hem', () => tube(m, Array.from({ length: 25 }, (_, i) => { const x = (i / 12 - 1) * wide(-1.45); return [x, -1.44, puff(x, -1.45)]; }), 0.022, blue, { n: 8, over: 'body' }));
   return m;
 }
+
+export const views = {
+  topics: ['t-shirt', 't-shirts', 'tee shirt', 'a shirt', 'shirts'],
+  whole: { says: 'A shirt keeps your top half warm.' },
+  parts: {
+    says: 'Your head goes through the collar. Your arms go through the sleeves.',
+    shows: [
+      { name: 'Collar', hue: 'pink', of: ['collar'], tells: 'It goes round your neck.', at: [0.02, 1.08, 0.07] },
+      { name: 'Sleeves', hue: 'cyan', of: ['sleeves'], tells: 'They cover your arms.', at: [-1.21, 0.49, 0.01] },
+      { name: 'Body', hue: 'blue', of: ['body'], tells: 'It covers your chest and tummy.', at: [-0.01, 0, 0.17] },
+      { name: 'Hem', hue: 'amber', of: ['hem'], tells: 'It is folded and sewn at the bottom.', at: [-0.45, -1.48, 0.1] },
+    ],
+  },
+};

@@ -2,6 +2,7 @@
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { ROCK, dice, lump, through } from '../../kit/parts.mjs';
+import { axle, engine, gearbox, hoses, pump, shaft } from '../../kit/workings.mjs';
 
 export const view = { from: [-12.5, 4.6, 15.5], to: [0.6, 1.9, 0], fov: 28, size: 1000 };
 const red = paint('#b3141c', 0.58, 0.4), box = paint('#8792a3', 0.4, 0.35), rib = paint('#6f7a8b', 0.4, 0.35), chassis = paint('#1b212b', 0.35, 0.6);
@@ -123,3 +124,40 @@ function bed(m, tip) {
     m.part('tailgate', () => m.move(at(0.16, 1.4, 0, tip * 0.75), () => { m.box({ x: [0, 0.06], y: [-1.22, 0.02], z: [-W + 0.02, W - 0.02], bevel: 0.01, mat: box }); }));
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine turns the back wheels, and it turns a pump that fills the hoist with oil. */
+function inside(m) {
+  engine(m, { x: [-3.35, -2.05], y: [0.92, 1.66], w: 0.72, n: 6 });
+  gearbox(m, { x: [-2.03, -1.3], y: 1.16, r: 0.3 });
+  shaft(m, [-1.22, 1.12, 0], [1.6, 0.6, 0], 0.06, 'gears'); shaft(m, [1.9, 0.55, 0], [2.95, 0.55, 0], 0.06, 'gears');
+  for (const x of [1.75, 3.1]) axle(m, { x, y: 0.5, w: 0.72, r: 0.08, part: 'gears' });
+  pump(m, { x: [-1.4, -0.95], y: 1.55, z: 0.42, r: 0.16 });
+  hoses(m, 'hose', [[[-0.96, 1.52, 0.42], [-0.7, 1.4, 0.36], [-0.55, 1.12, 0.25], [-0.4, 1.02, 0.12]]], 0.05);
+}
+const inBox = (x, y, z, tip = 38) => { const c = Math.cos(-tip * D), s = Math.sin(-tip * D); return [HINGE[0] + x * c - y * s, HINGE[1] + x * s + y * c, z]; };
+export const views = {
+  whole: { says: 'A dump truck carries rocks and dirt, then tips them out.' },
+  parts: {
+    says: 'The hoist pushes the box up. The tailgate swings open, and the load slides out.',
+    shows: [
+      { name: 'Cab', hue: 'blue', of: ['cab', 'fenders', 'grille'], at: [-1.35, 1.45, 1.04], tells: 'It is where the driver sits.' },
+      { name: 'Box', hue: 'orange', of: ['box'], at: inBox(-1.9, 0.8, 1.2), tells: 'It holds the rocks and dirt.' },
+      { name: 'Tailgate', hue: 'pink', of: ['tailgate'], at: [4.62, 1.5, 1.18], tells: 'It swings open to let rocks out.' },
+      { name: 'Hoist', hue: 'purple', of: ['hoist'], at: [0.42, 3.05, 0.1], put: [30, 28], tells: 'It pushes the box up.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.75, 0.85, 1.2], tells: 'They roll the heavy truck along.' },
+      { name: 'Exhaust pipe', hue: 'amber', of: ['exhaust'], at: [-0.56, 2.9, 0.92], put: [18, 38], tells: 'It lets the engine smoke out.' },
+    ],
+  },
+  inside: {
+    says: 'The engine turns a pump. The pump pushes oil into the hoist. The hoist grows longer and tips the box.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [-2.7, 1.5, 0.35], tells: 'It makes the power.' },
+      { name: 'Gears', hue: 'blue', of: ['gears'], at: [-1.75, 1.3, 0.27], put: [34, 97], tells: 'They turn the back wheels.' },
+      { name: 'Oil pump', hue: 'purple', of: ['pump'], at: [-1.15, 1.58, 0.56], tells: 'It pushes oil into the hoist.' },
+      { name: 'Hose', hue: 'cyan', of: ['hose'], at: [-0.6, 1.2, 0.3], tells: 'It carries the oil.' },
+      { name: 'Hoist', hue: 'orange', of: ['hoist'], at: [0.14, 2.32, 0.1], put: [30, 26], tells: 'It gets longer and lifts the box.' },
+    ],
+  },
+};

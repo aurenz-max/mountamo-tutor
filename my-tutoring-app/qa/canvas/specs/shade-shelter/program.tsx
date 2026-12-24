@@ -123,9 +123,9 @@ function Display({ params, lumina }) {
   };
   const sunPic = (x, y, r, faint) => (
     <g style={{ pointerEvents: 'none' }} opacity={faint ? 0.45 : 1}>
-      {!faint && <circle cx={x} cy={y} r={r * 2.4} fill="url(#ss-glow)" />}
-      {Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <path key={i} d={`M ${x + Math.cos(a) * (r + 6)} ${y + Math.sin(a) * (r + 6)} L ${x + Math.cos(a) * (r + 14)} ${y + Math.sin(a) * (r + 14)}`} stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />; })}
-      <circle cx={x} cy={y} r={r} fill={faint ? 'none' : '#fde047'} stroke="#f59e0b" strokeWidth="3" strokeDasharray={faint ? '6 5' : undefined} />
+      {!faint && <Art.Sun x={x} y={y} r={r} />}
+      {faint && Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <path key={i} d={`M ${x + Math.cos(a) * (r + 6)} ${y + Math.sin(a) * (r + 6)} L ${x + Math.cos(a) * (r + 14)} ${y + Math.sin(a) * (r + 14)}`} stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />; })}
+      {faint && <circle cx={x} cy={y} r={r} fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="6 5" />}
     </g>
   );
   const binKinds = Object.keys(parts);
@@ -139,13 +139,12 @@ function Display({ params, lumina }) {
           <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="ss-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.18" /><stop offset="1" stopColor="#000" stopOpacity="0.22" /></linearGradient>
           <clipPath id="ss-clip"><rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom + GROUND - 12} rx="14" /></clipPath>
-          <radialGradient id="ss-glow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.9" /><stop offset="1" stopColor="#fef9c3" stopOpacity="0" /></radialGradient>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom + GROUND - 12} rx="14" fill="url(#ss-sky)" />
         {/* far hills and trees in haze */}
         <path d={`M ${BX - 14} ${bottom - 40} q 110 -50 220 -14 t 210 -8 t 186 4 V ${bottom} H ${BX - 14} Z`} fill="#1f5a45" style={{ pointerEvents: 'none' }} />
-        {[70, 600].map((x) => <text key={x} x={x} y={bottom - 6} fontSize="38" opacity="0.45" textAnchor="middle" style={{ pointerEvents: 'none' }}>🌳</text>)}
+        {[70, 600].map((x) => <Drawn key={x} x={x} y={bottom - 6} fontSize="84" opacity="0.6" textAnchor="middle" style={{ pointerEvents: 'none' }}>🌳</Drawn>)}
         {/* the sun's times of day for this problem, then the sun now */}
         {sunTimes.length > 1 && sunTimes.map((t, i) => { const p = sunAt(t); return <g key={t} style={{ pointerEvents: 'none' }}>
           {t !== now && sunPic(p.x, p.y, 18, true)}
@@ -158,8 +157,8 @@ function Display({ params, lumina }) {
         {/* the light rays, when the child asks for them */}
         <g clipPath="url(#ss-clip)">{rayLines.map((r) => <path key={r.g} d={r.d} stroke="#facc15" strokeWidth="2.5" strokeOpacity="0.75" strokeDasharray="10 6" style={{ pointerEvents: 'none' }} />)}</g>
         {/* the ground, lit, with the shadow bands on it */}
-        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height={GROUND} fill="#65a30d" style={{ pointerEvents: 'none' }} />
-        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="6" fill="#2f8a4c" style={{ pointerEvents: 'none' }} />
+        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height={GROUND} fill="#2f7d46" style={{ pointerEvents: 'none' }} />
+        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="4" fill="#6ee79a" fillOpacity="0.7" style={{ pointerEvents: 'none' }} />
         {/* the bed and Buddy */}
         <g style={{ pointerEvents: 'none' }}>
           <ellipse cx={xOf(bed + bedW / 2)} cy={bottom + 8} rx={bedW * CELL / 2 + 4} ry="9" fill="#000" opacity="0.15" />

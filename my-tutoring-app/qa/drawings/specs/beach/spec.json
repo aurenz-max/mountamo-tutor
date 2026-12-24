@@ -1,0 +1,26 @@
+{
+ "id": "beach",
+ "words": [
+  "beach",
+  "seaside"
+ ],
+ "emoji": [
+  "🏖️"
+ ],
+ "kind": "place",
+ "subject": "a sandy beach with a striped umbrella beside the blue sea",
+ "about": "Sand at the edge of the sea.",
+ "shows": [
+  "sea",
+  "sand",
+  "summer",
+  "places",
+  "letter B",
+  "long e"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it has sand and waves",
+  "stand_in": "🏖️"
+ }
+}

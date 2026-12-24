@@ -1,0 +1,23 @@
+{
+ "id": "battery",
+ "words": [
+  "battery"
+ ],
+ "emoji": [
+  "🔋"
+ ],
+ "kind": "object",
+ "subject": "a battery with a copper top and a plus sign",
+ "about": "It stores electricity to run toys and flashlights.",
+ "shows": [
+  "electricity",
+  "energy",
+  "science",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "science",
+  "clue": "you put it in a toy or a flashlight to make it work",
+  "stand_in": "🔋"
+ }
+}

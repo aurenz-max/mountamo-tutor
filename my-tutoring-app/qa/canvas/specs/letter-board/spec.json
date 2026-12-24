@@ -13,7 +13,8 @@
     "A tap says a picture's name, so the child listens for the start and does not have to know the picture.",
     "In problems 1 and 3 the wrong attempt rhymes with the answer: spoon for moon, pear for bear.",
     "The last letter has two pictures.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
   ],
   "problems": [
     {

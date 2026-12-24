@@ -947,6 +947,33 @@ def test_a_task_that_opens_is_said_word_for_word_and_nothing_else_is_sent():
     assert reply_alone([TextQueueEntry(text="The child asked why.")], None, "K") is None
 
 
+def _tap(line):
+    return TextQueueEntry(text="The learner tapped a picture.", say=line, tapped=True)
+
+
+def test_a_tapped_part_is_said_alone_and_only_the_last_tap_counts():
+    kept, superseded = _collapse([_tap("Boom. It lifts the arm up high."), _tap("Bucket. It scoops up the dirt.")])
+    assert len(kept) == 1 and superseded == 1
+    assert '"Bucket. It scoops up the dirt."' in reply_alone([_tap("Bucket. It scoops up the dirt.")], None, "preschool")["text"]
+    # Tapped while the tutor was still talking, with the task waiting too: the task is heard last.
+    task = TextQueueEntry(text="Activity mounted.", say="Tap the bucket.")
+    assert '"Boom. It lifts the arm up high. Tap the bucket."' in reply_alone([task, _tap("Boom. It lifts the arm up high.")], None, "preschool")["text"]
+    # An answer to talk about still needs its own reply.
+    assert reply_alone([TextQueueEntry(text="The board checked it: right."), _tap("Boom.")], None, "preschool") is None
+
+
+def test_a_tap_cuts_off_an_earlier_tap_and_nothing_else():
+    floor = FloorGate()
+    floor.take()
+    assert not floor.let_in([_tap("Boom.")])                 # the task is being said
+    floor.tap = True
+    assert floor.let_in([_tap("Bucket.")])
+    assert not floor.let_in([_tap("Bucket."), TextQueueEntry(text="The board checked it: right.")])
+    floor.release()
+    floor.take()
+    assert not floor.let_in([_tap("Bucket.")])
+
+
 def test_a_checked_answer_gets_the_facts_and_no_guess_about_the_work():
     said = TextQueueEntry(text='The learner submitted "x". The board checked it: not right.')
     young = reply_alone([said], _moment("time-sequencer.sequence-3", "miss"), "K")["text"]

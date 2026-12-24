@@ -25,3 +25,17 @@ export function build() {
   m.move(at(0.92, 0.27, 0.92).multiply(turnY(20)).multiply(at(0, 0, 0, -84)), () => { const o = { over: ['pool', 'jar', 'lid'] }; m.part('dipper', () => { turned(m, [[0.05, 0.3], [0.055, 1.0], [0.075, 1.7], [0.08, 1.76], [0.001, 1.8]], { n: 24, mat: wood, ...o, tag: 'stick' }); const l = []; for (let i = 0; i < 6; i++) { const y = -0.32 + i * 0.12, r = 0.24 * Math.sqrt(1 - ((i - 2.5) / 4.2) ** 2); l.push([r * 0.6, y - 0.045], [r, y - 0.03], [r, y + 0.03], [r * 0.6, y + 0.045]); } turned(m, [[0.001, -0.38], ...l, [0.05, 0.36]], { n: 40, mat: wood, over: [...o.over, 'stick'], tag: 'head' }); }); });
   return m;
 }
+
+export const views = {
+  topics: ['jar of honey', 'honey jar', 'honey'],
+  whole: { says: 'Bees make honey from flowers.' },
+  parts: {
+    says: 'Dip the stick in and turn it. The honey holds on to the grooves.',
+    shows: [
+      { name: 'Lid', hue: 'pink', of: ['lid'], tells: 'It keeps the honey clean.', at: [-0.29, 1.72, -0.07] },
+      { name: 'Label', hue: 'purple', of: ['label'], tells: 'It has a bee on it.', at: [-0.45, 0.73, 0.74] },
+      { name: 'Honey', hue: 'amber', of: ['jar', 'pool', 'shine'], tells: 'It is thick and very sweet.', at: [-0.9, 1.21, 0.09] },
+      { name: 'Dipper', hue: 'cyan', of: ['dipper'], tells: 'It has grooves that hold honey.', at: [0.99, 0.15, 0.65] },
+    ],
+  },
+};

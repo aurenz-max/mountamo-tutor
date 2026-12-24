@@ -1,0 +1,25 @@
+{
+ "id": "syringe",
+ "words": [
+  "syringe",
+  "needle",
+  "shot"
+ ],
+ "emoji": [
+  "💉"
+ ],
+ "kind": "object",
+ "subject": "a syringe with medicine in it",
+ "about": "A nurse uses it to give you medicine.",
+ "shows": [
+  "doctor",
+  "health",
+  "community helpers",
+  "tools"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "a nurse gives you medicine with it",
+  "stand_in": "💉"
+ }
+}

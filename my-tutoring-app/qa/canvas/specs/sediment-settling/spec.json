@@ -16,7 +16,8 @@
     "Bank widths snap to three drawn stops (notches beside each bank, half-widths 12/32/54) with equal ~21px snap bands, so the child picks narrow, middle or wide instead of aiming a free drag (judge must, 11-22).",
     "Before a run the stream arrows show the water of the day whose dot was dragged last (was always day 1), so on p4 a child sees what high or flood does to the speed before testing (round 2, blind p4 too-hard).",
     "P1 miss is now widening only the flag stretch (the attempt the blind player made: slow the flag stretch, forget the water upstream is already slow).",
-    "Round 3 judge must: p1 starts all narrow (water carries sand everywhere), so the first move is the direct one, widen the flag stretch to slow the water; the narrow-upstream move stays in p3. Miss: widening the stretch before the flag."
+    "Round 3 judge must: p1 starts all narrow (water carries sand everywhere), so the first move is the direct one, widen the flag stretch to slow the water; the narrow-upstream move stays in p3. Miss: widening the stretch before the flag.",
+    "2026-12-24, new look: the stream, its banks, the lake, the grains and the ground are drawn as real ones. Only the drawing changed."
   ],
   "problems": [
     {
