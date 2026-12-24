@@ -10,7 +10,8 @@
  "program": "../../programs/sound-train.tsx",
  "polish": [
   "One new idea: the pieces are letters. The child knows the letters' sounds and has put three spoken sounds together; here the print carries them. Every word has a in the middle, the vowel of the next canvas.",
-  "A tap on a car says its letter's sound, so a forgotten sound does not stop the sliding."
+  "A tap on a car says its letter's sound, so a forgotten sound does not stop the sliding.",
+  "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
  ],
  "problems": [
   {
