@@ -1,0 +1,25 @@
+{
+ "id": "gas-pump",
+ "words": [
+  "gas pump",
+  "fuel pump",
+  "gas station pump"
+ ],
+ "emoji": [
+  "⛽"
+ ],
+ "kind": "machine",
+ "subject": "a red gas pump with a hose",
+ "about": "Cars fill up with fuel here.",
+ "shows": [
+  "cars",
+  "fuel",
+  "town",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "cars and trucks fill up at it",
+  "stand_in": "⛽"
+ }
+}

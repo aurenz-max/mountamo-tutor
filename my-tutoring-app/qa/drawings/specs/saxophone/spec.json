@@ -1,0 +1,24 @@
+{
+ "id": "saxophone",
+ "words": [
+  "saxophone",
+  "sax"
+ ],
+ "emoji": [
+  "🎷"
+ ],
+ "kind": "instrument",
+ "subject": "a shiny gold saxophone",
+ "about": "You blow into it and press its keys to make music.",
+ "shows": [
+  "music",
+  "instruments",
+  "jazz",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "music",
+  "clue": "you blow into it and press its keys to make music",
+  "stand_in": "🎷"
+ }
+}

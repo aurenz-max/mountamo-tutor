@@ -1,0 +1,24 @@
+{
+ "id": "green-apple",
+ "words": [
+  "green apple",
+  "apple"
+ ],
+ "emoji": [
+  "🍏"
+ ],
+ "kind": "food",
+ "subject": "a shiny green apple with a brown stem",
+ "about": "A crisp fruit that is a little sour.",
+ "shows": [
+  "fruit",
+  "food",
+  "green",
+  "letter A"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a crisp fruit and it is a little sour",
+  "stand_in": "🍏"
+ }
+}

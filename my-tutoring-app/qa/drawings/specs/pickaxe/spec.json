@@ -1,0 +1,25 @@
+{
+ "id": "pickaxe",
+ "words": [
+  "pickaxe",
+  "pick",
+  "mining tool"
+ ],
+ "emoji": [
+  "⛏️"
+ ],
+ "kind": "tool",
+ "subject": "a pickaxe with a steel head and a wooden handle",
+ "about": "Miners break rock with it.",
+ "shows": [
+  "tools",
+  "rocks",
+  "digging",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "miners break rocks with it",
+  "stand_in": "⛏️"
+ }
+}

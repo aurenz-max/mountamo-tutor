@@ -1,0 +1,25 @@
+{
+ "id": "jeans",
+ "words": [
+  "jeans",
+  "pants",
+  "trousers"
+ ],
+ "emoji": [
+  "👖"
+ ],
+ "kind": "clothes",
+ "subject": "a pair of blue jeans",
+ "about": "Strong blue cotton that covers both legs.",
+ "shows": [
+  "clothes",
+  "getting dressed",
+  "blue",
+  "letter J"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you put your legs in them and they are made of strong blue cotton",
+  "stand_in": "👖"
+ }
+}

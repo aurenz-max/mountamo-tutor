@@ -1,0 +1,25 @@
+{
+ "id": "one-candy",
+ "words": [
+  "candy",
+  "sweet",
+  "wrapped candy"
+ ],
+ "emoji": [
+  "🍬"
+ ],
+ "kind": "food",
+ "subject": "one striped candy in a twisted wrapper",
+ "about": "A sugary treat wrapped in paper.",
+ "shows": [
+  "sweets",
+  "treats",
+  "food",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "you unwrap it and it tastes sugary",
+  "stand_in": "🍬"
+ }
+}

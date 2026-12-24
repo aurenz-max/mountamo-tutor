@@ -1,0 +1,25 @@
+{
+ "id": "no-sign",
+ "words": [
+  "no sign",
+  "not allowed sign",
+  "prohibited sign",
+  "no symbol"
+ ],
+ "emoji": [
+  "🚫"
+ ],
+ "kind": "sign",
+ "subject": "a red ring with a slanting bar, the sign for no",
+ "about": "A sign that means you may not do it.",
+ "shows": [
+  "signs",
+  "rules",
+  "stop"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "it is a sign that means you may not",
+  "stand_in": "🚫"
+ }
+}
