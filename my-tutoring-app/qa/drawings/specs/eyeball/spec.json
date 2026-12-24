@@ -1,0 +1,22 @@
+{
+ "id": "eyeball",
+ "words": [
+  "eyeball",
+  "human eye",
+  "eye"
+ ],
+ "kind": "object",
+ "subject": "a whole human eye from the side, with its nerve and muscles",
+ "about": "It catches light so you can see.",
+ "shows": [
+  "body",
+  "five senses",
+  "sight",
+  "organs"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you see with it",
+  "stand_in": "👁️"
+ }
+}
