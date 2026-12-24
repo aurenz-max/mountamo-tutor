@@ -26,7 +26,7 @@ function Display({ params, lumina }) {
   };
   // Real three-letter words a K to 1 child might make from a small bin. Used only to judge { rhymes, starts, real }.
   // A word whose emoji shows something else takes its drawing by name: an empty pan, a bug that is no caterpillar.
-  const THING = { pan: 'pan', mop: 'mop', zip: 'zip', bun: 'bun', bug: 'bug', cup: 'cup', mug: 'mug', jam: 'jam', lamp: 'lamp', dinosaur: 'dinosaur' };
+  const THING = { pan: 'pan', mop: 'mop', zip: 'zip', bun: 'bun', bug: 'bug', cup: 'cup', mug: 'mug', jam: 'jam', lamp: 'lamp', dinosaur: 'dinosaur', starfish: 'starfish' };
   const picture = (p, x, y) => p === 'red' ? <g style={{ pointerEvents: 'none' }}>{['#dc2626', Art.fill.sheen].map(f => <circle key={f} cx={x} cy={y} r="38" fill={f} />)}<circle cx={x} cy={y} r="38" fill="none" stroke="#fca5a5" strokeWidth="2.5" /></g>
     : <Drawn lift thing={THING[p]} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={ref ? 70 : 78} style={{ pointerEvents: 'none' }}>{PIC[p] || ''}</Drawn>;
   // The mark for "tap to hear it": a plain speaker, not a picture.
