@@ -34,10 +34,10 @@ export const itemCarriesLearner = (item: { config?: Record<string, unknown> } | 
 /** `/api/lumina` actions whose prompt is built only from a topic, a grade or authored text. Every other action (judges,
  *  handwriting, audio, notes, the child's own questions) stays `learner`. */
 const CONTENT_ACTIONS = new Set([
-  'generateItemDetail', 'generateConceptImage', 'generateComponentContent', 'generateExhibitManifest',
+  'generateItemDetail', 'drawPicture', 'findPictureParts', 'generateComponentContent', 'generateExhibitManifest',
   'generateExhibitManifestWithObjectives', 'buildCompleteExhibitFromManifest', 'generateIntroBriefing', 'generateCuratorBrief',
   'generateKnowledgeCheckProblems', 'generateScratchPadProblem', 'generateAnnotatedExample',
-  'generatePracticeProblem', 'generateDistributionExplorer', 'generateSpeciesImage', 'generateMachineImage', 'generateMediaImage',
+  'generatePracticeProblem', 'generateDistributionExplorer',
 ]);
 
 /** The scope of one `/api/lumina` request. `child` is the child-who-is-playing header: with it set, text the page sends back

@@ -1,3 +1,4 @@
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -104,7 +105,7 @@ const machineProfileSchema: Schema = {
     },
     imagePrompt: {
       type: Type.STRING,
-      description: 'Vivid prompt for AI image generation'
+      description: SHOW_RULE
     },
     quickStats: quickStatsSchema,
     howItWorks: {
@@ -194,8 +195,7 @@ K-2 (ages 5-8):
 - gradeBand: "3-5"
 
 ALWAYS:
-- imagePrompt: Create a vivid, detailed prompt suitable for AI image generation.
-  Describe the machine in a dramatic, photorealistic style with clear lighting and perspective.
+- imagePrompt: The whole machine from the side, naming the parts that make it this machine and no other. ${SHOW_RULE}
   Example: "A gleaming Boeing 747-400 in flight against a deep blue sky with scattered clouds,
   seen from a slightly low angle, sunlight reflecting off its polished aluminum fuselage"
 - Use genuine, accurate statistics - do not make up numbers
@@ -221,7 +221,7 @@ VALIDATION REQUIREMENTS:
 3. keyComponents must have at least 1 entry (K-2: exactly 3, 3-5: 4-6)
 4. fascinatingFacts must have at least 1 entry (K-2: 2-3, 3-5: 3-5)
 5. Each fascinatingFact must have a title, description, and valid icon
-6. imagePrompt must be detailed enough to generate a quality image
+6. imagePrompt must name enough real parts that the machine could not be mistaken for another
 7. gradeBand must be either "K-2" or "3-5"
 8. quickStats should have at least 3 filled fields
 
@@ -306,7 +306,7 @@ Return a complete Machine Profile with rich, accurate, and engaging content for 
 
   // Validation: ensure imagePrompt is present
   if (!data.imagePrompt || data.imagePrompt.trim() === '') {
-    data.imagePrompt = `A detailed, photorealistic image of a ${data.machineName}, shown from a dramatic angle with clear lighting.`;
+    data.imagePrompt = `A ${data.machineName}, the whole machine seen from the side.`;
   }
 
   // Validation: ensure era is present
@@ -341,46 +341,4 @@ Return a complete Machine Profile with rich, accurate, and engaging content for 
   }
 
   return data;
-};
-
-/**
- * Generate a machine image using the model's image generation
- *
- * @param imagePrompt - The detailed prompt for generating the machine image
- * @returns Base64 data URL of the generated image, or null if generation fails
- */
-export const generateMachineImage = async (imagePrompt: string): Promise<string | null> => {
-  try {
-    const response = await ai.models.generateContent({
-      model: 'image',
-      contents: [{
-        role: 'user',
-        parts: [{
-          text: `Generate a detailed, photorealistic engineering illustration: ${imagePrompt}.
-Style: Photorealistic or high-quality technical illustration, suitable for students.
-Show the machine/vehicle with clear details and dramatic perspective. No text in the image.`
-        }]
-      }],
-      config: {
-        responseModalities: ['image', 'text'],
-        imageConfig: {
-          aspectRatio: '16:9',
-        },
-      }
-    });
-
-    // Extract image from response
-    if (response.candidates?.[0]?.content?.parts) {
-      for (const part of response.candidates[0].content.parts) {
-        if (part.inlineData?.mimeType?.startsWith('image/')) {
-          const base64Data = part.inlineData.data;
-          return `data:${part.inlineData.mimeType};base64,${base64Data}`;
-        }
-      }
-    }
-    return null;
-  } catch (error) {
-    console.error('Error generating machine image:', error);
-    return null;
-  }
 };

@@ -9,6 +9,7 @@
  * runs in at this eval mode, and the structural and leak checks below.
  */
 
+import { SHOW_RULE, VIEW_RULE } from '../../pictures/look';
 import { displayErrors, displayIssues, displayParts, readDisplays, type Display, type DisplayCapability } from '../../agent-kit/displays';
 import { readDraft } from '../../agent-kit/itemLoop';
 import { itemErrors, shortcutChecks } from '../../agent-kit/surfaces';
@@ -136,7 +137,7 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
   const modes = tierModes(ctx.evalMode);
   const all: Array<[BlockType, FunctionDeclaration]> = [
     ['hero-image', blockTool('write_hero_image', 'An illustration that anchors attention on the topic. Display only. The image renders in the background.', {
-      imagePrompt: S('Detailed scene for the image model: subject, setting, composition. No text in the image.'),
+      imagePrompt: S(SHOW_RULE),
       caption: S('One-sentence caption.'),
       altText: S('Accessible description of the image.'),
     }, ['imagePrompt', 'caption', 'altText'])],
@@ -186,7 +187,8 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
     ['diagram', blockTool('write_diagram', `A picture with 4-6 labelled parts, for when how parts sit together IS the idea. ${modes.diagramLabel ? 'At this level the student drags the labels onto the picture (evaluable).' : 'At this level numbered pins sit on the parts and the student taps them to read (display).'} Use svg when a clean textbook schematic would teach it better than a photo (a cut-away, a circuit, how parts connect). Use imagePrompt when your drawing would only be a poor likeness of a real thing (an animal's body, the rooms of a real house).`, {
       svg: { type: Type.STRING, nullable: true, description: `Your drawing: one complete <svg viewBox='0 0 400 300'>...</svg> on a white page, flat shapes, each part clearly separate and a different shape or color. A label marks one place: where a part repeats (petals, legs), draw one copy in full color and the others faded gray, so a student can only mean that one. No scripts or outside images. Do not write any part's name in it; the pins carry the names.` },
       shows: SHOWS_FIELD,
-      imagePrompt: { type: Type.STRING, nullable: true, description: 'Only when you do not give svg: the picture for the image model, each part spatially distinct, dark background, bright elements, NO text in the image.' },
+      imagePrompt: { type: Type.STRING, nullable: true, description: `Only when you do not give svg: the picture for the image model, its parts well apart from each other. ${SHOW_RULE}` },
+      pictureView: { type: Type.STRING, enum: ['parts', 'inside'], nullable: true, description: `Only with imagePrompt. ${VIEW_RULE}` },
       caption: S('Caption.'),
       altText: S('Accessible description.'),
       learningObjective: S('What the student should understand from the diagram.'),

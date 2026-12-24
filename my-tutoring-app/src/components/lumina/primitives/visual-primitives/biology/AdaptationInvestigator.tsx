@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -205,22 +206,9 @@ const AdaptationInvestigatorBody: React.FC<AdaptationInvestigatorProps> = ({ dat
     setImageError(false);
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateSpeciesImage',
-          params: {
-            imagePrompt: data.adaptation.imagePrompt,
-          },
-        }),
-      });
-
-      if (!response.ok) throw new Error('Image generation failed');
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setOrganismImage(result.imageUrl);
+      const url = await drawPicture({ show: data.adaptation.imagePrompt });
+      if (url) {
+        setOrganismImage(url);
       } else {
         setImageError(true);
       }
@@ -305,9 +293,6 @@ const AdaptationInvestigatorBody: React.FC<AdaptationInvestigatorProps> = ({ dat
               setImageError(true);
             }}
           />
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent p-4">
-            <p className="text-xs text-slate-400 italic">{data.adaptation.imagePrompt}</p>
-          </div>
         </div>
       ) : (
         // dropzone-triage: decorative image placeholder, out of scope
@@ -321,7 +306,6 @@ const AdaptationInvestigatorBody: React.FC<AdaptationInvestigatorProps> = ({ dat
           ) : (
             <>
               <Sparkles className="w-10 h-10 text-emerald-400 mb-3" />
-              <p className="text-sm text-slate-400 italic text-center px-8 mb-3">{data.adaptation.imagePrompt}</p>
               {!imageError && (
                 <Button
                   onClick={handleGenerateImage}

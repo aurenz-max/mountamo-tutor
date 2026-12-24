@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import { Leaf, MapPin, Utensils, HeartPulse, Scale, Ruler, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -209,24 +210,9 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
     setImageError(false);
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateSpeciesImage',
-          params: {
-            imagePrompt: organism.imagePrompt,
-          }
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Image generation request failed');
-      }
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setGeneratedImageUrl(result.imageUrl);
+      const url = await drawPicture({ show: organism.imagePrompt });
+      if (url) {
+        setGeneratedImageUrl(url);
       } else {
         setImageError(true);
       }
@@ -429,11 +415,6 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
               style={{ color: colors.accent }}
             />
             <p className={`${colors.text} font-medium mb-2`}>Generating organism visualization...</p>
-            {organism.imagePrompt && (
-              <p className="text-xs text-slate-500 text-center italic max-w-md">
-                "{organism.imagePrompt}"
-              </p>
-            )}
           </div>
         ) : generatedImageUrl && !imageError ? (
           <div className="rounded-xl overflow-hidden border border-slate-700/50 bg-slate-800/30">
@@ -444,18 +425,10 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
               onError={() => setImageError(true)}
               loading="lazy"
             />
-            {organism.imagePrompt && (
-              <div className="p-4 bg-slate-900/50">
-                <p className="text-xs text-slate-400 italic">{organism.imagePrompt}</p>
-              </div>
-            )}
           </div>
         ) : organism.imagePrompt ? (
           <div className="rounded-lg overflow-hidden border border-dashed border-slate-700/50 bg-slate-800/30 h-48 flex flex-col items-center justify-center p-6">
             <Leaf className={`w-12 h-12 mx-auto mb-3 ${colors.text} opacity-40`} />
-            <p className="text-sm text-slate-300 text-center mb-4">
-              {organism.imagePrompt}
-            </p>
             {!imageError && (
               <Button
                 onClick={handleGenerateImage}

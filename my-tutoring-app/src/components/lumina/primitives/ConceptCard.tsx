@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, MouseEvent } from 'react';
 import { ConceptCardData } from '../types';
-import { generateConceptImage } from '../service/lessonApi';
+import { drawPicture } from '../service/lessonApi';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { SoundManager } from '../utils/SoundManager';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
@@ -108,7 +108,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
     const fetchImage = async () => {
       if (imageUrl || imageLoading) return;
       setImageLoading(true);
-      const url = await generateConceptImage(`A high quality, minimal, abstract, artistic 3d render representation of: ${data.visualPrompt}. Dark background, glowing neon accents matching color ${data.themeColor}. No text.`);
+      const url = await drawPicture({ show: data.visualPrompt, aspectRatio: '1:1' });
       if (mounted && url) {
         setImageUrl(url);
       }
@@ -121,7 +121,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
       fetchImage();
     }
     return () => { mounted = false; };
-  }, [data.visualPrompt, index, isFlipped, data.themeColor, preReader]);
+  }, [data.visualPrompt, index, isFlipped, preReader]);
 
   // Tilt Effect Logic
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {

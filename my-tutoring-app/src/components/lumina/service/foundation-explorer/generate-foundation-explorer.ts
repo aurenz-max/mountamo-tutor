@@ -1,3 +1,4 @@
+import { asPictureView, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -77,7 +78,7 @@ const foundationConceptSchema: Schema = {
     },
     color: {
       type: Type.STRING,
-      description: "Hex color for visual identity (e.g., '#3B82F6' blue, '#10B981' green, '#F59E0B' amber, '#EF4444' red, '#8B5CF6' purple)"
+      description: "Hex color for visual identity (one of '#60a5fa' blue, '#fbbf24' amber, '#c084fc' purple, '#22d3ee' cyan, '#fb923c' orange)"
     }
   },
   required: ["id", "name", "briefDefinition", "diagramHighlight", "inContext", "selfCheck", "color"]
@@ -111,15 +112,11 @@ const foundationExplorerSchema: Schema = {
         },
         imagePrompt: {
           type: Type.STRING,
-          description: "Detailed prompt for AI image generation. Should describe a clean, educational schematic diagram. Example: 'Clean educational diagram of a lever/seesaw showing: a horizontal beam balanced on a triangular fulcrum in the center, a heavy box (load) on the left side, a hand pushing down (effort) on the right side. Labels pointing to each part. Simple line art style, dark background, white/blue lines.'"
+          description: `One picture that shows every concept as a real part or thing. ${SHOW_RULE} Example: 'A lever: a horizontal beam balanced on a triangular fulcrum in the center, a heavy box on the left end, a hand pushing down on the right end.'`
         },
-        style: {
-          type: Type.STRING,
-          enum: ["schematic", "realistic", "animated"],
-          description: "Visual style. Use 'schematic' for clear educational diagrams (recommended), 'realistic' for real-world photos, 'animated' for dynamic visuals."
-        }
+        view: { type: Type.STRING, enum: ["parts", "inside"], description: VIEW_RULE }
       },
-      required: ["description", "imagePrompt", "style"]
+      required: ["description", "imagePrompt", "view"]
     },
     concepts: {
       type: Type.ARRAY,
@@ -253,10 +250,11 @@ CRITICAL REQUIREMENTS:
 
 1. DIAGRAM:
    - Create ONE central diagram that shows ALL concepts together
-   - The imagePrompt should describe a CLEAN, EDUCATIONAL SCHEMATIC
-   - NOT abstract art - clear labels and visual indicators
-   - Style should be 'schematic' for clarity
-   - Example good prompt: "Educational diagram showing a lever system: horizontal beam balanced on triangular fulcrum, weight/load on left labeled 'LOAD', arrow pushing down on right labeled 'EFFORT', fulcrum labeled in center. Clean line art, labeled parts, dark background."
+   - Every concept must be a part or thing you can point at in it, well apart from the others
+   - imagePrompt: ${SHOW_RULE}
+   - Example good prompt: "A lever: a horizontal beam balanced on a triangular fulcrum in the center, a heavy box on the left end, a hand pressing down on the right end."
+   - view: ${VIEW_RULE}
+   - The app writes the names on the picture, so never describe a label, an arrow or a color in diagramHighlight: say where the part is
 
 2. CONCEPTS (Generate exactly ${conceptCount}):
    - Each concept is a KEY TERM or COMPONENT students must learn
@@ -275,7 +273,7 @@ CRITICAL REQUIREMENTS:
 
 4. VISUAL IDENTITY:
    - Each concept gets a distinct color
-   - Use colors: '#3B82F6' (blue), '#10B981' (green), '#F59E0B' (amber), '#EF4444' (red), '#8B5CF6' (purple)
+   - Use colors: '#60a5fa' (blue), '#fbbf24' (amber), '#c084fc' (purple), '#22d3ee' (cyan), '#fb923c' (orange). The picture shows each concept in its color. Never green or red: they mean right and wrong
    - themeColor should complement the concepts
 
 5. GRADE-APPROPRIATE LANGUAGE:
@@ -291,8 +289,8 @@ EXAMPLE OUTPUT STRUCTURE (for levers with IDENTIFY verb):
   "objectiveVerb": "identify",
   "diagram": {
     "description": "A simple lever showing all three parts: fulcrum, load, and effort",
-    "imagePrompt": "Clean educational diagram of a class 1 lever: horizontal beam balanced on triangular pivot point (fulcrum) in center, heavy box labeled 'LOAD' on left end, downward arrow labeled 'EFFORT' on right end, triangle labeled 'FULCRUM'. Simple line art style, dark navy background, white lines, colored labels (blue for load, green for effort, amber for fulcrum).",
-    "style": "schematic"
+    "imagePrompt": "A class 1 lever: a horizontal beam balanced on a triangular fulcrum in the center, a heavy box on the left end, a hand pressing down on the right end.",
+    "view": "parts"
   },
   "concepts": [
     {
@@ -310,7 +308,7 @@ EXAMPLE OUTPUT STRUCTURE (for levers with IDENTIFY verb):
         "correctIndex": 1,
         "hint": "Look for something in the middle that the beam rests on and pivots around."
       },
-      "color": "#F59E0B"
+      "color": "#fbbf24"
     },
     ...
   ],
@@ -342,7 +340,7 @@ Return a complete Foundation Explorer configuration.
 
   // Validation: ensure each concept has required fields
   data.concepts = data.concepts.map((concept: FoundationConcept, index: number) => {
-    const colors = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+    const colors = ['#60a5fa', '#fbbf24', '#c084fc', '#22d3ee', '#fb923c'];
     const sc = concept.selfCheck || ({} as FoundationConcept['selfCheck']);
     // Guard the graded self-check: guarantee ≥2 options and an in-range correctIndex,
     // so a malformed generation can never render an unanswerable check.
@@ -381,7 +379,7 @@ Return a complete Foundation Explorer configuration.
 
   // Set defaults if missing
   if (!data.themeColor) data.themeColor = '#6366f1';
-  if (!data.diagram.style) data.diagram.style = 'schematic';
+  data.diagram.view = asPictureView(data.diagram.view ?? 'parts');
 
   // Stamp the canonical grade key so the component can band-gate the pre-reader UI.
   if (gradeKey) data.gradeLevel = gradeKey;

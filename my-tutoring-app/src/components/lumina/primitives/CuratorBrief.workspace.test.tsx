@@ -10,7 +10,7 @@ vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await 
 vi.mock('@/components/lumina/hooks/useLuminaAI', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).legacyAISeam());
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
-vi.mock('@/components/lumina/service/lessonApi', () => ({ generateConceptImage: vi.fn(async () => 'data:image/png;base64,AA') }));
+vi.mock('@/components/lumina/service/lessonApi', () => ({ drawPicture: vi.fn(async () => 'data:image/png;base64,AA') }));
 
 import React from 'react';
 import { act, cleanup, render, screen } from '@testing-library/react';
@@ -19,8 +19,8 @@ import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../components/
 import { mountWorkspace } from '../components/live-activity/runtime/testing/workspaceHarness';
 import { lessonPrimitiveContext, workspaceBinding } from '../components/live-activity/lessonWorkspacePlan';
 import { LIVE_ADAPTERS } from '../components/live-activity/activityContract';
-import { generateConceptImage } from '../service/lessonApi';
-import { finishOpeningFields, hookPicturePrompt } from '../service/curator-brief/briefOpening';
+import { drawPicture } from '../service/lessonApi';
+import { finishOpeningFields, hookPicture } from '../service/curator-brief/briefOpening';
 import { BRIEF_START_EVENT } from './curatorBriefWorkspace';
 import CuratorBrief from './CuratorBrief';
 import type { IntroBriefingData } from '../types';
@@ -68,7 +68,7 @@ describe('the lesson opening on the workspace', () => {
       bigIdea: BRIEF.bigIdea.statement, picked: 'none', picture: expect.stringMatching(/^drawn/) });
     expect(String(task.demand.wonders)).toMatch(/1 \(cyan, 🔍\): I wonder why we see the Moon/);
     expect(h.tutorTools()).toEqual(['show']);
-    const everything = [JSON.stringify(h.packet()), h.view.container.textContent, hookPicturePrompt(BRIEF)].join(' ');
+    const everything = [JSON.stringify(h.packet()), h.view.container.textContent, JSON.stringify(hookPicture(BRIEF))].join(' ');
     expect(everything).not.toContain(ANSWER);
     expect(everything).not.toContain('[READ_SECTION]');
     expect(screen.getByText('Why does the Moon change shape?')).toBeTruthy();
@@ -112,7 +112,7 @@ describe('the lesson opening on the workspace', () => {
 
 describe('one path: the screen renders on the workspace', () => {
   it('renders at once and never waits on the picture', () => {
-    vi.mocked(generateConceptImage).mockImplementationOnce(() => new Promise(() => {}));
+    vi.mocked(drawPicture).mockImplementationOnce(() => new Promise(() => {}));
     mount();
     expect(screen.getByText(BRIEF.bigIdea.statement)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy();

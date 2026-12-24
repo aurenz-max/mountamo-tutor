@@ -4,6 +4,7 @@
 // POST-REFACTOR: All primitive generation now routes through generateComponentContent
 // Individual primitive endpoints have been removed from route.ts
 
+import type { PartSpot, PictureRequest } from './pictures/look';
 import { childHeader } from '@/lib/activeChild';
 import {
   ItemDetailData,
@@ -67,9 +68,16 @@ export const generateItemDetail = async (
   return callAPI('generateItemDetail', { contextTopic, item });
 };
 
-export const generateConceptImage = async (prompt: string, aspectRatio?: string): Promise<string | null> => {
-  const result = await callAPI('generateConceptImage', { prompt, aspectRatio });
-  return result.image;
+/** Draws a lesson picture in Lumina's one look. Say what is in it, never how it should look: `service/pictures/look.ts` owns that. */
+export const drawPicture = async (request: PictureRequest): Promise<string | null> => {
+  const result = await callAPI('drawPicture', request);
+  return result.imageUrl;
+};
+
+/** Where each named part is in a picture, in percent from the top left. A part that is not in it is left out. */
+export const findParts = async (imageUrl: string, names: string[]): Promise<PartSpot[]> => {
+  const result = await callAPI('findPictureParts', { imageUrl, names });
+  return result.parts;
 };
 
 /**

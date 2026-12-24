@@ -1,32 +1,6 @@
 import { CompareContrastData } from '../../primitives/visual-primitives/biology/CompareContrast';
 import { generateCompareContrast, generateCompareContrastFromTopic } from './generate-compare-contrast';
-import { ai } from '../aiClient';
-
-/**
- * Generate an image using the model's image generation model
- */
-const generateImage = async (prompt: string): Promise<string | null> => {
-  try {
-    const response = await ai.models.generateContent({
-      model: 'image',
-      contents: { parts: [{ text: prompt }] },
-      config: {
-        imageConfig: { aspectRatio: '1:1' }
-      }
-    });
-
-    for (const part of response.candidates?.[0]?.content?.parts || []) {
-      if (part.inlineData) {
-        return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-      }
-    }
-
-    return null;
-  } catch (error) {
-    console.error('the model Image Generation Error:', error);
-    return null;
-  }
-};
+import { drawPicture } from '../pictures/drawPicture';
 
 /**
  * Generate compare & contrast data WITH generated images for both entities
@@ -63,8 +37,8 @@ export const generateCompareContrastWithImages = async (
   // Step 2: Generate images for both entities in parallel
   try {
     const [imageA, imageB] = await Promise.all([
-      generateImage(comparisonData.entityA.imagePrompt),
-      generateImage(comparisonData.entityB.imagePrompt)
+      drawPicture({ show: comparisonData.entityA.imagePrompt, aspectRatio: '1:1' }),
+      drawPicture({ show: comparisonData.entityB.imagePrompt, aspectRatio: '1:1' })
     ]);
 
     // Add images to the comparison data

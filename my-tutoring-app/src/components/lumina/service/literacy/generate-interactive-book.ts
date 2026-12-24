@@ -1,3 +1,4 @@
+import { SHOW_RULE } from '../pictures/look';
 import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
 import type { GenerationContext } from '../generation/generationContext';
@@ -57,7 +58,7 @@ const schemaProperties: Record<string, Schema> = {
   bookTitle: scalar('A distinctive, sayable 1-3 word nonfiction book title.'),
   author: scalar('A fictional, child-safe author name of 1-3 short words.'),
   coverColor: { type: Type.STRING, enum: COVER_COLORS },
-  coverImagePrompt: scalar('A concrete cover illustration prompt tied to the topic. No text, letters, or labels in the art.'),
+  coverImagePrompt: scalar(`The cover scene, tied to the topic. ${SHOW_RULE}`),
   coverImageAlt: scalar('One short sentence describing exactly what the cover picture shows.'),
 };
 const schemaRequired = Object.keys(schemaProperties);
@@ -68,7 +69,7 @@ for (let index = 0; index < PAGE_COUNT; index += 1) {
     [`${prefix}Heading`]: scalar('A distinctive, sayable 1-3 word section heading.'),
     [`${prefix}Paragraph0`]: scalar('One short factual early-reader paragraph containing both focus words as whole words.'),
     [`${prefix}Paragraph1`]: scalar('A second short factual early-reader paragraph that expands the same page idea.'),
-    [`${prefix}ImagePrompt`]: scalar('A concrete picture-book scene showing both focus words clearly. No text, letters, or labels.'),
+    [`${prefix}ImagePrompt`]: scalar(`A scene showing both focus words clearly. ${SHOW_RULE}`),
     [`${prefix}ImageAlt`]: scalar('One short sentence describing the page illustration.'),
     [`${prefix}Caption`]: scalar('A distinctive, sayable 1-3 word picture caption.'),
     [`${prefix}FocusWord0`]: scalar('First focus word. It must appear exactly as a whole word in paragraph0 or paragraph1.'),
@@ -405,7 +406,7 @@ const fallbackFor = (difficulty: BookWordDifficulty): { title: string; descripti
       pageNumber: index + 1,
       heading,
       paragraphs: [paragraph0, paragraph1],
-      imagePrompt: `${paragraph0} ${paragraph1} Clearly show ${word0} and ${word1} as the main subjects. No text or labels.`,
+      imagePrompt: `${paragraph0} ${paragraph1} Clearly show ${word0} and ${word1} as the main subjects.`,
       imageAlt: `${heading} with ${word0} and ${word1}.`,
       imageUrl: null,
       caption,
@@ -423,7 +424,7 @@ const fallbackFor = (difficulty: BookWordDifficulty): { title: string; descripti
       bookTitle: 'Pond Neighbors',
       author: 'Mia Lee',
       coverColor: 'emerald',
-      coverImagePrompt: 'A friendly frog, robin, and honeybee sharing a bright pond habitat. Picture-book art, no text or labels.',
+      coverImagePrompt: 'A friendly frog, robin, and honeybee sharing a bright pond habitat.',
       coverImageAlt: 'A frog, bird, and bee near a sunny pond.',
       coverImageUrl: null,
       pages,
@@ -481,7 +482,7 @@ const callAI = async (
     config: {
       responseMimeType: 'application/json',
       responseSchema: BOOK_SCHEMA,
-      systemInstruction: 'You are an expert K-2 literacy editor and picture-book art director. Return only a coherent, original, age-appropriate nonfiction book matching the schema.',
+      systemInstruction: 'You are an expert K-2 literacy editor of picture books. Return only a coherent, original, age-appropriate nonfiction book matching the schema.',
     },
   });
   if (!response.text) throw new Error('[InteractiveBook] the model returned no structured text');

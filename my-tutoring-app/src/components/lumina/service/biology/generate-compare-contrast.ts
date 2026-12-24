@@ -310,11 +310,10 @@ prompt literally. The prompt therefore decides whether the comparison is visible
 - Do not put the OTHER entity's defining feature into this entity's prompt. A prompt for
   "Pink Leaves" must not ask for green leaves in frame; a prompt for "Toad" must not ask
   for smooth wet skin.
-- One subject, filling the frame, against a plain or softly blurred background. No
+- One subject, filling the frame. No
   side-by-side collages, no other specimens in view, no text, labels or arrows.
-- Photographic and realistic for organisms, objects and places. A clean unlabelled
-  diagram for processes and cell structures.
-- Write the two prompts in parallel - same shot type, same distance, same lighting - so
+- Say what is there, never how it should be drawn: the app draws every picture in its own look.
+- Write the two prompts in parallel - same side, same distance - so
   the only visible difference is the feature being compared.
 
 QUALITY GUIDELINES:
@@ -366,7 +365,7 @@ EXAMPLE (6-8: Mitosis vs Meiosis):
   "mode": "venn-interactive",
   "entityA": {
     "name": "Mitosis",
-    "imagePrompt": "Diagram of mitosis showing one cell dividing into two identical daughter cells with same chromosome number",
+    "imagePrompt": "Mitosis: one cell dividing into two identical daughter cells with same chromosome number",
     "attributes": [
       { "category": "Number of divisions", "value": "One division cycle", "isShared": false },
       { "category": "Daughter cells produced", "value": "Two genetically identical cells", "isShared": false },
@@ -380,7 +379,7 @@ EXAMPLE (6-8: Mitosis vs Meiosis):
   },
   "entityB": {
     "name": "Meiosis",
-    "imagePrompt": "Diagram of meiosis showing one cell dividing twice to produce four non-identical daughter cells with half chromosome number",
+    "imagePrompt": "Meiosis: one cell dividing twice to produce four non-identical daughter cells with half chromosome number",
     "attributes": [
       { "category": "Number of divisions", "value": "Two division cycles (Meiosis I and II)", "isShared": false },
       { "category": "Daughter cells produced", "value": "Four genetically unique cells", "isShared": false },

@@ -1,4 +1,5 @@
 
+import { SHOW_RULE } from './pictures/look';
 import { Type, Schema, ThinkingLevel } from "./aiProvider/aiTypes";
 import {
   ItemDetailData,
@@ -79,7 +80,7 @@ const detailSchema: Schema = {
     description: { type: Type.STRING },
     realWorldApplication: { type: Type.STRING },
     funFact: { type: Type.STRING },
-    visualPrompt: { type: Type.STRING }
+    visualPrompt: { type: Type.STRING, description: SHOW_RULE }
   },
   required: ["title", "description", "realWorldApplication", "funFact", "visualPrompt"]
 };
@@ -112,31 +113,6 @@ export const generateItemDetail = async (contextTopic: string, item: string): Pr
     throw error;
   }
 }
-
-export const generateConceptImage = async (prompt: string, aspectRatio?: string): Promise<string | null> => {
-  try {
-    const response = await ai.models.generateContent({
-      model: "image",
-      contents: {
-        parts: [{ text: prompt }]
-      },
-      config: {
-        responseModalities: ['image', 'text'],
-        ...(aspectRatio ? { imageConfig: { aspectRatio } } : {}),
-      },
-    });
-
-    for (const part of response.candidates?.[0]?.content?.parts || []) {
-        if (part.inlineData) {
-            return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-        }
-    }
-    return null;
-  } catch (error) {
-    console.error("Image gen error:", error);
-    return null;
-  }
-};
 
 
 // ============================================================================

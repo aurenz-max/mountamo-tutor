@@ -1,3 +1,4 @@
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -246,7 +247,7 @@ REQUIRED INFORMATION:
 2. **Zoom Levels** (${gradeBand === '3-5' ? '2-3' : '3-4'} levels):
    For each zoom level:
    - **magnification**: Power level (e.g., "40x", "100x", "400x")
-   - **imagePrompt**: Detailed description of what the student sees at this magnification through a microscope. Be specific about shapes, colors, patterns, and relative sizes. This will be used to generate an AI image.
+   - **imagePrompt**: Detailed description of what the student sees at this magnification through a microscope. Be specific about shapes, colors, patterns, and relative sizes. ${SHOW_RULE}
    - **visibleStructures**: Array of structures visible at this magnification. Each structure needs:
      - **id**: Unique identifier (e.g., "cell-wall", "nucleus")
      - **name**: Scientific name of the structure
