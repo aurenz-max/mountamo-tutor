@@ -129,17 +129,17 @@ function Display({ params, lumina }) {
         <rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom - 12 + 16} rx="14" fill="url(#wt-sky)" />
         <path d={`M ${BX - 14} ${bottom - 70} q 120 -60 230 -10 t 220 -20 t 194 10 V ${bottom} H ${BX - 14} Z`} fill="#94a3b8" opacity="0.35" style={{ pointerEvents: 'none' }} />
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
-        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="16" rx="4" fill="#4d7c0f" style={{ pointerEvents: 'none' }} />
+        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="16" rx="4" fill="#2f7d46" style={{ pointerEvents: 'none' }} />
         <ellipse cx={BX + 7 * CELL} cy={bottom + 2} rx={150} ry={6} fill="#000" opacity="0.15" style={{ pointerEvents: 'none' }} />
         {/* the flag: how high the tower must reach */}
         <g style={{ pointerEvents: 'none' }}>
           <path d={`M ${BX} ${yOf(goalHeight)} H ${BX + COLS * CELL}`} stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" />
-          <text x={BX + COLS * CELL - 34} y={yOf(goalHeight) - 6} fontSize="30">🚩</text>
+          <Drawn x={BX + COLS * CELL - 34} y={yOf(goalHeight) - 6} fontSize="40">🚩</Drawn>
         </g>
         {/* the wind: streaks on the side it blows from, more of them for a stronger wind */}
         {(from === 'both' ? [1, -1] : [streakDir]).map((d) => (
           <g key={d} style={{ pointerEvents: 'none' }} opacity={blow && blow.d !== d ? 0.35 : 1}>
-            <text x={d > 0 ? BX + 2 : BX + COLS * CELL - 44} y={BY + 30} fontSize="34" transform={d < 0 ? `scale(-1 1) translate(${-2 * (BX + COLS * CELL - 22)} 0)` : undefined}>🌬️</text>
+            <g transform={`translate(${d > 0 ? BX + 2 : BX + COLS * CELL - 2} ${BY + 30}) scale(${d} 1)`} fill="none" stroke="#bae6fd" strokeWidth="4" strokeLinecap="round"><path d="M 2 -20 h 22 q 10 0 10 -8 q 0 -6 -6 -6 q -5 0 -5 5 M 2 -12 h 34 M 2 -4 h 18 q 9 0 9 7" /></g>
             {Array.from({ length: streaks }, (_, i) => {
               const y = BY + 50 + i * ((ROWS * CELL - 80) / streaks), shift = blow && blow.d === d && !blow.done ? ((blow.k * 600 + i * 37) % 120) : 0;
               const x0 = d > 0 ? BX + 4 + shift : BX + COLS * CELL - 4 - shift;

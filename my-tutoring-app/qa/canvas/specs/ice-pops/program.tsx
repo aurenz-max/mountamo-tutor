@@ -182,7 +182,6 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
           <linearGradient id="ipSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.7" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
-          <radialGradient id="ipGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.45" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
           <linearGradient id="ipBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef08a" stopOpacity="0.5" /><stop offset="1" stopColor="#fef08a" stopOpacity="0" /></linearGradient>
           <linearGradient id="ipShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <linearGradient id="ipIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.75" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.15" /><stop offset="1" stopColor="#fff" stopOpacity="0.5" /></linearGradient>
@@ -196,15 +195,12 @@ function Display({ params, lumina }) {
 .ipFlake{animation:ipFlake 4s linear infinite}@keyframes ipFlake{from{transform:translateY(-10px);opacity:0}20%{opacity:.9}to{transform:translateY(60px);opacity:0}}
 .ipDrip{animation:ipDrip 1s ease-in infinite}@keyframes ipDrip{from{transform:translateY(-10px);opacity:1}to{transform:translateY(14px);opacity:0}}
 .ipHeat{animation:ipHeat 2.4s ease-in-out infinite alternate}@keyframes ipHeat{from{transform:translateY(0);opacity:.15}to{transform:translateY(-8px);opacity:.45}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect width={W} height={H} rx="14" fill="url(#ipSky)" />
         <g style={{ pointerEvents: 'none' }}>
           {/* the hot sun over the picnic table */}
-          <circle cx="600" cy="66" r="96" fill="url(#ipGlow)" />
-          <g className="ipRays">{Array.from({ length: 12 }, (_, k) => <path key={k} d="M 600 16 L 593 0 L 607 0 Z" fill="#facc15" transform={`rotate(${k * 30} 600 66)`} />)}</g>
-          <circle cx="600" cy="66" r="36" fill="#fde047" stroke="#f59e0b" strokeWidth="3" />
-          <circle cx="589" cy="55" r="10" fill="#fff" opacity="0.45" />
-          <g className="ipCloud" fill="#fff" opacity="0.95"><circle cx="360" cy="60" r="20" /><circle cx="386" cy="50" r="26" /><circle cx="414" cy="62" r="18" /><rect x="356" y="60" width="62" height="20" rx="10" /></g>
+          <Art.Sun x={600} y={66} r={36} />
+          <g className="ipCloud"><Art.Cloud x={386} y={62} s={0.9} /></g>
           <path d="M 260 300 Q 400 240 520 280 T 680 262 V 340 H 260 Z" fill="#153423" opacity="0.6" />
           <path d={`M 250 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 264 Z`} fill="#153423" />
           <path d={`M 250 330 H ${W} V 344 H 250 Z`} fill="#153423" />
@@ -228,7 +224,7 @@ function Display({ params, lumina }) {
           <rect x="48" y="240" width="180" height="8" rx="3" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
           <rect x="48" y="390" width="180" height="8" rx="3" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
           <circle cx="138" cy="104" r="6" fill="#fef9c3" />
-          {[0, 1, 2, 3].map(k => <text key={k} className="ipFlake" x={64 + k * 46} y={130 + (k % 2) * 20} fontSize="18" fill="#fff" style={{ animationDelay: k * 0.9 + 's' }}>❄</text>)}
+          {[0, 1, 2, 3].map(k => <Drawn key={k} className="ipFlake" x={64 + k * 46} y={130 + (k % 2) * 20} fontSize="22" fill="#fff" style={{ animationDelay: k * 0.9 + 's' }}>❄</Drawn>)}
           {[0, 1, 2].map(k => <ellipse key={k} className="ipMist" cx={236} cy={150 + k * 90} rx="26" ry="9" fill="#e0f2fe" style={{ animationDelay: k * 1.1 + 's' }} />)}
           {/* the open door */}
           <path d="M 250 74 L 284 90 L 284 426 L 250 438 Z" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="2" />
