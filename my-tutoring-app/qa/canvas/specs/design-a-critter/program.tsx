@@ -189,7 +189,7 @@ function Display({ params, lumina }) {
           {critter()}
           {sinking && (place === 'ice' || place === 'desert') && <path d={`M ${pos.x - 80} ${pos.y + 20} Q ${pos.x} ${pos.y - 16} ${pos.x + 80} ${pos.y + 20} Z`} fill={place === 'ice' ? '#dbe7f7' : '#8a6038'} stroke={place === 'ice' ? '#fff' : '#dcae74'} strokeWidth="2" style={{ pointerEvents: 'none' }} />}
           {food()}
-          <rect x="12" y="12" width="230" height="416" rx="16" fill="#0f172a" opacity="0.86" style={{ pointerEvents: 'none' }} />
+          <rect x="12" y="12" width="250" height="416" rx="16" fill="#0f172a" opacity="0.86" style={{ pointerEvents: 'none' }} />
           {ROWS.map(([s, label], r) => <text key={s} x="22" y={50 + r * 92} fontSize="15" fontWeight="700" fill="#cbd5e1" style={{ pointerEvents: 'none' }}>{label}</text>)}
           {all.filter(p => dnd.held !== 'part-' + p).map(card)}
           {dnd.held && card(String(dnd.held).replace('part-', ''))}
