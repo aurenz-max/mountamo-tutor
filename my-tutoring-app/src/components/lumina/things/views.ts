@@ -13,12 +13,23 @@ const rows = list as unknown as Record<string, Omit<ViewedThing, 'id'> & { words
 
 export const viewedThing = (id: string | undefined): ViewedThing | null => (id && Object.hasOwn(rows, id) ? { id, ...rows[id] } : null);
 
-/** Names that hold a thing's word and mean something else. */
-const OTHER = /\b(digger (wasp|bee)|brussels? sprout)s?\b/g;
+/** Names that hold a thing's word and mean something else, or a kind of it that is built differently. */
+const OTHER = new RegExp(`\\b(${[
+  'digger (wasp|bee)', 'brussels? sprout', '(cable|race|racing|electric|toy|solar|police) car', 'car wash', '(sandhill|whooping|paper|origami|tower) crane',
+  '(inclined|coordinate|number|flat|geometric|paper) plane', 'jet (stream|ski|lag)', '(ceiling|hand|paper|sports|football) fan', 'computer (science|scientist|program|programmer|game|code|coding|virus|mouse|network)',
+  '(pirate|cruise|sailing|battle|war|viking) ship', '(city|electric|double decker) bus', 'van gogh', 'tractor trailer', '(dirt|motor|exercise) bike', '(to|you|we|they|your|brain) train', 'train (a|an|the|your|my|for|to)', '(steam|bullet|maglev|subway|toy|electric) train', 'steam locomotive',
+].join('|')})(e?s)?\\b`, 'g');
+
+/** Every word that names a thing, longest first, so that "dump truck" is read before "truck". */
+const WORDS = Object.entries(rows).flatMap(([id, t]) => t.words.map(word => ({ id, word }))).sort((a, b) => b.word.length - a.word.length);
 
 /** The thing a topic is about, when it names exactly one that has views. */
 export function viewedThingIn(topic: string): string | undefined {
-  const said = ` ${topic.toLowerCase().replace(/[^a-z]+/g, ' ').replace(OTHER, ' ')} `;
-  const found = Object.entries(rows).filter(([, t]) => t.words.some(w => said.includes(` ${w} `) || said.includes(` ${w}s `))).map(([id]) => id);
-  return found.length === 1 ? found[0] : undefined;
+  let said = ` ${topic.toLowerCase().replace(/[^a-z]+/g, ' ').replace(OTHER, ' ')} `;
+  const found = new Set<string>();
+  for (const { id, word } of WORDS) {
+    const left = said.replace(new RegExp(` ${word}(e?s)? `, 'g'), ' | ');
+    if (left !== said) { found.add(id); said = left; }
+  }
+  return found.size === 1 ? Array.from(found)[0] : undefined;
 }

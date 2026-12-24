@@ -802,6 +802,15 @@
     "🚲"
    ],
    "subject": "a blue bicycle with two big wheels, seen from the side",
+   "says": {
+    "whole": "A bike goes when you push the pedals.",
+    "parts": "You sit on the seat, hold the handlebars, and push the pedals.",
+    "inside": "Your feet push the pedals. They turn a big cog, the cog pulls the chain, and the chain turns the back wheel."
+   },
+   "topics": [
+    "bike",
+    "bicycle"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "it has two wheels and you pedal it",
@@ -829,19 +838,124 @@
     "drawing": {
      "file": "608a774fde88ac3a.svg",
      "width": 688,
-     "height": 454
+     "height": 454,
+     "frame": "-364.7 -207.4 688 454"
     },
     "moving": {
      "file": "fc76a97a888bfa1a.svg",
      "width": 688,
      "height": 454
+    },
+    "parts": {
+     "file": "a29950c211602593.svg",
+     "width": 688,
+     "height": 454,
+     "labels": [
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 6,
+       "y": 50.3
+      },
+      {
+       "name": "Frame",
+       "color": "#60a5fa",
+       "x": 44.4,
+       "y": 48.6,
+       "put": {
+        "x": 36,
+        "y": 48
+       }
+      },
+      {
+       "name": "Handlebars",
+       "color": "#fb923c",
+       "x": 46.6,
+       "y": 7.4
+      },
+      {
+       "name": "Seat",
+       "color": "#f472b6",
+       "x": 68.9,
+       "y": 8.8
+      },
+      {
+       "name": "Chain",
+       "color": "#fbbf24",
+       "x": 71.9,
+       "y": 57.7
+      },
+      {
+       "name": "Pedals",
+       "color": "#c084fc",
+       "x": 67.4,
+       "y": 57.5,
+       "put": {
+        "x": 52,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "inside": {
+     "file": "3badc232e4d12016.svg",
+     "width": 688,
+     "height": 454,
+     "labels": [
+      {
+       "name": "Pedals",
+       "color": "#c084fc",
+       "x": 67.4,
+       "y": 57.5,
+       "put": {
+        "x": 48,
+        "y": 26
+       }
+      },
+      {
+       "name": "Big cog",
+       "color": "#60a5fa",
+       "x": 57.9,
+       "y": 73.2,
+       "put": {
+        "x": 44,
+        "y": 100
+       }
+      },
+      {
+       "name": "Chain",
+       "color": "#fbbf24",
+       "x": 71.8,
+       "y": 68.7,
+       "put": {
+        "x": 64,
+        "y": 104
+       }
+      },
+      {
+       "name": "Small cog",
+       "color": "#f472b6",
+       "x": 82.5,
+       "y": 58.4,
+       "put": {
+        "x": 76,
+        "y": 20
+       }
+      },
+      {
+       "name": "Back wheel",
+       "color": "#22d3ee",
+       "x": 95.6,
+       "y": 42.1
+      }
+     ]
     }
    },
+   "named": "Bicycle",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bike"
-   },
-   "named": "Bicycle"
+   }
   },
   {
    "id": "bin-drawing",
@@ -1500,6 +1614,11 @@
    ],
    "emoji": [],
    "subject": "a yellow crawler bulldozer pushing a heap of earth with its blade, seen from its front left",
+   "says": {
+    "whole": "A bulldozer pushes dirt with a big, wide blade.",
+    "parts": "The tracks push it forward. The blade shoves the dirt.",
+    "inside": "The engine turns the gears. The gears turn a toothed wheel, and it pulls the track round."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it pushes piles of dirt with a wide blade",
@@ -1529,19 +1648,108 @@
     "drawing": {
      "file": "988c0540c4a779b0.svg",
      "width": 806,
-     "height": 535
+     "height": 535,
+     "frame": "-484.4 -238 806 535"
     },
     "moving": {
      "file": "956869a8881adb81.svg",
      "width": 806,
      "height": 535
+    },
+    "parts": {
+     "file": "b9f5d58ac4bcc1c1.svg",
+     "width": 806,
+     "height": 535,
+     "labels": [
+      {
+       "name": "Push arms",
+       "color": "#fb923c",
+       "x": 69,
+       "y": 72
+      },
+      {
+       "name": "Blade",
+       "color": "#c084fc",
+       "x": 41,
+       "y": 69.2
+      },
+      {
+       "name": "Tracks",
+       "color": "#22d3ee",
+       "x": 84.4,
+       "y": 73.2
+      },
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 81,
+       "y": 25.7
+      },
+      {
+       "name": "Engine cover",
+       "color": "#fbbf24",
+       "x": 55,
+       "y": 46.3,
+       "put": {
+        "x": 16,
+        "y": 14
+       }
+      },
+      {
+       "name": "Ripper",
+       "color": "#f472b6",
+       "x": 96.8,
+       "y": 47.5
+      }
+     ]
+    },
+    "inside": {
+     "file": "043cae15aa8a052b.svg",
+     "width": 806,
+     "height": 535,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 57.2,
+       "y": 38.8
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 69.3,
+       "y": 46.2
+      },
+      {
+       "name": "Toothed wheel",
+       "color": "#22d3ee",
+       "x": 91.4,
+       "y": 57,
+       "put": {
+        "x": 96,
+        "y": 92
+       }
+      },
+      {
+       "name": "Oil pump",
+       "color": "#f472b6",
+       "x": 68.4,
+       "y": 35.8
+      },
+      {
+       "name": "Ram",
+       "color": "#60a5fa",
+       "x": 48.2,
+       "y": 47.8
+      }
+     ]
     }
    },
+   "named": "Bulldozer",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bulldozer"
-   },
-   "named": "Bulldozer"
+   }
   },
   {
    "id": "bun-drawing",
@@ -1957,6 +2165,15 @@
     "🚙"
    ],
    "subject": "a shiny blue family car driving along, seen from its front left",
+   "says": {
+    "whole": "A car takes people where they want to go.",
+    "parts": "The cabin holds the people. The wheels roll. The lights show the way.",
+    "inside": "The engine burns fuel and turns the front wheels. The steering wheel points them left or right."
+   },
+   "topics": [
+    "car",
+    "automobile"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "a family rides in it with seat belts on",
@@ -1984,19 +2201,106 @@
     "drawing": {
      "file": "38900adb2c1bde90.svg",
      "width": 749,
-     "height": 348
+     "height": 348,
+     "frame": "-397.3 -154.8 749 348"
     },
     "moving": {
      "file": "5e8cdd7cd3ad5199.svg",
      "width": 749,
      "height": 348
+    },
+    "parts": {
+     "file": "d804536279146729.svg",
+     "width": 749,
+     "height": 348,
+     "labels": [
+      {
+       "name": "Cabin",
+       "color": "#c084fc",
+       "x": 72.8,
+       "y": 10.6
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 60,
+       "y": 56.8
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 86.5,
+       "y": 70.8
+      },
+      {
+       "name": "Lights",
+       "color": "#fbbf24",
+       "x": 20.6,
+       "y": 67.6
+      },
+      {
+       "name": "Mirror",
+       "color": "#f472b6",
+       "x": 54.3,
+       "y": 39.1,
+       "put": {
+        "x": 36,
+        "y": -2
+       }
+      }
+     ]
+    },
+    "inside": {
+     "file": "27eb73fcde289c82.svg",
+     "width": 749,
+     "height": 348,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 22.8,
+       "y": 47.9
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 29.2,
+       "y": 59
+      },
+      {
+       "name": "Axle",
+       "color": "#22d3ee",
+       "x": 38.2,
+       "y": 77,
+       "put": {
+        "x": 34,
+        "y": 104
+       }
+      },
+      {
+       "name": "Steering wheel",
+       "color": "#60a5fa",
+       "x": 49.8,
+       "y": 31.2,
+       "put": {
+        "x": 44,
+        "y": -3
+       }
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#fb923c",
+       "x": 72.2,
+       "y": 54.8
+      }
+     ]
     }
    },
+   "named": "Four-door sedan",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/car"
-   },
-   "named": "Four-door sedan"
+   }
   },
   {
    "id": "carrot-drawing",
@@ -2187,6 +2491,11 @@
    ],
    "emoji": [],
    "subject": "a blue and white cement mixer truck with a tilted drum, seen from its front left",
+   "says": {
+    "whole": "A cement mixer brings wet concrete to where people are building.",
+    "parts": "The drum turns all the way there. Then the concrete runs down the chute.",
+    "inside": "A spiral inside the drum stirs the concrete. When the drum turns the other way, the spiral pushes the concrete out."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "its big drum spins to mix concrete",
@@ -2217,19 +2526,94 @@
     "drawing": {
      "file": "daa8fe850f4e0d01.svg",
      "width": 734,
-     "height": 400
+     "height": 400,
+     "frame": "-395.2 -145.7 734 400"
     },
     "moving": {
      "file": "3c8f6a2bd2db680f.svg",
      "width": 734,
      "height": 400
+    },
+    "parts": {
+     "file": "c0281048c4b386f3.svg",
+     "width": 734,
+     "height": 400,
+     "labels": [
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 32.9,
+       "y": 59.8
+      },
+      {
+       "name": "Water tank",
+       "color": "#c084fc",
+       "x": 44.9,
+       "y": 28.7
+      },
+      {
+       "name": "Drum",
+       "color": "#fb923c",
+       "x": 71.5,
+       "y": 27.2
+      },
+      {
+       "name": "Chute",
+       "color": "#f472b6",
+       "x": 92.1,
+       "y": 30.7
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 78.6,
+       "y": 60.4
+      }
+     ]
+    },
+    "inside": {
+     "file": "bd3330f2d23c6c82.svg",
+     "width": 734,
+     "height": 400,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 26.8,
+       "y": 59.3
+      },
+      {
+       "name": "Drum motor",
+       "color": "#c084fc",
+       "x": 41.9,
+       "y": 46.3
+      },
+      {
+       "name": "Spiral",
+       "color": "#fb923c",
+       "x": 67.4,
+       "y": 12.8
+      },
+      {
+       "name": "Concrete",
+       "color": "#22d3ee",
+       "x": 64,
+       "y": 54.4
+      },
+      {
+       "name": "Water tank",
+       "color": "#60a5fa",
+       "x": 44.9,
+       "y": 28.7
+      }
+     ]
     }
    },
+   "named": "Concrete mixer truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cement-mixer"
-   },
-   "named": "Concrete mixer truck"
+   }
   },
   {
    "id": "cereal-drawing",
@@ -2458,6 +2842,22 @@
     "🕰️"
    ],
    "subject": "a red alarm clock with two bells",
+   "says": {
+    "whole": "A clock tells you the time.",
+    "parts": "The hands go round and point to the time. The bells ring to wake you up.",
+    "inside": "You wind up the spring. As it unwinds, it turns the gears, and the gears move the hands."
+   },
+   "topics": [
+    "alarm clock",
+    "clock works",
+    "clocks work",
+    "clock work",
+    "inside a clock",
+    "clock ticks",
+    "clocks tick",
+    "clock gears",
+    "gears in a clock"
+   ],
    "lesson": {
     "category": "home",
     "clue": "it goes tick tock and tells you the time",
@@ -2484,19 +2884,124 @@
     "drawing": {
      "file": "c761243c60f6932e.svg",
      "width": 513,
-     "height": 645
+     "height": 645,
+     "frame": "-255.1 -317.8 513 645"
     },
     "moving": {
      "file": "bf6407ad38b4e12b.svg",
      "width": 513,
      "height": 645
+    },
+    "parts": {
+     "file": "9c9c8d0bfeefef88.svg",
+     "width": 513,
+     "height": 645,
+     "labels": [
+      {
+       "name": "Short hand",
+       "color": "#f472b6",
+       "x": 40.8,
+       "y": 48.1
+      },
+      {
+       "name": "Long hand",
+       "color": "#22d3ee",
+       "x": 70.6,
+       "y": 45.8,
+       "put": {
+        "x": 86,
+        "y": 32
+       }
+      },
+      {
+       "name": "Thin hand",
+       "color": "#fb923c",
+       "x": 65.5,
+       "y": 72.3,
+       "put": {
+        "x": 86,
+        "y": 88
+       }
+      },
+      {
+       "name": "Face",
+       "color": "#60a5fa",
+       "x": 38.6,
+       "y": 70
+      },
+      {
+       "name": "Bells",
+       "color": "#fbbf24",
+       "x": 83.5,
+       "y": 10.6
+      },
+      {
+       "name": "Case",
+       "color": "#c084fc",
+       "x": 7.2,
+       "y": 64.2
+      }
+     ]
+    },
+    "inside": {
+     "file": "74f036c3396e708f.svg",
+     "width": 513,
+     "height": 645,
+     "labels": [
+      {
+       "name": "Spring",
+       "color": "#22d3ee",
+       "x": 30.8,
+       "y": 71.8,
+       "put": {
+        "x": 8,
+        "y": 88
+       }
+      },
+      {
+       "name": "Gears",
+       "color": "#fbbf24",
+       "x": 69,
+       "y": 65.6,
+       "put": {
+        "x": 90,
+        "y": 84
+       }
+      },
+      {
+       "name": "Balance wheel",
+       "color": "#c084fc",
+       "x": 66.5,
+       "y": 30.8,
+       "put": {
+        "x": 98,
+        "y": 28
+       }
+      },
+      {
+       "name": "Hands",
+       "color": "#60a5fa",
+       "x": 38.4,
+       "y": 46.8,
+       "put": {
+        "x": 6,
+        "y": 42
+       }
+      },
+      {
+       "name": "Hammer",
+       "color": "#f472b6",
+       "x": 50.2,
+       "y": 5.5
+      }
+     ]
     }
    },
+   "named": "Twin-bell alarm clock",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/clock"
-   },
-   "named": "Twin-bell alarm clock"
+   }
   },
   {
    "id": "coat-drawing",
@@ -2595,6 +3100,11 @@
     "💻"
    ],
    "subject": "an open laptop computer",
+   "says": {
+    "whole": "A computer helps you write, draw, play and find things out.",
+    "parts": "You press the keys, and the screen shows what happens.",
+    "inside": "The chip does the thinking. The battery gives it power, and the fan keeps it cool."
+   },
    "lesson": {
     "category": "things",
     "clue": "it has a screen and keys to type on",
@@ -2617,14 +3127,101 @@
     "drawing": {
      "file": "8fdc6efc6dd0bb9a.svg",
      "width": 937,
-     "height": 731
+     "height": 731,
+     "frame": "-448.8 -386.7 937 731"
+    },
+    "parts": {
+     "file": "bc96e68d4a563579.svg",
+     "width": 937,
+     "height": 731,
+     "labels": [
+      {
+       "name": "Screen",
+       "color": "#60a5fa",
+       "x": 47.7,
+       "y": 30.3
+      },
+      {
+       "name": "Keys",
+       "color": "#fb923c",
+       "x": 27.9,
+       "y": 69.3,
+       "put": {
+        "x": 2,
+        "y": 72
+       }
+      },
+      {
+       "name": "Base",
+       "color": "#c084fc",
+       "x": 83.9,
+       "y": 79.5
+      }
+     ]
+    },
+    "inside": {
+     "file": "e0b91986f30412b8.svg",
+     "width": 937,
+     "height": 731,
+     "labels": [
+      {
+       "name": "Chip",
+       "color": "#fbbf24",
+       "x": 39.3,
+       "y": 70.3,
+       "put": {
+        "x": 34,
+        "y": 34
+       }
+      },
+      {
+       "name": "Memory",
+       "color": "#f472b6",
+       "x": 22.4,
+       "y": 79,
+       "put": {
+        "x": -4,
+        "y": 78
+       }
+      },
+      {
+       "name": "Fan",
+       "color": "#22d3ee",
+       "x": 75.8,
+       "y": 67.1,
+       "put": {
+        "x": 104,
+        "y": 62
+       }
+      },
+      {
+       "name": "Battery",
+       "color": "#fb923c",
+       "x": 69.4,
+       "y": 82.8,
+       "put": {
+        "x": 66,
+        "y": 108
+       }
+      },
+      {
+       "name": "Board",
+       "color": "#60a5fa",
+       "x": 55.4,
+       "y": 65.8,
+       "put": {
+        "x": 72,
+        "y": 34
+       }
+      }
+     ]
     }
    },
+   "named": "Laptop",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/computer"
-   },
-   "named": "Laptop"
+   }
   },
   {
    "id": "cone-drawing",
@@ -2894,6 +3491,11 @@
    ],
    "emoji": [],
    "subject": "a yellow mobile crane with a long boom lifting a red steel beam on a hook, seen from its front left",
+   "says": {
+    "whole": "A crane lifts very heavy things up high.",
+    "parts": "The boom reaches up. The hook holds the load. The legs and the weight stop the crane tipping over.",
+    "inside": "The winch winds the cable in. The cable runs up over a wheel, and the hook goes up."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it lifts heavy things up high on a hook",
@@ -2928,19 +3530,106 @@
     "drawing": {
      "file": "b757933fbff2e5b9.svg",
      "width": 786,
-     "height": 808
+     "height": 808,
+     "frame": "-441.5 -477.8 786 811"
     },
     "moving": {
      "file": "03511d896b2dc7b2.svg",
      "width": 808,
      "height": 830
+    },
+    "parts": {
+     "file": "afa6e5f8b68b250b.svg",
+     "width": 786,
+     "height": 811,
+     "labels": [
+      {
+       "name": "Boom",
+       "color": "#fb923c",
+       "x": 45.2,
+       "y": 38.6
+      },
+      {
+       "name": "Hook",
+       "color": "#f472b6",
+       "x": 17.6,
+       "y": 34.1
+      },
+      {
+       "name": "Crane cab",
+       "color": "#c084fc",
+       "x": 65.5,
+       "y": 77.6
+      },
+      {
+       "name": "Truck cab",
+       "color": "#60a5fa",
+       "x": 37.6,
+       "y": 86.9
+      },
+      {
+       "name": "Legs",
+       "color": "#fbbf24",
+       "x": 95.3,
+       "y": 82.3
+      },
+      {
+       "name": "Weight",
+       "color": "#22d3ee",
+       "x": 83.9,
+       "y": 74.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "b2e872f4974c2f81.svg",
+     "width": 786,
+     "height": 811,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 76.9,
+       "y": 74.8
+      },
+      {
+       "name": "Oil pump",
+       "color": "#c084fc",
+       "x": 72.2,
+       "y": 76.2
+      },
+      {
+       "name": "Ram",
+       "color": "#60a5fa",
+       "x": 58,
+       "y": 66.7
+      },
+      {
+       "name": "Winch",
+       "color": "#fb923c",
+       "x": 74.6,
+       "y": 69.7
+      },
+      {
+       "name": "Cable",
+       "color": "#22d3ee",
+       "x": 41,
+       "y": 30.8
+      },
+      {
+       "name": "Hook",
+       "color": "#f472b6",
+       "x": 17.6,
+       "y": 34.1
+      }
+     ]
     }
    },
+   "named": "Truck-mounted mobile crane",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/crane-truck"
-   },
-   "named": "Truck-mounted mobile crane"
+   }
   },
   {
    "id": "crayon-drawing",
@@ -3602,6 +4291,11 @@
    ],
    "emoji": [],
    "subject": "a red three-axle dump truck with its steel box tipped up, seen from its front left",
+   "says": {
+    "whole": "A dump truck carries rocks and dirt, then tips them out.",
+    "parts": "The hoist pushes the box up. The tailgate swings open, and the load slides out.",
+    "inside": "The engine turns a pump. The pump pushes oil into the hoist. The hoist grows longer and tips the box."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it tips up its back to pour out rocks",
@@ -3635,19 +4329,116 @@
     "drawing": {
      "file": "202726758568bcfb.svg",
      "width": 838,
-     "height": 651
+     "height": 651,
+     "frame": "-462.4 -380.9 838 651"
     },
     "moving": {
      "file": "f28bf2b000e54f42.svg",
      "width": 864,
      "height": 679
+    },
+    "parts": {
+     "file": "f52cc6372689eb8d.svg",
+     "width": 838,
+     "height": 651,
+     "labels": [
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 44.6,
+       "y": 70.4
+      },
+      {
+       "name": "Box",
+       "color": "#fb923c",
+       "x": 82.9,
+       "y": 42.6
+      },
+      {
+       "name": "Tailgate",
+       "color": "#f472b6",
+       "x": 96.5,
+       "y": 60.9
+      },
+      {
+       "name": "Hoist",
+       "color": "#c084fc",
+       "x": 54.3,
+       "y": 41.5,
+       "put": {
+        "x": 30,
+        "y": 28
+       }
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 74.5,
+       "y": 74.5
+      },
+      {
+       "name": "Exhaust pipe",
+       "color": "#fbbf24",
+       "x": 51.5,
+       "y": 45.5,
+       "put": {
+        "x": 18,
+        "y": 38
+       }
+      }
+     ]
+    },
+    "inside": {
+     "file": "8cec87ff8eed0e72.svg",
+     "width": 838,
+     "height": 651,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 24.9,
+       "y": 70.6
+      },
+      {
+       "name": "Gears",
+       "color": "#60a5fa",
+       "x": 34.6,
+       "y": 71.9,
+       "put": {
+        "x": 34,
+        "y": 97
+       }
+      },
+      {
+       "name": "Oil pump",
+       "color": "#c084fc",
+       "x": 42.9,
+       "y": 67
+      },
+      {
+       "name": "Hose",
+       "color": "#22d3ee",
+       "x": 46.3,
+       "y": 71.5
+      },
+      {
+       "name": "Hoist",
+       "color": "#fb923c",
+       "x": 51.8,
+       "y": 52.9,
+       "put": {
+        "x": 30,
+        "y": 26
+       }
+      }
+     ]
     }
    },
+   "named": "Dump truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/dump-truck"
-   },
-   "named": "Dump truck"
+   }
   },
   {
    "id": "eagle-drawing",
@@ -3981,6 +4772,11 @@
     "🪭"
    ],
    "subject": "an electric desk fan with three blue blades behind a wire guard",
+   "says": {
+    "whole": "A fan blows air to keep you cool.",
+    "parts": "The blades spin and push the air. The guard keeps your fingers safe.",
+    "inside": "Electricity goes up the wires to the motor. The motor spins the shaft, and the blades spin with it."
+   },
    "lesson": {
     "category": "object",
     "clue": "it blows air to keep you cool",
@@ -4009,19 +4805,90 @@
     "drawing": {
      "file": "f174225af7d13255.svg",
      "width": 585,
-     "height": 913
+     "height": 913,
+     "frame": "-306.2 -450.4 585 913"
     },
     "moving": {
      "file": "3d56aeeaa0bb3c41.svg",
      "width": 585,
      "height": 913
+    },
+    "parts": {
+     "file": "82b70e4b9d8d32a8.svg",
+     "width": 585,
+     "height": 913,
+     "labels": [
+      {
+       "name": "Blades",
+       "color": "#fb923c",
+       "x": 36.7,
+       "y": 14.1
+      },
+      {
+       "name": "Guard",
+       "color": "#22d3ee",
+       "x": 83.8,
+       "y": 12.3
+      },
+      {
+       "name": "Buttons",
+       "color": "#f472b6",
+       "x": 71.4,
+       "y": 89
+      },
+      {
+       "name": "Base",
+       "color": "#60a5fa",
+       "x": 28.9,
+       "y": 90.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "5549e8ffecc4e06e.svg",
+     "width": 585,
+     "height": 913,
+     "labels": [
+      {
+       "name": "Motor",
+       "color": "#c084fc",
+       "x": 56.5,
+       "y": 30.6,
+       "put": {
+        "x": 88,
+        "y": 14
+       }
+      },
+      {
+       "name": "Shaft",
+       "color": "#fbbf24",
+       "x": 56.2,
+       "y": 34.9,
+       "put": {
+        "x": 10,
+        "y": 14
+       }
+      },
+      {
+       "name": "Wires",
+       "color": "#22d3ee",
+       "x": 49.8,
+       "y": 64.3
+      },
+      {
+       "name": "Buttons",
+       "color": "#f472b6",
+       "x": 71.4,
+       "y": 89
+      }
+     ]
     }
    },
+   "named": "Table fan",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fan"
-   },
-   "named": "Table fan"
+   }
   },
   {
    "id": "feather-drawing",
@@ -4693,6 +5560,17 @@
    ],
    "emoji": [],
    "subject": "a blue and yellow freight train on its track: a locomotive pulling a coal wagon, a boxcar, a tank wagon and containers, seen from its front left",
+   "says": {
+    "whole": "A freight train carries heavy things a very long way.",
+    "parts": "One locomotive pulls all the cars. Each car carries something different.",
+    "inside": "Look inside the cars. There is coal, then boxes, then oil. Strong hooks join the cars together."
+   },
+   "topics": [
+    "freight train",
+    "freight car",
+    "cargo train",
+    "train car"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "it pulls a long line of wagons along the rails",
@@ -4730,19 +5608,100 @@
     "drawing": {
      "file": "511f541389ea715f.svg",
      "width": 2389,
-     "height": 881
+     "height": 881,
+     "frame": "-1259.9 -344.9 2389 881"
     },
     "moving": {
      "file": "b0b709b97b5f824b.svg",
      "width": 2389,
      "height": 881
+    },
+    "parts": {
+     "file": "34e9ad9ad7851a66.svg",
+     "width": 2389,
+     "height": 881,
+     "labels": [
+      {
+       "name": "Locomotive",
+       "color": "#60a5fa",
+       "x": 44.1,
+       "y": 33.8
+      },
+      {
+       "name": "Coal car",
+       "color": "#c084fc",
+       "x": 68.7,
+       "y": 26.1
+      },
+      {
+       "name": "Boxcar",
+       "color": "#fb923c",
+       "x": 80.7,
+       "y": 15.7
+      },
+      {
+       "name": "Tank car",
+       "color": "#f472b6",
+       "x": 89,
+       "y": 10.6
+      },
+      {
+       "name": "Containers",
+       "color": "#fbbf24",
+       "x": 95.3,
+       "y": 6.3
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 26.7,
+       "y": 71.1
+      }
+     ]
+    },
+    "inside": {
+     "file": "1c0e7f1fe795e6ca.svg",
+     "width": 2389,
+     "height": 881,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 44.8,
+       "y": 32.2
+      },
+      {
+       "name": "Hook",
+       "color": "#22d3ee",
+       "x": 57,
+       "y": 41.1
+      },
+      {
+       "name": "Coal",
+       "color": "#c084fc",
+       "x": 68.1,
+       "y": 26
+      },
+      {
+       "name": "Boxes",
+       "color": "#fb923c",
+       "x": 80,
+       "y": 15.6
+      },
+      {
+       "name": "Oil",
+       "color": "#f472b6",
+       "x": 88.8,
+       "y": 11.9
+      }
+     ]
     }
    },
+   "named": "Freight train",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
-   },
-   "named": "Freight train"
+   }
   },
   {
    "id": "fried-egg-drawing",
@@ -5370,6 +6329,11 @@
     "🚁"
    ],
    "subject": "a red and white rescue helicopter with its blades spinning, seen from its front left",
+   "says": {
+    "whole": "A helicopter can go straight up, and it can stay still in the air.",
+    "parts": "The big rotor lifts it up. The small tail rotor stops it spinning round.",
+    "inside": "One engine turns the big rotor. A long shaft in the tail turns the small rotor too."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "its big blades spin on top so it can fly straight up",
@@ -5395,19 +6359,126 @@
     "drawing": {
      "file": "88348d51f89d9e86.svg",
      "width": 689,
-     "height": 369
+     "height": 369,
+     "frame": "-369.3 -148.5 689 369"
     },
     "moving": {
      "file": "1c81030b67a3bf96.svg",
      "width": 794,
      "height": 372
+    },
+    "parts": {
+     "file": "950b11bde78e1986.svg",
+     "width": 689,
+     "height": 369,
+     "labels": [
+      {
+       "name": "Rotor",
+       "color": "#fb923c",
+       "x": 32.2,
+       "y": 12.7
+      },
+      {
+       "name": "Tail rotor",
+       "color": "#c084fc",
+       "x": 94.2,
+       "y": 16.5
+      },
+      {
+       "name": "Tail",
+       "color": "#f472b6",
+       "x": 94.9,
+       "y": 7.7,
+       "put": {
+        "x": 102,
+        "y": 8
+       }
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 63.8,
+       "y": 43.8
+      },
+      {
+       "name": "Engine cover",
+       "color": "#fbbf24",
+       "x": 53.1,
+       "y": 26.9,
+       "put": {
+        "x": 74,
+        "y": 14
+       }
+      },
+      {
+       "name": "Skids",
+       "color": "#22d3ee",
+       "x": 60.3,
+       "y": 85.4
+      }
+     ]
+    },
+    "inside": {
+     "file": "7748b5104a625967.svg",
+     "width": 689,
+     "height": 369,
+     "labels": [
+      {
+       "name": "Rotor",
+       "color": "#fb923c",
+       "x": 32.2,
+       "y": 12.7
+      },
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 57.4,
+       "y": 27.6,
+       "put": {
+        "x": 72,
+        "y": 20
+       }
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 47.8,
+       "y": 37,
+       "put": {
+        "x": 30,
+        "y": 26
+       }
+      },
+      {
+       "name": "Tail shaft",
+       "color": "#22d3ee",
+       "x": 77.4,
+       "y": 29.7,
+       "put": {
+        "x": 92,
+        "y": 46
+       }
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#f472b6",
+       "x": 56.8,
+       "y": 62.3
+      },
+      {
+       "name": "Seats",
+       "color": "#60a5fa",
+       "x": 37.2,
+       "y": 55.9
+      }
+     ]
     }
    },
+   "named": "helicopter",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/helicopter"
-   },
-   "named": "helicopter"
+   }
   },
   {
    "id": "hen-drawing",
@@ -6000,6 +7071,19 @@
     "🛫"
    ],
    "subject": "a white and blue passenger jet in the air with its wheels down, seen from its front left",
+   "says": {
+    "whole": "A jet plane carries lots of people high up in the sky.",
+    "parts": "The engines push it along. Air moves over the wings and lifts it up.",
+    "inside": "People sit on top, and their bags ride below. The wings are full of fuel for the engines."
+   },
+   "topics": [
+    "jet",
+    "airplane",
+    "plane",
+    "jet plane",
+    "jet engine",
+    "airliner"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "it flies people high over the clouds",
@@ -6027,19 +7111,98 @@
     "drawing": {
      "file": "a94da2efea8650fe.svg",
      "width": 874,
-     "height": 423
+     "height": 423,
+     "frame": "-432.5 -213 874 423"
     },
     "moving": {
      "file": "aeb6a67e295bdfc8.svg",
      "width": 874,
      "height": 424
+    },
+    "parts": {
+     "file": "fcff13025f99f55a.svg",
+     "width": 874,
+     "height": 423,
+     "labels": [
+      {
+       "name": "Wings",
+       "color": "#fb923c",
+       "x": 75.4,
+       "y": 67.9
+      },
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 55.2,
+       "y": 79.1
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 29.8,
+       "y": 59.3
+      },
+      {
+       "name": "Tail",
+       "color": "#c084fc",
+       "x": 78.2,
+       "y": 19
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 17.8,
+       "y": 93.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "5271262992ce4378.svg",
+     "width": 874,
+     "height": 423,
+     "labels": [
+      {
+       "name": "Pilot seats",
+       "color": "#22d3ee",
+       "x": 12.6,
+       "y": 72.6
+      },
+      {
+       "name": "Seats",
+       "color": "#60a5fa",
+       "x": 38.8,
+       "y": 62.4
+      },
+      {
+       "name": "Bags",
+       "color": "#f472b6",
+       "x": 30.9,
+       "y": 73.8
+      },
+      {
+       "name": "Fuel",
+       "color": "#c084fc",
+       "x": 69.7,
+       "y": 66.9
+      },
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 56.3,
+       "y": 75.5,
+       "put": {
+        "x": 36,
+        "y": 100
+       }
+      }
+     ]
     }
    },
+   "named": "Passenger jet",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/jet"
-   },
-   "named": "Passenger jet"
+   }
   },
   {
    "id": "jug-drawing",
@@ -6705,6 +7868,17 @@
     "🚆"
    ],
    "subject": "a blue six-axle diesel freight locomotive on its track, nose to the left",
+   "says": {
+    "whole": "A locomotive is the strong front of a train. It pulls all the cars.",
+    "parts": "The driver sits in the cab. Behind it, a long cover hides a huge engine.",
+    "inside": "The engine turns a generator, and that makes electricity. The electricity runs to motors that turn the wheels."
+   },
+   "topics": [
+    "locomotive",
+    "train",
+    "train engine",
+    "diesel train"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "it pulls heavy loads along two metal rails",
@@ -6737,14 +7911,103 @@
     "drawing": {
      "file": "e6f921ff0f0d8f0f.svg",
      "width": 1322,
-     "height": 529
+     "height": 529,
+     "frame": "-739 -212.1 1322 529"
+    },
+    "parts": {
+     "file": "ee239715d2ea98fc.svg",
+     "width": 1322,
+     "height": 529,
+     "labels": [
+      {
+       "name": "Nose",
+       "color": "#f472b6",
+       "x": 27.2,
+       "y": 49.3
+      },
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 39.2,
+       "y": 47.8,
+       "put": {
+        "x": 30,
+        "y": 0
+       }
+      },
+      {
+       "name": "Engine cover",
+       "color": "#fbbf24",
+       "x": 68.8,
+       "y": 23.4
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#c084fc",
+       "x": 68.5,
+       "y": 54.8
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 35.7,
+       "y": 71.2
+      }
+     ]
+    },
+    "inside": {
+     "file": "dcdf4a33bc797248.svg",
+     "width": 1322,
+     "height": 529,
+     "labels": [
+      {
+       "name": "Generator",
+       "color": "#c084fc",
+       "x": 58.3,
+       "y": 29.4
+      },
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 72.1,
+       "y": 22.3
+      },
+      {
+       "name": "Fans",
+       "color": "#60a5fa",
+       "x": 83.4,
+       "y": 5.1
+      },
+      {
+       "name": "Wires",
+       "color": "#22d3ee",
+       "x": 50.1,
+       "y": 51.6,
+       "put": {
+        "x": 38,
+        "y": 102
+       }
+      },
+      {
+       "name": "Motors",
+       "color": "#fb923c",
+       "x": 36,
+       "y": 65.7
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#f472b6",
+       "x": 70.2,
+       "y": 54.1
+      }
+     ]
     }
    },
+   "named": "Diesel locomotive",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/locomotive"
-   },
-   "named": "Diesel locomotive"
+   }
   },
   {
    "id": "log-drawing",
@@ -8240,6 +9503,15 @@
     "🛻"
    ],
    "subject": "a red pickup truck with crates in its open back, seen from its front left",
+   "says": {
+    "whole": "A pickup truck carries things in its open bed.",
+    "parts": "People ride in the cab. The boxes ride in the bed.",
+    "inside": "The engine turns a long shaft. The shaft turns the back wheels."
+   },
+   "topics": [
+    "pickup truck",
+    "pickup"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "it has an open back for carrying things",
@@ -8267,19 +9539,108 @@
     "drawing": {
      "file": "6dfb4682f4ee1bb0.svg",
      "width": 769,
-     "height": 363
+     "height": 363,
+     "frame": "-421.4 -159.2 769 363"
     },
     "moving": {
      "file": "210af5e00666135d.svg",
      "width": 769,
      "height": 363
+    },
+    "parts": {
+     "file": "3e640c20a972d5ea.svg",
+     "width": 769,
+     "height": 363,
+     "labels": [
+      {
+       "name": "Cab",
+       "color": "#c084fc",
+       "x": 64.5,
+       "y": 15.6
+      },
+      {
+       "name": "Bed",
+       "color": "#fb923c",
+       "x": 78.5,
+       "y": 40
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 61.4,
+       "y": 55.5
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 86.5,
+       "y": 66.8
+      },
+      {
+       "name": "Lights",
+       "color": "#fbbf24",
+       "x": 20.9,
+       "y": 68.9
+      },
+      {
+       "name": "Mirror",
+       "color": "#f472b6",
+       "x": 55.2,
+       "y": 41.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "4251c4b42ffa4cda.svg",
+     "width": 769,
+     "height": 363,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 28.4,
+       "y": 53
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 40.6,
+       "y": 55.2,
+       "put": {
+        "x": 36,
+        "y": 104
+       }
+      },
+      {
+       "name": "Shaft",
+       "color": "#60a5fa",
+       "x": 51.8,
+       "y": 52.9,
+       "put": {
+        "x": 46,
+        "y": 20
+       }
+      },
+      {
+       "name": "Axle",
+       "color": "#22d3ee",
+       "x": 84.4,
+       "y": 55.9
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#f472b6",
+       "x": 71.2,
+       "y": 59.1
+      }
+     ]
     }
    },
+   "named": "Pickup truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pickup-truck"
-   },
-   "named": "Pickup truck"
+   }
   },
   {
    "id": "pie-drawing",
@@ -9109,6 +10470,11 @@
     "🤖"
    ],
    "subject": "a friendly blue and silver robot",
+   "says": {
+    "whole": "A robot is a machine that can move and do jobs.",
+    "parts": "It has a head, a body, arms and legs, just like you.",
+    "inside": "The computer in its head is like a brain. It tells the motors to move, and the battery gives them power."
+   },
    "lesson": {
     "category": "toys",
     "clue": "it is a machine with a face and beeps",
@@ -9135,19 +10501,114 @@
     "drawing": {
      "file": "28025125df9f0a52.svg",
      "width": 632,
-     "height": 702
+     "height": 702,
+     "frame": "-252.5 -348.7 632 703"
     },
     "moving": {
      "file": "ce55c4c4622f25a2.svg",
      "width": 658,
      "height": 702
+    },
+    "parts": {
+     "file": "7362bf45eb255cd9.svg",
+     "width": 632,
+     "height": 703,
+     "labels": [
+      {
+       "name": "Antenna",
+       "color": "#f472b6",
+       "x": 40.3,
+       "y": 5.2
+      },
+      {
+       "name": "Buttons",
+       "color": "#fbbf24",
+       "x": 52.5,
+       "y": 60.7,
+       "put": {
+        "x": 96,
+        "y": 62
+       }
+      },
+      {
+       "name": "Head",
+       "color": "#60a5fa",
+       "x": 25.1,
+       "y": 21
+      },
+      {
+       "name": "Body",
+       "color": "#c084fc",
+       "x": 26.1,
+       "y": 77.9
+      },
+      {
+       "name": "Arms",
+       "color": "#fb923c",
+       "x": 11.5,
+       "y": 78.6
+      },
+      {
+       "name": "Legs",
+       "color": "#22d3ee",
+       "x": 58,
+       "y": 93.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "6247e583f9f2bf72.svg",
+     "width": 632,
+     "height": 703,
+     "labels": [
+      {
+       "name": "Computer",
+       "color": "#fbbf24",
+       "x": 42.2,
+       "y": 25.4,
+       "put": {
+        "x": 92,
+        "y": 20
+       }
+      },
+      {
+       "name": "Wires",
+       "color": "#22d3ee",
+       "x": 40.4,
+       "y": 46.2,
+       "put": {
+        "x": 92,
+        "y": 42
+       }
+      },
+      {
+       "name": "Motors",
+       "color": "#c084fc",
+       "x": 27,
+       "y": 52.9,
+       "put": {
+        "x": -6,
+        "y": 34
+       }
+      },
+      {
+       "name": "Battery",
+       "color": "#fb923c",
+       "x": 48,
+       "y": 72.5,
+       "put": {
+        "x": 96,
+        "y": 80
+       }
+      }
+     ]
     }
    },
+   "named": "Robot",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/robot"
-   },
-   "named": "Robot"
+   }
   },
   {
    "id": "rock-drawing",
@@ -9204,6 +10665,16 @@
     "🚀"
    ],
    "subject": "a white and red rocket flying up with fire coming from its engine",
+   "says": {
+    "whole": "A rocket flies all the way up into space.",
+    "parts": "Fire shoots down out of the engine. That pushes the rocket up.",
+    "inside": "Fuel and oxygen meet in the engine and burn. Hot gas shoots down, and the rocket goes up."
+   },
+   "topics": [
+    "rocket",
+    "rocket ship",
+    "spaceship"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "it blasts off to space",
@@ -9230,19 +10701,126 @@
     "drawing": {
      "file": "d81cb006d892a7b5.svg",
      "width": 320,
-     "height": 738
+     "height": 738,
+     "frame": "-193.3 -332.8 320 738"
     },
     "moving": {
      "file": "ed9956275a294f8a.svg",
      "width": 320,
      "height": 769
+    },
+    "parts": {
+     "file": "c87d7787fbecce29.svg",
+     "width": 320,
+     "height": 738,
+     "labels": [
+      {
+       "name": "Nose",
+       "color": "#f472b6",
+       "x": 88.4,
+       "y": 14.3
+      },
+      {
+       "name": "Windows",
+       "color": "#22d3ee",
+       "x": 76.9,
+       "y": 36.8,
+       "put": {
+        "x": 110,
+        "y": 34
+       }
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 58.3,
+       "y": 52.6,
+       "put": {
+        "x": 0,
+        "y": 44
+       }
+      },
+      {
+       "name": "Fins",
+       "color": "#fb923c",
+       "x": 85.9,
+       "y": 68.7
+      },
+      {
+       "name": "Engine",
+       "color": "#c084fc",
+       "x": 50.8,
+       "y": 71
+      },
+      {
+       "name": "Flame",
+       "color": "#fbbf24",
+       "x": 39.8,
+       "y": 85.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "308686032c5d03b5.svg",
+     "width": 320,
+     "height": 738,
+     "labels": [
+      {
+       "name": "Parachute",
+       "color": "#f472b6",
+       "x": 84.4,
+       "y": 16.9
+      },
+      {
+       "name": "Seat",
+       "color": "#60a5fa",
+       "x": 68.1,
+       "y": 27,
+       "put": {
+        "x": 2,
+        "y": 26
+       }
+      },
+      {
+       "name": "Oxygen",
+       "color": "#22d3ee",
+       "x": 66,
+       "y": 42.5
+      },
+      {
+       "name": "Fuel",
+       "color": "#fbbf24",
+       "x": 58.2,
+       "y": 54.7
+      },
+      {
+       "name": "Pumps",
+       "color": "#c084fc",
+       "x": 59.2,
+       "y": 62.8,
+       "put": {
+        "x": 106,
+        "y": 62
+       }
+      },
+      {
+       "name": "Engine",
+       "color": "#fb923c",
+       "x": 47.5,
+       "y": 72.4,
+       "put": {
+        "x": 92,
+        "y": 90
+       }
+      }
+     ]
     }
    },
+   "named": "Cartoon rocket",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/rocket"
-   },
-   "named": "Cartoon rocket"
+   }
   },
   {
    "id": "rooster-drawing",
@@ -9423,6 +11001,16 @@
     "⛵"
    ],
    "subject": "a red sailboat with white sails on blue water",
+   "says": {
+    "whole": "A sailboat has no engine. The wind pushes it along.",
+    "parts": "The sails catch the wind. The mast holds them up.",
+    "inside": "Under the water, a heavy keel stops the boat tipping over. The tiller turns the rudder to steer."
+   },
+   "topics": [
+    "sailboat",
+    "sail boat",
+    "sailing boat"
+   ],
    "lesson": {
     "category": "things that go",
     "clue": "the wind pushes it over the water",
@@ -9449,19 +11037,100 @@
     "drawing": {
      "file": "6d5f4c8513a43644.svg",
      "width": 844,
-     "height": 740
+     "height": 740,
+     "frame": "-433.3 -360.5 844 841"
     },
     "moving": {
      "file": "1bce4abdb883ae6f.svg",
      "width": 845,
      "height": 746
+    },
+    "parts": {
+     "file": "e68fb596de5f474d.svg",
+     "width": 844,
+     "height": 841,
+     "labels": [
+      {
+       "name": "Big sail",
+       "color": "#fb923c",
+       "x": 42.7,
+       "y": 44.7
+      },
+      {
+       "name": "Small sail",
+       "color": "#c084fc",
+       "x": 64.5,
+       "y": 47.8
+      },
+      {
+       "name": "Flag",
+       "color": "#f472b6",
+       "x": 52,
+       "y": 4.1
+      },
+      {
+       "name": "Mast",
+       "color": "#fbbf24",
+       "x": 54.5,
+       "y": 23.9,
+       "put": {
+        "x": 88,
+        "y": 14
+       }
+      },
+      {
+       "name": "Hull",
+       "color": "#60a5fa",
+       "x": 46.1,
+       "y": 72,
+       "put": {
+        "x": 104,
+        "y": 74
+       }
+      },
+      {
+       "name": "Water",
+       "color": "#22d3ee",
+       "x": 76.4,
+       "y": 82.7,
+       "put": {
+        "x": 60,
+        "y": 106
+       }
+      }
+     ]
+    },
+    "inside": {
+     "file": "4a11530401ba6f77.svg",
+     "width": 844,
+     "height": 841,
+     "labels": [
+      {
+       "name": "Tiller",
+       "color": "#fbbf24",
+       "x": 30.1,
+       "y": 62.4
+      },
+      {
+       "name": "Rudder",
+       "color": "#22d3ee",
+       "x": 19.4,
+       "y": 86.9
+      },
+      {
+       "name": "Keel",
+       "color": "#c084fc",
+       "x": 52.5,
+       "y": 88.7
+      }
+     ]
     }
    },
+   "named": "Sailboat",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sailboat"
-   },
-   "named": "Sailboat"
+   }
   },
   {
    "id": "sandwich-drawing",
@@ -9594,6 +11263,11 @@
    ],
    "emoji": [],
    "subject": "a yellow school bus with a red stop sign on its side, seen from its front left",
+   "says": {
+    "whole": "A school bus takes many children to school and home again.",
+    "parts": "When the bus stops, the stop sign swings out. Then every car has to wait.",
+    "inside": "There are lots of seats inside. The engine turns a long shaft under the floor, and it turns the back wheels."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it is yellow and takes children to class",
@@ -9623,19 +11297,108 @@
     "drawing": {
      "file": "c96e321e029acb9b.svg",
      "width": 756,
-     "height": 339
+     "height": 339,
+     "frame": "-412 -135.9 756 339"
     },
     "moving": {
      "file": "a89bd04168d99522.svg",
      "width": 756,
      "height": 339
+    },
+    "parts": {
+     "file": "9e09ff6b6edd5adf.svg",
+     "width": 756,
+     "height": 339,
+     "labels": [
+      {
+       "name": "Hood",
+       "color": "#fbbf24",
+       "x": 27.4,
+       "y": 60.2
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 72.7,
+       "y": 52.9
+      },
+      {
+       "name": "Stop sign",
+       "color": "#f472b6",
+       "x": 50.6,
+       "y": 59.9,
+       "put": {
+        "x": 22,
+        "y": 103
+       }
+      },
+      {
+       "name": "Mirror",
+       "color": "#c084fc",
+       "x": 20.2,
+       "y": 45.8
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 82.8,
+       "y": 70
+      },
+      {
+       "name": "Lights",
+       "color": "#fb923c",
+       "x": 14.9,
+       "y": 69.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "d9fb26840898bb9c.svg",
+     "width": 756,
+     "height": 339,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 22,
+       "y": 59.3
+      },
+      {
+       "name": "Driver’s seat",
+       "color": "#f472b6",
+       "x": 42.3,
+       "y": 43.7
+      },
+      {
+       "name": "Seats",
+       "color": "#60a5fa",
+       "x": 76.6,
+       "y": 37.4
+      },
+      {
+       "name": "Shaft",
+       "color": "#22d3ee",
+       "x": 45.9,
+       "y": 61.1,
+       "put": {
+        "x": 44,
+        "y": 106
+       }
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#fb923c",
+       "x": 63.5,
+       "y": 63.8
+      }
+     ]
     }
    },
+   "named": "School bus",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/school-bus"
-   },
-   "named": "School bus"
+   }
   },
   {
    "id": "school-drawing",
@@ -10016,6 +11779,11 @@
     "🚢"
    ],
    "subject": "a big cargo ship stacked with colored containers, sailing on blue water, seen from its front left",
+   "says": {
+    "whole": "A cargo ship carries huge boxes across the sea.",
+    "parts": "The containers are full of things people buy. The captain steers from the bridge.",
+    "inside": "Under the water, a big engine turns the propeller. The propeller pushes the ship along, and the rudder steers."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it carries big boxes across the sea",
@@ -10043,19 +11811,114 @@
     "drawing": {
      "file": "6e34023d1bc50f33.svg",
      "width": 1207,
-     "height": 591
+     "height": 591,
+     "frame": "-698.7 -318.3 1207 591"
     },
     "moving": {
      "file": "820cae7c827c3f18.svg",
      "width": 1207,
      "height": 592
+    },
+    "parts": {
+     "file": "1b48f6d61006db30.svg",
+     "width": 1207,
+     "height": 591,
+     "labels": [
+      {
+       "name": "Hull",
+       "color": "#60a5fa",
+       "x": 47.1,
+       "y": 63
+      },
+      {
+       "name": "Containers",
+       "color": "#fb923c",
+       "x": 60.9,
+       "y": 35.2
+      },
+      {
+       "name": "Bridge",
+       "color": "#c084fc",
+       "x": 81.2,
+       "y": 19.5
+      },
+      {
+       "name": "Funnel",
+       "color": "#fbbf24",
+       "x": 83.7,
+       "y": 30.5
+      },
+      {
+       "name": "Sea",
+       "color": "#22d3ee",
+       "x": 65.4,
+       "y": 76.8
+      },
+      {
+       "name": "Mast",
+       "color": "#f472b6",
+       "x": 22,
+       "y": 46.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "60207feb644d1d23.svg",
+     "width": 1207,
+     "height": 591,
+     "labels": [
+      {
+       "name": "Containers",
+       "color": "#c084fc",
+       "x": 54.4,
+       "y": 66.6
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#60a5fa",
+       "x": 69.2,
+       "y": 68
+      },
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 76.4,
+       "y": 55.3
+      },
+      {
+       "name": "Shaft",
+       "color": "#22d3ee",
+       "x": 81.8,
+       "y": 61.7,
+       "put": {
+        "x": 84,
+        "y": 106
+       }
+      },
+      {
+       "name": "Propeller",
+       "color": "#fb923c",
+       "x": 86.3,
+       "y": 63,
+       "put": {
+        "x": 97,
+        "y": 97
+       }
+      },
+      {
+       "name": "Rudder",
+       "color": "#f472b6",
+       "x": 88,
+       "y": 55.9
+      }
+     ]
     }
    },
+   "named": "Container ship",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ship"
-   },
-   "named": "Container ship"
+   }
   },
   {
    "id": "shirt-drawing",
@@ -10154,6 +12017,10 @@
     "🛷"
    ],
    "subject": "a wooden sled with red runners",
+   "says": {
+    "whole": "A sled slides down snowy hills.",
+    "parts": "You sit on the seat. The smooth runners slide on the snow."
+   },
    "lesson": {
     "category": "winter",
     "clue": "you ride it down a snowy hill",
@@ -10181,14 +12048,40 @@
     "drawing": {
      "file": "3e991d8929a5224c.svg",
      "width": 984,
-     "height": 379
+     "height": 379,
+     "frame": "-581 -133.3 984 379"
+    },
+    "parts": {
+     "file": "f18653fd87ff0b83.svg",
+     "width": 984,
+     "height": 379,
+     "labels": [
+      {
+       "name": "Runners",
+       "color": "#22d3ee",
+       "x": 76.5,
+       "y": 67.1
+      },
+      {
+       "name": "Seat",
+       "color": "#fb923c",
+       "x": 68.1,
+       "y": 19.1
+      },
+      {
+       "name": "Rope",
+       "color": "#c084fc",
+       "x": 2.6,
+       "y": 90.8
+      }
+     ]
     }
    },
+   "named": "Runner sled",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sled"
-   },
-   "named": "Runner sled"
+   }
   },
   {
    "id": "slide-drawing",
@@ -11096,6 +12989,16 @@
     "🚕"
    ],
    "subject": "a yellow taxi cab with a lit sign on its roof, seen from its front left",
+   "says": {
+    "whole": "A taxi is a car you pay to ride in.",
+    "parts": "The bright sign tells you that it is a taxi.",
+    "inside": "The engine burns fuel and turns the front wheels. The steering wheel points them left or right."
+   },
+   "topics": [
+    "taxi",
+    "taxi cab",
+    "taxicab"
+   ],
    "lesson": {
     "category": "vehicle",
     "clue": "you pay the driver to take you somewhere",
@@ -11123,19 +13026,116 @@
     "drawing": {
      "file": "f88e3d1cbd7fe80a.svg",
      "width": 749,
-     "height": 388
+     "height": 388,
+     "frame": "-397.3 -193.9 749 388"
     },
     "moving": {
      "file": "88f799ba864df6d0.svg",
      "width": 749,
      "height": 388
+    },
+    "parts": {
+     "file": "0189ce2f963351ed.svg",
+     "width": 749,
+     "height": 388,
+     "labels": [
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 60,
+       "y": 61
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 86.5,
+       "y": 73.6
+      },
+      {
+       "name": "Lights",
+       "color": "#fbbf24",
+       "x": 20.6,
+       "y": 70.7
+      },
+      {
+       "name": "Mirror",
+       "color": "#f472b6",
+       "x": 54.3,
+       "y": 45.1,
+       "put": {
+        "x": 36,
+        "y": -2
+       }
+      },
+      {
+       "name": "Cabin",
+       "color": "#c084fc",
+       "x": 72.8,
+       "y": 19.6
+      },
+      {
+       "name": "Taxi sign",
+       "color": "#fb923c",
+       "x": 59.1,
+       "y": 10.5,
+       "put": {
+        "x": 64,
+        "y": -5
+       }
+      }
+     ]
+    },
+    "inside": {
+     "file": "158a5c75a31ff069.svg",
+     "width": 749,
+     "height": 388,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 22.8,
+       "y": 53.1
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 29.2,
+       "y": 63
+      },
+      {
+       "name": "Axle",
+       "color": "#22d3ee",
+       "x": 38.2,
+       "y": 79.1,
+       "put": {
+        "x": 34,
+        "y": 104
+       }
+      },
+      {
+       "name": "Steering wheel",
+       "color": "#60a5fa",
+       "x": 49.8,
+       "y": 38,
+       "put": {
+        "x": 44,
+        "y": -3
+       }
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#fb923c",
+       "x": 72.2,
+       "y": 59.3
+      }
+     ]
     }
    },
+   "named": "Taxi cab",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/taxi"
-   },
-   "named": "Taxi cab"
+   }
   },
   {
    "id": "teapot-drawing",
@@ -11589,6 +13589,11 @@
     "🚜"
    ],
    "subject": "a red farm tractor with large back wheels, seen from its front left",
+   "says": {
+    "whole": "A tractor pulls heavy tools across a farm field.",
+    "parts": "The big back wheels grip the mud and push. The small front wheels steer.",
+    "inside": "The engine turns the gears. The gears turn the big wheels slowly, but very strongly."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "a farmer drives it across the field",
@@ -11616,19 +13621,98 @@
     "drawing": {
      "file": "e6a2ec2c43a50714.svg",
      "width": 696,
-     "height": 532
+     "height": 532,
+     "frame": "-342.6 -256.8 696 533"
     },
     "moving": {
      "file": "d9b8a0b1c15c1bd8.svg",
      "width": 697,
      "height": 532
+    },
+    "parts": {
+     "file": "8c620ccbdbc645b8.svg",
+     "width": 696,
+     "height": 533,
+     "labels": [
+      {
+       "name": "Big wheels",
+       "color": "#22d3ee",
+       "x": 83.3,
+       "y": 78
+      },
+      {
+       "name": "Small wheels",
+       "color": "#c084fc",
+       "x": 35.8,
+       "y": 89.8
+      },
+      {
+       "name": "Exhaust pipe",
+       "color": "#f472b6",
+       "x": 41.8,
+       "y": 24.4
+      },
+      {
+       "name": "Hood",
+       "color": "#fbbf24",
+       "x": 29.2,
+       "y": 46.4
+      },
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 66.9,
+       "y": 24.4
+      },
+      {
+       "name": "Fender",
+       "color": "#fb923c",
+       "x": 82.1,
+       "y": 32.6
+      }
+     ]
+    },
+    "inside": {
+     "file": "1f5dd2914745a80e.svg",
+     "width": 696,
+     "height": 533,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 28,
+       "y": 50
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 45.6,
+       "y": 54.3,
+       "put": {
+        "x": 38,
+        "y": 24
+       }
+      },
+      {
+       "name": "Axle",
+       "color": "#22d3ee",
+       "x": 79.6,
+       "y": 60.6
+      },
+      {
+       "name": "Tool shaft",
+       "color": "#f472b6",
+       "x": 82.1,
+       "y": 58.2
+      }
+     ]
     }
    },
+   "named": "Farm tractor",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/tractor"
-   },
-   "named": "Farm tractor"
+   }
   },
   {
    "id": "trash-truck-drawing",
@@ -11638,6 +13722,11 @@
    ],
    "emoji": [],
    "subject": "a green and white front loading trash truck lifting a blue dumpster on its yellow arms, seen from its front left",
+   "says": {
+    "whole": "A trash truck picks up trash and takes it away.",
+    "parts": "The arms lift the dumpster over the cab. The trash drops into the hopper.",
+    "inside": "A sliding wall squashes the trash into the back, so that much more fits in."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it picks up big bins and empties them",
@@ -11672,19 +13761,100 @@
     "drawing": {
      "file": "eba912c56b3daf2f.svg",
      "width": 697,
-     "height": 516
+     "height": 516,
+     "frame": "-336.8 -246.9 697 516"
     },
     "moving": {
      "file": "acd0ace30ff29071.svg",
      "width": 846,
      "height": 624
+    },
+    "parts": {
+     "file": "3169f5f9e93836a5.svg",
+     "width": 697,
+     "height": 516,
+     "labels": [
+      {
+       "name": "Dumpster",
+       "color": "#c084fc",
+       "x": 24.7,
+       "y": 11
+      },
+      {
+       "name": "Arms",
+       "color": "#fb923c",
+       "x": 61.7,
+       "y": 34.8
+      },
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 32,
+       "y": 74.2
+      },
+      {
+       "name": "Hopper",
+       "color": "#f472b6",
+       "x": 52.9,
+       "y": 63.1
+      },
+      {
+       "name": "Trash box",
+       "color": "#fbbf24",
+       "x": 85.3,
+       "y": 42.4
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 79.9,
+       "y": 70.7
+      }
+     ]
+    },
+    "inside": {
+     "file": "649b8d6efa1813e2.svg",
+     "width": 697,
+     "height": 516,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 25.9,
+       "y": 73
+      },
+      {
+       "name": "Oil pump",
+       "color": "#f472b6",
+       "x": 37.4,
+       "y": 74.1
+      },
+      {
+       "name": "Ram",
+       "color": "#60a5fa",
+       "x": 51.5,
+       "y": 58.4
+      },
+      {
+       "name": "Sliding wall",
+       "color": "#c084fc",
+       "x": 64.3,
+       "y": 50
+      },
+      {
+       "name": "Trash",
+       "color": "#22d3ee",
+       "x": 81.3,
+       "y": 51.1
+      }
+     ]
     }
    },
+   "named": "Front-loader garbage truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trash-truck"
-   },
-   "named": "Front-loader garbage truck"
+   }
   },
   {
    "id": "tree-drawing",
@@ -12055,6 +14225,11 @@
     "🚐"
    ],
    "subject": "a white and blue delivery van with parcels inside its side door, seen from its front left",
+   "says": {
+    "whole": "A delivery van brings parcels to people’s homes.",
+    "parts": "The side door slides open. The parcels ride on the shelves inside.",
+    "inside": "This van runs on electricity. The battery feeds the motor, and the motor turns the back wheels."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it brings parcels to your door",
@@ -12084,19 +14259,102 @@
     "drawing": {
      "file": "f33d4a7d97da9d2e.svg",
      "width": 733,
-     "height": 392
+     "height": 392,
+     "frame": "-396.2 -178.4 733 392"
     },
     "moving": {
      "file": "b71c574d5a983d14.svg",
      "width": 733,
      "height": 392
+    },
+    "parts": {
+     "file": "01912a55ea92368c.svg",
+     "width": 733,
+     "height": 392,
+     "labels": [
+      {
+       "name": "Side door",
+       "color": "#fb923c",
+       "x": 76.9,
+       "y": 28.9
+      },
+      {
+       "name": "Parcels",
+       "color": "#fbbf24",
+       "x": 58.4,
+       "y": 64.7,
+       "put": {
+        "x": 44,
+        "y": 103
+       }
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 47.5,
+       "y": 65.8
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 87.1,
+       "y": 75.3
+      },
+      {
+       "name": "Lights",
+       "color": "#f472b6",
+       "x": 17.2,
+       "y": 71.4
+      }
+     ]
+    },
+    "inside": {
+     "file": "d0fbe08e34e100ec.svg",
+     "width": 733,
+     "height": 392,
+     "labels": [
+      {
+       "name": "Battery",
+       "color": "#fbbf24",
+       "x": 56.6,
+       "y": 74.9
+      },
+      {
+       "name": "Motor",
+       "color": "#c084fc",
+       "x": 72.4,
+       "y": 62.9,
+       "put": {
+        "x": 84,
+        "y": 106
+       }
+      },
+      {
+       "name": "Wires",
+       "color": "#22d3ee",
+       "x": 34,
+       "y": 73.4
+      },
+      {
+       "name": "Plug",
+       "color": "#fb923c",
+       "x": 26.6,
+       "y": 68
+      },
+      {
+       "name": "Axle",
+       "color": "#60a5fa",
+       "x": 84.8,
+       "y": 66.3
+      }
+     ]
     }
    },
+   "named": "Cargo van",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/van"
-   },
-   "named": "Cargo van"
+   }
   },
   {
    "id": "wagon-drawing",
@@ -12106,6 +14364,11 @@
    ],
    "emoji": [],
    "subject": "a red toy wagon with a long black handle and colored blocks inside",
+   "says": {
+    "whole": "A wagon helps you move things that are heavy to carry.",
+    "parts": "Put things in the box. Pull the handle. The wheels roll.",
+    "inside": "Each axle is a bar that joins two wheels. The wheels turn on it, so the wagon is easy to pull."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "you pull it by its long handle",
@@ -12132,19 +14395,68 @@
     "drawing": {
      "file": "660f7fb19869ecd2.svg",
      "width": 789,
-     "height": 345
+     "height": 345,
+     "frame": "-483.1 -138.1 789 345"
     },
     "moving": {
      "file": "d01f17ff4810ec0e.svg",
      "width": 807,
      "height": 345
+    },
+    "parts": {
+     "file": "2aaf29dc962f2839.svg",
+     "width": 789,
+     "height": 345,
+     "labels": [
+      {
+       "name": "Box",
+       "color": "#fb923c",
+       "x": 80.4,
+       "y": 36.7
+      },
+      {
+       "name": "Handle",
+       "color": "#c084fc",
+       "x": 29.9,
+       "y": 54.6
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 92.8,
+       "y": 71.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "6623f9f24deed20d.svg",
+     "width": 789,
+     "height": 345,
+     "labels": [
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 92.8,
+       "y": 71.8
+      },
+      {
+       "name": "Axle",
+       "color": "#fbbf24",
+       "x": 49.2,
+       "y": 64.6,
+       "put": {
+        "x": 30,
+        "y": -4
+       }
+      }
+     ]
     }
    },
+   "named": "Red pull wagon",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/wagon"
-   },
-   "named": "Red pull wagon"
+   }
   },
   {
    "id": "water-drop-drawing",
@@ -12429,6 +14741,11 @@
    ],
    "emoji": [],
    "subject": "a yellow wheel loader holding a bucket of gravel up high beside a gravel heap, seen from its front left",
+   "says": {
+    "whole": "A wheel loader scoops up a big load and lifts it high.",
+    "parts": "The arms lift. The bucket scoops and tips.",
+    "inside": "The engine turns all four wheels. The hinge in the middle bends, and that is how the loader steers."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it scoops up gravel in a big bucket and lifts it high",
@@ -12458,19 +14775,100 @@
     "drawing": {
      "file": "9ac3da387cfbc1c3.svg",
      "width": 848,
-     "height": 524
+     "height": 524,
+     "frame": "-492.1 -213.2 848 524"
     },
     "moving": {
      "file": "858d10ee9f7da0a9.svg",
      "width": 848,
      "height": 566
+    },
+    "parts": {
+     "file": "dc4f4f5b92344efc.svg",
+     "width": 848,
+     "height": 524,
+     "labels": [
+      {
+       "name": "Bucket",
+       "color": "#c084fc",
+       "x": 40.6,
+       "y": 17.6
+      },
+      {
+       "name": "Arms",
+       "color": "#fb923c",
+       "x": 56.2,
+       "y": 34
+      },
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 77.8,
+       "y": 31.8
+      },
+      {
+       "name": "Engine cover",
+       "color": "#fbbf24",
+       "x": 91.9,
+       "y": 37.3
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 89.4,
+       "y": 68.4
+      }
+     ]
+    },
+    "inside": {
+     "file": "32cb4b4754ab90c6.svg",
+     "width": 848,
+     "height": 524,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 87.3,
+       "y": 38.5
+      },
+      {
+       "name": "Oil pump",
+       "color": "#c084fc",
+       "x": 79,
+       "y": 41.7
+      },
+      {
+       "name": "Hoses",
+       "color": "#22d3ee",
+       "x": 70.7,
+       "y": 48.3
+      },
+      {
+       "name": "Ram",
+       "color": "#60a5fa",
+       "x": 59.1,
+       "y": 52.9
+      },
+      {
+       "name": "Hinge",
+       "color": "#f472b6",
+       "x": 65.9,
+       "y": 62.1
+      },
+      {
+       "name": "Axles",
+       "color": "#fb923c",
+       "x": 85.6,
+       "y": 59.1
+      }
+     ]
     }
    },
+   "named": "Wheel loader",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/wheel-loader"
-   },
-   "named": "Wheel loader"
+   }
   },
   {
    "id": "wig-drawing",

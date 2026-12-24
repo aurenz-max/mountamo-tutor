@@ -96,6 +96,7 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - All views use the drawing's own model and camera, so a lesson can fade between them. Never move the camera for one.
 - For `inside`, build the real working parts at their real size and place, and join them: a hose ends at what it feeds.
   When a part is moved so that it shows, say so in a comment.
+  `kit/workings.mjs` has engines, gearboxes, shafts, axles, pumps, motors, tanks, batteries, pipes and seats to place.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
 - `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
 - A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
