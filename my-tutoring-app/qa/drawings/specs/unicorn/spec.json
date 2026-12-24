@@ -1,0 +1,23 @@
+{
+ "id": "unicorn",
+ "words": [
+  "unicorn"
+ ],
+ "emoji": [
+  "🦄"
+ ],
+ "kind": "animal",
+ "subject": "a white unicorn with a golden horn and a pink and purple mane",
+ "about": "A pretend horse with one horn.",
+ "shows": [
+  "pretend",
+  "stories",
+  "magic",
+  "letter U"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is a pretend horse with one horn",
+  "stand_in": "🦄"
+ }
+}

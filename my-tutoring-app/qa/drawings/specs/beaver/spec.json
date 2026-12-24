@@ -1,0 +1,23 @@
+{
+ "id": "beaver",
+ "words": [
+  "beaver"
+ ],
+ "emoji": [
+  "🦫"
+ ],
+ "kind": "animal",
+ "subject": "a brown beaver with a flat tail and big front teeth",
+ "about": "It cuts down trees with its teeth and builds a dam.",
+ "shows": [
+  "river",
+  "building",
+  "wood",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it builds a dam in the river with sticks",
+  "stand_in": "🦫"
+ }
+}
