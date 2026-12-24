@@ -129,7 +129,7 @@ function Display({ params, lumina }) {
     const c = cardAt(i);
     return <g key={it.id} id={'thing-' + it.id}>
       <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-      <Drawn x={c.x + CW / 2} y={c.y + 40} textAnchor="middle" dominantBaseline="middle" lift fontSize="56">{it.pic}</Drawn>
+      <Drawn thing={it.pic === '🦺' ? 'life-jacket' : undefined} x={c.x + CW / 2} y={c.y + 40} textAnchor="middle" dominantBaseline="middle" lift fontSize="56">{it.pic}</Drawn>
       <text x={c.x + CW / 2} y={c.y + 88} textAnchor="middle" fontSize="16" fill="#cbd5e1">{it.name}</text>
       {Array.from({ length: it.price }, (_, k) => { const r = ringAt(i, k); return (
         <circle key={k} cx={r.x} cy={r.y} r="17" fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="6 5" />); })}
