@@ -41,10 +41,10 @@ function upper(m, drop) {
   });
   m.part('crane-cab', () => {
     m.ext({ pts: round([[-0.75, 1.78], [0.5, 1.78], [0.5, 3.2], [-0.35, 3.2], [-0.78, 2.4]], [0.04, 0, 0.1, 0.12, 0.08]), from: 0.44, to: 1.12, bevel: 0.03, mat: yellow, tag: 'cab2' });
-    m.ext({ pts: round([[-0.66, 2.1], [0.36, 2.1], [0.36, 3.06], [-0.28, 3.06], [-0.66, 2.38]], 0.07), from: 1.12, to: 1.135, bevel: 0.005, mat: M.black, on: 'cab2' });
-    m.ext({ pts: round([[-0.62, 2.14], [0.32, 2.14], [0.32, 3.02], [-0.26, 3.02], [-0.62, 2.4]], 0.06), from: 1.135, to: 1.14, mat: glassDark, on: 'cab2' });
-    m.move(at(-0.78, 2.4, 0, Math.atan2(0.8, 0.43) / D - 90), () => m.ext({ pts: round(rect(-1.05, 0.04, -0.5, 0.82), 0.06), axis: 'x', from: -0.012, to: -0.003, mat: M.black, on: 'cab2' }));
-    m.move(at(-0.78, 2.4, 0, Math.atan2(0.8, 0.43) / D - 90), () => m.ext({ pts: round(rect(-1.02, 0.07, -0.53, 0.79), 0.05), axis: 'x', from: -0.018, to: -0.013, mat: glassDark, on: 'cab2' }));
+    m.ext({ pts: round([[-0.66, 2.1], [0.36, 2.1], [0.36, 3.06], [-0.28, 3.06], [-0.66, 2.38]], 0.07), from: 1.12, to: 1.135, bevel: 0.005, mat: M.black, over: 'cab2', tag: 'pane' });
+    m.ext({ pts: round([[-0.62, 2.14], [0.32, 2.14], [0.32, 3.02], [-0.26, 3.02], [-0.62, 2.4]], 0.06), from: 1.135, to: 1.14, mat: glassDark, over: ['cab2', 'pane'] });
+    m.move(at(-0.78, 2.4, 0, Math.atan2(0.8, 0.43) / D - 90), () => m.ext({ pts: round(rect(-1.05, 0.04, -0.5, 0.82), 0.06), axis: 'x', from: -0.012, to: -0.003, mat: M.black, over: 'cab2', tag: 'pane' }));
+    m.move(at(-0.78, 2.4, 0, Math.atan2(0.8, 0.43) / D - 90), () => m.ext({ pts: round(rect(-1.02, 0.07, -0.53, 0.79), 0.05), axis: 'x', from: -0.018, to: -0.013, mat: glassDark, over: ['cab2', 'pane'] }));
   });
   // The telescopic boom: four boxes, each inside the last.
   const c = Math.cos(BOOM * D), s = Math.sin(BOOM * D), B = (l, h = 0) => [HEEL[0] - l * c - h * s, HEEL[1] + l * s - h * c];

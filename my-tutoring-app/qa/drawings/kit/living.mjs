@@ -186,7 +186,7 @@ export function trace(shots, { step = 0.035, tol = 0.3, least = 5, base = 0, box
   return shots.map(s => {
     const out = [], under = fills[base][Math.floor(fills[base].length * 0.15)]?.c ?? '#111';
     const shadow = s.floor.map(r => write(r, box[0], box[1], q));
-    out.push([under, write(contour(i => s.all[i] - 0.85, s.w, s.h, tol, least), 0, 0, q)]);
+    out.push([under, write(contour(i => s.all[i] - 0.85, s.w, s.h, tol, least), 0, 0, q), names.some(m => mats[m]?.line === false) ? lineOf(fills[base].map(f => f.c)) : '']);
     names.forEach((_, m) => {
       const C = s.cover[m], T = s.tone[m]; if (!C) return;
       let top = 0, x0 = s.w, x1 = 0, y0 = s.h, y1 = 0;
@@ -199,16 +199,33 @@ export function trace(shots, { step = 0.035, tol = 0.3, least = 5, base = 0, box
       for (let i = 100; i >= 0; i--) count[i] += count[i + 1];
       const size = (l) => count[Math.min(101, Math.max(0, Math.ceil(l * 100)))], whole = size(0);
       const list = fills[m].filter(({ l }) => l <= top), kept = skip ? list.filter((f, i) => { const next = list[i + 1]; return !next || size(f.l) - size(next.l) > Math.max(30, whole * skip); }) : list;
-      for (const { l, c } of kept) { const low = first; const d = write(contour(low ? edge : (i => Math.min(edge(i), (T[i] - l) * 9)), s.w, s.h, tol, least, near), 0, 0, q); if (d) { out.push([c, d, low ? lineOf(list.map(f => f.c)) : '']); first = false; } }
+      for (const { l, c } of kept) { const low = first; const d = write(contour(low ? edge : (i => Math.min(edge(i), (T[i] - l) * 9)), s.w, s.h, tol, least, near), 0, 0, q); if (d) { out.push([c, d, low && mats[names[m]]?.line !== false ? lineOf(list.map(f => f.c)) : '']); first = false; } }
     });
     return { shadow, paths: out };
   });
 }
 
+/** The area of the outlines `write` made, in its own steps. */
+function areaOf(d) {
+  let sum = 0;
+  for (const ring of d.split('z')) {
+    const n = ring.match(/-?\d+/g)?.map(Number); if (!n) continue;
+    let x = n[0], y = n[1], a = 0;
+    for (let i = 2; i < n.length; i += 2) { const u = x + n[i], v = y + n[i + 1]; a += x * v - u * y; x = u; y = v; }
+    sum += a + x * n[1] - n[0] * y;
+  }
+  return Math.abs(sum) / 2;
+}
+/** A mark smaller than this (an eye, its glint) has no line, which would cover it. */
+const TINY = 170;
+
 export function toSvg(frames, box, { seconds, q: Q = 2 } = {}) {
   const [x, y, w, h] = box;
   /** The light round the body, then the body, with a bright line round each material. The fill goes over the line's inner half, so its width never flickers. */
-  const art = ({ paths }, n = 0) => paths.map(([, , line], i) => (line ? halo(`p${n}_${i}`, line, Q) : '')).join('') + paths.map(([c, d, line], i) => (line ? `<g stroke="${line}" stroke-width="${4 * Q}"><path id="p${n}_${i}" fill="${c}" d="${d}"/></g><use href="#p${n}_${i}"/>` : `<path fill="${c}" d="${d}"/>`)).join('');
+  const art = ({ paths }, n = 0) => {
+    const lined = paths.map(([, d, line]) => (line && areaOf(d) >= TINY * Q * Q ? line : ''));
+    return lined.map((line, i) => (line ? halo(`p${n}_${i}`, line, Q) : '')).join('') + paths.map(([c, d], i) => (lined[i] ? `<g stroke="${lined[i]}" stroke-width="${4 * Q}"><path id="p${n}_${i}" fill="${c}" d="${d}"/></g><use href="#p${n}_${i}"/>` : `<path fill="${c}" d="${d}"/>`)).join('');
+  };
   const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w * Q} ${h * Q}">`;
   if (frames.length === 1) return `${head}<g data-part="body" stroke-linejoin="round">${art(frames[0])}</g></svg>\n`;
   const n = frames.length, pc = (i) => +((i / n) * 100).toFixed(3);

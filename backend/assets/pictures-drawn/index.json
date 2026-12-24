@@ -66,18 +66,17 @@
     "short a"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, three legs at a time.",
    "forms": {
     "drawing": {
-     "file": "6c72514fa4cd9f76.svg",
+     "file": "f6bfdadfb7b51755.svg",
      "width": 889,
      "height": 457
     },
     "moving": {
-     "file": "8d5cb99031193a34.svg",
+     "file": "3d94b2abd0b5f5b9.svg",
      "width": 928,
      "height": 466
     }
@@ -113,15 +112,15 @@
     "plants and seeds"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "apple",
     "stem"
    ],
    "forms": {
     "drawing": {
-     "file": "76520d083f87ddf9.svg",
-     "width": 652,
-     "height": 640
+     "file": "14166bed9b9fb7fa.svg",
+     "width": 584,
+     "height": 628
     }
    },
    "source": {
@@ -238,7 +237,7 @@
     "rhymes with tag"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "handle",
     "bag",
     "rings",
@@ -247,9 +246,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "60ff4158ed6ea790.svg",
-     "width": 714,
-     "height": 767
+     "file": "1c3cc0d71b91f0d7.svg",
+     "width": 706,
+     "height": 757
     }
    },
    "source": {
@@ -279,21 +278,20 @@
     "rolls"
    ],
    "parts": [
-    "shadow",
     "ball"
    ],
    "forms": {
     "drawing": {
-     "file": "af6dbf1835de8b14.svg",
-     "width": 451,
-     "height": 436
+     "file": "39e7a4d3798263d7.svg",
+     "width": 416,
+     "height": 416
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ball"
    },
-   "named": "Soap bubble"
+   "named": "Glass sphere"
   },
   {
    "id": "balloon-drawing",
@@ -403,7 +401,7 @@
     "letter B"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "inside",
     "back",
     "weave",
@@ -412,9 +410,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "ea42b8539e925540.svg",
-     "width": 752,
-     "height": 666
+     "file": "0a09b82ecb2ff983.svg",
+     "width": 692,
+     "height": 662
     }
    },
    "source": {
@@ -446,21 +444,21 @@
     "letter B"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "ball",
     "lines"
    ],
    "moves": "it bounces",
    "forms": {
     "drawing": {
-     "file": "312375b6cafb2dbe.svg",
-     "width": 514,
-     "height": 445
+     "file": "2d04c0b9c2c8611a.svg",
+     "width": 447,
+     "height": 424
     },
     "moving": {
-     "file": "be1bc00d67e2816d.svg",
-     "width": 586,
-     "height": 750
+     "file": "5612536fcff0807d.svg",
+     "width": 448,
+     "height": 728
     }
    },
    "source": {
@@ -589,18 +587,17 @@
     "rhymes with chair"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, heavy and slow.",
    "forms": {
     "drawing": {
-     "file": "9d98a3379b93f0f8.svg",
+     "file": "1cbdd2a102df0bf9.svg",
      "width": 784,
      "height": 534
     },
     "moving": {
-     "file": "29a2dd1b7377bd45.svg",
+     "file": "d8d08eb4a163b4e4.svg",
      "width": 822,
      "height": 535
     }
@@ -637,7 +634,7 @@
     "rhymes with red"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "frame",
     "mattress",
     "pillow",
@@ -646,7 +643,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "7b51673aad12f42c.svg",
+     "file": "df7b96014f8c1ea9.svg",
      "width": 912,
      "height": 684
     }
@@ -655,7 +652,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bed"
    },
-   "named": "wooden bed"
+   "named": "Wooden bed"
   },
   {
    "id": "bee-drawing",
@@ -777,6 +774,7 @@
     "short i"
    ],
    "parts": [
+    "halo",
     "cloth",
     "edge",
     "duck",
@@ -784,7 +782,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "0f8a3fdf94b2d619.svg",
+     "file": "18785b76fd77812f.svg",
      "width": 543,
      "height": 716
     }
@@ -818,7 +816,7 @@
     "counting two wheels"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wheels",
     "frame",
     "pedals",
@@ -829,21 +827,21 @@
    "moves": "its wheels and pedals go round",
    "forms": {
     "drawing": {
-     "file": "6f3d929f3db8b5e5.svg",
-     "width": 703,
-     "height": 456
+     "file": "608a774fde88ac3a.svg",
+     "width": 688,
+     "height": 454
     },
     "moving": {
-     "file": "0bb9745aafb8d20d.svg",
-     "width": 703,
-     "height": 456
+     "file": "fc76a97a888bfa1a.svg",
+     "width": 688,
+     "height": 454
     }
    },
-   "named": "Bicycle",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bike"
-   }
+   },
+   "named": "Bicycle"
   },
   {
    "id": "bin-drawing",
@@ -963,13 +961,13 @@
     "rhymes with sock"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "block"
    ],
    "forms": {
     "drawing": {
-     "file": "a2a3ab80beb68d77.svg",
-     "width": 743,
+     "file": "79978872dc389d13.svg",
+     "width": 670,
      "height": 679
     }
    },
@@ -1003,22 +1001,22 @@
     "letter B"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "leaves",
     "berries"
    ],
    "forms": {
     "drawing": {
-     "file": "53a35dfa7458c52b.svg",
-     "width": 1053,
-     "height": 532
+     "file": "e5362b70287bd75f.svg",
+     "width": 1029,
+     "height": 518
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/blueberries"
    },
-   "named": "Blueberries"
+   "named": "Blueberry cluster"
   },
   {
    "id": "bone-drawing",
@@ -1129,7 +1127,7 @@
     "rhymes with suit"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "sole",
     "inside",
     "boot",
@@ -1138,9 +1136,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "cc9eb596fd7de86e.svg",
-     "width": 676,
-     "height": 662
+     "file": "c775bc9cac3620f6.svg",
+     "width": 599,
+     "height": 656
     }
    },
    "source": {
@@ -1171,13 +1169,14 @@
     "letter B"
    ],
    "parts": [
+    "halo",
     "tails",
     "loops",
     "knot"
    ],
    "forms": {
     "drawing": {
-     "file": "0c54789dc7a91915.svg",
+     "file": "a84393d8848fe241.svg",
      "width": 757,
      "height": 559
     }
@@ -1186,7 +1185,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bow"
    },
-   "named": "Decorative ribbon bow"
+   "named": "Ribbon bow"
   },
   {
    "id": "bowl-drawing",
@@ -1303,14 +1302,14 @@
     "rhymes with bed"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "loaf",
     "slices"
    ],
    "forms": {
     "drawing": {
-     "file": "3e20cb94793c23cb.svg",
-     "width": 849,
+     "file": "3e06d750f9c39a8f.svg",
+     "width": 799,
      "height": 579
     }
    },
@@ -1318,7 +1317,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bread"
    },
-   "named": "Sliced bread"
+   "named": "Sliced loaf of bread"
   },
   {
    "id": "brick-drawing",
@@ -1344,21 +1343,21 @@
     "rhymes with stick"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "brick"
    ],
    "forms": {
     "drawing": {
-     "file": "0b82432f20364469.svg",
-     "width": 851,
-     "height": 468
+     "file": "bd1ffec14aa4b3e3.svg",
+     "width": 845,
+     "height": 467
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/brick"
    },
-   "named": "Three-hole brick"
+   "named": "Three-hole clay brick"
   },
   {
    "id": "broccoli-drawing",
@@ -1473,18 +1472,17 @@
     "rhymes with rug"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, three legs at a time.",
    "forms": {
     "drawing": {
-     "file": "5701ddee1c1ff16b.svg",
+     "file": "6340f5d1ba5360b3.svg",
      "width": 1005,
      "height": 736
     },
     "moving": {
-     "file": "006936b52a4a0159.svg",
+     "file": "f8de423935465895.svg",
      "width": 1072,
      "height": 752
     }
@@ -1517,7 +1515,7 @@
     "tracks and wheels"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "tracks",
     "undercarriage",
     "ripper",
@@ -1529,21 +1527,21 @@
    "moves": "its tracks run and its blade lifts and lowers",
    "forms": {
     "drawing": {
-     "file": "73f7278e1c978d3c.svg",
+     "file": "988c0540c4a779b0.svg",
      "width": 806,
      "height": 535
     },
     "moving": {
-     "file": "860549497ad1d6ee.svg",
+     "file": "956869a8881adb81.svg",
      "width": 806,
      "height": 535
     }
    },
-   "named": "Bulldozer",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bulldozer"
-   }
+   },
+   "named": "Bulldozer"
   },
   {
    "id": "bun-drawing",
@@ -1656,18 +1654,17 @@
     "compound word"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It flaps its wings, slowed down so the beat can be seen.",
    "forms": {
     "drawing": {
-     "file": "027248ddb8a1e6f5.svg",
+     "file": "38ad31e89a54ab28.svg",
      "width": 914,
      "height": 661
     },
     "moving": {
-     "file": "224638d354c3d919.svg",
+     "file": "9950e139f01db64e.svg",
      "width": 921,
      "height": 860
     }
@@ -1700,7 +1697,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "pot",
     "soil",
     "cactus",
@@ -1709,9 +1706,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "a29b2995bcffe5c3.svg",
-     "width": 665,
-     "height": 712
+     "file": "8aa2fa07c4566514.svg",
+     "width": 537,
+     "height": 711
     }
    },
    "source": {
@@ -1839,7 +1836,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "dish",
     "candle",
     "wick",
@@ -1848,14 +1845,14 @@
    "moves": "its flame flickers",
    "forms": {
     "drawing": {
-     "file": "62c97c69cf5005a4.svg",
-     "width": 488,
-     "height": 749
+     "file": "2de8d34ba0d191de.svg",
+     "width": 469,
+     "height": 741
     },
     "moving": {
-     "file": "d7d55b38548d8430.svg",
-     "width": 488,
-     "height": 756
+     "file": "9dd33d5305bf90bc.svg",
+     "width": 469,
+     "height": 749
     }
    },
    "source": {
@@ -1887,15 +1884,15 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "ends",
     "sweet"
    ],
    "forms": {
     "drawing": {
-     "file": "e4a71ed57bc7a23d.svg",
-     "width": 754,
-     "height": 408
+     "file": "d88cfd8828def174.svg",
+     "width": 732,
+     "height": 396
     }
    },
    "source": {
@@ -2024,14 +2021,14 @@
     "orange"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "root",
     "tops"
    ],
    "forms": {
     "drawing": {
-     "file": "82da4f06e8c890bb.svg",
-     "width": 1081,
+     "file": "58084d7066e3c373.svg",
+     "width": 1041,
      "height": 650
     }
    },
@@ -2065,7 +2062,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wheels",
     "frame",
     "basket",
@@ -2074,8 +2071,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "ba85587acc0cf22d.svg",
-     "width": 584,
+     "file": "6c138d838f6c807d.svg",
+     "width": 536,
      "height": 546
     }
    },
@@ -2205,7 +2202,7 @@
     "vehicle parts"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "chute",
     "wheels",
     "frame",
@@ -2218,14 +2215,14 @@
    "moves": "its drum turns round and round",
    "forms": {
     "drawing": {
-     "file": "b7dcfe07a86a7389.svg",
+     "file": "daa8fe850f4e0d01.svg",
      "width": 734,
-     "height": 410
+     "height": 400
     },
     "moving": {
-     "file": "cea1fcfc836f7e14.svg",
+     "file": "3c8f6a2bd2db680f.svg",
      "width": 734,
-     "height": 410
+     "height": 400
     }
    },
    "source": {
@@ -2257,7 +2254,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "body",
     "milk",
     "hoops",
@@ -2267,16 +2264,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "605134ad77303303.svg",
-     "width": 921,
-     "height": 782
+     "file": "a4607caf4c25ef9d.svg",
+     "width": 840,
+     "height": 695
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cereal"
    },
-   "named": "Cereal bowl"
+   "named": "Bowl of ring cereal"
   },
   {
    "id": "chair-drawing",
@@ -2384,16 +2381,16 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "cherries",
     "stalks",
     "leaf"
    ],
    "forms": {
     "drawing": {
-     "file": "2f9d1bb9a0f1ac3c.svg",
-     "width": 884,
-     "height": 776
+     "file": "31de749572236caf.svg",
+     "width": 733,
+     "height": 758
     }
    },
    "source": {
@@ -2429,18 +2426,17 @@
     "short i"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot with quick little steps.",
    "forms": {
     "drawing": {
-     "file": "6653b97e6b39299b.svg",
+     "file": "5be14904de4524e2.svg",
      "width": 674,
      "height": 879
     },
     "moving": {
-     "file": "94018ee6c3a141bf.svg",
+     "file": "3ba080dc24ecb410.svg",
      "width": 702,
      "height": 884
     }
@@ -2449,7 +2445,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/chick"
    },
-   "named": "Yellow chick"
+   "named": "Chick"
   },
   {
    "id": "clock-drawing",
@@ -2572,22 +2568,22 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "stack",
     "coin"
    ],
    "forms": {
     "drawing": {
-     "file": "132860d0ab7a62c5.svg",
-     "width": 874,
-     "height": 551
+     "file": "088cc3a8a8dfa731.svg",
+     "width": 859,
+     "height": 548
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/coin"
    },
-   "named": "Star coins"
+   "named": "Gold star coins"
   },
   {
    "id": "computer-drawing",
@@ -2612,16 +2608,16 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "screen",
     "base",
     "keys"
    ],
    "forms": {
     "drawing": {
-     "file": "1bb3855ae442580a.svg",
-     "width": 939,
-     "height": 734
+     "file": "8fdc6efc6dd0bb9a.svg",
+     "width": 937,
+     "height": 731
     }
    },
    "source": {
@@ -2731,15 +2727,15 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "husk",
     "cob",
     "seeds"
    ],
    "forms": {
     "drawing": {
-     "file": "c896b456c7a128bd.svg",
-     "width": 862,
+     "file": "a9ef64aa6a52419f.svg",
+     "width": 791,
      "height": 530
     }
    },
@@ -2772,7 +2768,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "legs",
     "back",
     "backs",
@@ -2783,8 +2779,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "b1c84f753dcc00fc.svg",
-     "width": 1007,
+     "file": "bc52ad5c59fdced8.svg",
+     "width": 991,
      "height": 519
     }
    },
@@ -2913,7 +2909,7 @@
     "machine parts"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wheels",
     "frame",
     "turntable",
@@ -2930,21 +2926,21 @@
    "moves": "it lifts the beam, swings it round and lowers it",
    "forms": {
     "drawing": {
-     "file": "4b0fe09e0047d0ef.svg",
+     "file": "b757933fbff2e5b9.svg",
      "width": 786,
-     "height": 819
+     "height": 808
     },
     "moving": {
-     "file": "50de529dd3dd703a.svg",
+     "file": "03511d896b2dc7b2.svg",
      "width": 808,
-     "height": 841
+     "height": 830
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/crane-truck"
    },
-   "named": "Truck-mounted crane"
+   "named": "Truck-mounted mobile crane"
   },
   {
    "id": "crayon-drawing",
@@ -2969,7 +2965,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wax",
     "line",
     "paper",
@@ -2977,8 +2973,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "477f0666f0840189.svg",
-     "width": 1029,
+     "file": "44712d126c4fce3b.svg",
+     "width": 1015,
      "height": 450
     }
    },
@@ -3091,7 +3087,7 @@
     "short u"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "cup",
     "drink",
     "straw",
@@ -3099,8 +3095,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "e2828f0d438349b9.svg",
-     "width": 727,
+     "file": "96bef775fb0b8dde.svg",
+     "width": 547,
      "height": 902
     }
    },
@@ -3108,7 +3104,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cup"
    },
-   "named": "Takeaway cup with straw"
+   "named": "Drink cup with straw"
   },
   {
    "id": "cupcake-drawing",
@@ -3133,7 +3129,7 @@
     "letter C"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "cup",
     "cake",
     "icing",
@@ -3141,9 +3137,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "bd8d729af2c0278e.svg",
-     "width": 697,
-     "height": 879
+     "file": "908b597c024d283a.svg",
+     "width": 595,
+     "height": 876
     }
    },
    "source": {
@@ -3258,18 +3254,17 @@
     "letter D"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, and its tail sways.",
    "forms": {
     "drawing": {
-     "file": "2faaa8aed25486e9.svg",
+     "file": "34d853c05cff13d4.svg",
      "width": 805,
      "height": 581
     },
     "moving": {
-     "file": "b051617aec5b14ad.svg",
+     "file": "c3da60fdf2bca66a.svg",
      "width": 843,
      "height": 592
     }
@@ -3306,14 +3301,14 @@
     "rhymes with fish"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "dish"
    ],
    "forms": {
     "drawing": {
-     "file": "f3970ab8441bffaa.svg",
-     "width": 686,
-     "height": 590
+     "file": "624cbc28d16d1e8d.svg",
+     "width": 670,
+     "height": 589
     }
    },
    "source": {
@@ -3434,21 +3429,21 @@
     "letter D"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "frame",
     "door"
    ],
    "moves": "it opens and shuts",
    "forms": {
     "drawing": {
-     "file": "6e67b25b62d9b1ea.svg",
-     "width": 640,
+     "file": "fdeff357f62e4273.svg",
+     "width": 519,
      "height": 738
     },
     "moving": {
-     "file": "df15e065df0efb33.svg",
-     "width": 640,
-     "height": 773
+     "file": "bb209f944af0fe73.svg",
+     "width": 519,
+     "height": 746
     }
    },
    "source": {
@@ -3479,6 +3474,7 @@
     "short e"
    ],
    "parts": [
+    "halo",
     "inside",
     "skirt",
     "top",
@@ -3489,7 +3485,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "b9cc3eb9e1e8a738.svg",
+     "file": "30dd56f50f49f290.svg",
      "width": 651,
      "height": 673
     }
@@ -3498,7 +3494,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/dress"
    },
-   "named": "Polka-dot dress"
+   "named": "Pink polka-dot dress"
   },
   {
    "id": "drum-drawing",
@@ -3583,12 +3579,12 @@
    "moves": "It waddles on the spot, rocking from side to side.",
    "forms": {
     "drawing": {
-     "file": "1c91869c2053026e.svg",
+     "file": "986dafa94e6109d0.svg",
      "width": 758,
      "height": 688
     },
     "moving": {
-     "file": "825c0da746fc1a27.svg",
+     "file": "c7f0cb7e8c4e2668.svg",
      "width": 777,
      "height": 693
     }
@@ -3621,7 +3617,7 @@
     "ramps and tipping"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "tailgate",
     "wheels",
     "frame",
@@ -3637,21 +3633,21 @@
    "moves": "its box tips up, rocks slide out onto a pile, and the box comes down",
    "forms": {
     "drawing": {
-     "file": "27cc5d28501cdf13.svg",
+     "file": "202726758568bcfb.svg",
      "width": 838,
-     "height": 662
+     "height": 651
     },
     "moving": {
-     "file": "8bedd753c75753bc.svg",
+     "file": "f28bf2b000e54f42.svg",
      "width": 864,
-     "height": 690
+     "height": 679
     }
    },
-   "named": "Dump truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/dump-truck"
-   }
+   },
+   "named": "Dump truck"
   },
   {
    "id": "eagle-drawing",
@@ -3679,18 +3675,17 @@
     "letter E"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It flaps, slowed to about a third of real speed: the wings push down spread wide and fold on the way up.",
    "forms": {
     "drawing": {
-     "file": "0dda091d921eed26.svg",
+     "file": "8f3c6bcee90029c6.svg",
      "width": 590,
      "height": 525
     },
     "moving": {
-     "file": "26381982588bd20c.svg",
+     "file": "d8d95be0f103b1d4.svg",
      "width": 823,
      "height": 783
     }
@@ -3813,18 +3808,17 @@
     "letter E"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot. Its trunk swings and its ears fan slowly.",
    "forms": {
     "drawing": {
-     "file": "3de037da5e3f2602.svg",
+     "file": "74546ef45b4f953c.svg",
      "width": 826,
      "height": 635
     },
     "moving": {
-     "file": "cc0e6e1383e4ff6c.svg",
+     "file": "dd35b5d088e00be4.svg",
      "width": 828,
      "height": 637
     }
@@ -3858,7 +3852,7 @@
     "tracks and wheels"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "undercarriage",
     "tracks",
     "counterweight",
@@ -3873,21 +3867,21 @@
    "moves": "it digs into a heap of earth, lifts a full bucket, tips it out and goes back",
    "forms": {
     "drawing": {
-     "file": "11366a0d8ef5b40e.svg",
+     "file": "86236e08521c3355.svg",
      "width": 1020,
-     "height": 745
+     "height": 744
     },
     "moving": {
-     "file": "ebd3252cddc0aab5.svg",
+     "file": "173edea42e8de4e0.svg",
      "width": 1363,
      "height": 952
     }
    },
-   "named": "Crawler excavator",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/excavator"
-   }
+   },
+   "named": "Hydraulic excavator"
   },
   {
    "id": "fan-drawing",
@@ -4010,7 +4004,7 @@
     "letter F"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "stones",
     "fire",
     "logs"
@@ -4018,13 +4012,13 @@
    "moves": "its flames flicker",
    "forms": {
     "drawing": {
-     "file": "faa45e2f154392b1.svg",
-     "width": 734,
+     "file": "bf1902280c342478.svg",
+     "width": 725,
      "height": 637
     },
     "moving": {
-     "file": "5970fe81390e09fe.svg",
-     "width": 734,
+     "file": "d719e059beb1a174.svg",
+     "width": 725,
      "height": 738
     }
    },
@@ -4060,7 +4054,7 @@
     "vehicle parts"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wheels",
     "body",
     "beacons",
@@ -4074,21 +4068,21 @@
    "moves": "its ladder rises and reaches out, and its lamps flash",
    "forms": {
     "drawing": {
-     "file": "bfb675b67179fb6f.svg",
+     "file": "ae1b9e032dc0d830.svg",
      "width": 707,
-     "height": 893
+     "height": 878
     },
     "moving": {
-     "file": "dc01049f96bb2f17.svg",
+     "file": "d49b62af976b2af0.svg",
      "width": 707,
-     "height": 907
+     "height": 891
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fire-truck"
    },
-   "named": "Aerial ladder fire truck"
+   "named": "Aerial ladder truck"
   },
   {
    "id": "flag-drawing",
@@ -4210,18 +4204,17 @@
     "long i"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It rubs its two front feet together.",
    "forms": {
     "drawing": {
-     "file": "eefefd43f89bd443.svg",
+     "file": "73d259efd1331bfd.svg",
      "width": 887,
      "height": 545
     },
     "moving": {
-     "file": "718cfbe6312b99f8.svg",
+     "file": "6d40ca5dceb99dac.svg",
      "width": 889,
      "height": 546
     }
@@ -4254,12 +4247,11 @@
     "letter F"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "forms": {
     "drawing": {
-     "file": "9d55efa0704e321a.svg",
+     "file": "bdeed5e77ea4e509.svg",
      "width": 751,
      "height": 882
     }
@@ -4342,12 +4334,12 @@
    "moves": "It walks on the spot with light steps, and its tail floats behind.",
    "forms": {
     "drawing": {
-     "file": "c0bbdf2f65625781.svg",
+     "file": "77ef44417234680a.svg",
      "width": 873,
      "height": 627
     },
     "moving": {
-     "file": "48d095492d287cca.svg",
+     "file": "a33a57e8b33adae5.svg",
      "width": 881,
      "height": 632
     }
@@ -4382,7 +4374,7 @@
     "near and far"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "track",
     "wheels",
     "trucks",
@@ -4401,21 +4393,21 @@
    "moves": "it rolls along its track",
    "forms": {
     "drawing": {
-     "file": "5de39e44ae3b1bcc.svg",
+     "file": "511f541389ea715f.svg",
      "width": 2389,
      "height": 881
     },
     "moving": {
-     "file": "98ba54ead684c308.svg",
+     "file": "b0b709b97b5f824b.svg",
      "width": 2389,
      "height": 881
     }
    },
-   "named": "Freight train",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/freight-train"
-   }
+   },
+   "named": "Freight train"
   },
   {
    "id": "fried-egg-drawing",
@@ -4440,7 +4432,7 @@
     "letter E"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "pan",
     "egg white",
     "yolk",
@@ -4448,16 +4440,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "b9c498ed4c19de79.svg",
+     "file": "0f13262e82b41491.svg",
      "width": 1206,
-     "height": 509
+     "height": 503
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fried-egg"
    },
-   "named": null
+   "named": "Frying pan with a fried egg"
   },
   {
    "id": "frog-drawing",
@@ -4495,7 +4487,7 @@
      "height": 496
     },
     "moving": {
-     "file": "92b4713dd0356673.svg",
+     "file": "1ea02ec924ee70fa.svg",
      "width": 841,
      "height": 979
     }
@@ -4573,7 +4565,7 @@
     "letter G"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "box",
     "lid",
     "bow"
@@ -4581,13 +4573,13 @@
    "moves": "its lid lifts and drops back",
    "forms": {
     "drawing": {
-     "file": "cf31ec3e75d91894.svg",
-     "width": 733,
+     "file": "161976f315927286.svg",
+     "width": 720,
      "height": 604
     },
     "moving": {
-     "file": "7cc2c94e1641738d.svg",
-     "width": 751,
+     "file": "99cda2f39a78e667.svg",
+     "width": 735,
      "height": 721
     }
    },
@@ -4595,7 +4587,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/gift"
    },
-   "named": "Wrapped present"
+   "named": "Wrapped gift box"
   },
   {
    "id": "giraffe-drawing",
@@ -4625,18 +4617,17 @@
     "letter G"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, moving the two legs on one side almost together.",
    "forms": {
     "drawing": {
-     "file": "a47f488078feac3d.svg",
+     "file": "bc52d8d56b24bb91.svg",
      "width": 613,
      "height": 858
     },
     "moving": {
-     "file": "54c65b2ddbd236d2.svg",
+     "file": "a663d65e3e78287c.svg",
      "width": 626,
      "height": 866
     }
@@ -4759,18 +4750,17 @@
     "rhymes with boat"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, one leg at a time.",
    "forms": {
     "drawing": {
-     "file": "aecd344064c30346.svg",
+     "file": "d190111dac831ef3.svg",
      "width": 731,
      "height": 791
     },
     "moving": {
-     "file": "1917e2146462beb0.svg",
+     "file": "78e539e02fc56725.svg",
      "width": 748,
      "height": 792
     }
@@ -4779,7 +4769,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/goat"
    },
-   "named": "Wild goat"
+   "named": "Nubian ibex"
   },
   {
    "id": "grapes-drawing",
@@ -4806,13 +4796,14 @@
     "letter G"
    ],
    "parts": [
+    "halo",
     "grapes",
     "stalk",
     "leaf"
    ],
    "forms": {
     "drawing": {
-     "file": "ed530c3470c36ed2.svg",
+     "file": "ebc7c3f5ca641d63.svg",
      "width": 642,
      "height": 842
     }
@@ -4933,16 +4924,16 @@
     "metal and wood"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "head",
     "handle",
     "grip"
    ],
    "forms": {
     "drawing": {
-     "file": "f22f9d5736c5c7dd.svg",
-     "width": 356,
-     "height": 602
+     "file": "28a034245e8fd20b.svg",
+     "width": 338,
+     "height": 601
     }
    },
    "source": {
@@ -4975,12 +4966,11 @@
     "rhymes with sand"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "forms": {
     "drawing": {
-     "file": "d40ce186ba2d3d10.svg",
+     "file": "633aafde6cc40568.svg",
      "width": 710,
      "height": 937
     }
@@ -4989,7 +4979,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/hand"
    },
-   "named": "Left hand"
+   "named": "Human hand"
   },
   {
    "id": "hat-drawing",
@@ -5109,18 +5099,17 @@
     "how animals move"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot. Its head holds still while the body catches up, then darts forward, twice in each stride.",
    "forms": {
     "drawing": {
-     "file": "02b4f0629762a1d6.svg",
+     "file": "9382afa00926c70b.svg",
      "width": 554,
      "height": 712
     },
     "moving": {
-     "file": "97e9ef0254506dbd.svg",
+     "file": "2e7dbd1d2ceb795b.svg",
      "width": 636,
      "height": 717
     }
@@ -5129,7 +5118,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/hen"
    },
-   "named": "Chicken"
+   "named": "Domestic hen"
   },
   {
    "id": "hippo-drawing",
@@ -5160,18 +5149,17 @@
     "short i"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, heavy and slow.",
    "forms": {
     "drawing": {
-     "file": "78711f616f979825.svg",
+     "file": "009ae7e5ee8f5a42.svg",
      "width": 826,
      "height": 544
     },
     "moving": {
-     "file": "5c1cf57f77ec532f.svg",
+     "file": "bb979273397bbf6e.svg",
      "width": 830,
      "height": 546
     }
@@ -5294,18 +5282,17 @@
     "letter H"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot with a real four-beat walk, and its head nods with each front step.",
    "forms": {
     "drawing": {
-     "file": "91f7eaf6d605b491.svg",
+     "file": "873954142dd25e93.svg",
      "width": 821,
      "height": 732
     },
     "moving": {
-     "file": "05256ec424572074.svg",
+     "file": "24bec3d5775d4c53.svg",
      "width": 823,
      "height": 739
     }
@@ -5341,18 +5328,17 @@
     "farm animals"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It gallops on the spot, and once in each stride all four feet are in the air.",
    "forms": {
     "drawing": {
-     "file": "97e42892884c68b2.svg",
+     "file": "c646abc3f2bef8e3.svg",
      "width": 817,
      "height": 528
     },
     "moving": {
-     "file": "79d9b5b4947a61d1.svg",
+     "file": "6dc1ed89804b3f48.svg",
      "width": 838,
      "height": 600
     }
@@ -5361,7 +5347,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/horse-gallop"
    },
-   "named": "Horse"
+   "named": "Pegasus"
   },
   {
    "id": "house-drawing",
@@ -5476,12 +5462,13 @@
     "letter I"
    ],
    "parts": [
+    "halo",
     "cone",
     "scoop"
    ],
    "forms": {
     "drawing": {
-     "file": "7c74e4763066d889.svg",
+     "file": "e04e1191c2670f53.svg",
      "width": 447,
      "height": 872
     }
@@ -5516,14 +5503,14 @@
     "letter I"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "ice",
     "water"
    ],
    "forms": {
     "drawing": {
-     "file": "6010d5f8097ba3bd.svg",
-     "width": 707,
+     "file": "743f7a620e45935e.svg",
+     "width": 674,
      "height": 662
     }
    },
@@ -5531,7 +5518,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ice"
    },
-   "named": "Ice cubes"
+   "named": "Melting ice cubes"
   },
   {
    "id": "jam-drawing",
@@ -5644,18 +5631,17 @@
     "compound word"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "Its bell opens and squeezes shut, and its tentacles trail behind.",
    "forms": {
     "drawing": {
-     "file": "002645cfcc3d7659.svg",
+     "file": "ff0b3c3571f27ef9.svg",
      "width": 600,
      "height": 838
     },
     "moving": {
-     "file": "a16c84c932b8a06a.svg",
+     "file": "647163bad1885fc7.svg",
      "width": 629,
      "height": 930
     }
@@ -5694,6 +5680,7 @@
     "counting windows"
    ],
    "parts": [
+    "halo",
     "wings",
     "tail",
     "wheels",
@@ -5703,12 +5690,12 @@
    "moves": "its wheels fold up after take-off and come down again to land",
    "forms": {
     "drawing": {
-     "file": "49f9c77c0cfaebff.svg",
+     "file": "a94da2efea8650fe.svg",
      "width": 874,
      "height": 423
     },
     "moving": {
-     "file": "9191f7616bcb5465.svg",
+     "file": "aeb6a67e295bdfc8.svg",
      "width": 874,
      "height": 424
     }
@@ -5830,18 +5817,17 @@
     "letter K"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It hops on the spot.",
    "forms": {
     "drawing": {
-     "file": "79d421a4b60d1c74.svg",
+     "file": "b0cf9fac6072e710.svg",
      "width": 855,
      "height": 873
     },
     "moving": {
-     "file": "8f3305cdd0fa214e.svg",
+     "file": "f0eeb5fa5ed6176c.svg",
      "width": 885,
      "height": 1021
     }
@@ -5876,15 +5862,15 @@
     "metal"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "bow",
     "shank",
     "bit"
    ],
    "forms": {
     "drawing": {
-     "file": "14a242f5d4bc4764.svg",
-     "width": 825,
+     "file": "eef258dd37258d37.svg",
+     "width": 816,
      "height": 545
     }
    },
@@ -5892,7 +5878,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/key"
    },
-   "named": "Ornate key"
+   "named": "Ornate warded key"
   },
   {
    "id": "kite-drawing",
@@ -6016,27 +6002,26 @@
     "letter L"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, three legs at a time.",
    "forms": {
     "drawing": {
-     "file": "90024565368df43d.svg",
+     "file": "eca11d9ed647f8ba.svg",
      "width": 895,
      "height": 673
     },
     "moving": {
-     "file": "4b3f9f2afe2b92c7.svg",
+     "file": "05067300a9db5ead.svg",
      "width": 990,
      "height": 686
     }
    },
-   "named": "Ladybug",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ladybug"
-   }
+   },
+   "named": "Ladybug"
   },
   {
    "id": "lamp-drawing",
@@ -6062,14 +6047,14 @@
     "rhymes with stamp"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "cord",
     "base",
     "shade"
    ],
    "forms": {
     "drawing": {
-     "file": "415a3555c3a72e9f.svg",
+     "file": "fdcffd09e72a59a0.svg",
      "width": 639,
      "height": 667
     }
@@ -6182,16 +6167,16 @@
     "letter L"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "lemon",
     "leaf",
     "stalk"
    ],
    "forms": {
     "drawing": {
-     "file": "81991e66679db625.svg",
-     "width": 777,
-     "height": 532
+     "file": "00db5d91b14799da.svg",
+     "width": 740,
+     "height": 509
     }
    },
    "source": {
@@ -6222,7 +6207,7 @@
     "short i"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "glass",
     "edge",
     "shine",
@@ -6231,9 +6216,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "88e20c78142f91fd.svg",
-     "width": 741,
-     "height": 456
+     "file": "c5b168756bc4898d.svg",
+     "width": 734,
+     "height": 454
     }
    },
    "source": {
@@ -6276,12 +6261,12 @@
    "moves": "It walks on the spot, smooth and steady.",
    "forms": {
     "drawing": {
-     "file": "f8c81efef1b5dd95.svg",
+     "file": "89c98a1c50a5de33.svg",
      "width": 806,
      "height": 597
     },
     "moving": {
-     "file": "9eac2bc9b95c146c.svg",
+     "file": "4020c5dc48835219.svg",
      "width": 838,
      "height": 598
     }
@@ -6357,16 +6342,16 @@
     "rhymes with sock"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "shackle",
     "body",
     "plate"
    ],
    "forms": {
     "drawing": {
-     "file": "66009ed6fc09f3d9.svg",
-     "width": 586,
-     "height": 638
+     "file": "cf66571c3e2a7bd7.svg",
+     "width": 509,
+     "height": 637
     }
    },
    "source": {
@@ -6401,7 +6386,7 @@
     "vehicle parts"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "track",
     "frame",
     "wheels",
@@ -6415,7 +6400,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "ace6ae2cc81491c6.svg",
+     "file": "e6f921ff0f0d8f0f.svg",
      "width": 1322,
      "height": 529
     }
@@ -6535,12 +6520,13 @@
     "letter M"
    ],
    "parts": [
+    "halo",
     "magnet",
     "clips"
    ],
    "forms": {
     "drawing": {
-     "file": "8adbb3660d8eb08a.svg",
+     "file": "0bca1f5298bd0013.svg",
      "width": 517,
      "height": 879
     }
@@ -6574,6 +6560,7 @@
     "letter M"
    ],
    "parts": [
+    "halo",
     "handle",
     "lens",
     "ring",
@@ -6581,7 +6568,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "20fec83a0c7db34a.svg",
+     "file": "2ca06e7b1cc447e8.svg",
      "width": 674,
      "height": 684
     }
@@ -6707,13 +6694,13 @@
     "spiral"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "mat"
    ],
    "forms": {
     "drawing": {
-     "file": "05204f67e5ff7290.svg",
-     "width": 801,
+     "file": "130a92e85b552bd2.svg",
+     "width": 798,
      "height": 433
     }
    },
@@ -6721,7 +6708,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/mat"
    },
-   "named": "Yoga mat"
+   "named": "Rolled yoga mat"
   },
   {
    "id": "milk-drawing",
@@ -6748,15 +6735,15 @@
     "short i"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "milk",
     "glass"
    ],
    "forms": {
     "drawing": {
-     "file": "32c41a6f26e6e733.svg",
-     "width": 597,
-     "height": 685
+     "file": "84a50ce19c832c8b.svg",
+     "width": 477,
+     "height": 683
     }
    },
    "source": {
@@ -6880,7 +6867,7 @@
     "rhymes with hop"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "strings",
     "head",
     "handle"
@@ -6888,13 +6875,13 @@
    "moves": "it swishes from side to side and its strings follow",
    "forms": {
     "drawing": {
-     "file": "1da24a9beb6c4509.svg",
-     "width": 738,
+     "file": "e35516381863dbd0.svg",
+     "width": 552,
      "height": 1003
     },
     "moving": {
-     "file": "c603cb9a75c43ee4.svg",
-     "width": 764,
+     "file": "9d4be93a28b7d178.svg",
+     "width": 613,
      "height": 1006
     }
    },
@@ -6927,23 +6914,23 @@
     "letter M"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "far",
     "mountain",
     "trees"
    ],
    "forms": {
     "drawing": {
-     "file": "3086c583e15c2027.svg",
+     "file": "a212e3d5d7159ddd.svg",
      "width": 919,
-     "height": 638
+     "height": 634
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/mountain"
    },
-   "named": "Snow-capped mountain range"
+   "named": "Snow-capped mountain"
   },
   {
    "id": "mouse-drawing",
@@ -7060,7 +7047,7 @@
     "letter M"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "gills",
     "stalk",
     "cap",
@@ -7069,8 +7056,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "2afad015cf6c3517.svg",
-     "width": 753,
+     "file": "39e1f286a4474a89.svg",
+     "width": 649,
      "height": 567
     }
    },
@@ -7107,14 +7094,14 @@
     "counting three"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "nest",
     "eggs"
    ],
    "forms": {
     "drawing": {
-     "file": "3ee5a2139c11e344.svg",
-     "width": 868,
+     "file": "339f2d9ec3d32447.svg",
+     "width": 859,
      "height": 599
     }
    },
@@ -7122,7 +7109,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/nest"
    },
-   "named": "Bird nest"
+   "named": "Bird’s nest"
   },
   {
    "id": "net-drawing",
@@ -7232,16 +7219,16 @@
     "rhymes with cut"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "sides",
     "top",
     "hole"
    ],
    "forms": {
     "drawing": {
-     "file": "b726841330f5769b.svg",
-     "width": 768,
-     "height": 567
+     "file": "db1fb9222a4b5974.svg",
+     "width": 714,
+     "height": 562
     }
    },
    "source": {
@@ -7275,18 +7262,17 @@
     "short o"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "Its arms curl and sway, and its body swells as it breathes.",
    "forms": {
     "drawing": {
-     "file": "98cf57bf382e6bf0.svg",
+     "file": "3604117a8427b255.svg",
      "width": 795,
      "height": 639
     },
     "moving": {
-     "file": "ffa9f92ca3dde692.svg",
+     "file": "3916441413a2989d.svg",
      "width": 796,
      "height": 640
     }
@@ -7413,18 +7399,17 @@
     "yoke"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot with slow heavy steps.",
    "forms": {
     "drawing": {
-     "file": "d44ce8cffe9d6a1a.svg",
+     "file": "ecceae35113fa813.svg",
      "width": 806,
      "height": 617
     },
     "moving": {
-     "file": "0f5f8c9f8737ab80.svg",
+     "file": "c30af727c79ffc8a.svg",
      "width": 820,
      "height": 619
     }
@@ -7433,7 +7418,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ox"
    },
-   "named": "Ox"
+   "named": "Saddled ox"
   },
   {
    "id": "paint-palette-drawing",
@@ -7460,15 +7445,15 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "board",
     "paint",
     "brush"
    ],
    "forms": {
     "drawing": {
-     "file": "e62d4cad47a7644a.svg",
-     "width": 872,
+     "file": "72e41ec94bacaf79.svg",
+     "width": 867,
      "height": 538
     }
    },
@@ -7591,18 +7576,17 @@
     "short a"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, slow and heavy.",
    "forms": {
     "drawing": {
-     "file": "678ae5b5760fba94.svg",
+     "file": "5f33e595983913ec.svg",
      "width": 785,
      "height": 560
     },
     "moving": {
-     "file": "a81692d0219dcf34.svg",
+     "file": "31a3e53419f34c7a.svg",
      "width": 824,
      "height": 561
     }
@@ -7635,16 +7619,16 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "peach",
     "half",
     "leaf"
    ],
    "forms": {
     "drawing": {
-     "file": "a971b181be9e1477.svg",
-     "width": 860,
-     "height": 610
+     "file": "80e9079cb1bda21b.svg",
+     "width": 820,
+     "height": 590
     }
    },
    "source": {
@@ -7760,23 +7744,23 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "pod",
     "peas",
     "stalk"
    ],
    "forms": {
     "drawing": {
-     "file": "aeb546759f54276d.svg",
-     "width": 1358,
-     "height": 464
+     "file": "b3beb2947b4550bd.svg",
+     "width": 1327,
+     "height": 434
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/peas"
    },
-   "named": "Pea pod"
+   "named": "Pea pod with peas"
   },
   {
    "id": "pen-drawing",
@@ -7802,7 +7786,7 @@
     "rhymes with ten"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "button",
     "barrel",
     "clip",
@@ -7813,8 +7797,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "d6595efda9357559.svg",
-     "width": 842,
+     "file": "e3edc88cc8bd5635.svg",
+     "width": 836,
      "height": 702
     }
    },
@@ -7935,7 +7919,7 @@
     "jobs on a farm"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "bed",
     "body",
     "front",
@@ -7946,14 +7930,14 @@
    "moves": "its wheels go round as it drives",
    "forms": {
     "drawing": {
-     "file": "d20e05f433cf904f.svg",
+     "file": "6dfb4682f4ee1bb0.svg",
      "width": 769,
-     "height": 382
+     "height": 363
     },
     "moving": {
-     "file": "3100096986a922e0.svg",
+     "file": "210af5e00666135d.svg",
      "width": 769,
-     "height": 382
+     "height": 363
     }
    },
    "source": {
@@ -7984,7 +7968,7 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "tin",
     "filling",
     "lattice",
@@ -7992,16 +7976,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "de7be74bed56d6f2.svg",
-     "width": 871,
-     "height": 521
+     "file": "6a85d764754ac9f8.svg",
+     "width": 837,
+     "height": 505
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pie"
    },
-   "named": "Cherry pie"
+   "named": "Cherry lattice pie"
   },
   {
    "id": "pig-drawing",
@@ -8038,7 +8022,7 @@
      "height": 526
     },
     "moving": {
-     "file": "035ece31110d3ec4.svg",
+     "file": "cb0310e689b90537.svg",
      "width": 824,
      "height": 527
     }
@@ -8111,22 +8095,22 @@
     "rhymes with bin"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "point",
     "handle"
    ],
    "forms": {
     "drawing": {
-     "file": "136bb1b6fe8753ae.svg",
-     "width": 657,
-     "height": 712
+     "file": "455bf77c259e8fc3.svg",
+     "width": 521,
+     "height": 703
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pin"
    },
-   "named": "Pushpin"
+   "named": "Push pin"
   },
   {
    "id": "pizza-drawing",
@@ -8151,7 +8135,7 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "base",
     "sauce",
     "cheese",
@@ -8161,16 +8145,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "8def8dd0e3b24568.svg",
-     "width": 690,
-     "height": 564
+     "file": "086600363af30479.svg",
+     "width": 676,
+     "height": 559
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pizza"
    },
-   "named": "Pizza slice"
+   "named": "Pepperoni pizza slice"
   },
   {
    "id": "plum-drawing",
@@ -8280,7 +8264,7 @@
     "rhymes with dot"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "handles",
     "pot",
     "soup",
@@ -8288,16 +8272,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "a3894a6d4f271a02.svg",
-     "width": 975,
-     "height": 660
+     "file": "c791a547c40f30b7.svg",
+     "width": 915,
+     "height": 659
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pot"
    },
-   "named": "Stockpot"
+   "named": "Stockpot with soup"
   },
   {
    "id": "potato-drawing",
@@ -8321,16 +8305,16 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "potato",
     "eyes",
     "half"
    ],
    "forms": {
     "drawing": {
-     "file": "b47820e4c400e9c8.svg",
-     "width": 941,
-     "height": 470
+     "file": "bbc6e9160481a689.svg",
+     "width": 907,
+     "height": 467
     }
    },
    "source": {
@@ -8449,14 +8433,14 @@
     "letter P"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "pieces",
     "last"
    ],
    "forms": {
     "drawing": {
-     "file": "e1cdcd3b498d1ba8.svg",
-     "width": 979,
+     "file": "f643f3f8a0484189.svg",
+     "width": 978,
      "height": 585
     }
    },
@@ -8496,18 +8480,17 @@
     "short a"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It sits and twitches its nose, then makes one hop.",
    "forms": {
     "drawing": {
-     "file": "a36fccd43d3a7c9f.svg",
+     "file": "9ce66393671b7bba.svg",
      "width": 746,
      "height": 765
     },
     "moving": {
-     "file": "6ae898c2ec5c5499.svg",
+     "file": "9b6045ab094f416d.svg",
      "width": 870,
      "height": 888
     }
@@ -8635,18 +8618,17 @@
     "rhymes with cat"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It scurries on the spot with quick low steps.",
    "forms": {
     "drawing": {
-     "file": "f7a90fb9ca42742a.svg",
+     "file": "1aba4e2d2f133e24.svg",
      "width": 925,
      "height": 423
     },
     "moving": {
-     "file": "abf43a53f052383d.svg",
+     "file": "c487834496bee308.svg",
      "width": 968,
      "height": 424
     }
@@ -8679,6 +8661,7 @@
     "letter R"
    ],
    "parts": [
+    "halo",
     "tails",
     "frill",
     "button",
@@ -8686,7 +8669,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "55c0b045f36c2b93.svg",
+     "file": "9d2850f61278bd99.svg",
      "width": 561,
      "height": 784
     }
@@ -8805,7 +8788,7 @@
     "letter R"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "arms",
     "legs",
     "body",
@@ -8815,21 +8798,21 @@
    "moves": "it waves and its lights blink",
    "forms": {
     "drawing": {
-     "file": "bc5fe8946cc17ebd.svg",
-     "width": 714,
-     "height": 703
+     "file": "28025125df9f0a52.svg",
+     "width": 632,
+     "height": 702
     },
     "moving": {
-     "file": "ae46af402a22b1d7.svg",
-     "width": 724,
-     "height": 703
+     "file": "ce55c4c4622f25a2.svg",
+     "width": 658,
+     "height": 702
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/robot"
    },
-   "named": "Cartoon robot"
+   "named": "Robot"
   },
   {
    "id": "rock-drawing",
@@ -8858,15 +8841,15 @@
     "rhymes with sock"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "rock",
     "pebbles"
    ],
    "forms": {
     "drawing": {
-     "file": "08003e720c3e7af7.svg",
-     "width": 1098,
-     "height": 626
+     "file": "7f6a1776086b0880.svg",
+     "width": 1096,
+     "height": 624
     }
    },
    "source": {
@@ -8955,12 +8938,12 @@
    "moves": "It walks on the spot, and its head bobs.",
    "forms": {
     "drawing": {
-     "file": "508cf58bd1bf3910.svg",
+     "file": "9bf16612d321fb7b.svg",
      "width": 620,
      "height": 698
     },
     "moving": {
-     "file": "8e0cc9bf09810901.svg",
+     "file": "205709c9ab4c80b0.svg",
      "width": 697,
      "height": 703
     }
@@ -8995,6 +8978,7 @@
     "rhymes with nose"
    ],
    "parts": [
+    "halo",
     "stalk",
     "flower",
     "leaves",
@@ -9002,7 +8986,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "68c46c50e7db34fa.svg",
+     "file": "1c5fcbc42f0af8ba.svg",
      "width": 594,
      "height": 801
     }
@@ -9036,14 +9020,14 @@
     "stripes"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "edge",
     "rug",
     "fringe"
    ],
    "forms": {
     "drawing": {
-     "file": "2b53712772c9a71d.svg",
+     "file": "9dbca1d2eb3fe29b.svg",
      "width": 975,
      "height": 389
     }
@@ -9052,7 +9036,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/rug"
    },
-   "named": "Striped woven rug"
+   "named": "Striped rug"
   },
   {
    "id": "ruler-drawing",
@@ -9167,23 +9151,23 @@
     "letter S"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "bread",
     "filling",
     "stick"
    ],
    "forms": {
     "drawing": {
-     "file": "f9dad988680dfa76.svg",
-     "width": 894,
+     "file": "ea5eb02ff8b17932.svg",
+     "width": 840,
      "height": 486
     }
    },
-   "named": "Layered sandwich",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sandwich"
-   }
+   },
+   "named": "Layered sandwich"
   },
   {
    "id": "saw-drawing",
@@ -9208,13 +9192,14 @@
     "push and pull"
    ],
    "parts": [
+    "halo",
     "blade",
     "handle",
     "bolts"
    ],
    "forms": {
     "drawing": {
-     "file": "6d85a80c43868f15.svg",
+     "file": "66a09311b3e7afe0.svg",
      "width": 977,
      "height": 474
     }
@@ -9289,7 +9274,7 @@
     "counting windows"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "body",
     "wheels",
     "frame",
@@ -9301,14 +9286,14 @@
    "moves": "its stop sign swings out and back, and its lamps flash",
    "forms": {
     "drawing": {
-     "file": "58c4a0b15a5f0018.svg",
+     "file": "c96e321e029acb9b.svg",
      "width": 756,
-     "height": 348
+     "height": 339
     },
     "moving": {
-     "file": "fbcc8a08c5f3342b.svg",
+     "file": "a89bd04168d99522.svg",
      "width": 756,
-     "height": 348
+     "height": 339
     }
    },
    "source": {
@@ -9384,7 +9369,7 @@
     "letter S"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "blade",
     "handle",
     "screw"
@@ -9392,14 +9377,14 @@
    "moves": "they open and close",
    "forms": {
     "drawing": {
-     "file": "6f5dfa96832e9d2b.svg",
-     "width": 958,
-     "height": 606
+     "file": "1a27ce3274b118a1.svg",
+     "width": 948,
+     "height": 603
     },
     "moving": {
-     "file": "bd6a029f3a419166.svg",
-     "width": 956,
-     "height": 605
+     "file": "8fd87a545e3a3c23.svg",
+     "width": 950,
+     "height": 603
     }
    },
    "source": {
@@ -9529,18 +9514,17 @@
     "how animals move"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, one leg at a time.",
    "forms": {
     "drawing": {
-     "file": "7249106baeb0beb9.svg",
+     "file": "f667143b89f580a8.svg",
      "width": 794,
      "height": 648
     },
     "moving": {
-     "file": "a30519b45690e8c8.svg",
+     "file": "23fb6a22afd00363.svg",
      "width": 795,
      "height": 650
     }
@@ -9549,7 +9533,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sheep"
    },
-   "named": "Black-faced sheep"
+   "named": "Sheep"
   },
   {
    "id": "shell-drawing",
@@ -9576,15 +9560,15 @@
     "rhymes with bell"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "hinge",
     "shell"
    ],
    "forms": {
     "drawing": {
-     "file": "70955b4065d32bf8.svg",
-     "width": 930,
-     "height": 582
+     "file": "3b6adfa8ddb312ab.svg",
+     "width": 863,
+     "height": 576
     }
    },
    "source": {
@@ -9712,7 +9696,7 @@
     "rhymes with blue"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "sole",
     "inside",
     "upper",
@@ -9721,16 +9705,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "157c3fcc0bf24235.svg",
-     "width": 736,
-     "height": 445
+     "file": "48ec81cdd948df88.svg",
+     "width": 717,
+     "height": 438
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/shoe"
    },
-   "named": "Sneaker"
+   "named": "Low-top sneaker"
   },
   {
    "id": "sled-drawing",
@@ -9758,7 +9742,7 @@
     "rhymes with bed"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "runners",
     "beams",
     "front",
@@ -9767,16 +9751,16 @@
    ],
    "forms": {
     "drawing": {
-     "file": "92cbec5e44c3db84.svg",
+     "file": "3e991d8929a5224c.svg",
      "width": 984,
-     "height": 387
+     "height": 379
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sled"
    },
-   "named": "Wooden runner sled"
+   "named": "Runner sled"
   },
   {
    "id": "slide-drawing",
@@ -9898,18 +9882,17 @@
     "rhymes with cake"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It slides along, with bends running down its body, and flicks its tongue.",
    "forms": {
     "drawing": {
-     "file": "cc8fa2a0b1aa6cf3.svg",
+     "file": "855388cafcc1aae5.svg",
      "width": 949,
      "height": 345
     },
     "moving": {
-     "file": "5e8706229f8d0d6d.svg",
+     "file": "5f72212750fa40b4.svg",
      "width": 1036,
      "height": 362
     }
@@ -9918,7 +9901,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/snake"
    },
-   "named": "Milk snake"
+   "named": "Snake"
   },
   {
    "id": "snowflake-drawing",
@@ -9951,12 +9934,12 @@
    "moves": "it turns slowly",
    "forms": {
     "drawing": {
-     "file": "afbf531924b5f1aa.svg",
+     "file": "38ed5f0bead1b65e.svg",
      "width": 831,
      "height": 959
     },
     "moving": {
-     "file": "8b6e9af8471a4624.svg",
+     "file": "f089874b1958b87f.svg",
      "width": 946,
      "height": 959
     }
@@ -10081,16 +10064,16 @@
     "letter B"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "ball",
     "patches",
     "seams"
    ],
    "forms": {
     "drawing": {
-     "file": "5956de7a2a60bd3a.svg",
-     "width": 1053,
-     "height": 972
+     "file": "0ff6d2e5298e32a3.svg",
+     "width": 924,
+     "height": 926
     }
    },
    "source": {
@@ -10124,15 +10107,15 @@
     "rhymes with rock"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "inside",
     "sock"
    ],
    "forms": {
     "drawing": {
-     "file": "613d2b3d4b199fda.svg",
-     "width": 911,
-     "height": 779
+     "file": "3a515a1911755fdf.svg",
+     "width": 813,
+     "height": 761
     }
    },
    "source": {
@@ -10253,13 +10236,13 @@
     "rhymes with moon"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "spoon"
    ],
    "forms": {
     "drawing": {
-     "file": "e17b6a008518e456.svg",
-     "width": 717,
+     "file": "37d098bcc353e9c8.svg",
+     "width": 712,
      "height": 630
     }
    },
@@ -10267,7 +10250,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/spoon"
    },
-   "named": "Spoon"
+   "named": "Spoon (for soup)"
   },
   {
    "id": "squirrel-drawing",
@@ -10295,18 +10278,17 @@
     "letter S"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It sits and nibbles an acorn, and its tail flicks.",
    "forms": {
     "drawing": {
-     "file": "dc555ec433b6edac.svg",
+     "file": "18d5194d7f6b8fb5.svg",
      "width": 666,
      "height": 882
     },
     "moving": {
-     "file": "83211592d09f6ce8.svg",
+     "file": "35b89e10823b346b.svg",
      "width": 709,
      "height": 884
     }
@@ -10430,7 +10412,7 @@
     "red"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "berry",
     "leaves",
     "stalk",
@@ -10438,8 +10420,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "add627a687daf26c.svg",
-     "width": 709,
+     "file": "ae51db04f26902b0.svg",
+     "width": 639,
      "height": 688
     }
    },
@@ -10475,18 +10457,19 @@
     "rhymes with run"
    ],
    "parts": [
+    "halo",
     "rays",
     "sun"
    ],
    "moves": "its rays turn slowly round it",
    "forms": {
     "drawing": {
-     "file": "e032a21444dd2337.svg",
+     "file": "12e4968df697090a.svg",
      "width": 842,
      "height": 734
     },
     "moving": {
-     "file": "e59dd35d7a4c4d24.svg",
+     "file": "2474b2a1ef34d6d1.svg",
      "width": 842,
      "height": 842
     }
@@ -10611,13 +10594,14 @@
     "letter S"
    ],
    "parts": [
+    "halo",
     "rays",
     "sun",
     "hills"
    ],
    "forms": {
     "drawing": {
-     "file": "7bf863bdd8d5a10d.svg",
+     "file": "c588491e51407b02.svg",
      "width": 1302,
      "height": 602
     }
@@ -10653,6 +10637,7 @@
     "rhymes with bag"
    ],
    "parts": [
+    "halo",
     "string",
     "card",
     "mark",
@@ -10661,7 +10646,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "eb916304478b6e0a.svg",
+     "file": "0927b54828f66ca7.svg",
      "width": 685,
      "height": 644
     }
@@ -10670,7 +10655,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/tag"
    },
-   "named": "Gift tag"
+   "named": "Luggage tag"
   },
   {
    "id": "taxi-drawing",
@@ -10791,7 +10776,7 @@
     "bedtime"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "body",
     "head",
     "arms",
@@ -10800,9 +10785,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "3ae2dd342f801245.svg",
-     "width": 594,
-     "height": 692
+     "file": "d8b59ca49840ba96.svg",
+     "width": 569,
+     "height": 688
     }
    },
    "source": {
@@ -10835,7 +10820,7 @@
     "short e"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "floor",
     "back",
     "walls",
@@ -10846,7 +10831,7 @@
    ],
    "forms": {
     "drawing": {
-     "file": "d82d67e4ff9a36b7.svg",
+     "file": "7b581cb9bc1c61ce.svg",
      "width": 1050,
      "height": 633
     }
@@ -10855,7 +10840,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/tent"
    },
-   "named": "A-frame camping tent"
+   "named": "A-frame tent"
   },
   {
    "id": "tie-drawing",
@@ -10973,15 +10958,15 @@
     "letter T"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "tomato",
     "top"
    ],
    "forms": {
     "drawing": {
-     "file": "9bc8c22b36efd1d5.svg",
-     "width": 640,
-     "height": 544
+     "file": "25e936dad56f6712.svg",
+     "width": 566,
+     "height": 521
     }
    },
    "source": {
@@ -11013,7 +10998,7 @@
     "letter T"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "back",
     "floor",
     "saw",
@@ -11026,8 +11011,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "05d4c4afa1a04d1a.svg",
-     "width": 785,
+     "file": "7d9d8dac0b97a2dd.svg",
+     "width": 766,
      "height": 541
     }
    },
@@ -11142,7 +11127,7 @@
     "rhymes with mop"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "point",
     "top",
     "stem",
@@ -11151,14 +11136,14 @@
    "moves": "it spins",
    "forms": {
     "drawing": {
-     "file": "60ed96db3d895ff0.svg",
-     "width": 550,
-     "height": 488
+     "file": "287db1b925bf35b1.svg",
+     "width": 465,
+     "height": 468
     },
     "moving": {
-     "file": "030f6c3c8266089a.svg",
-     "width": 589,
-     "height": 506
+     "file": "9883a569dc2956db.svg",
+     "width": 523,
+     "height": 473
     }
    },
    "source": {
@@ -11191,7 +11176,7 @@
     "growing food"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wheels",
     "frame",
     "cab",
@@ -11201,21 +11186,21 @@
    "moves": "its wheels turn as it drives",
    "forms": {
     "drawing": {
-     "file": "c00cf8ab4eaa0c30.svg",
+     "file": "e6a2ec2c43a50714.svg",
      "width": 696,
      "height": 532
     },
     "moving": {
-     "file": "70bb6f3bd969ab0c.svg",
+     "file": "d9b8a0b1c15c1bd8.svg",
      "width": 697,
      "height": 532
     }
    },
-   "named": "Farm tractor",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/tractor"
-   }
+   },
+   "named": "Farm tractor"
   },
   {
    "id": "trash-truck-drawing",
@@ -11336,7 +11321,7 @@
     "letter T"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "base",
     "handles",
     "stem",
@@ -11347,8 +11332,8 @@
    ],
    "forms": {
     "drawing": {
-     "file": "eba47a24782947a6.svg",
-     "width": 800,
+     "file": "f7d09697c5044479.svg",
+     "width": 666,
      "height": 699
     }
    },
@@ -11356,7 +11341,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trophy"
    },
-   "named": "Trophy"
+   "named": "Trophy cup"
   },
   {
    "id": "trout-drawing",
@@ -11384,27 +11369,26 @@
     "letter T"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It swims: a wave runs down its body and grows toward the tail.",
    "forms": {
     "drawing": {
-     "file": "0df9fa238009b128.svg",
+     "file": "37271f9ee5986a1b.svg",
      "width": 992,
      "height": 316
     },
     "moving": {
-     "file": "2116fc92c883b4d4.svg",
+     "file": "7e556e5d3ec74c21.svg",
      "width": 997,
      "height": 319
     }
    },
-   "named": "Rainbow trout",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trout"
-   }
+   },
+   "named": "Rainbow trout"
   },
   {
    "id": "trumpet-drawing",
@@ -11521,7 +11505,7 @@
     "letter T"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "leaves",
     "stem",
     "petals"
@@ -11529,13 +11513,13 @@
    "moves": "it sways in the wind",
    "forms": {
     "drawing": {
-     "file": "319414528a63717c.svg",
-     "width": 574,
+     "file": "8877f3b40d5c04fd.svg",
+     "width": 410,
      "height": 757
     },
     "moving": {
-     "file": "0734d639a3e95335.svg",
-     "width": 608,
+     "file": "d90243a4a024ed8f.svg",
+     "width": 431,
      "height": 761
     }
    },
@@ -11572,18 +11556,17 @@
     "letter T"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks slowly on the spot, moving opposite feet together.",
    "forms": {
     "drawing": {
-     "file": "2d1d25e682ce328b.svg",
+     "file": "eef24e0983abb87f.svg",
      "width": 974,
      "height": 536
     },
     "moving": {
-     "file": "cce1499654c6e349.svg",
+     "file": "cc727b421d303ce9.svg",
      "width": 989,
      "height": 551
     }
@@ -11592,7 +11575,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/turtle"
    },
-   "named": "Tortoise"
+   "named": "Freshwater turtle"
   },
   {
    "id": "umbrella-drawing",
@@ -11712,7 +11695,7 @@
     "carrying things"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "wheels",
     "box",
     "frame",
@@ -11722,21 +11705,21 @@
    "moves": "it rolls along while its handle dips and lifts",
    "forms": {
     "drawing": {
-     "file": "b4588b311e7573bc.svg",
+     "file": "660f7fb19869ecd2.svg",
      "width": 789,
-     "height": 347
+     "height": 345
     },
     "moving": {
-     "file": "6cb65aed83e89b69.svg",
+     "file": "d01f17ff4810ec0e.svg",
      "width": 807,
-     "height": 347
+     "height": 345
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/wagon"
    },
-   "named": "Pull wagon"
+   "named": "Red pull wagon"
   },
   {
    "id": "water-drop-drawing",
@@ -11763,12 +11746,13 @@
     "letter W"
    ],
    "parts": [
+    "halo",
     "drop",
     "shine"
    ],
    "forms": {
     "drawing": {
-     "file": "ac60c7e0687e2f56.svg",
+     "file": "0e14a2f414a14f63.svg",
      "width": 622,
      "height": 823
     }
@@ -11893,18 +11877,19 @@
     "short e"
    ],
    "parts": [
+    "halo",
     "twigs",
     "web"
    ],
    "moves": "it sways in the breeze",
    "forms": {
     "drawing": {
-     "file": "c881ca4bc9868f0f.svg",
+     "file": "5c945a83201ace34.svg",
      "width": 867,
      "height": 917
     },
     "moving": {
-     "file": "f88a5670ae457e36.svg",
+     "file": "6d3a6e3c2ef91c83.svg",
      "width": 867,
      "height": 917
     }
@@ -11913,7 +11898,7 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/web"
    },
-   "named": "Orb-weaver spider web"
+   "named": "Orb spider web"
   },
   {
    "id": "whale-drawing",
@@ -11942,18 +11927,17 @@
     "long a"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It swims, and its tail beats up and down.",
    "forms": {
     "drawing": {
-     "file": "f2c8940285b82ba4.svg",
+     "file": "7c4eaa9e2dfaf07e.svg",
      "width": 928,
      "height": 499
     },
     "moving": {
-     "file": "2a41ca2436304c4b.svg",
+     "file": "9a08f5d8907922b4.svg",
      "width": 928,
      "height": 524
     }
@@ -12084,12 +12068,11 @@
     "short i"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "forms": {
     "drawing": {
-     "file": "6277ef428c0f4f88.svg",
+     "file": "64649f0c189cb35e.svg",
      "width": 722,
      "height": 915
     }
@@ -12125,18 +12108,17 @@
     "letter W"
    ],
    "parts": [
-    "shadow",
     "body"
    ],
    "moves": "It walks on the spot, smooth and steady.",
    "forms": {
     "drawing": {
-     "file": "20f83be413985273.svg",
+     "file": "e6f59442a00b9974.svg",
      "width": 876,
      "height": 691
     },
     "moving": {
-     "file": "96859d8a0be1e76a.svg",
+     "file": "67436720f5a829ea.svg",
      "width": 882,
      "height": 693
     }
@@ -12258,22 +12240,22 @@
     "letter Y"
    ],
    "parts": [
-    "shadow",
+    "halo",
     "ball",
     "end"
    ],
    "forms": {
     "drawing": {
-     "file": "b8f934c967b93b30.svg",
-     "width": 906,
-     "height": 617
+     "file": "9fdb218255139622.svg",
+     "width": 904,
+     "height": 614
     }
    },
-   "named": "Ball of yarn",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/yarn"
-   }
+   },
+   "named": "ball of yarn"
   },
   {
    "id": "yo-yo-drawing",
@@ -12298,6 +12280,7 @@
     "letter Y"
    ],
    "parts": [
+    "halo",
     "back",
     "string",
     "axle",
@@ -12306,12 +12289,12 @@
    "moves": "it goes down its string and back up",
    "forms": {
     "drawing": {
-     "file": "a847d19c84d0efb4.svg",
+     "file": "e84c7c6e96700fca.svg",
      "width": 367,
      "height": 578
     },
     "moving": {
-     "file": "9b4abb5b9e70ae57.svg",
+     "file": "0aa3cbb9bedf8c9f.svg",
      "width": 366,
      "height": 789
     }
@@ -12355,12 +12338,12 @@
    "moves": "It walks on the spot: each foot lands in turn.",
    "forms": {
     "drawing": {
-     "file": "f6ce57f9efcb1f58.svg",
+     "file": "90923281b34890b9.svg",
      "width": 821,
      "height": 726
     },
     "moving": {
-     "file": "12b0f86fada75236.svg",
+     "file": "88dc5d29b347a227.svg",
      "width": 824,
      "height": 733
     }

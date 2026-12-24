@@ -59,7 +59,8 @@ for (const id of ids) {
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
   if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving.svg);
-  writeFileSync(resolve(previews, `${id}.png`), new Resvg(drawn.svg, { background: '#0b1224', fitTo: { mode: 'width', value: 1200 } }).render().asPng());
+  // Large to look at, and small, as a card shows it, for check_drawings.py.
+  for (const [end, value] of [['', 1200], ['-small', 400]]) writeFileSync(resolve(previews, `${id}${end}.png`), new Resvg(drawn.svg, { background: '#0b1224', fitTo: { mode: drawn.width > drawn.height ? 'width' : 'height', value } }).render().asPng());
   const named = { ...spec, id: spec.id === id ? id : '' }, bad = [...new Set([...problems(named, drawn.svg), ...(drawn.moving ? problems(named, drawn.moving.svg, 'moving') : [])])];
   console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model ? `${model.solids.length} pieces` : 'living'}, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? ` (moving ${Math.round(gzipSync(drawn.moving.svg).length / 1024)} KB)` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
   if (bad.length) { failed++; continue; }

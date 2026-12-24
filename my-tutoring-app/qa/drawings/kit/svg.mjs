@@ -54,8 +54,6 @@ function inFront(a, b, eye) {
 
 /** Paint order, far to near. `among(k)`: every piece as it stands at frame k; two travelling pieces are compared where both are seen. */
 export function order(every, cam, among) {
-  const fixed = new Map(), key = (id, s) => `${id}/${s.span?.[0] ?? ''}`;
-  for (const s of every) if (s.host !== undefined) { const k = key(s.host, s); fixed.has(k) ? fixed.get(k).push(s) : fixed.set(k, [s]); }
   const solids = every.filter(s => s.host === undefined);
   const outlineOf = (s) => {
     if (s.outline) return s.outline;
@@ -88,10 +86,16 @@ export function order(every, cam, among) {
     state[i] = 1;
     for (const o of over[i].sort((a, b) => b.sure - a.sure || near[b.s].mid - near[a.s].mid)) if (!state[o.s]) visit(o.s);
     state[i] = 2;
-    out.push(solids[i], ...(fixed.get(key(solids[i].id, solids[i])) ?? []));
+    out.push(solids[i]);
   };
   start.forEach(visit);
-  return out;
+  // A piece fixed to a host goes straight after it: after the last drawing of the host that is seen in the same frames.
+  const together = (a, b) => !a.span || !b.span || (a.span[0] < b.span[1] && b.span[0] < a.span[1]), after = new Map();
+  for (const s of every) if (s.host !== undefined) {
+    const host = out.findLast(o => o.id === s.host && together(o, s));
+    after.has(host) ? after.get(host).push(s) : after.set(host, [s]);
+  }
+  return out.flatMap(o => [o, ...(after.get(o) ?? [])]);
 }
 
 // ── Shadows ──────────────────────────────────────────────────────────────────
