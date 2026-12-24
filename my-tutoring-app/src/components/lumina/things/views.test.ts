@@ -35,4 +35,13 @@ describe('the things with three views', () => {
     expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
     expect(viewedThing('constructor')).toBeNull();
   });
+
+  it('are told apart when one name holds another', () => {
+    const about: Record<string, string | undefined> = {
+      'How dump trucks work': 'dump-truck', 'How does an airplane fly?': 'jet', 'How a freight train works': 'freight-train', 'How do trains work?': 'locomotive',
+      'How a rocket ship gets to space': 'rocket', 'How do buses work?': 'school-bus', 'Inside a car': 'car', 'How an alarm clock works': 'clock', 'How a bicycle works': 'bike',
+      'How excavators and dump trucks work': undefined, 'How to read a clock': undefined, 'How to train a dog': undefined, 'How an inclined plane helps': undefined, 'How cable cars climb': undefined, 'How computer programs work': undefined, 'How a tow truck works': undefined,
+    };
+    for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
+  });
 });
