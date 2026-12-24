@@ -34,3 +34,30 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 3.6, frames: 24, build, slip: 3 };
+
+/** A ball and two building blocks. */
+function toys(m) {
+  m.part('ball', () => m.ball({ at: [-0.38, 0.46, 0.2], r: 0.44, mat: wrap }));
+  m.part('blocks', () => { m.box({ x: [0.12, 0.72], y: [0.02, 0.5], z: [-0.1, 0.5], bevel: 0.03, mat: wrap, tag: 'low' }); m.move(at(0.4, 0, 0.18).multiply(turnY(24)), () => m.box({ x: [-0.24, 0.24], y: [0.5, 0.94], z: [-0.24, 0.24], bevel: 0.03, mat: wrap, over: 'low' })); });
+}
+
+export const views = {
+  topics: ['gift box', 'birthday present', 'a gift', 'wrapped present'],
+  whole: { says: 'A gift is a surprise in a box.' },
+  parts: {
+    says: 'Untie the bow. Lift the lid. Look in the box!',
+    shows: [
+      { name: 'Bow', hue: 'pink', of: ['bow'], tells: 'It ties the ribbon on top.', at: [0.18, 1.53, 0.02] },
+      { name: 'Lid', hue: 'cyan', of: ['lid'], tells: 'It lifts off.', at: [-0.5, 0.89, -0.13] },
+      { name: 'Box', hue: 'purple', of: ['box'], tells: 'It hides the surprise.', at: [-0.42, 0.02, 0.04] },
+    ],
+  },
+  inside: {
+    says: 'Surprise! There is a ball and some blocks.',
+    build: () => { const m = build(); toys(m); return m; },
+    shows: [
+      { name: 'Ball', hue: 'orange', of: ['ball'], tells: 'It rolls and bounces.', at: [-0.38, 0.46, 0.2] },
+      { name: 'Blocks', hue: 'cyan', of: ['blocks'], tells: 'They are for building.', at: [0.45, 0.29, 0.28] },
+    ],
+  },
+};

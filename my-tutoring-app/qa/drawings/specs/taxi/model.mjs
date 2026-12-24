@@ -3,6 +3,7 @@ import { M, paint } from '../../kit/materials.mjs';
 import { rect, round } from '../../kit/solids.mjs';
 import { car, motion as drive, view } from '../car/model.mjs';
 import { strokes } from '../school-bus/model.mjs';
+import { carInside, carParts, inside } from '../car/model.mjs';
 
 export { view };
 export const build = (t = 0) => car(t, paint('#f6b80a', 0.9), dress);
@@ -18,3 +19,11 @@ function dress(m) {
     for (const l of strokes('TAXI', 0, 0, h)) m.paint({ p: l.map(([x, y]) => [0.2, 1.56 + y, -wide / 2 + x]), n: [-1, 0, 0], mat: M.gap, width: 0.03 });
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+export const views = {
+  topics: ['taxi', 'taxi cab', 'taxicab'],
+  whole: { says: 'A taxi is a car you pay to ride in.' },
+  parts: { says: 'The bright sign tells you that it is a taxi.', shows: [...carParts.slice(1), { ...carParts[0] }, { name: 'Taxi sign', hue: 'orange', of: ['sign'], at: [0.21, 1.64, 0.2], put: [64, -5], tells: 'It says that this car is a taxi.' }] },
+  inside: { ...carInside, build: () => { const m = build(); inside(m); return m; } },
+};

@@ -2,6 +2,7 @@
 import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { glassDark, line, through, wheel } from '../../kit/parts.mjs';
+import { axle, engine, gearbox, seat, shaft, steering, tank } from '../../kit/workings.mjs';
 
 export const view = { from: [-14, 4.8, 17], to: [0.2, 1.65, 0], fov: 32, size: 1000 };
 const bus = paint('#f5a70c', 0.62, 0.15), D = Math.PI / 180, W = 1.2;
@@ -77,3 +78,39 @@ function sign(m, deg) {
     });
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine is under the hood and turns a long shaft to the back wheels. Children sit in pairs of high-backed seats. */
+function inside(m) {
+  engine(m, { x: [-4.35, -3.05], y: [0.8, 1.42], w: 0.66, n: 6 });
+  gearbox(m, { x: [-3.03, -2.2], y: 1.0, r: 0.26, part: 'shaft' });
+  shaft(m, [-2.12, 0.98, 0], [2.8, 0.55, 0], 0.06); axle(m, { x: 3.0, y: 0.5, w: 0.8, r: 0.07, part: 'shaft' });
+  tank(m, { x: [-0.3, 1.2], y: [0.52, 0.92], z: [0.38, 1.02], part: 'fuel' });
+  for (let i = 0; i < 8; i++) for (const z of [[-1.02, -0.2], [0.2, 1.02]]) seat(m, { x: -1.2 + i * 0.8, y: 1.32, z, s: 1.05 });
+  seat(m, { x: -2.0, y: 1.32, z: [0.35, 0.9], s: 1, part: 'driver' }); steering(m, { at: [-2.5, 1.75, 0.62], foot: [-3.1, 0.95, 0.5], r: 0.23, part: 'driver' });
+}
+export const views = {
+  whole: { says: 'A school bus takes many children to school and home again.' },
+  parts: {
+    says: 'When the bus stops, the stop sign swings out. Then every car has to wait.',
+    shows: [
+      { name: 'Hood', hue: 'amber', of: ['hood'], at: [-3.6, 1.35, 1.02], tells: 'It covers the engine.' },
+      { name: 'Body', hue: 'blue', of: ['body', 'words'], at: [1.5, 1.1, 1.2], tells: 'It is where the children sit.' },
+      { name: 'Stop sign', hue: 'pink', of: ['stop-sign'], at: [-1.9, 1.3, 2.0], put: [22, 103], tells: 'It tells the cars to wait.' },
+      { name: 'Mirror', hue: 'purple', of: ['mirrors'], at: [-4.42, 2.0, 1.25], tells: 'It shows the driver who is near.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [3.0, 0.14, 1.14], tells: 'They roll the bus along.' },
+      { name: 'Lights', hue: 'orange', of: ['lights'], at: [-4.65, 1.08, 0.78], tells: 'They shine on the road.' },
+    ],
+  },
+  inside: {
+    says: 'There are lots of seats inside. The engine turns a long shaft under the floor, and it turns the back wheels.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [-3.7, 1.3, 0.34], tells: 'It makes the power.' },
+      { name: 'Driver’s seat', hue: 'pink', of: ['driver'], at: [-1.95, 1.8, 0.9], tells: 'It is where the driver sits and steers.' },
+      { name: 'Seats', hue: 'blue', of: ['seats'], at: [2.2, 1.7, 1.02], tells: 'They hold all the children.' },
+      { name: 'Shaft', hue: 'cyan', of: ['shaft'], at: [-0.9, 0.86, 0.05], put: [44, 106], tells: 'It spins and turns the back wheels.' },
+      { name: 'Fuel tank', hue: 'orange', of: ['fuel'], at: [0.45, 0.72, 1.03], tells: 'It holds the fuel for the engine.' },
+    ],
+  },
+};

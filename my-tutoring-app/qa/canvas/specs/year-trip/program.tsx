@@ -77,14 +77,27 @@ function Display({ params, lumina }) {
     return 'M ' + pts.join(' L ');
   };
 
+  // The worlds in Lumina's look, one drawing each for every canvas about space: ball3(name, r) is a lit ball round 0,0.
+  const LOOK3 = {
+    Earth: ['#1d5fd0', '#9cc9ff'], Mars: ['#c04a28', '#ffb596'],
+    Jupiter: ['#dcb88c', '#ffe8c8'], 
+  };
+  const FACE3 = {
+    Earth: <g><path d="M -62 -52 Q -34 -78 -8 -66 Q 10 -46 -12 -34 Q -20 -14 -38 -18 Q -46 -4 -32 6 Q -8 8 -6 30 Q -14 60 -30 76 Q -46 52 -52 24 Q -70 0 -76 -20 Z M 20 -46 Q 46 -60 66 -42 Q 80 -14 70 12 Q 52 40 36 22 Q 30 0 18 -6 Q 6 -26 20 -46 Z M 52 50 q 14 -8 22 0 q -8 14 -20 12 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="2.4" strokeLinejoin="round" /><path d="M -84 10 Q -62 2 -44 14 M 4 44 Q 30 34 56 40 M -14 -52 Q 10 -62 30 -58" stroke="#fff" strokeOpacity="0.6" strokeWidth="7" fill="none" strokeLinecap="round" /></g>,
+    Mars: <g><path d="M -92 -10 Q -52 -34 -16 -12 Q 20 -2 46 -22 Q 72 -26 96 -8 Q 70 18 34 14 Q 6 30 -26 18 Q -62 26 -92 -10 Z M -30 52 Q 6 38 40 54 Q 14 70 -30 52 Z" fill="#7f2d18" fillOpacity="0.75" /><path d="M -38 -92 Q 0 -72 38 -92 L 0 -112 Z M -24 97 Q 0 86 24 97 L 0 110 Z" fill="#fff4ec" /><circle cx="-34" cy="-46" r="9" fill="#a13a1e" stroke="#ef9270" strokeWidth="3" /></g>,
+    Jupiter: <g><g fill="none"><path d="M -100 -58 Q 0 -48 100 -58" stroke="#b5794a" strokeWidth="13" /><path d="M -100 -26 Q 0 -14 100 -26" stroke="#96502b" strokeWidth="18" /><path d="M -100 6 Q 0 18 100 6" stroke="#f6dfbd" strokeWidth="13" /><path d="M -100 34 Q 0 48 100 34" stroke="#a65d31" strokeWidth="16" /><path d="M -100 66 Q 0 80 100 66" stroke="#c08a5a" strokeWidth="10" /></g><ellipse cx="36" cy="38" rx="20" ry="12" fill="#c43d22" stroke="#ffd9bd" strokeWidth="4" /></g>,
+  };
+  const space3Defs = <defs key="d3"><clipPath id="ball3"><circle r="100" /></clipPath><radialGradient id="sun3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.55" stopColor="#fdd94a" /><stop offset="0.86" stopColor="#fbb42a" /><stop offset="1" stopColor="#f08c1c" /></radialGradient></defs>;
+  const ball3 = (n, r, flat) => <g style={{ pointerEvents: 'none' }}><g transform={`scale(${r / 100})`}><circle r="100" fill={LOOK3[n][0]} /><g clipPath="url(#ball3)">{FACE3[n]}</g>{!flat && <circle r="100" fill={Art.fill.sheen} />}</g><circle r={r} fill="none" stroke={LOOK3[n][1]} strokeWidth={Math.min(2, 0.9 + r / 40)} /></g>;
+  // The half turned away from the Sun, when the Sun is on the left.
+  const night3 = r => <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#040a1f" opacity="0.76" style={{ pointerEvents: 'none' }} />;
+  const sunBall = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r * 1.45} fill={Art.fill.glow} opacity="0.7" /><circle cx={x} cy={y} r={r} fill="url(#sun3)" stroke="#fff0b0" strokeWidth="2" /></g>;
+  const space3 = (w, h) => <g style={{ pointerEvents: 'none' }}><Art.Defs />{space3Defs}<Art.Sky w={w} h={h} time="night" /><rect width={w} height={h} fill="#040a1f" opacity="0.35" /></g>;
   const drawPlanet = (n) => {
     const L = LOOK[n];
     return (
       <g>
-        <circle cx="0" cy="0" r={L.r} fill={L.fill} stroke="#0f172a" strokeWidth="1.5" />
-        {n === 'Earth' && <path d="M -5 -9 q 8 2 7 10 q -6 3 -9 -2 Z" fill="#4ade80" />}
-        {n === 'Jupiter' && <line x1={-L.r + 3} y1="-6" x2={L.r - 3} y2="-6" stroke="#92400e" strokeWidth="3" />}
-        {n === 'Jupiter' && <line x1={-L.r + 2} y1="6" x2={L.r - 2} y2="6" stroke="#b45309" strokeWidth="3" />}
+        {ball3(n, L.r)}
       </g>
     );
   };
@@ -97,14 +110,14 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Around the Sun" caption="Drag a planet along its path.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        {space3(W, H)}
         {[[40, 40], [620, 60], [90, 500], [600, 480], [560, 200], [120, 220], [480, 30], [200, 520]].map(([x, y], k) => (
           <circle key={k} cx={x} cy={y} r="1.6" fill="#e2e8f0" opacity="0.6" />
         ))}
         {shown.map((n) => (
-          <circle key={'o' + n} cx={CX} cy={CY} r={ORBIT[n]} fill="none" stroke="#64748b" strokeOpacity="0.8" strokeWidth="2.5" strokeDasharray="6 5" />
+          <circle key={'o' + n} cx={CX} cy={CY} r={ORBIT[n]} fill="none" stroke="#8fb4e8" strokeOpacity="0.55" strokeWidth="2.5" strokeDasharray="6 5" />
         ))}
-        <circle cx={CX} cy={CY} r="42" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+        {sunBall(CX, CY, 42)}
         <text x={CX} y={CY + 6} fill="#78350f" fontSize="17" fontWeight="700" textAnchor="middle">Sun</text>
 
         <path d={'M ' + arrowAt.x + ' ' + arrowAt.y + ' A ' + ORBIT.Earth + ' ' + ORBIT.Earth + ' 0 0 0 ' + arrowTo.x + ' ' + arrowTo.y} fill="none" stroke="#cbd5e1" strokeWidth="3" />
@@ -114,7 +127,7 @@ function Display({ params, lumina }) {
 
         {shown.map((n) => {
           const s = pt(n, START);
-          return <circle key={'start' + n} cx={s.x} cy={s.y} r={LOOK[n].r + 7} fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />;
+          return <circle key={'start' + n} cx={s.x} cy={s.y} r={LOOK[n].r + 7} fill="none" stroke="#8fb4e8" strokeWidth="2" strokeDasharray="6 5" />;
         })}
         {shown.map((n) => {
           const d = n === 'Earth' && earthDone ? 360 : gone[n];

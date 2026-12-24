@@ -34,5 +34,22 @@ describe('the things with three views', () => {
     expect(viewedThingIn('How a power plant makes electricity')).toBeUndefined();
     expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
     expect(viewedThing('constructor')).toBeNull();
+    // Everyday words often mean something else as well.
+    for (const [topic, id] of [
+      ['How a pencil makes a mark', 'pencil'], ['How the Moon changes shape', 'moon'], ['How a lock opens with a key', 'lock'],
+      ['How birds build a nest', 'nest'], ['How spider webs catch flies', 'web'], ['Food webs in a pond', undefined],
+      ['Baking a cake', 'cake'], ['Pizza fractions', undefined], ['Making pizza', 'pizza'],
+      ['What animals can do', undefined], ['How canned food stays good', 'can'], ['Rocks and minerals', 'rock'], ['Reading a book', undefined],
+      ['The water cycle', undefined], ['Ring a bell', 'bell'], ['Sorting letters into sound boxes', undefined], ['A planet with the most moons', undefined], ['How to top a number line', undefined], ['Faces, edges and vertices', 'cube'],
+    ] as const) expect(viewedThingIn(topic), topic).toBe(id);
+  });
+
+  it('are told apart when one name holds another', () => {
+    const about: Record<string, string | undefined> = {
+      'How dump trucks work': 'dump-truck', 'How does an airplane fly?': 'jet', 'How a freight train works': 'freight-train', 'How do trains work?': 'locomotive',
+      'How a rocket ship gets to space': 'rocket', 'How do buses work?': 'school-bus', 'Inside a car': 'car', 'How an alarm clock works': 'clock', 'How a bicycle works': 'bike',
+      'How excavators and dump trucks work': undefined, 'How to read a clock': undefined, 'How to train a dog': undefined, 'How an inclined plane helps': undefined, 'How cable cars climb': undefined, 'How computer programs work': undefined, 'How a tow truck works': undefined,
+    };
+    for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
   });
 });

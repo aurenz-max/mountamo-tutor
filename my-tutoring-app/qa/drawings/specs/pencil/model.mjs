@@ -1,7 +1,7 @@
 /** A yellow pencil with a pink rubber. Centimetres times two. */
 import { Model, at, turnY, unit } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
-import { seen, smooth, turned } from '../../kit/shapes.mjs';
+import { mesh, seen, smooth, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-1.4, 4.6, 7.2], to: [0, 0.2, 0], fov: 26, size: 1000 };
 const yellow = paint('#dc9a06', 0.5), wood = paint('#d2a56b', 0.15), lead = paint('#23262e', 0.35), rubber = paint('#d8687e', 0.15), tin = { color: '#a8b2bf', metal: 1, gloss: 0.75 };
@@ -20,3 +20,35 @@ export function build() {
   });
   return m;
 }
+
+/** The lead runs the whole length. The far half of the wood shows how it lies in its groove. */
+function inside(m) {
+  m.move(at(0.1, 0.2, 0, 0).multiply(turnY(24)).multiply(at(0, 0, 0, 90)), () => {
+    m.part('wood', () => mesh(m, [-1.5, -0.5, 0.5, 1.35, 1.95].map((y, i) => Array.from({ length: 15 }, (_, j) => { const a = Math.PI * 0.62 + (j / 14) * Math.PI, r = i === 4 ? 0.07 : 0.185; return [r * Math.cos(a), y, r * Math.sin(a)]; })), { mat: wood, ring: false, tag: 'half' }));
+    m.part('lead', () => { m.rod([0, -1.5, 0], [0, 1.95, 0], 0.062, lead, { n: 24, over: 'half', tag: 'core' }); turned(m, [[0.062, 1.95], [0.02, 2.13], [0.001, 2.15]], { n: 24, mat: lead, over: ['half', 'core'] }); });
+  });
+}
+
+export const views = {
+  topics: ['a pencil', 'pencils'],
+  whole: { says: 'A pencil writes, and its other end rubs out.' },
+  parts: {
+    says: 'The dark point writes. The eraser rubs out mistakes.',
+    shows: [
+      { name: 'Point', hue: 'cyan', of: [(s) => s.part === 'point' && s.tag !== 'wood'], tells: 'It leaves a dark line.', at: [-1.81, 0.2, 0.85] },
+      { name: 'Wood', hue: 'orange', of: [(s) => s.tag === 'wood'], tells: 'It holds the lead so it won\u2019t snap.', at: [-1.21, 0.23, 0.62] },
+      { name: 'Paint', hue: 'amber', of: ['body'], tells: 'It keeps the wood smooth.', at: [-0.77, -0.09, -0.04] },
+      { name: 'Metal band', hue: 'blue', of: [(s) => s.part === 'end' && s.tag !== 'rubber'], tells: 'It holds the eraser on.', at: [1.58, 0.23, -0.61] },
+      { name: 'Eraser', hue: 'pink', of: [(s) => s.tag === 'rubber'], tells: 'It rubs out mistakes.', at: [1.89, 0.23, -0.77] },
+    ],
+  },
+  inside: {
+    says: 'A long thin stick of lead runs right through the wood. Sharpening cuts the wood away to show more.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Lead', hue: 'cyan', of: ['lead'], tells: 'It rubs off on paper and leaves lines.', at: [-1.63, -0.01, 0.47] },
+      { name: 'Wood', hue: 'orange', of: ['wood'], tells: 'It wraps round the lead.', at: [1.08, 0.45, 0.18] },
+      { name: 'Eraser', hue: 'pink', of: [(s) => s.tag === 'rubber'], tells: 'It rubs out mistakes.', at: [1.85, 0.23, -0.78] },
+    ],
+  },
+};

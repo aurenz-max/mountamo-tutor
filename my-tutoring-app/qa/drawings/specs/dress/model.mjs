@@ -22,3 +22,17 @@ export function build() {
   m.part('sash', () => { mesh(m, [0.36, 0.38, 0.5, 0.52].map((y, i) => Array.from({ length: 64 }, (_, j) => { const a = (j / 64) * 2 * Math.PI, k = i % 3 ? 1.06 : 1.0; return [0.5 * k * Math.cos(a), y, 0.285 * k * Math.sin(a)]; })), { mat: white, over: [...o.over, 'spot'], tag: 'sash' }); const b = { over: [...o.over, 'spot', 'sash'] }, y = 0.44; for (const s of [-1, 1]) { mesh(m, Array.from({ length: 9 }, (_, i) => { const u = i / 8, w = 0.05 + 0.12 * Math.sin(u * 2.2); return Array.from({ length: 16 }, (_, j) => { const a = (j / 16) * 2 * Math.PI; return [s * (0.03 + 0.27 * u), y + 0.02 * u + w * Math.sin(a), 0.35 + 0.05 * Math.cos(a) * Math.sin(Math.PI * (0.15 + 0.8 * u))]; }); }), { mat: white, both: true, ...b, tag: 'bow' }); tube(m, [[s * 0.02, y, 0.35], [s * 0.1, y - 0.2, 0.38], [s * 0.17, y - 0.4, 0.4]], (u) => 0.045 + 0.02 * u, white, { n: 12, flat: 0.35, ...b, tag: 'bow' }); } oval(m, [0, y, 0.38], [0.065, 0.07, 0.05], white, { n: 18, rows: 10, over: [...b.over, 'bow'] }); });
   return m;
 }
+
+export const views = {
+  topics: ['a dress', 'dresses'],
+  whole: { says: 'You wear a dress from your shoulders to your knees.' },
+  parts: {
+    says: 'The sash goes round your middle. The skirt spins out when you turn.',
+    shows: [
+      { name: 'Sleeves', hue: 'cyan', of: ['sleeves'], tells: 'They cover the tops of your arms.', at: [-0.64, 1.19, -0.06] },
+      { name: 'Top', hue: 'purple', of: ['top'], tells: 'It covers your chest.', at: [0.03, 0.81, 0] },
+      { name: 'Sash', hue: 'amber', of: ['sash'], tells: 'It ties round your middle.', at: [-0.18, 0.43, 0.28] },
+      { name: 'Skirt', hue: 'pink', of: ['skirt', 'spots'], tells: 'It is wide, so you can run.', at: [-0.34, -0.76, 0.18] },
+    ],
+  },
+};

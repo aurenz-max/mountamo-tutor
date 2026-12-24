@@ -28,3 +28,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['gold ring', 'wedding ring', 'jewelry', 'finger ring'],
+  whole: { says: 'A ring goes on your finger.' },
+  parts: {
+    says: 'Little claws hold the stone on the band.',
+    shows: [
+      { name: 'Stone', hue: 'cyan', of: [(s) => s.tag === 'stone'], tells: 'It is cut flat on every side to sparkle.', at: [-0.01, 2.35, 0.01] },
+      { name: 'Claws', hue: 'pink', of: ['setting', 'stone'], tells: 'They hold the stone on tight.', at: [-0.3, 2.46, 0.04] },
+      { name: 'Band', hue: 'amber', of: ['band'], tells: 'It goes round your finger.', at: [-0.43, 0.25, 0.04] },
+    ],
+  },
+};

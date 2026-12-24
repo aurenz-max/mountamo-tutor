@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
     return <g id="friend" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${s})`, transition: drag ? 'none' : 'transform .35s ease-out' }}>
       <circle r="56" fill="transparent" />
       {!drag && at.place === 'floor' && <ellipse cy="46" rx="44" ry="8" fill="#000" opacity="0.28" />}
-      <Art.Bounce play={drops} kind="squash"><text textAnchor="middle" dominantBaseline="central" fontSize="92" style={{ pointerEvents: 'none' }}>{WHO[who][0]}</text></Art.Bounce>
+      <Art.Bounce play={drops} kind="squash"><Drawn lift textAnchor="middle" dominantBaseline="central" fontSize="114" style={{ pointerEvents: 'none' }}>{WHO[who][0]}</Drawn></Art.Bounce>
     </g>;
   };
   const bx = mx(574);

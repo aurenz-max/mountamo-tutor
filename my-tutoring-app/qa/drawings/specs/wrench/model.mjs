@@ -14,3 +14,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['a wrench', 'wrenches', 'spanner'],
+  whole: { says: 'A wrench turns nuts and bolts.' },
+  parts: {
+    says: 'Fit an end on the bolt and turn the handle.',
+    shows: [
+      { name: 'Open end', hue: 'pink', of: ['jaw'], tells: 'It slides on from the side.', at: [-1, 0.2, 0.55] },
+      { name: 'Handle', hue: 'blue', of: ['handle'], tells: 'It is long, so turning is easy.', at: [-0.59, -0.09, 0.04] },
+      { name: 'Ring end', hue: 'amber', of: ['ring'], tells: 'It goes right round the bolt.', at: [1.39, 0.01, -0.4] },
+    ],
+  },
+};

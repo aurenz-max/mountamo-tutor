@@ -6,6 +6,64 @@ function Display({ params, lumina }) {
   // lasts 8 marks. Nothing moves when a gear is placed. With params.testRun a tap on a fitted gear runs the engine.
   // params.lanes: [{ load: 'empty' | 'dirt' | 'boulders', cans: 1-8 }], 1-2 of them.
   // params.tray: gear keys ('small' | 'mid' | 'big'). params.testRun: boolean.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  const tyre = (cx, cy, r, key) => (
+    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
+      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
+      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
+      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+      <circle r={r * 0.42} fill="#475569" />
+      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
+      <circle r={r * 0.15} fill="#e2e8f0" />
+    </g>
+  );
+  // A lorry's cab facing right: raked windscreen, door, lamp and bumper. (x, y) is its top left corner.
+  const cab = (x, y, w, h, color = '#2563eb') => (
+    <g transform={`translate(${x} ${y})`}>
+      {paint(color, <path d={`M 0 ${h} V 6 Q 0 0 6 0 H ${w * 0.62} Q ${w * 0.7} 0 ${w * 0.74} 5 L ${w * 0.88} ${h * 0.46} L ${w * 0.96} ${h * 0.52} Q ${w} ${h * 0.55} ${w} ${h * 0.62} V ${h} Z`} />)}
+      <path d={`M ${w * 0.2} ${h * 0.46} V ${h * 0.14} H ${w * 0.6} Q ${w * 0.65} ${h * 0.14} ${w * 0.67} ${h * 0.18} L ${w * 0.78} ${h * 0.46} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d={`M ${w * 0.27} ${h * 0.42} L ${w * 0.4} ${h * 0.18} H ${w * 0.5} L ${w * 0.37} ${h * 0.42} Z`} fill="#e0f2fe" opacity="0.45" />
+      <path d={`M ${w * 0.16} ${h * 0.1} V ${h * 0.92} M ${w * 0.56} ${h * 0.46} V ${h * 0.92}`} stroke="#0b1224" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
+      <rect x={w * 0.4} y={h * 0.55} width={w * 0.11} height={Math.max(1.6, h * 0.045)} rx="1" fill="#e2e8f0" />
+      <circle cx={w * 0.92} cy={h * 0.7} r={h * 0.075} fill="#fff3b0" stroke="#fde68a" strokeWidth="1" />
+      <rect x={w * 0.8} y={h * 0.88} width={w * 0.26} height={h * 0.12} rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
+    </g>
+  );
+  // One scoop of a loose material: a rough lump with its lit and its shaded side. r is about half its width.
+  const clod = (x, y, r, color, key) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${r / 11})`} style={{ pointerEvents: 'none' }}>
+      <path d="M -11 4 L -9 -5 L -3 -10 L 5 -9.5 L 10.5 -3 L 10 5 L 4 10 L -6 9.5 Z" fill={color} stroke={Art.line(color)} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M -9 -5 L -3 -10 L 5 -9.5 L 2 -3 L -4 -1 Z" fill="#fff" opacity="0.26" />
+      <path d="M 10.5 -3 L 10 5 L 4 10 L -6 9.5 L 3 3 L 2 -3 Z" fill="#000" opacity="0.24" />
+    </g>
+  );
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+  // A boulder of radius s sitting on (x, y), with flat faces.
+  const boulder = (x, y, s, key) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${s / 30})`} style={{ pointerEvents: 'none' }}>
+      <path d="M -26 0 L -31 -18 L -23 -42 L -5 -59 L 14 -57 L 28 -38 L 31 -16 L 24 0 Z" fill="#66718a" stroke="#d5deee" strokeWidth={48 / s} strokeLinejoin="round" />
+      <path d="M -23 -42 L -5 -59 L 14 -57 L 6 -36 L -12 -30 Z" fill="#a7b2c8" /><path d="M -31 -18 L -23 -42 L -12 -30 L -15 -8 L -26 0 Z" fill="#7d889f" />
+      <path d="M 14 -57 L 28 -38 L 31 -16 L 12 -14 L 6 -36 Z" fill="#566078" /><path d="M -15 -8 L 12 -14 L 31 -16 L 24 0 H -26 Z" fill="#434c62" />
+    </g>
+  );
+  // A jerrycan of fuel, w wide, its top left corner at (x, y).
+  const fuelCan = (x, y, w, key, opacity = 1) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${w / 24})`} opacity={opacity}>
+      {paint('#c81e2c', <path d="M 2 8 Q 2 5 5 5 H 14 L 19 9 H 21 Q 23 9 23 12 V 29 Q 23 32 20 32 H 5 Q 2 32 2 29 Z" />)}
+      <path d="M 5.5 5 V 2 H 12 V 5" fill="none" stroke="#fda4a4" strokeWidth="2" /><rect x="17" y="2.5" width="6" height="5" rx="1" fill="#fbbf24" transform="rotate(30 20 5)" />
+      <path d="M 7 13 L 18 27 M 18 13 L 7 27" stroke="#7f1220" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  );
+
   const LOADS = {
     empty: { weight: 1, name: 'an empty truck' },
     dirt: { weight: 2, name: 'a truck with a load of dirt' },
@@ -134,7 +192,7 @@ function Display({ params, lumina }) {
     const r = teeth * PX;
     return (
       <g>
-        <path d={gearPath(teeth)} fill={fill} stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={gearPath(teeth)} fill={fill} stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" /><circle r={r - 4} fill={Art.fill.sheen} />
         {r > 20 && [0, 1, 2, 3].map(s => {
           const a = (Math.PI / 2) * s + Math.PI / 4;
           return <circle key={s} cx={Math.cos(a) * r * 0.55} cy={Math.sin(a) * r * 0.55} r={r * 0.2} fill="#0f172a" opacity="0.55" />;
@@ -147,23 +205,18 @@ function Display({ params, lumina }) {
 
   const can = (x, y, full) => (
     <g key={`${x}-${y}`} transform={`translate(${x}, ${y})`}>
-      <rect x="0" y="5" width="18" height="23" rx="3" fill={full ? '#ef4444' : 'none'} stroke={full ? '#fecaca' : '#64748b'} strokeWidth="1.5"
-        strokeDasharray={full ? undefined : '4 3'} />
-      <rect x="10" y="0" width="7" height="6" rx="1.5" fill={full ? '#fecaca' : 'none'} stroke={full ? '#fecaca' : '#64748b'} strokeWidth="1" />
-      {full && <rect x="4" y="12" width="10" height="9" rx="1.5" fill="#fbbf24" />}
+      {full ? fuelCan(-1, -2, 20) : <path d="M 1 6 H 11 L 15 9 H 18 V 28 H 1 Z" fill="none" stroke="#7f8fab" strokeWidth="1.5" strokeDasharray="4 3" />}
     </g>
   );
 
   // The truck is drawn with the middle of its wheels' ground line at (0, 0), facing right.
   const truckPic = load => (
     <g transform="scale(1.2)">
-      {load === 'dirt' && <path d="M -27 -21 Q -18 -40 -8 -34 Q 0 -42 7 -21 Z" fill="#92400e" stroke="#451a03" strokeWidth="1.5" />}
-      {load === 'boulders' && [[-19, -28, 8], [-4, -28, 8], [-11, -40, 8]].map(([x, y, r], s) =>
-        <circle key={s} cx={x} cy={y} r={r} fill={s % 2 ? '#9ca3af' : '#d1d5db'} stroke="#1f2937" strokeWidth="2" />)}
-      <rect x="-28" y="-22" width="37" height="12" rx="2" fill="#475569" stroke="#cbd5e1" strokeWidth="1.5" />
-      <rect x="9" y="-32" width="19" height="22" rx="4" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.5" />
-      <rect x="14" y="-28" width="10" height="9" rx="2" fill="#e0f2fe" />
-      {[-17, 16].map(x => <circle key={x} cx={x} cy="-6" r="6.5" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />)}
+      {load === 'dirt' && <g>{clod(-18, -26, 9, '#8a5128')}{clod(-3, -26, 9, '#8a5128')}{clod(-10, -34, 9, '#9a5e30')}</g>}
+      {load === 'boulders' && <g>{boulder(-19, -20, 8.5)}{boulder(-3, -20, 8.5)}{boulder(-11, -33, 8.5)}</g>}
+      {paint('#d98a10', <path d="M -30 -23 H 9 V -10 H -27 Z" />)}
+      {cab(9, -35, 21, 27)}
+      {tyre(-17, -6, 7.4, 'a')}{tyre(17, -6, 7.4, 'b')}
     </g>
   );
 
@@ -176,12 +229,14 @@ function Display({ params, lumina }) {
       <g key={i} transform={`translate(${laneX(i)}, 0)`}>
         <clipPath id={`lane-${i}`}><rect x="0" y="0" width={LANE_W - 6} height={LANE_H - 6} rx="12" /></clipPath>
         <g clipPath={`url(#lane-${i})`}>
-          <rect x="0" y="0" width={LANE_W} height={LANE_H} fill="#0b1224" />
+          {night(LANE_W, LANE_H, 196)}
         </g>
         <g transform={`translate(${shift}, 0)`}>
           {/* the hill and its road */}
-          <path d={`M 6 196 L 6 ${A.y + 8} L ${A.x} ${A.y + 6} L ${B.x} ${B.y + 6} L 328 ${B.y + 6} L 328 196 Z`} fill="#3f6212" />
-          <path d={`M 6 ${A.y + 6} L ${A.x} ${A.y + 6} L ${B.x} ${B.y + 6} L 328 ${B.y + 6}`} fill="none" stroke="#a8a29e" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={`M 6 196 L 6 ${A.y + 8} L ${A.x} ${A.y + 6} L ${B.x} ${B.y + 6} L 328 ${B.y + 6} L 328 196 Z`} fill="#3c281b" />
+          <path d={`M 6 196 L 6 ${A.y + 8} L ${A.x} ${A.y + 6} L ${B.x} ${B.y + 6} L 328 ${B.y + 6} L 328 196 Z`} fill={Art.fill.shade} />
+          <path d={`M 6 ${A.y + 10} L ${A.x} ${A.y + 10} L ${B.x} ${B.y + 10} L 328 ${B.y + 10}`} fill="none" stroke="#3f9a5c" strokeWidth="9" strokeLinejoin="round" />
+          <path d={`M 6 ${A.y + 6} L ${A.x} ${A.y + 6} L ${B.x} ${B.y + 6} L 328 ${B.y + 6}`} fill="none" stroke="#7a869c" strokeWidth="8" strokeLinejoin="round" strokeLinecap="round" />
           {Array.from({ length: MARKS }, (_, m) => {
             const p = onRoad(m + 1);
             return <line key={m} x1={p.x} y1={p.y + 12} x2={p.x - 6} y2={p.y + 30} stroke="#f8fafc" strokeWidth="4" strokeLinecap="round" />;
@@ -193,15 +248,15 @@ function Display({ params, lumina }) {
           </g>
           {/* the truck's drive: engine, its gear, the axle, the fuel */}
           <rect x="6" y="204" width="322" height="120" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-          <rect x="14" y="238" width="46" height="56" rx="6" fill="#b91c1c" stroke="#fecaca" strokeWidth="2" />
-          {[22, 34, 46].map(x => <rect key={x} x={x} y="228" width="7" height="12" rx="2" fill="#94a3b8" />)}
-          <rect x="56" y={E.y - 4} width="20" height="8" fill="#94a3b8" />
+          {paint('#a3222b', <rect x="14" y="238" width="46" height="56" rx="6" />)}{[250, 260, 270, 280].map(y => <path key={y} d={`M 20 ${y} H 46`} stroke="#4c0d13" strokeWidth="3" strokeLinecap="round" />)}
+          {[22, 34, 46].map(x => <rect key={x} x={x} y="228" width="7" height="12" rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />)}
+          <rect x="56" y={E.y - 4} width="20" height="8" fill={Art.fill.metal} />
           <line x1={E.x + ER} y1={E.y} x2="212" y2={E.y} stroke="#475569" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" />
           <g transform={`translate(${E.x}, ${E.y})`}>
             <g key={t ? t.n : 0}>
               {t && t.moves && <animateTransform attributeName="transform" type="rotate" from="0" to="-2880" dur="2.4s" fill="freeze" />}
               {t && !t.moves && <animateTransform attributeName="transform" type="rotate" values="0;-9;0;-9;0" dur="1s" fill="freeze" />}
-              {gearPic(ENGINE_TEETH, '#f59e0b', '#fde68a')}
+              {gearPic(ENGINE_TEETH, '#b87409', '#ffdf87')}
             </g>
           </g>
           {!k && <circle cx={PLACE.x} cy={PLACE.y} r="30" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 5" />}
@@ -227,7 +282,7 @@ function Display({ params, lumina }) {
           <g key={t ? t.n : 0}>
             {t && t.moves && <animateTransform attributeName="transform" type="rotate" from="0" to={(2880 * ENGINE_TEETH) / g.teeth} dur="2.4s" fill="freeze" />}
             {t && !t.moves && <animateTransform attributeName="transform" type="rotate" values={`0;${72 / g.teeth};0;${72 / g.teeth};0`} dur="1s" fill="freeze" />}
-            {gearPic(g.teeth, '#94a3b8', '#e2e8f0')}
+            {gearPic(g.teeth, '#64748b', '#e2e8f0')}
           </g>
         </g>
       </g>
@@ -239,7 +294,8 @@ function Display({ params, lumina }) {
     <Panel title="Haul Road" caption={testRun ? 'Drag a gear onto the axle beside the engine. Tap it there to run the engine.' : 'Drag a gear onto the axle beside the engine, or back to the tray.'}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
         {lanes.map(lane)}
         <rect x="3" y={TRAY_Y} width={W - 6} height={TRAY_H - 6} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {tray.map((k, i) => onAxle.includes(k) || dragging === k

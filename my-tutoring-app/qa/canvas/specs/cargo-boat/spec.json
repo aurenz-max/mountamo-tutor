@@ -15,7 +15,8 @@
     "Launch is a test the child may skip; Check judges the build. The dock fills, a boat that sinks stays on the floor under the water, one that tips rolls onto its heavy side, one that floats level sails to the quay.",
     "Problem 1: a raft just the size of the cargo sinks; a longer raft or a deeper hull floats. Problem 2: no air boxes and a heavy engine: a solid steel raft sinks, steel shaped round air floats. Problem 3: a crane fixed at the left end: a raft big enough still tips when the crates go next to the crane; crates at the far end or a longer hull balance it.",
     "Problem 4: only four air boxes for three crates: a flat raft of every air box sinks; a plank deck wider than the boxes, a wider raft with planks, or a steel hull carries it.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
   ],
   "serves": {
     "grades": [

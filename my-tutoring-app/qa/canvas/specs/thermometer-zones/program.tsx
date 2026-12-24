@@ -96,24 +96,9 @@ function Display({ params, lumina }) {
   };
 
   // ---- drawing ----
-  const sunIcon = (x, y, r) => (
-    <g transform={`translate(${x} ${y})`}>
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1={0} y1={-r - 3} x2={0} y2={-r - 9} stroke="#facc15" strokeWidth={3} strokeLinecap="round" transform={`rotate(${a})`} />)}
-      <circle r={r} fill="#facc15" />
-    </g>
-  );
-  const flakeIcon = (x, y, r) => (
-    <g transform={`translate(${x} ${y})`} stroke="#e0f2fe" strokeWidth={3} strokeLinecap="round">
-      {[0, 60, 120].map((a) => <line key={a} x1={0} y1={-r} x2={0} y2={r} transform={`rotate(${a})`} />)}
-    </g>
-  );
-  const flowerIcon = (x, y, r) => (
-    <g transform={`translate(${x} ${y})`}>
-      <line x1={0} y1={r * 0.4} x2={0} y2={r * 1.6} stroke="#4ade80" strokeWidth={3} />
-      {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={0} cy={-r * 0.55} r={r * 0.45} fill="#f9a8d4" transform={`rotate(${a})`} />)}
-      <circle r={r * 0.35} fill="#fde047" />
-    </g>
-  );
+  const sunIcon = (x, y, r) => <Drawn thing="sun" x={x} y={y} fontSize={r * 2.5} textAnchor="middle" dominantBaseline="middle" />;
+  const flakeIcon = (x, y, r) => <Drawn thing="snowflake" x={x} y={y} fontSize={r * 2.3} textAnchor="middle" dominantBaseline="middle" lift />;
+  const flowerIcon = (x, y, r) => <Art.Flower x={x} y={y + r * 1.9} s={r * 0.062} color="#f472b6" sway={false} />;
 
   // A thermometer whose tube top is at (x, top); the bulb hangs below. Nothing on it changes colour with the answer.
   const thermo = (key, x, top, lv, scale, extra) => {
@@ -123,9 +108,9 @@ function Display({ params, lumina }) {
       <g key={key} transform={`translate(${x} ${top}) scale(${scale})`}>
         <rect x={-34} y={-6} width={110} height={TUBE_ZERO + 50} rx={14} fill="#1e293b" stroke="#475569" strokeWidth={1.5} />
         {Array.from({ length: 11 }, (_, k) => <line key={'t' + k} x1={-24} y1={yOf(k * 10)} x2={-14} y2={yOf(k * 10)} stroke="#94a3b8" strokeWidth={2} />)}
-        <rect x={-12} y={TUBE_TOP - 6} width={24} height={TUBE_ZERO - TUBE_TOP + 20} rx={12} fill="#0f172a" stroke="#cbd5e1" strokeWidth={2} />
+        <rect x={-12} y={TUBE_TOP - 6} width={24} height={TUBE_ZERO - TUBE_TOP + 20} rx={12} fill="#0f172a" stroke="#dbeafe" strokeWidth={2} />
         <rect x={-6} y={yOf(lv)} width={12} height={TUBE_ZERO + 14 - yOf(lv)} fill="#ef4444" />
-        <circle cx={0} cy={TUBE_ZERO + 22} r={20} fill="#ef4444" stroke="#cbd5e1" strokeWidth={2} />
+        <circle cx={0} cy={TUBE_ZERO + 22} r={20} fill="#ef4444" stroke="#dbeafe" strokeWidth={2} /><circle cx={0} cy={TUBE_ZERO + 22} r={19} fill={Art.fill.sheen} opacity={0.7} /><rect x={-9.5} y={TUBE_TOP} width={2.6} height={TUBE_ZERO - TUBE_TOP} rx={1.3} fill="#fff" opacity={0.35} />
         {bounds.map((b) => <line key={'z' + b} x1={-28} y1={yOf(b)} x2={30} y2={yOf(b)} stroke="#e2e8f0" strokeWidth={2.5} strokeDasharray="6 4" />)}
         {showPictures ? (
           <g>
@@ -140,27 +125,20 @@ function Display({ params, lumina }) {
   };
 
   const scenePic = (kind, x, y, w, h, id) => {
-    const sky = kind === 'cold' ? '#94a3b8' : kind === 'warm' ? '#7dd3fc' : '#fdba74';
-    const ground = kind === 'cold' ? '#f8fafc' : kind === 'warm' ? '#4ade80' : '#fde68a';
-    const g = y + h * 0.68;
-    const parts = [];
-    if (kind === 'cold') {
-      for (let k = 0; k < 14; k += 1) parts.push(<circle key={'s' + k} cx={x + 6 + ((k * 0.618 + 0.1) % 1) * (w - 12)} cy={y + 8 + ((k * 0.414 + 0.2) % 1) * (h * 0.58)} r={2.6} fill="#fff" />);
-      parts.push(<circle key="m1" cx={x + w * 0.72} cy={g - 12} r={13} fill="#fff" />, <circle key="m2" cx={x + w * 0.72} cy={g - 32} r={9} fill="#fff" />, <circle key="m3" cx={x + w * 0.72 + 3} cy={g - 34} r={1.6} fill="#0f172a" />);
-    } else if (kind === 'warm') {
-      parts.push(<circle key="sun" cx={x + w * 0.2} cy={y + 24} r={11} fill="#fde047" />, <ellipse key="c1" cx={x + w * 0.62} cy={y + 30} rx={24} ry={10} fill="#f8fafc" />, <ellipse key="c2" cx={x + w * 0.54} cy={y + 24} rx={14} ry={9} fill="#f8fafc" />);
-      for (let k = 0; k < 4; k += 1) parts.push(<g key={'f' + k}>{flowerIcon(x + 18 + k * (w - 36) / 3, g + 10, 6)}</g>);
-    } else {
-      parts.push(<g key="sun">{sunIcon(x + w * 0.75, y + 28, 15)}</g>, <rect key="sea" x={x} y={g - 14} width={w} height={14} fill="#38bdf8" />);
-      parts.push(<path key="um" d={`M ${x + w * 0.22 - 22} ${g + 4} Q ${x + w * 0.22} ${g - 26} ${x + w * 0.22 + 22} ${g + 4} Z`} fill="#f43f5e" />, <line key="pole" x1={x + w * 0.22} y1={g + 4} x2={x + w * 0.22} y2={g + 26} stroke="#78350f" strokeWidth={3} />);
-    }
+    const place = { cold: 'snow', warm: 'garden', hot: 'beach' }[kind] || 'beach';
+    // The view through the window is a kit place, wide enough to fill the panes.
+    const sw = 560, sh = (sw * h) / w, g = sh * 0.7;
     return (
       <g key={id} id={id}>
-        <rect x={x} y={y} width={w} height={h} rx={10} fill={sky} />
-        <rect x={x} y={g} width={w} height={y + h - g} fill={ground} />
-        {parts}
-        <rect x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#e2e8f0" strokeWidth={4} />
-        <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#e2e8f0" strokeWidth={3} />
+        <svg x={x} y={y} width={w} height={h} viewBox={`0 0 ${sw} ${sh}`} preserveAspectRatio="none">
+          <Art.Scene w={sw} h={sh} place={place} time="day" ground={g} clouds={kind === 'warm' ? 2 : 0} life={kind === 'cold'} sun={kind === 'cold' ? false : kind === 'warm' ? { x: 110, y: sh * 0.24 } : { x: 425, y: sh * 0.27 }}>
+            {kind === 'cold' ? <Drawn thing="snowman" x={405} y={g + 24} fontSize={150} textAnchor="middle" />
+              : kind === 'warm' ? [60, 190, 370, 500].map((fx) => <Art.Flower key={fx} x={fx} y={g + 62} s={1.5} color="#f472b6" sway={false} />)
+              : <Drawn thing="umbrella" x={130} y={g + 40} fontSize={165} textAnchor="middle" />}
+          </Art.Scene>
+        </svg>
+        <rect x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#8fb4e8" strokeWidth={7} /><rect x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#22365e" strokeWidth={4} />
+        <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#8fb4e8" strokeWidth={5} /><line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#22365e" strokeWidth={2.6} />
       </g>
     );
   };
@@ -241,6 +219,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Thermometer" caption={caption}>
       <svg ref={svgRef} id="world" width={W} height={H} style={{ display: 'block', touchAction: 'none', userSelect: 'none' }} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {body}
       </svg>
