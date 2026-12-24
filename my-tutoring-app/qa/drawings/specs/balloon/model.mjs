@@ -2,6 +2,7 @@
 import { Model, at } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { smooth, turned } from '../../kit/shapes.mjs';
+import { dice } from '../../kit/parts.mjs';
 
 export const view = { from: [-1.4, 0.6, 9.5], to: [0, -0.35, 0], fov: 27, size: 1000 }, ground = false;
 const skinB = { color: '#c20d1f', gloss: 0.92 };
@@ -17,3 +18,27 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 3.6, frames: 24, build, slip: 3 };
+
+/** The light gas that lifts it, as dots. */
+function inside(m) {
+  const rnd = dice(3);
+  m.move(at(0.08 * Math.sin(0.4), 0.45, 0, 5 * Math.sin(0.9)), () => m.part('helium', () => { for (let i = 0; i < 90; i++) { const y = 1 - (2 * (i + 0.5)) / 90, a = i * 2.39996, q = Math.sqrt(1 - y * y), k = 0.86 * Math.cbrt(0.12 + 0.88 * rnd()); m.ball({ at: [q * k * Math.cos(a) * (y < 0 ? 1 + 0.35 * y : 1), 0.12 + y * k * 1.05, q * k * Math.sin(a) * (y < 0 ? 1 + 0.35 * y : 1)], r: 0.045, mat: paint('#e8edf5', 0.5), noShadow: true }); } }));
+}
+
+export const views = {
+  topics: ['a balloon', 'balloons', 'party balloon'],
+  whole: { says: 'This balloon floats up if you let go.' },
+  parts: {
+    says: 'The knot keeps the gas in. The string stops it floating away.',
+    shows: [
+      { name: 'Balloon', hue: 'pink', of: ['balloon'], tells: 'It is thin, stretchy rubber.', at: [0.02, 0.61, -0.03] },
+      { name: 'Knot', hue: 'amber', of: ['knot'], tells: 'It keeps the gas in.', at: [0.2, -1.07, 0.02] },
+      { name: 'String', hue: 'cyan', of: ['string'], tells: 'It is for holding on.', at: [-0.13, -2.42, 0.1] },
+    ],
+  },
+  inside: {
+    says: 'Inside is helium, a gas much lighter than air. The heavier air all round pushes the balloon up.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [{ name: 'Helium', hue: 'cyan', of: ['helium'], tells: 'It is a gas lighter than air.', at: [0.09, 0.03, 0.07] }],
+  },
+};

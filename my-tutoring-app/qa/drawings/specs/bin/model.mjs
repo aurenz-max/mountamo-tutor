@@ -18,3 +18,17 @@ export function build() {
   m.part('arrows', () => { const on = (x, y) => [x, y, F(y) + 0.006], C = [0, 0.98]; for (let k = 0; k < 3; k++) { const turn = ([x, y]) => { const a = rad(-120 * k), c = Math.cos(a), s = Math.sin(a); return on(C[0] + x * c - y * s, C[1] + x * s + y * c); }; const p = [[-0.2, 0.06], [-0.075, 0.28], [0.075, 0.28], [0.15, 0.15], [0.21, 0.185], [0.17, -0.02], [-0.03, 0.045], [0.035, 0.083], [-0.005, 0.155], [-0.09, -0.005]].map(([x, y]) => [x, y + 0.03]); m.keep({ faces: [{ kind: 'cap', holes: [], n: unit([0, -0.11, 1]), p: p.map(turn).reverse() }], mat: white, over: 'bin', noShadow: true }); } });
   return m;
 }
+
+export const views = {
+  topics: ['recycling bin', 'recycling bins', 'recycle bin'],
+  whole: { says: 'Things in this bin get made into new things.' },
+  parts: {
+    says: 'Lift the lid and drop it in. Tip the bin back to roll it away.',
+    shows: [
+      { name: 'Lid', hue: 'cyan', of: ['lid'], tells: 'It lifts up and keeps rain out.', at: [-0.34, 1.94, -0.12] },
+      { name: 'Arrows', hue: 'amber', of: ['arrows'], tells: 'They mean we use it again.', at: [0.11, 1.08, 0.55] },
+      { name: 'Bin', hue: 'blue', of: ['bin'], tells: 'It holds paper, cans and bottles.', at: [-0.28, 1.23, -0.08] },
+      { name: 'Wheels', hue: 'purple', of: ['wheels'], tells: 'They make a heavy bin easy to move.', at: [-0.58, 0.01, -0.69] },
+    ],
+  },
+};

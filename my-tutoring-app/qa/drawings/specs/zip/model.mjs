@@ -1,5 +1,5 @@
 /** A blue zip. Centimetres divided by two. */
-import { Model, at, round } from '../../kit/solids.mjs';
+import { at, mean, Model, round } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { mesh } from '../../kit/shapes.mjs';
 
@@ -17,3 +17,33 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 4, frames: 24, build };
+
+/** The wedge in the slider that pushes the teeth together or apart. */
+function inside(m) {
+  const S = 1.2;
+  m.part('wedge', () => m.ext({ pts: round([[-0.09, S + 0.14], [0, S - 0.1], [0.09, S + 0.14]], 0.02), from: 0.3, to: 0.42, bevel: 0.015, mat: brass, over: 'tooth' }));
+}
+const side = (s) => (s.tag === 'tooth' ? Math.sign(mean(s.faces[0].p)[0]) : 0);
+
+export const views = {
+  topics: ['zipper', 'zippers', 'a zip', 'zips'],
+  whole: { says: 'A zipper joins two pieces of cloth.' },
+  parts: {
+    says: 'Pull the tab up, and the teeth lock. Pull it down, and they let go.',
+    shows: [
+      { name: 'Pull tab', hue: 'pink', of: [(s) => s.part === 'slider' && s.over.includes('loop')], tells: 'It is the part you pull.', at: [0, 0.52, 0.56] },
+      { name: 'Slider', hue: 'purple', of: ['slider'], tells: 'It pushes the teeth together.', at: [-0.11, 1.26, 0.44] },
+      { name: 'Teeth', hue: 'amber', of: ['teeth'], tells: 'They hook onto each other.', at: [0.01, -1.67, 0.24] },
+      { name: 'Cloth', hue: 'blue', of: ['cloth'], tells: 'It holds the teeth in a row.', at: [-0.4, 0.86, -0.12] },
+    ],
+  },
+  inside: {
+    says: 'A wedge hides in the slider. Going up, the slider squeezes the teeth together. Going down, the wedge splits them.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Wedge', hue: 'pink', of: ['wedge'], tells: 'It pushes the teeth apart.', at: [0, 1.27, 0.36] },
+      { name: 'Left teeth', hue: 'cyan', of: [(s) => side(s) < 0], tells: 'They fit between the right teeth.', at: [-0.08, -1.51, 0.23] },
+      { name: 'Right teeth', hue: 'orange', of: [(s) => side(s) > 0], tells: 'They fit between the left teeth.', at: [0.08, -1.56, 0.23] },
+    ],
+  },
+};

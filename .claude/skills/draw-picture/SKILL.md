@@ -97,6 +97,9 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - For `inside`, build the real working parts at their real size and place, and join them: a hose ends at what it feeds.
   When a part is moved so that it shows, say so in a comment.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
+- `kit/insides.mjs` has the pieces that many insides share: `coil` (a spring), `layers` (a round thing cut through its middle) and
+  `split` (one skin cut into parts of its own, as the snow on `specs/mountain`).
+- `tells` is one sentence of 3 to 9 words about that part, for a four-year-old, starting with "It" or "They".
 - `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
 - A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
 - After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then

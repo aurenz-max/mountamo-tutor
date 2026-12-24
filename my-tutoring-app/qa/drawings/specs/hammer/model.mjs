@@ -27,3 +27,18 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['a hammer', 'hammers'],
+  whole: { says: 'A hammer knocks nails into wood.' },
+  parts: {
+    says: 'Hit the nail with the face. Pull a nail out with the claw.',
+    shows: [
+      { name: 'Face', hue: 'pink', of: [(s) => s.part === 'head' && s.round], tells: 'It hits the nail.', at: [0.18, 0.12, -1.25] },
+      { name: 'Claw', hue: 'purple', of: [(s) => s.tag === 'claw'], tells: 'It pulls nails out.', at: [0.99, 0.57, -0.66] },
+      { name: 'Head', hue: 'blue', of: ['head'], tells: 'It is heavy steel.', at: [0.76, 0.37, -0.99] },
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is long, so you hit harder.', at: [-0.23, -0.02, 0.31] },
+      { name: 'Grip', hue: 'cyan', of: ['grip'], tells: 'It stops your hand slipping.', at: [-0.87, 0.13, 1.57] },
+    ],
+  },
+};

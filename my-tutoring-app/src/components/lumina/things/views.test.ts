@@ -34,5 +34,13 @@ describe('the things with three views', () => {
     expect(viewedThingIn('How a power plant makes electricity')).toBeUndefined();
     expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
     expect(viewedThing('constructor')).toBeNull();
+    // Everyday words often mean something else as well.
+    for (const [topic, id] of [
+      ['How a pencil makes a mark', 'pencil'], ['How the Moon changes shape', 'moon'], ['How a lock opens with a key', undefined],
+      ['How birds build a nest', 'nest'], ['How spider webs catch flies', 'web'], ['Food webs in a pond', undefined],
+      ['Baking a cake', 'cake'], ['Pizza fractions', undefined], ['Making pizza', 'pizza'],
+      ['What animals can do', undefined], ['How canned food stays good', 'can'], ['Rocks and minerals', 'rock'], ['Reading a book', undefined],
+      ['The water cycle', undefined], ['Ring a bell', 'bell'], ['Sorting letters into sound boxes', undefined], ['A planet with the most moons', undefined], ['How to top a number line', undefined], ['Faces, edges and vertices', 'cube'],
+    ] as const) expect(viewedThingIn(topic), topic).toBe(id);
   });
 });

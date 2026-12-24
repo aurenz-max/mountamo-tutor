@@ -1,4 +1,1892 @@
 {
+ "axe": {
+  "words": [
+   "an axe",
+   "axes chop",
+   "axe"
+  ],
+  "width": 485,
+  "height": 853,
+  "views": {
+   "whole": {
+    "file": "axe-whole-be74637b.webp",
+    "from": "788d7e6deaeb8323",
+    "says": "An axe chops wood. Only grown-ups use it.",
+    "labels": []
+   },
+   "parts": {
+    "file": "axe-parts-e7275c06.webp",
+    "from": "0fe880efba46276d",
+    "says": "The thin edge goes into the wood. The thick part pushes the wood apart.",
+    "labels": [
+     {
+      "name": "Blade",
+      "color": "#f472b6",
+      "x": 39.6,
+      "y": 15.2
+     },
+     {
+      "name": "Head",
+      "color": "#60a5fa",
+      "x": 60.9,
+      "y": 19.7
+     },
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 47.6,
+      "y": 62.2
+     }
+    ]
+   }
+  }
+ },
+ "backpack": {
+  "words": [
+   "backpack",
+   "backpacks",
+   "school bag"
+  ],
+  "width": 467,
+  "height": 635,
+  "views": {
+   "whole": {
+    "file": "backpack-whole-3aa29041.webp",
+    "from": "58d2b699fe8dd7bc",
+    "says": "A backpack carries your things to school.",
+    "labels": []
+   },
+   "parts": {
+    "file": "backpack-parts-07a32d07.webp",
+    "from": "56db7e792334bccb",
+    "says": "Put your arms through the straps. Zip it shut so nothing falls out.",
+    "labels": [
+     {
+      "name": "Straps",
+      "color": "#fb923c",
+      "x": 44.1,
+      "y": 5.1
+     },
+     {
+      "name": "Zipper",
+      "color": "#f472b6",
+      "x": 88.6,
+      "y": 26.6
+     },
+     {
+      "name": "Pocket",
+      "color": "#22d3ee",
+      "x": 54.4,
+      "y": 76.6
+     },
+     {
+      "name": "Big pocket",
+      "color": "#c084fc",
+      "x": 47.8,
+      "y": 38.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "backpack-inside-58fa6f09.webp",
+    "from": "c619895127abfe31",
+    "says": "Heavy books go near your back. That makes the bag easier to carry.",
+    "labels": [
+     {
+      "name": "Books",
+      "color": "#60a5fa",
+      "x": 40.8,
+      "y": 51.6
+     },
+     {
+      "name": "Lunch box",
+      "color": "#fb923c",
+      "x": 44.9,
+      "y": 84.7
+     },
+     {
+      "name": "Bottle",
+      "color": "#22d3ee",
+      "x": 74.6,
+      "y": 71.8
+     }
+    ]
+   }
+  }
+ },
+ "balloon": {
+  "words": [
+   "a balloon",
+   "balloons",
+   "party balloon"
+  ],
+  "width": 481,
+  "height": 914,
+  "views": {
+   "whole": {
+    "file": "balloon-whole-5e8debd3.webp",
+    "from": "94a522cd818a4efc",
+    "says": "This balloon floats up if you let go.",
+    "labels": []
+   },
+   "parts": {
+    "file": "balloon-parts-399e793b.webp",
+    "from": "79e0cf4af614dd50",
+    "says": "The knot keeps the gas in. The string stops it floating away.",
+    "labels": [
+     {
+      "name": "Balloon",
+      "color": "#f472b6",
+      "x": 49.9,
+      "y": 26.4
+     },
+     {
+      "name": "Knot",
+      "color": "#fbbf24",
+      "x": 58.2,
+      "y": 66
+     },
+     {
+      "name": "String",
+      "color": "#22d3ee",
+      "x": 44.2,
+      "y": 97.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "balloon-inside-669743e0.webp",
+    "from": "e4d901345eeb7e90",
+    "says": "Inside is helium, a gas much lighter than air. The heavier air all round pushes the balloon up.",
+    "labels": [
+     {
+      "name": "Helium",
+      "color": "#22d3ee",
+      "x": 53.7,
+      "y": 40.3
+     }
+    ]
+   }
+  }
+ },
+ "basket": {
+  "words": [
+   "woven basket",
+   "woven baskets",
+   "picnic basket",
+   "a basket",
+   "baskets"
+  ],
+  "width": 692,
+  "height": 662,
+  "views": {
+   "whole": {
+    "file": "basket-whole-694fe5c1.webp",
+    "from": "0a09b82ecb2ff983",
+    "says": "A basket carries things.",
+    "labels": []
+   },
+   "parts": {
+    "file": "basket-parts-252d3ea2.webp",
+    "from": "af4319e9ff105857",
+    "says": "Thin sticks go over and under each other. That makes the basket strong.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#f472b6",
+      "x": 11.7,
+      "y": 29.2
+     },
+     {
+      "name": "Rim",
+      "color": "#22d3ee",
+      "x": 54,
+      "y": 58.7
+     },
+     {
+      "name": "Weave",
+      "color": "#fbbf24",
+      "x": 50.9,
+      "y": 79.7
+     }
+    ]
+   }
+  }
+ },
+ "basketball": {
+  "words": [
+   "basketball",
+   "basketballs"
+  ],
+  "width": 447,
+  "height": 424,
+  "views": {
+   "whole": {
+    "file": "basketball-whole-761f84b6.webp",
+    "from": "2d04c0b9c2c8611a",
+    "says": "A basketball bounces high.",
+    "labels": []
+   },
+   "parts": {
+    "file": "basketball-parts-ded52617.webp",
+    "from": "263484cba22a7637",
+    "says": "The bumpy skin is easy to grip. Black lines join its pieces.",
+    "labels": [
+     {
+      "name": "Bumpy skin",
+      "color": "#fbbf24",
+      "x": 32.6,
+      "y": 28.1
+     },
+     {
+      "name": "Lines",
+      "color": "#60a5fa",
+      "x": 53.4,
+      "y": 70.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "basketball-inside-05fcab61.webp",
+    "from": "332118e2a2c3283d",
+    "says": "Air is squashed into a rubber bag, and strong threads hold its shape. When the ball lands, the air springs back.",
+    "labels": [
+     {
+      "name": "Air bag",
+      "color": "#22d3ee",
+      "x": 39.3,
+      "y": 31.8
+     },
+     {
+      "name": "Threads",
+      "color": "#fb923c",
+      "x": 19.8,
+      "y": 38.7
+     }
+    ]
+   }
+  }
+ },
+ "bed": {
+  "words": [
+   "a bed",
+   "beds",
+   "mattress"
+  ],
+  "width": 912,
+  "height": 684,
+  "views": {
+   "whole": {
+    "file": "bed-whole-39ae5686.webp",
+    "from": "df7b96014f8c1ea9",
+    "says": "A bed is a soft, warm place to sleep.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bed-parts-fa4adc5e.webp",
+    "from": "7d76b5ffb43e4647",
+    "says": "The frame holds the mattress up. The quilt keeps you warm.",
+    "labels": [
+     {
+      "name": "Pillow",
+      "color": "#f472b6",
+      "x": 75.1,
+      "y": 32.9
+     },
+     {
+      "name": "Quilt",
+      "color": "#60a5fa",
+      "x": 54.3,
+      "y": 46.5
+     },
+     {
+      "name": "Mattress",
+      "color": "#22d3ee",
+      "x": 83.4,
+      "y": 45.4
+     },
+     {
+      "name": "Frame",
+      "color": "#fb923c",
+      "x": 12.8,
+      "y": 60.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "bed-inside-db16e743.webp",
+    "from": "1bb8bff5e2a4e305",
+    "says": "When you lie down, the springs squash and push back up. That is why a bed feels bouncy.",
+    "labels": [
+     {
+      "name": "Springs",
+      "color": "#c084fc",
+      "x": 28.5,
+      "y": 64.6
+     },
+     {
+      "name": "Slats",
+      "color": "#fb923c",
+      "x": 28.8,
+      "y": 77.8
+     },
+     {
+      "name": "Soft filling",
+      "color": "#f472b6",
+      "x": 72.6,
+      "y": 32
+     }
+    ]
+   }
+  }
+ },
+ "bell": {
+  "words": [
+   "a bell",
+   "bells",
+   "the bell"
+  ],
+  "width": 866,
+  "height": 852,
+  "views": {
+   "whole": {
+    "file": "bell-whole-9631d8f8.webp",
+    "from": "38d4bd420b021b3b",
+    "says": "A bell rings when it swings.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bell-parts-86a43458.webp",
+    "from": "8f4fd7134b457e21",
+    "says": "The bell hangs from the stand. The clapper hangs inside it.",
+    "labels": [
+     {
+      "name": "Stand",
+      "color": "#60a5fa",
+      "x": 11.9,
+      "y": 89.5
+     },
+     {
+      "name": "Hook",
+      "color": "#f472b6",
+      "x": 51.8,
+      "y": 12.3,
+      "put": {
+       "x": 70,
+       "y": 12
+      }
+     },
+     {
+      "name": "Bell",
+      "color": "#fbbf24",
+      "x": 51.3,
+      "y": 38.6
+     },
+     {
+      "name": "Clapper",
+      "color": "#c084fc",
+      "x": 51.9,
+      "y": 63.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "bell-inside-b8f46bb9.webp",
+    "from": "a035672f24e55164",
+    "says": "When the bell swings, the clapper hits its side. The metal shakes very fast, and you hear it ring.",
+    "labels": [
+     {
+      "name": "Clapper",
+      "color": "#c084fc",
+      "x": 51.2,
+      "y": 61.8
+     },
+     {
+      "name": "Hook",
+      "color": "#f472b6",
+      "x": 51.8,
+      "y": 12.3
+     }
+    ]
+   }
+  }
+ },
+ "bin": {
+  "words": [
+   "recycling bin",
+   "recycling bins",
+   "recycle bin"
+  ],
+  "width": 477,
+  "height": 547,
+  "views": {
+   "whole": {
+    "file": "bin-whole-7b62ea35.webp",
+    "from": "9f2528d197203e73",
+    "says": "Things in this bin get made into new things.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bin-parts-764ef778.webp",
+    "from": "6e4e143a28cfbc5a",
+    "says": "Lift the lid and drop it in. Tip the bin back to roll it away.",
+    "labels": [
+     {
+      "name": "Lid",
+      "color": "#22d3ee",
+      "x": 30.2,
+      "y": 15
+     },
+     {
+      "name": "Arrows",
+      "color": "#fbbf24",
+      "x": 62.7,
+      "y": 55.4
+     },
+     {
+      "name": "Bin",
+      "color": "#60a5fa",
+      "x": 33.9,
+      "y": 44.1
+     },
+     {
+      "name": "Wheels",
+      "color": "#c084fc",
+      "x": 13.1,
+      "y": 84.4
+     }
+    ]
+   }
+  }
+ },
+ "book": {
+  "words": [
+   "parts of a book",
+   "books are made",
+   "book is made",
+   "inside a book",
+   "making a book"
+  ],
+  "width": 569,
+  "height": 712,
+  "views": {
+   "whole": {
+    "file": "book-whole-7c8fad53.webp",
+    "from": "5bdb65f517b72d38",
+    "says": "A book holds stories and pictures on its pages.",
+    "labels": []
+   },
+   "parts": {
+    "file": "book-parts-c1b5b9f3.webp",
+    "from": "3767a5f98b6cf31a",
+    "says": "The covers keep the pages safe. The spine holds it all together.",
+    "labels": [
+     {
+      "name": "Front cover",
+      "color": "#60a5fa",
+      "x": 53.7,
+      "y": 47.1
+     },
+     {
+      "name": "Pages",
+      "color": "#fbbf24",
+      "x": 14.8,
+      "y": 14.9
+     },
+     {
+      "name": "Spine",
+      "color": "#f472b6",
+      "x": 8.9,
+      "y": 45.8
+     },
+     {
+      "name": "Back cover",
+      "color": "#22d3ee",
+      "x": 85.9,
+      "y": 4.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "book-inside-e2a90478.webp",
+    "from": "677f863b696634ee",
+    "says": "Sheets of paper are folded into bundles. Thread and glue join the bundles at the spine.",
+    "labels": [
+     {
+      "name": "Page bundles",
+      "color": "#fbbf24",
+      "x": 51.8,
+      "y": 40.2
+     },
+     {
+      "name": "Thread",
+      "color": "#f472b6",
+      "x": 8.6,
+      "y": 36
+     },
+     {
+      "name": "Glue",
+      "color": "#c084fc",
+      "x": 11.7,
+      "y": 45.4
+     }
+    ]
+   }
+  }
+ },
+ "boot": {
+  "words": [
+   "a boot",
+   "boots",
+   "rain boot",
+   "rain boots"
+  ],
+  "width": 599,
+  "height": 656,
+  "views": {
+   "whole": {
+    "file": "boot-whole-6485e33d.webp",
+    "from": "c775bc9cac3620f6",
+    "says": "A rain boot keeps your foot dry in puddles.",
+    "labels": []
+   },
+   "parts": {
+    "file": "boot-parts-7b9172ff.webp",
+    "from": "44dbcf3631a5479a",
+    "says": "Pull it on by the top. The rubber keeps the water out.",
+    "labels": [
+     {
+      "name": "Top",
+      "color": "#f472b6",
+      "x": 92.5,
+      "y": 11.8
+     },
+     {
+      "name": "Stripe",
+      "color": "#22d3ee",
+      "x": 75,
+      "y": 37.3
+     },
+     {
+      "name": "Rubber",
+      "color": "#fbbf24",
+      "x": 62.8,
+      "y": 70.4
+     },
+     {
+      "name": "Heel",
+      "color": "#c084fc",
+      "x": 77.6,
+      "y": 94.2
+     },
+     {
+      "name": "Sole",
+      "color": "#60a5fa",
+      "x": 4.9,
+      "y": 93.2
+     }
+    ]
+   }
+  }
+ },
+ "bow": {
+  "words": [
+   "hair bow",
+   "hair bows",
+   "tie a bow",
+   "tying a bow",
+   "ribbon bow"
+  ],
+  "width": 757,
+  "height": 559,
+  "views": {
+   "whole": {
+    "file": "bow-whole-73bd761f.webp",
+    "from": "a84393d8848fe241",
+    "says": "A bow is a ribbon tied in loops.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bow-parts-cc6cdf0a.webp",
+    "from": "9f425948e74caa25",
+    "says": "Pull a tail and the loop slips out. Then the bow comes undone.",
+    "labels": [
+     {
+      "name": "Loops",
+      "color": "#f472b6",
+      "x": 20.9,
+      "y": 33.7
+     },
+     {
+      "name": "Knot",
+      "color": "#c084fc",
+      "x": 51,
+      "y": 37.1
+     },
+     {
+      "name": "Tails",
+      "color": "#22d3ee",
+      "x": 72.2,
+      "y": 77.5
+     }
+    ]
+   }
+  }
+ },
+ "box": {
+  "words": [
+   "cardboard box",
+   "cardboard boxes"
+  ],
+  "width": 1138,
+  "height": 682,
+  "views": {
+   "whole": {
+    "file": "box-whole-12d160d8.webp",
+    "from": "e23b26dca00a55e6",
+    "says": "A box holds things.",
+    "labels": []
+   },
+   "parts": {
+    "file": "box-parts-7b920b3f.webp",
+    "from": "fb9630a2663e40af",
+    "says": "Four flaps fold down to shut the box.",
+    "labels": [
+     {
+      "name": "Flaps",
+      "color": "#fbbf24",
+      "x": 49.1,
+      "y": 57.1
+     },
+     {
+      "name": "Sides",
+      "color": "#60a5fa",
+      "x": 34.7,
+      "y": 26.2
+     }
+    ]
+   }
+  }
+ },
+ "bread": {
+  "words": [
+   "loaf of bread",
+   "loaves of bread",
+   "slice of bread",
+   "bake bread",
+   "baking bread",
+   "bread rises",
+   "bread is made"
+  ],
+  "width": 799,
+  "height": 579,
+  "views": {
+   "whole": {
+    "file": "bread-whole-4a53aa39.webp",
+    "from": "3e06d750f9c39a8f",
+    "says": "Bread is baked from flour, water and yeast.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bread-parts-fc0ac9d8.webp",
+    "from": "c3646c0975430c62",
+    "says": "Yeast makes bubbles in the dough, so the bread puffs up. The outside gets hottest and turns into crust.",
+    "labels": [
+     {
+      "name": "Loaf",
+      "color": "#fb923c",
+      "x": 76,
+      "y": 29.5
+     },
+     {
+      "name": "Soft middle",
+      "color": "#fbbf24",
+      "x": 21,
+      "y": 55.7
+     },
+     {
+      "name": "Crust",
+      "color": "#c084fc",
+      "x": 46.7,
+      "y": 43.3
+     }
+    ]
+   }
+  }
+ },
+ "bucket": {
+  "words": [
+   "bucket",
+   "buckets",
+   "pail",
+   "pails"
+  ],
+  "width": 541,
+  "height": 751,
+  "views": {
+   "whole": {
+    "file": "bucket-whole-0d5de315.webp",
+    "from": "81fdacdde8ebd119",
+    "says": "A bucket carries water.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bucket-parts-36912b37.webp",
+    "from": "7f15ec7ebd2a064e",
+    "says": "Lift the bucket by its handle. The sides keep the water in.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 30.9,
+      "y": 6.9
+     },
+     {
+      "name": "Rim",
+      "color": "#f472b6",
+      "x": 55.7,
+      "y": 49.3
+     },
+     {
+      "name": "Water",
+      "color": "#22d3ee",
+      "x": 52.9,
+      "y": 44.4
+     },
+     {
+      "name": "Bucket",
+      "color": "#60a5fa",
+      "x": 51.1,
+      "y": 74.8
+     }
+    ]
+   }
+  }
+ },
+ "cake": {
+  "words": [
+   "birthday cake",
+   "birthday cakes",
+   "layer cake",
+   "bake a cake",
+   "baking a cake",
+   "a cake"
+  ],
+  "width": 840,
+  "height": 747,
+  "views": {
+   "whole": {
+    "file": "cake-whole-2b8058a0.webp",
+    "from": "1920818371995ac9",
+    "says": "Blow out the candles!",
+    "labels": []
+   },
+   "parts": {
+    "file": "cake-parts-6e064ede.webp",
+    "from": "cb153979ba64aa15",
+    "says": "The cake is covered in icing. Count the candles to see how old you are.",
+    "labels": [
+     {
+      "name": "Candles",
+      "color": "#22d3ee",
+      "x": 33.4,
+      "y": 16.5
+     },
+     {
+      "name": "Icing",
+      "color": "#f472b6",
+      "x": 57.3,
+      "y": 54.9
+     },
+     {
+      "name": "Cake",
+      "color": "#fbbf24",
+      "x": 41.6,
+      "y": 73.4
+     },
+     {
+      "name": "Cream",
+      "color": "#c084fc",
+      "x": 51.6,
+      "y": 87.9
+     },
+     {
+      "name": "Plate",
+      "color": "#60a5fa",
+      "x": 6.8,
+      "y": 77.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "cake-inside-d26c4c97.webp",
+    "from": "85fc961b028abe5f",
+    "says": "Under the icing there are layers: cake, jam, cream and cake again.",
+    "labels": [
+     {
+      "name": "Top cake",
+      "color": "#fbbf24",
+      "x": 50.8,
+      "y": 51.2
+     },
+     {
+      "name": "Cream",
+      "color": "#22d3ee",
+      "x": 54.1,
+      "y": 73.2
+     },
+     {
+      "name": "Jam",
+      "color": "#f472b6",
+      "x": 53.5,
+      "y": 76.4
+     },
+     {
+      "name": "Bottom cake",
+      "color": "#fb923c",
+      "x": 52,
+      "y": 83.3
+     }
+    ]
+   }
+  }
+ },
+ "can": {
+  "words": [
+   "tin can",
+   "tin cans",
+   "canned food",
+   "food can"
+  ],
+  "width": 599,
+  "height": 816,
+  "views": {
+   "whole": {
+    "file": "can-whole-29194c89.webp",
+    "from": "5d2719b4a839cd65",
+    "says": "A can keeps food good for a long time.",
+    "labels": []
+   },
+   "parts": {
+    "file": "can-parts-44bb458f.webp",
+    "from": "e9d1a7447f22b67d",
+    "says": "The label shows what is inside. Pull the ring to open the lid.",
+    "labels": [
+     {
+      "name": "Lid",
+      "color": "#22d3ee",
+      "x": 55.5,
+      "y": 12.4
+     },
+     {
+      "name": "Label",
+      "color": "#fbbf24",
+      "x": 49.9,
+      "y": 58.9
+     },
+     {
+      "name": "Can",
+      "color": "#60a5fa",
+      "x": 53.2,
+      "y": 23.1
+     }
+    ]
+   },
+   "inside": {
+    "file": "can-inside-ec09fd08.webp",
+    "from": "3e83725fe00e98ab",
+    "says": "The food is cooked in the can, and the lid is shut tight. No germs can get in to spoil it.",
+    "labels": [
+     {
+      "name": "Juice",
+      "color": "#fb923c",
+      "x": 55.2,
+      "y": 23.9
+     },
+     {
+      "name": "Tomatoes",
+      "color": "#f472b6",
+      "x": 52.7,
+      "y": 60
+     }
+    ]
+   }
+  }
+ },
+ "candle": {
+  "words": [
+   "a candle",
+   "candles",
+   "candle flame"
+  ],
+  "width": 469,
+  "height": 741,
+  "views": {
+   "whole": {
+    "file": "candle-whole-ee99c633.webp",
+    "from": "2de8d34ba0d191de",
+    "says": "A candle burns slowly and gives light.",
+    "labels": []
+   },
+   "parts": {
+    "file": "candle-parts-19993db8.webp",
+    "from": "5e8c36503311fda3",
+    "says": "The flame sits on the wick. The wax gets shorter as it burns.",
+    "labels": [
+     {
+      "name": "Flame",
+      "color": "#fb923c",
+      "x": 48.9,
+      "y": 31.1
+     },
+     {
+      "name": "Wick",
+      "color": "#f472b6",
+      "x": 50.2,
+      "y": 36.1
+     },
+     {
+      "name": "Wax",
+      "color": "#60a5fa",
+      "x": 50.1,
+      "y": 78.4
+     },
+     {
+      "name": "Dish",
+      "color": "#fbbf24",
+      "x": 83.5,
+      "y": 86.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "candle-inside-fedc04c7.webp",
+    "from": "aad1d29fea7f5723",
+    "says": "The flame melts the wax. The wick soaks it up, and the wax burns.",
+    "labels": [
+     {
+      "name": "Flame",
+      "color": "#fb923c",
+      "x": 48.9,
+      "y": 31.1
+     },
+     {
+      "name": "Melted wax",
+      "color": "#22d3ee",
+      "x": 54.1,
+      "y": 38.6
+     },
+     {
+      "name": "Wick",
+      "color": "#f472b6",
+      "x": 49.8,
+      "y": 85.7
+     }
+    ]
+   }
+  }
+ },
+ "cap": {
+  "words": [
+   "baseball cap",
+   "baseball caps",
+   "a cap"
+  ],
+  "width": 890,
+  "height": 490,
+  "views": {
+   "whole": {
+    "file": "cap-whole-e3662fdb.webp",
+    "from": "e64237f6f67357ea",
+    "says": "A cap keeps the sun out of your eyes.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cap-parts-74f641f7.webp",
+    "from": "a1d40c12b97cf275",
+    "says": "The bill makes shade for your eyes. The panels are sewn into a round top.",
+    "labels": [
+     {
+      "name": "Button",
+      "color": "#f472b6",
+      "x": 65.1,
+      "y": 3.8
+     },
+     {
+      "name": "Panels",
+      "color": "#60a5fa",
+      "x": 66.5,
+      "y": 45.7
+     },
+     {
+      "name": "Bill",
+      "color": "#fbbf24",
+      "x": 26.2,
+      "y": 79.8
+     }
+    ]
+   }
+  }
+ },
+ "cart": {
+  "words": [
+   "shopping cart",
+   "shopping carts",
+   "grocery cart",
+   "grocery carts"
+  ],
+  "width": 536,
+  "height": 546,
+  "views": {
+   "whole": {
+    "file": "cart-whole-15027220.webp",
+    "from": "6c138d838f6c807d",
+    "says": "A shopping cart carries your food round the store.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cart-parts-73b21ff7.webp",
+    "from": "c30d18818e22e2c2",
+    "says": "Push the handle and the wheels roll.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#f472b6",
+      "x": 94.5,
+      "y": 11.4
+     },
+     {
+      "name": "Basket",
+      "color": "#22d3ee",
+      "x": 10.6,
+      "y": 29.5
+     },
+     {
+      "name": "Frame",
+      "color": "#c084fc",
+      "x": 80.9,
+      "y": 51.8
+     },
+     {
+      "name": "Wheels",
+      "color": "#fbbf24",
+      "x": 20.7,
+      "y": 92
+     }
+    ]
+   }
+  }
+ },
+ "cereal": {
+  "words": [
+   "bowl of cereal",
+   "breakfast cereal"
+  ],
+  "width": 840,
+  "height": 695,
+  "views": {
+   "whole": {
+    "file": "cereal-whole-fec6192d.webp",
+    "from": "a4607caf4c25ef9d",
+    "says": "Cereal and milk make a quick breakfast.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cereal-parts-96799350.webp",
+    "from": "1b79c16178d76c83",
+    "says": "The cereal is dry and light, so it floats on the milk.",
+    "labels": [
+     {
+      "name": "Spoon",
+      "color": "#f472b6",
+      "x": 94.6,
+      "y": 6.5
+     },
+     {
+      "name": "Cereal",
+      "color": "#fbbf24",
+      "x": 75.5,
+      "y": 52.1
+     },
+     {
+      "name": "Milk",
+      "color": "#22d3ee",
+      "x": 12.6,
+      "y": 53.8
+     },
+     {
+      "name": "Bowl",
+      "color": "#60a5fa",
+      "x": 47.6,
+      "y": 86.3
+     }
+    ]
+   }
+  }
+ },
+ "chair": {
+  "words": [
+   "a chair",
+   "chairs",
+   "parts of a chair"
+  ],
+  "width": 598,
+  "height": 846,
+  "views": {
+   "whole": {
+    "file": "chair-whole-5c69a3ff.webp",
+    "from": "76ddec3490eb26be",
+    "says": "A chair is for sitting on.",
+    "labels": []
+   },
+   "parts": {
+    "file": "chair-parts-5835cb79.webp",
+    "from": "d5ac51c1ab936fc6",
+    "says": "Four legs hold up the seat. The back holds you up.",
+    "labels": [
+     {
+      "name": "Back",
+      "color": "#22d3ee",
+      "x": 34.6,
+      "y": 8.7
+     },
+     {
+      "name": "Seat",
+      "color": "#fbbf24",
+      "x": 33.3,
+      "y": 56.7
+     },
+     {
+      "name": "Legs",
+      "color": "#f472b6",
+      "x": 32.4,
+      "y": 72.4
+     },
+     {
+      "name": "Bars",
+      "color": "#c084fc",
+      "x": 79.9,
+      "y": 76.5
+     }
+    ]
+   }
+  }
+ },
+ "coat": {
+  "words": [
+   "winter coat",
+   "winter coats",
+   "a coat",
+   "coats"
+  ],
+  "width": 580,
+  "height": 710,
+  "views": {
+   "whole": {
+    "file": "coat-whole-fe57df30.webp",
+    "from": "ca4fd809da84948f",
+    "says": "A coat keeps you warm outside.",
+    "labels": []
+   },
+   "parts": {
+    "file": "coat-parts-ed96f588.webp",
+    "from": "89be16bc0c14712f",
+    "says": "Buttons close the coat. The fluffy collar keeps the wind off your neck.",
+    "labels": [
+     {
+      "name": "Collar",
+      "color": "#fb923c",
+      "x": 61.3,
+      "y": 24.6
+     },
+     {
+      "name": "Sleeves",
+      "color": "#22d3ee",
+      "x": 16.1,
+      "y": 45.3
+     },
+     {
+      "name": "Cuffs",
+      "color": "#c084fc",
+      "x": 87.4,
+      "y": 58.8
+     },
+     {
+      "name": "Buttons",
+      "color": "#f472b6",
+      "x": 54.4,
+      "y": 76.5
+     },
+     {
+      "name": "Pockets",
+      "color": "#fbbf24",
+      "x": 31.4,
+      "y": 68.4
+     },
+     {
+      "name": "Front",
+      "color": "#60a5fa",
+      "x": 36,
+      "y": 81.4
+     }
+    ]
+   }
+  }
+ },
+ "cone": {
+  "words": [
+   "a cone",
+   "cones",
+   "parts of a cone"
+  ],
+  "width": 419,
+  "height": 541,
+  "views": {
+   "whole": {
+    "file": "cone-whole-a26e479e.webp",
+    "from": "4042159831a1bf24",
+    "says": "A cone has a point at the top and a circle at the bottom.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cone-parts-63edaea0.webp",
+    "from": "81bb6345e3c44d3f",
+    "says": "Put your finger on the point. Run it down the curved side to the round edge.",
+    "labels": [
+     {
+      "name": "Point",
+      "color": "#f472b6",
+      "x": 49.9,
+      "y": 5.6
+     },
+     {
+      "name": "Curved side",
+      "color": "#60a5fa",
+      "x": 49.8,
+      "y": 67.1
+     },
+     {
+      "name": "Edge",
+      "color": "#fbbf24",
+      "x": 7.3,
+      "y": 88
+     }
+    ]
+   },
+   "inside": {
+    "file": "cone-inside-70ed1ae9.webp",
+    "from": "950f467cf5cefe0a",
+    "says": "The cone stands on a flat circle. That is the only flat part.",
+    "labels": [
+     {
+      "name": "Point",
+      "color": "#f472b6",
+      "x": 49.9,
+      "y": 5.6
+     },
+     {
+      "name": "Flat circle",
+      "color": "#22d3ee",
+      "x": 52.8,
+      "y": 82.8
+     }
+    ]
+   }
+  }
+ },
+ "cookie": {
+  "words": [
+   "chocolate chip cookie",
+   "chocolate chip cookies",
+   "bake cookies",
+   "baking cookies"
+  ],
+  "width": 834,
+  "height": 650,
+  "views": {
+   "whole": {
+    "file": "cookie-whole-fd38cd95.webp",
+    "from": "c01bfec209d2b3a4",
+    "says": "A cookie is baked in the oven.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cookie-parts-a72c754a.webp",
+    "from": "3844a173d784831c",
+    "says": "The dough gets crisp in the oven. The chips go soft and then hard again.",
+    "labels": [
+     {
+      "name": "Chocolate chips",
+      "color": "#c084fc",
+      "x": 46.6,
+      "y": 62.2
+     },
+     {
+      "name": "Dough",
+      "color": "#fbbf24",
+      "x": 41.3,
+      "y": 82.1
+     }
+    ]
+   }
+  }
+ },
+ "couch": {
+  "words": [
+   "couch",
+   "couches",
+   "sofa"
+  ],
+  "width": 991,
+  "height": 519,
+  "views": {
+   "whole": {
+    "file": "couch-whole-9a242038.webp",
+    "from": "bc52ad5c59fdced8",
+    "says": "A couch is a soft seat for a few people.",
+    "labels": []
+   },
+   "parts": {
+    "file": "couch-parts-5ddbdac5.webp",
+    "from": "7a2392a7dd276732",
+    "says": "Sit on the seats. Lean on the back. Rest your arms.",
+    "labels": [
+     {
+      "name": "Back",
+      "color": "#60a5fa",
+      "x": 47.9,
+      "y": 24.8
+     },
+     {
+      "name": "Cushions",
+      "color": "#f472b6",
+      "x": 24.5,
+      "y": 35.8
+     },
+     {
+      "name": "Seats",
+      "color": "#22d3ee",
+      "x": 37.9,
+      "y": 55.7
+     },
+     {
+      "name": "Arms",
+      "color": "#c084fc",
+      "x": 8.8,
+      "y": 58.8
+     },
+     {
+      "name": "Legs",
+      "color": "#fb923c",
+      "x": 12.3,
+      "y": 90.9
+     }
+    ]
+   },
+   "inside": {
+    "file": "couch-inside-b088d0c7.webp",
+    "from": "3f3e4c29d7b96ab0",
+    "says": "A wooden frame makes it strong. Springs and foam make it soft.",
+    "labels": [
+     {
+      "name": "Wood frame",
+      "color": "#fb923c",
+      "x": 9.6,
+      "y": 70.1
+     },
+     {
+      "name": "Foam",
+      "color": "#22d3ee",
+      "x": 22.7,
+      "y": 57.5
+     },
+     {
+      "name": "Springs",
+      "color": "#c084fc",
+      "x": 18,
+      "y": 73
+     }
+    ]
+   }
+  }
+ },
+ "crayon": {
+  "words": [
+   "crayon",
+   "crayons"
+  ],
+  "width": 1015,
+  "height": 450,
+  "views": {
+   "whole": {
+    "file": "crayon-whole-0d5d3510.webp",
+    "from": "44712d126c4fce3b",
+    "says": "A crayon draws in bright colors.",
+    "labels": []
+   },
+   "parts": {
+    "file": "crayon-parts-6cbe8431.webp",
+    "from": "4c320297051661e7",
+    "says": "The wax rubs off on the paper. Peel the wrapper back when it gets short.",
+    "labels": [
+     {
+      "name": "Wax point",
+      "color": "#f472b6",
+      "x": 29.7,
+      "y": 58.6
+     },
+     {
+      "name": "Wrapper",
+      "color": "#60a5fa",
+      "x": 42.3,
+      "y": 50.8
+     },
+     {
+      "name": "Flat end",
+      "color": "#fb923c",
+      "x": 96.5,
+      "y": 16.1
+     },
+     {
+      "name": "Drawn line",
+      "color": "#22d3ee",
+      "x": 6,
+      "y": 81.3
+     }
+    ]
+   }
+  }
+ },
+ "cube": {
+  "words": [
+   "a cube",
+   "parts of a cube",
+   "faces edges and vertices",
+   "faces edges and corners",
+   "faces of a cube"
+  ],
+  "width": 564,
+  "height": 559,
+  "views": {
+   "whole": {
+    "file": "cube-whole-6a7883eb.webp",
+    "from": "69e8980a5eba5aa3",
+    "says": "A cube is a solid shape, like a block.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cube-parts-02e1f343.webp",
+    "from": "cfd9df27f5d17719",
+    "says": "A cube has flat faces. Two faces meet at an edge. Edges meet at a corner.",
+    "labels": [
+     {
+      "name": "Face",
+      "color": "#60a5fa",
+      "x": 66.2,
+      "y": 58.7
+     },
+     {
+      "name": "Edge",
+      "color": "#fbbf24",
+      "x": 88.7,
+      "y": 19.5
+     },
+     {
+      "name": "Corner",
+      "color": "#f472b6",
+      "x": 40.1,
+      "y": 29.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "cube-inside-d35067b4.webp",
+    "from": "2d1ebb3c6ea6c75d",
+    "says": "Now you can see the back too. Count them: 6 faces, 12 edges and 8 corners.",
+    "labels": [
+     {
+      "name": "12 edges",
+      "color": "#fbbf24",
+      "x": 40,
+      "y": 64.1
+     },
+     {
+      "name": "8 corners",
+      "color": "#f472b6",
+      "x": 40.1,
+      "y": 29.4
+     }
+    ]
+   }
+  }
+ },
+ "cupcake": {
+  "words": [
+   "cupcake",
+   "cupcakes"
+  ],
+  "width": 595,
+  "height": 876,
+  "views": {
+   "whole": {
+    "file": "cupcake-whole-a205a5e2.webp",
+    "from": "908b597c024d283a",
+    "says": "A cupcake is a tiny cake just for you.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cupcake-parts-13417748.webp",
+    "from": "5d33312aca41c6db",
+    "says": "The cake bakes in a paper cup. Then the icing goes round and round on top.",
+    "labels": [
+     {
+      "name": "Cherry",
+      "color": "#f472b6",
+      "x": 50.5,
+      "y": 18.9
+     },
+     {
+      "name": "Icing",
+      "color": "#c084fc",
+      "x": 52.5,
+      "y": 46.8
+     },
+     {
+      "name": "Cake",
+      "color": "#fbbf24",
+      "x": 11,
+      "y": 63.4
+     },
+     {
+      "name": "Paper cup",
+      "color": "#22d3ee",
+      "x": 55.2,
+      "y": 84.9
+     }
+    ]
+   }
+  }
+ },
+ "cylinder": {
+  "words": [
+   "a cylinder",
+   "cylinders",
+   "parts of a cylinder"
+  ],
+  "width": 367,
+  "height": 540,
+  "views": {
+   "whole": {
+    "file": "cylinder-whole-05ebaeb3.webp",
+    "from": "19eec98f2c2a09fe",
+    "says": "A cylinder is round like a can.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cylinder-parts-a29d39e2.webp",
+    "from": "ae154b952cfb8b67",
+    "says": "The top is a flat circle. The side curves all the way round, so a cylinder can roll.",
+    "labels": [
+     {
+      "name": "Flat circle",
+      "color": "#22d3ee",
+      "x": 56.6,
+      "y": 11.2
+     },
+     {
+      "name": "Curved side",
+      "color": "#60a5fa",
+      "x": 54.8,
+      "y": 46
+     },
+     {
+      "name": "Edge",
+      "color": "#fbbf24",
+      "x": 52.4,
+      "y": 18.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "cylinder-inside-4a660c77.webp",
+    "from": "8f67335c39e5564a",
+    "says": "There are two flat circles, one on top and one on the bottom. They are the same size.",
+    "labels": [
+     {
+      "name": "Top circle",
+      "color": "#22d3ee",
+      "x": 56.6,
+      "y": 11.2
+     },
+     {
+      "name": "Bottom circle",
+      "color": "#f472b6",
+      "x": 55.4,
+      "y": 85.8
+     }
+    ]
+   }
+  }
+ },
+ "donut": {
+  "words": [
+   "donut",
+   "donuts",
+   "doughnut",
+   "doughnuts"
+  ],
+  "width": 789,
+  "height": 627,
+  "views": {
+   "whole": {
+    "file": "donut-whole-d5eff638.webp",
+    "from": "de0c5d226d6a9383",
+    "says": "A donut has a hole in the middle.",
+    "labels": []
+   },
+   "parts": {
+    "file": "donut-parts-5be180b5.webp",
+    "from": "c62b53871d95df0f",
+    "says": "The dough is fried and then dipped in icing. The hole helps the middle cook.",
+    "labels": [
+     {
+      "name": "Sprinkles",
+      "color": "#22d3ee",
+      "x": 58.4,
+      "y": 85.1
+     },
+     {
+      "name": "Icing",
+      "color": "#f472b6",
+      "x": 31,
+      "y": 72
+     },
+     {
+      "name": "Dough",
+      "color": "#fbbf24",
+      "x": 63.7,
+      "y": 89.6
+     }
+    ]
+   }
+  }
+ },
+ "door": {
+  "words": [
+   "a door",
+   "doors",
+   "front door",
+   "door knob",
+   "door hinge"
+  ],
+  "width": 519,
+  "height": 738,
+  "views": {
+   "whole": {
+    "file": "door-whole-cdb89629.webp",
+    "from": "fdeff357f62e4273",
+    "says": "A door swings open to let you in.",
+    "labels": []
+   },
+   "parts": {
+    "file": "door-parts-3d935a10.webp",
+    "from": "066968bcf87c4c95",
+    "says": "Turn the knob and pull. The door swings in its frame.",
+    "labels": [
+     {
+      "name": "Knob",
+      "color": "#fbbf24",
+      "x": 25.9,
+      "y": 62.2
+     },
+     {
+      "name": "Door",
+      "color": "#60a5fa",
+      "x": 48.6,
+      "y": 42.3
+     },
+     {
+      "name": "Step",
+      "color": "#fb923c",
+      "x": 22.2,
+      "y": 94.4
+     },
+     {
+      "name": "Frame",
+      "color": "#c084fc",
+      "x": 11.1,
+      "y": 6.9
+     }
+    ]
+   },
+   "inside": {
+    "file": "door-inside-164affec.webp",
+    "from": "e0b8323e646bd9af",
+    "says": "The door swings on its hinges. The knob pulls the latch out of the frame, and the spring pushes it back.",
+    "labels": [
+     {
+      "name": "Knob",
+      "color": "#fbbf24",
+      "x": 25.9,
+      "y": 62.2
+     },
+     {
+      "name": "Latch",
+      "color": "#fb923c",
+      "x": 16,
+      "y": 59.3,
+      "put": {
+       "x": 6,
+       "y": 40
+      }
+     },
+     {
+      "name": "Spring",
+      "color": "#c084fc",
+      "x": 34.7,
+      "y": 58.2
+     },
+     {
+      "name": "Hinges",
+      "color": "#60a5fa",
+      "x": 80.4,
+      "y": 20.8
+     }
+    ]
+   }
+  }
+ },
+ "dress": {
+  "words": [
+   "a dress",
+   "dresses"
+  ],
+  "width": 651,
+  "height": 673,
+  "views": {
+   "whole": {
+    "file": "dress-whole-f5adfdf4.webp",
+    "from": "30dd56f50f49f290",
+    "says": "You wear a dress from your shoulders to your knees.",
+    "labels": []
+   },
+   "parts": {
+    "file": "dress-parts-c5ae2e54.webp",
+    "from": "2d4dc3bcf36b0e59",
+    "says": "The sash goes round your middle. The skirt spins out when you turn.",
+    "labels": [
+     {
+      "name": "Sleeves",
+      "color": "#22d3ee",
+      "x": 29.4,
+      "y": 8.4
+     },
+     {
+      "name": "Top",
+      "color": "#c084fc",
+      "x": 51.2,
+      "y": 20.3
+     },
+     {
+      "name": "Sash",
+      "color": "#fbbf24",
+      "x": 45.2,
+      "y": 33.1
+     },
+     {
+      "name": "Skirt",
+      "color": "#f472b6",
+      "x": 39.9,
+      "y": 69.7
+     }
+    ]
+   }
+  }
+ },
+ "drum": {
+  "words": [
+   "a drum",
+   "drums"
+  ],
+  "width": 886,
+  "height": 667,
+  "views": {
+   "whole": {
+    "file": "drum-whole-72bdc0e6.webp",
+    "from": "ece8940e27a1a7f2",
+    "says": "A drum goes boom when you hit it.",
+    "labels": []
+   },
+   "parts": {
+    "file": "drum-parts-57615d78.webp",
+    "from": "41a1980e77356a51",
+    "says": "Hit the skin with the sticks. The cords pull the skin tight.",
+    "labels": [
+     {
+      "name": "Sticks",
+      "color": "#fb923c",
+      "x": 67.8,
+      "y": 21.6
+     },
+     {
+      "name": "Skin",
+      "color": "#fbbf24",
+      "x": 37.7,
+      "y": 30.6
+     },
+     {
+      "name": "Hoops",
+      "color": "#c084fc",
+      "x": 43.2,
+      "y": 49
+     },
+     {
+      "name": "Cords",
+      "color": "#22d3ee",
+      "x": 72.3,
+      "y": 55.8
+     },
+     {
+      "name": "Shell",
+      "color": "#60a5fa",
+      "x": 40.6,
+      "y": 84.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "drum-inside-6161f371.webp",
+    "from": "00c8611dc7d87d09",
+    "says": "A drum is hollow. The stick shakes the top skin, the skin shakes the air, and the air shakes the bottom skin. Boom!",
+    "labels": [
+     {
+      "name": "Top skin",
+      "color": "#fbbf24",
+      "x": 37.7,
+      "y": 30.6
+     },
+     {
+      "name": "Air",
+      "color": "#22d3ee",
+      "x": 38.4,
+      "y": 67.3
+     },
+     {
+      "name": "Bottom skin",
+      "color": "#c084fc",
+      "x": 36.2,
+      "y": 82.7
+     },
+     {
+      "name": "Sticks",
+      "color": "#fb923c",
+      "x": 4.5,
+      "y": 18.3
+     }
+    ]
+   }
+  }
+ },
  "excavator": {
   "words": [
    "excavator",
@@ -92,6 +1980,50 @@
       "color": "#60a5fa",
       "x": 61,
       "y": 59.1
+     }
+    ]
+   }
+  }
+ },
+ "fire": {
+  "words": [
+   "campfire",
+   "campfires",
+   "camp fire",
+   "a fire burns",
+   "fires burn"
+  ],
+  "width": 725,
+  "height": 637,
+  "views": {
+   "whole": {
+    "file": "fire-whole-18cdec60.webp",
+    "from": "bf1902280c342478",
+    "says": "A campfire is hot and bright. Stay back!",
+    "labels": []
+   },
+   "parts": {
+    "file": "fire-parts-10b4fc51.webp",
+    "from": "7dce3e0f923cf79c",
+    "says": "Wood burns and makes flames. A ring of stones keeps the fire in.",
+    "labels": [
+     {
+      "name": "Flames",
+      "color": "#fb923c",
+      "x": 52.1,
+      "y": 46.4
+     },
+     {
+      "name": "Logs",
+      "color": "#fbbf24",
+      "x": 61,
+      "y": 74.5
+     },
+     {
+      "name": "Stones",
+      "color": "#c084fc",
+      "x": 29,
+      "y": 83.8
      }
     ]
    }
@@ -210,6 +2142,54 @@
    }
   }
  },
+ "flag": {
+  "words": [
+   "a flag",
+   "flagpole",
+   "flagpoles"
+  ],
+  "width": 535,
+  "height": 765,
+  "views": {
+   "whole": {
+    "file": "flag-whole-ade79f94.webp",
+    "from": "7966967c7ea981df",
+    "says": "A flag waves in the wind.",
+    "labels": []
+   },
+   "parts": {
+    "file": "flag-parts-61a78cbb.webp",
+    "from": "dcb6f4130de14d8f",
+    "says": "Wind blows the cloth. Rings hold it on the pole.",
+    "labels": [
+     {
+      "name": "Cloth",
+      "color": "#f472b6",
+      "x": 49.2,
+      "y": 27.8
+     },
+     {
+      "name": "Pole",
+      "color": "#22d3ee",
+      "x": 18.4,
+      "y": 4.9
+     },
+     {
+      "name": "Rings",
+      "color": "#fbbf24",
+      "x": 19.2,
+      "y": 12.1
+     },
+     {
+      "name": "Base",
+      "color": "#c084fc",
+      "x": 22.1,
+      "y": 94.1
+     }
+    ]
+   }
+  }
+ },
  "flashlight": {
   "words": [
    "flashlight"
@@ -313,6 +2293,2652 @@
    }
   }
  },
+ "fork": {
+  "words": [
+   "a fork",
+   "forks"
+  ],
+  "width": 1009,
+  "height": 498,
+  "views": {
+   "whole": {
+    "file": "fork-whole-2b96ec69.webp",
+    "from": "28be22c6b5376ffe",
+    "says": "A fork picks up food.",
+    "labels": []
+   },
+   "parts": {
+    "file": "fork-parts-5ccc9c3c.webp",
+    "from": "41ced23e711d85ef",
+    "says": "Push the tines into the food. Lift it with the handle.",
+    "labels": [
+     {
+      "name": "Tines",
+      "color": "#f472b6",
+      "x": 21.5,
+      "y": 68.4
+     },
+     {
+      "name": "Handle",
+      "color": "#60a5fa",
+      "x": 35,
+      "y": 60.6
+     }
+    ]
+   }
+  }
+ },
+ "fried-egg": {
+  "words": [
+   "fried egg",
+   "fried eggs",
+   "frying an egg",
+   "fry an egg"
+  ],
+  "width": 1206,
+  "height": 503,
+  "views": {
+   "whole": {
+    "file": "fried-egg-whole-eea2f7bd.webp",
+    "from": "0f13262e82b41491",
+    "says": "A fried egg cooks in a hot pan.",
+    "labels": []
+   },
+   "parts": {
+    "file": "fried-egg-parts-12f3db1d.webp",
+    "from": "e5c77b1e3eb31c87",
+    "says": "The white was clear and runny. Heat made it turn white and firm.",
+    "labels": [
+     {
+      "name": "Yolk",
+      "color": "#fbbf24",
+      "x": 29.7,
+      "y": 52.2
+     },
+     {
+      "name": "Egg white",
+      "color": "#22d3ee",
+      "x": 19.8,
+      "y": 72
+     },
+     {
+      "name": "Hot pan",
+      "color": "#c084fc",
+      "x": 44.3,
+      "y": 24
+     }
+    ]
+   }
+  }
+ },
+ "gift": {
+  "words": [
+   "gift box",
+   "birthday present",
+   "a gift",
+   "wrapped present"
+  ],
+  "width": 720,
+  "height": 604,
+  "views": {
+   "whole": {
+    "file": "gift-whole-68052ef4.webp",
+    "from": "161976f315927286",
+    "says": "A gift is a surprise in a box.",
+    "labels": []
+   },
+   "parts": {
+    "file": "gift-parts-ed274e8e.webp",
+    "from": "dde7e78261a37fa8",
+    "says": "Untie the bow. Lift the lid. Look in the box!",
+    "labels": [
+     {
+      "name": "Bow",
+      "color": "#f472b6",
+      "x": 53.7,
+      "y": 12.1
+     },
+     {
+      "name": "Lid",
+      "color": "#22d3ee",
+      "x": 29.3,
+      "y": 40
+     },
+     {
+      "name": "Box",
+      "color": "#c084fc",
+      "x": 34.6,
+      "y": 75.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "gift-inside-28559892.webp",
+    "from": "ce22f7e7cfa691a1",
+    "says": "Surprise! There is a ball and some blocks.",
+    "labels": [
+     {
+      "name": "Ball",
+      "color": "#fb923c",
+      "x": 37.9,
+      "y": 61.1
+     },
+     {
+      "name": "Blocks",
+      "color": "#22d3ee",
+      "x": 65.8,
+      "y": 63.2
+     }
+    ]
+   }
+  }
+ },
+ "glasses": {
+  "words": [
+   "eyeglasses",
+   "pair of glasses",
+   "glasses help",
+   "wear glasses"
+  ],
+  "width": 851,
+  "height": 407,
+  "views": {
+   "whole": {
+    "file": "glasses-whole-2a06c4bf.webp",
+    "from": "92019bf6287c013a",
+    "says": "Glasses help people see clearly.",
+    "labels": []
+   },
+   "parts": {
+    "file": "glasses-parts-3e12b44f.webp",
+    "from": "7c41b7d3fbecb972",
+    "says": "The lenses go in front of your eyes. The arms hook over your ears.",
+    "labels": [
+     {
+      "name": "Lenses",
+      "color": "#22d3ee",
+      "x": 30,
+      "y": 63.6
+     },
+     {
+      "name": "Bridge",
+      "color": "#f472b6",
+      "x": 49.8,
+      "y": 50
+     },
+     {
+      "name": "Frame",
+      "color": "#c084fc",
+      "x": 10.1,
+      "y": 48.8
+     },
+     {
+      "name": "Arms",
+      "color": "#fbbf24",
+      "x": 4.6,
+      "y": 31.4
+     }
+    ]
+   }
+  }
+ },
+ "glove": {
+  "words": [
+   "a glove",
+   "gloves"
+  ],
+  "width": 496,
+  "height": 745,
+  "views": {
+   "whole": {
+    "file": "glove-whole-37fc2739.webp",
+    "from": "e40c3971e48ecc6e",
+    "says": "A glove keeps your hand warm.",
+    "labels": []
+   },
+   "parts": {
+    "file": "glove-parts-921dc9de.webp",
+    "from": "78dcf48fb1bd7ca8",
+    "says": "Each finger has its own place. The thumb has one too.",
+    "labels": [
+     {
+      "name": "Fingers",
+      "color": "#22d3ee",
+      "x": 53.3,
+      "y": 30
+     },
+     {
+      "name": "Thumb",
+      "color": "#f472b6",
+      "x": 82.1,
+      "y": 53.9
+     },
+     {
+      "name": "Palm",
+      "color": "#60a5fa",
+      "x": 41.5,
+      "y": 54.5
+     },
+     {
+      "name": "Cuff",
+      "color": "#fbbf24",
+      "x": 23,
+      "y": 85.3
+     }
+    ]
+   }
+  }
+ },
+ "guitar": {
+  "words": [
+   "guitar",
+   "guitars"
+  ],
+  "width": 458,
+  "height": 956,
+  "views": {
+   "whole": {
+    "file": "guitar-whole-66b97a4b.webp",
+    "from": "1cd3892e42aa5979",
+    "says": "A guitar makes music when you pluck its strings.",
+    "labels": []
+   },
+   "parts": {
+    "file": "guitar-parts-7a8ac4eb.webp",
+    "from": "f5a9f7e2735d8192",
+    "says": "Pluck the strings. Press them on the neck to change the note.",
+    "labels": [
+     {
+      "name": "Head",
+      "color": "#f472b6",
+      "x": 83.2,
+      "y": 4.5
+     },
+     {
+      "name": "Strings",
+      "color": "#22d3ee",
+      "x": 75.4,
+      "y": 11
+     },
+     {
+      "name": "Neck",
+      "color": "#60a5fa",
+      "x": 67.8,
+      "y": 22.4
+     },
+     {
+      "name": "Sound hole",
+      "color": "#c084fc",
+      "x": 40.8,
+      "y": 68.2
+     },
+     {
+      "name": "Bridge",
+      "color": "#fb923c",
+      "x": 51.6,
+      "y": 86.9
+     },
+     {
+      "name": "Body",
+      "color": "#fbbf24",
+      "x": 24.4,
+      "y": 77.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "guitar-inside-c6b5a66d.webp",
+    "from": "a9cc013b836a702b",
+    "says": "The strings shake the bridge. The bridge shakes the thin wooden top and the air in the hollow body.",
+    "labels": [
+     {
+      "name": "Strings",
+      "color": "#22d3ee",
+      "x": 75.9,
+      "y": 11.1
+     },
+     {
+      "name": "Bridge",
+      "color": "#fb923c",
+      "x": 50.8,
+      "y": 86.9
+     },
+     {
+      "name": "Braces",
+      "color": "#fbbf24",
+      "x": 35.3,
+      "y": 71.7
+     }
+    ]
+   }
+  }
+ },
+ "ham": {
+  "words": [
+   "baked ham",
+   "a ham"
+  ],
+  "width": 1008,
+  "height": 546,
+  "views": {
+   "whole": {
+    "file": "ham-whole-0a202864.webp",
+    "from": "d4fcfc76ce857c67",
+    "says": "Ham is meat from a pig.",
+    "labels": []
+   },
+   "parts": {
+    "file": "ham-parts-e805cb0b.webp",
+    "from": "0db4cc53b795b5dc",
+    "says": "Ham is a leg, so there is a bone in the middle.",
+    "labels": [
+     {
+      "name": "Bone",
+      "color": "#22d3ee",
+      "x": 90.2,
+      "y": 28.7
+     },
+     {
+      "name": "Meat",
+      "color": "#f472b6",
+      "x": 24.8,
+      "y": 77.5
+     },
+     {
+      "name": "Fat",
+      "color": "#fbbf24",
+      "x": 46.4,
+      "y": 65.9
+     },
+     {
+      "name": "Skin",
+      "color": "#fb923c",
+      "x": 63.4,
+      "y": 35.7
+     },
+     {
+      "name": "Dish",
+      "color": "#60a5fa",
+      "x": 79.2,
+      "y": 67.1
+     }
+    ]
+   }
+  }
+ },
+ "hammer": {
+  "words": [
+   "a hammer",
+   "hammers"
+  ],
+  "width": 338,
+  "height": 601,
+  "views": {
+   "whole": {
+    "file": "hammer-whole-fadf86fd.webp",
+    "from": "28a034245e8fd20b",
+    "says": "A hammer knocks nails into wood.",
+    "labels": []
+   },
+   "parts": {
+    "file": "hammer-parts-b68fbe94.webp",
+    "from": "0ad60a7f589977e1",
+    "says": "Hit the nail with the face. Pull a nail out with the claw.",
+    "labels": [
+     {
+      "name": "Face",
+      "color": "#f472b6",
+      "x": 24.8,
+      "y": 16.3
+     },
+     {
+      "name": "Claw",
+      "color": "#c084fc",
+      "x": 83.4,
+      "y": 8.6
+     },
+     {
+      "name": "Head",
+      "color": "#60a5fa",
+      "x": 62.4,
+      "y": 10.1
+     },
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 32.4,
+      "y": 54.7
+     },
+     {
+      "name": "Grip",
+      "color": "#22d3ee",
+      "x": 17.5,
+      "y": 90.5
+     }
+    ]
+   }
+  }
+ },
+ "hat": {
+  "words": [
+   "sun hat",
+   "sun hats",
+   "straw hat",
+   "straw hats"
+  ],
+  "width": 967,
+  "height": 616,
+  "views": {
+   "whole": {
+    "file": "hat-whole-6649a159.webp",
+    "from": "e67082b76295aef8",
+    "says": "A sun hat keeps the sun off your face.",
+    "labels": []
+   },
+   "parts": {
+    "file": "hat-parts-3c8b1eb4.webp",
+    "from": "ae78087da61461b7",
+    "says": "The crown sits on your head. The wide brim makes shade.",
+    "labels": [
+     {
+      "name": "Crown",
+      "color": "#60a5fa",
+      "x": 53.3,
+      "y": 27.4
+     },
+     {
+      "name": "Ribbon",
+      "color": "#f472b6",
+      "x": 52.8,
+      "y": 58.9
+     },
+     {
+      "name": "Brim",
+      "color": "#fbbf24",
+      "x": 15.2,
+      "y": 61.7
+     }
+    ]
+   }
+  }
+ },
+ "honey": {
+  "words": [
+   "jar of honey",
+   "honey jar",
+   "honey"
+  ],
+  "width": 955,
+  "height": 601,
+  "views": {
+   "whole": {
+    "file": "honey-whole-bd7226dc.webp",
+    "from": "ccafd9911338c64a",
+    "says": "Bees make honey from flowers.",
+    "labels": []
+   },
+   "parts": {
+    "file": "honey-parts-c4d31b80.webp",
+    "from": "86c0bc1ffada93ec",
+    "says": "Dip the stick in and turn it. The honey holds on to the grooves.",
+    "labels": [
+     {
+      "name": "Lid",
+      "color": "#f472b6",
+      "x": 25,
+      "y": 14.1
+     },
+     {
+      "name": "Label",
+      "color": "#c084fc",
+      "x": 23.2,
+      "y": 63.9
+     },
+     {
+      "name": "Honey",
+      "color": "#fbbf24",
+      "x": 9.6,
+      "y": 37.1
+     },
+     {
+      "name": "Dipper",
+      "color": "#22d3ee",
+      "x": 61,
+      "y": 82.5
+     }
+    ]
+   }
+  }
+ },
+ "house": {
+  "words": [
+   "a house",
+   "the house",
+   "houses",
+   "inside a home",
+   "parts of a home"
+  ],
+  "width": 729,
+  "height": 646,
+  "views": {
+   "whole": {
+    "file": "house-whole-478de72c.webp",
+    "from": "771b7f897a302469",
+    "says": "A house keeps people warm, dry and safe.",
+    "labels": []
+   },
+   "parts": {
+    "file": "house-parts-f4506ef4.webp",
+    "from": "681333516b8f20f0",
+    "says": "The roof keeps the rain out. The walls hold up the roof.",
+    "labels": [
+     {
+      "name": "Roof",
+      "color": "#fb923c",
+      "x": 22.7,
+      "y": 42.3
+     },
+     {
+      "name": "Chimney",
+      "color": "#c084fc",
+      "x": 63.8,
+      "y": 24.5
+     },
+     {
+      "name": "Windows",
+      "color": "#22d3ee",
+      "x": 42.5,
+      "y": 69.1
+     },
+     {
+      "name": "Door",
+      "color": "#f472b6",
+      "x": 60.5,
+      "y": 73.8
+     },
+     {
+      "name": "Walls",
+      "color": "#fbbf24",
+      "x": 50,
+      "y": 46.5
+     },
+     {
+      "name": "Base",
+      "color": "#60a5fa",
+      "x": 26.7,
+      "y": 96.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "house-inside-fa914429.webp",
+    "from": "690d230dc2e3c88a",
+    "says": "Beams hold up the roof. Pipes bring water. Wires bring electricity to the lights. Smoke goes up the chimney.",
+    "labels": [
+     {
+      "name": "Beams",
+      "color": "#c084fc",
+      "x": 58.5,
+      "y": 25.2
+     },
+     {
+      "name": "Water pipes",
+      "color": "#60a5fa",
+      "x": 38.1,
+      "y": 76
+     },
+     {
+      "name": "Wires",
+      "color": "#fbbf24",
+      "x": 60.3,
+      "y": 54.1
+     },
+     {
+      "name": "Fireplace",
+      "color": "#fb923c",
+      "x": 63.3,
+      "y": 64.7
+     }
+    ]
+   }
+  }
+ },
+ "hut": {
+  "words": [
+   "a hut",
+   "huts",
+   "mud hut"
+  ],
+  "width": 718,
+  "height": 701,
+  "views": {
+   "whole": {
+    "file": "hut-whole-a288b407.webp",
+    "from": "0f11386c9a260308",
+    "says": "A hut is a small house made from mud, wood and straw.",
+    "labels": []
+   },
+   "parts": {
+    "file": "hut-parts-9371531b.webp",
+    "from": "7cc97470801e1e2b",
+    "says": "The straw roof is steep, so rain runs off. Thick mud walls keep it cool.",
+    "labels": [
+     {
+      "name": "Straw roof",
+      "color": "#fbbf24",
+      "x": 49.3,
+      "y": 40
+     },
+     {
+      "name": "Mud wall",
+      "color": "#fb923c",
+      "x": 33.5,
+      "y": 79
+     },
+     {
+      "name": "Doorway",
+      "color": "#c084fc",
+      "x": 58.3,
+      "y": 84.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "hut-inside-a60b55e6.webp",
+    "from": "a7e22997e4658357",
+    "says": "Wooden poles stand in a ring. Mud covers the wall poles, and straw is tied to the roof poles.",
+    "labels": [
+     {
+      "name": "Roof poles",
+      "color": "#fbbf24",
+      "x": 45.4,
+      "y": 19.8
+     },
+     {
+      "name": "Wall poles",
+      "color": "#22d3ee",
+      "x": 19.7,
+      "y": 69.4
+     }
+    ]
+   }
+  }
+ },
+ "ice-cream": {
+  "words": [
+   "ice cream cone",
+   "ice cream cones",
+   "ice cream"
+  ],
+  "width": 447,
+  "height": 872,
+  "views": {
+   "whole": {
+    "file": "ice-cream-whole-89a140e6.webp",
+    "from": "e04e1191c2670f53",
+    "says": "Lick it before it melts!",
+    "labels": []
+   },
+   "parts": {
+    "file": "ice-cream-parts-cfa33fd2.webp",
+    "from": "2cff57873f73cba5",
+    "says": "The scoop is frozen. The cone is crisp, and you can eat it too.",
+    "labels": [
+     {
+      "name": "Scoop",
+      "color": "#f472b6",
+      "x": 48.9,
+      "y": 25.1
+     },
+     {
+      "name": "Cone",
+      "color": "#fbbf24",
+      "x": 38.7,
+      "y": 63.4
+     }
+    ]
+   }
+  }
+ },
+ "jug": {
+  "words": [
+   "jug",
+   "jugs",
+   "pitcher of",
+   "water pitcher"
+  ],
+  "width": 742,
+  "height": 752,
+  "views": {
+   "whole": {
+    "file": "jug-whole-4ca65521.webp",
+    "from": "057b19e1f3951ae1",
+    "says": "A jug pours drinks.",
+    "labels": []
+   },
+   "parts": {
+    "file": "jug-parts-1f6fce8c.webp",
+    "from": "508f0393b06de7ad",
+    "says": "Hold the handle and tip the jug. The drink runs out of the spout.",
+    "labels": [
+     {
+      "name": "Spout",
+      "color": "#f472b6",
+      "x": 9.4,
+      "y": 5.9
+     },
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 90.7,
+      "y": 44.6
+     },
+     {
+      "name": "Rim",
+      "color": "#22d3ee",
+      "x": 19,
+      "y": 6.8
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 45.8,
+      "y": 65.2
+     }
+    ]
+   }
+  }
+ },
+ "juice": {
+  "words": [
+   "orange juice",
+   "glass of juice",
+   "fruit juice"
+  ],
+  "width": 574,
+  "height": 821,
+  "views": {
+   "whole": {
+    "file": "juice-whole-2e5147f3.webp",
+    "from": "03821b9f75982077",
+    "says": "Juice is squeezed out of fruit.",
+    "labels": []
+   },
+   "parts": {
+    "file": "juice-parts-7960cba8.webp",
+    "from": "912f2010040bd60a",
+    "says": "Suck on the straw, and the juice comes up.",
+    "labels": [
+     {
+      "name": "Straw",
+      "color": "#f472b6",
+      "x": 82,
+      "y": 9.4
+     },
+     {
+      "name": "Orange slice",
+      "color": "#fb923c",
+      "x": 19.5,
+      "y": 25.9
+     },
+     {
+      "name": "Juice",
+      "color": "#fbbf24",
+      "x": 56.2,
+      "y": 78.2
+     },
+     {
+      "name": "Glass",
+      "color": "#22d3ee",
+      "x": 55.9,
+      "y": 95.6
+     }
+    ]
+   }
+  }
+ },
+ "key": {
+  "words": [
+   "door key",
+   "keys work",
+   "key works",
+   "keys open",
+   "key opens"
+  ],
+  "width": 816,
+  "height": 545,
+  "views": {
+   "whole": {
+    "file": "key-whole-f7d1efff.webp",
+    "from": "eef258dd37258d37",
+    "says": "A key opens the one lock it fits.",
+    "labels": []
+   },
+   "parts": {
+    "file": "key-parts-51e7c07d.webp",
+    "from": "f8d0b2d05e7ba67d",
+    "says": "Turn the bow, and the teeth turn inside the lock.",
+    "labels": [
+     {
+      "name": "Bow",
+      "color": "#fbbf24",
+      "x": 27.1,
+      "y": 69
+     },
+     {
+      "name": "Shaft",
+      "color": "#60a5fa",
+      "x": 39.8,
+      "y": 55.2
+     },
+     {
+      "name": "Teeth",
+      "color": "#f472b6",
+      "x": 85.7,
+      "y": 23.2
+     }
+    ]
+   }
+  }
+ },
+ "kite": {
+  "words": [
+   "a kite",
+   "kites",
+   "kite fly",
+   "kite flies"
+  ],
+  "width": 472,
+  "height": 959,
+  "views": {
+   "whole": {
+    "file": "kite-whole-0f927da3.webp",
+    "from": "5690d19701277b81",
+    "says": "A kite flies when the wind pushes it.",
+    "labels": []
+   },
+   "parts": {
+    "file": "kite-parts-b9511009.webp",
+    "from": "5def5952b5f2b626",
+    "says": "The wind pushes the sail up. The string stops it blowing away.",
+    "labels": [
+     {
+      "name": "Sail",
+      "color": "#60a5fa",
+      "x": 39.8,
+      "y": 27.7
+     },
+     {
+      "name": "Sticks",
+      "color": "#fbbf24",
+      "x": 60.1,
+      "y": 21.5
+     },
+     {
+      "name": "Tail",
+      "color": "#f472b6",
+      "x": 54.5,
+      "y": 89.7
+     },
+     {
+      "name": "String",
+      "color": "#22d3ee",
+      "x": 30.7,
+      "y": 54
+     }
+    ]
+   }
+  }
+ },
+ "ladder": {
+  "words": [
+   "a ladder",
+   "ladders",
+   "stepladder"
+  ],
+  "width": 496,
+  "height": 722,
+  "views": {
+   "whole": {
+    "file": "ladder-whole-80fd8921.webp",
+    "from": "bdc69e88cf32ae1f",
+    "says": "A ladder helps you reach high places.",
+    "labels": []
+   },
+   "parts": {
+    "file": "ladder-parts-0089c71c.webp",
+    "from": "0a79448403956ac2",
+    "says": "Climb the steps one at a time. The back legs stop it falling.",
+    "labels": [
+     {
+      "name": "Top",
+      "color": "#f472b6",
+      "x": 31.9,
+      "y": 5.5
+     },
+     {
+      "name": "Steps",
+      "color": "#fbbf24",
+      "x": 42.1,
+      "y": 79.7
+     },
+     {
+      "name": "Front rails",
+      "color": "#60a5fa",
+      "x": 32.5,
+      "y": 92.8
+     },
+     {
+      "name": "Back legs",
+      "color": "#c084fc",
+      "x": 13,
+      "y": 62.2
+     },
+     {
+      "name": "Stays",
+      "color": "#22d3ee",
+      "x": 24.5,
+      "y": 54.4
+     }
+    ]
+   }
+  }
+ },
+ "lamp": {
+  "words": [
+   "table lamp",
+   "desk lamp",
+   "a lamp",
+   "lamps"
+  ],
+  "width": 639,
+  "height": 667,
+  "views": {
+   "whole": {
+    "file": "lamp-whole-b1fc847d.webp",
+    "from": "fdcffd09e72a59a0",
+    "says": "A lamp lights up a dark room.",
+    "labels": []
+   },
+   "parts": {
+    "file": "lamp-parts-6aa857f1.webp",
+    "from": "80f667ea39f640ac",
+    "says": "The base stands still. The shade makes the light soft.",
+    "labels": [
+     {
+      "name": "Shade",
+      "color": "#fbbf24",
+      "x": 47.4,
+      "y": 4.5
+     },
+     {
+      "name": "Neck",
+      "color": "#f472b6",
+      "x": 40.8,
+      "y": 48.7
+     },
+     {
+      "name": "Base",
+      "color": "#60a5fa",
+      "x": 40.8,
+      "y": 72.9
+     },
+     {
+      "name": "Foot",
+      "color": "#c084fc",
+      "x": 53.7,
+      "y": 92.9
+     },
+     {
+      "name": "Cord",
+      "color": "#22d3ee",
+      "x": 75.2,
+      "y": 92.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "lamp-inside-c901296e.webp",
+    "from": "1e44e701caf9fc32",
+    "says": "Electricity comes along the wire, up through the base, to the bulb. The bulb gets hot and shines.",
+    "labels": [
+     {
+      "name": "Bulb",
+      "color": "#fbbf24",
+      "x": 42.8,
+      "y": 27.9
+     },
+     {
+      "name": "Socket",
+      "color": "#c084fc",
+      "x": 41.5,
+      "y": 32.3
+     },
+     {
+      "name": "Wire",
+      "color": "#22d3ee",
+      "x": 77.8,
+      "y": 92.1
+     }
+    ]
+   }
+  }
+ },
+ "lock": {
+  "words": [
+   "padlock",
+   "a lock",
+   "the lock",
+   "locks",
+   "lock and key"
+  ],
+  "width": 509,
+  "height": 637,
+  "views": {
+   "whole": {
+    "file": "lock-whole-1bd0048c.webp",
+    "from": "cf66571c3e2a7bd7",
+    "says": "A lock keeps things shut until you have the right key.",
+    "labels": []
+   },
+   "parts": {
+    "file": "lock-parts-f837aa66.webp",
+    "from": "d7c28cc6fc2fa44d",
+    "says": "Push the shackle in to lock it. Put the key in the keyhole to open it.",
+    "labels": [
+     {
+      "name": "Shackle",
+      "color": "#60a5fa",
+      "x": 22.6,
+      "y": 37
+     },
+     {
+      "name": "Keyhole",
+      "color": "#f472b6",
+      "x": 53.4,
+      "y": 71.4
+     },
+     {
+      "name": "Case",
+      "color": "#fbbf24",
+      "x": 21,
+      "y": 57.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "lock-inside-d6249a4d.webp",
+    "from": "4e05b247cdf49966",
+    "says": "A spring pushes the latch into the shackle. The key turns the barrel, the latch slides back, and the shackle pops up.",
+    "labels": [
+     {
+      "name": "Shackle",
+      "color": "#60a5fa",
+      "x": 22.5,
+      "y": 37.1
+     },
+     {
+      "name": "Latch",
+      "color": "#fb923c",
+      "x": 61.1,
+      "y": 59.3,
+      "put": {
+       "x": 92,
+       "y": 40
+      }
+     },
+     {
+      "name": "Spring",
+      "color": "#c084fc",
+      "x": 31.7,
+      "y": 58.6
+     },
+     {
+      "name": "Barrel",
+      "color": "#22d3ee",
+      "x": 52.2,
+      "y": 73.1
+     }
+    ]
+   }
+  }
+ },
+ "lollipop": {
+  "words": [
+   "lollipop",
+   "lollipops"
+  ],
+  "width": 491,
+  "height": 857,
+  "views": {
+   "whole": {
+    "file": "lollipop-whole-23bb5c97.webp",
+    "from": "dd962229bcae40c6",
+    "says": "A lollipop is candy on a stick.",
+    "labels": []
+   },
+   "parts": {
+    "file": "lollipop-parts-98fd9ef6.webp",
+    "from": "a375516bf5c7159b",
+    "says": "Hold the stick and lick the candy.",
+    "labels": [
+     {
+      "name": "Candy",
+      "color": "#f472b6",
+      "x": 49.7,
+      "y": 29.5
+     },
+     {
+      "name": "Bow",
+      "color": "#fbbf24",
+      "x": 52.4,
+      "y": 61.9
+     },
+     {
+      "name": "Stick",
+      "color": "#22d3ee",
+      "x": 50.7,
+      "y": 96.9
+     }
+    ]
+   }
+  }
+ },
+ "magnet": {
+  "words": [
+   "magnet",
+   "magnets",
+   "magnetism"
+  ],
+  "width": 517,
+  "height": 879,
+  "views": {
+   "whole": {
+    "file": "magnet-whole-4005db46.webp",
+    "from": "0bca1f5298bd0013",
+    "says": "A magnet pulls steel and iron without touching.",
+    "labels": []
+   },
+   "parts": {
+    "file": "magnet-parts-835f22c1.webp",
+    "from": "e0a9a53beab27de8",
+    "says": "The two ends pull the hardest.",
+    "labels": [
+     {
+      "name": "Ends",
+      "color": "#22d3ee",
+      "x": 84.1,
+      "y": 54.9
+     },
+     {
+      "name": "Magnet",
+      "color": "#c084fc",
+      "x": 78.9,
+      "y": 19.4
+     },
+     {
+      "name": "Paper clips",
+      "color": "#fbbf24",
+      "x": 85.1,
+      "y": 66.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "magnet-inside-df43d8f1.webp",
+    "from": "2d3d5f8dec7b07d1",
+    "says": "A magnet is full of tiny magnets, too small to see. They all point the same way and pull together.",
+    "labels": [
+     {
+      "name": "North ends",
+      "color": "#f472b6",
+      "x": 32.6,
+      "y": 16.1
+     },
+     {
+      "name": "South ends",
+      "color": "#60a5fa",
+      "x": 71.8,
+      "y": 19.3
+     },
+     {
+      "name": "Paper clips",
+      "color": "#fbbf24",
+      "x": 17.5,
+      "y": 69.7
+     }
+    ]
+   }
+  }
+ },
+ "magnifying-glass": {
+  "words": [
+   "magnifying glass",
+   "magnifying glasses",
+   "magnifier"
+  ],
+  "width": 674,
+  "height": 684,
+  "views": {
+   "whole": {
+    "file": "magnifying-glass-whole-ab4eff66.webp",
+    "from": "2ca06e7b1cc447e8",
+    "says": "A magnifying glass makes small things look big.",
+    "labels": []
+   },
+   "parts": {
+    "file": "magnifying-glass-parts-d4be897f.webp",
+    "from": "713f77300ce105ab",
+    "says": "Hold the handle and look through the lens.",
+    "labels": [
+     {
+      "name": "Lens",
+      "color": "#22d3ee",
+      "x": 39.3,
+      "y": 38.2
+     },
+     {
+      "name": "Frame",
+      "color": "#c084fc",
+      "x": 23.8,
+      "y": 9.6
+     },
+     {
+      "name": "Handle",
+      "color": "#fb923c",
+      "x": 90.1,
+      "y": 90.2
+     }
+    ]
+   }
+  }
+ },
+ "mail": {
+  "words": [
+   "an envelope",
+   "envelopes",
+   "mail a letter",
+   "mailing a letter",
+   "sending a letter"
+  ],
+  "width": 862,
+  "height": 762,
+  "views": {
+   "whole": {
+    "file": "mail-whole-2bd12f25.webp",
+    "from": "2f8f21f46f1229f0",
+    "says": "A letter goes in an envelope.",
+    "labels": []
+   },
+   "parts": {
+    "file": "mail-parts-f5f4b0ab.webp",
+    "from": "457abbe16f61a027",
+    "says": "Fold the flap down and press the seal. Now nobody can peek!",
+    "labels": [
+     {
+      "name": "Flap",
+      "color": "#22d3ee",
+      "x": 40.3,
+      "y": 48.9
+     },
+     {
+      "name": "Seal",
+      "color": "#f472b6",
+      "x": 44.8,
+      "y": 69.8
+     },
+     {
+      "name": "Envelope",
+      "color": "#60a5fa",
+      "x": 21,
+      "y": 73.8
+     },
+     {
+      "name": "Back envelope",
+      "color": "#c084fc",
+      "x": 79.6,
+      "y": 21.1
+     }
+    ]
+   },
+   "inside": {
+    "file": "mail-inside-83079377.webp",
+    "from": "d4556a50b6cc6cdb",
+    "says": "The letter is inside. The stamp and the address are on the outside.",
+    "labels": [
+     {
+      "name": "Letter",
+      "color": "#fbbf24",
+      "x": 55,
+      "y": 82.3
+     },
+     {
+      "name": "Writing",
+      "color": "#c084fc",
+      "x": 45.3,
+      "y": 79.2
+     }
+    ]
+   }
+  }
+ },
+ "moon": {
+  "words": [
+   "the moon",
+   "our moon",
+   "moon phases",
+   "phases of the moon"
+  ],
+  "width": 732,
+  "height": 768,
+  "views": {
+   "whole": {
+    "file": "moon-whole-4ea8702a.webp",
+    "from": "40213f61d4cd841c",
+    "says": "The Moon goes round the Earth and shines at night.",
+    "labels": []
+   },
+   "parts": {
+    "file": "moon-parts-918c6862.webp",
+    "from": "fde06cd214faba41",
+    "says": "The bright part faces the Sun. Craters are dents made by rocks from space.",
+    "labels": [
+     {
+      "name": "Craters",
+      "color": "#c084fc",
+      "x": 17.5,
+      "y": 56.2
+     },
+     {
+      "name": "Bright side",
+      "color": "#fbbf24",
+      "x": 46.1,
+      "y": 17.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "moon-inside-26b8f972.webp",
+    "from": "04d116572e3c76e3",
+    "says": "The Moon is always a whole ball of rock. We see only the part the Sun lights up.",
+    "labels": [
+     {
+      "name": "Bright side",
+      "color": "#fbbf24",
+      "x": 22.1,
+      "y": 34.6
+     },
+     {
+      "name": "Crust",
+      "color": "#22d3ee",
+      "x": 92,
+      "y": 69.3
+     },
+     {
+      "name": "Mantle",
+      "color": "#60a5fa",
+      "x": 68.3,
+      "y": 23.8
+     },
+     {
+      "name": "Core",
+      "color": "#f472b6",
+      "x": 51.3,
+      "y": 49.3
+     }
+    ]
+   }
+  }
+ },
+ "mop": {
+  "words": [
+   "a mop",
+   "mops",
+   "mopping"
+  ],
+  "width": 552,
+  "height": 1003,
+  "views": {
+   "whole": {
+    "file": "mop-whole-c4dc3095.webp",
+    "from": "e35516381863dbd0",
+    "says": "A mop washes the floor.",
+    "labels": []
+   },
+   "parts": {
+    "file": "mop-parts-3922ee9f.webp",
+    "from": "21ddbdb479f87aa1",
+    "says": "The strings soak up water. Push the handle to wash the floor.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 57.1,
+      "y": 68
+     },
+     {
+      "name": "Head",
+      "color": "#f472b6",
+      "x": 52.1,
+      "y": 76.2
+     },
+     {
+      "name": "Strings",
+      "color": "#22d3ee",
+      "x": 34.1,
+      "y": 90
+     }
+    ]
+   }
+  }
+ },
+ "mountain": {
+  "words": [
+   "mountain",
+   "mountains"
+  ],
+  "width": 919,
+  "height": 634,
+  "views": {
+   "whole": {
+    "file": "mountain-whole-d1c8cbb5.webp",
+    "from": "a212e3d5d7159ddd",
+    "says": "A mountain is land that rises very high.",
+    "labels": []
+   },
+   "parts": {
+    "file": "mountain-parts-8fba3b9a.webp",
+    "from": "19be876e979b6b28",
+    "says": "It is cold at the top, so snow stays there. Trees grow only lower down.",
+    "labels": [
+     {
+      "name": "Snow",
+      "color": "#22d3ee",
+      "x": 52.6,
+      "y": 19
+     },
+     {
+      "name": "Rock",
+      "color": "#c084fc",
+      "x": 49.2,
+      "y": 62.2
+     },
+     {
+      "name": "Grass",
+      "color": "#fbbf24",
+      "x": 37.7,
+      "y": 86.7
+     },
+     {
+      "name": "Trees",
+      "color": "#60a5fa",
+      "x": 86.8,
+      "y": 85.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "mountain-inside-e5ba945e.webp",
+    "from": "060ae86d163a9084",
+    "says": "Rock lies in layers, with the oldest at the bottom. The land was squeezed from the sides, and the layers bent up.",
+    "labels": [
+     {
+      "name": "Newest rock",
+      "color": "#22d3ee",
+      "x": 52,
+      "y": 18.8
+     },
+     {
+      "name": "Newer rock",
+      "color": "#60a5fa",
+      "x": 47.9,
+      "y": 33.8
+     },
+     {
+      "name": "Old rock",
+      "color": "#c084fc",
+      "x": 48.2,
+      "y": 48.5
+     },
+     {
+      "name": "Oldest rock",
+      "color": "#fb923c",
+      "x": 50.4,
+      "y": 68.2
+     }
+    ]
+   }
+  }
+ },
+ "mug": {
+  "words": [
+   "mug",
+   "mugs",
+   "cup of cocoa"
+  ],
+  "width": 771,
+  "height": 723,
+  "views": {
+   "whole": {
+    "file": "mug-whole-d9da25a1.webp",
+    "from": "9322ab3bc4e2d0e5",
+    "says": "A mug holds a hot drink.",
+    "labels": []
+   },
+   "parts": {
+    "file": "mug-parts-981ca363.webp",
+    "from": "9020d1fa043064ee",
+    "says": "The mug gets hot. Hold it by the handle.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#f472b6",
+      "x": 81.3,
+      "y": 62.8
+     },
+     {
+      "name": "Cup",
+      "color": "#60a5fa",
+      "x": 40.9,
+      "y": 61.1
+     },
+     {
+      "name": "Cocoa",
+      "color": "#fbbf24",
+      "x": 39.5,
+      "y": 18.8
+     }
+    ]
+   }
+  }
+ },
+ "nest": {
+  "words": [
+   "bird nest",
+   "birds nest",
+   "bird s nest",
+   "birds build",
+   "bird builds",
+   "birds make nests"
+  ],
+  "width": 859,
+  "height": 599,
+  "views": {
+   "whole": {
+    "file": "nest-whole-250e1c33.webp",
+    "from": "339f2d9ec3d32447",
+    "says": "A bird builds a nest for its eggs.",
+    "labels": []
+   },
+   "parts": {
+    "file": "nest-parts-9ad1cea8.webp",
+    "from": "d46a840566899293",
+    "says": "The bird bends twigs round and round to make a bowl. The eggs cannot roll out.",
+    "labels": [
+     {
+      "name": "Eggs",
+      "color": "#22d3ee",
+      "x": 58.7,
+      "y": 44.2
+     },
+     {
+      "name": "Twigs",
+      "color": "#fbbf24",
+      "x": 81.2,
+      "y": 57.6
+     }
+    ]
+   }
+  }
+ },
+ "net": {
+  "words": [
+   "butterfly net",
+   "butterfly nets",
+   "bug net"
+  ],
+  "width": 966,
+  "height": 727,
+  "views": {
+   "whole": {
+    "file": "net-whole-4bd3d386.webp",
+    "from": "d8a6080cb3095586",
+    "says": "A net catches a butterfly gently.",
+    "labels": []
+   },
+   "parts": {
+    "file": "net-parts-c1fbb1f9.webp",
+    "from": "5c720813689aa4c4",
+    "says": "Swing the handle. Air goes through the holes, but the butterfly does not.",
+    "labels": [
+     {
+      "name": "Butterfly",
+      "color": "#fb923c",
+      "x": 34.1,
+      "y": 22.2
+     },
+     {
+      "name": "Hoop",
+      "color": "#f472b6",
+      "x": 75.2,
+      "y": 70.9
+     },
+     {
+      "name": "Bag",
+      "color": "#22d3ee",
+      "x": 86.4,
+      "y": 91.2
+     },
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 4.8,
+      "y": 94.1
+     }
+    ]
+   }
+  }
+ },
+ "nut": {
+  "words": [
+   "nut and bolt",
+   "nuts and bolts",
+   "hex nut",
+   "metal nut"
+  ],
+  "width": 714,
+  "height": 562,
+  "views": {
+   "whole": {
+    "file": "nut-whole-b3697b9e.webp",
+    "from": "db1fb9222a4b5974",
+    "says": "A nut holds things together with a bolt.",
+    "labels": []
+   },
+   "parts": {
+    "file": "nut-parts-ed6764ae.webp",
+    "from": "203cfa0ca6036a93",
+    "says": "The nut screws onto a bolt. A wrench turns the six flat sides.",
+    "labels": [
+     {
+      "name": "Flat sides",
+      "color": "#60a5fa",
+      "x": 46.7,
+      "y": 69.1
+     },
+     {
+      "name": "Threads",
+      "color": "#f472b6",
+      "x": 53.8,
+      "y": 26.2
+     }
+    ]
+   }
+  }
+ },
+ "paint-palette": {
+  "words": [
+   "paint palette",
+   "mixing paint",
+   "mix paint",
+   "paint set"
+  ],
+  "width": 867,
+  "height": 538,
+  "views": {
+   "whole": {
+    "file": "paint-palette-whole-aea5ea2b.webp",
+    "from": "72e41ec94bacaf79",
+    "says": "A palette holds an artist’s paints.",
+    "labels": []
+   },
+   "parts": {
+    "file": "paint-palette-parts-2a139471.webp",
+    "from": "0dece1a15dc78e23",
+    "says": "Put your thumb in the hole to hold the board. Dip the brush in the paint.",
+    "labels": [
+     {
+      "name": "Brush",
+      "color": "#f472b6",
+      "x": 29.6,
+      "y": 63.1
+     },
+     {
+      "name": "Paints",
+      "color": "#22d3ee",
+      "x": 13.7,
+      "y": 50.5
+     },
+     {
+      "name": "Board",
+      "color": "#fbbf24",
+      "x": 45.5,
+      "y": 34.2
+     }
+    ]
+   }
+  }
+ },
+ "pan": {
+  "words": [
+   "frying pan",
+   "frying pans",
+   "skillet"
+  ],
+  "width": 1195,
+  "height": 448,
+  "views": {
+   "whole": {
+    "file": "pan-whole-32669170.webp",
+    "from": "f1cccf7a5de9bfa5",
+    "says": "A frying pan cooks food on the stove.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pan-parts-7b35f56c.webp",
+    "from": "690fee494721e8a1",
+    "says": "Heat comes up through the metal and cooks the food. Hold the wooden handle, because it stays cooler.",
+    "labels": [
+     {
+      "name": "Cooking part",
+      "color": "#fbbf24",
+      "x": 29.9,
+      "y": 45.2
+     },
+     {
+      "name": "Rim",
+      "color": "#f472b6",
+      "x": 31.3,
+      "y": 90.8
+     },
+     {
+      "name": "Wooden handle",
+      "color": "#22d3ee",
+      "x": 88.3,
+      "y": 76.8
+     },
+     {
+      "name": "Neck",
+      "color": "#c084fc",
+      "x": 62,
+      "y": 62.5
+     }
+    ]
+   }
+  }
+ },
+ "pancakes": {
+  "words": [
+   "pancake",
+   "pancakes"
+  ],
+  "width": 856,
+  "height": 500,
+  "views": {
+   "whole": {
+    "file": "pancakes-whole-46a749dd.webp",
+    "from": "ed6d8731d45c5398",
+    "says": "Pancakes are flat, round and warm.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pancakes-parts-5c0f2d35.webp",
+    "from": "fbffe78fc6b42c5f",
+    "says": "Butter melts on the hot stack. Syrup runs down the sides.",
+    "labels": [
+     {
+      "name": "Butter",
+      "color": "#fb923c",
+      "x": 47.8,
+      "y": 10.9
+     },
+     {
+      "name": "Syrup",
+      "color": "#f472b6",
+      "x": 38.5,
+      "y": 20.8
+     },
+     {
+      "name": "Pancakes",
+      "color": "#fbbf24",
+      "x": 40.2,
+      "y": 69.2
+     },
+     {
+      "name": "Plate",
+      "color": "#60a5fa",
+      "x": 10.2,
+      "y": 65.5
+     }
+    ]
+   }
+  }
+ },
+ "pen": {
+  "words": [
+   "ink pen",
+   "pen works",
+   "pens work",
+   "pen writes",
+   "ballpoint",
+   "ballpoint pen"
+  ],
+  "width": 838,
+  "height": 702,
+  "views": {
+   "whole": {
+    "file": "pen-whole-ed973d7e.webp",
+    "from": "e3edc88cc8bd5635",
+    "says": "A pen puts ink on paper.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pen-parts-42267760.webp",
+    "from": "3ee5278e7c0835e7",
+    "says": "Click the button. Hold the grip. The tip writes.",
+    "labels": [
+     {
+      "name": "Button",
+      "color": "#fbbf24",
+      "x": 97.5,
+      "y": 6.6
+     },
+     {
+      "name": "Clip",
+      "color": "#f472b6",
+      "x": 74.9,
+      "y": 19
+     },
+     {
+      "name": "Barrel",
+      "color": "#60a5fa",
+      "x": 51.8,
+      "y": 39.9
+     },
+     {
+      "name": "Grip",
+      "color": "#c084fc",
+      "x": 40.4,
+      "y": 48.9
+     },
+     {
+      "name": "Tip",
+      "color": "#fb923c",
+      "x": 13.8,
+      "y": 70.1
+     },
+     {
+      "name": "Ink line",
+      "color": "#22d3ee",
+      "x": 13.5,
+      "y": 97.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "pen-inside-3e1a4545.webp",
+    "from": "e1b01cb742988644",
+    "says": "Ink runs down the tube to a tiny ball. The ball rolls on the paper and paints it with ink.",
+    "labels": [
+     {
+      "name": "Ink tube",
+      "color": "#60a5fa",
+      "x": 38.5,
+      "y": 50.5
+     },
+     {
+      "name": "Ball",
+      "color": "#f472b6",
+      "x": 3.5,
+      "y": 78.5
+     },
+     {
+      "name": "Spring",
+      "color": "#c084fc",
+      "x": 30.7,
+      "y": 59.1
+     },
+     {
+      "name": "Push rod",
+      "color": "#fbbf24",
+      "x": 83.7,
+      "y": 14.7
+     },
+     {
+      "name": "Ink line",
+      "color": "#22d3ee",
+      "x": 13.5,
+      "y": 97.7
+     }
+    ]
+   }
+  }
+ },
+ "pencil": {
+  "words": [
+   "a pencil",
+   "pencils"
+  ],
+  "width": 923,
+  "height": 385,
+  "views": {
+   "whole": {
+    "file": "pencil-whole-1bf25f66.webp",
+    "from": "d90c4aee7d564804",
+    "says": "A pencil writes, and its other end rubs out.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pencil-parts-017cc055.webp",
+    "from": "fd0d9fee2b10553b",
+    "says": "The dark point writes. The eraser rubs out mistakes.",
+    "labels": [
+     {
+      "name": "Point",
+      "color": "#22d3ee",
+      "x": 3.2,
+      "y": 93.7
+     },
+     {
+      "name": "Wood",
+      "color": "#fb923c",
+      "x": 21.4,
+      "y": 77.7
+     },
+     {
+      "name": "Paint",
+      "color": "#fbbf24",
+      "x": 32.7,
+      "y": 68.3
+     },
+     {
+      "name": "Metal band",
+      "color": "#60a5fa",
+      "x": 89.6,
+      "y": 18.9
+     },
+     {
+      "name": "Eraser",
+      "color": "#f472b6",
+      "x": 95.7,
+      "y": 12.9
+     }
+    ]
+   },
+   "inside": {
+    "file": "pencil-inside-0471331d.webp",
+    "from": "12f5752365f2ce96",
+    "says": "A long thin stick of lead runs right through the wood. Sharpening cuts the wood away to show more.",
+    "labels": [
+     {
+      "name": "Lead",
+      "color": "#22d3ee",
+      "x": 9.2,
+      "y": 89.1
+     },
+     {
+      "name": "Wood",
+      "color": "#fb923c",
+      "x": 83.9,
+      "y": 33.2
+     },
+     {
+      "name": "Eraser",
+      "color": "#f472b6",
+      "x": 94.7,
+      "y": 12.9
+     }
+    ]
+   }
+  }
+ },
+ "pie": {
+  "words": [
+   "cherry pie",
+   "fruit pie",
+   "bake a pie",
+   "baking a pie",
+   "a pie",
+   "pies"
+  ],
+  "width": 837,
+  "height": 505,
+  "views": {
+   "whole": {
+    "file": "pie-whole-37ac37fd.webp",
+    "from": "6a85d764754ac9f8",
+    "says": "A pie is fruit baked in a crust.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pie-parts-198f0d4a.webp",
+    "from": "13035535419699c3",
+    "says": "Strips of dough go over and under each other. The fruit filling shows through.",
+    "labels": [
+     {
+      "name": "Woven top",
+      "color": "#fbbf24",
+      "x": 38.2,
+      "y": 63.5
+     },
+     {
+      "name": "Filling",
+      "color": "#f472b6",
+      "x": 48.8,
+      "y": 72.4
+     },
+     {
+      "name": "Crust",
+      "color": "#fb923c",
+      "x": 54.4,
+      "y": 83
+     },
+     {
+      "name": "Pie tin",
+      "color": "#60a5fa",
+      "x": 47.2,
+      "y": 92.8
+     }
+    ]
+   }
+  }
+ },
+ "pin": {
+  "words": [
+   "push pin",
+   "push pins",
+   "pushpin",
+   "pushpins",
+   "thumbtack",
+   "thumbtacks"
+  ],
+  "width": 521,
+  "height": 703,
+  "views": {
+   "whole": {
+    "file": "pin-whole-66834ebd.webp",
+    "from": "455bf77c259e8fc3",
+    "says": "A pin holds paper on a board.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pin-parts-1a2645bc.webp",
+    "from": "ae6d07b952571610",
+    "says": "Push the handle. The thin point goes into the board.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 65.9,
+      "y": 22
+     },
+     {
+      "name": "Point",
+      "color": "#f472b6",
+      "x": 10.9,
+      "y": 87.8
+     }
+    ]
+   }
+  }
+ },
+ "pizza": {
+  "words": [
+   "slice of pizza",
+   "pizza slice",
+   "make a pizza",
+   "make pizza",
+   "making pizza",
+   "pizza toppings",
+   "pizza is made"
+  ],
+  "width": 676,
+  "height": 559,
+  "views": {
+   "whole": {
+    "file": "pizza-whole-885ea9f0.webp",
+    "from": "086600363af30479",
+    "says": "A slice of pizza is one piece of a whole pizza.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pizza-parts-5c4561a5.webp",
+    "from": "6a40f268e0f06580",
+    "says": "Dough goes first. Then sauce, then cheese, then the toppings.",
+    "labels": [
+     {
+      "name": "Crust",
+      "color": "#fbbf24",
+      "x": 12.9,
+      "y": 14.9
+     },
+     {
+      "name": "Sauce",
+      "color": "#f472b6",
+      "x": 42.6,
+      "y": 86.9
+     },
+     {
+      "name": "Cheese",
+      "color": "#fb923c",
+      "x": 41.1,
+      "y": 75.1
+     },
+     {
+      "name": "Pepperoni",
+      "color": "#c084fc",
+      "x": 47,
+      "y": 58.9
+     },
+     {
+      "name": "Basil",
+      "color": "#22d3ee",
+      "x": 26.2,
+      "y": 23.2
+     }
+    ]
+   }
+  }
+ },
+ "pot": {
+  "words": [
+   "cooking pot",
+   "cooking pots",
+   "soup pot",
+   "pot of soup"
+  ],
+  "width": 915,
+  "height": 659,
+  "views": {
+   "whole": {
+    "file": "pot-whole-43e5a00c.webp",
+    "from": "c791a547c40f30b7",
+    "says": "A pot cooks soup on the stove.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pot-parts-2af33725.webp",
+    "from": "20d20db715253b0d",
+    "says": "The metal gets hot and cooks the soup. The handles stay cooler.",
+    "labels": [
+     {
+      "name": "Handles",
+      "color": "#f472b6",
+      "x": 95.5,
+      "y": 29.1
+     },
+     {
+      "name": "Soup",
+      "color": "#fbbf24",
+      "x": 56.7,
+      "y": 28.1
+     },
+     {
+      "name": "Pot",
+      "color": "#60a5fa",
+      "x": 53.2,
+      "y": 69.1
+     }
+    ]
+   }
+  }
+ },
+ "purse": {
+  "words": [
+   "purse",
+   "purses",
+   "handbag",
+   "handbags"
+  ],
+  "width": 517,
+  "height": 557,
+  "views": {
+   "whole": {
+    "file": "purse-whole-68362e8a.webp",
+    "from": "297b0efc17342120",
+    "says": "A purse carries small things.",
+    "labels": []
+   },
+   "parts": {
+    "file": "purse-parts-831e69f1.webp",
+    "from": "7ef5c0aa2e516ed5",
+    "says": "Open the clasp and lift the flap. Put your things in the bag.",
+    "labels": [
+     {
+      "name": "Strap",
+      "color": "#22d3ee",
+      "x": 77.7,
+      "y": 25.4
+     },
+     {
+      "name": "Flap",
+      "color": "#c084fc",
+      "x": 35.8,
+      "y": 63.4
+     },
+     {
+      "name": "Clasp",
+      "color": "#fbbf24",
+      "x": 54.1,
+      "y": 75.8
+     },
+     {
+      "name": "Bag",
+      "color": "#f472b6",
+      "x": 20.1,
+      "y": 86.7
+     }
+    ]
+   }
+  }
+ },
+ "rain-cloud": {
+  "words": [
+   "rain falls",
+   "rain forms",
+   "rain comes",
+   "rain is made",
+   "makes rain",
+   "raincloud",
+   "rain cloud",
+   "clouds",
+   "a cloud"
+  ],
+  "width": 720,
+  "height": 670,
+  "views": {
+   "whole": {
+    "file": "rain-cloud-whole-72022ed4.webp",
+    "from": "0344e0302d7a86b9",
+    "says": "Rain falls from clouds.",
+    "labels": []
+   },
+   "parts": {
+    "file": "rain-cloud-parts-4c6aaa82.webp",
+    "from": "23d0e388a9a18369",
+    "says": "The cloud holds the water. The drops fall when they get too heavy.",
+    "labels": [
+     {
+      "name": "Cloud",
+      "color": "#c084fc",
+      "x": 56.5,
+      "y": 30.8
+     },
+     {
+      "name": "Raindrops",
+      "color": "#22d3ee",
+      "x": 36.7,
+      "y": 78.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "rain-cloud-inside-f29230df.webp",
+    "from": "3350b7bc7304559a",
+    "says": "A cloud is full of tiny drops. They bump and join into bigger drops. When the drops are too heavy, they fall as rain.",
+    "labels": [
+     {
+      "name": "Ice",
+      "color": "#c084fc",
+      "x": 27.3,
+      "y": 19.2
+     },
+     {
+      "name": "Tiny drops",
+      "color": "#22d3ee",
+      "x": 62.6,
+      "y": 40.9
+     },
+     {
+      "name": "Big drops",
+      "color": "#fbbf24",
+      "x": 65,
+      "y": 50.5
+     },
+     {
+      "name": "Rain",
+      "color": "#60a5fa",
+      "x": 43.2,
+      "y": 86.4
+     }
+    ]
+   }
+  }
+ },
+ "ring": {
+  "words": [
+   "gold ring",
+   "wedding ring",
+   "jewelry",
+   "finger ring"
+  ],
+  "width": 669,
+  "height": 794,
+  "views": {
+   "whole": {
+    "file": "ring-whole-3b668f97.webp",
+    "from": "7d8d8df9a5facef1",
+    "says": "A ring goes on your finger.",
+    "labels": []
+   },
+   "parts": {
+    "file": "ring-parts-00230ecd.webp",
+    "from": "985644ad502d570e",
+    "says": "Little claws hold the stone on the band.",
+    "labels": [
+     {
+      "name": "Stone",
+      "color": "#22d3ee",
+      "x": 49.6,
+      "y": 10.9
+     },
+     {
+      "name": "Claws",
+      "color": "#f472b6",
+      "x": 36.9,
+      "y": 6.9
+     },
+     {
+      "name": "Band",
+      "color": "#fbbf24",
+      "x": 31.9,
+      "y": 91.1
+     }
+    ]
+   }
+  }
+ },
+ "rock": {
+  "words": [
+   "a rock",
+   "rocks",
+   "granite",
+   "minerals",
+   "boulder"
+  ],
+  "width": 1096,
+  "height": 624,
+  "views": {
+   "whole": {
+    "file": "rock-whole-a9f7e032.webp",
+    "from": "7f6a1776086b0880",
+    "says": "Rocks are hard, and every one is a bit different.",
+    "labels": []
+   },
+   "inside": {
+    "file": "rock-inside-cace4943.webp",
+    "from": "1675f607270f28e1",
+    "says": "Look closely and many rocks are made of small grains packed tight. This rock has three kinds.",
+    "labels": [
+     {
+      "name": "Quartz",
+      "color": "#22d3ee",
+      "x": 45.9,
+      "y": 45.2
+     },
+     {
+      "name": "Feldspar",
+      "color": "#f472b6",
+      "x": 52.9,
+      "y": 75.4
+     },
+     {
+      "name": "Mica",
+      "color": "#c084fc",
+      "x": 61.9,
+      "y": 62.9
+     }
+    ]
+   }
+  }
+ },
+ "sandwich": {
+  "words": [
+   "sandwich",
+   "sandwiches"
+  ],
+  "width": 840,
+  "height": 486,
+  "views": {
+   "whole": {
+    "file": "sandwich-whole-7ea2f597.webp",
+    "from": "ea5eb02ff8b17932",
+    "says": "A sandwich is food between two slices of bread.",
+    "labels": []
+   },
+   "parts": {
+    "file": "sandwich-parts-7082e068.webp",
+    "from": "695e8eb613a5d845",
+    "says": "Bread, ham, cheese, tomato, lettuce, bread. Everything stacks up in order.",
+    "labels": [
+     {
+      "name": "Top bread",
+      "color": "#fbbf24",
+      "x": 40.8,
+      "y": 43.6
+     },
+     {
+      "name": "Lettuce",
+      "color": "#22d3ee",
+      "x": 18.6,
+      "y": 66.2
+     },
+     {
+      "name": "Tomato",
+      "color": "#f472b6",
+      "x": 13.6,
+      "y": 69.9
+     },
+     {
+      "name": "Cheese",
+      "color": "#fb923c",
+      "x": 8,
+      "y": 74.4
+     },
+     {
+      "name": "Ham",
+      "color": "#c084fc",
+      "x": 22.6,
+      "y": 81.1
+     },
+     {
+      "name": "Bottom bread",
+      "color": "#60a5fa",
+      "x": 15.4,
+      "y": 90.5
+     }
+    ]
+   }
+  }
+ },
+ "saw": {
+  "words": [
+   "hand saw",
+   "handsaw",
+   "a saw cuts",
+   "saw cuts",
+   "saws cut"
+  ],
+  "width": 977,
+  "height": 476,
+  "views": {
+   "whole": {
+    "file": "saw-whole-9bf5a4d2.webp",
+    "from": "66a09311b3e7afe0",
+    "says": "A saw cuts through wood.",
+    "labels": []
+   },
+   "parts": {
+    "file": "saw-parts-c9290ee2.webp",
+    "from": "1a7763913ce8bf8f",
+    "says": "Push and pull the handle. Every tooth takes a tiny bite of wood.",
+    "labels": [
+     {
+      "name": "Teeth",
+      "color": "#f472b6",
+      "x": 6.4,
+      "y": 91.6
+     },
+     {
+      "name": "Blade",
+      "color": "#22d3ee",
+      "x": 61,
+      "y": 47.7
+     },
+     {
+      "name": "Bolts",
+      "color": "#c084fc",
+      "x": 76.8,
+      "y": 58.3
+     },
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 90.7,
+      "y": 54.5
+     }
+    ]
+   }
+  }
+ },
+ "school": {
+  "words": [
+   "school building",
+   "school buildings",
+   "a school",
+   "schools"
+  ],
+  "width": 847,
+  "height": 750,
+  "views": {
+   "whole": {
+    "file": "school-whole-d9bf6269.webp",
+    "from": "85b7f89817daf3e4",
+    "says": "A school is where children learn together.",
+    "labels": []
+   },
+   "parts": {
+    "file": "school-parts-479c2601.webp",
+    "from": "68be4f81a85d9b98",
+    "says": "The school is a big building with lots of windows. The clock tells you when to go in.",
+    "labels": [
+     {
+      "name": "Flag",
+      "color": "#fb923c",
+      "x": 63.5,
+      "y": 7.8
+     },
+     {
+      "name": "Clock",
+      "color": "#fbbf24",
+      "x": 58.5,
+      "y": 47.6
+     },
+     {
+      "name": "Tower",
+      "color": "#c084fc",
+      "x": 49.6,
+      "y": 60.9
+     },
+     {
+      "name": "Roof",
+      "color": "#60a5fa",
+      "x": 20.7,
+      "y": 52.6
+     },
+     {
+      "name": "Windows",
+      "color": "#22d3ee",
+      "x": 21.3,
+      "y": 84.5
+     },
+     {
+      "name": "Door",
+      "color": "#f472b6",
+      "x": 58.2,
+      "y": 87.9
+     }
+    ]
+   },
+   "inside": {
+    "file": "school-inside-503b4a79.webp",
+    "from": "3bcc4cb9faf36be3",
+    "says": "There are classrooms upstairs and downstairs. Each has a board and desks.",
+    "labels": [
+     {
+      "name": "Bell",
+      "color": "#fb923c",
+      "x": 54.9,
+      "y": 30.1
+     },
+     {
+      "name": "Board",
+      "color": "#c084fc",
+      "x": 14.2,
+      "y": 60.6
+     },
+     {
+      "name": "Desks",
+      "color": "#22d3ee",
+      "x": 15.5,
+      "y": 87.1
+     },
+     {
+      "name": "Stairs",
+      "color": "#f472b6",
+      "x": 53,
+      "y": 80.1
+     },
+     {
+      "name": "Floors",
+      "color": "#60a5fa",
+      "x": 11,
+      "y": 87.1
+     }
+    ]
+   }
+  }
+ },
+ "scissors": {
+  "words": [
+   "scissors"
+  ],
+  "width": 948,
+  "height": 603,
+  "views": {
+   "whole": {
+    "file": "scissors-whole-949c77bc.webp",
+    "from": "1a27ce3274b118a1",
+    "says": "Scissors cut paper when they close.",
+    "labels": []
+   },
+   "parts": {
+    "file": "scissors-parts-140c4248.webp",
+    "from": "cfc4ba9ca55e23ce",
+    "says": "Squeeze the handles, and the two blades slide past each other.",
+    "labels": [
+     {
+      "name": "Blades",
+      "color": "#22d3ee",
+      "x": 56.4,
+      "y": 28.6
+     },
+     {
+      "name": "Screw",
+      "color": "#fbbf24",
+      "x": 53.4,
+      "y": 36.1
+     },
+     {
+      "name": "Handles",
+      "color": "#f472b6",
+      "x": 51.2,
+      "y": 62.8
+     }
+    ]
+   }
+  }
+ },
  "seedling": {
   "words": [
    "seedling",
@@ -407,6 +5033,1613 @@
        "x": 98,
        "y": 50
       }
+     }
+    ]
+   }
+  }
+ },
+ "shirt": {
+  "words": [
+   "t-shirt",
+   "t-shirts",
+   "tee shirt",
+   "a shirt",
+   "shirts"
+  ],
+  "width": 745,
+  "height": 657,
+  "views": {
+   "whole": {
+    "file": "shirt-whole-3768c507.webp",
+    "from": "1d12a4241fec5617",
+    "says": "A shirt keeps your top half warm.",
+    "labels": []
+   },
+   "parts": {
+    "file": "shirt-parts-36f61bb6.webp",
+    "from": "7a282fc60f5b947d",
+    "says": "Your head goes through the collar. Your arms go through the sleeves.",
+    "labels": [
+     {
+      "name": "Collar",
+      "color": "#f472b6",
+      "x": 51.2,
+      "y": 9.3
+     },
+     {
+      "name": "Sleeves",
+      "color": "#22d3ee",
+      "x": 13.3,
+      "y": 30.1
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 50.6,
+      "y": 47.4
+     },
+     {
+      "name": "Hem",
+      "color": "#fbbf24",
+      "x": 37.3,
+      "y": 96.8
+     }
+    ]
+   }
+  }
+ },
+ "shoe": {
+  "words": [
+   "a shoe",
+   "shoes",
+   "sneaker",
+   "sneakers"
+  ],
+  "width": 717,
+  "height": 438,
+  "views": {
+   "whole": {
+    "file": "shoe-whole-093fc005.webp",
+    "from": "48ec81cdd948df88",
+    "says": "A shoe keeps your foot safe when you run.",
+    "labels": []
+   },
+   "parts": {
+    "file": "shoe-parts-165890d8.webp",
+    "from": "0c0e2ae23e95aaed",
+    "says": "Tie the laces to keep it on. The sole grips the ground.",
+    "labels": [
+     {
+      "name": "Laces",
+      "color": "#f472b6",
+      "x": 53.6,
+      "y": 16.6
+     },
+     {
+      "name": "Opening",
+      "color": "#c084fc",
+      "x": 65.2,
+      "y": 20
+     },
+     {
+      "name": "Toe cap",
+      "color": "#fb923c",
+      "x": 16.4,
+      "y": 64.5
+     },
+     {
+      "name": "Upper",
+      "color": "#60a5fa",
+      "x": 66.9,
+      "y": 49.3
+     },
+     {
+      "name": "Sole",
+      "color": "#fbbf24",
+      "x": 34.2,
+      "y": 90.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "shoe-inside-e3b639d4.webp",
+    "from": "d6dab9e9488702ca",
+    "says": "A thick soft layer squashes when your foot lands. A stiff cup keeps your heel in place.",
+    "labels": [
+     {
+      "name": "Heel cup",
+      "color": "#c084fc",
+      "x": 83.8,
+      "y": 34.6
+     },
+     {
+      "name": "Insole",
+      "color": "#22d3ee",
+      "x": 29.6,
+      "y": 68.2
+     },
+     {
+      "name": "Cushion",
+      "color": "#fbbf24",
+      "x": 28,
+      "y": 83.9
+     },
+     {
+      "name": "Laces",
+      "color": "#f472b6",
+      "x": 53.6,
+      "y": 16.6
+     }
+    ]
+   }
+  }
+ },
+ "sled": {
+  "words": [
+   "a sled",
+   "sleds",
+   "sledding"
+  ],
+  "width": 984,
+  "height": 379,
+  "views": {
+   "whole": {
+    "file": "sled-whole-05e8344e.webp",
+    "from": "3e991d8929a5224c",
+    "says": "A sled slides over the snow.",
+    "labels": []
+   },
+   "parts": {
+    "file": "sled-parts-c2751fcf.webp",
+    "from": "1e2c733dbd93995a",
+    "says": "The runners slide on the snow. Hold the rope to steer.",
+    "labels": [
+     {
+      "name": "Seat",
+      "color": "#fbbf24",
+      "x": 35.1,
+      "y": 34.7
+     },
+     {
+      "name": "Front bar",
+      "color": "#c084fc",
+      "x": 21.8,
+      "y": 25.3
+     },
+     {
+      "name": "Runners",
+      "color": "#f472b6",
+      "x": 65,
+      "y": 42.2
+     },
+     {
+      "name": "Rope",
+      "color": "#22d3ee",
+      "x": 2.8,
+      "y": 91.4
+     }
+    ]
+   }
+  }
+ },
+ "slide": {
+  "words": [
+   "playground slide",
+   "a slide",
+   "slides work"
+  ],
+  "width": 730,
+  "height": 553,
+  "views": {
+   "whole": {
+    "file": "slide-whole-b4924956.webp",
+    "from": "ac3a6e416e3daa49",
+    "says": "Climb up, sit down and slide!",
+    "labels": []
+   },
+   "parts": {
+    "file": "slide-parts-bb4faa08.webp",
+    "from": "b620f4e8ca3b9fe9",
+    "says": "Climb the steps and hold the rails. The slide is smooth, so you go fast.",
+    "labels": [
+     {
+      "name": "Steps",
+      "color": "#fbbf24",
+      "x": 10.2,
+      "y": 67.3
+     },
+     {
+      "name": "Rails",
+      "color": "#22d3ee",
+      "x": 25.3,
+      "y": 14.7
+     },
+     {
+      "name": "Slide",
+      "color": "#f472b6",
+      "x": 79.3,
+      "y": 80.4
+     },
+     {
+      "name": "Posts",
+      "color": "#c084fc",
+      "x": 29.7,
+      "y": 81.8
+     }
+    ]
+   }
+  }
+ },
+ "snowflake": {
+  "words": [
+   "snowflake",
+   "snowflakes"
+  ],
+  "width": 831,
+  "height": 959,
+  "views": {
+   "whole": {
+    "file": "snowflake-whole-a8f6b73c.webp",
+    "from": "38ed5f0bead1b65e",
+    "says": "A snowflake is a tiny crystal of ice.",
+    "labels": []
+   },
+   "parts": {
+    "file": "snowflake-parts-ea508668.webp",
+    "from": "e2099f09c1cfd483",
+    "says": "Every snowflake starts as a six-sided plate. An arm grows from each corner.",
+    "labels": [
+     {
+      "name": "Six arms",
+      "color": "#22d3ee",
+      "x": 16.2,
+      "y": 69.1
+     },
+     {
+      "name": "Middle",
+      "color": "#c084fc",
+      "x": 51.4,
+      "y": 50.8
+     }
+    ]
+   }
+  }
+ },
+ "snowman": {
+  "words": [
+   "snowman",
+   "snowmen"
+  ],
+  "width": 562,
+  "height": 668,
+  "views": {
+   "whole": {
+    "file": "snowman-whole-db81ae99.webp",
+    "from": "63ffb7665077d547",
+    "says": "Roll the snow into three big balls!",
+    "labels": []
+   },
+   "parts": {
+    "file": "snowman-parts-3c56e935.webp",
+    "from": "a33d178d127c9581",
+    "says": "The biggest ball goes at the bottom. The smallest goes on top.",
+    "labels": [
+     {
+      "name": "Hat",
+      "color": "#c084fc",
+      "x": 52.2,
+      "y": 11.3
+     },
+     {
+      "name": "Carrot nose",
+      "color": "#fb923c",
+      "x": 52.4,
+      "y": 29
+     },
+     {
+      "name": "Coal",
+      "color": "#22d3ee",
+      "x": 53,
+      "y": 58.9
+     },
+     {
+      "name": "Scarf",
+      "color": "#f472b6",
+      "x": 60,
+      "y": 39.4
+     },
+     {
+      "name": "Stick arms",
+      "color": "#fbbf24",
+      "x": 12.3,
+      "y": 39.9
+     },
+     {
+      "name": "Snowballs",
+      "color": "#60a5fa",
+      "x": 44.9,
+      "y": 77.6
+     }
+    ]
+   }
+  }
+ },
+ "soccer-ball": {
+  "words": [
+   "soccer ball",
+   "soccer balls",
+   "football is made"
+  ],
+  "width": 924,
+  "height": 926,
+  "views": {
+   "whole": {
+    "file": "soccer-ball-whole-0065de72.webp",
+    "from": "0ff6d2e5298e32a3",
+    "says": "A soccer ball is round and bouncy.",
+    "labels": []
+   },
+   "parts": {
+    "file": "soccer-ball-parts-47d67c3f.webp",
+    "from": "c14330e20d566016",
+    "says": "It is made of flat pieces sewn together: some have five sides and some have six.",
+    "labels": [
+     {
+      "name": "Five sides",
+      "color": "#c084fc",
+      "x": 46.7,
+      "y": 51.6
+     },
+     {
+      "name": "Six sides",
+      "color": "#22d3ee",
+      "x": 75,
+      "y": 39.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "soccer-ball-inside-bdb3f2a9.webp",
+    "from": "02fc325414c63716",
+    "says": "A rubber bag full of air pushes out on every side. That makes the ball round and bouncy.",
+    "labels": [
+     {
+      "name": "Air bag",
+      "color": "#22d3ee",
+      "x": 50.5,
+      "y": 50.8
+     },
+     {
+      "name": "Valve",
+      "color": "#f472b6",
+      "x": 51.2,
+      "y": 8.1
+     }
+    ]
+   }
+  }
+ },
+ "sock": {
+  "words": [
+   "a sock",
+   "socks"
+  ],
+  "width": 813,
+  "height": 761,
+  "views": {
+   "whole": {
+    "file": "sock-whole-b496f679.webp",
+    "from": "3a515a1911755fdf",
+    "says": "A sock keeps your foot warm in your shoe.",
+    "labels": []
+   },
+   "parts": {
+    "file": "sock-parts-9512aebf.webp",
+    "from": "03aec0dfa47c0bbf",
+    "says": "The cuff is stretchy, so the sock stays up. The heel bends to fit your foot.",
+    "labels": [
+     {
+      "name": "Cuff",
+      "color": "#c084fc",
+      "x": 82.1,
+      "y": 17.7
+     },
+     {
+      "name": "Heel",
+      "color": "#f472b6",
+      "x": 73.3,
+      "y": 75.5
+     },
+     {
+      "name": "Toe",
+      "color": "#22d3ee",
+      "x": 12.1,
+      "y": 86.4
+     },
+     {
+      "name": "Foot and leg",
+      "color": "#fbbf24",
+      "x": 77.3,
+      "y": 48.8
+     }
+    ]
+   }
+  }
+ },
+ "stop-sign": {
+  "words": [
+   "stop sign",
+   "stop signs",
+   "traffic sign",
+   "road sign"
+  ],
+  "width": 387,
+  "height": 791,
+  "views": {
+   "whole": {
+    "file": "stop-sign-whole-06665fdb.webp",
+    "from": "c95917b74e088e74",
+    "says": "A stop sign tells drivers to stop.",
+    "labels": []
+   },
+   "parts": {
+    "file": "stop-sign-parts-0259bcb4.webp",
+    "from": "4df136fde7241e7e",
+    "says": "The sign has eight sides, so drivers know it from far away.",
+    "labels": [
+     {
+      "name": "Sign",
+      "color": "#60a5fa",
+      "x": 50,
+      "y": 25.4
+     },
+     {
+      "name": "Post",
+      "color": "#fbbf24",
+      "x": 49.6,
+      "y": 71.9
+     }
+    ]
+   }
+  }
+ },
+ "sun": {
+  "words": [
+   "the sun",
+   "our sun",
+   "sunshine",
+   "sunlight"
+  ],
+  "width": 842,
+  "height": 734,
+  "views": {
+   "whole": {
+    "file": "sun-whole-0eb2912c.webp",
+    "from": "12e4968df697090a",
+    "says": "The Sun is a star. It gives us light and heat.",
+    "labels": []
+   },
+   "parts": {
+    "file": "sun-parts-7cd82857.webp",
+    "from": "ffc5feba09693afb",
+    "says": "The Sun is a huge ball of hot gas. Its light shines out every way.",
+    "labels": [
+     {
+      "name": "Hot ball",
+      "color": "#fb923c",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 33.1,
+      "y": 83.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "sun-inside-b736eecb.webp",
+    "from": "64f84570cd0981ec",
+    "says": "The Sun makes its heat and light in the core. Slowly the light works its way out, and then it flies to us.",
+    "labels": [
+     {
+      "name": "Core",
+      "color": "#f472b6",
+      "x": 50,
+      "y": 50
+     },
+     {
+      "name": "Glowing layer",
+      "color": "#fbbf24",
+      "x": 59.6,
+      "y": 38.9
+     },
+     {
+      "name": "Bubbling layer",
+      "color": "#fb923c",
+      "x": 30.7,
+      "y": 64.7
+     }
+    ]
+   }
+  }
+ },
+ "sunglasses": {
+  "words": [
+   "sunglasses"
+  ],
+  "width": 851,
+  "height": 407,
+  "views": {
+   "whole": {
+    "file": "sunglasses-whole-3aa384cf.webp",
+    "from": "dd7fc04f3f01b123",
+    "says": "Sunglasses keep bright sun out of your eyes.",
+    "labels": []
+   },
+   "parts": {
+    "file": "sunglasses-parts-96557d66.webp",
+    "from": "5391158b4523f381",
+    "says": "Dark lenses let less light through.",
+    "labels": [
+     {
+      "name": "Dark lenses",
+      "color": "#22d3ee",
+      "x": 30,
+      "y": 63.6
+     },
+     {
+      "name": "Bridge",
+      "color": "#f472b6",
+      "x": 49.8,
+      "y": 50
+     },
+     {
+      "name": "Frame",
+      "color": "#c084fc",
+      "x": 10.1,
+      "y": 48.8
+     },
+     {
+      "name": "Arms",
+      "color": "#fbbf24",
+      "x": 4.6,
+      "y": 31.4
+     }
+    ]
+   }
+  }
+ },
+ "teapot": {
+  "words": [
+   "teapot",
+   "teapots"
+  ],
+  "width": 883,
+  "height": 559,
+  "views": {
+   "whole": {
+    "file": "teapot-whole-df62a892.webp",
+    "from": "47b7c57f38ae06fc",
+    "says": "A teapot keeps tea hot and pours it.",
+    "labels": []
+   },
+   "parts": {
+    "file": "teapot-parts-3382dfe5.webp",
+    "from": "b0ebf454a2f129c7",
+    "says": "Lift the lid to fill it. Hold the handle and tip it to pour.",
+    "labels": [
+     {
+      "name": "Lid",
+      "color": "#f472b6",
+      "x": 53.5,
+      "y": 23.2
+     },
+     {
+      "name": "Spout",
+      "color": "#22d3ee",
+      "x": 17.8,
+      "y": 58.4
+     },
+     {
+      "name": "Handle",
+      "color": "#fb923c",
+      "x": 90.8,
+      "y": 31.8
+     },
+     {
+      "name": "Pot",
+      "color": "#60a5fa",
+      "x": 53.8,
+      "y": 65.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "teapot-inside-8f1f8165.webp",
+    "from": "a0f0c3190b377c35",
+    "says": "The tea is just as high in the spout as in the pot. Tip the pot, and tea runs out of the spout.",
+    "labels": [
+     {
+      "name": "Tea",
+      "color": "#fbbf24",
+      "x": 54.6,
+      "y": 64.5
+     },
+     {
+      "name": "Leaves",
+      "color": "#c084fc",
+      "x": 66.5,
+      "y": 86.8
+     }
+    ]
+   }
+  }
+ },
+ "teddy-bear": {
+  "words": [
+   "teddy bear",
+   "teddy bears",
+   "teddy",
+   "stuffed animal",
+   "stuffed toy"
+  ],
+  "width": 569,
+  "height": 688,
+  "views": {
+   "whole": {
+    "file": "teddy-bear-whole-582e6ab2.webp",
+    "from": "d8b59ca49840ba96",
+    "says": "A teddy bear is a soft toy to hug.",
+    "labels": []
+   },
+   "parts": {
+    "file": "teddy-bear-parts-eedd42a1.webp",
+    "from": "78ba391c129e1496",
+    "says": "A teddy has a head, arms, legs and a round tummy.",
+    "labels": [
+     {
+      "name": "Ears",
+      "color": "#f472b6",
+      "x": 18.2,
+      "y": 7.9
+     },
+     {
+      "name": "Head",
+      "color": "#60a5fa",
+      "x": 47.5,
+      "y": 24.6
+     },
+     {
+      "name": "Bow",
+      "color": "#22d3ee",
+      "x": 38.7,
+      "y": 48.1
+     },
+     {
+      "name": "Arms",
+      "color": "#c084fc",
+      "x": 14.1,
+      "y": 56.1
+     },
+     {
+      "name": "Tummy",
+      "color": "#fbbf24",
+      "x": 45.9,
+      "y": 64.4
+     },
+     {
+      "name": "Legs",
+      "color": "#fb923c",
+      "x": 20.1,
+      "y": 84.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "teddy-bear-inside-194c4208.webp",
+    "from": "0e470fd565fa062b",
+    "says": "Fluffy filling makes teddy soft. Round joints let the arms and legs turn. A squeaker squeaks when you press.",
+    "labels": [
+     {
+      "name": "Filling",
+      "color": "#22d3ee",
+      "x": 45.2,
+      "y": 24.7
+     },
+     {
+      "name": "Joints",
+      "color": "#fb923c",
+      "x": 67.6,
+      "y": 77.3
+     },
+     {
+      "name": "Squeaker",
+      "color": "#f472b6",
+      "x": 49.7,
+      "y": 66.7
+     }
+    ]
+   }
+  }
+ },
+ "tent": {
+  "words": [
+   "a tent",
+   "tents",
+   "pitch a tent",
+   "camping"
+  ],
+  "width": 1050,
+  "height": 643,
+  "views": {
+   "whole": {
+    "file": "tent-whole-3b54cf1b.webp",
+    "from": "7b581cb9bc1c61ce",
+    "says": "A tent is a cloth house you can carry.",
+    "labels": []
+   },
+   "parts": {
+    "file": "tent-parts-b3cfb9c0.webp",
+    "from": "ac0d261bdf1a4bd7",
+    "says": "Poles hold the cloth up. Ropes and pegs pull it tight.",
+    "labels": [
+     {
+      "name": "Pole",
+      "color": "#60a5fa",
+      "x": 68.7,
+      "y": 58.5
+     },
+     {
+      "name": "Ropes",
+      "color": "#22d3ee",
+      "x": 21.3,
+      "y": 96.1
+     },
+     {
+      "name": "Door flaps",
+      "color": "#f472b6",
+      "x": 53.8,
+      "y": 73
+     },
+     {
+      "name": "Cloth",
+      "color": "#fb923c",
+      "x": 42.4,
+      "y": 40.4
+     },
+     {
+      "name": "Floor",
+      "color": "#c084fc",
+      "x": 62.1,
+      "y": 75.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "tent-inside-f1fd7b4f.webp",
+    "from": "de34e8fab9294785",
+    "says": "Two poles stand up and one lies along the top. The cloth hangs over them, and you sleep below.",
+    "labels": [
+     {
+      "name": "Poles",
+      "color": "#60a5fa",
+      "x": 69,
+      "y": 16.8
+     },
+     {
+      "name": "Lantern",
+      "color": "#fbbf24",
+      "x": 54.1,
+      "y": 26.9
+     },
+     {
+      "name": "Sleeping bag",
+      "color": "#c084fc",
+      "x": 63.8,
+      "y": 62.8
+     }
+    ]
+   }
+  }
+ },
+ "tie": {
+  "words": [
+   "necktie",
+   "neckties",
+   "tie a tie",
+   "a tie"
+  ],
+  "width": 301,
+  "height": 691,
+  "views": {
+   "whole": {
+    "file": "tie-whole-e46899f8.webp",
+    "from": "3b9e72728f947790",
+    "says": "A tie goes round your neck, under the collar.",
+    "labels": []
+   },
+   "parts": {
+    "file": "tie-parts-bfa80c13.webp",
+    "from": "12f472eb1203fd70",
+    "says": "The wide end goes over and through. Then the knot slides up.",
+    "labels": [
+     {
+      "name": "Collar",
+      "color": "#22d3ee",
+      "x": 25.9,
+      "y": 10.4
+     },
+     {
+      "name": "Knot",
+      "color": "#f472b6",
+      "x": 53.7,
+      "y": 21.5
+     },
+     {
+      "name": "Wide end",
+      "color": "#60a5fa",
+      "x": 52.1,
+      "y": 84.6
+     },
+     {
+      "name": "Thin end",
+      "color": "#fbbf24",
+      "x": 74.6,
+      "y": 78.9
+     }
+    ]
+   }
+  }
+ },
+ "toolbox": {
+  "words": [
+   "toolbox",
+   "tool box",
+   "toolboxes",
+   "hand tools"
+  ],
+  "width": 766,
+  "height": 541,
+  "views": {
+   "whole": {
+    "file": "toolbox-whole-fa14be31.webp",
+    "from": "7d9d8dac0b97a2dd",
+    "says": "A toolbox keeps tools together.",
+    "labels": []
+   },
+   "parts": {
+    "file": "toolbox-parts-e852b377.webp",
+    "from": "095d4364e498c965",
+    "says": "Every tool does one job. Pick the one you need.",
+    "labels": [
+     {
+      "name": "Hammer",
+      "color": "#fb923c",
+      "x": 22.8,
+      "y": 30.9
+     },
+     {
+      "name": "Wrench",
+      "color": "#60a5fa",
+      "x": 42.4,
+      "y": 37.7
+     },
+     {
+      "name": "Screwdriver",
+      "color": "#fbbf24",
+      "x": 59.8,
+      "y": 30.5
+     },
+     {
+      "name": "Saw",
+      "color": "#22d3ee",
+      "x": 69.2,
+      "y": 40.1
+     },
+     {
+      "name": "Handle",
+      "color": "#f472b6",
+      "x": 7.3,
+      "y": 19.5
+     },
+     {
+      "name": "Box",
+      "color": "#c084fc",
+      "x": 19.2,
+      "y": 72.8
+     }
+    ]
+   }
+  }
+ },
+ "toothbrush": {
+  "words": [
+   "toothbrush",
+   "toothbrushes",
+   "brushing teeth",
+   "brush your teeth"
+  ],
+  "width": 1050,
+  "height": 347,
+  "views": {
+   "whole": {
+    "file": "toothbrush-whole-e7fe5fff.webp",
+    "from": "ea08e03e9b13996e",
+    "says": "A toothbrush keeps your teeth clean.",
+    "labels": []
+   },
+   "parts": {
+    "file": "toothbrush-parts-bfb87af1.webp",
+    "from": "6354e8be24320b40",
+    "says": "Put paste on the bristles. Hold the handle and brush.",
+    "labels": [
+     {
+      "name": "Toothpaste",
+      "color": "#f472b6",
+      "x": 6.8,
+      "y": 46.5
+     },
+     {
+      "name": "Bristles",
+      "color": "#22d3ee",
+      "x": 15.3,
+      "y": 66.6
+     },
+     {
+      "name": "Head",
+      "color": "#c084fc",
+      "x": 9.4,
+      "y": 92.1
+     },
+     {
+      "name": "Handle",
+      "color": "#60a5fa",
+      "x": 70.1,
+      "y": 49.8
+     }
+    ]
+   }
+  }
+ },
+ "top": {
+  "words": [
+   "spinning top",
+   "spinning tops",
+   "toy top"
+  ],
+  "width": 465,
+  "height": 468,
+  "views": {
+   "whole": {
+    "file": "top-whole-0a49f326.webp",
+    "from": "287db1b925bf35b1",
+    "says": "A top stands up only while it spins.",
+    "labels": []
+   },
+   "parts": {
+    "file": "top-parts-8678348d.webp",
+    "from": "712459784297bf45",
+    "says": "Twist the handle and let go. It spins on its point.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#fb923c",
+      "x": 45,
+      "y": 9
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 50.6,
+      "y": 60.2
+     },
+     {
+      "name": "Point",
+      "color": "#f472b6",
+      "x": 55.4,
+      "y": 92.4
+     }
+    ]
+   }
+  }
+ },
+ "trophy": {
+  "words": [
+   "trophy",
+   "trophies"
+  ],
+  "width": 666,
+  "height": 699,
+  "views": {
+   "whole": {
+    "file": "trophy-whole-b8620346.webp",
+    "from": "f7d09697c5044479",
+    "says": "A trophy is a prize for winning.",
+    "labels": []
+   },
+   "parts": {
+    "file": "trophy-parts-aafde36b.webp",
+    "from": "a075a697686c16dd",
+    "says": "Hold it up by the handles! The name goes on the plate.",
+    "labels": [
+     {
+      "name": "Cup",
+      "color": "#fbbf24",
+      "x": 51.2,
+      "y": 27.9
+     },
+     {
+      "name": "Handles",
+      "color": "#22d3ee",
+      "x": 9.5,
+      "y": 32.1
+     },
+     {
+      "name": "Stem",
+      "color": "#f472b6",
+      "x": 50.8,
+      "y": 74.8
+     },
+     {
+      "name": "Name plate",
+      "color": "#fb923c",
+      "x": 49.4,
+      "y": 90.6
+     },
+     {
+      "name": "Base",
+      "color": "#c084fc",
+      "x": 34.2,
+      "y": 86.7
+     }
+    ]
+   }
+  }
+ },
+ "trumpet": {
+  "words": [
+   "trumpet",
+   "trumpets"
+  ],
+  "width": 1111,
+  "height": 403,
+  "views": {
+   "whole": {
+    "file": "trumpet-whole-cfaf7e62.webp",
+    "from": "6167b9929fe9970f",
+    "says": "A trumpet makes music when you blow into it.",
+    "labels": []
+   },
+   "parts": {
+    "file": "trumpet-parts-d69bbbcf.webp",
+    "from": "acc0fffb503344aa",
+    "says": "Blow in at the small end. The sound comes out of the bell.",
+    "labels": [
+     {
+      "name": "Mouthpiece",
+      "color": "#f472b6",
+      "x": 95.8,
+      "y": 17.1
+     },
+     {
+      "name": "Valves",
+      "color": "#c084fc",
+      "x": 50.5,
+      "y": 88.3
+     },
+     {
+      "name": "Pipe",
+      "color": "#60a5fa",
+      "x": 72.8,
+      "y": 29.3
+     },
+     {
+      "name": "Bell",
+      "color": "#fbbf24",
+      "x": 8.6,
+      "y": 54
+     }
+    ]
+   },
+   "inside": {
+    "file": "trumpet-inside-d547c3a8.webp",
+    "from": "cf1733bc308e9f7a",
+    "says": "Your lips shake the air in the pipe. Pushing a valve sends the air a longer way, and the note goes lower.",
+    "labels": [
+     {
+      "name": "Air",
+      "color": "#22d3ee",
+      "x": 9,
+      "y": 54.1
+     },
+     {
+      "name": "Pistons",
+      "color": "#c084fc",
+      "x": 50,
+      "y": 76.1
+     },
+     {
+      "name": "Springs",
+      "color": "#fbbf24",
+      "x": 50.7,
+      "y": 87.5
+     }
+    ]
+   }
+  }
+ },
+ "tub": {
+  "words": [
+   "bathtub",
+   "bathtubs",
+   "bath tub",
+   "a bath",
+   "bath time"
+  ],
+  "width": 836,
+  "height": 600,
+  "views": {
+   "whole": {
+    "file": "tub-whole-d85a45ea.webp",
+    "from": "859edbbcf19ab549",
+    "says": "A bathtub holds warm water to wash in.",
+    "labels": []
+   },
+   "parts": {
+    "file": "tub-parts-c4f462e1.webp",
+    "from": "4f44752a9e742e6f",
+    "says": "Water comes out of the faucet. Soap makes the bubbles.",
+    "labels": [
+     {
+      "name": "Faucet",
+      "color": "#fbbf24",
+      "x": 93.5,
+      "y": 28.6
+     },
+     {
+      "name": "Bubbles",
+      "color": "#22d3ee",
+      "x": 47.8,
+      "y": 37.5
+     },
+     {
+      "name": "Tub",
+      "color": "#60a5fa",
+      "x": 29.4,
+      "y": 69
+     },
+     {
+      "name": "Feet",
+      "color": "#fb923c",
+      "x": 24.6,
+      "y": 93
+     }
+    ]
+   },
+   "inside": {
+    "file": "tub-inside-6541bb7c.webp",
+    "from": "9df70a4e7b2b72f9",
+    "says": "One pipe brings clean water in. Pull the plug, and the used water runs out down the drain pipe.",
+    "labels": [
+     {
+      "name": "Clean water",
+      "color": "#fbbf24",
+      "x": 93.6,
+      "y": 28.9
+     },
+     {
+      "name": "Water",
+      "color": "#22d3ee",
+      "x": 39.4,
+      "y": 64
+     },
+     {
+      "name": "Plug",
+      "color": "#f472b6",
+      "x": 74.8,
+      "y": 72.1
+     },
+     {
+      "name": "Drain pipe",
+      "color": "#c084fc",
+      "x": 76.1,
+      "y": 85
+     }
+    ]
+   }
+  }
+ },
+ "umbrella": {
+  "words": [
+   "umbrella"
+  ],
+  "width": 745,
+  "height": 687,
+  "views": {
+   "whole": {
+    "file": "umbrella-whole-53f23e80.webp",
+    "from": "3ce8438c23d46eeb",
+    "says": "An umbrella keeps the rain off you.",
+    "labels": []
+   },
+   "parts": {
+    "file": "umbrella-parts-70124724.webp",
+    "from": "72a3a927ace1e0fd",
+    "says": "Hold the handle. The cloth on top sends the rain away.",
+    "labels": [
+     {
+      "name": "Cloth",
+      "color": "#60a5fa",
+      "x": 34.4,
+      "y": 15.1
+     },
+     {
+      "name": "Point",
+      "color": "#f472b6",
+      "x": 45.2,
+      "y": 11
+     },
+     {
+      "name": "Handle",
+      "color": "#fb923c",
+      "x": 63,
+      "y": 94.7
+     },
+     {
+      "name": "Shaft",
+      "color": "#22d3ee",
+      "x": 57.2,
+      "y": 76.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "umbrella-inside-e037a106.webp",
+    "from": "52285c978c0eeee0",
+    "says": "Push the runner up the shaft. The struts push the ribs out, and the ribs stretch the cloth.",
+    "labels": [
+     {
+      "name": "Ribs",
+      "color": "#c084fc",
+      "x": 50.9,
+      "y": 12.3
+     },
+     {
+      "name": "Struts",
+      "color": "#22d3ee",
+      "x": 63.5,
+      "y": 26.4
+     },
+     {
+      "name": "Runner",
+      "color": "#fbbf24",
+      "x": 48.1,
+      "y": 37.4
+     },
+     {
+      "name": "Shaft",
+      "color": "#60a5fa",
+      "x": 49.1,
+      "y": 32.2
+     }
+    ]
+   }
+  }
+ },
+ "water-drop": {
+  "words": [
+   "water droplet",
+   "drop of water",
+   "drops of water",
+   "raindrop",
+   "water molecule",
+   "water molecules"
+  ],
+  "width": 622,
+  "height": 823,
+  "views": {
+   "whole": {
+    "file": "water-drop-whole-d9971134.webp",
+    "from": "0e14a2f414a14f63",
+    "says": "A drop is a tiny bit of water.",
+    "labels": []
+   },
+   "inside": {
+    "file": "water-drop-inside-dbfa1254.webp",
+    "from": "756d07388ec78857",
+    "says": "Water is made of tiny pieces called molecules, far too small to see. Each has one oxygen and two hydrogens.",
+    "labels": [
+     {
+      "name": "Oxygen",
+      "color": "#f472b6",
+      "x": 24.5,
+      "y": 43.4
+     },
+     {
+      "name": "Hydrogen",
+      "color": "#22d3ee",
+      "x": 19.6,
+      "y": 63.6
+     }
+    ]
+   }
+  }
+ },
+ "web": {
+  "words": [
+   "spider web",
+   "spider webs",
+   "spider s web",
+   "spiderweb",
+   "spiderwebs"
+  ],
+  "width": 867,
+  "height": 917,
+  "views": {
+   "whole": {
+    "file": "web-whole-5366f585.webp",
+    "from": "5c945a83201ace34",
+    "says": "A spider makes its web from silk.",
+    "labels": []
+   },
+   "parts": {
+    "file": "web-parts-d110892f.webp",
+    "from": "2cb66586af9e8ab8",
+    "says": "The spider makes the straight lines first. Then it goes round and round with sticky silk.",
+    "labels": [
+     {
+      "name": "Straight lines",
+      "color": "#c084fc",
+      "x": 51.8,
+      "y": 49.4
+     },
+     {
+      "name": "Sticky rings",
+      "color": "#22d3ee",
+      "x": 65.3,
+      "y": 35.8
+     },
+     {
+      "name": "Dew drops",
+      "color": "#60a5fa",
+      "x": 51.8,
+      "y": 64.1
+     },
+     {
+      "name": "Twigs",
+      "color": "#fbbf24",
+      "x": 4.4,
+      "y": 95.9
+     }
+    ]
+   }
+  }
+ },
+ "wheel": {
+  "words": [
+   "wagon wheel",
+   "wagon wheels",
+   "a wheel",
+   "wheels work",
+   "parts of a wheel",
+   "wooden wheel"
+  ],
+  "width": 604,
+  "height": 654,
+  "views": {
+   "whole": {
+    "file": "wheel-whole-3c2ff592.webp",
+    "from": "8729a08ad1502e69",
+    "says": "A wheel rolls, so heavy things are easy to move.",
+    "labels": []
+   },
+   "parts": {
+    "file": "wheel-parts-83bcdb94.webp",
+    "from": "590b3d320832edf4",
+    "says": "The hub turns on the axle. The spokes join the hub to the rim.",
+    "labels": [
+     {
+      "name": "Hub",
+      "color": "#f472b6",
+      "x": 54.7,
+      "y": 50.1
+     },
+     {
+      "name": "Spokes",
+      "color": "#22d3ee",
+      "x": 48,
+      "y": 64.6
+     },
+     {
+      "name": "Rim",
+      "color": "#fbbf24",
+      "x": 65,
+      "y": 86.5
+     },
+     {
+      "name": "Iron band",
+      "color": "#c084fc",
+      "x": 4.8,
+      "y": 55.8
+     }
+    ]
+   }
+  }
+ },
+ "wrench": {
+  "words": [
+   "a wrench",
+   "wrenches",
+   "spanner"
+  ],
+  "width": 867,
+  "height": 513,
+  "views": {
+   "whole": {
+    "file": "wrench-whole-713af2c1.webp",
+    "from": "52ec9e9761a1833d",
+    "says": "A wrench turns nuts and bolts.",
+    "labels": []
+   },
+   "parts": {
+    "file": "wrench-parts-6a3eaebc.webp",
+    "from": "4816af690562ebb3",
+    "says": "Fit an end on the bolt and turn the handle.",
+    "labels": [
+     {
+      "name": "Open end",
+      "color": "#f472b6",
+      "x": 28.8,
+      "y": 66
+     },
+     {
+      "name": "Handle",
+      "color": "#60a5fa",
+      "x": 39.4,
+      "y": 56.6
+     },
+     {
+      "name": "Ring end",
+      "color": "#fbbf24",
+      "x": 92.6,
+      "y": 24.4
+     }
+    ]
+   }
+  }
+ },
+ "yo-yo": {
+  "words": [
+   "yo yo",
+   "yoyo",
+   "yo yos"
+  ],
+  "width": 367,
+  "height": 578,
+  "views": {
+   "whole": {
+    "file": "yo-yo-whole-279bedf6.webp",
+    "from": "e84c7c6e96700fca",
+    "says": "A yo-yo rolls down its string and climbs back up.",
+    "labels": []
+   },
+   "parts": {
+    "file": "yo-yo-parts-5061b98d.webp",
+    "from": "d584795c8379cabd",
+    "says": "Two round halves sit side by side. The string runs between them.",
+    "labels": [
+     {
+      "name": "String",
+      "color": "#22d3ee",
+      "x": 51.4,
+      "y": 12.3
+     },
+     {
+      "name": "Front half",
+      "color": "#60a5fa",
+      "x": 59.5,
+      "y": 67.5
+     },
+     {
+      "name": "Back half",
+      "color": "#fb923c",
+      "x": 13.1,
+      "y": 66.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "yo-yo-inside-dee39f1f.webp",
+    "from": "b7f7c1e4fe071b23",
+    "says": "The string goes round the axle in the middle. It unwinds as the yo-yo falls, and the spin winds it back up.",
+    "labels": [
+     {
+      "name": "String",
+      "color": "#22d3ee",
+      "x": 51.9,
+      "y": 55.6
+     },
+     {
+      "name": "Axle",
+      "color": "#fb923c",
+      "x": 55,
+      "y": 67.5
+     }
+    ]
+   }
+  }
+ },
+ "zip": {
+  "words": [
+   "zipper",
+   "zippers",
+   "a zip",
+   "zips"
+  ],
+  "width": 364,
+  "height": 724,
+  "views": {
+   "whole": {
+    "file": "zip-whole-0098f229.webp",
+    "from": "d4b0bb5c5e621fee",
+    "says": "A zipper joins two pieces of cloth.",
+    "labels": []
+   },
+   "parts": {
+    "file": "zip-parts-a40a068c.webp",
+    "from": "7a25306f02fdb757",
+    "says": "Pull the tab up, and the teeth lock. Pull it down, and they let go.",
+    "labels": [
+     {
+      "name": "Pull tab",
+      "color": "#f472b6",
+      "x": 53.8,
+      "y": 37.8
+     },
+     {
+      "name": "Slider",
+      "color": "#c084fc",
+      "x": 46.9,
+      "y": 16.6
+     },
+     {
+      "name": "Teeth",
+      "color": "#fbbf24",
+      "x": 52.3,
+      "y": 96
+     },
+     {
+      "name": "Cloth",
+      "color": "#60a5fa",
+      "x": 28.6,
+      "y": 27.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "zip-inside-fbcf6695.webp",
+    "from": "f8c4f4781f57caa1",
+    "says": "A wedge hides in the slider. Going up, the slider squeezes the teeth together. Going down, the wedge splits them.",
+    "labels": [
+     {
+      "name": "Wedge",
+      "color": "#f472b6",
+      "x": 52.6,
+      "y": 16.4
+     },
+     {
+      "name": "Left teeth",
+      "color": "#22d3ee",
+      "x": 47.5,
+      "y": 91.8
+     },
+     {
+      "name": "Right teeth",
+      "color": "#fb923c",
+      "x": 56,
+      "y": 93
      }
     ]
    }

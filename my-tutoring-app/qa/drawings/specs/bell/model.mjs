@@ -34,3 +34,24 @@ export function build(t) {
   return m;
 }
 export const motion = { seconds: 1.6, frames: 24, build, turn: 13, slip: 4 };
+
+export const views = {
+  topics: ['a bell', 'bells', 'the bell'],
+  whole: { says: 'A bell rings when it swings.' },
+  parts: {
+    says: 'The bell hangs from the stand. The clapper hangs inside it.',
+    shows: [
+      { name: 'Stand', hue: 'blue', of: ['stand'], tells: 'It holds the bell up high.', at: [-1.29, 0.05, -0.34] },
+      { name: 'Hook', hue: 'pink', of: ['hook'], tells: 'It lets the bell swing.', at: [0, 2.6, 0.05], put: [70, 12] },
+      { name: 'Bell', hue: 'amber', of: ['bell'], tells: 'It shakes and makes the sound.', at: [0, 1.74, 0] },
+      { name: 'Clapper', hue: 'purple', of: ['clapper'], tells: 'It hits the bell.', at: [0.01, 0.92, 0.03] },
+    ],
+  },
+  inside: {
+    says: 'When the bell swings, the clapper hits its side. The metal shakes very fast, and you hear it ring.',
+    shows: [
+      { name: 'Clapper', hue: 'purple', of: ['clapper'], tells: 'It swings and hits the metal.', at: [-0.01, 0.97, 0.02] },
+      { name: 'Hook', hue: 'pink', of: ['hook'], tells: 'It lets the bell swing.', at: [0, 2.6, 0.05] },
+    ],
+  },
+};
