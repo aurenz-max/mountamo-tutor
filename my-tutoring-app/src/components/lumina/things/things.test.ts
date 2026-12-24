@@ -35,7 +35,8 @@ describe('the drawn things', () => {
   });
 
   it('never stand for one when they show several, or for another thing', () => {
-    for (const e of ['🍊', '🪙', '🎲', '💡', '🧹', '☁️']) expect(drawnThing(e), e).toBeNull();
+    for (const e of ['🍊', '🪙', '🎲', '🧹', '☁️']) expect(drawnThing(e), e).toBeNull();
+    expect(drawnThing('💡')?.id).toBe('light-bulb');
   });
 
   it('are shown all or none, and never the same one twice', () => {

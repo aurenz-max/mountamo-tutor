@@ -1,0 +1,23 @@
+{
+ "id": "castle",
+ "words": [
+  "castle"
+ ],
+ "emoji": [
+  "🏰"
+ ],
+ "kind": "building",
+ "subject": "a gray stone castle with four towers and red flags",
+ "about": "A strong stone home where kings and queens lived.",
+ "shows": [
+  "buildings",
+  "long ago",
+  "stories",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "a king or queen lives in it",
+  "stand_in": "🏰"
+ }
+}
