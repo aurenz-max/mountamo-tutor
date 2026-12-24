@@ -254,6 +254,8 @@
 "kangaroo": {"file":"kangaroo-ae38dcb8.webp","w":400,"h":397,"from":"b0cf9fac6072e710.1","words":["kangaroo"],"emoji":["🦘"]},
 "key": {"file":"key-a12cf37c.webp","w":400,"h":265,"from":"eef258dd37258d37.1","words":["key"],"emoji":["🔑","🗝"]},
 "keyboard": {"file":"keyboard-65159c8e.webp","w":400,"h":150,"from":"e799ac6e30979de7.1","words":["keyboard","computer keyboard"],"emoji":["⌨"]},
+"king": {"file":"king-9b53c27d.webp","w":378,"h":400,"from":"8385dbf6f434ac1c.1","words":["king"],"emoji":["🤴"]},
+"king-standing": {"file":"king-standing-4950ed69.webp","w":221,"h":400,"from":"85a516dfb7531dc3.1","words":["king","standing king"],"emoji":[]},
 "kitchen-knife": {"file":"kitchen-knife-5d267c79.webp","w":400,"h":307,"from":"0726ca1aaf6e4604.1","words":["knife","kitchen knife"],"emoji":["🔪"]},
 "kite": {"file":"kite-ab571601.webp","w":193,"h":400,"from":"5690d19701277b81.1","words":["kite"],"emoji":["🪁"]},
 "knot": {"file":"knot-e5c7d662.webp","w":400,"h":251,"from":"338c34fee7c41aef.1","words":["knot","rope knot","rope"],"emoji":["🪢"]},

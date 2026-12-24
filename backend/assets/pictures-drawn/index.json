@@ -23220,6 +23220,79 @@
    "named": "Computer keyboard"
   },
   {
+   "id": "king-drawing",
+   "words": [
+    "king"
+   ],
+   "emoji": [
+    "🤴"
+   ],
+   "subject": "a king with a gold crown and a blue cloak",
+   "about": "A man who rules a country.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "story",
+    "castle",
+    "letter K"
+   ],
+   "parts": [
+    "crown",
+    "head",
+    "cloak",
+    "chain"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8385dbf6f434ac1c.webp",
+     "width": 533,
+     "height": 564
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "King"
+  },
+  {
+   "id": "king-standing-drawing",
+   "words": [
+    "king",
+    "standing king"
+   ],
+   "emoji": [],
+   "subject": "a king standing in a gold crown and a long blue cloak",
+   "about": "A man who rules a country.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "story",
+    "castle",
+    "letter K"
+   ],
+   "parts": [
+    "crown",
+    "head",
+    "cloak",
+    "boots"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "85a516dfb7531dc3.webp",
+     "width": 309,
+     "height": 560
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "King"
+  },
+  {
    "id": "kitchen-knife-drawing",
    "words": [
     "knife",
