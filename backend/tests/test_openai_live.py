@@ -13,6 +13,7 @@ from app.services import ai_types as types
 
 from app.services import ai_provider, openai_live
 from app.services.live_runtime_tools import runtime_tool
+from app.services.tutor_instructions import just_the_line
 
 
 class Socket:
@@ -820,6 +821,70 @@ def test_a_reply_that_gets_only_its_line():
         await s.send_realtime_input(text="The next message has the whole conversation again.")
         assert "response" not in ws.sent[-1]
     run(scenario)
+
+
+REFUSAL = ["I", " can\u2019t", " do", " it", " exactly", " as written, but I can help with something fun instead."]
+
+
+def test_a_reply_that_turns_the_line_down_is_never_heard_and_the_line_is_asked_for_in_other_words():
+    """Fence the Sheep opened with "I can't do it exactly as written, but I can help with something fun instead." (2026-12-24)."""
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Two sheep! One fence round them both!", "preschool"))
+        await server(created(), audio(), *(words(w) for w in REFUSAL), audio(), done(status="cancelled"))
+        assert seen(s) == [] and "response.cancel" in ws.kinds()
+        assert {"type": "conversation.item.delete", "item_id": "a1"} in ws.sent
+        asks = [e["response"]["input"][0]["content"][0]["text"] for e in ws.sent if e["type"] == "response.create"]
+        assert len(asks) == 2 and "exactly" not in asks[1] and "Two sheep! One fence round them both!" in asks[1]
+        await server(created("r2"), audio("r2", item="a2"), words("Two sheep!", "r2"), done("r2"))
+        assert [x for x in seen(s) if x != "session_resumption_update"] == ["audio", "tutor:Two sheep!", "turn_complete"]
+        assert not any("can't" in t["text"] or "\u2019t" in t["text"] for t in s.history)
+        # The next line is asked for the usual way.
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Three sheep!", "preschool"))
+        assert "Say exactly this" in ws.sent[-1]["response"]["input"][0]["content"][0]["text"]
+    run(scenario)
+
+
+def test_turned_down_twice_the_turn_ends_in_silence():
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="Hello")
+        for r in ("r1", "r2"):
+            await server(created(r), audio(r, item=r), words("I'm sorry, but I can't help with that.", r), done(r))
+        assert seen(s) == ["turn_complete"] and ws.kinds().count("response.create") == 2
+    run(scenario)
+
+
+def test_a_child_who_talks_while_a_reply_is_weighed_hears_none_of_it():
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="Hello")
+        await server(created(), audio(), words("I can't"))
+        await speak(s)
+        await server(words(" do it exactly as written"), done(status="cancelled"))
+        assert "audio" not in seen(s) and ws.kinds().count("response.create") == 2
+    run(scenario)
+
+
+@pytest.mark.parametrize("line", [
+    "I can't hear you! Say it again!", "I can't tell you, but I can help you start!", "I can't do it for you, but let's start together!",
+    "I can't find my sheep! Can you help?", "I can't do it! Can you?", "Sorry, I can't say it for you, but you can!", "I see two sheep!", "I'm so happy! You did it!",
+    "Two sheep! One fence round them both!", "I",
+])
+def test_what_pip_may_say_is_heard_whole(line):
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="Hello")
+        parts = line.split(" ")
+        await server(created(), audio(), *(words(w + " ") for w in parts), audio(), done())
+        got = seen(s)
+        assert "".join(x[6:] for x in got if x.startswith("tutor:")).split() == parts and got.count("audio") == 2
+        assert ws.kinds().count("response.create") == 1
+    run(scenario)
+
+
+@pytest.mark.parametrize("line", [
+    "I can't do it exactly as written, but I can help with something fun instead.", "I cannot say that word for word.", "Sorry, I can't do that.",
+    "I'm not able to help with that.", "I can't do that, but I can help with a game!", "As an AI, I can't draw a fence.",
+])
+def test_the_ways_a_model_turns_a_request_down(line):
+    assert openai_live.DECLINES.match(line)
 
 
 def test_the_watched_screen_is_a_note_from_the_first_update():
