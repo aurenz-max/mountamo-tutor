@@ -91,18 +91,13 @@ function Display({ params, lumina }) {
   const SLOT = k => ({ x: 270 + k * 100, y: 414 });
   const foodShape = kind => {
     if (kind === 'worm') return <g className="hcWiggle">
-      <path d="M -26 6 C -18 -14 -6 14 4 -2 S 20 -14 26 0" fill="none" stroke="#9d174d" strokeWidth="15" strokeLinecap="round" />
-      <path d="M -26 6 C -18 -14 -6 14 4 -2 S 20 -14 26 0" fill="none" stroke="#f472b6" strokeWidth="11" strokeLinecap="round" />
-      {[-16, -6, 4, 14].map(x => <path key={x} d={`M ${x} -6 v 9`} stroke="#be185d" strokeWidth="2" opacity="0.6" />)}
-      <circle cx="23" cy="-3" r="2.2" fill="#3b0764" />
+      <Drawn thing="worm" x="0" y="-4.1" textAnchor="middle" dominantBaseline="central" fontSize="52.3" lift />
     </g>;
     if (kind === 'berry') return <g>
-      {[[-9, 4], [9, 4], [0, -10], [0, 12]].map(([x, y], k) => <g key={k}><circle cx={x} cy={y} r="11" fill="#7c3aed" stroke="#a36eff" strokeWidth="2" /><circle cx={x - 3} cy={y - 4} r="3" fill="#fff" opacity="0.5" /></g>)}
-      <path d="M 0 -20 q 6 -10 14 -8 q -4 8 -14 8" fill="#22c55e" stroke="#6effa3" strokeWidth="1.5" />
+      <Drawn thing="blueberries" x="0" y="-4.4" textAnchor="middle" dominantBaseline="central" fontSize="43.1" lift />
     </g>;
     return <g>
-      <path d="M -22 8 Q -26 -10 -6 -16 Q 16 -20 24 -4 Q 28 12 6 14 Q -14 16 -22 8 Z" fill="url(#hcStone)" stroke="#334155" strokeWidth="2.5" />
-      <path d="M -10 -8 q 8 -5 16 -2" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.6" strokeLinecap="round" />
+      <Drawn thing="rock" x="0" y="-5.6" textAnchor="middle" dominantBaseline="central" fontSize="41.5" />
     </g>;
   };
   const item = (id, k) => {
@@ -116,18 +111,14 @@ function Display({ params, lumina }) {
   };
 
   const nestW = Math.max(150, chicks.length * GAP + 50);
+  const nest = <svg x={NEST_X - nestW / 2 - 12} y={NEST_Y - 46} width={nestW + 24} height="92" viewBox="0 0 260 114" preserveAspectRatio="none"><Art.Prop kind="nest" x={130} y={114} w={260} /></svg>;
   const order = foodIds.map((id, k) => k).sort((a, b) => (dnd.held === foodIds[a]) - (dnd.held === foodIds[b]));
   return (
     <Panel>
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="hcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.75" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="hcFluff" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stopColor="#fef9c3" /><stop offset="0.55" stopColor="#fde047" /><stop offset="1" stopColor="#eab308" /></radialGradient>
           <linearGradient id="hcBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#57341a" /><stop offset="0.45" stopColor="#8b5a2b" /><stop offset="1" stopColor="#4a2c14" /></linearGradient>
-          <radialGradient id="hcLeaf" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#86efac" /><stop offset="1" stopColor="#15803d" /></radialGradient>
-          <radialGradient id="hcStone" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#cbd5e1" /><stop offset="1" stopColor="#64748b" /></radialGradient>
-          <linearGradient id="hcSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#92400e" /><stop offset="1" stopColor="#5b2a0c" /></linearGradient>
-          <filter id="hcSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
         </defs>
         <style>{`.hcBob{animation:hcBob .7s ease-in-out infinite alternate}@keyframes hcBob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 .hcSnooze{animation:hcSn 2.6s ease-in-out infinite}@keyframes hcSn{0%,100%{transform:none}50%{transform:scale(1.03,.97)}}
@@ -140,54 +131,34 @@ function Display({ params, lumina }) {
 .hcWiggle{animation:hcWig .8s ease-in-out infinite alternate}@keyframes hcWig{to{transform:scaleX(.88) skewX(6deg)}}
 .hcLeaves{transform-origin:300px 0;animation:hcSway 6s ease-in-out infinite alternate}@keyframes hcSway{to{transform:rotate(1.2deg)}}
 .hcMama{animation:hcMama 3s ease-in-out infinite}@keyframes hcMama{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-3deg)}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="url(#hcSky)" />
+        <Art.Scene w={W} h={H} place="meadow" ground={378} sun={{ x: 612, y: 92 }} clouds={1} life={false} decor={false} />
         <g style={{ pointerEvents: 'none' }}>
-          {/* far hills and the morning sun */}
-          <circle cx="600" cy="84" r="70" fill="#fef08a" opacity="0.5" filter="url(#hcSoft)" />
-          <circle cx="600" cy="84" r="34" fill="#fde047" />
-          <path d="M 0 360 Q 160 300 330 340 T 680 320 V 400 H 0 Z" fill="#153423" opacity="0.7" />
-          <path d="M 0 380 Q 220 340 430 372 T 680 360 V 420 H 0 Z" fill="#153423" opacity="0.75" />
           {/* the tree: trunk, branch and leaves */}
-          <path d="M 30 460 C 50 360 40 250 70 0 H 170 C 150 240 150 360 176 460 Z" fill="url(#hcBark)" />
-          {[[60, 120], [90, 260], [70, 380], [130, 200], [120, 330]].map(([x, y], k) => <path key={k} d={`M ${x} ${y} q 12 18 4 36`} stroke="#3b2210" strokeWidth="3" fill="none" opacity="0.6" />)}
-          <ellipse cx="112" cy="170" rx="10" ry="16" fill="#2b170a" />
-          <path d={`M 150 262 C 260 238 420 246 ${W - 20} 226 L ${W - 20} 246 C 420 270 260 266 150 292 Z`} fill="url(#hcBark)" />
-          <path d="M 560 238 q 30 -30 70 -36" stroke="#57341a" strokeWidth="9" fill="none" strokeLinecap="round" />
+          <Art.Shadow x={112} y={418} w={240} h={10} />
+          <path d="M 14 424 C 50 390 46 250 70 0 H 170 C 150 240 146 380 194 424 Q 150 410 128 424 Q 100 408 74 426 Q 46 410 14 424 Z" fill="url(#hcBark)" stroke="#c98d55" strokeWidth="2" />
+          {[[74, 30], [98, 20], [124, 36], [148, 24]].map(([x, y], k) => <path key={k} d={`M ${x} ${y} C ${x - 8} 150 ${x + 8} 260 ${x - 10} 396`} stroke={k % 2 ? '#c08a58' : '#2e1908'} strokeWidth="2.5" fill="none" opacity="0.5" strokeDasharray={`${50 + k * 16} ${14 + k * 5}`} />)}
+          <ellipse cx="112" cy="170" rx="15" ry="22" fill="#7a4e28" stroke="#c98d55" strokeWidth="1.5" /><ellipse cx="113" cy="172" rx="10" ry="16" fill="#1c0e05" />
+          <path d={`M 146 256 C 260 236 420 246 ${W - 20} 228 Q ${W - 12} 236 ${W - 20} 244 C 420 270 260 266 146 296 Z`} fill="#7a4e28" /><path d={`M 146 256 C 260 236 420 246 ${W - 20} 228 Q ${W - 12} 236 ${W - 20} 244 C 420 270 260 266 146 296 Z`} fill={Art.fill.shade} /><path d="M 170 268 C 280 246 430 254 640 236 M 200 276 C 300 258 400 262 560 250" stroke="#2e1908" strokeWidth="2" fill="none" opacity="0.5" strokeDasharray="60 14" />
+          <path d="M 560 240 q 30 -30 70 -36" stroke="#7a4e28" strokeWidth="9" fill="none" strokeLinecap="round" /><path d="M 562 236 q 30 -28 66 -34" stroke="#c08a58" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           <g className="hcLeaves">
-            {[[40, 20, 70], [130, 10, 80], [240, 0, 70], [350, 10, 66], [460, -4, 72], [570, 10, 70], [660, 30, 60], [190, 60, 52], [420, 54, 48], [620, 120, 46], [300, 70, 40]].map(([x, y, r], k) =>
-              <circle key={k} cx={x} cy={y} r={r} fill="url(#hcLeaf)" opacity={0.95} />)}
-            {[[100, 70], [260, 50], [500, 60], [640, 160]].map(([x, y], k) => <path key={k} d={`M ${x} ${y} q 14 -20 28 0 q -14 18 -28 0`} fill="#bbf7d0" opacity="0.7" />)}
+            {[[120, 34, 1.4], [20, 70, 1.6], [560, 58, 1.5], [440, 48, 1.4], [330, 60, 1.5], [220, 74, 1.5], [110, 92, 1.7], [660, 92, 1.4], [276, 96, 1], [500, 84, 0.9], [640, 146, 0.95]].map(([x, y, s], k) => <Art.Bush key={k} x={x} y={y} s={s} />)}
           </g>
           {/* the mama bird on the branch */}
           <g transform="translate(214 236)"><g className="hcMama">
-            <path d="M -30 -6 L -62 -20 L -56 2 Z" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="2" />
-            <ellipse cx="0" cy="-14" rx="34" ry="24" fill="#3b82f6" stroke="#6ea5ff" strokeWidth="2.5" />
-            <ellipse cx="6" cy="-6" rx="20" ry="13" fill="#fdba74" />
-            <circle cx="24" cy="-40" r="18" fill="#3b82f6" stroke="#6ea5ff" strokeWidth="2.5" />
-            <circle cx="30" cy="-44" r="4.5" fill="#172554" /><circle cx="31.5" cy="-45.5" r="1.5" fill="#fff" />
-            <path d="M 40 -40 L 56 -36 L 40 -32 Z" fill="#f59e0b" stroke="#ffc96e" strokeWidth="1.5" />
-            <path d="M -12 -18 q 14 -14 30 0" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="2" />
-            <path d="M -6 10 v 10 M 8 10 v 10" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
+            <g transform="scale(-1 1)"><Drawn thing="bird" x="0" y="-29.7" textAnchor="middle" dominantBaseline="central" fontSize="94.0" lift /></g>
           </g></g>
           {/* the nest, back half */}
-          <ellipse cx={NEST_X} cy={NEST_Y - 8} rx={nestW / 2 - 6} ry="22" fill="#3b2210" />
+          {nest}
         </g>
         {chicks.map((_, i) => chick(i))}
         {/* the nest, front half: woven twigs over the chicks' tummies */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M ${NEST_X - nestW / 2} ${NEST_Y - 10} Q ${NEST_X} ${NEST_Y + 70} ${NEST_X + nestW / 2} ${NEST_Y - 10} Q ${NEST_X} ${NEST_Y + 16} ${NEST_X - nestW / 2} ${NEST_Y - 10} Z`} fill="#a16207" stroke="#ffc46e" strokeWidth="3" />
-          {Array.from({ length: Math.round(nestW / 14) }, (_, k) => {
-            const x = NEST_X - nestW / 2 + 10 + k * 14;
-            return <path key={k} d={`M ${x - 14} ${NEST_Y + 4 + (k % 3) * 7} q 14 ${-8 + (k % 2) * 16} 30 ${2}`} stroke={k % 2 ? '#d97706' : '#78350f'} strokeWidth="3" fill="none" strokeLinecap="round" />;
-          })}
-          <path d={`M ${NEST_X - nestW / 2 + 4} ${NEST_Y - 8} Q ${NEST_X} ${NEST_Y + 10} ${NEST_X + nestW / 2 - 4} ${NEST_Y - 8}`} stroke="#fbbf24" strokeWidth="3" fill="none" opacity="0.6" />
+          <clipPath id="hcFront"><path d={`M ${NEST_X - nestW / 2 - 30} ${NEST_Y - 18} H ${NEST_X - nestW / 2 + 8} Q ${NEST_X} ${NEST_Y + 26} ${NEST_X + nestW / 2 - 8} ${NEST_Y - 18} H ${NEST_X + nestW / 2 + 30} V ${NEST_Y + 80} H ${NEST_X - nestW / 2 - 30} Z`} /></clipPath>
+          <g clipPath="url(#hcFront)">{nest}</g>
         </g>
         {/* the ground where the food lies */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M 0 384 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
-          <ellipse cx={270 + (food.length - 1) * 50} cy="420" rx={food.length * 54 + 20} ry="30" fill="url(#hcSoil)" />
-          {Array.from({ length: 32 }, (_, k) => <path key={k} d={`M ${10 + k * 22} ${452 - (k % 3) * 3} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
+          <ellipse cx={270 + (food.length - 1) * 50} cy="420" rx={food.length * 54 + 20} ry="30" fill="#6b3d1c" stroke="#a8713f" strokeWidth="2" /><ellipse cx={270 + (food.length - 1) * 50} cy="420" rx={food.length * 54 + 20} ry="30" fill={Art.fill.soil} opacity="0.7" />
         </g>
         {order.map(k => item(foodIds[k], k))}
       </svg>
