@@ -5,7 +5,7 @@
  * a mic meter driven by the real mic level, and a labelled on/off switch.
  * Rendered by {@link CuratorCompanion}.
  */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Check } from 'lucide-react';
 import { useMicLevel } from '@/contexts/LuminaAIContext';
 import { useExhibitContext } from '../contexts/ExhibitContext';
@@ -28,6 +28,17 @@ function useVisibleSectionIds(watch: unknown): ReadonlySet<string> {
   }, [watch]);
   return ids;
 }
+
+/** The dock is 22rem wide and an activity's picture is at most 744px, centred: narrower than this, the dock would lie over it. */
+const SLIM_DOCK = '(max-width: 1499px)';
+const slimQuery = () => (typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(SLIM_DOCK) : null);
+const subscribeSlim = (changed: () => void) => {
+  const query = slimQuery();
+  query?.addEventListener('change', changed);
+  return () => query?.removeEventListener('change', changed);
+};
+/** Whether the window has no room for the dock beside the picture, so the dock is one slim column at the edge. */
+export const useSlimDock = (): boolean => useSyncExternalStore(subscribeSlim, () => slimQuery()?.matches ?? false, () => false);
 
 interface SectionTrackerProps {
   activeId: string | null;

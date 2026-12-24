@@ -19,9 +19,11 @@ export interface LuminaDrawnProps {
 const LIFT = 'brightness(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,0.5))';
 
 /** Words no emoji shows. The emoji an activity uses instead is a near miss (a person sitting on a mat), but the library has the thing itself. */
-const STAND_INS: Record<string, string> = { mat: '🧘', rug: '🧶', wig: '💇' };
+const STAND_INS: Record<string, string[]> = {
+  mat: ['🧘'], rug: ['🧶'], wig: ['💇', '👩'], jam: ['🍓', '🍯', '🫙'], lid: ['🫙'], bun: ['🍞'], mop: ['🧹'], pan: ['🍳'], cup: ['☕'], igloo: ['🧊'],
+};
 const thingFor = (set: LuminaDrawnProps['set'], emoji: string, word = '') => {
-  const own = set && STAND_INS[word.trim().toLowerCase()] === emoji ? drawnThing(`:${word.trim().toLowerCase()}`) : null;
+  const name = word.trim().toLowerCase(), own = set && STAND_INS[name]?.includes(emoji) ? drawnThing(`:${name}`) : null;
   return own ?? set?.get(emoji);
 };
 

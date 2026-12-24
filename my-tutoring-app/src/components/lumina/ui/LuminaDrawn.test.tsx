@@ -9,7 +9,7 @@ const shown = (emoji: string, word?: string, set = drawnSet([emoji])) =>
   render(<LuminaDrawn set={set} emoji={emoji} word={word} />).container;
 
 describe('a word no emoji shows', () => {
-  it.each([['mat', '🧘'], ['rug', '🧶'], ['wig', '💇']])('%s is drawn as itself, not as its stand-in %s', (word, emoji) => {
+  it.each([['mat', '🧘'], ['rug', '🧶'], ['wig', '💇'], ['jam', '🍓'], ['jam', '🍯'], ['lid', '🫙'], ['pan', '🍳']])('%s is drawn as itself, not as its stand-in %s', (word, emoji) => {
     expect(shown(emoji, word).querySelector('img')?.dataset.thing).toBe(word);
     expect(shown(emoji).querySelector('img')?.dataset.thing).not.toBe(word);
   });

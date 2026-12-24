@@ -1260,8 +1260,9 @@ const EngineeringPrimitivesTesterContent: React.FC<EngineeringPrimitivesTesterPr
                       data={{ ...(generatedData as object), instanceId: previewInstanceId }}
                       onEvaluationSubmit={handleEvaluationSubmit}
                     />
+                    {/* Unbound render only: a bound preview brings its own Pip, and a second one would stand beside it. */}
+                    <CuratorCompanion />
                   </TesterWorkspace>
-                  <CuratorCompanion />
                 </div>
               </div>
             )}
