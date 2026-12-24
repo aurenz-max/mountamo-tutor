@@ -207,6 +207,9 @@ export const generateComponentContent = async (
       return await run([]);
     }
     const config = (item.config ?? {}) as Record<string, unknown>;
+    // A ready-made canvas that carries its own skill (every play day canvas) was checked before it entered the
+    // library, and a redraw serves the same canvas again. Judging it is a paid call that can change nothing.
+    if (item.componentId === 'agent-canvas' && typeof config.canvasId === 'string' && config.ownSkill) return await run([]);
     const objective = String(config.objectiveText || config.intent || item.intent || topic || '').trim();
     if (!objective) return await run([]);
     const canonicalGrade = normalizeObjectiveGrade(config.objectiveGrade) ?? normalizeObjectiveGrade(gradeLevel);
