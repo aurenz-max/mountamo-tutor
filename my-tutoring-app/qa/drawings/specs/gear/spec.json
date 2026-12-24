@@ -1,0 +1,25 @@
+{
+ "id": "gear",
+ "words": [
+  "gear",
+  "cog",
+  "cogwheel"
+ ],
+ "emoji": [
+  "⚙️"
+ ],
+ "kind": "object",
+ "subject": "a steel gear with teeth",
+ "about": "A wheel with teeth that turns another wheel.",
+ "shows": [
+  "machines",
+  "engineering",
+  "wheels",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "machine part",
+  "clue": "it is a wheel with teeth inside a machine",
+  "stand_in": "⚙️"
+ }
+}

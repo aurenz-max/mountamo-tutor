@@ -1,0 +1,24 @@
+{
+ "id": "ticket",
+ "words": [
+  "ticket",
+  "train ticket"
+ ],
+ "emoji": [
+  "🎫"
+ ],
+ "kind": "object",
+ "subject": "a yellow ticket with a star and a stub",
+ "about": "You show it to ride or to go in.",
+ "shows": [
+  "shows",
+  "trains",
+  "trips",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you show it to ride a train or go in",
+  "stand_in": "🎫"
+ }
+}

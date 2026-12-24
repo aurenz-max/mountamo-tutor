@@ -1,0 +1,24 @@
+{
+ "id": "tornado",
+ "words": [
+  "tornado",
+  "twister"
+ ],
+ "emoji": [
+  "🌪️"
+ ],
+ "kind": "nature",
+ "subject": "a spinning gray tornado",
+ "about": "Wind that spins very fast in a tall funnel.",
+ "shows": [
+  "weather",
+  "storms",
+  "wind",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it is wind that spins in a tall funnel",
+  "stand_in": "🌪️"
+ }
+}

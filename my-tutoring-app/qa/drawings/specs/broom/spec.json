@@ -1,0 +1,23 @@
+{
+ "id": "broom",
+ "words": [
+  "broom"
+ ],
+ "emoji": [
+  "🧹"
+ ],
+ "kind": "object",
+ "subject": "a straw broom with a wooden handle",
+ "about": "Stiff straws tied to a long handle, for sweeping a floor.",
+ "shows": [
+  "cleaning",
+  "home",
+  "sweeping",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you sweep the floor with it",
+  "stand_in": "🧹"
+ }
+}

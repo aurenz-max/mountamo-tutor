@@ -1,0 +1,26 @@
+{
+ "id": "lightning",
+ "words": [
+  "lightning",
+  "lightning bolt",
+  "electricity",
+  "thunderbolt"
+ ],
+ "emoji": [
+  "⚡"
+ ],
+ "kind": "nature",
+ "subject": "a yellow bolt of lightning",
+ "about": "A bright flash of electricity in a storm.",
+ "shows": [
+  "weather",
+  "storms",
+  "electricity",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it is a bright flash in the sky before the thunder",
+  "stand_in": "⚡"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "safety-vest",
+ "words": [
+  "safety vest",
+  "vest",
+  "high visibility vest"
+ ],
+ "emoji": [
+  "🦺"
+ ],
+ "kind": "clothes",
+ "subject": "an orange safety vest with yellow stripes",
+ "about": "Bright clothes that help drivers see a worker.",
+ "shows": [
+  "clothes",
+  "safety",
+  "community helpers",
+  "letter V"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "workers wear it so that drivers can see them",
+  "stand_in": "🦺"
+ }
+}

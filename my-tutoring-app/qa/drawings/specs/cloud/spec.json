@@ -1,0 +1,23 @@
+{
+ "id": "cloud",
+ "words": [
+  "cloud"
+ ],
+ "emoji": [
+  "☁️"
+ ],
+ "kind": "nature",
+ "subject": "a white fluffy cloud",
+ "about": "Tiny drops of water floating high in the sky.",
+ "shows": [
+  "weather",
+  "sky",
+  "water",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it floats in the sky and is white and fluffy",
+  "stand_in": "☁️"
+ }
+}

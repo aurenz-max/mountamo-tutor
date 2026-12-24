@@ -1,0 +1,24 @@
+{
+ "id": "keyboard",
+ "words": [
+  "keyboard",
+  "computer keyboard"
+ ],
+ "emoji": [
+  "⌨️"
+ ],
+ "kind": "object",
+ "subject": "a computer keyboard with rows of keys",
+ "about": "You press its keys to type words.",
+ "shows": [
+  "technology",
+  "typing",
+  "letters",
+  "letter K"
+ ],
+ "lesson": {
+  "category": "technology",
+  "clue": "you press its buttons to type words",
+  "stand_in": "⌨️"
+ }
+}
