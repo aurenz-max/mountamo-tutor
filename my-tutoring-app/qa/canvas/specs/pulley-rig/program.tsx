@@ -8,6 +8,26 @@ function Display({ params, lumina }) {
   // params.load: bricks in the crate; params.strength: bricks' worth the worker can pull; params.pulleys: pulleys
   // in the tray (1-4); params.liftM: metres to lift; params.ropeM: metres of rope the worker has (0 = plenty);
   // params.pulls: Pull taps allowed (0 = any number); params.showMetres: show the lift and rope lengths.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+  // Ground cut open: dark earth with stones in it, and grass along the top.
+  const earth = (x, y, w, h, o = {}) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <rect x={x} y={y} width={w} height={h} fill={o.color || '#3c281b'} /><rect x={x} y={y} width={w} height={h} fill={Art.fill.shade} opacity="0.7" />
+      {Array.from({ length: Math.floor((w * h) / 2600) }, (_, i) => { const hash = k => { const v = Math.sin((i + 1) * k + x) * 43758.5; return v - Math.floor(v); }, px = x + 9 + hash(12.98) * (w - 20), py = y + 15 + hash(78.23) * Math.max(1, h - 22), r = 2 + hash(37.7) * 3; return <path key={i} d={`M ${px - r} ${py} l ${r * 0.7} ${-r * 0.8} h ${r * 0.8} l ${r * 0.8} ${r * 0.8} l ${-r * 0.6} ${r * 0.7} h ${-r} Z`} fill={o.stone || '#6b5a4c'} stroke={Art.line(o.stone || '#6b5a4c')} strokeOpacity="0.45" strokeWidth="0.8" />; })}
+      {o.grass === false ? null : <g><path d={`M ${x} ${y} H ${x + w} V ${y + 6} ${Array.from({ length: Math.floor(w / 9) }, (_, i) => `L ${x + w - i * 9 - 4.5} ${y + (i % 3 ? 9 : 12)} L ${x + w - i * 9 - 9} ${y + 6}`).join(' ')} L ${x} ${y + 6} Z`} fill="#22733f" /><path d={`M ${x} ${y} H ${x + w}`} stroke="#7be38f" strokeWidth="2" /></g>}
+    </g>
+  );
+
   const load = Number.isInteger(params?.load) ? params.load : 2;
   const strength = Number.isInteger(params?.strength) ? params.strength : 2;
   const count = Math.max(1, Math.min(4, Number.isInteger(params?.pulleys) ? params.pulleys : 2));
@@ -144,14 +164,14 @@ function Display({ params, lumina }) {
 
   const wheel = (key) => (
     <g key={key}>
-      <circle cx="0" cy="0" r={R} fill="#334155" stroke="#7dd3fc" strokeWidth="3" />
-      <circle cx="0" cy="0" r={R - 8} fill="none" stroke="#64748b" strokeWidth="2" />
-      <circle cx="0" cy="0" r="4" fill="#cbd5e1" />
+      <circle cx="0" cy="0" r={R} fill="#3b4a66" stroke="#9bd8ff" strokeWidth="2.6" /><circle cx="0" cy="0" r={R - 4.5} fill={Art.fill.metal} stroke="#1e293b" strokeWidth="1.6" />
+      {[0, 60, 120, 180, 240, 300].map((a) => <circle key={a} cx="0" cy={-R * 0.48} r="3.1" fill="#26324b" transform={"rotate(" + a + ")"} />)}
+      <circle cx="0" cy="0" r="5" fill="#dbe5f5" stroke="#1e293b" strokeWidth="1.6" />
     </g>
   );
 
   const bricks = (n, x, y, per, size) => Array.from({ length: n }, (_, k) => (
-    <text key={k} x={x + (k % per) * (size + 4)} y={y + Math.floor(k / per) * (size + 6)} fontSize={size} textAnchor="middle" dominantBaseline="middle">🧱</text>
+    <g key={k} transform={"translate(" + (x + (k % per) * (size + 4)) + " " + (y + Math.floor(k / per) * (size + 6)) + ") scale(" + size / 26 + ")"} style={{ pointerEvents: 'none' }}>{paint('#a5412c', <rect x="-13" y="-9" width="26" height="18" rx="2" />)}{[-7, 0, 7].map((c) => <circle key={c} cx={c} cy="0" r="2.2" fill="#5a1c10" />)}</g>
   ));
 
   const flagY = GROUND - CRATE_H - LIFT_PX;
@@ -161,14 +181,17 @@ function Display({ params, lumina }) {
     <Panel title="Crane Yard" caption="Drag a pulley onto a hook or onto the crate. Tap Pull.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}
         onPointerMove={(e) => { if (dragging) { const p = svgPoint(e.currentTarget, e); setDragging({ ...dragging, x: p.x, y: p.y }); } }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#3f3a2e" />
+        <Art.Defs />
+        {night(W, H, GROUND, 22)}
+        {earth(0, GROUND, W, H - GROUND)}
 
-        <rect x="170" y="40" width="330" height="24" rx="4" fill="#64748b" />
-        <rect x="486" y="40" width="20" height={GROUND - 40} fill="#475569" />
+        {paint('#c98a12', <rect x="486" y="40" width="20" height={GROUND - 40} />)}
+        <path d={Array.from({ length: 21 }, (_, k) => (k ? 'L ' : 'M ') + (k % 2 ? 502 : 490) + ' ' + (68 + k * 21)).join(' ')} fill="none" stroke="#5b3706" strokeWidth="2.4" />
+        {paint('#c98a12', <rect x="170" y="40" width="336" height="24" rx="3" />)}
+        <path d={Array.from({ length: 27 }, (_, k) => (k ? 'L ' : 'M ') + (176 + k * 12) + ' ' + (k % 2 ? 45 : 59)).join(' ')} fill="none" stroke="#5b3706" strokeWidth="2.4" />
         {['f0', 'f1', 'f2'].map((k) => (
           <g key={k}>
-            <line x1={SLOTS[k].x} y1="64" x2={SLOTS[k].x} y2={SLOTS[k].y - R} stroke="#94a3b8" strokeWidth="3" />
+            <line x1={SLOTS[k].x} y1="64" x2={SLOTS[k].x} y2={SLOTS[k].y - R} stroke="#cbd5e1" strokeWidth="4" />
             <circle id={'slot-' + k} cx={SLOTS[k].x} cy={SLOTS[k].y} r={R + 4} fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
           </g>
         ))}
@@ -179,7 +202,7 @@ function Display({ params, lumina }) {
         {showMetres && <text x="190" y={(GROUND + flagY) / 2} fill="#cbd5e1" fontSize="16" fontWeight="600" textAnchor="end">{liftM} m</text>}
 
         <g>
-          <rect x={CX - CRATE_W / 2} y={crateTop} width={CRATE_W} height={CRATE_H} rx="6" fill="#92400e" stroke="#78350f" strokeWidth="3" />
+          <rect x={CX - CRATE_W / 2} y={crateTop} width={CRATE_W} height={CRATE_H} rx="4" fill="#5b3212" stroke="#f0b574" strokeWidth="2.6" /><path d={[0.33, 0.66].map((f) => "M " + (CX - CRATE_W / 2 + 3) + " " + (crateTop + CRATE_H * f) + " H " + (CX + CRATE_W / 2 - 3)).join(" ")} stroke="#351a07" strokeWidth="1.8" /><rect x={CX - CRATE_W / 2 + 1.5} y={crateTop + 1.5} width={CRATE_W - 3} height={CRATE_H - 3} rx="3" fill="none" stroke="#8a4d1a" strokeWidth="4" />
           {bricks(load, load > 6 ? CX - 45 : CX - 40, crateTop + 24, load > 6 ? 4 : 3, 26)}
           {['m0', 'm1'].map((k) => (
             <g key={k}>
@@ -189,13 +212,13 @@ function Display({ params, lumina }) {
           ))}
         </g>
 
-        <polyline points={rope} fill="none" stroke="#fbbf24" strokeWidth="3.5" strokeLinejoin="round" />
+        <polyline points={rope} fill="none" stroke="#5b4310" strokeWidth="6" strokeLinejoin="round" /><polyline points={rope} fill="none" stroke="#e8c068" strokeWidth="3.8" strokeLinejoin="round" />
 
         <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#1e293b" stroke="#7dd3fc" strokeWidth="2.5" />
-        <text x={TRAY.x + TRAY.w / 2} y={TRAY.y - 12} fill="#e2e8f0" fontSize="16" fontWeight="700" textAnchor="middle">pulleys</text>
+        <text x={TRAY.x + TRAY.w / 2} y={TRAY.y - 12} fill="#e2e8f0" stroke="#0b1224" strokeWidth="6" strokeLinejoin="round" paintOrder="stroke" fontSize="16" fontWeight="700" textAnchor="middle">pulleys</text>
 
         <g transform={shake}>
-          <text x="600" y="470" fontSize="54" textAnchor="middle">🧑‍🔧</text>
+          <Drawn x="600" y={GROUND - 4} fontSize="80" textAnchor="middle">🧑‍🔧</Drawn>
         </g>
         <rect x="544" y="176" width="124" height="82" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x="606" y="202" fill="#cbd5e1" fontSize="15" fontWeight="600" textAnchor="middle">can pull</text>
@@ -205,8 +228,8 @@ function Display({ params, lumina }) {
         ))}
         {ropeM > 0 && (
           <g>
-            <circle cx="644" cy="350" r="22" fill="#334155" stroke="#94a3b8" strokeWidth="3" />
-            <circle cx="644" cy="350" r={Math.max(5, 18 * (1 - pulled / ropeM))} fill="#b45309" />
+            <circle cx="644" cy="350" r="22" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.6" /><circle cx="644" cy="350" r="18.5" fill="#1e293b" />
+            <circle cx="644" cy="350" r={Math.max(5, 18 * (1 - pulled / ropeM))} fill="#b58a35" stroke="#ffe2a0" strokeWidth="1.4" />
             <text x="644" y="392" fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="middle">{ropeM} m rope</text>
           </g>
         )}

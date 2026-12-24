@@ -551,15 +551,15 @@ function Display({ params, lumina }) {
         <rect x={cx - 20} y={y - 60 + 50 * (1 - level)} width="40" height={50 * level} rx="3" fill={fill} />
         <rect x={cx - 18} y={y - 58} width="6" height="46" rx="3" fill="#ffffff" opacity="0.4" />
         <ellipse cx={cx} cy={y - 70} rx="32" ry="5" fill="#d4d4d8" />
-        {l === 'milk' && <text x={cx} y={y - 74} textAnchor="middle" fontSize="22">🥛</text>}
+        {l === 'milk' && <Drawn x={cx} y={y - 73} textAnchor="middle" fontSize="28">🥛</Drawn>}
         <path d={`M ${cx + 32} ${y - 14} q 16 0 16 14`} fill="none" stroke="#71717a" strokeWidth="5" />
       </g>;
     }
     if (l === 'corn' || l === 'coal') return pile(cx, y, l === 'coal');
     if (l === 'logs' || l === 'pipes') return <g><ellipse cx={cx} cy={y} rx="50" ry="5" fill="url(#taShadow)" />{rods(cx, y, l === 'pipes')}</g>;
-    if (l === 'autos') return <g><text x={cx - 22} y={y - 6} textAnchor="middle" fontSize="30">🚗</text><text x={cx + 22} y={y - 6} textAnchor="middle" fontSize="30">🚙</text></g>;
+    if (l === 'autos') return <g><Drawn x={cx - 22} y={y - 4} textAnchor="middle" fontSize="38">🚗</Drawn><Drawn x={cx + 22} y={y - 4} textAnchor="middle" fontSize="38">🚗</Drawn></g>;
     if (l === 'boxes') return <g>{[[-34, -16], [-12, -16], [10, -16], [-24, -32], [-2, -32]].map(([dx, dy], k) => <g key={k}>{TA.slab(cx + dx, y + dy, 20, 16, '#d6a35c', { d: 0.6 })}</g>)}</g>;
-    if (l === 'people') return <g>{['🧑', '👧', '👴'].map((p, k) => <text key={k} x={cx - 30 + k * 30} y={y - 4} textAnchor="middle" fontSize="30">{p}</text>)}</g>;
+    if (l === 'people') return <g>{['🧑', '👧', '👴'].map((p, k) => <Drawn key={k} x={cx - 32 + k * 32} y={y - 3} textAnchor="middle" fontSize="36">{p}</Drawn>)}</g>;
     return null;
   };
 
