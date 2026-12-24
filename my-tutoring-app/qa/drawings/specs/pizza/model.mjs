@@ -21,3 +21,18 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['slice of pizza', 'pizza slice', 'make a pizza', 'make pizza', 'making pizza', 'pizza toppings', 'pizza is made'],
+  whole: { says: 'A slice of pizza is one piece of a whole pizza.' },
+  parts: {
+    says: 'Dough goes first. Then sauce, then cheese, then the toppings.',
+    shows: [
+      { name: 'Crust', hue: 'amber', of: ['crust', 'base'], tells: 'It is baked bread dough.', at: [-0.8, 0.4, -0.99] },
+      { name: 'Sauce', hue: 'pink', of: ['sauce'], tells: 'It is made from tomatoes.', at: [-0.15, -0.6, 0.42] },
+      { name: 'Cheese', hue: 'orange', of: ['cheese'], tells: 'It melts in the hot oven.', at: [-0.17, -0.39, 0.27] },
+      { name: 'Pepperoni', hue: 'purple', of: ['pepperoni'], tells: 'It is thin round slices of meat.', at: [0.01, -0.12, 0.07] },
+      { name: 'Basil', hue: 'cyan', of: ['basil'], tells: 'It is a leaf that tastes good.', at: [-0.47, 0.48, -0.48] },
+    ],
+  },
+};

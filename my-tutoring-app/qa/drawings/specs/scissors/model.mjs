@@ -18,3 +18,16 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 1.8, frames: 24, build };
+
+export const views = {
+  topics: ['scissors'],
+  whole: { says: 'Scissors cut paper when they close.' },
+  parts: {
+    says: 'Squeeze the handles, and the two blades slide past each other.',
+    shows: [
+      { name: 'Blades', hue: 'cyan', of: ['blade'], tells: 'They are sharp and cut the paper.', at: [0.16, 0.15, -0.39] },
+      { name: 'Screw', hue: 'amber', of: ['screw'], tells: 'It joins the blades and lets them turn.', at: [-0.01, 0.22, 0.01] },
+      { name: 'Handles', hue: 'pink', of: ['handle'], tells: 'They are where your fingers go.', at: [-0.17, -0.06, 0.64] },
+    ],
+  },
+};

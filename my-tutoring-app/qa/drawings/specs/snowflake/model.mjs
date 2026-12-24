@@ -17,3 +17,15 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 5, frames: 20, build };
+
+export const views = {
+  topics: ['snowflake', 'snowflakes'],
+  whole: { says: 'A snowflake is a tiny crystal of ice.' },
+  parts: {
+    says: 'Every snowflake starts as a six-sided plate. An arm grows from each corner.',
+    shows: [
+      { name: 'Six arms', hue: 'cyan', of: ['arms'], tells: 'They grow out from the corners.', at: [-1.01, -0.61, -0.14] },
+      { name: 'Middle', hue: 'purple', of: ['heart'], tells: 'It has six sides and grows first.', at: [0, 0, 0] },
+    ],
+  },
+};

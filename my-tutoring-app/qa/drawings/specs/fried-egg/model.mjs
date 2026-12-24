@@ -17,3 +17,16 @@ export function build() {
   m.part('yolk', () => turned(m, big([[0.34, 0.16], [0.35, 0.21], [0.31, 0.29], [0.23, 0.35], [0.12, 0.38], [0, 0.39]]), { over: ['white', 'inside'], mat: { color: '#f0a000', gloss: 0.85, skin: (p) => mix(deep, yolk, (p[1] - 0.15) * 6) } }));
   return m;
 }
+
+export const views = {
+  topics: ['fried egg', 'fried eggs', 'frying an egg', 'fry an egg'],
+  whole: { says: 'A fried egg cooks in a hot pan.' },
+  parts: {
+    says: 'The white was clear and runny. Heat made it turn white and firm.',
+    shows: [
+      { name: 'Yolk', hue: 'amber', of: ['yolk'], tells: 'It is the yellow middle.', at: [0, 0.25, 0.05] },
+      { name: 'Egg white', hue: 'cyan', of: ['egg white'], tells: 'It turns white when it cooks.', at: [-0.57, -0.14, 0.14] },
+      { name: 'Hot pan', hue: 'purple', of: ['pan', 'handle'], tells: 'It cooks the egg.', at: [0.75, 0.97, 0.15] },
+    ],
+  },
+};

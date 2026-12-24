@@ -1,6 +1,7 @@
 /** A crescent moon with craters. */
 import { Model, at } from '../../kit/solids.mjs';
 import { decal, linear, mesh, mix } from '../../kit/shapes.mjs';
+import { layers } from '../../kit/insides.mjs';
 
 export const view = { from: [-0.8, 0.5, 9], to: [0, 0, 0], fov: 17, size: 1000 }, ground = false;
 const pale = linear('#c9bf9a'), grey = linear('#7f7757');
@@ -25,3 +26,34 @@ export function build() {
   });
   return m;
 }
+
+/** The whole ball, with its dark side faint, cut through the middle to show its layers. The lit crescent lies over them. */
+function inside() {
+  const all = new Model(), grey2 = { color: '#b8bcc6', gloss: 0.2 }, m = build();
+  all.part('ball', () => all.ball({ at: [0, 0, -0.4], r: 1, mat: grey2 }));
+  layers(all, [0, 0, -0.35], [[0.975, grey2, 'crust'], [0.9, grey2, 'mantle'], [0.32, { color: '#ffd9a0', glow: 0.6, gloss: 0 }, 'core']]);
+  for (const s of m.solids) all.keep({ ...s, noShadow: true, id: all.solids.length, over: ['layer0', 'layer1', 'layer2', ...[s.over ?? []].flat()] });
+  return all;
+}
+
+export const views = {
+  topics: ['the moon', 'our moon', 'moon phases', 'phases of the moon'],
+  whole: { says: 'The Moon goes round the Earth and shines at night.' },
+  parts: {
+    says: 'The bright part faces the Sun. Craters are dents made by rocks from space.',
+    shows: [
+      { name: 'Craters', hue: 'purple', of: ['craters'], tells: 'They are dents made by space rocks.', at: [-0.7, -0.1, 0.29] },
+      { name: 'Bright side', hue: 'amber', of: ['moon'], tells: 'It is lit up by the Sun.', at: [-0.13, 0.68, -0.02] },
+    ],
+  },
+  inside: {
+    says: 'The Moon is always a whole ball of rock. We see only the part the Sun lights up.',
+    build: inside,
+    shows: [
+      { name: 'Bright side', hue: 'amber', of: ['moon', 'craters'], tells: 'It is lit up by the Sun.', at: [-0.61, 0.33, 0.26] },
+      { name: 'Crust', hue: 'cyan', of: ['crust'], tells: 'It is the hard outside.', at: [0.85, -0.44, -0.35] },
+      { name: 'Mantle', hue: 'blue', of: ['mantle'], tells: 'It is thick, solid rock.', at: [0.35, 0.55, -0.34] },
+      { name: 'Core', hue: 'pink', of: ['core'], tells: 'It is hot metal in the middle.', at: [0, 0, -0.34] },
+    ],
+  },
+};

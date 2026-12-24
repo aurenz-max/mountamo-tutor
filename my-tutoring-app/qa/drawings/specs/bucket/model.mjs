@@ -19,3 +19,17 @@ export function build() {
   m.part('handle', () => { const h = [...o, 'rim', 'band'], y = 1.42; for (const s of [-1, 1]) m.move(at(s * (R(y) + 0.03), y, 0).multiply(at(0, 0, 0, s * -90)), () => m.lathe({ line: [[0.1, -0.02], [0.1, 0.03], [0.05, 0.06]], n: 24, mat: steel, over: h, tag: 'ear' })); const arc = Array.from({ length: 37 }, (_, i) => { const a = (i / 36) * Math.PI, k = Math.sin(a) * 1.25; return [Math.cos(a) * (R(y) + 0.07), y + k * Math.sin(rad(66)) , -k * Math.cos(rad(66))]; }); m.hose({ pts: arc, r: 0.03, mat: steel, over: [...h, 'ear'], tag: 'wire' }); tube(m, arc.slice(14, 23), 0.075, paint('#d8dde4', 0.3), { n: 18, over: 'wire' }); });
   return m;
 }
+
+export const views = {
+  topics: ['bucket', 'buckets', 'pail', 'pails'],
+  whole: { says: 'A bucket carries water.' },
+  parts: {
+    says: 'Lift the bucket by its handle. The sides keep the water in.',
+    shows: [
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is for lifting.', at: [-0.32, 2.5, -0.49] },
+      { name: 'Rim', hue: 'pink', of: ['rim'], tells: 'It is the strong top edge.', at: [0.1, 1.33, 0.12] },
+      { name: 'Water', hue: 'cyan', of: ['water'], tells: 'It stays in because there are no holes.', at: [0.07, 1.44, -0.03] },
+      { name: 'Bucket', hue: 'blue', of: ['bucket', 'bands', 'body'], tells: 'It is wide at the top for pouring.', at: [0, 0.52, 0.12] },
+    ],
+  },
+};

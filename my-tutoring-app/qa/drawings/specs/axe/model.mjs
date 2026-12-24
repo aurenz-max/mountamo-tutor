@@ -17,3 +17,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['an axe', 'axes chop', 'axe'],
+  whole: { says: 'An axe chops wood. Only grown-ups use it.' },
+  parts: {
+    says: 'The thin edge goes into the wood. The thick part pushes the wood apart.',
+    shows: [
+      { name: 'Blade', hue: 'pink', of: [(s) => s.tag === 'edge'], tells: 'It is thin and very sharp.', at: [-0.28, 1.44, -0.02] },
+      { name: 'Head', hue: 'blue', of: ['head'], tells: 'It is heavy, so it hits hard.', at: [0.2, 1.27, -0.13] },
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is long, so you can swing.', at: [-0.12, -0.33, 0.01] },
+    ],
+  },
+};

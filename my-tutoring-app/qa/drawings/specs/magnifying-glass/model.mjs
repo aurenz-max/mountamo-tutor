@@ -17,3 +17,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['magnifying glass', 'magnifying glasses', 'magnifier'],
+  whole: { says: 'A magnifying glass makes small things look big.' },
+  parts: {
+    says: 'Hold the handle and look through the lens.',
+    shows: [
+      { name: 'Lens', hue: 'cyan', of: ['lens', 'light'], tells: 'It bends light, so things look bigger.', at: [-0.13, 0.15, 0.06] },
+      { name: 'Frame', hue: 'purple', of: ['ring'], tells: 'It holds the glass.', at: [-0.58, 1.04, -0.35] },
+      { name: 'Handle', hue: 'orange', of: ['handle'], tells: 'It is where you hold on.', at: [1.57, -1.72, 0.26] },
+    ],
+  },
+};

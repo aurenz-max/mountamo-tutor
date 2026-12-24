@@ -17,3 +17,31 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 2.4, frames: 24, build };
+
+/** The axle joins the two halves. The string is looped round it and wound up between them. */
+function inside(m) {
+  const y = 1.97;
+  m.part('pin', () => { m.rod([0, y, -0.42], [0, y, 0.42], 0.1, steel, { n: 28, bevel: 0.015 }); });
+  m.part('string', () => { for (let i = 0; i < 6; i++) { const r = 0.16 + 0.055 * i, z = i % 2 ? 0.025 : -0.025; m.hose({ pts: circle(r, 30, 0, y).map(([a, b]) => [a, b, z]).concat([[r, y, z]]), r: 0.028, mat: string }); } });
+}
+
+export const views = {
+  topics: ['yo yo', 'yoyo', 'yo yos'],
+  whole: { says: 'A yo-yo rolls down its string and climbs back up.' },
+  parts: {
+    says: 'Two round halves sit side by side. The string runs between them.',
+    shows: [
+      { name: 'String', hue: 'cyan', of: ['string'], tells: 'It winds and unwinds.', at: [0.02, 3.48, -0.02] },
+      { name: 'Front half', hue: 'blue', of: ['front'], tells: 'It is heavy and keeps spinning.', at: [-0.11, 1.94, 0.31] },
+      { name: 'Back half', hue: 'orange', of: ['back'], tells: 'It spins with the front half.', at: [-0.37, 1.94, -0.64] },
+    ],
+  },
+  inside: {
+    says: 'The string goes round the axle in the middle. It unwinds as the yo-yo falls, and the spin winds it back up.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'String', hue: 'cyan', of: ['string'], tells: 'It is wound round the axle.', at: [0.01, 2.26, 0] },
+      { name: 'Axle', hue: 'orange', of: ['pin'], tells: 'It joins the two halves.', at: [0.04, 1.92, 0.05] },
+    ],
+  },
+};
