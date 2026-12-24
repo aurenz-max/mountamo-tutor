@@ -1,0 +1,28 @@
+{
+ "id": "long-neck-dinosaur",
+ "words": [
+  "long-neck dinosaur",
+  "long neck",
+  "sauropod",
+  "brachiosaurus",
+  "brontosaurus",
+  "dinosaur"
+ ],
+ "emoji": [
+  "🦕"
+ ],
+ "kind": "animal",
+ "subject": "a green dinosaur with a very long neck",
+ "about": "A giant plant eater from long ago.",
+ "shows": [
+  "dinosaurs",
+  "long ago",
+  "big",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it lived long ago and ate leaves from the tops of trees",
+  "stand_in": "🦕"
+ }
+}

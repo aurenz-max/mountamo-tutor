@@ -1,0 +1,23 @@
+{
+ "id": "puppy",
+ "words": [
+  "puppy",
+  "baby dog",
+  "beagle",
+  "pup"
+ ],
+ "emoji": [],
+ "kind": "animal",
+ "subject": "a brown and white puppy sitting down",
+ "about": "A baby dog.",
+ "shows": [
+  "pets",
+  "babies",
+  "dogs",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is little and it will grow up to bark and guard the house"
+ }
+}
