@@ -35,13 +35,17 @@ function Display({ params, lumina }) {
   const adv = one ? size * 0.8 : 0, spots = one ? bits.map((_, i) => ({ c: (i - (bits.length - 1) / 2) * adv, w: adv, y: 0 })) : lines.flatMap((line, k) => { let x = -lineEm(line) * size / 2; return line.map(b => { const w = em(b) * size, c = x + w / 2; x += w + GAP * size; return { c, w, y: long ? (k ? 30 : -38) : 0 }; }); });
   const KNOWN = new Set('i see the my go to can we like is it in you and a'.split(' '));
   const sayBit = i => { setTap(t => ({ id: 'dot-' + i, n: t.n + 1 })); const b = bits[i].replace(/[^A-Za-z]/g, ''); lumina.say(one ? { sound: b.toLowerCase() } : KNOWN.has(b.toLowerCase()) ? b : { slow: b.toLowerCase() }); };
-  const picture = p => { const a = p.art || ['❓'], T = (e, x, y, s) => <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</text>;
-    if (a.length === 1) return T(a[0], 0, 0, 112);
-    if (p.how === 'on') return <>{T(a[1], 0, 38, 84)}{T(a[0], 0, a[1] === '🛏️' ? 2 : -14, 70)}</>;
-    if (p.how === 'in') return <>{T(a[0], 0, -26, 74)}<g style={{ pointerEvents: 'none' }}><path d="M -56 2 H 56 L 48 68 H -48 Z" fill="#c89b66" stroke="#8a5a2b" strokeWidth="4" /><path d="M -9 3 H 9 V 34 H -9 Z" fill="#ecd9b0" /><path d="M -56 2 H 56 L 48 68 H -48 Z" fill={Art.fill.shade} /></g></>;
-    if (a.length > 2 && p.how === 'to') return <>{T(a[0], -44, -34, 72)}{T(a[1], 44, -34, 72)}{T(a[2], 0, 40, 76)}</>;
-    if (a.length > 2) return <>{T(a[0], -44, 34, 68)}{T(a[1], 44, 34, 68)}{T(a[2], 0, -42, 64)}</>;
-    return <>{a.map((e, i) => <g key={i}>{T(e, (i - (a.length - 1) / 2) * (a.length > 2 ? 60 : 78), 2, a.length > 2 ? 46 : 74)}</g>)}</>; };
+  // A picture is Lumina's own drawing of the emoji. The pan emoji holds an egg, so a pan is drawn by name, empty.
+  const NAMED = { '🍳': 'pan' };
+  // How high each thing's back or top is (in font sizes, from its middle), so what is on it stands on it.
+  const BACK = { '🚌': -0.14, '🐷': -0.2, '📦': -0.2, '🎩': -0.26, '🛏️': -0.2, '🐶': -0.14, '🦊': -0.12, '🐱': -0.12, '🐔': -0.3, '🪲': -0.28 };
+  const picture = p => { const a = p.art || ['🐱'], T = (e, x, y, s) => /^\d/.test(e) ? <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} fontWeight="700" fill="#1e293b" style={{ pointerEvents: 'none' }}>{e[0]}</text> : <Drawn thing={NAMED[e]} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</Drawn>;
+    if (a.length === 1) return T(a[0], 0, 0, 128);
+    if (p.how === 'on') return <>{T(a[1], 0, 46, 96)}{T(a[0], 0, 16 + 96 * (BACK[a[1]] ?? -0.2), 66)}</>;
+    if (p.how === 'in') return <><path d="M -56 3 L -44 -14 H 44 L 56 3 Z" fill="#6b4a22" stroke="#a87f47" strokeWidth="2.5" strokeLinejoin="round" style={{ pointerEvents: 'none' }} />{T(a[0], 0, -18, 80)}<g style={{ pointerEvents: 'none' }}>{/* an open cardboard box: its front, the flaps folded out and the tape */}<path d="M -56 2 L -78 20 L -68 30 L -54 14 Z M 56 2 L 78 20 L 68 30 L 54 14 Z" fill="#d9bb84" stroke="#a87f47" strokeWidth="2" strokeLinejoin="round" /><path d="M -56 2 H 56 L 50 68 H -50 Z" fill="#c9a56a" stroke="#a87f47" strokeWidth="2.5" strokeLinejoin="round" /><path d="M -8 3 H 8 V 32 H -8 Z" fill="#ecd9b0" /><path d="M -56 2 H 56 L 50 68 H -50 Z" fill={Art.fill.shade} /></g></>;
+    if (a.length > 2 && p.how === 'to') return <>{T(a[0], -44, -38, 64)}{T(a[1], 44, -38, 64)}{T(a[2], 0, 42, 92)}</>;
+    if (a.length > 2) return <>{T(a[0], -44, 38, 64)}{T(a[1], 44, 38, 64)}{T(a[2], 0, -44, 72)}</>;
+    return <>{a.map((e, i) => <g key={i}>{T(e, (i - (a.length - 1) / 2) * (a.length > 2 ? 60 : 90), 2, a.length > 2 ? 46 : 68)}</g>)}</>; };
   const home = { x: 340, y: long ? 340 : 356 }, at = drag ? { x: drag.x, y: drag.y } : on !== null ? { x: Math.max(wide * 0.36 + 8, Math.min(W - wide * 0.36 - 8, px(on))), y: PY + 118 } : home, scale = drag ? 0.9 : on !== null ? 0.72 : 1;
   return (
     <Panel>

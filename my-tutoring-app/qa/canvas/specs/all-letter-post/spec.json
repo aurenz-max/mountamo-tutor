@@ -13,7 +13,8 @@
     "x is not posted: no common picture word starts with the x sound. The short-vowel canvases spell six, fox and box.",
     "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order.",
     "Eval heal 12-21 (PK probes): the preschool form (params.pk): drag a parcel onto a box, a tap says its name, parcels 72px, no title or caption, a posted parcel stays put (Start over undoes), as in Letter Board.",
-    "Eval heal 12-21 round 2 (blind play): pictures a child names another way swapped: igloo (drawn as a hut) to iguana, rabbit (bunny) to rainbow, jam (a strawberry) to jellyfish, van to volcano, web (faint) to worm, gum (a sweet) to guitar, gift (present, a p word) to grapes. In the preschool form a tap on a parcel also picks it, so tap then box posts it, as in the K form."
+    "Eval heal 12-21 round 2 (blind play): pictures a child names another way swapped: igloo (drawn as a hut) to iguana, rabbit (bunny) to rainbow, jam (a strawberry) to jellyfish, van to volcano, web (faint) to worm, gum (a sweet) to guitar, gift (present, a p word) to grapes. In the preschool form a tap on a parcel also picks it, so tap then box posts it, as in the K form.",
+    "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

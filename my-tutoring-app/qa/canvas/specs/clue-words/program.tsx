@@ -53,7 +53,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Clue Words" caption="Tap the words that give away what the bold word means. Then tap its meaning and the kind of clue.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         <rect x="12" y={PY - 8} width={W - 24} height={passH} rx="14" fill="#f8fafc" />
         {laid.map(p => {
           const y = PY + p.ln * LH + 8, on = lit.includes(p.i), made = isMade(p.w);
@@ -68,7 +68,7 @@ function Display({ params, lumina }) {
           const mx = 20 + k * (mw + 12), on = mean === m.id;
           return <g key={m.id} id={'m-' + m.id} onClick={() => setMean(m.id)} style={{ cursor: 'pointer' }}>
             <rect x={mx} y={MY} width={mw} height="104" rx="14" fill={on ? '#1d4ed8' : '#1e293b'} stroke={on ? '#93c5fd' : '#475569'} strokeWidth={on ? 4 : 2} />
-            <text x={mx + mw / 2} y={MY + 38} textAnchor="middle" dominantBaseline="middle" fontSize="38">{m.pic}</text>
+            {m.pic === '❓' ? <text x={mx + mw / 2} y={MY + 38} textAnchor="middle" dominantBaseline="middle" fontSize="44" fontWeight="800" fill="#f1f5f9">?</text> : <Drawn lift x={mx + mw / 2} y={MY + 34} textAnchor="middle" dominantBaseline="middle" fontSize="50">{m.pic}</Drawn>}
             <text x={mx + mw / 2} y={MY + 82} textAnchor="middle" dominantBaseline="middle" fontSize={Math.min(19, (mw - 12) / (m.text.length * 0.55))} fontWeight="700" fill="#f1f5f9">{m.text}</text>
           </g>;
         })}

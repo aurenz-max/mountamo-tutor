@@ -10,7 +10,7 @@ function Display({ params, lumina }) {
   const dnd = useDragDrop({ svgRef, zones, reach: 36, onDrop: (it, z) => { if (z) playSound('pop'); } }), at = dnd.at.spade ? Number(dnd.at.spade.slice(5)) : null;
   const ROW = ['top', 'middle', 'bottom'], COL = ['left', 'middle', 'right'], say = i => `${ROW[Math.floor(i / 3)]} row, ${COL[i % 3]}`;
   useEffect(() => { lumina.goal(at === x); lumina.scene({ theGardenHas: marks.map(([k, i]) => `${k} (${say(i)})`), theMapShows: shows, spadeIsAt: at === null ? 'not in the garden yet' : say(at) }); }, [at]);
-  const thing = (k, s) => (k === 'pond' ? <g><ellipse rx={s * 0.56} ry={s * 0.4} fill="#38bdf8" stroke="#6ed2ff" strokeWidth={s * 0.05} /><path d={`M ${-s * 0.28} ${-s * 0.06} q ${s * 0.14} ${-s * 0.1} ${s * 0.28} 0 M ${-s * 0.04} ${s * 0.14} q ${s * 0.14} ${-s * 0.1} ${s * 0.28} 0`} stroke="#e0f2fe" strokeWidth={s * 0.05} fill="none" strokeLinecap="round" /></g> : <text textAnchor="middle" dominantBaseline="central" fontSize={s}>{PIC[k]}</text>);
+  const thing = (k, s) => (k === 'pond' ? <g><ellipse rx={s * 0.56} ry={s * 0.4} fill="#38bdf8" stroke="#6ed2ff" strokeWidth={s * 0.05} /><path d={`M ${-s * 0.28} ${-s * 0.06} q ${s * 0.14} ${-s * 0.1} ${s * 0.28} 0 M ${-s * 0.04} ${s * 0.14} q ${s * 0.14} ${-s * 0.1} ${s * 0.28} 0`} stroke="#e0f2fe" strokeWidth={s * 0.05} fill="none" strokeLinecap="round" /></g> : <Drawn textAnchor="middle" dominantBaseline="central" fontSize={s}>{PIC[k]}</Drawn>);
   const p = dnd.pos('spade', at === null ? { x: 108, y: 348 } : { x: gx(at) + 8, y: gy(at) - 10 }), held = dnd.held === 'spade';
   return (
     <Panel>

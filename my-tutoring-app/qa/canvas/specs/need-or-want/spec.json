@@ -22,7 +22,8 @@
     "Trial path: the world never reacts to which things are paid, so no colour or sound before Check shows a need; only Check and Start over reveal the verdict.",
     "Eval heal 11-16: the question was 'How many of these things are needs?'. On problem 3 a K teacher would call a coat a need (it is one; you already have it), so the key 1 was disputable. The question on all five problems is now 'How many of these things do you need to buy?', which matches the coins and makes the hook decide the coat.",
     "Eval heal 11-16: problem 3 gains a second misrule, 2 (counts the coat though three coats hang on the hook), the likeliest wrong answer on the minimal pair. Items take an optional owned flag; the program computes it.",
-    "2026-12-24: redrawn in Lumina's look: library drawings, a leather purse with gold coins and a wooden coat rail. Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: redrawn in Lumina's look: library drawings, a leather purse with gold coins and a wooden coat rail. Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: the life jacket is drawn as a life jacket, not a road worker's vest. Only the drawing changed."
   ],
   "problems": [
     {

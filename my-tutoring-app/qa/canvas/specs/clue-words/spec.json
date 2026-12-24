@@ -11,7 +11,8 @@
  "polish": [
   "Made-up words, so the child cannot already know the meaning and must use the clue",
   "Tapping the made-up word reads the passage instead of lighting it, and the goal needs the lit words inside the clue and none outside, so lighting the whole passage fails",
-  "Problem 4's wrong meaning (very tired) fits the first sentence; only the clue two sentences on gives very hungry"
+  "Problem 4's wrong meaning (very tired) fits the first sentence; only the clue two sentences on gives very hungry",
+  "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
  ],
  "serves": {
   "subject": "LANGUAGE_ARTS",

@@ -1,0 +1,25 @@
+{
+ "id": "goggles",
+ "words": [
+  "goggles",
+  "safety goggles",
+  "lab goggles"
+ ],
+ "emoji": [
+  "🥽"
+ ],
+ "kind": "object",
+ "subject": "a pair of clear safety goggles with a blue strap",
+ "about": "They keep your eyes safe.",
+ "shows": [
+  "science",
+  "safety",
+  "eyes",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "science",
+  "clue": "you wear them over your eyes to keep splashes out",
+  "stand_in": "🥽"
+ }
+}

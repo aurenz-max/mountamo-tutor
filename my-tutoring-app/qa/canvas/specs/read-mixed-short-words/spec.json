@@ -10,7 +10,8 @@
  "program": "../../programs/read-the-tag.tsx",
  "polish": [
   "One new idea: the vowel changes from word to word, so the middle letter has to be read. Each vowel was read on its own first.",
-  "Every wrong picture is one letter away from the word."
+  "Every wrong picture is one letter away from the word.",
+  "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
  ],
  "problems": [
   {

@@ -59,7 +59,7 @@ function Display({ params, lumina }) {
         </g>
         {things.map((t, i) => <g key={i} transform={`translate(${X(i)} 356)`}>
           {last && last.i === i && <g key={last.k} style={{ pointerEvents: 'none' }} fill="none" stroke={t.loud ? '#f97316' : '#6366f1'}><circle r="66" strokeWidth={t.loud ? 12 : 4} className={t.loud ? 'lsBig' : 'lsSmall'} />{t.loud && <circle r="46" strokeWidth="10" className="lsBig" />}</g>}
-          <g id={'play-' + i} onClick={() => play(i)} style={{ cursor: 'pointer' }}><rect x="-66" y="-60" width="132" height="120" fill="transparent" /><Art.Shadow x={0} y={50} w={100} /><Art.Bounce play={last && last.i === i ? last.k : 0} kind="hop"><text textAnchor="middle" dominantBaseline="central" fontSize="104" style={{ pointerEvents: 'none' }}>{t.pic}</text></Art.Bounce></g>
+          <g id={'play-' + i} onClick={() => play(i)} style={{ cursor: 'pointer' }}><rect x="-66" y="-60" width="132" height="120" fill="transparent" /><Art.Shadow x={0} y={50} w={100} /><Art.Bounce play={last && last.i === i ? last.k : 0} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="104" style={{ pointerEvents: 'none' }}>{t.pic}</Drawn></Art.Bounce></g>
           <Art.Burst x={0} y={-50} kind="notes" play={last && last.i === i ? last.k : null} />
         </g>)}
         </Art.Scene>

@@ -35,7 +35,7 @@ function Display({ params, lumina }) {
     setInside(v => (near ? i : v === i ? null : v));
   };
   const hopping = who => (bounce && bounce.who === who ? { key: who + bounce.n, className: 'rbHop' } : { key: 'still', className: '' });
-  const art = (emoji, size) => <text y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{emoji}</text>;
+  const art = (emoji, size) => <Drawn y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{emoji}</Drawn>;
   const card = i => {
     const held = drag && drag.i === i, home = { x: 340 + (i - (cards.length - 1) / 2) * 186, y: 382, s: 1 }, w = WIN[gap];
     const p = held ? { x: drag.x, y: drag.y, s: 1.05 } : inside === i ? { x: w.x, y: w.y, s: w.r / 72 } : home, h = hopping('card-' + i);

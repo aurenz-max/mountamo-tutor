@@ -1,0 +1,24 @@
+{
+ "id": "lab-coat",
+ "words": [
+  "lab coat",
+  "white coat"
+ ],
+ "emoji": [
+  "🥼"
+ ],
+ "kind": "object",
+ "subject": "a white lab coat with buttons and pockets",
+ "about": "A scientist wears it to keep clean.",
+ "shows": [
+  "science",
+  "clothes",
+  "jobs",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "science",
+  "clue": "a scientist wears it over their clothes",
+  "stand_in": "🥼"
+ }
+}

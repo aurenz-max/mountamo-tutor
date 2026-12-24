@@ -1,0 +1,25 @@
+{
+ "id": "speedboat",
+ "words": [
+  "speedboat",
+  "motorboat",
+  "powerboat"
+ ],
+ "emoji": [
+  "🚤"
+ ],
+ "kind": "vehicle",
+ "subject": "a red speedboat racing over the water",
+ "about": "Its motor pushes it along fast.",
+ "shows": [
+  "boats",
+  "water",
+  "fast",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it zooms over the water and leaves waves behind it",
+  "stand_in": "🚤"
+ }
+}

@@ -19,7 +19,8 @@
     "Problem 5 follows the seed but as a placement: four animals wait on the bank and the child puts the ones that live in a pond into it (frog, duck); a rabbit and a squirrel do not.",
     "Build world look: sky and two haze hills, trees, grass top face over an earth bank, a pebbled streambed, layered sticks with cut ends, packed mud, water with a lit surface line and ripples, soft shadows under the dam, piles and lodge. A right and a wrong dam are drawn with the same care.",
     "eval 11-29 (judge MUST): the beaver is drawn in SVG sitting up, 62 tall, head clearly out of the water at two layers and under at three; the goal is that drawn height",
-    "eval 11-29 (judge MUST): the P1 dashed outline is a footprint on the streambed, not a box three layers tall that showed the answer"
+    "eval 11-29 (judge MUST): the P1 dashed outline is a footprint on the streambed, not a box three layers tall that showed the answer",
+    "2026-12-24, new look: the valley has the night sky, hills and pines of the new look; the sticks, mud, lodge and beaver have a bright line, and the animals are drawn. Only the drawing changed."
   ],
   "problems": [
     {
