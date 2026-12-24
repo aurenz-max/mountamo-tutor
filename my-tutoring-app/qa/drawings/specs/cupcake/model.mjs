@@ -25,3 +25,17 @@ export function build() {
   m.part('cherry', () => { oval(m, [0, 2.3, 0.02], [0.22, 0.2, 0.22], cherry, { n: 32, rows: 16, over: Array.from({ length: 4 }, (_, k) => `ice${k}`).concat('core', 'bits'), tag: 'cherry' }); m.hose({ pts: smooth([[0, 2.46, 0.02], [0.05, 2.66, 0.02], [0.19, 2.82, 0.02]], 10), r: 0.017, mat: paint('#5b7a22', 0.3), over: 'cherry' }); });
   return m;
 }
+
+export const views = {
+  topics: ['cupcake', 'cupcakes'],
+  whole: { says: 'A cupcake is a tiny cake just for you.' },
+  parts: {
+    says: 'The cake bakes in a paper cup. Then the icing goes round and round on top.',
+    shows: [
+      { name: 'Cherry', hue: 'pink', of: ['cherry'], tells: 'It is a sweet fruit on top.', at: [0.01, 2.31, 0.06] },
+      { name: 'Icing', hue: 'purple', of: ['icing'], tells: 'It is squeezed on in a swirl.', at: [-0.01, 1.52, 0.43] },
+      { name: 'Cake', hue: 'amber', of: ['cake'], tells: 'It puffs up in the oven.', at: [-0.82, 0.91, -0.11] },
+      { name: 'Paper cup', hue: 'cyan', of: ['cup'], tells: 'It holds the cake while it bakes.', at: [0.11, 0.21, 0.08] },
+    ],
+  },
+};

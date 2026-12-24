@@ -51,19 +51,19 @@ export const views = {
     says: 'The stem holds the leaves up to the light. A new leaf is starting in the middle.',
     build,
     shows: [
-      { name: 'Leaf', hue: 'cyan', of: [(s) => s.part === 'leaves' && ![s.tag, s.over].flat().includes('bud')], at: [-0.6, 2.04, 0.15], put: [12, 0] },
-      { name: 'New leaf', hue: 'pink', of: [(s) => s.part === 'leaves'], at: [0.14, 1.75, 0.2] },
-      { name: 'Stem', hue: 'blue', of: ['stem'], at: [0, 1.0, 0.07], put: [76, 38] },
-      { name: 'Soil', hue: 'amber', of: ['soil'], at: [0.7, 0.2, 0.8] },
+      { name: 'Leaf', hue: 'cyan', of: [(s) => s.part === 'leaves' && ![s.tag, s.over].flat().includes('bud')], at: [-0.6, 2.04, 0.15], put: [12, 0], tells: 'It soaks up the sunshine.' },
+      { name: 'New leaf', hue: 'pink', of: [(s) => s.part === 'leaves'], at: [0.14, 1.75, 0.2], tells: 'It is just starting to grow.' },
+      { name: 'Stem', hue: 'blue', of: ['stem'], at: [0, 1.0, 0.07], put: [76, 38], tells: 'It holds the leaves up high.' },
+      { name: 'Soil', hue: 'amber', of: ['soil'], at: [0.7, 0.2, 0.8], tells: 'It keeps the roots cozy and wet.' },
     ],
   },
   inside: {
     says: 'The roots drink water from the soil. Thin tubes in the stem carry the water up to the leaves.',
     build: () => { const m = build(); inside(m); return m; },
     shows: [
-      { name: 'Roots', hue: 'amber', of: ['roots'], at: [-0.5, -0.02, 0.03], put: [2, 78] },
-      { name: 'Water tubes', hue: 'cyan', of: ['tubes', (s) => s.mat.color === '#9fd066'], at: [-0.02, 0.95, 0.06], put: [20, 38] },
-      { name: 'Empty seed', hue: 'purple', of: ['coat'], at: [0.3, 0.12, 0.29], put: [98, 50] },
+      { name: 'Roots', hue: 'amber', of: ['roots'], at: [-0.5, -0.02, 0.03], put: [2, 78], tells: 'They drink water from the soil.' },
+      { name: 'Water tubes', hue: 'cyan', of: ['tubes', (s) => s.mat.color === '#9fd066'], at: [-0.02, 0.95, 0.06], put: [20, 38], tells: 'They carry water up to the leaves.' },
+      { name: 'Empty seed', hue: 'purple', of: ['coat'], at: [0.3, 0.12, 0.29], put: [98, 50], tells: 'It is where the plant began.' },
     ],
   },
 };

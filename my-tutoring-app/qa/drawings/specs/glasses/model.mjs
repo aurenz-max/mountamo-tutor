@@ -14,3 +14,19 @@ export function build() {
   m.part('frame', () => { const o = { over: ['glass', 'arm', 'shine'] }; for (const s of [-1, 1]) { tube(m, lens(s).map(p => bend(p, 0.01)), 0.075, blue, { n: 18, loop: true, ...o, tag: 'frame' }); m.box({ x: [s > 0 ? 1.4 : -1.58, s > 0 ? 1.58 : -1.4], y: [0.62, 0.84], z: [-0.3, -0.12], bevel: 0.03, mat: blue, ...o }); } tube(m, smooth([[-0.26, 0.6, 0], [0, 0.68, 0.03], [0.26, 0.6, 0]], 14), 0.075, blue, { n: 18, over: [...o.over, 'frame'] }); });
   return m;
 }
+
+const bridge = (s) => s.part === 'frame' && s.over.includes('frame');
+
+export const views = {
+  topics: ['eyeglasses', 'pair of glasses', 'glasses help', 'wear glasses'],
+  whole: { says: 'Glasses help people see clearly.' },
+  parts: {
+    says: 'The lenses go in front of your eyes. The arms hook over your ears.',
+    shows: [
+      { name: 'Lenses', hue: 'cyan', of: ['lenses'], tells: 'They bend light to help you see.', at: [-0.83, 0.36, -0.25] },
+      { name: 'Bridge', hue: 'pink', of: [bridge], tells: 'It sits on your nose.', at: [-0.21, 0.59, -0.05] },
+      { name: 'Frame', hue: 'purple', of: ['frame'], tells: 'It holds the lenses.', at: [-1.41, 0.55, -0.6] },
+      { name: 'Arms', hue: 'amber', of: ['arms'], tells: 'They hook over your ears.', at: [-1.41, 0.38, -1.84] },
+    ],
+  },
+};

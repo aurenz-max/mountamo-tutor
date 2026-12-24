@@ -401,6 +401,20 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
   };
   const smooth = (p) => { let d = `M${f1(p[0][0])} ${f1(p[0][1])}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] ?? p[i], b = p[i], c = p[i + 1], e = p[i + 2] ?? c; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(f1).join(' ')}`; } return d; };
 
+  /** The shape of a piece on the page, in hundredths of a unit. */
+  const shapeOf = (s) => {
+    const clip = new ClipperLib.Clipper(), res = new ClipperLib.Paths(), S = 100, { ptSubject } = ClipperLib.PolyType, { pftNonZero } = ClipperLib.PolyFillType, put = (pts) => { const l = pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) })); if (!ClipperLib.Clipper.Orientation(l)) l.reverse(); clip.AddPath(l, ptSubject, true); };
+    for (const f of s.faces) {
+      if (f.kind === 'cap' && f.holes.length) { // a window in a wall shows as one
+        if (!sees(f.p[0], f.n)) continue;
+        const cut = new ClipperLib.Clipper(), left = new ClipperLib.Paths(), flat = (pts) => pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) }));
+        cut.AddPath(flat(f.p), ptSubject, true); f.holes.forEach(h => cut.AddPath(flat(h), ClipperLib.PolyType.ptClip, true));
+        cut.Execute(ClipperLib.ClipType.ctDifference, left, pftNonZero, pftNonZero); clip.AddPaths(left, ptSubject, true);
+      } else if (f.kind === 'cap' || f.kind === 'side') { if (sees(f.p[0], f.n)) put(f.p); } else for (const q of f.quads) if (sees(q.p[0], q.n)) put(q.p);
+    }
+    clip.Execute(ClipperLib.ClipType.ctUnion, res, pftNonZero, pftNonZero);
+    return res;
+  };
   const halos = [];
   /** The bright line round a piece, and its share of the light round the whole thing. Small pieces get a finer line, and the smallest none. */
   const drawLine = (s, out) => {
@@ -413,21 +427,44 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
     if (s.hose) return;
     if (s.ghost && s.sphere) return;
     if (s.sphere) { const o = P(s.sphere.c), r = s.sphere.r * cam.scale(s.sphere.c), w = wide(r * 2); if (r > 3) line(`M${f1(o[0] - r)} ${f1(o[1])}a${f1(r)} ${f1(r)} 0 1 0 ${f1(r * 2)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-r * 2)} 0Z`, c, w, r > 20); return; }
-    const clip = new ClipperLib.Clipper(), res = new ClipperLib.Paths(), S = 100, { ptSubject } = ClipperLib.PolyType, { pftNonZero } = ClipperLib.PolyFillType, put = (pts) => { const l = pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) })); if (!ClipperLib.Clipper.Orientation(l)) l.reverse(); clip.AddPath(l, ptSubject, true); };
-    for (const f of s.faces) {
-      if (f.kind === 'cap' && f.holes.length) { // a window in a wall shows as one
-        if (!sees(f.p[0], f.n)) continue;
-        const cut = new ClipperLib.Clipper(), left = new ClipperLib.Paths(), flat = (pts) => pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) }));
-        cut.AddPath(flat(f.p), ptSubject, true); f.holes.forEach(h => cut.AddPath(flat(h), ClipperLib.PolyType.ptClip, true));
-        cut.Execute(ClipperLib.ClipType.ctDifference, left, pftNonZero, pftNonZero); clip.AddPaths(left, ptSubject, true);
-      } else if (f.kind === 'cap' || f.kind === 'side') { if (sees(f.p[0], f.n)) put(f.p); } else for (const q of f.quads) if (sees(q.p[0], q.n)) put(q.p);
-    }
-    clip.Execute(ClipperLib.ClipType.ctUnion, res, pftNonZero, pftNonZero);
+    const S = 100, res = shapeOf(s);
     const rings = ClipperLib.Clipper.CleanPolygons(res, S * (passing.length ? 0.5 : 0.25)).filter(r => r.length > 2 && Math.abs(ClipperLib.Clipper.Area(r)) > 12 * S * S);
     if (!rings.length) return;
     const xs = rings.flat().map(p => p.X / S), ys = rings.flat().map(p => p.Y / S), size = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
     if (s.ghost) out.push(path(rings.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join(''), GHOST.fill, ` fill-opacity="${GHOST.solid}"`));
     if (size > (passing.length ? 12 : 7)) line(rings.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join(''), c, wide(size), !s.ghost && size > (passing.length ? 90 : 45));
+  };
+
+  /**
+   * What the child sees of each named part of a view (`s.name`, set by views.mjs), as one outline: a place to touch and to light.
+   * A piece in front takes its shape away from the parts behind it.
+   */
+  const areasOf = (pieces) => {
+    const S = 100, { ctUnion, ctDifference } = ClipperLib.ClipType, { ptSubject, ptClip } = ClipperLib.PolyType, { pftNonZero } = ClipperLib.PolyFillType, seenOf = new Map(), Area = ClipperLib.Clipper.Area;
+    const mix = (how, a, b) => { const c = new ClipperLib.Clipper(), r = new ClipperLib.Paths(); c.AddPaths(a, ptSubject, true); c.AddPaths(b, ptClip, true); c.Execute(how, r, pftNonZero, pftNonZero); return r; };
+    const wide = (path, w, open) => { const o = new ClipperLib.ClipperOffset(2, 20), r = new ClipperLib.Paths(); o[open ? 'AddPath' : 'AddPaths'](path, ClipperLib.JoinType.jtRound, open ? ClipperLib.EndType.etOpenRound : ClipperLib.EndType.etClosedPolygon); o.Execute(r, w * S); return r; };
+    const flat = (pts) => pts.map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) }));
+    /** The same outline with only the points it needs to stay within `off` of where it was. */
+    const fewer = (r, off) => {
+      const keep = (a, b) => { const p = r[a], q = r[b % r.length], l = Math.hypot(q.X - p.X, q.Y - p.Y); let far = off, at = -1; for (let i = a + 1; i < b; i++) { const o = l ? Math.abs((q.X - p.X) * (p.Y - r[i].Y) - (p.X - r[i].X) * (q.Y - p.Y)) / l : Math.hypot(r[i].X - p.X, r[i].Y - p.Y); if (o > far) { far = o; at = i; } } return at < 0 ? [p] : [...keep(a, at), ...keep(at, b)]; };
+      const half = r.length >> 1;
+      return r.length < 5 ? r : [...keep(0, half), ...keep(half, r.length)];
+    };
+    for (const s of pieces) {
+      if (s.ghost || (s.mat.clear && !s.name)) continue;
+      let shape;
+      if (s.hose) shape = wide(flat(s.hose.pts.map(P)), Math.max(1, s.hose.r * cam.scale(mean(s.hose.pts))), true);
+      else if (s.sphere) { const o = P(s.sphere.c), r = s.sphere.r * cam.scale(s.sphere.c); shape = [flat(Array.from({ length: 32 }, (_, i) => [o[0] + r * Math.cos(i / 16 * Math.PI), o[1] + r * Math.sin(i / 16 * Math.PI)]))]; }
+      else shape = shapeOf(s);
+      if (!shape.length) continue;
+      for (const [name, seen] of seenOf) if (name !== s.name) seenOf.set(name, mix(ctDifference, seen, shape));
+      if (s.name) seenOf.set(s.name, mix(ctUnion, seenOf.get(s.name) ?? [], shape));
+    }
+    return [...seenOf].map(([name, seen]) => {
+      // Hairline gaps between the pieces of one part close up, and specks go.
+      const whole = wide(wide(seen, 1.2), -1.2), rings = whole.map(r => fewer(r, 0.45 * S)).filter(r => r.length > 2 && Math.abs(Area(r)) > 40 * S * S);
+      return { name, d: rings.map(r => `M${r.map(p => `${f1(p.X / S)} ${f1(p.Y / S)}`).join('L')}Z`).join('') };
+    });
   };
 
   const drawn = [], uses = new Map();
@@ -482,7 +519,7 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
   const body = drawn.map(g => `<g data-part="${g.part}"${g.cls ? ` class="${g.cls}"` : ''}>${g.out.map(o => (typeof o === 'string' ? o : o.count === 1 ? o.body : `<use href="#${o.id}"/>`)).join('')}</g>`).join('\n');
   for (const u of uses.values()) if (u.count > 1) defs.push(`<g id="${u.id}">${u.body}</g>`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg"${css ? ' id="still"' : ''} viewBox="${f1(x0 - pad)} ${f1(y0 - pad)} ${W} ${H}">${title ? `<title>${title}</title>` : ''}${css}<defs>${defs.join('')}</defs>\n${floor}\n<g stroke-width=".5" stroke-linejoin="round">${halos.length ? `<g data-part="halo">${halos.join('')}</g>` : ''}${body}</g>\n</svg>\n`;
-  return { width: W, height: H, svg };
+  return { width: W, height: H, svg, ...(inOrder.some(s => s.name) ? { areas: areasOf(inOrder) } : {}) };
 }
 
 /** Where a piece is and which way it faces, as three points that move with it. */
