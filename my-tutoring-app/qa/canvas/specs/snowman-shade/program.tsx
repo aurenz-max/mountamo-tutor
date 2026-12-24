@@ -137,8 +137,8 @@ function Display({ params, lumina }) {
           <path d={`M ${sx - 16} ${bottom - 44} q 16 8 32 0`} stroke="#dc2626" strokeWidth="5" fill="none" strokeLinecap="round" />
           <rect x={sx - 12} y={bottom - 84} width="24" height="8" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
           <rect x={sx - 8} y={bottom - 96} width="16" height="13" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
-          {melting && <text x={sx + 14} y={bottom - 30} fontSize="16">💧</text>}
-          {melting && <text x={sx - 30} y={bottom - 52} fontSize="14">💧</text>}
+          {melting && <Drawn x={sx + 14} y={bottom - 30} fontSize="22">💧</Drawn>}
+          {melting && <Drawn x={sx - 30} y={bottom - 52} fontSize="20">💧</Drawn>}
         </g>
         {/* every board square, unseen, so a play can aim at it */}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={xOf(c)} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
@@ -163,7 +163,7 @@ function Display({ params, lumina }) {
         {/* the test button, at the end of the bin, out of the sky */}
         <g id="sun" onClick={go} style={{ cursor: 'pointer' }}>
           <rect x={W - 96} y={bottom + 36} width={64} height={78} rx="12" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          <text x={W - 64} y={bottom + 72} textAnchor="middle" fontSize="28">☀️</text>
+          <Drawn x={W - 64} y={bottom + 72} textAnchor="middle" fontSize="38">☀️</Drawn>
           <text x={W - 64} y={bottom + 100} textAnchor="middle" fontSize="15" fill="#e2e8f0">Shine</text>
         </g>
         {b.held && <g style={{ pointerEvents: 'none' }} opacity="0.9">{block(b.held.kind, b.held.x - b.held.w / 2, b.held.y - b.held.h / 2, b.held.w, b.held.h)}</g>}

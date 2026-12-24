@@ -118,7 +118,7 @@ function Display({ params, lumina }) {
     <Panel title="Dress for the Day" caption="Drag clothes onto Bear, or tap one and then Bear. Drag a thing off Bear to take it off.">
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <radialGradient id="ddGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.4" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
+          
           <linearGradient id="ddShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <linearGradient id="ddWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#92400e" /><stop offset="1" stopColor="#78350f" /></linearGradient>
           <linearGradient id="ddGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f8fafc" /><stop offset="0.5" stopColor="#e2e8f0" /><stop offset="1" stopColor="#cbd5e1" /></linearGradient>
@@ -129,18 +129,13 @@ function Display({ params, lumina }) {
 .ddRays{transform-origin:590px 70px;animation:ddSpin 24s linear infinite}@keyframes ddSpin{to{transform:rotate(360deg)}}
 .ddCloud{animation:ddDrift 26s ease-in-out infinite alternate}@keyframes ddDrift{to{transform:translateX(40px)}}
 .ddBreath{animation:ddBreath 2.6s ease-out infinite}@keyframes ddBreath{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:.8}100%{transform:translate(26px,-16px) scale(1.2);opacity:0}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect width={W} height={H} rx="14" fill={skyFill} />
         <g style={{ pointerEvents: 'none' }}>
           {sky === 'sun' && <g>
-            <circle cx="590" cy="70" r="96" fill="url(#ddGlow)" />
-            <g className="ddRays">{Array.from({ length: 12 }, (_, k) => <path key={k} d="M 590 20 L 583 4 L 597 4 Z" fill="#facc15" transform={`rotate(${k * 30} 590 70)`} />)}</g>
-            <circle cx="590" cy="70" r="34" fill="#fde047" stroke="#f59e0b" strokeWidth="3" />
+            <Art.Sun x={590} y={70} r={34} />
           </g>}
-          <g className="ddCloud" fill={sky === 'sun' ? '#fff' : '#cbd5e1'} opacity="0.95">
-            <circle cx="300" cy="56" r="22" /><circle cx="330" cy="44" r="30" /><circle cx="362" cy="58" r="22" /><rect x="296" y="56" width="70" height="24" rx="12" />
-            {sky !== 'sun' && <g><circle cx="500" cy="60" r="26" /><circle cx="540" cy="46" r="34" /><circle cx="580" cy="62" r="24" /><rect x="494" y="60" width="92" height="26" rx="13" /></g>}
-          </g>
+          <g className="ddCloud"><Art.Cloud x={330} y={56} s={0.9} />{sky !== 'sun' && <Art.Cloud x={540} y={58} s={1.15} />}</g>
           {/* far hills and the yard */}
           <path d="M 240 300 Q 400 240 520 284 T 680 262 V 360 H 240 Z" fill={snowy ? '#56698a' : temp === 'cold' ? '#33463a' : '#1a4a34'} />
           <path d={`M 240 340 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 254 Z`} fill={snowy ? '#7f93b3' : temp === 'cold' ? '#28402f' : '#14532d'} />
@@ -155,8 +150,8 @@ function Display({ params, lumina }) {
           <rect x="566" y="134" width="22" height="80" rx="4" fill="#fecaca" />
           <rect x="566" y="214" width="22" height="80" rx="4" fill="#bbf7d0" />
           <rect x="566" y="294" width="22" height="70" rx="4" fill="#bfdbfe" />
-          <text x="577" y="182" textAnchor="middle" fontSize="18">☀️</text>
-          <text x="577" y="336" textAnchor="middle" fontSize="18">❄️</text>
+          <Drawn x="577" y="182" textAnchor="middle" fontSize="18">☀️</Drawn>
+          <Drawn x="577" y="336" textAnchor="middle" fontSize="18">❄️</Drawn>
           <rect x="595" y="138" width="14" height="226" rx="7" fill="url(#ddGlass)" stroke="#94a3b8" strokeWidth="2" />
           <rect x="598" y={364 - (reading / 100) * 222} width="8" height={(reading / 100) * 222 + 6} rx="4" fill="#ef4444" />
           <circle cx="602" cy="372" r="13" fill="#ef4444" stroke="#94a3b8" strokeWidth="2" />
