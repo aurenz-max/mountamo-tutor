@@ -159,6 +159,8 @@ The \`insetBrief\` is consumed by a separate per-type author. Be specific so the
 
 3. **Pick the inset type (or null) that best teaches the topic**, then author the problem statement and a concrete inset brief.
 
+4. **The statement must be solvable from what is on screen.** The student sees only the statement and the inset. No photos or picture cards are drawn, so never refer to a picture, card or scene without saying in words what it shows. For a put-in-order problem, list the items in the statement in a mixed-up order, each with a letter and its words ("A: lift the soil. B: dig into the soil. C: move the soil."), so that the right order is not A, B, C.
+
 ${contractSection}${context ? `## Additional context\n${context}\n\n` : ''}${repairSection}Plan the problem now.`;
 }
 

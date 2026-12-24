@@ -19,17 +19,17 @@ export function build(t = 0) {
   return b;
 }
 
-export const mats = { skin: { color: '#a5733a', gloss: 0.5 }, mark: { color: '#7a2c16', gloss: 0.5 }, edge: { color: '#1f1210', gloss: 0.5 }, pale: { color: '#c2ac84', gloss: 0.45 }, eye: { color: '#120b08', gloss: 0.97 }, tongue: { color: '#8c1f1f', gloss: 0.5 } };
+export const mats = { skin: { color: '#a5733a', gloss: 0.5 }, mark: { color: '#7a2c16', gloss: 0.5 }, eye: { color: '#120b08', gloss: 0.97 }, tongue: { color: '#8c1f1f', gloss: 0.5 } };
 export function paint(name, u, up, side, p) {
   if (name === 'eye' || name === 'tongue') return name;
-  if (name === 'mouth') return ['edge', 0.8];
+  if (name === 'mouth') return ['skin', 0.2];
   if (name === 'body') up = -up; // this tube runs from head to tail
   const a = Math.atan2(side, up); // round the body from the top
-  if (name === 'head') { return up < -0.35 ? 'pale' : u > 0.05 && u < 0.62 && Math.abs(Math.abs(side) - 0.45 - 0.2 * Math.sin(u * 5)) < 0.14 && up > 0.2 ? 'mark' : ['skin', 1.05]; }
+  if (name === 'head') { return up < -0.35 ? ['skin', 1.4] : u > 0.05 && u < 0.62 && Math.abs(Math.abs(side) - 0.45 - 0.2 * Math.sin(u * 5)) < 0.14 && up > 0.2 ? 'mark' : ['skin', 1.05]; }
   const scale = 1 + 0.13 * Math.sin(u * 900 + a * 9) * Math.sin(u * 900 - a * 9);
-  if (up < -0.62) return ['pale', scale];
+  if (up < -0.62) return ['skin', scale * 1.35];
   const n = 26, f = u * n - Math.floor(u * n) - 0.5, saddle = Math.hypot(f / 0.36, a / 1.0), k2 = u * n + 0.5, g = k2 - Math.floor(k2) - 0.5, spot = Math.hypot(g / 0.22, (Math.abs(a) - 1.45) / 0.3);
   const m = Math.min(saddle, spot);
-  return m < 0.78 ? ['mark', scale] : m < 1 ? ['edge', scale] : ['skin', scale * (1.1 - 0.12 * clamp(up))];
+  return m < 0.78 ? ['mark', scale] : m < 1 ? ['mark', scale * 0.16] : ['skin', scale * (1.1 - 0.12 * clamp(up))];
 }
 export const creature = { view: { from: [-3.4, 3.6, 5.6], to: [0.0, 0.03, 0.02], fov: 16.5, size: 1000 }, motion: { seconds: 1.8, frames: 20 }, still: 0.08, step: 0.05, fill: 0.26, build, mats, paint, base: 'skin', cell: 0.0062 };

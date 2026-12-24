@@ -5,6 +5,7 @@ import { build as excavator, dug } from '../../specs/excavator/model.mjs';
 import { build as truck } from '../../specs/dump-truck/model.mjs';
 
 export const view = { from: [-16.5, 7.2, 23], to: [-5.9, 2.2, 0], fov: 36, size: 1200 };
+export const night = true;
 const TRUCK = -11.1;
 const pose = (t) => ({
   boom: through(t, [[0, 42], [0.14, 28], [0.32, 22], [0.5, 47], [0.64, 37], [0.78, 37], [0.98, 42]]),

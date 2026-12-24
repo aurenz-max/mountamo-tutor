@@ -41,7 +41,7 @@ import type {
   SeeAlsoLink,
   WrapperLayout,
 } from '../../../primitives/visual-primitives/core/deep-dive/types';
-import { blockIssues, blockTools, buildBlock, placement, PRE_READER_BLOCKED, sentenceLimit, TOOL_TO_BLOCK, type BlockContext } from './blocks';
+import { blockIssues, blockTools, buildBlock, liftCommon, placement, PRE_READER_BLOCKED, sentenceLimit, TOOL_TO_BLOCK, type BlockContext } from './blocks';
 import { drawShapes, lessonChecks } from './lesson';
 import { buildAgentSystemPrompt, lessonTools } from './agent-prompt';
 import { drawerMenu, generateDrawerBlock } from './drawers';
@@ -62,7 +62,8 @@ const DRAWER_WAIT_MS = 30_000;
 const REVIEW_TIMEOUT_MS = 25_000;
 const REVIEW_WAIT_MS = 10_000;
 // The deadlines are the real budget (as in the kit); this only stops a model that loops without writing.
-const MAX_TURNS = 12;
+// Writing one block a turn at ~2 s a turn, 12 turns ran out at 28-44 s with half the time unused (6 of 14 lessons, 2026-12-24).
+const MAX_TURNS = 30;
 // The reader's findings pull against each other ("given away", then "could not reach it" on the same check): the 11-08
 // baseline spent all 8 turns on that. It reports on the first clean drafts; the first finish is its last word.
 const MAX_TURN_REVIEWS = 2;
@@ -152,7 +153,8 @@ function startImages(block: DeepDiveBlock, args: Args, gradeLevel: string): Prom
 
 // ── Tools ────────────────────────────────────────────────────────────
 
-function writeBlock(state: State, tool: string, args: Args): { entry: Entry; index?: number } | { error: string } {
+function writeBlock(state: State, tool: string, given: Args): { entry: Entry; index?: number } | { error: string } {
+  const args = liftCommon(given);
   const type = TOOL_TO_BLOCK[tool];
   const built = buildBlock(type, args, state.ctx);
   if ('error' in built) return built;
@@ -325,6 +327,8 @@ async function authorLesson(gctx: GenerationContext, tally: SpendTally, trace: K
   const contents: Content[] = [{ role: 'user', parts: [{ text: 'Author the DeepDive now.' }] }];
   let shipped: DeepDiveData | undefined;
   let finishAttempts = 0;
+  /** The last draft with no blocking code check, shipped if a later edit breaks the lesson and time or turns run out. */
+  let lastSound: Pick<State, 'plan' | 'entries' | 'seeAlso'> | undefined;
   const looked = new Set<number>();
   const drawingFindings = new Map<number, string[]>();
 
@@ -506,6 +510,7 @@ async function authorLesson(gctx: GenerationContext, tally: SpendTally, trace: K
     // A draft with blocking code checks is about to change, so it is not reviewed yet.
     let checkReview: string[] | undefined;
     const open = shipped ? [] : checks().blocking;
+    if (!shipped && !open.length) lastSound = { plan: state.plan, entries: [...state.entries], seeAlso: state.seeAlso };
     say('write', shipped ? 'the lesson passed its checks' : `${written.length} block(s) written, ${open.length} blocking check(s) open${open[0] ? `. First: ${open[0]}` : ''}`, { level: open.length ? 'warn' : 'info' });
     const review = shipped || open.length || debug.reviews >= MAX_TURN_REVIEWS ? undefined : ensureReview(state, debug);
     if (review) {
@@ -549,7 +554,12 @@ async function authorLesson(gctx: GenerationContext, tally: SpendTally, trace: K
 
   if (!shipped) {
     debug.deadline = elapsed() >= HARD_DEADLINE_MS ? 'hard' : debug.deadline;
-    const outcome = await finalize(false);
+    let outcome = await finalize(false);
+    if (outcome.status !== 'shipped' && lastSound) {
+      say('revise', `the last edit left ${outcome.blocking.length} problem(s); going back to the last draft that passed. First: ${outcome.blocking[0]}`, { level: 'warn' });
+      Object.assign(state, lastSound);
+      outcome = await finalize(false);
+    }
     if (outcome.status !== 'shipped') {
       throw new Error(`[DeepDiveAgent] stopped after ${debug.turns} turns without a valid lesson: ${outcome.blocking.join('; ')}`);
     }

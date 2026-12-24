@@ -10,8 +10,11 @@ description: >-
 
 # Draw a picture
 
-Free, apart from the last check (under 0.1 cents a drawing). Chris asked for this look on 2026-12-22: architectural, with
-real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
+Free, apart from the last check (under 0.1 cents a drawing). The look (Chris, 2026-12-23) is the one the image model is asked for in
+`service/pictures/look.ts`: a precise drawing of the real thing in its real colours that glows on a night background. The kit does the
+look (`kit/night.mjs`): each piece gets a bright line of its own hue, light gathers where a surface turns away, and a halo runs round
+the whole thing. A `model.mjs` gives only true shapes and plain daylight colours, never lines or glow. The scenes and scenery that
+activities stand in are still in daylight until each activity is redrawn.
 
 | Piece | Path |
 |---|---|
@@ -28,7 +31,7 @@ real depth, light and shadow, and Lumina's glass and blue; never flat clip art.
    proportions. This is what keeps a drawing from looking generic.
 3. **Write `model.mjs`.** Export `view` (camera) and `build()`, which returns a `Model`. x runs left to right, y is up, z
    comes toward the child. A vehicle faces left. Show a front quarter from a little above. Copy the nearest existing spec.
-4. **Look.** `node scripts/drawing-make.mjs <id>`, then open `qa/drawings/previews/<id>.png`. Compare it with what you know of
+4. **Look.** `node scripts/drawing-make.mjs <id>` (`--still` skips the moving form and is much quicker), then open `qa/drawings/previews/<id>.png`. Compare it with what you know of
    the real thing, part by part, and fix it. Three or four rounds is normal.
 5. **Write `spec.json`.** `words` are what the picture truly is: exact lookup uses them, so a locomotive is not a "freight
    train". `subject`, `about` and `shows` are what the search and the choosing model read.
@@ -81,7 +84,7 @@ wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs
 Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
 (`model.time` is the moment the still shows). Then look just before and just after every loop starts again, for each loop in the
 file: nothing may jump there. (A tractor shipped with holes that jumped back; stills at four moments had not shown it.)
-Run `--keep` for one drawing at a time: two at once overwrite each other in the catalog. An activity shows the still until the question is answered, then the moving form
+`node scripts/drawing-moments.mjs <ids>` shows several drawings at four moments each. An activity shows the still until the question is answered, then the moving form
 (`moves` on `LuminaPicture`). It holds still when the device asks for less motion, and for `file.svg#still`.
 
 ## Scenes a child works

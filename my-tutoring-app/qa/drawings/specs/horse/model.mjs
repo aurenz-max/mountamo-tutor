@@ -59,7 +59,7 @@ function hair(b, t, poll, mid, up, drop, H, W) {
   const M = 44;
   for (let i = 0; i < M; i++) {
     const a = r() * TAU, k = Math.sqrt(r()), dx = Math.cos(a) * k, dz = Math.sin(a) * k, long = 0.86 + 0.16 * r(), s1 = 0.05 * Math.sin(TAU * t - 0.6), s2 = 0.11 * Math.sin(TAU * t - 1.7), lag = 0.02 * Math.sin(2 * TAU * t - 1);
-    b.lock('tail', [[0.84 + dx * 0.012, 1.44 + up(0.84), dz * 0.02], [0.93 + dx * 0.025 + lag, 1.43 + up(0.93) + 0.03 * W + dx * 0.012, dz * 0.03 + s1 * 0.2], [1.0 + dx * 0.05 + lag + 0.16 * W, 1.15 + 0.27 * W + up(1) * W, dz * 0.06 + s1], [1.005 + dx * 0.065 + 0.42 * W, 1.42 - long * 0.62 + W * (0.42 + 2.5 * lag), dz * 0.075 + s1 + s2 * 0.5], [0.99 + dx * 0.05 - lag + 0.7 * W, 1.42 - long + W * (0.6 - 4 * lag), dz * 0.045 + s2]], 0.017 + 0.007 * r(), { flat: 0.5, n: 11, face: [0.2, 0, 1], tip: 0.05 });
+    b.lock('tail', [[0.84 + dx * 0.012, 1.44 + up(0.84), dz * 0.02], [0.93 + dx * 0.025 + lag, 1.43 + up(0.93) + 0.03 * W + dx * 0.012, dz * 0.03 + s1 * 0.2], [1.0 + dx * 0.05 + lag + 0.16 * W, 1.15 + 0.27 * W + up(1) * W, dz * 0.06 + s1], [1.005 + dx * 0.065 + 0.42 * W, 1.42 - long * 0.62 + W * (0.42 + 2.5 * lag), dz * 0.075 + s1 + s2 * 0.5], [0.99 + dx * 0.05 - lag + 0.7 * W, 1.42 - long + W * (0.6 - 4 * lag), dz * 0.045 + s2]], 0.017 + 0.007 * r(), { flat: 0.5, n: 11, face: [0.2, 0, 1], tip: 0.4 });
   }
 }
 
@@ -74,8 +74,8 @@ export function paint(name, u, up, side, p, body) {
   if (name === 'eye') return 'eye';
   if (name === 'ear') return ['coat', 1 - 0.6 * clamp((u - 0.6) / 0.4)];
   if (name.endsWith('hoof')) return ['hoof', 0.85 + 0.2 * u];
-  if (/cannon|tendon|fetlock|pastern/.test(name)) return name.startsWith('LH') && /fetlock|pastern/.test(name) ? 'white' : 'dark';
-  if (/knee|hock|cord/.test(name)) return ['dark', 1.1];
+  if (/cannon|tendon|fetlock|pastern/.test(name)) return name.startsWith('LH') && /fetlock|pastern/.test(name) ? 'white' : ['coat', 0.1];
+  if (/knee|hock|cord/.test(name)) return ['coat', 0.1];
   let g = 1;
   if (/foreleg/.test(name)) g = 1 - 0.8 * ease(clamp((u - 0.35) / 0.5));
   if (/gaskin/.test(name)) g = 1 - 0.8 * ease(clamp((u - 0.4) / 0.45));

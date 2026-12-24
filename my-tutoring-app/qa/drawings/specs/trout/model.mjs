@@ -43,8 +43,9 @@ export function build(t = 0) {
 const STOPS = [[0.85, '#2f3a20'], [0.55, '#485034'], [0.32, '#6a6a4a'], [0.16, '#94805f'], [0.04, '#a9736a'], [-0.1, '#b07a74'], [-0.24, '#b39d93'], [-0.45, '#b6b5ab'], [-0.75, '#d6d8d2']], N = 20, hex2 = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const toneAt = (v) => { const i = STOPS.findIndex(q => v > q[0]); if (i === 0) return STOPS[0][1]; if (i < 0) return STOPS.at(-1)[1]; const [a, b] = [STOPS[i - 1], STOPS[i]], t = (a[0] - v) / (a[0] - b[0]), p = hex2(a[1]), q = hex2(b[1]); return '#' + p.map((c, k) => Math.round(mix(c, q[k], t)).toString(16).padStart(2, '0')).join(''); };
 const TONES = Array.from({ length: N }, (_, i) => toneAt(0.9 - (1.7 * i) / (N - 1)));
-export const mats = { ...Object.fromEntries(TONES.map((color, i) => [`skin${i}`, { color, gloss: 0.5, ...(i % 2 ? { join: `skin${i - 1}` } : {}) }])), 
-  fin: { color: '#76744a', rgb: [0.18, 0.17, 0.07], gloss: 0.35, thin: 0.7, step: 1.6 }, lowfin: { color: '#b5704f', rgb: [0.46, 0.16, 0.08], gloss: 0.35, thin: 0.5, step: 1.6 }, gold: { color: '#c9a240', gloss: 0.8 }, pupil: { color: '#07080a', gloss: 0.95 }, spot: { color: '#14170f', gloss: 0.5, spot: true, step: 2.5 } };
+// `line: false`: the bands and spots are one skin, so only the fish's outline gets the bright line.
+export const mats = { ...Object.fromEntries(TONES.map((color, i) => [`skin${i}`, { color, gloss: 0.5, line: false, ...(i % 2 ? { join: `skin${i - 1}` } : {}) }])), 
+  fin: { color: '#76744a', rgb: [0.18, 0.17, 0.07], gloss: 0.35, thin: 0.7, step: 1.6 }, lowfin: { color: '#b5704f', rgb: [0.46, 0.16, 0.08], gloss: 0.35, thin: 0.5, step: 1.6 }, gold: { color: '#c9a240', gloss: 0.8 }, pupil: { color: '#07080a', gloss: 0.95 }, spot: { color: '#14170f', gloss: 0.5, spot: true, line: false, step: 2.5 } };
 
 const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647, r = seeded(29), SPOTS = [];
 for (let i = 0; i < 3000 && SPOTS.length < 420; i++) { const s = 0.06 + 0.87 * r(), v = -0.25 + 1.2 * r(), size = (s < 0.2 ? 0.0019 : 0.0026) + 0.0022 * r(); if (r() < clamp(v * 1.1 + 0.25 + 0.6 * (s - 0.4)) && SPOTS.every(q => Math.hypot(q[0] - s, (q[1] - v) * 0.1) > 0.0115)) SPOTS.push([s, v, size]); }

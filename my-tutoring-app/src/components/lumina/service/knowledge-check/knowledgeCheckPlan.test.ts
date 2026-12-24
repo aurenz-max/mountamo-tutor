@@ -93,6 +93,26 @@ describe('planKnowledgeCheckSlots — set-sized, not count-sized', () => {
     expect(plan.legacyObjectiveIds).toEqual(['obj1']);
   });
 
+  it('"show" and picture cards, or an everyday "add"/"left", are not a count (excavator lesson, 2026-12-23)', () => {
+    for (const text of [
+      'Arrange picture cards to show how an excavator digs and moves soil.',
+      'Arrange 3 picture cards to show a logical sequence (morning, noon, night)',
+      'Add appropriate ending punctuation to given sentences',
+      'Follow text directionality (left-to-right, top-to-bottom, page-by-page)',
+      'Use picture clues to identify character feelings and environmental settings',
+    ]) expect(kindForObjective({ id: 'o', text }, null, { preReader: false }), text).toBeNull();
+  });
+
+  it('showing or finding an amount of things is still a count', () => {
+    for (const text of [
+      'Show 5 using counters',
+      'Use pictures to show the number of apples',
+      'Count the legs on an insect',
+      'Join two groups and tell the total',
+      'Tell how many blocks are left',
+    ]) expect(kindForObjective({ id: 'o', text }, null, { preReader: true })?.productionKind, text).toBe('how_many');
+  });
+
   it('letter SOUND objectives stay legacy (no sound judge contract in this pack yet)', () => {
     const set = namedSetFromObjective('Say the sound of letters s, a, t');
     expect(kindForObjective({ id: 'l', text: 'Say the sound of letters s, a, t' }, set, { preReader: true })).toBeNull();

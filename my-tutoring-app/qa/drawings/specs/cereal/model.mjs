@@ -4,11 +4,14 @@ import { build as bowl, view as bowlView } from '../bowl/model.mjs';
 import { tube } from '../../kit/shapes.mjs';
 import { dice } from '../../kit/parts.mjs';
 
-export const view = { ...bowlView, from: [-1.2, 5.4, 6.4] };
+export const view = { ...bowlView, from: [-1.2, 4.2, 7.2] };
 const milk = { color: '#e6e4dc', gloss: 0.6 }, hoop = ['#c98a3c', '#d59a48', '#b97a30'];
 
 export function build() {
   const m = bowl(), rnd = dice(11), Y = 0.86;
+  // The outside wall must not show through the opening: leave out the tiles that only the inside of the wall hides.
+  const eye = view.from, through = ([x, y, z]) => { const t = (1.02 - y) / (eye[1] - y); return y < 1.02 - 0.03 && Math.hypot(x + t * (eye[0] - x), z + t * (eye[2] - z)) < 1.27; };
+  for (const f of m.solids[1].faces) f.quads = f.quads.filter(q => !q.p.some(through));
   m.part('milk', () => m.lathe({ line: [[1.22, Y], [0.001, Y + 0.004]], n: 72, mat: milk, over: 'inside', tag: 'milk' }));
   m.part('spoon', () => {
     // It stands in the milk and leans on the far rim, and only its handle shows.

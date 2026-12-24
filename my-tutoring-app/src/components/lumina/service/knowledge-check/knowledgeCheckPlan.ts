@@ -86,6 +86,15 @@ const DEMONSTRATE_RE = /\b(demonstrate|demonstrates|show|shows|act out|model|mod
 const OBJECTS_RE = /\b(object|objects|group|groups|set|sets|counter|counters|block|blocks|item|items|thing|things|picture|pictures)\b/i;
 const COMBINE_RE = /\b(combine|combines|combining|join|joins|joining|put together|putting together|add|adds|adding|addition|altogether|in all|total|sum|plus)\b/i;
 const SOUND_RE = /\b(sound|sounds|phoneme|phonemes)\b/i;
+/** What a child counts out. Pictures are left out: "Arrange 3 picture cards" numbers the cards, not the answer. */
+const COUNTABLES_RE = /\b(object|objects|group|groups|set|sets|counter|counters|block|blocks)\b/i;
+const NUMBER_NOUN_RE = /\b(number|numbers|amount|amounts|quantity|quantities)\b/i;
+/** Words that ask for a count on their own, in any subject. */
+const COUNTING_RE = /\b(count|counts|counting|how many|take away|taking away|takes away|taken away|subtract|subtracts|subtracting|subtraction|minus|addition|altogether|in all|sum|sums|plus)\b/i;
+/** The other count words ("add", "more", "left", "total", "combine") and "show … pictures" are everyday words too:
+ *  "Arrange picture cards to show how an excavator digs" is not a count. They need an amount of things beside them. */
+const AMOUNT_RE = /\b(number|numbers|amount|amounts|quantity|quantities|equal|\d+|two|three|four|five|six|seven|eight|nine|ten|twenty)\b/i;
+const AMOUNT_OF_THINGS_RE = /\b(object|objects|group|groups|counters)\b/i;
 /** EXPLAIN-class verbs have no production kind in the pilot (P4 `which_reason`);
  *  a count item would be off-target evidence for them (addition obj3, xr70). */
 const EXPLAIN_RE = /\b(explain|explains|explaining|why|because|describe|describes|describing|reason|reasons|justify)\b/i;
@@ -136,7 +145,10 @@ export function kindForObjective(
     }
   }
   if (!COMPARE_ATTRIBUTE_RE.test(text)
-    && (COUNT_RE.test(text) || COMBINE_RE.test(text) || (DEMONSTRATE_RE.test(text) && OBJECTS_RE.test(text)))) {
+    && (COUNTING_RE.test(text)
+      || ((COUNT_RE.test(text) || COMBINE_RE.test(text)) && (AMOUNT_RE.test(text) || AMOUNT_OF_THINGS_RE.test(text)))
+      || (DEMONSTRATE_RE.test(text) && OBJECTS_RE.test(text)
+        && (NUMBER_NOUN_RE.test(text) || (COUNTABLES_RE.test(text) && AMOUNT_RE.test(text)))))) {
     const takeAway = TAKE_AWAY_RE.test(text);
     const combine = !takeAway && COMBINE_RE.test(text);
     return { productionKind: 'how_many', stimulus: 'arrangement', ...(takeAway ? { takeAway } : {}), ...(combine ? { combine } : {}) };
