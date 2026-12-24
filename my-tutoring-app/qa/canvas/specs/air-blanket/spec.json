@@ -15,7 +15,8 @@
     "Judge heal 11-22: the four air levels are drawn as faint dashed rings and spaced 24px apart (were invisible 16px bands; the planet shrank from radius 90 to 70 to fit), so a child can see the middle and the thickest air and land on them without thermometers.",
     "Heal 11-22: a drag past half a level beyond the thickest air now leaves the air as it is (was 26px past), so the thickest air is as wide a band as the others (monkey 4/8 on problem 4).",
     "Heal 11-22: a drag dropped far past the thickest air puts the air back to where the last drop left it; an outward fling passes through every level and used to stop on the thickest air (monkey 4/8 on problem 4).",
-    "Judge heal 11-22 (round 3): problem 4 (Venus) accepts thick or very thick air (want 3, atLeast); with no thermometers nothing on screen separates the two, and thick air already shows hot day and night in problem 1."
+    "Judge heal 11-22 (round 3): problem 4 (Venus) accepts thick or very thick air (want 3, atLeast); with no thermometers nothing on screen separates the two, and thick air already shows hot day and night in problem 1.",
+    "2026-12-24, new look: each world is a lit ball with its own face (craters, clouds, land), under a glowing Sun in a starry sky; the thermometers are glass. Only the drawing changed."
   ],
   "problems": [
     {
