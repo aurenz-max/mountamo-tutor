@@ -10,7 +10,7 @@ function Display({ params, lumina }) {
   const want = ['mantle', 'outerCore', 'innerCore'].includes(params?.want) ? params.want : 'mantle';
   const [d, setD] = useState(typeof params?.start === 'number' ? params.start : 0);
 
-  const W = 680, H = 520, CX = 340, TOP = 48, R = 228, CY = TOP + R; // R before d's start is clamped below
+  const W = 680, H = 536, CX = 340, TOP = 64, R = 228, CY = TOP + R; // R before d's start is clamped below
   const LAYERS = [
     { key: 'crust', name: 'crust: the rock we live on', to: 12, fill: '#92400e' },
     { key: 'mantle', name: 'mantle: hot rock that flows slowly', to: R * 0.45, fill: '#c2410c' },

@@ -28,7 +28,8 @@
  * The dock also holds the section tracker ("We are working on", part n of N,
  * a rail of the lesson's sections), the mic bar (mic switch, what Pip is doing
  * in words, a meter on the real mic level) and a settings sheet of switches —
- * see CuratorDockParts.
+ * see CuratorDockParts. In a window with no room beside the picture the dock is
+ * a slim column (mic, settings), and the tracker moves into the settings sheet.
  *
  * The choice tray stays docked in BOTH placements. It is three big targets that
  * would otherwise cover the card the student is reading, and unlike speech it
@@ -64,7 +65,7 @@ import { usePipScene } from '../pip/PipSurfaceContext';
 import { PipSurfaceActor } from '../pip/PipSurfaceActor';
 import type { ComponentId, StudentPrompt, StudentPromptKind } from '../types';
 import { Mic, MicOff, Send, RefreshCw, Loader2, SlidersHorizontal, X } from 'lucide-react';
-import { DockSwitch, MicMeter, SectionTracker } from './CuratorDockParts';
+import { DockSwitch, MicMeter, SectionTracker, useSlimDock } from './CuratorDockParts';
 import { latestTutorLine } from './live-activity/ConversationTranscript';
 
 /** Human-facing name for the active primitive (registry title → title-cased id). */
@@ -204,6 +205,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
 
   const { tutor: tutorOff } = useHelpOff();
   const reduced = useReducedMotion();
+  const slim = useSlimDock();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -451,7 +453,8 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
       )}
 
       {/* ── DOCKED: speech (when not perched), the choice tray, mic, typing ── */}
-      <div className="fixed bottom-5 right-5 z-40 flex w-[22rem] flex-col items-end gap-3">
+      {/* The column itself lets a tap through to the picture; only what is in it can be pressed. */}
+      <div className={`pointer-events-none fixed bottom-5 ${slim ? 'right-1' : 'right-5'} z-40 flex w-[22rem] flex-col items-end gap-3 [&>*]:pointer-events-auto`}>
         <button
           onClick={() => setExpanded(false)}
           aria-label="Hide Pip"
@@ -460,7 +463,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
           <X className="h-3.5 w-3.5" />
         </button>
 
-        <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />
+        {!slim && <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />}
 
         {!perched && (!inScene || tutorOff || (sessionEnded && !isConnected)) && (
           <AnimatePresence mode="wait">
@@ -523,7 +526,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
 
         {/* Pip, only when it has nowhere to perch */}
         {!perched && !inScene && (
-          <div className="flex w-full justify-start">
+          <div className="self-start">
             <LivePipCharacter mood={mood} size={!isConnected ? 152 : 124} onPoke={handlePoke} />
           </div>
         )}
@@ -531,6 +534,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
         {/* Settings sheet: labelled switches. Opens above the mic bar. */}
         {isConnected && showSettings && (
           <div className="flex w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-xl backdrop-blur-xl">
+            {slim && <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />}
             <DockSwitch
               label="Microphone"
               detail="Pip can hear you talk"
@@ -548,7 +552,8 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
 
         {/* Mic bar: the lesson-wide open mic, what Pip is doing, and settings. */}
         {isConnected && (
-          <div className="flex w-full items-center gap-3 rounded-3xl border border-white/10 bg-slate-900/90 p-2 shadow-xl backdrop-blur-xl">
+          <div data-dock={slim ? 'slim' : 'bar'}
+            className={`flex items-center border border-white/10 bg-slate-900/90 p-2 shadow-xl backdrop-blur-xl ${slim ? 'flex-col gap-2 rounded-full' : 'w-full gap-3 rounded-3xl'}`}>
             <button
               onClick={() => (isListening ? stopListening() : startListening())}
               aria-label={isListening ? 'Turn the microphone off' : 'Turn the microphone on'}
@@ -564,15 +569,15 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
               {isListening && <MicLevelRing />}
               {isListening ? <Mic className="relative h-6 w-6" /> : <MicOff className="relative h-6 w-6" />}
             </button>
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <div className={slim ? 'sr-only' : 'flex min-w-0 flex-1 flex-col gap-1'}>
               <span className={`truncate text-sm font-bold ${stateTone}`} aria-live="polite">{stateLabel}</span>
-              <MicMeter live={isListening} />
+              {!slim && <MicMeter live={isListening} />}
             </div>
             <button
               onClick={() => setShowSettings((s) => !s)}
               aria-label="Settings"
               aria-expanded={showSettings}
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 text-slate-200 transition-colors hover:bg-white/10 ${
+              className={`flex h-11 w-11 shrink-0 items-center justify-center ${slim ? 'rounded-full' : 'rounded-2xl'} border border-white/10 text-slate-200 transition-colors hover:bg-white/10 ${
                 showSettings ? 'bg-white/10' : ''
               }`}
             >

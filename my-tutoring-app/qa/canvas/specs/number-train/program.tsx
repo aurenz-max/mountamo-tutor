@@ -104,7 +104,7 @@ function Display({ params, lumina }) {
               {[0, 1, 2].map(i => <circle key={i} className="nuPuff" cx="-36" cy="-124" r={11 + i * 3} fill="#e8eefb" filter={Art.filter.soft} style={{ animationDelay: `${-i}s` }} />)}
               <Art.Shadow x={-4} y={2} w={150} />{engine()}
             </g>
-            {order.map((n, k) => (gaps.includes(k) ? <rect key={k} x={px(k) - 46} y={PY - 44} width="92" height="92" rx="10" fill="#fff" fillOpacity="0.1" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="8 7" /> : <g key={k} transform={`translate(${px(k)} ${PY})`}>{car(n)}</g>))}
+            {order.map((n, k) => (gaps.includes(k) ? <rect key={k} x={px(k) - 46} y={PY - 44} width="92" height="92" rx="10" fill="#1b2f55" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="8 7" /> : <g key={k} transform={`translate(${px(k)} ${PY})`}>{car(n)}</g>))}
           </g>
           {gaps.map(g => <rect key={g} id={'place-' + g} x={px(g) - 8} y={PY - 8} width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />)}
           {all.filter(i => !(drag && drag.i === i)).map(yardCar)}{drag && yardCar(drag.i)}
