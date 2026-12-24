@@ -62,7 +62,9 @@ import {
   LuminaBadge,
   LuminaChallengeCounter,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
@@ -231,7 +233,7 @@ const ObjectStage: React.FC<{
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-white/10 bg-slate-900/40 px-8 py-6 backdrop-blur-xl">
       <div className="text-7xl leading-none" aria-hidden>
-        {hidden ? '📦' : getObjectEmoji(item.objectName)}
+        <LuminaDrawn set={drawnSet([hidden ? '📦' : getObjectEmoji(item.objectName)])} emoji={hidden ? '📦' : getObjectEmoji(item.objectName)} grow={1.3} />
       </div>
       <div className="text-slate-200 text-lg font-medium">
         {hidden ? 'a secret thing' : item.objectName}
@@ -282,9 +284,9 @@ const ModelCups: React.FC<{ item: MatterExplorerItem; models: MatterModel[] }> =
   <div data-lever="three-models" className="grid grid-cols-3 gap-2">
     {models.map((m) => (
       <div key={m.name} className="flex flex-col items-center gap-1 rounded-2xl border border-white/10 bg-slate-900/40 px-2 py-3 text-center">
-        <span className="text-3xl leading-none" aria-hidden>{m.icon}</span>
+        <span className="text-3xl leading-none" aria-hidden><LuminaDrawn set={drawnSet([...models.map((x) => x.icon), '🥤'])} emoji={m.icon} grow={1.4} /></span>
         <span className="text-slate-200 text-sm">{m.name}</span>
-        <span className="text-xl leading-none" aria-hidden>🥤</span>
+        <span className="text-xl leading-none" aria-hidden><LuminaDrawn set={drawnSet([...models.map((x) => x.icon), '🥤'])} emoji={'🥤'} grow={1.4} /></span>
         <span className="text-slate-400 text-xs">{modelTag(item, m)}</span>
       </div>
     ))}
@@ -296,7 +298,7 @@ const ModelChanges: React.FC<{ pair: ChangeModel[] }> = ({ pair }) => (
   <div data-lever="two-changes" className="grid gap-2 sm:grid-cols-2">
     {pair.map((m) => (
       <div key={m.name} className="flex flex-col items-center gap-1 rounded-2xl border border-white/10 bg-slate-900/40 px-3 py-3 text-center">
-        <span className="text-3xl leading-none" aria-hidden>{m.icon}</span>
+        <span className="text-3xl leading-none" aria-hidden><LuminaDrawn set={drawnSet(pair.map((x) => x.icon))} emoji={m.icon} grow={1.4} /></span>
         <span className="text-slate-300 text-sm">{changeLine(m)}</span>
         <span className="text-slate-400 text-xs">{changeTag(m)}</span>
       </div>

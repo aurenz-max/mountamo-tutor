@@ -1,0 +1,24 @@
+{
+ "id": "parrot",
+ "words": [
+  "parrot",
+  "macaw"
+ ],
+ "emoji": [
+  "🦜"
+ ],
+ "kind": "animal",
+ "subject": "a red parrot with blue and yellow wings on a branch",
+ "about": "A bright bird that can copy the sounds people make.",
+ "shows": [
+  "birds",
+  "jungle",
+  "colors",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is a bright bird that can copy what you say",
+  "stand_in": "🦜"
+ }
+}

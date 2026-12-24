@@ -49,7 +49,7 @@ function Display({ params, lumina }) {
           return <g key={k} id={'who-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform .35s ease-out' }}>
             <circle r="66" fill="transparent" />
             {!on && <Art.Shadow x={0} y={52} w={104} />}
-            <g key={on ? 'u' + hops : 'd'} className={on ? 'wsHop' : ''}><text y="2" textAnchor="middle" dominantBaseline="central" fontSize="108" style={{ pointerEvents: 'none' }}>{WHO[k][0]}</text></g>
+            <g key={on ? 'u' + hops : 'd'} className={on ? 'wsHop' : ''}><Drawn y="0" textAnchor="middle" dominantBaseline="central" fontSize="116" style={{ pointerEvents: 'none' }}>{WHO[k][0]}</Drawn></g>
           </g>;
         })}
         <Art.Burst x={stage.x} y={224} kind="dust" play={hops || null} />

@@ -27,6 +27,7 @@ import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import type { WordWorkoutData } from './WordWorkout';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 const MODE_PIN: Record<string, string> = {
   'real-vs-nonsense': 'real_vs_nonsense', 'picture-match': 'picture_match', 'word-chains': 'word_chains',
@@ -149,15 +150,15 @@ describe.each(['K', '1'])('WordWorkout stage @ grade %s', (grade) => {
 
   it('picture-match is picture-primary and its pictures ARE tappable', () => {
     render(pictureMatchData(grade));
-    expect(screen.getByText('🐷')).toBeTruthy();
-    expect(screen.getByText('📌')).toBeTruthy();
+    expect(shownText(document.body)).toContain('🐷');
+    expect(shownText(document.body)).toContain('📌');
     // The word is printed (decoding it is the first half of the task)…
     expect(screen.getByText('pig')).toBeTruthy();
     // …and the pictures are the answer surface. (Matched as whole strings: an
     // emoji character class matches by SURROGATE, so it also catches the 🔁
     // tap-to-hear button.)
     const pictureEmoji = ['🐷', '📌', '🗑️'];
-    expect(screen.getAllByRole('button').filter((b) => pictureEmoji.includes(b.textContent ?? '')))
+    expect(screen.getAllByRole('button').filter((b) => pictureEmoji.includes(shownText(b))))
       .toHaveLength(3);
   });
 

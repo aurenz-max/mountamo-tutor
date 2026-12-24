@@ -81,26 +81,29 @@ function Display({ params, lumina }) {
     else setPlaced(m => { const n = { ...m }; delete n[id]; return n; });
   };
 
-  const em = (x, y, pic, size, key) => <text key={key} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={size} style={{ pointerEvents: 'none' }}>{pic}</text>;
+  const em = (x, y, pic, size, key) => <Drawn key={key} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={size} style={{ pointerEvents: 'none' }}>{pic}</Drawn>;
   const bench = (x, y, s) => <g transform={`translate(${x}, ${y}) scale(${s})`}>
-    <rect x="-28" y="-16" width="56" height="9" rx="3" fill="#b45309" /><rect x="-28" y="-4" width="56" height="9" rx="3" fill="#d97706" />
-    <rect x="-30" y="6" width="60" height="8" rx="3" fill="#f59e0b" /><rect x="-24" y="14" width="6" height="12" fill="#78350f" /><rect x="18" y="14" width="6" height="12" fill="#78350f" />
+    <ellipse cx="2" cy="26" rx="34" ry="4" fill="#020617" opacity="0.45" />
+    {[-22, 17].map(a => <path key={a} d={`M ${a + 2} -20 V 26`} stroke="#8fa3c4" strokeWidth="5" strokeLinecap="round" />)}
+    {[[-28, -18, 56], [-28, -6, 56], [-31, 6, 62]].map(([a, b, w]) => <g key={b}><rect x={a} y={b} width={w} height="9" rx="3" fill="#b9692c" /><rect x={a} y={b} width={w} height="9" rx="3" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="1.2" /></g>)}
   </g>;
   const tablePic = (x, y, s) => <g transform={`translate(${x}, ${y}) scale(${s})`}>
-    <rect x="-30" y="-6" width="60" height="10" rx="3" fill="#b45309" /><rect x="-22" y="4" width="6" height="20" fill="#78350f" /><rect x="16" y="4" width="6" height="20" fill="#78350f" />
-    <text y="-20" textAnchor="middle" dominantBaseline="middle" fontSize="26">🧺</text>
+    <ellipse cx="2" cy="25" rx="34" ry="4" fill="#020617" opacity="0.45" />
+    <path d="M -14 2 L -24 24 M 14 2 L 24 24 M -20 14 H 20" stroke="#8a5a30" strokeWidth="5" strokeLinecap="round" />
+    <rect x="-33" y="-6" width="66" height="9" rx="3" fill="#b9692c" /><rect x="-33" y="-6" width="66" height="9" rx="3" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="1.2" />
+    <Drawn y="-20" textAnchor="middle" dominantBaseline="middle" fontSize="32">🧺</Drawn>
   </g>;
-  const tile = (x, y, s) => <rect x={x - 36 * s} y={y - 36 * s} width={72 * s} height={72 * s} rx={8 * s} fill="#d6b88a" stroke="#a8875a" strokeWidth="2" />;
+  const tile = (x, y, s) => <rect x={x - 36 * s} y={y - 36 * s} width={72 * s} height={72 * s} rx={8 * s} fill="#a88d66" stroke="#f0dcb4" strokeWidth="1.8" />;
   const lamp = (x, y, s, lit) => <g transform={`translate(${x}, ${y}) scale(${s})`}>
     {night && lit && <circle r="52" fill="#fde68a" opacity="0.22" />}
-    <rect x="-3" y="-8" width="6" height="36" fill="#94a3b8" /><circle cy="-16" r="13" fill="#fde047" stroke="#ca8a04" strokeWidth="2" />
+    <ellipse cx="2" cy="28" rx="14" ry="4" fill="#020617" opacity="0.45" /><rect x="-3" y="-8" width="6" height="36" rx="2" fill={Art.fill.metal} stroke="#dbe6f7" strokeWidth="1" /><rect x="-8" y="24" width="16" height="5" rx="2" fill="#7d8fac" stroke="#dbe6f7" strokeWidth="1" /><circle cy="-16" r="13" fill="#fde047" /><circle cy="-16" r="13" fill={Art.fill.sheen} stroke="#fff3b0" strokeWidth="1.5" /><path d="M -8 -28 H 8 L 4 -33 H -4 Z" fill="#7d8fac" stroke="#dbe6f7" strokeWidth="1" />
   </g>;
   const thing = (kind, x, y, s, lit) => kind === 'bench' ? bench(x, y, s) : kind === 'path' ? tile(x, y, s) : kind === 'lamp' ? lamp(x, y, s, lit)
     : kind === 'table' ? tablePic(x, y, s) : em(x, y, kind === 'bin' ? '🗑️' : kind === 'slide' ? '🛝' : kind === 'tree' ? '🌳' : kind === 'gate' ? '🚪' : '❓', (kind === 'tree' ? 64 : kind === 'slide' ? 56 : 44) * s, kind);
 
   const fixedPic = f => {
     const p = cellXY(f.c, f.r);
-    if (f.kind === 'pond') return <ellipse key="pond" cx={p.x} cy={p.y} rx="36" ry="26" fill="#38bdf8" stroke="#0ea5e9" strokeWidth="3" />;
+    if (f.kind === 'pond') return <ellipse key="pond" cx={p.x} cy={p.y} rx="36" ry="26" fill="#1a75b8" stroke="#a9e2ff" strokeWidth="2.5" style={{ filter: 'drop-shadow(0 2px 3px #0f2318)' }} />;
     return <g key={f.kind + f.c + f.r} id={'park-' + f.kind}>{thing(f.kind, p.x, p.y, 1)}</g>;
   };
   const NEED_PICS = { 'shade-seat': ['bench', 'tree'], 'slide-seat': ['bench', 'slide'], 'path-slide': ['gate', 'path', 'slide'], 'bin-table': ['bin', 'table'], 'lit-seat': ['bench', 'lamp'] };
@@ -108,9 +111,9 @@ function Display({ params, lumina }) {
     const x = 512, y = LY + i * 108, pics = NEED_PICS[v.need] || [];
     return <g key={i} id={'visitor-' + (i + 1)}>
       <rect x={x} y={y} width="152" height="98" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-      {em(x + 30, y + 30, v.pic, 36, 'v')}
+      {em(x + 28, y + 25, v.pic, 40, 'v')}
       <text x={x + 56} y={y + 36} fontSize="16" fill="#e2e8f0">{v.name}</text>
-      {pics.map((k, n) => <g key={n}>{thing(k, x + 76 + (n - (pics.length - 1) / 2) * 48, y + 68, 0.78)}</g>)}
+      {pics.map((k, n) => <g key={n}>{thing(k, x + 76 + (n - (pics.length - 1) / 2) * 48, y + 71, 0.7)}</g>)}
     </g>;
   };
   const itemPic = it => {
@@ -128,8 +131,8 @@ function Display({ params, lumina }) {
     <Panel title={night ? 'The Park at Night' : 'The Park'} caption="Drag a thing from the tray onto the grass. Drag it again to move it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x={LX} y={LY} width={COLS * CELL} height={ROWS * CELL} rx="12" fill={night ? '#14532d' : '#15803d'} />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x={LX} y={LY} width={COLS * CELL} height={ROWS * CELL} rx="12" fill={night ? '#123f2a' : '#25703f'} stroke="#7be38f" strokeOpacity="0.6" strokeWidth="1.5" />
         {Array.from({ length: COLS * ROWS }, (_, k) => { const c = k % COLS, r = Math.floor(k / COLS); return (
           <rect key={k} id={'cell-' + c + '-' + r} x={LX + c * CELL + 2} y={LY + r * CELL + 2} width={CELL - 4} height={CELL - 4} rx="10"
             fill={shade.some(s => s[0] === c && s[1] === r) ? '#052e16' : 'transparent'} fillOpacity="0.55" stroke={night ? '#166534' : '#16a34a'} strokeWidth="1.5" strokeDasharray="6 5" />); })}

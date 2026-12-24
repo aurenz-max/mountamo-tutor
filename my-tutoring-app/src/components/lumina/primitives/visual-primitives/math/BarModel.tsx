@@ -15,7 +15,9 @@ import {
   LuminaFeedbackCard,
   LuminaSectionLabel,
   answerStateClass,
+  LuminaDrawn, LuminaDrawnText,
 } from '../../../ui';
+import { drawnSet, namesColour, type DrawnThing } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type BarModelMetrics,
@@ -251,7 +253,7 @@ const BarsArea: React.FC<BarsAreaProps> = ({
       {/* Picture graph key */}
       {graphStyle === 'picture' && scale?.iconEmoji && (scale?.iconValue ?? 1) > 1 ? (
         <div className="mb-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/60 border border-white/10 text-sm text-slate-200">
-          <span className="text-xl leading-none">{scale.iconEmoji}</span>
+          <span className="text-xl leading-none"><Picture emoji={scale.iconEmoji} /></span>
           <span className="font-mono">= {scale.iconValue} items</span>
         </div>
       ) : null}
@@ -401,6 +403,11 @@ const BarsArea: React.FC<BarsAreaProps> = ({
   );
 };
 
+/** The drawings for every picture on the page together, or null for emoji. */
+const Pictures = React.createContext<ReadonlyMap<string, DrawnThing> | null>(null);
+const Picture: React.FC<{ emoji?: string; grow?: number }> = ({ emoji = '', grow = 1.3 }) =>
+  <LuminaDrawn set={React.useContext(Pictures)} emoji={emoji} grow={grow} lift />;
+
 interface PictureBarProps {
   value: number;
   iconEmoji: string;
@@ -439,7 +446,7 @@ const PictureBar: React.FC<PictureBarProps> = ({ value, iconEmoji, iconValue, ax
             data-five-gap={gap ? 'true' : undefined}
             className={`text-2xl text-center leading-none select-none ${i < iconCount ? '' : 'text-white/20'} ${gap ? 'mr-3 border-r-2 border-dashed border-amber-300/50 pr-1' : ''}`}
           >
-            {i < iconCount ? iconEmoji : (showEmptySlots ? '○' : ' ')}
+            {i < iconCount ? <Picture emoji={iconEmoji} grow={1.15} /> : (showEmptySlots ? '○' : ' ')}
             {iconValueLabel != null && i < iconCount ? (
               <span data-lever="icon-value" className="block text-[10px] font-mono text-amber-200">{iconValueLabel}</span>
             ) : null}
@@ -474,7 +481,7 @@ const SourceCollection: React.FC<SourceCollectionProps> = ({ items, scattered = 
         {Array.from(new Set(items.map(it => it.categoryIndex))).sort((a, b) => a - b).map(k => (
           <div key={k} data-pile-line={k} className="flex flex-wrap items-center justify-center gap-x-4">
             {items.filter(it => it.categoryIndex === k).map((it, i) => (
-              <span key={i} className="text-3xl leading-none select-none">{it.emoji}</span>
+              <span key={i} className="text-3xl leading-none select-none"><Picture emoji={it.emoji} /></span>
             ))}
           </div>
         ))}
@@ -488,7 +495,7 @@ const SourceCollection: React.FC<SourceCollectionProps> = ({ items, scattered = 
           // object mid-count. Scatter is the hard tier's structural lever.
           style={scattered ? { transform: `translateY(${((i * 7) % 5) - 2}px) rotate(${((i * 13) % 21) - 10}deg)` } : undefined}
         >
-          {item.emoji}
+          <Picture emoji={item.emoji} />
         </span>
       ))}
     </div>}
@@ -903,6 +910,10 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
   };
 
   // ── predict_then_collect: a guess first, then each answer into a row as it comes in, then yes or no ──
+  // Drawings when every picture on the page has one. Rows named for a colour keep emoji: a drawn car is blue.
+  const pictured = currentChallenge ? [...currentChallenge.values, ...(currentChallenge.secondValues ?? []), ...(currentChallenge.sourceItems ?? [])]
+    .map(v => v.emoji).concat(currentChallenge.scale?.iconEmoji).filter((e): e is string => !!e) : [];
+  const drawn = currentChallenge && !namesColour([currentChallenge.prompt, ...currentChallenge.values.map(v => v.label)]) ? drawnSet(pictured) : null;
   const isCollect = currentChallenge?.evalMode === 'predict_then_collect';
   const answers = isCollect ? currentChallenge?.sourceItems ?? [] : [];
   const recorded = recordedCount(builtValues);
@@ -1118,6 +1129,7 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
   }
 
   return (
+    <Pictures.Provider value={drawn}>
     <div className={`w-full max-w-5xl mx-auto my-12 animate-fade-in ${className || ''}`}>
       {/* Header */}
       <div className="flex items-center gap-4 mb-6 justify-center">
@@ -1165,7 +1177,7 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
           {!sessionOver && currentChallenge ? (
             <div className="space-y-6">
               <LuminaPrompt accent="cyan" center>
-                <span className="text-base">{currentChallenge.prompt}</span>
+                <span className="text-base"><LuminaDrawnText set={drawn} text={currentChallenge.prompt} grow={1.4} /></span>
               </LuminaPrompt>
 
               {/* Pip comes from the workspace runner (`pip/WorkspacePip.tsx`): the dock above the workspace, and the
@@ -1184,7 +1196,7 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
                         {currentChallenge.values.map((v, i) => (
                           <LuminaButton key={v.label} tone="ghost" aria-label={`Guess ${v.label}`} disabled={answerClosed}
                             onClick={() => handleGuess(i)} className="flex items-center gap-2 px-4 py-2">
-                            <span className="text-2xl leading-none">{v.emoji ?? currentChallenge.scale?.iconEmoji}</span>
+                            <span className="text-2xl leading-none"><Picture emoji={v.emoji ?? currentChallenge.scale?.iconEmoji} /></span>
                             <span>{v.label}</span>
                           </LuminaButton>
                         ))}
@@ -1199,7 +1211,7 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
                     <LuminaPanel className="px-4 py-4">
                       <div className="flex flex-col items-center gap-2" data-collect="next-answer">
                         <LuminaSectionLabel accent="cyan" size="sm">Here is the next answer. Tap its row.</LuminaSectionLabel>
-                        <span className="text-5xl leading-none select-none" aria-label="the next answer">{answers[recorded]?.emoji}</span>
+                        <span className="text-5xl leading-none select-none" aria-label="the next answer"><Picture emoji={answers[recorded]?.emoji} /></span>
                         {placements.length > 0 ? (
                           <LuminaButton size="sm" tone="ghost" disabled={answerClosed} onClick={handleUndoRecord}>
                             Take back the last answer
@@ -1231,7 +1243,7 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
                   {pairRows && <div data-lever="pair-rows" className="text-sm text-cyan-200">{currentChallenge.graphLabel} and {currentChallenge.secondGraphLabel}, row by row</div>}
                   {isMakeGraph ? (
                     <div className="flex justify-center">
-                      <GraphBuildScene ref={graphSvgRef} bars={builtValues} disabled={!graphOpen}
+                      <GraphBuildScene ref={graphSvgRef} bars={builtValues} drawn={drawn} disabled={!graphOpen}
                         lineRow={graphRule && helpOn(LINE_LEVER) ? levelLineRow(graphRule) : null} counts={helpOn(COUNTS_LEVER)}
                         onAdd={i => setBar(i, 1)} onRemove={i => setBar(i, -1)} />
                     </div>
@@ -1420,6 +1432,7 @@ const BarModelSurface = ({ data, className, runtimePlanItemId }: BarModelProps) 
         </div>
       </LuminaCard>
     </div>
+    </Pictures.Provider>
   );
 };
 

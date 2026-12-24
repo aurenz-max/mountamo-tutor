@@ -18,7 +18,8 @@
     "Judge heal: a tap on a lot truck calls it to the first empty bay (a drag still works), and the lot problem's caption says so.",
     "Judge heal: grabbing a container that has one on top makes the top one wobble; containers have a 44px touch area; trucks at 0.6 so five fit; the lot problem's stage is shorter.",
     "Delivered containers in a town are drawn larger, one per row, so their tags can be read.",
-    "Blind round 2: the truck lot no longer overlaps the town cards on the lot problem."
+    "Blind round 2: the truck lot no longer overlaps the town cards on the lot problem.",
+    "12-24: library drawings for the towns on the tags, the truck signs and the map. Only the drawing changed."
   ],
   "problems": [
     {

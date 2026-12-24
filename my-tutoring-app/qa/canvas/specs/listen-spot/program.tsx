@@ -108,16 +108,16 @@ function Display({ params, lumina }) {
     const len = BAR_X2 - BAR_X1;
     if (b.material === 'metal') return (
       <g key={`bar-${i}`} id={`bar-${i + 1}`}>
-        <rect x={BAR_X1} y={y - 7} width={len} height="14" rx="2" fill="url(#steel)" stroke="#334155" strokeWidth="2" />
-        {Array.from({ length: 9 }, (_, j) => <rect key={j} x={BAR_X1 + 20 + j * 62} y={y + 7} width="26" height="6" fill="#57534e" />)}
+        <rect x={BAR_X1} y={y - 7} width={len} height="14" rx="2" fill="url(#steel)" stroke="#f1f5f9" strokeWidth="1.6" />
+        {Array.from({ length: 9 }, (_, j) => <rect key={j} x={BAR_X1 + 20 + j * 62} y={y + 7} width="26" height="6" fill="#7c4a26" stroke="#e0a26a" strokeWidth="1" />)}
       </g>
     );
     if (b.material === 'wood') return (
       <g key={`bar-${i}`}>
-        {Array.from({ length: 6 }, (_, j) => <rect key={j} x={BAR_X1 + 40 + j * 100} y={y + 9} width="10" height={GROUND - y - 9} fill="#92400e" />)}
+        {Array.from({ length: 6 }, (_, j) => <rect key={j} x={BAR_X1 + 40 + j * 100} y={y + 9} width="10" height={GROUND - y - 9} fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.2" />)}
         <g id={`bar-${i + 1}`}>
-          <rect x={BAR_X1} y={y - 9} width={len} height="18" rx="3" fill="#b45309" stroke="#78350f" strokeWidth="2" />
-          <path d={`M ${BAR_X1 + 10} ${y - 2} H ${BAR_X2 - 10}`} stroke="#92400e" strokeWidth="2" />
+          <rect x={BAR_X1} y={y - 9} width={len} height="18" rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.8" />
+          <path d={`M ${BAR_X1 + 10} ${y - 2} H ${BAR_X2 - 10}`} stroke="#e0a26a" strokeOpacity="0.45" strokeWidth="1.8" />
         </g>
       </g>
     );
@@ -126,9 +126,9 @@ function Display({ params, lumina }) {
       <g key={`bar-${i}`} id={`bar-${i + 1}`}>
         {Array.from({ length: n }, (_, j) => (
           <g key={j}>
-            <rect x={BAR_X1 + j * (len / n) + 2} y={y - 14} width={len / n - 4} height="28" rx="9" fill="#eab308" stroke="#a16207" strokeWidth="2" />
+            <rect x={BAR_X1 + j * (len / n) + 2} y={y - 14} width={len / n - 4} height="28" rx="9" fill="#d1a02a" /><rect x={BAR_X1 + j * (len / n) + 2} y={y - 14} width={len / n - 4} height="28" rx="9" fill={Art.fill.shade} stroke="#fde68a" strokeWidth="1.6" />
             <path d={`M ${BAR_X1 + j * (len / n) + 10} ${y - 5} h ${len / n - 20} M ${BAR_X1 + j * (len / n) + 10} ${y + 5} h ${len / n - 20}`}
-              stroke="#a16207" strokeWidth="1.5" />
+              stroke="#7c5a10" strokeWidth="1.6" strokeLinecap="round" />
           </g>
         ))}
       </g>
@@ -138,23 +138,24 @@ function Display({ params, lumina }) {
   const friend = () => {
     if (source === 'water') return (
       <g>
-        <text x={SRC_X} y={srcY + 16} textAnchor="middle" fontSize="42">🧒</text>
-        <text x={SRC_X + 2} y={srcY - 6} textAnchor="middle" fontSize="22">🤿</text>
-        <text x={SRC_X + 36} y={srcY + 24} textAnchor="middle" fontSize="20">🪨</text>
+        <Drawn x={SRC_X} y={srcY + 2} textAnchor="middle" dominantBaseline="middle" fontSize="62">🧒</Drawn>
+        <Drawn x={SRC_X + 3} y={srcY - 9} textAnchor="middle" dominantBaseline="middle" fontSize="27">🤿</Drawn>
+        <Drawn x={SRC_X + 38} y={srcY + 22} textAnchor="middle" dominantBaseline="middle" fontSize="20">🪨</Drawn><Drawn x={SRC_X + 50} y={srcY + 12} textAnchor="middle" dominantBaseline="middle" fontSize="17">🪨</Drawn>
         {[0, 1, 2].map(j => <circle key={j} cx={SRC_X + 8 + j * 6} cy={srcY - 30 - j * 14} r={3 + j} fill="none" stroke="#bfdbfe" strokeWidth="1.5" />)}
       </g>
     );
     if (source === 'air') return (
       <g>
-        <text x={SRC_X} y={srcY + 16} textAnchor="middle" fontSize="46">🧒</text>
-        <path d={`M ${SRC_X + 26} ${srcY - 22} q 10 -8 20 0 M ${SRC_X + 30} ${srcY - 32} q 14 -12 28 0`} stroke="#fde68a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <Drawn x={SRC_X} y={srcY - 34} textAnchor="middle" dominantBaseline="middle" fontSize="64">🧒</Drawn><rect x={SRC_X - 40} y={GROUND - 26} width="80" height="26" rx="4" fill="#5d6b84" /><rect x={SRC_X - 40} y={GROUND - 26} width="80" height="26" rx="4" fill={Art.fill.shade} stroke="#b8c6de" strokeWidth="1.6" /><path d={`M ${SRC_X - 40} ${GROUND - 13} h 80 M ${SRC_X - 14} ${GROUND - 26} v 13 M ${SRC_X + 14} ${GROUND - 26} v 13 M ${SRC_X} ${GROUND - 13} v 13`} stroke="#33415c" strokeWidth="1.8" />
+        <path d={`M ${SRC_X + 40} ${srcY - 42} q 9 8 0 17 M ${SRC_X + 51} ${srcY - 49} q 16 15 0 31`} stroke="#fde68a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
       </g>
     );
     return (
       <g>
-        <rect x={SRC_X - 8} y={GROUND - 110} width="16" height="110" rx="3" fill="#78716c" stroke="#d6d3d1" strokeWidth="2" />
-        <text x={SRC_X - 36} y={GROUND - 66} textAnchor="middle" fontSize="40">🧒</text>
-        <text x={SRC_X - 14} y={GROUND - 92} textAnchor="middle" fontSize="18">🪨</text>
+        <rect x={SRC_X - 8} y={GROUND - 110} width="16" height="110" rx="3" fill="#78716c" /><rect x={SRC_X - 8} y={GROUND - 110} width="16" height="110" rx="3" fill={Art.fill.cylinder} stroke="#e7e5e4" strokeWidth="1.8" />
+        <Drawn x={SRC_X - 42} y={GROUND - 62} textAnchor="middle" dominantBaseline="middle" fontSize="60">🧒</Drawn>
+        <rect x={SRC_X - 76} y={GROUND - 30} width="66" height="30" rx="4" fill="#5d6b84" /><rect x={SRC_X - 76} y={GROUND - 30} width="66" height="30" rx="4" fill={Art.fill.shade} stroke="#b8c6de" strokeWidth="1.6" /><path d={`M ${SRC_X - 76} ${GROUND - 15} h 66 M ${SRC_X - 54} ${GROUND - 30} v 15 M ${SRC_X - 30} ${GROUND - 30} v 15 M ${SRC_X - 42} ${GROUND - 15} v 15`} stroke="#33415c" strokeWidth="1.8" />
+        <Drawn x={SRC_X - 13} y={GROUND - 92} textAnchor="middle" dominantBaseline="middle" fontSize="20">🪨</Drawn>
       </g>
     );
   };
@@ -162,8 +163,8 @@ function Display({ params, lumina }) {
   const earPic = (p, key) => (
     <g key={key} id="ear" transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-      <circle r="26" fill="rgba(15,23,42,0.75)" stroke="#e2e8f0" strokeWidth="2.5" />
-      <text y="10" textAnchor="middle" fontSize="28">👂</text>
+      <circle r="26" fill="#22365e" fillOpacity="0.85" stroke="#e2e8f0" strokeWidth="2.5" />
+      <Drawn y="0" textAnchor="middle" dominantBaseline="middle" fontSize="38">👂</Drawn>
     </g>
   );
   const earAt = drag ? drag : ear ? ear : TRAY;
@@ -180,12 +181,15 @@ function Display({ params, lumina }) {
           </linearGradient>
         </defs>
         {/* sky and ground */}
-        <rect id="sky" x="0" y="0" width={W} height={GROUND} rx="12" fill="#0b1224" />
-        <rect x="0" y={GROUND} width={W} height={150} fill="#3f2d1d" />
-        <rect x="0" y={GROUND} width={W} height="8" fill="#166534" />
+        <Art.Defs />
+        <Art.Sky w={W} h={GROUND} time="night" />{[[150, 40], [250, 26], [300, 90], [470, 60], [560, 30], [640, 80], [40, 60], [420, 120]].map(([x, y], k) => <circle key={'st' + k} cx={x} cy={y} r={1.2 + (k % 3) * 0.4} fill="#fff" opacity="0.55" style={{ pointerEvents: 'none' }} />)}
+        <path d={`M 0 ${GROUND - 34} Q 130 ${GROUND - 78} 290 ${GROUND - 36} T 520 ${GROUND - 46} T ${W} ${GROUND - 40} V ${GROUND} H 0 Z`} fill="#0f3a35" stroke="#2f7f68" strokeWidth="1.6" style={{ pointerEvents: 'none' }} />
+        <rect id="sky" x="0" y="0" width={W} height={GROUND} fill="transparent" />
+        <rect x="0" y={GROUND} width={W} height={150} fill={Art.fill.soil} />
+        <rect x="0" y={GROUND} width={W} height="10" fill="#23703f" /><line x1="0" y1={GROUND} x2={W} y2={GROUND} stroke="#7be38f" strokeWidth="2" />
         {pond && (
           <g>
-            <rect id="pond" x={POND.x1} y={POND.top} width={POND.x2 - POND.x1} height={POND.bottom - POND.top} rx="10" fill="#1d4ed8" opacity="0.85" />
+            <rect id="pond" x={POND.x1} y={POND.top} width={POND.x2 - POND.x1} height={POND.bottom - POND.top} rx="10" fill="#0d4576" /><rect x={POND.x1} y={POND.top} width={POND.x2 - POND.x1} height={POND.bottom - POND.top} rx="10" fill={Art.fill.water} opacity="0.4" stroke="#bae6fd" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
             <path d={`M ${POND.x1 + 10} ${POND.top + 6} q 20 -6 40 0` + ' t 40 0'.repeat(Math.max(0, Math.floor((POND.x2 - POND.x1 - 20) / 40) - 1))}
               stroke="#93c5fd" strokeWidth="2" fill="none" />
           </g>
@@ -196,7 +200,7 @@ function Display({ params, lumina }) {
         <line x1={ZONE_X} y1="14" x2={ZONE_X} y2={GROUND + 136} stroke="#fbbf24" strokeWidth="2" strokeDasharray="8 6" />
         <text id="side-label" x={ZONE_X + 12} y="34" fill="#fde68a" fontSize="16" fontWeight="600">your side →</text>
         {/* the tray */}
-        <rect x="0" y={GROUND + 150} width={W} height={H - GROUND - 156} rx="12" fill="rgba(30,41,59,0.6)" stroke="#334155" strokeDasharray="5 5" />
+        <rect x="0" y={GROUND + 150} width={W} height={H - GROUND - 156} rx="12" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" strokeDasharray="6 5" />
         {!ear && !drag && <text x={TRAY.x + 40} y={TRAY.y + 6} fill="#e2e8f0" fontSize="15" fontWeight="600">your ear</text>}
         {earPic(earAt, 'ear')}
       </svg>

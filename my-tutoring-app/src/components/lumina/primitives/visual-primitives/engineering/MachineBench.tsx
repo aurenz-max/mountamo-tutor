@@ -10,6 +10,9 @@
  * While a run plays, the peg's circle and the slider's line are traced: that is the principle, drawn.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { LuminaDrawnSvg } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+import Art from '../../../things/placeArt';
 import {
   KIND_NAMES, hasBeam, isConverter, loadStage, endWord, type Build, type MachineChallenge, type Pose, type TrayPart,
 } from './machineModel';
@@ -32,7 +35,7 @@ const REST_TOP = SH + 2.0;
 const CAM_BASE = 0.2;
 const BIG_GEAR = 0.7, SMALL_GEAR = 0.3, STEP = 1.9;
 const FLUID = { oil: '#1f1a14', water: '#4aa8ff', air: '#e2e8f0' } as const;
-const C = { wood: '#a5703f', steel: '#b8c2cc', dark: '#56606b', brass: '#d4a440', red: '#d9483b', green: '#22a35a', blue: '#3b82f6', ink: '#0f172a' };
+const C = { wood: '#a5703f', steel: '#b8c2cc', dark: '#5d6978', brass: '#d4a440', red: '#a9493c', green: '#4c8464', blue: '#4a6f9c', ink: '#0f172a' };
 
 export function benchLayout(c: MachineChallenge) {
   const slot = c.stages.findIndex(s => isConverter(s.kind));
@@ -186,9 +189,9 @@ export const MachineBench: React.FC<MachineBenchProps> = ({ item: c, build, run,
     <div className={className} data-machine-scene="2d">
       <svg viewBox={`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`} className="h-full w-full" role="img"
         aria-label={`${c.name}: ${c.stages.map(s => (isConverter(s.kind) ? 'missing part' : KIND_NAMES[s.kind])).join(', then ')}`}>
-        <rect x={0} y={0} width={W} height={H} fill="#1e2a38" />
+        <Art.Scene w={Math.round(W)} h={Math.round(H)} place="table" life={false} decor={false} />
         {/* The bench top */}
-        <rect x={X(L.minX + 0.1)} y={Y(0)} width={(L.maxX - L.minX - 0.2) * S} height={0.22 * S} rx={6} fill={C.wood} />
+        <rect x={X(L.minX + 0.1)} y={Y(0)} width={(L.maxX - L.minX - 0.2) * S} height={0.22 * S} rx={6} fill={Art.fill.woodLight} stroke="#3b2312" strokeWidth={2} />
 
         {/* Spin stages, left to right */}
         {L.spin.map((s, i) => {
@@ -197,8 +200,9 @@ export const MachineBench: React.FC<MachineBenchProps> = ({ item: c, build, run,
           const r = wheelR(s.kind);
           return (
             <g key={i}>
-              <rect x={X(x) - 7} y={Y(SH)} width={14} height={SH * S} fill={C.dark} />
+              <rect x={X(x) - 7} y={Y(SH)} width={14} height={SH * S} fill={Art.fill.metal} stroke={C.ink} strokeWidth={1.5} />
               {s.kind === 'motor' && <rect x={X(x - 0.95)} y={Y(SH + 0.4)} width={0.75 * S} height={0.8 * S} rx={10} fill={C.blue} />}
+              {s.kind === 'motor' && <rect x={X(x - 0.95)} y={Y(SH + 0.4)} width={0.75 * S} height={0.8 * S} rx={10} fill={Art.fill.cylinder} />}
               {s.kind === 'water_wheel' && <rect x={X(x - 1.1)} y={Y(0.25)} width={2.2 * S} height={0.18 * S} fill="#4aa8ff" opacity={0.7} />}
               {s.kind === 'windmill' && <rect x={X(x) - 5} y={Y(SH + 2.6)} width={10} height={2.6 * S} fill={C.dark} />}
               <g transform={`translate(${X(x)},${Y(SH)}) rotate(${ang})`}>
@@ -222,11 +226,11 @@ export const MachineBench: React.FC<MachineBenchProps> = ({ item: c, build, run,
               {/* A belt from the shaft before to this pulley. */}
               {s.kind === 'belt' && (() => {
                 const px = L.xs[i - 1], pr = wheelR(L.spin[i - 1].kind);
-                return <g stroke="#111" strokeWidth={5} fill="none">
+                return <g stroke="#0a0d13" strokeWidth={6} fill="none">
                   <line x1={X(px)} y1={Y(SH + pr)} x2={X(x)} y2={Y(SH + r)} /><line x1={X(px)} y1={Y(SH - pr)} x2={X(x)} y2={Y(SH - r)} />
                 </g>;
               })()}
-              <text x={X(x)} y={Y(-0.5)} textAnchor="middle" fontSize={22} fill="#cbd5e1">{KIND_NAMES[s.kind]}</text>
+              <text x={X(x)} y={Y(-0.5)} textAnchor="middle" fontSize={22} fill="#f1f5f9">{KIND_NAMES[s.kind]}</text>
             </g>
           );
         })}
@@ -249,8 +253,8 @@ export const MachineBench: React.FC<MachineBenchProps> = ({ item: c, build, run,
         {/* The slot: the learner's wheel part */}
         {driver ? (
           <g transform={`translate(${X(sx)},${Y(SH)}) rotate(${deg(f.slotAngle)})`} {...tapProps('driver')}>
-            {driver.part === 'crank' && <><circle r={(driver.value + 0.12) * S} fill={C.red} /><circle cy={-driver.value * S} r={8} fill={C.steel} stroke={C.ink} strokeWidth={2} /></>}
-            {driver.part === 'cam' && <path d={camPath(driver.value)} fill={C.green} />}
+            {driver.part === 'crank' && <><circle r={(driver.value + 0.12) * S} fill={C.red} stroke={C.ink} strokeWidth={2} /><circle r={(driver.value + 0.12) * S - 5} fill="none" stroke="#fff" strokeOpacity={0.28} strokeWidth={3} /><circle cy={-driver.value * S} r={8} fill={C.steel} stroke={C.ink} strokeWidth={2} /></>}
+            {driver.part === 'cam' && <path d={camPath(driver.value)} fill={C.green} stroke={C.ink} strokeWidth={2} />}
             {driver.part === 'pinion' && <path d={gearPath(driver.value, 10)} fill={C.brass} />}
             <circle r={6} fill={C.dark} />
           </g>
@@ -289,18 +293,18 @@ export const MachineBench: React.FC<MachineBenchProps> = ({ item: c, build, run,
         })()}
 
         {/* The slider and the push rod up to the working end */}
-        <rect x={X(sx) - 14} y={Y(sliderY + 0.22)} width={28} height={0.22 * S} rx={4} fill={C.steel} stroke={C.ink} strokeWidth={2} />
+        <rect x={X(sx) - 14} y={Y(sliderY + 0.22)} width={28} height={0.22 * S} rx={4} fill={Art.fill.metal} stroke={C.ink} strokeWidth={2} />
         <line x1={X(sx)} y1={Y(sliderTop)} x2={X(L.beam ? L.slotX : sx)} y2={Y(rodTopY)} stroke={C.steel} strokeWidth={6} />
 
         {L.beam && (
           <g>
-            <rect x={X(pivot.x) - 9} y={Y(pivot.y)} width={18} height={pivot.y * S} fill={C.dark} />
+            <rect x={X(pivot.x) - 9} y={Y(pivot.y)} width={18} height={pivot.y * S} fill={Art.fill.metal} stroke={C.ink} strokeWidth={1.5} />
             <g transform={`translate(${X(pivot.x)},${Y(pivot.y)}) rotate(${-deg(tilt)})`}>
-              <rect x={-1.8 * S} y={-9} width={3.6 * S} height={18} rx={6} fill="#1e293b" stroke="#475569" strokeWidth={2} />
-              <path d={`M${1.75 * S},${-30} a30,30 0 0 1 0,60 z`} fill="#1e293b" stroke="#475569" strokeWidth={2} />
+              <rect x={-1.8 * S} y={-9} width={3.6 * S} height={18} rx={6} fill={Art.fill.gold} stroke="#3a2608" strokeWidth={2} />
+              <path d={`M${1.75 * S},${-30} a30,30 0 0 1 0,60 z`} fill={Art.fill.gold} stroke="#3a2608" strokeWidth={2} />
             </g>
             <line x1={X(L.endX)} y1={Y(headY)} x2={X(L.endX)} y2={Y(loadY + 0.1)} stroke={C.dark} strokeWidth={3} />
-            <text x={X(pivot.x)} y={Y(pivot.y + 0.45)} textAnchor="middle" fontSize={22} fill="#cbd5e1">{KIND_NAMES.walking_beam}</text>
+            <text x={X(pivot.x)} y={Y(pivot.y + 0.45)} textAnchor="middle" fontSize={22} fill="#f1f5f9">{KIND_NAMES.walking_beam}</text>
           </g>
         )}
         {!L.beam && L.load === 'stamp' && (
@@ -338,10 +342,9 @@ export const MachineBench: React.FC<MachineBenchProps> = ({ item: c, build, run,
             {recentEffect && [0, 1, 2].map(k => <circle key={k} cx={X(L.endX) - 30 + k * 30} cy={Y(0.6) - k * 3} r={4} fill={fluid} />)}
           </>}
           {L.load === 'figure' && <g transform={`translate(${X(L.endX)},${Y(loadY + 0.25)})`}>
-            <ellipse rx={28} ry={20} fill="#f59e0b" /><circle cx={24} cy={-20} r={13} fill="#f59e0b" />
-            <polygon points="36,-22 50,-18 36,-14" fill={C.red} /><circle cx={27} cy={-23} r={2.5} fill={C.ink} />
+            <LuminaDrawnSvg set={drawnSet([':bird'])} emoji=":bird" x={4} y={-10} size={72} />
           </g>}
-          <text x={X(L.endX) + (L.beam ? 70 : 90)} y={Y(L.beam ? 1.6 : REST_TOP + 0.6)} fontSize={22} fill="#cbd5e1">{KIND_NAMES[L.load] === 'Figure' ? 'Bird' : KIND_NAMES[L.load]}</text>
+          <text x={X(L.endX) + (L.beam ? 70 : 90)} y={Y(L.beam ? 1.6 : REST_TOP + 0.6)} fontSize={22} fill="#f1f5f9">{KIND_NAMES[L.load] === 'Figure' ? 'Bird' : KIND_NAMES[L.load]}</text>
         </g>
 
         {/* The problem, shown: the wheel spins; the working end has to go up and down. */}

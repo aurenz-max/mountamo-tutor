@@ -13,7 +13,9 @@ import { checkFetch, checkNotice } from '../../../utils/helpAvailability';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt, LuminaReadAloud,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { StoryPlannerMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -66,6 +68,9 @@ export interface StoryPlannerData {
   exhibitId?: string;
   onEvaluationSubmit?: (result: PrimitiveEvaluationResult<StoryPlannerMetrics>) => void;
 }
+
+/** The drawings for picture options shown together, or null when one of them has none. */
+const pictureArt = (options: string[]) => drawnSet(options.map(c => splitPictureOption(c).emoji || '⭐'));
 
 interface StoryPlannerProps {
   data: StoryPlannerData;
@@ -255,7 +260,7 @@ function StoryPlannerSurface({ data, className, runtimePlanItemId }: StoryPlanne
             )}
             {picture && Object.keys(picks).length > 0 && (
               <div data-testid="sp-picks" aria-label="Your story so far" className="flex justify-center gap-3 text-4xl">
-                {Object.values(picks).map(c => <span key={c} aria-hidden>{splitPictureOption(c).emoji || '⭐'}</span>)}
+                {Object.values(picks).map(c => <span key={c} aria-hidden><LuminaDrawn set={pictureArt(Object.values(picks))} emoji={splitPictureOption(c).emoji || '⭐'} grow={1.25} /></span>)}
               </div>
             )}
             {plan.length > 0 && !picture && (
@@ -278,7 +283,7 @@ function StoryPlannerSurface({ data, className, runtimePlanItemId }: StoryPlanne
                       <div key={c} className="flex flex-col items-center gap-1">
                         <button type="button" aria-label={o.label} disabled={blocked} onClick={() => pick(card.id, c)}
                           className="flex w-full flex-col items-center rounded-2xl border border-white/15 bg-white/5 p-3 hover:bg-white/10">
-                          <span className="text-5xl" aria-hidden>{o.emoji}</span><span className="mt-1 text-xs text-slate-300">{o.label}</span>
+                          <span className="text-5xl" aria-hidden><LuminaDrawn set={pictureArt(card.choices)} emoji={o.emoji} grow={1.25} /></span><span className="mt-1 text-xs text-slate-300">{o.label}</span>
                         </button>
                         <LuminaReadAloud iconOnly size="sm" label={`hear ${o.label}`} onClick={() => read(c)} />
                       </div>); })}
@@ -290,14 +295,14 @@ function StoryPlannerSurface({ data, className, runtimePlanItemId }: StoryPlanne
                     {order.map((id, n) => { const o = splitPictureOption(current.events.find(e => e.id === id)?.text ?? ''); return (
                       <button key={id} type="button" aria-label={`${o.label} — tap to take it back out`} disabled={blocked} onClick={() => toggle(id)}
                         className="flex w-full items-center gap-3 rounded-lg border border-cyan-300/30 bg-cyan-500/10 px-3 py-2 text-left text-cyan-50">
-                        <span className="text-lg font-bold">{n + 1}</span><span className="text-3xl" aria-hidden>{o.emoji}</span><span className="text-sm">{o.label}</span></button>); })}
+                        <span className="text-lg font-bold">{n + 1}</span><span className="text-3xl" aria-hidden><LuminaDrawn set={pictureArt(current.events.map(e => e.text))} emoji={o.emoji} grow={1.4} /></span><span className="text-sm">{o.label}</span></button>); })}
                   </div>
                   <div className="grid gap-2" role="group" aria-label="Events">
                     {boardOf(current).filter(e => !order.includes(e.id)).map(e => { const o = splitPictureOption(e.text); return (
                       <span key={e.id} className="flex items-center gap-2">
                         <button type="button" aria-label={o.label} disabled={blocked} onClick={() => toggle(e.id)}
                           className="flex flex-1 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-left text-slate-100 hover:bg-white/10">
-                          <span className="text-3xl" aria-hidden>{o.emoji}</span><span className="text-sm">{o.label}</span></button>
+                          <span className="text-3xl" aria-hidden><LuminaDrawn set={pictureArt(current.events.map(e => e.text))} emoji={o.emoji} grow={1.4} /></span><span className="text-sm">{o.label}</span></button>
                         <LuminaReadAloud iconOnly size="sm" label={`hear ${o.label}`} onClick={() => read(e.text)} />
                       </span>); })}
                   </div>

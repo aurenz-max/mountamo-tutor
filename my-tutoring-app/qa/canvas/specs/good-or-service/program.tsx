@@ -14,9 +14,9 @@ function Display({ params, lumina }) {
     balloons: { good: true, big: '🎈', small: '🎈', says: 'balloons on strings' },
     shoes: { good: true, big: '👟', small: '👞', says: 'shoes on a rack' },
     flowers: { good: true, big: '💐', small: '🌷', says: 'flowers in buckets' },
-    books: { good: true, big: '📚', small: '📕', says: 'a pile of books' },
+    books: { good: true, big: '📚', small: '📚', says: 'a pile of books' },
     carrots: { good: true, big: '🥕', small: '🥬', says: 'carrots and lettuce in a box' },
-    icecream: { good: true, big: '🍦', small: '🍨', says: 'ice cream cones' },
+    icecream: { good: true, big: '🍦', small: '🍦', says: 'ice cream cones' },
     pizza: { good: true, big: '🍕', small: '📦', says: 'a pizza on the counter, with a pizza box' },
     medicine: { good: true, big: '💊', small: '🧴', says: 'medicine bottles and pills on a shelf' },
     // services: a worker doing a job for someone
@@ -79,23 +79,25 @@ function Display({ params, lumina }) {
 
   const toggle = i => setPicked(p => p.map((v, j) => (j === i ? !v : v)));
 
+  // A shop awning: striped canvas in folds with a scalloped edge, lit from above.
+  const awningArt = (x, y, w, h, n, color) => { const s = w / n; return <g>
+    {Array.from({ length: n }, (_, k) => { const d = `M ${x + k * s} ${y} h ${s} v ${h} q ${-s / 2} ${s * 0.42} ${-s} 0 z`; return <g key={k}><path d={d} fill={k % 2 ? '#e8e2d4' : color} /><path d={d} fill={Art.fill.shade} /></g>; })}
+    <path d={`M ${x} ${y + h} ${Array.from({ length: n }, () => `q ${s / 2} ${s * 0.42} ${s} 0`).join(' ')}`} fill="none" stroke={Art.line(color)} strokeWidth="1.8" />
+    <rect x={x - 3} y={y - 4} width={w + 6} height="7" rx="3.5" fill={Art.fill.wood} stroke="#ffcb8a" strokeWidth="1" />
+  </g>; };
   const place = (k, i) => {
     const { x, y } = pos(i);
     const kind = KINDS[k];
     const on = picked[i];
-    const stripes = [0, 1, 2, 3].map(s => (
-      <rect key={s} x={x + 8 + s * 28 + 14} y={y} width="14" height="24" fill="#f1f5f9" opacity="0.85" />
-    ));
     return (
       <g key={i} id={`place-${i + 1}`} onClick={() => toggle(i)} style={{ cursor: 'pointer' }}>
         <rect x={x} y={y} width={CW} height={CH} rx="12" fill={on ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-        <rect x={x + 8} y={y} width={CW - 16} height="24" rx="4" fill={AWNING[i % AWNING.length]} />
-        {stripes}
-        <path d={`M ${x + 8} ${y + 24} ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(s => `q 7.4 10 14.9 0`).join(' ')}`} fill={AWNING[i % AWNING.length]} />
-        {kind.who && <text x={x + 26} y={y + 106} textAnchor="middle" dominantBaseline="middle" fontSize="32">{kind.who}</text>}
-        <text x={x + (kind.who ? 74 : 62)} y={y + 92} textAnchor="middle" dominantBaseline="middle" fontSize="58">{kind.big}</text>
-        <text x={x + (kind.who ? 124 : 116)} y={y + 112} textAnchor="middle" dominantBaseline="middle" fontSize="34">{kind.small}</text>
-        <rect x={x + 10} y={y + CH - 10} width={CW - 20} height="4" rx="2" fill="#475569" />
+        <ellipse cx={x + CW / 2} cy={y + 84} rx={CW * 0.46} ry="52" fill={Art.fill.glow} opacity="0.16" />
+        {awningArt(x + 4, y + 2, CW - 8, 21, 9, AWNING[i % AWNING.length])}
+        {kind.who && <Drawn x={x + 29} y={y + 104} textAnchor="middle" dominantBaseline="middle" fontSize="48">{kind.who}</Drawn>}
+        <Drawn lift x={x + (kind.who ? 82 : 58)} y={y + 86} textAnchor="middle" dominantBaseline="middle" fontSize={kind.who ? 56 : 66}>{kind.big}</Drawn>
+        <Drawn lift x={x + (kind.who ? 124 : 117)} y={y + 110} textAnchor="middle" dominantBaseline="middle" fontSize="38">{kind.small}</Drawn>
+        <rect x={x + 6} y={y + CH - 14} width={CW - 12} height="8" rx="3" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1" />
         {on && <rect x={x - 5} y={y - 5} width={CW + 10} height={CH + 10} rx="16" fill="none" stroke="#22d3ee" strokeWidth="5" />}
       </g>
     );
@@ -104,12 +106,12 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Main Street" caption="Tap a picture to pick it. Tap it again to put it back.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         {/* the road between the two rows */}
-        <rect x="0" y="186" width={W} height="54" fill="#1f2937" />
-        <line x1="0" y1="213" x2={W} y2="213" stroke="#fbbf24" strokeWidth="3" strokeDasharray="22 16" opacity="0.7" />
-        <rect x="0" y="180" width={W} height="6" fill="#475569" />
-        <rect x="0" y="240" width={W} height="6" fill="#475569" />
+        <rect x="0" y="180" width={W} height="66" fill="#3a475c" /><path d={`M 0 180 H ${W} M 0 246 H ${W}`} stroke="#93a5c4" strokeWidth="1.5" />
+        {Array.from({ length: 17 }, (_, k) => <path key={k} d={`M ${k * 42 + 10} 180 v 7 M ${k * 42 + 10} 239 v 7`} stroke="#6b7c99" strokeWidth="1.5" />)}
+        <rect x="0" y="187" width={W} height="52" fill="#141c2c" /><path d={`M 0 187 H ${W} M 0 239 H ${W}`} stroke="#c3d0e8" strokeOpacity="0.7" strokeWidth="1.5" />
+        <line x1="0" y1="213" x2={W} y2="213" stroke="#fbbf24" strokeWidth="3" strokeDasharray="22 16" opacity="0.85" />
         {list.map((k, i) => place(k, i))}
       </svg>
     </Panel>

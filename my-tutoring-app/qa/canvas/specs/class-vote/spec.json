@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "Turns: Ben and Cal were drawn with two emoji that render as the same face; each child now has a distinct face",
-    "Vote cards widened so the choice picture reads at the same size as the face"
+    "Vote cards widened so the choice picture reads at the same size as the face",
+    "2026-12-24: redrawn in Lumina's look: library drawings, a woven carpet and a wooden swing on a frame. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "subject": "SOCIAL_STUDIES",

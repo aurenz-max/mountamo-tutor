@@ -13,6 +13,7 @@
  * A word the library lacks is made and kept by the backend while the activity runs, so a later item or the next lesson has it.
  */
 import { useEffect, useState } from 'react';
+import { drawnSet, namesColour, type DrawnThing } from '../things/things';
 
 /**
  * `moving` is a drawing that animates by itself. A set shows drawings still, so a child can think; `LuminaPicture` lets one move
@@ -28,7 +29,8 @@ export interface PictureWord { word: string; emoji?: string; picture?: StoredPic
 /** What a set of cards shows. `waiting` is short: see the waits below. */
 export type PictureSet =
   | { state: 'waiting' }
-  | { state: 'emoji' }
+  /** `drawn`: Lumina's own drawings for the emoji, when every one of them has one. */
+  | { state: 'emoji'; drawn?: ReadonlyMap<string, DrawnThing> | null }
   | { state: 'pictures'; formOf: (word: string) => PictureForm; srcOf: (word: string) => string;
       /** The moving form of a drawing on show, when there is one. */
       movingOf?: (word: string) => string | undefined };
@@ -122,7 +124,8 @@ export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   if (!words.length) return { state: 'emoji' };
-  return shown?.key === key ? shown.set : { state: 'waiting' };
+  if (shown?.key !== key) return { state: 'waiting' };
+  return shown.set.state === 'emoji' ? { state: 'emoji', drawn: namesColour(words.map(w => w.word)) ? null : drawnSet(words.map(w => w.emoji ?? '')) } : shown.set;
 }
 
 /** The pictures of the open item, and a first request for those of the later ones, so that they are here when those open. */

@@ -18,7 +18,8 @@
     "Shown only: the answer is a placement.",
     "Eval heal 11-28 (judge): problem 3 marked a tractor at the garage wrong, and a mechanic does fix tractors. The farmer tool is now a milk bucket and the spare tool is a bowl. Problem 1 has a spare helper and problem 3 a spare tool, so the last drag is not forced. The clinic shows a syringe and bandages (a bed read as a bedroom) and the garage a toolbox (the oil drum was not recognisable). Helper pictures are larger.",
     "Eval heal 11-28 (blind play and judge, round 2): on problem 3 the spare bowl made bucket-to-the-fire-engine plus bowl-to-the-cows a fair-looking answer. The spare is now a fishing rod, which fits nowhere. Problem 4 has a spare wrench so its last drag is not forced.",
-    "Eval heal 11-28 (judge, round 3): the spare wrench on problem 4 was a fair tool for the builder and Check refused it; the spare is now a mixing bowl, which fits no place there. The problem 1 ask says one helper has no place."
+    "Eval heal 11-28 (judge, round 3): the spare wrench on problem 4 was a fair tool for the builder and Check refused it; the spare is now a mixing bowl, which fits no place there. The problem 1 ask says one helper has no place.",
+    "2026-12-24: redrawn in Lumina's look: boarded buildings with tiled roofs, a night field outdoors, and library drawings for the helpers, tools and things. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

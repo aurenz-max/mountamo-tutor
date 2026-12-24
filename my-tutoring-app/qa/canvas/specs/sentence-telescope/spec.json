@@ -10,7 +10,8 @@
  "program": "program.tsx",
  "polish": [
   "Each section is labeled with the question it answers (where? when? how?), so a phrase that answers another question is a miss, not only a phrase the picture does not show",
-  "A Read my sentence button reads the whole sentence as built, so the child can hear whether it makes sense"
+  "A Read my sentence button reads the whole sentence as built, so the child can hear whether it makes sense",
+  "2026-12-24: redrawn in Lumina's look: each sentence is shown in a lit place at night with library drawings, and the phrase cards are dark with light words. Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "serves": {
   "subject": "LANGUAGE_ARTS",

@@ -124,7 +124,7 @@ function Display({ params, lumina }) {
       return (
         <g key={'f' + j} id={'friend-' + j}>
           <circle cx={f.x} cy={f.y} r="34" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-          <text x={f.x} y={f.y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="40">{FACES[j % FACES.length]}</text>
+          <Drawn x={f.x} y={f.y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="54">{FACES[j % FACES.length]}</Drawn>
           <rect x={f.x - 38} y={f.y + 48} width="76" height="76" rx="12" fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />
         </g>
       );
@@ -135,7 +135,7 @@ function Display({ params, lumina }) {
         <g key={'t' + i} id={'toy-' + i} transform={`translate(${p.x}, ${p.y}) scale(${p.s})`} onPointerDown={e => grab(i, e)} onPointerUp={drop}
           onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
           <circle r="30" fill={held ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-          <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="36">{toyKinds[i % toyKinds.length]}</text>
+          <Drawn lift y="1" textAnchor="middle" dominantBaseline="middle" fontSize="42">{toyKinds[i % toyKinds.length]}</Drawn>
         </g>
       );
     };
@@ -143,9 +143,9 @@ function Display({ params, lumina }) {
     return (
       <Panel title="Not Enough Toys" caption="Drag a toy to a friend. Drag it back to the box to take it away.">
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
-          <rect x={bx} y={BOX_Y} width={bw} height={BOX_H} rx="14" fill="#78350f" stroke="#b45309" strokeWidth="3" />
-          <rect x={bx} y={BOX_Y} width={bw} height="18" rx="8" fill="#92400e" />
+          <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
+          <rect x={bx} y={BOX_Y} width={bw} height={BOX_H} rx="10" fill="#7b4b26" /><rect x={bx} y={BOX_Y} width={bw} height={BOX_H} rx="10" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="2" />{[0.45, 0.72].map(f => <path key={f} d={`M ${bx + 4} ${BOX_Y + BOX_H * f} h ${bw - 8}`} stroke="#4a2a12" strokeWidth="2" />)}
+          <rect x={bx} y={BOX_Y} width={bw} height="18" rx="8" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1.5" />
           {Array.from({ length: nFriends }, (_, j) => friend(j))}
           {order.map(toy)}
         </svg>
@@ -184,7 +184,7 @@ function Display({ params, lumina }) {
       <g key={'k' + j} id={'kid-' + j} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(j, e)} onPointerUp={dropKid}
         onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
         <circle r="30" fill={held ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-        <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="36">{FACES[j % FACES.length]}</text>
+        <Drawn y="1" textAnchor="middle" dominantBaseline="middle" fontSize="48">{FACES[j % FACES.length]}</Drawn>
       </g>
     );
   };
@@ -193,7 +193,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Bike Turns" caption="Drag a friend onto a bike. Each row is one turn.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         <rect x="20" y={LINE_Y - 44} width={W - 40} height="88" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <line x1={rowX0 - 34} y1={ROW0 + 14} x2={rowX0 - 34} y2={H - 20} stroke="#64748b" strokeWidth="3" markerEnd="url(#down)" />
         <defs><marker id="down" markerWidth="10" markerHeight="10" refX="5" refY="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b" /></marker></defs>
@@ -204,7 +204,7 @@ function Display({ params, lumina }) {
               const q = seatAt(r, s);
               return (
                 <g key={s} id={'seat-' + r + '-' + s}>
-                  <text x={q.x - 62} y={q.y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="38">{ride}</text>
+                  <Drawn lift x={q.x - 63} y={q.y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="37">{ride}</Drawn>
                   <circle cx={q.x} cy={q.y} r="32" fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />
                 </g>
               );

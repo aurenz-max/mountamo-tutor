@@ -93,25 +93,26 @@ function Display({ params, lumina }) {
       return <g key={i} id={'vote-' + i} transform={`translate(${p.x}, ${p.y}) scale(${s})`}
         style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(i, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
         <rect x="-36" y="-30" width="72" height="60" rx="10" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-        <text x="-14" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="28">{faces[i % faces.length]}</text>
-        <text x="16" y="4" textAnchor="middle" dominantBaseline="middle" fontSize="28">{pic}</text>
+        <Drawn x="-16" y="0" textAnchor="middle" dominantBaseline="middle" fontSize="36">{faces[i % faces.length]}</Drawn>
+        <Drawn lift x="17" y="3" textAnchor="middle" dominantBaseline="middle" fontSize="32">{pic}</Drawn>
       </g>;
     };
     const star = (id, x, label) => (
       <g key={id} id={'pick-' + id} transform={`translate(${x}, 516)`} style={{ cursor: 'pointer' }} onClick={() => setPick(p => (p === id ? null : id))}>
         <circle r="24" fill={pick === id ? '#334155' : '#1e293b'} stroke={pick === id ? '#e2e8f0' : '#475569'} strokeWidth={pick === id ? 4 : 2} />
-        <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="24">{label}</text>
+        <Drawn y="1" textAnchor="middle" dominantBaseline="middle" fontSize="30">{label}</Drawn>
       </g>);
     return (
       <Panel>
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
           style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-          <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-          <rect x="10" y="10" width={W - 20} height="205" rx="18" fill="#3b0764" opacity="0.55" />
+          <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
+          <rect x="10" y="10" width={W - 20} height="205" rx="18" fill="#2b1650" /><rect x="10" y="10" width={W - 20} height="205" rx="18" fill={Art.fill.shade} stroke="#b79be8" strokeWidth="2" />
+          <rect x="19" y="19" width={W - 38} height="187" rx="12" fill="none" stroke="#8a63cf" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" /><rect x="26" y="26" width={W - 52} height="173" rx="8" fill="none" stroke="#6b46b8" strokeWidth="1.5" />
           {choices.map((c, ci) => <g key={c.id} id={'col-' + c.id}>
             <rect x={ci * colW + 14} y="230" width={colW - 28} height={BASE - 230} rx="8" fill="#1e293b" stroke="#334155" strokeWidth="2" />
             {Array.from({ length: Math.floor((BASE - 236) / CELL) }, (_, k) => <line key={k} x1={ci * colW + 18} x2={(ci + 1) * colW - 18} y1={BASE - k * CELL} y2={BASE - k * CELL} stroke="#334155" />)}
-            <text x={ci * colW + colW / 2} y={BASE + 24} textAnchor="middle" dominantBaseline="middle" fontSize="30">{c.pic}</text>
+            <Drawn x={ci * colW + colW / 2} y={BASE + 22} textAnchor="middle" dominantBaseline="middle" lift fontSize="38">{c.pic}</Drawn>
           </g>)}
           {choices.map((c, ci) => star(c.id, ci * colW + colW / 2 - (ci === choices.length - 1 ? 0 : 0), '⭐'))}
           {star('tie', W - 34, '🤝')}
@@ -139,14 +140,14 @@ function Display({ params, lumina }) {
     const held = drag && drag.kid === k.id && drag.x !== undefined;
     return <g key={k.id}>
       <g transform={`translate(${kidX(i)}, 120)`}>
-        <circle r="34" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="40">{k.pic}</text>
+        <circle r="34" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+        <Drawn y="1" textAnchor="middle" dominantBaseline="middle" fontSize="54">{k.pic}</Drawn>
         <text y="56" textAnchor="middle" fontSize="18" fill="#cbd5e1">{k.name}</text>
       </g>
       <g id={'kid-' + k.id} transform={`translate(${held ? drag.x : kidX(i)}, ${held ? drag.y : 120})`} style={{ cursor: 'grab', touchAction: 'none' }}
         onPointerDown={e => grabKid(k.id, e)} onPointerUp={onUpKid} onPointerCancel={() => setDrag(null)} opacity={held ? 1 : 0.001}>
         <circle r="34" fill="#1e293b" />
-        <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="40">{k.pic}</text>
+        <Drawn y="1" textAnchor="middle" dominantBaseline="middle" fontSize="54">{k.pic}</Drawn>
       </g>
     </g>;
   };
@@ -154,20 +155,21 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} 460`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height="460" fill="#0f172a" />
+        <rect x="0" y="0" width={W} height="460" fill="#0f172a" /><Art.Defs />
         {/* the swing */}
         <g transform="translate(60, 250)">
-          <line x1="-30" y1="-60" x2="30" y2="-60" stroke="#94a3b8" strokeWidth="6" />
-          <line x1="-20" y1="-60" x2="-20" y2="-10" stroke="#94a3b8" strokeWidth="2" />
-          <line x1="20" y1="-60" x2="20" y2="-10" stroke="#94a3b8" strokeWidth="2" />
-          <rect x="-26" y="-12" width="52" height="8" rx="3" fill="#f59e0b" />
+          <Art.Shadow x={0} y={20} w={110} h={5} />
+          {[-1, 1].map(s => <g key={s} strokeLinecap="round"><path d={`M ${s * 32} -82 L ${s * 44} 18 M ${s * 32} -82 L ${s * 24} 12`} stroke="#8a5a30" strokeWidth="7" /><path d={`M ${s * 32 - 1.5} -82 L ${s * 44 - 1.5} 18`} stroke="#e8b27a" strokeWidth="1.5" /></g>)}
+          <rect x="-40" y="-88" width="80" height="9" rx="4" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1.5" />
+          {[-17, 17].map(x => <line key={x} x1={x} y1="-79" x2={x} y2="-12" stroke="#c9d6ea" strokeWidth="2.5" strokeDasharray="4 2" />)}
+          <rect x="-25" y="-14" width="50" height="9" rx="3" fill="#ef9b3c" /><rect x="-25" y="-14" width="50" height="9" rx="3" fill={Art.fill.shade} stroke="#ffd79a" strokeWidth="1.5" />
         </g>
         <line x1={sx(0) - slotW / 2} y1={SLOT_Y + 52} x2={sx(nSlots - 1) + slotW / 2 - 10} y2={SLOT_Y + 52} stroke="#64748b" strokeWidth="3" markerEnd="url(#arr)" />
         <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b" /></marker></defs>
         {slots.map((s, i) => <g key={i} id={'slot-' + i} onClick={() => setSlots(v => v.map((x, j) => (j === i ? null : x)))} style={{ cursor: 'pointer' }}>
           <rect x={sx(i) - slotW / 2 + 4} y={SLOT_Y - 36} width={slotW - 8} height="72" rx="10" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray={s ? '0' : '6 4'} />
           <text x={sx(i)} y={SLOT_Y - 48} textAnchor="middle" fontSize="16" fill="#94a3b8">{i + 1}</text>
-          {s && <text x={sx(i)} y={SLOT_Y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="36">{kids.find(k => k.id === s).pic}</text>}
+          {s && <Drawn x={sx(i)} y={SLOT_Y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="50">{kids.find(k => k.id === s).pic}</Drawn>}
         </g>)}
         {kids.map(kidFace)}
       </svg>

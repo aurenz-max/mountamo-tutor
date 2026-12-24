@@ -51,7 +51,7 @@ function Display({ params, lumina }) {
     <Panel title="The Meadow" caption="Use your voice. Watch who hears it.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="svLip" gradientUnits="userSpaceOnUse" x1="0" y1={G} x2="0" y2={H}><stop offset="0" stopColor={evening ? '#65a30d' : '#4ade80'} /><stop offset="1" stopColor={evening ? '#3f6212' : '#16a34a'} /></linearGradient>
+          <linearGradient id="svLip" gradientUnits="userSpaceOnUse" x1="0" y1={G} x2="0" y2={H}><stop offset="0" stopColor={evening ? '#3d4a1c' : '#1c6b43'} /><stop offset="1" stopColor={evening ? '#2b3518' : '#124d33'} /></linearGradient>
           <clipPath id="svHole"><rect x={BX - 90} y="0" width="180" height={HOLE} /></clipPath>
         </defs>
         <Art.Scene w={W} h={H} place="meadow" time={evening ? 'dusk' : 'day'} ground={G} decor={false} sun={{ x: hasLion ? 404 : 590, y: 70 }} clouds={hasLion ? 1 : 2} front>
@@ -72,7 +72,7 @@ function Display({ params, lumina }) {
             </g>
           </g>
           <ellipse cx={BX} cy={HOLE} rx="62" ry="16" fill="#3f2a14" />
-          <path d={`M ${BX - 90} ${HOLE + 4} Q ${BX} ${HOLE + 36} ${BX + 90} ${HOLE + 4} L ${BX + 90} ${HOLE + 40} L ${BX - 90} ${HOLE + 40} Z`} fill="url(#svLip)" />
+          <path d={`M ${BX - 90} ${HOLE + 4} Q ${BX} ${HOLE + 36} ${BX + 90} ${HOLE + 4} Q ${BX + 60} ${HOLE + 40} ${BX} ${HOLE + 42} Q ${BX - 60} ${HOLE + 40} ${BX - 90} ${HOLE + 4} Z`} fill="url(#svLip)" />
           <path d={`M ${BX - 74} ${HOLE + 2} Q ${BX} ${HOLE + 26} ${BX + 74} ${HOLE + 2}`} stroke="#8a5a2b" strokeWidth="8" fill="none" strokeLinecap="round" />
           <Art.Burst x={BX} y={HOLE - 6} kind="leaves" play={moves || null} />
         </g>}
@@ -82,7 +82,7 @@ function Display({ params, lumina }) {
           {[1, 2, 3].map(k => <path key={k} d={`M ${-40 - k * 26} 0 A ${40 + k * 26} ${40 + k * 26} 0 0 1 ${40 + k * 26} 0`} fill="none" stroke="#f8fafc" strokeWidth="5" strokeLinecap="round"
             opacity={ring * 3 >= k - 0.6 ? 0.85 : 0.12} style={{ transition: 'opacity .1s' }} />)}
           <circle r="34" fill="#fde68a" stroke="#ffe26e" strokeWidth="3" /><circle r="34" fill={Art.fill.sheen} />
-          <text y="12" textAnchor="middle" fontSize="34">🧒</text>
+          <Drawn y="12" textAnchor="middle" fontSize="34">🧒</Drawn>
         </g>
         </Art.Scene>
       </svg>

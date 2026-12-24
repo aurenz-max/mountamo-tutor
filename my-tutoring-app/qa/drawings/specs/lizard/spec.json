@@ -1,0 +1,23 @@
+{
+ "id": "lizard",
+ "words": [
+  "lizard",
+  "gecko"
+ ],
+ "emoji": [
+  "🦎"
+ ],
+ "kind": "animal",
+ "subject": "a green lizard with a long tail",
+ "about": "A small animal with dry scales and a long tail.",
+ "shows": [
+  "reptiles",
+  "desert",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it has scales, four short legs and a long tail",
+  "stand_in": "🦎"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "polar-bear",
+ "words": [
+  "polar bear",
+  "white bear"
+ ],
+ "emoji": [
+  "🐻‍❄️"
+ ],
+ "kind": "animal",
+ "subject": "a big white polar bear walking",
+ "about": "A huge white bear that lives on the ice.",
+ "shows": [
+  "arctic",
+  "ice",
+  "winter",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is white and lives on the ice",
+  "stand_in": "🐻‍❄️"
+ }
+}

@@ -1,5 +1,7 @@
 'use client';
 
+import { LuminaDrawn } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -261,7 +263,7 @@ const PPEStation: React.FC<{
             onClick={() => !submitted && onTogglePPE(key)}
             disabled={submitted}
           >
-            <span className="text-2xl">{item.icon}</span>
+            <span className="text-2xl"><LuminaDrawn set={drawnSet(Object.values(PPE_ITEMS).map((p) => p.icon))} emoji={item.icon} grow={1.5} /></span>
             <span className="text-slate-200 text-xs font-medium text-center">{item.label}</span>
             {showResult && (
               <span className={`text-[9px] ${

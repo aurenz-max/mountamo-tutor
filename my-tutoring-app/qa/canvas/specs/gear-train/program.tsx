@@ -200,7 +200,7 @@ function Display({ params, lumina }) {
           <circle r="58" fill="#be123c" stroke="#4c0519" strokeWidth="2" />
           {Array.from({ length: 8 }, (_, k) => <path key={k} d={`M 0 0 L ${58 * Math.cos(k * Math.PI / 4)} ${58 * Math.sin(k * Math.PI / 4)} A 58 58 0 0 1 ${58 * Math.cos((k + 0.5) * Math.PI / 4)} ${58 * Math.sin((k + 0.5) * Math.PI / 4)} Z`} fill="#fde68a" />)}
           <circle r="58" fill="url(#gt-shade)" />
-          {[0, 90, 180, 270].map((d) => <text key={d} transform={`rotate(${d}) translate(0 -36) rotate(90)`} textAnchor="middle" dominantBaseline="middle" fontSize="24">🐎</text>)}
+          {[0, 90, 180, 270].map((d) => <g key={d} transform={`rotate(${d}) translate(0 -36) rotate(90)`}><Drawn x="0" y="0" textAnchor="middle" dominantBaseline="middle" fontSize="30">🐎</Drawn></g>)}
           <circle r="12" fill="#facc15" stroke="#713f12" strokeWidth="2" />
         </g>
       </g>

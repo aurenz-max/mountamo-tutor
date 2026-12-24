@@ -56,6 +56,18 @@ export const LuminaPlace = React.memo(function LuminaPlace({ place, w, h }: { pl
   }
 });
 
+/**
+ * A painted place behind an activity that draws on a <canvas>. Put it before the canvas in a `relative` box, give it the
+ * canvas's own class and style, and leave the canvas's sky unpainted. `ground` is where the ground starts, in canvas pixels.
+ */
+export const LuminaBackdrop = React.memo(function LuminaBackdrop({ place, w, h, ground, className = '', style }: { place: string; w: number; h: number; ground: number; className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden data-backdrop={place} className={`pointer-events-none absolute left-0 top-0 ${className}`} style={style}>
+      <Art.Scene w={w} h={h} place={place} ground={ground} time="night" moon={false} clouds={0} life={false} decor={false} />
+    </svg>
+  );
+});
+
 export type PartOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
 const SUN: Record<PartOfDay, { x: number; y: number }> = { morning: { x: 96, y: 74 }, afternoon: { x: 200, y: 42 }, evening: { x: 304, y: 74 }, night: { x: 330, y: 44 } };
 
@@ -75,9 +87,9 @@ const STORY_PLACES: [string, string][] = [
 const storyPlaces = new Map(STORY_PLACES.flatMap(([place, all]) => Array.from(all, (e) => [e, place] as const)));
 export const storyPlaceFor = (emoji: string): string | null => storyPlaces.get(emoji.replaceAll('\uFE0F', '')) ?? null;
 
-/** A story's place as a wide painted stage. `children` is svg in its 400 by 130 units; the ground starts at 84. */
-export const LuminaStage: React.FC<{ place: string; className?: string; children?: React.ReactNode }> = ({ place, className, children }) => (
-  <svg viewBox="0 0 400 130" className={className} aria-hidden data-stage={place}>
+/** A story's place as a wide painted stage. `children` is svg in its 400 by 130 units; the ground starts at 84. `fill` covers its box, as a background. */
+export const LuminaStage: React.FC<{ place: string; className?: string; fill?: boolean; children?: React.ReactNode }> = ({ place, className, fill = false, children }) => (
+  <svg viewBox="0 0 400 130" className={className} preserveAspectRatio={fill ? 'xMidYMax slice' : undefined} aria-hidden data-stage={place}>
     <Art.Scene w={400} h={130} place={place} ground={place === 'space' ? 104 : 84} sun={{ x: 356, y: 34 }} clouds={1} life={false}>{children}</Art.Scene>
   </svg>
 );

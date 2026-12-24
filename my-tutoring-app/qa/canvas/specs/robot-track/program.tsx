@@ -68,7 +68,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Robot Track" caption="Tap a card to put it in the program; tap a program card to take it out. Run plays it.">
       <svg viewBox="0 0 680 400" style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" />
+        <Art.Defs />
+        <rect width="680" height="400" fill="#0b1224" />
         <line x1={X_L - 10} y1={LINE_Y} x2={X_R + 10} y2={LINE_Y} stroke="#e2e8f0" strokeWidth="3" />
         {Array.from({ length: hi - lo + 1 }, (_, k) => {
           const v = lo + k, x = xOf(v), big = v % 5 === 0;
@@ -83,8 +84,8 @@ function Display({ params, lumina }) {
           const a = xOf(posAfter(k)), b = xOf(posAfter(k + 1)), mid = (a + b) / 2, h = Math.min(60, 14 + Math.abs(b - a) / 3);
           return <path key={'h' + k} d={'M' + a + ' ' + (LINE_Y - 6) + ' Q' + mid + ' ' + (LINE_Y - 6 - 2 * h) + ' ' + b + ' ' + (LINE_Y - 6)} fill="none" stroke="#22d3ee" strokeWidth="3" strokeDasharray="7 5" />;
         })}
-        <text x={xOf(target)} y={LINE_Y - 22} textAnchor="middle" fontSize="30">🚩</text>
-        <text x={xOf(robotAt)} y={LINE_Y - 56} textAnchor="middle" fontSize="34" style={{ transition: 'x 0.5s ease' }}>🤖</text>
+        <Drawn x={xOf(target)} y={LINE_Y - 18} textAnchor="middle" fontSize="38">🚩</Drawn>
+        <g style={{ transform: `translateX(${xOf(robotAt)}px)`, transition: 'transform 0.5s ease' }}><Drawn x={0} y={LINE_Y - 54} textAnchor="middle" fontSize="44">🤖</Drawn></g>
 
         <text x="30" y="226" fontSize="15" fill="#cbd5e1">program</text>
         {prog.map((c, i) => (

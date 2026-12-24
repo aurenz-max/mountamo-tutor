@@ -168,7 +168,7 @@ function Display({ params, lumina }) {
       onPointerUp={ghost ? undefined : onFlagUp}
       style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', minHeight: 44, borderRadius: 22, background: '#fbbf24', color: '#1e293b', fontWeight: 800, fontSize: 17, cursor: 'grab', touchAction: 'none', userSelect: 'none', boxShadow: '0 2px 8px rgba(0,0,0,.4)', opacity: drag && !ghost ? 0.25 : 1, whiteSpace: 'nowrap' }}
     >
-      <span style={{ fontSize: 20 }}>🏅</span>{flagWord}
+      <svg width="26" height="26" viewBox="0 0 26 26" style={{ flex: 'none' }}><Drawn x="13" y="13" textAnchor="middle" dominantBaseline="middle" fontSize="25">🏅</Drawn></svg>{flagWord}
     </div>
   );
   const flagHere = (z) => (flagVisible && zone === z ? flag(false) : null);
@@ -190,14 +190,15 @@ function Display({ params, lumina }) {
         style={{ position: 'relative', width: TIMER_W, height: LANE_H, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: answer === 'first' ? 'flex-start' : 'center', paddingTop: answer === 'first' ? 12 : 0, boxSizing: 'border-box', cursor: live ? 'pointer' : 'default', opacity: live || flips[i].length ? 1 : 0.4, borderRadius: 14, border: live ? '2px dashed #fbbf24' : '2px solid transparent' }}
       >
         <svg width="64" height="90" viewBox="0 0 64 90">
-          <rect x="6" y="2" width="52" height="6" rx="2" fill="#a16207" />
-          <rect x="6" y="82" width="52" height="6" rx="2" fill="#a16207" />
-          <path d="M8 8 L56 8 L34 45 L56 82 L8 82 L30 45 Z" fill="rgba(186,230,253,0.12)" stroke="#bae6fd" strokeWidth="2" strokeLinejoin="round" />
-          {r > 0 ? <polygon points={(32 - halfTop(topY)) + ',' + topY + ' ' + (32 + halfTop(topY)) + ',' + topY + ' 33,45 31,45'} fill="#fcd34d" /> : null}
-          {r < 1 ? <polygon points={(32 - halfBot(botY)) + ',' + botY + ' ' + (32 + halfBot(botY)) + ',' + botY + ' ' + (32 + halfBot(82)) + ',82 ' + (32 - halfBot(82)) + ',82'} fill="#fcd34d" /> : null}
-          {running ? <line x1="32" y1="45" x2="32" y2={botY} stroke="#fcd34d" strokeWidth="1.5" /> : null}
+          <Art.Defs /><path d="M 11 7 V 83 M 53 7 V 83" stroke="#f0b574" strokeWidth="3.6" /><path d="M 11 7 V 83 M 53 7 V 83" stroke="#6f3d14" strokeWidth="2" /><rect x="5" y="1.5" width="54" height="7" rx="2" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.2" />
+          <rect x="5" y="81.5" width="54" height="7" rx="2" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.2" />
+          <path d="M8 8 L56 8 L34 45 L56 82 L8 82 L30 45 Z" fill="#17304d" stroke="#bae6fd" strokeWidth="2" strokeLinejoin="round" />
+          {r > 0 ? <polygon points={(32 - halfTop(topY)) + ',' + topY + ' ' + (32 + halfTop(topY)) + ',' + topY + ' 33,45 31,45'} fill="#e5b64a" /> : null}
+          {r < 1 ? <polygon points={(32 - halfBot(botY)) + ',' + botY + ' ' + (32 + halfBot(botY)) + ',' + botY + ' ' + (32 + halfBot(82)) + ',82 ' + (32 - halfBot(82)) + ',82'} fill="#e5b64a" /> : null}
+          {running ? <line x1="32" y1="45" x2="32" y2={botY} stroke="#e5b64a" strokeWidth="1.5" /> : null}
+          <path d="M 15 13 L 27 36 M 27 56 L 16 76" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        {laid && r > 0 ? <div style={{ position: 'absolute', top: 10, right: answer === 'first' ? 32 : 2, fontSize: 24 }}>✋</div> : null}
+        {laid && r > 0 ? <div style={{ position: 'absolute', top: 10, right: answer === 'first' ? 32 : 2 }}><svg width="30" height="30" viewBox="0 0 30 30" style={{ display: 'block' }}><Drawn x="15" y="15" textAnchor="middle" dominantBaseline="middle" fontSize="28">✋</Drawn></svg></div> : null}
         {refill && flips[i].length ? (
           <div style={{ display: 'flex', gap: 4, marginTop: 6 }}>
             {flips[i].map((_, k) => <div key={k} style={{ width: 10, height: 10, borderRadius: 5, background: '#fcd34d' }} />)}
@@ -221,9 +222,9 @@ function Display({ params, lumina }) {
       const bh = Math.min(11, (GROUND - 10) / steps);
       return (
         <g>
-          <text x={x0} y={GROUND} textAnchor="middle" fontSize="38">{l.who}</text>
+          <Drawn x={x0} y={GROUND + 2} textAnchor="middle" fontSize="46">{l.who}</Drawn>
           {Array.from({ length: placed }, (_, k) => (
-            <rect key={k} x={x0 + 50 + (k % 2) * 3} y={GROUND - (k + 1) * bh} width="34" height={bh - 1} rx="2" fill={['#f87171', '#60a5fa', '#4ade80', '#facc15'][k % 4]} />
+            <rect key={k} x={x0 + 50 + (k % 2) * 3} y={GROUND - (k + 1) * bh} width="34" height={bh - 1} rx="2" fill={['#a83a3a', '#2f68b5', '#2b8a52', '#b98a18'][k % 4]} stroke={['#ffb4b4', '#b4d4ff', '#a6f0c0', '#ffe9a0'][k % 4]} strokeWidth="1" />
           ))}
           <rect x={x0 + 40} y={GROUND} width="60" height="3" fill="#64748b" />
         </g>
@@ -240,12 +241,12 @@ function Display({ params, lumina }) {
     } else if (l.move === 'fly') {
       y = GROUND - (40 + 8 * Math.sin(p * Math.PI * 6)) * Math.sin(p * Math.PI);
     }
-    const padColor = l.pad === 'blue' ? '#38bdf8' : '#22c55e';
+    const padColor = l.pad === 'blue' ? '#1d74a8' : '#237a42';
     return (
       <g>
-        <ellipse cx={x0 + dist} cy={GROUND + 4} rx="34" ry="9" fill={padColor} opacity="0.75" />
+        <ellipse cx={x0 + dist} cy={GROUND + 4} rx="34" ry="9" fill={padColor} stroke={Art.line(padColor)} strokeWidth="1.6" />
         <g transform={'translate(' + x + ',' + y + ') ' + mirror}>
-          <text x="0" y="0" textAnchor="middle" fontSize={l.size ?? 38}>{l.who}</text>
+          <Drawn x="0" y="2" textAnchor="middle" fontSize={(l.size ?? 38) * 1.2}>{l.who}</Drawn>
         </g>
       </g>
     );
@@ -260,8 +261,8 @@ function Display({ params, lumina }) {
         style={{ position: 'relative', width: TRACK_W, height: LANE_H, borderRadius: 14, background: 'rgba(148,163,184,0.08)', border: '1px solid rgba(148,163,184,0.2)' }}
       >
         <svg width={TRACK_W} height={LANE_H} style={{ position: 'absolute', left: 0, top: 0 }}>
-          <line x1="12" y1={GROUND + 8} x2={TRACK_W - 12} y2={GROUND + 8} stroke="#334155" strokeWidth="2" />
-          {actor(i)}
+          <line x1="12" y1={GROUND + 8} x2={TRACK_W - 12} y2={GROUND + 8} stroke="#4f8a66" strokeWidth="2" /><rect y={GROUND + 8} width={TRACK_W} height={LANE_H - GROUND - 8} fill="#12302a" />
+          <Art.Defs />{actor(i)}
         </svg>
         {/* A dashed place shows where the flag can go, on every lane (and under the timer when it can take the flag). */}
         <div style={{ position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)', minWidth: 150, minHeight: 48, borderRadius: 22, display: 'flex', justifyContent: 'center', border: flagVisible && zone !== 'lane-' + i ? '2px dashed #64748b' : '2px solid transparent' }}>{flagHere('lane-' + i)}</div>

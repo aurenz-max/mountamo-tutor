@@ -109,14 +109,16 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#365314" />
+          {/* a lawn at night, seen from above, with the slate lying on it */}
+          <Art.Scene w={W} h={H} place="lawn" time="night" decor={false} life={false} />
           {/* the letters of this group, the ones already traced in cyan */}
           {letters.map((l, i) => <g key={i}>
             <rect x={chipX(i)} y={12} width={chipW} height={56} rx="12" fill={i < li ? '#164e63' : i === li ? '#1e293b' : '#0f172a'} stroke={i === li ? '#f8fafc' : '#475569'} strokeWidth={i === li ? 3 : 2} />
             <text x={chipX(i) + chipW / 2} y={42} textAnchor="middle" dominantBaseline="central" fontSize="34" fontWeight="700" fill={i < li ? '#22d3ee' : '#e2e8f0'} style={font}>{l}</text>
           </g>)}
           {/* the card, with writing lines */}
-          <rect x="150" y="84" width="380" height="424" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2.5" />
+          <rect x="146" y="88" width="388" height="430" rx="20" fill="#000" opacity="0.35" /><rect x="141" y="75" width="398" height="442" rx="22" fill={Art.fill.wood} stroke="#d6a56a" strokeWidth="2" />
+          <rect x="150" y="84" width="380" height="424" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2.5" />
           <path d={`M 170 ${TOP} H 510 M 170 ${BASE} H 510`} stroke="#64748b" strokeWidth="2" />
           <path d={`M 170 ${MID} H 510`} stroke="#64748b" strokeWidth="2" strokeDasharray="10 8" />
           <path d={`M 170 ${DESC} H 510`} stroke="#475569" strokeWidth="1.5" strokeDasharray="4 8" />
@@ -136,10 +138,12 @@ function Display({ params, lumina }) {
         <g id="bug" onPointerDown={grab} style={{ cursor: cur ? 'grab' : 'default', touchAction: 'none' }} transform={`translate(${bug[0]} ${bug[1]})`}>
           <circle r="36" fill="transparent" />
           <g transform={drag ? 'scale(1.12)' : ''}>
-            <circle cy="-14" r="7" fill="#1c1917" />
-            <ellipse rx="15" ry="17" fill="#dc2626" stroke="#450a0a" strokeWidth="2" />
-            <path d="M 0 -17 V 17" stroke="#450a0a" strokeWidth="2" />
-            {[[-7, -6, 3.2], [7, -6, 3.2], [-8, 5, 2.8], [8, 5, 2.8]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#1c1917" />)}
+            {/* a ladybug seen from above: legs, feelers, a black head with white cheeks, and a domed red back */}
+            <path d="M -13 -7 L -21 -12 M -15 2 L -23 3 M -13 10 L -20 16 M 13 -7 L 21 -12 M 15 2 L 23 3 M 13 10 L 20 16 M -4 -20 Q -6 -27 -11 -28 M 4 -20 Q 6 -27 11 -28" stroke="#e2e8f0" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+            <ellipse cy="-14" rx="9.5" ry="8" fill="#1c1917" stroke="#e2e8f0" strokeWidth="1.2" /><circle cx="-5" cy="-16" r="2.4" fill="#fff" /><circle cx="5" cy="-16" r="2.4" fill="#fff" />
+            {['#dc2626', Art.fill.sheen].map(f => <ellipse key={f} cy="2" rx="16" ry="16.5" fill={f} />)}<ellipse cy="2" rx="16" ry="16.5" fill="none" stroke="#fca5a5" strokeWidth="1.5" />
+            <path d="M 0 -14 V 18" stroke="#450a0a" strokeWidth="2" />
+            {[[-7, -5, 3.2], [7, -5, 3.2], [-9, 5, 2.8], [9, 5, 2.8], [-5, 12, 2.2], [5, 12, 2.2]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#1c1917" />)}
           </g>
         </g>
       </svg>

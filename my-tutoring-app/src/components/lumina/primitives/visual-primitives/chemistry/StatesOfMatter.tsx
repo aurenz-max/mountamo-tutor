@@ -94,6 +94,7 @@ import {
   type SubstanceFacts,
 } from './statesOfMatterDomain';
 import { statesItems, statesOfMatterBoss } from './statesOfMatter.boss';
+import { GlassShine } from './GlassShine';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -391,6 +392,7 @@ const SubstanceBeaker: React.FC<{
   return (
     <div className="relative flex flex-col items-center justify-end h-[180px] w-full max-w-[240px] mx-auto">
       <div className="relative w-28 h-36 border-2 border-white/25 rounded-b-xl bg-slate-800/20 overflow-hidden">
+        <div className="absolute inset-0 z-10"><GlassShine /></div>
         {state === 'solid' && (
           <div
             className="absolute bottom-0 left-0 right-0 h-1/2 rounded-t-sm transition-all duration-700"

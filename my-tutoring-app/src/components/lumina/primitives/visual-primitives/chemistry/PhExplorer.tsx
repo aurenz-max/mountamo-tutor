@@ -45,6 +45,7 @@ import {
   chartRows, CHART_LEVER, LITMUS_KEY, LITMUS_LEVER, METER_LEVER, PH_LEVERS, stepLines, STEPS_LEVER,
 } from './phExplorerLevers';
 import { phExplorerBoss } from './phExplorer.boss';
+import { GlassShine } from './GlassShine';
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -145,6 +146,7 @@ const PHScaleBar = ({ marks }: { marks: Array<{ id: string; label: string; pH: n
 const Tube = ({ hex, label, sub }: { hex: string | null; label: string; sub?: string }) => (
   <div className="flex flex-col items-center gap-1">
     <div className="relative h-28 w-12 overflow-hidden rounded-b-full border-2 border-white/20 bg-slate-800/30">
+      <div className="absolute inset-0 z-10"><GlassShine /></div>
       {hex && <div className="absolute bottom-0 left-0 right-0 h-[60%] rounded-b-full transition-all duration-700" style={{ backgroundColor: `${hex}cc` }} />}
     </div>
     <span className="max-w-24 text-center text-xs font-medium text-slate-200">{label}</span>

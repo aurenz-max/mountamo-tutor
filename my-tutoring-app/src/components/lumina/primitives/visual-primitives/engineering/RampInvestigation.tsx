@@ -8,6 +8,43 @@ import { pushBars, settingMarks, VARIABLE_NAME } from './rampLabLevers';
 
 const surfaces = { none: 'Frictionless', low: 'Smooth', medium: 'Grippy', high: 'Rough' };
 
+const WOOD = { light: '#d9a066', mid: '#a86b36', dark: '#3b2312' };
+
+/** The bench at night: a plank ramp with its covering, and a wooden crate `travel` of the way up. Both sides look alike, so only the setup differs. */
+function paintBench(ctx: CanvasRenderingContext2D, setup: RampScenario, angle: number, endX: number, endY: number, travel: number) {
+  const sky = ctx.createLinearGradient(0, 0, 0, 180);
+  sky.addColorStop(0, '#0a1228'); sky.addColorStop(1, '#1b2f57');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, 330, 180);
+  ctx.fillStyle = 'rgba(226,240,255,0.5)';
+  for (let i = 0; i < 16; i++) ctx.fillRect((i * 83 + 12) % 330, (i * 37 + 9) % 105, 1.5, 1.5);
+  const bench = ctx.createLinearGradient(0, 180, 0, 220);
+  bench.addColorStop(0, '#5a3a22'); bench.addColorStop(1, '#2c1b10');
+  ctx.fillStyle = bench; ctx.fillRect(0, 180, 330, 40);
+
+  // The side of the ramp: boards, darker toward the foot.
+  const side = ctx.createLinearGradient(0, endY, 0, 180);
+  side.addColorStop(0, WOOD.mid); side.addColorStop(1, '#6b4122');
+  ctx.save(); ctx.beginPath(); ctx.moveTo(45, 180); ctx.lineTo(endX, endY); ctx.lineTo(endX, 180); ctx.closePath();
+  ctx.fillStyle = side; ctx.fill(); ctx.clip();
+  ctx.strokeStyle = 'rgba(59,35,18,0.55)'; ctx.lineWidth = 1.5;
+  for (let y = 162; y > endY; y -= 18) { ctx.beginPath(); ctx.moveTo(45, y); ctx.lineTo(endX, y); ctx.stroke(); }
+  ctx.restore();
+
+  // The covering, along the slope: bare steel, smooth wood, rubber ribs, or rough grit.
+  ctx.save(); ctx.translate(45, 180); ctx.rotate(-angle);
+  const cover = { none: '#cbd5e1', low: '#f0c98f', medium: '#334155', high: '#8b7a5e' }[setup.frictionLevel];
+  ctx.fillStyle = cover; ctx.fillRect(0, -2, 245, 6);
+  if (setup.frictionLevel === 'medium') { ctx.fillStyle = '#94a3b8'; for (let x = 4; x < 245; x += 9) ctx.fillRect(x, -3, 3, 4); }
+  if (setup.frictionLevel === 'high') { ctx.fillStyle = '#e8d3a5'; for (let x = 2; x < 245; x += 5) { ctx.beginPath(); ctx.arc(x, -1 - (x % 3), 1.7, 0, Math.PI * 2); ctx.fill(); } }
+
+  ctx.translate(245 * travel, 0);
+  ctx.fillStyle = WOOD.light; ctx.fillRect(0, -32, 32, 30);
+  ctx.strokeStyle = WOOD.dark; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(4, -6); ctx.lineTo(28, -28); ctx.moveTo(1, -22); ctx.lineTo(31, -22); ctx.moveTo(1, -12); ctx.lineTo(31, -12); ctx.stroke();
+  ctx.lineWidth = 2; ctx.strokeRect(1, -31, 30, 28);
+  ctx.restore();
+}
+
 /** The bench raises force in half-newton steps and records only after motion. */
 function RampTrialView({ side, setup, running, trial, onMeasured }: {
   side: 'a' | 'b'; setup: RampScenario; running: boolean; trial?: RampTrial; onMeasured: (trial: RampTrial) => void;
@@ -37,15 +74,7 @@ function RampTrialView({ side, setup, running, trial, onMeasured }: {
       const measuringSeconds = result.firstMovingForce / 30;
       const travel = running ? Math.min(0.75, Math.max(0, elapsed - measuringSeconds) * 0.8) : trial ? 0.75 : 0;
       ctx!.clearRect(0, 0, 330, 220);
-      ctx!.fillStyle = '#0f172a'; ctx!.fillRect(0, 0, 330, 220);
-      ctx!.strokeStyle = '#334155'; ctx!.lineWidth = 1;
-      for (let x = 10; x < 330; x += 25) { ctx!.beginPath(); ctx!.moveTo(x, 0); ctx!.lineTo(x, 220); ctx!.stroke(); }
-      ctx!.fillStyle = side === 'a' ? '#164e63' : '#4c1d95';
-      ctx!.beginPath(); ctx!.moveTo(45, 180); ctx!.lineTo(endX, endY); ctx!.lineTo(endX, 180); ctx!.fill();
-      ctx!.strokeStyle = setup.frictionLevel === 'high' ? '#fbbf24' : '#cbd5e1'; ctx!.lineWidth = setup.frictionLevel === 'high' ? 5 : 3;
-      ctx!.beginPath(); ctx!.moveTo(45, 180); ctx!.lineTo(endX, endY); ctx!.stroke();
-      ctx!.save(); ctx!.translate(45 + (endX - 45) * travel, 180 + (endY - 180) * travel); ctx!.rotate(-angle);
-      ctx!.fillStyle = '#c4b5fd'; ctx!.fillRect(0, -31, 32, 30); ctx!.restore();
+      paintBench(ctx!, setup, angle, endX, endY, travel);
       ctx!.fillStyle = '#e2e8f0'; ctx!.font = '14px sans-serif';
       ctx!.fillText(`${setup.angle}° · ${setup.loadWeight} kg · ${surfaces[setup.frictionLevel]}`, 15, 205);
       if (running) {

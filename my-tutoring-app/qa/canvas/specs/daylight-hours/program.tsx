@@ -102,21 +102,28 @@ function Display({ params, lumina }) {
     for (let x = x1 + 12, k = 0; x < x2 - 6; x += 23, k++) out.push(<circle key={key + x} cx={x} cy={y + 10 + ((k * 17) % 28)} r={k % 3 === 0 ? 1.8 : 1.2} fill="#e0e7ff" opacity="0.7" />);
     return out;
   };
+  const FALL = 'hue-rotate(-75deg) saturate(1.5) brightness(1.15)'; // the leaf drawing is green: a fall leaf is orange
+  // Signs for sun up and sun down: half a sun on a line, with an arrow. Small plain shapes, they are the page's markers.
+  const sunSign = (up, k) => <g transform={`scale(${k})`} style={{ pointerEvents: 'none' }}>
+    <path d="M -9 6 A 9 9 0 0 1 9 6 Z" fill="#fbbf24" stroke="#fef3c7" strokeWidth="1.2" /><path d="M -14 6 H 14" stroke="#e2e8f0" strokeWidth="2.2" strokeLinecap="round" />
+    <path d={up ? 'M 0 -8 V -17 M -4.5 -13 L 0 -17.5 L 4.5 -13' : 'M 0 -17 V -8 M -4.5 -12 L 0 -7.5 L 4.5 -12'} stroke="#fef3c7" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M -13 -2 L -16 -5 M 13 -2 L 16 -5" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
+  </g>;
   const strip = (r, i) => {
     const y = stripY(i), t = rowTimes(r, i), x1 = xOf(H0), x2 = xOf(H1);
     const empty = !t;
     return (
       <g key={'strip' + r.season}>
         {empty ? (
-          <rect x={x1} y={y} width={x2 - x1} height={SH} rx="8" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+          <rect x={x1} y={y} width={x2 - x1} height={SH} rx="8" fill="#13203c" stroke="#8fb4e8" strokeWidth="2" strokeDasharray="6 5" />
         ) : (
           <g>
-            <rect x={x1} y={y} width={x2 - x1} height={SH} rx="8" fill="#1e1b4b" />
+            <rect x={x1} y={y} width={x2 - x1} height={SH} rx="8" fill="#0a1230" />
             {stars(x1, xOf(t.rise), y, 'a')}{stars(xOf(t.set), x2, y, 'b')}
             <rect x={xOf(t.rise)} y={y} width={xOf(t.set) - xOf(t.rise)} height={SH} fill="url(#day)" />
-            <rect x={xOf(t.rise)} y={y + SH - 8} width={xOf(t.set) - xOf(t.rise)} height="8" fill="#65a30d" opacity="0.85" />
-            {i !== countRow && <text x={(xOf(t.rise) + xOf(t.set)) / 2} y={y + SH / 2 - 2} textAnchor="middle" dominantBaseline="middle" fontSize="22" pointerEvents="none">☀️</text>}
-            <rect x={x1} y={y} width={x2 - x1} height={SH} rx="8" fill="none" stroke="#64748b" strokeWidth="2" />
+            <rect x={xOf(t.rise)} y={y + SH - 8} width={xOf(t.set) - xOf(t.rise)} height="8" fill="#2f8a4e" /><line x1={xOf(t.rise)} x2={xOf(t.set)} y1={y + SH - 8} y2={y + SH - 8} stroke="#9df0b4" strokeWidth="1.5" />
+            {i !== countRow && <Drawn x={(xOf(t.rise) + xOf(t.set)) / 2} y={y + SH / 2 - 3} textAnchor="middle" dominantBaseline="middle" fontSize="32" pointerEvents="none">☀️</Drawn>}
+            <rect x={x1} y={y} width={x2 - x1} height={SH} rx="8" fill="none" stroke="#a9c4f0" strokeWidth="2" />
           </g>
         )}
         {Array.from({ length: H1 - H0 + 1 }, (_, k) => {
@@ -133,7 +140,7 @@ function Display({ params, lumina }) {
           return (
             <g key={'sp' + h} id={'space-' + h} onClick={() => toggleSpace(h)} style={{ cursor: 'pointer' }}>
               <rect x={xOf(h) + 1} y={y - 6} width={HW - 2} height={SH + 12} fill="transparent" />
-              {on && <circle cx={xOf(h) + HW / 2} cy={y + SH / 2} r="12" fill="#22d3ee" stroke="#0e7490" strokeWidth="2" />}
+              {on && <g><circle cx={xOf(h) + HW / 2} cy={y + SH / 2} r="12" fill="#f43f5e" /><circle cx={xOf(h) + HW / 2} cy={y + SH / 2} r="12" fill={Art.fill.sheen} stroke="#fff1f2" strokeWidth="2.2" style={{ pointerEvents: 'none' }} /></g>}
             </g>
           );
         })}
@@ -145,12 +152,12 @@ function Display({ params, lumina }) {
   };
   const title = (r, i) => (
     <g key={'title' + r.season}>
-      <text x={bedtime ? X0 + 84 : X0} y={rowY(i) + (bedtime ? 30 : 24)} fontSize="18" fontWeight="700" fill="#e2e8f0">{SEASON[r.season].e} {SEASON[r.season].w}</text>
+      <Drawn x={(bedtime ? X0 + 84 : X0) + 13} y={rowY(i) + (bedtime ? 24 : 16)} fontSize="26" textAnchor="middle" dominantBaseline="middle" style={r.season === "fall" ? { filter: FALL } : undefined}>{SEASON[r.season].e}</Drawn><text x={(bedtime ? X0 + 84 : X0) + 32} y={rowY(i) + (bedtime ? 30 : 24)} fontSize="18" fontWeight="700" fill="#e2e8f0">{SEASON[r.season].w}</text>
       {bedtime > 0 && (
         <g id={'tag-' + r.season} onClick={() => toggleTag(r.season)} style={{ cursor: 'pointer' }}>
           <rect x={X0 - 6} y={rowY(i) + 2} width="76" height="44" rx="10"
-            fill={tags.includes(r.season) ? '#334155' : 'transparent'} stroke={tags.includes(r.season) ? '#64748b' : '#475569'} strokeWidth="2" strokeDasharray={tags.includes(r.season) ? undefined : '6 5'} />
-          {tags.includes(r.season) && <text x={X0 + 32} y={rowY(i) + 25} textAnchor="middle" dominantBaseline="middle" fontSize="26">🛏️</text>}
+            fill={tags.includes(r.season) ? '#22365e' : 'transparent'} stroke="#8fb4e8" strokeWidth="2" strokeDasharray={tags.includes(r.season) ? undefined : '6 5'} />
+          {tags.includes(r.season) && <Drawn x={X0 + 32} y={rowY(i) + 24} textAnchor="middle" dominantBaseline="middle" fontSize="36">🛏️</Drawn>}
         </g>
       )}
     </g>
@@ -162,8 +169,8 @@ function Display({ params, lumina }) {
       <Handle key={which} id={which} x={at.x} y={at.y} r={22}
         onDrag={p => setDrag({ which, x: p.x, y: p.y })} onDrop={p => drop(which, p)}>
         <ellipse cx="2" cy="6" rx="22" ry="20" fill="#000" opacity="0.3" />
-        <circle r="23" fill="#334155" stroke="#64748b" strokeWidth="2.5" />
-        <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="26">{which === 'rise' ? '🌅' : '🌇'}</text>
+        <circle r="23" fill="#22365e" stroke="#8fb4e8" strokeWidth="2.5" />
+        <g transform="translate(0 6)">{sunSign(which === 'rise', 1)}</g>
       </Handle>
     );
   };
@@ -174,25 +181,26 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="day" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#7dd3fc" />
-            <stop offset="1" stopColor="#fde68a" />
+            <stop offset="0" stopColor="#2f86bd" />
+            <stop offset="1" stopColor="#8fd0ea" />
           </linearGradient>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        <Art.Sky w={W} h={H} time="night" />
         {placeRow >= 0 && (
           <g>
-            <rect x="20" y="14" width="370" height="90" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x="38" y="44" fontSize="20" fontWeight="700" fill="#e2e8f0">{SEASON[place].e} {SEASON[place].w}</text>
+            <rect x="20" y="14" width="370" height="90" rx="14" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" />
+            <Drawn x="52" y="36" fontSize="30" textAnchor="middle" dominantBaseline="middle" style={place === "fall" ? { filter: FALL } : undefined}>{SEASON[place].e}</Drawn><text x="74" y="44" fontSize="20" fontWeight="700" fill="#e2e8f0">{SEASON[place].w}</text>
             {card ? (
               <g>
-                <text x="38" y="72" fontSize="16" fill="#e2e8f0">🌅 sun up: {timeWords(card.rise)}</text>
-                <text x="38" y="94" fontSize="16" fill="#e2e8f0">🌇 sun down: {timeWords(card.set)}</text>
+                <g transform="translate(48 70)">{sunSign(true, 0.62)}</g><text x="64" y="72" fontSize="16" fill="#e2e8f0">sun up: {timeWords(card.rise)}</text>
+                <g transform="translate(48 92)">{sunSign(false, 0.62)}</g><text x="64" y="94" fontSize="16" fill="#e2e8f0">sun down: {timeWords(card.set)}</text>
               </g>
             ) : (
               <text x="38" y="80" fontSize="16" fill="#cbd5e1">no times on this card</text>
             )}
-            <circle cx={PARK.rise.x} cy={PARK.rise.y} r="30" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
-            <circle cx={PARK.set.x} cy={PARK.set.y} r="30" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+            <circle cx={PARK.rise.x} cy={PARK.rise.y} r="30" fill="none" stroke="#8fb4e8" strokeWidth="2" strokeDasharray="6 5" />
+            <circle cx={PARK.set.x} cy={PARK.set.y} r="30" fill="none" stroke="#8fb4e8" strokeWidth="2" strokeDasharray="6 5" />
             <text x={PARK.rise.x} y="106" textAnchor="middle" fontSize="14" fill="#cbd5e1">sun up</text>
             <text x={PARK.set.x} y="106" textAnchor="middle" fontSize="14" fill="#cbd5e1">sun down</text>
           </g>
