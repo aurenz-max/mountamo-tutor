@@ -416,8 +416,10 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
       React.createElement('g', { style: lxaNone,}
         , React.createElement('rect', { width: W, height: H, fill: "url(#lxaSkyNight)",} )
         , React.createElement(ArtStars, { w: W, h: G, n: 46, seed: seed || 11, dots: !decorOn,} )
-        , React.createElement('circle', { cx: W * 0.18, cy: H * 0.22, r: "34", fill: "#c2541a", stroke: "#fdba74", strokeWidth: "2",} ), React.createElement('circle', { cx: W * 0.18, cy: H * 0.22, r: "34", fill: "url(#lxaSheen)",} )
-        , React.createElement('ellipse', { cx: W * 0.18, cy: H * 0.22, rx: "56", ry: "12", fill: "none", stroke: "#fde68a", strokeWidth: "4", transform: 'rotate(-18 ' + (W * 0.18) + ' ' + (H * 0.22) + ')',} )
+        , decorOn && React.createElement('g', null
+          , React.createElement('circle', { cx: W * 0.18, cy: H * 0.22, r: "34", fill: "#c2541a", stroke: "#fdba74", strokeWidth: "2",} ), React.createElement('circle', { cx: W * 0.18, cy: H * 0.22, r: "34", fill: "url(#lxaSheen)",} )
+          , React.createElement('ellipse', { cx: W * 0.18, cy: H * 0.22, rx: "56", ry: "12", fill: "none", stroke: "#fde68a", strokeWidth: "4", transform: 'rotate(-18 ' + (W * 0.18) + ' ' + (H * 0.22) + ')',} )
+        )
         , React.createElement(ArtHills, { y: G, w: W, h: H, color: "url(#lxaMoonGround)", amp: 10, n: 4,} )
         , [[0.2, 14], [0.55, 10], [0.8, 18]].map(([f, r]) => React.createElement('ellipse', { key: f, cx: W * f, cy: G + (H - G) * 0.5, rx: r * 2, ry: r * 0.6, fill: "#121b33", stroke: "#cbd5e1", strokeOpacity: "0.4", strokeWidth: "1.5", opacity: "0.8",} ))
       )
