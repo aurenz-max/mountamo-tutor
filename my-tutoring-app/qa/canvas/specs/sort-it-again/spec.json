@@ -17,7 +17,8 @@
     "Shown only: a sort has many buttons.",
     "Misses: one button in the wrong tray; shape labels with a colour sort; a 4-hole button with the 2-hole ones; the green button forced into a tray; two colour labels and a holes label.",
     "canvas-eval 12-06: tapping a tray's label with a button picked now places the button in that tray (it used to erase the label; in problem 4 it did nothing); a label is cleared only when nothing is picked.",
-    "canvas-eval 12-06: problem 5 miss used the dimmed shape chip, which is ignored, so the third label stayed blank; it now uses the lit 2-holes chip and missIs says \"the third by holes\"."
+    "canvas-eval 12-06: problem 5 miss used the dimmed shape chip, which is ignored, so the third label stayed blank; it now uses the lit 2-holes chip and missIs says \"the third by holes\".",
+    "2026-12-24: real materials, light and shadows, in the kit's places at night, with the library's drawings. Only the drawing changed; the problems, answers, sizes and touch areas are the same."
   ],
   "problems": [
     {

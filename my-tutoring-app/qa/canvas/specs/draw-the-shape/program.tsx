@@ -40,18 +40,18 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setPen(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="dsDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#603e23" /><stop offset="1" stopColor="#47311d" /></linearGradient>
           <clipPath id="dsView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#dsView)">
           <g style={{ pointerEvents: 'none' }}>
-            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#dsDesk)" />{[70, 168, 262, 356].map(y => <path key={y} d={`M 0 ${y} Q 200 ${y - 12} 380 ${y} T 680 ${y - 4}`} stroke="#7c4f27" strokeOpacity="0.35" strokeWidth="3" fill="none" />)}
+            <Art.Scene w={W} h={H} place="table" life={false} decor={false} />
             {/* the card with the shape on it */}
-            <rect x="38" y="66" width="232" height="232" rx="12" fill="#000" opacity="0.22" /><rect x="30" y="56" width="232" height="232" rx="12" fill="#fdf2c9" stroke="#ffe06e" strokeWidth="4" /><rect x="112" y="44" width="68" height="24" fill="#93c5fd" opacity="0.85" transform="rotate(-3 146 56)" />
+            <path d="M 42 72 H 272 V 296 Q 200 306 44 300 Z" fill="#000" opacity="0.4" /><path d="M 30 56 H 262 V 280 Q 262 288 254 288 H 38 Q 30 288 30 280 Z" fill="#f3e6bd" /><path d="M 30 56 H 262 V 280 Q 262 288 254 288 H 38 Q 30 288 30 280 Z" fill={Art.fill.shade} opacity="0.22" /><path d="M 31 57 H 261" stroke="#fffbe6" strokeWidth="2.5" /><path d="M 112 46 l 68 -4 v 24 l -68 4 Z" fill="#a9cbee" opacity="0.8" /><path d="M 124 45.4 v 24 M 168 42.6 v 24" stroke="#fff" strokeOpacity="0.5" strokeWidth="2" />
             <g transform="translate(146 176)">{model.map(s => { const [a, b] = ends(s); return <path key={s} d={`M ${(a[0] - mid(0)) * 74} ${(a[1] - mid(1)) * 74} L ${(b[0] - mid(0)) * 74} ${(b[1] - mid(1)) * 74}`} stroke="#334155" strokeWidth="11" strokeLinecap="round" />; })}</g>
             {/* crayons on the desk */}
-            {[['#f59e0b', 336, -4], ['#16a34a', 364, 3], [crayon, 396, -2]].map(([c, y, r], i) => <g key={i} transform={`translate(146 ${y}) rotate(${r})`}><rect x="-80" y="-5" width="150" height="22" rx="5" fill="#000" opacity="0.2" /><rect x="-84" y="-11" width="140" height="22" rx="4" fill={c} /><path d="M 56 -11 L 78 -4 V 4 L 56 11 Z" fill={c} /><rect x="-64" y="-11" width="96" height="22" fill="#000" opacity="0.16" /><path d="M -84 -5 H 56" stroke="#fff" strokeOpacity="0.4" strokeWidth="4" /></g>)}
-            <rect x="308" y="34" width="356" height="388" rx="6" fill="#000" opacity="0.22" /><rect x="300" y="24" width="356" height="390" rx="6" fill="#fffdf8" stroke="#cbd5e1" strokeWidth="2.5" />
+            {[['#f59e0b', 336, -4], ['#16a34a', 364, 3], [crayon, 396, -2]].map(([c, y, r], i) => <g key={i} transform={`translate(146 ${y}) rotate(${r})`}><rect x="-82" y="-3" width="158" height="19" rx="8" fill="#000" opacity="0.38" />
+              <rect x="-84" y="-12" width="140" height="24" rx="3" fill={c} /><path d="M 56 -9 L 74 -4 Q 80 0 74 4 L 56 9 Z" fill={c} /><rect x="-66" y="-12" width="104" height="24" fill="#1b1206" opacity="0.28" /><path d="M -60 -12 V 12 M 32 -12 V 12" stroke="#1b1206" strokeOpacity="0.6" strokeWidth="3" /><path d="M -84 -12 H 56 V -9 L 74 -4 Q 80 0 74 4 L 56 9 V 12 H -84 Z" fill={Art.fill.shade} /><path d="M -82 -6.5 H 55 L 70 -2" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="3" strokeLinecap="round" /></g>)}
+            <path d="M 312 40 H 670 V 424 Q 500 434 312 424 Z" fill="#000" opacity="0.4" /><rect x="300" y="24" width="356" height="390" rx="4" fill="#fbf8ef" /><path d="M 656 372 V 410 Q 656 414 652 414 H 610 Q 640 404 656 372 Z" fill="#d9d2bf" /><path d="M 610 414 Q 640 404 656 372" fill="none" stroke="#fff" strokeWidth="2.5" />
           </g>
           {drawn.map(s => { const [a, b] = ends(s); return <g key={s} onClick={() => setDrawn(d => d.filter(x => x !== s))} style={{ cursor: 'pointer' }}><path d={`M ${X(a[0])} ${Y(a[1])} L ${X(b[0])} ${Y(b[1])}`} stroke="#fff" strokeOpacity="0.001" strokeWidth="46" />{wax(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), 'w')}</g>; })}
           {pen && <g style={{ pointerEvents: 'none' }} opacity="0.75">{wax(X(pen.from[0]), Y(pen.from[1]), pen.x, pen.y, 'pen')}</g>}

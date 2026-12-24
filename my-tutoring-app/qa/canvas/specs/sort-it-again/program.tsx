@@ -65,9 +65,9 @@ function Display({ params, lumina }) {
     const holes = b.holes === 'holes4' ? [[-1, -1], [1, -1], [-1, 1], [1, 1]] : [[-1, 0], [1, 0]];
     return <g style={{ pointerEvents: 'none' }}>
       {b.shape === 'square'
-        ? <rect x={x - r} y={y - r} width={2 * r} height={2 * r} rx={r * 0.25} fill={fill} stroke="#0f172a" strokeWidth="2.5" />
-        : <circle cx={x} cy={y} r={r} fill={fill} stroke="#0f172a" strokeWidth="2.5" />}
-      {holes.map(([hx, hy], k) => <circle key={k} cx={x + hx * r * 0.34} cy={y + hy * r * 0.34} r={r * 0.14} fill="#0f172a" />)}
+        ? <g><rect x={x - r + 2.5} y={y - r + 5} width={2 * r} height={2 * r} rx={r * 0.25} fill="#000" opacity="0.45" /><rect x={x - r} y={y - r} width={2 * r} height={2 * r} rx={r * 0.25} fill={fill} /><rect x={x - r} y={y - r} width={2 * r} height={2 * r} rx={r * 0.25} fill={Art.fill.shade} opacity="0.55" /><rect x={x - r + 1} y={y - r + 1} width={2 * r - 2} height={2 * r - 2} rx={r * 0.22} fill="none" stroke="#fff" strokeOpacity="0.65" strokeWidth="1.8" /><rect x={x - r * 0.68} y={y - r * 0.68} width={r * 1.36} height={r * 1.36} rx={r * 0.16} fill="#000" fillOpacity="0.1" stroke="#000" strokeOpacity="0.3" strokeWidth="1.5" /></g>
+        : <g><circle cx={x + 2.5} cy={y + 5} r={r} fill="#000" opacity="0.45" /><circle cx={x} cy={y} r={r} fill={fill} /><circle cx={x} cy={y} r={r} fill={Art.fill.shade} opacity="0.55" /><circle cx={x} cy={y} r={r - 1} fill="none" stroke="#fff" strokeOpacity="0.65" strokeWidth="1.8" /><circle cx={x} cy={y} r={r * 0.7} fill="#000" fillOpacity="0.1" stroke="#000" strokeOpacity="0.3" strokeWidth="1.5" /></g>}
+      {holes.map(([hx, hy], k) => <circle key={k} cx={x + hx * r * 0.34} cy={y + hy * r * 0.34} r={r * 0.16} fill="#0a0f1c" stroke="#fff" strokeOpacity="0.35" strokeWidth="0.8" />)}
     </g>;
   };
   const chipFace = (c, x, y) => {
@@ -94,7 +94,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Button Sort" caption="Tap a rule, then a tray's label. Tap a button, then a tray. Tap the table to put a button back.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <Art.Scene w={W} h={H} place="table" life={false} decor={false} />
         {!fixed && CHIPS.map((c, k) => {
           const x = 90 + k * 78, y = 44, off = used.includes(c.attr), on = pick && pick.kind === 'chip' && pick.id === c.id;
           return <g key={c.id} id={'chip-' + c.id} onClick={() => tapChip(c.id)} style={{ cursor: off ? 'default' : 'pointer' }} opacity={off ? 0.25 : 1}>
@@ -106,7 +106,7 @@ function Display({ params, lumina }) {
           const x = trayX(k);
           return <g key={'t' + k}>
             <g id={'tray-' + k} onClick={() => tapTray(k)} style={{ cursor: 'pointer' }}>
-              <rect x={x} y={TRAY_Y} width={TRAY_W} height={TRAY_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+              <rect x={x + 5} y={TRAY_Y + 8} width={TRAY_W} height={TRAY_H} rx="12" fill="#000" opacity="0.45" /><rect x={x} y={TRAY_Y} width={TRAY_W} height={TRAY_H} rx="12" fill={Art.fill.woodLight} /><rect x={x + 1} y={TRAY_Y + 1} width={TRAY_W - 2} height={TRAY_H - 2} rx="11" fill="none" stroke="#ffe2b8" strokeOpacity="0.7" strokeWidth="2" /><rect x={x + 10} y={TRAY_Y + 10} width={TRAY_W - 20} height={TRAY_H - 20} rx="6" fill="#1c2740" /><path d={`M ${x + 12} ${TRAY_Y + 14} H ${x + TRAY_W - 12}`} stroke="#000" strokeOpacity="0.5" strokeWidth="8" />
             </g>
             <g id={'label-' + k} onClick={() => tapLabel(k)} style={{ cursor: fixed ? 'default' : 'pointer' }}>
               <rect x={x + TRAY_W / 2 - 32} y={TRAY_Y - 18} width="64" height="46" rx="8" fill={l ? '#334155' : '#0f172a'} stroke="#475569" strokeWidth="2" strokeDasharray={l ? 'none' : '6 5'} />
@@ -119,7 +119,7 @@ function Display({ params, lumina }) {
           </g>;
         })}
         <g id="table" onClick={tapTable}>
-          <rect x="20" y={TABLE_Y} width={W - 40} height={H - TABLE_Y - 12} rx="14" fill="#422006" opacity="0.6" stroke="#78350f" strokeWidth="2" />
+          <rect x="20" y={TABLE_Y} width={W - 40} height={H - TABLE_Y - 12} rx="14" fill="#33302a" /><rect x="20" y={TABLE_Y} width={W - 40} height={H - TABLE_Y - 12} rx="14" fill={Art.fill.shade} opacity="0.5" /><rect x="28" y={TABLE_Y + 8} width={W - 56} height={H - TABLE_Y - 28} rx="9" fill="none" stroke="#d9c7a0" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="8 6" />
         </g>
         {tableList.map((o, n) => { const p = tablePos(n); return buttonG(o, p.x, p.y); })}
       </svg>
