@@ -1,0 +1,25 @@
+{
+ "id": "framed-picture",
+ "words": [
+  "picture",
+  "framed picture",
+  "painting"
+ ],
+ "emoji": [
+  "🖼️"
+ ],
+ "kind": "object",
+ "subject": "a painting of green hills in a gold frame",
+ "about": "A painting that hangs on a wall.",
+ "shows": [
+  "art",
+  "museum",
+  "home",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it hangs on the wall in a frame",
+  "stand_in": "🖼️"
+ }
+}

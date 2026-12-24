@@ -1,0 +1,26 @@
+{
+ "id": "cherry-blossom",
+ "words": [
+  "cherry blossom",
+  "blossom",
+  "pink flower",
+  "flower"
+ ],
+ "emoji": [
+  "🌸"
+ ],
+ "kind": "plant",
+ "subject": "one pink cherry blossom",
+ "about": "A flower that opens on cherry trees in spring.",
+ "shows": [
+  "flowers",
+  "spring",
+  "trees",
+  "pink"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it opens on a tree in spring",
+  "stand_in": "🌸"
+ }
+}

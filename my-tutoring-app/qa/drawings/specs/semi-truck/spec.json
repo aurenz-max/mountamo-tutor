@@ -1,0 +1,27 @@
+{
+ "id": "semi-truck",
+ "words": [
+  "semi truck",
+  "big rig",
+  "tractor trailer",
+  "lorry",
+  "truck"
+ ],
+ "emoji": [
+  "🚛"
+ ],
+ "kind": "vehicle",
+ "subject": "a red semi truck pulling a long silver trailer",
+ "about": "It pulls a long trailer full of things.",
+ "shows": [
+  "vehicles",
+  "highway",
+  "deliveries",
+  "wheels"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it pulls a long trailer on the highway",
+  "stand_in": "🚛"
+ }
+}

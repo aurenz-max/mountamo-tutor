@@ -1,0 +1,23 @@
+{
+ "id": "camera",
+ "words": [
+  "camera"
+ ],
+ "emoji": [
+  "📷"
+ ],
+ "kind": "machine",
+ "subject": "a black camera with a big round lens",
+ "about": "It takes photographs.",
+ "shows": [
+  "technology",
+  "pictures",
+  "trips",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you press its button to take a photo",
+  "stand_in": "📷"
+ }
+}

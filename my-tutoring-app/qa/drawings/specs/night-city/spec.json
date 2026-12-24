@@ -1,0 +1,26 @@
+{
+ "id": "night-city",
+ "words": [
+  "city at night",
+  "night",
+  "nighttime",
+  "city"
+ ],
+ "emoji": [
+  "🌃"
+ ],
+ "kind": "place",
+ "subject": "tall city buildings at night with stars and a moon",
+ "about": "The sky is dark and the lights are on.",
+ "shows": [
+  "night",
+  "town",
+  "bedtime",
+  "times of day"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "the sky is dark and the lights are on",
+  "stand_in": "🌃"
+ }
+}

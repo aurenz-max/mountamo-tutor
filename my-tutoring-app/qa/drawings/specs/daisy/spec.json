@@ -1,0 +1,24 @@
+{
+ "id": "daisy",
+ "words": [
+  "daisy",
+  "flower"
+ ],
+ "emoji": [
+  "🌼"
+ ],
+ "kind": "plant",
+ "subject": "a white daisy with a yellow middle",
+ "about": "A flower with white petals round a yellow middle.",
+ "shows": [
+  "flowers",
+  "garden",
+  "spring",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it has white petals round a yellow middle",
+  "stand_in": "🌼"
+ }
+}

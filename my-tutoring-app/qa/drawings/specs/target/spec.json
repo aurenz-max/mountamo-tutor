@@ -1,0 +1,25 @@
+{
+ "id": "target",
+ "words": [
+  "target",
+  "bullseye",
+  "dartboard"
+ ],
+ "emoji": [
+  "🎯"
+ ],
+ "kind": "toy",
+ "subject": "a round target with a dart in the middle",
+ "about": "You aim for the middle of its rings.",
+ "shows": [
+  "circles",
+  "aiming",
+  "games",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you aim for the middle of its rings",
+  "stand_in": "🎯"
+ }
+}

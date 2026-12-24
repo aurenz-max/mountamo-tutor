@@ -1,0 +1,26 @@
+{
+ "id": "knot",
+ "words": [
+  "knot",
+  "rope knot",
+  "rope"
+ ],
+ "emoji": [
+  "🪢"
+ ],
+ "kind": "object",
+ "subject": "a knot tied in a rope",
+ "about": "Rope looped round itself so that it holds fast.",
+ "shows": [
+  "rope",
+  "tying",
+  "letter K",
+  "short o",
+  "rhymes with hot"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you tie it to hold things tight",
+  "stand_in": "🪢"
+ }
+}
