@@ -13,6 +13,8 @@
  *     the child must hold the mouse down and move it.
  */
 
+import { PARTS_THINGS, partsId } from './partsCanvases';
+
 export type MotorStep =
   | 'tap' | 'hold' | 'pull' | 'drag-to-one' | 'drag-to-choice' | 'fit'
   | 'dab' | 'draw' | 'trace'
@@ -65,7 +67,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'balloon-size': 'tap', 'bedtime-bear': 'tap', 'three-pigs-next': 'tap', 'start-the-book': 'tap', 'just-right': 'tap',
   'tell-the-tale': 'tap', 'who-said-that': 'tap', 'clap-the-word': 'tap', 'what-makes-it-jump': 'tap', 'robot-talk': 'tap',
   'word-steps': 'tap', 'same-sign': 'tap', 'letter-hunt': 'tap', 'is-it-writing': 'tap', 'all-gone': 'tap',
-  'quick-look': 'tap', 'digger-scoops': 'tap', 'digger-parts': 'tap', 'fire-truck-parts': 'tap', 'load-the-ship': 'tap', 'carrots-for-rabbit': 'tap', 'ducks-in-the-pond': 'tap',
+  'quick-look': 'tap', 'digger-scoops': 'tap', 'load-the-ship': 'tap', 'carrots-for-rabbit': 'tap', 'ducks-in-the-pond': 'tap',
   'number-doors': 'tap', 'frogs-under-the-log': 'tap', 'bear-board': 'tap', 'fill-five-seats': 'tap',
   'show-fingers': 'tap', 'birthday-candles': 'tap', 'shape-hunt': 'tap', 'block-ruler': 'tap', 'turn-the-tiles': 'tap',
   'crane-pull': 'tap', 'front-or-back': 'tap', 'which-truck': 'tap', 'five-senses': 'tap', 'how-does-bear-feel': 'tap',
@@ -161,4 +163,5 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'read-o-or-u': 'drag-to-choice', 'read-e-or-i': 'drag-to-choice', 'last-letter': 'drag-to-one', 'middle-letter': 'drag-to-one',
   'short-a-words': 'fit', 'short-e-words': 'fit', 'short-i-words': 'fit', 'short-o-words': 'fit', 'short-u-words': 'fit',
   'change-a-letter': 'fit', 'word-family': 'drag-to-one', 'make-a-word': 'fit',
+  ...Object.fromEntries(PARTS_THINGS.map(x => [partsId(x), 'tap' as const])),
 };

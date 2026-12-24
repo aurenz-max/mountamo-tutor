@@ -15,6 +15,7 @@
  * `playSessions.test.ts` holds all of this.
  */
 import { PLAY_CANVASES, type PlayTier } from './playCanvases';
+import { PARTS_DAYS } from './partsCanvases';
 import { BAR, CANVAS_MOTOR, MOTOR_LADDER, type MotorStep } from './playMotor';
 import { PLAY_DAYS, REST_DAYS, type PlayDay } from './playDays';
 
@@ -106,6 +107,8 @@ export const SESSION_NEW: Record<string, string> = {
   // Two canvases from the Opus specs (12-22): one more and one fewer out of sight, and who does what by word order.
   'in-the-tent': 'play-lunch-for-friends',
   'who-pulls': 'play-who-lives-here',
+  // One thing and its parts, to tap and hear, each on a day about that thing.
+  ...PARTS_DAYS,
 };
 
 /** A session is at most this many canvases, like a day used to be. */
@@ -159,7 +162,7 @@ function buildSessions(): Map<string, PlaySession[]> {
       const due = (id: string) => times.get(id)! + 2 * (TIER_RANK[day.tier] - TIER_RANK[PLAY_CANVASES[id].tier]);
       const moving = (ids: string[]) => ids.filter(id => MOTOR_LADDER[CANVAS_MOTOR[id]]?.moving).length;
       const backs = Array.from(firstDay.keys())
-        .filter(id => trackOf(id) === track && !today.has(id))
+        .filter(id => trackOf(id) === track && !today.has(id) && !PLAY_CANVASES[id].once)
         .filter(id => i - lastDay.get(id)! >= REST_DAYS)
         .filter(id => !(dayPlays.get(id) ?? []).some(n => n > i && n - i < REST_DAYS))
         .filter(id => TIER_RANK[PLAY_CANVASES[id].tier] <= TIER_RANK[day.tier])

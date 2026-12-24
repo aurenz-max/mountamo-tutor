@@ -14,8 +14,10 @@ const rows = list as unknown as Record<string, Omit<ViewedThing, 'id'> & { words
 export const viewedThing = (id: string | undefined): ViewedThing | null => (id && Object.hasOwn(rows, id) ? { id, ...rows[id] } : null);
 
 /** What the tutor says when a child taps a part: its name, and one short sentence about it. Null for a thing or a part we do not have. */
-export function partLine(id: string, part: string): string | null {
-  const label = Object.values(viewedThing(id)?.views ?? {}).flatMap(v => v.labels).find(l => l.name === part);
+export function partLine(id: string, part: string, view?: string): string | null {
+  // One name can mean two things: an apple's stem outside, and where the water came in inside.
+  const views = viewedThing(id)?.views ?? {}, shown = views[view as PictureView]?.labels ?? [];
+  const label = [...shown, ...Object.values(views).flatMap(v => v.labels)].find(l => l.name === part);
   return label ? [`${label.name}.`, label.tells].filter(Boolean).join(' ') : null;
 }
 
