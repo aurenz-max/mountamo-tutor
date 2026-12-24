@@ -2,6 +2,7 @@
 import { Model, at, circle } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { smooth, tube } from '../../kit/shapes.mjs';
+import { gear } from '../../kit/workings.mjs';
 
 export const view = { from: [-1.9, 1.25, 4.6], to: [0, 0.52, 0], fov: 27, size: 1000 };
 const blue = paint('#1a62dd', 0.9), D = Math.PI / 180, R = 0.34, F = [-0.52, R], B = [0.52, R], K = [0.08, 0.29]; // the front and back hubs and the cranks
@@ -57,3 +58,33 @@ function pedal(m, deg, side) {
     m.box({ x: [x - 0.05, x + 0.05], y: [y - 0.012, y + 0.012], z: side > 0 ? [z + 0.012, z + 0.1] : [z - 0.1, z - 0.012], bevel: 0.005, mat: M.black, ...(side > 0 && { over: tag }) });
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** Nothing is hidden on a bicycle, so the look inside lights what your feet move: pedals, cogs, chain and the back wheel. */
+function inside(m) { gear(m, { x: B[0], y: B[1], r: 0.038, teeth: 12, z: [0.058, 0.066], part: 'small-cog', arms: 3, more: { over: ['backhub', 'chain', 'frame'], tag: 'cog' } }); gear(m, { x: K[0], y: K[1], r: 0.088, teeth: 30, z: [0.0585, 0.0655], part: 'big-cog', arms: 5, more: { over: ['chain', 'frame', 'ring'], tag: 'ring' } }); }
+export const views = {
+  topics: ['bike', 'bicycle'],
+  whole: { says: 'A bike goes when you push the pedals.' },
+  parts: {
+    says: 'You sit on the seat, hold the handlebars, and push the pedals.',
+    shows: [
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [-0.8, 0.52, 0.02], tells: 'They roll along the ground.' },
+      { name: 'Frame', hue: 'blue', of: ['frame'], at: [-0.16, 0.5, 0.02], put: [36, 48], tells: 'It holds all the parts together.' },
+      { name: 'Handlebars', hue: 'orange', of: ['handlebars'], at: [-0.22, 0.96, 0.275], tells: 'They turn the front wheel.' },
+      { name: 'Seat', hue: 'pink', of: ['seat'], at: [0.27, 0.92, 0.04], tells: 'It is where you sit.' },
+      { name: 'Chain', hue: 'amber', of: ['chain'], at: [0.32, 0.375, 0.062], tells: 'It joins the pedals to the wheel.' },
+      { name: 'Pedals', hue: 'purple', of: ['pedals'], at: [0.195, 0.4, 0.15], put: [52, 100], tells: 'They are for your feet.' },
+    ],
+  },
+  inside: {
+    says: 'Your feet push the pedals. They turn a big cog, the cog pulls the chain, and the chain turns the back wheel.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Pedals', hue: 'purple', of: ['pedals'], at: [0.195, 0.4, 0.15], put: [48, 26], tells: 'They go round when you push.' },
+      { name: 'Big cog', hue: 'blue', of: ['big-cog', (s) => s.tag === 'ring'], at: [0.06, 0.22, 0.066], put: [44, 100], tells: 'It has teeth that pull the chain.' },
+      { name: 'Chain', hue: 'amber', of: ['chain'], at: [0.32, 0.25, 0.062], put: [64, 104], tells: 'It pulls the small cog round.' },
+      { name: 'Small cog', hue: 'pink', of: ['small-cog'], at: [0.52, 0.355, 0.067], put: [76, 20], tells: 'It turns the back wheel.' },
+      { name: 'Back wheel', hue: 'cyan', of: [(s) => s.part === 'wheels' && [s.tag, s.over].some(q => typeof q === 'string' && q.startsWith('back'))], at: [0.8, 0.52, 0.02], tells: 'It pushes the bike along.' },
+    ],
+  },
+};

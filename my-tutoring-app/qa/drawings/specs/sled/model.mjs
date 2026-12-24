@@ -18,3 +18,16 @@ export function build() {
   m.part('rope', () => tube(m, smooth([[-1.46, 0.74, -D + 0.05], [-1.9, 0.5, -0.4], [-2.2, 0.08, -0.05], [-2.32, 0.05, 0.3], [-2.05, 0.12, 0.6], [-1.75, 0.45, 0.62], [-1.46, 0.74, D - 0.05]], 40), 0.028, rope, { n: 10, up: [0, 1, 0], over: ['bar', 'far', 'near'] }));
   return m;
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+export const views = {
+  whole: { says: 'A sled slides down snowy hills.' },
+  parts: {
+    says: 'You sit on the seat. The smooth runners slide on the snow.',
+    shows: [
+      { name: 'Runners', hue: 'cyan', of: ['runners'], at: [0.5, 0.05, 0.57], tells: 'They are smooth, so they slide.' },
+      { name: 'Seat', hue: 'orange', of: ['seat', 'beams', 'front'], at: [0.4, 0.66, 0], tells: 'It is where you sit.' },
+      { name: 'Rope', hue: 'purple', of: ['rope'], at: [-2.32, 0.06, 0.3], tells: 'It is for pulling the sled.' },
+    ],
+  },
+};

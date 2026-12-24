@@ -2,6 +2,7 @@
 import { Model, at, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { glassDark, line, patch, through, wheel } from '../../kit/parts.mjs';
+import { axle, battery, hoses, motor } from '../../kit/workings.mjs';
 
 export const view = { from: [-9.2, 3.3, 11.6], to: [0.05, 1.18, 0], fov: 31, size: 1000 };
 const white = paint('#e6ebf2', 0.7, 0.08), blue = paint('#1f6fe0', 0.65, 0.05), D = Math.PI / 180;
@@ -81,3 +82,38 @@ function door(m, open) {
     m.box({ x: [a + 0.06, a + 0.1], y: [1.28, 1.5], z: [z + 0.03, z + 0.06], bevel: 0.01, mat: M.black, on: 'door' });
   }));
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** An electric van, as many delivery vans now are: a flat battery under the floor and a motor at the back wheels. No engine. */
+function inside(m) {
+  battery(m, { x: [-1.2, 0.95], y: [0.24, 0.46], z: [-0.66, 0.66], cells: 8, posts: false });
+  axle(m, { x: RX, y: R, w: 0.7, r: 0.05 });
+  motor(m, { from: [1.72, 0.42, 0], to: [1.15, 0.42, 0], r: 0.2, ribs: 4 });
+  hoses(m, 'wires', [[[0.95, 0.42, 0.3], [1.1, 0.62, 0.28], [1.3, 0.64, 0.12]], [[0.95, 0.42, 0.42], [1.15, 0.7, 0.36], [1.45, 0.64, 0.1]], [[-1.2, 0.36, 0.3], [-1.6, 0.5, 0.4], [-2.3, 0.7, 0.7], [-2.56, 0.88, 0.9]]], 0.025);
+  m.part('plug', () => { m.rod([-2.56, 0.9, 0.84], [-2.56, 0.9, 0.99], 0.1, M.steel, { n: 28, bevel: 0.015 }); m.rod([-2.56, 0.9, 0.99], [-2.56, 0.9, 1.01], 0.06, M.dark, { n: 24 }); });
+}
+const lamps = (s) => [s.tag, s.on].some(q => String(q).startsWith('lamp'));
+export const views = {
+  whole: { says: 'A delivery van brings parcels to people’s homes.' },
+  parts: {
+    says: 'The side door slides open. The parcels ride on the shelves inside.',
+    shows: [
+      { name: 'Side door', hue: 'orange', of: ['door'], at: [0.95, 1.75, 1.05], tells: 'It slides open to get parcels out.' },
+      { name: 'Parcels', hue: 'amber', of: ['parcels'], at: [-0.35, 0.72, 0.9], put: [44, 103], tells: 'They are boxes for people.' },
+      { name: 'Body', hue: 'blue', of: ['body'], at: [-1.2, 0.8, 0.99], tells: 'It keeps the parcels dry.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.95, 0.1, 0.97], tells: 'They roll the van along.' },
+      { name: 'Lights', hue: 'pink', of: [lamps], at: [-2.95, 0.81, 0.73], tells: 'They shine on the road at night.' },
+    ],
+  },
+  inside: {
+    says: 'This van runs on electricity. The battery feeds the motor, and the motor turns the back wheels.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Battery', hue: 'amber', of: ['battery'], at: [-0.3, 0.36, 0.68], tells: 'It holds the electricity.' },
+      { name: 'Motor', hue: 'purple', of: ['motor'], at: [1.4, 0.48, 0.19], put: [84, 106], tells: 'It turns the back wheels.' },
+      { name: 'Wires', hue: 'cyan', of: ['wires'], at: [-1.75, 0.56, 0.48], tells: 'They carry the electricity.' },
+      { name: 'Plug', hue: 'orange', of: ['plug'], at: [-2.56, 0.9, 1.01], tells: 'It is where you charge the van.' },
+      { name: 'Axle', hue: 'blue', of: ['axle'], at: [1.95, 0.38, 0.76], tells: 'It joins the two back wheels.' },
+    ],
+  },
+};
