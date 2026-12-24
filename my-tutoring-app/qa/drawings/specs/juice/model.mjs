@@ -23,3 +23,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['orange juice', 'glass of juice', 'fruit juice'],
+  whole: { says: 'Juice is squeezed out of fruit.' },
+  parts: {
+    says: 'Suck on the straw, and the juice comes up.',
+    shows: [
+      { name: 'Straw', hue: 'pink', of: ['straw'], tells: 'It is an empty tube.', at: [0.71, 2.68, -0.08] },
+      { name: 'Orange slice', hue: 'orange', of: [(s) => s.tag === 'slice'], tells: 'It shows which fruit was squeezed.', at: [-0.7, 2.2, 0.12] },
+      { name: 'Juice', hue: 'amber', of: ['juice', 'top'], tells: 'It came out of oranges.', at: [0.09, 0.51, 0.17] },
+      { name: 'Glass', hue: 'cyan', of: ['glass'], tells: 'It is clear, so you can see in.', at: [0.03, 0.04, 0.48] },
+    ],
+  },
+};

@@ -1,7 +1,7 @@
 /** A marching drum with a red shell, white skins, wooden hoops and white cords, and two sticks that play it. Decimetres. */
 import { Model, circle } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
-import { through } from '../../kit/parts.mjs';
+import { dice, through } from '../../kit/parts.mjs';
 import { tube } from '../../kit/shapes.mjs';
 
 export const view = { from: [-1.8, 4.4, 8.4], to: [0.05, 1.15, 0], fov: 27, size: 1000 };
@@ -33,3 +33,35 @@ export function build(t) {
 }
 const motionless = (t) => t === undefined;
 export const motion = { seconds: 1.1, frames: 24, build };
+
+/** Two skins with air between them. */
+function inside(m) {
+  const rnd = dice(5);
+  m.part('low skin', () => m.ext({ pts: circle(R - 0.03, 64), axis: 'y', from: 0.04, to: 0.07, bevel: 0.01, mat: skin, tag: 'low' }));
+  m.part('air', () => { for (let i = 0; i < 70; i++) { const a = i * 2.39996, r = 1.08 * Math.sqrt((i + 0.5) / 70); m.ball({ at: [r * Math.cos(a), 0.24 + 1.05 * rnd(), r * Math.sin(a)], r: 0.05, mat: cord, over: 'low', noShadow: true }); } });
+}
+
+export const views = {
+  topics: ['a drum', 'drums'],
+  whole: { says: 'A drum goes boom when you hit it.' },
+  parts: {
+    says: 'Hit the skin with the sticks. The cords pull the skin tight.',
+    shows: [
+      { name: 'Sticks', hue: 'orange', of: ['sticks'], tells: 'They hit the drum.', at: [0.73, 1.96, 0.89] },
+      { name: 'Skin', hue: 'amber', of: ['skin'], tells: 'It shakes and makes the sound.', at: [-0.17, 1.47, -0.02] },
+      { name: 'Hoops', hue: 'purple', of: ['hoops'], tells: 'They hold the skin on.', at: [0.05, 0.87, -0.03] },
+      { name: 'Cords', hue: 'cyan', of: ['cords'], tells: 'They pull the skin tight.', at: [0.97, 0.92, 0.81] },
+      { name: 'Shell', hue: 'blue', of: ['shell'], tells: 'It is the round, hollow body.', at: [-0.13, -0.12, 0.31] },
+    ],
+  },
+  inside: {
+    says: 'A drum is hollow. The stick shakes the top skin, the skin shakes the air, and the air shakes the bottom skin. Boom!',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Top skin', hue: 'amber', of: ['skin'], tells: 'It shakes when you hit it.', at: [-0.17, 1.47, -0.02] },
+      { name: 'Air', hue: 'cyan', of: ['air'], tells: 'It shakes and makes the boom loud.', at: [-0.18, 0.36, 0.12] },
+      { name: 'Bottom skin', hue: 'purple', of: ['low skin'], tells: 'It shakes too.', at: [-0.26, -0.19, 0.04] },
+      { name: 'Sticks', hue: 'orange', of: ['sticks'], tells: 'They hit the drum.', at: [-1.43, 2.04, 0.38] },
+    ],
+  },
+};

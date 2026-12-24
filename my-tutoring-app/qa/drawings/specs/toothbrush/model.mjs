@@ -16,3 +16,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['toothbrush', 'toothbrushes', 'brushing teeth', 'brush your teeth'],
+  whole: { says: 'A toothbrush keeps your teeth clean.' },
+  parts: {
+    says: 'Put paste on the bristles. Hold the handle and brush.',
+    shows: [
+      { name: 'Toothpaste', hue: 'pink', of: ['paste'], tells: 'It foams and cleans your teeth.', at: [-1.85, 0.7, 0.42] },
+      { name: 'Bristles', hue: 'cyan', of: ['bristles'], tells: 'They scrub the food away.', at: [-1.57, 0.42, 0.44] },
+      { name: 'Head', hue: 'purple', of: ['head'], tells: 'It is small to reach the back teeth.', at: [-1.81, 0.09, 0.43] },
+      { name: 'Handle', hue: 'blue', of: ['handle'], tells: 'It is long to reach every tooth.', at: [0.68, 0.14, -0.28] },
+    ],
+  },
+};

@@ -13,3 +13,15 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['push pin', 'push pins', 'pushpin', 'pushpins', 'thumbtack', 'thumbtacks'],
+  whole: { says: 'A pin holds paper on a board.' },
+  parts: {
+    says: 'Push the handle. The thin point goes into the board.',
+    shows: [
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is wide, so pushing is easy.', at: [0.33, 1.74, -0.02] },
+      { name: 'Point', hue: 'pink', of: ['point'], tells: 'It is thin and sharp.', at: [-0.61, 0.27, 0] },
+    ],
+  },
+};

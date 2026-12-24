@@ -84,7 +84,7 @@ export interface WorkspaceRun<Item extends WorkspaceRunItem> {
   /** A fact about the learner's work on the open item, sent to the tutor as host text. */
   noteLearner?: (facts: string) => void;
   /** A tap-to-hear request (`useTeachingWorkspace.requestHear`): silent and host-authored, never a learner turn. */
-  requestHear: (text: string) => void;
+  requestHear: (text: string, say?: string) => void;
   practiceSummary: TeachingSummary | null;
   /** The miss the session item's latest wrong attempt showed, for a lever whose content depends on it. */
   lastMiss?: string;

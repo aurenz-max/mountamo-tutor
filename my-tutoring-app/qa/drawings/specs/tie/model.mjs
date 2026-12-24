@@ -48,3 +48,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['necktie', 'neckties', 'tie a tie', 'a tie'],
+  whole: { says: 'A tie goes round your neck, under the collar.' },
+  parts: {
+    says: 'The wide end goes over and through. Then the knot slides up.',
+    shows: [
+      { name: 'Collar', hue: 'cyan', of: ['collar'], tells: 'It folds down over the tie.', at: [-0.49, 1.81, -0.19] },
+      { name: 'Knot', hue: 'pink', of: ['knot'], tells: 'It holds the tie on.', at: [0.01, 1.31, 0.17] },
+      { name: 'Wide end', hue: 'blue', of: ['wide'], tells: 'It hangs in front.', at: [-0.02, -1.44, 0.17] },
+      { name: 'Thin end', hue: 'amber', of: ['thin'], tells: 'It hides behind the wide end.', at: [0.43, -1.22, 0.05] },
+    ],
+  },
+};

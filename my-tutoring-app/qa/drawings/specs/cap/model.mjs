@@ -26,3 +26,16 @@ export function build() {
   m.part('button', () => m.ball({ at: [0, 1.14, 0], r: 0.08, mat: paint('#b5121f', 0.35), over: 'cap' }));
   return m;
 }
+
+export const views = {
+  topics: ['baseball cap', 'baseball caps', 'a cap'],
+  whole: { says: 'A cap keeps the sun out of your eyes.' },
+  parts: {
+    says: 'The bill makes shade for your eyes. The panels are sewn into a round top.',
+    shows: [
+      { name: 'Button', hue: 'pink', of: ['button'], tells: 'It covers where the panels meet.', at: [-0.01, 1.2, -0.03] },
+      { name: 'Panels', hue: 'blue', of: ['cap', 'seams'], tells: 'They are sewn together to make it round.', at: [-0.18, 0.56, 0.3] },
+      { name: 'Bill', hue: 'amber', of: ['bill'], tells: 'It shades your eyes.', at: [-1.42, 0.11, -0.01] },
+    ],
+  },
+};
