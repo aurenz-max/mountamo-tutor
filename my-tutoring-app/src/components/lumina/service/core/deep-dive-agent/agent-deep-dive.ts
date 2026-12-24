@@ -22,7 +22,9 @@ import { lookAtDrawing } from '../../agent-kit/look';
 import { drawnShows, drawnSvg, isDrawn, pinKey, pinNames } from './drawn';
 import { withSpendTally, type SpendTally } from '../../spend/spendMeter';
 import { buildScopePromptSection } from '../../scopeContext';
-import { generateImage, isPreReaderAudience, placeDiagramLabels } from '../generate-deep-dive';
+import { drawPicture } from '../../pictures/drawPicture';
+import { asPictureView } from '../../pictures/look';
+import { isPreReaderAudience, placeDiagramLabels } from '../generate-deep-dive';
 import { matchTemplate } from '../../../primitives/visual-primitives/core/deep-dive/composition-templates';
 import type { GenerationContext } from '../../generation/generationContext';
 import type {
@@ -123,13 +125,13 @@ function startImages(block: DeepDiveBlock, args: Args, gradeLevel: string): Prom
   if (!imagesOn()) return undefined;
   if (block.blockType === 'hero-image') {
     const b = block as HeroImageBlockData;
-    return generateImage(`Educational illustration for ${gradeLevel} students: ${str(args.imagePrompt)}. Clean, professional, visually engaging. No text overlays.`)
+    return drawPicture({ show: str(args.imagePrompt) })
       .then((img) => { b.imageBase64 = img ?? ''; return true; });
   }
   if (block.blockType === 'diagram') {
     const b = block as DiagramBlockData;
     if (b.svg) return undefined;
-    return generateImage(`Educational diagram for ${gradeLevel} students: ${str(args.imagePrompt)}. DARK BACKGROUND (dark navy or charcoal). Bright, luminous, high-contrast diagram elements. Scientific illustration style. Clean, professional, clearly showing distinct spatial features. Do NOT include any text, labels, or annotations in the image.`)
+    return drawPicture({ show: str(args.imagePrompt), view: asPictureView(args.pictureView ?? 'parts') })
       .then(async (img) => {
         if (!img) return false;
         b.imageBase64 = img;
@@ -139,7 +141,7 @@ function startImages(block: DeepDiveBlock, args: Args, gradeLevel: string): Prom
   }
   if (block.blockType === 'prose' && str(args.figurePrompt)) {
     const b = block as ProseBlockData;
-    return generateImage(`Educational illustration for ${gradeLevel} students: ${str(args.figurePrompt)}. Clean, informative, no text overlays.`)
+    return drawPicture({ show: str(args.figurePrompt) })
       .then((img) => {
         if (img) b.figure = { imageBase64: img, caption: str(args.figureCaption), altText: str(args.figureCaption) || 'Illustration', placement: 'right' };
         return true;

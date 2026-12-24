@@ -9,7 +9,6 @@ import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
 // Core lessonService exports (cleaned up - only essential functions)
 import {
   generateItemDetail,
-  generateConceptImage,
   generateComponentContent,
   generateIntroBriefing,
   buildCompleteExhibitFromManifest
@@ -77,9 +76,16 @@ async function handlePost(body: Record<string, unknown>) {
         const itemDetail = await generateItemDetail(params.contextTopic, params.item);
         return NextResponse.json(itemDetail);
 
-      case 'generateConceptImage':
-        const image = await generateConceptImage(params.prompt, params.aspectRatio);
-        return NextResponse.json({ image });
+      case 'drawPicture': {
+        const { drawPicture } = await import('@/components/lumina/service/pictures/drawPicture');
+        const { show, view, parts, rule, aspectRatio } = params;
+        return NextResponse.json({ imageUrl: await drawPicture({ show, view, parts, rule, aspectRatio }) });
+      }
+
+      case 'findPictureParts': {
+        const { findParts } = await import('@/components/lumina/service/pictures/findParts');
+        return NextResponse.json({ parts: await findParts(params.imageUrl, params.names) });
+      }
 
       // Universal component content generator - routes to all primitives via registry
       case 'generateComponentContent': {
@@ -450,42 +456,6 @@ async function handlePost(body: Record<string, unknown>) {
         );
         return NextResponse.json(letterEvaluation);
       }
-
-      // ============================================
-      // BIOLOGY PRIMITIVES
-      // ============================================
-
-      case 'generateSpeciesImage':
-        const { generateSpeciesImage } = await import(
-          '@/components/lumina/service/biology/generate-species-profile'
-        );
-        const speciesImageUrl = await generateSpeciesImage(params.imagePrompt);
-        return NextResponse.json({ imageUrl: speciesImageUrl });
-
-      // ============================================
-      // ENGINEERING PRIMITIVES
-      // ============================================
-
-      case 'generateMachineImage':
-        const { generateMachineImage } = await import(
-          '@/components/lumina/service/engineering/generate-machine-profile'
-        );
-        const machineImageUrl = await generateMachineImage(params.imagePrompt);
-        return NextResponse.json({ imageUrl: machineImageUrl });
-
-      // ============================================
-      // MEDIA PLAYER (on-demand segment visuals)
-      // ============================================
-
-      case 'generateMediaImage':
-        const { generateMediaImage } = await import(
-          '@/components/lumina/service/media-player/generate-media-player'
-        );
-        const mediaImageUrl = await generateMediaImage(
-          params.imagePrompt,
-          params.resolution || '1K'
-        );
-        return NextResponse.json({ imageUrl: mediaImageUrl });
 
       // ============================================
       // MISCONCEPTION LOOP — S2 distiller (Diagnosis Lab / capture hook)

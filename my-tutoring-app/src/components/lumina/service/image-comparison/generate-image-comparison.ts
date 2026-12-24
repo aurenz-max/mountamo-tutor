@@ -1,55 +1,13 @@
 import { ImageComparisonData } from '../../types';
 import { ai } from '../aiClient';
+import { drawPicture } from '../pictures/drawPicture';
+import { asPictureView, PICTURE_VIEWS, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type } from '../aiProvider/aiTypes';
 import type { GenerationContext } from '../generation/generationContext';
 
 type ImageComparisonConfig = {
   focusArea?: string;
   aspectRatio?: string;
-};
-
-/**
- * Generate an image using the model's image generation model
- */
-const generateImage = async (prompt: string, referenceImageBase64?: string): Promise<string | null> => {
-  try {
-    const parts: any[] = [];
-
-    // If a reference image is provided, add it for image-to-image guidance
-    if (referenceImageBase64) {
-      const cleanBase64 = referenceImageBase64.includes('base64,')
-        ? referenceImageBase64.split('base64,')[1]
-        : referenceImageBase64;
-
-      parts.push({
-        inlineData: {
-          mimeType: 'image/png',
-          data: cleanBase64
-        }
-      });
-    }
-
-    parts.push({ text: prompt });
-
-    const response = await ai.models.generateContent({
-      model: 'image',
-      contents: { parts },
-      config: {
-        imageConfig: { aspectRatio: '1:1' }
-      }
-    });
-
-    for (const part of response.candidates?.[0]?.content?.parts || []) {
-      if (part.inlineData) {
-        return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-      }
-    }
-
-    return null;
-  } catch (error) {
-    console.error('the model Image Generation Error:', error);
-    return null;
-  }
 };
 
 /**
@@ -85,8 +43,9 @@ Determine the most logical, educational, or narrative visual progression for thi
 Also provide a deep educational explanation of the phenomenon.
 
 Return a JSON object with:
-- beforePrompt: Detailed visual description for the first image. Include camera angle, lighting, and style (photorealistic, 3D render, or illustration).
-- afterPrompt: Detailed visual description for the second image. MUST explicitly state to "Maintain the exact camera angle, lighting, and composition of the previous image" while applying the change.
+- pictureView: ${VIEW_RULE} Both pictures use it.
+- beforePrompt: The first picture. ${SHOW_RULE}
+- afterPrompt: The second picture: the same subject, saying exactly what has changed and what stays the same.
 - beforeLabel: A short label (1-3 words) for the 'Before' state (e.g., "Incident Ray", "Caterpillar", "Raw").
 - afterLabel: A short label (1-3 words) for the 'After' state (e.g., "Refracted Ray", "Butterfly", "Cooked").
 - description: A short, punchy 1-sentence summary of the transformation.
@@ -103,6 +62,7 @@ Return a JSON object with:
         responseSchema: {
           type: Type.OBJECT,
           properties: {
+            pictureView: { type: Type.STRING, enum: [...PICTURE_VIEWS] },
             beforePrompt: { type: Type.STRING },
             afterPrompt: { type: Type.STRING },
             beforeLabel: { type: Type.STRING },
@@ -114,7 +74,7 @@ Return a JSON object with:
               items: { type: Type.STRING }
             }
           },
-          required: ['beforePrompt', 'afterPrompt', 'beforeLabel', 'afterLabel', 'description', 'detailedExplanation', 'keyTakeaways']
+          required: ['pictureView', 'beforePrompt', 'afterPrompt', 'beforeLabel', 'afterLabel', 'description', 'detailedExplanation', 'keyTakeaways']
         }
       }
     });
@@ -135,17 +95,17 @@ Return a JSON object with:
       keyTakeaways
     } = analysis;
 
+    const view = asPictureView(analysis.pictureView);
+
     // Step 2: Generate 'Before' image
-    const beforeImage = await generateImage(beforePrompt);
+    const beforeImage = await drawPicture({ show: beforePrompt, view, aspectRatio: '1:1' });
 
     if (!beforeImage) {
       throw new Error('Failed to generate before image');
     }
 
     // Step 3: Generate 'After' image using 'Before' as reference
-    const strictAfterPrompt = `${afterPrompt} CRITICAL: You MUST use the provided reference image to maintain the exact same camera angle, focal length, and composition. Only modify the specific elements mentioned.`;
-
-    const afterImage = await generateImage(strictAfterPrompt, beforeImage);
+    const afterImage = await drawPicture({ show: afterPrompt, view, aspectRatio: '1:1', like: beforeImage });
 
     if (!afterImage) {
       throw new Error('Failed to generate after image');

@@ -28,7 +28,7 @@ vi.mock('../utils/SoundManager', () => ({
 }));
 
 vi.mock('../service/lessonApi', () => ({
-  generateConceptImage: vi.fn(async () => null),
+  drawPicture: vi.fn(async () => null),
 }));
 
 import { ConceptCard } from './ConceptCard';

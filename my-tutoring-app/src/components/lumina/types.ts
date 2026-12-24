@@ -6,6 +6,7 @@
 import type { PrimitiveEvaluationResult, WordBuilderMetrics } from './evaluation/types';
 import type { AffixBuildItem } from './primitives/visual-primitives/literacy/affixBuild';
 import type { EvidenceSpec } from './service/agent-kit/evidence';
+import type { PictureView } from './service/pictures/look';
 
 export enum GameState {
   IDLE = 'IDLE',
@@ -83,7 +84,7 @@ export interface FoundationExplorerData {
   diagram: {
     description: string;        // "A simple lever with all three parts labeled"
     imagePrompt: string;        // For AI image generation
-    style: 'schematic' | 'realistic' | 'animated';
+    view?: PictureView;
   };
 
   // The foundational concepts (2-4)
@@ -520,6 +521,7 @@ export interface PassageInset extends BaseInset {
   insetType: 'passage';
   text: string;
   format: 'prose' | 'poem' | 'quote' | 'letter' | 'source';
+  pictureView?: PictureView;
   attribution?: string;
   showLineNumbers?: boolean;
 }
@@ -1353,6 +1355,7 @@ export interface LessonSegment {
   title: string;
   script: string;
   imagePrompt: string;
+  pictureView?: PictureView;
   knowledgeCheck?: SegmentKnowledgeCheck;  // Optional knowledge check per segment
 }
 

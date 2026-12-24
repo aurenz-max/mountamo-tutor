@@ -1,3 +1,4 @@
+import { drawPicture } from '../service/lessonApi';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, BookOpen, CheckCircle, ChevronLeft, ChevronRight, Headphones, Image as ImageIcon, Play, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import { MediaPlayerData } from '../types';
@@ -474,23 +475,9 @@ const MediaPlayer: React.FC<MediaPlayerProps> = ({ data, className = '' }) => {
     setImageErrors(prev => ({ ...prev, [segmentIndex]: false }));
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateMediaImage',
-          params: {
-            imagePrompt: segment.imagePrompt,
-            resolution: data.imageResolution || '1K',
-          },
-        }),
-      });
-
-      if (!response.ok) throw new Error('Image generation request failed');
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setGeneratedImages(prev => ({ ...prev, [segmentIndex]: result.imageUrl }));
+      const url = await drawPicture({ show: segment.imagePrompt, view: segment.pictureView });
+      if (url) {
+        setGeneratedImages(prev => ({ ...prev, [segmentIndex]: url }));
       } else {
         setImageErrors(prev => ({ ...prev, [segmentIndex]: true }));
       }
@@ -678,7 +665,7 @@ const MediaPlayer: React.FC<MediaPlayerProps> = ({ data, className = '' }) => {
                   <img
                     key={currentIndex}
                     src={resolvedImage}
-                    alt={currentSegment.imagePrompt}
+                    alt={currentSegment.title}
                     className="relative z-10 max-h-full max-w-full object-contain animate-fade-in shadow-2xl drop-shadow-2xl rounded-lg"
                   />
                 );
@@ -721,9 +708,6 @@ const MediaPlayer: React.FC<MediaPlayerProps> = ({ data, className = '' }) => {
                   <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/15 border border-indigo-500/30">
                     <ImageIcon className="h-7 w-7 text-indigo-400" />
                   </div>
-                  <p className="text-sm text-slate-400 leading-relaxed max-w-xs italic">
-                    {currentSegment.imagePrompt}
-                  </p>
                   <Button
                     onClick={() => handleGenerateImage(currentIndex)}
                     variant="ghost"

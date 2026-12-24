@@ -10,6 +10,8 @@
  * Image blocks use the image model for real AI-generated images.
  */
 
+import { drawPicture } from '../pictures/drawPicture';
+import { asPictureView, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
 import { buildScopePromptSection } from '../scopeContext';
@@ -277,30 +279,6 @@ async function runOrchestrator(
 // ═══════════════════════════════════════════════════════════════════════
 // Stage 2: Parallel Block Generators
 // ═══════════════════════════════════════════════════════════════════════
-
-// ── Image generation ────────────────────────────────────────────────
-
-export async function generateImage(prompt: string): Promise<string | null> {
-  try {
-    const response = await ai.models.generateContent({
-      model: 'image',
-      contents: { parts: [{ text: prompt }] },
-      config: {
-        imageConfig: { aspectRatio: '16:9' },
-      },
-    });
-
-    for (const part of response.candidates?.[0]?.content?.parts || []) {
-      if (part.inlineData) {
-        return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-      }
-    }
-    return null;
-  } catch (error) {
-    console.error('[DeepDive] Image generation failed:', error);
-    return null;
-  }
-}
 
 // ── Key Facts generator ─────────────────────────────────────────────
 
@@ -608,7 +586,7 @@ const PROSE_SCHEMA: Schema = {
     figureCaption: { type: Type.STRING, description: 'Caption for optional inline figure', nullable: true },
     figureAltText: { type: Type.STRING, description: 'Alt text for optional inline figure', nullable: true },
     figurePlacement: { type: Type.STRING, description: 'Figure placement: left or right', nullable: true },
-    figurePrompt: { type: Type.STRING, description: 'Detailed image generation prompt for the figure (only if the brief requests a figure)', nullable: true },
+    figurePrompt: { type: Type.STRING, description: `Only if the brief requests a figure. ${SHOW_RULE}`, nullable: true },
     layout: { type: Type.STRING, description: 'Layout mode: flow (default), masonry (card grid), or columns (newspaper). Only set if the brief requests a specific layout.', nullable: true },
     reveal: { type: Type.BOOLEAN, description: 'Whether to animate text appearing line-by-line on scroll. Only true if the brief requests reveal animation.', nullable: true },
     // Inset key facts — embedded alongside prose text via Pretext reflow
@@ -684,9 +662,7 @@ To improve visual variety, consider adding an INSET KEY FACTS card that floats a
   // Generate figure image if requested and prompt provided
   let figure: { imageBase64: string; caption: string; altText: string; placement: 'left' | 'right' } | undefined;
   if (wantsFigure && data.figurePrompt) {
-    const figureImage = await generateImage(
-      `Educational illustration for ${gradeLevel} students: ${data.figurePrompt}. Clean, informative, no text overlays.`,
-    );
+    const figureImage = await drawPicture({ show: data.figurePrompt });
     if (figureImage) {
       figure = {
         imageBase64: figureImage,
@@ -984,7 +960,8 @@ Use age-appropriate language for ${gradeLevel}.${sortRules}`,
 const DIAGRAM_SCHEMA: Schema = {
   type: Type.OBJECT,
   properties: {
-    imagePrompt: { type: Type.STRING, description: 'Detailed prompt for generating the diagram image. Describe the visual scene, layout, and key features clearly. NO text labels in the image.' },
+    imagePrompt: { type: Type.STRING, description: SHOW_RULE },
+    pictureView: { type: Type.STRING, enum: ['parts', 'inside'], description: VIEW_RULE },
     caption: { type: Type.STRING, description: 'Brief caption describing the diagram' },
     altText: { type: Type.STRING, description: 'Accessible alt text for the diagram image' },
     learningObjective: { type: Type.STRING, description: 'What the student should understand from this diagram' },
@@ -1002,7 +979,7 @@ const DIAGRAM_SCHEMA: Schema = {
     label5Desc: { type: Type.STRING, description: 'Label 6 description (optional)', nullable: true },
   },
   required: [
-    'imagePrompt', 'caption', 'altText', 'learningObjective',
+    'imagePrompt', 'pictureView', 'caption', 'altText', 'learningObjective',
     'label0Text', 'label0Desc', 'label1Text', 'label1Desc', 'label2Text', 'label2Desc',
     'label3Text', 'label3Desc', 'label4Text', 'label4Desc',
   ],
@@ -1047,14 +1024,11 @@ async function generateDiagram(
 
 Brief: ${brief}
 
-Generate an image prompt describing the diagram visual (no text/labels in the image — labels are overlaid separately). Then generate 5-6 labels, each with a name and a 1-2 sentence description of what it is and why it matters.
+Generate an image prompt saying what the diagram shows (the app writes the labels over it). Then generate 5-6 labels, each with a name and a 1-2 sentence description of what it is and why it matters.
 
 IMPORTANT requirements for the image prompt:
-- Specify a DARK background (dark navy, charcoal, or black) — the diagram renders on a dark UI.
-- Use bright, high-contrast colors for the diagram elements (glowing lines, vivid fills) so features pop against the dark background.
-- Describe spatially distinct features spread across the image so labels don't cluster.
-- NO text, labels, or annotations in the image itself.
-- Think scientific illustration style: precise, beautiful, luminous on dark.
+- ${SHOW_RULE}
+- Choose features that sit apart from each other, so the labels don't cluster.
 
 IMPORTANT: Generate at least 5 labels. 3 is not enough — dig into the topic's spatial details. For example, a double-slit experiment needs: coherent light source, collimating slit, double slit barrier, slit separation, constructive interference fringes, destructive interference fringes, detection screen, path length difference. Pick the 5-6 most important.`,
     config: {
@@ -1089,8 +1063,7 @@ IMPORTANT: Generate at least 5 labels. 3 is not enough — dig into the topic's 
     evalMode === 'apply' || evalMode === 'analyze' ? 'label' : 'explore';
 
   // Step 2: Generate the diagram image
-  const imagePrompt = `Educational diagram for ${gradeLevel} students: ${meta.imagePrompt}. DARK BACKGROUND (dark navy or charcoal). Bright, luminous, high-contrast diagram elements. Scientific illustration style. Clean, professional, clearly showing distinct spatial features. Do NOT include any text, labels, or annotations in the image.`;
-  const imageBase64 = await generateImage(imagePrompt);
+  const imageBase64 = await drawPicture({ show: meta.imagePrompt, view: asPictureView(meta.pictureView ?? 'parts') });
 
   if (!imageBase64) {
     throw new Error('Diagram image generation failed');
@@ -1610,8 +1583,7 @@ async function generateBlock(
     const result = await (async (): Promise<DeepDiveBlock | null> => {
     switch (plan.blockType as BlockType) {
       case 'hero-image': {
-        const imagePrompt = `Educational illustration for ${gradeLevel} students: ${plan.brief}. Clean, professional, visually engaging. No text overlays.`;
-        const imageBase64 = await generateImage(imagePrompt);
+        const imageBase64 = await drawPicture({ show: plan.brief });
         return {
           id: baseId,
           blockType: 'hero-image',

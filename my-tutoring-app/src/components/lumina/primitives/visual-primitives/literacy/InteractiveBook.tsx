@@ -58,7 +58,7 @@ import {
 } from './interactiveBookDomain';
 import { interactiveBookBoss, interactiveBookItems } from './interactiveBook.boss';
 import { FOCUS_DOTS_LEVER, INTERACTIVE_BOOK_LEVERS, MODEL_LEVER, modelFor } from './interactiveBookLevers';
-import { generateConceptImage } from '../../../service/lessonApi';
+import { drawPicture } from '../../../service/lessonApi';
 import { SoundManager } from '../../../utils/SoundManager';
 
 export type InteractiveBookMode = 'text-features' | 'focus-word-reading' | 'mixed';
@@ -205,10 +205,7 @@ function InteractiveBookSurface({ data, className, runtimePlanItemId }: Interact
     imageRequestsRef.current.add(key);
     setImageLoading((current) => new Set(current).add(key));
     try {
-      const imageUrl = await generateConceptImage(
-        `${prompt}. Early-literacy picture-book illustration, warm expressive shapes, high visual clarity, child-safe, no printed words, no letters, no labels.`,
-        '4:3',
-      );
+      const imageUrl = await drawPicture({ show: prompt, aspectRatio: '4:3' });
       if (imageUrl) {
         setGeneratedImages((current) => ({ ...current, [key]: imageUrl }));
       } else {
