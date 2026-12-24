@@ -1,0 +1,273 @@
+{
+ "id": "big-truck-parts",
+ "title": "Inside the Big Truck",
+ "request": {
+  "topic": "The parts of a big truck and what is inside it",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Hear and find the parts of a big truck, outside and inside."
+ },
+ "from": "written by scripts/canvas-parts.mjs (no model call), USER 2026-12-24: the three views for children who cannot read yet",
+ "program": "../../programs/tap-the-parts.tsx",
+ "polish": [
+  "Preschool bar: one picture, one hand action (tap), nothing to read, one step per problem.",
+  "The names come from the drawing's own list, so the tutor never makes one up. A tap on a small part has room round it.",
+  "A wrong part says its own name and what it does, so a miss teaches a part and the child tries again."
+ ],
+ "problems": [
+  {
+   "params": {
+    "thing": "semi-truck",
+    "view": "parts",
+    "want": 3
+   },
+   "ask": "Look at this big truck! Tap three parts to hear their names.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-trailer"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-exhaust-pipe"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-cab"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-trailer"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-trailer"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-trailer"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "semi-truck",
+    "view": "parts",
+    "find": "Trailer"
+   },
+   "ask": "Where is the trailer? Tap it!",
+   "goal": "This part is lit: trailer.",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-trailer"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-exhaust-pipe"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "semi-truck",
+    "view": "inside",
+    "want": 3
+   },
+   "ask": "Now we can see inside! Tap three things in there.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-boxes"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-seat"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-engine"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-boxes"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-boxes"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-boxes"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "semi-truck",
+    "view": "inside",
+    "find": "Boxes"
+   },
+   "ask": "Where are the boxes? Tap them!",
+   "goal": "This part is lit: boxes.",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-boxes"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-seat"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a thing is made of parts that each do a job",
+  "summary": "Tap the parts of a real big truck, outside and then inside, to hear each name and what it does, then find the trailer and the boxes. For a child who does not read yet."
+ }
+}

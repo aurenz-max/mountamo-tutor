@@ -9,7 +9,7 @@
  "from": "written by scripts/canvas-parts.mjs (no model call), USER 2026-12-24: the three views for children who cannot read yet",
  "program": "../../programs/tap-the-parts.tsx",
  "polish": [
-  "Preschool bar (age 4): one picture, one hand action (tap), nothing to read, one step per problem.",
+  "Preschool bar: one picture, one hand action (tap), nothing to read, one step per problem.",
   "The names come from the drawing's own list, so the tutor never makes one up. A tap on a small part has room round it.",
   "A wrong part says its own name and what it does, so a miss teaches a part and the child tries again."
  ],
@@ -94,7 +94,7 @@
     "find": "Ladder"
    },
    "ask": "Where is the ladder? Tap it!",
-   "goal": "The ladder is lit.",
+   "goal": "This part is lit: ladder.",
    "demand": {
     "support": "partial",
     "case": "familiar"
@@ -216,7 +216,7 @@
     "find": "Water tank"
    },
    "ask": "Where is the water tank? Tap it!",
-   "goal": "The water tank is lit.",
+   "goal": "This part is lit: water tank.",
    "demand": {
     "support": "none",
     "case": "varied"
@@ -268,6 +268,6 @@
    "choose"
   ],
   "mechanism": "a thing is made of parts that each do a job",
-  "summary": "Tap the parts of a real fire truck, outside and then inside, to hear each name and what it does, then find the ladder and the water tank. For a four-year-old who does not read."
+  "summary": "Tap the parts of a real fire truck, outside and then inside, to hear each name and what it does, then find the ladder and the water tank. For a child who does not read yet."
  }
 }

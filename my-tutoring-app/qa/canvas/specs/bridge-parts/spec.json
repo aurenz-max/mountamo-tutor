@@ -1,0 +1,184 @@
+{
+ "id": "bridge-parts",
+ "title": "Parts of the Bridge",
+ "request": {
+  "topic": "The parts of a bridge",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Hear and find the parts of a bridge."
+ },
+ "from": "written by scripts/canvas-parts.mjs (no model call), USER 2026-12-24: the three views for children who cannot read yet",
+ "program": "../../programs/tap-the-parts.tsx",
+ "polish": [
+  "Preschool bar: one picture, one hand action (tap), nothing to read, one step per problem.",
+  "The names come from the drawing's own list, so the tutor never makes one up. A tap on a small part has room round it.",
+  "A wrong part says its own name and what it does, so a miss teaches a part and the child tries again."
+ ],
+ "problems": [
+  {
+   "params": {
+    "thing": "bridge",
+    "view": "parts",
+    "want": 3
+   },
+   "ask": "Look at this bridge! Tap three parts to hear their names.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-towers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-main-cables"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-hangers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-towers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-towers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-towers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "bridge",
+    "view": "parts",
+    "find": "Towers"
+   },
+   "ask": "Where are the towers? Tap them!",
+   "goal": "This part is lit: towers.",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-towers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-main-cables"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "bridge",
+    "view": "whole",
+    "find": "Road"
+   },
+   "ask": "Where is the road? Tap it!",
+   "goal": "This part is lit: road.",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-road"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-towers"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a thing is made of parts that each do a job",
+  "summary": "Tap the parts of a real bridge to hear each name and what it does, then find the towers and the road. For a child who does not read yet."
+ }
+}

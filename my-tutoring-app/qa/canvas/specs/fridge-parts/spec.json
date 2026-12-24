@@ -1,0 +1,273 @@
+{
+ "id": "fridge-parts",
+ "title": "Inside the Fridge",
+ "request": {
+  "topic": "The parts of a fridge and what is inside it",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Hear and find the parts of a fridge, outside and inside."
+ },
+ "from": "written by scripts/canvas-parts.mjs (no model call), USER 2026-12-24: the three views for children who cannot read yet",
+ "program": "../../programs/tap-the-parts.tsx",
+ "polish": [
+  "Preschool bar: one picture, one hand action (tap), nothing to read, one step per problem.",
+  "The names come from the drawing's own list, so the tutor never makes one up. A tap on a small part has room round it.",
+  "A wrong part says its own name and what it does, so a miss teaches a part and the child tries again."
+ ],
+ "problems": [
+  {
+   "params": {
+    "thing": "refrigerator",
+    "view": "parts",
+    "want": 3
+   },
+   "ask": "Look at this fridge! Tap three parts to hear their names.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-freezer-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-handles"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-big-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-freezer-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-freezer-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-freezer-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "refrigerator",
+    "view": "parts",
+    "find": "Big door"
+   },
+   "ask": "Where is the big door? Tap it!",
+   "goal": "This part is lit: big door.",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-big-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-freezer-door"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "refrigerator",
+    "view": "inside",
+    "want": 3
+   },
+   "ask": "Now we can see inside! Tap three things in there.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-cold-pipes"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-food"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "refrigerator",
+    "view": "inside",
+    "find": "Food"
+   },
+   "ask": "Where is the food? Tap it!",
+   "goal": "This part is lit: food.",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-food"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a thing is made of parts that each do a job",
+  "summary": "Tap the parts of a real fridge, outside and then inside, to hear each name and what it does, then find the big door and the food. For a child who does not read yet."
+ }
+}

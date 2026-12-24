@@ -1,10 +1,11 @@
 function Display({ params, lumina }) {
   // Tap the parts (preschool, age 4): one real machine, animal or plant. The child taps a part, it lights up, and the
   // tutor says its name and one short sentence. Nothing is written, since the child does not read.
-  // params.thing: a thing in things/views.json. params.view: 'parts' | 'inside'; the inside fades in from the whole thing.
+  // params.thing: a thing in things/views.json. params.view: 'parts' | 'inside' | 'whole'; the inside fades in
+  // from the whole thing, and 'whole' is the thing as it really looks, with no part coloured.
   // params.want: how many different parts to tap, or params.find: the name of the one part to tap.
   const { thing, find } = params, want = Number(params.want) || 3, inside = params.view === 'inside';
-  const [view, setView] = useState(inside ? 'whole' : 'parts');
+  const [view, setView] = useState(inside ? 'whole' : params.view);
   const [names, setNames] = useState([]);
   const [lit, setLit] = useState(null);
   const [heard, setHeard] = useState([]);
@@ -22,17 +23,17 @@ function Display({ params, lumina }) {
   }, [view, names, lit, heard]);
 
   const tap = (name) => {
-    if (!name || view === 'whole') return;
+    if (!name || view !== params.view) return;
     setLit(name); setTaps(n => n + 1);
     setHeard(h => (h.includes(name) ? h : [...h, name]));
-    lumina.say({ part: name, of: thing });
+    lumina.say({ part: name, of: thing, view: inside ? 'inside' : 'parts' });
     if (find && name !== find) lumina.event('wrong-try', name);
   };
   const colour = (name) => (names.find(n => n.name === name) || {}).color || '#e2e8f0';
 
   return (
     <div>{/* No frame round the picture: on a phone every bit of width makes the parts easier to touch. */}
-      <Views id="part" thing={thing} view={view} lit={lit} onTap={tap} onReady={v => setNames(v[params.view] || [])}>
+      <Views id="part" thing={thing} view={view} lit={lit} onTap={tap} onReady={v => setNames(v[params.view === 'whole' ? 'parts' : params.view] || [])}>
         {({ x, y, w, h }) => (find ? null : <g style={{ pointerEvents: 'none' }}>
           {/* One light for each part to find, in the colour of the part that lit it. */}
           {Array.from({ length: want }, (_, i) => <g key={i} transform={`translate(${x + w - 34 - (want - 1 - i) * 52} ${y + 34})`}>
