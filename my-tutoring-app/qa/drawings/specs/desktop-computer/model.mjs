@@ -28,7 +28,7 @@ function inside(m) {
 }
 const STEEL = { color: '#c3cad4', metal: 1, gloss: 0.6 };
 export const views = {
-  topics: ['desktop computer', 'computer keyboard', 'computer mouse'],
+  topics: ['desktop computer'],
   whole: { says: 'This computer has a big screen, a keyboard and a mouse.' },
   parts: {
     says: 'Type with the keyboard and point with the mouse. The screen shows you what happens.',

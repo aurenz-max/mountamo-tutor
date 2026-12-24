@@ -1,22 +1,42 @@
-/** A suspension bridge. Metres divided by forty. */
-import { rect, round } from '../../kit/solids.mjs';
+/** A suspension bridge. Metres divided by a hundred. */
+import { rect, Model } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { tube } from '../../kit/shapes.mjs';
-import { Laid } from '../../kit/laid.mjs';
 
-export const view = { from: [-3.4, 3.4, 13], to: [0, 1.25, 0], fov: 25, size: 1050 };
+export const view = { from: [-4.4, 3.4, 11], to: [0, 0.72, 0], fov: 27, size: 1000 };
+const red = paint('#b8321c', 0.3), road = paint('#3b4250', 0.1), stone = paint('#98a0ac', 0.1), cable = paint('#c4492c', 0.3), X = 1.35, H = 1.95, DECK = 0.62, Z = 0.2, END = 2.55;
+const hang = (x) => (Math.abs(x) <= X ? DECK + 0.14 + (H - DECK - 0.14) * (x / X) ** 2 : DECK + 0.03 + (H - DECK - 0.03) * (1 - (Math.abs(x) - X) / (END - X)) ** 1.25);
 
 export function build() {
-  const m = new Laid(), red = paint('#c4402a', 0.35), dk = paint('#93291a', 0.3), X = 1.55, L = 3.1, top = 2.9, deck = 1.05, sea = paint('#1c6ea8', 0.8);
-  const cable = (x) => { const a = Math.abs(x); return a <= X ? 1.3 + (top - 1.3) * (a / X) ** 2 : top - (top - deck - 0.12) * ((a - X) / (L - X)) ** 0.85; };
-  m.part('water', () => { m.ext({ pts: round(rect(-L, -1.1, L, 1.1), 0.25), axis: 'y', from: 0, to: 0.14, bevel: 0.04, mat: sea }); for (const [x, z, l] of [[-2.3, 0.75, 0.5], [-0.7, 0.9, 0.6], [0.5, 0.7, 0.5], [2.1, 0.85, 0.5], [0.0, 0.1, 0.4], [-2.4, 0.1, 0.4], [2.2, 0.15, 0.4]]) m.paint({ p: Array.from({ length: 13 }, (_, i) => [x + (l * i) / 12 - l / 2, 0.14, z + 0.035 * Math.sin(i * 1.05)]), n: [0, 1, 0], mat: paint('#9fd6f0', 0.4), width: 0.03 }); });
-  const side = (z) => { for (const s of [-1, 1]) m.box({ x: [s * X - 0.12, s * X + 0.12], y: [0.1, top + 0.06], z: [z - 0.09, z + 0.09], bevel: 0.025, mat: red }); };
-  const wires = (z) => { tube(m, Array.from({ length: 61 }, (_, i) => { const x = -L + (2 * L * i) / 60; return [x, cable(x), z]; }), 0.035, red, { n: 10 }); for (let i = 1; i < 26; i++) { const x = -L + (2 * L * i) / 26; if (Math.abs(Math.abs(x) - X) < 0.13) continue; m.hose({ pts: [[x, cable(x), z], [x, deck + 0.1, z]], r: 0.013, mat: red, noShadow: true }); } };
-  m.part('piers', () => { for (const s of [-1, 1]) m.box({ x: [s * X - 0.28, s * X + 0.28], y: [0.1, 0.36], z: [-0.62, 0.62], bevel: 0.04, mat: paint('#9aa3ae', 0.1) }); });
-  m.part('towers', () => { side(-0.42); for (const s of [-1, 1]) for (const y of [1.6, 2.2, 2.78]) m.box({ x: [s * X - 0.08, s * X + 0.08], y: [y, y + 0.14], z: [-0.42, 0.42], mat: dk }); });
-  m.part('cables', () => wires(-0.42));
-  m.part('road', () => { m.box({ x: [-L, L], y: [deck - 0.12, deck + 0.05], z: [-0.4, 0.4], bevel: 0.02, mat: dk }); m.paint({ p: [[-L, deck + 0.05, -0.36], [L, deck + 0.05, -0.36], [L, deck + 0.05, 0.36], [-L, deck + 0.05, 0.36]].reverse(), n: [0, 1, 0], mat: paint('#4a525e', 0.1) }); m.box({ x: [-0.75, -0.35], y: [deck + 0.07, deck + 0.24], z: [0.05, 0.25], bevel: 0.03, mat: paint('#f0c030', 0.6) }); m.box({ x: [0.65, 1.05], y: [deck + 0.07, deck + 0.24], z: [0.05, 0.25], bevel: 0.03, mat: paint('#2a72c8', 0.6) }); });
-  m.part('towers', () => side(0.42));
-  m.part('cables', () => wires(0.42));
+  const m = new Model(), g = ['water', 'bank'];
+  m.part('water', () => m.box({ x: [-2.75, 2.75], y: [-0.1, 0], z: [-0.95, 0.95], bevel: 0.02, mat: { color: '#2f86c4', gloss: 0.8 }, tag: 'water' }));
+  m.part('banks', () => { for (const s of [-1, 1]) m.box({ x: s < 0 ? [-2.75, -2.1] : [2.1, 2.75], y: [-0.1, DECK - 0.06], z: [-0.7, 0.7], bevel: 0.06, mat: paint('#5f7f45', 0.05), over: 'water', tag: 'bank' }); });
+  m.part('feet', () => { for (const s of [-1, 1]) m.box({ x: [s * X - 0.2, s * X + 0.2], y: [-0.04, 0.2], z: [-0.42, 0.42], bevel: 0.03, mat: stone, over: g, tag: 'foot' }); });
+  const side = (z, near, over) => {
+    m.part('cables', () => { tube(m, Array.from({ length: 61 }, (_, i) => { const x = -END + (i / 60) * 2 * END; return [x, hang(x), z]; }), 0.026, cable, { n: 10, over, tag: near ? 'cn' : 'cf', noShadow: true }); });
+    m.part('hangers', () => { for (let i = -15; i <= 15; i++) { const x = i * 0.155; if (Math.abs(Math.abs(x) - X) < 0.06) continue; if (hang(x) - DECK > 0.08) m.rod([x, DECK, z], [x, hang(x), z], 0.009, cable, { n: 6, over, tag: near ? 'hn' : 'hf', noShadow: true }); } });
+  };
+  const towers = (z, tag, over) => m.part('towers', () => { for (const s of [-1, 1]) m.box({ x: [s * X - 0.07, s * X + 0.07], y: [0.18, H + 0.06], z: [z - 0.06, z + 0.06], bevel: 0.012, mat: red, over, tag }); });
+  towers(-Z - 0.03, 'tf', [...g, 'foot']);
+  side(-Z, false, [...g, 'tf', 'foot']);
+  m.part('towers', () => { for (const s of [-1, 1]) for (const y of [0.4, 1.05, 1.5, H - 0.04]) m.box({ x: [s * X - 0.05, s * X + 0.05], y: [y - 0.05, y + 0.05], z: [-Z, Z], bevel: 0.01, mat: red, over: [...g, 'tf', 'foot', ...(y > 0.6 ? ['deck', 'cf', 'hf'] : [])], tag: 'beam' }); });
+  m.part('road', () => { m.box({ x: [-2.75, 2.75], y: [DECK - 0.07, DECK], z: [-Z + 0.02, Z - 0.02], bevel: 0.008, mat: road, over: [...g, 'tf', 'cf', 'hf', 'foot'], tag: 'deck' }); for (let x = -2.6; x < 2.6; x += 0.26) m.paint({ p: rect(x, -0.008, x + 0.13, 0.008).map(([a, b]) => [a, DECK, b]), n: [0, 1, 0], mat: paint('#e9edf2') }); m.box({ x: [-2.75, 2.75], y: [DECK - 0.09, DECK + 0.03], z: [Z - 0.02, Z], mat: red, over: [...g, 'tf', 'cf', 'hf', 'deck', 'foot'], tag: 'rail' }); });
+  side(Z, true, [...g, 'tf', 'cf', 'hf', 'deck', 'rail', 'foot', 'beam', 'tn']);
+  towers(Z + 0.03, 'tn', [...g, 'tf', 'cf', 'hf', 'deck', 'rail', 'foot', 'beam']);
   return m;
 }
+
+export const views = {
+  topics: ['bridge', 'bridges'],
+  whole: { says: 'A bridge takes the road over the water.' },
+  parts: {
+    says: 'The road hangs from the cables. The tall towers hold the cables up.',
+    shows: [
+      { name: 'Towers', hue: 'pink', of: ['towers'], tells: 'They are tall and hold up everything.', at: [-1.26, 0.26, -0.28] },
+      { name: 'Main cables', hue: 'amber', of: ['cables'], tells: 'They are thick ropes made of steel.', at: [1.89, 0.96, 0.8] },
+      { name: 'Hangers', hue: 'cyan', of: ['hangers'], tells: 'They hang the road from the cables.', at: [-1.49, 0.59, -0.52] },
+      { name: 'Road', hue: 'purple', of: ['road'], tells: 'It is where the cars go.', at: [-2.5, 0.34, -0.84] },
+      { name: 'Feet', hue: 'orange', of: ['feet'], tells: 'They stand on hard rock under the water.', at: [-1.37, -0.06, -0.51] },
+    ],
+  },
+};

@@ -27,7 +27,7 @@ function inside(m) {
   });
 }
 export const views = {
-  topics: ['smartphone', 'cell phone', 'mobile phone', 'phone', 'telephone'],
+  topics: ['smartphone', 'cell phone', 'mobile phone', 'phone'],
   whole: { says: 'A phone lets you talk to people who are far away.' },
   parts: {
     says: 'Touch a picture on the screen and the phone opens it.',

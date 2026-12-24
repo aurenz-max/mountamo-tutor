@@ -1,0 +1,25 @@
+{
+ "id": "gears",
+ "words": [
+  "gears",
+  "cogs"
+ ],
+ "emoji": [
+  "⚙️"
+ ],
+ "kind": "object",
+ "subject": "a big gear and a small gear with their teeth fitting together",
+ "about": "Wheels with teeth that turn each other.",
+ "shows": [
+  "machines",
+  "pushes and pulls",
+  "turning",
+  "letter G"
+ ],
+ "moves": "the gears turn each other",
+ "lesson": {
+  "category": "tools",
+  "clue": "their teeth fit together and they turn each other",
+  "stand_in": "⚙️"
+ }
+}

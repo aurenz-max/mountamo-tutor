@@ -35,6 +35,7 @@ function inside(m) {
   tank(m, { x: [-4.15, -2.75], y: [0.58, 0.97], z: [0.82, 1.2], part: 'fuel' });
 }
 export const views = {
+  topics: ['semi truck', 'big rig', 'tractor trailer', 'lorry'],
   whole: { says: 'A semi truck pulls a long trailer full of things to sell.' },
   parts: {
     says: 'The driver sits in the cab. The trailer behind can be unhooked and left at a store.',

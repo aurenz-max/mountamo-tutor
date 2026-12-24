@@ -33,6 +33,7 @@ function inside(m) {
   steering(m, { at: [-0.32, 0.7, 0], foot: [-1.45, 0.38, 0], r: 0.15 });
 }
 export const views = {
+  topics: ['race car', 'racing car'],
   whole: { says: 'A race car is built low and light, to go very fast.' },
   parts: {
     says: 'The wings push the car down onto the track. The wide wheels help it grip.',

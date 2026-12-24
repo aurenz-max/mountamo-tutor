@@ -6,18 +6,18 @@
  "emoji": [
   "📷"
  ],
- "kind": "machine",
- "subject": "a black camera with a big round lens",
- "about": "It takes photographs.",
+ "kind": "object",
+ "subject": "a black and silver camera with a big round lens",
+ "about": "It takes pictures.",
  "shows": [
-  "technology",
-  "pictures",
-  "trips",
+  "photos",
+  "machines",
+  "light",
   "letter C"
  ],
  "lesson": {
   "category": "things",
-  "clue": "you press its button to take a photo",
+  "clue": "it takes a picture of you",
   "stand_in": "📷"
  }
 }

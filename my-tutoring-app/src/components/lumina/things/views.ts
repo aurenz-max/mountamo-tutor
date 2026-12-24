@@ -21,9 +21,9 @@ export function partLine(id: string, part: string): string | null {
 
 /** Names that hold a thing's word and mean something else, or a kind of it that is built differently. */
 const OTHER = new RegExp(`\\b(${[
-  'digger (wasp|bee)', 'brussels? sprout', '(cable|race|racing|electric|toy|solar|police) car', 'car wash', '(sandhill|whooping|paper|origami|tower) crane',
+  'digger (wasp|bee)', 'brussels? sprout', '(cable|electric|toy|solar|police) car', 'car wash', '(sandhill|whooping|paper|origami|tower) crane',
   '(inclined|coordinate|number|flat|geometric|paper) plane', 'jet (stream|ski|lag)', '(ceiling|hand|paper|sports|football) fan', 'computer (science|scientist|program|programmer|game|code|coding|virus|mouse|network)',
-  '(pirate|cruise|sailing|battle|war|viking) ship', '(city|electric|double decker) bus', 'van gogh', 'tractor trailer', '(dirt|motor|exercise) bike', '(to|you|we|they|your|brain) train', 'train (a|an|the|your|my|for|to)', '(bullet|maglev|subway|toy|electric) train', 'submarine sandwich',
+  '(pirate|cruise|sailing|battle|war|viking) ship', '(city|electric|double decker) bus', 'van gogh', '(dirt|motor|exercise) bike', '(to|you|we|they|your|brain) train', 'train (a|an|the|your|my|for|to)', '(bullet|maglev|subway|toy|electric) train', 'submarine sandwich', 'radio (wave|telescope|station)', 'telescope array',
 ].join('|')})(e?s)?\\b`, 'g');
 
 /** Every word that names a thing, longest first, so that "dump truck" is read before "truck". */
