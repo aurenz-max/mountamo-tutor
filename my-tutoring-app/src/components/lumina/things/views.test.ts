@@ -41,7 +41,7 @@ describe('the things with three views', () => {
       ['Baking a cake', 'cake'], ['Pizza fractions', undefined], ['Making pizza', 'pizza'],
       ['What animals can do', undefined], ['How canned food stays good', 'can'], ['Rocks and minerals', 'rock'], ['Reading a book', undefined],
       ['The water cycle', undefined], ['Ring a bell', 'bell'], ['Sorting letters into sound boxes', undefined], ['A planet with the most moons', undefined], ['How to top a number line', undefined], ['Faces, edges and vertices', 'cube'],
-      ['How volcanoes erupt', 'volcano'], ['How a light bulb works', 'light-bulb'], ['Layers of the Earth', 'earth'], ['How dams make electricity', 'dam'], ['How a bridge holds up cars', 'bridge'],
+      ['How volcanoes erupt', 'volcano'], ['How a light bulb works', 'light-bulb'], ['Layers of the Earth', 'earth'], ['How dams make electricity', 'dam'], ['How a bridge stays up', 'bridge'],
     ] as const) expect(viewedThingIn(topic), topic).toBe(id);
   });
 
