@@ -411,6 +411,126 @@
    }
   }
  },
+ "bike": {
+  "words": [
+   "bike",
+   "bicycle"
+  ],
+  "width": 688,
+  "height": 454,
+  "views": {
+   "whole": {
+    "file": "bike-whole-24ddac6e.webp",
+    "from": "608a774fde88ac3a",
+    "says": "A bike goes when you push the pedals.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bike-parts-64b10208.webp",
+    "from": "a29950c211602593",
+    "says": "You sit on the seat, hold the handlebars, and push the pedals.",
+    "labels": [
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 6,
+      "y": 50.3
+     },
+     {
+      "name": "Frame",
+      "color": "#60a5fa",
+      "x": 44.4,
+      "y": 48.6,
+      "put": {
+       "x": 36,
+       "y": 48
+      }
+     },
+     {
+      "name": "Handlebars",
+      "color": "#fb923c",
+      "x": 46.6,
+      "y": 7.4
+     },
+     {
+      "name": "Seat",
+      "color": "#f472b6",
+      "x": 68.9,
+      "y": 8.8
+     },
+     {
+      "name": "Chain",
+      "color": "#fbbf24",
+      "x": 71.9,
+      "y": 57.7
+     },
+     {
+      "name": "Pedals",
+      "color": "#c084fc",
+      "x": 67.4,
+      "y": 57.5,
+      "put": {
+       "x": 52,
+       "y": 100
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "bike-inside-c8734bb3.webp",
+    "from": "3badc232e4d12016",
+    "says": "Your feet push the pedals. They turn a big cog, the cog pulls the chain, and the chain turns the back wheel.",
+    "labels": [
+     {
+      "name": "Pedals",
+      "color": "#c084fc",
+      "x": 67.4,
+      "y": 57.5,
+      "put": {
+       "x": 48,
+       "y": 26
+      }
+     },
+     {
+      "name": "Big cog",
+      "color": "#60a5fa",
+      "x": 57.9,
+      "y": 73.2,
+      "put": {
+       "x": 44,
+       "y": 100
+      }
+     },
+     {
+      "name": "Chain",
+      "color": "#fbbf24",
+      "x": 71.8,
+      "y": 68.7,
+      "put": {
+       "x": 64,
+       "y": 104
+      }
+     },
+     {
+      "name": "Small cog",
+      "color": "#f472b6",
+      "x": 82.5,
+      "y": 58.4,
+      "put": {
+       "x": 76,
+       "y": 20
+      }
+     },
+     {
+      "name": "Back wheel",
+      "color": "#22d3ee",
+      "x": 95.6,
+      "y": 42.1
+     }
+    ]
+   }
+  }
+ },
  "bin": {
   "words": [
    "recycling bin",
@@ -763,6 +883,109 @@
    }
   }
  },
+ "bulldozer": {
+  "words": [
+   "bulldozer"
+  ],
+  "width": 806,
+  "height": 535,
+  "views": {
+   "whole": {
+    "file": "bulldozer-whole-41774780.webp",
+    "from": "988c0540c4a779b0",
+    "says": "A bulldozer pushes dirt with a big, wide blade.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bulldozer-parts-de69c795.webp",
+    "from": "b9f5d58ac4bcc1c1",
+    "says": "The tracks push it forward. The blade shoves the dirt.",
+    "labels": [
+     {
+      "name": "Push arms",
+      "color": "#fb923c",
+      "x": 69,
+      "y": 72
+     },
+     {
+      "name": "Blade",
+      "color": "#c084fc",
+      "x": 41,
+      "y": 69.2
+     },
+     {
+      "name": "Tracks",
+      "color": "#22d3ee",
+      "x": 84.4,
+      "y": 73.2
+     },
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 81,
+      "y": 25.7
+     },
+     {
+      "name": "Engine cover",
+      "color": "#fbbf24",
+      "x": 55,
+      "y": 46.3,
+      "put": {
+       "x": 16,
+       "y": 14
+      }
+     },
+     {
+      "name": "Ripper",
+      "color": "#f472b6",
+      "x": 96.8,
+      "y": 47.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "bulldozer-inside-6e09ea8f.webp",
+    "from": "043cae15aa8a052b",
+    "says": "The engine turns the gears. The gears turn a toothed wheel, and it pulls the track round.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 57.2,
+      "y": 38.8
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 69.3,
+      "y": 46.2
+     },
+     {
+      "name": "Toothed wheel",
+      "color": "#22d3ee",
+      "x": 91.4,
+      "y": 57,
+      "put": {
+       "x": 96,
+       "y": 92
+      }
+     },
+     {
+      "name": "Oil pump",
+      "color": "#f472b6",
+      "x": 68.4,
+      "y": 35.8
+     },
+     {
+      "name": "Ram",
+      "color": "#60a5fa",
+      "x": 48.2,
+      "y": 47.8
+     }
+    ]
+   }
+  }
+ },
  "cake": {
   "words": [
    "birthday cake",
@@ -1028,6 +1251,108 @@
    }
   }
  },
+ "car": {
+  "words": [
+   "car",
+   "automobile"
+  ],
+  "width": 749,
+  "height": 348,
+  "views": {
+   "whole": {
+    "file": "car-whole-0a0c807c.webp",
+    "from": "38900adb2c1bde90",
+    "says": "A car takes people where they want to go.",
+    "labels": []
+   },
+   "parts": {
+    "file": "car-parts-8fa08511.webp",
+    "from": "d804536279146729",
+    "says": "The cabin holds the people. The wheels roll. The lights show the way.",
+    "labels": [
+     {
+      "name": "Cabin",
+      "color": "#c084fc",
+      "x": 72.8,
+      "y": 10.6
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 60,
+      "y": 56.8
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 86.5,
+      "y": 70.8
+     },
+     {
+      "name": "Lights",
+      "color": "#fbbf24",
+      "x": 20.6,
+      "y": 67.6
+     },
+     {
+      "name": "Mirror",
+      "color": "#f472b6",
+      "x": 54.3,
+      "y": 39.1,
+      "put": {
+       "x": 36,
+       "y": -2
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "car-inside-cab25722.webp",
+    "from": "27eb73fcde289c82",
+    "says": "The engine burns fuel and turns the front wheels. The steering wheel points them left or right.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 22.8,
+      "y": 47.9
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 29.2,
+      "y": 59
+     },
+     {
+      "name": "Axle",
+      "color": "#22d3ee",
+      "x": 38.2,
+      "y": 77,
+      "put": {
+       "x": 34,
+       "y": 104
+      }
+     },
+     {
+      "name": "Steering wheel",
+      "color": "#60a5fa",
+      "x": 49.8,
+      "y": 31.2,
+      "put": {
+       "x": 44,
+       "y": -3
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#fb923c",
+      "x": 72.2,
+      "y": 54.8
+     }
+    ]
+   }
+  }
+ },
  "cart": {
   "words": [
    "shopping cart",
@@ -1072,6 +1397,97 @@
       "color": "#fbbf24",
       "x": 20.7,
       "y": 92
+     }
+    ]
+   }
+  }
+ },
+ "cement-mixer": {
+  "words": [
+   "cement mixer",
+   "concrete mixer",
+   "cement truck"
+  ],
+  "width": 734,
+  "height": 400,
+  "views": {
+   "whole": {
+    "file": "cement-mixer-whole-16790b8a.webp",
+    "from": "daa8fe850f4e0d01",
+    "says": "A cement mixer brings wet concrete to where people are building.",
+    "labels": []
+   },
+   "parts": {
+    "file": "cement-mixer-parts-02c5240f.webp",
+    "from": "c0281048c4b386f3",
+    "says": "The drum turns all the way there. Then the concrete runs down the chute.",
+    "labels": [
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 32.9,
+      "y": 59.8
+     },
+     {
+      "name": "Water tank",
+      "color": "#c084fc",
+      "x": 44.9,
+      "y": 28.7
+     },
+     {
+      "name": "Drum",
+      "color": "#fb923c",
+      "x": 71.5,
+      "y": 27.2
+     },
+     {
+      "name": "Chute",
+      "color": "#f472b6",
+      "x": 92.1,
+      "y": 30.7
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 78.6,
+      "y": 60.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "cement-mixer-inside-e3cab273.webp",
+    "from": "bd3330f2d23c6c82",
+    "says": "A spiral inside the drum stirs the concrete. When the drum turns the other way, the spiral pushes the concrete out.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 26.8,
+      "y": 59.3
+     },
+     {
+      "name": "Drum motor",
+      "color": "#c084fc",
+      "x": 41.9,
+      "y": 46.3
+     },
+     {
+      "name": "Spiral",
+      "color": "#fb923c",
+      "x": 67.4,
+      "y": 12.8
+     },
+     {
+      "name": "Concrete",
+      "color": "#22d3ee",
+      "x": 64,
+      "y": 54.4
+     },
+     {
+      "name": "Water tank",
+      "color": "#60a5fa",
+      "x": 44.9,
+      "y": 28.7
      }
     ]
    }
@@ -1172,6 +1588,133 @@
    }
   }
  },
+ "clock": {
+  "words": [
+   "alarm clock",
+   "clock works",
+   "clocks work",
+   "clock work",
+   "inside a clock",
+   "clock ticks",
+   "clocks tick",
+   "clock gears",
+   "gears in a clock"
+  ],
+  "width": 513,
+  "height": 645,
+  "views": {
+   "whole": {
+    "file": "clock-whole-efa31bc6.webp",
+    "from": "c761243c60f6932e",
+    "says": "A clock tells you the time.",
+    "labels": []
+   },
+   "parts": {
+    "file": "clock-parts-1e4f774e.webp",
+    "from": "9c9c8d0bfeefef88",
+    "says": "The hands go round and point to the time. The bells ring to wake you up.",
+    "labels": [
+     {
+      "name": "Short hand",
+      "color": "#f472b6",
+      "x": 40.8,
+      "y": 48.1
+     },
+     {
+      "name": "Long hand",
+      "color": "#22d3ee",
+      "x": 70.6,
+      "y": 45.8,
+      "put": {
+       "x": 86,
+       "y": 32
+      }
+     },
+     {
+      "name": "Thin hand",
+      "color": "#fb923c",
+      "x": 65.5,
+      "y": 72.3,
+      "put": {
+       "x": 86,
+       "y": 88
+      }
+     },
+     {
+      "name": "Face",
+      "color": "#60a5fa",
+      "x": 38.6,
+      "y": 70
+     },
+     {
+      "name": "Bells",
+      "color": "#fbbf24",
+      "x": 83.5,
+      "y": 10.6
+     },
+     {
+      "name": "Case",
+      "color": "#c084fc",
+      "x": 7.2,
+      "y": 64.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "clock-inside-fef29961.webp",
+    "from": "74f036c3396e708f",
+    "says": "You wind up the spring. As it unwinds, it turns the gears, and the gears move the hands.",
+    "labels": [
+     {
+      "name": "Spring",
+      "color": "#22d3ee",
+      "x": 30.8,
+      "y": 71.8,
+      "put": {
+       "x": 8,
+       "y": 88
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#fbbf24",
+      "x": 69,
+      "y": 65.6,
+      "put": {
+       "x": 90,
+       "y": 84
+      }
+     },
+     {
+      "name": "Balance wheel",
+      "color": "#c084fc",
+      "x": 66.5,
+      "y": 30.8,
+      "put": {
+       "x": 98,
+       "y": 28
+      }
+     },
+     {
+      "name": "Hands",
+      "color": "#60a5fa",
+      "x": 38.4,
+      "y": 46.8,
+      "put": {
+       "x": 6,
+       "y": 42
+      }
+     },
+     {
+      "name": "Hammer",
+      "color": "#f472b6",
+      "x": 50.2,
+      "y": 5.5
+     }
+    ]
+   }
+  }
+ },
  "coat": {
   "words": [
    "winter coat",
@@ -1228,6 +1771,108 @@
       "color": "#60a5fa",
       "x": 36,
       "y": 81.4
+     }
+    ]
+   }
+  }
+ },
+ "computer": {
+  "words": [
+   "computer",
+   "laptop"
+  ],
+  "width": 937,
+  "height": 731,
+  "views": {
+   "whole": {
+    "file": "computer-whole-4c70542d.webp",
+    "from": "8fdc6efc6dd0bb9a",
+    "says": "A computer helps you write, draw, play and find things out.",
+    "labels": []
+   },
+   "parts": {
+    "file": "computer-parts-441fdab7.webp",
+    "from": "bc96e68d4a563579",
+    "says": "You press the keys, and the screen shows what happens.",
+    "labels": [
+     {
+      "name": "Screen",
+      "color": "#60a5fa",
+      "x": 47.7,
+      "y": 30.3
+     },
+     {
+      "name": "Keys",
+      "color": "#fb923c",
+      "x": 27.9,
+      "y": 69.3,
+      "put": {
+       "x": 2,
+       "y": 72
+      }
+     },
+     {
+      "name": "Base",
+      "color": "#c084fc",
+      "x": 83.9,
+      "y": 79.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "computer-inside-bf4b3632.webp",
+    "from": "e0b91986f30412b8",
+    "says": "The chip does the thinking. The battery gives it power, and the fan keeps it cool.",
+    "labels": [
+     {
+      "name": "Chip",
+      "color": "#fbbf24",
+      "x": 39.3,
+      "y": 70.3,
+      "put": {
+       "x": 34,
+       "y": 34
+      }
+     },
+     {
+      "name": "Memory",
+      "color": "#f472b6",
+      "x": 22.4,
+      "y": 79,
+      "put": {
+       "x": -4,
+       "y": 78
+      }
+     },
+     {
+      "name": "Fan",
+      "color": "#22d3ee",
+      "x": 75.8,
+      "y": 67.1,
+      "put": {
+       "x": 104,
+       "y": 62
+      }
+     },
+     {
+      "name": "Battery",
+      "color": "#fb923c",
+      "x": 69.4,
+      "y": 82.8,
+      "put": {
+       "x": 66,
+       "y": 108
+      }
+     },
+     {
+      "name": "Board",
+      "color": "#60a5fa",
+      "x": 55.4,
+      "y": 65.8,
+      "put": {
+       "x": 72,
+       "y": 34
+      }
      }
     ]
    }
@@ -1405,6 +2050,109 @@
       "color": "#c084fc",
       "x": 18,
       "y": 73
+     }
+    ]
+   }
+  }
+ },
+ "crane-truck": {
+  "words": [
+   "crane",
+   "mobile crane",
+   "crane truck"
+  ],
+  "width": 786,
+  "height": 811,
+  "views": {
+   "whole": {
+    "file": "crane-truck-whole-22111b1c.webp",
+    "from": "b757933fbff2e5b9",
+    "says": "A crane lifts very heavy things up high.",
+    "labels": []
+   },
+   "parts": {
+    "file": "crane-truck-parts-c72cd055.webp",
+    "from": "afa6e5f8b68b250b",
+    "says": "The boom reaches up. The hook holds the load. The legs and the weight stop the crane tipping over.",
+    "labels": [
+     {
+      "name": "Boom",
+      "color": "#fb923c",
+      "x": 45.2,
+      "y": 38.6
+     },
+     {
+      "name": "Hook",
+      "color": "#f472b6",
+      "x": 17.6,
+      "y": 34.1
+     },
+     {
+      "name": "Crane cab",
+      "color": "#c084fc",
+      "x": 65.5,
+      "y": 77.6
+     },
+     {
+      "name": "Truck cab",
+      "color": "#60a5fa",
+      "x": 37.6,
+      "y": 86.9
+     },
+     {
+      "name": "Legs",
+      "color": "#fbbf24",
+      "x": 95.3,
+      "y": 82.3
+     },
+     {
+      "name": "Weight",
+      "color": "#22d3ee",
+      "x": 83.9,
+      "y": 74.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "crane-truck-inside-6acd1930.webp",
+    "from": "b2e872f4974c2f81",
+    "says": "The winch winds the cable in. The cable runs up over a wheel, and the hook goes up.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 76.9,
+      "y": 74.8
+     },
+     {
+      "name": "Oil pump",
+      "color": "#c084fc",
+      "x": 72.2,
+      "y": 76.2
+     },
+     {
+      "name": "Ram",
+      "color": "#60a5fa",
+      "x": 58,
+      "y": 66.7
+     },
+     {
+      "name": "Winch",
+      "color": "#fb923c",
+      "x": 74.6,
+      "y": 69.7
+     },
+     {
+      "name": "Cable",
+      "color": "#22d3ee",
+      "x": 41,
+      "y": 30.8
+     },
+     {
+      "name": "Hook",
+      "color": "#f472b6",
+      "x": 17.6,
+      "y": 34.1
      }
     ]
    }
@@ -1887,6 +2635,117 @@
    }
   }
  },
+ "dump-truck": {
+  "words": [
+   "dump truck"
+  ],
+  "width": 838,
+  "height": 651,
+  "views": {
+   "whole": {
+    "file": "dump-truck-whole-6281db74.webp",
+    "from": "202726758568bcfb",
+    "says": "A dump truck carries rocks and dirt, then tips them out.",
+    "labels": []
+   },
+   "parts": {
+    "file": "dump-truck-parts-11e282eb.webp",
+    "from": "f52cc6372689eb8d",
+    "says": "The hoist pushes the box up. The tailgate swings open, and the load slides out.",
+    "labels": [
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 44.6,
+      "y": 70.4
+     },
+     {
+      "name": "Box",
+      "color": "#fb923c",
+      "x": 82.9,
+      "y": 42.6
+     },
+     {
+      "name": "Tailgate",
+      "color": "#f472b6",
+      "x": 96.5,
+      "y": 60.9
+     },
+     {
+      "name": "Hoist",
+      "color": "#c084fc",
+      "x": 54.3,
+      "y": 41.5,
+      "put": {
+       "x": 30,
+       "y": 28
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 74.5,
+      "y": 74.5
+     },
+     {
+      "name": "Exhaust pipe",
+      "color": "#fbbf24",
+      "x": 51.5,
+      "y": 45.5,
+      "put": {
+       "x": 18,
+       "y": 38
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "dump-truck-inside-043803e8.webp",
+    "from": "8cec87ff8eed0e72",
+    "says": "The engine turns a pump. The pump pushes oil into the hoist. The hoist grows longer and tips the box.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 24.9,
+      "y": 70.6
+     },
+     {
+      "name": "Gears",
+      "color": "#60a5fa",
+      "x": 34.6,
+      "y": 71.9,
+      "put": {
+       "x": 34,
+       "y": 97
+      }
+     },
+     {
+      "name": "Oil pump",
+      "color": "#c084fc",
+      "x": 42.9,
+      "y": 67
+     },
+     {
+      "name": "Hose",
+      "color": "#22d3ee",
+      "x": 46.3,
+      "y": 71.5
+     },
+     {
+      "name": "Hoist",
+      "color": "#fb923c",
+      "x": 51.8,
+      "y": 52.9,
+      "put": {
+       "x": 30,
+       "y": 26
+      }
+     }
+    ]
+   }
+  }
+ },
  "excavator": {
   "words": [
    "excavator",
@@ -1980,6 +2839,92 @@
       "color": "#60a5fa",
       "x": 61,
       "y": 59.1
+     }
+    ]
+   }
+  }
+ },
+ "fan": {
+  "words": [
+   "fan",
+   "electric fan"
+  ],
+  "width": 585,
+  "height": 913,
+  "views": {
+   "whole": {
+    "file": "fan-whole-e5be8bfc.webp",
+    "from": "f174225af7d13255",
+    "says": "A fan blows air to keep you cool.",
+    "labels": []
+   },
+   "parts": {
+    "file": "fan-parts-c538eb56.webp",
+    "from": "82b70e4b9d8d32a8",
+    "says": "The blades spin and push the air. The guard keeps your fingers safe.",
+    "labels": [
+     {
+      "name": "Blades",
+      "color": "#fb923c",
+      "x": 36.7,
+      "y": 14.1
+     },
+     {
+      "name": "Guard",
+      "color": "#22d3ee",
+      "x": 83.8,
+      "y": 12.3
+     },
+     {
+      "name": "Buttons",
+      "color": "#f472b6",
+      "x": 71.4,
+      "y": 89
+     },
+     {
+      "name": "Base",
+      "color": "#60a5fa",
+      "x": 28.9,
+      "y": 90.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "fan-inside-b0bf8623.webp",
+    "from": "5549e8ffecc4e06e",
+    "says": "Electricity goes up the wires to the motor. The motor spins the shaft, and the blades spin with it.",
+    "labels": [
+     {
+      "name": "Motor",
+      "color": "#c084fc",
+      "x": 56.5,
+      "y": 30.6,
+      "put": {
+       "x": 88,
+       "y": 14
+      }
+     },
+     {
+      "name": "Shaft",
+      "color": "#fbbf24",
+      "x": 56.2,
+      "y": 34.9,
+      "put": {
+       "x": 10,
+       "y": 14
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 49.8,
+      "y": 64.3
+     },
+     {
+      "name": "Buttons",
+      "color": "#f472b6",
+      "x": 71.4,
+      "y": 89
      }
     ]
    }
@@ -2323,6 +3268,104 @@
       "color": "#60a5fa",
       "x": 35,
       "y": 60.6
+     }
+    ]
+   }
+  }
+ },
+ "freight-train": {
+  "words": [
+   "freight train",
+   "freight car",
+   "cargo train",
+   "train car"
+  ],
+  "width": 2389,
+  "height": 881,
+  "views": {
+   "whole": {
+    "file": "freight-train-whole-471617d4.webp",
+    "from": "511f541389ea715f",
+    "says": "A freight train carries heavy things a very long way.",
+    "labels": []
+   },
+   "parts": {
+    "file": "freight-train-parts-e3bb97d5.webp",
+    "from": "34e9ad9ad7851a66",
+    "says": "One locomotive pulls all the cars. Each car carries something different.",
+    "labels": [
+     {
+      "name": "Locomotive",
+      "color": "#60a5fa",
+      "x": 44.1,
+      "y": 33.8
+     },
+     {
+      "name": "Coal car",
+      "color": "#c084fc",
+      "x": 68.7,
+      "y": 26.1
+     },
+     {
+      "name": "Boxcar",
+      "color": "#fb923c",
+      "x": 80.7,
+      "y": 15.7
+     },
+     {
+      "name": "Tank car",
+      "color": "#f472b6",
+      "x": 89,
+      "y": 10.6
+     },
+     {
+      "name": "Containers",
+      "color": "#fbbf24",
+      "x": 95.3,
+      "y": 6.3
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 26.7,
+      "y": 71.1
+     }
+    ]
+   },
+   "inside": {
+    "file": "freight-train-inside-e08b6c09.webp",
+    "from": "1c0e7f1fe795e6ca",
+    "says": "Look inside the cars. There is coal, then boxes, then oil. Strong hooks join the cars together.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 44.8,
+      "y": 32.2
+     },
+     {
+      "name": "Hook",
+      "color": "#22d3ee",
+      "x": 57,
+      "y": 41.1
+     },
+     {
+      "name": "Coal",
+      "color": "#c084fc",
+      "x": 68.1,
+      "y": 26
+     },
+     {
+      "name": "Boxes",
+      "color": "#fb923c",
+      "x": 80,
+      "y": 15.6
+     },
+     {
+      "name": "Oil",
+      "color": "#f472b6",
+      "x": 88.8,
+      "y": 11.9
      }
     ]
    }
@@ -2762,6 +3805,127 @@
    }
   }
  },
+ "helicopter": {
+  "words": [
+   "helicopter"
+  ],
+  "width": 689,
+  "height": 369,
+  "views": {
+   "whole": {
+    "file": "helicopter-whole-a09717ed.webp",
+    "from": "88348d51f89d9e86",
+    "says": "A helicopter can go straight up, and it can stay still in the air.",
+    "labels": []
+   },
+   "parts": {
+    "file": "helicopter-parts-2cecad9a.webp",
+    "from": "950b11bde78e1986",
+    "says": "The big rotor lifts it up. The small tail rotor stops it spinning round.",
+    "labels": [
+     {
+      "name": "Rotor",
+      "color": "#fb923c",
+      "x": 32.2,
+      "y": 12.7
+     },
+     {
+      "name": "Tail rotor",
+      "color": "#c084fc",
+      "x": 94.2,
+      "y": 16.5
+     },
+     {
+      "name": "Tail",
+      "color": "#f472b6",
+      "x": 94.9,
+      "y": 7.7,
+      "put": {
+       "x": 102,
+       "y": 8
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 63.8,
+      "y": 43.8
+     },
+     {
+      "name": "Engine cover",
+      "color": "#fbbf24",
+      "x": 53.1,
+      "y": 26.9,
+      "put": {
+       "x": 74,
+       "y": 14
+      }
+     },
+     {
+      "name": "Skids",
+      "color": "#22d3ee",
+      "x": 60.3,
+      "y": 85.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "helicopter-inside-c486c9fe.webp",
+    "from": "7748b5104a625967",
+    "says": "One engine turns the big rotor. A long shaft in the tail turns the small rotor too.",
+    "labels": [
+     {
+      "name": "Rotor",
+      "color": "#fb923c",
+      "x": 32.2,
+      "y": 12.7
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 57.4,
+      "y": 27.6,
+      "put": {
+       "x": 72,
+       "y": 20
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 47.8,
+      "y": 37,
+      "put": {
+       "x": 30,
+       "y": 26
+      }
+     },
+     {
+      "name": "Tail shaft",
+      "color": "#22d3ee",
+      "x": 77.4,
+      "y": 29.7,
+      "put": {
+       "x": 92,
+       "y": 46
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#f472b6",
+      "x": 56.8,
+      "y": 62.3
+     },
+     {
+      "name": "Seats",
+      "color": "#60a5fa",
+      "x": 37.2,
+      "y": 55.9
+     }
+    ]
+   }
+  }
+ },
  "honey": {
   "words": [
    "jar of honey",
@@ -2995,6 +4159,104 @@
       "color": "#fbbf24",
       "x": 38.7,
       "y": 63.4
+     }
+    ]
+   }
+  }
+ },
+ "jet": {
+  "words": [
+   "jet",
+   "airplane",
+   "plane",
+   "jet plane",
+   "jet engine",
+   "airliner"
+  ],
+  "width": 874,
+  "height": 423,
+  "views": {
+   "whole": {
+    "file": "jet-whole-6ef899fa.webp",
+    "from": "a94da2efea8650fe",
+    "says": "A jet plane carries lots of people high up in the sky.",
+    "labels": []
+   },
+   "parts": {
+    "file": "jet-parts-f54e450c.webp",
+    "from": "fcff13025f99f55a",
+    "says": "The engines push it along. Air moves over the wings and lifts it up.",
+    "labels": [
+     {
+      "name": "Wings",
+      "color": "#fb923c",
+      "x": 75.4,
+      "y": 67.9
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 55.2,
+      "y": 79.1
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 29.8,
+      "y": 59.3
+     },
+     {
+      "name": "Tail",
+      "color": "#c084fc",
+      "x": 78.2,
+      "y": 19
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 17.8,
+      "y": 93.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "jet-inside-ad72b099.webp",
+    "from": "5271262992ce4378",
+    "says": "People sit on top, and their bags ride below. The wings are full of fuel for the engines.",
+    "labels": [
+     {
+      "name": "Pilot seats",
+      "color": "#22d3ee",
+      "x": 12.6,
+      "y": 72.6
+     },
+     {
+      "name": "Seats",
+      "color": "#60a5fa",
+      "x": 38.8,
+      "y": 62.4
+     },
+     {
+      "name": "Bags",
+      "color": "#f472b6",
+      "x": 30.9,
+      "y": 73.8
+     },
+     {
+      "name": "Fuel",
+      "color": "#c084fc",
+      "x": 69.7,
+      "y": 66.9
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 56.3,
+      "y": 75.5,
+      "put": {
+       "x": 36,
+       "y": 100
+      }
      }
     ]
    }
@@ -3398,6 +4660,112 @@
       "color": "#22d3ee",
       "x": 52.2,
       "y": 73.1
+     }
+    ]
+   }
+  }
+ },
+ "locomotive": {
+  "words": [
+   "locomotive",
+   "train",
+   "train engine",
+   "diesel train"
+  ],
+  "width": 1322,
+  "height": 529,
+  "views": {
+   "whole": {
+    "file": "locomotive-whole-a166bff6.webp",
+    "from": "e6f921ff0f0d8f0f",
+    "says": "A locomotive is the strong front of a train. It pulls all the cars.",
+    "labels": []
+   },
+   "parts": {
+    "file": "locomotive-parts-a11d13fe.webp",
+    "from": "ee239715d2ea98fc",
+    "says": "The driver sits in the cab. Behind it, a long cover hides a huge engine.",
+    "labels": [
+     {
+      "name": "Nose",
+      "color": "#f472b6",
+      "x": 27.2,
+      "y": 49.3
+     },
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 39.2,
+      "y": 47.8,
+      "put": {
+       "x": 30,
+       "y": 0
+      }
+     },
+     {
+      "name": "Engine cover",
+      "color": "#fbbf24",
+      "x": 68.8,
+      "y": 23.4
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#c084fc",
+      "x": 68.5,
+      "y": 54.8
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 35.7,
+      "y": 71.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "locomotive-inside-9249f072.webp",
+    "from": "dcdf4a33bc797248",
+    "says": "The engine turns a generator, and that makes electricity. The electricity runs to motors that turn the wheels.",
+    "labels": [
+     {
+      "name": "Generator",
+      "color": "#c084fc",
+      "x": 58.3,
+      "y": 29.4
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 72.1,
+      "y": 22.3
+     },
+     {
+      "name": "Fans",
+      "color": "#60a5fa",
+      "x": 83.4,
+      "y": 5.1
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 50.1,
+      "y": 51.6,
+      "put": {
+       "x": 38,
+       "y": 102
+      }
+     },
+     {
+      "name": "Motors",
+      "color": "#fb923c",
+      "x": 36,
+      "y": 65.7
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#f472b6",
+      "x": 70.2,
+      "y": 54.1
      }
     ]
    }
@@ -4292,6 +5660,110 @@
    }
   }
  },
+ "pickup-truck": {
+  "words": [
+   "pickup truck",
+   "pickup"
+  ],
+  "width": 769,
+  "height": 363,
+  "views": {
+   "whole": {
+    "file": "pickup-truck-whole-13b9a4bb.webp",
+    "from": "6dfb4682f4ee1bb0",
+    "says": "A pickup truck carries things in its open bed.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pickup-truck-parts-fd6a10fb.webp",
+    "from": "3e640c20a972d5ea",
+    "says": "People ride in the cab. The boxes ride in the bed.",
+    "labels": [
+     {
+      "name": "Cab",
+      "color": "#c084fc",
+      "x": 64.5,
+      "y": 15.6
+     },
+     {
+      "name": "Bed",
+      "color": "#fb923c",
+      "x": 78.5,
+      "y": 40
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 61.4,
+      "y": 55.5
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 86.5,
+      "y": 66.8
+     },
+     {
+      "name": "Lights",
+      "color": "#fbbf24",
+      "x": 20.9,
+      "y": 68.9
+     },
+     {
+      "name": "Mirror",
+      "color": "#f472b6",
+      "x": 55.2,
+      "y": 41.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "pickup-truck-inside-bed65fff.webp",
+    "from": "4251c4b42ffa4cda",
+    "says": "The engine turns a long shaft. The shaft turns the back wheels.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 28.4,
+      "y": 53
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 40.6,
+      "y": 55.2,
+      "put": {
+       "x": 36,
+       "y": 104
+      }
+     },
+     {
+      "name": "Shaft",
+      "color": "#60a5fa",
+      "x": 51.8,
+      "y": 52.9,
+      "put": {
+       "x": 46,
+       "y": 20
+      }
+     },
+     {
+      "name": "Axle",
+      "color": "#22d3ee",
+      "x": 84.4,
+      "y": 55.9
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#f472b6",
+      "x": 71.2,
+      "y": 59.1
+     }
+    ]
+   }
+  }
+ },
  "pie": {
   "words": [
    "cherry pie",
@@ -4648,6 +6120,115 @@
    }
   }
  },
+ "robot": {
+  "words": [
+   "robot"
+  ],
+  "width": 632,
+  "height": 703,
+  "views": {
+   "whole": {
+    "file": "robot-whole-dee383f8.webp",
+    "from": "28025125df9f0a52",
+    "says": "A robot is a machine that can move and do jobs.",
+    "labels": []
+   },
+   "parts": {
+    "file": "robot-parts-f563816d.webp",
+    "from": "7362bf45eb255cd9",
+    "says": "It has a head, a body, arms and legs, just like you.",
+    "labels": [
+     {
+      "name": "Antenna",
+      "color": "#f472b6",
+      "x": 40.3,
+      "y": 5.2
+     },
+     {
+      "name": "Buttons",
+      "color": "#fbbf24",
+      "x": 52.5,
+      "y": 60.7,
+      "put": {
+       "x": 96,
+       "y": 62
+      }
+     },
+     {
+      "name": "Head",
+      "color": "#60a5fa",
+      "x": 25.1,
+      "y": 21
+     },
+     {
+      "name": "Body",
+      "color": "#c084fc",
+      "x": 26.1,
+      "y": 77.9
+     },
+     {
+      "name": "Arms",
+      "color": "#fb923c",
+      "x": 11.5,
+      "y": 78.6
+     },
+     {
+      "name": "Legs",
+      "color": "#22d3ee",
+      "x": 58,
+      "y": 93.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "robot-inside-d7cca898.webp",
+    "from": "6247e583f9f2bf72",
+    "says": "The computer in its head is like a brain. It tells the motors to move, and the battery gives them power.",
+    "labels": [
+     {
+      "name": "Computer",
+      "color": "#fbbf24",
+      "x": 42.2,
+      "y": 25.4,
+      "put": {
+       "x": 92,
+       "y": 20
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 40.4,
+      "y": 46.2,
+      "put": {
+       "x": 92,
+       "y": 42
+      }
+     },
+     {
+      "name": "Motors",
+      "color": "#c084fc",
+      "x": 27,
+      "y": 52.9,
+      "put": {
+       "x": -6,
+       "y": 34
+      }
+     },
+     {
+      "name": "Battery",
+      "color": "#fb923c",
+      "x": 48,
+      "y": 72.5,
+      "put": {
+       "x": 96,
+       "y": 80
+      }
+     }
+    ]
+   }
+  }
+ },
  "rock": {
   "words": [
    "a rock",
@@ -4687,6 +6268,226 @@
       "color": "#c084fc",
       "x": 61.9,
       "y": 62.9
+     }
+    ]
+   }
+  }
+ },
+ "rocket": {
+  "words": [
+   "rocket",
+   "rocket ship",
+   "spaceship"
+  ],
+  "width": 320,
+  "height": 738,
+  "views": {
+   "whole": {
+    "file": "rocket-whole-2298a01f.webp",
+    "from": "d81cb006d892a7b5",
+    "says": "A rocket flies all the way up into space.",
+    "labels": []
+   },
+   "parts": {
+    "file": "rocket-parts-a1917bf7.webp",
+    "from": "c87d7787fbecce29",
+    "says": "Fire shoots down out of the engine. That pushes the rocket up.",
+    "labels": [
+     {
+      "name": "Nose",
+      "color": "#f472b6",
+      "x": 88.4,
+      "y": 14.3
+     },
+     {
+      "name": "Windows",
+      "color": "#22d3ee",
+      "x": 76.9,
+      "y": 36.8,
+      "put": {
+       "x": 110,
+       "y": 34
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 58.3,
+      "y": 52.6,
+      "put": {
+       "x": 0,
+       "y": 44
+      }
+     },
+     {
+      "name": "Fins",
+      "color": "#fb923c",
+      "x": 85.9,
+      "y": 68.7
+     },
+     {
+      "name": "Engine",
+      "color": "#c084fc",
+      "x": 50.8,
+      "y": 71
+     },
+     {
+      "name": "Flame",
+      "color": "#fbbf24",
+      "x": 39.8,
+      "y": 85.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "rocket-inside-06475dc7.webp",
+    "from": "308686032c5d03b5",
+    "says": "Fuel and oxygen meet in the engine and burn. Hot gas shoots down, and the rocket goes up.",
+    "labels": [
+     {
+      "name": "Parachute",
+      "color": "#f472b6",
+      "x": 84.4,
+      "y": 16.9
+     },
+     {
+      "name": "Seat",
+      "color": "#60a5fa",
+      "x": 68.1,
+      "y": 27,
+      "put": {
+       "x": 2,
+       "y": 26
+      }
+     },
+     {
+      "name": "Oxygen",
+      "color": "#22d3ee",
+      "x": 66,
+      "y": 42.5
+     },
+     {
+      "name": "Fuel",
+      "color": "#fbbf24",
+      "x": 58.2,
+      "y": 54.7
+     },
+     {
+      "name": "Pumps",
+      "color": "#c084fc",
+      "x": 59.2,
+      "y": 62.8,
+      "put": {
+       "x": 106,
+       "y": 62
+      }
+     },
+     {
+      "name": "Engine",
+      "color": "#fb923c",
+      "x": 47.5,
+      "y": 72.4,
+      "put": {
+       "x": 92,
+       "y": 90
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sailboat": {
+  "words": [
+   "sailboat",
+   "sail boat",
+   "sailing boat"
+  ],
+  "width": 844,
+  "height": 841,
+  "views": {
+   "whole": {
+    "file": "sailboat-whole-813440cd.webp",
+    "from": "6d5f4c8513a43644",
+    "says": "A sailboat has no engine. The wind pushes it along.",
+    "labels": []
+   },
+   "parts": {
+    "file": "sailboat-parts-675cc2e2.webp",
+    "from": "e68fb596de5f474d",
+    "says": "The sails catch the wind. The mast holds them up.",
+    "labels": [
+     {
+      "name": "Big sail",
+      "color": "#fb923c",
+      "x": 42.7,
+      "y": 44.7
+     },
+     {
+      "name": "Small sail",
+      "color": "#c084fc",
+      "x": 64.5,
+      "y": 47.8
+     },
+     {
+      "name": "Flag",
+      "color": "#f472b6",
+      "x": 52,
+      "y": 4.1
+     },
+     {
+      "name": "Mast",
+      "color": "#fbbf24",
+      "x": 54.5,
+      "y": 23.9,
+      "put": {
+       "x": 88,
+       "y": 14
+      }
+     },
+     {
+      "name": "Hull",
+      "color": "#60a5fa",
+      "x": 46.1,
+      "y": 72,
+      "put": {
+       "x": 104,
+       "y": 74
+      }
+     },
+     {
+      "name": "Water",
+      "color": "#22d3ee",
+      "x": 76.4,
+      "y": 82.7,
+      "put": {
+       "x": 60,
+       "y": 106
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "sailboat-inside-f0f9fd63.webp",
+    "from": "4a11530401ba6f77",
+    "says": "Under the water, a heavy keel stops the boat tipping over. The tiller turns the rudder to steer.",
+    "labels": [
+     {
+      "name": "Tiller",
+      "color": "#fbbf24",
+      "x": 30.1,
+      "y": 62.4
+     },
+     {
+      "name": "Rudder",
+      "color": "#22d3ee",
+      "x": 19.4,
+      "y": 86.9
+     },
+     {
+      "name": "Keel",
+      "color": "#c084fc",
+      "x": 52.5,
+      "y": 88.7
      }
     ]
    }
@@ -4796,6 +6597,110 @@
       "color": "#fbbf24",
       "x": 90.7,
       "y": 54.5
+     }
+    ]
+   }
+  }
+ },
+ "school-bus": {
+  "words": [
+   "school bus",
+   "bus"
+  ],
+  "width": 756,
+  "height": 339,
+  "views": {
+   "whole": {
+    "file": "school-bus-whole-aa077a6f.webp",
+    "from": "c96e321e029acb9b",
+    "says": "A school bus takes many children to school and home again.",
+    "labels": []
+   },
+   "parts": {
+    "file": "school-bus-parts-73944d7e.webp",
+    "from": "9e09ff6b6edd5adf",
+    "says": "When the bus stops, the stop sign swings out. Then every car has to wait.",
+    "labels": [
+     {
+      "name": "Hood",
+      "color": "#fbbf24",
+      "x": 27.4,
+      "y": 60.2
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 72.7,
+      "y": 52.9
+     },
+     {
+      "name": "Stop sign",
+      "color": "#f472b6",
+      "x": 50.6,
+      "y": 59.9,
+      "put": {
+       "x": 22,
+       "y": 103
+      }
+     },
+     {
+      "name": "Mirror",
+      "color": "#c084fc",
+      "x": 20.2,
+      "y": 45.8
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 82.8,
+      "y": 70
+     },
+     {
+      "name": "Lights",
+      "color": "#fb923c",
+      "x": 14.9,
+      "y": 69.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "school-bus-inside-1f0baf81.webp",
+    "from": "d9fb26840898bb9c",
+    "says": "There are lots of seats inside. The engine turns a long shaft under the floor, and it turns the back wheels.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 22,
+      "y": 59.3
+     },
+     {
+      "name": "Driver’s seat",
+      "color": "#f472b6",
+      "x": 42.3,
+      "y": 43.7
+     },
+     {
+      "name": "Seats",
+      "color": "#60a5fa",
+      "x": 76.6,
+      "y": 37.4
+     },
+     {
+      "name": "Shaft",
+      "color": "#22d3ee",
+      "x": 45.9,
+      "y": 61.1,
+      "put": {
+       "x": 44,
+       "y": 106
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#fb923c",
+      "x": 63.5,
+      "y": 63.8
      }
     ]
    }
@@ -5038,6 +6943,117 @@
    }
   }
  },
+ "ship": {
+  "words": [
+   "ship",
+   "cargo ship",
+   "container ship"
+  ],
+  "width": 1207,
+  "height": 591,
+  "views": {
+   "whole": {
+    "file": "ship-whole-56f2e5ad.webp",
+    "from": "6e34023d1bc50f33",
+    "says": "A cargo ship carries huge boxes across the sea.",
+    "labels": []
+   },
+   "parts": {
+    "file": "ship-parts-124dd629.webp",
+    "from": "1b48f6d61006db30",
+    "says": "The containers are full of things people buy. The captain steers from the bridge.",
+    "labels": [
+     {
+      "name": "Hull",
+      "color": "#60a5fa",
+      "x": 47.1,
+      "y": 63
+     },
+     {
+      "name": "Containers",
+      "color": "#fb923c",
+      "x": 60.9,
+      "y": 35.2
+     },
+     {
+      "name": "Bridge",
+      "color": "#c084fc",
+      "x": 81.2,
+      "y": 19.5
+     },
+     {
+      "name": "Funnel",
+      "color": "#fbbf24",
+      "x": 83.7,
+      "y": 30.5
+     },
+     {
+      "name": "Sea",
+      "color": "#22d3ee",
+      "x": 65.4,
+      "y": 76.8
+     },
+     {
+      "name": "Mast",
+      "color": "#f472b6",
+      "x": 22,
+      "y": 46.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "ship-inside-d7f19b7c.webp",
+    "from": "60207feb644d1d23",
+    "says": "Under the water, a big engine turns the propeller. The propeller pushes the ship along, and the rudder steers.",
+    "labels": [
+     {
+      "name": "Containers",
+      "color": "#c084fc",
+      "x": 54.4,
+      "y": 66.6
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#60a5fa",
+      "x": 69.2,
+      "y": 68
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 76.4,
+      "y": 55.3
+     },
+     {
+      "name": "Shaft",
+      "color": "#22d3ee",
+      "x": 81.8,
+      "y": 61.7,
+      "put": {
+       "x": 84,
+       "y": 106
+      }
+     },
+     {
+      "name": "Propeller",
+      "color": "#fb923c",
+      "x": 86.3,
+      "y": 63,
+      "put": {
+       "x": 97,
+       "y": 97
+      }
+     },
+     {
+      "name": "Rudder",
+      "color": "#f472b6",
+      "x": 88,
+      "y": 55.9
+     }
+    ]
+   }
+  }
+ },
  "shirt": {
   "words": [
    "t-shirt",
@@ -5176,9 +7192,8 @@
  },
  "sled": {
   "words": [
-   "a sled",
-   "sleds",
-   "sledding"
+   "sled",
+   "sledge"
   ],
   "width": 984,
   "height": 379,
@@ -5186,37 +7201,31 @@
    "whole": {
     "file": "sled-whole-05e8344e.webp",
     "from": "3e991d8929a5224c",
-    "says": "A sled slides over the snow.",
+    "says": "A sled slides down snowy hills.",
     "labels": []
    },
    "parts": {
-    "file": "sled-parts-c2751fcf.webp",
-    "from": "1e2c733dbd93995a",
-    "says": "The runners slide on the snow. Hold the rope to steer.",
+    "file": "sled-parts-2b41c2e1.webp",
+    "from": "f18653fd87ff0b83",
+    "says": "You sit on the seat. The smooth runners slide on the snow.",
     "labels": [
      {
-      "name": "Seat",
-      "color": "#fbbf24",
-      "x": 35.1,
-      "y": 34.7
-     },
-     {
-      "name": "Front bar",
-      "color": "#c084fc",
-      "x": 21.8,
-      "y": 25.3
-     },
-     {
       "name": "Runners",
-      "color": "#f472b6",
-      "x": 65,
-      "y": 42.2
+      "color": "#22d3ee",
+      "x": 76.5,
+      "y": 67.1
+     },
+     {
+      "name": "Seat",
+      "color": "#fb923c",
+      "x": 68.1,
+      "y": 19.1
      },
      {
       "name": "Rope",
-      "color": "#22d3ee",
-      "x": 2.8,
-      "y": 91.4
+      "color": "#c084fc",
+      "x": 2.6,
+      "y": 90.8
      }
     ]
    }
@@ -5606,6 +7615,119 @@
       "color": "#fbbf24",
       "x": 4.6,
       "y": 31.4
+     }
+    ]
+   }
+  }
+ },
+ "taxi": {
+  "words": [
+   "taxi",
+   "taxi cab",
+   "taxicab"
+  ],
+  "width": 749,
+  "height": 388,
+  "views": {
+   "whole": {
+    "file": "taxi-whole-dc94d7f2.webp",
+    "from": "f88e3d1cbd7fe80a",
+    "says": "A taxi is a car you pay to ride in.",
+    "labels": []
+   },
+   "parts": {
+    "file": "taxi-parts-d033a58d.webp",
+    "from": "0189ce2f963351ed",
+    "says": "The bright sign tells you that it is a taxi.",
+    "labels": [
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 60,
+      "y": 61
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 86.5,
+      "y": 73.6
+     },
+     {
+      "name": "Lights",
+      "color": "#fbbf24",
+      "x": 20.6,
+      "y": 70.7
+     },
+     {
+      "name": "Mirror",
+      "color": "#f472b6",
+      "x": 54.3,
+      "y": 45.1,
+      "put": {
+       "x": 36,
+       "y": -2
+      }
+     },
+     {
+      "name": "Cabin",
+      "color": "#c084fc",
+      "x": 72.8,
+      "y": 19.6
+     },
+     {
+      "name": "Taxi sign",
+      "color": "#fb923c",
+      "x": 59.1,
+      "y": 10.5,
+      "put": {
+       "x": 64,
+       "y": -5
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "taxi-inside-4bb4d14e.webp",
+    "from": "158a5c75a31ff069",
+    "says": "The engine burns fuel and turns the front wheels. The steering wheel points them left or right.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 22.8,
+      "y": 53.1
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 29.2,
+      "y": 63
+     },
+     {
+      "name": "Axle",
+      "color": "#22d3ee",
+      "x": 38.2,
+      "y": 79.1,
+      "put": {
+       "x": 34,
+       "y": 104
+      }
+     },
+     {
+      "name": "Steering wheel",
+      "color": "#60a5fa",
+      "x": 49.8,
+      "y": 38,
+      "put": {
+       "x": 44,
+       "y": -3
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#fb923c",
+      "x": 72.2,
+      "y": 59.3
      }
     ]
    }
@@ -6045,6 +8167,195 @@
    }
   }
  },
+ "tractor": {
+  "words": [
+   "tractor"
+  ],
+  "width": 696,
+  "height": 533,
+  "views": {
+   "whole": {
+    "file": "tractor-whole-ac9673be.webp",
+    "from": "e6a2ec2c43a50714",
+    "says": "A tractor pulls heavy tools across a farm field.",
+    "labels": []
+   },
+   "parts": {
+    "file": "tractor-parts-c6ea9c95.webp",
+    "from": "8c620ccbdbc645b8",
+    "says": "The big back wheels grip the mud and push. The small front wheels steer.",
+    "labels": [
+     {
+      "name": "Big wheels",
+      "color": "#22d3ee",
+      "x": 83.3,
+      "y": 78
+     },
+     {
+      "name": "Small wheels",
+      "color": "#c084fc",
+      "x": 35.8,
+      "y": 89.8
+     },
+     {
+      "name": "Exhaust pipe",
+      "color": "#f472b6",
+      "x": 41.8,
+      "y": 24.4
+     },
+     {
+      "name": "Hood",
+      "color": "#fbbf24",
+      "x": 29.2,
+      "y": 46.4
+     },
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 66.9,
+      "y": 24.4
+     },
+     {
+      "name": "Fender",
+      "color": "#fb923c",
+      "x": 82.1,
+      "y": 32.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "tractor-inside-742e99a4.webp",
+    "from": "1f5dd2914745a80e",
+    "says": "The engine turns the gears. The gears turn the big wheels slowly, but very strongly.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 28,
+      "y": 50
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 45.6,
+      "y": 54.3,
+      "put": {
+       "x": 38,
+       "y": 24
+      }
+     },
+     {
+      "name": "Axle",
+      "color": "#22d3ee",
+      "x": 79.6,
+      "y": 60.6
+     },
+     {
+      "name": "Tool shaft",
+      "color": "#f472b6",
+      "x": 82.1,
+      "y": 58.2
+     }
+    ]
+   }
+  }
+ },
+ "trash-truck": {
+  "words": [
+   "trash truck",
+   "garbage truck"
+  ],
+  "width": 697,
+  "height": 516,
+  "views": {
+   "whole": {
+    "file": "trash-truck-whole-74857060.webp",
+    "from": "eba912c56b3daf2f",
+    "says": "A trash truck picks up trash and takes it away.",
+    "labels": []
+   },
+   "parts": {
+    "file": "trash-truck-parts-597cba12.webp",
+    "from": "3169f5f9e93836a5",
+    "says": "The arms lift the dumpster over the cab. The trash drops into the hopper.",
+    "labels": [
+     {
+      "name": "Dumpster",
+      "color": "#c084fc",
+      "x": 24.7,
+      "y": 11
+     },
+     {
+      "name": "Arms",
+      "color": "#fb923c",
+      "x": 61.7,
+      "y": 34.8
+     },
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 32,
+      "y": 74.2
+     },
+     {
+      "name": "Hopper",
+      "color": "#f472b6",
+      "x": 52.9,
+      "y": 63.1
+     },
+     {
+      "name": "Trash box",
+      "color": "#fbbf24",
+      "x": 85.3,
+      "y": 42.4
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 79.9,
+      "y": 70.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "trash-truck-inside-2163fc6d.webp",
+    "from": "649b8d6efa1813e2",
+    "says": "A sliding wall squashes the trash into the back, so that much more fits in.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 25.9,
+      "y": 73
+     },
+     {
+      "name": "Oil pump",
+      "color": "#f472b6",
+      "x": 37.4,
+      "y": 74.1
+     },
+     {
+      "name": "Ram",
+      "color": "#60a5fa",
+      "x": 51.5,
+      "y": 58.4
+     },
+     {
+      "name": "Sliding wall",
+      "color": "#c084fc",
+      "x": 64.3,
+      "y": 50
+     },
+     {
+      "name": "Trash",
+      "color": "#22d3ee",
+      "x": 81.3,
+      "y": 51.1
+     }
+    ]
+   }
+  }
+ },
  "trophy": {
   "words": [
    "trophy",
@@ -6328,6 +8639,168 @@
    }
   }
  },
+ "van": {
+  "words": [
+   "van",
+   "delivery van"
+  ],
+  "width": 733,
+  "height": 392,
+  "views": {
+   "whole": {
+    "file": "van-whole-c7b4064e.webp",
+    "from": "f33d4a7d97da9d2e",
+    "says": "A delivery van brings parcels to people’s homes.",
+    "labels": []
+   },
+   "parts": {
+    "file": "van-parts-867bf4c1.webp",
+    "from": "01912a55ea92368c",
+    "says": "The side door slides open. The parcels ride on the shelves inside.",
+    "labels": [
+     {
+      "name": "Side door",
+      "color": "#fb923c",
+      "x": 76.9,
+      "y": 28.9
+     },
+     {
+      "name": "Parcels",
+      "color": "#fbbf24",
+      "x": 58.4,
+      "y": 64.7,
+      "put": {
+       "x": 44,
+       "y": 103
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 47.5,
+      "y": 65.8
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 87.1,
+      "y": 75.3
+     },
+     {
+      "name": "Lights",
+      "color": "#f472b6",
+      "x": 17.2,
+      "y": 71.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "van-inside-47f14010.webp",
+    "from": "d0fbe08e34e100ec",
+    "says": "This van runs on electricity. The battery feeds the motor, and the motor turns the back wheels.",
+    "labels": [
+     {
+      "name": "Battery",
+      "color": "#fbbf24",
+      "x": 56.6,
+      "y": 74.9
+     },
+     {
+      "name": "Motor",
+      "color": "#c084fc",
+      "x": 72.4,
+      "y": 62.9,
+      "put": {
+       "x": 84,
+       "y": 106
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 34,
+      "y": 73.4
+     },
+     {
+      "name": "Plug",
+      "color": "#fb923c",
+      "x": 26.6,
+      "y": 68
+     },
+     {
+      "name": "Axle",
+      "color": "#60a5fa",
+      "x": 84.8,
+      "y": 66.3
+     }
+    ]
+   }
+  }
+ },
+ "wagon": {
+  "words": [
+   "wagon",
+   "red wagon"
+  ],
+  "width": 789,
+  "height": 345,
+  "views": {
+   "whole": {
+    "file": "wagon-whole-b35eb428.webp",
+    "from": "660f7fb19869ecd2",
+    "says": "A wagon helps you move things that are heavy to carry.",
+    "labels": []
+   },
+   "parts": {
+    "file": "wagon-parts-2d72d12a.webp",
+    "from": "2aaf29dc962f2839",
+    "says": "Put things in the box. Pull the handle. The wheels roll.",
+    "labels": [
+     {
+      "name": "Box",
+      "color": "#fb923c",
+      "x": 80.4,
+      "y": 36.7
+     },
+     {
+      "name": "Handle",
+      "color": "#c084fc",
+      "x": 29.9,
+      "y": 54.6
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 92.8,
+      "y": 71.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "wagon-inside-de277760.webp",
+    "from": "6623f9f24deed20d",
+    "says": "Each axle is a bar that joins two wheels. The wheels turn on it, so the wagon is easy to pull.",
+    "labels": [
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 92.8,
+      "y": 71.8
+     },
+     {
+      "name": "Axle",
+      "color": "#fbbf24",
+      "x": 49.2,
+      "y": 64.6,
+      "put": {
+       "x": 30,
+       "y": -4
+      }
+     }
+    ]
+   }
+  }
+ },
  "water-drop": {
   "words": [
    "water droplet",
@@ -6463,6 +8936,102 @@
       "color": "#c084fc",
       "x": 4.8,
       "y": 55.8
+     }
+    ]
+   }
+  }
+ },
+ "wheel-loader": {
+  "words": [
+   "wheel loader",
+   "front loader"
+  ],
+  "width": 848,
+  "height": 524,
+  "views": {
+   "whole": {
+    "file": "wheel-loader-whole-abbc483a.webp",
+    "from": "9ac3da387cfbc1c3",
+    "says": "A wheel loader scoops up a big load and lifts it high.",
+    "labels": []
+   },
+   "parts": {
+    "file": "wheel-loader-parts-10bfd4a4.webp",
+    "from": "dc4f4f5b92344efc",
+    "says": "The arms lift. The bucket scoops and tips.",
+    "labels": [
+     {
+      "name": "Bucket",
+      "color": "#c084fc",
+      "x": 40.6,
+      "y": 17.6
+     },
+     {
+      "name": "Arms",
+      "color": "#fb923c",
+      "x": 56.2,
+      "y": 34
+     },
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 77.8,
+      "y": 31.8
+     },
+     {
+      "name": "Engine cover",
+      "color": "#fbbf24",
+      "x": 91.9,
+      "y": 37.3
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 89.4,
+      "y": 68.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "wheel-loader-inside-447ebc54.webp",
+    "from": "32cb4b4754ab90c6",
+    "says": "The engine turns all four wheels. The hinge in the middle bends, and that is how the loader steers.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 87.3,
+      "y": 38.5
+     },
+     {
+      "name": "Oil pump",
+      "color": "#c084fc",
+      "x": 79,
+      "y": 41.7
+     },
+     {
+      "name": "Hoses",
+      "color": "#22d3ee",
+      "x": 70.7,
+      "y": 48.3
+     },
+     {
+      "name": "Ram",
+      "color": "#60a5fa",
+      "x": 59.1,
+      "y": 52.9
+     },
+     {
+      "name": "Hinge",
+      "color": "#f472b6",
+      "x": 65.9,
+      "y": 62.1
+     },
+     {
+      "name": "Axles",
+      "color": "#fb923c",
+      "x": 85.6,
+      "y": 59.1
      }
     ]
    }

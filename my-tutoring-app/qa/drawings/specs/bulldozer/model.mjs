@@ -2,6 +2,8 @@
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { EARTH, glassDark, heap, line, pin, ram, through, trackShoes, vents } from '../../kit/parts.mjs';
+import { vertsOf } from '../../kit/solids.mjs';
+import { axle, engine, gear, gearbox, hoses, pump, shaft, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-9.5, 4.3, 12.5], to: [-0.5, 1.35, 0], fov: 30, size: 1000 };
 const D = Math.PI / 180, yellow = M.digger;
@@ -85,3 +87,43 @@ function blade(m, lift, t) {
   });
   m.part('earth', () => heap(m, { x: -3.55, rx: 0.9, rz: 1.65, h: 0.9, mats: EARTH, count: 110, size: 0.15 }));
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine turns the gears, and they turn the toothed wheels at the back that pull the tracks round. A pump feeds the blade's rams. */
+function inside(m) {
+  engine(m, { x: [-1.45, -0.35], y: [0.98, 1.78], w: 0.62, n: 6 });
+  gearbox(m, { x: [-0.33, 0.45], y: 1.22, r: 0.3 });
+  shaft(m, [0.5, 1.2, 0], [1.22, 0.6, 0], 0.06, 'gears');
+  axle(m, { x: 1.3, y: 0.5, w: 1.0, r: 0.08, part: 'drive' });
+  for (const z of [[-1.12, -1.02], [1.06, 1.18]]) gear(m, { x: 1.3, y: 0.5, r: 0.37, teeth: 17, z, part: 'drive', arms: 5 });
+  pump(m, { x: [-0.3, 0.1], y: 1.72, z: 0.3, r: 0.13 });
+  for (const s of [-1, 1]) hoses(m, 'pump', [[[-0.3, 1.78, 0.3], [-0.6, 1.9, s * 0.42], [-1.2, 1.86, s * 0.46], [-1.6, 1.74, s * 0.42]]], 0.03);
+}
+const pushes = (s) => s.part === 'blade' && !s.ram && Math.max(...vertsOf(s).map(p => p[0])) > 0;
+export const views = {
+  whole: { says: 'A bulldozer pushes dirt with a big, wide blade.' },
+  parts: {
+    says: 'The tracks push it forward. The blade shoves the dirt.',
+    build: () => without(build(), 'earth'),
+    plain: (s) => !!s.ram,
+    shows: [
+      { name: 'Push arms', hue: 'orange', of: [pushes], at: [-0.9, 0.47, 1.5], tells: 'They hold the blade out in front.' },
+      { name: 'Blade', hue: 'purple', of: ['blade'], at: [-2.62, 0.75, 1.0], tells: 'It pushes the dirt along.' },
+      { name: 'Tracks', hue: 'cyan', of: ['tracks', 'undercarriage'], at: [0.6, 0.12, 1.26], tells: 'They grip the ground and do not slip.' },
+      { name: 'Cab', hue: 'blue', of: ['cab'], at: [0.65, 2.2, 0.8], tells: 'It is where the driver sits.' },
+      { name: 'Engine cover', hue: 'amber', of: ['body'], at: [-1.3, 1.45, 0.56], put: [16, 14], tells: 'It keeps the engine clean and dry.' },
+      { name: 'Ripper', hue: 'pink', of: ['ripper'], at: [2.45, 0.95, 0.52], tells: 'It breaks up hard ground.' },
+    ],
+  },
+  inside: {
+    says: 'The engine turns the gears. The gears turn a toothed wheel, and it pulls the track round.',
+    build: () => { const m = build(); inside(m); return without(m, 'earth'); },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [-0.95, 1.7, 0.3], tells: 'It makes the power.' },
+      { name: 'Gears', hue: 'purple', of: ['gears'], at: [0.1, 1.24, 0.24], tells: 'They carry the power to the back.' },
+      { name: 'Toothed wheel', hue: 'cyan', of: ['drive'], at: [1.3, 0.75, 1.18], put: [96, 92], tells: 'It pulls the track round and round.' },
+      { name: 'Oil pump', hue: 'pink', of: ['pump'], at: [-0.1, 1.76, 0.4], tells: 'It pushes oil to the rams.' },
+      { name: 'Ram', hue: 'blue', of: [(s) => !!s.ram], at: [-1.75, 1.42, 0.45], tells: 'It gets longer and moves the blade.' },
+    ],
+  },
+};
