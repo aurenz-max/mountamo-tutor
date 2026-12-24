@@ -1,0 +1,25 @@
+{
+ "id": "traffic-light",
+ "words": [
+  "traffic light",
+  "stoplight",
+  "traffic signal"
+ ],
+ "emoji": [
+  "🚦"
+ ],
+ "kind": "object",
+ "subject": "a traffic light with red, yellow and green lights",
+ "about": "It tells cars when to stop and when to go.",
+ "shows": [
+  "town",
+  "safety",
+  "colors",
+  "road"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "red means stop and green means go",
+  "stand_in": "🚦"
+ }
+}

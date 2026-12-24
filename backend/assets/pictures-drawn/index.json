@@ -15075,6 +15075,50 @@
    "named": "Farmer"
   },
   {
+   "id": "faucet-drawing",
+   "words": [
+    "faucet",
+    "tap",
+    "water tap",
+    "water pipe"
+   ],
+   "emoji": [
+    "🚰"
+   ],
+   "subject": "a silver water faucet with a drop of water",
+   "lesson": {
+    "category": "home",
+    "clue": "turn its handle and water runs out",
+    "stand_in": "🚰"
+   },
+   "about": "Turn its handle and water comes out.",
+   "kind": "object",
+   "shows": [
+    "water",
+    "home",
+    "pipes",
+    "kitchen"
+   ],
+   "parts": [
+    "halo",
+    "pipe",
+    "water",
+    "handle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9bc59a54cc186fb2.svg",
+     "width": 900,
+     "height": 852
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/faucet"
+   },
+   "named": "Water faucet"
+  },
+  {
    "id": "feather-drawing",
    "words": [
     "feather"
@@ -15169,6 +15213,53 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/feather"
    }
+  },
+  {
+   "id": "ferry-drawing",
+   "words": [
+    "ferry",
+    "ferry boat",
+    "passenger ferry",
+    "passenger ship",
+    "cruise ship"
+   ],
+   "emoji": [
+    "⛴️"
+   ],
+   "subject": "a white and blue passenger ferry on the water",
+   "lesson": {
+    "category": "things that go",
+    "clue": "it carries people and cars across the water",
+    "stand_in": "⛴️"
+   },
+   "about": "It carries people and cars across the water.",
+   "kind": "vehicle",
+   "shows": [
+    "water",
+    "boats",
+    "trips",
+    "letter F"
+   ],
+   "parts": [
+    "halo",
+    "water",
+    "hull",
+    "decks",
+    "funnel",
+    "bridge"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "616149c2cd7a7adb.svg",
+     "width": 1163,
+     "height": 618
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ferry"
+   },
+   "named": "Cruise ship"
   },
   {
    "id": "filing-cabinet-drawing",
@@ -35700,6 +35791,49 @@
    "named": "Traffic barricade"
   },
   {
+   "id": "road-drawing",
+   "words": [
+    "road",
+    "highway",
+    "street"
+   ],
+   "emoji": [
+    "🛣️"
+   ],
+   "subject": "a gray road with a yellow dashed line between green grass",
+   "lesson": {
+    "category": "places",
+    "clue": "cars and trucks drive on it",
+    "stand_in": "🛣️"
+   },
+   "about": "Cars and trucks drive on it.",
+   "kind": "place",
+   "shows": [
+    "cars",
+    "travel",
+    "town",
+    "letter R"
+   ],
+   "parts": [
+    "halo",
+    "grass",
+    "trees",
+    "road"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6a08f876bf17d460.svg",
+     "width": 1187,
+     "height": 838
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/road"
+   },
+   "named": "Two-lane road"
+  },
+  {
    "id": "robot-drawing",
    "words": [
     "robot"
@@ -38720,6 +38854,48 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/semi-truck"
    }
+  },
+  {
+   "id": "set-square-drawing",
+   "words": [
+    "set square",
+    "triangle ruler",
+    "drafting triangle",
+    "triangle"
+   ],
+   "emoji": [
+    "📐"
+   ],
+   "subject": "a yellow triangle ruler with marks along its edge",
+   "lesson": {
+    "category": "school things",
+    "clue": "it helps you draw straight lines and square corners",
+    "stand_in": "📐"
+   },
+   "about": "It helps you draw straight lines and square corners.",
+   "kind": "tool",
+   "shows": [
+    "measuring",
+    "drawing",
+    "shapes",
+    "building"
+   ],
+   "parts": [
+    "halo",
+    "triangle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f1d69b5e8b4aa733.svg",
+     "width": 874,
+     "height": 892
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/set-square"
+   },
+   "named": "45-degree set square"
   },
   {
    "id": "sheep-drawing",
@@ -45725,6 +45901,52 @@
    }
   },
   {
+   "id": "traffic-light-drawing",
+   "words": [
+    "traffic light",
+    "stoplight",
+    "traffic signal"
+   ],
+   "emoji": [
+    "🚦"
+   ],
+   "subject": "a traffic light with red, yellow and green lights",
+   "lesson": {
+    "category": "things that go",
+    "clue": "red means stop and green means go",
+    "stand_in": "🚦"
+   },
+   "about": "It tells cars when to stop and when to go.",
+   "kind": "object",
+   "shows": [
+    "town",
+    "safety",
+    "colors",
+    "road"
+   ],
+   "parts": [
+    "halo",
+    "pole",
+    "box",
+    "green",
+    "yellow",
+    "red",
+    "hoods"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3b14bb67c87882df.svg",
+     "width": 387,
+     "height": 880
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/traffic-light"
+   },
+   "named": "Traffic light"
+  },
+  {
    "id": "train-station-drawing",
    "words": [
     "train station",
@@ -49617,6 +49839,49 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/windmill"
    }
+  },
+  {
+   "id": "window-drawing",
+   "words": [
+    "window",
+    "house window",
+    "glass window"
+   ],
+   "emoji": [
+    "🪟"
+   ],
+   "subject": "a white window with four glass panes and a sill",
+   "lesson": {
+    "category": "home",
+    "clue": "you look through its glass to see outside",
+    "stand_in": "🪟"
+   },
+   "about": "You look out through its glass.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "glass",
+    "building",
+    "letter W"
+   ],
+   "parts": [
+    "halo",
+    "glass",
+    "frame",
+    "sill"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "46a01c3a940a9990.svg",
+     "width": 840,
+     "height": 895
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/window"
+   },
+   "named": "Window"
   },
   {
    "id": "wolf-drawing",
