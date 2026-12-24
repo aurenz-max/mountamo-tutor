@@ -67,33 +67,46 @@ function Display({ params, lumina }) {
     return `${light.x + Math.cos(a) * beamLen},${light.y + Math.sin(a) * beamLen}`;
   };
 
+  // A flashlight pointing right, its glass at 0.
+  const torch3 = (k, on) => <g transform={`scale(${k})`} strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
+    <rect x="-66" y="-10" width="46" height="20" rx="5" fill="#334155" /><rect x="-66" y="-10" width="46" height="20" rx="5" fill={Art.fill.shade} stroke="#cbd5e1" strokeWidth="1.6" />
+    {[-58, -52, -46].map(x => <line key={x} x1={x} y1="-7" x2={x} y2="7" stroke="#0f172a" strokeOpacity="0.6" strokeWidth="2" />)}
+    <path d="M -24 -11 L -16 -11 L -5 -18 L -5 18 L -16 11 L -24 11 Z" fill="#eab308" /><path d="M -24 -11 L -16 -11 L -5 -18 L -5 18 L -16 11 L -24 11 Z" fill={Art.fill.shade} stroke="#fde68a" strokeWidth="1.6" />
+    <rect x="-40" y="-14" width="13" height="6" rx="3" fill="#f97316" stroke="#fed7aa" strokeWidth="1.2" />
+    <rect x="-6" y="-19" width="7" height="38" rx="3" fill={on ? '#fef9c3' : '#64748b'} stroke="#f1f5f9" strokeWidth="1.4" />
+  </g>;
   const picture = toy => {
     const kind = KINDS[toy.kind] || {};
     if (toy.kind === 'white') {
-      return <circle cx={toy.x} cy={toy.y} r="19" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" />;
+      return <g><circle cx={toy.x} cy={toy.y} r="19" fill="#eef2f8" /><circle cx={toy.x} cy={toy.y} r="19" fill={Art.fill.sheen} stroke="#ffffff" strokeWidth="1.8" /></g>;
     }
     if (toy.kind === 'glow') {
       return (
         <g>
-          <circle cx={toy.x} cy={toy.y} r="34" fill="#fde047" opacity="0.28" />
-          <rect x={toy.x - 11} y={toy.y - 16} width="22" height="30" rx="8" fill="#fde047" stroke="#facc15" strokeWidth="2" />
-          <rect x={toy.x - 8} y={toy.y + 13} width="16" height="6" rx="2" fill="#94a3b8" />
+          <circle cx={toy.x} cy={toy.y} r="44" fill={Art.fill.glow} />
+          <path d={`M ${toy.x - 8} ${toy.y + 8} H ${toy.x + 8} L ${toy.x + 12} ${toy.y + 20} H ${toy.x - 12} Z`} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.4" strokeLinejoin="round" />
+          <circle cx={toy.x} cy={toy.y - 4} r="16" fill="#fde047" /><circle cx={toy.x} cy={toy.y - 4} r="16" fill={Art.fill.sheen} stroke="#fef9c3" strokeWidth="2" />
         </g>
       );
     }
-    return <text x={toy.x} y={toy.y + 14} textAnchor="middle" fontSize="40">{kind.emoji}</text>;
+    return <Drawn x={toy.x} y={toy.y + 10} textAnchor="middle" fontSize="47" lift>{kind.emoji}</Drawn>;
   };
 
   return (
     <Panel title="Lights Out" caption="Tap a toy to put an eye on it. Tap it again to take the eye off.">
       <svg
         viewBox="0 0 680 380"
-        style={{ width: '100%', height: 'auto', background: '#3b4a63', borderRadius: 12, border: '1px solid #1e293b', userSelect: 'none' }}
+        style={{ width: '100%', height: 'auto', background: '#22335a', borderRadius: 12, border: '1px solid #1e293b', userSelect: 'none' }}
       >
         {/* Floor and the big light on the ceiling */}
-        <rect x="0" y="352" width="680" height="28" fill="#2a3547" />
-        <rect x="318" y="0" width="44" height="10" fill="#94a3b8" />
-        <path d="M 312 10 L 368 10 L 380 34 L 300 34 Z" fill="#fef9c3" stroke="#fde68a" strokeWidth="2" />
+        <Art.Defs />
+        <rect width="680" height="352" fill="#263a66" /><rect width="680" height="352" fill={Art.fill.shade} opacity="0.35" />
+        <path d="M 85 0 V 334 M 170 0 V 334 M 255 0 V 334 M 340 60 V 334 M 425 0 V 334 M 510 0 V 334 M 595 0 V 334" stroke="#8fb4e8" strokeOpacity="0.09" strokeWidth="2" />
+        <rect x="0" y="338" width="680" height="14" fill="#2f477c" stroke="#8fb4e8" strokeOpacity="0.5" strokeWidth="1.4" />
+        <rect x="0" y="352" width="680" height="28" fill={Art.fill.wood} /><line x1="0" y1="352" x2="680" y2="352" stroke="#e0a26a" strokeWidth="1.8" />
+        <circle cx="340" cy="34" r="110" fill={Art.fill.glow} opacity="0.55" />
+        <rect x="318" y="0" width="44" height="10" rx="2" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" />
+        <path d="M 318 10 L 362 10 L 382 32 L 298 32 Z" fill="#fde9a8" stroke="#fff7d6" strokeWidth="2" strokeLinejoin="round" /><ellipse cx="340" cy="32" rx="42" ry="4" fill="#fffbe6" />
         <text x="340" y="54" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontWeight="700">big light</text>
 
         {/* The flashlight's light */}
@@ -118,21 +131,20 @@ function Display({ params, lumina }) {
 
         {box && (
           <g>
-            <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="#92400e" stroke="#78350f" strokeWidth="3" />
-            <line x1={box.x} y1={box.y + box.h / 2} x2={box.x + box.w} y2={box.y + box.h / 2} stroke="#78350f" strokeWidth="3" />
-            <text x={box.x + box.w / 2} y={box.y + 24} textAnchor="middle" fill="#fde68a" fontSize="14" fontWeight="700">box</text>
+            <rect x={box.x} y={box.y} width={box.w} height={box.h} rx="2" fill="#a87443" /><rect x={box.x} y={box.y} width={box.w} height={box.h} rx="2" fill={Art.fill.shade} stroke="#f2cf9e" strokeWidth="2.2" />
+            <rect x={box.x + 2} y={box.y + box.h / 2 - 6} width={box.w - 4} height="12" fill="#d9b483" opacity="0.7" />
+            <text x={box.x + box.w / 2} y={box.y + 24} textAnchor="middle" fill="#fff7e6" fontSize="14" fontWeight="700">box</text>
           </g>
         )}
 
         {/* The flashlight */}
         <g transform={`translate(${light.x}, ${light.y}) rotate(${light.angle})`}>
-          <rect x="-52" y="-9" width="40" height="18" rx="4" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2" />
-          <path d="M -12 -9 L 2 -16 L 2 16 L -12 9 Z" fill="#475569" stroke="#e2e8f0" strokeWidth="2" />
-          <rect x="2" y="-16" width="5" height="32" fill="#fde047" />
+          <g transform="translate(7 0)">{torch3(0.92, true)}</g>
         </g>
 
         {toys.map(toy => (
           <g key={toy.id}>
+            <rect x={toy.x - 32} y={toy.y + 20} width="64" height="6" rx="2" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.2" />
             {picture(toy)}
             <text x={toy.x} y={toy.y + 40} textAnchor="middle" fill="#f1f5f9" fontSize="14" fontWeight="700">
               {(KINDS[toy.kind] || {}).name || toy.kind}
