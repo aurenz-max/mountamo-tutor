@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { FeatureExhibitData } from '../service/feature-exhibit/generate-feature-exhibit';
-import { generateConceptImage } from '../service/lessonApi';
+import { drawPicture } from '../service/lessonApi';
 import {
   usePrimitiveEvaluation,
   type FeatureExhibitMetrics,
@@ -104,7 +104,7 @@ export const FeatureExhibit: React.FC<FeatureExhibitProps> = ({ data, onTermClic
     const fetchImage = async () => {
       if (!data.visualPrompt) return;
       setLoading(true);
-      const url = await generateConceptImage(`Cinematic, wide-angle, highly detailed educational illustration for a museum exhibit about: ${data.visualPrompt}. Atmospheric lighting, photorealistic textures, dark minimalist background.`);
+      const url = await drawPicture({ show: data.visualPrompt, aspectRatio: '16:9' });
       if (mounted && url) {
         setImageUrl(url);
       }

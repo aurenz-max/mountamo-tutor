@@ -22,7 +22,7 @@ import { authorTools, openModes, runAuthor, str, strs, arr, num, optStr, type Ar
 import { leverPrompt, slotLevers, type LeverCapability } from '../../agent-kit/levers';
 import { buildScopePromptSection } from '../../scopeContext';
 import type { ChallengeTypeDoc } from '../../evalMode';
-import { generateImage } from '../generate-deep-dive';
+import { drawPicture } from '../../pictures/drawPicture';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { WonderWalkData, WonderWalkStopType } from '../../../primitives/visual-primitives/core/wonder-walk/WonderWalk';
 import { saysNumber, validateWonderWalkData } from '../../../primitives/visual-primitives/core/wonder-walk/wonderWalk.boss';
@@ -497,7 +497,7 @@ const draftOf_ = (a: Args, kind: WonderWalkStopType = 'which-one'): StopDraft =>
 
 function startImage(prompt: string, on: boolean): Promise<string | null> | undefined {
   if (!on || !prompt) return undefined;
-  return generateImage(`Children's picture-book illustration for a five-year-old: ${prompt}. Bright, simple, friendly, one clear subject, soft shapes. No text, no letters, no numbers.`)
+  return drawPicture({ show: prompt, rule: 'For a five-year-old: one clear subject, simple and friendly.' })
     .catch(() => null);
 }
 

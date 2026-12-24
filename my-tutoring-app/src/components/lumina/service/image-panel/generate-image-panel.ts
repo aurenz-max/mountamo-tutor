@@ -8,38 +8,8 @@
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ImagePanelData } from "../../types";
 import { ai } from "../aiClient";
-
-/**
- * Generate a concept image using the model's image generation
- */
-const generateConceptImage = async (prompt: string): Promise<string | null> => {
-  try {
-    const response = await ai.models.generateContent({
-      model: 'image',
-      contents: [{
-        role: 'user',
-        parts: [{ text: `Generate an educational illustration for: ${prompt}. Style: Clean, educational, suitable for students. No text in the image.` }]
-      }],
-      config: {
-        responseModalities: ['IMAGE', 'TEXT'],
-      }
-    });
-
-    // Extract image from response
-    if (response.candidates?.[0]?.content?.parts) {
-      for (const part of response.candidates[0].content.parts) {
-        if (part.inlineData?.mimeType?.startsWith('image/')) {
-          const base64Data = part.inlineData.data;
-          return `data:${part.inlineData.mimeType};base64,${base64Data}`;
-        }
-      }
-    }
-    return null;
-  } catch (error) {
-    console.error('Error generating concept image:', error);
-    return null;
-  }
-};
+import { drawPicture } from "../pictures/drawPicture";
+import { asPictureView, PICTURE_VIEWS, SHOW_RULE, VIEW_RULE } from "../pictures/look";
 
 /**
  * Generate Image Panel content
@@ -69,8 +39,9 @@ export const generateImagePanel = async (
       description: { type: Type.STRING, description: "Brief description of what the image shows" },
       imagePrompt: {
         type: Type.STRING,
-        description: "Detailed prompt for generating the image - be specific about style, content, perspective, and educational purpose. Ensure the image will have clear, identifiable features for annotation."
+        description: `${SHOW_RULE} Name every feature the annotations point at.`
       },
+      pictureView: { type: Type.STRING, enum: [...PICTURE_VIEWS], description: VIEW_RULE },
       category: {
         type: Type.STRING,
         enum: ["geography", "history", "science", "literature", "art", "general"],
@@ -107,7 +78,7 @@ export const generateImagePanel = async (
         }
       }
     },
-    required: ["title", "imagePrompt", "category", "learningObjective", "annotations"]
+    required: ["title", "imagePrompt", "pictureView", "category", "learningObjective", "annotations"]
   };
 
   const response = await ai.models.generateContent({
@@ -122,11 +93,7 @@ Generate complete lesson data including:
 
 1. **Title and Description**: Clear, engaging title and brief description
 2. **Learning Objective**: What students should understand or be able to identify
-3. **Image Prompt**: Detailed prompt for AI image generation that will result in a clear, diagrammatic or photorealistic image with distinct, identifiable features. The image should have:
-   - Clear background (not cluttered)
-   - Distinct, visible features that can be labeled
-   - Appropriate educational style (diagram, cross-section, map, etc.)
-   - Sufficient detail for annotation
+3. **Image Prompt**: ${SHOW_RULE} Name each feature the annotations point at, and keep the features apart so each can be marked.
 4. **Annotations**: List of 4-6 distinct visual features/elements that should be identifiable in the generated image. Each annotation should:
    - Have a clear, specific label (e.g., "Magma Chamber", "Left Ventricle", "Cell Wall")
    - Include an educational description explaining what it is and its significance
@@ -148,7 +115,7 @@ Choose the most appropriate category based on the content.`,
   // Generate the actual image using the prompt
   let imageUrl: string | null = null;
   try {
-    imageUrl = await generateConceptImage(metadata.imagePrompt);
+    imageUrl = await drawPicture({ show: metadata.imagePrompt, view: asPictureView(metadata.pictureView), aspectRatio: '1:1' });
   } catch (error) {
     console.error("Failed to generate image:", error);
     // Continue without image - the component will handle the null case
@@ -176,6 +143,7 @@ Choose the most appropriate category based on the content.`,
     description: metadata.description,
     imageUrl,
     imagePrompt: metadata.imagePrompt,
+    pictureView: asPictureView(metadata.pictureView),
     category: metadata.category,
     learningObjective: metadata.learningObjective,
     annotations: annotations.length > 0 ? annotations : undefined,

@@ -1,3 +1,4 @@
+import { asPictureView, PICTURE_VIEWS, SHOW_RULE, VIEW_RULE, type PictureView } from '../pictures/look';
 import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { MediaPlayerData, FullLessonSegment, SegmentKnowledgeCheck } from "../../types";
 import { ai } from "../aiClient";
@@ -119,6 +120,7 @@ interface RawSegment {
   title: string;
   script: string;
   imagePrompt: string;
+  pictureView?: PictureView;
   knowledgeCheck: {
     question: string;
     options: string[];
@@ -155,8 +157,9 @@ const buildSchema = (preReader: boolean): Schema => ({
           },
           imagePrompt: {
             type: Type.STRING,
-            description: "Detailed visual description for image generation that illustrates the concept clearly",
+            description: SHOW_RULE,
           },
+          pictureView: { type: Type.STRING, enum: [...PICTURE_VIEWS], description: VIEW_RULE },
           knowledgeCheck: {
             type: Type.OBJECT,
             description: "Comprehension question answerable ONLY from this segment's script",
@@ -181,54 +184,12 @@ const buildSchema = (preReader: boolean): Schema => ({
             required: ["question", "options", "correctOptionIndex"],
           },
         },
-        required: ["title", "script", "imagePrompt", "knowledgeCheck"],
+        required: ["title", "script", "imagePrompt", "pictureView", "knowledgeCheck"],
       },
     },
   },
   required: ["lessonTitle", "segments"],
 });
-
-// ---------------------------------------------------------------------------
-// Image generation (unchanged — contract R7: on-demand, never upfront)
-// ---------------------------------------------------------------------------
-
-/**
- * Generate image for a specific prompt. Returns base64 data URL or null.
- * Exported as `generateMediaImage` for on-demand ("Generate Visual") generation
- * triggered by the student at runtime via /api/lumina, mirroring MachineProfile.
- */
-export const generateMediaImage = async (
-  prompt: string,
-  resolution: '1K' | '2K' | '4K' = '1K'
-): Promise<string | null> => {
-  try {
-    const response = await ai.models.generateContent({
-      model: "image",
-      contents: {
-        parts: [{ text: prompt }]
-      },
-      config: {
-        imageConfig: {
-          aspectRatio: "16:9",
-          imageSize: resolution
-        }
-      }
-    });
-
-    for (const part of response.candidates?.[0]?.content?.parts || []) {
-      if (part.inlineData) {
-        const base64String = part.inlineData.data;
-        return `data:image/png;base64,${base64String}`;
-      }
-    }
-
-    console.warn('No image generated found in response');
-    return null;
-  } catch (error) {
-    console.error('Error generating image segment:', error);
-    return null;
-  }
-};
 
 // ---------------------------------------------------------------------------
 // Post-processing
@@ -264,6 +225,7 @@ const toSegment = (raw: RawSegment, preReader: boolean): FullLessonSegment => {
     title: raw.title,
     script: raw.script,
     imagePrompt: raw.imagePrompt,
+    pictureView: asPictureView(raw.pictureView),
     knowledgeCheck: kc,
     audioBase64: null,
     imageUrl: null,

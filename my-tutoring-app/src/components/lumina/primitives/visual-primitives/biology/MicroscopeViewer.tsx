@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -187,22 +188,12 @@ const MicroscopeViewer: React.FC<MicroscopeViewerProps> = ({ data, className = '
 
     try {
       const zoom = data.zoomLevels[zoomIdx];
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateSpeciesImage',
-          params: {
-            imagePrompt: `Microscope view of ${data.specimen.name} (${data.specimen.type}) at ${zoom.magnification} magnification${data.specimen.prepMethod ? `, ${data.specimen.prepMethod} preparation` : ''}: ${zoom.imagePrompt}. Scientific illustration style, clean white background around specimen, viewed through circular microscope lens.`,
-          }
-        })
+      const url = await drawPicture({
+        show: `${data.specimen.name} (${data.specimen.type}) as seen through a microscope at ${zoom.magnification}${data.specimen.prepMethod ? `, ${data.specimen.prepMethod}` : ''}: ${zoom.imagePrompt}`,
+        rule: 'The specimen fills the whole frame, with no lens, circle or microscope around it.', aspectRatio: '1:1',
       });
-
-      if (!response.ok) throw new Error('Image generation failed');
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setZoomImages(prev => ({ ...prev, [zoomIdx]: result.imageUrl }));
+      if (url) {
+        setZoomImages(prev => ({ ...prev, [zoomIdx]: url }));
       } else {
         setImageErrors(prev => ({ ...prev, [zoomIdx]: true }));
       }
@@ -451,9 +442,6 @@ const MicroscopeViewer: React.FC<MicroscopeViewerProps> = ({ data, className = '
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-radial from-slate-800 to-slate-900">
               <Sparkles className="w-10 h-10 mb-3" style={{ color: colors.primary }} />
-              <p className="text-xs text-slate-400 text-center px-8 mb-3 italic">
-                {currentZoom.imagePrompt}
-              </p>
               {!hasError && (
                 <Button
                   onClick={() => handleGenerateImage(currentZoomIndex)}

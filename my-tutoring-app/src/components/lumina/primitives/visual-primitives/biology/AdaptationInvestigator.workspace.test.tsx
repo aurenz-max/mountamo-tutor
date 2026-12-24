@@ -11,12 +11,14 @@ vi.mock('@/components/lumina/hooks/useLiveVoiceTurns', async original => (await 
 vi.mock('@/components/lumina/hooks/useLuminaAI', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).legacyAISeam());
 vi.mock('@/components/lumina/evaluation', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).evaluationSeam());
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
+vi.mock('@/components/lumina/service/lessonApi', () => ({ drawPicture: vi.fn(async () => 'data:image/png;base64,AA') }));
 
 import React from 'react';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
+import { drawPicture } from '@/components/lumina/service/lessonApi';
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import AdaptationInvestigator, { type AdaptationInvestigatorData } from './AdaptationInvestigator';
@@ -36,7 +38,7 @@ const data = DATA as unknown as Record<string, unknown>;
 
 beforeEach(() => {
   installRuntimeTimers();
-  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ imageUrl: 'data:image/png;base64,AA' }) })));
+  vi.mocked(drawPicture).mockClear();
 });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
@@ -118,6 +120,6 @@ describe('without the tutor', () => {
     render(<AdaptationInvestigator data={DATA} />);
     expect(document.querySelector('[data-workspace-unbound="adaptation-investigator"]')).not.toBeNull();
     expect(screen.queryByText(/Step 1: Explore/)).toBeNull();
-    expect(fetch).not.toHaveBeenCalled();
+    expect(drawPicture).not.toHaveBeenCalled();
   });
 });

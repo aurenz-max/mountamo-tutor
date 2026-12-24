@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ImageIcon, MapIcon, Beaker, BookIcon, GlobeIcon, HelpCircle, CheckCircle, XCircle } from 'lucide-react';
 import { checkFetch, checkNotice } from '../utils/helpAvailability';
-import { generateConceptImage } from '../service/lessonApi';
+import { drawPicture } from '../service/lessonApi';
+import type { PictureView } from '../service/pictures/look';
 import { usePrimitiveEvaluation, type ImagePanelMetrics } from '../evaluation';
 import { SoundManager } from '../utils/SoundManager';
 import html2canvas from 'html2canvas';
@@ -31,6 +32,7 @@ export interface ImagePanelData {
   imageUrl: string | null;
   imagePrompt?: string;
   category?: 'geography' | 'history' | 'science' | 'literature' | 'art' | 'general';
+  pictureView?: PictureView;
   attribution?: string;
   learningObjective?: string;
 
@@ -233,7 +235,7 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
     setImageError(false);
 
     try {
-      const url = await generateConceptImage(data.imagePrompt);
+      const url = await drawPicture({ show: data.imagePrompt, view: data.pictureView, aspectRatio: '1:1' });
       if (url) {
         setGeneratedImageUrl(url);
       } else {
@@ -447,9 +449,6 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
               <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
                  <div className={`w-12 h-12 border-4 ${config.borderColor} border-opacity-30 border-t-current ${config.textColor} rounded-full animate-spin mb-4`}></div>
                  <p className="text-slate-400 font-medium">Generating visualization...</p>
-                 {data.imagePrompt && (
-                   <p className="text-xs text-slate-600 mt-2 max-w-md">"{data.imagePrompt}"</p>
-                 )}
               </div>
             ) : imageError || !displayImageUrl ? (
               <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
@@ -461,9 +460,6 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
                 </p>
                 {data.imagePrompt && (
                   <div className="mt-4 max-w-2xl">
-                    <p className="text-sm text-slate-300 leading-relaxed mb-4">
-                      {data.imagePrompt}
-                    </p>
                     {!imageError && (
                       <button
                         onClick={handleGenerateImage}
@@ -714,11 +710,7 @@ const ImagePanel: React.FC<ImagePanelProps> = ({ data, className = '', onPlaceme
                     {/* Hover overlay with details */}
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="space-y-2">
-                        {data.imagePrompt && (
-                          <p className="text-xs text-slate-300 font-mono">
-                            <span className={`${config.textColor} font-bold`}>VISUALIZATION:</span> {data.imagePrompt}
-                          </p>
-                        )}
+                        {data.description && <p className="text-sm text-slate-200">{data.description}</p>}
                         {data.attribution && (
                           <p className="text-xs text-slate-400 italic">
                             {data.attribution}

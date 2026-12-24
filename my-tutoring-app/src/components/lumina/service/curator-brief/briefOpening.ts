@@ -2,6 +2,7 @@
  * The curator brief's opening-screen fields, checked in code (contract R3: the quick-check answer
  * is never shown, spoken or drawn). Pure: the generator, the component and the live adapter share it.
  */
+import type { PictureRequest } from '../pictures/look';
 import type { IntroBriefingData, BriefWonder } from '../../types';
 import { emojiForHookTheme } from '../../utils/hookVisual';
 
@@ -60,11 +61,9 @@ export function finishOpeningFields(result: Record<string, any>): void {
  * The prompt the image model receives. The picture sets the scene and nothing else: image models
  * get counts, orders and aligned rows wrong, so anything precise is drawn by code, never here.
  */
-export function hookPicturePrompt(brief: Pick<IntroBriefingData, 'gradeLevel'> & { hook: { imagePrompt?: string } }): string | null {
+export function hookPicture(brief: { hook: { imagePrompt?: string } }): PictureRequest | null {
   const scene = brief.hook.imagePrompt?.trim();
   if (!scene) return null;
-  return `A warm, friendly illustration for a ${brief.gradeLevel || 'young'} student's lesson opening. `
-    + `The setting: ${scene}. `
-    + 'Show the place and the mood only. No text, letters, numbers or labels anywhere. '
-    + 'Do not line objects up in rows, repeating patterns or sequences, and do not show anyone solving a problem.';
+  return { show: `${scene.replace(/\.$/, '')}. Show the place and the mood only.`, aspectRatio: '16:9',
+    rule: 'Do not line objects up in rows, repeating patterns or sequences, and do not show anyone solving a problem.' };
 }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import { Wrench, Gauge, Zap, Clock, Globe, Ruler, Sparkles, Cog, History as HistoryIcon, Image as ImageIcon, ArrowRight } from 'lucide-react';
 import { SpotlightCard } from '../../../components/SpotlightCard';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -125,24 +126,9 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
     setImageError(false);
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateMachineImage',
-          params: {
-            imagePrompt: data.imagePrompt,
-          }
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Image generation request failed');
-      }
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setGeneratedImageUrl(result.imageUrl);
+      const url = await drawPicture({ show: data.imagePrompt });
+      if (url) {
+        setGeneratedImageUrl(url);
       } else {
         setImageError(true);
       }
@@ -223,11 +209,6 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
                     style={{ color: colors.accent }}
                   />
                   <p className={`${colors.text} font-medium mb-2`}>Generating machine visualization...</p>
-                  {data.imagePrompt && (
-                    <p className="text-xs text-slate-500 text-center italic max-w-md">
-                      &quot;{data.imagePrompt}&quot;
-                    </p>
-                  )}
                 </div>
               </SpotlightCard>
             ) : (data.imageUrl || generatedImageUrl) && !imageError ? (
@@ -240,22 +221,12 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
                     onError={() => setImageError(true)}
                     loading="lazy"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent p-4">
-                    {data.imagePrompt && (
-                      <p className="text-xs text-slate-400 italic">
-                        {data.imagePrompt}
-                      </p>
-                    )}
-                  </div>
                 </div>
               </SpotlightCard>
             ) : data.imagePrompt ? (
               <SpotlightCard color={colors.rgb}>
                 <div className="glass-panel p-8 border border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center min-h-[300px]">
                   <Wrench className={`w-16 h-16 ${colors.text} mb-4`} />
-                  <p className="text-slate-300 text-center text-sm mb-4">
-                    {data.imagePrompt}
-                  </p>
                   {!imageError && (
                     <LuminaButton
                       onClick={handleGenerateImage}

@@ -9,6 +9,7 @@
  * returned data so the component can render the pre-reader (PRE) treatment at K.
  */
 
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -91,7 +92,7 @@ PRE-READER MODE (kindergarten — the child CANNOT read; a tutor reads everythin
         properties: {
           name: { type: Type.STRING },
           description: { type: Type.STRING },
-          visualPrompt: { type: Type.STRING },
+          visualPrompt: { type: Type.STRING, description: SHOW_RULE },
           points: { type: Type.ARRAY, items: { type: Type.STRING } }
         },
         required: ["name", "description", "visualPrompt", "points"]
@@ -101,7 +102,7 @@ PRE-READER MODE (kindergarten — the child CANNOT read; a tutor reads everythin
         properties: {
           name: { type: Type.STRING },
           description: { type: Type.STRING },
-          visualPrompt: { type: Type.STRING },
+          visualPrompt: { type: Type.STRING, description: SHOW_RULE },
           points: { type: Type.ARRAY, items: { type: Type.STRING } }
         },
         required: ["name", "description", "visualPrompt", "points"]

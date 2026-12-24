@@ -37,7 +37,7 @@ vi.mock('../utils/SoundManager', () => ({
 
 // The diagram image fetch reaches the network — inert here.
 vi.mock('../service/lessonApi', () => ({
-  generateConceptImage: vi.fn(async () => null),
+  drawPicture: vi.fn(async () => null), findParts: vi.fn(async () => []),
 }));
 
 import { setHelpOff } from '../utils/helpAvailability';
@@ -62,7 +62,7 @@ const makeData = (over: Partial<FoundationExplorerData> = {}): FoundationExplore
   objectiveId: 'obj1',
   objectiveText: 'Identify the parts of a lever.',
   objectiveVerb: 'identify',
-  diagram: { description: 'A lever', imagePrompt: 'a lever', style: 'schematic' },
+  diagram: { description: 'A lever', imagePrompt: 'a lever' },
   themeColor: '#6366f1',
   gradeLevel: 'K',
   concepts: [

@@ -10,6 +10,7 @@
  * face + read-aloud-on-flip at kindergarten.
  */
 
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ConceptCardData } from "../../types";
 import { ai } from "../aiClient";
@@ -86,7 +87,7 @@ PRE-READER MODE (kindergarten — the child CANNOT read; the card FACE is a big 
     },
     timelineContext: { type: Type.STRING },
     curiosityNote: { type: Type.STRING },
-    visualPrompt: { type: Type.STRING },
+    visualPrompt: { type: Type.STRING, description: SHOW_RULE },
     themeColor: { type: Type.STRING },
     // Flat per-card emoji (NOT nested inside conceptElements) — sidesteps the
     // flash-lite nested-array emoji footgun. Required at K, optional elsewhere.

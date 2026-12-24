@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ComparisonData } from '../types';
-import { generateConceptImage } from '../service/lessonApi';
+import { drawPicture } from '../service/lessonApi';
 import {
   usePrimitiveEvaluation,
   type ComparisonPanelMetrics,
@@ -217,8 +217,8 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
     const fetchImages = async () => {
         if(!data.item1.visualPrompt || !data.item2.visualPrompt) return;
 
-        const p1 = generateConceptImage(`A futuristic, abstract symbolic representation of: ${data.item1.visualPrompt}. Blue and Cyan lighting scheme. Minimalist.`);
-        const p2 = generateConceptImage(`A futuristic, abstract symbolic representation of: ${data.item2.visualPrompt}. Red and Orange lighting scheme. Minimalist.`);
+        const p1 = drawPicture({ show: data.item1.visualPrompt, aspectRatio: '1:1' });
+        const p2 = drawPicture({ show: data.item2.visualPrompt, aspectRatio: '1:1' });
 
         const [url1, url2] = await Promise.all([p1, p2]);
 

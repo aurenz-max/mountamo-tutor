@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { ItemDetailData } from '@/types/lumina';
-import { generateItemDetail, generateConceptImage } from '@/lib/lumina/lessonApi';
+import { generateItemDetail } from '@/lib/lumina/lessonApi';
+import { drawPicture } from '../service/lessonApi';
 import { LuminaCallout } from '../ui';
 
 interface DetailDrawerProps {
@@ -31,7 +32,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({ isOpen, onClose, con
           const detail = await generateItemDetail(contextTopic, itemName);
           setData(detail);
 
-          const img = await generateConceptImage(`A high-fidelity educational render of: ${detail.visualPrompt}. Isolated object, dark background, dramatic lighting.`);
+          const img = await drawPicture({ show: detail.visualPrompt, aspectRatio: '1:1' });
           setImageUrl(img);
         } catch (e) {
           console.error(e);

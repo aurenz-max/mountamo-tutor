@@ -5,6 +5,7 @@
  * This reduces context window requirements when adding new primitives.
  */
 
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 
@@ -82,7 +83,7 @@ All sections must directly support the learning objective above.`
     type: Type.OBJECT,
     properties: {
       title: { type: Type.STRING },
-      visualPrompt: { type: Type.STRING },
+      visualPrompt: { type: Type.STRING, description: SHOW_RULE },
       sections: {
         type: Type.ARRAY,
         items: {
