@@ -19,7 +19,8 @@
     "summary": "The learner writes a robot's program from move cards (+5, -7, +10) so it lands on a flag: finding the jump between two numbers, splitting one jump into two moves, choosing a backwards move, and planning a three-move trip with tens; Run plays the program on a number track."
   },
   "polish": [
-    "Written by Claude Code from hopper entry robot-track (12-08). Cards are tapped into slots (a slot tapped empties it); Run hops the robot card by card. The goal is the program's sum and a full program, so Check judges the program whether or not Run was pressed. Track labels are a support param: every number, every fifth, or only the start and the flag."
+    "Written by Claude Code from hopper entry robot-track (12-08). Cards are tapped into slots (a slot tapped empties it); Run hops the robot card by card. The goal is the program's sum and a full program, so Check judges the program whether or not Run was pressed. Track labels are a support param: every number, every fifth, or only the start and the flag.",
+    "12-24: library drawings for the robot and the flag; the number line and cards stay plain. Only the drawing changed."
   ],
   "problems": [
     {

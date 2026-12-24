@@ -14,7 +14,8 @@
     "One rule judges the goal and the Run test: gears mesh when their centres are exactly the sum of their radii apart (along a row, a column or a 3-4-5 slant), closer is refused as an overlap; turning spreads from the motor and each mesh flips it; a loop that asks a gear to turn both ways jams the whole train; speed = motor teeth / output teeth.",
     "Run spins every joined gear at its computed speed with its teeth kept in mesh, and the machine through a belt; a jammed train only shudders. Check judges the build, never whether Run was tapped.",
     "Own pegboard rather than useBuild: useBuild's square overlap refuses touching circles on a slant and cannot centre gears of odd and even size on the same row.",
-    "Problem 1: any connection (miss: a gear in the middle that touches neither). Problem 2: same direction (miss: two big gears, an even count, turns it backwards). Problem 3: the child picks the output gear and it must be faster (miss: a row of small idlers to a big output gear: idlers do not add speed). Problem 4: exactly twice as fast with a new motor (miss: the bigger output gear, which is slower)."
+    "Problem 1: any connection (miss: a gear in the middle that touches neither). Problem 2: same direction (miss: two big gears, an even count, turns it backwards). Problem 3: the child picks the output gear and it must be faster (miss: a row of small idlers to a big output gear: idlers do not add speed). Problem 4: exactly twice as fast with a new motor (miss: the bigger output gear, which is slower).",
+    "12-24: the carousel horses are the library drawing. Only the drawing changed."
   ],
   "serves": {
     "grades": [
