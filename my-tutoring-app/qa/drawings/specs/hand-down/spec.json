@@ -1,0 +1,25 @@
+{
+ "id": "hand-down",
+ "words": [
+  "pointing down",
+  "down",
+  "finger pointing down"
+ ],
+ "emoji": [
+  "👇"
+ ],
+ "kind": "body",
+ "subject": "a hand with one finger pointing down",
+ "about": "One finger points down to show where to look.",
+ "shows": [
+  "directions",
+  "look down",
+  "fingers",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it shows you to look at the floor",
+  "stand_in": "👇"
+ }
+}

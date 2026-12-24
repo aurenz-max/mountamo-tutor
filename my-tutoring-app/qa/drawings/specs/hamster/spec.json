@@ -1,0 +1,24 @@
+{
+ "id": "hamster",
+ "words": [
+  "hamster",
+  "pet hamster"
+ ],
+ "emoji": [
+  "🐹"
+ ],
+ "kind": "animal",
+ "subject": "a golden hamster with fat cheeks",
+ "about": "A small pet that keeps food in its cheeks.",
+ "shows": [
+  "pets",
+  "small",
+  "cage",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is a small pet that runs in a wheel and keeps food in its cheeks",
+  "stand_in": "🐹"
+ }
+}

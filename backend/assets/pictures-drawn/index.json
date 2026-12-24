@@ -2337,6 +2337,44 @@
    "named": "Bearded man"
   },
   {
+   "id": "beaver-drawing",
+   "words": [
+    "beaver"
+   ],
+   "emoji": [
+    "🦫"
+   ],
+   "subject": "a brown beaver with a flat tail and big front teeth",
+   "lesson": {
+    "category": "animals",
+    "clue": "it builds a dam in the river with sticks",
+    "stand_in": "🦫"
+   },
+   "about": "It cuts down trees with its teeth and builds a dam.",
+   "kind": "animal",
+   "shows": [
+    "river",
+    "building",
+    "wood",
+    "letter B"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b159a3db320e756c.svg",
+     "width": 921,
+     "height": 741
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/beaver"
+   },
+   "named": "Beaver"
+  },
+  {
    "id": "bed-drawing",
    "words": [
     "bed"
@@ -3582,6 +3620,50 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/blueberries"
    }
+  },
+  {
+   "id": "boar-drawing",
+   "words": [
+    "boar",
+    "wild boar",
+    "wild pig"
+   ],
+   "emoji": [
+    "🐗"
+   ],
+   "subject": "a brown hairy boar with white tusks",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lives in the forest and has two sharp tusks",
+    "stand_in": "🐗"
+   },
+   "about": "A wild pig with tusks.",
+   "kind": "animal",
+   "shows": [
+    "forest",
+    "wild",
+    "letter B"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1e76090c40b2c631.svg",
+     "width": 824,
+     "height": 589
+    },
+    "moving": {
+     "file": "bdaa2a76ad705733.svg",
+     "width": 824,
+     "height": 591
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/boar"
+   },
+   "named": "Wild boar"
   },
   {
    "id": "bone-drawing",
@@ -6080,6 +6162,44 @@
    "named": "Smiling young girl"
   },
   {
+   "id": "camel-drawing",
+   "words": [
+    "camel",
+    "dromedary"
+   ],
+   "emoji": [
+    "🐪"
+   ],
+   "subject": "a tan camel with one hump",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lives in the hot desert and has a hump",
+    "stand_in": "🐪"
+   },
+   "about": "It walks across the hot desert and stores fat in its hump.",
+   "kind": "animal",
+   "shows": [
+    "desert",
+    "riding",
+    "letter C"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f33a81f687822d6e.svg",
+     "width": 754,
+     "height": 663
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/camel"
+   },
+   "named": "Dromedary camel"
+  },
+  {
    "id": "camera-drawing",
    "words": [
     "camera"
@@ -6814,6 +6934,51 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/car"
    }
+  },
+  {
+   "id": "carousel-horse-drawing",
+   "words": [
+    "carousel horse",
+    "carousel",
+    "merry-go-round"
+   ],
+   "emoji": [
+    "🎠"
+   ],
+   "subject": "a white carousel horse on a golden pole",
+   "lesson": {
+    "category": "toys",
+    "clue": "you sit on it at the fair and it goes round and round",
+    "stand_in": "🎠"
+   },
+   "about": "A pretend horse that goes round and round at the fair.",
+   "kind": "toy",
+   "shows": [
+    "fair",
+    "rides",
+    "park",
+    "letter C"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b21fe50e4dbf10dd.svg",
+     "width": 778,
+     "height": 730
+    },
+    "moving": {
+     "file": "979452d16dfa144b.svg",
+     "width": 778,
+     "height": 730
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/carousel-horse"
+   },
+   "named": "Carousel horse"
   },
   {
    "id": "carrot-drawing",
@@ -11305,6 +11470,45 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Girl dancing"
+  },
+  {
+   "id": "deer-drawing",
+   "words": [
+    "deer",
+    "stag",
+    "buck"
+   ],
+   "emoji": [
+    "🦌"
+   ],
+   "subject": "a brown deer with antlers",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lives in the forest and has antlers on its head",
+    "stand_in": "🦌"
+   },
+   "about": "A forest animal that runs fast on thin legs.",
+   "kind": "animal",
+   "shows": [
+    "forest",
+    "wild",
+    "letter D"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7bf67bca7c029b6d.svg",
+     "width": 630,
+     "height": 823
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/deer"
+   },
+   "named": "White-tailed deer buck"
   },
   {
    "id": "delivery-truck-drawing",
@@ -18332,6 +18536,47 @@
    }
   },
   {
+   "id": "grasshopper-drawing",
+   "words": [
+    "grasshopper",
+    "cricket",
+    "locust"
+   ],
+   "emoji": [
+    "🦗"
+   ],
+   "subject": "a green grasshopper with long back legs",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a green insect that jumps far in the grass",
+    "stand_in": "🦗"
+   },
+   "about": "An insect that jumps far and sings by rubbing its legs or wings.",
+   "kind": "animal",
+   "shows": [
+    "insects",
+    "jumping",
+    "garden",
+    "sounds",
+    "letter G"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f34547c1f3f41e75.svg",
+     "width": 971,
+     "height": 627
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/grasshopper"
+   },
+   "named": "Grasshopper"
+  },
+  {
    "id": "green-apple-drawing",
    "words": [
     "green apple",
@@ -18835,6 +19080,85 @@
    }
   },
   {
+   "id": "hamster-drawing",
+   "words": [
+    "hamster",
+    "pet hamster"
+   ],
+   "emoji": [
+    "🐹"
+   ],
+   "subject": "a golden hamster with fat cheeks",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a small pet that runs in a wheel and keeps food in its cheeks",
+    "stand_in": "🐹"
+   },
+   "about": "A small pet that keeps food in its cheeks.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "small",
+    "cage",
+    "letter H"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a17a74e22a3daf96.svg",
+     "width": 625,
+     "height": 940
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hamster"
+   },
+   "named": "Syrian hamster"
+  },
+  {
+   "id": "hand-down-drawing",
+   "words": [
+    "pointing down",
+    "down",
+    "finger pointing down"
+   ],
+   "emoji": [
+    "👇"
+   ],
+   "subject": "a hand with one finger pointing down",
+   "lesson": {
+    "category": "body",
+    "clue": "it shows you to look at the floor",
+    "stand_in": "👇"
+   },
+   "about": "One finger points down to show where to look.",
+   "kind": "body",
+   "shows": [
+    "directions",
+    "look down",
+    "fingers",
+    "letter D"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0a74125d808da1c7.svg",
+     "width": 646,
+     "height": 938
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hand-down"
+   },
+   "named": "Hand pointing down"
+  },
+  {
    "id": "hand-drawing",
    "words": [
     "hand"
@@ -19006,6 +19330,47 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/hand"
    }
+  },
+  {
+   "id": "hand-up-drawing",
+   "words": [
+    "pointing up",
+    "up",
+    "finger pointing up",
+    "pointing finger"
+   ],
+   "emoji": [
+    "👆"
+   ],
+   "subject": "a hand with one finger pointing up",
+   "lesson": {
+    "category": "body",
+    "clue": "it shows you to look at the sky",
+    "stand_in": "👆"
+   },
+   "about": "One finger points up to show where to look.",
+   "kind": "body",
+   "shows": [
+    "directions",
+    "look up",
+    "fingers",
+    "letter U"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a474a778f7027d05.svg",
+     "width": 647,
+     "height": 948
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hand-up"
+   },
+   "named": "Raised index finger"
   },
   {
    "id": "handshake-drawing",
@@ -19207,6 +19572,44 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/heart"
    }
+  },
+  {
+   "id": "hedgehog-drawing",
+   "words": [
+    "hedgehog"
+   ],
+   "emoji": [
+    "🦔"
+   ],
+   "subject": "a small brown hedgehog covered in spines",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is prickly and rolls into a ball when it is scared",
+    "stand_in": "🦔"
+   },
+   "about": "A small animal that rolls into a prickly ball.",
+   "kind": "animal",
+   "shows": [
+    "garden",
+    "forest",
+    "prickly",
+    "letter H"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "cf60c1024f763263.svg",
+     "width": 906,
+     "height": 690
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hedgehog"
+   },
+   "named": "Porcupinefish"
   },
   {
    "id": "helicopter-drawing",
@@ -22273,6 +22676,45 @@
    }
   },
   {
+   "id": "koala-drawing",
+   "words": [
+    "koala",
+    "koala bear"
+   ],
+   "emoji": [
+    "🐨"
+   ],
+   "subject": "a gray koala holding on to a tree",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is gray and sleeps up in a tree in Australia",
+    "stand_in": "🐨"
+   },
+   "about": "It sleeps in trees and eats leaves in Australia.",
+   "kind": "animal",
+   "shows": [
+    "Australia",
+    "trees",
+    "sleepy",
+    "letter K"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "bf8c4c1cda9832d3.svg",
+     "width": 741,
+     "height": 972
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/koala"
+   },
+   "named": "Koala"
+  },
+  {
    "id": "ladder-drawing",
    "words": [
     "ladder"
@@ -23824,6 +24266,44 @@
    "named": "Lips"
   },
   {
+   "id": "lizard-drawing",
+   "words": [
+    "lizard",
+    "gecko"
+   ],
+   "emoji": [
+    "🦎"
+   ],
+   "subject": "a green lizard with a long tail",
+   "lesson": {
+    "category": "animals",
+    "clue": "it has scales, four short legs and a long tail",
+    "stand_in": "🦎"
+   },
+   "about": "A small animal with dry scales and a long tail.",
+   "kind": "animal",
+   "shows": [
+    "reptiles",
+    "desert",
+    "letter L"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "27ab9dffc9e1807a.svg",
+     "width": 918,
+     "height": 354
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lizard"
+   },
+   "named": "Green gecko"
+  },
+  {
    "id": "lock-drawing",
    "words": [
     "lock",
@@ -24345,6 +24825,49 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/lollipop"
    }
+  },
+  {
+   "id": "long-neck-dinosaur-drawing",
+   "words": [
+    "long-neck dinosaur",
+    "long neck",
+    "sauropod",
+    "brachiosaurus",
+    "brontosaurus",
+    "dinosaur"
+   ],
+   "emoji": [
+    "🦕"
+   ],
+   "subject": "a green dinosaur with a very long neck",
+   "lesson": {
+    "category": "animals",
+    "clue": "it lived long ago and ate leaves from the tops of trees",
+    "stand_in": "🦕"
+   },
+   "about": "A giant plant eater from long ago.",
+   "kind": "animal",
+   "shows": [
+    "dinosaurs",
+    "long ago",
+    "big",
+    "letter D"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c198b37aada8fa20.svg",
+     "width": 744,
+     "height": 663
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/long-neck-dinosaur"
+   },
+   "named": "Brachiosaurus"
   },
   {
    "id": "lotion-drawing",
@@ -29045,6 +29568,45 @@
    "named": "Cargo parachute"
   },
   {
+   "id": "parrot-drawing",
+   "words": [
+    "parrot",
+    "macaw"
+   ],
+   "emoji": [
+    "🦜"
+   ],
+   "subject": "a red parrot with blue and yellow wings on a branch",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a bright bird that can copy what you say",
+    "stand_in": "🦜"
+   },
+   "about": "A bright bird that can copy the sounds people make.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "jungle",
+    "colors",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "21fd56885c72571d.svg",
+     "width": 523,
+     "height": 839
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/parrot"
+   },
+   "named": "Scarlet macaw"
+  },
+  {
    "id": "party-face-drawing",
    "words": [
     "party",
@@ -31421,6 +31983,88 @@
    }
   },
   {
+   "id": "polar-bear-drawing",
+   "words": [
+    "polar bear",
+    "white bear"
+   ],
+   "emoji": [
+    "🐻‍❄️"
+   ],
+   "subject": "a big white polar bear walking",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is white and lives on the ice",
+    "stand_in": "🐻‍❄️"
+   },
+   "about": "A huge white bear that lives on the ice.",
+   "kind": "animal",
+   "shows": [
+    "arctic",
+    "ice",
+    "winter",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e0693ce965158d73.svg",
+     "width": 784,
+     "height": 534
+    },
+    "moving": {
+     "file": "7c4022fb7ca6e75d.svg",
+     "width": 822,
+     "height": 535
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/polar-bear"
+   },
+   "named": "Polar bear"
+  },
+  {
+   "id": "poodle-drawing",
+   "words": [
+    "poodle"
+   ],
+   "emoji": [
+    "🐩"
+   ],
+   "subject": "a white poodle with puffs of curly fur",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a dog with curly fur cut into puffs",
+    "stand_in": "🐩"
+   },
+   "about": "A dog with curly fur that people trim into puffs.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "dogs",
+    "curly",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e7c13ea4570b94b.svg",
+     "width": 692,
+     "height": 792
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/poodle"
+   },
+   "named": "Poodle"
+  },
+  {
    "id": "popcorn-drawing",
    "words": [
     "popcorn"
@@ -32039,6 +32683,44 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/pumpkin"
    }
+  },
+  {
+   "id": "puppy-drawing",
+   "words": [
+    "puppy",
+    "baby dog",
+    "beagle",
+    "pup"
+   ],
+   "emoji": [],
+   "subject": "a brown and white puppy sitting down",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is little and it will grow up to bark and guard the house"
+   },
+   "about": "A baby dog.",
+   "kind": "animal",
+   "shows": [
+    "pets",
+    "babies",
+    "dogs",
+    "letter P"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0c67b4776fce5fa9.svg",
+     "width": 660,
+     "height": 848
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/puppy"
+   },
+   "named": "Beagle"
   },
   {
    "id": "purse-drawing",
@@ -43744,6 +44426,49 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/umbrella"
    }
+  },
+  {
+   "id": "unicorn-drawing",
+   "words": [
+    "unicorn"
+   ],
+   "emoji": [
+    "🦄"
+   ],
+   "subject": "a white unicorn with a golden horn and a pink and purple mane",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is a pretend horse with one horn",
+    "stand_in": "🦄"
+   },
+   "about": "A pretend horse with one horn.",
+   "kind": "animal",
+   "shows": [
+    "pretend",
+    "stories",
+    "magic",
+    "letter U"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7950edbb27bcdb97.svg",
+     "width": 778,
+     "height": 762
+    },
+    "moving": {
+     "file": "937dfad0648acd8b.svg",
+     "width": 780,
+     "height": 769
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/unicorn"
+   },
+   "named": "Unicorn"
   },
   {
    "id": "van-drawing",

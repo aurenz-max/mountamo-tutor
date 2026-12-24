@@ -1,0 +1,26 @@
+{
+ "id": "grasshopper",
+ "words": [
+  "grasshopper",
+  "cricket",
+  "locust"
+ ],
+ "emoji": [
+  "🦗"
+ ],
+ "kind": "animal",
+ "subject": "a green grasshopper with long back legs",
+ "about": "An insect that jumps far and sings by rubbing its legs or wings.",
+ "shows": [
+  "insects",
+  "jumping",
+  "garden",
+  "sounds",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is a green insect that jumps far in the grass",
+  "stand_in": "🦗"
+ }
+}
