@@ -1,7 +1,7 @@
 // Makes the three views a lesson fades between (the whole thing, its parts, its inside) from the library drawings that have
 // them, as WebP. Free, no model call. Needs Chromium (LUMINA_CHROME_PATH). Run it after drawing-make.mjs --keep.
 //   node scripts/drawing-views.mjs
-// Writes public/views/<id>-<view>-<hash>.webp and the list src/components/lumina/things/views.json.
+// Writes public/views/<id>-<view>-<hash>.webp, public/views/<id>.json (with the shape of each part, for a canvas a child touches) and the list src/components/lumina/things/views.json.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -15,7 +15,7 @@ const pictures = JSON.parse(readFileSync(resolve(library, 'index.json'), 'utf8')
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true, executablePath: process.env.LUMINA_CHROME_PATH || undefined }), page = await browser.newPage();
 for (const p of pictures) {
-  const id = p.id.replace(/-drawing$/, ''), [, , width, height] = p.forms.drawing.frame.split(' ').map(Number), views = {};
+  const id = p.id.replace(/-drawing$/, ''), [x, y, width, height] = p.forms.drawing.frame.split(' ').map(Number), views = {}, touch = {};
   for (const [way, form] of Object.entries({ whole: p.forms.drawing, parts: p.forms.parts, inside: p.forms.inside })) {
     if (!form) continue;
     const from = form.file.replace('.svg', ''), had = old[id]?.views[way];
@@ -30,12 +30,15 @@ for (const p of pictures) {
       file = `${id}-${way}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.webp`;
       writeFileSync(resolve(out, file), bytes);
     }
-    views[way] = { file, from, says: p.says[way], labels: form.labels ?? [] };
+    // The shape of each part is only wanted where a child touches it, so it stays out of the list that every page loads.
+    views[way] = { file, from, says: p.says[way], labels: (form.labels ?? []).map(({ area, ...l }) => l) };
+    touch[way] = { file, says: p.says[way], labels: form.labels ?? [] };
   }
+  writeFileSync(resolve(out, `${id}.json`), JSON.stringify({ id, box: [x, y, width, height], views: touch }) + '\n');
   list[id] = { words: p.topics ?? p.words, width, height, views };
 }
 await browser.close();
 const used = new Set(Object.values(list).flatMap(t => Object.values(t.views).map(v => v.file)));
-for (const f of readdirSync(out)) if (f.endsWith('.webp') && !used.has(f)) rmSync(resolve(out, f));
+for (const f of readdirSync(out)) if (f.endsWith('.webp') ? !used.has(f) : f.endsWith('.json') && !list[f.slice(0, -5)]) rmSync(resolve(out, f));
 writeFileSync(listFile, JSON.stringify(list, null, 1) + '\n');
 console.log(`${Object.keys(list).length} things with views, ${used.size} files`);
