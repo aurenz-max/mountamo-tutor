@@ -1,5 +1,5 @@
 /** The parts and the inside of the kangaroo. */
-import { backLine, beads, boneIn, bones, chain, depthGain, evenly, named, outside, ribs, skull, spots } from '../../kit/insides.mjs';
+import { backLine, beads, boneIn, bones, chain, depthGain, evenly, named, outside, ribs, skull, spots } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

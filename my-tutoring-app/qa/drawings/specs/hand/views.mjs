@@ -1,5 +1,5 @@
 /** The parts and the inside of the hand. */
-import { bone, handBones } from '../../kit/insides.mjs';
+import { bone, handBones } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

@@ -1,5 +1,5 @@
 /** The parts and the inside of the rat. */
-import { bones, fourLegs, named, outside } from '../../kit/insides.mjs';
+import { bones, fourLegs, named, outside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["rat"],

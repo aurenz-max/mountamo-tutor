@@ -1,5 +1,5 @@
 /** The parts and the inside of the leg. */
-import { bone, footBones } from '../../kit/insides.mjs';
+import { bone, footBones } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

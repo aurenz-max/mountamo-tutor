@@ -1,5 +1,5 @@
 /** The parts and the inside of the eagle. */
-import { birdBones, birdInside, boneIn } from '../../kit/insides.mjs';
+import { birdBones, birdInside, boneIn } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["eagle"],
@@ -11,7 +11,7 @@ export const views = {
       { name: 'Head', hue: 'purple', of: ['head'], tells: "It has eyes that see very far." },
       { name: 'Wing', hue: 'blue', of: ['arm', 'primary', 'secondary', 'covert', 'lining'], tells: "It glides on the wind." },
       { name: 'Claws', hue: 'orange', of: ['claw', 'leg', 'thigh'], tells: "They grab slippery fish." },
-      { name: 'Tail', hue: 'cyan', of: ['tail'], tells: "It steers." },
+      { name: 'Tail', hue: 'cyan', of: ['tail'], tells: "It helps to steer." },
     ],
   },
   inside: {

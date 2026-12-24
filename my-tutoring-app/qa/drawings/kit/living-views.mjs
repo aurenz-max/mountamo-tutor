@@ -21,7 +21,7 @@ function spotter(cam, box, count) {
   const seen = Array.from({ length: count }, () => new Map()), [, , W, H] = box, shape = seen.map(() => new Float32Array(W * H).fill(-0.5));
   return {
     /** The outline of part i in the drawing's own frame, which counts half pixels. */
-    area: (i) => contour(o => shape[i][o], W, H, 0.6, 12).map(r => 'M' + r.map(q => q.map(v => Math.round(v * 2)).join(' ')).join('L') + 'z').join(''),
+    area: (i) => contour(o => shape[i][o], W, H, 0.6, 2).map(r => 'M' + r.map(q => q.map(v => Math.round(v * 2)).join(' ')).join('L') + 'Z').join(''),
     mark(i, p) { const at = cam.project(p), ox = Math.round(at[0] - box[0] - 0.5), oy = Math.round(at[1] - box[1] - 0.5); if (ox >= 0 && oy >= 0 && ox < W && oy < H) shape[i][ox + oy * W] = 0.5; const q = cam.project(p), x = Math.round((q[0] - box[0]) / 3), y = Math.round((q[1] - box[1]) / 3); seen[i].set(x * 4096 + y, p); },
     /** The spot of part i that is furthest from its edge. */
     middle(i) {

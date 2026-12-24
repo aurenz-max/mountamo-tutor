@@ -1,5 +1,5 @@
 /** The parts and the inside of the ox. */
-import { bones, fourLegs, fourRooms, named, outside } from '../../kit/insides.mjs';
+import { bones, fourLegs, fourRooms, named, outside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["ox", "oxen"],

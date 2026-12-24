@@ -1,5 +1,5 @@
 /** The parts and the inside of the chick. */
-import { birdBones, birdInside, named, spots } from '../../kit/insides.mjs';
+import { birdBones, birdInside, named, spots } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["chick"],

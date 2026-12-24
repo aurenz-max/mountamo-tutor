@@ -1,5 +1,5 @@
 /** The parts and the inside of the dinosaur. */
-import { backLine, beads, bone, boneIn, bones, depthGain, named, ribs, skull } from '../../kit/insides.mjs';
+import { backLine, beads, bone, boneIn, bones, depthGain, named, ribs, skull } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

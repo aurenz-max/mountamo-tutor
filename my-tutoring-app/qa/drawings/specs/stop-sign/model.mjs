@@ -32,3 +32,17 @@ export function build() {
   });
   return m;
 }
+
+const face = (s) => s.part === 'sign' && !s.on;
+
+export const views = {
+  topics: ['stop sign', 'stop signs', 'traffic sign', 'road sign'],
+  whole: { says: 'A stop sign tells drivers to stop.' },
+  parts: {
+    says: 'The sign has eight sides, so drivers know it from far away.',
+    shows: [
+      { name: 'Sign', hue: 'blue', of: [face], tells: 'It has eight straight sides.', at: [-0.01, 1.99, 0] },
+      { name: 'Post', hue: 'amber', of: ['post'], tells: 'It holds the sign up high.', at: [0, 0.72, -0.06] },
+    ],
+  },
+};

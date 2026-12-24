@@ -1,5 +1,5 @@
 /** The parts and the inside of the worm. */
-import { lump, named, nerve, pipe, soft } from '../../kit/insides.mjs';
+import { lump, named, nerve, pipe, soft } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

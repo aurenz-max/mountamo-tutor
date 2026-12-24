@@ -1,5 +1,5 @@
 /** The parts and the inside of the ladybug. */
-import { insect, soft } from '../../kit/insides.mjs';
+import { insect, soft } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["ladybug", "ladybugs", "ladybird"],

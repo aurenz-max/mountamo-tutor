@@ -1,5 +1,5 @@
 /** The parts and the inside of the frog. */
-import { backLine, beads, bone, boneIn, bones, depthGain, heart, named, spots } from '../../kit/insides.mjs';
+import { backLine, beads, bone, boneIn, bones, depthGain, heart, named, spots } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

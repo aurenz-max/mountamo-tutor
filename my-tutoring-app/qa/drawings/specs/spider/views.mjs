@@ -1,5 +1,5 @@
 /** The parts and the inside of the spider. */
-import { insect, soft, lump } from '../../kit/insides.mjs';
+import { insect, soft, lump } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["spider", "spiders"],

@@ -1,5 +1,5 @@
 /** The parts and the inside of the turtle. */
-import { beads, boneIn, bones, chain, depthGain, evenly, heart, named, skull } from '../../kit/insides.mjs';
+import { beads, boneIn, bones, chain, depthGain, evenly, heart, named, skull } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

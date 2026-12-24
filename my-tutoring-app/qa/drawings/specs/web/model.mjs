@@ -27,3 +27,17 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 3.6, frames: 24, build, slip: 3 };
+
+export const views = {
+  topics: ['spider web', 'spider webs', 'spider s web', 'spiderweb', 'spiderwebs'],
+  whole: { says: 'A spider makes its web from silk.' },
+  parts: {
+    says: 'The spider makes the straight lines first. Then it goes round and round with sticky silk.',
+    shows: [
+      { name: 'Straight lines', hue: 'purple', of: [(s) => s.hose?.r === 0.013], tells: 'They are strong, and the spider walks here.', at: [0, 0, 0] },
+      { name: 'Sticky rings', hue: 'cyan', of: [(s) => s.hose?.r === 0.0095], tells: 'They catch the bugs.', at: [0.5, 0.53, 0.05] },
+      { name: 'Dew drops', hue: 'blue', of: ['web'], tells: 'They are tiny drops of water.', at: [-0.01, -0.57, 0.06] },
+      { name: 'Twigs', hue: 'amber', of: ['twigs'], tells: 'They hold the web up.', at: [-1.75, -1.79, -0.12] },
+    ],
+  },
+};

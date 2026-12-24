@@ -1,5 +1,5 @@
 /** The parts and the inside of the jellyfish. */
-import { middles, pipe } from '../../kit/insides.mjs';
+import { middles, pipe } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

@@ -1,5 +1,5 @@
 /** The parts and the inside of the monkey. */
-import { backLine, bag, beads, boneIn, bones, chain, depthGain, evenly, named, outside, ribs, skull, spots } from '../../kit/insides.mjs';
+import { backLine, bag, beads, boneIn, bones, chain, depthGain, evenly, named, outside, ribs, skull, spots } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {
@@ -21,6 +21,6 @@ export const views = {
       bag(b, 'tummy', [0.62, 0.7, 0.8].map((t, i) => { const v = spots(T)(t, -0.2); return [...v.at, v.r * [0.26, 0.42, 0.26][i], v.w * [0.26, 0.45, 0.26][i]]; }));
       b.gain = depthGain(); return b;
     },
-    shows: bones({ tail: { tells: 'They bend and curl.' }, hands: { name: 'Hand bones', hue: 'pink', of: ['hand bones'], tells: 'They bend to hold things.' }, heart: null, legs: { name: 'Arm and leg bones', tells: 'They help the monkey climb.' } }),
+    shows: bones({ tail: { tells: 'They bend and curl.' }, hands: { name: 'Hand bones', hue: 'pink', of: ['hand bones'], tells: 'They bend to hold things.' }, heart: null, legs: { name: 'Long bones', tells: 'They help the monkey climb.' } }),
   },
 };

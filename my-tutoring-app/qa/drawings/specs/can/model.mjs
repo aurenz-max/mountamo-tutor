@@ -1,7 +1,7 @@
 /** A tin can of tomatoes: steel, with a ring to open it and a paper label with a tomato and no words. Decimetres. */
 import { Model, circle } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
-import { decal, linear, mesh, mix, smooth, tube } from '../../kit/shapes.mjs';
+import { decal, linear, mesh, mix, oval, smooth, tube, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-1.5, 3.6, 7.2], to: [0, 0.74, 0], fov: 17, size: 1000 };
 const steel = { color: '#b9c1cc', metal: 1, gloss: 0.68 }, red = linear('#c81e1e'), R = 0.62, H = 1.5;
@@ -33,3 +33,31 @@ export function build() {
   });
   return m;
 }
+
+/** Tomatoes packed in their juice, filled almost to the lid so that little air is left. */
+function inside(m) {
+  const juice = paint('#c8301c', 0.6);
+  m.part('tomatoes', () => { for (const [y, n, o] of [[0.24, 5, 0], [0.62, 5, 0.6], [1.0, 5, 0.1]]) for (let i = 0; i < n; i++) { const a = o + (i / n) * 2 * Math.PI; oval(m, [0.33 * Math.cos(a), y, 0.33 * Math.sin(a)], [0.21, 0.19, 0.21], juice, { n: 30, rows: 16, tag: 'tomato' }); } });
+  m.part('juice', () => turned(m, [[0.5, 1.2], [0.57, 1.21], [0.57, 1.3], [0.001, 1.31]], { n: 56, mat: juice, over: 'tomato' }));
+}
+
+export const views = {
+  topics: ['tin can', 'tin cans', 'canned food', 'food can'],
+  whole: { says: 'A can keeps food good for a long time.' },
+  parts: {
+    says: 'The label shows what is inside. Pull the ring to open the lid.',
+    shows: [
+      { name: 'Lid', hue: 'cyan', of: ['lid'], tells: 'It peels off when you pull the ring.', at: [0.07, 1.47, 0.04] },
+      { name: 'Label', hue: 'amber', of: ['label', 'tomato'], tells: 'It shows what is inside.', at: [-0.06, 0.65, 0.29] },
+      { name: 'Can', hue: 'blue', of: ['can'], tells: 'It is strong steel.', at: [0.08, 1.2, -0.16] },
+    ],
+  },
+  inside: {
+    says: 'The food is cooked in the can, and the lid is shut tight. No germs can get in to spoil it.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Juice', hue: 'orange', of: ['juice'], tells: 'It fills the gaps right to the top.', at: [0.07, 1.24, 0.02] },
+      { name: 'Tomatoes', hue: 'pink', of: ['tomatoes'], tells: 'They stay good for years.', at: [0.03, 0.52, 0.05] },
+    ],
+  },
+};

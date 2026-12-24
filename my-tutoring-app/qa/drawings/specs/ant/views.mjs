@@ -1,5 +1,5 @@
 /** The parts and the inside of the ant. */
-import { insect, soft, lump } from '../../kit/insides.mjs';
+import { insect, soft, lump } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["ant", "ants"],

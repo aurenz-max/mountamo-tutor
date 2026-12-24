@@ -1,5 +1,5 @@
 /** The parts and the inside of the butterfly. */
-import { insect, soft, pipe } from '../../kit/insides.mjs';
+import { insect, soft, pipe } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["butterfly", "butterflies"],

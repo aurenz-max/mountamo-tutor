@@ -1,5 +1,5 @@
 /** The parts and the inside of the owl. */
-import { birdBones, birdInside } from '../../kit/insides.mjs';
+import { birdBones, birdInside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["owl"],

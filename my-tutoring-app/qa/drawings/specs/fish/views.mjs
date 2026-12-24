@@ -1,5 +1,5 @@
 /** The parts and the inside of the fish. */
-import { fishBones, fishInside } from '../../kit/insides.mjs';
+import { fishBones, fishInside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["goldfish", "fish"],

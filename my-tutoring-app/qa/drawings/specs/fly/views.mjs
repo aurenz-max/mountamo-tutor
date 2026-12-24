@@ -1,5 +1,5 @@
 /** The parts and the inside of the fly. */
-import { insect, soft } from '../../kit/insides.mjs';
+import { insect, soft } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["housefly", "house fly", "fly insect"],

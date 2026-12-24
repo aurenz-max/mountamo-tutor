@@ -2,6 +2,8 @@
  * Puts the names of a view where they help, by looking at the drawn picture: each dot well inside its own colour, and each name
  * where it covers no other part, dot or name. `at` and `put` in a spec win over both.
  */
+import { contour } from './living.mjs';
+
 const LONG = 220, HUELESS = 0.16;
 /** The room the app leaves round a picture for its names (LuminaThreeViews ROOM), and how big it writes a name (placeNames), in percent of the whole. */
 const ROOM = { x: 0.13, y: 0.09 }, half = (name) => Math.min(24, name.length * 0.95 + 1.5);
@@ -94,4 +96,13 @@ export function nameView(image, labels, fixed) {
 }
 
 /** The size to draw a view at for `nameView`. */
-export const nameSize = ({ width, height }) => ({ mode: width > height ? 'width' : 'height', value: LONG });
+export const nameSize = ({ width, height }, k = 1) => ({ mode: width > height ? 'width' : 'height', value: LONG * k });
+
+/**
+ * What the child sees of each part, traced from the colours of the drawn view. For a view with a part that is a mark painted on a
+ * piece, whose shape the model does not know. `box` is the drawing's own frame.
+ */
+export function tracedAreas(image, labels, box) {
+  const { W, H, at } = cells(image, labels), k = box[2] / W, spot = ([x, y]) => `${(box[0] + x * k).toFixed(1)} ${(box[1] + y * k).toFixed(1)}`;
+  return labels.map((l, i) => ({ ...l, area: contour(o => (at[o] === i ? 0.5 : -0.5), W, H, 0.6, 8).map(r => `M${r.map(spot).join('L')}Z`).join('') }));
+}

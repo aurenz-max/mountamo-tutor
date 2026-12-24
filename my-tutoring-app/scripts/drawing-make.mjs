@@ -14,7 +14,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { drawLiving, room } from '../qa/drawings/kit/living.mjs';
 import { inFrame, livingViews } from '../qa/drawings/kit/living-views.mjs';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
-import { nameSize, nameView } from '../qa/drawings/kit/names.mjs';
+import { nameSize, nameView, tracedAreas } from '../qa/drawings/kit/names.mjs';
 import { dress, labelsOf, pointAt, together } from '../qa/drawings/kit/views.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
@@ -70,10 +70,12 @@ for (const id of ids) {
   const [whole, ...rest] = living ? [drawn, ...names.map(way => { shows[way] = living[way].shows; return living[way]; })] : names.length ? together([drawn, ...names.map(solid)]) : [drawn];
   // The library's own picture keeps its close frame. `frame` is the one all the views share.
   if (names.length) drawn.frame = /viewBox="([^"]+)"/.exec(whole.svg)[1];
-  const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf({ shows: shows[way] }, lens, rest[i].svg) }]);
+  const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf({ shows: shows[way] }, lens, rest[i]) }]);
   for (const [way, made] of ways) {
     const chose = (name) => { const p = views[way].shows.find(q => q.name === name); return { at: living || p.at, put: p.put }; };
-    made.labels = nameView(new Resvg(made.svg, { background: '#0b1224', fitTo: nameSize(made) }).render(), made.labels, chose);
+    const shot = (k) => new Resvg(made.svg, { background: '#0b1224', fitTo: nameSize(made, k) }).render();
+    made.labels = nameView(shot(1), made.labels, chose);
+    if (made.labels.some(l => !l.area)) made.labels = tracedAreas(shot(3), made.labels, /viewBox="([^"]+)"/.exec(made.svg)[1].split(' ').map(Number));
   }
   for (const [way, made] of ways) { writeFileSync(resolve(previews, `${id}-${way}.svg`), made.svg); writeFileSync(resolve(previews, `${id}-${way}.png`), new Resvg(made.svg, { background: '#0b1224', fitTo: { mode: 'width', value: 1200 } }).render().asPng()); }
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];

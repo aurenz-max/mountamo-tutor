@@ -23,7 +23,7 @@ export const views = {
     says: "Each cherry has one hard stone. The seed is safe inside it.",
     build: () => { const m = build(); inside(m); return m; },
     shows: [
-      { name: 'Stone', hue: 'amber', of: ['stone'], tells: "It is hard. Do not bite it!" },
+      { name: 'Stone', hue: 'amber', of: ['stone'], tells: "It is too hard to bite." },
       { name: 'Seed', hue: 'orange', of: ['seed'], tells: "A new tree can grow from it." },
       { name: 'Stem', hue: 'blue', of: ['stalks'], tells: "It carried water to the cherry." },
     ],

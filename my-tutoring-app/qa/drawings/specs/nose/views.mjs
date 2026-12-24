@@ -10,7 +10,7 @@ export const views = {
       { name: 'Nostrils', hue: 'blue', of: ['nostril', (n, p) => p[1] < -0.12 && Math.min(...[-1, 1].map(s => Math.hypot((p[0] - s * 0.225) / 0.125, (p[2] - 0.29) / 0.21))) < 0.97], tells: "Air goes in and out here." },
       { name: 'Tip', hue: 'pink', of: [(n, p) => p[2] > 0.42 && p[1] < 0.24], tells: "It is soft, so it bends." },
       { name: 'Sides', hue: 'orange', of: [(n, p) => Math.abs(p[0]) > 0.3 && p[1] < 0.12], tells: "They get wide when you sniff." },
-      { name: 'Top of the nose', hue: 'amber', of: ['nose'], tells: "It is hard. Feel the bone!" },
+      { name: 'Hard top', hue: 'amber', of: ['nose'], tells: "It is hard, with bone under it." },
     ],
   },
   inside: {

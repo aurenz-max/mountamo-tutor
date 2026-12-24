@@ -1,5 +1,5 @@
 /** The parts and the inside of the duck. */
-import { birdBones, birdInside } from '../../kit/insides.mjs';
+import { birdBones, birdInside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["duck", "duckling", "ducklings"],

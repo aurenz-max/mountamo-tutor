@@ -1,5 +1,5 @@
 /** The parts and the inside of the caterpillar. */
-import { insect, soft, lump, named, pipe } from '../../kit/insides.mjs';
+import { insect, soft, lump, named, pipe } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["caterpillar", "caterpillars"],

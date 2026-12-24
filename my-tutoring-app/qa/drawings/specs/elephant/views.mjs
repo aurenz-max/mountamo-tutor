@@ -1,5 +1,5 @@
 /** The parts and the inside of the elephant. */
-import { backLine, bag, beads, bone, bones, chain, depthGain, evenly, heart, named, outside, ribs, skull, spots } from '../../kit/insides.mjs';
+import { backLine, bag, beads, bone, bones, chain, depthGain, evenly, heart, named, outside, ribs, skull, spots } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 import { add, sub, unit } from '../../kit/solids.mjs';
 

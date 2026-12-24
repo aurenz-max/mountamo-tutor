@@ -1,5 +1,5 @@
 /** The parts and the inside of the hen. */
-import { birdBones, birdInside, named, spots } from '../../kit/insides.mjs';
+import { birdBones, birdInside, named, spots } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["hen", "hens", "chicken"],

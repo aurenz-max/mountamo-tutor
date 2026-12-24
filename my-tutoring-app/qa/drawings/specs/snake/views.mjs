@@ -1,5 +1,5 @@
 /** The parts and the inside of the snake. */
-import { bones, evenly, named, skull } from '../../kit/insides.mjs';
+import { bones, evenly, named, skull } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 import { sub, unit } from '../../kit/solids.mjs';
 

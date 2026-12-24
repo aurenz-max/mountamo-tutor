@@ -1,5 +1,5 @@
 /** The parts and the inside of the cat. */
-import { bones, fourLegs, outside } from '../../kit/insides.mjs';
+import { bones, fourLegs, outside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["cat", "kitten"],

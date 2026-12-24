@@ -1,5 +1,5 @@
 /** The parts and the inside of the octopus. */
-import { insect, soft, heart, lump, named, pipe } from '../../kit/insides.mjs';
+import { insect, soft, heart, lump, named, pipe } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["octopus", "octopuses"],

@@ -1,5 +1,5 @@
 /** The parts and the inside of the snail. */
-import { insect, soft, heart, lump, middles } from '../../kit/insides.mjs';
+import { insect, soft, heart, lump, middles } from '../../kit/bodies.mjs';
 import { add } from '../../kit/solids.mjs';
 
 export const views = {

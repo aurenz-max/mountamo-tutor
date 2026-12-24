@@ -22,3 +22,16 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 1.8, frames: 18, build };
+
+export const views = {
+  topics: ['campfire', 'campfires', 'camp fire', 'a fire burns', 'fires burn'],
+  whole: { says: 'A campfire is hot and bright. Stay back!' },
+  parts: {
+    says: 'Wood burns and makes flames. A ring of stones keeps the fire in.',
+    shows: [
+      { name: 'Flames', hue: 'orange', of: ['fire'], tells: 'They are hot, glowing gas.', at: [0.06, 0.9, 0.03] },
+      { name: 'Logs', hue: 'amber', of: ['logs'], tells: 'They are the wood that burns.', at: [0.26, 0.24, 0.47] },
+      { name: 'Stones', hue: 'purple', of: ['stones'], tells: 'They keep the fire in one place.', at: [-0.66, -0.15, -0.03] },
+    ],
+  },
+};

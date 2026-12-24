@@ -1,5 +1,5 @@
 /** The parts and the inside of the rooster. */
-import { birdBones, birdInside, named, pipe, spots } from '../../kit/insides.mjs';
+import { birdBones, birdInside, named, pipe, spots } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["rooster", "cockerel"],

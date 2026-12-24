@@ -16,3 +16,33 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 2, frames: 16, build, slip: 4 };
+
+/** The wick runs down through all the wax, and drinks from the melted pool at the top. */
+function inside(m) {
+  const T = 1.75;
+  m.part('pool', () => turned(m, [[0.001, T - 0.2], [0.24, T - 0.17], [0.34, T - 0.06], [0.001, T - 0.05]], { n: 44, mat: wax, tag: 'pool' }));
+  m.part('wick', () => m.hose({ pts: [[0, 0.1, 0], [0, 0.9, 0], [0, T - 0.2, 0]], r: 0.022, mat: paint('#2a1c14', 0) }));
+}
+
+export const views = {
+  topics: ['a candle', 'candles', 'candle flame'],
+  whole: { says: 'A candle burns slowly and gives light.' },
+  parts: {
+    says: 'The flame sits on the wick. The wax gets shorter as it burns.',
+    shows: [
+      { name: 'Flame', hue: 'orange', of: ['flame'], tells: 'It is hot and bright.', at: [-0.03, 1.88, 0.05] },
+      { name: 'Wick', hue: 'pink', of: ['wick'], tells: 'It is the string that burns.', at: [0, 1.72, 0.02] },
+      { name: 'Wax', hue: 'blue', of: ['candle'], tells: 'It melts and feeds the flame.', at: [-0.09, 0.52, 0.49] },
+      { name: 'Dish', hue: 'amber', of: ['dish'], tells: 'It catches the drips.', at: [0.67, 0.09, 0.12] },
+    ],
+  },
+  inside: {
+    says: 'The flame melts the wax. The wick soaks it up, and the wax burns.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Flame', hue: 'orange', of: ['flame'], tells: 'It melts the wax below it.', at: [-0.03, 1.88, 0.05] },
+      { name: 'Melted wax', hue: 'cyan', of: ['pool'], tells: 'It climbs up the wick.', at: [0.08, 1.64, 0.01] },
+      { name: 'Wick', hue: 'pink', of: ['wick'], tells: 'It runs right through the candle.', at: [-0.05, 0.2, 0.25] },
+    ],
+  },
+};

@@ -1,5 +1,5 @@
 /** The parts and the inside of the trout. */
-import { fishBones, fishInside } from '../../kit/insides.mjs';
+import { fishBones, fishInside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["trout", "rainbow trout"],

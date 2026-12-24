@@ -1,5 +1,5 @@
 /** The parts and the inside of the crab. */
-import { heart, lump, named, soft } from '../../kit/insides.mjs';
+import { heart, lump, named, soft } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

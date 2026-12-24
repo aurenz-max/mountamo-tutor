@@ -1,5 +1,5 @@
 /** The parts and the inside of the bat. */
-import { backLine, beads, boneIn, bones, chain, depthGain, evenly, heart, middles, named, pouch, ribs, skull, spots } from '../../kit/insides.mjs';
+import { backLine, beads, boneIn, bones, chain, depthGain, evenly, heart, middles, named, pouch, ribs, skull, spots } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
 export const views = {

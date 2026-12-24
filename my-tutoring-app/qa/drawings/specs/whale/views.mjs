@@ -1,5 +1,5 @@
 /** The parts and the inside of the whale. */
-import { backLine, bag, beads, bone, bones, chain, depthGain, evenly, heart, named, outside, ribs, skull, spots } from '../../kit/insides.mjs';
+import { backLine, bag, beads, bone, bones, chain, depthGain, evenly, heart, named, outside, ribs, skull, spots } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 import { sub } from '../../kit/solids.mjs';
 
@@ -8,7 +8,7 @@ export const views = {
   whole: { says: "A whale lives in the sea, but it breathes air." },
   parts: {
     says: "The tail pushes it along. The flippers steer.",
-    shows: outside({ ear: null, nose: null, head: { name: 'Throat', of: ['throat'], tells: 'It stretches to gulp water.' }, feet: { name: 'Flipper', of: ['flipper'], tells: 'It steers.' }, tail: { of: ['fluke'], tells: 'It pushes the whale along.' }, legs: { name: 'Body', of: ['body'], tells: 'It is smooth, to slip through water.' } }),
+    shows: outside({ ear: null, nose: null, head: { name: 'Throat', of: ['throat'], tells: 'It stretches to gulp water.' }, feet: { name: 'Flipper', of: ['flipper'], tells: 'It helps to steer.' }, tail: { of: ['fluke'], tells: 'It pushes the whale along.' }, legs: { name: 'Body', of: ['body'], tells: 'It is smooth, to slip through water.' } }),
   },
   inside: {
     says: "A whale breathes with lungs, through a hole on top of its head. Its flippers have finger bones inside.",

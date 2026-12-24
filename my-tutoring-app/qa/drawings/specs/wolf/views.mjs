@@ -1,5 +1,5 @@
 /** The parts and the inside of the wolf. */
-import { bones, fourLegs, lungs, named, outside } from '../../kit/insides.mjs';
+import { bones, fourLegs, lungs, named, outside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["wolf", "wolves"],

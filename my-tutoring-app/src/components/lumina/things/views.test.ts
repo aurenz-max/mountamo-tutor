@@ -1,9 +1,9 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import index from '../../../../../backend/assets/pictures-drawn/index.json';
 import list from './views.json';
-import { viewedThing, viewedThingIn } from './views';
+import { partLine, viewedThing, viewedThingIn } from './views';
 
 describe('the things with three views', () => {
   it('have every view the library has drawn, made from the drawing as it is now', () => {
@@ -24,6 +24,24 @@ describe('the things with three views', () => {
     }
   });
 
+  it('give every part a shape to touch and one short sentence to hear, for a child who cannot read', () => {
+    for (const [id, thing] of Object.entries(list)) {
+      const touch = JSON.parse(readFileSync(join(process.cwd(), 'public/views', `${id}.json`), 'utf8')) as { views: Record<string, { file: string; labels: { name: string; area?: string }[] }> };
+      for (const [way, v] of Object.entries(thing.views)) {
+        expect(touch.views[way].file, `${id}: run node scripts/drawing-views.mjs`).toBe(v.file);
+        for (const l of touch.views[way].labels) expect(l.area, `${id} ${way}: "${l.name}" cannot be seen, so it cannot be tapped`).toMatch(/^M[-\d. LMZ]+Z$/);
+        for (const l of v.labels as { name: string; tells?: string }[]) {
+          expect(l.name.split(' ').length, l.name).toBeLessThan(4);
+          expect(l.tells, `${id}: "${l.name}" needs \`tells\` in its model.mjs`).toMatch(/^[A-Z].+\.$/);
+          expect(l.tells!.split(' ').length, l.tells).toBeLessThan(11);
+        }
+      }
+    }
+    expect(partLine('excavator', 'Bucket')).toBe('Bucket. It scoops up the dirt.');
+    expect(partLine('excavator', 'Say something else')).toBeNull();
+    expect(partLine('nothing', 'Bucket')).toBeNull();
+  });
+
   it('are found only when a topic is about one of them', () => {
     expect(viewedThingIn('How an excavator digs')).toBe('excavator');
     expect(viewedThingIn('How do Diggers work?')).toBe('excavator');
@@ -34,6 +52,14 @@ describe('the things with three views', () => {
     expect(viewedThingIn('How a power plant makes electricity')).toBeUndefined();
     expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
     expect(viewedThing('constructor')).toBeNull();
+    // Everyday words often mean something else as well.
+    for (const [topic, id] of [
+      ['How a pencil makes a mark', 'pencil'], ['How the Moon changes shape', 'moon'], ['How a lock opens with a key', 'lock'],
+      ['How birds build a nest', 'nest'], ['How spider webs catch flies', 'web'], ['Food webs in a pond', undefined],
+      ['Baking a cake', 'cake'], ['Pizza fractions', undefined], ['Making pizza', 'pizza'],
+      ['What animals can do', undefined], ['How canned food stays good', 'can'], ['Rocks and minerals', 'rock'], ['Reading a book', undefined],
+      ['The water cycle', undefined], ['Ring a bell', 'bell'], ['Sorting letters into sound boxes', undefined], ['A planet with the most moons', undefined], ['How to top a number line', undefined], ['Faces, edges and vertices', 'cube'],
+    ] as const) expect(viewedThingIn(topic), topic).toBe(id);
   });
 
   it('are told apart when one name holds another', () => {
@@ -49,7 +75,7 @@ describe('the things with three views', () => {
     const about: Record<string, string | undefined> = {
       'What can an elephant trunk do?': 'elephant', 'How do bats fly in the dark?': 'bat', 'Life of a honeybee': 'bee', 'How your ears hear sounds': 'ear', 'Why do we have teeth?': 'tooth', 'How trees drink': 'tree', 'Why leaves change color': 'leaf', 'How do birds fly?': 'bird',
       'Inside an egg': 'egg', 'How your hand moves': 'hand', 'How does a cactus store water?': 'cactus', 'What is inside a bone?': 'bone', 'How do fish breathe?': 'fish', 'How a caterpillar eats': 'caterpillar', 'How your feet hold you up': 'foot',
-      'How to hit with a baseball bat': undefined, 'Clock hands and what they tell': undefined, 'Teddy bears through history': undefined, 'How spider webs catch flies': undefined, 'How a computer mouse works': undefined, 'Finding a bug in your code': undefined,
+      'How to hit with a baseball bat': undefined, 'Clock hands and what they tell': undefined, 'Teddy bears through history': undefined, 'How spider webs catch flies': 'web', 'How a computer mouse works': undefined, 'Finding a bug in your code': undefined,
       'Measuring in feet and inches': undefined, 'Area in square feet': undefined, 'Legs of a right triangle': undefined, 'Make a family tree': undefined, 'Why the sun rose late': undefined, 'How gear teeth fit': undefined, 'Seal the envelope': undefined, 'The three little pigs': undefined,
       'How polar bears stay warm': undefined, 'How sea turtles swim': undefined, 'Cats and dogs': undefined, 'How seahorses swim': undefined, 'Lemonade stand math': undefined, 'Spelling bee words': undefined,
     };

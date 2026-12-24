@@ -20,3 +20,19 @@ export function build() {
   m.part('hem', () => tube(m, Array.from({ length: 50 }, (_, i) => { const x = ((i / 49) * 2 - 1) * wide(-1.45); return [x, -1.46, puff(x, -1.45) - 0.03]; }), (u) => 0.11 * (1 + 0.1 * Math.sin(u * 83) * Math.sin(u * 51)), fur, { n: 16, over: o }));
   return m;
 }
+
+export const views = {
+  topics: ['winter coat', 'winter coats', 'a coat', 'coats'],
+  whole: { says: 'A coat keeps you warm outside.' },
+  parts: {
+    says: 'Buttons close the coat. The fluffy collar keeps the wind off your neck.',
+    shows: [
+      { name: 'Collar', hue: 'orange', of: ['collar'], tells: 'It keeps your neck warm.', at: [0.31, 1.07, 0.19] },
+      { name: 'Sleeves', hue: 'cyan', of: [(s) => s.part === 'sleeves' && s.tag !== 'cuff'], tells: 'They keep your arms warm.', at: [-1.01, 0.32, -0.01] },
+      { name: 'Cuffs', hue: 'purple', of: [(s) => s.tag === 'cuff'], tells: 'They stop cold air getting in.', at: [1.1, -0.17, 0.18] },
+      { name: 'Buttons', hue: 'pink', of: ['buttons'], tells: 'They hold the coat closed.', at: [0.09, -0.76, 0.42] },
+      { name: 'Pockets', hue: 'amber', of: ['pockets'], tells: 'They hold your hands and small things.', at: [-0.57, -0.49, 0.24] },
+      { name: 'Front', hue: 'blue', of: ['body'], tells: 'It opens down the middle.', at: [-0.44, -0.95, 0.32] },
+    ],
+  },
+};

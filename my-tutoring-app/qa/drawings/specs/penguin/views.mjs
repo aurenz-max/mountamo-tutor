@@ -1,5 +1,5 @@
 /** The parts and the inside of the penguin. */
-import { birdBones, birdInside, boneIn, chain, middles, named } from '../../kit/insides.mjs';
+import { birdBones, birdInside, boneIn, chain, middles, named } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["penguin"],

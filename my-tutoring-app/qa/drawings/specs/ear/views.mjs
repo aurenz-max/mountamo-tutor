@@ -1,5 +1,5 @@
 /** The parts and the inside of the ear. */
-import { bone, pipe } from '../../kit/insides.mjs';
+import { bone, pipe } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 import { add, unit } from '../../kit/solids.mjs';
 

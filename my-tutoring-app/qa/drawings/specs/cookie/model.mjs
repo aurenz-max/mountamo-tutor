@@ -16,3 +16,15 @@ export function build() {
   m.part('chips', () => { for (let i = 0; i < 17; i++) { const a = i * 2.39996 + 0.3 * rnd(), r = 1.0 * Math.sqrt((i + 0.35) / 17), s = 0.105 + 0.04 * rnd(), x = r * Math.cos(a), z = r * Math.sin(a); oval(m, [x, top(r) + bump(a, r) + 0.02, z], [s * 1.15, s * 0.62, s], chip, { n: 26, rows: 14, over: 'cookie', shape: ([px, py, pz]) => [px + 0.012 * Math.sin(py * 60 + i), py, pz + 0.012 * Math.sin(px * 50)] }); } });
   return m;
 }
+
+export const views = {
+  topics: ['chocolate chip cookie', 'chocolate chip cookies', 'bake cookies', 'baking cookies'],
+  whole: { says: 'A cookie is baked in the oven.' },
+  parts: {
+    says: 'The dough gets crisp in the oven. The chips go soft and then hard again.',
+    shows: [
+      { name: 'Chocolate chips', hue: 'purple', of: ['chips'], tells: 'They melt a little when hot.', at: [-0.14, -0.01, 0.32] },
+      { name: 'Dough', hue: 'amber', of: ['cookie'], tells: 'It spreads out flat and turns brown.', at: [-0.32, -0.33, 0.55] },
+    ],
+  },
+};
