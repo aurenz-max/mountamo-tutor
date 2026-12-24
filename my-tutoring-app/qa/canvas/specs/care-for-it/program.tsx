@@ -100,19 +100,22 @@ function Display({ params, lumina }) {
   const hit = (w, h) => <rect x={-w / 2} y={-h / 2} width={w} height={h} fill="transparent" />;
 
   // Loose things, drawn centred on 0,0.
+  const pic = (name, x, y, size, more) => <Drawn thing={name} x={x} y={y} fontSize={size} textAnchor="middle" dominantBaseline="middle" {...more}>{''}</Drawn>;
+  // A box shape in one colour with light on it: up 'shade' from above, 'cylinder' for a round thing.
+  const lit = (x, y, w, h, c, rx, how, line) => <g><rect x={x} y={y} width={w} height={h} rx={rx || 0} fill={c} /><rect x={x} y={y} width={w} height={h} rx={rx || 0} fill={Art.fill[how || 'shade']} stroke={line || 'none'} strokeWidth="1.5" /></g>;
   const LOOSE_PICS = {
-    crayons: <g>{['#ef4444', '#3b82f6', '#22c55e', '#eab308'].map((c, i) => <g key={c} transform={`rotate(${-30 + i * 22}) translate(${i * 4 - 6}, 0)`}><rect x="-4" y="-18" width="8" height="30" rx="2" fill={c} /><path d="M -4 -18 L 0 -26 L 4 -18 Z" fill={c} /></g>)}</g>,
-    book: <g><rect x="-26" y="-18" width="52" height="36" rx="3" fill="#7c3aed" stroke="#4c1d95" strokeWidth="2" /><line x1="0" y1="-18" x2="0" y2="18" stroke="#4c1d95" strokeWidth="2" /><circle cx="-12" cy="-2" r="7" fill="#fde047" /></g>,
-    can: <g><rect x="-11" y="-18" width="22" height="36" rx="4" fill="#94a3b8" stroke="#475569" strokeWidth="2" /><rect x="-11" y="-6" width="22" height="12" fill="#ef4444" /></g>,
-    bottle: <g transform="rotate(70)"><rect x="-9" y="-12" width="18" height="34" rx="6" fill="rgba(125,211,252,0.6)" stroke="#0284c7" strokeWidth="2" /><rect x="-5" y="-22" width="10" height="11" fill="rgba(125,211,252,0.6)" stroke="#0284c7" strokeWidth="2" /><rect x="-6" y="-26" width="12" height="5" fill="#2563eb" /></g>,
-    paper: <g transform="rotate(-8)"><rect x="-24" y="-16" width="48" height="32" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />{[-8, -2, 4, 10].map(y => <line key={y} x1="-18" y1={y} x2="18" y2={y} stroke="#94a3b8" strokeWidth="2" />)}<rect x="-18" y="-12" width="14" height="6" fill="#64748b" /></g>,
-    peel: <g><path d="M 0 -4 C -6 -24, -26 -6, -22 10 C -12 0, -6 -2, 0 -4 C 6 -2, 12 0, 22 10 C 26 -6, 6 -24, 0 -4 Z" fill="#facc15" stroke="#a16207" strokeWidth="2" /><path d="M 0 -4 L 2 -16" stroke="#713f12" strokeWidth="3" /></g>,
-    wrapper: <g transform="rotate(14)"><path d="M -20 -16 L 20 -16 L 16 16 L -16 16 Z" fill="#f97316" stroke="#9a3412" strokeWidth="2" /><path d="M -20 -16 l 5 -5 l 5 5 l 5 -5 l 5 5 l 5 -5 l 5 5 l 5 -5 l 5 5" fill="none" stroke="#9a3412" strokeWidth="2" /><circle r="7" fill="#fde047" /></g>,
+    crayons: <g>{['#ef4444', '#3b82f6', '#22c55e', '#eab308'].map((c, i) => <g key={c} transform={`rotate(${-30 + i * 22}) translate(${i * 4 - 6}, 0)`}><path d="M -4 -18 L -1.2 -26 H 1.2 L 4 -18 Z" fill={c} />{lit(-4, -18, 8, 30, c, 1.5, 'cylinder')}<path d="M -4 -13 H 4 M -4 7 H 4" stroke="#0f172a" strokeOpacity="0.55" strokeWidth="1.6" /></g>)}</g>,
+    book: <g><path d="M -25 19 H 27 V -15" stroke="#f3ead6" strokeWidth="4" fill="none" />{lit(-26, -18, 52, 36, '#7c3aed', 3, 'shade', '#c9adff')}<rect x="-26" y="-18" width="8" height="36" rx="2" fill="#3b1678" opacity="0.6" /><rect x="-13" y="-13" width="34" height="26" rx="2" fill="#fbf4dc" /><circle cx="-3" cy="-4" r="5.5" fill="#fbbf24" /><circle cx="-3" cy="-4" r="5.5" fill={Art.fill.sheen} /><path d="M -13 9 Q -2 -1 8 6 T 21 3 V 13 H -13 Z" fill="#3f9d57" /></g>,
+    can: <g>{lit(-11, -18, 22, 36, '#a9b6c8', 4, 'cylinder', '#dfe8f4')}{lit(-11, -9, 22, 18, '#dc2f2f', 0, 'cylinder')}<path d="M -11 3 Q 0 -6 11 -2" stroke="#fff" strokeWidth="3" fill="none" /><ellipse cy="-16" rx="10" ry="3" fill="#dfe8f4" /><ellipse cx="1" cy="-16" rx="4" ry="1.4" fill="#1e293b" /></g>,
+    bottle: <g transform="rotate(70)"><rect x="-9" y="-12" width="18" height="34" rx="6" fill="#7dd3fc" fillOpacity="0.45" stroke="#c4ecff" strokeWidth="1.5" /><rect x="-9" y="-12" width="18" height="34" rx="6" fill={Art.fill.glass} /><rect x="-5" y="-22" width="10" height="11" fill="#7dd3fc" fillOpacity="0.45" stroke="#c4ecff" strokeWidth="1.5" />{lit(-9, 0, 18, 11, '#2563eb', 0, 'cylinder')}{lit(-6, -27, 12, 6, '#2563eb', 1.5, 'cylinder')}</g>,
+    paper: <g transform="rotate(-8)"><rect x="-22" y="-13" width="48" height="32" fill="#8d99ab" />{lit(-24, -16, 48, 32, '#e6e3d8', 1)}<path d="M 0 -16 V 16" stroke="#8b8878" strokeOpacity="0.5" strokeWidth="1.5" /><rect x="-20" y="-13" width="40" height="5" fill="#3f4858" />{[-4, 1, 6, 11].map(y => <path key={y} d={`M -20 ${y} H -4 M 4 ${y} H 20`} stroke="#6b7280" strokeWidth="1.8" />)}<rect x="4" y="-5" width="16" height="9" fill="#7f94ad" /></g>,
+    peel: <g>{['M 0 -4 C -6 -24, -26 -6, -22 10 C -12 0, -6 -2, 0 -4 Z', 'M 0 -4 C 6 -24, 26 -6, 22 10 C 12 0, 6 -2, 0 -4 Z'].map(p => <g key={p}><path d={p} fill="#eab91c" stroke="#fff0a0" strokeWidth="1.3" /><path d={p} fill={Art.fill.shade} /></g>)}<path d="M -2 -6 C -8 -2 -9 8 -5 16 C 0 14 6 12 7 8 C 7 2 4 -4 -2 -6 Z" fill="#fbeeb0" /><path d="M -2 -6 C -8 -2 -9 8 -5 16 C 0 14 6 12 7 8 C 7 2 4 -4 -2 -6 Z" fill={Art.fill.shade} stroke="#caa01a" strokeWidth="1.2" /><path d="M -17 -4 q -3 5 -3 9 M 17 -4 q 3 5 3 9" stroke="#8a5d10" strokeWidth="1.8" fill="none" strokeLinecap="round" /><path d="M 0 -6 L 2 -17" stroke="#7a5512" strokeWidth="4" strokeLinecap="round" /></g>,
+    wrapper: <g transform="rotate(14)">{['M -20 -16 l 5 -5 l 5 5 l 5 -5 l 5 5 l 5 -5 l 5 5 l 5 -5 l 5 5 L 16 16 L -16 16 Z'].map(p => <g key={p}><path d={p} fill="#e8641b" /><path d={p} fill={Art.fill.cylinder} stroke="#ffc08a" strokeWidth="1.3" strokeLinejoin="round" /></g>)}<path d="M -14 -10 L -8 14 M 13 -10 L 8 12" stroke="#fff" strokeOpacity="0.4" strokeWidth="2" /><circle r="8" fill="#fcd34d" /><circle r="8" fill={Art.fill.sheen} /></g>,
   };
   const loose = id => {
     if (!has(id)) return null;
     const p = at(id), held = drag && drag.id === id;
-    return <g key={id} {...dragProps(id)} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.12 : 1})`}>{hit(64, 60)}{LOOSE_PICS[id]}</g>;
+    return <g key={id} {...dragProps(id)} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.12 : 1})`}>{hit(64, 60)}{st[id] !== 'home' && <ellipse cx="3" cy="21" rx="28" ry="6" fill="#020617" opacity="0.55" filter={Art.filter.soft} />}{LOOSE_PICS[id]}</g>;
   };
 
   const lidded = (id, x, y, body, lidColor, h) => {
@@ -121,99 +124,94 @@ function Display({ params, lumina }) {
     return <g {...tapProps(id)} transform={`translate(${x}, ${y})`}>
       <rect x="-26" y={-h - 26} width="52" height={h + 40} fill="transparent" />
       {body}
-      {on ? <rect x="-9" y={-h - 12} width="18" height="14" rx="3" fill={lidColor} />
-        : <rect x="12" y="-8" width="20" height="16" rx="3" fill={lidColor} transform="rotate(80 22 0)" />}
+      {on ? lit(-9, -h - 12, 18, 14, lidColor, 3, 'cylinder', '#f1d9e4')
+        : <g transform="rotate(80 22 0)">{lit(12, -8, 20, 16, lidColor, 3, 'cylinder', '#f1d9e4')}</g>}
     </g>;
   };
-  const water = (x, y, len) => <g stroke="#38bdf8" strokeWidth="4" strokeLinecap="round">
-    <line x1={x} y1={y} x2={x} y2={y + len} /><line x1={x - 5} y1={y + 6} x2={x - 6} y2={y + len - 4} opacity="0.6" />
-  </g>;
+  const water = (x, y, len) => <g strokeLinecap="round"><path d={`M ${x} ${y} v ${len}`} stroke="#38bdf8" strokeWidth="6" /><path d={`M ${x - 1} ${y} v ${len}`} stroke="#e0f5ff" strokeWidth="2" /><ellipse cx={x} cy={y + len} rx="10" ry="3" fill="none" stroke="#bfe9ff" strokeWidth="1.8" /></g>;
+  // A bent metal tap: a dark edge, the metal, a line of light.
+  const spout = p => <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={p} stroke="#5b6b82" strokeWidth="10" /><path d={p} stroke="#c6d2e2" strokeWidth="7" /><path d={p} stroke="#fff" strokeWidth="2" transform="translate(-1.2 -1.2)" /></g>;
+  // The light in the room lies outside the lamp's own group, so the lamp is still what a finger taps.
+  const shine = (id, x, y) => (st[id] === 'on' ? <g style={{ pointerEvents: 'none' }}><path d={`M ${x - 22} ${y + 8} L ${x - 130} 420 H ${x + 130} L ${x + 22} ${y + 8} Z`} fill={Art.fill.beam} /><Art.Glow x={x} y={y + 14} r={86} color="#fde68a" pulse={false} /></g> : null);
   const bulb = (id, x, y) => {
     if (!has(id)) return null;
-    const on = st[id] === 'on';
+    const on = st[id] === 'on', shade = `M ${x - 24} ${y + 8} Q ${x - 14} ${y - 14} ${x} ${y - 14} Q ${x + 14} ${y - 14} ${x + 24} ${y + 8} Z`;
     return <g {...tapProps(id)}>
       <rect x={x - 30} y={y - 30} width="60" height="70" fill="transparent" />
-      <line x1={x} y1={y - 30} x2={x} y2={y - 8} stroke="#64748b" strokeWidth="3" />
-      <path d={`M ${x - 22} ${y + 6} Q ${x} ${y - 22} ${x + 22} ${y + 6} Z`} fill="#475569" />
-      <circle cx={x} cy={y + 12} r="10" fill={on ? '#fde047' : '#334155'} stroke="#1e293b" strokeWidth="1.5" />
-      {on && <circle cx={x} cy={y + 12} r="24" fill="#fde047" opacity="0.25" />}
+      <path d={`M ${x} ${y - 40} V ${y - 12}`} stroke="#8493aa" strokeWidth="3" /><circle cx={x} cy={y + 12} r="10" fill={on ? '#fff3b0' : '#3a465a'} stroke={on ? '#fff' : '#64748b'} strokeWidth="1.5" />
+      <path d={shade} fill="#b4543a" /><path d={shade} fill={Art.fill.cylinder} stroke="#f0a58f" strokeWidth="1.5" />
     </g>;
   };
   const roomShade = (id, x, w) => (has(id) && st[id] === 'off' ? <rect x={x} y="0" width={w} height={H} fill="#020617" opacity="0.45" pointerEvents="none" /> : null);
 
-  const classroom = () => <g>
-    <rect width={W} height="300" fill="#1c2940" /><rect y="300" width={W} height={H - 300} fill="#3b1d0c" />
-    <rect x="150" y="30" width="150" height="100" rx="4" fill="#123a6e" stroke="#e2e8f0" strokeWidth="5" /><line x1="225" y1="30" x2="225" y2="130" stroke="#e2e8f0" strokeWidth="4" />
+  const classroom = () => <Art.Scene w={W} h={H} place="room" ground={300} window={{ x: 158, y: 36, w: 134, h: 90 }} life={false}>
     {/* sink */}
-    <rect x="20" y="200" width="110" height="18" rx="4" fill="#cbd5e1" /><rect x="34" y="218" width="82" height="82" fill="#64748b" />
+    <ellipse cx="80" cy="302" rx="66" ry="8" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{lit(34, 216, 82, 84, '#4f6c8c')}{[40, 77].map(x => <g key={x}><rect x={x} y="228" width="33" height="64" rx="3" fill="none" stroke="#b7cbe2" strokeOpacity="0.6" strokeWidth="1.8" /><circle cx={x === 40 ? 68 : 82} cy="258" r="2.6" fill="#dbe7f5" /></g>)}{lit(20, 200, 110, 18, '#cbd5e1', 5, 'shade', '#fff')}<ellipse cx="88" cy="204" rx="28" ry="4" fill="#5b6b82" />
     {has('sink') && <g {...tapProps('sink')}>
       <rect x="40" y="140" width="70" height="80" fill="transparent" />
-      <path d="M 62 200 L 62 166 L 92 166 L 92 176" fill="none" stroke="#e2e8f0" strokeWidth="8" strokeLinecap="round" />
-      <rect x="52" y="152" width="20" height="8" rx="3" fill={st.sink === 'on' ? '#38bdf8' : '#94a3b8'} />
-      {st.sink === 'on' && water(92, 182, 18)}
+      {spout('M 62 200 L 62 166 L 92 166 L 92 176')}
+      {lit(52, 150, 20, 10, st.sink === 'on' ? '#38bdf8' : '#94a3b8', 4, 'shade', '#eaf3fd')}
+      {st.sink === 'on' && water(92, 184, 18)}
     </g>}
     {/* table */}
-    <rect x="170" y="258" width="350" height="16" rx="3" fill="#a16207" /><rect x="186" y="274" width="12" height="90" fill="#854d0e" /><rect x="492" y="274" width="12" height="90" fill="#854d0e" />
-    {lidded('marker', 220, 252, <rect x="-7" y="-36" width="14" height="38" rx="3" fill="#ef4444" stroke="#7f1d1d" strokeWidth="1.5" />, '#7f1d1d', 36)}
-    {lidded('glue', 290, 252, <rect x="-11" y="-38" width="22" height="40" rx="4" fill="#a855f7" stroke="#581c87" strokeWidth="1.5" />, '#581c87', 38)}
-    {lidded('paint', 360, 252, <g><rect x="-20" y="-28" width="40" height="30" rx="5" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" /><rect x="-20" y="-16" width="40" height="10" fill="#22c55e" /></g>, '#475569', 28)}
-    <g id="crayon-box"><rect x="430" y="228" width="70" height="30" rx="3" fill="#facc15" stroke="#a16207" strokeWidth="2" /><path d="M 438 236 l 54 0" stroke="#a16207" strokeWidth="2" /></g>
+    <ellipse cx="345" cy="366" rx="180" ry="9" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{[186, 492].map(x => <g key={x}>{lit(x, 274, 13, 92, '#8f5526', 2, 'cylinder')}</g>)}{lit(196, 274, 300, 12, '#6e3f1a')}{lit(170, 256, 350, 19, '#b0702f', 5, 'shade', '#e3b178')}<path d="M 186 263 Q 280 259 360 264 T 506 262" stroke="#6e3f1a" strokeOpacity="0.55" strokeWidth="1.6" fill="none" />
+    {lidded('marker', 220, 252, <g>{lit(-7, -36, 14, 38, '#dc2f2f', 3, 'cylinder', '#ff9c9c')}{st.marker !== 'on' && <path d="M -4 -36 L -2 -44 H 2 L 4 -36 Z" fill="#5c0f0f" />}<rect x="-7" y="-24" width="14" height="12" fill="#fff" opacity="0.8" /></g>, '#8f1d1d', 36)}
+    {lidded('glue', 290, 252, <g>{st.glue !== 'on' && lit(-8, -46, 16, 12, '#f3f0ff', 4, 'cylinder')}{lit(-11, -38, 22, 40, '#a34ff0', 4, 'cylinder', '#dcb6ff')}<rect x="-11" y="-26" width="22" height="14" fill="#fbf4dc" /><path d="M -6 -19 H 6" stroke="#6b21a8" strokeWidth="3" strokeLinecap="round" /></g>, '#5b1d8f', 38)}
+    {lidded('paint', 360, 252, <g>{lit(-20, -28, 40, 30, '#dfe7f1', 5, 'cylinder', '#fff')}{lit(-20, -17, 40, 11, '#22a852', 0, 'cylinder')}{st.paint !== 'on' && <g><ellipse cy="-27" rx="18" ry="4" fill="#8493aa" /><ellipse cy="-26" rx="15" ry="2.8" fill="#22a852" /></g>}</g>, '#556276', 28)}
+    <g id="crayon-box">{lit(430, 228, 70, 30, '#eab91c', 3, 'shade', '#fff0a0')}<path d="M 432 232 H 498" stroke="#7a5512" strokeOpacity="0.6" strokeWidth="4" />{['#ef4444', '#3b82f6', '#22c55e', '#a855f7'].map((q, i) => <path key={q} d={`M ${444 + i * 13} 252 v -9 l 2.5 -4 l 2.5 4 v 9 Z`} fill={q} />)}</g>
     {/* shelf */}
-    <rect x="550" y="120" width="112" height="180" fill="#92400e" stroke="#78350f" strokeWidth="3" />
-    <rect id="shelf" x="556" y="150" width="100" height="52" fill="#451a03" /><rect x="556" y="226" width="100" height="62" fill="#451a03" />
-    {[0, 1, 2, 3].map(i => <rect key={i} x={566 + i * 22} y="236" width="16" height="50" fill={['#0ea5e9', '#f43f5e', '#22c55e', '#f59e0b'][i]} />)}
-  </g>;
+    <ellipse cx="612" cy="302" rx="66" ry="8" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{lit(550, 120, 112, 180, '#8a4f22', 3, 'cylinder', '#d99f66')}
+    <rect id="shelf" x="556" y="150" width="100" height="52" fill="#2f170a" /><rect x="556" y="226" width="100" height="62" fill="#2f170a" />{[150, 226].map(y => <rect key={y} x="556" y={y} width="100" height="10" fill="#020617" opacity="0.5" />)}{[202, 288].map(y => <g key={y}>{lit(552, y, 108, 8, '#b0702f', 1)}</g>)}
+    {[0, 1, 2, 3].map(i => <g key={i}>{lit(566 + i * 22, 236 + (i % 2) * 5, 17, 52 - (i % 2) * 5, ['#1d8fc7', '#d93656', '#22a04f', '#e08e14'][i], 2, 'cylinder')}<path d={`M ${568 + i * 22} 250 h 13 M ${568 + i * 22} 276 h 13`} stroke="#fbf4dc" strokeOpacity="0.8" strokeWidth="2" /></g>)}
+  </Art.Scene>;
 
-  const park = () => <g>
-    <rect width={W} height="210" fill="#0f2f5c" /><rect y="210" width={W} height={H - 210} fill="#1d4a22" />
-    <rect y="270" width={W} height="40" fill="#d6d3d1" opacity="0.7" />
-    <rect x="70" y="80" width="22" height="140" fill="#78350f" /><circle cx="81" cy="80" r="56" fill="#15803d" />
-    <rect x="200" y="226" width="130" height="10" fill="#a16207" /><rect x="210" y="236" width="8" height="26" fill="#78350f" /><rect x="312" y="236" width="8" height="26" fill="#78350f" />
+  const park = () => <Art.Scene w={W} h={H} place="meadow" ground={210} sun={{ x: 600, y: 66 }} clouds={2} decor={false} life={false}>
+    <path d={`M 0 272 Q 340 262 ${W} 272 V 310 Q 340 304 0 312 Z`} fill="#8f8876" /><path d={`M 0 272 Q 340 262 ${W} 272 V 310 Q 340 304 0 312 Z`} fill={Art.fill.shade} />{Array.from({ length: 26 }, (_, i) => <ellipse key={i} cx={(i * 113) % 670 + 6} cy={278 + ((i * 7) % 24)} rx="4" ry="1.8" fill={i % 2 ? '#c9c2ae' : '#5f5a4c'} opacity="0.7" />)}
+    <Art.Tree x={82} y={236} s={0.98} /><Art.Bush x={560} y={248} s={0.8} />
+    {/* the bench */}<ellipse cx="266" cy="263" rx="74" ry="6" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{[210, 312].map(x => <g key={x}>{lit(x, 206, 8, 57, '#46546b', 2, 'cylinder')}</g>)}{[200, 214, 228].map(y => <g key={y}>{lit(198, y, 134, 10, '#a8682f', 3, 'shade', '#dba972')}</g>)}{lit(194, 238, 142, 9, '#b8743a', 3, 'shade', '#e3b178')}
     {has('fountain') && <g {...tapProps('fountain')}>
       <rect x="380" y="150" width="90" height="120" fill="transparent" />
-      <rect x="414" y="200" width="22" height="70" fill="#94a3b8" /><rect x="400" y="190" width="50" height="14" rx="5" fill="#cbd5e1" />
-      <rect x="440" y="214" width="14" height="10" rx="3" fill={st.fountain === 'on' ? '#38bdf8' : '#64748b'} />
-      {st.fountain === 'on' && <path d="M 420 190 Q 432 150 448 186" fill="none" stroke="#38bdf8" strokeWidth="4" />}
+      <ellipse cx="427" cy="270" rx="34" ry="6" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{lit(408, 262, 34, 9, '#7c8ba3', 2)}{lit(414, 200, 22, 64, '#8d9db5', 0, 'cylinder')}<path d="M 396 190 H 454 Q 452 206 434 207 H 416 Q 398 206 396 190 Z" fill="#a9b8cc" /><path d="M 396 190 H 454 Q 452 206 434 207 H 416 Q 398 206 396 190 Z" fill={Art.fill.cylinder} /><ellipse cx="425" cy="190" rx="29" ry="5" fill="#4a5870" stroke="#e6eef9" strokeWidth="2" />{lit(414, 178, 8, 12, '#c6d2e2', 2, 'cylinder')}
+      {lit(438, 213, 17, 11, st.fountain === 'on' ? '#38bdf8' : '#64748b', 4, 'shade', '#dbe7f5')}
+      {st.fountain === 'on' && <g fill="none" strokeLinecap="round"><path d="M 419 178 Q 432 146 446 188" stroke="#38bdf8" strokeWidth="6" /><path d="M 419 177 Q 432 145 446 187" stroke="#e0f5ff" strokeWidth="2" /><ellipse cx="444" cy="190" rx="8" ry="2.4" stroke="#bfe9ff" strokeWidth="1.6" /></g>}
     </g>}
-    <g id="recycle"><rect x="470" y="380" width="80" height="100" rx="6" fill="#2563eb" stroke="#1e3a8a" strokeWidth="3" /><rect x="464" y="372" width="92" height="12" rx="3" fill="#1d4ed8" />
-      <g fill="none" stroke="#e0f2fe" strokeWidth="4" strokeLinecap="round"><path d="M 498 446 L 510 424 L 522 446 Z" /><path d="M 506 452 l 10 0" /></g></g>
-    <g id="trash"><rect x="572" y="380" width="80" height="100" rx="6" fill="#475569" stroke="#1e293b" strokeWidth="3" /><rect x="566" y="372" width="92" height="12" rx="3" fill="#334155" />
-      <path d="M 596 420 l 32 0 l -4 34 l -24 0 Z" fill="#1e293b" /></g>
-  </g>;
+    {[['recycle', 470, '#1f5ad1', '#1a49ad', '#a9c5ff'], ['trash', 572, '#56657c', '#435168', '#c0cde0']].map(([id, x, q, lid, line]) => <g key={id} id={id}>
+      <ellipse cx={x + 44} cy="484" rx="52" ry="8" fill="#020617" opacity="0.6" filter={Art.filter.soft} />{[14, 66].map(dx => <circle key={dx} cx={x + dx} cy="479" r="7" fill="#1b2434" stroke="#7c8ba3" strokeWidth="2" />)}
+      <path d={`M ${x} 382 H ${x + 80} L ${x + 74} 478 H ${x + 6} Z`} fill={q} /><path d={`M ${x} 382 H ${x + 80} L ${x + 74} 478 H ${x + 6} Z`} fill={Art.fill.cylinder} stroke={line} strokeWidth="1.5" strokeLinejoin="round" />{lit(x - 6, 372, 92, 13, lid, 5, 'shade', line)}
+      {id === 'recycle' ? <g fill="none" stroke="#eaf3ff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"><path d="M 501 438 L 508 425 Q 510 422 512 425 L 516 432 M 522 439 L 526 446 Q 527 450 523 450 H 514 M 506 450 H 497 Q 493 450 495 446 L 497 443" /><path d="M 511 432 L 517 433 L 518 427 M 518 446 L 513 450 L 518 454 M 493 442 L 498 440 L 500 446" strokeWidth="3" /></g>
+        : <g><path d="M 598 424 l 28 0 l -4 32 l -20 0 Z M 595 416 H 629 V 420 H 595 Z M 607 411 h 10 v 4 h -10 Z" fill="#eaf0f8" />{[606, 612, 618].map(q2 => <path key={q2} d={`M ${q2} 430 V 450`} stroke="#435168" strokeWidth="2.5" />)}</g>}
+    </g>)}
+  </Art.Scene>;
 
-  const home = () => <g>
-    <rect width="340" height={H} fill="#4a3410" /><rect x="340" width="340" height={H} fill="#4a3410" />
-    <rect y="420" width={W} height="100" fill="#2f2a27" /><rect x="336" width="8" height={H} fill="#57534e" />
+  const home = () => <Art.Scene w={W} h={H} place="room" ground={420} window={false} life={false}>
+    <rect width="338" height="420" rx="14" fill="#1f6f6a" opacity="0.32" /><rect x="342" width="338" height="420" rx="14" fill="#a8622a" opacity="0.32" />{lit(334, 0, 12, 420, '#7c6a58', 0, 'cylinder')}
     {/* kitchen */}
-    <rect x="20" y="300" width="200" height="120" fill="#33445c" /><rect x="20" y="292" width="200" height="12" fill="#cbd5e1" /><rect x="70" y="296" width="70" height="10" rx="3" fill="#64748b" />
+    <ellipse cx="122" cy="422" rx="112" ry="8" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{lit(20, 302, 200, 118, '#3f6485')}{[28, 92, 156].map((x, i) => <g key={x}><rect x={x} y="314" width="56" height="96" rx="4" fill="none" stroke="#b7cbe2" strokeOpacity="0.55" strokeWidth="2" /><path d={`M ${x + (i === 2 ? 9 : 47)} 344 v 18`} stroke="#dbe7f5" strokeWidth="3.5" strokeLinecap="round" /></g>)}{lit(16, 290, 208, 14, '#cbd5e1', 4, 'shade', '#fff')}<ellipse cx="112" cy="295" rx="38" ry="4.5" fill="#4a5870" />{pic('potted-plant', 42, 263, 50)}{pic('teapot', 184, 274, 42)}
     {has('tap') && <g {...tapProps('tap')}>
       <rect x="70" y="220" width="70" height="80" fill="transparent" />
-      <path d="M 94 296 L 94 258 L 124 258 L 124 270" fill="none" stroke="#e2e8f0" strokeWidth="8" strokeLinecap="round" />
-      <rect x="84" y="244" width="20" height="8" rx="3" fill={st.tap === 'on' ? '#38bdf8' : '#64748b'} />
-      {st.tap === 'on' && water(124, 276, 20)}
+      {spout('M 94 293 L 94 258 L 124 258 L 124 268')}
+      {lit(84, 242, 20, 10, st.tap === 'on' ? '#38bdf8' : '#64748b', 4, 'shade', '#eaf3fd')}
+      {st.tap === 'on' && water(124, 276, 18)}
     </g>}
     {has('fridge') && <g {...tapProps('fridge')}>
-      <rect x="238" y="170" width="92" height="250" rx="6" fill="#f8fafc" stroke="#94a3b8" strokeWidth="3" />
+      <ellipse cx="290" cy="422" rx="54" ry="7" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{lit(238, 170, 92, 250, '#dbe4ef', 8, 'cylinder', '#fff')}
       {st.fridge === 'on'
-        ? <g><rect x="244" y="178" width="80" height="234" fill="#e0f2fe" /><rect x="250" y="250" width="22" height="30" fill="#ef4444" /><rect x="282" y="256" width="30" height="24" fill="#facc15" /><path d="M 238 172 L 200 190 L 200 410 L 238 418 Z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="3" /></g>
-        : <g><line x1="238" y1="260" x2="330" y2="260" stroke="#94a3b8" strokeWidth="3" /><rect x="244" y="200" width="6" height="40" rx="3" fill="#64748b" /></g>}
+        ? <g><rect x="244" y="178" width="80" height="234" rx="4" fill="#e8f6ff" /><Art.Glow x={284} y={200} r={60} color="#fff7d6" pulse={false} />{[236, 296, 356].map(y => <rect key={y} x="244" y={y} width="80" height="4" fill="#9fb8cf" />)}{pic('milk', 264, 214, 38)}{pic('apple', 300, 220, 28)}{pic('cheese', 266, 279, 34)}{pic('egg', 304, 281, 26)}{pic('lettuce', 284, 336, 40)}<path d="M 238 172 L 200 190 L 200 410 L 238 418 Z" fill="#c6d2e2" /><path d="M 238 172 L 200 190 L 200 410 L 238 418 Z" fill={Art.fill.cylinder} stroke="#fff" strokeWidth="1.5" /></g>
+        : <g><path d="M 238 260 H 330" stroke="#5b6b82" strokeWidth="4" /><path d="M 240 263 H 328" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.5" />{lit(245, 200, 7, 44, '#8493aa', 3, 'cylinder')}{lit(245, 276, 7, 54, '#8493aa', 3, 'cylinder')}<circle cx="300" cy="208" r="7" fill="#e0566f" /><circle cx="300" cy="208" r="7" fill={Art.fill.sheen} /></g>}
     </g>}
-    {bulb('light-kitchen', 150, 40)}
+    {shine('light-kitchen', 150, 40)}{bulb('light-kitchen', 150, 40)}
     {/* living room */}
-    <rect x="420" y="330" width="220" height="70" rx="12" fill="#7c3aed" /><rect x="410" y="300" width="240" height="40" rx="12" fill="#6d28d9" />
-    {people.includes('living') && <g>
-      <circle cx="530" cy="270" r="22" fill="#fcd34d" /><path d="M 508 262 Q 530 236 552 262" fill="#e5e7eb" />
-      <rect x="506" y="292" width="48" height="50" rx="10" fill="#0d9488" /><rect x="508" y="300" width="44" height="28" rx="2" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.5" />
-    </g>}
-    {people.includes('kitchen') && <g><circle cx="190" cy="330" r="18" fill="#fcd34d" /><rect x="174" y="348" width="32" height="60" rx="8" fill="#e11d48" /></g>}
+    <ellipse cx="530" cy="422" rx="126" ry="9" fill="#020617" opacity="0.5" filter={Art.filter.soft} />{[430, 616].map(x => <g key={x}>{lit(x, 400, 14, 18, '#7a4a22', 2, 'cylinder')}</g>)}{lit(424, 288, 212, 70, '#6431c4', 18, 'shade', '#b797f5')}{people.includes('living') && pic('grandmother', 530, 284, 84)}{lit(432, 334, 98, 34, '#7c46e0', 10, 'shade', '#c4a8fa')}{lit(530, 334, 98, 34, '#7c46e0', 10, 'shade', '#c4a8fa')}{lit(424, 362, 212, 42, '#6431c4', 10, 'shade')}{[408, 618].map(x => <g key={x}>{lit(x, 316, 34, 90, '#6f3ad1', 15, 'cylinder', '#b797f5')}</g>)}
+    {people.includes('living') && <g><path d="M 486 334 Q 530 314 574 334 L 582 372 Q 530 384 478 372 Z" fill="#17857a" /><path d="M 486 334 Q 530 314 574 334 L 582 372 Q 530 384 478 372 Z" fill={Art.fill.shade} stroke="#7fdccf" strokeWidth="1.5" />{[340, 352, 364].map(y => <path key={y} d={`M ${484 - (y - 340) * 0.2} ${y} Q 530 ${y + 11} ${576 + (y - 340) * 0.2} ${y}`} stroke="#bdf0e7" strokeOpacity="0.55" strokeWidth="2" fill="none" />)}{pic('open-book', 530, 326, 62)}</g>}
+    {people.includes('kitchen') && pic('grandfather', 190, 330, 80)}
+    {st.tv === 'on' && <Art.Glow x={535} y={151} r={104} color="#7dd3fc" pulse={false} />}
     {has('tv') && <g {...tapProps('tv')}>
-      <rect x="470" y="110" width="130" height="82" rx="6" fill="#0f172a" stroke="#475569" strokeWidth="4" />
-      {st.tv === 'on' && <g><rect x="478" y="118" width="114" height="66" fill="#38bdf8" /><circle cx="510" cy="146" r="12" fill="#fde047" /><path d="M 478 184 L 520 156 L 550 174 L 592 150 L 592 184 Z" fill="#16a34a" /></g>}
-      <rect x="526" y="192" width="18" height="16" fill="#475569" />
+      {lit(526, 190, 18, 16, '#56657c', 0, 'cylinder')}{lit(504, 204, 62, 7, '#56657c', 3, 'shade')}{lit(470, 110, 130, 82, '#1b2434', 7, 'shade', '#8d9db8')}<rect x="478" y="118" width="114" height="66" rx="2" fill="#0a101d" />
+      {st.tv === 'on' ? <g><rect x="478" y="118" width="114" height="66" fill="#4cb4ea" /><rect x="478" y="118" width="114" height="66" fill={Art.fill.shade} opacity="0.6" /><circle cx="506" cy="138" r="10" fill="#fcd34d" /><circle cx="506" cy="138" r="10" fill={Art.fill.sheen} /><path d="M 478 184 V 170 Q 506 150 534 164 T 592 156 V 184 Z" fill="#2f9550" /><path d="M 478 184 V 170 Q 506 150 534 164 T 592 156 V 184 Z" fill={Art.fill.shade} />{pic('dog', 556, 158, 34)}</g> : <path d="M 484 178 L 530 122 H 552 L 500 180 Z" fill="#fff" opacity="0.06" />}
     </g>}
-    {bulb('light-living', 530, 40)}
-    {roomShade('light-kitchen', 0, 336)}{roomShade('light-living', 344, 336)}
-  </g>;
+    {shine('light-living', 530, 40)}{bulb('light-living', 530, 40)}
+    {roomShade('light-kitchen', 0, 340)}{roomShade('light-living', 340, 340)}
+  </Art.Scene>;
 
   const canDrag = things.some(t => KINDS[t.id].put);
   const title = { classroom: 'Our Classroom', park: 'Our Park', home: 'Our House' }[place];
