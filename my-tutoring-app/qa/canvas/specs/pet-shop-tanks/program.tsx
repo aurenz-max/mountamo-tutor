@@ -117,7 +117,7 @@ function Display({ params, lumina }) {
           return <g key={'f' + i} id={'fish-' + i} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
             <circle r={big ? 27 : 22} fill="transparent" />
             {away && <circle r={big ? 25 : 19} fill="none" stroke={TANK[fish[i].home].rim} strokeWidth="3" style={{ pointerEvents: 'none' }} />}
-            <text textAnchor="middle" dominantBaseline="central" fontSize={big ? 46 : 30} style={{ pointerEvents: 'none' }}>🐟</text>
+            <Drawn textAnchor="middle" dominantBaseline="central" fontSize={big ? 46 : 30} style={{ pointerEvents: 'none' }}>🐟</Drawn>
           </g>;
         })}
       </svg>

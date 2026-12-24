@@ -1,0 +1,28 @@
+{
+ "id": "fish",
+ "words": [
+  "fish",
+  "goldfish"
+ ],
+ "emoji": [
+  "🐟",
+  "🐠"
+ ],
+ "subject": "a round orange goldfish with a big eye, swimming",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has fins and breathes under the water",
+  "stand_in": "🐟"
+ },
+ "about": "A goldfish with a deep round body, a pale belly and a wide tail. It reads as one fish at a small size, so it is the fish to count.",
+ "kind": "animal",
+ "shows": [
+  "fins and gills",
+  "pets",
+  "swimming",
+  "how animals move",
+  "counting",
+  "letter F"
+ ],
+ "moves": "It swims: its body sways a little and its wide tail follows."
+}

@@ -13,11 +13,13 @@ import {
   LuminaActionButton,
   LuminaButton,
   LuminaFeedbackCard,
+  LuminaDrawnSvg,
   answerStateClass,
   dropZoneStateClass,
   motion,
   type DropZoneState,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -1011,6 +1013,9 @@ const ComparisonBuilderSurface = ({ data, className, runtimePlanItemId }: Compar
     const right = currentChallenge.rightGroup ?? { count: 5, objectType: 'stars' };
     const leftEmoji = OBJECT_EMOJI[left.objectType] || '⭐';
     const rightEmoji = OBJECT_EMOJI[right.objectType] || '⭐';
+    const drawn = drawnSet([leftEmoji, rightEmoji]);
+    // As large as they can be with a gap between neighbours in the grid, and one size on both sides.
+    const grow = drawn ? Math.min(1.2, 31 / (24 * Math.max(...Array.from(drawn.values(), t => t.w)))) : 1;
 
     // K (pre-reader) uses tap=choose directly on the group pictures — the two
     // groups and a middle "=" ARE the answer surface, no text buttons, no Check.
@@ -1162,14 +1167,7 @@ const ComparisonBuilderSurface = ({ data, className, runtimePlanItemId }: Compar
                       strokeDasharray="4 2"
                     />
                   )}
-                  <text
-                    x={pos.x} y={pos.y}
-                    textAnchor="middle" dominantBaseline="central"
-                    fontSize={24}
-                    className="select-none pointer-events-none"
-                  >
-                    {leftEmoji}
-                  </text>
+                  <LuminaDrawnSvg set={drawn} emoji={leftEmoji} x={pos.x} y={pos.y} size={24} grow={grow} lift />
                 </g>
               );
             })}
@@ -1203,14 +1201,7 @@ const ComparisonBuilderSurface = ({ data, className, runtimePlanItemId }: Compar
                       strokeDasharray="4 2"
                     />
                   )}
-                  <text
-                    x={pos.x} y={pos.y}
-                    textAnchor="middle" dominantBaseline="central"
-                    fontSize={24}
-                    className="select-none pointer-events-none"
-                  >
-                    {rightEmoji}
-                  </text>
+                  <LuminaDrawnSvg set={drawn} emoji={rightEmoji} x={pos.x} y={pos.y} size={24} grow={grow} lift />
                 </g>
               );
             })}
