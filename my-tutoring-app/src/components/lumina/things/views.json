@@ -3109,9 +3109,7 @@
  },
  "desktop-computer": {
   "words": [
-   "desktop computer",
-   "computer keyboard",
-   "computer mouse"
+   "desktop computer"
   ],
   "width": 942,
   "height": 873,
@@ -7695,8 +7693,7 @@
    "smartphone",
    "cell phone",
    "mobile phone",
-   "phone",
-   "telephone"
+   "phone"
   ],
   "width": 543,
   "height": 939,
@@ -8220,8 +8217,7 @@
  "race-car": {
   "words": [
    "race car",
-   "racing car",
-   "formula one car"
+   "racing car"
   ],
   "width": 1152,
   "height": 533,
@@ -9855,8 +9851,7 @@
    "semi truck",
    "big rig",
    "tractor trailer",
-   "lorry",
-   "truck"
+   "lorry"
   ],
   "width": 1166,
   "height": 561,

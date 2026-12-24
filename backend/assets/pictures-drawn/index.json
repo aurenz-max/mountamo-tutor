@@ -8642,9 +8642,7 @@
     "inside": "A chip does all the thinking. Wires carry messages to and from it."
    },
    "topics": [
-    "desktop computer",
-    "computer keyboard",
-    "computer mouse"
+    "desktop computer"
    ],
    "lesson": {
     "category": "school things",
@@ -22203,8 +22201,7 @@
     "smartphone",
     "cell phone",
     "mobile phone",
-    "phone",
-    "telephone"
+    "phone"
    ],
    "lesson": {
     "category": "home",
@@ -23905,6 +23902,10 @@
     "parts": "The wings push the car down onto the track. The wide wheels help it grip.",
     "inside": "The engine sits behind the driver. It turns the back wheels to push the car along."
    },
+   "topics": [
+    "race car",
+    "racing car"
+   ],
    "lesson": {
     "category": "things that go",
     "clue": "it goes very fast round a track",
@@ -27284,6 +27285,12 @@
     "parts": "The driver sits in the cab. The trailer behind can be unhooked and left at a store.",
     "inside": "A big engine turns the wheels behind the cab. They pull the whole trailer along."
    },
+   "topics": [
+    "semi truck",
+    "big rig",
+    "tractor trailer",
+    "lorry"
+   ],
    "lesson": {
     "category": "things that go",
     "clue": "it pulls a long trailer on the highway",
