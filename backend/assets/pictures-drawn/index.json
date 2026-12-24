@@ -3874,7 +3874,8 @@
     "drawing": {
      "file": "86236e08521c3355.svg",
      "width": 1020,
-     "height": 744
+     "height": 744,
+     "frame": "-492.3 -382.3 1020 744"
     },
     "moving": {
      "file": "173edea42e8de4e0.svg",
@@ -4126,6 +4127,11 @@
     "🚒"
    ],
    "subject": "a red fire engine with a long ladder raised and red and blue lamps, seen from its front left",
+   "says": {
+    "whole": "A fire truck carries water, hoses and a very long ladder.",
+    "parts": "The turntable spins. The ladder rises and reaches out.",
+    "inside": "The engine turns the pump. The pump pushes water from the tank through the pipes, right to the top of the ladder."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "firefighters ride it and climb its long ladder",
@@ -4157,19 +4163,116 @@
     "drawing": {
      "file": "ae1b9e032dc0d830.svg",
      "width": 707,
-     "height": 878
+     "height": 878,
+     "frame": "-378.5 -609.6 707 884"
     },
     "moving": {
      "file": "d49b62af976b2af0.svg",
      "width": 707,
      "height": 891
+    },
+    "parts": {
+     "file": "64a3989d71f4014f.svg",
+     "width": 707,
+     "height": 884,
+     "labels": [
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 35.5,
+       "y": 86.9,
+       "put": {
+        "x": 24,
+        "y": 104
+       }
+      },
+      {
+       "name": "Lockers",
+       "color": "#c084fc",
+       "x": 72.6,
+       "y": 78.2,
+       "put": {
+        "x": 104,
+        "y": 90
+       }
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 83.7,
+       "y": 87.2,
+       "put": {
+        "x": 70,
+        "y": 104
+       }
+      },
+      {
+       "name": "Turntable",
+       "color": "#f472b6",
+       "x": 85.3,
+       "y": 67.5
+      },
+      {
+       "name": "Ladder",
+       "color": "#fb923c",
+       "x": 55.6,
+       "y": 39.6
+      },
+      {
+       "name": "Lamps",
+       "color": "#fbbf24",
+       "x": 19.6,
+       "y": 71.6
+      }
+     ]
+    },
+    "inside": {
+     "file": "6f1b972833c3e361.svg",
+     "width": 707,
+     "height": 884,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 27.4,
+       "y": 85.7
+      },
+      {
+       "name": "Pump",
+       "color": "#c084fc",
+       "x": 47.3,
+       "y": 84.4
+      },
+      {
+       "name": "Water tank",
+       "color": "#60a5fa",
+       "x": 71.3,
+       "y": 77.7,
+       "put": {
+        "x": 92,
+        "y": 102
+       }
+      },
+      {
+       "name": "Water pipe",
+       "color": "#22d3ee",
+       "x": 56.5,
+       "y": 47.8
+      },
+      {
+       "name": "Nozzle",
+       "color": "#fb923c",
+       "x": 5.5,
+       "y": 3.8
+      }
+     ]
     }
    },
+   "named": "Aerial ladder truck",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fire-truck"
-   },
-   "named": "Aerial ladder truck"
+   }
   },
   {
    "id": "flag-drawing",
@@ -4229,6 +4332,14 @@
     "🔦"
    ],
    "subject": "a yellow flashlight, switched on",
+   "says": {
+    "whole": "A flashlight makes light you can carry in your hand.",
+    "parts": "Hold the grip. Push the switch. Light comes out through the lens.",
+    "inside": "The batteries push electricity round a loop. The switch joins the loop, and the bulb shines."
+   },
+   "topics": [
+    "flashlight"
+   ],
    "lesson": {
     "category": "things",
     "clue": "you hold it to see in the dark",
@@ -4254,14 +4365,103 @@
     "drawing": {
      "file": "97c471730de62b49.svg",
      "width": 765,
-     "height": 391
+     "height": 391,
+     "frame": "-428.5 -166.2 765 391"
+    },
+    "parts": {
+     "file": "46e52e21f8f634c7.svg",
+     "width": 765,
+     "height": 391,
+     "labels": [
+      {
+       "name": "Lens",
+       "color": "#fbbf24",
+       "x": 12.5,
+       "y": 55.8
+      },
+      {
+       "name": "Head",
+       "color": "#60a5fa",
+       "x": 41.9,
+       "y": 46.3,
+       "put": {
+        "x": 22,
+        "y": -3
+       }
+      },
+      {
+       "name": "Tube",
+       "color": "#c084fc",
+       "x": 59.1,
+       "y": 46.2
+      },
+      {
+       "name": "Switch",
+       "color": "#f472b6",
+       "x": 49.7,
+       "y": 13
+      },
+      {
+       "name": "Grip",
+       "color": "#22d3ee",
+       "x": 80.3,
+       "y": 36.9
+      },
+      {
+       "name": "End cap",
+       "color": "#fb923c",
+       "x": 95,
+       "y": 19.2
+      }
+     ]
+    },
+    "inside": {
+     "file": "ba0e8a0fd1b87ebe.svg",
+     "width": 765,
+     "height": 391,
+     "labels": [
+      {
+       "name": "Batteries",
+       "color": "#60a5fa",
+       "x": 65.1,
+       "y": 38,
+       "put": {
+        "x": 62,
+        "y": 88
+       }
+      },
+      {
+       "name": "Bulb",
+       "color": "#fbbf24",
+       "x": 33,
+       "y": 50.9
+      },
+      {
+       "name": "Switch",
+       "color": "#f472b6",
+       "x": 49.7,
+       "y": 13
+      },
+      {
+       "name": "Metal strip",
+       "color": "#22d3ee",
+       "x": 77.1,
+       "y": 10.2
+      },
+      {
+       "name": "Spring",
+       "color": "#c084fc",
+       "x": 93.2,
+       "y": 23.9
+      }
+     ]
     }
    },
+   "named": "Flashlight",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/flashlight"
-   },
-   "named": "Flashlight"
+   }
   },
   {
    "id": "fly-drawing",
@@ -9539,6 +9739,22 @@
     "🌱"
    ],
    "subject": "a tiny green plant with two leaves in a mound of soil",
+   "says": {
+    "whole": "A seedling is a baby plant. It has just come up out of the soil.",
+    "parts": "The stem holds the leaves up to the light. A new leaf is starting in the middle.",
+    "inside": "The roots drink water from the soil. Thin tubes in the stem carry the water up to the leaves."
+   },
+   "topics": [
+    "seedling",
+    "sprout",
+    "seed grows",
+    "seeds grow",
+    "plant grows",
+    "plants grow",
+    "plant drinks",
+    "plants drink",
+    "roots drink"
+   ],
    "lesson": {
     "category": "plants",
     "clue": "it is a baby that grows up from the soil",
@@ -9563,19 +9779,96 @@
     "drawing": {
      "file": "1a59a2c3b05ba756.svg",
      "width": 700,
-     "height": 737
+     "height": 737,
+     "frame": "-349 -358.5 709 938"
     },
     "moving": {
      "file": "9a0b2d34df2e4193.svg",
      "width": 700,
      "height": 737
+    },
+    "parts": {
+     "file": "5fbc3acdbf1663dd.svg",
+     "width": 709,
+     "height": 938,
+     "labels": [
+      {
+       "name": "Leaf",
+       "color": "#22d3ee",
+       "x": 27,
+       "y": 8.1,
+       "put": {
+        "x": 12,
+        "y": 0
+       }
+      },
+      {
+       "name": "New leaf",
+       "color": "#f472b6",
+       "x": 55.7,
+       "y": 16.3
+      },
+      {
+       "name": "Stem",
+       "color": "#60a5fa",
+       "x": 49.6,
+       "y": 36.5,
+       "put": {
+        "x": 76,
+        "y": 38
+       }
+      },
+      {
+       "name": "Soil",
+       "color": "#fbbf24",
+       "x": 80.8,
+       "y": 63.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "b9bf0ae582a4509e.svg",
+     "width": 709,
+     "height": 938,
+     "labels": [
+      {
+       "name": "Roots",
+       "color": "#fbbf24",
+       "x": 31.5,
+       "y": 63.8,
+       "put": {
+        "x": 2,
+        "y": 78
+       }
+      },
+      {
+       "name": "Water tubes",
+       "color": "#22d3ee",
+       "x": 48.8,
+       "y": 37.9,
+       "put": {
+        "x": 20,
+        "y": 38
+       }
+      },
+      {
+       "name": "Empty seed",
+       "color": "#c084fc",
+       "x": 61.8,
+       "y": 61.5,
+       "put": {
+        "x": 98,
+        "y": 50
+       }
+      }
+     ]
     }
    },
+   "named": "Seedling",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/seedling"
-   },
-   "named": "Seedling"
+   }
   },
   {
    "id": "sheep-drawing",

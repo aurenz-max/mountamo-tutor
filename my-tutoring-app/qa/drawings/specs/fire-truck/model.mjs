@@ -70,3 +70,64 @@ function ladder(m, deg, out) {
     });
   });
 }
+
+const HERE = 0.46;
+/** Where a place on the raised ladder is: `l` along it from its foot, `h` out from its rungs. */
+const onLadder = (l, h, z = 0) => { const a = rise(HERE) * D; return [3.9 - l * Math.cos(a) + h * Math.sin(a), 3.0 + l * Math.sin(a) + h * Math.cos(a), z]; };
+
+/** What works inside: the engine under the cab turns the pump behind it, which takes water from the tank and sends it up the ladder. */
+function inside(m) {
+  const out = reach(HERE), join = (part, pts, r, mat = M.steel) => m.part(part, () => { for (let i = 1; i < pts.length; i++) { m.rod(pts[i - 1], pts[i], r, mat, { n: 18 }); if (i < pts.length - 1) m.ball({ at: pts[i], r, mat }); } });
+  m.part('engine', () => {
+    m.box({ x: [-3.5, -2.15], y: [0.85, 1.35], z: [-0.4, 0.4], bevel: 0.03, r: 0.05, mat: M.steel });
+    m.box({ x: [-3.42, -2.23], y: [1.35, 1.6], z: [-0.33, 0.33], bevel: 0.03, r: 0.04, mat: M.dark });
+    for (let i = 0; i < 6; i++) m.move(at(-3.32 + i * 0.2, 1.6), () => m.ext({ pts: circle(0.075, 20), axis: 'y', from: 0, to: 0.08, bevel: 0.02, mat: M.worn }));
+    for (const x of [-3.2, -2.9, -2.6]) m.rod([x, 0.95, 0.46], [x, 1.22, 0.46], 0.07, M.worn, { n: 18, bevel: 0.02 });
+  });
+  m.part('pump', () => {
+    m.rod([-2.15, 1.08, 0], [-1.05, 1.08, 0], 0.055, M.steel, { n: 16 });
+    m.rod([-1.05, 1.08, 0], [-0.88, 1.08, 0], 0.24, M.dark, { n: 32, bevel: 0.03 });
+    m.rod([-0.88, 1.08, 0], [-0.5, 1.08, 0], 0.4, M.steel, { n: 44, bevel: 0.06 });
+    m.rod([-0.5, 1.08, 0], [-0.36, 1.08, 0], 0.22, M.dark, { n: 32, bevel: 0.03 });
+  });
+  m.part('tank', () => {
+    m.box({ x: [0.15, 3.0], y: [1.3, 2.3], z: [-0.8, 0.8], bevel: 0.05, r: 0.08, mat: M.steel });
+    for (const x of [0.86, 1.57, 2.28]) m.box({ x: [x - 0.03, x + 0.03], y: [1.33, 2.27], z: [0.8, 0.83], bevel: 0.01, mat: M.steel });
+  });
+  join('pipes', [[-0.36, 1.08, 0], [0.45, 1.08, 0], [0.45, 1.3, 0]], 0.09);
+  // To the two outlets on the side, where the firefighters join their hoses.
+  for (const [y, x] of [[0.92, -0.62], [1.18, -0.76]]) join('pipes', [[x, y, 0.36], [x, y, 0.8], [-0.9, y, 1.0], [-0.9, y, 1.34]], 0.06);
+  // Over the tank to the turntable, and up under the ladder in two lengths, the upper one sliding in the lower.
+  join('pipes', [[-0.69, 1.46, 0], [-0.69, 2.36, 0], [3.6, 2.36, 0], [3.6, 2.76, 0], onLadder(0, -0.2)], 0.075);
+  join('pipes', [onLadder(0, -0.2), onLadder(6.7, -0.2)], 0.075);
+  join('pipes', [onLadder(6.7, -0.2), onLadder(7.3 + out, -0.2)], 0.05);
+  m.part('nozzle', () => { m.rod(onLadder(7.3 + out, -0.2), onLadder(7.55 + out, -0.2), 0.1, M.steel, { n: 24, bevel: 0.02 }); m.rod(onLadder(7.55 + out, -0.2), onLadder(8.05 + out, -0.2), 0.07, M.steel, { n: 24, bevel: 0.02 }); });
+}
+
+export const views = {
+  whole: { says: 'A fire truck carries water, hoses and a very long ladder.' },
+  parts: {
+    says: 'The turntable spins. The ladder rises and reaches out.',
+    build,
+    plain: (s) => !!s.ram,
+    shows: [
+      { name: 'Cab', hue: 'blue', of: ['cab', 'cab-glass', 'face'], at: [-2.6, 1.25, 1.22], put: [24, 104] },
+      { name: 'Lockers', hue: 'purple', of: ['body'], at: [1.7, 1.8, 1.23], put: [104, 90] },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels', 'wheel'], at: [3.2, 0.53, 1.25], put: [70, 104] },
+      { name: 'Turntable', hue: 'pink', of: ['ladder-base'], at: [4.0, 2.9, 0.63] },
+      { name: 'Ladder', hue: 'orange', of: ['ladder'], at: onLadder(5, 0.2, 0.5) },
+      { name: 'Lamps', hue: 'amber', of: ['beacons'], at: [-3.6, 2.9, 0.3] },
+    ],
+  },
+  inside: {
+    says: 'The engine turns the pump. The pump pushes water from the tank through the pipes, right to the top of the ladder.',
+    build: () => { const m = build(HERE); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [-2.9, 1.3, 0.4] },
+      { name: 'Pump', hue: 'purple', of: ['pump'], at: [-0.69, 1.2, 0.38] },
+      { name: 'Water tank', hue: 'blue', of: ['tank'], at: [1.9, 1.8, 0.83], put: [92, 102] },
+      { name: 'Water pipe', hue: 'cyan', of: ['pipes'], at: onLadder(4, -0.2) },
+      { name: 'Nozzle', hue: 'orange', of: ['nozzle'], at: onLadder(7.8 + reach(HERE), -0.2) },
+    ],
+  },
+};
