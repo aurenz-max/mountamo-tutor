@@ -7,6 +7,7 @@
  *
  *   <LuminaChallengeCounter current={1} total={5} />               // text
  *   <LuminaChallengeCounter current={1} total={4} variant="dots" accent="purple" />
+ *   <LuminaChallengeCounter current={1} total={4} variant="bars" />  // no words, for children who can't read
  */
 import * as React from 'react';
 import { cn } from '@/lib/utils';
@@ -16,7 +17,7 @@ export interface LuminaChallengeCounterProps extends React.HTMLAttributes<HTMLDi
   /** 1-based index of the active challenge. */
   current: number;
   total: number;
-  variant?: 'text' | 'dots';
+  variant?: 'text' | 'dots' | 'bars';
   accent?: LuminaAccent;
 }
 
@@ -28,6 +29,15 @@ export const LuminaChallengeCounter: React.FC<LuminaChallengeCounterProps> = ({
   className,
   ...props
 }) => {
+  if (variant === 'bars') {
+    return (
+      <div role="img" aria-label={`Challenge ${current} of ${total}`} className={cn('flex items-center gap-1.5', className)} {...props}>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={cn('h-2 w-7 rounded-full transition-colors', i < current ? accentSolidBg[accent] : 'bg-slate-600')} />
+        ))}
+      </div>
+    );
+  }
   if (variant === 'dots') {
     return (
       <div className={cn('flex items-center gap-3', className)} {...props}>

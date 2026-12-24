@@ -10,6 +10,7 @@
  * verdict, the sounds, the tutor's scene and the evaluation record. The program never tells the child they are right.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
 import {
   LuminaCard, LuminaCardHeader, LuminaCardTitle, LuminaCardDescription, LuminaCardContent,
   LuminaBadge, LuminaButton, LuminaActionButton, LuminaChallengeCounter, LuminaFeedbackCard, LuminaPrompt,
@@ -291,13 +292,13 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   }
 
   return (
-    <LuminaCard className={className}>
+    <LuminaCard className={cn(isPreschoolBand(gradeBand) && 'mx-auto max-w-5xl', className)}>
       <LuminaCardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <LuminaCardTitle>{title}</LuminaCardTitle>
           <div className="flex items-center gap-2">
             {gradeBand && <LuminaBadge accent="cyan">{gradeBand}</LuminaBadge>}
-            {challenges.length > 1 && <LuminaChallengeCounter current={Math.min(currentIndex + 1, challenges.length)} total={challenges.length} />}
+            {challenges.length > 1 && <LuminaChallengeCounter current={Math.min(currentIndex + 1, challenges.length)} total={challenges.length} variant={isPreschoolBand(gradeBand) ? 'bars' : 'text'} />}
           </div>
         </div>
         {description && <LuminaCardDescription>{description}</LuminaCardDescription>}
@@ -324,7 +325,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
         <PipWorkspace className="space-y-3">
           {current && !allChallengesComplete && (
             <>
-              <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked}
+              <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked} roomy={isPreschoolBand(gradeBand)}
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
                 onGoal={met => { setGoal(met); hands.current?.goal(met); }} onScene={facts => { sceneNow.current = facts; setScene(facts); hands.current?.scene(facts); judgePick('scene'); }} onAct={onAct} voice={voice} onHearing={setHearing}
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
