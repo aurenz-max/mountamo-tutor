@@ -46,7 +46,7 @@ export function build(t = 0) {
   return b;
 }
 
-export const mats = { skin: { color: '#5c5438', gloss: 0.3 }, belly: { color: '#9a8a62', gloss: 0.28 }, tooth: { color: '#cfc4a6', gloss: 0.5 }, mouth: { color: '#6b2a28', gloss: 0.55 }, claw: { color: '#26211d', gloss: 0.5 }, eye: { color: '#b07a18', gloss: 0.95 }, pupil: { color: '#0b0908', gloss: 0.95 } };
+export const mats = { skin: { color: '#5c5438', gloss: 0.3 }, tooth: { color: '#cfc4a6', gloss: 0.5 }, mouth: { color: '#6b2a28', gloss: 0.55 }, claw: { color: '#26211d', gloss: 0.5 }, eye: { color: '#b07a18', gloss: 0.95 }, pupil: { color: '#0b0908', gloss: 0.95 } };
 export function paint(name, u, up, side, p, body) {
   if (name === 'tooth' || name === 'claw') return name;
   if (name === 'tongue') return 'mouth';
@@ -56,7 +56,7 @@ export function paint(name, u, up, side, p, body) {
   const x = p[0], y = p[1] - body.dy, q = [x * 58 + p[2] * 20, y * 58 + p[2] * 26], scale = 1 + 0.13 * Math.sin(q[0] + 1.2 * Math.sin(q[1] * 0.5)) * Math.sin(q[1] + 1.2 * Math.sin(q[0] * 0.5));
   const back = name === 'trunk' || name === 'neck', dark = back ? ease(clamp((Math.sin(x * 21 + 1.3 * Math.sin(y * 7)) - 0.1) / 0.6)) * ease(clamp((up - 0.05) / 0.5)) : /thigh/.test(name) ? 0.7 * ease(clamp((Math.sin(y * 27 + x * 9) - 0.25) / 0.5)) * ease(clamp((y - 0.7) / 0.15)) : 0;
   if (name === 'jaw' && up > 0.55 && Math.abs(side) < 0.8) return 'mouth';
-  if (name === 'jaw' || (back && up < -0.45 + 0.06 * Math.sin(x * 40))) return ['belly', scale * (back ? 0.95 + 0.1 * Math.sin(x * 110) : 0.95)];
-  return ['skin', scale * (1.12 - 0.5 * dark) * (name === 'head' ? 1.05 - 0.25 * ease(clamp((up - 0.6) / 0.4)) : 1)];
+  const pale = name === 'jaw' ? 1 : back ? ease(clamp((-0.25 + 0.05 * Math.sin(x * 40) - up) / 0.4)) : 0; // the belly is the same skin, paler
+  return ['skin', scale * mix((1.12 - 0.5 * dark) * (name === 'head' ? 1.05 - 0.25 * ease(clamp((up - 0.6) / 0.4)) : 1), 1.62, pale)];
 }
 export const creature = { view: { from: [-5.6, 1.9, 7.4], to: [0.14, 0.8, 0], fov: 19.5, size: 1000 }, motion: { seconds: 1.5, frames: 22 }, still: 0.28, step: 0.055, fill: 0.24, build, mats, paint, base: 'skin', cell: 0.0098 };

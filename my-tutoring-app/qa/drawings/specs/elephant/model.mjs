@@ -49,12 +49,12 @@ export function build(t = 0) {
   return b;
 }
 
-export const mats = { hide: { color: '#7b736c', gloss: 0.16 }, ear: { color: '#776d66', gloss: 0.16 }, nail: { color: '#b3a48f', gloss: 0.3 }, ivory: { color: '#d8cbb0', gloss: 0.5 }, dark: { color: '#1f1b1a', gloss: 0.3 }, eye: { color: '#140c08', gloss: 0.95 } };
+export const mats = { hide: { color: '#7b736c', gloss: 0.16 }, ear: { color: '#776d66', gloss: 0.16 }, ivory: { color: '#d8cbb0', gloss: 0.5 }, dark: { color: '#1f1b1a', gloss: 0.3 }, eye: { color: '#140c08', gloss: 0.95 } };
 export function paint(name, u, up, side, p) {
   if (name === 'eye') return 'eye';
   if (name === 'tusk') return 'ivory';
   if (name === 'tuft') return 'dark';
-  if (name.endsWith('nail')) return 'nail';
+  if (name.endsWith('nail')) return ['hide', 1.32];
   if (name === 'ear') return ['ear', 1.02 - 0.1 * ease(clamp(u))];
   const dust = 1 - 0.22 * clamp(1 - p[1] / 0.3);
   if (name === 'nose') return ['hide', (up < 0.55 ? 1 - 0.16 * Math.max(0, Math.sin(u * 150)) ** 3 : 1) * dust]; // creases across the trunk
