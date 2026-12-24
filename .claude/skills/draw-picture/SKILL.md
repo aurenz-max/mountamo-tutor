@@ -98,6 +98,7 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
   When a part is moved so that it shows, say so in a comment.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
 - `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
+- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
 - After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
   shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).
 
