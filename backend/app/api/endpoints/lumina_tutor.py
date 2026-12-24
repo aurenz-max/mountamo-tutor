@@ -236,6 +236,12 @@ def reply_alone(batch: List[TextQueueEntry], live: Optional[Dict[str, Any]], gra
     return None
 
 
+def opens_a_task(batch: List[TextQueueEntry]) -> bool:
+    """Whether this batch is one new task's exact line, with nothing else that asks for a reply."""
+    asking = [e for e in batch if not e.render]
+    return len(asking) == 1 and bool(asking[0].say) and not asking[0].tapped
+
+
 class SessionCounters:
     """Session interaction metrics. Turns/voice count STUDENT-INITIATED
     conversation events, never transport chunks: one spoken utterance streams
@@ -1607,6 +1613,8 @@ async def lumina_tutor_session(websocket: WebSocket):
                                 interrupting = floor.let_in(batch)
                                 if interrupting:
                                     break
+                                if opens_a_task(batch) and await session.drop_unheard_answer():
+                                    floor.release()
                             waited_ms = round((time.monotonic() - started) * 1000)
 
                         # 2. Trailing settle — bounded, so a steady drip of
