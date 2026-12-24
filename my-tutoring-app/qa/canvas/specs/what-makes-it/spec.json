@@ -14,7 +14,8 @@
     "Nothing marks a square corner and no length is printed: the dots are the only measure. Check judges only that the change asked for was made (twice as big, painted as named, the corner or side on the star, a square).",
     "Said answer yes or no (choices). The misrule is computed from the shape the change makes: looks decide (two long sides read as a rectangle, a square read as not one) for a rectangle; four equal sides make a square for the transfer. It is dropped where it agrees with the key (problems 1 and 2).",
     "Six problems, not five: a slid top side (a long parallelogram) is added so the misrule's second half (a slanted shape with two long sides) is its own item, and the transfer makes a rhombus from a square the same way.",
-    "Problems 3 and 4 start on the same rectangle: problem 3 pulls one corner (no), problem 4 moves a whole side to make a square (yes)."
+    "Problems 3 and 4 start on the same rectangle: problem 3 pulls one corner (no), problem 4 moves a whole side to make a square (yes).",
+    "2026-12-24: New look: the star is a library drawing. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

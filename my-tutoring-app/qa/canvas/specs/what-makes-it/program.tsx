@@ -139,9 +139,9 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width="680" height={H} fill="#0f172a" />
         {dots}
-        {starPx && <text x={starPx.x} y={starPx.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="34" style={{ pointerEvents: 'none' }}>⭐</text>}
         <polygon id="inside" points={poly} fill={fill ? PAINTS[fill] : startColour} fillOpacity={fill ? 0.85 : 0.55}
           onPointerDown={() => painting && paintAt('inside')} style={{ cursor: painting ? 'pointer' : 'default' }} />
+        {starPx && <Drawn x={starPx.x} y={starPx.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="38" lift style={{ pointerEvents: 'none' }}>⭐</Drawn>}
         {P.map((a, i) => { const b = P[(i + 1) % 4]; return (
           <line key={'e' + i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={edges[i] ? PAINTS[edges[i]] : '#e2e8f0'} strokeWidth="6" strokeLinecap="round" style={{ pointerEvents: 'none' }} />
         ); })}
