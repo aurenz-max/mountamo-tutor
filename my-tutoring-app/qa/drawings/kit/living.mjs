@@ -35,7 +35,7 @@ export function lampMap(mesh, d, size) {
   } };
 }
 
-function fill(ax, ay, bx, by, cx, cy, W, H, put) {
+export function fill(ax, ay, bx, by, cx, cy, W, H, put) {
   const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
   if (Math.abs(area) < 1e-9) return;
   const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), x1 = Math.min(W - 1, Math.floor(Math.max(ax, bx, cx) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), y1 = Math.min(H - 1, Math.floor(Math.max(ay, by, cy) - 0.5)), k = 1 / area, e = -1e-6;
@@ -257,7 +257,7 @@ export async function drawLiving(file, quick = false) {
     w.on('message', ({ i, shot }) => { shots[i] = shot; give(); }); w.on('error', fail); give();
   })));
   const base = Object.keys(spec.mats).indexOf(spec.base), still = trace([shots[0]], { step: 0.03, tol: 0.22, base, box: rest, mats: spec.mats }), moving = n && trace(shots.slice(1).map(q => joined(q, spec.mats)), { step: spec.step ?? 0.05, tol: 0.45, least: 12, base, box, q: 1, mats: spec.mats, skip: 0.012 });
-  return { width: rest[2], height: rest[3], svg: toSvg(still, rest), moving: moving ? { svg: toSvg(moving, box, { ...spec.motion, q: 1 }), width: box[2], height: box[3] } : null };
+  return { width: rest[2], height: rest[3], box: rest, svg: toSvg(still, rest), moving: moving ? { svg: toSvg(moving, box, { ...spec.motion, q: 1 }), width: box[2], height: box[3] } : null };
 }
 
 if (workerData?.living) {

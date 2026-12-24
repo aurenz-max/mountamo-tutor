@@ -50,7 +50,7 @@ describe('the things with three views', () => {
     expect(viewedThingIn('How plants drink water')).toBe('seedling');
     expect(viewedThingIn('How a flashlight works')).toBe('flashlight');
     expect(viewedThingIn('How a power plant makes electricity')).toBeUndefined();
-    expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
+    expect(viewedThingIn('How glaciers move')).toBeUndefined();
     expect(viewedThing('constructor')).toBeNull();
     // Everyday words often mean something else as well.
     for (const [topic, id] of [
@@ -59,6 +59,7 @@ describe('the things with three views', () => {
       ['Baking a cake', 'cake'], ['Pizza fractions', undefined], ['Making pizza', 'pizza'],
       ['What animals can do', undefined], ['How canned food stays good', 'can'], ['Rocks and minerals', 'rock'], ['Reading a book', undefined],
       ['The water cycle', undefined], ['Ring a bell', 'bell'], ['Sorting letters into sound boxes', undefined], ['A planet with the most moons', undefined], ['How to top a number line', undefined], ['Faces, edges and vertices', 'cube'],
+      ['How volcanoes erupt', 'volcano'], ['How a light bulb works', 'light-bulb'], ['Layers of the Earth', 'earth'], ['How dams make electricity', 'dam'], ['How a bridge stays up', 'bridge'],
     ] as const) expect(viewedThingIn(topic), topic).toBe(id);
   });
 
@@ -67,6 +68,17 @@ describe('the things with three views', () => {
       'How dump trucks work': 'dump-truck', 'How does an airplane fly?': 'jet', 'How a freight train works': 'freight-train', 'How do trains work?': 'locomotive',
       'How a rocket ship gets to space': 'rocket', 'How do buses work?': 'school-bus', 'Inside a car': 'car', 'How an alarm clock works': 'clock', 'How a bicycle works': 'bike',
       'How excavators and dump trucks work': undefined, 'How to read a clock': undefined, 'How to train a dog': undefined, 'How an inclined plane helps': undefined, 'How cable cars climb': undefined, 'How computer programs work': undefined, 'How a tow truck works': undefined,
+    };
+    for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
+  });
+
+  it('are the living thing, not another thing with its name', () => {
+    const about: Record<string, string | undefined> = {
+      'What can an elephant trunk do?': 'elephant', 'How do bats fly in the dark?': 'bat', 'Life of a honeybee': 'bee', 'How your ears hear sounds': 'ear', 'Why do we have teeth?': 'tooth', 'How trees drink': 'tree', 'Why leaves change color': 'leaf', 'How do birds fly?': 'bird',
+      'Inside an egg': 'egg', 'How your hand moves': 'hand', 'How does a cactus store water?': 'cactus', 'What is inside a bone?': 'bone', 'How do fish breathe?': 'fish', 'How a caterpillar eats': 'caterpillar', 'How your feet hold you up': 'foot',
+      'How to hit with a baseball bat': undefined, 'Clock hands and what they tell': undefined, 'Teddy bears through history': undefined, 'How spider webs catch flies': 'web', 'How a computer mouse works': undefined, 'Finding a bug in your code': undefined,
+      'Measuring in feet and inches': undefined, 'Area in square feet': undefined, 'Legs of a right triangle': undefined, 'Make a family tree': undefined, 'Why the sun rose late': undefined, 'How gear teeth fit': undefined, 'Seal the envelope': undefined, 'The three little pigs': undefined,
+      'How polar bears stay warm': undefined, 'How sea turtles swim': undefined, 'Cats and dogs': undefined, 'How seahorses swim': undefined, 'Lemonade stand math': undefined, 'Spelling bee words': undefined,
     };
     for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
   });

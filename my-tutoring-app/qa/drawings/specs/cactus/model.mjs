@@ -18,3 +18,4 @@ export function build() {
   m.part('rim', () => turned(m, [[0.68, 0.6], [0.78, 0.62], [0.8, 0.86], [0.76, 0.89], [0.72, 0.87]], { n: 64, mat: clay, over: ['pot', 'soil', 'main', 'mains'], tag: 'rim' }));
   return m;
 }
+export { views } from './views.mjs';

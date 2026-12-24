@@ -55,3 +55,4 @@ export function paint(name, u, up, side, p, body) {
   return edge < wide ? ['cream', 1.05] : ['patch', 0.95 + 0.35 * clamp(edge / 0.1) - 0.2];
 }
 export const creature = { view: { from: [-5.4, 2.7, 10.4], to: [-0.16, 1.45, 0], fov: 18, size: 1000 }, motion: { seconds: 1.6, frames: 20 }, still: 0.36, step: 0.055, fill: 0.2, build, mats, paint, base: 'cream', cell: 0.0112 };
+export { views } from './views.mjs';
