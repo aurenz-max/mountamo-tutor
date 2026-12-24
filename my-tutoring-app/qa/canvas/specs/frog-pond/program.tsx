@@ -75,10 +75,10 @@ function Display({ params, lumina }) {
           );
         })}
 
-        {hops && <Drawn x={ax - 12} y={ay - 18} textAnchor="middle" fontSize="32" lift pointerEvents="none">🐸</Drawn>}
-        {hops && <Drawn x={bx + 13} y={by - 18} textAnchor="middle" fontSize="28" lift pointerEvents="none">🦗</Drawn>}
-        {!hops && <Drawn x="34" y={Y0 - 6} textAnchor="middle" fontSize="32" lift pointerEvents="none">🐸</Drawn>}
-        {!hops && <Drawn x="56" y={Y0 - 6} textAnchor="middle" fontSize="28" lift pointerEvents="none">🦗</Drawn>}
+        {hops && <Drawn x={ax - 19} y={ay - 18} textAnchor="middle" fontSize="25" lift pointerEvents="none">🐸</Drawn>}
+        {hops && <Drawn x={bx + 19} y={by - 20} textAnchor="middle" fontSize="21" lift pointerEvents="none">🦗</Drawn>}
+        {!hops && <Drawn x="26" y={Y0 - 12} textAnchor="middle" fontSize="25" lift pointerEvents="none">🐸</Drawn>}
+        {!hops && <Drawn x="64" y={Y0 - 14} textAnchor="middle" fontSize="21" lift pointerEvents="none">🦗</Drawn>}
       </svg>
     </Panel>
   );
