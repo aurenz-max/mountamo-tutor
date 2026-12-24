@@ -105,7 +105,7 @@ it('a correct check is recorded once, though onSolved fires for it too', async (
   await flushScoring();
   expect(seam.submit).toHaveBeenCalledOnce();
   expect(seam.submit.mock.calls[0][2]).toMatchObject({ attemptsCount: 1, multiplicationConnectionMade: true });
-  expect(seam.submit.mock.calls[0][3]).toEqual({ challengeResults: [{ challengeId: 'm', correct: true, attempts: 1 }] });
+  expect(seam.submit.mock.calls[0][3]).toEqual({ challengeResults: [{ challengeId: 'm', correct: true, attempts: 1, score: 100 }] });
 });
 
 it('count_along and a fill_missing item with two gaps stay on screen with no key', () => {
