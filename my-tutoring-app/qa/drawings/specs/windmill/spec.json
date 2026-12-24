@@ -1,0 +1,21 @@
+{
+ "id": "windmill",
+ "words": [
+  "windmill"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "an old windmill with four sails",
+ "about": "The wind turns its sails to grind grain.",
+ "shows": [
+  "farm",
+  "wind",
+  "buildings",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "the wind makes its big arms go round",
+  "stand_in": ""
+ }
+}

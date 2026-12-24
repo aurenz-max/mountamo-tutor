@@ -1,0 +1,22 @@
+{
+ "id": "microscope",
+ "words": [
+  "microscope"
+ ],
+ "emoji": [
+  "🔬"
+ ],
+ "kind": "object",
+ "subject": "a white and black microscope",
+ "about": "It makes tiny things look big.",
+ "shows": [
+  "science",
+  "small things",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it lets you see tiny things",
+  "stand_in": "🔬"
+ }
+}

@@ -267,6 +267,84 @@
    }
   }
  },
+ "battery": {
+  "words": [
+   "battery",
+   "batteries"
+  ],
+  "width": 315,
+  "height": 716,
+  "views": {
+   "whole": {
+    "file": "battery-whole-dfd74bb3.webp",
+    "from": "172bcca62725d9d8",
+    "says": "A battery makes toys and flashlights work.",
+    "labels": []
+   },
+   "parts": {
+    "file": "battery-parts-f6c969fe.webp",
+    "from": "8bf385bc5895e937",
+    "says": "One end is plus and one end is minus. Both must touch metal, or the toy will not work.",
+    "labels": [
+     {
+      "name": "Plus end",
+      "color": "#f472b6",
+      "x": 53.3,
+      "y": 5.2
+     },
+     {
+      "name": "Signs",
+      "color": "#22d3ee",
+      "x": 50.2,
+      "y": 28.7
+     },
+     {
+      "name": "Case",
+      "color": "#fbbf24",
+      "x": 49.7,
+      "y": 57.3
+     },
+     {
+      "name": "Minus end",
+      "color": "#c084fc",
+      "x": 54.9,
+      "y": 97.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "battery-inside-2599718d.webp",
+    "from": "82b23cd6d5bde976",
+    "says": "The paste and the zinc change slowly when they work together. That pushes electricity round and round.",
+    "labels": [
+     {
+      "name": "Plus end",
+      "color": "#f472b6",
+      "x": 53.3,
+      "y": 5.2
+     },
+     {
+      "name": "Metal pin",
+      "color": "#22d3ee",
+      "x": 49.7,
+      "y": 50.3
+     },
+     {
+      "name": "Zinc",
+      "color": "#c084fc",
+      "x": 65.2,
+      "y": 40.1
+     },
+     {
+      "name": "Dark paste",
+      "color": "#fbbf24",
+      "x": 49.7,
+      "y": 77.4
+     }
+    ]
+   }
+  }
+ },
  "bed": {
   "words": [
    "a bed",
@@ -834,6 +912,59 @@
    }
   }
  },
+ "bridge": {
+  "words": [
+   "bridge",
+   "bridges"
+  ],
+  "width": 1010,
+  "height": 506,
+  "views": {
+   "whole": {
+    "file": "bridge-whole-9fbd8dde.webp",
+    "from": "3332e1a5cfa26d80",
+    "says": "A bridge takes the road over the water.",
+    "labels": []
+   },
+   "parts": {
+    "file": "bridge-parts-2496e615.webp",
+    "from": "471c47019e71092f",
+    "says": "The road hangs from the cables. The tall towers hold the cables up.",
+    "labels": [
+     {
+      "name": "Towers",
+      "color": "#f472b6",
+      "x": 28.8,
+      "y": 66.3
+     },
+     {
+      "name": "Main cables",
+      "color": "#fbbf24",
+      "x": 85.7,
+      "y": 41.7
+     },
+     {
+      "name": "Hangers",
+      "color": "#22d3ee",
+      "x": 23.7,
+      "y": 54.3
+     },
+     {
+      "name": "Road",
+      "color": "#c084fc",
+      "x": 5.6,
+      "y": 63.2
+     },
+     {
+      "name": "Feet",
+      "color": "#fb923c",
+      "x": 26,
+      "y": 75.2
+     }
+    ]
+   }
+  }
+ },
  "bucket": {
   "words": [
    "bucket",
@@ -1069,6 +1200,102 @@
       "color": "#fb923c",
       "x": 52,
       "y": 83.3
+     }
+    ]
+   }
+  }
+ },
+ "camera": {
+  "words": [
+   "camera",
+   "cameras"
+  ],
+  "width": 711,
+  "height": 572,
+  "views": {
+   "whole": {
+    "file": "camera-whole-1e6d48e3.webp",
+    "from": "330ec59d16fada57",
+    "says": "Say cheese! A camera takes pictures.",
+    "labels": []
+   },
+   "parts": {
+    "file": "camera-parts-4d4e5d36.webp",
+    "from": "8c1a3745fcd07c62",
+    "says": "Look through the little window, point the lens and press the button.",
+    "labels": [
+     {
+      "name": "Button",
+      "color": "#f472b6",
+      "x": 20.2,
+      "y": 15.7
+     },
+     {
+      "name": "Flash",
+      "color": "#fbbf24",
+      "x": 52,
+      "y": 12.3
+     },
+     {
+      "name": "Dial",
+      "color": "#fb923c",
+      "x": 84.3,
+      "y": 14
+     },
+     {
+      "name": "Lens",
+      "color": "#60a5fa",
+      "x": 44.2,
+      "y": 51
+     },
+     {
+      "name": "Glass",
+      "color": "#22d3ee",
+      "x": 67,
+      "y": 65.8
+     },
+     {
+      "name": "Body",
+      "color": "#c084fc",
+      "x": 19.5,
+      "y": 42.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "camera-inside-b9760311.webp",
+    "from": "ba99e28fa0eefdf6",
+    "says": "Light goes in through the lens. The shutter opens for a blink, and the sensor catches the picture.",
+    "labels": [
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 86.4,
+      "y": 90.9
+     },
+     {
+      "name": "Lens glasses",
+      "color": "#22d3ee",
+      "x": 70.4,
+      "y": 59.6
+     },
+     {
+      "name": "Shutter",
+      "color": "#f472b6",
+      "x": 41.6,
+      "y": 45.2
+     },
+     {
+      "name": "Sensor",
+      "color": "#c084fc",
+      "x": 40.2,
+      "y": 58
+     },
+     {
+      "name": "Battery",
+      "color": "#fb923c",
+      "x": 17.8,
+      "y": 54.9
      }
     ]
    }
@@ -1397,6 +1624,65 @@
       "color": "#fbbf24",
       "x": 20.7,
       "y": 92
+     }
+    ]
+   }
+  }
+ },
+ "castle": {
+  "words": [
+   "castle",
+   "castles"
+  ],
+  "width": 791,
+  "height": 725,
+  "views": {
+   "whole": {
+    "file": "castle-whole-cd6c3755.webp",
+    "from": "43696b2897dd2135",
+    "says": "A castle kept people safe long ago.",
+    "labels": []
+   },
+   "parts": {
+    "file": "castle-parts-639fcfb6.webp",
+    "from": "1528fd9a925c9212",
+    "says": "Thick walls and deep water kept enemies out. Guards looked out from the towers.",
+    "labels": [
+     {
+      "name": "Flags",
+      "color": "#f472b6",
+      "x": 31.2,
+      "y": 21.1
+     },
+     {
+      "name": "Towers",
+      "color": "#60a5fa",
+      "x": 29.5,
+      "y": 48.2
+     },
+     {
+      "name": "Walls",
+      "color": "#c084fc",
+      "x": 43.5,
+      "y": 72.6
+     },
+     {
+      "name": "Keep",
+      "color": "#fb923c",
+      "x": 49.3,
+      "y": 43.5
+     },
+     {
+      "name": "Gate",
+      "color": "#fbbf24",
+      "x": 60,
+      "y": 77.5
+     },
+     {
+      "name": "Moat",
+      "color": "#22d3ee",
+      "x": 6.5,
+      "y": 83.5
      }
     ]
    }
@@ -2376,6 +2662,93 @@
    }
   }
  },
+ "dam": {
+  "words": [
+   "dam",
+   "dams",
+   "hydropower",
+   "hydroelectric",
+   "water power"
+  ],
+  "width": 1041,
+  "height": 609,
+  "views": {
+   "whole": {
+    "file": "dam-whole-ef9e591c.webp",
+    "from": "d9f34c8981403183",
+    "says": "A dam holds back a river and makes a lake.",
+    "labels": []
+   },
+   "parts": {
+    "file": "dam-parts-f364c735.webp",
+    "from": "0ae923efff5c750f",
+    "says": "The wall is thick at the bottom, because deep water pushes hardest.",
+    "labels": [
+     {
+      "name": "Lake",
+      "color": "#60a5fa",
+      "x": 21.3,
+      "y": 47.5
+     },
+     {
+      "name": "Dam",
+      "color": "#c084fc",
+      "x": 49.9,
+      "y": 48.4
+     },
+     {
+      "name": "Power house",
+      "color": "#fb923c",
+      "x": 68.4,
+      "y": 45.6
+     },
+     {
+      "name": "Wires",
+      "color": "#fbbf24",
+      "x": 84.3,
+      "y": 28.5
+     },
+     {
+      "name": "River",
+      "color": "#22d3ee",
+      "x": 89.6,
+      "y": 56.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "dam-inside-4d414012.webp",
+    "from": "6486e70725951631",
+    "says": "Water rushes down the pipe and spins the turbine. That turns the generator, and the generator makes electricity.",
+    "labels": [
+     {
+      "name": "Pipe",
+      "color": "#22d3ee",
+      "x": 53.7,
+      "y": 49.9
+     },
+     {
+      "name": "Turbine",
+      "color": "#f472b6",
+      "x": 66.9,
+      "y": 55.1
+     },
+     {
+      "name": "Generator",
+      "color": "#fb923c",
+      "x": 67.9,
+      "y": 43.5
+     },
+     {
+      "name": "Wires",
+      "color": "#fbbf24",
+      "x": 84.3,
+      "y": 28.5
+     }
+    ]
+   }
+  }
+ },
  "donut": {
   "words": [
    "donut",
@@ -2741,6 +3114,90 @@
        "x": 30,
        "y": 26
       }
+     }
+    ]
+   }
+  }
+ },
+ "earth": {
+  "words": [
+   "earth",
+   "the earth",
+   "our planet",
+   "planet earth"
+  ],
+  "width": 841,
+  "height": 839,
+  "views": {
+   "whole": {
+    "file": "earth-whole-57845c21.webp",
+    "from": "0d65f7e8b1e39e66",
+    "says": "This is the Earth, our home in space.",
+    "labels": []
+   },
+   "parts": {
+    "file": "earth-parts-2a520a79.webp",
+    "from": "c46014f4a38bf1c9",
+    "says": "Most of the Earth is covered with sea. We live on the land.",
+    "labels": [
+     {
+      "name": "Sea",
+      "color": "#60a5fa",
+      "x": 40.4,
+      "y": 64.5
+     },
+     {
+      "name": "Land",
+      "color": "#fbbf24",
+      "x": 62.2,
+      "y": 69.6
+     },
+     {
+      "name": "Ice",
+      "color": "#22d3ee",
+      "x": 78.1,
+      "y": 13.8
+     },
+     {
+      "name": "Clouds",
+      "color": "#c084fc",
+      "x": 33,
+      "y": 20.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "earth-inside-ceded905.webp",
+    "from": "09d63d7568fedd18",
+    "says": "We stand on a thin crust of rock. Under it the Earth gets hotter and hotter, all the way to the core.",
+    "labels": [
+     {
+      "name": "Crust",
+      "color": "#22d3ee",
+      "x": 92.1,
+      "y": 28,
+      "put": {
+       "x": 88,
+       "y": 12
+      }
+     },
+     {
+      "name": "Mantle",
+      "color": "#fb923c",
+      "x": 31.8,
+      "y": 18.1
+     },
+     {
+      "name": "Outer core",
+      "color": "#fbbf24",
+      "x": 65.7,
+      "y": 42.3
+     },
+     {
+      "name": "Inner core",
+      "color": "#f472b6",
+      "x": 50,
+      "y": 50.8
      }
     ]
    }
@@ -3409,6 +3866,51 @@
       "color": "#c084fc",
       "x": 44.3,
       "y": 24
+     }
+    ]
+   }
+  }
+ },
+ "gears": {
+  "words": [
+   "gear",
+   "gears",
+   "cog",
+   "cogs",
+   "gear wheel",
+   "gear wheels"
+  ],
+  "width": 834,
+  "height": 593,
+  "views": {
+   "whole": {
+    "file": "gears-whole-075f84a4.webp",
+    "from": "edbfd9a2fda040e7",
+    "says": "Turn one gear, and the other one turns too.",
+    "labels": []
+   },
+   "parts": {
+    "file": "gears-parts-92739ffa.webp",
+    "from": "1358945d4138cb6f",
+    "says": "The teeth push each other round. The small gear turns faster than the big one.",
+    "labels": [
+     {
+      "name": "Big gear",
+      "color": "#fbbf24",
+      "x": 27.8,
+      "y": 81.7
+     },
+     {
+      "name": "Small gear",
+      "color": "#22d3ee",
+      "x": 74.1,
+      "y": 18.8
+     },
+     {
+      "name": "Axles",
+      "color": "#f472b6",
+      "x": 35.5,
+      "y": 54.5
      }
     ]
    }
@@ -4164,6 +4666,84 @@
    }
   }
  },
+ "igloo": {
+  "words": [
+   "igloo",
+   "igloos"
+  ],
+  "width": 1092,
+  "height": 583,
+  "views": {
+   "whole": {
+    "file": "igloo-whole-a08231e1.webp",
+    "from": "8403210734383b1f",
+    "says": "An igloo is a house made of snow.",
+    "labels": []
+   },
+   "parts": {
+    "file": "igloo-parts-2b9637b6.webp",
+    "from": "824e6d9717736b77",
+    "says": "Snow blocks lean on each other and make a round roof. You crawl in by the tunnel.",
+    "labels": [
+     {
+      "name": "Snow blocks",
+      "color": "#22d3ee",
+      "x": 33.8,
+      "y": 46.2
+     },
+     {
+      "name": "Tunnel",
+      "color": "#c084fc",
+      "x": 53.2,
+      "y": 62.6
+     },
+     {
+      "name": "Door",
+      "color": "#fbbf24",
+      "x": 62,
+      "y": 78.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "igloo-inside-a09e463f.webp",
+    "from": "7714966a48e783bc",
+    "says": "People slept up high, where the warm air is. The cold air sinks and stays down by the tunnel.",
+    "labels": [
+     {
+      "name": "Warm air",
+      "color": "#fb923c",
+      "x": 40.5,
+      "y": 16.9
+     },
+     {
+      "name": "Lamp",
+      "color": "#fbbf24",
+      "x": 48.6,
+      "y": 41
+     },
+     {
+      "name": "Furs",
+      "color": "#f472b6",
+      "x": 40.7,
+      "y": 37.7
+     },
+     {
+      "name": "Snow bench",
+      "color": "#c084fc",
+      "x": 27.7,
+      "y": 52.1
+     },
+     {
+      "name": "Cold air",
+      "color": "#22d3ee",
+      "x": 62.1,
+      "y": 85.3
+     }
+    ]
+   }
+  }
+ },
  "jet": {
   "words": [
    "jet",
@@ -4586,6 +5166,166 @@
    }
   }
  },
+ "light-bulb": {
+  "words": [
+   "light bulb",
+   "light bulbs",
+   "bulb",
+   "bulbs",
+   "lightbulb",
+   "lightbulbs"
+  ],
+  "width": 475,
+  "height": 700,
+  "views": {
+   "whole": {
+    "file": "light-bulb-whole-086a65cf.webp",
+    "from": "94cfb8fd3aeb85fa",
+    "says": "A light bulb glows when you switch it on.",
+    "labels": []
+   },
+   "parts": {
+    "file": "light-bulb-parts-b94b2b19.webp",
+    "from": "33975b2729cb220e",
+    "says": "Screw the metal end into a lamp. The glass keeps the air out.",
+    "labels": [
+     {
+      "name": "Glass",
+      "color": "#fbbf24",
+      "x": 49.7,
+      "y": 32.8
+     },
+     {
+      "name": "Screw",
+      "color": "#60a5fa",
+      "x": 51.2,
+      "y": 84.3
+     },
+     {
+      "name": "Tip",
+      "color": "#f472b6",
+      "x": 50.5,
+      "y": 97.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "light-bulb-inside-8a6b57c0.webp",
+    "from": "dd23a2f5ff740207",
+    "says": "Electricity goes up one wire, through the thin coil and down the other wire. The coil gets so hot that it glows.",
+    "labels": [
+     {
+      "name": "Thin coil",
+      "color": "#fbbf24",
+      "x": 41.4,
+      "y": 30
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 55.6,
+      "y": 74
+     },
+     {
+      "name": "Glass post",
+      "color": "#c084fc",
+      "x": 44.5,
+      "y": 68.9
+     },
+     {
+      "name": "Tip",
+      "color": "#f472b6",
+      "x": 50.9,
+      "y": 96.6
+     }
+    ]
+   }
+  }
+ },
+ "lighthouse": {
+  "words": [
+   "lighthouse",
+   "lighthouses"
+  ],
+  "width": 473,
+  "height": 784,
+  "views": {
+   "whole": {
+    "file": "lighthouse-whole-54a50cb3.webp",
+    "from": "9bec5c29a0b7d7a8",
+    "says": "A lighthouse shines at night to help ships.",
+    "labels": []
+   },
+   "parts": {
+    "file": "lighthouse-parts-9197fd9f.webp",
+    "from": "1ca1c0cc37618108",
+    "says": "The light is at the top, so ships can see it from far away.",
+    "labels": [
+     {
+      "name": "Roof",
+      "color": "#c084fc",
+      "x": 49.6,
+      "y": 8.3
+     },
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 50.2,
+      "y": 21.1
+     },
+     {
+      "name": "Balcony",
+      "color": "#22d3ee",
+      "x": 65.5,
+      "y": 24.4
+     },
+     {
+      "name": "Tower",
+      "color": "#60a5fa",
+      "x": 49.7,
+      "y": 57.5
+     },
+     {
+      "name": "Door",
+      "color": "#f472b6",
+      "x": 52.8,
+      "y": 77.9
+     },
+     {
+      "name": "Rock",
+      "color": "#fb923c",
+      "x": 51.5,
+      "y": 89
+     }
+    ]
+   },
+   "inside": {
+    "file": "lighthouse-inside-0a4a6fea.webp",
+    "from": "0f5f5f95a6d169ea",
+    "says": "The stairs go round and round up to the lamp. A big glass lens turns the light into a long, bright beam.",
+    "labels": [
+     {
+      "name": "Beam",
+      "color": "#fbbf24",
+      "x": 9.9,
+      "y": 17.7
+     },
+     {
+      "name": "Lens",
+      "color": "#f472b6",
+      "x": 51.6,
+      "y": 18
+     },
+     {
+      "name": "Stairs",
+      "color": "#22d3ee",
+      "x": 58.3,
+      "y": 64
+     }
+    ]
+   }
+  }
+ },
  "lock": {
   "words": [
    "padlock",
@@ -4985,6 +5725,96 @@
       "color": "#c084fc",
       "x": 45.3,
       "y": 79.2
+     }
+    ]
+   }
+  }
+ },
+ "microscope": {
+  "words": [
+   "microscope",
+   "microscopes"
+  ],
+  "width": 454,
+  "height": 845,
+  "views": {
+   "whole": {
+    "file": "microscope-whole-22a0972b.webp",
+    "from": "cd3d5fbff4663b66",
+    "says": "A microscope makes tiny things look big.",
+    "labels": []
+   },
+   "parts": {
+    "file": "microscope-parts-6e101079.webp",
+    "from": "26896ac5ea97af45",
+    "says": "Put a tiny thing on the glass slide. Look in at the top and turn the knob.",
+    "labels": [
+     {
+      "name": "Eyepiece",
+      "color": "#c084fc",
+      "x": 19.6,
+      "y": 12.3
+     },
+     {
+      "name": "Tube",
+      "color": "#60a5fa",
+      "x": 38.3,
+      "y": 38
+     },
+     {
+      "name": "Lens",
+      "color": "#f472b6",
+      "x": 39.7,
+      "y": 49.9
+     },
+     {
+      "name": "Slide",
+      "color": "#22d3ee",
+      "x": 38.4,
+      "y": 66.7
+     },
+     {
+      "name": "Focus knob",
+      "color": "#fb923c",
+      "x": 85.8,
+      "y": 75.7
+     },
+     {
+      "name": "Lamp",
+      "color": "#fbbf24",
+      "x": 40,
+      "y": 86.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "microscope-inside-6b8c8d71.webp",
+    "from": "64a7d241d454ce17",
+    "says": "Light shines up through the tiny thing. One lens makes it big, and the next lens makes it even bigger.",
+    "labels": [
+     {
+      "name": "Top lens",
+      "color": "#c084fc",
+      "x": 21.7,
+      "y": 15.1
+     },
+     {
+      "name": "Prism",
+      "color": "#22d3ee",
+      "x": 43.4,
+      "y": 40
+     },
+     {
+      "name": "Low lens",
+      "color": "#f472b6",
+      "x": 36.5,
+      "y": 55.9
+     },
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 38.6,
+      "y": 86.4
      }
     ]
    }
@@ -5955,6 +6785,59 @@
    }
   }
  },
+ "pulley": {
+  "words": [
+   "pulley",
+   "pulleys"
+  ],
+  "width": 549,
+  "height": 790,
+  "views": {
+   "whole": {
+    "file": "pulley-whole-045c9249.webp",
+    "from": "5c5c6dbe25a62077",
+    "says": "A pulley helps you lift heavy things.",
+    "labels": []
+   },
+   "parts": {
+    "file": "pulley-parts-b892a262.webp",
+    "from": "22c4375c0fc20636",
+    "says": "Pull the rope down, and the crate goes up. Pulling down is easier than lifting up.",
+    "labels": [
+     {
+      "name": "Beam",
+      "color": "#c084fc",
+      "x": 71.6,
+      "y": 5.9
+     },
+     {
+      "name": "Wheel",
+      "color": "#f472b6",
+      "x": 39.2,
+      "y": 29.1
+     },
+     {
+      "name": "Rope",
+      "color": "#22d3ee",
+      "x": 66.5,
+      "y": 48.8
+     },
+     {
+      "name": "Holder",
+      "color": "#60a5fa",
+      "x": 51.6,
+      "y": 27.4
+     },
+     {
+      "name": "Crate",
+      "color": "#fbbf24",
+      "x": 69.8,
+      "y": 85.6
+     }
+    ]
+   }
+  }
+ },
  "purse": {
   "words": [
    "purse",
@@ -6072,6 +6955,55 @@
       "color": "#60a5fa",
       "x": 43.2,
       "y": 86.4
+     }
+    ]
+   }
+  }
+ },
+ "ramp": {
+  "words": [
+   "ramp",
+   "ramps",
+   "inclined plane",
+   "inclined planes"
+  ],
+  "width": 888,
+  "height": 344,
+  "views": {
+   "whole": {
+    "file": "ramp-whole-b7d90aa2.webp",
+    "from": "b219f310f4dda7f2",
+    "says": "A ramp makes it easier to move things up.",
+    "labels": []
+   },
+   "parts": {
+    "file": "ramp-parts-90fbac2a.webp",
+    "from": "5b5c3c4b811c9cd5",
+    "says": "Lifting the barrel straight up is hard. Rolling it up the slope is longer but easier.",
+    "labels": [
+     {
+      "name": "Slope",
+      "color": "#fbbf24",
+      "x": 48.7,
+      "y": 37.8
+     },
+     {
+      "name": "Barrel",
+      "color": "#f472b6",
+      "x": 30.8,
+      "y": 32.5
+     },
+     {
+      "name": "High step",
+      "color": "#60a5fa",
+      "x": 84.7,
+      "y": 41.9
+     },
+     {
+      "name": "Props",
+      "color": "#c084fc",
+      "x": 49,
+      "y": 78.7
      }
     ]
    }
@@ -6552,6 +7484,71 @@
    }
   }
  },
+ "saturn": {
+  "words": [
+   "saturn"
+  ],
+  "width": 982,
+  "height": 423,
+  "views": {
+   "whole": {
+    "file": "saturn-whole-3ffd325a.webp",
+    "from": "a8b0bdfd322600a2",
+    "says": "Saturn is a giant planet with rings.",
+    "labels": []
+   },
+   "parts": {
+    "file": "saturn-parts-daa1c44c.webp",
+    "from": "577c11375725f801",
+    "says": "The rings look solid, but they are pieces of ice and rock.",
+    "labels": [
+     {
+      "name": "Planet",
+      "color": "#fbbf24",
+      "x": 47.4,
+      "y": 36.8
+     },
+     {
+      "name": "Rings",
+      "color": "#22d3ee",
+      "x": 79.4,
+      "y": 47.2
+     }
+    ]
+   },
+   "inside": {
+    "file": "saturn-inside-c8116c48.webp",
+    "from": "c93bf9511ad829fa",
+    "says": "You could not stand on Saturn, because it is made of gas. Only the core in the middle is rock.",
+    "labels": [
+     {
+      "name": "Gas",
+      "color": "#fbbf24",
+      "x": 63.2,
+      "y": 38.2
+     },
+     {
+      "name": "Squeezed gas",
+      "color": "#c084fc",
+      "x": 42,
+      "y": 57.7
+     },
+     {
+      "name": "Core",
+      "color": "#f472b6",
+      "x": 49.6,
+      "y": 50.4
+     },
+     {
+      "name": "Rings",
+      "color": "#22d3ee",
+      "x": 79.4,
+      "y": 47.2
+     }
+    ]
+   }
+  }
+ },
  "saw": {
   "words": [
    "hand saw",
@@ -6938,6 +7935,63 @@
        "x": 98,
        "y": 50
       }
+     }
+    ]
+   }
+  }
+ },
+ "seesaw": {
+  "words": [
+   "seesaw",
+   "seesaws",
+   "see saw",
+   "teeter totter",
+   "lever",
+   "levers"
+  ],
+  "width": 887,
+  "height": 324,
+  "views": {
+   "whole": {
+    "file": "seesaw-whole-4e90d1c3.webp",
+    "from": "fdaa651717e7eac6",
+    "says": "One side goes down and the other goes up!",
+    "labels": []
+   },
+   "parts": {
+    "file": "seesaw-parts-a847cd4a.webp",
+    "from": "b616804c64cff772",
+    "says": "Push down on one side, and the other side goes up. A heavier friend can sit nearer the middle to make it fair.",
+    "labels": [
+     {
+      "name": "Seats",
+      "color": "#f472b6",
+      "x": 6.6,
+      "y": 78.5
+     },
+     {
+      "name": "Handles",
+      "color": "#22d3ee",
+      "x": 82.4,
+      "y": 23.7
+     },
+     {
+      "name": "Board",
+      "color": "#fbbf24",
+      "x": 20.1,
+      "y": 73.4
+     },
+     {
+      "name": "Pivot",
+      "color": "#fb923c",
+      "x": 52.7,
+      "y": 60.5
+     },
+     {
+      "name": "Stand",
+      "color": "#60a5fa",
+      "x": 48.1,
+      "y": 77.7
      }
     ]
    }
@@ -7475,6 +8529,68 @@
    }
   }
  },
+ "soil": {
+  "words": [
+   "soil",
+   "layers of soil",
+   "soil layers",
+   "dirt",
+   "underground"
+  ],
+  "width": 674,
+  "height": 668,
+  "views": {
+   "whole": {
+    "file": "soil-whole-ec803e3e.webp",
+    "from": "338e6fa7668e9c20",
+    "says": "This is what the ground looks like when you cut it.",
+    "labels": []
+   },
+   "parts": {
+    "file": "soil-parts-15495d3d.webp",
+    "from": "56a007eb8e41e8a8",
+    "says": "Old leaves rot and make the dark top layer. Deep down it is all rock.",
+    "labels": [
+     {
+      "name": "Grass",
+      "color": "#22d3ee",
+      "x": 17.2,
+      "y": 27.2
+     },
+     {
+      "name": "Topsoil",
+      "color": "#fbbf24",
+      "x": 19.8,
+      "y": 41.3
+     },
+     {
+      "name": "Earthworm",
+      "color": "#f472b6",
+      "x": 32.1,
+      "y": 35.7
+     },
+     {
+      "name": "Subsoil",
+      "color": "#fb923c",
+      "x": 44.3,
+      "y": 56
+     },
+     {
+      "name": "Broken rock",
+      "color": "#c084fc",
+      "x": 57.6,
+      "y": 72.4
+     },
+     {
+      "name": "Solid rock",
+      "color": "#60a5fa",
+      "x": 35.6,
+      "y": 88.1
+     }
+    ]
+   }
+  }
+ },
  "stop-sign": {
   "words": [
    "stop sign",
@@ -7886,6 +9002,90 @@
    }
   }
  },
+ "telescope": {
+  "words": [
+   "telescope",
+   "telescopes"
+  ],
+  "width": 791,
+  "height": 769,
+  "views": {
+   "whole": {
+    "file": "telescope-whole-116c047c.webp",
+    "from": "4cf5a94c956556e7",
+    "says": "A telescope makes far things look near.",
+    "labels": []
+   },
+   "parts": {
+    "file": "telescope-parts-592d8c0e.webp",
+    "from": "36d5c606c0107c6f",
+    "says": "Point the big end at the sky. Put your eye to the small end.",
+    "labels": [
+     {
+      "name": "Big lens end",
+      "color": "#f472b6",
+      "x": 20.2,
+      "y": 16.1
+     },
+     {
+      "name": "Tube",
+      "color": "#60a5fa",
+      "x": 47.6,
+      "y": 33.8
+     },
+     {
+      "name": "Finder",
+      "color": "#fb923c",
+      "x": 55.5,
+      "y": 29
+     },
+     {
+      "name": "Focus knob",
+      "color": "#fbbf24",
+      "x": 84,
+      "y": 57.5
+     },
+     {
+      "name": "Eyepiece",
+      "color": "#c084fc",
+      "x": 91.1,
+      "y": 62
+     },
+     {
+      "name": "Legs",
+      "color": "#22d3ee",
+      "x": 54.8,
+      "y": 52.9
+     }
+    ]
+   },
+   "inside": {
+    "file": "telescope-inside-299e6a6b.webp",
+    "from": "992e78f371cf6c9b",
+    "says": "The big lens gathers light and bends it to a point. The small lens makes the picture look big.",
+    "labels": [
+     {
+      "name": "Big lens",
+      "color": "#f472b6",
+      "x": 23.3,
+      "y": 18.2
+     },
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 67.4,
+      "y": 46.8
+     },
+     {
+      "name": "Small lens",
+      "color": "#c084fc",
+      "x": 88.2,
+      "y": 62.7
+     }
+    ]
+   }
+  }
+ },
  "tent": {
   "words": [
    "a tent",
@@ -7961,6 +9161,61 @@
       "color": "#c084fc",
       "x": 63.8,
       "y": 62.8
+     }
+    ]
+   }
+  }
+ },
+ "thermometer": {
+  "words": [
+   "thermometer",
+   "thermometers",
+   "measuring temperature",
+   "measure temperature"
+  ],
+  "width": 291,
+  "height": 753,
+  "views": {
+   "whole": {
+    "file": "thermometer-whole-65a6b799.webp",
+    "from": "364dba8e5069e084",
+    "says": "A thermometer tells you how hot or cold it is.",
+    "labels": []
+   },
+   "parts": {
+    "file": "thermometer-parts-ae796e02.webp",
+    "from": "fb11162730f23771",
+    "says": "Heat makes the red liquid get bigger, so it climbs the tube. When it is cold, it goes back down.",
+    "labels": [
+     {
+      "name": "Glass tube",
+      "color": "#22d3ee",
+      "x": 52.5,
+      "y": 32.3
+     },
+     {
+      "name": "Red liquid",
+      "color": "#f472b6",
+      "x": 53.1,
+      "y": 78.3
+     },
+     {
+      "name": "Bulb",
+      "color": "#fb923c",
+      "x": 52.4,
+      "y": 87
+     },
+     {
+      "name": "Marks",
+      "color": "#c084fc",
+      "x": 62.6,
+      "y": 73.2
+     },
+     {
+      "name": "Board",
+      "color": "#60a5fa",
+      "x": 25,
+      "y": 10.3
      }
     ]
    }
@@ -8737,6 +9992,93 @@
    }
   }
  },
+ "volcano": {
+  "words": [
+   "volcano",
+   "volcanoes",
+   "volcanos",
+   "lava",
+   "magma"
+  ],
+  "width": 734,
+  "height": 1041,
+  "views": {
+   "whole": {
+    "file": "volcano-whole-f6bb1d5a.webp",
+    "from": "204608a307307c7e",
+    "says": "A volcano is a mountain that hot rock comes out of.",
+    "labels": []
+   },
+   "parts": {
+    "file": "volcano-parts-25354260.webp",
+    "from": "7b9d5213ad8f155b",
+    "says": "Hot, runny rock comes out of the top and flows down. Ash goes up in a dark cloud.",
+    "labels": [
+     {
+      "name": "Ash cloud",
+      "color": "#c084fc",
+      "x": 48.3,
+      "y": 13.6
+     },
+     {
+      "name": "Lava",
+      "color": "#fb923c",
+      "x": 50,
+      "y": 75.1
+     },
+     {
+      "name": "Crater",
+      "color": "#f472b6",
+      "x": 54.7,
+      "y": 41.3
+     },
+     {
+      "name": "Cone",
+      "color": "#60a5fa",
+      "x": 29.6,
+      "y": 67.7
+     },
+     {
+      "name": "Ground",
+      "color": "#22d3ee",
+      "x": 29.6,
+      "y": 86.9
+     }
+    ]
+   },
+   "inside": {
+    "file": "volcano-inside-420edc51.webp",
+    "from": "a0c7b5296850648e",
+    "says": "Melted rock waits deep under the ground. Gas bubbles push it up the pipe and out of the top.",
+    "labels": [
+     {
+      "name": "Lava",
+      "color": "#fbbf24",
+      "x": 50.2,
+      "y": 42
+     },
+     {
+      "name": "Pipe",
+      "color": "#f472b6",
+      "x": 50.9,
+      "y": 62.6
+     },
+     {
+      "name": "Magma",
+      "color": "#fb923c",
+      "x": 40.5,
+      "y": 77.4
+     },
+     {
+      "name": "Old layers",
+      "color": "#22d3ee",
+      "x": 27.5,
+      "y": 69.4
+     }
+    ]
+   }
+  }
+ },
  "wagon": {
   "words": [
    "wagon",
@@ -9032,6 +10374,90 @@
       "color": "#fb923c",
       "x": 85.6,
       "y": 59.1
+     }
+    ]
+   }
+  }
+ },
+ "windmill": {
+  "words": [
+   "windmill",
+   "windmills"
+  ],
+  "width": 628,
+  "height": 769,
+  "views": {
+   "whole": {
+    "file": "windmill-whole-a0941d90.webp",
+    "from": "28ea3180a566ea58",
+    "says": "Wind turns the sails of a windmill.",
+    "labels": []
+   },
+   "parts": {
+    "file": "windmill-parts-a92f6f06.webp",
+    "from": "bbd7039be065e56f",
+    "says": "The wind pushes the four sails. The top can turn, so the sails always face the wind.",
+    "labels": [
+     {
+      "name": "Sails",
+      "color": "#fbbf24",
+      "x": 14.5,
+      "y": 51.8
+     },
+     {
+      "name": "Cap",
+      "color": "#c084fc",
+      "x": 44.4,
+      "y": 40.8
+     },
+     {
+      "name": "Tower",
+      "color": "#60a5fa",
+      "x": 41.6,
+      "y": 74.7
+     },
+     {
+      "name": "Door",
+      "color": "#f472b6",
+      "x": 49.5,
+      "y": 94.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "windmill-inside-bbeca854.webp",
+    "from": "5220c198d707a12d",
+    "says": "The sails turn the gears. The gears turn a heavy stone, and the stone grinds grain into flour.",
+    "labels": [
+     {
+      "name": "Gears",
+      "color": "#f472b6",
+      "x": 47.7,
+      "y": 47.9
+     },
+     {
+      "name": "Shafts",
+      "color": "#22d3ee",
+      "x": 45.7,
+      "y": 76.4
+     },
+     {
+      "name": "Turning stone",
+      "color": "#fb923c",
+      "x": 50.7,
+      "y": 79.3
+     },
+     {
+      "name": "Still stone",
+      "color": "#c084fc",
+      "x": 45.6,
+      "y": 85
+     },
+     {
+      "name": "Flour",
+      "color": "#fbbf24",
+      "x": 58.4,
+      "y": 92.2
      }
     ]
    }

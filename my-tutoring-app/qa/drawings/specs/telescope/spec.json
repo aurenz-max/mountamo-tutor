@@ -1,0 +1,23 @@
+{
+ "id": "telescope",
+ "words": [
+  "telescope"
+ ],
+ "emoji": [
+  "🔭"
+ ],
+ "kind": "object",
+ "subject": "a white telescope on a black tripod, pointing up",
+ "about": "It makes far things in the sky look near.",
+ "shows": [
+  "space",
+  "stars",
+  "science",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you look through it to see the stars",
+  "stand_in": "🔭"
+ }
+}
