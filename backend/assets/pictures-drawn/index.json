@@ -4275,6 +4275,54 @@
    }
   },
   {
+   "id": "fish-drawing",
+   "words": [
+    "fish",
+    "goldfish"
+   ],
+   "emoji": [
+    "🐟",
+    "🐠"
+   ],
+   "subject": "a round orange goldfish with a big eye, swimming",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has fins and breathes under the water",
+    "stand_in": "🐟"
+   },
+   "about": "A goldfish with a deep round body, a pale belly and a wide tail. It reads as one fish at a small size, so it is the fish to count.",
+   "kind": "animal",
+   "shows": [
+    "fins and gills",
+    "pets",
+    "swimming",
+    "how animals move",
+    "counting",
+    "letter F"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It swims: its body sways a little and its wide tail follows.",
+   "forms": {
+    "drawing": {
+     "file": "f24e6d7ea1b12b84.svg",
+     "width": 985,
+     "height": 600
+    },
+    "moving": {
+     "file": "013062f66e2b42c6.svg",
+     "width": 999,
+     "height": 604
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fish"
+   },
+   "named": "Goldfish"
+  },
+  {
    "id": "flag-drawing",
    "words": [
     "flag"
@@ -11727,12 +11775,9 @@
    "id": "trout-drawing",
    "words": [
     "trout",
-    "rainbow trout",
-    "fish"
+    "rainbow trout"
    ],
-   "emoji": [
-    "🐟"
-   ],
+   "emoji": [],
    "subject": "a rainbow trout with a pink stripe and black spots, swimming",
    "lesson": {
     "category": "animal",
@@ -11764,11 +11809,11 @@
      "height": 319
     }
    },
+   "named": "Rainbow trout",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/trout"
-   },
-   "named": "Rainbow trout"
+   }
   },
   {
    "id": "trumpet-drawing",
