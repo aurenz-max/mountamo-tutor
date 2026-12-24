@@ -37,3 +37,4 @@ export function paint(name, u, up, side) {
   return ['thread', 1 - 0.3 * u];
 }
 export const creature = { view: { from: [-3.6, 0.7, 7.6], to: [0.0, 0.18, 0], fov: 13.5, size: 1000 }, motion: { seconds: 2.4, frames: 20 }, still: 0.02, step: 0.055, floating: true, fill: 0.34, build, mats, paint, base: 'bell', cell: 0.01 };
+export { views } from './views.mjs';

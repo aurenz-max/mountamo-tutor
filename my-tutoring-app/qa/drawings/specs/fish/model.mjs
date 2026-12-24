@@ -54,3 +54,4 @@ export function paint(name, u, up, side, p, body) {
   return [`skin${Math.round(clamp((0.95 - v) / 1.85) * (N - 1))}`, g];
 }
 export const creature = { view: { from: [-1.05, 0.5, 3.3], to: [0.02, 0.02, 0], fov: 17.5, size: 1000 }, motion: { seconds: 1.2, frames: 20 }, still: 0.3, floating: true, build, mats, paint, base: 'skin4', cell: 0.006 };
+export { views } from './views.mjs';

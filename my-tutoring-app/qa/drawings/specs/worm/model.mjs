@@ -22,3 +22,4 @@ export function paint(name, u, up, side) {
   return ['skin', groove * (1.25 - 0.45 * top) * (1 - 0.25 * ease(clamp((0.2 - u) / 0.2)) * top) * (1 + 0.12 * ease(clamp((u - 0.4) / 0.5)))];
 }
 export const creature = { view: { from: [-3.4, 3.4, 5.8], to: [-0.02, 0.05, 0.02], fov: 16.5, size: 1000 }, motion: { seconds: 2.0, frames: 20 }, still: 0.1, step: 0.05, fill: 0.28, build, mats, paint, base: 'skin', cell: 0.0062 };
+export { views } from './views.mjs';

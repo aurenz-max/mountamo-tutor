@@ -43,3 +43,4 @@ export function paint(name, u, up, side, p) {
   return ['down', tuft(p) * (name === 'wing' ? 0.92 + 0.12 * up : 1) * (1 - 0.18 * crown) * (1 + 0.12 * clamp((0.4 - p[1]) / 0.1))];
 }
 export const creature = { view: { from: [-4.6, 1.8, 6.6], to: [-0.02, 0.47, 0], fov: 9, size: 1000 }, motion: { seconds: 0.55, frames: 18 }, still: 0.3, step: 0.05, fill: 0.24, build, mats, paint, base: 'down', cell: 0.0062 };
+export { views } from './views.mjs';

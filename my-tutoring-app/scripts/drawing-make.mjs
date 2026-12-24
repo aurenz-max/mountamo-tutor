@@ -2,6 +2,7 @@
 //   node scripts/drawing-make.mjs excavator hammer     look: writes qa/drawings/previews/<id>.svg and .png (and -moving.svg)
 //   node scripts/drawing-make.mjs excavator --still    only the still, which is much quicker to look at
 //   node scripts/drawing-make.mjs excavator --keep     ...and puts it in the library (backend/assets/pictures-drawn)
+//   node scripts/drawing-make.mjs excavator --views    only its parts and inside views, over the drawing the library has; with --keep too
 //   node scripts/drawing-make.mjs --all --keep         every spec
 //   node scripts/drawing-make.mjs --list               what is in the library, as one table
 import { createHash } from 'node:crypto';
@@ -10,13 +11,14 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
-import { drawLiving } from '../qa/drawings/kit/living.mjs';
+import { drawLiving, room } from '../qa/drawings/kit/living.mjs';
+import { inFrame, livingViews } from '../qa/drawings/kit/living-views.mjs';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
-import { dress, labelsOf, together } from '../qa/drawings/kit/views.mjs';
+import { dress, labelsOf, pointAt, together } from '../qa/drawings/kit/views.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
 const library = resolve(root, '../backend/assets/pictures-drawn'), indexFile = resolve(library, 'index.json');
-const args = process.argv.slice(2), keep = args.includes('--keep'), quick = args.includes('--still');
+const args = process.argv.slice(2), keep = args.includes('--keep'), quick = args.includes('--still'), only = args.includes('--views');
 if (keep && quick) throw new Error('--still is for looking: a kept drawing needs its moving form too');
 const readIndex = () => (existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : { pictures: [] });
 let index = readIndex();
@@ -56,13 +58,18 @@ let failed = 0;
 for (const id of ids) {
   const t = Date.now(), spec = JSON.parse(readFileSync(resolve(specs, id, 'spec.json'), 'utf8'));
   const { build, view, motion, creature, ground = true, views } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
-  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs'), quick) : drawSvg(model, camera(view), { motion: quick ? undefined : motion, ground, night: true });
+  const kept0 = only && index.pictures.find(p => p.id === `${id}-drawing`);
+  if (only && !kept0) throw new Error(`${id} is not in the library yet: keep it without --views first`);
+  const stored = kept0 && { ...kept0.forms.drawing, svg: readFileSync(resolve(library, kept0.forms.drawing.file), 'utf8') }, pose = creature && [creature.build(creature.still ?? 0)];
+  const model = creature ? null : build(), drawn = stored ? { ...stored, ...(creature ? { box: room(pose, camera(creature.view)) } : {}) } : creature ? await drawLiving(resolve(specs, id, 'model.mjs'), quick) : drawSvg(model, camera(view), { motion: quick ? undefined : motion, ground, night: true });
   // The same machine with one colour for each part, and with its shell faded (kit/views.mjs).
-  const names = Object.keys(views ?? {}).filter(way => views[way].shows), lens = names.length && camera(view);
-  const [whole, ...rest] = names.length ? together([drawn, ...names.map(way => drawSvg(dress((views[way].build ?? build)(), way, views[way]), lens, { night: true }))]) : [drawn];
+  const names = Object.keys(views ?? {}).filter(way => views[way].shows), lens = names.length && (creature ? inFrame(creature, drawn.box) : camera(view)), living = names.length && creature ? livingViews(creature, views, drawn) : null;
+  if (stored && drawn.box && (drawn.box[2] !== drawn.width || drawn.box[3] !== drawn.height)) throw new Error(`${id}: its drawing in the library is older than its model: keep it without --views first`);
+  const shows = {}, solid = (way) => { const m = dress((views[way].build ?? build)(), way, views[way]); shows[way] = pointAt(m, way, views[way].shows, lens); return drawSvg(m, lens, { night: true }); };
+  const [whole, ...rest] = living ? [drawn, ...names.map(way => { shows[way] = living[way].shows; return living[way]; })] : names.length ? together([drawn, ...names.map(solid)]) : [drawn];
   // The library's own picture keeps its close frame. `frame` is the one all the views share.
   if (names.length) drawn.frame = /viewBox="([^"]+)"/.exec(whole.svg)[1];
-  const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf(views[way], lens, rest[i].svg) }]);
+  const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf({ shows: shows[way] }, lens, rest[i].svg) }]);
   for (const [way, made] of ways) { writeFileSync(resolve(previews, `${id}-${way}.svg`), made.svg); writeFileSync(resolve(previews, `${id}-${way}.png`), new Resvg(made.svg, { background: '#0b1224', fitTo: { mode: 'width', value: 1200 } }).render().asPng()); }
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
@@ -77,7 +84,8 @@ for (const id of ids) {
   await alone(() => {
   const forms = {};
   for (const [form, made] of [['drawing', drawn], ['moving', drawn.moving], ...ways]) {
-    if (!made) continue;
+    if (!made) { if (only && form === 'moving' && kept0.forms.moving) forms.moving = kept0.forms.moving; continue; }
+    if (only && form === 'drawing') { const { svg, box, ...same } = made; forms.drawing = same; continue; }
     const { svg, width, height } = made;
     const file = `${createHash('sha256').update(svg).digest('hex').slice(0, 16)}.svg`;
     writeFileSync(resolve(library, file), svg);
@@ -85,7 +93,7 @@ for (const id of ids) {
   }
   const { words, emoji = [], two_meanings, subject, about, kind, shows, moves, lesson } = spec, kept = `${id}-drawing`, old = index.pictures.find(p => p.id === kept);
   index.pictures = [...index.pictures.filter(p => p.id !== kept), {
-    id: kept, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, ...(names.length ? { says: Object.fromEntries(['whole', ...names].map(way => [way, views[way].says])), ...(views.topics ? { topics: views.topics } : {}) } : {}), ...(lesson ? { lesson } : {}), about, kind, shows, parts, ...(drawn.moving && moves ? { moves } : {}), forms,
+    id: kept, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, ...(names.length ? { says: Object.fromEntries(['whole', ...names].map(way => [way, views[way].says])), ...(views.topics ? { topics: views.topics } : {}) } : {}), ...(lesson ? { lesson } : {}), about, kind, shows, parts, ...(forms.moving && moves ? { moves } : {}), forms,
     ...(old?.named && old.forms.drawing.file === forms.drawing.file ? { named: old.named } : {}), source: { kind: 'drawn', spec: `my-tutoring-app/qa/drawings/specs/${id}` },
   }].sort((a, b) => (a.id < b.id ? -1 : 1));
   writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');

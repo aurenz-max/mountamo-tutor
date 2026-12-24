@@ -46,3 +46,4 @@ export function paint(name, u, up, side, p) {
   return name;
 }
 export const creature = { view: { from: [-4.4, 1.7, 5.6], to: [0.1, 0.05, 0], fov: 17, size: 1000 }, motion: { seconds: 0.5, frames: 14 }, still: 0.06, floating: true, fill: 0.3, build, mats, paint, base: 'fuzz', cell: 0.0072 };
+export { views } from './views.mjs';

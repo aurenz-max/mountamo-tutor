@@ -15,3 +15,4 @@ export function paint(name, u, up, side, p) {
   return ['skin', palmLines(p[0], p[1])];
 }
 export const creature = { view: { from: [-1.4, 1.4, 9.6], to: [0.1, 0.5, 0], fov: 17.5, size: 900 }, floating: true, fill: 0.24, build, mats, paint, base: 'skin', cell: 0.014 };
+export { views } from './views.mjs';

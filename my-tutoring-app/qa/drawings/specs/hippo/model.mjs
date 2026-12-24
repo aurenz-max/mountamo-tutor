@@ -47,3 +47,4 @@ export function paint(name, u, up, side, p) {
   return ['skin', crease * folds * (1 + 0.45 * pink)];
 }
 export const creature = { view: { from: [-5.6, 2.0, 7.6], to: [-0.18, 0.62, 0], fov: 18.2, size: 1000 }, motion: { seconds: 1.5, frames: 22 }, still: 0.36, step: 0.05, fill: 0.24, build, mats, paint, base: 'skin', cell: 0.0104 };
+export { views } from './views.mjs';
