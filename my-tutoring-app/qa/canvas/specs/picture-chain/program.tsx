@@ -58,7 +58,7 @@ function Display({ params, lumina }) {
   const endMark = (x, right) => {
     if (ends === 'size') return <circle cx={x} cy={SLOT_Y + 90} r={right ? 16 : 6} fill="#94a3b8" />;
     const pics = Array.isArray(ends) ? ends : ['', ''];
-    return <text x={x} y={SLOT_Y + 92} textAnchor="middle" dominantBaseline="middle" fontSize="30">{right ? pics[1] : pics[0]}</text>;
+    return sign(right ? pics[1] : pics[0], x, SLOT_Y + 91);
   };
 
   const card = id => {
@@ -69,15 +69,24 @@ function Display({ params, lumina }) {
     return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.08 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-50" y="-50" width="100" height="100" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-      <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize={fs}>{it.pic}</text>
+      {it.pic === '🐣' ? hatching(fs * 1.15) : <Drawn lift y="1" textAnchor="middle" dominantBaseline="middle" fontSize={it.draw === undefined ? fs * 1.2 : fs}>{it.pic}</Drawn>}
     </g>;
   };
+
+  // The start and the finish of a chain are signs, not things: a plain 1, and a chequered flag.
+  const sign = (s, x, y) => (s === '🏁'
+    ? <g><path d={`M ${x - 14} ${y - 17} V ${y + 18}`} stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />{Array.from({ length: 12 }, (_, k) => <rect key={k} x={x - 12 + (k % 4) * 7} y={y - 16 + Math.floor(k / 4) * 7} width="7" height="7" fill={(k + Math.floor(k / 4)) % 2 ? '#1e293b' : '#f1f5f9'} />)}<rect x={x - 12} y={y - 16} width="28" height="21" fill="none" stroke="#cbd5e1" strokeWidth="1" /></g>
+    : s === '1️⃣' ? <g><circle cx={x} cy={y} r="16" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" /><text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontSize="20" fontWeight="700" fill="#e2e8f0">1</text></g>
+      : <Drawn x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="38">{s}</Drawn>);
+  // The library has a chick but no hatching one, so this one is drawn here, coming out of its cracked shell.
+  const hatching = fs => <g><path d={`M ${-fs * 0.36} ${fs * 0.06} q ${fs * 0.36} ${-fs * 0.24} ${fs * 0.72} 0 z`} fill="#c9b48e" /><g transform={`scale(${fs / 100})`}><path d="M -29 22 Q -33 -4 -18 -14 Q -24 -46 2 -47 Q 27 -46 21 -14 Q 34 -4 29 22 Z" fill="#f2c22e" /><path d="M -29 22 Q -33 -4 -18 -14 Q -24 -46 2 -47 Q 27 -46 21 -14 Q 34 -4 29 22 Z" fill={Art.fill.sheen} opacity="0.6" stroke="#ffe99a" strokeWidth="2" /><path d="M 0 -47 q -3 -8 -9 -8 M 3 -47 q 1 -9 7 -10" stroke="#ffe99a" strokeWidth="2.5" strokeLinecap="round" fill="none" /><path d="M -31 -31 L -17 -37 L -16 -25 Z" fill="#ee8a22" stroke="#ffc27a" strokeWidth="1.2" strokeLinejoin="round" /><circle cx="-7" cy="-33" r="4" fill="#1d1408" /><circle cx="-8.3" cy="-34.4" r="1.3" fill="#fff" /><path d="M 10 -4 Q 25 0 21 14" fill="none" stroke="#c98f12" strokeWidth="2.5" strokeLinecap="round" /></g>
+    <path d={`M ${-fs * 0.42} ${fs * 0.04} l ${fs * 0.12} ${fs * 0.13} l ${fs * 0.14} ${-fs * 0.15} l ${fs * 0.15} ${fs * 0.16} l ${fs * 0.15} ${-fs * 0.16} l ${fs * 0.14} ${fs * 0.15} l ${fs * 0.14} ${-fs * 0.13} Q ${fs * 0.44} ${fs * 0.52} 0 ${fs * 0.52} Q ${-fs * 0.44} ${fs * 0.52} ${-fs * 0.42} ${fs * 0.04} Z`} fill="#f1e2c6" /><path d={`M ${-fs * 0.42} ${fs * 0.04} l ${fs * 0.12} ${fs * 0.13} l ${fs * 0.14} ${-fs * 0.15} l ${fs * 0.15} ${fs * 0.16} l ${fs * 0.15} ${-fs * 0.16} l ${fs * 0.14} ${fs * 0.15} l ${fs * 0.14} ${-fs * 0.13} Q ${fs * 0.44} ${fs * 0.52} 0 ${fs * 0.52} Q ${-fs * 0.44} ${fs * 0.52} ${-fs * 0.42} ${fs * 0.04} Z`} fill={Art.fill.shade} stroke="#fff6e2" strokeWidth="1.8" strokeLinejoin="round" /></g>;
 
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         <defs><marker id="pc-arr" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8" /></marker></defs>
         <line x1={sx0 + 20} y1={SLOT_Y + 90} x2={sx0 + N * slotW - 24} y2={SLOT_Y + 90} stroke="#94a3b8" strokeWidth="3" markerEnd="url(#pc-arr)" />
         {endMark(sx0 - 8, false)}

@@ -12,7 +12,8 @@
   "polish": [
     "An open build: many first letters make a real word, and the goal reads the word, so every one is met.",
     "Each problem takes a said answer through the say-any rhyme rule; the misrule is a word that starts like the family word.",
-    "Problem 4 draws every tile the same colour (USER 2026-12-21: no step jumps to an empty mat before Make a Word)."
+    "Problem 4 draws every tile the same colour (USER 2026-12-21: no step jumps to an empty mat before Make a Word).",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

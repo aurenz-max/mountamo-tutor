@@ -73,16 +73,19 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Word Tree" caption={pickMode ? 'Tap the root that grows every word on the tree. Read each clue.' : 'Tap a leaf, then tap a spot on a branch to make the word on its clue.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x="70" y={TOP} width="56" height={RB + 10 - TOP} rx="12" fill="#78350f" />
+        <Art.Defs /><rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        {/* a trunk that widens to its roots, with bark, and a cut top */}
+        <g style={{ pointerEvents: 'none' }}>{['#7a4a21', Art.fill.cylinder].map(f => <path key={f} d={`M 74 ${TOP + 6} H 122 Q 122 ${RB - 90} 130 ${RB - 30} Q 136 ${RB + 30} 176 ${RB + 74} H 20 Q 60 ${RB + 30} 66 ${RB - 30} Q 74 ${RB - 90} 74 ${TOP + 6} Z`} fill={f} />)}
+          <path d={`M 84 ${TOP + 24} Q 80 ${TOP + 90} 84 ${TOP + 150} M 98 ${TOP + 40} Q 102 ${TOP + 120} 97 ${RB - 20} M 112 ${TOP + 20} Q 116 ${TOP + 70} 112 ${TOP + 130} M 82 ${RB - 70} Q 80 ${RB - 40} 76 ${RB - 14} M 116 ${RB - 80} Q 118 ${RB - 40} 122 ${RB - 14}`} stroke="#4a2a10" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <path d={`M 74 ${TOP + 6} Q 74 ${RB - 90} 66 ${RB - 30}`} stroke="#c98d4e" strokeWidth="2.5" fill="none" /><ellipse cx="98" cy={TOP + 6} rx="24" ry="7" fill="#d9a86a" stroke="#f3cf9b" strokeWidth="2" /><ellipse cx="98" cy={TOP + 6} rx="13" ry="3.6" fill="none" stroke="#a9713a" strokeWidth="1.5" /></g>
         <rect x="24" y={RB} width="148" height="64" rx="12" fill="#92400e" stroke="#fbbf24" strokeWidth="2.5" />
         <text x="98" y={RB + 26} textAnchor="middle" dominantBaseline="middle" fontSize="26" fontWeight="800" fill="#fef3c7">{rootText || '?'}</text>
         {params.meaning ? <text x="98" y={RB + 52} textAnchor="middle" fontSize="15" fill="#fde68a">{'"' + params.meaning + '"'}</text> : null}
         {branches.map((b, i) => {
           const y = rowY(i);
           return <g key={b.id}>
-            <path d={`M126 ${y + 6} Q ${PX - 30} ${y + 6} ${PX - 6} ${y}`} stroke="#78350f" strokeWidth="10" fill="none" />
-            <text x={PX} y={y - 34} fontSize="18" fill="#e2e8f0">{'🗒 ' + b.clue}</text>
+            <path d={`M126 ${y + 6} Q ${PX - 30} ${y + 6} ${PX - 6} ${y}`} stroke="#7a4a21" strokeWidth="12" fill="none" strokeLinecap="round" /><path d={`M124 ${y + 2} Q ${PX - 30} ${y + 2} ${PX - 6} ${y - 3}`} stroke="#c98d4e" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+            <g fill="none" stroke="#94a3b8" strokeWidth="1.8" strokeLinecap="round"><rect x={PX} y={y - 49} width="13" height="17" rx="2" /><path d={`M ${PX + 3.5} ${y - 43.5} h 6 M ${PX + 3.5} ${y - 38.5} h 6`} /></g><text x={PX + 21} y={y - 34} fontSize="18" fill="#e2e8f0">{b.clue}</text>
             {spot(b, 'pre', PX, y)}
             <rect x={PX + SW + 6} y={y - 24} width={RW} height="48" rx="8" fill="#92400e" stroke="#fbbf24" strokeWidth="2" />
             <text x={PX + SW + 6 + RW / 2} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={FS} fontWeight="800" fill="#fef3c7">{rootText || '?'}</text>
@@ -95,8 +98,10 @@ function Display({ params, lumina }) {
           const on = pickMode ? root === l.id : pick === l.id;
           const label = pickMode ? l.text : (l.side === 'pre' ? l.text + '-' : '-' + l.text);
           return <g key={l.id} id={(pickMode ? 'root-' : 'leaf-') + l.id} onClick={() => (pickMode ? tapRoot(l.id) : tapLeaf(l.id))} style={{ cursor: 'pointer' }}>
-            <rect x={x} y={y} width="146" height="54" rx={pickMode ? 10 : 27} fill={pickMode ? '#92400e' : '#22c55e'}
-              stroke={on ? '#38bdf8' : (pickMode ? '#fbbf24' : '#15803d')} strokeWidth={on ? 5 : 2} />
+            <rect x={x} y={y} width="146" height="54" rx={pickMode ? 10 : 27} fill={pickMode ? '#92400e' : '#4ade80'}
+              stroke={on ? '#38bdf8' : (pickMode ? '#fbbf24' : '#bbf7d0')} strokeWidth={on ? 5 : 2} />
+            {/* a leaf: light on top, a middle vein to its two ends */}
+            {!pickMode && <g style={{ pointerEvents: 'none' }}><rect x={x} y={y} width="146" height="54" rx="27" fill={Art.fill.shade} opacity="0.6" /><path d={`M ${x + 5} ${y + 27} H ${x + 24} M ${x + 122} ${y + 27} H ${x + 141} M ${x + 14} ${y + 27} l 9 -10 M ${x + 14} ${y + 27} l 9 10 M ${x + 132} ${y + 27} l -9 -10 M ${x + 132} ${y + 27} l -9 10`} stroke="#15803d" strokeWidth="2" fill="none" strokeLinecap="round" /></g>}
             <text x={x + 73} y={y + 29} textAnchor="middle" dominantBaseline="middle" fontSize={FS} fontWeight="800" fill={pickMode ? '#fef3c7' : '#052e16'}>{label}</text>
           </g>;
         })}

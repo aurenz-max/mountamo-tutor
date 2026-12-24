@@ -44,11 +44,10 @@ function Display({ params, lumina }) {
     if (thing === 'bear') {
       const k = [0.28, 0.62, 0.84, 1.04, 1.25][s.size ?? 2], c = COLORS[s.color ?? 0];
       return <g>
-        <ellipse cx={cx} cy={ground - 48 * k} rx={46 * k} ry={50 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
-        <circle cx={cx} cy={ground - 118 * k} r={32 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
-        <circle cx={cx - 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
-        <circle cx={cx + 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
-        <ellipse cx={cx} cy={ground - 108 * k} rx={13 * k} ry={9 * k} fill="#fde68a" />
+        <ellipse cx={cx} cy={ground + 2 * k} rx={58 * k} ry={9 * k} fill="#000" opacity="0.35" />
+        {[[-24, 144, 11, 11], [24, 144, 11, 11], [-28, 6, 17, 10], [28, 6, 17, 10], [-44, 66, 12, 24], [44, 66, 12, 24], [0, 48, 46, 50], [0, 118, 32, 32]].map(([x, y, rx, ry], i) => <g key={i}>{['base', 'light'].map(l => <ellipse key={l} cx={cx + x * k} cy={ground - y * k} rx={rx * k} ry={ry * k} fill={l === 'base' ? c : 'url(#moRound)'} stroke={l === 'base' ? Art.line(c) : 'none'} strokeWidth="2" />)}</g>)}
+        <ellipse cx={cx} cy={ground - 44 * k} rx={27 * k} ry={32 * k} fill="#fde68a" opacity="0.35" />
+        <ellipse cx={cx} cy={ground - 108 * k} rx={13 * k} ry={9 * k} fill="#fde68a" /><ellipse cx={cx} cy={ground - 108 * k} rx={13 * k} ry={9 * k} fill="url(#moRound)" />
         <circle cx={cx} cy={ground - 111 * k} r={4 * k} fill="#0f172a" />
         <circle cx={cx - 11 * k} cy={ground - 126 * k} r={3.5 * k} fill="#0f172a" /><circle cx={cx + 11 * k} cy={ground - 126 * k} r={3.5 * k} fill="#0f172a" />
       </g>;
@@ -56,19 +55,27 @@ function Display({ params, lumina }) {
     if (thing === 'cup') {
       const c = COLORS[s.color ?? 0], top = ground - 170, h = 150, lvl = (s.fill ?? 0) / 4;
       return <g>
-        <rect x={cx - 50} y={top + h * (1 - lvl) + 6} width="100" height={h * lvl - 6 > 0 ? h * lvl - 6 : 0} fill="#38bdf8" opacity="0.8" />
-        <path d={`M${cx - 56} ${top} v${h} q0 14 14 14 h84 q14 0 14 -14 v${-h}`} fill="none" stroke={c} strokeWidth="7" />
-        <path d={`M${cx + 56} ${top + 30} q36 0 36 40 q0 40 -36 40`} fill="none" stroke={c} strokeWidth="7" />
+        <ellipse cx={cx} cy={ground - 5} rx="74" ry="9" fill="#000" opacity="0.35" />
+        <path d={`M${cx - 53} ${top} v${h} q0 11 11 11 h84 q11 0 11 -11 v${-h} z`} fill="#0b1424" opacity="0.55" />
+        <rect x={cx - 50} y={top + h * (1 - lvl) + 6} width="100" height={h * lvl - 6 > 0 ? h * lvl - 6 : 0} fill="#38bdf8" /><rect x={cx - 50} y={top + h * (1 - lvl) + 6} width="100" height={h * lvl - 6 > 0 ? h * lvl - 6 : 0} fill={Art.fill.shade} />
+        {lvl > 0 && <ellipse cx={cx} cy={top + h * (1 - lvl) + 7} rx="50" ry="5" fill="#bae6fd" />}
+        <path d={`M${cx - 56} ${top} v${h} q0 14 14 14 h84 q14 0 14 -14 v${-h} M${cx + 56} ${top + 30} q36 0 36 40 q0 40 -36 40`} fill="none" stroke={Art.line(c)} strokeWidth="12.5" strokeLinecap="round" />
+        <path d={`M${cx - 56} ${top} v${h} q0 14 14 14 h84 q14 0 14 -14 v${-h}`} fill="none" stroke={c} strokeWidth="9" strokeLinecap="round" />
+        <path d={`M${cx + 56} ${top + 30} q36 0 36 40 q0 40 -36 40`} fill="none" stroke={c} strokeWidth="9" />
+        <path d={`M${cx - 58.5} ${top} v${h} q0 16 16 16 h40 M${cx + 57} ${top + 27} q38 0 38 40`} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity="0.4" />
+        <path d={`M${cx - 38} ${top + 14} v${h - 40}`} stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity="0.16" />
       </g>;
     }
     if (thing === 'door') {
       const c = COLORS[s.color ?? 0], o = s.open ?? 0, top = ground - 200, dw = 110;
       const panel = o === 0 ? dw : o === 1 ? dw * 0.55 : dw * 0.18;
       return <g>
-        <rect x={cx - dw / 2 - 10} y={top - 10} width={dw + 20} height="210" fill="#334155" />
+        <rect x={cx - dw / 2 - 10} y={top - 10} width={dw + 20} height="210" fill="#64748b" /><rect x={cx - dw / 2 - 10} y={top - 10} width={dw + 20} height="210" fill={Art.fill.shade} />
         <rect x={cx - dw / 2} y={top} width={dw} height="200" fill={o ? '#fde68a' : '#0f172a'} />
         <path d={`M${cx - dw / 2} ${top} l${panel} ${o ? 14 : 0} v${200 - (o ? 28 : 0)} l${-panel} ${o ? 14 : 0} z`} fill={c} stroke={Art.line(c)} strokeWidth="2" />
-        <circle cx={cx - dw / 2 + panel - 12} cy={top + 104} r="5" fill="#fbbf24" />
+        {[[0.1, 0.44], [0.54, 0.92]].map(([a, b]) => <g key={a}><path d={`M${cx - dw / 2 + panel * 0.16} ${top + 200 * a + 4} H${cx - dw / 2 + panel * 0.8} V${top + 200 * b - 4} H${cx - dw / 2 + panel * 0.16} Z`} fill="#000" opacity="0.2" /><path d={`M${cx - dw / 2 + panel * 0.16} ${top + 200 * b - 4} H${cx - dw / 2 + panel * 0.8} V${top + 200 * a + 4}`} fill="none" stroke="#fff" strokeWidth="2" opacity="0.35" /></g>)}
+        <path d={`M${cx - dw / 2} ${top} l${panel} ${o ? 14 : 0} v${200 - (o ? 28 : 0)} l${-panel} ${o ? 14 : 0} z`} fill={Art.fill.shade} />
+        <circle cx={cx - dw / 2 + panel - 9} cy={top + 104} r="5.5" fill="#fbbf24" /><circle cx={cx - dw / 2 + panel - 10.5} cy={top + 102} r="2" fill="#fff" opacity="0.8" />
       </g>;
     }
     const heat = s.heat ?? 2, glow = ['#38bdf8', '#7dd3fc', '#fbbf24', '#f97316', '#dc2626'][heat];
@@ -76,8 +83,9 @@ function Display({ params, lumina }) {
     return <g transform={`translate(${cx} ${ground}) scale(${pk}) translate(${-cx} ${-ground})`}>
       {heat === 3 && <ellipse cx={cx} cy={ground - 82} rx="100" ry="62" fill="#f97316" opacity="0.18" />}
       {heat === 4 && [0, 1, 2].map(i => <path key={i} d={`M${cx - 40 + i * 40} ${ground - 4} q-10 -18 0 -30 q10 12 0 30`} fill="#f97316" opacity="0.85" />)}
-      <rect x={cx - 80} y={ground - 130} width="160" height="96" rx="14" fill="#64748b" stroke={glow} strokeWidth="5" />
-      <rect x={cx - 92} y={ground - 140} width="184" height="16" rx="8" fill="#94a3b8" />
+      <rect x={cx - 80} y={ground - 130} width="160" height="96" rx="14" fill="#64748b" stroke={glow} strokeWidth="5" /><rect x={cx - 78} y={ground - 128} width="156" height="92" rx="12" fill="url(#moSteel)" />
+      {[-1, 1].map(d => <path key={d} d={`M${cx + d * 82} ${ground - 104} h${d * 16} q${d * 8} 0 ${d * 8} 9 q0 9 ${d * -8} 9 h${d * -16}`} fill="none" stroke="#94a3b8" strokeWidth="7" />)}
+      <rect x={cx - 92} y={ground - 140} width="184" height="16" rx="8" fill="#94a3b8" /><rect x={cx - 92} y={ground - 140} width="184" height="16" rx="8" fill="url(#moSteel)" />
       {heat === 4 && [0, 1, 2].map(i => <path key={'s' + i} d={`M${cx - 40 + i * 40} ${ground - 150} q12 -16 0 -32 q-12 -16 0 -30`} fill="none" stroke="#e2e8f0" strokeWidth="4" opacity="0.6" />)}
       {heat <= 1 && [0, 1, 2].map(i => <Drawn key={'i' + i} x={cx - 50 + i * 50} y={ground - 168} textAnchor="middle" fontSize={heat ? 18 : 28}>❄️</Drawn>)}
     </g>;
@@ -98,10 +106,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Make the Opposite" caption="Use the buttons under the picture to change it.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <defs>
+          <radialGradient id="moRound" cx="0.36" cy="0.28" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.42" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.42" /></radialGradient>
+          <linearGradient id="moSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.4" /><stop offset="0.22" stopColor="#fff" stopOpacity="0.45" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.05" /><stop offset="1" stopColor="#000" stopOpacity="0.45" /></linearGradient>
+          <linearGradient id="moWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#131d33" /><stop offset="1" stopColor="#24344f" /></linearGradient>
+        </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {[0, 1].map(side => <g key={side}>
-          <rect x={px(side)} y={PY} width={PW} height={PH} rx="14" fill="#1e293b" stroke={(side === 1) !== reverse ? '#94a3b8' : '#475569'} strokeWidth="2" strokeDasharray={(side === 1) !== reverse ? '6 5' : '0'} />
-          <rect x={px(side) + 2} y={PY + PH - 26} width={PW - 4} height="24" fill="#334155" />
+          <rect x={px(side)} y={PY} width={PW} height={PH} rx="14" fill="url(#moWall)" stroke={(side === 1) !== reverse ? '#94a3b8' : '#475569'} strokeWidth="2" strokeDasharray={(side === 1) !== reverse ? '6 5' : '0'} />
+          <rect x={px(side) + 2} y={PY + PH - 26} width={PW - 4} height="24" fill="#6b4526" /><rect x={px(side) + 2} y={PY + PH - 26} width={PW - 4} height="24" fill={Art.fill.wood} opacity="0.6" />
           {draw((side === 1) !== reverse ? set : base, px(side))}
         </g>)}
         {props.map((p, r) => {

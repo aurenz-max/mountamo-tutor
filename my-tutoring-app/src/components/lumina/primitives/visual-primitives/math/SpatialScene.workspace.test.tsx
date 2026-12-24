@@ -16,6 +16,7 @@ import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContrac
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
 import { getComponentById } from '../../../service/manifest/catalog';
 import type { SpatialSceneChallenge } from './SpatialScene';
+import { shownIn } from '../../../ui/shownIn';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -67,7 +68,7 @@ it('follow directions: a wrong step is a checked miss that keeps the placed step
   cell(h, 2, 2);
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   h.dispatch('retry');
-  expect(h.view.container.querySelector('[data-pip-object="cell-1-1"]')!.textContent).toContain('⚽');
+  expect(shownIn(h.view.container.querySelector('[data-pip-object="cell-1-1"]'))).toContain('⚽');
   cell(h, 0, 1);
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });

@@ -57,9 +57,8 @@ function Display({ params, lumina }) {
     });
   };
 
-  const SKIN_LINE = '#0f172a';
   const person = p => {
-    const dir = p.dir || 1, x = p.x, skin = p.skin || '#e0ac69', shirt = p.shirt || '#3b82f6';
+    const dir = p.dir || 1, x = p.x, skin = '#e8955a', shirt = p.shirt || '#3b82f6';
     const lean = p.pose === 'back' ? -14 * dir : 0;
     const sh = { l: x - 30, r: x + 30, y: 178 };
     let hands;
@@ -71,25 +70,28 @@ function Display({ params, lumina }) {
     const fromR = p.pose === 'reach' || p.pose === 'back' ? (dir > 0 ? sh.l : sh.r) : sh.r;
     const headY = HEAD_Y + (p.pose === 'slump' ? 10 : 0);
     return <g key={p.id} transform={`rotate(${lean} ${x} ${GROUND})`}>
-      <line x1={x - 14} y1={250} x2={x - 18} y2={GROUND} stroke="#334155" strokeWidth="14" strokeLinecap="round" />
-      <line x1={x + 14} y1={250} x2={x + 18} y2={GROUND} stroke="#334155" strokeWidth="14" strokeLinecap="round" />
+      <ellipse cx={x} cy={GROUND + 4} rx="46" ry="6" fill="#020617" opacity="0.45" />
+      {[-1, 1].map(s => <g key={s}><line x1={x + s * 14} y1={250} x2={x + s * 17} y2={GROUND - 6} stroke="#3b5487" strokeWidth="16" strokeLinecap="round" /><line x1={x + s * 14 - 5} y1={256} x2={x + s * 17 - 5} y2={GROUND - 10} stroke="#8fb0ee" strokeOpacity="0.7" strokeWidth="1.5" />
+        <path d={`M ${x + s * 18 - 13} ${GROUND + 4} v -5 q 0 -8 12 -8 q 13 0 14 8 v 5 z`} fill="#dbe3f0" stroke="#fff" strokeWidth="1.2" /></g>)}
       {[fromL, fromR].map((sx, i) => <g key={i}>
-        <line x1={sx} y1={sh.y} x2={hands[i][0]} y2={hands[i][1]} stroke={shirt} strokeWidth="13" strokeLinecap="round" />
-        <circle cx={hands[i][0]} cy={hands[i][1]} r="9" fill={skin} stroke={SKIN_LINE} strokeWidth="1" />
+        <line x1={sx} y1={sh.y} x2={hands[i][0]} y2={hands[i][1]} stroke={shirt} strokeWidth="15" strokeLinecap="round" /><line x1={sx} y1={sh.y - 5} x2={hands[i][0]} y2={hands[i][1] - 5} stroke={Art.line(shirt)} strokeOpacity="0.7" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx={hands[i][0]} cy={hands[i][1]} r="9" fill={skin} stroke={Art.line(skin)} strokeWidth="1.2" />
       </g>)}
-      <rect x={x - 34} y={162} width="68" height="94" rx="22" fill={shirt} />
+      <rect x={x - 34} y={162} width="68" height="94" rx="22" fill={shirt} /><rect x={x - 34} y={162} width="68" height="94" rx="22" fill={Art.fill.shade} stroke={Art.line(shirt)} strokeWidth="1.8" />
       <rect x={x - 7} y={146} width="14" height="20" fill={skin} />
-      <circle id={'head-' + p.id} cx={x} cy={headY} r="44" fill={skin} stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />
+      <circle id={'head-' + p.id} cx={x} cy={headY} r="44" fill={skin} /><circle cx={x} cy={headY} r="44" fill={Art.fill.sheen} opacity="0.45" stroke={Art.line(skin)} strokeWidth="2.5" strokeDasharray="6 5" />
     </g>;
   };
 
+  // On a child only the head and neck of the drawing show, so the child keeps their own shirt.
   const faceAt = (kind, at, key, from, idAttr, opacity = 1) => (
     <g key={key} id={idAttr} opacity={opacity} transform={`translate(${at.x}, ${at.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(kind, from, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       {from === 'tray'
         ? <rect x="-44" y="-44" width="88" height="88" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
         : <circle r="46" fill="transparent" />}
-      <text y="4" textAnchor="middle" dominantBaseline="middle" fontSize={from === 'tray' ? 56 : 82}>{FACE[kind].pic}</text>
+      {from === 'tray' ? <Drawn y="4" textAnchor="middle" dominantBaseline="middle" lift fontSize="68">{FACE[kind].pic}</Drawn>
+        : <g clipPath="url(#head-cut)"><Drawn y="17" textAnchor="middle" dominantBaseline="middle" fontSize="112">{FACE[kind].pic}</Drawn></g>}
     </g>
   );
 
@@ -101,10 +103,11 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x="16" y={GROUND} width={W - 32} height="18" rx="9" fill="#14532d" />
-        {props.filter(t => t.puddle).map((t, i) => <ellipse key={'pd' + i} cx={t.x} cy={t.y} rx={t.size || 40} ry={(t.size || 40) * 0.32} fill={t.puddle} />)}
-        {props.filter(t => !t.puddle).map((t, i) => <text key={i} x={t.x} y={t.y} textAnchor="middle" dominantBaseline="middle" fontSize={t.size || 48}
-          transform={t.rot ? `rotate(${t.rot} ${t.x} ${t.y})` : undefined}>{t.pic}</text>)}
+        <Art.Scene w={W} h={H} place="meadow" time="day" ground={GROUND - 34} sun={false} clouds={0} life={false} decor={false} />
+        <clipPath id="head-cut"><path d="M -60 0 A 60 47 0 0 1 60 0 A 60 47 0 0 1 14 44 V 51 H -14 V 44 A 60 47 0 0 1 -60 0 Z" /></clipPath>
+        {props.filter(t => t.puddle).map((t, i) => <ellipse key={'pd' + i} cx={t.x} cy={t.y} rx={t.size || 40} ry={(t.size || 40) * 0.32} fill={t.puddle} stroke="#fff" strokeOpacity="0.7" strokeWidth="1.5" />)}
+        {props.filter(t => !t.puddle).map((t, i) => <Drawn key={i} x={t.x} y={t.y} textAnchor="middle" dominantBaseline="middle" lift fontSize={(t.size || 48) * 1.2}
+          transform={t.rot ? `rotate(${t.rot} ${t.x} ${t.y})` : undefined}>{t.pic}</Drawn>)}
         {people.map(person)}
         {people.filter(p => worn[p.id]).map(p => {
           const h = headAt(p);
@@ -113,7 +116,7 @@ function Display({ params, lumina }) {
         <rect x="16" y={TRAY_Y - 58} width={W - 32} height="116" rx="18" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {faces.map((k, i) => faceAt(k, { x: tx0 + i * trayW + trayW / 2, y: TRAY_Y }, 'tray-' + k, 'tray', 'face-' + k))}
         {held ? <g style={{ pointerEvents: 'none' }} transform={`translate(${drag.x}, ${drag.y})`}>
-          <text y="4" textAnchor="middle" dominantBaseline="middle" fontSize="76">{FACE[drag.kind].pic}</text>
+          <Drawn y="4" textAnchor="middle" dominantBaseline="middle" fontSize="84">{FACE[drag.kind].pic}</Drawn>
         </g> : null}
       </svg>
     </Panel>

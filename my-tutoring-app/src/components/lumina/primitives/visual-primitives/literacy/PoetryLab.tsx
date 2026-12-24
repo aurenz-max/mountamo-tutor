@@ -16,7 +16,9 @@ import {
   accentSoftBg,
   accentSoftBorder,
   accentText,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -328,6 +330,8 @@ const RhymeHunt: React.FC<PoetryLabProps> = ({ data, className, runtimePlanItemI
     );
   }
 
+  const modelArt = model ? drawnSet([...model.words, model.onsetFoil].map(w => w.emoji)) : null;
+
   return (
     <LuminaCard className={className}>
       <LuminaCardContent className="p-5 space-y-5">
@@ -346,8 +350,8 @@ const RhymeHunt: React.FC<PoetryLabProps> = ({ data, className, runtimePlanItemI
           {practice && <p className="text-center text-sm font-semibold text-amber-300">Practice poem</p>}
           {model && !practice && (
             <LuminaPanel data-lever="rhyme-model" className="flex flex-wrap items-center justify-center gap-4 text-center text-sm text-cyan-100">
-              <span><span aria-hidden>{model.words[0].emoji}</span> {model.words[0].word} + <span aria-hidden>{model.words[1].emoji}</span> {model.words[1].word}: rhyme</span>
-              <span><span aria-hidden>{model.words[0].emoji}</span> {model.words[0].word} + <span aria-hidden>{model.onsetFoil.emoji}</span> {model.onsetFoil.word}: same start, no rhyme</span>
+              <span><span aria-hidden className="text-2xl"><LuminaDrawn set={modelArt} emoji={model.words[0].emoji} grow={1.25} /></span> {model.words[0].word} + <span aria-hidden className="text-2xl"><LuminaDrawn set={modelArt} emoji={model.words[1].emoji} grow={1.25} /></span> {model.words[1].word}: rhyme</span>
+              <span><span aria-hidden className="text-2xl"><LuminaDrawn set={modelArt} emoji={model.words[0].emoji} grow={1.25} /></span> {model.words[0].word} + <span aria-hidden className="text-2xl"><LuminaDrawn set={modelArt} emoji={model.onsetFoil.emoji} grow={1.25} /></span> {model.onsetFoil.word}: same start, no rhyme</span>
             </LuminaPanel>
           )}
           <LuminaPanel className="space-y-1 text-center font-serif" aria-label="Poem">
@@ -373,7 +377,7 @@ const RhymeHunt: React.FC<PoetryLabProps> = ({ data, className, runtimePlanItemI
                   onClick={() => handleCandidateTap(candidate.word)}
                   className="min-h-28 p-3 text-center"
                 >
-                  <span className="block text-4xl" aria-hidden>{candidate.emoji}</span>
+                  <span className="block text-4xl" aria-hidden><LuminaDrawn set={drawnSet(cards.map(c => c.emoji))} emoji={candidate.emoji} grow={1.4} /></span>
                   <span className="mt-1 block text-lg font-semibold text-slate-100">{candidate.word}</span>
                 </LuminaAnswerChoice>
               );

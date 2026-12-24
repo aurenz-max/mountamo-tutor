@@ -15,3 +15,35 @@ export function build() {
   m.part('hose', () => { tube(m, smooth([[-0.2, 3.25, 0.05], [-0.75, 3.3, 0.15], [-1.12, 2.75, 0.25], [-1.08, 1.9, 0.35], [-0.95, 1.3, 0.45]], 34), 0.085, black, { n: 16 }); m.move(at(-0.95, 1.32, 0.45, -8), () => m.lathe({ line: [[0.24, -0.72], [0.23, -0.68], [0.11, -0.05], [0.12, 0.05]], n: 30, mat: black })); });
   return m;
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** Squeezed gas at the top pushes the water down, and up the tube in the middle. The front is cut away. Laid far to near. */
+function inside(m) {
+  const half = (r) => Array.from({ length: 25 }, (_, i) => { const a = Math.PI * i / 24; return [r * Math.cos(a), r * Math.sin(a)]; });
+  m.part('water', () => m.ext({ pts: half(0.62), axis: 'y', from: 0.1, to: 1.75, bevel: 0.03, mat: M.steel }));
+  m.part('gas', () => m.ext({ pts: half(0.6), axis: 'y', from: 1.79, to: 2.6, bevel: 0.03, mat: M.steel }));
+  m.part('tube', () => { m.rod([0, 0.3, 0.12], [0, 3.3, 0.12], 0.075, M.steel, { n: 18 }); m.lathe({ line: [[0.13, 0.16], [0.13, 0.3]], mat: M.steel, n: 24 }); });
+}
+export const views = {
+  whole: { says: 'A fire extinguisher is a red can that puts out small fires.' },
+  parts: {
+    says: 'A grown-up pulls the pin, points the hose at the fire and squeezes the handle.',
+    shows: [
+      { name: 'Pin', hue: 'pink', of: [(s) => s.part === 'handle' && !!s.hose], at: [-0.54, 3.5, 0.05], tells: 'It stops it spraying by accident.' },
+      { name: 'Handle', hue: 'amber', of: ['handle'], at: [0.6, 3.7, 0.1], tells: 'It lets the spray out when squeezed.' },
+      { name: 'Gauge', hue: 'purple', of: ['valve'], at: [-0.02, 3.13, 0.3], put: [78, 26], tells: 'It shows if it is ready.' },
+      { name: 'Hose', hue: 'cyan', of: ['hose'], at: [-1.1, 2.1, 0.4], tells: 'It points the spray at the fire.' },
+      { name: 'Tank', hue: 'blue', of: ['tank', 'label'], at: [0.45, 2.2, 0.5], tells: 'It holds the spray inside.' },
+    ],
+  },
+  inside: {
+    says: 'Gas is squeezed in at the top. It pushes the water up the tube and out of the hose.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Handle', hue: 'pink', of: [(s) => s.part === 'handle' && !s.hose], at: [0.6, 3.7, 0.1], tells: 'It opens the way out.' },
+      { name: 'Gas', hue: 'amber', of: ['gas'], at: [0.35, 2.3, 0], tells: 'It pushes hard on the water.' },
+      { name: 'Water', hue: 'blue', of: ['water'], at: [0.38, 1.1, 0], tells: 'It puts the fire out.' },
+      { name: 'Tube', hue: 'cyan', of: ['tube', 'hose'], at: [-1.1, 2.1, 0.4], tells: 'It carries the water out.' },
+    ],
+  },
+};

@@ -9,7 +9,8 @@
   "from": "qa/curriculum-coverage/la-k/audit.json family VO5",
   "program": "program.tsx",
   "polish": [
-    "Problem 2 draws the animals in reverse of their real size (the ant biggest), not all the same size as the audit's progression said, so the record's 'bigger picture means bigger thing' misconception has a problem that tests it"
+    "Problem 2 draws the animals in reverse of their real size (the ant biggest), not all the same size as the audit's progression said, so the record's 'bigger picture means bigger thing' misconception has a problem that tests it",
+    "2026-12-24: redrawn in Lumina's look: every picture in the chain is a library drawing; the sizes of the animals are as before. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "subject": "LANGUAGE_ARTS",

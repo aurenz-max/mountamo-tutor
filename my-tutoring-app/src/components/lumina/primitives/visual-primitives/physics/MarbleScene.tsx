@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { NIGHT_EXPOSURE, nightBackground } from '../../../things/nightSky3d';
 import { buildMarbleRun, MARBLE_VIEW, type MarbleSceneState, type MarbleTarget, type MarbleWorld } from './marble3d';
 import { buildTrack, type LoopChallenge } from './marbleModel';
 
@@ -35,9 +36,11 @@ const World: React.FC<Omit<MarbleSceneProps, 'className'>> = props => {
 
   useEffect(() => () => world.dispose(), [world]);
   useEffect(() => {
-    scene.background = new THREE.Color(0xa9d4f0);
-    return () => { scene.background = null; };
-  }, [scene]);
+    const night = nightBackground();
+    scene.background = night;
+    gl.toneMappingExposure = NIGHT_EXPOSURE;
+    return () => { scene.background = null; night.dispose(); };
+  }, [gl, scene]);
   useEffect(() => {
     const { target, pos } = startView(size.width / Math.max(1, size.height));
     camera.position.copy(pos);

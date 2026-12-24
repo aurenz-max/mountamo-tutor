@@ -211,7 +211,8 @@
     "The closed blade never drew: an objectBoundingBox gradient on a horizontal line has a zero-height box and renders nothing. The brass gradient is now in user space.",
     "House look: the how-to line moved from dim 13px text at the foot of the picture into the Panel caption (and now says how to work the blade); the own dark box and border around the picture are gone, the svg starts with a stage-colour rect, and the viewBox lost its empty 30px foot.",
     "Terminal letters and KNIFE SWITCH are 14px (were 12px, drawn at 11.2px); the wire cut target is 47px (was 41px).",
-    "Eval heal: terminal names (Side, Bottom, +, −) get a dark outline so they read over the lit bulb glass and the battery cap (Side was white on pale yellow, 1.02:1)."
+    "Eval heal: terminal names (Side, Bottom, +, −) get a dark outline so they read over the lit bulb glass and the battery cap (Side was white on pale yellow, 1.02:1).",
+    "12-24: a steel battery, a brass knife switch on a wooden block and glass bulbs with real caps. Only the drawing changed."
   ],
   "serves": {
     "subject": "SCIENCE",

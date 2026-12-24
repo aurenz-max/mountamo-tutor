@@ -24,7 +24,9 @@ import {
   LuminaPrompt,
   LuminaReadAloudGlyph,
   LuminaSectionLabel,
+  LuminaDrawn, LuminaStage, storyPlaceFor,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
@@ -147,19 +149,21 @@ const MODE_PROMPT: Record<OralSentenceStudioChallengeType, string> = {
  *  claim are said by the tutor. */
 const OpenStage: React.FC<{ item: OralOpenItem }> = ({ item }) => {
   const c = item.challenge;
+  const art = drawnSet([c.setting, ...c.characters, ...c.things].map(p => p.emoji));
   const figure = (word: string, emoji: string, extra?: React.ReactNode) => (
     <div key={word} className="relative max-w-32 text-center">
-      <span className="block text-6xl" role="img" aria-label={word}>{emoji}</span>
+      <span className="block text-6xl" role="img" aria-label={word}><LuminaDrawn set={art} emoji={emoji} grow={1.25} /></span>
       {extra}
     </div>
   );
   return (
     <LuminaPanel data-pip-object="stimulus" accent="cyan" className="overflow-hidden">
       <div className="relative min-h-56 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-sky-400/15 via-indigo-400/10 to-emerald-400/15 p-5">
-        <div className="absolute right-4 top-4 rounded-full bg-slate-950/45 px-3 py-1.5 text-xl" role="img" aria-label={c.setting.word}>
-          {c.setting.emoji}
+        {storyPlaceFor(c.setting.emoji) && <LuminaStage fill place={storyPlaceFor(c.setting.emoji)!} className="absolute inset-0 h-full w-full" />}
+        <div className="absolute right-4 top-4 z-10 rounded-full bg-slate-950/45 px-3 py-1.5 text-xl" role="img" aria-label={c.setting.word}>
+          <LuminaDrawn set={art} emoji={c.setting.emoji} grow={1.4} />
         </div>
-        <div className="flex min-h-44 items-end justify-center gap-6 pt-12 sm:gap-10">
+        <div className="relative flex min-h-44 items-end justify-center gap-6 pt-12 sm:gap-10">
           {c.characters.map((p) => figure(p.word, p.emoji,
             item.mode === 'two_voices' ? (
               <span data-open="speech-bubble" aria-label={`${nameOf(p)} speech bubble`}
@@ -315,7 +319,8 @@ const OralSentenceStudioSurface: React.FC<OralSentenceStudioProps> = ({ data, cl
                   <OpenStage item={currentItem} />
                 </PipWorkspace>
               </>
-            ) : (() => { const challenge = currentItem.challenge; return (<>
+            ) : (() => { const challenge = currentItem.challenge;
+              const sceneArt = drawnSet([challenge.settingEmoji, challenge.actorEmoji, challenge.actionEmoji, challenge.objectEmoji]); return (<>
             {challenge.type === 'use_story_words' && challenge.storyText && (
               <LuminaPanel accent="amber">
                 <LuminaSectionLabel>The story</LuminaSectionLabel>
@@ -351,32 +356,33 @@ const OralSentenceStudioSurface: React.FC<OralSentenceStudioProps> = ({ data, cl
               )}
 
               <div className="relative min-h-56 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-sky-400/15 via-indigo-400/10 to-emerald-400/15 p-5">
-                <div className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-slate-950/45 px-3 py-1.5 text-xs font-semibold text-slate-200">
-                  <span className="text-xl" role="img" aria-hidden>{challenge.settingEmoji}</span>
+                {storyPlaceFor(challenge.settingEmoji) && <LuminaStage fill place={storyPlaceFor(challenge.settingEmoji)!} className="absolute inset-0 h-full w-full" />}
+                <div className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-slate-950/45 px-3 py-1.5 text-xs font-semibold text-slate-200">
+                  <span className="text-xl" role="img" aria-hidden><LuminaDrawn set={sceneArt} emoji={challenge.settingEmoji} grow={1.4} /></span>
                   {challenge.settingLabel}
                 </div>
 
-                <div className="flex min-h-44 items-end justify-center gap-4 pt-12 sm:gap-8">
+                <div className="relative flex min-h-44 items-end justify-center gap-4 pt-12 sm:gap-8">
                   <div className="max-w-32 text-center">
                     <span className="block text-6xl" role="img" aria-label={challenge.actorLabel}>
-                      {challenge.actorEmoji}
+                      <LuminaDrawn set={sceneArt} emoji={challenge.actorEmoji} grow={1.25} />
                     </span>
-                    <span className="mt-2 block text-sm font-semibold text-slate-100">{challenge.actorLabel}</span>
+                    <span className="mt-2 block rounded-full bg-slate-950/70 px-2 py-0.5 text-sm font-semibold text-slate-100">{challenge.actorLabel}</span>
                   </div>
 
                   <div className="pb-7 text-center">
                     <span className="block text-4xl" role="img" aria-label={challenge.actionLabel}>
-                      {challenge.actionEmoji}
+                      <LuminaDrawn set={sceneArt} emoji={challenge.actionEmoji} grow={1.25} />
                     </span>
-                    <span className="mt-1 block text-xs font-semibold text-cyan-100">{challenge.actionLabel}</span>
+                    <span className="mt-1 block rounded-full bg-slate-950/70 px-2 py-0.5 text-xs font-semibold text-cyan-100">{challenge.actionLabel}</span>
                     <span className="mt-1 block text-xl text-cyan-200/70" aria-hidden>→</span>
                   </div>
 
                   <div className="max-w-32 text-center">
                     <span className="block text-6xl" role="img" aria-label={challenge.objectLabel}>
-                      {challenge.objectEmoji}
+                      <LuminaDrawn set={sceneArt} emoji={challenge.objectEmoji} grow={1.25} />
                     </span>
-                    <span className="mt-2 block text-sm font-semibold text-slate-100">{challenge.objectLabel}</span>
+                    <span className="mt-2 block rounded-full bg-slate-950/70 px-2 py-0.5 text-sm font-semibold text-slate-100">{challenge.objectLabel}</span>
                   </div>
                 </div>
               </div>
@@ -395,7 +401,7 @@ const OralSentenceStudioSurface: React.FC<OralSentenceStudioProps> = ({ data, cl
                     {/* Help: what the word means, as a picture of its own. Never a scene picture. */}
                     {leverOn(PICTURES_LEVER) && challenge.wordEmojis && (
                       <span data-lever="word-picture" className="mt-2 block text-4xl" role="img" aria-label={`${word} picture`}>
-                        {challenge.wordEmojis[index]}
+                        <LuminaDrawn set={drawnSet(challenge.wordEmojis)} emoji={challenge.wordEmojis[index]} grow={1.25} />
                       </span>
                     )}
                   </div>

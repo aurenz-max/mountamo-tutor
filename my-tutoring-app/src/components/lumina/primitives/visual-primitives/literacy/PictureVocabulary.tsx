@@ -30,7 +30,9 @@ import {
   LuminaPicture,
   answerStateClass,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -620,7 +622,7 @@ function PictureVocabularySurface({ data, className, runtimePlanItemId }: Pictur
                         {i > 0 && vocabModel.kind === 'opposite' && <span aria-hidden className="text-2xl text-cyan-300">↔</span>}
                         {i > 0 && vocabModel.kind === 'association' && <span aria-hidden className="text-2xl text-cyan-300">+</span>}
                         <div data-model-card={card.word} className="flex flex-col items-center gap-1">
-                          <span className="text-4xl" role="img" aria-label={card.word}>{card.emoji}</span>
+                          <span className="text-4xl" role="img" aria-label={card.word}><LuminaDrawn set={drawnSet(vocabModel.cards.map(c => c.emoji))} emoji={card.emoji} grow={1.25} /></span>
                           {vocabModel.kind === 'gradable_scale' && (
                             <span aria-hidden className="w-8 rounded-t bg-cyan-400/40" style={{ height: `${(i + 1) * 12}px` }} />
                           )}

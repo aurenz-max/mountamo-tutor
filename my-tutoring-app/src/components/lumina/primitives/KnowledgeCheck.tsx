@@ -63,7 +63,9 @@ import {
   LuminaChallengeCounter,
   LuminaPanel,
   motion,
+  LuminaDrawn,
 } from '../ui';
+import { drawnSet, namesColour } from '../things/things';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
 import { ProblemRenderer } from '../config/problemTypeRegistry';
 import { InsetRenderer, NumberSentenceTokens } from './problem-primitives/insets';
@@ -383,6 +385,12 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
 
   // ── Stage renderers ───────────────────────────────────────────────────────
 
+  /** Every picture on the menu is drawn, or none is. A question about colour keeps its emoji. */
+  const menuArt = (item: KnowledgeCheckItem) => {
+    const options = item.options ?? [];
+    return namesColour([item.prompt, ...options.map(o => o.text)]) ? null : drawnSet(options.map(o => o.emoji ?? ''));
+  };
+
   const menuCard = (
     item: KnowledgeCheckItem,
     option: { id: string; text: string; emoji?: string },
@@ -406,7 +414,7 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
           : 'border-white/10 bg-slate-800/40'}`;
     const inner = (
       <>
-        {option.emoji && <span className="text-4xl leading-none" aria-hidden>{option.emoji}</span>}
+        {option.emoji && <span className="text-4xl leading-none" aria-hidden><LuminaDrawn set={menuArt(item)} emoji={option.emoji} grow={1.4} /></span>}
         <span className={`${preReader ? 'text-lg' : 'text-sm'} text-slate-100`}>{option.text}</span>
       </>
     );

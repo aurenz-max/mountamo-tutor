@@ -8,7 +8,9 @@
   },
   "from": "written by Claude Code for the garbage truck interest topic",
   "program": "program.tsx",
-  "polish": [],
+  "polish": [
+    "12-24: a town at night with paved streets, a bin lorry, jerrycans and library drawings for the houses, bins and dump. Only the drawing changed."
+  ],
   "problems": [
     {
       "params": { "start": [0, 1], "dump": [4, 1], "bins": [[1, 1], [3, 0]], "fuel": 8, "closed": [] },

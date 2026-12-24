@@ -14,7 +14,8 @@
     "In the queue every animal faces the ticket window, so the way they face says where the queue starts.",
     "One ribbon per animal: a ribbon dropped on an animal that has one sends the old one back to the rack. A ribbon given in params (3rd on problem 4) cannot be moved.",
     "Shown only: every problem places two or more ribbons.",
-    "Misses: 1st on the biggest animal; ribbons pinned lane by lane from the top; 1st on the left of a queue that faces right; before and after swapped round a pinned 3rd; 7th one place too far."
+    "Misses: 1st on the biggest animal; ribbons pinned lane by lane from the top; 1st on the left of a queue that faces right; before and after swapped round a pinned 3rd; 7th one place too far.",
+    "12-24: library drawings for the animals and the ticket, a dirt track and a ticket booth at night, pleated rosettes. Only the drawing changed."
   ],
   "problems": [
     {

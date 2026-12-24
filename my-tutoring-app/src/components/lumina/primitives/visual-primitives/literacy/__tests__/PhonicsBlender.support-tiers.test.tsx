@@ -75,6 +75,7 @@ const bound = (data: PhonicsBlenderData) => {
 import { spokenKeyText } from '../../../../components/live-activity/spokenKey';
 import { blendKey, blendScene, phonicsBlenderItems, type BlendWord } from '../phonicsBlenderDomain';
 import { BLEND_LEVERS } from '../phonicsBlenderLevers';
+import { shownText } from '../../../../components/live-activity/runtime/testing/shownText';
 
 const makeData = (
   gradeLevel: string,
@@ -152,7 +153,7 @@ describe('phonics-blender tier · lever 1: showBlendPreview (segmentation help)'
   it('NO tier leaks the answer — no picture and no printed word at any tier', () => {
     for (const tier of [EASY, MEDIUM, HARD]) {
       const view = render(bound(makeData('1', tier)));
-      expect(screen.queryByText('🐱')).toBeNull();
+      expect(shownText(document.body)).not.toContain('🐱');
       expect(screen.queryByText('cat')).toBeNull();
       view.unmount();
     }

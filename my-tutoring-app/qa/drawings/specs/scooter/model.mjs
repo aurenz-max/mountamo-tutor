@@ -2,6 +2,8 @@
 import { at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { Laid, arc } from '../../kit/laid.mjs';
+import { vertsOf } from '../../kit/solids.mjs';
+import { battery, cog, hoses, tank } from '../../kit/workings.mjs';
 
 export const view = { from: [-5, 3.2, 9], to: [0, 1.0, 0], fov: 24, size: 1000 };
 
@@ -20,3 +22,41 @@ export function build() {
   m.part('handlebars', () => { m.rod([-0.84, 1.5, 0], [-0.76, 1.85, 0], 0.07, M.steel, { n: 14 }); m.rod([-0.7, 1.9, -0.52], [-0.7, 1.9, 0.52], 0.04, M.chrome, { n: 12 }); m.ext({ pts: round([[-1.02, 1.68], [-0.66, 1.68], [-0.64, 1.98], [-0.95, 2.0]], 0.1), from: -0.17, to: 0.17, bevel: 0.05, mat: red }); m.rod([-1.0, 1.85, 0], [-1.08, 1.84, 0], 0.14, M.lamp, { n: 30, bevel: 0.03 }); m.rod([-0.7, 1.9, 0.32], [-0.68, 1.9, 0.6], 0.062, black, { n: 14, bevel: 0.02 }); m.rod([-0.78, 1.95, 0.24], [-0.86, 2.3, 0.4], 0.018, M.chrome, { n: 8 }); m.move(at(-0.86, 2.36, 0.42), () => m.ext({ pts: circle(0.12, 28), from: -0.02, to: 0.03, bevel: 0.015, mat: M.chrome })); });
   return m;
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine is under the seat, and a belt takes its turning to the back wheel. Laid far to near. */
+function inside(m) {
+  battery(m, { x: [-0.62, -0.2], y: [0.4, 0.5], z: [-0.18, 0.18], cells: 4, posts: false });
+  hoses(m, 'battery', [[[-0.62, 0.48, 0], [-0.86, 0.7, 0], [-0.84, 1.4, 0], [-0.9, 1.82, 0]]], 0.022);
+  tank(m, { x: [0.45, 1.45], y: [0.98, 1.2], z: [-0.18, 0.2], part: 'fuel', straps: 0 });
+  hoses(m, 'fuel', [[[0.6, 1.0, 0.14], [0.56, 0.9, 0.16], [0.62, 0.82, 0.16]]], 0.022);
+  m.part('engine', () => { m.box({ x: [0.42, 0.9], y: [0.46, 0.72], z: [-0.18, 0.18], bevel: 0.04, r: 0.08, mat: M.steel }); for (let i = 0; i < 4; i++) m.box({ x: [0.48, 0.8], y: [0.73 + i * 0.055, 0.765 + i * 0.055], z: [-0.15, 0.15], bevel: 0.008, mat: M.worn }); });
+  const z = 0.21, wheelOf = (x, y, r, n) => m.move(at(x, y), () => m.ext({ pts: cog(r, n), holes: [circle(r * 0.35, 18)], from: z, to: z + 0.05, bevel: 0.006, crease: 10, mat: M.steel }));
+  m.part('belt', () => { wheelOf(0.66, 0.58, 0.1, 14); wheelOf(1.15, 0.44, 0.17, 24); });
+  hoses(m, 'belt', [[[0.67, 0.685, z + 0.03], [1.18, 0.61, z + 0.03]], [[0.64, 0.475, z + 0.03], [1.12, 0.27, z + 0.03]]], 0.024);
+}
+export const views = {
+  topics: ['motor scooter', 'moped'],
+  whole: { says: 'A motor scooter has two small wheels and a little engine.' },
+  parts: {
+    says: 'The rider sits on the seat and rests their feet on the floor.',
+    shows: [
+      { name: 'Mirror', hue: 'pink', of: [(s) => s.part === 'handlebars' && s.mat === M.chrome && Math.max(...vertsOf(s).map(p => p[1])) > 2.2], at: [-0.86, 2.36, 0.45], tells: 'It shows what is behind you.' },
+      { name: 'Handlebars', hue: 'purple', of: ['handlebars'], at: [-0.69, 1.9, 0.58], tells: 'They steer the front wheel.' },
+      { name: 'Seat', hue: 'amber', of: ['seat'], at: [1.0, 1.4, 0.24], tells: 'It is where the rider sits.' },
+      { name: 'Body', hue: 'blue', of: ['body', 'shield', 'mudguard'], at: [1.2, 1.1, 0.28], tells: 'It covers the engine.' },
+      { name: 'Floor', hue: 'orange', of: ['floor'], at: [-0.2, 0.52, 0.2], tells: 'It is where your feet go.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.15, 0.12, 0.13], tells: 'They roll along the road.' },
+    ],
+  },
+  inside: {
+    says: 'The little engine turns a belt, and the belt turns the back wheel.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Fuel', hue: 'blue', of: ['fuel'], at: [1.1, 1.1, 0.2], tells: 'It burns to make the engine go.' },
+      { name: 'Engine', hue: 'orange', of: ['engine'], at: [0.5, 0.82, 0.15], put: [48, 36], tells: 'It makes the scooter go.' },
+      { name: 'Belt', hue: 'cyan', of: ['belt'], at: [1.15, 0.34, 0.26], tells: 'It turns the back wheel.' },
+      { name: 'Battery', hue: 'amber', of: ['battery'], at: [-0.4, 0.45, 0.19], tells: 'It lights the lamp.' },
+    ],
+  },
+};

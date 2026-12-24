@@ -1,6 +1,10 @@
 function Display({ params, lumina }) {
   // A tool on the material does what it really does there; nothing says if the made thing is right.
   // params.project: 'card' | 'star' | 'tag' | 'crown'. params.tools: tray order. params.steps: false = finished picture only.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+
   const project = ['card', 'star', 'tag', 'crown'].includes(params.project) ? params.project : 'card';
   const showSteps = params.steps !== false;
   const TOOLS = { scissors: 'scissors', ruler: 'ruler', glue: 'glue stick', tape: 'tape', crayon: 'crayon', pencil: 'pencil', punch: 'hole punch' };
@@ -155,54 +159,52 @@ function Display({ params, lumina }) {
 
   const TOOL_PICS = {
     scissors: <g>
-      <path d="M -12 -5 L 32 7" stroke="#e2e8f0" strokeWidth="5" strokeLinecap="round" />
-      <path d="M -12 7 L 32 -5" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="-22" cy="-9" r="9" fill="none" stroke="#ef4444" strokeWidth="5" />
-      <circle cx="-22" cy="11" r="9" fill="none" stroke="#ef4444" strokeWidth="5" />
+      {[['M -14 -5 L 32 8', -9], ['M -14 7 L 32 -6', 11]].map(([d, y]) => <g key={y} fill="none" strokeLinecap="round"><path d={d} stroke="#f1f5f9" strokeWidth="6" /><path d={d} stroke="#8fa0ba" strokeWidth="3.4" /><circle cx="-22" cy={y} r="9" stroke="#fda4a4" strokeWidth="6.6" /><circle cx="-22" cy={y} r="9" stroke="#b81c2c" strokeWidth="4.4" /></g>)}
+      <circle cx="4" cy="1" r="2.6" fill={Art.fill.metal} stroke="#334155" />
     </g>,
     ruler: <g>
-      <rect x="-38" y="-10" width="76" height="20" rx="2" fill="#facc15" stroke="#a16207" strokeWidth="1.5" />
-      {Array.from({ length: 12 }, (_, i) => <line key={i} x1={-33 + i * 6} y1="-10" x2={-33 + i * 6} y2={i % 2 ? -5 : -1} stroke="#713f12" />)}
+      <rect x="-38" y="-10" width="76" height="20" rx="2" fill="#c98d3c" stroke="#ffdf9e" strokeWidth="1.5" />
+      <path d="M -36 5 H 30 M -20 8 H 36" stroke="#8a5a1c" strokeWidth="0.9" />
+      {Array.from({ length: 12 }, (_, i) => <line key={i} x1={-33 + i * 6} y1="-10" x2={-33 + i * 6} y2={i % 2 ? -5 : -1} stroke="#3b1f08" />)}
     </g>,
     glue: <g>
-      <rect x="-36" y="-8" width="9" height="16" rx="3" fill="#f8fafc" />
-      <rect x="-29" y="-12" width="46" height="24" rx="4" fill="#a855f7" stroke="#581c87" strokeWidth="1.5" />
-      <rect x="-18" y="-12" width="18" height="24" fill="#f3e8ff" opacity="0.85" />
-      <rect x="17" y="-13" width="17" height="26" rx="4" fill="#7e22ce" stroke="#581c87" strokeWidth="1.5" />
+      <rect x="-36" y="-8" width="9" height="16" rx="3" fill="#f1f5f9" stroke="#cbd5e1" />
+      {paint('#7a35b8', <rect x="-29" y="-12" width="46" height="24" rx="4" />, { width: 1.5 })}
+      <rect x="-18" y="-11" width="18" height="22" fill="#efe4fb" />
+      {paint('#5b2192', <rect x="17" y="-13" width="17" height="26" rx="4" />, { width: 1.5 })}
+      <path d="M 21 -11 V 11 M 25.5 -11 V 11 M 30 -11 V 11" stroke="#2f0f50" strokeWidth="1.4" /><path d="M -26 -9 H 14" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.6" />
     </g>,
-    crayon: <g stroke="#7f1d1d" strokeWidth="1.2">
-      <rect x="-30" y="-6" width="48" height="12" rx="2" fill="#dc2626" />
-      <rect x="-20" y="-6" width="28" height="12" fill="#fca5a5" stroke="none" />
-      <path d="M 18 -6 L 32 0 L 18 6 Z" fill="#dc2626" />
+    crayon: <g>
+      {paint('#c22430', <path d="M -30 -6 H 18 L 31 -2 Q 33 0 31 2 L 18 6 H -30 Z" />, { width: 1.4 })}
+      <rect x="-20" y="-6" width="28" height="12" fill="#e59ba0" /><path d="M -17 -6 V 6 M 5 -6 V 6 M -12 1 Q -6 -4 0 1" stroke="#7f1220" strokeWidth="1.2" fill="none" />
+      <path d="M -28 -3.6 H 16" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.4" />
     </g>,
-    pencil: <g stroke="#92400e">
-      <rect x="-36" y="-5" width="8" height="10" rx="2" fill="#f472b6" stroke="none" />
-      <rect x="-28" y="-5" width="46" height="10" fill="#fbbf24" />
-      <path d="M 18 -5 L 31 0 L 18 5 Z" fill="#fde68a" />
-      <path d="M 27 -1.6 L 31 0 L 27 1.6 Z" fill="#1e293b" stroke="none" />
+    pencil: <g>
+      <rect x="-37" y="-5" width="7" height="10" rx="2" fill="#d9718f" stroke="#ffc2d3" /><rect x="-31" y="-5.5" width="5" height="11" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
+      <rect x="-26" y="-5" width="44" height="10" fill="#d99a14" stroke="#ffe08a" strokeWidth="1.2" /><path d="M -26 -1.7 H 18 M -26 1.7 H 18" stroke="#8a5a08" strokeWidth="0.9" />
+      <path d="M 18 -5 L 31 0 L 18 5 Z" fill="#e8c090" stroke="#f5dcb8" /><path d="M 27 -1.6 L 31 0 L 27 1.6 Z" fill="#1e293b" />
     </g>,
     tape: <g>
-      <path d="M 10 14 L 34 20 L 32 26 L 8 20 Z" fill="rgba(226,232,240,0.7)" stroke="#94a3b8" />
-      <circle r="19" fill="rgba(226,232,240,0.55)" stroke="#cbd5e1" strokeWidth="2" />
-      <circle r="9" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
+      <path d="M 10 14 L 34 20 L 32 26 L 8 20 Z" fill="rgba(226,232,240,0.6)" stroke="#dbe5f5" />
+      <circle r="19" fill="#93a5bf" stroke="#f1f5f9" strokeWidth="2" /><circle r="15" fill="none" stroke="#dbe5f5" strokeOpacity="0.5" /><circle r="19" fill={Art.fill.shade} />
+      <circle r="10.5" fill="#8a5a2a" stroke="#e8c090" strokeWidth="1.4" /><circle r="7.5" fill="#0d1730" />
     </g>,
-    punch: <g stroke="#334155" strokeWidth="1.5">
-      <rect x="-32" y="2" width="64" height="15" rx="4" fill="#475569" />
-      <rect x="-30" y="-14" width="56" height="13" rx="6" fill="#94a3b8" />
-      <rect x="-6" y="-3" width="8" height="7" fill="#334155" />
-      <circle cx="20" cy="10" r="3.5" fill="#0f172a" stroke="none" />
+    punch: <g>
+      {paint('#3b4a66', <rect x="-32" y="2" width="64" height="15" rx="4" />, { width: 1.5 })}
+      {paint('#8593ab', <path d="M -30 -2 L -28 -10 Q -26 -14 -20 -14 H 20 Q 27 -13 27 -7 V -2 Z" />, { width: 1.5 })}
+      <rect x="-6" y="-3" width="8" height="7" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" /><circle cx="20" cy="10" r="3.5" fill="#0b1224" />
     </g>,
   };
 
   const mark = (m, i) => {
     const { x, y } = m, k = 'm' + i;
-    if (m.kind === 'snip') return <path key={k} d={`M ${x - 7} ${y - 8} L ${x} ${y + 4} L ${x + 7} ${y - 8} Z`} fill="#14532d" stroke="#0f172a" />;
+    if (m.kind === 'snip') return <path key={k} d={`M ${x - 7} ${y - 8} L ${x} ${y + 4} L ${x + 7} ${y - 8} Z`} fill="#0f3a2a" stroke="#0b1224" />;
     if (m.kind === 'glue') return <ellipse key={k} cx={x} cy={y} rx="17" ry="10" fill="rgba(255,255,255,0.45)" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" />;
     if (m.kind === 'tape') return <rect key={k} x={x - 18} y={y - 8} width="36" height="16" fill="rgba(226,232,240,0.6)" stroke="#94a3b8" transform={`rotate(-14 ${x} ${y})`} />;
     if (m.kind === 'crayon') return <path key={k} d={`M ${x - 18} ${y - 2} l 6 8 l 6 -12 l 6 12 l 6 -12 l 6 8`} fill="none" stroke="#dc2626" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />;
     if (m.kind === 'pencil') return <path key={k} d={`M ${x - 11} ${y + 4} L ${x + 11} ${y - 4}`} stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />;
     if (m.kind === 'pencil-dot') return <circle key={k} cx={x} cy={y} r="7" fill="#334155" />;
-    return <circle key={k} cx={x} cy={y} r="8" fill="#14532d" stroke="#0f172a" strokeWidth="1.5" />;
+    return <circle key={k} cx={x} cy={y} r="8" fill="#0f3a2a" stroke="#0b1224" strokeWidth="1.5" />;
   };
   const marksOn = on => marks.map((m, i) => (m.on === on ? mark(m, i) : null));
 
@@ -216,7 +218,7 @@ function Display({ params, lumina }) {
 
   const cardProject = () => {
     const half = (x, cx, t) => <g transform={t}>
-      <rect x={x} y={CARD.y} width={cut ? 120 : 240} height={CARD.h} rx="6" fill="#fce7f3" stroke="#be185d" strokeWidth="2" />
+      <rect x={x} y={CARD.y} width={cut ? 120 : 240} height={CARD.h} rx="6" fill="#e6cbd9" stroke="#fff" strokeWidth="1.6" />
       <polygon points={ptsStr(starPts(cx, 255, 26, 11))} fill="#f472b6" />
       {!cut && <polygon points={ptsStr(starPts(400, 255, 26, 11))} fill="#f472b6" />}
     </g>;
@@ -231,16 +233,16 @@ function Display({ params, lumina }) {
     const at = held('piece') || piece;
     const star = (c, fill, R = 78, r = 34) => <polygon points={ptsStr(starPts(c.x, c.y, R, r))} fill={fill} stroke="#a16207" strokeWidth="2" />;
     return <g>
-      <rect id="blue-card" x={BLUE.x} y={BLUE.y} width={BLUE.w} height={BLUE.h} rx="6" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="2" />
+      <rect id="blue-card" x={BLUE.x} y={BLUE.y} width={BLUE.w} height={BLUE.h} rx="6" fill="#5f8fce" stroke="#cfe3ff" strokeWidth="1.8" />
       {marksOn('blue card')}
-      <rect x={YELLOW.x} y={YELLOW.y} width={YELLOW.w} height={YELLOW.h} rx="4" fill="#fde68a" stroke="#ca8a04" strokeWidth="1.5" />
-      {cut ? star(STAR0, '#14532d') : dashedLine}
+      <rect x={YELLOW.x} y={YELLOW.y} width={YELLOW.w} height={YELLOW.h} rx="4" fill="#e3c566" stroke="#fff2c4" strokeWidth="1.5" />
+      {cut ? star(STAR0, '#0f3a2a') : dashedLine}
       {marksOn('yellow paper')}
       {!cut && marksOn('star')}
       {cut && <g id="piece" {...handlers('piece')} onPointerDown={e => { if (!joined) grab('piece', e); }}>
         {joined === 'glue' && <polygon points={ptsStr(starPts(at.x, at.y, 84, 38))} fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.8)" strokeWidth="2" />}
         {shadow(star(at, '#000'))}
-        {star(at, '#fde68a')}
+        {star(at, '#e3c566')}
         {!held('piece') && marksOn('star')}
         {joined === 'tape' && <g>{tapeStrip(at.x - 30, at.y - 32)}{tapeStrip(at.x + 32, at.y + 30)}</g>}
       </g>}
@@ -251,10 +253,10 @@ function Display({ params, lumina }) {
     const h = held('string'), end = h || stringEnd, tied = threaded && !h;
     const mid = { x: (end.x + ANCHOR.x) / 2 + 30, y: (end.y + ANCHOR.y) / 2 + 40 };
     return <g>
-      {sheet(TAG_SHEET, '#e0f2fe', '#0369a1')}
+      {sheet(TAG_SHEET, '#c9dcec', '#f1f8ff')}
       {!cut && marksOn('paper')}
       {cut && shadow(<rect x={TAG.x} y={TAG.y} width={TAG.w} height={TAG.h} />)}
-      <rect id="tag" x={TAG.x} y={TAG.y} width={TAG.w} height={TAG.h} fill="#e0f2fe" stroke={cut ? '#0369a1' : 'none'} strokeWidth="2" />
+      <rect id="tag" x={TAG.x} y={TAG.y} width={TAG.w} height={TAG.h} fill="#c9dcec" stroke={cut ? '#f1f8ff' : 'none'} strokeWidth="2" />
       <circle cx="160" cy="272" r="26" fill="#fde047" stroke="#a16207" strokeWidth="2" />
       <circle cx="151" cy="266" r="3" fill="#422006" /><circle cx="169" cy="266" r="3" fill="#422006" />
       <path d="M 148 280 Q 160 290 172 280" fill="none" stroke="#422006" strokeWidth="2.5" strokeLinecap="round" />
@@ -281,12 +283,12 @@ function Display({ params, lumina }) {
       const back = [{ x: 228, y: 300 }, { x: 452, y: 300 }, ...zigzag(452, 44.8, 5, 248, 284)];
       const d = 'M 210 290 L 210 322 Q 340 364 470 322 L 470 290 ' + zigzag(470, 43.33, 6, 236, 290).map(q => `L ${q.x.toFixed(1)} ${q.y}`).join(' ') + ' Z';
       return <g id="crown">
-        <polygon points={ptsStr(back)} fill="#a16207" stroke="#713f12" strokeWidth="2" />
-        <path d={d} fill="#facc15" stroke="#a16207" strokeWidth="2" />
-        <rect x="330" y="291" width="22" height="49" fill="#eab308" opacity="0.6" />
+        <polygon points={ptsStr(back)} fill="#7a5410" stroke="#d9a92a" strokeWidth="1.6" />
+        <path d={d} fill="#d9a92a" stroke="#fff0b8" strokeWidth="1.8" />
+        <rect x="330" y="291" width="22" height="49" fill="#b98a18" opacity="0.7" />
         <path d="M 330 290 L 330 341" stroke="#a16207" strokeWidth="1.5" />
         {marksOn('crown')}
-        {!joined && <path d="M 341 286 L 341 342" stroke="#14532d" strokeWidth="5" />}
+        {!joined && <path d="M 341 286 L 341 342" stroke="#0f3a2a" strokeWidth="5" />}
         {joined === 'tape' && <rect x="318" y="282" width="46" height="30" fill="rgba(226,232,240,0.6)" stroke="#94a3b8" />}
         {joined === 'glue' && <path d="M 327 262 L 327 338" stroke="rgba(255,255,255,0.85)" strokeWidth="4" strokeLinecap="round" />}
         <rect id="seam" x={SEAM.x} y={SEAM.y} width={SEAM.w} height={SEAM.h} fill="transparent" />
@@ -295,20 +297,20 @@ function Display({ params, lumina }) {
     const h = held('crown-end') || held('crown-start');
     const strip = fill => <polygon points={ptsStr(crownStrip)} fill={fill} stroke="#a16207" strokeWidth="2" />;
     return <g>
-      {sheet(CROWN_SHEET, '#fef9c3', '#ca8a04')}
+      {sheet(CROWN_SHEET, '#e9e2bd', '#fffbe0')}
       {!cut && marksOn('paper')}
-      {cut ? <g>{shadow(strip('#000'))}{strip('#facc15')}</g> : dashedLine}
+      {cut ? <g>{shadow(strip('#000'))}{strip('#d9a92a')}</g> : dashedLine}
       {marksOn('crown')}
       {cut && ['crown-start', 'crown-end'].map((k, i) => <g key={k} id={k} {...handlers(k)}>
         <rect x={i ? 540 : 68} y="140" width="72" height="112" fill="transparent" /><circle cx={i ? 590 : 96} cy="200" r="11" fill="#be185d" stroke="#fdf2f8" strokeWidth="2" />
       </g>)}
-      {h && <rect x={h.x - 22} y={h.y - 26} width="44" height="52" fill="#facc15" stroke="#a16207" strokeWidth="2" opacity="0.85" />}
+      {h && <rect x={h.x - 22} y={h.y - 26} width="44" height="52" fill="#d9a92a" stroke="#fff0b8" strokeWidth="2" opacity="0.85" />}
     </g>;
   };
 
   const miniStar = (cx, cy, s) => <polygon points={ptsStr(starPts(cx, cy, 26 * s, 11 * s))} fill="#fde68a" stroke="#a16207" strokeWidth="1.5" />;
   const miniTag = n => <g>
-    <rect x="22" y="22" width="60" height="46" fill="#e0f2fe" stroke="#0369a1" strokeWidth="1.5" />
+    <rect x="22" y="22" width="60" height="46" fill="#c9dcec" stroke="#f1f8ff" strokeWidth="1.5" />
     <circle cx="40" cy="48" r="8" fill="#fde047" />
     {n >= 2 && <circle cx="52" cy="30" r="4" fill="#0f172a" />}
     {n >= 3 && <path d="M 50 30 C 30 2, 74 2, 54 30" fill="none" stroke="#ec4899" strokeWidth="3" />}
@@ -325,13 +327,13 @@ function Display({ params, lumina }) {
       <polygon points={ptsStr(starPts(31, 42, 18, 8))} fill="#1e293b" />
       {miniStar(78, 42, 0.75)}
     </g>, () => <g>
-      <rect x="18" y="12" width="68" height="58" rx="3" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.5" />
+      <rect x="18" y="12" width="68" height="58" rx="3" fill="#5f8fce" stroke="#cfe3ff" strokeWidth="1.5" />
       {miniStar(52, 41, 0.9)}
     </g>],
     tag: [() => miniTag(1), () => miniTag(2), () => miniTag(3)],
-    crown: [() => <polygon points={ptsStr([{ x: 10, y: 58 }, { x: 94, y: 58 }, { x: 94, y: 48 }, ...zigzag(94, 14, 6, 32, 48)])} fill="#facc15" stroke="#a16207" strokeWidth="1.5" />,
+    crown: [() => <polygon points={ptsStr([{ x: 10, y: 58 }, { x: 94, y: 58 }, { x: 94, y: 48 }, ...zigzag(94, 14, 6, 32, 48)])} fill="#d9a92a" stroke="#fff0b8" strokeWidth="1.5" />,
       () => <g stroke="#a16207" strokeWidth="1.5">
-        <path d="M 24 54 L 24 64 Q 52 76 80 64 L 80 54 L 73 36 L 66 54 L 59 36 L 52 54 L 45 36 L 38 54 L 31 36 Z" fill="#facc15" />
+        <path d="M 24 54 L 24 64 Q 52 76 80 64 L 80 54 L 73 36 L 66 54 L 59 36 L 52 54 L 45 36 L 38 54 L 31 36 Z" fill="#d9a92a" />
         <path d="M 52 50 L 52 70" strokeWidth="1" />
       </g>],
   };
@@ -352,14 +354,15 @@ function Display({ params, lumina }) {
     <Panel title="Tool Table" caption="Drag a tool onto the paper to use it. Drag a cut piece or the string by hand.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
         {pics.map((pic, i) => <g key={'pic' + i} transform={`translate(${x0 + i * (BOX + GAP)}, 6)`}>
           <rect width={BOX} height="84" rx="10" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
           {pic()}
           {i < pics.length - 1 && <path d={`M ${BOX + 9} 42 h ${GAP - 18} m -6 -7 l 6 7 l -6 7`} fill="none" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />}
         </g>)}
-        <rect y={MAT_Y} width={W} height={MAT_B - MAT_Y} rx="12" fill="#14532d" />
-        <g stroke="#166534">
+        <rect y={MAT_Y} width={W} height={MAT_B - MAT_Y} rx="12" fill="#0f3a2a" stroke="#4fbf8a" strokeWidth="1.5" /><rect y={MAT_Y} width={W} height={MAT_B - MAT_Y} rx="12" fill={Art.fill.shade} opacity="0.6" />
+        <g stroke="#2c6b50">
           {Array.from({ length: 16 }, (_, i) => <line key={'x' + i} x1={20 + i * 40} y1={MAT_Y} x2={20 + i * 40} y2={MAT_B} />)}
           {Array.from({ length: 7 }, (_, i) => <line key={'y' + i} x1="0" y1={MAT_Y + 24 + i * 40} x2={W} y2={MAT_Y + 24 + i * 40} />)}
         </g>

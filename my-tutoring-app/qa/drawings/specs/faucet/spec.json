@@ -1,0 +1,26 @@
+{
+ "id": "faucet",
+ "words": [
+  "faucet",
+  "tap",
+  "water tap",
+  "water pipe"
+ ],
+ "emoji": [
+  "🚰"
+ ],
+ "kind": "object",
+ "subject": "a silver water faucet with a drop of water",
+ "about": "Turn its handle and water comes out.",
+ "shows": [
+  "water",
+  "home",
+  "pipes",
+  "kitchen"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "turn its handle and water runs out",
+  "stand_in": "🚰"
+ }
+}

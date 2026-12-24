@@ -19,7 +19,8 @@
     "Wire handles have a 44px target; terminals are hit by their ring; battery and bulb labels no longer sit under the terminals; the bulb has visible leads to its two terminals.",
     "prewired and showNames params: a head start, a fault to repair, and names removed.",
     "Eval heal: the SWITCH: OPEN/CLOSED word sat under the lever and the Switch A wire end; it now sits under the switch box. The Bulb side name sat under a wire end on that terminal; it moved up. Wire-end hit circles 44px to 48px. The picture is one svg on the stage colour, without its own border and darker background.",
-    "Eval heal: problem 4 ask said the parts are no longer named, but BATTERY, BULB and SWITCH still show; only the contact names are hidden, so the ask now says the contact dots."
+    "Eval heal: problem 4 ask said the parts are no longer named, but BATTERY, BULB and SWITCH still show; only the contact names are hidden, so the ask now says the contact dots.",
+    "12-24: a real battery, brass switch on a wooden block and glass bulb. Only the drawing changed."
   ],
   "problems": [
     {

@@ -13,7 +13,9 @@ import {
   LuminaButton,
   LuminaPanel,
   LuminaFeedbackCard,
+  LuminaDrawnSvg, drawnSetAs,
 } from '../../../ui';
+import Art from '../../../things/placeArt';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
 
 /**
@@ -792,13 +794,13 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
   const getThemeColors = () => {
     switch (theme) {
       case 'construction':
-        return { beam: '#F59E0B', cable: '#6B7280', support: '#78716C', ground: '#92400E' };
+        return { beam: '#d9a441', cable: '#a8b3c2', support: '#8b95a5', ground: '#6b4524' };
       case 'medieval':
-        return { beam: '#8B5A2B', cable: '#4A4A4A', support: '#6B7280', ground: '#4B5320' };
+        return { beam: '#b57d48', cable: '#c9b48a', support: '#8f8a80', ground: '#5d5a52' };
       case 'modern':
-        return { beam: '#3B82F6', cable: '#8B5CF6', support: '#6366F1', ground: '#374151' };
+        return { beam: '#b8c4d4', cable: '#dbe4ee', support: '#8494a8', ground: '#4b5563' };
       default:
-        return { beam: '#6366F1', cable: '#10B981', support: '#64748B', ground: '#475569' };
+        return { beam: '#b8c4d4', cable: '#dbe4ee', support: '#8494a8', ground: '#6b4524' };
     }
   };
 
@@ -900,13 +902,9 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
             >
               {/* Defs */}
               <defs>
-                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#0F172A" />
-                  <stop offset="100%" stopColor="#1E293B" />
-                </linearGradient>
                 <linearGradient id="groundGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stopColor={themeColors.ground} />
-                  <stop offset="100%" stopColor="#1F2937" />
+                  <stop offset="100%" stopColor="#1c140d" />
                 </linearGradient>
                 <filter id="glow">
                   <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
@@ -918,7 +916,7 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
               </defs>
 
               {/* Sky */}
-              <rect x={0} y={0} width={svgWidth} height={svgHeight} fill="url(#skyGradient)" />
+              <Art.Scene w={svgWidth} h={svgHeight} place="meadow" ground={groundY} time="night" moon={{ x: 90, y: 60 }} clouds={0} life={false} decor={false} />
 
               {/* Grid */}
               <g opacity="0.1">
@@ -933,12 +931,14 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
               {/* Ground/Cliffs */}
               <rect x={0} y={groundY} width={bridgeStartX} height={100} fill="url(#groundGradient)" />
               <rect x={bridgeEndX} y={groundY} width={svgWidth - bridgeEndX} height={100} fill="url(#groundGradient)" />
+              {[[0, bridgeStartX], [bridgeEndX, svgWidth - bridgeEndX]].map(([x, w]) => <rect key={x} x={x} y={groundY} width={w} height={7} fill="#3f8f50" />)}
 
-              {/* Gap indication */}
-              <rect x={bridgeStartX} y={groundY} width={bridgeSpan} height={100} fill="#0F172A" opacity="0.5" />
-              <text x={svgWidth / 2} y={groundY + 50} textAnchor="middle" fill="#64748B" fontSize="14" fontFamily="monospace">
-                ~ water ~
-              </text>
+              {/* The river under the bridge */}
+              <rect x={bridgeStartX} y={groundY} width={bridgeSpan} height={100} fill="#0a1526" />
+              <rect x={bridgeStartX} y={groundY + 26} width={bridgeSpan} height={74} fill={Art.fill.water} opacity={0.75} />
+              {[0.12, 0.4, 0.68, 0.86].map((f, i) => (
+                <path key={f} d={`M ${bridgeStartX + bridgeSpan * f} ${groundY + 44 + (i % 2) * 20} q 10 -5 20 0 t 20 0`} stroke="#e0f2fe" strokeOpacity={0.6} strokeWidth={2} fill="none" />
+              ))}
 
               {/* Members */}
               {members.map(member => {
@@ -989,6 +989,10 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
                         if (!isSimulating) deleteMember(member.id);
                       }}
                     />
+                    {/* The lit edge of a steel or wooden piece */}
+                    {member.type !== 'cable' && (
+                      <line x1={x1} y1={y1 - strokeWidth * 0.22} x2={x2} y2={y2 - strokeWidth * 0.22} stroke="#fff" strokeOpacity={0.4} strokeWidth={1.5} strokeLinecap="round" pointerEvents="none" />
+                    )}
 
                     {/* Stress indicator */}
                     {showStress && result && (
@@ -1126,7 +1130,7 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
                     {/* Joint circle */}
                     <circle
                       r={joint.isAnchor ? 10 : 8}
-                      fill={isSelected ? '#A855F7' : (canConnect && isHovered) ? '#22C55E' : isHovered ? '#60A5FA' : joint.isAnchor ? '#64748B' : '#3B82F6'}
+                      fill={isSelected ? '#A855F7' : (canConnect && isHovered) ? '#22C55E' : isHovered ? '#60A5FA' : joint.isAnchor ? '#64748B' : '#7d8ca1'}
                       stroke={isSelected ? '#E879F9' : (canConnect && isHovered) ? '#4ADE80' : 'white'}
                       strokeWidth={isHovered ? 3 : 2}
                       filter={isSelected || isHovered ? 'url(#glow)' : undefined}
@@ -1158,9 +1162,7 @@ const BridgeBuilder: React.FC<BridgeBuilderProps> = ({ data, className }) => {
                 }, ${
                   carPosition ? toSvgY(carPosition.y) - 20 : groundY - 50
                 })`}>
-                  <text fontSize="32" textAnchor="middle" dominantBaseline="middle">
-                    {getLoadIcon()}
-                  </text>
+                  <LuminaDrawnSvg set={drawnSetAs([getLoadIcon()], { '🚂': ':locomotive' })} emoji={getLoadIcon()} x={0} y={0} size={40} />
                   {!carPosition && (
                     <text y={30} fontSize="12" fill="#F59E0B" textAnchor="middle" fontFamily="monospace">
                       {loadWeight} units

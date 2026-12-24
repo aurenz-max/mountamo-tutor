@@ -6,18 +6,19 @@
  "emoji": [
   "🔭"
  ],
- "kind": "object",
- "subject": "a white telescope on a black tripod, pointing up",
- "about": "It makes far things in the sky look near.",
+ "kind": "tool",
+ "subject": "a white and blue telescope on a wooden tripod, pointing up to the left",
+ "about": "A long tube with a wide lens at the top, an eyepiece at the bottom, a small finder on its back, and three legs.",
  "shows": [
   "space",
   "stars",
-  "science",
-  "letter T"
+  "moon",
+  "lenses",
+  "seeing far away"
  ],
  "lesson": {
-  "category": "things",
-  "clue": "you look through it to see the stars",
+  "category": "object",
+  "clue": "you look through it to see the moon and stars",
   "stand_in": "🔭"
  }
 }

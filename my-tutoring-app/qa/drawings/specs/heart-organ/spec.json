@@ -1,0 +1,26 @@
+{
+ "id": "heart-organ",
+ "words": [
+  "human heart",
+  "real heart",
+  "heart organ",
+  "anatomical heart"
+ ],
+ "emoji": [
+  "🫀"
+ ],
+ "kind": "object",
+ "subject": "a real human heart with its tubes",
+ "about": "It pumps blood all round your body.",
+ "shows": [
+  "body",
+  "circulation",
+  "organs",
+  "heartbeat"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it pumps your blood",
+  "stand_in": "🫀"
+ }
+}

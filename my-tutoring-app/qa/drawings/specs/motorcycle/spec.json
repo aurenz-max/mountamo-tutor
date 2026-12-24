@@ -1,0 +1,25 @@
+{
+ "id": "motorcycle",
+ "words": [
+  "motorcycle",
+  "motorbike"
+ ],
+ "emoji": [
+  "🏍️"
+ ],
+ "kind": "vehicle",
+ "subject": "a red motorcycle on two wheels, facing left",
+ "about": "Two wide tyres with spoked rims, a red fuel tank, a long seat, handlebars, a round headlight, an engine between the wheels and a shiny exhaust pipe.",
+ "shows": [
+  "two wheels",
+  "engine",
+  "transport",
+  "vehicle parts",
+  "fast"
+ ],
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it is like a bike with an engine",
+  "stand_in": "🏍️"
+ }
+}

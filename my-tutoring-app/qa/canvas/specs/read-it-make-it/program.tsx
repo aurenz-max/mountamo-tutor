@@ -74,21 +74,27 @@ function Display({ params, lumina }) {
   const tray = things.filter(t => !placed[t.k] && !(drag && drag.k === t.k));
   const trayX = j => W / 2 + (j - (tray.length - 1) / 2) * 116;
   const glyph = (t, x, y, id) => <g key={t.k + (id ? '' : '-d')} onPointerDown={id ? e => down(t.k, e) : undefined}>
-    <circle cx={x} cy={y} r={32 * sizeOf(t)} fill="#e2e8f0" opacity="0.45" style={{ pointerEvents: 'none' }} />
     {id && <rect style={{ cursor: 'grab' }} id={id} x={x - 44} y={y - 44} width="88" height="88" rx="12" fill="transparent" />}
-    <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={50 * sizeOf(t)} style={{ pointerEvents: 'none' }}>{t.e}</text>
+    <Drawn lift x={x} y={y - 7 * sizeOf(t)} textAnchor="middle" dominantBaseline="central" fontSize={64 * sizeOf(t)} style={{ pointerEvents: 'none' }}>{t.e}</Drawn>
   </g>;
   const drawTarget = t => {
     const b = box(t);
     if (t.kind === 'box' && t.k === 'tub') return <g key={t.k}>
-      <path d={`M${b.x} ${b.y} h${b.w} v${b.h - 20} q0 20 -20 20 h${-(b.w - 40)} q-20 0 -20 -20 z`} fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-      <rect x={b.x + 8} y={b.y + 8} width={b.w - 16} height={b.h - 26} rx="10" fill="#7dd3fc" opacity="0.35" />
+      {/* a bath seen from the front with its side cut away, so what is in it shows: a rolled rim, brass feet, water */}
+      <Art.Shadow x={b.x + b.w / 2} y={FLOOR + 2} w={b.w} />
+      <path d={`M${b.x + 26} ${b.y + b.h - 8} l-8 10 h16 z M${b.x + b.w - 26} ${b.y + b.h - 8} l8 10 h-16 z`} fill="#d4a017" stroke="#fde68a" strokeWidth="1.5" strokeLinejoin="round" />
+      {['#e2e8f0', Art.fill.shade].map(f => <path key={f} d={`M${b.x} ${b.y} h${b.w} v${b.h - 30} q-2 26 -30 26 h${-(b.w - 60)} q-28 0 -30 -26 z`} fill={f} />)}
+      <path d={`M${b.x + 9} ${b.y + 12} h${b.w - 18} v${b.h - 42} q-2 20 -24 20 h${-(b.w - 66)} q-22 0 -24 -20 z`} fill="#0c4a6e" /><path d={`M${b.x + 9} ${b.y + 30} h${b.w - 18} v${b.h - 60} q-2 20 -24 20 h${-(b.w - 66)} q-22 0 -24 -20 z`} fill="#38bdf8" fillOpacity="0.55" /><path d={`M${b.x + 10} ${b.y + 30} h${b.w - 20}`} stroke="#bae6fd" strokeWidth="2.5" />
+      <rect x={b.x - 6} y={b.y - 4} width={b.w + 12} height="11" rx="5.5" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
       <rect id={'tgt-' + t.k} x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" />
     </g>;
     if (t.kind === 'box') return <g key={t.k}>
-      <rect x={b.x} y={b.y} width={b.w} height={b.h} fill="#a16207" stroke="#fbbf24" strokeWidth="2" />
-      <rect x={b.x + 8} y={b.y + 8} width={b.w - 16} height={b.h - 16} fill="#713f12" />
-      <path d={`M${b.x} ${b.y} l-14 -18 M${b.x + b.w} ${b.y} l14 -18`} stroke="#fbbf24" strokeWidth="3" />
+      {/* an open cardboard box seen from the front, its near side cut away, so what is in it shows */}
+      <Art.Shadow x={b.x + b.w / 2} y={FLOOR + 2} w={b.w} />
+      <path d={`M${b.x} ${b.y} l-22 -14 l3 -9 l26 14 z M${b.x + b.w} ${b.y} l22 -14 l-3 -9 l-26 14 z`} fill="#d9bb84" stroke="#f1dcb0" strokeWidth="1.5" strokeLinejoin="round" />
+      {['#c9a56a', Art.fill.shade].map(f => <rect key={f} x={b.x} y={b.y} width={b.w} height={b.h} fill={f} />)}
+      <rect x={b.x + 9} y={b.y + 9} width={b.w - 18} height={b.h - 18} fill="#5b3d1a" /><rect x={b.x + 9} y={b.y + 9} width={b.w - 18} height="16" fill="#000" opacity="0.25" />
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} fill="none" stroke="#f1dcb0" strokeWidth="2" />
       <rect id={'tgt-' + t.k} x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" />
     </g>;
     if (t.k === 'map') {
@@ -109,7 +115,7 @@ function Display({ params, lumina }) {
     for (let i = 0; i < 6; i++) { const fy = b.y + 3 + i * (b.h - 6) / 5; fringe.push(`M${b.x} ${fy} h-9 M${b.x + b.w} ${fy} h9`); }
     return <g key={t.k}>
       <path d={fringe.join(' ')} stroke="#fda4af" strokeWidth="2" strokeLinecap="round" />
-      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill="#be123c" stroke="#fda4af" strokeWidth="2" />
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill="#be123c" stroke="#fda4af" strokeWidth="2" /><rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill={Art.fill.shade} />
       <rect x={b.x + 6} y={b.y + 5} width={b.w - 12} height={b.h - 10} rx="2" fill="none" stroke="#fda4af" strokeWidth="2" strokeDasharray="8 5" />
       <rect id={'tgt-' + t.k} x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" />
     </g>;
@@ -121,8 +127,8 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} fill="#0f172a" />
         <rect x="20" y={TEXT_Y} width={W - 40} height={TEXT_H} rx="12" fill="#f8fafc" />
         <text x={W / 2} y={TEXT_Y + TEXT_H / 2 + 2} textAnchor="middle" dominantBaseline="central" fontSize={text.length > 34 ? 26 : 34} fill="#0f172a" fontFamily="Arial, sans-serif">{text}</text>
-        <rect x="20" y={ROOM_Y} width={W - 40} height={ROOM_H} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <rect x="20" y={FLOOR} width={W - 40} height={ROOM_Y + ROOM_H - FLOOR} fill="#334155" />
+        {/* a room at night; its floor starts where the things stand */}
+        <g transform={`translate(20 ${ROOM_Y})`} style={{ pointerEvents: 'none' }}><Art.Scene w={W - 40} h={ROOM_H} place="room" ground={FLOOR - ROOM_Y - 24} window={{ x: 34, y: 16, w: 104, h: 84 }} decor={false} life={false} /></g>
         {targets.map(drawTarget)}
         {things.filter(t => placed[t.k] && !(drag && drag.k === t.k)).map(t => glyph(t, placed[t.k].x, placed[t.k].y, 'thing-' + t.k))}
         <rect x="20" y={TRAY_Y} width={W - 40} height={TRAY_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

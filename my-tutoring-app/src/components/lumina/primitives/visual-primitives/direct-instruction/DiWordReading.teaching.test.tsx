@@ -43,6 +43,7 @@ import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContrac
 import { OFFER_GUIDANCE_MAX } from '../../../components/live-activity/adapters/adapterContract';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { WORD_LEVERS } from './diWordReadingLevers';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 const diWordReadingLive = LIVE_ADAPTERS['di-word-reading'];
 
 beforeEach(() => { vi.useFakeTimers(); vi.clearAllMocks(); seam.conversation = []; seam.voiceActive = false;
@@ -194,14 +195,14 @@ it('carries the strict near-neighbour success condition into every mode', () => 
 it('keeps the reward picture off the screen and out of the tutor’s scene until a read is committed', () => {
   const h = mount('read_word');
   expect(h.view.container.querySelector('[data-word-read]')).toBeNull();
-  expect(h.view.container.textContent).not.toContain('🐱');
+  expect(shownText(h.view.container)).not.toContain('🐱');
   // Not a workspace object: a tutor that could see it could name it aloud.
   expect(JSON.stringify(runtimePacket(h.state()))).not.toContain('🐱');
   h.say('cat');
   expect(h.view.container.querySelector('[data-word-read]')).toBeNull();
   h.feedback('correct'); // Success held on the item, no advance.
   expect(h.view.container.querySelector('[data-word-read="cat"]')).toBeTruthy();
-  expect(h.view.container.textContent).toContain('🐱');
+  expect(shownText(h.view.container)).toContain('🐱');
   expect(JSON.stringify(runtimePacket(h.state()))).not.toContain('🐱');
   // A sight word with no picture still gets a receipt for the word it read.
   h.dispatch('advance');

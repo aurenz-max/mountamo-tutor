@@ -55,17 +55,21 @@ function Display({ params, lumina }) {
     if (d.kind === 'helper') setHelperAt(move); else setToolAt(move);
   };
 
+  // A house front: a lit wall with boards, and a roof laid in rows of tiles.
+  const wallArt = (x, y, w, h, color) => <g><rect x={x} y={y} width={w} height={h} rx="4" fill={color} /><path d={Array.from({ length: Math.ceil(h / 14) - 1 }, (_, k) => `M ${x + 2} ${y + 14 * (k + 1)} H ${x + w - 2}`).join(' ')} stroke="#0b1428" strokeOpacity="0.35" strokeWidth="1.2" /><rect x={x} y={y} width={w} height={h} rx="4" fill={Art.fill.shade} stroke={Art.line(color)} strokeWidth="1.8" /></g>;
+  const roofArt = (id, cx, top, half, h, color) => { const d = `M ${cx - half} ${top + h} L ${cx} ${top} L ${cx + half} ${top + h} Z`; return <g><clipPath id={'roof-' + id}><path d={d} /></clipPath><path d={d} fill={color} />
+    <g clipPath={`url(#roof-${id})`}><path d={Array.from({ length: Math.ceil(h / 11) }, (_, r) => `M ${cx - half - (r % 2) * 9} ${top + r * 11} ${Array.from({ length: Math.ceil(half * 2 / 18) + 1 }, () => 'q 9 9 18 0').join(' ')}`).join(' ')} fill="none" stroke="#0b0f1c" strokeOpacity="0.4" strokeWidth="1.8" /></g>
+    <path d={d} fill={Art.fill.shade} stroke={Art.line(color)} strokeWidth="2" strokeLinejoin="round" /></g>; };
   const place = (p, i) => {
     const x = px(i), h = hSpot(i), t = tSpot(i), inside = (p.inside || []).slice(0, 2);
     return <g key={p.id} id={'place-' + p.id}>
       {p.outdoor
-        ? <g><rect x={x} y={PY + 30} width={PW} height={PH - 30} rx="14" fill="#14532d" stroke="#a16207" strokeWidth="3" strokeDasharray="12 6" /></g>
-        : <g><polygon points={`${x - 2},${PY + 44} ${x + PW / 2},${PY} ${x + PW + 2},${PY + 44}`} fill="#7c2d12" stroke="#451a03" strokeWidth="2.5" />
-          <rect x={x} y={PY + 42} width={PW} height={PH - 42} rx="8" fill="#1e3a5f" stroke="#475569" strokeWidth="2.5" /></g>}
-      {inside.map((pic, k) => <text key={k} x={x + PW / 2 + (k - (inside.length - 1) / 2) * 62} y={PY + 82} textAnchor="middle" dominantBaseline="middle" fontSize="46" style={{ pointerEvents: 'none' }}>{pic}</text>)}
+        ? <g><g transform={`translate(${x} ${PY + 30})`}><Art.Scene w={PW} h={PH - 30} place="meadow" time="day" ground={56} sun={false} clouds={0} life={false} decor={false} /></g><rect x={x} y={PY + 30} width={PW} height={PH - 30} rx="14" fill="none" stroke="#ffcf96" strokeWidth="2.5" strokeDasharray="12 6" /></g>
+        : <g>{wallArt(x, PY + 42, PW, PH - 42, '#22406e')}{roofArt(p.id, x + PW / 2, PY, PW / 2 + 4, 44, '#9a3d22')}</g>}
+      {inside.map((pic, k) => <Drawn key={k} x={x + PW / 2 + (k - (inside.length - 1) / 2) * 62} y={PY + 81} textAnchor="middle" dominantBaseline="middle" lift fontSize={inside.length > 1 ? 50 : 64} style={{ pointerEvents: 'none' }}>{pic}</Drawn>)}
       <circle id={'hspot-' + p.id} cx={h.x} cy={h.y} r="32" fill="#0f172a" stroke="#e2e8f0" strokeWidth="2.5" strokeDasharray="7 6" />
       {tools.length > 0 && <rect id={'tspot-' + p.id} x={t.x - 30} y={t.y - 30} width="60" height="60" rx="12" fill="#0f172a" stroke="#fde68a" strokeWidth="2.5" strokeDasharray="7 6" />}
-      {p.has && <text x={h.x} y={h.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="46" style={{ pointerEvents: 'none' }}>{(helpers.find(q => q.id === p.has) || {}).pic}</text>}
+      {p.has && <Drawn x={h.x} y={h.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="56" style={{ pointerEvents: 'none' }}>{(helpers.find(q => q.id === p.has) || {}).pic}</Drawn>}
     </g>;
   };
   const token = (it, k) => {
@@ -77,7 +81,7 @@ function Display({ params, lumina }) {
       {it.kind === 'helper'
         ? <circle r="32" fill={i >= 0 && !held ? 'transparent' : '#1e293b'} stroke={i >= 0 && !held ? 'none' : '#94a3b8'} strokeWidth="2" />
         : <rect x="-30" y="-30" width="60" height="60" rx="12" fill={i >= 0 && !held ? 'transparent' : '#1e293b'} stroke={i >= 0 && !held ? 'none' : '#ca8a04'} strokeWidth="2" />}
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize={it.kind === 'helper' ? 52 : 42}>{it.pic}</text>
+      <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize={it.kind === 'helper' ? 58 : 50}>{it.pic}</Drawn>
     </g>;
   };
   const order = loose.map((it, k) => [it, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));

@@ -25,7 +25,8 @@
     "canvas-eval 12-06: tapping the picked piece again only lets go of it; it no longer moves a placed piece to the pane under the finger.",
     "canvas-eval 12-06: problem 5 ask names what must differ (\"Use different pieces in each one\"); the goal is unchanged. New scene fact holesUseTheSamePieces tells the tutor why a flipped fill is refused.",
     "canvas-eval 12-06: piecesOverlapOrSitOnGoodGlass names the pieces at fault.",
-    "canvas-eval 12-06: problem 4 ask no longer says to turn pieces; problems 2 and 4 trays are mixed so the solving pieces do not come first; the turn label is 16px and brighter."
+    "canvas-eval 12-06: problem 4 ask no longer says to turn pieces; problems 2 and 4 trays are mixed so the solving pieces do not come first; the turn label is 16px and brighter.",
+    "12-24: the window frame is real timber; the glass shapes and the grid stay plain. Only the drawing changed."
   ],
   "problems": [
     {

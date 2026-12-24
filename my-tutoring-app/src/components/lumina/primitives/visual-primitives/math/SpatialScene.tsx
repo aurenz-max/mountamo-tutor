@@ -10,7 +10,10 @@ import {
   LuminaBadge,
   LuminaActionButton,
   LuminaPanel,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet, type DrawnThing } from '../../../things/things';
+import Art from '../../../things/placeArt';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -156,6 +159,10 @@ const POSITION_LABELS: Record<PositionWord, string> = {
   in: 'In',
 };
 
+/** The drawings for every thing in the challenge, or null for emoji: one drawing among emoji would be a hint. */
+const Pictures = React.createContext<ReadonlyMap<string, DrawnThing> | null>(null);
+const Pic: React.FC<{ emoji: string; grow?: number }> = ({ emoji, grow = 1 }) => <LuminaDrawn set={React.useContext(Pictures)} emoji={emoji} grow={grow} lift />;
+
 interface PerspectiveSceneProps {
   challenge: SpatialSceneChallenge;
   revealRelation?: boolean;
@@ -168,7 +175,10 @@ const PerspectiveScene: React.FC<PerspectiveSceneProps> = ({ challenge, revealRe
   const targetName = challenge.targetObject.name;
   const referenceName = challenge.referenceObjectName;
   return (
-    <div data-pip-object="scene" className="relative mx-auto h-72 w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-sky-950/50 via-emerald-950/25 to-slate-950/80 p-4">
+    <div data-pip-object="scene" className="relative mx-auto h-72 w-full max-w-xl overflow-hidden rounded-3xl border border-white/10">
+      <svg viewBox="0 0 576 288" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
+        <Art.Scene w={576} h={288} place="meadow" ground={44} sun={false} clouds={0} life={false} decor={false} />
+      </svg>
       <div className="absolute inset-x-8 top-12 h-px bg-white/10" />
       <div className="absolute inset-x-5 top-32 h-px bg-white/10" />
       <div className="absolute inset-x-2 top-52 h-px bg-white/10" />
@@ -187,7 +197,7 @@ const PerspectiveScene: React.FC<PerspectiveSceneProps> = ({ challenge, revealRe
               zIndex: object.position.row + 1,
             }}
           >
-            <span className="text-4xl drop-shadow-lg" role="img" aria-label={object.name}>{object.image}</span>
+            <span className="text-4xl drop-shadow-lg" role="img" aria-label={object.name}><Pic emoji={object.image} grow={1.5} /></span>
             <span className="mt-1 rounded-full bg-slate-950/75 px-2 py-0.5 text-xs text-slate-100">{object.name}</span>
           </div>
         );
@@ -366,7 +376,7 @@ const GridScene: React.FC<GridSceneProps> = ({
             {obj && (
               <>
                 <span className="relative inline-flex items-center justify-center text-2xl sm:text-3xl leading-none">
-                  {obj.image}
+                  <Pic emoji={obj.image} grow={1.35} />
                   {/* Containment: the placed object is drawn INSIDE the container,
                       smaller and overlapping, so "in" reads as inside rather than
                       as a second object sharing the square. */}
@@ -376,7 +386,7 @@ const GridScene: React.FC<GridSceneProps> = ({
                       aria-label={`${inside.name} in ${obj.name}`}
                     >
                       <span className="text-sm sm:text-base leading-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                        {inside.image}
+                        <Pic emoji={inside.image} />
                       </span>
                     </span>
                   )}
@@ -473,6 +483,8 @@ function SpatialSceneSurface({ data, className, runtimePlanItemId }: SpatialScen
   const [practice, setPractice] = useState<SpatialSceneChallenge | null>(null);
   const sessionChallenge = challenges[currentChallengeIndex] ?? null;
   const currentChallenge = practice ?? sessionChallenge;
+  const drawn = currentChallenge ? drawnSet([...currentChallenge.sceneObjects, currentChallenge.targetObject,
+    ...(currentChallenge.steps ?? []).map(s => s.targetObject)].flatMap(o => o?.image ? [o.image] : [])) : null;
   const pulledLevers = sessionChallenge && leverState.item === sessionChallenge.id ? leverState.pulled : [];
 
   const [feedback, setFeedback] = useState('');
@@ -919,7 +931,7 @@ function SpatialSceneSurface({ data, className, runtimePlanItemId }: SpatialScen
     return (
       <div className="space-y-4">
         <div className="text-center mb-2">
-          <span className="text-2xl">{currentChallenge.targetObject.image}</span>
+          <span className="text-2xl"><Pic emoji={currentChallenge.targetObject.image} grow={1.4} /></span>
           <span className="text-slate-300 text-sm ml-2">{currentChallenge.targetObject.name}</span>
           <p className="text-slate-500 text-xs mt-1">
             {isContainment ? 'Tap what it goes inside' : 'Tap a cell to place it'}
@@ -983,7 +995,7 @@ function SpatialSceneSurface({ data, className, runtimePlanItemId }: SpatialScen
             <span className="text-blue-300 text-xs">Step {currentStep + 1}:</span>
             <p className="text-slate-200 text-sm">{step.instruction}</p>
             <div className="mt-1">
-              <span className="text-xl">{step.targetObject.image}</span>
+              <span className="text-xl"><Pic emoji={step.targetObject.image} grow={1.4} /></span>
               <span className="text-slate-400 text-xs ml-1">{step.targetObject.name}</span>
             </div>
             {pictured[0] && <div className="mt-1 flex justify-center"><WordPicture word={pictured[0]} className="rounded-lg bg-slate-800/50 p-2" /></div>}
@@ -1012,6 +1024,7 @@ function SpatialSceneSurface({ data, className, runtimePlanItemId }: SpatialScen
 
   // ── Main Render ────────────────────────────────────────────────────
   return (
+    <Pictures.Provider value={drawn}>
     <LuminaCard className={`shadow-2xl ${className || ''}`}>
       <LuminaCardHeader className="pb-3">
         <div className="flex items-center justify-between">
@@ -1124,6 +1137,7 @@ function SpatialSceneSurface({ data, className, runtimePlanItemId }: SpatialScen
         )}
       </LuminaCardContent>
     </LuminaCard>
+    </Pictures.Provider>
   );
 }
 

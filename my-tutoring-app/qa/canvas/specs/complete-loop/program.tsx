@@ -210,11 +210,11 @@ function Display({ params, lumina }) {
       <g key={'bulb' + i}>
         {on && <circle cx={cx} cy="100" r="72" fill="url(#glow)" />}
         <path d={`M ${cx - 38} 100 C ${cx - 38} 52, ${cx + 38} 52, ${cx + 38} 100 C ${cx + 38} 124, ${cx + 20} 136, ${cx + 18} 152 L ${cx - 18} 152 C ${cx - 20} 136, ${cx - 38} 124, ${cx - 38} 100 Z`}
-          fill={on ? '#fef9c3' : 'rgba(148,163,184,0.12)'} stroke={on ? '#facc15' : '#64748b'} strokeWidth="2.5" />
+          fill={on ? '#fff3b0' : '#17263f'} stroke={on ? '#facc15' : '#8ea3c7'} strokeWidth="2.5" /><path d={`M ${cx - 28} 98 Q ${cx - 28} 78 ${cx - 12} 73`} fill="none" stroke="#fff" strokeOpacity={on ? 0.8 : 0.4} strokeWidth="4" strokeLinecap="round" />
         <path d={`M ${cx - 10} 152 L ${cx - 8} 104 L ${cx - 3} 94 L ${cx + 3} 94 L ${cx + 8} 104 L ${cx + 10} 152`} fill="none" stroke={on ? '#f59e0b' : '#64748b'} strokeWidth="2" strokeLinecap="round" />
-        <rect x={cx - 18} y="152" width="36" height="34" rx="3" fill="#94a3b8" stroke="#475569" strokeWidth="1.5" />
+        <rect x={cx - 18} y="152" width="36" height="34" rx="3" fill={Art.fill.cylinder} stroke="#dbe5f5" strokeWidth="1.3" />
         {[162, 172].map(y => <line key={y} x1={cx - 18} y1={y} x2={cx + 18} y2={y} stroke="#475569" strokeWidth="2" />)}
-        <path d={`M ${cx - 9} 186 L ${cx + 9} 186 L ${cx + 5} 196 L ${cx - 5} 196 Z`} fill="#cbd5e1" stroke="#475569" strokeWidth="1" />
+        <path d={`M ${cx - 9} 186 L ${cx + 9} 186 L ${cx + 5} 196 L ${cx - 5} 196 Z`} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1" />
         {/* leads from the side of the metal base and from the tip to the two contacts */}
         <line x1={cx - 18} y1="180" x2={T[s + '_side'].x} y2={T[s + '_side'].y} stroke="#94a3b8" strokeWidth="3" />
         <line x1={cx} y1="196" x2={T[s + '_base'].x} y2={T[s + '_base'].y} stroke="#94a3b8" strokeWidth="3" />
@@ -267,6 +267,7 @@ function Display({ params, lumina }) {
     <Panel title="Light the Bulb" caption="Drag the guess tag to YES or NO first. Then drag the wire ends onto the dots.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <defs>
           <radialGradient id="glow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#fef08a" stopOpacity="0.85" />
@@ -274,12 +275,12 @@ function Display({ params, lumina }) {
             <stop offset="100%" stopColor="#ca8a04" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0d1730" />
 
         {/* battery */}
-        <rect x="58" y="74" width="32" height="14" rx="3" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
-        <rect x="40" y="86" width="68" height="200" rx="10" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <rect x="40" y="86" width="68" height="56" rx="8" fill="#b45309" />
+        <rect x="58" y="74" width="32" height="14" rx="3" fill={Art.fill.cylinder} stroke="#f1f5f9" strokeWidth="1.3" />
+        <rect x="40" y="86" width="68" height="200" rx="10" fill="#26324b" stroke="#aab7cd" strokeWidth="2" />
+        <rect x="40" y="86" width="68" height="56" rx="8" fill="#a8620f" stroke="#ffc979" strokeWidth="1.4" /><rect x="40" y="86" width="68" height="200" rx="10" fill={Art.fill.sheen} /><path d="M 90 94 V 278" stroke="#fff" strokeOpacity="0.2" strokeWidth="6" strokeLinecap="round" />
         <text x="74" y="124" textAnchor="middle" fill="#ffffff" fontSize="30" fontWeight="700">+</text>
         <text x="74" y="270" textAnchor="middle" fill="#ffffff" fontSize="34" fontWeight="700">−</text>
         <line x1="108" y1="110" x2={T.bat_pos.x} y2={T.bat_pos.y} stroke="#94a3b8" strokeWidth="3" />
@@ -332,7 +333,7 @@ function Display({ params, lumina }) {
         <g id="guess-tag" onPointerDown={e => onDown({ kind: 'tag' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
           style={{ cursor: guess ? 'default' : 'grab', touchAction: 'none', transform: `translate(${tp.x}px, ${tp.y}px)`, transition: tagMoving ? 'none' : 'transform 0.3s ease-out' }}>
           <rect x="-46" y="-26" width="92" height="52" rx="10" fill={tagMoving ? '#334155' : '#1e293b'} stroke="#818cf8" strokeWidth="3" />
-          <text x="-14" y="10" textAnchor="middle" fontSize="28">💡</text>
+          <Drawn x="-16" y="0" textAnchor="middle" dominantBaseline="middle" fontSize="34">💡</Drawn>
           <text x="18" y="11" textAnchor="middle" fill="#e2e8f0" fontSize="28" fontWeight="700">?</text>
         </g>
       </svg>

@@ -85,24 +85,35 @@ function Display({ params, lumina }) {
   };
   const drawBig = (k, x) => {
     const on = pick === k;
-    const stroke = on ? '#22d3ee' : '#0f172a';
+    const wood = '#a9713f';
     if (k === 'bed') return <g>
-      <rect x={x + 6} y={FLOOR - 50} width="8" height="50" fill="#78350f" /><rect x={x + 86} y={FLOOR - 50} width="8" height="50" fill="#78350f" />
-      <rect x={x + 2} y={FLOOR - 82} width="96" height="32" rx="6" fill="#2563eb" stroke={stroke} strokeWidth="3" />
-      <rect x={x + 4} y={FLOOR - 104} width="10" height="54" fill="#78350f" />
-      <rect x={x + 16} y={FLOOR - 92} width="26" height="12" rx="5" fill="#f8fafc" />
+      <Art.Shadow x={x + 50} y={FLOOR} w={104} h={6} />
+      {[[2, 108], [89, 72]].map(([a, h]) => <g key={a}><rect x={x + a} y={FLOOR - h} width="9" height={h} rx="3" fill={wood} /><rect x={x + a} y={FLOOR - h} width="9" height={h} rx="3" fill={Art.fill.cylinder} stroke="#e0a563" strokeWidth="1" /><circle cx={x + a + 4.5} cy={FLOOR - h - 3} r="5" fill="#c98a4b" stroke="#ffcf96" strokeWidth="1" /></g>)}
+      <rect x={x + 9} y={FLOOR - 58} width="82" height="9" rx="2" fill={wood} /><rect x={x + 9} y={FLOOR - 58} width="82" height="9" rx="2" fill={Art.fill.shade} stroke="#e0a563" strokeWidth="1" />
+      <rect x={x + 9} y={FLOOR - 74} width="82" height="17" rx="6" fill="#dfe7f5" /><rect x={x + 9} y={FLOOR - 74} width="82" height="17" rx="6" fill={Art.fill.shade} />
+      <path d={`M ${x + 34} ${FLOOR - 78} Q ${x + 60} ${FLOOR - 86} ${x + 92} ${FLOOR - 78} V ${FLOOR - 54} Q ${x + 84} ${FLOOR - 49} ${x + 76} ${FLOOR - 54} T ${x + 58} ${FLOOR - 54} T ${x + 34} ${FLOOR - 54} Z`} fill="#2f6fe0" /><path d={`M ${x + 34} ${FLOOR - 78} Q ${x + 60} ${FLOOR - 86} ${x + 92} ${FLOOR - 78} V ${FLOOR - 54} Q ${x + 84} ${FLOOR - 49} ${x + 76} ${FLOOR - 54} T ${x + 58} ${FLOOR - 54} T ${x + 34} ${FLOOR - 54} Z`} fill={Art.fill.shade} stroke="#8db9ff" strokeWidth="1.5" />
+      <path d={`M ${x + 34} ${FLOOR - 78} h 9 V ${FLOOR - 53} h -9 z`} fill="#eef4ff" opacity="0.9" />
+      <rect x={x + 12} y={FLOOR - 86} width="25" height="14" rx="7" fill="#f8fafc" /><rect x={x + 12} y={FLOOR - 86} width="25" height="14" rx="7" fill={Art.fill.shade} opacity="0.6" />
+      {on && <rect x={x - 2} y={FLOOR - 114} width="104" height="116" rx="8" fill="none" stroke="#22d3ee" strokeWidth="3" />}
     </g>;
     if (k === 'chair') return <g>
-      <rect x={x + 28} y={FLOOR - 62} width="62" height="12" fill="#b45309" stroke={stroke} strokeWidth="3" />
-      <rect x={x + 28} y={FLOOR - 132} width="10" height="82" fill="#b45309" />
-      <rect x={x + 30} y={FLOOR - 50} width="7" height="50" fill="#92400e" /><rect x={x + 82} y={FLOOR - 50} width="7" height="50" fill="#92400e" />
+      <Art.Shadow x={x + 60} y={FLOOR} w={76} h={6} />
+      {[[30, 52], [81, 52]].map(([a, h]) => <g key={a}><rect x={x + a} y={FLOOR - h} width="8" height={h} rx="2" fill={wood} /><rect x={x + a} y={FLOOR - h} width="8" height={h} rx="2" fill={Art.fill.cylinder} stroke="#e0a563" strokeWidth="1" /></g>)}
+      <path d={`M ${x + 27} ${FLOOR - 56} L ${x + 22} ${FLOOR - 130} Q ${x + 27} ${FLOOR - 138} ${x + 33} ${FLOOR - 131} L ${x + 38} ${FLOOR - 56} Z`} fill={wood} stroke="#ffcf96" strokeWidth="1.5" />
+      <path d={`M ${x + 38} ${FLOOR - 24} H ${x + 81}`} stroke="#a9713f" strokeWidth="5" />
+      <rect x={x + 26} y={FLOOR - 63} width="66" height="12" rx="4" fill="#c98a4b" /><rect x={x + 26} y={FLOOR - 63} width="66" height="12" rx="4" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="1.5" />
+      {on && <rect x={x + 14} y={FLOOR - 142} width="84" height="144" rx="8" fill="none" stroke="#22d3ee" strokeWidth="3" />}
     </g>;
     return <g>
-      <rect x={x + 10} y={FLOOR - 74} width="80" height="74" fill="#a16207" stroke={stroke} strokeWidth="3" />
-      <rect x={x + 14} y={FLOOR - 74} width="72" height="12" fill="#713f12" />
-      <path d={`M${x + 10} ${FLOOR - 74} l-12 -16 M${x + 90} ${FLOOR - 74} l12 -16`} stroke="#d97706" strokeWidth="4" />
+      <Art.Shadow x={x + 50} y={FLOOR} w={96} h={6} />
+      {[-1, 1].map(s => { const e = s < 0 ? x + 10 : x + 90; return <path key={s} d={`M ${e} ${FLOOR - 74} l ${s * 14} -13 l ${s * 2} 12 l ${-s * 14} 14 Z`} fill="#b98249" stroke="#ffcf96" strokeWidth="1.5" strokeLinejoin="round" />; })}
+      <rect x={x + 10} y={FLOOR - 76} width="80" height="76" rx="2" fill="#a56d38" /><rect x={x + 16} y={FLOOR - 72} width="68" height="62" fill="#3a2110" />
+      <path d={`M ${x + 16} ${FLOOR - 72} l 9 9 h 50 l 9 -9 Z M ${x + 16} ${FLOOR - 72} l 9 9 v 44 l -9 9 Z M ${x + 84} ${FLOOR - 72} l -9 9 v 44 l 9 9 Z`} fill="#6e451f" />
+      <rect x={x + 10} y={FLOOR - 76} width="80" height="76" rx="2" fill="none" stroke={on ? '#22d3ee' : '#ffcf96'} strokeWidth={on ? 3 : 1.5} />
     </g>;
   };
+  // The front lip of the open box: drawn over what is inside, so a thing in the box sits behind it.
+  const boxLip = x => <g style={{ pointerEvents: 'none' }}><rect x={x + 10} y={FLOOR - 26} width="80" height="26" rx="2" fill="#b98249" /><rect x={x + 10} y={FLOOR - 26} width="80" height="26" rx="2" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="1.5" /><path d={`M ${x + 50} ${FLOOR - 26} v 26`} stroke="#ffe3bd" strokeOpacity="0.5" strokeWidth="5" /></g>;
   const trayList = tray.filter(k => !place[k]);
   const trayX = j => W / 2 + (j - (trayList.length - 1) / 2) * 96;
   const smallPicked = pick && SMALL[pick];
@@ -111,10 +122,9 @@ function Display({ params, lumina }) {
     <Panel title="Tell About My Room" caption="Tap a thing, then a place in the room. Tap the tray to put a thing back.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        {TEXT_H > 0 && <g><rect x="20" y="14" width={W - 40} height={TEXT_H} rx="12" fill="#f8fafc" />
-          {sentences.map((s, i) => <text key={i} x={W / 2} y={14 + 25 + i * 34} textAnchor="middle" dominantBaseline="central" fontSize="22" fill="#0f172a">{s.text}</text>)}</g>}
-        <rect x="20" y={RY} width={W - 40} height={RH} rx="12" fill="#3b2f4a" />
-        <rect x="20" y={FLOOR} width={W - 40} height={RY + RH - FLOOR} fill="#7c5a3a" />
+        {TEXT_H > 0 && <g><rect x="20" y="14" width={W - 40} height={TEXT_H} rx="12" fill="#1a2744" stroke="#93b4e8" strokeWidth="1.5" />
+          {sentences.map((s, i) => <text key={i} x={W / 2} y={14 + 25 + i * 34} textAnchor="middle" dominantBaseline="central" fontSize="22" fill="#f1f5f9">{s.text}</text>)}</g>}
+        <g transform={`translate(20 ${RY})`} style={{ pointerEvents: 'none' }}><Art.Scene w={W - 40} h={RH} place="room" ground={176} window={{ x: 320, y: 22, w: 110, h: 76 }} decor={false} /></g>
         {Array.from({ length: SPOTS }, (_, i) => <rect key={i} id={'spot-' + i} x={SX(i) + 4} y={FLOOR - 140} width={SW - 8} height="140" fill="transparent" stroke={pick && !tray.some(x => x !== pick && spotOf(x) === i) ? '#22d3ee' : 'none'} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 5" onClick={() => toSpot(i)} style={{ cursor: pick ? 'pointer' : 'default' }} />)}
         {tray.filter(k => BIG[k] && spotOf(k) !== null).map(k => <g key={k} onClick={() => tapThing(k)}>
           <rect style={{ cursor: 'pointer' }} id={'thing-' + k} x={SX(spotOf(k)) + 4} y={FLOOR - 104} width="92" height="104" fill="transparent" />
@@ -124,8 +134,9 @@ function Display({ params, lumina }) {
         {tray.filter(k => SMALL[k] && centreOf(k)).map(k => { const [x, y] = centreOf(k), on = pick === k;
           return <g key={k} onClick={e => { e.stopPropagation(); tapThing(k); }}>
             <circle style={{ cursor: 'pointer' }} id={'thing-' + k} cx={x} cy={y} r="24" fill={on ? '#334155' : 'transparent'} stroke={on ? '#22d3ee' : 'none'} strokeWidth="3" />
-            <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="38" style={{ pointerEvents: 'none' }}>{SMALL[k]}</text>
+            <Drawn lift x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="42" style={{ pointerEvents: 'none' }}>{SMALL[k]}</Drawn>
           </g>; })}
+        {spotOf('box') !== null && place.box && boxLip(SX(spotOf('box')))}
         {ringShown && !sentences.length && ring.map(k => { const c = centreOf(k); return c ? <circle key={'r' + k} cx={c[0]} cy={c[1]} r={BIG[k] ? 58 : 30} fill="none" stroke="#fbbf24" strokeWidth="3" strokeDasharray="7 5" style={{ pointerEvents: 'none' }} /> : null; })}
         {WORD_H > 0 && WORDS.map((w, i) => { const x = (W - (5 * 116 + 4 * 10)) / 2 + i * 126, on = word === w;
           return <g key={w} onClick={() => canSay && setWord(w)} opacity={canSay ? 1 : 0.35}>
@@ -136,8 +147,8 @@ function Display({ params, lumina }) {
         {trayList.map((k, j) => { const on = pick === k, x = trayX(j);
           return <g key={k} onClick={e => { e.stopPropagation(); tapThing(k); }}>
             <rect style={{ cursor: 'pointer' }} id={'thing-' + k} x={x - 40} y={TRAY_Y + 8} width="80" height="76" rx="12" fill={on ? '#334155' : '#0f172a'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-            {BIG[k] ? <g transform={`translate(${x - 50 * 0.6} ${TRAY_Y + 80 - FLOOR * 0.6}) scale(0.6)`} style={{ pointerEvents: 'none' }}>{drawBig(k, 0)}</g>
-              : <text x={x} y={TRAY_Y + 46} textAnchor="middle" dominantBaseline="central" fontSize="40" style={{ pointerEvents: 'none' }}>{SMALL[k]}</text>}
+            {BIG[k] ? <g transform={`translate(${x - 50 * 0.6} ${TRAY_Y + 80 - FLOOR * 0.6}) scale(0.6)`} style={{ pointerEvents: 'none' }}>{drawBig(k, 0)}{k === 'box' && boxLip(0)}</g>
+              : <Drawn lift x={x} y={TRAY_Y + 46} textAnchor="middle" dominantBaseline="central" fontSize="48" style={{ pointerEvents: 'none' }}>{SMALL[k]}</Drawn>}
           </g>; })}
       </svg>
     </Panel>

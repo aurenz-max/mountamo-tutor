@@ -61,7 +61,7 @@ function Display({ params, lumina }) {
   const inSpot = k => ({ x: KX + (k - (inB.length - 1) / 2) * 70, y: BT - 44 });
 
   const hop = who => bounce && bounce.who === who && !(drag && drag.who === who);
-  const art = (emoji, size) => <text y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{emoji}</text>;
+  const art = (emoji, size) => emoji === '☁️' ? <Art.Cloud x={0} y={4} s={size / 118} /> : <Drawn y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{emoji}</Drawn>;
   const cardEl = i => {
     const held = drag && drag.who === i, k = inB.indexOf(i);
     const p = held ? drag : k >= 0 ? inSpot(k) : home(i);
@@ -89,7 +89,7 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="fsShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <linearGradient id="fsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#275086" /><stop offset="1" stopColor="#275186" /></linearGradient>
+          <linearGradient id="fsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#16294a" /><stop offset="1" stopColor="#234572" /></linearGradient>
           <linearGradient id="fsFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#55381f" /><stop offset="1" stopColor="#3a2411" /></linearGradient>
           <linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <clipPath id="fsFront"><path d={front} /></clipPath>

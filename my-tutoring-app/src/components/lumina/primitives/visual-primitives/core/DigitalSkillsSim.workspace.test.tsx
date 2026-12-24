@@ -30,6 +30,7 @@ import {
   simplerItem, SKILL_LEVERS,
 } from './digitalSkillsLevers';
 import { digitalSkillsSimBoss } from './digitalSkillsSim.boss';
+import { shownIn } from '../../../ui/shownIn';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -146,7 +147,7 @@ it('click: show_picture puts the picture beside the question only; fewer_picture
   const h = mount('click');
   expect(h.dispatch('pull_lever', { lever: SHOW_PICTURE_LEVER }).status).toBe('committed');
   const card = lever(h, 'show-picture')!;
-  expect(card.textContent).toBe('🐖');
+  expect(shownIn(card)).toBe('🐖');
   expect(h.view.container.querySelector('[data-pip-object="arena"]')!.contains(card)).toBe(false);
   const step = h.dispatch('pull_lever', { lever: FEWER_PICTURES_LEVER });
   expect(step.status).toBe('committed');

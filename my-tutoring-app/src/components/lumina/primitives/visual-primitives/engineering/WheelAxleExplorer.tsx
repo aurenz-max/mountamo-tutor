@@ -9,7 +9,10 @@ import {
   LuminaButton,
   LuminaPanel,
   LuminaCallout,
+  LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+import Art from '../../../things/placeArt';
 
 /**
  * Wheel & Axle Explorer - Interactive wheel/axle system for teaching simple machines
@@ -209,48 +212,39 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
     switch (theme) {
       case 'steering_wheel':
         return {
-          wheelColor: '#1F2937',
-          axleColor: '#6B7280',
+          wheel: ['#5b6678', '#1f2937'],
           accentColor: '#EF4444',
-          backgroundColor: '#0F172A',
           icon: '🚗',
         };
       case 'winch':
         return {
-          wheelColor: '#78716C',
-          axleColor: '#44403C',
+          wheel: ['#d6dde6', '#64748b'],
           accentColor: '#F59E0B',
-          backgroundColor: '#1C1917',
           icon: '🏗️',
         };
       case 'doorknob':
         return {
-          wheelColor: '#D4AF37',
-          axleColor: '#92400E',
+          wheel: ['#fbe3a1', '#a87420'],
           accentColor: '#FBBF24',
-          backgroundColor: '#1E293B',
           icon: '🚪',
         };
       case 'well_crank':
         return {
-          wheelColor: '#8B5A2B',
-          axleColor: '#5C4033',
+          wheel: ['#d9a066', '#7a4a24'],
           accentColor: '#60A5FA',
-          backgroundColor: '#0F172A',
           icon: '🪣',
         };
       default:
         return {
-          wheelColor: '#3B82F6',
-          axleColor: '#1E40AF',
+          wheel: ['#d9a066', '#7a4a24'],
           accentColor: '#60A5FA',
-          backgroundColor: '#0F172A',
           icon: '⚙️',
         };
     }
   };
 
   const themeStyles = getThemeStyles();
+  const loadIcon = theme === 'well_crank' ? '🪣' : '📦';
 
   // Render wheel spokes
   const renderSpokes = (radius: number, count: number, color: string) => {
@@ -265,7 +259,7 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
           x2={Math.cos(angle) * radius}
           y2={Math.sin(angle) * radius}
           stroke={color}
-          strokeWidth={4}
+          strokeWidth={8}
           strokeLinecap="round"
         />
       );
@@ -336,13 +330,8 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
               {/* Definitions */}
               <defs>
                 <linearGradient id="wheelGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor={themeStyles.wheelColor} />
-                  <stop offset="50%" stopColor={themeStyles.wheelColor} stopOpacity={0.9} />
-                  <stop offset="100%" stopColor={themeStyles.wheelColor} stopOpacity={0.7} />
-                </linearGradient>
-                <linearGradient id="axleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor={themeStyles.axleColor} />
-                  <stop offset="100%" stopColor={themeStyles.axleColor} stopOpacity={0.8} />
+                  <stop offset="0%" stopColor={themeStyles.wheel[0]} />
+                  <stop offset="100%" stopColor={themeStyles.wheel[1]} />
                 </linearGradient>
                 <filter id="wheelGlow" x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
@@ -356,26 +345,15 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                 </filter>
               </defs>
 
-              {/* Background */}
-              <rect x={0} y={0} width={svgWidth} height={svgHeight} fill={themeStyles.backgroundColor} />
-
-              {/* Grid pattern */}
-              <g opacity="0.1">
-                {Array.from({ length: Math.floor(svgWidth / 40) }).map((_, i) => (
-                  <line key={`v${i}`} x1={i * 40} y1={0} x2={i * 40} y2={svgHeight} stroke="#94A3B8" strokeWidth="0.5" />
-                ))}
-                {Array.from({ length: Math.floor(svgHeight / 40) }).map((_, i) => (
-                  <line key={`h${i}`} x1={0} y1={i * 40} x2={svgWidth} y2={i * 40} stroke="#94A3B8" strokeWidth="0.5" />
-                ))}
-              </g>
+              <Art.Scene w={svgWidth} h={svgHeight} place="table" life={false} decor={false} />
 
               {/* Support/Frame structure */}
               <g>
                 {/* Frame posts */}
-                <rect x={centerX - 150} y={50} width={15} height={200} fill="#475569" rx={4} />
-                <rect x={centerX + 135} y={50} width={15} height={200} fill="#475569" rx={4} />
+                <rect x={centerX - 150} y={50} width={15} height={200} fill={Art.fill.woodLight} stroke="#3b2312" rx={4} />
+                <rect x={centerX + 135} y={50} width={15} height={200} fill={Art.fill.woodLight} stroke="#3b2312" rx={4} />
                 {/* Top bar */}
-                <rect x={centerX - 150} y={40} width={300} height={20} fill="#64748B" rx={4} />
+                <rect x={centerX - 150} y={40} width={300} height={20} fill={Art.fill.woodLight} stroke="#3b2312" rx={4} />
               </g>
 
               {/* Wheel and Axle assembly - rotates together */}
@@ -385,7 +363,7 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                   cx={0}
                   cy={0}
                   r={axleRadius}
-                  fill="url(#axleGradient)"
+                  fill={Art.fill.metal}
                   stroke="#1E293B"
                   strokeWidth={2}
                 />
@@ -417,14 +395,14 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                   cy={0}
                   r={wheelRadius - 15}
                   fill="none"
-                  stroke={themeStyles.wheelColor}
+                  stroke={themeStyles.wheel[0]}
                   strokeWidth={3}
                   opacity={0.6}
                 />
 
                 {/* Spokes */}
-                <g opacity={0.8}>
-                  {renderSpokes(wheelRadius - 10, 8, themeStyles.wheelColor)}
+                <g stroke="#0f172a">
+                  {renderSpokes(wheelRadius - 10, 8, themeStyles.wheel[1])}
                 </g>
 
                 {/* Hub */}
@@ -432,7 +410,7 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                   cx={0}
                   cy={0}
                   r={axleRadius + 10}
-                  fill={themeStyles.wheelColor}
+                  fill="url(#wheelGradient)"
                   stroke="#1E293B"
                   strokeWidth={2}
                 />
@@ -457,13 +435,14 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                           y={-wheelRadius + 30}
                           width={16}
                           height={wheelRadius - 50}
-                          fill={themeStyles.wheelColor}
+                          fill={themeStyles.wheel[1]}
+                          stroke="#5b6678"
                           rx={4}
                         />
                       </g>
                     ))}
                     {/* Center emblem */}
-                    <circle cx={0} cy={0} r={25} fill="#EF4444" />
+                    <circle cx={0} cy={0} r={25} fill="#111827" stroke="#94a3b8" strokeWidth={2} />
                     <text x={0} y={5} textAnchor="middle" fontSize={12} fill="white" fontWeight="bold">TURN</text>
                   </g>
                 )}
@@ -476,10 +455,11 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                       y={-12}
                       width={50}
                       height={24}
-                      fill="#5C4033"
+                      fill={Art.fill.metal}
+                      stroke="#1e293b"
                       rx={8}
                     />
-                    <circle cx={wheelRadius + 20} cy={0} r={15} fill="#8B5A2B" stroke="#5C4033" strokeWidth={3} />
+                    <circle cx={wheelRadius + 20} cy={0} r={15} fill={Art.fill.woodLight} stroke="#3b2312" strokeWidth={3} />
                   </g>
                 )}
 
@@ -503,26 +483,19 @@ const WheelAxleExplorer: React.FC<WheelAxleExplorerProps> = ({ data, className }
                     y1={centerY + Math.sin(wheelRotation * Math.PI / 180) * axleRadius}
                     x2={centerX + 80}
                     y2={300 + Math.max(0, 100 - liftHeight * 10)}
-                    stroke="#A78BFA"
+                    stroke="#d9b27c"
                     strokeWidth={4}
-                    strokeDasharray="8 4"
                   />
 
                   {/* Load bucket/weight */}
                   <g transform={`translate(${centerX + 80}, ${300 + Math.max(0, 100 - liftHeight * 10)})`}>
-                    <rect
-                      x={-30}
-                      y={0}
-                      width={60}
-                      height={50}
-                      fill="#7C3AED"
-                      rx={6}
-                    />
-                    <text x={0} y={30} textAnchor="middle" fontSize={14} fill="white" fontWeight="bold">
+                    {/* The load: a pail at a well, a box anywhere else. Its weight is on a tag beside it. */}
+                    <LuminaDrawnSvg set={drawnSet([loadIcon])} emoji={loadIcon} x={0} y={25} size={56} />
+                    <text x={38} y={30} fontSize={14} fill="white" fontWeight="bold">
                       {attachedLoad} units
                     </text>
                     {/* Lift indicator */}
-                    <text x={0} y={65} textAnchor="middle" fontSize={10} fill="#A78BFA" fontFamily="monospace">
+                    <text x={0} y={65} textAnchor="middle" fontSize={10} fill="#f1f5f9" fontFamily="monospace">
                       Lifted: {liftHeight.toFixed(1)} units
                     </text>
                   </g>
