@@ -11,10 +11,15 @@
  * `says`: one or two short sentences a child reads under that view (`whole: { says }` for the first one).
  * `topics`: the words that make a lesson's topic about this thing, when the library's own words are too wide ("plant").
  * `tells`: what the tutor says when a child who cannot read taps the part: one plain sentence of 3 to 9 words, starting with "It" or "They".
- * `of`: names of model parts, or a test of a piece. `at`: a place on that part the child can see, where its name points.
+ * `of`: names of model parts, or a test of a piece. `at`: a place on that part the child can see, where its name points; found
+ * from the model when it is left out.
+ * For a living body the same `views` are drawn by living-views.mjs.
  * `put`: where the name is written, in percent of the picture (past 0 or 100 is beside it), when the app's own choice covers something.
  * `plain`: pieces of no named part, which stay pale.
  */
+import { rays } from './rays.mjs';
+import { add, cross, dot, mean, sub, unit } from './solids.mjs';
+
 export const HUES = { blue: '#3b82f6', amber: '#f59208', purple: '#a855f7', cyan: '#12b8d4', orange: '#f97316', pink: '#ec4899', slate: '#94a3b8' };
 /** The same hues as the app writes a part's name and line in. */
 export const LABEL_HUES = { blue: '#60a5fa', amber: '#fbbf24', purple: '#c084fc', cyan: '#22d3ee', orange: '#fb923c', pink: '#f472b6', slate: '#cbd5e1' };
@@ -37,9 +42,32 @@ export function dress(model, view, { shows, plain = () => false }) {
     const hue = HUES[p?.hue ?? 'slate'];
     s.mat = dyed(s.mat, hue, !!s.hose);
     if (s.hose && view === 'inside') s.hose = { ...s.hose, r: s.hose.r * 1.4 };
-    s.paints = s.paints?.map(q => ({ ...q, mat: dyed(q.mat, hue) }));
+    // A mark painted on a piece may be a part of its own: a test in `of` is asked again with the mark after the piece.
+    s.paints = s.paints?.map(q => ({ ...q, mat: dyed(q.mat, HUES[shows.find(p => p.of.some(o => typeof o === 'function' && o(s, q)))?.hue] ?? hue) }));
   }
   return model;
+}
+
+/** Fills in each `at` that is left out: the spot nearest the middle of what the child sees of that part. */
+export function pointAt(model, view, shows, cam) {
+  if (shows.every(p => p.at)) return shows;
+  const solids = model.solids.filter(s => !s.ghost), air = rays(solids), first = (s) => shows.find(p => p.of.some(o => (typeof o === 'string' ? o === s.part : o(s))));
+  return shows.map(show => {
+    if (show.at) return show;
+    const spots = [];
+    for (const s of solids.filter(s => first(s) === show)) {
+      if (s.hose || s.sphere) { const c = s.sphere ? add(s.sphere.c, unit(sub(cam.eye, s.sphere.c)), s.sphere.r) : mean(s.hose.pts); if (!air.blocked(cam.eye, unit(sub(c, cam.eye)), Math.hypot(...sub(c, cam.eye)) * 0.999, s)) spots.push([c, 1]); continue; }
+      const tiles = s.faces.flatMap(f => (f.kind === 'cap' ? [{ p: f.p, n: f.n }] : f.quads)), every = Math.max(1, Math.floor(tiles.length / 400));
+      tiles.forEach(({ p, n }, i) => {
+        if (i % every) return;
+        const c = mean(p), d = sub(c, cam.eye), l = Math.hypot(...d);
+        if (dot(d, n) < 0 && !air.blocked(cam.eye, unit(d), l * 0.999, s)) spots.push([c, Math.hypot(...cross(sub(p[1], p[0]), sub(p.at(-1), p[0])))]);
+      });
+    }
+    if (!spots.length) throw new Error(`"${show.name}" cannot be seen in its view`);
+    const flat = spots.map(([c, w]) => [cam.project(c), w, c]), all = flat.reduce((s, f) => s + f[1], 0), mid = [0, 1].map(i => flat.reduce((s, f) => s + f[0][i] * f[1], 0) / all);
+    return { ...show, at: flat.sort((a, b) => Math.hypot(a[0][0] - mid[0], a[0][1] - mid[1]) - Math.hypot(b[0][0] - mid[0], b[0][1] - mid[1]))[0][2] };
+  });
 }
 
 const FRAME = /viewBox="([^"]+)"/;

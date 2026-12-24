@@ -1,0 +1,24 @@
+{
+ "id": "post-office",
+ "words": [
+  "post office",
+  "mail building"
+ ],
+ "emoji": [
+  "🏤"
+ ],
+ "kind": "place",
+ "subject": "a brick post office with an envelope sign and a mailbox",
+ "about": "People send letters and packages from here.",
+ "shows": [
+  "town",
+  "mail",
+  "letters",
+  "helpers"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "you go there to send a letter or a package",
+  "stand_in": "🏤"
+ }
+}

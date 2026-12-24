@@ -1,0 +1,25 @@
+{
+ "id": "baby-bottle",
+ "words": [
+  "baby bottle",
+  "bottle",
+  "milk bottle"
+ ],
+ "emoji": [
+  "🍼"
+ ],
+ "kind": "object",
+ "subject": "a baby bottle with milk in it",
+ "about": "A baby drinks milk from it.",
+ "shows": [
+  "babies",
+  "growing up",
+  "milk",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "a baby drinks milk from it",
+  "stand_in": "🍼"
+ }
+}

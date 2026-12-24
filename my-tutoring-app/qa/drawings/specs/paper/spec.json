@@ -1,0 +1,25 @@
+{
+ "id": "paper",
+ "words": [
+  "paper",
+  "sheet of paper",
+  "page"
+ ],
+ "emoji": [
+  "📄"
+ ],
+ "kind": "object",
+ "subject": "a sheet of paper with writing on it",
+ "about": "Something thin to write or draw on. It is made from trees.",
+ "shows": [
+  "writing",
+  "school",
+  "made from trees",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you write or draw on it and it is made from trees",
+  "stand_in": "📄"
+ }
+}

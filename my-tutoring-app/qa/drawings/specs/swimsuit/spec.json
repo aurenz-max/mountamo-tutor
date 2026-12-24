@@ -1,0 +1,25 @@
+{
+ "id": "swimsuit",
+ "words": [
+  "swimsuit",
+  "bathing suit",
+  "swimming suit"
+ ],
+ "emoji": [
+  "🩱"
+ ],
+ "kind": "clothes",
+ "subject": "a blue one-piece swimsuit with white dots",
+ "about": "Clothes for swimming.",
+ "shows": [
+  "clothes",
+  "swimming",
+  "summer",
+  "beach"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear it to swim",
+  "stand_in": "🩱"
+ }
+}

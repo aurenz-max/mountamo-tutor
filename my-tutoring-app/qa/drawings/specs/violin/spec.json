@@ -1,0 +1,24 @@
+{
+ "id": "violin",
+ "words": [
+  "violin",
+  "fiddle"
+ ],
+ "emoji": [
+  "🎻"
+ ],
+ "kind": "instrument",
+ "subject": "a brown violin with its bow",
+ "about": "You hold it under your chin and pull the bow over its strings.",
+ "shows": [
+  "music",
+  "instruments",
+  "strings",
+  "letter V"
+ ],
+ "lesson": {
+  "category": "music",
+  "clue": "you hold it under your chin and play its strings",
+  "stand_in": "🎻"
+ }
+}

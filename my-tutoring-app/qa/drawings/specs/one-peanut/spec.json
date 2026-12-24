@@ -1,0 +1,23 @@
+{
+ "id": "one-peanut",
+ "words": [
+  "peanut"
+ ],
+ "emoji": [
+  "🥜"
+ ],
+ "kind": "food",
+ "subject": "one peanut in its shell",
+ "about": "A seed that grows in a bumpy shell under the ground.",
+ "shows": [
+  "food",
+  "seeds",
+  "nuts",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it grows in a bumpy shell and an elephant likes it",
+  "stand_in": "🥜"
+ }
+}

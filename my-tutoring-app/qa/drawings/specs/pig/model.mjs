@@ -47,3 +47,4 @@ export function paint(name, u, up, side, p) {
   return ['skin', 1 - 0.3 * clamp(1 - p[1] / 0.3)];
 }
 export const creature = { view: { from: [-4.6, 1.9, 8.2], to: [-0.1, 0.55, 0], fov: 16.5, size: 1000 }, motion: { seconds: 0.95, frames: 22 }, still: 0.36, step: 0.036, fill: 0.2, build, mats, paint, base: 'skin', cell: 0.0095 };
+export { views } from './views.mjs';

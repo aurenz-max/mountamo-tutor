@@ -1,0 +1,24 @@
+{
+ "id": "bow-and-arrow",
+ "words": [
+  "bow and arrow",
+  "archery"
+ ],
+ "emoji": [
+  "🏹"
+ ],
+ "kind": "toy",
+ "subject": "a wooden bow with an arrow ready to shoot",
+ "about": "You pull the string and the arrow flies.",
+ "shows": [
+  "archery",
+  "arrows",
+  "old times",
+  "two meanings"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you pull its string and the point flies far",
+  "stand_in": "🏹"
+ }
+}

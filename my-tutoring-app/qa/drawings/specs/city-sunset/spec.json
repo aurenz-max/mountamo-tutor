@@ -1,0 +1,26 @@
+{
+ "id": "city-sunset",
+ "words": [
+  "city at sunset",
+  "sunset",
+  "city",
+  "evening"
+ ],
+ "emoji": [
+  "🌇"
+ ],
+ "kind": "place",
+ "subject": "the sun going down behind city buildings",
+ "about": "The end of the day, when the sun goes down over the city.",
+ "shows": [
+  "time of day",
+  "evening",
+  "city",
+  "buildings"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "the day ends there as the sun goes down behind tall buildings",
+  "stand_in": "🌇"
+ }
+}

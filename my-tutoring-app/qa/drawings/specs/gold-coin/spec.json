@@ -1,0 +1,25 @@
+{
+ "id": "gold-coin",
+ "words": [
+  "coin",
+  "gold coin",
+  "money"
+ ],
+ "emoji": [
+  "🪙"
+ ],
+ "kind": "object",
+ "subject": "one gold coin with a star",
+ "about": "A round piece of money.",
+ "shows": [
+  "money",
+  "shopping",
+  "circle",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you spend it to buy things",
+  "stand_in": "🪙"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "mars",
+ "words": [
+  "Mars",
+  "red planet",
+  "planet Mars"
+ ],
+ "emoji": [],
+ "kind": "nature",
+ "subject": "a rusty red planet with a white ice cap",
+ "about": "The red planet. Robots drive on it.",
+ "shows": [
+  "space",
+  "planets",
+  "sphere",
+  "red",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "space",
+  "clue": "it looks red and robots drive on it"
+ }
+}

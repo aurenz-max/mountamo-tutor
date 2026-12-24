@@ -1,0 +1,25 @@
+{
+ "id": "paw-prints",
+ "words": [
+  "paw prints",
+  "paw",
+  "tracks"
+ ],
+ "emoji": [
+  "🐾"
+ ],
+ "kind": "nature",
+ "subject": "two paw prints",
+ "about": "The marks that an animal's feet leave.",
+ "shows": [
+  "animals",
+  "tracks",
+  "footprints",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "animal",
+  "clue": "an animal leaves them when it walks",
+  "stand_in": "🐾"
+ }
+}

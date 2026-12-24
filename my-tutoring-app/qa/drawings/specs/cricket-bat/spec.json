@@ -1,0 +1,24 @@
+{
+ "id": "cricket-bat",
+ "words": [
+  "cricket bat",
+  "bat"
+ ],
+ "emoji": [
+  "🏏"
+ ],
+ "kind": "toy",
+ "subject": "a wooden cricket bat and a red ball",
+ "about": "A flat wooden bat that you hit a ball with.",
+ "shows": [
+  "sports",
+  "hitting",
+  "cricket",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you hit a ball with its flat side",
+  "stand_in": "🏏"
+ }
+}

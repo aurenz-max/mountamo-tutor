@@ -67,7 +67,19 @@ describe('the things with three views', () => {
     const about: Record<string, string | undefined> = {
       'How dump trucks work': 'dump-truck', 'How does an airplane fly?': 'jet', 'How a freight train works': 'freight-train', 'How do trains work?': 'locomotive',
       'How a rocket ship gets to space': 'rocket', 'How do buses work?': 'school-bus', 'Inside a car': 'car', 'How an alarm clock works': 'clock', 'How a bicycle works': 'bike',
+      'How a steam train works': 'steam-train', 'How do steam locomotives work?': 'steam-train', 'How a submarine dives': 'submarine', 'How a wind turbine works': 'wind-turbine', 'How a motorcycle works': 'motorcycle', 'How a race car goes so fast': 'race-car', 'Inside a semi truck': 'semi-truck', 'How radio waves travel': undefined,
       'How excavators and dump trucks work': undefined, 'How to read a clock': undefined, 'How to train a dog': undefined, 'How an inclined plane helps': undefined, 'How cable cars climb': undefined, 'How computer programs work': undefined, 'How a tow truck works': undefined,
+    };
+    for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
+  });
+
+  it('are the living thing, not another thing with its name', () => {
+    const about: Record<string, string | undefined> = {
+      'What can an elephant trunk do?': 'elephant', 'How do bats fly in the dark?': 'bat', 'Life of a honeybee': 'bee', 'How your ears hear sounds': 'ear', 'Why do we have teeth?': 'tooth', 'How trees drink': 'tree', 'Why leaves change color': 'leaf', 'How do birds fly?': 'bird',
+      'Inside an egg': 'egg', 'How your hand moves': 'hand', 'How does a cactus store water?': 'cactus', 'What is inside a bone?': 'bone', 'How do fish breathe?': 'fish', 'How a caterpillar eats': 'caterpillar', 'How your feet hold you up': 'foot',
+      'How to hit with a baseball bat': undefined, 'Clock hands and what they tell': undefined, 'Teddy bears through history': undefined, 'How spider webs catch flies': 'web', 'How a computer mouse works': undefined, 'Finding a bug in your code': undefined,
+      'Measuring in feet and inches': undefined, 'Area in square feet': undefined, 'Legs of a right triangle': undefined, 'Make a family tree': undefined, 'Why the sun rose late': undefined, 'How gear teeth fit': undefined, 'Seal the envelope': undefined, 'The three little pigs': undefined,
+      'How polar bears stay warm': undefined, 'How sea turtles swim': undefined, 'Cats and dogs': undefined, 'How seahorses swim': undefined, 'Lemonade stand math': undefined, 'Spelling bee words': undefined,
     };
     for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
   });

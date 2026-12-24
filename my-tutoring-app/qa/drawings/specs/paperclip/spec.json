@@ -1,0 +1,24 @@
+{
+ "id": "paperclip",
+ "words": [
+  "paper clip",
+  "paperclip"
+ ],
+ "emoji": [
+  "📎"
+ ],
+ "kind": "object",
+ "subject": "a silver paper clip",
+ "about": "A bent wire that holds papers together.",
+ "shows": [
+  "school",
+  "paper",
+  "metal",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it is a bent wire that keeps sheets together",
+  "stand_in": "📎"
+ }
+}

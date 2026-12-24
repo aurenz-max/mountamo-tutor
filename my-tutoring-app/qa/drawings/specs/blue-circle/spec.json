@@ -1,0 +1,25 @@
+{
+ "id": "blue-circle",
+ "words": [
+  "blue circle",
+  "circle",
+  "blue"
+ ],
+ "emoji": [
+  "🔵"
+ ],
+ "kind": "shape",
+ "subject": "a blue circle",
+ "about": "A round shape with no corners, colored blue.",
+ "shows": [
+  "shapes",
+  "colors",
+  "circle",
+  "blue"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it is a round shape with no corners",
+  "stand_in": "🔵"
+ }
+}

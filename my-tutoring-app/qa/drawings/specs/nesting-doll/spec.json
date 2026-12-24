@@ -1,0 +1,26 @@
+{
+ "id": "nesting-doll",
+ "words": [
+  "nesting doll",
+  "wooden doll",
+  "Russian doll",
+  "doll"
+ ],
+ "emoji": [
+  "🪆"
+ ],
+ "kind": "toy",
+ "subject": "a painted wooden nesting doll with a red scarf",
+ "about": "Smaller dolls hide inside it.",
+ "shows": [
+  "toys",
+  "Russia",
+  "size order",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "it opens and a smaller one is inside",
+  "stand_in": "🪆"
+ }
+}

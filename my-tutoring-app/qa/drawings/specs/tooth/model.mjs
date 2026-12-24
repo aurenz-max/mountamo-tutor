@@ -12,3 +12,4 @@ export function build() {
   m.part('crown', () => { const H = 1.92, bump = (x, z) => 0.17 * (Math.exp(-(((Math.abs(x) - 0.45) / 0.3) ** 2)) * Math.exp(-(((Math.abs(z) - 0.32) / 0.28) ** 2))) - 0.14 * Math.exp(-((x / 0.26) ** 2)) - 0.05 * Math.exp(-((z / 0.14) ** 2)); cushion(m, { x: [-0.92, 0.92], y: [0.62, H], z: [-0.68, 0.68], sq: 3, edge: 2.8, mat: white, n: 84, rows: 46, over: ['back', 'front'], tag: 'crown', shape: ([x, y, z]) => { const up = Math.max(0, (y - 1.25) / 0.67), low = Math.max(0, (1.1 - y) / 0.48); return [x * (1 - 0.06 * low), y + bump(x, z) * up ** 1.5 + low * 0.16 * Math.exp(-((x / 0.28) ** 2)), z]; } }); });
   return m;
 }
+export { views } from './views.mjs';
