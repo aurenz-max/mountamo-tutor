@@ -2,18 +2,19 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import index from '../../../../../backend/assets/pictures-drawn/index.json';
-import list from './things.json';
+import day from './things.json';
+import night from './things-night.json';
 import { drawnIssues, drawnSet, drawnThing, namesColour } from './things';
 import { storyPlaceFor } from '../ui/LuminaPlace';
 
 describe('the drawn things', () => {
   it('hold a light copy of every library drawing, made from the drawing as it is now', () => {
-    const rows = list as Record<string, { file: string; from: string }>;
+    const rows = night as Record<string, { file: string; from: string }>, dayRows = day as typeof rows;
     for (const p of index.pictures) {
       const row = rows[p.id.replace(/-drawing$/, '')];
       expect(row, `${p.id} has no light copy: run node scripts/drawing-things.mjs`).toBeDefined();
       expect(row.from.split('.')[0], `${p.id} changed: run node scripts/drawing-things.mjs`).toBe(p.forms.drawing.file.replace('.svg', ''));
-      expect(existsSync(join(process.cwd(), 'public/things', row.file)), row.file).toBe(true);
+      for (const r of [row, dayRows[p.id.replace(/-drawing$/, '')]]) expect(existsSync(join(process.cwd(), 'public/things', r.file)), r.file).toBe(true);
     }
     expect(Object.keys(rows)).toHaveLength(index.pictures.length);
   });

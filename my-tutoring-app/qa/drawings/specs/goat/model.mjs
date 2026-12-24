@@ -43,7 +43,7 @@ export function paint(name, u, up, side, p, body) {
   if (name === 'muzzle') return ['dark', 1.1];
   if (name === 'nostril' || name === 'lip') return ['dark', 0.4];
   if (name === 'ear') return ['coat', up > 0.2 ? 0.7 : 0.95];
-  if (/cannon|tendon|fetlock|pastern/.test(name)) return ['dark', h];
+  if (/cannon|tendon|fetlock|pastern/.test(name)) return ['coat', h * 0.28];
   if (/foreleg|knee|gaskin|hock|cord/.test(name)) return ['coat', h * (1 - 0.72 * ease(clamp((0.56 - p[1]) / 0.17)))];
   if (name === 'head') return Math.abs(p[2]) > 0.035 && Math.abs(p[1] - 1.295 - 0.62 * (p[0] + 0.98)) < 0.017 ? ['pale', h] : ['coat', h * (0.95 - 0.5 * ease(clamp((-1.0 - p[0]) / 0.12)))];
   const back = ease(clamp(1 - (Math.abs(p[2]) - 0.015) / 0.035)) * clamp((p[1] - 1.05) / 0.05), low = ease(clamp((0.66 - p[1]) / 0.1)) * (/trunk/.test(name) ? 1 : 0);

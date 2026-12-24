@@ -2,7 +2,11 @@
 // floor shadow, WebP. Free, no model call. Needs Chromium (LUMINA_CHROME_PATH), as canvas-check does.
 //   node scripts/drawing-things.mjs            makes what is missing or changed, and rewrites the list
 //   node scripts/drawing-things.mjs dog cat    makes these again
-// Writes public/things/<id>-<hash>.webp and src/components/lumina/things/things.json. Run it after drawing-make.mjs --keep.
+// Writes public/things/<id>-<hash>.webp and the list in src/components/lumina/things/. Run it after drawing-make.mjs --keep.
+//
+// Two lists, until every painted daylight place is redrawn at night: things-night.json holds the drawings as they are now,
+// and things.json the daylight copies that activities in those places still show. A daylight copy can't be made any more, so
+// this keeps the ones there are, and a new drawing gets its night copy in both.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,7 +14,7 @@ import { chromium } from 'playwright-core';
 import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
 
 const root = resolve(import.meta.dirname, '..'), library = resolve(root, '../backend/assets/pictures-drawn');
-const out = resolve(root, 'public/things'), listFile = resolve(root, 'src/components/lumina/things/things.json');
+const out = resolve(root, 'public/things'), lists = resolve(root, 'src/components/lumina/things'), listFile = resolve(lists, 'things-night.json'), dayFile = resolve(lists, 'things.json');
 /** Longest side in pixels: twice the largest size an activity shows a thing at. */
 const SIDE = 400;
 const QUALITY = 0.86;
@@ -30,7 +34,7 @@ const NOT = new Set(['💡', '🧹', '☁']);
 
 const plain = (e) => e.replaceAll('\uFE0F', '');
 const { pictures } = JSON.parse(readFileSync(resolve(library, 'index.json'), 'utf8'));
-const old = existsSync(listFile) ? JSON.parse(readFileSync(listFile, 'utf8')) : {};
+const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}), old = read(listFile), dayOld = read(dayFile);
 const again = new Set(process.argv.slice(2));
 mkdirSync(out, { recursive: true });
 
@@ -43,7 +47,7 @@ for (const p of pictures) for (const e of emojiOf(p)) {
 }
 
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true, executablePath: process.env.LUMINA_CHROME_PATH || undefined });
-const page = await browser.newPage(), things = {};
+const page = await browser.newPage(), things = {}, day = {};
 let made = 0;
 for (const p of pictures) {
   const id = p.id.replace(/-drawing$/, ''), file = p.forms.drawing.file, from = `${file.replace('.svg', '')}.${RECIPE}`;
@@ -77,7 +81,8 @@ for (const p of pictures) {
   made++;
 }
 await browser.close();
-const used = new Set(Object.values(things).map((t) => t.file));
+for (const [id, t] of Object.entries(things)) day[id] = dayOld[id] ? { ...t, file: dayOld[id].file, w: dayOld[id].w, h: dayOld[id].h, from: dayOld[id].from } : t;
+const used = new Set([things, day].flatMap((l) => Object.values(l).map((t) => t.file)));
 for (const f of readdirSync(out)) if (f.endsWith('.webp') && !used.has(f)) rmSync(resolve(out, f));
-writeFileSync(listFile, `{\n${Object.keys(things).sort().map((id) => `${JSON.stringify(id)}: ${JSON.stringify(things[id])}`).join(',\n')}\n}\n`);
+for (const [f, l] of [[listFile, things], [dayFile, day]]) writeFileSync(f, `{\n${Object.keys(l).sort().map((id) => `${JSON.stringify(id)}: ${JSON.stringify(l[id])}`).join(',\n')}\n}\n`);
 console.log(`${Object.keys(things).length} things, ${made} made`);
