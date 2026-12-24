@@ -47,10 +47,10 @@ function Display({ params, lumina }) {
     const held = drag && drag.kind === 'sun', x = held ? drag.x : dx(sun) + DW / 2, y = held ? drag.y : 34;
     return <g id="sun" transform={`translate(${x}, ${y})`} style={sunMoves ? { cursor: 'grab', touchAction: 'none' } : undefined}
       onPointerDown={sunMoves ? e => grab({ kind: 'sun' }, e) : undefined} onPointerUp={sunMoves ? onUp : undefined} onPointerCancel={() => setDrag(null)}>
-      <rect x="-62" y="-26" width="124" height="52" rx="26" fill="#fde68a" stroke="#ca8a04" strokeWidth="3" />
-      {sunMoves && [-6, 0, 6].map(k => <circle key={k} cx={50} cy={k * 1.6} r="2.4" fill="#92400e" style={{ pointerEvents: 'none' }} />)}
-      <text x="-34" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="30" style={{ pointerEvents: 'none' }}>☀️</text>
-      <text x="16" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="700" fill="#0f172a" style={{ pointerEvents: 'none' }}>today</text>
+      <rect x="-62" y="-26" width="124" height="52" rx="26" fill="#3a2a10" stroke="#ffd970" strokeWidth="3" />
+      {sunMoves && [-6, 0, 6].map(k => <circle key={k} cx={50} cy={k * 1.6} r="2.4" fill="#ffd970" style={{ pointerEvents: 'none' }} />)}
+      <Drawn x="-34" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="34" style={{ pointerEvents: 'none' }}>☀️</Drawn>
+      <text x="16" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="700" fill="#fff1c9" style={{ pointerEvents: 'none' }}>today</text>
     </g>;
   };
   const card = (c, k) => {
@@ -59,7 +59,7 @@ function Display({ params, lumina }) {
     return <g key={c.id} id={'card-' + c.id} transform={`translate(${p.x}, ${p.y})`} style={lock ? undefined : { cursor: 'grab', touchAction: 'none' }}
       onPointerDown={lock ? undefined : e => grab({ kind: 'card', id: c.id }, e)} onPointerUp={lock ? undefined : onUp} onPointerCancel={() => setDrag(null)}>
       <rect x={-CS / 2} y={-CS / 2} width={CS} height={CS} rx="12" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="40">{c.pic}</text>
+      <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize="52">{c.pic}</Drawn>
     </g>;
   };
   const order = cards.map((c, k) => [c, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));
@@ -70,7 +70,7 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {Array.from({ length: days }, (_, i) => <g key={i}>
-          <rect id={'day-' + (i + 1)} x={dx(i)} y={DY} width={DW} height={DH} rx="14" fill="#1e3a5f" stroke={i === sun && !(drag && drag.kind === 'sun') ? '#fde68a' : '#475569'} strokeWidth={i === sun && !(drag && drag.kind === 'sun') ? 4 : 2.5} />
+          <rect id={'day-' + (i + 1)} x={dx(i)} y={DY} width={DW} height={DH} rx="14" fill="#142b52" stroke={i === sun && !(drag && drag.kind === 'sun') ? '#fde68a' : '#475569'} strokeWidth={i === sun && !(drag && drag.kind === 'sun') ? 4 : 2.5} />
           {i < days - 1 && <path d={`M ${dx(i) + DW + 1} ${DY + DH / 2} h 10 m -5 -5 l 5 5 l -5 5`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />}
         </g>)}
         <rect x="16" y={TY} width={W - 32} height="88" rx="14" fill="#111c33" stroke="#475569" strokeWidth="2" />

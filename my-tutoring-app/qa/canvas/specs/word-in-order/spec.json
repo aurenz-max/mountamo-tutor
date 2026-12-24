@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "The bin holds only the word's own letters, mixed up, so the task is only the order of the sounds.",
-    "Each miss is a real ordering mistake: the word backwards, or first and last swapped."
+    "Each miss is a real ordering mistake: the word backwards, or first and last swapped.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

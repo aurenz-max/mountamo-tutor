@@ -19,7 +19,9 @@ function Display({ params, lumina }) {
       : { balloons: pics.map(p => p[0]), letGo: pick === null ? 'none' : pics[pick][0] });
   }, [pick]);
   const poke = id => setTap(t => ({ id, n: t.n + 1 })), hop = id => (tap.id === id ? tap.n : 0);
-  const art = (e, size) => <text y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</text>;
+  // A picture is Lumina's own drawing of the emoji. The pan emoji holds an egg, so a pan is drawn by name, empty.
+  const NAMED = { '🍳': 'pan' };
+  const art = (e, size) => <Drawn thing={NAMED[e]} y="0" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</Drawn>;
   const hear = (id, w) => { poke(id); lumina.say(w); };
   const point = e => svgPoint(svgRef.current, e);
   const grab = (i, e) => { if (drag) return; e.preventDefault(); svgRef.current.setPointerCapture(e.pointerId); const p = point(e); setDrag({ i, id: e.pointerId, x: p.x, y: p.y, x0: p.x, y0: p.y }); };
@@ -46,13 +48,13 @@ function Display({ params, lumina }) {
   </>;
   const finish = () => <>
     <g transform="translate(300 140)"><rect x="-230" y="-104" width="460" height="208" rx="34" fill="#fff" stroke="#38bdf8" strokeWidth="6" style={{ pointerEvents: 'none' }} />
-      <g id="line" onClick={() => hear('line', line[0])} style={{ cursor: 'pointer' }} transform="translate(-116 0)"><circle r="76" fill="#e0f2fe" /><Art.Bounce play={hop('line')} kind="hop">{art(line[1], 112)}</Art.Bounce></g>
+      <g id="line" onClick={() => hear('line', line[0])} style={{ cursor: 'pointer' }} transform="translate(-116 0)"><circle r="76" fill="#e0f2fe" /><Art.Bounce play={hop('line')} kind="hop">{art(line[1], 122)}</Art.Bounce></g>
       <path d="M -24 0 H 14 M 4 -11 L 17 0 L 4 11" stroke="#38bdf8" strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }} />
       <rect id="gap" onClick={() => { const i = Number(String(tap.id).split('pic-')[1]); if (pics[i]) { setPick(i); playSound('pop'); } }} style={{ cursor: 'pointer' }} x="46" y="-72" width="144" height="144" rx="24" fill="#f8fafc" stroke="#64748b" strokeWidth="4" strokeDasharray="10 8" /></g>
     {pics.map((p, i) => { const held = drag && drag.i === i, q = held ? drag : pick === i ? { x: 418, y: 140 } : { x: 340 + (i - (pics.length - 1) / 2) * 180, y: 364 }; return <g key={i} id={'pic-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px) scale(${held ? 1.07 : 1})`, transition: held ? 'none' : 'transform .3s cubic-bezier(.4,1.4,.6,1)' }}><Art.Bounce play={hop('pic-' + i)} kind="wobble">{card(p[1], 84, tap.id === 'pic-' + i && pick !== i)}</Art.Bounce></g>; })}
   </>;
   const odd = () => pics.map((p, i) => { const x = 140 + i * 200, away = pick === i, c = ['#f87171', '#fbbf24', '#a78bfa'][i]; return <g key={i} id={'balloon-' + i} onClick={() => { setPick(i); hear('balloon-' + i, p[0]); }} style={{ cursor: 'pointer', transform: `translate(${x}px, ${away ? 118 : 190}px)`, transition: 'transform .8s ease-out' }}>
-    <path d={`M 0 104 Q ${away ? 26 : 0} 150 ${away ? -14 : 0} ${away ? 190 : 206}`} stroke="#475569" strokeWidth="3.5" fill="none" style={{ pointerEvents: 'none' }} />
+    <path d={`M 0 104 Q ${away ? 26 : 0} 150 ${away ? -14 : 0} ${away ? 190 : 206}`} stroke="#cbd5e1" strokeWidth="3.5" fill="none" style={{ pointerEvents: 'none' }} />
     <Art.Float amp={5} s={3 + i * 0.4}><path d="M -10 100 L 0 86 L 10 100 Z" fill={c} /><ellipse rx="80" ry="92" fill={c} /><ellipse rx="80" ry="92" fill={Art.fill.sheen} /><circle r="56" fill="#fffdf5" opacity="0.92" />{art(p[1], 80)}</Art.Float>
   </g>; });
 

@@ -21,7 +21,8 @@
     "canvas-eval 12-06: a tap on a drawn tile cuts the walk back to it even after the walk has reached the school, so a walk that fails Check can be changed.",
     "canvas-eval 12-06: the wait button is drawn left of the walker, so the walk signal or stop sign on the right stays in view; it carries a raised hand beside the word.",
     "canvas-eval 12-06: the scene words a waited crossing by kind (signal shows walk, or the car has gone by).",
-    "canvas-eval 12-06: problem 1 asks for a safe walk, as the other four do."
+    "canvas-eval 12-06: problem 1 asks for a safe walk, as the other four do.",
+    "2026-12-24: redrawn in Lumina's look: library drawings on stone paving, with a kerbed night road, a grass bike lane and a real walk signal. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

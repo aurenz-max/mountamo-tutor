@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "The last two letters are fixed on the mat and cannot move, so the child adds one letter that makes a whole word.",
-    "Each bin holds letters that make other real words with the same end (mat, cap, tin), so the picture decides, not whether it is a word."
+    "Each bin holds letters that make other real words with the same end (mat, cap, tin), so the picture decides, not whether it is a word.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [
