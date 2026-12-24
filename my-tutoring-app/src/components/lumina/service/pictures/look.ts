@@ -57,5 +57,5 @@ export const SHOW_RULE = 'Say what is in the picture: the real thing, its real p
 export const VIEW_RULE = "How the picture is lit. 'whole': the thing or scene in its real colours, for meeting it, a story or an event. "
   + "'parts': one colour for each part, when the lesson names the parts. 'inside': the outside fades and the working part glows, when the lesson explains something hidden, such as an engine, an organ or the ground.";
 
-/** Where a named part is in a picture, in percent from the top left. */
-export interface PartSpot { name: string; x: number; y: number }
+/** Where a named part is in a picture, in percent from the top left. `put`: where its name goes, when that is already chosen. */
+export interface PartSpot { name: string; x: number; y: number; put?: { x: number; y: number } }

@@ -6,6 +6,7 @@ import { EARTH, dice, heap, lump, pin, ram, through, trackShoes } from '../../ki
 export const view = { from: [-10.6, 5.0, 16.5], to: [-2.2, 2.75, 0], fov: 26, size: 1000 };
 const earth = [paint('#6b4a2f', 0.02), paint('#7a5637', 0.02), paint('#5c3e27', 0.02)];
 const D = Math.PI / 180;
+const turn = (deg, x, y) => [x * Math.cos(deg * D) - y * Math.sin(deg * D), x * Math.sin(deg * D) + y * Math.cos(deg * D)];
 
 /** It reaches to the heap, curls a bucketful in, lifts it high, tips it out and goes back. `t` runs 0 to 1. */
 const dig = (t) => ({
@@ -14,6 +15,69 @@ const dig = (t) => ({
   bucket: through(t, [[0, -120], [0.16, -78], [0.36, -160], [0.56, -160], [0.67, -28], [0.74, -28], [0.95, -120]]),
 });
 export const motion = { seconds: 11, frames: 66, turn: 14, build: (t) => { const m = build({ ...dig(t), load: false }); dug(m, t); return m; } };
+
+/** What makes it move: the engine turns the pump, and the pump pushes oil through hoses into the rams.
+ * The pump is at the near end of the engine so that a child sees it; on many machines this size it is at the far end. */
+function inside(m) {
+  m.part('engine', () => {
+    m.box({ x: [0.72, 1.5], y: [1.3, 1.72], z: [-1.05, 0.28], bevel: 0.03, r: 0.05, mat: M.steel });
+    m.box({ x: [0.8, 1.42], y: [1.72, 1.98], z: [-1.0, 0.23], bevel: 0.03, r: 0.04, mat: M.dark });
+    for (let i = 0; i < 6; i++) { const z = 0.12 - i * 0.2; m.move(at(1.11, 1.98, z), () => m.ext({ pts: circle(0.085, 24), axis: 'y', from: 0, to: 0.09, bevel: 0.02, mat: M.worn })); m.rod([0.8, 1.86, z], [0.62, 1.86, z], 0.035, M.worn, { n: 12 }); }
+    m.rod([0.62, 1.86, 0.18], [0.62, 1.86, -0.96], 0.06, M.dark, { bevel: 0.015 });
+    m.box({ x: [0.8, 1.42], y: [1.22, 1.3], z: [-0.95, 0.18], bevel: 0.02, mat: M.dark });
+    // The near end: the flywheel housing that the pump bolts to. The near side: oil filters and ribs.
+    m.rod([1.1, 1.5, 0.28], [1.1, 1.5, 0.36], 0.3, M.worn, { n: 40, bevel: 0.02 });
+    for (const z of [-0.1, -0.34]) m.rod([0.62, 1.34, z], [0.62, 1.62, z], 0.075, M.worn, { n: 20, bevel: 0.02 });
+    // The exhaust goes up to the pipe on the cover, and the fan turns at the far end.
+    m.rod([0.62, 1.86, -0.62], [0.72, 2.12, -0.62], 0.055, M.dark); m.rod([0.72, 2.12, -0.62], [1.3, 2.2, -0.62], 0.055, M.dark); m.rod([1.3, 2.18, -0.62], [1.3, 2.86, -0.62], 0.055, M.dark);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * Math.PI; m.rod([1.1, 1.72, -1.14], [1.1 + 0.42 * Math.cos(a), 1.72 + 0.42 * Math.sin(a), -1.14], 0.05, M.worn, { n: 8 }); }
+  });
+  m.part('pump', () => {
+    m.rod([1.1, 1.5, 0.28], [1.1, 1.5, 0.42], 0.17, M.steel, { n: 32, bevel: 0.02 });
+    m.rod([1.1, 1.5, 0.42], [1.1, 1.5, 0.86], 0.27, M.steel, { n: 40, bevel: 0.05 });
+    m.rod([1.1, 1.5, 0.86], [1.1, 1.5, 1.04], 0.19, M.dark, { n: 32, bevel: 0.04 });
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * 2 * Math.PI; m.rod([1.1 + 0.2 * Math.cos(a), 1.5 + 0.2 * Math.sin(a), 0.86], [1.1 + 0.2 * Math.cos(a), 1.5 + 0.2 * Math.sin(a), 0.9], 0.03, M.worn, { n: 8 }); }
+  });
+  m.part('hoses', () => {
+    const h = (pts, r = 0.035) => m.hose({ pts, r, mat: M.steel });
+    // From the pump to the valve under the driver, and on to the foot of the boom and its two rams.
+    for (const d of [0, 0.11]) h([[0.95, 1.62 + d, 0.66], [0.6, 1.72 + d, 0.6], [0.2, 1.62 + d, 0.3], [0.02, 1.5 + d, 0.1]]);
+    m.box({ x: [-0.3, 0.04], y: [1.3, 1.62], z: [-0.16, 0.26], bevel: 0.03, r: 0.03, mat: M.steel });
+    for (const z of [-0.14, -0.06]) h([[-0.2, 1.62, z], [-0.24, 1.86, z], on.boom(0.02, 0.36, z), on.boom(0.25, 0.42, z)], 0.03);
+    h([on.boom(3.3, 1.22, -0.2), on.boom(3.2, 1.45, -0.14), on.boom(2.95, 1.5, -0.08)], 0.03);
+    h([on.boom(5.2, 0.45, -0.2), on.boom(5.5, 0.36, -0.2), on.boom(5.95, 0.42, -0.2), on.stick(0.1, 0.62, -0.16), on.stick(0.5, 0.62, -0.08)], 0.03);
+    for (const z of [-0.4, 0.4]) h([[-0.3, 1.4, z * 0.4], [-0.5, 1.28, z * 0.8], [-0.72, 1.3, z], [-0.86, 1.42, z]]);
+  });
+}
+
+const facing = ({ boom, stick }) => { const a = turn(boom, 5.7, 0); return { boom: (x, y, z) => { const p = turn(boom, x, y); return [-0.16 - p[0], 1.78 + p[1], z]; }, stick: (x, y, z) => { const p = turn(stick, x, y); return [-0.16 - a[0] - p[0], 1.78 + a[1] + p[1], z]; } }; };
+const HERE = { boom: 33, stick: -72, bucket: -158 }, on = facing(HERE);
+export const views = {
+  whole: { says: 'An excavator digs with one long, strong arm.' },
+  parts: {
+    says: 'The boom lifts. The arm reaches. The bucket scoops.',
+    build: () => build({ load: false }),
+    plain: (s) => !!s.ram,
+    shows: [
+      { name: 'Tracks', hue: 'cyan', of: ['tracks', 'undercarriage'], at: [0, 0.45, 1.4] },
+      { name: 'Cab', hue: 'blue', of: ['cab', 'cab-glass'], at: [-0.1, 2.2, 1.42], put: [82, 33] },
+      { name: 'Engine cover', hue: 'amber', of: ['body', 'counterweight'], at: [1.45, 1.75, 1.36], put: [101, 46] },
+      { name: 'Boom', hue: 'orange', of: ['boom'], at: on.boom(2.6, 0.9, 0.27) },
+      { name: 'Arm', hue: 'pink', of: ['stick'], at: on.stick(1.2, 0.08, 0.2) },
+      { name: 'Bucket', hue: 'purple', of: ['bucket'], at: on.stick(3.45, 0.1, 0.55) },
+    ],
+  },
+  inside: {
+    says: 'The engine turns the pump. The pump pushes oil through the hoses, and the oil moves the rams.',
+    build: () => { const m = build({ load: false }); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [1.11, 2.05, -0.3] },
+      { name: 'Pump', hue: 'purple', of: ['pump'], at: [1.1, 1.5, 0.9] },
+      { name: 'Hoses', hue: 'cyan', of: ['hoses', (s) => !!s.hose], at: on.boom(2.0, 1.22, -0.1) },
+      { name: 'Ram', hue: 'blue', of: [(s) => !!s.ram], at: [-1.19, 2.25, 0.49] },
+    ],
+  },
+};
 
 /** `boom`, `stick` and `bucket` are the angles of the three arms, in degrees from level. */
 export function build({ boom = 33, stick = -72, bucket = -158, travel = 0, load = true, shoes = 46, m = new Model() } = {}) {
@@ -146,8 +210,6 @@ function cab(m) {
     m.box({ x: [-1.52, -1.4], y: [2.14, 2.44], z: [1.5, 1.54], bevel: 0.012, r: 0.03, mat: M.black });
   });
 }
-
-const turn = (deg, x, y) => [x * Math.cos(deg * D) - y * Math.sin(deg * D), x * Math.sin(deg * D) + y * Math.cos(deg * D)];
 
 function arm(m, boomDeg, stickDeg, bucketDeg, load) {
   // In here x runs forward from the boom's foot.

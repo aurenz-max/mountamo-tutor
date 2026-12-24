@@ -1,0 +1,34 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import index from '../../../../../backend/assets/pictures-drawn/index.json';
+import list from './views.json';
+import { viewedThing, viewedThingIn } from './views';
+
+describe('the things with three views', () => {
+  it('have every view the library has drawn, made from the drawing as it is now', () => {
+    const drawn = index.pictures.filter(p => 'says' in p);
+    expect(Object.keys(list)).toEqual(drawn.map(p => p.id.replace(/-drawing$/, '')));
+    for (const p of drawn) {
+      const { views } = viewedThing(p.id.replace(/-drawing$/, ''))!, forms = p.forms as Record<string, { file: string }>;
+      for (const [way, form] of [['whole', 'drawing'], ['parts', 'parts'], ['inside', 'inside']] as const) {
+        const v = views[way];
+        if (!forms[form]) { expect(v).toBeUndefined(); continue; }
+        expect(`${(v as unknown as { from: string }).from}.svg`, `${p.id} changed: run node scripts/drawing-views.mjs`).toBe(forms[form].file);
+        expect(existsSync(join(process.cwd(), 'public/views', v!.file)), v!.file).toBe(true);
+        expect(v!.says.trim()).not.toBe('');
+        // Every name points into the picture, and the first view gives no names away.
+        expect(v!.labels.length > 0).toBe(way !== 'whole');
+        for (const l of v!.labels) for (const at of [l.x, l.y]) { expect(at, l.name).toBeGreaterThan(2); expect(at, l.name).toBeLessThan(98); }
+      }
+    }
+  });
+
+  it('are found only when a topic is about one of them', () => {
+    expect(viewedThingIn('How an excavator digs')).toBe('excavator');
+    expect(viewedThingIn('How do Diggers work?')).toBe('excavator');
+    expect(viewedThingIn('How digger wasps build a nest')).toBeUndefined();
+    expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
+    expect(viewedThing('constructor')).toBeNull();
+  });
+});

@@ -153,6 +153,9 @@ export function shadowOn(o, n, solids, within, self) {
     .map(p => p.map(q => add(add(o, a, q.X / UNIT), b, q.Y / UNIT)));
 }
 
+/** The shell in a look inside: a thin pale line, and a fill that lets what is behind it through. */
+const GHOST = { line: '#93a9c9', fill: '#1b2b46', solid: 0.5 };
+
 // ── Drawing ──────────────────────────────────────────────────────────────────
 
 const f1 = (x) => { const s = x.toFixed(1); return s.endsWith('.0') ? s.slice(0, -2) : s; };
@@ -185,7 +188,7 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
   for (const s of everything) for (const p of vertsOf(s)) { if (p[1] < low) low = p[1]; if (p[1] > high) high = p[1]; }
   const reach = (high - low) * 0.28;
   // Light and shade are read among the pieces that stand together at that moment.
-  const world = (list) => { const solids = list.filter(s => !s.loose); return { solids, air: rays(solids) }; }, alone = world(still), worlds = new Map();
+  const world = (list) => { const solids = list.filter(s => !s.loose && !s.ghost); return { solids, air: rays(solids) }; }, alone = world(still), worlds = new Map();
   const worldAt = (k) => { if (!worlds.has(k)) worlds.set(k, world(among(k))); return worlds.get(k); };
   let { solids, air } = alone;
   const shade = (mat, p, n, eye, more) => lightOn(mat, p, n, eye, { open: 0.22 + 0.78 * air.open(p, n, reach) ** 1.15, ...more });
@@ -406,8 +409,9 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
       if (big) halos.push(`<g${s.cls ? ` class="${s.cls}"` : ''}>${halo(id, c)}</g>`);
       out.push(`<use href="#${id}" stroke="${c}" stroke-width="${f1(w)}"/>`);
     };
-    const wide = (size) => Math.min(2.4, 0.5 + size * 0.016), c = lineOf(tones);
+    const wide = (size) => (s.ghost ? 1 : Math.min(2.4, 0.5 + size * 0.016)), c = s.ghost ? GHOST.line : lineOf(tones);
     if (s.hose) return;
+    if (s.ghost && s.sphere) return;
     if (s.sphere) { const o = P(s.sphere.c), r = s.sphere.r * cam.scale(s.sphere.c), w = wide(r * 2); if (r > 3) line(`M${f1(o[0] - r)} ${f1(o[1])}a${f1(r)} ${f1(r)} 0 1 0 ${f1(r * 2)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-r * 2)} 0Z`, c, w, r > 20); return; }
     const clip = new ClipperLib.Clipper(), res = new ClipperLib.Paths(), S = 100, { ptSubject } = ClipperLib.PolyType, { pftNonZero } = ClipperLib.PolyFillType, put = (pts) => { const l = pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) })); if (!ClipperLib.Clipper.Orientation(l)) l.reverse(); clip.AddPath(l, ptSubject, true); };
     for (const f of s.faces) {
@@ -422,17 +426,21 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
     const rings = ClipperLib.Clipper.CleanPolygons(res, S * (passing.length ? 0.5 : 0.25)).filter(r => r.length > 2 && Math.abs(ClipperLib.Clipper.Area(r)) > 12 * S * S);
     if (!rings.length) return;
     const xs = rings.flat().map(p => p.X / S), ys = rings.flat().map(p => p.Y / S), size = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-    if (size > (passing.length ? 12 : 7)) line(rings.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join(''), c, wide(size), size > (passing.length ? 90 : 45));
+    if (s.ghost) out.push(path(rings.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join(''), GHOST.fill, ` fill-opacity="${GHOST.solid}"`));
+    if (size > (passing.length ? 12 : 7)) line(rings.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join(''), c, wide(size), !s.ghost && size > (passing.length ? 90 : 45));
   };
 
   const drawn = [], uses = new Map();
   const turnedWorlds = new Map();
-  for (const s of order(everything, cam, among).flatMap(s => (s.turned ? [s, s.turned] : [s]))) {
+  const inOrder = order(everything, cam, among).flatMap(s => (s.turned ? [s, s.turned] : [s]));
+  // The faint shell of a look inside goes under what it holds.
+  for (const s of [...inOrder.filter(s => s.ghost), ...inOrder.filter(s => !s.ghost)]) {
     if (s.stands && !turnedWorlds.has(s.stands)) turnedWorlds.set(s.stands, world(s.stands));
     ({ solids, air } = s.stands ? turnedWorlds.get(s.stands) : s.span ? worldAt(s.span[2]) : alone);
     const out = [];
     tones = [];
-    if (s.mat.crystal) drawCrystal(s, out);
+    if (s.ghost) { drawLine(s, out); if (s.faces.length) mark(vertsOf(s).map(P)); }
+    else if (s.mat.crystal) drawCrystal(s, out);
     else if (s.sphere) drawBall(s, out);
     else if (s.hose) drawHose(s, out);
     else {

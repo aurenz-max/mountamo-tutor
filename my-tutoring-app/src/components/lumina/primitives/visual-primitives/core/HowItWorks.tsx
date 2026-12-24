@@ -34,6 +34,7 @@ import {
   LuminaPanel,
   LuminaPrompt,
   LuminaSectionLabel,
+  LuminaThreeViews,
   answerStateClasses,
   surface,
   type AnswerChoiceState,
@@ -106,6 +107,9 @@ export interface HowItWorksData {
 
   realWorldExamples?: string[];
   relatedProcesses?: string[];
+
+  /** The thing the process is about, when Lumina can show it whole, in parts and inside (`things/views.ts`). */
+  thing?: string;
 
   /** The eval modes this session asks (the lesson's pin); absent: one question of each kind. */
   modes?: HowMode[];
@@ -900,6 +904,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
         <>
           {/* The dock above, the steps as Pip's region while the learner reads. */}
           <PipDock />
+          {!pictures && data.thing && <LuminaThreeViews thing={data.thing} />}
           {/* ── Two-Column Layout: Timeline + Sidebar ── */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <PipWorkspace className="lg:col-span-2 space-y-2">
