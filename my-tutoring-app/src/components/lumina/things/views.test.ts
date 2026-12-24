@@ -1,9 +1,9 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import index from '../../../../../backend/assets/pictures-drawn/index.json';
 import list from './views.json';
-import { viewedThing, viewedThingIn } from './views';
+import { partLine, viewedThing, viewedThingIn } from './views';
 
 describe('the things with three views', () => {
   it('have every view the library has drawn, made from the drawing as it is now', () => {
@@ -22,6 +22,24 @@ describe('the things with three views', () => {
         for (const l of v!.labels) for (const at of [l.x, l.y]) { expect(at, l.name).toBeGreaterThan(2); expect(at, l.name).toBeLessThan(98); }
       }
     }
+  });
+
+  it('give every part a shape to touch and one short sentence to hear, for a child who cannot read', () => {
+    for (const [id, thing] of Object.entries(list)) {
+      const touch = JSON.parse(readFileSync(join(process.cwd(), 'public/views', `${id}.json`), 'utf8')) as { views: Record<string, { file: string; labels: { name: string; area?: string }[] }> };
+      for (const [way, v] of Object.entries(thing.views)) {
+        expect(touch.views[way].file, `${id}: run node scripts/drawing-views.mjs`).toBe(v.file);
+        for (const l of touch.views[way].labels) expect(l.area, `${id} ${way}: "${l.name}" cannot be seen, so it cannot be tapped`).toMatch(/^M[-\d. LMZ]+Z$/);
+        for (const l of v.labels as { name: string; tells?: string }[]) {
+          expect(l.name.split(' ').length, l.name).toBeLessThan(4);
+          expect(l.tells, `${id}: "${l.name}" needs \`tells\` in its model.mjs`).toMatch(/^[A-Z].+\.$/);
+          expect(l.tells!.split(' ').length, l.tells).toBeLessThan(11);
+        }
+      }
+    }
+    expect(partLine('excavator', 'Bucket')).toBe('Bucket. It scoops up the dirt.');
+    expect(partLine('excavator', 'Say something else')).toBeNull();
+    expect(partLine('nothing', 'Bucket')).toBeNull();
   });
 
   it('are found only when a topic is about one of them', () => {

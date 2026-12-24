@@ -102,6 +102,10 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
   `split` (one skin cut into parts of its own, as the snow on `specs/mountain`).
 - `tells` is one sentence of 3 to 9 words about that part, for a four-year-old, starting with "It" or "They".
 - `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
+- Give every name a `tells`: one plain sentence of 3 to 9 words a four-year-old understands ("It scoops up the dirt."). In a play day the child
+  taps the part, it lights up, and the tutor says the name and that sentence. The places to touch come from the model by themselves.
+- `node scripts/canvas-parts.mjs <id> --call=<everyday name> --find=<a part> --inside=<a part inside>` writes that play-day canvas; then
+  `node scripts/canvas-check.mjs --spec=<name>-parts`, and add it to `playCanvases.ts`, `playMotor.ts`, `ladder.json` and a day in `playDays.ts`.
 - A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
 - After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
   shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).

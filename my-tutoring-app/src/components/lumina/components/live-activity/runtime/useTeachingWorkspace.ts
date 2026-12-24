@@ -558,10 +558,11 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     aiRef.current.sendText(facts, { scripted: false, author: 'host' });
   };
   /** A tap-to-hear request (say this card word or this sound, once): silent and host-authored, so it is never a
-   *  learner turn or an answer. The text names question-side audio only. */
-  const requestHear = (text: string) => {
+   *  learner turn or an answer. The text names question-side audio only. `say` is the exact line, when code wrote it:
+   *  the tutor says it alone, and the next tap may cut it off. */
+  const requestHear = (text: string, say?: string) => {
     if (!mounted.current || !activeRef.current || suspended.current) return;
-    aiRef.current.sendText(text, { silent: true, author: 'host' });
+    aiRef.current.sendText(text, { silent: true, author: 'host', ...(say ? { say, tapped: true } : {}) });
   };
   return { state, item, summary, scored, submitGestureResponse, noteLearner, requestHear, publishWorkspace, present: () => currentItem().id === item.id && present(),
     currentItemId: () => currentItem().id,

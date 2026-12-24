@@ -71,7 +71,7 @@ export interface Progress extends UseChallengeProgressReturn {
   /** Workspace only: republish `workspace.current` outside a render (the workspace publishes after every render). */
   publishWorkspace?: () => void;
   /** Workspace only: a tap-to-hear request (`useWorkspaceRunner.requestHear`): silent and host-authored. */
-  requestHear?: (text: string) => void;
+  requestHear?: (text: string, say?: string) => void;
   practiceSummary?: TeachingSummary | null;
   teachingResult?: TeachingEvaluationResult | null;
 }
