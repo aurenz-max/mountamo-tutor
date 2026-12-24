@@ -195,6 +195,78 @@
    "named": "A surprised child"
   },
   {
+   "id": "angry-boy-light-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and an angry face",
+   "about": "This child feels angry.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "eca0e88d64e2ae9a.webp",
+     "width": 422,
+     "height": 496
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry boy"
+  },
+  {
+   "id": "angry-boy-medium-dark-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and an angry face",
+   "about": "This child feels angry.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7bef2aa532b37090.webp",
+     "width": 422,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry boy"
+  },
+  {
    "id": "angry-face-drawing",
    "words": [
     "angry",
@@ -223,6 +295,42 @@
      "file": "6e8c40f437da5877.webp",
      "width": 437,
      "height": 478
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry girl"
+  },
+  {
+   "id": "angry-girl-medium-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and an angry face",
+   "about": "This child feels angry.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "efabf1c8504d45bc.webp",
+     "width": 424,
+     "height": 475
     }
    },
    "source": {
@@ -12508,6 +12616,80 @@
    }
   },
   {
+   "id": "disappointed-boy-light-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and eyes cast down",
+   "about": "This child feels disappointed.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f770b6d445befa98.webp",
+     "width": 408,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad boy"
+  },
+  {
+   "id": "disappointed-boy-medium-dark-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and eyes cast down",
+   "about": "This child feels disappointed.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "22f4b5da98ec7af2.webp",
+     "width": 418,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad boy"
+  },
+  {
    "id": "disappointed-face-drawing",
    "words": [
     "disappointed",
@@ -12545,6 +12727,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "A sad child"
+  },
+  {
+   "id": "disappointed-girl-medium-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and eyes cast down",
+   "about": "This child feels disappointed.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6d2a03daf51bf79c.webp",
+     "width": 444,
+     "height": 481
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad girl"
   },
   {
    "id": "dish-drawing",
@@ -20701,6 +20920,80 @@
    "named": "Handshake"
   },
   {
+   "id": "happy-boy-light-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a big happy smile",
+   "about": "This child feels happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3ef6da64d86d073b.webp",
+     "width": 422,
+     "height": 494
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "happy-boy-medium-dark-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a big happy smile",
+   "about": "This child feels happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5aa482331e1cfecc.webp",
+     "width": 422,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
    "id": "happy-face-drawing",
    "words": [
     "happy",
@@ -20738,6 +21031,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Smiling child"
+  },
+  {
+   "id": "happy-girl-medium-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a big happy smile",
+   "about": "This child feels happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4a6b19b696c928c9.webp",
+     "width": 423,
+     "height": 475
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
   },
   {
    "id": "hat-drawing",
@@ -23391,6 +23721,44 @@
    }
   },
   {
+   "id": "juggle-drawing",
+   "words": [
+    "juggler",
+    "juggling",
+    "juggle"
+   ],
+   "emoji": [
+    "🤹"
+   ],
+   "subject": "a juggler keeping three balls in the air",
+   "about": "You throw and catch many balls, one after another.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "circus",
+    "letter J"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0c4c5fc7649356e5.webp",
+     "width": 239,
+     "height": 493
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Juggling"
+  },
+  {
    "id": "juice-drawing",
    "words": [
     "juice",
@@ -24642,6 +25010,80 @@
    }
   },
   {
+   "id": "laughing-boy-light-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a laughing face",
+   "about": "This child feels very happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e1a5eb91905b4ba5.webp",
+     "width": 413,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing child"
+  },
+  {
+   "id": "laughing-boy-medium-dark-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a laughing face",
+   "about": "This child feels very happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e42664df9140ec8.webp",
+     "width": 418,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing boy"
+  },
+  {
    "id": "laughing-face-drawing",
    "words": [
     "laughing",
@@ -24679,6 +25121,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Laughing child"
+  },
+  {
+   "id": "laughing-girl-medium-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a laughing face",
+   "about": "This child feels very happy.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d59fe52709e3eba4.webp",
+     "width": 445,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing girl"
   },
   {
    "id": "leaf-drawing",
@@ -25197,6 +25676,41 @@
     "spec": "my-tutoring-app/qa/drawings/specs/lid"
    },
    "named": "Glass pot lid"
+  },
+  {
+   "id": "life-jacket-drawing",
+   "words": [
+    "life jacket",
+    "life vest"
+   ],
+   "emoji": [],
+   "subject": "an orange life jacket",
+   "about": "It holds you up in the water.",
+   "kind": "object",
+   "shows": [
+    "water",
+    "boats",
+    "safety"
+   ],
+   "parts": [
+    "foam",
+    "zip",
+    "straps",
+    "collar"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e1db5632ef0d4b37.webp",
+     "width": 318,
+     "height": 402
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Life jacket"
   },
   {
    "id": "light-bulb-drawing",
@@ -37601,6 +38115,78 @@
    "named": "Boy running"
   },
   {
+   "id": "sad-boy-light-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a tear on one cheek",
+   "about": "This child feels sad.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "412f6527d77c93f6.webp",
+     "width": 422,
+     "height": 495
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad boy"
+  },
+  {
+   "id": "sad-boy-medium-dark-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a tear on one cheek",
+   "about": "This child feels sad.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4149b6e59a7aaa73.webp",
+     "width": 420,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Crying boy"
+  },
+  {
    "id": "sad-face-drawing",
    "words": [
     "sad",
@@ -37637,6 +38223,42 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Sad child"
+  },
+  {
+   "id": "sad-girl-medium-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a tear on one cheek",
+   "about": "This child feels sad.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5fabdf238adb521e.webp",
+     "width": 424,
+     "height": 475
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Crying girl"
   },
   {
    "id": "safety-pin-drawing",
@@ -38233,6 +38855,82 @@
    "named": "Saxophone"
   },
   {
+   "id": "scared-boy-light-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a scared face",
+   "about": "This child feels scared.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b1671db258e84b1b.webp",
+     "width": 433,
+     "height": 515
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Scared boy"
+  },
+  {
+   "id": "scared-boy-medium-dark-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a scared face",
+   "about": "This child feels scared.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6ae461c050363256.webp",
+     "width": 422,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Anxious boy"
+  },
+  {
    "id": "scared-face-drawing",
    "words": [
     "scared",
@@ -38271,6 +38969,44 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "A frightened child"
+  },
+  {
+   "id": "scared-girl-medium-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a scared face",
+   "about": "This child feels scared.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e509a495c4009a3d.webp",
+     "width": 391,
+     "height": 472
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Frightened girl"
   },
   {
    "id": "scarf-drawing",
@@ -40505,6 +41241,46 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/shower"
    }
+  },
+  {
+   "id": "sit-still-drawing",
+   "words": [
+    "sitting still",
+    "meditating",
+    "meditation",
+    "sitting cross-legged",
+    "yoga",
+    "sitting"
+   ],
+   "emoji": [
+    "🧘"
+   ],
+   "subject": "a man sitting still on a purple mat with crossed legs and closed eyes",
+   "about": "You sit quietly and breathe slowly.",
+   "kind": "person",
+   "shows": [
+    "calm",
+    "body"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "legs",
+    "mat"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "351b60f4fb5ac5d9.webp",
+     "width": 640,
+     "height": 522
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Meditation"
   },
   {
    "id": "sled-drawing",
@@ -43774,6 +44550,76 @@
    "named": "Sunrise over hills"
   },
   {
+   "id": "surprised-boy-light-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a surprised face",
+   "about": "This child feels surprised.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8afdd1da85d018bb.webp",
+     "width": 413,
+     "height": 491
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised boy"
+  },
+  {
+   "id": "surprised-boy-medium-dark-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a surprised face",
+   "about": "This child feels surprised.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0d41f3b3969ec309.webp",
+     "width": 418,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised boy"
+  },
+  {
    "id": "surprised-face-drawing",
    "words": [
     "surprised",
@@ -43801,6 +44647,41 @@
      "file": "ac65ea20be33658a.webp",
      "width": 436,
      "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised girl"
+  },
+  {
+   "id": "surprised-girl-medium-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a surprised face",
+   "about": "This child feels surprised.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "64032ec034d2708e.webp",
+     "width": 443,
+     "height": 483
     }
    },
    "source": {
@@ -51335,6 +52216,80 @@
    }
   },
   {
+   "id": "worried-boy-light-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a worried face",
+   "about": "This child feels worried.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d4c83473e456cd35.webp",
+     "width": 408,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried boy"
+  },
+  {
+   "id": "worried-boy-medium-dark-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a worried face",
+   "about": "This child feels worried.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "813651818d34df69.webp",
+     "width": 417,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried boy"
+  },
+  {
    "id": "worried-face-drawing",
    "words": [
     "worried",
@@ -51372,6 +52327,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Worried"
+  },
+  {
+   "id": "worried-girl-medium-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and a worried face",
+   "about": "This child feels worried.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a94003e6b60ce22a.webp",
+     "width": 443,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried girl"
   },
   {
    "id": "wrench-drawing",
