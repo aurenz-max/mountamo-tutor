@@ -31,3 +31,29 @@ export function build() {
   });
   return m;
 }
+
+/** The rubber bag that holds the air, and the little valve the pump goes in. */
+function inside(m) {
+  m.part('valve', () => { m.rod([0, 2.0, 0.1], [0, 2.2, 0.12], 0.07, paint('#c8d2de'), { n: 20, tag: 'valve', over: 'bag' }); });
+  m.part('air bag', () => m.lathe({ line: Array.from({ length: 31 }, (_, i) => { const a = (i / 30) * Math.PI; return [Math.max(0, 0.9 * Math.sin(a)), R - 0.9 * Math.cos(a)]; }), n: 64, mat: paint('#c8d2de', 0.5), tag: 'bag' }));
+}
+
+export const views = {
+  topics: ['soccer ball', 'soccer balls', 'football is made'],
+  whole: { says: 'A soccer ball is round and bouncy.' },
+  parts: {
+    says: 'It is made of flat pieces sewn together: some have five sides and some have six.',
+    shows: [
+      { name: 'Five sides', hue: 'purple', of: ['patches'], tells: 'They are the pieces with five sides.', at: [-0.19, 1.19, 0.55] },
+      { name: 'Six sides', hue: 'cyan', of: ['ball'], tells: 'They are the pieces with six sides.', at: [0.57, 1.33, 0.07] },
+    ],
+  },
+  inside: {
+    says: 'A rubber bag full of air pushes out on every side. That makes the ball round and bouncy.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Air bag', hue: 'cyan', of: ['air bag'], tells: 'It is full of squashed air.', at: [0.01, 1.08, 0.01] },
+      { name: 'Valve', hue: 'pink', of: ['valve'], tells: 'It is where the pump goes in.', at: [0, 2.07, 0.12] },
+    ],
+  },
+};

@@ -28,3 +28,34 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 1.6, frames: 16, build };
+
+/** Two rounds of cake with jam and cream between them. */
+function layered(m) {
+  const pale = paint('#c3ccd8', 0.2), R = 1.1, slab = (y0, y1, r, part, over) => m.part(part, () => turned(m, [[r - 0.04, y0], [r, y0 + 0.02], [r, y1 - 0.02], [r - 0.04, y1], [0.001, y1]], { n: 72, mat: pale, over, tag: part }));
+  slab(0.12, 0.44, R, 'low cake'); slab(0.44, 0.52, R + 0.01, 'jam', 'low cake'); slab(0.52, 0.62, R + 0.02, 'filling', ['low cake', 'jam']); slab(0.62, 0.92, R, 'high cake', ['low cake', 'jam', 'filling']);
+}
+
+export const views = {
+  topics: ['birthday cake', 'birthday cakes', 'layer cake', 'bake a cake', 'baking a cake', 'a cake'],
+  whole: { says: 'Blow out the candles!' },
+  parts: {
+    says: 'The cake is covered in icing. Count the candles to see how old you are.',
+    shows: [
+      { name: 'Candles', hue: 'cyan', of: ['candles'], tells: 'They burn until you blow them out.', at: [-0.49, 1.71, -0.1] },
+      { name: 'Icing', hue: 'pink', of: ['icing'], tells: 'It is sweet and smooth.', at: [0.2, 0.66, 0.19] },
+      { name: 'Cake', hue: 'amber', of: ['cake'], tells: 'It is soft and baked in the oven.', at: [-0.29, 0.09, 0.12] },
+      { name: 'Cream', hue: 'purple', of: ['cream'], tells: 'It is squeezed out in little puffs.', at: [-0.06, -0.08, 0.68] },
+      { name: 'Plate', hue: 'blue', of: ['plate'], tells: 'It holds the cake.', at: [-1.39, -0.08, -0.15] },
+    ],
+  },
+  inside: {
+    says: 'Under the icing there are layers: cake, jam, cream and cake again.',
+    build: () => { const m = build(); layered(m); return m; },
+    shows: [
+      { name: 'Top cake', hue: 'amber', of: ['high cake'], tells: 'It is a round of soft cake.', at: [0.02, 0.72, 0.04] },
+      { name: 'Cream', hue: 'cyan', of: ['filling'], tells: 'It is soft and sticks the layers.', at: [0.1, 0.11, 0.21] },
+      { name: 'Jam', hue: 'pink', of: ['jam'], tells: 'It is sweet, sticky fruit.', at: [0.08, 0.01, 0.21] },
+      { name: 'Bottom cake', hue: 'orange', of: ['low cake'], tells: 'It holds up all the rest.', at: [0.03, -0.2, 0.22] },
+    ],
+  },
+};

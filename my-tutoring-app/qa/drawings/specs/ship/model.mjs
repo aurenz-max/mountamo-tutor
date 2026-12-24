@@ -3,6 +3,7 @@ import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { dice, glassDark } from '../../kit/parts.mjs';
 import { mesh } from '../../kit/shapes.mjs';
+import { engine, shaft } from '../../kit/workings.mjs';
 
 export const view = { from: [-92, 40, 112], to: [0, 5, 0], fov: 27, size: 1000 };
 export const ground = false;
@@ -96,3 +97,43 @@ function bridge(m, t) {
     m.move(at(22.4, H + 16.7, 0).multiply(turnY(t * 1080)), () => m.box({ x: [-2.2, 2.2], y: [0, 0.5], z: [-0.22, 0.22], bevel: 0.06, mat: M.white, over: 'pole', noShadow: true }));
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** Most of what drives a ship is under the water line: a tall engine, a long shaft and the propeller, with the rudder behind it. */
+function inside(m) {
+  const under = (s) => mesh(m, Array.from({ length: 7 }, (_, k) => { const d = k / 6; return Array.from({ length: 41 }, (_, i) => { const x = -33 + (i / 40) ** 1.2 * 65; return [x, -6.2 * d, s * Math.max(0.03, half(x, 0)) * (1 - d ** 4 * 0.75)]; }); }), { mat: red, ring: false });
+  m.part('underside', () => { under(-1); under(1); });
+  engine(m, { x: [15.5, 25.5], y: [-4.8, 3.6], w: 5, n: 6, fan: false });
+  shaft(m, [25.6, -3.4, 0], [34.6, -3.4, 0], 0.42);
+  m.part('propeller', () => { m.move(at(34.6, -3.4, 0, -90), () => m.lathe({ line: [[0.8, 0], [0.75, 0.9], [0.4, 1.5], [0.02, 1.7]], n: 24, mat: M.worn })); for (let i = 0; i < 4; i++) { const a = (i / 4) * 2 * Math.PI + 0.5, c = Math.cos(a), s = Math.sin(a), b = (r, w, x) => [35.1 + x, -3.4 + r * s + w * c, r * c - w * s]; mesh(m, [[0.6, 0.35, 0.2], [1.5, 0.9, 0.5], [2.5, 1.0, 0.55], [3.1, 0.35, 0.2]].map(([r, w, x]) => [-1, -0.5, 0, 0.5, 1].map(k => b(r, w * k, x * k))), { mat: M.steel, ring: false }); } });
+  m.part('rudder', () => { m.ext({ pts: round([[37.6, -6.8], [40.6, -6.8], [40.2, 0.6], [37.9, 0.6]], 0.4), from: -0.3, to: 0.3, bevel: 0.15, mat: M.steel }); m.rod([38.6, 0.6, 0], [38.6, 3.0, 0], 0.35, M.worn, { n: 18 }); });
+  m.part('fuel', () => m.box({ x: [6.5, 13.6], y: [-5, 0.4], z: [-3.6, 3.6], bevel: 0.4, r: 0.5, mat: M.steel }));
+  m.part('hold', () => { for (let b = 0; b < 4; b++) for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) { const x = -24.5 + b * 7.4, z = (k - 1) * 2.7; m.box({ x: [x, x + 6.4], y: [-4.9 + j * 2.7, -2.4 + j * 2.7], z: [z - 1.28, z + 1.28], bevel: 0.1, mat: (b + j + k) % 2 ? M.steel : M.worn }); } });
+}
+const funnel = (s) => s.part === 'bridge' && (s.tag === 'funnel' || s.over === 'funnel');
+export const views = {
+  whole: { says: 'A cargo ship carries huge boxes across the sea.' },
+  parts: {
+    says: 'The containers are full of things people buy. The captain steers from the bridge.',
+    shows: [
+      { name: 'Hull', hue: 'blue', of: ['hull'], at: [-16, 5, 6.2], tells: 'It keeps the water out.' },
+      { name: 'Containers', hue: 'orange', of: ['containers'], at: [-1.5, 14, 5.7], tells: 'They are huge boxes of things.' },
+      { name: 'Bridge', hue: 'purple', of: [(s) => s.part === 'bridge' && !funnel(s)], at: [21.5, 18.4, 6.65], tells: 'It is where the captain steers.' },
+      { name: 'Funnel', hue: 'amber', of: [funnel], at: [30, 12, 2.2], tells: 'It lets the engine smoke out.' },
+      { name: 'Sea', hue: 'cyan', of: ['water'], at: [-6, 0, 16.5], tells: 'It pushes up and holds the ship.' },
+      { name: 'Mast', hue: 'pink', of: ['mast'], at: [-34, 13, 0.1], tells: 'It holds up a bright light.' },
+    ],
+  },
+  inside: {
+    says: 'Under the water, a big engine turns the propeller. The propeller pushes the ship along, and the rudder steers.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Containers', hue: 'purple', of: ['hold'], at: [-7, 1.5, 4.0], tells: 'They fill the ship right to the bottom.' },
+      { name: 'Fuel tank', hue: 'blue', of: ['fuel'], at: [10, -2.2, 3.7], tells: 'It holds fuel for the engine.' },
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [20.5, 1.6, 2.3], tells: 'It is as tall as a house.' },
+      { name: 'Shaft', hue: 'cyan', of: ['shaft'], at: [30, -3.4, 0.4], put: [84, 106], tells: 'It turns the propeller.' },
+      { name: 'Propeller', hue: 'orange', of: ['propeller'], at: [35.5, -4.8, 1.4], put: [97, 97], tells: 'It spins and pushes the ship.' },
+      { name: 'Rudder', hue: 'pink', of: ['rudder'], at: [39.2, -2, 0.3], tells: 'It turns to steer the ship.' },
+    ],
+  },
+};

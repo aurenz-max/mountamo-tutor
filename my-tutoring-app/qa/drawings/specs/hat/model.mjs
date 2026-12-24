@@ -19,3 +19,16 @@ export function build() {
   m.part('ribbon', () => mesh(m, turn(smooth([[0.872, 0.33], [0.893, 0.36], [0.888, 0.46], [0.88, 0.58], [0.862, 0.61]], 8)), { mat: { color: '#b3121f', gloss: 0.5, skin: (p) => mix(red, [0, 0, 0], 0.12 + 0.12 * Math.sin(p[1] * 130)) }, over: 'crown' }));
   return m;
 }
+
+export const views = {
+  topics: ['sun hat', 'sun hats', 'straw hat', 'straw hats'],
+  whole: { says: 'A sun hat keeps the sun off your face.' },
+  parts: {
+    says: 'The crown sits on your head. The wide brim makes shade.',
+    shows: [
+      { name: 'Crown', hue: 'blue', of: ['crown'], tells: 'It sits on top of your head.', at: [0.1, 0.9, 0.11] },
+      { name: 'Ribbon', hue: 'pink', of: ['ribbon'], tells: 'It goes round to look nice.', at: [0.07, 0.14, 0.16] },
+      { name: 'Brim', hue: 'amber', of: ['brim'], tells: 'It is wide and makes shade.', at: [-1.24, 0.04, -0.32] },
+    ],
+  },
+};

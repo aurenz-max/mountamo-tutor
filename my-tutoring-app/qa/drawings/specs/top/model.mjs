@@ -21,3 +21,16 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 1.5, frames: 15, build };
+
+export const views = {
+  topics: ['spinning top', 'spinning tops', 'toy top'],
+  whole: { says: 'A top stands up only while it spins.' },
+  parts: {
+    says: 'Twist the handle and let go. It spins on its point.',
+    shows: [
+      { name: 'Handle', hue: 'orange', of: ['stem'], tells: 'It is for twisting.', at: [-0.26, 2.21, -0.03] },
+      { name: 'Body', hue: 'blue', of: ['top', 'stars'], tells: 'It is wide, so it spins for long.', at: [-0.14, 0.98, 0.04] },
+      { name: 'Point', hue: 'pink', of: ['point'], tells: 'It is the only part on the floor.', at: [-0.02, 0.14, 0] },
+    ],
+  },
+};

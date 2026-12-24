@@ -30,3 +30,17 @@ export function build() {
   for (const s of m.solids) if (s.tag === 'bowl' || s.tag === 'rim') s.over = ['inside', 'milk', 'hoop'].filter((t) => t !== s.tag);
   return m;
 }
+
+export const views = {
+  topics: ['bowl of cereal', 'breakfast cereal'],
+  whole: { says: 'Cereal and milk make a quick breakfast.' },
+  parts: {
+    says: 'The cereal is dry and light, so it floats on the milk.',
+    shows: [
+      { name: 'Spoon', hue: 'pink', of: ['spoon'], tells: 'It scoops up the milk and cereal.', at: [1.75, 1.85, -0.88] },
+      { name: 'Cereal', hue: 'amber', of: ['hoops'], tells: 'It is baked from grain.', at: [0.89, 0.99, 0.09] },
+      { name: 'Milk', hue: 'cyan', of: ['milk'], tells: 'It comes from cows.', at: [-1, 0.95, -0.21] },
+      { name: 'Bowl', hue: 'blue', of: ['bowl', 'body', 'rim'], tells: 'It is round and holds the milk.', at: [0, 0.19, 0.28] },
+    ],
+  },
+};

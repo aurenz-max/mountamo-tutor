@@ -24,3 +24,15 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 5, frames: 150, build };
+
+export const views = {
+  topics: ['cardboard box', 'cardboard boxes'],
+  whole: { says: 'A box holds things.' },
+  parts: {
+    says: 'Four flaps fold down to shut the box.',
+    shows: [
+      { name: 'Flaps', hue: 'amber', of: ['flaps'], tells: 'They fold in to close the top.', at: [-0.24, 0.62, 0.29] },
+      { name: 'Sides', hue: 'blue', of: ['box'], tells: 'They are flat and stand up straight.', at: [-0.62, 1.41, -0.69] },
+    ],
+  },
+};

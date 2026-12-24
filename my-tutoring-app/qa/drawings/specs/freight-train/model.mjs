@@ -3,6 +3,8 @@ import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { EARTH, dice, line, lump } from '../../kit/parts.mjs';
 import { build as locomotive } from '../locomotive/model.mjs';
+import { vertsOf } from '../../kit/solids.mjs';
+import { engine, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-37, 9.5, 27], to: [9, 1.6, 0], fov: 24, size: 1500 };
 const under = paint('#20262f', 0.35, 0.6), SPEED = 5.4; // metres a second
@@ -82,3 +84,43 @@ function containers(m, x, t) {
     for (let i = 0; i < 14; i++) m.box({ x: [x + a + 0.2 + i * 0.43, x + a + 0.42 + i * 0.43], y: [1.35, 3.6], z: [1.24, 1.28], mat, on: tag });
   } });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+const LOCO = ['cab', 'nose', 'hood', 'fuel-tank', 'handrails', 'lights'];
+/** What each car carries. */
+function inside(m) {
+  engine(m, { x: [-0.2, 5.7], y: [1.6, 3.95], w: 1.35, n: 8, fan: false });
+  const card = [paint('#b98450', 0.12), paint('#8f6236', 0.12), paint('#c6935d', 0.12)], rnd = dice(9);
+  m.part('coal', () => { m.box({ x: [13.4, 25.8], y: [1.3, 3.2], z: [-1.25, 1.2], bevel: 0.1, mat: paint('#23262e', 0.4) }); for (let i = 0; i < 90; i++) lump(m, [13.6 + rnd() * 12, 1.5 + rnd() * 1.5, 1.24], 0.2 + rnd() * 0.12, i, [paint('#3a3f4b', 0.4), paint('#171a21', 0.5)], 0, { noShadow: true }); });
+  m.part('crates', () => { for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) for (const z of [-1.2, 0.05]) m.box({ x: [28.0 + i * 1.55, 29.4 + i * 1.55], y: [1.25 + j * 1.3, 2.45 + j * 1.3], z: [z, z + 1.15], bevel: 0.05, mat: card[(i + j) % 3] }); });
+  // The tank is most of the way full, with a flat top.
+  m.part('oil', () => { const r = 1.3, top = 0.7, a0 = Math.asin(top / r), arc = Array.from({ length: 30 }, (_, i) => { const a = Math.PI - a0 + ((Math.PI + 2 * a0) * i) / 29; return [r * Math.cos(a), 2.65 + r * Math.sin(a)]; }); m.ext({ pts: arc, axis: 'x', from: 42.9, to: 54.7, bevel: 0.08, mat: M.steel }); });
+}
+const coupling = (s) => s.part === 'frame' && s.mat === M.steel && Math.max(...vertsOf(s).map(p => p[2])) < 0.5, coalOn = (s) => s.part === 'coal-wagon' && (s.tag === 'heap' || s.over === 'heap');
+export const views = {
+  topics: ['freight train', 'freight car', 'cargo train', 'train car'],
+  whole: { says: 'A freight train carries heavy things a very long way.' },
+  parts: {
+    says: 'One locomotive pulls all the cars. Each car carries something different.',
+    build: () => without(build(), 'track'),
+    shows: [
+      { name: 'Locomotive', hue: 'blue', of: LOCO, at: [2.0, 3.2, 0.9], tells: 'It pulls all the other cars.' },
+      { name: 'Coal car', hue: 'purple', of: ['coal-wagon'], at: [19.6, 2.4, 1.55], tells: 'It is open on top, for coal.' },
+      { name: 'Boxcar', hue: 'orange', of: ['boxcar'], at: [34.2, 2.9, 1.55], tells: 'It keeps boxes dry.' },
+      { name: 'Tank car', hue: 'pink', of: ['tank-wagon'], at: [48.8, 2.9, 1.42], tells: 'It carries things that pour.' },
+      { name: 'Containers', hue: 'amber', of: ['containers'], at: [63.4, 3.0, 1.28], tells: 'They come from ships and trucks.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels', 'trucks'], at: [-6.9, 0.5, 1.16], tells: 'They roll along the rails.' },
+    ],
+  },
+  inside: {
+    says: 'Look inside the cars. There is coal, then boxes, then oil. Strong hooks join the cars together.',
+    build: () => { const m = build(); inside(m); return without(m, 'track'); },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [2.7, 3.3, 0.7], tells: 'It makes the power to pull.' },
+      { name: 'Hook', hue: 'cyan', of: [coupling], at: [12.0, 0.95, 0.13], tells: 'It joins one car to the next.' },
+      { name: 'Coal', hue: 'purple', of: ['coal', coalOn], at: [19.6, 2.4, 1.3], tells: 'It is black rock that burns.' },
+      { name: 'Boxes', hue: 'orange', of: ['crates'], at: [34.2, 2.9, 1.2], tells: 'They hold things for shops.' },
+      { name: 'Oil', hue: 'pink', of: ['oil'], at: [48.8, 2.6, 1.3], tells: 'It pours like thick, dark water.' },
+    ],
+  },
+};

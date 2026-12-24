@@ -1,7 +1,9 @@
 /** A child's wooden bed with a white pillow and a blue quilt. Metres. */
 import { Model, circle, rect, round } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
-import { cushion, linear, mesh, mix } from '../../kit/shapes.mjs';
+import { cushion, linear, mesh, mix, oval } from '../../kit/shapes.mjs';
+import { dice } from '../../kit/parts.mjs';
+import { coil } from '../../kit/insides.mjs';
 
 export const view = { from: [-3.6, 3.0, 5.2], to: [0, 0.42, 0], fov: 23, size: 1000 };
 const wood = paint('#a9713c', 0.4), dark = paint('#8f5c2e', 0.35), sheet = paint('#dfe5ee', 0.15);
@@ -30,3 +32,34 @@ export function build() {
   m.part('foot', () => board(-1.02, 0.7));
   return m;
 }
+
+/** Springs in the mattress, slats under it and soft filling in the pillow. */
+function inside(m) {
+  const steel = paint('#c3ccd8', 0.7), W = 0.48, rnd = dice(8);
+  m.part('slats', () => { for (let i = 0; i < 11; i++) { const x = -0.88 + i * 0.176; m.box({ x: [x - 0.035, x + 0.035], y: [0.24, 0.27], z: [-W, W], bevel: 0.006, mat: wood, tag: 'slat' }); } });
+  m.part('springs', () => { for (let k = 0; k < 4; k++) for (let i = 0; i < 9; i++) { const x = -0.84 + i * 0.21, z = -0.36 + k * 0.24; coil(m, [x, 0.33, z], [x, 0.53, z], 0.06, 3.5, 0.009, steel, { over: 'slat', plain: true }); } });
+  m.part('filling', () => { for (let i = 0; i < 26; i++) { const x = 0.58 + 0.28 * rnd(), z = -0.3 + 0.6 * rnd(); oval(m, [x, 0.62 + 0.12 * (x - 0.5) + 0.04 * (rnd() - 0.5), z], [0.07, 0.045, 0.07], paint('#f0f3f8', 0.1), { n: 16, rows: 10 }); } });
+}
+
+export const views = {
+  topics: ['a bed', 'beds', 'mattress'],
+  whole: { says: 'A bed is a soft, warm place to sleep.' },
+  parts: {
+    says: 'The frame holds the mattress up. The quilt keeps you warm.',
+    shows: [
+      { name: 'Pillow', hue: 'pink', of: ['pillow'], tells: 'It is soft for your head.', at: [0.76, 0.63, 0.04] },
+      { name: 'Quilt', hue: 'blue', of: ['quilt'], tells: 'It keeps you warm.', at: [0.03, 0.53, 0.12] },
+      { name: 'Mattress', hue: 'cyan', of: ['mattress'], tells: 'It is the soft part you lie on.', at: [0.7, 0.51, 0.45] },
+      { name: 'Frame', hue: 'orange', of: ['frame', 'foot'], tells: 'It keeps the bed off the floor.', at: [-0.86, 0.27, -0.42] },
+    ],
+  },
+  inside: {
+    says: 'When you lie down, the springs squash and push back up. That is why a bed feels bouncy.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Springs', hue: 'purple', of: ['springs'], tells: 'They squash down and push back up.', at: [-0.52, 0.17, -0.23] },
+      { name: 'Slats', hue: 'orange', of: ['slats'], tells: 'They hold up the mattress.', at: [-0.54, -0.09, -0.2] },
+      { name: 'Soft filling', hue: 'pink', of: ['filling'], tells: 'It makes the pillow puffy.', at: [0.74, 0.63, -0.04] },
+    ],
+  },
+};
