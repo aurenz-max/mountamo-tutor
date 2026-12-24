@@ -19,14 +19,16 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} id="field" {...draw.svg} viewBox={`0 0 ${W} ${H}`} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none', cursor: 'pointer' }}>
         <defs><linearGradient id="flSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient><linearGradient id="flGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a412c" /><stop offset="1" stopColor="#1a412c" /></linearGradient><clipPath id="flView"><rect width={W} height={H} rx="14" /></clipPath></defs>
-        <g clipPath="url(#flView)" style={{ pointerEvents: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#flSky)" /><path d="M 0 96 Q 150 50 320 84 T 680 70 V 450 H 0 Z" fill="#153423" /><path d="M 0 112 Q 340 92 680 112 V 450 H 0 Z" fill="url(#flGrass)" />
-          <g transform="translate(590 38)"><path d="M -44 70 V 18 L 0 -14 L 44 18 V 70 Z" fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" strokeLinejoin="round" /><path d="M -52 24 L 0 -16 L 52 24" stroke="#f8fafc" strokeWidth="8" fill="none" strokeLinejoin="round" /><rect x="-18" y="34" width="36" height="36" fill="#7f1d1d" stroke="#f8fafc" strokeWidth="3" /><path d="M -18 34 L 18 70 M 18 34 L -18 70" stroke="#f8fafc" strokeWidth="3" /></g>
-          {Array.from({ length: 26 }, (_, i) => <path key={i} d={`M ${20 + ((i * 137) % 640)} ${150 + ((i * 71) % 280)} l -4 -10 m 4 10 l 0 -13 m 0 13 l 5 -9`} stroke="#4d9a3a" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />)}
-          {animals.map(([k, x, y], i) => <g key={i}><ellipse cx={x} cy={y + 32} rx="36" ry="7" fill="#000" opacity="0.18" /><Drawn x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="72">{PIC[k]}</Drawn></g>)}
-          {line && <g><path d={draw.path(line)} fill="none" stroke="#78350f" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" /><path d={draw.path(line)} fill="none" stroke="#e0a866" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />{posts.map((p, i) => <rect key={i} x={p.x - 5} y={p.y - 20} width="10" height="30" rx="4" fill="#c98a4b" stroke="#ffb76e" strokeWidth="2" />)}</g>}
+        <Art.Scene w={W} h={H} place="meadow" ground={112} sun={false} clouds={1} decor={false} life={false}>
+        <g style={{ pointerEvents: 'none' }}>
+          <Art.Tree x={60} y={116} s={0.42} /><Art.Tree x={128} y={112} s={0.34} kind="pine" /><Art.Tree x={496} y={113} s={0.36} />
+          <g transform="translate(590 38)" strokeLinejoin="round"><Art.Shadow x={0} y={74} w={104} /><path d="M -44 74 V 18 L 0 -14 L 44 18 V 74 Z" fill="#a51d1d" />{[-33, -22, -11, 0, 11, 22, 33].map(x => <path key={x} d={`M ${x} 74 V ${-10 + Math.abs(x) * 0.72}`} stroke="#6d1212" strokeWidth="1.4" />)}<path d="M -44 74 V 18 L 0 -14 L 44 18 V 74 Z" fill={Art.fill.shade} stroke="#ff8f8f" strokeWidth="1.8" /><path d="M -54 26 L 0 -16 L 54 26 L 48 32 L 0 -5 L -48 32 Z" fill="#e2e8f0" /><path d="M -54 26 L 0 -16 L 54 26 L 48 32 L 0 -5 L -48 32 Z" fill={Art.fill.shade} /><rect x="-18" y="38" width="36" height="36" fill="#4c0f0f" stroke="#e2e8f0" strokeWidth="2.4" /><path d="M -18 38 L 18 74 M 18 38 L -18 74" stroke="#e2e8f0" strokeWidth="2.4" /><circle cy="16" r="6.5" fill="#fde68a" stroke="#e2e8f0" strokeWidth="2" /></g>
+          {[[30, 180], [220, 160], [400, 152], [560, 190], [40, 300], [190, 330], [420, 250], [610, 320], [90, 428], [270, 440], [470, 436]].map(([x, y], i) => <Art.Grass key={i} x={x} y={y} w={52} seed={i + 2} />)}
+          {animals.map(([k, x, y], i) => <g key={i}><Art.Shadow x={x} y={y + 32} w={72} /><Drawn x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="72">{PIC[k]}</Drawn></g>)}
+          {line && <g><path d={draw.path(line)} fill="none" stroke="#78350f" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" /><path d={draw.path(line)} fill="none" stroke="#e0a866" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />{posts.map((p, i) => <rect key={i} x={p.x - 5} y={p.y - 20} width="10" height="30" rx="4" fill="#b0703a" /> )}{posts.map((p, i) => <rect key={'s' + i} x={p.x - 5} y={p.y - 20} width="10" height="30" rx="4" fill={Art.fill.cylinder} stroke="#ffc58a" strokeWidth="1.4" />)}</g>}
         </g>
         <rect id="field" x="10" y="10" width="660" height="430" fill="#fff" fillOpacity="0.001" />
+        </Art.Scene>
       </svg>
     </Panel>
   );
