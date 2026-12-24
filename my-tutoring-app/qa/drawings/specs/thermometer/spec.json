@@ -1,0 +1,23 @@
+{
+ "id": "thermometer",
+ "words": [
+  "thermometer"
+ ],
+ "emoji": [
+  "🌡️"
+ ],
+ "kind": "object",
+ "subject": "a glass thermometer with red liquid and a scale",
+ "about": "It shows how hot or cold it is.",
+ "shows": [
+  "weather",
+  "hot and cold",
+  "measuring",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it tells you how hot or cold it is",
+  "stand_in": "🌡️"
+ }
+}

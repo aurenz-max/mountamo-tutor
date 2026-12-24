@@ -1,0 +1,24 @@
+{
+ "id": "light-bulb",
+ "words": [
+  "light bulb",
+  "bulb"
+ ],
+ "emoji": [
+  "💡"
+ ],
+ "kind": "object",
+ "subject": "a glowing light bulb with a metal screw end",
+ "about": "It glows when electricity goes through it.",
+ "shows": [
+  "light and dark",
+  "electricity",
+  "home",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it screws into a lamp and glows",
+  "stand_in": "💡"
+ }
+}
