@@ -28,6 +28,7 @@ vi.mock('@/components/lumina/evaluation/contexts/EvaluationContext', async () =>
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 vi.mock('@/components/lumina/components/JudgedMicPanel', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).micPanelSeam());
 
+import { shownIn } from '../../../ui/shownIn';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -184,7 +185,7 @@ function sayableAnswer(correct: DriverInput[], root: HTMLElement): string | null
     if (a.type === 'choose') return a.label;
     if (a.type === 'touch' && a.target) {
       const el = root.querySelector(`[data-pip-object="${a.target}"]`);
-      return (el?.getAttribute('aria-label') || el?.textContent || '').trim() || null;
+      return (el?.getAttribute('aria-label') || shownIn(el)).trim() || null;
     }
     return null;
   };
