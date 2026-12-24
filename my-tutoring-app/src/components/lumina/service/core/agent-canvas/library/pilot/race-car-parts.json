@@ -1,0 +1,453 @@
+{
+ "id": "race-car-parts",
+ "title": "Inside the Race Car",
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a thing is made of parts that each do a job",
+  "summary": "Tap the parts of a real race car, outside and then inside, to hear each name and what it does, then find the back wing and the engine. For a child who does not read yet."
+ },
+ "request": {
+  "topic": "The parts of a race car and what is inside it",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Hear and find the parts of a race car, outside and inside."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Tap the parts (preschool, age 4): one real machine, animal or plant. The child taps a part, it lights up, and the\n  // tutor says its name and one short sentence. Nothing is written, since the child does not read.\n  // params.thing: a thing in things/views.json. params.view: 'parts' | 'inside' | 'whole'; the inside fades in\n  // from the whole thing, and 'whole' is the thing as it really looks, with no part coloured.\n  // params.want: how many different parts to tap, or params.find: the name of the one part to tap.\n  const { thing, find } = params, want = Number(params.want) || 3, inside = params.view === 'inside';\n  const [view, setView] = useState(inside ? 'whole' : params.view);\n  const [names, setNames] = useState([]);\n  const [lit, setLit] = useState(null);\n  const [heard, setHeard] = useState([]);\n  const [met, setMet] = useState(false);\n  const [taps, setTaps] = useState(0);\n\n  // The whole thing first, then its shell goes faint: the child sees what they are looking into.\n  useEffect(() => { if (!inside) return; const t = setTimeout(() => setView('inside'), 1100); return () => clearTimeout(t); }, []);\n  // The part stays lit while the tutor says it. The work is done a moment later, so the last part is heard too.\n  const done = find ? lit === find : heard.length >= want;\n  useEffect(() => { if (!done) { setMet(false); return; } const t = setTimeout(() => setMet(true), find ? 900 : 2200); return () => clearTimeout(t); }, [done, taps]);\n  useEffect(() => { lumina.goal(met); }, [met]);\n  useEffect(() => {\n    lumina.scene({ thing, showing: view === 'inside' ? 'its inside' : view === 'parts' ? 'its parts, each in its own colour' : 'the whole thing', partsToTap: names.map(n => n.name), litNow: lit || 'nothing', ...(find ? {} : { differentPartsTapped: heard.length }) });\n  }, [view, names, lit, heard]);\n\n  const tap = (name) => {\n    if (!name || view !== params.view) return;\n    setLit(name); setTaps(n => n + 1);\n    setHeard(h => (h.includes(name) ? h : [...h, name]));\n    lumina.say({ part: name, of: thing, view: inside ? 'inside' : 'parts' });\n    if (find && name !== find) lumina.event('wrong-try', name);\n  };\n  const colour = (name) => (names.find(n => n.name === name) || {}).color || '#e2e8f0';\n\n  return (\n    <div>{/* No frame round the picture: on a phone every bit of width makes the parts easier to touch. */}\n      <Views id=\"part\" thing={thing} view={view} lit={lit} onTap={tap} onReady={v => setNames(v[params.view === 'whole' ? 'parts' : params.view] || [])}>\n        {({ x, y, w, h }) => (find ? null : <g style={{ pointerEvents: 'none' }}>\n          {/* One light for each part to find, in the colour of the part that lit it. */}\n          {Array.from({ length: want }, (_, i) => <g key={i} transform={`translate(${x + w - 34 - (want - 1 - i) * 52} ${y + 34})`}>\n            <circle r=\"17\" fill={heard[i] ? colour(heard[i]) : '#0b1224'} stroke={heard[i] ? '#fff' : '#64748b'} strokeWidth=\"3\" />{heard[i] && <circle cx=\"-5\" cy=\"-6\" r=\"5\" fill=\"#fff\" opacity=\"0.75\" />}\n          </g>)}\n        </g>)}\n      </Views>\n    </div>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "thing": "race-car",
+    "view": "parts",
+    "want": 3
+   },
+   "ask": "Look at this race car! Tap three parts to hear their names.",
+   "goal": "3 different parts are lit, one after another.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-front-wing"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-driver"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-body"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-front-wing"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-front-wing"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-front-wing"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "scene": {
+    "thing": "race-car",
+    "showing": "its parts, each in its own colour",
+    "partsToTap": [
+     "Front wing",
+     "Driver",
+     "Body",
+     "Back wing",
+     "Wheels"
+    ],
+    "litNow": "nothing",
+    "differentPartsTapped": 0
+   },
+   "proofScene": {
+    "thing": "race-car",
+    "showing": "its parts, each in its own colour",
+    "partsToTap": [
+     "Front wing",
+     "Driver",
+     "Body",
+     "Back wing",
+     "Wheels"
+    ],
+    "litNow": "Body",
+    "differentPartsTapped": 3
+   },
+   "missScene": {
+    "thing": "race-car",
+    "showing": "its parts, each in its own colour",
+    "partsToTap": [
+     "Front wing",
+     "Driver",
+     "Body",
+     "Back wing",
+     "Wheels"
+    ],
+    "litNow": "Front wing",
+    "differentPartsTapped": 1
+   },
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.3,
+    "reasons": [
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": "race-car",
+    "view": "parts",
+    "find": "Back wing"
+   },
+   "ask": "Where is the back wing? Tap it!",
+   "goal": "This part is lit: back wing.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-back-wing"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-front-wing"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "scene": {
+    "thing": "race-car",
+    "showing": "its parts, each in its own colour",
+    "partsToTap": [
+     "Front wing",
+     "Driver",
+     "Body",
+     "Back wing",
+     "Wheels"
+    ],
+    "litNow": "nothing"
+   },
+   "proofScene": {
+    "thing": "race-car",
+    "showing": "its parts, each in its own colour",
+    "partsToTap": [
+     "Front wing",
+     "Driver",
+     "Body",
+     "Back wing",
+     "Wheels"
+    ],
+    "litNow": "Back wing"
+   },
+   "missScene": {
+    "thing": "race-car",
+    "showing": "its parts, each in its own colour",
+    "partsToTap": [
+     "Front wing",
+     "Driver",
+     "Body",
+     "Back wing",
+     "Wheels"
+    ],
+    "litNow": "Front wing"
+   },
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.6,
+    "reasons": [
+     "part of the structure is drawn +0.6"
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": "race-car",
+    "view": "inside",
+    "want": 3
+   },
+   "ask": "Now we can see inside! Tap three things in there.",
+   "goal": "3 different parts are lit, one after another.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-driver"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-steering-wheel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-fuel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-driver"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-driver"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-driver"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "scene": {
+    "thing": "race-car",
+    "showing": "the whole thing",
+    "partsToTap": [
+     "Driver",
+     "Steering wheel",
+     "Fuel",
+     "Engine",
+     "Gears",
+     "Axle"
+    ],
+    "litNow": "nothing",
+    "differentPartsTapped": 0
+   },
+   "proofScene": {
+    "thing": "race-car",
+    "showing": "its inside",
+    "partsToTap": [
+     "Driver",
+     "Steering wheel",
+     "Fuel",
+     "Engine",
+     "Gears",
+     "Axle"
+    ],
+    "litNow": "Fuel",
+    "differentPartsTapped": 3
+   },
+   "missScene": {
+    "thing": "race-car",
+    "showing": "its inside",
+    "partsToTap": [
+     "Driver",
+     "Steering wheel",
+     "Fuel",
+     "Engine",
+     "Gears",
+     "Axle"
+    ],
+    "litNow": "Driver",
+    "differentPartsTapped": 1
+   },
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "easy",
+    "score": 0.9,
+    "reasons": [
+     "the case looks different from the taught one +0.6",
+     "3 actions to build the answer +0.3"
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": "race-car",
+    "view": "inside",
+    "find": "Engine"
+   },
+   "ask": "Where is the engine? Tap it!",
+   "goal": "This part is lit: engine.",
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-engine"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-driver"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "scene": {
+    "thing": "race-car",
+    "showing": "the whole thing",
+    "partsToTap": [
+     "Driver",
+     "Steering wheel",
+     "Fuel",
+     "Engine",
+     "Gears",
+     "Axle"
+    ],
+    "litNow": "nothing"
+   },
+   "proofScene": {
+    "thing": "race-car",
+    "showing": "its inside",
+    "partsToTap": [
+     "Driver",
+     "Steering wheel",
+     "Fuel",
+     "Engine",
+     "Gears",
+     "Axle"
+    ],
+    "litNow": "Engine"
+   },
+   "missScene": {
+    "thing": "race-car",
+    "showing": "its inside",
+    "partsToTap": [
+     "Driver",
+     "Steering wheel",
+     "Fuel",
+     "Engine",
+     "Gears",
+     "Axle"
+    ],
+    "litNow": "Driver"
+   },
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "difficulty": {
+    "band": "medium",
+    "score": 1.8,
+    "reasons": [
+     "the structure is not drawn +1.2",
+     "the case looks different from the taught one +0.6"
+    ]
+   }
+  }
+ ]
+}

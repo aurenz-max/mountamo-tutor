@@ -40,6 +40,8 @@ describe('the things with three views', () => {
     expect(partLine('excavator', 'Bucket')).toBe('Bucket. It scoops up the dirt.');
     expect(partLine('excavator', 'Say something else')).toBeNull();
     expect(partLine('nothing', 'Bucket')).toBeNull();
+    // An apple's stem is one thing outside and another inside: the view the child sees decides.
+    expect(partLine('apple', 'Stem', 'parts')).not.toBe(partLine('apple', 'Stem', 'inside'));
   });
 
   it('are found only when a topic is about one of them', () => {

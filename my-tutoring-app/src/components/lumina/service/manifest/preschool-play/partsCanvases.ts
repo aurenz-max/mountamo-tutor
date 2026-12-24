@@ -61,6 +61,8 @@ export const PARTS_THINGS: readonly PartsThing[] = [
   four('bird', 'bird', 'Beak', 'Wing bones', 'tower-to-the-nest'),
   four('turtle', 'turtle', 'Shell', 'Ribs', 'turtle-steps'),
   four('ship', 'ship', 'Containers', 'Engine', 'load-the-ship'),
+  four('washing-machine', 'washing machine', 'Door', 'Clothes', 'memory-pairs'),
+  four('toaster', 'toaster', 'Toast', 'Hot wires', 'fill-the-cup'),
   // Ready for kindergarten, and the reading days.
   ready('house', 'house', 'Chimney', 'Fireplace', 'build-the-house'),
   ready('butterfly', 'butterfly', 'Front wing', 'Wing tubes', 'how-it-grows'),
@@ -91,6 +93,14 @@ export const PARTS_THINGS: readonly PartsThing[] = [
   ready('van', 'delivery van', 'Parcels', 'Battery', 'letter-sounds-vyz'),
   ready('fox', 'fox', 'Tail', 'Skull', 'read-x-at-the-end'),
   ready('spider', 'spider', 'Legs', 'Silk makers', 'short-e-words'),
+  ready('elevator', 'elevator', 'Doors', 'Rope', 'number-doors'),
+  ready('eyeball', 'eye', 'Pupil', 'Lens', 'what-is-missing'),
+  ready('skeleton', 'skeleton', ['Skull', 'Ribs'], null, 'bear-senses'),
+  ready('refrigerator', 'fridge', 'Big door', 'Food', 'little-shop'),
+  ready('semi-truck', 'big truck', 'Trailer', 'Boxes', 'toy-map'),
+  ready('race-car', 'race car', 'Back wing', 'Engine', 'sight-words-my-go-to'),
+  ready('steam-train', 'steam train', 'Chimney', 'Fire', 'slide-and-read'),
+  ready('submarine', 'submarine', 'Periscope', 'Batteries', 'read-short-u'),
 ];
 
 export const partsId = (x: PartsThing): string => `${x.call.replace(/ /g, '-')}-parts`;

@@ -919,7 +919,7 @@ function Views({ id, thing, view, lit, onTap, onReady, label, style, children })
     const hit = spot || small || over || shapes.find((s) => near(s, bw * 0.02)) || shapes.find((s) => near(s, Math.max(bw * 0.045, 22 * px)));
     onTap(hit ? hit.l.name : null, p);
   };
-  return <svg id={name + '-picture'} ref={svg} viewBox={[bx, by, bw, bh].join(' ')} role="img" aria-label={label || thing} onPointerUp={tap}
+  return <svg id={name + '-view-of-it'} ref={svg} viewBox={[bx, by, bw, bh].join(' ')} role="img" aria-label={label || thing} onPointerUp={tap}
     style={Object.assign({ width: '100%', height: 'auto', maxHeight: 620, display: 'block', touchAction: 'manipulation', userSelect: 'none', WebkitUserSelect: 'none', borderRadius: 14, background: 'radial-gradient(110% 100% at 50% 40%, #16233f 0%, #0b1224 70%)', cursor: onTap ? 'pointer' : 'default' }, style)}>
     {art && ['whole', 'parts', 'inside'].filter((v) => art.views[v]).map((v) => <image key={v} href={art.views[v].src} x={bx} y={by} width={bw} height={bh} style={{ opacity: v === way ? 1 : 0, transition: 'opacity .7s ease', pointerEvents: 'none' }} />)}
     {on && <g style={{ pointerEvents: 'none' }}>
