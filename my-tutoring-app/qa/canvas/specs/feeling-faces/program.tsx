@@ -6,13 +6,22 @@ function Display({ params, lumina }) {
   //   want: the face kinds that fit (the key, for code only; never drawn or reported).
   // params.faces: face kinds in tray order. params.props: [{ pic, name, x, y, size, rot }] or [{ puddle: colour, x, y, size }].
   const FACE = {
-    happy: { pic: '😀', name: 'happy face' },
-    sad: { pic: '😢', name: 'sad face' },
-    mad: { pic: '😠', name: 'mad face' },
-    scared: { pic: '😨', name: 'scared face' },
-    surprised: { pic: '😮', name: 'surprised face' },
-    worried: { pic: '😟', name: 'worried face' },
+    happy: { pic: '😀', art: 'happy', name: 'happy face' },
+    sad: { pic: '😢', art: 'sad', name: 'sad face' },
+    mad: { pic: '😠', art: 'angry', name: 'mad face' },
+    scared: { pic: '😨', art: 'scared', name: 'scared face' },
+    surprised: { pic: '😮', art: 'surprised', name: 'surprised face' },
+    worried: { pic: '😟', art: 'worried', name: 'worried face' },
   };
+  // The stamps all show one child, so only the feeling differs. On a child the feeling is drawn as that child's own
+  // face; params.skin says which child it is.
+  const KIDS = {
+    '#e0ac69': { art: 'girl-medium', skin: '#f58e40' },
+    '#f1c27d': { art: 'boy-light', skin: '#ffa468' },
+    '#c68642': { art: 'boy-medium-dark', skin: '#c9683a' },
+    '#8d5524': { art: 'boy-medium-dark', skin: '#c9683a' },
+  };
+  const kidOf = p => KIDS[p.skin] || { art: '', skin: '#e8955a' };
   const people = (Array.isArray(params.people) ? params.people : [
     { id: 'kid', shirt: '#3b82f6', shirtName: 'blue', skin: '#e0ac69', x: 340, dir: 1, pose: 'stand', does: 'standing', want: ['happy'] },
   ]).slice(0, 3);
@@ -58,7 +67,7 @@ function Display({ params, lumina }) {
   };
 
   const person = p => {
-    const dir = p.dir || 1, x = p.x, skin = '#e8955a', shirt = p.shirt || '#3b82f6';
+    const dir = p.dir || 1, x = p.x, skin = kidOf(p).skin, shirt = p.shirt || '#3b82f6';
     const lean = p.pose === 'back' ? -14 * dir : 0;
     const sh = { l: x - 30, r: x + 30, y: 178 };
     let hands;
@@ -68,6 +77,7 @@ function Display({ params, lumina }) {
     else hands = [[x - 40, 236], [x + 40, 236]];
     const fromL = p.pose === 'reach' || p.pose === 'back' ? (dir > 0 ? sh.r : sh.l) : sh.l;
     const fromR = p.pose === 'reach' || p.pose === 'back' ? (dir > 0 ? sh.l : sh.r) : sh.r;
+    const bare = !worn[p.id] || (drag && drag.x !== undefined && drag.from === p.id); // the blank head goes once a face is on
     const headY = HEAD_Y + (p.pose === 'slump' ? 10 : 0);
     return <g key={p.id} transform={`rotate(${lean} ${x} ${GROUND})`}>
       <ellipse cx={x} cy={GROUND + 4} rx="46" ry="6" fill="#020617" opacity="0.45" />
@@ -79,19 +89,19 @@ function Display({ params, lumina }) {
       </g>)}
       <rect x={x - 34} y={162} width="68" height="94" rx="22" fill={shirt} /><rect x={x - 34} y={162} width="68" height="94" rx="22" fill={Art.fill.shade} stroke={Art.line(shirt)} strokeWidth="1.8" />
       <rect x={x - 7} y={146} width="14" height="20" fill={skin} />
-      <circle id={'head-' + p.id} cx={x} cy={headY} r="44" fill={skin} /><circle cx={x} cy={headY} r="44" fill={Art.fill.sheen} opacity="0.45" stroke={Art.line(skin)} strokeWidth="2.5" strokeDasharray="6 5" />
+      <circle id={'head-' + p.id} cx={x} cy={headY} r="44" fill={bare ? skin : 'transparent'} />{bare && <circle cx={x} cy={headY} r="44" fill={Art.fill.sheen} opacity="0.45" stroke={Art.line(skin)} strokeWidth="2.5" strokeDasharray="6 5" />}
     </g>;
   };
 
   // On a child only the head and neck of the drawing show, so the child keeps their own shirt.
-  const faceAt = (kind, at, key, from, idAttr, opacity = 1) => (
+  const faceAt = (kind, at, key, from, idAttr, opacity = 1, kid = '') => (
     <g key={key} id={idAttr} opacity={opacity} transform={`translate(${at.x}, ${at.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(kind, from, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       {from === 'tray'
         ? <rect x="-44" y="-44" width="88" height="88" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
         : <circle r="46" fill="transparent" />}
       {from === 'tray' ? <Drawn y="4" textAnchor="middle" dominantBaseline="middle" lift fontSize="68">{FACE[kind].pic}</Drawn>
-        : <g clipPath="url(#head-cut)"><Drawn y="17" textAnchor="middle" dominantBaseline="middle" fontSize="112">{FACE[kind].pic}</Drawn></g>}
+        : <g clipPath={kind === 'scared' ? 'url(#head-cut-high)' : 'url(#head-cut)'}><Drawn thing={kid ? FACE[kind].art + '-' + kid : undefined} y="17" textAnchor="middle" dominantBaseline="middle" fontSize="112">{FACE[kind].pic}</Drawn></g>}
     </g>
   );
 
@@ -104,14 +114,16 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         <Art.Scene w={W} h={H} place="meadow" time="day" ground={GROUND - 34} sun={false} clouds={0} life={false} decor={false} />
-        <clipPath id="head-cut"><path d="M -60 0 A 60 47 0 0 1 60 0 A 60 47 0 0 1 14 44 V 51 H -14 V 44 A 60 47 0 0 1 -60 0 Z" /></clipPath>
+        <clipPath id="head-cut"><path d="M -62 -62 H 62 V 6 Q 48 20 23 27 Q 17 33 15 40 V 51 H -15 V 40 Q -17 33 -23 27 Q -48 20 -62 6 Z" /></clipPath>
+        {/* Scared shoulders are drawn hunched up beside the chin, so this cut stops at the chin. */}
+        <clipPath id="head-cut-high"><path d="M -62 -62 H 62 V 4 Q 42 14 28 24 Q 20 34 0 39 Q -20 34 -28 24 Q -42 14 -62 4 Z" /></clipPath>
         {props.filter(t => t.puddle).map((t, i) => <ellipse key={'pd' + i} cx={t.x} cy={t.y} rx={t.size || 40} ry={(t.size || 40) * 0.32} fill={t.puddle} stroke="#fff" strokeOpacity="0.7" strokeWidth="1.5" />)}
         {props.filter(t => !t.puddle).map((t, i) => <Drawn key={i} x={t.x} y={t.y} textAnchor="middle" dominantBaseline="middle" lift fontSize={(t.size || 48) * 1.2}
           transform={t.rot ? `rotate(${t.rot} ${t.x} ${t.y})` : undefined}>{t.pic}</Drawn>)}
         {people.map(person)}
         {people.filter(p => worn[p.id]).map(p => {
           const h = headAt(p);
-          return faceAt(worn[p.id], { x: h.x, y: h.y + (p.pose === 'slump' ? 10 : 0) }, 'on-' + p.id, p.id, 'on-' + p.id, held && drag.from === p.id ? 0 : 1);
+          return faceAt(worn[p.id], { x: h.x, y: h.y + (p.pose === 'slump' ? 10 : 0) }, 'on-' + p.id, p.id, 'on-' + p.id, held && drag.from === p.id ? 0 : 1, kidOf(p).art);
         })}
         <rect x="16" y={TRAY_Y - 58} width={W - 32} height="116" rx="18" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {faces.map((k, i) => faceAt(k, { x: tx0 + i * trayW + trayW / 2, y: TRAY_Y }, 'tray-' + k, 'tray', 'face-' + k))}
