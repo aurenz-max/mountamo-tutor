@@ -1,0 +1,25 @@
+{
+ "id": "astronaut",
+ "words": [
+  "astronaut",
+  "spaceman",
+  "space suit"
+ ],
+ "emoji": [
+  "🧑‍🚀"
+ ],
+ "kind": "person",
+ "subject": "an astronaut in a white space suit, waving",
+ "about": "The suit holds air to breathe in space.",
+ "shows": [
+  "space",
+  "jobs",
+  "people",
+  "letter A"
+ ],
+ "lesson": {
+  "category": "space",
+  "clue": "they fly in a rocket and float around in space",
+  "stand_in": "🧑‍🚀"
+ }
+}

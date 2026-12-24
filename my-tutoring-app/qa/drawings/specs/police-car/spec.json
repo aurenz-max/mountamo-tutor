@@ -1,0 +1,23 @@
+{
+ "id": "police-car",
+ "words": [
+  "police car"
+ ],
+ "emoji": [
+  "🚓"
+ ],
+ "kind": "vehicle",
+ "subject": "a white and blue police car with flashing lights",
+ "about": "Police officers drive it to help people.",
+ "shows": [
+  "cars",
+  "helpers",
+  "town",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it has flashing lights, and officers drive it",
+  "stand_in": "🚓"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "bubbles",
+ "words": [
+  "bubbles",
+  "soap bubbles",
+  "bubble"
+ ],
+ "emoji": [
+  "🫧"
+ ],
+ "kind": "object",
+ "subject": "shiny soap bubbles floating in the air",
+ "about": "They pop when you touch them.",
+ "shows": [
+  "play",
+  "water",
+  "air",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "play",
+  "clue": "you blow them, and they float and pop",
+  "stand_in": "🫧"
+ }
+}

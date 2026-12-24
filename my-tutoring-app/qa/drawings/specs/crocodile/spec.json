@@ -1,0 +1,24 @@
+{
+ "id": "crocodile",
+ "words": [
+  "crocodile",
+  "alligator"
+ ],
+ "emoji": [
+  "🐊"
+ ],
+ "kind": "animal",
+ "subject": "a long green crocodile with a row of sharp teeth",
+ "about": "It lies still in the water and waits for food.",
+ "shows": [
+  "animals",
+  "reptiles",
+  "river",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is long and green with a big mouth full of sharp teeth",
+  "stand_in": "🐊"
+ }
+}

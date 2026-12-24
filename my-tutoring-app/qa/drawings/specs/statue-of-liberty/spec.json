@@ -1,0 +1,24 @@
+{
+ "id": "statue-of-liberty",
+ "words": [
+  "statue of liberty",
+  "statue"
+ ],
+ "emoji": [
+  "🗽"
+ ],
+ "kind": "place",
+ "subject": "the tall green Statue of Liberty holding up a torch",
+ "about": "It stands in New York.",
+ "shows": [
+  "places",
+  "america",
+  "history",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "she is tall and green and holds up a torch in New York",
+  "stand_in": "🗽"
+ }
+}
