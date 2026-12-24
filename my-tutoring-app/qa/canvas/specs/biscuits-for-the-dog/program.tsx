@@ -21,7 +21,7 @@ function Display({ params, lumina }) {
   const dog = useRef(null), svgRef = useRef(null), clock = useRef([]);
   const inBowl = items.filter(i => i.place === 'bowl').length, done = phase === 'fill' && eaten === want && inBowl === 0;
 
-  const FLAT = { tray: [0, 1, 2, 3, 4, 5].map(k => ({ x: 0.61 + (k % 3) * 0.105, y: 0.785 + (k > 2 ? 0.09 : 0) })), inBowl: [[0, -8], [-33, 11], [34, -26], [32, 11], [-33, -26], [62, -8]].map(([x, y]) => ({ x: (223 + x) / W, y: (361 + y) / H })) };
+  const FLAT = { tray: [0, 1, 2, 3, 4, 5].map(k => ({ x: (422 + (k % 3) * 70) / W, y: (k > 2 ? 380 : 340) / H })), inBowl: [[-28, 1], [28, 1], [-28, 25], [28, 25], [-28, -23], [28, -23]].map(([x, y]) => ({ x: (223 + x) / W, y: (350 + y) / H })) };
   const S = spots || FLAT, BOWL = { x: 223, y: 358 };
 
   useEffect(() => () => clock.current.forEach(clearTimeout), []);
@@ -83,9 +83,9 @@ function Display({ params, lumina }) {
   };
 
   const bone = (x, y, k, turn) => <g transform={`translate(${x} ${y}) rotate(${turn || 0}) scale(${k})`}>
-    {[['#8a5523', 2], ['#c98a45', 0]].map(([c, dy]) => <g key={c} fill={c} transform={`translate(0 ${dy})`}><rect x="-17" y="-6" width="34" height="12" />{[[-17, -6], [-17, 6], [17, -6], [17, 6]].map(([cx, cy]) => <circle key={cx + ',' + cy} cx={cx} cy={cy} r="7.4" />)}</g>)}
+    {[['#fbbf24', 1.8], ['#a8611f', 0]].map(([c, more]) => <g key={c} fill={c} stroke={c} strokeWidth={more * 2}><rect x="-17" y="-6" width="34" height="12" />{[[-17, -6], [-17, 6], [17, -6], [17, 6]].map(([cx, cy]) => <circle key={cx + ',' + cy} cx={cx} cy={cy} r="7.4" />)}</g>)}
   </g>;
-  const paw = (x, y, k) => <g key={'paw' + x + ',' + y} transform={`translate(${x} ${y}) scale(${k})`} fill="#4a2f1b"><ellipse cx="0" cy="5" rx="8.5" ry="7" />{[[-9.5, -3], [-3.6, -8.5], [3.6, -8.5], [9.5, -3]].map(([a, b]) => <ellipse key={a} cx={a} cy={b} rx="3" ry="4" />)}</g>;
+  const paw = (x, y, k) => <g key={'paw' + x + ',' + y} transform={`translate(${x} ${y}) scale(${k})`} fill="#cbd5e1"><ellipse cx="0" cy="5" rx="8.5" ry="7" />{[[-9.5, -3], [-3.6, -8.5], [3.6, -8.5], [9.5, -3]].map(([a, b]) => <ellipse key={a} cx={a} cy={b} rx="3" ry="4" />)}</g>;
   const CX = 507, CY = 67, marks = scatter
     ? [[[0, 0]], [[-30, -14], [28, 14]], [[-42, 14], [0, -16], [42, 12]], [[-50, -16], [16, -20], [-20, 18], [48, 14]], [[-52, -18], [2, -22], [52, -10], [-28, 20], [28, 20]]][want - 1]
     : want < 4 ? Array.from({ length: want }, (_, i) => [(i - (want - 1) / 2) * 52, 0]) : Array.from({ length: want }, (_, i) => [((i % 3) - 1) * 50 + (i > 2 ? (6 - want) * 25 : 0), i < 3 ? -20 : 20]);
@@ -97,13 +97,14 @@ function Display({ params, lumina }) {
       <Live3D thing="dog-kitchen" w={W} h={H} onReady={h => { dog.current = h; setSpots(h.spots()); }} onFail={() => setFlat(true)}>
         <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={drag} onPointerUp={drop} onPointerCancel={() => { setHeld(null); setPull(null); }} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', touchAction: 'none', pointerEvents: 'none' }}>
           {flat && <g>
-            <rect width={W} height="150" fill="#8fa88c" /><rect y="150" width={W} height="290" fill="#c9a47c" /><rect x="418" y="15" width="178" height="103" fill="#efe7d8" />
+            <rect width={W} height={H} fill="#0b1224" />
             <Buddy kind="dog" x={215} y={250} size={1.25} mood={mood === 'more' ? 'sad' : 'happy'} act={phase === 'eat' ? 'eat' : undefined} actKey={eaten} />
-            <g transform={`translate(0 ${away ? -46 : 0})`}><ellipse cx="223" cy="368" rx="108" ry="50" fill="#2b7fb0" /><ellipse cx="223" cy="354" rx="98" ry="40" fill="#f1ece0" /></g>
-            <path d="M 368 328 h 218 l 38 84 h -256 z" fill="#efe9dd" stroke="#33363b" strokeWidth="5" />
+            <g transform={`translate(0 ${away ? -46 : 0})`}><ellipse cx="223" cy="368" rx="108" ry="50" fill="#1d4ed8" stroke="#60a5fa" strokeWidth="3" /><ellipse cx="223" cy="354" rx="98" ry="40" fill="#bfdbfe" /></g>
+            <path d="M 374 312 h 236 l 26 92 h -288 z" fill="#334155" stroke="#cbd5e1" strokeWidth="3" />
           </g>}
           <g id="card">
-            {card !== 'none' && marks.map(([x, y], i) => (i < eaten ? null : card === 'dots' ? <circle key={i} cx={CX + x} cy={CY + y} r="14" fill="#2f5f86" /> : <g key={i}>{bone(CX + x, CY + y, 0.92, -10)}</g>))}
+            <rect x="412" y="14" width="190" height="106" rx="14" fill="#1e293bcc" stroke="#cbd5e1" strokeWidth="2.5" />
+            {card !== 'none' && marks.map(([x, y], i) => (i < eaten ? null : card === 'dots' ? <circle key={i} cx={CX + x} cy={CY + y} r="14" fill="#22d3ee55" stroke="#22d3ee" strokeWidth="3" /> : <g key={i}>{bone(CX + x, CY + y, 0.8, -10)}</g>))}
             {Array.from({ length: eaten }, (_, i) => { const [x, y] = card === 'none' ? [(i - 2) * 33, 0] : marks[i]; return paw(CX + x, CY + y, 1.15); })}
           </g>
           <g id="bowl" transform={`translate(0 ${flat && away ? -46 : 0})`}>
@@ -114,7 +115,7 @@ function Display({ params, lumina }) {
           </g>
           {items.filter(i => i.place !== 'gone').map(i => { const mine = held && held.id === i.id && held.moved, p = mine ? held : target(i); return (
             <g key={i.id} id={'biscuit-' + i.id} onPointerDown={e => grab(i.id, e)} style={{ cursor: 'grab', pointerEvents: open ? 'auto' : 'none', touchAction: 'none' }}>
-              <ellipse cx={p.x} cy={i.place === 'bowl' ? p.y - 6 : p.y} rx={i.place === 'bowl' ? 33 : 36} ry={i.place === 'bowl' ? 25 : 33} fill="transparent" />{flat && bone(p.x, p.y - (away && i.place === 'bowl' ? 46 : 0), 0.95, -8)}
+              <ellipse cx={p.x} cy={p.y} rx={i.place === 'bowl' ? 30 : 35} ry={i.place === 'bowl' ? 23 : 34} fill="transparent" />{flat && bone(p.x, p.y - (away && i.place === 'bowl' ? 46 : 0), 0.95, -8)}
             </g>); })}
         </svg>
       </Live3D>
