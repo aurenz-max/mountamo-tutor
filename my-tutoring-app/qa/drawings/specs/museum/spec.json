@@ -1,0 +1,27 @@
+{
+ "id": "museum",
+ "words": [
+  "museum",
+  "courthouse",
+  "bank",
+  "city hall",
+  "government building"
+ ],
+ "emoji": [
+  "🏛️"
+ ],
+ "kind": "place",
+ "subject": "a stone museum with tall columns and steps",
+ "about": "A big public building where people see old and special things.",
+ "shows": [
+  "community",
+  "buildings",
+  "columns",
+  "places"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "you walk up its steps to see old and special things",
+  "stand_in": "🏛️"
+ }
+}

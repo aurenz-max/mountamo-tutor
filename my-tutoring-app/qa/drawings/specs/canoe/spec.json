@@ -1,0 +1,24 @@
+{
+ "id": "canoe",
+ "words": [
+  "canoe",
+  "boat"
+ ],
+ "emoji": [
+  "🛶"
+ ],
+ "kind": "vehicle",
+ "subject": "a red canoe with a paddle",
+ "about": "A long narrow boat that you move with a paddle.",
+ "shows": [
+  "boats",
+  "water",
+  "vehicles",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "you sit in it on a river and push it along with a paddle",
+  "stand_in": "🛶"
+ }
+}

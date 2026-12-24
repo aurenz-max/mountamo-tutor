@@ -1,0 +1,24 @@
+{
+ "id": "full-moon",
+ "words": [
+  "full moon",
+  "moon"
+ ],
+ "emoji": [
+  "🌕"
+ ],
+ "kind": "nature",
+ "subject": "a round full moon with craters",
+ "about": "The whole bright side of the moon.",
+ "shows": [
+  "night",
+  "space",
+  "sphere",
+  "circle"
+ ],
+ "lesson": {
+  "category": "space",
+  "clue": "it is big and round in the night sky",
+  "stand_in": "🌕"
+ }
+}

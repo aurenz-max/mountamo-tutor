@@ -1,0 +1,25 @@
+{
+ "id": "heart",
+ "words": [
+  "heart",
+  "red heart",
+  "love"
+ ],
+ "emoji": [
+  "❤️"
+ ],
+ "kind": "shape",
+ "subject": "a red heart",
+ "about": "The shape that means love.",
+ "shows": [
+  "shapes",
+  "love",
+  "Valentine",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it is a shape that you draw on a Valentine card",
+  "stand_in": "❤️"
+ }
+}

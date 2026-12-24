@@ -1,0 +1,25 @@
+{
+ "id": "frisbee",
+ "words": [
+  "frisbee",
+  "flying disc",
+  "disc"
+ ],
+ "emoji": [
+  "🥏"
+ ],
+ "kind": "toy",
+ "subject": "a blue flying disc rushing through the air",
+ "about": "A flat round toy that spins through the air.",
+ "shows": [
+  "toys",
+  "park",
+  "throwing",
+  "circle"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you throw it and it spins through the air",
+  "stand_in": "🥏"
+ }
+}

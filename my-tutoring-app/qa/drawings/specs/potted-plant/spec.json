@@ -1,0 +1,26 @@
+{
+ "id": "potted-plant",
+ "words": [
+  "plant",
+  "potted plant",
+  "houseplant",
+  "pot plant"
+ ],
+ "emoji": [
+  "🪴"
+ ],
+ "kind": "plant",
+ "subject": "a green plant growing in a clay pot",
+ "about": "A plant that lives indoors in a pot.",
+ "shows": [
+  "plants",
+  "home",
+  "garden",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it grows green leaves in a pot at home",
+  "stand_in": "🪴"
+ }
+}
