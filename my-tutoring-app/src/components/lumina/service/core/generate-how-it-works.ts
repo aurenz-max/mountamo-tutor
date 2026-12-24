@@ -10,6 +10,7 @@
  * cards, whether the wrong choices sit next to the right one, whether both wrong choices come later).
  */
 
+import { viewedThingIn } from '../../things/views';
 import { asPictureView, PICTURE_VIEWS, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
@@ -536,7 +537,8 @@ Now generate the How It Works content.`;
     throw new Error('[HowItWorks] Generation failed after bounded retries — no parseable payload.');
   }
 
-  const data = withItems(validateHowItWorksData(raw), mode, tier);
+  const thing = viewedThingIn(topic);
+  const data = { ...withItems(validateHowItWorksData(raw), mode, tier), ...(thing ? { thing } : {}) };
 
   console.log('[HowItWorks] Generated:', {
     topic,

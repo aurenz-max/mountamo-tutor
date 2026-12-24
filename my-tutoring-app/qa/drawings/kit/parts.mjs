@@ -18,14 +18,14 @@ export const line = (m, p, z, w = 0.02, mat = M.gap) => m.paint({ p: p.map(q => 
 export const patch = (m, x0, y0, x1, y1, z, mat) => m.paint({ p: rect(x0, y0, x1, y1).map(q => [...q, z]), n: [0, 0, 1], mat });
 export const vents = (m, x0, y0, x1, y1, z, n) => { for (let i = 0; i < n; i++) { const y = y0 + ((y1 - y0) * (i + 0.5)) / n, h = ((y1 - y0) / n) * 0.3; patch(m, x0, y - h, x1, y + h, z, M.gap); } };
 
-/** A hydraulic cylinder: a painted barrel and a bright rod between two pins, at depth z. */
+/** A hydraulic cylinder: a painted barrel and a bright rod between two pins, at depth z. Its pieces have `ram`, for a look inside. */
 export function ram(m, a, b, z, r, barrel, mat = M.digger) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], p = (t) => [a[0] + u[0] * t, a[1] + u[1] * t, z];
   const tag = `ram${m.solids.length}`;
-  m.rod(p(l - barrel * 0.96), p(l - 0.02), r * 0.52, M.chrome, { n: 20, tag });
-  m.rod(p(0.05), p(barrel), r, mat, { n: 28, bevel: 0.015, over: tag });
-  m.rod(p(barrel - 0.09), p(barrel + 0.03), r * 1.16, M.black, { n: 28, bevel: 0.015, over: tag });
-  for (const t of [0, l]) m.move(at(p(t)[0], p(t)[1]), () => m.ext({ pts: circle(r * 1.1, 24), from: z - r * 0.75, to: z + r * 0.75, bevel: 0.012, mat, noShadow: true }));
+  m.rod(p(l - barrel * 0.96), p(l - 0.02), r * 0.52, M.chrome, { n: 20, tag, ram: 'rod' });
+  m.rod(p(0.05), p(barrel), r, mat, { n: 28, bevel: 0.015, over: tag, ram: true });
+  m.rod(p(barrel - 0.09), p(barrel + 0.03), r * 1.16, M.black, { n: 28, bevel: 0.015, over: tag, ram: true });
+  for (const t of [0, l]) m.move(at(p(t)[0], p(t)[1]), () => m.ext({ pts: circle(r * 1.1, 24), from: z - r * 0.75, to: z + r * 0.75, bevel: 0.012, mat, noShadow: true, ram: true }));
 }
 /** A pin's two heads, sitting on plates whose outer faces are at -z and z. */
 export const pin = (m, x, y, r, z, mat = M.steel) => m.move(at(x, y), () => { for (const [a, b] of [[-z - 0.035, -z], [z, z + 0.035]]) m.ext({ pts: circle(r, 24), from: a, to: b, bevel: 0.012, mat }); });
