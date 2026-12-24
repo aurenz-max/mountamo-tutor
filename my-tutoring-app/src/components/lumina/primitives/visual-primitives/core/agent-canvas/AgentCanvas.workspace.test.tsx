@@ -465,3 +465,22 @@ it('records a letter hunt by its first wrong block, and a built word by the firs
   expect(mat.partTries.slice(1).map((t: any) => [t.ask, t.word, t.right, t.picked])).toEqual([['spell', 'map', true, undefined], ['spell', 'hat', true, undefined], ['spell', 'can', true, undefined], ['spell', 'bat', false, 'dat']]);
   expect(mat.componentTallies).toEqual([{ kind: 'spelling', units: [...['map', 'hat', 'can'].map(unit => ({ unit, attempts: 1, correct: 1 })), { unit: 'bat>dat', attempts: 1, correct: 0 }] }]);
 });
+
+it('a tapped part is heard from the first moment: before the tutor has opened the task, and while the tutor is talking', () => {
+  const lines = () => seam.send.mock.calls.filter(c => (c[1] as { tapped?: boolean } | undefined)?.tapped).map(c => (c[1] as { say: string }).say);
+  const h = mountWorkspace({ primitiveId: 'agent-canvas', evalMode: 'canvas', instanceId: 'agent-canvas', data: DATA as never });
+  // Nothing has settled: the child is quicker than the tutor.
+  post(h, 'say', { part: 'Bucket', of: 'excavator' });
+  expect(lines()).toEqual(['Bucket. It scoops up the dirt.']);
+  h.settle(1000);
+  seam.audio = true; h.rerender();
+  post(h, 'say', { part: 'Boom', of: 'excavator' });
+  expect(lines()).toHaveLength(2);
+  // Our own words only: a name the page made up is not said.
+  post(h, 'say', { part: 'The answer is four', of: 'excavator' });
+  expect(lines()).toHaveLength(2);
+  // It is a request, not something the child said.
+  expect(seam.send.mock.calls.at(-1)![1]).toMatchObject({ silent: true, author: 'host' });
+  expect(h.state().task!.workspace!.attempts).toHaveLength(0);
+  h.close();
+});

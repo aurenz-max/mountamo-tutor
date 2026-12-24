@@ -62,7 +62,7 @@ for (const id of ids) {
   const [whole, ...rest] = names.length ? together([drawn, ...names.map(way => drawSvg(dress((views[way].build ?? build)(), way, views[way]), lens, { night: true }))]) : [drawn];
   // The library's own picture keeps its close frame. `frame` is the one all the views share.
   if (names.length) drawn.frame = /viewBox="([^"]+)"/.exec(whole.svg)[1];
-  const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf(views[way], lens, rest[i].svg) }]);
+  const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf(views[way], lens, rest[i]) }]);
   for (const [way, made] of ways) { writeFileSync(resolve(previews, `${id}-${way}.svg`), made.svg); writeFileSync(resolve(previews, `${id}-${way}.png`), new Resvg(made.svg, { background: '#0b1224', fitTo: { mode: 'width', value: 1200 } }).render().asPng()); }
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
