@@ -65,7 +65,7 @@ function Display({ params, lumina }) {
 
   // ---------- drawing ----------
   const marble = r => <g><circle r={r} fill="#38bdf8" /><path d={`M ${-r * 0.7} ${r * 0.2} Q 0 ${-r * 0.6} ${r * 0.75} ${r * 0.1}`} fill="none" stroke="#f472b6" strokeWidth={r * 0.28} strokeLinecap="round" /><path d={`M ${-r * 0.5} ${r * 0.55} Q ${r * 0.1} ${r * 0.1} ${r * 0.6} ${r * 0.5}`} fill="none" stroke="#fde047" strokeWidth={r * 0.2} strokeLinecap="round" /><circle r={r} fill="url(#sfBall)" /><circle cx={-r * 0.35} cy={-r * 0.4} r={r * 0.22} fill="#fff" opacity="0.8" /></g>;
-  const pic = (t, size) => (t.pic ? <text y={size * 0.06} textAnchor="middle" dominantBaseline="middle" fontSize={size}>{t.pic}</text> : marble(size * 0.42));
+  const pic = (t, size) => (t.pic ? <Drawn y={size * 0.06} textAnchor="middle" dominantBaseline="middle" fontSize={size}>{t.pic}</Drawn> : marble(size * 0.42));
   const matIcon = kind => kind === 'float'
     ? <g><rect x="-58" y="-34" width="116" height="68" rx="10" fill="#f8fafc" stroke="#64748b" strokeWidth="2" /><path d="M -50 6 Q -38 -2 -26 6 T -2 6 T 22 6 T 46 6 V 28 H -50 Z" fill="#38bdf8" /><g className="sfBob"><rect x="-14" y="-18" width="28" height="22" rx="6" fill="#f59e0b" stroke="#ffc96e" strokeWidth="2" /></g><path d="M -50 6 Q -38 -2 -26 6 T -2 6 T 22 6 T 46 6" fill="none" stroke="#0369a1" strokeWidth="2.5" /></g>
     : <g><rect x="-58" y="-34" width="116" height="68" rx="10" fill="#f8fafc" stroke="#64748b" strokeWidth="2" /><path d="M -50 -12 Q -38 -18 -26 -12 T -2 -12 T 22 -12 T 46 -12 V 28 H -50 Z" fill="#38bdf8" /><path d="M -50 -12 Q -38 -18 -26 -12 T -2 -12 T 22 -12 T 46 -12" fill="none" stroke="#0369a1" strokeWidth="2.5" /><rect x="-14" y="4" width="28" height="22" rx="6" fill="#f59e0b" stroke="#ffc96e" strokeWidth="2" /><rect x="-50" y="25" width="96" height="4" fill="#0c4a6e" /></g>;
@@ -146,7 +146,7 @@ function Display({ params, lumina }) {
         <g>{toys.map(tubToy)}</g>
         <g style={{ pointerEvents: 'none' }}>
           {/* the front of the water and the glass */}
-          <rect x={TUB.x + 4} y={SURF + 6} width={TUB.w - 8} height={TUB.y + TUB.h - SURF - 10} rx="10" fill="url(#sfWater)" opacity="0.6" />
+          <rect x={TUB.x + 4} y={SURF + 6} width={TUB.w - 8} height={TUB.y + TUB.h - SURF - 10} rx="10" fill="url(#sfWater)" opacity="0.3" />
           <path d={`M ${TUB.x + 4} ${SURF + 2} Q ${TUB.x + 40} ${SURF - 6} ${TUB.x + 76} ${SURF + 2} T ${TUB.x + 148} ${SURF + 2} T ${TUB.x + TUB.w - 4} ${SURF + 2}`} fill="none" stroke="#e0f2fe" strokeWidth="3" />
           <rect x={TUB.x} y={TUB.y} width={TUB.w} height={TUB.h} rx="14" fill="url(#sfGlass)" />
           <rect x={TUB.x - 4} y={TUB.y - 6} width={TUB.w + 8} height="12" rx="6" fill="#cbd5e1" stroke="#64748b" strokeWidth="2" />

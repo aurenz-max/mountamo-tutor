@@ -65,8 +65,8 @@ function Display({ params, lumina }) {
               {i === 0 && <g transform={`translate(${x + 4} 258)`}><g key={playing ? beat.count : 'still'} className={playing ? 'mbHit' : ''}>
                 <ellipse cx="0" cy="0" rx="34" ry="10" fill="#fef3c7" stroke="#ffe26e" strokeWidth="3" /><path d="M -34 0 V 34 Q 0 46 34 34 V 0" fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" /><path d="M -34 0 V 34 Q 0 46 34 34 V 0" fill={Art.fill.cylinder} />
                 <path d="M -34 8 L -12 34 L 12 8 L 34 34" fill="none" stroke="#fde68a" strokeWidth="3" /></g></g>}
-              {i === 1 && <text x={x + 30} y="250" fontSize="34">🎺</text>}
-              {i === 2 && <text x={x + 26} y="250" fontSize="34">🪇</text>}
+              {i === 1 && <Drawn x={x + 30} y="250" fontSize="46">🎺</Drawn>}
+              {i === 2 && <Drawn x={x + 26} y="250" fontSize="46">🪇</Drawn>}
             </g>;
           })}
           {!heard && <g transform="translate(120 84)"><circle r="24" fill="#fde68a" stroke="#ffe26e" strokeWidth="3" /><path d="M -6 -11 L 12 0 L -6 11 Z" fill="#92400e" /></g>}
