@@ -1,12 +1,12 @@
 /** The parts and the inside of the lion. */
-import { bones, fourLegs, named, outside } from '../../kit/bodies.mjs';
+import { bones, fourLegs, legsUpTo, named, outside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["lion", "lioness"],
   whole: { says: "A lion lives with its family, the pride." },
   parts: {
     says: "A big mane grows round his face.",
-    shows: outside({ mane: { name: 'Mane', hue: 'pink', of: ['mane', 'clump'], tells: 'It makes him look big.' }, nose: null, ear: null, head: { of: ['head', 'lip', 'pad', 'chin', 'nose', 'ear'] }, feet: { tells: 'They hide sharp claws.' }, legs: { tells: 'They jump and run.' } }),
+    shows: outside({ mane: { name: 'Mane', hue: 'pink', of: ['mane', 'clump'], tells: 'It makes him look big.' }, nose: null, ear: null, head: { of: ['head', 'lip', 'pad', 'chin', 'nose', 'ear'] }, feet: { tells: 'They hide sharp claws.' }, legs: { of: legsUpTo(0.9), tells: 'They jump and run.' } }),
   },
   inside: {
     says: "The voice box makes a very loud roar.",

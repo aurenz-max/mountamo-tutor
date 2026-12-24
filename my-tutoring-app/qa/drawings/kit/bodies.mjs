@@ -178,6 +178,9 @@ export const OUTSIDE = {
 };
 export const outside = (change = {}) => Object.entries({ ...OUTSIDE, ...change }).filter(([, v]) => v).map(([k, v]) => ({ ...OUTSIDE[k], ...v }));
 
+/** The legs, with the front ones cut off above `top`: where a shoulder only just breaks the skin, or shows past a mane, it reads as a stray patch. */
+export const legsUpTo = (top) => [(n, p) => /^[LR]H/.test(n) || (/^[LR]F/.test(n) && p[1] < top)];
+
 /** Points along a tube, from the head end: `y` toward its back (1) or front (-1), `z` to its side. */
 export const path = (tube, [from, to], n, { y = 0, z = 0 } = {}) => { const at = spots(tube); return Array.from({ length: n }, (_, i) => at(from + ((to - from) * i) / (n - 1), y, z).at); };
 /** A bag inside a tube that fills `fill` of it, thickest in the middle. */
