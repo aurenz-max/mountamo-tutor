@@ -128,4 +128,10 @@ export const CAST = {
     'a whole grown-up man standing still and waiting, facing the viewer, feet a little apart, arms down at the sides, short black hair, short beard, cyan jacket, dark blue trousers, brown shoes',
     'a whole grown-up woman walking calmly to the left, seen exactly from the side, the leg farther from us in front and the arm nearer to us swinging forward. Purple jumper, blue trousers, brown shoes'),
   yummy: { from: 'test-child', cells: ['yummy-face'], edit: 'Edit this drawing. Keep the child, hair, clothes, size, position, lines, colours and background exactly as they are. Change only the face: tasting something delicious. A wide happy smile with a big pink tongue out, licking the upper lip at one corner, plain to see even as a thumbnail; happy eyes, looking to that side; rosy cheeks.' },
+
+  king: { from: ['more-1', 'test-builder'], cells: ['king', 'king-standing'], show: `${GRID}
+Two drawings of the very same person, a kind grown-up king of about 50: brown skin, short dark beard with some grey, a gold crown with blue and purple jewels, a royal blue cloak with a white fur collar with black spots, a gold chain, a purple tunic. A thin bright line all round. Nobody real.
+Top left: his head and shoulders only, facing the viewer straight on, in the same size and way as the queen in the first picture, a kind closed-mouth smile.
+Top right: the whole king standing, facing the viewer, feet flat on the ground a little apart, arms relaxed at his sides, the cloak hanging to his ankles, dark blue trousers and brown boots, the same smile.
+Bottom left and bottom right: nothing at all, empty background.`, rule: 'Use the given pictures only for their drawing style, line, light and size. Draw a new person, not these.' },
 };
