@@ -70,11 +70,12 @@ function Display({ params, lumina }) {
   const hide = Array.from({ length: ROOM }, (_, i) => i + 1).filter(k => k > landed).map(k => `scoop-${k}`);
   const waiting = Math.max(0, n - landed - (digging && dig % 1 < LANDS ? 1 : 0));
   const marks = scatter ? [[[0, 0]], [[-36, -14], [34, 16]], [[-46, 14], [2, -18], [48, 12]]][want - 1] : Array.from({ length: want }, (_, i) => [(i - (want - 1) / 2) * 56, 0]);
-  // A scoop of earth as the truck holds it: a small rough heap, lit from the upper left.
+  // A scoop of earth as the truck holds it: a small rough heap in the night look, with a bright line round it.
   const heap = (x, y, s) => <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -24 14 L -19 2 L -9 -6 L -3 -16 L 8 -14 L 15 -3 L 23 4 L 25 14 Z" fill="#7a4a26" />
     <path d="M -24 14 L -19 2 L -9 -6 L -4 6 L -10 14 Z" fill="#a86a3a" /><path d="M -9 -6 L -3 -16 L 8 -14 L 6 -1 L -4 6 Z" fill="#c08552" />
     <path d="M 8 -14 L 15 -3 L 23 4 L 12 7 L 6 -1 Z" fill="#8d5830" /><path d="M -4 6 L 6 -1 L 12 7 L 8 14 L -10 14 Z" fill="#94603a" />
+    {[[7, 0.14], [2, 1]].map(([w, o]) => <path key={w} d="M -24 14 L -19 2 L -9 -6 L -3 -16 L 8 -14 L 15 -3 L 23 4 L 25 14 Z" fill="none" stroke="#f0b98a" strokeOpacity={o} strokeWidth={w} strokeLinejoin="round" />)}
   </g>;
 
   return (
@@ -83,8 +84,7 @@ function Display({ params, lumina }) {
         layers={{ truck: { x: truck.x, y: truck.y, size: truck.size, ms: truck.ms, ease: truck.x ? 'cubic-bezier(.5,0,.9,.6)' : 'cubic-bezier(.1,.5,.5,1)', time: truck.roll, hide }, excavator: { time: dig } }}>
         <Art.Defs />
         <g id="card" style={{ pointerEvents: 'none' }}>
-          <rect x={CX - 94} y={CY - 46} width="188" height="92" rx="20" fill="#1d4ed8" fillOpacity="0.35" stroke="#93c5fd" strokeOpacity="0.75" strokeWidth="2" />
-          <path d={`M ${CX - 76} ${CY - 41} H ${CX + 76}`} stroke="#fff" strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+          <rect x={CX - 94} y={CY - 46} width="188" height="92" rx="20" fill="#60a5fa" fillOpacity="0.1" stroke="#60a5fa" strokeOpacity="0.8" strokeWidth="2" />
           {marks.map(([x, y], i) => dots ? <circle key={i} cx={CX + x} cy={CY + y} r="18" fill="#e0f2fe" /> : <g key={i}>{heap(CX + x, CY + y + 2, 1)}</g>)}
         </g>
         <g id="truck" style={{ cursor: 'pointer' }} onClick={drive}><rect x="8" y="180" width="326" height="230" fill="transparent" /></g>

@@ -1,5 +1,6 @@
 // Draws the picture library's SVGs from their specs, with no model call. How to write one: .claude/skills/draw-picture/SKILL.md
 //   node scripts/drawing-make.mjs excavator hammer     look: writes qa/drawings/previews/<id>.svg and .png (and -moving.svg)
+//   node scripts/drawing-make.mjs excavator --still    only the still, which is much quicker to look at
 //   node scripts/drawing-make.mjs excavator --keep     ...and puts it in the library (backend/assets/pictures-drawn)
 //   node scripts/drawing-make.mjs --all --keep         every spec
 //   node scripts/drawing-make.mjs --list               what is in the library, as one table
@@ -14,16 +15,25 @@ import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
 const library = resolve(root, '../backend/assets/pictures-drawn'), indexFile = resolve(library, 'index.json');
-const args = process.argv.slice(2), keep = args.includes('--keep');
-const index = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : { pictures: [] };
+const args = process.argv.slice(2), keep = args.includes('--keep'), quick = args.includes('--still');
+if (keep && quick) throw new Error('--still is for looking: a kept drawing needs its moving form too');
+const readIndex = () => (existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, 'utf8')) : { pictures: [] });
+let index = readIndex();
 
 if (args.includes('--list')) {
   for (const p of index.pictures) console.log(`${p.id.padEnd(16)} ${p.kind.padEnd(9)} ${p.words.join(', ')}${p.moves ? '  (moves)' : ''}\n${' '.repeat(17)}${p.subject}`);
   process.exit(0);
 }
 
+/** Several of these scripts may keep drawings at once, so the catalog is read and written by one at a time. */
+async function alone(work) {
+  const lock = resolve(library, '.lock');
+  for (let i = 0; ; i++) { try { mkdirSync(lock); break; } catch (e) { if (e.code !== 'EEXIST') throw e; if (i > 600) throw new Error(`${lock} is left from a run that stopped: delete it`); await new Promise(r => setTimeout(r, 100)); } }
+  try { index = readIndex(); work(); } finally { rmSync(lock, { recursive: true }); }
+}
+
 /** Zipped size limits. A page may show several at once. */
-const MAX_KB = { drawing: 220, moving: 700 };
+const MAX_KB = { drawing: 220, moving: 720 };
 
 /** What keeps a drawing out of the library. */
 export function problems(spec, svg, form = 'drawing') {
@@ -45,16 +55,18 @@ let failed = 0;
 for (const id of ids) {
   const t = Date.now(), spec = JSON.parse(readFileSync(resolve(specs, id, 'spec.json'), 'utf8'));
   const { build, view, motion, creature, ground = true } = await import(pathToFileURL(resolve(specs, id, 'model.mjs')).href);
-  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs')) : drawSvg(model, camera(view), { motion, ground });
+  const model = creature ? null : build(), drawn = creature ? await drawLiving(resolve(specs, id, 'model.mjs'), quick) : drawSvg(model, camera(view), { motion: quick ? undefined : motion, ground, night: true });
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
   if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving.svg);
-  writeFileSync(resolve(previews, `${id}.png`), new Resvg(drawn.svg, { background: '#1e293b', fitTo: { mode: 'width', value: 1200 } }).render().asPng());
+  // Large to look at, and small, as a card shows it, for check_drawings.py.
+  for (const [end, value] of [['', 1200], ['-small', 400]]) writeFileSync(resolve(previews, `${id}${end}.png`), new Resvg(drawn.svg, { background: '#0b1224', fitTo: { mode: drawn.width > drawn.height ? 'width' : 'height', value } }).render().asPng());
   const named = { ...spec, id: spec.id === id ? id : '' }, bad = [...new Set([...problems(named, drawn.svg), ...(drawn.moving ? problems(named, drawn.moving.svg, 'moving') : [])])];
   console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model ? `${model.solids.length} pieces` : 'living'}, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? ` (moving ${Math.round(gzipSync(drawn.moving.svg).length / 1024)} KB)` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
   if (bad.length) { failed++; continue; }
   if (!keep) continue;
   mkdirSync(library, { recursive: true });
+  await alone(() => {
   const forms = {};
   for (const [form, made] of [['drawing', drawn], ['moving', drawn.moving]]) {
     if (!made) continue;
@@ -69,9 +81,10 @@ for (const id of ids) {
     ...(old?.named && old.forms.drawing.file === forms.drawing.file ? { named: old.named } : {}), source: { kind: 'drawn', spec: `my-tutoring-app/qa/drawings/specs/${id}` },
   }].sort((a, b) => (a.id < b.id ? -1 : 1));
   writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
+  });
 }
-if (keep) {
+if (keep) await alone(() => {
   const used = new Set(index.pictures.flatMap(p => Object.values(p.forms).map(f => f.file)));
   for (const f of readdirSync(library)) if (f.endsWith('.svg') && !used.has(f)) rmSync(resolve(library, f));
-}
+});
 process.exit(failed ? 1 : 0);

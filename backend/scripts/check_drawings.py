@@ -2,7 +2,7 @@
 
   python scripts/check_drawings.py            the drawings with no name yet
   python scripts/check_drawings.py apple      these again
-Draw them first (my-tutoring-app/scripts/drawing-make.mjs), which leaves the PNGs this reads. Costs under 0.1 cents each.
+Draw them first (my-tutoring-app/scripts/drawing-make.mjs), which leaves the PNGs this reads, at the size a child sees them. Costs under 0.1 cents each.
 """
 import asyncio
 import json
@@ -23,10 +23,10 @@ SCHEMA = {"type": "object", "required": ["name", "other_names", "wrong"], "prope
 
 
 async def look(p) -> bool:
-    picture = (PREVIEWS / f"{p['id'].removesuffix('-drawing')}.png").read_bytes()
+    picture = (PREVIEWS / f"{p['id'].removesuffix('-drawing')}-small.png").read_bytes()
     answer = await openai_generate(os.environ.get("OPENAI_API_KEY") or "sk-added-by-the-network", "standard", [{"role": "user", "parts": [
         {"inline_data": {"mime_type": "image/png", "data": picture}},
-        {"text": "What is the one thing drawn here? Name it as exactly as you can in one to three words, then up to four other names people use for it. "
+        {"text": "What is the one thing drawn here? Name it as exactly as you can in one to four words, and if it holds food or a drink, say what (soup in a bowl). Then up to four other names people use for it. "
                  "Then look at how it is built, as someone who knows the real thing."}]}], {"response_schema": SCHEMA})
     said = json.loads(answer.text)
     names = [f" {plain_word(n)} " for n in [said["name"], *said["other_names"]]]

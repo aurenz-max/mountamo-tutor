@@ -39,7 +39,8 @@ export function build(t = 0) {
 export const mats = { skin: { color: '#6b5a5c', gloss: 0.46 }, dark: { color: '#1b1516', gloss: 0.4 }, nail: { color: '#4b4040', gloss: 0.4 }, eye: { color: '#120b09', gloss: 0.97 } };
 export function paint(name, u, up, side, p) {
   if (name === 'eye') return 'eye';
-  if (name === 'dark' || name === 'hair') return ['dark', name === 'hair' ? 1.3 : 0.8];
+  if (name === 'dark') return ['dark', 0.8];
+  if (name === 'hair') return ['skin', 0.3]; // of the skin, so that no line runs round each whisker
   if (name.endsWith('nail')) return 'nail';
   const [x, y, z] = p, crease = 1 + 0.06 * Math.sin(x * 45 + 3 * Math.sin(y * 11)) * Math.sin(y * 9 + 1) + 0.05 * Math.sin(x * 120 + 2 * Math.sin(y * 50)) * Math.sin(y * 130 + z * 60);
   const folds = x < -0.7 && x > -1.06 ? 1 - 0.18 * Math.max(0, Math.sin((x + 0.3 * y) * 62)) ** 4 : 1, pink = name === 'ear' ? 0.6 : ease(clamp((0.62 - y) / 0.22)) * (/leg/.test(name) ? 0.15 : 0.55);

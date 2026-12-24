@@ -18,9 +18,9 @@ export function build(t = 0) {
   });
   // A flap turns on the top edge of its wall: standing out at -a when open, lying flat when shut.
   m.part('flaps', () => {
-    for (const s of [-1, 1]) m.move(at(s * W, H + 0.01, 0, s * (-38 + (s > 0 ? 0 : 0) + short * 218) + (s < 0 ? 180 : 0) + (s < 0 ? 0 : 0)), () => m.box({ x: [0.01, D - 0.03], y: [-T / 2, T / 2], z: [-D + 0.03, D - 0.03], mat: card }));
-    for (const s of [-1, 1]) m.move(at(0, H + 0.03 + 0.05 * long, s * D).multiply(turnX(s * (40 - long * 220))), () => m.box({ x: [-W + 0.01, W - 0.01], y: [-T / 2, T / 2], z: s > 0 ? [0.01, D - 0.02] : [-D + 0.02, -0.01], mat: card }));
+    for (const s of [-1, 1]) m.move(at(s * W, H + 0.01, 0, s * (-38 + (s > 0 ? 0 : 0) + short * 218) + (s < 0 ? 180 : 0) + (s < 0 ? 0 : 0)), () => m.box({ x: [0.01, D - 0.03], y: [-T / 2, T / 2], z: [-D + 0.03, D - 0.03], mat: card, tag: 'short' }));
+    for (const s of [-1, 1]) m.move(at(0, H + 0.03 + 0.05 * long, s * D).multiply(turnX(s * (40 - long * 220))), () => m.box({ x: [-W + 0.01, W - 0.01], y: [-T / 2, T / 2], z: s > 0 ? [0.01, D - 0.02] : [-D + 0.02, -0.01], mat: card, ...(s > 0 ? { over: 'short' } : {}) }));
   });
   return m;
 }
-export const motion = { seconds: 5, frames: 50, build };
+export const motion = { seconds: 5, frames: 150, build };

@@ -789,7 +789,7 @@ function DrawnScene({ scene, w, h, box, layers, onReady, children }) {
   // A layer moved in metres (at: [x, z]) and by a hand in stage units (dx, dy), as percentages of the picture.
   const shift = (s) => { if (!s.at && !s.dx && !s.dy) return s; const m = s.at || [0, 0]; return Object.assign({}, s, { x: (ax.x[0] * m[0] + ax.z[0] * m[1] + (s.dx || 0) / k) / art.width * 100, y: (ax.x[1] * m[0] + ax.z[1] * m[1] + (s.dy || 0) / k) / art.height * 100 }); };
   const shown = layers || {}, picked = Object.keys(shown).filter((n) => shown[n].use);
-  return <div style={{ position: 'relative', width: '100%', aspectRatio: w + ' / ' + h, overflow: 'hidden', isolation: 'isolate', borderRadius: 14, userSelect: 'none', WebkitUserSelect: 'none', background: 'radial-gradient(120% 90% at 50% 0,#17335f,#0f2345 55%,#0f172a)' }}>
+  return <div style={{ position: 'relative', width: '100%', aspectRatio: w + ' / ' + h, overflow: 'hidden', isolation: 'isolate', borderRadius: 14, userSelect: 'none', WebkitUserSelect: 'none', background: art && art.night ? 'radial-gradient(110% 100% at 50% 45%,#0e1830,#0b1224 70%)' : 'radial-gradient(120% 90% at 50% 0,#17335f,#0f2345 55%,#0f172a)' }}>
     {art && <div style={{ position: 'absolute', left: (b.x / w * 100) + '%', top: (b.y / h * 100) + '%', width: (b.w / w * 100) + '%', aspectRatio: art.width + ' / ' + art.height, isolation: 'isolate' }}>
       {(picked.length ? picked : Object.keys(art.layers)).map((n) => { const st = shown[n] || {}, file = st.use || n; return <DrawnLayer key={n} svg={art.layers[file]} seconds={art.seconds[file]} state={shift(st)} />; })}
     </div>}

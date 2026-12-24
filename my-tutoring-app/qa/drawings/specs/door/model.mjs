@@ -8,7 +8,7 @@ export const view = { from: [-2.6, 2.6, 9.5], to: [0, 1.42, 0], fov: 22, size: 9
 const white = paint('#d3d8df', 0.35), red = paint('#a81020', 0.5), dark = paint('#6d0812', 0.4), brass = { color: '#dba520', metal: 1, gloss: 0.8 };
 
 export function build(t = 0) {
-  const m = new Model(), W = 0.72, H = 2.65, open = -58 * through(t, [[0, 0], [0.12, 0], [0.42, 1], [0.6, 1], [0.9, 0], [1, 0]]);
+  const m = new Model(), W = 0.72, H = 2.65, open = -46 * through(t, [[0, 0], [0.12, 0], [0.42, 1], [0.6, 1], [0.9, 0], [1, 0]]);
   m.part('room', () => m.box({ x: [-W, W], y: [0.08, H], z: [-0.16, -0.14], mat: { color: '#e8b45a', glow: 0.5, gloss: 0 }, tag: 'room' }));
   m.part('frame', () => { const o = { bevel: 0.025, mat: white, over: 'room', tag: 'frame' }; for (const s of [-1, 1]) m.box({ x: s < 0 ? [-W - 0.2, -W] : [W, W + 0.2], y: [0.08, H], z: [-0.14, 0.12], ...o }); m.box({ x: [-W - 0.27, W + 0.27], y: [H, H + 0.22], z: [-0.14, 0.17], ...o }); m.box({ x: [-W - 0.3, W + 0.3], y: [0, 0.08], z: [-0.16, 0.42], bevel: 0.02, mat: paint('#8b929c', 0.1), over: 'room', tag: 'step' }); });
   // It hangs on the right side and opens out towards the child.

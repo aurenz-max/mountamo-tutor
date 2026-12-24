@@ -40,7 +40,7 @@ export function paint(name, u, up, side, p) {
   if (name === 'tail') { const k = 1 + 0.13 * hair(u * 1.1, side * 0.22 + up * 0.1); return u > 0.73 + fray * 2 ? ['white', k] : ['coat', k * (0.96 - 0.22 * ease(clamp((u - 0.4) / 0.4)))]; }
   if (name === 'head' && Math.abs(p[2]) > 0.02 && p[1] + 0.35 * (p[0] + 0.9) < 1.155 + fray * 0.6) return ['white', h];
   if (/neck|trunk/.test(name) && p[0] < -0.4 && p[1] - 0.55 * (p[0] + 0.56) < 0.93 + fray * 0.6 && Math.abs(p[2]) < 0.11 + fray * 0.5) return ['white', h];
-  if (/paw|claw|cannon|tendon|fetlock|pastern/.test(name) || (/foreleg|knee|gaskin|hock|cord/.test(name) && p[1] < 0.44 + fray * 2)) return ['black', 1.1 * (1 + 0.1 * hair(p[1], p[0] + p[2]))];
+  if (/paw|claw|cannon|tendon|fetlock|pastern/.test(name) || (/foreleg|knee|gaskin|hock|cord/.test(name) && p[1] < 0.44 + fray * 0.4)) return ['black', 1.1 * (1 + 0.1 * hair(p[1], p[0] + p[2]))];
   return ['coat', h * (1 + 0.25 * ease(clamp((0.82 - p[1]) / 0.12)) - 0.15 * ease(clamp((p[1] - 1.05) / 0.08)))];
 }
 export const creature = { view: { from: [-5.0, 1.9, 8.2], to: [0.28, 0.72, 0], fov: 16.5, size: 1000 }, motion: { seconds: 0.95, frames: 20 }, still: 0.36, step: 0.055, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0092 };

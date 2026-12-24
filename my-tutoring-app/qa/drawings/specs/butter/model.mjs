@@ -4,7 +4,7 @@ import { paint } from '../../kit/materials.mjs';
 import { mesh, tube } from '../../kit/shapes.mjs';
 
 export const view = { from: [-1.9, 3.4, 7.8], to: [0, 0.4, 0.05], fov: 24, size: 900 };
-const butter = paint('#e3b93a', 0.35), dish = { color: '#d5dbe3', gloss: 0.75 }, rim = { color: '#1f66b8', gloss: 0.7 };
+const butter = paint('#efd98c', 0.3), dish = { color: '#d5dbe3', gloss: 0.75 }, rim = { color: '#1f66b8', gloss: 0.7 };
 
 export function build() {
   const m = new Model(), ring = (k, y, up = 0) => Array.from({ length: 84 }, (_, j) => { const a = (j / 84) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), e = 2 / 4; return [2.0 * k * Math.sign(c) * Math.abs(c) ** e, y + up, 1.12 * k * Math.sign(s) * Math.abs(s) ** e]; });
