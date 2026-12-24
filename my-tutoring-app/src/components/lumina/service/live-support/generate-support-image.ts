@@ -9,6 +9,7 @@
  */
 import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
+import { drawPicture } from '../pictures/drawPicture';
 
 /**
  * A drawn picture now carries exactly one move: `illustrate`, something no shape and no
@@ -53,25 +54,13 @@ const FRAMING: Record<SupportPurpose, string> = {
   illustrate: 'One scene or one collection of real things, drawn once, large and clearly separated.',
 };
 
-export async function drawSupportImage(request: SupportImageRequest, fix = ''): Promise<string | null> {
-  const response = await ai.models.generateContent({
-    model: 'image',
-    contents: [{ role: 'user', parts: [{ text:
-      `Draw a teaching picture for a ${request.gradeLevel} child about ${request.concept}.\n`
-      + `Draw exactly this and nothing else: ${request.description}\n`
-      + (fix ? `An earlier drawing was wrong: ${fix} Correct exactly that.\n` : '')
-      + `Layout: ${FRAMING[request.purpose]}\n`
-      + 'Style: flat, simple shapes with bold outlines on a plain dark navy background. Bright, friendly colours. '
-      + 'Countable objects are large, the same size, clearly separated and lined up in neat rows so each one can be counted. '
-      + 'Draw every stated number of objects EXACTLY. No extra objects, no decoration, no characters, no hands. '
-      + 'No words, letters or numerals anywhere unless the description names a specific letter or numeral to show.' }] }],
-    config: { responseModalities: ['image', 'text'], imageConfig: { aspectRatio: '16:9' } },
-  });
-  for (const part of response.candidates?.[0]?.content?.parts ?? []) {
-    if (part.inlineData?.mimeType?.startsWith('image/')) return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
-  }
-  return null;
-}
+export const drawSupportImage = (request: SupportImageRequest, fix = ''): Promise<string | null> => drawPicture({
+  show: `For a ${request.gradeLevel} child, about ${request.concept}. Draw exactly this and nothing else: ${request.description}`,
+  rule: `${FRAMING[request.purpose]} Countable objects are large, the same size, clearly separated and lined up in neat rows so each one can be counted. `
+    + 'Draw every stated number of objects EXACTLY. No extra objects, no decoration, no characters, no hands. '
+    + 'The one exception to "no letters or numbers" is a specific letter or numeral that the subject names to be shown.'
+    + (fix ? ` An earlier drawing was wrong: ${fix} Correct exactly that.` : ''),
+});
 
 const checkSchema: Schema = {
   type: Type.OBJECT,

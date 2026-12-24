@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { FoundationExplorerData, FoundationConcept } from '../types';
-import { generateConceptImage } from '../service/lessonApi';
+import { drawPicture, findParts } from '../service/lessonApi';
+import type { PartSpot } from '../service/pictures/look';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { useChallengeProgress } from '../hooks/useChallengeProgress';
 import { usePhaseResults, type PhaseConfig } from '../hooks/usePhaseResults';
@@ -28,6 +29,7 @@ import {
   LuminaCallout,
   LuminaMark,
   LuminaReadAloud,
+  LuminaLabeledPicture,
   answerStateClasses,
   type AnswerChoiceState,
   type LuminaAccent,
@@ -107,6 +109,7 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
   const [wrongPicks, setWrongPicks] = useState<Record<string, number[]>>({});
   const [hintRevealed, setHintRevealed] = useState<Record<string, boolean>>({});
   const [diagramImageUrl, setDiagramImageUrl] = useState<string | null>(null);
+  const [partSpots, setPartSpots] = useState<PartSpot[]>([]);
   const [imageLoading, setImageLoading] = useState(false);
 
   // AI trigger guards
@@ -250,14 +253,11 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
     const fetchImage = async () => {
       if (diagramImageUrl || imageLoading || !diagram.imagePrompt) return;
       setImageLoading(true);
-      const url = await generateConceptImage(
-        `Minimal educational schematic illustration: ${diagram.imagePrompt}. ` +
-        `Style: glowing thin-line vector diagram, subtle neon accent glow, on a seamless deep navy-to-black background (#0f172a to #000000) that fills the entire frame edge-to-edge — NO solid boxes, NO letterbox bars, NO light or white background panels. ` +
-        `Clean thin labels in light slate. Soft depth, faint ambient glow, premium dark-UI aesthetic. Flat 2D, no photorealism, no drop shadows on a card.`,
-        '16:9'
-      );
+      // The picture gives each concept its button's colour, and the app writes the names once it knows where the parts are.
+      const url = await drawPicture({ show: diagram.imagePrompt, view: diagram.view ?? 'parts', parts: concepts.map(c => ({ name: c.name, color: c.color })) }).catch(() => null);
       if (mounted && url) {
         setDiagramImageUrl(url);
+        if (!preReader) findParts(url, concepts.map(c => c.name)).then(spots => { if (mounted) setPartSpots(spots); }, () => {});
       }
       if (mounted) setImageLoading(false);
     };
@@ -540,13 +540,10 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
             <div className="lg:col-span-7 space-y-5">
               {/* Central Diagram — the hero, with an active-concept spotlight */}
               <div className="relative rounded-2xl border border-white/10 overflow-hidden bg-black/40">
-                <div className="relative w-full aspect-[16/10] min-h-[320px] lg:min-h-[460px] flex items-center justify-center">
+                <div className="relative w-full aspect-video flex items-center justify-center">
                   {diagramImageUrl ? (
-                    <img
-                      src={diagramImageUrl}
-                      alt={diagram.description}
-                      className="w-full h-full object-contain"
-                    />
+                    <LuminaLabeledPicture src={diagramImageUrl} alt={diagram.description}
+                      labels={partSpots.map(p => ({ ...p, color: concepts.find(c => c.name === p.name)?.color ?? spotlightColor, active: p.name === selectedConcept?.name }))} />
                   ) : imageLoading ? (
                     <div className="flex flex-col items-center gap-3">
                       <Loader2 size={32} className="text-slate-500 animate-spin" />
@@ -558,26 +555,14 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
                       <p className="text-slate-400 text-sm max-w-sm mx-auto">{diagram.description}</p>
                     </div>
                   )}
-
-                  {/* Spotlight: tie the right-panel concept back to the diagram */}
-                  {diagramImageUrl && selectedConcept && (
-                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/50 to-transparent pointer-events-none">
-                      <div
-                        className="inline-flex items-start gap-2.5 rounded-xl px-3 py-2 backdrop-blur-md border max-w-full"
-                        style={{
-                          backgroundColor: `${spotlightColor}1f`,
-                          borderColor: `${spotlightColor}55`,
-                        }}
-                      >
-                        <MapPin size={15} className="mt-0.5 flex-shrink-0" style={{ color: spotlightColor }} />
-                        <p className="text-xs text-slate-100 leading-snug">
-                          <span className="font-semibold" style={{ color: spotlightColor }}>{selectedConcept.name}:</span>{' '}
-                          {selectedConcept.diagramHighlight}
-                        </p>
-                      </div>
-                    </div>
-                  )}
                 </div>
+                {/* Spotlight: ties the right-panel concept back to the diagram, under it so it covers nothing */}
+                {diagramImageUrl && selectedConcept && (
+                  <p className="flex items-start gap-2 border-t border-white/10 px-4 py-3 text-sm text-slate-200 leading-snug">
+                    <MapPin size={15} className="mt-0.5 flex-shrink-0" style={{ color: spotlightColor }} />
+                    <span><span className="font-semibold" style={{ color: spotlightColor }}>{selectedConcept.name}:</span> {selectedConcept.diagramHighlight}</span>
+                  </p>
+                )}
               </div>
 
               {/* Concept Selector — legend/stepper tied to concept identity colors */}

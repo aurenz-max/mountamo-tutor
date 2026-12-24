@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import { CheckCircle, XCircle, Info, ArrowLeftRight, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
@@ -281,24 +282,9 @@ const SideBySideView: React.FC<{
     setImageErrors(prev => ({ ...prev, [entityKey]: false }));
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateSpeciesImage',
-          params: {
-            imagePrompt: entity.imagePrompt,
-          }
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Image generation request failed');
-      }
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setGeneratedImages(prev => ({ ...prev, [entityKey]: result.imageUrl }));
+      const url = await drawPicture({ show: entity.imagePrompt });
+      if (url) {
+        setGeneratedImages(prev => ({ ...prev, [entityKey]: url }));
       } else {
         setImageErrors(prev => ({ ...prev, [entityKey]: true }));
       }

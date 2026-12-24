@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { drawPicture } from '../../service/lessonApi';
 import { Skull, Ruler, Weight, Utensils, MapPin, Clock, Users, Sparkles, Image as ImageIcon } from 'lucide-react';
 import { SpotlightCard } from '../../components/SpotlightCard';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -172,26 +173,10 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
     setImageError(false);
 
     try {
-      // Call the API to generate the species image
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateSpeciesImage',
-          params: {
-            imagePrompt: data.imagePrompt,
-          }
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Image generation request failed');
-      }
-
-      const result = await response.json();
-      if (result.imageUrl) {
+      const url = await drawPicture({ show: data.imagePrompt });
+      if (url) {
         SoundManager.pop();      // ← the visualization appears
-        setGeneratedImageUrl(result.imageUrl);
+        setGeneratedImageUrl(url);
       } else {
         SoundManager.invalid();  // ← generation produced no image
         setImageError(true);

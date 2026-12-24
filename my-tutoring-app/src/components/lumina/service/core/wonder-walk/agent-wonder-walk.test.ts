@@ -24,7 +24,7 @@ vi.mock('../../aiClient', () => ({
     };
   }) } },
 }));
-vi.mock('../generate-deep-dive', () => ({ generateImage: vi.fn(async () => 'data:image/png;base64,AAAA') }));
+vi.mock('../../pictures/drawPicture', () => ({ drawPicture: vi.fn(async () => 'data:image/png;base64,AAAA') }));
 vi.mock('../../scopeContext', () => ({ buildScopePromptSection: () => '' }));
 
 import { generateWonderWalk, toolsFor } from './agent-wonder-walk';

@@ -61,9 +61,9 @@ catalog written before the K–2 band system existed.
 - **Probe:** drive a full lesson → exactly one submission; metrics validate against `MediaPlayerMetrics`; a Firestore attempt row lands with `primitive_type: media-player`.
 
 ### R7 — visuals are on-demand, never upfront · OBSERVED
-- **Property:** the generator ships `imagePrompt` + `imageUrl: null` for every segment; images are generated only when the student clicks "Generate Visual" (`/api/lumina` action `generateMediaImage`, 16:9, `imageResolution` config default 1K) — the MachineProfile pattern, deliberately avoiding slow/expensive upfront generation for segments never reached. Failure is non-fatal (error state + retry).
+- **Property:** the generator ships `imagePrompt` + `imageUrl: null` for every segment; images are generated only when the student clicks "Generate Visual" (`/api/lumina` action `drawPicture`, 16:9, in the shared look: `service/pictures/look.ts`) — the MachineProfile pattern, deliberately avoiding slow/expensive upfront generation for segments never reached. Failure is non-fatal (error state + retry).
 - **Demanded by:** platform cost/latency; the visual channel for the K/G1 consumers.
-- **Evidence:** generator doc-comment + `generateMediaImage` export (`generate-media-player.ts:150–189, 191–220`); component `handleGenerateImage` (`MediaPlayer.tsx:432–467`).
+- **Evidence:** `service/pictures/drawPicture.ts`; component `handleGenerateImage` (`MediaPlayer.tsx:432–467`).
 - **Probe:** generator draw → all `imageUrl === null`, non-empty `imagePrompt`; runtime click → image renders or error+retry.
 
 ### R8 — grade-banded script language · INFERRED (fragile mechanism — verify by probe when challenged)

@@ -12,7 +12,9 @@
  * `progress.commitCheck` with a named miss, a step's name said aloud is judged by the tutor, and the runtime moves on.
  * The levers are the lever set in `howItWorksLevers.ts`.
  */
+import type { PictureView } from '../../../service/pictures/look';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import {
   Accordion,
   AccordionContent,
@@ -63,6 +65,8 @@ import { howItWorksBoss, START_LABEL } from './howItWorks.boss';
 
 export type { HowItem, HowMode, HowTier };
 
+type Step = HowItWorksData['steps'][number];
+
 export interface HowItWorksData {
   title: string;
   subtitle: string;
@@ -76,6 +80,7 @@ export interface HowItWorksData {
     description: string;
     whatsHappening?: string;
     imagePrompt: string;
+    pictureView?: PictureView;
     keyTerm?: {
       term: string;
       definition: string;
@@ -337,7 +342,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
   // -------------------------------------------------------------------------
   // Image Generation
   // -------------------------------------------------------------------------
-  const handleGenerateImage = useCallback(async (stepIndex: number, imagePrompt: string) => {
+  const handleGenerateImage = useCallback(async (stepIndex: number, { imagePrompt, pictureView: view }: Step) => {
     if (loadingImages.has(stepIndex) || stepImages[stepIndex]) return;
 
     setLoadingImages(prev => new Set(prev).add(stepIndex));
@@ -348,23 +353,9 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
     });
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateConceptImage',
-          params: {
-            prompt: `Educational illustration: ${imagePrompt}. Style: Clear, colorful, educational diagram suitable for students. No text in the image.`,
-            aspectRatio: '16:9',
-          },
-        }),
-      });
-
-      if (!response.ok) throw new Error('Image generation failed');
-
-      const result = await response.json();
-      if (result.image) {
-        setStepImages(prev => ({ ...prev, [stepIndex]: result.image }));
+      const url = await drawPicture({ show: imagePrompt, view });
+      if (url) {
+        setStepImages(prev => ({ ...prev, [stepIndex]: url }));
       } else {
         setImageErrors(prev => new Set(prev).add(stepIndex));
       }
@@ -528,7 +519,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
   // -------------------------------------------------------------------------
   // Render: Step Image
   // -------------------------------------------------------------------------
-  const renderStepImage = (stepIndex: number, imagePrompt: string) => {
+  const renderStepImage = (stepIndex: number, step: Step) => {
     const imageUrl = stepImages[stepIndex];
     const isLoading = loadingImages.has(stepIndex);
     const hasError = imageErrors.has(stepIndex);
@@ -539,7 +530,6 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
           <div className="rounded-xl overflow-hidden bg-black/40 backdrop-blur-sm border border-white/10 p-8 flex flex-col items-center justify-center min-h-[200px]">
             <div className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin mb-3" style={{ borderColor: colors.accent, borderTopColor: 'transparent' }} />
             <p className={`${colors.text} text-sm font-medium mb-2`}>Generating visualization...</p>
-            <p className="text-xs text-slate-500 italic text-center max-w-sm">&quot;{imagePrompt}&quot;</p>
           </div>
         </SpotlightCard>
       );
@@ -549,10 +539,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
       return (
         <SpotlightCard color={colors.rgb}>
           <div className="relative rounded-xl overflow-hidden bg-black/60 backdrop-blur-sm border border-white/10">
-            <img src={imageUrl} alt={`Step ${stepIndex + 1}`} className="w-full h-auto object-cover" loading="lazy" />
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent p-3">
-              <p className="text-xs text-slate-400 italic">{imagePrompt}</p>
-            </div>
+            <img src={imageUrl} alt={step.title} className="w-full h-auto object-cover" loading="lazy" />
           </div>
         </SpotlightCard>
       );
@@ -561,9 +548,8 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
     return (
       <SpotlightCard color={colors.rgb}>
         <div className="rounded-xl overflow-hidden bg-black/20 backdrop-blur-sm border border-dashed border-white/20 p-6 flex flex-col items-center justify-center min-h-[180px]">
-          <p className="text-slate-400 text-sm text-center mb-3 italic max-w-sm">{imagePrompt}</p>
           {!hasError && (
-            <LuminaButton onClick={() => handleGenerateImage(stepIndex, imagePrompt)} className={`${colors.text} text-xs`}>
+            <LuminaButton onClick={() => handleGenerateImage(stepIndex, step)} className={`${colors.text} text-xs`}>
               Generate Visual
             </LuminaButton>
           )}
@@ -600,7 +586,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
 
           <div className="flex-1 space-y-3 pb-8">
             <h3 className="text-slate-100 text-base font-semibold">{step.title}</h3>
-            <div className="max-w-lg">{renderStepImage(index, step.imagePrompt)}</div>
+            <div className="max-w-lg">{renderStepImage(index, step)}</div>
             <p className="text-slate-300 text-sm leading-relaxed">{step.description}</p>
 
             {step.keyTerm && (

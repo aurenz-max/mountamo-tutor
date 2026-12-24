@@ -1,3 +1,4 @@
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -32,7 +33,7 @@ const organismCardSchema: Schema = {
         },
         imagePrompt: {
           type: Type.STRING,
-          description: "Concise description for image generation or stock lookup"
+          description: SHOW_RULE
         },
         kingdom: {
           type: Type.STRING,

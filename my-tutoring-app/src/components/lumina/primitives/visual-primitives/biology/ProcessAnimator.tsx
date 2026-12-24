@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { drawPicture } from '../../../service/lessonApi';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -179,24 +180,9 @@ const ProcessAnimator: React.FC<ProcessAnimatorProps> = ({ data, className = '' 
     setImageErrors(prev => ({ ...prev, [stage.id]: false }));
 
     try {
-      const response = await fetch('/api/lumina', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'generateSpeciesImage',
-          params: {
-            imagePrompt: `${data.processName} - ${stage.title}: ${stage.visualDescription}`,
-          }
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error('Image generation request failed');
-      }
-
-      const result = await response.json();
-      if (result.imageUrl) {
-        setStageImages(prev => ({ ...prev, [stage.id]: result.imageUrl }));
+      const url = await drawPicture({ show: `${data.processName}, ${stage.title}: ${stage.visualDescription}`, view: 'inside' });
+      if (url) {
+        setStageImages(prev => ({ ...prev, [stage.id]: url }));
       } else {
         setImageErrors(prev => ({ ...prev, [stage.id]: true }));
       }

@@ -1,3 +1,5 @@
+import { drawPicture } from '../pictures/drawPicture';
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -29,7 +31,7 @@ const speciesProfileSchema: Schema = {
     },
     imagePrompt: {
       type: Type.STRING,
-      description: "Detailed prompt for AI image generation showing the species in its natural habitat"
+      description: `The species in the place it lives. ${SHOW_RULE}`
     },
     physicalStats: {
       type: Type.OBJECT,
@@ -151,48 +153,6 @@ const speciesProfileSchema: Schema = {
     }
   },
   required: ["commonName", "scientificName", "imagePrompt", "diet", "category"]
-};
-
-/**
- * Generate a species image using the model's image generation
- *
- * @param imagePrompt - The detailed prompt for generating the species image
- * @returns Base64 data URL of the generated image, or null if generation fails
- */
-export const generateSpeciesImage = async (imagePrompt: string): Promise<string | null> => {
-  try {
-    const response = await ai.models.generateContent({
-      model: 'image',
-      contents: [{
-        role: 'user',
-        parts: [{
-          text: `Generate a scientifically accurate educational illustration: ${imagePrompt}.
-Style: Photorealistic or high-quality scientific illustration, suitable for students.
-Show the organism in its natural habitat with clear details. No text in the image.`
-        }]
-      }],
-      config: {
-        responseModalities: ['IMAGE', 'TEXT'],
-        imageConfig: {
-          aspectRatio: '16:9',
-        },
-      }
-    });
-
-    // Extract image from response
-    if (response.candidates?.[0]?.content?.parts) {
-      for (const part of response.candidates[0].content.parts) {
-        if (part.inlineData?.mimeType?.startsWith('image/')) {
-          const base64Data = part.inlineData.data;
-          return `data:${part.inlineData.mimeType};base64,${base64Data}`;
-        }
-      }
-    }
-    return null;
-  } catch (error) {
-    console.error('Error generating species image:', error);
-    return null;
-  }
 };
 
 /**
@@ -459,7 +419,7 @@ export const generateSpeciesProfileWithImage = async (
   let imageUrl: string | null = null;
   if (profileData.imagePrompt) {
     try {
-      imageUrl = await generateSpeciesImage(profileData.imagePrompt);
+      imageUrl = await drawPicture({ show: profileData.imagePrompt });
     } catch (error) {
       console.error("Failed to generate species image:", error);
       // Continue without image - the component will handle the null case

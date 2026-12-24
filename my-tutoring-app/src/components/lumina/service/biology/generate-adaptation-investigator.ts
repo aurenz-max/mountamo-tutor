@@ -1,3 +1,4 @@
+import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -42,7 +43,7 @@ const adaptationInvestigatorSchema: Schema = {
         },
         imagePrompt: {
           type: Type.STRING,
-          description: "Detailed image prompt showing the organism with its adaptation highlighted (for AI image generation)"
+          description: `The organism in its habitat with the adaptation easy to see. ${SHOW_RULE}`
         }
       },
       required: ["trait", "type", "description", "imagePrompt"]
@@ -217,7 +218,7 @@ REQUIRED INFORMATION:
    - trait: Name of the specific adaptation
    - type: "structural" (body part/structure), "behavioral" (actions/behaviors), or "physiological" (internal body processes)
    - description: Grade-appropriate description of the trait
-   - imagePrompt: Detailed prompt for generating an image showing the organism with this adaptation highlighted
+   - imagePrompt: The organism in its habitat with this adaptation easy to see. ${SHOW_RULE}
 
 3. **Environment**:
    - habitat: Name of the habitat
@@ -248,7 +249,7 @@ EXAMPLE - Arctic Fox (Grade 5-6):
     "trait": "Seasonal Color-Changing Fur",
     "type": "structural",
     "description": "The Arctic fox grows thick white fur in winter that turns brown or gray in summer. This seasonal change helps it blend into its surroundings year-round, whether the landscape is covered in snow or rocky tundra.",
-    "imagePrompt": "A white Arctic fox in a snowy winter landscape, with its thick white fur blending into the snow background, highlighted adaptation showing the dense fur coat"
+    "imagePrompt": "A white Arctic fox in a snowy winter landscape, with its thick white fur blending into the snow, its dense fur coat easy to see"
   },
   "environment": {
     "habitat": "Arctic Tundra",

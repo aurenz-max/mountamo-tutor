@@ -13,15 +13,16 @@
  * "needs the tutor" card (the legacy read-aloud channel was retired 2026-10-26).
  *
  * The picture sets the scene only. Image models get counts, orders and aligned rows wrong, so the
- * prompt forbids them (`hookPicturePrompt`), and the screen never waits on it.
+ * prompt forbids them (`hookPicture`), and the screen never waits on it.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ChevronRight, Lightbulb, Play, Sparkles, Target } from 'lucide-react';
 import type { IntroBriefingData, IntroData } from '../types';
 import { SoundManager } from '../utils/SoundManager';
 import { resolveHookVisual } from '../utils/hookVisual';
-import { generateConceptImage } from '../service/lessonApi';
-import { hookPicturePrompt } from '../service/curator-brief/briefOpening';
+import { drawPicture } from '../service/lessonApi';
+import { hookPicture } from '../service/curator-brief/briefOpening';
+import type { PictureRequest } from '../service/pictures/look';
 import { PipDock, PipWorkspace, useRunnerPip } from '../pip/WorkspacePip';
 import { withWorkspaceOnly } from '../components/live-activity/runtime/withTeachingWorkspace';
 import { useTeachingSurface } from '../components/live-activity/runtime/useTeachingSurface';
@@ -74,13 +75,14 @@ const CAPTION_ROWS = [
 ] as const;
 
 const pictures = new Map<string, Promise<string | null>>();
-const drawPicture = (prompt: string): Promise<string | null> => {
-  let drawn = pictures.get(prompt);
+const hookImage = (request: PictureRequest): Promise<string | null> => {
+  const key = request.show;
+  let drawn = pictures.get(key);
   if (!drawn) {
-    drawn = generateConceptImage(prompt, '16:9').then(url => url || null);
+    drawn = drawPicture(request).then(url => url || null);
     // A failed draw may be retried by the next mount.
-    drawn.then(url => { if (!url) pictures.delete(prompt); }, () => pictures.delete(prompt));
-    pictures.set(prompt, drawn);
+    drawn.then(url => { if (!url) pictures.delete(key); }, () => pictures.delete(key));
+    pictures.set(key, drawn);
   }
   return drawn;
 };
@@ -121,17 +123,17 @@ const CuratorBriefSurface: React.FC<CuratorBriefProps> = ({ data, className = ''
   // The picture draws itself in the background; the screen never waits on it. Keyed on the prompt
   // text, not the brief object: a parent re-render hands a new `data` object, and keying on it
   // redrew a different picture each time. The cache keeps one picture per prompt across remounts.
-  const picturePrompt = hookPicturePrompt(brief);
+  const hookRequest = useMemo(() => hookPicture(brief), [brief]);
   useEffect(() => {
-    if (!picturePrompt) return;
+    if (!hookRequest) return;
     let alive = true;
     setDrawing(true);
-    drawPicture(picturePrompt)
+    hookImage(hookRequest)
       .then(url => { if (alive && url) setImage(url); })
       .catch(() => {})
       .finally(() => { if (alive) setDrawing(false); });
     return () => { alive = false; };
-  }, [picturePrompt]);
+  }, [hookRequest]);
 
   const ringed = (id: string) => marked.includes(id)
     ? { 'data-tutor-ring': id, className: 'ring-2 ring-amber-300/70 ring-offset-2 ring-offset-slate-950' } : { className: '' };

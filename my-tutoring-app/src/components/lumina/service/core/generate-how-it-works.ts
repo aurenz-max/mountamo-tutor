@@ -10,6 +10,7 @@
  * cards, whether the wrong choices sit next to the right one, whether both wrong choices come later).
  */
 
+import { asPictureView, PICTURE_VIEWS, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -72,13 +73,14 @@ const stepSchema: Schema = {
     title: { type: Type.STRING, description: "Short title for this step (2-5 words)" },
     description: { type: Type.STRING, description: "2-3 sentence description of what happens in this step" },
     whatsHappening: { type: Type.STRING, description: "Optional deeper mechanism note — 1-2 SHORT sentences, under 40 words total. Omit when the description already covers it." },
-    imagePrompt: { type: Type.STRING, description: "Photorealistic image prompt — describe a real-world scene as a photographer would see it, with natural lighting, real materials, and a clear camera angle. No glowing effects, no cross-sections, no diagram overlays." },
+    imagePrompt: { type: Type.STRING, description: SHOW_RULE },
+    pictureView: { type: Type.STRING, enum: [...PICTURE_VIEWS], description: VIEW_RULE },
     keyTermTerm: { type: Type.STRING, description: "Optional key vocabulary term introduced in this step" },
     keyTermDefinition: { type: Type.STRING, description: "Definition of the key term (required if keyTermTerm provided)" },
     funFact: { type: Type.STRING, description: "A surprising, fun fact related to this step — include a number or comparison" },
     purpose: { type: Type.STRING, description: "ONE plain sentence (10-18 words) saying what this step does for the whole process, in everyday words a teacher would use, claiming nothing the description does not say. The app blanks this step's title words out of it." },
   },
-  required: ["stepNumber", "title", "description", "imagePrompt", "purpose"],
+  required: ["stepNumber", "title", "description", "imagePrompt", "pictureView", "purpose"],
 };
 
 const summarySchema: Schema = {
@@ -237,6 +239,7 @@ function validateHowItWorksData(raw: any): HowItWorksData {
         title: clampStr(s.title || `Step ${i + 1}`, 80),
         description: clampStr(s.description || '', 400),
         imagePrompt: clampStr(s.imagePrompt || `Step ${i + 1} of ${title}`, 600),
+        pictureView: asPictureView(s.pictureView),
       };
       if (s.whatsHappening) step.whatsHappening = clampStr(s.whatsHappening, 300);
       if (s.keyTermTerm && s.keyTermDefinition) {
@@ -453,7 +456,8 @@ After reading, the student answers questions the app builds from your steps: whi
 - description: 2-3 sentences explaining what happens — vivid, concrete language. Describe the action in other words than the title's (a reader should recognise the step from the description without its title)
 - purpose: ONE plain sentence (10-18 words) saying what this step does for the whole process (e.g. for "Pushing the Pedals": "It starts the turning motion that the rest of the bicycle passes along to the wheel."). The app blanks the step's title words out of it, so it must still make sense without them; name the parts plainly anyway. Use the everyday words a teacher would use: a toilet's bowl is "the bowl", not "the porcelain basin"; blood is "blood", not "the fluid". Claim nothing the step's description does not say, and no science the description does not explain.
 - whatsHappening: OPTIONAL deeper mechanism note — include only when there is a real mechanism to add, in 1-2 SHORT sentences (under 40 words). Never pad; omit it when the description already says it
-- imagePrompt: Photorealistic image prompt describing a REAL-WORLD scene as a photographer would capture it. Describe the actual objects, materials, textures, natural lighting, and camera angle. NO glowing effects, NO cross-sections, NO cutaways, NO diagram overlays, NO magical/sci-fi styling. Think documentary photography, not textbook illustration. (e.g. "Close-up of a diesel engine compartment on a yellow Caterpillar excavator, showing the engine block, hydraulic hoses, and oil filter, photographed in natural daylight at a construction site")
+- imagePrompt: What this step looks like. ${SHOW_RULE} (e.g. "A yellow excavator from the side with its engine cover open, showing the engine block, the pump and the hydraulic hoses"). Every step shows the SAME object, described the same way.
+- pictureView: ${VIEW_RULE}
 - keyTermTerm + keyTermDefinition: Important vocabulary — aim for at least 2-3 key terms across all steps
 - funFact: A SURPRISING, specific fact with a number or comparison — aim for at least 3 across all steps
 
@@ -485,7 +489,7 @@ What related processes might interest a student next: "Water Treatment", "Evapor
 ## Critical Rules:
 1. Steps MUST be in correct chronological/logical order
 2. All content must be scientifically/factually accurate
-3. EVERY step should have a vivid, detailed imagePrompt — PHOTOREALISTIC style only. Describe real objects in real settings with natural light. Never use glowing, translucent, cutaway, cross-section, or fantasy/sci-fi styling.
+3. EVERY step has an imagePrompt that shows the thing the step is about.
 4. Include funFacts and keyTerms generously — these create the "magazine" feel
 
 Now generate the How It Works content.`;
