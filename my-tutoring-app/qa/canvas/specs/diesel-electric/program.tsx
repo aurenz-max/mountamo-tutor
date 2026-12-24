@@ -569,7 +569,7 @@ function Display({ params, lumina }) {
           {Array.from({ length: gen ? 4 : 8 }, (_, j) => <rect key={j} x={-1.5} y={-h * 0.36} width="3" height={h * 0.12} fill="#e4e4e7" transform={`rotate(${j * (gen ? 90 : 45)})`} />)}
           <circle r={h * 0.1} fill="#e4e4e7" />
         </g>
-        {gen && <text x={w * 0.4} y={h * 0.95 + 8} textAnchor="middle" fontSize="10" fill="#93c5fd" fontWeight="800">⚡</text>}
+        {gen && <path transform={`translate(${w * 0.4} ${h * 0.95 + 4})`} d="M 2 -7 L -4 1 H 0 L -2 7 L 4 -2 H 0.5 Z" fill="#ffd84d" stroke="#fff3b0" strokeWidth="0.8" strokeLinejoin="round" />}
       </g>;
     }
     if (part === 'gearbox') return <g>

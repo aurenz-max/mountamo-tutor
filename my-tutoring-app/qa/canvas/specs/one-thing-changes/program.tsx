@@ -10,6 +10,20 @@
 // already the "winning" choice: the miss builds that set-up), change only the thing being tested, and fix the other
 // parts but leave the thing tested the same (or, when it already differs, change it back too).
 function Display({ params, lumina }) {
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  const tyre = (cx, cy, r, key) => (
+    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
+      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
+      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
+      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+      <circle r={r * 0.42} fill="#475569" />
+      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
+      <circle r={r * 0.15} fill="#e2e8f0" />
+    </g>
+  );
+
   const WORLDS = {
     ramp: {
       title: 'Ramp Test',
@@ -25,10 +39,10 @@ function Display({ params, lumina }) {
         { id: 'ice', label: 'ice', fill: '#bae6fd', mark: '#ffffff', w: 2, dash: '' },
       ],
       items: [
-        { id: 'redcar', label: 'red car', emoji: '🚗' },
-        { id: 'jeep', label: 'jeep', emoji: '🚙' },
-        { id: 'truck', label: 'truck', emoji: '🚚' },
-        { id: 'racecar', label: 'race car', emoji: '🏎️' },
+        { id: 'redcar', label: 'red car' },
+        { id: 'jeep', label: 'jeep' },
+        { id: 'truck', label: 'truck' },
+        { id: 'racecar', label: 'race car' },
       ],
       spots: ['top', 'middle', 'low'],
       best: { mat: 'ice', level: 6, item: 'racecar', spot: 'top' },
@@ -165,12 +179,22 @@ function Display({ params, lumina }) {
 
   const matOf = id => W.mats.find(m => m.id === id);
   const itemOf = id => W.items.find(m => m.id === id);
-  const emoji = (ch, x, y, size, flip) => (
-    <text x={0} y={0} fontSize={size} textAnchor="middle" dominantBaseline="central" transform={`translate(${x}, ${y})${flip ? ' scale(-1, 1)' : ''}`} pointerEvents="none">{ch}</text>
+  const emoji = (ch, x, y, size) => (
+    <g transform={`translate(${x}, ${y})`} style={{ pointerEvents: 'none' }}><Drawn x={0} y={0} fontSize={size * 1.25} textAnchor="middle" dominantBaseline="central">{ch}</Drawn></g>
   );
+  // The four cars, drawn side on and facing right, wheels on y = 13, each with its own shape and colour.
+  const CARS = {
+    redcar: () => <g>{paint('#c01f2c', <path d="M -23 9 V 2 Q -23 -2 -18 -3 L -12 -4 L -6 -12 Q -5 -13 -3 -13 H 6 Q 8 -13 10 -11 L 15 -4 L 20 -2 Q 23 -1 23 3 V 9 Z" />, { width: 1.4 })}<path d="M -8 -4 L -4 -10.5 H 1 V -4 Z M 3.5 -4 V -10.5 H 6.5 L 11 -4 Z" fill="#17466b" stroke="#a5dcff" strokeWidth="0.9" /><path d="M 2.2 -3 V 8" stroke="#6b0f18" /><circle cx="21" cy="1.5" r="1.7" fill="#fff3b0" />{tyre(-13, 8.5, 5.6)}{tyre(13, 8.5, 5.6)}</g>,
+    jeep: () => <g>{paint('#2563b8', <path d="M -20 8 V -13 Q -20 -15 -18 -15 H 4 L 9 -4 H 20 Q 22 -4 22 -2 V 8 Z" />, { width: 1.4 })}<path d="M -16 -4 V -11.5 H -7 V -4 Z M -4.5 -4 V -11.5 H 2 L 5.4 -4 Z" fill="#17466b" stroke="#a5dcff" strokeWidth="0.9" /><path d="M -5.8 -3 V 7 M 9 -4 V 6" stroke="#0d2c5c" /><circle cx="-22" cy="-1" r="4.6" fill="#141b2b" stroke="#8ea3c7" /><circle cx="20" cy="0" r="1.7" fill="#fff3b0" />{tyre(-12, 7, 6.6)}{tyre(13, 7, 6.6)}</g>,
+    truck: () => <g>{paint('#c98a12', <rect x="-25" y="-18" width="31" height="24" rx="1.5" />, { width: 1.4 })}<path d="M -19 -15 V 3 M -12 -15 V 3 M -5 -15 V 3 M 2 -15 V 3" stroke="#6b4708" strokeWidth="1.2" />{paint('#cbd5e1', <path d="M 7 6 V -11 H 15 Q 17 -11 18 -9 L 21 -2 L 24 0 V 6 Z" />, { width: 1.4 })}<path d="M 10 -2 V -8 H 14.5 L 18 -2 Z" fill="#17466b" stroke="#a5dcff" strokeWidth="0.9" /><rect x="-25" y="6" width="49" height="3" fill="#33415c" />{tyre(-17, 8.5, 5)}{tyre(-6, 8.5, 5)}{tyre(16, 8.5, 5)}</g>,
+    racecar: () => <g>{paint('#1f9a6a', <path d="M -20 7 V 1 L -10 -2 L -5 -7 H 2 L 6 -1 L 25 4 V 7 Z" />, { width: 1.4 })}<path d="M -25 -9 H -14 V -6 H -25 Z M -20 -6 V 1" fill="#1f9a6a" stroke="#8ff0c4" strokeWidth="1.2" /><circle cx="-1" cy="-7" r="3.6" fill="#f1f5f9" stroke="#64748b" /><path d="M 0 -7.5 H 3" stroke="#17466b" strokeWidth="2" /><path d="M 20 9 H 27" stroke="#8ff0c4" strokeWidth="2" /><path d="M -8 2.5 H 14" stroke="#eafff5" strokeWidth="1.6" />{tyre(-13, 6.5, 6.8)}{tyre(15, 7.5, 5.6)}</g>,
+  };
+  const itemPic = (it, x, y, size) => (CARS[it.id]
+    ? <g transform={`translate(${x}, ${y}) scale(${size / 34})`} style={{ pointerEvents: 'none' }}>{CARS[it.id]()}</g>
+    : emoji(it.emoji, x, y, size));
   const swatch = (m, x, y, w, h) => (
     <g pointerEvents="none">
-      <rect x={x} y={y} width={w} height={h} rx="6" fill={m.fill} stroke="#0f172a" strokeWidth="1.5" />
+      <rect x={x} y={y} width={w} height={h} rx="6" fill={m.fill} stroke={Art.line(m.fill)} strokeWidth="1.5" /><rect x={x} y={y} width={w} height={h} rx="6" fill={Art.fill.shade} opacity="0.7" />
       {[0.3, 0.7].map((f, i) => (
         <line key={i} x1={x + 5} y1={y + h * f} x2={x + w - 5} y2={y + h * f} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} strokeLinecap="round" />
       ))}
@@ -188,14 +212,15 @@ function Display({ params, lumina }) {
       if (!filled && !mine) continue;
       blocks.push(
         <rect key={k} id={mine ? 'b-slot-' + k : undefined} x={x0 + 24} y={y} width="52" height={BH} rx="3"
-          fill={filled ? '#c2410c' : 'none'} stroke={filled ? '#7c2d12' : '#475569'} strokeWidth="2" strokeDasharray={filled ? '' : '6 5'} pointerEvents="none" />,
+          fill={filled ? '#8f3a22' : 'none'} stroke={filled ? '#e89b80' : '#475569'} strokeWidth="2" strokeDasharray={filled ? '' : '6 5'} pointerEvents="none" />,
+        filled ? <rect key={'sh' + k} x={x0 + 24} y={y} width="52" height={BH} rx="3" fill={Art.fill.shade} pointerEvents="none" /> : null,
       );
     }
     return (
       <g>
-        <line x1={x0 + 12} y1={G} x2={x0 + CW - 12} y2={G} stroke="#64748b" strokeWidth="3" />
+        <line x1={x0 + 12} y1={G} x2={x0 + CW - 12} y2={G} stroke="#8ea3c7" strokeWidth="3" />
         {blocks}
-        <line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke="#5b3410" strokeWidth="22" strokeLinecap="round" />
+        <line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke="#c98d5c" strokeWidth="24" strokeLinecap="round" /><line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke="#5b3410" strokeWidth="21" strokeLinecap="round" />
         <line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke={m.fill} strokeWidth="14" strokeLinecap="round" />
         <line x1={g.T.x + 4} y1={g.T.y} x2={g.E.x - 4} y2={g.E.y} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} strokeLinecap="round" />
         {W.spots.map((sp, i) => {
@@ -220,7 +245,7 @@ function Display({ params, lumina }) {
           {mine ? <circle r="28" fill="#000" fillOpacity="0" /> : null}
           <line x1="-24" y1="12" x2="-24" y2="-30" stroke="#e2e8f0" strokeWidth="2.5" pointerEvents="none" />
           <path d="M -24 -30 L -4 -24 L -24 -18 Z" fill="#22d3ee" pointerEvents="none" />
-          {emoji(it.emoji, 4, 0, 34, true)}
+          {itemPic(it, 4, 0, 34)}
         </g>
       </g>
     );
@@ -238,14 +263,14 @@ function Display({ params, lumina }) {
     }
     return (
       <g>
-        <rect x={x0 + 18} y="80" width="94" height="82" rx="4" fill="#7dd3fc" stroke="#e2e8f0" strokeWidth="3" />
+        <rect x={x0 + 18} y="80" width="94" height="82" rx="4" fill="#2a6f9e" stroke="#e2e8f0" strokeWidth="3" /><path d={`M ${x0 + 24} 150 L ${x0 + 52} 88 M ${x0 + 76} 156 L ${x0 + 104} 94`} stroke="#c7ebff" strokeOpacity="0.35" strokeWidth="5" strokeLinecap="round" />
         <line x1={x0 + 65} y1="80" x2={x0 + 65} y2="162" stroke="#e2e8f0" strokeWidth="3" />
         {emoji('☀️', x0 + 44, 104, 30)}
         <polygon points={`${x0 + 18},162 ${x0 + 112},162 ${x0 + 114},350 ${x0 + 18},350`} fill="#fde047" fillOpacity="0.3" pointerEvents="none" />
-        <rect x={x0 + 216} y="168" width="98" height="182" rx="4" fill="#020617" stroke="#475569" strokeWidth="2" />
+        <rect x={x0 + 216} y="168" width="98" height="182" rx="4" fill="#0a0f1c" stroke="#c98d5c" strokeWidth="3" />
         <text x={x0 + 265} y="192" textAnchor="middle" fontSize="14" fill="#94a3b8">cupboard</text>
-        <rect x={x0 + 134} y={JB - JU * 6 - 8} width="52" height={JU * 6 + 8} rx="6" fill="#0f172a" stroke="#94a3b8" strokeWidth="2" />
-        <rect x={x0 + 136} y={JB - JU * s.level} width="48" height={JU * s.level - 2} rx="3" fill="#38bdf8" fillOpacity="0.85" pointerEvents="none" />
+        <rect x={x0 + 134} y={JB - JU * 6 - 8} width="52" height={JU * 6 + 8} rx="6" fill="#10203c" stroke="#a5dcff" strokeWidth="2" />
+        <rect x={x0 + 136} y={JB - JU * s.level} width="48" height={JU * s.level - 2} rx="3" fill={Art.fill.water} pointerEvents="none" />
         {marks}
         <text x={x0 + 160} y={JB + 22} textAnchor="middle" fontSize="14" fill="#cbd5e1">water a day</text>
         {mine ? W.spots.map((sp, i) => (
@@ -260,12 +285,12 @@ function Display({ params, lumina }) {
         <g id={mine ? 'b-pot' : undefined} onPointerDown={mine ? e => grab({ kind: 'spot' }, e) : undefined}
           style={mine ? { cursor: 'grab', touchAction: 'none' } : undefined} transform={`translate(${pot.x}, ${pot.y})`}>
           {mine ? <rect x="-38" y="-62" width="76" height="84" fill="#000" fillOpacity="0" /> : null}
-          <polygon points="-28,-14 28,-14 21,22 -21,22" fill={m.fill} stroke="#3b82f6" strokeWidth="4" strokeLinejoin="round" pointerEvents="none" />
+          <polygon points="-28,-14 28,-14 21,22 -21,22" fill={m.fill} stroke="#4d7fc4" strokeWidth="4" strokeLinejoin="round" pointerEvents="none" /><polygon points="-28,-14 28,-14 21,22 -21,22" fill={Art.fill.shade} opacity="0.7" pointerEvents="none" />
           {[-5, 4, 13].map((y, k) => (
             <line key={'soil' + k} x1={-23 + k * 1.5} y1={y} x2={23 - k * 1.5} y2={y} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} pointerEvents="none" />
           ))}
-          <ellipse cx="0" cy="-14" rx="28" ry="7" fill={m.fill} stroke="#3b82f6" strokeWidth="3" pointerEvents="none" />
-          {emoji(it.emoji, 0, -38, 32)}
+          <ellipse cx="0" cy="-14" rx="28" ry="7" fill={m.fill} stroke="#9cc2f5" strokeWidth="3" pointerEvents="none" />
+          {itemPic(it, 0, -38, 32)}
         </g>
         {s.spot === 'dark' && !draggingSpot ? <rect x={x0 + 218} y="200" width="94" height="148" fill="#020617" fillOpacity="0.45" pointerEvents="none" /> : null}
       </g>
@@ -283,7 +308,7 @@ function Display({ params, lumina }) {
   const shelfCard = (kind, o, x) => (
     <g key={o.id} id={(kind === 'mat' ? 'mat-' : 'item-') + o.id} onPointerDown={e => grab({ kind, value: o.id }, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
       <rect x={x} y="424" width="74" height="104" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-      {kind === 'mat' ? swatch(o, x + 9, 438, 56, 44) : emoji(o.emoji, x + 37, 462, 36, world === 'ramp')}
+      {kind === 'mat' ? swatch(o, x + 9, 438, 56, 44) : itemPic(o, x + 37, 462, 38)}
       <text x={x + 37} y="512" textAnchor="middle" fontSize="14" fill="#e2e8f0" pointerEvents="none">{o.label}</text>
     </g>
   );
@@ -291,14 +316,15 @@ function Display({ params, lumina }) {
   const ghost = () => {
     if (!drag || (drag.kind !== 'mat' && drag.kind !== 'item')) return null;
     if (drag.kind === 'mat') return swatch(matOf(drag.value), drag.x - 28, drag.y - 22, 56, 44);
-    return <g pointerEvents="none">{emoji(itemOf(drag.value).emoji, drag.x, drag.y, 36, world === 'ramp')}</g>;
+    return <g pointerEvents="none">{itemPic(itemOf(drag.value), drag.x, drag.y, 38)}</g>;
   };
 
   return (
     <Panel title={W.title} caption={W.caption}>
       <svg ref={svgRef} viewBox="0 28 680 518" onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect y="28" width="680" height="518" fill="#0f172a" />
+        <Art.Defs />
+        <rect y="28" width="680" height="518" fill="#0b1224" />
         {side(XA, A, 0)}
         {side(XB, B, 1)}
         <rect x="10" y="388" width="660" height="152" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

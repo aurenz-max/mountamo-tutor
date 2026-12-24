@@ -1,4 +1,8 @@
 function Display({ params, lumina }) {
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+
   const shapeList = params?.shapes ?? [{ shape: 'sphere' }, { shape: 'cube' }];
   const canTurn = params?.canTurn ?? false;
   const tests = params?.tests ?? ['ramp'];
@@ -351,11 +355,13 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Shape Test" caption={caption}>
       <svg ref={svgRef} id="world" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x={10} y={SHELF_Y} width={Math.max(200, shapeList.length * 84 + 10)} height={8} rx={3} fill="#64748b" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0d1730" />
+        {Array.from({ length: 8 }, (_, r) => <path key={r} d={`M 0 ${FLOOR - 22 - r * 40} H ${W}`} stroke="#5b7bb0" strokeOpacity="0.1" strokeWidth="1.6" />)}<rect y={FLOOR} width={W} height={H - FLOOR} fill="#121b30" />
+        <rect x={10} y={SHELF_Y} width={Math.max(200, shapeList.length * 84 + 10)} height={8} rx={3} fill="#8a4d1a" stroke="#f0b574" strokeWidth={1.4} />
         {hasRamp ? (
           <g>
-            <polygon points={`${RAMP_A.x},${RAMP_A.y} ${RAMP_B.x},${RAMP_B.y} ${RAMP_A.x},${RAMP_B.y}`} fill="#334155" stroke="#94a3b8" strokeWidth={2} />
+            <polygon points={`${RAMP_A.x},${RAMP_A.y} ${RAMP_B.x},${RAMP_B.y} ${RAMP_A.x},${RAMP_B.y}`} fill="#6f3d14" stroke="#f0b574" strokeWidth={2} strokeLinejoin="round" /><polygon points={`${RAMP_A.x},${RAMP_A.y} ${RAMP_B.x},${RAMP_B.y} ${RAMP_A.x},${RAMP_B.y}`} fill={Art.fill.shade} />{[0.35, 0.6, 0.82].map(f => <path key={f} d={`M ${RAMP_A.x + 4} ${RAMP_A.y + (RAMP_B.y - RAMP_A.y) * f} H ${RAMP_A.x + (RAMP_B.x - RAMP_A.x) * f - 8}`} stroke="#3b1f08" strokeWidth={1.6} />)}
             <circle cx={rampPoint(S_START).x + 11} cy={rampPoint(S_START).y - 30} r={32} fill="none" stroke="#64748b" strokeWidth={2} strokeDasharray="5 5" />
             <rect id="ramp-top" x={40} y={122} width={110} height={70} fill="transparent" pointerEvents="none" />
           </g>
@@ -363,11 +369,11 @@ function Display({ params, lumina }) {
         <line x1={10} y1={FLOOR} x2={W - 10} y2={FLOOR} stroke="#94a3b8" strokeWidth={2} />
         {hasStack ? (
           <g>
-            <rect x={TABLE_X - 62} y={TABLE_TOP} width={124} height={10} rx={2} fill="#a8a29e" />
-            <rect x={TABLE_X - 54} y={TABLE_TOP + 10} width={8} height={FLOOR - TABLE_TOP - 10} fill="#78716c" />
-            <rect x={TABLE_X + 46} y={TABLE_TOP + 10} width={8} height={FLOOR - TABLE_TOP - 10} fill="#78716c" />
+            <rect x={TABLE_X - 62} y={TABLE_TOP} width={124} height={10} rx={2} fill="#8a4d1a" stroke="#f0b574" strokeWidth={1.4} /><path d={`M ${TABLE_X - 50} ${TABLE_TOP + 5} H ${TABLE_X + 20}`} stroke="#4e270b" strokeWidth={1.6} />
+            <rect x={TABLE_X - 54} y={TABLE_TOP + 10} width={8} height={FLOOR - TABLE_TOP - 10} fill="#6f3d14" stroke="#c98d5c" strokeWidth={1.2} />
+            <rect x={TABLE_X + 46} y={TABLE_TOP + 10} width={8} height={FLOOR - TABLE_TOP - 10} fill="#6f3d14" stroke="#c98d5c" strokeWidth={1.2} />
             <rect id="table-top" x={TABLE_X - 60} y={150} width={120} height={84} fill="transparent" pointerEvents="none" />
-            <rect x={BLOCK_HOME.x - 40} y={BLOCK_HOME.y} width={80} height={8} rx={3} fill="#64748b" />
+            <rect x={BLOCK_HOME.x - 40} y={BLOCK_HOME.y} width={80} height={8} rx={3} fill="#8a4d1a" stroke="#f0b574" strokeWidth={1.4} />
           </g>
         ) : null}
 
@@ -391,7 +397,7 @@ function Display({ params, lumina }) {
         {hasStack ? (
           <g id="block" transform={`translate(${bp.x} ${bp.y}) rotate(${bp.angle})`} style={{ cursor: 'grab' }} onPointerDown={(e) => grab(e, 'block', { x: bp.x, y: bp.y })}>
             <rect x={-32} y={-38} width={64} height={44} fill="transparent" />
-            <rect x={-24} y={-20} width={48} height={20} rx={2} fill="#ef4444" stroke="#7f1d1d" strokeWidth={2} />
+            {paint('#b3262e', <rect x={-24} y={-20} width={48} height={20} rx={2} />)}<path d="M -21 -17 H 21" stroke="#fff" strokeOpacity={0.4} strokeWidth={1.6} pointerEvents="none" />
           </g>
         ) : null}
 
