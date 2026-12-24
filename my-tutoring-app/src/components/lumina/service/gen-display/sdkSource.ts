@@ -826,17 +826,19 @@ function lxWantPic(e) {
 }
 const lxOneEmoji = (c) => { const s = typeof c === 'string' ? c.trim().replace(/\uFE0F/g, '') : ''; return s && /\p{Extended_Pictographic}/u.test(s) && !/[\p{L}\p{N}\s]/u.test(s) ? s : ''; };
 function Drawn(props) {
-  const { children, fontSize, textAnchor, dominantBaseline, x, y, ...rest } = props;
-  const e = lxOneEmoji(children), again = React.useState(0)[1];
+  // thing names a library drawing that no emoji shows (a dump truck). It is no emoji's twin, so a missing emoji does not hide it.
+  // lift: a pale rim close round it, for a dark or thin thing on a deep ground (the same as LuminaDrawnSvg's).
+  const { children, thing, lift, fontSize, textAnchor, dominantBaseline, x, y, ...rest } = props;
+  const e = thing ? ':' + thing : lxOneEmoji(children), again = React.useState(0)[1];
   React.useLayoutEffect(() => { const f = () => again((n) => n + 1); lxPics.on.add(f); return () => { lxPics.on.delete(f); }; }, []);
   React.useLayoutEffect(() => { if (e) lxWantPic(e); }, [e]);
-  const pic = e && !lxPics.plain ? lxPics.have[e] : null;
-  if (!pic) return <text {...props} opacity={e && !lxPics.plain ? 0 : props.opacity}>{children}</text>;
+  const pic = e && (thing || !lxPics.plain) ? lxPics.have[e] : null;
+  if (!pic) return <text {...rest} x={x} y={y} fontSize={fontSize} textAnchor={textAnchor} dominantBaseline={dominantBaseline} opacity={e && !lxPics.plain ? 0 : props.opacity}>{children}</text>;
   const F = parseFloat(fontSize) || 16, w = pic.w * F, h = pic.h * F, X = parseFloat(x) || 0, Y = parseFloat(y) || 0;
   const mid = dominantBaseline === 'middle' || dominantBaseline === 'central' ? Y : Y - 0.35 * F;
   // A thing stands where the emoji's foot was, so a low wide one does not float above its ground.
   const top = mid + Math.min(0.55 * F - h / 2, 0.15 * F) - h / 2;
-  return <image {...rest} href={pic.src} data-thing={pic.id} x={X - (textAnchor === 'middle' ? w / 2 : textAnchor === 'end' ? w : 0)} y={top} width={w} height={h} preserveAspectRatio="none" />;
+  return <image {...rest} style={lift ? { filter: 'brightness(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,0.5))', ...rest.style } : rest.style} href={pic.src} data-thing={pic.id} x={X - (textAnchor === 'middle' ? w / 2 : textAnchor === 'end' ? w : 0)} y={top} width={w} height={h} preserveAspectRatio="none" />;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1197,5 +1199,5 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - Spin({ id, thing, yaw, pitch, low, high, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath'|{ yaw, pitch }, onTurn: ({ side, yaw, pitch, held }) => void, riders: { slot: thing }, marks: [slot], onTap: (slot | 'thing' | null) => void, onRest: ([slots in view]) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; low and high limit how far down and up the child can look (-28 and 78); idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur, frog, rabbit, penguin; no others exist. The excavator also has places where a small animal (frog, rabbit, penguin) stands as a rider, hidden or in view as it turns: slot is one of top (on the cab), near (the cab side), far and far-end (the other side), back, front (under the arm). A rider in view is #<id>-<slot> once it rests; marks puts a white disc under one, to show the child's own pick.
 - Live3D({ thing, w, h, options, onReady: (handle) => void, onFail: (error) => void, children }): live 3D that moves and answers the child's hand. handle's methods are the thing's own. Children lie over the picture at the same size and let the finger through, so give an element the child acts on style pointerEvents: 'auto'. The next problem gets the same handle, so onReady must set everything. Without onFail a device that cannot draw it shows an error. Each thing is made for one canvas (public/live-canvas); do not use it in a new one.
 - useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.
-- Drawn: an svg <text> for one emoji, with the same props (x, y, textAnchor, fontSize): <Drawn x={90} y={120} fontSize={48} textAnchor="middle">🍎</Drawn>. It shows Lumina's own drawing of the thing when every emoji on the canvas has one, and the emoji when not. Never put two emoji for the same animal on one canvas (its face and its body): they share a drawing.`
+- Drawn: an svg <text> for one emoji, with the same props (x, y, textAnchor, fontSize): <Drawn x={90} y={120} fontSize={48} textAnchor="middle">🍎</Drawn>. It shows Lumina's own drawing of the thing when every emoji on the canvas has one, and the emoji when not. Never put two emoji for the same animal on one canvas (its face and its body): they share a drawing. For a thing with no emoji of its own, name the drawing: <Drawn thing="dump-truck" x={90} y={120} fontSize={90} textAnchor="middle" /> (also excavator, bulldozer, wheel-loader, cement-mixer, crane-truck, trash-truck, freight-train, wagon, ball, block, cube, cylinder, cone, bowl, jug, jam, bun, lamp, pan, pillow, rug, mat, mop, top, trout). Vehicles face left. lift gives a drawing a pale rim: use it for things that are counted, and for dark or thin ones (a bear, a fly).`
   + '\n' + ART_REFERENCE;

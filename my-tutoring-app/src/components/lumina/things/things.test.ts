@@ -26,6 +26,14 @@ describe('the drawn things', () => {
     expect(drawnThing('⚽')?.id).toBe('soccer-ball');
   });
 
+  it('are found by name, for a thing no emoji shows', () => {
+    expect(drawnThing(':dump-truck')?.id).toBe('dump-truck');
+    expect(drawnThing(':coin')?.id).toBe('coin');
+    expect(drawnThing(':nothing')).toBeNull();
+    expect(drawnThing(':constructor')).toBeNull();
+    expect(drawnIssues([':dump-truck', '🍎'])).toEqual([]);
+  });
+
   it('never stand for one when they show several, or for another thing', () => {
     for (const e of ['🍊', '🪙', '🎲', '💡', '🧹', '☁️']) expect(drawnThing(e), e).toBeNull();
   });
