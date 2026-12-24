@@ -12,7 +12,8 @@
     "Built on the mailbox program shared with All-Letter Post and Vowel Sort, drawn as jars with the capital on the lid; small letters are printed parcels (params.words) and a basket takes a letter that has no jar on that problem.",
     "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order.",
     "Eval heal 12-21 (PK probes): the preschool form (params.pk): drag a parcel onto a box, a tap says its name, parcels 72px, no title or caption, a posted parcel stays put (Start over undoes), as in Letter Board.",
-    "Eval heal 12-21 round 2: in the preschool form a tap on a letter also picks it, so tap then jar posts it."
+    "Eval heal 12-21 round 2: in the preschool form a tap on a letter also picks it, so tap then jar posts it.",
+    "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

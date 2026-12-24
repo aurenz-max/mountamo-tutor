@@ -17,7 +17,7 @@ function Display({ params, lumina }) {
 
   const W = 680, CX = 340;
   const R = s => (s === 'big' ? 44 : 27);          // touch radius: 88px and 54px targets
-  const FS = s => (s === 'big' ? 62 : 36);          // emoji size
+  const FS = s => (s === 'big' ? 66 : 40);          // picture size
   const TOP_Y = R(top.size) + 30;
   const BOT_Y = TOP_Y + 92 + R(top.size) + R(bot.size);
   const H = BOT_Y + R(bot.size) + 44;
@@ -86,7 +86,7 @@ function Display({ params, lumina }) {
         style={{ cursor: 'grab', touchAction: 'none' }}
         onPointerDown={e => grab(side, i, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
         <circle r={r} fill={tied ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-        <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize={FS(g.size)}>{g.pic}</text>
+        <Drawn lift y="0" textAnchor="middle" dominantBaseline="middle" fontSize={FS(g.size)}>{g.pic}</Drawn>
       </g>
     );
   };
