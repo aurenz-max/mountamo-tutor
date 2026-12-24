@@ -22,7 +22,8 @@
     "11-29 judge: problem 4 dock is under: true, so Crab counts only in the water below the deck; Crab on the deck no longer passes under the dock.",
     "11-29 judge: a character dropped on the buoy is drawn sitting on top of it.",
     "11-29 judge r2: the under-the-dock zone reaches 84 below the deck (was 52), so a crab dropped just below the pilings counts as under; the deck itself stays outside.",
-    "11-29 blind r3: the buoy takes a drop up to 40 above its top, so a character set on top of the buoy counts as on it (a drop at the top tip was refused)."
+    "11-29 blind r3: the buoy takes a drop up to 40 above its top, so a character set on top of the buoy counts as on it (a drop at the top tip was refused).",
+    "2026-12-24: redrawn in Lumina's look: a night lawn with a real stream, pond, log, burrow and barn, or a harbour with a wooden dock, a sail boat, a buoy and a lit lighthouse, and the animals from the library. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {
