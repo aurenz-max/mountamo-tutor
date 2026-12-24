@@ -14,3 +14,16 @@ export function build() {
   m.part('knot', () => cushion(m, { x: [-0.24, 0.24], y: [-0.27, 0.27], z: [-0.1, 0.3], sq: 3.2, edge: 3, mat: { color: '#cc1a28', gloss: 0.4 }, over: ['tail', 'behind', 'loop'], shape: ([x, y, z]) => [x * (1 + 0.25 * (y / 0.27) ** 2), y, z + 0.012 * Math.sin(x * 40)] }));
   return m;
 }
+
+export const views = {
+  topics: ['hair bow', 'hair bows', 'tie a bow', 'tying a bow', 'ribbon bow'],
+  whole: { says: 'A bow is a ribbon tied in loops.' },
+  parts: {
+    says: 'Pull a tail and the loop slips out. Then the bow comes undone.',
+    shows: [
+      { name: 'Loops', hue: 'pink', of: ['loops'], tells: 'They are folds of ribbon.', at: [-0.94, 0.03, -0.09] },
+      { name: 'Knot', hue: 'purple', of: ['knot'], tells: 'It holds the loops together.', at: [0, -0.03, 0.11] },
+      { name: 'Tails', hue: 'cyan', of: ['tails'], tells: 'They are the two loose ends.', at: [0.7, -1.04, 0.06] },
+    ],
+  },
+};

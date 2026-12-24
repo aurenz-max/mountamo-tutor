@@ -77,8 +77,8 @@ function Display({ params, lumina }) {
         <g transform={`translate(${HOME + 44} 230)`}><Art.Shadow x={0} y={0} w={100} /><path d="M -40 0 V -76 L 0 -110 L 40 -76 V 0 Z" fill="#fde68a" stroke="#ffe26e" strokeWidth="4" /><path d="M -40 0 V -76 L 0 -110 L 40 -76 V 0 Z" fill={Art.fill.shade} /><path d="M -44 -72 L 0 -114 L 44 -72" fill="none" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /><rect x="-12" y="-40" width="24" height="40" fill="#92400e" /><rect x="-12" y="-40" width="24" height="40" fill={Art.fill.wood} opacity="0.6" /></g>
         {light !== 'none' && <g transform={`translate(${LINE - 30} 110)`}><rect x="-4" y="40" width="8" height="80" fill="#334155" /><rect x="-4" y="40" width="8" height="80" fill={Art.fill.cylinder} /><rect x="-24" y="-48" width="48" height="104" rx="10" fill="#1e293b" /><rect x="-24" y="-48" width="48" height="104" rx="10" fill={Art.fill.metal} opacity="0.35" />
           {lamp('#ef4444', -28, light === 'red')}{lamp('#f59e0b', 3, light === 'amber')}{lamp('#22c55e', 34, light === 'green')}</g>}
-        {ducks && duckPhase !== 'over' && [0, 1, 2].map(k => <text key={k} x={duckPhase === 'crossing' ? duckX(k) : CROSS_A + 30 + k * 26} y={duckPhase === 'crossing' ? 300 - k * 22 : 208} fontSize="34" textAnchor="middle" style={{ transition: 'x 1s, y 1s' }}>🦆</text>)}
-        {ducks && duckPhase === 'over' && [0, 1, 2].map(k => <text key={k} x={CROSS_A + 30 + k * 26} y={372} fontSize="34" textAnchor="middle">🦆</text>)}
+        {ducks && duckPhase !== 'over' && [0, 1, 2].map(k => <Drawn lift key={k} x={duckPhase === 'crossing' ? duckX(k) : CROSS_A + 30 + k * 26} y={duckPhase === 'crossing' ? 300 - k * 22 : 208} fontSize="50" textAnchor="middle" style={{ transition: 'x 1s, y 1s' }}>🦆</Drawn>)}
+        {ducks && duckPhase === 'over' && [0, 1, 2].map(k => <Drawn lift key={k} x={CROSS_A + 30 + k * 26} y={372} fontSize="50" textAnchor="middle">🦆</Drawn>)}
         {car(live)}
         <g {...hold.bind('go')} aria-label="go pedal">
           <rect x="22" y="350" width="150" height="92" fill="transparent" />

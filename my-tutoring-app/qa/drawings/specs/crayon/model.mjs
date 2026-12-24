@@ -19,3 +19,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['crayon', 'crayons'],
+  whole: { says: 'A crayon draws in bright colors.' },
+  parts: {
+    says: 'The wax rubs off on the paper. Peel the wrapper back when it gets short.',
+    shows: [
+      { name: 'Wax point', hue: 'pink', of: [(s) => s.tag === 'tip'], tells: 'It rubs off and leaves color.', at: [-1.09, 0.32, 0.54] },
+      { name: 'Wrapper', hue: 'blue', of: ['paper', 'bands'], tells: 'It keeps your fingers clean.', at: [-0.55, 0.07, -0.04] },
+      { name: 'Flat end', hue: 'orange', of: ['wax'], tells: 'It is wax too.', at: [1.9, 0.28, -0.56] },
+      { name: 'Drawn line', hue: 'cyan', of: ['line'], tells: 'It is wax left on the paper.', at: [-1.99, -0.09, 0.43] },
+    ],
+  },
+};

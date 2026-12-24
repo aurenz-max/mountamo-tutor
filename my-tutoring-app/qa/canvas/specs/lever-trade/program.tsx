@@ -1,4 +1,35 @@
 function Display({ params, lumina }) {
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+  // A boulder of radius s sitting on (x, y), with flat faces.
+  const boulder = (x, y, s, key) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${s / 30})`} style={{ pointerEvents: 'none' }}>
+      <path d="M -26 0 L -31 -18 L -23 -42 L -5 -59 L 14 -57 L 28 -38 L 31 -16 L 24 0 Z" fill="#66718a" stroke="#d5deee" strokeWidth={48 / s} strokeLinejoin="round" />
+      <path d="M -23 -42 L -5 -59 L 14 -57 L 6 -36 L -12 -30 Z" fill="#a7b2c8" /><path d="M -31 -18 L -23 -42 L -12 -30 L -15 -8 L -26 0 Z" fill="#7d889f" />
+      <path d="M 14 -57 L 28 -38 L 31 -16 L 12 -14 L 6 -36 Z" fill="#566078" /><path d="M -15 -8 L 12 -14 L 31 -16 L 24 0 H -26 Z" fill="#434c62" />
+    </g>
+  );
+  // A length of timber from (x1, y1) to (x2, y2), w thick, with its grain.
+  const timber = (x1, y1, x2, y2, w, key) => {
+    const L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    return (
+      <g key={key} transform={`translate(${x1} ${y1}) rotate(${a})`} style={{ pointerEvents: 'none' }}>
+        <rect x={-w / 3} y={-w / 2} width={L + w * 0.66} height={w} rx={w * 0.22} fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.6" />
+        <path d={`M ${w * 0.2} ${-w * 0.14} H ${L * 0.6} M ${L * 0.3} ${w * 0.16} H ${L - w * 0.2}`} stroke="#4e270b" strokeWidth={Math.max(0.8, w * 0.09)} strokeLinecap="round" />
+        <path d={`M 0 ${-w * 0.32} H ${L}`} stroke="#ffd9a8" strokeOpacity="0.45" strokeWidth={Math.max(0.8, w * 0.1)} strokeLinecap="round" />
+      </g>
+    );
+  };
+
   const boulderWeight = params?.boulderWeight ?? 300;
   const maxPush = params?.maxPush ?? 60;
   const minLiftCm = params?.minLiftCm ?? 0;
@@ -68,7 +99,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Boulder and Lever" caption={canTest ? 'Drag the fulcrum along the ground. Tap PUSH to try the lever.' : 'Drag the fulcrum along the ground.'}>
       <svg viewBox="0 0 680 350" style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width="680" height="350" fill="#0f172a" />
+        <Art.Defs />
+        {night(680, 350, 240 + WORLD_Y, 0)}
 
         <rect x="16" y="14" width="648" height="86" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x="36" y="42" fontSize="14" fill="#cbd5e1">Your strongest push</text>
@@ -85,8 +117,8 @@ function Display({ params, lumina }) {
         ))}
 
         <g transform={`translate(0, ${WORLD_Y})`}>
-          <rect x="0" y="240" width="680" height="70" fill="#1e293b" />
-          <line x1="0" y1="240" x2="680" y2="240" stroke="#475569" strokeWidth="2" />
+          <rect x="0" y="240" width="680" height="70" fill="#1a2b28" /><rect x="0" y="240" width="680" height="70" fill={Art.fill.shade} />
+          <line x1="0" y1="240" x2="680" y2="240" stroke="#7be38f" strokeWidth="2" />
 
           {Array.from({ length: totalSlots + 1 }).map((_, i) => {
             const sx = beamLeft + i * slotStep;
@@ -94,13 +126,13 @@ function Display({ params, lumina }) {
               <g key={i}>
                 <circle id={`slot-${i}`} cx={sx} cy="240" r="2" fill="transparent" pointerEvents="none" />
                 <line x1={sx} y1="236" x2={sx} y2="244" stroke="#64748b" strokeWidth="2" />
-                <text x={sx} y="262" fill="#94a3b8" fontSize="14" textAnchor="middle">{i}</text>
+                <text x={sx} y="262" fill="#cbd5e1" fontSize="14" textAnchor="middle">{i}</text>
               </g>
             );
           })}
 
           <g transform={`rotate(${tiltAngle}, ${fulcrumX}, 196)`}>
-            <rect x={beamLeft} y={189} width={beamLength} height={14} rx={4} fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1.5" />
+            {timber(beamLeft + 4, 196, beamRight - 4, 196, 14)}
 
             {showArms && !moved && (
               <g>
@@ -112,8 +144,8 @@ function Display({ params, lumina }) {
             )}
 
             <g id="boulder" transform={`translate(${beamLeft + 8}, 189)`}>
-              <circle cx="0" cy="-35" r="35" fill="#64748b" stroke="#475569" strokeWidth="2" />
-              <text x="0" y="-30" fill="#f8fafc" fontSize="15" fontWeight="800" textAnchor="middle">{boulderWeight} N</text>
+              {boulder(0, 0, 36)}
+              <text x="0" y="-26" fill="#fff" stroke="#1e293b" strokeWidth="4" paintOrder="stroke" fontSize="16" fontWeight="800" textAnchor="middle">{boulderWeight} N</text>
             </g>
 
             <g id={canTest ? 'effort-handle' : undefined} transform={`translate(${beamRight - 8}, 189)`} style={canTest ? { cursor: 'pointer' } : undefined} onClick={canTest ? pushDown : undefined}>
@@ -124,7 +156,8 @@ function Display({ params, lumina }) {
           </g>
 
           <Handle id="fulcrum" x={fulcrumX} y={240} r={24} onDrag={p => moveFulcrum({ x: p.x })} onDrop={p => moveFulcrum({ x: p.x })}>
-            <polygon points="-24,0 24,0 0,-44" fill="#f59e0b" stroke="#d97706" strokeWidth="2" />
+            {paint('#d98a10', <polygon points="-24,0 24,0 0,-44" />)}
+            <path d="M -13 -5 H 13 L 0 -30 Z" fill="#5b3706" opacity="0.55" pointerEvents="none" />
             <text x="0" y="44" fill="#fbbf24" fontSize="14" fontWeight="700" textAnchor="middle">Fulcrum</text>
           </Handle>
 

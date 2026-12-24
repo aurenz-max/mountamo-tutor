@@ -15,3 +15,16 @@ export function build() {
   m.part('cocoa', () => m.lathe({ line: [[0.632, 1.18], [0.001, 1.182]], n: 56, mat: { color: '#5a2f18', gloss: 0.12, skin: (p) => mix(cocoa, linear('#b98a62'), (Math.hypot(p[0], p[2]) - 0.54) * 9) }, over: 'inside', tag: 'cocoa' }));
   return m;
 }
+
+export const views = {
+  topics: ['mug', 'mugs', 'cup of cocoa'],
+  whole: { says: 'A mug holds a hot drink.' },
+  parts: {
+    says: 'The mug gets hot. Hold it by the handle.',
+    shows: [
+      { name: 'Handle', hue: 'pink', of: ['handle'], tells: 'It stays cooler than the cup.', at: [0.8, 0.41, 0.14] },
+      { name: 'Cup', hue: 'blue', of: ['mug'], tells: 'It is thick and keeps the drink warm.', at: [-0.02, 0.53, 0.15] },
+      { name: 'Cocoa', hue: 'amber', of: ['cocoa'], tells: 'It is hot, so sip slowly!', at: [0, 1.27, -0.03] },
+    ],
+  },
+};

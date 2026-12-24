@@ -48,14 +48,18 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Dig to the Middle" caption="Drag the drill down or back up.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
+        <Art.Sky w={W} h={H} time="night" />
+        {[[40, 60], [120, 24], [560, 40], [640, 110], [600, 220], [30, 210], [70, 400], [640, 420]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={1.3 + (k % 2) * 0.7} fill="#fff" opacity="0.6" />)}
+        <circle cx={CX} cy={CY} r={R + 16} fill="#60a5fa" opacity="0.1" />
         {colors
           ? LAYERS.map((l, i) => <circle key={l.key} cx={CX} cy={CY} r={R - (i === 0 ? 0 : LAYERS[i - 1].to)} fill={l.fill} />)
           : <circle cx={CX} cy={CY} r={R} fill="#57534e" />}
-        <circle cx={CX} cy={CY} r={R} fill="none" stroke="#166534" strokeWidth="6" />
-        <circle cx={CX} cy={CY} r={R + 3} fill="none" stroke="#2563eb" strokeWidth="3" strokeDasharray="40 30" />
-        <text x={CX - 70} y={TOP - 14} fontSize="26" textAnchor="middle">🏠</text>
-        <text x={CX + 60} y={TOP - 12} fontSize="24" textAnchor="middle">🌳</text>
+        <circle cx={CX} cy={CY} r={R} fill="none" stroke="#23703f" strokeWidth="6" />
+        <circle cx={CX} cy={CY} r={R + 3} fill="none" stroke="#3b82f6" strokeWidth="3" strokeDasharray="40 30" /><circle cx={CX} cy={CY} r={R + 5} fill="none" stroke="#7be38f" strokeOpacity="0.7" strokeWidth="1.4" />
+        <Drawn x={CX - 70} y={TOP + 4} fontSize="42" textAnchor="middle">🏠</Drawn>
+        <Drawn x={CX + 62} y={TOP + 3} fontSize="42" textAnchor="middle">🌳</Drawn>
 
         {shaft.map((s) => <rect key={s.key} x={CX - 19} y={s.y} width="38" height={s.h} fill={s.fill} stroke="#0f172a" strokeWidth="1" />)}
         {labels.reduce((acc, { l, top }) => {
@@ -67,7 +71,7 @@ function Display({ params, lumina }) {
           return (
             <g key={'n' + l.key}>
               <line x1={CX + 22} y1={y - 5} x2={CX + R * 0.0 + 40} y2={y - 5} stroke="#e2e8f0" strokeWidth="1.5" />
-              <rect x={CX + 42} y={y - 19} width={l.name.length * 7.6 + 16} height="26" rx="8" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
+              <rect x={CX + 42} y={y - 19} width={l.name.length * 7.6 + 16} height="26" rx="8" fill="#22365e" stroke="#8fb4e8" strokeWidth="1.5" />
               <text x={CX + 50} y={y - 1} fill="#e2e8f0" fontSize="14">{l.name}</text>
             </g>
           );
@@ -75,9 +79,9 @@ function Display({ params, lumina }) {
         {marks.map((k) => <circle key={k} id={'depth-' + k} cx={CX} cy={TOP + k} r="1" fill="transparent" pointerEvents="none" />)}
 
         <Handle id="drill" x={CX} y={TOP + d} r={24} onDrag={dig} onDrop={dig}>
-          <rect x="-7" y="-46" width="14" height="34" rx="3" fill="#94a3b8" stroke="#0f172a" strokeWidth="1.5" />
-          <path d="M -12 -14 L 12 -14 L 0 6 Z" fill="#cbd5e1" stroke="#0f172a" strokeWidth="1.5" />
-          <rect x="-16" y="-58" width="32" height="14" rx="4" fill="#22d3ee" />
+          <rect x="-7" y="-46" width="14" height="34" rx="3" fill="#64748b" /><rect x="-7" y="-46" width="14" height="34" rx="3" fill={Art.fill.cylinder} stroke="#f1f5f9" strokeWidth="1.5" />
+          <path d="M -12 -14 L 12 -14 L 0 6 Z" fill="#94a3b8" /><path d="M -12 -14 L 12 -14 L 0 6 Z" fill={Art.fill.shade} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /><path d="M -9 -9 L 7 -12 M -5 -3 L 5 -6" stroke="#334155" strokeWidth="1.8" />
+          <rect x="-17" y="-59" width="34" height="16" rx="5" fill="#eab308" /><rect x="-17" y="-59" width="34" height="16" rx="5" fill={Art.fill.shade} stroke="#fef08a" strokeWidth="1.5" />
         </Handle>
       </svg>
     </Panel>

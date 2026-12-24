@@ -19,7 +19,8 @@
     "On the set problems the day picture sits higher, so its middle is level with the top part of the thermometer, not the middle part.",
     "Eval heal 11-22: the liquid moves by how far the child drags, so a tap on the thermometer no longer jumps the liquid to the tapped height (tapping every control met the warm goal on problem 4).",
     "Eval heal 11-22: on the compare problem each day is one framed unit (picture above its thermometer, Day name under it) and the sun counts when dropped anywhere on a unit; the Day 1 picture sat between the two thermometers and a sun dropped on a picture did nothing.",
-    "Eval heal 11-22: the compare problem has three warm days, not two, so a random pick is one in three (the framed units made a two-way pick a coin flip for random play)."
+    "Eval heal 11-22: the compare problem has three warm days, not two, so a random pick is one in three (the framed units made a two-way pick a coin flip for random play).",
+    "2026-12-24, new look: each window looks out on a kit place (snow, garden, beach) with the library's snowman, umbrella and sun. Only the drawing changed."
   ],
   "serves": {
     "subject": "SCIENCE",

@@ -83,7 +83,7 @@ function Display({ params, lumina }) {
             <ellipse cx="290" cy="215" rx="26" ry="16" fill="#16a34a" /><path d="M 290 215 L 314 207 L 312 221 Z" fill="#0369a1" />
             <ellipse cx="355" cy="275" rx="20" ry="13" fill="#16a34a" /><circle cx="350" cy="270" r="6" fill="#f9a8d4" />
             <path d="M 250 260 q 16 -6 32 0 M 330 200 q 14 -5 28 0" stroke="#e0f2fe" strokeWidth="2.5" fill="none" opacity="0.7" />
-            <text x="340" y="235" fontSize="34" textAnchor="middle">🦆</text>
+            <Drawn lift x="340" y="235" fontSize="48" textAnchor="middle">🦆</Drawn>
           </g>}
           {/* the road: kerb, surface, shine, dashed centre line */}
           <path d={road.d} fill="none" stroke="#000" strokeOpacity="0.22" strokeWidth="66" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 5)" />
@@ -94,11 +94,7 @@ function Display({ params, lumina }) {
           {/* the house at the end of the road */}
           <g id="house" transform={`translate(${HOUSE.x} ${HOUSE.y})`}>
             <Art.Shadow x={0} y={44} w={120} />
-            <rect x="-42" y="-14" width="84" height="58" fill="#fde68a" stroke="#ffe26e" strokeWidth="2" /><rect x="-42" y="-14" width="84" height="58" fill={Art.fill.shade} />
-            <path d="M -54 -12 L 0 -58 L 54 -12 Z" fill="#dc2626" stroke="#ff6e6e" strokeWidth="2.5" strokeLinejoin="round" /><path d="M -54 -12 L 0 -58 L 54 -12 Z" fill={Art.fill.shade} />
-            <rect x="22" y="-52" width="12" height="22" fill="#78350f" />
-            <rect x="-12" y="10" width="24" height="34" rx="3" fill="#7c2d12" /><circle cx="6" cy="28" r="2.5" fill="#fbbf24" />
-            <rect x="-34" y="0" width="16" height="16" fill="#bae6fd" stroke="#6ecdff" strokeWidth="2" /><rect x="18" y="0" width="16" height="16" fill="#bae6fd" stroke="#6ecdff" strokeWidth="2" />
+            <Drawn textAnchor="middle" y="28" fontSize="116">🏠</Drawn>
           </g>
           {marks.map((m, i) => <circle key={i} id={'mark-' + (i + 1)} cx={m[0]} cy={m[1]} r="3" fill="transparent" />)}
           {there || prog > 0 ? null : <circle cx={road.pts[0][0]} cy={road.pts[0][1]} r="40" fill="none" stroke="#e2e8f0" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="6 6" />}

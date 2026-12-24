@@ -8,7 +8,8 @@
   },
   "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
   "polish": [
-    "Problem 4: bottom engine cylinder short -> mid, the cylinder the child saw jam at the rim in problem 3, so the no-test problem transfers a seen rule instead of a new cylinder (judge round 1 must). Goal accepts near or far for the fan; rim/rim miss still refused."
+    "Problem 4: bottom engine cylinder short -> mid, the cylinder the child saw jam at the rim in problem 3, so the no-test problem transfers a seen rule instead of a new cylinder (judge round 1 must). Goal accepts near or far for the fan; rim/rim miss still refused.",
+    "12-24: the engine is real steel: a rimmed flywheel, a connecting rod, a leather belt and the machine it drives. Only the drawing changed."
   ],
   "problems": [
     {

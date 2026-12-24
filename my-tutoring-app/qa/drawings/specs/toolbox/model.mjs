@@ -24,3 +24,19 @@ export function build() {
   m.part('bar', () => m.rod([-W - 0.02, 1.58, 0], [W + 0.02, 1.58, 0], 0.075, wood, { over: [...all.over, 'front', 'left'], n: 28 }));
   return m;
 }
+
+export const views = {
+  topics: ['toolbox', 'tool box', 'toolboxes', 'hand tools'],
+  whole: { says: 'A toolbox keeps tools together.' },
+  parts: {
+    says: 'Every tool does one job. Pick the one you need.',
+    shows: [
+      { name: 'Hammer', hue: 'orange', of: ['hammer'], tells: 'It knocks nails in.', at: [-0.87, 1.22, -0.18] },
+      { name: 'Wrench', hue: 'blue', of: ['spanner'], tells: 'It turns nuts and bolts.', at: [-0.34, 1.13, 0.27] },
+      { name: 'Screwdriver', hue: 'amber', of: ['driver'], tells: 'It turns screws.', at: [0.34, 1.18, 0.06] },
+      { name: 'Saw', hue: 'cyan', of: ['saw'], tells: 'It cuts wood.', at: [0.85, 0.78, -0.31] },
+      { name: 'Handle', hue: 'pink', of: ['bar'], tells: 'It is for carrying the box.', at: [-1.32, 1.47, -0.43] },
+      { name: 'Box', hue: 'purple', of: ['front', 'back', 'ends', 'floor'], tells: 'It keeps the tools together.', at: [-1.07, 0.28, 0.02] },
+    ],
+  },
+};
