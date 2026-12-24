@@ -311,6 +311,22 @@ const strs = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []
 const objs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is Args => !!x && typeof x === 'object') : []);
 const obj = (v: unknown): Args | undefined => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Args) : undefined);
 
+/**
+ * The args with the shared fields (label, section, ideas, replaceIndex …) back at the top. For a tool whose content is
+ * one nested object, the model often writes them inside it: {check: {question, …, section: 2, ideas: ["2.1"]}}.
+ */
+export function liftCommon(args: Args): Args {
+  const missing = Object.keys(COMMON).filter((k) => args[k] === undefined || args[k] === null);
+  if (!missing.length) return args;
+  const inner = ['check', 'patternCheck', 'item'].map((k) => {
+    const v = args[k];
+    if (typeof v !== 'string') return obj(v);
+    try { return obj(JSON.parse(v)); } catch { return undefined; }
+  }).filter((v): v is Args => !!v);
+  const lifted = missing.flatMap((k) => { const from = inner.find((v) => v[k] !== undefined && v[k] !== null); return from ? [[k, from[k]] as const] : []; });
+  return lifted.length ? { ...args, ...Object.fromEntries(lifted) } : args;
+}
+
 /** The block's outline placement: 0-based section and its idea refs. */
 export function placement(args: Args): { section?: number; ideas: string[] } {
   const n = Number(args.section);
