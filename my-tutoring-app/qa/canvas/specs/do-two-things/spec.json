@@ -14,7 +14,8 @@
     "Things put on an animal sit on its head (emoji animals face left), not floating above its middle",
     "Eval read 11-22: the caption says \"Tap the box to open it\" only when the problem has a box (p1, p2, p4 named a box that was not there).",
     "The step log clears when every thing is back on the shelf and every box is closed, so after a wrong try the child can put things back and do the steps again (judge: Try again was a dead end)",
-    "Moving the thing just put down again (a misdrop or a change of mind) replaces that put in the step log, so a right picture after a self-correction counts (judge round 2)"
+    "Moving the thing just put down again (a misdrop or a change of mind) replaces that put in the step log, so a right picture after a self-correction counts (judge round 2)",
+    "2026-12-24: redrawn in Lumina's look: library drawings standing in a lit room, a wooden chest with a lid that opens, and shaded cups. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "subject": "LANGUAGE_ARTS",

@@ -130,13 +130,13 @@ function Display({ params, lumina }) {
     const x = COLS[ki], wants = k.wants || [], bw = Math.max(1, (k.has || []).length) * 62 + 18;
     return <g key={k.id}>
       {/* thought bubble: what this child wants */}
-      <ellipse cx={x} cy={BUB_Y} rx={wants.length > 1 ? 74 : 50} ry="36" fill="#e2e8f0" />
-      <circle cx={x - 14} cy={BUB_Y + 44} r="7" fill="#e2e8f0" />
-      <circle cx={x - 22} cy={BUB_Y + 58} r="4" fill="#e2e8f0" />
+      <ellipse cx={x} cy={BUB_Y} rx={wants.length > 1 ? 74 : 50} ry="38" fill="#1c2b4d" stroke="#cbd9f5" strokeWidth="2" />
+      <circle cx={x - 14} cy={BUB_Y + 44} r="7" fill="#1c2b4d" stroke="#cbd9f5" strokeWidth="2" />
+      <circle cx={x - 22} cy={BUB_Y + 58} r="4" fill="#1c2b4d" stroke="#cbd9f5" strokeWidth="2" />
       {wants.map((w, j) => (
-        <text key={w} x={x + (j - (wants.length - 1) / 2) * 50} y={BUB_Y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="36">{GOODS[w] || '?'}</text>
+        <Drawn lift key={w} x={x + (j - (wants.length - 1) / 2) * 58} y={BUB_Y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="42">{GOODS[w] || '?'}</Drawn>
       ))}
-      <text x={x} y={FACE_Y} textAnchor="middle" dominantBaseline="middle" fontSize="48">{k.pic}</text>
+      <Drawn x={x} y={FACE_Y - 7} textAnchor="middle" dominantBaseline="middle" fontSize="50">{k.pic}</Drawn>
       <text x={x} y={NAME_Y - 8} textAnchor="middle" fontSize="20" fontWeight="600" fill="#e2e8f0">{k.name}</text>
       <rect id={'basket-' + k.id} x={x - bw / 2} y={BASKET_Y - 34} width={bw} height="68" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
       {allItems.filter(it => it.kid === k.id && onMat.includes(it.id)).map(it => {
@@ -151,15 +151,16 @@ function Display({ params, lumina }) {
     return <g key={id} id={'item-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.12 : 1})`}
       onPointerDown={e => onDown({ kind: 'item', id }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
       style={{ cursor: 'grab', touchAction: 'none' }}>
-      <circle r="27" fill="#334155" stroke="#64748b" strokeWidth="2" />
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="32">{GOODS[it.kind] || '?'}</text>
+      <circle r="27" fill="#22304d" stroke="#64748b" strokeWidth="2" />
+      <Drawn lift y="1" textAnchor="middle" dominantBaseline="middle" fontSize="37">{GOODS[it.kind] || '?'}</Drawn>
     </g>;
   };
 
   const slot = (k, face, word) => (
     <g key={k}>
       <rect id={'slot-' + k} x={SLOTS[k] - 90} y={ROW_Y - 38} width="180" height="76" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
-      <text x={SLOTS[k] + 28} y={ROW_Y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="24" fontWeight="700" fill="#e2e8f0">{face} {word}</text>
+      <Drawn x={SLOTS[k]} y={ROW_Y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="36">{face}</Drawn>
+      <text x={SLOTS[k] + 48} y={ROW_Y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="24" fontWeight="700" fill="#e2e8f0">{word}</text>
     </g>
   );
   const tp = tagAt(), tagHeld = drag && drag.kind === 'tag';
@@ -167,12 +168,16 @@ function Display({ params, lumina }) {
   const ids = allItems.map(it => it.id);
   const heldId = drag && drag.kind === 'item' ? drag.id : null;
   return (
-    <Panel title="Trade Mat" caption={build ? 'Drag things onto the mat or back.' : 'Drag things onto the mat or back. Drag the 🤝 to yes or no.'}>
+    <Panel title="Trade Mat" caption={build ? 'Drag things onto the mat or back.' : 'Drag things onto the mat or back. Drag the handshake to yes or no.'}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {kids.map(kidPic)}
-        <rect id="trade-mat" x={MAT.x} y={MAT.y} width={MAT.w} height={MAT.h} rx="16" fill="#3f2a1d" stroke="#a16207" strokeWidth="3" strokeDasharray="6 5" />
+        {[-1, 1].map(s => Array.from({ length: 12 }, (_, k) => <path key={s + '-' + k} d={`M ${s < 0 ? MAT.x : MAT.x + MAT.w} ${MAT.y + 6 + k * 7.3} h ${s * 12}`} stroke="#e8c48a" strokeWidth="2" strokeLinecap="round" />))}
+        <rect id="trade-mat" x={MAT.x} y={MAT.y} width={MAT.w} height={MAT.h} rx="6" fill="#4a2331" stroke="#f0a3b4" strokeWidth="2" />
+        <g style={{ pointerEvents: 'none' }}><rect x={MAT.x} y={MAT.y} width={MAT.w} height={MAT.h} rx="6" fill={Art.fill.shade} />
+          {[0, 1].map(k => <path key={k} d={`M ${MAT.x + 4} ${MAT.y + (k ? MAT.h - 11 : 11)} ${Array.from({ length: 27 }, (_, j) => `l 8 ${(j % 2 ? 1 : -1) * (k ? -6 : 6)} l 8 ${(j % 2 ? -1 : 1) * (k ? -6 : 6)}`).join(' ')}`} fill="none" stroke="#e8a35c" strokeWidth="2.5" />)}
+          <rect x={MAT.x + 14} y={MAT.y + 19} width={MAT.w - 28} height={MAT.h - 38} rx="3" fill="none" stroke="#c9687e" strokeWidth="1.5" /></g>
         {!onMat.length && <text x={MAT.x + MAT.w / 2} y={MAT.y + MAT.h / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#cbd5e1">trade mat</text>}
         {!build && <g><circle cx={TAG_HOME.x} cy={ROW_Y} r="32" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
         {slot('yes', '👍', 'YES')}
@@ -182,7 +187,7 @@ function Display({ params, lumina }) {
           onPointerDown={e => onDown({ kind: 'tag' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
           style={{ cursor: 'grab', touchAction: 'none' }}>
           <circle r="30" fill="#334155" stroke="#64748b" strokeWidth="2" />
-          <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="32">🤝</text>
+          <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize="32">🤝</Drawn>
         </g>}
         {heldId && itemPic(heldId)}
       </svg>

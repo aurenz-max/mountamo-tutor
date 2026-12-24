@@ -58,7 +58,7 @@ function Display({ params, lumina }) {
     const on = pick === n;
     return <g key={n} id={'person-' + n} onClick={e => { e.stopPropagation(); at[n] === null ? tapCard(n) : tapSlot(at[n]); }} style={{ cursor: 'pointer' }}>
       <circle cx={x} cy={y} r={R - 4} fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={people[n].grown ? 40 : 28} style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</text>
+      <Drawn x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={people[n].grown ? 56 : 42} style={{ pointerEvents: 'none' }}>{people[n].face || '🙂'}</Drawn>
       <rect x={x - 34} y={y + R - 2} width="68" height="24" rx="8" fill="#0f172a" stroke="#475569" />
       <text x={x} y={y + R + 15} textAnchor="middle" fontSize="16" fill="#e2e8f0" style={{ pointerEvents: 'none' }}>{n}</text>
     </g>;
@@ -70,11 +70,11 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} fill="#0f172a" />
         <rect id="story" x="20" y="12" width={W - 40} height={STORY_H} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {story.map((l, i) => <text key={'l' + i} x="40" y={42 + i * 26} fontSize="18" fill="#e2e8f0">{l}</text>)}
-        <rect x={TREE_X} y={TREE_Y} width={TREE_W} height={TREE_H} rx="14" fill="#14532d" fillOpacity="0.25" stroke="#475569" strokeWidth="2" />
+        <rect x={TREE_X} y={TREE_Y} width={TREE_W} height={TREE_H} rx="14" fill="#12301f" stroke="#4d8a63" strokeWidth="2" />
         {slots.map((s, k) => {
           if (s.parent < 0 || !slots[s.parent]) return null;
           const a = slotXY(s.parent), b = slotXY(k), mid = (a.y + b.y) / 2 + 6;
-          return <path key={'e' + k} d={`M${a.x} ${a.y + R + 22} V${mid} H${b.x} V${b.y - R}`} fill="none" stroke="#a16207" strokeWidth="4" strokeLinejoin="round" />;
+          const d = `M${a.x} ${a.y + R + 22} V${mid} H${b.x} V${b.y - R}`; return <g key={'e' + k} fill="none" strokeLinejoin="round" strokeLinecap="round"><path d={d} stroke="#7a4c22" strokeWidth="9" /><path d={d} stroke="#c98a4b" strokeWidth="3.5" /></g>;
         })}
         {slots.map((s, k) => {
           const p = slotXY(k), n = whoIn(k);
