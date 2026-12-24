@@ -105,18 +105,19 @@ function Display({ params, lumina }) {
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const k = r + '-' + c, x = MX + c * T, y = MY + r * T;
     if (isRoad(r, c)) tiles.push(<g key={k} id={'road-' + k} onPointerDown={e => { if (active) { drawing.current = true; addRoad(k, true); } }} style={{ cursor: active ? 'crosshair' : 'default' }}>
-      <rect x={x} y={y} width={T} height={T} fill="#475569" />
+      <rect x={x} y={y} width={T} height={T} fill="#3b4a66" />{[[-1, 0, `M${x} ${y + 1} h${T}`], [1, 0, `M${x} ${y + T - 1} h${T}`], [0, -1, `M${x + 1} ${y} v${T}`], [0, 1, `M${x + T - 1} ${y} v${T}`]].filter(([a, b]) => !(r + a >= 0 && r + a < ROWS && c + b >= 0 && c + b < COLS && isRoad(r + a, c + b))).map(q => <path key={q[2]} d={q[2]} stroke="#a9b9d6" strokeWidth="2" />)}
       {closed.has(k) && <g><rect x={x + 6} y={y + 20} width={T - 12} height="24" rx="4" fill="#f97316" />
         <path d={`M${x + 14} ${y + 20} l12 24 M${x + 32} ${y + 20} l12 24`} stroke="#0f172a" strokeWidth="5" /></g>}
     </g>);
     else {
       const help = HELP[k], prob = problems.find(p => p.at === k), on = active === k;
       tiles.push(<g key={k} id={'lot-' + k} onClick={() => tapLot(k)} style={{ cursor: 'pointer' }}>
-        <rect x={x + 2} y={y + 2} width={T - 4} height={T - 4} rx="8" fill={help ? '#1e293b' : '#14532d'} stroke={on ? '#22d3ee' : help ? '#64748b' : '#166534'} strokeWidth={on ? 3 : 2} />
-        <text x={x + T / 2} y={y + T / 2 + (help ? -6 : 2)} textAnchor="middle" dominantBaseline="central" fontSize={help ? 30 : 34}>{help ? help.b : LOT[k] || ''}</text>
-        {help && !sent[k] && <text x={x + T - 14} y={y + T - 14} textAnchor="middle" dominantBaseline="central" fontSize="20">{help.p}</text>}
+        <rect x={x + 2} y={y + 2} width={T - 4} height={T - 4} rx="8" fill={help ? '#17305a' : '#164634'} stroke={on ? '#22d3ee' : help ? '#8fa3c4' : '#3f8f70'} strokeWidth={on ? 3 : 2} />
+        {help ? <Drawn lift x={x + T / 2 - 4} y={y + T / 2 - 6} textAnchor="middle" dominantBaseline="central" fontSize="42">{help.b}</Drawn> : LOT[k] === '🌲' ? <Art.Tree x={x + T / 2} y={y + T - 8} s={0.32} kind="pine" sway={false} />
+          : <g><Drawn lift x={x + T / 2 - (LOT[k] === '🏡' ? 5 : 0)} y={y + T / 2} textAnchor="middle" dominantBaseline="central" fontSize="48">{LOT[k] === '🏡' ? '🏠' : LOT[k] || ''}</Drawn>{LOT[k] === '🏡' && <Art.Bush x={x + T - 15} y={y + T - 7} s={0.42} />}</g>}
+        {help && !sent[k] && <Drawn lift x={x + T - 15} y={y + T - 16} textAnchor="middle" dominantBaseline="central" fontSize="30">{help.p}</Drawn>}
         {prob && <g><circle cx={x + T - 10} cy={y + 12} r="15" fill="#0f172a" stroke="#e2e8f0" strokeWidth="1.5" />
-          <text x={x + T - 10} y={y + 13} textAnchor="middle" dominantBaseline="central" fontSize="18">{prob.sign}</text></g>}
+          <Drawn x={x + T - 10} y={y + 12} textAnchor="middle" dominantBaseline="central" fontSize="24">{prob.sign}</Drawn></g>}
       </g>);
     }
   }
@@ -131,8 +132,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Our Town" caption={`Tap a building to send its helper, ${tools.length ? 'tap a tool, then ' : ''}slide along the roads and tap the house.`}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={() => { drawing.current = false; }} onPointerLeave={() => { drawing.current = false; }} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x={MX} y={MY} width={COLS * T} height={ROWS * T} rx="6" fill="#365314" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x={MX} y={MY} width={COLS * T} height={ROWS * T} rx="6" fill="#12362f" />
         {tiles}
         <g style={{ pointerEvents: 'none' }}>{lines}</g>
         {Object.keys(sent).map(h => {
@@ -142,8 +143,8 @@ function Display({ params, lumina }) {
             {pts.length > 1 && <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke={COLOR[h]} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />}
             {(() => { const end = s.dest ? center(s.dest) : center(s.path.length ? s.path[s.path.length - 1] : h); const rk = rankAt(h); const off = s.dest ? (rk === 2 || (!rk && s.n % 2 === 0) ? 18 : -18) : 0;
               return <g><circle cx={end[0] + off} cy={end[1] + 18} r="17" fill="#0f172a" stroke={COLOR[h]} strokeWidth="3" />
-                <text x={end[0] + off} y={end[1] + 19} textAnchor="middle" dominantBaseline="central" fontSize="22">{HELP[h].p}</text>
-                {s.tool && <text x={end[0] + off + (off < 0 ? -22 : 22)} y={end[1] + 24} textAnchor="middle" dominantBaseline="central" fontSize="18">{TOOL[s.tool]}</text>}
+                <Drawn x={end[0] + off} y={end[1] + 18} textAnchor="middle" dominantBaseline="central" fontSize="28">{HELP[h].p}</Drawn>
+                {s.tool && <Drawn lift x={end[0] + off + (off < 0 ? -22 : 22)} y={end[1] + 24} textAnchor="middle" dominantBaseline="central" fontSize="24">{TOOL[s.tool]}</Drawn>}
                 {rk > 0 && <g><circle cx={end[0] + off + (off < 0 ? -14 : 14)} cy={end[1] + 2} r="10" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2" />
                   <text x={end[0] + off + (off < 0 ? -14 : 14)} y={end[1] + 3} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#0f172a">{rk}</text></g>}</g>; })()}
           </g>;
@@ -154,7 +155,7 @@ function Display({ params, lumina }) {
           const y = MY + 44 + i * 54, can = active && sent[active] && !sent[active].dest, on = can && sent[active].tool === t;
           return <g key={t} id={'tool-' + t} onClick={() => tapTool(t)} opacity={can ? 1 : 0.55} style={{ cursor: can ? 'pointer' : 'default' }}>
             <rect x={PX + 12} y={y} width={PW - 24} height="46" rx="10" fill={on ? '#334155' : '#0f172a'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-            <text x={PX + 36} y={y + 23} textAnchor="middle" dominantBaseline="central" fontSize="24">{TOOL[t]}</text>
+            <Drawn x={PX + 34} y={y + 23} textAnchor="middle" dominantBaseline="central" fontSize="29">{TOOL[t]}</Drawn>
             <text x={PX + 58} y={y + 29} fontSize="15" fill="#e2e8f0">{t}</text>
           </g>;
         })}

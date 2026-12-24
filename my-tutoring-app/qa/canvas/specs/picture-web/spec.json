@@ -10,7 +10,8 @@
  "program": "program.tsx",
  "polish": [
   "The places equal the members, so filling the last place with whatever is left is a move the child can make (the record's 'full means done' miss)",
-  "Eval heal 11-15: the web moved down 14px and the top place of a three-place web up 16px, so the top place no longer touches the centre circle."
+  "Eval heal 11-15: the web moved down 14px and the top place of a three-place web up 16px, so the top place no longer touches the centre circle.",
+  "2026-12-24: redrawn in Lumina's look: every picture on the cards and in the middle is a library drawing; the web stays a plain diagram. Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "serves": {
   "subject": "LANGUAGE_ARTS",

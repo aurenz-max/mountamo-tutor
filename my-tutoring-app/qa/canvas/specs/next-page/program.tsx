@@ -10,7 +10,7 @@ function Display({ params, lumina }) {
     bird: '🐦', rabbit: '🐰', house: '🏠', tree: '🌳', pond: '🌊', moon: '🌙', sun: '☀️', owl: '🦉',
   };
   const pages = (Array.isArray(params.pages) && params.pages.length === 3 ? params.pages : [['bear', 'cat'], ['bear', 'dog'], ['bear', 'pig']]).map(p => p.filter(k => E[k]));
-  const lines = Array.isArray(params.lines) ? params.lines.map(String) : ['', '', ''];
+  const lines = Array.isArray(params.lines) ? [0, 1, 2].map(i => String(params.lines[i] ?? '')) : ['', '', ''];
   const peek = E[params.peek] ? params.peek : null;
   const pattern = ['repeat', 'addon', 'chain', 'back'].includes(params.pattern) ? params.pattern : 'repeat';
   const extras = (Array.isArray(params.extras) ? params.extras : []).filter(k => E[k]);
@@ -54,9 +54,9 @@ function Display({ params, lumina }) {
       </g>
     : <Drawn lift x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{E[k]}</Drawn>;
   // Page characters sit between the page number and the right edge (or the visitor peeking in), never on a border.
-  const PEEK_SIZE = 64, PEEK_SHOW = 32;
+  const PEEK_SIZE = 64, PEEK_SHOW = 44;
   const pageLayout = (i, n) => {
-    const x = ppx(i), L = x + 14, R = x + PW - (i === 2 && peek ? PEEK_SHOW + 10 : 12), w = R - L;
+    const x = ppx(i), L = x + 14, R = x + PW - (i === 2 && peek ? PEEK_SHOW + 4 : 12), w = R - L;
     const s = Math.min(sizeFor(n) * 1.1, Math.floor(w / n / 1.36));
     return { s, at: j => (L + R) / 2 + (j - (n - 1) / 2) * Math.min(w / n, s * 1.5) };
   };
@@ -73,9 +73,14 @@ function Display({ params, lumina }) {
             {p.map((k, j) => <Thing key={k} k={k} x={at(j)} y={PY + PH / 2 + 8} size={s} />)}
             {i === 2 && peek && <g>
               <clipPath id="peek-clip"><rect x={x + PW - PEEK_SHOW} y={PY} width={PEEK_SHOW} height={PH} /></clipPath>
-              <g clipPath="url(#peek-clip)"><Drawn lift x={x + PW - PEEK_SHOW + 2} y={PY + PH / 2 + 8} textAnchor="start" dominantBaseline="central" fontSize={PEEK_SIZE}>{E[peek]}</Drawn></g>
+              <g clipPath="url(#peek-clip)"><Drawn lift x={x + PW - PEEK_SHOW + 2} y={PY + PH / 2 + 8} textAnchor="start" dominantBaseline="central" fontSize={PEEK_SIZE}>{E[peek]}</Drawn>
+                {/* The visitor looks out from behind a bush, so its hidden half reads as hidden, not cut off. */}
+                <path d={`M ${x + PW} ${PY + 26} q -12 2 -11 13 q -9 5 -4 15 q -9 7 -2 16 q -8 8 0 17 q -7 9 1 17 q -5 9 2 16 V ${PY + PH} H ${x + PW} Z`} fill="#23703c" />
+                <path d={`M ${x + PW} ${PY + 26} q -12 2 -11 13 q -9 5 -4 15 q -9 7 -2 16 q -8 8 0 17 q -7 9 1 17 q -5 9 2 16 V ${PY + PH} H ${x + PW} Z`} fill={Art.fill.shade} stroke="#7fd08a" strokeWidth="1.5" />
+                {[44, 62, 80, 98, 116].map((dy, n) => <path key={dy} d={`M ${x + PW - 5 - (n % 2) * 4} ${PY + dy} q -4 1 -5 6`} stroke="#a5e3a4" strokeOpacity="0.8" strokeWidth="1.5" fill="none" strokeLinecap="round" />)}</g>
+              <rect x={x} y={PY} width={PW} height={PH} rx="10" fill="none" stroke="#e8c48a" strokeWidth="2" />
             </g>}
-            <text x={x + PW / 2} y={PY + PH + 18} textAnchor="middle" fontSize={lines[i] && lines[i].length > 26 ? 13 : 15} fill="#cbd5e1">{lines[i] || ''}</text>
+            {(lines[i].length > 26 ? lines[i].split(/(?<=\.) /) : [lines[i]]).map((t, n) => <text key={n} x={x + PW / 2} y={PY + PH + 18 + n * 18} textAnchor="middle" fontSize="15" fill="#cbd5e1">{t}</text>)}
           </g>;
         })}
         <rect x="20" y={P4_Y} width={W - 40} height={P4_H} rx="12" fill="#1a2744" stroke="#e8c48a" strokeWidth="2" strokeDasharray="8 6" />

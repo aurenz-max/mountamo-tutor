@@ -47,8 +47,26 @@ function Display({ params, lumina }) {
   const CARD = 96, gap = 14, x0 = (W - (items.length * CARD + (items.length - 1) * gap)) / 2;
   const shelfAt = i => ({ x: x0 + i * (CARD + gap) + CARD / 2, y: SHELF_Y + 70 });
   const basketAt = k => ({ x: BASKET.x + 60 + (k % 4) * 88, y: BASKET.y + 52 + Math.floor(k / 4) * 60 });
-  const coinRow = (n, cx, y, r) => Array.from({ length: n }, (_, k) => (
-    <circle key={k} cx={cx + (k - (n - 1) / 2) * (r * 2 + 4)} cy={y} r={r} fill="#facc15" stroke="#a16207" strokeWidth="2" />));
+  const coinArt = (x, y, r, k) => <g key={k} style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r} fill="#f5b524" /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} /><circle cx={x} cy={y} r={r - 1} fill="none" stroke="#ffe59a" strokeWidth="2" /><circle cx={x} cy={y} r={r * 0.62} fill="none" stroke="#a45f0c" strokeWidth={Math.max(1, r * 0.09)} /></g>;
+  // A leather purse: stitched, with a metal frame and clasp along the top.
+  const purseArt = (x, y, w, h) => <g>
+    <path d={`M ${x + 18} ${y} H ${x + w - 18} Q ${x + w + 3} ${y + h * 0.5} ${x + w - 6} ${y + h - 14} Q ${x + w - 10} ${y + h} ${x + w - 26} ${y + h} H ${x + 26} Q ${x + 10} ${y + h} ${x + 6} ${y + h - 14} Q ${x - 3} ${y + h * 0.5} ${x + 18} ${y} Z`} fill="#6d2c1b" />
+    <path d={`M ${x + 18} ${y} H ${x + w - 18} Q ${x + w + 3} ${y + h * 0.5} ${x + w - 6} ${y + h - 14} Q ${x + w - 10} ${y + h} ${x + w - 26} ${y + h} H ${x + 26} Q ${x + 10} ${y + h} ${x + 6} ${y + h - 14} Q ${x - 3} ${y + h * 0.5} ${x + 18} ${y} Z`} fill={Art.fill.shade} stroke="#e58a63" strokeWidth="2.5" />
+    <path d={`M ${x + 16} ${y + h - 9} H ${x + w - 16}`} stroke="#f0a880" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="6 5" />
+    <rect x={x + 12} y={y - 4} width={w - 24} height="9" rx="4.5" fill={Art.fill.gold} stroke="#ffe59a" strokeWidth="1" />
+    <circle cx={x + w / 2 - 6} cy={y - 7} r="6" fill={Art.fill.gold} stroke="#ffe59a" strokeWidth="1" /><circle cx={x + w / 2 + 6} cy={y - 7} r="6" fill={Art.fill.gold} stroke="#ffe59a" strokeWidth="1" />
+  </g>;
+  // A woven basket: strands bent over and under upright canes, clipped to its shape, under a wooden rim.
+  const basketArt = (id, x, y, w, h, ins) => { const d = `M ${x} ${y} H ${x + w} L ${x + w - ins} ${y + h - 12} Q ${x + w - ins - 2} ${y + h} ${x + w - ins - 16} ${y + h} H ${x + ins + 16} Q ${x + ins + 2} ${y + h} ${x + ins} ${y + h - 12} Z`;
+    return <g>
+      <clipPath id={'weave-' + id}><path d={d} /></clipPath>
+      <path d={d} fill="#4a2a12" />
+      <g clipPath={`url(#weave-${id})`}>{Array.from({ length: Math.ceil(w / 22) }, (_, c) => <path key={'v' + c} d={`M ${x + 11 + c * 22} ${y} v ${h}`} stroke="#7a4c22" strokeWidth="5" />)}
+        {[0, 1].map(o => <path key={o} fill={o ? '#c48f52' : '#a9743b'} d={Array.from({ length: Math.ceil(h / 9) }, (_, r) => r).filter(r => r % 2 === o).map(r => Array.from({ length: Math.ceil(w / 44) + 1 }, (_, c) => `M ${x + c * 44 - o * 22 - 11} ${y + r * 9 + 5} q 22 -11 44 0 q -22 10 -44 0 z`).join(' ')).join(' ')} />)}</g>
+      <path d={d} fill={Art.fill.shade} /><path d={d} fill="none" stroke="#e0a563" strokeWidth="2.5" strokeLinejoin="round" />
+      <rect x={x - 6} y={y - 7} width={w + 12} height="15" rx="7.5" fill="#b97a3f" /><rect x={x - 6} y={y - 7} width={w + 12} height="15" rx="7.5" fill={Art.fill.shade} stroke="#ffcb8a" strokeWidth="1.5" />
+    </g>; };
+  const coinRow = (n, cx, y, r) => Array.from({ length: n }, (_, k) => coinArt(cx + (k - (n - 1) / 2) * (r * 2 + 3), y, r, k));
 
   const itemPic = (it, i) => {
     const held = drag && drag.id === it.id && drag.x !== undefined;
@@ -58,8 +76,8 @@ function Display({ params, lumina }) {
     return <g key={it.id} id={'item-' + it.id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.1 : small ? 0.8 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(it.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-44" y="-50" width="88" height="100" rx="12" fill="#1e293b" stroke={bounce === it.id ? '#94a3b8' : '#475569'} strokeWidth="2" />
-      <text y="2" textAnchor="middle" fontSize="44" dominantBaseline="middle">{it.pic}</text>
-      {k < 0 && <g>{coinRow(it.price, 0, 38, 6)}</g>}
+      <Drawn lift y="-10" textAnchor="middle" fontSize="60" dominantBaseline="middle">{it.pic}</Drawn>
+      {k < 0 && <g>{coinRow(it.price, 0, 38, 7)}</g>}
     </g>;
   };
 
@@ -67,21 +85,18 @@ function Display({ params, lumina }) {
     <Panel title="Coin Basket" caption="Drag a thing into the basket to buy it. Drag it back to the shelf to get its coins back.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {/* purse */}
         <g id="purse">
-          <rect x="20" y="14" width={Math.max(150, coins * 30 + 60)} height="70" rx="16" fill="#7c2d12" stroke="#431407" strokeWidth="3" />
-          <path d="M 40 14 Q 60 -4 80 14" fill="none" stroke="#431407" strokeWidth="4" />
-          {Array.from({ length: left }, (_, k) => <circle key={k} cx={52 + k * 30} cy="49" r="12" fill="#facc15" stroke="#a16207" strokeWidth="2.5" />)}
+          {purseArt(20, 16, Math.max(150, coins * 30 + 60), 70)}
+          {Array.from({ length: left }, (_, k) => coinArt(52 + k * 30, 50, 13, k))}
         </g>
         {/* shelf */}
-        <rect x="20" y={SHELF_Y + 128} width={W - 40} height="14" rx="4" fill="#92400e" />
+        <rect x="20" y={SHELF_Y + 128} width={W - 40} height="14" rx="4" fill="#8a5226" /><rect x="20" y={SHELF_Y + 128} width={W - 40} height="14" rx="4" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="1.5" />{[70, W - 92].map(q => <path key={q} d={`M ${q} ${SHELF_Y + 142} v 22 q 0 -14 22 -22 z`} fill="#6b3f1d" stroke="#e0a563" strokeWidth="1.2" />)}
         {/* basket */}
         <g id="basket">
-          <path d={`M ${BASKET.x} ${BASKET.y} L ${BASKET.x + BASKET.w} ${BASKET.y} L ${BASKET.x + BASKET.w - 30} ${BASKET.y + BASKET.h} L ${BASKET.x + 30} ${BASKET.y + BASKET.h} Z`}
-            fill="#a16207" stroke="#713f12" strokeWidth="3" opacity="0.9" />
-          {[1, 2, 3].map(r => <line key={r} x1={BASKET.x + 10 * r} y1={BASKET.y + 35 * r} x2={BASKET.x + BASKET.w - 10 * r} y2={BASKET.y + 35 * r} stroke="#713f12" strokeWidth="2" />)}
-          <path d={`M ${BASKET.x + 60} ${BASKET.y} Q ${BASKET.x + BASKET.w / 2} ${BASKET.y - 70} ${BASKET.x + BASKET.w - 60} ${BASKET.y}`} fill="none" stroke="#713f12" strokeWidth="6" />
+          {[['#8a5226', 10], ['#e0a563', 2.5]].map(([q, w]) => <path key={q} d={`M ${BASKET.x + 60} ${BASKET.y} Q ${BASKET.x + BASKET.w / 2} ${BASKET.y - 70} ${BASKET.x + BASKET.w - 60} ${BASKET.y}`} fill="none" stroke={q} strokeWidth={w} />)}
+          {basketArt('shop', BASKET.x, BASKET.y, BASKET.w, BASKET.h, 30)}
         </g>
         {items.map((it, i) => (inBasket.includes(it.id) ? null : itemPic(it, i)))}
         {items.map((it, i) => (inBasket.includes(it.id) ? itemPic(it, i) : null))}

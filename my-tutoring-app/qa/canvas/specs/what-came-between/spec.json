@@ -16,7 +16,8 @@
     "Misses: the card that looks like the first frame but is another event (a fried egg); the step after the last frame (a log, a slice of cake); two right cards in the wrong order.",
     "Shown only: the answer is a placement.",
     "Eval heal 11-28 (blind play): on problem 3 the empty plate could fairly go between the bowl and the slice (you fetch a plate before you eat). It became a shopping trolley, so both wrong cards come before the first frame.",
-    "Eval heal 11-28 (second blind play): with a bowl first, the egg and milk could fairly go in the middle (bowl, add the egg and milk, cake). The story now runs egg and milk, [the bowl of mix], whole cake; the tray holds a trolley (before the start), the bowl, and a slice (after the end)."
+    "Eval heal 11-28 (second blind play): with a bowl first, the egg and milk could fairly go in the middle (bowl, add the egg and milk, cake). The story now runs egg and milk, [the bowl of mix], whole cake; the tray holds a trolley (before the start), the bowl, and a slice (after the end).",
+    "2026-12-24: redrawn in Lumina's look: library drawings in dark frames with real soil, and a chick standing in its cracked shell. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

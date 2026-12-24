@@ -15,7 +15,8 @@
     "House look: the Panel had no title and no caption; it now has the title Market Stall and one how-to-operate line per task (shelf, wagon, price buttons, basket).",
     "Judge 11-22: problem 4 accepts the scarce lemonade at the same price or higher (raising the price of the last scarce one is right too); a lower lemonade price is still refused.",
     "Judge 11-22: the restock stage is 544 high (was 592, the stage scrolled at 688 px): yesterday rows 46 apart, wagon raised, crate 104 high.",
-    "Judge 11-22 round 3: each price row draws a queue of six dashed places that the buyers fill, so a row nobody is waiting at reads as an empty queue beside a full one (problems 4 and 5)."
+    "Judge 11-22 round 3: each price row draws a queue of six dashed places that the buyers fill, so a row nobody is waiting at reads as an empty queue beside a full one (problems 4 and 5).",
+    "2026-12-24: redrawn in Lumina's look: library drawings under a lit sky, a canvas awning, a wooden crate and shelf, a painted wagon, a woven basket and a leather purse with gold coins. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {
