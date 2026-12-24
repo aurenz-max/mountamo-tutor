@@ -1,0 +1,110 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "fly_in",
+ "data": {
+  "title": "Explore U.S. States",
+  "description": "Let’s explore and name the states of the United States together!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "fly_in",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "massachusetts",
+    "instruction": "Fly from space to Massachusetts. First, tap its continent.",
+    "path": [
+     "north_america",
+     "USA",
+     "massachusetts"
+    ],
+    "wonder": "Massachusetts has cranberry bogs where bright red berries grow in sandy ground."
+   },
+   {
+    "id": "globe-2",
+    "type": "fly_in",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "north_carolina",
+    "instruction": "Fly from space to North Carolina. First, tap its continent.",
+    "path": [
+     "north_america",
+     "USA",
+     "north_carolina"
+    ],
+    "wonder": "North Carolina has sandy Atlantic beaches and forested mountains."
+   },
+   {
+    "id": "globe-3",
+    "type": "fly_in",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "nevada",
+    "instruction": "Fly from space to Nevada. First, tap its continent.",
+    "path": [
+     "north_america",
+     "USA",
+     "nevada"
+    ],
+    "wonder": "Nevada has wide desert valleys, rocky mountains, and the blue waters of Lake Tahoe."
+   },
+   {
+    "id": "globe-4",
+    "type": "fly_in",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "georgia",
+    "instruction": "Fly from space to Georgia. First, tap its continent.",
+    "path": [
+     "north_america",
+     "USA",
+     "georgia"
+    ],
+    "wonder": "Georgia grows peaches and peanuts in warm, sunny fields."
+   },
+   {
+    "id": "globe-5",
+    "type": "fly_in",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "oklahoma",
+    "instruction": "Fly from space to Oklahoma. First, tap its continent.",
+    "path": [
+     "north_america",
+     "USA",
+     "oklahoma"
+    ],
+    "wonder": "Its capital city is Oklahoma City."
+   }
+  ],
+  "challengeType": "fly_in",
+  "tour": [
+   {
+    "id": "massachusetts",
+    "fact": "Massachusetts has cranberry bogs where bright red berries grow in sandy ground."
+   },
+   {
+    "id": "north_carolina",
+    "fact": "North Carolina has sandy Atlantic beaches and forested mountains."
+   },
+   {
+    "id": "nevada",
+    "fact": "Nevada has wide desert valleys, rocky mountains, and the blue waters of Lake Tahoe."
+   },
+   {
+    "id": "georgia",
+    "fact": "Georgia grows peaches and peanuts in warm, sunny fields."
+   }
+  ]
+ }
+}

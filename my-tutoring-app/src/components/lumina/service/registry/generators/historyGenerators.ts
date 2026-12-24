@@ -12,6 +12,7 @@ import { registerContextGenerator } from '../contentRegistry';
 // History Generator Imports
 import { generateCauseEffectChain } from '../../history/generate-cause-effect-chain';
 import { generateEraExplorer } from '../../history/generate-era-explorer';
+import { generateWorldGlobe } from '../../history/generate-world-globe';
 import { generateMapExplorer } from '../../history/generate-map-explorer';
 
 // ============================================================================
@@ -53,6 +54,13 @@ registerContextGenerator('cause-effect-chain', async (ctx) => ({
 // ============================================================================
 // Migration status: 2/2 history primitives registered
 // ============================================================================
+
+// World Globe (continents, countries and states on a real globe; the model writes facts and clues, a second call checks them)
+registerContextGenerator('world-globe', async (ctx) => ({
+  type: 'world-globe',
+  instanceId: ctx.instanceId,
+  data: await generateWorldGlobe(ctx),
+}));
 
 // Map Explorer (globe + continents/oceans; town maps of real places found by a web search; compass directions, routes)
 registerContextGenerator('map-explorer', async (ctx) => ({

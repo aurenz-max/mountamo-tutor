@@ -1,0 +1,92 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "mystery_place",
+ "data": {
+  "title": "Countries of Asia",
+  "description": "Let’s explore the countries of Asia together and see what you can discover!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "mystery_place",
+    "scope": {
+     "kind": "country",
+     "parent": "asia"
+    },
+    "targetId": "SYR",
+    "instruction": "Which country is it? Use the clues and tap it on the globe.",
+    "clues": [
+     "Olive trees grow in parts of this sunny, dry land.",
+     "The Mediterranean Sea lies to its west, with Turkey along its northern edge.",
+     "It also touches Israel."
+    ],
+    "wonder": "Syria has olive groves, ancient stone towns, and dry plains under bright skies."
+   },
+   {
+    "id": "globe-2",
+    "type": "mystery_place",
+    "scope": {
+     "kind": "country",
+     "parent": "asia"
+    },
+    "targetId": "BGD",
+    "instruction": "Which country is it? Use the clues and tap it on the globe.",
+    "clues": [
+     "Broad rivers cross low, green land on their way to the sea.",
+     "It touches India and Myanmar.",
+     "A huge river delta meets the Bay of Bengal along its southern edge."
+    ],
+    "wonder": "Bangladesh's many rivers wind through green fields toward the Bay of Bengal."
+   },
+   {
+    "id": "globe-3",
+    "type": "mystery_place",
+    "scope": {
+     "kind": "country",
+     "parent": "asia"
+    },
+    "targetId": "IRN",
+    "instruction": "Which country is it? Use the clues and tap it on the globe.",
+    "clues": [
+     "High mountains rise around dry plateaus and salt deserts.",
+     "It touches Turkey and Pakistan.",
+     "Its southern coast meets both the Persian Gulf and the Gulf of Oman."
+    ],
+    "wonder": "Iran has snowy mountain peaks beside wide, dry plateaus."
+   },
+   {
+    "id": "globe-4",
+    "type": "mystery_place",
+    "scope": {
+     "kind": "country",
+     "parent": "asia"
+    },
+    "targetId": "MMR",
+    "instruction": "Which country is it? Use the clues and tap it on the globe.",
+    "clues": [
+     "The Irrawaddy River flows south past green plains and mountains.",
+     "It touches India and China.",
+     "Its long southern coast borders both the Andaman Sea and the Bay of Bengal."
+    ],
+    "wonder": "Myanmar's Irrawaddy River winds past rice fields and golden pagodas."
+   },
+   {
+    "id": "globe-5",
+    "type": "mystery_place",
+    "scope": {
+     "kind": "country",
+     "parent": "asia"
+    },
+    "targetId": "MNG",
+    "instruction": "Which country is it? Use the clues and tap it on the globe.",
+    "clues": [
+     "Wide grasslands and dry desert cover much of this land.",
+     "It lies between Russia and China.",
+     "It has no ocean coast, and the Gobi Desert stretches across its south."
+    ],
+    "wonder": "Its capital city is Ulaanbaatar."
+   }
+  ],
+  "challengeType": "mystery_place"
+ }
+}

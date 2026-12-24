@@ -9,6 +9,7 @@ import { ComponentDefinition } from '../../../types';
 import { bossEntry } from '../../../components/live-activity/boss';
 import { causeEffectChainCard } from '../../../primitives/visual-primitives/history/causeEffectChain.card';
 import { eraExplorerCard } from '../../../primitives/visual-primitives/history/eraExplorer.card';
+import { worldGlobeCard } from '../../../primitives/visual-primitives/history/worldGlobe.card';
 import { mapExplorerCard } from '../../../primitives/visual-primitives/history/mapExplorer.card';
 
 export const HISTORY_CATALOG: ComponentDefinition[] = [
@@ -121,6 +122,79 @@ export const HISTORY_CATALOG: ComponentDefinition[] = [
       },
     ],
     supportsEvaluation: true,
+  },
+  {
+    id: 'world-globe',
+    description: 'A real globe the child spins with one finger: Earth as it looks from space, with the true borders of the seven continents, every country, and the states or provinces of the United States, Canada, Australia and Brazil. It teaches first (the camera flies to a few places and the tutor introduces each one), then the child finds, places, compares, names and connects them. Use it for world geography: continents, countries of the world or of one continent, the 50 states, map puzzles, borders and neighbors, why flat maps stretch, and which place is inside which. Kindergarten (continents, no reading) to middle school (less familiar countries).',
+    constraints: 'Grades K-8. 5 asks. Code owns the map and every ask: do NOT write questions or answers. The intent may name the region ("the countries of South America", "the western United States") and particular places to include. Not for oceans, compass directions or a neighborhood map (map-explorer).',
+    affordances: { representation: 'pictorial', reader: 'none', answers: ['tap', 'manipulate', 'spoken'], role: ['introduce', 'visualize', 'apply'], minutes: 7 },
+    evalModes: [
+      {
+        evalMode: 'find_place',
+        label: 'Find It on the Globe',
+        beta: -1.0,
+        scaffoldingMode: 1,
+        challengeTypes: ['find_place'],
+        affordances: { answers: ['tap'] },
+        description: 'Spin the globe and tap a named continent, country or state',
+      },
+      {
+        evalMode: 'true_size',
+        label: 'Which Is Really Bigger?',
+        beta: -0.5,
+        scaffoldingMode: 1,
+        challengeTypes: ['true_size'],
+        affordances: { answers: ['spoken', 'tap'] },
+        description: 'Slide one place over another at true size and choose the one that is really bigger',
+      },
+      {
+        evalMode: 'place_piece',
+        label: 'Put It Home',
+        beta: 0.0,
+        scaffoldingMode: 2,
+        challengeTypes: ['place_piece'],
+        affordances: { answers: ['manipulate', 'tap'] },
+        description: 'Drag a place, cut out in its true shape and size, to where it belongs',
+      },
+      {
+        evalMode: 'name_place',
+        label: 'Name It',
+        beta: 0.5,
+        scaffoldingMode: 3,
+        challengeTypes: ['name_place'],
+        affordances: { answers: ['spoken'] },
+        description: 'Say the name of the continent, country or state that glows on the globe',
+      },
+      {
+        evalMode: 'mystery_place',
+        label: 'Mystery Place',
+        beta: 1.0,
+        scaffoldingMode: 4,
+        challengeTypes: ['mystery_place'],
+        affordances: { answers: ['tap'] },
+        description: 'Work out which country or state fits the clues, and tap it',
+      },
+      {
+        evalMode: 'fly_in',
+        label: 'Fly In From Space',
+        beta: 1.5,
+        scaffoldingMode: 5,
+        challengeTypes: ['fly_in'],
+        affordances: { answers: ['tap'] },
+        description: 'Tap the continent, then the country, then the state, flying closer each time',
+      },
+      {
+        evalMode: 'neighbors',
+        label: 'Who Is Next Door?',
+        beta: 2.0,
+        scaffoldingMode: 6,
+        challengeTypes: ['neighbors'],
+        affordances: { answers: ['tap'] },
+        description: 'Tap every country or state that shares a border with the glowing one',
+      },
+    ],
+    supportsEvaluation: true,
+    ...bossEntry(worldGlobeCard),
   },
   {
     id: 'map-explorer',

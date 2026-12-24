@@ -1,0 +1,91 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "place_piece",
+ "data": {
+  "title": "Countries of Africa",
+  "description": "Come explore and name countries together as you travel across the map!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "place_piece",
+    "scope": {
+     "kind": "country",
+     "parent": "africa"
+    },
+    "targetId": "MDG",
+    "instruction": "This piece is Madagascar. Drag it to where it belongs.",
+    "lines": "slots",
+    "wonder": "Madagascar has playful lemurs and tall baobab trees with thick trunks."
+   },
+   {
+    "id": "globe-2",
+    "type": "place_piece",
+    "scope": {
+     "kind": "country",
+     "parent": "africa"
+    },
+    "targetId": "ZAF",
+    "instruction": "This piece is South Africa. Drag it to where it belongs.",
+    "lines": "slots",
+    "wonder": "South Africa has flat-topped Table Mountain rising above the ocean beside Cape Town."
+   },
+   {
+    "id": "globe-3",
+    "type": "place_piece",
+    "scope": {
+     "kind": "country",
+     "parent": "africa"
+    },
+    "targetId": "KEN",
+    "instruction": "This piece is Kenya. Drag it to where it belongs.",
+    "lines": "slots",
+    "wonder": "Kenya's grassy savannas are home to elephants, giraffes, and lions."
+   },
+   {
+    "id": "globe-4",
+    "type": "place_piece",
+    "scope": {
+     "kind": "country",
+     "parent": "africa"
+    },
+    "targetId": "EGY",
+    "instruction": "This piece is Egypt. Drag it to where it belongs.",
+    "lines": "slots",
+    "wonder": "Its capital city is Cairo."
+   },
+   {
+    "id": "globe-5",
+    "type": "place_piece",
+    "scope": {
+     "kind": "country",
+     "parent": "africa"
+    },
+    "targetId": "TUN",
+    "instruction": "This piece is Tunisia. Drag it to where it belongs.",
+    "lines": "slots",
+    "wonder": "Tunisia has a round stone arena at El Jem, built long ago for crowds to watch shows."
+   }
+  ],
+  "challengeType": "place_piece",
+  "tour": [
+   {
+    "id": "MDG",
+    "fact": "Madagascar has playful lemurs and tall baobab trees with thick trunks."
+   },
+   {
+    "id": "ZAF",
+    "fact": "South Africa has flat-topped Table Mountain rising above the ocean beside Cape Town."
+   },
+   {
+    "id": "KEN",
+    "fact": "Kenya's grassy savannas are home to elephants, giraffes, and lions."
+   },
+   {
+    "id": "EGY",
+    "fact": "Its capital city is Cairo."
+   }
+  ],
+  "supportTier": "easy"
+ }
+}

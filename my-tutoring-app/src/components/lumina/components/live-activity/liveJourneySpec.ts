@@ -199,6 +199,7 @@ import { digitalSkillsSimBoss } from '../../primitives/visual-primitives/core/di
 import { trainYardBoss } from '../../primitives/visual-primitives/engineering/trainYard.boss';
 import { doubleNumberLineBoss } from '../../primitives/visual-primitives/math/doubleNumberLine.boss';
 
+import { worldGlobeBoss } from '../../primitives/visual-primitives/history/worldGlobe.boss';
 import { mapExplorerBoss } from '../../primitives/visual-primitives/history/mapExplorer.boss';
 
 /** One real learner action for the mounted driver to perform. */
@@ -423,6 +424,7 @@ export const LIVE_JOURNEYS: Record<LivePrimitiveId, LiveJourney> = {
   'construction-site-diorama': bossJourney(constructionSiteDioramaBoss),
   'skid-steer-yard': bossJourney(skidSteerYardBoss),
   'machine-workshop': bossJourney(machineWorkshopBoss),
+  'world-globe': bossJourney(worldGlobeBoss),
   'map-explorer': bossJourney(mapExplorerBoss),
   'timeline-explorer': bossJourney(timelineExplorerBoss),
   'flight-forces-explorer': bossJourney(flightForcesExplorerBoss),
