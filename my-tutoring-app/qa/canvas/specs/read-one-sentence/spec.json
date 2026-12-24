@@ -10,7 +10,8 @@
  "program": "../../programs/read-the-tag.tsx",
  "polish": [
   "One new idea: a sentence. It starts with a big letter and stops at a full stop. The words are all known.",
-  "In most problems the last word decides, so the child has to read to the end; in problem 2 the first word decides."
+  "In most problems the last word decides, so the child has to read to the end; in problem 2 the first word decides.",
+  "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
  ],
  "problems": [
   {

@@ -18,7 +18,8 @@
     "11-29 judge: problem 1 clues reordered to green, pond, jump and the car swapped for a turtle (green, lives in a pond, does not jump), so every clue rules out a card still face up; proof turns the turtle after clue 3.",
     "11-29 judge: problem 4 clue 3 reads 'I keep your feet dry when it rains.'",
     "11-29 judge: the next clue button carries an arrow icon beside its word.",
-    "11-29 judge: the scene carries the newest clue as its own key (newClue) so the tutor can read it out."
+    "11-29 judge: the scene carries the newest clue as its own key (newClue) so the tutor can read it out.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "problems": [
     {

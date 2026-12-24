@@ -50,13 +50,15 @@ function Display({ params, lumina }) {
 
   const W = 700, S = Math.min(62, 400 / Math.max(R, C)), GX = 24, GY = 20;
   const curW = words.find(x => x.id === cur.w), curCells = cellsOf(curW);
+  // The mark for "tap to hear it": a plain speaker, not a picture.
+  const speaker = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -10 -3.5 H -5.5 L 0 -8.5 V 8.5 L -5.5 3.5 H -10 Z" fill="#94a3b8" /><path d="M 4.5 -4.5 Q 7.5 0 4.5 4.5 M 8.5 -8 Q 13.5 0 8.5 8" /></g>;
   const KEYS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
   const KY = GY + Math.max(R * S, words.length * 74) + 24, KW = 58;
   const H = KY + 3 * 64 + 14;
   return (
     <Panel title="Picture Crossword" caption="Tap a picture to hear its word, then tap letters to spell it. Words share the letters where they cross.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {Array.from({ length: R }).map((_, r) => Array.from({ length: C }).map((__, c) => {
           const k = key(r, c);
           if (!(k in want)) return null;
@@ -72,8 +74,8 @@ function Display({ params, lumina }) {
           return <g key={w.id} id={'clue-' + w.id} onClick={() => tapClue(w)} style={{ cursor: 'pointer' }}>
             <rect x={x} y={y} width="216" height="64" rx="12" fill={on ? '#1d4ed8' : '#1e293b'} stroke={on ? '#93c5fd' : '#475569'} strokeWidth={on ? 3 : 2} />
             <text x={x + 16} y={y + 34} dominantBaseline="middle" fontSize="20" fontWeight="800" fill="#f1f5f9">{nums[key(w.row, w.col)] + (w.dir === 'a' ? ' →' : ' ↓')}</text>
-            <text x={x + 120} y={y + 35} textAnchor="middle" dominantBaseline="middle" fontSize="40">{w.pic}</text>
-            <text x={x + 186} y={y + 35} textAnchor="middle" dominantBaseline="middle" fontSize="22">🔊</text>
+            <Drawn lift x={x + 118} y={y + 31} textAnchor="middle" dominantBaseline="middle" fontSize="44">{w.pic}</Drawn>
+            {speaker(x + 184, y + 32, 1.3)}
           </g>;
         })}
         {KEYS.map((row, ri) => row.split('').map((ch, k) => {
