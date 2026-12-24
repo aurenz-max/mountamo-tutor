@@ -134,6 +134,8 @@ interface PushPullArenaProps {
 const CANVAS_W = 700;
 const CANVAS_H = 300;
 const GROUND_Y = CANVAS_H - 60;
+/** Canvas pixels per scene unit. The scene is stretched to its box, which on a wide window is about 1.6 times its own size, so it is painted that much finer. */
+const pixelsPerUnit = () => (window.devicePixelRatio || 1) * 1.6;
 const OBJECT_Y = GROUND_Y - 5; // objects sit on ground
 
 const FRICTION_COEFFICIENTS: Record<ArenaSurface, number> = {
@@ -561,7 +563,7 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
     setSimRunning(false);
     const ctx = canvasRef.current?.getContext('2d');
     if (ctx) {
-      drawArena(ctx, physicsRef.current, window.devicePixelRatio || 1,
+      drawArena(ctx, physicsRef.current, pixelsPerUnit(),
         challenge.showForceArrows ?? true, challenge.showMotionReadout ?? true);
     }
   };
@@ -670,7 +672,7 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
   const sceneEmoji = [currentChallenge?.objectEmoji, currentChallenge?.object2Emoji].filter(Boolean).join(' ');
   useEffect(() => loadDrawn(drawnSet(sceneEmoji ? sceneEmoji.split(' ') : []), () => {
     const ctx = canvasRef.current?.getContext('2d');
-    if (ctx) drawArena(ctx, physicsRef.current, window.devicePixelRatio || 1, showForceArrows, showMotionReadout);
+    if (ctx) drawArena(ctx, physicsRef.current, pixelsPerUnit(), showForceArrows, showMotionReadout);
   }), [sceneEmoji, showForceArrows, showMotionReadout]);
 
   runPresetForceRef.current = runPresetForce;
@@ -679,11 +681,9 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = pixelsPerUnit();
     canvas.width = CANVAS_W * dpr;
     canvas.height = CANVAS_H * dpr;
-    canvas.style.width = `${CANVAS_W}px`;
-    canvas.style.height = `${CANVAS_H}px`;
     const first = items[0] ? challengeById.get(items[0].id) : undefined;
     if (first) initPhysics(first);
     const ctx = canvas.getContext('2d');
@@ -698,7 +698,7 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = pixelsPerUnit();
 
     let running = true;
     const loop = () => {
@@ -775,11 +775,11 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
             <PipDock />
             <PipWorkspace>
             <div data-pip-object="stimulus" className="relative rounded-lg overflow-hidden border border-white/10">
-              {sceneSurface && <LuminaBackdrop place={SURFACE_COLORS[sceneSurface].place} w={CANVAS_W} h={CANVAS_H} ground={GROUND_Y} style={{ width: CANVAS_W, height: CANVAS_H }} />}
+              {sceneSurface && <LuminaBackdrop place={SURFACE_COLORS[sceneSurface].place} w={CANVAS_W} h={CANVAS_H} ground={GROUND_Y} style={{ width: '100%', height: '100%' }} />}
               <canvas
                 ref={canvasRef}
-                className="relative w-full"
-                style={{ maxWidth: CANVAS_W, aspectRatio: `${CANVAS_W}/${CANVAS_H}` }}
+                className="relative block w-full"
+                style={{ aspectRatio: `${CANVAS_W}/${CANVAS_H}` }}
               />
               {/* mark_the_hand: where every force comes from, the same picture on a push and a pull item. */}
               {showHand && (

@@ -26,7 +26,7 @@
      {
       "pics": [
        {
-        "pic": "🧒",
+        "pic": "😀",
         "x": 70,
         "y": 112,
         "size": 56
@@ -38,7 +38,7 @@
         "size": 46
        }
       ],
-      "says": "Sam flies his kite."
+      "says": "Sam flies a kite."
      },
      {
       "pics": [
@@ -120,7 +120,7 @@
    ],
    "scene": {
     "story": [
-     "frame 1: Sam flies his kite.",
+     "frame 1: Sam flies a kite.",
      "frame 2: Oh no! The kite is stuck up in the tree.",
      "frame 3: open, the story stops here"
     ],
@@ -133,7 +133,7 @@
    },
    "proofScene": {
     "story": [
-     "frame 1: Sam flies his kite.",
+     "frame 1: Sam flies a kite.",
      "frame 2: Oh no! The kite is stuck up in the tree.",
      "frame 3: open, the story stops here"
     ],
@@ -145,7 +145,7 @@
    },
    "missScene": {
     "story": [
-     "frame 1: Sam flies his kite.",
+     "frame 1: Sam flies a kite.",
      "frame 2: Oh no! The kite is stuck up in the tree.",
      "frame 3: open, the story stops here"
     ],

@@ -18,7 +18,8 @@
     "Age fit (K): one drag or one tap per problem; each frame has one sentence the tutor reads. The entry's step 5 (swap in the right ending) was cut.",
     "Shown only: more than one thing can be right, or the answer is a tap.",
     "Eval heal 11-28 (judge): problem 2 refused the ladder, which a teacher accepts laid over the puddle; that tray thing is now a hat. The plank is named log, which is what its picture shows.",
-    "2026-12-24: redrawn in Lumina's look: library drawings, and each frame stands outside on grass under a night sky. Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: redrawn in Lumina's look: library drawings, and each frame stands outside on grass under a night sky. Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: Sam is the same child in both pictures of problem 1 (the two emoji were drawn as different children)."
   ],
   "problems": [
     {
@@ -28,7 +29,7 @@
           {
             "pics": [
               {
-                "pic": "🧒",
+                "pic": "😀",
                 "x": 70,
                 "y": 112,
                 "size": 56
@@ -40,7 +41,7 @@
                 "size": 46
               }
             ],
-            "says": "Sam flies his kite."
+            "says": "Sam flies a kite."
           },
           {
             "pics": [
