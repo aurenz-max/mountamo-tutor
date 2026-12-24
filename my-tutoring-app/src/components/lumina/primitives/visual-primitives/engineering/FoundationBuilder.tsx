@@ -14,6 +14,7 @@ import {
   LuminaActionButton,
   LuminaFeedbackCard,
 } from '../../../ui';
+import Art from '../../../things/placeArt';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
 
 /**
@@ -83,9 +84,9 @@ const SOIL_CAPACITY: Record<SoilType, number> = {
 const SOIL_COLORS: Record<SoilType, string> = {
   rock: '#78716c',
   gravel: '#a8a29e',
-  sand: '#fbbf24',
-  clay: '#b45309',
-  mud: '#78350f',
+  sand: '#c99c58',
+  clay: '#96512e',
+  mud: '#52301a',
 };
 
 // Material density (kN per m² per story)
@@ -377,13 +378,16 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
                   <stop offset="100%" stopColor={soilColor} stopOpacity="1" />
                 </linearGradient>
                 <pattern id="soilPattern" patternUnits="userSpaceOnUse" width="10" height="10">
-                  <circle cx="5" cy="5" r="1.5" fill="#ffffff" opacity="0.2" />
+                  <circle cx="5" cy="5" r="1.5" fill="#ffffff" opacity="0.16" /><circle cx="1.5" cy="8" r="0.9" fill="#000000" opacity="0.25" />
                 </pattern>
               </defs>
+
+              <Art.Scene w={400} h={300} place="meadow" ground={180} time="night" moon={{ x: 345, y: 48 }} clouds={0} life={false} decor={false} />
 
               {/* Soil */}
               <rect x={0} y={180} width={400} height={120} fill="url(#soilGradient)" />
               <rect x={0} y={180} width={400} height={120} fill="url(#soilPattern)" />
+              <rect x={0} y={180} width={400} height={120} fill={Art.fill.shade} />
 
               {/* Ground line */}
               <line x1={0} y1={180} x2={400} y2={180} stroke="#94a3b8" strokeWidth={2} strokeDasharray="5,5" />
@@ -397,9 +401,9 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
                     y={180}
                     width={footingWidth * 20}
                     height={footingLength * 4}
-                    fill="#6b7280"
-                    stroke="#374151"
-                    strokeWidth={2}
+                    fill={Art.fill.metal}
+                    stroke="#1f2937"
+                    strokeWidth={1.5}
                   />
                   {/* Pressure arrows */}
                   {showPressure && Array.from({ length: 5 }).map((_, i) => (
@@ -426,9 +430,9 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
                     y={180}
                     width={footingLength * 20}
                     height={footingWidth * 3}
-                    fill="#6b7280"
-                    stroke="#374151"
-                    strokeWidth={2}
+                    fill={Art.fill.metal}
+                    stroke="#1f2937"
+                    strokeWidth={1.5}
                   />
                   {/* Pressure arrows */}
                   {showPressure && Array.from({ length: 5 }).map((_, i) => (
@@ -455,9 +459,9 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
                     y={180}
                     width={footingWidth * 20}
                     height={footingLength * 2}
-                    fill="#6b7280"
-                    stroke="#374151"
-                    strokeWidth={2}
+                    fill={Art.fill.metal}
+                    stroke="#1f2937"
+                    strokeWidth={1.5}
                   />
                   <rect
                     x={200 - (footingWidth * 10)}
@@ -497,7 +501,7 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
                           y={180}
                           width={10}
                           height={50}
-                          fill="#6b7280"
+                          fill={Art.fill.metal}
                           stroke="#374151"
                           strokeWidth={2}
                         />
@@ -527,15 +531,17 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
                 y={180 - structureStories * 15}
                 width={30}
                 height={structureStories * 15}
-                fill="#1e293b"
-                stroke="#475569"
-                strokeWidth={2}
+                fill="#6d4034"
+                stroke="#d39a83"
+                strokeWidth={1.5}
               />
+              <rect x={185} y={180 - structureStories * 15} width={30} height={structureStories * 15} fill={Art.fill.cylinder} opacity={0.7} />
+              <rect x={182} y={177 - structureStories * 15} width={36} height={4} rx={1} fill="#8b95a5" stroke="#1f2937" strokeWidth={0.8} />
               {/* Windows */}
               {Array.from({ length: structureStories }).map((_, floor) => (
                 <g key={floor}>
-                  <rect x={190} y={180 - (floor + 1) * 15 + 5} width={5} height={5} fill="#fbbf24" opacity={0.8} />
-                  <rect x={205} y={180 - (floor + 1) * 15 + 5} width={5} height={5} fill="#fbbf24" opacity={0.8} />
+                  <rect x={190} y={180 - (floor + 1) * 15 + 5} width={5} height={6} fill="#ffe3a0" stroke="#3a1d14" strokeWidth={0.8} />
+                  <rect x={205} y={180 - (floor + 1) * 15 + 5} width={5} height={6} fill="#ffe3a0" stroke="#3a1d14" strokeWidth={0.8} />
                 </g>
               ))}
 

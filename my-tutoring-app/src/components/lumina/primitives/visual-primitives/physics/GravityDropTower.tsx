@@ -24,7 +24,9 @@ import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
   LuminaActionButton, LuminaAnswerChoice, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt, LuminaSectionLabel, type AnswerChoiceState,
+  LuminaBackdrop, LuminaDrawn, loadDrawn, standDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
@@ -111,10 +113,8 @@ function drawTower(ctx: CanvasRenderingContext2D, p: TowerPicture, dpr: number) 
   ctx.save();
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-  const sky = ctx.createLinearGradient(0, 0, 0, GROUND);
-  sky.addColorStop(0, '#0B1426'); sky.addColorStop(1, '#1E293B');
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, CANVAS_W, GROUND);
-  ctx.fillStyle = '#57534E'; ctx.fillRect(0, GROUND, CANVAS_W, CANVAS_H - GROUND);
+  // The night sky and the ground are painted under the canvas (LuminaBackdrop).
+  const set = p.sameLook ? null : drawnSet(p.drops.map(d => FALLERS[d.obj].emoji));
   const maxH = Math.max(...p.drops.map(d => d.height));
   const pxPerM = (GROUND - TOP) / maxH;
   if (!p.hideHeight) {
@@ -138,9 +138,10 @@ function drawTower(ctx: CanvasRenderingContext2D, p: TowerPicture, dpr: number) 
   p.drops.forEach((d, i) => {
     const f = FALLERS[d.obj], x = spacing * (i + 1), r = p.sameLook ? 18 : 14 + Math.min(4, Math.log10(f.mass * 1000 + 1) * 2) * 2;
     const top = GROUND - d.height * pxPerM;
-    ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(x - 34, top - 4, 68, 4);
-    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(p.hideHeight ? '? m' : `${d.height} m`, x, top - 10);
+    const plank = ctx.createLinearGradient(0, top - 1, 0, top + 6); plank.addColorStop(0, '#dba567'); plank.addColorStop(1, '#6b4020');
+    ctx.fillStyle = plank; ctx.fillRect(x - 34, top, 68, 6);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(p.hideHeight ? '? m' : `${d.height} m`, x - 40, top + 7);
     const total = fallTime(d.obj, d.height, p.air);
     // The object's centre: resting on its platform at t = 0, on the ground once it has fallen the whole height.
     const y0 = top - r, y1 = GROUND - r;
@@ -158,9 +159,11 @@ function drawTower(ctx: CanvasRenderingContext2D, p: TowerPicture, dpr: number) 
     }
     const yy = at(Math.max(0, p.t));
     centers.push({ x, y: yy });
-    ctx.fillStyle = p.sameLook ? '#94A3B8' : `hsl(${200 - Math.min(160, f.mass * 25)}, 55%, 55%)`;
-    ctx.beginPath(); ctx.arc(x, yy, r, 0, Math.PI * 2); ctx.fill();
-    if (!p.sameLook) { ctx.font = `${Math.round(r)}px sans-serif`; ctx.textBaseline = 'middle'; ctx.fillText(f.emoji, x, yy); ctx.textBaseline = 'alphabetic'; }
+    if (p.sameLook) {
+      const grey = ctx.createRadialGradient(x - r * 0.35, yy - r * 0.4, r * 0.1, x, yy, r);
+      grey.addColorStop(0, '#e2e8f0'); grey.addColorStop(0.5, '#94a3b8'); grey.addColorStop(1, '#475569');
+      ctx.fillStyle = grey; ctx.beginPath(); ctx.arc(x, yy, r, 0, Math.PI * 2); ctx.fill();
+    } else standDrawn(ctx, set, f.emoji, x, yy + r, Math.min(r * 2, (TOP - 3) / (set?.get(f.emoji)?.h ?? 1)));
     if (p.airArrows && p.air) {
       const len = f.vt <= 2 ? 46 : f.vt < 30 ? 18 : 6;
       ctx.strokeStyle = 'rgba(147,197,253,0.95)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + r + 10, yy + 10); ctx.lineTo(x + r + 10, yy + 10 - len); ctx.stroke();
@@ -222,8 +225,18 @@ const DropCanvas = ({ picture, run, onDone }: { picture: Omit<TowerPicture, 't'>
   }, [run?.key]);
   // Lever pictures and a new item repaint without restarting a run.
   useEffect(() => { paint(); });
-  return <canvas ref={ref} className="w-full rounded-lg border border-white/10" style={{ maxWidth: CANVAS_W, aspectRatio: `${CANVAS_W}/${CANVAS_H}` }}
-    aria-label="The drop tower" />;
+  // So does a drawing that arrives after the first paint.
+  const latest = useRef(paint);
+  latest.current = paint;
+  const things = picture.drops.map(d => FALLERS[d.obj].emoji).join(' ');
+  useEffect(() => loadDrawn(drawnSet(things.split(' ')), () => latest.current()), [things]);
+  const box = { className: 'w-full rounded-lg border border-white/10', style: { maxWidth: CANVAS_W, aspectRatio: `${CANVAS_W}/${CANVAS_H}` } };
+  return (
+    <div className="relative">
+      <LuminaBackdrop place="meadow" w={CANVAS_W} h={CANVAS_H} ground={GROUND} {...box} />
+      <canvas ref={ref} {...box} className={`relative ${box.className}`} aria-label="The drop tower" />
+    </div>
+  );
 };
 
 // ============================================================================
@@ -572,7 +585,7 @@ const GravityDropTowerSurface = ({ data, className, runtimePlanItemId }: Gravity
                         <LuminaAnswerChoice key={i} aria-label={tapLabel(item, i)} disabled={closed || at >= 0}
                           state={revealed ? 'dimmed' : wrongPick ? 'incorrect' : at >= 0 ? 'selected' : 'idle'}
                           className="p-3 text-center text-sm" onClick={() => tapObject(i)}>
-                          <span aria-hidden="true">{at >= 0 ? `${at + 1}. ` : ''}{FALLERS[d.obj].emoji} </span>
+                          <span aria-hidden="true">{at >= 0 ? `${at + 1}. ` : ''}<LuminaDrawn set={drawnSet(item.drops.map(o => FALLERS[o.obj].emoji))} emoji={FALLERS[d.obj].emoji} grow={1.6} /> </span>
                           {tapLabel(item, i)}
                         </LuminaAnswerChoice>
                       );

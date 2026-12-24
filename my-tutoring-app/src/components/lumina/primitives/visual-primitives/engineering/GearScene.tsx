@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Art from '../../../things/placeArt';
 import type { TrainGear } from './gearWorkspace';
 
 /**
@@ -16,7 +17,8 @@ export const SCENE_H = 300;
 const MIN_W = 640;
 
 export const gearRadius = (teeth: number) => teeth * R_PER_TOOTH;
-const COLORS = ['#F472B6', '#A78BFA', '#60A5FA', '#34D399', '#FBBF24', '#FB923C'];
+/** Real gear metals, light to dark across each one: brass, steel, copper. Neighbours differ, so where two gears mesh stays clear. */
+const METALS = [['#fbe3a1', '#c08a2e', '#6f4710'], ['#eef3f8', '#9aa9bb', '#4b5a6e'], ['#f7c6a0', '#bd6c3a', '#6b3115']] as const;
 
 /** Each gear's centre x, the first at the left. */
 export function gearCentres(train: readonly TrainGear[]): number[] {
@@ -52,31 +54,48 @@ export const GearScene = React.forwardRef<SVGSVGElement, {
   return (
     <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${SCENE_H}`} width={width} height={SCENE_H}
       role="group" aria-label="Your gear train" data-build-scene="gears" className="h-auto w-full max-w-full rounded-xl">
-      <rect width={width} height={SCENE_H} rx={14} fill="#1E1B4B" />
-      <line x1={PAD} x2={width - PAD} y1={CY} y2={CY} stroke="#4338CA" strokeWidth={2} strokeDasharray="6 8" />
+      <Art.Scene w={width} h={SCENE_H} place="table" life={false} decor={false} />
+      <defs>
+        {METALS.map((m, i) => (
+          <linearGradient key={i} id={`gear-metal-${i}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={m[0]} /><stop offset="0.5" stopColor={m[1]} /><stop offset="1" stopColor={m[2]} />
+          </linearGradient>
+        ))}
+      </defs>
+      {/* The steel rail the gears stand on. */}
+      <rect x={PAD} y={CY - 5} width={width - PAD * 2} height={10} rx={5} fill="#334155" stroke="#94a3b8" strokeOpacity={0.6} style={{ pointerEvents: 'none' }} />
       {!train.length && (
-        <text x={width / 2} y={CY + 5} textAnchor="middle" fontSize={15} fill="#a5b4fc" data-aid="empty">Your gears go here</text>
+        <text x={width / 2} y={CY + 5} textAnchor="middle" fontSize={15} fill="#f1f5f9" stroke="#1a1218" strokeWidth={4} paintOrder="stroke" data-aid="empty">Your gears go here</text>
       )}
       {train.map((g, i) => {
-        const cx = xs[i], r = gearRadius(g.teeth), color = COLORS[i % COLORS.length];
+        const cx = xs[i], r = gearRadius(g.teeth), metal = METALS[i % METALS.length];
         return (
           <g key={g.id}>
             {i === 0 && (
               // The crank: a handle on the first gear, turned with it.
               <g transform={`rotate(${angles[0] ?? 0} ${cx} ${CY})`} style={{ pointerEvents: 'none' }}>
-                <rect x={cx - 3} y={CY - r - 26} width={6} height={r + 26} fill="#e2e8f0" />
-                <circle cx={cx} cy={CY - r - 28} r={8} fill="#f8fafc" />
+                <rect x={cx - 4} y={CY - r - 26} width={8} height={r + 26} rx={3} fill={Art.fill.metal} stroke="#1e293b" />
+                <rect x={cx - 8} y={CY - r - 42} width={16} height={24} rx={7} fill={Art.fill.woodLight} stroke="#3b2312" strokeWidth={1.5} />
               </g>
             )}
+            <Art.Shadow x={cx + 5} y={CY + r * 0.9} w={r * 2.1} h={r * 0.5} opacity={0.5} />
             <g transform={`rotate(${angles[i] ?? 0} ${cx} ${CY})`}>
               {/* The painted gear is its own hit area. */}
-              <path d={gearPath(cx, CY, g.teeth)} fill={color} stroke="#0f172a" strokeWidth={2} role="button"
+              <path d={gearPath(cx, CY, g.teeth)} fill={metal[1]} stroke="#0f172a" strokeWidth={2} role="button"
                 aria-label={`${g.teeth}-tooth gear, number ${i + 1} in your train`} data-pip-object={`gear-${g.id}`} data-placed={g.id}
                 onClick={() => { if (!disabled) onTapGear(g.id); }} style={{ cursor: disabled ? 'default' : 'pointer' }} />
-              <circle cx={cx} cy={CY} r={Math.max(4, r * 0.18)} fill="#0f172a" style={{ pointerEvents: 'none' }} />
-              <line x1={cx} y1={CY} x2={cx} y2={CY - r * 0.7} stroke="#0f172a" strokeWidth={3} style={{ pointerEvents: 'none' }} />
             </g>
-            <text data-aid="teeth" x={cx} y={CY + r + 22} textAnchor="middle" fontSize={13} fill="#c7d2fe" style={{ pointerEvents: 'none' }}>
+            {/* The lit face stands still while the teeth turn under it, as light does on a real gear. */}
+            <g style={{ pointerEvents: 'none' }}>
+              <circle cx={cx} cy={CY} r={r * 0.84} fill={`url(#gear-metal-${i % METALS.length})`} />
+              <circle cx={cx} cy={CY} r={r * 0.6} fill="none" stroke="#0f172a" strokeOpacity={0.35} strokeWidth={Math.max(1.5, r * 0.05)} />
+              <circle cx={cx} cy={CY} r={Math.max(5, r * 0.24)} fill={Art.fill.metal} stroke="#1e293b" strokeWidth={1.5} />
+              <circle cx={cx} cy={CY} r={Math.max(3, r * 0.1)} fill="#0f172a" />
+            </g>
+            {/* The mark that shows how far this gear has turned. */}
+            <line x1={cx} y1={CY - r * 0.28} x2={cx} y2={CY - r * 0.76} stroke="#0f172a" strokeWidth={3.5} strokeLinecap="round"
+              transform={`rotate(${angles[i] ?? 0} ${cx} ${CY})`} style={{ pointerEvents: 'none' }} />
+            <text data-aid="teeth" x={cx} y={CY + r + 22} textAnchor="middle" fontSize={13} fill="#f1f5f9" stroke="#1a1218" strokeWidth={3} paintOrder="stroke" style={{ pointerEvents: 'none' }}>
               {g.teeth} teeth
             </text>
             {arrows && (

@@ -33,6 +33,7 @@ import {
   LuminaPrompt,
   LuminaSectionLabel,
   type AnswerChoiceState,
+  paintCar,
 } from '../../../ui';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
@@ -135,7 +136,15 @@ const RaceTrack = ({ item, played, runKey, overlays }: { item: RaceItem; played:
     const L = item.trackLength, x = (sq: number) => LEFT + (sq / L) * (RIGHT - LEFT);
     const bottom = TOP + item.racers.length * LANE;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, W, H);
+    // The track lies on grass at night: a tarmac road with a kerb along each side.
+    const grass = ctx.createLinearGradient(0, 0, 0, H);
+    grass.addColorStop(0, '#0b1f2c'); grass.addColorStop(1, '#123a2b');
+    ctx.fillStyle = grass; ctx.fillRect(0, 0, W, H);
+    const road = ctx.createLinearGradient(0, TOP, 0, bottom);
+    road.addColorStop(0, '#232b3b'); road.addColorStop(1, '#171d2a');
+    ctx.fillStyle = road; ctx.fillRect(LEFT - 20, TOP - 3, RIGHT - LEFT + 40, bottom - TOP + 6);
+    ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 2;
+    for (const k of [TOP - 3, bottom + 3]) { ctx.beginPath(); ctx.moveTo(LEFT - 20, k); ctx.lineTo(RIGHT + 20, k); ctx.stroke(); }
     // Squares: a line at every square, its number on top.
     ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     for (let sq = 0; sq <= L; sq++) {
@@ -153,7 +162,7 @@ const RaceTrack = ({ item, played, runKey, overlays }: { item: RaceItem; played:
       ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.025)';
       ctx.fillRect(LEFT, TOP + i * LANE, RIGHT - LEFT, LANE);
       ctx.fillStyle = r.color; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillText(r.name, LEFT - 8, y);
+      ctx.fillText(r.name, LEFT - 24, y);
       const p = positionAt(item, r, t);
       // The trail: from where the car started to where it is now.
       ctx.strokeStyle = `${r.color}99`; ctx.lineWidth = 6; ctx.lineCap = 'round';
@@ -188,10 +197,8 @@ const RaceTrack = ({ item, played, runKey, overlays }: { item: RaceItem; played:
         ctx.fillStyle = '#FDE68A'; ctx.font = '10px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
         ctx.fillText(`${L - r.start} to go`, x(r.start) + 18, y - 12);
       }
-      // The car.
-      ctx.fillStyle = `${r.color}55`; ctx.beginPath(); ctx.arc(x(p), y, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = r.color; ctx.lineWidth = 2; ctx.stroke();
-      ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🚗', x(p), y + 1);
+      // The car, painted its own colour, its middle on the square it has reached.
+      paintCar(ctx, x(p), y, 34, r.color);
     });
     if (overlays.includes(GAP_BRACKET_LEVER) && item.other !== undefined && t >= duration) {
       const a = endOf(item, item.racers[item.target ?? 0]), b = endOf(item, item.racers[item.other]);

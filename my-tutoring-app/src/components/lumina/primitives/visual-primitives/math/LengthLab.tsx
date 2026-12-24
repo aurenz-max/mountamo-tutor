@@ -11,7 +11,9 @@ import {
   dropZoneStateClass,
   motion,
   type DropZoneState,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -337,7 +339,7 @@ function TilingWorkspace({ objectName, objectLength, objectColor, unitType, corr
                 className="flex items-center justify-center border border-white/20 bg-white/10 text-lg"
                 style={{ width: `${tileWidthPx}px`, height: '28px' }}
               >
-                {unitEmoji}
+                <LuminaDrawn set={drawnSet([unitEmoji])} emoji={unitEmoji} />
               </div>
             ))}
             {placedUnits === 0 && (

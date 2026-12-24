@@ -56,6 +56,18 @@ export const LuminaPlace = React.memo(function LuminaPlace({ place, w, h }: { pl
   }
 });
 
+/**
+ * A painted place behind an activity that draws on a <canvas>. Put it before the canvas in a `relative` box, give it the
+ * canvas's own class and style, and leave the canvas's sky unpainted. `ground` is where the ground starts, in canvas pixels.
+ */
+export const LuminaBackdrop = React.memo(function LuminaBackdrop({ place, w, h, ground, className = '', style }: { place: string; w: number; h: number; ground: number; className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden data-backdrop={place} className={`pointer-events-none absolute left-0 top-0 ${className}`} style={style}>
+      <Art.Scene w={w} h={h} place={place} ground={ground} time="night" moon={false} clouds={0} life={false} decor={false} />
+    </svg>
+  );
+});
+
 export type PartOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
 const SUN: Record<PartOfDay, { x: number; y: number }> = { morning: { x: 96, y: 74 }, afternoon: { x: 200, y: 42 }, evening: { x: 304, y: 74 }, night: { x: 330, y: 44 } };
 

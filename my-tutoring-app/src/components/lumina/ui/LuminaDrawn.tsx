@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import type { DrawnThing } from '../things/things';
+import { drawnSet, type DrawnThing } from '../things/things';
 
 export interface LuminaDrawnProps {
   /** From `drawnSet`, for everything on screen together. Null shows the emoji. */
@@ -9,24 +9,45 @@ export interface LuminaDrawnProps {
   emoji: string;
   /** How much larger than the emoji the drawing is, where its box has room. Real detail needs more of it than a face does. */
   grow?: number;
+  /** A pale rim, for a counted thing or a dark one. */
+  lift?: boolean;
 }
+
+/** A pale rim close round a drawing, so a dark or thin thing (a fish, a butterfly) is easy to find and count on a deep background. */
+const LIFT = 'brightness(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,0.5))';
 
 /**
  * A thing in an activity: Lumina's drawing of it, or its emoji. It is as large as the text around it, so it goes exactly
  * where the emoji was. Inside an <svg>, use `LuminaDrawnSvg`.
  */
-export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, grow = 1 }) => {
+export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, grow = 1, lift = false }) => {
   const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
   if (!thing) return <>{emoji}</>;
   return <img src={thing.src} alt={emoji} draggable={false} data-thing={thing.id} onError={() => setFailed(true)}
-    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em` }} />;
+    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em`, ...(lift ? { filter: LIFT } : {}) }} />;
 };
 
-/** A pale rim close round a drawing, so a dark or thin thing (a fish, a butterfly) is easy to find and count on a deep background. */
-const LIFT = 'brightness(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,0.5))';
+/**
+ * `drawnSet` for an activity that knows more than its emoji say: 🚂 stands for a freight train here, so it shows ours.
+ * `named` gives a drawing's name for an emoji ("🚂": ":freight-train"); the rest find their own. Still all or none.
+ */
+export function drawnSetAs(emoji: readonly string[], named: Readonly<Record<string, string>>): ReadonlyMap<string, DrawnThing> | null {
+  const set = drawnSet(emoji.map(e => named[e] ?? e));
+  return set && new Map(emoji.map(e => [e, set.get(named[e] ?? e)!]));
+}
+
+const PICTOGRAPH = '\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier})*(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier})*)*';
+/** Every emoji in a piece of text, whole ones: a joined emoji is one. For the `drawnSet` of text that carries pictures. */
+export const emojiIn = (text: string): string[] => text.match(new RegExp(PICTOGRAPH, 'gu')) ?? [];
+
+/** Text that has pictures in it ("Each 🧸 stands for 5", "🍎🍎🍎"): the words stay, the pictures are drawn. */
+export const LuminaDrawnText: React.FC<{ text: string } & Omit<LuminaDrawnProps, 'emoji'>> = ({ text, ...drawing }) => {
+  if (!drawing.set) return <>{text}</>;
+  return <>{text.split(new RegExp(`(${PICTOGRAPH})`, 'gu')).map((part, i) => (i % 2 ? <LuminaDrawn key={i} {...drawing} emoji={part} /> : part))}</>;
+};
 
 /** The same inside an <svg>, centred on (x, y). `size` is the emoji's font size. `lift` gives a drawing its pale rim. */
-export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; lift?: boolean; className?: string; style?: React.CSSProperties }> =
+export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; className?: string; style?: React.CSSProperties }> =
   ({ set, emoji, grow = 1, x, y, size, lift = false, className = 'select-none pointer-events-none', style }) => {
     const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
     if (!thing) return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} data-drawn-size={size} className={className} style={style}>{emoji}</text>;

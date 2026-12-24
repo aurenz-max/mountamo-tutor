@@ -29,7 +29,9 @@ import {
   LuminaScoreRing,
   interactive,
   type AnswerChoiceState,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -639,7 +641,8 @@ const FactFileSurface = ({ data, className, runtimePlanItemId }: FactFileProps) 
                         data-dropped={dropped || undefined}
                         data-lever={dropped ? 'drop-far-choice' : undefined}
                       >
-                        <span className="text-4xl" aria-hidden>{currentCheck.optionEmojis?.[i] ?? '⭐'}</span>
+                        <span className="text-4xl" aria-hidden><LuminaDrawn set={drawnSet(currentCheck.options.map((_, k) => currentCheck.optionEmojis?.[k] ?? '⭐'))}
+                          emoji={currentCheck.optionEmojis?.[i] ?? '⭐'} grow={1.3} lift /></span>
                         <span className="text-xs text-slate-300">{opt}</span>
                       </LuminaAnswerChoice>
                     );

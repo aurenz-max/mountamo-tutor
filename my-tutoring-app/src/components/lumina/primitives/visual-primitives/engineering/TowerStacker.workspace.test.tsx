@@ -31,6 +31,7 @@ vi.mock('../../../utils/SoundManager', () => ({ SoundManager: new Proxy({}, { ge
 vi.mock('../../../components/PhaseSummaryPanel', () => ({ default: () => <div>summary</div> }));
 vi.mock('../../build-layer/buildLayer', () => ({ useBuildWatcher: (o: unknown) => { seam.watch(o); return ''; } }));
 import TowerStacker, { type TowerStackerData } from './TowerStacker';
+import { shownIn } from '../../../ui/shownIn';
 
 beforeEach(() => { vi.clearAllMocks(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); seam.evaluationContext = null; });
@@ -92,7 +93,7 @@ it('opens on an empty area with no readouts; levers start bare; the watcher may 
   const h = mount([WIND6]);
   expect(h.placed()).toBe(0);
   expect(screen.getByRole('button', { name: "I'm done!" })).toHaveProperty('disabled', true);
-  expect(document.body.textContent).not.toMatch(/stability|center of gravity|wide base|%/i);
+  expect(shownIn(document.body)).not.toMatch(/stability|center of gravity|wide base|%/i);
   expect(h.view.container.querySelector('[data-lever]')).toBeNull();
   expect(demand(h)).toMatchObject({ kind: 'build_windproof', piecesPlaced: 0, towerHeight: 0, learnerWork: 'No pieces placed yet' });
   expect(workspaceOf(h).levers!.map(l => [l.id, l.kind, l.pulled])).toEqual([

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { NIGHT_EXPOSURE, nightBackground } from '../../../things/nightSky3d';
 import { makeSkyEnvironment } from '../engineering/airliner3d';
 import { buildHarbor, HARBOR_VIEWS, type HarborState, type HarborTarget, type HarborView, type HarborWorld, type Slot } from './buoyancy3d';
 import type { HarborThing } from './buoyancyModel';
@@ -58,8 +59,10 @@ const World: React.FC<Omit<BuoyancySceneProps, 'className'>> = props => {
   useEffect(() => {
     const env = makeSkyEnvironment(gl);
     scene.environment = env;
-    scene.background = new THREE.Color(0xbfe0f2);
-    return () => { scene.environment = null; scene.background = null; env.dispose(); };
+    const night = nightBackground();
+    scene.background = night;
+    gl.toneMappingExposure = NIGHT_EXPOSURE;
+    return () => { scene.environment = null; scene.background = null; env.dispose(); night.dispose(); };
   }, [gl, scene]);
 
   useEffect(() => { world.setThings(live.current.things, live.current.stands); }, [props.thingsKey, world]);
