@@ -1,24 +1,23 @@
 {
  "id": "saturn",
  "words": [
-  "Saturn",
-  "planet Saturn"
+  "saturn",
+  "planet saturn"
  ],
  "emoji": [
   "🪐"
  ],
  "kind": "nature",
- "subject": "a golden planet with wide rings",
- "about": "A planet with big rings made of ice and rock.",
+ "subject": "the planet Saturn, pale gold with wide flat rings",
+ "about": "A giant planet with rings round it.",
  "shows": [
   "space",
   "planets",
-  "rings",
   "letter S"
  ],
  "lesson": {
-  "category": "space",
-  "clue": "it has big rings around it",
+  "category": "nature",
+  "clue": "it is a planet with rings",
   "stand_in": "🪐"
  }
 }

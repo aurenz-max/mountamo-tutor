@@ -48,3 +48,4 @@ export function paint(name, u, up, side, p, body) {
   return band > -0.6 + fray && band < -0.3 + fray + 0.14 * clamp((0.8 - y) / 0.3) ? ['black', 1.15 * h] : ['white', h * (1 - 0.1 * clamp((0.7 - y) / 0.2))];
 }
 export const creature = { view: { from: [-5.2, 1.9, 7.8], to: [-0.05, 0.64, 0], fov: 16.6, size: 1000 }, motion: { seconds: 1.5, frames: 22 }, still: 0.36, step: 0.05, fill: 0.22, build, mats, paint, base: 'white', cell: 0.0098 };
+export { views } from './views.mjs';

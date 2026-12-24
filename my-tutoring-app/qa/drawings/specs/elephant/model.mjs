@@ -63,3 +63,4 @@ export function paint(name, u, up, side, p) {
   return ['hide', dust * (1 - 0.07 * fold)];
 }
 export const creature = { view: { from: [-5.6, 2.1, 9.4], to: [-0.12, 0.76, 0], fov: 15.5, size: 1000 }, motion: { seconds: 1.9, frames: 24 }, still: 0.33, step: 0.045, fill: 0.2, build, mats, paint, base: 'hide', cell: 0.0105 };
+export { views } from './views.mjs';

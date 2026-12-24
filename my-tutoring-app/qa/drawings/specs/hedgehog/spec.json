@@ -1,0 +1,23 @@
+{
+ "id": "hedgehog",
+ "words": [
+  "hedgehog"
+ ],
+ "emoji": [
+  "🦔"
+ ],
+ "kind": "animal",
+ "subject": "a small brown hedgehog covered in spines",
+ "about": "A small animal that rolls into a prickly ball.",
+ "shows": [
+  "garden",
+  "forest",
+  "prickly",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it is prickly and rolls into a ball when it is scared",
+  "stand_in": "🦔"
+ }
+}

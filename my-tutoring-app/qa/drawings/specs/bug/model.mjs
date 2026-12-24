@@ -31,3 +31,4 @@ export function paint(name, u, up, side, p) {
   return ['green', pits * (1 - 0.62 * line) * (inside ? 1.14 : x < collar ? 1.02 : 0.88) * (1 + 0.5 * clamp((z - 0.36) / 0.05))];
 }
 export const creature = { view: { from: [-3.4, 5.6, 4.0], to: [-0.12, 0.16, 0], fov: 13.5, size: 1000 }, motion: { seconds: 0.7, frames: 20 }, still: 0.15, step: 0.05, fill: 0.24, build, mats, paint, base: 'green', cell: 0.0068 };
+export { views } from './views.mjs';

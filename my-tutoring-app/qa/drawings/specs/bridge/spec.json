@@ -7,18 +7,18 @@
  "emoji": [
   "🌉"
  ],
- "kind": "place",
- "subject": "a red bridge over blue water",
- "about": "It lets people and cars cross over water.",
+ "kind": "building",
+ "subject": "a red suspension bridge over blue water",
+ "about": "A road that goes over water.",
  "shows": [
-  "crossing",
-  "water",
   "building",
+  "roads",
+  "rivers",
   "letter B"
  ],
  "lesson": {
   "category": "places",
-  "clue": "cars drive on it to cross over the water",
+  "clue": "cars drive on it to get over the water",
   "stand_in": "🌉"
  }
 }

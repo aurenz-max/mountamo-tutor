@@ -1,0 +1,25 @@
+{
+ "id": "carousel-horse",
+ "words": [
+  "carousel horse",
+  "carousel",
+  "merry-go-round"
+ ],
+ "emoji": [
+  "🎠"
+ ],
+ "kind": "toy",
+ "subject": "a white carousel horse on a golden pole",
+ "about": "A pretend horse that goes round and round at the fair.",
+ "shows": [
+  "fair",
+  "rides",
+  "park",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you sit on it at the fair and it goes round and round",
+  "stand_in": "🎠"
+ }
+}
