@@ -27,7 +27,8 @@
     "Written by Claude Code from hopper entry clock-shop (12-07). The hands are geared like a real clock: the long hand moves in 5-minute steps and carries the hour past 12, the short hand snaps to hours and half hours and the long hand follows. So a child cannot set the short hand on 7 and the long hand on 6 apart; at half past the short hand is drawn halfway.",
     "Clock drawing taken from station-clocks (CANVAS_MANIPULATIVES clock). Start times keep the two hands apart so each can be grabbed.",
     "Read 12-07: on the small clocks the numerals sat on the tick marks, and the long hand covered the numeral it pointed at; numerals moved in on small faces and both hands shortened.",
-    "Eval 12-07: the plays' aim points moved out to the numerals' ring, where a child aims and the half-hour places are 31px apart; the hands still snap by angle."
+    "Eval 12-07: the plays' aim points moved out to the numerals' ring, where a child aims and the half-hour places are 31px apart; the hands still snap by angle.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

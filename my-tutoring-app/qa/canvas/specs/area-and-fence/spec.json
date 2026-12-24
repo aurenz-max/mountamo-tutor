@@ -13,7 +13,8 @@
     "The last garden is drawn small under the grid with no numbers, so the minimal pair (same tiles, new shape) is in view; the 'same tiles, same fence' misrule is computed from it (params.last), which is the previous problem's garden and key on problems 2, 3 and 5.",
     "The fence is drawn on the garden's edge; rails and posts show only on the first problem and on the fence problem (where the rails come from the tray). No side lengths, no fence count and no tile count are printed.",
     "Problem 4 fixes the fence instead of the tiles: the tray holds 16 rails, the other garden is the 2 by 6, and the child says the tiles. Problem 5 puts a shed in the corner, so 12 tiles make an L.",
-    "Eval 11-22 (blind rated problem 5 too-hard; judge: count the L fence): problem 5 draws rails and posts so the 18 units around the L can be counted, and its last garden is the 4 by 3 of problem 1 (same 12 tiles, 14 fence) instead of the 16-tile 4 by 4."
+    "Eval 11-22 (blind rated problem 5 too-hard; judge: count the L fence): problem 5 draws rails and posts so the 18 units around the L can be counted, and its last garden is the 4 by 3 of problem 1 (same 12 tiles, 14 fence) instead of the 16-tile 4 by 4.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

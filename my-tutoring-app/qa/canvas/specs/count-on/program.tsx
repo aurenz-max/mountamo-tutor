@@ -81,7 +81,8 @@ function Display({ params, lumina }) {
       return (
         <g key={id} id={id} transform={`translate(${s.x}, ${s.y})`} onPointerDown={() => tap(id)} style={{ cursor: 'pointer' }}>
           <circle r={R + 2} fill="#0f172a" />
-          <circle r={R} fill="#ef4444" stroke={on ? '#22d3ee' : '#7f1d1d'} strokeWidth={on ? 5 : 2} />
+          <circle r={R} fill="#dc2626" stroke={on ? '#22d3ee' : '#fca5a5'} strokeWidth={on ? 5 : 2} />
+        <circle r={R} fill={Art.fill.shade} />
           <circle r={R - 11} fill="none" stroke="#fca5a5" strokeWidth="2" opacity="0.6" />
         </g>
       );
@@ -97,16 +98,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Cup Count" caption="Tap a counter to count it. Tap the cup to peek, or drag it.">
       <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height={H} fill="#0f172a" />
+        <rect width="680" height={H} fill="#0f172a" /><Art.Defs />
         <rect x="16" y={pileTop - 26} width="648" height={maxRows * S + 40} rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {!up && pile('L')}
         {!up && pile('R')}
         <g id="cup" transform={`translate(${cupX}, ${cupY})`} onPointerDown={grab} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
           <g opacity={up ? 0.3 : 1} style={{ pointerEvents: up ? 'none' : 'auto' }}>
-            <path d={cupPath} fill="#b45309" stroke="#78350f" strokeWidth="3" />
-            <rect x={-w2 - 4} y={cupH - 10} width={cupW + 8} height="12" rx="6" fill="#92400e" stroke="#78350f" strokeWidth="2" />
+            <path d={cupPath} fill={Art.fill.clay} stroke="#fdba74" strokeWidth="2.5" />
+            <rect x={-w2 - 4} y={cupH - 10} width={cupW + 8} height="12" rx="6" fill={Art.fill.clay} stroke="#fdba74" strokeWidth="2" />
           </g>
-          <circle cx="0" cy="38" r="29" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
+          <circle cx="0" cy="38" r="29" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2" />
           <text x="0" y="40" textAnchor="middle" dominantBaseline="middle" fontSize="32" fontWeight="800" fill="#451a03">{size[cupOn]}</text>
         </g>
         {up && pile('L')}

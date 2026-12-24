@@ -12,7 +12,8 @@
     "Widened the wire gap (bead spacing 46 to 44, wire 60-620) so the slid group and the rest read as two groups; the card rack widened to match.",
     "Eval heal: asks for problems 3 and 4 shortened to 18 and 17 words (were 25 and 22) for the K-1 reading budget; the task and limits are unchanged.",
     "Judge heal 11-22: problem 3 keeps the number card up (showCard true), so a K child regroups 8 and 7 into ten and five against a number they can see instead of one they must count and hold; the ask names the card.",
-    "Judge heal 11-22: problem 4 flashes the picture card for 5 s (was 2.5 s) and draws its beads at radius 10 on a wider card (were radius 7), so a K child can see the fives and count the rest before it turns over."
+    "Judge heal 11-22: problem 4 flashes the picture card for 5 s (was 2.5 s) and draws its beads at radius 10 on a wider card (were radius 7), so a K child can see the fives and count the rest before it turns over.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

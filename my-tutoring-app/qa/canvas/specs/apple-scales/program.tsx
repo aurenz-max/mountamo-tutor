@@ -57,10 +57,11 @@ function Display({ params, lumina }) {
 
   const basket = (n, x, y) => (
     <g>
-      <path d={`M${x - 30} ${y - 6} L${x + 30} ${y - 6} L${x + 24} ${y + 26} L${x - 24} ${y + 26} Z`} fill="#b45309" stroke="#78350f" strokeWidth="2" />
-      <path d={`M${x - 22} ${y - 6} Q${x} ${y - 34} ${x + 22} ${y - 6}`} fill="none" stroke="#78350f" strokeWidth="3" />
+      <path d={`M${x - 30} ${y - 6} L${x + 30} ${y - 6} L${x + 24} ${y + 26} L${x - 24} ${y + 26} Z`} fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1.8" />
+      {[1, 2].map((k) => <path key={k} d={`M${x - 29 + k * 1.6} ${y - 6 + k * 10} H${x + 29 - k * 1.6}`} stroke="#431407" strokeWidth="1.5" opacity="0.55" />)}
+      <path d={`M${x - 22} ${y - 6} Q${x} ${y - 34} ${x + 22} ${y - 6}`} fill="none" stroke="#fdba74" strokeWidth="3" />
       {showApples
-        ? Array.from({ length: n }, (_, k) => <circle key={k} cx={x - 18 + (k % 5) * 9} cy={y - 12 - Math.floor(k / 5) * 9} r="5" fill="#ef4444" stroke="#7f1d1d" strokeWidth="1" />)
+        ? Array.from({ length: n }, (_, k) => <circle key={k} cx={x - 18 + (k % 5) * 9} cy={y - 12 - Math.floor(k / 5) * 9} r="5" fill="#ef4444" stroke="#fecaca" strokeWidth="1" />)
         : null}
       <rect x={x - 15} y={y + 2} width="30" height="20" rx="4" fill="#fef3c7" />
       <text x={x} y={y + 13} textAnchor="middle" dominantBaseline="middle" fontSize="17" fontWeight="800" fill="#422006">{n}</text>
@@ -80,7 +81,7 @@ function Display({ params, lumina }) {
     <g id={'pan-' + (side === 'L' ? 'left' : 'right')}>
       <line x1={PAN[side].x - 100} y1={PAN[side].y - 4} x2={PAN[side].x} y2="96" stroke="#94a3b8" strokeWidth="2" />
       <line x1={PAN[side].x + 100} y1={PAN[side].y - 4} x2={PAN[side].x} y2="96" stroke="#94a3b8" strokeWidth="2" />
-      <path d={`M${PAN[side].x - 112} ${PAN[side].y - 4} Q${PAN[side].x} ${PAN[side].y + 40} ${PAN[side].x + 112} ${PAN[side].y - 4} Z`} fill="#cbd5e1" stroke="#64748b" strokeWidth="2" />
+      <path d={`M${PAN[side].x - 112} ${PAN[side].y - 4} Q${PAN[side].x} ${PAN[side].y + 40} ${PAN[side].x + 112} ${PAN[side].y - 4} Z`} fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="2" />
       <rect x={PAN[side].x - 112} y={PAN[side].y - 110} width="224" height="110" fill="transparent" />
     </g>
   );
@@ -90,12 +91,12 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Apple Scales" caption="Drag a basket onto a pan, or back to the tray.">
       <svg ref={svgRef} viewBox="0 0 680 420" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="420" fill="#0f172a" />
-        <path d="M300 316 L340 104 L380 316 Z" fill="#475569" stroke="#334155" strokeWidth="2" />
-        <rect x="280" y="306" width="120" height="14" rx="4" fill="#334155" />
-        <rect x="150" y="88" width="380" height="14" rx="6" fill="#64748b" stroke="#475569" strokeWidth="2" />
-        <circle cx="340" cy="95" r="10" fill="#e2e8f0" stroke="#475569" strokeWidth="2" />
-        <rect x="333" y="104" width="14" height="26" rx="3" fill="#a16207" />
+        <rect width="680" height="420" fill="#0f172a" /><Art.Defs />
+        <path d="M300 316 L340 104 L380 316 Z" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="2" />
+        <rect x="280" y="306" width="120" height="14" rx="4" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.5" />
+        <rect x="150" y="88" width="380" height="14" rx="6" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="2" />
+        <circle cx="340" cy="95" r="10" fill={Art.fill.gold} stroke="#fde68a" strokeWidth="2" />
+        <rect x="333" y="104" width="14" height="26" rx="3" fill={Art.fill.wood} />
         {pan('L')}{pan('R')}
         {left.map((n, k) => { const s = panSlot('L', k); return <g key={'l' + k} id={'given-left-' + k}>{basket(n, s.x, s.y)}</g>; })}
         {right.map((n, k) => { const s = panSlot('R', k); return <g key={'r' + k} id={'given-right-' + k}>{basket(n, s.x, s.y)}</g>; })}

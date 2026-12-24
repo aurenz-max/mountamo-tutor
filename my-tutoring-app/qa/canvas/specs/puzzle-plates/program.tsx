@@ -143,7 +143,7 @@ function Display({ params, lumina }) {
       <g key={p.id} id={'piece-' + p.id} transform={'translate(' + c.x + ',' + c.y + ')'} onPointerDown={(e) => grab(j, e)} onPointerUp={(e) => { e.stopPropagation(); drop(e); }} style={{ cursor: 'grab', touchAction: 'none' }}>
         <rect x={m.x - 26} y={m.y - 24} width="52" height="48" fill="transparent" />
         <path d={piecePath(p)} fill={FILL[kind]} stroke={CRUST[kind]} strokeWidth="5" strokeLinejoin="round" />
-        <path d={piecePath(p)} fill="none" stroke="#7c2d12" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={piecePath(p)} fill="none" stroke="#fff1f2" strokeWidth="1.3" strokeLinejoin="round" />
       </g>
     );
   };
@@ -151,8 +151,9 @@ function Display({ params, lumina }) {
   const plate = (x, y, r, id) => (
     <g id={id}>
       <ellipse cx={x} cy={y + 6} rx={r} ry={r} fill="#0b1220" opacity="0.6" />
-      <circle cx={x} cy={y} r={r} fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-      <circle cx={x} cy={y} r={r - 12} fill="none" stroke="#cbd5e1" strokeWidth="2" />
+      <circle cx={x} cy={y} r={r} fill="#dbe4f0" stroke="#f8fafc" strokeWidth="2" />
+      <circle cx={x} cy={y} r={r} fill={Art.fill.shade} opacity="0.6" />
+      <circle cx={x} cy={y} r={r - 12} fill="none" stroke="#93c5fd" strokeWidth="1.5" />
     </g>
   );
 
@@ -170,9 +171,9 @@ function Display({ params, lumina }) {
     return (
       <Panel title="Puzzle Plates" caption="Drag one piece to the bear's plate. Drag it back to change your mind.">
         <svg ref={svgRef} viewBox="0 0 680 430" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-          <rect width="680" height="430" fill="#0f172a" />
+          <rect width="680" height="430" fill="#0f172a" /><Art.Defs />
           {pies.map((p, i) => { const c = homeCentre(i); return <g key={i}>{plate(c.x, c.y, bigPlate && p.parts === 4 ? 104 : 72, 'plate-' + i)}</g>; })}
-          <text x={BEAR.x - 60} y={BEAR.y + 30} textAnchor="middle" dominantBaseline="middle" fontSize="80">🐻</text>
+          <Drawn x={BEAR.x - 60} y={BEAR.y + 30} textAnchor="middle" dominantBaseline="middle" fontSize="110" lift>🐻</Drawn>
           <g id="bear-plate">{plate(BEAR.x + 120, BEAR.y + 10, 64, 'bear-plate-dish')}</g>
           {order.map(drawPiece)}
         </svg>
@@ -183,7 +184,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Puzzle Plates" caption="Drag the pieces onto the plates. Drag a tag under a plate.">
       <svg ref={svgRef} viewBox="0 0 680 430" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="430" fill="#0f172a" />
+        <rect width="680" height="430" fill="#0f172a" /><Art.Defs />
         {pies.map((_, i) => (
           <g key={i}>
             {plate(plateX(i), PLATE_Y, 76, 'plate-' + i)}

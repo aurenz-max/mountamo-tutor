@@ -31,7 +31,8 @@
     "Avoided from the bus-stop judge: no answer and no \"left\" amount is 5 or 10 (rows are in fives), the jar and the 15 places are larger than every wrong build, each problem adds one thing, the note is on the jar it counts, crackers are radius 22.",
     "Every problem stays within 10, so the wrapper and the missing start are each the only new thing. The jar has 15 places and the params allow teen starts; none is in the spec yet.",
     "Judge round 1, 11-28: the plate's spots for the eaten crackers were dashed circles like the jar's places but could not be tapped; they are now dark filled spots, so only the jar reads as a place to put a cracker. A tap on the jar after Eat now puts the crackers back and also adds or takes one. The whole jar, with its note, takes a tap on problems 1 and 2.",
-    "Near: bus-stop (add-to, change and start unknown), party-chairs (missing part of a whole). This one is a take-from story."
+    "Near: bus-stop (add-to, change and start unknown), party-chairs (missing part of a whole). This one is a take-from story.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {
