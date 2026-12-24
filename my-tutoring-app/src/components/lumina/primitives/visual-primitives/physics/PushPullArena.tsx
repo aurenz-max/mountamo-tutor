@@ -47,7 +47,9 @@ import {
   LuminaButton,
   LuminaChallengeCounter,
   LuminaSlider,
+  LuminaBackdrop, LuminaDrawn, loadDrawn, standDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation } from '../../../evaluation';
 import type { PushPullArenaMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -141,12 +143,23 @@ const FRICTION_COEFFICIENTS: Record<ArenaSurface, number> = {
   grass: 0.40,
 };
 
-const SURFACE_COLORS: Record<ArenaSurface, { ground: string; bg: string; label: string }> = {
-  ice: { ground: '#B3E5FC', bg: '#0D47A1', label: 'Ice' },
-  wood: { ground: '#8D6E63', bg: '#3E2723', label: 'Wood Floor' },
-  carpet: { ground: '#7B1FA2', bg: '#4A148C', label: 'Carpet' },
-  grass: { ground: '#66BB6A', bg: '#1B5E20', label: 'Grass' },
+/** Each surface as it is: its top and bottom colours, its marks, and the place it is found in. */
+const SURFACE_COLORS: Record<ArenaSurface, { ground: [string, string]; mark: string; place: string; label: string }> = {
+  ice: { ground: ['#cdeaf8', '#4f8fb3'], mark: 'rgba(255,255,255,0.75)', place: 'snow', label: 'Ice' },
+  wood: { ground: ['#b57d48', '#5e3819'], mark: 'rgba(40,20,6,0.55)', place: 'room', label: 'Wood Floor' },
+  carpet: { ground: ['#7a3f63', '#3c1b33'], mark: 'rgba(255,214,236,0.28)', place: 'room', label: 'Carpet' },
+  grass: { ground: ['#3f8f50', '#133a22'], mark: 'rgba(150,235,140,0.6)', place: 'meadow', label: 'Grass' },
 };
+
+/** The marks that tell the surfaces apart: slide streaks on ice, planks, the carpet's pile, blades of grass. */
+function markSurface(ctx: CanvasRenderingContext2D, surface: ArenaSurface, w: number, h: number) {
+  ctx.strokeStyle = SURFACE_COLORS[surface].mark; ctx.lineWidth = 1.2; ctx.beginPath();
+  if (surface === 'ice') for (let i = 0; i < 9; i++) { const x = (i * 97) % w, y = GROUND_Y + 14 + (i * 23) % Math.max(1, h - GROUND_Y - 20); ctx.moveTo(x, y); ctx.lineTo(x + 34, y - 5); }
+  if (surface === 'wood') for (let y = GROUND_Y + 14, r = 0; y < h; y += 14, r++) { ctx.moveTo(0, y); ctx.lineTo(w, y); for (let x = (r % 2) * 60 + 40; x < w; x += 120) { ctx.moveTo(x, y - 14); ctx.lineTo(x, y); } }
+  if (surface === 'carpet') for (let y = GROUND_Y + 5, r = 0; y < h; y += 7, r++) for (let x = (r % 2) * 4; x < w; x += 8) { ctx.moveTo(x, y); ctx.lineTo(x + 1.5, y - 4); }
+  if (surface === 'grass') for (let i = 0; i < w / 5; i++) { const x = i * 5 + (i * 7) % 4, y = GROUND_Y + 2 + ((i * 13) % 5) * 9; ctx.moveTo(x, y); ctx.lineTo(x + (i % 3) - 1, y - 7 - (i % 3) * 2); }
+  ctx.stroke();
+}
 
 const PHASE_TYPE_CONFIG: Record<string, { label: string; icon: string }> = {
   observe: { label: 'Observe', icon: '👀' },
@@ -284,16 +297,13 @@ function drawArena(
 
   const surfaceStyle = SURFACE_COLORS[state.surface];
 
-  // Sky gradient
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-  skyGrad.addColorStop(0, '#0F172A');
-  skyGrad.addColorStop(1, surfaceStyle.bg);
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, w, GROUND_Y);
-
-  // Ground
-  ctx.fillStyle = surfaceStyle.ground;
+  // Ground. The place behind it is painted under the canvas (LuminaBackdrop).
+  const soil = ctx.createLinearGradient(0, GROUND_Y, 0, h);
+  soil.addColorStop(0, surfaceStyle.ground[0]);
+  soil.addColorStop(1, surfaceStyle.ground[1]);
+  ctx.fillStyle = soil;
   ctx.fillRect(0, GROUND_Y, w, h - GROUND_Y);
+  markSurface(ctx, state.surface, w, h);
 
   // Ground texture line
   ctx.strokeStyle = 'rgba(255,255,255,0.15)';
@@ -304,7 +314,9 @@ function drawArena(
   ctx.stroke();
 
   // Surface label
-  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillStyle = 'rgba(15,23,42,0.7)';
+  ctx.beginPath(); ctx.roundRect(w - 84, h - 24, 80, 19, 6); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
   ctx.font = '11px sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText(surfaceStyle.label, w - 10, h - 10);
@@ -331,7 +343,8 @@ function drawArena(
     ctx.fill();
   }
 
-  // Objects
+  // Objects, all of them drawn or none
+  const set = drawnSet(state.objects.map(o => o.emoji));
   for (const obj of state.objects) {
     const r = obj.radius;
     const cx = obj.x;
@@ -343,28 +356,17 @@ function drawArena(
     ctx.ellipse(cx, OBJECT_Y + 2, r * 0.8, 4, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Body
-    ctx.fillStyle = obj.color;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Highlight
-    ctx.fillStyle = 'rgba(255,255,255,0.2)';
-    ctx.beginPath();
-    ctx.arc(cx - r * 0.25, cy - r * 0.25, r * 0.4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Emoji
-    ctx.font = `${Math.max(16, r)}px sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(obj.emoji, cx, cy);
+    // The thing itself, standing on the ground, as wide as the ball it moves as
+    standDrawn(ctx, set, obj.emoji, cx, OBJECT_Y + 1, r * 2.1);
 
     // Weight label
-    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = 'rgba(11,18,36,0.85)';
+    ctx.lineWidth = 3;
     ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
+    ctx.strokeText(`${obj.name} (${obj.mass}kg)`, cx, cy + r + 6);
     ctx.fillText(`${obj.name} (${obj.mass}kg)`, cx, cy + r + 6);
 
     // Force arrow
@@ -663,6 +665,14 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
     };
   });
   const runPresetForceRef = useRef(runPresetForce);
+  const sceneSurface = currentChallenge?.surface;
+  // A drawing arrives a moment after the arena is first painted: paint the arena again as it stands.
+  const sceneEmoji = [currentChallenge?.objectEmoji, currentChallenge?.object2Emoji].filter(Boolean).join(' ');
+  useEffect(() => loadDrawn(drawnSet(sceneEmoji ? sceneEmoji.split(' ') : []), () => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (ctx) drawArena(ctx, physicsRef.current, window.devicePixelRatio || 1, showForceArrows, showMotionReadout);
+  }), [sceneEmoji, showForceArrows, showMotionReadout]);
+
   runPresetForceRef.current = runPresetForce;
 
   // ── Canvas setup & animation loop (unchanged) ────────────────────
@@ -765,9 +775,10 @@ function PushPullArenaSurface({ data, className = '', runtimePlanItemId }: PushP
             <PipDock />
             <PipWorkspace>
             <div data-pip-object="stimulus" className="relative rounded-lg overflow-hidden border border-white/10">
+              {sceneSurface && <LuminaBackdrop place={SURFACE_COLORS[sceneSurface].place} w={CANVAS_W} h={CANVAS_H} ground={GROUND_Y} style={{ width: CANVAS_W, height: CANVAS_H }} />}
               <canvas
                 ref={canvasRef}
-                className="w-full"
+                className="relative w-full"
                 style={{ maxWidth: CANVAS_W, aspectRatio: `${CANVAS_W}/${CANVAS_H}` }}
               />
               {/* mark_the_hand: where every force comes from, the same picture on a push and a pull item. */}
@@ -907,7 +918,7 @@ function ArenaLeverStrip({ challenge, forceModel, setup, pushModel }: {
         <div data-lever="same-push-model" aria-label="Same push model" className="flex flex-col gap-1 rounded-lg bg-white/5 border border-white/10 p-2">
           {[{ thing: pushModel.light, track: 'w-28' }, { thing: pushModel.heavy, track: 'w-6' }].map(({ thing, track }) => (
             <div key={thing.name} className="flex items-center gap-2">
-              <span className="text-xl">{thing.emoji}</span><WeightBlocks count={thing.weight} />
+              <span className="text-xl"><LuminaDrawn set={drawnSet([pushModel.light.emoji, pushModel.heavy.emoji])} emoji={thing.emoji} grow={1.3} /></span><WeightBlocks count={thing.weight} />
               <span data-track className={`inline-block h-1 rounded bg-amber-300 ${track}`} />
             </div>
           ))}

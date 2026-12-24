@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { NIGHT_EXPOSURE, nightBackground } from '../../../things/nightSky3d';
 import {
   buildIsland, buildKitchenTable, ISLAND_VIEW, VOLCANO_VIEW, type IslandSceneState, type VolcanoSceneState,
 } from './volcano3d';
@@ -26,7 +27,7 @@ function startView(aspect: number, v: View) {
 }
 
 const World: React.FC<Omit<VolcanoSceneProps, 'className'>> = props => {
-  const { scene, size, camera } = useThree();
+  const { gl, scene, size, camera } = useThree();
   const controls = useRef<OrbitControlsImpl | null>(null);
   const island = props.world === 'island';
   const view = island ? ISLAND_VIEW : VOLCANO_VIEW;
@@ -36,9 +37,11 @@ const World: React.FC<Omit<VolcanoSceneProps, 'className'>> = props => {
   live.current = props;
   useEffect(() => () => world.dispose(), [world]);
   useEffect(() => {
-    scene.background = new THREE.Color(island ? 0x9fd0ee : 0x24324a);
-    return () => { scene.background = null; };
-  }, [scene, island]);
+    const night = nightBackground();
+    scene.background = night;
+    if (island) gl.toneMappingExposure = NIGHT_EXPOSURE;
+    return () => { scene.background = null; night.dispose(); };
+  }, [gl, scene, island]);
   useEffect(() => {
     const { target, pos } = startView(size.width / Math.max(1, size.height), view);
     camera.position.copy(pos);

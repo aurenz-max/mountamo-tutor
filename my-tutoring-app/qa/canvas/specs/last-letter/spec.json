@@ -9,7 +9,8 @@
   "from": "written by Claude Code (no model call) as a step of the word ladder under Make a Word, USER 2026-12-21",
   "program": "program.tsx",
   "polish": [
-    "The first two letters are fixed; the child adds the last one. Each bin makes other real words (cat, bug, dot, sub), so the miss is a real word that is not the picture."
+    "The first two letters are fixed; the child adds the last one. Each bin makes other real words (cat, bug, dot, sub), so the miss is a real word that is not the picture.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

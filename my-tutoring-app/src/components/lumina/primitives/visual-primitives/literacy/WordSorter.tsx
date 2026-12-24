@@ -27,7 +27,9 @@ import {
   LuminaReadAloudGlyph,
   type DropZoneState,
   LuminaPicture,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet, namesColour } from '../../../things/things';
 import { useActivityPictures, type PictureWord } from '../../../utils/pictures';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { WordSorterMetrics } from '../../../evaluation/types';
@@ -142,6 +144,9 @@ const MODE_META: Record<
 
 const MAT_COLORS = ['text-violet-300', 'text-sky-300', 'text-emerald-300'];
 
+/** The drawings for pictures shown together, or null. A group or word that names a colour keeps its emoji, whose colour is the clue. */
+const sorterArt = (words: string[], emoji: (string | undefined)[]) => namesColour(words) ? null : drawnSet(emoji.filter((e): e is string => !!e));
+
 const sorterPictureWords = (item: WordSorterItem): PictureWord[] => (item.emoji ? [{ word: item.word, emoji: item.emoji }] : []);
 
 // ============================================================================
@@ -245,6 +250,12 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
    *  clickable: the child says the group out loud. */
   // The tier's aids plus the pulled levers.
   const aids = aidsOnScreen(currentItem, pulledLevers);
+  const filed = Array.from(placedByChoice.values()).flat();
+  const filedArt = sorterArt(filed.map(p => p.word), filed.map(p => p.emoji));
+
+  /** One set for the word card and the choices beside it, so the page is all drawings or all emoji. */
+  const pageArt = sorterArt([currentItem.word, ...currentItem.choices], [currentItem.emoji, ...currentItem.choiceEmojis]);
+  const cardPictures = pictures.state === 'emoji' && !pageArt ? { state: 'emoji' as const } : pictures;
 
   const renderMats = (item: WordSorterItem) => (
     <div className={`grid gap-4 ${item.choices.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
@@ -260,7 +271,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
           <div key={label} className="w-full">
             <div className="mb-3 flex flex-col items-center gap-1">
               {aids.showChoiceEmojis && item.choiceEmojis[idx] && (
-                <span data-lever="group-picture" className="text-4xl leading-none">{item.choiceEmojis[idx]}</span>
+                <span data-lever="group-picture" className="text-4xl leading-none"><LuminaDrawn set={pageArt} emoji={item.choiceEmojis[idx]} word={item.choices[idx]} grow={1.25} /></span>
               )}
               <h3
                 className={`font-bold text-center ${MAT_COLORS[idx] ?? MAT_COLORS[0]} ${
@@ -283,7 +294,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
                       isPreReader ? 'text-base' : 'text-xs'
                     }`}
                   >
-                    {p.emoji && <span className="mr-1">{p.emoji}</span>}
+                    {p.emoji && <span className="mr-1"><LuminaDrawn set={filedArt} emoji={p.emoji} word={p.word} grow={1.4} /></span>}
                     {p.word}
                   </LuminaBadge>
                 ))
@@ -323,7 +334,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
               : 'bg-white/5 border-white/15 text-slate-200'}
           `}
         >
-          {item.choiceEmojis[idx] && <span className="mr-1.5">{item.choiceEmojis[idx]}</span>}
+          {item.choiceEmojis[idx] && <span className="mr-1.5"><LuminaDrawn set={pageArt} emoji={item.choiceEmojis[idx]} word={item.choices[idx]} grow={1.4} /></span>}
           {text}
         </span>
       ))}
@@ -391,7 +402,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
             <div className="flex justify-center">
               <div data-pip-object="word"
                 className="flex flex-col items-center gap-2 rounded-3xl border-2 border-white/15 bg-white/5 px-10 py-6">
-                {currentItem.emoji && <LuminaPicture set={pictures} word={currentItem.word} emoji={currentItem.emoji} emojiSize="text-7xl leading-none" className="h-40 w-60" />}
+                {currentItem.emoji && <LuminaPicture set={cardPictures} word={currentItem.word} emoji={currentItem.emoji} emojiSize="text-7xl leading-none" className="h-40 w-60" />}
                 <span className={`font-bold text-slate-100 ${currentItem.emoji ? 'text-2xl' : 'text-4xl'}`}>
                   {currentItem.word}
                 </span>

@@ -15,7 +15,9 @@ import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from '
 import {
   LuminaBadge, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle,
   LuminaChallengeCounter, LuminaPanel, LuminaReadAloudGlyph,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { ThreeDShapeExplorerMetrics } from '../../../evaluation/types';
@@ -341,7 +343,7 @@ function ThreeDShapeExplorerSurface({ data, className, runtimePlanItemId }: Thre
   if (!items.length) return <LuminaCard className={className}><LuminaCardContent className="p-8 text-center text-slate-300">These shape challenges could not make a safe spoken activity. Please generate them again.</LuminaCardContent></LuminaCard>;
 
   const renderStimulus = (current: ThreeDShapeItem) => {
-    if (current.kind === 'match_object') return <LuminaPanel className="mx-auto max-w-sm p-6 text-center"><div className="text-7xl" aria-hidden>{current.emoji || '🧩'}</div><p className="mt-3 text-xl font-semibold text-slate-100">{current.objectName}</p></LuminaPanel>;
+    if (current.kind === 'match_object') return <LuminaPanel className="mx-auto max-w-sm p-6 text-center"><div className="text-7xl" aria-hidden><LuminaDrawn set={drawnSet([current.emoji || '🧩'])} emoji={current.emoji || '🧩'} lift /></div><p className="mt-3 text-xl font-semibold text-slate-100">{current.objectName}</p></LuminaPanel>;
     if (current.kind === 'solve_riddle' && !revealItem) return <LuminaPanel className="mx-auto max-w-lg p-5"><div className="mb-3 text-center text-6xl" aria-hidden>?</div><ul className="space-y-2 text-base text-slate-200">{(current.clues ?? []).map((clue) => <li key={clue}>• {clue}</li>)}</ul></LuminaPanel>;
     if (current.kind === 'classify_dimension' && current.shape && !current.is3d) return <div className="flex justify-center"><Shape2DSVG shape={current.shape} /></div>;
     const shape = current.shape3d ?? (current.shape as string | undefined);
@@ -364,7 +366,7 @@ function ThreeDShapeExplorerSurface({ data, className, runtimePlanItemId }: Thre
       {on(EDGE_VIEW) && <EdgeView item={sessionItem} />}
       {on(SOLID_SHELF) && <SolidShelf />}
       {object && <ModelCard lever={MODEL_OBJECT} label={`${object.object} · ${SHAPE_LABELS[object.shape]}`}>
-        <span aria-hidden className="text-4xl">{object.emoji}</span><Shape3DSVG shape={object.shape} size={64} />
+        <span aria-hidden className="text-4xl"><LuminaDrawn set={drawnSet([object.emoji])} emoji={object.emoji} lift /></span><Shape3DSVG shape={object.shape} size={64} />
       </ModelCard>}
       {model && <ModelCard lever={MODEL_PROPERTY} label={SHAPE_LABELS[model.shape]}><ModelPropertyPicture model={model} /></ModelCard>}
     </>;

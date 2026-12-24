@@ -118,7 +118,15 @@ const ThermometerStation = ({ reading, mark }: { reading: number; mark: number |
     <svg viewBox="0 0 220 190" className="h-56 w-full max-w-xs" role="img" aria-label={`Thermometer reading ${reading} degrees Celsius`}>
       {/* Beaker of water */}
       <path d="M20 70 L20 175 Q20 182 28 182 L112 182 Q120 182 120 175 L120 70" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="2" />
-      <rect x="22" y="100" width="96" height="80" rx="4" fill="rgba(96,165,250,0.18)" />
+      <defs>
+        <linearGradient id="beaker-glass" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#020617" stopOpacity="0.35" /><stop offset="0.16" stopColor="#fff" stopOpacity="0.02" />
+          <stop offset="0.2" stopColor="#fff" stopOpacity="0.24" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.03" /><stop offset="1" stopColor="#020617" stopOpacity="0.4" />
+        </linearGradient>
+      </defs>
+      <rect x="22" y="100" width="96" height="80" rx="4" fill="rgba(96,165,250,0.3)" />
+      <ellipse cx="70" cy="100" rx="48" ry="4" fill="rgba(147,197,253,0.4)" />
+      <rect x="21" y="70" width="98" height="111" rx="6" fill="url(#beaker-glass)" />
       {/* Thermometer */}
       <rect x="150" y="14" width="16" height="160" rx="8" fill="rgba(15,23,42,0.6)" stroke="rgba(255,255,255,0.3)" />
       <circle cx="158" cy="176" r="10" fill="#ef4444" />

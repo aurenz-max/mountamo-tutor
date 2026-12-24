@@ -5,6 +5,37 @@ function Display({ params, lumina }) {
   // its notches from the pivot. Tapping the kid (when params.test) makes the kid push down and the plank tips.
   // params.seesaws: [{ load: 'dog' | 'cow' | 'elephant', pivot, kid, move: 'pivot' | 'kid' }] (1 or 2).
   // params.test: a tap on the kid tries the push.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+  // Ground cut open: dark earth with stones in it, and grass along the top.
+  const earth = (x, y, w, h, o = {}) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <rect x={x} y={y} width={w} height={h} fill={o.color || '#3c281b'} /><rect x={x} y={y} width={w} height={h} fill={Art.fill.shade} opacity="0.7" />
+      {Array.from({ length: Math.floor((w * h) / 2600) }, (_, i) => { const hash = k => { const v = Math.sin((i + 1) * k + x) * 43758.5; return v - Math.floor(v); }, px = x + 9 + hash(12.98) * (w - 20), py = y + 15 + hash(78.23) * Math.max(1, h - 22), r = 2 + hash(37.7) * 3; return <path key={i} d={`M ${px - r} ${py} l ${r * 0.7} ${-r * 0.8} h ${r * 0.8} l ${r * 0.8} ${r * 0.8} l ${-r * 0.6} ${r * 0.7} h ${-r} Z`} fill={o.stone || '#6b5a4c'} stroke={Art.line(o.stone || '#6b5a4c')} strokeOpacity="0.45" strokeWidth="0.8" />; })}
+      {o.grass === false ? null : <g><path d={`M ${x} ${y} H ${x + w} V ${y + 6} ${Array.from({ length: Math.floor(w / 9) }, (_, i) => `L ${x + w - i * 9 - 4.5} ${y + (i % 3 ? 9 : 12)} L ${x + w - i * 9 - 9} ${y + 6}`).join(' ')} L ${x} ${y + 6} Z`} fill="#22733f" /><path d={`M ${x} ${y} H ${x + w}`} stroke="#7be38f" strokeWidth="2" /></g>}
+    </g>
+  );
+  // A length of timber from (x1, y1) to (x2, y2), w thick, with its grain.
+  const timber = (x1, y1, x2, y2, w, key) => {
+    const L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    return (
+      <g key={key} transform={`translate(${x1} ${y1}) rotate(${a})`} style={{ pointerEvents: 'none' }}>
+        <rect x={-w / 3} y={-w / 2} width={L + w * 0.66} height={w} rx={w * 0.22} fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.6" />
+        <path d={`M ${w * 0.2} ${-w * 0.14} H ${L * 0.6} M ${L * 0.3} ${w * 0.16} H ${L - w * 0.2}`} stroke="#4e270b" strokeWidth={Math.max(0.8, w * 0.09)} strokeLinecap="round" />
+        <path d={`M 0 ${-w * 0.32} H ${L}`} stroke="#ffd9a8" strokeOpacity="0.45" strokeWidth={Math.max(0.8, w * 0.1)} strokeLinecap="round" />
+      </g>
+    );
+  };
+
   const LOADS = {
     dog: { weight: 3, name: 'a big dog', emoji: '🐕', size: 54 },
     cow: { weight: 5, name: 'a cow', emoji: '🐄', size: 66 },
@@ -132,24 +163,24 @@ function Display({ params, lumina }) {
     const L = LOADS[r.load];
     return (
       <g key={s}>
-        <line x1="20" y1={ground} x2={W - 20} y2={ground} stroke="#3f6212" strokeWidth="4" />
+        {earth(20, ground, W - 40, 22)}
         <g transform={`rotate(${angle}, ${px}, ${y})`}>
-          <rect x={X0 - 18} y={y - 8} width={nx(LAST) - X0 + 36} height="16" rx="6" fill="#a16207" stroke="#713f12" strokeWidth="2" />
+          {timber(X0 - 13, y, nx(LAST) + 13, y, 16)}
           {Array.from({ length: LAST + 1 }, (_, n) => (
-            <rect key={n} id={`notch-${s}-${n}`} x={nx(n) - 1.5} y={y - 8} width="3" height="16" fill="#713f12" />
+            <rect key={n} id={`notch-${s}-${n}`} x={nx(n) - 1.5} y={y - 8} width="3" height="16" fill="#4e270b" />
           ))}
-          <text x={nx(0)} y={y - 12} textAnchor="middle" fontSize={L.size} style={{ pointerEvents: 'none' }}>{L.emoji}</text>
+          <Drawn x={nx(0)} y={y - 12} textAnchor="middle" fontSize={L.size * 1.25} lift style={{ pointerEvents: 'none' }}>{L.emoji}</Drawn>
           <g id={`kid-${s}`} onPointerDown={e => kidDown(s, e)} style={{ cursor: r.move === 'kid' ? 'grab' : test ? 'pointer' : 'default', touchAction: 'none' }}
             transform={`translate(${kx}, 0)`}>
             <circle cx="0" cy={y - 32} r="28" fill="transparent" />
             {r.move === 'kid' && <circle cx="0" cy={y - 32} r="26" fill="#334155" stroke="#64748b" strokeWidth="2" />}
-            <text x="0" y={y - 12} textAnchor="middle" fontSize="40">🧒</text>
+            <Drawn x="0" y={y - 12} textAnchor="middle" fontSize="48">🧒</Drawn>
           </g>
         </g>
         <g id={`pivot-${s}`} onPointerDown={e => r.move === 'pivot' && onDown(s, e)}
           style={{ cursor: r.move === 'pivot' ? 'grab' : 'default', touchAction: 'none' }} transform={`translate(${px}, 0)`}>
           <rect x="-30" y={y + 4} width="60" height={ground - y} fill="transparent" />
-          <path d={`M 0 ${y + 8} L -26 ${ground} L 26 ${ground} Z`} fill={r.move === 'pivot' ? '#22d3ee' : '#64748b'} stroke={r.move === 'pivot' ? '#0e7490' : '#475569'} strokeWidth="2" />
+          {paint(r.move === 'pivot' ? '#0e93ad' : '#475569', <path d={`M 0 ${y + 8} L -26 ${ground} L 26 ${ground} Z`} />)}
           {r.move !== 'pivot' && <path d={`M -14 ${ground - 4} h 28`} stroke="#334155" strokeWidth="3" />}
         </g>
       </g>
@@ -161,7 +192,8 @@ function Display({ params, lumina }) {
     <Panel title="Seesaw Lift" caption={test ? moves + ' Tap the kid to push down.' : moves}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        {night(W, H, plankY(0) + 50)}{rigs.length > 1 ? <g><clipPath id="second"><rect y={plankY(0) + 76} width={W} height={H} /></clipPath><g clipPath="url(#second)"><rect width={W} height={H} fill="#0b1224" />{night(W, H, plankY(1) + 50, 0)}</g></g> : null}
         {rigs.map(seesaw)}
       </svg>
     </Panel>

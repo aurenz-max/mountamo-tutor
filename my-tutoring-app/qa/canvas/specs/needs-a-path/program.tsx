@@ -156,20 +156,36 @@ function Display({ params, lumina }) {
   };
 
   // ---------- pictures ----------
+  // The bench in Lumina's look: lit glass, water with a surface, real flames, brushed steel, a wooden board.
+  const still = { pointerEvents: 'none' };
+  const water3 = (x, y, w, h) => h > 0 && <g style={still}>
+    <rect x={x} y={y} width={w} height={h} fill={Art.fill.water} opacity="0.5" />
+    <rect x={x + w * 0.07} y={y + 2} width={w * 0.09} height={Math.max(0, h - 4)} rx="3" fill="#fff" opacity="0.13" />
+    <ellipse cx={x + w / 2} cy={y} rx={w / 2} ry={Math.min(4, h / 2)} fill="#bae6fd" opacity="0.5" />
+  </g>;
+  const glass3 = d => <g style={still} strokeLinejoin="round" strokeLinecap="round"><path d={d} fill="#bae6fd" fillOpacity="0.06" stroke="#bae6fd" strokeOpacity="0.16" strokeWidth="9" /><path d={d} fill="none" stroke="#dbeafe" strokeWidth="2.6" /></g>;
+  const flame3 = (x, y, s, key) => <g key={key} transform={`translate(${x} ${y}) scale(${s || 1})`} style={still}>
+    <circle cy="-9" r="19" fill={Art.fill.glow} />
+    <path d="M -9 0 Q -13 -10 -4 -17 Q -4 -12 0 -11 Q 3 -17 0 -24 Q 13 -14 9 0 Z" fill="#f97316" stroke="#fdba74" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M -5 0 Q -7 -7 0 -14 Q 7 -7 5 0 Z" fill="#fde047" /><path d="M -5 0 Q 0 -6 5 0 Z" fill="#60a5fa" />
+  </g>;
+  const steel = (x, y, w, h, rx) => <g style={still}><rect x={x} y={y} width={w} height={h} rx={rx} fill="#475569" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.metal} opacity="0.45" stroke="#e2e8f0" strokeWidth="1.6" /></g>;
+  const board = (x, y, w, h) => <g style={still}><rect x={x} y={y} width={w} height={h} rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 14} ${y + h * 0.55} H ${x + w * 0.4} M ${x + w * 0.52} ${y + h * 0.45} H ${x + w - 18}`} stroke="#e0a26a" strokeOpacity="0.35" strokeWidth="1.2" /></g>;
   const bell = () => (
     <g pointerEvents="none">
       <line x1={BELL_X} y1={T.y1} x2={BELL_X} y2={BY - 24} stroke="#cbd5e1" strokeWidth="2" />
       <g>
         <animateTransform attributeName="transform" type="rotate" values={`-14 ${BELL_X} ${BY - 24};14 ${BELL_X} ${BY - 24};-14 ${BELL_X} ${BY - 24}`} dur="0.6s" repeatCount="indefinite" />
-        <text x={BELL_X} y={BY + 16} textAnchor="middle" fontSize="44">🔔</text>
+        <g transform={`translate(${BELL_X} ${BY - 24})`}><circle cy="2" r="4" fill="none" stroke="#e2e8f0" strokeWidth="2.4" /><circle cy="42" r="5.5" fill="#92600f" stroke="#fde68a" strokeWidth="1.4" />
+          <path d="M -9 9 Q 0 3 9 9 Q 14 26 24 37 Q 0 44 -24 37 Q -14 26 -9 9 Z" fill="#d99a1c" /><path d="M -9 9 Q 0 3 9 9 Q 14 26 24 37 Q 0 44 -24 37 Q -14 26 -9 9 Z" fill={Art.fill.cylinder} stroke="#fef08a" strokeWidth="1.8" strokeLinejoin="round" /><path d="M -17 32 Q 0 38 17 32" stroke="#8a5a0c" strokeWidth="1.8" fill="none" /></g>
       </g>
     </g>
   );
   const block = (id, x, y, w) => (
     <g key={`block-${id}`} id={`block-${id + 1}`} onPointerDown={e => grab('block', id, e)} onPointerUp={drop}
       onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
-      <rect x={x} y={y} width={w} height="52" rx="4" fill="#b45309" stroke="#78350f" strokeWidth="2" />
-      <path d={`M ${x + 8} ${y + 16} H ${x + w - 8} M ${x + 12} ${y + 34} H ${x + w - 14}`} stroke="#92400e" strokeWidth="2" />
+      <rect x={x} y={y} width={w} height="52" rx="4" fill={Art.fill.woodLight} stroke="#f3c995" strokeWidth="1.8" />
+      <path d={`M ${x + 8} ${y + 16} H ${x + w - 8} M ${x + 12} ${y + 34} H ${x + w - 14}`} stroke="#7a4318" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" />
     </g>
   );
   const blockAt = id => {
@@ -189,8 +205,9 @@ function Display({ params, lumina }) {
         <circle cx={T.x2 + 30} cy={T.y1 + 6} r="4" fill="#cbd5e1" opacity="0.8" />
         <text x={T.x2 + 42} y={T.y1 + 11} fontSize="15" fill="#cbd5e1">air</text>
         {/* the tank */}
-        <rect x={T.x1} y={T.y1} width={T.x2 - T.x1} height={T.y2 - T.y1} rx="6" fill="#1e293b" opacity="0.55" />
-        {water > 0 && <rect x={T.x1} y={waterTop} width={T.x2 - T.x1} height={T.y2 - waterTop} fill="#2563eb" opacity="0.55" pointerEvents="none" />}
+        <rect x={T.x1} y={T.y1} width={T.x2 - T.x1} height={T.y2 - T.y1} rx="6" fill="#0d1a35" />
+        {water > 0 && <rect x={T.x1} y={waterTop} width={T.x2 - T.x1} height={T.y2 - waterTop} fill={Art.fill.water} opacity="0.5" pointerEvents="none" />}
+        {water > 0 && <line x1={T.x1} x2={T.x2} y1={waterTop} y2={waterTop} stroke="#bae6fd" strokeWidth="2.5" pointerEvents="none" />}
         {AIR_SPOTS.slice(0, air * 4).filter(p => p.y < waterTop - 4).map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r="3.5" fill="#cbd5e1" opacity="0.7" pointerEvents="none" />
         ))}
@@ -200,55 +217,55 @@ function Display({ params, lumina }) {
             fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="6 5" />
         ))}
         {bell()}
-        <rect id="tank" x={T.x1} y={T.y1} width={T.x2 - T.x1} height={T.y2 - T.y1} rx="6" fill="none" stroke="#bae6fd" strokeWidth="4" opacity="0.85" pointerEvents="none" />
-        <rect x={T.x1 - 8} y={T.y1 - 12} width={T.x2 - T.x1 + 16} height="14" rx="4" fill="#475569" stroke="#64748b" strokeWidth="2" />
-        <rect x={T.x1 - 12} y={T.y2} width={T.x2 - T.x1 + 24} height="10" rx="3" fill="#475569" />
+        <rect id="tank" x={T.x1} y={T.y1} width={T.x2 - T.x1} height={T.y2 - T.y1} rx="6" fill="none" stroke="#dbeafe" strokeWidth="3.5" pointerEvents="none" /><path d={`M ${T.x1 + 12} ${T.y1 + 16} V ${T.y2 - 40} M ${T.x1 + 20} ${T.y1 + 16} V ${T.y1 + 70}`} stroke="#fff" strokeOpacity="0.28" strokeWidth="4" strokeLinecap="round" pointerEvents="none" />
+        {steel(T.x1 - 8, T.y1 - 12, T.x2 - T.x1 + 16, 14, 4)}
+        {steel(T.x1 - 12, T.y2, T.x2 - T.x1 + 24, 10, 3)}
         {/* a drain tap, only while there is water to let out: a pour can be undone one jugful per tap */}
         {tools.includes('jug') && water > 0 && (
           <g id="drain" onClick={() => setWater(w => Math.max(0, w - 1))} style={{ cursor: 'pointer' }}>
             <rect x={T.x2 - 4} y={T.y2 - 52} width="64" height="56" fill="transparent" />
-            <path d={`M ${T.x2} ${T.y2 - 22} H ${T.x2 + 26} V ${T.y2 - 6}`} stroke="#94a3b8" strokeWidth="8" fill="none" />
-            <rect x={T.x2 + 14} y={T.y2 - 40} width="24" height="12" rx="4" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
+            <path d={`M ${T.x2} ${T.y2 - 22} H ${T.x2 + 26} V ${T.y2 - 6}`} stroke="#dbeafe" strokeWidth="10" fill="none" /><path d={`M ${T.x2} ${T.y2 - 22} H ${T.x2 + 26} V ${T.y2 - 6}`} stroke="#5b6b85" strokeWidth="7" fill="none" />
+            <rect x={T.x2 + 14} y={T.y2 - 40} width="24" height="12" rx="4" fill="#e08a12" stroke="#fde68a" strokeWidth="1.8" />
             <line x1={T.x2 + 26} y1={T.y2 - 28} x2={T.x2 + 26} y2={T.y2 - 22} stroke="#94a3b8" strokeWidth="4" />
           </g>
         )}
         {/* your ear on the far wall */}
-        <text x={T.x2 + 30} y={BY + 14} textAnchor="middle" fontSize="40" pointerEvents="none">👂</text>
+        <Drawn x={T.x2 + 28} y={BY - 2} textAnchor="middle" dominantBaseline="middle" fontSize="54" pointerEvents="none">👂</Drawn>
         <text x={T.x2 + 30} y={BY + 50} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">your ear</text>
         {/* the pump */}
         {tools.includes('pump') && (
           <g>
-            <path d={`M ${PUMP_X + 22} ${200} H ${T.x1}`} stroke="#94a3b8" strokeWidth="8" fill="none" />
-            <rect x={PUMP_X - 22} y={110} width="44" height="170" rx="6" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-            <rect x={PUMP_X - 30} y={280} width="60" height="10" rx="3" fill="#475569" />
+            <path d={`M ${PUMP_X + 22} ${200} H ${T.x1}`} stroke="#dbeafe" strokeWidth="10" fill="none" /><path d={`M ${PUMP_X + 22} ${200} H ${T.x1}`} stroke="#5b6b85" strokeWidth="7" fill="none" />
+            <rect x={PUMP_X - 22} y={110} width="44" height="170" rx="6" fill="#4a5a78" /><rect x={PUMP_X - 22} y={110} width="44" height="170" rx="6" fill={Art.fill.cylinder} stroke="#dbeafe" strokeWidth="1.8" />
+            {steel(PUMP_X - 30, 280, 60, 10, 3)}
             <line x1={PUMP_X} y1={handleY} x2={PUMP_X} y2={112} stroke="#cbd5e1" strokeWidth="6" />
             <g id="pump" onPointerDown={e => grab('pump', null, e)} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
               style={{ cursor: 'grab', touchAction: 'none' }}>
               <rect x={PUMP_X - 50} y={handleY - 30} width="100" height="56" fill="transparent" />
-              <rect x={PUMP_X - 40} y={handleY - 9} width="80" height="18" rx="9" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
+              <rect x={PUMP_X - 40} y={handleY - 9} width="80" height="18" rx="9" fill="#e08a12" /><rect x={PUMP_X - 40} y={handleY - 9} width="80" height="18" rx="9" fill={Art.fill.shade} stroke="#fde68a" strokeWidth="1.8" />
               <path d={`M ${PUMP_X + 50} ${handleY - 6} v 26 m -7 -8 l 7 9 l 7 -9`} stroke="#94a3b8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
             </g>
             <text x={PUMP_X} y={306} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">pump</text>
           </g>
         )}
         {/* the shelf */}
-        {shelf && <rect x="12" y={SHELF_Y} width={W - 24} height={H - SHELF_Y - 8} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />}
+        {shelf && <rect x="12" y={SHELF_Y} width={W - 24} height={H - SHELF_Y - 8} rx="12" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="2" />}
         {tools.includes('blocks') && Array.from({ length: SLOTS }, (_, i) => slots.indexOf(i) >= 0 && (
-          <rect key={`bin-${i}`} x={binXY(i).x} y={binXY(i).y} width="76" height="52" rx="4" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+          <rect key={`bin-${i}`} x={binXY(i).x} y={binXY(i).y} width="76" height="52" rx="4" fill="none" stroke="#f3c995" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 5" />
         ))}
-        {tools.includes('blocks') && <text x={binXY(0).x - 16} y={SHELF_Y + 54} textAnchor="end" fontSize="15" fill="#cbd5e1">wooden blocks</text>}
+        {tools.includes('blocks') && <text x={binXY(0).x - 16} y={SHELF_Y + 54} textAnchor="end" fontSize="15" fill="#fff3e2">wooden blocks</text>}
         {tools.includes('blocks') && Array.from({ length: SLOTS }, (_, i) => blockAt(i))}
         {tools.includes('jug') && (
           <g id="jug" transform={`translate(${jugAt.x}, ${jugAt.y})`} onPointerDown={e => grab('jug', null, e)} onPointerUp={drop}
             onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
             <rect x="-4" y="-4" width="84" height="80" fill="transparent" />
-            <path d="M 8 8 L 60 8 L 64 70 L 4 70 Z" fill="#e2e8f0" opacity="0.25" stroke="#e2e8f0" strokeWidth="2.5" />
-            <path d="M 7 26 L 61 26 L 64 70 L 4 70 Z" fill="#3b82f6" opacity="0.8" />
-            <path d="M 8 8 L -2 0" stroke="#e2e8f0" strokeWidth="3" strokeLinecap="round" />
-            <path d="M 60 16 q 18 4 14 22 q -2 10 -12 12" stroke="#e2e8f0" strokeWidth="4" fill="none" />
+            <path d="M 60 16 q 18 4 14 22 q -2 10 -12 12" stroke="#dbeafe" strokeWidth="6" fill="none" strokeLinecap="round" />
+            <path d="M 8 8 L -2 2 L 7 18 Z M 8 8 L 60 8 L 64 70 L 4 70 Z" fill="#12305a" stroke="#dbeafe" strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M 7.5 26 L 60.5 26 L 63 69 L 5 69 Z" fill={Art.fill.water} opacity="0.75" /><path d="M 7.5 26 H 60.5" stroke="#bae6fd" strokeWidth="2.4" />
+            <path d="M 16 14 L 14 62" stroke="#fff" strokeOpacity="0.4" strokeWidth="4" strokeLinecap="round" />
           </g>
         )}
-        {tools.includes('jug') && !(drag && drag.what === 'jug') && <text x={JUG.x + 92} y={SHELF_Y + 58} textAnchor="start" fontSize="15" fill="#cbd5e1">water</text>}
+        {tools.includes('jug') && !(drag && drag.what === 'jug') && <text x={JUG.x + 92} y={SHELF_Y + 58} textAnchor="start" fontSize="15" fill="#fff3e2">water</text>}
       </g>
     );
   };
@@ -262,18 +279,21 @@ function Display({ params, lumina }) {
     const mid = (myCup + theirCup) / 2;
     return (
       <g>
-        <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#14532d" opacity="0.6" />
+        <g transform={`translate(0 ${TOP})`} pointerEvents="none"><Art.Sky w={W} h={GROUND - TOP + 4} time="night" /></g>
+        {[[60, 100], [160, 94], [250, 104], [360, 96], [450, 108], [530, 94], [660, 100]].map(([x, y], k) => <circle key={'st' + k} cx={x} cy={y} r={1.2 + (k % 3) * 0.4} fill="#fff" opacity="0.55" style={{ pointerEvents: 'none' }} />)}
+        <path d={`M 0 ${GROUND - 20} Q 150 ${GROUND - 44} 330 ${GROUND - 18} T ${W} ${GROUND - 26} V ${GROUND} H 0 Z`} fill="#0f3a35" pointerEvents="none" />
+        <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#1c5c3c" /><line x1="0" x2={W} y1={GROUND} y2={GROUND} stroke="#7be38f" strokeWidth="2" pointerEvents="none" />
         <path d={`M ${myCup} ${CUP_Y} Q ${mid} ${CUP_Y + 2 * sag} ${theirCup} ${CUP_Y}`} stroke="#f8fafc" strokeWidth="2.5" fill="none" pointerEvents="none" />
         {/* your friend */}
-        <text x={628} y={GROUND - 6} textAnchor="middle" fontSize="64" pointerEvents="none">🧒</text>
-        <path d={`M ${theirCup - 6} ${CUP_Y - 14} L ${theirCup + 18} ${CUP_Y - 18} L ${theirCup + 18} ${CUP_Y + 18} L ${theirCup - 6} ${CUP_Y + 14} Z`} fill="#fde68a" stroke="#a16207" strokeWidth="2" pointerEvents="none" />
+        <Drawn thing="girl" x={634} y={GROUND - 26} textAnchor="middle" dominantBaseline="middle" fontSize="66" pointerEvents="none" />
+        <path d={`M ${theirCup - 6} ${CUP_Y - 14} L ${theirCup + 18} ${CUP_Y - 18} L ${theirCup + 18} ${CUP_Y + 18} L ${theirCup - 6} ${CUP_Y + 14} Z`} fill="#e9c46a" stroke="#fff3cf" strokeWidth="1.8" strokeLinejoin="round" pointerEvents="none" />
         <text x={628} y={GROUND + 26} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">friend</text>
         {/* you */}
         <g id="you" onPointerDown={e => grab('you', null, e)} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
           style={{ cursor: 'grab', touchAction: 'none' }}>
           <rect x={youX - 44} y={GROUND - 120} width="96" height="124" fill="transparent" />
-          <text x={youX} y={GROUND - 6} textAnchor="middle" fontSize="64">🧒</text>
-          <path d={`M ${myCup + 6} ${CUP_Y - 14} L ${myCup - 18} ${CUP_Y - 18} L ${myCup - 18} ${CUP_Y + 18} L ${myCup + 6} ${CUP_Y + 14} Z`} fill="#fde68a" stroke="#a16207" strokeWidth="2" />
+          <Drawn x={youX - 6} y={GROUND - 26} textAnchor="middle" dominantBaseline="middle" fontSize="66">🧒</Drawn>
+          <path d={`M ${myCup + 6} ${CUP_Y - 14} L ${myCup - 18} ${CUP_Y - 18} L ${myCup - 18} ${CUP_Y + 18} L ${myCup + 6} ${CUP_Y + 14} Z`} fill="#e9c46a" stroke="#fff3cf" strokeWidth="1.8" strokeLinejoin="round" />
           <path d={`M ${youX - 30} ${GROUND + 14} l -8 6 l 8 6 M ${youX + 30} ${GROUND + 14} l 8 6 l -8 6`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
         </g>
         <text x={youX} y={GROUND + 44} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">you</text>
@@ -290,7 +310,8 @@ function Display({ params, lumina }) {
     <Panel title={scene === 'phone' ? 'String Phone' : 'Bell Tank'} caption={caption}>
       <svg ref={svgRef} viewBox={`0 ${TOP} ${W} ${H - TOP}`} onPointerMove={move}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect y={TOP} width={W} height={H - TOP} fill="#0f172a" />
+        <Art.Defs />
+        <rect y={TOP} width={W} height={H - TOP} fill="#16284d" />{scene !== 'phone' && <rect y={TOP} width={W} height={H - TOP} fill={Art.fill.shade} opacity="0.55" pointerEvents="none" />}
         {scene === 'phone' ? phone() : tank()}
       </svg>
     </Panel>

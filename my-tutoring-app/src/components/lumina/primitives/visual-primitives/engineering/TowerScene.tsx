@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Art from '../../../things/placeArt';
 import {
   GROUND_WIDTH, MAX_HEIGHT, PIECES, type PieceKind, type TowerCut, type TowerPiece,
 } from './towerWorkspace';
@@ -38,10 +39,22 @@ export const TowerScene = React.forwardRef<SVGSVGElement, {
   onTapPiece: (id: string) => void;
 }>(({ pieces, targetHeight, windy, preview, falling, balance, disabled, onTapColumn, onHoverColumn, onTapPiece }, ref) => {
   const piece = (p: TowerPiece) => (
-    <rect key={p.id} x={sx(p.x) + 1} y={sy(p.y + p.h) + 1} width={p.w * UNIT - 2} height={p.h * UNIT - 2} rx={3}
-      fill={PIECES[p.kind as PieceKind].color} stroke="#f8fafc" strokeWidth={1.5} role="button"
+    <g key={p.id}>
+    <rect x={sx(p.x) + 1} y={sy(p.y + p.h) + 1} width={p.w * UNIT - 2} height={p.h * UNIT - 2} rx={3}
+      fill={PIECES[p.kind as PieceKind].color} stroke="#0b1224" strokeWidth={1.5} role="button"
       aria-label={`${PIECES[p.kind].label} in your tower`} data-pip-object={`piece-${p.id}`} data-placed={p.id}
       onClick={() => { if (!disabled) onTapPiece(p.id); }} style={{ cursor: disabled ? 'default' : 'pointer' }} />
+      {/* Painted wood: the grain shows through, the top edge is lit and the bottom is in shade. */}
+      <g style={{ pointerEvents: 'none' }}>
+        <rect x={sx(p.x) + 1} y={sy(p.y + p.h) + 1} width={p.w * UNIT - 2} height={p.h * UNIT - 2} rx={3} fill={Art.fill.wood} opacity={0.32} />
+        {Array.from({ length: p.h * 2 }, (_, i) => (
+          <path key={i} d={`M ${sx(p.x) + 5} ${sy(p.y + p.h) + 9 + i * 15} q ${p.w * UNIT * 0.25} ${i % 2 ? 4 : -4} ${p.w * UNIT * 0.5 - 5} 0 t ${p.w * UNIT * 0.5 - 5} 0`}
+            stroke="#1c1008" strokeOpacity={0.28} strokeWidth={1.2} fill="none" />
+        ))}
+        <rect x={sx(p.x) + 1} y={sy(p.y + p.h) + 1} width={p.w * UNIT - 2} height={p.h * UNIT - 2} rx={3} fill={Art.fill.shade} />
+        <path d={`M ${sx(p.x) + 4} ${sy(p.y + p.h) + 2.5} h ${p.w * UNIT - 8}`} stroke="#fff" strokeOpacity={0.65} strokeWidth={2} strokeLinecap="round" />
+      </g>
+    </g>
   );
   const fallen = new Set(falling?.ids ?? []);
   const angle = falling ? (falling.toRight ? 24 : -24) : 0;
@@ -49,17 +62,12 @@ export const TowerScene = React.forwardRef<SVGSVGElement, {
     <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${SCENE_W} ${SCENE_H}`} width={SCENE_W} height={SCENE_H}
       role="group" aria-label="Your tower building area" data-build-scene="tower" className="h-auto w-full max-w-xl mx-auto rounded-xl"
       onMouseLeave={() => onHoverColumn(null)}>
-      <defs>
-        <linearGradient id="tower-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0c4a6e" />
-          <stop offset="100%" stopColor="#1e293b" />
-        </linearGradient>
-      </defs>
-      <rect width={SCENE_W} height={SCENE_H} rx={14} fill="url(#tower-sky)" />
+      <Art.Scene w={SCENE_W} h={SCENE_H} place="meadow" ground={groundY} time="night" clouds={0} life={false} decor={false} />
       <rect x={sx(0)} y={sy(MAX_HEIGHT)} width={GROUND_WIDTH * UNIT} height={MAX_HEIGHT * UNIT} fill="#ffffff" fillOpacity={0.03}
         stroke="#94a3b8" strokeOpacity={0.25} strokeDasharray="4 6" />
-      <rect x={0} y={groundY} width={SCENE_W} height={GROUND_H} fill="#57534e" />
-      <rect x={sx(0)} y={groundY} width={GROUND_WIDTH * UNIT} height={6} fill="#78716c" />
+      {/* The stone slab the tower stands on, as wide as the building area. */}
+      <rect x={sx(0) - 6} y={groundY} width={GROUND_WIDTH * UNIT + 12} height={16} rx={3} fill="#8b8579" stroke="#292524" />
+      <rect x={sx(0) - 6} y={groundY} width={GROUND_WIDTH * UNIT + 12} height={16} rx={3} fill={Art.fill.shade} style={{ pointerEvents: 'none' }} />
       {/* The goal line is the task the ask states. */}
       <line x1={sx(0) - 14} x2={sx(GROUND_WIDTH) + 14} y1={sy(targetHeight)} y2={sy(targetHeight)} stroke="#22c55e" strokeWidth={3}
         strokeDasharray="10 6" data-goal-line={targetHeight} />

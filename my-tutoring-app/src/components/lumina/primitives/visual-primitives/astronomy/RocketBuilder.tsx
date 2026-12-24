@@ -165,26 +165,46 @@ function PartIcons({ p, x, y, marks }: { p: Part; x: number; y: number; marks: M
   return <g>{out}</g>;
 }
 
+/** Light on a round metal part: bright a third of the way in, dark at the far edge. Laid over the part's own colour. */
+const RoundShade = () => (
+  <defs>
+    <linearGradient id="rocket-round" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor="#020617" stopOpacity="0.35" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.4" />
+      <stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#020617" stopOpacity="0.55" />
+    </linearGradient>
+    <linearGradient id="rocket-flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#fff3c4" /><stop offset="0.4" stopColor="#fbbf4a" /><stop offset="1" stopColor="#ea580c" stopOpacity="0" />
+    </linearGradient>
+  </defs>
+);
+
 /** One part's body, drawn in a box of the band's height. */
 function PartBody({ p, y, h, tint }: { p: Part; y: number; h: number; tint: string }) {
   const x = BODY_X, w = BODY_W, ph = PART_H[p.kind], top = y + (h - ph) / 2;
+  /** The same outline twice: the part's colour, then the light on it. */
+  const solid = (d: string, fill: string) => <><path d={d} fill={fill} stroke="#0f172a" strokeWidth={0.8} /><path d={d} fill="url(#rocket-round)" /></>;
+  const box = (inset: number, r: number) => `M${x + inset + r} ${top} H${x + w - inset - r} q${r} 0 ${r} ${r} V${top + ph - r} q0 ${r} ${-r} ${r} H${x + inset + r} q${-r} 0 ${-r} ${-r} V${top + r} q0 ${-r} ${r} ${-r} Z`;
   if (p.kind === 'engine') {
     return <g>
-      <path d={`M${x + 8} ${top} L${x + w - 8} ${top} L${x + w} ${top + ph} L${x} ${top + ph} Z`} fill={p.color ? COLOR_HEX[p.color] : '#f59e0b'} stroke="#0f172a" strokeWidth={0.8} />
+      {solid(`M${x + 9} ${top} H${x + w - 9} Q${x + w - 6} ${top + ph * 0.6} ${x + w} ${top + ph} H${x} Q${x + 6} ${top + ph * 0.6} ${x + 9} ${top} Z`, p.color ? COLOR_HEX[p.color] : '#c98a3a')}
+      <ellipse cx={x + w / 2} cy={top + ph - 0.8} rx={w / 2 - 2} ry={1.6} fill="#0b1026" />
     </g>;
   }
   if (p.kind === 'capsule') {
-    return <path d={`M${x} ${top + ph} L${x} ${top + ph * 0.45} Q${x + w / 2} ${top - 4} ${x + w} ${top + ph * 0.45} L${x + w} ${top + ph} Z`} fill={tint} stroke="#0f172a" strokeWidth={0.8} />;
+    return <g>
+      {solid(`M${x} ${top + ph} L${x} ${top + ph * 0.45} Q${x + w / 2} ${top - 4} ${x + w} ${top + ph * 0.45} L${x + w} ${top + ph} Z`, tint)}
+      <circle cx={x + w / 2} cy={top + ph * 0.58} r={ph * 0.17} fill="#16243f" stroke="#cbd5e1" strokeWidth={1.4} />
+    </g>;
   }
   if (p.kind === 'tank') {
     return <g>
-      <rect x={x} y={top} width={w} height={ph} rx={3} fill="#3b82f6" stroke="#0f172a" strokeWidth={0.8} />
-      <rect x={x + 4} y={top + 4} width={w - 8} height={ph - 8} rx={2} fill="#93c5fd" opacity={0.6} />
+      {solid(box(0, 3), '#5f83b5')}
+      {[0.2, 0.8].map((t) => <path key={t} d={`M${x} ${top + ph * t} H${x + w}`} stroke="#0f172a" strokeOpacity={0.45} />)}
     </g>;
   }
   return <g>
-    <rect x={x + 2} y={top} width={w - 4} height={ph} rx={2} fill="#a16207" stroke="#0f172a" strokeWidth={0.8} />
-    <line x1={x + 2} y1={top + ph / 2} x2={x + w - 2} y2={top + ph / 2} stroke="#78350f" />
+    {solid(box(2, 2), '#96703f')}
+    <path d={`M${x + 2} ${top + ph / 2} H${x + w - 2} M${x + w / 2} ${top} V${top + ph}`} stroke="#4a3013" strokeOpacity={0.7} />
   </g>;
 }
 
@@ -222,13 +242,14 @@ function RocketPanel({ rocket, marks, launch, rise, out, label }: {
   return (
     <svg viewBox={`0 0 ${PANEL_W} ${H}`} className="block w-full select-none rounded-xl bg-gradient-to-b from-[#0b1026] to-[#1e293b]"
       role="img" aria-label={label ?? 'A rocket on its launch pad'} data-launch={launch ?? 'none'}>
+      <RoundShade />
       {rocket.staged && (
         <text x={6} y={14} fontSize={10} fill="#fde68a" data-staged>drops empty tanks</text>
       )}
       <rect x={0} y={SKY + stackH} width={PANEL_W} height={PAD + 6} fill="#334155" />
       <rect x={BODY_X - 6} y={SKY + stackH} width={BODY_W + 12} height={5} fill="#64748b" />
       <g>
-        {launch === 'up' && <ellipse cx={BODY_X + BODY_W / 2} cy={SKY + stackH + 10} rx={BODY_W / 3} ry={14} fill="#fb923c" opacity={0.85} />}
+        {launch === 'up' && <path d={`M${BODY_X + 4} ${SKY + stackH - 2} H${BODY_X + BODY_W - 4} Q${BODY_X + BODY_W - 2} ${SKY + stackH + 12} ${BODY_X + BODY_W / 2} ${SKY + stackH + 26} Q${BODY_X + 2} ${SKY + stackH + 12} ${BODY_X + 4} ${SKY + stackH - 2} Z`} fill="url(#rocket-flame)" />}
         {parts}
         {launch === 'up' && (
           <animateTransform ref={move as never} attributeName="transform" type="translate" from="0 0" to={`0 ${dy}`} dur="2.2s" begin="indefinite" fill="freeze" />
@@ -247,6 +268,7 @@ function PartPicture({ p, marks }: { p: Part; marks: Marks }) {
   const h = bandH(p, false) + 4;
   return (
     <svg width={170} height={h} viewBox={`0 0 170 ${h}`} aria-hidden="true">
+      <RoundShade />
       <PartBody p={p} y={2} h={h - 4} tint="#cbd5e1" />
       <PartIcons p={p} x={ICON_X} y={4} marks={marks} />
     </svg>

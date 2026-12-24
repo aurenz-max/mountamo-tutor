@@ -1,26 +1,11 @@
 {
  "id": "steam-train",
- "words": [
-  "steam train",
-  "steam engine",
-  "steam locomotive"
- ],
- "emoji": [
-  "🚂"
- ],
+ "words": ["steam locomotive", "steam train", "steam engine"],
+ "emoji": ["🚂"],
  "kind": "vehicle",
- "subject": "a red and black steam train engine",
- "about": "Its fire boils water, and the steam turns its wheels.",
- "shows": [
-  "trains",
-  "vehicles",
-  "rails",
-  "steam",
-  "letter T"
- ],
- "lesson": {
-  "category": "things that go",
-  "clue": "it puffs steam and goes along rails",
-  "stand_in": "🚂"
- }
+ "subject": "a green steam locomotive with red wheels and its coal tender, nose to the left",
+ "about": "A round boiler with a chimney and two brass domes, a cab, three big red driving wheels joined by rods, a cylinder at the front, and a tender full of coal behind. It is the engine and its tender, with no cars behind it.",
+ "shows": ["trains", "railway", "steam", "long ago", "wheels", "coal", "vehicle parts"],
+ "moves": "its wheels turn and the rods push them round",
+ "lesson": {"category": "vehicle", "clue": "it burns coal and puffs steam as it rolls along the rails", "stand_in": "🚂"}
 }

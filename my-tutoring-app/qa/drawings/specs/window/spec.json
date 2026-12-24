@@ -1,0 +1,25 @@
+{
+ "id": "window",
+ "words": [
+  "window",
+  "house window",
+  "glass window"
+ ],
+ "emoji": [
+  "🪟"
+ ],
+ "kind": "object",
+ "subject": "a white window with four glass panes and a sill",
+ "about": "You look out through its glass.",
+ "shows": [
+  "home",
+  "glass",
+  "building",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you look through its glass to see outside",
+  "stand_in": "🪟"
+ }
+}

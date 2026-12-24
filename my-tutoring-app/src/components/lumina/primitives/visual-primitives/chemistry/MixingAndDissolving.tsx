@@ -43,6 +43,7 @@ import {
   methodsOnChoices, modelsFor, type DissolvingLeverState, type ModelBeaker,
 } from './mixingAndDissolvingLevers';
 import { mixingAndDissolvingBoss } from './mixingAndDissolving.boss';
+import { GlassShine } from './GlassShine';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -168,6 +169,7 @@ const BeakerView: React.FC<{
       </Badge>
 
       <div className="relative w-36 h-44 border-2 border-white/20 rounded-b-xl bg-slate-800/20 overflow-hidden">
+        <div className="absolute inset-0 z-10"><GlassShine /></div>
         <div
           className="absolute bottom-0 left-0 right-0 transition-all duration-700"
           style={{
@@ -333,6 +335,7 @@ const ConcentrationMeter: React.FC<{
 const ModelBeakerCard: React.FC<{ model: ModelBeaker }> = ({ model }) => (
   <div className="flex flex-col items-center gap-1 text-center">
     <div className="relative w-14 h-16 border-2 border-white/20 rounded-b-lg bg-slate-800/20 overflow-hidden">
+      <div className="absolute inset-0 z-10"><GlassShine /></div>
       <div className="absolute bottom-0 left-0 right-0" style={{ height: '65%',
         background: model.look === 'dissolves' ? `${model.color}55` : 'rgba(100,180,255,0.18)' }} />
       {model.look === 'sinks' && (

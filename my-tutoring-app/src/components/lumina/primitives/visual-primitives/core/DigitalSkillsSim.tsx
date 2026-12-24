@@ -22,7 +22,9 @@ import {
   LuminaPanel,
   LuminaPrompt,
   LuminaSectionLabel,
+  LuminaDrawn, LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet, namesColour } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { DigitalSkillsSimMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -130,6 +132,8 @@ const DigitalSkillsSimSurface = ({ data, className, runtimePlanItemId }: Digital
   const sessionItem: SkillItem | undefined = items[Math.min(currentIndex, Math.max(items.length - 1, 0))];
   const [practice, setPractice] = useState<SkillItem | null>(null);
   const item = practice ?? sessionItem;
+  const shownThings = !item || item.mode === 'type' ? [] : item.mode === 'click' ? item.things : [item.thing, ...item.homes];
+  const drawn = namesColour(shownThings.map(t => t.name)) ? null : drawnSet(shownThings.map(t => t.emoji));
 
   const [work, setWork] = useState<SkillWork>(emptyWork);
   /** The picture while it is being dragged (viewBox units), or null. */
@@ -324,7 +328,7 @@ const DigitalSkillsSimSurface = ({ data, className, runtimePlanItemId }: Digital
                 <g key={thing.name} data-thing={i}>
                   <circle cx={s.x} cy={s.y} r={r} fill={right ? 'rgba(16,185,129,0.25)' : 'rgba(255,255,255,0.06)'}
                     stroke={right ? '#34d399' : 'rgba(255,255,255,0.25)'} strokeWidth={2} />
-                  <text x={s.x} y={s.y} textAnchor="middle" dominantBaseline="central" fontSize={r * 1.1} aria-hidden="true">{thing.emoji}</text>
+                  <g aria-hidden="true"><LuminaDrawnSvg set={drawn} emoji={thing.emoji} x={s.x} y={s.y} size={r * 1.1} grow={1.15} lift /></g>
                 </g>
               );
             })}
@@ -346,9 +350,7 @@ const DigitalSkillsSimSurface = ({ data, className, runtimePlanItemId }: Digital
                   )}
                   <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14}
                     fill={right ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.05)'} stroke={right ? '#34d399' : 'rgba(255,255,255,0.3)'} strokeWidth={2} />
-                  <text x={b.x + b.w / 2} y={b.y + b.h / 2} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(b.w, b.h) * 0.55} aria-hidden="true">
-                    {item.homes[i].emoji}
-                  </text>
+                  <g aria-hidden="true"><LuminaDrawnSvg set={drawn} emoji={item.homes[i].emoji} x={b.x + b.w / 2} y={b.y + b.h / 2} size={Math.min(b.w, b.h) * 0.55} grow={1.2} lift /></g>
                 </g>
               );
             })}
@@ -358,7 +360,7 @@ const DigitalSkillsSimSurface = ({ data, className, runtimePlanItemId }: Digital
                 <g data-drag-picture style={{ cursor: closed ? 'default' : 'grab' }} pointerEvents="all">
                   <circle cx={at.x} cy={at.y} r={34} fill={dragAt ? 'rgba(59,130,246,0.25)' : 'rgba(255,255,255,0.1)'}
                     stroke={wrongShown ? '#f87171' : 'rgba(255,255,255,0.35)'} strokeWidth={2} />
-                  <text x={at.x} y={at.y} textAnchor="middle" dominantBaseline="central" fontSize={36} aria-hidden="true">{item.thing.emoji}</text>
+                  <g aria-hidden="true"><LuminaDrawnSvg set={drawn} emoji={item.thing.emoji} x={at.x} y={at.y} size={36} grow={1.25} lift /></g>
                 </g>
               );
             })()}
@@ -446,7 +448,7 @@ const DigitalSkillsSimSurface = ({ data, className, runtimePlanItemId }: Digital
               <LuminaPrompt accent="cyan" className="flex-1" {...(practice ? { 'data-practice': 'simpler' } : {})}>{askOf(item)}</LuminaPrompt>
               {showPicture && (
                 <LuminaPanel accent="cyan" data-lever="show-picture" className="flex-shrink-0 text-4xl" aria-label="The picture to look for">
-                  {showPicture.emoji}
+                  <LuminaDrawn set={drawn} emoji={showPicture.emoji} grow={1.3} lift />
                 </LuminaPanel>
               )}
             </div>

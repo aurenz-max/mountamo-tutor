@@ -38,7 +38,9 @@ import {
   answerStateClasses,
   surface,
   type AnswerChoiceState,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { HowItWorksMetrics } from '../../../evaluation/types';
 import { SpotlightCard } from '../../../components/SpotlightCard';
@@ -197,6 +199,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
   const pSteps = useMemo(() => processSteps(data),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data.steps, data.preReader]);
+  const drawn = drawnSet(pSteps.flatMap(s => s.emoji ? [s.emoji] : []));
   const items = useMemo(() => howChecks(data),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data.items, data.modes, data.difficulty, data.steps, data.preReader, data.title, data.challenges]);
@@ -650,7 +653,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
   const stepCard = (i: number, extra?: string) => (
     <div key={i} className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200">
       <span className="font-mono text-xs text-slate-500">{i + 1}.</span>
-      {pSteps[i].emoji && <span className="text-2xl leading-none" aria-hidden="true">{pSteps[i].emoji}</span>}
+      {pSteps[i].emoji && <span className="text-2xl leading-none" aria-hidden="true"><LuminaDrawn set={drawn} emoji={pSteps[i].emoji!} grow={1.3} /></span>}
       <span>{pSteps[i].title}</span>
       {extra && <span className="text-xs text-slate-500">{extra}</span>}
     </div>
@@ -695,7 +698,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
           return (
             <button key={o} aria-label={label} disabled={closed || out} onClick={() => pick(o)}
               className={`w-28 h-32 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 transition-all duration-200 ${answerStateClasses[choiceState(o)]} ${out ? 'opacity-30 line-through' : ''}`}>
-              <span className="text-5xl leading-none" aria-hidden="true">{pSteps[o].emoji}</span>
+              <span className="text-5xl leading-none" aria-hidden="true"><LuminaDrawn set={drawn} emoji={pSteps[o].emoji!} grow={1.2} /></span>
               <span className="text-slate-200 text-xs font-medium">{label}</span>
             </button>
           );
@@ -715,7 +718,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
     const label = (s: number) => cardText(pSteps, it, s);
     const face = (s: number) => (
       <>
-        {pSteps[s].emoji && <span className="text-4xl leading-none" aria-hidden="true">{pSteps[s].emoji}</span>}
+        {pSteps[s].emoji && <span className="text-4xl leading-none" aria-hidden="true"><LuminaDrawn set={drawn} emoji={pSteps[s].emoji!} grow={1.3} /></span>}
         <span className="text-slate-200 text-sm">{label(s)}</span>
         {why && <span data-lever="show-why" className="block text-xs text-cyan-300/80">{whyLine(pSteps, s)}</span>}
       </>
@@ -856,7 +859,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
             <PipWorkspace className="flex justify-center gap-4 flex-wrap">
               {pSteps.map((s, i) => (
                 <div key={i} className="w-28 h-32 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-white/15 bg-slate-800/60">
-                  <span className="text-5xl leading-none" aria-hidden="true">{s.emoji}</span>
+                  <span className="text-5xl leading-none" aria-hidden="true"><LuminaDrawn set={drawn} emoji={s.emoji!} grow={1.2} /></span>
                   <span className="text-slate-200 text-xs font-medium">{s.title}</span>
                 </div>
               ))}

@@ -31,7 +31,9 @@ import { BRIEF_START_EVENT, briefCaptions, briefSteps, briefWonders, isPreReader
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaPanel,
   accentSoftBg, accentSoftBorder, accentText, type LuminaAccent,
+  LuminaDrawn,
 } from '../ui';
+import { drawnSet } from '../things/things';
 
 interface CuratorBriefProps {
   data: IntroBriefingData | IntroData;
@@ -239,7 +241,7 @@ const CuratorBriefSurface: React.FC<CuratorBriefProps> = ({ data, className = ''
                         className={`flex flex-col items-center gap-2 rounded-xl border p-4 text-center transition-all ${
                           selected ? `${accentSoftBg[accent]} ${accentSoftBorder[accent]} scale-[1.02]`
                             : `bg-white/5 ${accentSoftBorder[accent]} hover:bg-white/10`} disabled:opacity-60 ${ring.className}`}>
-                        <span className={preReader ? 'text-5xl leading-none' : 'text-3xl leading-none'} aria-hidden="true">{w.emoji}</span>
+                        <span className={preReader ? 'text-5xl leading-none' : 'text-3xl leading-none'} aria-hidden="true"><LuminaDrawn set={drawnSet(wonders.map(x => x.emoji))} emoji={w.emoji} grow={1.3} /></span>
                         <span className={preReader ? 'text-xs text-slate-400' : `text-sm ${selected ? accentText[accent] : 'text-slate-200'}`}>{w.text}</span>
                       </button>
                     );

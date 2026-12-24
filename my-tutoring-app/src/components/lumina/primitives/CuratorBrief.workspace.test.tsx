@@ -24,6 +24,7 @@ import { finishOpeningFields, hookPicture } from '../service/curator-brief/brief
 import { BRIEF_START_EVENT } from './curatorBriefWorkspace';
 import CuratorBrief from './CuratorBrief';
 import type { IntroBriefingData } from '../types';
+import { shownText } from '../components/live-activity/runtime/testing/shownText';
 
 const ANSWER = 'It reflects light from the Sun';
 const BRIEF: IntroBriefingData = {
@@ -125,7 +126,7 @@ describe('one path: the screen renders on the workspace', () => {
     mountWorkspace({ primitiveId: 'curator-brief', evalMode: 'mixed', data: { ...data, gradeLevel: 'Kindergarten' } });
     expect(document.querySelector('[data-brief-reader="pre"]')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Start' }).textContent?.trim()).toBe('');
-    expect(screen.getByRole('button', { name: 'I wonder what astronauts see' }).textContent).toContain('🚀');
+    expect(shownText(screen.getByRole('button', { name: 'I wonder what astronauts see' }))).toContain('🚀');
   });
 
   it('an unbound mount shows the shared "needs the tutor" card (the legacy read-aloud was retired)', () => {

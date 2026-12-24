@@ -225,7 +225,7 @@ export const EcosystemScene: React.FC<EcosystemSceneProps> = ({ className, ...pr
     <div className={className} style={{ touchAction: 'none' }} data-ecosystem-scene="3d">
       <Canvas shadows dpr={[1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
         camera={{ fov: 38, near: 0.1, far: 400, position: [initial.pos.x, initial.pos.y, initial.pos.z] }}
-        style={{ background: 'radial-gradient(120% 90% at 50% 0%, #fff8ea 0%, #f3e6cf 40%, #d9c3a0 80%, #c4a983 100%)', cursor: 'grab' }}
+        style={{ background: 'radial-gradient(120% 95% at 50% 0%, #33476f 0%, #1c2a4a 42%, #0f1830 78%, #0a1022 100%)', cursor: 'grab' }}
         fallback={<div className="flex h-full items-center justify-center p-6 text-center text-sm text-slate-300">{NO_WEBGL}</div>}>
         <World {...props} />
       </Canvas>

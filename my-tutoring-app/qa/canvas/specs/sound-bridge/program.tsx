@@ -88,14 +88,14 @@ function Display({ params, lumina }) {
     const x = -len / 2;
     if (key === 'metal') return (
       <g>
-        <rect x={x} y="-11" width={len} height="22" rx="2" fill="url(#steel)" stroke="#334155" strokeWidth="2" />
+        <rect x={x} y="-11" width={len} height="22" rx="2" fill="url(#steel)" stroke="#f1f5f9" strokeWidth="1.6" />
         <rect x={x} y="-11" width={len} height="5" fill="#f1f5f9" opacity="0.7" />
         {[0.12, 0.5, 0.88].map(f => <circle key={f} cx={x + len * f} cy="3" r="3" fill="#475569" />)}
       </g>
     );
     if (key === 'wire') return (
       <g>
-        <line x1={x} y1="0" x2={x + len} y2="0" stroke="#475569" strokeWidth="6" />
+        <line x1={x} y1="0" x2={x + len} y2="0" stroke="#334155" strokeWidth="7" />
         <line x1={x} y1="0" x2={x + len} y2="0" stroke="#cbd5e1" strokeWidth="3" />
         <circle cx={x + 4} cy="0" r="6" fill="none" stroke="#94a3b8" strokeWidth="3" />
         <circle cx={x + len - 4} cy="0" r="6" fill="none" stroke="#94a3b8" strokeWidth="3" />
@@ -103,9 +103,9 @@ function Display({ params, lumina }) {
     );
     if (key === 'wood') return (
       <g>
-        <rect x={x} y="-12" width={len} height="24" rx="3" fill="#b45309" stroke="#78350f" strokeWidth="2" />
-        <path d={`M ${x + 8} -4 H ${x + len - 8} M ${x + 14} 5 H ${x + len - 20}`} stroke="#92400e" strokeWidth="2" fill="none" />
-        <ellipse cx={x + len * 0.3} cy="0" rx="6" ry="3" fill="none" stroke="#78350f" strokeWidth="1.5" />
+        <rect x={x} y="-12" width={len} height="24" rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.8" />
+        <path d={`M ${x + 8} -4 H ${x + len - 8} M ${x + 14} 5 H ${x + len - 20}`} stroke="#e0a26a" strokeOpacity="0.45" strokeWidth="1.8" fill="none" />
+        <ellipse cx={x + len * 0.3} cy="0" rx="6" ry="3" fill="none" stroke="#e0a26a" strokeOpacity="0.7" strokeWidth="1.5" />
       </g>
     );
     if (key === 'cloth') {
@@ -113,7 +113,7 @@ function Display({ params, lumina }) {
       const w = len / n;
       return (
         <g>
-          <rect x={x} y="-14" width={len} height="28" rx="14" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
+          <rect x={x} y="-14" width={len} height="28" rx="14" fill="#c02626" /><rect x={x} y="-14" width={len} height="28" rx="14" fill={Art.fill.shade} stroke="#fecaca" strokeWidth="1.8" />
           {Array.from({ length: n - 1 }, (_, j) => (
             <path key={j} d={`M ${x + w * (j + 1)} -14 q 6 14 0 28`} fill="none" stroke="#fecaca" strokeWidth="2.5" />
           ))}
@@ -125,12 +125,12 @@ function Display({ params, lumina }) {
     const n = Math.max(4, Math.round(len / 16));
     return (
       <g>
-        <rect x={x} y={-h} width={len} height={h * 2} rx="8" fill="#facc15" stroke="#a16207" strokeWidth="2" />
+        <rect x={x} y={-h} width={len} height={h * 2} rx="8" fill="#e0b322" /><rect x={x} y={-h} width={len} height={h * 2} rx="8" fill={Art.fill.shade} stroke="#fef08a" strokeWidth="1.8" />
         {Array.from({ length: n }, (_, j) => (
-          <circle key={j} cx={x + (len / n) * (j + 0.5)} cy={(j % 2 ? 0.4 : -0.35) * h} r={fat ? 4.5 : 3} fill="#a16207" opacity="0.75" />
+          <circle key={j} cx={x + (len / n) * (j + 0.5)} cy={(j % 2 ? 0.4 : -0.35) * h} r={fat ? 4.5 : 3} fill="#7c5a10" opacity="0.75" />
         ))}
         {fat && Array.from({ length: n - 1 }, (_, j) => (
-          <circle key={`b${j}`} cx={x + (len / n) * (j + 1)} cy={(j % 2 ? -0.6 : 0.65) * h} r="3" fill="#a16207" opacity="0.6" />
+          <circle key={`b${j}`} cx={x + (len / n) * (j + 1)} cy={(j % 2 ? -0.6 : 0.65) * h} r="3" fill="#7c5a10" opacity="0.6" />
         ))}
       </g>
     );
@@ -138,8 +138,8 @@ function Display({ params, lumina }) {
 
   const post = (x, y) => (
     <g>
-      <rect x={x - 9} y={y - 46} width="18" height="92" rx="3" fill="#78716c" stroke="#d6d3d1" strokeWidth="2" />
-      <rect x={x - 16} y={y + 44} width="32" height="8" rx="3" fill="#57534e" />
+      <rect x={x - 9} y={y - 46} width="18" height="92" rx="3" fill="#7a7f8c" /><rect x={x - 9} y={y - 46} width="18" height="92" rx="3" fill={Art.fill.cylinder} stroke="#e7e5e4" strokeWidth="1.8" />
+      <rect x={x - 16} y={y + 44} width="32" height="8" rx="3" fill="#565d6d" stroke="#cbd5e1" strokeWidth="1.2" />
     </g>
   );
 
@@ -150,13 +150,13 @@ function Display({ params, lumina }) {
     const pr = postR(l);
     return (
       <g key={i}>
-        <rect x="0" y={top} width={W} height={LANE_H - 6} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <rect x="0" y={y + 52} width={W} height={top + LANE_H - 6 - (y + 52)} rx="0" fill="#14532d" opacity="0.55" />
+        <rect x="0" y={top} width={W} height={LANE_H - 6} rx="12" fill="#10254a" /><path d={`M 0 ${y + 30} Q 170 ${y + 2} 360 ${y + 32} T ${W} ${y + 22} V ${y + 54} H 0 Z`} fill="#0f3a35" />{[[40, top + 18], [170, top + 26], [260, top + 14], [360, top + 30], [470, top + 16], [580, top + 28], [655, top + 14]].map(([x, y], k) => <circle key={'st' + k} cx={x} cy={y} r={1.2 + (k % 3) * 0.4} fill="#fff" opacity="0.55" style={{ pointerEvents: 'none' }} />)}
+        <rect x="0" y={y + 52} width={W} height={top + LANE_H - 6 - (y + 52)} fill="#1c5c3c" /><line x1="0" x2={W} y1={y + 52} y2={y + 52} stroke="#7be38f" strokeWidth="2" /><rect x="1" y={top + 1} width={W - 2} height={LANE_H - 8} rx="12" fill="none" stroke="#8fb4e8" strokeOpacity="0.7" strokeWidth="2" style={{ pointerEvents: 'none' }} />
         {/* the tapper */}
-        <text x="56" y={y + 14} textAnchor="middle" fontSize="44">🐿️</text>
+        <g transform={`translate(52 ${y + 20}) scale(-1 1)`}><Drawn x="0" y="0" textAnchor="middle" dominantBaseline="middle" fontSize="66">🐿️</Drawn></g>
         <g transform={`translate(${POST_L - 22}, ${y - 26}) rotate(-35)`}>
-          <rect x="-3" y="0" width="6" height="26" rx="2" fill="#d6d3d1" />
-          <rect x="-9" y="-8" width="18" height="10" rx="2" fill="#94a3b8" />
+          <rect x="-3" y="0" width="6" height="26" rx="2" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.2" />
+          <rect x="-9" y="-8" width="18" height="10" rx="2" fill="#94a3b8" stroke="#f1f5f9" strokeWidth="1.4" />
         </g>
         <path d={`M ${POST_L - 30} ${y - 46} l -7 -7 M ${POST_L - 20} ${y - 50} l 0 -10 M ${POST_L - 10} ${y - 46} l 7 -7`}
           stroke="#fde68a" strokeWidth="2.5" strokeLinecap="round" />
@@ -168,14 +168,20 @@ function Display({ params, lumina }) {
         {/* the listener */}
         {l.want === 'hear' ? (
           <g>
-            <text x={pr + 42} y={y + 16} textAnchor="middle" fontSize="44">🐰</text>
-            <text x={pr + 84} y={y - 20} textAnchor="middle" fontSize="28">👂</text>
+            <Drawn x={pr + 46} y={y + 20} textAnchor="middle" dominantBaseline="middle" fontSize="66">🐰</Drawn>
+            <Drawn x={pr + 92} y={y - 26} textAnchor="middle" dominantBaseline="middle" fontSize="38">👂</Drawn>
           </g>
         ) : (
           <g>
-            <ellipse cx={pr + 50} cy={y + 30} rx="40" ry="14" fill="#7c3aed" opacity="0.7" />
-            <text x={pr + 50} y={y + 26} textAnchor="middle" fontSize="40">🐱</text>
-            <text x={pr + 92} y={y - 16} textAnchor="middle" fontSize="28">💤</text>
+            <ellipse cx={pr + 50} cy={y + 40} rx="46" ry="14" fill="#5b3aa8" /><ellipse cx={pr + 50} cy={y + 40} rx="46" ry="14" fill={Art.fill.shade} stroke="#c4b5fd" strokeWidth="1.8" />
+            <g transform={`translate(${pr + 50} ${y + 22})`} strokeLinejoin="round" strokeLinecap="round">
+              <path d="M 30 8 Q 40 -20 12 -24 Q -8 -26 -20 -10 Q -34 8 -14 14 H 20 Q 28 14 30 8 Z" fill="#7d879c" /><path d="M 30 8 Q 40 -20 12 -24 Q -8 -26 -20 -10 Q -34 8 -14 14 H 20 Q 28 14 30 8 Z" fill={Art.fill.sheen} stroke="#e2e8f0" strokeWidth="1.8" />
+              <path d="M 6 -23 q 3 7 0 12 M 16 -22 q 4 7 1 13 M 25 -16 q 3 6 -1 12" stroke="#475069" strokeWidth="2.6" fill="none" />
+              <path d="M 30 6 Q 26 18 4 15 Q -4 14 -4 9" stroke="#e2e8f0" strokeWidth="9" fill="none" /><path d="M 30 6 Q 26 18 4 15 Q -4 14 -4 9" stroke="#6b758b" strokeWidth="6" fill="none" />
+              <path d="M -34 -6 L -33 -19 L -24 -13 H -16 L -8 -19 L -7 -6 Q -6 10 -20 11 Q -35 10 -34 -6 Z" fill="#8a94a9" stroke="#e2e8f0" strokeWidth="1.8" />
+              <path d="M -30 -1 q 3 3.5 6.5 0 M -17.5 -1 q 3 3.5 6.5 0" stroke="#1e2538" strokeWidth="2" fill="none" /><path d="M -22 4 h 3 l -1.5 2 Z" fill="#f9a8d4" stroke="#f9a8d4" strokeWidth="1" />
+            </g>
+            <path d={`M ${pr + 82} ${y - 14} h 9 l -9 10 h 9 M ${pr + 96} ${y - 34} h 12 l -12 13 h 12`} fill="none" stroke="#c7d2fe" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         )}
       </g>
@@ -209,9 +215,10 @@ function Display({ params, lumina }) {
             <stop offset="1" stopColor="#64748b" />
           </linearGradient>
         </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {lanes.map(lane)}
-        <rect x="0" y={TRAY_Y} width={W} height={TRAY_H - 6} rx="12" fill="rgba(30,41,59,0.6)" stroke="#334155" strokeDasharray="5 5" />
+        <rect x="0" y={TRAY_Y} width={W} height={TRAY_H - 6} rx="12" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" strokeDasharray="6 5" />
         {tray.map((k, i) => !inGap.includes(k) && (
           <text key={`label-${k}`} x={slot(i).x} y={TRAY_Y + 98} textAnchor="middle" fill="#e2e8f0" fontSize="15" fontWeight="600">
             {MATERIALS[k].label}

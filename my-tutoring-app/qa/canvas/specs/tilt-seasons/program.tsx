@@ -150,9 +150,9 @@ function Display({ params, lumina }) {
         {behind && sun('sun-front', true)}
         {houses.length > 1 && (
           <g>
-            <Drawn x="20" y="40" fontSize="28">🏠</Drawn>
+            <Drawn x="16" y="40" fontSize="26">🏠</Drawn>
             <text x="52" y="38" fill="#e2e8f0" fontSize="15" fontWeight="600">{houses[0].name}</text>
-            <Drawn x="20" y="72" fontSize="28">👵</Drawn>
+            <Drawn x="16" y="72" fontSize="26">👵</Drawn>
             <text x="52" y="68" fill="#e2e8f0" fontSize="15" fontWeight="600">{houses[1].name}</text>
           </g>
         )}

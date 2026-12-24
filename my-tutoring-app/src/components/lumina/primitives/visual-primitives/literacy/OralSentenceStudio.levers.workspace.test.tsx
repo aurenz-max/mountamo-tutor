@@ -15,6 +15,7 @@ import { cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { wordItemsOf } from './oralSentenceStudioDomain';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -36,7 +37,7 @@ it('strip and pictures change the screen in the commit; no example appears befor
   expect(String(receipt.state.task!.demand.onScreen)).toMatch(/nothing is filled in/);
 
   h.dispatch('pull_lever', { lever: 'word_pictures' });
-  expect(q(h, '[data-lever="word-picture"]').map(e => e.textContent)).toEqual(item.challenge.wordEmojis);
+  expect(q(h, '[data-lever="word-picture"]').map(shownText)).toEqual(item.challenge.wordEmojis);
   for (const s of item.challenge.acceptedSentences) expect(h.view.container.textContent).not.toContain(s);
 
   h.say(item.challenge.acceptedSentences[0]); h.feedback('correct', 'advance'); h.confirmVisible();

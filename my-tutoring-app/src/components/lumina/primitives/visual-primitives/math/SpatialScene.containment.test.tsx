@@ -23,6 +23,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import type { SpatialSceneChallenge, SpatialSceneData } from './SpatialScene';
+import { shownIn } from '../../../ui/shownIn';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -107,7 +108,7 @@ describe('place_in — the occupied container cell is the answer AND is tappable
   it('renders 9 grid cells with the container drawn on (1,1)', () => {
     const c = mount(PLACE_IN);
     expect(cells(c)).toHaveLength(9);
-    expect(cellAt(c, 1, 1).textContent).toContain('📦');
+    expect(shownIn(cellAt(c, 1, 1))).toContain('📦');
   });
 
   it('REGRESSION: tapping the CONTAINER cell selects it (it was unclickable before)', () => {
@@ -125,8 +126,8 @@ describe('place_in — the occupied container cell is the answer AND is tappable
     expect(screen.getByText(/is in the box/i)).toBeTruthy();
     // The placed ball is drawn INSIDE the box's cell, not replacing it.
     const answerCell = cellAt(c, 1, 1);
-    expect(answerCell.textContent).toContain('📦');
-    expect(answerCell.textContent).toContain('⚽');
+    expect(shownIn(answerCell)).toContain('📦');
+    expect(shownIn(answerCell)).toContain('⚽');
   });
 
   it('an empty cell is selectable but WRONG — "next to the box" is not "in the box"', () => {

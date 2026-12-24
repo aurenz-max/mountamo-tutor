@@ -43,7 +43,9 @@ import {
   answerStateClasses,
   dropZoneStateClasses,
   motion,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
   ZONE_LABELS, askFor, describeHabitatMove, habitatMiss, habitatMoveMatches, habitatScene, itemsFromChallenges,
@@ -61,7 +63,7 @@ import {
   cardPictures, changeMarks, directionModel, organismEmoji, restorePartners, startPartners,
 } from './habitatDioramaLevers';
 import { habitatDioramaBoss } from './habitatDiorama.boss';
-import { ExploreFace, HabitatScene } from './HabitatDioramaScene';
+import { ExploreFace, HabitatScene, habitatDrawings } from './HabitatDioramaScene';
 
 export type HabitatChallengeType = 'observe' | 'connect' | 'predict' | 'restore' | 'defend' | 'build_habitat';
 export type HabitatZone = 'canopy' | 'open-land' | 'water' | 'shoreline' | 'ground' | 'underground';
@@ -205,10 +207,13 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
   const current = practice ?? sessionItem;
   const showSummary = evaluation.hasSubmitted || !!runner.practiceSummary;
   const animal = current?.kind === 'build_habitat' ? animalById(current.animalId) ?? null : null;
+  /** The animal and every piece it is offered, all drawn or all emoji. */
+  const buildArt = animal ? drawnSet([animal.emoji, ...(current?.tray ?? []).flatMap((id) => pieceById(id)?.emoji ?? [])]) : null;
   const pulled = leverState.item === sessionItem?.id ? leverState.pulled : [];
   const buildOpen = !!animal && runner.canAttempt && !showSummary;
   const habitat = useMemo(() => ({ organisms: data.organisms, relationships: data.relationships ?? [] }), [data.organisms, data.relationships]);
   const shownEmojis = useMemo(() => data.organisms.map(organismEmoji), [data.organisms]);
+  const habitatArt = useMemo(() => habitatDrawings(data), [data]);
   const leverCtx = useMemo(() => ({ data: habitat, shownEmojis }), [habitat, shownEmojis]);
   // Drawing the pulled help levers (`HABITAT_LEVERS`); never on a practice item.
   const foodLines = !practice && !!current && FOOD_LINES_KINDS.includes(current.kind) && pulled.includes(FOOD_LINES_LEVER);
@@ -311,7 +316,7 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
           <div className="space-y-3">
             <div className="flex flex-col items-center gap-3 lg:flex-row lg:items-start lg:justify-center">
               <div className="w-full max-w-[560px]">
-                <HabitatBuildScene ref={buildSvgRef} animal={animal} placed={placed} tags={!practice && pulled.includes(PIECE_TAGS_LEVER)}
+                <HabitatBuildScene ref={buildSvgRef} drawn={buildArt} animal={animal} placed={placed} tags={!practice && pulled.includes(PIECE_TAGS_LEVER)}
                   disabled={!buildOpen} onRemove={takeOut} />
               </div>
               {!practice && pulled.includes(NEEDS_LIST_LEVER) && (
@@ -331,7 +336,7 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
                 return (
                   <LuminaButton key={id} aria-label={`Put in ${piece.name}`} disabled={!buildOpen || !roomFor(placed, id)}
                     onClick={() => putIn(id)} className="min-h-[48px] min-w-[48px] gap-2 text-base">
-                    <span className="text-2xl" aria-hidden="true">{piece.emoji}</span>{piece.name}
+                    <span className="text-2xl" aria-hidden="true"><LuminaDrawn set={buildArt} emoji={piece.emoji} grow={1.4} /></span>{piece.name}
                   </LuminaButton>
                 );
               })}
@@ -349,12 +354,12 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
         )}
         {model && current?.relationshipType && (
           <LuminaPanel accent="cyan" data-lever="direction-model" className="mx-auto w-full max-w-sm text-center">
-            <p className="text-3xl" aria-label="model pair"><span>{model[0]}</span><span className="mx-3 text-cyan-300">→</span><span>{model[1]}</span></p>
+            <p className="text-3xl" aria-label="model pair"><span><LuminaDrawn set={drawnSet([model[0], model[1]])} emoji={model[0]} grow={1.25} /></span><span className="mx-3 text-cyan-300">→</span><span><LuminaDrawn set={drawnSet([model[0], model[1]])} emoji={model[1]} grow={1.25} /></span></p>
             {!isPreReader && <p className="mt-2 text-sm text-slate-200">{MODEL_CAPTION[current.relationshipType]}</p>}
           </LuminaPanel>
         )}
-        {current?.kind === 'restore' && current.restorationEntityId && <LuminaPanel accent="emerald"><div className="mb-3 flex items-center gap-3"><span className="text-3xl">{organismEmoji(data.organisms.find((organism) => organism.id === current.restorationEntityId)!)}</span><div><p className="text-xs uppercase tracking-wider text-emerald-300">Restoration candidate</p><p className="font-semibold text-slate-100">{current.organismNames[current.restorationEntityId]}</p></div></div>{clues.length > 0 && <ul data-lever="body-clues" className="mb-3 space-y-1 text-sm text-slate-200">{clues.map((clue) => <li key={clue}>• {clue}</li>)}</ul>}<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{(Object.keys(ZONE_LABELS) as HabitatZone[]).map((zone) => <button key={zone} type="button" aria-label={ZONE_LABELS[zone]} data-zone-picture={zonePictures ? 'true' : undefined} disabled={!runner.canAttempt} onClick={() => { SoundManager.tap(); commitMove(current, { zone }); onInteraction?.({ type: 'restoration_committed', timestamp: Date.now() }); }} className={`rounded-xl px-3 py-4 text-sm font-semibold transition-all ${dropZoneStateClasses.idle} ${runner.canAttempt ? 'hover:scale-[1.02]' : 'opacity-50'}`}>{zonePictures && <span className="mr-2 text-xl" aria-hidden="true">{ZONE_PICTURES[zone]}</span>}{ZONE_LABELS[zone]}</button>)}</div></LuminaPanel>}
-        {current?.kind === 'defend' && current.evidenceChoices && <div className="grid gap-2 md:grid-cols-3" aria-label="Evidence choices">{current.evidenceChoices.map((choice, index) => <div key={choice.id} className={`rounded-xl border p-4 ${answerStateClasses.idle}`}><p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">Evidence {index + 1}</p>{cardPics && (cardPics[index]?.length ?? 0) > 0 && <p data-lever="card-pictures" className="mt-1 text-2xl" aria-hidden="true">{cardPics[index].map((id) => { const o = habitat.organisms.find((x) => x.id === id); return o ? organismEmoji(o) : ''; }).join(' ')}</p>}<p className="mt-2 text-sm leading-relaxed text-slate-100">{choice.text}</p></div>)}</div>}
+        {current?.kind === 'restore' && current.restorationEntityId && <LuminaPanel accent="emerald"><div className="mb-3 flex items-center gap-3"><span className="text-3xl"><LuminaDrawn set={habitatArt} emoji={organismEmoji(data.organisms.find((organism) => organism.id === current.restorationEntityId)!)} grow={1.4} /></span><div><p className="text-xs uppercase tracking-wider text-emerald-300">Restoration candidate</p><p className="font-semibold text-slate-100">{current.organismNames[current.restorationEntityId]}</p></div></div>{clues.length > 0 && <ul data-lever="body-clues" className="mb-3 space-y-1 text-sm text-slate-200">{clues.map((clue) => <li key={clue}>• {clue}</li>)}</ul>}<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{(Object.keys(ZONE_LABELS) as HabitatZone[]).map((zone) => <button key={zone} type="button" aria-label={ZONE_LABELS[zone]} data-zone-picture={zonePictures ? 'true' : undefined} disabled={!runner.canAttempt} onClick={() => { SoundManager.tap(); commitMove(current, { zone }); onInteraction?.({ type: 'restoration_committed', timestamp: Date.now() }); }} className={`rounded-xl px-3 py-4 text-sm font-semibold transition-all ${dropZoneStateClasses.idle} ${runner.canAttempt ? 'hover:scale-[1.02]' : 'opacity-50'}`}>{zonePictures && <span className="mr-2 text-xl" aria-hidden="true"><LuminaDrawn set={drawnSet(Object.values(ZONE_PICTURES))} emoji={ZONE_PICTURES[zone]} grow={1.4} /></span>}{ZONE_LABELS[zone]}</button>)}</div></LuminaPanel>}
+        {current?.kind === 'defend' && current.evidenceChoices && <div className="grid gap-2 md:grid-cols-3" aria-label="Evidence choices">{current.evidenceChoices.map((choice, index) => <div key={choice.id} className={`rounded-xl border p-4 ${answerStateClasses.idle}`}><p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">Evidence {index + 1}</p>{cardPics && (cardPics[index]?.length ?? 0) > 0 && <p data-lever="card-pictures" className="mt-1 text-2xl" aria-hidden="true">{cardPics[index].map((id) => { const o = habitat.organisms.find((x) => x.id === id); return o && <span key={id} className="mr-1"><LuminaDrawn set={habitatArt} emoji={organismEmoji(o)} grow={1.4} /></span>; })}</p>}<p className="mt-2 text-sm leading-relaxed text-slate-100">{choice.text}</p></div>)}</div>}
         {current?.answerKind === 'voice' && current.kind !== 'defend' && <div className="flex flex-wrap justify-center gap-2" aria-label="Answer choices">{current.optionTexts.map((option) => <LuminaBadge key={option} accent="cyan" className="px-3 py-2 text-sm">{option}</LuminaBadge>)}</div>}
       </PipWorkspace>
       {reward && runner.revealHeld && <LuminaPanel accent="emerald" className={`${motion.reveal} text-center`}><Sprout className="mx-auto h-6 w-6 text-emerald-300" /><p className="mt-2 font-semibold text-emerald-100">{reward.text}</p></LuminaPanel>}

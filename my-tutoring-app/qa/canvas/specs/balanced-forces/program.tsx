@@ -8,6 +8,28 @@
 // Named misrules, computed per problem: a moving thing needs a push to keep moving (a sliding crate with balanced
 // pushes "stops"), and the bigger pusher always wins (the direction the biggest body pushes).
 function Display({ params, lumina }) {
+  // ---------- drawn parts (the night look) ----------
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+  // A wooden crate: planks, a frame round them, a brace and nails.
+  const crate = (x, y, w, h, key) => { const t = Math.min(w, h) * 0.14; return (
+    <g key={key} style={{ pointerEvents: 'none' }}>
+      <rect x={x} y={y} width={w} height={h} rx={t * 0.4} fill="#7a4317" stroke="#f0b574" strokeWidth={Math.max(1.4, w * 0.03)} />
+      {[0.25, 0.5, 0.75].map(f => <path key={f} d={`M ${x + t} ${y + h * f} H ${x + w - t}`} stroke="#43210a" strokeWidth={Math.max(1, h * 0.025)} />)}
+      <path d={`M ${x + t} ${y + h - t} L ${x + w - t} ${y + t}`} stroke="#43210a" strokeWidth={t * 1.25} /><path d={`M ${x + t} ${y + h - t} L ${x + w - t} ${y + t}`} stroke="#b06a2c" strokeWidth={t * 0.9} />
+      <rect x={x + t / 2} y={y + t / 2} width={w - t} height={h - t} fill="none" stroke="#b06a2c" strokeWidth={t} />
+      <rect x={x + t} y={y + t} width={w - 2 * t} height={h - 2 * t} fill="none" stroke="#43210a" strokeWidth={Math.max(0.8, w * 0.015)} />
+      <rect x={x} y={y} width={w} height={h} rx={t * 0.4} fill={Art.fill.shade} />
+      {w > 26 ? [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => <circle key={a + '-' + b} cx={x + t / 2 + a * (w - t)} cy={y + t / 2 + b * (h - t)} r={t * 0.17} fill="#f3d9b8" />) : null}
+    </g>
+  ); };
+
   const KINDS = {
     mouse: { emoji: '🐭', size: 44, rank: 1, body: 'small' },
     kid: { emoji: '🧒', size: 56, rank: 2, body: 'medium' },
@@ -100,7 +122,7 @@ function Display({ params, lumina }) {
       <g key={p.id}>
         <line x1={edge} y1={y} x2={end} y2={y} stroke="#475569" strokeWidth="3" strokeLinecap="round" />
         {ticks}
-        <text x={left ? 30 : 650} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="32">{KINDS[p.kind].emoji}</text>
+        <Drawn x={left ? 30 : 650} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40" lift>{KINDS[p.kind].emoji}</Drawn>
         {len > 0 ? (
           <g pointerEvents="none">
             <line x1={tail} y1={y} x2={edge - s * 14} y2={y} stroke={col} strokeWidth="9" strokeLinecap="round" />
@@ -124,7 +146,7 @@ function Display({ params, lumina }) {
       const k = KINDS[p.kind], w = k.size * 1.02;
       const cx = side === 'left' ? edge - w / 2 - 2 : edge + w / 2 + 2;
       edge = side === 'left' ? edge - w : edge + w;
-      return <text key={'body-' + p.id} x={cx} y={floorY - k.size * 0.1} textAnchor="middle" fontSize={k.size}>{k.emoji}</text>;
+      return <Drawn key={'body-' + p.id} x={cx} y={floorY - k.size * 0.1} textAnchor="middle" fontSize={k.size * 1.12} lift>{k.emoji}</Drawn>;
     });
   };
 
@@ -133,19 +155,17 @@ function Display({ params, lumina }) {
     <Panel title="Push the Crate" caption="Drag the end of a push arrow to make that push longer or shorter.">
       <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={setFrom} onPointerUp={release} onPointerCancel={release}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height={H} fill="#0f172a" />
+        <Art.Defs />
+        {night(680, H, floorY, 0)}
 
         <line x1={BL} y1={TOP} x2={BL} y2={boxTop} stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
         <line x1={BR} y1={TOP} x2={BR} y2={boxTop} stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
 
-        <rect x="0" y={floorY} width="680" height="26" fill="#bae6fd" opacity="0.85" />
-        <path d={`M 40 ${floorY + 9} l 30 0 M 160 ${floorY + 16} l 44 0 M 470 ${floorY + 10} l 36 0 M 590 ${floorY + 17} l 28 0`} stroke="#f0f9ff" strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="0" y={floorY} width="680" height="26" fill="#2c6f9b" /><rect x="0" y={floorY} width="680" height="26" fill={Art.fill.glass} opacity="0.7" /><path d={`M 0 ${floorY} H 680`} stroke="#d8f3ff" strokeWidth="2.4" />
+        <path d={`M 40 ${floorY + 9} l 30 0 M 160 ${floorY + 16} l 44 0 M 470 ${floorY + 10} l 36 0 M 590 ${floorY + 17} l 28 0`} stroke="#d8f3ff" strokeOpacity="0.8" strokeWidth="2.5" strokeLinecap="round" />
 
         <g>
-          <rect x={BL} y={boxTop} width={BR - BL} height={BOX_H} rx="4" fill="#a16207" stroke="#713f12" strokeWidth="3" />
-          <rect x={BL + 8} y={boxTop + 8} width={BR - BL - 16} height={BOX_H - 16} fill="none" stroke="#713f12" strokeWidth="2.5" />
-          <line x1={BL + 8} y1={boxTop + 8} x2={BR - 8} y2={boxTop + BOX_H - 8} stroke="#713f12" strokeWidth="3" />
-          <line x1={BR - 8} y1={boxTop + 8} x2={BL + 8} y2={boxTop + BOX_H - 8} stroke="#713f12" strokeWidth="3" />
+          {crate(BL, boxTop, BR - BL, BOX_H)}
         </g>
         {bodies('left')}
         {bodies('right')}

@@ -13,7 +13,7 @@ function Display({ params, lumina }) {
   const COVERS = ['mask', 'muffs', 'peg', 'mitts'];
   const PART = { mask: 'eyes', muffs: 'ears', peg: 'nose', mitts: 'paws' };
   const SENSE = { bell: 'ears', song: 'ears', drum: 'ears', cookies: 'nose', soup: 'nose', kitty: 'paws', rainbow: 'eyes', present: 'eyes' };
-  const EMOJI = { bell: '🔔', song: '🎵', drum: '🥁', cookies: '🍪', soup: '🍲', kitty: '🐱', rainbow: '🌈', present: '🎁' };
+  const EMOJI = { bell: '🔔', drum: '🥁', cookies: '🍪', soup: '🍲', kitty: '🐱', rainbow: '🌈', present: '🎁' };
   const list = (v, ok) => (Array.isArray(v) ? v.filter(x => ok.includes(x)) : []);
   const things = (list(params.things, Object.keys(SENSE)).length ? list(params.things, Object.keys(SENSE)) : ['bell']).slice(0, 3);
   const notice = list(params.notice, things), avoid = list(params.avoid, things);
@@ -59,10 +59,7 @@ function Display({ params, lumina }) {
     </g>);
     if (t === 'drum') return g(<g>
       <ellipse cx="0" cy="34" rx="56" ry="10" fill="#000" opacity="0.25" />
-      <path d="M -50 -20 V 26 Q 0 44 50 26 V -20 Z" fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" />
-      <path d="M -50 -14 L -20 26 L 10 -14 L 40 26" stroke="#fde68a" strokeWidth="4" fill="none" />
-      <ellipse cx="0" cy="-20" rx="50" ry="14" fill="#fef3c7" stroke="#ffe26e" strokeWidth="3" />
-      <g className="bsBeat"><path d="M -30 -70 L -8 -26" stroke="#78350f" strokeWidth="6" strokeLinecap="round" /><circle cx="-32" cy="-74" r="8" fill="#fca5a5" /></g>
+      <Drawn y="0" textAnchor="middle" dominantBaseline="central" fontSize="116">🥁</Drawn>
       <g className="bsWaves" stroke="#fde68a" strokeWidth="4" fill="none" strokeLinecap="round"><path d="M 60 -40 q 14 14 0 28" /><path d="M 74 -52 q 24 26 0 52" /></g>
     </g>);
     if (t === 'song') return g(<g>
@@ -86,21 +83,19 @@ function Display({ params, lumina }) {
       <g className="bsSteam" stroke="#f8fafc" strokeWidth="4" fill="none" strokeLinecap="round" opacity="0.9">{[-24, 0, 24].map(sx => <path key={sx} d={`M ${sx} -46 q -10 -14 0 -28 q 10 -14 0 -28`} />)}</g>
     </g>);
     if (t === 'rainbow') return g(<g>
-      <rect x="-72" y="-70" width="144" height="120" rx="8" fill="#7dd3fc" stroke="#f8fafc" strokeWidth="7" />
+      <rect x="-72" y="-70" width="144" height="120" rx="8" fill="#123a6e" stroke="#f8fafc" strokeWidth="7" />
       <g className="bsGlow">{['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#8b5cf6'].map((c, i) => <path key={c} d={`M ${-56 + i * 7} 40 A ${56 - i * 7} ${56 - i * 7} 0 0 1 ${56 - i * 7} 40`} stroke={c} strokeWidth="7" fill="none" />)}</g>
       <path d="M 0 -70 V 50 M -72 -10 H 72" stroke="#f8fafc" strokeWidth="5" />
     </g>);
     return g(<g className="bsGlow">
-      <rect x="-40" y="-26" width="80" height="62" rx="6" fill="#8b5cf6" stroke="#9a6eff" strokeWidth="3" />
-      <rect x="-8" y="-26" width="16" height="62" fill="#fde047" /><rect x="-40" y="-2" width="80" height="14" fill="#fde047" />
-      <path d="M 0 -26 q -26 -26 -30 -4 q 10 6 30 4 q 26 -26 30 -4 q -10 6 -30 4" fill="#fde047" stroke="#ffe86e" strokeWidth="2" />
+      <Drawn y="4" textAnchor="middle" dominantBaseline="central" fontSize="104">🎁</Drawn>
     </g>);
   };
 
   // A cover drawn where it is worn on Bear, or as a thing on the shelf.
   const SHELF = { mask: { x: 86, y: 128 }, muffs: { x: 86, y: 210 }, peg: { x: 86, y: 292 }, mitts: { x: 86, y: 374 } };
   const icon = c => {
-    if (c === 'mask') return <g><rect x="-40" y="-14" width="80" height="28" rx="14" fill="#6d28d9" stroke="#a76eff" strokeWidth="3" /><path d="M -22 -2 q 8 6 16 0 M 6 -2 q 8 6 16 0" stroke="#fde047" strokeWidth="3" fill="none" strokeLinecap="round" /><text x="-34" y="-16" fontSize="14">✨</text></g>;
+    if (c === 'mask') return <g><rect x="-40" y="-14" width="80" height="28" rx="14" fill="#6d28d9" stroke="#a76eff" strokeWidth="3" /><path d="M -22 -2 q 8 6 16 0 M 6 -2 q 8 6 16 0" stroke="#fde047" strokeWidth="3" fill="none" strokeLinecap="round" /><path d="M -27 -30 l 2.5 6 l 6 2.5 l -6 2.5 l -2.5 6 l -2.5 -6 l -6 -2.5 l 6 -2.5 Z" fill="#fde047" /></g>;
     if (c === 'muffs') return <g><path d="M -30 8 Q -30 -34 0 -34 Q 30 -34 30 8" stroke="#475569" strokeWidth="7" fill="none" /><circle cx="-30" cy="10" r="17" fill="#f472b6" stroke="#ff6eba" strokeWidth="3" /><circle cx="30" cy="10" r="17" fill="#f472b6" stroke="#ff6eba" strokeWidth="3" /><circle cx="-34" cy="5" r="5" fill="#fbcfe8" /><circle cx="26" cy="5" r="5" fill="#fbcfe8" /></g>;
     if (c === 'peg') return <g transform="rotate(-20)"><rect x="-8" y="-30" width="16" height="60" rx="5" fill="#d6a36a" stroke="#ffbb6e" strokeWidth="3" /><rect x="-10" y="-4" width="20" height="10" rx="3" fill="#94a3b8" stroke="#6eaaff" strokeWidth="2" /></g>;
     return <g>{[-1, 1].map(d => <g key={d} transform={`translate(${d * 20} 0)`}><path d="M -14 22 V -10 Q -14 -26 0 -26 Q 14 -26 14 -10 V 22 Z" fill="#ef4444" stroke="#ff6e6e" strokeWidth="3" /><ellipse cx={d * 14} cy="-4" rx="7" ry="10" fill="#ef4444" stroke="#ff6e6e" strokeWidth="3" /><rect x="-15" y="14" width="30" height="10" rx="4" fill="#fef2f2" /></g>)}</g>;
@@ -135,7 +130,7 @@ function Display({ params, lumina }) {
     </g>
     <ellipse cx="0" cy="40" rx="116" ry="50" fill="#f8fafc" stroke="#f8fafc" strokeWidth="2.5" />
     {noticed.length
-      ? noticed.map((t, k) => <text key={t} x={(k - (noticed.length - 1) / 2) * 66} y="56" textAnchor="middle" fontSize="44">{EMOJI[t]}</text>)
+      ? noticed.map((t, k) => t === 'song' ? <path key={t} transform={`translate(${(k - (noticed.length - 1) / 2) * 66} 36)`} d="M -10 -22 L 16 -28 V 12 A 9 7 -20 1 1 11 6 V -14 L -5 -10 V 18 A 9 7 -20 1 1 -10 12 Z" fill="#6d28d9" /> : <Drawn key={t} x={(k - (noticed.length - 1) / 2) * 66} y="56" textAnchor="middle" fontSize="54">{EMOJI[t]}</Drawn>)
       : <text x="0" y="52" textAnchor="middle" fontSize="40" fill="#94a3b8">…</text>}
   </g>;
 

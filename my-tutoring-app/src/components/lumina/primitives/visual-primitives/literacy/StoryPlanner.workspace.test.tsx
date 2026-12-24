@@ -29,6 +29,7 @@ import { getComponentById } from '../../../service/manifest/catalog';
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
 import { storyItems, writeShapeMiss } from './storySteps';
 import { STORY_LEVERS } from './storyPlannerLevers';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 const k = (kPayload as unknown as { data: StoryPlannerData }).data;
 const g2 = (g2Payload as unknown as { data: StoryPlannerData }).data;
@@ -67,7 +68,7 @@ describe('story-planner @ K-1 (reader-fit contract)', () => {
     mount(k, 'story_structure');
     expect(document.querySelectorAll('textarea')).toHaveLength(0);
     const [first, second] = k.elements;
-    for (const c of first.choices!) expect(screen.getByLabelText(cap(c)).textContent).toContain(splitPictureOption(c).emoji);
+    for (const c of first.choices!) expect(shownText(screen.getByLabelText(cap(c)))).toContain(splitPictureOption(c).emoji);
     expect(screen.queryByLabelText(cap(second.choices![0]))).toBeNull();
     tap(cap(first.choices![0]));
     expect(screen.getByLabelText(cap(second.choices![0]))).toBeTruthy();

@@ -40,6 +40,7 @@ import {
   type ReactionLeverState,
 } from './reactionLabLevers';
 import { reactionLabBoss } from './reactionLab.boss';
+import { GlassShine } from './GlassShine';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -196,6 +197,7 @@ const ReactionBeaker: React.FC<{
   return (
     <div className="relative flex flex-col items-center justify-end h-48 w-32 mx-auto">
       <div className="relative w-24 h-32 border-2 border-white/30 rounded-b-lg bg-slate-800/30 overflow-hidden">
+        <div className="absolute inset-0 z-10"><GlassShine /></div>
         <div
           className={`absolute bottom-0 left-0 right-0 transition-all duration-1000 ${isReacting || ran ? 'h-3/4' : 'h-1/2'}`}
           style={{

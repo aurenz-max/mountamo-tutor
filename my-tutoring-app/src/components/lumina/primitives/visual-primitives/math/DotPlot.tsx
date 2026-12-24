@@ -4,6 +4,8 @@ import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import { useChallengeProgress } from '../../../hooks/useChallengeProgress';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { SoundManager } from '../../../utils/SoundManager';
+import { LuminaDrawn } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 
 export type DotPlotEvalMode =
   | 'whole_number_plot'
@@ -351,7 +353,7 @@ const DotPlot: React.FC<DotPlotProps> = ({ data, className }) => {
           key={index}
           className={`w-4 h-4 flex items-center justify-center text-sm ${baseColorText}`}
         >
-          {iconEmoji}
+          <LuminaDrawn set={drawnSet([iconEmoji])} emoji={iconEmoji} grow={1} />
         </div>
       );
     }
@@ -949,7 +951,7 @@ const DotPlot: React.FC<DotPlotProps> = ({ data, className }) => {
             <div className="flex items-center gap-2">
               {stackStyle === 'dots' && <div className="w-3 h-3 rounded-full bg-cyan-500"></div>}
               {stackStyle === 'x' && <span className="text-cyan-500 font-bold">×</span>}
-              {stackStyle === 'icons' && <span className="text-cyan-500">{iconEmoji}</span>}
+              {stackStyle === 'icons' && <span className="text-cyan-500"><LuminaDrawn set={drawnSet([iconEmoji])} emoji={iconEmoji} grow={1} /></span>}
               <span>= 1 data point</span>
             </div>
             {parallel && (
