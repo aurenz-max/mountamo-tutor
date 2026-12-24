@@ -107,11 +107,12 @@ function Display({ params, lumina }) {
   };
   const pizzaFill = (cx, cy, r, a0, a1, key, extra) => { const inset = a1 - a0 >= Math.PI * 2 - 1e-6 ? 0 : 0.02; return (
     <g key={key} {...extra}>
-      <path d={sector(cx, cy, r, a0, a1)} fill="#f59e0b" stroke="#7c2d12" strokeWidth="2.5" />
-      <path d={sector(cx, cy, r * 0.82, a0 + inset, a1 - inset)} fill="#fcd34d" stroke="none" />
+      <path d={sector(cx, cy, r, a0, a1)} fill="#b8691c" stroke="#fdba74" strokeWidth="2" />
+      <path d={sector(cx, cy, r * 0.82, a0 + inset, a1 - inset)} fill="#f2b632" stroke="none" />
+      <path d={sector(cx, cy, r, a0, a1)} fill={Art.fill.shade} pointerEvents="none" />
       {[0.35, 0.65].map((t, i) => {
         const a = a0 + (a1 - a0) * t, rr = r * (i ? 0.55 : 0.42);
-        return <circle key={i} cx={cx + rr * Math.cos(a)} cy={cy + rr * Math.sin(a)} r={r * 0.09} fill="#dc2626" />;
+        return <circle key={i} cx={cx + rr * Math.cos(a)} cy={cy + rr * Math.sin(a)} r={r * 0.1} fill="#c02617" stroke="#fca5a5" strokeWidth="1" />;
       })}
     </g>
   ); };
@@ -165,7 +166,7 @@ function Display({ params, lumina }) {
     });
     return (
       <g key={'plate' + k}>
-        <text x={mid} y={PLATE_Y - 12} textAnchor="middle" fontSize="32">{FACES[k % FACES.length]}</text>
+        <Drawn x={mid} y={PLATE_Y - 12} textAnchor="middle" fontSize="42">{FACES[k % FACES.length]}</Drawn>
         <rect id={`plate-${k}`} x={x} y={PLATE_Y} width={plateW} height={PLATE_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {Array.from({ length: SLOTS }, (_, i) => { const c = slotAt(k, i); return <circle key={i} cx={c.cx} cy={c.cy} r={SR} fill="none" stroke="#475569" strokeWidth="1.5" strokeDasharray="6 5" />; })}
         {out}
@@ -176,13 +177,13 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Fair Shares" caption="Tap − or + under a pizza to cut it. Drag a piece to a plate; tap a piece on a plate to take it back.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         <rect x="14" y="20" width={W - 28} height="190" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {Array.from({ length: pizzas }, (_, p) => {
           const cx = pizzaX(p), n = cuts[p], locked = dealtFrom(p);
           return (
             <g key={'pz' + p}>
-              <circle cx={cx} cy={PY} r={R + 6} fill="#e2e8f0" opacity="0.12" />
+              <circle cx={cx} cy={PY} r={R + 6} fill="#dbe4f0" opacity="0.2" />
               <circle cx={cx} cy={PY} r={R} fill="none" stroke="#475569" strokeWidth="1.5" strokeDasharray="6 5" />
               {Array.from({ length: n }, (_, s) => {
                 if (where[p][s] >= 0) return null;
