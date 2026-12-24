@@ -41,6 +41,8 @@
  * The workspace binding, evaluation and recap are `DiTeachingStage`.
  */
 
+import { LuminaDrawn } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import React, { useMemo } from 'react';
 import DiTeachingStage, { diStageMetrics, type DiStageView } from './DiTeachingStage';
 import { buildLetterSoundItems, workspaceScene, type LetterSoundItem } from './diLetterSoundsDomain';
@@ -101,7 +103,7 @@ const COPY = {
 function ModelCard({ model, onset }: { model: LetterSoundMenuEntry; onset: boolean }) {
   return <DiModelCard lever={MODEL_SOUND} data-model-letter={model.letter} aria-label={`My turn: ${onset ? model.keyword : `the letter ${model.letter}`}`}
     className="flex items-center gap-3">
-    <span aria-hidden="true" className="text-4xl leading-none">{model.emoji}</span>
+    <span aria-hidden="true" className="text-4xl leading-none"><LuminaDrawn set={drawnSet([model.emoji])} emoji={model.emoji} grow={1.25} /></span>
     <span className={`font-bold ${onset ? 'text-2xl lowercase' : 'text-4xl'}`}>{onset ? model.keyword : model.letter}</span>
   </DiModelCard>;
 }
@@ -118,7 +120,7 @@ function stimulus(item: LetterSoundItem, marks: readonly string[], view: DiStage
         className={`rounded-2xl border px-6 py-3 text-7xl leading-none ${marks.includes('picture')
           ? 'border-purple-300 outline outline-2 outline-dashed outline-offset-4 outline-purple-400'
           : 'border-transparent'}`}>
-        <span aria-hidden="true">{item.emoji}</span>
+        <span aria-hidden="true"><LuminaDrawn set={drawnSet([item.emoji])} emoji={item.emoji} grow={1.25} /></span>
       </div>}
       {boxes > 0 && <div data-lever={FIRST_BOX} aria-label="One box for each sound in the word; the first box is lit" className="flex gap-2">
         {Array.from({ length: boxes }, (_, i) => <span key={i} data-sound-box={i} data-lit={i === 0}

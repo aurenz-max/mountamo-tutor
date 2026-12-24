@@ -11,7 +11,8 @@
   "polish": [
     "Tap dots were near-white on the cream page and touched the word; now slate grey with a 4px gap below the word.",
     "Eval heal: the Panel had a title and no caption; it now has the one house line on how to work the page (tap a word or the picture, and a number when there are number buttons).",
-    "Eval judge heal: a Take back button (shown once there is a tap) removes the last tap; taps only added on, so one slip left the goal unreachable until Start over."
+    "Eval judge heal: a Take back button (shown once there is a tap) removes the last tap; taps only added on, so one slip left the goal unreachable until Start over.",
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "problems": [
     {

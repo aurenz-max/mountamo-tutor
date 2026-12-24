@@ -12,10 +12,7 @@ function Display({ params, lumina }) {
     dinner: { e: '🍝', w: 'dinner' }, sleep: { e: '😴', w: 'sleep' }, shop: { e: '🛒', w: 'shop' }, work: { e: '🏭', w: 'work' },
   };
   const SKY = {
-    morning: { fill: '#9a3412', top: '#fdba74', sun: '🌅', w: 'morning' },
-    day: { fill: '#0369a1', top: '#7dd3fc', sun: '☀️', w: 'day' },
-    evening: { fill: '#6b21a8', top: '#f0abfc', sun: '🌇', w: 'evening' },
-    night: { fill: '#1e1b4b', top: '#312e81', sun: '🌙', w: 'night' },
+    morning: { w: 'morning' }, day: { w: 'day' }, evening: { w: 'evening' }, night: { w: 'night' },
   };
   const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['wake', 'school', 'bed']).filter(c => CARD[c]).slice(0, 5);
   const n = cards.length;
@@ -73,11 +70,26 @@ function Display({ params, lumina }) {
   const trayCards = cards.filter(c => place[c] === null);
   const trayX = j => W / 2 + (j - (trayCards.length - 1) / 2) * 120;
 
+  // The sky over a place on the strip: a low sun at dawn, a high sun by day, a sun going down behind the houses, or the moon.
+  const skyBand = (s, x, y, w) => { const h = 56, low = s === 'morning' || s === 'evening', cx = x + w / 2, id = 'sky-' + Math.round(x); return <g style={{ pointerEvents: 'none' }}>
+    <clipPath id={id}><rect x={x} y={y} width={w} height={h} rx="10" /></clipPath>
+    <g clipPath={`url(#${id})`}>
+      <rect x={x} y={y} width={w} height={h} fill={{ morning: '#7a3b25', day: '#17588f', evening: '#4c2470', night: '#0a1230' }[s]} />
+      {low && <ellipse cx={cx} cy={y + 46} rx={w * 0.62} ry="34" fill={s === 'morning' ? '#f59e4a' : '#e0567f'} opacity="0.55" />}
+      {s === 'night'
+        ? <g>{[[14, 14], [30, 32], [84, 12], [98, 30], [22, 46]].map(([a, b]) => <circle key={a} cx={x + a} cy={y + b} r="1.6" fill="#e8efff" />)}<path d={`M ${cx + 6} ${y + 10} a 16 16 0 1 0 12 25 a 13 13 0 0 1 -12 -25 z`} fill="#f3ecc8" stroke="#fffbe6" strokeWidth="1" /></g>
+        : <g><circle cx={cx} cy={y + (low ? 38 : 25)} r={low ? 15 : 14} fill={s === 'evening' ? '#ff8a4a' : '#facc15'} />{Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6, cy = y + (low ? 38 : 25); return <path key={k} d={`M ${cx + Math.cos(a) * 18} ${cy + Math.sin(a) * 18} L ${cx + Math.cos(a) * 24} ${cy + Math.sin(a) * 24}`} stroke={s === 'evening' ? '#ffb27a' : '#fde68a'} strokeWidth="2" strokeLinecap="round" />; })}</g>}
+      {s === 'morning' && <path d={`M ${x} ${y + 44} q ${w * 0.25} -10 ${w * 0.5} -2 q ${w * 0.25} -10 ${w * 0.5} 0 V ${y + h} H ${x} Z`} fill="#173a34" stroke="#6fc7a4" strokeWidth="1.2" />}
+      {s === 'day' && <path d={`M ${x} ${y + 48} q ${w * 0.25} -8 ${w * 0.5} 0 q ${w * 0.25} -8 ${w * 0.5} 0 V ${y + h} H ${x} Z`} fill="#1d5a3c" stroke="#7be38f" strokeWidth="1.2" />}
+      {s === 'evening' && <g><path d={`M ${x} ${y + h} v -14 h 14 v -8 h 14 v 6 h 12 v -10 h 9 v 15 h 14 v -12 l 7 -6 l 7 6 v 10 h 14 v -7 h 12 v 9 h 10 v 13 z`} fill="#1d1236" stroke="#c98be0" strokeWidth="1.2" />{[[20, 41], [44, 36], [69, 45], [98, 48]].map(([a, b]) => <rect key={a} x={x + a} y={y + b} width="4" height="4" fill="#ffd98a" />)}</g>}
+    </g>
+    <rect x={x} y={y} width={w} height={h} rx="10" fill="none" stroke={{ morning: '#ffc48a', day: '#8fd0ff', evening: '#e0a8ff', night: '#8fa3e8' }[s]} strokeWidth="1.8" />
+  </g>; };
   const face = (c, x, y, w, h, id) => {
     const on = pick === c;
     return <g key={c} id={id} onClick={e => { e.stopPropagation(); place[c] === null ? tapCard(c) : tapSlot(place[c]); }} style={{ cursor: 'pointer' }}>
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx="12" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-      <text x={x} y={y - 10} textAnchor="middle" dominantBaseline="central" fontSize="38" style={{ pointerEvents: 'none' }}>{CARD[c].e}</text>
+      <Drawn lift x={x} y={y - 12} textAnchor="middle" dominantBaseline="central" fontSize="46" style={{ pointerEvents: 'none' }}>{CARD[c].e}</Drawn>
       <text x={x} y={y + 30} textAnchor="middle" fontSize="15" fill="#cbd5e1" style={{ pointerEvents: 'none' }}>{CARD[c].w}</text>
     </g>;
   };
@@ -95,19 +107,17 @@ function Display({ params, lumina }) {
             <rect x={x} y={y} width={w} height="56" rx="10" fill="#1e293b" stroke="#475569" strokeWidth="2" />
             {one
               ? <g><text x={x + 38} y={y + 34} textAnchor="middle" fontSize="16" fill="#e2e8f0">{cl[0]}</text>
-                <text x={x + 90} y={y + 30} textAnchor="middle" dominantBaseline="central" fontSize="30">{CARD[cl[1]].e}</text></g>
-              : <g><text x={x + 30} y={y + 30} textAnchor="middle" dominantBaseline="central" fontSize="30">{CARD[cl[0]].e}</text>
+                <Drawn x={x + 90} y={y + 30} textAnchor="middle" dominantBaseline="central" lift fontSize="31">{CARD[cl[1]].e}</Drawn></g>
+              : <g><Drawn x={x + 30} y={y + 30} textAnchor="middle" dominantBaseline="central" lift fontSize="31">{CARD[cl[0]].e}</Drawn>
                 <text x={x + w / 2} y={y + 34} textAnchor="middle" fontSize="16" fill="#e2e8f0">{cl[1]}</text>
-                <text x={x + w - 30} y={y + 30} textAnchor="middle" dominantBaseline="central" fontSize="30">{CARD[cl[2]].e}</text></g>}
+                <Drawn x={x + w - 30} y={y + 30} textAnchor="middle" dominantBaseline="central" lift fontSize="31">{CARD[cl[2]].e}</Drawn></g>}
           </g>;
         })}
         <rect x={sx(0) - 10} y={SLOT_Y - 8} width={n * SW + (n - 1) * SG + 20} height={SLOT_H + 16} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {skies.map((s, k) => {
-          const x = sx(k), S = SKY[s], c = cardAt(k);
+          const x = sx(k), c = cardAt(k);
           return <g key={'s' + k}>
-            <rect x={x} y={SKY_Y} width={SW} height="56" rx="10" fill={S.fill} />
-            <rect x={x} y={SKY_Y} width={SW} height="14" rx="7" fill={S.top} opacity="0.5" />
-            <text x={x + SW / 2} y={SKY_Y + 32} textAnchor="middle" dominantBaseline="central" fontSize="30">{S.sun}</text>
+            {skyBand(s, x, SKY_Y, SW)}
             <g id={'slot-' + k} onClick={() => tapSlot(k)} style={{ cursor: 'pointer' }}>
               <rect x={x} y={SLOT_Y} width={SW} height={SLOT_H} rx="12" fill="#0f172a" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
             </g>

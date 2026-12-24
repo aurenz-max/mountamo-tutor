@@ -13,6 +13,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -90,7 +91,7 @@ it('connect: a reversed tap, then the direction model and the start lines; the r
   const model = h.dispatch('pull_lever', { lever: 'direction_model' });
   expect(model.status).toBe('committed');
   const panel = h.view.container.querySelector('[data-lever="direction-model"]')!;
-  expect(panel.textContent).toMatch(/🌾.*→.*🐄/);
+  expect(shownText(panel)).toMatch(/🌾.*→.*🐄/);
   expect(panel.textContent).toMatch(/eaten to the one that eats it/);
   expect(String((model.state.task!.demand as Record<string, unknown>).onScreen)).toMatch(/model pair/);
   expect(h.dispatch('pull_lever', { lever: 'start_lines' }).status).toBe('committed');
@@ -227,7 +228,7 @@ it('defend: card pictures in one commit, then easier_claim opens a two-card clai
   expect(h.view.container.querySelectorAll('[data-lever="card-pictures"]')).toHaveLength(0);
   const pics = h.dispatch('pull_lever', { lever: 'card_pictures' });
   expect(pics.status).toBe('committed');
-  expect(Array.from(h.view.container.querySelectorAll('[data-lever="card-pictures"]')).map(p => p.textContent)).toEqual(['🐇 🦊', '🦊']);
+  expect(Array.from(h.view.container.querySelectorAll('[data-lever="card-pictures"]')).map(shownText)).toEqual(['🐇🦊', '🦊']);
   expect(String((pics.state.task!.demand as Record<string, unknown>).onScreen)).toMatch(/No card is marked/);
   const receipt = h.dispatch('pull_lever', { lever: 'easier_claim' });
   expect(receipt.status).toBe('committed');

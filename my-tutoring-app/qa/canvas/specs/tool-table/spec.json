@@ -15,7 +15,8 @@
     "Program trimmed under the 24000-character compile limit (comments and repeated markup folded)",
     "House look: the Panel had no title or caption and the svg no stage rect; it now has the title Tool Table, one how-to-operate line (drag a tool onto the paper; move cut pieces and the string by hand) and a stage-colour rect. The header comment was shortened to stay under the compile limit.",
     "canvas-eval judge 11-22: the cut crown strip shows a pink grab tab at each end (the ends were invisible hit areas, so bending it into a ring was a guess); two comments trimmed to stay under the compile limit.",
-    "canvas-eval judge 11-22 round 3: the ring shows a dark gap at the seam until tape or glue joins it, so an unjoined ring no longer looks like the finished picture; one more comment trimmed."
+    "canvas-eval judge 11-22 round 3: the ring shows a dark gap at the seam until tape or glue joins it, so an unjoined ring no longer looks like the finished picture; one more comment trimmed.",
+    "12-24: real steel scissors, wooden ruler, glue stick, crayon and pencil, on a dark cutting mat with softer paper. Only the drawing changed."
   ],
   "problems": [
     {

@@ -15,6 +15,8 @@
  * the tutor present, the learner asks the tutor to say it again.
  */
 
+import { LuminaDrawn } from '../../../ui';
+import { drawnSet, namesColour } from '../../../things/things';
 import React, { useMemo, useState } from 'react';
 import type { DiSpokenPracticeMetrics, PrimitiveEvaluationResult } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -66,8 +68,11 @@ const COPY = {
   heading: 'Practice Complete!', celebration: 'You answered out loud the whole way through!',
 };
 
-const picture = (emoji: string, label: string) =>
-  <div className="text-center text-7xl leading-none" role="img" aria-label={label}>{emoji}</div>;
+/** Pictures shown together are all drawn or all emoji; `words` are what is said about them, and a colour among them keeps the emoji. */
+const artFor = (emoji: string[], words: (string | undefined)[] = []) => namesColour(words) ? null : drawnSet(emoji);
+
+const picture = (emoji: string, label: string, art: ReturnType<typeof artFor>) =>
+  <div className="text-center text-7xl leading-none" role="img" aria-label={label}><LuminaDrawn set={art} emoji={emoji} grow={1.25} /></div>;
 
 /** The stimulus alone (a pair's pictures carry their names for a screen reader: the tutor says them
  *  anyway, and the answer is the comparison word). A tutor mark outlines the whole panel, never one picture of a pair or a count. */
@@ -79,17 +84,17 @@ function ModelCard({ item, items, spares, pulled }: { item: SpokenPracticeItem; 
   if (pulled.includes(MODEL_COUNT)) {
     const m = countModelFor(item, items);
     return m && frame(MODEL_COUNT, <span data-model-count={m.count} className="flex flex-wrap gap-1 text-2xl">
-      {Array.from({ length: m.count }, (_, i) => <span key={i}>{m.emoji}</span>)}</span>);
+      {Array.from({ length: m.count }, (_, i) => <span key={i}><LuminaDrawn set={artFor([m.emoji])} emoji={m.emoji} grow={1.2} lift /></span>)}</span>);
   }
   if (pulled.includes(WORD_MODEL)) {
     const pairs = wordModelFor(item, items);
     return pairs && frame(WORD_MODEL, pairs.map(p => <span key={p.word} data-model-pair={p.word} className="flex items-center gap-1 text-3xl">
-      <span>{p.a[1]}</span><span className="text-sm text-purple-200">·</span><span>{p.b[1]}</span></span>));
+      <span><LuminaDrawn set={artFor(pairs.flatMap(x => [x.a[1], x.b[1]]))} emoji={p.a[1]} grow={1.25} /></span><span className="text-sm text-purple-200">·</span><span><LuminaDrawn set={artFor(pairs.flatMap(x => [x.a[1], x.b[1]]))} emoji={p.b[1]} grow={1.25} /></span></span>));
   }
   if (pulled.includes(FORM_MODEL)) {
     // Pictures only: the tutor says each solved sentence; a pre-reader is never asked to read the card.
     const models = formModelFor(item, items);
-    return models && frame(FORM_MODEL, models.map(m => <span key={m.answer} data-model-form={m.answer} className="text-3xl">{m.emoji}</span>));
+    return models && frame(FORM_MODEL, models.map(m => <span key={m.answer} data-model-form={m.answer} className="text-3xl"><LuminaDrawn set={artFor(models.map(x => x.emoji))} emoji={m.emoji} grow={1.25} /></span>));
   }
   if (pulled.includes(MODEL_READ)) {
     const w = readModelFor(item, items);
@@ -98,7 +103,7 @@ function ModelCard({ item, items, spares, pulled }: { item: SpokenPracticeItem; 
   if (pulled.includes(MODEL_ANSWER) || pulled.includes(MODEL_EXPLAIN)) {
     const spare = answerModelFor(item, items, spares);
     return spare && frame(item.mode === 'explain_concept' ? MODEL_EXPLAIN : MODEL_ANSWER, <span className="text-lg">
-      {spare.stimulusEmoji ? <span aria-hidden="true" className="mr-2 text-3xl">{spare.stimulusEmoji}</span> : null}
+      {spare.stimulusEmoji ? <span aria-hidden="true" className="mr-2 text-3xl"><LuminaDrawn set={artFor([spare.stimulusEmoji], [spare.ask, spare.expectedAnswer])} emoji={spare.stimulusEmoji} grow={1.25} /></span> : null}
       <span className="font-semibold">{spare.stimulusKind === 'none' ? spare.ask : spare.stimulusText}</span>
       <span className="ml-2 text-purple-200">→ {spare.mode === 'explain_concept' ? spare.conceptStatement : spare.expectedAnswer}</span></span>);
   }
@@ -122,25 +127,26 @@ function Stimulus({ item, marks, view, items, spares }: { item: SpokenPracticeIt
       </span>)}
     </p>;
   };
+  const said = [item.ask, item.expectedAnswer, item.stimulusText, item.stimulusText2];
   const body = (() => {
     switch (item.stimulusKind) {
       case 'text':
         return printed(item.stimulusText);
       case 'emoji':
-        return picture(item.stimulusEmoji, 'picture clue');
+        return picture(item.stimulusEmoji, 'picture clue', artFor([item.stimulusEmoji], said));
       case 'pair':
         return <div className="flex items-center justify-center gap-6">
-          {picture(item.stimulusEmoji, item.stimulusText)}
+          {picture(item.stimulusEmoji, item.stimulusText, artFor([item.stimulusEmoji, item.stimulusEmoji2 ?? ''], said))}
           <span className="text-2xl text-slate-500">·</span>
-          {picture(item.stimulusEmoji2 ?? '', item.stimulusText2 ?? '')}
+          {picture(item.stimulusEmoji2 ?? '', item.stimulusText2 ?? '', artFor([item.stimulusEmoji, item.stimulusEmoji2 ?? ''], said))}
         </div>;
       case 'objects':
         return <div className={rows ? 'grid grid-cols-5 justify-items-center gap-3' : 'flex flex-wrap items-center justify-center gap-3'}
           data-five-rows={rows || undefined} role="img" aria-label="a group of pictures">
           {Array.from({ length: item.stimulusCount }, (_, i) => touch
             ? <button key={i} type="button" data-pip-tap={i} data-ringed={ringed.has(i)} aria-label="A picture" onClick={() => tap(i)}
-              className={`rounded-full text-4xl leading-none ${ringed.has(i) ? 'ring-4 ring-amber-400 ring-offset-2 ring-offset-slate-900' : ''}`}>{item.stimulusEmoji}</button>
-            : <span key={i} className="text-4xl leading-none">{item.stimulusEmoji}</span>)}
+              className={`rounded-full text-4xl leading-none ${ringed.has(i) ? 'ring-4 ring-amber-400 ring-offset-2 ring-offset-slate-900' : ''}`}><LuminaDrawn set={artFor([item.stimulusEmoji], said)} emoji={item.stimulusEmoji} grow={1.2} lift /></button>
+            : <span key={i} className="text-4xl leading-none"><LuminaDrawn set={artFor([item.stimulusEmoji], said)} emoji={item.stimulusEmoji} grow={1.2} lift /></span>)}
         </div>;
       case 'none':
       default:

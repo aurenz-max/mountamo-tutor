@@ -1,0 +1,27 @@
+{
+ "id": "ferry",
+ "words": [
+  "ferry",
+  "ferry boat",
+  "passenger ferry",
+  "passenger ship",
+  "cruise ship"
+ ],
+ "emoji": [
+  "⛴️"
+ ],
+ "kind": "vehicle",
+ "subject": "a white and blue passenger ferry on the water",
+ "about": "It carries people and cars across the water.",
+ "shows": [
+  "water",
+  "boats",
+  "trips",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it carries people and cars across the water",
+  "stand_in": "⛴️"
+ }
+}

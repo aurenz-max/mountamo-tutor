@@ -28,12 +28,14 @@ import {
   LuminaCardContent,
   LuminaCardHeader,
   LuminaCardTitle,
+  LuminaDrawn,
   LuminaFeedbackCard,
   LuminaPanel,
   LuminaPrompt,
   LuminaSectionLabel,
   type AnswerChoiceState,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
@@ -52,7 +54,9 @@ import {
   type MissionLeverState,
 } from './missionLevers';
 import { missionPlannerBoss } from './missionPlanner.boss';
-import MissionStory, { PlacePicture } from './MissionStory';
+import MissionStory, { EarthPicture, PlacePicture } from './MissionStory';
+
+const crewArt = drawnSet(['🧑‍🚀', '🥫']);
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -179,11 +183,11 @@ function TripLine({ item, homeLeg, crewRows }: { item: PackItem; homeLeg: boolea
   return (
     <div className="space-y-2">
       <svg viewBox={`0 0 ${W} 92`} className="mx-auto block w-full max-w-[520px]" role="img" aria-label="The trip line: the days there and the days staying" data-trip-line>
-        <circle cx={16} cy={26} r={12} fill="#4a90d9" />
+        <g transform="translate(-1 9)"><EarthPicture size={34} /></g>
         <text x={16} y={50} fontSize={9} fill="#cbd5e1" textAnchor="middle">Earth</text>
         {squares(item.there, x0, 20, 'there')}
         <text x={x0} y={14} fontSize={8} fill="#94a3b8">there</text>
-        <circle cx={moonX} cy={26} r={10} fill="#cbd5e1" />
+        <g transform={`translate(${moonX - 14} 12)`}><PlacePicture place="moon" size={28} /></g>
         <text x={moonX} y={50} fontSize={9} fill="#cbd5e1" textAnchor="middle">Moon</text>
         {squares(item.stay, stayX, 20, 'stay')}
         <text x={stayX} y={14} fontSize={8} fill="#94a3b8">stay</text>
@@ -194,7 +198,7 @@ function TripLine({ item, homeLeg, crewRows }: { item: PackItem; homeLeg: boolea
       <div className="flex flex-wrap items-center justify-center gap-2 text-xl" aria-label={`${item.crew} astronaut${item.crew === 1 ? '' : 's'}`} data-crew={item.crew}>
         {Array.from({ length: item.crew }, (_, i) => (
           <span key={i} className="flex items-center gap-0.5">
-            <span aria-hidden="true">🧑‍🚀</span>{crewRows && <span aria-hidden="true" className="text-base" data-crew-pack>🥫</span>}
+            <span aria-hidden="true"><LuminaDrawn set={crewArt} emoji="🧑‍🚀" grow={1.4} lift /></span>{crewRows && <span aria-hidden="true" className="text-base" data-crew-pack><LuminaDrawn set={crewArt} emoji="🥫" grow={1.4} lift /></span>}
           </span>
         ))}
       </div>

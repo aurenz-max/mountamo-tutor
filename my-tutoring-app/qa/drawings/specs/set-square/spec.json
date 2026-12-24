@@ -1,0 +1,26 @@
+{
+ "id": "set-square",
+ "words": [
+  "set square",
+  "triangle ruler",
+  "drafting triangle",
+  "triangle"
+ ],
+ "emoji": [
+  "📐"
+ ],
+ "kind": "tool",
+ "subject": "a yellow triangle ruler with marks along its edge",
+ "about": "It helps you draw straight lines and square corners.",
+ "shows": [
+  "measuring",
+  "drawing",
+  "shapes",
+  "building"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it helps you draw straight lines and square corners",
+  "stand_in": "📐"
+ }
+}

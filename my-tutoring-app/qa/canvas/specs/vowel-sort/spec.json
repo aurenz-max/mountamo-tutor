@@ -13,7 +13,8 @@
     "The last problem was printed words; a child could match the letter they see to the box letter without hearing the vowel, so it is pictures again, 8 of them across all five boxes.",
     "12-21: the pieces in the tray were listed in box order, so a child could match first to first without knowing the letters; each problem now shuffles them (fixed per problem) so no piece sits under its own box and no two neighbours follow box order.",
     "Eval heal 12-21 (blind play): pictures a child names differently were swapped (purse bag, taxi cab, boy kid, tack pin, frying pan, broom mop, saxophone, dim web): now bat, ram, lip, six, map, van, ten, box, net, leg, cup (a mug); bug is a ladybug.",
-    "Eval heal 12-21 round 2: ram (read as a sheep) became van; the last problem has 6 pictures, not 8 (too long for K)."
+    "Eval heal 12-21 round 2: ram (read as a sheep) became van; the last problem has 6 pictures, not 8 (too long for K).",
+    "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
   ],
   "serves": {
     "grades": [

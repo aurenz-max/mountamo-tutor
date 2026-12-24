@@ -40,6 +40,7 @@ vi.mock('../service/lessonApi', () => ({
 
 import { ComparisonPanel } from './ComparisonPanel';
 import type { ComparisonData } from '../types';
+import { shownText } from '../components/live-activity/runtime/testing/shownText';
 
 // jsdom has no IntersectionObserver — capture instances to drive visibility.
 type IOCallback = (entries: Array<{ isIntersecting: boolean }>) => void;
@@ -113,10 +114,10 @@ describe('ComparisonPanel @ PRE (kindergarten)', () => {
 
   it('renders a picture true/false gate (👍 / 👎) once both cards are explored', () => {
     render(<ComparisonPanel data={makeData()} />);
-    expect(screen.queryByText('👍')).toBeNull(); // gate gated on exploration
+    expect(shownText(document.body)).not.toContain('👍'); // gate gated on exploration
     exploreBothCards();
-    expect(screen.getByText('👍')).toBeTruthy();
-    expect(screen.getByText('👎')).toBeTruthy();
+    expect(screen.getByAltText('👍')).toBeTruthy();
+    expect(screen.getByAltText('👎')).toBeTruthy();
   });
 
   it('auto-reads the gate statement aloud ONCE on first view + replays from 🔊', () => {
@@ -136,8 +137,8 @@ describe('ComparisonPanel @ PRE (kindergarten)', () => {
   it('tap = choose: passing both gates reaches the celebration + submits once', () => {
     render(<ComparisonPanel data={makeData()} />);
     exploreBothCards();
-    fireEvent.click(screen.getByText('👍')); // gate 1 (correctAnswer true) → correct
-    fireEvent.click(screen.getByText('👎')); // gate 2 (correctAnswer false) → correct
+    fireEvent.click(screen.getByAltText('👍')); // gate 1 (correctAnswer true) → correct
+    fireEvent.click(screen.getByAltText('👎')); // gate 2 (correctAnswer false) → correct
     expect(screen.getByText('🎉')).toBeTruthy();
     expect(submitEvaluation).toHaveBeenCalledTimes(1);
   });
@@ -145,7 +146,7 @@ describe('ComparisonPanel @ PRE (kindergarten)', () => {
   it('a wrong tap gives an eyes-free spoken hint and never reveals the answer', () => {
     render(<ComparisonPanel data={makeData()} />);
     exploreBothCards();
-    fireEvent.click(screen.getByText('👎')); // gate 1 correct is 👍 → wrong
+    fireEvent.click(screen.getByAltText('👎')); // gate 1 correct is 👍 → wrong
     const retry = sendText.mock.calls.map((c) => String(c[0])).filter((m) => m.startsWith('[GATE_RETRY]'));
     expect(retry).toHaveLength(1);
     expect(retry[0]).not.toMatch(/the answer is|correct answer|it is true|it is false/i);
@@ -167,7 +168,7 @@ describe('ComparisonPanel standard (reader grade)', () => {
     exploreBothCards();
     expect(screen.getByText(/Comprehension Check 1 of 2/i)).toBeTruthy();
     expect(screen.getByText(/Submit Answer/i)).toBeTruthy();
-    expect(screen.queryByText('👍')).toBeNull();
+    expect(shownText(document.body)).not.toContain('👍');
     intersectAll();
     expect(gateReadAloud()).toHaveLength(0);
   });

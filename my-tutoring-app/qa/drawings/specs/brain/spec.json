@@ -1,0 +1,24 @@
+{
+ "id": "brain",
+ "words": [
+  "brain",
+  "human brain"
+ ],
+ "emoji": [
+  "🧠"
+ ],
+ "kind": "object",
+ "subject": "a human brain seen from the side",
+ "about": "You think, feel and remember with it.",
+ "shows": [
+  "body",
+  "organs",
+  "thinking",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you think with it",
+  "stand_in": "🧠"
+ }
+}

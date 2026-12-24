@@ -17,7 +17,8 @@
     "Problem 4 has no card: any spring band that starts after summer's sunrise and before winter's, and ends after winter's sunset and before summer's, is right.",
     "Problem 5 draws no bedtime line: the child finds 7 at night on the strip themselves (the morning 7 is the trap), and taps a tag box by each season still light then.",
     "eval 11-29 (judge MUST): P5 tag boxes moved to the left edge before each season name; they sat over 8-9 in the morning and read as marking bedtime there",
-    "eval 11-29 (judge SHOULD): afternoon label on the bottom scale, so 4 in the afternoon has a word on the strip"
+    "eval 11-29 (judge SHOULD): afternoon label on the bottom scale, so 4 in the afternoon has a word on the strip",
+    "2026-12-24, new look: the season pictures, the sun and the bed are drawn, the day part of each strip is a real sky over grass, and sun up and sun down are small plain signs. Only the drawing changed."
   ],
   "problems": [
     {

@@ -16,7 +16,8 @@
     "Check wants each errand on the building that does that job. A card on a building looks the same right or wrong.",
     "Misses: the letter taken to the library (both are paper); the book taken to the shop; the key ignored and two errands swapped; the old key carried over to the new map (book on the triangle, letter on the diamond).",
     "Eval heal 11-28 (judge): the problem 1 ask said \"Where in town does it go?\", and a letter does go to a house in the end; it now asks where Sam takes it. The bread is a baguette (the loaf read as a parcel when small).",
-    "Shown only: the answer is a placement."
+    "Shown only: the answer is a placement.",
+    "2026-12-24: redrawn in Lumina's look: a night town map with kerbed roads, library drawings for the buildings and errands, and a shelf of books for the library; the shapes of the key stay plain. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

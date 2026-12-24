@@ -52,14 +52,14 @@ function Display({ params, lumina }) {
   const wrap = (s, n) => { const out = ['']; String(s).split(' ').forEach(w => { if ((out[out.length - 1] + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim(); }); return out.slice(0, 3); };
   const pic = (x, y, p, key) => p === '?'
     ? <g key={key}><circle cx={x} cy={y} r="24" fill="#0f172a" stroke="#22d3ee" strokeWidth="2.5" strokeDasharray="6 5" /><text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="28" fontWeight="700" fill="#22d3ee">?</text></g>
-    : <text key={key} x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40">{p}</text>;
+    : <Drawn lift key={key} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="54">{p}</Drawn>;
 
   const clueCard = (c, k) => {
     const x = clueX(k), isOpen = open.includes(k);
     return <g key={k} id={'clue-' + (k + 1)} style={{ cursor: 'pointer' }} onClick={() => setOpen(o => (o.includes(k) ? o : [...o, k]))}>
       <rect x={x} y={CY} width={CW} height={CH} rx="14" fill={isOpen ? '#1e293b' : '#334155'} stroke="#64748b" strokeWidth="2" />
       {!isOpen && <g>
-        <text x={x + CW / 2} y={CY + 70} textAnchor="middle" dominantBaseline="middle" fontSize="50">🔍</text>
+        <Drawn x={x + CW / 2} y={CY + 70} textAnchor="middle" dominantBaseline="middle" lift fontSize="62">🔍</Drawn>
         <text x={x + CW / 2} y={CY + 126} textAnchor="middle" fontSize="16" fill="#cbd5e1">{'clue ' + (k + 1)}</text>
       </g>}
       {isOpen && <g>
@@ -73,8 +73,8 @@ function Display({ params, lumina }) {
     const p = held ? drag : given === t.id ? RING : shelfXY(i);
     return <g key={t.id} id={'thing-' + t.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={e => grab(t.id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-      <circle r="31" fill="#334155" stroke="#64748b" strokeWidth="2" />
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="36">{t.pic}</text>
+      <circle r="31" fill="#1a2b4c" stroke="#8fa3c4" strokeWidth="2" />
+      <Drawn y="2" textAnchor="middle" dominantBaseline="middle" lift fontSize="48">{t.pic}</Drawn>
       {given !== t.id && !held && <text y="52" textAnchor="middle" fontSize="13" fill="#cbd5e1">{t.name}</text>}
     </g>;
   };
@@ -86,7 +86,7 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {clues.map(clueCard)}
-        <text x="64" y="252" textAnchor="middle" dominantBaseline="middle" fontSize="64">🤖</text>
+        <Drawn x="64" y="252" textAnchor="middle" dominantBaseline="middle" lift fontSize="62">🤖</Drawn>
         <text x="64" y="304" textAnchor="middle" fontSize="15" fill="#cbd5e1">Pim</text>
         <path d="M 28 182 h 196 a 10 10 0 0 1 10 10 v 0 a 10 10 0 0 1 -10 10 h -140 l -14 12 l 2 -12 h -44 a 10 10 0 0 1 -10 -10 v 0 a 10 10 0 0 1 10 -10 z" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x="126" y="197" textAnchor="middle" fontSize="15" fill="#e2e8f0">Bring me the <tspan fill="#22d3ee" fontWeight="700">{word}</tspan>!</text>

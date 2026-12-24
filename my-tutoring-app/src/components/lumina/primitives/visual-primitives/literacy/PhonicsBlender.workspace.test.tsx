@@ -16,6 +16,7 @@ import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContrac
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
 import { PipSurfaceStore } from '../../../pip/PipSurfaceStore';
 import buildPayload from '../../../components/live-activity/runtime/testing/w1-payloads/phonics-blender.build_blend.json';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -38,12 +39,12 @@ it('a wrong word reopens the item with no picture; a right one shows it; the les
   const h = mountWorkspace({ primitiveId: 'phonics-blender', evalMode: 'cvc', data: DATA });
   h.say('cap'); h.feedback('incorrect', 'retry');
   expect(h.state().task!.itemId).toBe('w1');
-  expect(screen.queryByText('🐱')).toBeNull();
+  expect(shownText(document.body)).not.toContain('🐱');
   h.say('cat'); h.feedback('correct');
-  expect(screen.getByText('🐱')).toBeTruthy();
+  expect(shownText(document.body)).toContain('🐱');
   h.dispatch('advance'); h.confirmVisible();
   expect(h.state().task!.itemId).toBe('w2');
-  expect(screen.queryByText('🐱')).toBeNull();
+  expect(shownText(document.body)).not.toContain('🐱');
   h.say('dog'); h.feedback('correct', 'advance'); h.confirmVisible();
   expect(h.state().status).toBe('completed');
   await flushScoring();

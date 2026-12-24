@@ -1,0 +1,25 @@
+{
+ "id": "road",
+ "words": [
+  "road",
+  "highway",
+  "street"
+ ],
+ "emoji": [
+  "🛣️"
+ ],
+ "kind": "place",
+ "subject": "a gray road with a yellow dashed line between green grass",
+ "about": "Cars and trucks drive on it.",
+ "shows": [
+  "cars",
+  "travel",
+  "town",
+  "letter R"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "cars and trucks drive on it",
+  "stand_in": "🛣️"
+ }
+}

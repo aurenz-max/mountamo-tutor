@@ -122,9 +122,9 @@ function Display({ params, lumina }) {
   const picture = () => <g>
     <rect x={MX - 16} y={PY} width={COLS * CELL + 32} height="118" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
     <text x={MX} y={PY + 24} fontSize="16" fill="#cbd5e1">Our street</text>
-    <rect x={MX - 4} y={PY + 88} width={COLS * CELL + 8} height="18" fill="#57534e" />
+    <rect x={MX - 4} y={PY + 84} width={COLS * CELL + 8} height="5" fill="#5b6a84" /><rect x={MX - 4} y={PY + 89} width={COLS * CELL + 8} height="17" fill="#111a2a" /><path d={`M ${MX - 4} ${PY + 84} H ${MX + COLS * CELL + 4} M ${MX - 4} ${PY + 106} H ${MX + COLS * CELL + 4}`} stroke="#a9b9d6" strokeWidth="1.2" />
     <line x1={MX} y1={PY + 97} x2={MX + COLS * CELL} y2={PY + 97} stroke="#facc15" strokeWidth="2" strokeDasharray="10 8" />
-    {things.map((t, c) => <text key={c} x={colX(c)} y={PY + 64} textAnchor="middle" dominantBaseline="middle" fontSize="44">{PLACES[t].pic}</text>)}
+    {things.map((t, c) => <Drawn key={c} x={colX(c)} y={PY + 57} textAnchor="middle" dominantBaseline="middle" fontSize="54">{PLACES[t].pic}</Drawn>)}
   </g>;
 
   // the map: paper, a road under each row, symbols already drawn, our street's plots dashed
@@ -151,7 +151,7 @@ function Display({ params, lumina }) {
           <rect x="-26" y="-26" width="52" height="52" rx="10" fill="#334155" stroke="#64748b" strokeWidth="2" />{symbol(shape, 36)}</g>
         {k && <g>
           <text x={KX + 88} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="20" fill="#94a3b8">=</text>
-          <text x={KX + 126} y={y - 8} textAnchor="middle" dominantBaseline="middle" fontSize="32">{PLACES[k.thing].pic}</text>
+          <Drawn x={KX + 126} y={y - 9} textAnchor="middle" dominantBaseline="middle" fontSize="40">{PLACES[k.thing].pic}</Drawn>
           <text x={KX + 126} y={y + 22} textAnchor="middle" dominantBaseline="middle" fontSize="15" fill="#cbd5e1">{PLACES[k.thing].name}</text>
         </g>}
       </g>;

@@ -96,14 +96,23 @@ function Display({ params, lumina }) {
     }
   };
 
+  // A leather purse: stitched, with a metal frame and clasp along the top.
+  const purseArt = (x, y, w, h) => <g>
+    <path d={`M ${x + 18} ${y} H ${x + w - 18} Q ${x + w + 3} ${y + h * 0.5} ${x + w - 6} ${y + h - 14} Q ${x + w - 10} ${y + h} ${x + w - 26} ${y + h} H ${x + 26} Q ${x + 10} ${y + h} ${x + 6} ${y + h - 14} Q ${x - 3} ${y + h * 0.5} ${x + 18} ${y} Z`} fill="#6d2c1b" />
+    <path d={`M ${x + 18} ${y} H ${x + w - 18} Q ${x + w + 3} ${y + h * 0.5} ${x + w - 6} ${y + h - 14} Q ${x + w - 10} ${y + h} ${x + w - 26} ${y + h} H ${x + 26} Q ${x + 10} ${y + h} ${x + 6} ${y + h - 14} Q ${x - 3} ${y + h * 0.5} ${x + 18} ${y} Z`} fill={Art.fill.shade} stroke="#e58a63" strokeWidth="2.5" />
+    <path d={`M ${x + 16} ${y + h - 9} H ${x + w - 16}`} stroke="#f0a880" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="6 5" />
+    <rect x={x + 12} y={y - 4} width={w - 24} height="9" rx="4.5" fill={Art.fill.gold} stroke="#ffe59a" strokeWidth="1" />
+    <circle cx={x + w / 2 - 6} cy={y - 7} r="6" fill={Art.fill.gold} stroke="#ffe59a" strokeWidth="1" /><circle cx={x + w / 2 + 6} cy={y - 7} r="6" fill={Art.fill.gold} stroke="#ffe59a" strokeWidth="1" />
+  </g>;
+  const coinArt = (x, y, r, k) => <g key={k} style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r} fill="#f5b524" /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} /><circle cx={x} cy={y} r={r - 1} fill="none" stroke="#ffe59a" strokeWidth="2" /><circle cx={x} cy={y} r={r * 0.62} fill="none" stroke="#a45f0c" strokeWidth={Math.max(1, r * 0.09)} /></g>;
   const hookPic = () => {
     if (hook === null) return null;
     const hx = 196, hy = TOP + 24;
     return <g>
-      <rect x={hx} y={hy} width="120" height="10" rx="4" fill="#92400e" />
-      {[0, 1, 2].map(k => <circle key={k} cx={hx + 22 + k * 38} cy={hy + 14} r="4" fill="#78350f" />)}
+      <rect x={hx} y={hy} width="120" height="11" rx="4" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1.2" />
+      {[0, 1, 2].map(k => <circle key={k} cx={hx + 22 + k * 38} cy={hy + 14} r="4" fill={Art.fill.metal} stroke="#e2ebf8" strokeWidth="1" />)}
       {Array.from({ length: hook }, (_, k) => (
-        <text key={k} x={hx + 22 + k * 38} y={hy + 50} textAnchor="middle" dominantBaseline="middle" fontSize="40">🧥</text>
+        <Drawn key={k} x={hx + 22 + k * 38} y={hy + 50} textAnchor="middle" dominantBaseline="middle" lift fontSize="46">🧥</Drawn>
       ))}
     </g>;
   };
@@ -111,8 +120,8 @@ function Display({ params, lumina }) {
   const wherePic = () => {
     const room = hook === null ? 300 : 170;
     return where.slice(0, 4).map((w, k) => (
-      <text key={k} x={20 + (room / (Math.min(4, where.length) + 1)) * (k + 1)} y={TOP + TOP_H / 2 + 2}
-        textAnchor="middle" dominantBaseline="middle" fontSize="48">{w}</text>
+      <Drawn lift key={k} x={20 + (room / (Math.min(4, where.length) + 1)) * (k + 1)} y={TOP + TOP_H / 2 + 2}
+        textAnchor="middle" dominantBaseline="middle" fontSize={hook === null ? 68 : 58}>{w}</Drawn>
     ));
   };
 
@@ -120,7 +129,7 @@ function Display({ params, lumina }) {
     const c = cardAt(i);
     return <g key={it.id} id={'thing-' + it.id}>
       <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-      <text x={c.x + CW / 2} y={c.y + 44} textAnchor="middle" dominantBaseline="middle" fontSize="54">{it.pic}</text>
+      <Drawn x={c.x + CW / 2} y={c.y + 40} textAnchor="middle" dominantBaseline="middle" lift fontSize="56">{it.pic}</Drawn>
       <text x={c.x + CW / 2} y={c.y + 88} textAnchor="middle" fontSize="16" fill="#cbd5e1">{it.name}</text>
       {Array.from({ length: it.price }, (_, k) => { const r = ringAt(i, k); return (
         <circle key={k} cx={r.x} cy={r.y} r="17" fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="6 5" />); })}
@@ -132,8 +141,7 @@ function Display({ params, lumina }) {
     return <g key={coin} id={'coin-' + (coin + 1)} transform={`translate(${p.x}, ${p.y})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(coin, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <circle r="23" fill="transparent" />
-      <circle r={p.r} fill="#facc15" stroke="#a16207" strokeWidth="2.5" />
-      <circle r={p.r - 6} fill="none" stroke="#ca8a04" strokeWidth="1.5" />
+      {coinArt(0, 0, p.r)}
     </g>;
   };
 
@@ -143,15 +151,14 @@ function Display({ params, lumina }) {
     <Panel title="Five Coins" caption="Drag a coin onto a thing to pay for it. Drag it back up to the purse to take it back.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         {/* where we are */}
         <rect x="20" y={TOP} width="320" height={TOP_H} rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {wherePic()}
         {hookPic()}
         {/* purse */}
         <g id="purse">
-          <rect x="360" y={TOP} width="300" height={TOP_H} rx="18" fill="#7c2d12" stroke="#431407" strokeWidth="3" />
-          <path d={`M 470 ${TOP} Q 510 ${TOP - 12} 550 ${TOP}`} fill="none" stroke="#9a3412" strokeWidth="5" />
+          <rect x="360" y={TOP} width="300" height={TOP_H} fill="transparent" />{purseArt(360, TOP, 300, TOP_H)}
         </g>
         {items.map(card)}
         {order.map(coinPic)}

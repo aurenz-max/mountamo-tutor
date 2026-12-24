@@ -15,7 +15,9 @@ import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter,
   LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { PrimitiveMetrics } from '../../../evaluation/types';
 import type { TeachingAssignment, TeachingWorkspace, WorkspaceScene } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -186,6 +188,8 @@ export default function RhymePairSurface<I extends PairBoardItem = RhymePairItem
   }
   const model = current && pulled.includes(rules.modelLever) ? rules.modelFor(current) : null;
   const emojiOf = (word: string) => rules.pictureOf(word)?.emoji ?? '❓';
+  const boardArt = drawnSet((current?.board ?? []).map(emojiOf));
+  const pictureFor = (word: string) => <LuminaDrawn set={boardArt} emoji={emojiOf(word)} word={word} grow={1.2} />;
 
   return (
     <LuminaCard className={className}>
@@ -215,11 +219,11 @@ export default function RhymePairSurface<I extends PairBoardItem = RhymePairItem
             <PipWorkspace className="space-y-3">
               {w.made.length > 0 && (
                 <div className="flex flex-wrap items-center justify-center gap-2 text-2xl" data-testid="rp-made">
-                  {w.made.map(m => <span key={m} className="rounded-full bg-emerald-500/15 px-3 py-1">{m.split('+').map(emojiOf).join(' ')}</span>)}
+                  {w.made.map(m => <span key={m} className="flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1">{m.split('+').map(x => <React.Fragment key={x}>{pictureFor(x)}</React.Fragment>)}</span>)}
                 </div>
               )}
               {model && (
-                <LuminaPanel data-lever="model-pair" className="p-2 text-center text-3xl">{model[0].emoji} {model[1].emoji}</LuminaPanel>
+                <LuminaPanel data-lever="model-pair" className="p-2 text-center text-3xl"><LuminaDrawn set={drawnSet(model.map(m => m.emoji))} emoji={model[0].emoji} word={model[0].word} grow={1.25} />{' '}<LuminaDrawn set={drawnSet(model.map(m => m.emoji))} emoji={model[1].emoji} word={model[1].word} grow={1.25} /></LuminaPanel>
               )}
 
               <div role="group" aria-label="Pair tray" data-testid="rp-tray"
@@ -228,7 +232,7 @@ export default function RhymePairSurface<I extends PairBoardItem = RhymePairItem
                   const word = w.pair[i];
                   return word
                     ? <button key={i} type="button" aria-label={`take back ${word}`} disabled={blocked} onClick={() => toggle(word)}
-                        className="flex h-20 w-20 items-center justify-center rounded-xl border-2 border-amber-300/60 bg-amber-500/10 text-5xl">{emojiOf(word)}</button>
+                        className="flex h-20 w-20 items-center justify-center rounded-xl border-2 border-amber-300/60 bg-amber-500/10 text-5xl">{pictureFor(word)}</button>
                     : <div key={i} className="h-20 w-20 rounded-xl border-2 border-dashed border-white/25 bg-white/5" />;
                 })}
               </div>
@@ -240,7 +244,7 @@ export default function RhymePairSurface<I extends PairBoardItem = RhymePairItem
                       onClick={() => toggle(word)}
                       className={`flex h-24 w-full items-center justify-center rounded-2xl border text-5xl transition disabled:opacity-50 ${w.pair.includes(word)
                         ? 'border-amber-300 bg-amber-500/20' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}>
-                      {emojiOf(word)}
+                      {pictureFor(word)}
                     </button>
                     <button type="button" aria-label={`say ${word}`} onClick={() => sayName(word)}
                       className="absolute right-1 top-1 rounded-full bg-slate-900/70 px-1.5 text-sm">🔊</button>

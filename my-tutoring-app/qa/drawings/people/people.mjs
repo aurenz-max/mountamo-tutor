@@ -90,4 +90,14 @@ export const PEOPLE = [
   does('arm', ['💪'], ['arm', 'muscle', 'biceps', 'flexed arm'], 'a strong bent arm', 'Your arm bends at the elbow.', ['body', 'strong', 'letter A'], ['upper arm', 'elbow', 'fist']),
   does('eyes', ['👀'], ['eyes', 'see', 'look'], 'two wide open brown eyes', 'You see with your eyes.', ['body', 'five senses', 'letter E'], ['eyes', 'brows', 'lashes']),
   does('snorkel', ['🤿'], ['snorkel', 'diving mask', 'snorkel mask'], 'a diving mask with a snorkel', 'You wear it to look and breathe in the water.', ['water', 'sea', 'sports'], ['mask', 'glass', 'snorkel', 'mouthpiece']),
-].map(([id, cell, words, emoji, subject, about, shows, parts]) => ({ id, cell, words, emoji, subject, about, kind: ['snorkel'].includes(id) ? 'object' : 'person', shows, parts }));
+  does('juggle', ['🤹'], ['juggler', 'juggling', 'juggle'], 'a juggler keeping three balls in the air', 'You throw and catch many balls, one after another.', ['actions', 'circus', 'letter J']),
+  does('sit-still', ['🧘'], ['sitting still', 'meditating', 'meditation', 'sitting cross-legged', 'yoga', 'sitting'], 'a man sitting still on a purple mat with crossed legs and closed eyes', 'You sit quietly and breathe slowly.', ['calm', 'body'], ['head', 'arms', 'legs', 'mat']),
+  does('life-jacket', [], ['life jacket', 'life vest'], 'an orange life jacket', 'It holds you up in the water.', ['water', 'boats', 'safety'], ['foam', 'zip', 'straps', 'collar']),
+
+  // The same feelings on three more children. They have no emoji: a story names the one it needs, such as `sad-boy-light`.
+  ...[['boy-light', 'boy', 'with blond hair'], ['girl-medium', 'girl', 'with a long plait'], ['boy-medium-dark', 'boy', 'with a flat top']].flatMap(([child, word, look]) => [
+    ['happy', ['happy', 'happiness', 'joy', 'smiling'], 'a big happy smile'], ['sad', ['sad', 'crying', 'sadness'], 'a tear on one cheek'], ['angry', ['angry', 'mad', 'anger'], 'an angry face'],
+    ['scared', ['scared', 'afraid', 'fear', 'frightened', 'nervous'], 'a scared face'], ['surprised', ['surprised', 'surprise'], 'a surprised face'], ['worried', ['worried', 'worry', 'anxious', 'nervous'], 'a worried face'],
+    ['laughing', ['laughing', 'happy', 'laughter', 'joy'], 'a laughing face'], ['disappointed', ['disappointed', 'sad', 'sadness', 'disappointment'], 'eyes cast down'],
+  ].map(([feeling, words, says]) => feels(`${feeling}-${child}`, [], words, `a ${word} ${look} and ${says}`, `This child feels ${feeling === 'laughing' ? 'very happy' : feeling}.`))),
+].map(([id, cell, words, emoji, subject, about, shows, parts]) => ({ id, cell, words, emoji, subject, about, kind: ['snorkel', 'life-jacket'].includes(id) ? 'object' : 'person', shows, parts }));

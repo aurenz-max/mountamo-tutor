@@ -1,5 +1,7 @@
 'use client';
 
+import { LuminaDrawn } from '../../ui';
+import { drawnSet } from '../../things/things';
 import React from 'react';
 import { LetterPictureData } from '../../types';
 
@@ -78,7 +80,7 @@ export const LetterPicture: React.FC<LetterPictureProps> = ({ data }) => {
               <div className="flex flex-col items-center gap-3">
                 {/* Image/Emoji */}
                 <div className="text-6xl transform transition-transform group-hover:scale-110">
-                  {item.image}
+                  <LuminaDrawn set={drawnSet(items.map((i) => i.image))} emoji={item.image} grow={1.2} />
                 </div>
 
                 {/* Item Name */}
