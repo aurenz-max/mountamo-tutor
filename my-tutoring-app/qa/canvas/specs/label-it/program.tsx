@@ -72,27 +72,31 @@ function Display({ params, lumina }) {
   };
 
   const plant = () => <g>
-    <circle id="part-sun" cx="476" cy="62" r="30" fill="#facc15" />
-    <line x1="340" y1="250" x2="340" y2="126" stroke="#16a34a" strokeWidth="8" />
-    <g id="part-leaf"><path d="M 340 204 Q 372 160 424 178 Q 392 222 340 204 Z" fill="#22c55e" stroke="#6effa3" strokeWidth="2" /><line x1="340" y1="204" x2="420" y2="180" stroke="#15803d" strokeWidth="2" /></g>
-    <g id="part-bud"><path d="M 340 74 Q 362 100 352 126 L 328 126 Q 318 100 340 74 Z" fill="#f472b6" stroke="#ff6eba" strokeWidth="3" /><path d="M 324 130 Q 328 108 340 124 Q 352 108 356 130 Z" fill="#16a34a" /></g>
-    <polygon id="part-pot" points="290,250 390,250 376,322 304,322" fill="#c2410c" stroke="#ff986e" strokeWidth="3" />
+    <circle id="part-sun" cx="476" cy="62" r="30" fill="transparent" /><Art.Sun x={476} y={62} r={27} />
+    <Art.Shadow x={340} y={322} w={92} />
+    <rect x="336" y="124" width="8" height="130" fill="#1f9a45" /><rect x="336" y="124" width="8" height="130" fill={Art.fill.cylinder} stroke="#86efac" strokeOpacity="0.6" strokeWidth="1" />
+    <g id="part-leaf"><path d="M 340 204 Q 372 160 424 178 Q 392 222 340 204 Z" fill="#22a94f" /><path d="M 340 204 Q 372 160 424 178 Q 392 222 340 204 Z" fill={Art.fill.shade} stroke="#8ff0ae" strokeWidth="1.8" /><path d="M 340 204 Q 380 194 418 180 M 362 199 l 6 -17 M 382 193 l 7 -17 M 364 199 l 14 8 M 384 193 l 12 6" stroke="#0f5c2b" strokeWidth="1.6" fill="none" /></g>
+    <g id="part-bud"><path d="M 340 74 Q 362 100 352 126 L 328 126 Q 318 100 340 74 Z" fill="#e85fa6" /><path d="M 340 74 Q 326 100 336 126 M 340 74 Q 356 100 346 126" stroke="#a92a6c" strokeWidth="1.8" fill="none" /><path d="M 340 74 Q 362 100 352 126 L 328 126 Q 318 100 340 74 Z" fill={Art.fill.sheen} stroke="#ffb3da" strokeWidth="1.8" /><path d="M 324 130 Q 328 108 340 124 Q 352 108 356 130 Z" fill="#1f9a45" /><path d="M 324 130 Q 328 108 340 124 Q 352 108 356 130 Z" fill={Art.fill.shade} stroke="#8ff0ae" strokeWidth="1.2" /></g>
+    <rect id="part-pot" x="290" y="250" width="100" height="72" fill="transparent" /><Drawn thing="plant-pot" x={340} y={280} textAnchor="middle" dominantBaseline="middle" fontSize="92" style={{ pointerEvents: 'none' }} />
   </g>;
   const cat = () => <g>
-    <polyline id="part-tail" points="424,192 445,165 462,130 468,104" fill="none" stroke="#ea580c" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-    {[290, 322, 380, 412].map((x, k) => <rect key={k} id={'part-leg-' + (k + 1)} x={x} y="224" width="18" height="78" rx="7" fill="#ea580c" />)}
-    <ellipse id="part-tum" cx="352" cy="200" rx="80" ry="44" fill="#fb923c" />
-    <polygon points="226,124 236,92 254,116" fill="#ea580c" /><polygon points="254,116 272,92 280,126" fill="#ea580c" />
-    <circle id="part-head" cx="252" cy="150" r="38" fill="#fb923c" />
-    <circle cx="240" cy="144" r="4" fill="#0f172a" /><circle cx="264" cy="144" r="4" fill="#0f172a" /><path d="M 244 160 q 8 8 16 0" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+    <Art.Shadow x={352} y={302} w={170} />
+    {[['#ffc08a', 18], ['#c2560f', 15], ['#e87722', 8]].map(([c, w], i) => <polyline key={c} id={i ? undefined : 'part-tail'} points="424,192 445,165 462,130 468,104" fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />)}
+    {[290, 322, 380, 412].map((x, k) => <g key={k} id={'part-leg-' + (k + 1)}><rect x={x} y="224" width="18" height="78" rx="7" fill="#d9661a" /><rect x={x} y="224" width="18" height="78" rx="7" fill={Art.fill.cylinder} stroke="#ffc08a" strokeWidth="1.4" /><rect x={x + 1} y="288" width="16" height="13" rx="6" fill="#fff3e2" /></g>)}
+    <path d="M 262 168 Q 292 172 318 186" stroke="#ffc08a" strokeWidth="38" fill="none" /><path d="M 262 168 Q 292 172 318 186" stroke="#e87722" strokeWidth="35" fill="none" /><g id="part-tum"><ellipse cx="352" cy="200" rx="80" ry="44" fill="#ee8130" /><path d="M 318 162 q 7 16 1 32 M 344 157 q 7 18 1 36 M 370 158 q 7 17 1 34 M 395 164 q 6 14 1 28" stroke="#b34d0c" strokeWidth="5" fill="none" strokeLinecap="round" /><ellipse cx="352" cy="200" rx="80" ry="44" fill={Art.fill.sheen} stroke="#ffc08a" strokeWidth="1.8" /></g>
+    {['226,124 236,92 254,116', '254,116 272,92 280,126'].map(p => <g key={p}><polygon points={p} fill="#d9661a" stroke="#ffc08a" strokeWidth="1.8" strokeLinejoin="round" /></g>)}<path d="M 233 116 L 237 102 L 246 114 Z M 260 114 L 270 102 L 274 117 Z" fill="#fda4af" />
+    <circle id="part-head" cx="252" cy="150" r="38" fill="#ee8130" /><path d="M 252 113 v 13 M 241 115 l 2 11 M 263 115 l -2 11" stroke="#b34d0c" strokeWidth="4" strokeLinecap="round" /><ellipse cx="252" cy="163" rx="17" ry="12" fill="#fff3e2" /><circle cx="252" cy="150" r="38" fill={Art.fill.sheen} stroke="#ffc08a" strokeWidth="1.8" />
+    {[238, 266].map(x => <g key={x}><ellipse cx={x} cy="145" rx="6" ry="7" fill="#a3e635" /><ellipse cx={x} cy="145" rx="2.4" ry="6" fill="#0f172a" /><circle cx={x - 1.5} cy="142" r="1.5" fill="#fff" /></g>)}<path d="M 248 156 h 8 l -4 5 Z" fill="#e0567c" /><path d="M 252 161 v 3 q -5 5 -9 1 M 252 164 q 5 5 9 1" fill="none" stroke="#5b2a10" strokeWidth="1.8" strokeLinecap="round" /><path d="M 236 161 l -21 -4 M 236 165 l -21 3 M 268 161 l 21 -4 M 268 165 l 21 3" stroke="#fff3e2" strokeWidth="1.4" strokeLinecap="round" />
   </g>;
   const kid = () => <g>
-    {[312, 348].map((x, k) => <rect key={k} id={'part-leg-' + (k + 1)} x={x} y="238" width="20" height="80" rx="8" fill="#1d4ed8" />)}
-    <rect x="278" y="158" width="22" height="64" rx="10" fill="#fcd34d" /><rect x="380" y="158" width="22" height="64" rx="10" fill="#fcd34d" />
-    <rect id="part-top" x="302" y="150" width="76" height="90" rx="14" fill="#34d399" />
-    <circle id="part-head" cx="340" cy="116" r="34" fill="#fcd34d" />
-    <circle cx="328" cy="112" r="4" fill="#0f172a" /><circle cx="352" cy="112" r="4" fill="#0f172a" /><path d="M 330 128 q 10 8 20 0" fill="none" stroke="#0f172a" strokeWidth="2.5" />
-    <polygon id="part-hat" points="310,86 370,86 340,28" fill="#a855f7" stroke="#b86eff" strokeWidth="3" />
+    <Art.Shadow x={340} y={320} w={100} />
+    {[312, 348].map((x, k) => <g key={k} id={'part-leg-' + (k + 1)}><rect x={x} y="238" width="20" height="80" rx="8" fill="#2453c7" /><rect x={x} y="238" width="20" height="80" rx="8" fill={Art.fill.cylinder} stroke="#93b4ff" strokeWidth="1.4" /><path d={`M ${x - 3 + k * 2} 318 v -7 q 11 -8 24 0 v 7 Z`} fill="#e2e8f0" stroke="#fff" strokeWidth="1" /></g>)}
+    {[[278, 1], [380, -1]].map(([x]) => <g key={x}><rect x={x} y="158" width="22" height="64" rx="10" fill="#c98556" /><rect x={x} y="158" width="22" height="64" rx="10" fill={Art.fill.cylinder} stroke="#f3c49c" strokeWidth="1.4" /><path d={`M ${x} 184 V 168 Q ${x} 157 ${x + 11} 157 Q ${x + 22} 157 ${x + 22} 168 V 184 Z`} fill="#1f9d6d" stroke="#8af0c6" strokeWidth="1.4" /></g>)}
+    <rect id="part-top" x="302" y="150" width="76" height="90" rx="14" fill="#25b17c" /><path d="M 303 182 H 377 M 303 208 H 377" stroke="#e6fff5" strokeOpacity="0.75" strokeWidth="6" /><rect x="302" y="150" width="76" height="90" rx="14" fill={Art.fill.cylinder} opacity="0.8" stroke="#8af0c6" strokeWidth="1.8" />
+    <path d="M 304 118 Q 300 80 340 78 Q 380 80 376 118 Q 372 130 366 128 V 108 H 314 V 128 Q 308 130 304 118 Z" fill="#4a2b18" stroke="#a5754a" strokeWidth="1.4" />
+    <circle id="part-head" cx="340" cy="116" r="34" fill="#d99566" /><path d="M 307 110 Q 312 84 340 82 Q 368 84 373 110 Q 356 98 340 98 Q 322 98 307 110 Z" fill="#4a2b18" /><circle cx="340" cy="116" r="34" fill={Art.fill.sheen} opacity="0.8" stroke="#f3c49c" strokeWidth="1.4" />
+    {[328, 352].map(x => <g key={x}><ellipse cx={x} cy="114" rx="5" ry="5.6" fill="#fff" /><circle cx={x} cy="114.5" r="3.4" fill="#3b2314" /><circle cx={x - 1} cy="113" r="1.1" fill="#fff" /><ellipse cx={x + (x < 340 ? -5 : 5)} cy="126" rx="5" ry="3" fill="#f0716b" opacity="0.4" /></g>)}<path d="M 338 121 q 3 3 5 0" fill="none" stroke="#8f5531" strokeWidth="1.6" strokeLinecap="round" /><path d="M 330 129 q 10 9 20 0 Z" fill="#7f1d1d" stroke="#5b2412" strokeWidth="1.6" strokeLinejoin="round" />
+    <polygon id="part-hat" points="310,86 370,86 340,28" fill="#8b3fe0" /><path d="M 331 45 L 350 48 M 322 63 L 359 67 M 313 80 L 366 84" stroke="#fde047" strokeWidth="5" /><polygon points="310,86 370,86 340,28" fill={Art.fill.cylinder} stroke="#d9b8ff" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="340" cy="30" r="6" fill="#fde047" /><circle cx="340" cy="30" r="6" fill={Art.fill.sheen} />
   </g>;
 
   const tagPic = (t, k) => {
@@ -119,7 +123,8 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x="204" y="10" width={W - 220} height={H - 20} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <svg x="204" y="10" width={W - 220} height={H - 20} viewBox={`0 0 ${W - 220} ${H - 20}`} style={{ pointerEvents: 'none' }}><Art.Scene w={W - 220} h={H - 20} place="meadow" ground={picture === 'plant' ? 276 : 256} sun={false} clouds={0} decor={false} life={false} /></svg>
+        <rect x="204" y="10" width={W - 220} height={H - 20} rx="14" fill="none" stroke="#5fd6a4" strokeOpacity="0.6" strokeWidth="1.8" />
         {picture === 'plant' ? plant() : picture === 'cat' ? cat() : kid()}
         {hasTray && <g>
           <rect id="tray" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="12" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" strokeDasharray="8 6" />

@@ -95,9 +95,6 @@ function Display({ params, lumina }) {
 
   // Drawing.
   const cs = 0.45 + 0.75 * shownCloud, dark = shownCloud > 0.7, cloudY = placeOf(cloudX) === 'mountain' ? 96 : 118;
-  const puff = (fill, op) => <g fill={fill} opacity={op}>
-    <circle cx="-44" cy="8" r="26" /><circle cx="-12" cy="-12" r="36" /><circle cx="28" cy="-4" r="30" /><circle cx="54" cy="12" r="20" /><rect x="-66" y="8" width="132" height="28" rx="14" />
-  </g>;
   const vapour = sunOn && w.lake > 0.02;
   const POND = { x: 330, y: 406 }, PR = big ? 86 : 62;
   const lakeTop = 372 + (1 - w.lake) * 20;
@@ -108,7 +105,7 @@ function Display({ params, lumina }) {
         <defs>
           <linearGradient id="rfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={winter ? '#1b2436' : '#081228'} /><stop offset="0.75" stopColor={winter ? '#3b4a63' : '#0f2f5c'} /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="rfGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.45" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
-          <linearGradient id="rfWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d4e64" /><stop offset="1" stopColor="#102836" /></linearGradient>
+          <linearGradient id="rfWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f86b0" /><stop offset="0.35" stopColor="#1a5a82" /><stop offset="1" stopColor="#0c2b48" /></linearGradient>
           <linearGradient id="rfRock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2c4261" /><stop offset="0.55" stopColor="#1f2f46" /><stop offset="1" stopColor="#172334" /></linearGradient>
           <linearGradient id="rfShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <filter id="rfSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
@@ -120,35 +117,36 @@ function Display({ params, lumina }) {
 .rfFlake{animation:rfFlake 2.2s linear infinite}@keyframes rfFlake{0%{transform:translate(0,0)}50%{transform:translate(8px,calc(var(--fall) / 2))}100%{transform:translate(0,var(--fall));opacity:.3}}
 .rfFlow{stroke-dasharray:14 12;animation:rfFlow .6s linear infinite}@keyframes rfFlow{to{stroke-dashoffset:-26}}
 .rfRipple{animation:rfRipple 2.4s ease-out infinite}@keyframes rfRipple{from{transform:scale(.3);opacity:.8}to{transform:scale(1.4);opacity:0}}`}</style>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         <rect width={W} height={H} rx="14" fill="url(#rfSky)" />
         {/* the mountain, cold at the top */}
         <g style={{ pointerEvents: 'none' }}>
           <path d="M 400 360 L 520 150 L 556 196 L 590 128 L 680 290 V 360 Z" fill="url(#rfRock)" />
-          <path d="M 520 150 L 556 196 L 590 128 L 680 290 L 640 300 L 590 210 L 556 250 L 520 210 L 470 300 Z" fill="#334155" opacity="0.35" />
+          <g strokeLinejoin="round"><path d="M 520 150 L 508 214 L 528 262 L 500 318 L 520 360 H 400 Z" fill="#dbeafe" opacity="0.1" /><path d="M 590 128 L 578 190 L 602 236 L 584 300 L 606 360 H 556 L 530 300 L 556 196 Z" fill="#dbeafe" opacity="0.12" /><path d="M 590 128 L 612 200 L 604 240 L 640 300 L 630 360 H 680 V 290 Z" fill="#020617" opacity="0.32" /><path d="M 520 150 L 536 210 L 530 262 L 556 300 L 556 196 Z" fill="#020617" opacity="0.28" /><path d="M 440 300 l 26 -14 M 462 334 l 22 -20 M 640 330 l 16 -24 M 574 330 l 14 -26" stroke="#8fb4e8" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" /></g>
+          <path d="M 400 360 L 520 150 L 556 196 L 590 128 L 680 290" fill="none" stroke="#8fb4e8" strokeWidth="1.8" strokeLinejoin="round" />
+          <Art.Tree x={458} y={352} s={0.24} kind="pine" /><Art.Tree x={632} y={350} s={0.3} kind="pine" /><Art.Tree x={656} y={354} s={0.24} kind="pine" />
           <path d="M 590 128 L 612 168 L 598 162 L 588 176 L 576 160 L 566 172 L 556 196 Z M 520 150 L 538 182 L 526 178 L 514 186 L 506 174 Z" fill="#f8fafc" />
           <path d={`M ${470 + (1 - shownSnow) * 60} ${300 - shownSnow * 60} L 520 150 L 556 196 L 590 128 L ${676 - (1 - shownSnow) * 40} ${282 - shownSnow * 50} Q 590 ${260 - shownSnow * 50} 556 ${250 - shownSnow * 40} Q 520 ${270 - shownSnow * 50} ${470 + (1 - shownSnow) * 60} ${300 - shownSnow * 60} Z`} fill="#f8fafc" opacity={shownSnow > 0.02 ? 0.95 : 0} style={{ transition: 'opacity .4s' }} />
         </g>
         {/* land: hills, the farm field and barn, the river bed */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d="M 0 360 Q 140 330 260 350 T 520 330 T 680 340 V 460 H 0 Z" fill={winter ? '#56698a' : '#1a5a38'} />
-          <path d={`M 0 380 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={winter ? '#7f93b3' : '#14532d'} />
+          <path d="M 0 360 Q 140 330 260 350 T 520 330 T 680 340 V 460 H 0 Z" fill={winter ? '#56698a' : '#1a5a38'} /><path d="M 0 360 Q 140 330 260 350 T 520 330 T 680 340 V 460 H 0 Z" fill={Art.fill.shade} opacity="0.7" stroke={winter ? '#dbe8ff' : '#5fd6a4'} strokeWidth="1.8" />
+          <path d={`M 0 380 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={winter ? '#7f93b3' : '#14532d'} /><ellipse cx="460" cy="430" rx="260" ry="34" fill="#000" opacity="0.14" />{!winter && <g><Art.Grass x={470} y={440} w={200} seed={5} /><Art.Grass x={500} y={400} w={160} seed={8} /><Art.Grass x={20} y={456} w={210} seed={3} /></g>}
           {Array.from({ length: 8 }, (_, k) => <g key={k} transform={`translate(${262 + k * 22} ${444 - (k % 2) * 6})`}><path d="M 0 0 V -12" stroke={winter ? '#94a3b8' : '#15803d'} strokeWidth="3" /><path d="M 0 -8 q -8 -2 -9 -9 q 7 0 9 9 M 0 -10 q 8 -2 9 -9 q -7 0 -9 9" fill={winter ? '#94a3b8' : '#16a34a'} /></g>)}
-          <g transform="translate(420 344)">
+          <g transform="translate(296 340)">
             <ellipse cx="0" cy="34" rx="44" ry="7" fill="#0f172a" opacity="0.25" filter="url(#rfSoft)" />
-            <rect x="-34" y="-6" width="68" height="40" fill="#b91c1c" /><path d="M -40 -4 L 0 -32 L 40 -4 Z" fill="#7f1d1d" />
-            <rect x="-12" y="10" width="24" height="24" fill="#fef3c7" /><path d="M -12 10 L 12 34 M 12 10 L -12 34" stroke="#b91c1c" strokeWidth="3" />
-            <rect x="-34" y="-6" width="68" height="40" fill="url(#rfShade)" />
+            <g strokeLinejoin="round"><path d="M -34 34 V -8 L 0 -30 L 34 -8 V 34 Z" fill="#a51d1d" />{[-26, -17, 17, 26].map(x => <path key={x} d={`M ${x} 34 V ${-26 + Math.abs(x) * 0.7}`} stroke="#6d1212" strokeWidth="1.3" />)}<path d="M -34 34 V -8 L 0 -30 L 34 -8 V 34 Z" fill="url(#rfShade)" stroke="#ff8f8f" strokeWidth="1.5" /><path d="M -42 -2 L 0 -33 L 42 -2 L 37 4 L 0 -23 L -37 4 Z" fill={winter ? '#f8fafc' : '#cbd5e1'} stroke="#f8fafc" strokeWidth="1" /><rect x="-12" y="10" width="24" height="24" fill="#4c0f0f" stroke="#f1f5f9" strokeWidth="2" /><path d="M -12 10 L 12 34 M 12 10 L -12 34" stroke="#f1f5f9" strokeWidth="2" /><circle cy="-6" r="4.500" fill="#fde68a" stroke="#f1f5f9" strokeWidth="1.500" /></g>
           </g>
           {/* the river from the mountain to the pond */}
-          <path d="M 500 318 C 470 350 440 360 420 378 S 380 400 370 402" fill="none" stroke="#a16207" strokeWidth="14" strokeLinecap="round" opacity="0.55" />
+          <path d="M 516 292 Q 512 322 484 346 C 458 364 440 368 428 384 Q 412 402 372 412 L 362 394 Q 398 388 412 370 C 428 352 452 350 474 332 Q 500 312 516 292 Z" fill="#5f3a1c" stroke="#b07a48" strokeWidth="1.6" strokeLinejoin="round" />{[[494, 328, 4], [470, 346, 5], [440, 364, 4], [424, 376, 6], [398, 394, 5]].map(([x, y, r]) => <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.6} fill="#94a3b8" opacity="0.6" />)}
           {w.river > 0.02 && <path className="rfFlow" d="M 500 318 C 470 350 440 360 420 378 S 380 400 370 402" fill="none" stroke="#38bdf8" strokeWidth="10" strokeLinecap="round" />}
           {/* the farm pond */}
-          <ellipse cx={POND.x} cy={POND.y} rx={PR} ry={big ? 26 : 20} fill="#92400e" stroke="#78350f" strokeWidth="3" />
-          {w.pond < 0.1 && <path d={`M ${POND.x - 34} ${POND.y - 4} l 12 6 l 10 -6 l 12 6 M ${POND.x + 4} ${POND.y + 4} l 14 -6 l 10 6`} stroke="#451a03" strokeWidth="2" fill="none" />}
+          <ellipse cx={POND.x} cy={POND.y} rx={PR} ry={big ? 26 : 20} fill={Art.fill.soil} stroke="#d99a5b" strokeWidth="2.4" /><ellipse cx={POND.x} cy={POND.y + 4} rx={PR - 10} ry={big ? 18 : 13} fill="#4a240c" opacity="0.7" />
+          {w.pond < 0.1 && <path d={`M ${POND.x - 34} ${POND.y - 4} l 12 6 l 10 -6 l 12 6 M ${POND.x + 4} ${POND.y + 4} l 14 -6 l 10 6`} stroke="#d99a5b" strokeOpacity="0.7" strokeWidth="2" fill="none" />}
           <ellipse cx={POND.x} cy={POND.y + 2} rx={(PR - 2) * Math.sqrt(w.pond)} ry={(big ? 24 : 18) * Math.sqrt(w.pond)} fill="url(#rfWater)" style={{ transition: 'rx .2s, ry .2s' }} />
           {/* the lake */}
-          <path d={`M 10 ${lakeTop} Q 130 ${lakeTop - 8} 240 ${lakeTop} Q 250 420 200 436 Q 110 448 24 436 Q 4 420 10 ${lakeTop} Z`} fill="url(#rfWater)" />
+          <path d={`M 10 ${lakeTop} Q 130 ${lakeTop - 8} 240 ${lakeTop} Q 250 420 200 436 Q 110 448 24 436 Q 4 420 10 ${lakeTop} Z`} fill="url(#rfWater)" stroke="#7dd3fc" strokeWidth="1.8" />
           <path d={`M 40 ${lakeTop + 16} q 14 -5 28 0 t 28 0 M 130 ${lakeTop + 30} q 14 -5 28 0 t 28 0`} stroke="#e0f2fe" strokeWidth="2.5" fill="none" opacity="0.8" />
           {winter && <path d={`M 10 ${lakeTop} Q 130 ${lakeTop - 8} 240 ${lakeTop}`} stroke="#f8fafc" strokeWidth="5" fill="none" opacity="0.7" />}
         </g>
@@ -170,17 +168,14 @@ function Display({ params, lumina }) {
           style={{ cursor: shownCloud >= 0.04 ? 'grab' : 'default', pointerEvents: shownCloud >= 0.04 ? 'auto' : 'none', opacity: shownCloud >= 0.04 ? 1 : 0, transition: drag ? 'opacity .4s' : 'opacity .4s, transform .5s ease' }}>
           <rect x="-72" y="-50" width="144" height="92" fill="transparent" />
           <g style={{ pointerEvents: 'none' }}>
-            {puff(dark ? '#64748b' : shownCloud > 0.4 ? '#cbd5e1' : '#f8fafc', 1)}
-            <g fill="#fff" opacity={dark ? 0.18 : 0.6}><circle cx="-20" cy="-22" r="16" /><circle cx="20" cy="-14" r="12" /></g>
+            <Drawn x={0} y={-8} textAnchor="middle" dominantBaseline="middle" fontSize="136" style={{ filter: dark ? 'brightness(0.55)' : shownCloud > 0.4 ? 'brightness(0.85)' : 'brightness(1.15)' }}>☁️</Drawn>
           </g>
         </g>
         {/* the sun the child holds */}
         <g {...hold.bind('sun')} aria-label="the sun">
           <circle cx="84" cy="74" r="58" fill="transparent" />
-          <circle cx="84" cy="74" r={sunOn ? 100 : 80} fill="url(#rfGlow)" style={{ transition: 'r .3s', pointerEvents: 'none' }} />
-          <g className={'rfRays' + (sunOn ? ' rfRaysFast' : '')} style={{ pointerEvents: 'none' }}>{Array.from({ length: 12 }, (_, k) => <path key={k} d={`M 84 ${sunOn ? 18 : 26} L 77 ${sunOn ? 0 : 10} L 91 ${sunOn ? 0 : 10} Z`} fill="#facc15" transform={`rotate(${k * 30} 84 74)`} />)}</g>
-          <circle cx="84" cy="74" r="36" fill="#fde047" stroke="#f59e0b" strokeWidth="3" style={{ pointerEvents: 'none' }} />
-          <circle cx="72" cy="62" r="10" fill="#fff" opacity="0.45" style={{ pointerEvents: 'none' }} />
+          <circle cx="84" cy="74" r={sunOn ? 116 : 84} fill="url(#rfGlow)" opacity={sunOn ? 1 : 0.6} style={{ transition: 'r .3s', pointerEvents: 'none' }} />
+          <Art.Sun x={84} y={74} r={sunOn ? 41 : 35} />
         </g>
         {/* unseen marks the plays aim at */}
         <circle id="over-lake" cx={LAKE_X} cy="118" r="2" fill="transparent" style={{ pointerEvents: 'none' }} />

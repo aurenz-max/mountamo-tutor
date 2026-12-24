@@ -52,7 +52,7 @@ function Display({ params, lumina }) {
   };
 
   const tile = (x, y, w, text, light) => <g>
-    <rect x={x} y={y} width={w} height="56" rx="10" fill={light ? '#f8fafc' : '#fde68a'} stroke={light ? '#94a3b8' : '#ca8a04'} strokeWidth="2.5" />
+    <rect x={x + 3} y={y + 5} width={w} height="56" rx="9" fill="#000" opacity="0.35" /><rect x={x} y={y + 2} width={w} height="55" rx="9" fill={light ? '#b9ad90' : '#b57a0b'} /><rect x={x} y={y} width={w} height="54" rx="9" fill={light ? '#f7f1e3' : '#fcd34d'} /><rect x={x + 1.5} y={y + 1.5} width={w - 3} height="51" rx="8" fill="none" stroke="#fff" strokeOpacity="0.9" strokeWidth="2" />
     <text x={x + w / 2} y={y + 30} textAnchor="middle" dominantBaseline="middle" fontSize="30" fontWeight="700" fill="#0f172a" style={{ pointerEvents: 'none' }}>{text}</text>
   </g>;
   const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;
@@ -61,14 +61,17 @@ function Display({ params, lumina }) {
     const x = penX(i), sp = signParts(p, i), n = Math.max(1, Math.min(4, Number(p.count) || 1)), heldS = drag && drag.kind === 's' && drag.from === p.id;
     return <g key={p.id}>
       <g id={'sign-' + p.id}>
-        <rect x={x} y={SIGN_Y - 6} width={PW} height={SIGN_H} rx="12" fill="#78350f" stroke="#ffa26e" strokeWidth="3" />
-        <rect x={x + 40} y={SIGN_Y + SIGN_H - 6} width="12" height="26" fill="#451a03" /><rect x={x + PW - 52} y={SIGN_Y + SIGN_H - 6} width="12" height="26" fill="#451a03" />
+        {[x + 40, x + PW - 52].map(px => <g key={px}><rect x={px} y={SIGN_Y + SIGN_H - 6} width="12" height="34" fill="#7a4a22" /><rect x={px} y={SIGN_Y + SIGN_H - 6} width="12" height="34" fill={Art.fill.cylinder} /></g>)}
+        <rect x={x + 4} y={SIGN_Y} width={PW} height={SIGN_H} rx="8" fill="#000" opacity="0.4" /><rect x={x} y={SIGN_Y - 6} width={PW} height={SIGN_H} rx="8" fill={Art.fill.wood} /><path d={`M ${x + 6} ${SIGN_Y + 6} q 90 -7 160 0 t 144 -1 M ${x + 6} ${SIGN_Y + 62} q 80 6 150 0 t 154 1`} fill="none" stroke="#2a180b" strokeOpacity="0.5" strokeWidth="2" /><rect x={x + 1} y={SIGN_Y - 5} width={PW - 2} height={SIGN_H - 2} rx="7" fill="none" stroke="#e8b883" strokeOpacity="0.85" strokeWidth="2" />
         {tile(sp.wx, SIGN_Y + 4, sp.ww, signs[p.id].word, true)}
-        <rect x={sp.sx} y={SIGN_Y + 4} width="50" height="56" rx="10" fill="none" stroke="#fde68a" strokeWidth="2" strokeDasharray="6 5" />
+        <rect x={sp.sx} y={SIGN_Y + 4} width="50" height="56" rx="10" fill="none" stroke="#fde68a" strokeWidth="2.5" strokeDasharray="6 5" />
       </g>
       {signs[p.id].s && grabbable('s-on-' + p.id, { kind: 's', from: p.id }, heldS ? tile(drag.x - 25, drag.y - 28, 50, 's') : tile(sp.sx, SIGN_Y + 4, 50, 's'))}
-      <rect id={'pen-' + p.id} x={x} y={SIGN_Y + SIGN_H + 22} width={PW} height="150" rx="14" fill="#14532d" stroke="#6effa8" strokeWidth="4" strokeDasharray="14 6" />
-      {Array.from({ length: n }, (_, k) => <Drawn key={k} x={x + PW / 2 + (k - (n - 1) / 2) * 72} y={SIGN_Y + SIGN_H + 100} textAnchor="middle" dominantBaseline="middle" fontSize="56">{p.pic}</Drawn>)}
+      <g id={'pen-' + p.id}>
+        <Art.Fence x={x} y={SIGN_Y + SIGN_H + 66} w={PW} h={42} color="#b98a55" />
+        <rect x={x} y={SIGN_Y + SIGN_H + 60} width={PW} height="112" rx="10" fill="#1f6b3a" /><rect x={x} y={SIGN_Y + SIGN_H + 60} width={PW} height="112" rx="10" fill={Art.fill.shade} opacity="0.7" /><path d={`M ${x + 8} ${SIGN_Y + SIGN_H + 61.5} H ${x + PW - 8}`} stroke="#8fe0a4" strokeOpacity="0.7" strokeWidth="2" />
+      </g>
+      {Array.from({ length: n }, (_, k) => { const ax = x + PW / 2 + (k - (n - 1) / 2) * 76; return <g key={k}><Art.Shadow x={ax} y={SIGN_Y + SIGN_H + 140} w={74} /><Drawn x={ax} y={SIGN_Y + SIGN_H + 110} textAnchor="middle" dominantBaseline="middle" fontSize="68" lift>{p.pic}</Drawn></g>; })}
     </g>;
   };
   const rackPic = (w, k) => {
@@ -82,8 +85,8 @@ function Display({ params, lumina }) {
     <Panel title="Pen Signs" caption="Drag the s tile onto a sign or off it. Drag a word tile onto a sign to change its word.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x="16" y={RACK_Y} width={W - 32} height="80" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <Art.Scene w={W} h={H} place="meadow" ground={150} sun={false} moon={false} clouds={0} life={false} decor={false} />
+        <rect x="20" y={RACK_Y + 6} width={W - 32} height="78" rx="8" fill="#000" opacity="0.4" /><rect x="16" y={RACK_Y} width={W - 32} height="80" rx="8" fill={Art.fill.wood} /><rect x="26" y={RACK_Y + 7} width={W - 52} height="66" rx="5" fill="#1b0f06" fillOpacity="0.6" /><rect x="17" y={RACK_Y + 1} width={W - 34} height="78" rx="7" fill="none" stroke="#e0ab70" strokeOpacity="0.8" strokeWidth="2" />
         {pens.map(penPic)}
         {rackItems.map(rackPic)}
       </svg>

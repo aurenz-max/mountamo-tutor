@@ -38,28 +38,18 @@ function Display({ params, lumina }) {
   const home = b => ({ x: W / 2 + (b - (bones - 1) / 2) * 112, y: 374 });
   const inBowl = b => { const same = at.map((x, i) => (x === at[b] ? i : -1)).filter(i => i >= 0), k = same.indexOf(b); return { x: dx(at[b]) + (k - (same.length - 1) / 2) * 34, y: BOWL - 14 - k * 10 }; };
 
-  const COAT = [['#c98a4b', '#8a5426'], ['#f1f5f9', '#475569'], ['#78716c', '#44403c']];
-  const dog = i => {
-    const [c, dark] = COAT[i % 3], w = wag && wag.d === i;
-    return <g key={i} id={'dog-' + i} transform={`translate(${dx(i)} 0)`}>
-      <Art.Shadow x={0} y={236} w={170} />
-      <Art.Bounce play={w ? wag.n : 0} kind="hop">
-      <g key={w ? 'w' + wag.n : 's'} className={w ? 'bdWag' : ''}><path d="M 46 196 Q 92 182 82 138" fill="none" stroke={c} strokeWidth="16" strokeLinecap="round" /></g>
-      <path d="M -46 232 Q -56 150 0 146 Q 56 150 46 232 Z" fill={c} /><path d="M -46 232 Q -56 150 0 146 Q 56 150 46 232 Z" fill="url(#bdShade)" /><ellipse cy="206" rx="22" ry="30" fill="#fff" opacity="0.5" />
-      {[-1, 1].map(s => <path key={s} d={`M ${s * 34} 62 Q ${s * 78} 64 ${s * 68} 126 Q ${s * 50} 134 ${s * 40} 100 Z`} fill={dark} />)}
-      <circle cy="98" r="52" fill={c} /><circle cy="98" r="52" fill="url(#bdBall)" />
-      {i % 3 === 1 && <path d="M 8 52 Q 46 58 44 98 Q 26 112 14 92 Z" fill={dark} />}
-      <ellipse cy="120" rx="28" ry="21" fill="#fff7ed" />{[-19, 19].map(a => <g key={a}><circle cx={a} cy="90" r="7.5" fill="#1c1917" stroke="#fff" strokeWidth="1.5" /><circle cx={a + 2} cy="87" r="2.5" fill="#fff" /></g>)}
-      <ellipse cy="110" rx="10" ry="7" fill="#1c1917" /><path d="M 0 117 V 125 M -12 124 Q 0 134 12 124" fill="none" stroke="#1c1917" strokeWidth="3" strokeLinecap="round" />
-      </Art.Bounce>
+  const COAT = [undefined, 'saturate(0) brightness(1.15)', 'hue-rotate(-14deg) saturate(1.2) brightness(0.72)'];
+  const dog = i => <g key={i} id={'dog-' + i} transform={`translate(${dx(i)} 0)`}>
+      <Art.Shadow x={0} y={238} w={170} />
+      <Art.Bounce play={wag && wag.d === i ? wag.n : 0} kind="hop"><g style={{ filter: COAT[i % 3] }}><Drawn thing="puppy" x="6" y="148.8" textAnchor="middle" dominantBaseline="central" fontSize="165.9" /></g></Art.Bounce>
     </g>;
-  };
-  const front = i => `M ${dx(i) - 66} ${BOWL} L ${dx(i) - 54} ${BOWL + 34} H ${dx(i) + 54} L ${dx(i) + 66} ${BOWL} Q ${dx(i)} ${BOWL + 26} ${dx(i) - 66} ${BOWL} Z`;
+  // The bowl is drawn whole behind the bones, and its outside once more in front of them.
+  const bowl = i => <g transform={`translate(${dx(i)} 0)`}><Drawn thing="bowl" x="0" y="230.7" textAnchor="middle" dominantBaseline="central" fontSize="115.4" /><ellipse cy="227" rx="66" ry="17" fill="#0d2f63" /></g>;
   const bone = b => {
     const held = drag && drag.b === b, p = held ? drag : at[b] >= 0 ? inBowl(b) : home(b);
     return <g key={b} id={'bone-' + b} onPointerDown={e => grab(b, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held ? 1.1 : 1})`, transition: held ? 'none' : 'transform .35s cubic-bezier(.4,1.5,.6,1)' }}>
       <rect x="-50" y="-44" width="100" height="88" fill="transparent" />
-      <path d="M -26 -10 H 26 C 24 -30 46 -30 44 -12 C 58 -8 58 8 44 12 C 46 30 24 30 26 10 H -26 C -24 30 -46 30 -44 12 C -58 8 -58 -8 -44 -12 C -46 -30 -24 -30 -26 -10 Z" fill="#fffbeb" stroke="#a8a29e" strokeWidth="3" strokeLinejoin="round" transform="rotate(-12)" /><path d="M -24 -5 H 24" stroke="#fff" strokeWidth="4" strokeLinecap="round" transform="rotate(-12)" />
+      <Drawn thing="bone" x="0" y="-12.0" textAnchor="middle" dominantBaseline="central" fontSize="80.0" lift />
     </g>;
   };
   const list = at.map((_, b) => b), isHeld = b => !!drag && drag.b === b, dogs = Array.from({ length: n }, (_, i) => i);
@@ -68,21 +58,16 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={e => { if (drag && e.pointerId === drag.finger) setDrag(null); }}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs>
-          <radialGradient id="bdBall" cx="0.38" cy="0.28" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></radialGradient>
-          <linearGradient id="bdShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <style>{`.bdWag{animation:bdWag .6s ease-in-out;transform-origin:46px 196px}@keyframes bdWag{20%{transform:rotate(22deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(20deg)}80%{transform:rotate(-8deg)}}`}</style>
-        </defs>
         <Art.Scene w={W} h={H} place="meadow" ground={200} sun={false} clouds={0} life={false}>
         <g style={{ pointerEvents: 'none' }}>
           {dogs.map(dog)}
           {/* the bone basket */}
-          <Art.Shadow x={W / 2} y={428} w={bones * 124} /><rect x={W / 2 - bones * 60} y="322" width={bones * 120} height="104" rx="34" fill="#a86a2c" /><rect x={W / 2 - bones * 60} y="322" width={bones * 120} height="104" rx="34" fill={Art.fill.wood} opacity="0.55" /><rect x={W / 2 - bones * 60 + 12} y="332" width={bones * 120 - 24} height="84" rx="26" fill="#5b3410" />
+          <Art.Shadow x={W / 2} y={428} w={bones * 124} /><rect x={W / 2 - bones * 60} y="322" width={bones * 120} height="104" rx="34" fill="#a86a2c" /><rect x={W / 2 - bones * 60} y="322" width={bones * 120} height="104" rx="34" fill={Art.fill.wood} opacity="0.55" /><rect x={W / 2 - bones * 60 + 12} y="332" width={bones * 120 - 24} height="84" rx="26" fill="#5b3410" /><rect x={W / 2 - bones * 60 + 12} y="332" width={bones * 120 - 24} height="84" rx="26" fill={Art.fill.shade} opacity="0.6" />
           <rect x={W / 2 - bones * 60 + 5} y="327" width={bones * 120 - 10} height="94" rx="30" fill="none" stroke="#e0b07a" strokeWidth="4" strokeDasharray="12 9" />
-          {dogs.map(i => <g key={i}><Art.Shadow x={dx(i)} y={BOWL + 36} w={150} /><ellipse cx={dx(i)} cy={BOWL} rx="66" ry="13" fill="#075985" /></g>)}
+          {dogs.map(i => <g key={i}><Art.Shadow x={dx(i)} y={BOWL + 36} w={150} />{bowl(i)}</g>)}
         </g>
         {list.filter(b => at[b] >= 0 && !isHeld(b)).map(bone)}
-        {dogs.map(i => <g key={i} id={'bowl-' + i} style={{ pointerEvents: 'none' }}><path d={front(i)} fill="#0ea5e9" /><path d={front(i)} fill="url(#bdShade)" /></g>)}
+        {dogs.map(i => <g key={i} id={'bowl-' + i} style={{ pointerEvents: 'none' }}><clipPath id={'bdFront' + i}><path d={`M ${dx(i) - 80} ${BOWL - 10} Q ${dx(i)} ${BOWL + 40} ${dx(i) + 80} ${BOWL - 10} V 300 H ${dx(i) - 80} Z`} /></clipPath><g clipPath={`url(#bdFront${i})`}>{bowl(i)}</g></g>)}
         {list.filter(b => at[b] < 0 && !isHeld(b)).map(bone)}
         {list.filter(isHeld).map(bone)}
         {puff && <Art.Burst x={puff.x} y={puff.y + 20} kind="dust" play={puff.n} />}

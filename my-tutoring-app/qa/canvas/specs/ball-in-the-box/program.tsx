@@ -3,6 +3,9 @@ function Display({ params, lumina }) {
   // toy into the box. A tap makes the toy hop towards the box and back, which shows the way; let go half way and it stays.
   // It stands in the kit's Art.Scene playroom; every toy let go lands in a puff of dust, in the box or on the floor.
   // params.toys: [{ kind: 'ball' | 'car' | 'bear', x, y }] where each toy starts. params.box: 'left' or 'right'.
+  // A library drawing w wide, its middle at cx and its foot on y = foot; flip turns it to face right.
+  const PIC = { 'teddy-bear': [0.998, 1.213], 'car': [1.300, 0.592], 'potted-plant': [1.042, 1.161] };
+  const pic = (thing, emoji, cx, foot, w, flip) => { const F = w / PIC[thing][0], h = PIC[thing][1] * F; return <g transform={`translate(${cx} 0) scale(${flip ? -1 : 1} 1)`} style={{ pointerEvents: 'none' }}><Drawn thing={thing} y={foot - h / 2 - Math.min(0.55 * F - h / 2, 0.15 * F)} fontSize={F} textAnchor="middle" dominantBaseline="central">{emoji}</Drawn></g>; };
   const W = 680, H = 430, FLOOR = 236;
   const toys = (Array.isArray(params.toys) && params.toys.length ? params.toys : [{ kind: 'ball', x: 250, y: 350 }]).slice(0, 3);
   const left = params.box === 'left', BX = left ? 24 : 416, BW = 240, BT = 244, BB = 396; // the box: left edge, width, rim, foot
@@ -42,30 +45,15 @@ function Display({ params, lumina }) {
       <circle r="9" fill="#fff" stroke="#cbd5e1" strokeWidth="1.5" /><circle r="46" fill="url(#bbBall)" stroke="#1e293b" strokeOpacity="0.5" strokeWidth="2" />
       <ellipse cx="-17" cy="-22" rx="12" ry="7" fill="#fff" opacity="0.7" transform="rotate(-38 -17 -22)" />
     </g>,
-    car: () => <g transform="translate(0 4)">
-      <path d="M -56 22 V -2 Q -56 -10 -46 -12 L -30 -14 L -18 -36 Q -15 -41 -8 -41 H 18 Q 24 -41 28 -36 L 40 -14 L 50 -10 Q 57 -7 57 2 V 22 Z" fill="#8b5cf6" stroke="#9a6eff" strokeWidth="2" />
-      <path d="M -56 22 V -2 Q -56 -10 -46 -12 L -30 -14 L -18 -36 Q -15 -41 -8 -41 H 18 Q 24 -41 28 -36 L 40 -14 L 50 -10 Q 57 -7 57 2 V 22 Z" fill="url(#bbShade)" />
-      <path d="M -24 -14 L -13 -34 H 2 V -14 Z M 7 -34 H 20 L 31 -14 H 7 Z" fill="url(#bbGlass)" stroke="#3b0764" strokeWidth="2" />
-      <rect x="-56" y="4" width="113" height="5" fill="#fde047" /><circle cx="53" cy="-2" r="5" fill="#fef9c3" /><rect x="-60" y="16" width="120" height="8" rx="4" fill="#4c1d95" />
-      {[-32, 34].map(x => <g key={x}><circle cx={x} cy="24" r="17" fill="#1f2937" /><circle cx={x} cy="24" r="9" fill="#f1f5f9" /><circle cx={x} cy="24" r="4" fill="#f59e0b" /><path d={`M ${x - 12} 15 A 15 15 0 0 1 ${x + 2} 10`} fill="none" stroke="#9ca3af" strokeWidth="2" /></g>)}
-    </g>,
-    bear: () => <g>
-      {[[-26, 34], [26, 34]].map(([x, y]) => <g key={x}><ellipse cx={x} cy={y} rx="19" ry="16" fill="#a16207" stroke="#ffc46e" strokeWidth="2" /><ellipse cx={x} cy={y + 2} rx="10" ry="8" fill="#e7c78f" /></g>)}
-      <ellipse cy="18" rx="34" ry="32" fill="#b7791f" stroke="#ffc46e" strokeWidth="2" /><ellipse cy="22" rx="20" ry="20" fill="#e7c78f" />
-      {[-1, 1].map(s => <ellipse key={s} cx={s * 38} cy="10" rx="12" ry="20" fill="#a16207" stroke="#ffc46e" strokeWidth="2" transform={`rotate(${s * -28} ${s * 38} 10)`} />)}
-      {[-26, 26].map(x => <g key={x}><circle cx={x} cy="-46" r="14" fill="#a16207" stroke="#ffc46e" strokeWidth="2" /><circle cx={x} cy="-45" r="7" fill="#e7c78f" /></g>)}
-      <circle cy="-26" r="33" fill="#b7791f" stroke="#ffc46e" strokeWidth="2" /><circle cy="-26" r="33" fill="url(#bbBall)" opacity="0.6" />
-      <ellipse cy="-15" rx="16" ry="13" fill="#f3dcae" /><circle cx="-12" cy="-32" r="4.5" fill="#1c1917" /><circle cx="12" cy="-32" r="4.5" fill="#1c1917" /><circle cx="-10.5" cy="-33.5" r="1.5" fill="#fff" /><circle cx="13.5" cy="-33.5" r="1.5" fill="#fff" />
-      <ellipse cy="-20" rx="6" ry="4.5" fill="#1c1917" /><path d="M 0 -16 V -11 M -7 -9 Q 0 -4 7 -9" fill="none" stroke="#1c1917" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M -16 4 L 0 9 L -16 15 Z M 16 4 L 0 9 L 16 15 Z" fill="#dc2626" /><circle cy="9" r="4.5" fill="#b91c1c" />
-    </g>,
+    car: inBox => pic('car', '🚗', 0, inBox ? 8 : 44, 128, true),
+    bear: () => pic('teddy-bear', '🧸', 0, 50, 104),
   };
   const toyEl = i => {
     const held = drag && drag.i === i, a = at[i], p = held ? drag : a.in ? spot(i) : a, hopping = hop && hop.i === i && !held;
     return <g key={i} id={'toy-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .35s cubic-bezier(.4,1.5,.6,1)' }}>
       <circle r="58" fill="transparent" />
       {!held && !a.in && <ellipse cy="46" rx="46" ry="9" fill="#000" opacity="0.28" />}
-      <g key={hopping ? hop.n : 'still'} className={hopping ? 'bbHop' : ''} style={{ '--go': `${left ? -70 : 70}px` }}><g transform={held ? 'scale(1.08)' : ''}>{(KIND[toys[i].kind] || KIND.ball)()}</g></g>
+      <g key={hopping ? hop.n : 'still'} className={hopping ? 'bbHop' : ''} style={{ '--go': `${left ? -70 : 70}px` }}><g transform={held ? 'scale(1.08)' : ''}>{(KIND[toys[i].kind] || KIND.ball)(a.in && !held)}</g></g>
     </g>;
   };
   const order = toys.map((_, i) => i).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0));
@@ -77,33 +65,31 @@ function Display({ params, lumina }) {
         <defs>
           <radialGradient id="bbBall" cx="0.35" cy="0.28" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.45" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.42" /></radialGradient>
           <linearGradient id="bbShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.4" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.35" /></linearGradient>
-          <linearGradient id="bbGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0f9ff" /><stop offset="1" stopColor="#38bdf8" /></linearGradient>
           <style>{`.bbHop{animation:bbHop .9s ease-in-out}@keyframes bbHop{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--go)*.5),-44px)}50%{transform:translate(var(--go),0)}75%{transform:translate(calc(var(--go)*.5),-30px)}100%{transform:translate(0,0)}}.bbThump{animation:bbThump .4s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes bbThump{35%{transform:scale(1.05,.93)}70%{transform:scale(.98,1.04)}}`}</style>
         </defs>
         <Art.Scene w={W} h={H} place="room" ground={FLOOR} window={324}>
         <g style={{ pointerEvents: 'none' }}>
-          <g transform={`translate(${left ? 470 : 40} 96)`}><rect x="4" y="10" width="160" height="12" rx="2" fill="#000" opacity="0.16" /><path d="M 0 0 l 8 -6 h 152 l -8 6 Z" fill="#d9a066" /><rect width="152" height="12" rx="2" fill="#b5763a" />
+          <g transform={`translate(${left ? 470 : 40} 96)`}><rect x="4" y="10" width="160" height="12" rx="2" fill="#000" opacity="0.16" /><path d="M 0 0 l 8 -6 h 152 l -8 6 Z" fill={Art.fill.woodLight} /><rect width="152" height="12" rx="2" fill={Art.fill.wood} stroke="#f0b574" strokeWidth="1" />
             {[[14, 40, '#ef4444'], [30, 48, '#3b82f6'], [46, 36, '#f59e0b'], [60, 44, '#10b981']].map(([x, h, c]) => <g key={x}><rect x={x} y={-h} width="13" height={h} rx="2" fill={c} /><rect x={x} y={-h} width="13" height={h} rx="2" fill="url(#bbShade)" /><rect x={x + 2} y={-h + 7} width="9" height="3" fill="#fff" opacity="0.7" /></g>)}
-            <path d="M 104 0 V -20 H 132 V 0 Z" fill="#ea580c" /><path d="M 100 -20 H 136 V -26 H 100 Z" fill="#c2410c" />{[-30, 0, 30].map(r => <path key={r} d="M 118 -26 q -8 -18 0 -34 q 8 16 0 34" fill="#16a34a" transform={`rotate(${r} 118 -26)`} />)}</g>
-          <ellipse cx="330" cy="352" rx="304" ry="62" fill="#000" opacity="0.15" /><ellipse cx="330" cy="348" rx="300" ry="60" fill="#0c2a28" stroke="#0d9488" strokeWidth="2.5" /><ellipse cx="330" cy="348" rx="268" ry="50" fill="none" stroke="#99f6e4" strokeWidth="7" /><ellipse cx="330" cy="348" rx="226" ry="39" fill="#103632" stroke="#14b8a6" strokeWidth="2.5" />
-          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={330 + Math.cos(i * 0.524) * 190} cy={348 + Math.sin(i * 0.524) * 30} r="5" fill="#ccfbf1" opacity="0.8" />)}
+            {pic('potted-plant', '🪴', 120, 1, 50)}</g>
+          <Art.Rug x={330} y={348} rx={296} ry={58} color="#2dd4bf" />
         </g>
         {/* the toy box: lid and back, then the toys inside, then the front */}
         <g style={{ pointerEvents: 'none' }}>
           <ellipse cx={BX + BW / 2} cy={BB + 4} rx={BW * 0.56} ry="14" fill="#000" opacity="0.35" />
-          <path d={`M ${BX + 10} ${BT - 26} L ${BX + 2} ${BT - 104} Q ${BX + 2} ${BT - 112} ${BX + 12} ${BT - 112} H ${BX + BW - 12} Q ${BX + BW - 2} ${BT - 112} ${BX + BW - 2} ${BT - 104} L ${BX + BW - 10} ${BT - 26} Z`} fill="#b45309" stroke="#ffad6e" strokeWidth="2.5" />
+          <path d={`M ${BX + 10} ${BT - 26} L ${BX + 2} ${BT - 104} Q ${BX + 2} ${BT - 112} ${BX + 12} ${BT - 112} H ${BX + BW - 12} Q ${BX + BW - 2} ${BT - 112} ${BX + BW - 2} ${BT - 104} L ${BX + BW - 10} ${BT - 26} Z`} fill={Art.fill.wood} stroke="#f0b574" strokeWidth="2.5" />
           <path d={`M ${BX + 10} ${BT - 26} L ${BX + 2} ${BT - 104} Q ${BX + 2} ${BT - 112} ${BX + 12} ${BT - 112} H ${BX + BW - 12} Q ${BX + BW - 2} ${BT - 112} ${BX + BW - 2} ${BT - 104} L ${BX + BW - 10} ${BT - 26} Z`} fill={Art.fill.shade} />
-          <path d={`M ${BX + 24} ${BT - 34} L ${BX + 18} ${BT - 98} H ${BX + BW - 18} L ${BX + BW - 24} ${BT - 34} Z`} fill="#92400e" />
+          <path d={`M ${BX + 24} ${BT - 34} L ${BX + 18} ${BT - 98} H ${BX + BW - 18} L ${BX + BW - 24} ${BT - 34} Z`} fill="#4a2409" />{[1, 2].map(k => <path key={k} d={`M ${BX + 24} ${BT - 98 + k * 21} H ${BX + BW - 24}`} stroke="#8a4d1a" strokeWidth="2" />)}
           <path d={`M ${BX} ${BT} L ${BX + 10} ${BT - 28} H ${BX + BW - 10} L ${BX + BW} ${BT} Z`} fill="#3b1d06" />
           <path d={`M ${BX + 10} ${BT - 28} H ${BX + BW - 10}`} stroke="#d97706" strokeWidth="4" />
         </g>
         {order.filter(i => at[i].in && !(drag && drag.i === i)).map(toyEl)}
         <g id="box" key={'t' + thump} className={thump ? 'bbThump' : ''} style={{ pointerEvents: 'none' }}>
-          <rect x={BX} y={BT} width={BW} height={BB - BT} rx="8" fill="#d97706" stroke="#ffbc6e" strokeWidth="2.5" /><rect x={BX} y={BT} width={BW} height={BB - BT} rx="8" fill="url(#bbShade)" />
-          {[1, 2, 3].map(k => <path key={k} d={`M ${BX + 4} ${BT + k * 38} H ${BX + BW - 4}`} stroke="#92400e" strokeWidth="2" opacity="0.6" />)}
-          {[0, 1].map(k => <g key={k}><rect x={BX + (k ? BW - 26 : 0)} y={BT} width="26" height={BB - BT} rx="5" fill="#b45309" stroke="#ffad6e" strokeOpacity="0.5" /><circle cx={BX + (k ? BW - 13 : 13)} cy={BT + 18} r="4" fill="#fcd34d" /><circle cx={BX + (k ? BW - 13 : 13)} cy={BB - 18} r="4" fill="#fcd34d" /></g>)}
-          <path transform={`translate(${BX + BW / 2} ${(BT + BB) / 2 + 4}) scale(1.9)`} d="M 0 -24 L 7 -8 L 24 -7 L 11 4 L 15 21 L 0 12 L -15 21 L -11 4 L -24 -7 L -7 -8 Z" fill="#fde047" stroke="#ffe86e" strokeWidth="1.5" strokeLinejoin="round" />
-          <rect x={BX - 5} y={BT - 6} width={BW + 10} height="13" rx="5" fill="#f59e0b" stroke="#ffc96e" strokeWidth="2" /><rect x={BX} y={BT - 4} width={BW} height="3" rx="1.5" fill="#fef3c7" opacity="0.8" />
+          <rect x={BX} y={BT} width={BW} height={BB - BT} rx="6" fill={Art.fill.woodLight} stroke="#ffd9a8" strokeWidth="2" /><rect x={BX} y={BT} width={BW} height={BB - BT} rx="6" fill="#c9701a" opacity="0.38" /><rect x={BX} y={BT} width={BW} height={BB - BT} rx="8" fill="url(#bbShade)" />
+          {[1, 2, 3].map(k => <path key={k} d={`M ${BX + 4} ${BT + k * 38} H ${BX + BW - 4}`} stroke="#5b2c0a" strokeWidth="2.5" />)}{[1, 2, 3].map(k => <path key={k} d={`M ${BX + 4} ${BT + k * 38 + 2} H ${BX + BW - 4}`} stroke="#ffe0b0" strokeWidth="1.2" opacity="0.5" />)}{[[54, 18, 70], [120, 58, 60], [44, 96, 90], [150, 130, 50]].map(([x, y, w]) => <path key={x} d={`M ${BX + x} ${BT + y} q ${w / 2} -5 ${w} 0`} stroke="#7a3f12" strokeWidth="1.4" fill="none" opacity="0.55" />)}
+          {[0, 1].map(k => <g key={k}><rect x={BX + (k ? BW - 26 : 0)} y={BT} width="26" height={BB - BT} rx="4" fill={Art.fill.wood} stroke="#f0b574" strokeWidth="1.4" /><circle cx={BX + (k ? BW - 13 : 13)} cy={BT + 18} r="4" fill={Art.fill.gold} stroke="#fff3c4" strokeWidth="0.8" /><circle cx={BX + (k ? BW - 13 : 13)} cy={BB - 18} r="4" fill={Art.fill.gold} stroke="#fff3c4" strokeWidth="0.8" /></g>)}
+          <path transform={`translate(${BX + BW / 2} ${(BT + BB) / 2 + 4}) scale(1.9)`} d="M 0 -24 L 7 -8 L 24 -7 L 11 4 L 15 21 L 0 12 L -15 21 L -11 4 L -24 -7 L -7 -8 Z" fill={Art.fill.gold} stroke="#fff3c4" strokeWidth="1.2" strokeLinejoin="round" />
+          <rect x={BX - 5} y={BT - 6} width={BW + 10} height="13" rx="4" fill={Art.fill.woodLight} stroke="#ffd9a8" strokeWidth="1.6" /><rect x={BX} y={BT - 4} width={BW} height="3" rx="1.5" fill="#fef3c7" opacity="0.8" />
         </g>
         {order.filter(i => !at[i].in || (drag && drag.i === i)).map(toyEl)}
         {land && <Art.Burst x={land.x} y={land.y} kind="dust" play={land.n} size={1.3} />}

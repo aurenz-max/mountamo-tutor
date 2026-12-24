@@ -49,9 +49,12 @@ function Display({ params, lumina }) {
   };
 
   const bead = (x, y, colour, r) => <g>
-    <circle cx={x} cy={y} r={r} fill={HEX[colour]} stroke="#0f172a" strokeWidth="3" />
-    <circle cx={x - r * 0.32} cy={y - r * 0.34} r={r * 0.22} fill="#ffffff" opacity="0.55" style={{ pointerEvents: 'none' }} />
+    <ellipse cx={x + 4} cy={y + r * 0.5} rx={r} ry={r * 0.72} fill="#000" opacity="0.38" style={{ pointerEvents: 'none' }} />
+    <circle cx={x} cy={y} r={r} fill={HEX[colour]} /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} style={{ pointerEvents: 'none' }} /><circle cx={x} cy={y} r={r - 1.2} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
+    {[-1, 1].map(k => <ellipse key={k} cx={x + k * (r - 3)} cy={y} rx="2.6" ry="6" fill="#1a1208" fillOpacity="0.75" style={{ pointerEvents: 'none' }} />)}
   </g>;
+  // A twisted cotton cord with a knot at each end, lying on the table.
+  const cord = y => <g strokeLinecap="round" style={{ pointerEvents: 'none' }}><path d={`M ${kx(0) - 48} ${y + 5} H ${kx(length - 1) + 54}`} stroke="#000" strokeOpacity="0.4" strokeWidth="6" /><path d={`M ${kx(0) - 50} ${y} H ${kx(length - 1) + 50}`} stroke="#e3cfa4" strokeWidth="6" /><path d={`M ${kx(0) - 50} ${y} H ${kx(length - 1) + 50}`} stroke="#8f7443" strokeWidth="6" strokeDasharray="2 7" strokeLinecap="butt" />{[kx(0) - 50, kx(length - 1) + 50].map(x => <circle key={x} cx={x} cy={y} r="6.5" fill="#e3cfa4" stroke="#8f7443" strokeWidth="1.5" />)}</g>;
   const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;
 
   const knot = i => {
@@ -59,8 +62,8 @@ function Display({ params, lumina }) {
     if (!gaps.includes(i)) return <g key={i} id={'given-' + i}>{bead(x, SY, want[i], R)}</g>;
     const held = drag && drag.from === i;
     return <g key={i}>
-      <circle id={'knot-' + i} cx={x} cy={SY} r={R} fill="#0f172a" stroke="#e2e8f0" strokeWidth="2.5" strokeDasharray="7 6" />
-      <circle cx={x} cy={SY} r="5" fill="#94a3b8" style={{ pointerEvents: 'none' }} />
+      <circle id={'knot-' + i} cx={x} cy={SY} r={R} fill="#1c1208" fillOpacity="0.8" stroke="#f5e6c8" strokeWidth="2.5" strokeDasharray="7 6" />
+      <circle cx={x} cy={SY} r="6" fill="#e3cfa4" style={{ pointerEvents: 'none' }} />
       {put[i] && grabbable('bead-' + i, { colour: put[i], from: i }, held ? bead(drag.x, drag.y, put[i], R) : bead(x, SY, put[i], R))}
     </g>;
   };
@@ -69,14 +72,15 @@ function Display({ params, lumina }) {
     <Panel title="Bead String" caption="Drag a bead from the bowl onto an empty knot. Drag a bead back to the bowl to take it off.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <Art.Scene w={W} h={H} place="table" life={false} decor={false} />
         {copy && <g id="model-string">
-          <line x1={kx(0) - 50} y1={MY} x2={kx(length - 1) + 50} y2={MY} stroke="#94a3b8" strokeWidth="4" strokeLinecap="round" />
+          {cord(MY)}
           {want.map((c, i) => <g key={i}>{bead(kx(i), MY, c, R)}</g>)}
         </g>}
-        <line x1={kx(0) - 50} y1={SY} x2={kx(length - 1) + 50} y2={SY} stroke="#94a3b8" strokeWidth="4" strokeLinecap="round" />
+        {cord(SY)}
         {want.map((_, i) => knot(i))}
-        <path id="bowl" d={`M ${W / 2 - 210} ${BY - 40} H ${W / 2 + 210} Q ${W / 2 + 190} ${BY + 54} ${W / 2 + 110} ${BY + 54} H ${W / 2 - 110} Q ${W / 2 - 190} ${BY + 54} ${W / 2 - 210} ${BY - 40} Z`} fill="#1e293b" stroke="#475569" strokeWidth="2.5" />
+        {/* a wooden bowl seen from above */}
+        <g id="bowl"><ellipse cx={W / 2 + 6} cy={BY + 8} rx="214" ry="56" fill="#000" opacity="0.45" /><ellipse cx={W / 2} cy={BY} rx="212" ry="55" fill={Art.fill.woodLight} /><ellipse cx={W / 2} cy={BY} rx="211" ry="54" fill="none" stroke="#ffe2b8" strokeOpacity="0.7" strokeWidth="2" /><ellipse cx={W / 2} cy={BY + 1} rx="194" ry="44" fill="#3a2211" /><ellipse cx={W / 2} cy={BY + 1} rx="194" ry="44" fill={Art.fill.shade} opacity="0.6" /></g>
         {bowl.map((c, k) => grabbable('bowl-' + c, { colour: c }, bead(bx(k), BY, c, R)))}
         {drag && drag.from === undefined && <g style={{ pointerEvents: 'none' }}>{bead(drag.x, drag.y, drag.colour, R)}</g>}
       </svg>

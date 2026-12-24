@@ -192,8 +192,8 @@ function Display({ params, lumina }) {
       // Every pile is drawn the same way: from the table sand and clay differ only in shade.
       return (
         <g>
-          <ellipse cx="0" cy="22" rx="50" ry="7" fill="rgba(0,0,0,0.28)" />
-          <path d="M -48 22 Q -42 -18 0 -24 Q 42 -18 48 22 Z" fill={base} stroke={mix(base, -0.45)} strokeWidth="2" />
+          <Art.Shadow x={0} y={22} w={100} />
+          <path d="M -48 22 Q -42 -18 0 -24 Q 42 -18 48 22 Q 0 29 -48 22 Z" fill={base} /><path d="M -48 22 Q -42 -18 0 -24 Q 42 -18 48 22 Q 0 29 -48 22 Z" fill={Art.fill.sheen} opacity="0.7" stroke={mix(base, 0.45)} strokeWidth="1.6" />
           {[[-22, 6], [-6, -10], [12, 2], [26, 12], [-30, 16], [4, 14]].map(([x, y], i) => (
             <circle key={i} cx={x} cy={y} r="1.6" fill={mix(base, -0.3)} />
           ))}
@@ -201,8 +201,9 @@ function Display({ params, lumina }) {
       );
     }
     const { rx, ry } = ext(s);
-    const shadow = <ellipse cx="0" cy={ry * 0.9} rx={rx * 0.92} ry={ry * 0.22} fill="rgba(0,0,0,0.3)" />;
+    const shadow = <Art.Shadow x={2} y={ry * 0.92} w={rx * 1.9} h={ry * 0.24} />, rim = mix(base, s.color === 'dark' ? 0.5 : 0.75);
     if (s.texture === 'rough') {
+      const edge = roughPath(rx, ry, rng(hash(s.id + s.kind + s.texture)));
       const bumps = Array.from({ length: 10 }, (_, i) => {
         const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 0.55;
         return <circle key={i} cx={Math.cos(a) * rx * d} cy={Math.sin(a) * ry * d} r={Math.max(2.4, rx * 0.1)}
@@ -211,7 +212,7 @@ function Display({ params, lumina }) {
       return (
         <g>
           {shadow}
-          <path d={roughPath(rx, ry, r)} fill={base} stroke="#1c1917" strokeWidth="2" strokeLinejoin="round" />
+          <path d={edge} fill={base} /><path d={edge} transform={`translate(${-rx * 0.08} ${-ry * 0.12}) scale(.72 .66)`} fill="#fff" opacity="0.12" /><path d={edge} fill={Art.fill.shade} stroke={rim} strokeWidth="1.6" strokeLinejoin="round" />
           {bumps}
           <path d={`M ${-rx * 0.4} ${-ry * 0.1} l ${rx * 0.18} ${ry * 0.2} l ${rx * 0.14} ${-ry * 0.08}`} fill="none" stroke="rgba(0,0,0,0.45)" strokeWidth="1.6" />
         </g>
@@ -222,9 +223,10 @@ function Display({ params, lumina }) {
       <g>
         {shadow}
         <g transform={`rotate(${rot.toFixed(1)})`}>
-          <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={base} stroke="#1c1917" strokeWidth="2" />
-          <ellipse cx={rx * 0.15} cy={ry * 0.3} rx={rx * 0.7} ry={ry * 0.45} fill="rgba(0,0,0,0.12)" />
-          <ellipse cx={-rx * 0.32} cy={-ry * 0.38} rx={rx * 0.32} ry={ry * 0.16} fill="rgba(255,255,255,0.4)" />
+          <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={base} />
+          <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={Art.fill.shade} opacity="0.8" />
+          <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={Art.fill.sheen} opacity={s.color === 'dark' ? 0.6 : 0.85} stroke={rim} strokeWidth="1.6" />
+          <ellipse cx={-rx * 0.36} cy={-ry * 0.44} rx={rx * 0.24} ry={ry * 0.13} fill="#fff" opacity="0.5" transform={`rotate(-18 ${-rx * 0.36} ${-ry * 0.44})`} />
         </g>
       </g>
     );
@@ -357,12 +359,12 @@ function Display({ params, lumina }) {
   const lensEl = () => (
     <g transform={`translate(${lens.x} ${lens.y})`} style={{ cursor: lensHeld ? 'grabbing' : 'grab', touchAction: 'none' }}
       onPointerDown={lensDown} onPointerUp={lensUp} onPointerCancel={() => setLensHeld(null)}>
-      <rect x="-9" y={LENS_R - 2} width="18" height="56" rx="7" fill="#b45309" stroke="#451a03" strokeWidth="2" />
+      <rect x="-9" y={LENS_R - 2} width="18" height="56" rx="7" fill="#a3541a" /><rect x="-9" y={LENS_R - 2} width="18" height="56" rx="7" fill={Art.fill.cylinder} stroke="#ffc08a" strokeWidth="1.6" /><rect x="-10" y={LENS_R} width="20" height="9" rx="3" fill={Art.fill.metal} />
       <g clipPath="url(#lens-clip)">
         {lensHit ? closeView(lensHit) : <circle r={LENS_R} fill="rgba(186,230,253,0.14)" />}
       </g>
       <circle id="magnifier" r={LENS_R} fill="transparent" />
-      <circle r={LENS_R} fill="none" stroke="#e2e8f0" strokeWidth="7" />
+      <circle r={LENS_R} fill="none" stroke="#94a3b8" strokeWidth="8" /><circle r={LENS_R + 1.5} fill="none" stroke="#f1f5f9" strokeWidth="2.4" /><path d="M -34 -20 A 39 39 0 0 1 -12 -37" fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="4" strokeLinecap="round" />
       <circle r={LENS_R + 3.5} fill="none" stroke="#334155" strokeWidth="1.5" />
     </g>
   );
@@ -376,19 +378,21 @@ function Display({ params, lumina }) {
         <defs>
           <clipPath id="lens-clip"><circle cx="0" cy="0" r={LENS_R} /></clipPath>
         </defs>
-        {/* the table */}
-        <rect x="0" y={TABLE_Y} width={W} height={TABLE_H} rx="14" fill="#3a4a63" stroke="#cbd5e1" strokeWidth="1.5" />
+        <Art.Defs />
+        {/* the wooden table with a cloth on it */}
+        <rect x="0" y={TABLE_Y} width={W} height={TABLE_H} rx="14" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.8" />{[70, 128, 186].map((y, i) => <g key={y}><path d={`M 2 ${y} H ${W - 2}`} stroke="#3b1d0a" strokeOpacity="0.6" strokeWidth="1.8" /><path d={`M ${30 + i * 60} ${y - 26} q 90 -8 190 2 M ${400 - i * 40} ${y - 18} q 120 8 230 -2`} fill="none" stroke="#e0a26a" strokeOpacity="0.22" strokeWidth="1.6" /></g>)}
+        <rect x="14" y={TABLE_Y + 14} width={W - 28} height={TABLE_H - 28} rx="12" fill="#415473" stroke="#a9c1e6" strokeOpacity="0.6" strokeWidth="1.4" /><rect x="14" y={TABLE_Y + 14} width={W - 28} height={TABLE_H - 28} rx="12" fill={Art.fill.shade} opacity="0.5" />
         {hasLens && <circle id="lens-park" cx={PARK.x} cy={PARK.y} r={LENS_R + 4} fill="none" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 5" opacity="0.7" />}
         {/* the trays */}
         {trayVals.map((v, t) => {
           const r = tray(t);
           return (
             <g key={`tray-${t}`}>
-              <rect id={`tray-${t + 1}`} x={r.x} y={r.y} width={r.w} height={r.h} rx="16" fill="#46566e" stroke="#cbd5e1" strokeWidth="3" />
+              <rect id={`tray-${t + 1}`} x={r.x} y={r.y} width={r.w} height={r.h} rx="16" fill={Art.fill.woodLight} stroke="#e0a26a" strokeWidth="1.8" /><g style={{ pointerEvents: 'none' }}><rect x={r.x + 11} y={r.y + 11} width={r.w - 22} height={r.h - 22} rx="9" fill="#3d4f6c" /><rect x={r.x + 11} y={r.y + 11} width={r.w - 22} height="16" rx="8" fill="#000" opacity="0.28" /><rect x={r.x + 11} y={r.y + 11} width={r.w - 22} height={r.h - 22} rx="9" fill="none" stroke="#1d1209" strokeOpacity="0.7" strokeWidth="2" /></g>
               {showIcons && (
                 <g>
-                  <rect x={r.x + r.w / 2 - 62} y={r.y + 12} width="124" height="66" rx="12" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
-                  {trayIcon(v, r.x + r.w / 2, r.y + 45)}
+                  <rect x={r.x + r.w / 2 - 62} y={r.y + 16} width="124" height="66" rx="12" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
+                  {trayIcon(v, r.x + r.w / 2, r.y + 49)}
                 </g>
               )}
             </g>

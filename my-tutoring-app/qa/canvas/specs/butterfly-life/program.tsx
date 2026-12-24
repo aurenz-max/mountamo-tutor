@@ -77,30 +77,21 @@ function Display({ params, lumina }) {
           <circle r="13" fill={['#fef9c3', '#111827', '#fef9c3', '#111827', '#fef9c3', '#111827', '#fef9c3'][k]} />
           <rect x="-13" y="-4" width="26" height="4" fill={k % 2 ? '#fde047' : '#111827'} />
           <rect x="-2" y="-13" width="4" height="26" fill={k % 2 ? '#fef9c3' : '#facc15'} opacity="0.9" />
-          <path d="M -4 12 v 8 M 4 12 v 8" stroke="#111827" strokeWidth="3" strokeLinecap="round" />
+          <circle r="13" fill={Art.fill.sheen} /><circle r="13" fill={Art.fill.shade} stroke="#fde68a" strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M -4 12 v 8 M 4 12 v 8" stroke="#4b5563" strokeWidth="3" strokeLinecap="round" />
         </g>)}
-        <circle cx="52" cy="-4" r="15" fill="#111827" /><circle cx="58" cy="-8" r="3.5" fill="#fff" />
-        <path d="M 50 -18 q -6 -14 -14 -16 M 56 -18 q 2 -16 10 -20" stroke="#111827" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <circle cx="52" cy="-4" r="15" fill="#1f2937" /><circle cx="52" cy="-4" r="15" fill={Art.fill.sheen} stroke="#fde68a" strokeOpacity="0.7" strokeWidth="1.4" /><circle cx="58" cy="-8" r="3.5" fill="#fff" />
+        <path d="M 50 -18 q -6 -14 -14 -16 M 56 -18 q 2 -16 10 -20" stroke="#8b93a7" strokeWidth="3" fill="none" strokeLinecap="round" />
         {hungry && <path d="M 64 2 q 6 4 0 8" stroke="#fef3c7" strokeWidth="3" fill="none" />}
       </g>
     </g>;
   };
   const butterfly = () => <g className="blFloat">
-    <g className="blWingL"><path d="M 0 0 C -30 -60 -84 -54 -70 -6 C -64 14 -30 14 0 0 Z" fill="url(#blWing)" stroke="#111827" strokeWidth="4" />
-      <path d="M 0 0 C -20 26 -56 44 -46 20 C -40 8 -20 4 0 0 Z" fill="url(#blWing)" stroke="#111827" strokeWidth="4" />
-      <path d="M -6 -4 L -54 -34 M -10 0 L -62 -4 M -6 6 L -40 24" stroke="#111827" strokeWidth="2.5" />
-      {[[-62, -30], [-70, -14], [-50, -44], [-44, 28]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="3.5" fill="#fff" />)}</g>
-    <g className="blWingR"><path d="M 0 0 C 30 -60 84 -54 70 -6 C 64 14 30 14 0 0 Z" fill="url(#blWing)" stroke="#111827" strokeWidth="4" />
-      <path d="M 0 0 C 20 26 56 44 46 20 C 40 8 20 4 0 0 Z" fill="url(#blWing)" stroke="#111827" strokeWidth="4" />
-      <path d="M 6 -4 L 54 -34 M 10 0 L 62 -4 M 6 6 L 40 24" stroke="#111827" strokeWidth="2.5" />
-      {[[62, -30], [70, -14], [50, -44], [44, 28]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="3.5" fill="#fff" />)}</g>
-    <ellipse cx="0" cy="4" rx="6" ry="24" fill="#111827" />
-    <circle cx="0" cy="-22" r="7" fill="#111827" />
-    <path d="M -2 -28 q -8 -16 -16 -18 M 2 -28 q 8 -16 16 -18" stroke="#111827" strokeWidth="2.5" fill="none" />
+    <Drawn x={0} y={0} textAnchor="middle" dominantBaseline="middle" fontSize="112">🦋</Drawn>
   </g>;
   const chrysalis = () => <g>
-    <path d="M 0 -30 V -12" stroke="#111827" strokeWidth="3" />
-    <path d="M 0 -14 C -22 -8 -24 30 -10 46 Q 0 56 10 46 C 24 30 22 -8 0 -14 Z" fill="url(#blJade)" stroke="#166534" strokeWidth="3" />
+    <path d="M 0 -30 V -12" stroke="#cbd5e1" strokeWidth="3" />
+    <path d="M 0 -14 C -22 -8 -24 30 -10 46 Q 0 56 10 46 C 24 30 22 -8 0 -14 Z" fill="url(#blJade)" stroke="#bbf7d0" strokeWidth="2" /><path d="M 0 -14 C -22 -8 -24 30 -10 46 Q 0 56 10 46 C 24 30 22 -8 0 -14 Z" fill={Art.fill.sheen} />
     <path d="M -15 6 Q 0 12 15 6" stroke="#111827" strokeWidth="3" fill="none" />
     {[[-12, 0], [-4, 2], [4, 2], [12, 0], [-8, 30], [8, 30]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="2.6" fill="#fbbf24" />)}
     <ellipse cx="-6" cy="16" rx="4" ry="12" fill="#fff" opacity="0.35" />
@@ -124,9 +115,8 @@ function Display({ params, lumina }) {
   const leaf = (x, y, rot, k) => {
     const bitten = life.eaten > k;
     return <g key={k} transform={`translate(${x} ${y}) rotate(${rot})`}>
-      <path d="M 0 0 C 20 -24 70 -22 92 0 C 70 22 20 24 0 0 Z" fill="url(#blLeaf)" stroke="#14532d" strokeWidth="2" />
-      <path d="M 4 0 H 86" stroke="#d9f99d" strokeWidth="2" opacity="0.7" />
-      {bitten && <g fill="#bae6fd"><circle cx="70" cy="-10" r="10" /><circle cx="84" cy="-2" r="9" /><circle cx="58" cy="-15" r="7" /></g>}
+      {[['url(#blLeaf)', '#86efac'], [Art.fill.shade, 'none']].map(([f, s]) => <path key={f} d={bitten ? 'M 0 0 C 14 -17 36 -19 49 -18 Q 51 -5 63 -9 Q 66 5 77 0 Q 82 7 88 4 C 68 22 20 24 0 0 Z' : 'M 0 0 C 20 -24 70 -22 92 0 C 70 22 20 24 0 0 Z'} fill={f} stroke={s} strokeWidth="1.6" strokeLinejoin="round" />)}
+      <path d={bitten ? 'M 4 1 H 60' : 'M 4 0 H 86'} stroke="#d9f99d" strokeWidth="2" opacity="0.7" />
     </g>;
   };
   const LEAVES = [[196, 380, -24], [196, 380, 204], [196, 320, -18], [196, 320, 198], [196, 262, -14], [196, 262, 194], [196, 204, -10], [196, 204, 190]];
@@ -151,38 +141,31 @@ function Display({ params, lumina }) {
 .blNight{animation:blNight 1s ease-in-out forwards;opacity:0}@keyframes blNight{0%{opacity:0}45%{opacity:.75}100%{opacity:0}}
 .blRays{transform-origin:76px 70px;animation:blSpin 20s linear infinite}@keyframes blSpin{to{transform:rotate(360deg)}}
 .blSway{transform-origin:196px 430px;animation:blSway 5s ease-in-out infinite alternate}@keyframes blSway{to{transform:rotate(1.5deg)}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="url(#blSky)" />
+        <Art.Scene w={W} h={H} place="meadow" ground={404} sun={false} clouds={1} decor={false} life={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <g fill="#fff" opacity="0.9"><circle cx="300" cy="64" r="18" /><circle cx="324" cy="54" r="24" /><circle cx="350" cy="66" r="16" /></g>
-          <path d="M 0 360 Q 200 310 420 350 T 680 330 V 420 H 0 Z" fill="#153423" opacity="0.7" />
           {/* the tree whose twig reaches in from the right */}
-          <path d="M 640 460 C 650 330 640 200 660 0 H 690 V 460 Z" fill="url(#blBark)" />
-          <path d="M 664 120 C 620 126 560 130 500 120" stroke="#6b4423" strokeWidth="12" fill="none" strokeLinecap="round" />
+          <path d="M 640 460 C 650 330 640 200 660 0 H 690 V 460 Z" fill="url(#blBark)" stroke="#a5754a" strokeWidth="1.6" />{[60, 150, 230, 310, 380].map((y, i) => <path key={y} d={`M ${655 + (i % 2) * 8} ${y} q 6 24 -2 46`} stroke="#8a5c36" strokeWidth="2" fill="none" />)}
+          <path d="M 664 120 C 620 126 560 130 500 120" stroke="#b98254" strokeWidth="14" fill="none" strokeLinecap="round" /><path d="M 664 120 C 620 126 560 130 500 120" stroke="#6b4423" strokeWidth="11" fill="none" strokeLinecap="round" /><path d="M 660 117 C 620 122 560 126 504 117" stroke="#94623a" strokeWidth="3" fill="none" strokeLinecap="round" />
           <path d="M 560 128 q -10 -24 -30 -30" stroke="#6b4423" strokeWidth="6" fill="none" strokeLinecap="round" />
-          <path d={`M 0 410 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
-          {Array.from({ length: 34 }, (_, k) => <path key={k} d={`M ${8 + k * 20} ${452 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
+          <Art.Shadow x={196} y={430} w={90} /><Art.Grass x={150} y={438} w={92} seed={4} />
           {/* the milkweed */}
           <g className="blSway">
-            <path d="M 196 432 V 150" stroke="#4d7c0f" strokeWidth="9" strokeLinecap="round" />
+            <rect x="191" y="148" width="10" height="284" rx="5" fill="#5d9412" /><rect x="191" y="148" width="10" height="284" rx="5" fill={Art.fill.cylinder} stroke="#bef264" strokeOpacity="0.7" strokeWidth="1.2" />
             {LEAVES.map(([x, y, r], k) => leaf(x, y, r, k))}
-            <g transform="translate(196 144)">{Array.from({ length: 11 }, (_, k) => <g key={k} transform={`rotate(${-75 + k * 15})`}><path d="M 0 0 V -26" stroke="#4d7c0f" strokeWidth="2" /><circle cy="-30" r="7" fill={k % 2 ? '#f9a8d4' : '#f472b6'} stroke="#9d174d" strokeWidth="1.5" /></g>)}</g>
+            <g transform="translate(196 144)">{Array.from({ length: 11 }, (_, k) => <g key={k} transform={`rotate(${-75 + k * 15})`}><path d="M 0 0 V -26" stroke="#4d7c0f" strokeWidth="2" /><circle cy="-30" r="7" fill={k % 2 ? '#f9a8d4' : '#f472b6'} stroke="#fbcfe8" strokeWidth="1.2" /><circle cy="-30" r="7" fill={Art.fill.sheen} /></g>)}</g>
           </g>
           {eggCluster}
           {/* the rose bush */}
           <g transform="translate(392 330)">
-            {[[-60, 40, 46], [0, 20, 58], [60, 40, 46], [-30, -20, 40], [34, -24, 42]].map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill={k % 2 ? '#16a34a' : '#15803d'} />)}
-            {[[-52, 10], [20, -30], [56, 22], [-12, 40], [-36, -40]].map(([x, y], k) => <g key={k} transform={`translate(${x} ${y})`}><circle r="14" fill="#e11d48" /><path d="M -7 -2 q 7 -10 14 0 q -7 9 -14 0" fill="#9f1239" /><circle r="5" fill="#be123c" /></g>)}
+            <Art.Bush x={-34} y={80} s={1.25} /><Art.Bush x={40} y={82} s={1.3} /><g transform="translate(2 0) scale(1.05 1.3)"><Art.Bush x={0} y={64} s={1.5} /></g>
+            {[[-52, 24], [20, -30], [56, 26], [-8, 42], [-30, -22]].map(([x, y], k) => <g key={k} transform={`translate(${x} ${y})`}>{[0, 72, 144, 216, 288].map(a => <circle key={a} cx={Math.cos(a * 0.01745) * 8} cy={Math.sin(a * 0.01745) * 8} r="8.5" fill="#d3163f" stroke="#fb7185" strokeWidth="1.2" />)}<circle r="9" fill="#e11d48" /><path d="M -6 -1 q 6 -8 12 0 M -4 3 q 5 4 8 -1" fill="none" stroke="#8f1033" strokeWidth="2" strokeLinecap="round" /><circle r="16" fill={Art.fill.sheen} /></g>)}
           </g>
         </g>
         {PLACES.map(z => <rect key={z} {...dnd.zone(z)} x={ZONES[z].x} y={ZONES[z].y} width={ZONES[z].w} height={ZONES[z].h} fill="transparent" />)}
         {/* the sun: tap it and a night goes by */}
         <g id="sun" onClick={day} style={{ cursor: 'pointer' }} aria-label="sun">
           <circle cx="76" cy="70" r="62" fill="url(#blSun)" />
-          <g className="blRays" style={{ pointerEvents: 'none' }}>{Array.from({ length: 12 }, (_, k) => <path key={k} d="M 76 22 L 69 6 L 83 6 Z" fill="#facc15" transform={`rotate(${k * 30} 76 70)`} />)}</g>
-          <circle cx="76" cy="70" r="36" fill="#fde047" stroke="#f59e0b" strokeWidth="3" />
-          <path d="M 62 74 q 14 12 28 0" stroke="#b45309" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-          <circle cx="64" cy="62" r="4" fill="#b45309" /><circle cx="88" cy="62" r="4" fill="#b45309" />
+          <Art.Sun x={76} y={70} r={36} />
         </g>
         {bug()}
         {nightKey > 0 && <g key={nightKey} className="blNight" style={{ pointerEvents: 'none' }}>
@@ -190,6 +173,7 @@ function Display({ params, lumina }) {
           <circle cx="560" cy="70" r="28" fill="#f8fafc" /><circle cx="572" cy="62" r="26" fill="#1e1b4b" />
           {[[200, 50], [320, 90], [430, 40], [480, 120], [120, 140]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="2.5" fill="#fff" />)}
         </g>}
+        </Art.Scene>
       </svg>
     </Panel>
   );
