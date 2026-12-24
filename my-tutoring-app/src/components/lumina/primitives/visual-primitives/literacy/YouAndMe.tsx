@@ -10,7 +10,10 @@
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardHeader,
-  LuminaCardTitle, LuminaChallengeCounter, LuminaPanel, LuminaPrompt } from '../../../ui';
+  LuminaCardTitle, LuminaChallengeCounter, LuminaPanel, LuminaPrompt,
+  LuminaDrawn,
+} from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { YouAndMeMetrics } from '../../../evaluation/types';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
@@ -158,6 +161,7 @@ function YouAndMeSession({ data, className, runtimePlanItemId }: YouAndMeProps) 
   const actor = item.participants[item.actor];
   const support = supportFor(item);
   const aids = aidsOnScreen(item, pulledLevers);
+  const sceneArt = drawnSet([...item.participants.map(p => p.emoji), item.objectEmoji]);
   const swapped = run.currentIndex > 0 && items[run.currentIndex - 1]?.sceneId === item.sceneId;
   return <LuminaCard className={className}>
     <LuminaCardHeader>
@@ -177,11 +181,11 @@ function YouAndMeSession({ data, className, runtimePlanItemId }: YouAndMeProps) 
       <div data-pip-object="scene" className="relative grid grid-cols-2 gap-4 rounded-3xl bg-gradient-to-br from-rose-950/20 to-teal-950/25 p-4 sm:p-8">
         {item.participants.map((person, index) => <div key={person.name}
           className={`relative flex min-h-52 flex-col items-center justify-center gap-3 rounded-3xl border-2 p-4 transition-all duration-500 ${aids.speaker && index === item.speaker ?'border-pink-300 bg-pink-300/10 shadow-lg shadow-pink-300/10' : 'border-slate-600/40 bg-slate-800/20'}`}>
-          <span className="text-6xl sm:text-7xl" role="img" aria-label={person.name}>{person.emoji}</span>
+          <span className="text-6xl sm:text-7xl" role="img" aria-label={person.name}><LuminaDrawn set={sceneArt} emoji={person.emoji} grow={1.25} /></span>
           <span className="text-lg font-semibold text-slate-100">{person.name}</span>
           <span className="text-sm text-slate-300">{index === item.speaker ? 'Speaking now' : 'Listening partner'}</span>
           {aids.actor && index === item.actor && <span data-lever="actor-marker" className="flex items-center gap-2 text-sm text-slate-200">
-            <span className="text-3xl" role="img" aria-label={item.object}>{item.objectEmoji}</span> Did the action
+            <span className="text-3xl" role="img" aria-label={item.object}><LuminaDrawn set={sceneArt} emoji={item.objectEmoji} grow={1.25} /></span> Did the action
           </span>}
         </div>)}
         <div className="col-span-2 text-center text-lg text-slate-100">{sceneStatement(item)}</div>
