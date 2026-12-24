@@ -11,7 +11,7 @@ Checked pictures of real things, kept and reused by every activity. Decided with
 | Folder | What | Written by |
 |---|---|---|
 | `backend/assets/pictures` | photographs that ship with the app | `scripts/make_pictures.py`, or copied from the folder below |
-| `backend/assets/pictures-drawn` | SVGs drawn by us | by hand |
+| `backend/assets/pictures-drawn` | SVGs drawn by us, and people as WebP | by hand |
 | `~/.lumina/pictures`, or `LUMINA_PICTURES_DIR` | photographs made on demand | `app/services/picture_maker.py` |
 
 Each has an `index.json`. The last is outside the checkout, so the dev server and the Windows app on one computer share it and no branch change loses it. Its `state.json` holds how often each picture was shown, the words that could not be made, and what was spent each day. Nothing in it says who asked.
@@ -88,7 +88,7 @@ Set `LUMINA_PICTURES_BUCKET` in the backend settings to a Google Cloud Storage b
 
 ## Drawings
 
-`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. Animals are built from bones and muscles instead of solid pieces, and a moving one is redrawn at every moment. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
+`assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. People, faces and gestures are the exception: they are WebP pictures from the image model (`my-tutoring-app/qa/drawings/people`). Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. Animals are built from bones and muscles instead of solid pieces, and a moving one is redrawn at every moment. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
 
 ## Cost
 
