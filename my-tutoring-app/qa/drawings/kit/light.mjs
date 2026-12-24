@@ -27,7 +27,7 @@ export function stand(points) {
   middle = (lo + hi) / 2; fall = 0.5 / (hi - lo || 1);
 }
 
-/** Colour of one spot (`skin` gives a natural thing its own colour at each place), in linear light. `lit` is 0 in a cast shadow. `open` is how much sky the spot can see. */
+/** Colour of one spot (`skin` gives a natural thing its own colour at each place), in linear light. `lit` is 0 in a cast shadow. `open` is how much sky the spot can see. The answer's `edge` is 0 where the surface faces the child and 1 where it turns away (night.mjs gathers light there). */
 export function shade(mat, p, n, eye, { lit = 1, open = 1 } = {}) {
   const clean = mat.skin ? mat.skin(p) : mat.rgb ??= linear(mat.color), soil = (mat.dust ?? 0) * (1 - step(0, 1.7, p[1] + 0.25 * Math.sin(p[0] * 5 + p[2] * 3))) * (0.45 + 0.4 * n[1]);
   const base = soil > 0 ? clean.map((c, i) => c + (DUST[i] - c) * soil) : clean, { metal = 0, gloss = 0.4, glow = 0 } = mat;
@@ -38,10 +38,10 @@ export function shade(mat, p, n, eye, { lit = 1, open = 1 } = {}) {
   const h = unit(add(KEY, v)), rough = 1 - gloss, power = 4 + 900 * gloss ** 4;
   const shine = Math.max(0, dot(n, h)) ** power * (0.04 + gloss * gloss * 3.4) * nl * lamp;
   const edge = (1 - nv) ** 5, mirror = room(r), rim = Math.max(0, dot(n, RIM));
-  return base.map((c, i) => {
+  return Object.assign(base.map((c, i) => {
     const f0 = 0.04 * (1 - metal) + c * metal, f = f0 + (1 - f0) * edge * gloss;
     const flat = c * (1 - metal) * (KEY_COLOR[i] * nl * lamp + (SKY[i] * up + GROUND[i] * (1 - up)) * open);
     const env = mirror[i] * (1 - rough * 0.6) + SKY[i] * rough * 0.35 * up;
     return flat + env * f * (0.35 + 0.65 * gloss + metal * 0.4) * open + shine * (metal ? c * 1.4 : 0.55) + rim * open * RIM_COLOR[i] * (0.1 + 0.5 * gloss) * (metal ? 0.6 : 0.35 + c) + c * glow;
-  });
+  }), { edge: 1 - nv });
 }

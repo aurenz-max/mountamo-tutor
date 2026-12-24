@@ -10,6 +10,7 @@ import { KEY, hex, shade, stand } from './light.mjs';
 import { add, cross, dot, sub, unit } from './solids.mjs';
 import { skin } from './flesh.mjs';
 import { camera } from './svg.mjs';
+import { fillAt, halo, lineOf } from './night.mjs';
 
 const SS = 2; // the drawing is lit at twice its size, then halved, so its edges are true
 
@@ -77,10 +78,10 @@ export function light(body, cam, { cell, mats, paint, box, ground = true, fill: 
     // A spot lies on the skin, so the skin under it is lit too and needs no hole.
     for (const layer of Array.isArray(said) && Array.isArray(said[0]) ? said : [said]) {
       const [mat, gain = 1] = Array.isArray(layer) ? layer : [layer], M = mats[mat], m = at[mat];
-      let rgb = shade(M, p, nn, cam.eye, { lit, open: sky });
+      let rgb = shade(M, p, nn, cam.eye, { lit, open: sky }), { edge } = rgb;
       if (M.thin) { const back = Math.max(0, -facing) * 0.9 + 0.08; rgb = rgb.map((c, h) => c + M.rgb[h] * back * M.thin * [1.5, 1.35, 1.1][h]); } // light coming through a fin or feather
       if (gain !== 1) rgb = rgb.map(c => c * gain);
-      const h = hex(rgb), r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), bl = parseInt(h.slice(5, 7), 16), lum = (0.3 * r + 0.59 * g + 0.11 * bl) / 255;
+      const h = fillAt(hex(rgb), edge), r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), bl = parseInt(h.slice(5, 7), 16), lum = (0.3 * r + 0.59 * g + 0.11 * bl) / 255;
       (cover[m] ??= new Float32Array(small))[s] += 0.25; (tone[m] ??= new Float32Array(small))[s] += lum;
       const bin = Math.round(lum * 100); let c = sums[m].get(bin); if (!c) sums[m].set(bin, c = [0, 0, 0, 0]); c[0] += r; c[1] += g; c[2] += bl; c[3]++;
     }
@@ -198,19 +199,21 @@ export function trace(shots, { step = 0.035, tol = 0.3, least = 5, base = 0, box
       for (let i = 100; i >= 0; i--) count[i] += count[i + 1];
       const size = (l) => count[Math.min(101, Math.max(0, Math.ceil(l * 100)))], whole = size(0);
       const list = fills[m].filter(({ l }) => l <= top), kept = skip ? list.filter((f, i) => { const next = list[i + 1]; return !next || size(f.l) - size(next.l) > Math.max(30, whole * skip); }) : list;
-      for (const { l, c } of kept) { const low = first; const d = write(contour(low ? edge : (i => Math.min(edge(i), (T[i] - l) * 9)), s.w, s.h, tol, least, near), 0, 0, q); if (d) { out.push([c, d]); first = false; } }
+      for (const { l, c } of kept) { const low = first; const d = write(contour(low ? edge : (i => Math.min(edge(i), (T[i] - l) * 9)), s.w, s.h, tol, least, near), 0, 0, q); if (d) { out.push([c, d, low ? lineOf(list.map(f => f.c)) : '']); first = false; } }
     });
     return { shadow, paths: out };
   });
 }
 
 export function toSvg(frames, box, { seconds, q: Q = 2 } = {}) {
-  const [x, y, w, h] = box, art = (f) => f.shadow.map(d => (d ? `<path fill="#020617" opacity=".17" d="${d}"/>` : '')).join('') + f.paths.map(([c, d]) => `<path fill="${c}" d="${d}"/>`).join('');
+  const [x, y, w, h] = box;
+  /** The light round the body, then the body, with a bright line round each material. */
+  const art = ({ paths }, n = 0) => paths.map(([, , line], i) => (line ? halo(`p${n}_${i}`, line, Q) : '')).join('') + paths.map(([c, d, line], i) => (line ? `<g stroke="${line}" stroke-width="${4 * Q}"><path id="p${n}_${i}" fill="${c}" d="${d}"/></g>` : `<path fill="${c}" d="${d}"/>`)).join('');
   const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w * Q} ${h * Q}">`;
-  if (frames.length === 1) return `${head}<g data-part="shadow">${art({ shadow: frames[0].shadow, paths: [] })}</g><g data-part="body">${art({ shadow: [], paths: frames[0].paths })}</g></svg>\n`;
+  if (frames.length === 1) return `${head}<g data-part="body" stroke-linejoin="round">${art(frames[0])}</g></svg>\n`;
   const n = frames.length, pc = (i) => +((i / n) * 100).toFixed(3);
   const css = `g{visibility:hidden;animation:${seconds}s step-end infinite}` + frames.map((_, i) => `@keyframes f${i}{0%{visibility:${i ? 'hidden' : 'visible'}}${i ? `${pc(i)}%{visibility:visible}` : ''}${i < n - 1 ? `${pc(i + 1)}%{visibility:hidden}` : ''}}#f${i}{animation-name:f${i}}`).join('') + '#f0{visibility:visible}@media(prefers-reduced-motion:reduce){g{animation:none!important}}';
-  return `${head}<style>${css}</style>${frames.map((f, i) => `<g id="f${i}">${art(f)}</g>`).join('\n')}</svg>\n`;
+  return `${head}<style>${css}</style>${frames.map((f, i) => `<g id="f${i}">${art(f, i)}</g>`).join('\n')}</svg>\n`;
 }
 
 /** The part of the picture plane the animal needs over its whole movement. */
@@ -226,8 +229,8 @@ export function room(bodies, cam, pad = 14) {
 }
 
 /** Draws a creature: `still` in fine steps of light, and `moving` as `frames` moments. Works on several moments at once. */
-export async function drawLiving(file) {
-  const spec = (await import(pathToFileURL(file).href)).creature, cam = camera(spec.view), n = spec.motion?.frames ?? 0;
+export async function drawLiving(file, quick = false) {
+  const spec = (await import(pathToFileURL(file).href)).creature, cam = camera(spec.view), n = quick ? 0 : spec.motion?.frames ?? 0;
   // The still has a frame of its own, so a spread wing in some other moment leaves no empty space round it.
   const rest = room([spec.build(spec.still ?? 0)], cam), box = n ? room(Array.from({ length: n }, (_, i) => spec.build(i / n)), cam) : rest;
   const jobs = [spec.still ?? 0, ...Array.from({ length: n }, (_, i) => i / n)], shots = [];
@@ -236,7 +239,7 @@ export async function drawLiving(file) {
     const w = new Worker(new URL(import.meta.url), { workerData: { living: file } }), give = () => { if (next < jobs.length) w.postMessage({ i: next, box: next ? box : rest, t: jobs[next++] }); else { w.terminate(); done(); } };
     w.on('message', ({ i, shot }) => { shots[i] = shot; give(); }); w.on('error', fail); give();
   })));
-  const base = Object.keys(spec.mats).indexOf(spec.base), still = trace([shots[0]], { step: 0.022, tol: 0.22, base, box: rest, mats: spec.mats }), moving = n && trace(shots.slice(1).map(q => joined(q, spec.mats)), { step: spec.step ?? 0.05, tol: 0.45, least: 12, base, box, q: 1, mats: spec.mats, skip: 0.012 });
+  const base = Object.keys(spec.mats).indexOf(spec.base), still = trace([shots[0]], { step: 0.03, tol: 0.22, base, box: rest, mats: spec.mats }), moving = n && trace(shots.slice(1).map(q => joined(q, spec.mats)), { step: spec.step ?? 0.05, tol: 0.45, least: 12, base, box, q: 1, mats: spec.mats, skip: 0.012 });
   return { width: rest[2], height: rest[3], svg: toSvg(still, rest), moving: moving ? { svg: toSvg(moving, box, { ...spec.motion, q: 1 }), width: box[2], height: box[3] } : null };
 }
 

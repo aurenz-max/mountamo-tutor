@@ -3,7 +3,8 @@
  * pieces cast on each other, reflections on paint and steel. Output is plain paths and gradients, sharp at any size.
  */
 import ClipperLib from 'clipper-lib';
-import { KEY, hex, shade as lightOn, stand } from './light.mjs';
+import { KEY, hex as dayHex, shade as lightOn, stand } from './light.mjs';
+import { fillAt, halo, lineOf } from './night.mjs';
 import { rays } from './rays.mjs';
 import { add, cross, dot, mean, sub, unit, vertsOf } from './solids.mjs';
 
@@ -170,7 +171,11 @@ export function drawSvg(model, cam, { motion, ...how } = {}) {
  * them lasts. `among(k)` gives every piece as it stands at frame k, for light and shade.
  * `cls`: the CSS class that carries a piece. `floors`: shadows that travel over the ground.
  */
-function paintAll({ still, passing = [], among, floors = [], css = '', reachOf = [] }, cam, { pad = 14, ground = true, title } = {}) {
+function paintAll({ still, passing = [], among, floors = [], css = '', reachOf = [] }, cam, { pad = 14, ground = true, title, night = false } = {}) {
+  if (night) ground = false; // nothing stands on the night
+  /** The daylight colours of the piece being drawn, which give the hue of its line. */
+  let tones = [];
+  const hex = night ? (rgb) => { const day = dayHex(rgb); tones.push(day); return fillAt(day, rgb.edge); } : dayHex;
   const defs = [], seen = new Map(), P = cam.project, everything = [...still, ...passing];
   let low = Infinity, high = -Infinity;
   for (const s of everything) for (const p of vertsOf(s)) { if (p[1] < low) low = p[1]; if (p[1] > high) high = p[1]; }
@@ -331,7 +336,7 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
       tiles.push(`<path d="${ring(scr)}" fill="${c}" stroke="${c}"/>`);
     }
     clip.Execute(ClipperLib.ClipType.ctUnion, res, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
-    const outline = def(`<clipPath id="ID"><path d="${res.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join('')}"/></clipPath>`, 'c'), blur = def(`<filter id="ID"><feGaussianBlur stdDeviation="${f1(size * 0.62)}"/></filter>`, 'f');
+    const outline = def(`<clipPath id="ID"><path d="${res.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join('')}"/></clipPath>`, 'c'), blur = def(`<filter id="ID"><feGaussianBlur stdDeviation="${f1(size * (night ? 1 : 0.62))}"/></filter>`, 'f');
     out.push(`<g clip-path="${outline}"><g stroke-width="${f1(size)}">${tiles.join('')}</g><g filter="${blur}" stroke-width="1">${tiles.join('')}</g></g>`);
   };
 
@@ -389,12 +394,40 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
   };
   const smooth = (p) => { let d = `M${f1(p[0][0])} ${f1(p[0][1])}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] ?? p[i], b = p[i], c = p[i + 1], e = p[i + 2] ?? c; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(f1).join(' ')}`; } return d; };
 
+  const halos = [];
+  /** The bright line round a piece, and its share of the light round the whole thing. Small pieces get a finer line, and the smallest none. */
+  const drawLine = (s, out) => {
+    const line = (d, c, w, big) => {
+      const id = def(`<path id="ID" fill="none" d="${d}"/>`, 'p').slice(5, -1);
+      if (big) halos.push(`<g${s.cls ? ` class="${s.cls}"` : ''}>${halo(id, c)}</g>`);
+      out.push(`<use href="#${id}" stroke="${c}" stroke-width="${f1(w)}"/>`);
+    };
+    const wide = (size) => Math.min(2.4, 0.5 + size * 0.016), c = lineOf(tones);
+    if (s.hose) return;
+    if (s.sphere) { const o = P(s.sphere.c), r = s.sphere.r * cam.scale(s.sphere.c), w = wide(r * 2); if (r > 3) line(`M${f1(o[0] - r)} ${f1(o[1])}a${f1(r)} ${f1(r)} 0 1 0 ${f1(r * 2)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-r * 2)} 0Z`, c, w, r > 20); return; }
+    const clip = new ClipperLib.Clipper(), res = new ClipperLib.Paths(), S = 100, { ptSubject } = ClipperLib.PolyType, { pftNonZero } = ClipperLib.PolyFillType, put = (pts) => { const l = pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) })); if (!ClipperLib.Clipper.Orientation(l)) l.reverse(); clip.AddPath(l, ptSubject, true); };
+    for (const f of s.faces) {
+      if (f.kind === 'cap' && f.holes.length) { // a window in a wall shows as one
+        if (!sees(f.p[0], f.n)) continue;
+        const cut = new ClipperLib.Clipper(), left = new ClipperLib.Paths(), flat = (pts) => pts.map(P).map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) }));
+        cut.AddPath(flat(f.p), ptSubject, true); f.holes.forEach(h => cut.AddPath(flat(h), ClipperLib.PolyType.ptClip, true));
+        cut.Execute(ClipperLib.ClipType.ctDifference, left, pftNonZero, pftNonZero); clip.AddPaths(left, ptSubject, true);
+      } else if (f.kind === 'cap' || f.kind === 'side') { if (sees(f.p[0], f.n)) put(f.p); } else for (const q of f.quads) if (sees(q.p[0], q.n)) put(q.p);
+    }
+    clip.Execute(ClipperLib.ClipType.ctUnion, res, pftNonZero, pftNonZero);
+    const rings = ClipperLib.Clipper.CleanPolygons(res, S * (passing.length ? 0.5 : 0.25)).filter(r => r.length > 2 && Math.abs(ClipperLib.Clipper.Area(r)) > 12 * S * S);
+    if (!rings.length) return;
+    const xs = rings.flat().map(p => p.X / S), ys = rings.flat().map(p => p.Y / S), size = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    if (size > (passing.length ? 12 : 7)) line(rings.map(r => ring(r.map(p => [p.X / S, p.Y / S]))).join(''), c, wide(size), size > (passing.length ? 90 : 45));
+  };
+
   const drawn = [], uses = new Map();
   const turnedWorlds = new Map();
   for (const s of order(everything, cam, among).flatMap(s => (s.turned ? [s, s.turned] : [s]))) {
     if (s.stands && !turnedWorlds.has(s.stands)) turnedWorlds.set(s.stands, world(s.stands));
     ({ solids, air } = s.stands ? turnedWorlds.get(s.stands) : s.span ? worldAt(s.span[2]) : alone);
     const out = [];
+    tones = [];
     if (s.mat.crystal) drawCrystal(s, out);
     else if (s.sphere) drawBall(s, out);
     else if (s.hose) drawHose(s, out);
@@ -412,6 +445,7 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
       }
       if (tiles.length) drawPatch(s, tiles, out);
     }
+    if (night && out.length && tones.length && !s.mat.crystal) drawLine(s, out);
     if (!out.length) continue;
     // A bolt head on a wheel's face looks the same all the way round, so one drawing does.
     const colours = out.join('').match(/#[0-9a-f]{6}|url/g)?.join() ?? '';
@@ -435,7 +469,7 @@ function paintAll({ still, passing = [], among, floors = [], css = '', reachOf =
   const W = Math.ceil(x1 - x0 + pad * 2), H = Math.ceil(y1 - y0 + pad * 2);
   const body = drawn.map(g => `<g data-part="${g.part}"${g.cls ? ` class="${g.cls}"` : ''}>${g.out.map(o => (typeof o === 'string' ? o : o.count === 1 ? o.body : `<use href="#${o.id}"/>`)).join('')}</g>`).join('\n');
   for (const u of uses.values()) if (u.count > 1) defs.push(`<g id="${u.id}">${u.body}</g>`);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg"${css ? ' id="still"' : ''} viewBox="${f1(x0 - pad)} ${f1(y0 - pad)} ${W} ${H}">${title ? `<title>${title}</title>` : ''}${css}<defs>${defs.join('')}</defs>\n${floor}\n<g stroke-width=".5" stroke-linejoin="round">${body}</g>\n</svg>\n`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg"${css ? ' id="still"' : ''} viewBox="${f1(x0 - pad)} ${f1(y0 - pad)} ${W} ${H}">${title ? `<title>${title}</title>` : ''}${css}<defs>${defs.join('')}</defs>\n${floor}\n<g stroke-width=".5" stroke-linejoin="round">${halos.length ? `<g data-part="halo">${halos.join('')}</g>` : ''}${body}</g>\n</svg>\n`;
   return { width: W, height: H, svg };
 }
 
