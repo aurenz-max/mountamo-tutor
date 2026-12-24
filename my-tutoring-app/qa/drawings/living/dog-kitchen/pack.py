@@ -1,5 +1,6 @@
 # Cuts the drawings off their night background and packs them for the dog-kitchen player.
-#   python3 pack.py . ../../../../public/live-scenes/dog-kitchen.bin     (numpy, scipy, pillow), then: node scripts/live-canvas.mjs dog-kitchen
+#   python3 pack.py <folder of drawings> <app>/public/live-scenes/dog-kitchen.bin     (numpy, scipy, pillow; the drawings: README.md)
+# then: node scripts/live-canvas.mjs dog-kitchen
 import io,json,struct,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
