@@ -16,3 +16,4 @@ export function build() {
   m.part('head', () => tufts.forEach(([p, r, d], i) => oval(m, p, [r, r * 0.95, r], { color: heads[(i + d) % 4], gloss: 0.04 }, { n: 11, rows: 7, over: 'stalk', tag: 'tuft' })));
   return m;
 }
+export { views } from './views.mjs';

@@ -40,7 +40,8 @@ export function dress(model, view, { shows, plain = () => false }) {
     const hue = HUES[p?.hue ?? 'slate'];
     s.mat = dyed(s.mat, hue, !!s.hose);
     if (s.hose && view === 'inside') s.hose = { ...s.hose, r: s.hose.r * 1.4 };
-    s.paints = s.paints?.map(q => ({ ...q, mat: dyed(q.mat, hue) }));
+    // A mark painted on a piece may be a part of its own: a test in `of` is asked again with the mark after the piece.
+    s.paints = s.paints?.map(q => ({ ...q, mat: dyed(q.mat, HUES[shows.find(p => p.of.some(o => typeof o === 'function' && o(s, q)))?.hue] ?? hue) }));
   }
   return model;
 }
