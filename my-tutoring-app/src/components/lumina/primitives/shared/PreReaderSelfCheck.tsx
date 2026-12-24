@@ -35,7 +35,9 @@ import {
   LuminaReadAloud,
   type AnswerChoiceState,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../ui';
+import { drawnSet } from '../../things/things';
 import { TRY_AGAIN_LINE } from '../../utils/helpAvailability';
 import { SoundManager } from '../../utils/SoundManager';
 import { useHelpOff } from '../../utils/useHelpOff';
@@ -225,7 +227,7 @@ export const PreReaderSelfCheck: React.FC<PreReaderSelfCheckProps> = ({
               className="flex min-h-[7rem] flex-col items-center justify-center gap-2 p-5 text-center"
             >
               <span className="text-5xl leading-none" aria-hidden>
-                {optionEmojis?.[originalIndex] || '⭐'}
+                <LuminaDrawn set={drawnSet(options.map((_, i) => optionEmojis?.[i] || '⭐'))} emoji={optionEmojis?.[originalIndex] || '⭐'} grow={1.3} />
               </span>
               <span className="text-base text-slate-100">{options[originalIndex]}</span>
             </LuminaAnswerChoice>

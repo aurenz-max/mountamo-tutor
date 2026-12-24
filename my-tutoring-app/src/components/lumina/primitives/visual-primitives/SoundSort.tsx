@@ -1,5 +1,7 @@
 'use client';
 
+import { LuminaDrawn } from '../../ui';
+import { drawnSet } from '../../things/things';
 import React from 'react';
 import { SoundSortData } from '../../types';
 
@@ -43,6 +45,8 @@ export const SoundSort: React.FC<SoundSortProps> = ({ data }) => {
     const lowercaseWord = word.toLowerCase();
     return wordToEmoji[lowercaseWord] || '📝';
   };
+
+  const art = drawnSet(categories.flatMap((c) => c.words.map(getEmojiForWord)));
 
   // Color schemes for categories
   const categoryColors = [
@@ -97,7 +101,7 @@ export const SoundSort: React.FC<SoundSortProps> = ({ data }) => {
                         {/* Emoji */}
                         {showPictures && (
                           <div className="text-3xl transform transition-transform group-hover:scale-110">
-                            {getEmojiForWord(word)}
+                            <LuminaDrawn set={art} emoji={getEmojiForWord(word)} grow={1.4} />
                           </div>
                         )}
 

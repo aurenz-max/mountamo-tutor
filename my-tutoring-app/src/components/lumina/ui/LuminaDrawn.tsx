@@ -9,24 +9,26 @@ export interface LuminaDrawnProps {
   emoji: string;
   /** How much larger than the emoji the drawing is, where its box has room. Real detail needs more of it than a face does. */
   grow?: number;
+  /** A pale rim, for things a child counts or has to find on a dark ground. */
+  lift?: boolean;
 }
 
 /**
  * A thing in an activity: Lumina's drawing of it, or its emoji. It is as large as the text around it, so it goes exactly
  * where the emoji was. Inside an <svg>, use `LuminaDrawnSvg`.
  */
-export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, grow = 1 }) => {
+export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, grow = 1, lift = false }) => {
   const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
   if (!thing) return <>{emoji}</>;
   return <img src={thing.src} alt={emoji} draggable={false} data-thing={thing.id} onError={() => setFailed(true)}
-    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em` }} />;
+    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em`, ...(lift ? { filter: LIFT } : {}) }} />;
 };
 
 /** A pale rim close round a drawing, so a dark or thin thing (a fish, a butterfly) is easy to find and count on a deep background. */
 const LIFT = 'brightness(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,255,255,0.5))';
 
-/** The same inside an <svg>, centred on (x, y). `size` is the emoji's font size. `lift` gives a drawing its pale rim. */
-export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; lift?: boolean; className?: string; style?: React.CSSProperties }> =
+/** The same inside an <svg>, centred on (x, y). `size` is the emoji's font size. */
+export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number; size: number; className?: string; style?: React.CSSProperties }> =
   ({ set, emoji, grow = 1, x, y, size, lift = false, className = 'select-none pointer-events-none', style }) => {
     const [failed, setFailed] = useState(false), thing = failed ? undefined : set?.get(emoji);
     if (!thing) return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} data-drawn-size={size} className={className} style={style}>{emoji}</text>;

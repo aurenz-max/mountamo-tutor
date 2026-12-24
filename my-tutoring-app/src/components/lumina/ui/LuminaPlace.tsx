@@ -75,9 +75,9 @@ const STORY_PLACES: [string, string][] = [
 const storyPlaces = new Map(STORY_PLACES.flatMap(([place, all]) => Array.from(all, (e) => [e, place] as const)));
 export const storyPlaceFor = (emoji: string): string | null => storyPlaces.get(emoji.replaceAll('\uFE0F', '')) ?? null;
 
-/** A story's place as a wide painted stage. `children` is svg in its 400 by 130 units; the ground starts at 84. */
-export const LuminaStage: React.FC<{ place: string; className?: string; children?: React.ReactNode }> = ({ place, className, children }) => (
-  <svg viewBox="0 0 400 130" className={className} aria-hidden data-stage={place}>
+/** A story's place as a wide painted stage. `children` is svg in its 400 by 130 units; the ground starts at 84. `fill` covers its box, as a background. */
+export const LuminaStage: React.FC<{ place: string; className?: string; fill?: boolean; children?: React.ReactNode }> = ({ place, className, fill = false, children }) => (
+  <svg viewBox="0 0 400 130" className={className} preserveAspectRatio={fill ? 'xMidYMax slice' : undefined} aria-hidden data-stage={place}>
     <Art.Scene w={400} h={130} place={place} ground={place === 'space' ? 104 : 84} sun={{ x: 356, y: 34 }} clouds={1} life={false}>{children}</Art.Scene>
   </svg>
 );
