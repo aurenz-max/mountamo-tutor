@@ -1,0 +1,23 @@
+{
+ "id": "bookmark",
+ "words": [
+  "bookmark"
+ ],
+ "emoji": [
+  "🔖"
+ ],
+ "kind": "object",
+ "subject": "a red bookmark with a yellow tassel",
+ "about": "It keeps your place in a book.",
+ "shows": [
+  "reading",
+  "books",
+  "compound words",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it keeps your place while you read",
+  "stand_in": "🔖"
+ }
+}

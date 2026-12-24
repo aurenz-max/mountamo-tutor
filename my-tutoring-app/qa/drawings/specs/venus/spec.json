@@ -1,0 +1,21 @@
+{
+ "id": "venus",
+ "words": [
+  "Venus",
+  "planet Venus"
+ ],
+ "emoji": [],
+ "kind": "nature",
+ "subject": "a pale yellow planet wrapped in clouds",
+ "about": "The hottest planet, with thick yellow clouds all around it.",
+ "shows": [
+  "space",
+  "planets",
+  "sphere",
+  "letter V"
+ ],
+ "lesson": {
+  "category": "space",
+  "clue": "it is the hottest planet and has thick yellow clouds"
+ }
+}

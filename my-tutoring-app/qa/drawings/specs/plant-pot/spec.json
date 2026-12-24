@@ -1,0 +1,22 @@
+{
+ "id": "plant-pot",
+ "words": [
+  "plant pot",
+  "flower pot",
+  "clay pot"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "an empty clay plant pot",
+ "about": "You put soil and a seed in it.",
+ "shows": [
+  "garden",
+  "plants",
+  "growing",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "you put soil and a seed in it"
+ }
+}

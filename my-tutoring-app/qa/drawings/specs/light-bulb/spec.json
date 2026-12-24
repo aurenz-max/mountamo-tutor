@@ -1,0 +1,25 @@
+{
+ "id": "light-bulb",
+ "words": [
+  "light bulb",
+  "lightbulb",
+  "bulb"
+ ],
+ "emoji": [
+  "💡"
+ ],
+ "kind": "object",
+ "subject": "a glowing light bulb",
+ "about": "Electricity makes the wire inside it shine.",
+ "shows": [
+  "light",
+  "electricity",
+  "ideas",
+  "home"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it screws into a lamp and shines",
+  "stand_in": "💡"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "picnic-table",
+ "words": [
+  "picnic table",
+  "table"
+ ],
+ "emoji": [],
+ "kind": "furniture",
+ "subject": "a wooden picnic table with benches",
+ "about": "People eat outside at it.",
+ "shows": [
+  "park",
+  "furniture",
+  "outside",
+  "food"
+ ],
+ "lesson": {
+  "category": "furniture",
+  "clue": "you sit at it to eat outside in the park"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "zzz",
+ "words": [
+  "sleeping sound",
+  "snoring",
+  "Z",
+  "sleep"
+ ],
+ "emoji": [
+  "💤"
+ ],
+ "kind": "object",
+ "subject": "three blue letters Z that show someone is asleep",
+ "about": "The sound of someone fast asleep.",
+ "shows": [
+  "sleeping",
+  "quiet",
+  "bedtime",
+  "letter Z"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it shows that someone is in bed with their eyes shut",
+  "stand_in": "💤"
+ }
+}

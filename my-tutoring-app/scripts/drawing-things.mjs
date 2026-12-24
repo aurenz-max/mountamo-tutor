@@ -21,7 +21,9 @@ const QUALITY = 0.86;
 /** Bump when the way copies are made changes, so all are made again. */
 const RECIPE = 1;
 /** Emoji that two drawings list: the one a child would call it by. */
-const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal' };
+const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal',
+  // One of the thing, where the older drawing shows several, and the thing itself, where the older one only looks like it.
+  '🪙': 'gold-coin', '🥜': 'one-peanut', '🍊': 'one-orange', '🧊': 'ice-cube', '🍬': 'one-candy', '🥒': 'one-cucumber', '🥔': 'one-potato', '✉': 'envelope', '💡': 'light-bulb', '🧹': 'broom', '☁': 'cloud', '🍂': 'fall-leaves' };
 
 /** Drawings that show more than one of the thing. An activity may count what is on the screen, so these never stand for one. */
 const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato']);
@@ -29,16 +31,13 @@ const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice'
 /** Emoji a drawing also stands for, beside the ones its own spec lists. */
 const ALSO = { 'school-bus': ['🚌'] };
 
-/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a light bulb is not a lamp, and a cloud need not rain. */
-const NOT = new Set(['💡', '🧹', '☁']);
-
 const plain = (e) => e.replaceAll('\uFE0F', '');
 const { pictures } = JSON.parse(readFileSync(resolve(library, 'index.json'), 'utf8'));
 const read = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}), old = read(listFile), dayOld = read(dayFile);
 const again = new Set(process.argv.slice(2));
 mkdirSync(out, { recursive: true });
 
-const emojiOf = (p) => [...p.emoji, ...(ALSO[p.id.replace(/-drawing$/, '')] ?? [])].map(plain).filter((e) => !NOT.has(e));
+const emojiOf = (p) => [...p.emoji, ...(ALSO[p.id.replace(/-drawing$/, '')] ?? [])].map(plain);
 const owner = new Map();
 for (const p of pictures) for (const e of emojiOf(p)) {
   const id = p.id.replace(/-drawing$/, '');

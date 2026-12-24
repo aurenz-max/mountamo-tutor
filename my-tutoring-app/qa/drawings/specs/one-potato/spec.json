@@ -1,0 +1,23 @@
+{
+ "id": "one-potato",
+ "words": [
+  "potato"
+ ],
+ "emoji": [
+  "🥔"
+ ],
+ "kind": "food",
+ "subject": "one brown potato",
+ "about": "A vegetable that grows under the ground.",
+ "shows": [
+  "vegetables",
+  "food",
+  "farming",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it grows under the ground and is made into fries",
+  "stand_in": "🥔"
+ }
+}

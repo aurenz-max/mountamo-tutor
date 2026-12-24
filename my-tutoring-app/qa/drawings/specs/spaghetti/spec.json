@@ -1,0 +1,25 @@
+{
+ "id": "spaghetti",
+ "words": [
+  "spaghetti",
+  "pasta",
+  "noodles"
+ ],
+ "emoji": [
+  "🍝"
+ ],
+ "kind": "food",
+ "subject": "a plate of spaghetti with red sauce and meatballs",
+ "about": "Long thin noodles with tomato sauce.",
+ "shows": [
+  "food",
+  "dinner",
+  "Italy",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "you twirl it on a fork and it has red sauce",
+  "stand_in": "🍝"
+ }
+}

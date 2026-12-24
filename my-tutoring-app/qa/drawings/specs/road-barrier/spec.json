@@ -1,0 +1,26 @@
+{
+ "id": "road-barrier",
+ "words": [
+  "road barrier",
+  "barricade",
+  "construction sign",
+  "barrier"
+ ],
+ "emoji": [
+  "🚧"
+ ],
+ "kind": "object",
+ "subject": "an orange and white striped road barrier with two lamps",
+ "about": "It tells drivers that the road is closed.",
+ "shows": [
+  "road work",
+  "safety",
+  "signs",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it stands in the road to tell drivers to stop",
+  "stand_in": "🚧"
+ }
+}

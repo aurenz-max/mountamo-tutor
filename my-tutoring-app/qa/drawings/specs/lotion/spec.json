@@ -1,0 +1,26 @@
+{
+ "id": "lotion",
+ "words": [
+  "lotion",
+  "sunscreen",
+  "shampoo",
+  "soap bottle"
+ ],
+ "emoji": [
+  "🧴"
+ ],
+ "kind": "object",
+ "subject": "a bottle of lotion with a pump",
+ "about": "Cream that keeps your skin soft.",
+ "shows": [
+  "bathroom",
+  "skin",
+  "health",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "bath time",
+  "clue": "you rub it on your skin",
+  "stand_in": "🧴"
+ }
+}

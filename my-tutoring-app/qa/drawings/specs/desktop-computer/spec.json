@@ -1,0 +1,26 @@
+{
+ "id": "desktop-computer",
+ "words": [
+  "desktop computer",
+  "computer",
+  "computer screen",
+  "monitor"
+ ],
+ "emoji": [
+  "🖥️"
+ ],
+ "kind": "machine",
+ "subject": "a desktop computer with a keyboard",
+ "about": "A machine with a big screen, for work and play.",
+ "shows": [
+  "computers",
+  "technology",
+  "office",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it has a big screen and a keyboard",
+  "stand_in": "🖥️"
+ }
+}

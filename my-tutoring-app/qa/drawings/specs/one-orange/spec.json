@@ -1,0 +1,26 @@
+{
+ "id": "one-orange",
+ "words": [
+  "orange",
+  "tangerine",
+  "mandarin"
+ ],
+ "emoji": [
+  "🍊"
+ ],
+ "kind": "food",
+ "subject": "one orange with a green leaf",
+ "about": "A round, juicy fruit with a thick peel.",
+ "shows": [
+  "fruit",
+  "food",
+  "orange",
+  "sphere",
+  "letter O"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a round, juicy fruit with a peel",
+  "stand_in": "🍊"
+ }
+}
