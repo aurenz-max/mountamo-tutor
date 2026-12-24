@@ -207,8 +207,8 @@ export function trace(shots, { step = 0.035, tol = 0.3, least = 5, base = 0, box
 
 export function toSvg(frames, box, { seconds, q: Q = 2 } = {}) {
   const [x, y, w, h] = box;
-  /** The light round the body, then the body, with a bright line round each material. */
-  const art = ({ paths }, n = 0) => paths.map(([, , line], i) => (line ? halo(`p${n}_${i}`, line, Q) : '')).join('') + paths.map(([c, d, line], i) => (line ? `<g stroke="${line}" stroke-width="${4 * Q}"><path id="p${n}_${i}" fill="${c}" d="${d}"/></g>` : `<path fill="${c}" d="${d}"/>`)).join('');
+  /** The light round the body, then the body, with a bright line round each material. The fill goes over the line's inner half, so its width never flickers. */
+  const art = ({ paths }, n = 0) => paths.map(([, , line], i) => (line ? halo(`p${n}_${i}`, line, Q) : '')).join('') + paths.map(([c, d, line], i) => (line ? `<g stroke="${line}" stroke-width="${4 * Q}"><path id="p${n}_${i}" fill="${c}" d="${d}"/></g><use href="#p${n}_${i}"/>` : `<path fill="${c}" d="${d}"/>`)).join('');
   const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w * Q} ${h * Q}">`;
   if (frames.length === 1) return `${head}<g data-part="body" stroke-linejoin="round">${art(frames[0])}</g></svg>\n`;
   const n = frames.length, pc = (i) => +((i / n) * 100).toFixed(3);
