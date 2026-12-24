@@ -11,7 +11,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link2 } from 'lucide-react';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { SoundManager } from '../../../utils/SoundManager';
-import { LuminaBadge, LuminaButton, LuminaPanel, LuminaReadAloud, motion } from '../../../ui';
+import { LuminaBadge, LuminaButton, LuminaPanel, LuminaReadAloud, motion, LuminaDrawn } from '../../../ui';
+import Art from '../../../things/placeArt';
+import { drawnSet } from '../../../things/things';
 import type { EnvironmentalFeature, HabitatDioramaData, HabitatDioramaProps, Organism } from './HabitatDiorama';
 import { organismEmoji } from './habitatDioramaLevers';
 
@@ -53,15 +55,36 @@ interface SceneProps {
   onFeatureTap?: (id: string) => void;
 }
 
+const PLACES: [RegExp, string][] = [
+  [/ocean|marine|reef|kelp|undersea/, 'underwater'], [/tundra|arctic|antarctic|polar|\bice\b/, 'snow'], [/beach|shore|coast|tide/, 'beach'],
+  [/pond|wetland|marsh|swamp|lake|river|stream|freshwater/, 'pond'], [/forest|wood|jungle/, 'forest'], [/grassland|prairie|meadow|savann|garden|field|farm/, 'meadow'],
+];
+/** The habitat's own place at night, with nothing in it a child could take for one of its living things. A desert or a cave has none, so it keeps a plain ground. */
+const HabitatBackdrop = React.memo(function HabitatBackdrop({ habitat }: { habitat: { name: string; biome: string } }) {
+  // The biome says it best; the name decides only when the biome names no place we paint.
+  const place = [habitat.biome, habitat.name].map((t) => PLACES.find(([r]) => r.test(t.toLowerCase()))?.[1]).find(Boolean);
+  if (!place) return <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-amber-900/40 to-amber-950/80" />;
+  return (
+    <svg viewBox="0 0 800 430" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-habitat-place={place}>
+      <Art.Scene w={800} h={430} place={place === 'pond' ? 'meadow' : place} ground={place === 'underwater' ? 390 : 140} sun={false} clouds={1} life={false} decor={false}>
+        {place === 'pond' && <><ellipse cx={400} cy={330} rx={330} ry={92} fill="#4a3a26" /><ellipse cx={400} cy={332} rx={318} ry={84} fill={Art.fill.water} /></>}
+      </Art.Scene>
+      <rect width={800} height={430} fill="#020617" opacity={0.25} />
+    </svg>
+  );
+});
+
+/** The drawings for everything living and not in this habitat, or null when one of them has none. */
+export const habitatDrawings = (data: HabitatDioramaData) => drawnSet([...data.organisms.map(organismEmoji), ...data.environmentalFeatures.map(featureEmoji)]);
+
 export const HabitatScene: React.FC<SceneProps> = ({
   data, isPreReader, selectedId, activeIds = [], rewardIds = [],
   showRelationships = false, plainLines, ringIds = [], hideOrganismId, onOrganismTap, onFeatureTap,
-}) => (
+}) => {
+  const art = habitatDrawings(data);
+  return (
   <div className="relative min-h-[430px] overflow-hidden rounded-3xl border border-emerald-300/15 bg-gradient-to-b from-cyan-950/70 via-emerald-950/65 to-amber-950/50 shadow-inner" aria-label={`${data.habitat.name} living ecosystem`}>
-    <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cyan-300/10 to-transparent" />
-    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-emerald-950/90 to-transparent" />
-    <div className="absolute left-8 top-8 h-20 w-20 rounded-full bg-amber-300/15 blur-xl" />
-    <div className="absolute bottom-8 right-8 h-24 w-56 rounded-full bg-cyan-400/10 blur-2xl" />
+    <HabitatBackdrop habitat={data.habitat} />
     {plainLines && (() => {
       const from = data.organisms.find((organism) => organism.id === plainLines.fromId);
       return from && (
@@ -86,7 +109,7 @@ export const HabitatScene: React.FC<SceneProps> = ({
     )}
     {data.environmentalFeatures.map((feature) => (
       <button key={feature.id} type="button" aria-label={feature.name} onClick={() => onFeatureTap?.(feature.id)} className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-black/20 p-2 text-2xl transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300" style={{ left: pct(feature.position.x), top: pct(feature.position.y) }}>
-        {featureEmoji(feature)}
+        <LuminaDrawn set={art} emoji={featureEmoji(feature)} grow={1.3} />
       </button>
     ))}
     {data.organisms.filter((organism) => organism.id !== hideOrganismId).map((organism) => {
@@ -96,7 +119,7 @@ export const HabitatScene: React.FC<SceneProps> = ({
       const ringed = ringIds.includes(organism.id);
       return (
         <button key={organism.id} type="button" aria-label={organism.commonName} data-ring={ringed ? 'true' : undefined} onClick={() => onOrganismTap(organism.id)} className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${ringed ? 'outline outline-4 outline-offset-4 outline-amber-300/80 ' : ''}${rewarded ? `border-emerald-300 bg-emerald-400/25 scale-110 ${motion.pop}` : active ? 'border-cyan-300 bg-cyan-400/20 scale-105 shadow-[0_0_24px_rgba(34,211,238,.35)]' : selected ? 'border-amber-300 bg-amber-400/20 scale-105' : 'border-white/15 bg-slate-950/55 hover:bg-slate-900/75 hover:scale-105'}`} style={{ left: pct(organism.position.x), top: pct(organism.position.y) }}>
-          <span className="block text-3xl" aria-hidden="true">{organismEmoji(organism)}</span>
+          <span className="block text-3xl" aria-hidden="true"><LuminaDrawn set={art} emoji={organismEmoji(organism)} grow={1.4} lift /></span>
           <span className="mt-1 block max-w-24 truncate text-[10px] font-semibold text-slate-100">{organism.commonName}</span>
           {!isPreReader && selected && <span className="mt-1 block text-[9px] uppercase tracking-wide text-slate-400">{ROLE_LABELS[organism.role]}</span>}
         </button>
@@ -104,7 +127,8 @@ export const HabitatScene: React.FC<SceneProps> = ({
     })}
     <div className="pointer-events-none absolute bottom-3 left-4 z-30 text-[10px] uppercase tracking-[0.22em] text-emerald-200/60">living model · tap to inspect</div>
   </div>
-);
+  );
+};
 
 interface ExploreFaceProps { data: HabitatDioramaData; resolvedInstanceId: string; onInteraction?: HabitatDioramaProps['onInteraction'] }
 
