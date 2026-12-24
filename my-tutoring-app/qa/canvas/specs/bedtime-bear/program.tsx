@@ -22,7 +22,7 @@ function Display({ params, lumina }) {
 
   const pic = (t, s) => t === 'towel' ? <g transform={`scale(${s})`}><rect x="-34" y="-42" width="68" height="84" rx="7" fill="#67e8f9" stroke="#6eeeff" strokeWidth="3" /><path d="M -34 -22 H 34 M -34 22 H 34" stroke="#fff" strokeWidth="8" /><path d="M -30 42 v 8 M -18 42 v 8 M -6 42 v 8 M 6 42 v 8 M 18 42 v 8 M 30 42 v 8" stroke="#0e7490" strokeWidth="3" /></g>
     : t === 'pyjamas' ? <g transform={`scale(${s})`} stroke="#4338ca" strokeWidth="3" strokeLinejoin="round"><path d="M -18 -44 L -46 -26 L -38 -6 L -24 -14 V 8 H 24 V -14 L 38 -6 L 46 -26 L 18 -44 Q 0 -32 -18 -44 Z" fill="#a5b4fc" /><path d="M -24 12 H 24 L 28 48 H 6 L 0 26 L -6 48 H -28 Z" fill="#a5b4fc" />{[[-12, -18], [12, -24], [10, -2], [-14, 2], [-14, 30], [15, 34]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="4" fill="#fde047" stroke="none" />)}</g>
-    : <text textAnchor="middle" dominantBaseline="central" fontSize={92 * s}>{PIC[t]}</text>;
+    : <Drawn textAnchor="middle" dominantBaseline="central" fontSize={92 * s}>{PIC[t]}</Drawn>;
   const pj = done === 4, fur = '#b7791f', line = '#713f12';
 
   return (
