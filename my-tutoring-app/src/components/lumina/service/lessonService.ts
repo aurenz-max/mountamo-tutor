@@ -199,10 +199,11 @@ export const generateComponentContent = async (
     }));
 
     // Graded content is checked against its objective before it ships (fitGate/).
-    // Ungraded teaching surfaces have no tasks to check.
+    // Ungraded teaching surfaces (concept cards, displays) have no tasks to check: the catalog marks graded
+    // primitives with `supportsEvaluation: true` and leaves the flag off the rest.
     // Off under vitest (no network, no ledger writes) unless a test turns it on.
     const gateOff = process.env.LUMINA_FIT_GATE === 'off' || (process.env.VITEST && process.env.LUMINA_FIT_GATE !== 'on');
-    if (gateOff || entry?.supportsEvaluation === false || entry?.teachingWorkspace?.ungraded) {
+    if (gateOff || !entry?.supportsEvaluation || entry?.teachingWorkspace?.ungraded) {
       return await run([]);
     }
     const config = (item.config ?? {}) as Record<string, unknown>;
