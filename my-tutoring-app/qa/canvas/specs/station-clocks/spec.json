@@ -21,7 +21,8 @@
   },
   "polish": [
     "Written by Claude Code from hopper entry station-clocks (12-07). The hands turn independently and snap: the long hand to the twelve numbers, the short hand to each number and each halfway place. Clock drawn per CANVAS_MANIPULATIVES (60 ticks, short thick hour hand, long thin cyan minute hand).",
-    "The long hand stops short of the numerals so the number it points at stays readable."
+    "The long hand stops short of the numerals so the number it points at stays readable.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

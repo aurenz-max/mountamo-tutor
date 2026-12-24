@@ -101,7 +101,8 @@ function Display({ params, lumina }) {
     return (
       <g key={egg.id} id={'egg-' + egg.id} transform={'translate(' + p.x + ',' + p.y + ')'} onPointerDown={(e) => grab(egg.id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
         <rect x="-26" y="-28" width="52" height="56" fill="transparent" />
-        <ellipse rx="16" ry="21" fill={egg.old ? '#c98a4b' : '#fef3c7'} stroke={egg.old ? '#8a5a2b' : '#d6b97a'} strokeWidth="2" />
+        <ellipse rx="16" ry="21" fill={egg.old ? '#b06f35' : '#f3dfb4'} stroke={egg.old ? '#fcd9a8' : '#fff7e0'} strokeWidth="1.8" />
+        <ellipse rx="16" ry="21" fill={Art.fill.sheen} pointerEvents="none" />
       </g>
     );
   };
@@ -118,12 +119,13 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Egg Packing" caption={(covered && basketEggs.length ? 'Drag an egg out from under the cloth. ' : 'Drag an egg to move it. ') + (canType ? 'Tap the keys to type the number.' : '')}>
       <svg ref={svgRef} viewBox="0 0 680 372" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="372" fill="#0f172a" />
+        <rect width="680" height="372" fill="#0f172a" /><Art.Defs />
 
         <text x={BOX.x} y="32" fontSize="16" fill="#cbd5e1">box of ten</text>
         <g id="box">
-          <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx="14" fill="#a8a29e" stroke="#78716c" strokeWidth="2" />
-          {Array.from({ length: 10 }, (_, k) => { const c = cell(BOX, k); return <circle key={k} cx={c.x} cy={c.y} r="25" fill="#78716c" stroke="#57534e" strokeWidth="2" />; })}
+          <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx="14" fill="#5b6478" stroke="#cbd5e1" strokeWidth="2" />
+        <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx="14" fill={Art.fill.shade} pointerEvents="none" />
+          {Array.from({ length: 10 }, (_, k) => { const c = cell(BOX, k); return <circle key={k} cx={c.x} cy={c.y} r="25" fill="#2b3346" stroke="#94a3b8" strokeWidth="1.5" />; })}
         </g>
 
         <text x={TRAY.x} y="32" fontSize="16" fill="#cbd5e1">loose tray</text>
@@ -132,13 +134,13 @@ function Display({ params, lumina }) {
         {mode === 'add' ? (
           <g>
             <text x={LOW.x} y="210" fontSize="16" fill="#cbd5e1">new eggs</text>
-            <rect id="basket" x={LOW.x} y={LOW.y} width={LOW.w} height={LOW.h} rx="18" fill="#7c5a3a" stroke="#5b3f26" strokeWidth="2" />
+            <rect id="basket" x={LOW.x} y={LOW.y} width={LOW.w} height={LOW.h} rx="18" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2" />
             {covered ? null : basketEggs.map(drawEgg)}
             {covered ? (
               <g id="cloth" onPointerDown={(e) => { if (basketEggs.length) grab(basketEggs[0].id, e); }} onPointerUp={drop} style={{ cursor: basketEggs.length ? 'grab' : 'default', touchAction: 'none' }}>
-                <path d={'M' + (LOW.x + 6) + ' ' + (LOW.y + 30) + ' Q' + (LOW.x + 150) + ' ' + (LOW.y - 14) + ' ' + (LOW.x + 294) + ' ' + (LOW.y + 30) + ' L' + (LOW.x + 294) + ' ' + (LOW.y + 130) + ' L' + (LOW.x + 6) + ' ' + (LOW.y + 130) + ' Z'} fill="#be123c" stroke="#9f1239" strokeWidth="2" />
+                <path d={'M' + (LOW.x + 6) + ' ' + (LOW.y + 30) + ' Q' + (LOW.x + 150) + ' ' + (LOW.y - 14) + ' ' + (LOW.x + 294) + ' ' + (LOW.y + 30) + ' L' + (LOW.x + 294) + ' ' + (LOW.y + 130) + ' L' + (LOW.x + 6) + ' ' + (LOW.y + 130) + ' Z'} fill="#9f1239" stroke="#fda4af" strokeWidth="2" />
                 {Array.from({ length: 5 }, (_, k) => <line key={k} x1={LOW.x + 40 + k * 55} y1={LOW.y + 24} x2={LOW.x + 40 + k * 55} y2={LOW.y + 128} stroke="#fda4af" strokeWidth="3" opacity="0.5" />)}
-                {basketEggs.length ? <ellipse cx={LOW.x + 262} cy={LOW.y + 112} rx="16" ry="21" fill="#fef3c7" stroke="#d6b97a" strokeWidth="2" /> : null}
+                {basketEggs.length ? <ellipse cx={LOW.x + 262} cy={LOW.y + 112} rx="16" ry="21" fill="#f3dfb4" stroke="#fff7e0" strokeWidth="1.8" /> : null}
                 <rect x={LOW.x + 110} y={LOW.y + 50} width="80" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" strokeWidth="2" />
                 <text x={LOW.x + 150} y={LOW.y + 80} textAnchor="middle" dominantBaseline="middle" fontSize="34" fontWeight="800" fill="#0f172a">{arriving}</text>
               </g>

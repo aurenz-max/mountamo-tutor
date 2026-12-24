@@ -12,7 +12,8 @@
     "Written fresh by Claude Code (no model call), not copied from remainder-depot: there the containers fill in order and a +/- stepper prints the count, so a short group cannot be built and the child never chooses a group. Here the child fills each basket one tap at a time and can take one out, so the misrule build (a short last basket) is possible.",
     "Five baskets on every apple problem and six cars on the transfer: more than any build needs, so the count of baskets tells nothing. Nothing is printed: no counts, no numbers.",
     "The program computes the misrules: a short last basket (\"none left\", said 0) and the number of full baskets; on the transfer, the children left over and the full cars only.",
-    "Problems: 13 in fours, then 14 in fours (the minimal pair: one more apple, one more left over), 12 in fours (none left: the misrule build cannot happen, only the count of baskets), 14 in fives (same apples, bigger group), then children in cars (the remainder forces one more car)."
+    "Problems: 13 in fours, then 14 in fours (the minimal pair: one more apple, one more left over), 12 in fours (none left: the misrule build cannot happen, only the count of baskets), 14 in fives (same apples, bigger group), then children in cars (the remainder forces one more car).",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {
