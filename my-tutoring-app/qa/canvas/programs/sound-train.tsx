@@ -44,7 +44,9 @@ function Display({ params, lumina }) {
   };
   const choose = i => { setPick(i); setTap(t => ({ id: 'pic-' + i, n: t.n + 1 })); playSound('pop'); };
   const COL = ['#f87171', '#fbbf24', '#60a5fa'];
-  const wheel = x => <g key={x} transform={`translate(${x} ${RAIL - 16})`}><circle r="16" fill="#1f2937" /><circle r="9" fill="#cbd5e1" /><path d="M -9 0 H 9 M 0 -9 V 9" stroke="#475569" strokeWidth="2.5" /></g>;
+  const NAMED = { '🍳': 'pan' }; // the pan emoji holds an egg, so a pan is drawn by name, empty
+  // An iron wheel with a bright tyre, spokes and a hub.
+  const wheel = (x, r = 16) => <g key={x} transform={`translate(${x} ${RAIL - r})`}><circle r={r} fill="#334155" stroke="#cbd5e1" strokeWidth="2.5" /><circle r={r * 0.68} fill="#0f172a" />{[0, 45, 90, 135].map(a => <path key={a} d={`M ${-r * 0.7} 0 H ${r * 0.7}`} transform={`rotate(${a})`} stroke="#94a3b8" strokeWidth="2.5" />)}<circle r={r * 0.24} fill="#e2e8f0" /></g>;
   const px = i => 340 + (i - (pics.length - 1) / 2) * 200;
 
   return (
@@ -52,34 +54,42 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place={Art.places.includes(params.place) ? params.place : 'meadow'} ground={300} decor={false} life={false} sun={false} clouds={2}>
           <g style={{ pointerEvents: 'none' }}>
-            <rect y={RAIL - 2} width={W} height="26" fill="#a16207" opacity="0.55" />{Array.from({ length: 18 }, (_, i) => <rect key={i} x={i * 40 + 4} y={RAIL + 2} width="14" height="20" rx="3" fill="#713f12" />)}
+            <rect y={RAIL + 2} width={W} height="24" fill="#475569" />{Array.from({ length: 60 }, (_, i) => <ellipse key={i} cx={i * 11.6 + 4} cy={RAIL + 11 + (i * 7) % 12} rx="5" ry="3.2" fill={['#64748b', '#334155', '#7c8aa0'][i % 3]} />)}{Array.from({ length: 18 }, (_, i) => <g key={i}><rect x={i * 40 + 4} y={RAIL + 4} width="20" height="15" rx="2" fill="#8a5a2b" /><rect x={i * 40 + 4} y={RAIL + 4} width="20" height="15" rx="2" fill={Art.fill.shade} /></g>)}
             <rect y={RAIL} width={W} height="7" fill="#94a3b8" /><rect y={RAIL} width={W} height="2.5" fill="#f1f5f9" />
             {/* the engine */}
             <Art.Shadow x={92} y={RAIL + 8} w={150} />
-            {['#dc2626', Art.fill.shade].map(f => <g key={f} fill={f}><path d={`M 24 ${RAIL - 26} V ${RAIL - 74} Q 24 ${RAIL - 90} 40 ${RAIL - 90} H 96 V ${RAIL - 140} H 152 V ${RAIL - 26} Z`} /></g>)}
-            <rect x="106" y={RAIL - 126} width="34" height="32" rx="5" fill="#bae6fd" /><rect x="88" y={RAIL - 150} width="72" height="14" rx="6" fill="#7f1d1d" />
-            <path d={`M 44 ${RAIL - 90} l -6 -34 h 32 l -6 34 Z`} fill="#1f2937" /><circle cx="24" cy={RAIL - 58} r="10" fill="#fde047" />
+            {/* a steam engine: boiler with brass bands, dome, chimney, lamp, cab, cowcatcher, driving wheels and their rod */}
+            <path d={`M 24 ${RAIL - 30} L 4 ${RAIL - 4} H 34 V ${RAIL - 30} Z`} fill="#64748b" stroke="#cbd5e1" strokeWidth="2" strokeLinejoin="round" /><path d={`M 18 ${RAIL - 22} L 12 ${RAIL - 5} M 26 ${RAIL - 28} V ${RAIL - 5}`} stroke="#1e293b" strokeWidth="2.5" />
+            {['#475569', Art.fill.shade].map(f => <rect key={f} x="20" y={RAIL - 40} width="134" height="15" rx="4" fill={f} />)}
+            <path d={`M 42 ${RAIL - 88} V ${RAIL - 112} L 34 ${RAIL - 128} H 68 L 60 ${RAIL - 112} V ${RAIL - 88} Z`} fill="#334155" stroke="#94a3b8" strokeWidth="2" strokeLinejoin="round" /><rect x="32" y={RAIL - 131} width="38" height="7" rx="3" fill="#fbbf24" />
+            {['#fbbf24', Art.fill.shade].map(f => <path key={f} d={`M 74 ${RAIL - 88} V ${RAIL - 96} Q 74 ${RAIL - 108} 84 ${RAIL - 108} Q 94 ${RAIL - 108} 94 ${RAIL - 96} V ${RAIL - 88} Z`} fill={f} />)}
+            {['#dc2626', Art.fill.cylinder].map(f => <rect key={f} x="24" y={RAIL - 92} width="82" height="54" rx="9" fill={f} />)}
+            <rect x="24" y={RAIL - 92} width="82" height="54" rx="9" fill="none" stroke="#fca5a5" strokeWidth="2" /><path d={`M 46 ${RAIL - 91} V ${RAIL - 39} M 72 ${RAIL - 91} V ${RAIL - 39}`} stroke="#fbbf24" strokeWidth="3.5" /><rect x="18" y={RAIL - 88} width="10" height="46" rx="4" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+            <Art.Glow x={18} y={RAIL - 98} r={26} color="#fde047" /><rect x="14" y={RAIL - 106} width="18" height="16" rx="4" fill="#475569" stroke="#cbd5e1" strokeWidth="1.5" /><circle cx="16" cy={RAIL - 98} r="7" fill="#fef9c3" />
+            {['#b91c1c', Art.fill.shade].map(f => <path key={f} d={`M 100 ${RAIL - 38} V ${RAIL - 140} H 152 V ${RAIL - 38} Z`} fill={f} stroke="#fca5a5" strokeWidth="2" strokeLinejoin="round" />)}
+            <rect x="109" y={RAIL - 128} width="34" height="34" rx="5" fill="#fde68a" stroke="#fbbf24" strokeWidth="3" /><path d={`M 126 ${RAIL - 128} v 34`} stroke="#b45309" strokeWidth="2.5" />
+            {['#475569', Art.fill.shade].map(f => <path key={f} d={`M 88 ${RAIL - 138} Q 126 ${RAIL - 160} 164 ${RAIL - 138} Z`} fill={f} stroke="#94a3b8" strokeWidth="2" strokeLinejoin="round" />)}
             {[0, 1].map(k => <Art.Float key={k} amp={5} s={2 + k}><circle cx={44 - k * 18} cy={RAIL - 146 - k * 24} r={13 + k * 5} fill="#fff" opacity="0.7" /></Art.Float>)}
-            {wheel(50)}{wheel(92)}{wheel(132)}
+            {wheel(44, 14)}{wheel(84, 22)}{wheel(132, 22)}<path d={`M 40 ${RAIL - 16} H 132`} stroke="#e2e8f0" strokeWidth="5" strokeLinecap="round" /><circle cx="84" cy={RAIL - 16} r="4" fill="#64748b" /><circle cx="132" cy={RAIL - 16} r="4" fill="#64748b" />
           </g>
           {cars.map((c, i) => <g key={i} id={'car-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${carX(i)}px, 0px)`, transition: drag ? 'none' : 'transform .35s ease-out' }}>
-            <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={RAIL + 8} w={96} /><path d={`M -62 ${RAIL - 34} H -48`} stroke="#334155" strokeWidth="8" strokeLinecap="round" /></g>
+            <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={RAIL + 8} w={96} /><path d={`M -62 ${RAIL - 34} H -48`} stroke="#94a3b8" strokeWidth="6" strokeLinecap="round" /></g>
             <Art.Bounce play={tap.id === 'car-' + i || (slow && off === null && tap.id && tap.id.startsWith('car')) ? tap.n : 0} kind="hop">
-              <rect x="-50" y={RAIL - 112} width="100" height="88" rx="14" fill={COL[i]} stroke="#1f2937" strokeWidth="4" /><rect x="-50" y={RAIL - 112} width="100" height="88" rx="14" fill={Art.fill.shade} />
+              <rect x="-50" y={RAIL - 112} width="100" height="88" rx="14" fill={COL[i]} stroke={Art.line(COL[i])} strokeWidth="3" /><rect x="-50" y={RAIL - 112} width="100" height="88" rx="14" fill={Art.fill.shade} />
               {c.text ? <><rect x="-36" y={RAIL - 104} width="72" height="70" rx="12" fill="#fffdf5" /><text y={RAIL - 67} textAnchor="middle" dominantBaseline="central" fontSize="58" fontWeight="700" fontFamily="Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill="#1e293b">{c.text}</text></>
-                : c.pic ? <><rect x="-36" y={RAIL - 104} width="72" height="70" rx="12" fill="#fffdf5" /><text y={RAIL - 66} textAnchor="middle" dominantBaseline="central" fontSize="52">{c.pic}</text></>
+                : c.pic ? <><rect x="-36" y={RAIL - 104} width="72" height="70" rx="12" fill="#fffdf5" />{c.pic === '🔴' ? <circle cy={RAIL - 69} r="26" fill="#dc2626" stroke="#fca5a5" strokeWidth="2" /> : <Drawn thing={NAMED[c.pic]} y={RAIL - 69} textAnchor="middle" dominantBaseline="central" fontSize="58">{c.pic}</Drawn>}</>
                 : <g stroke="#1f2937" strokeWidth="5" strokeLinecap="round" fill="none"><path d={`M -20 ${RAIL - 76} h 10 l 14 -12 v 40 l -14 -12 h -10 Z`} fill="#fffdf5" strokeWidth="3.5" strokeLinejoin="round" /><path d={`M 14 ${RAIL - 80} q 8 12 0 24 M 24 ${RAIL - 88} q 14 20 0 40`} stroke="#fffdf5" /></g>}
             </Art.Bounce>
             {wheel(-26)}{wheel(26)}
-            {i === off && gone < 0.1 && <g style={{ pointerEvents: 'none' }}><Art.Float amp={4} s={1.6}><path d={off === 0 ? `M 26 ${RAIL - 138} H -22 M -6 ${RAIL - 154} L -24 ${RAIL - 138} L -6 ${RAIL - 122}` : `M -26 ${RAIL - 138} H 22 M 6 ${RAIL - 154} L 24 ${RAIL - 138} L 6 ${RAIL - 122}`} fill="none" stroke="#1e3a8a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /></Art.Float></g>}
+            {i === off && gone < 0.1 && <g style={{ pointerEvents: 'none' }}><Art.Float amp={4} s={1.6}><path d={off === 0 ? `M 26 ${RAIL - 138} H -22 M -6 ${RAIL - 154} L -24 ${RAIL - 138} L -6 ${RAIL - 122}` : `M -26 ${RAIL - 138} H 22 M 6 ${RAIL - 154} L 24 ${RAIL - 138} L 6 ${RAIL - 122}`} fill="none" stroke="#e0f2fe" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /></Art.Float></g>}
           </g>)}
-          {slow && <text x={x0 + (n - 1) * CW + 96} y={RAIL - 74} textAnchor="middle" dominantBaseline="central" fontSize="54" style={{ pointerEvents: 'none' }}>🐌</text>}
+          {slow && <Drawn lift x={x0 + (n - 1) * CW + 100} y={RAIL - 48} textAnchor="middle" dominantBaseline="central" fontSize="66" style={{ pointerEvents: 'none' }}>🐌</Drawn>}
           {/* the pictures, on signs over the track: tap the one the train says */}
           {pics.map((p, i) => <g key={p[0]} id={'pic-' + i} onClick={() => choose(i)} style={{ cursor: 'pointer' }} transform={`translate(${px(i)} 118)`}>
             <rect x="-6" y="66" width="12" height="70" fill="#8a5a2b" style={{ pointerEvents: 'none' }} />
             <Art.Bounce play={tap.id === 'pic-' + i ? tap.n : 0} kind="wobble">
               <rect x="-76" y="-84" width="152" height="152" rx="22" fill="#fff7e0" stroke={pick === i ? '#0891b2' : '#8a5a2b'} strokeWidth={pick === i ? 10 : 6} /><rect x="-76" y="-84" width="152" height="152" rx="22" fill={Art.fill.shade} />
-              <text y="-4" textAnchor="middle" dominantBaseline="central" fontSize="98" style={{ pointerEvents: 'none' }}>{p[1]}</text>
+              {p[1] === '🔴' ? <circle cy="-8" r="46" fill="#dc2626" stroke="#fca5a5" strokeWidth="3" style={{ pointerEvents: 'none' }} /> : <Drawn thing={NAMED[p[1]]} y="-8" textAnchor="middle" dominantBaseline="central" fontSize="102" style={{ pointerEvents: 'none' }}>{p[1]}</Drawn>}
             </Art.Bounce>
           </g>)}
         </Art.Scene>
