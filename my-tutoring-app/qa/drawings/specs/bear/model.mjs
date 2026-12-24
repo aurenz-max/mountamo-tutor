@@ -44,3 +44,4 @@ export function paint(name, u, up, side, p, body) {
   return ['coat', h * (1 + 0.3 * ease(clamp((y - 0.95) / 0.2)) - 0.5 * ease(clamp((0.62 - y) / 0.35)))];
 }
 export const creature = { view: { from: [-5.2, 1.9, 7.8], to: [-0.06, 0.66, 0], fov: 17, size: 1000 }, motion: { seconds: 1.35, frames: 22 }, still: 0.36, step: 0.05, fill: 0.22, build, mats, paint, base: 'coat', cell: 0.0098 };
+export { views } from './views.mjs';

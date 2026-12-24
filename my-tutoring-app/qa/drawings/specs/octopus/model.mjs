@@ -39,3 +39,4 @@ export function paint(name, u, up, side, p, body) {
   return ['skin', (1 + 0.24 * blotch + 0.3 * Math.max(0, wart)) * (1 + 0.35 * clamp(-up) * (name === 'arm' ? 1 : 0)) * (name === 'bag' ? 1.05 - 0.15 * ease(clamp((p[1] - 0.7) / 0.3)) : 1)];
 }
 export const creature = { view: { from: [-4.2, 2.6, 6.4], to: [0.0, 0.42, 0], fov: 17.5, size: 1000 }, motion: { seconds: 2.6, frames: 20 }, still: 0.15, step: 0.055, fill: 0.26, build, mats, paint, base: 'skin', cell: 0.0092 };
+export { views } from './views.mjs';

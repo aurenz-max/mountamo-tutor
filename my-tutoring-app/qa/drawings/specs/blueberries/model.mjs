@@ -15,3 +15,4 @@ export function build() {
     const h = R * q * 0.87, up = { over: [...prev, tag], noShadow: true }; m.keep({ faces: [{ kind: 'cap', holes: [], n: m.dir([0, 1, 0]), p: circle(0.155, 24).map(([a, b]) => m.point([a, h, b])).reverse() }], mat: dark, ...up, tag: `c${i}` }); const f = []; for (let t = 0; t < 5; t++) { const a = (t / 5) * 2 * Math.PI, pt = (r, d, e) => m.point([r * Math.cos(a + d), h + e, r * Math.sin(a + d)]); f.push({ kind: 'cap', holes: [], n: m.dir([Math.cos(a) * 0.3, 1, Math.sin(a) * 0.3]), p: [pt(0.13, -0.58, 0.01), pt(0.27, 0, 0.02), pt(0.13, 0.58, 0.01)].reverse() }); } m.keep({ faces: f, mat: paint('#3d5590', 0.15), over: [...up.over, `c${i}`], noShadow: true, tag: `c${i}` }); prev.push(tag, `c${i}`); }); }));
   return m;
 }
+export { views } from './views.mjs';

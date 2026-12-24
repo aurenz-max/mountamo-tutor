@@ -20,3 +20,4 @@ export function build() {
 export const mats = people('light');
 export const paint = (name, u, up, side, p) => ['skin', 1 - 0.5 * Math.exp(-(((p[0] + 0.3) / 0.13) ** 2) - ((p[1] + 0.06) / 0.15) ** 2) * (p[2] < 0.12 ? 1 : 0)];
 export const creature = { view: { from: [-2.2, 0.9, 8.6], to: [0.05, 0.03, 0], fov: 17, size: 850 }, floating: true, fill: 0.14, build, mats, paint, base: 'skin', cell: 0.0125 };
+export { views } from './views.mjs';

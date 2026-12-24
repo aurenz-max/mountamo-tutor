@@ -20,3 +20,4 @@ export function build() {
   m.part('cup', () => { const o = { over: ['stalk', ...all.map((_, i) => `p${i}`)] }; for (const a of [60, 125, 5, 178]) { const c = Math.cos(rad(a)), s = Math.sin(rad(a)); mesh(m, Array.from({ length: 11 }, (_, i) => { const u = i / 10, r = 0.06 + 0.62 * Math.sin(u * 1.5) , w = 0.12 * Math.sin(Math.PI * (0.15 + 0.85 * u)) + 0.003; return [-1, 0, 1].map(v => [r * c - v * w * s, Y - 0.5 + 0.34 * u * u - 0.12 * u, r * s + v * w * c]); }), { mat: green, ring: false, ...o, tag: 'sepal' }); } oval(m, [0, Y - 0.52, 0], [0.14, 0.13, 0.14], green, { n: 20, rows: 12, over: [...o.over, 'sepal'] }); });
   return m;
 }
+export { views } from './views.mjs';
