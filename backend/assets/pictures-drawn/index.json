@@ -4319,7 +4319,8 @@
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fish"
-   }
+   },
+   "named": "Goldfish"
   },
   {
    "id": "flag-drawing",
