@@ -70,7 +70,7 @@ function Display({ params, lumina }) {
 
   const picture = (half, size) => (
     <g>
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize={size} clipPath={half ? 'url(#half-clip)' : undefined}>{pic}</text>
+      <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize={size} clipPath={half ? 'url(#half-clip)' : undefined}>{pic}</Drawn>
     </g>
   );
 
@@ -79,7 +79,7 @@ function Display({ params, lumina }) {
     return (
       <g key={r.id}>
         <rect x="20" y={y} width="138" height={ROW_H} rx="10" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <text x="44" y={cy + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30">{r.icon}</text>
+        <Drawn x="44" y={cy + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30">{r.icon}</Drawn>
         <text x="64" y={cy + 1} dominantBaseline="middle" fontSize="16" fill="#e2e8f0">{r.name}</text>
         <rect id={'row-' + r.id} x={TRACK_X - 4} y={y} width={MAX * SLOT + 8} height={ROW_H} rx="10" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
         {(units[r.id] || []).map((u, k) => (
@@ -115,13 +115,13 @@ function Display({ params, lumina }) {
           const c = cardAt(k);
           return <g key={k} transform={`translate(${c.x}, ${c.y})`}>
             <rect width="50" height="52" rx="8" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x="25" y="28" textAnchor="middle" dominantBaseline="middle" fontSize="30">{tRow.icon}</text>
+            <Drawn x="25" y="28" textAnchor="middle" dominantBaseline="middle" fontSize="30">{tRow.icon}</Drawn>
           </g>;
         })}
         {rows.map(row)}
         <rect x="20" y={KEY_Y} width="250" height="80" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x="40" y={KEY_Y + 26} fontSize="15" fill="#cbd5e1">Key</text>
-        <text x="58" y={KEY_Y + 54} textAnchor="middle" dominantBaseline="middle" fontSize="30">{pic}</text>
+        <Drawn x="58" y={KEY_Y + 54} textAnchor="middle" dominantBaseline="middle" fontSize="34">{pic}</Drawn>
         <text x="84" y={KEY_Y + 55} dominantBaseline="middle" fontSize="22" fill="#e2e8f0">{'= ' + key + (key === 1 ? ' vote' : ' votes')}</text>
         {stamp('whole', 440)}
         {stamp('half', 540)}
