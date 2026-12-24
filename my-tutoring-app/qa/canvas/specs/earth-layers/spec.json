@@ -13,7 +13,8 @@
     "Problem 3 starts with the drill in the outer core: with no names shown at rest, its first screen looked like problem 1's.",
     "Layer names shortened: the mantle's name ran off the right edge of the stage.",
     "Eval read 11-22: the drill hole is 38px wide (was 20), so the layer colour beside the drill tip shows; the 14-32px drill body hid it, and on problem 4 (layers hidden) the only colour in view was the layer above the tip.",
-    "Problem 3 goal accepts any drill tip inside the inner core (past the outer core edge), not only the last 16px; layer name tags are pushed down so no two are closer than 32px (judge: refused a tip in the inner core; tags overlapped)"
+    "Problem 3 goal accepts any drill tip inside the inner core (past the outer core edge), not only the last 16px; layer name tags are pushed down so no two are closer than 32px (judge: refused a tip in the inner core; tags overlapped)",
+    "2026-12-24, new look: the house and the tree are drawn, a night sky lies behind, and the drill is steel; the cut through the Earth stays a plain diagram. Only the drawing changed."
   ],
   "problems": [
     {

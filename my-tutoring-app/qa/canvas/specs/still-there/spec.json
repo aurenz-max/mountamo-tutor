@@ -18,7 +18,8 @@
     "Problems: sugar 100 + 10; sugar 200 + 25; minimal pair salt 150 + 20 then sand 150 + 20 (only the material changes); make 130 g from 100 g water and dishes of 20, 30, 45 (key 30); transfer: ice 40 melting in 120 water (key 160).",
     "Judge round 1: the cup dropped on the pan sends any dish left there back to the tray, so a correct mix is no longer refused on problem 5 because another dish stayed on the pan.",
     "Judge round 1: the spoon resting in the cup covers it, so a drag from the cup onto the pan that grabs the spoon now carries the cup (with the spoon) to the pan instead of sending the spoon home.",
-    "Judge round 2: sand (neither dissolves nor melts, so nothing changes as it is stirred) counts as stirred after one stroke; sugar, salt and ice still need four."
+    "Judge round 2: sand (neither dissolves nor melts, so nothing changes as it is stirred) counts as stirred after one stroke; sugar, salt and ice still need four.",
+    "2026-12-24, new look: the glass cup, water, spoon, dishes, ice and scale are drawn as real ones. Only the drawing changed."
   ],
   "problems": [
     {

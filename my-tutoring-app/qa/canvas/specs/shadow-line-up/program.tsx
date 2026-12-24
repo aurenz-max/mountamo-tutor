@@ -59,7 +59,6 @@ function Display({ params, lumina }) {
   const drop = (p) => { setDeg(norm(Math.round(fromPoint(p) / 30) * 30)); playSound('pop'); };
 
   // In Earth's shadow the Moon goes dark and coppery, from either view.
-  const moonColours = moonDark ? ['#b45309', '#7c2d12'] : ['#f1f5f9', '#475569'];
   const moonName = !showSide || level ? 'Moon' : height > 0 ? 'Moon (high)' : 'Moon (low)';
   // The picture is shorter when there is no side view or month strip to draw.
   const H = showSide || showMonths ? 500 : 280;
@@ -67,10 +66,25 @@ function Display({ params, lumina }) {
   // it is nowhere near Earth, though the flat picture would draw them on top of each other.
   const nearLine = Math.abs(Math.cos(rad(deg))) > 0.7;
   const farSide = Math.sin(rad(deg)) < -0.01;
+  // The worlds in Lumina's look, one drawing each for every canvas about space: ball3(name, r) is a lit ball round 0,0.
+  const LOOK3 = {
+    Earth: ['#1d5fd0', '#9cc9ff'], Moon: ['#d5dce6', '#fffbea'], 
+  };
+  const FACE3 = {
+    Earth: <g><path d="M -62 -52 Q -34 -78 -8 -66 Q 10 -46 -12 -34 Q -20 -14 -38 -18 Q -46 -4 -32 6 Q -8 8 -6 30 Q -14 60 -30 76 Q -46 52 -52 24 Q -70 0 -76 -20 Z M 20 -46 Q 46 -60 66 -42 Q 80 -14 70 12 Q 52 40 36 22 Q 30 0 18 -6 Q 6 -26 20 -46 Z M 52 50 q 14 -8 22 0 q -8 14 -20 12 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="2.4" strokeLinejoin="round" /><path d="M -84 10 Q -62 2 -44 14 M 4 44 Q 30 34 56 40 M -14 -52 Q 10 -62 30 -58" stroke="#fff" strokeOpacity="0.6" strokeWidth="7" fill="none" strokeLinecap="round" /></g>,
+    Moon: <g><g fill="#a5b1c4"><ellipse cx="-33" cy="-33" rx="33" ry="27" /><ellipse cx="20" cy="-43" rx="23" ry="17" /><ellipse cx="-43" cy="17" rx="23" ry="30" /><ellipse cx="27" cy="13" rx="17" ry="13" /></g><g fill="#bfc9d7" stroke="#f8fafc" strokeWidth="3"><circle cx="40" cy="50" r="13" /><circle cx="-7" cy="66" r="10" /><circle cx="66" cy="-7" r="9" /></g></g>,
+  };
+  const space3Defs = <defs key="d3"><clipPath id="ball3"><circle r="100" /></clipPath><radialGradient id="sun3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.55" stopColor="#fdd94a" /><stop offset="0.86" stopColor="#fbb42a" /><stop offset="1" stopColor="#f08c1c" /></radialGradient></defs>;
+  const ball3 = (n, r, flat) => <g style={{ pointerEvents: 'none' }}><g transform={`scale(${r / 100})`}><circle r="100" fill={LOOK3[n][0]} /><g clipPath="url(#ball3)">{FACE3[n]}</g>{!flat && <circle r="100" fill={Art.fill.sheen} />}</g><circle r={r} fill="none" stroke={LOOK3[n][1]} strokeWidth={Math.min(2, 0.9 + r / 40)} /></g>;
+  // The half turned away from the Sun, when the Sun is on the left.
+  const night3 = r => <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#040a1f" opacity="0.76" style={{ pointerEvents: 'none' }} />;
+  const sunBall = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r * 1.45} fill={Art.fill.glow} opacity="0.7" /><circle cx={x} cy={y} r={r} fill="url(#sun3)" stroke="#fff0b0" strokeWidth="2" /></g>;
+  const space3 = (w, h) => <g style={{ pointerEvents: 'none' }}><Art.Defs />{space3Defs}<Art.Sky w={w} h={h} time="night" /><rect width={w} height={h} fill="#040a1f" opacity="0.35" /></g>;
+  // The Moon with the Sun on its left; in Earth's shadow it turns a dark copper red.
+  const moon3 = r => <g>{moonDark ? <g><circle r={r} fill="#8a3412" /><g transform={`scale(${r / 100})`} opacity="0.35">{FACE3.Moon}</g><circle r={r} fill={Art.fill.sheen} opacity="0.5" stroke="#e08a5a" strokeWidth="1.6" /></g> : <g>{ball3('Moon', r)}{night3(r)}</g>}</g>;
   const sideMoon = (
     <g transform={'translate(' + mx + ',' + (SY - height) + ')'}>
-      <circle r="11" fill={moonColours[1]} stroke="#cbd5e1" strokeWidth="1.5" />
-      <path d="M 0 -11 A 11 11 0 0 0 0 11 Z" fill={moonColours[0]} />
+      {moon3(11)}
     </g>
   );
 
@@ -81,17 +95,12 @@ function Display({ params, lumina }) {
   }).join(' ');
 
   // A round body lit from the left: the right half is in its own night.
-  const body = (r, lit, dark) => (
-    <g>
-      <circle r={r} fill={dark} />
-      <path d={'M 0 ' + -r + ' A ' + r + ' ' + r + ' 0 0 0 0 ' + r + ' Z'} fill={lit} />
-    </g>
-  );
+  const body = r => <g>{ball3('Earth', r)}{night3(r)}</g>;
   // Shadows point away from the Sun. Earth's is wide and long; the Moon's narrows to a point just past Earth.
   // A shadow the Moon misses (it is too high or too low) is drawn faint and broken in the top view.
   const faint = { fillOpacity: 0.25, strokeDasharray: '5 5' };
-  const earthShadow = (y, r, missed) => <polygon {...(missed ? faint : {})} points={EX + ',' + (y - r) + ' ' + (EX + 190) + ',' + (y - r * 0.45) + ' ' + (EX + 190) + ',' + (y + r * 0.45) + ' ' + EX + ',' + (y + r)} fill="#020617" stroke="#64748b" strokeWidth="1.5" />;
-  const moonShadow = (x, y, r, missed) => <polygon points={x + ',' + (y - r) + ' ' + (x + 122) + ',' + y + ' ' + x + ',' + (y + r)} fill="#020617" fillOpacity={missed ? 0.15 : 0.85} strokeDasharray={missed ? '5 5' : undefined} stroke="#64748b" strokeWidth="1.5" />;
+  const earthShadow = (y, r, missed) => <polygon {...(missed ? faint : {})} points={EX + ',' + (y - r) + ' ' + (EX + 190) + ',' + (y - r * 0.45) + ' ' + (EX + 190) + ',' + (y + r * 0.45) + ' ' + EX + ',' + (y + r)} fill="#01040f" stroke="#8fb4e8" strokeOpacity="0.7" strokeWidth="1.5" />;
+  const moonShadow = (x, y, r, missed) => <polygon points={x + ',' + (y - r) + ' ' + (x + 122) + ',' + y + ' ' + x + ',' + (y + r)} fill="#01040f" fillOpacity={missed ? 0.15 : 0.85} strokeDasharray={missed ? '5 5' : undefined} stroke="#8fb4e8" strokeOpacity="0.7" strokeWidth="1.5" />;
   const rays = (y) => [-70, -35, 0, 35, 70].map((dy) => (
     <line key={dy} x1="50" y1={y + dy} x2="120" y2={y + dy} stroke="#fbbf24" strokeOpacity="0.55" strokeWidth="2.5" strokeDasharray="10 8" />
   ));
@@ -104,13 +113,13 @@ function Display({ params, lumina }) {
     const lift = level ? 0 : Math.sign(height) * 32;
     return (
       <g id="sky-window" pointerEvents="none">
-        <rect x="522" y="14" width="146" height="116" rx="14" fill={night ? '#111c3a' : sunDark ? '#1e3a5f' : '#38bdf8'} stroke="#64748b" strokeWidth="2" />
-        {!night && <circle cx={cx} cy={cy} r="15" fill="#fde047" />}
+        <rect x="522" y="14" width="146" height="116" rx="14" fill={night ? '#0b1530' : sunDark ? '#1e3a5f' : '#2373a0'} stroke="#8fb4e8" strokeWidth="2" />
+        {!night && sunBall(cx, cy, 15)}
         {!night && sunDark && <circle cx={cx} cy={cy} r="21" fill="none" stroke="#fef9c3" strokeWidth="4" strokeOpacity="0.6" />}
         {!night && Math.abs(off) < 50 && <circle cx={cx + off} cy={cy - lift} r="14.5" fill="#1f2937" stroke={sunDark ? 'none' : '#475569'} strokeWidth="1.5" />}
-        {night && behind && <circle cx={cx} cy={cy} r="18" fill={moonDark ? '#9a3412' : '#f1f5f9'} />}
+        {night && behind && <g transform={`translate(${cx} ${cy})`}>{moonDark ? moon3(18) : ball3('Moon', 18)}</g>}
         {night && !behind && [[560, 42], [592, 70], [628, 50], [640, 90], [556, 88]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2" fill="#e2e8f0" />)}
-        <text x="595" y="122" fill={night || sunDark ? '#f8fafc' : '#0f172a'} fontSize="14" fontWeight="600" textAnchor="middle">{night ? 'night on Earth' : 'day on Earth'}</text>
+        <text x="595" y="122" fill="#f8fafc" fontSize="14" fontWeight="600" textAnchor="middle">{night ? 'night on Earth' : 'day on Earth'}</text>
       </g>
     );
   };
@@ -118,21 +127,20 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Eclipse Line-Up" caption={showMonths ? 'Drag the Moon around Earth. Tap a month to move through the year.' : 'Drag the Moon around Earth.'}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        {space3(W, H)}
         {[[180, 18], [470, 40], [500, 230], [620, 180], [160, 250], [650, 260], [130, 40], [440, 262]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.6" fill="#e2e8f0" opacity="0.7" />)}
 
-        <circle cx="-34" cy={EY} r="66" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+        {sunBall(-34, EY, 66)}
         <text x="2" y={EY + 6} fill="#78350f" fontSize="16" fontWeight="700">Sun</text>
         {rays(EY)}
         <text x="14" y="22" fill="#cbd5e1" fontSize="15" fontWeight="600">From above</text>
 
-        <circle cx={EX} cy={EY} r={R} fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 8" />
+        <circle cx={EX} cy={EY} r={R} fill="none" stroke="#8fb4e8" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="6 8" />
         {earthShadow(EY, 32, behind && !level)}
         {moonShadow(mx, my, 13, inFront && !level)}
         <text x={EX + 146} y={EY + 40} fill="#94a3b8" fontSize="13">Earth's shadow</text>
         <g transform={'translate(' + EX + ',' + EY + ')'}>
-          {body(32, '#60a5fa', '#172554')}
-          <path d="M -23 -10 q 10 -10 18 -2 q -4 12 -14 14 Z" fill="#4ade80" />
+          {body(32)}
           <text y="52" fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="middle">Earth</text>
         </g>
         {spots.map((s) => <circle key={s.i} id={'spot-' + s.i} cx={s.x} cy={s.y} r="1" fill="transparent" pointerEvents="none" />)}
@@ -142,14 +150,14 @@ function Display({ params, lumina }) {
             <line x1="14" y1="262" x2="666" y2="262" stroke="#475569" strokeWidth="1.5" />
             <text x="14" y="282" fill="#cbd5e1" fontSize="15" fontWeight="600">From the side</text>
             {["Dashed line: the Moon's", 'tilted path. It leans a', 'new way each month.', '(Tilt drawn extra big.)'].map((t, i) => <text key={t} x="536" y={274 + i * 16} fill="#22d3ee" fontSize="12.5">{t}</text>)}
-            <circle cx="-34" cy={SY} r="66" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+            {sunBall(-34, SY, 66)}
             {rays(SY).slice(1, 4)}
             <line x1="120" y1={SY} x2="520" y2={SY} stroke="#fbbf24" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="3 6" />
             <polyline points={path} fill="none" stroke="#22d3ee" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="6 6" />
             {earthShadow(SY, 26)}
             {nearLine && moonShadow(mx, SY - height, 11)}
             {farSide && sideMoon}
-            <g transform={'translate(' + EX + ',' + SY + ')'}>{body(26, '#60a5fa', '#172554')}</g>
+            <g transform={'translate(' + EX + ',' + SY + ')'}>{body(26)}</g>
             {!farSide && sideMoon}
             <text x="540" y={SY + 5} fill="#fbbf24" fontSize="13">line of sunlight</text>
           </g>
@@ -160,7 +168,7 @@ function Display({ params, lumina }) {
             <text x="340" y="440" fill="#cbd5e1" fontSize="14" fontWeight="600" textAnchor="middle">Move through one year, month by month</text>
             {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
               <g key={m} id={'month-' + m} onClick={() => { setMonth(m); playSound('pop'); }} style={{ cursor: 'pointer' }}>
-                <rect x={20 + (m - 1) * 54} y="448" width="46" height="46" rx="10" fill={m === month ? '#334155' : '#1e293b'} stroke={m === month ? '#22d3ee' : '#64748b'} strokeWidth={m === month ? 3 : 1.5} />
+                <rect x={20 + (m - 1) * 54} y="448" width="46" height="46" rx="10" fill={m === month ? '#35538f' : '#22365e'} stroke={m === month ? '#22d3ee' : '#8fb4e8'} strokeWidth={m === month ? 3 : 1.5} />
                 <text x={43 + (m - 1) * 54} y="477" fill="#e2e8f0" fontSize="17" fontWeight="700" textAnchor="middle">{m}</text>
               </g>
             ))}
@@ -171,7 +179,7 @@ function Display({ params, lumina }) {
 
         <Handle id="moon" x={mx} y={my} r={22} onDrag={drag} onDrop={drop}>
           <circle r="21" fill="#0f172a" fillOpacity="0.01" stroke="#22d3ee" strokeWidth="2" strokeDasharray="4 4" />
-          {body(14, moonColours[0], moonColours[1])}
+          {moon3(14)}
         </Handle>
         <text x={mx} y={my - 26} fill="#e2e8f0" fontSize="14" fontWeight="600" textAnchor="middle" pointerEvents="none">{moonName}</text>
       </svg>

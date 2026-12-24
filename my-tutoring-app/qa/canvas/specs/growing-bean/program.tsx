@@ -124,6 +124,13 @@ function Display({ params, lumina }) {
     setMarked((m) => (m.includes(key) ? m.filter((x) => x !== key) : m.concat([key])));
   };
 
+  // A bean leaf, broad at the stalk and pointed at the tip, growing left from (x, y).
+  const leaf = (x, y, s, turn) => (
+    <g transform={'translate(' + x + ' ' + y + ') rotate(' + turn + ') scale(' + s + ')'} strokeLinejoin="round">
+      <path d="M 0 0 C -3 -9 -12 -12 -18 -7 C -22 -4 -25 -1 -28 3 C -22 7 -14 10 -8 8 C -4 7 -1 4 0 0 Z" fill="#3fae4f" stroke="#a7f3a0" strokeWidth="1.5" />
+      <path d="M 0 0 Q -12 -1 -24 2.5 M -8 -0.5 L -12 -6 M -14 0 L -18 -4 M -9 0 L -12 5" fill="none" stroke="#c9f7c0" strokeOpacity="0.75" strokeWidth="1" strokeLinecap="round" />
+    </g>
+  );
   const plant = () => {
     const top = SOIL - h * CUBE;
     const nibbled = shownDay === nibbleDay;
@@ -131,36 +138,36 @@ function Display({ params, lumina }) {
     for (let k = 1; k < h; k += 1) {
       const y = SOIL - k * CUBE + 8;
       const rx = k % 2 === 1 ? 16 : 12;
-      leaves.push(<ellipse key={k} cx={STEM - rx - 1} cy={y} rx={rx} ry="7" fill="#4ade80" transform={'rotate(25 ' + (STEM - rx - 1) + ' ' + y + ')'} />);
+      leaves.push(<g key={k}>{leaf(STEM, y - 4, (rx * 2) / 26, -14)}</g>);
     }
     return (
       <g>
-        <line x1={STEM} y1={SOIL} x2={STEM} y2={top} stroke="#22c55e" strokeWidth="6" strokeLinecap="butt" />
+        <line x1={STEM} y1={SOIL} x2={STEM} y2={top} stroke="#2f8f3f" strokeWidth="7" /><line x1={STEM - 1.5} y1={SOIL} x2={STEM - 1.5} y2={top} stroke="#a7f3a0" strokeWidth="2" />
         {leaves}
         {nibbled ? (
           <g>
-            <rect x={STEM - 5} y={top - 1} width="10" height="4" fill="#a16207" />
-            <circle cx={STEM - 12} cy={top + 10} r="2" fill="#4ade80" />
-            <circle cx={STEM + 10} cy={top + 16} r="2" fill="#4ade80" />
+            <rect x={STEM - 5} y={top - 1} width="10" height="4" fill="#c9a24a" />
+            <circle cx={STEM - 12} cy={top + 10} r="2" fill="#3fae4f" />
+            <circle cx={STEM + 10} cy={top + 16} r="2" fill="#3fae4f" />
           </g>
         ) : (
           <g>
-            <path d={'M' + STEM + ' ' + top + ' Q ' + (STEM - 14) + ' ' + (top + 4) + ' ' + (STEM - 18) + ' ' + (top + 14) + ' Q ' + (STEM - 6) + ' ' + (top + 14) + ' ' + STEM + ' ' + top} fill="#86efac" />
-            <path d={'M' + STEM + ' ' + top + ' Q ' + (STEM + 14) + ' ' + (top + 4) + ' ' + (STEM + 18) + ' ' + (top + 14) + ' Q ' + (STEM + 6) + ' ' + (top + 14) + ' ' + STEM + ' ' + top} fill="#86efac" />
+            {leaf(STEM, top + 1, 0.86, -26)}<g transform={'translate(' + 2 * STEM + ' 0) scale(-1 1)'}>{leaf(STEM, top + 1, 0.86, -26)}</g>
           </g>
         )}
       </g>
     );
   };
 
-  const cubeStyle = (extra) => ({ position: 'absolute', width: CUBE - 2, height: CUBE - 2, borderRadius: 4, background: '#60a5fa', border: '1px solid #1e3a8a', boxSizing: 'border-box', ...extra });
+  const cubeStyle = (extra) => ({ position: 'absolute', width: CUBE - 2, height: CUBE - 2, borderRadius: 4, background: 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', border: '1.5px solid #bfdbfe', boxSizing: 'border-box', ...extra });
 
   const sceneBox = (
     <div ref={sceneRef} style={{ position: 'relative', width: SCENE_W, height: SCENE_H, flex: '0 0 auto', opacity: allMeasured ? 0.35 : 1, touchAction: 'none', userSelect: 'none' }}>
       <div style={{ position: 'absolute', left: 0, top: 0, fontSize: 20, fontWeight: 800, color: '#f1f5f9' }}>{allMeasured ? 'All days measured' : 'Day ' + (day + 1)}</div>
       <svg width={SCENE_W} height={SCENE_H} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}>
-        <rect x="20" y={SOIL} width="200" height={SCENE_H - SOIL} rx="6" fill="#92400e" />
-        <rect x="20" y={SOIL} width="200" height="8" fill="#451a03" />
+        <Art.Defs />
+        <rect x="26" y={SOIL} width="188" height="14" fill={Art.fill.soil} />{[40, 62, 84, 134, 158, 184, 202].map((x, k) => <circle key={x} cx={x} cy={SOIL + 3 + (k % 2) * 2} r="1.8" fill="#c08552" />)}
+        <rect x="20" y={SOIL + 7} width="200" height={SCENE_H - SOIL - 8} rx="4" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={'M 30 ' + (SOIL + 18) + ' H 120 M 140 ' + (SOIL + 24) + ' H 208'} stroke="#e0a26a" strokeOpacity="0.4" strokeWidth="1.3" />
         {plant()}
       </svg>
       {Array.from({ length: SLOTS }, (_, k) => (
@@ -175,7 +182,7 @@ function Display({ params, lumina }) {
       {!allMeasured ? (
         <div id="bin" onPointerDown={onBinDown} onPointerMove={onBinMove} onPointerUp={onBinUp}
           style={{ position: 'absolute', left: 236, top: SOIL - 70, width: 70, height: 66, borderRadius: 10, border: '2px solid #475569', background: '#1e293b', cursor: 'grab', display: 'flex', flexWrap: 'wrap', gap: 3, padding: 6, boxSizing: 'border-box', alignContent: 'flex-start' }}>
-          {Array.from({ length: 6 }, (_, k) => <div key={k} style={{ width: 16, height: 16, borderRadius: 3, background: '#60a5fa' }} />)}
+          {Array.from({ length: 6 }, (_, k) => <div key={k} style={{ width: 16, height: 16, borderRadius: 3, background: 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', boxShadow: 'inset 0 0 0 1px #bfdbfe' }} />)}
           <div style={{ width: '100%', textAlign: 'center', color: '#cbd5e1', fontSize: 12, marginTop: 2 }}>cubes</div>
         </div>
       ) : null}
@@ -196,7 +203,7 @@ function Display({ params, lumina }) {
               {list.map((_, k) => {
                 const key = d + '-' + k;
                 const on = marked.includes(key);
-                return <div key={key} id={'chart-' + key} onClick={() => toggleMark(key)} style={{ width: 44, height: CH - 1, borderRadius: 4, background: on ? '#f472b6' : '#60a5fa', border: '1px solid #1e3a8a', boxSizing: 'border-box', cursor: answer === 'grew' && allMeasured ? 'pointer' : 'default' }} />;
+                return <div key={key} id={'chart-' + key} onClick={() => toggleMark(key)} style={{ width: 44, height: CH - 1, borderRadius: 4, background: on ? 'linear-gradient(140deg, #fbcfe8, #ec4899 60%, #db2777)' : 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', border: '1.5px solid ' + (on ? '#fce7f3' : '#bfdbfe'), boxSizing: 'border-box', cursor: answer === 'grew' && allMeasured ? 'pointer' : 'default' }} />;
               })}
               {star === d ? starChip(false, true) : null}
             </div>
@@ -213,12 +220,12 @@ function Display({ params, lumina }) {
 
   function starChip(ghost, placed) {
     if (placed) {
-      return <div id="star" onPointerDown={onStarDown} onPointerMove={onStarMove} onPointerUp={onStarUp} style={{ fontSize: 30, lineHeight: '36px', cursor: 'grab', touchAction: 'none', userSelect: 'none', opacity: starDrag ? 0.25 : 1 }}>⭐</div>;
+      return <div id="star" onPointerDown={onStarDown} onPointerMove={onStarMove} onPointerUp={onStarUp} style={{ fontSize: 30, lineHeight: '36px', cursor: 'grab', touchAction: 'none', userSelect: 'none', opacity: starDrag ? 0.25 : 1 }}><svg width="36" height="36" viewBox="0 0 36 36" style={{ display: 'block' }}><Drawn x="18" y="18" fontSize="31" textAnchor="middle" dominantBaseline="middle">⭐</Drawn></svg></div>;
     }
     return (
       <div id={ghost ? undefined : 'star'} onPointerDown={ghost ? undefined : onStarDown} onPointerMove={ghost ? undefined : onStarMove} onPointerUp={ghost ? undefined : onStarUp}
-        style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', minHeight: 40, borderRadius: 20, background: '#fbbf24', color: '#1e293b', fontWeight: 800, fontSize: 14, whiteSpace: 'nowrap', cursor: 'grab', touchAction: 'none', userSelect: 'none', opacity: starDrag && !ghost ? 0.25 : 1, boxShadow: '0 2px 8px rgba(0,0,0,.4)' }}>
-        <span style={{ fontSize: 18 }}>⭐</span>{starWord}
+        style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', minHeight: 40, borderRadius: 20, background: '#1e293b', border: '2px solid #fbbf24', color: '#f8fafc', fontWeight: 800, fontSize: 14, whiteSpace: 'nowrap', cursor: 'grab', touchAction: 'none', userSelect: 'none', opacity: starDrag && !ghost ? 0.25 : 1, boxShadow: '0 2px 8px rgba(0,0,0,.4)' }}>
+        <svg width="28" height="28" viewBox="0 0 28 28"><Drawn x="14" y="14" fontSize="24" textAnchor="middle" dominantBaseline="middle">⭐</Drawn></svg>{starWord}
       </div>
     );
   }

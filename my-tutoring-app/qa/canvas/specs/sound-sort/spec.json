@@ -11,7 +11,8 @@
   "polish": [
     "The number under a placed card fell below the edge of its box and of the tray; cards now rest higher so every number is inside its box.",
     "canvas-eval 11-15: house look: a #0f172a stage rect in the svg instead of a #0b1220 css background and border, boxes on the #1e293b card colour, the tray a dashed place, card numbers 14px.",
-    "Judge must (11-22): low tones raised from 220/300 Hz to 330 Hz (split 550 Hz) and the volume gap widened (soft 0.03, loud 0.9), so on a tablet speaker a loud low sound is still clearly louder than a soft high one."
+    "Judge must (11-22): low tones raised from 220/300 Hz to 330 Hz (split 550 Hz) and the volume gap widened (soft 0.03, loud 0.9), so on a tablet speaker a loud low sound is still clearly louder than a soft high one.",
+    "2026-12-24, new look: the bird and the bear are drawn, the loud and soft signs are small plain shapes, the tray is wood and the sound cards are lit buttons that still all look the same. Only the drawing changed."
   ],
   "problems": [
     {

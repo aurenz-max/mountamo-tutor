@@ -17,7 +17,8 @@
     "Misrule: big or heavy things sink, small things float. Computed per problem from the thing's size and dropped where it agrees with the key (problems 3 and 6); present and different from the key on problems 1, 2, 4 and 5.",
     "Six problems, not five: a big steel block the same size as the big wooden block is added after it, so the minimal pair (problems 2 and 3) differs only in material and the answer flips.",
     "Problem 6 (transfer) is the big wooden block cut in half: two halves, each with its own tag. Its miss puts both tags on the bottom, the child who said the big wooden block sinks.",
-    "buoyancy-harbor already builds boats; this canvas isolates material against size only."
+    "buoyancy-harbor already builds boats; this canvas isolates material against size only.",
+    "2026-12-24, new look: the steel, wood, wax, stone and log, the shelf and the tank are drawn as real ones. Only the drawing changed."
   ],
   "problems": [
     {
