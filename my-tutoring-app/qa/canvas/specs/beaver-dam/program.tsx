@@ -95,8 +95,8 @@ function Display({ params, lumina }) {
 
   // ---- drawing ----
   const stick = (x1, y1, x2, y2, k) => <g key={k} style={{ pointerEvents: 'none' }}>
-    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#3b2414" strokeWidth="11" strokeLinecap="round" />
-    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#8b5a2b" strokeWidth="8" strokeLinecap="round" />
+    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#d9a066" strokeWidth="10.5" strokeLinecap="round" />
+    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#7a4a22" strokeWidth="8" strokeLinecap="round" />
     <line x1={x1} y1={y1 - 2} x2={x2} y2={y2 - 2} stroke="#c08a50" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
     <circle cx={x2} cy={y2} r="4" fill="#e7c48f" stroke="#5c3a1e" strokeWidth="1.5" />
   </g>;
@@ -112,19 +112,19 @@ function Display({ params, lumina }) {
     </g>;
   };
   const mudPacking = () => <g style={{ pointerEvents: 'none' }}>
-    <path d={`M ${DAMX - 44} ${BED} Q ${DAMX - 46} ${BED - 34} ${DAMX - 20} ${BED - 40} Q ${DAMX} ${BED - 52} ${DAMX + 22} ${BED - 38} Q ${DAMX + 46} ${BED - 32} ${DAMX + 44} ${BED} Z`} fill="#5b3a1e" />
+    <path d={`M ${DAMX - 44} ${BED} Q ${DAMX - 46} ${BED - 34} ${DAMX - 20} ${BED - 40} Q ${DAMX} ${BED - 52} ${DAMX + 22} ${BED - 38} Q ${DAMX + 46} ${BED - 32} ${DAMX + 44} ${BED} Z`} fill={Art.fill.soil} stroke="#c08a50" strokeWidth="1.6" />
     <path d={`M ${DAMX - 30} ${BED - 34} Q ${DAMX - 6} ${BED - 46} ${DAMX + 18} ${BED - 34}`} stroke="#8a5a32" strokeWidth="3" fill="none" strokeLinecap="round" />
     <ellipse cx={DAMX + 8} cy={BED - 22} rx="6" ry="3" fill="#a87447" opacity="0.6" />
   </g>;
   const lodge = (x, base, held) => <g>
     <ellipse cx={x} cy={base + 4} rx={LODGE_W / 2 + 8} ry="8" fill="url(#bdShadow)" />
-    <path d={`M ${x - LODGE_W / 2} ${base} Q ${x - LODGE_W / 2 + 6} ${base - LODGE_H} ${x} ${base - LODGE_H} Q ${x + LODGE_W / 2 - 6} ${base - LODGE_H} ${x + LODGE_W / 2} ${base} Z`} fill="#5b3a1e" stroke={held ? '#e2e8f0' : '#3b2414'} strokeWidth="2.5" />
+    <path d={`M ${x - LODGE_W / 2} ${base} Q ${x - LODGE_W / 2 + 6} ${base - LODGE_H} ${x} ${base - LODGE_H} Q ${x + LODGE_W / 2 - 6} ${base - LODGE_H} ${x + LODGE_W / 2} ${base} Z`} fill="#5b3a1e" stroke={held ? '#ffffff' : '#c08a50'} strokeWidth="2.5" />
     {[0, 1, 2, 3, 4, 5].map(k => {
       const yy = base - 18 - k * 24, half = (LODGE_W / 2 - 8) * Math.sqrt(Math.max(0.05, 1 - ((k * 24 + 18) / LODGE_H) ** 2));
       return <g key={k}>{stick(x - half, yy + (k % 2 ? 5 : -4), x + half, yy + (k % 2 ? -5 : 4), 'l' + k)}</g>;
     })}
     <path d={`M ${x - LODGE_W / 2} ${base} Q ${x - LODGE_W / 2 + 6} ${base - LODGE_H} ${x} ${base - LODGE_H} Q ${x + LODGE_W / 2 - 6} ${base - LODGE_H} ${x + LODGE_W / 2} ${base} Z`} fill="url(#bdShade)" style={{ pointerEvents: 'none' }} />
-    <path d={`M ${x - 19} ${base} V ${base - DOOR_H + 19} Q ${x - 19} ${base - DOOR_H} ${x} ${base - DOOR_H} Q ${x + 19} ${base - DOOR_H} ${x + 19} ${base - DOOR_H + 19} V ${base} Z`} fill="#0b0f19" stroke="#2a1a0e" strokeWidth="3" />
+    <path d={`M ${x - 19} ${base} V ${base - DOOR_H + 19} Q ${x - 19} ${base - DOOR_H} ${x} ${base - DOOR_H} Q ${x + 19} ${base - DOOR_H} ${x + 19} ${base - DOOR_H + 19} V ${base} Z`} fill="#0b0f19" stroke="#c08a50" strokeWidth="2.5" />
   </g>;
   const stickPile = () => <g id="pile-sticks" onPointerDown={e => grab({ what: 'stick' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
     <rect x="14" y={TOP - 58} width="92" height="62" fill="transparent" />
@@ -134,11 +134,11 @@ function Display({ params, lumina }) {
   const mudPile = () => <g id="pile-mud" onPointerDown={e => grab({ what: 'mud' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
     <rect x="116" y={TOP - 50} width="70" height="54" fill="transparent" />
     <ellipse cx="151" cy={TOP + 2} rx="36" ry="6" fill="url(#bdShadow)" />
-    <path d={`M 120 ${TOP} Q 122 ${TOP - 30} 140 ${TOP - 34} Q 152 ${TOP - 48} 166 ${TOP - 32} Q 184 ${TOP - 26} 182 ${TOP} Z`} fill="#5b3a1e" />
+    <path d={`M 120 ${TOP} Q 122 ${TOP - 30} 140 ${TOP - 34} Q 152 ${TOP - 48} 166 ${TOP - 32} Q 184 ${TOP - 26} 182 ${TOP} Z`} fill={Art.fill.soil} stroke="#c08a50" strokeWidth="1.8" />
     <path d={`M 132 ${TOP - 26} Q 148 ${TOP - 38} 164 ${TOP - 26}`} stroke="#8a5a32" strokeWidth="3" fill="none" strokeLinecap="round" />
     <ellipse cx="160" cy={TOP - 14} rx="7" ry="3" fill="#a87447" opacity="0.6" />
   </g>;
-  const emoji = (ch, x, y, size, key) => <text key={key} x={x} y={y} fontSize={size} textAnchor="middle" dominantBaseline="middle" style={{ pointerEvents: 'none' }}>{ch}</text>;
+  const emoji = (ch, x, y, size, key) => <Drawn key={key} x={x} y={y} fontSize={size} textAnchor="middle" dominantBaseline="middle" style={{ pointerEvents: 'none' }}>{ch}</Drawn>;
 
   const animalSpot = a => {
     if (drag && drag.what === 'animal' && drag.id === a) return { x: drag.x, y: drag.y };
@@ -163,21 +163,21 @@ function Display({ params, lumina }) {
           <radialGradient id="bdShadow"><stop offset="0" stopColor="#000000" stopOpacity="0.55" /><stop offset="1" stopColor="#000000" stopOpacity="0" /></radialGradient>
           <style>{`.bdFlow{animation:bdFlow 1.6s linear infinite}@keyframes bdFlow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-28}}`}</style>
         </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={BED} fill="url(#bdSky)" />
+        <Art.Sky w={W} h={BED} time="night" />
         {[[60, 40], [150, 70], [250, 30], [330, 82], [420, 46], [520, 24], [600, 66], [660, 34], [300, 120], [470, 104]].map(([x, y], k) => <circle key={'star' + k} cx={x} cy={y} r={k % 3 ? 1.4 : 2} fill="#e2e8f0" opacity="0.7" />)}
-        <circle cx="560" cy="64" r="22" fill="#fef9c3" opacity="0.9" />
-        <circle cx="560" cy="64" r="40" fill="#fef9c3" opacity="0.08" />
+        <g transform="translate(560 64)"><circle r="46" fill={Art.fill.glow} opacity="0.6" /><circle r="22" fill="#d9dfe8" /><g fill="#a9b4c6"><ellipse cx="-7" cy="-7" rx="7" ry="6" /><ellipse cx="5" cy="-9" rx="5" ry="4" /><ellipse cx="-9" cy="4" rx="5" ry="6" /><ellipse cx="6" cy="3" rx="3.6" ry="3" /></g><circle r="22" fill={Art.fill.sheen} stroke="#fffbea" strokeWidth="1.6" /></g>
         {/* far hills in haze and trees */}
-        <path d={`M 0 190 Q 120 120 240 170 Q 360 110 480 160 Q 590 120 680 150 V 330 H 0 Z`} fill="#1f3b3a" opacity="0.7" />
-        <path d={`M 0 230 Q 150 180 300 220 Q 460 180 680 215 V 360 H 0 Z`} fill="#24483a" opacity="0.85" />
+        <path d={`M 0 190 Q 120 120 240 170 Q 360 110 480 160 Q 590 120 680 150 V 330 H 0 Z`} fill="#12365a" stroke="#67c5d8" strokeOpacity="0.5" strokeWidth="1.6" />
+        <path d={`M 0 230 Q 150 180 300 220 Q 460 180 680 215 V 360 H 0 Z`} fill="#15493d" stroke="#5fd6a4" strokeOpacity="0.7" strokeWidth="1.6" />
         {[520, 560, 610, 650].map((x, k) => <g key={'tree' + k} opacity="0.9">
-          <rect x={x - 3} y={220 - (k % 2) * 14} width="6" height="40" fill="#3b2a1a" />
-          <path d={`M ${x} ${150 - (k % 2) * 14} L ${x + 22} ${226 - (k % 2) * 14} H ${x - 22} Z`} fill="#166534" />
-          <path d={`M ${x} ${150 - (k % 2) * 14} L ${x + 22} ${226 - (k % 2) * 14} H ${x - 22} Z`} fill="url(#bdShade)" />
+          <rect x={x - 3} y={220 - (k % 2) * 14} width="6" height="40" fill="#6b4226" />
+          <path d={`M ${x} ${150 - (k % 2) * 14} L ${x + 22} ${226 - (k % 2) * 14} H ${x - 22} Z`} fill="#1d6b46" />
+          <path d={`M ${x} ${150 - (k % 2) * 14} L ${x + 22} ${226 - (k % 2) * 14} H ${x - 22} Z`} fill="url(#bdShade)" stroke="#7be0b0" strokeOpacity="0.8" strokeWidth="1.6" strokeLinejoin="round" />
         </g>)}
         {/* the far side of the valley floor, right of the dam */}
-        <path d={`M ${DAMX} ${BED - 4} L ${W} ${BED + 6} V ${H} H ${DAMX} Z`} fill="#4d5a2b" />
+        <path d={`M ${DAMX} ${BED - 4} L ${W} ${BED + 6} V ${H} H ${DAMX} Z`} fill="#2f5a34" />
         {/* streambed */}
         <rect x={BX1 - 10} y={BED} width={W - BX1 + 10} height={H - BED} fill="#44403c" />
         <path d={`M ${BX1 - 10} ${BED} H ${DAMX} L ${W} ${BED + 12}`} stroke="#78716c" strokeWidth="3" fill="none" />
@@ -189,23 +189,23 @@ function Display({ params, lumina }) {
           {drag && drag.what === 'lodge' ? lodge(drag.x, drag.y + LODGE_H / 2, true) : lodge(lodgeX, lodgeBase, false)}
         </g>}
         {/* left bank: grass top face and earth front */}
-        <path d={`M 0 ${TOP} H ${BX0} L ${BX1} ${BED} L ${BX1 + 10} ${H} H 0 Z`} fill="#5b4632" style={{ pointerEvents: 'none' }} />
+        <path d={`M 0 ${TOP} H ${BX0} L ${BX1} ${BED} L ${BX1 + 10} ${H} H 0 Z`} fill={Art.fill.soil} style={{ pointerEvents: 'none' }} />
         <path d={`M 0 ${TOP} H ${BX0} L ${BX1} ${BED} L ${BX1 + 10} ${H} H 0 Z`} fill="url(#bdShade)" style={{ pointerEvents: 'none' }} />
-        <path d={`M 0 ${TOP - 8} H ${BX0 + 6} L ${BX0 + 2} ${TOP} H 0 Z`} fill="#65a30d" />
-        <path d={`M 0 ${TOP} H ${BX0} L ${BX1} ${BED}`} stroke="#4d7c0f" strokeWidth="5" fill="none" />
-        {[230, 252, 270].map((x, k) => <path key={'reed' + k} d={`M ${x} ${ground(x)} q -3 -30 ${2 + k} -44`} stroke="#65a30d" strokeWidth="3" fill="none" />)}
-        {[40, 110, 170].map((x, k) => <path key={'grass' + k} d={`M ${x} ${TOP - 6} l -4 -10 M ${x + 4} ${TOP - 6} l 2 -12 M ${x + 8} ${TOP - 6} l 5 -9`} stroke="#84cc16" strokeWidth="2" />)}
+        <path d={`M 0 ${TOP - 8} H ${BX0 + 6} L ${BX0 + 2} ${TOP} H 0 Z`} fill="#23703f" stroke="#7be38f" strokeWidth="1.8" />
+        <path d={`M 0 ${TOP} H ${BX0} L ${BX1} ${BED}`} stroke="#2f8a4e" strokeWidth="4" fill="none" />
+        {[230, 252, 270].map((x, k) => <path key={'reed' + k} d={`M ${x} ${ground(x)} q -3 -30 ${2 + k} -44`} stroke="#7be38f" strokeWidth="3" fill="none" strokeLinecap="round" />)}
+        {[40, 110, 170].map((x, k) => <path key={'grass' + k} d={`M ${x} ${TOP - 6} l -4 -10 M ${x + 4} ${TOP - 6} l 2 -12 M ${x + 8} ${TOP - 6} l 5 -9`} stroke="#7be38f" strokeWidth="2" strokeLinecap="round" />)}
         {/* the beaver sitting up on the streambed, BEAVER_H tall: its head is out of the water until the pond is deeper than it */}
         {beaver && <g transform={`translate(340 ${BED})`} style={{ pointerEvents: 'none' }}>
-          <ellipse cx="-22" cy="-5" rx="19" ry="6" fill="#4a2e14" transform="rotate(-8 -22 -5)" />
+          <ellipse cx="-22" cy="-5" rx="19" ry="6" fill="#4a2e14" stroke="#b98657" strokeWidth="1.2" transform="rotate(-8 -22 -5)" />
           <path d="M -36 -7 L -10 -3 M -32 -2 L -12 -8 M -26 -10 L -22 0" stroke="#2b1a0b" strokeWidth="1" opacity="0.6" />
-          <ellipse cx="0" cy="-24" rx="17" ry="22" fill="#8b5a2b" />
+          <ellipse cx="0" cy="-24" rx="17" ry="22" fill="#8b5a2b" stroke="#dba36a" strokeWidth="1.5" />
           <ellipse cx="4" cy="-20" rx="10" ry="15" fill="#a87442" />
           <ellipse cx="-6" cy="-30" rx="6" ry="12" fill="#fff" opacity="0.12" />
           <ellipse cx="-4" cy="-2" rx="9" ry="3" fill="#3b2410" />
           <ellipse cx="10" cy="-30" rx="4.5" ry="3.5" fill="#6b4220" />
-          <circle cx="4" cy="-50" r="12" fill="#8b5a2b" />
-          <circle cx="-4" cy="-59" r="3.5" fill="#6b4220" /><circle cx="11" cy="-59" r="3.5" fill="#6b4220" />
+          <circle cx="-4" cy="-58.5" r="3.5" fill="#6b4220" stroke="#dba36a" strokeWidth="1.2" /><circle cx="11" cy="-58.5" r="3.5" fill="#6b4220" stroke="#dba36a" strokeWidth="1.2" />
+          <circle cx="4" cy="-50" r="11.3" fill="#8b5a2b" stroke="#dba36a" strokeWidth="1.4" />
           <ellipse cx="12" cy="-46" rx="6.5" ry="4.5" fill="#a87442" />
           <circle cx="17" cy="-48" r="2.4" fill="#1c1917" />
           <circle cx="7" cy="-53" r="2" fill="#111827" /><circle cx="7.6" cy="-53.6" r="0.7" fill="#fff" />
@@ -227,11 +227,11 @@ function Display({ params, lumina }) {
         {mud && mudPacking()}
         {layers > 0 && !sealed && <path className="bdFlow" d={`M ${DAMX - 8} ${BED - 10} Q ${DAMX + 40} ${BED - 12} ${DAMX + 70} ${BED - 2}`} stroke="#38bdf8" strokeWidth="7" fill="none" opacity="0.7" strokeLinecap="round" />}
         {sealed && <path className="bdFlow" d={`M ${DAMX - damHalf(layers - 1)} ${damTop + 2} Q ${DAMX + 10} ${damTop - 2} ${DAMX + damHalf(layers - 1) + 4} ${damTop + 8} L ${DAMX + damHalf(0) + 6} ${BED - 6}`} stroke="#7dd3fc" strokeWidth="4" fill="none" opacity="0.45" strokeLinecap="round" />}
-        {mode === 'animals' && layers > 0 && emoji('🦫', DAMX, damTop - 18, 36, 'beaver-top')}
+        {mode === 'animals' && layers > 0 && emoji('🦫', DAMX, damTop - 20, 52, 'beaver-top')}
         {/* loose things on the bank */}
         {Array.from({ length: bankSticks }, (_, k) => { const x = BX0 + 10 + k * 13, y = ground(x); return stick(x - 26, y - 4 - k * 2, x + 18, y + 6 - k * 2, 'bank' + k); })}
         {Array.from({ length: bankMud }, (_, k) => { const x = BX0 + 20 + k * 22, y = ground(x); return <ellipse key={'bm' + k} cx={x} cy={y - 4} rx="13" ry="7" fill="#5b3a1e" />; })}
-        {fox && emoji('🦊', 182, TOP - 26, 44, 'fox')}
+        {fox && emoji('🦊', 182, TOP - 28, 60, 'fox')}
         {/* supplies */}
         {mode === 'build' && stickPile()}
         {mode === 'build' && hasMud && mudPile()}
@@ -239,7 +239,7 @@ function Display({ params, lumina }) {
         {mode === 'animals' && animals.map(a => { const s = animalSpot(a); return <g key={a} id={'animal-' + a} onPointerDown={e => grab({ what: 'animal', id: a }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} style={{ cursor: 'grab', touchAction: 'none' }}>
           <circle cx={s.x} cy={s.y} r="24" fill="transparent" />
           <ellipse cx={s.x} cy={s.y + 20} rx="16" ry="4" fill="url(#bdShadow)" />
-          {emoji(EMOJI[a] || '🐾', s.x, s.y, 38)}
+          {emoji(EMOJI[a] || '🐸', s.x, s.y + 4, 40)}
         </g>; })}
         {mode === 'animals' && inPond.map((a, k) => <path key={'wet' + a} d={`M ${pondLeft + 30 + k * 52} ${surface + 2} q 20 6 40 0`} stroke="#bae6fd" strokeWidth="2" fill="none" />)}
         {/* things in flight */}

@@ -21,7 +21,8 @@
     "The decomposer (problem 5) gets energy from two arrows (fallen oak leaves and a dead bird); the ask says what a mushroom feeds on, since a child may not know.",
     "Transfer (problem 6) is a food web: if every rabbit were gone, who loses energy (grass, fox or owl). The rabbit stays drawn so its arrows can still be set.",
     "Names on a two-row picture sit above the top row, clear of the slanted arrows. The viewBox height follows each problem's rows.",
-    "canvas-eval 11-16: every chain was drawn food on the left, eater on the right, so on every proof all arrows pointed right (or down): pointing every arrow to the right met Check on all six problems without the rule. Problems 2, 5 and 6 are now drawn mirrored (sun on the right, energy flowing left), so the screen direction no longer gives the answer; problems 3 and 4 keep the same picture for the minimal pair. The binary-arrow monkey hits (1-2 of 8 on problems 1-3) are luck on two to four toggles, not a shortcut."
+    "canvas-eval 11-16: every chain was drawn food on the left, eater on the right, so on every proof all arrows pointed right (or down): pointing every arrow to the right met Check on all six problems without the rule. Problems 2, 5 and 6 are now drawn mirrored (sun on the right, energy flowing left), so the screen direction no longer gives the answer; problems 3 and 4 keep the same picture for the minimal pair. The binary-arrow monkey hits (1-2 of 8 on problems 1-3) are luck on two to four toggles, not a shortcut.",
+    "2026-12-24, new look: every plant and animal is drawn, each on a lit disc; the arrows are as they were. Only the drawing changed."
   ],
   "problems": [
     {
