@@ -23,19 +23,22 @@
       "name": "Blade",
       "color": "#f472b6",
       "x": 39.6,
-      "y": 15.2
+      "y": 15.2,
+      "tells": "It is thin and very sharp."
      },
      {
       "name": "Head",
       "color": "#60a5fa",
       "x": 60.9,
-      "y": 19.7
+      "y": 19.7,
+      "tells": "It is heavy, so it hits hard."
      },
      {
       "name": "Handle",
       "color": "#fbbf24",
       "x": 47.6,
-      "y": 62.2
+      "y": 62.2,
+      "tells": "It is long, so you can swing."
      }
     ]
    }
@@ -65,25 +68,29 @@
       "name": "Straps",
       "color": "#fb923c",
       "x": 44.1,
-      "y": 5.1
+      "y": 5.1,
+      "tells": "They go over your shoulders."
      },
      {
       "name": "Zipper",
       "color": "#f472b6",
       "x": 88.6,
-      "y": 26.6
+      "y": 26.6,
+      "tells": "It opens and closes the bag."
      },
      {
       "name": "Pocket",
       "color": "#22d3ee",
       "x": 54.4,
-      "y": 76.6
+      "y": 76.6,
+      "tells": "It holds small things."
      },
      {
       "name": "Big pocket",
       "color": "#c084fc",
       "x": 47.8,
-      "y": 38.8
+      "y": 38.8,
+      "tells": "It holds books and lunch."
      }
     ]
    },
@@ -96,19 +103,22 @@
       "name": "Books",
       "color": "#60a5fa",
       "x": 40.8,
-      "y": 51.6
+      "y": 51.6,
+      "tells": "They are heavy, so they go at the back."
      },
      {
       "name": "Lunch box",
       "color": "#fb923c",
       "x": 44.9,
-      "y": 84.7
+      "y": 84.7,
+      "tells": "It keeps your food from squashing."
      },
      {
       "name": "Bottle",
       "color": "#22d3ee",
       "x": 74.6,
-      "y": 71.8
+      "y": 71.8,
+      "tells": "It holds your water."
      }
     ]
    }
@@ -138,19 +148,22 @@
       "name": "Balloon",
       "color": "#f472b6",
       "x": 49.9,
-      "y": 26.4
+      "y": 26.4,
+      "tells": "It is thin, stretchy rubber."
      },
      {
       "name": "Knot",
       "color": "#fbbf24",
       "x": 58.2,
-      "y": 66
+      "y": 66,
+      "tells": "It keeps the gas in."
      },
      {
       "name": "String",
       "color": "#22d3ee",
       "x": 44.2,
-      "y": 97.7
+      "y": 97.7,
+      "tells": "It is for holding on."
      }
     ]
    },
@@ -163,7 +176,8 @@
       "name": "Helium",
       "color": "#22d3ee",
       "x": 53.7,
-      "y": 40.3
+      "y": 40.3,
+      "tells": "It is a gas lighter than air."
      }
     ]
    }
@@ -195,19 +209,22 @@
       "name": "Handle",
       "color": "#f472b6",
       "x": 11.7,
-      "y": 29.2
+      "y": 29.2,
+      "tells": "It goes over the top for carrying."
      },
      {
       "name": "Rim",
       "color": "#22d3ee",
       "x": 54,
-      "y": 58.7
+      "y": 58.7,
+      "tells": "It holds the edge together."
      },
      {
       "name": "Weave",
       "color": "#fbbf24",
       "x": 50.9,
-      "y": 79.7
+      "y": 79.7,
+      "tells": "It goes over, under, over, under."
      }
     ]
    }
@@ -236,13 +253,15 @@
       "name": "Bumpy skin",
       "color": "#fbbf24",
       "x": 32.6,
-      "y": 28.1
+      "y": 28.1,
+      "tells": "It helps your fingers grip."
      },
      {
       "name": "Lines",
       "color": "#60a5fa",
       "x": 53.4,
-      "y": 70.6
+      "y": 70.6,
+      "tells": "They are where the pieces meet."
      }
     ]
    },
@@ -255,13 +274,15 @@
       "name": "Air bag",
       "color": "#22d3ee",
       "x": 39.3,
-      "y": 31.8
+      "y": 31.8,
+      "tells": "It is full of squashed air."
      },
      {
       "name": "Threads",
       "color": "#fb923c",
       "x": 19.8,
-      "y": 38.7
+      "y": 38.7,
+      "tells": "They keep the ball round."
      }
     ]
    }
@@ -290,25 +311,29 @@
       "name": "Plus end",
       "color": "#f472b6",
       "x": 53.3,
-      "y": 5.2
+      "y": 5.2,
+      "tells": "It is the end with the bump."
      },
      {
       "name": "Signs",
       "color": "#22d3ee",
       "x": 50.2,
-      "y": 28.7
+      "y": 28.7,
+      "tells": "They show which way round it goes."
      },
      {
       "name": "Case",
       "color": "#fbbf24",
       "x": 49.7,
-      "y": 57.3
+      "y": 57.3,
+      "tells": "It keeps everything in."
      },
      {
       "name": "Minus end",
       "color": "#c084fc",
       "x": 54.9,
-      "y": 97.5
+      "y": 97.5,
+      "tells": "It is flat."
      }
     ]
    },
@@ -321,25 +346,29 @@
       "name": "Plus end",
       "color": "#f472b6",
       "x": 53.3,
-      "y": 5.2
+      "y": 5.2,
+      "tells": "It is joined to the dark paste."
      },
      {
       "name": "Metal pin",
       "color": "#22d3ee",
       "x": 49.7,
-      "y": 50.3
+      "y": 50.3,
+      "tells": "It carries electricity to the flat end."
      },
      {
       "name": "Zinc",
       "color": "#c084fc",
       "x": 65.2,
-      "y": 40.1
+      "y": 40.1,
+      "tells": "It is a soft gray metal."
      },
      {
       "name": "Dark paste",
       "color": "#fbbf24",
       "x": 49.7,
-      "y": 77.4
+      "y": 77.4,
+      "tells": "It takes in what the zinc gives."
      }
     ]
    }
@@ -369,25 +398,29 @@
       "name": "Pillow",
       "color": "#f472b6",
       "x": 75.1,
-      "y": 32.9
+      "y": 32.9,
+      "tells": "It is soft for your head."
      },
      {
       "name": "Quilt",
       "color": "#60a5fa",
       "x": 54.3,
-      "y": 46.5
+      "y": 46.5,
+      "tells": "It keeps you warm."
      },
      {
       "name": "Mattress",
       "color": "#22d3ee",
       "x": 83.4,
-      "y": 45.4
+      "y": 45.4,
+      "tells": "It is the soft part you lie on."
      },
      {
       "name": "Frame",
       "color": "#fb923c",
       "x": 12.8,
-      "y": 60.6
+      "y": 60.6,
+      "tells": "It keeps the bed off the floor."
      }
     ]
    },
@@ -400,19 +433,22 @@
       "name": "Springs",
       "color": "#c084fc",
       "x": 28.5,
-      "y": 64.6
+      "y": 64.6,
+      "tells": "They squash down and push back up."
      },
      {
       "name": "Slats",
       "color": "#fb923c",
       "x": 28.8,
-      "y": 77.8
+      "y": 77.8,
+      "tells": "They hold up the mattress."
      },
      {
       "name": "Soft filling",
       "color": "#f472b6",
       "x": 72.6,
-      "y": 32
+      "y": 32,
+      "tells": "It makes the pillow puffy."
      }
     ]
    }
@@ -442,7 +478,8 @@
       "name": "Stand",
       "color": "#60a5fa",
       "x": 11.9,
-      "y": 89.5
+      "y": 89.5,
+      "tells": "It holds the bell up high."
      },
      {
       "name": "Hook",
@@ -452,19 +489,22 @@
       "put": {
        "x": 70,
        "y": 12
-      }
+      },
+      "tells": "It lets the bell swing."
      },
      {
       "name": "Bell",
       "color": "#fbbf24",
       "x": 51.3,
-      "y": 38.6
+      "y": 38.6,
+      "tells": "It shakes and makes the sound."
      },
      {
       "name": "Clapper",
       "color": "#c084fc",
       "x": 51.9,
-      "y": 63.3
+      "y": 63.3,
+      "tells": "It hits the bell."
      }
     ]
    },
@@ -477,13 +517,15 @@
       "name": "Clapper",
       "color": "#c084fc",
       "x": 51.2,
-      "y": 61.8
+      "y": 61.8,
+      "tells": "It swings and hits the metal."
      },
      {
       "name": "Hook",
       "color": "#f472b6",
       "x": 51.8,
-      "y": 12.3
+      "y": 12.3,
+      "tells": "It lets the bell swing."
      }
     ]
    }
@@ -644,25 +686,29 @@
       "name": "Lid",
       "color": "#22d3ee",
       "x": 30.2,
-      "y": 15
+      "y": 15,
+      "tells": "It lifts up and keeps rain out."
      },
      {
       "name": "Arrows",
       "color": "#fbbf24",
       "x": 62.7,
-      "y": 55.4
+      "y": 55.4,
+      "tells": "They mean we use it again."
      },
      {
       "name": "Bin",
       "color": "#60a5fa",
       "x": 33.9,
-      "y": 44.1
+      "y": 44.1,
+      "tells": "It holds paper, cans and bottles."
      },
      {
       "name": "Wheels",
       "color": "#c084fc",
       "x": 13.1,
-      "y": 84.4
+      "y": 84.4,
+      "tells": "They make a heavy bin easy to move."
      }
     ]
    }
@@ -694,25 +740,29 @@
       "name": "Front cover",
       "color": "#60a5fa",
       "x": 53.7,
-      "y": 47.1
+      "y": 47.1,
+      "tells": "It shows what the book is about."
      },
      {
       "name": "Pages",
       "color": "#fbbf24",
       "x": 14.8,
-      "y": 14.9
+      "y": 14.9,
+      "tells": "They have the words and pictures."
      },
      {
       "name": "Spine",
       "color": "#f472b6",
       "x": 8.9,
-      "y": 45.8
+      "y": 45.8,
+      "tells": "It holds the book together."
      },
      {
       "name": "Back cover",
       "color": "#22d3ee",
       "x": 85.9,
-      "y": 4.3
+      "y": 4.3,
+      "tells": "It keeps the last page safe."
      }
     ]
    },
@@ -725,19 +775,22 @@
       "name": "Page bundles",
       "color": "#fbbf24",
       "x": 51.8,
-      "y": 40.2
+      "y": 40.2,
+      "tells": "They are sheets folded together."
      },
      {
       "name": "Thread",
       "color": "#f472b6",
       "x": 8.6,
-      "y": 36
+      "y": 36,
+      "tells": "It sews the bundles together."
      },
      {
       "name": "Glue",
       "color": "#c084fc",
       "x": 11.7,
-      "y": 45.4
+      "y": 45.4,
+      "tells": "It sticks the pages to the spine."
      }
     ]
    }
@@ -768,31 +821,36 @@
       "name": "Top",
       "color": "#f472b6",
       "x": 92.5,
-      "y": 11.8
+      "y": 11.8,
+      "tells": "It is where your foot goes in."
      },
      {
       "name": "Stripe",
       "color": "#22d3ee",
       "x": 75,
-      "y": 37.3
+      "y": 37.3,
+      "tells": "It is just for looks."
      },
      {
       "name": "Rubber",
       "color": "#fbbf24",
       "x": 62.8,
-      "y": 70.4
+      "y": 70.4,
+      "tells": "It keeps the water out."
      },
      {
       "name": "Heel",
       "color": "#c084fc",
       "x": 77.6,
-      "y": 94.2
+      "y": 94.2,
+      "tells": "It is a bit higher at the back."
      },
      {
       "name": "Sole",
       "color": "#60a5fa",
       "x": 4.9,
-      "y": 93.2
+      "y": 93.2,
+      "tells": "It grips the wet ground."
      }
     ]
    }
@@ -824,19 +882,22 @@
       "name": "Loops",
       "color": "#f472b6",
       "x": 20.9,
-      "y": 33.7
+      "y": 33.7,
+      "tells": "They are folds of ribbon."
      },
      {
       "name": "Knot",
       "color": "#c084fc",
       "x": 51,
-      "y": 37.1
+      "y": 37.1,
+      "tells": "It holds the loops together."
      },
      {
       "name": "Tails",
       "color": "#22d3ee",
       "x": 72.2,
-      "y": 77.5
+      "y": 77.5,
+      "tells": "They are the two loose ends."
      }
     ]
    }
@@ -865,13 +926,15 @@
       "name": "Flaps",
       "color": "#fbbf24",
       "x": 49.1,
-      "y": 57.1
+      "y": 57.1,
+      "tells": "They fold in to close the top."
      },
      {
       "name": "Sides",
       "color": "#60a5fa",
       "x": 34.7,
-      "y": 26.2
+      "y": 26.2,
+      "tells": "They are flat and stand up straight."
      }
     ]
    }
@@ -905,19 +968,22 @@
       "name": "Loaf",
       "color": "#fb923c",
       "x": 76,
-      "y": 29.5
+      "y": 29.5,
+      "tells": "It is the whole bread."
      },
      {
       "name": "Soft middle",
       "color": "#fbbf24",
       "x": 21,
-      "y": 55.7
+      "y": 55.7,
+      "tells": "It is full of tiny bubbles."
      },
      {
       "name": "Crust",
       "color": "#c084fc",
       "x": 46.7,
-      "y": 43.3
+      "y": 43.3,
+      "tells": "It is the brown outside."
      }
     ]
    }
@@ -946,31 +1012,36 @@
       "name": "Towers",
       "color": "#f472b6",
       "x": 28.8,
-      "y": 66.3
+      "y": 66.3,
+      "tells": "They are tall and hold up everything."
      },
      {
       "name": "Main cables",
       "color": "#fbbf24",
       "x": 85.7,
-      "y": 41.7
+      "y": 41.7,
+      "tells": "They are thick ropes made of steel."
      },
      {
       "name": "Hangers",
       "color": "#22d3ee",
       "x": 23.7,
-      "y": 54.3
+      "y": 54.3,
+      "tells": "They hang the road from the cables."
      },
      {
       "name": "Road",
       "color": "#c084fc",
       "x": 5.6,
-      "y": 63.2
+      "y": 63.2,
+      "tells": "It is where the cars go."
      },
      {
       "name": "Feet",
       "color": "#fb923c",
       "x": 26,
-      "y": 75.2
+      "y": 75.2,
+      "tells": "They stand on hard rock under the water."
      }
     ]
    }
@@ -1001,25 +1072,29 @@
       "name": "Handle",
       "color": "#fbbf24",
       "x": 30.9,
-      "y": 6.9
+      "y": 6.9,
+      "tells": "It is for lifting."
      },
      {
       "name": "Rim",
       "color": "#f472b6",
       "x": 55.7,
-      "y": 49.3
+      "y": 49.3,
+      "tells": "It is the strong top edge."
      },
      {
       "name": "Water",
       "color": "#22d3ee",
       "x": 52.9,
-      "y": 44.4
+      "y": 44.4,
+      "tells": "It stays in because there are no holes."
      },
      {
       "name": "Bucket",
       "color": "#60a5fa",
       "x": 51.1,
-      "y": 74.8
+      "y": 74.8,
+      "tells": "It is wide at the top for pouring."
      }
     ]
    }
@@ -1166,31 +1241,36 @@
       "name": "Candles",
       "color": "#22d3ee",
       "x": 33.4,
-      "y": 16.5
+      "y": 16.5,
+      "tells": "They burn until you blow them out."
      },
      {
       "name": "Icing",
       "color": "#f472b6",
       "x": 57.3,
-      "y": 54.9
+      "y": 54.9,
+      "tells": "It is sweet and smooth."
      },
      {
       "name": "Cake",
       "color": "#fbbf24",
       "x": 41.6,
-      "y": 73.4
+      "y": 73.4,
+      "tells": "It is soft and baked in the oven."
      },
      {
       "name": "Cream",
       "color": "#c084fc",
       "x": 51.6,
-      "y": 87.9
+      "y": 87.9,
+      "tells": "It is squeezed out in little puffs."
      },
      {
       "name": "Plate",
       "color": "#60a5fa",
       "x": 6.8,
-      "y": 77.3
+      "y": 77.3,
+      "tells": "It holds the cake."
      }
     ]
    },
@@ -1203,25 +1283,29 @@
       "name": "Top cake",
       "color": "#fbbf24",
       "x": 50.8,
-      "y": 51.2
+      "y": 51.2,
+      "tells": "It is a round of soft cake."
      },
      {
       "name": "Cream",
       "color": "#22d3ee",
       "x": 54.1,
-      "y": 73.2
+      "y": 73.2,
+      "tells": "It is soft and sticks the layers."
      },
      {
       "name": "Jam",
       "color": "#f472b6",
       "x": 53.5,
-      "y": 76.4
+      "y": 76.4,
+      "tells": "It is sweet, sticky fruit."
      },
      {
       "name": "Bottom cake",
       "color": "#fb923c",
       "x": 52,
-      "y": 83.3
+      "y": 83.3,
+      "tells": "It holds up all the rest."
      }
     ]
    }
@@ -1250,37 +1334,43 @@
       "name": "Button",
       "color": "#f472b6",
       "x": 20.2,
-      "y": 15.7
+      "y": 15.7,
+      "tells": "It takes the picture."
      },
      {
       "name": "Flash",
       "color": "#fbbf24",
       "x": 52,
-      "y": 12.3
+      "y": 12.3,
+      "tells": "It makes a quick, bright light."
      },
      {
       "name": "Dial",
       "color": "#fb923c",
       "x": 84.3,
-      "y": 14
+      "y": 14,
+      "tells": "It picks how the camera works."
      },
      {
       "name": "Lens",
       "color": "#60a5fa",
       "x": 44.2,
-      "y": 51
+      "y": 51,
+      "tells": "It lets in light and makes it sharp."
      },
      {
       "name": "Glass",
       "color": "#22d3ee",
       "x": 67,
-      "y": 65.8
+      "y": 65.8,
+      "tells": "It is clear and curved."
      },
      {
       "name": "Body",
       "color": "#c084fc",
       "x": 19.5,
-      "y": 42.2
+      "y": 42.2,
+      "tells": "It keeps other light out."
      }
     ]
    },
@@ -1293,31 +1383,36 @@
       "name": "Light",
       "color": "#fbbf24",
       "x": 86.4,
-      "y": 90.9
+      "y": 90.9,
+      "tells": "It comes from what you point at."
      },
      {
       "name": "Lens glasses",
       "color": "#22d3ee",
       "x": 70.4,
-      "y": 59.6
+      "y": 59.6,
+      "tells": "They bend the light to make it sharp."
      },
      {
       "name": "Shutter",
       "color": "#f472b6",
       "x": 41.6,
-      "y": 45.2
+      "y": 45.2,
+      "tells": "It opens and shuts very fast."
      },
      {
       "name": "Sensor",
       "color": "#c084fc",
       "x": 40.2,
-      "y": 58
+      "y": 58,
+      "tells": "It turns light into a picture."
      },
      {
       "name": "Battery",
       "color": "#fb923c",
       "x": 17.8,
-      "y": 54.9
+      "y": 54.9,
+      "tells": "It gives the camera its power."
      }
     ]
    }
@@ -1348,19 +1443,22 @@
       "name": "Lid",
       "color": "#22d3ee",
       "x": 55.5,
-      "y": 12.4
+      "y": 12.4,
+      "tells": "It peels off when you pull the ring."
      },
      {
       "name": "Label",
       "color": "#fbbf24",
       "x": 49.9,
-      "y": 58.9
+      "y": 58.9,
+      "tells": "It shows what is inside."
      },
      {
       "name": "Can",
       "color": "#60a5fa",
       "x": 53.2,
-      "y": 23.1
+      "y": 23.1,
+      "tells": "It is strong steel."
      }
     ]
    },
@@ -1373,13 +1471,15 @@
       "name": "Juice",
       "color": "#fb923c",
       "x": 55.2,
-      "y": 23.9
+      "y": 23.9,
+      "tells": "It fills the gaps right to the top."
      },
      {
       "name": "Tomatoes",
       "color": "#f472b6",
       "x": 52.7,
-      "y": 60
+      "y": 60,
+      "tells": "They stay good for years."
      }
     ]
    }
@@ -1409,25 +1509,29 @@
       "name": "Flame",
       "color": "#fb923c",
       "x": 48.9,
-      "y": 31.1
+      "y": 31.1,
+      "tells": "It is hot and bright."
      },
      {
       "name": "Wick",
       "color": "#f472b6",
       "x": 50.2,
-      "y": 36.1
+      "y": 36.1,
+      "tells": "It is the string that burns."
      },
      {
       "name": "Wax",
       "color": "#60a5fa",
       "x": 50.1,
-      "y": 78.4
+      "y": 78.4,
+      "tells": "It melts and feeds the flame."
      },
      {
       "name": "Dish",
       "color": "#fbbf24",
       "x": 83.5,
-      "y": 86.2
+      "y": 86.2,
+      "tells": "It catches the drips."
      }
     ]
    },
@@ -1440,19 +1544,22 @@
       "name": "Flame",
       "color": "#fb923c",
       "x": 48.9,
-      "y": 31.1
+      "y": 31.1,
+      "tells": "It melts the wax below it."
      },
      {
       "name": "Melted wax",
       "color": "#22d3ee",
       "x": 54.1,
-      "y": 38.6
+      "y": 38.6,
+      "tells": "It climbs up the wick."
      },
      {
       "name": "Wick",
       "color": "#f472b6",
       "x": 49.8,
-      "y": 85.7
+      "y": 85.7,
+      "tells": "It runs right through the candle."
      }
     ]
    }
@@ -1482,19 +1589,22 @@
       "name": "Button",
       "color": "#f472b6",
       "x": 65.1,
-      "y": 3.8
+      "y": 3.8,
+      "tells": "It covers where the panels meet."
      },
      {
       "name": "Panels",
       "color": "#60a5fa",
       "x": 66.5,
-      "y": 45.7
+      "y": 45.7,
+      "tells": "They are sewn together to make it round."
      },
      {
       "name": "Bill",
       "color": "#fbbf24",
       "x": 26.2,
-      "y": 79.8
+      "y": 79.8,
+      "tells": "It shades your eyes."
      }
     ]
    }
@@ -1637,25 +1747,29 @@
       "name": "Handle",
       "color": "#f472b6",
       "x": 94.5,
-      "y": 11.4
+      "y": 11.4,
+      "tells": "It is for pushing."
      },
      {
       "name": "Basket",
       "color": "#22d3ee",
       "x": 10.6,
-      "y": 29.5
+      "y": 29.5,
+      "tells": "It holds the food."
      },
      {
       "name": "Frame",
       "color": "#c084fc",
       "x": 80.9,
-      "y": 51.8
+      "y": 51.8,
+      "tells": "It is strong and holds the basket."
      },
      {
       "name": "Wheels",
       "color": "#fbbf24",
       "x": 20.7,
-      "y": 92
+      "y": 92,
+      "tells": "They roll and turn."
      }
     ]
    }
@@ -1684,37 +1798,43 @@
       "name": "Flags",
       "color": "#f472b6",
       "x": 31.2,
-      "y": 21.1
+      "y": 21.1,
+      "tells": "They show who lives here."
      },
      {
       "name": "Towers",
       "color": "#60a5fa",
       "x": 29.5,
-      "y": 48.2
+      "y": 48.2,
+      "tells": "They are high, so guards can see far."
      },
      {
       "name": "Walls",
       "color": "#c084fc",
       "x": 43.5,
-      "y": 72.6
+      "y": 72.6,
+      "tells": "They are thick, strong stone."
      },
      {
       "name": "Keep",
       "color": "#fb923c",
       "x": 49.3,
-      "y": 43.5
+      "y": 43.5,
+      "tells": "It is the safest place, in the middle."
      },
      {
       "name": "Gate",
       "color": "#fbbf24",
       "x": 60,
-      "y": 77.5
+      "y": 77.5,
+      "tells": "It opens to let friends in."
      },
      {
       "name": "Moat",
       "color": "#22d3ee",
       "x": 6.5,
-      "y": 83.5
+      "y": 83.5,
+      "tells": "It is water all round the castle."
      }
     ]
    }
@@ -1844,25 +1964,29 @@
       "name": "Spoon",
       "color": "#f472b6",
       "x": 94.6,
-      "y": 6.5
+      "y": 6.5,
+      "tells": "It scoops up the milk and cereal."
      },
      {
       "name": "Cereal",
       "color": "#fbbf24",
       "x": 75.5,
-      "y": 52.1
+      "y": 52.1,
+      "tells": "It is baked from grain."
      },
      {
       "name": "Milk",
       "color": "#22d3ee",
       "x": 12.6,
-      "y": 53.8
+      "y": 53.8,
+      "tells": "It comes from cows."
      },
      {
       "name": "Bowl",
       "color": "#60a5fa",
       "x": 47.6,
-      "y": 86.3
+      "y": 86.3,
+      "tells": "It is round and holds the milk."
      }
     ]
    }
@@ -1892,25 +2016,29 @@
       "name": "Back",
       "color": "#22d3ee",
       "x": 34.6,
-      "y": 8.7
+      "y": 8.7,
+      "tells": "It is what you lean on."
      },
      {
       "name": "Seat",
       "color": "#fbbf24",
       "x": 33.3,
-      "y": 56.7
+      "y": 56.7,
+      "tells": "It is what you sit on."
      },
      {
       "name": "Legs",
       "color": "#f472b6",
       "x": 32.4,
-      "y": 72.4
+      "y": 72.4,
+      "tells": "They stand on the floor."
      },
      {
       "name": "Bars",
       "color": "#c084fc",
       "x": 79.9,
-      "y": 76.5
+      "y": 76.5,
+      "tells": "They stop the legs from wobbling."
      }
     ]
    }
@@ -2079,37 +2207,43 @@
       "name": "Collar",
       "color": "#fb923c",
       "x": 61.3,
-      "y": 24.6
+      "y": 24.6,
+      "tells": "It keeps your neck warm."
      },
      {
       "name": "Sleeves",
       "color": "#22d3ee",
       "x": 16.1,
-      "y": 45.3
+      "y": 45.3,
+      "tells": "They keep your arms warm."
      },
      {
       "name": "Cuffs",
       "color": "#c084fc",
       "x": 87.4,
-      "y": 58.8
+      "y": 58.8,
+      "tells": "They stop cold air getting in."
      },
      {
       "name": "Buttons",
       "color": "#f472b6",
       "x": 54.4,
-      "y": 76.5
+      "y": 76.5,
+      "tells": "They hold the coat closed."
      },
      {
       "name": "Pockets",
       "color": "#fbbf24",
       "x": 31.4,
-      "y": 68.4
+      "y": 68.4,
+      "tells": "They hold your hands and small things."
      },
      {
       "name": "Front",
       "color": "#60a5fa",
       "x": 36,
-      "y": 81.4
+      "y": 81.4,
+      "tells": "It opens down the middle."
      }
     ]
    }
@@ -2249,19 +2383,22 @@
       "name": "Point",
       "color": "#f472b6",
       "x": 49.9,
-      "y": 5.6
+      "y": 5.6,
+      "tells": "It is the very top."
      },
      {
       "name": "Curved side",
       "color": "#60a5fa",
       "x": 49.8,
-      "y": 67.1
+      "y": 67.1,
+      "tells": "It goes all the way round."
      },
      {
       "name": "Edge",
       "color": "#fbbf24",
       "x": 7.3,
-      "y": 88
+      "y": 88,
+      "tells": "It is a circle at the bottom."
      }
     ]
    },
@@ -2274,13 +2411,15 @@
       "name": "Point",
       "color": "#f472b6",
       "x": 49.9,
-      "y": 5.6
+      "y": 5.6,
+      "tells": "It is right above the middle."
      },
      {
       "name": "Flat circle",
       "color": "#22d3ee",
       "x": 52.8,
-      "y": 82.8
+      "y": 82.8,
+      "tells": "It is the bottom, so the cone stands."
      }
     ]
    }
@@ -2311,13 +2450,15 @@
       "name": "Chocolate chips",
       "color": "#c084fc",
       "x": 46.6,
-      "y": 62.2
+      "y": 62.2,
+      "tells": "They melt a little when hot."
      },
      {
       "name": "Dough",
       "color": "#fbbf24",
       "x": 41.3,
-      "y": 82.1
+      "y": 82.1,
+      "tells": "It spreads out flat and turns brown."
      }
     ]
    }
@@ -2347,31 +2488,36 @@
       "name": "Back",
       "color": "#60a5fa",
       "x": 47.9,
-      "y": 24.8
+      "y": 24.8,
+      "tells": "It is for leaning on."
      },
      {
       "name": "Cushions",
       "color": "#f472b6",
       "x": 24.5,
-      "y": 35.8
+      "y": 35.8,
+      "tells": "They are soft to hug."
      },
      {
       "name": "Seats",
       "color": "#22d3ee",
       "x": 37.9,
-      "y": 55.7
+      "y": 55.7,
+      "tells": "They are where you sit."
      },
      {
       "name": "Arms",
       "color": "#c084fc",
       "x": 8.8,
-      "y": 58.8
+      "y": 58.8,
+      "tells": "They hold up your elbows."
      },
      {
       "name": "Legs",
       "color": "#fb923c",
       "x": 12.3,
-      "y": 90.9
+      "y": 90.9,
+      "tells": "They keep it off the floor."
      }
     ]
    },
@@ -2384,19 +2530,22 @@
       "name": "Wood frame",
       "color": "#fb923c",
       "x": 9.6,
-      "y": 70.1
+      "y": 70.1,
+      "tells": "It holds everybody up."
      },
      {
       "name": "Foam",
       "color": "#22d3ee",
       "x": 22.7,
-      "y": 57.5
+      "y": 57.5,
+      "tells": "It is soft and squashy."
      },
      {
       "name": "Springs",
       "color": "#c084fc",
       "x": 18,
-      "y": 73
+      "y": 73,
+      "tells": "They bounce back up."
      }
     ]
    }
@@ -2540,25 +2689,29 @@
       "name": "Wax point",
       "color": "#f472b6",
       "x": 29.7,
-      "y": 58.6
+      "y": 58.6,
+      "tells": "It rubs off and leaves color."
      },
      {
       "name": "Wrapper",
       "color": "#60a5fa",
       "x": 42.3,
-      "y": 50.8
+      "y": 50.8,
+      "tells": "It keeps your fingers clean."
      },
      {
       "name": "Flat end",
       "color": "#fb923c",
       "x": 96.5,
-      "y": 16.1
+      "y": 16.1,
+      "tells": "It is wax too."
      },
      {
       "name": "Drawn line",
       "color": "#22d3ee",
       "x": 6,
-      "y": 81.3
+      "y": 81.3,
+      "tells": "It is wax left on the paper."
      }
     ]
    }
@@ -2590,19 +2743,22 @@
       "name": "Face",
       "color": "#60a5fa",
       "x": 66.2,
-      "y": 58.7
+      "y": 58.7,
+      "tells": "It is flat and square."
      },
      {
       "name": "Edge",
       "color": "#fbbf24",
       "x": 88.7,
-      "y": 19.5
+      "y": 19.5,
+      "tells": "It is a line where two faces meet."
      },
      {
       "name": "Corner",
       "color": "#f472b6",
       "x": 40.1,
-      "y": 29.4
+      "y": 29.4,
+      "tells": "It is a point where edges meet."
      }
     ]
    },
@@ -2615,13 +2771,15 @@
       "name": "12 edges",
       "color": "#fbbf24",
       "x": 40,
-      "y": 64.1
+      "y": 64.1,
+      "tells": "They are all the same length."
      },
      {
       "name": "8 corners",
       "color": "#f472b6",
       "x": 40.1,
-      "y": 29.4
+      "y": 29.4,
+      "tells": "They are where three edges meet."
      }
     ]
    }
@@ -2650,25 +2808,29 @@
       "name": "Cherry",
       "color": "#f472b6",
       "x": 50.5,
-      "y": 18.9
+      "y": 18.9,
+      "tells": "It is a sweet fruit on top."
      },
      {
       "name": "Icing",
       "color": "#c084fc",
       "x": 52.5,
-      "y": 46.8
+      "y": 46.8,
+      "tells": "It is squeezed on in a swirl."
      },
      {
       "name": "Cake",
       "color": "#fbbf24",
       "x": 11,
-      "y": 63.4
+      "y": 63.4,
+      "tells": "It puffs up in the oven."
      },
      {
       "name": "Paper cup",
       "color": "#22d3ee",
       "x": 55.2,
-      "y": 84.9
+      "y": 84.9,
+      "tells": "It holds the cake while it bakes."
      }
     ]
    }
@@ -2698,19 +2860,22 @@
       "name": "Flat circle",
       "color": "#22d3ee",
       "x": 56.6,
-      "y": 11.2
+      "y": 11.2,
+      "tells": "It is flat, so things can stack."
      },
      {
       "name": "Curved side",
       "color": "#60a5fa",
       "x": 54.8,
-      "y": 46
+      "y": 46,
+      "tells": "It is smooth and rolls."
      },
      {
       "name": "Edge",
       "color": "#fbbf24",
       "x": 52.4,
-      "y": 18.3
+      "y": 18.3,
+      "tells": "It is where flat meets curved."
      }
     ]
    },
@@ -2723,13 +2888,15 @@
       "name": "Top circle",
       "color": "#22d3ee",
       "x": 56.6,
-      "y": 11.2
+      "y": 11.2,
+      "tells": "It is flat and round."
      },
      {
       "name": "Bottom circle",
       "color": "#f472b6",
       "x": 55.4,
-      "y": 85.8
+      "y": 85.8,
+      "tells": "It is the same size as the top."
      }
     ]
    }
@@ -2761,31 +2928,36 @@
       "name": "Lake",
       "color": "#60a5fa",
       "x": 21.3,
-      "y": 47.5
+      "y": 47.5,
+      "tells": "It is water held back by the wall."
      },
      {
       "name": "Dam",
       "color": "#c084fc",
       "x": 49.9,
-      "y": 48.4
+      "y": 48.4,
+      "tells": "It is thickest at the bottom."
      },
      {
       "name": "Power house",
       "color": "#fb923c",
       "x": 68.4,
-      "y": 45.6
+      "y": 45.6,
+      "tells": "It makes electricity from moving water."
      },
      {
       "name": "Wires",
       "color": "#fbbf24",
       "x": 84.3,
-      "y": 28.5
+      "y": 28.5,
+      "tells": "They take electricity to our homes."
      },
      {
       "name": "River",
       "color": "#22d3ee",
       "x": 89.6,
-      "y": 56.4
+      "y": 56.4,
+      "tells": "It flows on from the dam."
      }
     ]
    },
@@ -2798,25 +2970,29 @@
       "name": "Pipe",
       "color": "#22d3ee",
       "x": 53.7,
-      "y": 49.9
+      "y": 49.9,
+      "tells": "It carries fast water down."
      },
      {
       "name": "Turbine",
       "color": "#f472b6",
       "x": 66.9,
-      "y": 55.1
+      "y": 55.1,
+      "tells": "It is a wheel the water spins."
      },
      {
       "name": "Generator",
       "color": "#fb923c",
       "x": 67.9,
-      "y": 43.5
+      "y": 43.5,
+      "tells": "It makes electricity when it spins."
      },
      {
       "name": "Wires",
       "color": "#fbbf24",
       "x": 84.3,
-      "y": 28.5
+      "y": 28.5,
+      "tells": "They take electricity to our homes."
      }
     ]
    }
@@ -2847,19 +3023,22 @@
       "name": "Sprinkles",
       "color": "#22d3ee",
       "x": 58.4,
-      "y": 85.1
+      "y": 85.1,
+      "tells": "They are tiny bits of sugar."
      },
      {
       "name": "Icing",
       "color": "#f472b6",
       "x": 31,
-      "y": 72
+      "y": 72,
+      "tells": "It is sweet and sets on top."
      },
      {
       "name": "Dough",
       "color": "#fbbf24",
       "x": 63.7,
-      "y": 89.6
+      "y": 89.6,
+      "tells": "It is soft, like sweet bread."
      }
     ]
    }
@@ -2891,25 +3070,29 @@
       "name": "Knob",
       "color": "#fbbf24",
       "x": 25.9,
-      "y": 62.2
+      "y": 62.2,
+      "tells": "It turns to open the door."
      },
      {
       "name": "Door",
       "color": "#60a5fa",
       "x": 48.6,
-      "y": 42.3
+      "y": 42.3,
+      "tells": "It swings open and shut."
      },
      {
       "name": "Step",
       "color": "#fb923c",
       "x": 22.2,
-      "y": 94.4
+      "y": 94.4,
+      "tells": "It is where you stand to knock."
      },
      {
       "name": "Frame",
       "color": "#c084fc",
       "x": 11.1,
-      "y": 6.9
+      "y": 6.9,
+      "tells": "It holds the door in the wall."
      }
     ]
    },
@@ -2922,7 +3105,8 @@
       "name": "Knob",
       "color": "#fbbf24",
       "x": 25.9,
-      "y": 62.2
+      "y": 62.2,
+      "tells": "It pulls the latch when you turn it."
      },
      {
       "name": "Latch",
@@ -2932,19 +3116,22 @@
       "put": {
        "x": 6,
        "y": 40
-      }
+      },
+      "tells": "It slides into the frame and holds."
      },
      {
       "name": "Spring",
       "color": "#c084fc",
       "x": 34.7,
-      "y": 58.2
+      "y": 58.2,
+      "tells": "It pushes the latch back out."
      },
      {
       "name": "Hinges",
       "color": "#60a5fa",
       "x": 80.4,
-      "y": 20.8
+      "y": 20.8,
+      "tells": "They let the door swing."
      }
     ]
    }
@@ -2973,25 +3160,29 @@
       "name": "Sleeves",
       "color": "#22d3ee",
       "x": 29.4,
-      "y": 8.4
+      "y": 8.4,
+      "tells": "They cover the tops of your arms."
      },
      {
       "name": "Top",
       "color": "#c084fc",
       "x": 51.2,
-      "y": 20.3
+      "y": 20.3,
+      "tells": "It covers your chest."
      },
      {
       "name": "Sash",
       "color": "#fbbf24",
       "x": 45.2,
-      "y": 33.1
+      "y": 33.1,
+      "tells": "It ties round your middle."
      },
      {
       "name": "Skirt",
       "color": "#f472b6",
       "x": 39.9,
-      "y": 69.7
+      "y": 69.7,
+      "tells": "It is wide, so you can run."
      }
     ]
    }
@@ -3020,31 +3211,36 @@
       "name": "Sticks",
       "color": "#fb923c",
       "x": 67.8,
-      "y": 21.6
+      "y": 21.6,
+      "tells": "They hit the drum."
      },
      {
       "name": "Skin",
       "color": "#fbbf24",
       "x": 37.7,
-      "y": 30.6
+      "y": 30.6,
+      "tells": "It shakes and makes the sound."
      },
      {
       "name": "Hoops",
       "color": "#c084fc",
       "x": 43.2,
-      "y": 49
+      "y": 49,
+      "tells": "They hold the skin on."
      },
      {
       "name": "Cords",
       "color": "#22d3ee",
       "x": 72.3,
-      "y": 55.8
+      "y": 55.8,
+      "tells": "They pull the skin tight."
      },
      {
       "name": "Shell",
       "color": "#60a5fa",
       "x": 40.6,
-      "y": 84.4
+      "y": 84.4,
+      "tells": "It is the round, hollow body."
      }
     ]
    },
@@ -3057,25 +3253,29 @@
       "name": "Top skin",
       "color": "#fbbf24",
       "x": 37.7,
-      "y": 30.6
+      "y": 30.6,
+      "tells": "It shakes when you hit it."
      },
      {
       "name": "Air",
       "color": "#22d3ee",
       "x": 38.4,
-      "y": 67.3
+      "y": 67.3,
+      "tells": "It shakes and makes the boom loud."
      },
      {
       "name": "Bottom skin",
       "color": "#c084fc",
       "x": 36.2,
-      "y": 82.7
+      "y": 82.7,
+      "tells": "It shakes too."
      },
      {
       "name": "Sticks",
       "color": "#fb923c",
       "x": 4.5,
-      "y": 18.3
+      "y": 18.3,
+      "tells": "They hit the drum."
      }
     ]
    }
@@ -3228,25 +3428,29 @@
       "name": "Sea",
       "color": "#60a5fa",
       "x": 40.4,
-      "y": 64.5
+      "y": 64.5,
+      "tells": "It is salty water, and it is huge."
      },
      {
       "name": "Land",
       "color": "#fbbf24",
       "x": 62.2,
-      "y": 69.6
+      "y": 69.6,
+      "tells": "It is where people live."
      },
      {
       "name": "Ice",
       "color": "#22d3ee",
       "x": 78.1,
-      "y": 13.8
+      "y": 13.8,
+      "tells": "It covers the coldest places."
      },
      {
       "name": "Clouds",
       "color": "#c084fc",
       "x": 33,
-      "y": 20.5
+      "y": 20.5,
+      "tells": "They are tiny drops of water."
      }
     ]
    },
@@ -3263,25 +3467,29 @@
       "put": {
        "x": 88,
        "y": 12
-      }
+      },
+      "tells": "It is the thin rock we stand on."
      },
      {
       "name": "Mantle",
       "color": "#fb923c",
       "x": 31.8,
-      "y": 18.1
+      "y": 18.1,
+      "tells": "It is hot rock that moves very slowly."
      },
      {
       "name": "Outer core",
       "color": "#fbbf24",
       "x": 65.7,
-      "y": 42.3
+      "y": 42.3,
+      "tells": "It is metal so hot that it is runny."
      },
      {
       "name": "Inner core",
       "color": "#f472b6",
       "x": 50,
-      "y": 50.8
+      "y": 50.8,
+      "tells": "It is a hard ball of very hot metal."
      }
     ]
    }
@@ -3515,19 +3723,22 @@
       "name": "Flames",
       "color": "#fb923c",
       "x": 52.1,
-      "y": 46.4
+      "y": 46.4,
+      "tells": "They are hot, glowing gas."
      },
      {
       "name": "Logs",
       "color": "#fbbf24",
       "x": 61,
-      "y": 74.5
+      "y": 74.5,
+      "tells": "They are the wood that burns."
      },
      {
       "name": "Stones",
       "color": "#c084fc",
       "x": 29,
-      "y": 83.8
+      "y": 83.8,
+      "tells": "They keep the fire in one place."
      }
     ]
    }
@@ -3681,25 +3892,29 @@
       "name": "Cloth",
       "color": "#f472b6",
       "x": 49.2,
-      "y": 27.8
+      "y": 27.8,
+      "tells": "It waves when the wind blows."
      },
      {
       "name": "Pole",
       "color": "#22d3ee",
       "x": 18.4,
-      "y": 4.9
+      "y": 4.9,
+      "tells": "It holds the flag up high."
      },
      {
       "name": "Rings",
       "color": "#fbbf24",
       "x": 19.2,
-      "y": 12.1
+      "y": 12.1,
+      "tells": "They tie the cloth to the pole."
      },
      {
       "name": "Base",
       "color": "#c084fc",
       "x": 22.1,
-      "y": 94.1
+      "y": 94.1,
+      "tells": "It is heavy, so the pole stands."
      }
     ]
    }
@@ -3842,13 +4057,15 @@
       "name": "Tines",
       "color": "#f472b6",
       "x": 21.5,
-      "y": 68.4
+      "y": 68.4,
+      "tells": "They are the thin points."
      },
      {
       "name": "Handle",
       "color": "#60a5fa",
       "x": 35,
-      "y": 60.6
+      "y": 60.6,
+      "tells": "It is for holding."
      }
     ]
    }
@@ -3988,19 +4205,22 @@
       "name": "Yolk",
       "color": "#fbbf24",
       "x": 29.7,
-      "y": 52.2
+      "y": 52.2,
+      "tells": "It is the yellow middle."
      },
      {
       "name": "Egg white",
       "color": "#22d3ee",
       "x": 19.8,
-      "y": 72
+      "y": 72,
+      "tells": "It turns white when it cooks."
      },
      {
       "name": "Hot pan",
       "color": "#c084fc",
       "x": 44.3,
-      "y": 24
+      "y": 24,
+      "tells": "It cooks the egg."
      }
     ]
    }
@@ -4033,19 +4253,22 @@
       "name": "Big gear",
       "color": "#fbbf24",
       "x": 27.8,
-      "y": 81.7
+      "y": 81.7,
+      "tells": "It turns slowly and pushes hard."
      },
      {
       "name": "Small gear",
       "color": "#22d3ee",
       "x": 74.1,
-      "y": 18.8
+      "y": 18.8,
+      "tells": "It turns the other way, and faster."
      },
      {
       "name": "Axles",
       "color": "#f472b6",
       "x": 35.5,
-      "y": 54.5
+      "y": 54.5,
+      "tells": "They are the rods the gears turn on."
      }
     ]
    }
@@ -4076,19 +4299,22 @@
       "name": "Bow",
       "color": "#f472b6",
       "x": 53.7,
-      "y": 12.1
+      "y": 12.1,
+      "tells": "It ties the ribbon on top."
      },
      {
       "name": "Lid",
       "color": "#22d3ee",
       "x": 29.3,
-      "y": 40
+      "y": 40,
+      "tells": "It lifts off."
      },
      {
       "name": "Box",
       "color": "#c084fc",
       "x": 34.6,
-      "y": 75.8
+      "y": 75.8,
+      "tells": "It hides the surprise."
      }
     ]
    },
@@ -4101,13 +4327,15 @@
       "name": "Ball",
       "color": "#fb923c",
       "x": 37.9,
-      "y": 61.1
+      "y": 61.1,
+      "tells": "It rolls and bounces."
      },
      {
       "name": "Blocks",
       "color": "#22d3ee",
       "x": 65.8,
-      "y": 63.2
+      "y": 63.2,
+      "tells": "They are for building."
      }
     ]
    }
@@ -4138,25 +4366,29 @@
       "name": "Lenses",
       "color": "#22d3ee",
       "x": 30,
-      "y": 63.6
+      "y": 63.6,
+      "tells": "They bend light to help you see."
      },
      {
       "name": "Bridge",
       "color": "#f472b6",
       "x": 49.8,
-      "y": 50
+      "y": 50,
+      "tells": "It sits on your nose."
      },
      {
       "name": "Frame",
       "color": "#c084fc",
       "x": 10.1,
-      "y": 48.8
+      "y": 48.8,
+      "tells": "It holds the lenses."
      },
      {
       "name": "Arms",
       "color": "#fbbf24",
       "x": 4.6,
-      "y": 31.4
+      "y": 31.4,
+      "tells": "They hook over your ears."
      }
     ]
    }
@@ -4185,25 +4417,29 @@
       "name": "Fingers",
       "color": "#22d3ee",
       "x": 53.3,
-      "y": 30
+      "y": 30,
+      "tells": "They keep four fingers warm."
      },
      {
       "name": "Thumb",
       "color": "#f472b6",
       "x": 82.1,
-      "y": 53.9
+      "y": 53.9,
+      "tells": "It lets you pick things up."
      },
      {
       "name": "Palm",
       "color": "#60a5fa",
       "x": 41.5,
-      "y": 54.5
+      "y": 54.5,
+      "tells": "It covers the flat of your hand."
      },
      {
       "name": "Cuff",
       "color": "#fbbf24",
       "x": 23,
-      "y": 85.3
+      "y": 85.3,
+      "tells": "It hugs your wrist so snow stays out."
      }
     ]
    }
@@ -4232,37 +4468,43 @@
       "name": "Head",
       "color": "#f472b6",
       "x": 83.2,
-      "y": 4.5
+      "y": 4.5,
+      "tells": "It has pegs that tighten the strings."
      },
      {
       "name": "Strings",
       "color": "#22d3ee",
       "x": 75.4,
-      "y": 11
+      "y": 11,
+      "tells": "They shake and make the notes."
      },
      {
       "name": "Neck",
       "color": "#60a5fa",
       "x": 67.8,
-      "y": 22.4
+      "y": 22.4,
+      "tells": "It is where your fingers press."
      },
      {
       "name": "Sound hole",
       "color": "#c084fc",
       "x": 40.8,
-      "y": 68.2
+      "y": 68.2,
+      "tells": "It lets the sound out."
      },
      {
       "name": "Bridge",
       "color": "#fb923c",
       "x": 51.6,
-      "y": 86.9
+      "y": 86.9,
+      "tells": "It holds the strings to the body."
      },
      {
       "name": "Body",
       "color": "#fbbf24",
       "x": 24.4,
-      "y": 77.4
+      "y": 77.4,
+      "tells": "It is hollow and makes the sound loud."
      }
     ]
    },
@@ -4275,19 +4517,22 @@
       "name": "Strings",
       "color": "#22d3ee",
       "x": 75.9,
-      "y": 11.1
+      "y": 11.1,
+      "tells": "They shake when you pluck them."
      },
      {
       "name": "Bridge",
       "color": "#fb923c",
       "x": 50.8,
-      "y": 86.9
+      "y": 86.9,
+      "tells": "It passes the shaking to the wood."
      },
      {
       "name": "Braces",
       "color": "#fbbf24",
       "x": 35.3,
-      "y": 71.7
+      "y": 71.7,
+      "tells": "They make the thin wood strong."
      }
     ]
    }
@@ -4316,31 +4561,36 @@
       "name": "Bone",
       "color": "#22d3ee",
       "x": 90.2,
-      "y": 28.7
+      "y": 28.7,
+      "tells": "It held up the leg."
      },
      {
       "name": "Meat",
       "color": "#f472b6",
       "x": 24.8,
-      "y": 77.5
+      "y": 77.5,
+      "tells": "It is the muscle."
      },
      {
       "name": "Fat",
       "color": "#fbbf24",
       "x": 46.4,
-      "y": 65.9
+      "y": 65.9,
+      "tells": "It is a soft white layer."
      },
      {
       "name": "Skin",
       "color": "#fb923c",
       "x": 63.4,
-      "y": 35.7
+      "y": 35.7,
+      "tells": "It is brown and shiny from baking."
      },
      {
       "name": "Dish",
       "color": "#60a5fa",
       "x": 79.2,
-      "y": 67.1
+      "y": 67.1,
+      "tells": "It catches the juice."
      }
     ]
    }
@@ -4369,31 +4619,36 @@
       "name": "Face",
       "color": "#f472b6",
       "x": 24.8,
-      "y": 16.3
+      "y": 16.3,
+      "tells": "It hits the nail."
      },
      {
       "name": "Claw",
       "color": "#c084fc",
       "x": 83.4,
-      "y": 8.6
+      "y": 8.6,
+      "tells": "It pulls nails out."
      },
      {
       "name": "Head",
       "color": "#60a5fa",
       "x": 62.4,
-      "y": 10.1
+      "y": 10.1,
+      "tells": "It is heavy steel."
      },
      {
       "name": "Handle",
       "color": "#fbbf24",
       "x": 32.4,
-      "y": 54.7
+      "y": 54.7,
+      "tells": "It is long, so you hit harder."
      },
      {
       "name": "Grip",
       "color": "#22d3ee",
       "x": 17.5,
-      "y": 90.5
+      "y": 90.5,
+      "tells": "It stops your hand slipping."
      }
     ]
    }
@@ -4424,19 +4679,22 @@
       "name": "Crown",
       "color": "#60a5fa",
       "x": 53.3,
-      "y": 27.4
+      "y": 27.4,
+      "tells": "It sits on top of your head."
      },
      {
       "name": "Ribbon",
       "color": "#f472b6",
       "x": 52.8,
-      "y": 58.9
+      "y": 58.9,
+      "tells": "It goes round to look nice."
      },
      {
       "name": "Brim",
       "color": "#fbbf24",
       "x": 15.2,
-      "y": 61.7
+      "y": 61.7,
+      "tells": "It is wide and makes shade."
      }
     ]
    }
@@ -4599,25 +4857,29 @@
       "name": "Lid",
       "color": "#f472b6",
       "x": 25,
-      "y": 14.1
+      "y": 14.1,
+      "tells": "It keeps the honey clean."
      },
      {
       "name": "Label",
       "color": "#c084fc",
       "x": 23.2,
-      "y": 63.9
+      "y": 63.9,
+      "tells": "It has a bee on it."
      },
      {
       "name": "Honey",
       "color": "#fbbf24",
       "x": 9.6,
-      "y": 37.1
+      "y": 37.1,
+      "tells": "It is thick and very sweet."
      },
      {
       "name": "Dipper",
       "color": "#22d3ee",
       "x": 61,
-      "y": 82.5
+      "y": 82.5,
+      "tells": "It has grooves that hold honey."
      }
     ]
    }
@@ -4649,37 +4911,43 @@
       "name": "Roof",
       "color": "#fb923c",
       "x": 22.7,
-      "y": 42.3
+      "y": 42.3,
+      "tells": "It keeps the rain and sun out."
      },
      {
       "name": "Chimney",
       "color": "#c084fc",
       "x": 63.8,
-      "y": 24.5
+      "y": 24.5,
+      "tells": "It lets the smoke out."
      },
      {
       "name": "Windows",
       "color": "#22d3ee",
       "x": 42.5,
-      "y": 69.1
+      "y": 69.1,
+      "tells": "They let the light in."
      },
      {
       "name": "Door",
       "color": "#f472b6",
       "x": 60.5,
-      "y": 73.8
+      "y": 73.8,
+      "tells": "It lets people in and out."
      },
      {
       "name": "Walls",
       "color": "#fbbf24",
       "x": 50,
-      "y": 46.5
+      "y": 46.5,
+      "tells": "They hold up the roof."
      },
      {
       "name": "Base",
       "color": "#60a5fa",
       "x": 26.7,
-      "y": 96.2
+      "y": 96.2,
+      "tells": "It keeps the house off the ground."
      }
     ]
    },
@@ -4692,25 +4960,29 @@
       "name": "Beams",
       "color": "#c084fc",
       "x": 58.5,
-      "y": 25.2
+      "y": 25.2,
+      "tells": "They hold up the roof."
      },
      {
       "name": "Water pipes",
       "color": "#60a5fa",
       "x": 38.1,
-      "y": 76
+      "y": 76,
+      "tells": "They bring water to the sink and tub."
      },
      {
       "name": "Wires",
       "color": "#fbbf24",
       "x": 60.3,
-      "y": 54.1
+      "y": 54.1,
+      "tells": "They bring electricity to the lights."
      },
      {
       "name": "Fireplace",
       "color": "#fb923c",
       "x": 63.3,
-      "y": 64.7
+      "y": 64.7,
+      "tells": "It keeps the room warm."
      }
     ]
    }
@@ -4740,19 +5012,22 @@
       "name": "Straw roof",
       "color": "#fbbf24",
       "x": 49.3,
-      "y": 40
+      "y": 40,
+      "tells": "It lets the rain run off."
      },
      {
       "name": "Mud wall",
       "color": "#fb923c",
       "x": 33.5,
-      "y": 79
+      "y": 79,
+      "tells": "It keeps the inside cool."
      },
      {
       "name": "Doorway",
       "color": "#c084fc",
       "x": 58.3,
-      "y": 84.7
+      "y": 84.7,
+      "tells": "It is the way in."
      }
     ]
    },
@@ -4765,13 +5040,15 @@
       "name": "Roof poles",
       "color": "#fbbf24",
       "x": 45.4,
-      "y": 19.8
+      "y": 19.8,
+      "tells": "They hold up the straw."
      },
      {
       "name": "Wall poles",
       "color": "#22d3ee",
       "x": 19.7,
-      "y": 69.4
+      "y": 69.4,
+      "tells": "They make the mud wall strong."
      }
     ]
    }
@@ -4801,13 +5078,15 @@
       "name": "Scoop",
       "color": "#f472b6",
       "x": 48.9,
-      "y": 25.1
+      "y": 25.1,
+      "tells": "It is frozen cream and melts fast."
      },
      {
       "name": "Cone",
       "color": "#fbbf24",
       "x": 38.7,
-      "y": 63.4
+      "y": 63.4,
+      "tells": "It is a crisp wafer."
      }
     ]
    }
@@ -4836,19 +5115,22 @@
       "name": "Snow blocks",
       "color": "#22d3ee",
       "x": 33.8,
-      "y": 46.2
+      "y": 46.2,
+      "tells": "They keep the cold wind out."
      },
      {
       "name": "Tunnel",
       "color": "#c084fc",
       "x": 53.2,
-      "y": 62.6
+      "y": 62.6,
+      "tells": "It is low, so little wind gets in."
      },
      {
       "name": "Door",
       "color": "#fbbf24",
       "x": 62,
-      "y": 78.4
+      "y": 78.4,
+      "tells": "It is small to keep the warm in."
      }
     ]
    },
@@ -4861,31 +5143,36 @@
       "name": "Warm air",
       "color": "#fb923c",
       "x": 40.5,
-      "y": 16.9
+      "y": 16.9,
+      "tells": "It goes up and stays there."
      },
      {
       "name": "Lamp",
       "color": "#fbbf24",
       "x": 48.6,
-      "y": 41
+      "y": 41,
+      "tells": "It burns oil and warms the room."
      },
      {
       "name": "Furs",
       "color": "#f472b6",
       "x": 40.7,
-      "y": 37.7
+      "y": 37.7,
+      "tells": "They are soft and warm to sleep on."
      },
      {
       "name": "Snow bench",
       "color": "#c084fc",
       "x": 27.7,
-      "y": 52.1
+      "y": 52.1,
+      "tells": "It is up high, away from the cold."
      },
      {
       "name": "Cold air",
       "color": "#22d3ee",
       "x": 62.1,
-      "y": 85.3
+      "y": 85.3,
+      "tells": "It is heavy, so it sinks."
      }
     ]
    }
@@ -5024,25 +5311,29 @@
       "name": "Spout",
       "color": "#f472b6",
       "x": 9.4,
-      "y": 5.9
+      "y": 5.9,
+      "tells": "It is where the drink pours out."
      },
      {
       "name": "Handle",
       "color": "#fbbf24",
       "x": 90.7,
-      "y": 44.6
+      "y": 44.6,
+      "tells": "It is for holding and tipping."
      },
      {
       "name": "Rim",
       "color": "#22d3ee",
       "x": 19,
-      "y": 6.8
+      "y": 6.8,
+      "tells": "It is the top edge."
      },
      {
       "name": "Body",
       "color": "#60a5fa",
       "x": 45.8,
-      "y": 65.2
+      "y": 65.2,
+      "tells": "It is round and holds the drink."
      }
     ]
    }
@@ -5072,25 +5363,29 @@
       "name": "Straw",
       "color": "#f472b6",
       "x": 82,
-      "y": 9.4
+      "y": 9.4,
+      "tells": "It is an empty tube."
      },
      {
       "name": "Orange slice",
       "color": "#fb923c",
       "x": 19.5,
-      "y": 25.9
+      "y": 25.9,
+      "tells": "It shows which fruit was squeezed."
      },
      {
       "name": "Juice",
       "color": "#fbbf24",
       "x": 56.2,
-      "y": 78.2
+      "y": 78.2,
+      "tells": "It came out of oranges."
      },
      {
       "name": "Glass",
       "color": "#22d3ee",
       "x": 55.9,
-      "y": 95.6
+      "y": 95.6,
+      "tells": "It is clear, so you can see in."
      }
     ]
    }
@@ -5122,19 +5417,22 @@
       "name": "Bow",
       "color": "#fbbf24",
       "x": 27.1,
-      "y": 69
+      "y": 69,
+      "tells": "It is the end you hold and turn."
      },
      {
       "name": "Shaft",
       "color": "#60a5fa",
       "x": 39.8,
-      "y": 55.2
+      "y": 55.2,
+      "tells": "It reaches into the lock."
      },
      {
       "name": "Teeth",
       "color": "#f472b6",
       "x": 85.7,
-      "y": 23.2
+      "y": 23.2,
+      "tells": "They must match the lock."
      }
     ]
    }
@@ -5165,25 +5463,29 @@
       "name": "Sail",
       "color": "#60a5fa",
       "x": 39.8,
-      "y": 27.7
+      "y": 27.7,
+      "tells": "It catches the wind."
      },
      {
       "name": "Sticks",
       "color": "#fbbf24",
       "x": 60.1,
-      "y": 21.5
+      "y": 21.5,
+      "tells": "They hold the sail flat."
      },
      {
       "name": "Tail",
       "color": "#f472b6",
       "x": 54.5,
-      "y": 89.7
+      "y": 89.7,
+      "tells": "It keeps the kite steady."
      },
      {
       "name": "String",
       "color": "#22d3ee",
       "x": 30.7,
-      "y": 54
+      "y": 54,
+      "tells": "It is held by the person flying it."
      }
     ]
    }
@@ -5213,31 +5515,36 @@
       "name": "Top",
       "color": "#f472b6",
       "x": 31.9,
-      "y": 5.5
+      "y": 5.5,
+      "tells": "It is a place to put tools."
      },
      {
       "name": "Steps",
       "color": "#fbbf24",
       "x": 42.1,
-      "y": 79.7
+      "y": 79.7,
+      "tells": "They are where your feet go."
      },
      {
       "name": "Front rails",
       "color": "#60a5fa",
       "x": 32.5,
-      "y": 92.8
+      "y": 92.8,
+      "tells": "They hold the ends of the steps."
      },
      {
       "name": "Back legs",
       "color": "#c084fc",
       "x": 13,
-      "y": 62.2
+      "y": 62.2,
+      "tells": "They stop the ladder falling."
      },
      {
       "name": "Stays",
       "color": "#22d3ee",
       "x": 24.5,
-      "y": 54.4
+      "y": 54.4,
+      "tells": "They stop the legs sliding apart."
      }
     ]
    }
@@ -5268,31 +5575,36 @@
       "name": "Shade",
       "color": "#fbbf24",
       "x": 47.4,
-      "y": 4.5
+      "y": 4.5,
+      "tells": "It makes the bright light soft."
      },
      {
       "name": "Neck",
       "color": "#f472b6",
       "x": 40.8,
-      "y": 48.7
+      "y": 48.7,
+      "tells": "It holds up the bulb and shade."
      },
      {
       "name": "Base",
       "color": "#60a5fa",
       "x": 40.8,
-      "y": 72.9
+      "y": 72.9,
+      "tells": "It is heavy, so the lamp stands."
      },
      {
       "name": "Foot",
       "color": "#c084fc",
       "x": 53.7,
-      "y": 92.9
+      "y": 92.9,
+      "tells": "It sits flat on the table."
      },
      {
       "name": "Cord",
       "color": "#22d3ee",
       "x": 75.2,
-      "y": 92.7
+      "y": 92.7,
+      "tells": "It goes to the plug in the wall."
      }
     ]
    },
@@ -5305,19 +5617,22 @@
       "name": "Bulb",
       "color": "#fbbf24",
       "x": 42.8,
-      "y": 27.9
+      "y": 27.9,
+      "tells": "It shines when electricity runs through it."
      },
      {
       "name": "Socket",
       "color": "#c084fc",
       "x": 41.5,
-      "y": 32.3
+      "y": 32.3,
+      "tells": "It holds the bulb."
      },
      {
       "name": "Wire",
       "color": "#22d3ee",
       "x": 77.8,
-      "y": 92.1
+      "y": 92.1,
+      "tells": "It brings electricity to the bulb."
      }
     ]
    }
@@ -5350,19 +5665,22 @@
       "name": "Glass",
       "color": "#fbbf24",
       "x": 49.7,
-      "y": 32.8
+      "y": 32.8,
+      "tells": "It lets the light out."
      },
      {
       "name": "Screw",
       "color": "#60a5fa",
       "x": 51.2,
-      "y": 84.3
+      "y": 84.3,
+      "tells": "It twists into the lamp."
      },
      {
       "name": "Tip",
       "color": "#f472b6",
       "x": 50.5,
-      "y": 97.3
+      "y": 97.3,
+      "tells": "It touches the lamp to get electricity."
      }
     ]
    },
@@ -5375,25 +5693,29 @@
       "name": "Thin coil",
       "color": "#fbbf24",
       "x": 41.4,
-      "y": 30
+      "y": 30,
+      "tells": "It gets white hot and shines."
      },
      {
       "name": "Wires",
       "color": "#22d3ee",
       "x": 55.6,
-      "y": 74
+      "y": 74,
+      "tells": "They carry the electricity up and down."
      },
      {
       "name": "Glass post",
       "color": "#c084fc",
       "x": 44.5,
-      "y": 68.9
+      "y": 68.9,
+      "tells": "It holds the wires still."
      },
      {
       "name": "Tip",
       "color": "#f472b6",
       "x": 50.9,
-      "y": 96.6
+      "y": 96.6,
+      "tells": "It is where electricity comes in."
      }
     ]
    }
@@ -5422,37 +5744,43 @@
       "name": "Roof",
       "color": "#c084fc",
       "x": 49.6,
-      "y": 8.3
+      "y": 8.3,
+      "tells": "It keeps the rain off the light."
      },
      {
       "name": "Light",
       "color": "#fbbf24",
       "x": 50.2,
-      "y": 21.1
+      "y": 21.1,
+      "tells": "It shines out over the sea."
      },
      {
       "name": "Balcony",
       "color": "#22d3ee",
       "x": 65.5,
-      "y": 24.4
+      "y": 24.4,
+      "tells": "It is for cleaning the windows."
      },
      {
       "name": "Tower",
       "color": "#60a5fa",
       "x": 49.7,
-      "y": 57.5
+      "y": 57.5,
+      "tells": "It is tall and strong in storms."
      },
      {
       "name": "Door",
       "color": "#f472b6",
       "x": 52.8,
-      "y": 77.9
+      "y": 77.9,
+      "tells": "It is the way in."
      },
      {
       "name": "Rock",
       "color": "#fb923c",
       "x": 51.5,
-      "y": 89
+      "y": 89,
+      "tells": "It is hard, and ships must keep away."
      }
     ]
    },
@@ -5465,19 +5793,22 @@
       "name": "Beam",
       "color": "#fbbf24",
       "x": 9.9,
-      "y": 17.7
+      "y": 17.7,
+      "tells": "It is light that reaches far-off ships."
      },
      {
       "name": "Lens",
       "color": "#f472b6",
       "x": 51.6,
-      "y": 18
+      "y": 18,
+      "tells": "It is thick glass that bends light."
      },
      {
       "name": "Stairs",
       "color": "#22d3ee",
       "x": 58.3,
-      "y": 64
+      "y": 64,
+      "tells": "They go round and round to the top."
      }
     ]
    }
@@ -5509,19 +5840,22 @@
       "name": "Shackle",
       "color": "#60a5fa",
       "x": 22.6,
-      "y": 37
+      "y": 37,
+      "tells": "It is the bar that holds on."
      },
      {
       "name": "Keyhole",
       "color": "#f472b6",
       "x": 53.4,
-      "y": 71.4
+      "y": 71.4,
+      "tells": "It is where the key goes."
      },
      {
       "name": "Case",
       "color": "#fbbf24",
       "x": 21,
-      "y": 57.2
+      "y": 57.2,
+      "tells": "It keeps the moving parts safe."
      }
     ]
    },
@@ -5534,7 +5868,8 @@
       "name": "Shackle",
       "color": "#60a5fa",
       "x": 22.5,
-      "y": 37.1
+      "y": 37.1,
+      "tells": "It has a notch for the latch."
      },
      {
       "name": "Latch",
@@ -5544,19 +5879,22 @@
       "put": {
        "x": 92,
        "y": 40
-      }
+      },
+      "tells": "It holds the shackle shut."
      },
      {
       "name": "Spring",
       "color": "#c084fc",
       "x": 31.7,
-      "y": 58.6
+      "y": 58.6,
+      "tells": "It pushes the latch."
      },
      {
       "name": "Barrel",
       "color": "#22d3ee",
       "x": 52.2,
-      "y": 73.1
+      "y": 73.1,
+      "tells": "It turns when the right key turns."
      }
     ]
    }
@@ -5702,19 +6040,22 @@
       "name": "Candy",
       "color": "#f472b6",
       "x": 49.7,
-      "y": 29.5
+      "y": 29.5,
+      "tells": "It is hard sugar that melts slowly."
      },
      {
       "name": "Bow",
       "color": "#fbbf24",
       "x": 52.4,
-      "y": 61.9
+      "y": 61.9,
+      "tells": "It is only there to look nice."
      },
      {
       "name": "Stick",
       "color": "#22d3ee",
       "x": 50.7,
-      "y": 96.9
+      "y": 96.9,
+      "tells": "It keeps your hands clean."
      }
     ]
    }
@@ -5744,19 +6085,22 @@
       "name": "Ends",
       "color": "#22d3ee",
       "x": 84.1,
-      "y": 54.9
+      "y": 54.9,
+      "tells": "They pull the hardest."
      },
      {
       "name": "Magnet",
       "color": "#c084fc",
       "x": 78.9,
-      "y": 19.4
+      "y": 19.4,
+      "tells": "It is bent so both ends can pull."
      },
      {
       "name": "Paper clips",
       "color": "#fbbf24",
       "x": 85.1,
-      "y": 66.3
+      "y": 66.3,
+      "tells": "They are steel, so they stick."
      }
     ]
    },
@@ -5769,19 +6113,22 @@
       "name": "North ends",
       "color": "#f472b6",
       "x": 32.6,
-      "y": 16.1
+      "y": 16.1,
+      "tells": "They all point the same way."
      },
      {
       "name": "South ends",
       "color": "#60a5fa",
       "x": 71.8,
-      "y": 19.3
+      "y": 19.3,
+      "tells": "They follow behind the north ends."
      },
      {
       "name": "Paper clips",
       "color": "#fbbf24",
       "x": 17.5,
-      "y": 69.7
+      "y": 69.7,
+      "tells": "They turn into little magnets too."
      }
     ]
    }
@@ -5811,19 +6158,22 @@
       "name": "Lens",
       "color": "#22d3ee",
       "x": 39.3,
-      "y": 38.2
+      "y": 38.2,
+      "tells": "It bends light, so things look bigger."
      },
      {
       "name": "Frame",
       "color": "#c084fc",
       "x": 23.8,
-      "y": 9.6
+      "y": 9.6,
+      "tells": "It holds the glass."
      },
      {
       "name": "Handle",
       "color": "#fb923c",
       "x": 90.1,
-      "y": 90.2
+      "y": 90.2,
+      "tells": "It is where you hold on."
      }
     ]
    }
@@ -5855,25 +6205,29 @@
       "name": "Flap",
       "color": "#22d3ee",
       "x": 40.3,
-      "y": 48.9
+      "y": 48.9,
+      "tells": "It folds down over the letter."
      },
      {
       "name": "Seal",
       "color": "#f472b6",
       "x": 44.8,
-      "y": 69.8
+      "y": 69.8,
+      "tells": "It holds the flap shut."
      },
      {
       "name": "Envelope",
       "color": "#60a5fa",
       "x": 21,
-      "y": 73.8
+      "y": 73.8,
+      "tells": "It keeps the letter clean and safe."
      },
      {
       "name": "Back envelope",
       "color": "#c084fc",
       "x": 79.6,
-      "y": 21.1
+      "y": 21.1,
+      "tells": "It has a stamp to pay for posting."
      }
     ]
    },
@@ -5886,13 +6240,15 @@
       "name": "Letter",
       "color": "#fbbf24",
       "x": 55,
-      "y": 82.3
+      "y": 82.3,
+      "tells": "It is the paper you write on."
      },
      {
       "name": "Writing",
       "color": "#c084fc",
       "x": 45.3,
-      "y": 79.2
+      "y": 79.2,
+      "tells": "It is what you want to say."
      }
     ]
    }
@@ -5921,37 +6277,43 @@
       "name": "Eyepiece",
       "color": "#c084fc",
       "x": 19.6,
-      "y": 12.3
+      "y": 12.3,
+      "tells": "It is where you look in."
      },
      {
       "name": "Tube",
       "color": "#60a5fa",
       "x": 38.3,
-      "y": 38
+      "y": 38,
+      "tells": "It holds the lenses in line."
      },
      {
       "name": "Lens",
       "color": "#f472b6",
       "x": 39.7,
-      "y": 49.9
+      "y": 49.9,
+      "tells": "It makes the tiny thing look big."
      },
      {
       "name": "Slide",
       "color": "#22d3ee",
       "x": 38.4,
-      "y": 66.7
+      "y": 66.7,
+      "tells": "It is a thin piece of glass."
      },
      {
       "name": "Focus knob",
       "color": "#fb923c",
       "x": 85.8,
-      "y": 75.7
+      "y": 75.7,
+      "tells": "It makes the picture sharp."
      },
      {
       "name": "Lamp",
       "color": "#fbbf24",
       "x": 40,
-      "y": 86.6
+      "y": 86.6,
+      "tells": "It shines up through the slide."
      }
     ]
    },
@@ -5964,25 +6326,29 @@
       "name": "Top lens",
       "color": "#c084fc",
       "x": 21.7,
-      "y": 15.1
+      "y": 15.1,
+      "tells": "It makes the picture bigger again."
      },
      {
       "name": "Prism",
       "color": "#22d3ee",
       "x": 43.4,
-      "y": 40
+      "y": 40,
+      "tells": "It bends the light toward your eye."
      },
      {
       "name": "Low lens",
       "color": "#f472b6",
       "x": 36.5,
-      "y": 55.9
+      "y": 55.9,
+      "tells": "It makes the first big picture."
      },
      {
       "name": "Light",
       "color": "#fbbf24",
       "x": 38.6,
-      "y": 86.4
+      "y": 86.4,
+      "tells": "It goes up through the tiny thing."
      }
     ]
    }
@@ -6013,13 +6379,15 @@
       "name": "Craters",
       "color": "#c084fc",
       "x": 17.5,
-      "y": 56.2
+      "y": 56.2,
+      "tells": "They are dents made by space rocks."
      },
      {
       "name": "Bright side",
       "color": "#fbbf24",
       "x": 46.1,
-      "y": 17.4
+      "y": 17.4,
+      "tells": "It is lit up by the Sun."
      }
     ]
    },
@@ -6032,25 +6400,29 @@
       "name": "Bright side",
       "color": "#fbbf24",
       "x": 22.1,
-      "y": 34.6
+      "y": 34.6,
+      "tells": "It is lit up by the Sun."
      },
      {
       "name": "Crust",
       "color": "#22d3ee",
       "x": 92,
-      "y": 69.3
+      "y": 69.3,
+      "tells": "It is the hard outside."
      },
      {
       "name": "Mantle",
       "color": "#60a5fa",
       "x": 68.3,
-      "y": 23.8
+      "y": 23.8,
+      "tells": "It is thick, solid rock."
      },
      {
       "name": "Core",
       "color": "#f472b6",
       "x": 51.3,
-      "y": 49.3
+      "y": 49.3,
+      "tells": "It is hot metal in the middle."
      }
     ]
    }
@@ -6080,19 +6452,22 @@
       "name": "Handle",
       "color": "#fbbf24",
       "x": 57.1,
-      "y": 68
+      "y": 68,
+      "tells": "It is long, so you don’t bend down."
      },
      {
       "name": "Head",
       "color": "#f472b6",
       "x": 52.1,
-      "y": 76.2
+      "y": 76.2,
+      "tells": "It holds the strings together."
      },
      {
       "name": "Strings",
       "color": "#22d3ee",
       "x": 34.1,
-      "y": 90
+      "y": 90,
+      "tells": "They soak up the water."
      }
     ]
    }
@@ -6121,25 +6496,29 @@
       "name": "Snow",
       "color": "#22d3ee",
       "x": 52.6,
-      "y": 19
+      "y": 19,
+      "tells": "It stays because the top is cold."
      },
      {
       "name": "Rock",
       "color": "#c084fc",
       "x": 49.2,
-      "y": 62.2
+      "y": 62.2,
+      "tells": "It is too cold and steep for trees."
      },
      {
       "name": "Grass",
       "color": "#fbbf24",
       "x": 37.7,
-      "y": 86.7
+      "y": 86.7,
+      "tells": "It grows where it is warmer."
      },
      {
       "name": "Trees",
       "color": "#60a5fa",
       "x": 86.8,
-      "y": 85.4
+      "y": 85.4,
+      "tells": "They grow at the bottom."
      }
     ]
    },
@@ -6152,25 +6531,29 @@
       "name": "Newest rock",
       "color": "#22d3ee",
       "x": 52,
-      "y": 18.8
+      "y": 18.8,
+      "tells": "It was made last, so it is on top."
      },
      {
       "name": "Newer rock",
       "color": "#60a5fa",
       "x": 47.9,
-      "y": 33.8
+      "y": 33.8,
+      "tells": "It lies on the older layers."
      },
      {
       "name": "Old rock",
       "color": "#c084fc",
       "x": 48.2,
-      "y": 48.5
+      "y": 48.5,
+      "tells": "It was flat before it bent."
      },
      {
       "name": "Oldest rock",
       "color": "#fb923c",
       "x": 50.4,
-      "y": 68.2
+      "y": 68.2,
+      "tells": "It was made first, so it is lowest."
      }
     ]
    }
@@ -6200,19 +6583,22 @@
       "name": "Handle",
       "color": "#f472b6",
       "x": 81.3,
-      "y": 62.8
+      "y": 62.8,
+      "tells": "It stays cooler than the cup."
      },
      {
       "name": "Cup",
       "color": "#60a5fa",
       "x": 40.9,
-      "y": 61.1
+      "y": 61.1,
+      "tells": "It is thick and keeps the drink warm."
      },
      {
       "name": "Cocoa",
       "color": "#fbbf24",
       "x": 39.5,
-      "y": 18.8
+      "y": 18.8,
+      "tells": "It is hot, so sip slowly."
      }
     ]
    }
@@ -6245,13 +6631,15 @@
       "name": "Eggs",
       "color": "#22d3ee",
       "x": 58.7,
-      "y": 44.2
+      "y": 44.2,
+      "tells": "They have baby birds growing inside."
      },
      {
       "name": "Twigs",
       "color": "#fbbf24",
       "x": 81.2,
-      "y": 57.6
+      "y": 57.6,
+      "tells": "They are pushed together to make a bowl."
      }
     ]
    }
@@ -6281,25 +6669,29 @@
       "name": "Butterfly",
       "color": "#fb923c",
       "x": 34.1,
-      "y": 22.2
+      "y": 22.2,
+      "tells": "It flies free again after you look."
      },
      {
       "name": "Hoop",
       "color": "#f472b6",
       "x": 75.2,
-      "y": 70.9
+      "y": 70.9,
+      "tells": "It holds the bag open."
      },
      {
       "name": "Bag",
       "color": "#22d3ee",
       "x": 86.4,
-      "y": 91.2
+      "y": 91.2,
+      "tells": "It is soft and full of holes."
      },
      {
       "name": "Handle",
       "color": "#fbbf24",
       "x": 4.8,
-      "y": 94.1
+      "y": 94.1,
+      "tells": "It is long, so you can reach."
      }
     ]
    }
@@ -6330,13 +6722,15 @@
       "name": "Flat sides",
       "color": "#60a5fa",
       "x": 46.7,
-      "y": 69.1
+      "y": 69.1,
+      "tells": "They let a wrench hold on."
      },
      {
       "name": "Threads",
       "color": "#f472b6",
       "x": 53.8,
-      "y": 26.2
+      "y": 26.2,
+      "tells": "They are grooves that grip the bolt."
      }
     ]
    }
@@ -6367,19 +6761,22 @@
       "name": "Brush",
       "color": "#f472b6",
       "x": 29.6,
-      "y": 63.1
+      "y": 63.1,
+      "tells": "It has soft hairs that hold paint."
      },
      {
       "name": "Paints",
       "color": "#22d3ee",
       "x": 13.7,
-      "y": 50.5
+      "y": 50.5,
+      "tells": "They can mix to make new colors."
      },
      {
       "name": "Board",
       "color": "#fbbf24",
       "x": 45.5,
-      "y": 34.2
+      "y": 34.2,
+      "tells": "It has a hole for your thumb."
      }
     ]
    }
@@ -6409,25 +6806,29 @@
       "name": "Cooking part",
       "color": "#fbbf24",
       "x": 29.9,
-      "y": 45.2
+      "y": 45.2,
+      "tells": "It gets hot and cooks the food."
      },
      {
       "name": "Rim",
       "color": "#f472b6",
       "x": 31.3,
-      "y": 90.8
+      "y": 90.8,
+      "tells": "It keeps the food from sliding out."
      },
      {
       "name": "Wooden handle",
       "color": "#22d3ee",
       "x": 88.3,
-      "y": 76.8
+      "y": 76.8,
+      "tells": "It stays cool enough to hold."
      },
      {
       "name": "Neck",
       "color": "#c084fc",
       "x": 62,
-      "y": 62.5
+      "y": 62.5,
+      "tells": "It joins the handle to the pan."
      }
     ]
    }
@@ -6456,25 +6857,29 @@
       "name": "Butter",
       "color": "#fb923c",
       "x": 47.8,
-      "y": 10.9
+      "y": 10.9,
+      "tells": "It melts because the pancakes are hot."
      },
      {
       "name": "Syrup",
       "color": "#f472b6",
       "x": 38.5,
-      "y": 20.8
+      "y": 20.8,
+      "tells": "It is sweet and runs down slowly."
      },
      {
       "name": "Pancakes",
       "color": "#fbbf24",
       "x": 40.2,
-      "y": 69.2
+      "y": 69.2,
+      "tells": "They are made from flour, milk and eggs."
      },
      {
       "name": "Plate",
       "color": "#60a5fa",
       "x": 10.2,
-      "y": 65.5
+      "y": 65.5,
+      "tells": "It catches the drips."
      }
     ]
    }
@@ -6507,37 +6912,43 @@
       "name": "Button",
       "color": "#fbbf24",
       "x": 97.5,
-      "y": 6.6
+      "y": 6.6,
+      "tells": "It pushes the tip out."
      },
      {
       "name": "Clip",
       "color": "#f472b6",
       "x": 74.9,
-      "y": 19
+      "y": 19,
+      "tells": "It holds the pen in a pocket."
      },
      {
       "name": "Barrel",
       "color": "#60a5fa",
       "x": 51.8,
-      "y": 39.9
+      "y": 39.9,
+      "tells": "It holds the ink inside."
      },
      {
       "name": "Grip",
       "color": "#c084fc",
       "x": 40.4,
-      "y": 48.9
+      "y": 48.9,
+      "tells": "It is where your fingers go."
      },
      {
       "name": "Tip",
       "color": "#fb923c",
       "x": 13.8,
-      "y": 70.1
+      "y": 70.1,
+      "tells": "It touches the paper."
      },
      {
       "name": "Ink line",
       "color": "#22d3ee",
       "x": 13.5,
-      "y": 97.7
+      "y": 97.7,
+      "tells": "It is the mark the pen makes."
      }
     ]
    },
@@ -6550,31 +6961,36 @@
       "name": "Ink tube",
       "color": "#60a5fa",
       "x": 38.5,
-      "y": 50.5
+      "y": 50.5,
+      "tells": "It is full of ink."
      },
      {
       "name": "Ball",
       "color": "#f472b6",
       "x": 3.5,
-      "y": 78.5
+      "y": 78.5,
+      "tells": "It rolls ink onto the paper."
      },
      {
       "name": "Spring",
       "color": "#c084fc",
       "x": 30.7,
-      "y": 59.1
+      "y": 59.1,
+      "tells": "It pulls the tip back in."
      },
      {
       "name": "Push rod",
       "color": "#fbbf24",
       "x": 83.7,
-      "y": 14.7
+      "y": 14.7,
+      "tells": "It moves when you click the button."
      },
      {
       "name": "Ink line",
       "color": "#22d3ee",
       "x": 13.5,
-      "y": 97.7
+      "y": 97.7,
+      "tells": "It is the ink the ball rolled out."
      }
     ]
    }
@@ -6603,31 +7019,36 @@
       "name": "Point",
       "color": "#22d3ee",
       "x": 3.2,
-      "y": 93.7
+      "y": 93.7,
+      "tells": "It leaves a dark line."
      },
      {
       "name": "Wood",
       "color": "#fb923c",
       "x": 21.4,
-      "y": 77.7
+      "y": 77.7,
+      "tells": "It holds the lead so it won’t snap."
      },
      {
       "name": "Paint",
       "color": "#fbbf24",
       "x": 32.7,
-      "y": 68.3
+      "y": 68.3,
+      "tells": "It keeps the wood smooth."
      },
      {
       "name": "Metal band",
       "color": "#60a5fa",
       "x": 89.6,
-      "y": 18.9
+      "y": 18.9,
+      "tells": "It holds the eraser on."
      },
      {
       "name": "Eraser",
       "color": "#f472b6",
       "x": 95.7,
-      "y": 12.9
+      "y": 12.9,
+      "tells": "It rubs out mistakes."
      }
     ]
    },
@@ -6640,19 +7061,22 @@
       "name": "Lead",
       "color": "#22d3ee",
       "x": 9.2,
-      "y": 89.1
+      "y": 89.1,
+      "tells": "It rubs off on paper and leaves lines."
      },
      {
       "name": "Wood",
       "color": "#fb923c",
       "x": 83.9,
-      "y": 33.2
+      "y": 33.2,
+      "tells": "It wraps round the lead."
      },
      {
       "name": "Eraser",
       "color": "#f472b6",
       "x": 94.7,
-      "y": 12.9
+      "y": 12.9,
+      "tells": "It rubs out mistakes."
      }
     ]
    }
@@ -6800,25 +7224,29 @@
       "name": "Woven top",
       "color": "#fbbf24",
       "x": 38.2,
-      "y": 63.5
+      "y": 63.5,
+      "tells": "It lets the steam out."
      },
      {
       "name": "Filling",
       "color": "#f472b6",
       "x": 48.8,
-      "y": 72.4
+      "y": 72.4,
+      "tells": "It is sweet cooked cherries."
      },
      {
       "name": "Crust",
       "color": "#fb923c",
       "x": 54.4,
-      "y": 83
+      "y": 83,
+      "tells": "It is dough that turns crisp."
      },
      {
       "name": "Pie tin",
       "color": "#60a5fa",
       "x": 47.2,
-      "y": 92.8
+      "y": 92.8,
+      "tells": "It holds the pie in the oven."
      }
     ]
    }
@@ -6851,13 +7279,15 @@
       "name": "Handle",
       "color": "#fbbf24",
       "x": 65.9,
-      "y": 22
+      "y": 22,
+      "tells": "It is wide, so pushing is easy."
      },
      {
       "name": "Point",
       "color": "#f472b6",
       "x": 10.9,
-      "y": 87.8
+      "y": 87.8,
+      "tells": "It is thin and sharp."
      }
     ]
    }
@@ -6891,31 +7321,36 @@
       "name": "Crust",
       "color": "#fbbf24",
       "x": 12.9,
-      "y": 14.9
+      "y": 14.9,
+      "tells": "It is baked bread dough."
      },
      {
       "name": "Sauce",
       "color": "#f472b6",
       "x": 42.6,
-      "y": 86.9
+      "y": 86.9,
+      "tells": "It is made from tomatoes."
      },
      {
       "name": "Cheese",
       "color": "#fb923c",
       "x": 41.1,
-      "y": 75.1
+      "y": 75.1,
+      "tells": "It melts in the hot oven."
      },
      {
       "name": "Pepperoni",
       "color": "#c084fc",
       "x": 47,
-      "y": 58.9
+      "y": 58.9,
+      "tells": "It is thin round slices of meat."
      },
      {
       "name": "Basil",
       "color": "#22d3ee",
       "x": 26.2,
-      "y": 23.2
+      "y": 23.2,
+      "tells": "It is a leaf that tastes good."
      }
     ]
    }
@@ -6946,19 +7381,22 @@
       "name": "Handles",
       "color": "#f472b6",
       "x": 95.5,
-      "y": 29.1
+      "y": 29.1,
+      "tells": "They are for lifting the pot."
      },
      {
       "name": "Soup",
       "color": "#fbbf24",
       "x": 56.7,
-      "y": 28.1
+      "y": 28.1,
+      "tells": "It bubbles when it is hot."
      },
      {
       "name": "Pot",
       "color": "#60a5fa",
       "x": 53.2,
-      "y": 69.1
+      "y": 69.1,
+      "tells": "It is metal and lets heat through."
      }
     ]
    }
@@ -6987,31 +7425,36 @@
       "name": "Beam",
       "color": "#c084fc",
       "x": 71.6,
-      "y": 5.9
+      "y": 5.9,
+      "tells": "It holds everything up."
      },
      {
       "name": "Wheel",
       "color": "#f472b6",
       "x": 39.2,
-      "y": 29.1
+      "y": 29.1,
+      "tells": "It turns so the rope slides easily."
      },
      {
       "name": "Rope",
       "color": "#22d3ee",
       "x": 66.5,
-      "y": 48.8
+      "y": 48.8,
+      "tells": "It goes over the wheel."
      },
      {
       "name": "Holder",
       "color": "#60a5fa",
       "x": 51.6,
-      "y": 27.4
+      "y": 27.4,
+      "tells": "It lets the wheel spin in one place."
      },
      {
       "name": "Crate",
       "color": "#fbbf24",
       "x": 69.8,
-      "y": 85.6
+      "y": 85.6,
+      "tells": "It is the heavy thing to lift."
      }
     ]
    }
@@ -7042,25 +7485,29 @@
       "name": "Strap",
       "color": "#22d3ee",
       "x": 77.7,
-      "y": 25.4
+      "y": 25.4,
+      "tells": "It is for carrying the purse."
      },
      {
       "name": "Flap",
       "color": "#c084fc",
       "x": 35.8,
-      "y": 63.4
+      "y": 63.4,
+      "tells": "It folds over the top."
      },
      {
       "name": "Clasp",
       "color": "#fbbf24",
       "x": 54.1,
-      "y": 75.8
+      "y": 75.8,
+      "tells": "It keeps the purse shut."
      },
      {
       "name": "Bag",
       "color": "#f472b6",
       "x": 20.1,
-      "y": 86.7
+      "y": 86.7,
+      "tells": "It holds your things."
      }
     ]
    }
@@ -7096,13 +7543,15 @@
       "name": "Cloud",
       "color": "#c084fc",
       "x": 56.5,
-      "y": 30.8
+      "y": 30.8,
+      "tells": "It is made of tiny drops of water."
      },
      {
       "name": "Raindrops",
       "color": "#22d3ee",
       "x": 36.7,
-      "y": 78.8
+      "y": 78.8,
+      "tells": "They fall when they are heavy."
      }
     ]
    },
@@ -7115,25 +7564,29 @@
       "name": "Ice",
       "color": "#c084fc",
       "x": 27.3,
-      "y": 19.2
+      "y": 19.2,
+      "tells": "It forms at the top, where it is coldest."
      },
      {
       "name": "Tiny drops",
       "color": "#22d3ee",
       "x": 62.6,
-      "y": 40.9
+      "y": 40.9,
+      "tells": "They are so light that they float."
      },
      {
       "name": "Big drops",
       "color": "#fbbf24",
       "x": 65,
-      "y": 50.5
+      "y": 50.5,
+      "tells": "They are many tiny drops joined together."
      },
      {
       "name": "Rain",
       "color": "#60a5fa",
       "x": 43.2,
-      "y": 86.4
+      "y": 86.4,
+      "tells": "It is drops too heavy to float."
      }
     ]
    }
@@ -7164,25 +7617,29 @@
       "name": "Slope",
       "color": "#fbbf24",
       "x": 48.7,
-      "y": 37.8
+      "y": 37.8,
+      "tells": "It goes up a little at a time."
      },
      {
       "name": "Barrel",
       "color": "#f472b6",
       "x": 30.8,
-      "y": 32.5
+      "y": 32.5,
+      "tells": "It is heavy, so we roll it."
      },
      {
       "name": "High step",
       "color": "#60a5fa",
       "x": 84.7,
-      "y": 41.9
+      "y": 41.9,
+      "tells": "It is where the barrel has to go."
      },
      {
       "name": "Props",
       "color": "#c084fc",
       "x": 49,
-      "y": 78.7
+      "y": 78.7,
+      "tells": "They hold up the slope."
      }
     ]
    }
@@ -7213,19 +7670,22 @@
       "name": "Stone",
       "color": "#22d3ee",
       "x": 49.6,
-      "y": 10.9
+      "y": 10.9,
+      "tells": "It is cut flat on every side to sparkle."
      },
      {
       "name": "Claws",
       "color": "#f472b6",
       "x": 36.9,
-      "y": 6.9
+      "y": 6.9,
+      "tells": "They hold the stone on tight."
      },
      {
       "name": "Band",
       "color": "#fbbf24",
       "x": 31.9,
-      "y": 91.1
+      "y": 91.1,
+      "tells": "It goes round your finger."
      }
     ]
    }
@@ -7376,19 +7836,22 @@
       "name": "Quartz",
       "color": "#22d3ee",
       "x": 45.9,
-      "y": 45.2
+      "y": 45.2,
+      "tells": "It is clear and very hard, like glass."
      },
      {
       "name": "Feldspar",
       "color": "#f472b6",
       "x": 52.9,
-      "y": 75.4
+      "y": 75.4,
+      "tells": "It is white or pink."
      },
      {
       "name": "Mica",
       "color": "#c084fc",
       "x": 61.9,
-      "y": 62.9
+      "y": 62.9,
+      "tells": "It is dark and shiny."
      }
     ]
    }
@@ -7658,37 +8121,43 @@
       "name": "Top bread",
       "color": "#fbbf24",
       "x": 40.8,
-      "y": 43.6
+      "y": 43.6,
+      "tells": "It goes on last."
      },
      {
       "name": "Lettuce",
       "color": "#22d3ee",
       "x": 18.6,
-      "y": 66.2
+      "y": 66.2,
+      "tells": "It is a crunchy leaf."
      },
      {
       "name": "Tomato",
       "color": "#f472b6",
       "x": 13.6,
-      "y": 69.9
+      "y": 69.9,
+      "tells": "It is juicy."
      },
      {
       "name": "Cheese",
       "color": "#fb923c",
       "x": 8,
-      "y": 74.4
+      "y": 74.4,
+      "tells": "It is made from milk."
      },
      {
       "name": "Ham",
       "color": "#c084fc",
       "x": 22.6,
-      "y": 81.1
+      "y": 81.1,
+      "tells": "It is a thin slice of meat."
      },
      {
       "name": "Bottom bread",
       "color": "#60a5fa",
       "x": 15.4,
-      "y": 90.5
+      "y": 90.5,
+      "tells": "It goes down first."
      }
     ]
    }
@@ -7716,13 +8185,15 @@
       "name": "Planet",
       "color": "#fbbf24",
       "x": 47.4,
-      "y": 36.8
+      "y": 36.8,
+      "tells": "It is a giant ball of gas."
      },
      {
       "name": "Rings",
       "color": "#22d3ee",
       "x": 79.4,
-      "y": 47.2
+      "y": 47.2,
+      "tells": "They are bits of ice and rock."
      }
     ]
    },
@@ -7735,25 +8206,29 @@
       "name": "Gas",
       "color": "#fbbf24",
       "x": 63.2,
-      "y": 38.2
+      "y": 38.2,
+      "tells": "It is thin outside and thick inside."
      },
      {
       "name": "Squeezed gas",
       "color": "#c084fc",
       "x": 42,
-      "y": 57.7
+      "y": 57.7,
+      "tells": "It is pressed until it is runny."
      },
      {
       "name": "Core",
       "color": "#f472b6",
       "x": 49.6,
-      "y": 50.4
+      "y": 50.4,
+      "tells": "It is rock and ice."
      },
      {
       "name": "Rings",
       "color": "#22d3ee",
       "x": 79.4,
-      "y": 47.2
+      "y": 47.2,
+      "tells": "They are bits of ice and rock."
      }
     ]
    }
@@ -7785,25 +8260,29 @@
       "name": "Teeth",
       "color": "#f472b6",
       "x": 6.4,
-      "y": 91.6
+      "y": 91.6,
+      "tells": "They bite little bits of wood."
      },
      {
       "name": "Blade",
       "color": "#22d3ee",
       "x": 61,
-      "y": 47.7
+      "y": 47.7,
+      "tells": "It is a long, flat piece of steel."
      },
      {
       "name": "Bolts",
       "color": "#c084fc",
       "x": 76.8,
-      "y": 58.3
+      "y": 58.3,
+      "tells": "They hold the blade in the handle."
      },
      {
       "name": "Handle",
       "color": "#fbbf24",
       "x": 90.7,
-      "y": 54.5
+      "y": 54.5,
+      "tells": "It is where your hand goes."
      }
     ]
    }
@@ -7949,37 +8428,43 @@
       "name": "Flag",
       "color": "#fb923c",
       "x": 63.5,
-      "y": 7.8
+      "y": 7.8,
+      "tells": "It flies at the top."
      },
      {
       "name": "Clock",
       "color": "#fbbf24",
       "x": 58.5,
-      "y": 47.6
+      "y": 47.6,
+      "tells": "It tells you the time."
      },
      {
       "name": "Tower",
       "color": "#c084fc",
       "x": 49.6,
-      "y": 60.9
+      "y": 60.9,
+      "tells": "It is the tallest part."
      },
      {
       "name": "Roof",
       "color": "#60a5fa",
       "x": 20.7,
-      "y": 52.6
+      "y": 52.6,
+      "tells": "It keeps the rain out."
      },
      {
       "name": "Windows",
       "color": "#22d3ee",
       "x": 21.3,
-      "y": 84.5
+      "y": 84.5,
+      "tells": "They let the light in."
      },
      {
       "name": "Door",
       "color": "#f472b6",
       "x": 58.2,
-      "y": 87.9
+      "y": 87.9,
+      "tells": "It is where you go in."
      }
     ]
    },
@@ -7992,31 +8477,36 @@
       "name": "Bell",
       "color": "#fb923c",
       "x": 54.9,
-      "y": 30.1
+      "y": 30.1,
+      "tells": "It rings when school starts."
      },
      {
       "name": "Board",
       "color": "#c084fc",
       "x": 14.2,
-      "y": 60.6
+      "y": 60.6,
+      "tells": "It is where the teacher writes."
      },
      {
       "name": "Desks",
       "color": "#22d3ee",
       "x": 15.5,
-      "y": 87.1
+      "y": 87.1,
+      "tells": "They are where the children work."
      },
      {
       "name": "Stairs",
       "color": "#f472b6",
       "x": 53,
-      "y": 80.1
+      "y": 80.1,
+      "tells": "They go up to the next floor."
      },
      {
       "name": "Floors",
       "color": "#60a5fa",
       "x": 11,
-      "y": 87.1
+      "y": 87.1,
+      "tells": "They hold up the rooms."
      }
     ]
    }
@@ -8044,19 +8534,22 @@
       "name": "Blades",
       "color": "#22d3ee",
       "x": 56.4,
-      "y": 28.6
+      "y": 28.6,
+      "tells": "They are sharp and cut the paper."
      },
      {
       "name": "Screw",
       "color": "#fbbf24",
       "x": 53.4,
-      "y": 36.1
+      "y": 36.1,
+      "tells": "It joins the blades and lets them turn."
      },
      {
       "name": "Handles",
       "color": "#f472b6",
       "x": 51.2,
-      "y": 62.8
+      "y": 62.8,
+      "tells": "They are where your fingers go."
      }
     ]
    }
@@ -8195,31 +8688,36 @@
       "name": "Seats",
       "color": "#f472b6",
       "x": 6.6,
-      "y": 78.5
+      "y": 78.5,
+      "tells": "They go up and down."
      },
      {
       "name": "Handles",
       "color": "#22d3ee",
       "x": 82.4,
-      "y": 23.7
+      "y": 23.7,
+      "tells": "They are for holding on tight."
      },
      {
       "name": "Board",
       "color": "#fbbf24",
       "x": 20.1,
-      "y": 73.4
+      "y": 73.4,
+      "tells": "It is long and tips both ways."
      },
      {
       "name": "Pivot",
       "color": "#fb923c",
       "x": 52.7,
-      "y": 60.5
+      "y": 60.5,
+      "tells": "It is the middle, where the board turns."
      },
      {
       "name": "Stand",
       "color": "#60a5fa",
       "x": 48.1,
-      "y": 77.7
+      "y": 77.7,
+      "tells": "It holds the middle up."
      }
     ]
    }
@@ -8374,25 +8872,29 @@
       "name": "Collar",
       "color": "#f472b6",
       "x": 51.2,
-      "y": 9.3
+      "y": 9.3,
+      "tells": "It goes round your neck."
      },
      {
       "name": "Sleeves",
       "color": "#22d3ee",
       "x": 13.3,
-      "y": 30.1
+      "y": 30.1,
+      "tells": "They cover your arms."
      },
      {
       "name": "Body",
       "color": "#60a5fa",
       "x": 50.6,
-      "y": 47.4
+      "y": 47.4,
+      "tells": "It covers your chest and tummy."
      },
      {
       "name": "Hem",
       "color": "#fbbf24",
       "x": 37.3,
-      "y": 96.8
+      "y": 96.8,
+      "tells": "It is folded and sewn at the bottom."
      }
     ]
    }
@@ -8423,31 +8925,36 @@
       "name": "Laces",
       "color": "#f472b6",
       "x": 53.6,
-      "y": 16.6
+      "y": 16.6,
+      "tells": "They tie the shoe on tight."
      },
      {
       "name": "Opening",
       "color": "#c084fc",
       "x": 65.2,
-      "y": 20
+      "y": 20,
+      "tells": "It is where your foot goes in."
      },
      {
       "name": "Toe cap",
       "color": "#fb923c",
       "x": 16.4,
-      "y": 64.5
+      "y": 64.5,
+      "tells": "It keeps your toes safe."
      },
      {
       "name": "Upper",
       "color": "#60a5fa",
       "x": 66.9,
-      "y": 49.3
+      "y": 49.3,
+      "tells": "It covers the top of your foot."
      },
      {
       "name": "Sole",
       "color": "#fbbf24",
       "x": 34.2,
-      "y": 90.2
+      "y": 90.2,
+      "tells": "It grips the ground."
      }
     ]
    },
@@ -8460,25 +8967,29 @@
       "name": "Heel cup",
       "color": "#c084fc",
       "x": 83.8,
-      "y": 34.6
+      "y": 34.6,
+      "tells": "It holds your heel still."
      },
      {
       "name": "Insole",
       "color": "#22d3ee",
       "x": 29.6,
-      "y": 68.2
+      "y": 68.2,
+      "tells": "It is soft under your foot."
      },
      {
       "name": "Cushion",
       "color": "#fbbf24",
       "x": 28,
-      "y": 83.9
+      "y": 83.9,
+      "tells": "It squashes when you land."
      },
      {
       "name": "Laces",
       "color": "#f472b6",
       "x": 53.6,
-      "y": 16.6
+      "y": 16.6,
+      "tells": "They pull the shoe tight."
      }
     ]
    }
@@ -8552,25 +9063,29 @@
       "name": "Steps",
       "color": "#fbbf24",
       "x": 10.2,
-      "y": 67.3
+      "y": 67.3,
+      "tells": "They take you up to the top."
      },
      {
       "name": "Rails",
       "color": "#22d3ee",
       "x": 25.3,
-      "y": 14.7
+      "y": 14.7,
+      "tells": "They are for holding on."
      },
      {
       "name": "Slide",
       "color": "#f472b6",
       "x": 79.3,
-      "y": 80.4
+      "y": 80.4,
+      "tells": "It is smooth, so you go fast."
      },
      {
       "name": "Posts",
       "color": "#c084fc",
       "x": 29.7,
-      "y": 81.8
+      "y": 81.8,
+      "tells": "They hold the slide up."
      }
     ]
    }
@@ -8599,13 +9114,15 @@
       "name": "Six arms",
       "color": "#22d3ee",
       "x": 16.2,
-      "y": 69.1
+      "y": 69.1,
+      "tells": "They grow out from the corners."
      },
      {
       "name": "Middle",
       "color": "#c084fc",
       "x": 51.4,
-      "y": 50.8
+      "y": 50.8,
+      "tells": "It has six sides and grows first."
      }
     ]
    }
@@ -8634,37 +9151,43 @@
       "name": "Hat",
       "color": "#c084fc",
       "x": 52.2,
-      "y": 11.3
+      "y": 11.3,
+      "tells": "It sits on top."
      },
      {
       "name": "Carrot nose",
       "color": "#fb923c",
       "x": 52.4,
-      "y": 29
+      "y": 29,
+      "tells": "It points at you."
      },
      {
       "name": "Coal",
       "color": "#22d3ee",
       "x": 53,
-      "y": 58.9
+      "y": 58.9,
+      "tells": "They make the eyes, mouth and buttons."
      },
      {
       "name": "Scarf",
       "color": "#f472b6",
       "x": 60,
-      "y": 39.4
+      "y": 39.4,
+      "tells": "It goes round the neck."
      },
      {
       "name": "Stick arms",
       "color": "#fbbf24",
       "x": 12.3,
-      "y": 39.9
+      "y": 39.9,
+      "tells": "They are twigs from a tree."
      },
      {
       "name": "Snowballs",
       "color": "#60a5fa",
       "x": 44.9,
-      "y": 77.6
+      "y": 77.6,
+      "tells": "They are big at the bottom."
      }
     ]
    }
@@ -8694,13 +9217,15 @@
       "name": "Five sides",
       "color": "#c084fc",
       "x": 46.7,
-      "y": 51.6
+      "y": 51.6,
+      "tells": "They are the pieces with five sides."
      },
      {
       "name": "Six sides",
       "color": "#22d3ee",
       "x": 75,
-      "y": 39.6
+      "y": 39.6,
+      "tells": "They are the pieces with six sides."
      }
     ]
    },
@@ -8713,13 +9238,15 @@
       "name": "Air bag",
       "color": "#22d3ee",
       "x": 50.5,
-      "y": 50.8
+      "y": 50.8,
+      "tells": "It is full of squashed air."
      },
      {
       "name": "Valve",
       "color": "#f472b6",
       "x": 51.2,
-      "y": 8.1
+      "y": 8.1,
+      "tells": "It is where the pump goes in."
      }
     ]
    }
@@ -8748,25 +9275,29 @@
       "name": "Cuff",
       "color": "#c084fc",
       "x": 82.1,
-      "y": 17.7
+      "y": 17.7,
+      "tells": "It is stretchy and stays up."
      },
      {
       "name": "Heel",
       "color": "#f472b6",
       "x": 73.3,
-      "y": 75.5
+      "y": 75.5,
+      "tells": "It bends to fit your heel."
      },
      {
       "name": "Toe",
       "color": "#22d3ee",
       "x": 12.1,
-      "y": 86.4
+      "y": 86.4,
+      "tells": "It covers your toes."
      },
      {
       "name": "Foot and leg",
       "color": "#fbbf24",
       "x": 77.3,
-      "y": 48.8
+      "y": 48.8,
+      "tells": "They are soft and warm."
      }
     ]
    }
@@ -8798,37 +9329,43 @@
       "name": "Grass",
       "color": "#22d3ee",
       "x": 17.2,
-      "y": 27.2
+      "y": 27.2,
+      "tells": "It has roots that drink from the soil."
      },
      {
       "name": "Topsoil",
       "color": "#fbbf24",
       "x": 19.8,
-      "y": 41.3
+      "y": 41.3,
+      "tells": "It is dark and full of plant food."
      },
      {
       "name": "Earthworm",
       "color": "#f472b6",
       "x": 32.1,
-      "y": 35.7
+      "y": 35.7,
+      "tells": "It makes tunnels that let in air."
      },
      {
       "name": "Subsoil",
       "color": "#fb923c",
       "x": 44.3,
-      "y": 56
+      "y": 56,
+      "tells": "It is hard and has small stones."
      },
      {
       "name": "Broken rock",
       "color": "#c084fc",
       "x": 57.6,
-      "y": 72.4
+      "y": 72.4,
+      "tells": "It slowly crumbles into soil."
      },
      {
       "name": "Solid rock",
       "color": "#60a5fa",
       "x": 35.6,
-      "y": 88.1
+      "y": 88.1,
+      "tells": "It goes down a very long way."
      }
     ]
    }
@@ -8859,13 +9396,15 @@
       "name": "Sign",
       "color": "#60a5fa",
       "x": 50,
-      "y": 25.4
+      "y": 25.4,
+      "tells": "It has eight straight sides."
      },
      {
       "name": "Post",
       "color": "#fbbf24",
       "x": 49.6,
-      "y": 71.9
+      "y": 71.9,
+      "tells": "It holds the sign up high."
      }
     ]
    }
@@ -8896,13 +9435,15 @@
       "name": "Hot ball",
       "color": "#fb923c",
       "x": 50,
-      "y": 50
+      "y": 50,
+      "tells": "It is much bigger than the Earth."
      },
      {
       "name": "Light",
       "color": "#fbbf24",
       "x": 33.1,
-      "y": 83.7
+      "y": 83.7,
+      "tells": "It travels all the way to us."
      }
     ]
    },
@@ -8915,19 +9456,22 @@
       "name": "Core",
       "color": "#f472b6",
       "x": 50,
-      "y": 50
+      "y": 50,
+      "tells": "It is the hottest part, where light is made."
      },
      {
       "name": "Glowing layer",
       "color": "#fbbf24",
       "x": 59.6,
-      "y": 38.9
+      "y": 38.9,
+      "tells": "It passes the light along."
      },
      {
       "name": "Bubbling layer",
       "color": "#fb923c",
       "x": 30.7,
-      "y": 64.7
+      "y": 64.7,
+      "tells": "It bubbles like boiling water."
      }
     ]
    }
@@ -8955,25 +9499,29 @@
       "name": "Dark lenses",
       "color": "#22d3ee",
       "x": 30,
-      "y": 63.6
+      "y": 63.6,
+      "tells": "They stop some of the light."
      },
      {
       "name": "Bridge",
       "color": "#f472b6",
       "x": 49.8,
-      "y": 50
+      "y": 50,
+      "tells": "It sits on your nose."
      },
      {
       "name": "Frame",
       "color": "#c084fc",
       "x": 10.1,
-      "y": 48.8
+      "y": 48.8,
+      "tells": "It holds the lenses."
      },
      {
       "name": "Arms",
       "color": "#fbbf24",
       "x": 4.6,
-      "y": 31.4
+      "y": 31.4,
+      "tells": "They hook over your ears."
      }
     ]
    }
@@ -9126,25 +9674,29 @@
       "name": "Lid",
       "color": "#f472b6",
       "x": 53.5,
-      "y": 23.2
+      "y": 23.2,
+      "tells": "It keeps the heat in."
      },
      {
       "name": "Spout",
       "color": "#22d3ee",
       "x": 17.8,
-      "y": 58.4
+      "y": 58.4,
+      "tells": "It is where the tea comes out."
      },
      {
       "name": "Handle",
       "color": "#fb923c",
       "x": 90.8,
-      "y": 31.8
+      "y": 31.8,
+      "tells": "It stays cool enough to hold."
      },
      {
       "name": "Pot",
       "color": "#60a5fa",
       "x": 53.8,
-      "y": 65.3
+      "y": 65.3,
+      "tells": "It holds the hot tea."
      }
     ]
    },
@@ -9157,13 +9709,15 @@
       "name": "Tea",
       "color": "#fbbf24",
       "x": 54.6,
-      "y": 64.5
+      "y": 64.5,
+      "tells": "It fills the pot and the spout."
      },
      {
       "name": "Leaves",
       "color": "#c084fc",
       "x": 66.5,
-      "y": 86.8
+      "y": 86.8,
+      "tells": "They turn the hot water into tea."
      }
     ]
    }
@@ -9195,37 +9749,43 @@
       "name": "Ears",
       "color": "#f472b6",
       "x": 18.2,
-      "y": 7.9
+      "y": 7.9,
+      "tells": "They are round, like a real bear’s."
      },
      {
       "name": "Head",
       "color": "#60a5fa",
       "x": 47.5,
-      "y": 24.6
+      "y": 24.6,
+      "tells": "It has two eyes and a nose."
      },
      {
       "name": "Bow",
       "color": "#22d3ee",
       "x": 38.7,
-      "y": 48.1
+      "y": 48.1,
+      "tells": "It is tied under the chin."
      },
      {
       "name": "Arms",
       "color": "#c084fc",
       "x": 14.1,
-      "y": 56.1
+      "y": 56.1,
+      "tells": "They are for hugging."
      },
      {
       "name": "Tummy",
       "color": "#fbbf24",
       "x": 45.9,
-      "y": 64.4
+      "y": 64.4,
+      "tells": "It is soft and round."
      },
      {
       "name": "Legs",
       "color": "#fb923c",
       "x": 20.1,
-      "y": 84.5
+      "y": 84.5,
+      "tells": "They bend so teddy can sit."
      }
     ]
    },
@@ -9238,19 +9798,22 @@
       "name": "Filling",
       "color": "#22d3ee",
       "x": 45.2,
-      "y": 24.7
+      "y": 24.7,
+      "tells": "It is fluffy and makes teddy soft."
      },
      {
       "name": "Joints",
       "color": "#fb923c",
       "x": 67.6,
-      "y": 77.3
+      "y": 77.3,
+      "tells": "They let the arms and legs turn."
      },
      {
       "name": "Squeaker",
       "color": "#f472b6",
       "x": 49.7,
-      "y": 66.7
+      "y": 66.7,
+      "tells": "It squeaks when you press it."
      }
     ]
    }
@@ -9279,37 +9842,43 @@
       "name": "Big lens end",
       "color": "#f472b6",
       "x": 20.2,
-      "y": 16.1
+      "y": 16.1,
+      "tells": "It lets lots of light in."
      },
      {
       "name": "Tube",
       "color": "#60a5fa",
       "x": 47.6,
-      "y": 33.8
+      "y": 33.8,
+      "tells": "It keeps other light out."
      },
      {
       "name": "Finder",
       "color": "#fb923c",
       "x": 55.5,
-      "y": 29
+      "y": 29,
+      "tells": "It helps you point the right way."
      },
      {
       "name": "Focus knob",
       "color": "#fbbf24",
       "x": 84,
-      "y": 57.5
+      "y": 57.5,
+      "tells": "It makes the picture sharp."
      },
      {
       "name": "Eyepiece",
       "color": "#c084fc",
       "x": 91.1,
-      "y": 62
+      "y": 62,
+      "tells": "It is where you put your eye."
      },
      {
       "name": "Legs",
       "color": "#22d3ee",
       "x": 54.8,
-      "y": 52.9
+      "y": 52.9,
+      "tells": "They keep the telescope still."
      }
     ]
    },
@@ -9322,19 +9891,22 @@
       "name": "Big lens",
       "color": "#f472b6",
       "x": 23.3,
-      "y": 18.2
+      "y": 18.2,
+      "tells": "It gathers light from far away."
      },
      {
       "name": "Light",
       "color": "#fbbf24",
       "x": 67.4,
-      "y": 46.8
+      "y": 46.8,
+      "tells": "It bends when it goes through glass."
      },
      {
       "name": "Small lens",
       "color": "#c084fc",
       "x": 88.2,
-      "y": 62.7
+      "y": 62.7,
+      "tells": "It makes the picture bigger."
      }
     ]
    }
@@ -9365,31 +9937,36 @@
       "name": "Pole",
       "color": "#60a5fa",
       "x": 68.7,
-      "y": 58.5
+      "y": 58.5,
+      "tells": "It holds the tent up."
      },
      {
       "name": "Ropes",
       "color": "#22d3ee",
       "x": 21.3,
-      "y": 96.1
+      "y": 96.1,
+      "tells": "They pull the cloth tight."
      },
      {
       "name": "Door flaps",
       "color": "#f472b6",
       "x": 53.8,
-      "y": 73
+      "y": 73,
+      "tells": "They open and close."
      },
      {
       "name": "Cloth",
       "color": "#fb923c",
       "x": 42.4,
-      "y": 40.4
+      "y": 40.4,
+      "tells": "It keeps the wind and rain out."
      },
      {
       "name": "Floor",
       "color": "#c084fc",
       "x": 62.1,
-      "y": 75.8
+      "y": 75.8,
+      "tells": "It keeps you dry."
      }
     ]
    },
@@ -9402,19 +9979,22 @@
       "name": "Poles",
       "color": "#60a5fa",
       "x": 69,
-      "y": 16.8
+      "y": 16.8,
+      "tells": "They hold the cloth up."
      },
      {
       "name": "Lantern",
       "color": "#fbbf24",
       "x": 54.1,
-      "y": 26.9
+      "y": 26.9,
+      "tells": "It gives light at night."
      },
      {
       "name": "Sleeping bag",
       "color": "#c084fc",
       "x": 63.8,
-      "y": 62.8
+      "y": 62.8,
+      "tells": "It keeps you warm all night."
      }
     ]
    }
@@ -9445,31 +10025,36 @@
       "name": "Glass tube",
       "color": "#22d3ee",
       "x": 52.5,
-      "y": 32.3
+      "y": 32.3,
+      "tells": "It is very thin inside."
      },
      {
       "name": "Red liquid",
       "color": "#f472b6",
       "x": 53.1,
-      "y": 78.3
+      "y": 78.3,
+      "tells": "It goes up when it gets warm."
      },
      {
       "name": "Bulb",
       "color": "#fb923c",
       "x": 52.4,
-      "y": 87
+      "y": 87,
+      "tells": "It holds most of the liquid."
      },
      {
       "name": "Marks",
       "color": "#c084fc",
       "x": 62.6,
-      "y": 73.2
+      "y": 73.2,
+      "tells": "They tell you how hot it is."
      },
      {
       "name": "Board",
       "color": "#60a5fa",
       "x": 25,
-      "y": 10.3
+      "y": 10.3,
+      "tells": "It holds the glass still."
      }
     ]
    }
@@ -9500,25 +10085,29 @@
       "name": "Collar",
       "color": "#22d3ee",
       "x": 25.9,
-      "y": 10.4
+      "y": 10.4,
+      "tells": "It folds down over the tie."
      },
      {
       "name": "Knot",
       "color": "#f472b6",
       "x": 53.7,
-      "y": 21.5
+      "y": 21.5,
+      "tells": "It holds the tie on."
      },
      {
       "name": "Wide end",
       "color": "#60a5fa",
       "x": 52.1,
-      "y": 84.6
+      "y": 84.6,
+      "tells": "It hangs in front."
      },
      {
       "name": "Thin end",
       "color": "#fbbf24",
       "x": 74.6,
-      "y": 78.9
+      "y": 78.9,
+      "tells": "It hides behind the wide end."
      }
     ]
    }
@@ -9549,37 +10138,43 @@
       "name": "Hammer",
       "color": "#fb923c",
       "x": 22.8,
-      "y": 30.9
+      "y": 30.9,
+      "tells": "It knocks nails in."
      },
      {
       "name": "Wrench",
       "color": "#60a5fa",
       "x": 42.4,
-      "y": 37.7
+      "y": 37.7,
+      "tells": "It turns nuts and bolts."
      },
      {
       "name": "Screwdriver",
       "color": "#fbbf24",
       "x": 59.8,
-      "y": 30.5
+      "y": 30.5,
+      "tells": "It turns screws."
      },
      {
       "name": "Saw",
       "color": "#22d3ee",
       "x": 69.2,
-      "y": 40.1
+      "y": 40.1,
+      "tells": "It cuts wood."
      },
      {
       "name": "Handle",
       "color": "#f472b6",
       "x": 7.3,
-      "y": 19.5
+      "y": 19.5,
+      "tells": "It is for carrying the box."
      },
      {
       "name": "Box",
       "color": "#c084fc",
       "x": 19.2,
-      "y": 72.8
+      "y": 72.8,
+      "tells": "It keeps the tools together."
      }
     ]
    }
@@ -9610,25 +10205,29 @@
       "name": "Toothpaste",
       "color": "#f472b6",
       "x": 6.8,
-      "y": 46.5
+      "y": 46.5,
+      "tells": "It foams and cleans your teeth."
      },
      {
       "name": "Bristles",
       "color": "#22d3ee",
       "x": 15.3,
-      "y": 66.6
+      "y": 66.6,
+      "tells": "They scrub the food away."
      },
      {
       "name": "Head",
       "color": "#c084fc",
       "x": 9.4,
-      "y": 92.1
+      "y": 92.1,
+      "tells": "It is small to reach the back teeth."
      },
      {
       "name": "Handle",
       "color": "#60a5fa",
       "x": 70.1,
-      "y": 49.8
+      "y": 49.8,
+      "tells": "It is long to reach every tooth."
      }
     ]
    }
@@ -9658,19 +10257,22 @@
       "name": "Handle",
       "color": "#fb923c",
       "x": 45,
-      "y": 9
+      "y": 9,
+      "tells": "It is for twisting."
      },
      {
       "name": "Body",
       "color": "#60a5fa",
       "x": 50.6,
-      "y": 60.2
+      "y": 60.2,
+      "tells": "It is wide, so it spins for long."
      },
      {
       "name": "Point",
       "color": "#f472b6",
       "x": 55.4,
-      "y": 92.4
+      "y": 92.4,
+      "tells": "It is the only part on the floor."
      }
     ]
    }
@@ -9909,31 +10511,36 @@
       "name": "Cup",
       "color": "#fbbf24",
       "x": 51.2,
-      "y": 27.9
+      "y": 27.9,
+      "tells": "It is the big shiny bowl."
      },
      {
       "name": "Handles",
       "color": "#22d3ee",
       "x": 9.5,
-      "y": 32.1
+      "y": 32.1,
+      "tells": "They are for lifting it up."
      },
      {
       "name": "Stem",
       "color": "#f472b6",
       "x": 50.8,
-      "y": 74.8
+      "y": 74.8,
+      "tells": "It joins the cup to the base."
      },
      {
       "name": "Name plate",
       "color": "#fb923c",
       "x": 49.4,
-      "y": 90.6
+      "y": 90.6,
+      "tells": "It tells who won."
      },
      {
       "name": "Base",
       "color": "#c084fc",
       "x": 34.2,
-      "y": 86.7
+      "y": 86.7,
+      "tells": "It is heavy, so the trophy stands."
      }
     ]
    }
@@ -9962,25 +10569,29 @@
       "name": "Mouthpiece",
       "color": "#f472b6",
       "x": 95.8,
-      "y": 17.1
+      "y": 17.1,
+      "tells": "It is where you buzz your lips."
      },
      {
       "name": "Valves",
       "color": "#c084fc",
       "x": 50.5,
-      "y": 88.3
+      "y": 88.3,
+      "tells": "They change the note when you push."
      },
      {
       "name": "Pipe",
       "color": "#60a5fa",
       "x": 72.8,
-      "y": 29.3
+      "y": 29.3,
+      "tells": "It carries the air round and round."
      },
      {
       "name": "Bell",
       "color": "#fbbf24",
       "x": 8.6,
-      "y": 54
+      "y": 54,
+      "tells": "It sends the sound out loud."
      }
     ]
    },
@@ -9993,19 +10604,22 @@
       "name": "Air",
       "color": "#22d3ee",
       "x": 9,
-      "y": 54.1
+      "y": 54.1,
+      "tells": "It shakes all the way through the pipe."
      },
      {
       "name": "Pistons",
       "color": "#c084fc",
       "x": 50,
-      "y": 76.1
+      "y": 76.1,
+      "tells": "They open and close the way for air."
      },
      {
       "name": "Springs",
       "color": "#fbbf24",
       "x": 50.7,
-      "y": 87.5
+      "y": 87.5,
+      "tells": "They push the pistons back up."
      }
     ]
    }
@@ -10037,25 +10651,29 @@
       "name": "Faucet",
       "color": "#fbbf24",
       "x": 93.5,
-      "y": 28.6
+      "y": 28.6,
+      "tells": "It lets the water in."
      },
      {
       "name": "Bubbles",
       "color": "#22d3ee",
       "x": 47.8,
-      "y": 37.5
+      "y": 37.5,
+      "tells": "They are soap and air."
      },
      {
       "name": "Tub",
       "color": "#60a5fa",
       "x": 29.4,
-      "y": 69
+      "y": 69,
+      "tells": "It holds the water."
      },
      {
       "name": "Feet",
       "color": "#fb923c",
       "x": 24.6,
-      "y": 93
+      "y": 93,
+      "tells": "They hold the tub up."
      }
     ]
    },
@@ -10068,25 +10686,29 @@
       "name": "Clean water",
       "color": "#fbbf24",
       "x": 93.6,
-      "y": 28.9
+      "y": 28.9,
+      "tells": "It brings water to the faucet."
      },
      {
       "name": "Water",
       "color": "#22d3ee",
       "x": 39.4,
-      "y": 64
+      "y": 64,
+      "tells": "It is held in by the plug."
      },
      {
       "name": "Plug",
       "color": "#f472b6",
       "x": 74.8,
-      "y": 72.1
+      "y": 72.1,
+      "tells": "It stops the water running out."
      },
      {
       "name": "Drain pipe",
       "color": "#c084fc",
       "x": 76.1,
-      "y": 85
+      "y": 85,
+      "tells": "It takes the used water away."
      }
     ]
    }
@@ -10114,25 +10736,29 @@
       "name": "Cloth",
       "color": "#60a5fa",
       "x": 34.4,
-      "y": 15.1
+      "y": 15.1,
+      "tells": "It keeps the rain off."
      },
      {
       "name": "Point",
       "color": "#f472b6",
       "x": 45.2,
-      "y": 11
+      "y": 11,
+      "tells": "It is the very top."
      },
      {
       "name": "Handle",
       "color": "#fb923c",
       "x": 63,
-      "y": 94.7
+      "y": 94.7,
+      "tells": "It is where you hold on."
      },
      {
       "name": "Shaft",
       "color": "#22d3ee",
       "x": 57.2,
-      "y": 76.8
+      "y": 76.8,
+      "tells": "It is the long stick in the middle."
      }
     ]
    },
@@ -10145,25 +10771,29 @@
       "name": "Ribs",
       "color": "#c084fc",
       "x": 50.9,
-      "y": 12.3
+      "y": 12.3,
+      "tells": "They stretch the cloth wide."
      },
      {
       "name": "Struts",
       "color": "#22d3ee",
       "x": 63.5,
-      "y": 26.4
+      "y": 26.4,
+      "tells": "They push the ribs open."
      },
      {
       "name": "Runner",
       "color": "#fbbf24",
       "x": 48.1,
-      "y": 37.4
+      "y": 37.4,
+      "tells": "It slides up to open the umbrella."
      },
      {
       "name": "Shaft",
       "color": "#60a5fa",
       "x": 49.1,
-      "y": 32.2
+      "y": 32.2,
+      "tells": "It holds everything up."
      }
     ]
    }
@@ -10303,31 +10933,36 @@
       "name": "Ash cloud",
       "color": "#c084fc",
       "x": 48.3,
-      "y": 13.6
+      "y": 13.6,
+      "tells": "It is tiny bits of rock and gas."
      },
      {
       "name": "Lava",
       "color": "#fb923c",
       "x": 50,
-      "y": 75.1
+      "y": 75.1,
+      "tells": "It is rock so hot that it runs."
      },
      {
       "name": "Crater",
       "color": "#f472b6",
       "x": 54.7,
-      "y": 41.3
+      "y": 41.3,
+      "tells": "It is the hole at the top."
      },
      {
       "name": "Cone",
       "color": "#60a5fa",
       "x": 29.6,
-      "y": 67.7
+      "y": 67.7,
+      "tells": "It is made of old, cold lava."
      },
      {
       "name": "Ground",
       "color": "#22d3ee",
       "x": 29.6,
-      "y": 86.9
+      "y": 86.9,
+      "tells": "It is hard rock and soil."
      }
     ]
    },
@@ -10340,25 +10975,29 @@
       "name": "Lava",
       "color": "#fbbf24",
       "x": 50.2,
-      "y": 42
+      "y": 42,
+      "tells": "It is what magma is called outside."
      },
      {
       "name": "Pipe",
       "color": "#f472b6",
       "x": 50.9,
-      "y": 62.6
+      "y": 62.6,
+      "tells": "It is the way up to the top."
      },
      {
       "name": "Magma",
       "color": "#fb923c",
       "x": 40.5,
-      "y": 77.4
+      "y": 77.4,
+      "tells": "It is hot, melted rock under the ground."
      },
      {
       "name": "Old layers",
       "color": "#22d3ee",
       "x": 27.5,
-      "y": 69.4
+      "y": 69.4,
+      "tells": "They are lava from long ago."
      }
     ]
    }
@@ -10460,13 +11099,15 @@
       "name": "Oxygen",
       "color": "#f472b6",
       "x": 24.5,
-      "y": 43.4
+      "y": 43.4,
+      "tells": "It is the big one in the middle."
      },
      {
       "name": "Hydrogen",
       "color": "#22d3ee",
       "x": 19.6,
-      "y": 63.6
+      "y": 63.6,
+      "tells": "They are the two small ones."
      }
     ]
    }
@@ -10498,25 +11139,29 @@
       "name": "Straight lines",
       "color": "#c084fc",
       "x": 51.8,
-      "y": 49.4
+      "y": 49.4,
+      "tells": "They are strong, and the spider walks here."
      },
      {
       "name": "Sticky rings",
       "color": "#22d3ee",
       "x": 65.3,
-      "y": 35.8
+      "y": 35.8,
+      "tells": "They catch the bugs."
      },
      {
       "name": "Dew drops",
       "color": "#60a5fa",
       "x": 51.8,
-      "y": 64.1
+      "y": 64.1,
+      "tells": "They are tiny drops of water."
      },
      {
       "name": "Twigs",
       "color": "#fbbf24",
       "x": 4.4,
-      "y": 95.9
+      "y": 95.9,
+      "tells": "They hold the web up."
      }
     ]
    }
@@ -10549,25 +11194,29 @@
       "name": "Hub",
       "color": "#f472b6",
       "x": 54.7,
-      "y": 50.1
+      "y": 50.1,
+      "tells": "It is the middle, where the axle goes."
      },
      {
       "name": "Spokes",
       "color": "#22d3ee",
       "x": 48,
-      "y": 64.6
+      "y": 64.6,
+      "tells": "They join the hub to the rim."
      },
      {
       "name": "Rim",
       "color": "#fbbf24",
       "x": 65,
-      "y": 86.5
+      "y": 86.5,
+      "tells": "It is the big round edge."
      },
      {
       "name": "Iron band",
       "color": "#c084fc",
       "x": 4.8,
-      "y": 55.8
+      "y": 55.8,
+      "tells": "It keeps the wood from wearing out."
      }
     ]
    }
@@ -10703,25 +11352,29 @@
       "name": "Sails",
       "color": "#fbbf24",
       "x": 14.5,
-      "y": 51.8
+      "y": 51.8,
+      "tells": "They go round when wind pushes them."
      },
      {
       "name": "Cap",
       "color": "#c084fc",
       "x": 44.4,
-      "y": 40.8
+      "y": 40.8,
+      "tells": "It turns to face the wind."
      },
      {
       "name": "Tower",
       "color": "#60a5fa",
       "x": 41.6,
-      "y": 74.7
+      "y": 74.7,
+      "tells": "It is high, where the wind is strong."
      },
      {
       "name": "Door",
       "color": "#f472b6",
       "x": 49.5,
-      "y": 94.5
+      "y": 94.5,
+      "tells": "It is the way in."
      }
     ]
    },
@@ -10734,31 +11387,36 @@
       "name": "Gears",
       "color": "#f472b6",
       "x": 47.7,
-      "y": 47.9
+      "y": 47.9,
+      "tells": "They pass the turning on."
      },
      {
       "name": "Shafts",
       "color": "#22d3ee",
       "x": 45.7,
-      "y": 76.4
+      "y": 76.4,
+      "tells": "They are poles that turn."
      },
      {
       "name": "Turning stone",
       "color": "#fb923c",
       "x": 50.7,
-      "y": 79.3
+      "y": 79.3,
+      "tells": "It rolls round and crushes the grain."
      },
      {
       "name": "Still stone",
       "color": "#c084fc",
       "x": 45.6,
-      "y": 85
+      "y": 85,
+      "tells": "It stays still at the bottom."
      },
      {
       "name": "Flour",
       "color": "#fbbf24",
       "x": 58.4,
-      "y": 92.2
+      "y": 92.2,
+      "tells": "It is crushed grain for making bread."
      }
     ]
    }
@@ -10788,19 +11446,22 @@
       "name": "Open end",
       "color": "#f472b6",
       "x": 28.8,
-      "y": 66
+      "y": 66,
+      "tells": "It slides on from the side."
      },
      {
       "name": "Handle",
       "color": "#60a5fa",
       "x": 39.4,
-      "y": 56.6
+      "y": 56.6,
+      "tells": "It is long, so turning is easy."
      },
      {
       "name": "Ring end",
       "color": "#fbbf24",
       "x": 92.6,
-      "y": 24.4
+      "y": 24.4,
+      "tells": "It goes right round the bolt."
      }
     ]
    }
@@ -10830,19 +11491,22 @@
       "name": "String",
       "color": "#22d3ee",
       "x": 51.4,
-      "y": 12.3
+      "y": 12.3,
+      "tells": "It winds and unwinds."
      },
      {
       "name": "Front half",
       "color": "#60a5fa",
       "x": 59.5,
-      "y": 67.5
+      "y": 67.5,
+      "tells": "It is heavy and keeps spinning."
      },
      {
       "name": "Back half",
       "color": "#fb923c",
       "x": 13.1,
-      "y": 66.3
+      "y": 66.3,
+      "tells": "It spins with the front half."
      }
     ]
    },
@@ -10855,13 +11519,15 @@
       "name": "String",
       "color": "#22d3ee",
       "x": 51.9,
-      "y": 55.6
+      "y": 55.6,
+      "tells": "It is wound round the axle."
      },
      {
       "name": "Axle",
       "color": "#fb923c",
       "x": 55,
-      "y": 67.5
+      "y": 67.5,
+      "tells": "It joins the two halves."
      }
     ]
    }
@@ -10892,25 +11558,29 @@
       "name": "Pull tab",
       "color": "#f472b6",
       "x": 53.8,
-      "y": 37.8
+      "y": 37.8,
+      "tells": "It is the part you pull."
      },
      {
       "name": "Slider",
       "color": "#c084fc",
       "x": 46.9,
-      "y": 16.6
+      "y": 16.6,
+      "tells": "It pushes the teeth together."
      },
      {
       "name": "Teeth",
       "color": "#fbbf24",
       "x": 52.3,
-      "y": 96
+      "y": 96,
+      "tells": "They hook onto each other."
      },
      {
       "name": "Cloth",
       "color": "#60a5fa",
       "x": 28.6,
-      "y": 27.8
+      "y": 27.8,
+      "tells": "It holds the teeth in a row."
      }
     ]
    },
@@ -10923,19 +11593,22 @@
       "name": "Wedge",
       "color": "#f472b6",
       "x": 52.6,
-      "y": 16.4
+      "y": 16.4,
+      "tells": "It pushes the teeth apart."
      },
      {
       "name": "Left teeth",
       "color": "#22d3ee",
       "x": 47.5,
-      "y": 91.8
+      "y": 91.8,
+      "tells": "They fit between the right teeth."
      },
      {
       "name": "Right teeth",
       "color": "#fb923c",
       "x": 56,
-      "y": 93
+      "y": 93,
+      "tells": "They fit between the left teeth."
      }
     ]
    }
