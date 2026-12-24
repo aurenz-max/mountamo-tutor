@@ -1,8 +1,9 @@
 /** A family car, driving. Metres; it faces left. The taxi is the same car in yellow, with its sign and checks. */
 import * as THREE from 'three';
-import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
+import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { glassDark, line } from '../../kit/parts.mjs';
+import { axle, engine, gearbox, pipe, steering, tank } from '../../kit/workings.mjs';
 
 /** A smooth line through these points. */
 const flow = (pts, n = 22) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(n).map(p => [p.x, p.y]);
@@ -75,3 +76,36 @@ function face(m) {
     for (const s of [-1, 1]) { m.ext({ pts: round([[s * 0.42, 0.52], [s * 0.76, 0.54], [s * 0.76, 0.68], [s * 0.46, 0.62]].slice()[s > 0 ? 'slice' : 'reverse'](), 0.03), axis: 'x', from: -2.16, to: -2.06, bevel: 0.01, mat: M.chrome, on: 'body' }); m.rod([-2.16, 0.6, s * 0.66], [-2.172, 0.6, s * 0.66], 0.045, M.lamp, { n: 24, on: 'body' }); }
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine lies across the car, in front, and turns the front wheels. The tank is under the back seat. The taxi has the same inside. */
+export function inside(m) {
+  m.move(at(-1.5, 0, 0).multiply(turnY(-90)), () => { engine(m, { x: [-0.42, 0.2], y: [0.44, 0.86], w: 0.36, n: 4, fan: false }); gearbox(m, { x: [0.21, 0.6], y: 0.6, r: 0.17 }); });
+  axle(m, { x: FX, y: R, w: 0.68, r: 0.035 });
+  tank(m, { x: [0.45, 1.0], y: [0.3, 0.52], z: [-0.5, 0.5], part: 'fuel' });
+  pipe(m, 'fuel', [[0.45, 0.4, 0.3], [-0.9, 0.32, 0.3], [-1.28, 0.52, 0.12]], 0.016);
+  steering(m, { at: [-0.5, 0.95, 0.38], foot: [-1.3, 0.4, 0.38], r: 0.17 });
+}
+export const carParts = [
+  { name: 'Cabin', hue: 'purple', of: ['cabin'], at: [0.6, 1.44, 0.68], tells: 'It is where people sit.' },
+  { name: 'Body', hue: 'blue', of: ['body'], at: [-0.35, 0.62, 0.9], tells: 'It is the strong metal outside.' },
+  { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.32, 0.09, 0.89], tells: 'They roll the car along.' },
+  { name: 'Lights', hue: 'amber', of: ['front'], at: [-2.13, 0.61, 0.62], tells: 'They shine on the road at night.' },
+  { name: 'Mirror', hue: 'pink', of: ['mirrors'], at: [-0.72, 1.02, 0.96], put: [36, -2], tells: 'It shows what is behind.' },
+];
+export const carInside = {
+  says: 'The engine burns fuel and turns the front wheels. The steering wheel points them left or right.',
+  shows: [
+    { name: 'Engine', hue: 'amber', of: ['engine'], at: [-1.62, 0.82, 0.0], tells: 'It burns fuel to make power.' },
+    { name: 'Gears', hue: 'purple', of: ['gears'], at: [-1.58, 0.66, 0.4], tells: 'They change how fast it goes.' },
+    { name: 'Axle', hue: 'cyan', of: ['axle'], at: [-1.36, 0.335, 0.71], put: [34, 104], tells: 'It turns the front wheels.' },
+    { name: 'Steering wheel', hue: 'blue', of: ['steering'], at: [-0.48, 1.08, 0.38], put: [44, -3], tells: 'It points the car left or right.' },
+    { name: 'Fuel tank', hue: 'orange', of: ['fuel'], at: [0.75, 0.46, 0.51], tells: 'It holds the fuel for the engine.' },
+  ],
+};
+export const views = {
+  topics: ['car', 'automobile'],
+  whole: { says: 'A car takes people where they want to go.' },
+  parts: { says: 'The cabin holds the people. The wheels roll. The lights show the way.', shows: carParts },
+  inside: { ...carInside, build: () => { const m = build(); inside(m); return m; } },
+};

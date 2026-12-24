@@ -3,6 +3,7 @@ import { Model, at, circle, cross, mean, turnX, unit } from '../../kit/solids.mj
 import { M, paint } from '../../kit/materials.mjs';
 import { through } from '../../kit/parts.mjs';
 import { mesh, smooth } from '../../kit/shapes.mjs';
+import { seat } from '../../kit/workings.mjs';
 
 export const view = { from: [-54, 19, 62], to: [0.8, 1.2, 0], fov: 27, size: 1000 };
 export const ground = false;
@@ -97,3 +98,43 @@ function legs(m, up) {
     for (const s of [-1, 1]) m.move(at(1.6, -0.95, s * 3.0).multiply(turnX(s * 92 * up)), () => pair(0.62, 0.42, 2.7));
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** People sit above the floor and their bags ride below it. The wings hold the fuel. Each engine has a big fan in front. */
+function inside(m) {
+  for (let i = 0; i < 19; i++) for (const s of [-1, 1]) if (i !== 9) seat(m, { x: -11.3 + i * 1.15, y: -0.35, z: s > 0 ? [0.3, 1.6] : [-1.6, -0.3], s: 1.15 });
+  for (const s of [-1, 1]) seat(m, { x: -15.4, y: -0.25, z: s > 0 ? [0.15, 0.85] : [-0.85, -0.15], s: 1.2, part: 'pilots' });
+  m.part('bags', () => { for (const [x0, n] of [[-10.4, 5], [4.2, 4]]) for (let i = 0; i < n; i++) for (const [z, h] of [[-0.95, 0.75], [0.05, 0.95]]) m.box({ x: [x0 + i * 0.95, x0 + i * 0.95 + 0.82], y: [-1.6, -1.6 + h - (i % 2) * 0.2], z: [z, z + 0.85], bevel: 0.08, r: 0.1, mat: i % 2 ? M.steel : M.worn }); });
+  m.part('fuel', () => { for (const side of [-1, 1]) blade(m, [[2.1, -1.0, -3.5, 4.6, 0.6], [5.6, -0.64, -1.5, 3.0, 0.38], [13.2, 0.13, 2.9, 1.5, 0.18]], (s, y, x) => [x, y, side * s], { mat: M.steel }); });
+  m.part('core', () => { for (const side of [-1, 1]) {
+    const z = side * 5.7, y = -1.95, disc = (x, r, n, w) => { for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI; m.ext({ pts: [[0.24, a - 0.13], [r, a - 0.16], [r, a + 0.16], [0.24, a + 0.13]].map(([q, b]) => [-z + q * Math.cos(b), y + q * Math.sin(b)]), axis: 'x', from: x, to: x + w, bevel: 0.01, mat: M.steel }); } m.rod([x, y, z], [x + w, y, z], 0.27, M.worn, { n: 24 }); };
+    disc(-4.3, 0.96, 14, 0.14); for (const [i, r] of [0.7, 0.62, 0.55].entries()) disc(-3.4 + i * 0.42, r, 12, 0.12);
+    m.rod([-4.1, y, z], [1.0, y, z], 0.1, M.chrome, { n: 14 }); m.rod([-2.05, y, z], [-1.2, y, z], 0.55, M.dark, { n: 32, bevel: 0.12 });
+    for (const [i, r] of [0.55, 0.64].entries()) disc(-0.95 + i * 0.42, r, 12, 0.12); m.rod([0.0, y, z], [1.2, y, z], 0.22, M.dark, { n: 24, bevel: 0.1 });
+  } });
+}
+export const views = {
+  topics: ['jet', 'airplane', 'plane', 'jet plane', 'jet engine', 'airliner'],
+  whole: { says: 'A jet plane carries lots of people high up in the sky.' },
+  parts: {
+    says: 'The engines push it along. Air moves over the wings and lifts it up.',
+    shows: [
+      { name: 'Wings', hue: 'orange', of: ['wings'], at: [2.4, -0.1, 11], tells: 'They lift the plane into the air.' },
+      { name: 'Engine', hue: 'amber', of: ['engines'], at: [-2.6, -1.9, 6.7], tells: 'It pushes the plane forward.' },
+      { name: 'Body', hue: 'blue', of: ['body'], at: [-9, 1.4, 1.45], tells: 'It is where the people sit.' },
+      { name: 'Tail', hue: 'purple', of: ['tail'], at: [15.6, 5.2, 0.2], tells: 'It keeps the plane flying straight.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [-13.2, -3.6, 0.55], tells: 'They fold away when it flies.' },
+    ],
+  },
+  inside: {
+    says: 'People sit on top, and their bags ride below. The wings are full of fuel for the engines.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Pilot seats', hue: 'cyan', of: ['pilots'], at: [-15.2, 0.2, 0.85], tells: 'They are for the two pilots.' },
+      { name: 'Seats', hue: 'blue', of: ['seats'], at: [-5.4, 0.35, 1.6], tells: 'They are for everyone else.' },
+      { name: 'Bags', hue: 'pink', of: ['bags'], at: [-8.2, -1.2, 0.9], tells: 'They ride under the floor.' },
+      { name: 'Fuel', hue: 'purple', of: ['fuel'], at: [1.8, -0.2, 9], tells: 'It is what the engines burn.' },
+      { name: 'Engine', hue: 'amber', of: ['core'], at: [-1.6, -1.6, 6.15], put: [36, 100], tells: 'It sucks in air and blows it out.' },
+    ],
+  },
+};
