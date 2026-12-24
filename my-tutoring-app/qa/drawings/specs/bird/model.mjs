@@ -40,3 +40,4 @@ export function paint(name, u, up, side, p) {
   return (p[1] < 0.36 - 0.25 * p[0] && p[0] > -0.12) || p[0] > 0.18 ? ['white', 1] : ['rust', 1.05];
 }
 export const creature = { view: { from: [-4.0, 1.9, 6.6], to: [0.03, 0.5, 0], fov: 10.5, size: 1000 }, motion: { seconds: 2.2, frames: 20 }, still: 0.1, step: 0.055, fill: 0.24, build, mats, paint, base: 'blue', cell: 0.0062 };
+export { views } from './views.mjs';

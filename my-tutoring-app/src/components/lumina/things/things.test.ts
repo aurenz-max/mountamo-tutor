@@ -13,7 +13,7 @@ describe('the drawn things', () => {
     for (const p of index.pictures) {
       const row = rows[p.id.replace(/-drawing$/, '')];
       expect(row, `${p.id} has no light copy: run node scripts/drawing-things.mjs`).toBeDefined();
-      expect(row.from.split('.')[0], `${p.id} changed: run node scripts/drawing-things.mjs`).toBe(p.forms.drawing.file.replace('.svg', ''));
+      expect(row.from.split('.')[0], `${p.id} changed: run node scripts/drawing-things.mjs`).toBe(p.forms.drawing.file.replace(/\.\w+$/, ''));
       for (const r of [row, dayRows[p.id.replace(/-drawing$/, '')]]) expect(existsSync(join(process.cwd(), 'public/things', r.file)), r.file).toBe(true);
     }
     expect(Object.keys(rows)).toHaveLength(index.pictures.length);
@@ -41,7 +41,7 @@ describe('the drawn things', () => {
 
   it('are shown all or none, and never the same one twice', () => {
     expect(drawnSet(['🍎', '🍌'])?.size).toBe(2);
-    expect(drawnSet(['🍎', '😀'])).toBeNull();
+    expect(drawnSet(['🍎', '🦠'])).toBeNull();
     expect(drawnSet([])).toBeNull();
     expect(drawnSet(['🐶', '🐕'])).toBeNull();
     expect(drawnIssues(['🐶', '🐕'])[0]).toMatch(/same drawing/);

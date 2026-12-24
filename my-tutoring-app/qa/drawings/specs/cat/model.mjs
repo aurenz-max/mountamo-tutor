@@ -59,3 +59,4 @@ export function paint(name, u, up, side, p, body) {
   return coat(Math.max(back, (1 - low) * ease(clamp((y - 0.58) / 0.2)) * band(p[0] * 46 + wave, 0.065 + 0.065 * broken)), p[0] + 0.4 * y, y, low);
 }
 export const creature = { view: { from: [-5.4, 1.9, 7.8], to: [0.08, 0.8, 0], fov: 15.5, size: 1000 }, motion: { seconds: 1.0, frames: 20 }, still: 0.36, step: 0.06, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0092 };
+export { views } from './views.mjs';

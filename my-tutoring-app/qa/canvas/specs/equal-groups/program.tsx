@@ -79,9 +79,7 @@ function Display({ params, lumina }) {
   const apple = (x, y, s, key, lifted) => (
     <g key={key} transform={'translate(' + x + ',' + y + ')'} pointerEvents="none">
       {lifted ? <circle r={s * 0.62} fill="#334155" stroke="#fbbf24" strokeWidth={4} /> : null}
-      <circle r={s * 0.4} fill="#ef4444" stroke="#7f1d1d" strokeWidth={1.5} />
-      <line x1={0} y1={-s * 0.38} x2={s * 0.06} y2={-s * 0.55} stroke="#78350f" strokeWidth={2} strokeLinecap="round" />
-      <ellipse cx={s * 0.17} cy={-s * 0.48} rx={s * 0.13} ry={s * 0.07} fill="#22c55e" />
+      <Drawn lift textAnchor="middle" dominantBaseline="middle" x={0} y={0} fontSize={s * 0.84}>🍎</Drawn>
     </g>
   );
 
@@ -107,8 +105,8 @@ function Display({ params, lumina }) {
     <g key={'plate-' + i} id={'plate-' + i} onClick={() => tapPlate(i)} style={{ cursor: 'pointer' }}>
       <rect x={pitch * i + 4} y={24} width={pitch - 8} height={CY + RY + 10 - 24} fill="transparent" />
       <ellipse cx={cx(i)} cy={CY + 6} rx={RX} ry={RY} fill="#020617" opacity={0.35} pointerEvents="none" />
-      <ellipse cx={cx(i)} cy={CY} rx={RX} ry={RY} fill="#e2e8f0" stroke="#64748b" strokeWidth={2.5} pointerEvents="none" />
-      <ellipse cx={cx(i)} cy={CY} rx={RX - 14} ry={RY - 14} fill="#cbd5e1" stroke="#94a3b8" strokeWidth={1.5} pointerEvents="none" />
+      <ellipse cx={cx(i)} cy={CY} rx={RX} ry={RY} fill="#dbe4f0" stroke="#f8fafc" strokeWidth={2.5} pointerEvents="none" />
+      <ellipse cx={cx(i)} cy={CY} rx={RX - 14} ry={RY - 14} fill="#c3cfdf" stroke="#93c5fd" strokeWidth={1.5} pointerEvents="none" />
       {pile(i)}
       {hand === i ? apple(cx(i), 52, 40, 'held-' + i, true) : null}
     </g>

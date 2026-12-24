@@ -30,3 +30,37 @@ export function build() {
   });
   return m;
 }
+
+/** Pages are folded into small bundles, sewn through their folds and glued to a strip along the spine. */
+function inside(m) {
+  const H = 2.2, T = 0.52, white2 = paint('#e8edf5', 0.1);
+  m.move(at(-0.72, 0, 0.35).multiply(turnY(-8)), () => {
+    m.part('bundles', () => { for (let i = 0; i < 5; i++) { const z = -T + 0.1 + i * 0.067; m.ext({ pts: round([[0.05, -z - 0.054], [1.5, -z - 0.054], [1.5, -z], [0.05, -z]], [0.026, 0, 0, 0.026]), axis: 'y', from: 0.05, to: H - 0.05, mat: page, tag: `bundle${i}`, over: Array.from({ length: i }, (_, k) => `bundle${k}`) }); } });
+    const all = Array.from({ length: 5 }, (_, k) => `bundle${k}`);
+    m.part('glue', () => m.box({ x: [-0.01, 0.04], y: [0.05, H - 0.05], z: [-T + 0.09, -0.09], mat: white2, over: all, tag: 'glue' }));
+    m.part('thread', () => { for (const y of [0.3, 0.55, 0.98, 1.23, 1.66, 1.91]) m.hose({ pts: [[-0.03, y, -T + 0.09], [-0.045, y, -T / 2], [-0.03, y, -0.09]], r: 0.022, mat: white2, over: ['glue', ...all] }); });
+  });
+}
+
+export const views = {
+  topics: ['parts of a book', 'books are made', 'book is made', 'inside a book', 'making a book'],
+  whole: { says: 'A book holds stories and pictures on its pages.' },
+  parts: {
+    says: 'The covers keep the pages safe. The spine holds it all together.',
+    shows: [
+      { name: 'Front cover', hue: 'blue', of: ['front'], tells: 'It shows what the book is about.', at: [0.1, 1.27, 0.32] },
+      { name: 'Pages', hue: 'amber', of: ['pages'], tells: 'They have the words and pictures.', at: [-0.36, 1.86, -0.5] },
+      { name: 'Spine', hue: 'pink', of: ['spine'], tells: 'It holds the book together.', at: [-0.68, 1.3, -0.05] },
+      { name: 'Back cover', hue: 'cyan', of: ['back'], tells: 'It keeps the last page safe.', at: [1.06, 2, -0.2] },
+    ],
+  },
+  inside: {
+    says: 'Sheets of paper are folded into bundles. Thread and glue join the bundles at the spine.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Page bundles', hue: 'amber', of: ['bundles'], tells: 'They are sheets folded together.', at: [0.12, 1.39, 0.19] },
+      { name: 'Thread', hue: 'pink', of: ['thread'], tells: 'It sews the bundles together.', at: [-0.64, 1.51, -0.15] },
+      { name: 'Glue', hue: 'purple', of: ['glue'], tells: 'It sticks the pages to the spine.', at: [-0.63, 1.31, -0.03] },
+    ],
+  },
+};

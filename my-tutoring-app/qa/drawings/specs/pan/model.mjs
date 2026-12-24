@@ -20,3 +20,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['frying pan', 'frying pans', 'skillet'],
+  whole: { says: 'A frying pan cooks food on the stove.' },
+  parts: {
+    says: 'Heat comes up through the metal and cooks the food. Hold the wooden handle, because it stays cooler.',
+    shows: [
+      { name: 'Cooking part', hue: 'amber', of: [(s) => s.tag === 'inside'], tells: 'It gets hot and cooks the food.', at: [0.05, 0.29, -0.1] },
+      { name: 'Rim', hue: 'pink', of: ['pan'], tells: 'It keeps the food from sliding out.', at: [-0.02, -0.38, 0.51] },
+      { name: 'Wooden handle', hue: 'cyan', of: [(s) => s.part === 'handle' && s.tag !== 'neck'], tells: 'It stays cool enough to hold.', at: [2.4, 0.58, 1.88] },
+      { name: 'Neck', hue: 'purple', of: [(s) => s.tag === 'neck'], tells: 'It joins the handle to the pan.', at: [1.45, 0.42, 1.01] },
+    ],
+  },
+};

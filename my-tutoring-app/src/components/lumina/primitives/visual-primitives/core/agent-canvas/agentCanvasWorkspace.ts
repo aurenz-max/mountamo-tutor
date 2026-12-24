@@ -65,6 +65,9 @@ export const canvasHearRequest = (word: string) => `The learner tapped a picture
 /** The same for a letter's sound or name (`heardLetter`). */
 export const canvasHearLetterRequest = (request: string) => `The learner tapped something on the screen to hear it. ${request}`;
 
+/** The same for a tapped part of a machine, an animal or a plant (`partLine`). The line is said exactly as it is written. */
+export const canvasHearPartRequest = (line: string) => `The learner tapped a part of the picture to hear about it. Say only this, once: "${line}"`;
+
 export interface CanvasTry { work: string; correct: boolean }
 
 /** The page's scene facts as one line. */

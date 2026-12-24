@@ -122,7 +122,7 @@ function Display({ params, lumina }) {
       <path d={'M ' + (x + w) + ' ' + y + ' L ' + (x + w + DX) + ' ' + (y + DY) + ' L ' + (x + w + DX) + ' ' + (y + h + DY) + ' L ' + (x + w) + ' ' + (y + h) + ' Z'} fill="#000000" opacity="0.3" />
       <rect x={x} y={y} width={w} height={h} rx={rx || 0} fill={fill} />
       {shadeRect(x, y, w, h)}
-      <rect x={x} y={y} width={w} height={h} rx={rx || 0} fill="none" stroke="#0b0f19" strokeOpacity="0.5" />
+      <rect x={x} y={y} width={w} height={h} rx={rx || 0} fill="none" stroke={Art.line(fill)} strokeOpacity="0.85" strokeWidth="1.4" />
     </g>
   );
   const groundShadow = (x, w) => <ellipse cx={x} cy={BY + 4} rx={w / 2} ry="7" fill="url(#siDrop)" />;
@@ -136,9 +136,9 @@ function Display({ params, lumina }) {
       {[[-30, -36], [-8, -42], [20, -40], [44, -33], [-44, -30]].map(([dx, dy], i) => <circle key={i} cx={sandX + dx} cy={BY + dy} r="1.6" fill="#b45309" opacity="0.6" />)}
       <g transform={'translate(' + (sandX - 38) + ' ' + (BY - 60) + ')'}>
         <path d="M -12 0 L 12 0 L 9 22 L -9 22 Z" fill="#ef4444" />
-        <path d="M -12 0 L 12 0 L 9 22 L -9 22 Z" fill="url(#siShade)" />
+        <path d="M -12 0 L 12 0 L 9 22 L -9 22 Z" fill="url(#siShade)" stroke="#fca5a5" strokeWidth="1.3" strokeLinejoin="round" />
         <ellipse cx="0" cy="0" rx="12" ry="3.5" fill="#fca5a5" />
-        <path d="M -11 2 Q 0 -16 11 2" fill="none" stroke="#7f1d1d" strokeWidth="2" />
+        <path d="M -11 2 Q 0 -16 11 2" fill="none" stroke="#e2e8f0" strokeWidth="2" />
       </g>
       {slab(sand0, BY - 26, SAND_HW * 2, 28, '#a16207', 3)}
       {[0.33, 0.66].map(f => <line key={f} x1={sand0 + 4} y1={BY - 26 + 28 * f} x2={sand1 - 4} y2={BY - 26 + 28 * f} stroke="#713f12" strokeWidth="1.5" opacity="0.6" />)}
@@ -159,9 +159,9 @@ function Display({ params, lumina }) {
         {/* platform */}
         {slab(x - 54, BY - 112, 40, 8, '#2563eb', 2)}
         {/* chute: a wide band with a lighter top edge */}
-        <path d={'M ' + (x - 16) + ' ' + (BY - 110) + ' C ' + (x + 10) + ' ' + (BY - 104) + ' ' + (x + 30) + ' ' + (BY - 20) + ' ' + (x + 62) + ' ' + (BY - 8)} fill="none" stroke="#f59e0b" strokeWidth="14" strokeLinecap="round" />
-        <path d={'M ' + (x - 12) + ' ' + (BY - 116) + ' C ' + (x + 14) + ' ' + (BY - 110) + ' ' + (x + 34) + ' ' + (BY - 26) + ' ' + (x + 66) + ' ' + (BY - 14)} fill="none" stroke="#fde68a" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
-        <path d={'M ' + (x - 16) + ' ' + (BY - 104) + ' C ' + (x + 10) + ' ' + (BY - 98) + ' ' + (x + 30) + ' ' + (BY - 14) + ' ' + (x + 62) + ' ' + (BY - 2)} fill="none" stroke="#b45309" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+        <path d={'M ' + (x - 16) + ' ' + (BY - 110) + ' C ' + (x + 10) + ' ' + (BY - 104) + ' ' + (x + 30) + ' ' + (BY - 20) + ' ' + (x + 62) + ' ' + (BY - 8)} fill="none" stroke="#fca5a5" strokeWidth="16.5" strokeLinecap="round" /><path d={'M ' + (x - 16) + ' ' + (BY - 110) + ' C ' + (x + 10) + ' ' + (BY - 104) + ' ' + (x + 30) + ' ' + (BY - 20) + ' ' + (x + 62) + ' ' + (BY - 8)} fill="none" stroke="#c22f3c" strokeWidth="14" strokeLinecap="round" />
+        <path d={'M ' + (x - 12) + ' ' + (BY - 116) + ' C ' + (x + 14) + ' ' + (BY - 110) + ' ' + (x + 34) + ' ' + (BY - 26) + ' ' + (x + 66) + ' ' + (BY - 14)} fill="none" stroke="#fecdd3" strokeWidth="3.4" strokeLinecap="round" opacity="0.85" />
+        <path d={'M ' + (x - 16) + ' ' + (BY - 104) + ' C ' + (x + 10) + ' ' + (BY - 98) + ' ' + (x + 30) + ' ' + (BY - 14) + ' ' + (x + 62) + ' ' + (BY - 2)} fill="none" stroke="#7f1d2b" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
         <rect x={x + 20} y={BY - 60} width="5" height="62" fill="#64748b" />
       </g>
     );
@@ -173,7 +173,7 @@ function Display({ params, lumina }) {
     return (
       <g id={id}>
         <rect x={x - 3} y={BY - 30} width="6" height="34" fill="#475569" />
-        <rect x={x - 11} y={top} width="22" height={tube + 10} rx="11" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
+        <rect x={x - 11} y={top} width="22" height={tube + 10} rx="11" fill="#dfe6f3" stroke="#ffffff" strokeWidth="1.5" />
         {[0, 1, 2, 3, 4, 5].map(i => <line key={i} x1={x + 4} y1={top + 12 + i * 11} x2={x + 9} y2={top + 12 + i * 11} stroke="#64748b" strokeWidth="1.5" />)}
         <rect x={x - 4} y={top + 6} width="8" height={tube - 2} rx="4" fill="#cbd5e1" />
         {thermo === 'live' && <rect x={x - 4} y={top + 4 + tube - level} width="8" height={level} rx="4" fill="#dc2626" />}
@@ -228,7 +228,7 @@ function Display({ params, lumina }) {
       {Array.from({ length: Math.floor((r1 - r0) / 24) }, (_, i) => (
         <rect key={i} x={r0 + 6 + i * 24} y={roofY} width="12" height={roofSlabH} fill="#e0f2fe" opacity="0.28" style={{ pointerEvents: 'none' }} />
       ))}
-      <path d={'M ' + r0 + ' ' + (roofY + roofSlabH) + Array.from({ length: scallops }, () => ' q ' + (r1 - r0) / scallops / 2 + ' 9 ' + (r1 - r0) / scallops + ' 0').join('')} fill="#0e7490" stroke="#083344" strokeWidth="1" />
+      <path d={'M ' + r0 + ' ' + (roofY + roofSlabH) + Array.from({ length: scallops }, () => ' q ' + (r1 - r0) / scallops / 2 + ' 9 ' + (r1 - r0) / scallops + ' 0').join('')} fill="#0e7490" stroke="#7fe3f5" strokeWidth="1.4" />
     </g>
   );
 
@@ -245,8 +245,9 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="siSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1e3a5f" />
-            <stop offset="1" stopColor="#3f6f96" />
+            <stop offset="0" stopColor="#0c1830" />
+            <stop offset="0.6" stopColor="#123a68" />
+            <stop offset="1" stopColor="#2373a0" />
           </linearGradient>
           <linearGradient id="siShade" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.18" />
@@ -258,31 +259,27 @@ function Display({ params, lumina }) {
             <stop offset="0.35" stopColor="#ffffff" stopOpacity="0.45" />
             <stop offset="1" stopColor="#000000" stopOpacity="0.35" />
           </linearGradient>
-          <radialGradient id="siGlow">
-            <stop offset="0" stopColor="#fef9c3" stopOpacity="0.9" />
-            <stop offset="0.4" stopColor="#fde047" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#fde047" stopOpacity="0" />
-          </radialGradient>
           <radialGradient id="siDrop">
             <stop offset="0" stopColor="#000000" stopOpacity="0.5" />
             <stop offset="1" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
         </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         <rect x="0" y="0" width={W} height={GY} fill="url(#siSky)" />
         {/* far hills in haze, then a fence */}
-        <path d={'M 0 ' + (GY - 40) + ' Q 120 ' + (GY - 90) + ' 250 ' + (GY - 52) + ' Q 380 ' + (GY - 20) + ' 470 ' + (GY - 70) + ' Q 590 ' + (GY - 110) + ' 680 ' + (GY - 56) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#5b8a9e" opacity="0.45" />
-        <path d={'M 0 ' + (GY - 18) + ' Q 160 ' + (GY - 46) + ' 330 ' + (GY - 22) + ' Q 500 ' + (GY - 2) + ' 680 ' + (GY - 30) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#3f7a4f" opacity="0.7" />
+        <path d={'M 0 ' + (GY - 40) + ' Q 120 ' + (GY - 90) + ' 250 ' + (GY - 52) + ' Q 380 ' + (GY - 20) + ' 470 ' + (GY - 70) + ' Q 590 ' + (GY - 110) + ' 680 ' + (GY - 56) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#164257" stroke="#67c5d8" strokeOpacity="0.6" strokeWidth="1.8" />
+        <path d={'M 0 ' + (GY - 18) + ' Q 160 ' + (GY - 46) + ' 330 ' + (GY - 22) + ' Q 500 ' + (GY - 2) + ' 680 ' + (GY - 30) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#15493d" stroke="#5fd6a4" strokeOpacity="0.75" strokeWidth="1.8" />
         {/* the Sun's path and its three places */}
         {sunMoves && <path d={'M ' + (CX - R) + ' ' + BY + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + BY} fill="none" stroke="#94a3b8" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="6 5" />}
         {sunMoves && STOPS.map(a => { const p = pathPt(a); return <circle key={a} id={'sun-' + a} cx={p.x} cy={p.y} r="30" fill="none" stroke="#cbd5e1" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 5" />; })}
         {sunMoves && STOPS.map(a => { const p = pathPt(a); return <text key={'w' + a} x={p.x} y={p.y + 62} textAnchor="middle" fontSize="16" fontWeight="700" fill="#f8fafc" stroke="#0f172a" strokeWidth="3" paintOrder="stroke" style={{ pointerEvents: 'none' }}>{a === 50 ? 'morning' : a === 130 ? 'afternoon' : 'middle of the day'}</text>; })}
         {/* the ground: a grass strip with depth, soil in front */}
-        <rect x="0" y={GY} width={W} height={BY + 30 - GY} fill="#4d7c0f" />
+        <rect x="0" y={GY} width={W} height={BY + 30 - GY} fill="#23703f" />
         <rect x="0" y={GY} width={W} height={BY + 30 - GY} fill="url(#siShade)" />
-        <rect x="0" y={BY + 30} width={W} height={H - BY - 30} fill="#57381f" />
-        <rect x="0" y={BY + 30} width={W} height="4" fill="#3f2a17" />
-        {Array.from({ length: 34 }, (_, i) => <path key={i} d={'M ' + (i * 20 + 6) + ' ' + (BY + 22) + ' l 3 -7 l 3 7'} stroke="#65a30d" strokeWidth="1.5" fill="none" />)}
+        <rect x="0" y={BY + 30} width={W} height={H - BY - 30} fill="#4a2c16" />
+        <rect x="0" y={BY + 29} width={W} height="2" fill="#e0a26a" opacity="0.7" /><rect x="0" y={GY - 1} width={W} height="2" fill="#7be38f" />
+        {Array.from({ length: 34 }, (_, i) => <path key={i} d={'M ' + (i * 20 + 6) + ' ' + (BY + 22) + ' l 3 -7 l 3 7'} stroke="#7be38f" strokeOpacity="0.7" strokeWidth="1.5" fill="none" />)}
         {/* the shade on the ground, away from the Sun */}
         <path d={'M ' + (s0 - 8) + ' ' + (BY - 10) + ' L ' + (s1 - 8) + ' ' + (BY - 10) + ' L ' + (s1 + 6) + ' ' + (BY + 26) + ' L ' + (s0 + 6) + ' ' + (BY + 26) + ' Z'} fill="#022c22" opacity="0.55" />
         {slide()}
@@ -308,10 +305,7 @@ function Display({ params, lumina }) {
         )}
         {/* the Sun */}
         <g id="sun" onPointerDown={sunMoves ? e => down('sun', e) : undefined} style={{ cursor: sunMoves ? 'grab' : 'default', touchAction: 'none' }}>
-          <circle cx={sp.x} cy={sp.y} r="64" fill="url(#siGlow)" />
-          {Array.from({ length: 12 }, (_, i) => { const t = (i * Math.PI) / 6; return <line key={i} x1={sp.x + 36 * Math.cos(t)} y1={sp.y + 36 * Math.sin(t)} x2={sp.x + 46 * Math.cos(t)} y2={sp.y + 46 * Math.sin(t)} stroke="#fde047" strokeWidth="4" strokeLinecap="round" />; })}
-          <circle cx={sp.x} cy={sp.y} r="28" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
-          <circle cx={sp.x - 8} cy={sp.y - 9} r="9" fill="#fef9c3" opacity="0.7" />
+          <circle cx={sp.x} cy={sp.y} r="46" fill="transparent" /><Art.Sun x={sp.x} y={sp.y} r={26} />
         </g>
         <text x="16" y={H - 10} fill="#e2e8f0" fontSize="18" fontWeight="700">East</text>
         <text x={W - 16} y={H - 10} fill="#e2e8f0" fontSize="18" fontWeight="700" textAnchor="end">West</text>
@@ -321,7 +315,7 @@ function Display({ params, lumina }) {
             <rect x={TAG_HOME.x - 40} y={TAG_HOME.y - 40} width="80" height="80" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray={tagOn ? '6 5' : undefined} />
             <g id="tag" transform={'translate(' + tagAt.x + ' ' + tagAt.y + ')'} onPointerDown={e => down('tag', e)} style={{ cursor: 'grab', touchAction: 'none' }}>
               <circle r="28" fill="#334155" stroke="#64748b" strokeWidth="2" />
-              <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="32">❄️</text>
+              <Drawn y="0" textAnchor="middle" dominantBaseline="middle" fontSize="37">❄️</Drawn>
             </g>
           </g>
         )}

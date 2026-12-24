@@ -1,0 +1,22 @@
+{
+ "id": "lighthouse",
+ "words": [
+  "lighthouse"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "a red and white striped lighthouse on a rock",
+ "about": "A tall tower with a light that helps ships at night.",
+ "shows": [
+  "sea",
+  "boats",
+  "buildings",
+  "light and dark",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "its light helps ships at night",
+  "stand_in": ""
+ }
+}

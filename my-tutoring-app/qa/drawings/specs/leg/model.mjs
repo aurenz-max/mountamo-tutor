@@ -14,3 +14,4 @@ export function build() {
 export const mats = people('tan', { cloth: { color: '#a81e2a', gloss: 0.1 }, white: { color: '#c9ced6', gloss: 0.1 } });
 export const paint = (name, u, up, side, p, body) => (name === 'cuff' ? [p[1] > 5.72 && p[1] < 5.84 ? 'white' : 'cloth', 1 + 0.05 * Math.sin(p[2] * 5 + p[1])] : footPaint(name, p, body) ?? 'skin');
 export const creature = { view: { from: [-15, 7.5, 17], to: [-0.1, 3.6, 0], fov: 19.5, size: 900 }, fill: 0.2, build, mats, paint, base: 'skin', cell: 0.024 };
+export { views } from './views.mjs';

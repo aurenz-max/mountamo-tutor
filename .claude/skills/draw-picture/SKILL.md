@@ -4,7 +4,7 @@ description: >-
   Draw a picture for Lumina's picture library as SVG, offline and with no image model: build the thing as a small 3D model
   from its real measurements, let the kit work out perspective, light, shadows and glass, look at it, fix it, and put it in
   the catalog that lessons search. Also draws the moving form (an excavator's arm lifts) as an SVG that animates by itself.
-  Use to add a drawing, fix or restyle one, make one move, or fill gaps from the words lessons asked for. Not for photos
+  Use to add a drawing, fix or restyle one, make one move, or fill gaps from the words lessons asked for. Also people and faces, which the image model draws. Not for photos
   (backend/scripts/make_pictures.py) or for a canvas a child works (/canvas-primitive).
 ---
 
@@ -96,10 +96,23 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - All views use the drawing's own model and camera, so a lesson can fade between them. Never move the camera for one.
 - For `inside`, build the real working parts at their real size and place, and join them: a hose ends at what it feeds.
   When a part is moved so that it shows, say so in a comment.
+  `kit/workings.mjs` has engines, gearboxes, shafts, axles, pumps, motors, tanks, batteries, pipes and seats to place.
+- A living body (`creature`) gets its views from `kit/living-views.mjs`: `of` names tubes and sheets of its body, and `inside.build(body)`
+  adds bones and soft parts from `kit/bodies.mjs` (spine, ribs, skull, legs, bird, fish and insect insides). `specs/bear` is the example.
+  Keep an inside gentle, like a diagram: bones, a heart, a tummy, never blood or a wound.
+- `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
-- `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
-- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
-- After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
+- Leave `at` and `put` out: `kit/names.mjs` looks at the drawn view and puts each dot inside its colour and each name where it
+  covers nothing. Look at the result, and set them by hand only where it chose badly. Amber and orange are hard to tell apart there.
+- `kit/insides.mjs` has the pieces that many insides share: `coil` (a spring), `layers` (a round thing cut through its middle) and
+  `split` (one skin cut into parts of its own, as the snow on `specs/mountain`).
+- Give every name a `tells`: one plain sentence of 3 to 9 words a four-year-old understands ("It scoops up the dirt."), true of that very thing. In a play day the child
+  taps the part, it lights up, and the tutor says the name and that sentence. The places to touch come from the model by themselves.
+- `node scripts/canvas-parts.mjs <id> --call=<everyday name> --find=<a part> --inside=<a part inside>` writes that play-day canvas; then
+  `node scripts/canvas-check.mjs --spec=<name>-parts`, and add it to `playCanvases.ts`, `playMotor.ts`, `ladder.json` and a day in `playDays.ts`.
+- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant); put a phrase that means
+  something else ("baseball bat") in `OTHER` in `things/views.ts`.
+- To change only the views of a drawing the library has, add `--views`. After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
   shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).
 
 ## Scenes a child works
@@ -171,7 +184,22 @@ one material smoothly with `gain` (`specs/cat`); a second colour with a hard edg
 - **Eyes need clear skin.** Place them with `outside` after the brow and face tubes, and look at the face up close.
 - A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
   over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
-- People have not been tried.
+
+## People
+
+The kit cannot draw a face: a child it built looked like a wooden doll (2026-12-24). So people, faces and gestures are pictures from the
+image model in the same look, cut out and kept as transparent WebP beside the SVGs (`source.kind` is `made`).
+
+| Piece | Path |
+|---|---|
+| What is asked for, four to a sheet | `my-tutoring-app/qa/drawings/people/cast.mjs` |
+| Words and emoji of each | `my-tutoring-app/qa/drawings/people/people.mjs` |
+| Draw a sheet (about 6 cents, under the daily cap) | `node qa/drawings/people/make.mjs <folder> <sheet>` |
+| Cut out and keep | `node qa/drawings/people/keep.mjs <folder> <ids> --keep`, then `node scripts/drawing-things.mjs` and `check_drawings.py <ids>` |
+
+- The sheets are in the project's files under `look-all/people`. `test-child` and `test-builder` set the style: start every new sheet from them.
+- One cast: the same person is always the same drawing. Every feeling is on one child's face, so only the feeling differs.
+- Say each adult's age, or they come out as teenagers. Say which arm goes with which leg.
 
 ## Living animals
 

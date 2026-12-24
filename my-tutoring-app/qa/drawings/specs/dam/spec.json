@@ -1,0 +1,22 @@
+{
+ "id": "dam",
+ "words": [
+  "dam"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "a concrete dam holding back a lake, with a river below",
+ "about": "A wall across a river that holds back water.",
+ "shows": [
+  "water",
+  "buildings",
+  "energy",
+  "rivers",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it is a big wall that holds back a lake",
+  "stand_in": ""
+ }
+}

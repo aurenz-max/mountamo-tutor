@@ -1,7 +1,7 @@
 /** A red brick school with a clock tower and a flag. Metres divided by four. */
-import { Model, circle, cross, rect, sub, unit } from '../../kit/solids.mjs';
+import { at, circle, cross, Model, rect, sub, unit } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
-import { mesh } from '../../kit/shapes.mjs';
+import { mesh, smooth, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-5.5, 4.6, 14], to: [0, 1.35, 0], fov: 23, size: 1000 };
 const brick = paint('#a0442c', 0.06), mortar = paint('#d2b9a4'), trim = paint('#dfe3e8', 0.25), slate = paint('#4a5568', 0.2), glass = { color: '#3f8fc4', gloss: 1 }, door = paint('#1c5fa8', 0.45);
@@ -26,3 +26,42 @@ export function build() {
     m.box({ x: [-0.62, 0.62], y: [0, 0.07], z: [F + 0.05, F + 0.45], bevel: 0.015, mat: paint('#9aa1ab', 0.1), over: ['tower', 'jamb', 'base'] }); });
   return m;
 }
+
+/** Two floors of classrooms, each with desks and a board, a stair behind the front door, and a bell in the tower. */
+function rooms(m) {
+  const pale = paint('#c3ccd8', 0.3), z = 0.45;
+  m.part('floors', () => { for (const y of [0.1, 0.8]) for (const s of [-1, 1]) m.box({ x: s < 0 ? [-2.24, -0.6] : [0.6, 2.24], y: [y, y + 0.04], z: [-0.7, z + 0.2], bevel: 0.01, mat: pale, tag: 'floor' }); });
+  for (const y of [0.14, 0.84]) for (const s of [-1, 1]) {
+    m.part('board', () => m.box({ x: s < 0 ? [-1.95, -1.05] : [1.05, 1.95], y: [y + 0.28, y + 0.55], z: [-0.7, -0.66], bevel: 0.01, mat: pale, over: 'floor', tag: 'board' }));
+    m.part('desks', () => { for (let i = 0; i < 4; i++) { const x = s * (0.82 + i * 0.38); m.box({ x: [x - 0.13, x + 0.13], y: [y + 0.17, y + 0.2], z: [z - 0.1, z + 0.12], bevel: 0.008, mat: pale, over: ['floor', 'board'], tag: 'desk' }); for (const e of [-0.1, 0.1]) m.rod([x + e, y, z + 0.08], [x + e, y + 0.17, z + 0.08], 0.013, pale, { over: ['floor', 'board', 'desk'] }); } });
+  }
+  m.part('stairs', () => { for (let i = 0; i < 7; i++) m.box({ x: [-0.42, 0.42], y: [0.1 + i * 0.1, 0.2 + i * 0.1], z: [0.75 - (i + 1) * 0.1, 0.75 - i * 0.1], bevel: 0.006, mat: pale, over: ['floor', 'desk', 'board'], tag: `step${i}` }); });
+  m.part('bell', () => m.move(at(0, 2.66, 0.65), () => { m.ball({ at: [0, -0.02, 0], r: 0.055, mat: pale, tag: 'clapper' }); turned(m, smooth([[0.26, 0], [0.25, 0.04], [0.17, 0.12], [0.14, 0.26], [0.08, 0.34], [0.001, 0.36]], 24), { n: 40, mat: pale }); }));
+}
+
+export const views = {
+  topics: ['school building', 'school buildings', 'a school', 'schools'],
+  whole: { says: 'A school is where children learn together.' },
+  parts: {
+    says: 'The school is a big building with lots of windows. The clock tells you when to go in.',
+    shows: [
+      { name: 'Flag', hue: 'orange', of: [(s) => s.part === 'tower' && !['tower', 'cap', 'spire'].includes(s.tag)], tells: 'It flies at the top.', at: [0.42, 3.74, 0.73] },
+      { name: 'Clock', hue: 'amber', of: ['clock'], tells: 'It tells you the time.', at: [0, 2.06, 1.11] },
+      { name: 'Tower', hue: 'purple', of: ['tower'], tells: 'It is the tallest part.', at: [-0.31, 1.41, 0.71] },
+      { name: 'Roof', hue: 'blue', of: ['roof'], tells: 'It keeps the rain out.', at: [-1.45, 1.64, -0.56] },
+      { name: 'Windows', hue: 'cyan', of: ['windows'], tells: 'They let the light in.', at: [-1.69, 0.35, 0.29] },
+      { name: 'Door', hue: 'pink', of: ['door'], tells: 'It is where you go in.', at: [-0.06, 0.28, 1.24] },
+    ],
+  },
+  inside: {
+    says: 'There are classrooms upstairs and downstairs. Each has a board and desks.',
+    build: () => { const m = build(); rooms(m); return m; },
+    shows: [
+      { name: 'Bell', hue: 'orange', of: ['bell'], tells: 'It rings when school starts.', at: [0, 2.77, 0.64] },
+      { name: 'Board', hue: 'purple', of: ['board'], tells: 'It is where the teacher writes.', at: [-1.61, 1.1, -1.36] },
+      { name: 'Desks', hue: 'cyan', of: ['desks'], tells: 'They are where the children work.', at: [-1.89, 0.13, -0.12] },
+      { name: 'Stairs', hue: 'pink', of: ['stairs'], tells: 'They go up to the next floor.', at: [0, 0.41, 0.41] },
+      { name: 'Floors', hue: 'blue', of: ['floors'], tells: 'They hold up the rooms.', at: [-1.99, -0.02, -0.69] },
+    ],
+  },
+};

@@ -1,26 +1,27 @@
 {
  "id": "earth",
  "words": [
-  "Earth",
-  "world",
-  "globe",
-  "planet Earth"
+  "earth",
+  "planet earth",
+  "planet"
  ],
  "emoji": [
-  "🌍"
+  "🌎",
+  "🌍",
+  "🌏"
  ],
  "kind": "nature",
- "subject": "the Earth with blue sea, green land and white clouds",
- "about": "The planet that we live on.",
+ "subject": "the planet Earth from space, with blue sea, green land and white clouds",
+ "about": "The round world we live on.",
  "shows": [
   "space",
   "planets",
-  "sphere",
+  "land and water",
   "letter E"
  ],
  "lesson": {
-  "category": "space",
-  "clue": "we all live on it and it is mostly blue",
-  "stand_in": "🌍"
+  "category": "nature",
+  "clue": "it is the world we live on",
+  "stand_in": "🌎"
  }
 }

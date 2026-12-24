@@ -18,3 +18,18 @@ export function build() {
   m.part('star', () => m.move(at(0, 1.98, 0.735).multiply(turnX(14)), () => m.ext({ pts: Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 2 * Math.PI + Math.PI / 2, r = i % 2 ? 0.13 : 0.31; return [r * Math.cos(a), r * Math.sin(a)]; }), from: 0, to: 0.06, bevel: 0.02, mat: paint('#f0bd3a', 0.9), over: ['wall', 'inside', 'rim'] })));
   return m;
 }
+
+export const views = {
+  topics: ['trophy', 'trophies'],
+  whole: { says: 'A trophy is a prize for winning.' },
+  parts: {
+    says: 'Hold it up by the handles! The name goes on the plate.',
+    shows: [
+      { name: 'Cup', hue: 'amber', of: ['cup', 'rim', 'star', 'body'], tells: 'It is the big shiny bowl.', at: [-0.03, 1.86, 0.21] },
+      { name: 'Handles', hue: 'cyan', of: ['handles'], tells: 'They are for lifting it up.', at: [-1.09, 1.73, -0.16] },
+      { name: 'Stem', hue: 'pink', of: ['stem'], tells: 'It joins the cup to the base.', at: [-0.01, 0.52, 0.03] },
+      { name: 'Name plate', hue: 'orange', of: [(s) => s.tag === 'plate'], tells: 'It tells who won.', at: [-0.12, 0.19, 0.49] },
+      { name: 'Base', hue: 'purple', of: ['base'], tells: 'It is heavy, so the trophy stands.', at: [-0.45, 0.17, -0.07] },
+    ],
+  },
+};

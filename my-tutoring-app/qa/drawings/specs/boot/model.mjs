@@ -19,3 +19,18 @@ export function build() {
   m.part('stripe', () => mesh(m, [50, 51, 52, 53].map(i => ring(S[i], 1.012)), { mat: band, over: o, noShadow: true }));
   return m;
 }
+
+export const views = {
+  topics: ['a boot', 'boots', 'rain boot', 'rain boots'],
+  whole: { says: 'A rain boot keeps your foot dry in puddles.' },
+  parts: {
+    says: 'Pull it on by the top. The rubber keeps the water out.',
+    shows: [
+      { name: 'Top', hue: 'pink', of: ['rim'], tells: 'It is where your foot goes in.', at: [0.75, 2.22, 0.17] },
+      { name: 'Stripe', hue: 'cyan', of: ['stripe'], tells: 'It is just for looks.', at: [0.36, 1.52, 0.07] },
+      { name: 'Rubber', hue: 'amber', of: ['boot'], tells: 'It keeps the water out.', at: [0.03, 0.61, 0.13] },
+      { name: 'Heel', hue: 'purple', of: [(s) => s.tag === 'heel'], tells: 'It is a bit higher at the back.', at: [0.47, -0.24, 0.09] },
+      { name: 'Sole', hue: 'blue', of: ['sole'], tells: 'It grips the wet ground.', at: [-1.39, -0.09, -0.31] },
+    ],
+  },
+};

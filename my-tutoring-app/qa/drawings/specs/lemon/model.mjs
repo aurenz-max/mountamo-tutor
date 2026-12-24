@@ -14,3 +14,4 @@ export function build() {
   m.part('leaf', () => { const on = (u, v, o = 0) => { const b = 0.3 * Math.sin(Math.PI * u ** 0.75) ** 0.9; return [-1.28 + 0.98 * u, 1.05 + 0.52 * Math.sin(u * 1.9) + 0.4 * v * b + 0.1 * v * v * b + o, 0.12 + 0.12 * u - v * b * 0.9]; }; mesh(m, Array.from({ length: 27 }, (_, i) => Array.from({ length: 13 }, (_, j) => on(0.003 + (i / 26) * 0.994, j / 6 - 1))), { mat: { color: '#3f8a1f', gloss: 0.45 }, ring: false, over: ['lemon', 'stalk'], tag: 'leaf' }); tube(m, Array.from({ length: 13 }, (_, i) => on((i / 12) * 0.93, 0, 0.012)), (u) => 0.02 * (1 - u) + 0.004, paint('#9fce66', 0.2), { n: 8, over: 'leaf', noShadow: true }); for (let i = 1; i < 6; i++) for (const s of [-1, 1]) tube(m, Array.from({ length: 6 }, (_, k) => on(i * 0.15 + 0.1 * (k / 5), s * 0.8 * (k / 5), 0.01)), 0.006, paint('#8fc258', 0.2), { n: 6, over: 'leaf', noShadow: true }); });
   return m;
 }
+export { views } from './views.mjs';

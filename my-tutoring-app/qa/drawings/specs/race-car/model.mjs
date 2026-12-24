@@ -3,6 +3,7 @@ import { circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { smooth } from '../../kit/shapes.mjs';
 import { Laid, written } from '../../kit/laid.mjs';
+import { axle, engine, gearbox, hoses, steering, tank } from '../../kit/workings.mjs';
 
 export const view = { from: [-5.5, 4, 9.5], to: [0, 0.5, 0], fov: 24, size: 1050 };
 
@@ -20,3 +21,40 @@ export function build() {
   m.part('wheels', () => { tyre(-1.55, 0.36, 0.68, 1.0, true); tyre(1.45, 0.4, 0.62, 1.02, true); });
   return m;
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** A racing car's engine sits behind the driver, and turns the back wheels. Made far to near: this drawing is laid in order. */
+function inside(m) {
+  axle(m, { x: 1.45, y: 0.4, w: 0.6, r: 0.035 });
+  gearbox(m, { x: [1.24, 1.42], y: 0.42, r: 0.16 });
+  engine(m, { x: [0.72, 1.22], y: [0.24, 0.62], w: 0.36, n: 4, fan: false });
+  tank(m, { x: [0.36, 0.66], y: [0.24, 0.6], z: [-0.18, 0.18], part: 'fuel' });
+  hoses(m, 'fuel', [[[0.64, 0.5, 0.12], [0.7, 0.52, 0.22], [0.82, 0.5, 0.22]]], 0.018);
+  steering(m, { at: [-0.32, 0.7, 0], foot: [-1.45, 0.38, 0], r: 0.15 });
+}
+export const views = {
+  topics: ['race car', 'racing car'],
+  whole: { says: 'A race car is built low and light, to go very fast.' },
+  parts: {
+    says: 'The wings push the car down onto the track. The wide wheels help it grip.',
+    shows: [
+      { name: 'Front wing', hue: 'orange', of: ['nose'], at: [-2.45, 0.17, 0.5], tells: 'It pushes the front wheels down.' },
+      { name: 'Driver', hue: 'pink', of: ['driver'], at: [0.12, 0.9, 0.2], tells: 'They steer and make it go fast.' },
+      { name: 'Body', hue: 'blue', of: ['body'], at: [-1.4, 0.4, 0.26], tells: 'It is smooth, so air slides past.' },
+      { name: 'Back wing', hue: 'purple', of: ['wing'], at: [1.9, 1.05, 0.2], tells: 'It pushes the back wheels down.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.45, 0.12, 1.02], tells: 'They grip the track.' },
+    ],
+  },
+  inside: {
+    says: 'The engine sits behind the driver. It turns the back wheels to push the car along.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Driver', hue: 'pink', of: ['driver'], at: [0.12, 0.9, 0.2], tells: 'They steer and make it go fast.' },
+      { name: 'Steering wheel', hue: 'blue', of: ['steering'], at: [-0.8, 0.55, 0.02], tells: 'It turns the front wheels.' },
+      { name: 'Fuel', hue: 'cyan', of: ['fuel'], at: [0.5, 0.36, 0.18], tells: 'It burns to make the engine go.' },
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [0.95, 0.38, 0.18], tells: 'It makes the power to go fast.' },
+      { name: 'Gears', hue: 'purple', of: ['gears'], at: [1.32, 0.42, 0.15], put: [84, 98], tells: 'They change how fast it goes.' },
+      { name: 'Axle', hue: 'orange', of: ['axle'], at: [1.45, 0.42, 0.45], tells: 'It turns the back wheels.' },
+    ],
+  },
+};

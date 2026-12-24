@@ -16,3 +16,4 @@ export function build() {
   m.part('slices', () => [[-1.18, 0.05, 0.35, 0, 0], [-0.7, 0.05, 1.05, 0, 40], [-1.52, 0.13, 0.98, 10, 20]].forEach(([x, y, z, tilt, turn], i) => { const tag = `s${i}`; m.move(at(x, y, z, tilt).multiply(turnY(turn)), () => { turned(m, [[R - 0.03, -0.05], [R, -0.03], [R, 0.05], [R - 0.03, 0.07]], { n: 48, mat: { color: '#2a6b2a', gloss: 0.5 }, over: all.slice(), tag }); m.move(at(0, 0.07, 0), () => cut(tag, all.slice())); }); all.push(tag, `${tag}a`, `${tag}b`, `${tag}c`); }));
   return m;
 }
+export { views } from './views.mjs';

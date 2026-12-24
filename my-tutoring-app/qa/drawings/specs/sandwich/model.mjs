@@ -26,3 +26,19 @@ export function build() {
   m.part('stick', () => { m.rod([0, 0.9, -0.15], [0, 1.5, -0.15], 0.018, paint('#c9a56c', 0.1), { over: 'top', tag: 'stick' }); oval(m, [0, 1.12, -0.15], [0.13, 0.17, 0.13], { color: '#5f7d1e', gloss: 0.7 }, { n: 26, rows: 14, over: ['stick', 'top'] }); });
   return m;
 }
+
+export const views = {
+  topics: ['sandwich', 'sandwiches'],
+  whole: { says: 'A sandwich is food between two slices of bread.' },
+  parts: {
+    says: 'Bread, ham, cheese, tomato, lettuce, bread. Everything stacks up in order.',
+    shows: [
+      { name: 'Top bread', hue: 'amber', of: [(s) => s.tag === 'top'], tells: 'It goes on last.', at: [-0.27, 0.78, -0.12] },
+      { name: 'Lettuce', hue: 'cyan', of: [(s) => s.tag === 'leaf', (s) => s.tag === 'leaf2'], tells: 'It is a crunchy leaf.', at: [-0.95, 0.46, 0.13] },
+      { name: 'Tomato', hue: 'pink', of: [(s) => /^tom/.test(s.tag)], tells: 'It is juicy.', at: [-1.1, 0.41, 0.17] },
+      { name: 'Cheese', hue: 'orange', of: [(s) => s.tag === 'cheese'], tells: 'It is made from milk.', at: [-1.3, 0.21, -0.16] },
+      { name: 'Ham', hue: 'purple', of: [(s) => s.tag === 'ham', (s) => s.tag === 'hamedge'], tells: 'It is a thin slice of meat.', at: [-0.84, 0.18, 0.13] },
+      { name: 'Bottom bread', hue: 'blue', of: [(s) => s.tag === 'low'], tells: 'It goes down first.', at: [-1.08, -0.09, -0.11] },
+    ],
+  },
+};

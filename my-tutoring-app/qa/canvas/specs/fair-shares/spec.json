@@ -14,7 +14,8 @@
     "A plate's dashed places for pizza now number one per pizza on the counter, at most 3, and lay out in whichever rows let them be biggest inside the plate (pizza-share's fixed two-slot column had no room for 5 among 2, two and a half pizzas a plate; a first three-in-a-column layout ran off the bottom of the plate with 4 friends). With 2 friends the plates are wider.",
     "Scene names pieces by the cut ('piece of a pizza cut in 4'), not as a fraction of a share; no count or fraction is printed on screen.",
     "Problem 4 starts the pizzas cut in halves (the cut that does not deal evenly to 3), so its first screen differs and the child must recut.",
-    "Eval 11-15: Panel title Pizza Party -> Fair Shares (the payload title). The pizza-count misrule kept: it is what a child says who cuts every pizza into one piece per friend and counts the pieces on a plate (3 among 4 -> 3, 4 among 3 -> 4, 5 among 2 -> 5); its because now says so."
+    "Eval 11-15: Panel title Pizza Party -> Fair Shares (the payload title). The pizza-count misrule kept: it is what a child says who cuts every pizza into one piece per friend and counts the pieces on a plate (3 among 4 -> 3, 4 among 3 -> 4, 5 among 2 -> 5); its because now says so.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

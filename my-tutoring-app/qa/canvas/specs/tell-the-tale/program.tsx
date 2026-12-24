@@ -21,12 +21,12 @@ function Display({ params, lumina }) {
         <defs><linearGradient id="ttWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#69401e" /><stop offset="1" stopColor="#4a2f19" /></linearGradient><clipPath id="ttView"><rect width={W} height={H} rx="14" /></clipPath><clipPath id="ttStage"><rect width="600" height="236" /></clipPath><clipPath id="ttMini"><rect width="600" height="520" y="-140" rx="60" /></clipPath></defs>
         <g clipPath="url(#ttView)">
           <g style={{ pointerEvents: 'none' }}><rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#ttWood)" /><g transform="translate(40 22)"><g clipPath="url(#ttStage)">{place(on.where)}</g></g>
-            {on.what && <g><ellipse cx="428" cy="246" rx="44" ry="8" fill="#000" opacity="0.2" /><text x="428" y="206" textAnchor="middle" dominantBaseline="central" fontSize="82">{THING[on.what]}</text></g>}
+            {on.what && <g><ellipse cx="428" cy="246" rx="44" ry="8" fill="#000" opacity="0.2" /><Drawn x="428" y="206" textAnchor="middle" dominantBaseline="central" fontSize="82">{THING[on.what]}</Drawn></g>}
             {on.who && <Buddy kind={on.who} x={296} y={250} size={1.05} mood="happy" act="nod" actKey={k} />}
             <path d="M 26 10 H 82 Q 78 120 40 268 H 26 Z M 654 10 H 598 Q 602 120 640 268 H 654 Z" fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" /><path d="M 44 14 Q 46 130 34 262 M 636 14 Q 634 130 646 262" stroke="#7f1d1d" strokeWidth="3" fill="none" opacity="0.6" />{Array.from({ length: 10 }, (_, i) => <path key={i} d={`M ${26 + i * 62.8} 6 h 62.8 v 22 q -31.4 26 -62.8 0 Z`} fill={i % 2 ? '#b91c1c' : '#dc2626'} stroke="#7f1d1d" strokeWidth="2" />)}<rect x="22" y="258" width="636" height="20" rx="5" fill="#8a5a2b" stroke="#ffb66e" strokeWidth="3" /></g>
           {who.map((w, i) => card('who', w, 70 + i * 106, 340, <Buddy kind={w} x={0} y={38} size={w === 'bunny' ? 0.38 : 0.46} mood="calm" />))}
           {where.map((p, i) => card('where', p, 398 + i * 106, 340, <g transform="translate(-42 -18) scale(0.14)"><g clipPath="url(#ttMini)"><g transform="translate(0 -140) scale(1 2.2)">{place(p)}</g></g></g>))}
-          {what.map((t, i) => card('what', t, 340 + (i - (what.length - 1) / 2) * 130, 444, <text y="1" textAnchor="middle" dominantBaseline="central" fontSize="66">{THING[t]}</text>))}
+          {what.map((t, i) => card('what', t, 340 + (i - (what.length - 1) / 2) * 130, 444, <Drawn y="1" textAnchor="middle" dominantBaseline="central" fontSize="66">{THING[t]}</Drawn>))}
         </g>
       </svg>
     </Panel>

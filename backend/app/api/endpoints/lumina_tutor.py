@@ -181,6 +181,9 @@ class TextQueueEntry:
     held: bool = False
     # The exact line this message asks for: a task as it opens. The reply then gets the line and nothing else (`reply_alone`).
     say: str = ""
+    # The child tapped a picture to hear it. Only the last tap counts: a small child taps five parts in two seconds, and a tap may
+    # cut off what an earlier tap is still saying, but never the task or an answer.
+    tapped: bool = False
 
     def supersedes_key(self, index: int) -> str:
         """Identity for supersession inside one batch.
@@ -197,6 +200,8 @@ class TextQueueEntry:
         the tutor actually needs to know. When in doubt, say it — just say it
         in the same breath as everything else.
         """
+        if self.tapped:
+            return "tapped"
         tag = classify_cue(self.text) if self.text else ""
         if self.render and tag != "text":
             return tag
@@ -208,7 +213,11 @@ def reply_alone(batch: List[TextQueueEntry], live: Optional[Dict[str, Any]], gra
     a task as it opens, an answer the board checked, and help that has just been drawn. A batch with anything more in it, such as an
     answer and the next task together, needs the whole conversation."""
     asking = [e for e in batch if not e.render]
-    if len(asking) != 1:
+    taps, asking = [e.say for e in asking if e.tapped and e.say], [e for e in asking if not (e.tapped and e.say)]
+    # A part tapped while the tutor was still talking: its name, then the task that waited with it, so the task is heard last.
+    if taps and all(e.say for e in asking) and len(asking) < 2:
+        return just_the_line(" ".join(taps + [e.say for e in asking]), grade_level)
+    if taps or len(asking) != 1:
         return None
     [entry] = asking
     if entry.say:
@@ -271,6 +280,7 @@ class FloorGate:
         self._quiet = asyncio.Event()
         self._quiet.set()
         self._reply_until = 0.0
+        self.tap = False      # the tutor is saying something the child tapped, which the next tap may cut off
         self.yielded = 0      # batches that waited for the tutor to finish
         self.superseded = 0   # cues dropped because a newer one replaced them
         self.merged = 0       # cues folded into someone else's turn
@@ -296,6 +306,11 @@ class FloorGate:
     def release(self) -> None:
         self._quiet.set()
         self._reply_until = 0.0
+        self.tap = False
+
+    def let_in(self, batch: List[TextQueueEntry]) -> bool:
+        """Whether this batch may cut the tutor off: the caller asked, or the child tapped another picture to hear."""
+        return any(e.interrupt for e in batch) or (self.tap and bool(batch) and all(e.tapped for e in batch))
 
     @property
     def busy(self) -> bool:
@@ -1484,6 +1499,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                             interrupt=interrupt,
                             scripted=bool(message.get("scripted")),
                             say=str(message.get("say") or "")[:1000],
+                            tapped=message.get("tapped") is True,
                         ))
 
                     elif message_type == "audio":
@@ -1567,7 +1583,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                     #    out with it rather than chasing it.
                     waited_ms = 0
                     wedged = False
-                    interrupting = any(i.interrupt for i in batch)
+                    interrupting = floor.let_in(batch)
                     started: Optional[float] = None
                     deadline = 0.0
                     while True:
@@ -1588,7 +1604,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                                     )
                                     break
                                 await _collect(batch, min(remaining, 0.2))
-                                interrupting = any(i.interrupt for i in batch)
+                                interrupting = floor.let_in(batch)
                                 if interrupting:
                                     break
                             waited_ms = round((time.monotonic() - started) * 1000)
@@ -1604,7 +1620,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                         # starts answering the learner's speech. Then this
                         # batch waits for that reply too, instead of going out
                         # half a second into it (2026-11-15).
-                        interrupting = any(i.interrupt for i in batch)
+                        interrupting = floor.let_in(batch)
                         if wedged or interrupting or not floor.busy:
                             break
 
@@ -1719,6 +1735,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                     # floor (see TextQueueEntry), and the gate has to model
                     # what the wire does, not what we wish it did.
                     floor.take()
+                    floor.tap = all(e.tapped for e in kept.values())
 
                     # Fault injection (dev only): the FIRST cue-classified
                     # text of an eligible session arms the mute window.

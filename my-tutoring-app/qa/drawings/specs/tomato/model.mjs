@@ -11,3 +11,4 @@ export function build() {
   m.part('top', () => { for (let i = 0; i < 6; i++) { const a = (i / 6) * 2 * Math.PI + 0.3, L = 0.56 + 0.08 * Math.sin(i * 2.3), c = Math.cos(a), s = Math.sin(a); mesh(m, Array.from({ length: 15 }, (_, k) => { const u = k / 14, r = 0.03 + L * u, w = 0.1 * Math.sin(Math.PI * (0.18 + 0.82 * u)) + 0.002, y = 1.36 + 0.13 * Math.sin(u * 2.6) - (u > 0.55 ? (u - 0.55) * 0.1 : 0) + 0.07 * (u > 0.8 ? (u - 0.8) * 5 : 0); return [-1, 0, 1].map(v => [r * c - v * w * s, y - 0.02 * Math.abs(v), r * s + v * w * c]); }), { mat: green, ring: false, over: 'tomato', tag: 'leaf' }); } tube(m, smooth([[0, 1.34, 0], [0.01, 1.5, 0], [0.07, 1.66, 0.02]], 10), (u) => 0.055 - 0.012 * u, green, { n: 16, over: ['leaf', 'tomato'] }); });
   return m;
 }
+export { views } from './views.mjs';

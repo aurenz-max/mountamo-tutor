@@ -19,3 +19,17 @@ export function build() {
   m.part('strap', () => { tube(m, strap(0.24), 0.05, dark, { n: 16, ...o, tag: 'front' }); for (const s of [-1, 1]) m.move(at(s * 0.62, 1.22, 0.24), () => m.hose({ pts: circle(0.09, 20).map(([x, y]) => [x, y, 0.03]).concat([[0.09, 0, 0.03]]), r: 0.022, mat: gold, over: [...o.over, 'front'] })); });
   return m;
 }
+
+export const views = {
+  topics: ['purse', 'purses', 'handbag', 'handbags'],
+  whole: { says: 'A purse carries small things.' },
+  parts: {
+    says: 'Open the clasp and lift the flap. Put your things in the bag.',
+    shows: [
+      { name: 'Strap', hue: 'cyan', of: ['strap'], tells: 'It is for carrying the purse.', at: [0.54, 1.68, 0.25] },
+      { name: 'Flap', hue: 'purple', of: ['flap'], tells: 'It folds over the top.', at: [-0.38, 0.84, 0.25] },
+      { name: 'Clasp', hue: 'amber', of: ['clasp'], tells: 'It keeps the purse shut.', at: [-0.04, 0.58, 0.47] },
+      { name: 'Bag', hue: 'pink', of: ['bag'], tells: 'It holds your things.', at: [-0.66, 0.22, -0.09] },
+    ],
+  },
+};

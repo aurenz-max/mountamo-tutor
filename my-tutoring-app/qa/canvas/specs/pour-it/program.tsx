@@ -114,25 +114,40 @@ function Display({ params, lumina }) {
   };
   const off = (kind, i) => (drag && drag.kind === kind && drag.i === i ? { dx: drag.x - drag.gx, dy: drag.y - drag.gy } : { dx: 0, dy: 0 });
 
-  const LIQ = clay ? '#c2703d' : '#fb923c', LIQ_EDGE = clay ? '#7c3f1d' : '#c2410c';
+  // The bench in Lumina's look: lit glass, water with a surface, real flames, brushed steel, a wooden board.
+  const still = { pointerEvents: 'none' };
+  const water3 = (x, y, w, h) => h > 0 && <g style={still}>
+    <rect x={x} y={y} width={w} height={h} fill={Art.fill.water} opacity="0.5" />
+    <rect x={x + w * 0.07} y={y + 2} width={w * 0.09} height={Math.max(0, h - 4)} rx="3" fill="#fff" opacity="0.13" />
+    <ellipse cx={x + w / 2} cy={y} rx={w / 2} ry={Math.min(4, h / 2)} fill="#bae6fd" opacity="0.5" />
+  </g>;
+  const glass3 = d => <g style={still} strokeLinejoin="round" strokeLinecap="round"><path d={d} fill="#bae6fd" fillOpacity="0.06" stroke="#bae6fd" strokeOpacity="0.16" strokeWidth="9" /><path d={d} fill="none" stroke="#dbeafe" strokeWidth="2.6" /></g>;
+  const flame3 = (x, y, s, key) => <g key={key} transform={`translate(${x} ${y}) scale(${s || 1})`} style={still}>
+    <circle cy="-9" r="19" fill={Art.fill.glow} />
+    <path d="M -9 0 Q -13 -10 -4 -17 Q -4 -12 0 -11 Q 3 -17 0 -24 Q 13 -14 9 0 Z" fill="#f97316" stroke="#fdba74" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M -5 0 Q -7 -7 0 -14 Q 7 -7 5 0 Z" fill="#fde047" /><path d="M -5 0 Q 0 -6 5 0 Z" fill="#60a5fa" />
+  </g>;
+  const steel = (x, y, w, h, rx) => <g style={still}><rect x={x} y={y} width={w} height={h} rx={rx} fill="#475569" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.metal} opacity="0.45" stroke="#e2e8f0" strokeWidth="1.6" /></g>;
+  const board = (x, y, w, h) => <g style={still}><rect x={x} y={y} width={w} height={h} rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 14} ${y + h * 0.55} H ${x + w * 0.4} M ${x + w * 0.52} ${y + h * 0.45} H ${x + w - 18}`} stroke="#e0a26a" strokeOpacity="0.35" strokeWidth="1.2" /></g>;
+  const LIQ = clay ? '#b8643a' : '#f08a24', LIQ_EDGE = clay ? '#f2b08a' : '#ffd09a';
   const glass = (g, i) => {
     const r = geo(g), o = off('glass', i), ext = extent(g, amts[i]), can = amts[i] > 0;
     const fill = g.dir === 'right'
       ? <rect x={r.x + 2} y={r.y + 2} width={Math.max(0, ext - 4)} height={r.h - 4} rx={(r.h - 4) / 2} fill={LIQ} stroke={LIQ_EDGE} strokeWidth="2" />
-      : <rect x={r.x + 3} y={BASE - ext} width={r.w - 6} height={Math.max(0, ext - 3)} fill={LIQ} opacity={clay ? 1 : 0.9} />;
+      : <g>{[LIQ, Art.fill.cylinder].map((c, k) => <rect key={k} x={r.x + 3} y={BASE - ext} width={r.w - 6} height={Math.max(0, ext - 3)} fill={c} opacity={k ? 0.6 : 0.92} />)}{ext > 0 && <line x1={r.x + 3} y1={BASE - ext} x2={r.x + r.w - 3} y2={BASE - ext} stroke={LIQ_EDGE} strokeWidth="2" />}</g>;
     const label = g.dir === 'right'
       ? <text x={r.x + r.w / 2} y={r.y + r.h + 26} textAnchor="middle" fontSize="16" fill="#cbd5e1">{g.name}</text>
-      : <text x={r.x + r.w / 2} y={BASE + 24} textAnchor="middle" fontSize="16" fill="#cbd5e1">{g.name}</text>;
+      : <text x={r.x + r.w / 2} y={BASE + 27} textAnchor="middle" fontSize="16" fill="#cbd5e1">{g.name}</text>;
     return (
       <g key={'g' + i} id={'glass-' + 'abcd'[i]} transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('glass', i, e)}
         style={{ cursor: can ? 'grab' : 'default', touchAction: 'none' }}>
         <rect x={r.x - 14} y={r.y - 14} width={r.w + 28} height={r.h + 28} fill="transparent" />
         {fill}
         {g.dir === 'right'
-          ? <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.h / 2} fill="none" stroke="#94a3b8" strokeWidth="2.5" />
+          ? <g>{ext > 6 && <rect x={r.x + 2} y={r.y + 2} width={Math.max(0, ext - 4)} height={r.h - 4} rx={(r.h - 4) / 2} fill={Art.fill.shade} />}<rect x={r.x} y={r.y} width={r.w} height={r.h} rx={r.h / 2} fill="none" stroke="#e0a26a" strokeWidth="3" /></g>
           : clay
-            ? <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="8" fill="none" stroke="#94a3b8" strokeWidth="2.5" />
-            : <path d={`M ${r.x} ${r.y} L ${r.x} ${BASE} L ${r.x + r.w} ${BASE} L ${r.x + r.w} ${r.y}`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />}
+            ? <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="8" fill="#e0a26a" fillOpacity="0.08" stroke="#e0a26a" strokeWidth="3" />
+            : glass3(`M ${r.x} ${r.y} L ${r.x} ${BASE} L ${r.x + r.w} ${BASE} L ${r.x + r.w} ${r.y}`)}
         {label}
       </g>
     );
@@ -143,15 +158,15 @@ function Display({ params, lumina }) {
     if (clay) return (
       <g key={'c' + i} id={'cup-' + i} transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('cup', i, e)} style={{ cursor: full ? 'grab' : 'default', touchAction: 'none' }}>
         <rect x={x - 4} y={y - 6} width="56" height="62" fill="transparent" />
-        {full ? <circle cx={x + 24} cy={y + 26} r="20" fill={LIQ} stroke={LIQ_EDGE} strokeWidth="2" />
+        {full ? <g><circle cx={x + 24} cy={y + 26} r="20" fill={LIQ} /><circle cx={x + 24} cy={y + 26} r="20" fill={Art.fill.sheen} opacity="0.8" stroke={LIQ_EDGE} strokeWidth="1.8" /></g>
           : <circle cx={x + 24} cy={y + 26} r="20" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />}
       </g>
     );
     return (
       <g key={'c' + i} id={'cup-' + i} transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('cup', i, e)} style={{ cursor: full ? 'grab' : 'default', touchAction: 'none' }}>
         <rect x={x - 4} y={y - 6} width="56" height="62" fill="transparent" />
-        {full && <path d={`M ${x + 6} ${y + 16} L ${x + 42} ${y + 16} L ${x + 38} ${y + 48} L ${x + 10} ${y + 48} Z`} fill={LIQ} />}
-        <path d={`M ${x + 2} ${y + 4} L ${x + 46} ${y + 4} L ${x + 40} ${y + 50} L ${x + 8} ${y + 50} Z`} fill="none" stroke="#cbd5e1" strokeWidth="2.5" strokeLinejoin="round" />
+        {full && <path d={`M ${x + 6} ${y + 16} L ${x + 42} ${y + 16} L ${x + 38} ${y + 48} L ${x + 10} ${y + 48} Z`} fill={LIQ} />}{full && <path d={`M ${x + 6} ${y + 16} L ${x + 42} ${y + 16} L ${x + 38} ${y + 48} L ${x + 10} ${y + 48} Z`} fill={Art.fill.cylinder} opacity="0.6" />}{full && <line x1={x + 6} y1={y + 16} x2={x + 42} y2={y + 16} stroke={LIQ_EDGE} strokeWidth="1.8" />}
+        {glass3(`M ${x + 2} ${y + 4} L ${x + 8} ${y + 50} L ${x + 40} ${y + 50} L ${x + 46} ${y + 4}`)}
       </g>
     );
   };
@@ -161,9 +176,9 @@ function Display({ params, lumina }) {
     return (
       <g id="jug" transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={e => grab('jug', 0, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
         <rect x={J.x - 6} y={J.y - 10} width={J.w + 30} height={J.h + 20} fill="transparent" />
-        <path d={`M ${J.x + 8} ${J.y + 40} L ${J.x + J.w - 8} ${J.y + 40} L ${J.x + J.w - 4} ${J.y + J.h} L ${J.x + 4} ${J.y + J.h} Z`} fill={LIQ} opacity="0.9" />
-        <path d={`M ${J.x} ${J.y + 6} L ${J.x - 4} ${J.y} M ${J.x} ${J.y + 6} L ${J.x + J.w} ${J.y + 6} L ${J.x + J.w + 4} ${J.y + J.h} L ${J.x - 4} ${J.y + J.h} Z`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
-        <path d={`M ${J.x + J.w + 2} ${J.y + 30} q 26 10 4 70`} fill="none" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
+        <path d={`M ${J.x + 8} ${J.y + 40} L ${J.x + J.w - 8} ${J.y + 40} L ${J.x + J.w - 4} ${J.y + J.h} L ${J.x + 4} ${J.y + J.h} Z`} fill={LIQ} opacity="0.92" /><path d={`M ${J.x + 8} ${J.y + 40} L ${J.x + J.w - 8} ${J.y + 40} L ${J.x + J.w - 4} ${J.y + J.h} L ${J.x + 4} ${J.y + J.h} Z`} fill={Art.fill.cylinder} opacity="0.55" /><line x1={J.x + 7} y1={J.y + 40} x2={J.x + J.w - 7} y2={J.y + 40} stroke={LIQ_EDGE} strokeWidth="2.2" />
+        <path d={`M ${J.x + J.w} ${J.y + 30} q 32 8 6 76`} fill="none" stroke="#bae6fd" strokeOpacity="0.25" strokeWidth="13" strokeLinecap="round" /><path d={`M ${J.x + J.w} ${J.y + 30} q 32 8 6 76`} fill="none" stroke="#dbeafe" strokeWidth="5" strokeLinecap="round" />
+        {glass3(`M ${J.x - 8} ${J.y - 2} L ${J.x + 2} ${J.y + 8} L ${J.x - 4} ${J.y + J.h} L ${J.x + J.w + 4} ${J.y + J.h} L ${J.x + J.w} ${J.y + 6} L ${J.x + 4} ${J.y + 6}`)}
         <text x={J.x + J.w / 2} y={J.y + J.h + 26} textAnchor="middle" fontSize="16" fill="#cbd5e1">jug</text>
       </g>
     );
@@ -182,8 +197,9 @@ function Display({ params, lumina }) {
     <Panel title={clay ? 'Clay Snake' : 'Pour It'} caption={caption}>
       <svg ref={svgRef} viewBox={`0 ${TOP} 680 ${430 - TOP}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <rect y={TOP} width="680" height={430 - TOP} fill="#0f172a" />
-        <line x1={hasJug ? 130 : 20} y1={BASE + 2} x2="670" y2={BASE + 2} stroke="#475569" strokeWidth="3" />
+        {board(hasJug ? 136 : 20, BASE + 2, hasJug ? 534 : 650, 8)}
         <rect id="tray" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {hasJug && !(drag && drag.kind === 'jug') && jug()}
         {cupOrder.map(i => cup(cups[i], i))}

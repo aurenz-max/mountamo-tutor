@@ -209,11 +209,7 @@ function Display({ params, lumina }) {
   const drawApple = (x, y, r = 10.5, highlight = false) => (
     <g>
       {highlight && <circle cx={x} cy={y} r={r + 4.5} fill="none" stroke="#22d3ee" strokeWidth="2.5" />}
-      <circle cx={x} cy={y + 0.5} r={r} fill="#dc2626" />
-      <circle cx={x - 0.8} cy={y - 0.8} r={r * 0.85} fill="#ef4444" />
-      <path d={`M ${x} ${y - r + 2} Q ${x + 1} ${y - r - 3} ${x + 3} ${y - r - 4}`} stroke="#78350f" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <ellipse cx={x + 4} cy={y - r + 1} rx={r * 0.34} ry={r * 0.18} transform={`rotate(-25 ${x + 4} ${y - r + 1})`} fill="#22c55e" />
-      <circle cx={x - r * 0.34} cy={y - r * 0.3} r={r * 0.2} fill="#fecaca" opacity="0.8" />
+      <Drawn lift x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={r * 2}>🍎</Drawn>
     </g>
   );
 
@@ -400,14 +396,14 @@ function Display({ params, lumina }) {
         {/* Dragged full crate preview */}
         {crateDrag && (
           <g style={{ pointerEvents: 'none' }} opacity="0.88">
-            <rect x={crateDrag.x - 36} y={crateDrag.y - 22} width="72" height="44" rx="8" fill="#334155" stroke="#22d3ee" strokeWidth="2.5" />
+            <rect x={crateDrag.x - 36} y={crateDrag.y - 22} width="72" height="44" rx="8" fill="#92400e" stroke="#22d3ee" strokeWidth="2.5" />
             {Array.from({ length: 10 }, (_, k) => (
               <circle
                 key={k}
                 cx={crateDrag.x - 22 + (k % 5) * 11}
                 cy={crateDrag.y - 7 + Math.floor(k / 5) * 14}
                 r="4"
-                fill="#ef4444"
+                fill="#ef4444" stroke="#fca5a5" strokeWidth="1"
               />
             ))}
           </g>
@@ -449,7 +445,7 @@ function Display({ params, lumina }) {
                 width={sp.w}
                 height={sp.h}
                 rx="7"
-                fill={isPacked ? '#334155' : 'none'}
+                fill={isPacked ? '#92400e' : 'none'}
                 stroke={isPacked ? '#fbbf24' : '#334155'}
                 strokeWidth={isPacked ? '2' : '1.5'}
                 strokeDasharray={isPacked ? undefined : '4 4'}
@@ -461,7 +457,7 @@ function Display({ params, lumina }) {
                     cx={sp.x + 12 + (k % 5) * 10}
                     cy={sp.y + 13 + Math.floor(k / 5) * 14}
                     r="3.8"
-                    fill="#ef4444"
+                    fill="#ef4444" stroke="#fca5a5" strokeWidth="1"
                   />
                 ))}
             </g>

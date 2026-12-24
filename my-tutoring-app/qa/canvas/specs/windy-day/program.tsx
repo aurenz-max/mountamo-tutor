@@ -91,12 +91,12 @@ function Display({ params, lumina }) {
 .wdTumble{animation:wdTumble 1.6s linear infinite}@keyframes wdTumble{from{transform:translate(0,0) rotate(0)}to{transform:translate(360px,-60px) rotate(720deg)}}
 .wdAway{animation:wdAway 2.4s ease-in forwards}@keyframes wdAway{to{transform:translate(400px,-260px) rotate(200deg) scale(.4);opacity:0}}
 .wdBob{animation:wdBob 1.4s ease-in-out infinite alternate}@keyframes wdBob{to{transform:translateY(-6px)}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect width={W} height={H} rx="14" fill="url(#wdSky)" />
         <g style={{ pointerEvents: 'none' }}>
           {/* clouds move faster with more wind */}
           {[0, 1].map(k => <g key={k} className={L ? 'wdCloud' : ''} style={{ '--sp': [0, 40, 16, 7][L] + 's', animationDelay: -k * [0, 20, 8, 3.5][L] + 's' }}>
-            <g transform={`translate(${L ? 0 : 260 + k * 220} ${54 + k * 30})`} fill={L === 3 ? '#94a3b8' : '#fff'} opacity="0.95"><circle cx="0" cy="10" r="20" /><circle cx="26" cy="0" r="26" /><circle cx="54" cy="12" r="18" /><rect x="-4" y="10" width="62" height="20" rx="10" /></g>
+            <g transform={`translate(${L ? 0 : 260 + k * 220} ${54 + k * 30})`} style={L === 3 ? { filter: 'brightness(0.7)' } : undefined}><Art.Cloud x={27} y={10} s={0.9} /></g>
           </g>)}
           <path d="M 120 300 Q 300 240 460 290 T 680 270 V 360 H 120 Z" fill="#153423" opacity="0.6" />
           <path d={`M 0 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
@@ -112,11 +112,8 @@ function Display({ params, lumina }) {
           </g>
           {/* the tree */}
           <g transform="translate(222 342)">
-            <ellipse cx="0" cy="4" rx="70" ry="10" fill="#0f172a" opacity="0.22" filter="url(#wdSoft)" />
             <g className={L ? 'wdSway' : ''} style={{ '--sw': sway, '--sp': [1, 2.2, 1, 0.5][L] + 's' }}>
-              <path d="M -10 0 Q -6 -60 -4 -110 L 6 -110 Q 8 -60 12 0 Z" fill="#92400e" />
-              {[[0, -150, 52], [-40, -120, 38], [40, -120, 38], [0, -110, 40]].map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill="#16a34a" stroke="#14532d" strokeOpacity="0.25" strokeWidth="2" />)}
-              <circle cx="-14" cy="-166" r="18" fill="#fff" opacity="0.12" />
+              <Art.Tree x={0} y={0} s={0.98} sway={false} />
             </g>
           </g>
           {/* the flag */}
@@ -170,9 +167,10 @@ function Display({ params, lumina }) {
         <g>
           <rect x={LX - 34} y="108" width="68" height="310" rx="18" fill="#1e293b" stroke="#475569" strokeWidth="2" style={{ pointerEvents: 'none' }} />
           <rect x={LX - 6} y={LEVEL_Y[3]} width="12" height={LEVEL_Y[0] - LEVEL_Y[3]} rx="6" fill="#334155" style={{ pointerEvents: 'none' }} />
-          {['🍃', '🌬️', '💨', '🌪️'].map((icon, i) => <g key={i} id={'notch-' + i} onClick={() => tapNotch(i)} style={{ cursor: 'pointer' }}>
+          {[0, 1, 2, 3].map(i => <g key={i} id={'notch-' + i} onClick={() => tapNotch(i)} style={{ cursor: 'pointer' }}>
             <circle cx={LX + 64} cy={LEVEL_Y[i]} r="30" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x={LX + 64} y={LEVEL_Y[i] + 11} textAnchor="middle" fontSize="28" style={{ pointerEvents: 'none' }}>{icon}</text>
+            {i === 0 ? <Drawn x={LX + 64} y={LEVEL_Y[0] + 12} textAnchor="middle" fontSize="34" style={{ pointerEvents: 'none' }}>🍃</Drawn>
+              : <g transform={`translate(${LX + 64} ${LEVEL_Y[i]})`} style={{ pointerEvents: 'none' }} fill="none" stroke="#bae6fd" strokeWidth={2 + i * 0.7} strokeLinecap="round">{Array.from({ length: i }, (_, k) => <path key={k} d={`M ${-17 + k * 3} ${(k - (i - 1) / 2) * 13 + 3} h 22 q 9 0 9 -6 q 0 -5 -5 -5 q -4 0 -4 4`} />)}</g>}
           </g>)}
           <g id="lever" onPointerDown={onDown} transform={`translate(${LX} ${drag ? drag.y : LEVEL_Y[level]})`} style={{ cursor: 'grab', touchAction: 'none', transition: drag ? 'none' : 'transform .25s ease' }}>
             <circle r="30" fill="transparent" />
