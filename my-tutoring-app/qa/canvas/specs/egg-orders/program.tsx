@@ -42,12 +42,13 @@ function Display({ params, lumina }) {
 
   const toggle = (list, set, i) => set(list.includes(i) ? list.filter((x) => x !== i) : list.concat(i));
 
-  const egg = (cx, cy, r, key) => <ellipse key={key} cx={cx} cy={cy} rx={r} ry={r * 1.28} fill="#fef3c7" stroke="#d6b97a" strokeWidth="1.5" />;
+  const egg = (cx, cy, r, key) => <g key={key}><ellipse cx={cx} cy={cy} rx={r} ry={r * 1.28} fill="#f3dfb4" stroke="#fff7e0" strokeWidth="1.5" /><ellipse cx={cx} cy={cy} rx={r} ry={r * 1.28} fill={Art.fill.sheen} /></g>;
 
   // A carton of ten at (x, y), 84 by 44: closed with its count on the lid, or open with the ten eggs in view.
   const carton = (x, y) => (
     <g>
-      <rect x={x} y={y} width="84" height="44" rx="8" fill="#a8a29e" stroke="#78716c" strokeWidth="2" />
+      <rect x={x} y={y} width="84" height="44" rx="8" fill="#7c8597" stroke="#cbd5e1" strokeWidth="2" />
+      <path d={`M${x + 5} ${y + 11} H${x + 79}`} stroke="#e2e8f0" strokeWidth="1.5" opacity="0.6" />
       {openCartons
         ? Array.from({ length: 10 }, (_, k) => egg(x + 10 + (k % 5) * 16, y + 12 + Math.floor(k / 5) * 20, 5.5, k))
         : <text x={x + 42} y={y + 23} textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="800" fill="#1c1917">10</text>}
@@ -97,7 +98,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Egg Orders" caption={mode === 'pick' ? 'Tap the slip that goes with this van. Tap it again to put it back.' : 'Tap a carton or an egg to put it in the van. Tap it in the van to take it back.'}>
       <svg viewBox="0 0 680 480" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="480" fill="#0f172a" />
+        <rect width="680" height="480" fill="#0f172a" /><Art.Defs />
 
         {mode === 'pick' ? (
           <g id="slip-place" onClick={() => setPicked(null)} style={{ cursor: picked !== null ? 'pointer' : 'default' }}>
@@ -142,8 +143,8 @@ function Display({ params, lumina }) {
           <rect x="340" y="180" width="316" height="284" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
           <text x="356" y="204" fontSize="15" fill="#cbd5e1">van</text>
           <rect x="354" y="214" width="288" height="206" rx="12" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
-          <circle cx="400" cy="440" r="13" fill="#475569" />
-          <circle cx="596" cy="440" r="13" fill="#475569" />
+          <circle cx="400" cy="440" r="15" fill="#0b1120" stroke="#94a3b8" strokeWidth="3" />
+          <circle cx="596" cy="440" r="15" fill="#0b1120" stroke="#94a3b8" strokeWidth="3" />
           {mode === 'pick' ? (
             <g>
               {Array.from({ length: loaded.cartons }, (_, j) => { const p = vanCartonAt(j); return <g key={j}>{carton(p.x, p.y)}</g>; })}

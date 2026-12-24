@@ -13,7 +13,8 @@
     "East and West moved to the top corners of the sky: Orion low in the West sat on the West label.",
     "Eval heal 11-22: problem 1 draws the last glow of sunset low over the West edge (sunCue), so a child who cannot read East and West sees where the Sun went down and which way the sky turns.",
     "Eval heal 11-22: one pair of edges (up between 5 and 178 degrees) for the goal, the scene words and the fade; the goal used 175 and 185, so a drop at the West edge read as still up on screen yet failed later, a faded set Orion failed set, and a drop under the East ground was called low in the East.",
-    "Eval heal 11-22 (round 3 judge): set needs Orion past the West edge; a drop under the East ground (going back where it rose) is not set."
+    "Eval heal 11-22 (round 3 judge): set needs Orion past the West edge; a drop under the East ground (going back where it rose) is not set.",
+    "2026-12-24, new look: a deep night sky over lit hills with pines, stars that glow, and a Moon with its dark seas. Only the drawing changed."
   ],
   "problems": [
     {
