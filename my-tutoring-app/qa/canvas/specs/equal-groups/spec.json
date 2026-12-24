@@ -13,7 +13,8 @@
     "Apples start unevenly on a row of plates. Tap a plate to pick up one apple (it lifts above the plate with an amber ring); tap a plate or the left-over tray to put it down. Plates are the 44px+ targets, not single apples.",
     "Every problem has a left-over tray with one spot fewer than there are plates, so the layout does not tell which problem cannot share evenly. The goal (every plate the same, nothing in the hand, tray under the plate count) then has one solution: the most equal groups. On an even problem the tray ends empty.",
     "The record's 3 plates of 4 starts at 5, 3, 4 (never already equal). The minimal pair is 12 apples (5, 3, 4) against 13 apples (4, 4, 5) on three plates: one apple more makes equal groups impossible; the child puts the spare apple in the tray and says no.",
-    "Misrules are computed from params and filtered against the answer and each other: the first plate's starting count (any groups count), the number of plates, and the total. The uneven problem uses choices yes/no with the misrule yes (4, 4 and 5 counted as three fours)."
+    "Misrules are computed from params and filtered against the answer and each other: the first plate's starting count (any groups count), the number of plates, and the total. The uneven problem uses choices yes/no with the misrule yes (4, 4 and 5 counted as three fours).",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

@@ -18,7 +18,8 @@
   "Tower colour and side change per problem; the minimal pair (problems 3 and 4) keeps one picture.",
   "The stage is sized per problem to the starting tower plus two blocks of headroom; a tower built taller squeezes its blocks to fit, the same for any overbuild.",
   "A block goes on only when let go on top of the tower, and off only when put in the tray (first eval: 5 of 8 random plays met the goal when any drop in the tower column counted; now 1-2 of 8, minor).",
-  "canvas-eval 11-22: problem 6 starts at 10, not 12 (blind player read a tower of 13 thin blocks as too hard to count at age 5; the judge offered 10 or 11). It still crosses past ten."
+  "canvas-eval 11-22: problem 6 starts at 10, not 12 (blind player read a tower of 13 thin blocks as too hard to count at age 5; the judge offered 10 or 11). It still crosses past ten.",
+  "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
  ],
  "problems": [
   {

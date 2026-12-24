@@ -84,12 +84,13 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Stretch and Shrink" caption="Drag a card down to its row and slide it left or right to set how long its copy is. Drag it back up to take it off.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         <rect x="14" y={TRAY_Y - 8} width={W - 28} height="72" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
 
         {/* the start ribbon */}
-        <text x={X0 - 8} y={START_Y + 6} textAnchor="end" fontSize="28">🧶</text>
+        <Drawn x={X0 - 8} y={START_Y + 6} textAnchor="end" fontSize="31">🧶</Drawn>
         <rect x={X0} y={START_Y - 9} width={xOf(n) - X0} height="18" rx="5" fill="#fbbf24" />
+        <rect x={X0} y={START_Y - 9} width={xOf(n) - X0} height="18" rx="5" fill={Art.fill.shade} pointerEvents="none" />
         <line x1={xOf(n)} y1={START_Y - 16} x2={xOf(n)} y2={LINE_Y} stroke="#fbbf24" strokeWidth="1.5" strokeDasharray="6 5" opacity="0.7" />
 
         {/* lanes and the copies the child made */}
@@ -99,7 +100,7 @@ function Display({ params, lumina }) {
           const held = drag && drag.i === i;
           return (
             <g key={'lane' + i}>
-              <line x1={X0} y1={y} x2={X1} y2={y} stroke="#334155" strokeWidth="1" />
+              <line x1={X0} y1={y} x2={X1} y2={y} stroke="#475569" strokeWidth="1" />
               {held && drag.y >= 104 && (() => {
                 const pv = snapAt(drag.x + (drag.dx || 0));
                 return (

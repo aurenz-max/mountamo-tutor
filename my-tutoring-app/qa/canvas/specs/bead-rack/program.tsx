@@ -58,7 +58,8 @@ function Display({ params, lumina }) {
         onClick={() => tap(r, i)}
         style={{ cursor: 'pointer', transform: 'translate(' + beadX(r, i) + 'px,' + ROW_Y[r] + 'px)', transition: 'transform .25s ease' }}
       >
-        <circle r={R} fill={red ? '#dc2626' : '#f1f5f9'} stroke={red ? '#7f1d1d' : '#94a3b8'} strokeWidth="2" />
+        <circle r={R} fill={red ? '#dc2626' : '#f1f5f9'} stroke={red ? '#fca5a5' : '#ffffff'} strokeWidth="1.5" />
+      <circle r={R} fill={Art.fill.shade} opacity="0.75" />
         <ellipse cx="-7" cy="-8" rx="7" ry="4" fill="#ffffff" opacity={red ? 0.35 : 0.8} />
       </g>
     );
@@ -85,7 +86,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Bead Rack" caption="Tap a bead to slide it, with the beads beside it, along the wire.">
       <svg viewBox="0 0 680 320" style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width="680" height="320" fill="#0f172a" />
+        <rect width="680" height="320" fill="#0f172a" /><Art.Defs />
 
         {flashMs > 0 ? miniRack(30, 16) : showCard ? (
           <g id="number-card">
@@ -97,12 +98,12 @@ function Display({ params, lumina }) {
         <g id="pushes">
           <text x={650} y="34" textAnchor="end" fontSize="14" fill="#94a3b8">pushes</text>
           {Array.from({ length: pushLimit }, (_, k) => (
-            <text key={k} x={650 - (pushLimit - 1 - k) * 40 - 16} y="80" textAnchor="middle" fontSize="32" opacity={k < pushes ? 0.22 : 1}>✋</text>
+            <Drawn key={k} x={650 - (pushLimit - 1 - k) * 40 - 16} y="80" textAnchor="middle" fontSize="32" opacity={k < pushes ? 0.22 : 1}>✋</Drawn>
           ))}
         </g>
 
-        <rect x="40" y="122" width="600" height="190" rx="14" fill="#7c4a24" stroke="#4a2c14" strokeWidth="3" />
-        <rect x="58" y="136" width="564" height="162" rx="8" fill="#1e293b" />
+        <rect x="40" y="122" width="600" height="190" rx="14" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2" />
+        <rect x="58" y="136" width="564" height="162" rx="8" fill="#0f172a" stroke="#451a03" strokeWidth="2" />
         {ROW_Y.map((y) => <line key={y} x1={WIRE_L - 12} x2={WIRE_R + 12} y1={y} y2={y} stroke="#94a3b8" strokeWidth="4" />)}
         {[0, 1].map((r) => Array.from({ length: 10 }, (_, i) => bead(r, i)))}
       </svg>
