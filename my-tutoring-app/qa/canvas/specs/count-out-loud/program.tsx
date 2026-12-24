@@ -39,14 +39,28 @@ function Display({ params, lumina }) {
   const LOG = { x: 40, y: 250, w: 300 };
   const logX = i => LOG.x + 30 + (i % 5) * 58, logY = i => (i < 5 ? 250 : 150);
   const pondSpot = k => ({ x: 430 + (k % 4) * 58, y: 330 + Math.floor(k / 4) * 40 });
+  // A log lying on the grass: round bark lit from above, the cut end with its rings on the right, where no frog sits.
+  const log = (y, h) => <g key={y}><Art.Shadow x={LOG.x + LOG.w / 2} y={y + h - 1} w={LOG.w + 10} h={10} />
+    <rect x={LOG.x} y={y} width={LOG.w} height={h} rx={h / 2} fill="#8a5427" /><rect x={LOG.x} y={y} width={LOG.w} height={h} rx={h / 2} fill={Art.fill.shade} />
+    <path d={`M ${LOG.x + 20} ${y + 5} H ${LOG.x + LOG.w - 26}`} stroke="#e0a765" strokeOpacity="0.8" strokeWidth="4" strokeLinecap="round" />
+    {[[24, 0.36, 60], [104, 0.52, 74], [206, 0.38, 48], [46, 0.72, 96], [170, 0.76, 82]].map(([x, f, w]) => <path key={x} d={`M ${LOG.x + x} ${y + h * f} q ${w / 2} 5 ${w} 0`} fill="none" stroke="#4a2810" strokeOpacity="0.75" strokeWidth="2.5" strokeLinecap="round" />)}
+    <ellipse cx={LOG.x + LOG.w - 10} cy={y + h / 2} rx="13" ry={h / 2 - 1} fill="#dba968" stroke="#5f3714" strokeWidth="3" />{[8, 4].map(r => <ellipse key={r} cx={LOG.x + LOG.w - 10} cy={y + h / 2} rx={r} ry={r * (h / 26)} fill="none" stroke="#9a6430" strokeWidth="1.8" />)}
+  </g>;
   return (
     <Panel title="Frog Pond" caption="Count out loud, or tap a frog.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="#153423" />
-        <ellipse cx="520" cy="360" rx="160" ry="80" fill="#38bdf8" stroke="#6ed2ff" strokeWidth="5" style={{ pointerEvents: 'none' }} />
-        <rect x={LOG.x} y={LOG.y} width={LOG.w} height="44" rx="22" fill="#a16207" stroke="#ffc46e" strokeWidth="4" style={{ pointerEvents: 'none' }} />
-        {n > 5 && <rect x={LOG.x} y={LOG.y - 100} width={LOG.w} height="40" rx="20" fill="#92400e" stroke="#ffa56e" strokeWidth="4" style={{ pointerEvents: 'none' }} />}
+        <Art.Scene w={W} h={H} place="meadow" ground={96} sun={{ x: 600, y: 48 }} clouds={1} decor={false} life={false}>
+        <g style={{ pointerEvents: 'none' }}>
+          {[[470, 128, 0.42], [560, 118, 0.36], [420, 112, 0.3]].map(([x, y, s]) => <Art.Bush key={x} x={x} y={y} s={s} />)}
+          {/* the pond: a wet bank, deep water lit from the upper left, rings and reeds */}
+          <ellipse cx="520" cy="366" rx="168" ry="86" fill="#020617" opacity="0.4" filter={Art.filter.soft} />
+          <ellipse cx="520" cy="360" rx="160" ry="82" fill="#7c5a34" /><ellipse cx="520" cy="360" rx="160" ry="82" fill={Art.fill.shade} />
+          <ellipse cx="520" cy="362" rx="149" ry="73" fill="#075985" /><ellipse cx="520" cy="365" rx="149" ry="70" fill={Art.fill.water} />
+          <path d="M 384 338 Q 440 296 540 293" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="4" strokeLinecap="round" />
+          {[[610, 416, 26], [430, 414, 22], [560, 424, 18]].map(([x, y, r]) => <ellipse key={x} cx={x} cy={y} rx={r} ry={r * 0.24} fill="none" stroke="#e0f2fe" strokeOpacity="0.5" strokeWidth="2.5" />)}
+          {[[655, 312, 0], [664, 322, 7], [646, 303, -6]].map(([x, y, a]) => <g key={x} transform={`translate(${x} ${y}) rotate(${a})`}><path d="M 0 0 V -62" stroke="#3f8f4a" strokeWidth="4" strokeLinecap="round" /><rect x="-5" y="-74" width="10" height="28" rx="5" fill="#8b5426" /><rect x="-5" y="-74" width="10" height="28" rx="5" fill={Art.fill.cylinder} /></g>)}
+          {log(LOG.y, 44)}{n > 5 && log(LOG.y - 100, 40)}
+        </g>
         {Array.from({ length: n }, (_, i) => {
           const k = inPond.indexOf(i), p = k >= 0 ? pondSpot(k) : { x: logX(i), y: logY(i) };
           return <g key={i} id={'frog-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform .45s ease-out' }}>
@@ -54,6 +68,7 @@ function Display({ params, lumina }) {
             <g style={{ pointerEvents: 'none' }}><Buddy kind="frog" x={0} y={0} size={0.34} mood={k >= 0 ? 'happy' : 'calm'} /></g>
           </g>;
         })}
+        </Art.Scene>
       </svg>
     </Panel>
   );

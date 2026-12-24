@@ -16,7 +16,8 @@
     "Tilts stay under 20 degrees: a b turned upside down is a q, so a big turn would change the letter.",
     "Block colours vary inside one letter, so colour never sorts the letters.",
     "Every problem has a distractor, so tapping every block puts a wrong letter in the wagon.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: flat-art round. Only the drawing changed: the kit's room with a window, a rug, drawn toys on a wooden shelf and a lit metal wagon with spoked wheels. The blocks keep their letters, colours, tilts and places."
   ],
   "problems": [
     {

@@ -1,0 +1,273 @@
+{
+ "id": "elevator-parts",
+ "title": "Inside the Elevator",
+ "request": {
+  "topic": "The parts of a elevator and what is inside it",
+  "grade": "preschool (age 4 to 5, ready for kindergarten)",
+  "objective": "Hear and find the parts of a elevator, outside and inside."
+ },
+ "from": "written by scripts/canvas-parts.mjs (no model call), USER 2026-12-24: the three views for children who cannot read yet",
+ "program": "../../programs/tap-the-parts.tsx",
+ "polish": [
+  "Preschool bar: one picture, one hand action (tap), nothing to read, one step per problem.",
+  "The names come from the drawing's own list, so the tutor never makes one up. A tap on a small part has room round it.",
+  "A wrong part says its own name and what it does, so a miss teaches a part and the child tries again."
+ ],
+ "problems": [
+  {
+   "params": {
+    "thing": "elevator",
+    "view": "parts",
+    "want": 3
+   },
+   "ask": "Look at this elevator! Tap three parts to hear their names.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-floor-sign"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-doors"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-buttons"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-floor-sign"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-floor-sign"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-floor-sign"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "elevator",
+    "view": "parts",
+    "find": "Doors"
+   },
+   "ask": "Where are the doors? Tap them!",
+   "goal": "This part is lit: doors.",
+   "demand": {
+    "support": "partial",
+    "case": "familiar"
+   },
+   "proof": [
+    {
+     "do": "click",
+     "target": "#part-doors"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#part-floor-sign"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "elevator",
+    "view": "inside",
+    "want": 3
+   },
+   "ask": "Now we can see inside! Tap three things in there.",
+   "goal": "3 different parts are lit, one after another.",
+   "demand": {
+    "support": "shown",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-wheel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-motor"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-rope"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-wheel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-wheel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#part-wheel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ]
+  },
+  {
+   "params": {
+    "thing": "elevator",
+    "view": "inside",
+    "find": "Rope"
+   },
+   "ask": "Where is the rope? Tap it!",
+   "goal": "This part is lit: rope.",
+   "demand": {
+    "support": "none",
+    "case": "varied"
+   },
+   "proof": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-rope"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "miss": [
+    {
+     "do": "wait",
+     "ms": 2000
+    },
+    {
+     "do": "click",
+     "target": "#part-wheel"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ],
+ "serves": {
+  "grades": [
+   "PK"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "a thing is made of parts that each do a job",
+  "summary": "Tap the parts of a real elevator, outside and then inside, to hear each name and what it does, then find the doors and the rope. For a child who does not read yet."
+ }
+}

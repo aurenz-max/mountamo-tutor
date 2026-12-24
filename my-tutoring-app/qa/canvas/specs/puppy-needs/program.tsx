@@ -63,9 +63,8 @@ function Display({ params, lumina }) {
     });
   }, [hungry, committedThirsty, cold, inKennel, kibble, Math.round(water * 20)]);
 
-  // The world's colours by weather.
-  const SKY = { mild: ['#081228', '#123a6e'], hot: ['#5a1f14', '#a8521c'], snow: ['#1b2436', '#3b4a63'] }[weather];
-  const GROUND = { mild: '#1f7a45', hot: '#5f6a1e', snow: '#cbd8ec' }[weather];
+  const pic = (name, x, y, size, more) => <Drawn thing={name} x={x} y={y} fontSize={size} textAnchor="middle" dominantBaseline="middle" {...more}>{''}</Drawn>;
+  const wood = (x, y, w, h, c) => <g key={x + ',' + y}><rect x={x} y={y} width={w} height={h} fill={c} /><rect x={x} y={y} width={w} height={h} fill={Art.fill.cylinder} opacity="0.75" /></g>;
 
   const puppy = () => {
     const home = inKennel ? { x: 586, y: 418 } : { x: 436, y: 420 };
@@ -99,38 +98,37 @@ function Display({ params, lumina }) {
     const p = dnd.pos('sack', { x: 215, y: 388 }), held = dnd.held === 'sack';
     return <g {...dnd.item('sack')} transform={`translate(${p.x} ${p.y}) rotate(${held ? -24 : 0}) scale(${held ? 1.08 : 1})`} aria-label="bag of puppy food">
       <rect x="-44" y="-60" width="88" height="96" fill="transparent" />
-      <ellipse cx="0" cy="34" rx="36" ry="7" fill="#000" opacity="0.22" />
-      <path d="M -32 30 L -36 -36 Q -30 -54 -20 -46 Q 0 -60 20 -46 Q 30 -54 36 -36 L 32 30 Q 0 40 -32 30 Z" fill="url(#pnSack)" stroke="#78350f" strokeWidth="3" />
-      <path d="M -22 -44 q 22 10 44 0" stroke="#78350f" strokeWidth="3" fill="none" />
-      <circle cx="0" cy="-4" r="17" fill="#fef3c7" stroke="#ffe26e" strokeWidth="2.5" />
-      <path d="M -9 -4 h 18 M -9 -4 a 4 4 0 1 1 0 -0.1 M -9 -4 a 4 4 0 1 0 0 0.1 M 9 -4 a 4 4 0 1 1 0 -0.1 M 9 -4 a 4 4 0 1 0 0 0.1" stroke="#b45309" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="4" cy="34" rx="40" ry="8" fill="#020617" opacity="0.55" filter={Art.filter.soft} />
+      <path d="M -32 30 L -36 -36 Q -30 -54 -20 -46 Q 0 -60 20 -46 Q 30 -54 36 -36 L 32 30 Q 0 40 -32 30 Z" fill="#c98a2c" /><path d="M -32 30 L -36 -36 Q -30 -54 -20 -46 Q 0 -60 20 -46 Q 30 -54 36 -36 L 32 30 Q 0 40 -32 30 Z" fill={Art.fill.cylinder} stroke="#ffd990" strokeWidth="1.8" /><path d="M -26 22 Q -22 4 -28 -16 M 27 24 Q 22 8 28 -8 M -14 30 q 4 -8 2 -14" stroke="#7a4a10" strokeOpacity="0.6" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M -30 -36 Q 0 -24 31 -36" stroke="#7a4a10" strokeWidth="3" fill="none" strokeDasharray="6 4" />
+      <circle cx="0" cy="0" r="22" fill="#8a3414" /><circle cx="0" cy="0" r="22" fill={Art.fill.shade} stroke="#ffd990" strokeWidth="2" />{pic('bone', 0, -2, 28)}
     </g>;
   };
 
   const bowl = (x, kind) => {
     const fill = kind === 'food' ? (kibble && !fed ? 1 : 0) : Math.min(1, liveWater);
     return <g transform={`translate(${x} 414)`} style={{ pointerEvents: 'none' }}>
-      <ellipse cx="0" cy="14" rx="48" ry="8" fill="#000" opacity="0.22" />
+      <ellipse cx="4" cy="15" rx="50" ry="9" fill="#020617" opacity="0.55" filter={Art.filter.soft} />
       {kind === 'water' && liveWater > 1 && <ellipse cx="30" cy="16" rx="40" ry="8" fill="#38bdf8" opacity="0.8" />}
-      <path d="M -44 -14 Q -40 14 -28 14 H 28 Q 40 14 44 -14 Z" fill={kind === 'food' ? '#ef4444' : '#3b82f6'} stroke="#0f172a" strokeOpacity="0.4" strokeWidth="2.5" />
-      <path d="M -44 -14 Q -40 14 -28 14 H 28 Q 40 14 44 -14 Z" fill="url(#pnShade)" />
-      <ellipse cx="0" cy="-14" rx="44" ry="10" fill={kind === 'food' ? '#7f1d1d' : '#1e3a8a'} />
+      <path d="M -44 -14 Q -40 14 -28 14 H 28 Q 40 14 44 -14 Z" fill={kind === 'food' ? '#ef4444' : '#3b82f6'} />
+      <path d="M -44 -14 Q -40 14 -28 14 H 28 Q 40 14 44 -14 Z" fill={Art.fill.cylinder} /><path d="M -34 -2 Q -31 8 -26 9" stroke="#fff" strokeOpacity="0.7" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+      <ellipse cx="0" cy="-14" rx="44" ry="10" fill={kind === 'food' ? '#7f1d1d' : '#1e3a8a'} stroke={kind === 'food' ? '#ffa3a3' : '#a3c6ff'} strokeWidth="2.5" /><path d="M -38 -14 Q 0 -25 38 -14" stroke="#020617" strokeOpacity="0.4" strokeWidth="4" fill="none" />
       {fill > 0.02 && (kind === 'food'
-        ? <g>{Array.from({ length: 14 }, (_, k) => <circle key={k} cx={-32 + (k % 7) * 10.5} cy={-16 - Math.floor(k / 7) * 5 + (k % 2) * 2} r="5" fill={k % 3 ? '#a16207' : '#854d0e'} />)}</g>
-        : <ellipse cx="0" cy={-14 + 6 * (1 - fill)} rx={40 * (0.6 + 0.4 * fill)} ry={8 * (0.6 + 0.4 * fill)} fill="#38bdf8" opacity="0.9" />)}
-      {kind === 'food' && fed && <g>{[-18, 4, 20].map(cx => <circle key={cx} cx={cx} cy="-15" r="3.5" fill="#a16207" />)}</g>}
+        ? <g>{Array.from({ length: 14 }, (_, k) => <circle key={k} cx={-32 + (k % 7) * 10.5} cy={-16 - Math.floor(k / 7) * 5 + (k % 2) * 2} r="5" fill={k % 3 ? '#a86a2a' : '#8a4f1c'} stroke="#e0ab6c" strokeWidth="0.8" />)}</g>
+        : <ellipse cx="0" cy={-14 + 6 * (1 - fill)} rx={40 * (0.6 + 0.4 * fill)} ry={8 * (0.6 + 0.4 * fill)} fill={Art.fill.water} stroke="#c9ecff" strokeWidth="1.2" />)}
+      {kind === 'food' && fed && <g>{[-18, 4, 20].map(cx => <circle key={cx} cx={cx} cy="-15" r="3.5" fill="#a86a2a" stroke="#e0ab6c" strokeWidth="0.8" />)}</g>}
     </g>;
   };
 
   const tap = () => <g {...hold.bind('tap')} aria-label="water tap">
     <rect x="44" y="222" width="110" height="88" fill="transparent" />
     <g style={{ pointerEvents: 'none' }}>
-      <rect x="52" y="246" width="34" height="22" rx="6" fill="url(#pnMetal)" stroke="#334155" strokeWidth="2" />
+      <rect x="52" y="246" width="34" height="22" rx="6" fill={Art.fill.metal} stroke="#eef4fb" strokeWidth="1.2" /><ellipse cx="54" cy="257" rx="7" ry="18" fill={Art.fill.metal} stroke="#eef4fb" strokeWidth="1.2" />
       <path d="M 82 252 H 112 Q 124 252 124 266 V 280" fill="none" stroke="#64748b" strokeWidth="16" strokeLinecap="round" />
-      <path d="M 82 252 H 112 Q 124 252 124 266 V 280" fill="none" stroke="#cbd5e1" strokeWidth="8" strokeLinecap="round" />
+      <path d="M 82 252 H 112 Q 124 252 124 266 V 280" fill="none" stroke="#aebdd0" strokeWidth="11" strokeLinecap="round" /><path d="M 84 248 H 112 Q 126 249 127 264 V 276" fill="none" stroke="#fff" strokeOpacity="0.85" strokeWidth="3" strokeLinecap="round" /><rect x="114" y="278" width="20" height="8" rx="3" fill={Art.fill.metal} />
       <g style={{ transform: `rotate(${pouring ? 90 : 0}deg)`, transformOrigin: '100px 240px', transition: 'transform .25s' }}>
-        <rect x="96" y="226" width="8" height="18" fill="#475569" />
-        <ellipse cx="100" cy="226" rx="22" ry="7" fill="#ef4444" stroke="#ff6e6e" strokeWidth="2" />
+        <rect x="96" y="226" width="8" height="20" fill={Art.fill.metal} />
+        <ellipse cx="100" cy="226" rx="22" ry="7" fill="#d92f2f" /><ellipse cx="100" cy="226" rx="22" ry="7" fill={Art.fill.shade} stroke="#ff9c9c" strokeWidth="1.5" />
       </g>
       {pouring && <g>{Array.from({ length: 7 }, (_, k) => <circle key={k} className="pnDrop" cx={124 + ((k % 3) - 1) * 3} cy="288" r="4" fill="#7dd3fc" style={{ animationDelay: `${(k * 0.08).toFixed(2)}s` }} />)}</g>}
     </g>
@@ -141,12 +139,8 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="pnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={SKY[0]} /><stop offset="1" stopColor={SKY[1]} /></linearGradient>
-          <linearGradient id="pnShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.25" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <linearGradient id="pnMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#64748b" /></linearGradient>
-          <linearGradient id="pnSack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#d97706" /><stop offset="0.4" stopColor="#fbbf24" /><stop offset="1" stopColor="#b45309" /></linearGradient>
-          <linearGradient id="pnWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3e2512" /><stop offset="1" stopColor="#2c180d" /></linearGradient>
-          <filter id="pnSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter>
+          <linearGradient id="pnHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7a2413" stopOpacity="0.92" /><stop offset="1" stopColor="#e07a24" stopOpacity="0.62" /></linearGradient>
+          <clipPath id="pnView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <style>{`.pnShiver{animation:pnShiver .12s linear infinite alternate}@keyframes pnShiver{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
 .pnPant{transform-box:fill-box;transform-origin:50% 0;animation:pnPant .3s ease-in-out infinite alternate}@keyframes pnPant{to{transform:scaleY(1.35)}}
@@ -155,41 +149,31 @@ function Display({ params, lumina }) {
 .pnWag{transform-box:fill-box;transform-origin:0 100%;animation:pnWag .25s ease-in-out infinite alternate}@keyframes pnWag{to{transform:rotate(26deg)}}
 .pnDrop{animation:pnDrop .5s linear infinite}@keyframes pnDrop{from{transform:translateY(0);opacity:1}to{transform:translateY(112px);opacity:.5}}
 .pnSnow{animation:pnSnow 6s linear infinite}@keyframes pnSnow{from{transform:translateY(-40px)}to{transform:translateY(480px)}}
-.pnHeat{animation:pnHeat 2s ease-in-out infinite alternate}@keyframes pnHeat{to{transform:translateY(-8px);opacity:.25}}
-.pnRays{transform-origin:590px 70px;animation:pnSpin 30s linear infinite}@keyframes pnSpin{to{transform:rotate(360deg)}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="url(#pnSky)" />
-        <g style={{ pointerEvents: 'none' }}>
-          {weather !== 'snow' && <g>
-            <circle cx="590" cy="70" r={weather === 'hot' ? 110 : 80} fill={weather === 'hot' ? '#fde047' : '#fde047'} opacity={weather === 'hot' ? 0.55 : 0.22} filter="url(#pnSoft)" />
-            <g className="pnRays">{Array.from({ length: 12 }, (_, k) => <path key={k} d="M 590 18 L 583 0 L 597 0 Z" fill={weather === 'hot' ? '#f97316' : '#facc15'} transform={`rotate(${k * 30} 590 70)`} />)}</g>
-            <circle cx="590" cy="70" r={weather === 'hot' ? 44 : 34} fill={weather === 'hot' ? '#fb923c' : '#fde047'} stroke="#f59e0b" strokeWidth="3" />
-          </g>}
-          {weather === 'snow' && <g fill="#cbd5e1"><circle cx="420" cy="60" r="34" /><circle cx="466" cy="48" r="42" /><circle cx="516" cy="62" r="32" /><circle cx="170" cy="40" r="26" /><circle cx="204" cy="30" r="32" /><circle cx="240" cy="42" r="24" /></g>}
-          {weather === 'mild' && <g fill="#fff" opacity="0.95"><circle cx="300" cy="70" r="20" /><circle cx="326" cy="58" r="26" /><circle cx="354" cy="72" r="18" /></g>}
-          {/* fence */}
-          {Array.from({ length: 16 }, (_, k) => <g key={k}><rect x={170 + k * 32} y="250" width="18" height="96" rx="3" fill={weather === 'snow' ? '#e2e8f0' : '#fef3c7'} /><path d={`M ${170 + k * 32} 252 l 9 -10 l 9 10`} fill={weather === 'snow' ? '#e2e8f0' : '#fef3c7'} /></g>)}
-          <rect x="164" y="270" width="520" height="9" fill="#d6d3d1" /><rect x="164" y="314" width="520" height="9" fill="#d6d3d1" />
-          {weather === 'snow' && Array.from({ length: 16 }, (_, k) => <ellipse key={k} cx={179 + k * 32} cy="243" rx="12" ry="5" fill="#fff" />)}
+.pnHeat{animation:pnHeat 2s ease-in-out infinite alternate}@keyframes pnHeat{to{transform:translateY(-8px);opacity:.25}}`}</style>
+        <Art.Scene w={W} h={H} place={weather === 'snow' ? 'snow' : 'meadow'} ground={344} sun={weather === 'mild' ? { x: 590, y: 70 } : false} clouds={weather === 'mild' ? 1 : 0} decor={false} life={false}>
+        <g style={{ pointerEvents: 'none' }} clipPath="url(#pnView)">
+          {weather === 'hot' && <g><rect width={W} height="346" fill="url(#pnHot)" /><Art.Glow x={590} y={70} r={190} color="#ffb347" /><Art.Sun x={590} y={70} r={48} /><path d={`M 0 344 H ${W} V ${H} H 0 Z`} fill="#8a6a1c" opacity="0.55" /></g>}
+          {weather === 'snow' && <g style={{ filter: 'brightness(0.82)' }}><Art.Cloud x={466} y={46} s={1.15} drift={false} /><Art.Cloud x={250} y={40} s={0.85} drift={false} /><Art.Cloud x={610} y={64} s={0.8} drift={false} /></g>}
+          {/* fence */}<Art.Fence x={164} y={350} w={520} h={104} />
+          {weather === 'snow' && Array.from({ length: 12 }, (_, k) => <ellipse key={k} cx={184 + k * 44} cy={350 - 66} rx="21" ry="4" fill="#fff" opacity="0.9" />)}
           {/* the house wall with the tap */}
-          <rect x="0" y="120" width="168" height="250" fill="#7a2f3c" />
-          {Array.from({ length: 10 }, (_, k) => <path key={k} d={`M 0 ${134 + k * 24} H 168`} stroke="#f87171" strokeWidth="2" />)}
-          <rect x="18" y="140" width="92" height="70" rx="6" fill="#bae6fd" stroke="#f8fafc" strokeWidth="6" />
-          <path d="M 64 140 V 210 M 18 175 H 110" stroke="#f8fafc" strokeWidth="5" />
-          <path d="M -6 126 L 84 80 L 176 126 Z" fill="#991b1b" />
-          {/* the ground */}
-          <path d={`M 0 346 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={GROUND} />
-          {weather !== 'snow' && Array.from({ length: 34 }, (_, k) => <path key={k} d={`M ${8 + k * 20} ${452 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill={weather === 'hot' ? '#65a30d' : '#15803d'} />)}
-          {weather === 'snow' && <g fill="#fff"><ellipse cx="120" cy="350" rx="140" ry="14" /><ellipse cx="460" cy="352" rx="200" ry="12" /></g>}
+          <rect x="0" y="122" width="168" height="240" fill="#8a3040" />{Array.from({ length: 11 }, (_, k) => <g key={k}><path d={`M 0 ${142 + k * 21} H 168`} stroke="#3f0f19" strokeWidth="3" /><path d={`M 0 ${145 + k * 21} H 168`} stroke="#e08a97" strokeOpacity="0.45" strokeWidth="1.5" /></g>)}
+          <rect x="0" y="122" width="168" height="240" fill={Art.fill.cylinder} opacity="0.45" /><rect x="0" y="126" width="168" height="16" fill="#020617" opacity="0.35" />{wood(158, 126, 12, 236, '#d9c7ae')}
+          {pic('window', 64, 172, 74)}
+          <path d="M -6 128 L 84 80 L 178 128 Z" fill="#7a1f1f" />{[92, 104, 116].map(y => <path key={y} d={`M ${84 - (y - 80) * 1.85} ${y} H ${84 + (y - 80) * 1.9}`} stroke="#3a0d0d" strokeWidth="2.5" strokeDasharray="17 3" />)}<path d="M -6 128 L 84 80 L 178 128 Z" fill={Art.fill.shade} stroke="#d98a8a" strokeWidth="1.8" strokeLinejoin="round" />
+          {weather === 'snow' && <path d="M -6 126 L 84 76 L 178 126 Q 168 130 158 122 L 84 90 L 6 126 Z" fill="#f1f6ff" />}
+          <ellipse cx="92" cy="362" rx="100" ry="10" fill="#020617" opacity="0.4" filter={Art.filter.soft} />
+          {weather === 'snow' && <g><ellipse cx="80" cy="362" rx="110" ry="11" fill="#e6eefb" /><ellipse cx="80" cy="362" rx="110" ry="11" fill={Art.fill.shade} opacity="0.6" /><ellipse cx="440" cy="354" rx="210" ry="8" fill="#e6eefb" opacity="0.8" /></g>}
           {weather === 'hot' && <g className="pnHeat" stroke="#fff7ed" strokeWidth="3" fill="none" opacity="0.6">{[220, 340, 470].map(x => <path key={x} d={`M ${x} 330 q 8 -10 0 -20 q -8 -10 0 -20`} />)}</g>}
           {/* the kennel */}
-          <ellipse cx="586" cy="428" rx="92" ry="10" fill="#000" opacity="0.2" />
-          <rect x="510" y="282" width="152" height="146" fill="url(#pnWood)" />
-          {Array.from({ length: 6 }, (_, k) => <path key={k} d={`M ${510 + k * 25} 282 V 428`} stroke="#451a03" strokeOpacity="0.35" strokeWidth="2" />)}
-          <path d="M 496 290 L 586 220 L 676 290 Z" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="3" />
-          {weather === 'snow' && <path d="M 500 286 L 586 220 L 672 286 L 660 288 L 586 232 L 512 288 Z" fill="#fff" />}
-          <path d="M 548 428 V 352 Q 586 312 624 352 V 428 Z" fill="#1c1917" />
-          <g transform="translate(586 304)"><rect x="-26" y="-10" width="52" height="20" rx="5" fill="#fef3c7" /><path d="M -12 0 h 24 M -12 0 a 4 4 0 1 1 0 -0.1 M -12 0 a 4 4 0 1 0 0 0.1 M 12 0 a 4 4 0 1 1 0 -0.1 M 12 0 a 4 4 0 1 0 0 0.1" stroke="#b45309" strokeWidth="5" strokeLinecap="round" /></g>
+          <ellipse cx="594" cy="430" rx="96" ry="12" fill="#020617" opacity="0.6" filter={Art.filter.soft} />
+          {Array.from({ length: 6 }, (_, k) => wood(510 + k * 25.33, 282, 25.4, 146, k % 2 ? '#7a4b25' : '#855329'))}{[[520, 300], [650, 330], [534, 392], [646, 404]].map(([x, y]) => <circle key={y} cx={x} cy={y} r="2" fill="#2a1609" />)}
+          <path d="M 510 282 H 662 V 306 L 586 262 L 510 306 Z" fill="#020617" opacity="0.4" />
+          <path d="M 542 428 V 350 Q 586 304 630 350 V 428 Z" fill="#b0743a" /><path d="M 542 428 V 350 Q 586 304 630 350 V 428 Z" fill={Art.fill.shade} />
+          <path d="M 548 428 V 352 Q 586 312 624 352 V 428 Z" fill="#1c130d" /><path d="M 548 428 V 352 Q 556 342 566 336 V 416 Z" fill="#4a2d17" /><path d="M 548 428 L 566 416 H 624 V 428 Z" fill="#5a3a20" />
+          <path d="M 496 292 L 586 220 L 676 292 Z" fill="#1c4bb8" />{[242, 260, 278].map(y => <path key={y} d={`M ${586 - (y - 220) * 1.24} ${y} H ${586 + (y - 220) * 1.24}`} stroke="#0d2766" strokeWidth="3" strokeDasharray="19 3" />)}<path d="M 496 292 L 586 220 L 676 292 Z" fill={Art.fill.shade} stroke="#8fb0ff" strokeWidth="2" strokeLinejoin="round" />
+          {weather === 'snow' && <path d="M 494 292 L 586 214 L 678 292 Q 668 298 656 288 Q 640 280 628 268 L 586 236 L 544 268 Q 530 282 516 288 Q 504 298 494 292 Z" fill="#f1f6ff" />}
+          <rect x="556" y="294" width="60" height="24" rx="6" fill="#6b3413" /><rect x="556" y="294" width="60" height="24" rx="6" fill={Art.fill.shade} stroke="#fff0cf" strokeWidth="1.5" />{pic('bone', 586, 305, 33)}
         </g>
         <rect {...dnd.zone('kennel')} x="510" y="282" width="152" height="146" fill="transparent" />
         <rect {...dnd.zone('bowl')} x={ZONES.bowl.x} y={ZONES.bowl.y} width={ZONES.bowl.w} height={ZONES.bowl.h} fill="transparent" />
@@ -203,6 +187,7 @@ function Display({ params, lumina }) {
         {/* the kennel's dark doorway lies over a puppy inside it */}
         {inKennel && <path d="M 548 428 V 352 Q 586 312 624 352 V 428 Z" fill="#1c1917" opacity="0.25" style={{ pointerEvents: 'none' }} />}
         {flakes.map((f, k) => <circle key={k} className="pnSnow" cx={f.x} cy="0" r={f.r} fill="#fff" opacity="0.9" style={{ animationDelay: `-${f.d}s`, pointerEvents: 'none' }} />)}
+        </Art.Scene>
       </svg>
     </Panel>
   );

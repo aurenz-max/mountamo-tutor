@@ -116,7 +116,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
       else if (msg.kind === 'event' && (msg.data as { type?: unknown } | null)?.type === 'wrong-try') h.onWrongTry?.(String((msg.data as { payload?: unknown }).payload ?? '').slice(0, 120));
       else if (msg.kind === 'say' && typeof msg.data === 'string') { const w = canvasWord(msg.data); if (w) h.onSay?.(w); }
-      else if (msg.kind === 'say' && (msg.data as { part?: unknown } | null)?.part) { const { part, of } = msg.data as { part: unknown; of?: unknown }, line = partLine(String(of), String(part)); if (line) h.onSayPart?.(line); }
+      else if (msg.kind === 'say' && (msg.data as { part?: unknown } | null)?.part) { const { part, of, view } = msg.data as { part: unknown; of?: unknown; view?: unknown }, line = partLine(String(of), String(part), String(view)); if (line) h.onSayPart?.(line); }
       else if (msg.kind === 'say') { const letter = heardLetter(msg.data); if (letter) h.onSayLetter?.(letter); }
       else if (msg.kind === 'drawn' && typeof msg.data === 'string' && DRAWN_NAME.test(msg.data)) {
         const name = msg.data;
