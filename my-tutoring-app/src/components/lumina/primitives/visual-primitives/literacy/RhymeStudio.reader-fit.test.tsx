@@ -32,6 +32,7 @@ import { screen, fireEvent, cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import type { RhymeStudioData } from './RhymeStudio';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 const render = (data: RhymeStudioData) =>
   mountWorkspace({ primitiveId: 'rhyme-studio', evalMode: data.challenges[0].mode, data: data as unknown as Record<string, unknown> }).view;
@@ -225,6 +226,6 @@ describe('RhymeStudio · pre-reader band', () => {
     render(recognition('1'));
     expect(screen.getAllByText(/Grade 1/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Do They Rhyme\?/)).toBeTruthy();
-    expect(screen.queryByText('🐱')).toBeNull();   // emoji is a PRE-only affordance
+    expect(shownText(document.body)).not.toContain('🐱');   // emoji is a PRE-only affordance
   });
 });

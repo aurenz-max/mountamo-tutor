@@ -4,7 +4,8 @@ import { drawPicture } from '../service/lessonApi';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { SoundManager } from '../utils/SoundManager';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
-import { LuminaPanel, LuminaBadge, LuminaCallout, LuminaReadAloud } from '../ui';
+import { LuminaPanel, LuminaBadge, LuminaCallout, LuminaReadAloud, LuminaDrawn } from '../ui';
+import { drawnSet } from '../things/things';
 
 interface ConceptCardProps {
   data: ConceptCardData;
@@ -187,7 +188,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
             {preReader ? (
               /* Pre-reader FACE: a big emoji + the title (voiced by the tutor). */
               <div className="relative z-10 flex-grow my-6 flex flex-col items-center justify-center gap-6 text-center">
-                <span className="text-[7rem] leading-none" aria-hidden>{cardEmoji}</span>
+                <span className="text-[7rem] leading-none" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={1.2} /></span>
                 <h3 className="text-3xl font-bold text-white">{data.title}</h3>
                 <span className="text-3xl animate-bounce" aria-hidden title="Tap the card">👆</span>
               </div>
@@ -248,7 +249,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
               <div className="flex-grow flex flex-col gap-5 overflow-y-auto custom-scrollbar pr-2">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="text-4xl" aria-hidden>{cardEmoji}</span>
+                    <span className="text-4xl" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={1.2} /></span>
                     <h3 className="text-2xl font-bold text-white">{data.title}</h3>
                   </div>
                   <LuminaReadAloud

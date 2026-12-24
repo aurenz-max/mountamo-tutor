@@ -54,7 +54,9 @@ import {
   LuminaChallengeCounter,
   LuminaReadAloud,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -606,7 +608,7 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
             {/* The help lever `model_change`: a change from everyday life beside the item, never the item. */}
             {changeModel && !showReveal && (
               <LuminaPanel accent="emerald" className="py-3 space-y-1 text-sm" data-lever="model-change">
-                <p className="text-xs text-slate-400">{changeModel.icon} A change from everyday life (not this one)</p>
+                <p className="text-xs text-slate-400"><LuminaDrawn set={drawnSet([changeModel.icon])} emoji={changeModel.icon} grow={1.8} /> A change from everyday life (not this one)</p>
                 <p className="text-slate-200">{changeModel.change} <span className="text-slate-400">({MODEL_TAGS.change})</span></p>
                 <p className="text-slate-200">{changeModel.cause} <span className="text-emerald-300">({MODEL_TAGS.cause})</span></p>
                 <p className="text-slate-200">{changeModel.notWhy} <span className="text-slate-400">({MODEL_TAGS.notWhy})</span></p>

@@ -15,6 +15,7 @@
  *     like a bridge). Neither lives here.
  */
 import { useEffect, useRef, useState } from 'react';
+import { asData } from '../../things/things';
 
 /** The svg as a PNG (base64, no data: prefix), sized from its viewBox. Emoji text is drawn by the browser's own font. */
 export async function svgPicture(svg: SVGSVGElement, scale = 1): Promise<string> {
@@ -22,16 +23,10 @@ export async function svgPicture(svg: SVGSVGElement, scale = 1): Promise<string>
   const w = Math.round((vb?.width || svg.clientWidth || 480) * scale), h = Math.round((vb?.height || svg.clientHeight || 320) * scale);
   const clone = svg.cloneNode(true) as SVGSVGElement;
   clone.querySelectorAll('[data-aid]').forEach(n => n.remove());
-  // An svg shown as a picture loads no files, so each drawing in it travels as data.
-  await Promise.all(Array.from(clone.querySelectorAll('image[href^="/"]')).map(async n => {
-    try {
-      const blob = await (await fetch(n.getAttribute('href')!)).blob();
-      n.setAttribute('href', await new Promise<string>((done, fail) => {
-        const reader = new FileReader();
-        reader.onload = () => done(String(reader.result)); reader.onerror = () => fail(reader.error);
-        reader.readAsDataURL(blob);
-      }));
-    } catch { /* the rest of the build still shows */ }
+  // An svg opened as an image loads nothing from outside itself, so each drawing in it travels as data.
+  await Promise.all(Array.from(clone.querySelectorAll('image'), async n => {
+    const data = await asData(n.getAttribute('href') ?? '');
+    if (data) n.setAttribute('href', data);
   }));
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.setAttribute('width', String(w));

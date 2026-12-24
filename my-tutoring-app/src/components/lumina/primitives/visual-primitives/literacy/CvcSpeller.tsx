@@ -33,7 +33,9 @@ import {
   motion,
   type DropZoneState,
   LuminaPicture,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -464,7 +466,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
   const renderMiddleModel = () => middleModel && (
     <div data-lever="middle-model" aria-label="Middle sound model"
       className="flex items-center justify-center gap-3 rounded-2xl border border-cyan-300/20 bg-cyan-950/10 p-3">
-      <span className="text-4xl" role="img" aria-label={middleModel.word}>{middleModel.emoji}</span>
+      <span className="text-4xl" role="img" aria-label={middleModel.word}><LuminaDrawn set={drawnSet([middleModel.emoji])} emoji={middleModel.emoji} grow={1.25} /></span>
       <div className="flex gap-1.5">
         {middleModel.sounds.map((sound, i) => (
           <span key={i} data-box={i} data-lit={i === 1 ? 'true' : undefined}
@@ -580,7 +582,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
         <div data-lever="vowel-strip" className="flex items-end justify-center gap-3">
           {strip.map(v => (
             <div key={v.letter} className="flex flex-col items-center rounded-lg border border-red-500/20 bg-red-500/10 px-2 py-1">
-              <span className="text-2xl" role="img" aria-label={v.word}>{v.emoji}</span>
+              <span className="text-2xl" role="img" aria-label={v.word}><LuminaDrawn set={drawnSet(strip.map(s => s.emoji))} emoji={v.emoji} grow={1.5} /></span>
               <span className="text-lg font-bold text-red-300">{v.letter}</span>
             </div>
           ))}
@@ -648,7 +650,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
                 <div className="text-center text-[10px] text-slate-500 mb-2">like {vowelKeyword(vowel)}</div>
                 <div className="flex flex-col items-center gap-1">
                   {sorted.filter((s) => s.vowel === vowel).map((s) => (
-                    <span key={s.id} className="text-2xl" role="img" aria-label={s.word}>{s.emoji || '•'}</span>
+                    <span key={s.id} className="text-2xl" role="img" aria-label={s.word}><LuminaDrawn set={drawnSet(sorted.map(x => x.emoji || '•'))} emoji={s.emoji || '•'} grow={1.5} /></span>
                   ))}
                 </div>
               </div>

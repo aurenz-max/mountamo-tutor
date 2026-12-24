@@ -13,6 +13,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -227,7 +228,7 @@ it('defend: card pictures in one commit, then easier_claim opens a two-card clai
   expect(h.view.container.querySelectorAll('[data-lever="card-pictures"]')).toHaveLength(0);
   const pics = h.dispatch('pull_lever', { lever: 'card_pictures' });
   expect(pics.status).toBe('committed');
-  expect(Array.from(h.view.container.querySelectorAll('[data-lever="card-pictures"]')).map(p => p.textContent)).toEqual(['🐇 🦊', '🦊']);
+  expect(Array.from(h.view.container.querySelectorAll('[data-lever="card-pictures"]')).map(shownText)).toEqual(['🐇🦊', '🦊']);
   expect(String((pics.state.task!.demand as Record<string, unknown>).onScreen)).toMatch(/No card is marked/);
   const receipt = h.dispatch('pull_lever', { lever: 'easier_claim' });
   expect(receipt.status).toBe('committed');

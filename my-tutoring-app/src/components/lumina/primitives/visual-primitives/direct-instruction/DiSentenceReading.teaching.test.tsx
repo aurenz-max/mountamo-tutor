@@ -43,6 +43,7 @@ import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContrac
 import { OFFER_GUIDANCE_MAX } from '../../../components/live-activity/adapters/adapterContract';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { SENTENCE_LEVERS } from './diSentenceReadingLevers';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 const diSentenceReadingLive = LIVE_ADAPTERS['di-sentence-reading'];
 
 beforeEach(() => { vi.useFakeTimers(); vi.clearAllMocks(); seam.conversation = []; seam.voiceActive = false;
@@ -180,13 +181,13 @@ it('carries the strict near-neighbour success condition, and self-correction tol
 it('keeps the reward picture off the screen and out of the tutor’s scene until a read is committed', () => {
   const h = mount('read_sentence');
   expect(h.view.container.querySelector('[data-sentence-read]')).toBeNull();
-  expect(h.view.container.textContent).not.toContain('🐶');
+  expect(shownText(h.view.container)).not.toContain('🐶');
   expect(JSON.stringify(runtimePacket(h.state()))).not.toContain('🐶');
   h.say('I see a big dog.');
   expect(h.view.container.querySelector('[data-sentence-read]')).toBeNull();
   h.feedback('correct'); // Success held on the item, no advance.
   expect(h.view.container.querySelector('[data-sentence-read="I see a big dog."]')).toBeTruthy();
-  expect(h.view.container.textContent).toContain('🐶');
+  expect(shownText(h.view.container)).toContain('🐶');
   expect(JSON.stringify(runtimePacket(h.state()))).not.toContain('🐶');
   // A sentence with no reward emoji still gets a receipt for the read it made.
   h.dispatch('advance');

@@ -74,6 +74,7 @@ import WordFlip, { type WordFlipData } from './WordFlip';
 import { LiveLessonRuntime } from '../../../components/live-activity/runtime/LiveLessonRuntime';
 import { LiveRuntimeContext } from '../../../components/live-activity/runtime/LiveRuntimeContext';
 import { LiveRuntimeSurface } from '../../../components/live-activity/runtime/LiveRuntimeSurface';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 /** WordFlip runs only on the teaching workspace, so it is mounted the way a lesson mounts it. */
 const bound = (data: WordFlipData) => {
@@ -111,8 +112,7 @@ describe('WordFlip @ PRE (gradeLevel K)', () => {
   it('SHOWS the counted-picture frame — it is the stimulus, not the answer', () => {
     render(bound(makeData('K')));
     expect(screen.getByText('dog')).toBeTruthy();                  // the one-thing word
-    expect(screen.getAllByText('🐕').length).toBeGreaterThan(0);   // the one side
-    expect(screen.getByText('🐕🐕🐕')).toBeTruthy();               // three on the many side
+    expect(shownText(document.body).split('🐕')).toHaveLength(5);  // one on the one side, three on the many side
     expect(screen.getByText('Three')).toBeTruthy();                // the count caption
   });
 

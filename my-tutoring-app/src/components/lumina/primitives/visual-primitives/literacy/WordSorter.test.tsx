@@ -42,6 +42,7 @@ import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
 import type { WordSorterChallenge, WordSorterData } from './WordSorter';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 const render = (data: WordSorterData) => mountWorkspace({ primitiveId: 'word-sorter',
   evalMode: new Set(data.challenges.map(c => c.type)).size === 1 ? data.challenges[0].type : 'mixed',
@@ -164,8 +165,8 @@ describe('WordSorter support tier — hard withdraws scaffolding (reader grade)'
 
   it('withdraws the mat picture cue', () => {
     render(makeData('1', [hard], 'hard'));
-    expect(screen.queryByText('🐾')).toBeNull();
-    expect(screen.queryByText('🍎')).toBeNull();
+    expect(shownText(document.body)).not.toContain('🐾');
+    expect(shownText(document.body)).not.toContain('🍎');
   });
 
   it('withdraws the placed-word badges on a match challenge too', () => {

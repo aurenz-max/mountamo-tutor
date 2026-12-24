@@ -16,6 +16,7 @@ import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-
 import { FALLBACK_PAIR, challengesFromPair } from '../../../service/literacy/generate-story-bridge';
 import { itemsFromChallenges } from './storyBridgeDomain';
 import type { StoryBridgeChallengeType } from './StoryBridge';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -115,7 +116,7 @@ it('say_different: ask_sign draws both faces with the different sign in the brid
   expect(receipt.status).toBe('committed');
   const sign = q(h, '[data-lever="ask-sign"]');
   expect(sign).toHaveLength(1);
-  expect(sign[0].textContent).toBe(`${item.anchor.emoji}↔️${item.target.emoji}`);
+  expect(shownText(sign[0])).toBe(`${item.anchor.emoji}↔️${item.target.emoji}`);
   expect(onScreen(h)).toMatch(/the different sign ↔️ between them/);
   h.close();
 });

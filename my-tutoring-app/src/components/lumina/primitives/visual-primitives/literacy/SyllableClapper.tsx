@@ -28,7 +28,9 @@ import {
   LuminaPanel,
   LuminaChallengeCounter,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -389,7 +391,7 @@ function SyllableClapperSurface({ data, className, runtimePlanItemId }: Syllable
               {clapModel && (
                 <div data-lever="clap-model" aria-label="Clap model"
                   className="flex items-center justify-center gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-950/10 p-3">
-                  <span className="text-4xl" role="img" aria-label={clapModel.word}>{clapModel.emoji}</span>
+                  <span className="text-4xl" role="img" aria-label={clapModel.word}><LuminaDrawn set={drawnSet([clapModel.emoji])} emoji={clapModel.emoji} grow={1.25} /></span>
                   {!isPreReader && <span className="text-lg font-bold text-slate-100">{clapModel.word}</span>}
                   <div className="flex gap-1.5">
                     {clapModel.parts.map((_, i) => <span key={i} data-clap className="text-2xl">👏</span>)}
@@ -399,10 +401,10 @@ function SyllableClapperSurface({ data, className, runtimePlanItemId }: Syllable
               {deleteModel && (
                 <div data-lever="delete-model" aria-label="Take-away model"
                   className="flex items-center justify-center gap-3 rounded-2xl border border-amber-300/20 bg-amber-950/10 p-3">
-                  <span className="text-4xl opacity-30 line-through" role="img" aria-label={deleteModel.parts[0]}>{deleteModel.partEmoji[0]}</span>
-                  <span className="text-4xl" role="img" aria-label={deleteModel.parts[1]}>{deleteModel.partEmoji[1]}</span>
+                  <span className="text-4xl opacity-30 line-through" role="img" aria-label={deleteModel.parts[0]}><LuminaDrawn set={drawnSet(deleteModel.partEmoji)} emoji={deleteModel.partEmoji[0]} grow={1.25} /></span>
+                  <span className="text-4xl" role="img" aria-label={deleteModel.parts[1]}><LuminaDrawn set={drawnSet(deleteModel.partEmoji)} emoji={deleteModel.partEmoji[1]} grow={1.25} /></span>
                   <span aria-hidden className="text-2xl text-slate-400">→</span>
-                  <span className="text-4xl" role="img" aria-label={`${deleteModel.parts[1]} left`}>{deleteModel.partEmoji[1]}</span>
+                  <span className="text-4xl" role="img" aria-label={`${deleteModel.parts[1]} left`}><LuminaDrawn set={drawnSet(deleteModel.partEmoji)} emoji={deleteModel.partEmoji[1]} grow={1.25} /></span>
                   {!isPreReader && <span className="text-lg font-bold text-slate-100">{deleteModel.parts[1]}</span>}
                 </div>
               )}

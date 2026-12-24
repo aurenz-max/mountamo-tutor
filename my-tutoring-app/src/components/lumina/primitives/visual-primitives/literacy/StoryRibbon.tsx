@@ -28,7 +28,9 @@ import {
   LuminaPanel,
   LuminaPrompt,
   LuminaReadAloudGlyph,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { StoryRibbonMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -310,6 +312,8 @@ function StoryRibbonSession({ data, className, runtimePlanItemId }: StoryRibbonP
       .map((id) => currentItem.challenge.events.find((event) => event.id === id))
       .filter((event): event is StoryRibbonEvent => Boolean(event));
   }, [currentItem, eventOrder]);
+  /** The child in the story and the moments stand on one page: all drawings or all emoji. */
+  const ribbonArt = drawnSet(currentItem ? [currentItem.challenge.characterEmoji, ...displayedEvents.map(e => e.emoji)] : []);
 
   const handleCardPick = (cardId: string) => {
     if (!currentItem || runner.currentSolved || !runner.canAttempt || showSummary) return;
@@ -427,7 +431,7 @@ function StoryRibbonSession({ data, className, runtimePlanItemId }: StoryRibbonP
               {!ownMode && (
               <div className="mb-4 flex items-center justify-center gap-3 text-center">
                 <span className="text-4xl" role="img" aria-label={currentItem.challenge.characterName}>
-                  {currentItem.challenge.characterEmoji}
+                  <LuminaDrawn set={ribbonArt} emoji={currentItem.challenge.characterEmoji} grow={1.25} />
                 </span>
                 <div>
                   <p className="font-semibold text-slate-100">{currentItem.challenge.title}</p>
@@ -465,7 +469,7 @@ function StoryRibbonSession({ data, className, runtimePlanItemId }: StoryRibbonP
                           {order >= 0 && (
                             <span className="absolute left-2 top-2 rounded-full bg-amber-300/80 px-2 text-xs font-bold text-slate-900">{order + 1}</span>
                           )}
-                          <span className="block text-5xl" role="img" aria-hidden>{card.emoji}</span>
+                          <span className="block text-5xl" role="img" aria-hidden><LuminaDrawn set={drawnSet((currentItem.challenge.cards ?? []).map(c => c.emoji))} emoji={card.emoji} grow={1.25} /></span>
                         </button>
                       );
                     })}
@@ -478,7 +482,7 @@ function StoryRibbonSession({ data, className, runtimePlanItemId }: StoryRibbonP
                         return (
                           <React.Fragment key={id}>
                             {i > 0 && <span className="text-2xl text-emerald-300/70" aria-hidden>→</span>}
-                            <span className="text-4xl" role="img" aria-label={card?.word}>{card?.emoji}</span>
+                            <span className="text-4xl" role="img" aria-label={card?.word}>{card && <LuminaDrawn set={drawnSet((currentItem.challenge.cards ?? []).map(c => c.emoji))} emoji={card.emoji} grow={1.25} />}</span>
                           </React.Fragment>
                         );
                       })}
@@ -506,7 +510,7 @@ function StoryRibbonSession({ data, className, runtimePlanItemId }: StoryRibbonP
                           {slotWords[index]}
                         </span>
                       )}
-                      <span className="my-2 block text-5xl" role="img" aria-hidden>{event.emoji}</span>
+                      <span className="my-2 block text-5xl" role="img" aria-hidden><LuminaDrawn set={ribbonArt} emoji={event.emoji} grow={1.25} /></span>
                       <span className="block text-sm font-semibold text-slate-100">{event.pictureLabel}</span>
                     </button>
                     {support.showFlowArrows && index < displayedEvents.length - 1 && (

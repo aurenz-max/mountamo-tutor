@@ -58,6 +58,8 @@
  * The workspace binding, evaluation and recap are `DiTeachingStage`.
  */
 
+import { LuminaDrawn } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import React, { useEffect, useMemo, useState } from 'react';
 import DiTeachingStage, { diStageMetrics, type DiStageView } from './DiTeachingStage';
 import { wordReadTally } from '../literacy/readingRecord';
@@ -116,7 +118,7 @@ const COPY = {
 function ModelCard({ model }: { model: WordModel }) {
   return <DiModelCard lever={MODEL_WORD} data-model-word={model.word} aria-label="My turn: a different word"
     className="flex items-center gap-3">
-    {model.emoji && <span aria-hidden="true" className="text-3xl leading-none">{model.emoji}</span>}
+    {model.emoji && <span aria-hidden="true" className="text-3xl leading-none"><LuminaDrawn set={drawnSet([model.emoji])} emoji={model.emoji} grow={1.25} /></span>}
     <span className="text-3xl font-bold lowercase">{model.word}</span>
   </DiModelCard>;
 }
@@ -170,7 +172,7 @@ function readWords(read: WordReadingItem[]) {
     {read.map(done => <div key={done.id} data-word-read={done.word}
       className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-3 py-1">
       <span className="text-lg font-semibold lowercase text-white">{done.word}</span>
-      <span className="text-xl leading-none" aria-hidden="true">{done.emoji || '✅'}</span>
+      <span className="text-xl leading-none" aria-hidden="true">{done.emoji ? <LuminaDrawn set={drawnSet(read.flatMap(r => r.emoji ? [r.emoji] : []))} emoji={done.emoji} grow={1.5} /> : '✅'}</span>
     </div>)}
   </div>;
 }

@@ -35,7 +35,9 @@ import {
   LuminaReadAloudGlyph,
   motion,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import type { PrimitiveEvaluationResult } from '../../../evaluation';
 import type { DecodableReaderMetrics } from '../../../evaluation/types';
 import { useTeachingWorkspace, type TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -354,7 +356,7 @@ function ReaderWorkspace({ data, items, mode, instanceId, className, runtimePlan
                 : 'border-white/10 bg-slate-800/40'}
             `}
           >
-            <span className="text-5xl leading-none" aria-hidden>{option.emoji || '🔊'}</span>
+            <span className="text-5xl leading-none" aria-hidden><LuminaDrawn set={drawnSet((item.options ?? []).map(o => o.emoji || '🔊'))} emoji={option.emoji || '🔊'} grow={1.25} /></span>
             <span className="text-sm text-slate-100">{option.text}</span>
           </li>
         );

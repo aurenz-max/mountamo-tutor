@@ -66,7 +66,9 @@ import {
   LuminaReadAloud,
   type DropZoneState,
   type LuminaAccent,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -516,7 +518,7 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
   // ── Render: one card body ─────────────────────────────────────────────────
   const renderCardBody = (card: ChainCard) => (
     <span className="flex items-start gap-2 text-left">
-      <span className="text-lg leading-none shrink-0">{card.icon}</span>
+      <span className="text-lg leading-none shrink-0"><LuminaDrawn set={drawnSet((staged?.cards ?? []).map((c) => c.icon))} emoji={card.icon} grow={1.6} /></span>
       <span className="min-w-0">
         <span className="block whitespace-normal break-words">{card.text}</span>
         {levers.showCategoryLabels && CATEGORY_META[card.category] && (
@@ -597,7 +599,7 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
           <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-amber-200/70">
             A model, from everyday life
           </span>
-          <p className="text-xs text-slate-200">{roleModel.chain.icon} In the end: {roleModel.chain.outcome}</p>
+          <p className="text-xs text-slate-200"><LuminaDrawn set={drawnSet([roleModel.chain.icon])} emoji={roleModel.chain.icon} grow={1.8} /> In the end: {roleModel.chain.outcome}</p>
           <ul className="mt-2 space-y-1 text-xs text-slate-300">
             {roleModel.cards.map((c) => (
               <li key={c.text}>{c.text} <span className="text-amber-200/80">({ROLE_TAG[c.role]})</span></li>
@@ -617,7 +619,7 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
           <ol className="space-y-0.5 text-xs text-slate-300">
             {chainModel.causes.map((t, i) => (
               <li key={t}>
-                {chainModel.chain.icon} {t}
+                <LuminaDrawn set={drawnSet([chainModel.chain.icon])} emoji={chainModel.chain.icon} grow={1.8} /> {t}
                 {tagged && i === 0 && <span className="ml-1 text-amber-200/80">(root)</span>}
                 {tagged && i === last && <span className="ml-1 text-amber-200/80">(right before the ending)</span>}
                 <span className="block pl-4 text-slate-500" aria-hidden>↓</span>

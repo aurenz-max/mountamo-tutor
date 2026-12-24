@@ -48,7 +48,9 @@ import {
   answerStateClass,
   type LuminaAccent,
   LuminaPicture,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -587,12 +589,12 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
   };
 
   /** A model word with the part the model teaches lit: its ending (`end`) or its first sound (`start`). */
-  const renderModelWord = (word: string, emoji: string, lit: 'end' | 'start') => {
+  const renderModelWord = (word: string, emoji: string, lit: 'end' | 'start', together: string[]) => {
     const cut = lit === 'end' ? word.length - rimeOfWord(word).length : onsetOf(word).length;
     const [head, tail] = [word.slice(0, cut), word.slice(cut)];
     return (
       <div className="flex flex-col items-center gap-0.5 px-2">
-        <span className="text-4xl leading-none" role="img" aria-label={word}>{emoji}</span>
+        <span className="text-4xl leading-none" role="img" aria-label={word}><LuminaDrawn set={drawnSet(together)} emoji={emoji} grow={1.25} /></span>
         {!isPreReader && (
           <span className="text-lg font-semibold text-slate-200">
             {lit === 'start' ? <><span className="text-cyan-300">{head}</span>{tail}</> : <>{head}<span className="text-amber-300">{tail}</span></>}
@@ -604,18 +606,18 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
 
   /** Help: a rhyme and a same-start pair on model words outside the session. The item's words are untouched. */
   const renderContrastModel = (model: NonNullable<typeof contrastModel>) => {
-    const [a, b] = model.words;
+    const [a, b] = model.words, all = [a.emoji, b.emoji, model.onsetFoil.emoji];
     return (
       <div data-lever="contrast-model" aria-label="Rhyme model" className="rounded-2xl border border-amber-300/20 bg-amber-950/10 p-3 space-y-2">
         <div data-model-row="rhyme" className="flex items-center justify-center gap-2 rounded-xl ring-2 ring-amber-300/50 py-2">
-          {renderModelWord(a.word, a.emoji, 'end')}
+          {renderModelWord(a.word, a.emoji, 'end', all)}
           <span aria-hidden className="text-2xl">🎵</span>
-          {renderModelWord(b.word, b.emoji, 'end')}
+          {renderModelWord(b.word, b.emoji, 'end', all)}
         </div>
         <div data-model-row="start" className="flex items-center justify-center gap-2 rounded-xl ring-2 ring-cyan-300/40 py-2">
-          {renderModelWord(a.word, a.emoji, 'start')}
+          {renderModelWord(a.word, a.emoji, 'start', all)}
           <span aria-hidden className="text-2xl">✋</span>
-          {renderModelWord(model.onsetFoil.word, model.onsetFoil.emoji, 'start')}
+          {renderModelWord(model.onsetFoil.word, model.onsetFoil.emoji, 'start', all)}
         </div>
       </div>
     );
@@ -627,7 +629,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
       {model.words.slice(0, 3).map((w, i) => (
         <React.Fragment key={w.word}>
           {i > 0 && <span aria-hidden className="text-xl text-slate-400">→</span>}
-          {renderModelWord(w.word, w.emoji, 'start')}
+          {renderModelWord(w.word, w.emoji, 'start', model.words.slice(0, 3).map(m => m.emoji))}
         </React.Fragment>
       ))}
     </div>
@@ -641,7 +643,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
         {onsetCardsFor(item).map((card) => (
           <div key={card.sound} data-onset={card.sound} data-used={used.has(card.sound) ? 'true' : undefined}
             className={`rounded-xl border border-white/10 bg-white/5 p-2 flex flex-col items-center ${used.has(card.sound) ? 'opacity-30' : ''}`}>
-            <span className="text-3xl leading-none" role="img" aria-label={card.word}>{card.emoji}</span>
+            <span className="text-3xl leading-none" role="img" aria-label={card.word}><LuminaDrawn set={drawnSet(onsetCardsFor(item).map(c => c.emoji))} emoji={card.emoji} grow={1.25} /></span>
             {!isPreReader && <span className="text-base font-bold text-cyan-300">{card.sound}</span>}
           </div>
         ))}

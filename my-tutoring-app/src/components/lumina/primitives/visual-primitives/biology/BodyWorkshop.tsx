@@ -4,7 +4,9 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import {
   LuminaCard, LuminaCardHeader, LuminaCardTitle, LuminaCardDescription, LuminaCardContent,
   LuminaBadge, LuminaButton, LuminaActionButton, LuminaChallengeCounter, LuminaFeedbackCard, LuminaPanel, LuminaPrompt,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { BodyWorkshopMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -366,7 +368,7 @@ const BodyWorkshopSurface: React.FC<BodyWorkshopProps> = ({ data, className, run
               </p>
             )}
             <div className="flex items-center gap-3">
-              <span className="text-4xl" aria-hidden="true">{current.emoji}</span>
+              <span className="text-4xl" aria-hidden="true"><LuminaDrawn set={drawnSet([current.emoji])} emoji={current.emoji} grow={1.5} /></span>
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wide text-emerald-200/80">{current.name} · {HABITAT_WORDS[current.habitat]}</div>
                 <div className="text-sm text-slate-200/90">{current.intro}</div>
