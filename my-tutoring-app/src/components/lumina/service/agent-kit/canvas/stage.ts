@@ -183,7 +183,9 @@ export class CanvasStage {
 
   private async act(page: Page, step: PlayStep): Promise<void> {
     const center = async (selector: string) => {
-      const box = await page.locator(selector).first().boundingBox({ timeout: 2000 });
+      // A page with live 3D answers slowly without a graphics card, most of all when other plays share the machine.
+      const live = await page.evaluate(() => (window as unknown as { __lumina?: { live?: string } }).__lumina?.live === 'ready');
+      const box = await page.locator(selector).first().boundingBox({ timeout: live ? 15_000 : 2000 });
       if (!box) throw new Error(`nothing on the page matches ${selector}`);
       return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     };
