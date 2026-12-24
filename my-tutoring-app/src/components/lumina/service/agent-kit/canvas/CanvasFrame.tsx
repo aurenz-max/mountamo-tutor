@@ -11,7 +11,7 @@
  * which mounts the program fresh with them (`kind: 'params'` in the page shell). Only a page whose shell takes params
  * is given `swap` (`acceptsParams`); an older saved page is reloaded per problem as before.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { heardLetter } from './canvasLiteracy';
 import { drawnPics } from '../../../things/things';
 import { partLine } from '../../../things/views';
@@ -28,6 +28,15 @@ export const PARAMS_MESSAGE = 'lumina-host';
 /** True when a page's shell mounts a new problem from posted params. */
 export const acceptsParams = (page: string | undefined): boolean => !!page && page.includes(PARAMS_MESSAGE);
 
+/** The width a canvas is made at, and the tallest it stands before the host scrolls it. */
+const FRAME_WIDTH = 744;
+const FRAME_TALLEST = 1400;
+/** What stands above and below the canvas in a lesson: the ask, the tutor and the buttons. */
+const AROUND_FRAME = 380;
+/** How much bigger to draw a canvas of this height: as far as the card and the window allow, 1.5 times at most. */
+export const frameScale = (room: number, windowHeight: number, height: number): number =>
+  Math.max(1, Math.min(1.5, room / FRAME_WIDTH, (windowHeight - AROUND_FRAME) / height));
+
 export interface CanvasFrameProps {
   html: string;
   title: string;
@@ -38,6 +47,8 @@ export interface CanvasFrameProps {
    * the problem to show now. The frame posts them when they differ from what the page shows.
    */
   swap?: { id: string; params: Record<string, unknown>; bakedId: string };
+  /** Draw the page bigger when the window has room (`frameScale`). The page keeps its own width, so nothing in it moves. */
+  roomy?: boolean;
   /** True while the child may not act: a transparent cover takes the pointer. */
   locked?: boolean;
   onGoal?: (met: boolean) => void;
@@ -92,9 +103,18 @@ async function fetchDrawn(name: string): Promise<{ file?: string; bytes?: ArrayB
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError, voice, onHearing }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, roomy, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError, voice, onHearing }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    if (!roomy) { setScale(1); return; }
+    const fit = () => setScale(frameScale(box.current?.clientWidth ?? 0, window.innerHeight, height));
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [roomy, height]);
   const [listening, setListening] = useState(false);
   const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError });
   handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError };
@@ -110,7 +130,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       const msg = e.data as { source?: string; kind?: string; data?: unknown } | null;
       if (msg?.source !== 'lumina-display') return;
       const h = handlers.current;
-      if (msg.kind === 'height' && typeof msg.data === 'number') setHeight(Math.min(1400, Math.max(160, Math.ceil(msg.data))));
+      if (msg.kind === 'height' && typeof msg.data === 'number') setHeight(Math.min(4000, Math.max(160, Math.ceil(msg.data))));
       else if (msg.kind === 'goal') h.onGoal?.(msg.data === true);
       else if (msg.kind === 'scene') h.onScene?.(msg.data);
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
@@ -175,9 +195,13 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
   };
 
   return (
-    <div className="relative mx-auto" style={{ maxWidth: 744 }}>
-      <iframe key={swap ? 'swap' : run} ref={frame} title={title} srcDoc={html} sandbox="allow-scripts" data-canvas-frame=""
-        onLoad={onLoad} className="block w-full rounded-2xl border-0 bg-transparent" style={{ height }} />
+    <div ref={box}>
+    <div className="relative mx-auto" style={{ maxWidth: FRAME_WIDTH * scale, height: scale > 1 ? height * scale : undefined, ...(height > FRAME_TALLEST && { maxHeight: FRAME_TALLEST, overflowY: 'auto' }) }}>
+      {/* The frame is as tall as its page, so it never scrolls itself. With scrolling left on, a bar that shows for a
+          moment narrows the page, the page reports the shorter height, and the bar stays. */}
+      <iframe key={swap ? 'swap' : run} ref={frame} title={title} srcDoc={html} sandbox="allow-scripts" data-canvas-frame="" scrolling="no"
+        onLoad={onLoad} className="block w-full rounded-2xl border-0 bg-transparent"
+        style={{ height, ...(scale > 1 && { width: FRAME_WIDTH, transform: `scale(${scale})`, transformOrigin: '0 0' }) }} />
       {hearing && (
         <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-slate-900/80 px-3 py-1 text-sm text-cyan-100" data-canvas-listening="">
           <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan-300" aria-hidden="true" />
@@ -185,6 +209,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
         </div>
       )}
       {locked && <div className="absolute inset-0" aria-hidden="true" />}
+    </div>
     </div>
   );
 };

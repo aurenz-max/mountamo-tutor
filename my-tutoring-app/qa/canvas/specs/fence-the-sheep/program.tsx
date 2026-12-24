@@ -4,6 +4,8 @@ function Display({ params, lumina }) {
   // piece starts near the end of the last; a line that starts somewhere else starts a new fence and the old one goes.
   // The kit's useDraw (the strokes) and encloses (what is inside), on the kit's Art.Scene lawn; each finished line
   // kicks up dust where it ends and the animals give a little hop, the same for any line.
+  // Until the first touch, a finger draws a small round fence in the emptiest part of the field: it shows how a fence is
+  // made, never which animal goes inside. The wolf's coat is dark, so it cannot be taken for a sheep.
   // params.sheep: 1-3 of { x, y }. params.others: 0-2 of { who: 'wolf' | 'fox', x, y } that stay outside.
   // params.field: the grass colour.
   const W = 680, H = 450, sheep = (Array.isArray(params.sheep) && params.sheep.length ? params.sheep : [{ x: 260, y: 230 }]).slice(0, 3), others = (Array.isArray(params.others) ? params.others : []).slice(0, 2);
@@ -19,20 +21,39 @@ function Display({ params, lumina }) {
 
   useEffect(() => { if (draw.drawing) return; if (st.length) { playDrum('tap'); setLines(k => k + 1); } lumina.goal(closed && sIn === sheep.length && !oIn.length); lumina.scene({ inTheField: `${sheep.length} sheep${others.map(o => ' and a ' + o.who).join('')}`, fence: !st.length ? 'not started' : closed ? 'goes all the way round' : 'has an opening', ...(closed ? { insideTheFence: `${sIn} sheep${oIn.map(o => ' and a ' + o.who).join('')}` } : {}) }); }, [st.length, draw.drawing]);
 
-  // posts along the fence, one every 30 or so
-  const posts = []; let run = 30; fence.forEach((p, i) => { if (i) run += gap(p, fence[i - 1]); if (run >= 30) { posts.push(p); run = 0; } });
+  // posts along a line, one every 34 or so, the far ones first so the near ones stand in front
+  const postsOf = pts => { const out = []; let run = 34; pts.forEach((p, i) => { if (i) run += gap(p, pts[i - 1]); if (run >= 34) { out.push(p); run = 0; } }); return out.sort((a, b) => a.y - b.y); };
+  const post = (p, key, more) => <g key={key}><ellipse cx={p.x + 5} cy={p.y + 14} rx="11" ry="4" fill="#020617" opacity="0.45" /><rect x={p.x - 6} y={p.y - 24} width="12" height="38" rx="4" fill="#b0703a" /><rect x={p.x - 6} y={p.y - 24} width="12" height="38" rx="4" fill={Art.fill.cylinder} stroke="#ffc58a" strokeWidth="1.6" />{more}</g>;
+  const rails = (d, more) => [-13, 0].map(dy => <g key={dy} transform={`translate(0 ${dy})`} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke="#6b3a14" strokeWidth="9" {...more} /><path d={d} stroke="#e0a866" strokeWidth="5" {...more} /></g>);
   const line = closed ? [...fence, fence[0]] : fence, d = line.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-  const animal = (who, a, i) => <g key={who + i} transform={`translate(${a.x} ${a.y})`}><Art.Shadow x={0} y={30} w={72} /><Art.Bounce play={lines} kind="hop"><Drawn textAnchor="middle" dominantBaseline="central" fontSize="66">{{ sheep: '🐑', wolf: '🐺', fox: '🦊' }[who]}</Drawn></Art.Bounce></g>;
+
+  // the finger that shows how: a small loop where the field is emptiest
+  const all = [...sheep, ...others], room = p => Math.min(...all.map(a => Math.hypot(a.x - p.x, (a.y - p.y) * 1.2)));
+  const spot = [[90, 370], [330, 370], [590, 370], [80, 150], [330, 150], [600, 150], [600, 235]].map(([x, y]) => ({ x, y })).reduce((a, b) => (room(b) > room(a) + 1 ? b : a));
+  const loop = Array.from({ length: 25 }, (_, i) => { const t = -Math.PI / 2 - (i / 24) * Math.PI * 2; return { x: spot.x + 54 * Math.cos(t), y: spot.y + 36 * Math.sin(t) }; }), loopD = loop.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+  const showHow = () => <g opacity="0.9">
+    {rails(loopD, { pathLength: 1, strokeDasharray: '1 1.2', strokeDashoffset: 0.35, children: <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.7;1" dur="5s" repeatCount="indefinite" /> })}
+    {loop.slice(0, 24).filter((_, i) => i % 3 === 0).map((p, i) => ({ p, at: i / 8 })).sort((a, b) => a.p.y - b.p.y).map(({ p, at }) => <g key={at} opacity={at <= 0.65 ? 1 : 0}>{at > 0 && <animate attributeName="opacity" values="0;1" keyTimes={`0;${(at * 0.7).toFixed(3)}`} calcMode="discrete" dur="5s" repeatCount="indefinite" />}{post(p, 'p')}</g>)}
+    <g><animateMotion path={loopD} keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear" dur="5s" repeatCount="indefinite" /><Drawn thing="hand-down" x={15} y={-42} textAnchor="middle" dominantBaseline="central" fontSize="80">{'👇'}</Drawn></g>
+  </g>;
+
+  const COAT = { wolf: { filter: 'brightness(0.5) sepia(0.25) hue-rotate(185deg) saturate(1.5) drop-shadow(0 0 1.5px #c7d2fe) drop-shadow(0 0 3px rgba(165,180,252,0.7))' } };
+  const animal = (who, a, i) => <g key={who + i} transform={`translate(${a.x} ${a.y})`}><Art.Shadow x={0} y={47} w={104} h={10} /><Art.Bounce play={lines} kind="hop"><Drawn style={COAT[who]} textAnchor="middle" dominantBaseline="central" fontSize="104">{{ sheep: '🐑', wolf: '🐺', fox: '🦊' }[who]}</Drawn></Art.Bounce></g>;
+  const herd = [...others.map((o, i) => [o.who, o, i]), ...sheep.map((s, i) => ['sheep', s, i])].sort((a, b) => a[1].y - b[1].y);
+  // grass and flowers only where no animal stands
+  const clear = ([x, y]) => all.every(a => Math.abs(a.x - x) > 74 || Math.abs(a.y + 10 - y) > 66);
 
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} id="field" style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none', cursor: 'pointer' }}>
-        <Art.Scene w={W} h={H} place="lawn" life={false}>
-        <rect id="field" width={W} height={H} fill={params.field || '#93cf70'} opacity="0.3" />
+        <Art.Scene w={W} h={H} place="lawn" life={false} decor={false}>
+        <rect id="field" width={W} height={H} fill={params.field || '#93cf70'} opacity="0.22" />
         <g style={{ pointerEvents: 'none' }}>
-          {[[70, 130], [196, 70], [330, 60], [462, 108], [612, 168], [560, 396], [300, 412], [170, 344], [52, 322], [440, 340]].map(([x, y]) => <path key={x} d={`M ${x} ${y} l -6 -13 M ${x} ${y} l 0 -17 M ${x} ${y} l 6 -13`} stroke="#4f9440" strokeWidth="4" strokeLinecap="round" />)}{[[56, 180, '#fff'], [330, 106, '#fde047'], [600, 250, '#f9a8d4'], [236, 396, '#fde047'], [640, 60, '#fff']].map(([x, y, c]) => <g key={x}><circle cx={x} cy={y} r="8" fill={c} /><circle cx={x} cy={y} r="3" fill="#f59e0b" /></g>)}
-          {others.map((o, i) => animal(o.who, o, i))}{sheep.map((s, i) => animal('sheep', s, i))}
-          {fence.length > 0 && <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke="#5b3413" strokeWidth="13" /><path d={d} stroke="#e0a868" strokeWidth="7" />{posts.map((p, i) => <g key={i}><path d={`M ${p.x + 4} ${p.y + 16} l 10 -4`} stroke="#000" strokeOpacity="0.18" strokeWidth="10" /><path d={`M ${p.x} ${p.y + 12} V ${p.y - 16}`} stroke="#5b3413" strokeWidth="13" /><path d={`M ${p.x} ${p.y + 11} V ${p.y - 15}`} stroke="#f3d9ae" strokeWidth="7" /></g>)}</g>}
+          {[[40, 70], [190, 52], [330, 60], [470, 56], [612, 90], [40, 215], [636, 250], [560, 420], [420, 428], [250, 424], [60, 420], [330, 250]].filter(clear).map(([x, y], i) => <Art.Grass key={i} x={x - 28} y={y} w={56} seed={i + 2} />)}
+          {[[24, 130, '#ffffff', 'daisy'], [655, 172, '#fde047', 'tulip'], [648, 432, '#f472b6', 'daisy'], [160, 438, '#ffffff', 'daisy'], [404, 48, '#f472b6', 'daisy']].filter(clear).map(([x, y, c, k]) => <Art.Flower key={x} x={x} y={y} s={0.62} color={c} kind={k} />)}
+          {herd.map(([who, a, i]) => animal(who, a, i))}
+          {!st.length && showHow()}
+          {fence.length > 0 && <g>{rails(d)}{postsOf(fence).map((p, i) => post(p, i))}</g>}
           {fence.length > 0 && <Art.Burst x={st[st.length - 1][st[st.length - 1].length - 1].x} y={st[st.length - 1][st[st.length - 1].length - 1].y} kind="dust" play={lines} />}
         </g>
         </Art.Scene>

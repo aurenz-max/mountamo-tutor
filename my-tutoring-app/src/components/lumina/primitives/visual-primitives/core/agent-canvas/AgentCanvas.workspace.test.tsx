@@ -11,6 +11,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }));
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
+import { frameScale } from '../../../../service/agent-kit/canvas/CanvasFrame';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../../components/live-activity/runtime/testing/liveRuntimeSeams';
@@ -483,4 +484,18 @@ it('a tapped part is heard from the first moment: before the tutor has opened th
   expect(seam.send.mock.calls.at(-1)![1]).toMatchObject({ silent: true, author: 'host' });
   expect(h.state().task!.workspace!.attempts).toHaveLength(0);
   h.close();
+});
+
+it('the frame never scrolls itself, and a preschooler sees one bar per problem instead of the words', () => {
+  const h = preschool();
+  expect(frame(h)!.getAttribute('scrolling')).toBe('no');
+  expect(h.view.container.querySelector('[role="img"][aria-label^="Challenge 1 of"]')).not.toBeNull();
+  expect(h.view.container.textContent).not.toContain('Challenge 1 of');
+});
+
+it('a canvas is drawn bigger only when both the card and the window have room', () => {
+  expect(frameScale(976, 1200, 522)).toBeCloseTo(976 / 744);
+  expect(frameScale(976, 720, 522)).toBe(1);
+  expect(frameScale(300, 1200, 522)).toBe(1);
+  expect(frameScale(2000, 2000, 300)).toBe(1.5);
 });
