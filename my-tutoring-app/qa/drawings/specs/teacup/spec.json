@@ -1,0 +1,26 @@
+{
+ "id": "teacup",
+ "words": [
+  "tea",
+  "cup of tea",
+  "green tea",
+  "teacup"
+ ],
+ "emoji": [
+  "🍵"
+ ],
+ "kind": "food",
+ "subject": "a cup of green tea without a handle",
+ "about": "Hot water with tea leaves in it.",
+ "shows": [
+  "drinks",
+  "hot",
+  "Japan",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a warm drink made with leaves",
+  "stand_in": "🍵"
+ }
+}

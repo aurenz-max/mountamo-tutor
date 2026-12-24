@@ -1,0 +1,23 @@
+{
+ "id": "volleyball",
+ "words": [
+  "volleyball"
+ ],
+ "emoji": [
+  "🏐"
+ ],
+ "kind": "toy",
+ "subject": "a white, blue and yellow volleyball",
+ "about": "A light ball that you hit over a net with your hands.",
+ "shows": [
+  "sports",
+  "balls",
+  "sphere",
+  "letter V"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you hit it over a net with your hands",
+  "stand_in": "🏐"
+ }
+}

@@ -1,6 +1,8 @@
 /** A drop of water in the air. Millimetres. */
 import { Model, at, circle } from '../../kit/solids.mjs';
 import { decal, linear, mix, smooth, turned } from '../../kit/shapes.mjs';
+import { paint } from '../../kit/materials.mjs';
+import { dice } from '../../kit/parts.mjs';
 
 export const view = { from: [-1.4, 1.2, 8], to: [0, 0.12, 0], fov: 22, size: 1000 }, ground = false;
 const deep = linear('#0a5fb4'), light = linear('#4cc3f7');
@@ -18,3 +20,23 @@ export function build() {
   });
   return m;
 }
+
+/** Water molecules, far bigger than they are: one oxygen with two hydrogens, 104 degrees apart. */
+function inside(m) {
+  const mat = paint('#d5dde8', 0.7), rnd = dice(23), spots = [];
+  for (let i = 0; i < 4000 && spots.length < 24; i++) { const y = -0.8 + 1.7 * rnd(), k = line.findIndex(q => q[1] >= y), r = line[Math.max(0, k)][0] - 0.2, x = (rnd() * 2 - 1) * r; if (r > 0.05 && spots.every(q => Math.hypot(q[0] - x, q[1] - y) > 0.33)) spots.push([x, y, 0.1 * (rnd() - 0.5)]); }
+  spots.forEach(([x, y, z]) => { const a = rnd() * 2 * Math.PI; m.part('oxygen', () => m.ball({ at: [x, y, z], r: 0.1, mat, noShadow: true })); m.part('hydrogen', () => { for (const s of [-1, 1]) { const b = a + s * 0.91; m.ball({ at: [x + 0.12 * Math.cos(b), y + 0.12 * Math.sin(b), z + 0.03], r: 0.058, mat, noShadow: true }); } }); });
+}
+
+export const views = {
+  topics: ['water droplet', 'drop of water', 'drops of water', 'raindrop', 'water molecule', 'water molecules'],
+  whole: { says: 'A drop is a tiny bit of water.' },
+  inside: {
+    says: 'Water is made of tiny pieces called molecules, far too small to see. Each has one oxygen and two hydrogens.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Oxygen', hue: 'pink', of: ['oxygen'], tells: 'It is the big one in the middle.', at: [-0.49, 0.38, -0.14] },
+      { name: 'Hydrogen', hue: 'cyan', of: ['hydrogen'], tells: 'They are the two small ones.', at: [-0.6, -0.14, -0.06] },
+    ],
+  },
+};

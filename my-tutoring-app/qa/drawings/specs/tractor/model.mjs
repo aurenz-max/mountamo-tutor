@@ -2,6 +2,8 @@
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { glassDark, line, vents } from '../../kit/parts.mjs';
+import { vertsOf } from '../../kit/solids.mjs';
+import { axle, engine, gearbox, shaft } from '../../kit/workings.mjs';
 
 export const view = { from: [-8.4, 3.6, 10.8], to: [-0.05, 1.35, 0], fov: 28, size: 1000 };
 const D = Math.PI / 180, red = paint('#c41a1f', 0.62, 0.25), rim = paint('#e6e9ee', 0.5, 0.2);
@@ -59,3 +61,38 @@ function tyre(m, { x, r, z, w, side, lugs, t, loop }) {
     for (let i = 0; i < lugs; i += 2) { const a = (i + ((t * loop) % 1) * 2) * step * D; m.ext({ pts: circle(r * 0.035, 12, r * 0.32 * Math.cos(a), r * 0.32 * Math.sin(a)), from: f + 0.035, to: f + 0.038, mat: M.gap, loop }); }
   }));
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine turns the gears, the gears turn the big back wheels, and a shaft at the back turns the tools that are hitched on. */
+function inside(m) {
+  engine(m, { x: [-1.95, -0.8], y: [0.96, 1.6], w: 0.44, n: 4 });
+  gearbox(m, { x: [-0.78, 0.2], y: 1.16, r: 0.28 });
+  shaft(m, [0.25, 1.12, 0], [0.86, 0.96, 0], 0.06, 'gears');
+  axle(m, { x: 1.05, y: 0.9, w: 0.9, r: 0.08 });
+  m.part('tool-shaft', () => { m.rod([1.3, 0.72, 0], [1.75, 0.72, 0], 0.15, M.dark, { n: 28, bevel: 0.03 }); m.rod([1.75, 0.72, 0], [2.3, 0.72, 0], 0.06, M.worn, { n: 20 }); m.rod([2.3, 0.72, 0], [2.42, 0.72, 0], 0.09, M.steel, { n: 6, bevel: 0.01 }); });
+}
+const back = (s) => s.part === 'wheels' && Math.min(...vertsOf(s).map(p => p[0])) > 0, pipe = (s) => s.part === 'hood' && Math.max(...vertsOf(s).map(p => p[1])) > 2.2;
+export const views = {
+  whole: { says: 'A tractor pulls heavy tools across a farm field.' },
+  parts: {
+    says: 'The big back wheels grip the mud and push. The small front wheels steer.',
+    shows: [
+      { name: 'Big wheels', hue: 'cyan', of: [back], at: [1.05, 0.3, 1.23], tells: 'They grip the mud and push.' },
+      { name: 'Small wheels', hue: 'purple', of: ['wheels'], at: [-1.55, 0.25, 1.0], tells: 'They turn to steer the tractor.' },
+      { name: 'Exhaust pipe', hue: 'pink', of: [pipe], at: [-0.75, 2.3, 0.36], tells: 'It lets the engine smoke out.' },
+      { name: 'Hood', hue: 'amber', of: ['hood'], at: [-1.45, 1.6, 0.37], tells: 'It covers the engine.' },
+      { name: 'Cab', hue: 'blue', of: ['cab'], at: [0.47, 2.25, 0.68], tells: 'It is where the farmer sits.' },
+      { name: 'Fender', hue: 'orange', of: ['fenders'], at: [1.05, 1.95, 1.1], tells: 'It stops the mud flying up.' },
+    ],
+  },
+  inside: {
+    says: 'The engine turns the gears. The gears turn the big wheels slowly, but very strongly.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [-1.4, 1.45, 0.2], tells: 'It makes the power.' },
+      { name: 'Gears', hue: 'purple', of: ['gears'], at: [-0.45, 1.2, 0.24], put: [38, 24], tells: 'They make the turning slow and strong.' },
+      { name: 'Axle', hue: 'cyan', of: ['axle'], at: [1.05, 0.9, 0.96], tells: 'It turns the two big wheels.' },
+      { name: 'Tool shaft', hue: 'pink', of: ['tool-shaft'], at: [2.1, 0.73, 0.05], tells: 'It spins to power the farm tools.' },
+    ],
+  },
+};

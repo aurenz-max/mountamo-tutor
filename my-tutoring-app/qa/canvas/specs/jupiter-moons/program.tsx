@@ -54,29 +54,43 @@ function Display({ params, lumina }) {
 
   const drawMoon = (n) => (
     <g>
-      <circle cx="0" cy="0" r={MOONS[n].size} fill={MOONS[n].fill} stroke="#0f172a" strokeWidth="1.5" />
-      {n === 'Io' && <circle cx="-2" cy="-2" r="2.2" fill="#ea580c" />}
-      {n === 'Callisto' && <circle cx="3" cy="2" r="2.2" fill="#a8a29e" />}
+      <circle r={MOONS[n].size} fill={MOONS[n].fill} />
+      {n === 'Io' && <g><circle cx="-2" cy="-2" r="2.2" fill="#ea580c" /><circle cx="3" cy="3" r="1.4" fill="#b45309" /></g>}
+      {n === 'Europa' && <path d="M -5 -3 Q 0 0 5 -4 M -5 3 Q 0 0 4 4" stroke="#b08968" strokeWidth="1" fill="none" />}
+      {n === 'Ganymede' && <path d="M -8 -2 Q -2 -8 4 -4 Q 0 2 -8 -2 Z M 2 5 q 4 -3 6 0 q -3 4 -6 0 Z" fill="#6b625b" />}
+      {n === 'Callisto' && <g fill="#c9c1b8"><circle cx="3" cy="2" r="2.2" /><circle cx="-4" cy="-3" r="1.4" /><circle cx="-2" cy="5" r="1.1" /></g>}
+      <circle r={MOONS[n].size} fill={Art.fill.sheen} opacity="0.7" stroke="#fff" strokeOpacity="0.85" strokeWidth="1.3" />
     </g>
   );
   const drawJupiter = (r) => (
     <g>
-      <circle cx="0" cy="0" r={r} fill="#d6a46b" stroke="#0f172a" strokeWidth="1.5" />
-      <line x1={-r + 4} y1={-r * 0.3} x2={r - 4} y2={-r * 0.3} stroke="#92400e" strokeWidth="3" />
-      <line x1={-r + 3} y1={r * 0.25} x2={r - 3} y2={r * 0.25} stroke="#b45309" strokeWidth="3" />
-      <ellipse cx={r * 0.3} cy={r * 0.45} rx={r * 0.2} ry={r * 0.12} fill="#b91c1c" />
+      {ball3('Jupiter', r)}
     </g>
   );
 
   const spots = [];
   move.forEach((n) => { for (let a = 0; a < 360; a += 15) spots.push({ id: n.toLowerCase() + '-at-' + a, ...pt(n, a) }); });
 
+  // The worlds in Lumina's look, one drawing each for every canvas about space: ball3(name, r) is a lit ball round 0,0.
+  const LOOK3 = {
+    Jupiter: ['#dcb88c', '#ffe8c8'], 
+  };
+  const FACE3 = {
+    Jupiter: <g><g fill="none"><path d="M -100 -58 Q 0 -48 100 -58" stroke="#b5794a" strokeWidth="13" /><path d="M -100 -26 Q 0 -14 100 -26" stroke="#96502b" strokeWidth="18" /><path d="M -100 6 Q 0 18 100 6" stroke="#f6dfbd" strokeWidth="13" /><path d="M -100 34 Q 0 48 100 34" stroke="#a65d31" strokeWidth="16" /><path d="M -100 66 Q 0 80 100 66" stroke="#c08a5a" strokeWidth="10" /></g><ellipse cx="36" cy="38" rx="20" ry="12" fill="#c43d22" stroke="#ffd9bd" strokeWidth="4" /></g>,
+  };
+  const space3Defs = <defs key="d3"><clipPath id="ball3"><circle r="100" /></clipPath><radialGradient id="sun3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.55" stopColor="#fdd94a" /><stop offset="0.86" stopColor="#fbb42a" /><stop offset="1" stopColor="#f08c1c" /></radialGradient></defs>;
+  const ball3 = (n, r, flat) => <g style={{ pointerEvents: 'none' }}><g transform={`scale(${r / 100})`}><circle r="100" fill={LOOK3[n][0]} /><g clipPath="url(#ball3)">{FACE3[n]}</g>{!flat && <circle r="100" fill={Art.fill.sheen} />}</g><circle r={r} fill="none" stroke={LOOK3[n][1]} strokeWidth={Math.min(2, 0.9 + r / 40)} /></g>;
+  // The half turned away from the Sun, when the Sun is on the left.
+  const night3 = r => <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#040a1f" opacity="0.76" style={{ pointerEvents: 'none' }} />;
+  const sunBall = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r * 1.45} fill={Art.fill.glow} opacity="0.7" /><circle cx={x} cy={y} r={r} fill="url(#sun3)" stroke="#fff0b0" strokeWidth="2" /></g>;
+  const space3 = (w, h) => <g style={{ pointerEvents: 'none' }}><Art.Defs />{space3Defs}<Art.Sky w={w} h={h} time="night" /><rect width={w} height={h} fill="#040a1f" opacity="0.35" /></g>;
   return (
     <Panel title="Jupiter's Moons" caption="Drag a moon along its path.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        {space3(W, H)}
+        {[[40, 60], [120, 200], [640, 60], [560, 180], [90, 340], [500, 40], [220, 30], [640, 240]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={1.1 + (k % 3) * 0.4} fill="#fff" opacity="0.45" />)}
         <text x="20" y="30" fill="#cbd5e1" fontSize="15" fontWeight="600">From above</text>
-        {names.map((n) => <circle key={'o' + n} cx={CX} cy={CY} r={MOONS[n].r} fill="none" stroke="#64748b" strokeOpacity="0.8" strokeWidth="2" strokeDasharray="6 5" />)}
+        {names.map((n) => <circle key={'o' + n} cx={CX} cy={CY} r={MOONS[n].r} fill="none" stroke="#8fb4e8" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="6 5" />)}
         <g transform={'translate(' + CX + ' ' + CY + ')'}>{drawJupiter(JR)}</g>
         <path d={'M 600 300 L 600 352'} stroke="#94a3b8" strokeWidth="3" />
         <path d="M 592 344 L 600 358 L 608 344 Z" fill="#94a3b8" />
@@ -94,7 +108,7 @@ function Display({ params, lumina }) {
           return <g key={n}><Handle id={n.toLowerCase()} x={p.x} y={p.y} r={22} onDrag={drag(n)} onDrop={drag(n)}>{drawMoon(n)}</Handle>{label}</g>;
         })}
 
-        <rect x="20" y="382" width={W - 40} height="126" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect x="20" y="382" width={W - 40} height="126" rx="14" fill="#0b1736" stroke="#8fb4e8" strokeWidth="2" />
         <text x="36" y="404" fill="#cbd5e1" fontSize="14" fontWeight="600">{live ? "Telescope view and Galileo's drawing" : "Galileo's drawing"}</text>
         <g transform={'translate(' + CX + ' ' + SY + ')'}>{drawJupiter(JR)}</g>
         {drawing.filter((d) => !d.hidden).map((d) => (

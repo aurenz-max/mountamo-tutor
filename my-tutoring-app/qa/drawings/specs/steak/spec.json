@@ -1,0 +1,24 @@
+{
+ "id": "steak",
+ "words": [
+  "steak",
+  "meat"
+ ],
+ "emoji": [
+  "🥩"
+ ],
+ "kind": "food",
+ "subject": "a raw red steak with a bone and a white edge",
+ "about": "Meat from a cow, before it is cooked.",
+ "shows": [
+  "food",
+  "meat",
+  "dinner",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is red food that you cook on a grill",
+  "stand_in": "🥩"
+ }
+}

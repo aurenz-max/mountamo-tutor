@@ -17,3 +17,26 @@ export function build() {
   });
   return m;
 }
+
+/** The teeth as a part of their own, over the lower edge of the blade. */
+function withTeeth() {
+  const m = build(), N = 46, w = 2.95 / N, low = [];
+  for (let i = 0; i < N; i++) { const x = 0.95 - i * w; low.push([x, -0.42], [x - w * 0.5, -0.505]); }
+  m.move(at(0, 0, 0, 10), () => m.part('teeth', () => m.ext({ pts: [[0.95, -0.36], ...low, [-2.0, -0.42], [-2.0, -0.36]].reverse(), from: 0.021, to: 0.035, mat: steel, over: 'blade' })));
+  return m;
+}
+
+export const views = {
+  topics: ['hand saw', 'handsaw', 'a saw cuts', 'saw cuts', 'saws cut'],
+  whole: { says: 'A saw cuts through wood.' },
+  parts: {
+    says: 'Push and pull the handle. Every tooth takes a tiny bite of wood.',
+    build: withTeeth,
+    shows: [
+      { name: 'Teeth', hue: 'pink', of: ['teeth'], tells: 'They bite little bits of wood.', at: [-1.81, -0.78, -0.12] },
+      { name: 'Blade', hue: 'cyan', of: ['blade'], tells: 'It is a long, flat piece of steel.', at: [0.39, 0.06, 0] },
+      { name: 'Bolts', hue: 'purple', of: ['bolts'], tells: 'They hold the blade in the handle.', at: [1, -0.13, 0.19] },
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is where your hand goes.', at: [1.6, -0.09, 0.1] },
+    ],
+  },
+};

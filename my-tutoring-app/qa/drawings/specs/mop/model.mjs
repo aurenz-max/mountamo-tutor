@@ -23,3 +23,16 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 2.6, frames: 24, build };
+
+export const views = {
+  topics: ['a mop', 'mops', 'mopping'],
+  whole: { says: 'A mop washes the floor.' },
+  parts: {
+    says: 'The strings soak up water. Push the handle to wash the floor.',
+    shows: [
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is long, so you don\u2019t bend down.', at: [0.14, 1.01, -0.12] },
+      { name: 'Head', hue: 'pink', of: ['head'], tells: 'It holds the strings together.', at: [-0.01, 0.69, 0] },
+      { name: 'Strings', hue: 'cyan', of: ['strings'], tells: 'They soak up the water.', at: [-0.43, 0.07, -0.09] },
+    ],
+  },
+};

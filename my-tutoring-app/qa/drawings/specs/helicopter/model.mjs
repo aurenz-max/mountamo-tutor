@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { mesh, smooth, tube } from '../../kit/shapes.mjs';
+import { hoses, motor, seat, shaft, tank } from '../../kit/workings.mjs';
 
 export const view = { from: [-13, 5, 17], to: [1.1, 1.9, 0], fov: 32, size: 1000 };
 export const ground = false;
@@ -48,3 +49,41 @@ function skid(m, side, tag) {
   for (const x of [-1.15, 0.75]) tube(m, smooth([[x, 0.75, side * 0.55], [x, 0.4, side * 0.92], [x, 0.0, z]], 8), 0.055, M.steel, { n: 12, ...more });
   tube(m, smooth([[-2.35, 0.24, z], [-2.05, 0.02, z], [-1.3, -0.04, z], [0.4, -0.04, z], [1.75, -0.04, z]], 24), 0.07, M.graphite, { n: 14, ...more });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** One engine turns both rotors, through the gears under the big one and a long shaft in the tail. */
+function inside(m) {
+  motor(m, { from: [0.62, 2.42, 0], to: [1.75, 2.36, 0], r: 0.27, part: 'engine', ribs: 6 });
+  m.part('gears', () => { m.move(at(0.1, 2.02, 0), () => m.lathe({ line: [[0.2, 0], [0.42, 0.06], [0.42, 0.26], [0.34, 0.32], [0.34, 0.5], [0.2, 0.66], [0.13, 0.86]], n: 36, mat: M.steel })); });
+  shaft(m, [0.42, 2.14, -0.3], [2.4, 2.1, -0.02], 0.05, 'tail-shaft'); shaft(m, [2.4, 2.1, 0], [5.95, 2.3, 0], 0.05, 'tail-shaft'); shaft(m, [5.95, 2.3, 0], [6.15, 2.75, 0], 0.05, 'tail-shaft');
+  tank(m, { x: [0.25, 1.35], y: [0.72, 1.2], z: [-0.6, 0.6], part: 'fuel' });
+  hoses(m, 'fuel', [[[1.2, 1.2, 0.3], [1.4, 1.6, 0.35], [1.35, 2.1, 0.2]]], 0.035);
+  for (const [x, zs] of [[-1.5, [-0.7, 0.12]], [-0.45, [-0.75, 0.1]]]) for (const z of zs) seat(m, { x, y: 0.98, z: [z, z + 0.58], s: 1.15 });
+}
+const spins = (s) => s.part === 'rotor' && s.tag !== 'house', small = (s) => s.part === 'tail' && (s.tag === 'small' || s.over === 'small');
+export const views = {
+  whole: { says: 'A helicopter can go straight up, and it can stay still in the air.' },
+  parts: {
+    says: 'The big rotor lifts it up. The small tail rotor stops it spinning round.',
+    shows: [
+      { name: 'Rotor', hue: 'orange', of: [spins], at: [-1.6, 3.38, 0.62], tells: 'It spins fast and lifts the helicopter.' },
+      { name: 'Tail rotor', hue: 'purple', of: [small], at: [6.15, 2.75, 0.24], tells: 'It keeps the helicopter pointing straight.' },
+      { name: 'Tail', hue: 'pink', of: ['tail'], at: [6.45, 3.2, 0.06], put: [102, 8], tells: 'It holds the small rotor.' },
+      { name: 'Body', hue: 'blue', of: ['body'], at: [1.7, 1.75, 0.68], tells: 'It is where people sit.' },
+      { name: 'Engine cover', hue: 'amber', of: ['rotor'], at: [0.7, 2.6, 0.42], put: [74, 14], tells: 'It covers the engine.' },
+      { name: 'Skids', hue: 'cyan', of: ['skids'], at: [0.9, -0.04, 1.14], tells: 'They are feet to land on.' },
+    ],
+  },
+  inside: {
+    says: 'One engine turns the big rotor. A long shaft in the tail turns the small rotor too.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Rotor', hue: 'orange', of: [spins, small], at: [-1.6, 3.38, 0.62], tells: 'It spins fast and lifts the helicopter.' },
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [1.35, 2.5, 0.22], put: [72, 20], tells: 'It makes the power.' },
+      { name: 'Gears', hue: 'purple', of: ['gears'], at: [0.12, 2.18, 0.42], put: [30, 26], tells: 'They turn the big rotor.' },
+      { name: 'Tail shaft', hue: 'cyan', of: ['tail-shaft'], at: [4.0, 2.19, 0.05], put: [92, 46], tells: 'It turns the small rotor.' },
+      { name: 'Fuel tank', hue: 'pink', of: ['fuel'], at: [0.95, 0.95, 0.62], tells: 'It holds the fuel for the engine.' },
+      { name: 'Seats', hue: 'blue', of: ['seats'], at: [-1.2, 1.5, 0.7], tells: 'They hold the pilot and helpers.' },
+    ],
+  },
+};

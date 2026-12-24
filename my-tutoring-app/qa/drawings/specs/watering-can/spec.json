@@ -1,0 +1,21 @@
+{
+ "id": "watering-can",
+ "words": [
+  "watering can"
+ ],
+ "emoji": [],
+ "kind": "tool",
+ "subject": "a blue watering can",
+ "about": "You pour water on plants with it.",
+ "shows": [
+  "garden",
+  "plants",
+  "water",
+  "tools",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "you pour water on the flowers with it"
+ }
+}

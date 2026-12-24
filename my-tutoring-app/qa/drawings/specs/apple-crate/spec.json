@@ -1,0 +1,22 @@
+{
+ "id": "apple-crate",
+ "words": [
+  "crate of apples",
+  "apple crate",
+  "box of apples"
+ ],
+ "emoji": [],
+ "kind": "food",
+ "subject": "a wooden crate full of red apples",
+ "about": "Farmers carry apples from the orchard in it.",
+ "shows": [
+  "farm",
+  "fruit",
+  "harvest",
+  "market"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "farmers carry fruit to market in it"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "volcano",
+ "words": [
+  "volcano",
+  "erupting volcano"
+ ],
+ "emoji": [
+  "🌋"
+ ],
+ "kind": "place",
+ "subject": "a volcano with red lava running down",
+ "about": "A mountain that can throw out hot melted rock.",
+ "shows": [
+  "mountains",
+  "hot",
+  "Earth",
+  "letter V"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it is a mountain that lets out hot melted rock",
+  "stand_in": "🌋"
+ }
+}

@@ -15,3 +15,18 @@ export function build() {
   m.part('top', () => m.box({ x: [-0.6, 0.6], y: [H - 0.04, H + 0.08], z: [-0.26, 0.26], r: 0.03, bevel: 0.025, mat: pale, over: ['front', 'back', 'stay'] }));
   return m;
 }
+
+export const views = {
+  topics: ['a ladder', 'ladders', 'stepladder'],
+  whole: { says: 'A ladder helps you reach high places.' },
+  parts: {
+    says: 'Climb the steps one at a time. The back legs stop it falling.',
+    shows: [
+      { name: 'Top', hue: 'pink', of: ['top'], tells: 'It is a place to put tools.', at: [-0.32, 2.7, -0.14] },
+      { name: 'Steps', hue: 'amber', of: ['steps'], tells: 'They are where your feet go.', at: [-0.34, 0.38, 0.47] },
+      { name: 'Front rails', hue: 'blue', of: ['front'], tells: 'They hold the ends of the steps.', at: [-0.58, -0.02, 0.49] },
+      { name: 'Back legs', hue: 'purple', of: ['back'], tells: 'They stop the ladder falling.', at: [-0.63, 0.73, -0.6] },
+      { name: 'Stays', hue: 'cyan', of: ['stays'], tells: 'They stop the legs sliding apart.', at: [-0.49, 1.08, -0.2] },
+    ],
+  },
+};

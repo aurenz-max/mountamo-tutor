@@ -1,0 +1,26 @@
+{
+ "id": "baguette",
+ "words": [
+  "baguette",
+  "french bread",
+  "bread",
+  "loaf"
+ ],
+ "emoji": [
+  "🥖"
+ ],
+ "kind": "food",
+ "subject": "a long crusty loaf of French bread",
+ "about": "A long thin loaf with a crisp crust.",
+ "shows": [
+  "food",
+  "baking",
+  "bakery",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is long and crusty and you eat it",
+  "stand_in": "🥖"
+ }
+}

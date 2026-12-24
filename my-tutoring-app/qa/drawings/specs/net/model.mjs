@@ -28,3 +28,17 @@ export function build() {
   }));
   return m;
 }
+
+export const views = {
+  topics: ['butterfly net', 'butterfly nets', 'bug net'],
+  whole: { says: 'A net catches a butterfly gently.' },
+  parts: {
+    says: 'Swing the handle. Air goes through the holes, but the butterfly does not.',
+    shows: [
+      { name: 'Butterfly', hue: 'orange', of: ['butterfly'], tells: 'It flies free again after you look.', at: [-1.06, 1.76, 0.61] },
+      { name: 'Hoop', hue: 'pink', of: ['hoop'], tells: 'It holds the bag open.', at: [0.71, 0.12, 0.2] },
+      { name: 'Bag', hue: 'cyan', of: ['bag'], tells: 'It is soft and full of holes.', at: [1.41, -0.78, -0.27] },
+      { name: 'Handle', hue: 'amber', of: ['handle'], tells: 'It is long, so you can reach.', at: [-2.32, -0.57, -0.13] },
+    ],
+  },
+};

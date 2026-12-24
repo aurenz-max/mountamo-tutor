@@ -1,0 +1,26 @@
+{
+ "id": "store",
+ "words": [
+  "store",
+  "shop",
+  "convenience store",
+  "grocery store"
+ ],
+ "emoji": [
+  "🏪"
+ ],
+ "kind": "place",
+ "subject": "a small store with a striped awning",
+ "about": "A place where people buy things.",
+ "shows": [
+  "community",
+  "shopping",
+  "buildings",
+  "places"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "you go there to buy things",
+  "stand_in": "🏪"
+ }
+}

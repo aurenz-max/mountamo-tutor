@@ -16,3 +16,17 @@ export function build() {
   m.part('butter', () => m.move(at(-0.02, T + 0.035, -0.02).multiply(turnY(24)), () => m.box({ x: [-0.24, 0.24], y: [0, 0.16], z: [-0.24, 0.24], r: 0.05, bevel: 0.04, mat: butter, over: [...prev, 'pool', 'drip'] })));
   return m;
 }
+
+export const views = {
+  topics: ['pancake', 'pancakes'],
+  whole: { says: 'Pancakes are flat, round and warm.' },
+  parts: {
+    says: 'Butter melts on the hot stack. Syrup runs down the sides.',
+    shows: [
+      { name: 'Butter', hue: 'orange', of: ['butter'], tells: 'It melts because the pancakes are hot.', at: [-0.07, 1.22, -0.02] },
+      { name: 'Syrup', hue: 'pink', of: ['syrup'], tells: 'It is sweet and runs down slowly.', at: [-0.42, 1.17, 0.41] },
+      { name: 'Pancakes', hue: 'amber', of: ['pancakes'], tells: 'They are made from flour, milk and eggs.', at: [-0.36, 0.07, 0.18] },
+      { name: 'Plate', hue: 'blue', of: ['plate'], tells: 'It catches the drips.', at: [-1.39, 0.06, -0.16] },
+    ],
+  },
+};

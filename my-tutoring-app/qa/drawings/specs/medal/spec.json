@@ -1,0 +1,24 @@
+{
+ "id": "medal",
+ "words": [
+  "medal",
+  "gold medal"
+ ],
+ "emoji": [
+  "🏅"
+ ],
+ "kind": "object",
+ "subject": "a gold medal on a red and blue ribbon",
+ "about": "A prize for someone who did very well.",
+ "shows": [
+  "winning",
+  "sports",
+  "prizes",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you win it as a prize and wear it round your neck",
+  "stand_in": "🏅"
+ }
+}

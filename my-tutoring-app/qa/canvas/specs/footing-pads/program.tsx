@@ -8,11 +8,23 @@ function Display({ params, lumina }) {
   // params.maxW: widest footing in squares; params.concrete: squares of concrete for all lots (0 = plenty);
   // params.piles: allow piles; params.rockDepth: squares down to rock; params.tests: Build taps (0 = no Build);
   // params.want: 'hold' | 'smallest'; params.showNumbers: show weights and what each soil square holds.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+
   const SOILS = {
-    sand: { holds: 2, fill: '#c9a45c', name: 'sand' },
-    gravel: { holds: 4, fill: '#8b8178', name: 'gravel' },
-    clay: { holds: 3, fill: '#9a5b3a', name: 'clay' },
-    mud: { holds: 1, fill: '#5b4636', name: 'mud' },
+    sand: { holds: 2, fill: '#86692f', name: 'sand' },
+    gravel: { holds: 4, fill: '#565b68', name: 'gravel' },
+    clay: { holds: 3, fill: '#6e3722', name: 'clay' },
+    mud: { holds: 1, fill: '#33271d', name: 'mud' },
   };
   const lots = (Array.isArray(params?.lots) && params.lots.length ? params.lots : [{ load: 8, soil: 'sand', start: 1 }]).slice(0, 2);
   const maxW = Number.isInteger(params?.maxW) ? params.maxW : (lots.length > 1 ? 6 : 8);
@@ -99,10 +111,16 @@ function Display({ params, lumina }) {
     const cols = l.load > 12 ? 6 : 4;
     return (
       <g>
-        <rect x={cx - hw / 2} y={base - hh} width={hw} height={hh} fill="#334155" stroke="#94a3b8" strokeWidth="2.5" />
-        <path d={'M ' + (cx - hw / 2 - 14) + ' ' + (base - hh) + ' L ' + cx + ' ' + (base - hh - 60) + ' L ' + (cx + hw / 2 + 14) + ' ' + (base - hh) + ' Z'} fill="#b91c1c" stroke="#7f1d1d" strokeWidth="2" />
+        <rect x={cx - hw / 2} y={base - hh} width={hw} height={hh} fill="#17233d" stroke="#e8b48c" strokeWidth="2.5" />
+        {[-1, 1].map(k => <g key={k}>
+          <rect x={k < 0 ? cx - hw / 2 : cx + hw / 2 - 10} y={base - hh} width="10" height={hh} fill="#8f3d20" />
+          {Array.from({ length: Math.floor(hh / 9) }, (_, r) => <path key={r} d={`M ${k < 0 ? cx - hw / 2 : cx + hw / 2 - 10} ${base - hh + 9 * (r + 1)} h 10 m -5 0 v ${r % 2 ? -9 : 0}`} stroke="#e8b48c" strokeOpacity="0.6" strokeWidth="1" />)}
+        </g>)}
+        <path d={`M ${cx - hw / 2 + 10} ${base - 2} H ${cx + hw / 2 - 10}`} stroke="#b06a2c" strokeWidth="4" />
+        {paint('#8e2a22', <path d={'M ' + (cx - hw / 2 - 14) + ' ' + (base - hh) + ' L ' + cx + ' ' + (base - hh - 60) + ' L ' + (cx + hw / 2 + 14) + ' ' + (base - hh) + ' Z'} />)}
+        {[1, 2, 3].map(r => <path key={r} d={`M ${cx - (hw / 2 + 14) * (r / 4)} ${base - hh - 60 + 15 * r} H ${cx + (hw / 2 + 14) * (r / 4)}`} stroke="#f0a098" strokeOpacity="0.45" strokeWidth="1.6" strokeDasharray="9 3" />)}
         {Array.from({ length: l.load }, (_, k) => (
-          <rect key={k} x={cx - (cols * 22) / 2 + (k % cols) * 22 + 2} y={base - 26 - Math.floor(k / cols) * 22} width="18" height="18" rx="3" fill="#64748b" stroke="#94a3b8" strokeWidth="1" />
+          <rect key={k} x={cx - (cols * 22) / 2 + (k % cols) * 22 + 2} y={base - 26 - Math.floor(k / cols) * 22} width="18" height="18" rx="3" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1" />
         ))}
         {showNumbers && (
           <g>
@@ -117,14 +135,17 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Footing Yard" caption={'Drag the end of a footing to make it wider or narrower.' + (piles ? ' Drag a pile down.' : '') + (tests !== 0 ? ' Tap Build.' : '')}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        {night(W, H, GROUND)}
         {lots.map((l, i) => {
           const cx = centers[i], half = lots.length > 1 ? 165 : 340;
           return (
             <g key={'soil' + i}>
-              <rect x={cx - half} y={GROUND} width={half * 2} height={H - GROUND} fill={soilOf(l).fill} />
-              {piles && <rect x={cx - half} y={GROUND + rockDepth * SQ + 12} width={half * 2} height={H - GROUND - rockDepth * SQ} fill="#6b7280" />}
-              {piles && <text x={cx - half + 14} y={GROUND + rockDepth * SQ + 40} fill="#0f172a" fontSize="15" fontWeight="700">rock</text>}
+              <rect x={cx - half} y={GROUND} width={half * 2} height={H - GROUND} fill={soilOf(l).fill} /><rect x={cx - half} y={GROUND} width={half * 2} height={H - GROUND} fill={Art.fill.shade} opacity="0.6" />
+              {Array.from({ length: Math.floor(half / 5) }, (_, k) => <circle key={k} cx={cx - half + 12 + (Math.abs(Math.sin(k * 12.9 + 1)) * 4375 % 1) * (half * 2 - 24)} cy={GROUND + 28 + (Math.abs(Math.sin(k * 78.2 + 2)) * 4375 % 1) * (H - GROUND - 90)} r={1.4 + (k % 3) * 0.7} fill={Art.line(soilOf(l).fill)} opacity="0.45" />)}
+              <path d={`M ${cx - half} ${GROUND} H ${cx + half}`} stroke={Art.line(soilOf(l).fill)} strokeWidth="2" />
+              {piles && <rect x={cx - half} y={GROUND + rockDepth * SQ + 12} width={half * 2} height={H - GROUND - rockDepth * SQ} fill="#46536b" stroke="#aebbd3" strokeWidth="1.6" />}
+              {piles && <text x={cx - half + 14} y={GROUND + rockDepth * SQ + 40} fill="#f1f5f9" fontSize="15" fontWeight="700">rock</text>}
               <rect x={cx - half + 10} y={H - 44} width={showNumbers ? 190 : 84} height="32" rx="8" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
               <text x={cx - half + 22} y={H - 22} fill="#e2e8f0" fontSize="15" fontWeight="600">{soilOf(l).name}{showNumbers ? ': ' + soilOf(l).holds + ' per square' : ''}</text>
             </g>
@@ -140,11 +161,11 @@ function Display({ params, lumina }) {
           return (
             <g key={'lot' + i}>
               {piles && depths[i] > 0 && [left + 10, left + w * SQ - 22].map((px, k) => (
-                <rect key={k} x={px} y={GROUND + 20 + sink} width="12" height={depths[i] * SQ + 4} fill="#9ca3af" stroke="#e5e7eb" strokeWidth="1" />
+                <rect key={k} x={px} y={GROUND + 20 + sink} width="12" height={depths[i] * SQ + 4} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1" />
               ))}
               <g transform={'translate(0,' + sink + ')'}>
                 {Array.from({ length: w }, (_, k) => (
-                  <rect key={k} x={left + k * SQ} y={GROUND} width={SQ} height="22" fill="#94a3b8" stroke="#475569" strokeWidth="1.5" />
+                  <rect key={k} x={left + k * SQ} y={GROUND} width={SQ} height="22" fill="#8793a8" stroke="#334155" strokeWidth="1.5" />
                 ))}
                 {house(i, cx, 0)}
               </g>

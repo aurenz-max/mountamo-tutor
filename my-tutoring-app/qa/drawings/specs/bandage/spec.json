@@ -1,0 +1,25 @@
+{
+ "id": "bandage",
+ "words": [
+  "bandage",
+  "band aid",
+  "plaster"
+ ],
+ "emoji": [
+  "🩹"
+ ],
+ "kind": "object",
+ "subject": "a sticky bandage",
+ "about": "A soft strip that covers a small cut.",
+ "shows": [
+  "health",
+  "doctor",
+  "first aid",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "you stick it on a cut",
+  "stand_in": "🩹"
+ }
+}

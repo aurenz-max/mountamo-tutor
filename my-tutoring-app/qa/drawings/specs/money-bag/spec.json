@@ -1,0 +1,25 @@
+{
+ "id": "money-bag",
+ "words": [
+  "money bag",
+  "bag of money",
+  "treasure"
+ ],
+ "emoji": [
+  "💰"
+ ],
+ "kind": "object",
+ "subject": "a brown cloth bag with a gold coin sign",
+ "about": "A sack full of money, tied with a string.",
+ "shows": [
+  "money",
+  "treasure",
+  "bank",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is a tied sack full of coins",
+  "stand_in": "💰"
+ }
+}

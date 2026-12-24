@@ -1,0 +1,24 @@
+{
+ "id": "fishing-rod",
+ "words": [
+  "fishing rod",
+  "fishing pole"
+ ],
+ "emoji": [
+  "🎣"
+ ],
+ "kind": "tool",
+ "subject": "a fishing rod with a reel, a line and a hook",
+ "about": "You hold the rod and wait for a fish to bite.",
+ "shows": [
+  "fishing",
+  "lakes",
+  "tools",
+  "food"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "you hold it over the water to catch a fish",
+  "stand_in": "🎣"
+ }
+}

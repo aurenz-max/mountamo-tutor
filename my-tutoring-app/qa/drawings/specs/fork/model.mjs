@@ -16,3 +16,15 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['a fork', 'forks'],
+  whole: { says: 'A fork picks up food.' },
+  parts: {
+    says: 'Push the tines into the food. Lift it with the handle.',
+    shows: [
+      { name: 'Tines', hue: 'pink', of: ['points'], tells: 'They are the thin points.', at: [-1.42, 0.33, 0.62] },
+      { name: 'Handle', hue: 'blue', of: ['fork'], tells: 'It is for holding.', at: [-0.86, -0.14, -0.07] },
+    ],
+  },
+};

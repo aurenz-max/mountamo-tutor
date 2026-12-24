@@ -1,0 +1,24 @@
+{
+ "id": "shield",
+ "words": [
+  "shield"
+ ],
+ "emoji": [
+  "🛡️"
+ ],
+ "kind": "object",
+ "subject": "a blue and silver shield",
+ "about": "A knight holds it up to stay safe.",
+ "shows": [
+  "knights",
+  "castles",
+  "safety",
+  "letter S",
+  "long e"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "a knight holds it up to keep safe",
+  "stand_in": "🛡️"
+ }
+}

@@ -19,3 +19,35 @@ export function build() {
   m.part('cord', () => m.hose({ pts: smooth([[0.45, 0.04, -0.1], [0.9, 0.03, 0.1], [1.2, 0.03, -0.2], [1.6, 0.03, -0.1]], 16), r: 0.022, mat: paint('#232a38', 0.3) }));
   return m;
 }
+
+/** The bulb in its socket, and the wire that brings it electricity through the base. */
+function inside(m) {
+  const metal = { color: '#c3ccd8', metal: 1, gloss: 0.6 }, glass = { color: '#fff6d8', glow: 1, gloss: 0 };
+  m.part('wire', () => m.hose({ pts: smooth([[0.45, 0.04, -0.1], [0.2, 0.05, -0.05], [0.02, 0.2, 0], [0, 0.6, 0], [0, 1.2, 0], [0, 1.62, 0]], 24), r: 0.022, mat: metal }));
+  m.part('socket', () => turned(m, [[0.001, 1.6], [0.1, 1.6], [0.13, 1.64], [0.13, 1.8], [0.1, 1.83], [0.001, 1.83]], { n: 36, mat: metal, tag: 'socket' }));
+  m.part('bulb', () => turned(m, smooth([[0.09, 1.82], [0.1, 1.88], [0.2, 2.02], [0.25, 2.16], [0.2, 2.31], [0.1, 2.38], [0.001, 2.4]], 24), { n: 44, mat: glass, over: 'socket' }));
+}
+
+export const views = {
+  topics: ['table lamp', 'desk lamp', 'a lamp', 'lamps'],
+  whole: { says: 'A lamp lights up a dark room.' },
+  parts: {
+    says: 'The base stands still. The shade makes the light soft.',
+    shows: [
+      { name: 'Shade', hue: 'amber', of: ['shade'], tells: 'It makes the bright light soft.', at: [0.18, 2.47, -0.02] },
+      { name: 'Neck', hue: 'pink', of: [(s) => s.tag === 'neck'], tells: 'It holds up the bulb and shade.', at: [0, 1.26, 0.01] },
+      { name: 'Base', hue: 'blue', of: [(s) => s.tag === 'body'], tells: 'It is heavy, so the lamp stands.', at: [0, 0.59, 0.01] },
+      { name: 'Foot', hue: 'purple', of: [(s) => s.tag === 'foot'], tells: 'It sits flat on the table.', at: [0.34, 0.03, 0.05] },
+      { name: 'Cord', hue: 'cyan', of: ['cord'], tells: 'It goes to the plug in the wall.', at: [0.96, -0.01, -0.08] },
+    ],
+  },
+  inside: {
+    says: 'Electricity comes along the wire, up through the base, to the bulb. The bulb gets hot and shines.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Bulb', hue: 'amber', of: ['bulb'], tells: 'It shines when electricity runs through it.', at: [0.05, 1.83, 0.03] },
+      { name: 'Socket', hue: 'purple', of: ['socket'], tells: 'It holds the bulb.', at: [0.02, 1.71, 0] },
+      { name: 'Wire', hue: 'cyan', of: ['wire', 'cord'], tells: 'It brings electricity to the bulb.', at: [1, 0.03, 0.04] },
+    ],
+  },
+};

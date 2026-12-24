@@ -1,0 +1,26 @@
+{
+ "id": "water-lily",
+ "words": [
+  "water lily",
+  "lotus",
+  "lily pad",
+  "lotus flower"
+ ],
+ "emoji": [
+  "🪷"
+ ],
+ "kind": "plant",
+ "subject": "a pink water lily on a green lily pad",
+ "about": "A flower that floats on a pond.",
+ "shows": [
+  "flowers",
+  "ponds",
+  "pink",
+  "frogs"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it floats on a pond and a frog may sit beside it",
+  "stand_in": "🪷"
+ }
+}

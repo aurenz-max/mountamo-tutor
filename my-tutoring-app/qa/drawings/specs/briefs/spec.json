@@ -1,0 +1,25 @@
+{
+ "id": "briefs",
+ "words": [
+  "underwear",
+  "underpants",
+  "briefs",
+  "pants"
+ ],
+ "emoji": [
+  "🩲"
+ ],
+ "kind": "clothes",
+ "subject": "a pair of blue and white striped underpants",
+ "about": "You wear them under your other clothes.",
+ "shows": [
+  "clothes",
+  "getting dressed",
+  "letter U"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you put them on first, under your other clothes",
+  "stand_in": "🩲"
+ }
+}
