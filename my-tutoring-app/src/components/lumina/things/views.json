@@ -2151,6 +2151,95 @@
    }
   }
  },
+ "brain": {
+  "words": [
+   "brain",
+   "brains"
+  ],
+  "width": 1584,
+  "height": 1394,
+  "views": {
+   "whole": {
+    "file": "brain-whole-71ebca5a.webp",
+    "from": "d5d216945a1cfcba",
+    "says": "This is a brain. Yours is soft, and your skull keeps it safe.",
+    "labels": []
+   },
+   "parts": {
+    "file": "brain-parts-b97a098b.webp",
+    "from": "f5a5600eed5dd4c5",
+    "says": "Each part of your brain is busy with its own jobs.",
+    "labels": [
+     {
+      "name": "Front part",
+      "color": "#60a5fa",
+      "x": 26.3,
+      "y": 38.5,
+      "tells": "It helps you plan and choose.",
+      "put": {
+       "x": 3.4,
+       "y": 25.6
+      }
+     },
+     {
+      "name": "Top part",
+      "color": "#fbbf24",
+      "x": 70.2,
+      "y": 33.3,
+      "tells": "It feels what you touch.",
+      "put": {
+       "x": 90,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Back part",
+      "color": "#f472b6",
+      "x": 88.4,
+      "y": 49.7,
+      "tells": "It works out what you see.",
+      "put": {
+       "x": 102.1,
+       "y": 59.1
+      }
+     },
+     {
+      "name": "Side part",
+      "color": "#22d3ee",
+      "x": 50.9,
+      "y": 61.3,
+      "tells": "It works out what you hear.",
+      "put": {
+       "x": 34.5,
+       "y": 77.4
+      }
+     },
+     {
+      "name": "Little brain",
+      "color": "#c084fc",
+      "x": 82.7,
+      "y": 70.8,
+      "tells": "It helps you keep your balance.",
+      "put": {
+       "x": 97.8,
+       "y": 80.5
+      }
+     },
+     {
+      "name": "Brain stem",
+      "color": "#fb923c",
+      "x": 58.9,
+      "y": 81.1,
+      "tells": "It keeps you breathing, even asleep.",
+      "put": {
+       "x": 41.2,
+       "y": 89.6
+      }
+     }
+    ]
+   }
+  }
+ },
  "bread": {
   "words": [
    "loaf of bread",
@@ -7868,6 +7957,137 @@
    }
   }
  },
+ "eyeball": {
+  "words": [
+   "eye",
+   "eyes",
+   "eyeball",
+   "eyesight"
+  ],
+  "width": 1548,
+  "height": 1376,
+  "views": {
+   "whole": {
+    "file": "eyeball-whole-9f4234e7.webp",
+    "from": "29a24ae98c5802ea",
+    "says": "This is a whole eye. Most of it hides in your head.",
+    "labels": []
+   },
+   "parts": {
+    "file": "eyeball-parts-0d1490e9.webp",
+    "from": "812e80865eb0a1e4",
+    "says": "Light goes in through the dark hole in the middle.",
+    "labels": [
+     {
+      "name": "Pupil",
+      "color": "#fbbf24",
+      "x": 6.4,
+      "y": 55.6,
+      "tells": "It is a hole that lets light in.",
+      "put": {
+       "x": -5.7,
+       "y": 62.2
+      }
+     },
+     {
+      "name": "Iris",
+      "color": "#60a5fa",
+      "x": 11.8,
+      "y": 45.1,
+      "tells": "It is the part with the color.",
+      "put": {
+       "x": -4.3,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "White part",
+      "color": "#cbd5e1",
+      "x": 36.2,
+      "y": 38.6,
+      "tells": "It is tough and keeps the shape.",
+      "put": {
+       "x": 8.8,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Muscles",
+      "color": "#f472b6",
+      "x": 68,
+      "y": 56.4,
+      "tells": "They turn your eye to look around.",
+      "put": {
+       "x": 80.6,
+       "y": 74.4
+      }
+     },
+     {
+      "name": "Eye nerve",
+      "color": "#c084fc",
+      "x": 91.2,
+      "y": 52.1,
+      "tells": "It sends the picture to your brain.",
+      "put": {
+       "x": 94,
+       "y": 62.2
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "eyeball-inside-ec406124.webp",
+    "from": "53ad2ace081da7ea",
+    "says": "The lens makes a tiny picture on the back of your eye. It is upside down!",
+    "labels": [
+     {
+      "name": "Lens",
+      "color": "#22d3ee",
+      "x": 28.8,
+      "y": 42.9,
+      "tells": "It makes the picture sharp.",
+      "put": {
+       "x": 11.9,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Iris",
+      "color": "#60a5fa",
+      "x": 20.7,
+      "y": 43.8,
+      "tells": "It makes the hole big or small.",
+      "put": {
+       "x": 11.9,
+       "y": 31.7
+      }
+     },
+     {
+      "name": "Back wall",
+      "color": "#fbbf24",
+      "x": 44,
+      "y": 35.1,
+      "tells": "It catches the light.",
+      "put": {
+       "x": 34.5,
+       "y": 25.6
+      }
+     },
+     {
+      "name": "Eye nerve",
+      "color": "#c084fc",
+      "x": 74.2,
+      "y": 48.1,
+      "tells": "It sends the picture to your brain.",
+      "put": {
+       "x": 91.3,
+       "y": 62.2
+      }
+     }
+    ]
+   }
+  }
+ },
  "fan": {
   "words": [
    "fan",
@@ -10592,6 +10812,156 @@
       "x": 15.2,
       "y": 61.7,
       "tells": "It is wide and makes shade."
+     }
+    ]
+   }
+  }
+ },
+ "heart-organ": {
+  "words": [
+   "heart pumps",
+   "heart pump",
+   "heart beats",
+   "heart beat",
+   "heartbeat",
+   "heart works",
+   "heart work",
+   "your heart",
+   "human heart",
+   "heart and blood",
+   "inside a heart",
+   "the heart"
+  ],
+  "width": 1288,
+  "height": 1516,
+  "views": {
+   "whole": {
+    "file": "heart-organ-whole-47907449.webp",
+    "from": "244c821b9e4ce622",
+    "says": "This is a real heart. It is as big as your fist.",
+    "labels": []
+   },
+   "parts": {
+    "file": "heart-organ-parts-aa1c7e10.webp",
+    "from": "1844cd7fc7f2eb32",
+    "says": "Your heart is a pump. Tubes carry blood in and out.",
+    "labels": [
+     {
+      "name": "Big tube",
+      "color": "#f472b6",
+      "x": 40.7,
+      "y": 24.3,
+      "tells": "It takes blood to all of you.",
+      "put": {
+       "x": 27.8,
+       "y": 1.2
+      }
+     },
+     {
+      "name": "Lung tube",
+      "color": "#22d3ee",
+      "x": 53.8,
+      "y": 36.2,
+      "tells": "It takes blood to your lungs.",
+      "put": {
+       "x": 83.2,
+       "y": 19.5
+      }
+     },
+     {
+      "name": "Return tubes",
+      "color": "#60a5fa",
+      "x": 21.6,
+      "y": 25.9,
+      "tells": "They bring blood back to the heart.",
+      "put": {
+       "x": 0.5,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Right side",
+      "color": "#c084fc",
+      "x": 30.9,
+      "y": 61.5,
+      "tells": "It pumps blood to your lungs.",
+      "put": {
+       "x": -2,
+       "y": 71.3
+      }
+     },
+     {
+      "name": "Left side",
+      "color": "#fb923c",
+      "x": 64.5,
+      "y": 58.3,
+      "tells": "It pumps blood to your whole body.",
+      "put": {
+       "x": 91.3,
+       "y": 50
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "heart-organ-inside-465788ac.webp",
+    "from": "fd6869e109ef8127",
+    "says": "A heart has four rooms. Little doors keep blood going one way.",
+    "labels": [
+     {
+      "name": "Top rooms",
+      "color": "#22d3ee",
+      "x": 21.6,
+      "y": 47.3,
+      "tells": "They fill up with blood first.",
+      "put": {
+       "x": 2.1,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Little doors",
+      "color": "#fbbf24",
+      "x": 31.4,
+      "y": 57.6,
+      "tells": "They shut so blood cannot go back.",
+      "put": {
+       "x": 5.9,
+       "y": 68.3
+      }
+     },
+     {
+      "name": "Right pump",
+      "color": "#c084fc",
+      "x": 37.5,
+      "y": 71.8,
+      "tells": "It squeezes blood to your lungs.",
+      "put": {
+       "x": 11.5,
+       "y": 80.5
+      }
+     },
+     {
+      "name": "Left pump",
+      "color": "#fb923c",
+      "x": 62.6,
+      "y": 67.4,
+      "tells": "It squeezes the hardest.",
+      "put": {
+       "x": 83.2,
+       "y": 68.3
+      }
+     },
+     {
+      "name": "Ways out",
+      "color": "#f472b6",
+      "x": 61.7,
+      "y": 31,
+      "tells": "They carry the blood away.",
+      "put": {
+       "x": 79.2,
+       "y": 19.5
+      }
      }
     ]
    }
@@ -13431,6 +13801,129 @@
       "x": 50.7,
       "y": 96.9,
       "tells": "It keeps your hands clean."
+     }
+    ]
+   }
+  }
+ },
+ "lungs": {
+  "words": [
+   "lung",
+   "lungs",
+   "breathe air",
+   "you breathe",
+   "we breathe",
+   "people breathe",
+   "breathing"
+  ],
+  "width": 1862,
+  "height": 1626,
+  "views": {
+   "whole": {
+    "file": "lungs-whole-b9fd7559.webp",
+    "from": "a02d025aae342c89",
+    "says": "You have two lungs. They fill with air when you breathe in.",
+    "labels": []
+   },
+   "parts": {
+    "file": "lungs-parts-39a760f5.webp",
+    "from": "e64d5c4c9eea1485",
+    "says": "Air goes down the windpipe and into both lungs.",
+    "labels": [
+     {
+      "name": "Windpipe",
+      "color": "#22d3ee",
+      "x": 59.4,
+      "y": 31.2,
+      "tells": "It is the tube air goes down.",
+      "put": {
+       "x": 76.5,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Right lung",
+      "color": "#60a5fa",
+      "x": 40.7,
+      "y": 58.1,
+      "tells": "It is a bit bigger.",
+      "put": {
+       "x": 16.9,
+       "y": 53
+      }
+     },
+     {
+      "name": "Left lung",
+      "color": "#c084fc",
+      "x": 77.8,
+      "y": 50,
+      "tells": "It leaves room for your heart.",
+      "put": {
+       "x": 96.7,
+       "y": 43.9
+      }
+     },
+     {
+      "name": "Breathing muscle",
+      "color": "#fb923c",
+      "x": 63,
+      "y": 82.8,
+      "tells": "It pulls down to let air in.",
+      "put": {
+       "x": 40.8,
+       "y": 92.7
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "lungs-inside-91d96b65.webp",
+    "from": "6923b2e2cdd4b22f",
+    "says": "The tubes split like a tree. Tiny bags at the ends take in the air.",
+    "labels": [
+     {
+      "name": "Windpipe",
+      "color": "#22d3ee",
+      "x": 59.4,
+      "y": 18.6,
+      "tells": "It is the tube air goes down.",
+      "put": {
+       "x": 76.5,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Big branches",
+      "color": "#60a5fa",
+      "x": 56.5,
+      "y": 34.1,
+      "tells": "They take air to each lung.",
+      "put": {
+       "x": 35.7,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Small branches",
+      "color": "#c084fc",
+      "x": 44.6,
+      "y": 51.8,
+      "tells": "They get thinner and thinner.",
+      "put": {
+       "x": 22,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Air bags",
+      "color": "#fbbf24",
+      "x": 77.5,
+      "y": 66.6,
+      "tells": "They pass air into your blood.",
+      "put": {
+       "x": 92.7,
+       "y": 77.4
+      }
      }
     ]
    }
@@ -20751,6 +21244,122 @@
       "x": 53.6,
       "y": 16.6,
       "tells": "They pull the shoe tight."
+     }
+    ]
+   }
+  }
+ },
+ "skeleton": {
+  "words": [
+   "skeleton",
+   "skeletons",
+   "bones in your body",
+   "bones in our body",
+   "your bones",
+   "our bones",
+   "human bones"
+  ],
+  "width": 1224,
+  "height": 1906,
+  "views": {
+   "whole": {
+    "file": "skeleton-whole-860ad9f0.webp",
+    "from": "8e60a8b8ae71ce0e",
+    "says": "These are the bones inside you. There are about two hundred.",
+    "labels": []
+   },
+   "parts": {
+    "file": "skeleton-parts-481c14bc.webp",
+    "from": "2607032c9f3cc0ac",
+    "says": "Bones hold you up. They meet at joints, so you can bend.",
+    "labels": [
+     {
+      "name": "Skull",
+      "color": "#fbbf24",
+      "x": 31.6,
+      "y": 8.6,
+      "tells": "It keeps your brain safe.",
+      "put": {
+       "x": 45.6,
+       "y": 1.2
+      }
+     },
+     {
+      "name": "Ribs",
+      "color": "#22d3ee",
+      "x": 33.5,
+      "y": 25.3,
+      "tells": "They guard your heart and lungs.",
+      "put": {
+       "x": 47,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Backbone",
+      "color": "#c084fc",
+      "x": 31.6,
+      "y": 37,
+      "tells": "It holds you up and bends.",
+      "put": {
+       "x": 3.5,
+       "y": 31.7
+      }
+     },
+     {
+      "name": "Arm bones",
+      "color": "#60a5fa",
+      "x": 19.3,
+      "y": 21.2,
+      "tells": "They help you reach and lift.",
+      "put": {
+       "x": 2.1,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Hand bones",
+      "color": "#fb923c",
+      "x": 9,
+      "y": 50.8,
+      "tells": "They bend so you can hold things.",
+      "put": {
+       "x": 3.4,
+       "y": 59.1
+      }
+     },
+     {
+      "name": "Hip bones",
+      "color": "#f472b6",
+      "x": 39.4,
+      "y": 42,
+      "tells": "They join your legs to your back.",
+      "put": {
+       "x": 67,
+       "y": 31.7
+      }
+     },
+     {
+      "name": "Leg bones",
+      "color": "#60a5fa",
+      "x": 23.7,
+      "y": 74.7,
+      "tells": "They are the longest bones you have.",
+      "put": {
+       "x": 4.8,
+       "y": 71.3
+      }
+     },
+     {
+      "name": "Foot bones",
+      "color": "#fb923c",
+      "x": 23.2,
+      "y": 94.3,
+      "tells": "They help you stand and push off.",
+      "put": {
+       "x": 41.2,
+       "y": 101.8
+      }
      }
     ]
    }

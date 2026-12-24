@@ -1,0 +1,25 @@
+{
+ "id": "lungs",
+ "words": [
+  "lungs",
+  "lung",
+  "human lungs"
+ ],
+ "emoji": [
+  "🫁"
+ ],
+ "kind": "object",
+ "subject": "two human lungs with the windpipe",
+ "about": "You breathe with them.",
+ "shows": [
+  "body",
+  "organs",
+  "breathing",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "they fill with air when you breathe in",
+  "stand_in": "🫁"
+ }
+}
