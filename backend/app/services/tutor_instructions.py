@@ -185,7 +185,8 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     credit = "Say yes and the good thing that just happened, in one short, happy sentence of ten words at most, without listing every part or saying that it was checked. Then stop: the app moves on, so say nothing about what comes next."
     checked = (workspace.get("lastResponse") or {}).get("correct") if task.get("phase") == "checked" else None
     if checked is True:
-        return f"Their try is right. {credit}"
+        return f"Their try is right. {credit}" + ("" if alone else " If they are only talking, answer in a few happy words: this one is done, so there "
+                                                  "is nothing left to try or work out.")
     # A checked try that was wrong leaves the item open: the child is still on it, and often says so ("I'm stuck").
     if task.get("phase") != "working" and checked is not False:
         return ""
@@ -311,7 +312,8 @@ def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: An
     if demand.get("constraints") and not right:
         facts.append(f"Keep to this: {demand['constraints']}")
     words = "one sentence, ten words at most" if right else "two short sentences, twenty words at most in all"
-    return {"instructions": alone(grade_level),
+    # `praise`: said once more when the child talked over its start (openai_live.py).
+    return {"instructions": alone(grade_level), **({"praise": "yes"} if right else {}),
             "text": "\n".join(facts) + f"\n\nThese facts are for you; the child hears only your line. Your line: {reply} Use {words}."}
 
 
