@@ -53,13 +53,7 @@ function Display({ params, lumina }) {
   const car = x => <g transform={`translate(${x} 312)`}>
     <Art.Shadow x={-48} y={4} w={110} />
     <Art.Bounce play={press.n || null} kind="squash">
-    <path d="M -78 -44 L -66 -70 H -30 L -16 -44 Z" fill="#fca5a5" stroke="#ff6e6e" strokeWidth="3" />
-    <path d="M -72 -46 L -63 -66 H -50 L -50 -46 Z" fill={Art.fill.glass} />
-    <rect x="-96" y="-44" width="96" height="34" rx="12" fill="#ef4444" stroke="#ff6e6e" strokeWidth="3" />
-    <rect x="-96" y="-44" width="96" height="34" rx="12" fill={Art.fill.shade} />
-    <circle cx="-74" cy="-8" r="13" fill="#1e293b" /><circle cx="-24" cy="-8" r="13" fill="#1e293b" />
-    <circle cx="-74" cy="-8" r="5" fill="#cbd5e1" /><circle cx="-24" cy="-8" r="5" fill="#cbd5e1" />
-    <circle cx="-4" cy="-32" r="5" fill="#fde047" />
+    <g transform="translate(-50 -23) scale(-1 1)"><Drawn lift thing="car" textAnchor="middle" dominantBaseline="central" fontSize="78" style={{ filter: 'hue-rotate(150deg) saturate(1.3)' }}>🚗</Drawn></g>
     </Art.Bounce>
   </g>;
 
@@ -74,11 +68,11 @@ function Display({ params, lumina }) {
         <path d={`M 0 280 H ${W}`} stroke="#f8fafc" strokeWidth="4" strokeDasharray="26 18" />
         {Array.from({ length: 5 }, (_, i) => <rect key={i} x={CROSS_A + i * 20} y="232" width="12" height="96" fill="#f8fafc" />)}
         <rect x={LINE - 4} y="232" width="8" height="96" fill="#fde047" />
-        <g transform={`translate(${HOME + 44} 230)`}><Art.Shadow x={0} y={0} w={100} /><path d="M -40 0 V -76 L 0 -110 L 40 -76 V 0 Z" fill="#fde68a" stroke="#ffe26e" strokeWidth="4" /><path d="M -40 0 V -76 L 0 -110 L 40 -76 V 0 Z" fill={Art.fill.shade} /><path d="M -44 -72 L 0 -114 L 44 -72" fill="none" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /><rect x="-12" y="-40" width="24" height="40" fill="#92400e" /><rect x="-12" y="-40" width="24" height="40" fill={Art.fill.wood} opacity="0.6" /></g>
+        <g transform={`translate(${HOME + 44} 230)`}><Art.Shadow x={0} y={0} w={100} /><Drawn lift x="-12" y="-44" textAnchor="middle" dominantBaseline="central" fontSize="104">🏠</Drawn></g>
         {light !== 'none' && <g transform={`translate(${LINE - 30} 110)`}><rect x="-4" y="40" width="8" height="80" fill="#334155" /><rect x="-4" y="40" width="8" height="80" fill={Art.fill.cylinder} /><rect x="-24" y="-48" width="48" height="104" rx="10" fill="#1e293b" /><rect x="-24" y="-48" width="48" height="104" rx="10" fill={Art.fill.metal} opacity="0.35" />
           {lamp('#ef4444', -28, light === 'red')}{lamp('#f59e0b', 3, light === 'amber')}{lamp('#22c55e', 34, light === 'green')}</g>}
-        {ducks && duckPhase !== 'over' && [0, 1, 2].map(k => <Drawn lift key={k} x={duckPhase === 'crossing' ? duckX(k) : CROSS_A + 30 + k * 26} y={duckPhase === 'crossing' ? 300 - k * 22 : 208} fontSize="50" textAnchor="middle" style={{ transition: 'x 1s, y 1s' }}>🦆</Drawn>)}
-        {ducks && duckPhase === 'over' && [0, 1, 2].map(k => <Drawn lift key={k} x={CROSS_A + 30 + k * 26} y={372} fontSize="50" textAnchor="middle">🦆</Drawn>)}
+        {ducks && duckPhase !== 'over' && [0, 1, 2].map(k => <Drawn lift key={k} x={duckPhase === 'crossing' ? duckX(k) : CROSS_A + 30 + k * 26} y={duckPhase === 'crossing' ? 300 - k * 22 : 208} fontSize="38" textAnchor="middle" style={{ transition: 'x 1s, y 1s' }}>🦆</Drawn>)}
+        {ducks && duckPhase === 'over' && [0, 1, 2].map(k => <Drawn lift key={k} x={CROSS_A + 30 + k * 26} y={372} fontSize="38" textAnchor="middle">🦆</Drawn>)}
         {car(live)}
         <g {...hold.bind('go')} aria-label="go pedal">
           <rect x="22" y="350" width="150" height="92" fill="transparent" />
