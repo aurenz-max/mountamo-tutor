@@ -1,0 +1,26 @@
+{
+ "id": "thunderstorm",
+ "words": [
+  "thunderstorm",
+  "storm",
+  "thunder",
+  "storm cloud"
+ ],
+ "emoji": [
+  "⛈️"
+ ],
+ "kind": "nature",
+ "subject": "a dark cloud with lightning and rain",
+ "about": "A storm with rain, lightning and a loud boom.",
+ "shows": [
+  "weather",
+  "rain",
+  "lightning",
+  "loud"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it brings rain, bright flashes and a loud boom",
+  "stand_in": "⛈️"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "safety-pin",
+ "words": [
+  "safety pin",
+  "pin"
+ ],
+ "emoji": [
+  "🧷"
+ ],
+ "kind": "object",
+ "subject": "a silver safety pin",
+ "about": "A bent pin with a cover over its sharp point.",
+ "shows": [
+  "clothes",
+  "sewing",
+  "metal",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it holds cloth together and its sharp point is covered",
+  "stand_in": "🧷"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "swirl",
+ "words": [
+  "swirl",
+  "spiral",
+  "whirlpool"
+ ],
+ "emoji": [
+  "🌀"
+ ],
+ "kind": "shape",
+ "subject": "a blue spiral",
+ "about": "A line that goes round and round to the middle.",
+ "shows": [
+  "shapes",
+  "spinning",
+  "water",
+  "wind",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it goes round and round to the middle",
+  "stand_in": "🌀"
+ }
+}

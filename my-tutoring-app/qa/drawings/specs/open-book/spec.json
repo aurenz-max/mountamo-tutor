@@ -1,0 +1,25 @@
+{
+ "id": "open-book",
+ "words": [
+  "open book",
+  "book",
+  "pages"
+ ],
+ "emoji": [
+  "📖"
+ ],
+ "kind": "object",
+ "subject": "an open book with writing on its pages",
+ "about": "You read the words and look at the pictures.",
+ "shows": [
+  "reading",
+  "stories",
+  "school",
+  "library"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you open it and read the story",
+  "stand_in": "📖"
+ }
+}

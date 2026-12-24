@@ -1,0 +1,26 @@
+{
+ "id": "fall-leaves",
+ "words": [
+  "fall leaves",
+  "autumn leaves",
+  "dry leaves",
+  "leaves"
+ ],
+ "emoji": [
+  "🍂"
+ ],
+ "kind": "nature",
+ "subject": "orange and brown fall leaves",
+ "about": "Leaves turn orange and brown and drop from the trees in the fall.",
+ "shows": [
+  "fall",
+  "seasons",
+  "trees",
+  "weather"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "they turn orange and brown and drop from the trees",
+  "stand_in": "🍂"
+ }
+}

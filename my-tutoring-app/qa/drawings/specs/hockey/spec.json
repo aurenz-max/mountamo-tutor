@@ -1,0 +1,25 @@
+{
+ "id": "hockey",
+ "words": [
+  "hockey stick",
+  "ice hockey",
+  "hockey"
+ ],
+ "emoji": [
+  "🏒"
+ ],
+ "kind": "toy",
+ "subject": "a hockey stick and a black puck",
+ "about": "Players slide the puck on the ice with their sticks.",
+ "shows": [
+  "sports",
+  "ice",
+  "winter",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you hit a puck on the ice with it",
+  "stand_in": "🏒"
+ }
+}

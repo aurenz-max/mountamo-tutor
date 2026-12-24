@@ -1,0 +1,25 @@
+{
+ "id": "tall-boot",
+ "words": [
+  "boot",
+  "tall boot",
+  "leather boot",
+  "cowboy boot"
+ ],
+ "emoji": [
+  "👢"
+ ],
+ "kind": "clothes",
+ "subject": "a tall brown leather boot with a heel",
+ "about": "A strong shoe that covers your foot and part of your leg.",
+ "shows": [
+  "clothes",
+  "shoes",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear it on your foot and it covers your leg",
+  "stand_in": "👢"
+ }
+}

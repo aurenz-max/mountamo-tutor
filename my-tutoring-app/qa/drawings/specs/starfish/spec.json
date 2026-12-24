@@ -1,0 +1,22 @@
+{
+ "id": "starfish",
+ "words": [
+  "starfish",
+  "sea star"
+ ],
+ "emoji": [],
+ "kind": "animal",
+ "subject": "an orange starfish with five arms",
+ "about": "A sea animal with five arms.",
+ "shows": [
+  "ocean",
+  "beach",
+  "five",
+  "animals",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it lives in the sea and has five arms"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "stethoscope",
+ "words": [
+  "stethoscope"
+ ],
+ "emoji": [
+  "🩺"
+ ],
+ "kind": "object",
+ "subject": "a doctor's stethoscope",
+ "about": "A doctor listens to your heart with it.",
+ "shows": [
+  "doctor",
+  "health",
+  "heartbeat",
+  "community helpers"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "a doctor listens to your heart with it",
+  "stand_in": "🩺"
+ }
+}

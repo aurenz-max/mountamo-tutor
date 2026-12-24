@@ -1,0 +1,24 @@
+{
+ "id": "green-book",
+ "words": [
+  "green book",
+  "book"
+ ],
+ "emoji": [
+  "📗"
+ ],
+ "kind": "object",
+ "subject": "a green book with a gold leaf",
+ "about": "A book to read, with a green cover.",
+ "shows": [
+  "reading",
+  "school",
+  "green",
+  "colors"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you open it and read",
+  "stand_in": "📗"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "delivery-truck",
+ "words": [
+  "delivery truck",
+  "truck",
+  "box truck",
+  "moving truck"
+ ],
+ "emoji": [
+  "🚚"
+ ],
+ "kind": "vehicle",
+ "subject": "a white and orange delivery truck",
+ "about": "It carries boxes from one place to another.",
+ "shows": [
+  "vehicles",
+  "moving house",
+  "deliveries",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it brings boxes to your house",
+  "stand_in": "🚚"
+ }
+}

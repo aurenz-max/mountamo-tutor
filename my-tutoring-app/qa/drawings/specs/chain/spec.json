@@ -1,0 +1,25 @@
+{
+ "id": "chain",
+ "words": [
+  "chain",
+  "metal chain",
+  "links"
+ ],
+ "emoji": [
+  "⛓️"
+ ],
+ "kind": "object",
+ "subject": "a strong metal chain",
+ "about": "Metal rings joined together.",
+ "shows": [
+  "metal",
+  "strong",
+  "tools",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "it is made of metal rings joined together",
+  "stand_in": "⛓️"
+ }
+}

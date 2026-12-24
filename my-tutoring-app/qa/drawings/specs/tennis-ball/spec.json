@@ -1,0 +1,25 @@
+{
+ "id": "tennis-ball",
+ "words": [
+  "tennis ball",
+  "ball",
+  "tennis"
+ ],
+ "emoji": [
+  "🎾"
+ ],
+ "kind": "toy",
+ "subject": "a yellow-green tennis ball with a white line",
+ "about": "You hit it over a net with a racket.",
+ "shows": [
+  "sports",
+  "balls",
+  "sphere",
+  "bouncing"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you hit it over a net with a racket",
+  "stand_in": "🎾"
+ }
+}

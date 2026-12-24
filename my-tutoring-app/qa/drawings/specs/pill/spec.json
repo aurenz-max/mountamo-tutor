@@ -1,0 +1,25 @@
+{
+ "id": "pill",
+ "words": [
+  "pill",
+  "capsule",
+  "medicine"
+ ],
+ "emoji": [
+  "💊"
+ ],
+ "kind": "object",
+ "subject": "a red and white medicine capsule",
+ "about": "Medicine that you swallow, only when a grown-up gives it to you.",
+ "shows": [
+  "health",
+  "medicine",
+  "doctor",
+  "safety"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "a doctor or a parent gives it to you when you are sick",
+  "stand_in": "💊"
+ }
+}

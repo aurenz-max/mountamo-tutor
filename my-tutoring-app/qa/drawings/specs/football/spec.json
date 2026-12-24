@@ -1,0 +1,24 @@
+{
+ "id": "football",
+ "words": [
+  "football",
+  "American football"
+ ],
+ "emoji": [
+  "🏈"
+ ],
+ "kind": "toy",
+ "subject": "a brown football with white laces",
+ "about": "A pointed ball that players throw and run with.",
+ "shows": [
+  "sports",
+  "balls",
+  "throwing",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "it is brown with pointed ends and laces",
+  "stand_in": "🏈"
+ }
+}
