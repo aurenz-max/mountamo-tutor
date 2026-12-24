@@ -902,11 +902,11 @@ function Views({ id, thing, view, lit, onTap, onReady, label, style, children })
   }, [thing]);
   const parts = art && art.views[way] ? art.views[way].labels.filter((l) => l.area) : [];
   React.useEffect(() => { if (art && onReady) onReady({ whole: [], parts: [], inside: [], ...Object.fromEntries(Object.keys(art.views).map((v) => [v, art.views[v].labels.map((l) => ({ name: l.name, color: l.color }))])) }); }, [art]);
-  const [bx, by, bw, bh] = art ? art.box : [0, 0, 1000, 730], on = parts.find((l) => l.name === lit), mask = name + '-lit-' + way;
+  const [bx, by, bw, bh] = art ? art.box : [0, 0, 1000, 730], on = parts.find((l) => l.name === lit), mask = name + '-lit-' + way, far = { x: bx - bw * 2, y: by - bh, width: bw * 5, height: bh * 3 }; // past the picture, which stands in the middle of a wide screen when it is tall
   const tap = (e) => {
     if (!onTap) return;
     const p = svgPoint(svg.current, e), at = svg.current.createSVGPoint(); at.x = p.x; at.y = p.y;
-    const px = bw / (svg.current.getBoundingClientRect().width || bw); // one pixel of the screen, so a phone gives a finger as much room
+    const px = 1 / ((svg.current.getScreenCTM() || {}).a || 1); // one pixel of the screen, so a phone gives a finger as much room
     const shapes = parts.map((l) => { const el = svg.current.querySelector('[data-shape="' + lxPartId(name, l.name) + '"]'), b = el.getBBox(); return { l, el, size: b.width * b.height }; }).sort((a, b) => a.size - b.size);
     const near = (s, room) => { s.el.setAttribute('stroke-width', room * 2); return s.el.isPointInStroke(at); };
     // A small part is easy to miss by a little, so it wins just beside its edge; then the part under the finger; then the nearest one.
@@ -915,11 +915,11 @@ function Views({ id, thing, view, lit, onTap, onReady, label, style, children })
     onTap(hit ? hit.l.name : null, p);
   };
   return <svg id={name + '-picture'} ref={svg} viewBox={[bx, by, bw, bh].join(' ')} role="img" aria-label={label || thing} onPointerUp={tap}
-    style={Object.assign({ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none', WebkitUserSelect: 'none', borderRadius: 14, background: 'radial-gradient(110% 100% at 50% 40%, #16233f 0%, #0b1224 70%)', cursor: onTap ? 'pointer' : 'default' }, style)}>
+    style={Object.assign({ width: '100%', height: 'auto', maxHeight: 620, display: 'block', touchAction: 'manipulation', userSelect: 'none', WebkitUserSelect: 'none', borderRadius: 14, background: 'radial-gradient(110% 100% at 50% 40%, #16233f 0%, #0b1224 70%)', cursor: onTap ? 'pointer' : 'default' }, style)}>
     {art && ['whole', 'parts', 'inside'].filter((v) => art.views[v]).map((v) => <image key={v} href={art.views[v].src} x={bx} y={by} width={bw} height={bh} style={{ opacity: v === way ? 1 : 0, transition: 'opacity .7s ease', pointerEvents: 'none' }} />)}
     {on && <g style={{ pointerEvents: 'none' }}>
-      <defs><mask id={mask} maskUnits="userSpaceOnUse" x={bx} y={by} width={bw} height={bh}><rect x={bx} y={by} width={bw} height={bh} fill="#fff" /><path d={on.area} fillRule="evenodd" fill="#000" stroke="#000" strokeWidth="5" /></mask></defs>
-      <rect x={bx} y={by} width={bw} height={bh} fill="#050b18" opacity="0.66" mask={'url(#' + mask + ')'} />
+      <defs><mask id={mask} maskUnits="userSpaceOnUse" {...far}><rect {...far} fill="#fff" /><path d={on.area} fillRule="evenodd" fill="#000" stroke="#000" strokeWidth="5" /></mask></defs>
+      <rect {...far} fill="#050b18" opacity="0.66" mask={'url(#' + mask + ')'} />
       <path d={on.area} fillRule="evenodd" fill="#fff" fillOpacity="0.12" stroke={on.color} strokeWidth="16" strokeOpacity="0.3" strokeLinejoin="round" /><path d={lxOuter(on.area)} fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
     </g>}
     {parts.map((l) => <path key={way + l.name} data-shape={lxPartId(name, l.name)} d={l.area} fillRule="evenodd" fill="transparent" stroke="transparent" style={{ pointerEvents: 'none' }} />)}

@@ -66,3 +66,24 @@ function handle(m, t) {
     tube(m, [[-0.61, 0, 0], ...smooth([[-0.68, 0, 0.06], [-0.76, 0, 0.055], [-0.785, 0, 0], [-0.76, 0, -0.055], [-0.68, 0, -0.06]], 16), [-0.61, 0, 0]], 0.011, M.black, { n: 12, up: [0, 1, 0], over: 'pole', ends: false });
   }));
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+export const views = {
+  whole: { says: 'A wagon helps you move things that are heavy to carry.' },
+  parts: {
+    says: 'Put things in the box. Pull the handle. The wheels roll.',
+    plain: (s) => s.part === 'blocks',
+    shows: [
+      { name: 'Box', hue: 'orange', of: ['box'], at: [0.1, 0.35, 0.24], tells: 'It holds your things.' },
+      { name: 'Handle', hue: 'purple', of: ['handle'], at: [-0.72, 0.31, 0.013], tells: 'It is for pulling the wagon.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [0.36, 0.03, 0.27], tells: 'They roll along the ground.' },
+    ],
+  },
+  inside: {
+    says: 'Each axle is a bar that joins two wheels. The wheels turn on it, so the wagon is easy to pull.',
+    shows: [
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [0.36, 0.03, 0.27], tells: 'They turn round and round.' },
+      { name: 'Axle', hue: 'amber', of: ['frame'], at: [-0.33, 0.135, -0.05], put: [30, -4], tells: 'It is a bar between two wheels.' },
+    ],
+  },
+};

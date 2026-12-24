@@ -50,6 +50,25 @@ export function together(drawings) {
   return drawings.map(d => ({ ...d, width, height, svg: d.svg.replace(FRAME, `viewBox="${x} ${y} ${width} ${height}"`) }));
 }
 
+const ringsOf = (d) => d.split('M').filter(Boolean).map(s => s.replace('Z', '').split('L').map(q => q.split(' ').map(Number)));
+const sides = (rings) => rings.flatMap(p => p.map((q, i) => [p[(i + p.length - 1) % p.length], q]));
+const within = (rings, x, y) => sides(rings).reduce((c, [a, b]) => ((a[1] > y) !== (b[1] > y) && x < (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1]) + b[0] ? !c : c), false);
+const edge = (rings, x, y) => Math.min(...sides(rings).map(([a, b]) => { const u = b[0] - a[0], v = b[1] - a[1], l = u * u + v * v, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / l)) : 0; return Math.hypot(x - a[0] - t * u, y - a[1] - t * v); }));
+/** The place a name points to, moved onto what the child sees of the part when it fell beside it or on a part in front. */
+export function onPart(area, [x, y]) {
+  const rings = ringsOf(area);
+  if (within(rings, x, y) || edge(rings, x, y) < 2.5) return [x, y];
+  const all = rings.flat(), [x0, y0, x1, y1] = [Math.min(...all.map(p => p[0])), Math.min(...all.map(p => p[1])), Math.max(...all.map(p => p[0])), Math.max(...all.map(p => p[1]))];
+  let best = [x, y], most = -Infinity;
+  for (let i = 0.5; i < 60; i++) for (let k = 0.5; k < 60; k++) {
+    const q = [x0 + (x1 - x0) * i / 60, y0 + (y1 - y0) * k / 60];
+    if (!within(rings, ...q)) continue;
+    const good = Math.min(edge(rings, ...q), 12) - Math.hypot(q[0] - x, q[1] - y) * 0.15;
+    if (good > most) { most = good; best = q; }
+  }
+  return best;
+}
+
 /**
  * Where each name points, in percent from the top left of the drawing, what the tutor says about the part (`tells`), and
  * what the child sees of it as an SVG path in the drawing's own frame (`area`), which is where a finger finds it.
@@ -57,7 +76,7 @@ export function together(drawings) {
 export function labelsOf({ shows }, cam, { svg, areas = [] }) {
   const [x, y, w, h] = FRAME.exec(svg)[1].split(' ').map(Number);
   return shows.filter(p => p.at).map(({ name, hue, at, put, tells }) => {
-    const [u, v] = cam.project(at), area = areas.find(a => a.name === name)?.d;
+    const area = areas.find(a => a.name === name)?.d, [u, v] = area ? onPart(area, cam.project(at)) : cam.project(at);
     return { name, color: LABEL_HUES[hue], x: +((u - x) / w * 100).toFixed(1), y: +((v - y) / h * 100).toFixed(1), ...(put ? { put: { x: put[0], y: put[1] } } : {}), ...(tells ? { tells } : {}), ...(area ? { area } : {}) };
   });
 }
