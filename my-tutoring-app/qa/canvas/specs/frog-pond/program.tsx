@@ -50,34 +50,35 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Lily Pad Pond" caption={hops ? 'Tap a hop button to make that animal jump. Tap a pad to put a flower on it or take it off.' : 'Tap a pad to put a flower on it or take it off.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x="14" y={Y0 - 44} width={W - 28} height={H - Y0 + 34} rx="18" fill="#0c4a6e" opacity="0.55" />
-        {hops && btn('hop-frog', 40, `🐸 hop ${a}`, () => setFa(p => p + a), fa + a > N)}
-        {hops && btn('hop-hopper', 250, `🦗 hop ${b}`, () => setFb(p => p + b), fb + b > N)}
-        {!hops && <text x="40" y="58" fontSize="18" fill="#cbd5e1">{`🐸 jumps ${a} pads each hop.  🦗 jumps ${b} pads each hop.`}</text>}
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x="14" y={Y0 - 44} width={W - 28} height={H - Y0 + 34} rx="18" fill="#0b3a5c" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="2" />
+        {hops && btn('hop-frog', 40, `frog hop ${a}`, () => setFa(p => p + a), fa + a > N)}
+        {hops && btn('hop-hopper', 250, `cricket hop ${b}`, () => setFb(p => p + b), fb + b > N)}
+        {!hops && <text x="40" y="58" fontSize="18" fill="#cbd5e1">{`Frog jumps ${a} pads each hop.  Cricket jumps ${b} pads each hop.`}</text>}
 
         {/* start log */}
-        <rect x="18" y={Y0 - 16} width="54" height="32" rx="12" fill="#78350f" stroke="#451a03" strokeWidth="2" />
+        <rect x="18" y={Y0 - 16} width="54" height="32" rx="12" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1.8" />
         <text x="45" y={Y0 + 36} textAnchor="middle" fontSize="13" fill="#94a3b8">start</text>
 
         {Array.from({ length: N }, (_, k) => {
           const n = k + 1, [x, y] = pos(n);
           return (
             <g key={'pad' + n} id={'pad-' + n} onClick={() => toggle(n)} style={{ cursor: 'pointer' }}>
-              <circle cx={x} cy={y} r="25" fill="#166534" stroke="#14532d" strokeWidth="2" />
-              <path d={`M ${x} ${y} L ${x + 25} ${y - 6} A 25 25 0 0 0 ${x + 22} ${y - 13} Z`} fill="#0c4a6e" opacity="0.55" />
+              <circle cx={x} cy={y} r="25" fill="#166534" stroke="#86efac" strokeWidth="1.8" />
+            {[200, 250, 300, 60, 110, 155].map((g) => <line key={g} x1={x} y1={y} x2={x + 21 * Math.cos((g * Math.PI) / 180)} y2={y + 21 * Math.sin((g * Math.PI) / 180)} stroke="#86efac" strokeWidth="1" opacity="0.28" />)}
+              <path d={`M ${x} ${y} L ${x + 25} ${y - 6} A 25 25 0 0 0 ${x + 22} ${y - 13} Z`} fill="#0b3a5c" stroke="#38bdf8" strokeOpacity="0.55" strokeWidth="2" />
               <text x={x} y={y + 6} textAnchor="middle" fontSize="16" fontWeight="600" fill="#e2e8f0">{n}</text>
               {landedA.includes(n) && <circle cx={x - 15} cy={y + 17} r="6" fill="#34d399" stroke="#0f172a" strokeWidth="1.5" />}
               {landedB.includes(n) && <circle cx={x + 15} cy={y + 17} r="6" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5" />}
-              {flowers.includes(n) && <text x={x} y={y + 36} textAnchor="middle" fontSize="20">🌸</text>}
+              {flowers.includes(n) && <Drawn x={x} y={y + 36} textAnchor="middle" fontSize="20">🌸</Drawn>}
             </g>
           );
         })}
 
-        {hops && <text x={ax - 12} y={ay - 18} textAnchor="middle" fontSize="24" pointerEvents="none">🐸</text>}
-        {hops && <text x={bx + 13} y={by - 18} textAnchor="middle" fontSize="22" pointerEvents="none">🦗</text>}
-        {!hops && <text x="34" y={Y0 - 6} textAnchor="middle" fontSize="24" pointerEvents="none">🐸</text>}
-        {!hops && <text x="56" y={Y0 - 6} textAnchor="middle" fontSize="22" pointerEvents="none">🦗</text>}
+        {hops && <Drawn x={ax - 12} y={ay - 18} textAnchor="middle" fontSize="32" lift pointerEvents="none">🐸</Drawn>}
+        {hops && <Drawn x={bx + 13} y={by - 18} textAnchor="middle" fontSize="28" lift pointerEvents="none">🦗</Drawn>}
+        {!hops && <Drawn x="34" y={Y0 - 6} textAnchor="middle" fontSize="32" lift pointerEvents="none">🐸</Drawn>}
+        {!hops && <Drawn x="56" y={Y0 - 6} textAnchor="middle" fontSize="28" lift pointerEvents="none">🦗</Drawn>}
       </svg>
     </Panel>
   );
