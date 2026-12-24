@@ -14,7 +14,8 @@
     "Age fit (K): three cards a row at first, four later; the bottom row is never in the same order as the top row, so joining straight down is wrong from problem 1.",
     "Check wants every top card joined to the bottom card for the same thing, and a top card with no partner left alone. The need is never drawn or put in the scene; the scene names what each card shows.",
     "Misses: the boat left unjoined because nothing looks like it; the shower joined to swimming because both are water; the midday rest joined to something because every card seems to need a string.",
-    "Shown only: the answer is a set of strings."
+    "Shown only: the answer is a set of strings.",
+    "2026-12-24: redrawn in Lumina's look: the children and the things in their day are library drawings. Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

@@ -99,7 +99,7 @@ function Display({ params, lumina }) {
           const a = k * unit * U, b = unit * U - 2;
           return (
             <rect key={k} x={vertical ? x + 2 : x + a + 1} y={vertical ? y - a - b - 1 : y + 2} width={vertical ? 22 : b} height={vertical ? b : 22} rx="3"
-              fill={unit === 2 ? '#f97316' : '#fbbf24'} stroke="#78350f" strokeWidth="1.5" pointerEvents="none" />
+              fill={unit === 2 ? '#f97316' : '#fbbf24'} stroke={unit === 2 ? '#ffd0a8' : '#fff0b8'} strokeWidth="1.5" pointerEvents="none" />
           );
         })}
         {n < capOf ? (() => {
@@ -113,13 +113,14 @@ function Display({ params, lumina }) {
   const chipFor = (i, x, y) => (
     <g key={'chip' + i} id={'chip-' + i} onPointerDown={(e) => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
       <rect x={x - 22} y={y - 22} width="44" height="44" rx="10" fill="#334155" stroke="#94a3b8" />
-      <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="28">{pieces[i].emoji}</text>
+      <Drawn x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" lift fontSize="34">{pieces[i].emoji}</Drawn>
     </g>
   );
-  const button = (id, x, y, w, label, go) => (
+  const button = (id, x, y, w, pic, label, go) => (
     <g id={id} onClick={(e) => { e.stopPropagation(); setPlace(go); }} style={{ cursor: 'pointer' }}>
       <rect x={x} y={y} width={w} height="52" rx="12" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
-      <text x={x + w / 2} y={y + 27} textAnchor="middle" dominantBaseline="middle" fontSize="18" fontWeight="700" fill="#e2e8f0">{label}</text>
+      <Drawn x={x + 26} y={y + 26} textAnchor="middle" dominantBaseline="middle" fontSize="32">{pic}</Drawn>
+      <text x={x + w / 2 + 18} y={y + 27} textAnchor="middle" dominantBaseline="middle" fontSize="18" fontWeight="700" fill="#e2e8f0">{label}</text>
     </g>
   );
 
@@ -127,41 +128,42 @@ function Display({ params, lumina }) {
     <Panel title="Moving Day" caption={'Tap a dashed lane to lay ' + unitWord + ' along it. Drag furniture into a gap.'}>
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width="680" height="400" fill="#0f172a" />
-        <rect x="12" y="20" width="656" height="132" rx="10" fill="#1e293b" stroke="#334155" />
-        <text x="24" y="42" fontSize="15" fill="#cbd5e1">{showRoom ? '🏠 new room, back wall' : '🚪 doors to the gaps'}</text>
+        <rect x="12" y="20" width="656" height="132" rx="10" fill="#1b2c4b" stroke="#7fa6dd" strokeWidth="1.5" /><path d="M 13 141 H 667" stroke="#7fa6dd" strokeOpacity="0.5" strokeWidth="1.5" /><Art.Defs />
+        {showRoom ? <Drawn x="36" y="37" textAnchor="middle" dominantBaseline="middle" fontSize="24">🏠</Drawn> : <Drawn x="36" y="37" textAnchor="middle" dominantBaseline="middle" fontSize="24">🚪</Drawn>}
+        <text x="54" y="42" fontSize="15" fill="#cbd5e1">{showRoom ? 'new room, back wall' : 'doors to the gaps'}</text>
         {!showRoom ? tileBoxes.map((b, j) => {
           const inGap = pieces.map((_, i) => i).filter((i) => where[i] === j && !(held && held.i === i));
           const n = count('gap-' + j);
           return (
             <g key={'t' + j}>
-              <rect id={'gap-' + j} x={b.x} y={b.y} width={b.w} height={b.h} rx="6" fill="#a16207" stroke="#451a03" strokeWidth="2" />
+              <rect id={'gap-' + j} x={b.x} y={b.y} width={b.w} height={b.h} rx="6" fill="#6b4425" stroke="#ffcf96" strokeWidth="2" />
               <text x={b.x + 10} y={b.y + 20} fontSize="14" fontWeight="700" fill="#fef3c7">gap {j + 1}</text>
               {Array.from({ length: n }, (_, k) => <rect key={k} x={b.x + 10 + (k % 10) * 11} y={b.y + 28 + Math.floor(k / 10) * 11} width="9" height="9" rx="1.5" fill={unit === 2 ? '#f97316' : '#fbbf24'} stroke="#78350f" />)}
               {inGap.map((i, k) => chipFor(i, b.x + 32 + k * 48, b.y + b.h - 26))}
             </g>
           );
         }) : null}
-        {split && !showRoom ? button('go-room', 520, 84, 132, '🏠 room', 'room') : null}
+        {split && !showRoom ? button('go-room', 520, 84, 132, '🏠', 'room', 'room') : null}
         {showRoom && gapBoxes.map((b, j) => {
           const g = gaps[j];
           const inGap = pieces.map((_, i) => i).filter((i) => where[i] === j && !(held && held.i === i));
           return (
             <g key={'g' + j}>
               {g.card
-                ? <rect id={'gap-' + j} x={b.x} y={b.y - 4} width={b.w} height={b.h + 8} rx="4" fill="#a16207" stroke="#451a03" strokeWidth="2" />
-                : <rect id={'gap-' + j} x={b.x} y={b.y} width={b.w} height={b.h} fill="#0f172a" stroke="#64748b" strokeWidth="2" strokeDasharray="6 5" />}
+                ? <rect id={'gap-' + j} x={b.x} y={b.y - 4} width={b.w} height={b.h + 8} rx="4" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="2" />
+                : <rect id={'gap-' + j} x={b.x} y={b.y} width={b.w} height={b.h} fill="#0b1426" stroke="#a9b9d6" strokeWidth="2" strokeDasharray="6 5" />}
               {g.card ? <circle cx={b.x + b.w - 12} cy={b.y + b.h / 2} r="4" fill="#fde68a" /> : null}
               {g.card ? (
-                <text x={b.x + b.w / 2} y={b.y + b.h + 24} textAnchor="middle" fontSize="16" fontWeight="700" fill="#fde68a">🚪 gap behind a door: {g.len} cubes long</text>
+                <text x={b.x + b.w / 2} y={b.y + b.h + 24} textAnchor="middle" fontSize="16" fontWeight="700" fill="#fde68a">gap behind a door: {g.len} cubes long</text>
               ) : null}
               {inGap.map((i, k) => chipFor(i, b.x + 28 + k * 52, b.y + b.h / 2))}
               {!g.card ? lane('gap-' + j, b.x, b.y + b.h + 8, false, g.len) : null}
             </g>
           );
         })}
-        <rect x="12" y={FLOOR} width="656" height="10" rx="3" fill="#78350f" />
-        <text x="24" y="196" fontSize="15" fill="#cbd5e1">🚚 hall</text>
-        {split && !showHall ? button('go-hall', 240, 250, 200, '🚪 go to the hall', 'hall') : null}
+        <rect x="12" y={FLOOR} width="656" height="10" rx="3" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1" />
+        <Drawn x="40" y="190" textAnchor="middle" dominantBaseline="middle" fontSize="28">🚚</Drawn><text x="64" y="196" fontSize="15" fill="#cbd5e1">hall</text>
+        {split && !showHall ? button('go-hall', 240, 250, 200, '🚪', 'go to the hall', 'hall') : null}
         {unit === 2 ? (
           <g>
             <rect x="430" y="182" width={2 * U - 2} height="22" rx="3" fill="#f97316" stroke="#78350f" strokeWidth="1.5" />
@@ -177,9 +179,9 @@ function Display({ params, lumina }) {
             <g key={'p' + i}>
               <g id={'piece-' + i} onPointerDown={(e) => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
                 <rect x={b.x} y={b.y - 4} width={b.w} height={b.h + 8} fill="transparent" />
-                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="6" fill="#92400e" stroke="#451a03" strokeWidth="2" />
-                <rect x={b.x + 3} y={b.y + 3} width={b.w - 6} height="6" rx="3" fill="#b45309" />
-                <text x={b.x + b.w / 2} y={b.y + Math.min(b.h / 2, 26) + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30">{p.emoji}</text>
+                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill="#8a5a30" /><rect x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="2" />
+                <path d={b.standing ? `M ${b.x + 7} ${b.y + 3} V ${b.y + b.h - 3} M ${b.x + b.w - 7} ${b.y + 3} V ${b.y + b.h - 3}` : `M ${b.x + 3} ${b.y + 7} H ${b.x + b.w - 3} M ${b.x + 3} ${b.y + b.h - 7} H ${b.x + b.w - 3}`} stroke="#5e3817" strokeWidth="2" />
+                <Drawn x={b.x + b.w / 2} y={b.y + Math.min(b.h / 2, 26) + 2} textAnchor="middle" dominantBaseline="middle" lift fontSize="36">{p.emoji}</Drawn>
               </g>
               {b.standing ? lane('piece-' + i, b.x + b.w + 4, FLOOR - 2, true, p.len) : lane('piece-' + i, b.x, b.y + b.h + 2, false, p.len)}
             </g>

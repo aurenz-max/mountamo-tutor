@@ -62,20 +62,26 @@ function Display({ params, lumina }) {
     }
   };
 
+  // A house front: a lit wall with boards, and a roof laid in rows of tiles.
+  const wallArt = (x, y, w, h, color) => <g><rect x={x} y={y} width={w} height={h} rx="4" fill={color} /><path d={Array.from({ length: Math.ceil(h / 14) - 1 }, (_, k) => `M ${x + 2} ${y + 14 * (k + 1)} H ${x + w - 2}`).join(' ')} stroke="#0b1428" strokeOpacity="0.35" strokeWidth="1.2" /><rect x={x} y={y} width={w} height={h} rx="4" fill={Art.fill.shade} stroke={Art.line(color)} strokeWidth="1.8" /></g>;
+  const roofArt = (id, cx, top, half, h, color) => { const d = `M ${cx - half} ${top + h} L ${cx} ${top} L ${cx + half} ${top + h} Z`; return <g><clipPath id={'roof-' + id}><path d={d} /></clipPath><path d={d} fill={color} />
+    <g clipPath={`url(#roof-${id})`}><path d={Array.from({ length: Math.ceil(h / 11) }, (_, r) => `M ${cx - half - (r % 2) * 9} ${top + r * 11} ${Array.from({ length: Math.ceil(half * 2 / 18) + 1 }, () => 'q 9 9 18 0').join(' ')}`).join(' ')} fill="none" stroke="#0b0f1c" strokeOpacity="0.4" strokeWidth="1.8" /></g>
+    <path d={d} fill={Art.fill.shade} stroke={Art.line(color)} strokeWidth="2" strokeLinejoin="round" /></g>; };
   const house = (n, i) => {
     const x = colX(i);
     return <g key={n.id}>
-      <path d={`M ${x - 70} ${HOUSE_Y} L ${x} ${HOUSE_Y - 60} L ${x + 70} ${HOUSE_Y} Z`} fill="#b91c1c" stroke="#7f1d1d" strokeWidth="3" />
-      <rect id={'house-' + n.id} x={x - 58} y={HOUSE_Y} width="116" height="130" fill="#334155" stroke="#1e293b" strokeWidth="3" />
-      <rect x={x - 22} y={HOUSE_Y + 60} width="44" height="70" rx="4" fill="#78350f" />
-      <text x={x} y={HOUSE_Y + 32} textAnchor="middle" dominantBaseline="middle" fontSize="40">{n.pic}</text>
+      <rect id={'house-' + n.id} x={x - 58} y={HOUSE_Y} width="116" height="130" fill="#27406b" />{wallArt(x - 58, HOUSE_Y, 116, 130, '#2c4875')}{roofArt(n.id, x, HOUSE_Y - 60, 70, 62, '#a8402a')}
+      {/* the window the neighbour looks out of, with the lamp on behind them, and a door */}
+      <rect x={x - 32} y={HOUSE_Y + 8} width="64" height="52" rx="4" fill="#5a3f18" /><rect x={x - 32} y={HOUSE_Y + 8} width="64" height="52" rx="4" fill={Art.fill.glow} opacity="0.7" /><rect x={x - 32} y={HOUSE_Y + 8} width="64" height="52" rx="4" fill="none" stroke="#e6edf9" strokeWidth="3" />
+      <rect x={x - 20} y={HOUSE_Y + 70} width="40" height="60" rx="3" fill="#8a4d24" /><rect x={x - 20} y={HOUSE_Y + 70} width="40" height="60" rx="3" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="1.8" /><rect x={x - 13} y={HOUSE_Y + 77} width="26" height="19" rx="2" fill="none" stroke="#5e3214" strokeWidth="2" /><rect x={x - 13} y={HOUSE_Y + 101} width="26" height="22" rx="2" fill="none" stroke="#5e3214" strokeWidth="2" /><circle cx={x + 14} cy={HOUSE_Y + 101} r="2.6" fill="#ffd970" />
+      <Drawn x={x} y={HOUSE_Y + 34} textAnchor="middle" dominantBaseline="middle" lift fontSize="50">{n.pic}</Drawn>
       {/* thought bubble: what this neighbour needs */}
-      <circle cx={x + 30} cy={HOUSE_Y - 66} r="5" fill="#e2e8f0" />
-      <circle cx={x + 40} cy={HOUSE_Y - 80} r="8" fill="#e2e8f0" />
-      <ellipse cx={x + 48} cy={HOUSE_Y - 112} rx="34" ry="26" fill="#e2e8f0" />
-      <text x={x + 48} y={HOUSE_Y - 110} textAnchor="middle" dominantBaseline="middle" fontSize="30">{goods[n.need]}</text>
+      <circle cx={x + 30} cy={HOUSE_Y - 66} r="5" fill="#1c2b4d" stroke="#dbe6fb" strokeWidth="1.5" />
+      <circle cx={x + 40} cy={HOUSE_Y - 80} r="8" fill="#1c2b4d" stroke="#dbe6fb" strokeWidth="1.8" />
+      <ellipse cx={x + 48} cy={HOUSE_Y - 112} rx="34" ry="26" fill="#1c2b4d" stroke="#dbe6fb" strokeWidth="2" />
+      <Drawn lift x={x + 48} y={HOUSE_Y - 112} textAnchor="middle" dominantBaseline="middle" fontSize="37">{goods[n.need]}</Drawn>
       <text x={x} y={HOUSE_Y + 152} textAnchor="middle" fontSize="18" fill="#cbd5e1">{n.name}</text>
-      <rect x={x - 80} y={PORCH_Y - 36} width="160" height="72" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+      <rect x={x - 80} y={PORCH_Y - 36} width="160" height="72" rx="12" fill="#5b3a20" /><path d={`M ${x - 78} ${PORCH_Y - 12} h 156 M ${x - 78} ${PORCH_Y + 12} h 156`} stroke="#2d1a0c" strokeWidth="2" /><rect x={x - 80} y={PORCH_Y - 36} width="160" height="72" rx="12" fill={Art.fill.shade} stroke="#ffcf96" strokeWidth="2" strokeDasharray="6 5" />
     </g>;
   };
 
@@ -85,7 +91,7 @@ function Display({ params, lumina }) {
     return <g key={id} id={'good-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.15 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <circle r="27" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="34">{goods[kindOf(id)]}</text>
+      <Drawn lift y="0" textAnchor="middle" dominantBaseline="middle" fontSize="44">{goods[kindOf(id)]}</Drawn>
     </g>;
   };
 
@@ -95,7 +101,8 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x="0" y={PORCH_Y + 46} width={W} height="40" fill="#1f2937" />
+        <Art.Scene w={W} h={H} place="lawn" time="day" ground={HOUSE_Y + 110} sun={false} clouds={0} life={false} decor={false} />
+        <rect x="0" y={PORCH_Y + 46} width={W} height="40" fill="#36455f" /><path d={`M 0 ${PORCH_Y + 46} h ${W} M 0 ${PORCH_Y + 86} h ${W}`} stroke="#a9b9d6" strokeWidth="2" /><path d={`M 0 ${PORCH_Y + 66} h ${W} ` + Array.from({ length: 24 }, (_, k) => `M ${k * 30 + (k % 2) * 6} ${PORCH_Y + 47 + (k % 2) * 20} v 18`).join(' ')} stroke="#1d293d" strokeWidth="1.5" />
         {nbrs.map(house)}
         {ids.filter(id => !(drag && drag.id === id)).map(good)}
         {ids.filter(id => drag && drag.id === id).map(good)}

@@ -48,12 +48,20 @@ function Display({ params, lumina }) {
     : s === 'star' ? <polygon points={Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r * 1.1; return (x + q * Math.cos(a)) + ',' + (y + q * Math.sin(a)); }).join(' ')} fill="#a78bfa" />
     : <polygon points={`${x},${y - r * 1.1} ${x + r},${y} ${x},${y + r * 1.1} ${x - r},${y}`} fill="#fb923c" />;
 
+  // A wooden shelf of books, for the bookshelf in the picture and in the key.
+  const bookshelf = (x, y, s) => <g transform={`translate(${x}, ${y}) scale(${s / 34})`} style={{ pointerEvents: 'none' }}>
+    <rect x="-22" y="-23" width="44" height="46" rx="2" fill="#5b371b" />
+    {[-19, 2].map((sy, r) => <g key={sy}><rect x="-19" y={sy} width="38" height="18" fill="#1f1209" />
+      {[['#d9534a', 6], ['#e6b23f', 5], ['#4f8fdc', 7], ['#5fae6b', 5], ['#b374d6', 6], ['#e58a4a', 6]].map(([c, w], k, all) => { const bx = -18 + all.slice(0, k).reduce((a, b) => a + b[1], 0), h = 13 + ((k * 3 + r) % 4); return <rect key={k} x={bx} y={sy + 18 - h} width={w - 0.6} height={h} rx="0.8" fill={r ? all[(k + 2) % 6][0] : c} />; })}</g>)}
+    <rect x="-22" y="-23" width="44" height="46" rx="2" fill="none" stroke="#e0a563" strokeWidth="2.5" /><path d="M -20 0.5 H 20" stroke="#e0a563" strokeWidth="2.5" /></g>;
+  // A building's picture. The library is a shelf of books, because books alone would look like the errand's book.
+  const placePic = (b, x, y, s) => (b.pic === '📚' ? bookshelf(x, y, s * 0.72) : <Drawn lift x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={b.pic === '📮' ? s * 0.78 : s} style={{ pointerEvents: 'none' }}>{b.pic}</Drawn>);
   const building = (b, k) => {
     const c = bxy(k), up = k < 3;
     return <g key={b.id} id={'bldg-' + b.id}>
-      <rect x={c.x - 9} y={up ? c.y + BH / 2 : MY + MH / 2} width="18" height={up ? MY + MH / 2 - c.y - BH / 2 : c.y - BH / 2 - MY - MH / 2} fill="#475569" />
-      <rect x={c.x - BW / 2} y={c.y - BH / 2} width={BW} height={BH} rx="8" fill={useKey ? '#334155' : '#1e3a5f'} stroke="#94a3b8" strokeWidth="2.5" />
-      {useKey ? shape(b.shape, c.x, c.y, 18) : <text x={c.x} y={c.y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="44" style={{ pointerEvents: 'none' }}>{b.pic}</text>}
+      <rect x={c.x - 9} y={up ? c.y + BH / 2 : MY + MH / 2} width="18" height={up ? MY + MH / 2 - c.y - BH / 2 : c.y - BH / 2 - MY - MH / 2} fill="#3b4a66" /><path d={`M ${c.x - 9} ${up ? c.y + BH / 2 : MY + MH / 2 + 11} v ${up ? MY + MH / 2 - 11 - c.y - BH / 2 : c.y - BH / 2 - MY - MH / 2 - 11} m 18 0 v ${up ? c.y + BH / 2 - MY - MH / 2 + 11 : MY + MH / 2 + 11 - c.y + BH / 2}`} stroke="#a9b9d6" strokeWidth="1.5" fill="none" />
+      <rect x={c.x - BW / 2} y={c.y - BH / 2} width={BW} height={BH} rx="8" fill={useKey ? '#2b3a55' : '#17305a'} /><rect x={c.x - BW / 2} y={c.y - BH / 2} width={BW} height={BH} rx="8" fill={Art.fill.shade} stroke="#a9b9d6" strokeWidth="2.5" style={{ pointerEvents: 'none' }} />
+      {useKey ? shape(b.shape, c.x, c.y, 18) : placePic(b, c.x, c.y, 62)}
     </g>;
   };
   const errand = (e, k) => {
@@ -63,8 +71,8 @@ function Display({ params, lumina }) {
     const small = bi >= 0 && !held;
     return <g key={e.id} id={'errand-' + e.id} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
       onPointerDown={ev => grab(e.id, ev)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-      <rect x={small ? -24 : -34} y={small ? -24 : -34} width={small ? 48 : 68} height={small ? 48 : 68} rx="12" fill="#fef3c7" stroke="#ca8a04" strokeWidth="2.5" />
-      <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize={small ? 30 : 42}>{e.pic}</text>
+      <rect x={small ? -24 : -34} y={small ? -24 : -34} width={small ? 48 : 68} height={small ? 48 : 68} rx="12" fill="#33270f" stroke="#ffd970" strokeWidth="2.5" />
+      <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize={small ? 38 : 54}>{e.pic}</Drawn>
     </g>;
   };
   const order = errands.map((e, k) => [e, k]).sort((a, b) => (drag && drag.id === a[0].id ? 1 : drag && drag.id === b[0].id ? -1 : 0));
@@ -73,9 +81,9 @@ function Display({ params, lumina }) {
     <Panel title="Town Errands" caption="Drag an errand card onto a building on the map. Drag it back to the tray to take it off.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x={MX} y={MY} width={MW} height={MH} rx="14" fill="#1a2e1f" stroke="#475569" strokeWidth="2" />
-        <rect x={MX} y={MY + MH / 2 - 11} width={MW} height="22" fill="#475569" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x={MX} y={MY} width={MW} height={MH} rx="14" fill="#12362f" stroke="#3f8f70" strokeWidth="2" /><path d={Array.from({ length: 54 }, (_, k) => `M ${MX + 14 + (k * 89) % (MW - 34)} ${MY + 18 + (k * 53) % (MH - 30)} l 3 -7 l 2 7 l 4 -5`).join(' ')} fill="none" stroke="#3f8f70" strokeOpacity="0.7" strokeWidth="1.4" strokeLinecap="round" />
+        <rect x={MX} y={MY + MH / 2 - 11} width={MW} height="22" fill="#3b4a66" /><path d={`M ${MX} ${MY + MH / 2 - 11} h ${MW} M ${MX} ${MY + MH / 2 + 11} h ${MW}`} stroke="#a9b9d6" strokeWidth="1.5" />
         <line x1={MX + 10} y1={MY + MH / 2} x2={MX + MW - 10} y2={MY + MH / 2} stroke="#e2e8f0" strokeWidth="2" strokeDasharray="12 10" />
         {buildings.map(building)}
         {useKey && <g id="map-key">
@@ -83,7 +91,7 @@ function Display({ params, lumina }) {
           {buildings.map((b, k) => <g key={b.id}>
             {shape(b.shape, 548, MY + 30 + k * 46, 13)}
             <text x="590" y={MY + 31 + k * 46} textAnchor="middle" dominantBaseline="middle" fontSize="18" fontWeight="700" fill="#e2e8f0">=</text>
-            <text x="632" y={MY + 32 + k * 46} textAnchor="middle" dominantBaseline="middle" fontSize="32">{b.pic}</text>
+            {placePic(b, 632, MY + 30 + k * 46, 43)}
           </g>)}
         </g>}
         <rect x="16" y={TY} width={W - 32} height="90" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
