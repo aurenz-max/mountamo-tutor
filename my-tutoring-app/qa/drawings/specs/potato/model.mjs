@@ -16,3 +16,4 @@ export function build() {
     m.part('half', () => { mesh(m, Array.from({ length: 16 }, (_, i) => { const v = (i / 15) * (Math.PI / 2); return o.map(([x, y]) => [x * Math.max(1e-3, Math.sin(v)), y * Math.max(1e-3, Math.sin(v)), -0.55 * Math.cos(v)]); }), { mat: skin, over: 'whole', tag: 'half' }); const cap = (k, z, mat, tag, over) => m.keep({ faces: [{ kind: 'cap', holes: [], n: m.dir([0, 0, 1]), p: o.map(([x, y]) => m.point([x * k, y * k, z])) }], mat, tag, over }); cap(1, 0, paint('#b98c4c', 0.1), 'c1', ['whole', 'half']); cap(0.965, 0.003, paint('#e2cb82', 0.3), 'c2', ['whole', 'half', 'c1']); cap(0.8, 0.005, paint('#ecd99a', 0.3), 'c3', ['whole', 'half', 'c1', 'c2']); }); });
   return m;
 }
+export { views } from './views.mjs';

@@ -48,3 +48,4 @@ export function paint(name, u, up, side, p, body) {
   return 'face';
 }
 export const creature = { view: { from: [-4.6, 2.0, 8.6], to: [-0.1, 0.7, 0], fov: 14.5, size: 1000 }, motion: { seconds: 0.95, frames: 22 }, still: 0.36, step: 0.05, fill: 0.22, build, mats, paint, base: 'wool', cell: 0.0095 };
+export { views } from './views.mjs';

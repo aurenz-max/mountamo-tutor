@@ -62,3 +62,4 @@ export function paint(name, u, up, side, p, body) {
   return ['brown', 0.9 * (1 + 0.14 * hair(p[1] * 1.5, p[2] * 1.5 + p[0]))];
 }
 export const creature = { view: { from: [-7.0, 1.7, 4.6], to: [0.0, 0.52, 0.0], fov: 10.5, size: 1000 }, motion: { seconds: 4.2, frames: 20 }, still: 0.02, step: 0.085, fill: 0.3, floating: true, build, mats, paint, base: 'brown', cell: 0.0072 };
+export { views } from './views.mjs';

@@ -13,3 +13,4 @@ export function build() {
   });
   return m;
 }
+export { views } from './views.mjs';

@@ -22,3 +22,4 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 3.6, frames: 18, build, slip: 4 };
+export { views } from './views.mjs';
