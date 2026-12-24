@@ -594,7 +594,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
     const [head, tail] = [word.slice(0, cut), word.slice(cut)];
     return (
       <div className="flex flex-col items-center gap-0.5 px-2">
-        <span className="text-4xl leading-none" role="img" aria-label={word}><LuminaDrawn set={drawnSet(together)} emoji={emoji} grow={1.25} /></span>
+        <span className="text-4xl leading-none" role="img" aria-label={word}><LuminaDrawn set={drawnSet(together)} emoji={emoji} word={word} grow={1.25} /></span>
         {!isPreReader && (
           <span className="text-lg font-semibold text-slate-200">
             {lit === 'start' ? <><span className="text-cyan-300">{head}</span>{tail}</> : <>{head}<span className="text-amber-300">{tail}</span></>}
@@ -643,7 +643,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
         {onsetCardsFor(item).map((card) => (
           <div key={card.sound} data-onset={card.sound} data-used={used.has(card.sound) ? 'true' : undefined}
             className={`rounded-xl border border-white/10 bg-white/5 p-2 flex flex-col items-center ${used.has(card.sound) ? 'opacity-30' : ''}`}>
-            <span className="text-3xl leading-none" role="img" aria-label={card.word}><LuminaDrawn set={drawnSet(onsetCardsFor(item).map(c => c.emoji))} emoji={card.emoji} grow={1.25} /></span>
+            <span className="text-3xl leading-none" role="img" aria-label={card.word}><LuminaDrawn set={drawnSet(onsetCardsFor(item).map(c => c.emoji))} emoji={card.emoji} word={card.word} grow={1.25} /></span>
             {!isPreReader && <span className="text-base font-bold text-cyan-300">{card.sound}</span>}
           </div>
         ))}

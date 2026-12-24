@@ -188,8 +188,8 @@ describe('WordSorter support tier — easy keeps full help', () => {
 
   it('grants the mat picture cue', () => {
     render(makeData('1', [easy], 'easy'));
-    expect(screen.getByText('🐾')).toBeTruthy();
-    expect(screen.getByText('🍎')).toBeTruthy();
+    expect(shownText(document.body)).toContain('🐾');
+    expect(shownText(document.body)).toContain('🍎');
   });
 });
 
@@ -197,7 +197,7 @@ describe('WordSorter support tier — legacy default (no tier fields)', () => {
   it('renders the full-help surface when the payload carries no tier', () => {
     render(makeData('K'));
     // At K the picture cue is the band floor; the payload said nothing at all.
-    expect(screen.getByText('🐾')).toBeTruthy();
+    expect(shownText(document.body)).toContain('🐾');
   });
 
   it('leaves the word bank exactly as generated', () => {
@@ -212,8 +212,8 @@ describe('WordSorter support tier — K band floor beats every tier', () => {
   it('keeps the mat picture cue at K even when the payload says to withdraw it', () => {
     const withdrawn: WordSorterChallenge = { ...SORT, showBucketEmojis: false };
     render(makeData('K', [withdrawn], 'hard'));
-    expect(screen.getByText('🐾')).toBeTruthy();
-    expect(screen.getByText('🍎')).toBeTruthy();
+    expect(shownText(document.body)).toContain('🐾');
+    expect(shownText(document.body)).toContain('🍎');
   });
 
   it('never withdraws the hear-it-again channel', () => {

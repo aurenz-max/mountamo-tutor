@@ -271,7 +271,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
           <div key={label} className="w-full">
             <div className="mb-3 flex flex-col items-center gap-1">
               {aids.showChoiceEmojis && item.choiceEmojis[idx] && (
-                <span data-lever="group-picture" className="text-4xl leading-none"><LuminaDrawn set={pageArt} emoji={item.choiceEmojis[idx]} grow={1.25} /></span>
+                <span data-lever="group-picture" className="text-4xl leading-none"><LuminaDrawn set={pageArt} emoji={item.choiceEmojis[idx]} word={item.choices[idx]} grow={1.25} /></span>
               )}
               <h3
                 className={`font-bold text-center ${MAT_COLORS[idx] ?? MAT_COLORS[0]} ${
@@ -294,7 +294,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
                       isPreReader ? 'text-base' : 'text-xs'
                     }`}
                   >
-                    {p.emoji && <span className="mr-1"><LuminaDrawn set={filedArt} emoji={p.emoji} grow={1.4} /></span>}
+                    {p.emoji && <span className="mr-1"><LuminaDrawn set={filedArt} emoji={p.emoji} word={p.word} grow={1.4} /></span>}
                     {p.word}
                   </LuminaBadge>
                 ))
@@ -334,7 +334,7 @@ function SorterWorkspace({ data, items, className, runtimePlanItemId }: WordSort
               : 'bg-white/5 border-white/15 text-slate-200'}
           `}
         >
-          {item.choiceEmojis[idx] && <span className="mr-1.5"><LuminaDrawn set={pageArt} emoji={item.choiceEmojis[idx]} grow={1.4} /></span>}
+          {item.choiceEmojis[idx] && <span className="mr-1.5"><LuminaDrawn set={pageArt} emoji={item.choiceEmojis[idx]} word={item.choices[idx]} grow={1.4} /></span>}
           {text}
         </span>
       ))}

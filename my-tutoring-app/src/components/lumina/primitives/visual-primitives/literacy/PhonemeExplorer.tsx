@@ -473,7 +473,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
       {revealed && (
         <LuminaPanel className="p-3 text-center">
           <span className="text-emerald-300 text-xl font-black">
-            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} grow={2} />} {item.answer}
+            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} word={item.answer} grow={2} />} {item.answer}
           </span>
         </LuminaPanel>
       )}
@@ -571,7 +571,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
       {revealed && (
         <LuminaPanel className="p-3 text-center">
           <span className="text-emerald-300 text-xl font-black">
-            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} grow={2} />} {item.answer}
+            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} word={item.answer} grow={2} />} {item.answer}
           </span>
         </LuminaPanel>
       )}
@@ -584,7 +584,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
     return (
       <div data-lever="position-model" aria-label="Sound position model"
         className="flex items-center justify-center gap-3 rounded-2xl border border-cyan-300/20 bg-cyan-950/10 p-3">
-        <span className="text-4xl" role="img" aria-label={model.word}><LuminaDrawn set={drawnSet([model.emoji])} emoji={model.emoji} grow={1.25} /></span>
+        <span className="text-4xl" role="img" aria-label={model.word}><LuminaDrawn set={drawnSet([model.emoji])} emoji={model.emoji} word={model.word} grow={1.25} /></span>
         <div className="flex gap-1.5">
           {model.sounds.map((s, i) => (
             <span key={i} data-box={i} data-lit={i === at ? 'true' : undefined}

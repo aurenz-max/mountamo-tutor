@@ -91,7 +91,7 @@ it('connect: a reversed tap, then the direction model and the start lines; the r
   const model = h.dispatch('pull_lever', { lever: 'direction_model' });
   expect(model.status).toBe('committed');
   const panel = h.view.container.querySelector('[data-lever="direction-model"]')!;
-  expect(panel.textContent).toMatch(/🌾.*→.*🐄/);
+  expect(shownText(panel)).toMatch(/🌾.*→.*🐄/);
   expect(panel.textContent).toMatch(/eaten to the one that eats it/);
   expect(String((model.state.task!.demand as Record<string, unknown>).onScreen)).toMatch(/model pair/);
   expect(h.dispatch('pull_lever', { lever: 'start_lines' }).status).toBe('committed');

@@ -11,6 +11,21 @@ const workers = (cells, ...list) => ({ ...adults(cells, ...list), show: adults(c
 const faces = (cells, ...list) => ({ from: 'test-child', cells, show: `${GRID}
 All four are the very same child as in the given picture: the same face, hair, skin, orange T-shirt, size, head and shoulders, seen straight on, and the same drawing style and light. Only the feeling on the face differs. Each expression is plain and strong, so a three-year-old names it at once, even when the picture is as small as a thumbnail. The tears, sweat and other things named here are all that is added.
 ${four(list)}` });
+// The same feelings on three more children, so that children with different names in one story have different faces. `<child>.jpg`
+// is that child's quarter of its sheet, cut out and made 1024 square.
+const FELT = [
+  [['happy', 'sad', 'angry', 'scared'], [
+    'very happy: a big open smile with the upper teeth showing, eyes bright and open',
+    'sad: inner ends of the brows raised, corners of the closed mouth turned well down, wet eyes looking down, one big blue tear on a cheek',
+    'angry: brows pulled hard down and together into a V, eyes narrowed in a glare, mouth pressed tight and turned down, red cheeks',
+    'scared: brows raised high and drawn together, eyes very wide with white all round, mouth stretched open sideways with the teeth together, shoulders pulled up']],
+  [['surprised', 'worried', 'laughing', 'disappointed'], [
+    'surprised: brows high and arched, eyes wide open, mouth a small round open O',
+    'worried: inner ends of the brows raised and drawn together, eyes looking to one side, mouth closed and a little wavy, biting the lower lip slightly. No tears',
+    'laughing: eyes squeezed shut into happy curves, mouth wide open in a laugh',
+    'disappointed: head hanging a little, eyes looking down at the ground, brows low at the outer ends, a small closed downturned mouth. No tears']],
+];
+const feelingsOf = (child) => Object.fromEntries(FELT.map(([names, looks], i) => { const f = faces(names.map((n) => `${n}-${child}`), ...looks); return [`${child}-faces-${i + 1}`, { ...f, from: child, show: f.show.replace('orange T-shirt', 'clothes') }]; }));
 const things = (cells, ...list) => ({ from: ['test-child', 'test-builder'], cells, show: `${GRID}
 Four different subjects. Each is complete, large in its quarter, with a simple outline that reads at once even as small as a thumbnail, and a thin bright line all round. Hands are true to life with five fingers. Nobody real.
 ${four(list)}`, rule: STYLE });
@@ -134,4 +149,14 @@ Two drawings of the very same person, a kind grown-up king of about 50: brown sk
 Top left: his head and shoulders only, facing the viewer straight on, in the same size and way as the queen in the first picture, a kind closed-mouth smile.
 Top right: the whole king standing, facing the viewer, feet flat on the ground a little apart, arms relaxed at his sides, the cloak hanging to his ankles, dark blue trousers and brown boots, the same smile.
 Bottom left and bottom right: nothing at all, empty background.`, rule: 'Use the given pictures only for their drawing style, line, light and size. Draw a new person, not these.' },
+
+  ...feelingsOf('boy-light'), ...feelingsOf('girl-medium'), ...feelingsOf('boy-medium-dark'),
+  'acts-4': things(['juggle', '', 'life-jacket'],
+    'a whole grown-up juggler standing and facing the viewer, a woman of 35 with dark brown skin and short black curls, looking up, both hands raised in front, palms up, keeping exactly three balls in the air in an arc above the hands: one orange, one blue, one yellow. Purple shirt, dark blue trousers. Nothing in the hands',
+    'a whole grown-up man of 40, light olive skin, sitting still on the ground facing the viewer with crossed legs, back straight, hands resting open on the knees, eyes gently closed, calm face; cyan T-shirt, grey trousers, bare feet',
+    'a child\'s bright orange life jacket, empty, seen from the front: thick padded foam panels, a zip down the middle, two black straps with buckles across it, a padded collar behind the neck; no person',
+    'nothing at all: empty background'),
+
+  // On a mat, because reading activities use this emoji for the word "mat".
+  'sit-still': { from: 'acts-4', cells: ['sit-still'], edit: 'Draw only the man who sits cross-legged at the top right of this picture, alone, large, in the middle of the picture: the same man, face, clothes, pose, drawing style, line, light and dark navy background. He now sits on a thick bright purple exercise mat that is plain to see: it lies flat on the ground under him, seen a little from above, and reaches well past his knees on both sides and out in front of his feet, with a crisp bright edge. Nothing else is in the picture.' },
 };

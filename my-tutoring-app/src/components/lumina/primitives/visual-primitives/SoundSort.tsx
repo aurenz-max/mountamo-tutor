@@ -101,7 +101,7 @@ export const SoundSort: React.FC<SoundSortProps> = ({ data }) => {
                         {/* Emoji */}
                         {showPictures && (
                           <div className="text-3xl transform transition-transform group-hover:scale-110">
-                            <LuminaDrawn set={art} emoji={getEmojiForWord(word)} grow={1.4} />
+                            <LuminaDrawn set={art} emoji={getEmojiForWord(word)} word={word} grow={1.4} />
                           </div>
                         )}
 

@@ -412,7 +412,7 @@ function PhonicsBlenderSurface({ data, className, runtimePlanItemId }: PhonicsBl
               )}
               {runner.revealHeld && currentWord.emoji && (
                 <div className="mt-4 text-5xl leading-none animate-bounce" aria-hidden="true" data-blend-reward="true">
-                  <LuminaDrawn set={drawnSet([currentWord.emoji])} emoji={currentWord.emoji} grow={1.4} />
+                  <LuminaDrawn set={drawnSet([currentWord.emoji])} emoji={currentWord.emoji} word={currentWord.targetWord} grow={1.4} />
                 </div>
               )}
               <div className="mt-4 text-xs uppercase tracking-[0.25em] text-cyan-300">{stageWord}</div>

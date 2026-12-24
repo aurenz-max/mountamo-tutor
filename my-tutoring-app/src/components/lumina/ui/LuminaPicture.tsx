@@ -37,5 +37,5 @@ export const LuminaPicture: React.FC<LuminaPictureProps> = ({ set, word, emoji, 
     );
   }
   // The emoji keeps its place while the set is being looked up, so nothing on the card moves.
-  return <span className={`${emojiSize} ${set.state === 'waiting' ? 'opacity-0' : ''}`}><LuminaDrawn set={set.state === 'emoji' ? set.drawn ?? null : null} emoji={emoji} grow={1.3} /></span>;
+  return <span className={`${emojiSize} ${set.state === 'waiting' ? 'opacity-0' : ''}`}><LuminaDrawn set={set.state === 'emoji' ? set.drawn ?? null : null} emoji={emoji} word={word} grow={1.3} /></span>;
 };
