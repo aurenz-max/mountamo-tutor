@@ -33,6 +33,7 @@ vi.mock('../service/lessonApi', () => ({
 
 import { ConceptCard } from './ConceptCard';
 import type { ConceptCardData } from '../types';
+import { shownText } from '../components/live-activity/runtime/testing/shownText';
 
 const makeCard = (over: Partial<ConceptCardData> = {}): ConceptCardData => ({
   title: 'Cat',
@@ -58,7 +59,7 @@ describe('ConceptCard @ PRE (kindergarten)', () => {
 
   it('renders an emoji face + title and hides adult chrome', () => {
     render(<ConceptCard data={makeCard()} index={0} totalCards={3} />);
-    expect(screen.getAllByText('🐱').length).toBeGreaterThan(0);
+    expect(shownText(document.body)).toContain('🐱');
     expect(screen.queryByText(/Exhibit 0/i)).toBeNull();
     expect(screen.queryByText(/Flip to Analyze/i)).toBeNull();
     expect(screen.queryByText(/^Overview$/)).toBeNull();

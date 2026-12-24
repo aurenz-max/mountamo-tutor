@@ -57,7 +57,7 @@ export const RhymingPairs: React.FC<RhymingPairsProps> = ({ data }) => {
                   <div className="group flex items-center gap-3 p-4 bg-gradient-to-br from-blue-500/20 to-blue-600/20 rounded-xl border-2 border-blue-400/40 hover:border-blue-400/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] max-w-xs w-full">
                     {pair.image1 && (
                       <div className="text-4xl transform transition-transform group-hover:scale-110">
-                        <LuminaDrawn set={art} emoji={pair.image1} grow={1.3} />
+                        <LuminaDrawn set={art} emoji={pair.image1} word={pair.word1} grow={1.3} />
                       </div>
                     )}
                     <div className="flex-1">
@@ -73,7 +73,7 @@ export const RhymingPairs: React.FC<RhymingPairsProps> = ({ data }) => {
                   <div className="group flex items-center gap-3 p-4 bg-gradient-to-br from-purple-500/20 to-purple-600/20 rounded-xl border-2 border-purple-400/40 hover:border-purple-400/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] max-w-xs w-full">
                     {pair.image2 && (
                       <div className="text-4xl transform transition-transform group-hover:scale-110">
-                        <LuminaDrawn set={art} emoji={pair.image2} grow={1.3} />
+                        <LuminaDrawn set={art} emoji={pair.image2} word={pair.word2} grow={1.3} />
                       </div>
                     )}
                     <div className="flex-1">

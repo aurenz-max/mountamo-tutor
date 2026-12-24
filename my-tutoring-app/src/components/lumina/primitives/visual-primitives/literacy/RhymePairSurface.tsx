@@ -189,7 +189,7 @@ export default function RhymePairSurface<I extends PairBoardItem = RhymePairItem
   const model = current && pulled.includes(rules.modelLever) ? rules.modelFor(current) : null;
   const emojiOf = (word: string) => rules.pictureOf(word)?.emoji ?? '❓';
   const boardArt = drawnSet((current?.board ?? []).map(emojiOf));
-  const pictureFor = (word: string) => <LuminaDrawn set={boardArt} emoji={emojiOf(word)} grow={1.2} />;
+  const pictureFor = (word: string) => <LuminaDrawn set={boardArt} emoji={emojiOf(word)} word={word} grow={1.2} />;
 
   return (
     <LuminaCard className={className}>
@@ -223,7 +223,7 @@ export default function RhymePairSurface<I extends PairBoardItem = RhymePairItem
                 </div>
               )}
               {model && (
-                <LuminaPanel data-lever="model-pair" className="p-2 text-center text-3xl"><LuminaDrawn set={drawnSet(model.map(m => m.emoji))} emoji={model[0].emoji} grow={1.25} />{' '}<LuminaDrawn set={drawnSet(model.map(m => m.emoji))} emoji={model[1].emoji} grow={1.25} /></LuminaPanel>
+                <LuminaPanel data-lever="model-pair" className="p-2 text-center text-3xl"><LuminaDrawn set={drawnSet(model.map(m => m.emoji))} emoji={model[0].emoji} word={model[0].word} grow={1.25} />{' '}<LuminaDrawn set={drawnSet(model.map(m => m.emoji))} emoji={model[1].emoji} word={model[1].word} grow={1.25} /></LuminaPanel>
               )}
 
               <div role="group" aria-label="Pair tray" data-testid="rp-tray"

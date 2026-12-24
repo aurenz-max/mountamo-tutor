@@ -377,7 +377,7 @@ function SoundSwapSurface({ data, className, runtimePlanItemId }: SoundSwapProps
         {model.op === 'addition' ? '+' : model.op === 'deletion' ? '−' : `${speakablePhoneme(model.oldSound ?? '')} →`} {speakablePhoneme(model.sound)}
       </span>
       <span aria-hidden className="text-slate-400">=</span>
-      <span className="text-3xl" role="img" aria-label={model.to}><LuminaDrawn set={drawnSet([model.emoji])} emoji={model.emoji} grow={1.4} /></span>
+      <span className="text-3xl" role="img" aria-label={model.to}><LuminaDrawn set={drawnSet([model.emoji])} emoji={model.emoji} word={model.to} grow={1.4} /></span>
       {!isPreReader && <span className="font-bold text-emerald-200">{model.to}</span>}
     </div>
   );

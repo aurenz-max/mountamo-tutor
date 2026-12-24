@@ -34,7 +34,7 @@ it('group_pictures: a picture on every mat in the commit, none marked; the credi
   expect(q(h, '[data-lever="group-picture"]')).toHaveLength(0);
   h.say('dog'); h.feedback('incorrect', 'retry');
   const receipt = h.dispatch('pull_lever', { lever: 'group_pictures' });
-  expect(q(h, '[data-lever="group-picture"]').map(e => e.textContent)).toEqual(['🐾', '🍎']);
+  expect(q(h, '[data-lever="group-picture"]').map(shownText)).toEqual(['🐾', '🍎']);
   expect(String(receipt.state.task!.demand.onScreen)).toMatch(/every group mat/);
   expect(q(h, '.border-emerald-400\\/40')).toHaveLength(0);
   h.say('Animals'); h.feedback('correct');

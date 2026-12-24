@@ -322,7 +322,7 @@ function WordFlipSurface({ data, className, runtimePlanItemId }: WordFlipProps) 
                   <div className="text-xs uppercase tracking-wide text-slate-500 font-mono mb-1">
                     {currentIsPlural ? 'One' : 'Today'}
                   </div>
-                  <div className="text-5xl leading-tight"><LuminaDrawn set={drawnSet([currentChallenge.emoji])} emoji={currentChallenge.emoji} grow={1.4} /></div>
+                  <div className="text-5xl leading-tight"><LuminaDrawn set={drawnSet([currentChallenge.emoji])} emoji={currentChallenge.emoji} word={currentChallenge.sourceWord} grow={1.4} /></div>
                   <div className="text-xl font-black text-slate-100 mt-2">{currentChallenge.sourceWord}</div>
                 </button>
 
@@ -335,9 +335,9 @@ function WordFlipSurface({ data, className, runtimePlanItemId }: WordFlipProps) 
                   <div className="text-4xl leading-tight break-words">
                     {currentIsPlural
                       ? Array.from({ length: currentChallenge.count ?? 2 }, (_, i) => (
-                        <span key={i} className="mx-1.5 inline-block"><LuminaDrawn set={drawnSet([currentChallenge.emoji])} emoji={currentChallenge.emoji} grow={1.25} lift /></span>
+                        <span key={i} className="mx-1.5 inline-block"><LuminaDrawn set={drawnSet([currentChallenge.emoji])} emoji={currentChallenge.emoji} word={currentChallenge.sourceWord} grow={1.25} lift /></span>
                       ))
-                      : <LuminaDrawn set={drawnSet([currentChallenge.emoji])} emoji={currentChallenge.emoji} grow={1.25} />}
+                      : <LuminaDrawn set={drawnSet([currentChallenge.emoji])} emoji={currentChallenge.emoji} word={currentChallenge.sourceWord} grow={1.25} />}
                   </div>
                   <div className="text-xl font-black mt-2">
                     {runner.revealHeld ? (
