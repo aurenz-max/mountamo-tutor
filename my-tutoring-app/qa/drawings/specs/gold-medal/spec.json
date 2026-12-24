@@ -1,0 +1,25 @@
+{
+ "id": "gold-medal",
+ "words": [
+  "gold medal",
+  "first place",
+  "first prize"
+ ],
+ "emoji": [
+  "🥇"
+ ],
+ "kind": "object",
+ "subject": "a gold medal with a number one on it",
+ "about": "The winner gets it for coming first.",
+ "shows": [
+  "sports",
+  "gold",
+  "numbers",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "sports",
+  "clue": "the winner wears it, and it has a one on it",
+  "stand_in": "🥇"
+ }
+}

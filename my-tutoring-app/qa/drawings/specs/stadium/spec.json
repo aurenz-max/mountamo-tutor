@@ -1,0 +1,25 @@
+{
+ "id": "stadium",
+ "words": [
+  "stadium",
+  "sports stadium",
+  "arena"
+ ],
+ "emoji": [
+  "🏟"
+ ],
+ "kind": "place",
+ "subject": "a round stadium with seats all around a green field",
+ "about": "Crowds sit there to watch games.",
+ "shows": [
+  "places",
+  "sports",
+  "town",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "many people sit there to watch a game",
+  "stand_in": "🏟"
+ }
+}

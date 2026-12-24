@@ -1,0 +1,24 @@
+{
+ "id": "mosquito",
+ "words": [
+  "mosquito",
+  "gnat"
+ ],
+ "emoji": [
+  "🦟"
+ ],
+ "kind": "animal",
+ "subject": "a thin mosquito with long legs and a long pointed mouth",
+ "about": "It buzzes, and its bite makes you itch.",
+ "shows": [
+  "bugs",
+  "insects",
+  "flying",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it buzzes at night, and its bite makes you itch",
+  "stand_in": "🦟"
+ }
+}

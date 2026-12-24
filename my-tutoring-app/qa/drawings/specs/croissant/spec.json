@@ -1,0 +1,23 @@
+{
+ "id": "croissant",
+ "words": [
+  "croissant"
+ ],
+ "emoji": [
+  "🥐"
+ ],
+ "kind": "food",
+ "subject": "a golden croissant",
+ "about": "It is a soft roll with thin, crisp layers.",
+ "shows": [
+  "food",
+  "bread",
+  "breakfast",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a curved bread roll with crisp layers",
+  "stand_in": "🥐"
+ }
+}

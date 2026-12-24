@@ -1,0 +1,25 @@
+{
+ "id": "fog",
+ "words": [
+  "fog",
+  "mist",
+  "foggy city"
+ ],
+ "emoji": [
+  "🌫"
+ ],
+ "kind": "nature",
+ "subject": "tall city buildings half hidden in thick fog",
+ "about": "Fog is a cloud that sits on the ground.",
+ "shows": [
+  "weather",
+  "clouds",
+  "water",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "it is like a cloud on the ground and makes it hard to see",
+  "stand_in": "🌫"
+ }
+}
