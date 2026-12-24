@@ -18,7 +18,8 @@
     "Probe heal: problem 2 starts with two engines on the empties, so the child takes one off (random drags met the old one-drag goal 4 times in 8).",
     "Probe heal: the mixed full-and-empty train moved to the steep mountain after the steep problem (needs three engines; random drags met the old two-engine goal 4 times in 8). Cars drawn at 0.37 so a ten-car train fits on screen.",
     "Judge heal: a failed run stays stopped on the slope after its wheels spin, so the stall can be seen; the add-cars problem's caption is about cars; the city is drawn beside where a good run stops; the siding shows the eight cars there are, one fewer for each coupled.",
-    "Blind round 2: problem 4 was too hard at grade 1 (it needed how heavy an empty car is). Now two full cars fill one engine's pull, so the empties plainly need a second engine; it starts with three engines and the child takes the extra off."
+    "Blind round 2: problem 4 was too hard at grade 1 (it needed how heavy an empty car is). Now two full cars fill one engine's pull, so the empties plainly need a second engine; it starts with three engines and the child takes the extra off.",
+    "12-24: the pick at the mine is the library drawing. Only the drawing changed."
   ],
   "problems": [
     {

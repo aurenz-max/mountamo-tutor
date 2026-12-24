@@ -91,13 +91,14 @@ function Display({ params, lumina }) {
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}
         onPointerMove={(e) => { if (drag) { const p = svgPoint(e.currentTarget, e); setDrag(p); } }}
         onPointerUp={(e) => { if (!drag) return; const p = svgPoint(e.currentTarget, e); setDrag(null); setGhost(Math.hypot(p.x - TRAY.x, p.y - TRAY.y) < 40 ? null : toMark(p)); }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <text x="24" y="40" fontSize="30">📷</text>
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
+        <Drawn x="22" y="46" fontSize="40">📷</Drawn>
 
-        {mode === 'track' && <rect x={X0 - 20} y={TRACK_Y + 22} width={20 * PER + 40} height="6" rx="3" fill="#475569" />}
+        {mode === 'track' && <rect x={X0 - 20} y={TRACK_Y + 22} width={20 * PER + 40} height="6" rx="3" fill={Art.fill.metal} stroke="#8ea3c7" strokeWidth="1" />}
         {mode === 'swing' && (
           <g>
-            <rect x={PIV.x - 70} y={PIV.y - 14} width="140" height="12" rx="4" fill="#64748b" />
+            <rect x={PIV.x - 70} y={PIV.y - 14} width="140" height="12" rx="4" fill={Art.fill.metal} stroke="#dbe5f5" strokeWidth="1.2" />
             <path d={(() => { const a = place(0), b = place(20); return 'M ' + a.x + ' ' + a.y + ' A ' + LEN + ' ' + LEN + ' 0 0 0 ' + b.x + ' ' + b.y; })()} fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 8" />
           </g>
         )}
@@ -117,7 +118,7 @@ function Display({ params, lumina }) {
           return (
             <g key={'f' + k}>
               {mode === 'swing' && <line x1={PIV.x} y1={PIV.y} x2={p.x} y2={p.y} stroke="#64748b" strokeWidth="1.5" strokeOpacity="0.6" />}
-              <text x={p.x} y={p.y + 11} fontSize="30" textAnchor="middle">{thing}</text>
+              <Drawn x={p.x} y={p.y + 12} fontSize="28" textAnchor="middle">{thing}</Drawn>
               <text x={p.x} y={p.y - 24} fill="#e2e8f0" fontSize="14" fontWeight="700" textAnchor="middle">{byMark[k].join(', ')}</text>
             </g>
           );
@@ -127,7 +128,7 @@ function Display({ params, lumina }) {
         {mode === 'swing' && ghost !== null && !drag && <line x1={PIV.x} y1={PIV.y} x2={ghostAt.x} y2={ghostAt.y} stroke="#22d3ee" strokeWidth="1.5" strokeOpacity="0.6" />}
         <g id="copy" style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={(e) => { e.preventDefault(); const p = svgPoint(e.currentTarget.ownerSVGElement, e); setDrag(p); }}>
           <circle cx={ghostAt.x} cy={ghostAt.y} r="26" fill="#1e293b" fillOpacity="0.4" stroke="#22d3ee" strokeWidth="2" strokeDasharray="4 4" />
-          <text x={ghostAt.x} y={ghostAt.y + 11} fontSize="30" textAnchor="middle" opacity="0.45">{thing}</text>
+          <g opacity="0.5"><Drawn x={ghostAt.x} y={ghostAt.y + 12} fontSize="28" textAnchor="middle">{thing}</Drawn></g>
           <text x={ghostAt.x} y={ghostAt.y - (ghost !== null && !drag && byMark[ghost] ? 46 : 30)} fill="#22d3ee" fontSize="14" fontWeight="700" textAnchor="middle">{at}</text>
         </g>
         {Array.from({ length: 21 }, (_, u) => { const p = place(u); return <circle key={'m' + u} id={'mark-' + u} cx={p.x} cy={p.y} r="1" fill="transparent" pointerEvents="none" />; })}

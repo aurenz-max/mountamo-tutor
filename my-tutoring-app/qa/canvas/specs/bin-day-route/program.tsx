@@ -5,6 +5,18 @@ function Display({ params, lumina }) {
   // params.bins: corners with a bin, each [column, row].
   // params.fuel: blocks the truck can drive (1-10).
   // params.closed: streets that are closed, each [column, row, column, row] for its two ends.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // A jerrycan of fuel, w wide, its top left corner at (x, y).
+  const fuelCan = (x, y, w, key, opacity = 1) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${w / 24})`} opacity={opacity}>
+      {paint('#c81e2c', <path d="M 2 8 Q 2 5 5 5 H 14 L 19 9 H 21 Q 23 9 23 12 V 29 Q 23 32 20 32 H 5 Q 2 32 2 29 Z" />)}
+      <path d="M 5.5 5 V 2 H 12 V 5" fill="none" stroke="#fda4a4" strokeWidth="2" /><rect x="17" y="2.5" width="6" height="5" rx="1" fill="#fbbf24" transform="rotate(30 20 5)" />
+      <path d="M 7 13 L 18 27 M 18 13 L 7 27" stroke="#7f1220" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  );
+
   const COLS = 5, ROWS = 3;
   const pt = (v, d) => (Array.isArray(v) && v.length >= 2 ? [Math.max(0, Math.min(COLS - 1, v[0] | 0)), Math.max(0, Math.min(ROWS - 1, v[1] | 0))] : d);
   const start = pt(params.start, [0, 1]);
@@ -55,8 +67,8 @@ function Display({ params, lumina }) {
     const mx = (X(s[0][0]) + X(s[1][0])) / 2, my = (Y(s[0][1]) + Y(s[1][1])) / 2;
     return (
       <g key={'s' + i}>
-        <line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#334155" strokeWidth="20" strokeLinecap="round" />
-        {shut ? <text x={mx} y={my + 2} textAnchor="middle" dominantBaseline="middle" fontSize="32">🚧</text> : null}
+        <line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#3b4a66" strokeWidth="23" strokeLinecap="round" /><line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#232f47" strokeWidth="20" strokeLinecap="round" /><line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#94a3b8" strokeOpacity="0.55" strokeWidth="1.6" strokeDasharray="8 8" />
+        {shut ? <Drawn x={mx} y={my} textAnchor="middle" dominantBaseline="middle" fontSize="40">🚧</Drawn> : null}
       </g>
     );
   };
@@ -71,25 +83,25 @@ function Display({ params, lumina }) {
       <g key={'n' + key(n)} id={'n-' + key(n)} onClick={() => drive(n)} style={{ cursor: can ? 'pointer' : 'default' }}>
         <circle cx={X(n[0])} cy={Y(n[1])} r="26" fill="transparent" />
         {can ? <circle cx={X(n[0])} cy={Y(n[1])} r="22" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="6 5" /> : null}
-        {isDump ? <text x={X(n[0])} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="36">🏭</text> : null}
+        {isDump ? <Drawn x={X(n[0])} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="44">🏭</Drawn> : null}
         {isDump ? <text x={X(n[0])} y={Y(n[1]) + 42} textAnchor="middle" fontSize="15" fill="#cbd5e1">dump</text> : null}
-        {b >= 0 ? <text x={X(n[0]) - 30} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="30">🏠</text> : null}
-        {b >= 0 ? <text x={X(n[0]) + 4} y={Y(n[1]) - 32} textAnchor="middle" dominantBaseline="middle" fontSize="30" opacity={emptied[b] ? 0.25 : 1}>🗑️</text> : null}
-        {here ? <text x={X(n[0])} y={Y(n[1]) + 4} textAnchor="middle" dominantBaseline="middle" fontSize="38">🚛</text> : null}
+        {b >= 0 ? <Drawn x={X(n[0]) - 32} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="38">🏠</Drawn> : null}
+        {b >= 0 ? <g opacity={emptied[b] ? 0.25 : 1}><Drawn x={X(n[0]) + 6} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="36">🗑️</Drawn></g> : null}
+        {here ? <Drawn thing="trash-truck" x={X(n[0])} y={Y(n[1]) + 2} textAnchor="middle" dominantBaseline="middle" fontSize="48">🚛</Drawn> : null}
       </g>
     );
   };
   const can = i => (
     <g key={'f' + i}>
-      <rect x={26 + i * 30} y="14" width="20" height="28" rx="4" fill={i < left ? '#fbbf24' : 'none'} stroke={i < left ? '#b45309' : '#475569'} strokeWidth="2" strokeDasharray={i < left ? undefined : '4 3'} />
-      <rect x={31 + i * 30} y="9" width="10" height="6" rx="2" fill={i < left ? '#b45309' : '#475569'} />
+      {i < left ? fuelCan(25 + i * 30, 12, 23) : <rect x={27 + i * 30} y="16" width="20" height="26" rx="4" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="4 3" />}
     </g>
   );
 
   return (
     <Panel title="Bin Day Route" caption="Tap the next corner to drive one block. Each block uses one fuel can.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0c1c26" />{Array.from({ length: (COLS - 1) * (ROWS - 1) }, (_, k) => { const c = k % (COLS - 1), r = Math.floor(k / (COLS - 1)); return <rect key={k} x={X(c) + 16} y={Y(r) + 16} width="98" height="68" rx="8" fill="#12302a" stroke="#2f6b52" strokeWidth="1.2" />; })}
         <g id="fuel">{Array.from({ length: fuel }, (_, i) => can(i))}</g>
         <text x={36 + fuel * 30} y="34" fontSize="15" fill="#cbd5e1">fuel</text>
         {streets.map(street)}

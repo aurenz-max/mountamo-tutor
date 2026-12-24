@@ -25,7 +25,8 @@
     "Judge round 4 should: the captions say Tap GO, since the throttle is tapped.",
     "Judge round 4 should: a cable or hose drop goes to the nearest motor under it, as a part drop does.",
     "Judge round 4 should: the cable card is taller, its reel sits above the word cable.",
-    "Judge round 4 should: problem 3's miss is a gearbox on the last axle (the engine turns the wheels directly), not two empty axles."
+    "Judge round 4 should: problem 3's miss is a gearbox on the last axle (the engine turns the wheels directly), not two empty axles.",
+    "12-24: the spark on the generator is drawn in the canvas. Only the drawing changed."
   ],
   "problems": [
     {
