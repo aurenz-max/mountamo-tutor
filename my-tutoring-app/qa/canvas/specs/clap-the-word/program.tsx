@@ -75,7 +75,7 @@ function Display({ params, lumina }) {
         {/* the picture card, an easel on the wall */}
         <g id="picture" onClick={() => lumina.say(word)} style={{ cursor: 'pointer' }}>
           <rect x="44" y="34" width="232" height="226" rx="16" fill="#000" opacity="0.18" transform="translate(6 8)" filter={Art.filter.soft} />
-          <rect x="44" y="34" width="232" height="226" rx="16" fill="#fffbeb" stroke="#92400e" strokeWidth="8" />
+          <rect x="44" y="34" width="232" height="226" rx="16" fill="#fffbeb" stroke="#cbd5e1" strokeWidth="8" />
           <Drawn x="160" y="150" textAnchor="middle" dominantBaseline="middle" fontSize="120">{emoji}</Drawn>
         </g>
         {/* the drum */}
@@ -87,7 +87,7 @@ function Display({ params, lumina }) {
             <path d={`M ${DX - 100} ${DY - 40} V ${DY + 70} A 100 26 0 0 0 ${DX + 100} ${DY + 70} V ${DY - 40} Z`} fill="url(#cwSide)" />
             {[-80, -40, 0, 40, 80].map((x, i) => <path key={x} d={`M ${DX + x} ${DY - 14 + (Math.abs(x) > 60 ? -6 : 0)} L ${DX + x + (i % 2 ? -20 : 20)} ${DY + 84 - (Math.abs(x) > 60 ? 8 : 0)}`} stroke="#fde68a" strokeWidth="4" />)}
             <path d={`M ${DX - 100} ${DY + 64} A 100 26 0 0 0 ${DX + 100} ${DY + 64}`} fill="none" stroke="#fbbf24" strokeWidth="10" />
-            <ellipse cx={DX} cy={DY - 40} rx="100" ry="28" fill="#fbbf24" />
+            <ellipse cx={DX} cy={DY - 40} rx="100" ry="28" fill="#4c2e16" stroke="#fbbf24" strokeWidth="2.5" />
             <ellipse cx={DX} cy={DY - 44} rx="92" ry="23" fill="#fef3c7" />
             <ellipse cx={DX - 20} cy={DY - 48} rx="40" ry="8" fill="#fff" opacity="0.6" />
           </g>

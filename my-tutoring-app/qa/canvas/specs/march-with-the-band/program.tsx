@@ -43,17 +43,17 @@ function Display({ params, lumina }) {
         {park ? <g style={{ pointerEvents: 'none' }}>
           <Art.Tree x={210} y={222} s={0.6} kind="round" />
         </g> : <g style={{ pointerEvents: 'none' }}>
-          {[[20, 90, '#fca5a5'], [130, 60, '#fde68a'], [470, 80, '#a5b4fc'], [580, 50, '#fdba74']].map(([x, y, c]) => <g key={x}><rect x={x} y={y} width="96" height={230 - y} fill={c} stroke="#475569" strokeWidth="2" /><rect x={x} y={y} width="96" height={230 - y} fill={Art.fill.shade} /><path d={`M ${x - 6} ${y} H ${x + 102} L ${x + 92} ${y - 12} H ${x + 4} Z`} fill="#64748b" />
-            {[0, 1].map(r => [0, 1].map(k => <rect key={r + '-' + k} x={x + 16 + k * 40} y={y + 18 + r * 46} width="24" height="28" fill="#e0f2fe" stroke="#475569" strokeWidth="2" />))}</g>)}
+          {[[20, 90, '#9f3a4a'], [130, 60, '#94702a'], [470, 80, '#4650a8'], [580, 50, '#a3592a']].map(([x, y, c]) => <g key={x}><rect x={x} y={y} width="96" height={230 - y} fill={c} stroke={Art.line(c)} strokeWidth="2" /><rect x={x} y={y} width="96" height={230 - y} fill={Art.fill.shade} /><path d={`M ${x - 6} ${y} H ${x + 102} L ${x + 92} ${y - 12} H ${x + 4} Z`} fill="#64748b" />
+            {[0, 1].map(r => [0, 1].map(k => <rect key={r + '-' + k} x={x + 16 + k * 40} y={y + 18 + r * 46} width="24" height="28" fill="#e0f2fe" stroke="#6ec5ff" strokeWidth="2" />))}</g>)}
           {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 80} 30 l 40 22 l 40 -22`} fill="none" stroke="#f472b6" strokeWidth="2" />)}
           {Array.from({ length: 9 }, (_, i) => <path key={'f' + i} d={`M ${20 + i * 80} 41 l 10 18 l 10 -16 Z`} fill={['#f472b6', '#fbbf24', '#34d399'][i % 3]} />)}
         </g>}
-        {!park && <g style={{ pointerEvents: 'none' }}><rect x="0" y="230" width={W} height="220" fill="#cbd5e1" /><rect x="0" y="230" width={W} height="220" fill={Art.fill.shade} opacity="0.6" /><rect x="0" y="230" width={W} height="10" fill="#94a3b8" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 84 + 10} y="414" width="44" height="8" rx="4" fill="#f8fafc" opacity="0.7" />)}</g>}
+        {!park && <g style={{ pointerEvents: 'none' }}><rect x="0" y="230" width={W} height="220" fill="#2d4664" /><rect x="0" y="230" width={W} height="220" fill={Art.fill.shade} opacity="0.6" /><rect x="0" y="230" width={W} height="10" fill="#23354e" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 84 + 10} y="414" width="44" height="8" rx="4" fill="#f8fafc" opacity="0.7" />)}</g>}
         {kinds.map((_, i) => <Art.Shadow key={i} x={120 + i * 130} y={302} w={100} />)}
 
         {beats > 0 && <g transform="translate(452 192)">
           <Art.Shadow x={58} y={58} w={150} /><rect x="-4" y="22" width="8" height="34" fill="#78350f" /><rect x="112" y="22" width="8" height="34" fill="#78350f" />
-          <rect x="-12" y="10" width="140" height="14" rx="4" fill="#b45309" stroke="#78350f" strokeWidth="2.5" /><rect x="-12" y="-16" width="140" height="12" rx="4" fill="#b45309" stroke="#78350f" strokeWidth="2.5" /><rect x="-12" y="10" width="140" height="14" rx="4" fill={Art.fill.wood} opacity="0.5" />
+          <rect x="-12" y="10" width="140" height="14" rx="4" fill="#b45309" stroke="#ffad6e" strokeWidth="2.5" /><rect x="-12" y="-16" width="140" height="12" rx="4" fill="#b45309" stroke="#ffad6e" strokeWidth="2.5" /><rect x="-12" y="10" width="140" height="14" rx="4" fill={Art.fill.wood} opacity="0.5" />
         </g>}
         {/* the band: the leader with the big drum, then two friends */}
         <g id="band" onClick={start} style={{ cursor: 'pointer' }}>
@@ -63,13 +63,13 @@ function Display({ params, lumina }) {
             return <g key={k}>
               <Buddy kind={k} x={x} y={300} size={0.72} mood={playing ? 'happy' : 'calm'} act={playing ? (i % 2 ? 'jump' : 'nod') : null} actKey={playing ? beat.count : 0} />
               {i === 0 && <g transform={`translate(${x + 4} 258)`}><g key={playing ? beat.count : 'still'} className={playing ? 'mbHit' : ''}>
-                <ellipse cx="0" cy="0" rx="34" ry="10" fill="#fef3c7" stroke="#7c2d12" strokeWidth="3" /><path d="M -34 0 V 34 Q 0 46 34 34 V 0" fill="#dc2626" stroke="#7c2d12" strokeWidth="3" /><path d="M -34 0 V 34 Q 0 46 34 34 V 0" fill={Art.fill.cylinder} />
+                <ellipse cx="0" cy="0" rx="34" ry="10" fill="#fef3c7" stroke="#ffe26e" strokeWidth="3" /><path d="M -34 0 V 34 Q 0 46 34 34 V 0" fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" /><path d="M -34 0 V 34 Q 0 46 34 34 V 0" fill={Art.fill.cylinder} />
                 <path d="M -34 8 L -12 34 L 12 8 L 34 34" fill="none" stroke="#fde68a" strokeWidth="3" /></g></g>}
               {i === 1 && <text x={x + 30} y="250" fontSize="34">🎺</text>}
               {i === 2 && <text x={x + 26} y="250" fontSize="34">🪇</text>}
             </g>;
           })}
-          {!heard && <g transform="translate(120 84)"><circle r="24" fill="#fde68a" stroke="#92400e" strokeWidth="3" /><path d="M -6 -11 L 12 0 L -6 11 Z" fill="#92400e" /></g>}
+          {!heard && <g transform="translate(120 84)"><circle r="24" fill="#fde68a" stroke="#ffe26e" strokeWidth="3" /><path d="M -6 -11 L 12 0 L -6 11 Z" fill="#92400e" /></g>}
         </g>
 
         {/* the child's drum */}
@@ -77,12 +77,12 @@ function Display({ params, lumina }) {
           <circle r="86" fill="transparent" />
           <g key={taps.length} className={taps.length ? 'mbHit' : ''}>
             <Art.Shadow x={0} y={44} w={170} />
-            <path d="M -70 -30 V 30 Q 0 54 70 30 V -30" fill="#2563eb" stroke="#1e3a8a" strokeWidth="4" />
+            <path d="M -70 -30 V 30 Q 0 54 70 30 V -30" fill="#2563eb" stroke="#6e9bff" strokeWidth="4" />
             <path d="M -70 -30 V 30 Q 0 54 70 30 V -30" fill={Art.fill.cylinder} />
             <path d="M -70 -20 L -35 30 L 0 -20 L 35 30 L 70 -20" fill="none" stroke="#fde68a" strokeWidth="4" />
-            <ellipse cx="0" cy="-30" rx="70" ry="20" fill="#fef9c3" stroke="#1e3a8a" strokeWidth="4" />
+            <ellipse cx="0" cy="-30" rx="70" ry="20" fill="#fef9c3" stroke="#fff36e" strokeWidth="4" />
           </g>
-          <path d="M 64 -90 L 20 -42" stroke="#92400e" strokeWidth="8" strokeLinecap="round" /><circle cx="18" cy="-40" r="9" fill="#fde68a" stroke="#92400e" strokeWidth="3" />
+          <path d="M 64 -90 L 20 -42" stroke="#92400e" strokeWidth="8" strokeLinecap="round" /><circle cx="18" cy="-40" r="9" fill="#fde68a" stroke="#ffe26e" strokeWidth="3" />
         </g>
         <Art.Burst x={560} y={300} kind="notes" play={taps.length || null} />
         </Art.Scene>

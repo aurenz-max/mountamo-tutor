@@ -95,7 +95,7 @@ function Display({ params, lumina }) {
     <Panel title={world === 'hill' ? 'Save the Hill' : 'Stop the Sand'} caption={`Drag parts from the bin onto the land. Drag one back to the bin to take it off.${parts.fence ? ' Tap a fence to stand it up or lay it down.' : ''} ${world === 'hill' ? 'Rain' : 'Wind'} tries it out.`}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="shSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={test && world === 'hill' ? '#64748b' : '#38bdf8'} /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="shSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={test && world === 'hill' ? '#1b2436' : '#081228'} /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="shSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={SOIL[0]} /><stop offset="1" stopColor={SOIL[1]} /></linearGradient>
           <filter id="shSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
         </defs>
@@ -132,7 +132,7 @@ function Display({ params, lumina }) {
           <rect x="-6" y="-24" width="12" height="24" fill="#92400e" /><rect x="-14" y="-46" width="10" height="10" fill="#7dd3fc" />
         </g>}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={xOf(c)} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
-        {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+        {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {b.pieces.map(p => {
           if (b.held && b.held.id === p.id) return null;
           const r = b.rect(p);

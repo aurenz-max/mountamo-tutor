@@ -12,7 +12,8 @@
   "polish": [
     "An open build: the goal rolls the marble along the tops from the shelf: it drops down any step and stops at any step up, and it is met when the marble reaches the column beside the cup no lower than the rim. A level road, stairs going down, or a high road on posts all pass.",
     "Let go is a test the child may skip: the marble rolls and stops where it would. Nothing before it shows whether the run works; Check judges the build.",
-    "Problem 1: a cup on the floor, far from the shelf (the miss is one block by the cup, as if the marble could roll up onto it); problem 2: the cup on a stool, so the run must stay high (the miss is a road along the floor); problem 3: a toy box in the way, so the run must stay above the box before it (the miss is a road only after the box)."
+    "Problem 1: a cup on the floor, far from the shelf (the miss is one block by the cup, as if the marble could roll up onto it); problem 2: the cup on a stool, so the run must stay high (the miss is a road along the floor); problem 3: a toy box in the way, so the run must stay above the box before it (the miss is a road only after the box).",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

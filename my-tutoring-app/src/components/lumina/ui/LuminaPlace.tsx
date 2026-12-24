@@ -30,7 +30,7 @@ export const LuminaPlace = React.memo(function LuminaPlace({ place, w, h }: { pl
       return (
         <Art.Scene {...scene} place="lawn">
           <g style={{ pointerEvents: 'none' }}>
-            <rect x={w * 0.02} y={h * 0.05} width={w * 0.96} height={h * 0.92} rx={h * 0.4} fill="#d6b98a" />
+            <rect x={w * 0.02} y={h * 0.05} width={w * 0.96} height={h * 0.92} rx={h * 0.4} fill="#6b5232" />
             <rect x={w * 0.035} y={h * 0.08} width={w * 0.93} height={h * 0.86} rx={h * 0.38} fill={Art.fill.water} />
             {[[0.2, 0.3], [0.62, 0.2], [0.42, 0.55], [0.75, 0.62], [0.22, 0.78]].map(([fx, fy]) => (
               <path key={`${fx}`} d={`M ${w * fx} ${h * fy} q 12 -6 24 0 t 24 0`} stroke="#e0f2fe" strokeOpacity={0.55} strokeWidth={2.5} strokeLinecap="round" fill="none" />

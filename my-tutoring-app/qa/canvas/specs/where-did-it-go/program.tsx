@@ -49,7 +49,7 @@ function Display({ params, lumina }) {
       <rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="#3b2208" /><ellipse cx={x} cy={FLOOR - 7} rx="38" ry="6" fill="#a78bfa" />
       {step >= 2 && open && friends.filter(f => f.house === i).map(f => <text key={f.who} x={x} y={FLOOR - 46} textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[f.who] || PIC.mouse}</text>)}
       <g style={{ transform: open ? 'scaleX(0.14)' : 'scaleX(1)', transformOrigin: `${x - 46}px 0px`, transition: 'transform .4s ease-in-out' }}>
-        <rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="#92400e" stroke="#451a03" strokeWidth="3" /><rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="url(#wdShade)" />
+        <rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="#92400e" stroke="#ffa56e" strokeWidth="3" /><rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="url(#wdShade)" />
         <rect x={x - 34} y="208" width="68" height="40" rx="4" fill="none" stroke="#451a03" strokeOpacity="0.5" strokeWidth="3" /><circle cx={x + 32} cy="264" r="6" fill="#fcd34d" />
       </g>
     </g>;
@@ -64,7 +64,7 @@ function Display({ params, lumina }) {
         <Art.Scene w={W} h={H} place="meadow" ground={300} sun={{ x: 636, y: 42 }} clouds={0} life={false}>
         <g style={{ pointerEvents: 'none' }}>
           <g style={{ transform: `translateX(${step >= 2 ? 330 : 0}px)`, transition: `transform ${Math.max(3000, wait)}ms linear` }}><Art.Cloud x={195} y={48} s={0.9} /></g>
-          <path d="M 0 372 Q 170 350 340 372 T 680 372 V 424 Q 510 440 340 424 T 0 424 Z" fill="#e7c998" /><path d="M 0 372 Q 170 350 340 372 T 680 372" fill="none" stroke="#b08a52" strokeWidth="4" />
+          <path d="M 0 372 Q 170 350 340 372 T 680 372 V 424 Q 510 440 340 424 T 0 424 Z" fill="#653e1d" /><path d="M 0 372 Q 170 350 340 372 T 680 372" fill="none" stroke="#b08a52" strokeWidth="4" />
           {[0, 1, 2].map(i => <path key={i} d={`M ${hx(i) - 30} ${FLOOR} L ${hx(i) - 40} 376 H ${hx(i) + 40} L ${hx(i) + 30} ${FLOOR} Z`} fill="#e7c998" />)}
         </g>
         {[0, 1, 2].map(house)}

@@ -13,7 +13,8 @@
     "An open build: blocks from a bin with no limit, anywhere on the grass. The goal reads what the build does (the animal cannot walk to the flowers climbing no more than its jump), so a tall block, a stack, or a long wall all pass.",
     "A pile shaped like stairs lets the animal climb over it one step at a time, the same rule as a real fence.",
     "The dashed mark beside each animal is part of the world: how high it can jump. Nothing changes when the wall is tall enough.",
-    "Problem 1 is a sheep (jumps 1), problem 2 a goat (jumps 2), problem 3 both from opposite sides, so each side needs its own wall at its own height."
+    "Problem 1 is a sheep (jumps 1), problem 2 a goat (jumps 2), problem 3 both from opposite sides, so each side needs its own wall at its own height.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

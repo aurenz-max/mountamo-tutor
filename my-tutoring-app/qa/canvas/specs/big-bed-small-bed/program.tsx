@@ -62,14 +62,14 @@ function Display({ params, lumina }) {
         </g>
         {beds.map((b, i) => <g key={b} transform={`translate(${BX[i]} ${BASE}) scale(${K(b)})`} style={{ pointerEvents: 'none' }}>
           <Art.Shadow x={0} y={22} w={320} />
-          <path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="#b45309" stroke="#78350f" strokeWidth="4" /><path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="url(#bsShade)" />
+          <path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="#b45309" stroke="#ffad6e" strokeWidth="4" /><path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="url(#bsShade)" />
           <rect x="-116" y="-120" width="232" height="90" rx="10" fill="#f8fafc" /><path d="M -82 -94 Q -92 -150 -54 -148 Q 0 -156 54 -148 Q 92 -150 82 -94 Z" fill="#fff" stroke="#cbd5e1" strokeWidth="3" />
         </g>)}
         {[0, 1].map(b => inBed(b).map(friend))}
         {beds.map((b, i) => <g key={b} id={"bed-" + b} transform={`translate(${BX[i]} ${BASE}) scale(${K(b)})`} style={{ pointerEvents: 'none' }}>
           <path d="M -124 -78 Q 0 -98 124 -78 V -8 H -124 Z" fill={covers[i]} /><path d="M -124 -78 Q 0 -98 124 -78 V -8 H -124 Z" fill="url(#bsShade)" /><path d="M -124 -74 Q 0 -94 124 -74" fill="none" stroke="#fff" strokeWidth="14" />
           {[-80, -27, 27, 80].map(x => <circle key={x} cx={x} cy="-38" r="9" fill="#fff" opacity="0.6" />)}
-          <rect x="-144" y="-14" width="288" height="34" rx="7" fill="#b45309" stroke="#78350f" strokeWidth="4" /><rect x="-144" y="-14" width="288" height="34" rx="7" fill={Art.fill.wood} opacity="0.5" />{[-1, 1].map(s => <g key={s}><circle cx={s * 136} cy="-18" r="13" fill="#d97706" stroke="#78350f" strokeWidth="3" /><circle cx={s * 136} cy="-18" r="13" fill={Art.fill.sheen} /></g>)}
+          <rect x="-144" y="-14" width="288" height="34" rx="7" fill="#b45309" stroke="#ffad6e" strokeWidth="4" /><rect x="-144" y="-14" width="288" height="34" rx="7" fill={Art.fill.wood} opacity="0.5" />{[-1, 1].map(s => <g key={s}><circle cx={s * 136} cy="-18" r="13" fill="#d97706" stroke="#ffbc6e" strokeWidth="3" /><circle cx={s * 136} cy="-18" r="13" fill={Art.fill.sheen} /></g>)}
         </g>)}
         {friends.map((_, i) => i).filter(i => at[i] < 0 || (drag && drag.i === i)).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0)).map(friend)}
         {puff && <Art.Burst x={puff.x} y={puff.y} kind="dust" play={drops} />}

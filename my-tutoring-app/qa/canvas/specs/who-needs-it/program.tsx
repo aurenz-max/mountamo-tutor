@@ -14,19 +14,19 @@ function Display({ params, lumina }) {
 
   useEffect(() => { lumina.goal(at >= 0 && friends[at][1] === params.who); lumina.scene({ friendsFromTheLeft: friends.map(([k, st], i) => `${k}, ${SAY[now(st, i)]}`), [thing]: at < 0 ? 'on the path' : `with the ${friends[at][0]}` }); }, [dnd.at]);
 
-  const pic = { towel: <g><path d="M -44 -30 Q -22 -38 0 -30 T 44 -30 V 30 Q 22 38 0 30 T -44 30 Z" fill="#f472b6" stroke="#9d174d" strokeWidth="4" strokeLinejoin="round" /><path d="M -44 -12 Q -22 -20 0 -12 T 44 -12 M -44 14 Q -22 6 0 14 T 44 14" stroke="#fff" strokeWidth="7" fill="none" /></g>,
-    soap: <g><rect x="-42" y="-24" width="84" height="50" rx="20" fill="#67e8f9" stroke="#0e7490" strokeWidth="4" /><path d="M -24 -10 H 18" stroke="#fff" strokeWidth="7" strokeLinecap="round" />{[[-30, -34, 12], [-6, -42, 15], [24, -32, 11]].map(([x, y, r]) => <g key={x}><circle cx={x} cy={y} r={r} fill="#f0fdff" stroke="#67c7d8" strokeWidth="2.5" /><circle cx={x - 3} cy={y - 4} r="3" fill="#fff" /></g>)}</g>,
-    blanket: <g><rect x="-46" y="-34" width="92" height="68" rx="8" fill="#f97316" stroke="#7c2d12" strokeWidth="4" /><path d="M -46 -12 H 46 M -46 12 H 46 M -18 -34 V 34 M 18 -34 V 34" stroke="#fde68a" strokeWidth="6" />{[-36, -18, 0, 18, 36].map(x => <path key={x} d={`M ${x} 34 v 9`} stroke="#7c2d12" strokeWidth="4" />)}</g>,
-    flower: <g><path d="M 0 8 V 44" stroke="#15803d" strokeWidth="8" strokeLinecap="round" /><path d="M 2 34 q 18 -18 26 -4 q -10 14 -26 4" fill="#22c55e" stroke="#15803d" strokeWidth="3" />{[0, 72, 144, 216, 288].map(a => <circle key={a} cx={19 * Math.sin(a * Math.PI / 180)} cy={-12 - 19 * Math.cos(a * Math.PI / 180)} r="15" fill="#a78bfa" stroke="#5b21b6" strokeWidth="3" />)}<circle cy="-12" r="12" fill="#fde047" stroke="#a16207" strokeWidth="3" /></g> }[thing];
+  const pic = { towel: <g><path d="M -44 -30 Q -22 -38 0 -30 T 44 -30 V 30 Q 22 38 0 30 T -44 30 Z" fill="#f472b6" stroke="#ff6eba" strokeWidth="4" strokeLinejoin="round" /><path d="M -44 -12 Q -22 -20 0 -12 T 44 -12 M -44 14 Q -22 6 0 14 T 44 14" stroke="#fff" strokeWidth="7" fill="none" /></g>,
+    soap: <g><rect x="-42" y="-24" width="84" height="50" rx="20" fill="#67e8f9" stroke="#6eeeff" strokeWidth="4" /><path d="M -24 -10 H 18" stroke="#fff" strokeWidth="7" strokeLinecap="round" />{[[-30, -34, 12], [-6, -42, 15], [24, -32, 11]].map(([x, y, r]) => <g key={x}><circle cx={x} cy={y} r={r} fill="#f0fdff" stroke="#67c7d8" strokeWidth="2.5" /><circle cx={x - 3} cy={y - 4} r="3" fill="#fff" /></g>)}</g>,
+    blanket: <g><rect x="-46" y="-34" width="92" height="68" rx="8" fill="#f97316" stroke="#ffa96e" strokeWidth="4" /><path d="M -46 -12 H 46 M -46 12 H 46 M -18 -34 V 34 M 18 -34 V 34" stroke="#fde68a" strokeWidth="6" />{[-36, -18, 0, 18, 36].map(x => <path key={x} d={`M ${x} 34 v 9`} stroke="#7c2d12" strokeWidth="4" />)}</g>,
+    flower: <g><path d="M 0 8 V 44" stroke="#15803d" strokeWidth="8" strokeLinecap="round" /><path d="M 2 34 q 18 -18 26 -4 q -10 14 -26 4" fill="#22c55e" stroke="#6effa3" strokeWidth="3" />{[0, 72, 144, 216, 288].map(a => <circle key={a} cx={19 * Math.sin(a * Math.PI / 180)} cy={-12 - 19 * Math.cos(a * Math.PI / 180)} r="15" fill="#a78bfa" stroke="#936eff" strokeWidth="3" />)}<circle cy="-12" r="12" fill="#fde047" stroke="#ffe86e" strokeWidth="3" /></g> }[thing];
   const p = dnd.pos('thing', at < 0 ? { x: 596, y: 396 } : { x: X[at], y: 268 }), it = dnd.item('thing'), held = dnd.held === 'thing';
-  const drop = (x, y, k) => <path key={k} d={`M ${x} ${y} q 10 15 0 20 q -10 -5 0 -20 Z`} fill="#38bdf8" stroke="#0369a1" strokeWidth="2" />;
+  const drop = (x, y, k) => <path key={k} d={`M ${x} ${y} q 10 15 0 20 q -10 -5 0 -20 Z`} fill="#38bdf8" stroke="#6ed2ff" strokeWidth="2" />;
 
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...dnd.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place="meadow" ground={262} decor={false} sun={{ x: 610, y: 62 }}>
         <g style={{ pointerEvents: 'none' }}>
-          <path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill="#ecd9ac" /><path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill={Art.fill.soil} opacity="0.2" />
+          <path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill="#5a4a34" /><path d="M 0 360 Q 170 344 340 356 T 680 350 V 436 Q 510 430 340 440 T 0 438 Z" fill={Art.fill.soil} opacity="0.2" />
           <path d="M 0 362 Q 170 346 340 358 T 680 352" fill="none" stroke="#c9b27e" strokeWidth="3" />
         </g>
         {friends.map(([k, st0], i) => { const st = now(st0, i), s = k === 'bunny' ? 0.94 : 1.1, top = 310 - 146 * s; return <g key={i} {...dnd.zone('friend-' + i)} style={{ cursor: dnd.picked ? 'pointer' : 'default' }}><rect x={X[i] - 98} y="92" width="196" height="226" fill="transparent" /><g style={{ pointerEvents: 'none' }}>

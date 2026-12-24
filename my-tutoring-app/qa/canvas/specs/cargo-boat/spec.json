@@ -14,7 +14,8 @@
     "One float rule judges the goal and the Launch test: the boat settles until the water it pushes aside (its hull, closed-in air and any cargo below the waterline) weighs as much as the boat; it sinks if that needs the water within a quarter square of the top of its lowest side; it tips if the centre of its weight is not over the middle third of its bottom.",
     "Launch is a test the child may skip; Check judges the build. The dock fills, a boat that sinks stays on the floor under the water, one that tips rolls onto its heavy side, one that floats level sails to the quay.",
     "Problem 1: a raft just the size of the cargo sinks; a longer raft or a deeper hull floats. Problem 2: no air boxes and a heavy engine: a solid steel raft sinks, steel shaped round air floats. Problem 3: a crane fixed at the left end: a raft big enough still tips when the crates go next to the crane; crates at the far end or a longer hull balance it.",
-    "Problem 4: only four air boxes for three crates: a flat raft of every air box sinks; a plank deck wider than the boxes, a wider raft with planks, or a steel hull carries it."
+    "Problem 4: only four air boxes for three crates: a flat raft of every air box sinks; a plank deck wider than the boxes, a wider raft with planks, or a steel hull carries it.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

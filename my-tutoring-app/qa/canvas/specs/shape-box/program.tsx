@@ -57,7 +57,7 @@ function Display({ params, lumina }) {
       <circle r="60" fill="transparent" />
       <g className={rock ? 'shRock' : ''}><g style={{ transform: `rotate(${turn}deg)`, transition: 'transform .25s' }}>
         {!held && !fall && !rock && <Art.Shadow x={4} y={54} w={110} />}<path d={path(b.shape, 48)} fill="#000" opacity="0.3" transform="translate(7 9)" /><path d={path(b.shape, 48)} fill={c} transform="translate(6 -6)" /><path d={path(b.shape, 48)} fill="#000" opacity="0.3" transform="translate(6 -6)" />
-        <path d={path(b.shape, 48)} fill={c} stroke="#1e293b" strokeOpacity="0.5" strokeWidth="2.5" strokeLinejoin="round" /><path d={path(b.shape, 48)} fill="url(#shShade)" /><path d={path(b.shape, 34)} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="4" strokeLinejoin="round" />
+        <path d={path(b.shape, 48)} fill={c} stroke={Art.line(c)} strokeOpacity="0.5" strokeWidth="2.5" strokeLinejoin="round" /><path d={path(b.shape, 48)} fill="url(#shShade)" /><path d={path(b.shape, 34)} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="4" strokeLinejoin="round" />
       </g></g>
     </g>;
   };
@@ -69,7 +69,7 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="shShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
-          <linearGradient id="shLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3cf98" /><stop offset="1" stopColor="#d9a45f" /></linearGradient>
+          <linearGradient id="shLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#824f26" /><stop offset="1" stopColor="#673f1e" /></linearGradient>
           <style>{`.shRock{animation:shRock .9s ease-in-out}@keyframes shRock{0%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}100%{transform:rotate(0)}}`}</style>
         </defs>
         <Art.Scene w={W} h={H} place="bedroom" time="day" ground={120} window={false}>
@@ -79,9 +79,9 @@ function Display({ params, lumina }) {
           <Art.Shadow x={346} y={294} w={640} />
           <path d="M 84 64 H 596 L 640 236 H 40 Z" fill="url(#shLid)" stroke="#78350f" strokeWidth="3" strokeLinejoin="round" />
           {[0.25, 0.5, 0.75].map(t => <path key={t} d={`M ${84 - 44 * t} ${64 + 172 * t} H ${596 + 44 * t}`} stroke="#a86a2c" strokeOpacity="0.35" strokeWidth="2" />)}
-          <rect x="40" y="236" width="600" height="54" rx="4" fill="#b5763a" stroke="#78350f" strokeWidth="3" /><rect x="40" y="236" width="600" height="54" rx="4" fill={Art.fill.wood} opacity="0.45" /><rect x="40" y="236" width="600" height="54" rx="4" fill="url(#shShade)" />
+          <rect x="40" y="236" width="600" height="54" rx="4" fill="#b5763a" stroke="#ffb56e" strokeWidth="3" /><rect x="40" y="236" width="600" height="54" rx="4" fill={Art.fill.wood} opacity="0.45" /><rect x="40" y="236" width="600" height="54" rx="4" fill="url(#shShade)" />
           {[60, 620].map(x => <circle key={x} cx={x} cy="262" r="5" fill="#fcd34d" />)}
-          <Art.Shadow x={340} y={436} w={540} /><ellipse cx="340" cy="378" rx="268" ry="58" fill="#fef3c7" /><ellipse cx="340" cy="378" rx="246" ry="48" fill="none" stroke="#f59e0b" strokeWidth="4" strokeDasharray="12 9" />
+          <Art.Shadow x={340} y={436} w={540} /><ellipse cx="340" cy="378" rx="268" ry="58" fill="#3b2f52" /><ellipse cx="340" cy="378" rx="246" ry="48" fill="none" stroke="#f59e0b" strokeWidth="4" strokeDasharray="12 9" />
         </g>
         {holes.map((h, i) => <g key={i} id={'hole-' + h} style={{ pointerEvents: 'none' }} transform={`translate(${HX(i)} ${HY})`}>
           <path d={path(h, 60)} fill="#a86a2c" /><path d={path(h, 54)} fill="#2a1506" /><path d={path(h, 54)} fill="none" stroke="#5b3410" strokeWidth="4" strokeLinejoin="round" />

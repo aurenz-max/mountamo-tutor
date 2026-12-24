@@ -56,8 +56,8 @@ function Display({ params, lumina }) {
   const pile = inside(250, 328);
   const snow = inside(322, 40);
   const falling = inside(232, 312);
-  const sky = { winter: '#cbd5e1', spring: '#7dd3fc', summer: '#38bdf8', fall: '#93c5fd' }[season];
-  const grass = snow ? '#f1f5f9' : season === 'fall' ? '#a3a33a' : '#22c55e';
+  const sky = { winter: '#33435f', spring: '#1d5a8a', summer: '#0f4fa0', fall: '#3a3560' }[season];
+  const grass = snow ? '#cbd8ec' : season === 'fall' ? '#5f5420' : '#1f7a45';
 
   const met = { 'leaf-pile': pile && season === 'fall', snow, apples: red && apples > 0, spring: season === 'spring' }[want];
   const key = (() => {
@@ -104,7 +104,7 @@ function Display({ params, lumina }) {
     <path d="M -8 -40 q 6 -20 0 -40 M 8 -90 q -6 -20 0 -40" stroke="#451a03" strokeWidth="3" fill="none" opacity="0.5" />
     <path d="M -60 -212 L -52 -218 M 0 -252 L 10 -252 M 66 -224 L 74 -216 M -96 -178 L -92 -170 M 104 -180 L 100 -172" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity={snow ? 0.95 : 0} style={{ transition: T }} />
     <g style={{ transform: `scale(${0.25 + 0.75 * leaves})`, transformOrigin: '0px -200px', opacity: leaves > 0.02 ? 1 : 0, transition: T }}>
-      {CLUMPS.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill={leafColor} stroke="#14532d" strokeOpacity="0.25" strokeWidth="2" style={{ transition: 'fill .8s ease' }} />)}
+      {CLUMPS.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill={leafColor} stroke={Art.line(leafColor)} strokeOpacity="0.25" strokeWidth="2" style={{ transition: 'fill .8s ease' }} />)}
       {CLUMPS.map(([x, y, r], k) => <circle key={'h' + k} cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.45} fill="#fff" opacity="0.12" />)}
     </g>
     <g opacity={blossoms} style={{ transition: T }}>
@@ -136,7 +136,7 @@ function Display({ params, lumina }) {
       <circle cx={DIAL.x} cy={DIAL.y + 6} r={DIAL.r + 8} fill="#0f172a" opacity="0.3" filter="url(#tySoft)" style={{ pointerEvents: 'none' }} />
       <circle cx={DIAL.x} cy={DIAL.y} r={DIAL.r + 6} fill="#1e293b" stroke="#64748b" strokeWidth="3" style={{ pointerEvents: 'none' }} />
       <g id="ring" onClick={onRing} style={{ cursor: 'pointer' }}>
-        {QUARTERS.map(q => <path key={q.s} d={wedge(q.a - 44, q.a + 44, 30, DIAL.r)} fill={q.fill} stroke="#0f172a" strokeOpacity="0.2" strokeWidth="2" />)}
+        {QUARTERS.map(q => <path key={q.s} d={wedge(q.a - 44, q.a + 44, 30, DIAL.r)} fill={q.fill} stroke={Art.line(q.fill)} strokeOpacity="0.2" strokeWidth="2" />)}
         {QUARTERS.map(q => { const [x, y] = pt(q.a, DIAL.r - 26); return <text key={'i' + q.s} x={x} y={y + 12} textAnchor="middle" fontSize="32" style={{ pointerEvents: 'none' }}>{q.icon}</text>; })}
       </g>
       {/* the arrow from the middle round to the little sun on the ring */}
@@ -160,7 +160,7 @@ function Display({ params, lumina }) {
         <defs>
           <linearGradient id="tyBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#78350f" /><stop offset="0.45" stopColor="#a16207" /><stop offset="1" stopColor="#713f12" /></linearGradient>
           <radialGradient id="tyGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.9" /><stop offset="0.5" stopColor="#fde047" stopOpacity="0.35" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
-          <linearGradient id="tyHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" stopOpacity="0.55" /></linearGradient>
+          <linearGradient id="tyHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b4e72" stopOpacity="0" /><stop offset="1" stopColor="#3b4e72" stopOpacity="0.55" /></linearGradient>
           <filter id="tySoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
         </defs>
         <style>{`.tySnow{animation:tySnow 5s linear infinite}@keyframes tySnow{from{transform:translateY(-20px)}to{transform:translateY(420px)}}

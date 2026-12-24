@@ -13,7 +13,8 @@
     "An open build: blocks come from a bin with no limit, go anywhere, and many bridges are right. The goal reads what the build does (the car can roll from bank to bank, a river square stays open for the fish, the boat has room), never one layout.",
     "Gravity is the kit's settleBlocks: a block stays when its middle is over what holds it, so a plank with only one end on a bank falls in. That is the misconception each miss plays.",
     "Drive is a test the child may skip: Check judges the build, not the drive.",
-    "Problem 1 spans with one block; problem 2 is wider than the longest block, so the bridge needs a pier; problem 3 adds a boat, so the deck goes up and ramps go to it."
+    "Problem 1 spans with one block; problem 2 is wider than the longest block, so the bridge needs a pier; problem 3 adds a boat, so the deck goes up and ramps go to it.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

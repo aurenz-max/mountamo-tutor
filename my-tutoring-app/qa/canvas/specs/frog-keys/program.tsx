@@ -54,7 +54,7 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place="meadow" ground={236} decor={false} life={false} sun={{ x: 590, y: 70 }}>
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M 14 262 Q 30 238 120 240 H ${W - 120} Q ${W - 30} 238 ${W - 14} 262 V 352 H 14 Z`} fill="#0ea5e9" />
+          <path d={`M 14 262 Q 30 238 120 240 H ${W - 120} Q ${W - 30} 238 ${W - 14} 262 V 352 H 14 Z`} fill="#133341" />
           <path d={`M 14 262 Q 30 238 120 240 H ${W - 120} Q ${W - 30} 238 ${W - 14} 262 V 352 H 14 Z`} fill={Art.fill.water} opacity="0.75" />
           <path d={`M 14 262 Q 30 238 120 240 H ${W - 120} Q ${W - 30} 238 ${W - 14} 262`} fill="none" stroke="#a16207" strokeWidth="6" opacity="0.45" />
           {[[150, 336], [330, 344], [520, 334]].map(([x, y]) => <path key={x} d={`M ${x - 30} ${y} q 15 -6 30 0 t 30 0`} fill="none" stroke="#e0f2fe" strokeWidth="3" opacity="0.6" />)}
@@ -62,7 +62,7 @@ function Display({ params, lumina }) {
         </g>
         {Array.from({ length: pads }, (_, i) => <g key={i} style={{ pointerEvents: 'none' }}>
           <ellipse cx={PX(i)} cy="306" rx="56" ry="12" fill="#0c4a6e" opacity="0.35" />
-          <ellipse cx={PX(i)} cy="300" rx="58" ry="20" fill="#22c55e" stroke="#15803d" strokeWidth="4" />
+          <ellipse cx={PX(i)} cy="300" rx="58" ry="20" fill="#22c55e" stroke="#6effa3" strokeWidth="4" />
           <ellipse cx={PX(i)} cy="300" rx="58" ry="20" fill={Art.fill.shade} />
           <path d={`M ${PX(i)} 300 L ${PX(i) + 40} 286`} stroke="#38bdf8" strokeWidth="6" />
           {home === i && <text x={PX(i) + 30} y="294" fontSize="40" textAnchor="middle">🌸</text>}

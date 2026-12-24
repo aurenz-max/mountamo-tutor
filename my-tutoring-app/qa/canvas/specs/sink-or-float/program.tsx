@@ -67,8 +67,8 @@ function Display({ params, lumina }) {
   const marble = r => <g><circle r={r} fill="#38bdf8" /><path d={`M ${-r * 0.7} ${r * 0.2} Q 0 ${-r * 0.6} ${r * 0.75} ${r * 0.1}`} fill="none" stroke="#f472b6" strokeWidth={r * 0.28} strokeLinecap="round" /><path d={`M ${-r * 0.5} ${r * 0.55} Q ${r * 0.1} ${r * 0.1} ${r * 0.6} ${r * 0.5}`} fill="none" stroke="#fde047" strokeWidth={r * 0.2} strokeLinecap="round" /><circle r={r} fill="url(#sfBall)" /><circle cx={-r * 0.35} cy={-r * 0.4} r={r * 0.22} fill="#fff" opacity="0.8" /></g>;
   const pic = (t, size) => (t.pic ? <text y={size * 0.06} textAnchor="middle" dominantBaseline="middle" fontSize={size}>{t.pic}</text> : marble(size * 0.42));
   const matIcon = kind => kind === 'float'
-    ? <g><rect x="-58" y="-34" width="116" height="68" rx="10" fill="#f8fafc" stroke="#64748b" strokeWidth="2" /><path d="M -50 6 Q -38 -2 -26 6 T -2 6 T 22 6 T 46 6 V 28 H -50 Z" fill="#38bdf8" /><g className="sfBob"><rect x="-14" y="-18" width="28" height="22" rx="6" fill="#f59e0b" stroke="#92400e" strokeWidth="2" /></g><path d="M -50 6 Q -38 -2 -26 6 T -2 6 T 22 6 T 46 6" fill="none" stroke="#0369a1" strokeWidth="2.5" /></g>
-    : <g><rect x="-58" y="-34" width="116" height="68" rx="10" fill="#f8fafc" stroke="#64748b" strokeWidth="2" /><path d="M -50 -12 Q -38 -18 -26 -12 T -2 -12 T 22 -12 T 46 -12 V 28 H -50 Z" fill="#38bdf8" /><path d="M -50 -12 Q -38 -18 -26 -12 T -2 -12 T 22 -12 T 46 -12" fill="none" stroke="#0369a1" strokeWidth="2.5" /><rect x="-14" y="4" width="28" height="22" rx="6" fill="#f59e0b" stroke="#92400e" strokeWidth="2" /><rect x="-50" y="25" width="96" height="4" fill="#0c4a6e" /></g>;
+    ? <g><rect x="-58" y="-34" width="116" height="68" rx="10" fill="#f8fafc" stroke="#64748b" strokeWidth="2" /><path d="M -50 6 Q -38 -2 -26 6 T -2 6 T 22 6 T 46 6 V 28 H -50 Z" fill="#38bdf8" /><g className="sfBob"><rect x="-14" y="-18" width="28" height="22" rx="6" fill="#f59e0b" stroke="#ffc96e" strokeWidth="2" /></g><path d="M -50 6 Q -38 -2 -26 6 T -2 6 T 22 6 T 46 6" fill="none" stroke="#0369a1" strokeWidth="2.5" /></g>
+    : <g><rect x="-58" y="-34" width="116" height="68" rx="10" fill="#f8fafc" stroke="#64748b" strokeWidth="2" /><path d="M -50 -12 Q -38 -18 -26 -12 T -2 -12 T 22 -12 T 46 -12 V 28 H -50 Z" fill="#38bdf8" /><path d="M -50 -12 Q -38 -18 -26 -12 T -2 -12 T 22 -12 T 46 -12" fill="none" stroke="#0369a1" strokeWidth="2.5" /><rect x="-14" y="4" width="28" height="22" rx="6" fill="#f59e0b" stroke="#ffc96e" strokeWidth="2" /><rect x="-50" y="25" width="96" height="4" fill="#0c4a6e" /></g>;
   const cardAt = i => {
     const z = mat[i], mates = toys.map((_, k) => k).filter(k => mat[k] === z), k = mates.indexOf(i), M = MAT[z];
     return { x: M.x + 52 + (k % 2) * 92, y: M.y + 132 + Math.floor(k / 2) * 92 };
@@ -115,7 +115,7 @@ function Display({ params, lumina }) {
           <linearGradient id="sfWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" stopOpacity="0.55" /><stop offset="1" stopColor="#0369a1" stopOpacity="0.75" /></linearGradient>
           <linearGradient id="sfGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.12" stopColor="#fff" stopOpacity="0.05" /><stop offset="0.85" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" stopOpacity="0.25" /></linearGradient>
           <linearGradient id="sfShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.3" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <linearGradient id="sfFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#94a3b8" /><stop offset="1" stopColor="#64748b" /></linearGradient>
+          <linearGradient id="sfFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2c4261" /><stop offset="1" stopColor="#1f2f46" /></linearGradient>
           <style>{`.sfHop{animation:sfH .45s ease-out}@keyframes sfH{40%{transform:translateY(-18px)}}
 .sfFloat{animation:sfF 1.4s cubic-bezier(.3,.6,.4,1) both}@keyframes sfF{0%{transform:translateY(var(--from))}30%{transform:translateY(calc(var(--water) + 30px))}55%{transform:translateY(-10px)}75%{transform:translateY(4px)}100%{transform:translateY(0)}}
 .sfSink{animation:sfS 1.8s ease-in-out both}@keyframes sfS{0%{transform:translateY(var(--from))}22%{transform:translateY(var(--water))}100%{transform:translateY(0)}}
@@ -124,7 +124,7 @@ function Display({ params, lumina }) {
         </defs>
         <Art.Scene w={W} h={H} place="room" ground={300} wall={tiles} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          {Array.from({ length: 10 }, (_, r) => Array.from({ length: 15 }, (_, c) => <rect key={r + '-' + c} x={c * 48 - (r % 2) * 24 + 2} y={r * 30 + 2} width="44" height="26" rx="3" fill="#fff" opacity="0.35" />))}
+          {Array.from({ length: 10 }, (_, r) => Array.from({ length: 15 }, (_, c) => <rect key={r + '-' + c} x={c * 48 - (r % 2) * 24 + 2} y={r * 30 + 2} width="44" height="26" rx="3" fill="#93c5fd" opacity="0.1" />))}
           {/* the shelf */}
           <rect x="120" y="98" width="440" height="14" rx="4" fill="#000" opacity="0.18" transform="translate(4 6)" />
           <path d="M 120 98 l 10 -8 h 440 l -10 8 Z" fill="#d9a066" /><rect x="120" y="98" width="440" height="14" rx="3" fill="#b5763a" /><rect x="120" y="98" width="440" height="14" rx="3" fill="url(#sfShade)" />

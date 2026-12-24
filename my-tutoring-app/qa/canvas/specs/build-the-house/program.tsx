@@ -51,10 +51,10 @@ function Display({ params, lumina }) {
     const p = held ? drag : k >= 0 ? { x: PLOT.x + parts[k][1] * SIZE, y: PLOT.y + parts[k][2] * SIZE } : home(i);
     return <g key={i} id={'block-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${held || k >= 0 ? SIZE : 1})`, transition: held ? 'none' : 'transform .3s ease-out' }}>
       {k < 0 && <rect x="-56" y="-56" width="112" height="112" fill="transparent" />}{k < 0 && <path d={s.d} fill="#000" opacity="0.25" transform="translate(5 7)" />}
-      <path d={s.d} fill={s.c} stroke="#1e293b" strokeOpacity="0.6" strokeWidth="2.5" strokeLinejoin="round" /><path d={s.d} fill="url(#bhShade)" style={{ pointerEvents: 'none' }} />
+      <path d={s.d} fill={s.c} stroke={Art.line(s.c)} strokeOpacity="0.6" strokeWidth="2.5" strokeLinejoin="round" /><path d={s.d} fill="url(#bhShade)" style={{ pointerEvents: 'none' }} />
     </g>;
   };
-  const whole = (fill, line) => parts.map(([s, x, y], k) => <path key={k} d={SHAPE[s].d} transform={`translate(${x} ${y})`} fill={fill} stroke={line} strokeWidth="3" strokeLinejoin="round" />);
+  const whole = (fill, line) => parts.map(([s, x, y], k) => <path key={k} d={SHAPE[s].d} transform={`translate(${x} ${y})`} fill={fill} stroke={Art.line(fill)} strokeWidth="3" strokeLinejoin="round" />);
   const list = blocks.map((_, i) => i), isHeld = i => !!drag && drag.i === i;
 
   return (
@@ -63,16 +63,16 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="bhShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.2" /></linearGradient>
-          <linearGradient id="bhSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a5d8ff" /><stop offset="1" stopColor="#eef9ff" /></linearGradient>
-          <linearGradient id="bhGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9ccc79" /><stop offset="1" stopColor="#5b9440" /></linearGradient>
+          <linearGradient id="bhSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="bhGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a412c" /><stop offset="1" stopColor="#1a402c" /></linearGradient>
         </defs>
         <g style={{ pointerEvents: 'none' }}>
           <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#bhSky)" />
-          <path d="M 0 250 Q 150 210 330 240 T 680 232 V 320 H 0 Z" fill="#c2e0ac" /><path d={`M 0 300 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#bhGrass)" />
+          <path d="M 0 250 Q 150 210 330 240 T 680 232 V 320 H 0 Z" fill="#153423" /><path d={`M 0 300 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#bhGrass)" />
           {/* the sign with the finished picture, in one colour and one piece */}
-          <rect x="106" y="200" width="14" height="116" fill="#92400e" /><rect x="24" y="30" width="182" height="184" rx="12" fill="#000" opacity="0.2" /><rect x="20" y="24" width="182" height="184" rx="12" fill="#fffdf5" stroke="#92400e" strokeWidth="6" /><g transform="translate(111 116) scale(.66)">{whole('#0f766e', '#0f766e')}</g>
+          <rect x="106" y="200" width="14" height="116" fill="#92400e" /><rect x="24" y="30" width="182" height="184" rx="12" fill="#000" opacity="0.2" /><rect x="20" y="24" width="182" height="184" rx="12" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="6" /><g transform="translate(111 116) scale(.66)">{whole('#0f766e', '#0f766e')}</g>
           {/* the plot and the shadow */}
-          <rect x="252" y="8" width="296" height="300" rx="16" fill="#fef3c7" stroke="#d97706" strokeWidth="4" strokeDasharray="14 10" /><g transform={`translate(${PLOT.x} ${PLOT.y}) scale(${SIZE})`}>{whole('#a8a29e', '#a8a29e')}</g>
+          <rect x="252" y="8" width="296" height="300" rx="16" fill="#17345c" stroke="#60a5fa" strokeWidth="4" strokeDasharray="14 10" /><g transform={`translate(${PLOT.x} ${PLOT.y}) scale(${SIZE})`}>{whole('#a8a29e', '#a8a29e')}</g>
           <g transform="translate(618 190)"><rect x="-9" y="46" width="18" height="70" fill="#92400e" /><circle cy="26" r="42" fill="#5fa052" /><circle cx="-24" cy="46" r="26" fill="#6cb05e" /><circle cx="26" cy="46" r="25" fill="#549547" /></g>
         </g>
         {parts.map((_, k) => { const a = aim(k); return <rect key={k} id={'part-' + k} x={a.x - 12} y={a.y - 12} width="24" height="24" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />; })}

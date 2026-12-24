@@ -78,7 +78,7 @@ function Display({ params, lumina }) {
           {/* the lace: peg, knot, soft part, stiff end */}
           <path d={wave} fill="none" stroke="#000" strokeOpacity="0.22" strokeWidth="11" strokeLinecap="round" transform="translate(4 7)" />
           <path d={wave} fill="none" stroke="#f8fafc" strokeWidth="11" strokeLinecap="round" /><path d={wave} fill="none" stroke="#f472b6" strokeWidth="5" strokeDasharray="10 10" />
-          <circle cx={L.peg[0]} cy={L.peg[1]} r="24" fill="#92400e" stroke="#451a03" strokeWidth="3" /><circle cx={L.peg[0]} cy={L.peg[1]} r="24" fill={Art.fill.sheen} /><circle cx={L.peg[0]} cy={L.peg[1]} r="10" fill="#fbcfe8" />
+          <circle cx={L.peg[0]} cy={L.peg[1]} r="24" fill="#92400e" stroke="#ffa56e" strokeWidth="3" /><circle cx={L.peg[0]} cy={L.peg[1]} r="24" fill={Art.fill.sheen} /><circle cx={L.peg[0]} cy={L.peg[1]} r="10" fill="#fbcfe8" />
         </g>
         {beads.map((_, i) => i).filter(i => on.includes(i) && !(drag && drag.i === i)).map(bead)}
         <g style={{ pointerEvents: 'none' }}>

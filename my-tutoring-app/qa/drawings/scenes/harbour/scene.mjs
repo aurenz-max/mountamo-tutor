@@ -8,6 +8,7 @@ import { M, paint } from '../../kit/materials.mjs';
 import { glassDark } from '../../kit/parts.mjs';
 import { mesh } from '../../kit/shapes.mjs';
 
+export const night = true;
 export const view = { from: [-40, 84, 176], to: [0, 0, 4], fov: 17, size: 1600 };
 export const QUAY = { y: -2.6, z: 13.5 }, BEAM = 12.4, SEA = -5.4;
 const navy = paint('#27344b', 0.5), hull = paint('#17407f', 0.6, 0.1), low = paint('#b3262d', 0.45, 0.1), white = paint('#e6ecf4', 0.6), deck = paint('#66748a', 0.2, 0.2), amber = paint('#f0a41a', 0.6, 0.15);
@@ -30,8 +31,8 @@ export const layers = {
 const WAVES = 3, GAP = 8;
 function sea(m, t) {
   m.part('sea', () => {
-    m.ext({ pts: [[-74, 98], [80, 98], [80, -10], [-74, -10]], axis: 'y', from: SEA - 0.4, to: SEA, mat: { color: '#0b4583', gloss: 0.9 }, tag: 'sea', noShadow: true });
-    const slide = ((t * WAVES) % 1) * GAP, foam = { color: '#7cc4ef', gloss: 0.6 };
+    m.ext({ pts: [[-74, 98], [80, 98], [80, -10], [-74, -10]], axis: 'y', from: SEA - 0.4, to: SEA, mat: { color: '#052248', gloss: 0.25 }, tag: 'sea', noShadow: true });
+    const slide = ((t * WAVES) % 1) * GAP, foam = { color: '#3f86b8', gloss: 0.3 };
     for (const [z, most] of [[-73, 1.9], [-66, 1.6], [-59, 2.1], [-52, 1.5], [-46, 2.2], [-40, 1.8], [-34, 1.5], [-29, 1.9], [-24, 1.6], [-19, 2.2], [-13.5, 1.9], [-9, 2.3]]) for (let i = 0; i < 14; i++) {
       const from = -56 + ((-z * 1.7) % GAP), x = from + i * GAP + slide; if (from + (i + 1) * GAP > 58) continue;
       const k = Math.max(0.12, Math.min(1, (x - from) / 8, (from + 14 * GAP - x) / 8)), l = most * k, w = (q) => -z + q * k;
@@ -113,11 +114,11 @@ function ship(m) {
 }
 
 function quay(m) {
-  const z0 = QUAY.z - 5.4, z1 = 38, stone = paint('#6b7688', 0.12), edge = paint('#8b97aa', 0.2);
+  const z0 = QUAY.z - 5.4, z1 = 38, stone = paint('#27334a', 0.1), edge = paint('#5b6b85', 0.2);
   m.part('quay', () => {
     m.box({ x: [-60, 60], y: [SEA - 6, QUAY.y - 0.02], z: [z0, z1], mat: stone, tag: 'quay', noShadow: true });
     m.box({ x: [-60, 60], y: [QUAY.y - 0.3, QUAY.y + 0.12], z: [z0 - 0.1, z0 + 0.7], bevel: 0.05, mat: edge, over: 'quay', tag: 'edge', noShadow: true });
-    for (let i = 0; i < 20; i++) m.paint({ p: [[-57 + i * 6, QUAY.y - 0.02, z0 + 0.7], [-57 + i * 6, QUAY.y - 0.02, z1]], n: [0, 1, 0], mat: paint('#525d70', 0.1), width: 0.1 }, m.solids.find(s => s.tag === 'quay'));
+    for (let i = 0; i < 20; i++) m.paint({ p: [[-57 + i * 6, QUAY.y - 0.02, z0 + 0.7], [-57 + i * 6, QUAY.y - 0.02, z1]], n: [0, 1, 0], mat: paint('#1a2438', 0.1), width: 0.1 }, m.solids.find(s => s.tag === 'quay'));
     for (const x of [-25, 0, 25]) { m.rod([x, QUAY.y, z0 + 0.35], [x, QUAY.y + 0.75, z0 + 0.35], 0.3, M.graphite, { n: 20, over: 'edge', noShadow: true, tag: 'post' }); m.rod([x, QUAY.y + 0.75, z0 + 0.35], [x, QUAY.y + 0.95, z0 + 0.35], 0.46, M.graphite, { n: 20, bevel: 0.05, over: 'post', noShadow: true }); }
   });
 }

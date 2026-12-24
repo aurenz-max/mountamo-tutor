@@ -13,7 +13,8 @@
     "Any fingers that make the number are right. The screen never shows a count.",
     "From problem 3 the number is past five, so one hand is not enough.",
     "Each wrong attempt stops one short, or puts up every finger.",
-    "Cloud gate (12-12): a folded thumb's tap area sat where the raised thumb goes, beside the thumb as drawn, so a tap aimed at the thumb lowered the fourth finger (the proofs for six, eight and nine failed, and tapping every control once made six). The tap area now follows the thumb: across the palm when folded, up when raised. The hands are 6% wider so each finger's tap area is 65px, over the preschool bar of 64."
+    "Cloud gate (12-12): a folded thumb's tap area sat where the raised thumb goes, beside the thumb as drawn, so a tap aimed at the thumb lowered the fourth finger (the proofs for six, eight and nine failed, and tapping every control once made six). The tap area now follows the thumb: across the palm when folded, up when raised. The hands are 6% wider so each finger's tap area is 65px, over the preschool bar of 64.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

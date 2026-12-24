@@ -107,7 +107,7 @@ function Display({ params, lumina }) {
       {v < 0.6 && zoneOf(i) === 'sun' && <ellipse cx="22" cy="2" rx={26 * (1 - v)} ry="6" fill="#fb923c" opacity="0.5" />}
       {/* the stick: upright in a hard pop, tipped over in runny juice */}
       <g style={{ transform: `rotate(${lean}deg)`, transformOrigin: '0px -30px', transition: T }}>
-        <rect x="-6" y="-112" width="12" height="62" rx="5" fill="#fde68a" stroke="#b45309" strokeWidth="2" />
+        <rect x="-6" y="-112" width="12" height="62" rx="5" fill="#fde68a" stroke="#ffe26e" strokeWidth="2" />
       </g>
       <path d="M -34 -78 L -26 0 H 26 L 34 -78 Z" fill="#e0f2fe" opacity="0.35" stroke="#bae6fd" strokeWidth="3" />
       <path d={`M ${-32 + 2} -64 L -26 -2 H 26 L ${32 - 2} -64 Z`} fill={v > 0.5 ? '#fdba74' : '#f97316'} style={{ transition: 'fill .6s' }} />
@@ -181,7 +181,7 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="ipSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="0.7" stopColor="#bae6fd" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="ipSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.7" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="ipGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.45" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
           <linearGradient id="ipBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef08a" stopOpacity="0.5" /><stop offset="1" stopColor="#fef08a" stopOpacity="0" /></linearGradient>
           <linearGradient id="ipShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
@@ -205,9 +205,9 @@ function Display({ params, lumina }) {
           <circle cx="600" cy="66" r="36" fill="#fde047" stroke="#f59e0b" strokeWidth="3" />
           <circle cx="589" cy="55" r="10" fill="#fff" opacity="0.45" />
           <g className="ipCloud" fill="#fff" opacity="0.95"><circle cx="360" cy="60" r="20" /><circle cx="386" cy="50" r="26" /><circle cx="414" cy="62" r="18" /><rect x="356" y="60" width="62" height="20" rx="10" /></g>
-          <path d="M 260 300 Q 400 240 520 280 T 680 262 V 340 H 260 Z" fill="#86efac" opacity="0.6" />
-          <path d={`M 250 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 264 Z`} fill="#22c55e" />
-          <path d={`M 250 330 H ${W} V 344 H 250 Z`} fill="#4ade80" />
+          <path d="M 260 300 Q 400 240 520 280 T 680 262 V 340 H 260 Z" fill="#153423" opacity="0.6" />
+          <path d={`M 250 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 264 Z`} fill="#153423" />
+          <path d={`M 250 330 H ${W} V 344 H 250 Z`} fill="#153423" />
           {Array.from({ length: 21 }, (_, k) => <path key={k} d={`M ${262 + k * 20} ${452 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
           <path d="M 568 100 L 300 420 L 670 420 L 630 100 Z" fill="url(#ipBeam)" />
           {/* the picnic table with a checked cloth */}

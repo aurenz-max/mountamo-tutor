@@ -73,7 +73,7 @@ function Display({ params, lumina }) {
     <Panel title="Sheep Wall" caption="Drag blocks from the bin onto the grass. Drag a block back to the bin to take it off. Tap a tall block to turn it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 26} rx="14" fill="#bae6fd" />
+        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 26} rx="14" fill="#0e2a52" />
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         <rect x={BX} y={bottom} width={COLS * CELL} height="14" fill="#65a30d" style={{ pointerEvents: 'none' }} />
         {/* the flower bed */}
@@ -87,12 +87,12 @@ function Display({ params, lumina }) {
           const top = t.top[Math.max(0, Math.min(COLS - 1, Math.round(x)))];
           const mx = BX + home(a) * CELL + (a.side === 'right' ? -10 : CELL + 10);
           return <g key={i} style={{ pointerEvents: 'none' }}>
-            {!walk && <path d={`M ${mx} ${bottom} V ${yOf(JUMP[a.kind])} M ${mx - 12} ${yOf(JUMP[a.kind])} H ${mx + 12}`} stroke="#475569" strokeWidth="3" strokeDasharray="6 5" />}
+            {!walk && <path d={`M ${mx} ${bottom} V ${yOf(JUMP[a.kind])} M ${mx - 12} ${yOf(JUMP[a.kind])} H ${mx + 12}`} stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" />}
             <text x={cx} y={yOf(top) - 4} textAnchor="middle" fontSize="40" transform={a.side === 'left' ? `translate(${2 * cx} 0) scale(-1 1)` : undefined}>{FACE[a.kind]}</text>
           </g>;
         })}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
-        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {b.pieces.map((p) => {
           if (b.held && b.held.id === p.id) return null;
           const r = b.rect(p);

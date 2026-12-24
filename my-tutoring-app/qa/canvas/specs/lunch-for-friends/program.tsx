@@ -39,7 +39,7 @@ function Display({ params, lumina }) {
         <Art.Scene w={W} h={H} place="kitchen" ground={340} window={friends.length === 3 ? { x: 187, y: 28, w: 96, h: 92 } : 340}>
         <g style={{ pointerEvents: 'none' }}>
           <Art.Shadow x={W / 2} y={344} w={W} />
-          <rect x="0" y="210" width={W} height="130" fill="#b7793e" /><rect x="0" y="210" width={W} height="130" fill={Art.fill.wood} /><rect x="0" y="210" width={W} height="12" fill="#d6a36a" /><rect x="0" y="328" width={W} height="12" fill="#7c4a1e" opacity="0.6" />
+          <rect x="0" y="210" width={W} height="130" fill="#3e2815" /><rect x="0" y="210" width={W} height="130" fill={Art.fill.wood} /><rect x="0" y="210" width={W} height="12" fill="#543318" /><rect x="0" y="328" width={W} height="12" fill="#29190c" opacity="0.6" />
           {friends.map((k, i) => <Art.Shadow key={k} x={fx(i)} y={290} w={170} />)}
         </g>
         {friends.map((k, i) => <Buddy key={k} kind={k} x={fx(i)} y={226} size={0.78} mood={munch[k] ? 'happy' : 'calm'} act={munch[k] ? 'eat' : null} actKey={munch[k] || 0} />)}

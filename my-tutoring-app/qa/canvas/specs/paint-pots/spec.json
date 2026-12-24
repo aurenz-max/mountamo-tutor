@@ -18,7 +18,8 @@
     "The wall is a neutral cream, so no colour in the room hints at a target colour (a green wall beside a grass question).",
     "Problem 1 has four pots, so a random tap lands on red about one time in four.",
     "The first pot tapped on a picture is the first try: a wrong one sends wrong-try, so tapping pots until the colour is right finishes the picture and is not recorded as knowing the colour (12-11).",
-    "12-17: restyled onto the art kit (Art.Scene room with no window, a tapped pot hops with Art.Bounce and splashes its own paint with Art.Burst); goals and plays unchanged."
+    "12-17: restyled onto the art kit (Art.Scene room with no window, a tapped pot hops with Art.Bounce and splashes its own paint with Art.Burst); goals and plays unchanged.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

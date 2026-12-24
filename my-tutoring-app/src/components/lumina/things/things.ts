@@ -8,7 +8,7 @@
  *  - one thing is one thing: a drawing of a whole orange beside a half never stands for "one orange";
  *  - two things never share a drawing.
  */
-import list from './things.json';
+import list from './things-night.json';
 
 interface ThingRow { file: string; w: number; h: number; from: string; words: string[]; emoji: string[]; /** The drawing shows more than one of it. */ group?: boolean }
 export interface DrawnThing { id: string; src: string; /** Width and height for a font size of 1, so a drawing takes the room its emoji had. */ w: number; h: number }

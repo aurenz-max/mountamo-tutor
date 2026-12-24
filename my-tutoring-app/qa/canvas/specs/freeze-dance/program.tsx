@@ -61,11 +61,11 @@ function Display({ params, lumina }) {
         </g>
         <g id="radio" onClick={start} style={{ cursor: 'pointer' }}>
           <Art.Bounce play={phase === 0 ? 1 : 0} kind="hop">
-            <rect x="40" y="96" width="170" height="120" rx="18" fill="#f97316" stroke="#7c2d12" strokeWidth="5" />
+            <rect x="40" y="96" width="170" height="120" rx="18" fill="#f97316" stroke="#ffa96e" strokeWidth="5" />
             <rect x="40" y="96" width="170" height="120" rx="18" fill={Art.fill.shade} />
             <circle cx="90" cy="156" r="34" fill="#1e293b" /><circle cx="90" cy="156" r={music ? 16 + (beat.count % 2) * 6 : 14} fill="#475569" />
             <circle cx="90" cy="156" r="34" fill={Art.fill.sheen} />
-            <rect x="140" y="126" width="50" height="16" rx="6" fill="#fde68a" /><rect x="140" y="160" width="50" height="34" rx="8" fill="#22c55e" stroke="#14532d" strokeWidth="3" />
+            <rect x="140" y="126" width="50" height="16" rx="6" fill="#fde68a" /><rect x="140" y="160" width="50" height="34" rx="8" fill="#22c55e" stroke="#6effa3" strokeWidth="3" />
             <path d="M 70 96 L 110 60" stroke="#7c2d12" strokeWidth="5" strokeLinecap="round" />
           </Art.Bounce>
         </g>
@@ -79,7 +79,7 @@ function Display({ params, lumina }) {
           <text x="548" y="140" textAnchor="middle" fontSize="34">✋</text>
         </g>
         <g id="mat" onClick={dance} style={{ cursor: 'pointer' }}>
-          <rect x="250" y="350" width="260" height="88" rx="18" fill="#fde047" stroke="#a16207" strokeWidth="5" />
+          <rect x="250" y="350" width="260" height="88" rx="18" fill="#fde047" stroke="#ffe86e" strokeWidth="5" />
           <rect x="250" y="350" width="260" height="88" rx="18" fill={Art.fill.shade} />
         </g>
         <g style={{ pointerEvents: 'none' }}>

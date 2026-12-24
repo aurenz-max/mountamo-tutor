@@ -14,10 +14,10 @@ function Display({ params, lumina }) {
 
   useEffect(() => { lumina.goal(at >= 0 && heaps[at] === params.same); lumina.scene({ friend: params.friend, friendsColour: params.same, heaps: heaps.map(h => HEAP[h][2]), friendIs: at < 0 ? 'on the path' : `in the ${HEAP[heaps[at]][2]}` }); }, [dnd.at]);
 
-  const bit = (k, c, d) => k === 'orange' ? <g><ellipse rx="27" ry="21" fill={c} stroke={d} strokeWidth="3" /><ellipse rx="11" ry="21" fill="none" stroke={d} strokeWidth="2.5" opacity="0.6" /><path d="M 0 -20 q 2 -9 8 -11" stroke="#3f6212" strokeWidth="5" fill="none" strokeLinecap="round" /></g>
-    : k === 'white' ? <g><circle r="25" fill={c} stroke={d} strokeWidth="2.5" /><path d="M -14 -8 q 5 -9 14 -9" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" /></g>
-      : k === 'green' || k === 'brown' ? <g transform="rotate(-28)"><path d="M -29 0 Q 0 -27 29 0 Q 0 27 -29 0 Z" fill={c} stroke={d} strokeWidth="3" /><path d="M -22 0 H 22" stroke={d} strokeWidth="2.5" opacity="0.6" /></g>
-        : <g>{[0, 72, 144, 216, 288].map(a => <circle key={a} cx={15 * Math.cos(a * Math.PI / 180)} cy={15 * Math.sin(a * Math.PI / 180)} r="13" fill={c} stroke={d} strokeWidth="2.5" />)}<circle r="8" fill="#fff7d6" stroke={d} strokeWidth="2" /></g>;
+  const bit = (k, c, d) => k === 'orange' ? <g><ellipse rx="27" ry="21" fill={c} stroke={Art.line(c)} strokeWidth="3" /><ellipse rx="11" ry="21" fill="none" stroke={d} strokeWidth="2.5" opacity="0.6" /><path d="M 0 -20 q 2 -9 8 -11" stroke="#3f6212" strokeWidth="5" fill="none" strokeLinecap="round" /></g>
+    : k === 'white' ? <g><circle r="25" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><path d="M -14 -8 q 5 -9 14 -9" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" /></g>
+      : k === 'green' || k === 'brown' ? <g transform="rotate(-28)"><path d="M -29 0 Q 0 -27 29 0 Q 0 27 -29 0 Z" fill={c} stroke={Art.line(c)} strokeWidth="3" /><path d="M -22 0 H 22" stroke={d} strokeWidth="2.5" opacity="0.6" /></g>
+        : <g>{[0, 72, 144, 216, 288].map(a => <circle key={a} cx={15 * Math.cos(a * Math.PI / 180)} cy={15 * Math.sin(a * Math.PI / 180)} r="13" fill={c} stroke={Art.line(c)} strokeWidth="2.5" />)}<circle r="8" fill="#fff7d6" stroke={Art.line('#fff7d6')} strokeWidth="2" /></g>;
   const BACK = [[0, 0], [-46, 22], [46, 22], [-22, 36], [24, 38], [-72, 66], [72, 66], [-40, 72], [0, 70], [40, 72]], FRONT = [[-76, 112], [-38, 104], [0, 112], [38, 104], [76, 112], [-84, 146], [-48, 142], [-12, 146], [24, 142], [58, 146], [86, 144]];
   const heap = (i, list) => { const k = heaps[i], [c, d] = HEAP[k] || HEAP.green; return list.map(([x, y]) => <g key={x + ',' + y} transform={`translate(${x} ${y})`}>{bit(k, c, d)}</g>); };
   const held = dnd.held === 'friend', p = dnd.pos('friend', at < 0 ? { x: 340, y: 370 } : { x: X[at], y: TOP + 92 }), it = dnd.item('friend');
@@ -28,7 +28,7 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...dnd.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place="garden" ground={214} decor={false} sun={false} clouds={2}>
         <g style={{ pointerEvents: 'none' }}>
-          <path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill="#ecd9ac" /><path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill={Art.fill.soil} opacity="0.2" />
+          <path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill="#6c421f" /><path d="M 0 372 Q 170 350 340 366 T 680 360 V 430 Q 510 424 340 436 T 0 434 Z" fill={Art.fill.soil} opacity="0.2" />
           {X.map(x => <Art.Shadow key={x} x={x} y={TOP + 166} w={220} />)}
           {at < 0 && !dnd.dragging && <Art.Shadow x={340} y={430} w={100} />}
         </g>

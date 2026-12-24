@@ -17,7 +17,7 @@ function Display({ params, lumina }) {
   const sunE = elevOf(sunAt), moonE = elevOf(moonAt);
   const t = Math.max(0, Math.min(1, (sunE + 5) / 13));
   const mix = (a, b) => Math.round(a + (b - a) * t);
-  const sky = 'rgb(' + mix(2, 56) + ',' + mix(6, 189) + ',' + mix(23, 248) + ')';
+  const sky = 'rgb(' + mix(2, 28) + ',' + mix(6, 110) + ',' + mix(23, 196) + ')';
   const starAlpha = 1 - t;
 
   const where = (e, a) => (e < 0 ? 'under the ground' : e < 8 ? 'right at the edge of the ground' : (e < 35 ? 'low in the sky on the ' : 'high in the sky on the ') + (a < 90 ? 'East side' : a > 90 ? 'West side' : 'top'));
@@ -53,8 +53,8 @@ function Display({ params, lumina }) {
         {starAlpha > 0.02 && [[90, 90], [210, 40], [300, 170], [640, 110], [500, 60], [240, 270], [430, 240], [140, 200], [580, 210], [380, 110]].map(([x, y], k) => (
           <circle key={k} cx={x} cy={y} r="3" fill="#fef9c3" opacity={starAlpha} pointerEvents="none" />
         ))}
-        <text x="22" y="36" fill={t > 0.5 ? '#0f172a' : '#e2e8f0'} fontSize="20" fontWeight="700">East</text>
-        <text x={W - 22} y="36" fill={t > 0.5 ? '#0f172a' : '#e2e8f0'} fontSize="20" fontWeight="700" textAnchor="end">West</text>
+        <text x="22" y="36" fill={'#f8fafc'} fontSize="20" fontWeight="700">East</text>
+        <text x={W - 22} y="36" fill={'#f8fafc'} fontSize="20" fontWeight="700" textAnchor="end">West</text>
 
         <path d={'M 0 ' + GY + ' Q 170 ' + (GY - 30) + ' 340 ' + (GY - 6) + ' T 680 ' + (GY - 2) + ' L 680 ' + H + ' L 0 ' + H + ' Z'} fill="#166534" />
         <path d={'M ' + pathPt(-25).x + ' ' + pathPt(-25).y + ' A ' + R + ' ' + R + ' 0 1 1 ' + pathPt(205).x + ' ' + pathPt(205).y} fill="none" stroke={t > 0.5 ? '#0f172a' : '#64748b'} strokeOpacity="0.45" strokeWidth="2.5" strokeDasharray="6 5" pointerEvents="none" />

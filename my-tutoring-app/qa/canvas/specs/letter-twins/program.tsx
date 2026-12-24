@@ -37,8 +37,8 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ltWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eac08a" /><stop offset="1" stopColor="#c08a4c" /></linearGradient>
-          <linearGradient id="ltIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5b3a1a" /><stop offset="1" stopColor="#9a6a38" /></linearGradient>
+          <linearGradient id="ltWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7b4b24" /><stop offset="1" stopColor="#54361e" /></linearGradient>
+          <linearGradient id="ltIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#27170b" /><stop offset="1" stopColor="#412b18" /></linearGradient>
           <linearGradient id="ltShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.3" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
         </defs>
         <Art.Scene w={W} h={H} place="room" ground={280} window={false} rug="#5fb3a6">
@@ -48,15 +48,15 @@ function Display({ params, lumina }) {
         </g>
         {cubbies.map((l, i) => <g key={i} id={'cubby-' + i} style={{ pointerEvents: 'none' }} transform={`translate(${X(i)} 0)`}>
           <rect x="-98" y="112" width="196" height="172" rx="6" fill="url(#ltIn)" stroke="#78350f" strokeWidth="3" /><path d="M -96 114 H 96 L 78 134 H -78 Z" fill="#000" opacity="0.3" /><rect x="-96" y="268" width="192" height="14" fill="#d9a45f" />
-          <rect x="-46" y="24" width="96" height="82" rx="10" fill="#000" opacity="0.2" /><rect x="-48" y="20" width="96" height="82" rx="10" fill="#fffdf5" stroke="#78350f" strokeWidth="3" /><g transform="translate(0 63)">{glyph(l, 68)}</g>
+          <rect x="-46" y="24" width="96" height="82" rx="10" fill="#000" opacity="0.2" /><rect x="-48" y="20" width="96" height="82" rx="10" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="3" /><g transform="translate(0 63)">{glyph(l, 68)}</g>
         </g>)}
         <g id="bag" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px) scale(${s})`, transition: drag ? 'none' : 'transform .35s ease-out' }}>
           <rect x="-66" y="-72" width="132" height="140" fill="transparent" />
           <g style={{ pointerEvents: 'none' }}>
             <Art.Shadow x={0} y={64} w={120} /><Art.Bounce play={lands || null} kind="squash"><path d="M -18 -54 Q -18 -74 0 -74 Q 18 -74 18 -54" fill="none" stroke="#7f1d1d" strokeWidth="8" />
-            {[-1, 1].map(k => <rect key={k} x={k * 58 - 12} y="0" width="24" height="52" rx="10" fill="#b91c1c" stroke="#7f1d1d" strokeWidth="2.5" />)}
-            <path d="M -54 62 V -14 Q -54 -60 0 -60 Q 54 -60 54 -14 V 62 Z" fill="#ef4444" stroke="#7f1d1d" strokeWidth="3" /><path d="M -54 62 V -14 Q -54 -60 0 -60 Q 54 -60 54 -14 V 62 Z" fill="url(#ltShade)" /><path d="M -46 -34 Q 0 -44 46 -34" fill="none" stroke="#fecaca" strokeWidth="3" strokeDasharray="7 5" />
-            <rect x="-42" y="-28" width="84" height="80" rx="10" fill="#fffdf5" stroke="#7f1d1d" strokeWidth="3" /><g transform="translate(0 14)">{glyph(letter, 68)}</g>
+            {[-1, 1].map(k => <rect key={k} x={k * 58 - 12} y="0" width="24" height="52" rx="10" fill="#b91c1c" stroke="#ff6e6e" strokeWidth="2.5" />)}
+            <path d="M -54 62 V -14 Q -54 -60 0 -60 Q 54 -60 54 -14 V 62 Z" fill="#ef4444" stroke="#ff6e6e" strokeWidth="3" /><path d="M -54 62 V -14 Q -54 -60 0 -60 Q 54 -60 54 -14 V 62 Z" fill="url(#ltShade)" /><path d="M -46 -34 Q 0 -44 46 -34" fill="none" stroke="#fecaca" strokeWidth="3" strokeDasharray="7 5" />
+            <rect x="-42" y="-28" width="84" height="80" rx="10" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="3" /><g transform="translate(0 14)">{glyph(letter, 68)}</g>
           </Art.Bounce></g>
         </g>
         {lands > 0 && !drag && <Art.Burst x={p.x} y={p.y + 60 * s} kind="dust" play={lands} size={0.8} />}

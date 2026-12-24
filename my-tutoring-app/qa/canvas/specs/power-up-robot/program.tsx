@@ -60,18 +60,18 @@ function Display({ params, lumina }) {
           <g style={{ transformOrigin: '0px 200px', animation: on ? `purDance${i} 0.8s ease-in-out infinite alternate` : 'none' }}>
             <style>{`@keyframes purDance${i} { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }`}</style>
             {on && <Art.Glow x={0} y={34} r={44} color="#fde047" />}
-            <path d="M 0 60 V 40" stroke={d} strokeWidth="5" /><circle cy="34" r="10" fill={on ? '#fde047' : '#64748b'} stroke={d} strokeWidth="3" opacity={0.4 + glow * 0.6} />
-            <rect x="-48" y="60" width="96" height="74" rx="18" fill={c} stroke={d} strokeWidth="4" />
+            <path d="M 0 60 V 40" stroke={d} strokeWidth="5" /><circle cy="34" r="10" fill={on ? '#fde047' : '#64748b'} stroke={Art.line(on ? '#fde047' : '#64748b')} strokeWidth="3" opacity={0.4 + glow * 0.6} />
+            <rect x="-48" y="60" width="96" height="74" rx="18" fill={c} stroke={Art.line(c)} strokeWidth="4" />
             <rect x="-48" y="60" width="96" height="74" rx="18" fill={Art.fill.shade} />
             {[-20, 20].map(x => (on ? <g key={x}><circle cx={x} cy="94" r="13" fill="#fff" stroke={d} strokeWidth="3" /><circle cx={x} cy="96" r="6" fill="#0f172a" /></g>
               : <path key={x} d={`M ${x - 11} 96 q 11 8 22 0`} fill="none" stroke={d} strokeWidth="4" strokeLinecap="round" />))}
             <path d={on ? 'M -16 116 Q 0 130 16 116' : 'M -10 120 H 10'} fill="none" stroke={d} strokeWidth="4" strokeLinecap="round" />
-            <rect x="-58" y="140" width="116" height="92" rx="16" fill={c} stroke={d} strokeWidth="4" />
+            <rect x="-58" y="140" width="116" height="92" rx="16" fill={c} stroke={Art.line(c)} strokeWidth="4" />
             <rect x="-58" y="140" width="116" height="92" rx="16" fill={Art.fill.shade} />
             {[-46, 46].map(x => <circle key={x} cx={x} cy="150" r="3" fill={d} opacity="0.6" />)}
             <rect x="-34" y="156" width="68" height="40" rx="8" fill="#0f172a" />
             {[0, 1, 2].map(k => <circle key={k} cx={-20 + k * 20} cy="176" r="7" fill={glow > (k + 1) / 4 ? ['#f87171', '#fde047', '#4ade80'][k] : '#334155'} />)}
-            {[-1, 1].map(s => <rect key={s} x={s < 0 ? -84 : 58} y="146" width="26" height="62" rx="12" fill={c} stroke={d} strokeWidth="4" transform={on ? `rotate(${s * -40} ${s * 66} 150)` : ''} />)}
+            {[-1, 1].map(s => <rect key={s} x={s < 0 ? -84 : 58} y="146" width="26" height="62" rx="12" fill={c} stroke={Art.line(c)} strokeWidth="4" transform={on ? `rotate(${s * -40} ${s * 66} 150)` : ''} />)}
             {[-28, 28].map(x => <g key={x}><rect x={x - 14} y="230" width="28" height="34" rx="8" fill={d} /><rect x={x - 14} y="230" width="28" height="34" rx="8" fill={Art.fill.cylinder} /></g>)}
           </g>
           {!on && <path d="M 56 60 h 14 l -14 15 h 14 M 78 34 h 11 l -11 12 h 11" fill="none" stroke="#e0e7ff" strokeWidth="4" strokeLinecap="round" />}
@@ -86,7 +86,7 @@ function Display({ params, lumina }) {
         {/* the button */}
         <ellipse cx="0" cy="372" rx="96" ry="28" fill="#000" opacity="0.25" />
         <ellipse cx="0" cy="372" rx="96" ry="30" fill="#7f1d1d" />
-        <ellipse cx="0" cy={pressed ? 360 : 352} rx="86" ry="44" fill="#ef4444" stroke="#7f1d1d" strokeWidth="5" />
+        <ellipse cx="0" cy={pressed ? 360 : 352} rx="86" ry="44" fill="#ef4444" stroke="#ff6e6e" strokeWidth="5" />
         <ellipse cx="0" cy={pressed ? 360 : 352} rx="86" ry="44" fill={Art.fill.sheen} />
         <ellipse cx="-22" cy={pressed ? 346 : 336} rx="30" ry="10" fill="#fff" opacity="0.45" />
         {!pressed && !on && <ellipse cx="0" cy="352" rx="100" ry="56" fill="none" stroke="#fff" strokeWidth="4" opacity="0.6">

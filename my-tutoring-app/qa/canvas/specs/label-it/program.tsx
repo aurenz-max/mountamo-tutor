@@ -74,9 +74,9 @@ function Display({ params, lumina }) {
   const plant = () => <g>
     <circle id="part-sun" cx="476" cy="62" r="30" fill="#facc15" />
     <line x1="340" y1="250" x2="340" y2="126" stroke="#16a34a" strokeWidth="8" />
-    <g id="part-leaf"><path d="M 340 204 Q 372 160 424 178 Q 392 222 340 204 Z" fill="#22c55e" stroke="#15803d" strokeWidth="2" /><line x1="340" y1="204" x2="420" y2="180" stroke="#15803d" strokeWidth="2" /></g>
-    <g id="part-bud"><path d="M 340 74 Q 362 100 352 126 L 328 126 Q 318 100 340 74 Z" fill="#f472b6" stroke="#be185d" strokeWidth="3" /><path d="M 324 130 Q 328 108 340 124 Q 352 108 356 130 Z" fill="#16a34a" /></g>
-    <polygon id="part-pot" points="290,250 390,250 376,322 304,322" fill="#c2410c" stroke="#7c2d12" strokeWidth="3" />
+    <g id="part-leaf"><path d="M 340 204 Q 372 160 424 178 Q 392 222 340 204 Z" fill="#22c55e" stroke="#6effa3" strokeWidth="2" /><line x1="340" y1="204" x2="420" y2="180" stroke="#15803d" strokeWidth="2" /></g>
+    <g id="part-bud"><path d="M 340 74 Q 362 100 352 126 L 328 126 Q 318 100 340 74 Z" fill="#f472b6" stroke="#ff6eba" strokeWidth="3" /><path d="M 324 130 Q 328 108 340 124 Q 352 108 356 130 Z" fill="#16a34a" /></g>
+    <polygon id="part-pot" points="290,250 390,250 376,322 304,322" fill="#c2410c" stroke="#ff986e" strokeWidth="3" />
   </g>;
   const cat = () => <g>
     <polyline id="part-tail" points="424,192 445,165 462,130 468,104" fill="none" stroke="#ea580c" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
@@ -92,7 +92,7 @@ function Display({ params, lumina }) {
     <rect id="part-top" x="302" y="150" width="76" height="90" rx="14" fill="#34d399" />
     <circle id="part-head" cx="340" cy="116" r="34" fill="#fcd34d" />
     <circle cx="328" cy="112" r="4" fill="#0f172a" /><circle cx="352" cy="112" r="4" fill="#0f172a" /><path d="M 330 128 q 10 8 20 0" fill="none" stroke="#0f172a" strokeWidth="2.5" />
-    <polygon id="part-hat" points="310,86 370,86 340,28" fill="#a855f7" stroke="#6b21a8" strokeWidth="3" />
+    <polygon id="part-hat" points="310,86 370,86 340,28" fill="#a855f7" stroke="#b86eff" strokeWidth="3" />
   </g>;
 
   const tagPic = (t, k) => {
@@ -108,7 +108,7 @@ function Display({ params, lumina }) {
       <g id={'tip-' + t.word} transform={`translate(${p.x}, ${p.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
         onPointerDown={e => grab(t.word, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
         <circle r="24" fill="transparent" />
-        <circle r="15" fill="#22d3ee" stroke="#0f172a" strokeWidth="3" />
+        <circle r="15" fill="#22d3ee" stroke="#6eecff" strokeWidth="3" />
       </g>
     </g>;
   };

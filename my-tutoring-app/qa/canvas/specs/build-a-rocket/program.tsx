@@ -39,9 +39,9 @@ function Display({ params, lumina }) {
           <rect x="222" y="304" width="236" height="20" rx="6" fill="#475569" /><rect x="222" y="304" width="236" height="20" rx="6" fill={Art.fill.metal} opacity="0.7" />
           {all.filter(i => on !== i && !(drag && drag.i === i)).map(i => <Art.Shadow key={i} x={W / 2 + (i - (pieces.length - 1) / 2) * 190} y={450} w={120} />)}
           {/* the rocket: nose, upper body with the window, middle, tail with two fins */}
-          <path d="M 306 288 H 374 L 388 308 H 292 Z" fill="#64748b" stroke="#1e293b" strokeWidth="3.5" />
-          {gone !== 'triangle' && solid('triangle', 'red', { x: RX, y: 52 })}<rect x="280" y="94" width="120" height="94" fill="#f1f5f9" stroke="#475569" strokeWidth="4" /><rect x="280" y="94" width="120" height="94" fill={Art.fill.cylinder} />
-          {gone !== 'circle' && solid('circle', 'blue', { x: RX, y: 141 })}{gone !== 'rectangle' && solid('rectangle', 'yellow', { x: RX, y: 222 })}<rect x="280" y="256" width="120" height="34" fill="#f1f5f9" stroke="#475569" strokeWidth="4" /><rect x="280" y="256" width="120" height="34" fill={Art.fill.cylinder} /><g transform={`translate(${RX - 94} 248) scale(-1 1)`}><path d={SHAPE.fin} fill="#f87171" stroke="#991b1b" strokeWidth="4" strokeLinejoin="round" /></g>{gone !== 'fin' && solid('fin', 'red', { x: RX + 94, y: 248 })}{hole(gone)}
+          <path d="M 306 288 H 374 L 388 308 H 292 Z" fill="#64748b" stroke="#6ea9ff" strokeWidth="3.5" />
+          {gone !== 'triangle' && solid('triangle', 'red', { x: RX, y: 52 })}<rect x="280" y="94" width="120" height="94" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="4" /><rect x="280" y="94" width="120" height="94" fill={Art.fill.cylinder} />
+          {gone !== 'circle' && solid('circle', 'blue', { x: RX, y: 141 })}{gone !== 'rectangle' && solid('rectangle', 'yellow', { x: RX, y: 222 })}<rect x="280" y="256" width="120" height="34" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="4" /><rect x="280" y="256" width="120" height="34" fill={Art.fill.cylinder} /><g transform={`translate(${RX - 94} 248) scale(-1 1)`}><path d={SHAPE.fin} fill="#f87171" stroke="#ff6e6e" strokeWidth="4" strokeLinejoin="round" /></g>{gone !== 'fin' && solid('fin', 'red', { x: RX + 94, y: 248 })}{hole(gone)}
         </g>
         <rect id="hole" x={HOLE.x - 8} y={HOLE.y - 8} width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />
         {all.filter(i => !drag || drag.i !== i).map(piece)}{drag && piece(drag.i)}

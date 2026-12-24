@@ -383,12 +383,12 @@ function steadyTaps(times, period, tol) {
 // word out. Drawn standing on (x, y), about 170 units tall at size 1. Play an act again by changing actKey.
 // ---------------------------------------------------------------------------------------------------------------
 const BUDDY_KINDS = {
-  bear: { fur: '#b7793e', belly: '#f3d9a4', ear: 'round', snout: true },
-  dog: { fur: '#d6a36a', belly: '#fdf0d5', ear: 'flop', snout: true },
+  bear: { fur: '#b06a2c', belly: '#ecc98a', ear: 'round', snout: true },
+  dog: { fur: '#d8934a', belly: '#f6dcb0', ear: 'flop', snout: true },
   cat: { fur: '#f59e0b', belly: '#fde7c2', ear: 'point', whiskers: true },
-  bunny: { fur: '#e2e8f0', belly: '#ffffff', ear: 'long' },
+  bunny: { fur: '#b9c4d6', belly: '#e8eef8', ear: 'long' },
   lion: { fur: '#f5b041', belly: '#fde9b5', ear: 'round', mane: '#a0522d', snout: true },
-  frog: { fur: '#4ade80', belly: '#d9f99d', ear: 'none', frog: true },
+  frog: { fur: '#2fae63', belly: '#d9f99d', ear: 'none', frog: true },
 };
 const BUDDY_CSS = '.lxb{transform-box:fill-box;transform-origin:50% 100%}'
   + '.lxb-jump{animation:lxbJump .8s ease-out}@keyframes lxbJump{0%{transform:none}15%{transform:scaleY(.88)}50%{transform:translateY(-70px)}80%{transform:none}90%{transform:scaleY(.94)}100%{transform:none}}'
@@ -411,7 +411,7 @@ const BUDDY_CSS = '.lxb{transform-box:fill-box;transform-origin:50% 100%}'
  * talking: true moves the mouth. Use it inside an <svg>; give it an id and onClick when the child can tap it.
  */
 function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClick, label }) {
-  const k = BUDDY_KINDS[kind] || BUDDY_KINDS.bear, fur = color || k.fur, ink = '#3b2410', m = mood || 'calm';
+  const k = BUDDY_KINDS[kind] || BUDDY_KINDS.bear, fur = color || k.fur, ink = '#2a1608', rim = lxaLine(fur), m = mood || 'calm';
   const s = size || 1;
   const eye = (cx) => {
     if (m === 'sleepy' || act === 'sleep') return <path d={'M ' + (cx - 7) + ' -116 q 7 6 14 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />;
@@ -433,39 +433,40 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
     : m === 'cross' ? <path d={'M -10 ' + (my + 3) + ' L 10 ' + (my + 3)} stroke={ink} strokeWidth="4" strokeLinecap="round" />
     : m === 'sleepy' ? <ellipse cx="0" cy={my + 1} rx="4" ry="3.5" fill="#7f1d1d" />
     : <path d={'M -9 ' + (my - 1) + ' Q 0 ' + (my + 7) + ' 9 ' + (my - 1)} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />;
-  const ears = k.ear === 'round' ? [-30, 30].map((ex) => <g key={ex}><circle cx={ex} cy={-146} r="15" fill={fur} stroke={ink} strokeWidth="3" /><circle cx={ex} cy={-146} r="7" fill={k.belly} /></g>)
-    : k.ear === 'point' ? [-1, 1].map((d) => <path key={d} d={'M ' + d * 14 + ' -146 L ' + d * 34 + ' -168 L ' + d * 38 + ' -128 Z'} fill={fur} stroke={ink} strokeWidth="3" strokeLinejoin="round" />)
-    : k.ear === 'long' ? [-1, 1].map((d) => <g key={d}><ellipse cx={d * 16} cy={-180} rx="11" ry="34" fill={fur} stroke={ink} strokeWidth="3" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /><ellipse cx={d * 16} cy={-178} rx="5" ry="24" fill="#fbcfe8" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /></g>)
-    : k.ear === 'flop' ? [-1, 1].map((d) => <ellipse key={d} cx={d * 38} cy={-112} rx="12" ry="26" fill="#8b5a2b" stroke={ink} strokeWidth="3" transform={'rotate(' + d * -14 + ' ' + d * 38 + ' -132)'} />)
+  const ears = k.ear === 'round' ? [-30, 30].map((ex) => <g key={ex}><circle cx={ex} cy={-146} r="15" fill={fur} stroke={rim} strokeWidth="2.4" /><circle cx={ex} cy={-146} r="7" fill={k.belly} /></g>)
+    : k.ear === 'point' ? [-1, 1].map((d) => <path key={d} d={'M ' + d * 14 + ' -146 L ' + d * 34 + ' -168 L ' + d * 38 + ' -128 Z'} fill={fur} stroke={rim} strokeWidth="2.4" strokeLinejoin="round" />)
+    : k.ear === 'long' ? [-1, 1].map((d) => <g key={d}><ellipse cx={d * 16} cy={-180} rx="11" ry="34" fill={fur} stroke={rim} strokeWidth="2.4" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /><ellipse cx={d * 16} cy={-178} rx="5" ry="24" fill="#fbcfe8" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /></g>)
+    : k.ear === 'flop' ? [-1, 1].map((d) => <ellipse key={d} cx={d * 38} cy={-112} rx="12" ry="26" fill="#8b5a2b" stroke={rim} strokeWidth="2.4" transform={'rotate(' + d * -14 + ' ' + d * 38 + ' -132)'} />)
     : null;
   return (
     <g id={id} transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }} aria-label={label || kind || 'bear'}>
       <style>{BUDDY_CSS}</style>
       <defs><radialGradient id="lxbSheen" cx="0.36" cy="0.26" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.24" /></radialGradient></defs>
       <rect x="-60" y="-200" width="120" height="206" fill="transparent" />
-      <ellipse cx="0" cy="2" rx="50" ry="9" fill="#000" opacity="0.2" />
-      <ellipse cx="0" cy="2" rx="34" ry="5" fill="#000" opacity="0.14" />
+      <ellipse cx="0" cy="2" rx="50" ry="9" fill="#020617" opacity="0.4" />
+      <ellipse cx="0" cy="2" rx="34" ry="5" fill="#020617" opacity="0.4" />
       <g style={{ pointerEvents: 'none' }}>
         <g key={(act || 'still') + ':' + (actKey == null ? '' : actKey)} className={'lxb' + (act ? ' lxb-' + act : '') + (talking ? ' lxb-talk' : '')}>
-          {[-20, 20].map((fx) => <ellipse key={fx} cx={fx} cy={-8} rx="16" ry="10" fill={fur} stroke={ink} strokeWidth="3" />)}
-          <ellipse cx="0" cy="-50" rx="40" ry="44" fill={fur} stroke={ink} strokeWidth="3" />
+          <g fill="none" stroke={rim} strokeWidth="9" strokeOpacity="0.14"><ellipse cx="0" cy="-50" rx="40" ry="44" />{!k.mane && <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} />}</g>
+          {[-20, 20].map((fx) => <ellipse key={fx} cx={fx} cy={-8} rx="16" ry="10" fill={fur} stroke={rim} strokeWidth="2.4" />)}
+          <ellipse cx="0" cy="-50" rx="40" ry="44" fill={fur} stroke={rim} strokeWidth="2.4" />
           <ellipse cx="0" cy="-44" rx="25" ry="29" fill={k.belly} />
           <ellipse cx="0" cy="-50" rx="40" ry="44" fill="url(#lxbSheen)" />
-          <ellipse cx="-40" cy="-54" rx="10" ry="22" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(18 -40 -54)" />
+          <ellipse cx="-40" cy="-54" rx="10" ry="22" fill={fur} stroke={rim} strokeWidth="2.4" transform="rotate(18 -40 -54)" />
           {act === 'wave'
-            ? <g className="lxb-arm"><ellipse cx="58" cy="-98" rx="10" ry="26" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(28 58 -98)" /></g>
-            : <ellipse cx="40" cy="-54" rx="10" ry="22" fill={fur} stroke={ink} strokeWidth="3" transform="rotate(-18 40 -54)" />}
+            ? <g className="lxb-arm"><ellipse cx="58" cy="-98" rx="10" ry="26" fill={fur} stroke={rim} strokeWidth="2.4" transform="rotate(28 58 -98)" /></g>
+            : <ellipse cx="40" cy="-54" rx="10" ry="22" fill={fur} stroke={rim} strokeWidth="2.4" transform="rotate(-18 40 -54)" />}
           <g className="lxb-head">
-            {k.mane && <g fill={k.mane} stroke={ink} strokeWidth="2.5">{Array.from({ length: 12 }, (_, i) => <circle key={i} cx={Math.cos(i * Math.PI / 6) * 44} cy={-114 + Math.sin(i * Math.PI / 6) * 44} r="16" />)}</g>}
+            {k.mane && <g fill={k.mane} stroke={lxaLine(k.mane)} strokeWidth="2.2">{Array.from({ length: 12 }, (_, i) => <circle key={i} cx={Math.cos(i * Math.PI / 6) * 44} cy={-114 + Math.sin(i * Math.PI / 6) * 44} r="16" />)}</g>}
             {ears}
-            {k.frog && [-1, 1].map((d) => <circle key={d} cx={d * 20} cy={-138} r="16" fill={fur} stroke={ink} strokeWidth="3" />)}
-            <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill={fur} stroke={ink} strokeWidth="3" />
+            {k.frog && [-1, 1].map((d) => <circle key={d} cx={d * 20} cy={-138} r="16" fill={fur} stroke={rim} strokeWidth="2.4" />)}
+            <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill={fur} stroke={rim} strokeWidth="2.4" />
             <ellipse cx="0" cy="-112" rx={k.frog ? 46 : 40} ry={k.frog ? 34 : 38} fill="url(#lxbSheen)" />
             {k.snout && <ellipse cx="0" cy="-99" rx="17" ry="13" fill={k.belly} />}
             {k.frog ? [-20, 20].map((ex) => <g key={ex}><circle cx={ex} cy={-138} r="9" fill="#fff" />{(m === 'sleepy' || act === 'sleep' || m === 'happy') ? <path d={'M ' + (ex - 6) + ' -138 q 6 ' + (m === 'happy' ? -7 : 5) + ' 12 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" /> : <circle cx={ex} cy={-137} r={m === 'scared' ? 3 : 5} fill={ink} />}</g>)
               : <g>{eye(-14)}{eye(14)}{brow(-14, -1)}{brow(14, 1)}</g>}
             {!k.frog && <ellipse cx="0" cy="-106" rx="6" ry="4.5" fill={kind === 'cat' || kind === 'bunny' ? '#f472b6' : ink} />}
-            {k.whiskers && [-1, 1].map((d) => <g key={d} stroke={ink} strokeWidth="2" strokeLinecap="round"><path d={'M ' + d * 14 + ' -102 L ' + d * 36 + ' -106'} /><path d={'M ' + d * 14 + ' -98 L ' + d * 36 + ' -94'} /></g>)}
+            {k.whiskers && [-1, 1].map((d) => <g key={d} stroke="#fff3d6" strokeWidth="1.8" strokeLinecap="round"><path d={'M ' + d * 14 + ' -102 L ' + d * 36 + ' -106'} /><path d={'M ' + d * 14 + ' -98 L ' + d * 36 + ' -94'} /></g>)}
             {(m === 'happy' || m === 'scared') && [-26, 26].map((cx) => <circle key={cx} cx={cx} cy={-100} r="6" fill="#fb7185" opacity={m === 'happy' ? 0.55 : 0} />)}
             <g className="lxb-mouth">{mouth}</g>
             {m === 'sad' && <path d="M 20 -108 q 5 9 0 13 q -5 -4 0 -13 Z" fill="#60a5fa" stroke="#1e3a8a" strokeWidth="1.5" />}
