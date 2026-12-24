@@ -1,23 +1,50 @@
-/** The Earth, with the Americas in front. */
-import { rad } from '../../kit/solids.mjs';
-import { paint } from '../../kit/materials.mjs';
-import { linear, mix } from '../../kit/shapes.mjs';
-import { globe, onGlobe } from '../../kit/everyday.mjs';
-import { Laid, facing, ellipse } from '../../kit/laid.mjs';
+/** The Earth from space, leaning as it really does, with the Americas toward the child. One unit is its radius. */
+import { rad, at, circle, Model } from '../../kit/solids.mjs';
+import { mesh } from '../../kit/shapes.mjs';
+import { place, draped, AMERICAS, GREENLAND } from '../../kit/globe.mjs';
+import { layers } from '../../kit/insides.mjs';
 
-export const view = facing(0, { up: 0, side: 0 }), ground = false;
+export const view = { from: [0, 0.9, 9], to: [0, 0, 0], fov: 15.5, size: 900 }, ground = false;
+const sea = { color: '#1557a8', gloss: 0.55 }, land = { color: '#3f8f3a', gloss: 0.06 }, dry = { color: '#b08a4a', gloss: 0.06 }, ice = { color: '#dfe8f2', gloss: 0.2 }, cloud = { color: '#eef3f9', gloss: 0.1 };
+const MID = -84;
 
 export function build() {
-  const m = new Laid(), R = 1.5, land = paint('#3f9a3c', 0.12), dry = paint('#b99a4a', 0.1), ice = paint('#e6eef4', 0.2), o = { tilt: -14, turn: 78 }, L = (p, mat = land, more) => onGlobe(m, R, p, mat, { ...o, ...more });
-  m.part('sea', () => globe(m, R, '#1560b4', (lon, lat) => mix(linear('#1b6cc4'), linear('#124f98'), 0.5 + 0.5 * Math.sin(rad(lat * 3 + lon * 2))), { gloss: 0.5 }));
-  m.part('land', () => {
-    L([[-168, 66], [-156, 71], [-128, 70], [-110, 68], [-95, 72], [-82, 68], [-94, 59], [-82, 52], [-79, 55], [-78, 62], [-65, 59], [-56, 52], [-66, 45], [-70, 42], [-75, 36], [-81, 31], [-80, 26], [-83, 29], [-90, 29], [-97, 27], [-97, 21], [-91, 18], [-87, 21], [-88, 16], [-83, 14], [-83, 9], [-79, 9], [-85, 11], [-95, 16], [-105, 20], [-110, 27], [-117, 33], [-124, 40], [-124, 48], [-135, 58], [-150, 60], [-160, 56], [-165, 60]]);
-    L([[-79, 8], [-72, 12], [-62, 10], [-50, 1], [-35, -6], [-39, -15], [-48, -27], [-57, -36], [-65, -42], [-69, -52], [-74, -50], [-72, -32], [-70, -18], [-80, -5], [-78, 2]]);
-    L([[-17, 15], [-16, 24], [-6, 35], [10, 37], [32, 31], [42, 12], [20, -34], [12, -17], [9, 4], [-8, 5]], dry); L([[-10, 44], [-1, 48], [8, 58], [20, 68], [40, 66], [40, 42], [20, 38], [-8, 37]]);
-    L([[-114, 40], [-104, 41], [-101, 34], [-104, 26], [-110, 30], [-116, 34]], dry, { lift: 1.005 }); L([[-69, -20], [-65, -24], [-66, -38], [-70, -36]], dry, { lift: 1.005 });
-    L([[-55, 70], [-70, 77], [-40, 83], [-20, 80], [-22, 70], [-42, 60], [-52, 64]], ice);
+  const m = new Model(), on = place(MID, 1.004), high = place(MID, 1.02);
+  m.move(at(0, 0, 0, -23.4), () => {
+    m.part('sea', () => mesh(m, Array.from({ length: 49 }, (_, i) => Array.from({ length: 96 }, (_, j) => place(MID)([(j / 96) * 360, -89.99 + (i / 48) * 179.98]))), { mat: sea, tag: 'sea' }));
+    m.part('land', () => { for (const c of AMERICAS) draped(m, c, on, { mat: land, over: 'sea', tag: 'land' }); });
+    m.part('dry land', () => { for (const c of [[[-117, 34], [-112, 37], [-106, 36], [-103, 30], [-104, 25], [-109, 28], [-113, 32]], [[-70.5, -19], [-67, -20], [-67.5, -28], [-70, -33], [-71, -30], [-70, -24]]]) draped(m, c, place(MID, 1.007), { mat: dry, over: ['sea', 'land'], tag: 'land' }); });
+    m.part('ice', () => { draped(m, GREENLAND, on, { mat: ice, over: 'sea', tag: 'land' }); draped(m, circle(1, 40).map(([x, y], i) => { const r = 17 + 2 * Math.sin(i * 1.7); return [x * r, y * r]; }), ([x, y]) => on([(Math.atan2(y, x) * 180) / Math.PI, -90 + Math.hypot(x, y)]), { mat: ice, over: 'sea', tag: 'land' }); });
+    m.part('clouds', () => { for (const [lon, lat, w, h, lean] of [[-128, 24, 17, 3.6, 8], [-118, 19, 12, 2.6, 6], [-52, 34, 18, 3.4, 20], [-42, 41, 12, 2.6, 24], [-98, -4, 19, 3, -4], [-60, -2, 11, 2.6, 5], [-105, -34, 22, 3.8, -14], [-88, -42, 16, 3, -10], [-38, -38, 15, 3.2, -18], [-104, 53, 15, 3, 12], [-30, 12, 12, 2.8, 4]]) draped(m, circle(1, 60).map(([x, y]) => { const a = Math.atan2(y, x), k = 1 + 0.2 * Math.sin(3 * a + lon) + 0.13 * Math.sin(5 * a + lat), c = Math.cos(rad(lean)), s = Math.sin(rad(lean)); return [lon + k * (x * w * c - y * h * s), lat + k * (x * w * s + y * h * c)]; }), high, { mat: cloud, over: ['sea', 'land'], tag: 'cloud' }); });
   });
-  m.part('ice', () => { L(Array.from({ length: 36 }, (_, i) => [i * 10, -73 + 4 * Math.sin(rad(i * 40))]), ice); });
-  m.part('clouds', () => { const w = { color: '#ffffff', gloss: 0.05, glow: 0.05 }; for (const [lon, lat, a, b] of [[-125, 12, 16, 3.5], [-114, 7, 13, 3], [-48, 30, 15, 4], [-40, 25, 11, 3], [-100, -22, 16, 4], [-88, -27, 13, 3], [-35, -33, 13, 3.5], [-135, 42, 13, 3.5], [-82, 46, 11, 3], [-60, -5, 9, 2.5], [-95, -50, 18, 3.5]]) L(ellipse(lon, lat, a, b, 24), w, { lift: 1.012 }); });
   return m;
 }
+/** Cut through the middle, at the real sizes. The crust is really far thinner than any line that could be drawn. */
+function inside(m) {
+  const rock = (color, glow = 0) => ({ color, glow, gloss: 0 });
+  layers(m, [0, 0, 1.03], [[0.985, rock('#c3ccd8'), 'crust'], [0.955, rock('#c9542a', 0.2), 'mantle'], [0.546, rock('#ffa040', 0.6), 'outer core'], [0.19, rock('#fff0c0', 1), 'inner core']]);
+}
+
+export const views = {
+  topics: ['earth', 'the earth', 'our planet', 'planet earth'],
+  whole: { says: 'This is the Earth, our home in space.' },
+  parts: {
+    says: 'Most of the Earth is covered with sea. We live on the land.',
+    shows: [
+      { name: 'Sea', hue: 'blue', of: ['sea'], tells: 'It is salty water, and it is huge.', at: [-0.22, -0.43, 0.04] },
+      { name: 'Land', hue: 'amber', of: ['land', 'dry land'], tells: 'It is where people live.', at: [0.26, -0.44, 0.72] },
+      { name: 'Ice', hue: 'cyan', of: ['ice'], tells: 'It covers the coldest places.', at: [0.64, 0.73, 0.02] },
+      { name: 'Clouds', hue: 'purple', of: ['clouds'], tells: 'They are tiny drops of water.', at: [-0.36, 0.6, 0.66] },
+    ],
+  },
+  inside: {
+    says: 'We stand on a thin crust of rock. Under it the Earth gets hotter and hotter, all the way to the core.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Crust', hue: 'cyan', of: ['crust'], tells: 'It is the thin rock we stand on.', at: [0.86, 0.46, 0.98], put: [88, 12] },
+      { name: 'Mantle', hue: 'orange', of: ['mantle'], tells: 'It is hot rock that moves very slowly.', at: [-0.37, 0.66, 0.97] },
+      { name: 'Outer core', hue: 'amber', of: ['outer core'], tells: 'It is metal so hot that it is runny.', at: [0.32, 0.17, 1.02] },
+      { name: 'Inner core', hue: 'pink', of: ['inner core'], tells: 'It is a hard ball of very hot metal.', at: [0, 0, 1.04] },
+    ],
+  },
+};

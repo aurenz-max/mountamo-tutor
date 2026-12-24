@@ -11,3 +11,4 @@ export function paint(name, u, up, side, p, body) {
   return henPaint(name, u, up, side, p, body);
 }
 export const creature = { ...hen, view: { from: [-4.2, 2.0, 7.2], to: [0.06, 0.62, 0], fov: 13.4, size: 1000 }, build, mats, paint, base: 'red' };
+export { views } from './views.mjs';

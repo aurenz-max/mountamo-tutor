@@ -97,17 +97,22 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - For `inside`, build the real working parts at their real size and place, and join them: a hose ends at what it feeds.
   When a part is moved so that it shows, say so in a comment.
   `kit/workings.mjs` has engines, gearboxes, shafts, axles, pumps, motors, tanks, batteries, pipes and seats to place.
+- A living body (`creature`) gets its views from `kit/living-views.mjs`: `of` names tubes and sheets of its body, and `inside.build(body)`
+  adds bones and soft parts from `kit/bodies.mjs` (spine, ribs, skull, legs, bird, fish and insect insides). `specs/bear` is the example.
+  Keep an inside gentle, like a diagram: bones, a heart, a tummy, never blood or a wound.
+- `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
+- Leave `at` and `put` out: `kit/names.mjs` looks at the drawn view and puts each dot inside its colour and each name where it
+  covers nothing. Look at the result, and set them by hand only where it chose badly. Amber and orange are hard to tell apart there.
 - `kit/insides.mjs` has the pieces that many insides share: `coil` (a spring), `layers` (a round thing cut through its middle) and
   `split` (one skin cut into parts of its own, as the snow on `specs/mountain`).
-- `tells` is one sentence of 3 to 9 words about that part, for a four-year-old, starting with "It" or "They".
-- `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
-- Give every name a `tells`: one plain sentence of 3 to 9 words a four-year-old understands ("It scoops up the dirt."). In a play day the child
+- Give every name a `tells`: one plain sentence of 3 to 9 words a four-year-old understands ("It scoops up the dirt."), true of that very thing. In a play day the child
   taps the part, it lights up, and the tutor says the name and that sentence. The places to touch come from the model by themselves.
 - `node scripts/canvas-parts.mjs <id> --call=<everyday name> --find=<a part> --inside=<a part inside>` writes that play-day canvas; then
   `node scripts/canvas-check.mjs --spec=<name>-parts`, and add it to `playCanvases.ts`, `playMotor.ts`, `ladder.json` and a day in `playDays.ts`.
-- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant).
-- After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
+- A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant); put a phrase that means
+  something else ("baseball bat") in `OTHER` in `things/views.ts`.
+- To change only the views of a drawing the library has, add `--views`. After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
   shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).
 
 ## Scenes a child works

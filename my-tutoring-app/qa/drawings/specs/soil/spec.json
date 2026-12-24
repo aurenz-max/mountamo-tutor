@@ -1,0 +1,22 @@
+{
+ "id": "soil",
+ "words": [
+  "soil",
+  "dirt"
+ ],
+ "emoji": [],
+ "kind": "nature",
+ "subject": "a block of ground cut open to show its layers, with grass on top",
+ "about": "The ground under our feet, in layers.",
+ "shows": [
+  "plants",
+  "earth",
+  "digging",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "plants grow in it and worms live in it",
+  "stand_in": ""
+ }
+}

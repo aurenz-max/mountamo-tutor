@@ -70,3 +70,4 @@ export function paint(name, u, up, side, p, body) {
   return NEAR[clamp(Math.round(s * 100), 0, 100)].some(([a, c, size]) => Math.hypot(a - s, (c - v) * f[1]) < size) ? [skin, ['spot']] : skin;
 }
 export const creature = { view: { from: [-1.05, 0.62, 3.3], to: [0.02, 0.01, 0], fov: 17.5, size: 1000 }, motion: { seconds: 0.95, frames: 20 }, still: 0.3, floating: true, build, mats, paint, base: 'skin4', cell: 0.0042 };
+export { views } from './views.mjs';

@@ -2,24 +2,23 @@
  "id": "light-bulb",
  "words": [
   "light bulb",
-  "lightbulb",
   "bulb"
  ],
  "emoji": [
   "💡"
  ],
  "kind": "object",
- "subject": "a glowing light bulb",
- "about": "Electricity makes the wire inside it shine.",
+ "subject": "a glowing light bulb with a metal screw end",
+ "about": "It glows when electricity goes through it.",
  "shows": [
-  "light",
+  "light and dark",
   "electricity",
-  "ideas",
-  "home"
+  "home",
+  "letter B"
  ],
  "lesson": {
   "category": "home",
-  "clue": "it screws into a lamp and shines",
+  "clue": "it screws into a lamp and glows",
   "stand_in": "💡"
  }
 }
