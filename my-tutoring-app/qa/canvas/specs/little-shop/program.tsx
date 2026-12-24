@@ -5,7 +5,9 @@ function Display({ params, lumina }) {
   // shutter comes down while it is open, so the list and the shelf are never seen together.
   // params.list: 2-4 names. params.shelf: six names, every one on the list among them.
   const W = 680, H = 460, LOOK = 5000;
-  const PIC = { apple: '🍎', 'green apple': '🍏', banana: '🍌', milk: '🥛', bread: '🍞', carrot: '🥕', cheese: '🧀', egg: '🥚', grapes: '🍇', fish: '🐟', corn: '🌽', cookie: '🍪' };
+  const PIC = { apple: '🍎', 'green apple': '🍎', banana: '🍌', milk: '🥛', bread: '🍞', carrot: '🥕', cheese: '🧀', egg: '🥚', grapes: '🍇', fish: '🐟', corn: '🌽', cookie: '🍪' };
+  // The library has one apple, a red one; the green apple is the same drawing with its hue turned.
+  const tint = n => (n === 'green apple' ? 'hue-rotate(95deg) saturate(0.9)' : undefined);
   const shelf = (Array.isArray(params.shelf) && params.shelf.length ? params.shelf : ['apple', 'milk', 'bread', 'carrot', 'cheese', 'egg']).filter(n => PIC[n]).slice(0, 6);
   const list = (Array.isArray(params.list) && params.list.length ? params.list : ['milk', 'egg']).filter(n => shelf.includes(n)).slice(0, 4);
   const [open, setOpen] = useState(true); // the list is open and the shutter is down
@@ -22,7 +24,7 @@ function Display({ params, lumina }) {
   const tapGood = i => { if (!open) setBasket(b => (b.includes(i) ? b.filter(x => x !== i) : [...b, i])); };
   const home = i => ({ x: 96 + (i % 3) * 130, y: i < 3 ? 128 : 264, s: 1 });
   const inBasket = i => { const k = basket.indexOf(i), n = basket.length, front = k < 3, row = front ? Math.min(3, n) : n - 3; return { x: 562 + ((front ? k : k - 3) - (row - 1) / 2) * 62, y: front ? 314 : 272, s: 0.72 }; };
-  const good = i => { const p = basket.includes(i) ? inBasket(i) : home(i); return <g key={i} id={'good-' + i} onClick={() => tapGood(i)} style={{ cursor: open ? 'default' : 'pointer', transform: `translate(${p.x}px, ${p.y}px) scale(${p.s})`, transition: 'transform .4s cubic-bezier(.4,1.3,.6,1)' }}><rect x="-54" y="-52" width="108" height="100" fill="#fff" fillOpacity="0.001" />{!basket.includes(i) && <ellipse cy="43" rx="36" ry="6" fill="#000" opacity="0.2" />}<text y="4" textAnchor="middle" dominantBaseline="central" fontSize="78" style={{ pointerEvents: 'none' }}>{PIC[shelf[i]]}</text></g>; };
+  const good = i => { const p = basket.includes(i) ? inBasket(i) : home(i); return <g key={i} id={'good-' + i} onClick={() => tapGood(i)} style={{ cursor: open ? 'default' : 'pointer', transform: `translate(${p.x}px, ${p.y}px) scale(${p.s})`, transition: 'transform .4s cubic-bezier(.4,1.3,.6,1)' }}><rect x="-54" y="-52" width="108" height="100" fill="#fff" fillOpacity="0.001" />{!basket.includes(i) && <ellipse cy="43" rx="36" ry="6" fill="#000" opacity="0.2" />}<Drawn y="4" textAnchor="middle" dominantBaseline="central" fontSize="78" style={{ pointerEvents: 'none', filter: tint(shelf[i]) }}>{PIC[shelf[i]]}</Drawn></g>; };
   const onShelf = shelf.map((_, i) => i).filter(i => !basket.includes(i));
   const picAt = k => (list.length < 3 ? [0, -44 + k * 92] : [k === 2 && list.length === 3 ? 0 : k % 2 ? 42 : -42, k < 2 ? -44 : 50]);
 
@@ -30,7 +32,7 @@ function Display({ params, lumina }) {
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="lsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a412c" /><stop offset="1" stopColor="#1a412c" /></linearGradient>
+          <linearGradient id="lsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12301f" /><stop offset="1" stopColor="#1c4a31" /></linearGradient>
           <linearGradient id="lsWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#69401f" /><stop offset="1" stopColor="#4c3119" /></linearGradient>
           <clipPath id="lsView"><rect width={W} height={H} rx="14" /></clipPath><clipPath id="lsShelf"><rect x="28" y="66" width="396" height="264" /></clipPath>
         </defs>
@@ -55,8 +57,8 @@ function Display({ params, lumina }) {
           {/* the list: open with its pictures, or folded */}
           <g id="list" onClick={tapList} style={{ cursor: 'pointer' }} transform="translate(562 124)">
             <rect x="-92" y="-104" width="184" height="212" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: open ? 'auto' : 'none' }} />
-            {open ? <g><rect x="-80" y="-92" width="172" height="200" rx="6" fill="#000" opacity="0.18" /><rect x="-86" y="-100" width="172" height="200" rx="6" fill="#fffdf5" stroke="#94a3b8" strokeWidth="2.5" />{list.map((n, k) => <text key={n} x={picAt(k)[0]} y={picAt(k)[1]} textAnchor="middle" dominantBaseline="central" fontSize="72">{PIC[n]}</text>)}<circle cy="-92" r="9" fill="#ef4444" stroke="#ff6e6e" strokeWidth="2" /></g>
-              : <g><rect x="-80" y="-72" width="172" height="104" rx="6" fill="#000" opacity="0.18" /><path d="M -86 -80 H 86 V 24 H -86 Z" fill="#fff7e0" stroke="#94a3b8" strokeWidth="2.5" /><path d="M -86 -80 L 0 -16 L 86 -80" fill="#fffdf5" stroke="#94a3b8" strokeWidth="2.5" strokeLinejoin="round" /><text y="-4" textAnchor="middle" dominantBaseline="central" fontSize="46">👀</text></g>}
+            {open ? <g><rect x="-80" y="-92" width="172" height="200" rx="6" fill="#000" opacity="0.18" /><rect x="-86" y="-100" width="172" height="200" rx="6" fill="#fffdf5" stroke="#94a3b8" strokeWidth="2.5" />{list.map((n, k) => <Drawn key={n} x={picAt(k)[0]} y={picAt(k)[1]} textAnchor="middle" dominantBaseline="central" fontSize="62" style={{ filter: tint(n) }}>{PIC[n]}</Drawn>)}<circle cy="-92" r="9" fill="#ef4444" stroke="#ff6e6e" strokeWidth="2" /></g>
+              : <g><rect x="-80" y="-72" width="172" height="104" rx="6" fill="#000" opacity="0.18" /><path d="M -86 -80 H 86 V 24 H -86 Z" fill="#fff7e0" stroke="#94a3b8" strokeWidth="2.5" /><path d="M -86 -80 L 0 -16 L 86 -80" fill="#fffdf5" stroke="#94a3b8" strokeWidth="2.5" strokeLinejoin="round" /><g transform="translate(0 -4)">{[-15, 15].map(x => <g key={x}><ellipse cx={x} rx="12" ry="17" fill="#fff" stroke="#334155" strokeWidth="2.5" /><circle cx={x + 4} cy="3" r="6" fill="#1e293b" /></g>)}</g></g>}
           </g>
         </g>
       </svg>
