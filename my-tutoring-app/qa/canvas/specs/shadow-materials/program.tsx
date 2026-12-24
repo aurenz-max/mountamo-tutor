@@ -110,8 +110,8 @@ function Display({ params, lumina }) {
     const r = { x: -SW / 2, y: -SH / 2, width: SW, height: SH };
     if (key === 'cardboard') return (
       <g>
-        <rect {...r} rx="2" fill="#b45309" stroke="#78350f" strokeWidth="2" />
-        {[-14, -4, 6, 16].map(y => <line key={y} x1={-SW / 2 + 4} y1={y} x2={SW / 2 - 4} y2={y} stroke="#92400e" strokeWidth="2" />)}
+        <rect {...r} rx="2" fill="#b98a55" /><rect {...r} rx="2" fill={Art.fill.shade} stroke="#f2cf9e" strokeWidth="1.8" />
+        {[-14, -4, 6, 16].map(y => <line key={y} x1={-SW / 2 + 4} y1={y} x2={SW / 2 - 4} y2={y} stroke="#8a6236" strokeWidth="2" />)}
       </g>
     );
     if (key === 'whitecard') return (
@@ -169,21 +169,22 @@ function Display({ params, lumina }) {
     );
   };
 
-  const flashlight = y => (
-    <g transform={`translate(52, ${y})`}>
-      <rect x="-30" y="-13" width="56" height="26" rx="6" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-      <rect x="-14" y="-17" width="12" height="6" rx="2" fill="#f97316" />
-      <path d="M 26 -13 L 44 -22 L 44 22 L 26 13 Z" fill="#475569" stroke="#94a3b8" strokeWidth="2" />
-      <rect x="42" y="-22" width="6" height="44" rx="2" fill="#fef9c3" />
-    </g>
-  );
+  // A flashlight pointing right, its glass at 0.
+  const torch3 = (k, on) => <g transform={`scale(${k})`} strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
+    <rect x="-66" y="-10" width="46" height="20" rx="5" fill="#334155" /><rect x="-66" y="-10" width="46" height="20" rx="5" fill={Art.fill.shade} stroke="#cbd5e1" strokeWidth="1.6" />
+    {[-58, -52, -46].map(x => <line key={x} x1={x} y1="-7" x2={x} y2="7" stroke="#0f172a" strokeOpacity="0.6" strokeWidth="2" />)}
+    <path d="M -24 -11 L -16 -11 L -5 -18 L -5 18 L -16 11 L -24 11 Z" fill="#eab308" /><path d="M -24 -11 L -16 -11 L -5 -18 L -5 18 L -16 11 L -24 11 Z" fill={Art.fill.shade} stroke="#fde68a" strokeWidth="1.6" />
+    <rect x="-40" y="-14" width="13" height="6" rx="3" fill="#f97316" stroke="#fed7aa" strokeWidth="1.2" />
+    <rect x="-6" y="-19" width="7" height="38" rx="3" fill={on ? '#fef9c3' : '#64748b'} stroke="#f1f5f9" strokeWidth="1.4" />
+  </g>;
+  const flashlight = y => <g transform={`translate(98, ${y})`}>{torch3(1.15, true)}</g>;
 
   // A small picture of a shadow on a lit wall: the card the child matches, drawn not written.
   const shadowCard = (want, x, y) => (
     <g transform={`translate(${x}, ${y})`}>
       <rect x="-50" y="-48" width="100" height="96" rx="10" fill="#1e293b" stroke="#fbbf24" strokeWidth="2" />
-      <rect x="-34" y="-38" width="68" height="56" rx="4" fill="#e7e5e4" />
-      <ellipse cx="0" cy="-10" rx="30" ry="24" fill="#fde68a" />
+      <rect x="-34" y="-38" width="68" height="56" rx="4" fill="#64748b" />
+      <ellipse cx="0" cy="-10" rx="30" ry="24" fill="#fde9a8" />
       {want === 'dark' && <rect x="-11" y="-26" width="22" height="32" rx="2" fill="#111827" />}
       {want === 'faint' && <rect x="-11" y="-26" width="22" height="32" rx="2" fill="#78716c" opacity="0.45" />}
       <text x="0" y="38" textAnchor="middle" fill="#f8fafc" fontSize="16" fontWeight="700">
@@ -201,17 +202,18 @@ function Display({ params, lumina }) {
     return (
       <g key={i}>
         <rect x="0" y={top} width={W} height={LANE_H - 6} rx="12" fill="#0b1224" />
+        <rect x="0" y={top + LANE_H - 18} width={W} height="12" fill={Art.fill.wood} /><line x1="0" y1={top + LANE_H - 18} x2={W} y2={top + LANE_H - 18} stroke="#e0a26a" strokeWidth="1.6" />
         {/* the beam: the same whatever is in the holder */}
         <path d={`M 100 ${y - 14} L 100 ${y + 14} L 474 ${y + half} L 474 ${y - half} Z`} fill="#fde68a" opacity="0.16" />
         {flashlight(y)}
         {/* the holder: a stand with a clip */}
-        <line x1={h.x} y1={y + 40} x2={h.x} y2={top + LANE_H - 14} stroke="#64748b" strokeWidth="5" />
-        <rect x={h.x - 26} y={top + LANE_H - 18} width="52" height="8" rx="3" fill="#64748b" />
+        <line x1={h.x} y1={y + 40} x2={h.x} y2={top + LANE_H - 14} stroke="#94a3b8" strokeWidth="6" />
+        <rect x={h.x - 26} y={top + LANE_H - 24} width="52" height="8" rx="3" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.2" />
         <rect id={`holder-${i + 1}`} x={h.x - 32} y={y - 40} width="64" height="80" rx="6"
           fill="rgba(251,191,36,0.06)" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 4" />
         {/* the wall: lit, with only an outline where a shadow would fall */}
-        <rect x="474" y={top + 10} width="74" height={LANE_H - 26} rx="4" fill="#d6d3d1" />
-        <ellipse cx="511" cy={y} rx="34" ry={half} fill="#fde68a" opacity="0.55" />
+        <rect x="474" y={top + 10} width="74" height={LANE_H - 28} rx="4" fill="#64748b" /><rect x="474" y={top + 10} width="74" height={LANE_H - 28} rx="4" fill={Art.fill.shade} opacity="0.6" stroke="#cbd5e1" strokeWidth="1.6" />
+        <ellipse cx="511" cy={y} rx="34" ry={half} fill="#fde9a8" opacity="0.9" />
         <rect x={511 - outW / 2} y={y - outH / 2} width={outW} height={outH} rx="2" fill="none"
           stroke="#57534e" strokeWidth="2" strokeDasharray="4 3" />
         {shadowCard(b.want, 616, y)}
@@ -245,6 +247,7 @@ function Display({ params, lumina }) {
             <stop offset="1" stopColor="#cbd5e1" />
           </linearGradient>
         </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {beams.map(lane)}
         <rect x="0" y={TRAY_Y} width={W} height={TRAY_H - 6} rx="12" fill="rgba(30,41,59,0.6)" stroke="#334155" strokeDasharray="5 5" />

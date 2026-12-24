@@ -43,7 +43,7 @@ function Display({ params, lumina }) {
   const CELL = 26, TOP = 52, LX = 36, RX = 412, AREA = CELL * MAX;
   const cookie = (x, y, key) => (
     <g key={key}>
-      <circle cx={x} cy={y} r="10.5" fill="#b7793f" stroke="#7c4a1e" strokeWidth="1.5" />
+      <circle cx={x} cy={y} r="10.5" fill="#c98a4b" stroke="#fde0b8" strokeWidth="1.2" /><circle cx={x} cy={y} r="10.5" fill={Art.fill.shade} />
       <circle cx={x - 4} cy={y - 3} r="2" fill="#4a2c12" />
       <circle cx={x + 3} cy={y + 4} r="2" fill="#4a2c12" />
       <circle cx={x + 4} cy={y - 4} r="1.6" fill="#4a2c12" />
@@ -61,9 +61,9 @@ function Display({ params, lumina }) {
     const x = x0 + cloth.col * CELL, y = TOP + cloth.row * CELL, cw = w - cloth.col * CELL, ch = h - cloth.row * CELL;
     return (
       <g pointerEvents="none">
-        <rect x={x} y={y} width={cw} height={ch} rx="6" fill="#a8a29e" stroke="#78716c" strokeWidth="2" />
-        <line x1={x + 8} y1={y + ch * 0.35} x2={x + cw - 8} y2={y + ch * 0.35} stroke="#78716c" strokeWidth="1.5" />
-        <line x1={x + cw * 0.6} y1={y + 8} x2={x + cw * 0.6} y2={y + ch - 8} stroke="#78716c" strokeWidth="1.5" />
+        <rect x={x} y={y} width={cw} height={ch} rx="6" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.5" />
+        <line x1={x + 8} y1={y + ch * 0.35} x2={x + cw - 8} y2={y + ch * 0.35} stroke="#64748b" strokeWidth="1.5" />
+        <line x1={x + cw * 0.6} y1={y + 8} x2={x + cw * 0.6} y2={y + ch - 8} stroke="#64748b" strokeWidth="1.5" />
       </g>
     );
   };
@@ -88,7 +88,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Cookie Trays" caption="Tap plus or minus to add or take away a row or a column on your tray.">
       <svg viewBox="0 0 680 376" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="376" fill="#0f172a" />
+        <rect width="680" height="376" fill="#0f172a" /><Art.Defs />
 
         <text x={LX} y={TOP - 14} fontSize="16" fill="#cbd5e1">First tray</text>
         <rect x={LX - 8} y={TOP - 8} width={AREA + 16} height={AREA + 16} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />

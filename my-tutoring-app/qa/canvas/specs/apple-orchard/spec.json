@@ -868,7 +868,8 @@
   "Gemini run 2026-11-14-think-tens-HIGH (gemini-4-hydrogen, HIGH thinking); program unchanged (user approved it after play 11-14).",
   "The saved run had no wrong attempt: each problem now has one (74 for 47, 1004 for 104, 12 for 120).",
   "Added 47 and 120 around the saved 104 so the spec runs two-digit, past 100, then exactly 12 tens; proofs scoop rows of ten and tap the rest in tens.",
-  "canvas-eval 11-15: each mat apple's transparent tap circle went from r 14 to r 17 (28px to 34px), the radius the program already uses to find the tapped apple; the drawn apple is unchanged."
+  "canvas-eval 11-15: each mat apple's transparent tap circle went from r 14 to r 17 (28px to 34px), the radius the program already uses to find the tapped apple; the drawn apple is unchanged.",
+  "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
  ],
  "serves": {
   "subject": "MATHEMATICS",

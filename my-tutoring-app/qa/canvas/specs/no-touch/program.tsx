@@ -3,6 +3,20 @@ function Display({ params, lumina }) {
   // drags a mover from the tray (a magnet, a fan, a water squirter) to the left or right end of a lane. Nothing moves
   // unless params.test gives a Try it button: the placement is a prediction and Check judges it.
   // params.lanes: [{ obj, goal: 'left' | 'right', water: boolean }], 1-2. params.tray: mover keys. params.test: boolean.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  const tyre = (cx, cy, r, key) => (
+    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
+      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
+      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
+      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+      <circle r={r * 0.42} fill="#475569" />
+      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
+      <circle r={r * 0.15} fill="#e2e8f0" />
+    </g>
+  );
+
   const THINGS = {
     car: { label: 'toy car', iron: true, light: false, floats: false },
     ball: { label: 'steel ball', iron: true, light: false, floats: false },
@@ -112,70 +126,72 @@ function Display({ params, lumina }) {
   const thing = key => {
     if (key === 'car') return (
       <g>
-        <rect x="-34" y="-30" width="68" height="22" rx="6" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
-        <rect x="-20" y="-46" width="36" height="18" rx="5" fill="#cbd5e1" stroke="#334155" strokeWidth="2" />
-        <circle cx="-20" cy="-6" r="8" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-        <circle cx="20" cy="-6" r="8" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+        {paint('#76849c', <path d="M -36 -10 V -20 Q -36 -27 -28 -28 L -19 -30 L -12 -44 Q -10 -47 -6 -47 H 10 Q 14 -47 17 -44 L 25 -30 L 32 -28 Q 37 -26 37 -20 V -10 Z" />)}
+        <path d="M -13 -30 L -8 -42 H 1 V -30 Z M 5 -30 V -42 H 11 L 19 -30 Z" fill="#17466b" stroke="#a5dcff" strokeWidth="1.3" strokeLinejoin="round" />
+        <path d="M 3 -30 V -12 M 7 -24 H 12" stroke="#1e293b" strokeWidth="1.6" strokeLinecap="round" /><circle cx="33" cy="-21" r="2.6" fill="#fff3b0" />
+        {tyre(-20, -8, 9, 'a')}{tyre(21, -8, 9, 'b')}
       </g>
     );
     if (key === 'ball') return (
       <g>
-        <circle cx="0" cy="-20" r="20" fill="url(#steelBall)" stroke="#334155" strokeWidth="2" />
-        <circle cx="-7" cy="-27" r="5" fill="#f8fafc" opacity="0.8" />
+        <circle cx="0" cy="-20" r="20" fill="url(#steelBall)" stroke="#f1f5f9" strokeWidth="1.8" />
+        <ellipse cx="-7" cy="-28" rx="6" ry="4" fill="#fff" opacity="0.85" transform="rotate(-30 -7 -28)" />
       </g>
     );
     if (key === 'block') return (
       <g>
-        <rect x="-26" y="-48" width="52" height="48" rx="3" fill="#b45309" stroke="#78350f" strokeWidth="2" />
-        <path d="M -18 -36 H 18 M -18 -22 H 12" stroke="#92400e" strokeWidth="2" />
+        <rect x="-26" y="-48" width="52" height="48" rx="3" fill="#8a4d1a" stroke="#f0b574" strokeWidth="2" /><rect x="-26" y="-48" width="52" height="48" rx="3" fill={Art.fill.shade} />
+        <path d="M -20 -38 Q 0 -44 20 -37 M -20 -28 Q -2 -33 20 -26 M -20 -17 Q 4 -23 20 -15 M -20 -7 Q 0 -12 20 -6" stroke="#4e270b" strokeWidth="1.8" fill="none" strokeLinecap="round" />
       </g>
     );
     if (key === 'boat') return (
       <g>
-        <path d="M -40 -22 L 40 -22 L 28 2 L -28 2 Z" fill="#f97316" stroke="#9a3412" strokeWidth="2" />
-        <rect x="-14" y="-34" width="28" height="12" rx="3" fill="#fde68a" stroke="#9a3412" strokeWidth="2" />
+        {paint('#e2e8f0', <path d="M -16 -22 V -32 Q -16 -36 -12 -36 H 10 L 16 -22 Z" />)}
+        <circle cx="-6" cy="-29" r="3" fill="#17466b" stroke="#a5dcff" /><circle cx="4" cy="-29" r="3" fill="#17466b" stroke="#a5dcff" />
+        {paint('#c2541a', <path d="M -40 -22 L 42 -22 Q 38 -4 28 2 L -28 2 Q -38 -6 -40 -22 Z" />)}
+        <path d="M -37 -14 H 37" stroke="#ffe4d0" strokeWidth="3" />
       </g>
     );
     if (key === 'key') return (
-      <g>
-        <circle cx="-20" cy="-14" r="12" fill="none" stroke="#cbd5e1" strokeWidth="6" />
-        <path d="M -8 -14 H 30 M 22 -14 V -4 M 14 -14 V -6" stroke="#cbd5e1" strokeWidth="6" strokeLinecap="round" />
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {[['#f1f5f9', 9], ['#64748b', 6], ['#cbd5e1', 2.4]].map(([c, w]) => <g key={w} stroke={c} strokeWidth={w}><circle cx="-20" cy="-14" r="12" /><path d="M -8 -14 H 30 M 22 -14 V -4 M 14 -14 V -6" /></g>)}
       </g>
     );
     if (key === 'leaf') return (
       <g>
-        <path d="M -30 -10 Q -8 -42 30 -20 Q 6 8 -30 -10 Z" fill="#22c55e" stroke="#14532d" strokeWidth="2" />
-        <path d="M -30 -10 Q 0 -20 30 -20" stroke="#14532d" strokeWidth="2" fill="none" />
+        {paint('#2f8a3c', <path d="M -30 -10 Q -8 -42 30 -20 Q 6 8 -30 -10 Z" />)}
+        <path d="M -38 -6 Q 0 -20 28 -20 M -12 -14 L -4 -27 M 0 -17 L 9 -28 M -10 -13 L 0 -5 M 4 -18 L 13 -10" stroke="#b9f2ae" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       </g>
     );
-    return <text x="0" y="-4" textAnchor="middle" fontSize="44">🪶</text>;
+    return <Drawn x="0" y="-6" textAnchor="middle" fontSize="58" lift>🪶</Drawn>;
   };
 
   // A mover drawn facing +x (toward the lane's middle when it sits at the left end); flipped at the right end.
   const mover = key => {
     if (key === 'magnet') return (
       <g>
-        <path d="M 22 -26 H -8 A 26 26 0 0 0 -8 26 H 22 V 12 H -8 A 12 12 0 0 1 -8 -12 H 22 Z"
-          fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
-        <rect x="10" y="-26" width="12" height="14" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
-        <rect x="10" y="12" width="12" height="14" fill="#e2e8f0" stroke="#475569" strokeWidth="1.5" />
+        {paint('#b81c2c', <path d="M 22 -26 H -8 A 26 26 0 0 0 -8 26 H 22 V 12 H -8 A 12 12 0 0 1 -8 -12 H 22 Z" />)}
+        <path d="M 8 -22 H -8 A 22 22 0 0 0 -28 -8" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2.4" strokeLinecap="round" />
+        <rect x="10" y="-26" width="12" height="14" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" />
+        <rect x="10" y="12" width="12" height="14" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" />
       </g>
     );
     if (key === 'fan') return (
       <g>
-        <rect x="-26" y="16" width="20" height="18" rx="3" fill="#475569" />
-        <circle cx="-8" cy="-4" r="26" fill="#1e293b" stroke="#94a3b8" strokeWidth="3" />
-        {[0, 120, 240].map(a => (
-          <ellipse key={a} cx="-8" cy="-16" rx="7" ry="12" fill="#38bdf8" transform={`rotate(${a} -8 -4)`} />
-        ))}
-        <circle cx="-8" cy="-4" r="4" fill="#e2e8f0" />
+        <path d="M -12 20 H -4 V 28 H 6 Q 9 28 9 34 H -25 Q -25 28 -22 28 H -12 Z" fill="#475569" stroke="#cbd5e1" strokeWidth="1.4" />
+        <circle cx="-8" cy="-4" r="26" fill="#0f1b33" stroke="#cbd5e1" strokeWidth="2.6" />
+        {[0, 120, 240].map(a => <path key={a} d="M -8 -4 C -20 -10 -18 -26 -6 -27 C 2 -26 0 -12 -8 -4 Z" fill="#2784b8" stroke="#a5e3ff" strokeWidth="1.2" transform={`rotate(${a} -8 -4)`} />)}
+        {[9, 17].map(r => <circle key={r} cx="-8" cy="-4" r={r} fill="none" stroke="#e2e8f0" strokeOpacity="0.35" strokeWidth="1" />)}
+        {[0, 45, 90, 135].map(a => <path key={a} d="M -34 -4 H 18" stroke="#e2e8f0" strokeOpacity="0.35" strokeWidth="1" transform={`rotate(${a} -8 -4)`} />)}
+        <circle cx="-8" cy="-4" r="5" fill={Art.fill.metal} stroke="#f1f5f9" />
       </g>
     );
     return (
       <g>
-        <rect x="-30" y="-8" width="34" height="18" rx="6" fill="#16a34a" stroke="#14532d" strokeWidth="2" />
-        <path d="M 4 -6 L 26 -11 L 26 11 L 4 8 Z" fill="#facc15" stroke="#a16207" strokeWidth="2" />
-        <path d="M -30 2 q -10 0 -10 16" stroke="#16a34a" strokeWidth="7" fill="none" strokeLinecap="round" />
+        <path d="M -28 2 q -12 0 -12 18" stroke="#8ff0a8" strokeWidth="9" fill="none" strokeLinecap="round" /><path d="M -28 2 q -12 0 -12 18" stroke="#1d7a3c" strokeWidth="6" fill="none" strokeLinecap="round" />
+        {paint('#1d7a3c', <rect x="-30" y="-8" width="34" height="18" rx="6" />)}
+        {[-22, -15, -8].map(x => <path key={x} d={`M ${x} -5 V 7`} stroke="#0c3f1d" strokeWidth="2" strokeLinecap="round" />)}
+        {paint('#c9940a', <path d="M 4 -6 L 26 -11 L 26 11 L 4 8 Z" />)}<path d="M 24 -10 V 10" stroke="#5b3706" strokeWidth="2.4" />
       </g>
     );
   };
@@ -195,9 +211,9 @@ function Display({ params, lumina }) {
       <g key={i}>
         <rect x="0" y={top} width={W} height={LANE_H - 8} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {l.water ? (
-          <rect x="8" y={gy - 14} width={W - 16} height={top + LANE_H - 16 - (gy - 14)} rx="8" fill="#1d4ed8" opacity="0.55" />
+          <rect x="8" y={gy - 14} width={W - 16} height={top + LANE_H - 16 - (gy - 14)} rx="8" fill="#155a8a" opacity="0.8" />
         ) : (
-          <rect x="8" y={gy} width={W - 16} height="16" rx="4" fill="#a16207" />
+          <g><rect x="8" y={gy} width={W - 16} height="16" rx="4" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.4" /><path d={`M 20 ${gy + 5} H ${W * 0.4} M ${W * 0.3} ${gy + 11} H ${W * 0.75} M ${W * 0.62} ${gy + 5} H ${W - 20}`} stroke="#4e270b" strokeWidth="1.6" /></g>
         )}
         {/* the star the thing should reach */}
         <rect x={gx - 46} y={gy - 70} width="92" height="70" rx="10" fill="rgba(251,191,36,0.06)" stroke="#fbbf24"
@@ -240,6 +256,7 @@ function Display({ params, lumina }) {
     <Panel title="Move It Without Touching" caption="Drag a magnet, fan or squirter from the tray to one end of a lane.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <defs>
           <radialGradient id="steelBall" cx="0.35" cy="0.35" r="0.8">
             <stop offset="0" stopColor="#f1f5f9" />
@@ -247,7 +264,7 @@ function Display({ params, lumina }) {
             <stop offset="1" stopColor="#475569" />
           </radialGradient>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0b1224" />
         {lanes.map(lane)}
         <rect x="0" y={TRAY_Y} width={W} height={TRAY_H - 6} rx="12" fill="rgba(30,41,59,0.6)" stroke="#334155" strokeDasharray="5 5" />
         {tray.map((k, j) => !placed[k] && (

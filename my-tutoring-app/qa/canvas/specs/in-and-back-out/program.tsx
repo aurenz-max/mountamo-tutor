@@ -76,19 +76,21 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Bear Cave" caption="Set the dial first. Tap a bear to send it in, tap the cave to bring one out, then end the move.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x="20" y="30" width="400" height="190" rx="14" fill="#14532d" opacity="0.7" />
-        <path d={`M ${CAVE.x} ${CAVE.y + CAVE.h} Q ${CAVE.x} ${CAVE.y} ${CAVE.x + CAVE.w / 2} ${CAVE.y} Q ${CAVE.x + CAVE.w} ${CAVE.y} ${CAVE.x + CAVE.w} ${CAVE.y + CAVE.h} Z`} fill="#57534e" stroke="#78716c" strokeWidth="3" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x="20" y="30" width="400" height="180" rx="14" fill="#123c2b" stroke="#34d399" strokeOpacity="0.5" strokeWidth="1.8" />
+        {Array.from({ length: 34 }, (_, k) => <path key={k} d={`M${36 + ((k * 71) % 368)} ${54 + ((k * 43) % 156)} l-3 -7 m3 7 l1 -9 m-1 9 l4 -6`} stroke="#6ee7a0" strokeWidth="1.2" fill="none" opacity="0.3" />)}
+        <path d={`M ${CAVE.x} ${CAVE.y + CAVE.h} Q ${CAVE.x} ${CAVE.y} ${CAVE.x + CAVE.w / 2} ${CAVE.y} Q ${CAVE.x + CAVE.w} ${CAVE.y} ${CAVE.x + CAVE.w} ${CAVE.y + CAVE.h} Z`} fill="#4b5263" stroke="#cbd5e1" strokeWidth="2.2" />
+        <path d={`M ${CAVE.x} ${CAVE.y + CAVE.h} Q ${CAVE.x} ${CAVE.y} ${CAVE.x + CAVE.w / 2} ${CAVE.y} Q ${CAVE.x + CAVE.w} ${CAVE.y} ${CAVE.x + CAVE.w} ${CAVE.y + CAVE.h} Z`} fill={Art.fill.shade} pointerEvents="none" />
         <g id="cave" onClick={bringOut} style={{ cursor: canMove && inside > 0 ? 'pointer' : 'default' }} opacity={waiting ? 0.45 : 1}>
-          <path d={`M ${CAVE.x + 45} ${CAVE.y + CAVE.h} Q ${CAVE.x + 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w / 2} ${CAVE.y + 60} Q ${CAVE.x + CAVE.w - 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w - 45} ${CAVE.y + CAVE.h} Z`} fill="#0c0a09" />
+          <path d={`M ${CAVE.x + 45} ${CAVE.y + CAVE.h} Q ${CAVE.x + 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w / 2} ${CAVE.y + 60} Q ${CAVE.x + CAVE.w - 45} ${CAVE.y + 60} ${CAVE.x + CAVE.w - 45} ${CAVE.y + CAVE.h} Z`} fill="#05070d" stroke="#94a3b8" strokeWidth="1.5" />
         </g>
-        {sign && <rect x={CAVE.x + 35} y={CAVE.y - 30} width={CAVE.w - 70} height="34" rx="6" fill="#92400e" stroke="#b45309" strokeWidth="2" />}
+        {sign && <rect x={CAVE.x + 35} y={CAVE.y - 30} width={CAVE.w - 70} height="34" rx="6" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1.8" />}
         {sign && <text x={CAVE.x + CAVE.w / 2} y={CAVE.y - 12} textAnchor="middle" dominantBaseline="middle" fontSize="17" fill="#fef3c7">{total} bears live here</text>}
         {spots.map(k => {
           const p = bearPos(k);
           return <g key={k} id={'bear-' + k} onClick={() => sendIn(k)} style={{ cursor: canMove ? 'pointer' : 'default' }} opacity={waiting ? 0.55 : 1}>
             <circle cx={p.x} cy={p.y} r="27" fill="transparent" />
-            <text x={p.x} y={p.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40">🐻</text>
+            <Drawn x={p.x} y={p.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="50" lift>🐻</Drawn>
           </g>;
         })}
         {!finished && <text x="20" y={DY - 30} fontSize="16" fill="#cbd5e1">Bears outside after this move:</text>}

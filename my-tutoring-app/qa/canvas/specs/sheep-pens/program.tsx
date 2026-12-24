@@ -102,7 +102,7 @@ function Display({ params, lumina }) {
     }
     return (
       <g key={key}>
-        <path d={d} fill="none" stroke="#3f2a14" strokeWidth={r > 30 ? 9 : 7} strokeLinejoin="round" strokeLinecap="round" opacity="0.5" transform="translate(2,3)" />
+        <path d={d} fill="none" stroke="#020617" strokeWidth={r > 30 ? 9 : 7} strokeLinejoin="round" strokeLinecap="round" opacity="0.5" transform="translate(2,3)" />
         <path d={d} fill="none" stroke={pen.color} strokeWidth={r > 30 ? 6 : 5} strokeLinejoin="round" strokeLinecap="round" />
         {pts.map((q, k) => <circle key={k} cx={q[0]} cy={q[1]} r={r > 30 ? 4.5 : 3.5} fill={pen.color} />)}
       </g>
@@ -121,8 +121,8 @@ function Display({ params, lumina }) {
     return (
       <Panel title="Sheep Pens" caption="Drag a sheep into a pen or back to the grass. Tap the moon to see the night.">
         <svg ref={svgRef} viewBox="0 0 680 390" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-          <rect width="680" height="390" fill="#0f172a" />
-          <rect x="12" y="40" width="656" height="338" rx="18" fill={night ? '#14321f' : '#3f6212'} opacity={night ? 1 : 0.75} />
+          <rect width="680" height="390" fill="#0f172a" /><Art.Defs />
+          <rect x="12" y="40" width="656" height="338" rx="18" fill={night ? '#0c2a20' : '#14532d'} stroke="#34d399" strokeOpacity="0.45" strokeWidth="2" />
           {pens.map((p, i) => { const c = penCentre(i); return (
             <g key={i} id={'pen-' + i}>
               <rect x={c.x - 70} y={c.y - 70} width="140" height="140" fill="transparent" />
@@ -132,11 +132,11 @@ function Display({ params, lumina }) {
           {pens.map((_, i) => { const p = sheepPos(i); return (
             <g key={i} id={'sheep-' + i} transform={'translate(' + p.x + ',' + p.y + ')'} onPointerDown={(e) => grab('sheep', i, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
               <rect x="-24" y="-24" width="48" height="48" fill="transparent" />
-              <text textAnchor="middle" dominantBaseline="middle" fontSize="34">🐑</text>
+              <Drawn textAnchor="middle" dominantBaseline="middle" fontSize="42" lift>🐑</Drawn>
             </g>); })}
           <g id="night" onClick={() => { setSheepAt((s) => s.map((v) => (v !== null && pens[v].gap ? null : v))); setNight((n) => !n); }} style={{ cursor: 'pointer' }}>
             <rect x="590" y="310" width="62" height="56" rx="12" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-            <text x="621" y="340" textAnchor="middle" dominantBaseline="middle" fontSize="30">{night ? '☀️' : '🌙'}</text>
+            <Drawn x="621" y="340" textAnchor="middle" dominantBaseline="middle" fontSize="40">{night ? '☀️' : '🌙'}</Drawn>
           </g>
           <text x="24" y="26" fontSize="15" fill="#cbd5e1">{night ? 'night' : 'day'}</text>
         </svg>
@@ -152,13 +152,13 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Sheep Pens" caption="Drag a pen into a yard or back to the field.">
       <svg ref={svgRef} viewBox="0 0 680 396" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="396" fill="#0f172a" />
-        <rect x="12" y="20" width="656" height="170" rx="18" fill="#3f6212" opacity="0.75" />
+        <rect width="680" height="396" fill="#0f172a" /><Art.Defs />
+        <rect x="12" y="20" width="656" height="170" rx="18" fill="#14532d" stroke="#34d399" strokeOpacity="0.45" strokeWidth="2" />
         <text x="28" y="42" fontSize="15" fill="#e2e8f0">field</text>
         {yards.map((y, k) => { const r = yardRect(k); return (
           <g key={y} id={'yard-' + y}>
             <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
-            <rect x={r.x + 10} y={r.y + 8} width="112" height="28" rx="6" fill="#a16207" />
+            <rect x={r.x + 10} y={r.y + 8} width="112" height="28" rx="6" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1.5" />
             <text x={r.x + 66} y={r.y + 23} textAnchor="middle" dominantBaseline="middle" fontSize="16" fontWeight="700" fill="#fef3c7">{y + ' corners'}</text>
           </g>); })}
         {pens.map((p, i) => { const q = penPos(i); return (

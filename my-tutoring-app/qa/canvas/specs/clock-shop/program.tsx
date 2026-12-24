@@ -126,7 +126,7 @@ function Display({ params, lumina }) {
     return (
       <g>
         <circle cx={cx} cy={cy + r * 0.04} r={r + r * 0.05} fill="#020617" opacity="0.6" />
-        <circle cx={cx} cy={cy} r={r + r * 0.05} fill={opts && opts.rim ? opts.rim : '#78350f'} />
+        <circle cx={cx} cy={cy} r={r + r * 0.05} fill={opts && opts.rim ? opts.rim : Art.fill.wood} />
         <circle cx={cx} cy={cy} r={r} fill="#f8fafc" stroke="#d6d3d1" strokeWidth="2" />
         {Array.from({ length: 60 }, (_, k) => {
           const a = (k * Math.PI) / 30, big = k % 5 === 0;
@@ -152,10 +152,10 @@ function Display({ params, lumina }) {
     return (
       <Panel title="Clock Shop" caption="Drag each clock up onto a hook.">
         <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-          <rect width="680" height="400" fill="#0f172a" />
+          <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
           <rect x="16" y="16" width="648" height="210" rx="14" fill="#1e293b" stroke="#334155" />
-          <text x="40" y="44" fontSize="16" fill="#cbd5e1">🌅 morning</text>
-          <text x="640" y="44" textAnchor="end" fontSize="16" fill="#cbd5e1">lunch 🍎</text>
+          <text x="40" y="44" fontSize="16" fill="#cbd5e1">morning</text>
+          <text x="640" y="44" textAnchor="end" fontSize="16" fill="#cbd5e1">lunch</text>
           <line x1="150" y1="40" x2="530" y2="40" stroke="#64748b" strokeWidth="2" />
           <path d="M530 34 L542 40 L530 46" fill="#64748b" />
           {[0, 1, 2, 3].map((j) => { const q = HOOK(j); return (
@@ -164,7 +164,7 @@ function Display({ params, lumina }) {
               <circle cx={q.x} cy={q.y - 66} r="5" fill="#94a3b8" />
             </g>
           ); })}
-          <rect x="16" y="358" width="648" height="10" rx="4" fill="#78350f" />
+          <rect x="16" y="358" width="648" height="10" rx="4" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1.5" />
           {[0, 1, 2, 3].map((i) => {
             if (held && held.i === i) return null;
             const j = hooks.indexOf(i);
@@ -180,11 +180,11 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Clock Shop" caption="Drag a hand to turn it. The two hands turn together.">
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" />
+        <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
         <g id="ticket">
           <rect x="24" y="28" width="230" height={ticket ? 112 : 104} rx="10" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
           <circle cx="44" cy="48" r="6" fill="#0f172a" />
-          <text x="60" y="54" fontSize="15" fill="#78350f">🎫 set this clock to</text>
+          <text x="60" y="54" fontSize="15" fill="#78350f">set this clock to</text>
           {ticket
             ? ticket.split('\n').map((line, k) => <text key={k} x="139" y={92 + k * 30} textAnchor="middle" fontSize="24" fontWeight="800" fill="#1c1917">{line}</text>)
             : <text x="139" y="104" textAnchor="middle" fontSize="44" fontWeight="800" fill="#1c1917" fontFamily="monospace">{ticketText}</text>}
@@ -192,7 +192,7 @@ function Display({ params, lumina }) {
         {ref ? (
           <g id="ref-clock">
             {face(139, 270, 70, toT(ref.hour, ref.minute), true, { rim: '#475569' })}
-            <text x="139" y="372" textAnchor="middle" fontSize="18" fill="#cbd5e1">{ref.emoji} {ref.label}</text>
+            <text x="139" y="372" textAnchor="middle" fontSize="18" fill="#cbd5e1">{ref.label}</text>
           </g>
         ) : null}
         <g id="customer-clock">{face(C.x, C.y, R, T, numbers, { live: true })}</g>

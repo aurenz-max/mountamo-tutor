@@ -216,7 +216,7 @@ function Display({ params, lumina }) {
           <path d={`M ${QX + 10} ${yOf(WL + 1)} l ${D} ${-D} H ${W - 14 + D} v ${CELL + 2} l ${-D} ${D}`} fill="#d6d3d1" />
           <rect x={QX + 10} y={yOf(WL + 1)} width={W - QX - 24} height={CELL + 2} fill="url(#cb-shade)" />
           <rect x={QX + 26} y={yOf(WL + 1) - 14} width={12} height={14} rx="4" fill="#1f2937" />
-          <text x={QX + 46} y={yOf(WL + 1) - 8} fontSize="30">🏗️</text>
+          <Drawn thing="crane-truck" x={QX + 46} y={yOf(WL + 1) - 8} fontSize="44" />
           <text x={QX + 18} y={yOf(WL + 1) + 30} fontSize="15" fill="#1c1917">Quay</text>
           {(() => { const full = (WL + 0.6) * CELL, drop = run ? ease(run.e / 500) * full : 0; return <rect x={QX - 18} y={yOf(WL + 0.6) + drop} width={12} height={full - drop} fill="#57534e" stroke="#292524" strokeWidth="2" />; })()}
         </g>
@@ -246,7 +246,7 @@ function Display({ params, lumina }) {
         </g>}
         <g id="launch" onClick={launch} style={{ cursor: 'pointer' }}>
           <rect x={W / 2 - 74} y={18} width={148} height={46} rx="12" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-          <text x={W / 2} y={48} textAnchor="middle" fontSize="18" fill="#e2e8f0">Launch 🌊</text>
+          <text x={W / 2 - 16} y={48} textAnchor="middle" fontSize="18" fill="#e2e8f0">Launch</text><Drawn x={W / 2 + 40} y={48} textAnchor="middle" fontSize="28">🌊</Drawn>
         </g>
         {/* the yard */}
         <rect x={20} y={bottom + 30} width={W - 40} height={H - bottom - 40} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

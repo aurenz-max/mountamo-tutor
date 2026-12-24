@@ -175,6 +175,13 @@ function Display({ params, lumina }) {
     return { h: week >= 2 ? 44 : 34, stem: '#bfae7a', leaf: week >= 2 ? '#a8a29e' : '#d6d3a0', droop: week >= 2 ? 0.9 : 0.5, n: 2, s: 0.8 };
   };
   const bez = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b;
+  // A leaf from its stalk at 0 to its tip at len.
+  const leafAt = (key, x, y, turn, len, half, c) => (
+    <g key={key} transform={`translate(${x} ${y}) rotate(${turn})`}>
+      <path d={`M 0 0 C ${len * 0.15} ${-half * 1.7} ${len * 0.6} ${-half * 1.5} ${len} 0 C ${len * 0.6} ${half * 1.5} ${len * 0.15} ${half * 1.7} 0 0 Z`} fill={c} stroke={Art.line(c)} strokeWidth="1.2" strokeLinejoin="round" />
+      <path d={`M 0 0 H ${len * 0.86}`} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="1" />
+    </g>
+  );
   const plant = (x, top, L) => {
     const tx = x + L.droop * L.h * 0.8, ty = top - L.h * (1 - L.droop * 0.6);
     const cx = x, cy = top - L.h;
@@ -185,16 +192,14 @@ function Display({ params, lumina }) {
       const lx = bez(x, cx, tx, t), ly = bez(top, cy, ty, t);
       const right = k % 2 === 0;
       const rx = 13 * L.s;
-      leaves.push(<ellipse key={k} cx={lx + rx} cy={ly} rx={rx} ry={5.5 * L.s} fill={L.leaf} stroke="rgba(0,0,0,.25)" strokeWidth="1"
-        transform={`rotate(${right ? aR : 180 - aR} ${lx} ${ly})`} />);
+      leaves.push(leafAt(k, lx, ly, right ? aR : 180 - aR, rx * 2.1, 6 * L.s, L.leaf));
     }
     const tipA = -55 + L.droop * 105;
     return (
       <g>
         <path d={`M ${x} ${top} Q ${cx} ${cy} ${tx} ${ty}`} stroke={L.stem} strokeWidth={L.s < 0.8 ? 3 : 4.5} fill="none" strokeLinecap="round" />
         {leaves}
-        <ellipse cx={tx + 10 * L.s} cy={ty} rx={10 * L.s} ry={5.5 * L.s} fill={L.leaf} stroke="rgba(0,0,0,.25)" transform={`rotate(${180 - tipA} ${tx} ${ty})`} />
-        <ellipse cx={tx + 10 * L.s} cy={ty} rx={10 * L.s} ry={5.5 * L.s} fill={L.leaf} stroke="rgba(0,0,0,.25)" transform={`rotate(${tipA} ${tx} ${ty})`} />
+        {leafAt('l', tx, ty, 180 - tipA, 21 * L.s, 6 * L.s, L.leaf)}{leafAt('r', tx, ty, tipA, 21 * L.s, 6 * L.s, L.leaf)}
       </g>
     );
   };
@@ -204,10 +209,8 @@ function Display({ params, lumina }) {
     return (
       <g>
         <ellipse cx={x} cy={base + 2} rx="34" ry="6" fill="rgba(0,0,0,.4)" />
-        <path d={`M ${x - 26} ${base - 36} L ${x + 26} ${base - 36} L ${x + 20} ${base} L ${x - 20} ${base} Z`} fill="#c2410c" />
-        <path d={`M ${x - 26} ${base - 36} L ${x + 26} ${base - 36} L ${x + 20} ${base} L ${x - 20} ${base} Z`} fill="url(#shade)" />
-        <rect x={x - 31} y={base - 46} width="62" height="12" rx="3" fill="#ea580c" />
-        <rect x={x - 31} y={base - 46} width="62" height="12" rx="3" fill="url(#shade)" />
+        <path d={`M ${x - 26} ${base - 36} L ${x + 26} ${base - 36} L ${x + 20} ${base} L ${x - 20} ${base} Z`} fill={Art.fill.clay} stroke="#fdba8c" strokeWidth="1.5" strokeLinejoin="round" />
+        <rect x={x - 31} y={base - 46} width="62" height="12" rx="3" fill={Art.fill.clay} stroke="#fdba8c" strokeWidth="1.5" />
         <ellipse cx={x} cy={base - 46} rx="28" ry="5" fill={w ? '#3b2312' : '#9a7650'} />
         {dry ? <path d={`M ${x - 14} ${base - 47} l 6 2 l 4 -2 M ${x + 4} ${base - 45} l 5 -2 l 4 2`} stroke="#5b4228" strokeWidth="1.5" fill="none" /> : null}
       </g>
@@ -230,13 +233,11 @@ function Display({ params, lumina }) {
   const can = (x, y) => (
     <g>
       <ellipse cx={x} cy={y + 2} rx="20" ry="4" fill="rgba(0,0,0,.35)" />
-      <path d={`M ${x + 12} ${y - 14} L ${x + 30} ${y - 30}`} stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
-      <rect x={x + 26} y={y - 36} width="9" height="7" rx="2" fill="#cbd5e1" transform={`rotate(-40 ${x + 30} ${y - 32})`} />
-      <rect x={x - 16} y={y - 26} width="30" height="26" rx="4" fill="#64748b" />
-      <rect x={x - 16} y={y - 26} width="30" height="26" rx="4" fill="url(#shade)" />
-      <rect x={x - 16} y={y - 30} width="30" height="6" rx="3" fill="#94a3b8" />
-      <path d={`M ${x - 12} ${y - 28} Q ${x - 1} ${y - 46} ${x + 10} ${y - 28}`} stroke="#94a3b8" strokeWidth="3.5" fill="none" />
-      <path d={`M ${x - 9} ${y - 14} h 18`} stroke="#475569" strokeWidth="1.5" />
+      <path d={`M ${x + 10} ${y - 10} L ${x + 27} ${y - 30} L ${x + 31} ${y - 27} L ${x + 13} ${y - 3} Z`} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d={`M ${x + 23} ${y - 35} L ${x + 36} ${y - 26} L ${x + 31} ${y - 25} L ${x + 25} ${y - 29} Z`} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d={`M ${x - 13} ${y - 26} Q ${x - 1} ${y - 46} ${x + 11} ${y - 26}`} stroke="#e2e8f0" strokeWidth="3.4" fill="none" />
+      <path d={`M ${x - 15} ${y - 27} H ${x + 13} L ${x + 15} ${y} H ${x - 17} Z`} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d={`M ${x - 16} ${y - 19} H ${x + 14} M ${x - 17} ${y - 7} H ${x + 15}`} stroke="#475569" strokeOpacity="0.7" strokeWidth="1.4" /><ellipse cx={x - 1} cy={y - 27} rx="14" ry="3" fill="#334155" stroke="#f1f5f9" strokeWidth="1.2" />
     </g>
   );
   const canItem = j => {
@@ -263,7 +264,7 @@ function Display({ params, lumina }) {
       <g key={'mk' + j} id={'tag-' + m} onPointerDown={e => grab('mark', j, e)} onPointerCancel={() => setDrag(null)}
         style={{ cursor: markLocked ? 'default' : 'grab', touchAction: 'none' }}>
         <circle cx={q.x} cy={q.y} r="25" fill="#334155" stroke="#64748b" strokeWidth="2.5" />
-        <text x={q.x} y={q.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="28">{m === 'star' ? '⭐' : m === 'water' ? '💧' : '☀️'}</text>
+        <Drawn x={q.x} y={q.y} textAnchor="middle" dominantBaseline="middle" fontSize="33">{m === 'star' ? '⭐' : m === 'water' ? '💧' : '☀️'}</Drawn>
       </g>
     );
   };
@@ -280,9 +281,9 @@ function Display({ params, lumina }) {
     return (
       <g id="calendar" onClick={turnPage} style={{ cursor: 'pointer' }}>
         <rect x="300" y="44" width="84" height="104" rx="8" fill="transparent" />
-        <rect x="304" y="54" width="76" height="92" rx="6" fill="#f8fafc" />
-        <rect x="304" y="54" width="76" height="24" rx="6" fill="#e11d48" />
-        <rect x="304" y="70" width="76" height="8" fill="#e11d48" />
+        <rect x="304" y="54" width="76" height="92" rx="6" fill="#dfe6f3" stroke="#ffffff" strokeWidth="1.6" />
+        <rect x="304" y="54" width="76" height="24" rx="6" fill="#b91c3f" />
+        <rect x="304" y="70" width="76" height="8" fill="#b91c3f" />
         <circle cx="322" cy="54" r="4" fill="#475569" /><circle cx="362" cy="54" r="4" fill="#475569" />
         <text x="342" y="71" textAnchor="middle" fontSize="14" fontWeight="700" fill="#fff">{week === 0 ? 'DAY' : 'WEEK'}</text>
         <text x="342" y="122" textAnchor="middle" fontSize="40" fontWeight="800" fill="#1e293b">{week === 0 ? 1 : week}</text>
@@ -301,8 +302,8 @@ function Display({ params, lumina }) {
             <stop offset="1" stopColor="#000" stopOpacity="0.28" />
           </linearGradient>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#38bdf8" />
-            <stop offset="1" stopColor="#bae6fd" />
+            <stop offset="0" stopColor="#123a68" />
+            <stop offset="1" stopColor="#3f9ccb" />
           </linearGradient>
           <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#fde68a" stopOpacity="0.32" />
@@ -310,35 +311,36 @@ function Display({ params, lumina }) {
           </linearGradient>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
         {/* the wall */}
-        <rect x="0" y="0" width={W} height="282" fill="#2b3650" />
+        <rect x="0" y="0" width={W} height="282" fill="#22335a" />
         <rect x="0" y="0" width={W} height="282" fill="url(#shade)" opacity="0.5" />
         {/* the window */}
-        <rect x="20" y="16" width="276" height="212" rx="6" fill="#e7d3b0" />
-        <rect x="32" y="28" width="252" height="192" fill="url(#sky)" />
-        <circle cx="236" cy="70" r="26" fill="#fde047" />
-        <circle cx="236" cy="70" r="38" fill="#fde047" opacity="0.25" />
-        <path d="M 60 110 q 14 -16 30 -4 q 14 -12 26 4 z" fill="#f8fafc" opacity="0.9" />
-        <rect x="155" y="28" width="6" height="192" fill="#e7d3b0" />
-        <rect x="32" y="120" width="252" height="6" fill="#e7d3b0" />
+        <rect x="20" y="16" width="276" height="212" rx="6" fill="#2b4475" stroke="#8fb4e8" strokeWidth="1.8" />
+        <defs><clipPath id="pane"><rect x="32" y="28" width="252" height="192" /></clipPath></defs>
+        <g clipPath="url(#pane)">
+          <rect x="32" y="28" width="252" height="192" fill="url(#sky)" />
+          <path d="M 32 200 Q 96 168 160 194 T 284 184 V 222 H 32 Z" fill="#1f6b52" stroke="#5fd6a4" strokeWidth="1.8" />
+          <Art.Sun x={236} y={74} r={22} /><Art.Cloud x={88} y={84} s={0.5} drift={false} />
+        </g>
+        <rect x="32" y="28" width="252" height="192" fill="none" stroke="#8fb4e8" strokeWidth="1.6" />
+        <rect x="154" y="28" width="8" height="192" fill="#2b4475" stroke="#8fb4e8" strokeWidth="1.4" />
+        <rect x="32" y="119" width="252" height="8" fill="#2b4475" stroke="#8fb4e8" strokeWidth="1.4" />
         <path d="M 32 220 L 284 220 L 296 238 L 20 238 Z" fill="url(#beam)" />
         {/* the sill */}
-        <rect x="12" y={SILL} width="292" height="12" rx="3" fill="#f1e4c8" />
-        <rect x="16" y={SILL - 6} width="284" height="8" fill="#fbf3e2" />
+        <rect x="12" y={SILL - 5} width="292" height="17" rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" />
         {/* the cupboard */}
-        <rect x="392" y="12" width="276" height="252" rx="6" fill="#7c4a22" />
-        <rect x="392" y="12" width="276" height="252" rx="6" fill="url(#shade)" />
-        <rect x="404" y="24" width="228" height="226" fill="#04070e" />
+        <rect x="392" y="12" width="276" height="252" rx="6" fill={Art.fill.woodLight} stroke="#d9a66c" strokeWidth="1.8" />
+        <rect x="404" y="24" width="228" height="226" fill="#04070e" stroke="#d9a66c" strokeOpacity="0.6" strokeWidth="1.4" />
         <rect x="404" y="24" width="228" height="20" fill="#000" opacity="0.6" />
-        <rect x="404" y={SILL} width="228" height="12" fill="#3f2512" />
-        <rect x="404" y={SILL - 5} width="228" height="6" fill="#57351a" />
-        <path d="M 634 24 L 666 6 L 666 274 L 634 250 Z" fill="#8a5528" />
-        <path d="M 634 24 L 666 6 L 666 274 L 634 250 Z" fill="url(#shade)" />
-        <circle cx="654" cy="140" r="4" fill="#fbbf24" />
+        <rect x="404" y={SILL - 5} width="228" height="17" fill="#4a2c16" stroke="#a8743f" strokeWidth="1.4" />
+        <path d="M 634 24 L 666 6 L 666 274 L 634 250 Z" fill="#6e4526" /><path d="M 634 24 L 666 6 L 666 274 L 634 250 Z" fill="url(#shade)" stroke="#d9a66c" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M 640 40 L 660 30 V 250 L 640 236 Z" fill="none" stroke="#d9a66c" strokeOpacity="0.5" strokeWidth="1.4" />
+        <circle cx="646" cy="140" r="4.5" fill={Art.fill.gold} stroke="#fef3c7" strokeWidth="1" />
         {/* the bench */}
-        <rect x="0" y="282" width={W} height={H - 282} fill="#7a4b26" />
-        <rect x="0" y="282" width={W} height="10" fill="#9a6232" />
-        <path d="M 0 330 H 680 M 0 380 H 680" stroke="#6a3f1f" strokeWidth="2" />
+        <rect x="0" y="282" width={W} height={H - 282} fill={Art.fill.wood} />
+        <path d={`M 0 283 H ${W}`} stroke="#e0a26a" strokeWidth="2.4" />
+        <path d="M 0 330 H 680 M 0 380 H 680" stroke="#2f1507" strokeOpacity="0.7" strokeWidth="2" /><path d="M 40 306 H 210 M 420 314 H 640 M 90 356 H 330 M 500 350 H 600 M 30 412 H 180 M 330 404 H 560" stroke="#e0a26a" strokeOpacity="0.22" strokeWidth="1.6" strokeLinecap="round" />
         {SPOTS.map(sp => <rect key={'id' + sp} id={'spot-' + sp} x={SPOT_XY[sp].x - 40} y={SPOT_XY[sp].y - 112} width="80" height="112" fill="none" />)}
         {SPOTS.map(spotOutline)}
         {calendar()}

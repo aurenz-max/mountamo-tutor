@@ -20,7 +20,8 @@
     "summary": "The learner puts sheep only in fences that are closed (a pen with a gap lets them out at night), then sorts turned, recoloured and resized pens into yards by how many corners they have, so the shape is decided by its sides and corners and not by its colour, size or turn."
   },
   "polish": [
-    "Written by Claude Code from hopper entry sheep-pens (12-07). The moon is a test the child may run: sheep in a pen with a gap walk out; Check judges the pens the sheep are in whether or not night was tried."
+    "Written by Claude Code from hopper entry sheep-pens (12-07). The moon is a test the child may run: sheep in a pen with a gap walk out; Check judges the pens the sheep are in whether or not night was tried.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

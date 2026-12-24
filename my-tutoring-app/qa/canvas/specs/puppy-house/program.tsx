@@ -96,16 +96,12 @@ function Display({ params, lumina }) {
           <linearGradient id="ph-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#141d30" /><stop offset="1" stopColor="#3b4a63" /></linearGradient>
           <style>{'@keyframes phFall{from{stroke-dashoffset:0}to{stroke-dashoffset:-40}}.ph-drop{animation:phFall .35s linear infinite}@keyframes phShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.ph-wet{animation:phShake .25s linear infinite}'}</style>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 18} rx="14" fill="url(#ph-sky)" />
         {/* the clouds */}
-        {[70, 210, 360, 520].map((x, i) => <g key={i} style={{ pointerEvents: 'none' }} opacity="0.95">
-          <ellipse cx={x} cy={38 + (i % 2) * 6} rx="54" ry="18" fill="#475569" />
-          <ellipse cx={x - 26} cy={30 + (i % 2) * 6} rx="26" ry="18" fill="#475569" />
-          <ellipse cx={x + 18} cy={24 + (i % 2) * 6} rx="30" ry="20" fill="#526077" />
-        </g>)}
+        {[70, 210, 360, 520].map((x, i) => <g key={i} style={{ pointerEvents: 'none', filter: 'brightness(0.72)' }}><Art.Cloud x={x} y={34 + (i % 2) * 6} s={1} /></g>)}
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
-        <rect x={BX} y={bottom} width={COLS * CELL} height="14" fill="#4d7c0f" style={{ pointerEvents: 'none' }} />
+        <rect x={BX} y={bottom} width={COLS * CELL} height="14" rx="3" fill="#2f7d46" style={{ pointerEvents: 'none' }} />
         <ellipse cx={BX + 1.2 * CELL} cy={bottom + 6} rx="30" ry="5" fill="#93c5fd" opacity="0.7" style={{ pointerEvents: 'none' }} />
         <ellipse cx={BX + 12.4 * CELL} cy={bottom + 6} rx="34" ry="5" fill="#93c5fd" opacity="0.7" style={{ pointerEvents: 'none' }} />
         {/* the puppies on their cushions */}
@@ -130,11 +126,11 @@ function Display({ params, lumina }) {
         {/* the rain, only while the child tests it */}
         {rain > 0 && <g style={{ pointerEvents: 'none' }}>
           {drops.map((d, i) => <line key={i} className="ph-drop" x1={d.x} y1={BY - 18} x2={d.x} y2={d.y - 2} stroke="#bfdbfe" strokeWidth="2.5" strokeDasharray="10 30" strokeLinecap="round" style={{ animationDelay: `${(i % 5) * -0.07}s` }} />)}
-          {drops.filter((d) => d.pup).map((d, i) => <text key={i} x={d.x} y={d.y - 2} textAnchor="middle" fontSize="16">💧</text>)}
+          {drops.filter((d) => d.pup).map((d, i) => <Drawn key={i} x={d.x} y={d.y - 2} textAnchor="middle" fontSize="22">💧</Drawn>)}
         </g>}
         <g id="rain" onClick={go} style={{ cursor: 'pointer' }}>
           <rect x={W - 186} y={20} width={150} height={46} rx="12" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
-          <text x={W - 111} y={50} textAnchor="middle" fontSize="18" fill="#e2e8f0">Make it rain ☔</text>
+          <text x={W - 126} y={50} textAnchor="middle" fontSize="18" fill="#e2e8f0">Make it rain</text><Drawn x={W - 56} y={51} textAnchor="middle" fontSize="28">☔</Drawn>
         </g>
         {/* the bin */}
         <rect x={20} y={bottom + 26} width={W - 40} height={H - bottom - 36} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import ts from 'typescript';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/canvas/specs');
-const things = JSON.parse(readFileSync(resolve(root, 'src/components/lumina/things/things.json'), 'utf8'));
+const things = JSON.parse(readFileSync(resolve(root, 'src/components/lumina/things/things-night.json'), 'utf8'));
 const drawn = new Set(Object.values(things).flatMap((t) => (t.group ? [] : t.emoji)));
 const EMOJI = /(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)/gu;
 const emojiIn = (s) => [...new Set((s.match(EMOJI) ?? []).map((e) => e.replaceAll('\uFE0F', '')))];

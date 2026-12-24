@@ -21,16 +21,16 @@ const QUALITY = 0.86;
 /** Bump when the way copies are made changes, so all are made again. */
 const RECIPE = 1;
 /** Emoji that two drawings list: the one a child would call it by. */
-const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal' };
+const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal', '💡': 'light-bulb' };
 
 /** Drawings that show more than one of the thing. An activity may count what is on the screen, so these never stand for one. */
 const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato']);
 
 /** Emoji a drawing also stands for, beside the ones its own spec lists. */
-const ALSO = { 'school-bus': ['🚌'] };
+const ALSO = { 'school-bus': ['🚌'], zip: ['🤐'] };
 
-/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a light bulb is not a lamp, and a cloud need not rain. */
-const NOT = new Set(['💡', '🧹', '☁']);
+/** Emoji a drawing's spec lists for looking up a word, that show a different thing: a cloud need not rain. */
+const NOT = new Set(['🧹', '☁']);
 
 const plain = (e) => e.replaceAll('\uFE0F', '');
 const { pictures } = JSON.parse(readFileSync(resolve(library, 'index.json'), 'utf8'));
@@ -46,18 +46,21 @@ for (const p of pictures) for (const e of emojiOf(p)) {
   else if (!FIRST[e]) throw new Error(`${e} is listed by ${owner.get(e)} and ${id}: name the right one in FIRST`);
 }
 
+/** The people were never drawn in daylight, so both lists hold them as they are now. */
+const PEOPLE = new Set(pictures.filter((p) => p.source.kind === 'made').map((p) => p.id.replace(/-drawing$/, '')));
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true, executablePath: process.env.LUMINA_CHROME_PATH || undefined });
 const page = await browser.newPage(), things = {}, day = {};
 let made = 0;
 for (const p of pictures) {
-  const id = p.id.replace(/-drawing$/, ''), file = p.forms.drawing.file, from = `${file.replace('.svg', '')}.${RECIPE}`;
+  const id = p.id.replace(/-drawing$/, ''), file = p.forms.drawing.file, from = `${file.replace(/\.\w+$/, '')}.${RECIPE}`;
   const emoji = emojiOf(p).filter((e) => owner.get(e) === id);
   const had = old[id], row = ({ file, w, h, from }) => ({ file, w, h, from, words: p.words, emoji, ...(GROUP.has(id) ? { group: true } : {}) });
   if (had?.from === from && !again.has(id) && existsSync(resolve(out, had.file))) { things[id] = row(had); continue; }
-  const svg = readFileSync(resolve(library, file), 'utf8').replace('<svg ', '<svg data-thing="" ').replace(/(<svg[^>]*>)/, '$1<style>[data-part="shadow"]{display:none}</style>');
-  const small = await page.evaluate(async ([text, side, quality]) => {
+  // A drawing from the kit is an SVG. The people are WebP pictures, already cut out (qa/drawings/people).
+  const web = file.endsWith('.webp'), given = web ? readFileSync(resolve(library, file)).toString('base64') : readFileSync(resolve(library, file), 'utf8').replace('<svg ', '<svg data-thing="" ').replace(/(<svg[^>]*>)/, '$1<style>[data-part="shadow"]{display:none}</style>');
+  const small = await page.evaluate(async ([given, web, side, quality]) => {
     const img = new Image();
-    img.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+    img.src = web ? `data:image/webp;base64,${given}` : URL.createObjectURL(new Blob([given], { type: 'image/svg+xml' }));
     await img.decode();
     const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
     // Drawn large first, to find where the thing is, then once at its final size.
@@ -73,7 +76,7 @@ for (const p of pictures) {
     g.imageSmoothingQuality = 'high';
     g.drawImage(img, -x0 * s, -y0 * s, W * s, H * s);
     return { data: c.toDataURL('image/webp', quality).split(',')[1], w: cw, h: ch };
-  }, [svg, SIDE, QUALITY]);
+  }, [given, web, SIDE, QUALITY]);
   const bytes = Buffer.from(small.data, 'base64');
   const name = `${id}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.webp`;
   writeFileSync(resolve(out, name), bytes);
@@ -81,7 +84,7 @@ for (const p of pictures) {
   made++;
 }
 await browser.close();
-for (const [id, t] of Object.entries(things)) day[id] = dayOld[id] ? { ...t, file: dayOld[id].file, w: dayOld[id].w, h: dayOld[id].h, from: dayOld[id].from } : t;
+for (const [id, t] of Object.entries(things)) day[id] = dayOld[id] && !PEOPLE.has(id) ? { ...t, file: dayOld[id].file, w: dayOld[id].w, h: dayOld[id].h, from: dayOld[id].from } : t;
 const used = new Set([things, day].flatMap((l) => Object.values(l).map((t) => t.file)));
 for (const f of readdirSync(out)) if (f.endsWith('.webp') && !used.has(f)) rmSync(resolve(out, f));
 for (const [f, l] of [[listFile, things], [dayFile, day]]) writeFileSync(f, `{\n${Object.keys(l).sort().map((id) => `${JSON.stringify(id)}: ${JSON.stringify(l[id])}`).join(',\n')}\n}\n`);

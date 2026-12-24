@@ -16,10 +16,13 @@ export interface DrawnThing { id: string; src: string; /** Width and height for 
 const rows = list as Record<string, ThingRow>;
 const byEmoji = new Map(Object.entries(rows).flatMap(([id, t]) => t.emoji.map(e => [e, id] as const)));
 
-/** The drawing for an emoji, or null. */
+/**
+ * The drawing for an emoji, or null. `:dump-truck` names a drawing instead, for a thing no emoji shows. A named one may show
+ * several of the thing, since whoever wrote the name chose it.
+ */
 export function drawnThing(emoji: string): DrawnThing | null {
-  const id = byEmoji.get(emoji.trim().replace(/\uFE0F/g, '')), t = id ? rows[id] : undefined;
-  if (!id || !t || t.group) return null;
+  const named = emoji.startsWith(':'), id = named ? emoji.slice(1) : byEmoji.get(emoji.trim().replace(/\uFE0F/g, '')), t = id && Object.hasOwn(rows, id) ? rows[id] : undefined;
+  if (!id || !t || (t.group && !named)) return null;
   // Long things (a snake, a pencil) may be wider than an emoji and square ones a little smaller, so all look the same size.
   const k = Math.min(1.3 / Math.max(t.w, t.h), 1.1 / Math.sqrt(t.w * t.h));
   return { id, src: `/things/${t.file}`, w: Math.round(t.w * k * 1000) / 1000, h: Math.round(t.h * k * 1000) / 1000 };

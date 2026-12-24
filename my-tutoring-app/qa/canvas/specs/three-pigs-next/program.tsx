@@ -29,7 +29,7 @@ function Display({ params, lumina }) {
       <path d="M -56 -60 L 0 -104 L 56 -60 Z" fill={kind === 'bricks' ? '#475569' : c} stroke={kind === 'bricks' ? '#94a3b8' : d} strokeWidth="3" strokeLinejoin="round" /><path d="M -13 0 V -28 Q 0 -42 13 -28 V 0 Z" fill="#451a03" /></g>;
   };
   const heap = kind => { const [c, d] = FILL[kind]; return <g>{[[-34, -6, 8], [-12, -12, -22], [14, -8, 30], [34, -5, -10], [0, -22, 4], [-24, -20, 40], [24, -20, -35]].map(([x, y, r], i) => <rect key={i} x={x - 24} y={y - 4} width="48" height={kind === 'straw' ? 6 : 9} rx="3" fill={c} stroke={Art.line(c)} strokeWidth="2" transform={`rotate(${r} ${x} ${y})`} />)}</g>; };
-  const E = ({ x, y, s, flip, children }) => <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`}><text textAnchor="middle" dominantBaseline="central" fontSize={s}>{children}</text></g>;
+  const E = ({ x, y, s, flip, children }) => <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`}><Drawn textAnchor="middle" dominantBaseline="central" fontSize={s}>{children}</Drawn></g>;
   const wind = <g fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"><path d="M -42 -10 H 6 Q 18 -10 16 -20 Q 10 -28 4 -20" /><path d="M -46 4 H 22" /><path d="M -40 18 H 8 Q 18 20 14 28" /></g>;
   // Every picture fills 196 x 150 around 0,0; the ground is at y 44.
   const scene = k => {
