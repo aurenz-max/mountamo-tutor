@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
   const sticker = (x, y, color) => (
     <g>
       <circle cx={x} cy={y} r="22" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="2.5" />
-      <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30">⭐</text>
+      <Drawn x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="36">⭐</Drawn>
     </g>
   );
 
@@ -53,7 +53,7 @@ function Display({ params, lumina }) {
     const mine = (who === 'mia') === (find === 'bigger');
     return (
       <g>
-        <text x="36" y={y - 8} textAnchor="middle" dominantBaseline="middle" fontSize="32">{face}</text>
+        <Drawn x="36" y={y - 13} textAnchor="middle" dominantBaseline="middle" fontSize="40">{face}</Drawn>
         <text x="36" y={y + 26} textAnchor="middle" fontSize="16" fontWeight="700" fill="#e2e8f0">{name}</text>
         {!mine && hidden ? (
           <g>

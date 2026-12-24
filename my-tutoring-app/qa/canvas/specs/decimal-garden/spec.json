@@ -12,7 +12,8 @@
   "The goal counts planted squares, not their arrangement: any 60 squares is 0.6.",
   "The plots go away in problems 4-5: the trophy and the order use only the written decimals, aimed at the \"longer is bigger\" misconception.",
   "Squares are 32-33px (one plot 330 wide, two plots 324 each); every column tab has a 42px-tall hit area the full column wide.",
-  "Eval heal 11-15: plots moved up (no empty band above the tabs) and the \"1 whole garden\" line sits clear below the signs."
+  "Eval heal 11-15: plots moved up (no empty band above the tabs) and the \"1 whole garden\" line sits clear below the signs.",
+  "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
  ],
  "problems": [
   {
