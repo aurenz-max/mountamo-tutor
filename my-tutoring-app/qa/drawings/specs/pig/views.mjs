@@ -1,12 +1,12 @@
 /** The parts and the inside of the pig. */
-import { bones, fourLegs, outside } from '../../kit/bodies.mjs';
+import { OUTSIDE, bones, fourLegs, legsUpTo, outside } from '../../kit/bodies.mjs';
 
 export const views = {
   topics: ["pig", "piglet"],
   whole: { says: "A pig digs in the mud with its nose." },
   parts: {
     says: "The snout sniffs and digs. The tail is short.",
-    shows: outside({ feet: { name: 'Hooves', tells: 'They are hard, like shoes.' }, nose: { name: 'Snout', of: ['snout', 'hole'], tells: 'It sniffs and digs.' }, tail: { tells: 'It can curl.' } }),
+    shows: outside({ head: { of: [...OUTSIDE.head.of, (n, p) => n === 'trunk' && p[0] + 0.25 * (1 - p[1]) < -0.84] }, feet: { name: 'Hooves', tells: 'They are hard, like shoes.' }, nose: { name: 'Snout', of: ['snout', 'hole'], tells: 'It sniffs and digs.' }, tail: { tells: 'It can curl.' }, legs: { of: legsUpTo(0.63) } }),
   },
   inside: {
     says: "A pig has a bone in its snout, so it can dig hard.",

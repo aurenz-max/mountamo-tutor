@@ -100,6 +100,7 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - A living body (`creature`) gets its views from `kit/living-views.mjs`: `of` names tubes and sheets of its body, and `inside.build(body)`
   adds bones and soft parts from `kit/bodies.mjs` (spine, ribs, skull, legs, bird, fish and insect insides). `specs/bear` is the example.
   Keep an inside gentle, like a diagram: bones, a heart, a tummy, never blood or a wound.
+  Where a shoulder only just breaks the skin, the leg colour shows as a stray patch: cut it with `legsUpTo(height)`, as `specs/pig` does.
 - `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
 - Leave `at` and `put` out: `kit/names.mjs` looks at the drawn view and puts each dot inside its colour and each name where it
