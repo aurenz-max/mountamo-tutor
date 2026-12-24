@@ -28,12 +28,14 @@ import {
   LuminaCardContent,
   LuminaCardHeader,
   LuminaCardTitle,
+  LuminaDrawn,
   LuminaFeedbackCard,
   LuminaPanel,
   LuminaPrompt,
   LuminaSectionLabel,
   type AnswerChoiceState,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
@@ -96,6 +98,10 @@ const MODE_LABEL: Record<CspMode, string> = {
 // The build run: the learner's own checked plan, built block by block
 // ============================================================================
 
+/** A job's picture. Drawings only when every job on the page has one. */
+const JobIcon = ({ item, job }: { item: CspItem | null | undefined; job: Job }) =>
+  <LuminaDrawn set={drawnSet((item?.jobs ?? [job]).map(j => j.icon))} emoji={job.icon} grow={1.5} />;
+
 type BlockState = 'built' | 'stopped' | 'waiting';
 
 const BuildRun = ({ item, plan, step }: { item: CspItem; plan: CspWork; step: number }) => {
@@ -121,7 +127,7 @@ const BuildRun = ({ item, plan, step }: { item: CspItem; plan: CspWork; step: nu
                     s === 'built' ? 'border-emerald-400/50 bg-emerald-500/15 text-slate-100'
                       : s === 'stopped' ? 'translate-y-1 rotate-6 border-rose-400/70 bg-rose-500/20 text-rose-100'
                         : 'border-white/10 bg-slate-800/40 text-slate-500 opacity-60'}`}>
-                  <span aria-hidden="true">{job.icon}</span>{job.name}
+                  <span aria-hidden="true"><JobIcon item={item} job={job} /></span>{job.name}
                 </div>
               );
             })}
@@ -148,7 +154,7 @@ const Timeline = ({ item }: { item: CspItem }) => {
       <p className="text-xs uppercase tracking-wider text-slate-400">{`Timeline: ${total} weeks`}</p>
       {item.jobs.map(j => (
         <div key={j.id} className="flex items-center gap-2 text-xs">
-          <span className="w-44 truncate text-slate-300"><span aria-hidden="true">{j.icon}</span> {j.name}</span>
+          <span className="w-44 truncate text-slate-300"><span aria-hidden="true"><JobIcon item={item} job={j} /></span> {j.name}</span>
           <div className="relative h-4 flex-1 rounded bg-slate-800/40">
             <div className="absolute top-0 h-4 rounded bg-cyan-500/60"
               style={{ left: `${(start.get(j.id)! / total) * 100}%`, width: `${(j.weeks / total) * 100}%` }} />
@@ -381,7 +387,7 @@ const ConstructionSequencePlannerSurface = ({ data, className, runtimePlanItemId
   const Card = ({ job }: { job: Job }) => (
     <span className="flex min-w-0 flex-col text-left">
       <span className="flex items-center gap-2">
-        <span aria-hidden="true" className="text-lg">{job.icon}</span>
+        <span aria-hidden="true" className="text-lg"><JobIcon item={item} job={job} /></span>
         <span className="text-sm font-medium text-slate-100">{job.name}</span>
         {tags[job.id] && <span data-lever="same-needs" className="rounded bg-violet-500/30 px-1.5 text-[11px] font-bold text-violet-100">{tags[job.id]}</span>}
       </span>
@@ -485,7 +491,7 @@ const ConstructionSequencePlannerSurface = ({ data, className, runtimePlanItemId
                         {item.jobs.filter(j => work.week[j.id] === wk).map(j => (
                           <LuminaButton key={j.id} aria-label={`Take out ${j.name}`} disabled={closed} onClick={() => takeOut(j.id)}
                             className="h-auto px-2 py-1 text-xs">
-                            <span aria-hidden="true">{j.icon}</span> {j.name}{marks.jobs.includes(j.id) ? ' ⚠' : ''}
+                            <span aria-hidden="true"><JobIcon item={item} job={j} /></span> {j.name}{marks.jobs.includes(j.id) ? ' ⚠' : ''}
                             {tags[j.id] && <span data-lever="same-needs" className="ml-1 rounded bg-violet-500/30 px-1 font-bold text-violet-100">{tags[j.id]}</span>}
                           </LuminaButton>
                         ))}
