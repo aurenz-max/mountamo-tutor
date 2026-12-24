@@ -1,0 +1,22 @@
+{
+ "id": "skeleton",
+ "words": [
+  "skeleton",
+  "human skeleton",
+  "bones"
+ ],
+ "kind": "object",
+ "subject": "a whole human skeleton standing up",
+ "about": "All the bones that hold up your body.",
+ "shows": [
+  "body",
+  "bones",
+  "organs",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it is every bone inside you",
+  "stand_in": "🦴"
+ }
+}
