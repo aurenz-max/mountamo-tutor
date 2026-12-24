@@ -4,7 +4,7 @@ description: >-
   Draw a picture for Lumina's picture library as SVG, offline and with no image model: build the thing as a small 3D model
   from its real measurements, let the kit work out perspective, light, shadows and glass, look at it, fix it, and put it in
   the catalog that lessons search. Also draws the moving form (an excavator's arm lifts) as an SVG that animates by itself.
-  Use to add a drawing, fix or restyle one, make one move, or fill gaps from the words lessons asked for. Not for photos
+  Use to add a drawing, fix or restyle one, make one move, or fill gaps from the words lessons asked for. Also people and faces, which the image model draws. Not for photos
   (backend/scripts/make_pictures.py) or for a canvas a child works (/canvas-primitive).
 ---
 
@@ -171,7 +171,22 @@ one material smoothly with `gain` (`specs/cat`); a second colour with a hard edg
 - **Eyes need clear skin.** Place them with `outside` after the brow and face tubes, and look at the face up close.
 - A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
   over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
-- People have not been tried.
+
+## People
+
+The kit cannot draw a face: a child it built looked like a wooden doll (2026-12-24). So people, faces and gestures are pictures from the
+image model in the same look, cut out and kept as transparent WebP beside the SVGs (`source.kind` is `made`).
+
+| Piece | Path |
+|---|---|
+| What is asked for, four to a sheet | `my-tutoring-app/qa/drawings/people/cast.mjs` |
+| Words and emoji of each | `my-tutoring-app/qa/drawings/people/people.mjs` |
+| Draw a sheet (about 6 cents, under the daily cap) | `node qa/drawings/people/make.mjs <folder> <sheet>` |
+| Cut out and keep | `node qa/drawings/people/keep.mjs <folder> <ids> --keep`, then `node scripts/drawing-things.mjs` and `check_drawings.py <ids>` |
+
+- The sheets are in the project's files under `look-all/people`. `test-child` and `test-builder` set the style: start every new sheet from them.
+- One cast: the same person is always the same drawing. Every feeling is on one child's face, so only the feeling differs.
+- Say each adult's age, or they come out as teenagers. Say which arm goes with which leg.
 
 ## Living animals
 
