@@ -63,3 +63,4 @@ export function paint(name, u, up, side, p, body) {
   return patch(p[0], p[1] - (body.dy ?? 0), p[2]) ? 'black' : 'white';
 }
 export const creature = { view: { from: [-4.6, 2.2, 9.2], to: [-0.1, 0.8, 0], fov: 16.5, size: 1000 }, motion: { seconds: 1.4, frames: 24 }, still: 0.36, step: 0.042, build, mats, paint, base: 'white', cell: 0.01 };
+export { views } from './views.mjs';

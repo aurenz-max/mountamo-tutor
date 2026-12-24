@@ -881,6 +881,56 @@ function Spin({ id, thing, yaw, pitch, idle, low, high, zoom, turnTo, onTurn, ri
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Views (12-24): a thing in the views Lumina draws of it (things/views.json): whole, its parts each in one colour, or its
+// inside, all from one place so one fades into the next. A finger on a part finds it by the part's own shape, with a
+// little room round it for a small hand. Nothing is written on it: the tutor says the name (lumina.say({ part, of })).
+// ---------------------------------------------------------------------------------------------------------------
+const lxViews = {};
+const lxPartId = (id, name) => id + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+/** The outline of a shape without its holes, so a ladder is not lit round every rung. */
+function lxOuter(d) {
+  const rings = d.split('M').filter(Boolean).map((s) => { const p = s.replace('Z', '').split('L').map((q) => q.split(' ').map(Number)); return { s, a: p.reduce((n, q, i) => { const r = p[(i + 1) % p.length]; return n + q[0] * r[1] - r[0] * q[1]; }, 0) }; });
+  const main = rings.reduce((m, r) => (Math.abs(r.a) > Math.abs(m) ? r.a : m), 0);
+  return rings.filter((r) => r.a * main > 0).map((r) => 'M' + r.s).join('');
+}
+function Views({ id, thing, view, lit, onTap, onReady, label, style, children }) {
+  const name = id || 'part', key = 'view/' + thing, svg = React.useRef(null), [art, setArt] = React.useState(lxViews[thing] || null), way = view || 'whole';
+  React.useEffect(() => {
+    if (lxViews[thing]) { setArt(lxViews[thing]); return; }
+    const on = (e) => { if (e.detail.name === key) { lxViews[thing] = e.detail.art; setArt(e.detail.art); } };
+    window.addEventListener('lumina-drawn', on);
+    window.lumina.drawn(key);
+    return () => window.removeEventListener('lumina-drawn', on);
+  }, [thing]);
+  const parts = art && art.views[way] ? art.views[way].labels.filter((l) => l.area) : [];
+  React.useEffect(() => { if (art && onReady) onReady({ whole: [], parts: [], inside: [], ...Object.fromEntries(Object.keys(art.views).map((v) => [v, art.views[v].labels.map((l) => ({ name: l.name, color: l.color }))])) }); }, [art]);
+  const [bx, by, bw, bh] = art ? art.box : [0, 0, 1000, 730], on = parts.find((l) => l.name === lit), mask = name + '-lit-' + way, far = { x: bx - bw * 2, y: by - bh, width: bw * 5, height: bh * 3 }; // past the picture, which stands in the middle of a wide screen when it is tall
+  const tap = (e) => {
+    if (!onTap) return;
+    const p = svgPoint(svg.current, e), at = svg.current.createSVGPoint(); at.x = p.x; at.y = p.y;
+    const px = 1 / ((svg.current.getScreenCTM() || {}).a || 1); // one pixel of the screen, so a phone gives a finger as much room
+    const shapes = parts.map((l) => { const el = svg.current.querySelector('[data-shape="' + lxPartId(name, l.name) + '"]'), b = el.getBBox(); return { l, el, size: b.width * b.height }; }).sort((a, b) => a.size - b.size);
+    const near = (s, room) => { s.el.setAttribute('stroke-width', room * 2); return s.el.isPointInStroke(at); };
+    // A small part is easy to miss by a little, so it wins just beside its edge; then the part under the finger; then the nearest one.
+    const over = shapes.find((s) => s.el.isPointInFill(at)), small = shapes.find((s) => s.size < bw * bh * 0.012 && near(s, Math.max(bw * 0.012, 5 * px)));
+    const hit = small || over || shapes.find((s) => near(s, bw * 0.02)) || shapes.find((s) => near(s, Math.max(bw * 0.045, 22 * px)));
+    onTap(hit ? hit.l.name : null, p);
+  };
+  return <svg id={name + '-picture'} ref={svg} viewBox={[bx, by, bw, bh].join(' ')} role="img" aria-label={label || thing} onPointerUp={tap}
+    style={Object.assign({ width: '100%', height: 'auto', maxHeight: 620, display: 'block', touchAction: 'manipulation', userSelect: 'none', WebkitUserSelect: 'none', borderRadius: 14, background: 'radial-gradient(110% 100% at 50% 40%, #16233f 0%, #0b1224 70%)', cursor: onTap ? 'pointer' : 'default' }, style)}>
+    {art && ['whole', 'parts', 'inside'].filter((v) => art.views[v]).map((v) => <image key={v} href={art.views[v].src} x={bx} y={by} width={bw} height={bh} style={{ opacity: v === way ? 1 : 0, transition: 'opacity .7s ease', pointerEvents: 'none' }} />)}
+    {on && <g style={{ pointerEvents: 'none' }}>
+      <defs><mask id={mask} maskUnits="userSpaceOnUse" {...far}><rect {...far} fill="#fff" /><path d={on.area} fillRule="evenodd" fill="#000" stroke="#000" strokeWidth="5" /></mask></defs>
+      <rect {...far} fill="#050b18" opacity="0.66" mask={'url(#' + mask + ')'} />
+      <path d={on.area} fillRule="evenodd" fill="#fff" fillOpacity="0.12" stroke={on.color} strokeWidth="16" strokeOpacity="0.3" strokeLinejoin="round" /><path d={lxOuter(on.area)} fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+    </g>}
+    {parts.map((l) => <path key={way + l.name} data-shape={lxPartId(name, l.name)} d={l.area} fillRule="evenodd" fill="transparent" stroke="transparent" style={{ pointerEvents: 'none' }} />)}
+    {parts.map((l) => <circle key={way + l.name} id={lxPartId(name, l.name)} cx={bx + l.x / 100 * bw} cy={by + l.y / 100 * bh} r={bw * 0.03} fill="transparent" />)}
+    {typeof children === 'function' ? (art ? children({ x: bx, y: by, w: bw, h: bh, parts }) : null) : children}
+  </svg>;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Live3D (12-23): live 3D drawn with WebGL (scripts/live-canvas.mjs), such as a dog that watches the child's hand. The
 // program keeps the truth in React state and tells the handle; the handle only shows it. The drawing stays up between
 // the problems of a canvas: the next problem gets the same handle, after its reset(options).
@@ -1161,7 +1211,7 @@ function useBuild(opts) {
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Drawn', 'Spin', 'Live3D', 'Art'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Drawn', 'Spin', 'Views', 'Live3D', 'Art'];
 
 /** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
 export const SDK_SOURCE = SPIN_SOURCE + SDK_CORE + 'const ART_PIECES = ' + JSON.stringify(ART_PIECES) + ';\n' + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
@@ -1197,6 +1247,7 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
 - DrawnScene({ scene, w, h, box: { x, y, w }, layers: { name: { time, hide: [part], x, y, size, ms, use, at: [x, z], z } }, onReady, children }): a scene of real machines drawn in 3D, in place of the svg and Art.Scene. time is the moment of the layer's movement (0 to 1, and on past 1 for the next round), so the program runs the machine or lets the child's hand run it; hide names the parts not there yet; x and y (percent) and size move the whole layer over ms. When any layer has use, only those are drawn, in order, each showing the drawing it names, so one drawing can stand in several places; at puts it that many metres along the scene's own axes, dx and dy move it with a hand, and a layer with a higher z is painted over the others. Children are SVG in a w by h viewBox on top, or a function given place(x, z, y), which turns metres into a point there. Only the scenes in public/drawn-scenes exist.
 - Spin({ id, thing, yaw, pitch, low, high, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath'|{ yaw, pitch }, onTurn: ({ side, yaw, pitch, held }) => void, riders: { slot: thing }, marks: [slot], onTap: (slot | 'thing' | null) => void, onRest: ([slots in view]) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; low and high limit how far down and up the child can look (-28 and 78); idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur, frog, rabbit, penguin; no others exist. The excavator also has places where a small animal (frog, rabbit, penguin) stands as a rider, hidden or in view as it turns: slot is one of top (on the cab), near (the cab side), far and far-end (the other side), back, front (under the arm). A rider in view is #<id>-<slot> once it rests; marks puts a white disc under one, to show the child's own pick.
+- Views({ id, thing, view: 'whole'|'parts'|'inside', lit: name|null, onTap: (name|null, point) => void, onReady: ({ whole, parts, inside }: [{ name, color }]) => void, children }): one thing drawn whole, with one colour for each part, or with its inside showing; changing view fades from one to the next. The child taps a part (each has the id <id>-<name>, such as part-water-tank); pass the name back as lit to light it and dim the rest, and call lumina.say({ part: name, of: thing }) so the tutor says its name and one short sentence about it. No name is written on it. Its things are the ones in things/views.json; no others exist. Use it once in a canvas, as its picture.
 - Live3D({ thing, w, h, options, onReady: (handle) => void, onFail: (error) => void, children }): live 3D that moves and answers the child's hand. handle's methods are the thing's own. Children lie over the picture at the same size and let the finger through, so give an element the child acts on style pointerEvents: 'auto'. The next problem gets the same handle, so onReady must set everything. Without onFail a device that cannot draw it shows an error. Each thing is made for one canvas (public/live-canvas); do not use it in a new one.
 - useKeys((key, from) => ...): a real keyboard for a child learning the computer: key is 'space', 'enter', 'left', 'right', 'up', 'down', or a letter or digit in lower case; from is 'keyboard' or 'screen'. Returns { down (the key held now), press(key) }. Always draw the keys the task needs on the screen too, each calling press(key), so a tablet child can do it; the ask names the key by what it looks like ("the long key"). The gate plays { "do": "press", "key": "Space" }.
 - Drawn: an svg <text> for one emoji, with the same props (x, y, textAnchor, fontSize): <Drawn x={90} y={120} fontSize={48} textAnchor="middle">🍎</Drawn>. It shows Lumina's own drawing of the thing when every emoji on the canvas has one, and the emoji when not. Never put two emoji for the same animal on one canvas (its face and its body): they share a drawing. For a thing with no emoji of its own, name the drawing: <Drawn thing="dump-truck" x={90} y={120} fontSize={90} textAnchor="middle" /> (also excavator, bulldozer, wheel-loader, cement-mixer, crane-truck, trash-truck, freight-train, wagon, ball, block, cube, cylinder, cone, bowl, jug, jam, bun, lamp, pan, pillow, rug, mat, mop, top, trout). Vehicles face left. lift gives a drawing a pale rim: use it for things that are counted, and for dark or thin ones (a bear, a fly).`

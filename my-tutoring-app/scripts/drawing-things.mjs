@@ -23,7 +23,7 @@ const RECIPE = 1;
 /** Emoji that two drawings list: the one a child would call it by. */
 const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', '🐎': 'horse', '🍓': 'strawberry', '🪀': 'yo-yo', '🍳': 'fried-egg', '🥣': 'cereal',
   // One of the thing, where the older drawing shows several, and the thing itself, where the older one only looks like it.
-  '🪙': 'gold-coin', '🥜': 'one-peanut', '🍊': 'one-orange', '🧊': 'ice-cube', '🍬': 'one-candy', '🥒': 'one-cucumber', '🥔': 'one-potato', '✉': 'envelope', '💡': 'light-bulb', '🧹': 'broom', '☁': 'cloud', '🍂': 'fall-leaves' };
+  '🪙': 'gold-coin', '🥜': 'one-peanut', '🍊': 'one-orange', '🧊': 'ice-cube', '🍬': 'one-candy', '🥒': 'one-cucumber', '🥔': 'one-potato', '✉': 'envelope', '💡': 'light-bulb', '🧹': 'broom', '☁': 'cloud', '🍂': 'fall-leaves', '⚙': 'gear' };
 
 /** Drawings that show more than one of the thing. An activity may count what is on the screen, so these never stand for one. */
 const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato']);

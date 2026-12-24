@@ -60,3 +60,4 @@ export function paint(name, u, up, side, p, body) {
   return ['skin', scale * mix((1.12 - 0.5 * dark) * (name === 'head' ? 1.05 - 0.25 * ease(clamp((up - 0.6) / 0.4)) : 1), 1.62, pale)];
 }
 export const creature = { view: { from: [-5.6, 1.9, 7.4], to: [0.14, 0.8, 0], fov: 19.5, size: 1000 }, motion: { seconds: 1.5, frames: 22 }, still: 0.28, step: 0.055, fill: 0.24, build, mats, paint, base: 'skin', cell: 0.0098 };
+export { views } from './views.mjs';

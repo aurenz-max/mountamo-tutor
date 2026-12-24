@@ -1,0 +1,23 @@
+{
+ "id": "camel",
+ "words": [
+  "camel",
+  "dromedary"
+ ],
+ "emoji": [
+  "🐪"
+ ],
+ "kind": "animal",
+ "subject": "a tan camel with one hump",
+ "about": "It walks across the hot desert and stores fat in its hump.",
+ "shows": [
+  "desert",
+  "riding",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "it lives in the hot desert and has a hump",
+  "stand_in": "🐪"
+ }
+}

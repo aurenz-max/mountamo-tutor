@@ -1,0 +1,20 @@
+{
+ "id": "ramp",
+ "words": [
+  "ramp"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a wooden ramp with a barrel rolling up it to a high step",
+ "about": "A sloping board for moving heavy things up.",
+ "shows": [
+  "pushes and pulls",
+  "building",
+  "letter R"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "you roll heavy things up its slope",
+  "stand_in": ""
+ }
+}

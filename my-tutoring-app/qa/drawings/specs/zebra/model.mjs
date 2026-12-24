@@ -39,3 +39,4 @@ export function paint(name, u, up, side, p, body) {
   return ink(dark(stripes(name, u, p, y)) * (1 - belly));
 }
 export const creature = { view: { from: [-4.6, 2.35, 9.2], to: [-0.13, 1.03, 0], fov: 17.5, size: 1000 }, motion: { seconds: 1.15, frames: 20 }, still: 0.36, step: 0.06, build, mats, paint, base: 'coat', cell: 0.0104 };
+export { views } from './views.mjs';
