@@ -57,15 +57,13 @@ function Display({ params, lumina }) {
   const LINKS = [[0, 1], [0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [5, 6]];
   const drawThing = (ghost) => thing === 'moon' ? (
     <g>
-      <circle cx="0" cy="0" r="30" fill={ghost ? 'none' : '#e2e8f0'} stroke={ghost ? '#94a3b8' : '#f8fafc'} strokeWidth="2.5" strokeDasharray={ghost ? '6 5' : undefined} />
-      {!ghost && <circle cx="-9" cy="-6" r="6" fill="#cbd5e1" />}
-      {!ghost && <circle cx="10" cy="9" r="4" fill="#cbd5e1" />}
+      {ghost ? <circle r="30" fill="none" stroke="#a9c4f0" strokeWidth="2.5" strokeDasharray="6 5" /> : <g><circle r="54" fill={Art.fill.glow} opacity="0.5" /><g><circle r="30" fill="#d9dfe8" /><g fill="#a9b4c6"><ellipse cx="-10" cy="-10" rx="10" ry="8" /><ellipse cx="6" cy="-13" rx="7" ry="5" /><ellipse cx="-13" cy="5" rx="7" ry="9" /><ellipse cx="8" cy="4" rx="5" ry="4" /></g><g fill="#c3ccd9" stroke="#f8fafc" strokeWidth="1"><circle cx="12" cy="15" r="4" /><circle cx="-2" cy="20" r="3" /><circle cx="20" cy="-2" r="2.6" /></g><circle r="30" fill={Art.fill.sheen} stroke="#fffbea" strokeWidth="1.8" /></g></g>}
     </g>
   ) : (
     <g>
-      <rect x="-42" y="-54" width="84" height="108" rx="14" fill={ghost ? 'none' : '#1e293b'} fillOpacity={ghost ? 0 : 0.35} stroke={ghost ? '#64748b' : 'none'} strokeWidth="2" strokeDasharray={ghost ? '6 5' : undefined} />
-      {!ghost && LINKS.map(([i, j], k) => <line key={k} x1={ORION[i][0]} y1={ORION[i][1]} x2={ORION[j][0]} y2={ORION[j][1]} stroke="#94a3b8" strokeOpacity="0.6" strokeWidth="1.5" />)}
-      {!ghost && ORION.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="5" fill="#fef9c3" />)}
+      <rect x="-42" y="-54" width="84" height="108" rx="14" fill={ghost ? 'none' : '#22365e'} fillOpacity={ghost ? 0 : 0.3} stroke={ghost ? '#a9c4f0' : 'none'} strokeWidth="2" strokeDasharray={ghost ? '6 5' : undefined} />
+      {!ghost && LINKS.map(([i, j], k) => <line key={k} x1={ORION[i][0]} y1={ORION[i][1]} x2={ORION[j][0]} y2={ORION[j][1]} stroke="#a9c4f0" strokeOpacity="0.6" strokeWidth="1.5" />)}
+      {!ghost && ORION.map(([x, y], k) => <g key={k}><circle cx={x} cy={y} r="13" fill={Art.fill.glow} opacity="0.55" /><path d={`M ${x} ${y - 8} L ${x + 1.8} ${y - 1.8} L ${x + 8} ${y} L ${x + 1.8} ${y + 1.8} L ${x} ${y + 8} L ${x - 1.8} ${y + 1.8} L ${x - 8} ${y} L ${x - 1.8} ${y - 1.8} Z`} fill="#fffbe0" /><circle cx={x} cy={y} r="3.6" fill="#fffbe0" /></g>)}
     </g>
   );
 
@@ -77,8 +75,9 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Night Sky Path" caption={'Drag ' + name + ' along its path.'}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x="0" y="0" width={W} height={GY + 30} fill="#020617" />
+        <Art.Sky w={W} h={GY + 30} time="night" />
         {sunCue && (
           <g pointerEvents="none">
             <defs>
@@ -92,16 +91,21 @@ function Display({ params, lumina }) {
           </g>
         )}
         {[[60, 90], [210, 30], [300, 150], [640, 110], [500, 110], [230, 250], [420, 230], [120, 140], [580, 200]].map(([x, y], k) => (
-          <circle key={k} cx={x} cy={y} r="2.5" fill="#fef9c3" opacity="0.8" />
+          <circle key={k} cx={x} cy={y} r={1.5 + (k % 3) * 0.5} fill="#e8f1ff" opacity="0.8" />
         ))}
 
         <g transform={'translate(' + start.x + ' ' + start.y + ')'} pointerEvents="none">{drawThing(true)}</g>
 
-        <path d={'M 0 ' + GY + ' Q 170 ' + (GY - 30) + ' 340 ' + (GY - 6) + ' T 680 ' + (GY - 2) + ' L 680 ' + H + ' L 0 ' + H + ' Z'} fill="#14532d" />
+        <path d={'M -4 ' + GY + ' Q 170 ' + (GY - 30) + ' 340 ' + (GY - 6) + ' T 684 ' + (GY - 2) + ' L 684 ' + (H + 4) + ' L -4 ' + (H + 4) + ' Z'} fill="#12392f" stroke="#46a886" strokeWidth="2.5" />
+        <g pointerEvents="none">
+          <path d={'M -4 ' + (GY + 66) + ' Q 200 ' + (GY + 30) + ' 420 ' + (GY + 62) + ' T 684 ' + (GY + 50) + ' L 684 ' + (H + 4) + ' L -4 ' + (H + 4) + ' Z'} fill="#0e2d28" stroke="#2f7f68" strokeWidth="1.6" />
+          <path d={[40, 130, 210, 300, 380, 470, 250, 90].map((x, k) => 'M ' + x + ' ' + (GY + 100 + (k * 23) % 50) + ' l -5 -10 m 5 10 v -14 m 0 14 l 6 -9').join(' ')} stroke="#46a886" strokeOpacity="0.6" strokeWidth="2" fill="none" strokeLinecap="round" />
+          {[[262, 0.8], [292, 1.05], [322, 0.7]].map(([x, s], k) => <g key={k} transform={'translate(' + x + ' ' + (GY + 52) + ') scale(' + s + ')'}><rect x="-3" y="-8" width="6" height="12" fill="#5b3a1e" /><path d="M 0 -62 L 13 -38 H 7 L 19 -20 H 11 L 24 -4 H -24 L -11 -20 H -19 L -7 -38 H -13 Z" fill="#174a3a" stroke="#4fb592" strokeWidth="1.6" strokeLinejoin="round" /></g>)}
+        </g>
         <text x="22" y="36" fill="#e2e8f0" fontSize="20" fontWeight="700">East</text>
         <text x={W - 22} y="36" fill="#e2e8f0" fontSize="20" fontWeight="700" textAnchor="end">West</text>
 
-        <path d={'M ' + pathPt(2).x + ' ' + pathPt(2).y + ' A ' + R + ' ' + R + ' 0 1 1 ' + pathPt(205).x + ' ' + pathPt(205).y} fill="none" stroke="#64748b" strokeOpacity="0.7" strokeWidth="2.5" strokeDasharray="6 5" />
+        <path d={'M ' + pathPt(2).x + ' ' + pathPt(2).y + ' A ' + R + ' ' + R + ' 0 1 1 ' + pathPt(205).x + ' ' + pathPt(205).y} fill="none" stroke="#a9c4f0" strokeOpacity="0.65" strokeWidth="2.5" strokeDasharray="6 5" />
         <Handle id="sky-thing" x={here.x} y={here.y} r={36} onDrag={moveIt} onDrop={moveIt}>
           <g opacity={set ? 0.5 : 1}>{drawThing(false)}</g>
         </Handle>

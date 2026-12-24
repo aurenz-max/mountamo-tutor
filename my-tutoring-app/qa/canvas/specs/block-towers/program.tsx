@@ -48,8 +48,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Block Towers" caption={mode === 'sign' ? 'Tap − or + on the sign to set it.' : 'Drag the top of your tower up or down to add or take away blocks.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x="14" y={GROUND} width={W - 28} height="10" rx="4" fill="#475569" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect x="14" y={GROUND} width={W - 28} height="10" rx="4" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1" />
         {Array.from({ length: MAXB + 1 }, (_, n) => <circle key={'lv' + n} id={'level-' + n} cx={ladder} cy={yOf(n) - B / 2 + B / 2} r="2" fill="transparent" pointerEvents="none" />)}
 
         {mode !== 'buildUnit' && tower(refX, ref, '#fbbf24', '#92400e', names[0], 'ref', 0)}

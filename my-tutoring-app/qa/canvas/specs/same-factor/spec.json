@@ -17,7 +17,8 @@
     "Physics simplified: the drawn mix is a straight blend of the two colours by share, moved three times as far from the sample as the share is, so 4 red to 5 yellow reads plainly redder than the sample (real paint at 5/9 against 6/10 looks the same). Equal shares give the sample exact colour.",
     "No count of the poured colour is printed; the child counts the dollops. The scene gives the recipe, the fixed first count, the cups poured and whether it is stirred, never the colour match.",
     "Sample card and tin swap sides on problems 2 and 4 (params.flip) so the layout does not repeat. Problems 4-5 change the paints (blue and white, red and white).",
-    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18)."
+    "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

@@ -65,16 +65,34 @@ function Display({ params, lumina }) {
   const HOME = { paddle: { x: 80, y: 120 }, cube: { x: 80, y: 248 }, loose: { x: 80, y: 330 } };
   const at = (id, rest) => (held && held.id === id ? held : rest);
 
-  const cubeShape = (x, y, side) => <rect x={x - side / 2} y={y - side} width={side} height={side} rx="3" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />;
+  // The bench in Lumina's look: lit glass, water with a surface, real flames, brushed steel, a wooden board.
+  const still = { pointerEvents: 'none' };
+  const water3 = (x, y, w, h) => h > 0 && <g style={still}>
+    <rect x={x} y={y} width={w} height={h} fill={Art.fill.water} opacity="0.5" />
+    <rect x={x + w * 0.07} y={y + 2} width={w * 0.09} height={Math.max(0, h - 4)} rx="3" fill="#fff" opacity="0.13" />
+    <ellipse cx={x + w / 2} cy={y} rx={w / 2} ry={Math.min(4, h / 2)} fill="#bae6fd" opacity="0.5" />
+  </g>;
+  const glass3 = d => <g style={still} strokeLinejoin="round" strokeLinecap="round"><path d={d} fill="#bae6fd" fillOpacity="0.06" stroke="#bae6fd" strokeOpacity="0.16" strokeWidth="9" /><path d={d} fill="none" stroke="#dbeafe" strokeWidth="2.6" /></g>;
+  const flame3 = (x, y, s, key) => <g key={key} transform={`translate(${x} ${y}) scale(${s || 1})`} style={still}>
+    <circle cy="-9" r="19" fill={Art.fill.glow} />
+    <path d="M -9 0 Q -13 -10 -4 -17 Q -4 -12 0 -11 Q 3 -17 0 -24 Q 13 -14 9 0 Z" fill="#f97316" stroke="#fdba74" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M -5 0 Q -7 -7 0 -14 Q 7 -7 5 0 Z" fill="#fde047" /><path d="M -5 0 Q 0 -6 5 0 Z" fill="#60a5fa" />
+  </g>;
+  const steel = (x, y, w, h, rx) => <g style={still}><rect x={x} y={y} width={w} height={h} rx={rx} fill="#475569" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.metal} opacity="0.45" stroke="#e2e8f0" strokeWidth="1.6" /></g>;
+  const board = (x, y, w, h) => <g style={still}><rect x={x} y={y} width={w} height={h} rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 14} ${y + h * 0.55} H ${x + w * 0.4} M ${x + w * 0.52} ${y + h * 0.45} H ${x + w - 18}`} stroke="#e0a26a" strokeOpacity="0.35" strokeWidth="1.2" /></g>;
+  const cubeShape = (x, y, side) => {
+    const d = side * 0.26, l = x - side / 2, r = x + side / 2, t = y - side;
+    return <g strokeLinejoin="round" stroke="#ffffff" strokeWidth="1"><path d={`M ${l} ${t} l ${d} ${-d} H ${r + d} L ${r} ${t} Z`} fill="#ffffff" /><path d={`M ${r} ${t} l ${d} ${-d} V ${y - d} L ${r} ${y} Z`} fill="#a9b8cf" /><rect x={l} y={t} width={side} height={side} rx={side * 0.06} fill="#e8eef8" /><g fill="#b6c4da" stroke="none">{[[0.25, 0.3], [0.6, 0.2], [0.75, 0.6], [0.4, 0.7]].map(([a, b], k) => <circle key={k} cx={l + side * a} cy={t + side * b} r={side * 0.045} />)}</g></g>;
+  };
   const looseShape = (x, y, r, wide, sway) => Array.from({ length: 12 }).map((_, k) => {
     const a = Math.sin(k * 12.9) * 43758.5, f = a - Math.floor(a);
-    return <circle key={k} cx={x + (f - 0.5) * wide + sway * Math.sin(spin + k)} cy={y - 3 - (k % 3) * 5 - sway * 0.6 * (1 + Math.cos(spin * 1.3 + k))} r={r} fill="#f8fafc" />;
+    return <circle key={k} cx={x + (f - 0.5) * wide + sway * Math.sin(spin + k)} cy={y - 3 - (k % 3) * 5 - sway * 0.6 * (1 + Math.cos(spin * 1.3 + k))} r={r} fill={k % 3 ? '#f8fafc' : '#cbd8ec'} />;
   });
   const paddleShape = (x, turning) => (
     <g>
-      <rect x={x - 4} y={WT - 62} width="8" height={FLOOR - WT + 30} rx="4" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
-      <rect x={x - 26} y={WT - 74} width="52" height="16" rx="6" fill="#818cf8" stroke="#e2e8f0" strokeWidth="1.5" />
-      <ellipse cx={x} cy={FLOOR - 40} rx={turning ? 6 + 20 * Math.abs(Math.cos(spin)) : 26} ry="9" fill="#94a3b8" stroke="#e2e8f0" strokeWidth="1.5" />
+      <rect x={x - 4} y={WT - 62} width="8" height={FLOOR - WT + 30} rx="4" fill="#cbd5e1" /><rect x={x - 4} y={WT - 62} width="8" height={FLOOR - WT + 30} rx="4" fill={Art.fill.cylinder} stroke="#f1f5f9" strokeWidth="1.2" />
+      <rect x={x - 26} y={WT - 74} width="52" height="16" rx="8" fill="#6366f1" /><rect x={x - 26} y={WT - 74} width="52" height="16" rx="8" fill={Art.fill.shade} stroke="#c7d2fe" strokeWidth="1.6" />
+      <ellipse cx={x} cy={FLOOR - 40} rx={turning ? 6 + 20 * Math.abs(Math.cos(spin)) : 26} ry="9" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.5" />
     </g>
   );
 
@@ -88,18 +106,18 @@ function Display({ params, lumina }) {
     return (
       <g key={name}>
         <text x={x - HALF} y="34" fontSize="22" fontWeight="700" fill="#e2e8f0">{name}</text>
-        <rect x={x - 80} y="76" width="68" height="6" rx="3" fill="#475569" />
+        {steel(x - 80, 76, 68, 6, 3)}
         <g opacity={dropped ? 0.4 : 1}>{g.form === 'cube' ? cubeShape(x - 46, 76, 26) : looseShape(x - 46, 76, 3.6, 44, 0)}</g>
-        <rect x={x - HALF} y={WT} width={HALF * 2} height={FLOOR - WT} fill="#38bdf8" fillOpacity="0.4" />
+        {water3(x - HALF, WT, HALF * 2, FLOOR - WT)}
         {dropped && rem > 0 && (g.form === 'cube' ? cubeShape(x - 46 + sway * Math.sin(spin), FLOOR - 2, 26 * size) : looseShape(x, FLOOR, 3.6 * size, 90, sway))}
         {g.stir && name === 'A' && paddleShape(x, true)}
-        <path d={`M ${x - HALF - 3} 96 L ${x - HALF - 3} ${FLOOR - 8} Q ${x - HALF - 3} ${FLOOR + 3} ${x - HALF + 8} ${FLOOR + 3} L ${x + HALF - 8} ${FLOOR + 3} Q ${x + HALF + 3} ${FLOOR + 3} ${x + HALF + 3} ${FLOOR - 8} L ${x + HALF + 3} 96`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
-        <rect x={x - 66} y="316" width="132" height="14" rx="6" fill="#334155" stroke="#64748b" strokeWidth="2" />
+        {glass3(`M ${x - HALF - 3} 96 L ${x - HALF - 3} ${FLOOR - 8} Q ${x - HALF - 3} ${FLOOR + 3} ${x - HALF + 8} ${FLOOR + 3} L ${x + HALF - 8} ${FLOOR + 3} Q ${x + HALF + 3} ${FLOOR + 3} ${x + HALF + 3} ${FLOOR - 8} L ${x + HALF + 3} 96`)}
+        {steel(x - 66, 316, 132, 14, 6)}
         {Array.from({ length: flames }).map((_, i) => {
           const fx = x + (i - (flames - 1) / 2) * 30;
-          return <path key={i} d={`M ${fx - 8} 316 Q ${fx - 11} 306 ${fx} 299 Q ${fx + 11} 306 ${fx + 8} 316 Z`} fill="#fb923c" stroke="#fde68a" strokeWidth="1.5" />;
+          return flame3(fx, 316, 0.78, i);
         })}
-        <text x={x} y="352" textAnchor="middle" fontSize="16" fill="#e2e8f0">{g.heat} water</text>
+        <text x={x} y="356" textAnchor="middle" fontSize="16" fill="#e2e8f0">{g.heat} water</text>
         {dropped && clocks && <text x={x + HALF} y="34" textAnchor="end" fontSize="20" fill="#fbbf24" fontFamily="monospace">{Math.round(Math.min(run, time))} s</text>}
       </g>
     );
@@ -111,7 +129,9 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Dissolve Race" caption="Drag the stirrer or a sugar onto glass B and slide the heat knob. Drop puts the same amount of sugar in both glasses.">
       <svg viewBox="0 0 680 420" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <rect width="680" height="420" fill="#0f172a" />
+        {board(166, 330, 498, 9)}
         <rect x="16" y="20" width="130" height="384" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <rect id="glass-b" x={GX.B - HALF} y="96" width={HALF * 2} height={FLOOR - 96} fill="transparent" pointerEvents="none" />
         {glass('A', A, timeA)}
@@ -135,7 +155,7 @@ function Display({ params, lumina }) {
             <Handle key={f} id={f === 'cube' ? 'sugar-cube' : 'sugar-loose'} x={p.x} y={p.y} r={24} onDrag={q => setHeld({ id: f, x: q.x, y: q.y })}
               onDrop={q => { setHeld(null); if (inB(q) && B.form !== f) change({ form: f }); }}>
               <g>
-                <ellipse cx="0" cy="12" rx="34" ry="10" fill="#334155" stroke="#64748b" strokeWidth="2" />
+                <ellipse cx="0" cy="12" rx="34" ry="10" fill="#475569" /><ellipse cx="0" cy="12" rx="34" ry="10" fill={Art.fill.metal} opacity="0.5" stroke="#e2e8f0" strokeWidth="1.6" />
                 {f === 'cube' ? cubeShape(0, 10, 26) : looseShape(0, 10, 3.6, 44, 0)}
                 <text y="40" textAnchor="middle" fontSize="14" fill="#cbd5e1">{f === 'cube' ? 'cube' : 'loose'}</text>
               </g>
@@ -149,9 +169,9 @@ function Display({ params, lumina }) {
             {B.stir && !(held && held.id === 'paddle')
               ? <g transform={`translate(${-GX.B} -150)`}>{paddleShape(GX.B, true)}</g>
               : <g>
-                  <rect x="-4" y="-50" width="8" height="100" rx="4" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
-                  <rect x="-26" y="-62" width="52" height="16" rx="6" fill="#818cf8" stroke="#e2e8f0" strokeWidth="1.5" />
-                  <ellipse cx="0" cy="44" rx="26" ry="9" fill="#94a3b8" stroke="#e2e8f0" strokeWidth="1.5" />
+                  <rect x="-4" y="-50" width="8" height="100" rx="4" fill="#cbd5e1" /><rect x="-4" y="-50" width="8" height="100" rx="4" fill={Art.fill.cylinder} stroke="#f1f5f9" strokeWidth="1.2" />
+                  <rect x="-26" y="-62" width="52" height="16" rx="8" fill="#6366f1" /><rect x="-26" y="-62" width="52" height="16" rx="8" fill={Art.fill.shade} stroke="#c7d2fe" strokeWidth="1.6" />
+                  <ellipse cx="0" cy="44" rx="26" ry="9" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.5" />
                   <text y="76" textAnchor="middle" fontSize="14" fill="#cbd5e1">stirrer</text>
                 </g>}
           </Handle>

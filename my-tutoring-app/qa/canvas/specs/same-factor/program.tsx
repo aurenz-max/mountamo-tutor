@@ -84,11 +84,11 @@ function Display({ params, lumina }) {
   };
   const dollop = k => {
     const pt = cellAt(k), mine = k >= A, idx = k - A;
-    if (!mine) return <circle key={'d' + k} cx={pt.x} cy={pt.y} r="17" fill={c1.hex} stroke="#0f172a" strokeWidth="2" />;
+    if (!mine) return <circle key={'d' + k} cx={pt.x} cy={pt.y} r="17" fill={c1.hex} stroke="#f8fafc" strokeOpacity="0.55" strokeWidth="1.5" />;
     return (
       <g key={'d' + k} id={'poured-' + idx} onPointerDown={takeOut} style={{ cursor: 'pointer' }}>
         <rect x={pt.x - CELL / 2} y={pt.y - CELL / 2} width={CELL} height={CELL} fill="transparent" />
-        <circle cx={pt.x} cy={pt.y} r="17" fill={c2.hex} stroke="#0f172a" strokeWidth="2" />
+        <circle cx={pt.x} cy={pt.y} r="17" fill={c2.hex} stroke="#f8fafc" strokeOpacity="0.55" strokeWidth="1.5" />
       </g>
     );
   };
@@ -100,7 +100,7 @@ function Display({ params, lumina }) {
     <Panel title="Paint Shop" caption="Drag the cup from the tin to the bucket to pour one cup. Tap a poured cup to take it out. Tap Stir to mix.">
       <svg ref={svgRef} viewBox="0 0 680 384" onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="384" fill="#0f172a" />
+        <rect width="680" height="384" fill="#0f172a" /><Art.Defs />
 
         <g>
           <rect x={cardX - 76} y={BKT.y} width="152" height={BKT.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
@@ -113,21 +113,21 @@ function Display({ params, lumina }) {
         </g>
 
         <text x={BKT.x + BKT.w / 2} y={BKT.y - 14} textAnchor="middle" fontSize="16" fill="#cbd5e1">{'In the bucket: ' + A + ' cups ' + c1.name}</text>
-        <rect id="bucket" x={BKT.x} y={BKT.y} width={BKT.w} height={BKT.h} rx="16" fill="#1e293b" stroke="#64748b" strokeWidth="3" />
+        <rect id="bucket" x={BKT.x} y={BKT.y} width={BKT.w} height={BKT.h} rx="16" fill="#1e293b" stroke="#cbd5e1" strokeWidth="3" />
         {stirred
           ? <rect x={BKT.x + 4} y={BKT.y + BKT.h - level + 2} width={BKT.w - 8} height={Math.max(0, level - 6)} rx="12" fill={mixHex} />
           : Array.from({ length: total }, (_, k) => dollop(k))}
 
         <g>
-          <rect x={TIN.x} y={TIN.y} width={TIN.w} height={TIN.h} rx="10" fill="#334155" stroke="#94a3b8" strokeWidth="2.5" />
+          <rect x={TIN.x} y={TIN.y} width={TIN.w} height={TIN.h} rx="10" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="2" />
           <ellipse cx={tinX} cy={TIN.y + 4} rx={TIN.w / 2 - 6} ry="10" fill={c2.hex} stroke="#94a3b8" strokeWidth="2" />
-          <text x={tinX} y={TIN.y + 66} textAnchor="middle" fontSize="18" fill="#e2e8f0">{c2.name}</text>
+          <text x={tinX} y={TIN.y + 66} textAnchor="middle" fontSize="18" fontWeight="700" fill="#0f172a">{c2.name}</text>
         </g>
         {!stirred && (
           <g id="scoop" transform={`translate(${o.dx}, ${o.dy})`} onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none' }}>
             <rect x={SCOOP.x - 6} y={SCOOP.y - 6} width={SCOOP.w + 12} height={SCOOP.h + 12} fill="transparent" />
             <path d={`M ${SCOOP.x + 10} ${SCOOP.y + 22} L ${SCOOP.x + 50} ${SCOOP.y + 22} L ${SCOOP.x + 46} ${SCOOP.y + 58} L ${SCOOP.x + 14} ${SCOOP.y + 58} Z`} fill={c2.hex} />
-            <path d={`M ${SCOOP.x + 6} ${SCOOP.y + 10} L ${SCOOP.x + 54} ${SCOOP.y + 10} L ${SCOOP.x + 48} ${SCOOP.y + 60} L ${SCOOP.x + 12} ${SCOOP.y + 60} Z`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
+            <path d={`M ${SCOOP.x + 6} ${SCOOP.y + 10} L ${SCOOP.x + 54} ${SCOOP.y + 10} L ${SCOOP.x + 48} ${SCOOP.y + 60} L ${SCOOP.x + 12} ${SCOOP.y + 60} Z`} fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="2" strokeLinejoin="round" />
             <path d={`M ${SCOOP.x + 54} ${SCOOP.y + 18} q 16 6 0 30`} fill="none" stroke="#cbd5e1" strokeWidth="4" strokeLinecap="round" />
           </g>
         )}
@@ -135,7 +135,7 @@ function Display({ params, lumina }) {
         {added > 0 && !stirred && (
           <g id="stir" onPointerDown={() => setStirred(true)} style={{ cursor: 'pointer' }}>
             <rect x={STIR.x} y={STIR.y} width={STIR.w} height={STIR.h} rx="14" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x={STIR.x + STIR.w / 2} y={STIR.y + 33} textAnchor="middle" fontSize="20" fill="#e2e8f0">🥄 Stir</text>
+            <text x={STIR.x + STIR.w / 2} y={STIR.y + 33} textAnchor="middle" fontSize="20" fill="#e2e8f0">Stir</text>
           </g>
         )}
         {stirred && <text x={STIR.x + STIR.w / 2} y={STIR.y + 33} textAnchor="middle" fontSize="18" fill="#cbd5e1">Stirred</text>}

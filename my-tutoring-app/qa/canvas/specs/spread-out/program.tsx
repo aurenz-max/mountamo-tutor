@@ -125,8 +125,8 @@ function Display({ params, lumina }) {
     return (
       <g key={'s' + i} id={'shell-' + i} transform={`translate(${p.x}, ${p.y})`}
         onPointerDown={e => grab(i, e)} style={{ cursor: held ? 'grabbing' : 'grab', touchAction: 'none' }}>
-        <circle r={R} fill={held ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-        <text y="2" textAnchor="middle" dominantBaseline="middle" fontSize="30">🐚</text>
+        <circle r={R} fill={held ? '#c19a5c' : '#a37f49'} stroke="#fde68a" strokeOpacity="0.6" strokeWidth="1.5" />
+        <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize="40">🐚</Drawn>
       </g>
     );
   };
@@ -136,11 +136,11 @@ function Display({ params, lumina }) {
     <Panel title="Spread Out" caption="Drag a shell to move it.">
       <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={move} onPointerUp={drop}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height={H} fill="#0f172a" />
+        <rect width="680" height={H} fill="#0f172a" /><Art.Defs />
 
-        <rect x="16" y="36" width="648" height="72" rx="16" fill="#14532d" stroke="#166534" strokeWidth="2" />
+        <rect x="16" y="36" width="648" height="72" rx="16" fill="#123c2b" stroke="#34d399" strokeOpacity="0.5" strokeWidth="2" />
         {!cover && topXs.map((x, i) => (
-          <text key={'l' + i} x={x} y={TOPY + 2} textAnchor="middle" dominantBaseline="middle" fontSize="34">🐞</text>
+          <Drawn key={'l' + i} x={x} y={TOPY + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40" lift>🐞</Drawn>
         ))}
         {cover && (
           <g pointerEvents="none">
@@ -158,11 +158,11 @@ function Display({ params, lumina }) {
           </g>
         )}
 
-        <rect x="16" y="142" width="648" height="72" rx="16" fill="#78552b" stroke="#a16207" strokeWidth="2" />
+        <rect x="16" y="142" width="648" height="72" rx="16" fill="#8a6a3c" stroke="#fde68a" strokeWidth="1.5" />
         {start === 'basket' && (
           <g pointerEvents="none">
-            <rect x="160" y="246" width="356" height="116" rx="22" fill="#5b3a1a" stroke="#a16207" strokeWidth="2.5" />
-            <path d="M 172 262 L 504 262 M 172 304 L 504 304 M 172 346 L 504 346" stroke="#7c4a1e" strokeWidth="2" />
+            <rect x="160" y="246" width="356" height="116" rx="22" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2" />
+            <path d="M 172 262 L 504 262 M 172 304 L 504 304 M 172 346 L 504 346" stroke="#451a03" strokeOpacity="0.6" strokeWidth="2" />
           </g>
         )}
         {order.map(i => shell(i))}

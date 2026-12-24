@@ -14,7 +14,8 @@
     "A cloth lies fixed over part of the child's tray, the same whatever is built, so only some cookies show after the turn. Counting what shows is the record's misrule. Each tray's frame is drawn over the cloth, so its rows and columns can always be seen.",
     "No number is printed: the steppers say only rows and columns.",
     "The program computes the misrules: the cookies that show on the turned tray, the cookies that show on the first tray (when it has a cloth), and rows plus columns. Each is filtered against the answer and the others.",
-    "The record's transfer item said \"7 x 3 is 21\"; printing 21 would print the key, so the first tray is under a cloth except its top row and left column, and the child gets 21 from 7 rows of 3."
+    "The record's transfer item said \"7 x 3 is 21\"; printing 21 would print the key, so the first tray is under a cloth except its top row and left column, and the child gets 21 from 7 rows of 3.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

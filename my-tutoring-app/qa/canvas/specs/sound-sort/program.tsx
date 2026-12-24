@@ -8,7 +8,7 @@ function Display({ params, lumina }) {
   const splitVol = params.splitVol || 0.3;
 
   const PITCH = { high: { word: 'High', icon: '🐦' }, low: { word: 'Low', icon: '🐻' } };
-  const VOL = { loud: { word: 'Loud', icon: '🔊' }, soft: { word: 'Soft', icon: '🔈' } };
+  const VOL = { loud: { word: 'Loud', icon: 'loud' }, soft: { word: 'Soft', icon: 'soft' } };
   const box = (key, x, y, w, h, parts) => ({ key, x, y, w, h, parts });
   const bins = axes === 'both'
     ? [
@@ -96,17 +96,24 @@ function Display({ params, lumina }) {
         viewBox="0 0 680 370"
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}
       >
+        <Art.Defs />
         <rect width="680" height="370" fill="#0f172a" />
         {bins.map(b => (
           <g key={b.key}>
-            <rect id={`bin-${b.key}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x={b.x + b.w / 2} y={b.y + 28} textAnchor="middle" fill="#f1f5f9" fontSize="20" fontWeight="700" style={{ pointerEvents: 'none' }}>
-              {b.parts.map(p => `${p.icon} ${p.word}`).join('   ')}
-            </text>
+            <rect id={`bin-${b.key}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" /><rect x={b.x + 5} y={b.y + 5} width={b.w - 10} height={b.h - 10} rx="8" fill={Art.fill.shade} opacity="0.45" style={{ pointerEvents: 'none' }} />
+            {b.parts.map((p, i) => {
+              const step = 128, x = b.x + b.w / 2 + (i - (b.parts.length - 1) / 2) * step, wide = p.word.length * 11.5, pic = 42, left = x - (pic + 8 + wide) / 2;
+              return <g key={p.word} style={{ pointerEvents: 'none' }}>
+                {p.icon === 'loud' || p.icon === 'soft'
+                  ? <g transform={`translate(${left + pic / 2 - 2} ${b.y + 25})`}><path d="M -11 -5 H -5 L 3 -12 V 12 L -5 5 H -11 Z" fill="#dbeafe" /><path d={p.icon === 'loud' ? 'M 7 -6 Q 12 0 7 6 M 12 -11 Q 20 0 12 11' : 'M 7 -4 Q 10 0 7 4'} fill="none" stroke="#dbeafe" strokeWidth="2.4" strokeLinecap="round" /></g>
+                  : <Drawn x={left + pic / 2} y={b.y + 25} textAnchor="middle" dominantBaseline="middle" fontSize={b.parts.length > 1 ? 28 : 38}>{p.icon}</Drawn>}
+                <text x={left + pic + 8} y={b.y + 32} fill="#f1f5f9" fontSize="20" fontWeight="700">{p.word}</text>
+              </g>;
+            })}
           </g>
         ))}
 
-        <rect x="20" y="272" width="640" height="88" rx="12" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
+        <rect x="20" y="272" width="640" height="88" rx="12" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="2" />
 
         {sounds.map((s, i) => {
           const at = drag && drag.id === s.id ? drag : rest(s);
@@ -125,7 +132,7 @@ function Display({ params, lumina }) {
               onDrop={pt => drop(s, pt)}
             >
               {ringing === s.id && <circle r="33" fill="none" stroke="#f8fafc" strokeWidth="3" opacity="0.7" />}
-              <circle r="26" fill="#6366f1" stroke="#e0e7ff" strokeWidth="3" />
+              <ellipse cx="0" cy="25" rx="24" ry="6" fill="#000" opacity="0.35" /><circle r="26" fill="#4f46e5" /><circle r="26" fill={Art.fill.sheen} stroke="#c7d2fe" strokeWidth="2.5" />
               <path d="M -11 -5 L -5 -5 L 3 -12 L 3 12 L -5 5 L -11 5 Z" fill="#ffffff" />
               <path d="M 8 -6 Q 13 0 8 6" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
               <text y="42" textAnchor="middle" fill="#cbd5e1" fontSize="14" fontWeight="700">{i + 1}</text>

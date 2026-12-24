@@ -15,7 +15,8 @@
     "Misrules computed by the program: the next number (n + 1) on every problem, and one row only (5) on the two-row transfer; filtered against the key and each other.",
     "Reordered from the record (3, 5, 7 scattered, P, T) to 3, 7 scattered, 5 in a row, P: 7 from the left hand, 7 from the right hand, T: 10 in two rows, so no answer comes three times in a row. The minimal pair differs only in which end the hand points at.",
     "The pre-reader sees no words but the panel caption; the tutor reads the ask. Objects are 60px targets.",
-    "Left out: the child counts aloud while moving; the canvas cannot hear each count word, only the said total."
+    "Left out: the child counts aloud while moving; the canvas cannot hear each count word, only the said total.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

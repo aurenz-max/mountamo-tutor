@@ -73,23 +73,23 @@ function Display({ params, lumina }) {
     <Panel title="River Bridge" caption="Drag blocks from the bin onto the river. Drag a block back to the bin to take it off. Tap a tall block to turn it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 14} rx="14" fill="#0e2a52" />
+        <g transform={`translate(${BX - 12} 12)`} style={{ pointerEvents: 'none' }}><Art.Scene w={COLS * CELL + 24} h={bottom - 12 + 14} place="meadow" ground={bottom - 12 + 14 - 34} life={false} decor={false} clouds={2} sun={false} /></g>
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         {/* the water, then the banks over it */}
-        <rect x={BX + L * CELL} y={yOf(WATER)} width={gap * CELL} height={WATER * CELL} fill="#3b82f6" opacity="0.85" style={{ pointerEvents: 'none' }} />
+        <rect x={BX + L * CELL} y={yOf(WATER)} width={gap * CELL} height={WATER * CELL} fill={Art.fill.water} style={{ pointerEvents: 'none' }} />
         <path d={`M ${BX + L * CELL} ${yOf(WATER) + 6} q 11 -6 22 0 t 22 0`} stroke="#bfdbfe" strokeWidth="3" fill="none" opacity="0.7" style={{ pointerEvents: 'none' }} />
-        <text x={BX + (L + gap / 2) * CELL - 16} y={yOf(0) - 18} fontSize="30" style={{ pointerEvents: 'none' }}>🐟</text>
+        <Drawn x={BX + (L + gap / 2) * CELL - 16} y={yOf(0) - 18} fontSize="38" style={{ pointerEvents: 'none' }}>🐟</Drawn>
         {boat > 0 && <g style={{ pointerEvents: 'none' }}>
-          <text x={BX + (L + gap / 2) * CELL} y={yOf(WATER) + 10} textAnchor="middle" fontSize={Math.round(Math.min(CELL * boat * 0.95, gap * CELL * 0.9))}>⛵</text>
+          <Drawn x={BX + (L + gap / 2) * CELL} y={yOf(WATER) + 10} textAnchor="middle" fontSize={Math.round(Math.min(CELL * boat * 0.95, gap * CELL * 0.9))}>⛵</Drawn>
         </g>}
         {[0, 1].map((side) => {
           const x0 = side ? BX + (L + gap) * CELL : BX, w = side ? (COLS - L - gap) * CELL : L * CELL;
           return <g key={side} style={{ pointerEvents: 'none' }}>
-            <rect x={x0} y={yOf(BANK)} width={w} height={BANK * CELL} fill="#a16207" />
-            <rect x={x0} y={yOf(BANK)} width={w} height="12" fill="#65a30d" />
+            <rect x={x0} y={yOf(BANK)} width={w} height={BANK * CELL} fill={Art.fill.soil} />
+            <rect x={x0} y={yOf(BANK)} width={w} height="10" rx="3" fill="#2f7d46" />
           </g>;
         })}
-        <text x={BX + (COLS - 1) * CELL - 6} y={yOf(BANK) - 8} fontSize="40" style={{ pointerEvents: 'none' }}>🏠</text>
+        <Drawn x={BX + (COLS - 1) * CELL - 16} y={yOf(BANK) - 9} fontSize="56" style={{ pointerEvents: 'none' }}>🏠</Drawn>
         {/* every board square, unseen, so a play can aim at it */}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
         {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
@@ -101,11 +101,11 @@ function Display({ params, lumina }) {
         })}
         {/* the car */}
         <g transform={`translate(${BX + carCol * CELL + CELL / 2}, ${carY})`} style={{ pointerEvents: 'none' }}>
-          <text x="-22" y="-4" fontSize="38" transform={drive && drive.done && drive.bumped ? 'rotate(-12)' : undefined}>🚗</text>
+          <g transform={drive && drive.done && drive.bumped ? 'rotate(-12) scale(-1 1)' : 'scale(-1 1)'}><Drawn lift x="-2" y="-7" textAnchor="middle" fontSize="48">🚗</Drawn></g>
         </g>
         <g id="drive" onClick={go} style={{ cursor: 'pointer' }}>
           <rect x={W - 150} y={20} width={118} height={46} rx="12" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-          <text x={W - 91} y={50} textAnchor="middle" fontSize="18" fill="#e2e8f0">Drive 🚗</text>
+          <text x={W - 108} y={50} textAnchor="middle" fontSize="18" fill="#e2e8f0">Drive</text><Drawn x={W - 61} y={51} textAnchor="middle" fontSize="28">🚗</Drawn>
         </g>
         {/* the bin */}
         <rect x={20} y={bottom + 18} width={W - 40} height={H - bottom - 30} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

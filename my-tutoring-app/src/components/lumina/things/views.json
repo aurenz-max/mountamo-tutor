@@ -3765,7 +3765,7 @@
       "color": "#fbbf24",
       "x": 35,
       "y": 75.7,
-      "tells": "It is hard. Do not bite it!",
+      "tells": "It is too hard to bite.",
       "put": {
        "x": 42.9,
        "y": 65.2

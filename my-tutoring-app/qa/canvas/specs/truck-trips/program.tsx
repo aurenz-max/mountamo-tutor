@@ -9,6 +9,56 @@ function Display({ params, lumina }) {
   // params.rows: draw the pile in rows one load wide (a support); false draws a heap six wide.
   // params.count: show how many scoops are in the pile.
   // params.trips, params.sizes: truck mode only: the trips allowed and the truck sizes offered.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  const tyre = (cx, cy, r, key) => (
+    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
+      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
+      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
+      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+      <circle r={r * 0.42} fill="#475569" />
+      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
+      <circle r={r * 0.15} fill="#e2e8f0" />
+    </g>
+  );
+  // A lorry's cab facing right: raked windscreen, door, lamp and bumper. (x, y) is its top left corner.
+  const cab = (x, y, w, h, color = '#2563eb') => (
+    <g transform={`translate(${x} ${y})`}>
+      {paint(color, <path d={`M 0 ${h} V 6 Q 0 0 6 0 H ${w * 0.62} Q ${w * 0.7} 0 ${w * 0.74} 5 L ${w * 0.88} ${h * 0.46} L ${w * 0.96} ${h * 0.52} Q ${w} ${h * 0.55} ${w} ${h * 0.62} V ${h} Z`} />)}
+      <path d={`M ${w * 0.2} ${h * 0.46} V ${h * 0.14} H ${w * 0.6} Q ${w * 0.65} ${h * 0.14} ${w * 0.67} ${h * 0.18} L ${w * 0.78} ${h * 0.46} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d={`M ${w * 0.27} ${h * 0.42} L ${w * 0.4} ${h * 0.18} H ${w * 0.5} L ${w * 0.37} ${h * 0.42} Z`} fill="#e0f2fe" opacity="0.45" />
+      <path d={`M ${w * 0.16} ${h * 0.1} V ${h * 0.92} M ${w * 0.56} ${h * 0.46} V ${h * 0.92}`} stroke="#0b1224" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
+      <rect x={w * 0.4} y={h * 0.55} width={w * 0.11} height={Math.max(1.6, h * 0.045)} rx="1" fill="#e2e8f0" />
+      <circle cx={w * 0.92} cy={h * 0.7} r={h * 0.075} fill="#fff3b0" stroke="#fde68a" strokeWidth="1" />
+      <rect x={w * 0.8} y={h * 0.88} width={w * 0.26} height={h * 0.12} rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
+    </g>
+  );
+  // A lorry's tipping bed, cut open so the load can be seen and counted: a painted steel frame round a dark inside.
+  const bed = (x, y, w, h, color = '#d98a10') => (
+    <g>
+      {paint(color, <path d={`M ${x - 3} ${y} H ${x + w} V ${y + h} H ${x + 5} Q ${x} ${y + h} ${x - 1} ${y + h - 6} Z`} />)}
+      <rect x={x + 3} y={y + 3.5} width={w - 6} height={h - 8} rx="3" fill="#0d1526" stroke="#0b1224" strokeOpacity="0.6" />
+      <path d={`M ${x} ${y + h + 3} H ${x + w + 4}`} stroke="#64748b" strokeWidth="5" strokeLinecap="round" />
+    </g>
+  );
+  // One scoop of a loose material: a rough lump with its lit and its shaded side. r is about half its width.
+  const clod = (x, y, r, color, key) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${r / 11})`} style={{ pointerEvents: 'none' }}>
+      <path d="M -11 4 L -9 -5 L -3 -10 L 5 -9.5 L 10.5 -3 L 10 5 L 4 10 L -6 9.5 Z" fill={color} stroke={Art.line(color)} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M -9 -5 L -3 -10 L 5 -9.5 L 2 -3 L -4 -1 Z" fill="#fff" opacity="0.26" />
+      <path d="M 10.5 -3 L 10 5 L 4 10 L -6 9.5 L 3 3 L 2 -3 Z" fill="#000" opacity="0.24" />
+    </g>
+  );
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" /><Art.Stars w={w} h={G - 50} n={24} seed={5} dots />
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+
   const pile = Math.max(1, Math.min(18, params.pile ?? 8));
   const mode = params.mode === 'truck' ? 'truck' : 'trips';
   const givenHolds = params.holds ?? 4;
@@ -112,13 +162,7 @@ function Display({ params, lumina }) {
 
   // ---------- the drawing ----------
   const W = 720, GROUND = 300, H = 326;
-  const DIRT = '#b45309', DIRT_D = '#78350f';
-  const scoop = (x, y, key) => (
-    <g key={key}>
-      <circle cx={x} cy={y} r="10.5" fill={DIRT} stroke={DIRT_D} strokeWidth="2" />
-      <circle cx={x - 3} cy={y - 3} r="2.5" fill="#d97706" />
-    </g>
-  );
+  const scoop = (x, y, key) => clod(x, y, 10.5, '#8a5128', key);
 
   const pileCols = rows && holds != null ? holds : 6;
   const pileScoops = Array.from({ length: remaining }, (_, i) =>
@@ -134,16 +178,14 @@ function Display({ params, lumina }) {
   const truck = (
     <g id="truck" onClick={driveOne} style={{ cursor: !book ? 'pointer' : 'default' }}>
       <rect x={tx - 4} y={GROUND - 72} width={truckW + 8} height="72" fill="transparent" />
-      <rect x={tx} y={GROUND - 48} width={bedW} height="32" rx="4" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
+      {bed(tx, GROUND - 50, bedW, 36)}
       {Array.from({ length: slots }, (_, i) => (
         i < carrying
           ? scoop(tx + 17 + i * 24, GROUND - 32, 't' + i)
-          : <circle key={'t' + i} cx={tx + 17 + i * 24} cy={GROUND - 32} r="10" fill="rgba(15,23,42,0.35)" stroke="#78350f" strokeWidth="1.5" strokeDasharray="3 3" />
+          : <circle key={'t' + i} cx={tx + 17 + i * 24} cy={GROUND - 32} r="10" fill="none" stroke="#c08a48" strokeWidth="1.5" strokeDasharray="3 3" />
       ))}
-      <rect x={tx + bedW} y={GROUND - 62} width={cabW} height="46" rx="6" fill="#2563eb" stroke="#1e3a8a" strokeWidth="2" />
-      <rect x={tx + bedW + 16} y={GROUND - 55} width="20" height="16" rx="3" fill="#bae6fd" />
-      <circle cx={tx + 18} cy={GROUND - 10} r="10" fill="#111827" stroke="#6b7280" strokeWidth="2" />
-      <circle cx={tx + bedW + 22} cy={GROUND - 10} r="10" fill="#111827" stroke="#6b7280" strokeWidth="2" />
+      {cab(tx + bedW + 1, GROUND - 66, cabW, 53)}
+      {tyre(tx + 18, GROUND - 11, 11)}{tyre(tx + bedW + 22, GROUND - 11, 11)}
     </g>
   );
 
@@ -153,7 +195,7 @@ function Display({ params, lumina }) {
     const x = 26 + i * 58, y = 14, done = i < driven;
     return (
       <g key={'trip' + i} opacity={done ? 1 : 0.9}>
-        <rect x={x} y={y + 6} width="28" height="16" rx="3" fill={done ? '#f59e0b' : 'none'} stroke="#f59e0b" strokeWidth="2" strokeDasharray={done ? undefined : '4 3'} />
+        <rect x={x} y={y + 6} width="28" height="16" rx="3" fill={done ? '#d98a10' : 'none'} stroke="#ffd766" strokeWidth="2" strokeDasharray={done ? undefined : '4 3'} />
         <rect x={x + 28} y={y} width="14" height="22" rx="3" fill={done ? '#2563eb' : 'none'} stroke="#60a5fa" strokeWidth="2" strokeDasharray={done ? undefined : '4 3'} />
         <circle cx={x + 8} cy={y + 26} r="4.5" fill={done ? '#cbd5e1' : 'none'} stroke="#cbd5e1" strokeWidth="1.5" />
         <circle cx={x + 34} cy={y + 26} r="4.5" fill={done ? '#cbd5e1' : 'none'} stroke="#cbd5e1" strokeWidth="1.5" />
@@ -175,11 +217,11 @@ function Display({ params, lumina }) {
       <button key={s} id={'truck-' + s} type="button" onClick={() => pickTruck(s)}
         style={{ height: 56, borderRadius: 12, border: '2px solid ' + (on ? '#fbbf24' : '#475569'), background: on ? 'rgba(251,191,36,0.14)' : '#1e293b', padding: '0 8px', cursor: canChange ? 'pointer' : 'default', opacity: canChange ? 1 : 0.5 }}>
         <svg width={s * 15 + 26} height="36" viewBox={'0 0 ' + (s * 15 + 26) + ' 36'}>
-          <rect x="1" y="6" width={s * 15 + 4} height="18" rx="3" fill="#f59e0b" />
-          {Array.from({ length: s }, (_, i) => <circle key={i} cx={10 + i * 15} cy="15" r="5.5" fill="rgba(15,23,42,0.45)" />)}
-          <rect x={s * 15 + 5} y="1" width="19" height="23" rx="3" fill="#2563eb" />
-          <circle cx="10" cy="29" r="5" fill="#cbd5e1" />
-          <circle cx={s * 15 + 14} cy="29" r="5" fill="#cbd5e1" />
+          <Art.Defs />
+          {paint('#d98a10', <rect x="1" y="6" width={s * 15 + 4} height="18" rx="3" />)}
+          {Array.from({ length: s }, (_, i) => <circle key={i} cx={10 + i * 15} cy="15" r="5.5" fill="#0d1526" />)}
+          {cab(s * 15 + 5, 1, 18, 24)}
+          {tyre(10, 29, 6)}{tyre(s * 15 + 14, 29, 6)}
         </svg>
       </button>
     );
@@ -188,15 +230,15 @@ function Display({ params, lumina }) {
   return (
     <Panel title="How Many Trips?" caption={mode === 'truck' ? 'Pick a truck, then press Go.' : book ? 'Book the trips with + and −, then press Go.' : 'Tap the truck to drive one trip.'}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={GROUND} rx="12" fill="#0f172a" />
-        <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#44403c" />
+        {night(W, H, GROUND)}
+        <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#222c42" /><path d={`M 0 ${GROUND} H ${W}`} stroke="#8ea3c7" strokeWidth="2" />
         <g id="trip-board">{Array.from({ length: boardN }, (_, i) => tripMark(i))}</g>
         <g id="pile">
           {pileScoops}
           {count ? <text id="pile-count" x="106" y={GROUND + 20} textAnchor="middle" fill="#f1f5f9" fontSize="18" fontWeight="700">{remaining}</text> : null}
         </g>
         <g id="dump">
-          <path d={'M 558 ' + (GROUND - 150) + ' L 558 ' + GROUND + ' L 712 ' + GROUND + ' L 712 ' + (GROUND - 150)} fill="rgba(148,163,184,0.06)" stroke="#64748b" strokeWidth="3" />
+          <path d={'M 558 ' + (GROUND - 150) + ' L 558 ' + GROUND + ' L 712 ' + GROUND + ' L 712 ' + (GROUND - 150)} fill="#0d1526" fillOpacity="0.7" stroke="#93a6c8" strokeWidth="5" />
           {dumpScoops}
         </g>
         {holds != null ? truck : null}
