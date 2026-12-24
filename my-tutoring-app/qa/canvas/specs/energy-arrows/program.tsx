@@ -86,9 +86,12 @@ function Display({ params, lumina }) {
     const sun = n === 'sun';
     return (
       <g key={n} id={`thing-${n.replace(/\s+/g, '-')}`}>
-        <circle cx={x} cy={y} r={R} fill={sun ? '#422006' : '#1e293b'} stroke={sun ? '#f59e0b' : '#475569'} strokeWidth="2" />
-        <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="38">{EMOJI[n] || '🌱'}</text>
-        {n === 'mushroom' && <text x={x + 30} y={y + 26} textAnchor="middle" dominantBaseline="middle" fontSize="24">🍂</text>}
+        <circle cx={x} cy={y} r={R} fill={sun ? '#4a2a0a' : '#22365e'} /><circle cx={x} cy={y} r={R} fill={Art.fill.shade} opacity="0.6" stroke={sun ? '#fbbf24' : '#8fb4e8'} strokeWidth="2" />
+        {n === 'grass' ? <g transform={`translate(${x} ${y + 20})`} strokeLinejoin="round" strokeWidth="1.3">
+          <path d="M -9 0 Q -14 -18 -25 -24 Q -10 -22 -4 0 Z M 9 0 Q 14 -18 25 -24 Q 10 -22 4 0 Z M -5 0 Q -7 -26 -15 -37 Q -1 -26 1 0 Z M 5 0 Q 8 -26 16 -36 Q 2 -27 -1 0 Z" fill="#2f8f3e" stroke="#7be38f" />
+          <path d="M -4 0 Q -3 -28 1 -44 Q 5 -26 4 0 Z" fill="#46b356" stroke="#a7f3b0" /></g>
+          : <Drawn x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="50">{EMOJI[n] || '🌱'}</Drawn>}
+        {n === 'mushroom' && <Drawn x={x + 30} y={y + 26} textAnchor="middle" dominantBaseline="middle" fontSize="30" style={{ filter: "hue-rotate(-80deg) saturate(1.2)" }}>🍂</Drawn>}
         <text x={x} y={labelAbove(n) ? y - R - 12 : y + R + 22} textAnchor="middle" fontSize="17" fill="#e2e8f0">{n}</text>
       </g>
     );
@@ -97,7 +100,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Food Chain" caption="Tap an arrow to turn it around.">
       <svg viewBox={`0 ${Y0} ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect y={Y0} width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect y={Y0} width={W} height={H} fill="#0f172a" />
+        <g transform={`translate(0 ${Y0})`} style={{ pointerEvents: 'none' }}><Art.Sky w={W} h={H} time="night" /></g>
         {names.map(nodeView)}
         {links.map(arrowView)}
       </svg>

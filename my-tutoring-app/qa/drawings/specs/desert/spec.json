@@ -1,0 +1,24 @@
+{
+ "id": "desert",
+ "words": [
+  "desert",
+  "sand dunes"
+ ],
+ "emoji": [
+  "🏜"
+ ],
+ "kind": "place",
+ "subject": "a sandy desert with dunes and tall cactuses",
+ "about": "It is hot and dry, and it hardly ever rains.",
+ "shows": [
+  "places",
+  "hot",
+  "sand",
+  "letter D"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it is hot, dry and full of sand",
+  "stand_in": "🏜"
+ }
+}

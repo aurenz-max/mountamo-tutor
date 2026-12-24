@@ -64,7 +64,7 @@ export const PEOPLE = [
   feels('thinking-face', ['🤔'], ['thinking', 'think', 'wondering'], 'a child thinking, one hand at the chin', 'What you do when you try to work something out.'),
   feels('party-face', ['🥳'], ['party', 'celebrating', 'party blower', 'celebration', 'birthday child'], 'a child in a party hat blowing a party blower', 'People have a party to celebrate.'),
   feels('yummy-face', ['😋'], ['yummy', 'delicious', 'tasty', 'licking lips', 'tongue out', 'sticking out her tongue'], 'a child licking the lips after something tasty', 'What you say when food tastes good.'),
-  feels('hot-face', ['🥵'], ['hot', 'overheated', 'exhausted'], 'a child who is much too hot, red and sweating', 'How you feel in the summer sun.'),
+  feels('hot-face', ['🥵'], ['hot', 'overheated', 'sweating', 'sweaty'], 'a child who is much too hot in the sun, wiping sweat from the forehead', 'How you feel in the summer sun.'),
   feels('cold-face', ['🥶'], ['cold', 'freezing', 'shivering'], 'a child who is freezing, with snow in the hair', 'How you feel in the snow without a coat.'),
   does('sleep', ['😴'], ['sleep', 'nap', 'sleeping', 'asleep'], 'a child asleep on a pillow under a blanket', 'You rest and close your eyes at night.', ['bedtime', 'daily routine', 'letter N', 'short a'], ['head', 'pillow', 'blanket']),
   does('quiet', ['🤫'], ['quiet', 'shh', 'hush', 'silence'], 'a child with one finger on closed lips', 'It means: make no noise.', ['sounds', 'rules', 'letter Q'], BUST),

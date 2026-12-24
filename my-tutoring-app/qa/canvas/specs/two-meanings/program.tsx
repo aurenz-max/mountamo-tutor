@@ -63,6 +63,8 @@ function Display({ params, lumina }) {
     });
   };
 
+  // The mark for "tap to hear it": a plain speaker, not a picture.
+  const speaker = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -10 -3.5 H -5.5 L 0 -8.5 V 8.5 L -5.5 3.5 H -10 Z" fill="#94a3b8" /><path d="M 4.5 -4.5 Q 7.5 0 4.5 4.5 M 8.5 -8 Q 13.5 0 8.5 8" /></g>;
   const card = id => {
     const it = byId(id);
     const held = drag && drag.id === id && drag.x !== undefined;
@@ -70,7 +72,7 @@ function Display({ params, lumina }) {
     return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.08 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-42" y="-42" width="84" height="84" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-      <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="50">{it.pic}</text>
+      <Drawn lift y="0" textAnchor="middle" dominantBaseline="middle" fontSize="56">{it.pic}</Drawn>
     </g>;
   };
 
@@ -78,14 +80,14 @@ function Display({ params, lumina }) {
     <Panel title={params.title || 'Picture Web'} caption="Drag a picture into a place. Drag it back to take it out.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {LAYOUT.map(([dx, dy], i) => <line key={i} x1={CX} y1={CY} x2={CX + dx} y2={CY + dy} stroke="#475569" strokeWidth="4" />)}
         {LAYOUT.map(([dx, dy], i) => <rect key={i} id={'place-' + i} x={CX + dx - 48} y={CY + dy - 48} width="96" height="96" rx="16"
           fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />)}
         {center
           ? <g id="centre">
               <circle cx={CX} cy={CY} r="62" fill="#334155" stroke="#64748b" strokeWidth="3" />
-              <text x={CX} y={CY + (center.label ? -10 : 3)} textAnchor="middle" dominantBaseline="middle" fontSize={center.label ? 46 : 60}>{center.pic}</text>
+              {center.pic === '🗣️' ? speaker(CX - 2, CY - 18, 2.1) : <Drawn lift x={CX} y={CY + (center.label ? -14 : 0)} textAnchor="middle" dominantBaseline="middle" fontSize={center.label ? 54 : 72}>{center.pic}</Drawn>}
               {center.label ? <text x={CX} y={CY + 38} textAnchor="middle" fontSize="22" fontWeight="700" fill="#e2e8f0">{center.label}</text> : null}
             </g>
           : <circle id="place-c" cx={CX} cy={CY} r="62" fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />}

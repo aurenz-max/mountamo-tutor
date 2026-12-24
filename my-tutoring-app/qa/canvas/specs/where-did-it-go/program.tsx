@@ -47,7 +47,7 @@ function Display({ params, lumina }) {
       <circle cx={x} cy="152" r="12" fill="#bae6fd" stroke="#f8fafc" strokeWidth="4" />
       {/* the doorway: dark inside, a rug on the floor, whoever is there, then the door that swings */}
       <rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="#3b2208" /><ellipse cx={x} cy={FLOOR - 7} rx="38" ry="6" fill="#a78bfa" />
-      {step >= 2 && open && friends.filter(f => f.house === i).map(f => <text key={f.who} x={x} y={FLOOR - 46} textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[f.who] || PIC.mouse}</text>)}
+      {step >= 2 && open && friends.filter(f => f.house === i).map(f => <Drawn key={f.who} x={x} y={FLOOR - 46} textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[f.who] || PIC.mouse}</Drawn>)}
       <g style={{ transform: open ? 'scaleX(0.14)' : 'scaleX(1)', transformOrigin: `${x - 46}px 0px`, transition: 'transform .4s ease-in-out' }}>
         <rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="#92400e" stroke="#ffa56e" strokeWidth="3" /><rect x={x - 46} y="196" width="92" height={FLOOR - 196} fill="url(#wdShade)" />
         <rect x={x - 34} y="208" width="68" height="40" rx="4" fill="none" stroke="#451a03" strokeOpacity="0.5" strokeWidth="3" /><circle cx={x + 32} cy="264" r="6" fill="#fcd34d" />
@@ -71,7 +71,7 @@ function Display({ params, lumina }) {
         {step < 2 && friends.map((f, k) => {
           const start = friends.length > 1 ? (k ? 400 : 280) : 340;
           return <g key={f.who} style={{ pointerEvents: 'none', transform: step === 0 ? `translate(${start}px, 378px) scale(1)` : `translate(${hx(f.house)}px, ${FLOOR - 44}px) scale(0.78)`, transition: 'transform .95s ease-in-out' }}>
-            <Art.Shadow x={0} y={44} w={80} /><text textAnchor="middle" dominantBaseline="central" fontSize="94">{PIC[f.who] || PIC.mouse}</text>
+            <Art.Shadow x={0} y={44} w={80} /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="94">{PIC[f.who] || PIC.mouse}</Drawn>
           </g>;
         })}
         {openDoors.length > 0 && <Art.Burst x={hx(openDoors[openDoors.length - 1])} y={FLOOR - 6} kind="dust" play={openDoors.length} />}

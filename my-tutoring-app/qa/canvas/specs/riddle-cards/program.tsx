@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Who Am I?" caption="Tap a card to turn it over. Tap next clue to hear the next clue.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect x="20" y={CLUE_Y} width={W - 40} height={CLUE_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {clues.slice(0, read).map((c, i) => <g key={i}>
           <circle cx="48" cy={CLUE_Y + 25 + i * LINE} r="12" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
@@ -61,8 +61,8 @@ function Display({ params, lumina }) {
           return <g key={c.k} onClick={() => flip(c.k)} style={{ cursor: 'pointer' }}>
             <rect id={'card-' + c.k} x={x} y={y} width={CS} height={CS} rx="14" fill={d ? '#312e81' : '#1e293b'} stroke={d ? '#6366f1' : '#94a3b8'} strokeWidth="2" />
             {d
-              ? <g style={{ pointerEvents: 'none' }}><text x={x + CS / 2} y={y + CS / 2} textAnchor="middle" dominantBaseline="central" fontSize="54" opacity="0.3">{c.e}</text><path d={`M${x + 20} ${y + 20} l${CS - 40} ${CS - 40} M${x + CS - 20} ${y + 20} l${-(CS - 40)} ${CS - 40}`} stroke="#6366f1" strokeWidth="4" opacity="0.8" /></g>
-              : <text x={x + CS / 2} y={y + CS / 2} textAnchor="middle" dominantBaseline="central" fontSize="70" style={{ pointerEvents: 'none' }}>{c.e}</text>}
+              ? <g style={{ pointerEvents: 'none' }}><g opacity="0.3"><Drawn x={x + CS / 2} y={y + CS / 2} textAnchor="middle" dominantBaseline="central" fontSize="66">{c.e}</Drawn></g><path d={`M${x + 20} ${y + 20} l${CS - 40} ${CS - 40} M${x + CS - 20} ${y + 20} l${-(CS - 40)} ${CS - 40}`} stroke="#6366f1" strokeWidth="4" opacity="0.8" /></g>
+              : <Drawn lift x={x + CS / 2} y={y + CS / 2 - 2} textAnchor="middle" dominantBaseline="central" fontSize="86" style={{ pointerEvents: 'none' }}>{c.e}</Drawn>}
           </g>;
         })}
       </svg>

@@ -35,7 +35,7 @@ function Display({ params, lumina }) {
     const held = drag && drag.i === i, k = inside.indexOf(i), p = held ? drag : k >= 0 ? spot(k) : home(i), hop = bounce && bounce.who === i && !held;
     return <g key={i} id={'thing-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}>
       <circle r="54" fill="#fff" fillOpacity="0.001" />{!held && !(box && k >= 0) && <ellipse cy="46" rx="40" ry="7" fill="#000" opacity="0.2" />}
-      <g key={hop ? 'h' + bounce.n : 'still'} className={hop ? 'alHop' : ''} style={{ pointerEvents: 'none' }}><text y="3" textAnchor="middle" dominantBaseline="central" fontSize="86">{THING[things[i]][0]}</text></g>
+      <g key={hop ? 'h' + bounce.n : 'still'} className={hop ? 'alHop' : ''} style={{ pointerEvents: 'none' }}><Drawn y="3" textAnchor="middle" dominantBaseline="central" fontSize="100">{THING[things[i]][0]}</Drawn></g>
     </g>;
   };
   const all = things.map((_, i) => i), resting = all.filter(i => !(drag && drag.i === i));
@@ -44,19 +44,17 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="alSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="alBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e0a060" /><stop offset="1" stopColor="#b06f35" /></linearGradient>
           <clipPath id="alView"><rect width={W} height={H} rx="14" /></clipPath>
           <style>{`.alHop{animation:alHop .5s ease-out}@keyframes alHop{0%{transform:translateY(0)}35%{transform:translateY(-22px)}70%{transform:translateY(0)}85%{transform:translateY(-7px)}100%{transform:translateY(0)}}`}</style>
         </defs>
         <g clipPath="url(#alView)">
           <g style={{ pointerEvents: 'none' }}>
-            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#alSky)" />
-            <path d="M 0 96 Q 160 60 340 88 T 680 80 V 460 H 0 Z" fill="#153423" /><path d="M 0 132 Q 180 112 380 128 T 680 122 V 460 H 0 Z" fill="#153423" />
+            <Art.Scene w={W} h={H} place="meadow" ground={112} life={false} decor={false} sun={false} />
             {/* the blanket */}
             <path d="M 34 118 H 294 L 316 428 H 12 Z" fill="#000" opacity="0.15" transform="translate(6 8)" /><path d="M 34 118 H 294 L 316 428 H 12 Z" fill="#4a2536" stroke="#f0a58a" strokeWidth="6" strokeLinejoin="round" />{[0.25, 0.5, 0.75].map(t => <path key={t} d={`M ${34 - 22 * t} ${118 + 310 * t} H ${294 + 22 * t}`} stroke="#e7a58a" strokeWidth="5" opacity="0.6" />)}{[0.33, 0.67].map(t => <path key={t} d={`M ${34 + 260 * t} 118 L ${12 + 304 * t} 428`} stroke="#e7a58a" strokeWidth="5" opacity="0.6" />)}
             {box ? <g><ellipse cx={PX} cy="338" rx="156" ry="13" fill="#000" opacity="0.25" /><path d={`M ${PX - 142} 172 L ${PX - 126} 148 H ${PX + 126} L ${PX + 142} 172 Z`} fill="#5f3a17" stroke="#ffb46e" strokeWidth="3" strokeLinejoin="round" /></g>
-              : <g><path d="M 356 98 Q 344 60 372 62 M 640 96 Q 652 62 626 60" stroke="none" fill="none" /><rect x="346" y="76" width="312" height="236" rx="34" fill="#7a5230" /><rect x="354" y="82" width="296" height="222" rx="28" fill="#1f7a45" />{[[384, 112], [430, 286], [596, 106], [626, 270], [500, 100], [392, 220]].map(([x, y]) => <path key={x} d={`M ${x} ${y} q -6 -14 -9 -15 M ${x} ${y} q 0 -14 1 -19 M ${x} ${y} q 6 -12 10 -13`} stroke="#4ade80" strokeOpacity="0.5" strokeWidth="3.5" fill="none" strokeLinecap="round" />)}</g>}
+              : <g><path d="M 356 98 Q 344 60 372 62 M 640 96 Q 652 62 626 60" stroke="none" fill="none" /><rect x="346" y="76" width="312" height="236" rx="34" fill={Art.fill.wood} /><rect x="354" y="82" width="296" height="222" rx="28" fill="#1d5a3a" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="2" />{[[384, 112], [430, 286], [596, 106], [626, 270], [500, 100], [392, 220]].map(([x, y]) => <path key={x} d={`M ${x} ${y} q -6 -14 -9 -15 M ${x} ${y} q 0 -14 1 -19 M ${x} ${y} q 6 -12 10 -13`} stroke="#4ade80" strokeOpacity="0.5" strokeWidth="3.5" fill="none" strokeLinecap="round" />)}</g>}
           </g>
           {box && resting.filter(i => inside.includes(i)).map(thing)}
           {box && <g style={{ pointerEvents: 'none' }}><rect x={PX - 142} y="172" width="284" height="162" rx="10" fill="url(#alBox)" stroke="#5f3a17" strokeWidth="4" />{[226, 280].map(y => <path key={y} d={`M ${PX - 138} ${y} H ${PX + 138}`} stroke="#5f3a17" strokeOpacity="0.4" strokeWidth="3" />)}{[[-84, '#ef4444'], [0, '#3b82f6'], [84, '#facc15']].map(([x, c]) => <path key={x} transform={`translate(${PX + x} 253)`} d="M 0 -30 L 8 -10 L 30 -9 L 13 5 L 19 26 L 0 14 L -19 26 L -13 5 L -30 -9 L -8 -10 Z" fill={c} stroke={Art.line(c)} strokeWidth="2.5" strokeLinejoin="round" />)}</g>}

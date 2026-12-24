@@ -2,12 +2,12 @@ function Display({ params, lumina }) {
   // Memory pairs (preschool, age 4). Cards lie face down on a play table. Tap a card to turn it; tap a second one: two
   // that go together stay face up, two that do not wiggle and turn back after a moment (a tap during that turns them
   // back at once and opens the new card).
-  // params.cards: [{ pic, pair, name, small }] in grid order (rows left to right); cards with the same `pair` go together,
+  // params.cards: [{ pic, pair, name, small, thing }] in grid order (rows left to right); cards with the same `pair` go together,
   // so a mother and her baby can be a pair. A plain string is its own pair key. params.cols: 2 or 3. params.back: card back colour.
   // The play mat lies on the kit's Art.Scene table; every card turned puffs a small pop, the same for any card.
   const W = 680, H = 430;
   const raw = Array.isArray(params.cards) && params.cards.length ? params.cards : ['🐸', '🐟', '🐸', '🐟'];
-  const cards = raw.slice(0, 6).map(c => (typeof c === 'string' ? { pic: c, pair: c, name: c } : { pic: c.pic || '🐸', pair: c.pair || c.pic, name: c.name || c.pair || c.pic, small: !!c.small }));
+  const cards = raw.slice(0, 6).map(c => (typeof c === 'string' ? { pic: c, pair: c, name: c } : { pic: c.pic || '🐸', pair: c.pair || c.pic, name: c.name || c.pair || c.pic, small: !!c.small, thing: c.thing }));
   const cols = Number(params.cols) || (cards.length > 4 ? 3 : 2);
   const back = params.back || '#4f46e5';
   const CW = 124, CH = 152, GAP = 26;
@@ -80,7 +80,7 @@ function Display({ params, lumina }) {
           <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx="14" fill="#fffbeb" stroke="#64748b" strokeWidth="3" />
           <rect x={-CW / 2 + 9} y={-CH / 2 + 9} width={CW - 18} height={CH - 18} rx="9" fill="none" stroke="#fcd34d" strokeWidth="2" />
           <ellipse cy={c.small ? 34 : 44} rx={c.small ? 22 : 38} ry="6" fill="#000" opacity="0.12" />
-          {params.emoji ? <text y={c.small ? 14 : 6} textAnchor="middle" dominantBaseline="middle" fontSize={c.small ? 46 : 72}>{c.pic}</text> : <Drawn y={c.small ? 4 : -2} textAnchor="middle" dominantBaseline="middle" fontSize={c.small ? 54 : 84}>{c.pic}</Drawn>}
+          <Drawn thing={c.thing} y={c.small ? 4 : -2} textAnchor="middle" dominantBaseline="middle" fontSize={c.small ? 54 : 84}>{c.pic}</Drawn>
         </g> : <g>
           <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx="14" fill={back} stroke="#64748b" strokeWidth="3" />
           <rect x={-CW / 2} y={-CH / 2} width={CW} height={CH} rx="14" fill="url(#mpShade)" />

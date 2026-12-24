@@ -62,11 +62,14 @@ function Display({ params, lumina }) {
   const houseX = j => HX + 30 + (j % 3) * (CW + 22) + CW / 2;
   const houseY = j => HY + 92 + Math.floor(j / 3) * (CH - 4) + (CH - 12) / 2;
 
+  // A word whose emoji shows something else takes its drawing by name: an empty pan, a round bun.
+  const THING = { pan: 'pan', bun: 'bun' };
+  const picture = (c, x, y, s) => <Drawn lift thing={THING[c]} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} style={{ pointerEvents: 'none' }}>{PIC[c]}</Drawn>;
   const card = (c, x, y, w, h) => {
     const on = pick === c;
     return <g key={c} onClick={e => { e.stopPropagation(); tapCard(c); }} style={{ cursor: 'pointer' }}>
       <rect id={'pic-' + c} x={x - w / 2} y={y - h / 2} width={w} height={h} rx="12" fill={on ? '#334155' : '#1e293b'} stroke={on ? '#22d3ee' : '#64748b'} strokeWidth={on ? 3 : 2} />
-      <text x={x} y={labels ? y - 12 : y} textAnchor="middle" dominantBaseline="central" fontSize="44" style={{ pointerEvents: 'none' }}>{PIC[c]}</text>
+      {picture(c, x, labels ? y - 14 : y, 52)}
       {labels && <text x={x} y={y + 36} textAnchor="middle" fontSize="18" fill="#e2e8f0" style={{ pointerEvents: 'none' }}>{c}</text>}
     </g>;
   };
@@ -74,17 +77,21 @@ function Display({ params, lumina }) {
   return (
     <Panel title="The Rhyme House" caption="Tap a picture, then the house to move it in. Tap a picture in the house to send it back.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Scene w={W} h={H} place="meadow" ground={HY + HH - 26} sun={false} decor={false} life={false} />
         <g>
           <rect x={DOOR_X} y={DOOR_Y + 40} width="150" height="170" rx="16" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
-          <text x={DOOR_X + 75} y={DOOR_Y + 112} textAnchor="middle" dominantBaseline="central" fontSize="76">{PIC[word]}</text>
+          {picture(word, DOOR_X + 75, DOOR_Y + 106, 90)}
           <text x={DOOR_X + 75} y={DOOR_Y + 186} textAnchor="middle" fontSize="24" fill="#f8fafc" fontWeight="600">{word}</text>
         </g>
         <g onClick={tapHouse} style={{ cursor: pick ? 'pointer' : 'default' }}>
-          <path d={`M${HX - 10} ${HY + 70} L${HX + HW / 2} ${HY} L${HX + HW + 10} ${HY + 70} Z`} fill="#7c2d12" stroke="#fdba74" strokeWidth="2" />
-          <rect x={HX} y={HY + 70} width={HW} height={HH - 70} rx="10" fill="#1e293b" stroke="#fdba74" strokeWidth="2" />
-          <rect id="house" x={HX + 14} y={HY + 82} width={HW - 28} height={HH - 94} rx="10" fill="#0f172a" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
-          <text x={HX + HW / 2} y={HY + 50} textAnchor="middle" dominantBaseline="central" fontSize="30">{PIC[word]}</text>
+          <path d={`M${HX - 10} ${HY + 70} L${HX + HW / 2} ${HY} L${HX + HW + 10} ${HY + 70} Z`} fill="#7c2d12" stroke="#fdba74" strokeWidth="2.5" strokeLinejoin="round" />
+          {/* rows of roof tiles, then board walls */}
+          <g style={{ pointerEvents: 'none' }}>{[1, 2, 3, 4].map(r => { const w = (HW + 20) * r / 5, y = HY + 14 * r, n = 3 * r + 1; return <path key={r} d={`M ${HX + HW / 2 - w / 2} ${y} H ${HX + HW / 2 + w / 2} ${Array.from({ length: n }, (_, k) => `M ${HX + HW / 2 - w / 2 + (k + 0.5) * w / n} ${y} v 14`).join(' ')}`} stroke="#c2622d" strokeWidth="2" fill="none" />; })}<path d={`M${HX - 10} ${HY + 70} L${HX + HW / 2} ${HY} L${HX + HW + 10} ${HY + 70} Z`} fill={Art.fill.shade} />
+          <Art.Shadow x={HX + HW / 2} y={HY + HH + 2} w={HW} /></g>
+          <rect x={HX} y={HY + 70} width={HW} height={HH - 70} rx="4" fill="#8a5a2b" stroke="#fdba74" strokeWidth="2.5" />
+          <g style={{ pointerEvents: 'none' }}><path d={Array.from({ length: 12 }, (_, k) => `M ${HX + 2} ${HY + 90 + k * 20} H ${HX + HW - 2}`).join(' ')} stroke="#5b3a18" strokeWidth="2" /><rect x={HX} y={HY + 70} width={HW} height={HH - 70} rx="4" fill={Art.fill.shade} /></g>
+          <rect id="house" x={HX + 14} y={HY + 82} width={HW - 28} height={HH - 94} rx="10" fill="#0f172a" stroke="#fdba74" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 5" />
+          <circle cx={HX + HW / 2} cy={HY + 41} r="25" fill="#0f172a" stroke="#fdba74" strokeWidth="2" style={{ pointerEvents: 'none' }} />{picture(word, HX + HW / 2, HY + 40, 30)}
         </g>
         {inHouse.map((c, j) => card(c, houseX(j), houseY(j), CW, CH - 12))}
         <rect x="20" y={TRAY_Y} width={W - 40} height={TRAY_H} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />

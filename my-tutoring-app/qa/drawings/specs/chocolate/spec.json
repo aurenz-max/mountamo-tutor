@@ -1,0 +1,25 @@
+{
+ "id": "chocolate",
+ "words": [
+  "chocolate",
+  "chocolate bar",
+  "candy bar"
+ ],
+ "emoji": [
+  "🍫"
+ ],
+ "kind": "food",
+ "subject": "a chocolate bar in an open red wrapper",
+ "about": "It is sweet and melts in warm hands.",
+ "shows": [
+  "food",
+  "sweet",
+  "brown",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is brown and sweet and snaps into squares",
+  "stand_in": "🍫"
+ }
+}

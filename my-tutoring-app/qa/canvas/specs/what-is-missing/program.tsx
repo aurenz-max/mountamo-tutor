@@ -31,7 +31,7 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs>
+        <Art.Defs /><defs>
           <linearGradient id="wmWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#724521" /><stop offset="1" stopColor="#4d3019" /></linearGradient>
           <linearGradient id="wmCloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38206f" /><stop offset="1" stopColor="#281547" /></linearGradient>
           <linearGradient id="wmWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#865227" /><stop offset="1" stopColor="#865227" /></linearGradient>
@@ -41,15 +41,15 @@ function Display({ params, lumina }) {
           <g style={{ pointerEvents: 'none' }}>
             <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} rx="14" fill="url(#wmWall)" />
             {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M ${i * 60 + 12} 0 V 300`} stroke="#fff" strokeOpacity="0.07" strokeWidth="14" />)}
-            <path d={`M 0 200 H ${W} V ${H} H 0 Z`} fill="#392719" /><rect y="194" width={W} height="11" fill="#553419" />
+            <path d={`M 0 200 H ${W} V ${H} H 0 Z`} fill="#392719" /><path d={`M 0 200 H ${W} V ${H} H 0 Z`} fill={Art.fill.shade} /><rect y="194" width={W} height="11" fill="#553419" />
             {/* the tray */}
             <ellipse cx="340" cy="196" rx="318" ry="16" fill="#000" opacity="0.22" /><rect x="22" y="40" width="636" height="146" rx="26" fill="url(#wmWood)" stroke="#78350f" strokeWidth="4" /><rect x="38" y="54" width="604" height="118" rx="18" fill="#fff7ed" stroke="#b5763a" strokeWidth="3" />
-            {here.map((o, k) => <g key={o.i} style={{ transform: `translate(${where(o, k)}px, 113px)`, transition: 'none' }}><ellipse cy="42" rx="36" ry="6" fill="#000" opacity="0.18" /><text textAnchor="middle" dominantBaseline="central" fontSize="84">{o.t}</text></g>)}
+            {here.map((o, k) => <g key={o.i} style={{ transform: `translate(${where(o, k)}px, 113px)`, transition: 'none' }}><ellipse cy="42" rx="36" ry="6" fill="#000" opacity="0.18" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="84">{o.t}</Drawn></g>)}
             {/* a mat for the one the child picks, and the shelf */}
             <ellipse id="mat" cx={MAT.x} cy="372" rx="74" ry="38" fill="#fff" fillOpacity="0.35" stroke="#fef3c7" strokeWidth="4" strokeDasharray="11 8" />
-            <rect x="180" y="392" width="412" height="16" rx="4" fill="#e0b07a" stroke="#ffbb6e" strokeWidth="3" /><path d="M 210 408 V 436 M 562 408 V 436" stroke="#78350f" strokeWidth="10" strokeLinecap="round" />
+            <rect x="180" y="392" width="412" height="16" rx="4" fill="#e0b07a" stroke="#ffbb6e" strokeWidth="3" /><rect x="180" y="392" width="412" height="16" rx="4" fill={Art.fill.shade} /><path d="M 210 408 V 436 M 562 408 V 436" stroke="#78350f" strokeWidth="10" strokeLinecap="round" />
           </g>
-          {phase === 'gone' && shelf.map((s, i) => <g key={i} id={'toy-' + i} onClick={() => setPick(i)} style={{ cursor: 'pointer', transform: pick === i ? `translate(${MAT.x}px, 346px)` : `translate(${SX(i)}px, 346px)`, transition: 'transform .4s ease-out' }}><rect x="-56" y="-56" width="112" height="106" fill="transparent" /><text textAnchor="middle" dominantBaseline="central" fontSize="90" style={{ pointerEvents: 'none' }}>{s}</text></g>)}
+          {phase === 'gone' && shelf.map((s, i) => <g key={i} id={'toy-' + i} onClick={() => setPick(i)} style={{ cursor: 'pointer', transform: pick === i ? `translate(${MAT.x}px, 346px)` : `translate(${SX(i)}px, 346px)`, transition: 'transform .4s ease-out' }}><rect x="-56" y="-56" width="112" height="106" fill="transparent" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="90" style={{ pointerEvents: 'none' }}>{s}</Drawn></g>)}
           {/* the cloth: folded on its rail until it comes down; a tap gives another look */}
           <g id="cloth" onClick={again} style={{ cursor: 'pointer' }}>
             <rect x="10" y="0" width="660" height="70" fill="transparent" /><rect x="6" y="4" width="668" height="9" rx="4" fill="#78350f" />

@@ -1,0 +1,24 @@
+{
+ "id": "hot-spring",
+ "words": [
+  "hot spring",
+  "steam"
+ ],
+ "emoji": [
+  "♨"
+ ],
+ "kind": "place",
+ "subject": "a hot spring with steam rising from its blue water",
+ "about": "The hot ground makes the water warm.",
+ "shows": [
+  "nature",
+  "water",
+  "hot",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "its water is warm because the ground under it is hot",
+  "stand_in": "♨"
+ }
+}

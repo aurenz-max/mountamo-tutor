@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import { LuminaDrawnSvg } from '../../../ui';
-import { drawnSet } from '../../../things/things';
+import { LuminaDrawnSvg, drawnSetAs } from '../../../ui';
 import Art from '../../../things/placeArt';
 import {
   BLOCKS, BLOCK_COLORS, COLS, ROWS, groundAt,
@@ -19,6 +18,8 @@ export const CELL = 60;
 const GROUND = 24;
 export const BOARD_W = COLS * CELL;
 export const BOARD_H = ROWS * CELL + GROUND;
+/** People stand on the ground here, so a head-and-shoulders drawing gives way to a full-length one. */
+const STANDING = { '🤴': ':king-standing' };
 const yOf = (row: number) => ROWS * CELL - row * CELL;
 
 const Face: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => (
@@ -68,7 +69,7 @@ export const BuilderBoard = React.forwardRef<SVGSVGElement, {
   marks?: readonly BoardMark[] | null;
 }>(({ scene, placed, ghost, marks }, ref) => {
   const night = scene.sky === 'night';
-  const drawn = drawnSet(scene.props.map(p => p.emoji));
+  const drawn = drawnSetAs(scene.props.map(p => p.emoji), STANDING);
   // The water's top stays below the lower bank.
   const waterRows = scene.water ? Math.min(1.2, groundAt(scene, scene.water[0] - 1) - 0.25) : 0;
   const terrainCols = Array.from({ length: COLS }, (_, c) => groundAt(scene, c));

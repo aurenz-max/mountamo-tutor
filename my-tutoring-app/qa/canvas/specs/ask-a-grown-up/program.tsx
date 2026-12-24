@@ -7,7 +7,7 @@ function Display({ params, lumina }) {
   const THING = { 'hot pan': ['🍳', 1], knife: ['🔪', 1], apple: ['🍎', 0], cup: ['🥤', 0], spoon: ['🥄', 0], medicine: ['💊', 1], toothbrush: ['🪥', 0], soap: ['🧼', 0], 'teddy bear': ['🧸', 0], saw: ['🪚', 1], ball: ['⚽', 0], 'paint brush': ['🖌️', 0], axe: ['🪓', 1], 'power plug': ['🔌', 1], candle: ['🕯️', 1], fire: ['🔥', 1], tent: ['⛺', 0], flashlight: ['🔦', 0], leaf: ['🍁', 0], book: ['📕', 0], crayon: ['🖍️', 0] };
   const things = (Array.isArray(params.things) ? params.things : []).filter(t => THING[t]).slice(0, 6);
   if (things.length < 3) things.splice(0, things.length, 'apple', 'hot pan', 'cup', 'teddy bear');
-  const ROOM = { kitchen: ['#fdeccd', '#f7d79a', '#d9a066'], bathroom: ['#d5ecf5', '#a9d5e6', '#8fb3c4'], garage: ['#dfe3ea', '#c3cad6', '#94a3b8'], camp: ['#31466e', '#253659', '#5f7a4a'] };
+  const ROOM = { kitchen: ['#fdeccd', '#f7d79a', '#d9a066'], bathroom: ['#d5ecf5', '#a9d5e6', '#8fb3c4'], garage: ['#dfe3ea', '#c3cad6', '#94a3b8'], camp: ['#31466e', '#253659', '#2f5a38'] };
   const room = ROOM[params.room] ? params.room : 'kitchen', [wall, mark, floor] = ROOM[room], camp = room === 'camp';
   const [signs, setSigns] = useState([]);
 
@@ -29,7 +29,7 @@ function Display({ params, lumina }) {
               : <g>{Array.from({ length: 11 }, (_, i) => (room === 'bathroom' ? <path key={i} d={`M ${i * 68} 0 V 420 M 0 ${i * 42} H 680`} stroke={mark} strokeWidth="3" /> : <path key={i} d={`M ${i * 68 + 34} 0 V 420`} stroke={mark} strokeWidth={room === 'garage' ? 4 : 18} opacity="0.07" />))}<rect y="420" width={W} height="50" fill={floor} /><rect y="414" width={W} height="9" fill="#3b4e72" opacity="0.8" /><rect width={W} height={H} fill="#3f4d80" style={{ mixBlendMode: 'multiply' }} />{plank(194)}{plank(400)}</g>}
           </g>
           {things.map((t, i) => { const p = spot(i), on = signs.includes(i); return <g key={i} id={'thing-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer' }} transform={`translate(${p.x} ${p.y})`}>
-            <circle r="76" fill="#fff" fillOpacity="0.001" /><g style={{ pointerEvents: 'none' }}><circle r="74" fill="url(#agGlow)" opacity={camp ? 0.6 : 0.8} /><ellipse cy="57" rx="50" ry="7" fill="#000" opacity="0.2" /><text y="4" textAnchor="middle" dominantBaseline="central" fontSize="104">{THING[t][0]}</text>{t === 'hot pan' && [-26, -8, 10].map(x => <path key={x} d={`M ${x} -50 q -9 -9 0 -18 q 9 -9 0 -18`} fill="none" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />)}</g>
+            <circle r="76" fill="#fff" fillOpacity="0.001" /><g style={{ pointerEvents: 'none' }}><circle r="74" fill="url(#agGlow)" opacity={camp ? 0.6 : 0.8} /><ellipse cy="57" rx="50" ry="7" fill="#000" opacity="0.2" /><Drawn y="4" textAnchor="middle" dominantBaseline="central" fontSize="112">{THING[t][0]}</Drawn>{t === 'hot pan' && [-26, -8, 10].map(x => <path key={x} d={`M ${x} -50 q -9 -9 0 -18 q 9 -9 0 -18`} fill="none" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />)}</g>
             {on && <g transform="translate(46 -40)">{hand}</g>}
           </g>; })}
         </g>

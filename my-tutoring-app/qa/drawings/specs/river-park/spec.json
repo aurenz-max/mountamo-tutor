@@ -1,0 +1,28 @@
+{
+ "id": "river-park",
+ "words": [
+  "national park",
+  "river",
+  "valley",
+  "nature",
+  "landscape",
+  "mountain landscape"
+ ],
+ "emoji": [
+  "🏞"
+ ],
+ "kind": "place",
+ "subject": "a park with a river, pine trees and mountains",
+ "about": "Plants and animals are kept safe there.",
+ "shows": [
+  "nature",
+  "places",
+  "river",
+  "letter R"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "water runs between the trees and mountains",
+  "stand_in": "🏞"
+ }
+}

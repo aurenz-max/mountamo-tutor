@@ -1,0 +1,26 @@
+{
+ "id": "clay-pot",
+ "words": [
+  "clay pot",
+  "vase",
+  "amphora",
+  "ancient pot"
+ ],
+ "emoji": [
+  "🏺"
+ ],
+ "kind": "object",
+ "subject": "a tall clay pot with two handles and black patterns",
+ "about": "People long ago kept oil and water in it.",
+ "shows": [
+  "history",
+  "art",
+  "clay",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "history",
+  "clue": "people long ago made it from clay to hold oil or water",
+  "stand_in": "🏺"
+ }
+}

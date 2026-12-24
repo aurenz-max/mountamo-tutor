@@ -32,7 +32,7 @@ function Display({ params, lumina }) {
             <ellipse cx="430" cy="322" rx="140" ry="20" fill="#000" opacity="0.16" />
           </g>
           <g id="plate" onClick={takeOff} style={{ cursor: 'pointer' }}><rect x="300" y="160" width="260" height="180" fill="#fff" fillOpacity="0.001" /><ellipse cx="430" cy="314" rx="136" ry="20" fill="#3a4c70" stroke="#94a3b8" strokeWidth="4" /><ellipse cx="430" cy="311" rx="96" ry="11" fill="none" stroke="#cbd5e1" strokeWidth="3" />{stack.map((f, i) => <g key={i} transform={`translate(430 ${placed[i]})`}>{layer(f)}</g>)}</g>
-          {foods.map((f, i) => <g key={f} id={'food-' + f} onClick={() => add(f)} style={{ cursor: 'pointer' }} transform={`translate(${340 + (i - (foods.length - 1) / 2) * 158} 404)`}><rect x="-72" y="-44" width="144" height="96" rx="14" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="3" /><text y="5" textAnchor="middle" dominantBaseline="central" fontSize="70" style={{ pointerEvents: 'none' }}>{ICON[f]}</text></g>)}
+          {foods.map((f, i) => <g key={f} id={'food-' + f} onClick={() => add(f)} style={{ cursor: 'pointer' }} transform={`translate(${340 + (i - (foods.length - 1) / 2) * 158} 404)`}><rect x="-72" y="-44" width="144" height="96" rx="14" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="3" /><Drawn y="5" textAnchor="middle" dominantBaseline="central" fontSize="84" style={{ pointerEvents: 'none' }}>{ICON[f]}</Drawn></g>)}
         </g>
       </svg>
     </Panel>
