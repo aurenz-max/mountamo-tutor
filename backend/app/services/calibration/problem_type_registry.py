@@ -963,6 +963,15 @@ PROBLEM_TYPE_REGISTRY: Dict[str, Dict[str, PriorConfig]] = {
     "open-builder": {
         "build_to_goal": PriorConfig(0.0, "Build to the goal"),
     },
+    "world-globe": {
+        "find_place": PriorConfig(-1.0, "Spin a real globe with one finger and tap a named continent, country or state"),
+        "true_size": PriorConfig(-0.5, "Slide one place over another on the globe at true size and choose the one that is really bigger"),
+        "place_piece": PriorConfig(0.0, "Drag a continent, country or state, cut out in its true shape and size, to where it belongs on the globe"),
+        "name_place": PriorConfig(0.5, "Say the name of the continent, country or state that glows on the globe"),
+        "mystery_place": PriorConfig(1.0, "Work out which country or state fits checked clues about its land, life and neighbors, and tap it"),
+        "fly_in": PriorConfig(1.5, "Fly from space to a place through what holds it: tap its continent, then its country, then the state"),
+        "neighbors": PriorConfig(2.0, "Tap every country or state that shares a border with the glowing one, all the way around"),
+    },
     "map-explorer": {
         "find_on_globe": PriorConfig(-1.0, "Spin a globe and tap a named continent or ocean"),
         "find_by_direction": PriorConfig(-0.5, "Find the place in a named compass direction from another place on a town map"),

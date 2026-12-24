@@ -1,0 +1,86 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "true_size",
+ "data": {
+  "title": "How Big Countries Are",
+  "description": "Let’s explore the globe and compare the sizes of countries together!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "true_size",
+    "scope": {
+     "kind": "country",
+     "parent": null
+    },
+    "targetId": "MDG",
+    "pair": [
+     "DEU",
+     "MDG"
+    ],
+    "instruction": "Which is really bigger: Germany or Madagascar?"
+   },
+   {
+    "id": "globe-2",
+    "type": "true_size",
+    "scope": {
+     "kind": "country",
+     "parent": null
+    },
+    "targetId": "TUR",
+    "pair": [
+     "TUR",
+     "FIN"
+    ],
+    "instruction": "Which is really bigger: Turkey or Finland?",
+    "wonder": "Turkey’s Cappadocia has strange rocky towers, and people sometimes float above them in colorful hot-air balloons."
+   },
+   {
+    "id": "globe-3",
+    "type": "true_size",
+    "scope": {
+     "kind": "country",
+     "parent": null
+    },
+    "targetId": "CHL",
+    "pair": [
+     "SWE",
+     "CHL"
+    ],
+    "instruction": "Which is really bigger: Sweden or Chile?",
+    "wonder": "Chile stretches between the Andes Mountains and the Pacific Ocean, with snowy peaks and dry deserts."
+   },
+   {
+    "id": "globe-4",
+    "type": "true_size",
+    "scope": {
+     "kind": "country",
+     "parent": null
+    },
+    "targetId": "EGY",
+    "pair": [
+     "UKR",
+     "EGY"
+    ],
+    "instruction": "Which is really bigger: Ukraine or Egypt?",
+    "wonder": "Egypt’s Nile River winds past green farms and ancient pyramids through the dry desert."
+   },
+   {
+    "id": "globe-5",
+    "type": "true_size",
+    "scope": {
+     "kind": "country",
+     "parent": null
+    },
+    "targetId": "KEN",
+    "pair": [
+     "KEN",
+     "ITA"
+    ],
+    "instruction": "Which is really bigger: Kenya or Italy?",
+    "wonder": "Kenya’s open grasslands are home to elephants, giraffes, and zebras beneath wide African skies."
+   }
+  ],
+  "challengeType": "true_size"
+ }
+}

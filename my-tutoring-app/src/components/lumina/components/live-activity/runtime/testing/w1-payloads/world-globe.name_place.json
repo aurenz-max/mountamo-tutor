@@ -1,0 +1,85 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "name_place",
+ "data": {
+  "title": "Explore the Continents",
+  "description": "Come explore the continents and see what you can discover on the globe!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "name_place",
+    "scope": {
+     "kind": "continent",
+     "parent": null
+    },
+    "targetId": "africa",
+    "instruction": "Look at the glowing continent. What is its name?",
+    "wonder": "Africa has the Sahara’s wide sandy dunes and rainforests where gorillas live."
+   },
+   {
+    "id": "globe-2",
+    "type": "name_place",
+    "scope": {
+     "kind": "continent",
+     "parent": null
+    },
+    "targetId": "asia",
+    "instruction": "Look at the glowing continent. What is its name?",
+    "wonder": "Asia is home to snow leopards that pad across rocky Himalayan slopes."
+   },
+   {
+    "id": "globe-3",
+    "type": "name_place",
+    "scope": {
+     "kind": "continent",
+     "parent": null
+    },
+    "targetId": "oceania",
+    "instruction": "Look at the glowing continent. What is its name?",
+    "wonder": "Australia has kangaroos that hop across open grasslands and dry bushland."
+   },
+   {
+    "id": "globe-4",
+    "type": "name_place",
+    "scope": {
+     "kind": "continent",
+     "parent": null
+    },
+    "targetId": "europe",
+    "instruction": "Look at the glowing continent. What is its name?",
+    "wonder": "It is north of the equator, on the east side of the Atlantic Ocean."
+   },
+   {
+    "id": "globe-5",
+    "type": "name_place",
+    "scope": {
+     "kind": "continent",
+     "parent": null
+    },
+    "targetId": "north_america",
+    "instruction": "Look at the glowing continent. What is its name?",
+    "wonder": "North America has vast forests where moose browse on leaves and twigs."
+   }
+  ],
+  "challengeType": "name_place",
+  "tour": [
+   {
+    "id": "africa",
+    "fact": "Africa has the Sahara’s wide sandy dunes and rainforests where gorillas live."
+   },
+   {
+    "id": "asia",
+    "fact": "Asia is home to snow leopards that pad across rocky Himalayan slopes."
+   },
+   {
+    "id": "oceania",
+    "fact": "Australia has kangaroos that hop across open grasslands and dry bushland."
+   },
+   {
+    "id": "europe",
+    "fact": "It is north of the equator, on the east side of the Atlantic Ocean."
+   }
+  ]
+ }
+}

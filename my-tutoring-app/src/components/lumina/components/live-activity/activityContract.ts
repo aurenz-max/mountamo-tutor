@@ -147,6 +147,7 @@ import { airplaneDioramaBoss } from '../../primitives/visual-primitives/engineer
 import { constructionSiteDioramaBoss } from '../../primitives/visual-primitives/engineering/constructionSiteDiorama.boss';
 import { skidSteerYardBoss } from '../../primitives/visual-primitives/engineering/skidSteerYard.boss';
 import { machineWorkshopBoss } from '../../primitives/visual-primitives/engineering/machineWorkshop.boss';
+import { worldGlobeBoss } from '../../primitives/visual-primitives/history/worldGlobe.boss';
 import { mapExplorerBoss } from '../../primitives/visual-primitives/history/mapExplorer.boss';
 import { flightForcesExplorerBoss } from '../../primitives/visual-primitives/engineering/flightForcesExplorer.boss';
 import { constructionSequencePlannerBoss } from '../../primitives/visual-primitives/engineering/constructionSequencePlanner.boss';
@@ -338,6 +339,7 @@ export const LIVE_ADAPTERS = {
   'construction-site-diorama': bossAdapter(constructionSiteDioramaBoss),
   'skid-steer-yard': bossAdapter(skidSteerYardBoss),
   'machine-workshop': bossAdapter(machineWorkshopBoss),
+  'world-globe': bossAdapter(worldGlobeBoss),
   'map-explorer': bossAdapter(mapExplorerBoss),
   'flight-forces-explorer': bossAdapter(flightForcesExplorerBoss),
   'construction-sequence-planner': bossAdapter(constructionSequencePlannerBoss),

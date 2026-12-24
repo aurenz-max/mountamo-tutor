@@ -19,6 +19,7 @@ import React, { useState, useMemo } from 'react';
 import { CuratorCompanion } from './CuratorCompanion';
 import EraExplorer from '../primitives/visual-primitives/history/EraExplorer';
 import CauseEffectChain from '../primitives/visual-primitives/history/CauseEffectChain';
+import WorldGlobe from '../primitives/visual-primitives/history/WorldGlobe';
 import MapExplorer from '../primitives/visual-primitives/history/MapExplorer';
 import { TesterWorkspace } from './live-activity/TesterWorkspace';
 import { EvaluationProvider, useEvaluationContext } from '../evaluation';
@@ -30,7 +31,9 @@ interface HistoryPrimitivesTesterProps {
   onBack: () => void;
 }
 
-type PrimitiveType = 'era-explorer' | 'cause-effect-chain' | 'map-explorer';
+type PrimitiveType = 'era-explorer' | 'cause-effect-chain' | 'map-explorer' | 'world-globe';
+/** Bound to the teaching workspace only: previewed with the offline lever bench or the Live tutor. */
+const WORKSPACE_ONLY: readonly PrimitiveType[] = ['map-explorer', 'world-globe'];
 type GradeLevel = 'kindergarten' | '1' | '2' | '3' | '4' | '5' | '6';
 
 const PRIMITIVE_OPTIONS: Array<{
@@ -41,6 +44,7 @@ const PRIMITIVE_OPTIONS: Array<{
 }> = [
   { value: 'era-explorer', label: 'Era Explorer', icon: '🏛️', topic: 'Life in pioneer times' },
   { value: 'cause-effect-chain', label: 'Cause & Effect Chain', icon: '🔗', topic: 'Why towns grew along the railroad' },
+  { value: 'world-globe', label: 'World Globe', icon: '🌍', topic: 'Countries of South America' },
   { value: 'map-explorer', label: 'Map Explorer', icon: '🧭', topic: 'Using a compass rose to find places on a map' },
 ];
 
@@ -81,6 +85,16 @@ const PrimitiveRenderer: React.FC<{
         <EraExplorer
           data={{
             ...(data as Parameters<typeof EraExplorer>[0]['data']),
+            instanceId: (data as { instanceId: string }).instanceId,
+            onEvaluationSubmit,
+          }}
+        />
+      );
+    case 'world-globe':
+      return (
+        <WorldGlobe
+          data={{
+            ...(data as Parameters<typeof WorldGlobe>[0]['data']),
             instanceId: (data as { instanceId: string }).instanceId,
             onEvaluationSubmit,
           }}
@@ -146,6 +160,17 @@ const EvaluationResultsPanel: React.FC<{ lastResult: PrimitiveEvaluationResult |
           <span>Attempts: {metrics.attemptsCount}</span>
           <span>Avg attempts: {metrics.averageAttemptsPerChallenge.toFixed(1)}</span>
           <span>Hints viewed: {metrics.hintsViewed}</span>
+          <span>Accuracy: {metrics.overallAccuracy.toFixed(0)}%</span>
+        </div>
+      )}
+
+      {metrics?.type === 'world-globe' && (
+        <div className="grid grid-cols-2 gap-1 text-xs text-slate-400">
+          <span>Mode: {metrics.challengeType}</span>
+          <span>Correct: {metrics.correctCount}/{metrics.totalChallenges}</span>
+          <span>First try: {metrics.firstTryCount}</span>
+          <span>Attempts: {metrics.attemptsCount}</span>
+          <span>Places met: {metrics.placesMet}</span>
           <span>Accuracy: {metrics.overallAccuracy.toFixed(0)}%</span>
         </div>
       )}
@@ -443,7 +468,7 @@ const HistoryPrimitivesTesterContent: React.FC<HistoryPrimitivesTesterProps> = (
             )}
 
             {generatedData != null && (
-              selectedPrimitive === 'map-explorer' ? (
+              WORKSPACE_ONLY.includes(selectedPrimitive) ? (
                 <div className="space-y-3">
                   <div role="radiogroup" aria-label="Tutor" className="flex w-fit rounded-lg border border-slate-600 text-xs">
                     {(['offline', 'live'] as const).map(m => (
