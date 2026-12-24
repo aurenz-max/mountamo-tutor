@@ -22928,12 +22928,13 @@
    "words": [
     "hot",
     "overheated",
-    "exhausted"
+    "sweating",
+    "sweaty"
    ],
    "emoji": [
     "🥵"
    ],
-   "subject": "a child who is much too hot, red and sweating",
+   "subject": "a child who is much too hot in the sun, wiping sweat from the forehead",
    "about": "How you feel in the summer sun.",
    "kind": "person",
    "shows": [
@@ -22949,9 +22950,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "3b303e292c04a6b8.webp",
-     "width": 425,
-     "height": 470
+     "file": "7a947ec9e30c6e6a.webp",
+     "width": 456,
+     "height": 484
     }
    },
    "source": {
@@ -22959,7 +22960,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "A child panting from the heat"
+   "named": "Feeling hot"
   },
   {
    "id": "hot-spring-drawing",
