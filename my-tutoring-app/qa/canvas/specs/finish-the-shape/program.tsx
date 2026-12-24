@@ -76,28 +76,31 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Pegboard" caption={removable ? 'Tap a peg to take it out. Tap a hole to put a peg in.' : 'Tap a hole to put a peg in. Tap a peg you put in to take it out.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
-        <rect x={OX - 36} y={OY - 34} width={(COLS - 1) * S + 72} height={(ROWS - 1) * S + 68} rx="14" fill="#a16207" stroke="#78350f" strokeWidth="3" />
+        <Art.Scene w={W} h={H} place="table" life={false} decor={false} />
+        <rect x={OX - 28} y={OY - 22} width={(COLS - 1) * S + 72} height={(ROWS - 1) * S + 66} rx="14" fill="#000" opacity="0.45" /><rect x={OX - 36} y={OY - 34} width={(COLS - 1) * S + 72} height={(ROWS - 1) * S + 68} rx="12" fill="#8a5a2c" /><rect x={OX - 36} y={OY - 34} width={(COLS - 1) * S + 72} height={(ROWS - 1) * S + 68} rx="12" fill={Art.fill.shade} opacity="0.7" />
+        {/* long grain between the rows of holes, and a lit rim */}
+        {Array.from({ length: ROWS - 1 }, (_, r) => <path key={r} d={`M ${OX - 32} ${Y(r) + 24} Q ${OX + 130} ${Y(r) + 17 + (r % 3) * 5} ${OX + 230} ${Y(r) + 25} T ${OX + 432} ${Y(r) + 22}`} fill="none" stroke="#3b2210" strokeOpacity="0.35" strokeWidth="2" style={{ pointerEvents: 'none' }} />)}<rect x={OX - 35} y={OY - 33} width={(COLS - 1) * S + 70} height={(ROWS - 1) * S + 66} rx="11" fill="none" stroke="#e8b883" strokeOpacity="0.75" strokeWidth="2" style={{ pointerEvents: 'none' }} />
         {fold !== null && <line x1={X(fold)} x2={X(fold)} y1={OY - 30} y2={Y(ROWS - 1) + 30} stroke="#fef3c7" strokeWidth="2.5" strokeDasharray="8 6" />}
         {Array.from({ length: COLS * ROWS }, (_, k) => {
           const c = k % COLS, r = Math.floor(k / COLS), key = c + ',' + r;
           if (pegs.includes(key)) return null;
           return <g key={key} id={`hole-${c}-${r}`} onClick={() => tapHole(c, r)} style={{ cursor: 'pointer' }}>
             <circle cx={X(c)} cy={Y(r)} r="23" fill="transparent" />
-            <circle cx={X(c)} cy={Y(r)} r="6" fill="#422006" />
+            <circle cx={X(c)} cy={Y(r)} r="6.5" fill="#1d0f05" /><path d={`M ${X(c) - 6} ${Y(r) + 2.5} A 6.5 6.5 0 0 0 ${X(c) + 6} ${Y(r) + 2.5}`} fill="none" stroke="#f0c48e" strokeOpacity="0.75" strokeWidth="1.6" />
           </g>;
         })}
-        {hull.length >= 2 && <path d={hull.map((p, i) => `${i ? 'L' : 'M'} ${X(p[0])} ${Y(p[1])}`).join(' ') + (hull.length >= 3 ? ' Z' : '')}
-          fill="none" stroke="#22d3ee" strokeWidth="6" strokeLinejoin="round" style={{ pointerEvents: 'none' }} />}
+        {/* the rubber band: its shadow on the board, the band, and the light along it */}
+        {hull.length >= 2 && [['#1a0f05', 7, 0.5, 4], ['#0e7f96', 8, 1, 0], ['#22d3ee', 5.5, 1, 0], ['#c5f7ff', 1.6, 0.85, -1]].map(([col, w, o, dy]) => <path key={w} transform={`translate(${dy > 0 ? 3 : 0} ${dy})`} d={hull.map((p, i) => `${i ? 'L' : 'M'} ${X(p[0])} ${Y(p[1])}`).join(' ') + (hull.length >= 3 ? ' Z' : '')}
+          fill="none" stroke={col} strokeOpacity={o} strokeWidth={w} strokeLinejoin="round" style={{ pointerEvents: 'none' }} />)}
         {pegs.map(k => {
           const [c, r] = k.split(',').map(Number);
           const fixed = given.includes(k) && !removable;
           return <g key={k} id={`peg-${c}-${r}`} onClick={() => tapPeg(k)} style={{ cursor: fixed ? 'default' : 'pointer' }}>
             <circle cx={X(c)} cy={Y(r)} r="23" fill="transparent" />
-            <circle cx={X(c)} cy={Y(r)} r="11" fill={fixed ? '#94a3b8' : '#e2e8f0'} stroke="#1e293b" strokeWidth="3" />
+            <g style={{ pointerEvents: 'none' }}><ellipse cx={X(c) + 4} cy={Y(r) + 6} rx="12" ry="10" fill="#120a03" opacity="0.5" /><circle cx={X(c)} cy={Y(r)} r="12" fill={fixed ? '#7c8a9d' : '#e2e8f0'} /><circle cx={X(c)} cy={Y(r)} r="12" fill={Art.fill.sheen} opacity="0.8" /><circle cx={X(c)} cy={Y(r)} r="11.2" fill="none" stroke={fixed ? '#cbd5e1' : '#ffffff'} strokeWidth="1.8" /></g>
           </g>;
         })}
-        <rect x="518" y="34" width="144" height="160" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <path d="M 526 42 H 670 V 204 Q 600 212 526 202 Z" fill="#000" opacity="0.4" /><rect x="518" y="34" width="144" height="160" rx="5" fill="#233452" /><rect x="518" y="34" width="144" height="160" rx="5" fill={Art.fill.shade} opacity="0.5" /><rect x="519" y="35" width="142" height="158" rx="4" fill="none" stroke="#8fb0e6" strokeWidth="2" />
         <g transform={`translate(590, 112) rotate(${Number(card.turn) || 0})`}>
           <path d={cardPath} fill="none" stroke="#22d3ee" strokeWidth="4" strokeLinejoin="round" />
         </g>

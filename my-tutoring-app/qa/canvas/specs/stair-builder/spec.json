@@ -21,7 +21,8 @@
   "polish": [
     "Written by Claude Code from hopper entry stair-builder (12-07). The robot climb of the entry is not built: Check judges the built steps and the dial. Given steps are wood, the child's steps cyan.",
     "Blocks stack in fives with a gap after each five, so a tall step can be counted in fives.",
-    "Eval 12-07: problems 3 and 4 asks shortened to the K-1 word budget."
+    "Eval 12-07: problems 3 and 4 asks shortened to the K-1 word budget.",
+    "2026-12-24: real materials, light and shadows, in the kit's places at night, with the library's drawings. Only the drawing changed; the problems, answers, sizes and touch areas are the same."
   ],
   "problems": [
     {

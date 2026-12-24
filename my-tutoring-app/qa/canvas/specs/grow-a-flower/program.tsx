@@ -91,15 +91,15 @@ function Display({ params, lumina }) {
   const petals = (kind, open) => {
     const s = open ? 1 : 0.001;
     if (kind === 'tulip') return <g style={{ transform: `scale(${open ? 1 : 0.55})`, transition: T }}>
-      <path d="M -22 -6 Q -26 -34 -12 -40 L 0 -26 L 12 -40 Q 26 -34 22 -6 Q 0 8 -22 -6 Z" fill={open ? '#ef4444' : '#65a30d'} style={{ transition: F }} />
+      <path d="M -22 -6 Q -26 -34 -12 -40 L 0 -26 L 12 -40 Q 26 -34 22 -6 Q 0 8 -22 -6 Z" fill={open ? '#e02424' : '#65a30d'} style={{ transition: F }} /><path d="M -22 -6 Q -26 -34 -12 -40 L 0 -26 L 12 -40 Q 26 -34 22 -6 Q 0 8 -22 -6 Z" fill={Art.fill.sheen} stroke={open ? '#ff9d9d' : '#a3e635'} strokeWidth="1.4" strokeLinejoin="round" />
       <path d="M -8 -8 Q -4 -30 0 -36 Q 4 -30 8 -8 Z" fill={open ? '#f87171' : '#84cc16'} style={{ transition: F }} />
     </g>;
     const big = kind === 'sunflower', n = big ? 14 : 10, r = big ? 30 : 24, c = big ? '#facc15' : '#f472b6', mid = big ? '#78350f' : '#fde047';
     return <g>
       <g style={{ transform: `scale(${s})`, transition: T }}>
-        {Array.from({ length: n }, (_, k) => <ellipse key={k} cx="0" cy={-r * 0.62} rx={big ? 7 : 7} ry={r * 0.52} fill={c} stroke={Art.line(c)} strokeOpacity="0.15" transform={`rotate(${(360 / n) * k})`} />)}
+        {Array.from({ length: n }, (_, k) => <ellipse key={k} cx="0" cy={-r * 0.62} rx={big ? 7 : 7} ry={r * 0.52} fill={c} stroke={Art.line(c)} strokeOpacity="0.8" strokeWidth="1" transform={`rotate(${(360 / n) * k})`} />)}<circle r={r * 1.15} fill={Art.fill.sheen} opacity="0.35" />
       </g>
-      <circle r={open ? (big ? 15 : 10) : 9} fill={open ? mid : '#65a30d'} style={{ transition: F }} />
+      <circle r={open ? (big ? 15 : 10) : 9} fill={open ? mid : '#65a30d'} style={{ transition: F }} /><circle r={open ? (big ? 15 : 10) : 9} fill={Art.fill.sheen} />{open && big && [[-6, -4], [2, -8], [7, 0], [-1, 1], [-7, 5], [3, 8]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.8" fill="#fbbf24" opacity="0.7" />)}
       {!open && <path d="M -9 2 Q 0 -16 9 2" fill="#4d7c0f" />}
     </g>;
   };
@@ -114,11 +114,11 @@ function Display({ params, lumina }) {
     const stem = { bloom: '#16a34a', pale: '#bef264', drowned: '#ca8a04', dry: '#854d0e' }[l];
     return <g style={{ transform: `rotate(${lean}deg)`, transition: T }}>
       <g style={{ transform: `scaleY(${h / 100})`, transition: T }}>
-        <rect x="-4" y="-100" width="8" height="100" rx="4" fill={stem} style={{ transition: F }} />
+        <rect x="-4" y="-100" width="8" height="100" rx="4" fill={stem} style={{ transition: F }} /><rect x="-4" y="-100" width="8" height="100" rx="4" fill={Art.fill.cylinder} />
       </g>
       {[-1, 1].map(side => <g key={side} style={{ transform: `translate(0px, ${-h * 0.42}px) rotate(${side * (40 + leafDown)}deg)`, transition: T }}>
         <path d="M 0 0 Q -18 -32 0 -58 Q 18 -32 0 0 Z" fill={green} stroke={Art.line(green)} strokeOpacity="0.3" strokeWidth="1.5" style={{ transition: F }} />
-        <path d="M 0 -4 L 0 -50" stroke="#14532d" strokeOpacity="0.3" strokeWidth="1.5" />
+        <path d="M 0 0 Q -18 -32 0 -58 Q 18 -32 0 0 Z" fill={Art.fill.cylinder} opacity="0.8" /><path d="M 0 -4 L 0 -50 M 0 -16 l -7 -8 M 0 -16 l 7 -8 M 0 -30 l -7 -8 M 0 -30 l 7 -8" stroke="#14532d" strokeOpacity="0.4" strokeWidth="1.3" />
       </g>)}
       <g style={{ transform: `translate(0px, ${-h}px) rotate(${nod}deg)`, transition: T }}>
         <g transform={`translate(0 -12) scale(${p.size === 'little' ? 1 : 1.25})`}>{petals(p.plant, l === 'bloom')}</g>
@@ -140,8 +140,8 @@ function Display({ params, lumina }) {
       <g style={{ pointerEvents: 'none' }} transform={`translate(0 ${top - 2})`}>{plant(i)}</g>
       <path d={`M ${-s.w / 2} ${top} L ${-s.w / 2 + 12} 0 H ${s.w / 2 - 12} L ${s.w / 2} ${top} Z`} fill="url(#gfClay)" />
       <path d={`M ${-s.w / 2} ${top} L ${-s.w / 2 + 12} 0 H ${s.w / 2 - 12} L ${s.w / 2} ${top} Z`} fill="url(#gfShade)" />
-      <rect x={-s.w / 2 - 6} y={top - 4} width={s.w + 12} height="16" rx="4" fill="#ea8a5a" />
-      <rect x={-s.w / 2 - 6} y={top - 4} width={s.w + 12} height="6" rx="3" fill="#fdba74" opacity="0.8" />
+      <rect x={-s.w / 2 - 6} y={top - 4} width={s.w + 12} height="16" rx="4" fill="#d9703f" /><rect x={-s.w / 2 - 6} y={top - 4} width={s.w + 12} height="16" rx="4" fill={Art.fill.cylinder} stroke="#ffb08a" strokeWidth="1.4" />
+      <rect x={-s.w / 2 - 6} y={top - 4} width={s.w + 12} height="5" rx="2.5" fill="#fdba74" opacity="0.45" />
       <ellipse cx="0" cy={top - 2} rx={s.w / 2 - 2} ry="6" fill={soilFill} style={{ transition: F }} />
       {st === 'dry' && <path d={`M -16 ${top - 3} l 6 3 l 5 -3 M 6 ${top - 1} l 7 -3 l 4 3`} stroke="#92400e" strokeWidth="1.5" fill="none" />}
       {st === 'soaked' && <ellipse cx="0" cy={top - 3} rx={s.w / 2 - 8} ry="4" fill="#7dd3fc" opacity="0.9" />}
@@ -159,14 +159,7 @@ function Display({ params, lumina }) {
       <g {...hold.bind('can-' + i)} aria-label="watering can" transform={`translate(${cx} ${cy}) scale(${-side} 1)`}>
         <rect x="-52" y="-46" width="104" height="92" fill="transparent" />
         <g style={{ pointerEvents: 'none', transform: `rotate(${pouring ? -32 : 0}deg)`, transition: 'transform .25s ease' }}>
-          <path d="M 18 6 L 56 -22 L 62 -16 L 26 14 Z" fill="url(#gfMetal)" stroke="#334155" strokeWidth="2" />
-          <ellipse cx="60" cy="-20" rx="5" ry="9" transform="rotate(40 60 -20)" fill="#94a3b8" stroke="#6eaaff" strokeWidth="2" />
-          <path d="M -24 -24 Q -46 -24 -44 0 Q -42 16 -26 18" fill="none" stroke="#0e7490" strokeWidth="7" strokeLinecap="round" />
-          <rect x="-28" y="-26" width="52" height="50" rx="9" fill={i % 2 ? '#14b8a6' : '#0ea5e9'} stroke="#0c4a6e" strokeWidth="2.5" />
-          <rect x="-28" y="-26" width="52" height="50" rx="9" fill="url(#gfShade)" />
-          <ellipse cx="-2" cy="-26" rx="26" ry="6" fill="#7dd3fc" stroke="#6ed0ff" strokeWidth="2" />
-          <path d="M -18 -36 Q -2 -52 14 -36" fill="none" stroke="#0e7490" strokeWidth="6" strokeLinecap="round" />
-          <rect x="-20" y="-14" width="10" height="28" rx="5" fill="#fff" opacity="0.3" />
+          <g transform="translate(4 0) scale(-1 1)"><Drawn x={0} y={-10} textAnchor="middle" dominantBaseline="middle" fontSize="104" thing="watering-can" style={i % 2 ? { filter: 'hue-rotate(-45deg)' } : undefined} /></g>
         </g>
       </g>
     </g>;
@@ -184,6 +177,7 @@ function Display({ params, lumina }) {
           <linearGradient id="gfClay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c2410c" /><stop offset="0.35" stopColor="#ea7a45" /><stop offset="1" stopColor="#9a3412" /></linearGradient>
           <linearGradient id="gfMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#64748b" /></linearGradient>
           <linearGradient id="gfWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#351d0f" /><stop offset="1" stopColor="#2c180d" /></linearGradient>
+          <clipPath id="gfRoof"><path d="M 4 160 L 138 72 L 272 160 Z" /></clipPath>
           <filter id="gfSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
         </defs>
         <style>{`.gfRays{transform-origin:600px 70px;animation:gfSpin 24s linear infinite}@keyframes gfSpin{to{transform:rotate(360deg)}}
@@ -192,36 +186,21 @@ function Display({ params, lumina }) {
 .gfDrop{animation:gfFall .55s linear infinite}@keyframes gfFall{from{transform:translateY(0);opacity:1}to{transform:translateY(var(--fall));opacity:.6}}
 .gfFly{animation:gfFly 9s ease-in-out infinite}@keyframes gfFly{0%{transform:translate(0,0)}25%{transform:translate(-60px,-24px)}50%{transform:translate(-20px,-50px)}75%{transform:translate(40px,-20px)}100%{transform:translate(0,0)}}
 .gfWing{transform-box:fill-box;transform-origin:50% 100%;animation:gfFlap .25s ease-in-out infinite alternate}@keyframes gfFlap{to{transform:scaleY(.35)}}`}</style>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="url(#gfSky)" />
+        <Art.Scene w={W} h={H} place="garden" ground={350} sun={false} clouds={0} decor={false} life={false}>
         {/* the sun and its light on the garden */}
         <g style={{ pointerEvents: 'none' }}>
-          <circle cx="600" cy="70" r="92" fill="url(#gfGlow)" />
-          <g className="gfRays">{Array.from({ length: 12 }, (_, k) => <path key={k} d="M 600 22 L 594 6 L 606 6 Z" fill="#facc15" transform={`rotate(${k * 30} 600 70)`} />)}</g>
-          <circle cx="600" cy="70" r="34" fill="#fde047" stroke="#f59e0b" strokeWidth="3" />
-          <circle cx="590" cy="60" r="10" fill="#fff" opacity="0.45" />
-          <g className="gfCloud" fill="#fff" opacity="0.95"><circle cx="300" cy="64" r="20" /><circle cx="326" cy="54" r="26" /><circle cx="354" cy="66" r="18" /><rect x="296" y="64" width="62" height="20" rx="10" /></g>
-          <g className="gfCloud" fill="#fff" opacity="0.8" style={{ animationDuration: '40s' }}><circle cx="440" cy="34" r="13" /><circle cx="458" cy="28" r="17" /><circle cx="476" cy="36" r="12" /></g>
-          {/* far hills in haze, then the fence and the grass */}
-          <path d="M 0 300 Q 140 230 300 280 T 680 250 V 340 H 0 Z" fill="#143b45" />
-          <path d="M 0 320 Q 200 270 420 310 T 680 300 V 360 H 0 Z" fill="#153423" opacity="0.6" />
-          {Array.from({ length: 12 }, (_, k) => <g key={k}><rect x={262 + k * 34} y="282" width="18" height="70" rx="3" fill="#f8fafc" /><path d={`M ${262 + k * 34} 284 l 9 -10 l 9 10`} fill="#f8fafc" /></g>)}
-          <rect x="256" y="300" width="420" height="9" fill="#e2e8f0" /><rect x="256" y="330" width="420" height="9" fill="#e2e8f0" />
-          <path d={`M 0 352 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
-          <path d={`M 0 352 H ${W} V 366 H 0 Z`} fill="#153423" />
-          {Array.from({ length: 34 }, (_, k) => <path key={k} d={`M ${8 + k * 20} ${448 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
+          <Art.Sun x={600} y={70} r={34} /><Art.Cloud x={330} y={52} s={0.9} /><Art.Cloud x={462} y={36} s={0.6} />
           <path className="gfBeamPulse" d="M 572 96 L 300 412 L 670 412 L 628 96 Z" fill="url(#gfBeam)" />
         </g>
         {/* the shed: a dark room with an open door */}
         <g style={{ pointerEvents: 'none' }}>
           <ellipse cx="138" cy="428" rx="130" ry="10" fill="#0f172a" opacity="0.25" filter="url(#gfSoft)" />
-          <rect x="24" y="150" width="228" height="276" fill="url(#gfWood)" />
+          <rect x="24" y="150" width="228" height="276" fill="url(#gfWood)" stroke="#a5754a" strokeWidth="1.6" />
           {Array.from({ length: 9 }, (_, k) => <path key={k} d={`M ${24 + k * 25.5} 150 V 426`} stroke="#451a03" strokeOpacity="0.45" strokeWidth="2" />)}
-          <path d="M 8 156 L 138 72 L 268 156 Z" fill="#b91c1c" />
-          <path d="M 8 156 L 138 72 L 268 156 L 256 164 L 138 88 L 20 164 Z" fill="#7f1d1d" />
+          <path d="M 4 160 L 138 72 L 272 160 Z" fill="#a51d1d" /><g clipPath="url(#gfRoof)">{[92, 108, 124, 140, 156].map((y, r) => <g key={y}><path d={`M 0 ${y} H 280`} stroke="#5f0f0f" strokeWidth="2" />{Array.from({ length: 15 }, (_, k) => <path key={k} d={`M ${k * 20 + (r % 2) * 10} ${y} v -16`} stroke="#5f0f0f" strokeWidth="1.6" />)}</g>)}</g><path d="M 4 160 L 138 72 L 272 160 Z" fill={Art.fill.shade} stroke="#ff8f8f" strokeWidth="1.8" strokeLinejoin="round" />
           <rect x="40" y="172" width="196" height="254" rx="4" fill="#1c1917" />
           <path d="M 40 172 H 236 V 196 H 40 Z" fill="#000" opacity="0.4" />
-          <rect x="52" y="238" width="172" height="8" rx="2" fill="#44403c" />
+          <rect x="52" y="238" width="172" height="8" rx="2" fill="#6b4a2c" stroke="#a5754a" strokeWidth="1" />
           <path d="M 70 238 l 6 -22 h 20 l 6 22 Z M 180 238 v -40 M 172 198 h 16 M 188 238 l 10 -30" fill="#57534e" stroke="#cbd5e1" strokeWidth="4" />
         </g>
         <rect {...dnd.zone('shed')} x={ZONES.shed.x + 6} y={ZONES.shed.y} width={ZONES.shed.w - 12} height={ZONES.shed.h - 2} fill="transparent" />
@@ -230,17 +209,14 @@ function Display({ params, lumina }) {
         {/* the shed's own darkness lies over whatever is inside it */}
         <rect x="40" y="172" width="196" height="254" fill="#0c0a09" opacity="0.5" style={{ pointerEvents: 'none' }} />
         <g style={{ pointerEvents: 'none' }}>
-          <rect x="14" y="166" width="26" height="262" fill="#a16207" /><rect x="236" y="166" width="26" height="262" fill="#a16207" />
-          <rect x="14" y="166" width="248" height="16" fill="#ca8a04" />
+          {[14, 236].map(x => <g key={x}><rect x={x} y="166" width="26" height="262" fill={Art.fill.wood} /><rect x={x} y="166" width="26" height="262" fill={Art.fill.cylinder} opacity="0.6" stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 9} 190 V 270 M ${x + 17} 230 V 350 M ${x + 8} 320 V 410`} stroke="#3b1d0a" strokeOpacity="0.5" strokeWidth="1.6" /></g>)}
+          <rect x="10" y="164" width="256" height="20" rx="3" fill={Art.fill.wood} /><rect x="10" y="164" width="256" height="20" rx="3" fill={Art.fill.shade} stroke="#e0a26a" strokeWidth="1.6" />
         </g>
         {pots.map((_, i) => can(i))}
         <g className="gfFly" style={{ pointerEvents: 'none' }}>
-          <g transform="translate(560 220)">
-            <ellipse className="gfWing" cx="-7" cy="-4" rx="8" ry="10" fill="#c084fc" />
-            <ellipse className="gfWing" cx="7" cy="-4" rx="8" ry="10" fill="#e879f9" />
-            <rect x="-1.5" y="-10" width="3" height="14" rx="1.5" fill="#3b0764" />
-          </g>
+          <Drawn x={560} y={216} textAnchor="middle" dominantBaseline="middle" fontSize="34">🦋</Drawn>
         </g>
+        </Art.Scene>
       </svg>
     </Panel>
   );

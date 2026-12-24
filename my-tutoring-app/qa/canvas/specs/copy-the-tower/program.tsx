@@ -28,14 +28,17 @@ function Display({ params, lumina }) {
     setStacks(s => { const out = s.map(c => c.filter(x => x !== i)); if (k >= 0 && out[k].length < 3) out[k] = [...out[k], i]; return out; });
   };
   const brick = (c, s) => <g style={{ pointerEvents: 'none' }}>
-    <path d={`M ${-s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} h ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill={COL[c]} /><path d={`M ${-s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} h ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill="#fff" opacity="0.45" />
-    <path d={`M ${s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} v ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill={COL[c]} /><path d={`M ${s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} v ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill="#000" opacity="0.32" />
-    <rect x={-s / 2} y={-s / 2} width={s} height={s} rx={s * 0.05} fill={COL[c]} stroke="#1e293b" strokeOpacity="0.55" strokeWidth="2.5" /><rect x={-s / 2 + s * 0.14} y={-s / 2 + s * 0.14} width={s * 0.72} height={s * 0.72} rx={s * 0.08} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth={s * 0.05} />
+    <path d={`M ${-s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} h ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill={COL[c]} /><path d={`M ${-s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} h ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill="#fff" opacity="0.5" />
+    <path d={`M ${s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} v ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill={COL[c]} /><path d={`M ${s / 2} ${-s / 2} l ${s * 0.12} ${-s * 0.12} v ${s} l ${-s * 0.12} ${s * 0.12} Z`} fill="#000" opacity="0.42" />
+    <rect x={-s / 2} y={-s / 2} width={s} height={s} rx={s * 0.04} fill={COL[c]} /><rect x={-s / 2} y={-s / 2} width={s} height={s} rx={s * 0.04} fill={Art.fill.shade} opacity="0.3" />
+    {/* a painted wooden block: a pressed-in panel, lit along its lower edge, and a lit top edge */}
+    <rect x={-s / 2 + s * 0.15} y={-s / 2 + s * 0.15} width={s * 0.7} height={s * 0.7} rx={s * 0.08} fill="#000" fillOpacity="0.1" stroke="#000" strokeOpacity="0.28" strokeWidth={s * 0.035} /><path d={`M ${-s * 0.31} ${s * 0.37} H ${s * 0.31} Q ${s * 0.37} ${s * 0.37} ${s * 0.37} ${s * 0.31} V ${-s * 0.3}`} fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth={s * 0.03} strokeLinecap="round" />
+    <path d={`M ${-s / 2 + 2} ${s / 2 - 3} V ${-s / 2 + 1.5} H ${s / 2 - 2}`} fill="none" stroke="#fff" strokeOpacity="0.75" strokeWidth="2.5" strokeLinejoin="round" />
   </g>;
   const block = i => {
     const k = stacks.findIndex(s => s.includes(i)), held = drag && drag.i === i, p = held ? drag : k >= 0 ? { x: cx(k), y: GY - B / 2 - stacks[k].indexOf(i) * B } : home(i);
     return <g key={i} id={'block-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .25s ease-in' }}>
-      {k < 0 && !held && <ellipse cx="6" cy={B / 2 + 2} rx="46" ry="7" fill="#000" opacity="0.25" />}<rect x={-B / 2} y={-B / 2 - 9} width={B + 9} height={B + 9} fill="#fff" fillOpacity="0.001" />{brick(blocks[i], B)}</g>;
+      {k < 0 && !held && <Art.Shadow x={5} y={B / 2} w={B + 26} />}<rect x={-B / 2} y={-B / 2 - 9} width={B + 9} height={B + 9} fill="#fff" fillOpacity="0.001" />{brick(blocks[i], B)}</g>;
   };
   // Lower blocks first, so a block's top face is covered by the one that stands on it.
   const order = blocks.map((_, i) => i).sort((a, b) => Math.max(...stacks.map(s => s.indexOf(a))) - Math.max(...stacks.map(s => s.indexOf(b)))).filter(i => !(drag && drag.i === i));
@@ -45,19 +48,17 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ctSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
-          <linearGradient id="ctDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6f4421" /><stop offset="1" stopColor="#503621" /></linearGradient>
           <clipPath id="ctView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#ctView)">
           <g style={{ pointerEvents: 'none' }}>
-            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#ctSky)" />
-            <path d="M 0 250 Q 150 216 330 240 T 680 226 V 470 H 0 Z" fill="#153423" /><path d="M 0 312 H 680 V 470 H 0 Z" fill="url(#ctDirt)" /><path d="M 0 312 H 680" stroke="#8a6236" strokeWidth="3" opacity="0.6" />
-            {/* a fence of orange and white boards behind the building place */}
-            {[0, 1, 2, 3].map(k => <g key={k} transform={`translate(${338 + k * 86} 262)`}><rect x="36" y="-6" width="8" height="62" fill="#64748b" /><rect x="0" y="0" width="80" height="22" rx="3" fill="#fff" stroke="#cbd5e1" strokeWidth="2" />{[0, 1, 2].map(q => <path key={q} d={`M ${6 + q * 27} 22 l 12 -22 h 12 l -12 22 Z`} fill="#f97316" />)}</g>)}
-            <path d={`M ${GX - 134} ${GY - 4} l 12 -12 H ${GX + 146} l -12 12 Z`} fill="#e2e8f0" stroke="#64748b" strokeWidth="2" strokeLinejoin="round" /><rect x={GX - 134} y={GY - 4} width="268" height="20" rx="3" fill="#b6c0cc" stroke="#64748b" strokeWidth="2" />
+            <Art.Scene w={W} h={H} place="meadow" ground={300} sun={false} moon={false} clouds={0} life={false} decor={false}><Art.Cloud x={590} y={74} s={0.8} /></Art.Scene>
+            <path d="M 0 316 Q 170 302 340 312 T 680 306 V 470 H 0 Z" fill={Art.fill.soil} /><path d="M 0 316 Q 170 302 340 312 T 680 306" fill="none" stroke="#c08a52" strokeOpacity="0.7" strokeWidth="3" />{[[26, 380], [300, 356], [660, 372], [214, 448], [470, 456]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="9" ry="5" fill="#8d6b49" />)}
+            {/* road barriers behind the building place */}
+            {[372, 486, 600].map(x => <Drawn key={x} thing="road-barrier" x={x} y={270} textAnchor="middle" dominantBaseline="middle" fontSize={96} />)}
+            <Art.Shadow x={GX} y={GY + 16} w={300} /><path d={`M ${GX - 134} ${GY - 2} l 14 -14 H ${GX + 148} l -14 14 Z`} fill="#b9c2ce" /><rect x={GX - 134} y={GY - 2} width="268" height="20" rx="2" fill="#7f8b9a" /><rect x={GX - 134} y={GY - 2} width="268" height="20" rx="2" fill={Art.fill.shade} /><path d={`M ${GX - 134} ${GY - 2} H ${GX + 134}`} stroke="#eef3f8" strokeWidth="2" />
             {/* the plan on its board */}
-            <path d="M 60 340 L 84 60 M 262 340 L 238 60" stroke="#7a4a1f" strokeWidth="12" strokeLinecap="round" /><rect x="36" y="38" width="250" height="250" rx="12" fill="#000" opacity="0.18" /><rect x="30" y="30" width="250" height="250" rx="12" fill="#1d4e89" stroke="#6eb0ff" strokeWidth="8" />
+            <Art.Shadow x={155} y={342} w={270} /><path d="M 60 340 L 84 60 M 262 340 L 238 60" stroke="#4a2c14" strokeWidth="15" strokeLinecap="round" /><path d="M 58 339 L 82 60 M 260 339 L 236 60" stroke="#b9814a" strokeWidth="8" strokeLinecap="round" /><rect x="38" y="42" width="248" height="248" rx="8" fill="#000" opacity="0.35" /><rect x="24" y="24" width="262" height="262" rx="10" fill={Art.fill.woodLight} stroke="#5b3517" strokeWidth="2" /><rect x="36" y="36" width="238" height="238" rx="3" fill="#1c4b85" /><rect x="36" y="36" width="238" height="238" rx="3" fill={Art.fill.shade} opacity="0.5" />
             {[1, 2, 3, 4].map(q => <path key={q} d={`M ${30 + q * 50} 36 V 274 M 36 ${30 + q * 50} H 274`} stroke="#fff" strokeOpacity="0.13" strokeWidth="2" />)}<path d="M 56 248 H 254" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
             {plan.map((c, k) => c.map((x, r) => <g key={k + '-' + r} transform={`translate(${152 + (k - mid) * (S + 5)} ${245 - S / 2 - r * S})`}>{brick(x, S)}</g>))}
           </g>

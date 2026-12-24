@@ -15,7 +15,8 @@
     "The bowl always holds a colour that is not in the pattern, and a bead in the bowl never runs out.",
     "Check compares each empty knot with the colour the repeating part puts there. The copy problem is judged knot by knot against the string above it.",
     "Misses: the copy drifts at the end; the bead beside the gap is copied; a gap at the start is filled with the colour of its neighbour.",
-    "Problems with one empty knot are said or shown: the answer is the colour name, and the wrong rule is copying the bead next to the knot."
+    "Problems with one empty knot are said or shown: the answer is the colour name, and the wrong rule is copying the bead next to the knot.",
+    "2026-12-24: real materials, light and shadows, in the kit's places at night, with the library's drawings. Only the drawing changed; the problems, answers, sizes and touch areas are the same."
   ],
   "problems": [
     {

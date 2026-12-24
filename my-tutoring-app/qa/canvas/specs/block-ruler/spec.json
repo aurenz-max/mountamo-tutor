@@ -13,7 +13,8 @@
     "Blocks always start at the red line with the animal, and touch end to end.",
     "Flat, then standing up, then one block longer than the thing, then too many blocks to start with.",
     "The wrong attempt stops a block short, or matches the snake when one more was asked for.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "12-24: the worm, snake, caterpillar and sunflower are the library drawings at the same lengths, the crocodile is drawn to match, the blocks are wooden toy blocks in a tray. Only the drawing changed."
   ],
   "problems": [
     {
