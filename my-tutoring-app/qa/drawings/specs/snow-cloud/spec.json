@@ -1,0 +1,25 @@
+{
+ "id": "snow-cloud",
+ "words": [
+  "snow cloud",
+  "snowing",
+  "snowy"
+ ],
+ "emoji": [
+  "🌨️"
+ ],
+ "kind": "nature",
+ "subject": "a gray cloud with white snowflakes falling",
+ "about": "Snow falls from it when it is very cold.",
+ "shows": [
+  "weather",
+  "winter",
+  "cold",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "on a cold day white flakes fall from it",
+  "stand_in": "🌨️"
+ }
+}

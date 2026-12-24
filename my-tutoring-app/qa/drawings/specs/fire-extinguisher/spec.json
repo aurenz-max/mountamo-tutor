@@ -1,0 +1,24 @@
+{
+ "id": "fire-extinguisher",
+ "words": [
+  "fire extinguisher",
+  "extinguisher"
+ ],
+ "emoji": [
+  "🧯"
+ ],
+ "kind": "object",
+ "subject": "a red fire extinguisher with a black hose",
+ "about": "It sprays foam to put out a small fire.",
+ "shows": [
+  "safety",
+  "fire",
+  "community helpers",
+  "red"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you spray it to put out flames",
+  "stand_in": "🧯"
+ }
+}

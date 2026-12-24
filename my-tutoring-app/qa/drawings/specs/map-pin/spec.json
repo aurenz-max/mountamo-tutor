@@ -1,0 +1,26 @@
+{
+ "id": "map-pin",
+ "words": [
+  "map pin",
+  "location pin",
+  "pin",
+  "marker"
+ ],
+ "emoji": [
+  "📍"
+ ],
+ "kind": "object",
+ "subject": "a red pin that marks a place on a map",
+ "about": "It shows where something is on a map.",
+ "shows": [
+  "maps",
+  "places",
+  "finding",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it shows you a place on a map",
+  "stand_in": "📍"
+ }
+}

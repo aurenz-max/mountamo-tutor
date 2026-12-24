@@ -1,0 +1,23 @@
+{
+ "id": "factory",
+ "words": [
+  "factory"
+ ],
+ "emoji": [
+  "🏭"
+ ],
+ "kind": "place",
+ "subject": "a brick factory with two smoking chimneys",
+ "about": "A big building where people and machines make things.",
+ "shows": [
+  "community",
+  "making things",
+  "machines",
+  "buildings"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "machines make things there",
+  "stand_in": "🏭"
+ }
+}

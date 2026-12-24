@@ -46,3 +46,4 @@ export function paint(name, u, up, side, p) {
   return ['red', grain * (name === 'leg' ? 1.05 + 0.15 * Math.sin(u * 9) : 1)];
 }
 export const creature = { view: { from: [-1.9, 3.0, 7.2], to: [0.0, 0.27, 0.12], fov: 16.5, size: 1000 }, motion: { seconds: 0.8, frames: 18 }, still: 0.12, step: 0.05, fill: 0.24, build, mats, paint, base: 'red', cell: 0.0082 };
+export { views } from './views.mjs';

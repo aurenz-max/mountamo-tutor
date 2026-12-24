@@ -36,3 +36,4 @@ export function paint(name, u, up, side, p, body) {
   return ['green', 1.05 - 0.2 * Math.exp(-((Math.min(f, 1 - f) / 0.08) ** 2))];
 }
 export const creature = { view: { from: [-3.4, 2.4, 5.8], to: [-0.02, 0.26, 0], fov: 16, size: 1000 }, motion: { seconds: 1.8, frames: 20 }, still: 0.3, step: 0.05, fill: 0.26, build, mats, paint, base: 'green', cell: 0.0066 };
+export { views } from './views.mjs';

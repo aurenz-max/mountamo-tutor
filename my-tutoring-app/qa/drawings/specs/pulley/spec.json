@@ -1,0 +1,21 @@
+{
+ "id": "pulley",
+ "words": [
+  "pulley"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a pulley wheel lifting a wooden crate on a rope",
+ "about": "A wheel and a rope that make lifting easier.",
+ "shows": [
+  "tools",
+  "pushes and pulls",
+  "building",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "tools",
+  "clue": "its wheel and rope lift heavy things",
+  "stand_in": ""
+ }
+}

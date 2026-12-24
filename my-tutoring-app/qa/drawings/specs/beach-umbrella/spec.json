@@ -1,0 +1,25 @@
+{
+ "id": "beach-umbrella",
+ "words": [
+  "beach umbrella",
+  "umbrella",
+  "parasol"
+ ],
+ "emoji": [
+  "⛱️"
+ ],
+ "kind": "object",
+ "subject": "a yellow and blue beach umbrella in the sand",
+ "about": "It makes shade on a hot day.",
+ "shows": [
+  "beach",
+  "summer",
+  "shade",
+  "letter U"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it makes shade at the beach on a hot day",
+  "stand_in": "⛱️"
+ }
+}

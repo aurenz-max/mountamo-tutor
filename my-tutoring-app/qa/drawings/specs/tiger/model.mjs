@@ -35,3 +35,4 @@ export function paint(name, u, up, side, p, body) {
   return put(low ? 'white' : 'coat', band(p[0] * 34 + wave, (0.12 + 0.2 * fork) * ease(clamp((y - 0.6) / 0.14))));
 }
 export const creature = { view: { from: [-5.6, 2.0, 7.6], to: [0.1, 0.72, 0], fov: 17.5, size: 1000 }, motion: { seconds: 1.2, frames: 20 }, still: 0.36, step: 0.055, fill: 0.22, build, mats, paint, base: 'coat', cell: 0.0098 };
+export { views } from './views.mjs';

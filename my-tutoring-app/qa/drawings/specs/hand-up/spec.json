@@ -1,0 +1,26 @@
+{
+ "id": "hand-up",
+ "words": [
+  "pointing up",
+  "up",
+  "finger pointing up",
+  "pointing finger"
+ ],
+ "emoji": [
+  "👆"
+ ],
+ "kind": "body",
+ "subject": "a hand with one finger pointing up",
+ "about": "One finger points up to show where to look.",
+ "shows": [
+  "directions",
+  "look up",
+  "fingers",
+  "letter U"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "it shows you to look at the sky",
+  "stand_in": "👆"
+ }
+}

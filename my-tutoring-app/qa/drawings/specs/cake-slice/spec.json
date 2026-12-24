@@ -1,0 +1,26 @@
+{
+ "id": "cake-slice",
+ "words": [
+  "slice of cake",
+  "cake",
+  "piece of cake",
+  "strawberry cake"
+ ],
+ "emoji": [
+  "🍰"
+ ],
+ "kind": "food",
+ "subject": "a slice of strawberry cake",
+ "about": "One piece cut from a cake, with cream and a strawberry.",
+ "shows": [
+  "food",
+  "dessert",
+  "birthday",
+  "sharing"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is one sweet piece with a strawberry on top",
+  "stand_in": "🍰"
+ }
+}

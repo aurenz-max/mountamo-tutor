@@ -1,0 +1,25 @@
+{
+ "id": "clapperboard",
+ "words": [
+  "clapperboard",
+  "movie clapper",
+  "film slate"
+ ],
+ "emoji": [
+  "🎬"
+ ],
+ "kind": "object",
+ "subject": "a movie clapperboard with striped arms",
+ "about": "Someone claps it when a movie scene begins.",
+ "shows": [
+  "movies",
+  "stories",
+  "acting",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "someone claps it shut when a movie begins",
+  "stand_in": "🎬"
+ }
+}

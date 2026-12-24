@@ -1,0 +1,26 @@
+{
+ "id": "steam-train",
+ "words": [
+  "steam train",
+  "steam engine",
+  "steam locomotive"
+ ],
+ "emoji": [
+  "🚂"
+ ],
+ "kind": "vehicle",
+ "subject": "a red and black steam train engine",
+ "about": "Its fire boils water, and the steam turns its wheels.",
+ "shows": [
+  "trains",
+  "vehicles",
+  "rails",
+  "steam",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it puffs steam and goes along rails",
+  "stand_in": "🚂"
+ }
+}

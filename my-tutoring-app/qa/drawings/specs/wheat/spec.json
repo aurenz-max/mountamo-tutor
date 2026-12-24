@@ -1,0 +1,24 @@
+{
+ "id": "wheat",
+ "words": [
+  "wheat",
+  "grain"
+ ],
+ "emoji": [
+  "🌾"
+ ],
+ "kind": "plant",
+ "subject": "three golden ears of ripe wheat",
+ "about": "A grass with seeds that are ground into flour for bread.",
+ "shows": [
+  "plants",
+  "farming",
+  "harvest",
+  "flour"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "farmers grow it to make flour for bread",
+  "stand_in": "🌾"
+ }
+}

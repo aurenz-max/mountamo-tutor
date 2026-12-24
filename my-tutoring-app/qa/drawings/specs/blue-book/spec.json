@@ -1,0 +1,24 @@
+{
+ "id": "blue-book",
+ "words": [
+  "blue book",
+  "book"
+ ],
+ "emoji": [
+  "📘"
+ ],
+ "kind": "object",
+ "subject": "a blue book with a gold star",
+ "about": "A book to read, with a blue cover.",
+ "shows": [
+  "reading",
+  "school",
+  "blue",
+  "colors"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you open it and read",
+  "stand_in": "📘"
+ }
+}

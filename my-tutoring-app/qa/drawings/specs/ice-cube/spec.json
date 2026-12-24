@@ -1,0 +1,24 @@
+{
+ "id": "ice-cube",
+ "words": [
+  "ice cube",
+  "ice"
+ ],
+ "emoji": [
+  "🧊"
+ ],
+ "kind": "nature",
+ "subject": "one clear ice cube",
+ "about": "Water that froze hard in the cold.",
+ "shows": [
+  "cold",
+  "frozen water",
+  "letter I",
+  "melting"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "it is frozen water and it is very cold",
+  "stand_in": "🧊"
+ }
+}

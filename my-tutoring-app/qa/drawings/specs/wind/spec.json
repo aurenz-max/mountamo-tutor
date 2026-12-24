@@ -1,0 +1,25 @@
+{
+ "id": "wind",
+ "words": [
+  "wind",
+  "breeze",
+  "blowing wind"
+ ],
+ "emoji": [
+  "🌬️"
+ ],
+ "kind": "nature",
+ "subject": "a cloud with a face that blows the wind",
+ "about": "Air that moves. You can feel it but you cannot see it.",
+ "shows": [
+  "weather",
+  "air",
+  "moving air",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "you can feel it blow but you cannot see it",
+  "stand_in": "🌬️"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "bouquet",
+ "words": [
+  "bouquet",
+  "bunch of flowers",
+  "flowers"
+ ],
+ "emoji": [
+  "💐"
+ ],
+ "kind": "plant",
+ "subject": "a bunch of flowers wrapped in paper",
+ "about": "Flowers tied together as a present.",
+ "shows": [
+  "flowers",
+  "gifts",
+  "flower shop",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "you give it to someone as a pretty present",
+  "stand_in": "💐"
+ }
+}

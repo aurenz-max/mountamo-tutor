@@ -1,0 +1,22 @@
+{
+ "id": "volcano",
+ "words": [
+  "volcano"
+ ],
+ "emoji": [
+  "🌋"
+ ],
+ "kind": "nature",
+ "subject": "a volcano with red lava and a grey cloud of ash",
+ "about": "A mountain that hot melted rock comes out of.",
+ "shows": [
+  "mountains",
+  "rocks",
+  "letter V"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it is a mountain that hot lava comes out of",
+  "stand_in": "🌋"
+ }
+}

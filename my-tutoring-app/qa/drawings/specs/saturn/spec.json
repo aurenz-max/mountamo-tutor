@@ -1,0 +1,23 @@
+{
+ "id": "saturn",
+ "words": [
+  "saturn",
+  "planet saturn"
+ ],
+ "emoji": [
+  "🪐"
+ ],
+ "kind": "nature",
+ "subject": "the planet Saturn, pale gold with wide flat rings",
+ "about": "A giant planet with rings round it.",
+ "shows": [
+  "space",
+  "planets",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it is a planet with rings",
+  "stand_in": "🪐"
+ }
+}
