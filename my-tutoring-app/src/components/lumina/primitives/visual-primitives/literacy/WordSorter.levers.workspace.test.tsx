@@ -12,6 +12,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
+import { shownText } from '../../../components/live-activity/runtime/testing/shownText';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -48,7 +49,7 @@ it('filed_examples: offered once a word is credited; shows only credited words, 
   expect(levers(h)).toEqual(['group_pictures', 'filed_examples']);
   expect(q(h, '[data-lever="filed-word"]')).toHaveLength(0);
   h.dispatch('pull_lever', { lever: 'filed_examples' });
-  expect(q(h, '[data-lever="filed-word"]').map(e => e.textContent)).toEqual(['🐕dog']);
+  expect(q(h, '[data-lever="filed-word"]').map(shownText)).toEqual(['🐕dog']);
   expect(h.dispatch('pull_lever', { lever: 'filed_examples' }).status).not.toBe('ok');
   h.say('Food'); h.feedback('correct', 'advance'); h.confirmVisible();
   expect(q(h, '[data-lever="filed-word"]')).toHaveLength(0);

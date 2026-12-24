@@ -60,9 +60,9 @@ const PLACES: [RegExp, string][] = [
   [/pond|wetland|marsh|swamp|lake|river|stream|freshwater/, 'pond'], [/forest|wood|jungle/, 'forest'], [/grassland|prairie|meadow|savann|garden|field|farm/, 'meadow'],
 ];
 /** The habitat's own place at night, with nothing in it a child could take for one of its living things. A desert or a cave has none, so it keeps a plain ground. */
-const HabitatBackdrop = React.memo(function HabitatBackdrop({ habitat }: { habitat: { name: string; biome: string } }) {
+const HabitatBackdrop = React.memo(function HabitatBackdrop({ habitat }: { habitat: { name?: string; biome?: string } }) {
   // The biome says it best; the name decides only when the biome names no place we paint.
-  const place = [habitat.biome, habitat.name].map((t) => PLACES.find(([r]) => r.test(t.toLowerCase()))?.[1]).find(Boolean);
+  const place = [habitat.biome, habitat.name].map((t) => PLACES.find(([r]) => r.test((t ?? '').toLowerCase()))?.[1]).find(Boolean);
   if (!place) return <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-amber-900/40 to-amber-950/80" />;
   return (
     <svg viewBox="0 0 800 430" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-habitat-place={place}>

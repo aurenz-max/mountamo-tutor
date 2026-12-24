@@ -67,6 +67,7 @@ import PhonicsBlender, { type PhonicsBlenderData } from '../PhonicsBlender';
 import { LiveLessonRuntime } from '../../../../components/live-activity/runtime/LiveLessonRuntime';
 import { LiveRuntimeContext } from '../../../../components/live-activity/runtime/LiveRuntimeContext';
 import { LiveRuntimeSurface } from '../../../../components/live-activity/runtime/LiveRuntimeSurface';
+import { shownText } from '../../../../components/live-activity/runtime/testing/shownText';
 
 /** Phonics blender runs only on the teaching workspace, so it is mounted the way a lesson mounts it. */
 const bound = (data: PhonicsBlenderData) => {
@@ -138,7 +139,7 @@ describe('PhonicsBlender @ PRE (gradeLevel K)', () => {
 
   it('ANSWER-LEAK — the picture is not shown before the child has blended the word', () => {
     render(bound(makeData('K')));
-    expect(screen.queryByText('🐱')).toBeNull();
+    expect(shownText(document.body)).not.toContain('🐱');
   });
 
   it('ANSWER-LEAK — the whole word is never printed as a word before the answer', () => {
@@ -174,7 +175,7 @@ describe('PhonicsBlender @ reader grade (control, Grade 1)', () => {
     render(bound(makeData('1')));
     expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
     expect(screen.queryByRole('button', { name: /Ready to Build/ })).toBeNull();
-    expect(screen.queryByText('🐱')).toBeNull();
+    expect(shownText(document.body)).not.toContain('🐱');
     expect(screen.queryByText('cat')).toBeNull();
   });
 });
