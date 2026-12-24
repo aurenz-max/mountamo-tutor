@@ -212,7 +212,7 @@ export function toSvg(frames, box, { seconds, q: Q = 2 } = {}) {
   const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w * Q} ${h * Q}">`;
   if (frames.length === 1) return `${head}<g data-part="body" stroke-linejoin="round">${art(frames[0])}</g></svg>\n`;
   const n = frames.length, pc = (i) => +((i / n) * 100).toFixed(3);
-  const css = `g{visibility:hidden;animation:${seconds}s step-end infinite}` + frames.map((_, i) => `@keyframes f${i}{0%{visibility:${i ? 'hidden' : 'visible'}}${i ? `${pc(i)}%{visibility:visible}` : ''}${i < n - 1 ? `${pc(i + 1)}%{visibility:hidden}` : ''}}#f${i}{animation-name:f${i}}`).join('') + '#f0{visibility:visible}@media(prefers-reduced-motion:reduce){g{animation:none!important}}';
+  const css = `svg>g{visibility:hidden;animation:${seconds}s step-end infinite}` + frames.map((_, i) => `@keyframes f${i}{0%{visibility:${i ? 'hidden' : 'visible'}}${i ? `${pc(i)}%{visibility:visible}` : ''}${i < n - 1 ? `${pc(i + 1)}%{visibility:hidden}` : ''}}#f${i}{animation-name:f${i}}`).join('') + '#f0{visibility:visible}@media(prefers-reduced-motion:reduce){svg>g{animation:none!important}}';
   return `${head}<style>${css}</style>${frames.map((f, i) => `<g id="f${i}">${art(f, i)}</g>`).join('\n')}</svg>\n`;
 }
 
