@@ -135,6 +135,7 @@ You have Python code execution available. USE IT for every numerical computation
 - Use KaTeX for ALL math (\\frac, \\sqrt, ^{}, \\ln, \\pi, etc.). Wrap inline math in $...$.
 - For currency, prices, or any literal dollar sign in prose, write \`\\$\` (backslash-dollar) — e.g. \`\\$15\`, \`a profit of \\$45\`. Reserve \`$...$\` for math only. Bare \`$\` next to a number (e.g. \`$15\`) will be paired with the next \`$\` and italicize whole sentences.
 - Include a verification or check move when the problem asks for one, OR when sanity-checking the final answer aids understanding.
+- Use the problem's own names and labels. If it labels things A, B and C, call them A, B and C in every move and never renumber them.
 - Keep individual moves focused — no filler, no "as you can see," no recap at the end.
 - Use only the moves the problem needs. Simple elementary examples can have 1-3 moves; do not pad them with setup, recap, or optional verification. Complex problems may need more.
 - For grades 2-3 use concrete words and one short sentence per move; for grades 4-5 use at most two short sentences. Keep essential math; omit teacher-facing commentary.

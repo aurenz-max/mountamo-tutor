@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { activityView, hasEmptyTaskList } from './activityView';
-import { decideFit } from './fitGate';
+import { decideFit, secondIsBetter, type FitVerdict } from './fitGate';
 
 describe('activityView', () => {
   it('keeps prompts and answer keys, drops scaffolding text and ids', () => {
@@ -50,6 +50,19 @@ describe('decideFit', () => {
 
   it('fails an activity with no tasks, so the slot is redrawn', () => {
     expect(decideFit(null, [], undefined, true).pass).toBe(false);
+  });
+});
+
+describe('secondIsBetter', () => {
+  const v = (notes: number, teaches: number | null) => ({ notes: Array(notes).fill('x'), teaches }) as unknown as FitVerdict;
+
+  it('prefers fewer failures, then the attempt closer to the objective', () => {
+    expect(secondIsBetter(v(2, 0.1), v(1, 0.05))).toBe(true);
+    expect(secondIsBetter(v(1, 0.05), v(2, 0.19))).toBe(false);
+    // The excavator quiz of 2026-12-23: both failed, and the redraw had lost the card-ordering task.
+    expect(secondIsBetter(v(1, 0.17), v(1, 0.07))).toBe(false);
+    expect(secondIsBetter(v(1, 0.07), v(1, 0.17))).toBe(true);
+    expect(secondIsBetter(v(1, null), v(1, null))).toBe(true);
   });
 });
 

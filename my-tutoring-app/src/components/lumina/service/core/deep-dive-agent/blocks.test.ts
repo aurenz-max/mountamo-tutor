@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockIssues, blockTools, buildBlock, visibleText, type BlockContext } from './blocks';
+import { blockIssues, blockTools, buildBlock, liftCommon, visibleText, type BlockContext } from './blocks';
 import { drawShapes, lessonChecks } from './lesson';
 import { readerChoice, readVerdicts, studentView } from './review';
 import { choiceOf, drawnValues, isEvaluableBlock } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
@@ -15,6 +15,19 @@ const built = <T extends DeepDiveBlock>(b: DeepDiveBlock | { error: string }) =>
 };
 
 describe('deep-dive agent blocks', () => {
+  it('finds the section, ideas and label a model wrote inside the question (excavator lesson, 2026-12-23)', () => {
+    const { section, ideas, ...words } = common;
+    const check = { question: 'Which part helps it travel?', answer: 'Tracks', distractors: ['Bucket', 'Cab', 'Boom'], explanation: 'Tracks move it.', section: 2, ideas: ['2.2'], replaceIndex: 4, ...words };
+    const args = liftCommon({ check });
+    expect(args).toMatchObject({ section: 2, ideas: ['2.2'], label: 'Check', replaceIndex: 4 });
+    expect(built<MultipleChoiceBlockData>(buildBlock('multiple-choice', args, ctx))).toMatchObject({ section: 1, ideas: ['2.2'], label: 'Check' });
+    // A check's item arrives as JSON text, and fields already at the top win.
+    expect(liftCommon({ section: 1, item: JSON.stringify({ section: 3, ideas: ['1.1'] }) })).toMatchObject({ section: 1, ideas: ['1.1'] });
+    expect(liftCommon({ item: 'not json' })).toEqual({ item: 'not json' });
+    expect(section).toBe(1);
+    expect(ideas).toEqual(['1.1']);
+  });
+
   it('keeps the agent-given answer correct after code shuffles the options', () => {
     const b = built<MultipleChoiceBlockData>(mc('the leaves', ['the roots', 'the stem', 'the flower']));
     expect(b.options[b.correctIndex]).toBe('the leaves');

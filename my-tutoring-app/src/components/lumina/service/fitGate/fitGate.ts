@@ -161,7 +161,11 @@ export async function judgeFit(payload: unknown, target: FitTarget, attempt = 0)
   return verdict;
 }
 
-const failures = (v: FitVerdict) => v.notes.length;
+/** Fewer failures wins; when both fail as much, the one closer to the objective. */
+export function secondIsBetter(first: FitVerdict, second: FitVerdict): boolean {
+  if (first.notes.length !== second.notes.length) return second.notes.length < first.notes.length;
+  return (second.teaches ?? 1) >= (first.teaches ?? 0);
+}
 
 /**
  * Generate, judge, and redraw once on failure. `generate(notes)` receives the
@@ -187,7 +191,7 @@ export async function generateWithFitGate<T>(
   }
   if (!second) return { result: first, verdict: v1 };
   const v2 = await judgeFit(second, target, 1);
-  const keepSecond = failures(v2) <= failures(v1);
+  const keepSecond = secondIsBetter(v1, v2);
   console.log(`[FitGate] ${tag} redraw ${v2.pass ? 'pass' : 'still failing'}; shipping attempt ${keepSecond ? 2 : 1}`);
   return keepSecond ? { result: second, verdict: v2 } : { result: first, verdict: v1 };
 }
