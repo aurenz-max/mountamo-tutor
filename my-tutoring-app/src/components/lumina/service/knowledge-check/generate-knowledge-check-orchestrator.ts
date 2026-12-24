@@ -234,13 +234,15 @@ Insets are rendered ABOVE the problem and make the question richer. Only use whe
 ${preReaderAudience ? `- **arrangement** (kindergarten only): a set of identical objects drawn on screen (1-10, in a row, ten-frame, or scattered; some may be crossed out). REQUIRED for any question that asks how many, counts a group, or says "there are N" things: the child counts what is drawn. The brief names the object and how many to draw.
 ` : ''}- **null**: No inset — plain text problem. Perfectly fine for many topics. Don't force insets where they don't add value.${preReaderAudience ? ' At kindergarten nothing else is shown but the option pictures: a brief with no inset must never ask about a picture, a group, or a count of things.' : ''}
 
-## Available Visual Types (Picture Evidence)
+${gradeOne ? `## Available Visual Types (Picture Evidence)
 Visuals render ABOVE the question using existing component renderers. They are NOT prose prompts:
 - **object-collection**: exactly 3 visible emoji objects/groups. Use for map symbols and keys, coins, shapes, or picture identification.
 - **comparison-panel**: exactly 2 labeled emoji scenes. Use for before/after, change over time, or side-by-side comparison.
 - **null**: the task does not require picture evidence.
 A visual problem MUST use multiple_choice, set insetType to null, and describe the exact visible objects/scenes in its brief. The question must require inspecting the rendered visual.
-${visualRequired ? `
+` : `## No Pictures
+This check shows words and the insets above, never a picture, photo, diagram or scene. Set visualType to null on every problem. When an objective is about a picture ("identify the parts on a picture"), test the same knowledge in words: what a part is called, what it does, where it is. A brief must not ask for a picture, for labeled scenes to compare, or for emoji or typed characters arranged as a drawing. Cards to sort or order carry words, so call them "cards", not "picture cards".
+`}${visualRequired ? `
 ### VISUAL EVIDENCE REQUIRED FOR THIS GRADE-1 TASK
 The objective/intent explicitly depends on pictures or visual symbols. At least ONE planned problem MUST set visualType to object-collection or comparison-panel. Do not turn the picture into text such as "a green tree icon". Render the symbol/picture and ask about IT.
 ` : ''}
@@ -259,7 +261,7 @@ Each objective's brief must test THAT objective's own verb and angle — not res
 ` : ''}
 ## Rules
 1. **Diversity**: Use at least 2 different problem types for sets of 3+, at least 3 different types for sets of 5+. Don't default to all multiple choice.
-2. **Evidence fit**: Use visualType when the assessed evidence is a picture/symbol/coin/shape/before-after scene. Use insetType for equations, passages, tables, charts, code, or number lines. Never set both on one problem. Generic topics may need neither.
+2. **Evidence fit**: ${gradeOne ? 'Use visualType when the assessed evidence is a picture/symbol/coin/shape/before-after scene. ' : ''}Use insetType for equations, passages, tables, charts, code, or number lines. Never set both on one problem. Generic topics may need neither.
 3. **Difficulty**: ${difficulty
     ? `This check is requested at ${difficulty.toUpperCase()} difficulty for this grade: set every problem's "difficulty" to "${difficulty}" and write every brief at that level. ${KC_TIER_BRIEF[difficulty]} Difficulty is a step within ${audience}, never harder words.`
     : 'Sequence from easier to harder within the set. First problem should be accessible, last should challenge.'}

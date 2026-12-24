@@ -41,6 +41,7 @@ import { runKnowledgeCheckOrchestrator, type KcLessonObjective } from './generat
 import { getInsetSchema, buildInsetPrompt } from '../insets';
 // The code-owned plan skeleton + production items (KC redesign P2/P3).
 import { planKnowledgeCheckSlots, type KcLegacySlot, type KcPlanSkeleton } from './knowledgeCheckPlan';
+import { drawsWithEmoji, missingPictureReasons } from './missingPicture';
 import { buildProductionProblem } from './productionGenerator';
 // Jev judges each generated problem; a failing one is redrawn once with the reviewer's notes.
 import { reviewKnowledgeCheckSet, type ProblemReview, type ReviewLesson } from './reviewKnowledgeCheck';
@@ -1791,6 +1792,18 @@ async function generateFromPlan(
         const still = problem ? preReaderReasons(problem) : [];
         if (still.length) {
           console.warn(`[KC PRE] dropped ${plan.problemType}: ${still.join('; ')}`);
+          return null;
+        }
+      }
+    }
+    if (problem && !isPreReaderGradeKey(gradeLevel)) {
+      const missing = missingPictureReasons(problem);
+      if (missing.length) {
+        console.warn(`[KC] redraw ${plan.problemType}: it points at a picture that is not shown`);
+        const again = await draw([...(reviewNotes ?? []), ...missing], plan.insetType || undefined).catch(() => null);
+        if (again && !missingPictureReasons(again).length) problem = again;
+        else if (!drawsWithEmoji(problem)) {
+          console.warn(`[KC] dropped ${plan.problemType}: it still points at a picture that is not shown`);
           return null;
         }
       }
