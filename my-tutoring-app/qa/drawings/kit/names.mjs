@@ -4,7 +4,7 @@
  */
 const LONG = 220, HUELESS = 0.16;
 /** The room the app leaves round a picture for its names (LuminaThreeViews ROOM), and how big it writes a name (placeNames), in percent of the whole. */
-const ROOM = { x: 0.13, y: 0.09 }, HIGH = 4.2, half = (name) => Math.min(24, name.length * 0.95 + 1.5);
+const ROOM = { x: 0.13, y: 0.09 }, half = (name) => Math.min(24, name.length * 0.95 + 1.5);
 
 const hueOf = (r, g, b) => { const hi = Math.max(r, g, b), d = hi - Math.min(r, g, b); return d < hi * HUELESS || !d ? null : (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60; };
 const apart = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
@@ -53,6 +53,8 @@ export function nameView(image, labels, fixed) {
   const out = labels.map((l, k) => { const { put, ...rest } = l; return { ...rest, ...(fixed(l.name).at ? {} : spot(map, k, l)), ...(fixed(l.name).put ? { put } : {}) }; });
   // Everything below is in percent of the picture with its room round it, as the app shows it.
   const wide = 1 - 2 * ROOM.x, tall = 1 - 2 * ROOM.y, dots = out.map(l => ({ x: ROOM.x * 100 + l.x * wide, y: ROOM.y * 100 + l.y * tall })), shape = (W / wide) / (H / tall);
+  // Half the height of a name. A long flat picture is only a few names high on a phone.
+  const HIGH = Math.max(4.2, 3.2 * shape);
   const covered = (k, x, y) => {
     const w = half(out[k].name); let n = 0, all = 0;
     for (let i = -4; i <= 4; i++) for (let j = -1; j <= 1; j++) {
@@ -64,7 +66,7 @@ export function nameView(image, labels, fixed) {
   const spots = out.map((l, k) => {
     if (l.put) return [{ x: ROOM.x * 100 + l.put.x * wide, y: ROOM.y * 100 + l.put.y * tall, cost: 0 }];
     const w = half(l.name), list = [];
-    for (let y = 5; y <= 95; y += 2.5) for (let x = w + 0.5; x <= 99.5 - w; x += 2) {
+    for (let y = Math.max(5, HIGH); y <= 100 - Math.max(5, HIGH); y += 2.5) for (let x = w + 0.5; x <= 99.5 - w; x += 2) {
       const dx = Math.max(0, Math.abs(dots[k].x - x) - w) * Math.max(1, shape), dy = Math.max(0, Math.abs(dots[k].y - y) - HIGH) * Math.max(1, 1 / shape), far = Math.hypot(dx, dy);
       if (far < 3.5) continue;
       const hides = dots.filter(d => Math.abs(d.x - x) < w + 1.5 && Math.abs(d.y - y) < HIGH + 1.5).length;
