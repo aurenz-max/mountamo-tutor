@@ -881,7 +881,7 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
                         rx={14} fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.95)" strokeWidth={2.5} strokeDasharray="8 6" />
                       {departed.map(slot => positions[slot] && (
                         <g key={slot} data-lever="departed" opacity={0.35}>
-                          <LuminaDrawnSvg set={drawn} emoji={emoji} x={positions[slot].x} y={positions[slot].y} size={OBJ_SIZE * 0.7} grow={1.4} />
+                          <LuminaDrawnSvg set={drawn} emoji={emoji} x={positions[slot].x} y={positions[slot].y} size={OBJ_SIZE * 0.7} grow={1.4} lift />
                         </g>
                       ))}
                     </g>
@@ -920,7 +920,7 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
                             style={{ pointerEvents: 'none' }}
                           />
                         )}
-                        <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={OBJ_SIZE * 0.7} grow={1.4} />
+                        <LuminaDrawnSvg set={drawn} emoji={emoji} x={pos.x} y={pos.y} size={OBJ_SIZE * 0.7} grow={1.4} lift />
                         {/* The child's own counting trace — an ordinal in TAP
                             order (K.CC.4). Withdrawn at the hard tier. */}
                         {isTapped && showCountBadges && (

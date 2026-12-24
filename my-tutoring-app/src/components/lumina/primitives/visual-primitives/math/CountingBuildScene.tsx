@@ -55,7 +55,7 @@ export const CountingBuildScene = React.forwardRef<SVGSVGElement, {
       {built.map((b, i) => (
         <g key={`${b.x},${b.y}`} data-built-index={i} role="button" aria-label={`Take out ${objectWord} ${i + 1}`}
           onClick={(e) => { e.stopPropagation(); if (!disabled) onRemove(i); }} style={{ cursor: disabled ? 'default' : 'pointer' }}>
-          <LuminaDrawnSvg set={drawn} emoji={emoji} x={b.x} y={b.y} size={OBJ} className="select-none"
+          <LuminaDrawnSvg set={drawn} emoji={emoji} x={b.x} y={b.y} size={OBJ} lift className="select-none"
             style={{ fontFamily: '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif' }} />
           {tags && (
             <g data-aid="tag">
