@@ -4,7 +4,7 @@ import { paint } from '../../kit/materials.mjs';
 import { linear, mesh, mix, smooth, tube, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-1.0, 3.6, 7.8], to: [0, 0.55, 0], fov: 23, size: 850 };
-const top = linear('#b4691f'), side = linear('#e6c078'), plate = { color: '#d5dbe3', gloss: 0.7 }, syrup = { color: '#7a3006', gloss: 0.95 }, butter = paint('#e8c04a', 0.4);
+const top = linear('#b4691f'), side = linear('#e6c078'), plate = { color: '#d5dbe3', gloss: 0.7 }, syrup = { color: '#7a3006', gloss: 0.35 }, butter = paint('#e8c04a', 0.4);
 
 export function build() {
   const m = new Model(), K = 5, H = 0.2, prev = ['plate'];

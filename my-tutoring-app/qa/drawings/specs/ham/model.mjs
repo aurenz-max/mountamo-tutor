@@ -8,7 +8,8 @@ const glaze = { color: '#a8481c', gloss: 0.65 }, fat = paint('#ecd8be', 0.3), me
 
 export function build() {
   const m = new Model(), disc = (rs, y, tag, over) => rs.forEach(([a, b, mat, dx = 0, dz = 0], i) => m.keep({ faces: [{ kind: 'cap', holes: [], n: m.dir([0, 1, 0]), p: circle(1, 56).map(([x, z]) => { const q = 1 + 0.03 * Math.sin(3 * Math.atan2(z, x) + 1); return m.point([dx + a * x * q, y + i * 0.002, dz + b * z * q]); }).reverse() }], mat, over: [...over, ...rs.slice(0, i).map((_, k) => `${tag}${k}`)], tag: `${tag}${i}`, noShadow: true }));
-  m.part('dish', () => mesh(m, [[0.001, 0.05], [0.7, 0.05], [0.96, 0.15], [1, 0.17], [1, 0.14], [0.72, 0]].reverse().map(([k, y]) => circle(1, 80).map(([x, z]) => [2.15 * k * x + 0.05, y, 1.25 * k * z])), { mat: dish, tag: 'dish' }));
+  m.part('dish', () => mesh(m, [[0.69, 0.052], [0.96, 0.15], [1, 0.17], [1, 0.14], [0.72, 0]].reverse().map(([k, y]) => circle(1, 80).map(([x, z]) => [2.15 * k * x + 0.05, y, 1.25 * k * z])), { mat: dish, tag: 'dish' }));
+  m.part('dish', () => mesh(m, [[0.7, 0.05], [0.001, 0.05]].map(([k, y]) => circle(1, 80).map(([x, z]) => [2.15 * k * x + 0.05, y, 1.25 * k * z])), { mat: { color: '#b9c2ce', gloss: 0.5 }, flip: true, over: 'dish', tag: 'dish' }));
   // The ham lies on its side: the cut end faces left and the bone sticks out on the right.
   m.move(at(0.28, 0.86, -0.12).multiply(turnY(12)).multiply(at(0, 0, 0, 90)), () => {
     m.part('bone', () => { m.rod([0, -1.75, 0], [0, -1.2, 0], 0.11, bone, { over: 'dish', tag: 'bone', n: 24 }); for (const z of [-0.09, 0.09]) oval(m, [0, -1.8, z], [0.14, 0.13, 0.13], bone, { n: 22, rows: 12, over: ['dish', 'bone'], tag: 'bone' }); });

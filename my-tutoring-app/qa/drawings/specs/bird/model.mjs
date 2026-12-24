@@ -35,8 +35,8 @@ export function paint(name, u, up, side, p) {
   if (name === 'tail') return ['blue', 0.75 + 0.3 * rim];
   if (name === 'cover') return ['blue', 0.85 + 0.2 * u + 0.25 * rim];
   if (name === 'wing') return ['blue', 1.05];
-  // Rust from the throat down the breast and sides, white under the tail, blue on the back.
-  if (p[1] > Math.min(0.765, 0.55 - 0.72 * p[0])) return ['blue', 1.08];
-  return p[1] < 0.36 - 0.25 * p[0] && p[0] > -0.12 ? ['white', 1] : ['rust', 1.05];
+  // Under the folded wing it is blue. Rust from the throat down the breast and sides, white under the tail, blue on the back.
+  if (p[1] > Math.min(0.765, 0.55 - 0.72 * p[0]) || (p[0] > 0.0 && p[1] > 0.33 && Math.abs(p[2]) > 0.12)) return ['blue', 1.08];
+  return (p[1] < 0.36 - 0.25 * p[0] && p[0] > -0.12) || p[0] > 0.18 ? ['white', 1] : ['rust', 1.05];
 }
 export const creature = { view: { from: [-4.0, 1.9, 6.6], to: [0.03, 0.5, 0], fov: 10.5, size: 1000 }, motion: { seconds: 2.2, frames: 20 }, still: 0.1, step: 0.055, fill: 0.24, build, mats, paint, base: 'blue', cell: 0.0062 };
