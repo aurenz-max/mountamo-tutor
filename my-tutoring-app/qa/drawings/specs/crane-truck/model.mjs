@@ -2,6 +2,8 @@
 import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { cabOver, chassis, face, glassDark, line, pin, ram, through, vents, wheel } from '../../kit/parts.mjs';
+import { vertsOf } from '../../kit/solids.mjs';
+import { engine, hoses, pump } from '../../kit/workings.mjs';
 
 export const view = { from: [-17, 6.5, 22], to: [-0.6, 4.3, 0], fov: 33, size: 1050 };
 const yellow = paint('#f2a90f', 0.55, 0.25), deck = paint('#d8930a', 0.5, 0.35), beam = paint('#b5432a', 0.35), D = Math.PI / 180;
@@ -75,3 +77,49 @@ function upper(m, drop) {
     m.box({ x: [x - L, x + L], y: [top - 0.05, top], z: [-0.18, 0.18], bevel: 0.012, mat: beam });
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+const onBoom = (l, h = 0, z = 0) => { const c = Math.cos(BOOM * D), s = Math.sin(BOOM * D); return [HEEL[0] - l * c - h * s, HEEL[1] + l * s - h * c, z]; };
+/** Where a place on the turning part is, when the crane is drawn. */
+const turned = ([x, y, z]) => { const a = swing(0.4) * D, d = x - 0.6; return [0.6 + d * Math.cos(a) + z * Math.sin(a), y, -d * Math.sin(a) + z * Math.cos(a)]; };
+/** The winch behind the boom winds the cable, which runs up the boom and over a wheel to the hook. The pump feeds the ram under the boom. */
+function inside(m) {
+  m.move(at(0.6, 0, 0).multiply(turnY(swing(0.4))).multiply(at(-0.6, 0, 0)), () => {
+    engine(m, { x: [1.5, 2.25], y: [1.8, 2.36], z: 0.76, w: 0.46, n: 4, fan: false });
+    pump(m, { x: [1.05, 1.47], y: 2.02, z: 0.76, r: 0.15 });
+    hoses(m, 'pump', [[[1.08, 2.0, 0.76], [0.6, 1.9, 0.6], [0.15, 1.85, 0.3], [-0.12, 1.98, 0.14]]], 0.045);
+    m.part('winch', () => { m.rod([2.0, 2.78, -0.3], [2.0, 2.78, 0.3], 0.21, M.worn, { n: 32, tag: 'winding' }); for (const z of [-0.36, 0.3]) m.ext({ pts: circle(0.34, 36, 2.0, 2.78), from: z, to: z + 0.06, bevel: 0.012, mat: M.steel }); for (const z of [-0.44, 0.38]) m.ext({ pts: round([[1.72, 1.8], [2.28, 1.8], [2.12, 2.84], [1.88, 2.84]], 0.05), from: z, to: z + 0.05, bevel: 0.01, mat: M.dark }); });
+    const top = onBoom(10.55, -0.05);
+    m.part('cable', () => { m.rod([1.93, 3.0, 0], top, 0.035, M.steel, { n: 8 }); m.ext({ pts: circle(0.22, 30, onBoom(10.55, 0.16)[0], onBoom(10.55, 0.16)[1]), from: -0.06, to: 0.06, bevel: 0.02, mat: M.steel }); });
+  });
+}
+const drop = cable(0.4), hookAt = [onBoom(10.55, 0.16)[0] - 0.15, onBoom(10.55, 0.16)[1] - drop];
+const weight = (s) => s.part === 'turntable' && Math.min(...vertsOf(s).map(p => p[0])) > 2.0 && Math.max(...vertsOf(s).map(p => p[1])) > 2.5;
+const rope = (s) => s.part === 'hook' && Math.max(...vertsOf(s).map(p => p[1])) > 9;
+export const views = {
+  whole: { says: 'A crane lifts very heavy things up high.' },
+  parts: {
+    says: 'The boom reaches up. The hook holds the load. The legs and the weight stop the crane tipping over.',
+    plain: (s) => !!s.ram,
+    shows: [
+      { name: 'Boom', hue: 'orange', of: ['boom'], at: turned(onBoom(5.5, 0, 0.24)), tells: 'It reaches up very high.' },
+      { name: 'Hook', hue: 'pink', of: ['hook'], at: turned([hookAt[0], hookAt[1] + 0.2, 0.13]), tells: 'It holds the heavy load.' },
+      { name: 'Crane cab', hue: 'purple', of: ['crane-cab'], at: turned([0.1, 2.0, 1.12]), tells: 'It is where the crane driver sits.' },
+      { name: 'Truck cab', hue: 'blue', of: ['cab', 'grille'], at: [-4.0, 1.35, 1.15], tells: 'It is where you drive the truck.' },
+      { name: 'Legs', hue: 'amber', of: ['legs'], at: [4.2, 1.08, 2.0], tells: 'They hold the crane steady.' },
+      { name: 'Weight', hue: 'cyan', of: [weight], at: turned([2.9, 2.2, 1.15]), tells: 'It stops the crane tipping over.' },
+    ],
+  },
+  inside: {
+    says: 'The winch winds the cable in. The cable runs up over a wheel, and the hook goes up.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: turned([1.9, 2.2, 1.0]), tells: 'It makes the power.' },
+      { name: 'Oil pump', hue: 'purple', of: ['pump'], at: turned([1.25, 2.05, 0.9]), tells: 'It pushes oil to the ram.' },
+      { name: 'Ram', hue: 'blue', of: [(s) => !!s.ram], at: turned([-0.33, 3.3, 0.1]), tells: 'It gets longer and lifts the boom.' },
+      { name: 'Winch', hue: 'orange', of: ['winch'], at: turned([2.0, 2.78, 0.37]), tells: 'It winds the cable in and out.' },
+      { name: 'Cable', hue: 'cyan', of: ['cable', rope], at: turned(onBoom(6.5, -0.25)), tells: 'It pulls the hook up.' },
+      { name: 'Hook', hue: 'pink', of: ['hook'], at: turned([hookAt[0], hookAt[1] + 0.2, 0.13]), tells: 'It holds the heavy load.' },
+    ],
+  },
+};

@@ -170,20 +170,20 @@ function Display({ params, lumina }) {
     const r = MACHINES[kind].r;
     if (kind === 'fan') return (
       <g transform={`rotate(${deg})`}>
-        {[0, 120, 240].map(a => <ellipse key={a} cx="0" cy={-r / 2 - 4} rx="10" ry={r / 2} fill="#7dd3fc" stroke="#0369a1" strokeWidth="2" transform={`rotate(${a})`} />)}
+        {[0, 120, 240].map(a => <ellipse key={a} cx="0" cy={-r / 2 - 4} rx="10" ry={r / 2} fill="#2784b8" stroke="#a5e3ff" strokeWidth="2" transform={`rotate(${a})`} />)}
       </g>
     );
     if (kind === 'saw') return (
       <g transform={`rotate(${deg})`}>
-        {Array.from({ length: 12 }, (_, s) => <path key={s} d={`M -7 ${-r + 4} L 0 ${-r - 7} L 7 ${-r + 4} Z`} fill="#e2e8f0" transform={`rotate(${s * 30})`} />)}
-        <circle r={r - 2} fill="#cbd5e1" stroke="#64748b" strokeWidth="2" />
+        {Array.from({ length: 12 }, (_, s) => <path key={s} d={`M -7 ${-r + 4} L 0 ${-r - 7} L 7 ${-r + 4} Z`} fill="#dbe5f5" transform={`rotate(${s * 30})`} />)}
+        <circle r={r - 2} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.6" />
         <line x1="0" y1={-r + 8} x2="0" y2={r - 8} stroke="#94a3b8" strokeWidth="3" />
       </g>
     );
     return (
       <g transform={`rotate(${deg})`}>
-        <circle r={r} fill="#57534e" stroke="#a8a29e" strokeWidth="5" />
-        {[0, 60, 120, 180, 240, 300].map(a => <circle key={a} cx="0" cy={-r + 15} r="8" fill="#d6d3d1" stroke="#292524" strokeWidth="2" transform={`rotate(${a})`} />)}
+        <circle r={r} fill="#4a4f5c" stroke="#aab3c4" strokeWidth="5" /><circle r={r - 3} fill={Art.fill.sheen} />
+        {[0, 60, 120, 180, 240, 300].map(a => <circle key={a} cx="0" cy={-r + 15} r="8" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" transform={`rotate(${a})`} />)}
       </g>
     );
   };
@@ -195,34 +195,34 @@ function Display({ params, lumina }) {
     const held = drag && drag.i === i;
     return (
       <g key={i} transform={`translate(0, ${i * RH})`}>
-        <rect x="3" y="3" width={W - 6} height={RH - 6} rx="12" fill="#0b1224" />
+        <rect x="3" y="3" width={W - 6} height={RH - 6} rx="12" fill="#0d1730" /><path d={`M 8 ${RH - 12} H ${W - 8}`} stroke="#8ea3c7" strokeOpacity="0.6" strokeWidth="2" />
         {/* the machine and its belt */}
         <g transform={`translate(${M.x}, ${M.y})`}>{machinePic(e.machine, theta[i] * 2)}</g>
-        <line x1={C.x} y1={C.y - WHEEL_R + 2} x2={M.x} y2={M.y - 15} stroke="#a16207" strokeWidth="5" />
-        <line x1={C.x} y1={C.y + WHEEL_R - 2} x2={M.x} y2={M.y + 15} stroke="#a16207" strokeWidth="5" />
-        <circle cx={M.x} cy={M.y} r="16" fill="#334155" stroke="#a16207" strokeWidth="4" />
+        <line x1={C.x} y1={C.y - WHEEL_R + 2} x2={M.x} y2={M.y - 15} stroke="#d9a066" strokeWidth="7" /><line x1={C.x} y1={C.y - WHEEL_R + 2} x2={M.x} y2={M.y - 15} stroke="#6b3e1e" strokeWidth="4" />
+        <line x1={C.x} y1={C.y + WHEEL_R - 2} x2={M.x} y2={M.y + 15} stroke="#d9a066" strokeWidth="7" /><line x1={C.x} y1={C.y + WHEEL_R - 2} x2={M.x} y2={M.y + 15} stroke="#6b3e1e" strokeWidth="4" />
+        <circle cx={M.x} cy={M.y} r="16" fill={Art.fill.metal} stroke="#6b3e1e" strokeWidth="4" /><circle cx={M.x} cy={M.y} r="5" fill="#1e293b" />
         <rect x={M.x - 66} y={RH - 62} width="132" height="30" rx="15" fill="#1e293b" stroke="#475569" strokeWidth="1.5" />
         <text x={M.x} y={RH - 42} textAnchor="middle" fontSize="16" fill="#e2e8f0">{m.label}</text>
         {/* the flywheel: its holes sit along one spoke and turn with it */}
         <g transform={`rotate(${theta[i]}, ${C.x}, ${C.y})`}>
-          <circle cx={C.x} cy={C.y} r={WHEEL_R} fill="#334155" stroke="#94a3b8" strokeWidth="4" />
-          {[60, 120, 180, 240, 300].map(a => <line key={a} x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke="#475569" strokeWidth="5" transform={`rotate(${a}, ${C.x}, ${C.y})`} />)}
-          <line x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke="#64748b" strokeWidth="9" strokeLinecap="round" />
+          <circle cx={C.x} cy={C.y} r={WHEEL_R} fill="#17233d" stroke="#dbe5f5" strokeWidth="2" /><circle cx={C.x} cy={C.y} r={WHEEL_R - 8} fill="none" stroke="#64748b" strokeWidth="14" /><circle cx={C.x} cy={C.y} r={WHEEL_R - 15.5} fill="none" stroke="#aab7cd" strokeWidth="1.4" />
+          {[60, 120, 180, 240, 300].map(a => <line key={a} x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke="#64748b" strokeWidth="8" transform={`rotate(${a}, ${C.x}, ${C.y})`} />)}
+          <line x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke="#aab7cd" strokeWidth="19" strokeLinecap="round" /><line x1={C.x} y1={C.y} x2={C.x} y2={C.y - WHEEL_R + 4} stroke="#5b6b88" strokeWidth="16" strokeLinecap="round" />
           {holes.map(k => {
             const h = holeAt(k, 0);
             return <circle key={k} id={`hole-${i + 1}-${k}`} cx={h.x} cy={h.y} r="10" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4 3" />;
           })}
         </g>
         {/* the cylinder, drawn to the length of travel it allows, and its piston */}
-        <rect x={b.min - 16} y={C.y - 26} width={b.max - b.min + 32} height="52" rx="6" fill="#1e293b" stroke="#94a3b8" strokeWidth="3" />
-        <rect x={b.min - 30} y={C.y - 34} width="14" height="68" rx="4" fill="#475569" stroke="#94a3b8" strokeWidth="2" />
-        <rect x={b.min - 22} y={C.y + 26} width="12" height="74" fill="#475569" />
-        <rect x={b.max + 6} y={C.y + 26} width="12" height="74" fill="#475569" />
+        <rect x={b.min - 16} y={C.y - 26} width={b.max - b.min + 32} height="52" rx="6" fill="#10203c" stroke="#aab7cd" strokeWidth="4" />
+        <rect x={b.min - 30} y={C.y - 34} width="14" height="68" rx="4" fill={Art.fill.metal} stroke="#dbe5f5" strokeWidth="1.6" />
+        <rect x={b.min - 22} y={C.y + 26} width="12" height="74" fill="#475569" stroke="#8ea3c7" strokeWidth="1.2" />
+        <rect x={b.max + 6} y={C.y + 26} width="12" height="74" fill="#475569" stroke="#8ea3c7" strokeWidth="1.2" />
         <g id={`piston-${i + 1}`} onClick={() => { if (testRun) fire(i); }} style={{ cursor: testRun ? 'pointer' : 'default' }}>
           <rect x={px - 24} y={C.y - 24} width="48" height="48" fill="transparent" />
-          <rect x={px - 12} y={C.y - 21} width="24" height="42" rx="4" fill="#f59e0b" stroke="#b45309" strokeWidth="2" />
+          <rect x={px - 12} y={C.y - 21} width="24" height="42" rx="4" fill="#b9770d" stroke="#ffd766" strokeWidth="1.8" /><path d={`M ${px - 6} ${C.y - 20} V ${C.y + 20} M ${px + 6} ${C.y - 20} V ${C.y + 20}`} stroke="#5b3706" strokeWidth="2" />
         </g>
-        <line x1={px} y1={C.y} x2={pin.x} y2={pin.y} stroke="#cbd5e1" strokeWidth="8" strokeLinecap="round" style={{ pointerEvents: 'none' }} />
+        <line x1={px} y1={C.y} x2={pin.x} y2={pin.y} stroke="#f1f5f9" strokeWidth="11" strokeLinecap="round" style={{ pointerEvents: 'none' }} /><line x1={px} y1={C.y} x2={pin.x} y2={pin.y} stroke="#76849c" strokeWidth="8" strokeLinecap="round" style={{ pointerEvents: 'none' }} />
         <circle cx={px} cy={C.y} r="5" fill="#64748b" style={{ pointerEvents: 'none' }} />
         <g id={`pin-${i + 1}`} transform={`translate(${pin.x}, ${pin.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
           onPointerDown={ev => onDown(i, ev)} onPointerCancel={() => { dragRef.current = null; setDrag(null); }}>
@@ -237,7 +237,8 @@ function Display({ params, lumina }) {
     <Panel title="Engine Shed" caption={testRun ? 'Drag the pin on the end of the rod into a hole in the wheel. Tap the piston to fire the engine.' : 'Drag the pin on the end of a rod into a hole in its wheel.'}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
         {engines.map(row)}
       </svg>
     </Panel>

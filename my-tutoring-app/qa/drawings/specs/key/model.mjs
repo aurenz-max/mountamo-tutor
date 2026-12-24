@@ -23,3 +23,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['door key', 'keys work', 'key works', 'keys open', 'key opens'],
+  whole: { says: 'A key opens the one lock it fits.' },
+  parts: {
+    says: 'Turn the bow, and the teeth turn inside the lock.',
+    shows: [
+      { name: 'Bow', hue: 'amber', of: ['bow'], tells: 'It is the end you hold and turn.', at: [-0.84, 0.16, 0.48] },
+      { name: 'Shaft', hue: 'blue', of: ['shank'], tells: 'It reaches into the lock.', at: [-0.38, -0.1, 0.01] },
+      { name: 'Teeth', hue: 'pink', of: ['bit'], tells: 'They must match the lock.', at: [1.11, 0.22, -0.22] },
+    ],
+  },
+};

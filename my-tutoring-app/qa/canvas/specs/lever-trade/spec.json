@@ -16,7 +16,8 @@
   "The boulder label reads params; it was hard-coded to 300 N. The goal compares exact products; it had compared a rounded force.",
   "Arm numbers moved under the beam, where they no longer sit under the boulder; removed the text that ran off the edges.",
   "minLiftCm, showArms and canTest params: the distance side of the trade, a support removed, and no test push.",
-  "canvas-eval 11-15: one svg on the #0f172a stage; the three HTML cards became one card inside the picture (strongest push, must rise, last push) and the boulder card was dropped, since the boulder already shows its weight; labels 14px and up (they were 11-12px); arm and push colours moved to the house rose and cyan."
+  "canvas-eval 11-15: one svg on the #0f172a stage; the three HTML cards became one card inside the picture (strongest push, must rise, last push) and the boulder card was dropped, since the boulder already shows its weight; labels 14px and up (they were 11-12px); arm and push colours moved to the house rose and cyan.",
+  "12-24: a timber plank, a faceted boulder and a steel wedge on open ground at night. Only the drawing changed."
  ],
  "problems": [
   {

@@ -12,7 +12,8 @@
     "The planet's name moved to the top-left corner: centred at the top it sat on Jupiter's edge.",
     "Saturn rings drawn with their outer edge on the dashed lines (rx inset by half the stroke), so a child counting from tip to tip as drawn makes 21, not 22 (judge)",
     "Problem 3 ask says reach across, not fit across, since 10 Jupiters run a little past the Sun and fit pointed a careful child at 9 (judge round 2)",
-    "Eval heal 11-22 (round-3 judge): Saturn rings 21.0 Earths across (was 21.4), so a row of 21 meets both dashed lines; 22 ran 16px past while 21 fell 10px short"
+    "Eval heal 11-22 (round-3 judge): Saturn rings 21.0 Earths across (was 21.4), so a row of 21 meets both dashed lines; 22 ran 16px past while 21 fell 10px short",
+    "2026-12-24, new look: Earth, Jupiter and Saturn are lit balls with their own faces and the Sun glows; every size is the same as before. Only the drawing changed."
   ],
   "problems": [
     {

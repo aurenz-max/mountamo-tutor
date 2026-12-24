@@ -17,3 +17,16 @@ export function build() {
   m.part('sprinkles', () => { const rnd = dice(19), put = []; for (let i = 0; i < 900 && put.length < 90; i++) { const a = rnd() * 2 * Math.PI, v = 0.4 + rnd() * 2.1, b = rnd() * 6, p = ring(a, v, 1.1), n = [Math.cos(v) * Math.cos(a), Math.sin(v), Math.cos(v) * Math.sin(a)]; if (!seen(m, view, p, n) || put.some(q => Math.hypot(...sub(q, p)) < 0.13)) continue; put.push(p); const t = [-Math.sin(a), 0, Math.cos(a)], s = cross(n, t), d = add(t.map(q => q * Math.cos(b)), s, Math.sin(b)); m.hose({ pts: [add(p, d, -0.045), add(p, d, 0.045)], r: 0.019, mat: bits[put.length % 5], over: ['icing', 'dough'], noShadow: true }); } });
   return m;
 }
+
+export const views = {
+  topics: ['donut', 'donuts', 'doughnut', 'doughnuts'],
+  whole: { says: 'A donut has a hole in the middle.' },
+  parts: {
+    says: 'The dough is fried and then dipped in icing. The hole helps the middle cook.',
+    shows: [
+      { name: 'Sprinkles', hue: 'cyan', of: ['sprinkles'], tells: 'They are tiny bits of sugar.', at: [0.1, 0.08, 0.86] },
+      { name: 'Icing', hue: 'pink', of: ['icing'], tells: 'It is sweet and sets on top.', at: [-0.6, 0.19, 0.47] },
+      { name: 'Dough', hue: 'amber', of: ['dough'], tells: 'It is soft, like sweet bread.', at: [0.28, -0.26, 0.73] },
+    ],
+  },
+};

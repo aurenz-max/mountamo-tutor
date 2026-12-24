@@ -1,6 +1,7 @@
 /** A six-axle North American freight locomotive, 22 m long, nose to the left. Metres; the rail top is y = 0. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
+import { engine, hoses, motor, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-24, 6.6, 25], to: [-1.2, 2.0, 0], fov: 36, size: 1500 };
 const blue = paint('#12419c', 0.62, 0.35), deep = paint('#0c2c70', 0.55, 0.35), band = paint('#f4b314', 0.55, 0.3), under = paint('#20262f', 0.35, 0.6), rail = paint('#e8b21c', 0.5);
@@ -142,3 +143,41 @@ function rails(m) {
     m.rod([F + 0.02, 0.5, 1.6], [F + 0.02, 2.4, 1.6], 0.024, rail, { n: 10, noShadow: true });
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** A diesel-electric: the engine only turns a generator. Electricity goes down wires to a motor on every axle. */
+export function inside(m) {
+  engine(m, { x: [-0.2, 5.7], y: [1.6, 3.95], w: 1.35, n: 8, fan: false });
+  motor(m, { from: [-0.42, 2.55, 0], to: [-1.95, 2.55, 0], r: 0.78, part: 'generator', ribs: 4 });
+  for (const cx of [-6.9, 6.9]) for (const d of [-1.85, 0, 1.85]) motor(m, { from: [cx + d + 0.45, 0.72, 0.62], to: [cx + d + 0.45, 0.72, -0.5], r: 0.36, ribs: 3, part: 'motors' });
+  const run = (cx) => [[-1.2, 1.85, 0.5], [-1.2, 1.38, 0.55], [cx + (cx < 0 ? 2.6 : -1.7), 1.38, 0.55]];
+  for (const cx of [-6.9, 6.9]) { hoses(m, 'wires', [run(cx)], 0.06); hoses(m, 'wires', [[[-1.2, 1.38, 0.55], [cx * 0.5, 1.38, 0.55], [cx + (cx < 0 ? -1.4 : 2.3), 1.38, 0.55]]], 0.06); for (const d of [-1.4, 0.45, 2.3]) hoses(m, 'wires', [[[cx + d, 1.38, 0.55], [cx + d, 1.25, 0.55], [cx + d, 1.06, 0.4]]], 0.05); }
+  m.part('fans', () => { for (const x of [7.2, 8.8]) { for (let i = 0; i < 6; i++) { const q = (i / 6) * 2 * Math.PI, c = Math.cos(q), s = Math.sin(q); m.ext({ pts: [[0.1, -0.05], [0.58, -0.17], [0.58, 0.17], [0.1, 0.05]].map(([r, w]) => [x + c * r - s * w, s * r + c * w]), axis: 'y', from: 4.3, to: 4.36, bevel: 0.01, mat: M.steel }); } m.ext({ pts: circle(0.12, 20, x, 0), axis: 'y', from: 4.36, to: 4.46, bevel: 0.02, mat: M.worn }); } });
+}
+export const views = {
+  topics: ['locomotive', 'train', 'train engine', 'diesel train'],
+  whole: { says: 'A locomotive is the strong front of a train. It pulls all the cars.' },
+  parts: {
+    says: 'The driver sits in the cab. Behind it, a long cover hides a huge engine.',
+    build: () => without(build(), 'track'),
+    shows: [
+      { name: 'Nose', hue: 'pink', of: ['nose'], at: [-8.6, 2.2, 1.22], tells: 'It is the front of the train.' },
+      { name: 'Cab', hue: 'blue', of: ['cab'], at: [-6.4, 2.1, 1.5], put: [30, 0], tells: 'It is where the driver sits.' },
+      { name: 'Engine cover', hue: 'amber', of: ['hood'], at: [1.5, 3.2, 0.9], tells: 'It hides the huge engine.' },
+      { name: 'Fuel tank', hue: 'purple', of: ['fuel-tank'], at: [1.0, 0.75, 1.32], tells: 'It holds fuel for the engine.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels', 'trucks'], at: [-6.9, 0.5, 1.16], tells: 'They roll along the rails.' },
+    ],
+  },
+  inside: {
+    says: 'The engine turns a generator, and that makes electricity. The electricity runs to motors that turn the wheels.',
+    build: () => { const m = build(); inside(m); return without(m, 'track'); },
+    shows: [
+      { name: 'Generator', hue: 'purple', of: ['generator'], at: [-1.2, 2.9, 0.68], tells: 'It makes electricity.' },
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [2.7, 3.2, 0.7], tells: 'It burns fuel and turns the generator.' },
+      { name: 'Fans', hue: 'blue', of: ['fans'], at: [7.2, 4.42, 0], tells: 'They blow to keep it cool.' },
+      { name: 'Wires', hue: 'cyan', of: ['wires'], at: [-3.2, 1.38, 0.6], put: [38, 102], tells: 'They carry the electricity.' },
+      { name: 'Motors', hue: 'orange', of: ['motors'], at: [-6.45, 0.75, 0.63], tells: 'They turn the wheels.' },
+      { name: 'Fuel tank', hue: 'pink', of: ['fuel-tank'], at: [1.5, 0.75, 1.32], tells: 'It holds fuel for the engine.' },
+    ],
+  },
+};

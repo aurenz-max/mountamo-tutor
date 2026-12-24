@@ -156,7 +156,8 @@ function Display({ params, lumina }) {
       <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={front} />
       <rect x={b.x} y={b.y} width={b.w} height={b.h} fill="url(#shade)" />
       {[0.33, 0.66].map(f => <line key={f} x1={b.x + 6} x2={b.x + b.w - 6} y1={b.y + b.h * f} y2={b.y + b.h * f + 2} stroke="#000" strokeOpacity="0.12" strokeWidth="2" />)}
-      <line x1={b.x} y1={b.y} x2={b.x + b.w} y2={b.y} stroke="#fde68a" strokeOpacity="0.35" strokeWidth="2" />
+      <line x1={b.x} y1={b.y} x2={b.x + b.w} y2={b.y} stroke="#fde68a" strokeOpacity="0.8" strokeWidth="2" />
+      <path d={`M ${b.x} ${b.y} V ${b.y + b.h} H ${b.x + b.w} V ${b.y} M ${b.x + b.w} ${b.y + b.h} L ${b.x + b.w + dx} ${b.y + b.h + dy} V ${b.y + dy} H ${b.x + dx} L ${b.x} ${b.y}`} fill="none" stroke="#fde68a" strokeOpacity="0.45" strokeWidth="1.5" strokeLinejoin="round" />
     </g>
   );
   const peg = (x, y) => (
@@ -185,7 +186,7 @@ function Display({ params, lumina }) {
   const fingerArt = () => (
     <g>
       <ellipse cx="2" cy="4" rx="14" ry="5" fill="#000" opacity="0.25" />
-      <rect x="-14" y="-74" width="28" height="78" rx="14" fill="#f2b896" stroke="#b97a58" strokeWidth="2" />
+      <rect x="-14" y="-74" width="28" height="78" rx="14" fill="#f2b896" stroke="#ffe3d1" strokeWidth="2" />
       <rect x="-14" y="-74" width="28" height="78" rx="14" fill="url(#cyl)" opacity="0.7" />
       <rect x="-8" y="-24" width="16" height="20" rx="7" fill="#fde4d3" stroke="#d9a283" strokeWidth="1.2" />
       <path d="M -10 -44 q 10 4 20 0 M -10 -54 q 10 4 20 0" stroke="#b97a58" strokeWidth="1.5" fill="none" />
@@ -203,34 +204,38 @@ function Display({ params, lumina }) {
   const behind = !fdrag && !!fingerAt && fingerAt.zone === 'box';
   const trayEl = finger && (
     <g>
-      <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+      <rect x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#22365e" stroke="#8fb4e8" strokeOpacity="0.75" strokeWidth="2" />
       {fingerAt && <rect x={TRAY.x + 10} y={TRAY.y + 10} width={TRAY.w - 20} height={TRAY.h - 20} rx="10" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />}
     </g>
   );
 
+  // A speaker sign for the loudness scale: a small plain shape, with waves for loud.
+  const spk = (x, y, k, loud) => <g transform={`translate(${x} ${y}) scale(${k})`} pointerEvents="none"><path d="M -9 -4 H -4 L 3 -10 V 10 L -4 4 H -9 Z" fill="#dbeafe" /><path d={loud ? 'M 7 -5 Q 11 0 7 5 M 11 -9 Q 18 0 11 9' : 'M 7 -4 Q 10 0 7 4'} fill="none" stroke="#dbeafe" strokeWidth="2.4" strokeLinecap="round" /></g>;
   const room = (
     <g>
-      <rect width={W} height={H} fill="#0f172a" />
-      <rect x="0" y="0" width={W} height={TABLE} fill="#1e293b" opacity="0.35" />
-      <polygon points={`0,${TABLE} ${W},${TABLE} ${W},${TABLE + 26} 0,${TABLE + 26}`} fill="#8b5a2b" />
-      <rect x="0" y={TABLE} width={W} height="26" fill="url(#shade)" />
-      <line x1="0" y1={TABLE} x2={W} y2={TABLE} stroke="#d6a36a" strokeWidth="2" opacity="0.6" />
-      <rect x="0" y={TABLE + 26} width={W} height={H - TABLE - 26} fill="#5b3413" />
-      <rect x="0" y={TABLE + 26} width={W} height={H - TABLE - 26} fill="url(#shade)" />
-      {[120, 300, 470, 610].map(x => <path key={x} d={`M ${x} ${TABLE + 4} q 30 6 60 2`} stroke="#6b3f17" strokeWidth="2" fill="none" opacity="0.6" />)}
+      <rect width={W} height={H} fill="#14233f" />
+      {/* a wainscot wall at night, a lamp's warm light on it, and a plank table */}
+      <rect width={W} height={TABLE} fill={Art.fill.shade} opacity="0.7" />
+      {Array.from({ length: 9 }, (_, k) => <line key={'w' + k} x1={k * 85} y1="0" x2={k * 85} y2={TABLE} stroke="#6f97d6" strokeOpacity="0.16" strokeWidth="2" />)}
+      <line x1="0" y1={TABLE - 76} x2={W} y2={TABLE - 76} stroke="#6f97d6" strokeOpacity="0.3" strokeWidth="3" />
+      <rect x="0" y={TABLE} width={W} height={H - TABLE} fill={Art.fill.wood} />
+      <rect x="0" y={TABLE} width={W} height={H - TABLE} fill="url(#shade)" />
+      <line x1="0" y1={TABLE} x2={W} y2={TABLE} stroke="#e0a26a" strokeWidth="2.5" />
+      <path d={`M 0 ${TABLE + 26} H ${W}`} stroke="#3b1f0c" strokeWidth="2" opacity="0.7" />
+      {[60, 260, 440, 590].map(x => <path key={x} d={`M ${x} ${TABLE + 13} h 70`} stroke="#e0a26a" strokeOpacity="0.4" strokeWidth="1.6" strokeLinecap="round" />)}
     </g>
   );
 
   const meterEl = meter && (
     <g>
-      <rect x="24" y="22" width="312" height="70" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+      <rect x="24" y="22" width="312" height="70" rx="14" fill="#22365e" stroke="#8fb4e8" strokeOpacity="0.75" strokeWidth="2" />
       <text x="40" y="48" fill="#cbd5e1" fontSize="16" fontWeight="700">how loud</text>
-      <text x="40" y="78" fontSize="18">🔈</text>
+      {spk(49, 71, 0.85, false)}
       {Array.from({ length: 10 }, (_, i) => (
         <rect key={i} x={70 + i * 22} y="60" width="18" height="22" rx="4"
           fill={ampNow > 0 && i < Math.ceil((ampNow / MAX_UP) * 10) ? '#fbbf24' : '#334155'} stroke="#475569" strokeWidth="1" />
       ))}
-      <text x="296" y="78" fontSize="18">🔊</text>
+      {spk(305, 71, 0.85, true)}
     </g>
   );
 
@@ -288,8 +293,8 @@ function Display({ params, lumina }) {
         {box3d({ x: 46, y: 170, w: 58, h: 160 }, 18, -16, '#334155', '#475569', '#1e293b', 'fader-box')}
         <rect x={FADER.x - 5} y={FADER.top} width="10" height={FADER.bottom - FADER.top} rx="5" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
         {Array.from({ length: 11 }, (_, i) => <line key={i} x1={FADER.x + 10} x2={FADER.x + 18} y1={FADER.bottom - i * 12.6} y2={FADER.bottom - i * 12.6} stroke="#94a3b8" strokeWidth="1.5" />)}
-        <text x="75" y="142" textAnchor="middle" fontSize="20">🔊</text>
-        <text x="75" y="362" textAnchor="middle" fontSize="20">🔈</text>
+        {spk(73, 135, 1, true)}
+        {spk(74, 355, 1, false)}
         {/* speaker cabinet */}
         {box3d({ x: 140, y: 160, w: 170, h: 170 }, 26, -22, '#27272a', '#3f3f46', '#18181b', 'speaker')}
         <circle cx="225" cy="245" r="66" fill="#18181b" stroke="#52525b" strokeWidth="3" />
@@ -304,7 +309,7 @@ function Display({ params, lumina }) {
         ))}
         {/* drum */}
         <ellipse cx={DRUM.cx + 8} cy={TABLE + 4} rx="118" ry="14" fill="#000" opacity="0.4" filter="url(#soft)" />
-        <path d={`M ${DRUM.cx - DRUM.rx} ${DRUM.skin} L ${DRUM.cx - DRUM.rx} ${TABLE - 6} A ${DRUM.rx} ${DRUM.ry} 0 0 0 ${DRUM.cx + DRUM.rx} ${TABLE - 6} L ${DRUM.cx + DRUM.rx} ${DRUM.skin} Z`} fill="#b91c1c" />
+        <path d={`M ${DRUM.cx - DRUM.rx} ${DRUM.skin} L ${DRUM.cx - DRUM.rx} ${TABLE - 6} A ${DRUM.rx} ${DRUM.ry} 0 0 0 ${DRUM.cx + DRUM.rx} ${TABLE - 6} L ${DRUM.cx + DRUM.rx} ${DRUM.skin} Z`} fill="#b91c1c" stroke="#fca5a5" strokeWidth="1.6" />
         <path d={`M ${DRUM.cx - DRUM.rx} ${DRUM.skin} L ${DRUM.cx - DRUM.rx} ${TABLE - 6} A ${DRUM.rx} ${DRUM.ry} 0 0 0 ${DRUM.cx + DRUM.rx} ${TABLE - 6} L ${DRUM.cx + DRUM.rx} ${DRUM.skin} Z`} fill="url(#cyl)" />
         {[-70, -35, 0, 35, 70].map(o => <path key={o} d={`M ${DRUM.cx + o} ${DRUM.skin + 16} L ${DRUM.cx + o + 18} ${TABLE - 16} L ${DRUM.cx + o - 18} ${TABLE - 16} Z`} fill="none" stroke="#fde68a" strokeWidth="2" opacity="0.7" />)}
         <path d={`M ${DRUM.cx - DRUM.rx} ${TABLE - 12} A ${DRUM.rx} ${DRUM.ry} 0 0 0 ${DRUM.cx + DRUM.rx} ${TABLE - 12}`} fill="none" stroke="#d4d4d8" strokeWidth="6" />
@@ -411,14 +416,15 @@ function Display({ params, lumina }) {
           </radialGradient>
           <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
         </defs>
+        <Art.Defs />
         {room}
         {meterEl}
         {trayEl}
         {world}
         {scene === 'two' && (
           <Handle id="tag" x={tag0.x} y={tag0.y} r={30} onDrag={p => setTdrag({ x: p.x, y: p.y })} onDrop={tagDrop}>
-            <rect x="-40" y="-28" width="80" height="56" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize="32">🔊</text>
+            <rect x="-40" y="-28" width="80" height="56" rx="12" fill="#2b4475" stroke="#8fb4e8" strokeWidth="2" />
+            {spk(-4, 0, 1.6, true)}
           </Handle>
         )}
         {!behind && fingerEl}

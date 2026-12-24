@@ -15,7 +15,8 @@
     "Misrules, computed and filtered: took the extra bags off one pan only (10, 8, 8, 6, 10 on problems 2-6), took the unit weights off the bag side only (7 on problem 1, 4 on problem 5), took the bags off the other pan only (2 on problem 5). Every misrule number is printed in the equation or is a difference of two printed numbers. The misrule differs from the key on all six problems.",
     "Transfer: the record's \"half a bag is 3\" needs doubling both pans, an action this canvas does not have (it only takes away and shares). Problem 6, x + 11 = 3x + 1, is the case that looks different instead: the bags end on the right pan, so the child takes a bag off the pan with fewer bags and reads x on the right.",
     "What the picture leaves out: every bag weighs a whole number of unit weights, and nothing can be added to a pan. A child can take weights off one side until the beam levels (the balance reacting, as a real one would); Check still needs one bag alone.",
-    "canvas-eval 11-16 heal: polish was empty; these lines record the design (theme 17)."
+    "canvas-eval 11-16 heal: polish was empty; these lines record the design (theme 17).",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

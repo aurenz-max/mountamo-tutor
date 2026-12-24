@@ -105,8 +105,8 @@ function Display({ params, lumina }) {
         <defs>
           <pattern id="cp-grass" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#1f5a40" /><path d="M 4 16 l 2 -6 l 2 6 M 14 8 l 2 -6 l 2 6" stroke="#2f8a5c" strokeWidth="2" fill="none" /></pattern>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x={BX - 12} y={BY - 12} width={COLS * CELL + 24} height={ROWS * CELL + 24} rx="14" fill="#65a30d" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
+        <rect x={BX - 12} y={BY - 12} width={COLS * CELL + 24} height={ROWS * CELL + 24} rx="14" fill="#1c4a32" stroke="#4ade80" strokeOpacity="0.7" strokeWidth="3" />
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="url(#cp-grass)" />
         {/* faint squares so a child can see where a piece will go */}
         <g style={{ pointerEvents: 'none' }} opacity="0.18">
@@ -114,10 +114,10 @@ function Display({ params, lumina }) {
           {Array.from({ length: ROWS + 1 }, (_, i) => <path key={'h' + i} d={`M ${BX} ${BY + i * CELL} H ${BX + COLS * CELL}`} stroke="#14532d" />)}
         </g>
         {pond && <g style={{ pointerEvents: 'none' }}>
-          <rect x={xOf(pond.col) + 2} y={yOf(pond.row + pond.h - 1) + 2} width={pond.w * CELL - 4} height={pond.h * CELL - 4} rx="22" fill="#38bdf8" stroke="#6ed2ff" strokeWidth="3" />
-          <text x={xOf(pond.col) + pond.w * CELL / 2} y={yOf(pond.row + pond.h - 1) + pond.h * CELL / 2 + 8} textAnchor="middle" fontSize="24">🦆</text>
+          <rect x={xOf(pond.col) + 2} y={yOf(pond.row + pond.h - 1) + 2} width={pond.w * CELL - 4} height={pond.h * CELL - 4} rx="22" fill={Art.fill.water} stroke="#6ed2ff" strokeWidth="3" />
+          <Drawn lift x={xOf(pond.col) + pond.w * CELL / 2} y={yOf(pond.row + pond.h - 1) + pond.h * CELL / 2 + 8} textAnchor="middle" fontSize="54">🦆</Drawn>
         </g>}
-        {chicks.map(([c, r], i) => { const m = mid(c, r); return <text key={i} x={m.x} y={m.y + 11} textAnchor="middle" fontSize="30" style={{ pointerEvents: 'none' }}>🐥</text>; })}
+        {chicks.map(([c, r], i) => { const m = mid(c, r); return <Drawn lift key={i} x={m.x} y={m.y + 11} textAnchor="middle" fontSize="42" style={{ pointerEvents: 'none' }}>🐥</Drawn>; })}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={xOf(c)} y={yOf(r)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
         {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h - 1)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="6" fill="none" stroke="#14532d" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {b.pieces.map((p) => {
@@ -125,7 +125,7 @@ function Display({ params, lumina }) {
           const r = b.rect(p);
           return <g key={p.id} {...b.piece(p.id)}><rect x={r.x} y={r.y} width={r.w} height={r.h} fill="transparent" />{rail(r.x, r.y, r.w, r.h)}</g>;
         })}
-        <text x={foxAt.x} y={foxAt.y + 12} textAnchor="middle" fontSize="34" style={{ pointerEvents: 'none' }}>🦊</text>
+        <Drawn lift x={Math.max(foxAt.x, 32)} y={foxAt.y + 12} textAnchor="middle" fontSize="46" style={{ pointerEvents: 'none' }}>🦊</Drawn>
         {/* the bin */}
         <rect x={20} y={bottom + 22} width={W - 40} height={H - bottom - 30} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {binKinds.map((k, i) => {
@@ -139,7 +139,7 @@ function Display({ params, lumina }) {
         })}
         <g id="fox" onClick={go} style={{ cursor: 'pointer' }}>
           <rect x={W - 110} y={bottom + 30} width={78} height={78} rx="12" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          <text x={W - 71} y={bottom + 66} textAnchor="middle" fontSize="28">🦊</text>
+          <Drawn lift x={W - 71} y={bottom + 66} textAnchor="middle" fontSize="46">🦊</Drawn>
           <text x={W - 71} y={bottom + 94} textAnchor="middle" fontSize="15" fill="#e2e8f0">Fox!</text>
         </g>
         {b.held && <g style={{ pointerEvents: 'none' }} opacity="0.9">{rail(b.held.x - b.held.w / 2, b.held.y - b.held.h / 2, b.held.w, b.held.h)}</g>}

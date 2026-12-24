@@ -36,3 +36,36 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 4, frames: 16, build, slip: 4 };
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** Under the water: the heavy keel holds the boat upright, and the tiller in the sailor's hand turns the rudder. */
+function inside(m) {
+  m.part('keel', () => { m.ext({ pts: round([[-0.4, 0.0], [0.62, 0.0], [0.38, -0.95], [-0.3, -0.95]], [0, 0, 0.05, 0.05]), from: -0.035, to: 0.035, bevel: 0.015, mat: paint('#8d97a6', 0.5) }); mesh(m, Array.from({ length: 17 }, (_, i) => { const u = i / 16, r = 0.13 * Math.sin(Math.PI * Math.max(0.004, Math.min(0.996, u))) ** 0.6; return Array.from({ length: 20 }, (_, j) => { const a = (j / 20) * 2 * Math.PI; return [-0.62 + u * 1.3, -1.02 + r * Math.sin(a), r * Math.cos(a)]; }); }), { mat: paint('#a3a7ad', 0.5) }); });
+  m.part('rudder', () => { m.ext({ pts: round([[-1.72, 0.52], [-1.5, 0.52], [-1.47, -0.7], [-1.82, -0.7]], 0.05), from: -0.03, to: 0.03, bevel: 0.012, mat: paint('#8d97a6', 0.5) }); });
+  m.part('tiller', () => { m.rod([-1.6, 0.62, 0], [-0.78, 0.86, 0.12], 0.03, wood, { n: 14 }); m.rod([-1.6, 0.52, 0], [-1.6, 0.66, 0], 0.05, wood, { n: 14 }); });
+}
+const flag = (s) => s.part === 'sails' && !s.tag;
+export const views = {
+  topics: ['sailboat', 'sail boat', 'sailing boat'],
+  whole: { says: 'A sailboat has no engine. The wind pushes it along.' },
+  parts: {
+    says: 'The sails catch the wind. The mast holds them up.',
+    shows: [
+      { name: 'Big sail', hue: 'orange', of: [(s) => s.tag === 'main'], at: [-0.5, 1.7, 0.25], tells: 'It catches the wind.' },
+      { name: 'Small sail', hue: 'purple', of: [(s) => s.tag === 'jib'], at: [0.65, 1.5, 0.15], tells: 'It catches the wind too.' },
+      { name: 'Flag', hue: 'pink', of: [flag], at: [0.03, 3.68, 0.01], tells: 'It shows which way the wind blows.' },
+      { name: 'Mast', hue: 'amber', of: ['mast'], at: [0.15, 2.7, 0.045], put: [88, 14], tells: 'It holds the sails up.' },
+      { name: 'Hull', hue: 'blue', of: ['hull'], at: [-0.4, 0.4, 0.55], put: [104, 74], tells: 'It floats, and you sit in it.' },
+      { name: 'Water', hue: 'cyan', of: ['water'], at: [0.9, -0.02, 1.3], put: [60, 106], tells: 'It holds the boat up.' },
+    ],
+  },
+  inside: {
+    says: 'Under the water, a heavy keel stops the boat tipping over. The tiller turns the rudder to steer.',
+    build: () => { const m = build(); m.move(at(0, 0.05 * Math.sin(1.2), 0), () => inside(m)); return m; },
+    shows: [
+      { name: 'Tiller', hue: 'amber', of: ['tiller'], at: [-1.1, 0.82, 0.08], tells: 'It is the stick you steer with.' },
+      { name: 'Rudder', hue: 'cyan', of: ['rudder'], at: [-1.64, -0.4, 0.03], tells: 'It turns the boat left or right.' },
+      { name: 'Keel', hue: 'purple', of: ['keel'], at: [0.05, -0.6, 0.04], tells: 'It is heavy and stops the boat tipping.' },
+    ],
+  },
+};

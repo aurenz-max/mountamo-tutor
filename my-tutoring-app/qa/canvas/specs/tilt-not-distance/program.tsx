@@ -161,7 +161,6 @@ function Display({ params, lumina }) {
 
   // Lit half: the right half of the globe, turned so that its right points at the Sun.
   const sunward = (Math.atan2(SY - earth.y, SX - earth.x) * 180) / Math.PI;
-  const ocean = planet === 'zed' ? '#f87171' : planet === 'oval' ? '#4ade80' : '#60a5fa';
 
   const mark = (a, word) => {
     const p = onPath(a), d = dir(a), r = dist(a);
@@ -185,12 +184,28 @@ function Display({ params, lumina }) {
     : axisMode === 'turn' ? 'Drag ' + name + ' along its path. Drag the N end of its axis to turn it.'
       : 'Drag ' + name + ' along its path. Drag the N end of its axis to tilt it and turn it.';
 
+  // The worlds in Lumina's look, one drawing each for every canvas about space: ball3(name, r) is a lit ball round 0,0.
+  const LOOK3 = {
+    Earth: ['#1d5fd0', '#9cc9ff'], zed: ['#c04a28', '#ffb596'], oval: ['#2b9a5c', '#a7f3c5'],
+  };
+  const FACE3 = {
+    zed: <g fill="#7f2d18" fillOpacity="0.7"><path d="M -92 -10 Q -52 -34 -16 -12 Q 20 -2 46 -22 Q 72 -26 96 -8 Q 70 18 34 14 Q 6 30 -26 18 Q -62 26 -92 -10 Z" /><circle cx="-34" cy="-54" r="12" /><circle cx="30" cy="54" r="15" /></g>,
+    oval: <g fill="none" strokeLinecap="round"><path d="M -100 -40 Q 0 -22 100 -40 M -100 30 Q 0 48 100 30" stroke="#177245" strokeWidth="15" /><path d="M -100 -4 Q 0 12 100 -4" stroke="#8fe0ae" strokeOpacity="0.7" strokeWidth="10" /></g>,
+    Earth: <g><path d="M -62 -52 Q -34 -78 -8 -66 Q 10 -46 -12 -34 Q -20 -14 -38 -18 Q -46 -4 -32 6 Q -8 8 -6 30 Q -14 60 -30 76 Q -46 52 -52 24 Q -70 0 -76 -20 Z M 20 -46 Q 46 -60 66 -42 Q 80 -14 70 12 Q 52 40 36 22 Q 30 0 18 -6 Q 6 -26 20 -46 Z M 52 50 q 14 -8 22 0 q -8 14 -20 12 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="2.4" strokeLinejoin="round" /><path d="M -84 10 Q -62 2 -44 14 M 4 44 Q 30 34 56 40 M -14 -52 Q 10 -62 30 -58" stroke="#fff" strokeOpacity="0.6" strokeWidth="7" fill="none" strokeLinecap="round" /></g>,
+  };
+  const space3Defs = <defs key="d3"><clipPath id="ball3"><circle r="100" /></clipPath><radialGradient id="sun3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.55" stopColor="#fdd94a" /><stop offset="0.86" stopColor="#fbb42a" /><stop offset="1" stopColor="#f08c1c" /></radialGradient></defs>;
+  const ball3 = (n, r, flat) => <g style={{ pointerEvents: 'none' }}><g transform={`scale(${r / 100})`}><circle r="100" fill={LOOK3[n][0]} /><g clipPath="url(#ball3)">{FACE3[n]}</g>{!flat && <circle r="100" fill={Art.fill.sheen} />}</g><circle r={r} fill="none" stroke={LOOK3[n][1]} strokeWidth={Math.min(2, 0.9 + r / 40)} /></g>;
+  // The half turned away from the Sun, when the Sun is on the left.
+  const night3 = r => <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#040a1f" opacity="0.76" style={{ pointerEvents: 'none' }} />;
+  const sunBall = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r * 1.45} fill={Art.fill.glow} opacity="0.7" /><circle cx={x} cy={y} r={r} fill="url(#sun3)" stroke="#fff0b0" strokeWidth="2" /></g>;
+  const space3 = (w, h) => <g style={{ pointerEvents: 'none' }}><Art.Defs />{space3Defs}<Art.Sky w={w} h={h} time="night" /><rect width={w} height={h} fill="#040a1f" opacity="0.35" /></g>;
   return (
     <Panel title="Tilted Planet" caption={caption}>
       <svg ref={svgRef} viewBox={'0 0 ' + W + ' ' + H} onPointerMove={capMove}
         style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <path d={pathD} fill="none" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 8" />
+        {space3(W, H)}
+        {[[40, 50], [90, 200], [640, 70], [600, 230], [630, 330], [60, 330], [200, 30], [500, 24]].map(([x, y], k) => <circle key={k} cx={x} cy={Math.min(y, H - 12)} r={1.2 + (k % 3) * 0.4} fill="#fff" opacity="0.45" />)}
+        <path d={pathD} fill="none" stroke="#8fb4e8" strokeOpacity="0.6" strokeWidth="2.5" strokeDasharray="6 8" />
         {ecc > 0 && !stretched && mark(closest, 'closest')}
         {ecc > 0 && !stretched && mark(closest + 180, 'farthest')}
 
@@ -199,7 +214,7 @@ function Display({ params, lumina }) {
             const d = dir(a);
             return <line key={a} x1={SX + 36 * d.x} y1={SY + 36 * d.y} x2={SX + 48 * d.x} y2={SY + 48 * d.y} stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />;
           })}
-          <circle cx={SX} cy={SY} r="28" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+          {sunBall(SX, SY, 28)}
           <text x={SX} y={SY + 6} fill="#78350f" fontSize="16" fontWeight="700" textAnchor="middle">Sun</text>
         </g>
         <text x="16" y={H - 16} fill="#94a3b8" fontSize="14" pointerEvents="none">Not to scale</text>
@@ -208,8 +223,8 @@ function Display({ params, lumina }) {
 
         <Handle id="earth" x={earth.x} y={earth.y} r={R} onDrag={movePlanet} onDrop={movePlanet}>
           <g transform={'rotate(' + sunward + ')'}>
-            <circle cx="0" cy="0" r={R} fill="#111827" stroke="#94a3b8" strokeWidth="2" />
-            <path d={'M 0 ' + -R + ' A ' + R + ' ' + R + ' 0 0 1 0 ' + R + ' Z'} fill={ocean} />
+            {ball3(planet === 'earth' ? 'Earth' : planet, R, true)}
+            <g transform="rotate(180)">{night3(R)}</g>
           </g>
           <circle cx="0" cy={R - 8} r="1" fill="transparent" pointerEvents="none" id="earth-grip" />
         </Handle>

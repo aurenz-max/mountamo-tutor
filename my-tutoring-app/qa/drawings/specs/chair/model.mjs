@@ -28,3 +28,17 @@ export function build() {
   }));
   return m;
 }
+
+export const views = {
+  topics: ['a chair', 'chairs', 'parts of a chair'],
+  whole: { says: 'A chair is for sitting on.' },
+  parts: {
+    says: 'Four legs hold up the seat. The back holds you up.',
+    shows: [
+      { name: 'Back', hue: 'cyan', of: ['back'], tells: 'It is what you lean on.', at: [0.06, 3.3, -1.22] },
+      { name: 'Seat', hue: 'amber', of: ['seat'], tells: 'It is what you sit on.', at: [-0.48, 1.39, -0.13] },
+      { name: 'Legs', hue: 'pink', of: ['legs'], tells: 'They stand on the floor.', at: [-0.49, 0.62, -0.2] },
+      { name: 'Bars', hue: 'purple', of: ['bars'], tells: 'They stop the legs from wobbling.', at: [0.88, 0.42, 0.45] },
+    ],
+  },
+};

@@ -16,3 +16,17 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 2.4, frames: 20, build, slip: 4 };
+
+export const views = {
+  topics: ['a flag', 'flagpole', 'flagpoles'],
+  whole: { says: 'A flag waves in the wind.' },
+  parts: {
+    says: 'Wind blows the cloth. Rings hold it on the pole.',
+    shows: [
+      { name: 'Cloth', hue: 'pink', of: ['cloth'], tells: 'It waves when the wind blows.', at: [0.82, 2.56, -0.01] },
+      { name: 'Pole', hue: 'cyan', of: ['pole'], tells: 'It holds the flag up high.', at: [0, 3.41, -0.02] },
+      { name: 'Rings', hue: 'amber', of: ['rings'], tells: 'They tie the cloth to the pole.', at: [0.02, 3.14, -0.01] },
+      { name: 'Base', hue: 'purple', of: ['base'], tells: 'It is heavy, so the pole stands.', at: [0.09, 0.06, 0.02] },
+    ],
+  },
+};

@@ -85,9 +85,9 @@ function Display({ params, lumina }) {
   const brick = (x, y, v, kind, extra, key) => (
     <g key={key} {...(extra || {})}>
       <rect x={x} y={y} width={W} height={H} rx="6"
-        fill={kind === 'given' ? '#7c2d12' : kind === 'empty' ? '#0b1222' : '#b45309'}
-        stroke={kind === 'empty' ? '#64748b' : '#451a03'} strokeWidth="2" strokeDasharray={kind === 'empty' ? '6 5' : undefined} />
-      {kind !== 'empty' ? <rect x={x + 3} y={y + 3} width={W - 6} height="6" rx="3" fill="#ffffff" opacity="0.12" /> : null}
+        fill={kind === 'given' ? '#6b2410' : kind === 'empty' ? '#0b1222' : '#a3440c'}
+        stroke={kind === 'empty' ? '#64748b' : '#fdba74'} strokeWidth="2" strokeDasharray={kind === 'empty' ? '6 5' : undefined} />
+      {kind !== 'empty' ? <rect x={x} y={y} width={W} height={H} rx="6" fill={Art.fill.shade} pointerEvents="none" /> : null}
       {v !== undefined ? <text x={x + W / 2} y={y + H / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="24" fontWeight="800" fill="#fff7ed">{v}</text> : null}
     </g>
   );
@@ -95,8 +95,8 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Number Wall" caption="Drag a number brick from the pile into a gap. Drag it off the wall to take it back.">
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" />
-        <rect x="20" y={Y0} width="420" height="12" rx="3" fill="#57534e" />
+        <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
+        <rect x="20" y={Y0} width="420" height="12" rx="3" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.2" />
         {rows.map((row, r) => row.map((_, i) => {
           const { x, y } = brickPos(r, i);
           const key = keyOf(r, i);
@@ -111,7 +111,7 @@ function Display({ params, lumina }) {
           return <text key={'plus' + r1 + i} x={(a.x + W + b.x) / 2} y={a.y + H / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="18" fontWeight="800" fill="#fbbf24">+</text>;
         })) : null}
         <rect x="452" y="36" width="210" height={Math.ceil(pile.length / 2) * 58 + 30} rx="10" fill="#1e293b" stroke="#334155" />
-        <text x="466" y="56" fontSize="14" fill="#cbd5e1">🧱 brick pile</text>
+        <text x="466" y="56" fontSize="14" fill="#cbd5e1">brick pile</text>
         {pile.map((v, k) => { const q = PILE(k); return brick(q.x, q.y, v, 'placed', { id: 'pile-' + k, onPointerDown: (e) => grabPile(k, e), style: { cursor: 'grab', touchAction: 'none' } }, 'pile' + k); })}
         {held ? <g pointerEvents="none" opacity="0.9">{brick(held.x - W / 2, held.y - H / 2, held.v, 'placed', {}, 'held')}</g> : null}
       </svg>

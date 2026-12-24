@@ -78,7 +78,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Day and Night Sky" caption={want === 'pin' ? 'Drag the Sun along its path. When it is up, tap to put the pin.' : 'Drag the Sun along its path.'}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect x="0" y="0" width={W} height={GY + 30} fill={sky} />
 
         {starAlpha > 0.02 && patterns.map((p) => (
@@ -100,9 +100,10 @@ function Display({ params, lumina }) {
 
         <path d={'M 0 ' + GY + ' Q 170 ' + (GY - 34) + ' 340 ' + (GY - 8) + ' T 680 ' + (GY - 4) + ' L 680 ' + H + ' L 0 ' + H + ' Z'} fill="#166534" />
         {/* Landmarks on the hill, the same by day and by night, so a child can remember a place in the sky as over one of them. */}
-        {[['🌳', 90, GY - 12], ['🏡', 250, GY - 20], ['🌲', 430, GY - 6], ['🐄', 590, GY - 2]].map(([e, x, y]) => (
-          <text key={e} x={x} y={y} fontSize="40" textAnchor="middle" pointerEvents="none">{e}</text>
+        {[['🌳', 90, GY - 12], ['🏡', 250, GY - 20], ['🐄', 590, GY - 2]].map(([e, x, y]) => (
+          <Drawn key={e} x={x} y={y} fontSize="58" textAnchor="middle" pointerEvents="none">{e}</Drawn>
         ))}
+        <Art.Tree x={430} y={GY + 3} s={0.3} kind="pine" sway={false} />
         <text x="22" y={H - 12} fill="#e2e8f0" fontSize="20" fontWeight="700">East</text>
         <text x={W - 22} y={H - 12} fill="#e2e8f0" fontSize="20" fontWeight="700" textAnchor="end">West</text>
         <path d={'M ' + pathPt(-25).x + ' ' + pathPt(-25).y + ' A ' + R + ' ' + R + ' 0 1 1 ' + pathPt(205).x + ' ' + pathPt(205).y} fill="none" stroke={up ? '#0f172a' : '#64748b'} strokeOpacity="0.45" strokeWidth="2.5" strokeDasharray="6 5" pointerEvents="none" />
@@ -110,7 +111,7 @@ function Display({ params, lumina }) {
         {want === 'pin' && (
           <g id="gone-card" style={{ cursor: pinOn ? 'pointer' : 'default' }} opacity={pinOn ? 1 : 0.4} onClick={() => { if (pinOn) setPin('gone'); }}>
             <rect x={GONE.x} y={GONE.y} width={GONE.w} height={GONE.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x={GONE.x + 44} y={GONE.y + 56} fontSize="34" textAnchor="middle">✨</text>
+            {[[36, 50, 13], [56, 34, 8], [58, 58, 7]].map(([x, y, r]) => <path key={x} transform={`translate(${GONE.x + x} ${GONE.y + y}) scale(${r})`} d="M 0 -1 L 0.25 -0.25 L 1 0 L 0.25 0.25 L 0 1 L -0.25 0.25 L -1 0 L -0.25 -0.25 Z" fill="#fde047" />)}
             <line x1={GONE.x + 22} y1={GONE.y + 24} x2={GONE.x + 66} y2={GONE.y + 68} stroke="#fb7185" strokeWidth="4" />
             <text x={GONE.x + 120} y={GONE.y + 42} fill="#e2e8f0" fontSize="18" fontWeight="600" textAnchor="middle">Stars</text>
             <text x={GONE.x + 120} y={GONE.y + 66} fill="#e2e8f0" fontSize="18" fontWeight="600" textAnchor="middle">gone</text>
@@ -120,7 +121,7 @@ function Display({ params, lumina }) {
         {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r="1" fill="transparent" pointerEvents="none" />)}
 
         {pin !== null && (
-          <text x={pin === 'gone' ? GONE.x + GONE.w - 24 : pin.x} y={pin === 'gone' ? GONE.y + 30 : pin.y} fontSize="36" textAnchor="middle" pointerEvents="none">📍</text>
+          <g transform={`translate(${pin === 'gone' ? GONE.x + GONE.w - 24 : pin.x} ${pin === 'gone' ? GONE.y + 30 : pin.y})`} pointerEvents="none"><path d="M 0 0 Q -13 -17 -13 -26 A 13 13 0 1 1 13 -26 Q 13 -17 0 0 Z" fill="#ef4444" stroke="#ff9a9a" strokeWidth="2" /><circle cy="-26" r="5" fill="#fff" /></g>
         )}
 
         <Handle id="sun" x={sunP.x} y={sunP.y} r={30} onDrag={moveSun} onDrop={moveSun}>

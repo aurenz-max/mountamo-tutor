@@ -52,7 +52,8 @@ function Display({ params, lumina }) {
   const rod = (n, x, y, h, key, extra) => (
     <g key={key} {...(extra || {})}>
       <rect x={x - Math.max(0, 44 - n * U) / 2} y={y - 6} width={Math.max(44, n * U)} height={h + 12} fill="transparent" />
-      <rect x={x} y={y} width={n * U} height={h} rx="3" fill={COLORS[n]} stroke="#0f172a" strokeWidth="1.5" />
+      <rect x={x} y={y} width={n * U} height={h} rx="3" fill={COLORS[n]} stroke="#e2e8f0" strokeOpacity="0.7" strokeWidth="1.2" />
+      <rect x={x} y={y} width={n * U} height={h} rx="3" fill={Art.fill.shade} opacity="0.7" pointerEvents="none" />
       {labels && Array.from({ length: n - 1 }, (_, k) => <line key={k} x1={x + (k + 1) * U} y1={y + 3} x2={x + (k + 1) * U} y2={y + h - 3} stroke="#0f172a" strokeOpacity="0.15" />)}
       {labels ? <text x={x + (n * U) / 2} y={y + h / 2 + 1} textAnchor="middle" dominantBaseline="middle" fontSize="16" fontWeight="700" fill={ink(n)}>{n}</text> : null}
     </g>
@@ -87,16 +88,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Rod Trains" caption="Drag rods from the box onto a track. Drag a rod off a track to take it back.">
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" />
-        <text x={X0} y="44" fontSize="15" fill="#cbd5e1">🚂 {labels ? 'the long rod' : 'the ' + NAMES[whole] + ' rod'}</text>
+        <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
+        <text x={X0} y="44" fontSize="15" fill="#cbd5e1">{labels ? 'the long rod' : 'the ' + NAMES[whole] + ' rod'}</text>
         {rod(whole, X0, 56, ROD_H, 'whole')}
         {Array.from({ length: tracks }, (_, k) => {
           const y = TRACK_Y(k);
           let x = X0;
           return (
             <g key={'t' + k}>
-              <rect id={'track-' + k} x={X0 - 4} y={y - 6} width={12 * U} height={ROD_H + 12} rx="6" fill="#111827" stroke="#334155" strokeDasharray="6 5" />
-              <line x1={X0 - 4} y1={y + ROD_H + 10} x2={X0 - 4 + 12 * U} y2={y + ROD_H + 10} stroke="#475569" strokeWidth="3" />
+              <rect id={'track-' + k} x={X0 - 4} y={y - 6} width={12 * U} height={ROD_H + 12} rx="6" fill="#111827" stroke="#64748b" strokeDasharray="6 5" />
+              <line x1={X0 - 4} y1={y + ROD_H + 10} x2={X0 - 4 + 12 * U} y2={y + ROD_H + 10} stroke="#94a3b8" strokeWidth="3" />
               {trains[k].map((n, i) => {
                 const fixed = k === 0 && i < given.length;
                 const skip = held && held.from && held.from.k === k && held.from.i === i;

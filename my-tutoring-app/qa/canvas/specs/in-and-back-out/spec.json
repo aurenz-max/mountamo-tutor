@@ -20,7 +20,8 @@
     "canvas-eval 12-06: scene reports `predictions` (the dial value of each ended move), so the tutor still sees a wrong prediction after the dial clears.",
     "canvas-eval 12-06: `sign` param; the cave sign is hidden on problems 2, 4 and 5, where its numeral was a dial answer, and dropped from the scene there. The ask or the slate gives the number that moves.",
     "canvas-eval 12-06: a tapped bear is the one that goes in (it left the last bear before); a bear that comes out takes the first empty place. Proof and miss tap bear-0, bear-1, ...",
-    "canvas-eval 12-06: bears and cave are dimmed until the dial is set, as End move already was."
+    "canvas-eval 12-06: bears and cave are dimmed until the dial is set, as End move already was.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

@@ -35,7 +35,7 @@ function Display({ params, lumina }) {
   })[h];
   const HY = 196;
   const spot = i => { const same = at.map((v, j) => (v === at[i] ? j : -1)).filter(j => j >= 0), k = same.indexOf(i), n = same.length; return { x: X(at[i]) + (k - (n - 1) / 2) * 66, y: HY + 14 }; };
-  const animal = i => { const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? spot(i) : { x: X(i), y: 388 }; return <g key={i} id={'animal-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><circle r="46" fill="transparent" /><Art.Bounce play={lands[i]} kind="squash"><text textAnchor="middle" dominantBaseline="central" fontSize={at[i] >= 0 ? 72 : 88}>{ANIMAL[animals[i]][0]}</text></Art.Bounce></g>; };
+  const animal = i => { const held = drag && drag.i === i, p = held ? drag : at[i] >= 0 ? spot(i) : { x: X(i), y: 388 }; return <g key={i} id={'animal-' + i} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${p.x}px, ${p.y}px)`, transition: held ? 'none' : 'transform .3s ease-out' }}><circle r="46" fill="transparent" /><Art.Bounce play={lands[i]} kind="squash"><Drawn textAnchor="middle" dominantBaseline="central" fontSize={at[i] >= 0 ? 82 : 100}>{ANIMAL[animals[i]][0]}</Drawn></Art.Bounce></g>; };
   const puffAt = puff.n ? (at[puff.i] >= 0 ? spot(puff.i) : { x: X(puff.i), y: 388 }) : { x: 0, y: 0 };
   const all = animals.map((_, i) => i);
 

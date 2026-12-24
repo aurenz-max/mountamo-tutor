@@ -1,5 +1,5 @@
 /** A snowman with a hat, scarf and carrot nose. Metres. */
-import { Model, at, circle, rect } from '../../kit/solids.mjs';
+import { at, circle, Model, rect, vertsOf } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { oval, smooth, tube, turned } from '../../kit/shapes.mjs';
 
@@ -22,3 +22,19 @@ export function build() {
   m.part('hat', () => m.move(at(0, 2.76, -0.02, -7), () => { const o = { over: 'head' }; turned(m, smooth([[0.001, 0], [0.55, 0], [0.6, 0.03], [0.55, 0.06], [0.001, 0.06]], 16), { n: 44, mat: felt, ...o, tag: 'brim' }); turned(m, [[0.36, 0.05], [0.35, 0.2], [0.36, 0.55], [0.34, 0.58], [0.001, 0.585]], { n: 40, mat: felt, over: ['head', 'brim'], tag: 'crown' }); turned(m, [[0.366, 0.06], [0.362, 0.17]], { n: 40, mat: red, over: ['crown', 'brim'] }); }));
   return m;
 }
+
+export const views = {
+  topics: ['snowman', 'snowmen'],
+  whole: { says: 'Roll the snow into three big balls!' },
+  parts: {
+    says: 'The biggest ball goes at the bottom. The smallest goes on top.',
+    shows: [
+      { name: 'Hat', hue: 'purple', of: ['hat'], tells: 'It sits on top.', at: [0.06, 3.06, -0.03] },
+      { name: 'Carrot nose', hue: 'orange', of: [(s) => s.part === 'face' && Math.max(...vertsOf(s).map(p => p[2])) > 0.7], tells: 'It points at you.', at: [-0.03, 2.45, 0.64] },
+      { name: 'Coal', hue: 'cyan', of: ['face', 'buttons'], tells: 'They make the eyes, mouth and buttons.', at: [0, 1.42, 0.57] },
+      { name: 'Scarf', hue: 'pink', of: ['scarf'], tells: 'It goes round the neck.', at: [0.23, 2.08, 0.41] },
+      { name: 'Stick arms', hue: 'amber', of: ['arms'], tells: 'They are twigs from a tree.', at: [-1.15, 2.04, -0.05] },
+      { name: 'Snowballs', hue: 'blue', of: ['body', 'head'], tells: 'They are big at the bottom.', at: [-0.18, 0.67, 0.09] },
+    ],
+  },
+};
