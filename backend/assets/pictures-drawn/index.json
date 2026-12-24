@@ -4621,6 +4621,128 @@
    "named": "Elephant"
   },
   {
+   "id": "elevator-drawing",
+   "words": [
+    "elevator",
+    "lift"
+   ],
+   "emoji": [
+    "🛗"
+   ],
+   "subject": "an elevator with its doors half open, a button beside it and a floor number above",
+   "says": {
+    "whole": "An elevator is a little room that carries people up and down.",
+    "parts": "Push a button and the elevator comes to you. The doors slide open to let you in.",
+    "inside": "A motor turns a wheel, and the wheel pulls the rope. The heavy weight goes down as the car goes up."
+   },
+   "topics": [
+    "elevator"
+   ],
+   "lesson": {
+    "category": "object",
+    "clue": "you ride in it to go up and down in a tall building",
+    "stand_in": "🛗"
+   },
+   "about": "Two sliding metal doors in a wall, the lit car behind them, up and down buttons and the number of the floor.",
+   "kind": "machine",
+   "shows": [
+    "up and down",
+    "buildings",
+    "floors",
+    "buttons",
+    "pulleys"
+   ],
+   "parts": [
+    "halo",
+    "car",
+    "doors",
+    "wall",
+    "buttons",
+    "sign"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6ebd5f72e2fb71ec.svg",
+     "width": 647,
+     "height": 866,
+     "frame": "-292.1 -395.1 647 866"
+    },
+    "parts": {
+     "file": "6b31645b43b564fe.svg",
+     "width": 647,
+     "height": 866,
+     "labels": [
+      {
+       "name": "Floor sign",
+       "color": "#c084fc",
+       "x": 56.6,
+       "y": 32.7
+      },
+      {
+       "name": "Doors",
+       "color": "#60a5fa",
+       "x": 32.8,
+       "y": 53.3
+      },
+      {
+       "name": "Buttons",
+       "color": "#fbbf24",
+       "x": 75.5,
+       "y": 60.9
+      },
+      {
+       "name": "Car",
+       "color": "#22d3ee",
+       "x": 39.1,
+       "y": 55.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "ebf1ee3811e48887.svg",
+     "width": 647,
+     "height": 866,
+     "labels": [
+      {
+       "name": "Wheel",
+       "color": "#f472b6",
+       "x": 53.1,
+       "y": 15
+      },
+      {
+       "name": "Motor",
+       "color": "#c084fc",
+       "x": 66.1,
+       "y": 18.7
+      },
+      {
+       "name": "Rope",
+       "color": "#fbbf24",
+       "x": 47.6,
+       "y": 26.2
+      },
+      {
+       "name": "Weight",
+       "color": "#fb923c",
+       "x": 73.9,
+       "y": 63.7
+      },
+      {
+       "name": "Car",
+       "color": "#60a5fa",
+       "x": 21.1,
+       "y": 54
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/elevator"
+   },
+   "named": "Passenger elevator"
+  },
+  {
    "id": "excavator-drawing",
    "words": [
     "excavator",
@@ -8309,6 +8431,144 @@
    "named": "Rolled yoga mat"
   },
   {
+   "id": "microscope-drawing",
+   "words": [
+    "microscope"
+   ],
+   "emoji": [
+    "🔬"
+   ],
+   "subject": "a blue and white microscope with a glass slide under its lens",
+   "says": {
+    "whole": "A microscope makes tiny things look big.",
+    "parts": "Put something tiny on the slide. Look in the top, and turn the knob until it is sharp.",
+    "inside": "Light shines up through the tiny thing. Two lenses make it look bigger and bigger."
+   },
+   "lesson": {
+    "category": "object",
+    "clue": "you look through it to see things that are too tiny for your eyes",
+    "stand_in": "🔬"
+   },
+   "about": "A heavy base with a lamp, a flat stage that holds the slide, three small lenses that turn, a tube with an eyepiece on top, and focus knobs on the arm.",
+   "kind": "tool",
+   "shows": [
+    "science",
+    "cells",
+    "tiny things",
+    "lenses",
+    "looking closely"
+   ],
+   "parts": [
+    "halo",
+    "knobs",
+    "base",
+    "arm",
+    "stage",
+    "slide",
+    "lamp",
+    "lenses",
+    "tube",
+    "eyepiece"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "500fe37d7ab6ee57.svg",
+     "width": 469,
+     "height": 842,
+     "frame": "-246.4 -404.6 469 842"
+    },
+    "parts": {
+     "file": "e8fc8055fca3c35c.svg",
+     "width": 469,
+     "height": 842,
+     "labels": [
+      {
+       "name": "Eyepiece",
+       "color": "#fbbf24",
+       "x": 43.4,
+       "y": 6.7
+      },
+      {
+       "name": "Lenses",
+       "color": "#22d3ee",
+       "x": 41.5,
+       "y": 51.4,
+       "put": {
+        "x": 2,
+        "y": 47
+       }
+      },
+      {
+       "name": "Slide",
+       "color": "#f472b6",
+       "x": 27.4,
+       "y": 63
+      },
+      {
+       "name": "Lamp",
+       "color": "#fb923c",
+       "x": 43.9,
+       "y": 83
+      },
+      {
+       "name": "Knob",
+       "color": "#c084fc",
+       "x": 90.9,
+       "y": 70
+      },
+      {
+       "name": "Arm",
+       "color": "#60a5fa",
+       "x": 84.3,
+       "y": 43.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "14f6fbb603b5ae8f.svg",
+     "width": 469,
+     "height": 842,
+     "labels": [
+      {
+       "name": "Top lens",
+       "color": "#c084fc",
+       "x": 45.7,
+       "y": 9.2
+      },
+      {
+       "name": "Light",
+       "color": "#fbbf24",
+       "x": 40.7,
+       "y": 31.5
+      },
+      {
+       "name": "First lens",
+       "color": "#22d3ee",
+       "x": 38.4,
+       "y": 53.1
+      },
+      {
+       "name": "Slide",
+       "color": "#f472b6",
+       "x": 27.4,
+       "y": 63
+      },
+      {
+       "name": "Lamp",
+       "color": "#fb923c",
+       "x": 42.3,
+       "y": 84
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/microscope"
+   },
+   "named": "Microscope"
+  },
+  {
    "id": "milk-drawing",
    "words": [
     "milk",
@@ -8488,6 +8748,143 @@
     "spec": "my-tutoring-app/qa/drawings/specs/mop"
    },
    "named": "String mop"
+  },
+  {
+   "id": "motorcycle-drawing",
+   "words": [
+    "motorcycle",
+    "motorbike"
+   ],
+   "emoji": [
+    "🏍️"
+   ],
+   "subject": "a red motorcycle on two wheels, facing left",
+   "says": {
+    "whole": "A motorcycle has two wheels, like a bike. It has an engine to make it go.",
+    "parts": "The rider sits on the seat and turns the handlebars. The engine is in the middle.",
+    "inside": "Burning fuel pushes a piston up and down. That turns the gears, and a chain turns the back wheel."
+   },
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it is like a bike with an engine",
+    "stand_in": "🏍️"
+   },
+   "about": "Two wide tyres with spoked rims, a red fuel tank, a long seat, handlebars, a round headlight, an engine between the wheels and a shiny exhaust pipe.",
+   "kind": "vehicle",
+   "shows": [
+    "two wheels",
+    "engine",
+    "transport",
+    "vehicle parts",
+    "fast"
+   ],
+   "parts": [
+    "halo",
+    "wheels",
+    "frame",
+    "guards",
+    "light",
+    "exhaust",
+    "seat",
+    "side",
+    "handlebars",
+    "engine",
+    "tank",
+    "fork"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "cc74b8eba786d620.svg",
+     "width": 790,
+     "height": 606,
+     "frame": "-434.5 -333.2 790 606"
+    },
+    "parts": {
+     "file": "f9304fe7fcb501e6.svg",
+     "width": 790,
+     "height": 606,
+     "labels": [
+      {
+       "name": "Handlebars",
+       "color": "#f472b6",
+       "x": 51,
+       "y": 20.7
+      },
+      {
+       "name": "Fuel tank",
+       "color": "#60a5fa",
+       "x": 52.2,
+       "y": 32.8
+      },
+      {
+       "name": "Seat",
+       "color": "#c084fc",
+       "x": 78.9,
+       "y": 31.1
+      },
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 53.2,
+       "y": 51.5
+      },
+      {
+       "name": "Exhaust pipe",
+       "color": "#fb923c",
+       "x": 85.3,
+       "y": 70
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 10.7,
+       "y": 91.3
+      }
+     ]
+    },
+    "inside": {
+     "file": "6b2e9fb9997fdd03.svg",
+     "width": 790,
+     "height": 606,
+     "labels": [
+      {
+       "name": "Fuel",
+       "color": "#60a5fa",
+       "x": 47.7,
+       "y": 34.3
+      },
+      {
+       "name": "Piston",
+       "color": "#f472b6",
+       "x": 51.5,
+       "y": 49.9
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 50.6,
+       "y": 67.8
+      },
+      {
+       "name": "Battery",
+       "color": "#fbbf24",
+       "x": 70.1,
+       "y": 48.7
+      },
+      {
+       "name": "Chain",
+       "color": "#22d3ee",
+       "x": 90.1,
+       "y": 63.3
+      }
+     ]
+    }
+   },
+   "named": "Motorcycle",
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/motorcycle"
+   }
   },
   {
    "id": "mountain-drawing",
@@ -10334,6 +10731,131 @@
     "spec": "my-tutoring-app/qa/drawings/specs/rat"
    },
    "named": "Rat"
+  },
+  {
+   "id": "refrigerator-drawing",
+   "words": [
+    "refrigerator",
+    "fridge"
+   ],
+   "emoji": [],
+   "subject": "a tall silver refrigerator with a freezer door on top",
+   "says": {
+    "whole": "A refrigerator is a cold box that keeps food fresh.",
+    "parts": "The top door is for frozen food. The big door is for food that just needs to be cool.",
+    "inside": "A pump pushes a cold liquid through pipes. The pipes take the heat away from the food."
+   },
+   "lesson": {
+    "category": "object",
+    "clue": "it keeps your food and milk cold",
+    "stand_in": "🧊"
+   },
+   "about": "A tall metal box with a small freezer door above a big door, each with a long handle.",
+   "kind": "machine",
+   "shows": [
+    "kitchen",
+    "cold",
+    "keeping food fresh",
+    "electricity"
+   ],
+   "parts": [
+    "halo",
+    "feet",
+    "body",
+    "door",
+    "handles",
+    "freezer-door",
+    "note"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "ced60fe8842fd5f1.svg",
+     "width": 465,
+     "height": 861,
+     "frame": "-225.9 -418.2 465 861"
+    },
+    "parts": {
+     "file": "2e8277d38dedcccf.svg",
+     "width": 465,
+     "height": 861,
+     "labels": [
+      {
+       "name": "Freezer door",
+       "color": "#22d3ee",
+       "x": 50.2,
+       "y": 19
+      },
+      {
+       "name": "Handles",
+       "color": "#fbbf24",
+       "x": 93.2,
+       "y": 47
+      },
+      {
+       "name": "Big door",
+       "color": "#60a5fa",
+       "x": 55.5,
+       "y": 71.3
+      },
+      {
+       "name": "Picture",
+       "color": "#f472b6",
+       "x": 42.8,
+       "y": 47.8
+      }
+     ]
+    },
+    "inside": {
+     "file": "b80e0ffd7728e1e0.svg",
+     "width": 465,
+     "height": 861,
+     "labels": [
+      {
+       "name": "Ice",
+       "color": "#60a5fa",
+       "x": 52.2,
+       "y": 28.7,
+       "put": {
+        "x": -6,
+        "y": 22
+       }
+      },
+      {
+       "name": "Cold pipes",
+       "color": "#22d3ee",
+       "x": 15.6,
+       "y": 16,
+       "put": {
+        "x": 2,
+        "y": 4
+       }
+      },
+      {
+       "name": "Food",
+       "color": "#fb923c",
+       "x": 33.8,
+       "y": 57.4
+      },
+      {
+       "name": "Shelves",
+       "color": "#c084fc",
+       "x": 82.9,
+       "y": 60.1
+      },
+      {
+       "name": "Pump",
+       "color": "#fbbf24",
+       "x": 51.6,
+       "y": 83
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/refrigerator"
+   },
+   "named": "Refrigerator-freezer"
   },
   {
    "id": "ribbon-drawing",
@@ -12670,6 +13192,161 @@
    "named": "Five-pointed star"
   },
   {
+   "id": "steam-train-drawing",
+   "words": [
+    "steam locomotive",
+    "steam train",
+    "steam engine"
+   ],
+   "emoji": [
+    "🚂"
+   ],
+   "subject": "a green steam locomotive with red wheels and its coal tender, nose to the left",
+   "says": {
+    "whole": "A steam locomotive is a train engine from long ago. It runs on fire and water.",
+    "parts": "The long round boiler holds hot water. The driver and the coal are at the back.",
+    "inside": "The fire boils the water, and that makes steam. The steam pushes a piston, and the piston turns the wheels."
+   },
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it burns coal and puffs steam as it rolls along the rails",
+    "stand_in": "🚂"
+   },
+   "about": "A round boiler with a chimney and two brass domes, a cab, three big red driving wheels joined by rods, a cylinder at the front, and a tender full of coal behind. It is the engine and its tender, with no cars behind it.",
+   "kind": "vehicle",
+   "shows": [
+    "trains",
+    "railway",
+    "steam",
+    "long ago",
+    "wheels",
+    "coal",
+    "vehicle parts"
+   ],
+   "parts": [
+    "halo",
+    "track",
+    "wheels",
+    "tender",
+    "coal",
+    "cylinder",
+    "frame",
+    "cab",
+    "rods",
+    "boiler",
+    "domes",
+    "bell",
+    "smokebox",
+    "chimney",
+    "light"
+   ],
+   "moves": "its wheels turn and the rods push them round",
+   "forms": {
+    "drawing": {
+     "file": "014c6f7cf85f975c.svg",
+     "width": 1250,
+     "height": 593,
+     "frame": "-766.8 -213.8 1250 593"
+    },
+    "moving": {
+     "file": "c9a4eb513cf5f65c.svg",
+     "width": 1275,
+     "height": 593
+    },
+    "parts": {
+     "file": "8fac156099e74f22.svg",
+     "width": 1250,
+     "height": 593,
+     "labels": [
+      {
+       "name": "Chimney",
+       "color": "#f472b6",
+       "x": 26.9,
+       "y": 13.9
+      },
+      {
+       "name": "Boiler",
+       "color": "#60a5fa",
+       "x": 51.9,
+       "y": 32.1
+      },
+      {
+       "name": "Cab",
+       "color": "#c084fc",
+       "x": 74,
+       "y": 32.8
+      },
+      {
+       "name": "Coal",
+       "color": "#fbbf24",
+       "x": 85.8,
+       "y": 12.2
+      },
+      {
+       "name": "Rods",
+       "color": "#fb923c",
+       "x": 59.4,
+       "y": 53.2
+      },
+      {
+       "name": "Wheels",
+       "color": "#22d3ee",
+       "x": 87,
+       "y": 50.7
+      }
+     ]
+    },
+    "inside": {
+     "file": "1439b4f14fd155a6.svg",
+     "width": 1250,
+     "height": 593,
+     "labels": [
+      {
+       "name": "Coal",
+       "color": "#fbbf24",
+       "x": 85.8,
+       "y": 12.2
+      },
+      {
+       "name": "Fire",
+       "color": "#fb923c",
+       "x": 62.2,
+       "y": 33.7
+      },
+      {
+       "name": "Water",
+       "color": "#60a5fa",
+       "x": 47.5,
+       "y": 37.8
+      },
+      {
+       "name": "Steam",
+       "color": "#22d3ee",
+       "x": 48.5,
+       "y": 23.2
+      },
+      {
+       "name": "Piston",
+       "color": "#f472b6",
+       "x": 35,
+       "y": 68.2
+      },
+      {
+       "name": "Rods",
+       "color": "#c084fc",
+       "x": 59.4,
+       "y": 53.2
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/steam-train"
+   },
+   "named": "Steam locomotive"
+  },
+  {
    "id": "stop-sign-drawing",
    "words": [
     "stop sign"
@@ -12751,6 +13428,141 @@
     "spec": "my-tutoring-app/qa/drawings/specs/strawberry"
    },
    "named": "Strawberry"
+  },
+  {
+   "id": "submarine-drawing",
+   "words": [
+    "submarine"
+   ],
+   "emoji": [],
+   "subject": "a dark blue submarine under the water, its nose to the left",
+   "says": {
+    "whole": "A submarine is a boat that can dive under the sea.",
+    "parts": "The strong round hull keeps the water out. The propeller at the back pushes it along.",
+    "inside": "To dive, it lets sea water into its tanks and gets heavy. To come up, it blows the water out."
+   },
+   "lesson": {
+    "category": "vehicle",
+    "clue": "it is a boat that dives deep under the sea",
+    "stand_in": "🚢"
+   },
+   "about": "A long round hull with a tower on top, a periscope, small wings that steer it up and down, and a propeller at the back.",
+   "kind": "vehicle",
+   "shows": [
+    "underwater",
+    "ocean",
+    "boats",
+    "sink and float",
+    "vehicle parts"
+   ],
+   "parts": [
+    "halo",
+    "propeller",
+    "fins",
+    "hull",
+    "windows",
+    "tower",
+    "periscope"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "de3a85ce045ff29c.svg",
+     "width": 927,
+     "height": 497,
+     "frame": "-508.9 -273.5 927 497"
+    },
+    "parts": {
+     "file": "34d0da75c16ab1d5.svg",
+     "width": 927,
+     "height": 497,
+     "labels": [
+      {
+       "name": "Hull",
+       "color": "#60a5fa",
+       "x": 46.5,
+       "y": 77
+      },
+      {
+       "name": "Tower",
+       "color": "#c084fc",
+       "x": 47.5,
+       "y": 32.3
+      },
+      {
+       "name": "Periscope",
+       "color": "#fbbf24",
+       "x": 46.5,
+       "y": 12.4
+      },
+      {
+       "name": "Windows",
+       "color": "#22d3ee",
+       "x": 40.2,
+       "y": 68.2
+      },
+      {
+       "name": "Fins",
+       "color": "#f472b6",
+       "x": 87.4,
+       "y": 34.7
+      },
+      {
+       "name": "Propeller",
+       "color": "#fb923c",
+       "x": 93.5,
+       "y": 58.6
+      }
+     ]
+    },
+    "inside": {
+     "file": "8b2e5f1d14923ea8.svg",
+     "width": 927,
+     "height": 497,
+     "labels": [
+      {
+       "name": "Water tanks",
+       "color": "#22d3ee",
+       "x": 47.8,
+       "y": 79.5
+      },
+      {
+       "name": "Batteries",
+       "color": "#fbbf24",
+       "x": 68,
+       "y": 71.9
+      },
+      {
+       "name": "Motor",
+       "color": "#c084fc",
+       "x": 79.3,
+       "y": 54.4
+      },
+      {
+       "name": "Propeller",
+       "color": "#fb923c",
+       "x": 93.5,
+       "y": 58.6
+      },
+      {
+       "name": "Periscope",
+       "color": "#f472b6",
+       "x": 46.6,
+       "y": 32.4
+      },
+      {
+       "name": "Control room",
+       "color": "#60a5fa",
+       "x": 32.7,
+       "y": 69.6
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/submarine"
+   },
+   "named": "Submarine"
   },
   {
    "id": "sun-drawing",
@@ -13225,6 +14037,132 @@
    "named": "Teddy bear"
   },
   {
+   "id": "telescope-drawing",
+   "words": [
+    "telescope"
+   ],
+   "emoji": [
+    "🔭"
+   ],
+   "subject": "a white and blue telescope on a wooden tripod, pointing up to the left",
+   "says": {
+    "whole": "A telescope helps you see things that are very far away, like the moon.",
+    "parts": "Point the wide end at the sky. Look into the small end with your eye.",
+    "inside": "The big lens gathers light and bends it to a point. The small lens makes the picture look big."
+   },
+   "lesson": {
+    "category": "object",
+    "clue": "you look through it to see the moon and stars",
+    "stand_in": "🔭"
+   },
+   "about": "A long tube with a wide lens at the top, an eyepiece at the bottom, a small finder on its back, and three legs.",
+   "kind": "tool",
+   "shows": [
+    "space",
+    "stars",
+    "moon",
+    "lenses",
+    "seeing far away"
+   ],
+   "parts": [
+    "halo",
+    "legs",
+    "eyepiece",
+    "focus",
+    "finder",
+    "tube",
+    "mount",
+    "hood"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "28269e8b23c264f1.svg",
+     "width": 622,
+     "height": 915,
+     "frame": "-437.6 -503.2 737 986"
+    },
+    "parts": {
+     "file": "b4855cbf64bcd234.svg",
+     "width": 737,
+     "height": 986,
+     "labels": [
+      {
+       "name": "Front",
+       "color": "#60a5fa",
+       "x": 31.6,
+       "y": 17.6
+      },
+      {
+       "name": "Tube",
+       "color": "#22d3ee",
+       "x": 51.2,
+       "y": 27.7
+      },
+      {
+       "name": "Finder",
+       "color": "#f472b6",
+       "x": 79.8,
+       "y": 33.8
+      },
+      {
+       "name": "Eyepiece",
+       "color": "#fbbf24",
+       "x": 96.4,
+       "y": 41.7
+      },
+      {
+       "name": "Focus knob",
+       "color": "#c084fc",
+       "x": 85.4,
+       "y": 47.7
+      },
+      {
+       "name": "Tripod",
+       "color": "#fb923c",
+       "x": 77.9,
+       "y": 66.5
+      }
+     ]
+    },
+    "inside": {
+     "file": "d914a94294cf6693.svg",
+     "width": 737,
+     "height": 986,
+     "labels": [
+      {
+       "name": "Light",
+       "color": "#fbbf24",
+       "x": 12.9,
+       "y": 9
+      },
+      {
+       "name": "Big lens",
+       "color": "#22d3ee",
+       "x": 38.4,
+       "y": 19.4
+      },
+      {
+       "name": "Mirror",
+       "color": "#c084fc",
+       "x": 90,
+       "y": 49.3
+      },
+      {
+       "name": "Small lens",
+       "color": "#f472b6",
+       "x": 95.9,
+       "y": 41.8
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/telescope"
+   },
+   "named": "Refractor telescope"
+  },
+  {
    "id": "tent-drawing",
    "words": [
     "tent"
@@ -13362,6 +14300,137 @@
     "spec": "my-tutoring-app/qa/drawings/specs/tiger"
    },
    "named": "Tiger"
+  },
+  {
+   "id": "toaster-drawing",
+   "words": [
+    "toaster"
+   ],
+   "emoji": [],
+   "subject": "a shiny red toaster with two slices of toast popping up",
+   "says": {
+    "whole": "A toaster turns soft bread into hot, crunchy toast.",
+    "parts": "Bread goes in the slots. Push the lever down, and the toast pops up when it is ready.",
+    "inside": "Electricity makes thin wires glow hot, and they toast the bread. Then a spring pops it up."
+   },
+   "lesson": {
+    "category": "object",
+    "clue": "it makes bread hot and crunchy, then pops it up",
+    "stand_in": "🍞"
+   },
+   "about": "A rounded metal box with two long slots, a lever and a dial on its end, and two slices of golden toast.",
+   "kind": "machine",
+   "shows": [
+    "kitchen",
+    "breakfast",
+    "heat",
+    "electricity",
+    "bread"
+   ],
+   "parts": [
+    "halo",
+    "cord",
+    "ends",
+    "feet",
+    "body",
+    "slots",
+    "toast",
+    "lever",
+    "dial"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e7d58383e784f12.svg",
+     "width": 803,
+     "height": 736,
+     "frame": "-389.9 -352.7 803 736"
+    },
+    "parts": {
+     "file": "751855e397a17f09.svg",
+     "width": 803,
+     "height": 736,
+     "labels": [
+      {
+       "name": "Toast",
+       "color": "#fbbf24",
+       "x": 58.8,
+       "y": 16.3
+      },
+      {
+       "name": "Slots",
+       "color": "#22d3ee",
+       "x": 77.3,
+       "y": 25.3
+      },
+      {
+       "name": "Lever",
+       "color": "#f472b6",
+       "x": 6.5,
+       "y": 53.2
+      },
+      {
+       "name": "Dial",
+       "color": "#c084fc",
+       "x": 17.3,
+       "y": 78.8
+      },
+      {
+       "name": "Cord",
+       "color": "#fb923c",
+       "x": 93.2,
+       "y": 62.5
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 71.4,
+       "y": 59.4
+      }
+     ]
+    },
+    "inside": {
+     "file": "9caa6ab68d5dbb6e.svg",
+     "width": 803,
+     "height": 736,
+     "labels": [
+      {
+       "name": "Hot wires",
+       "color": "#fb923c",
+       "x": 70.4,
+       "y": 46.4
+      },
+      {
+       "name": "Bread",
+       "color": "#fbbf24",
+       "x": 51.5,
+       "y": 37.7
+      },
+      {
+       "name": "Spring",
+       "color": "#c084fc",
+       "x": 27.4,
+       "y": 55.7
+      },
+      {
+       "name": "Lever",
+       "color": "#f472b6",
+       "x": 8.3,
+       "y": 80
+      },
+      {
+       "name": "Bread tray",
+       "color": "#22d3ee",
+       "x": 56,
+       "y": 71.7
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/toaster"
+   },
+   "named": "Two-slice toaster"
   },
   {
    "id": "tomato-drawing",
@@ -14459,6 +15528,138 @@
    }
   },
   {
+   "id": "washing-machine-drawing",
+   "words": [
+    "washing machine",
+    "washer"
+   ],
+   "emoji": [],
+   "subject": "a white front-loading washing machine with a round glass door",
+   "says": {
+    "whole": "A washing machine is a box that washes your dirty clothes.",
+    "parts": "Clothes go in the round door, and soap goes in the drawer. Then you choose with the knob.",
+    "inside": "Water fills the drum. A motor spins it so the clothes tumble. Then a pump takes the dirty water away."
+   },
+   "topics": [
+    "washing machine"
+   ],
+   "lesson": {
+    "category": "object",
+    "clue": "it washes your dirty clothes",
+    "stand_in": "🧺"
+   },
+   "about": "A white box with a round door, a knob, buttons and a drawer for the soap. Clothes show behind the glass.",
+   "kind": "machine",
+   "shows": [
+    "laundry",
+    "clean clothes",
+    "chores",
+    "water",
+    "turning"
+   ],
+   "parts": [
+    "halo",
+    "feet",
+    "body",
+    "door",
+    "clothes",
+    "buttons",
+    "knob",
+    "panel"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2b32e8d64d799d9a.svg",
+     "width": 738,
+     "height": 895,
+     "frame": "-343.1 -423.6 738 895"
+    },
+    "parts": {
+     "file": "f12606e6e7f83edf.svg",
+     "width": 738,
+     "height": 895,
+     "labels": [
+      {
+       "name": "Soap drawer",
+       "color": "#22d3ee",
+       "x": 37.8,
+       "y": 19
+      },
+      {
+       "name": "Knob",
+       "color": "#fbbf24",
+       "x": 66.3,
+       "y": 20.7
+      },
+      {
+       "name": "Buttons",
+       "color": "#f472b6",
+       "x": 91,
+       "y": 18.3
+      },
+      {
+       "name": "Door",
+       "color": "#c084fc",
+       "x": 49.1,
+       "y": 75.8
+      },
+      {
+       "name": "Body",
+       "color": "#60a5fa",
+       "x": 83.7,
+       "y": 81.6
+      }
+     ]
+    },
+    "inside": {
+     "file": "aa74173de84a66fa.svg",
+     "width": 738,
+     "height": 895,
+     "labels": [
+      {
+       "name": "Drum",
+       "color": "#c084fc",
+       "x": 40.2,
+       "y": 44.3
+      },
+      {
+       "name": "Clothes",
+       "color": "#f472b6",
+       "x": 59.4,
+       "y": 53.2,
+       "put": {
+        "x": 66,
+        "y": 18
+       }
+      },
+      {
+       "name": "Water",
+       "color": "#22d3ee",
+       "x": 60.6,
+       "y": 68.1
+      },
+      {
+       "name": "Motor",
+       "color": "#fb923c",
+       "x": 68.3,
+       "y": 78.2
+      },
+      {
+       "name": "Pump",
+       "color": "#fbbf24",
+       "x": 37.1,
+       "y": 82.6
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/washing-machine"
+   },
+   "named": "Front-loading washing machine"
+  },
+  {
    "id": "water-drop-drawing",
    "words": [
     "water drop",
@@ -14905,6 +16106,133 @@
     "spec": "my-tutoring-app/qa/drawings/specs/wig"
    },
    "named": "Pink bob wig"
+  },
+  {
+   "id": "wind-turbine-drawing",
+   "words": [
+    "wind turbine"
+   ],
+   "emoji": [],
+   "subject": "a white wind turbine with three long blades on a tall tower",
+   "says": {
+    "whole": "A wind turbine is a tall machine that makes electricity from the wind.",
+    "parts": "The wind pushes the long blades round. The tower holds them up high, where it is windy.",
+    "inside": "The blades turn a shaft. Gears make it spin faster, and the generator turns that spin into electricity."
+   },
+   "lesson": {
+    "category": "object",
+    "clue": "the wind turns its three long blades",
+    "stand_in": "💨"
+   },
+   "about": "Three blades on a round hub, a housing behind it, and a tall tower that is wide at the bottom, with a door at its foot.",
+   "kind": "machine",
+   "shows": [
+    "wind",
+    "electricity",
+    "clean energy",
+    "turning",
+    "tall"
+   ],
+   "parts": [
+    "halo",
+    "blades",
+    "housing",
+    "tower",
+    "hub"
+   ],
+   "moves": "its blades turn in the wind",
+   "forms": {
+    "drawing": {
+     "file": "4e54006b9314a2d1.svg",
+     "width": 350,
+     "height": 916,
+     "frame": "-230.9 -453.8 350 916"
+    },
+    "moving": {
+     "file": "db264750341b3ec9.svg",
+     "width": 390,
+     "height": 922
+    },
+    "parts": {
+     "file": "864d4574b52144ef.svg",
+     "width": 350,
+     "height": 916,
+     "labels": [
+      {
+       "name": "Blades",
+       "color": "#22d3ee",
+       "x": 41.8,
+       "y": 18.1
+      },
+      {
+       "name": "Hub",
+       "color": "#f472b6",
+       "x": 38.2,
+       "y": 34.7,
+       "put": {
+        "x": 10,
+        "y": 26
+       }
+      },
+      {
+       "name": "Machine room",
+       "color": "#fbbf24",
+       "x": 85.2,
+       "y": 35.2
+      },
+      {
+       "name": "Tower",
+       "color": "#60a5fa",
+       "x": 71,
+       "y": 69.5
+      }
+     ]
+    },
+    "inside": {
+     "file": "caf15bd3cb5f65ac.svg",
+     "width": 350,
+     "height": 916,
+     "labels": [
+      {
+       "name": "Shaft",
+       "color": "#f472b6",
+       "x": 53.9,
+       "y": 34.9,
+       "put": {
+        "x": 22,
+        "y": 20
+       }
+      },
+      {
+       "name": "Gears",
+       "color": "#c084fc",
+       "x": 67.1,
+       "y": 34.3,
+       "put": {
+        "x": 66,
+        "y": 14
+       }
+      },
+      {
+       "name": "Generator",
+       "color": "#fbbf24",
+       "x": 85.1,
+       "y": 35.3
+      },
+      {
+       "name": "Wires",
+       "color": "#22d3ee",
+       "x": 65.7,
+       "y": 67.6
+      }
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wind-turbine"
+   },
+   "named": "Wind turbine"
   },
   {
    "id": "wolf-drawing",

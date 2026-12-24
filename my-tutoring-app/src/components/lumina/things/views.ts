@@ -17,7 +17,7 @@ export const viewedThing = (id: string | undefined): ViewedThing | null => (id &
 const OTHER = new RegExp(`\\b(${[
   'digger (wasp|bee)', 'brussels? sprout', '(cable|race|racing|electric|toy|solar|police) car', 'car wash', '(sandhill|whooping|paper|origami|tower) crane',
   '(inclined|coordinate|number|flat|geometric|paper) plane', 'jet (stream|ski|lag)', '(ceiling|hand|paper|sports|football) fan', 'computer (science|scientist|program|programmer|game|code|coding|virus|mouse|network)',
-  '(pirate|cruise|sailing|battle|war|viking) ship', '(city|electric|double decker) bus', 'van gogh', 'tractor trailer', '(dirt|motor|exercise) bike', '(to|you|we|they|your|brain) train', 'train (a|an|the|your|my|for|to)', '(steam|bullet|maglev|subway|toy|electric) train', 'steam locomotive',
+  '(pirate|cruise|sailing|battle|war|viking) ship', '(city|electric|double decker) bus', 'van gogh', 'tractor trailer', '(dirt|motor|exercise) bike', '(to|you|we|they|your|brain) train', 'train (a|an|the|your|my|for|to)', '(bullet|maglev|subway|toy|electric) train', 'submarine sandwich',
 ].join('|')})(e?s)?\\b`, 'g');
 
 /** Every word that names a thing, longest first, so that "dump truck" is read before "truck". */

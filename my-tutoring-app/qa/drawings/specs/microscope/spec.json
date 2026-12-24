@@ -1,0 +1,24 @@
+{
+ "id": "microscope",
+ "words": [
+  "microscope"
+ ],
+ "emoji": [
+  "🔬"
+ ],
+ "kind": "tool",
+ "subject": "a blue and white microscope with a glass slide under its lens",
+ "about": "A heavy base with a lamp, a flat stage that holds the slide, three small lenses that turn, a tube with an eyepiece on top, and focus knobs on the arm.",
+ "shows": [
+  "science",
+  "cells",
+  "tiny things",
+  "lenses",
+  "looking closely"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "you look through it to see things that are too tiny for your eyes",
+  "stand_in": "🔬"
+ }
+}

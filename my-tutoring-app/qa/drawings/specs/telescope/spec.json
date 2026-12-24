@@ -1,0 +1,24 @@
+{
+ "id": "telescope",
+ "words": [
+  "telescope"
+ ],
+ "emoji": [
+  "🔭"
+ ],
+ "kind": "tool",
+ "subject": "a white and blue telescope on a wooden tripod, pointing up to the left",
+ "about": "A long tube with a wide lens at the top, an eyepiece at the bottom, a small finder on its back, and three legs.",
+ "shows": [
+  "space",
+  "stars",
+  "moon",
+  "lenses",
+  "seeing far away"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "you look through it to see the moon and stars",
+  "stand_in": "🔭"
+ }
+}

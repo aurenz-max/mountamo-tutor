@@ -1,0 +1,23 @@
+{
+ "id": "wind-turbine",
+ "words": [
+  "wind turbine"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a white wind turbine with three long blades on a tall tower",
+ "about": "Three blades on a round hub, a housing behind it, and a tall tower that is wide at the bottom, with a door at its foot.",
+ "shows": [
+  "wind",
+  "electricity",
+  "clean energy",
+  "turning",
+  "tall"
+ ],
+ "moves": "its blades turn in the wind",
+ "lesson": {
+  "category": "object",
+  "clue": "the wind turns its three long blades",
+  "stand_in": "💨"
+ }
+}

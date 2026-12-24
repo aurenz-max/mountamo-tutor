@@ -858,6 +858,89 @@
    }
   }
  },
+ "elevator": {
+  "words": [
+   "elevator"
+  ],
+  "width": 647,
+  "height": 866,
+  "views": {
+   "whole": {
+    "file": "elevator-whole-0e860cea.webp",
+    "from": "6ebd5f72e2fb71ec",
+    "says": "An elevator is a little room that carries people up and down.",
+    "labels": []
+   },
+   "parts": {
+    "file": "elevator-parts-7c4a22f4.webp",
+    "from": "6b31645b43b564fe",
+    "says": "Push a button and the elevator comes to you. The doors slide open to let you in.",
+    "labels": [
+     {
+      "name": "Floor sign",
+      "color": "#c084fc",
+      "x": 56.6,
+      "y": 32.7
+     },
+     {
+      "name": "Doors",
+      "color": "#60a5fa",
+      "x": 32.8,
+      "y": 53.3
+     },
+     {
+      "name": "Buttons",
+      "color": "#fbbf24",
+      "x": 75.5,
+      "y": 60.9
+     },
+     {
+      "name": "Car",
+      "color": "#22d3ee",
+      "x": 39.1,
+      "y": 55.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "elevator-inside-90c70332.webp",
+    "from": "ebf1ee3811e48887",
+    "says": "A motor turns a wheel, and the wheel pulls the rope. The heavy weight goes down as the car goes up.",
+    "labels": [
+     {
+      "name": "Wheel",
+      "color": "#f472b6",
+      "x": 53.1,
+      "y": 15
+     },
+     {
+      "name": "Motor",
+      "color": "#c084fc",
+      "x": 66.1,
+      "y": 18.7
+     },
+     {
+      "name": "Rope",
+      "color": "#fbbf24",
+      "x": 47.6,
+      "y": 26.2
+     },
+     {
+      "name": "Weight",
+      "color": "#fb923c",
+      "x": 73.9,
+      "y": 63.7
+     },
+     {
+      "name": "Car",
+      "color": "#60a5fa",
+      "x": 21.1,
+      "y": 54
+     }
+    ]
+   }
+  }
+ },
  "excavator": {
   "words": [
    "excavator",
@@ -1681,6 +1764,201 @@
    }
   }
  },
+ "microscope": {
+  "words": [
+   "microscope"
+  ],
+  "width": 469,
+  "height": 842,
+  "views": {
+   "whole": {
+    "file": "microscope-whole-a1b5a21f.webp",
+    "from": "500fe37d7ab6ee57",
+    "says": "A microscope makes tiny things look big.",
+    "labels": []
+   },
+   "parts": {
+    "file": "microscope-parts-f078efdb.webp",
+    "from": "e8fc8055fca3c35c",
+    "says": "Put something tiny on the slide. Look in the top, and turn the knob until it is sharp.",
+    "labels": [
+     {
+      "name": "Eyepiece",
+      "color": "#fbbf24",
+      "x": 43.4,
+      "y": 6.7
+     },
+     {
+      "name": "Lenses",
+      "color": "#22d3ee",
+      "x": 41.5,
+      "y": 51.4,
+      "put": {
+       "x": 2,
+       "y": 47
+      }
+     },
+     {
+      "name": "Slide",
+      "color": "#f472b6",
+      "x": 27.4,
+      "y": 63
+     },
+     {
+      "name": "Lamp",
+      "color": "#fb923c",
+      "x": 43.9,
+      "y": 83
+     },
+     {
+      "name": "Knob",
+      "color": "#c084fc",
+      "x": 90.9,
+      "y": 70
+     },
+     {
+      "name": "Arm",
+      "color": "#60a5fa",
+      "x": 84.3,
+      "y": 43.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "microscope-inside-e3fb41cc.webp",
+    "from": "14f6fbb603b5ae8f",
+    "says": "Light shines up through the tiny thing. Two lenses make it look bigger and bigger.",
+    "labels": [
+     {
+      "name": "Top lens",
+      "color": "#c084fc",
+      "x": 45.7,
+      "y": 9.2
+     },
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 40.7,
+      "y": 31.5
+     },
+     {
+      "name": "First lens",
+      "color": "#22d3ee",
+      "x": 38.4,
+      "y": 53.1
+     },
+     {
+      "name": "Slide",
+      "color": "#f472b6",
+      "x": 27.4,
+      "y": 63
+     },
+     {
+      "name": "Lamp",
+      "color": "#fb923c",
+      "x": 42.3,
+      "y": 84
+     }
+    ]
+   }
+  }
+ },
+ "motorcycle": {
+  "words": [
+   "motorcycle",
+   "motorbike"
+  ],
+  "width": 790,
+  "height": 606,
+  "views": {
+   "whole": {
+    "file": "motorcycle-whole-565506d0.webp",
+    "from": "cc74b8eba786d620",
+    "says": "A motorcycle has two wheels, like a bike. It has an engine to make it go.",
+    "labels": []
+   },
+   "parts": {
+    "file": "motorcycle-parts-f8cf4d08.webp",
+    "from": "f9304fe7fcb501e6",
+    "says": "The rider sits on the seat and turns the handlebars. The engine is in the middle.",
+    "labels": [
+     {
+      "name": "Handlebars",
+      "color": "#f472b6",
+      "x": 51,
+      "y": 20.7
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#60a5fa",
+      "x": 52.2,
+      "y": 32.8
+     },
+     {
+      "name": "Seat",
+      "color": "#c084fc",
+      "x": 78.9,
+      "y": 31.1
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 53.2,
+      "y": 51.5
+     },
+     {
+      "name": "Exhaust pipe",
+      "color": "#fb923c",
+      "x": 85.3,
+      "y": 70
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 10.7,
+      "y": 91.3
+     }
+    ]
+   },
+   "inside": {
+    "file": "motorcycle-inside-0048111d.webp",
+    "from": "6b2e9fb9997fdd03",
+    "says": "Burning fuel pushes a piston up and down. That turns the gears, and a chain turns the back wheel.",
+    "labels": [
+     {
+      "name": "Fuel",
+      "color": "#60a5fa",
+      "x": 47.7,
+      "y": 34.3
+     },
+     {
+      "name": "Piston",
+      "color": "#f472b6",
+      "x": 51.5,
+      "y": 49.9
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 50.6,
+      "y": 67.8
+     },
+     {
+      "name": "Battery",
+      "color": "#fbbf24",
+      "x": 70.1,
+      "y": 48.7
+     },
+     {
+      "name": "Chain",
+      "color": "#22d3ee",
+      "x": 90.1,
+      "y": 63.3
+     }
+    ]
+   }
+  }
+ },
  "pickup-truck": {
   "words": [
    "pickup truck",
@@ -1780,6 +2058,98 @@
       "color": "#f472b6",
       "x": 71.2,
       "y": 59.1
+     }
+    ]
+   }
+  }
+ },
+ "refrigerator": {
+  "words": [
+   "refrigerator",
+   "fridge"
+  ],
+  "width": 465,
+  "height": 861,
+  "views": {
+   "whole": {
+    "file": "refrigerator-whole-f36c8a82.webp",
+    "from": "ced60fe8842fd5f1",
+    "says": "A refrigerator is a cold box that keeps food fresh.",
+    "labels": []
+   },
+   "parts": {
+    "file": "refrigerator-parts-1cc9db15.webp",
+    "from": "2e8277d38dedcccf",
+    "says": "The top door is for frozen food. The big door is for food that just needs to be cool.",
+    "labels": [
+     {
+      "name": "Freezer door",
+      "color": "#22d3ee",
+      "x": 50.2,
+      "y": 19
+     },
+     {
+      "name": "Handles",
+      "color": "#fbbf24",
+      "x": 93.2,
+      "y": 47
+     },
+     {
+      "name": "Big door",
+      "color": "#60a5fa",
+      "x": 55.5,
+      "y": 71.3
+     },
+     {
+      "name": "Picture",
+      "color": "#f472b6",
+      "x": 42.8,
+      "y": 47.8
+     }
+    ]
+   },
+   "inside": {
+    "file": "refrigerator-inside-181264a0.webp",
+    "from": "b80e0ffd7728e1e0",
+    "says": "A pump pushes a cold liquid through pipes. The pipes take the heat away from the food.",
+    "labels": [
+     {
+      "name": "Ice",
+      "color": "#60a5fa",
+      "x": 52.2,
+      "y": 28.7,
+      "put": {
+       "x": -6,
+       "y": 22
+      }
+     },
+     {
+      "name": "Cold pipes",
+      "color": "#22d3ee",
+      "x": 15.6,
+      "y": 16,
+      "put": {
+       "x": 2,
+       "y": 4
+      }
+     },
+     {
+      "name": "Food",
+      "color": "#fb923c",
+      "x": 33.8,
+      "y": 57.4
+     },
+     {
+      "name": "Shelves",
+      "color": "#c084fc",
+      "x": 82.9,
+      "y": 60.1
+     },
+     {
+      "name": "Pump",
+      "color": "#fbbf24",
+      "x": 51.6,
+      "y": 83
      }
     ]
    }
@@ -2469,6 +2839,210 @@
    }
   }
  },
+ "steam-train": {
+  "words": [
+   "steam locomotive",
+   "steam train",
+   "steam engine"
+  ],
+  "width": 1250,
+  "height": 593,
+  "views": {
+   "whole": {
+    "file": "steam-train-whole-e63d626f.webp",
+    "from": "014c6f7cf85f975c",
+    "says": "A steam locomotive is a train engine from long ago. It runs on fire and water.",
+    "labels": []
+   },
+   "parts": {
+    "file": "steam-train-parts-cf49b2dd.webp",
+    "from": "8fac156099e74f22",
+    "says": "The long round boiler holds hot water. The driver and the coal are at the back.",
+    "labels": [
+     {
+      "name": "Chimney",
+      "color": "#f472b6",
+      "x": 26.9,
+      "y": 13.9
+     },
+     {
+      "name": "Boiler",
+      "color": "#60a5fa",
+      "x": 51.9,
+      "y": 32.1
+     },
+     {
+      "name": "Cab",
+      "color": "#c084fc",
+      "x": 74,
+      "y": 32.8
+     },
+     {
+      "name": "Coal",
+      "color": "#fbbf24",
+      "x": 85.8,
+      "y": 12.2
+     },
+     {
+      "name": "Rods",
+      "color": "#fb923c",
+      "x": 59.4,
+      "y": 53.2
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 87,
+      "y": 50.7
+     }
+    ]
+   },
+   "inside": {
+    "file": "steam-train-inside-3e4750f0.webp",
+    "from": "1439b4f14fd155a6",
+    "says": "The fire boils the water, and that makes steam. The steam pushes a piston, and the piston turns the wheels.",
+    "labels": [
+     {
+      "name": "Coal",
+      "color": "#fbbf24",
+      "x": 85.8,
+      "y": 12.2
+     },
+     {
+      "name": "Fire",
+      "color": "#fb923c",
+      "x": 62.2,
+      "y": 33.7
+     },
+     {
+      "name": "Water",
+      "color": "#60a5fa",
+      "x": 47.5,
+      "y": 37.8
+     },
+     {
+      "name": "Steam",
+      "color": "#22d3ee",
+      "x": 48.5,
+      "y": 23.2
+     },
+     {
+      "name": "Piston",
+      "color": "#f472b6",
+      "x": 35,
+      "y": 68.2
+     },
+     {
+      "name": "Rods",
+      "color": "#c084fc",
+      "x": 59.4,
+      "y": 53.2
+     }
+    ]
+   }
+  }
+ },
+ "submarine": {
+  "words": [
+   "submarine"
+  ],
+  "width": 927,
+  "height": 497,
+  "views": {
+   "whole": {
+    "file": "submarine-whole-40c096de.webp",
+    "from": "de3a85ce045ff29c",
+    "says": "A submarine is a boat that can dive under the sea.",
+    "labels": []
+   },
+   "parts": {
+    "file": "submarine-parts-89b14baa.webp",
+    "from": "34d0da75c16ab1d5",
+    "says": "The strong round hull keeps the water out. The propeller at the back pushes it along.",
+    "labels": [
+     {
+      "name": "Hull",
+      "color": "#60a5fa",
+      "x": 46.5,
+      "y": 77
+     },
+     {
+      "name": "Tower",
+      "color": "#c084fc",
+      "x": 47.5,
+      "y": 32.3
+     },
+     {
+      "name": "Periscope",
+      "color": "#fbbf24",
+      "x": 46.5,
+      "y": 12.4
+     },
+     {
+      "name": "Windows",
+      "color": "#22d3ee",
+      "x": 40.2,
+      "y": 68.2
+     },
+     {
+      "name": "Fins",
+      "color": "#f472b6",
+      "x": 87.4,
+      "y": 34.7
+     },
+     {
+      "name": "Propeller",
+      "color": "#fb923c",
+      "x": 93.5,
+      "y": 58.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "submarine-inside-7b485e89.webp",
+    "from": "8b2e5f1d14923ea8",
+    "says": "To dive, it lets sea water into its tanks and gets heavy. To come up, it blows the water out.",
+    "labels": [
+     {
+      "name": "Water tanks",
+      "color": "#22d3ee",
+      "x": 47.8,
+      "y": 79.5
+     },
+     {
+      "name": "Batteries",
+      "color": "#fbbf24",
+      "x": 68,
+      "y": 71.9
+     },
+     {
+      "name": "Motor",
+      "color": "#c084fc",
+      "x": 79.3,
+      "y": 54.4
+     },
+     {
+      "name": "Propeller",
+      "color": "#fb923c",
+      "x": 93.5,
+      "y": 58.6
+     },
+     {
+      "name": "Periscope",
+      "color": "#f472b6",
+      "x": 46.6,
+      "y": 32.4
+     },
+     {
+      "name": "Control room",
+      "color": "#60a5fa",
+      "x": 32.7,
+      "y": 69.6
+     }
+    ]
+   }
+  }
+ },
  "taxi": {
   "words": [
    "taxi",
@@ -2577,6 +3151,190 @@
       "color": "#fb923c",
       "x": 72.2,
       "y": 59.3
+     }
+    ]
+   }
+  }
+ },
+ "telescope": {
+  "words": [
+   "telescope"
+  ],
+  "width": 737,
+  "height": 986,
+  "views": {
+   "whole": {
+    "file": "telescope-whole-d9f3b303.webp",
+    "from": "28269e8b23c264f1",
+    "says": "A telescope helps you see things that are very far away, like the moon.",
+    "labels": []
+   },
+   "parts": {
+    "file": "telescope-parts-b4b38d8a.webp",
+    "from": "b4855cbf64bcd234",
+    "says": "Point the wide end at the sky. Look into the small end with your eye.",
+    "labels": [
+     {
+      "name": "Front",
+      "color": "#60a5fa",
+      "x": 31.6,
+      "y": 17.6
+     },
+     {
+      "name": "Tube",
+      "color": "#22d3ee",
+      "x": 51.2,
+      "y": 27.7
+     },
+     {
+      "name": "Finder",
+      "color": "#f472b6",
+      "x": 79.8,
+      "y": 33.8
+     },
+     {
+      "name": "Eyepiece",
+      "color": "#fbbf24",
+      "x": 96.4,
+      "y": 41.7
+     },
+     {
+      "name": "Focus knob",
+      "color": "#c084fc",
+      "x": 85.4,
+      "y": 47.7
+     },
+     {
+      "name": "Tripod",
+      "color": "#fb923c",
+      "x": 77.9,
+      "y": 66.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "telescope-inside-1fba1024.webp",
+    "from": "d914a94294cf6693",
+    "says": "The big lens gathers light and bends it to a point. The small lens makes the picture look big.",
+    "labels": [
+     {
+      "name": "Light",
+      "color": "#fbbf24",
+      "x": 12.9,
+      "y": 9
+     },
+     {
+      "name": "Big lens",
+      "color": "#22d3ee",
+      "x": 38.4,
+      "y": 19.4
+     },
+     {
+      "name": "Mirror",
+      "color": "#c084fc",
+      "x": 90,
+      "y": 49.3
+     },
+     {
+      "name": "Small lens",
+      "color": "#f472b6",
+      "x": 95.9,
+      "y": 41.8
+     }
+    ]
+   }
+  }
+ },
+ "toaster": {
+  "words": [
+   "toaster"
+  ],
+  "width": 803,
+  "height": 736,
+  "views": {
+   "whole": {
+    "file": "toaster-whole-bf0747fb.webp",
+    "from": "3e7d58383e784f12",
+    "says": "A toaster turns soft bread into hot, crunchy toast.",
+    "labels": []
+   },
+   "parts": {
+    "file": "toaster-parts-da99a2e8.webp",
+    "from": "751855e397a17f09",
+    "says": "Bread goes in the slots. Push the lever down, and the toast pops up when it is ready.",
+    "labels": [
+     {
+      "name": "Toast",
+      "color": "#fbbf24",
+      "x": 58.8,
+      "y": 16.3
+     },
+     {
+      "name": "Slots",
+      "color": "#22d3ee",
+      "x": 77.3,
+      "y": 25.3
+     },
+     {
+      "name": "Lever",
+      "color": "#f472b6",
+      "x": 6.5,
+      "y": 53.2
+     },
+     {
+      "name": "Dial",
+      "color": "#c084fc",
+      "x": 17.3,
+      "y": 78.8
+     },
+     {
+      "name": "Cord",
+      "color": "#fb923c",
+      "x": 93.2,
+      "y": 62.5
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 71.4,
+      "y": 59.4
+     }
+    ]
+   },
+   "inside": {
+    "file": "toaster-inside-0f9576f9.webp",
+    "from": "9caa6ab68d5dbb6e",
+    "says": "Electricity makes thin wires glow hot, and they toast the bread. Then a spring pops it up.",
+    "labels": [
+     {
+      "name": "Hot wires",
+      "color": "#fb923c",
+      "x": 70.4,
+      "y": 46.4
+     },
+     {
+      "name": "Bread",
+      "color": "#fbbf24",
+      "x": 51.5,
+      "y": 37.7
+     },
+     {
+      "name": "Spring",
+      "color": "#c084fc",
+      "x": 27.4,
+      "y": 55.7
+     },
+     {
+      "name": "Lever",
+      "color": "#f472b6",
+      "x": 8.3,
+      "y": 80
+     },
+     {
+      "name": "Bread tray",
+      "color": "#22d3ee",
+      "x": 56,
+      "y": 71.7
      }
     ]
    }
@@ -2933,6 +3691,99 @@
    }
   }
  },
+ "washing-machine": {
+  "words": [
+   "washing machine"
+  ],
+  "width": 738,
+  "height": 895,
+  "views": {
+   "whole": {
+    "file": "washing-machine-whole-de877f38.webp",
+    "from": "2b32e8d64d799d9a",
+    "says": "A washing machine is a box that washes your dirty clothes.",
+    "labels": []
+   },
+   "parts": {
+    "file": "washing-machine-parts-79225d12.webp",
+    "from": "f12606e6e7f83edf",
+    "says": "Clothes go in the round door, and soap goes in the drawer. Then you choose with the knob.",
+    "labels": [
+     {
+      "name": "Soap drawer",
+      "color": "#22d3ee",
+      "x": 37.8,
+      "y": 19
+     },
+     {
+      "name": "Knob",
+      "color": "#fbbf24",
+      "x": 66.3,
+      "y": 20.7
+     },
+     {
+      "name": "Buttons",
+      "color": "#f472b6",
+      "x": 91,
+      "y": 18.3
+     },
+     {
+      "name": "Door",
+      "color": "#c084fc",
+      "x": 49.1,
+      "y": 75.8
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 83.7,
+      "y": 81.6
+     }
+    ]
+   },
+   "inside": {
+    "file": "washing-machine-inside-1d6e4e7b.webp",
+    "from": "aa74173de84a66fa",
+    "says": "Water fills the drum. A motor spins it so the clothes tumble. Then a pump takes the dirty water away.",
+    "labels": [
+     {
+      "name": "Drum",
+      "color": "#c084fc",
+      "x": 40.2,
+      "y": 44.3
+     },
+     {
+      "name": "Clothes",
+      "color": "#f472b6",
+      "x": 59.4,
+      "y": 53.2,
+      "put": {
+       "x": 66,
+       "y": 18
+      }
+     },
+     {
+      "name": "Water",
+      "color": "#22d3ee",
+      "x": 60.6,
+      "y": 68.1
+     },
+     {
+      "name": "Motor",
+      "color": "#fb923c",
+      "x": 68.3,
+      "y": 78.2
+     },
+     {
+      "name": "Pump",
+      "color": "#fbbf24",
+      "x": 37.1,
+      "y": 82.6
+     }
+    ]
+   }
+  }
+ },
  "wheel-loader": {
   "words": [
    "wheel loader",
@@ -3024,6 +3875,95 @@
       "color": "#fb923c",
       "x": 85.6,
       "y": 59.1
+     }
+    ]
+   }
+  }
+ },
+ "wind-turbine": {
+  "words": [
+   "wind turbine"
+  ],
+  "width": 350,
+  "height": 916,
+  "views": {
+   "whole": {
+    "file": "wind-turbine-whole-1d8ddf4d.webp",
+    "from": "4e54006b9314a2d1",
+    "says": "A wind turbine is a tall machine that makes electricity from the wind.",
+    "labels": []
+   },
+   "parts": {
+    "file": "wind-turbine-parts-e3f5192a.webp",
+    "from": "864d4574b52144ef",
+    "says": "The wind pushes the long blades round. The tower holds them up high, where it is windy.",
+    "labels": [
+     {
+      "name": "Blades",
+      "color": "#22d3ee",
+      "x": 41.8,
+      "y": 18.1
+     },
+     {
+      "name": "Hub",
+      "color": "#f472b6",
+      "x": 38.2,
+      "y": 34.7,
+      "put": {
+       "x": 10,
+       "y": 26
+      }
+     },
+     {
+      "name": "Machine room",
+      "color": "#fbbf24",
+      "x": 85.2,
+      "y": 35.2
+     },
+     {
+      "name": "Tower",
+      "color": "#60a5fa",
+      "x": 71,
+      "y": 69.5
+     }
+    ]
+   },
+   "inside": {
+    "file": "wind-turbine-inside-3fec5881.webp",
+    "from": "caf15bd3cb5f65ac",
+    "says": "The blades turn a shaft. Gears make it spin faster, and the generator turns that spin into electricity.",
+    "labels": [
+     {
+      "name": "Shaft",
+      "color": "#f472b6",
+      "x": 53.9,
+      "y": 34.9,
+      "put": {
+       "x": 22,
+       "y": 20
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 67.1,
+      "y": 34.3,
+      "put": {
+       "x": 66,
+       "y": 14
+      }
+     },
+     {
+      "name": "Generator",
+      "color": "#fbbf24",
+      "x": 85.1,
+      "y": 35.3
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 65.7,
+      "y": 67.6
      }
     ]
    }

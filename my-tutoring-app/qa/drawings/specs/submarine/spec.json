@@ -1,0 +1,22 @@
+{
+ "id": "submarine",
+ "words": [
+  "submarine"
+ ],
+ "emoji": [],
+ "kind": "vehicle",
+ "subject": "a dark blue submarine under the water, its nose to the left",
+ "about": "A long round hull with a tower on top, a periscope, small wings that steer it up and down, and a propeller at the back.",
+ "shows": [
+  "underwater",
+  "ocean",
+  "boats",
+  "sink and float",
+  "vehicle parts"
+ ],
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it is a boat that dives deep under the sea",
+  "stand_in": "🚢"
+ }
+}

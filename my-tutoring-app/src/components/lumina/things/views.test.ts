@@ -40,6 +40,7 @@ describe('the things with three views', () => {
     const about: Record<string, string | undefined> = {
       'How dump trucks work': 'dump-truck', 'How does an airplane fly?': 'jet', 'How a freight train works': 'freight-train', 'How do trains work?': 'locomotive',
       'How a rocket ship gets to space': 'rocket', 'How do buses work?': 'school-bus', 'Inside a car': 'car', 'How an alarm clock works': 'clock', 'How a bicycle works': 'bike',
+      'How a steam train works': 'steam-train', 'How do steam locomotives work?': 'steam-train', 'How a submarine dives': 'submarine', 'How a wind turbine works': 'wind-turbine', 'How a motorcycle works': 'motorcycle',
       'How excavators and dump trucks work': undefined, 'How to read a clock': undefined, 'How to train a dog': undefined, 'How an inclined plane helps': undefined, 'How cable cars climb': undefined, 'How computer programs work': undefined, 'How a tow truck works': undefined,
     };
     for (const [topic, id] of Object.entries(about)) expect(viewedThingIn(topic), topic).toBe(id);
