@@ -49,29 +49,29 @@ function Display({ params, lumina }) {
     const size = big.includes(pile[i]) ? (k >= 0 ? 40 : 52) : (k >= 0 ? 26 : 30);
     return <g key={i} id={'fruit-' + i} onClick={() => toggleFruit(i)} style={{ cursor: 'pointer' }}>
       <circle cx={p.x} cy={p.y} r="24" fill="transparent" />
-      <Drawn x={p.x} y={p.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={size * 1.15} lift>{pile[i]}</Drawn>
+      <text x={p.x} y={p.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={size}>{pile[i]}</text>
     </g>;
   };
 
   return (
     <Panel title="Sticker Chart" caption="Tap a fruit to put it in the crate. Tap a square to press a sticker on it, tap again to peel it off.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
-        <ellipse cx={PILE.x + PILE.w / 2} cy={PILE.y + PILE.h - 12} rx={PILE.w / 2 - 6} ry="16" fill="#1e293b" stroke="#475569" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <ellipse cx={PILE.x + PILE.w / 2} cy={PILE.y + PILE.h - 12} rx={PILE.w / 2 - 6} ry="16" fill="#1e293b" />
         <text x={PILE.x + 6} y={PILE.y + 8} fontSize="15" fill="#cbd5e1">pile</text>
-        <rect x={CRATE.x} y={CRATE.y} width={CRATE.w} height={CRATE.h} rx="10" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2" />
-        {[1, 2].map(k => <line key={k} x1={CRATE.x} x2={CRATE.x + CRATE.w} y1={CRATE.y + k * CRATE.h / 3} y2={CRATE.y + k * CRATE.h / 3} stroke="#451a03" strokeOpacity="0.6" strokeWidth="2" />)}
+        <rect x={CRATE.x} y={CRATE.y} width={CRATE.w} height={CRATE.h} rx="10" fill="#78350f" stroke="#a16207" strokeWidth="3" />
+        {[1, 2].map(k => <line key={k} x1={CRATE.x} x2={CRATE.x + CRATE.w} y1={CRATE.y + k * CRATE.h / 3} y2={CRATE.y + k * CRATE.h / 3} stroke="#92400e" strokeWidth="2" />)}
         <text x={CRATE.x + CRATE.w - 10} y={CRATE.y + CRATE.h - 10} textAnchor="end" fontSize="15" fill="#fde68a">crate</text>
         <rect x={CH.x - 12} y={CH.y - 24} width={W - CH.x - 8} height={kinds.length * ROW + 34} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {kinds.map((k, r) => <g key={'row' + r}>
-          <Drawn x={CH.x + 24} y={CH.y + r * ROW + SQ / 2 + 4} textAnchor="middle" dominantBaseline="middle" fontSize="38" lift>{k}</Drawn>
+          <text x={CH.x + 24} y={CH.y + r * ROW + SQ / 2 + 4} textAnchor="middle" dominantBaseline="middle" fontSize="34">{k}</text>
           {Array.from({ length: SQUARES }, (_, j) => {
             const x = CH.x + 58 + j * (SQ + 2), y = CH.y + r * ROW + 4;
             const on = stuck[r + '-' + j];
             return <g key={j} id={`sq-${r}-${j}`} onClick={() => toggleSquare(r, j)} style={{ cursor: 'pointer' }}>
               <rect x={x} y={y} width={SQ} height={SQ} fill="#0f172a" stroke="#64748b" strokeWidth="2" />
-              {on && <circle cx={x + SQ / 2} cy={y + SQ / 2} r="19" fill="#1e3a5f" stroke="#7dd3fc" strokeWidth="2" />}
-              {on && <Drawn x={x + SQ / 2} y={y + SQ / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30" style={{ pointerEvents: 'none' }}>⭐</Drawn>}
+              {on && <circle cx={x + SQ / 2} cy={y + SQ / 2} r="19" fill="#f472b6" stroke="#fbcfe8" strokeWidth="2" />}
+              {on && <text x={x + SQ / 2} y={y + SQ / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="20" style={{ pointerEvents: 'none' }}>⭐</text>}
             </g>;
           })}
         </g>)}

@@ -13,8 +13,7 @@
   "Written by Claude Code (no model call). From class-vote: the vote cards (one card, one vote) and the picture-graph rows; new: a key, whole and half pictures, and rows that already hold pictures.",
   "The said answer needs the key twice: the pictures already in the row (each worth the key) plus the new cards. A child who counts pictures as ones says the picture count plus the cards, and builds one picture per card; both are computed from params and filtered against the key.",
   "No total, no vote count of a row and no verdict colour: the only numbers on screen are the key. The scene names the key, the cards and the picture count of each row.",
-  "The goal checks the row the child built (pictures = drawn + cards / key) and that no other row was changed.",
-  "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+  "The goal checks the row the child built (pictures = drawn + cards / key) and that no other row was changed."
  ],
  "problems": [
   {

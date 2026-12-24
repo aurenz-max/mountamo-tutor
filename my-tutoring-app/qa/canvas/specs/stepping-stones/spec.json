@@ -15,8 +15,7 @@
     "Each loose stone is one stone: placed, it leaves the bank; dragged off a gap, it goes back. Dropping a stone on a full gap sends the old one back.",
     "Problems with one gap are said or shown; the wrong rules are copying the stone before the gap and, on a row that does not start at 1, counting stones from one.",
     "Misses: the smallest loose stone; the stone before the gap copied; counting from one on a row that starts at 7; counting up on the way back; two side-by-side stones laid in the order they lie on the bank.",
-    "canvas-eval 12-06 (judge): p2 bank reordered to 6, 3, 8, 7 so taking the loose stones left to right no longer fills the gaps.",
-    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+    "canvas-eval 12-06 (judge): p2 bank reordered to 6, 3, 8, 7 so taking the loose stones left to right no longer fills the gaps."
   ],
   "problems": [
     {

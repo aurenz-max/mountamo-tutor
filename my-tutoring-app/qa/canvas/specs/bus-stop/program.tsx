@@ -42,7 +42,7 @@ function Display({ params, lumina }) {
   const person = (x, y, color) => (
     <g>
       <circle cx={x} cy={y} r="22" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="2.5" />
-      <Drawn x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="38">🧒</Drawn>
+      <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30">🧒</text>
     </g>
   );
 
@@ -51,9 +51,9 @@ function Display({ params, lumina }) {
     if (hidden) {
       return (
         <g>
-          <rect x={x0} y={y - 30} width={w} height="60" rx="10" fill="#7f1d1d" stroke="#fca5a5" strokeWidth="2" />
+          <rect x={x0} y={y - 30} width={w} height="60" rx="10" fill="#7f1d1d" stroke="#450a0a" strokeWidth="2" />
           {Array.from({ length: 13 }, (_, k) => <line key={k} x1={x0 + 22 + k * 46} x2={x0 + 22 + k * 46} y1={y - 28} y2={y + 28} stroke="#450a0a" strokeWidth="2" opacity="0.6" />)}
-          <rect x="327" y={y - 24} width="72" height="48" rx="8" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2" />
+          <rect x="327" y={y - 24} width="72" height="48" rx="8" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
           <text x="363" y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30" fontWeight="800" fill="#451a03">{n}</text>
         </g>
       );
@@ -81,19 +81,17 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Bus Stop" caption={find === 'change' ? 'Tap a person to put them on the bus. Tap a rider to take them off.' : 'Tap a seat to sit a rider there. Tap a rider to take them off.'}>
       <svg viewBox="0 0 680 322" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="322" fill="#0f172a" /><Art.Defs />
-        <rect x="10" y="10" width="660" height="156" rx="18" fill="#c98a08" stroke="#fde047" strokeWidth="2.5" />
-        <rect x="10" y="10" width="660" height="156" rx="18" fill={Art.fill.shade} />
-        <rect x="10" y="84" width="660" height="6" fill="#713f12" />
+        <rect width="680" height="322" fill="#0f172a" />
+        <rect x="10" y="10" width="660" height="156" rx="18" fill="#ca8a04" stroke="#854d0e" strokeWidth="3" />
+        <rect x="10" y="84" width="660" height="6" fill="#854d0e" />
         <rect x="20" y="20" width="38" height="60" rx="8" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <rect x="20" y="94" width="38" height="70" rx="6" fill="#0f172a" stroke="#fef3c7" strokeWidth="2.5" />
         <line x1="39" x2="39" y1="96" y2="162" stroke="#fef3c7" strokeWidth="2" />
         {deck('top', topCount, topMine, '#22d3ee', find === 'change' && curtained)}
         {deck('bottom', bottomCount, bottomMine, '#fbbf24', find === 'start' && curtained)}
-        <circle cx="150" cy="172" r="19" fill="#0b1120" stroke="#94a3b8" strokeWidth="3" />
-        <circle cx="150" cy="172" r="9" fill={Art.fill.metal} /><circle cx="570" cy="172" r="19" fill="#0b1120" stroke="#94a3b8" strokeWidth="3" />
-        <circle cx="570" cy="172" r="9" fill={Art.fill.metal} />
-        <rect x="0" y="198" width="680" height="124" fill="#1a2438" />
+        <circle cx="150" cy="172" r="18" fill="#1e293b" stroke="#64748b" strokeWidth="3" />
+        <circle cx="570" cy="172" r="18" fill="#1e293b" stroke="#64748b" strokeWidth="3" />
+        <rect x="0" y="198" width="680" height="124" fill="#1e293b" />
         <line x1="0" x2="680" y1="198" y2="198" stroke="#475569" strokeWidth="2" />
         <rect x="36" y="220" width="5" height="88" fill="#94a3b8" />
         <rect x="16" y="210" width="46" height="26" rx="5" fill="#38bdf8" />
@@ -102,12 +100,12 @@ function Display({ params, lumina }) {
           <g key={j} id={'waiting-' + j} onPointerDown={add} style={{ cursor: 'pointer' }}>
             <rect x={queueX(j) - 24} y="232" width="48" height="60" fill="#000" fillOpacity="0" />
             <circle cx={queueX(j)} cy="262" r="22" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <Drawn x={queueX(j)} y="264" textAnchor="middle" dominantBaseline="middle" fontSize="38">🧒</Drawn>
+            <text x={queueX(j)} y="264" textAnchor="middle" dominantBaseline="middle" fontSize="30">🧒</text>
           </g>
         ))}
         <g>
-          <Drawn x="640" y="288" textAnchor="middle" dominantBaseline="middle" fontSize="46">🧑‍✈️</Drawn>
-          <rect x="612" y="210" width="56" height="50" rx="8" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2" />
+          <text x="640" y="288" textAnchor="middle" dominantBaseline="middle" fontSize="34">🧑‍✈️</text>
+          <rect x="612" y="210" width="56" height="50" rx="8" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
           <text x="640" y="237" textAnchor="middle" dominantBaseline="middle" fontSize="30" fontWeight="800" fill="#451a03">{count}</text>
         </g>
       </svg>

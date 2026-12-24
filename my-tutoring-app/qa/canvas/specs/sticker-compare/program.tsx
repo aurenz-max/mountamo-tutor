@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
   const sticker = (x, y, color) => (
     <g>
       <circle cx={x} cy={y} r="22" fill={color} fillOpacity="0.18" stroke={color} strokeWidth="2.5" />
-      <Drawn x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="36">⭐</Drawn>
+      <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="30">⭐</text>
     </g>
   );
 

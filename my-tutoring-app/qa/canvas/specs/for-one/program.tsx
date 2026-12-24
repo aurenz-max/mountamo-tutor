@@ -103,9 +103,9 @@ function Display({ params, lumina }) {
     </g>
   ) : (
     <g key={key} transform={`translate(${x}, ${y})`} {...extra}>
-      <circle r="11" fill={Art.fill.gold} stroke="#fde68a" strokeWidth="1.8" />
+      <circle r="11" fill="#fbbf24" stroke="#b45309" strokeWidth="2" />
       {coins[s] > 1
-        ? <text y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#451a03">{coins[s]}</text>
+        ? <text y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#78350f">{coins[s]}</text>
         : <circle r="6" fill="none" stroke="#b45309" strokeWidth="1.2" opacity="0.7" />}
     </g>
   );
@@ -155,7 +155,7 @@ function Display({ params, lumina }) {
         )}
         <g id={'purse-' + s} onPointerDown={e => grab(s, 'purse', e)} style={{ cursor: purse[s] ? 'grab' : 'default', touchAction: 'none' }}>
           <rect x={px} y={top} width={pw} height={purseH} rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-          <Drawn x={px + 44} y={top + purseH / 2 - 6} textAnchor="middle" dominantBaseline="middle" fontSize={road ? 48 : 40}>{road ? '🚗' : '👛'}</Drawn>
+          <text x={px + 44} y={top + purseH / 2 + 4} textAnchor="middle" dominantBaseline="middle" fontSize="40">{road ? '🚗' : '👛'}</text>
           <text x={px + 44} y={top + purseH - 8} textAnchor="middle" fontSize="14" fill="#cbd5e1">{road ? 'the trip' : 'purse'}</text>
           {Array.from({ length: inPurse }, (_, k) => {
             const p = pieceAt(k, cols, px + 96 + P.sx / 2 - 4, top + 20 + P.sy / 2 - 6);
@@ -171,7 +171,7 @@ function Display({ params, lumina }) {
           return (
             <g key={'it' + i} id={'item-' + s + '-' + i} onPointerDown={e => grab(s, i, e)} style={{ cursor: onItem[s][i] ? 'grab' : 'default', touchAction: 'none' }}>
               <rect x={x} y={itemsY} width={w} height={itemH} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-              <Drawn x={x + w / 2} y={itemsY + (road ? 30 : 32)} textAnchor="middle" dominantBaseline="middle" fontSize={road ? 36 : 46} lift>{emoji}</Drawn>
+              <text x={x + w / 2} y={itemsY + (road ? 30 : 32)} textAnchor="middle" dominantBaseline="middle" fontSize="34">{emoji}</text>
               {road && <text x={x + w / 2} y={itemsY + 60} textAnchor="middle" fontSize="15" fill="#cbd5e1">{'hour ' + (i + 1)}</text>}
               <rect x={x + 6} y={itemsY + EMOJI_H} width={w - 12} height={trayH} rx="8" fill="none" stroke="#475569" strokeWidth="1.5" strokeDasharray="6 5" />
               {Array.from({ length: n }, (_, k) => {
@@ -193,7 +193,7 @@ function Display({ params, lumina }) {
     <Panel title={road ? 'Road Trip' : 'Market Stall'} caption={caption}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
+        <rect width={W} height={H} fill="#0f172a" />
         {stalls === 2 && <line x1={W / 2} y1={10} x2={W / 2} y2={H - 10} stroke="#334155" strokeWidth="2" />}
         {Array.from({ length: stalls }, (_, s) => drawStall(s))}
         {drag && <g pointerEvents="none" opacity="0.95">{drawPiece(drag.x, drag.y, 'drag', {}, drag.s)}</g>}

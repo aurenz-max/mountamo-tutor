@@ -29,8 +29,7 @@
     "Session arc from the plan: bigger unknown with Ben's stickers drawn; bigger unknown with Ben's in an envelope (count on); smaller unknown with Mia's drawn (the story still says \"more\"); smaller unknown with Mia's in an envelope. Each problem has a said answer.",
     "Misrules are computed: the \"more\" number given as the amount, the numbers taken away (bigger unknown), the numbers added because the story says more (smaller unknown).",
     "Avoided from the bus-stop judge: no answer is 5 or 10 (strips are in fives), each strip has 12 places and every wrong build is under 12, no answer equals its \"more\" number, each problem adds one thing, the only numeral is on the envelope in that child's row, stickers are radius 22.",
-    "Near: match-up (K, which group has more by pairing), bus-stop and snack-jar (change stories). This one compares two amounts that both stay.",
-    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+    "Near: match-up (K, which group has more by pairing), bus-stop and snack-jar (change stories). This one compares two amounts that both stay."
   ],
   "problems": [
     {

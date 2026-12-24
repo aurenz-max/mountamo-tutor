@@ -11,8 +11,7 @@
     "Written by Claude Code (no model call). The plate puts its slices back together into pizzas, so the share reads as an amount of pizza, not a count of slices: 3 pizzas for 4 friends shows 3/4 of one pizza on every plate.",
     "Any fair sharing passes (whole pizzas first, mixed cuts, sixths or thirds): the goal compares plate amounts as exact fractions, not a set cut.",
     "Cut controls hide once a pizza has a slice on a plate (bar 10).",
-    "With 5 pizzas the − and + buttons of neighbouring pizzas overlapped (a 124px control row on 113px spacing). The knife count between the buttons is gone (the pizza already shows its slices) and the two buttons sit together under the pizza, 100px wide, so no control overlaps another.",
-    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+    "With 5 pizzas the − and + buttons of neighbouring pizzas overlapped (a 124px control row on 113px spacing). The knife count between the buttons is gone (the pizza already shows its slices) and the two buttons sit together under the pizza, 100px wide, so no control overlaps another."
   ],
   "problems": [
     {

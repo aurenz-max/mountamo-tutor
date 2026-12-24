@@ -10,8 +10,7 @@
  "polish": [
   "Written by Claude Code (no model call). Each hop leaves a coloured mark on the pad it lands on (green frog, amber grasshopper), so the multiples of each jump build up on one numbered pond and the shared pads carry both marks.",
   "Problems change the structure: first meeting (3, 4: product works), first meeting where the product is wrong (4, 6), every shared pad (6, 9), then asleep with no hops (5, 7 and 4, 10), so the child reasons from the multiples instead of watching.",
-  "A flower is the only answer the child gives; nothing marks a shared pad as special beyond the two hop marks the child made.",
-  "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+  "A flower is the only answer the child gives; nothing marks a shared pad as special beyond the two hop marks the child made."
  ],
  "problems": [
   {

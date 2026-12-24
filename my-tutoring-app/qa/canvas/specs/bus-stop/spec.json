@@ -30,8 +30,7 @@
     "Misrules are computed: the driver's count given as the answer, and the two numbers of the story added.",
     "Levers: the two curtain problems have a help that opens the curtain (same answer), and the last has a simplify with small numbers and no curtain.",
     "Judge round 1, 11-28: problem 3's ask said the driver forgot to count while the board showed 9; it now states the count. The queue is longer than the driver's count on problems 1 and 2, so putting everyone on and putting on the driver's count are different wrong builds. Problem 2 stays within ten. A door on the bottom deck and 'on top' in the first ask say which deck is which. Riders are radius 22 with 30px faces and the bus has 12 seats a deck (stylebook sizes).",
-    "Near: party-chairs (missing part of a whole, grade 1). This one is a change over time with the start or the change unknown.",
-    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+    "Near: party-chairs (missing part of a whole, grade 1). This one is a change over time with the start or the change unknown."
   ],
   "problems": [
     {

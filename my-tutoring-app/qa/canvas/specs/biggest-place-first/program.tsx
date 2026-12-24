@@ -90,7 +90,7 @@ function Display({ params, lumina }) {
         ) : (
           <g pointerEvents="none">
             <rect x={x + 10} y={y + 10} width={CW - 20} height={CH - 20} rx="9" fill="none" stroke="#475569" strokeWidth="2" />
-            <Drawn x={colX(i)} y={y + CH / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="44">{emoji}</Drawn>
+            <text x={colX(i)} y={y + CH / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="34">{emoji}</text>
           </g>
         )}
       </g>
@@ -106,7 +106,7 @@ function Display({ params, lumina }) {
         ))}
         {ROWS.map(r => (
           <g key={r}>
-            <Drawn x="24" y={ROW_Y[r] + CH / 2 + 2} dominantBaseline="middle" fontSize="28">{emoji}</Drawn>
+            <text x="24" y={ROW_Y[r] + CH / 2 + 2} dominantBaseline="middle" fontSize="32">{emoji}</text>
             <text x="66" y={ROW_Y[r] + CH / 2 + 2} dominantBaseline="middle" fontSize="20" fontWeight="700" fill="#e2e8f0">{r}</text>
             {places.map((p, i) => card(r, p, i))}
             {fracLen ? <circle cx={dotX} cy={ROW_Y[r] + CH - 14} r="6" fill="#e2e8f0" /> : null}

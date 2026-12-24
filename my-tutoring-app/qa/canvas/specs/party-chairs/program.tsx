@@ -51,7 +51,7 @@ function Display({ params, lumina }) {
   const W = tables.length === 1 ? 632 : 308;
   const cardX = (i) => 24 + i * (W + 16);
 
-  const chair = (x, y, key) => <Drawn key={key} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="38" lift>🪑</Drawn>;
+  const chair = (x, y, key) => <text key={key} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="30">🪑</text>;
 
   // A chair at a table. It is dimmed while the cart holds chairs from the stack, when a tap cannot take it.
   const dimT = fromStack > 0 ? 0.4 : 1;
@@ -80,7 +80,7 @@ function Display({ params, lumina }) {
     const cx = x0 + W / 2, cy = 172, r = 62;
     return (
       <g>
-        <circle cx={cx} cy={cy} r="30" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2" />
+        <circle cx={cx} cy={cy} r="30" fill="#8b5a2b" stroke="#5b3a1a" strokeWidth="3" />
         {Array.from({ length: t.guests }, (_, k) => {
           const a = (-90 + (k * 360) / t.guests) * (Math.PI / 180);
           const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
@@ -96,7 +96,7 @@ function Display({ params, lumina }) {
   };
 
   // In a half-width card the table sits under the chairs, so it never covers one.
-  const tableTop = (x0) => <rect x={W < 400 ? x0 + (W - 120) / 2 : x0 + W - 150} y={W < 400 ? 186 : 136} width="120" height={W < 400 ? 56 : 74} rx="12" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2" />;
+  const tableTop = (x0) => <rect x={W < 400 ? x0 + (W - 120) / 2 : x0 + W - 150} y={W < 400 ? 186 : 136} width="120" height={W < 400 ? 56 : 74} rx="12" fill="#8b5a2b" stroke="#5b3a1a" strokeWidth="3" />;
 
   const looseChairs = (now, x0) => (
     <g>
@@ -106,11 +106,11 @@ function Display({ params, lumina }) {
 
   const curtain = (t, x0) => (
     <g>
-      <rect x={x0 + 24} y="104" width="170" height="130" rx="10" fill="#881337" stroke="#fda4af" strokeWidth="2" />
+      <rect x={x0 + 24} y="104" width="170" height="130" rx="10" fill="#9f1239" stroke="#fb7185" strokeWidth="2" />
       {[0, 1, 2, 3].map((k) => <line key={k} x1={x0 + 58 + k * 34} y1="108" x2={x0 + 58 + k * 34} y2="230" stroke="#be123c" strokeWidth="3" />)}
       <rect x={x0 + 64} y="140" width="90" height="56" rx="10" fill="#1e293b" stroke="#475569" strokeWidth="2" />
       <text x={x0 + 90} y="170" textAnchor="middle" dominantBaseline="middle" fontSize="30" fontWeight="800" fill="#e2e8f0">{t.chairs}</text>
-      <Drawn x={x0 + 128} y="170" textAnchor="middle" dominantBaseline="middle" fontSize="38" lift>🪑</Drawn>
+      <text x={x0 + 128} y="170" textAnchor="middle" dominantBaseline="middle" fontSize="30">🪑</text>
     </g>
   );
 
@@ -122,7 +122,7 @@ function Display({ params, lumina }) {
         <rect x={x0} y="16" width={W} height="238" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x={x0 + 16} y="42" fontSize="18" fontWeight="700" fill="#e2e8f0">{t.guests}</text>
         <text x={x0 + 16 + (t.guests > 9 ? 28 : 18)} y="42" fontSize="15" fill="#cbd5e1">guests</text>
-        {Array.from({ length: t.guests }, (_, k) => <Drawn key={k} x={x0 + 32 + k * step} y="72" textAnchor="middle" dominantBaseline="middle" fontSize="38">🧒</Drawn>)}
+        {Array.from({ length: t.guests }, (_, k) => <text key={k} x={x0 + 32 + k * step} y="72" textAnchor="middle" dominantBaseline="middle" fontSize="30">🧒</text>)}
         {layout === 'none' || hidden ? tableTop(x0) : null}
         {hidden ? curtain(t, x0) : (
           // The chairs at this table: a tap puts one on the cart.
@@ -138,13 +138,13 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Party Chairs" caption="Tap a chair in the stack or at a table to put it on the cart. Tap the cart to put one back.">
       <svg viewBox="0 0 680 430" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="430" fill="#0f172a" /><Art.Defs />
+        <rect width="680" height="430" fill="#0f172a" />
         {tables.map(table)}
 
         <g id="cart" onClick={putBack} style={{ cursor: moves.length ? 'pointer' : 'default' }}>
           <rect x="24" y="274" width="250" height="120" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-          <circle cx="74" cy="400" r="13" fill="#0b1120" stroke="#94a3b8" strokeWidth="3" />
-          <circle cx="224" cy="400" r="13" fill="#0b1120" stroke="#94a3b8" strokeWidth="3" />
+          <circle cx="74" cy="400" r="12" fill="#475569" />
+          <circle cx="224" cy="400" r="12" fill="#475569" />
           {moves.map((_, k) => chair(62 + (k % 5) * 44, 312 + Math.floor(k / 5) * 44, 'l' + k))}
           {moves.length === 0 ? <text x="149" y="334" textAnchor="middle" dominantBaseline="middle" fontSize="15" fill="#94a3b8">chair cart</text> : null}
         </g>

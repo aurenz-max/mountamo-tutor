@@ -17,8 +17,7 @@
     "Problems reordered from the record: 10 for 5 first (both misrules differ from the key), then a minimal pair added (12 for 4 then 12 for 3: one apple fewer, same coins), then the record's two-stall comparison as its own problem, then the transfer. The miss on every problem is one coin per thing with the rest left in the purse: the subtract picture (12 take away 4 leaves 8).",
     "The purse sits left on problems 1 and 5 and right on 2 and 3; the two stalls are centred.",
     "Left out: the stall does not show change or coin values; every coin is worth one, and the car's speed is drawn as even (the ask says so).",
-    "Problems 1-4 pay in 5- and 10-coin pieces (new coin/coin2 params, the value drawn on the coin), 60 coins in all, so the child counts the price of one in stacks instead of reading one coin per drag; problem 4 now has the same total at both stalls, so comparing purses gives the wrong stall (judge round 1).",
-    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+    "Problems 1-4 pay in 5- and 10-coin pieces (new coin/coin2 params, the value drawn on the coin), 60 coins in all, so the child counts the price of one in stacks instead of reading one coin per drag; problem 4 now has the same total at both stalls, so comparing purses gives the wrong stall (judge round 1)."
   ],
   "problems": [
     {

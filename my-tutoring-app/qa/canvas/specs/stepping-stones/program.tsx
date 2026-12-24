@@ -62,9 +62,8 @@ function Display({ params, lumina }) {
   };
 
   const stone = (x, y, num) => <g style={{ pointerEvents: 'none' }}>
-    <ellipse cx={x} cy={y + 4} rx={RX} ry={R - 4} fill="#020617" opacity="0.5" />
-    <ellipse cx={x} cy={y} rx={RX} ry={R - 2} fill="#5b6472" stroke="#cbd5e1" strokeWidth="2" />
-      <ellipse cx={x} cy={y} rx={RX} ry={R - 2} fill={Art.fill.shade} opacity="0.7" pointerEvents="none" />
+    <ellipse cx={x} cy={y + 4} rx={RX} ry={R - 4} fill="#1e293b" opacity="0.6" />
+    <ellipse cx={x} cy={y} rx={RX} ry={R - 2} fill="#78716c" stroke="#a8a29e" strokeWidth="2.5" />
     <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="22" fontWeight="700" fill="#f8fafc">{num}</text>
   </g>;
   const grabbable = (id, what, x, y, num) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }}
@@ -79,7 +78,7 @@ function Display({ params, lumina }) {
     const k = put[i];
     const held = drag && drag.from === i;
     return <g key={i}>
-      <ellipse id={'gap-' + i} cx={x} cy={SY} rx={RX} ry={R - 2} fill="#0b3a5c" stroke="#7dd3fc" strokeWidth="2.5" strokeDasharray="6 5" />
+      <ellipse id={'gap-' + i} cx={x} cy={SY} rx={RX} ry={R - 2} fill="#0c4a6e" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />
       {k !== undefined && grabbable('placed-' + i, { k, from: i }, held ? drag.x : x, held ? drag.y : SY, bank[k])}
     </g>;
   };
@@ -88,16 +87,16 @@ function Display({ params, lumina }) {
     <Panel title="Stepping Stones" caption="Drag a stone from the bank into a gap. Drag it out again to take it back.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
-        <rect x="0" y="92" width={W} height="116" fill="#0b4a73" />
+        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <rect x="0" y="92" width={W} height="116" fill="#075985" />
         <path d={`M 0 112 Q 170 104 340 112 T ${W} 112`} stroke="#38bdf8" strokeWidth="2" fill="none" opacity="0.5" />
         <path d={`M 0 192 Q 170 184 340 192 T ${W} 192`} stroke="#38bdf8" strokeWidth="2" fill="none" opacity="0.5" />
-        <rect x="0" y="92" width="34" height="116" fill="#14532d" stroke="#34d399" strokeOpacity="0.5" />
-        <rect x={W - 34} y="92" width="34" height="116" fill="#14532d" stroke="#34d399" strokeOpacity="0.5" />
-        <Drawn x="30" y="78" textAnchor="middle" fontSize="50" lift>🐸</Drawn>
-        <Drawn x={W - 30} y="78" textAnchor="middle" fontSize="48">🪷</Drawn>
-        <path d="M 66 60 L 98 60" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
-        <path d="M 90 53 L 99 60 L 90 67" stroke="#94a3b8" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="0" y="92" width="34" height="116" fill="#166534" />
+        <rect x={W - 34} y="92" width="34" height="116" fill="#166534" />
+        <text x="18" y="70" textAnchor="middle" fontSize="36">🐸</text>
+        <text x={W - 18} y="70" textAnchor="middle" fontSize="34">🪷</text>
+        <path d="M 44 60 L 76 60" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
+        <path d="M 68 53 L 77 60 L 68 67" stroke="#94a3b8" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         {row.map((_, i) => spot(i))}
         <rect x="20" y="236" width={W - 40} height="94" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {bank.map((num, k) => {
