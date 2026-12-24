@@ -6,6 +6,37 @@ function Display({ params, lumina }) {
   // length (the null space of the stick-length equations). No such motion means the frame is rigid.
   // params.frames: list of shape names ('triangle', 'square', 'pentagon', 'hexagon', 'tower2', 'tower3');
   // params.sticks: sticks in the pile; params.test: false hides Push (the child decides with no test).
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
+  const night = (w, h, G, stars = 24) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <Art.Sky w={w} h={h} time="night" />{stars ? <Art.Stars w={w} h={G - 50} n={stars} seed={5} dots /> : null}
+      <Art.Hills y={G - 50} w={w} h={h} color="#152247" amp={26} n={3} /><Art.Hills y={G - 22} w={w} h={h} color="#102a3c" amp={20} n={4} />
+      <rect y={G - 1} width={w} height={h - G + 1} fill="#0c2320" />
+    </g>
+  );
+  // Ground cut open: dark earth with stones in it, and grass along the top.
+  const earth = (x, y, w, h, o = {}) => (
+    <g style={{ pointerEvents: 'none' }}>
+      <rect x={x} y={y} width={w} height={h} fill={o.color || '#3c281b'} /><rect x={x} y={y} width={w} height={h} fill={Art.fill.shade} opacity="0.7" />
+      {Array.from({ length: Math.floor((w * h) / 2600) }, (_, i) => { const hash = k => { const v = Math.sin((i + 1) * k + x) * 43758.5; return v - Math.floor(v); }, px = x + 9 + hash(12.98) * (w - 20), py = y + 15 + hash(78.23) * Math.max(1, h - 22), r = 2 + hash(37.7) * 3; return <path key={i} d={`M ${px - r} ${py} l ${r * 0.7} ${-r * 0.8} h ${r * 0.8} l ${r * 0.8} ${r * 0.8} l ${-r * 0.6} ${r * 0.7} h ${-r} Z`} fill={o.stone || '#6b5a4c'} stroke={Art.line(o.stone || '#6b5a4c')} strokeOpacity="0.45" strokeWidth="0.8" />; })}
+      {o.grass === false ? null : <g><path d={`M ${x} ${y} H ${x + w} V ${y + 6} ${Array.from({ length: Math.floor(w / 9) }, (_, i) => `L ${x + w - i * 9 - 4.5} ${y + (i % 3 ? 9 : 12)} L ${x + w - i * 9 - 9} ${y + 6}`).join(' ')} L ${x} ${y + 6} Z`} fill="#22733f" /><path d={`M ${x} ${y} H ${x + w}`} stroke="#7be38f" strokeWidth="2" /></g>}
+    </g>
+  );
+  // A length of timber from (x1, y1) to (x2, y2), w thick, with its grain.
+  const timber = (x1, y1, x2, y2, w, key) => {
+    const L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    return (
+      <g key={key} transform={`translate(${x1} ${y1}) rotate(${a})`} style={{ pointerEvents: 'none' }}>
+        <rect x={-w / 3} y={-w / 2} width={L + w * 0.66} height={w} rx={w * 0.22} fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.6" />
+        <path d={`M ${w * 0.2} ${-w * 0.14} H ${L * 0.6} M ${L * 0.3} ${w * 0.16} H ${L - w * 0.2}`} stroke="#4e270b" strokeWidth={Math.max(0.8, w * 0.09)} strokeLinecap="round" />
+        <path d={`M 0 ${-w * 0.32} H ${L}`} stroke="#ffd9a8" strokeOpacity="0.45" strokeWidth={Math.max(0.8, w * 0.1)} strokeLinecap="round" />
+      </g>
+    );
+  };
+
   const names = Array.isArray(params?.frames) && params.frames.length ? params.frames.slice(0, 3) : ['square'];
   const pile = Number.isInteger(params?.sticks) ? params.sticks : 3;
   const test = params?.test !== false;
@@ -143,13 +174,14 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Frame Yard" caption={'Tap a pin, then another pin, to add a stick. Tap a stick to take it off.' + (test ? ' Tap Push.' : '')}>
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#3f3a2e" />
+        <Art.Defs />
+        {night(W, H, GROUND)}
+        {earth(0, GROUND, W, H - GROUND)}
 
         <rect x="18" y="16" width="250" height="64" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x="34" y="42" fill="#cbd5e1" fontSize="15" fontWeight="600">sticks</text>
         {Array.from({ length: Math.max(0, left) }, (_, k) => (
-          <line key={k} x1={36 + k * 26} y1="68" x2={52 + k * 26} y2="50" stroke="#d97706" strokeWidth="6" strokeLinecap="round" />
+          timber(36 + k * 26, 68, 52 + k * 26, 50, 7, k)
         ))}
 
         {test && (
@@ -167,7 +199,7 @@ function Display({ params, lumina }) {
           const dropY = result ? top - 6 - (1 - t) * 60 : null;
           return (
             <g key={f} id={'frame-' + f}>
-              {fr.sides.map(([a, b], k) => stick(P[a], P[b], '#b45309', 9, 's' + k))}
+              {fr.sides.map(([a, b], k) => timber(P[a].x, P[a].y, P[b].x, P[b].y, 10, 's' + k))}
               {braces[f].map(([a, b], k) => {
                 // A stick laid along a side (or over an earlier stick) is drawn beside it, away from the frame's middle,
                 // so the child sees a spent stick and can tap it off, not a highlighted side.
@@ -185,7 +217,7 @@ function Display({ params, lumina }) {
                     {stick(A, B, 'transparent', 44, 'hit')}
                     {on && stick(P[a], A, '#d97706', 3, 'ta')}
                     {on && stick(P[b], B, '#d97706', 3, 'tb')}
-                    {stick(A, B, '#d97706', 7, 'line', { strokeDasharray: undefined })}
+                    {timber(A.x, A.y, B.x, B.y, 8, 'line')}
                   </g>
                 );
               })}
@@ -194,14 +226,14 @@ function Display({ params, lumina }) {
                 return (
                   <g key={i} id={'j-' + f + '-' + i} onClick={() => tap(f, i)} style={{ cursor: 'pointer' }}>
                     <circle cx={p.x} cy={p.y} r="22" fill="transparent" />
-                    <circle cx={p.x} cy={p.y} r={on ? 12 : 9} fill={on ? '#22d3ee' : '#cbd5e1'} stroke="#0f172a" strokeWidth="2" />
+                    <circle cx={p.x} cy={p.y} r={on ? 12 : 9} fill={on ? '#22d3ee' : Art.fill.metal} stroke={on ? '#0f172a' : '#f1f5f9'} strokeWidth="1.8" />{on ? null : <circle cx={p.x} cy={p.y} r="3" fill="#1e293b" />}
                   </g>
                 );
               })}
               {dropY !== null && (
                 <g>
-                  <rect x={cx - 34} y={dropY - 34} width="68" height="34" rx="6" fill="#64748b" stroke="#94a3b8" strokeWidth="2" />
-                  <text x={cx} y={dropY - 12} fill="#0f172a" fontSize="14" fontWeight="700" textAnchor="middle">heavy</text>
+                  {paint('#475569', <rect x={cx - 34} y={dropY - 34} width="68" height="34" rx="6" />)}
+                  <text x={cx} y={dropY - 12} fill="#f8fafc" fontSize="14" fontWeight="700" textAnchor="middle">heavy</text>
                 </g>
               )}
             </g>
