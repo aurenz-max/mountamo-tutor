@@ -20,7 +20,8 @@
     "11-29 judge: each state gives its own hit point and size, so the tap circle sits on the sandwich/apples/ball itself (not the boy) and is at least 48 px across.",
     "11-29 judge: p1/p2 the dog moved into the sandwich states; \"eaten by the dog\" draws the dog up at the table with crumbs instead of a floating yum face.",
     "11-29 judge: p2 ball states spread (corner, middle of the floor, by the dog) so its tap circle never overlaps the sandwich's.",
-    "11-29 judge: p4 panel 3 adds a small drip of ice cream on the bench; note and missIs updated."
+    "11-29 judge: p4 panel 3 adds a small drip of ice cream on the bench; note and missIs updated.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

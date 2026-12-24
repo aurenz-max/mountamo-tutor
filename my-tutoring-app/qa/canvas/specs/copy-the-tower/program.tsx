@@ -45,19 +45,19 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ctSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9fd6f7" /><stop offset="1" stopColor="#f3f8ee" /></linearGradient>
-          <linearGradient id="ctDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d8b17c" /><stop offset="1" stopColor="#b88a52" /></linearGradient>
+          <linearGradient id="ctSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="ctDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6f4421" /><stop offset="1" stopColor="#503621" /></linearGradient>
           <clipPath id="ctView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#ctView)">
           <g style={{ pointerEvents: 'none' }}>
             <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#ctSky)" />
-            <path d="M 0 250 Q 150 216 330 240 T 680 226 V 470 H 0 Z" fill="#a9d08a" /><path d="M 0 312 H 680 V 470 H 0 Z" fill="url(#ctDirt)" /><path d="M 0 312 H 680" stroke="#8a6236" strokeWidth="3" opacity="0.6" />
+            <path d="M 0 250 Q 150 216 330 240 T 680 226 V 470 H 0 Z" fill="#153423" /><path d="M 0 312 H 680 V 470 H 0 Z" fill="url(#ctDirt)" /><path d="M 0 312 H 680" stroke="#8a6236" strokeWidth="3" opacity="0.6" />
             {/* a fence of orange and white boards behind the building place */}
-            {[0, 1, 2, 3].map(k => <g key={k} transform={`translate(${338 + k * 86} 262)`}><rect x="36" y="-6" width="8" height="62" fill="#64748b" /><rect x="0" y="0" width="80" height="22" rx="3" fill="#fff" stroke="#9a3412" strokeWidth="2" />{[0, 1, 2].map(q => <path key={q} d={`M ${6 + q * 27} 22 l 12 -22 h 12 l -12 22 Z`} fill="#f97316" />)}</g>)}
+            {[0, 1, 2, 3].map(k => <g key={k} transform={`translate(${338 + k * 86} 262)`}><rect x="36" y="-6" width="8" height="62" fill="#64748b" /><rect x="0" y="0" width="80" height="22" rx="3" fill="#fff" stroke="#cbd5e1" strokeWidth="2" />{[0, 1, 2].map(q => <path key={q} d={`M ${6 + q * 27} 22 l 12 -22 h 12 l -12 22 Z`} fill="#f97316" />)}</g>)}
             <path d={`M ${GX - 134} ${GY - 4} l 12 -12 H ${GX + 146} l -12 12 Z`} fill="#e2e8f0" stroke="#64748b" strokeWidth="2" strokeLinejoin="round" /><rect x={GX - 134} y={GY - 4} width="268" height="20" rx="3" fill="#b6c0cc" stroke="#64748b" strokeWidth="2" />
             {/* the plan on its board */}
-            <path d="M 60 340 L 84 60 M 262 340 L 238 60" stroke="#7a4a1f" strokeWidth="12" strokeLinecap="round" /><rect x="36" y="38" width="250" height="250" rx="12" fill="#000" opacity="0.18" /><rect x="30" y="30" width="250" height="250" rx="12" fill="#1d4e89" stroke="#7a4a1f" strokeWidth="8" />
+            <path d="M 60 340 L 84 60 M 262 340 L 238 60" stroke="#7a4a1f" strokeWidth="12" strokeLinecap="round" /><rect x="36" y="38" width="250" height="250" rx="12" fill="#000" opacity="0.18" /><rect x="30" y="30" width="250" height="250" rx="12" fill="#1d4e89" stroke="#6eb0ff" strokeWidth="8" />
             {[1, 2, 3, 4].map(q => <path key={q} d={`M ${30 + q * 50} 36 V 274 M 36 ${30 + q * 50} H 274`} stroke="#fff" strokeOpacity="0.13" strokeWidth="2" />)}<path d="M 56 248 H 254" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
             {plan.map((c, k) => c.map((x, r) => <g key={k + '-' + r} transform={`translate(${152 + (k - mid) * (S + 5)} ${245 - S / 2 - r * S})`}>{brick(x, S)}</g>))}
           </g>

@@ -15,7 +15,8 @@
     "Ladder step 1 adapted: one bumper turns a ball a quarter turn, so it cannot go round a block and on to a cup straight ahead; the block now stands straight ahead and the cup sits below the path, so the bumper must turn the ball off its line.",
     "Ladder step 4 replaced: 'a second ball instead of a bumper' only passes the push straight on in a grid world, so it would not teach turning. Problem 4 instead has the ramp point down, so the same slant turns the ball a new way and the child has to judge the turn from where the ball comes from.",
     "Problem 5 follows the seed: no Roll button and the ball's own straight path drawn dotted; the miss puts the bumper past the cup.",
-    "Nothing on the table marks the square where a bumper goes; the dotted line on problem 5 shows only where the ball rolls without a bumper."
+    "Nothing on the table marks the square where a bumper goes; the dotted line on problem 5 shows only where the ball rolls without a bumper.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

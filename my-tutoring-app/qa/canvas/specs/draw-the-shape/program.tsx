@@ -40,14 +40,14 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setPen(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="dsDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c9986a" /><stop offset="1" stopColor="#a87445" /></linearGradient>
+          <linearGradient id="dsDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#603e23" /><stop offset="1" stopColor="#47311d" /></linearGradient>
           <clipPath id="dsView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#dsView)">
           <g style={{ pointerEvents: 'none' }}>
             <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#dsDesk)" />{[70, 168, 262, 356].map(y => <path key={y} d={`M 0 ${y} Q 200 ${y - 12} 380 ${y} T 680 ${y - 4}`} stroke="#7c4f27" strokeOpacity="0.35" strokeWidth="3" fill="none" />)}
             {/* the card with the shape on it */}
-            <rect x="38" y="66" width="232" height="232" rx="12" fill="#000" opacity="0.22" /><rect x="30" y="56" width="232" height="232" rx="12" fill="#fdf2c9" stroke="#a16207" strokeWidth="4" /><rect x="112" y="44" width="68" height="24" fill="#93c5fd" opacity="0.85" transform="rotate(-3 146 56)" />
+            <rect x="38" y="66" width="232" height="232" rx="12" fill="#000" opacity="0.22" /><rect x="30" y="56" width="232" height="232" rx="12" fill="#fdf2c9" stroke="#ffe06e" strokeWidth="4" /><rect x="112" y="44" width="68" height="24" fill="#93c5fd" opacity="0.85" transform="rotate(-3 146 56)" />
             <g transform="translate(146 176)">{model.map(s => { const [a, b] = ends(s); return <path key={s} d={`M ${(a[0] - mid(0)) * 74} ${(a[1] - mid(1)) * 74} L ${(b[0] - mid(0)) * 74} ${(b[1] - mid(1)) * 74}`} stroke="#334155" strokeWidth="11" strokeLinecap="round" />; })}</g>
             {/* crayons on the desk */}
             {[['#f59e0b', 336, -4], ['#16a34a', 364, 3], [crayon, 396, -2]].map(([c, y, r], i) => <g key={i} transform={`translate(146 ${y}) rotate(${r})`}><rect x="-80" y="-5" width="150" height="22" rx="5" fill="#000" opacity="0.2" /><rect x="-84" y="-11" width="140" height="22" rx="4" fill={c} /><path d="M 56 -11 L 78 -4 V 4 L 56 11 Z" fill={c} /><rect x="-64" y="-11" width="96" height="22" fill="#000" opacity="0.16" /><path d="M -84 -5 H 56" stroke="#fff" strokeOpacity="0.4" strokeWidth="4" /></g>)}

@@ -106,10 +106,10 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="rfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={winter ? '#94a3b8' : '#38bdf8'} /><stop offset="0.75" stopColor={winter ? '#e2e8f0' : '#bae6fd'} /><stop offset="1" stopColor="#f0f9ff" /></linearGradient>
+          <linearGradient id="rfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={winter ? '#1b2436' : '#081228'} /><stop offset="0.75" stopColor={winter ? '#3b4a63' : '#0f2f5c'} /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="rfGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.45" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
-          <linearGradient id="rfWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#0369a1" /></linearGradient>
-          <linearGradient id="rfRock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#94a3b8" /><stop offset="0.55" stopColor="#64748b" /><stop offset="1" stopColor="#475569" /></linearGradient>
+          <linearGradient id="rfWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d4e64" /><stop offset="1" stopColor="#102836" /></linearGradient>
+          <linearGradient id="rfRock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2c4261" /><stop offset="0.55" stopColor="#1f2f46" /><stop offset="1" stopColor="#172334" /></linearGradient>
           <linearGradient id="rfShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <filter id="rfSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
         </defs>
@@ -131,8 +131,8 @@ function Display({ params, lumina }) {
         </g>
         {/* land: hills, the farm field and barn, the river bed */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d="M 0 360 Q 140 330 260 350 T 520 330 T 680 340 V 460 H 0 Z" fill={winter ? '#cbd5e1' : '#4ade80'} />
-          <path d={`M 0 380 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={winter ? '#e2e8f0' : '#22c55e'} />
+          <path d="M 0 360 Q 140 330 260 350 T 520 330 T 680 340 V 460 H 0 Z" fill={winter ? '#56698a' : '#1a5a38'} />
+          <path d={`M 0 380 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={winter ? '#7f93b3' : '#14532d'} />
           {Array.from({ length: 8 }, (_, k) => <g key={k} transform={`translate(${262 + k * 22} ${444 - (k % 2) * 6})`}><path d="M 0 0 V -12" stroke={winter ? '#94a3b8' : '#15803d'} strokeWidth="3" /><path d="M 0 -8 q -8 -2 -9 -9 q 7 0 9 9 M 0 -10 q 8 -2 9 -9 q -7 0 -9 9" fill={winter ? '#94a3b8' : '#16a34a'} /></g>)}
           <g transform="translate(420 344)">
             <ellipse cx="0" cy="34" rx="44" ry="7" fill="#0f172a" opacity="0.25" filter="url(#rfSoft)" />

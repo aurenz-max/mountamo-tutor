@@ -12,7 +12,8 @@
     "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
     "The first problem draws the berries for each number. After that the number itself has to be known.",
     "In the fourth the smallest number is printed biggest, so size on the card is no help.",
-    "The wrong attempts bring the next number down, the biggest when the smallest was asked, or the biggest print."
+    "The wrong attempts bring the next number down, the biggest when the smallest was asked, or the biggest print.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

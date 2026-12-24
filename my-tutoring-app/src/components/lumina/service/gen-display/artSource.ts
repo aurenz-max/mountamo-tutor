@@ -50,13 +50,35 @@ const lxaNone = { pointerEvents: 'none' };
 /** A seeded random number, so a scene looks the same on every render and every play. */
 function lxaRand(seed) { let s = (seed * 9301 + 49297) % 233280; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 
+/** The night every place stands in, and the look of a place on it: a deep fill, and a bright line of the same hue. The hour is in the sky's glow. */
+const ART_NIGHT = '#0b1224';
 const ART_TIME = {
-  day: { sky: ['#4aa8e8', '#8fcff5', '#e6f5fd'], far: ['#cfe8cf', '#a3cfb4', '#86b9a4'], mid: ['#c3e29a', '#93c767', '#6ba64a'], ground: ['#94cd62', '#4f9c3c'], tuft: '#3f8425', haze: '#e6f5fd', wall: ['#fde9cd', '#f3cfa3'] },
-  dusk: { sky: ['#5b3a94', '#e88aa8', '#fcc48a'], far: ['#d9b8d8', '#a98cc4', '#8570ac'], mid: ['#b99ac4', '#8b75ad', '#6a5a92'], ground: ['#93a553', '#4f6a30'], tuft: '#365314', haze: '#fbcfe8', wall: ['#f5c9a8', '#dca276'] },
-  night: { sky: ['#0d1238', '#242a63', '#46519a'], far: ['#4a5596', '#363f7c', '#2a3166'], mid: ['#3f5a82', '#2c4468', '#203352'], ground: ['#356b4b', '#123024'], tuft: '#052e16', haze: '#4338ca', wall: ['#565a9c', '#383c78'] },
+  day: { sky: ['#0c1830', '#123a68', '#2373a0'], far: ['#1f5a72', '#164257', '#0f2c40'], farLine: '#67c5d8', mid: ['#1f6b52', '#15493d', '#0e2f2d'], midLine: '#5fd6a4', ground: ['#1c5c3c', '#0c2a22'], line: '#7be38f' },
+  dusk: { sky: ['#130f30', '#47235f', '#a8506a'], far: ['#55336f', '#3d2658', '#251b3e'], farLine: '#d79be8', mid: ['#4a3a63', '#33294d', '#1e1c36'], midLine: '#b79be8', ground: ['#3f4c26', '#171f18'], line: '#d9cf6e' },
+  night: { sky: ['#060a18', '#0a1430', '#162a56'], far: ['#1e2f5e', '#152247', '#0e1834'], farLine: '#6f8ad8', mid: ['#173a4e', '#102a3c', '#0b1c2c'], midLine: '#4fa3b8', ground: ['#12392f', '#08191b'], line: '#46a886' },
 };
 /** What the furniture of a place looks like in the light of the hour. */
-const ART_LIGHT = { day: undefined, dusk: 'brightness(0.86) sepia(0.22) saturate(1.05)', night: 'brightness(0.5) saturate(0.75) hue-rotate(12deg)' };
+const ART_LIGHT = { day: undefined, dusk: 'saturate(0.9) brightness(0.92)', night: 'brightness(0.72) saturate(0.85)' };
+const lxaRgb = (c) => { const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(c || '')); if (!m) return null; const v = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]; return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+/** One hex colour part of the way (0 to 1) to another. Anything that is not hex comes back as it is. */
+function lxaMix(a, b, k) { const p = lxaRgb(a), q = lxaRgb(b); return p && q ? '#' + p.map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join('') : a; }
+/** The bright line of a colour's own hue. A grey, black or white takes pale slate. */
+function lxaLine(c) {
+  const p = lxaRgb(c); if (!p) return '#cbd5e1';
+  const hi = Math.max(p[0], p[1], p[2]), lo = Math.min(p[0], p[1], p[2]);
+  if (hi - lo < 24) return '#cbd5e1';
+  return '#' + p.map((v) => Math.round(110 + ((v - lo) / (hi - lo)) * 145).toString(16).padStart(2, '0')).join('');
+}
+/** A line that glows: wide and faint under a crisp one. No blur, so it can move. */
+function lxaGlowLine(d, c, o) { const k = o == null ? 1 : o; return <g fill="none" stroke={c} strokeLinejoin="round" strokeLinecap="round" style={lxaNone}><path d={d} strokeWidth="9" strokeOpacity={0.12 * k} /><path d={d} strokeWidth="2" strokeOpacity={0.85 * k} /></g>; }
+/**
+ * Art.Lit({ color, line, width, glow, children }): one shape in Lumina's look. The child is a plain <path>, <rect>, <circle>, <ellipse> or
+ * <polygon> with no fill or stroke of its own; it gets its colour, a bright line of the same hue and a soft light round it.
+ */
+function ArtLit({ color, line, width, glow, children }) {
+  const w = width || 2.4, ink = line || lxaLine(color), one = React.Children.only(children);
+  return <g>{glow === false ? null : React.cloneElement(one, { id: undefined, fill: 'none', stroke: ink, strokeWidth: w + 6, strokeOpacity: 0.16, strokeLinejoin: 'round', style: lxaNone })}{React.cloneElement(one, { fill: color, stroke: ink, strokeWidth: w, strokeLinejoin: 'round' })}</g>;
+}
 
 /** One modelled piece of scenery (qa/drawings/scenery), standing on (x, y), h units tall. */
 function ArtPiece({ id, x, y, h, w }) {
@@ -74,22 +96,22 @@ function ArtDefs() {
       <defs>
         {sky('lxaSkyDay', ART_TIME.day.sky)}{sky('lxaSkyDusk', ART_TIME.dusk.sky)}{sky('lxaSkyNight', ART_TIME.night.sky)}
         {two('lxaGroundDay', ART_TIME.day.ground[0], ART_TIME.day.ground[1])}{two('lxaGroundDusk', ART_TIME.dusk.ground[0], ART_TIME.dusk.ground[1])}{two('lxaGroundNight', ART_TIME.night.ground[0], ART_TIME.night.ground[1])}
-        {two('lxaSnowGround', '#f6f9fd', '#bccbe0')}{two('lxaSand', '#f8e2ab', '#dda556')}{two('lxaSea', '#5cc3ee', '#0f73ad')}
+        {two('lxaSnowGround', '#5f7aa6', '#24365c')}{two('lxaSand', '#8a6532', '#38291c')}{two('lxaSea', '#136a96', '#0a3358')}
         {['day', 'dusk', 'night'].map(t => ['far', 'mid'].map(k => <radialGradient key={t + k} id={'lxaHill' + t + k} cx="0.36" cy="0" r="0.85"><stop offset="0" stopColor={ART_TIME[t][k][0]} /><stop offset="0.45" stopColor={ART_TIME[t][k][1]} /><stop offset="1" stopColor={ART_TIME[t][k][2]} /></radialGradient>))}
-        <radialGradient id="lxaHillSnow" cx="0.36" cy="0" r="0.85"><stop offset="0" stopColor="#ffffff" /><stop offset="0.45" stopColor="#e6eef8" /><stop offset="1" stopColor="#b9c9e0" /></radialGradient>
-        <radialGradient id="lxaPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff" stopOpacity="0.34" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
-        <radialGradient id="lxaDip" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#0f2a18" stopOpacity="0.3" /><stop offset="1" stopColor="#0f2a18" stopOpacity="0" /></radialGradient>
-        <linearGradient id="lxaEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.42" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+        <radialGradient id="lxaHillSnow" cx="0.36" cy="0" r="0.85"><stop offset="0" stopColor="#4a6594" /><stop offset="0.45" stopColor="#32496f" /><stop offset="1" stopColor="#1d2d4e" /></radialGradient>
+        <radialGradient id="lxaPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#dbeafe" stopOpacity="0.1" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+        <radialGradient id="lxaDip" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#020617" stopOpacity="0.4" /><stop offset="1" stopColor="#020617" stopOpacity="0" /></radialGradient>
+        <linearGradient id="lxaEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dbeafe" stopOpacity="0.14" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
         <radialGradient id="lxaSunBall" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stopColor="#fffbe0" /><stop offset="0.35" stopColor="#ffe066" /><stop offset="0.8" stopColor="#f9b61a" /><stop offset="1" stopColor="#e8930c" /></radialGradient>
-        <linearGradient id="lxaFolds" x1="0" y1="0" x2="14" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>{two('lxaMoonGround', '#94a3b8', '#475569')}
+        <linearGradient id="lxaFolds" x1="0" y1="0" x2="14" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>{two('lxaMoonGround', '#3f4f70', '#1a2440')}
         <linearGradient id="lxaShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.28" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
         <linearGradient id="lxaCylinder" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.25" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.32" /><stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.32" /></linearGradient>
         <radialGradient id="lxaSheen" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.6" /><stop offset="0.38" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.25" /></radialGradient>
-        <radialGradient id="lxaGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.4" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
+        <radialGradient id="lxaGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.7" /><stop offset="0.45" stopColor="#fbbf24" stopOpacity="0.26" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
         <radialGradient id="lxaMoonGlow"><stop offset="0" stopColor="#e0e7ff" stopOpacity="0.7" /><stop offset="1" stopColor="#e0e7ff" stopOpacity="0" /></radialGradient>
         <radialGradient id="lxaVignette" cx="0.5" cy="0.45" r="0.78"><stop offset="0.72" stopColor="#0f172a" stopOpacity="0" /><stop offset="1" stopColor="#0f172a" stopOpacity="0.16" /></radialGradient>
-        <linearGradient id="lxaBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef08a" stopOpacity="0.5" /><stop offset="1" stopColor="#fef08a" stopOpacity="0" /></linearGradient>
-        {two('lxaWood', '#b45309', '#78350f')}{two('lxaWoodLight', '#e7b77a', '#b98353')}{two('lxaClay', '#c2410c', '#9a3412', true)}
+        <linearGradient id="lxaBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde68a" stopOpacity="0.16" /><stop offset="1" stopColor="#fef08a" stopOpacity="0" /></linearGradient>
+        {two('lxaWood', '#9a4a12', '#5a2a10')}{two('lxaWoodLight', '#7d5430', '#432b1b')}{two('lxaClay', '#c2410c', '#9a3412', true)}
         <linearGradient id="lxaClayRound" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c2410c" /><stop offset="0.35" stopColor="#ea7a45" /><stop offset="1" stopColor="#9a3412" /></linearGradient>
         {two('lxaMetal', '#e2e8f0', '#64748b')}{two('lxaWater', '#7dd3fc', '#0284c7')}{two('lxaSoil', '#7c4a1e', '#3b1d08')}{two('lxaGold', '#fde68a', '#d97706')}
         <linearGradient id="lxaGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.55" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.08" /><stop offset="1" stopColor="#fff" stopOpacity="0.3" /></linearGradient>
@@ -124,7 +146,7 @@ function ArtSun({ x, y, r }) {
       <g className="lxaSpin" style={{ transformOrigin: x + 'px ' + y + 'px' }}>
         {Array.from({ length: 12 }, (_, k) => <path key={k} d={'M ' + (x - R * 0.17) + ' ' + (y - R - 5) + ' Q ' + x + ' ' + (y - R - 9) + ' ' + (x + R * 0.17) + ' ' + (y - R - 5) + ' Q ' + (x + R * 0.08) + ' ' + (y - R - 16) + ' ' + x + ' ' + (y - R - (k % 2 ? 17 : 25)) + ' Q ' + (x - R * 0.08) + ' ' + (y - R - 16) + ' ' + (x - R * 0.17) + ' ' + (y - R - 5) + ' Z'} fill="url(#lxaSunBall)" transform={'rotate(' + (k * 30) + ' ' + x + ' ' + y + ')'} />)}
       </g>
-      <circle cx={x} cy={y} r={R} fill="url(#lxaSunBall)" />
+      <circle cx={x} cy={y} r={R} fill="url(#lxaSunBall)" stroke="#fff3b0" strokeWidth="2.2" />
     </g>
   );
 }
@@ -164,17 +186,18 @@ function ArtHills({ y, w, h, color, amp, n, phase, haze }) {
   const d = lxaWave(y, amp == null ? 30 : amp, n || 3, w || 680, h || 440, phase);
   return (
     <g opacity={haze ? 0.8 : 1} filter={haze ? 'url(#lxaHaze)' : undefined} style={lxaNone}>
-      <path d={d} fill={color || '#93c767'} />
-      <path d={d} fill="url(#lxaShade)" />
+      <path d={d} fill={color ? lxaMix(color, ART_NIGHT, 0.62) : '#15493d'} />
+      <path d={d} fill="url(#lxaShade)" opacity="0.4" />
+      {lxaGlowLine(d, color ? lxaLine(color) : '#5fd6a4', 0.7)}
     </g>
   );
 }
 
 /** Rounded hills side by side along a ground line, each lit from the upper left, so they stand as solid mounds. */
-function lxaMounds({ w, y, tall, n, fill, seed }) {
+function lxaMounds({ w, y, tall, n, fill, line, seed }) {
   const rnd = lxaRand(seed), step = w / n;
   return Array.from({ length: n + 1 }, (_, i) => { const rx = step * (0.72 + rnd() * 0.3), ry = tall * (0.72 + rnd() * 0.4); return { x: step * (i + (rnd() - 0.5) * 0.3), rx, ry }; })
-    .sort((a, b) => b.ry - a.ry).map((m, i) => <ellipse key={i} cx={m.x} cy={y + m.ry * 0.12} rx={m.rx} ry={m.ry * 1.12} fill={fill} />);
+    .sort((a, b) => b.ry - a.ry).map((m, i) => <ellipse key={i} cx={m.x} cy={y + m.ry * 0.12} rx={m.rx} ry={m.ry * 1.12} fill={fill} stroke={line} strokeOpacity="0.6" strokeWidth="1.8" />);
 }
 
 function ArtGrass({ x, y, w, n, color, seed }) {
@@ -191,9 +214,9 @@ function ArtShadow({ x, y, w, h, opacity }) {
   // The light comes from the upper left: a dark core right under the thing, and a wider shade falling a little to the right.
   const W = (w || 80) / 2, H = h || 8, o = opacity == null ? 0.28 : opacity;
   return (
-    <g filter="url(#lxaSoft)" fill="#0f2318" style={lxaNone}>
-      <ellipse cx={x + W * 0.1} cy={y + H * 0.15} rx={W * 1.06} ry={H * 1.15} opacity={o * 0.75} />
-      <ellipse cx={x} cy={y} rx={W * 0.7} ry={H * 0.62} opacity={o * 0.9} />
+    <g filter="url(#lxaSoft)" fill="#020617" style={lxaNone}>
+      <ellipse cx={x + W * 0.1} cy={y + H * 0.15} rx={W * 1.06} ry={H * 1.15} opacity={Math.min(0.8, o * 1.5)} />
+      <ellipse cx={x} cy={y} rx={W * 0.7} ry={H * 0.62} opacity={Math.min(0.8, o * 1.5)} />
     </g>
   );
 }
@@ -301,25 +324,25 @@ function ArtWindow({ x, y, w, h, time, curtains }) {
         <rect x={x} y={y} width={W2} height={H2} fill="url(#lxaGlass)" />
       </g>
       <rect x={x - 6} y={y - 3} width={W2 + 16} height={H2 + 14} rx="6" fill="none" stroke="#0f172a" strokeOpacity="0.22" strokeWidth="11" filter="url(#lxaSoft)" />
-      <rect x={x - 6} y={y - 6} width={W2 + 12} height={H2 + 12} rx="6" fill="none" stroke="#dfe5ee" strokeWidth="11" /><rect x={x - 7.5} y={y - 7.5} width={W2 + 13} height={H2 + 13} rx="6" fill="none" stroke="#ffffff" strokeWidth="5" />
-      <path d={'M ' + (x + W2 / 2) + ' ' + y + ' V ' + (y + H2) + ' M ' + x + ' ' + (y + H2 / 2) + ' H ' + (x + W2)} stroke="#f8fafc" strokeWidth="6" />
-      <rect x={x - 14} y={y + H2 + 4} width={W2 + 28} height="10" rx="3" fill="#e2e8f0" />
-      {curtains !== false && [-1, 1].map(d => <path key={d} d={d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z'} fill={curtains || '#f472b6'} />)}
-      {curtains !== false && [-1, 1].map(d => <path key={'f' + d} d={d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z'} fill="url(#lxaFolds)" />)}
+      <rect x={x - 6} y={y - 6} width={W2 + 12} height={H2 + 12} rx="6" fill="none" stroke="#22365e" strokeWidth="11" /><rect x={x - 12} y={y - 12} width={W2 + 24} height={H2 + 24} rx="8" fill="none" stroke="#8fb4e8" strokeOpacity="0.8" strokeWidth="1.8" /><rect x={x} y={y} width={W2} height={H2} rx="2" fill="none" stroke="#8fb4e8" strokeOpacity="0.8" strokeWidth="1.8" />
+      <path d={'M ' + (x + W2 / 2) + ' ' + y + ' V ' + (y + H2) + ' M ' + x + ' ' + (y + H2 / 2) + ' H ' + (x + W2)} stroke="#8fb4e8" strokeOpacity="0.8" strokeWidth="7" /><path d={'M ' + (x + W2 / 2) + ' ' + y + ' V ' + (y + H2) + ' M ' + x + ' ' + (y + H2 / 2) + ' H ' + (x + W2)} stroke="#22365e" strokeWidth="4" />
+      <rect x={x - 14} y={y + H2 + 4} width={W2 + 28} height="10" rx="3" fill="#22365e" stroke="#8fb4e8" strokeOpacity="0.8" strokeWidth="1.8" />
+      {curtains !== false && [-1, 1].map(d => <path key={d} d={d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z'} fill={lxaMix(curtains || '#f472b6', ART_NIGHT, 0.5)} stroke={lxaLine(curtains || '#f472b6')} strokeOpacity="0.8" strokeWidth="1.8" />)}
+      {curtains !== false && [-1, 1].map(d => <path key={'f' + d} d={d < 0 ? 'M ' + (x - 22) + ' ' + (y - 16) + ' H ' + (x + 14) + ' Q ' + (x - 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + 6) + ' ' + (y + H2 + 18) + ' H ' + (x - 22) + ' Z' : 'M ' + (x + W2 + 22) + ' ' + (y - 16) + ' H ' + (x + W2 - 14) + ' Q ' + (x + W2 + 2) + ' ' + (y + H2 * 0.5) + ' ' + (x + W2 - 6) + ' ' + (y + H2 + 18) + ' H ' + (x + W2 + 22) + ' Z'} fill="url(#lxaFolds)" opacity="0.5" />)}
       {curtains !== false && <rect x={x - 30} y={y - 22} width={W2 + 60} height="8" rx="4" fill="url(#lxaWood)" />}
     </g>
   );
 }
 
 function ArtRug({ x, y, rx, ry, color }) {
-  const c = color || '#c4b5fd';
+  const c = color || '#a78bfa', X = rx || 220, Y = ry || 44, deep = lxaMix(c, ART_NIGHT, 0.6), ink = lxaLine(c);
   return (
     <g style={lxaNone}>
-      <ellipse cx={x} cy={y + 4} rx={rx || 220} ry={(ry || 44) + 2} fill="#0f172a" opacity="0.18" filter="url(#lxaSoft)" />
-      <ellipse cx={x} cy={y + 5} rx={rx || 220} ry={ry || 44} fill={c} /><ellipse cx={x} cy={y + 5} rx={rx || 220} ry={ry || 44} fill="#000" opacity="0.28" />
-      <ellipse cx={x} cy={y} rx={rx || 220} ry={ry || 44} fill={c} /><ellipse cx={x} cy={y} rx={rx || 220} ry={ry || 44} fill="url(#lxaShade)" opacity="0.6" />
-      <ellipse cx={x} cy={y} rx={(rx || 220) - 18} ry={(ry || 44) - 9} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="4" strokeDasharray="14 10" />
-      <ellipse cx={x} cy={y} rx={(rx || 220) * 0.5} ry={(ry || 44) * 0.45} fill="#fff" opacity="0.12" />
+      <ellipse cx={x} cy={y + 5} rx={X + 6} ry={Y + 5} fill="#020617" opacity="0.5" filter="url(#lxaSoft)" />
+      <ellipse cx={x} cy={y} rx={X} ry={Y} fill="none" stroke={ink} strokeOpacity="0.14" strokeWidth="9" />
+      <ellipse cx={x} cy={y} rx={X} ry={Y} fill={deep} stroke={ink} strokeOpacity="0.85" strokeWidth="2" />
+      <ellipse cx={x} cy={y} rx={X - 18} ry={Y - 9} fill="none" stroke={ink} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="14 10" />
+      <ellipse cx={x} cy={y} rx={X * 0.5} ry={Y * 0.45} fill={ink} opacity="0.08" />
     </g>
   );
 }
@@ -346,7 +369,8 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
 
   let back;
   if (indoor) {
-    const wall = wallColor ? [wallColor, wallColor] : P === 'kitchen' ? (T === 'night' ? ['#6b6aa8', '#55548f'] : ['#fff7d6', '#fde9b0']) : P === 'bedroom' ? (T === 'day' ? ['#c7d2fe', '#a5b4fc'] : ['#4c4f8f', '#363a75']) : pal.wall;
+    // A wall keeps a breath of its colour, deep enough that the child's things stand out from it.
+    const own = wallColor || (P === 'kitchen' ? '#2dd4bf' : P === 'bedroom' ? '#818cf8' : '#60a5fa'), hour = T === 'day' ? 0.8 : 0.88, wall = [lxaMix(own, ART_NIGHT, hour), lxaMix(own, ART_NIGHT, hour + 0.07)], ink = lxaMix(lxaLine(own), ART_NIGHT, 0.45);
     const winAt = win === false ? null : (win && typeof win === 'object' ? win : { x: (typeof win === 'number' ? win : W / 2) - 70, y: 26, w: 140, h: 104 });
     const vpX = W / 2, vpY = G - 260;
     back = (
@@ -356,41 +380,34 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
         <rect width={W} height={G} fill="url(#lxaShade)" opacity="0.4" />
         <ellipse cx={W * 0.36} cy={G * 0.3} rx={W * 0.5} ry={G * 0.7} fill="url(#lxaPool)" />
         {P === 'kitchen'
-          ? <g>
-              <rect y={G - 84} width={W} height="84" fill="#ccfbf1" />
-              {Array.from({ length: Math.ceil(W / 28) * 3 }, (_, i) => <rect key={i} x={(i % Math.ceil(W / 28)) * 28 + (Math.floor(i / Math.ceil(W / 28)) % 2 ? 14 : 0) - 14 + 1.5} y={G - 84 + Math.floor(i / Math.ceil(W / 28)) * 28 + 1.5} width="25" height="25" rx="3" fill={i % 5 === 2 ? '#5eead4' : '#f0fdfa'} />)}
-              <rect y={G - 88} width={W} height="6" fill="#0d9488" opacity="0.5" />
-            </g>
-          : Array.from({ length: Math.ceil(W / 88) * Math.ceil(G / 84) }, (_, i) => { const cols = Math.ceil(W / 88), r = Math.floor(i / cols), px = (i % cols) * 88 + (r % 2 ? 60 : 24), py = r * 84 + 30; return py > G - 20 ? null : P === 'bedroom'
-            ? <path key={i} transform={'translate(' + px + ' ' + py + ')'} d="M 0 -6 L 2 -2 L 6 0 L 2 2 L 0 6 L -2 2 L -6 0 L -2 -2 Z" fill="#fff" opacity="0.35" />
-            : <circle key={i} cx={px} cy={py} r="4" fill="#fff" opacity="0.4" />; })}
+          ? <g fill="none" stroke={ink} strokeOpacity="0.5" strokeWidth="1.4">{Array.from({ length: Math.ceil(W / 170) + 1 }, (_, i) => <g key={i}><rect x={i * 170 - 70} y={G - 92} width="158" height="76" rx="3" /><rect x={i * 170 - 58} y={G - 80} width="134" height="52" rx="2" strokeOpacity="0.3" /><circle cx={i * 170 + 66} cy={G - 86} r="3" /></g>)}<path d={'M 0 ' + (G - 98) + ' H ' + W + ' M 0 ' + (G - 106) + ' H ' + W} /></g>
+          : P === 'bedroom'
+          ? Array.from({ length: Math.ceil(W / 88) * Math.ceil(G / 84) }, (_, i) => { const cols = Math.ceil(W / 88), r = Math.floor(i / cols), px = (i % cols) * 88 + (r % 2 ? 60 : 24), py = r * 84 + 30; return py > G - 20 ? null : <path key={i} transform={'translate(' + px + ' ' + py + ')'} d="M 0 -6 L 2 -2 L 6 0 L 2 2 L 0 6 L -2 2 L -6 0 L -2 -2 Z" fill={ink} opacity="0.55" />; })
+          : <g fill="none" stroke={ink} strokeOpacity="0.4" strokeWidth="1.4">{Array.from({ length: Math.ceil(W / 170) + 1 }, (_, i) => <rect key={i} x={i * 170 - 76} y={G - 84} width="152" height="58" rx="3" />)}<path d={'M 0 ' + (G - 98) + ' H ' + W} /></g>}
         {winAt && T === 'day' && <path d={'M ' + winAt.x + ' ' + (winAt.y + winAt.h) + ' L ' + (winAt.x + winAt.w) + ' ' + (winAt.y + winAt.h) + ' L ' + (winAt.x + winAt.w + 90) + ' ' + (G + 90) + ' L ' + (winAt.x - 40) + ' ' + (G + 90) + ' Z'} fill="url(#lxaBeam)" className="lxaPulse" />}
-        {winAt && <ArtWindow x={winAt.x} y={winAt.y} w={winAt.w} h={winAt.h} time={T} curtains={P === 'kitchen' ? '#fca5a5' : P === 'bedroom' ? '#a78bfa' : '#f472b6'} />}
-        <path d={'M 0 ' + G + ' H ' + W + ' V ' + H + ' H 0 Z'} fill={P === 'kitchen' ? '#fff7ed' : 'url(#lxaWoodLight)'} />
-        {P === 'kitchen'
-          ? <g>{Array.from({ length: 4 }, (_, r) => { const y0 = G + (H - G) * [0, 0.16, 0.36, 0.62][r], y1 = G + (H - G) * [0.16, 0.36, 0.62, 1][r]; const f = (yy) => (yy - vpY) / (H - vpY); return Array.from({ length: 14 }, (_, c) => (c + r) % 2 ? null : <path key={r + '-' + c} d={'M ' + (vpX + ((c - 7) * W / 7 - 0) * f(y0) / 1) + ' ' + y0 + ' L ' + (vpX + ((c - 6) * W / 7) * f(y0)) + ' ' + y0 + ' L ' + (vpX + ((c - 6) * W / 7) * f(y1)) + ' ' + y1 + ' L ' + (vpX + ((c - 7) * W / 7) * f(y1)) + ' ' + y1 + ' Z'} fill="#f87171" opacity="0.55" />); })}</g>
-          : <g stroke="#78350f" strokeOpacity="0.3" strokeWidth="2">
-              {[0.12, 0.3, 0.55, 0.85].map(f => <path key={f} d={'M 0 ' + (G + (H - G) * f) + ' H ' + W} />)}
-              {Array.from({ length: 11 }, (_, i) => { const bx = (i - 5) * (W / 7) + vpX; const tx = vpX + (bx - vpX) * ((G - vpY) / (H - vpY)); return <path key={i} d={'M ' + tx + ' ' + G + ' L ' + bx + ' ' + H} />; })}
-            </g>}
-        <rect y={G} width={W} height={(H - G) * 0.5} fill="url(#lxaEdge)" opacity={T === 'night' ? 0.15 : 0.5} />{T === 'night' && <rect y={G} width={W} height={H - G} fill="#1b1f4a" opacity="0.32" />}<rect y={G - 4} width={W} height="14" fill="#1c1208" opacity="0.3" filter="url(#lxaSoft)" />
-        <rect y={G - 12} width={W} height="15" fill="#e3e8ef" /><rect y={G - 12} width={W} height="4" fill="#fff" />
+        {winAt && <ArtWindow x={winAt.x} y={winAt.y} w={winAt.w} h={winAt.h} time={T} curtains={P === 'kitchen' ? '#fb7185' : P === 'bedroom' ? '#a78bfa' : '#f472b6'} />}
+        <path d={'M 0 ' + G + ' H ' + W + ' V ' + H + ' H 0 Z'} fill="#0e1c38" />
+        <ellipse cx={W / 2} cy={G + (H - G) * 0.5} rx={W * 0.55} ry={(H - G) * 0.6} fill="url(#lxaPool)" />
+        <g stroke="#7ea6e0" strokeOpacity="0.2" strokeWidth="1.6">
+          {[0.12, 0.3, 0.55, 0.85].map((f, r) => Array.from({ length: 11 }, (_, i) => { const f0 = [0, 0.12, 0.3, 0.55][r], at = (n, g) => vpX + (n - 5) * (W / 7) * ((G + (H - G) * g - vpY) / (H - vpY)); return P === 'kitchen' || (i + r) % 2 ? <path key={r + '-' + i} d={'M ' + at(i, f) + ' ' + (G + (H - G) * f) + ' H ' + at(i + 1, f)} /> : null; }))}
+          {Array.from({ length: 13 }, (_, i) => { const bx = (i - 6) * (W / 7) + vpX, tx = vpX + (bx - vpX) * ((G - vpY) / (H - vpY)); return <path key={i} d={'M ' + tx + ' ' + G + ' L ' + bx + ' ' + H} />; })}
+        </g>
+        <rect y={G - 12} width={W} height="14" fill="#13244a" /><path d={'M 0 ' + (G - 12) + ' H ' + W + ' M 0 ' + (G + 2) + ' H ' + W} stroke="#7ea6e0" strokeOpacity="0.55" strokeWidth="1.8" />
         {winAt && T === 'day' && showLife && [0, 1, 2, 3].map(i => <circle key={i} className="lxaMote" style={{ animationDelay: (i * 1.6) + 's' }} cx={winAt.x + 20 + i * 34} cy={winAt.y + winAt.h + 30 + (i % 2) * 40} r="2" fill="#fff" />)}
-        {rug && <ArtRug x={W / 2} y={G + (H - G) * 0.55} rx={W * 0.36} ry={(H - G) * 0.3} color={typeof rug === 'string' ? rug : (P === 'bedroom' ? '#c4b5fd' : '#fda4af')} />}
+        {rug && <ArtRug x={W / 2} y={G + (H - G) * 0.55} rx={W * 0.36} ry={(H - G) * 0.3} color={typeof rug === 'string' ? rug : (P === 'bedroom' ? '#a78bfa' : '#f472b6')} />}
       </g>
     );
   } else if (flat) {
     // Seen from above: a wooden tabletop, or a lawn. No sky; things lie anywhere on it.
     back = P === 'table'
       ? <g style={lxaNone}>
-          <rect width={W} height={H} fill="#c98b52" />
-          {Array.from({ length: Math.ceil(H / 56) }, (_, i) => <g key={i}><rect y={i * 56} width={W} height="56" fill={i % 2 ? '#c4844a' : '#cf9459'} /><path d={'M 0 ' + (i * 56 + 20) + ' Q ' + (W * 0.3) + ' ' + (i * 56 + 12 + (i % 3) * 6) + ' ' + (W * 0.6) + ' ' + (i * 56 + 24) + ' T ' + W + ' ' + (i * 56 + 18)} stroke="#9a5b2a" strokeOpacity="0.28" strokeWidth="2" fill="none" /><rect y={i * 56 + 54} width={W} height="2" fill="#7c4a1e" opacity="0.35" /></g>)}
-          {[[0.18, 0.3], [0.72, 0.68]].map(([fx, fy]) => <ellipse key={fx} cx={W * fx} cy={H * fy} rx="26" ry="9" fill="none" stroke="#8a4f22" strokeOpacity="0.3" strokeWidth="2" />)}
-          <ellipse cx={W * 0.3} cy={H * 0.2} rx={W * 0.7} ry={H * 0.7} fill="url(#lxaPool)" opacity="0.7" /><rect width={W} height={H} fill="url(#lxaShade)" opacity="0.3" />
+          <rect width={W} height={H} fill="#241a22" />
+          {Array.from({ length: Math.ceil(H / 56) }, (_, i) => <g key={i}><rect y={i * 56} width={W} height="56" fill={i % 2 ? '#2c1f22' : '#332425'} /><path d={'M 0 ' + (i * 56 + 20) + ' Q ' + (W * 0.3) + ' ' + (i * 56 + 12 + (i % 3) * 6) + ' ' + (W * 0.6) + ' ' + (i * 56 + 24) + ' T ' + W + ' ' + (i * 56 + 18)} stroke="#d99a5b" strokeOpacity="0.16" strokeWidth="1.6" fill="none" /><path d={'M 0 ' + (i * 56 + 56) + ' H ' + W} stroke="#d99a5b" strokeOpacity="0.4" strokeWidth="1.6" /></g>)}
+          <ellipse cx={W * 0.5} cy={H * 0.45} rx={W * 0.6} ry={H * 0.6} fill="url(#lxaPool)" />
         </g>
       : <g style={lxaNone}>
-          <rect width={W} height={H} fill="url(#lxaGroundDay)" />
-          {Array.from({ length: 90 }, (_, i) => { const x = rnd() * W, y = rnd() * H; return <path key={i} d={'M ' + x + ' ' + y + ' l 3 -9 l 3 9 l 3 -7 l 2 7'} fill={i % 3 ? '#3f8a35' : '#a5d873'} opacity="0.6" />; })}
+          <rect width={W} height={H} fill="#113a2b" /><ellipse cx={W / 2} cy={H / 2} rx={W * 0.7} ry={H * 0.75} fill="url(#lxaPool)" />
+          {Array.from({ length: 90 }, (_, i) => { const x = rnd() * W, y = rnd() * H; return <path key={i} d={'M ' + x + ' ' + y + ' l 3 -9 l 3 9 l 3 -7 l 2 7'} fill="none" stroke={i % 3 ? '#3f9a5c' : '#7be38f'} strokeWidth="1.4" opacity="0.45" />; })}
           {Array.from({ length: 12 }, (_, i) => <ellipse key={'p' + i} cx={rnd() * W} cy={rnd() * H} rx={30 + rnd() * 40} ry={14 + rnd() * 16} fill={i % 2 ? 'url(#lxaPool)' : 'url(#lxaDip)'} opacity="0.6" />)}
           {decorOn && [[0.04, 0.08], [0.95, 0.1], [0.06, 0.92], [0.93, 0.9], [0.5, 0.05]].map(([fx, fy], i) => <g key={'d' + i} transform={'translate(' + (W * fx) + ' ' + (H * fy) + ')'}>{Array.from({ length: 6 }, (_, k) => <ellipse key={k} cx="0" cy="-6" rx="3.5" ry="6" fill="#fff" transform={'rotate(' + (k * 60) + ')'} />)}<circle r="3.5" fill="#fde047" /></g>)}
           <ellipse cx={W * 0.35} cy={H * 0.25} rx={W * 0.7} ry={H * 0.7} fill="url(#lxaPool)" opacity="0.7" />
@@ -399,11 +416,12 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
     // Under the sea: light from the surface, rays, a sand floor at ground, weed that sways, bubbles that rise.
     back = (
       <g style={lxaNone}>
-        <defs><linearGradient id="lxaDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#0ea5e9" /><stop offset="1" stopColor="#075985" /></linearGradient></defs>
+        <defs><linearGradient id="lxaDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#136a96" /><stop offset="0.5" stopColor="#0c3f69" /><stop offset="1" stopColor="#0a2244" /></linearGradient></defs>
         <rect width={W} height={H} fill="url(#lxaDeep)" />
         <path d={'M 0 10 Q ' + (W * 0.25) + ' 0 ' + (W * 0.5) + ' 10 T ' + W + ' 10 V 0 H 0 Z'} fill="#e0f2fe" opacity="0.6" />
-        <g className="lxaPulse">{[0.12, 0.3, 0.52, 0.74, 0.9].map((f, i) => <path key={f} d={'M ' + (W * f) + ' 0 L ' + (W * f + 40 + i * 6) + ' 0 L ' + (W * f + 120) + ' ' + G + ' L ' + (W * f + 60) + ' ' + G + ' Z'} fill="#fff" opacity={0.08 + (i % 2) * 0.04} />)}</g>
+        <g className="lxaPulse">{[0.12, 0.3, 0.52, 0.74, 0.9].map((f, i) => <path key={f} d={'M ' + (W * f) + ' 0 L ' + (W * f + 40 + i * 6) + ' 0 L ' + (W * f + 120) + ' ' + G + ' L ' + (W * f + 60) + ' ' + G + ' Z'} fill="#7dd3fc" opacity={0.05 + (i % 2) * 0.03} />)}</g>
         <path d={'M 0 ' + G + ' Q ' + (W * 0.3) + ' ' + (G - 14) + ' ' + (W * 0.6) + ' ' + G + ' T ' + W + ' ' + (G - 4) + ' V ' + H + ' H 0 Z'} fill="url(#lxaSand)" />
+        {lxaGlowLine('M 0 ' + G + ' Q ' + (W * 0.3) + ' ' + (G - 14) + ' ' + (W * 0.6) + ' ' + G + ' T ' + W + ' ' + (G - 4), '#f0c67a', 0.8)}
         {[0.08, 0.2, 0.62, 0.93].map((f, i) => <ArtRock key={f} x={W * f} y={G + 16 + (i % 2) * 10} s={0.5 + (i % 2) * 0.2} color="#a8a29e" />)}
         {decorOn && [0.04, 0.15, 0.27, 0.71, 0.84, 0.96].map((f, i) => <g key={'w' + f} className="lxaSway" style={{ '--lxa-deg': '6deg', animationDuration: (2.6 + i * 0.4) + 's' }}><path d={'M ' + (W * f) + ' ' + (G + 12) + ' q -14 -30 0 -60 q 14 -30 0 -' + (40 + (i % 3) * 18)} stroke={i % 2 ? '#2f7d3a' : '#4a9a3c'} strokeWidth="9" fill="none" strokeLinecap="round" /><path d={'M ' + (W * f) + ' ' + (G + 12) + ' q -14 -30 0 -60 q 14 -30 0 -' + (40 + (i % 3) * 18)} transform="translate(-1.8 0)" stroke="#c8f08e" strokeOpacity="0.6" strokeWidth="2.6" fill="none" strokeLinecap="round" /></g>)}
         {showLife && Array.from({ length: 10 }, (_, i) => <circle key={'b' + i} className="lxaBubble" style={{ animationDelay: (-rnd() * 6).toFixed(2) + 's', animationDuration: (5 + rnd() * 4).toFixed(1) + 's' }} cx={rnd() * W} cy={G} r={3 + rnd() * 5} fill="none" stroke="#e0f2fe" strokeWidth="2" opacity="0.8" />)}
@@ -414,10 +432,10 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
       <g style={lxaNone}>
         <rect width={W} height={H} fill="url(#lxaSkyNight)" />
         <ArtStars w={W} h={G} n={46} seed={seed || 11} dots={!decorOn} />
-        <circle cx={W * 0.18} cy={H * 0.22} r="34" fill="#f97316" /><circle cx={W * 0.18} cy={H * 0.22} r="34" fill="url(#lxaSheen)" />
+        <circle cx={W * 0.18} cy={H * 0.22} r="34" fill="#c2541a" stroke="#fdba74" strokeWidth="2" /><circle cx={W * 0.18} cy={H * 0.22} r="34" fill="url(#lxaSheen)" />
         <ellipse cx={W * 0.18} cy={H * 0.22} rx="56" ry="12" fill="none" stroke="#fde68a" strokeWidth="4" transform={'rotate(-18 ' + (W * 0.18) + ' ' + (H * 0.22) + ')'} />
         <ArtHills y={G} w={W} h={H} color="url(#lxaMoonGround)" amp={10} n={4} />
-        {[[0.2, 14], [0.55, 10], [0.8, 18]].map(([f, r]) => <ellipse key={f} cx={W * f} cy={G + (H - G) * 0.5} rx={r * 2} ry={r * 0.6} fill="#334155" opacity="0.6" />)}
+        {[[0.2, 14], [0.55, 10], [0.8, 18]].map(([f, r]) => <ellipse key={f} cx={W * f} cy={G + (H - G) * 0.5} rx={r * 2} ry={r * 0.6} fill="#121b33" stroke="#cbd5e1" strokeOpacity="0.4" strokeWidth="1.5" opacity="0.8" />)}
       </g>
     );
   } else {
@@ -431,17 +449,17 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
           : showSun && <ArtSun x={sunAt.x} y={sunAt.y} r={T === 'dusk' ? 40 : 34} />}
         {rain && <rect width={W} height={H} fill="#334155" opacity="0.5" />}
         {!rain && Array.from({ length: cloudN }, (_, i) => <ArtCloud key={i} x={70 + ((i * 0.37 + rnd() * 0.2) % 1) * (W - 260)} y={46 + (i % 2) * 34} s={0.8 + (i % 2) * 0.25} opacity={T === 'night' ? 0.25 : 0.95} tint={T === 'dusk' ? '#f9a8d4' : rain ? '#64748b' : undefined} />)}
-        {rain && Array.from({ length: 3 }, (_, i) => <g key={'rc' + i} transform={'translate(' + (W * (0.12 + i * 0.36)) + ' ' + (30 + (i % 2) * 18) + ') scale(1.4)'} opacity="0.95"><circle cx="-26" cy="6" r="20" fill="#64748b" /><circle cx="0" cy="-6" r="28" fill="#64748b" /><circle cx="28" cy="4" r="22" fill="#64748b" /><rect x="-46" y="4" width="96" height="22" rx="11" fill="#475569" /></g>)}
-        {showLife && T === 'day' && P !== 'snow' && !rain && <g className="lxaBird" style={{ animationDuration: '30s' }}>{[0, 1].map(i => <path key={i} className="lxaFlapV" d={'M ' + (i * 26) + ' ' + (110 + i * 12) + ' q 6 -7 12 0 q 6 -7 12 0'} stroke="#334155" strokeWidth="2.5" fill="none" strokeLinecap="round" />)}</g>}
+        {rain && Array.from({ length: 3 }, (_, i) => <g key={'rc' + i} style={{ filter: 'brightness(0.62) saturate(1.4)' }}><ArtPiece id="cloud" x={W * (0.12 + i * 0.36)} y={64 + (i % 2) * 18} w={150} /></g>)}
+        {showLife && T === 'day' && P !== 'snow' && !rain && <g className="lxaBird" style={{ animationDuration: '30s' }}>{[0, 1].map(i => <path key={i} className="lxaFlapV" d={'M ' + (i * 26) + ' ' + (110 + i * 12) + ' q 6 -7 12 0 q 6 -7 12 0'} stroke="#cbd5e1" strokeWidth="2" fill="none" strokeLinecap="round" />)}</g>}
         {P === 'beach'
           ? <g>
-              <rect y={G - 46} width={W} height="50" fill="url(#lxaSea)" />
-              <g className="lxaWave">{Array.from({ length: Math.ceil(W / 60) + 2 }, (_, i) => <path key={i} d={'M ' + (i * 60) + ' ' + (G - 24) + ' q 15 -8 30 0 t 30 0'} stroke="#e0f2fe" strokeWidth="3" fill="none" opacity="0.7" />)}</g>
-              <path d={'M 0 ' + (G + 4) + ' Q ' + (W * 0.3) + ' ' + (G - 10) + ' ' + (W * 0.6) + ' ' + (G + 2) + ' T ' + W + ' ' + (G - 2) + ' V ' + (G + 8) + ' H 0 Z'} fill="#f0f9ff" opacity="0.85" />
+              <rect y={G - 46} width={W} height="50" fill="url(#lxaSea)" />{lxaGlowLine('M 0 ' + (G - 46) + ' H ' + W, '#38bdf8', 0.7)}
+              <g className="lxaWave">{Array.from({ length: Math.ceil(W / 60) + 2 }, (_, i) => <path key={i} d={'M ' + (i * 60) + ' ' + (G - 24) + ' q 15 -8 30 0 t 30 0'} stroke="#67e8f9" strokeWidth="2.2" fill="none" opacity="0.75" />)}</g>
+              <path d={'M 0 ' + (G + 4) + ' Q ' + (W * 0.3) + ' ' + (G - 10) + ' ' + (W * 0.6) + ' ' + (G + 2) + ' T ' + W + ' ' + (G - 2) + ' V ' + (G + 8) + ' H 0 Z'} fill="#a5e8f7" opacity="0.55" />
             </g>
           : <g>
-              <g filter="url(#lxaHaze)" opacity="0.9">{lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.62, 92), n: 3, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'far)', seed: 3 })}</g>
-              {lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.36, 52), n: 4, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'mid)', seed: 8 })}
+              <g filter="url(#lxaHaze)" opacity="0.9">{lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.62, 92), n: 3, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'far)', line: P === 'snow' ? '#c7dcff' : pal.farLine, seed: 3 })}</g>
+              {lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.36, 52), n: 4, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'mid)', line: P === 'snow' ? '#c7dcff' : pal.midLine, seed: 8 })}
             </g>}
         <g style={lit}>
         {P === 'forest' && [0.06, 0.2, 0.33, 0.68, 0.8, 0.94].map((f, i) => <ArtTree key={f} x={W * f} y={G - 14 + (i % 2) * 8} s={0.55 + (i % 3) * 0.08} kind={i % 2 ? 'round' : 'pine'} />)}
@@ -454,6 +472,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
         </g>
         <path d={'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + H + ' H 0 Z'} fill={groundFill} />
         <path d={'M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G + ' V ' + (G + 34) + ' H 0 Z'} fill="url(#lxaEdge)" />
+        {lxaGlowLine('M 0 ' + G + ' Q ' + (W * 0.25) + ' ' + (G - 8) + ' ' + (W * 0.5) + ' ' + G + ' T ' + W + ' ' + G, P === 'snow' ? '#dbe8ff' : P === 'beach' ? '#f0c67a' : pal.line)}
         <ellipse cx={W * 0.32} cy={G + (H - G) * 0.36} rx={W * 0.52} ry={(H - G) * 0.42} fill="url(#lxaPool)" opacity={T === 'day' ? 0.9 : 0.35} />
         {[[0.1, 0.8, 0.3], [0.66, 0.95, 0.44]].map(([fx, fy, fr]) => <ellipse key={fx} cx={W * fx} cy={G + (H - G) * fy} rx={W * fr} ry={(H - G) * 0.2} fill="url(#lxaDip)" opacity={P === 'snow' || P === 'beach' ? 0.25 : 0.5} />)}
         <g style={lit}>
@@ -470,7 +489,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
     <g>
       <ArtDefs />
       <defs><clipPath id={clip}><rect width={W} height={H} rx="14" /></clipPath></defs>
-      <rect width={W} height={H} fill="#0f172a" style={lxaNone} />
+      <rect width={W} height={H} fill={ART_NIGHT} style={lxaNone} />
       <g clipPath={'url(#' + clip + ')'}>
         {back}
         {children}
@@ -560,7 +579,7 @@ function ArtSway({ deg, s, delay, children }) {
 }
 
 const Art = {
-  Scene: ArtScene, Defs: ArtDefs, Sky: ArtSky, Sun: ArtSun, Moon: ArtMoon, Stars: ArtStars, Cloud: ArtCloud, Hills: ArtHills,
+  Scene: ArtScene, Lit: ArtLit, line: lxaLine, Defs: ArtDefs, Sky: ArtSky, Sun: ArtSun, Moon: ArtMoon, Stars: ArtStars, Cloud: ArtCloud, Hills: ArtHills,
   Grass: ArtGrass, Shadow: ArtShadow, Glow: ArtGlow, Tree: ArtTree, Bush: ArtBush, Flower: ArtFlower, Fence: ArtFence,
   Rock: ArtRock, Butterfly: ArtButterfly, Prop: ArtProp, Window: ArtWindow, Rug: ArtRug,
   Burst: ArtBurst, Bounce: ArtBounce, Float: ArtFloat, Sway: ArtSway,
@@ -573,5 +592,6 @@ const Art = {
 export const ART_REFERENCE = `- Art: the painted world every canvas can stand in, so all canvases share one sky, one light and one set of places. Use it inside an <svg>; nothing in it takes a tap.
 - Art.Scene({ w, h, place, time, ground, sun, moon, clouds, life, window, rug, front, children }): a whole place in layers, filling the svg (draw it as the svg's first child and put your own things inside it as children; it draws the dark stage rect and rounds the corners for you). place: 'meadow' | 'garden' (picket fence) | 'farm' (barn, wooden fence) | 'forest' (trees on the hills) | 'park' (two trees at the sides) | 'beach' (sea and sand) | 'snow' (falling snow) | 'space' (stars, a planet, moon ground) | 'room' | 'bedroom' | 'kitchen' (indoors: wall, window with the sky outside, light from it, wooden or tiled floor) | 'underwater' (sea with light rays, sand floor at ground, swaying weed, rising bubbles) | 'table' | 'lawn' (seen from above: a wooden tabletop or a grass lawn filling the svg, no sky, for things laid out on it: beads, puzzles, bugs). time: 'day' | 'dusk' | 'night' (stars, moon, fireflies; a bedroom is night unless you say day). ground: the y where the ground or floor starts (default 72% down outdoors, 60% indoors): stand your things on it. sun: false or { x, y }; clouds: how many (default 2); life: false stops the butterfly, birds, fireflies and snow; decor: false leaves out the place's loose flowers and the butterfly (use it when the child must count, find or match colours); weather: 'rain' (grey sky, no sun, falling rain) or 'snow'; wall: a colour for an indoor wall; window: false, an x for its middle, or { x, y, w, h }; rug: true or a colour (indoors); front: true adds grass tufts over the bottom edge.
 - Pieces for drawing a place yourself: Art.Sky({ w, h, time }), Art.Sun({ x, y, r }) (glow and turning rays), Art.Moon({ x, y, r }), Art.Stars({ w, h, n }), Art.Cloud({ x, y, s, drift }), Art.Hills({ y, w, h, color, amp, n, haze }), Art.Grass({ x, y, w, color }), Art.Tree({ x, y, s, kind: 'round'|'pine'|'apple' }) (stands on x, y), Art.Bush({ x, y, s, color, berries }), Art.Flower({ x, y, s, color, kind: 'daisy'|'tulip' }), Art.Fence({ x, y, w, h, color }), Art.Rock({ x, y, s }), Art.Prop({ kind: 'plate'|'cloth'|'nest'|'hippo'|'bear'|'bunny', x, y, w }) (a modelled thing standing on x, y, w wide: a big plate, a picnic cloth, an empty nest, or an animal sitting with its mouth open, to be fed), Art.Window({ x, y, w, h, time, curtains }), Art.Rug({ x, y, rx, ry, color }), Art.Shadow({ x, y, w }) (a soft shadow on the ground under a thing), Art.Glow({ x, y, r, color }) (soft light: a lamp, a torch, a firefly), Art.Butterfly({ x, y, color }). Without an Art.Scene, draw <Art.Defs /> once first.
+- Lumina's look for things you draw: real colours that glow on a night background. Art.Lit({ color, line, width, glow, children }) wraps one plain shape (<path>, <rect>, <circle>, <ellipse>, <polygon>, with no fill or stroke) and gives it its colour, a bright line of the same hue and a soft light round it: <Art.Lit color="#fb923c"><circle cx={90} cy={120} r={30} /></Art.Lit>. Never outline a thing in black or a dark colour: it is lost on the night. Art.line(color) is that bright line's colour, for a stroke you draw yourself. A card or panel is fill="#60a5fa" fillOpacity 0.1 with stroke="#60a5fa" strokeOpacity 0.8.
 - Materials, for things you draw: fill={Art.fill.shade} over a flat shape gives it light on top and dark below (draw the shape twice: its colour, then the shade); Art.fill.sheen for a round thing (a ball, a bubble, a fruit), Art.fill.cylinder for a pipe, trunk or can, and Art.fill.wood, woodLight, clay, metal, glass, water, soil, gold, glow and beam as materials; filter={Art.filter.soft} blurs a shadow. Give every solid thing a soft Art.Shadow where it meets the ground.
 - Juice, the world's reply to what the child did, the same for a right and a wrong try (never a sign of being right): Art.Burst({ x, y, kind: 'pop'|'sparkle'|'dust'|'splash'|'hearts'|'notes'|'leaves', play, color, size }) plays once each time play changes (pass a count or Date.now() from the tap; null shows nothing): a bubble pops, a block lands in dust, water splashes, a fed friend shows hearts. Art.Bounce({ play, kind: 'squash'|'hop'|'wobble'|'pop-in'|'shake', children }) moves what it wraps once when play changes (a thing that lands squashes, a toy that is tapped hops); its children keep their state. Art.Float({ amp, s, children }) bobs gently forever (a balloon, a boat); Art.Sway({ deg, s, children }) sways from the bottom (a plant, a flag).`;

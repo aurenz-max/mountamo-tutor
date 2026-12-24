@@ -64,8 +64,8 @@ function Display({ params, lumina }) {
   }, [hungry, committedThirsty, cold, inKennel, kibble, Math.round(water * 20)]);
 
   // The world's colours by weather.
-  const SKY = { mild: ['#38bdf8', '#e0f2fe'], hot: ['#fb923c', '#fef3c7'], snow: ['#94a3b8', '#e2e8f0'] }[weather];
-  const GROUND = { mild: '#22c55e', hot: '#a3e635', snow: '#f1f5f9' }[weather];
+  const SKY = { mild: ['#081228', '#123a6e'], hot: ['#5a1f14', '#a8521c'], snow: ['#1b2436', '#3b4a63'] }[weather];
+  const GROUND = { mild: '#1f7a45', hot: '#5f6a1e', snow: '#cbd8ec' }[weather];
 
   const puppy = () => {
     const home = inKennel ? { x: 586, y: 418 } : { x: 436, y: 420 };
@@ -80,8 +80,8 @@ function Display({ params, lumina }) {
         <Buddy id="puppy-body" kind="dog" x={p.x} y={p.y} size={held ? s * 1.06 : s} mood={mood} act={act} actKey={ateAt + '-' + drankAt} />
         <g transform={`translate(${p.x} ${p.y}) scale(${s})`}>
           {committedThirsty && !cold && <g>
-            <path className="pnPant" d="M -8 -92 q 8 30 16 0 Z" fill="#fb7185" stroke="#9f1239" strokeWidth="2.5" />
-            <path d="M 40 -150 q 6 10 0 14 q -6 -4 0 -14 Z M -46 -140 q 5 8 0 12 q -5 -4 0 -12 Z" fill="#7dd3fc" stroke="#0369a1" strokeWidth="1.5" />
+            <path className="pnPant" d="M -8 -92 q 8 30 16 0 Z" fill="#fb7185" stroke="#ff6e83" strokeWidth="2.5" />
+            <path d="M 40 -150 q 6 10 0 14 q -6 -4 0 -14 Z M -46 -140 q 5 8 0 12 q -5 -4 0 -12 Z" fill="#7dd3fc" stroke="#6ed0ff" strokeWidth="1.5" />
           </g>}
           {hungry && <g className="pnRumble" stroke="#fef3c7" strokeWidth="4" strokeLinecap="round" fill="none">
             <path d="M -60 -52 q -8 -6 0 -12 q 8 -6 0 -12" /><path d="M 60 -52 q 8 -6 0 -12 q -8 -6 0 -12" />
@@ -102,7 +102,7 @@ function Display({ params, lumina }) {
       <ellipse cx="0" cy="34" rx="36" ry="7" fill="#000" opacity="0.22" />
       <path d="M -32 30 L -36 -36 Q -30 -54 -20 -46 Q 0 -60 20 -46 Q 30 -54 36 -36 L 32 30 Q 0 40 -32 30 Z" fill="url(#pnSack)" stroke="#78350f" strokeWidth="3" />
       <path d="M -22 -44 q 22 10 44 0" stroke="#78350f" strokeWidth="3" fill="none" />
-      <circle cx="0" cy="-4" r="17" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
+      <circle cx="0" cy="-4" r="17" fill="#fef3c7" stroke="#ffe26e" strokeWidth="2.5" />
       <path d="M -9 -4 h 18 M -9 -4 a 4 4 0 1 1 0 -0.1 M -9 -4 a 4 4 0 1 0 0 0.1 M 9 -4 a 4 4 0 1 1 0 -0.1 M 9 -4 a 4 4 0 1 0 0 0.1" stroke="#b45309" strokeWidth="5" strokeLinecap="round" />
     </g>;
   };
@@ -130,7 +130,7 @@ function Display({ params, lumina }) {
       <path d="M 82 252 H 112 Q 124 252 124 266 V 280" fill="none" stroke="#cbd5e1" strokeWidth="8" strokeLinecap="round" />
       <g style={{ transform: `rotate(${pouring ? 90 : 0}deg)`, transformOrigin: '100px 240px', transition: 'transform .25s' }}>
         <rect x="96" y="226" width="8" height="18" fill="#475569" />
-        <ellipse cx="100" cy="226" rx="22" ry="7" fill="#ef4444" stroke="#7f1d1d" strokeWidth="2" />
+        <ellipse cx="100" cy="226" rx="22" ry="7" fill="#ef4444" stroke="#ff6e6e" strokeWidth="2" />
       </g>
       {pouring && <g>{Array.from({ length: 7 }, (_, k) => <circle key={k} className="pnDrop" cx={124 + ((k % 3) - 1) * 3} cy="288" r="4" fill="#7dd3fc" style={{ animationDelay: `${(k * 0.08).toFixed(2)}s` }} />)}</g>}
     </g>
@@ -145,7 +145,7 @@ function Display({ params, lumina }) {
           <linearGradient id="pnShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.25" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
           <linearGradient id="pnMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#64748b" /></linearGradient>
           <linearGradient id="pnSack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#d97706" /><stop offset="0.4" stopColor="#fbbf24" /><stop offset="1" stopColor="#b45309" /></linearGradient>
-          <linearGradient id="pnWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#b45309" /><stop offset="1" stopColor="#78350f" /></linearGradient>
+          <linearGradient id="pnWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3e2512" /><stop offset="1" stopColor="#2c180d" /></linearGradient>
           <filter id="pnSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter>
         </defs>
         <style>{`.pnShiver{animation:pnShiver .12s linear infinite alternate}@keyframes pnShiver{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
@@ -161,7 +161,7 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} rx="14" fill="url(#pnSky)" />
         <g style={{ pointerEvents: 'none' }}>
           {weather !== 'snow' && <g>
-            <circle cx="590" cy="70" r={weather === 'hot' ? 110 : 80} fill={weather === 'hot' ? '#fde047' : '#fefce8'} opacity={weather === 'hot' ? 0.55 : 0.5} filter="url(#pnSoft)" />
+            <circle cx="590" cy="70" r={weather === 'hot' ? 110 : 80} fill={weather === 'hot' ? '#fde047' : '#fde047'} opacity={weather === 'hot' ? 0.55 : 0.22} filter="url(#pnSoft)" />
             <g className="pnRays">{Array.from({ length: 12 }, (_, k) => <path key={k} d="M 590 18 L 583 0 L 597 0 Z" fill={weather === 'hot' ? '#f97316' : '#facc15'} transform={`rotate(${k * 30} 590 70)`} />)}</g>
             <circle cx="590" cy="70" r={weather === 'hot' ? 44 : 34} fill={weather === 'hot' ? '#fb923c' : '#fde047'} stroke="#f59e0b" strokeWidth="3" />
           </g>}
@@ -172,7 +172,7 @@ function Display({ params, lumina }) {
           <rect x="164" y="270" width="520" height="9" fill="#d6d3d1" /><rect x="164" y="314" width="520" height="9" fill="#d6d3d1" />
           {weather === 'snow' && Array.from({ length: 16 }, (_, k) => <ellipse key={k} cx={179 + k * 32} cy="243" rx="12" ry="5" fill="#fff" />)}
           {/* the house wall with the tap */}
-          <rect x="0" y="120" width="168" height="250" fill="#fca5a5" />
+          <rect x="0" y="120" width="168" height="250" fill="#7a2f3c" />
           {Array.from({ length: 10 }, (_, k) => <path key={k} d={`M 0 ${134 + k * 24} H 168`} stroke="#f87171" strokeWidth="2" />)}
           <rect x="18" y="140" width="92" height="70" rx="6" fill="#bae6fd" stroke="#f8fafc" strokeWidth="6" />
           <path d="M 64 140 V 210 M 18 175 H 110" stroke="#f8fafc" strokeWidth="5" />
@@ -186,7 +186,7 @@ function Display({ params, lumina }) {
           <ellipse cx="586" cy="428" rx="92" ry="10" fill="#000" opacity="0.2" />
           <rect x="510" y="282" width="152" height="146" fill="url(#pnWood)" />
           {Array.from({ length: 6 }, (_, k) => <path key={k} d={`M ${510 + k * 25} 282 V 428`} stroke="#451a03" strokeOpacity="0.35" strokeWidth="2" />)}
-          <path d="M 496 290 L 586 220 L 676 290 Z" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="3" />
+          <path d="M 496 290 L 586 220 L 676 290 Z" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="3" />
           {weather === 'snow' && <path d="M 500 286 L 586 220 L 672 286 L 660 288 L 586 232 L 512 288 Z" fill="#fff" />}
           <path d="M 548 428 V 352 Q 586 312 624 352 V 428 Z" fill="#1c1917" />
           <g transform="translate(586 304)"><rect x="-26" y="-10" width="52" height="20" rx="5" fill="#fef3c7" /><path d="M -12 0 h 24 M -12 0 a 4 4 0 1 1 0 -0.1 M -12 0 a 4 4 0 1 0 0 0.1 M 12 0 a 4 4 0 1 1 0 -0.1 M 12 0 a 4 4 0 1 0 0 0.1" stroke="#b45309" strokeWidth="5" strokeLinecap="round" /></g>

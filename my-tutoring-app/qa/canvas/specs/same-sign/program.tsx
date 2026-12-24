@@ -31,19 +31,19 @@ function Display({ params, lumina }) {
     if (['up', 'down', 'side'].includes(s)) return <path d={arrow} fill={paint} transform={`rotate(${{ up: 0, down: 180, side: 90 }[s]})`} />;
     return <path d="M 0 -31 L 9 -11 L 30 -9 L 14 6 L 19 27 L 0 16 L -19 27 L -14 6 L -30 -9 L -9 -11 Z" fill={paint} />;
   };
-  const board = (s, k) => <g transform={`scale(${k})`}><rect x="-43" y="-40" width="90" height="84" rx="10" fill="#000" opacity="0.25" /><rect x="-45" y="-43" width="90" height="84" rx="10" fill="#fffdf5" stroke="#78350f" strokeWidth="4" /><g transform="translate(0 -1)">{shape(s)}</g></g>;
+  const board = (s, k) => <g transform={`scale(${k})`}><rect x="-43" y="-40" width="90" height="84" rx="10" fill="#000" opacity="0.25" /><rect x="-45" y="-43" width="90" height="84" rx="10" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="4" /><g transform="translate(0 -1)">{shape(s)}</g></g>;
 
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ssWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e0b07a" /><stop offset="1" stopColor="#b5763a" /></linearGradient>
+          <linearGradient id="ssWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#724521" /><stop offset="1" stopColor="#4d3019" /></linearGradient>
         </defs>
         <Art.Scene w={W} h={H} place="forest" ground={204} life={false} clouds={3} sun={false}>
         <g style={{ pointerEvents: 'none' }}>
-          {[0, 1, 2].map(i => <path key={i} d={`M ${X(i) - 26} 290 H ${X(i) + 26} L ${340 + (i - 1) * 56 + 34} 400 H ${340 + (i - 1) * 56 - 34} Z`} fill="#e7d3a8" opacity="0.75" />)}
-          <ellipse cx="340" cy="402" rx="180" ry="36" fill="#e7d3a8" />
-          {[[40, 340], [84, 416], [600, 352], [648, 420], [560, 424]].map(([x, y]) => <path key={x} d={`M ${x - 8} ${y} l 3 -13 l 5 10 l 4 -14 l 3 17 Z`} fill="#3f7a2a" />)}
+          {[0, 1, 2].map(i => <path key={i} d={`M ${X(i) - 26} 290 H ${X(i) + 26} L ${340 + (i - 1) * 56 + 34} 400 H ${340 + (i - 1) * 56 - 34} Z`} fill="#5a4a34" opacity="0.75" />)}
+          <ellipse cx="340" cy="402" rx="180" ry="36" fill="#5a4a34" />
+          {[[40, 340], [84, 416], [600, 352], [648, 420], [560, 424]].map(([x, y]) => <path key={x} d={`M ${x - 8} ${y} l 3 -13 l 5 10 l 4 -14 l 3 17 Z`} fill="#2f9e4e" />)}
         </g>
         {doors.map((d, i) => <g key={i} id={'kennel-' + d} onClick={() => go(i)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 0)`}>
           <rect x="-104" y="36" width="208" height="266" fill="transparent" />
@@ -52,7 +52,7 @@ function Display({ params, lumina }) {
             <Art.Bounce play={taps.by[i] || 0} kind="wobble">
             <rect x="-82" y="150" width="164" height="140" fill="url(#ssWood)" stroke="#78350f" strokeWidth="3" /><rect x="-82" y="150" width="164" height="140" fill={Art.fill.shade} />{[184, 218, 252].map(y => <path key={y} d={`M -82 ${y} H 82`} stroke="#78350f" strokeOpacity="0.35" strokeWidth="2" />)}
             <path d="M -40 290 V 226 Q -40 186 0 186 Q 40 186 40 226 V 290 Z" fill="#2a1506" stroke="#78350f" strokeWidth="4" />
-            <path d="M -104 156 L 0 44 L 104 156 L 88 166 L 0 74 L -88 166 Z" fill="#475569" stroke="#1e293b" strokeWidth="3" strokeLinejoin="round" /><path d="M -104 156 L 0 44 L 104 156 L 88 166 L 0 74 L -88 166 Z" fill={Art.fill.shade} /><path d="M -82 158 L 0 74 L 82 158 Z" fill="#d29a5b" />
+            <path d="M -104 156 L 0 44 L 104 156 L 88 166 L 0 74 L -88 166 Z" fill="#475569" stroke="#6eaaff" strokeWidth="3" strokeLinejoin="round" /><path d="M -104 156 L 0 44 L 104 156 L 88 166 L 0 74 L -88 166 Z" fill={Art.fill.shade} /><path d="M -82 158 L 0 74 L 82 158 Z" fill="#d29a5b" />
             <g transform="translate(0 128)">{board(d, 1)}</g>
             </Art.Bounce>
           </g>

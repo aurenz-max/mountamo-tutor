@@ -113,7 +113,7 @@ function Display({ params, lumina }) {
   };
 
   const rainy = sky === 'rain', snowy = sky === 'snow';
-  const skyFill = sky === 'sun' ? (temp === 'cold' ? '#93c5fd' : '#38bdf8') : rainy ? '#64748b' : '#94a3b8';
+  const skyFill = sky === 'sun' ? (temp === 'cold' ? '#16335c' : '#0f2f5c') : rainy ? '#26324a' : '#33435f';
   return (
     <Panel title="Dress for the Day" caption="Drag clothes onto Bear, or tap one and then Bear. Drag a thing off Bear to take it off.">
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
@@ -142,8 +142,8 @@ function Display({ params, lumina }) {
             {sky !== 'sun' && <g><circle cx="500" cy="60" r="26" /><circle cx="540" cy="46" r="34" /><circle cx="580" cy="62" r="24" /><rect x="494" y="60" width="92" height="26" rx="13" /></g>}
           </g>
           {/* far hills and the yard */}
-          <path d="M 240 300 Q 400 240 520 284 T 680 262 V 360 H 240 Z" fill={snowy ? '#e2e8f0' : temp === 'cold' ? '#a3b18a' : '#86efac'} opacity="0.75" />
-          <path d={`M 240 340 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 254 Z`} fill={snowy ? '#f1f5f9' : temp === 'cold' ? '#84a98c' : '#22c55e'} />
+          <path d="M 240 300 Q 400 240 520 284 T 680 262 V 360 H 240 Z" fill={snowy ? '#56698a' : temp === 'cold' ? '#33463a' : '#1a4a34'} />
+          <path d={`M 240 340 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 254 Z`} fill={snowy ? '#7f93b3' : temp === 'cold' ? '#28402f' : '#14532d'} />
           {rainy && [[300, 420, 50], [560, 440, 70]].map(([x, y, r], k) => <ellipse key={k} cx={x} cy={y} rx={r} ry="10" fill="#7dd3fc" opacity="0.8" />)}
           {temp === 'cold' && sky === 'sun' && [[300, 400], [600, 430], [520, 380]].map(([x, y], k) => <path key={k} d={`M ${x - 30} ${y} l 8 -6 l 8 6 l 8 -6 l 8 6 l 8 -6 l 8 6`} stroke="#f1f5f9" strokeWidth="3" fill="none" opacity="0.8" />)}
           {/* the porch Bear stands on */}
@@ -151,7 +151,7 @@ function Display({ params, lumina }) {
           <rect x="250" y="412" width="250" height="10" rx="3" fill="#b45309" />
           {/* the thermometer on its post */}
           <rect x="590" y="110" width="18" height="320" fill="url(#ddWood)" />
-          <rect x="560" y="120" width="78" height="270" rx="16" fill="#f8fafc" stroke="#64748b" strokeWidth="3" />
+          <rect x="560" y="120" width="90" height="270" rx="16" fill="#f8fafc" stroke="#64748b" strokeWidth="3" />
           <rect x="566" y="134" width="22" height="80" rx="4" fill="#fecaca" />
           <rect x="566" y="214" width="22" height="80" rx="4" fill="#bbf7d0" />
           <rect x="566" y="294" width="22" height="70" rx="4" fill="#bfdbfe" />

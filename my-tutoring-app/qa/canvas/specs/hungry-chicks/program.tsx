@@ -63,21 +63,21 @@ function Display({ params, lumina }) {
             <ellipse cx="0" cy="-18" rx="40" ry="34" fill="url(#hcFluff)" stroke="#a16207" strokeWidth="2.5" />
             <g style={{ transform: `rotate(${asleep ? 10 : -4}deg)`, transformOrigin: '0px -20px', transition: T }}>
               <circle cx="0" cy="-62" r={held ? 36 : 33} fill="url(#hcFluff)" stroke="#a16207" strokeWidth="2.5" style={{ transition: 'r .2s' }} />
-              <path d="M -6 -94 q 4 -14 8 -2 q 4 -12 8 0" fill="#fde047" stroke="#a16207" strokeWidth="2" />
+              <path d="M -6 -94 q 4 -14 8 -2 q 4 -12 8 0" fill="#fde047" stroke="#ffe86e" strokeWidth="2" />
               {[-1, 1].map(d => asleep
                 ? <path key={d} d={`M ${d * 13 - 7} -66 q 7 6 14 0`} fill="none" stroke="#422006" strokeWidth="3.5" strokeLinecap="round" />
                 : <g key={d}><circle cx={d * 13} cy="-68" r="6.5" fill="#422006" /><circle cx={d * 13 + 2} cy="-70" r="2.2" fill="#fff" /></g>)}
               <circle cx="-24" cy="-52" r="6" fill="#fb923c" opacity="0.45" /><circle cx="24" cy="-52" r="6" fill="#fb923c" opacity="0.45" />
               {asleep
-                ? <path d="M -10 -54 L 10 -54 L 0 -44 Z" fill="#f97316" stroke="#9a3412" strokeWidth="2" strokeLinejoin="round" />
+                ? <path d="M -10 -54 L 10 -54 L 0 -44 Z" fill="#f97316" stroke="#ffa96e" strokeWidth="2" strokeLinejoin="round" />
                 : <g className={chomp ? 'hcChomp' : 'hcGape'}>
-                  <path d="M -17 -56 L 17 -56 L 0 -76 Z" fill="#fb923c" stroke="#9a3412" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M -15 -54 L 15 -54 L 0 -30 Z" fill="#fdba74" stroke="#9a3412" strokeWidth="2" strokeLinejoin="round" />
+                  <path d="M -17 -56 L 17 -56 L 0 -76 Z" fill="#fb923c" stroke="#ffaf6e" strokeWidth="2" strokeLinejoin="round" />
+                  <path d="M -15 -54 L 15 -54 L 0 -30 Z" fill="#fdba74" stroke="#ffb86e" strokeWidth="2" strokeLinejoin="round" />
                   <path d="M -11 -55 L 11 -55 L 0 -38 Z" fill="#dc2626" />
                 </g>}
             </g>
             {/* little wings */}
-            {[-1, 1].map(d => <ellipse key={d} className={asleep ? '' : 'hcFlap'} cx={d * 36} cy="-22" rx="11" ry="20" fill="#facc15" stroke="#a16207" strokeWidth="2" transform={`rotate(${d * 24} ${d * 36} -22)`} />)}
+            {[-1, 1].map(d => <ellipse key={d} className={asleep ? '' : 'hcFlap'} cx={d * 36} cy="-22" rx="11" ry="20" fill="#facc15" stroke="#ffe26e" strokeWidth="2" transform={`rotate(${d * 24} ${d * 36} -22)`} />)}
           </g>
         </g>
         {!asleep && <g className="hcCheep" style={{ animationDelay: `${i * 0.4}s` }} stroke="#f8fafc" strokeWidth="3.5" strokeLinecap="round">
@@ -97,8 +97,8 @@ function Display({ params, lumina }) {
       <circle cx="23" cy="-3" r="2.2" fill="#3b0764" />
     </g>;
     if (kind === 'berry') return <g>
-      {[[-9, 4], [9, 4], [0, -10], [0, 12]].map(([x, y], k) => <g key={k}><circle cx={x} cy={y} r="11" fill="#7c3aed" stroke="#3b0764" strokeWidth="2" /><circle cx={x - 3} cy={y - 4} r="3" fill="#fff" opacity="0.5" /></g>)}
-      <path d="M 0 -20 q 6 -10 14 -8 q -4 8 -14 8" fill="#22c55e" stroke="#14532d" strokeWidth="1.5" />
+      {[[-9, 4], [9, 4], [0, -10], [0, 12]].map(([x, y], k) => <g key={k}><circle cx={x} cy={y} r="11" fill="#7c3aed" stroke="#a36eff" strokeWidth="2" /><circle cx={x - 3} cy={y - 4} r="3" fill="#fff" opacity="0.5" /></g>)}
+      <path d="M 0 -20 q 6 -10 14 -8 q -4 8 -14 8" fill="#22c55e" stroke="#6effa3" strokeWidth="1.5" />
     </g>;
     return <g>
       <path d="M -22 8 Q -26 -10 -6 -16 Q 16 -20 24 -4 Q 28 12 6 14 Q -14 16 -22 8 Z" fill="url(#hcStone)" stroke="#334155" strokeWidth="2.5" />
@@ -121,7 +121,7 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="hcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.75" stopColor="#e0f2fe" /><stop offset="1" stopColor="#fef9c3" /></linearGradient>
+          <linearGradient id="hcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.75" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="hcFluff" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stopColor="#fef9c3" /><stop offset="0.55" stopColor="#fde047" /><stop offset="1" stopColor="#eab308" /></radialGradient>
           <linearGradient id="hcBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#57341a" /><stop offset="0.45" stopColor="#8b5a2b" /><stop offset="1" stopColor="#4a2c14" /></linearGradient>
           <radialGradient id="hcLeaf" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#86efac" /><stop offset="1" stopColor="#15803d" /></radialGradient>
@@ -146,8 +146,8 @@ function Display({ params, lumina }) {
           {/* far hills and the morning sun */}
           <circle cx="600" cy="84" r="70" fill="#fef08a" opacity="0.5" filter="url(#hcSoft)" />
           <circle cx="600" cy="84" r="34" fill="#fde047" />
-          <path d="M 0 360 Q 160 300 330 340 T 680 320 V 400 H 0 Z" fill="#86efac" opacity="0.7" />
-          <path d="M 0 380 Q 220 340 430 372 T 680 360 V 420 H 0 Z" fill="#4ade80" opacity="0.75" />
+          <path d="M 0 360 Q 160 300 330 340 T 680 320 V 400 H 0 Z" fill="#153423" opacity="0.7" />
+          <path d="M 0 380 Q 220 340 430 372 T 680 360 V 420 H 0 Z" fill="#153423" opacity="0.75" />
           {/* the tree: trunk, branch and leaves */}
           <path d="M 30 460 C 50 360 40 250 70 0 H 170 C 150 240 150 360 176 460 Z" fill="url(#hcBark)" />
           {[[60, 120], [90, 260], [70, 380], [130, 200], [120, 330]].map(([x, y], k) => <path key={k} d={`M ${x} ${y} q 12 18 4 36`} stroke="#3b2210" strokeWidth="3" fill="none" opacity="0.6" />)}
@@ -161,13 +161,13 @@ function Display({ params, lumina }) {
           </g>
           {/* the mama bird on the branch */}
           <g transform="translate(214 236)"><g className="hcMama">
-            <path d="M -30 -6 L -62 -20 L -56 2 Z" fill="#1d4ed8" stroke="#172554" strokeWidth="2" />
-            <ellipse cx="0" cy="-14" rx="34" ry="24" fill="#3b82f6" stroke="#172554" strokeWidth="2.5" />
+            <path d="M -30 -6 L -62 -20 L -56 2 Z" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="2" />
+            <ellipse cx="0" cy="-14" rx="34" ry="24" fill="#3b82f6" stroke="#6ea5ff" strokeWidth="2.5" />
             <ellipse cx="6" cy="-6" rx="20" ry="13" fill="#fdba74" />
-            <circle cx="24" cy="-40" r="18" fill="#3b82f6" stroke="#172554" strokeWidth="2.5" />
+            <circle cx="24" cy="-40" r="18" fill="#3b82f6" stroke="#6ea5ff" strokeWidth="2.5" />
             <circle cx="30" cy="-44" r="4.5" fill="#172554" /><circle cx="31.5" cy="-45.5" r="1.5" fill="#fff" />
-            <path d="M 40 -40 L 56 -36 L 40 -32 Z" fill="#f59e0b" stroke="#92400e" strokeWidth="1.5" />
-            <path d="M -12 -18 q 14 -14 30 0" fill="#1d4ed8" stroke="#172554" strokeWidth="2" />
+            <path d="M 40 -40 L 56 -36 L 40 -32 Z" fill="#f59e0b" stroke="#ffc96e" strokeWidth="1.5" />
+            <path d="M -12 -18 q 14 -14 30 0" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="2" />
             <path d="M -6 10 v 10 M 8 10 v 10" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
           </g></g>
           {/* the nest, back half */}
@@ -176,7 +176,7 @@ function Display({ params, lumina }) {
         {chicks.map((_, i) => chick(i))}
         {/* the nest, front half: woven twigs over the chicks' tummies */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M ${NEST_X - nestW / 2} ${NEST_Y - 10} Q ${NEST_X} ${NEST_Y + 70} ${NEST_X + nestW / 2} ${NEST_Y - 10} Q ${NEST_X} ${NEST_Y + 16} ${NEST_X - nestW / 2} ${NEST_Y - 10} Z`} fill="#a16207" stroke="#57341a" strokeWidth="3" />
+          <path d={`M ${NEST_X - nestW / 2} ${NEST_Y - 10} Q ${NEST_X} ${NEST_Y + 70} ${NEST_X + nestW / 2} ${NEST_Y - 10} Q ${NEST_X} ${NEST_Y + 16} ${NEST_X - nestW / 2} ${NEST_Y - 10} Z`} fill="#a16207" stroke="#ffc46e" strokeWidth="3" />
           {Array.from({ length: Math.round(nestW / 14) }, (_, k) => {
             const x = NEST_X - nestW / 2 + 10 + k * 14;
             return <path key={k} d={`M ${x - 14} ${NEST_Y + 4 + (k % 3) * 7} q 14 ${-8 + (k % 2) * 16} 30 ${2}`} stroke={k % 2 ? '#d97706' : '#78350f'} strokeWidth="3" fill="none" strokeLinecap="round" />;
@@ -185,7 +185,7 @@ function Display({ params, lumina }) {
         </g>
         {/* the ground where the food lies */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M 0 384 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#22c55e" />
+          <path d={`M 0 384 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
           <ellipse cx={270 + (food.length - 1) * 50} cy="420" rx={food.length * 54 + 20} ry="30" fill="url(#hcSoil)" />
           {Array.from({ length: 32 }, (_, k) => <path key={k} d={`M ${10 + k * 22} ${452 - (k % 3) * 3} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
         </g>

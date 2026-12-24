@@ -89,9 +89,9 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="fsShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <linearGradient id="fsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dbeafe" /><stop offset="1" stopColor="#bfdbfe" /></linearGradient>
-          <linearGradient id="fsFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c08552" /><stop offset="1" stopColor="#8a5426" /></linearGradient>
-          <linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="fsWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#275086" /><stop offset="1" stopColor="#275186" /></linearGradient>
+          <linearGradient id="fsFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#55381f" /><stop offset="1" stopColor="#3a2411" /></linearGradient>
+          <linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <clipPath id="fsFront"><path d={front} /></clipPath>
           <style>{`.fsHop{animation:fsHop .55s ease-out}@keyframes fsHop{0%{transform:translateY(0)}35%{transform:translateY(-26px)}65%{transform:translateY(0)}82%{transform:translateY(-8px)}100%{transform:translateY(0)}}.fsThump{animation:fsThump .4s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes fsThump{35%{transform:scale(1.04,.94)}70%{transform:scale(.99,1.03)}}`}</style>
         </defs>
@@ -103,7 +103,7 @@ function Display({ params, lumina }) {
           <g transform="translate(90 34)">
             <rect x="-6" y="-4" width="176" height="132" rx="6" fill="#000" opacity="0.12" /><rect x="-12" y="-10" width="172" height="130" rx="6" fill="#fff" />
             <rect width="148" height="110" fill="url(#fsSky)" /><circle cx="30" cy="28" r="14" fill="#fde047" />
-            <path d="M 0 110 V 80 Q 40 58 80 80 T 148 74 V 110 Z" fill="#65a30d" /><path d="M 112 110 V 76" stroke="#78350f" strokeWidth="6" /><circle cx="112" cy="62" r="20" fill="#4d7c0f" />
+            <path d="M 0 110 V 80 Q 40 58 80 80 T 148 74 V 110 Z" fill="#112a1d" /><path d="M 112 110 V 76" stroke="#78350f" strokeWidth="6" /><circle cx="112" cy="62" r="20" fill="#4d7c0f" />
             <path d="M 74 0 V 110 M 0 55 H 148" stroke="#fff" strokeWidth="6" />
           </g>
           <g transform="translate(430 112)">
@@ -111,7 +111,7 @@ function Display({ params, lumina }) {
             {[[16, 44, '#ef4444'], [32, 52, '#3b82f6'], [48, 40, '#f59e0b'], [62, 48, '#10b981']].map(([x, h, c]) => <g key={x}><rect x={x} y={-h} width="14" height={h} rx="2" fill={c} /><rect x={x} y={-h} width="14" height={h} rx="2" fill="url(#fsShade)" /></g>)}
             <path d="M 124 0 V -22 H 154 V 0 Z" fill="#ea580c" />{[-30, 0, 30].map(r => <path key={r} d="M 139 -22 q -8 -18 0 -34 q 8 16 0 34" fill="#16a34a" transform={`rotate(${r} 139 -22)`} />)}
           </g>
-          <rect y={FLOOR - 12} width={W} height="12" fill="#f8fafc" /><rect y={FLOOR - 2} width={W} height="3" fill="#94a3b8" />
+          <rect y={FLOOR - 12} width={W} height="12" fill="#3a4c70" /><rect y={FLOOR - 2} width={W} height="3" fill="#23354e" />
           <path d={`M 0 ${FLOOR} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#fsFloor)" />
           {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 85} ${FLOOR} L ${(i - 4) * 150 + 340} ${H}`} stroke="#6b3f1a" strokeOpacity="0.4" strokeWidth="2" />)}
           <ellipse cx="188" cy="338" rx="178" ry="96" fill="#000" opacity="0.16" />
@@ -127,7 +127,7 @@ function Display({ params, lumina }) {
         </g>
         {inBasket.map(cardEl)}
         <g id="basket" key={'t' + thump} className={thump ? 'fsThump' : ''} style={{ pointerEvents: 'none' }}>
-          <path d={front} fill="#c2843f" stroke="#5b3410" strokeWidth="2.5" />
+          <path d={front} fill="#c2843f" stroke="#ffba6e" strokeWidth="2.5" />
           <g clipPath="url(#fsFront)">
             {Array.from({ length: 8 }, (_, r) => Array.from({ length: 11 }, (_, c) => (
               <rect key={r + '-' + c} x={BX + c * 28 - (r % 2) * 14} y={BT + 8 + r * 20} width="26" height="16" rx="7" fill={(r + c) % 2 ? '#d99a52' : '#b87633'} stroke="#7c4a1a" strokeWidth="1" />
@@ -136,7 +136,7 @@ function Display({ params, lumina }) {
           </g>
           <path d={front} fill="url(#fsShade)" />
           {[0, 1].map(s => <path key={s} d={s ? `M ${BX + BW - 4} ${BT + 22} q 30 6 28 34 q -2 24 -30 26` : `M ${BX + 4} ${BT + 22} q -30 6 -28 34 q 2 24 30 26`} fill="none" stroke="#8a5523" strokeWidth="9" strokeLinecap="round" />)}
-          <rect x={BX - 8} y={BT - 9} width={BW + 16} height="18" rx="9" fill="#a86a2c" stroke="#5b3410" strokeWidth="2" />
+          <rect x={BX - 8} y={BT - 9} width={BW + 16} height="18" rx="9" fill="#a86a2c" stroke="#ffb76e" strokeWidth="2" />
           <rect x={BX - 8} y={BT - 9} width={BW + 16} height="18" rx="9" fill="none" stroke="#e0b07a" strokeWidth="3" strokeDasharray="10 8" />
           <path d={`M ${KX - 34} ${BT + 6} L ${KX} ${KY - 50} L ${KX + 34} ${BT + 6}`} fill="none" stroke="#5b3410" strokeWidth="3" />
         </g>
@@ -144,7 +144,7 @@ function Display({ params, lumina }) {
         <g id="key" onPointerDown={e => grab('key', e)} style={{ cursor: 'pointer', touchAction: 'none', transform: `translate(${KX}px, ${KY}px)` }}>
           <circle r="54" fill="transparent" />
           <g key={hop('key') ? 'k' + bounce.n : 'still'} className={hop('key') ? 'fsHop' : ''}>
-            <circle r="50" fill="#fffaf0" stroke="#7c2d12" strokeWidth="5" /><circle r="50" fill="url(#fsShade)" />
+            <circle r="50" fill="#fffaf0" stroke="#cbd5e1" strokeWidth="5" /><circle r="50" fill="url(#fsShade)" />
             <circle r="43" fill="none" stroke="#fdba74" strokeWidth="2" strokeDasharray="5 5" />
             {art(key.emoji, 58)}
           </g>

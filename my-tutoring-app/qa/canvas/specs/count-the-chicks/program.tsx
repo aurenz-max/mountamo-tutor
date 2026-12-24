@@ -79,7 +79,7 @@ function Display({ params, lumina }) {
     <Art.Shadow x={0} y={72} w={104} h={6} />
     <Art.Bounce play={picks[k] || 0} kind="squash">
     <rect x="-56" y="-70" width="112" height="140" rx="22" fill={hand === k ? '#fef3c7' : '#ffffff'} stroke="#f59e0b" strokeWidth="4" />
-    <g fill="#fcd9b6" stroke="#b45309" strokeWidth="2.5" strokeLinejoin="round">
+    <g fill="#fcd9b6" stroke="#ffb76e" strokeWidth="2.5" strokeLinejoin="round">
       {[0, 1, 2, 3].map(f => <rect key={f} x={-30 + f * 15} y={f < k ? -52 : -14} width="13" height={f < k ? 52 : 18} rx="6.5" />)}
       <rect x="-34" y="-6" width="64" height="52" rx="18" />
       {/* the thumb folded across the palm, so only the raised fingers stand up */}

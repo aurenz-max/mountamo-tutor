@@ -38,5 +38,8 @@
   "mechanism": "the Moon is visible by day",
   "grades": ["K", "1", "2"],
   "summary": "The learner moves the Sun and the Moon along their path to make a day sky with the Moon in it, or a dark sky with the Moon and the stars, which shows that the Moon can be seen in the daytime as well as at night while the stars show only when the Sun is down."
- }
+ },
+  "polish": [
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+  ]
 }

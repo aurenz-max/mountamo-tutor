@@ -13,7 +13,8 @@
     "An open build: posts and boards, any layout. The goal reads whether the bed is in shade under straight-line sunlight for every listed time of day, never one layout.",
     "One light rule draws the shadows and judges the goal: parallel rays at the sun's slant, a ground point is shaded when its ray toward the sun passes through a board. Boards reach across the whole bed so they make a shadow band; posts are thin poles whose shadow is a thin line.",
     "Shadows are drawn live (on the ground and as a soft shape in the air) because seeing where a shadow falls is the lesson; Buddy sleeps the same way in sun or shade, so nothing on screen is a verdict. Tapping the sun shows its rays; Move the sun steps through the listed times. Check judges every listed time whether or not the child moved the sun.",
-    "Problem 1: noon, a roof over the bed (miss: posts alone). Problem 2: a low morning sun, so the shadow shifts right and the noon roof leaves half the bed in sun; a roof moved toward the sun or a wall on the sunny side works. Problem 3: morning and afternoon, so shade is needed on both sides (miss: the morning build). Problem 4: all day, so walls alone leave the bed sunny at noon; a hut of two walls and a roof works."
+    "Problem 1: noon, a roof over the bed (miss: posts alone). Problem 2: a low morning sun, so the shadow shifts right and the noon roof leaves half the bed in sun; a roof moved toward the sun or a wall on the sunny side works. Problem 3: morning and afternoon, so shade is needed on both sides (miss: the morning build). Problem 4: all day, so walls alone leave the bed sunny at noon; a hut of two walls and a roof works.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

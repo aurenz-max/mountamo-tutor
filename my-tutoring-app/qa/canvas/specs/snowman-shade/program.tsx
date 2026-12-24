@@ -108,7 +108,7 @@ function Display({ params, lumina }) {
     <Panel title="Shade for the Snowman" caption="Drag blocks from the bin onto the snow. Drag a block back to the bin to take it off. Tap a tall block to turn it. Tap Shine to see the sunlight.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#fef3c7" /></linearGradient>
+          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="ss-sun"><stop offset="0" stopColor="#fef08a" /><stop offset="0.6" stopColor="#facc15" /><stop offset="1" stopColor="#f59e0b" /></radialGradient>
           <clipPath id="ss-clip"><rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 18} rx="14" /></clipPath>
           <style>{'@keyframes ssRay{from{stroke-dashoffset:0}to{stroke-dashoffset:-36}}.ss-ray{animation:ssRay .5s linear infinite}@keyframes ssSpin{to{transform:rotate(360deg)}}'}</style>
@@ -122,7 +122,7 @@ function Display({ params, lumina }) {
           <circle r="24" fill="url(#ss-sun)" stroke="#f59e0b" strokeWidth="2" />
         </g>)}
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
-        <path d={`M ${BX - 12} ${bottom} Q ${BX + 120} ${bottom - 10} ${BX + 260} ${bottom} T ${BX + COLS * CELL + 12} ${bottom} V ${bottom + 18} H ${BX - 12} Z`} fill="#f8fafc" style={{ pointerEvents: 'none' }} />
+        <path d={`M ${BX - 12} ${bottom} Q ${BX + 120} ${bottom - 10} ${BX + 260} ${bottom} T ${BX + COLS * CELL + 12} ${bottom} V ${bottom + 18} H ${BX - 12} Z`} fill="#cbd8ec" style={{ pointerEvents: 'none' }} />
         {/* the sunlight, only while the child tests it */}
         {shine > 0 && <g clipPath="url(#ss-clip)" style={{ pointerEvents: 'none' }}>
           {rays.map((r, i) => <line key={i} className="ss-ray" x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke={r.hot ? '#f97316' : '#fde047'} strokeOpacity={r.hot ? 0.95 : 0.6} strokeWidth={r.hot ? 4 : 3} strokeDasharray="14 22" strokeLinecap="round" />)}
@@ -135,8 +135,8 @@ function Display({ params, lumina }) {
           <circle cx={sx - 6} cy={bottom - 64} r="2.5" fill="#1e293b" /><circle cx={sx + 6} cy={bottom - 64} r="2.5" fill="#1e293b" />
           <path d={`M ${sx} ${bottom - 59} l 12 3 l -12 3 Z`} fill="#f97316" />
           <path d={`M ${sx - 16} ${bottom - 44} q 16 8 32 0`} stroke="#dc2626" strokeWidth="5" fill="none" strokeLinecap="round" />
-          <rect x={sx - 12} y={bottom - 84} width="24" height="8" rx="2" fill="#1e293b" />
-          <rect x={sx - 8} y={bottom - 96} width="16" height="13" rx="2" fill="#1e293b" />
+          <rect x={sx - 12} y={bottom - 84} width="24" height="8" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+          <rect x={sx - 8} y={bottom - 96} width="16" height="13" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
           {melting && <text x={sx + 14} y={bottom - 30} fontSize="16">💧</text>}
           {melting && <text x={sx - 30} y={bottom - 52} fontSize="14">💧</text>}
         </g>

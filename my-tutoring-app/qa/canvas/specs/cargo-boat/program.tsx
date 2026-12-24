@@ -197,7 +197,7 @@ function Display({ params, lumina }) {
     <Panel title="Cargo Boat" caption="Drag parts into the dock to build. Tap a plank or plate to stand it up. Drag a piece out to give it back. Launch floods the dock.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="cb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="cb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="cb-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.2" /><stop offset="1" stopColor="#000" stopOpacity="0.25" /></linearGradient>
           <linearGradient id="cb-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" stopOpacity="0.8" /><stop offset="1" stopColor="#1e3a8a" stopOpacity="0.92" /></linearGradient>
           <clipPath id="cb-clip"><rect x={BX - 18} y={12} width={W - BX + 4} height={bottom - 12 + 20} rx="14" /></clipPath>
@@ -223,13 +223,13 @@ function Display({ params, lumina }) {
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         {/* where the water comes up to when the dock is flooded */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M ${BX} ${yOf(WL)} H ${BX + COLS * CELL}`} stroke="#0369a1" strokeWidth="2.5" strokeDasharray="10 7" opacity="0.8" />
-          <text x={BX + 6} y={yOf(WL) - 8} fontSize="15" fill="#075985">water line</text>
+          <path d={`M ${BX} ${yOf(WL)} H ${BX + COLS * CELL}`} stroke="#7dd3fc" strokeWidth="2.5" strokeDasharray="10 7" opacity="0.8" />
+          <text x={BX + 6} y={yOf(WL) - 8} fontSize="15" fill="#bae6fd">water line</text>
         </g>
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
         {/* soft shadow on the floor under each boat */}
         {boats.map((g, i) => { const L = Math.min(...g.map((p) => p.col)), R = Math.max(...g.map((p) => p.col + p.w)); return <ellipse key={i} cx={BX + (L + R) / 2 * CELL} cy={bottom + 3} rx={(R - L) * CELL / 2 + 6} ry="5" fill="#000" opacity={run && water > 0.3 ? 0.06 : 0.18} style={{ pointerEvents: 'none' }} />; })}
-        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {b.pieces.map((p) => {
           if (b.held && b.held.id === p.id) return null;
           const r = b.rect(p), pose = poseById[p.id];

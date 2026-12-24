@@ -37,7 +37,7 @@ function Display({ params, lumina }) {
         </defs>
         <Art.Scene w={W} h={H} place="room" ground={366} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect x="96" y="20" width="488" height="330" rx="12" fill="#000" opacity="0.18" /><rect x="90" y="12" width="500" height="330" rx="12" fill="#fffaf0" stroke="#92400e" strokeWidth="4" />
+          <rect x="96" y="20" width="488" height="330" rx="12" fill="#000" opacity="0.18" /><rect x="90" y="12" width="500" height="330" rx="12" fill="#fffaf0" stroke="#cbd5e1" strokeWidth="4" />
           <svg x="110" y="32" width="460" height="290" viewBox="0 0 460 290" overflow="hidden">
             <Art.Sky w={460} h={290} time="day" />
             <Art.Sun x={44} y={40} r={22} />
@@ -49,7 +49,7 @@ function Display({ params, lumina }) {
           <Drawn x="340" y="190" textAnchor="middle" dominantBaseline="central" fontSize="210">{params.friend || '🐶'}</Drawn>
           <path d="M 130 300 L 250 40 M 160 306 L 280 46" stroke="#fff" strokeOpacity="0.28" strokeWidth="10" />
           <rect x="110" y="32" width="460" height="290" fill={Art.fill.glass} opacity="0.6" />
-          <rect x="78" y="334" width="524" height="20" rx="5" fill="#fffaf0" stroke="#92400e" strokeWidth="4" /><rect x="78" y="334" width="524" height="20" rx="5" fill={Art.fill.shade} />
+          <rect x="78" y="334" width="524" height="20" rx="5" fill="#fffaf0" stroke="#cbd5e1" strokeWidth="4" /><rect x="78" y="334" width="524" height="20" rx="5" fill={Art.fill.shade} />
           {mud.map(k => { const m = AT(k), gone = clean.includes(k); return <g key={k} transform={`translate(${m.x} ${m.y}) rotate(${k * 47})`} style={{ opacity: gone ? 0 : 1, transition: 'opacity .25s' }}><path d="M -62 -18 Q -76 -50 -40 -52 Q -10 -66 12 -50 Q 48 -64 62 -30 Q 82 -4 60 22 Q 58 54 22 50 Q -6 66 -30 50 Q -70 48 -62 18 Q -80 0 -62 -18 Z" fill="url(#wwMud)" /><circle cx="-22" cy="-18" r="11" fill="#fff" opacity="0.13" /><circle cx="26" cy="16" r="8" fill="#000" opacity="0.18" /></g>; })}
         </g>
         {mud.map(k => <Art.Burst key={'b' + k} x={AT(k).x} y={AT(k).y} kind="splash" play={clean.includes(k) ? 1 : 0} size={1.2} />)}

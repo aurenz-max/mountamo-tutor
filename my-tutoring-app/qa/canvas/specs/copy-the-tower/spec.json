@@ -13,7 +13,8 @@
     "A block lands on top of whatever is in that column, and comes off again. Nothing shows whether it belongs.",
     "The same building a step to the left or right is the same building.",
     "The wrong attempts are the usual ones: the right colours in the wrong order, and the plan turned round left to right.",
-    "From problem 3 there is a block too many, so using every block is not the way to finish."
+    "From problem 3 there is a block too many, so using every block is not the way to finish.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

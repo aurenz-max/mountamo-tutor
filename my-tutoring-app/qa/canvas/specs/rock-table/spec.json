@@ -10,7 +10,8 @@
  "program": "program.tsx",
  "polish": [
   "Eval heal 11-15: the Panel gets the house title and one how-to-operate caption (it had neither); the caption names the magnifier only on problems that have one.",
-  "Eval heal 11-15: trays 26px shorter and tray rows 104 apart (was 118), so the stage with its new caption stays under 640px tall."
+  "Eval heal 11-15: trays 26px shorter and tray rows 104 apart (was 118), so the stage with its new caption stays under 640px tall.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "problems": [
   {

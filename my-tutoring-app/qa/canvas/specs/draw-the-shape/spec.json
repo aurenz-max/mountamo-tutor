@@ -13,7 +13,8 @@
     "The line runs straight from dot to dot and reaches for the nearest one, so a wobbly finger still draws the shape it meant.",
     "One long drag round the corners and several short ones are the same drawing. A tap on a line rubs it out.",
     "The same shape anywhere on the paper is right.",
-    "Each wrong attempt is the drawing a child stops at too early: one line of the cross, a square left open, a roof with no floor."
+    "Each wrong attempt is the drawing a child stops at too early: one line of the cross, a square left open, a roof with no floor.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

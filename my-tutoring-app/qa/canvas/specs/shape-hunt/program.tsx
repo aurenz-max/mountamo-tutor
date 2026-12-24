@@ -36,13 +36,13 @@ function Display({ params, lumina }) {
         <defs>
           <linearGradient id="shTray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a97a8" /><stop offset="1" stopColor="#66748a" /></linearGradient>
           <linearGradient id="shDough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6d08f" /><stop offset="1" stopColor="#dc9c4c" /></linearGradient>
-          <pattern id="shCloth" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#fdf2e4" /><rect width="28" height="56" fill="#f4a3a3" opacity="0.45" /><rect width="56" height="28" fill="#f4a3a3" opacity="0.45" /></pattern>
+          <pattern id="shCloth" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#4a1a2a" /><rect width="28" height="56" fill="#a83a4a" opacity="0.35" /><rect width="56" height="28" fill="#a83a4a" opacity="0.35" /></pattern>
           <clipPath id="shView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#shView)">
           <g style={{ pointerEvents: 'none' }}>
             <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#shCloth)" />
-            <rect x="30" y="34" width="632" height="410" rx="34" fill="#000" opacity="0.22" /><rect x="24" y="24" width="632" height="410" rx="34" fill="#a9b5c4" stroke="#4b5768" strokeWidth="3" /><rect x="40" y="40" width="600" height="378" rx="24" fill="url(#shTray)" stroke="#4b5768" strokeWidth="2" />
+            <rect x="30" y="34" width="632" height="410" rx="34" fill="#000" opacity="0.22" /><rect x="24" y="24" width="632" height="410" rx="34" fill="#a9b5c4" stroke="#6eaeff" strokeWidth="3" /><rect x="40" y="40" width="600" height="378" rx="24" fill="url(#shTray)" stroke="#4b5768" strokeWidth="2" />
             <path d="M 66 64 H 330 M 66 82 H 190" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.16" />
           </g>
           {cookies.map((c, i) => { const p = spot(i), on = iced.includes(i); return <g key={i} id={'cookie-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer' }} transform={`translate(${p.x} ${p.y})`}>

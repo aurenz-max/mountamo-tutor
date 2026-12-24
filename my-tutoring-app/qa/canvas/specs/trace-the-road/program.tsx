@@ -94,11 +94,11 @@ function Display({ params, lumina }) {
           {/* the house at the end of the road */}
           <g id="house" transform={`translate(${HOUSE.x} ${HOUSE.y})`}>
             <Art.Shadow x={0} y={44} w={120} />
-            <rect x="-42" y="-14" width="84" height="58" fill="#fde68a" stroke="#92400e" strokeWidth="2" /><rect x="-42" y="-14" width="84" height="58" fill={Art.fill.shade} />
-            <path d="M -54 -12 L 0 -58 L 54 -12 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2.5" strokeLinejoin="round" /><path d="M -54 -12 L 0 -58 L 54 -12 Z" fill={Art.fill.shade} />
+            <rect x="-42" y="-14" width="84" height="58" fill="#fde68a" stroke="#ffe26e" strokeWidth="2" /><rect x="-42" y="-14" width="84" height="58" fill={Art.fill.shade} />
+            <path d="M -54 -12 L 0 -58 L 54 -12 Z" fill="#dc2626" stroke="#ff6e6e" strokeWidth="2.5" strokeLinejoin="round" /><path d="M -54 -12 L 0 -58 L 54 -12 Z" fill={Art.fill.shade} />
             <rect x="22" y="-52" width="12" height="22" fill="#78350f" />
             <rect x="-12" y="10" width="24" height="34" rx="3" fill="#7c2d12" /><circle cx="6" cy="28" r="2.5" fill="#fbbf24" />
-            <rect x="-34" y="0" width="16" height="16" fill="#bae6fd" stroke="#92400e" strokeWidth="2" /><rect x="18" y="0" width="16" height="16" fill="#bae6fd" stroke="#92400e" strokeWidth="2" />
+            <rect x="-34" y="0" width="16" height="16" fill="#bae6fd" stroke="#6ecdff" strokeWidth="2" /><rect x="18" y="0" width="16" height="16" fill="#bae6fd" stroke="#6ecdff" strokeWidth="2" />
           </g>
           {marks.map((m, i) => <circle key={i} id={'mark-' + (i + 1)} cx={m[0]} cy={m[1]} r="3" fill="transparent" />)}
           {there || prog > 0 ? null : <circle cx={road.pts[0][0]} cy={road.pts[0][1]} r="40" fill="none" stroke="#e2e8f0" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="6 6" />}
@@ -109,9 +109,9 @@ function Display({ params, lumina }) {
           <g transform={`rotate(${heading})`}><g className={drag && drag.off ? 'trWait' : ''}><Art.Bounce play={puff.n || null} kind="squash">
             <rect x="-29" y="-15" width="60" height="34" rx="10" fill="#000" opacity="0.3" />
             {[[-17, -17], [17, -17], [-17, 17], [17, 17]].map(([x, y]) => <rect key={x + ',' + y} x={x - 7} y={y - 4} width="14" height="8" rx="3" fill="#111827" />)}
-            <rect x="-30" y="-16" width="60" height="32" rx="10" fill="#2563eb" stroke="#1e3a8a" strokeWidth="2" />
+            <rect x="-30" y="-16" width="60" height="32" rx="10" fill="#2563eb" stroke="#6e9bff" strokeWidth="2" />
             <rect x="-30" y="-16" width="60" height="32" rx="10" fill={Art.fill.sheen} />
-            <path d="M 6 -12 Q 16 0 6 12 L -2 11 Q 4 0 -2 -11 Z" fill="#bae6fd" stroke="#1e3a8a" strokeWidth="1.5" />
+            <path d="M 6 -12 Q 16 0 6 12 L -2 11 Q 4 0 -2 -11 Z" fill="#bae6fd" stroke="#6ecdff" strokeWidth="1.5" />
             <path d="M -14 -11 Q -20 0 -14 11 L -19 10 Q -24 0 -19 -10 Z" fill="#93c5fd" />
             <circle cx="28" cy="-10" r="3" fill="#fef9c3" /><circle cx="28" cy="10" r="3" fill="#fef9c3" />
             <rect x="-28" y="-12" width="3" height="5" fill="#ef4444" /><rect x="-28" y="7" width="3" height="5" fill="#ef4444" />

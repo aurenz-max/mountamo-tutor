@@ -11,7 +11,8 @@
  "polish": [
   "The two places are ids place-handle and place-wagon, so the probes count one kind of move (drag a friend to a place).",
   "Blind play: the wagon's shadow stayed behind during the ride. It now moves with the wagon.",
-  "Judge: friends jumped between places because they changed layer; they now stay in one layer and the rider is clipped at the rim. The puller leans more, with paws over the grip, which crosses the body and not the face."
+  "Judge: friends jumped between places because they changed layer; they now stay in one layer and the rider is clipped at the rim. The puller leans more, with paws over the grip, which crosses the body and not the face.",
+  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "problems": [
   {

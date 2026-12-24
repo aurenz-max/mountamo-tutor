@@ -44,8 +44,8 @@ function Display({ params, lumina }) {
     return <text key={i} x={g.x} y={g.y} textAnchor="middle" dominantBaseline="central" fontSize={22 * (g.s || 1)} transform={g.rot ? `rotate(${g.rot} ${g.x} ${g.y})` : undefined}>{g.e}</text>;
   };
   const frame = (x, y, k, dashed) => <g>
-    <rect x={x} y={y} width={PW * k} height={PH * k} rx="10" fill="#e0f2fe" stroke={dashed ? '#f8fafc' : '#94a3b8'} strokeWidth="2.5" strokeDasharray={dashed ? '9 6' : '0'} />
-    <rect x={x + 1} y={y + PH * k * 0.78} width={PW * k - 2} height={PH * k * 0.22 - 1} fill="#a3e635" opacity="0.5" />
+    <rect x={x} y={y} width={PW * k} height={PH * k} rx="10" fill="#123a6e" stroke={dashed ? '#f8fafc' : '#94a3b8'} strokeWidth="2.5" strokeDasharray={dashed ? '9 6' : '0'} />
+    <rect x={x + 1} y={y + PH * k * 0.78} width={PW * k - 2} height={PH * k * 0.22 - 1} fill="#1f6b3a" />
   </g>;
 
   return (
@@ -55,7 +55,7 @@ function Display({ params, lumina }) {
         {panels.map((gs, i) => <g key={i}>
           {frame(px(i), TY, 1, false)}
           <g transform={`translate(${px(i)} ${TY})`}>{gs.map(glyph)}</g>
-          <text x={px(i) + 12} y={TY + 18} fontSize="13" fill="#334155">{i + 1}</text>
+          <text x={px(i) + 12} y={TY + 18} fontSize="13" fill="#e2e8f0">{i + 1}</text>
         </g>)}
         {frame(BX, BY, K, true)}
         <text x={BX + 14} y={BY + 22} fontSize="15" fill="#334155">4</text>

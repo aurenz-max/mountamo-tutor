@@ -88,7 +88,7 @@ function Display({ params, lumina }) {
               ? <rect key={k} x={r.x} y={r.y + (k + 0.5) * (r.h / folds) - 3} width={r.w} height="6" fill={CLOTH[1]} opacity="0.35" style={{ pointerEvents: 'none' }} />
               : <rect key={k} x={r.x + (k + 0.5) * (r.w / folds) - 4} y={r.y} width="8" height={r.h} fill={CLOTH[1]} opacity="0.35" style={{ pointerEvents: 'none' }} />))}
             {!open[i] && <g id={'ring-' + i} transform={`translate(${ring.x} ${ring.y})`}>
-              <circle r="22" fill="#fde047" stroke="#a16207" strokeWidth="5" />
+              <circle r="22" fill="#fde047" stroke="#ffe86e" strokeWidth="5" />
               <circle r="22" fill={Art.fill.sheen} />
               <circle r="9" fill={CLOTH[0]} stroke="#a16207" strokeWidth="3" />
             </g>}

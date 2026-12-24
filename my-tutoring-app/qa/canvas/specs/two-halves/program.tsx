@@ -31,11 +31,11 @@ function Display({ params, lumina }) {
         <defs>
           <clipPath id="thCutA"><rect x={-R - 20} y={-R - 20} width={across ? 2 * R + 40 : R + 20} height={across ? R + 20 : 2 * R + 40} /></clipPath>
           <clipPath id="thCutB"><rect x={across ? -R - 20 : 0} y={across ? 0 : -R - 20} width={across ? 2 * R + 40 : R + 20} height={across ? R + 20 : 2 * R + 40} /></clipPath>
-          <linearGradient id="thWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e7bd87" /><stop offset="1" stopColor="#c08a4e" /></linearGradient>
+          <linearGradient id="thWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#794923" /><stop offset="1" stopColor="#55371e" /></linearGradient>
         </defs>
         <Art.Scene w={W} h={H} place="lawn" decor={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect x="196" y="18" width="300" height="272" rx="26" fill="#000" opacity="0.2" /><rect x="190" y="10" width="300" height="272" rx="26" fill="url(#thWood)" stroke="#78350f" strokeWidth="4" /><rect x="192" y="12" width="296" height="268" rx="24" fill={Art.fill.shade} /><rect x="214" y="30" width="252" height="234" rx="18" fill="#fff7ed" stroke="#92400e" strokeWidth="3" />
+          <rect x="196" y="18" width="300" height="272" rx="26" fill="#000" opacity="0.2" /><rect x="190" y="10" width="300" height="272" rx="26" fill="url(#thWood)" stroke="#78350f" strokeWidth="4" /><rect x="192" y="12" width="296" height="268" rx="24" fill={Art.fill.shade} /><rect x="214" y="30" width="252" height="234" rx="18" fill="#fff7ed" stroke="#cbd5e1" strokeWidth="3" />
           <path d={across ? 'M 226 148 H 454' : 'M 340 42 V 252'} stroke="#92400e" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="9 8" />
           <g transform={`translate(${kept.x} ${kept.y})`}>{half(whole, 1)}</g>
           <rect x="28" y="308" width="632" height="146" rx="24" fill="#14532d" opacity="0.25" /><rect x="24" y="302" width="632" height="146" rx="24" fill="#fff7ed" stroke="#d6b98c" strokeWidth="3" /><rect x="24" y="302" width="632" height="146" rx="24" fill={Art.fill.shade} opacity="0.5" />

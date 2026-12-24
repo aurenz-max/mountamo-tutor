@@ -293,7 +293,7 @@ function Display({ params, lumina }) {
   const trayIcon = (v, cx, cy) => {
     const ink = '#f8fafc';
     if (rule === 'color') {
-      return <rect x={cx - 34} y={cy - 22} width="68" height="44" rx="10" fill={v === 'dark' ? '#3f3f46' : '#e7e5e4'} stroke={ink} strokeWidth="2.5" />;
+      return <rect x={cx - 34} y={cy - 22} width="68" height="44" rx="10" fill={v === 'dark' ? '#3f3f46' : '#e7e5e4'} stroke={Art.line(v === 'dark' ? '#3f3f46' : '#e7e5e4')} strokeWidth="2.5" />;
     }
     if (rule === 'size') {
       return v === 'small'
@@ -377,14 +377,14 @@ function Display({ params, lumina }) {
           <clipPath id="lens-clip"><circle cx="0" cy="0" r={LENS_R} /></clipPath>
         </defs>
         {/* the table */}
-        <rect x="0" y={TABLE_Y} width={W} height={TABLE_H} rx="14" fill="#7d8ba1" stroke="#cbd5e1" strokeWidth="1.5" />
+        <rect x="0" y={TABLE_Y} width={W} height={TABLE_H} rx="14" fill="#3a4a63" stroke="#cbd5e1" strokeWidth="1.5" />
         {hasLens && <circle id="lens-park" cx={PARK.x} cy={PARK.y} r={LENS_R + 4} fill="none" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 5" opacity="0.7" />}
         {/* the trays */}
         {trayVals.map((v, t) => {
           const r = tray(t);
           return (
             <g key={`tray-${t}`}>
-              <rect id={`tray-${t + 1}`} x={r.x} y={r.y} width={r.w} height={r.h} rx="16" fill="#a3aebe" stroke="#e2e8f0" strokeWidth="3" />
+              <rect id={`tray-${t + 1}`} x={r.x} y={r.y} width={r.w} height={r.h} rx="16" fill="#46566e" stroke="#cbd5e1" strokeWidth="3" />
               {showIcons && (
                 <g>
                   <rect x={r.x + r.w / 2 - 62} y={r.y + 12} width="124" height="66" rx="12" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />

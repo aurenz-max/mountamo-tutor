@@ -73,13 +73,13 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ltGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4d7c0f" /><stop offset="1" stopColor="#365314" /></linearGradient>
+          <linearGradient id="ltGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#112a1d" /><stop offset="1" stopColor="#0d1f15" /></linearGradient>
           <linearGradient id="ltShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.12" /><stop offset="1" stopColor="#000" stopOpacity="0.25" /></linearGradient>
         </defs>
         <g style={{ pointerEvents: 'none' }}>
           <rect width={W} height={H} fill="#0f172a" />
           <rect width={W} height={H} rx="14" fill="url(#ltGrass)" />
-          {leaves.map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}><path d="M 0 -40 Q 34 0 0 40 Q -34 0 0 -40 Z" fill="#65a30d" stroke="#3f6212" strokeWidth="2" /><path d="M 0 -36 V 36" stroke="#3f6212" strokeWidth="2" /><path d="M 0 -40 Q 34 0 0 40 Q -34 0 0 -40 Z" fill="url(#ltShade)" /></g>)}
+          {leaves.map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}><path d="M 0 -40 Q 34 0 0 40 Q -34 0 0 -40 Z" fill="#65a30d" stroke="#c3ff6e" strokeWidth="2" /><path d="M 0 -36 V 36" stroke="#3f6212" strokeWidth="2" /><path d="M 0 -40 Q 34 0 0 40 Q -34 0 0 -40 Z" fill="url(#ltShade)" /></g>)}
           {/* the card, with writing lines */}
           <rect x="166" y="34" width="360" height="392" rx="16" fill="#000" opacity="0.3" transform="translate(6 8)" />
           <rect x="166" y="34" width="360" height="392" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2.5" />
@@ -93,7 +93,7 @@ function Display({ params, lumina }) {
           {/* the child's own tracing */}
           {strokes.slice(0, done).map((st, s) => <path key={s} d={st.d} fill="none" stroke="#22d3ee" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />)}
           {partial && <path d={partial} fill="none" stroke="#22d3ee" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />}
-          {cur && <g transform={`translate(${cur.pts[0][0]} ${cur.pts[0][1]})`}><circle r="29" fill="#000" opacity="0.25" cy="3" /><circle r="28" fill="#22c55e" stroke="#14532d" strokeWidth="2.5" /><circle r="28" fill="url(#ltShade)" /></g>}
+          {cur && <g transform={`translate(${cur.pts[0][0]} ${cur.pts[0][1]})`}><circle r="29" fill="#000" opacity="0.25" cy="3" /><circle r="28" fill="#22c55e" stroke="#6effa3" strokeWidth="2.5" /><circle r="28" fill="url(#ltShade)" /></g>}
           {ways.flat().map(w => <circle key={w.id} id={w.id} cx={w.p[0]} cy={w.p[1]} r="3" fill="transparent" />)}
         </g>
         {/* the ladybug */}
@@ -104,7 +104,7 @@ function Display({ params, lumina }) {
             <circle cy="-15" r="8" fill="#1c1917" />
             <path d="M -4 -21 Q -9 -30 -13 -31 M 4 -21 Q 9 -30 13 -31" stroke="#1c1917" strokeWidth="2" fill="none" strokeLinecap="round" />
             {[-1, 1].map(k => <path key={k} d={`M ${k * 6} -8 L ${k * 20} -12 M ${k * 8} 0 L ${k * 22} 2 M ${k * 6} 8 L ${k * 19} 14`} stroke="#1c1917" strokeWidth="2.5" strokeLinecap="round" />)}
-            <ellipse rx="16" ry="18" fill="#dc2626" stroke="#450a0a" strokeWidth="2" />
+            <ellipse rx="16" ry="18" fill="#dc2626" stroke="#ff6e6e" strokeWidth="2" />
             <ellipse rx="16" ry="18" fill="url(#ltShade)" />
             <path d="M 0 -18 V 18" stroke="#450a0a" strokeWidth="2" />
             {[[-8, -7, 3.5], [8, -7, 3.5], [-9, 5, 3], [9, 5, 3], [-4, 13, 2.5], [4, 13, 2.5]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#1c1917" />)}

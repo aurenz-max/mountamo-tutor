@@ -57,18 +57,18 @@ function Display({ params, lumina }) {
           {/* a log cabin wall */}
           {Array.from({ length: 6 }, (_, i) => <g key={i}><rect y={i * 40 + 4} width={W} height="36" rx="14" fill="#fff" opacity="0.07" /><path d={`M 0 ${i * 40 + 42} H ${W}`} stroke="#4a2c12" strokeOpacity="0.5" strokeWidth="4" /></g>)}
           <Art.Glow x={W / 2} y={30} r={260} color="#fde68a" />
-          <ellipse cx="340" cy="412" rx="286" ry="40" fill="#fecaca" /><ellipse cx="340" cy="412" rx="266" ry="32" fill="none" stroke="#e11d48" strokeWidth="4" strokeDasharray="12 9" />
+          <ellipse cx="340" cy="412" rx="286" ry="40" fill="#782323" stroke="#fecaca" strokeWidth="2.5" /><ellipse cx="340" cy="412" rx="266" ry="32" fill="none" stroke="#e11d48" strokeWidth="4" strokeDasharray="12 9" />
         </g>
         {beds.map((b, i) => <g key={b} transform={`translate(${BX[i]} ${BASE}) scale(${K[b]})`} style={{ pointerEvents: 'none' }}>
           <Art.Shadow x={0} y={22} w={330} />
-          <path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="#e0a868" stroke="#5b3410" strokeWidth="5" /><path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="url(#tbShade)" />
+          <path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="#e0a868" stroke="#ffbb6e" strokeWidth="5" /><path d="M -136 18 V -176 Q -136 -216 -96 -216 Q 0 -250 96 -216 Q 136 -216 136 -176 V 18 Z" fill="url(#tbShade)" />
           <path d="M 0 -186 C -10 -198 -26 -200 -26 -212 C -24 -226 -6 -226 0 -214 C 6 -226 24 -226 26 -212 C 26 -200 10 -198 0 -186 Z" fill="#b45309" />
           <rect x="-116" y="-120" width="232" height="90" rx="10" fill="#f8fafc" /><path d="M -82 -94 Q -92 -150 -54 -148 Q 0 -156 54 -148 Q 92 -150 82 -94 Z" fill="#fff" stroke="#cbd5e1" strokeWidth="3" />
         </g>)}
         {bears.map((_, i) => i).filter(i => at[i] >= 0 && !(drag && drag.i === i)).map(bear)}
         {beds.map((b, i) => <g key={b} id={'bed-' + b} transform={`translate(${BX[i]} ${BASE}) scale(${K[b]})`} style={{ pointerEvents: 'none' }}>
           <path d="M -124 -78 Q 0 -98 124 -78 V -8 H -124 Z" fill={covers[i]} /><path d="M -124 -78 Q 0 -98 124 -78 V -8 H -124 Z" fill="url(#tbShade)" /><path d="M -124 -74 Q 0 -94 124 -74" fill="none" stroke="#fff" strokeWidth="14" />{[-80, -27, 27, 80].map(x => <circle key={x} cx={x} cy="-38" r="9" fill="#fff" opacity="0.6" />)}
-          <rect x="-144" y="-14" width="288" height="34" rx="7" fill="#e0a868" stroke="#5b3410" strokeWidth="5" />{[-1, 1].map(s => <circle key={s} cx={s * 136} cy="-18" r="13" fill="#f0c48a" stroke="#5b3410" strokeWidth="4" />)}
+          <rect x="-144" y="-14" width="288" height="34" rx="7" fill="#e0a868" stroke="#ffbb6e" strokeWidth="5" />{[-1, 1].map(s => <circle key={s} cx={s * 136} cy="-18" r="13" fill="#f0c48a" stroke="#ffc06e" strokeWidth="4" />)}
         </g>)}
         {free.map(bear)}
         <Art.Burst x={land.x} y={land.y + 30} kind="dust" play={land.n} />

@@ -66,8 +66,8 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }}>
           <Art.Shadow x={344} y={224} w={150} />
           {/* a washing machine between the baskets */}
-          <g transform="translate(340 100)"><rect x="-64" y="-84" width="128" height="206" rx="10" fill="#f8fafc" stroke="#94a3b8" strokeWidth="3" /><rect x="-64" y="-84" width="128" height="206" rx="10" fill={Art.fill.metal} opacity="0.35" /><rect x="-64" y="-84" width="128" height="30" rx="8" fill="#cbd5e1" /><circle cx="-42" cy="-69" r="8" fill="#64748b" /><circle cy="16" r="46" fill="#94a3b8" /><circle cy="16" r="36" fill="#1e293b" /><circle cy="16" r="36" fill={Art.fill.glass} /><path d="M -32 24 Q -14 12 4 24 T 34 22 Q 28 50 0 52 Q -26 48 -32 24 Z" fill="#64748b" /><path d="M -22 -2 Q -14 -16 2 -16" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="5" strokeLinecap="round" /></g>
-          <Art.Shadow x={340} y={432} w={560} /><rect x="66" y="324" width="548" height="106" rx="24" fill="#f8fafc" /><rect x="78" y="336" width="524" height="82" rx="16" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="12 9" />
+          <g transform="translate(340 100)"><rect x="-64" y="-84" width="128" height="206" rx="10" fill="#8fa3c0" stroke="#dbe7ff" strokeWidth="3" /><rect x="-64" y="-84" width="128" height="206" rx="10" fill={Art.fill.metal} opacity="0.35" /><rect x="-64" y="-84" width="128" height="30" rx="8" fill="#cbd5e1" /><circle cx="-42" cy="-69" r="8" fill="#64748b" /><circle cy="16" r="46" fill="#94a3b8" /><circle cy="16" r="36" fill="#1e293b" /><circle cy="16" r="36" fill={Art.fill.glass} /><path d="M -32 24 Q -14 12 4 24 T 34 22 Q 28 50 0 52 Q -26 48 -32 24 Z" fill="#64748b" /><path d="M -22 -2 Q -14 -16 2 -16" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="5" strokeLinecap="round" /></g>
+          <Art.Shadow x={340} y={432} w={560} /><rect x="66" y="324" width="548" height="106" rx="24" fill="#1c2b4a" /><rect x="78" y="336" width="524" height="82" rx="16" fill="none" stroke="#94a3b8" strokeWidth="3" strokeOpacity="0.8" strokeDasharray="12 9" />
           {BX.map(x => <g key={x}><Art.Shadow x={x} y={300} w={250} /><ellipse cx={x} cy={RIM} rx="122" ry="24" fill="#7c5428" /></g>)}
         </g>
         {all.filter(i => at[i] >= 0 && !isHeld(i)).map(one)}
@@ -76,7 +76,7 @@ function Display({ params, lumina }) {
           {[0.3, 0.55, 0.8].map(t => <path key={t} d={`M ${-122 + 20 * t} ${RIM + 122 * t} Q 0 ${RIM + 46 - 8 * t + 122 * t * 0.86} ${122 - 20 * t} ${RIM + 122 * t}`} fill="none" stroke="#8a5a2b" strokeOpacity="0.45" strokeWidth="3" />)}
           {[-84, -56, 56, 84].map(k => <path key={k} d={`M ${k * 1.02} ${RIM + 16} L ${k * 0.86} 300`} stroke="#8a5a2b" strokeOpacity="0.45" strokeWidth="3" />)}
           <path d={`M -122 ${RIM} Q 0 ${RIM + 46} 122 ${RIM}`} fill="none" stroke="#e8bd80" strokeWidth="13" strokeLinecap="round" />
-          <g transform="translate(0 250)"><rect x="-40" y="-46" width="80" height="92" rx="10" fill="#fffdf5" stroke="#8a5a2b" strokeWidth="3" />{sock({ colour: baskets[b] }, 0.76)}<rect x="-6" y="-58" width="12" height="26" rx="3" fill="#d6a46c" stroke="#78350f" strokeWidth="2" /></g>
+          <g transform="translate(0 250)"><rect x="-40" y="-46" width="80" height="92" rx="10" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="3" />{sock({ colour: baskets[b] }, 0.76)}<rect x="-6" y="-58" width="12" height="26" rx="3" fill="#d6a46c" stroke="#ffbb6e" strokeWidth="2" /></g>
         </Art.Bounce></g>)}
         {all.filter(i => at[i] < 0 && !isHeld(i)).map(one)}
         {puff && <Art.Burst x={puff.x} y={puff.y + (puff.b < 0 ? 46 : 0)} kind="dust" play={puff.n} />}

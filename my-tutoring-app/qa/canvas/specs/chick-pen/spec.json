@@ -13,7 +13,8 @@
     "An open build seen from above: fence pieces go anywhere in the yard. The goal asks whether any path of open squares, side to side, leads from a chick to the edge of the yard; the fox walks through any gap but not over a fence or through the pond. A tight pen, a wide pen, posts or long rails all pass.",
     "Fence pieces come in two directions (across and up) so no turning is needed. A piece put on a chick or in the pond goes back to the bin.",
     "Tapping the fox is a test the child may skip: it runs in along the gap, or prowls round the outside. Nothing before it shows whether the pen is closed.",
-    "Problem 1: one chick (the miss leaves one side open); problem 2: three chicks not in a line (the miss pens two and leaves one out); problem 3: a chick beside the pond with only a few pieces, so the pond has to be one side (the miss leaves the far side open)."
+    "Problem 1: one chick (the miss leaves one side open); problem 2: three chicks not in a line (the miss pens two and leaves one out); problem 3: a chick beside the pond with only a few pieces, so the pond has to be one side (the miss leaves the far side open).",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

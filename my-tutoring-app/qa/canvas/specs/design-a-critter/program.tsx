@@ -141,8 +141,8 @@ function Display({ params, lumina }) {
       {[[470, 60, 70], [560, 90, 60], [640, 110, 56], [400, 100, 50]].map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill={k % 2 ? '#15803d' : '#166534'} />)}
     </g>;
     return <g style={{ pointerEvents: 'none' }}>
-      <path d={`M 0 ${G - 20} Q 200 ${G - 50} 420 ${G - 18} T ${W} ${G - 30} V ${H} H 0 Z`} fill="#fbbf24" />
-      <path d={`M 0 ${G + 30} Q 300 ${G} ${W} ${G + 34} V ${H} H 0 Z`} fill="#f59e0b" />
+      <path d={`M 0 ${G - 20} Q 200 ${G - 50} 420 ${G - 18} T ${W} ${G - 30} V ${H} H 0 Z`} fill="#4c2e16" />
+      <path d={`M 0 ${G + 30} Q 300 ${G} ${W} ${G + 34} V ${H} H 0 Z`} fill="#432914" />
       <g transform="translate(360 300)"><rect x="-8" y="-60" width="16" height="64" rx="8" fill="#15803d" /><path d="M -8 -26 h -14 v -20" stroke="#15803d" strokeWidth="12" fill="none" strokeLinecap="round" /></g>
     </g>;
   };
@@ -183,7 +183,7 @@ function Display({ params, lumina }) {
           {backdrop()}
           <rect {...dnd.zone('critter')} x={ZONES.critter.x} y={ZONES.critter.y} width={ZONES.critter.w} height={ZONES.critter.h} fill="transparent" />
           {critter()}
-          {sinking && (place === 'ice' || place === 'desert') && <path d={`M ${pos.x - 80} ${pos.y + 20} Q ${pos.x} ${pos.y - 16} ${pos.x + 80} ${pos.y + 20} Z`} fill={place === 'ice' ? '#f8fafc' : '#f59e0b'} style={{ pointerEvents: 'none' }} />}
+          {sinking && (place === 'ice' || place === 'desert') && <path d={`M ${pos.x - 80} ${pos.y + 20} Q ${pos.x} ${pos.y - 16} ${pos.x + 80} ${pos.y + 20} Z`} fill={place === 'ice' ? '#f8fafc' : '#5a3a1a'} style={{ pointerEvents: 'none' }} />}
           {food()}
           <rect x="12" y="12" width="230" height="416" rx="16" fill="#0f172a" opacity="0.86" style={{ pointerEvents: 'none' }} />
           {ROWS.map(([s, label], r) => <text key={s} x="22" y={50 + r * 92} fontSize="15" fontWeight="700" fill="#cbd5e1" style={{ pointerEvents: 'none' }}>{label}</text>)}

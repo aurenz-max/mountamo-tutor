@@ -136,7 +136,7 @@ function Display({ params, lumina }) {
     <Panel title="Shade Shelter" caption="Drag posts and boards onto the grass. Tap a piece to turn it. Tap the sun to see its light.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="ss-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.18" /><stop offset="1" stopColor="#000" stopOpacity="0.22" /></linearGradient>
           <clipPath id="ss-clip"><rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom + GROUND - 12} rx="14" /></clipPath>
           <radialGradient id="ss-glow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.9" /><stop offset="1" stopColor="#fef9c3" stopOpacity="0" /></radialGradient>
@@ -144,12 +144,12 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom + GROUND - 12} rx="14" fill="url(#ss-sky)" />
         {/* far hills and trees in haze */}
-        <path d={`M ${BX - 14} ${bottom - 40} q 110 -50 220 -14 t 210 -8 t 186 4 V ${bottom} H ${BX - 14} Z`} fill="#86efac" opacity="0.35" style={{ pointerEvents: 'none' }} />
+        <path d={`M ${BX - 14} ${bottom - 40} q 110 -50 220 -14 t 210 -8 t 186 4 V ${bottom} H ${BX - 14} Z`} fill="#1f5a45" style={{ pointerEvents: 'none' }} />
         {[70, 600].map((x) => <text key={x} x={x} y={bottom - 6} fontSize="38" opacity="0.45" textAnchor="middle" style={{ pointerEvents: 'none' }}>🌳</text>)}
         {/* the sun's times of day for this problem, then the sun now */}
         {sunTimes.length > 1 && sunTimes.map((t, i) => { const p = sunAt(t); return <g key={t} style={{ pointerEvents: 'none' }}>
           {t !== now && sunPic(p.x, p.y, 18, true)}
-          <text x={p.x} y={p.y + (t === 'noon' ? 6 : -38)} dx={t === 'noon' ? 58 : 0} textAnchor="middle" fontSize="15" fill="#0f172a" opacity={t === now ? 1 : 0.7}>{t}</text>
+          <text x={p.x} y={p.y + (t === 'noon' ? 6 : -38)} dx={t === 'noon' ? 58 : 0} textAnchor="middle" fontSize="15" fill="#f1f5f9" opacity={t === now ? 1 : 0.7}>{t}</text>
         </g>; })}
         {sunPic(sun.x, sun.y, 22, false)}
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
@@ -159,7 +159,7 @@ function Display({ params, lumina }) {
         <g clipPath="url(#ss-clip)">{rayLines.map((r) => <path key={r.g} d={r.d} stroke="#facc15" strokeWidth="2.5" strokeOpacity="0.75" strokeDasharray="10 6" style={{ pointerEvents: 'none' }} />)}</g>
         {/* the ground, lit, with the shadow bands on it */}
         <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height={GROUND} fill="#65a30d" style={{ pointerEvents: 'none' }} />
-        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="6" fill="#84cc16" style={{ pointerEvents: 'none' }} />
+        <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="6" fill="#2f8a4c" style={{ pointerEvents: 'none' }} />
         {/* the bed and Buddy */}
         <g style={{ pointerEvents: 'none' }}>
           <ellipse cx={xOf(bed + bedW / 2)} cy={bottom + 8} rx={bedW * CELL / 2 + 4} ry="9" fill="#000" opacity="0.15" />
@@ -174,7 +174,7 @@ function Display({ params, lumina }) {
         </g>
         {/* every board square, unseen, so a play can aim at it */}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={xOf(c)} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
-        {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+        {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {b.pieces.map((p, i) => {
           if (b.held && b.held.id === p.id) return null;
           const r = b.rect(p);

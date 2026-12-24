@@ -113,7 +113,7 @@ function Display({ params, lumina }) {
     const sizes = taps.map(d => (drums.length === 1 || d === 'big' ? 17 : 10));
     const gap = 50, x0 = 496 - ((taps.length - 1) * gap) / 2;
     return taps.map((d, i) => <g key={i + '-' + d} className="edDot" transform={`translate(${x0 + i * gap} 392)`}>
-      <circle r={sizes[i]} fill="#fbbf24" stroke="#92400e" strokeWidth="2" /><circle cx={-sizes[i] * 0.3} cy={-sizes[i] * 0.3} r={sizes[i] * 0.3} fill="#fff" opacity="0.5" />
+      <circle r={sizes[i]} fill="#fbbf24" stroke="#ffd76e" strokeWidth="2" /><circle cx={-sizes[i] * 0.3} cy={-sizes[i] * 0.3} r={sizes[i] * 0.3} fill="#fff" opacity="0.5" />
     </g>);
   };
 
@@ -129,12 +129,12 @@ function Display({ params, lumina }) {
         </defs>
         <Art.Scene w={W} h={H} place="room" ground={224} wall="#fde9c8" window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          {Array.from({ length: 11 }, (_, i) => <rect key={i} x={i * 64 + 14} width="30" height="216" fill="#f5c98a" opacity="0.3" />)}
+          {Array.from({ length: 11 }, (_, i) => <rect key={i} x={i * 64 + 14} width="30" height="216" fill="#f5c98a" opacity="0.06" />)}
           {/* bunting across the wall */}
           <path d="M 20 34 Q 340 86 660 34" fill="none" stroke="#92400e" strokeWidth="2" />
           {Array.from({ length: 11 }, (_, i) => { const x = 50 + i * 58, y = 34 + 52 * (1 - Math.pow((x - 340) / 320, 2)) * 0.98; return <path key={i} d={`M ${x - 14} ${y - 2} L ${x + 14} ${y - 2} L ${x} ${y + 24} Z`} fill={['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7'][i % 5]} />; })}
           {/* the bear's mat and the child's rug */}
-          <Art.Shadow x={168} y={342} w={300} h={40} opacity={0.2} /><ellipse cx="168" cy="336" rx="146" ry="40" fill="#0d9488" /><ellipse cx="168" cy="336" rx="146" ry="40" fill={Art.fill.shade} opacity="0.5" /><ellipse cx="168" cy="336" rx="128" ry="32" fill="none" stroke="#99f6e4" strokeWidth="4" strokeDasharray="10 8" />
+          <Art.Shadow x={168} y={342} w={300} h={40} opacity={0.2} /><ellipse cx="168" cy="336" rx="146" ry="40" fill="#0b4a4e" /><ellipse cx="168" cy="336" rx="146" ry="40" fill={Art.fill.shade} opacity="0.5" /><ellipse cx="168" cy="336" rx="128" ry="32" fill="none" stroke="#99f6e4" strokeWidth="4" strokeDasharray="10 8" />
           <rect x="358" y="262" width="300" height="156" rx="20" fill="#000" opacity="0.15" /><rect x="354" y="256" width="300" height="156" rx="20" fill={rug} /><rect x="354" y="256" width="300" height="156" rx="20" fill={Art.fill.shade} opacity="0.5" /><rect x="368" y="270" width="272" height="128" rx="14" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="10 8" />
         </g>
 
@@ -143,10 +143,10 @@ function Display({ params, lumina }) {
           <rect x="30" y="74" width="276" height="300" rx="30" fill="transparent" />
           <g transform="translate(168 214)">
             {/* legs and body */}
-            {[-36, 36].map(x => <g key={x}><ellipse cx={x} cy="62" rx="26" ry="20" fill="#a16207" stroke="#713f12" strokeWidth="2" /><ellipse cx={x} cy="64" rx="14" ry="10" fill="#e7c78f" /></g>)}
-            <ellipse cy="30" rx="50" ry="46" fill="#b7791f" stroke="#713f12" strokeWidth="2" /><ellipse cy="36" rx="30" ry="28" fill="#e7c78f" />
-            {[-34, 34].map(x => <g key={x}><circle cx={x} cy="-82" r="20" fill="#a16207" stroke="#713f12" strokeWidth="2" /><circle cx={x} cy="-81" r="10" fill="#e7c78f" /></g>)}
-            <circle cy="-50" r="46" fill="#b7791f" stroke="#713f12" strokeWidth="2" /><circle cy="-50" r="46" fill="url(#edBall)" opacity="0.6" />
+            {[-36, 36].map(x => <g key={x}><ellipse cx={x} cy="62" rx="26" ry="20" fill="#a16207" stroke="#ffc46e" strokeWidth="2" /><ellipse cx={x} cy="64" rx="14" ry="10" fill="#e7c78f" /></g>)}
+            <ellipse cy="30" rx="50" ry="46" fill="#b7791f" stroke="#ffc46e" strokeWidth="2" /><ellipse cy="36" rx="30" ry="28" fill="#e7c78f" />
+            {[-34, 34].map(x => <g key={x}><circle cx={x} cy="-82" r="20" fill="#a16207" stroke="#ffc46e" strokeWidth="2" /><circle cx={x} cy="-81" r="10" fill="#e7c78f" /></g>)}
+            <circle cy="-50" r="46" fill="#b7791f" stroke="#ffc46e" strokeWidth="2" /><circle cy="-50" r="46" fill="url(#edBall)" opacity="0.6" />
             <ellipse cy="-34" rx="22" ry="17" fill="#f3dcae" />
             <circle cx="-16" cy="-58" r="6" fill="#1c1917" /><circle cx="16" cy="-58" r="6" fill="#1c1917" /><circle cx="-14" cy="-60" r="2" fill="#fff" /><circle cx="18" cy="-60" r="2" fill="#fff" />
             <ellipse cy="-41" rx="8" ry="6" fill="#1c1917" /><path d="M 0 -35 V -28 M -10 -25 Q 0 -18 10 -25" fill="none" stroke="#1c1917" strokeWidth="3" strokeLinecap="round" />
@@ -156,8 +156,8 @@ function Display({ params, lumina }) {
               const down2 = bearBeat && !curtain && (drums.length === 1 || bearBeat.d === side);
               return <g key={s + (down2 ? '-' + bearBeat.n : '')} className={down2 ? 'edPaw' : ''}>
                 <path d={`M ${s * 20} ${30} L ${s * 52} ${64}`} stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
-                <circle cx={s * 54} cy="66" r="6" fill="#fde68a" stroke="#78350f" strokeWidth="2" />
-                <ellipse cx={s * 40} cy="24" rx="15" ry="22" fill="#a16207" stroke="#713f12" strokeWidth="2" transform={`rotate(${s * -30} ${s * 40} 24)`} />
+                <circle cx={s * 54} cy="66" r="6" fill="#fde68a" stroke="#ffe26e" strokeWidth="2" />
+                <ellipse cx={s * 40} cy="24" rx="15" ry="22" fill="#a16207" stroke="#ffc46e" strokeWidth="2" transform={`rotate(${s * -30} ${s * 40} 24)`} />
               </g>;
             })}
           </g>
@@ -165,9 +165,9 @@ function Display({ params, lumina }) {
           {curtain && <g>
             <rect x="34" y="262" width="268" height="104" rx="8" fill="url(#edVelvet)" stroke="#450a0a" strokeWidth="2.5" />
             {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M ${50 + i * 33} 266 V 362`} stroke="#450a0a" strokeOpacity="0.35" strokeWidth="3" />)}
-            <rect x="26" y="252" width="284" height="16" rx="6" fill="#b45309" stroke="#451a03" strokeWidth="2" /><path d="M 34 362 Q 168 380 302 362" fill="none" stroke="#fbbf24" strokeWidth="5" />
+            <rect x="26" y="252" width="284" height="16" rx="6" fill="#b45309" stroke="#ffad6e" strokeWidth="2" /><path d="M 34 362 Q 168 380 302 362" fill="none" stroke="#fbbf24" strokeWidth="5" />
           </g>}
-          {playing && curtain && <g transform="translate(168 236)"><path d="M -24 -10 l 10 0 l 12 -12 v 44 l -12 -12 l -10 0 z" fill="#fef3c7" stroke="#92400e" strokeWidth="2" /><path d="M 8 -10 q 8 10 0 20 M 16 -18 q 14 18 0 36" fill="none" stroke="#fef3c7" strokeWidth="3" strokeLinecap="round" /></g>}
+          {playing && curtain && <g transform="translate(168 236)"><path d="M -24 -10 l 10 0 l 12 -12 v 44 l -12 -12 l -10 0 z" fill="#fef3c7" stroke="#ffe26e" strokeWidth="2" /><path d="M 8 -10 q 8 10 0 20 M 16 -18 q 14 18 0 36" fill="none" stroke="#fef3c7" strokeWidth="3" strokeLinecap="round" /></g>}
         </g>
 
         {/* the child's drums: the little drum first on the page */}

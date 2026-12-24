@@ -30,7 +30,7 @@ function Display({ params, lumina }) {
 
   const onPlate = id => { const z = dnd.at[id], f = friends[fids.indexOf(z)], k = dnd.inZone(z).indexOf(id); return { x: f.x + (k - (dnd.inZone(z).length - 1) / 2) * 50, y: f.y + 6 }; };
   const cookie = () => <g>
-    <circle r="34" fill="#d97706" stroke="#78350f" strokeWidth="4" />
+    <circle r="34" fill="#d97706" stroke="#ffbc6e" strokeWidth="4" />
     {[[-12, -10], [10, -14], [0, 6], [-16, 12], [15, 10]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="5" fill="#451a03" />)}
   </g>;
 
@@ -43,7 +43,7 @@ function Display({ params, lumina }) {
           {friends.map((f, i) => <Buddy key={i} id={fids[i] + '-face'} kind={f.kind} x={f.x} y={f.y} size={0.85} mood={munch[fids[i]] ? 'happy' : 'calm'} act={munch[fids[i]] ? 'eat' : null} actKey={munch[fids[i]] || 0} />)}
           {friends.map((f, i) => <Art.Burst key={'h' + i} x={f.x} y={f.y - 150} kind="hearts" play={munch[fids[i]] || 0} />)}
         </g>
-        {friends.map((f, i) => <ellipse key={i} {...dnd.zone(fids[i])} id={fids[i] + "-plate"} cx={f.x} cy={f.y + 4} rx="92" ry="22" fill="#f8fafc" stroke={dnd.hover === fids[i] ? '#22d3ee' : '#94a3b8'} strokeWidth={dnd.hover === fids[i] ? 5 : 3} />)}
+        {friends.map((f, i) => <ellipse key={i} {...dnd.zone(fids[i])} id={fids[i] + "-plate"} cx={f.x} cy={f.y + 4} rx="92" ry="22" fill="#24406b" stroke={dnd.hover === fids[i] ? '#22d3ee' : '#94a3b8'} strokeWidth={dnd.hover === fids[i] ? 5 : 3} />)}
         {friends.map((f, i) => <rect key={'hit' + i} {...dnd.zone(fids[i])} id={fids[i]} x={f.x - 100} y={f.y - 170} width="200" height="160" fill="transparent" />)}
         {cookies.map((c, i) => {
           const id = ids[i], held = dnd.held === id, p = dnd.pos(id, dnd.at[id] ? onPlate(id) : floor[id] || c);

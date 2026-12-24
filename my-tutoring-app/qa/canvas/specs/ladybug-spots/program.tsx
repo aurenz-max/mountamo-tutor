@@ -54,7 +54,7 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...draw.svg} style={{ ...draw.svg.style, width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place="lawn" decor={false} life={false}>
         <rect id="board" width={W} height={H} rx="14" fill="transparent" />
-        {leafClean && bugs === 1 && <g style={{ pointerEvents: 'none' }}><Art.Shadow x={LEAF.x + 8} y={LEAF.y + LEAF.ry - 8} w={LEAF.rx * 2} h={16} /><ellipse cx={LEAF.x} cy={LEAF.y} rx={LEAF.rx} ry={LEAF.ry} fill="#86efac" stroke="#15803d" strokeWidth="5" /><ellipse cx={LEAF.x} cy={LEAF.y} rx={LEAF.rx} ry={LEAF.ry} fill={Art.fill.shade} />
+        {leafClean && bugs === 1 && <g style={{ pointerEvents: 'none' }}><Art.Shadow x={LEAF.x + 8} y={LEAF.y + LEAF.ry - 8} w={LEAF.rx * 2} h={16} /><ellipse cx={LEAF.x} cy={LEAF.y} rx={LEAF.rx} ry={LEAF.ry} fill="#86efac" stroke="#6effa2" strokeWidth="5" /><ellipse cx={LEAF.x} cy={LEAF.y} rx={LEAF.rx} ry={LEAF.ry} fill={Art.fill.shade} />
           <path d={`M ${LEAF.x} ${LEAF.y - LEAF.ry + 10} V ${LEAF.y + LEAF.ry + 30}`} stroke="#15803d" strokeWidth="6" /></g>}
         {BUG.map(bug)}
         <g style={{ pointerEvents: 'none' }} fill="none" stroke="#1c1917" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round">

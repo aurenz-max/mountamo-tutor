@@ -73,7 +73,7 @@ function Display({ params, lumina }) {
     <Panel title="River Bridge" caption="Drag blocks from the bin onto the river. Drag a block back to the bin to take it off. Tap a tall block to turn it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 14} rx="14" fill="#bae6fd" />
+        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 14} rx="14" fill="#0e2a52" />
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         {/* the water, then the banks over it */}
         <rect x={BX + L * CELL} y={yOf(WATER)} width={gap * CELL} height={WATER * CELL} fill="#3b82f6" opacity="0.85" style={{ pointerEvents: 'none' }} />

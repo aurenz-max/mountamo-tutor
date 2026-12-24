@@ -19,12 +19,12 @@ function Display({ params, lumina }) {
     lumina.scene({ onTheRugs: friends.map(f => `a ${f.who} ${SAY[f.does]}`), lampShinesOn: lit === null ? 'nobody yet' : `the ${['left', 'middle', 'right'][lit]} rug` });
   }, [lit]);
 
-  const ears = (who, c, inner, line) => who === 'bunny' ? [-1, 1].map(s => <g key={s} transform={`rotate(${s * 12})`}><ellipse cx={s * 15} cy="-70" rx="13" ry="36" fill={c} stroke={line} strokeWidth="2.5" /><ellipse cx={s * 15} cy="-68" rx="6" ry="25" fill={inner} /></g>)
-    : who === 'bear' ? [-1, 1].map(s => <g key={s}><circle cx={s * 31} cy="-34" r="16" fill={c} stroke={line} strokeWidth="2.5" /><circle cx={s * 31} cy="-34" r="8" fill={inner} /></g>)
-    : [-1, 1].map(s => <path key={s} d={`M ${s * 10} -38 L ${s * 38} -62 L ${s * 43} -20 Z`} fill={c} stroke={line} strokeWidth="2.5" strokeLinejoin="round" />);
+  const ears = (who, c, inner, line) => who === 'bunny' ? [-1, 1].map(s => <g key={s} transform={`rotate(${s * 12})`}><ellipse cx={s * 15} cy="-70" rx="13" ry="36" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><ellipse cx={s * 15} cy="-68" rx="6" ry="25" fill={inner} /></g>)
+    : who === 'bear' ? [-1, 1].map(s => <g key={s}><circle cx={s * 31} cy="-34" r="16" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><circle cx={s * 31} cy="-34" r="8" fill={inner} /></g>)
+    : [-1, 1].map(s => <path key={s} d={`M ${s * 10} -38 L ${s * 38} -62 L ${s * 43} -20 Z`} fill={c} stroke={Art.line(c)} strokeWidth="2.5" strokeLinejoin="round" />);
   const head = (who, eyes, mouth) => {
     const [c, inner, line] = COAT[who];
-    return <g>{ears(who, c, inner, line)}<circle r="45" fill={c} stroke={line} strokeWidth="2.5" /><circle r="45" fill="url(#wzBall)" /><ellipse cy="15" rx="24" ry="18" fill={inner} opacity="0.85" />
+    return <g>{ears(who, c, inner, line)}<circle r="45" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><circle r="45" fill="url(#wzBall)" /><ellipse cy="15" rx="24" ry="18" fill={inner} opacity="0.85" />
       {eyes === 'shut' ? [-18, 18].map(x => <path key={x} d={`M ${x - 9} -5 Q ${x} 5 ${x + 9} -5`} fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />)
         : [-18, 18].map(x => <g key={x}><circle cx={x} cy={eyes === 'down' ? -2 : -7} r="6.5" fill="#1c1917" /><circle cx={x + 2} cy={eyes === 'down' ? 0 : -10} r="2.2" fill="#fff" /></g>)}
       <ellipse cy="7" rx="6" ry="4.5" fill={line} />
@@ -33,15 +33,15 @@ function Display({ params, lumina }) {
   };
   const body = (who, arms) => {
     const [c, inner, line] = COAT[who];
-    return <g><ellipse cy="0" rx="40" ry="46" fill={c} stroke={line} strokeWidth="2.5" /><ellipse cy="6" rx="23" ry="30" fill={inner} />
-      {[-1, 1].map(s => <g key={s}><ellipse cx={s * 27} cy="42" rx="20" ry="12" fill={c} stroke={line} strokeWidth="2.5" />{arms === 'up' ? <ellipse cx={s * 46} cy="-34" rx="10" ry="25" fill={c} stroke={line} strokeWidth="2.5" transform={`rotate(${s * 28} ${s * 46} -34)`} /> : <ellipse cx={s * 32} cy="-6" rx="10" ry="23" fill={c} stroke={line} strokeWidth="2.5" transform={`rotate(${s * 34} ${s * 32} -6)`} />}</g>)}</g>;
+    return <g><ellipse cy="0" rx="40" ry="46" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><ellipse cy="6" rx="23" ry="30" fill={inner} />
+      {[-1, 1].map(s => <g key={s}><ellipse cx={s * 27} cy="42" rx="20" ry="12" fill={c} stroke={Art.line(c)} strokeWidth="2.5" />{arms === 'up' ? <ellipse cx={s * 46} cy="-34" rx="10" ry="25" fill={c} stroke={Art.line(c)} strokeWidth="2.5" transform={`rotate(${s * 28} ${s * 46} -34)`} /> : <ellipse cx={s * 32} cy="-6" rx="10" ry="23" fill={c} stroke={Art.line(c)} strokeWidth="2.5" transform={`rotate(${s * 34} ${s * 32} -6)`} />}</g>)}</g>;
   };
   // Each action is drawn with its feet on 0,0.
   const scene = ({ who, does }) => {
     const [c, , line] = COAT[who];
     if (does === 'sleep') return <g transform="translate(16 0) scale(.92)">
-      <ellipse cx="22" cy="-34" rx="66" ry="30" fill={c} stroke={line} strokeWidth="2.5" /><g transform="translate(-40 -40) rotate(-74) scale(.92)">{head(who, 'shut')}</g>
-      <path d="M -14 -60 Q 40 -78 94 -42 L 98 -2 H -14 Z" fill="#818cf8" stroke="#3730a3" strokeWidth="2.5" /><path d="M -14 -60 Q 40 -78 94 -42 L 98 -2 H -14 Z" fill="url(#wzShade)" /><path d="M -14 -48 Q 40 -66 95 -30" fill="none" stroke="#e0e7ff" strokeWidth="7" />
+      <ellipse cx="22" cy="-34" rx="66" ry="30" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><g transform="translate(-40 -40) rotate(-74) scale(.92)">{head(who, 'shut')}</g>
+      <path d="M -14 -60 Q 40 -78 94 -42 L 98 -2 H -14 Z" fill="#818cf8" stroke="#6e7bff" strokeWidth="2.5" /><path d="M -14 -60 Q 40 -78 94 -42 L 98 -2 H -14 Z" fill="url(#wzShade)" /><path d="M -14 -48 Q 40 -66 95 -30" fill="none" stroke="#e0e7ff" strokeWidth="7" />
       <g className="wzDream" fill="none" stroke="#475569" strokeLinecap="round" strokeLinejoin="round"><path d="M 6 -98 h 16 l -16 17 h 16" strokeWidth="5" /><path d="M 36 -126 h 22 l -22 23 h 22" strokeWidth="6" /></g>
     </g>;
     if (does === 'jump') return <g><g className="wzJump"><g transform="translate(0 -96)">{body(who, 'up')}<g transform="translate(0 -68) scale(.9)">{head(who, 'open', 'open')}</g></g></g>
@@ -50,9 +50,9 @@ function Display({ params, lumina }) {
       <path d="M -78 -66 H 78 Q 76 -4 48 -2 H -48 Q -76 -4 -78 -66 Z" fill="#f8fafc" stroke="#64748b" strokeWidth="3" /><path d="M -78 -66 H 78 Q 76 -4 48 -2 H -48 Q -76 -4 -78 -66 Z" fill="url(#wzShade)" /><rect x="-84" y="-74" width="168" height="13" rx="6" fill="#e2e8f0" stroke="#64748b" strokeWidth="2.5" />
       {[[-62, -80, 15], [-38, -86, 18], [-8, -80, 14], [20, -86, 17], [48, -82, 18], [68, -76, 11], [-24, -142, 12], [0, -150, 14], [24, -142, 11]].map(([x, y, r], i) => <g key={i}><circle cx={x} cy={y} r={r} fill="#e0f2fe" stroke="#7dd3fc" strokeWidth="2" /><circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.22} fill="#fff" /></g>)}</g>;
     return <g><g transform="translate(0 -52)">{body(who)}</g><g transform="translate(0 -118) scale(.95)">{head(who, does === 'read' ? 'down' : 'open', does === 'eat' ? 'open' : does === 'cry' ? 'sad' : 'smile')}</g>
-      {does === 'eat' && <g transform="translate(26 -80) rotate(38)"><path d="M -34 -9 L 24 -13 Q 34 0 24 13 L -34 7 Q -40 0 -34 -9 Z" fill="#f97316" stroke="#9a3412" strokeWidth="2.5" /><path d="M -14 -10 V -2 M 4 -11 V -3" stroke="#9a3412" strokeWidth="2.5" />{[-24, 0, 24].map(r => <path key={r} d="M 28 0 q 16 -8 30 0 q -14 8 -30 0" fill="#16a34a" transform={`rotate(${r} 28 0)`} />)}</g>}
-      {does === 'read' && <g transform="translate(0 -44)"><path d="M 0 -14 Q -26 -30 -54 -18 V 26 Q -26 14 0 30 Q 26 14 54 26 V -18 Q 26 -30 0 -14 Z" fill="#2563eb" stroke="#1e3a8a" strokeWidth="3" strokeLinejoin="round" /><path d="M 0 -14 V 30" stroke="#1e3a8a" strokeWidth="3" /><path d="M -27 -10 l 4 8 l 9 1 l -6 6 l 2 9 l -9 -4 l -9 4 l 2 -9 l -6 -6 l 9 -1 Z" fill="#fde047" /></g>}
-      {does === 'cry' && [-1, 1].map(s => <path key={s} className="wzDrop" d={`M ${s * 24} -112 q 9 14 0 21 q -9 -7 0 -21 Z`} fill="#38bdf8" stroke="#0369a1" strokeWidth="1.5" />)}
+      {does === 'eat' && <g transform="translate(26 -80) rotate(38)"><path d="M -34 -9 L 24 -13 Q 34 0 24 13 L -34 7 Q -40 0 -34 -9 Z" fill="#f97316" stroke="#ffa96e" strokeWidth="2.5" /><path d="M -14 -10 V -2 M 4 -11 V -3" stroke="#9a3412" strokeWidth="2.5" />{[-24, 0, 24].map(r => <path key={r} d="M 28 0 q 16 -8 30 0 q -14 8 -30 0" fill="#16a34a" transform={`rotate(${r} 28 0)`} />)}</g>}
+      {does === 'read' && <g transform="translate(0 -44)"><path d="M 0 -14 Q -26 -30 -54 -18 V 26 Q -26 14 0 30 Q 26 14 54 26 V -18 Q 26 -30 0 -14 Z" fill="#2563eb" stroke="#6e9bff" strokeWidth="3" strokeLinejoin="round" /><path d="M 0 -14 V 30" stroke="#1e3a8a" strokeWidth="3" /><path d="M -27 -10 l 4 8 l 9 1 l -6 6 l 2 9 l -9 -4 l -9 4 l 2 -9 l -6 -6 l 9 -1 Z" fill="#fde047" /></g>}
+      {does === 'cry' && [-1, 1].map(s => <path key={s} className="wzDrop" d={`M ${s * 24} -112 q 9 14 0 21 q -9 -7 0 -21 Z`} fill="#38bdf8" stroke="#6ed2ff" strokeWidth="1.5" />)}
     </g>;
   };
   const RUGS = ['#f472b6', '#14b8a6', '#f59e0b'];

@@ -74,15 +74,15 @@ function Display({ params, lumina }) {
     <Panel title="Steps for Turtle" caption="Drag blocks from the bin onto the grass. Drag a block back to the bin to take it off. Tap a tall block to turn it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ts-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a7f3d0" /><stop offset="1" stopColor="#ecfccb" /></linearGradient>
+          <linearGradient id="ts-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="ts-rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a8a29e" /><stop offset="1" stopColor="#57534e" /></linearGradient>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 18} rx="14" fill="url(#ts-sky)" />
         {/* a hedge and two trees far back */}
         <g style={{ pointerEvents: 'none' }} opacity="0.55">
-          <ellipse cx={BX + 120} cy={bottom - 6} rx="140" ry="34" fill="#4ade80" />
-          <ellipse cx={BX + 420} cy={bottom - 4} rx="170" ry="28" fill="#4ade80" />
+          <ellipse cx={BX + 120} cy={bottom - 6} rx="140" ry="34" fill="#153423" stroke="#4ade80" strokeWidth="2.5" />
+          <ellipse cx={BX + 420} cy={bottom - 4} rx="170" ry="28" fill="#153423" stroke="#4ade80" strokeWidth="2.5" />
           <rect x={BX + 250} y={bottom - 150} width="14" height="150" fill="#92400e" /><circle cx={BX + 257} cy={bottom - 160} r="46" fill="#22c55e" />
         </g>
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />

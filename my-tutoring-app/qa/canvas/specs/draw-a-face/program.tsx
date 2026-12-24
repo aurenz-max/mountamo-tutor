@@ -50,7 +50,7 @@ function Display({ params, lumina }) {
           {given !== 'body' && <circle cx={HC.x} cy={HC.y} r={HR} fill="#fef3c7" />}
           {given === 'eyes' && [-30, 30].map(dx => <circle key={dx} cx={HC.x + dx} cy={HC.y - 22} r="7" fill="#57534e" />)}
         </g>
-        <Art.Shadow x={596} y={400} w={90} /><g transform="translate(590 380) rotate(-35)" style={{ pointerEvents: 'none' }}><rect x="-14" y="-60" width="28" height="100" rx="5" fill={crayon} stroke="#1c1917" strokeWidth="3" /><rect x="-14" y="-60" width="28" height="100" rx="5" fill={Art.fill.cylinder} /><path d="M -14 -60 L 0 -88 L 14 -60 Z" fill={crayon} stroke="#1c1917" strokeWidth="3" /><rect x="-14" y="-30" width="28" height="30" fill="#fff" opacity="0.35" /></g>
+        <Art.Shadow x={596} y={400} w={90} /><g transform="translate(590 380) rotate(-35)" style={{ pointerEvents: 'none' }}><rect x="-14" y="-60" width="28" height="100" rx="5" fill={crayon} stroke={Art.line(crayon)} strokeWidth="3" /><rect x="-14" y="-60" width="28" height="100" rx="5" fill={Art.fill.cylinder} /><path d="M -14 -60 L 0 -88 L 14 -60 Z" fill={crayon} stroke={Art.line(crayon)} strokeWidth="3" /><rect x="-14" y="-30" width="28" height="30" fill="#fff" opacity="0.35" /></g>
         <g style={{ pointerEvents: 'none' }} fill="none" stroke={crayon} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
           {draw.strokes.map((s, i) => (s.length < 3 ? <circle key={i} cx={s[0].x} cy={s[0].y} r="9" fill={crayon} /> : <path key={i} d={draw.path(s)} />))}
         </g>

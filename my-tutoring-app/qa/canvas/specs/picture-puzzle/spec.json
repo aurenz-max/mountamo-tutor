@@ -13,7 +13,8 @@
     "A place takes any piece, and a new piece sends the old one back.",
     "It climbs from two loose pieces, to three, to all four.",
     "Lines and colours that run on from one piece to the next show what fits.",
-    "12-17: restyled onto the art kit (Art.Scene table seen from above, a piece let go squashes with Art.Bounce and puffs Art.Burst dust); goals and plays unchanged."
+    "12-17: restyled onto the art kit (Art.Scene table seen from above, a piece let go squashes with Art.Bounce and puffs Art.Burst dust); goals and plays unchanged.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

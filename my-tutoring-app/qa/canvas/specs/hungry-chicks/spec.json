@@ -13,7 +13,8 @@
     "The chicks answer what they get, the same way for a right and a wrong try: a hungry chick bobs and cheeps with its beak wide open, a fed chick closes its eyes and sleeps, a pebble is spat back down. No word, tick or colour outside the chicks changes.",
     "Every chick eats any worm or berry, even one that is already full, so food given to the wrong chick is gone: the cost of the mistake is in the world, not in a verdict.",
     "Each miss is what a three-year-old does: lets go before the nest, gives both worms to the loudest chick, feeds the sleeping chick, gives a pebble because it looks like a snack.",
-    "Eval heal: no words on the first screen for a three-year-old; every food is 80px or more to grab, and every food is one kind of thing to drag."
+    "Eval heal: no words on the first screen for a three-year-old; every food is 80px or more to grab, and every food is one kind of thing to drag.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

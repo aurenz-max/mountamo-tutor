@@ -63,8 +63,8 @@ function Display({ params, lumina }) {
     const r = size(i), x = X[i], knotY = 300, cy = knotY - r * 1.15, c = colors[i % colors.length];
     return <g key={'b' + i} style={{ pointerEvents: 'none' }}>
       <path d={`M ${x} ${knotY} Q ${x - 10} ${knotY + 20} ${x} ${knotY + 38}`} fill="none" stroke="#e2e8f0" strokeWidth="3" />
-      {popped[i] ? <path d={`M ${x - 6} ${knotY} Q ${x - 34} ${knotY - 16} ${x - 40} ${knotY + 14} L ${x - 24} ${knotY + 6} L ${x - 20} ${knotY + 26} Q ${x - 8} ${knotY + 16} ${x} ${knotY + 6} Q ${x + 10} ${knotY + 20} ${x + 24} ${knotY + 24} L ${x + 24} ${knotY + 6} L ${x + 42} ${knotY + 8} Q ${x + 30} ${knotY - 18} ${x + 6} ${knotY} Z`} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" strokeLinejoin="round" /> : <g>
-        <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={c} stroke="#0f172a" strokeOpacity="0.35" strokeWidth="3" />
+      {popped[i] ? <path d={`M ${x - 6} ${knotY} Q ${x - 34} ${knotY - 16} ${x - 40} ${knotY + 14} L ${x - 24} ${knotY + 6} L ${x - 20} ${knotY + 26} Q ${x - 8} ${knotY + 16} ${x} ${knotY + 6} Q ${x + 10} ${knotY + 20} ${x + 24} ${knotY + 24} L ${x + 24} ${knotY + 6} L ${x + 42} ${knotY + 8} Q ${x + 30} ${knotY - 18} ${x + 6} ${knotY} Z`} fill={c} stroke={Art.line(c)} strokeOpacity="0.35" strokeWidth="3" strokeLinejoin="round" /> : <g>
+        <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={c} stroke={Art.line(c)} strokeOpacity="0.35" strokeWidth="3" />
         <ellipse cx={x} cy={cy} rx={r} ry={r * 1.15} fill={Art.fill.sheen} />
         <ellipse cx={x - r * 0.35} cy={cy - r * 0.45} rx={r * 0.18} ry={r * 0.3} fill="#fff" opacity="0.45" transform={`rotate(-25 ${x - r * 0.35} ${cy - r * 0.45})`} />
       </g>}
@@ -80,9 +80,9 @@ function Display({ params, lumina }) {
       <g style={{ pointerEvents: 'none' }}>
         <Art.Shadow x={x} y={438} w={100} />
         <rect x={x - 14} y={down ? 352 : 340} width="28" height="40" fill={Art.fill.metal} />
-        <rect x={x - 62} y={down ? 336 : 322} width="124" height="30" rx="15" fill="#f97316" stroke="#7c2d12" strokeWidth="4" />
+        <rect x={x - 62} y={down ? 336 : 322} width="124" height="30" rx="15" fill="#f97316" stroke="#ffa96e" strokeWidth="4" />
         <rect x={x - 62} y={down ? 336 : 322} width="124" height="30" rx="15" fill={Art.fill.shade} />
-        <rect x={x - 34} y="384" width="68" height="56" rx="8" fill="#64748b" stroke="#1e293b" strokeWidth="4" />
+        <rect x={x - 34} y="384" width="68" height="56" rx="8" fill="#64748b" stroke="#6ea9ff" strokeWidth="4" />
         <rect x={x - 34} y="384" width="68" height="56" rx="8" fill={Art.fill.cylinder} />
         {down && <Art.Burst x={x} y={390} kind="dust" play={1} size={0.7} />}
       </g>

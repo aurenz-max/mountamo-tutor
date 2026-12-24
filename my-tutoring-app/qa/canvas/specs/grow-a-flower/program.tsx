@@ -97,7 +97,7 @@ function Display({ params, lumina }) {
     const big = kind === 'sunflower', n = big ? 14 : 10, r = big ? 30 : 24, c = big ? '#facc15' : '#f472b6', mid = big ? '#78350f' : '#fde047';
     return <g>
       <g style={{ transform: `scale(${s})`, transition: T }}>
-        {Array.from({ length: n }, (_, k) => <ellipse key={k} cx="0" cy={-r * 0.62} rx={big ? 7 : 7} ry={r * 0.52} fill={c} stroke="#0f172a" strokeOpacity="0.15" transform={`rotate(${(360 / n) * k})`} />)}
+        {Array.from({ length: n }, (_, k) => <ellipse key={k} cx="0" cy={-r * 0.62} rx={big ? 7 : 7} ry={r * 0.52} fill={c} stroke={Art.line(c)} strokeOpacity="0.15" transform={`rotate(${(360 / n) * k})`} />)}
       </g>
       <circle r={open ? (big ? 15 : 10) : 9} fill={open ? mid : '#65a30d'} style={{ transition: F }} />
       {!open && <path d="M -9 2 Q 0 -16 9 2" fill="#4d7c0f" />}
@@ -117,7 +117,7 @@ function Display({ params, lumina }) {
         <rect x="-4" y="-100" width="8" height="100" rx="4" fill={stem} style={{ transition: F }} />
       </g>
       {[-1, 1].map(side => <g key={side} style={{ transform: `translate(0px, ${-h * 0.42}px) rotate(${side * (40 + leafDown)}deg)`, transition: T }}>
-        <path d="M 0 0 Q -18 -32 0 -58 Q 18 -32 0 0 Z" fill={green} stroke="#14532d" strokeOpacity="0.3" strokeWidth="1.5" style={{ transition: F }} />
+        <path d="M 0 0 Q -18 -32 0 -58 Q 18 -32 0 0 Z" fill={green} stroke={Art.line(green)} strokeOpacity="0.3" strokeWidth="1.5" style={{ transition: F }} />
         <path d="M 0 -4 L 0 -50" stroke="#14532d" strokeOpacity="0.3" strokeWidth="1.5" />
       </g>)}
       <g style={{ transform: `translate(0px, ${-h}px) rotate(${nod}deg)`, transition: T }}>
@@ -160,11 +160,11 @@ function Display({ params, lumina }) {
         <rect x="-52" y="-46" width="104" height="92" fill="transparent" />
         <g style={{ pointerEvents: 'none', transform: `rotate(${pouring ? -32 : 0}deg)`, transition: 'transform .25s ease' }}>
           <path d="M 18 6 L 56 -22 L 62 -16 L 26 14 Z" fill="url(#gfMetal)" stroke="#334155" strokeWidth="2" />
-          <ellipse cx="60" cy="-20" rx="5" ry="9" transform="rotate(40 60 -20)" fill="#94a3b8" stroke="#334155" strokeWidth="2" />
+          <ellipse cx="60" cy="-20" rx="5" ry="9" transform="rotate(40 60 -20)" fill="#94a3b8" stroke="#6eaaff" strokeWidth="2" />
           <path d="M -24 -24 Q -46 -24 -44 0 Q -42 16 -26 18" fill="none" stroke="#0e7490" strokeWidth="7" strokeLinecap="round" />
           <rect x="-28" y="-26" width="52" height="50" rx="9" fill={i % 2 ? '#14b8a6' : '#0ea5e9'} stroke="#0c4a6e" strokeWidth="2.5" />
           <rect x="-28" y="-26" width="52" height="50" rx="9" fill="url(#gfShade)" />
-          <ellipse cx="-2" cy="-26" rx="26" ry="6" fill="#7dd3fc" stroke="#0c4a6e" strokeWidth="2" />
+          <ellipse cx="-2" cy="-26" rx="26" ry="6" fill="#7dd3fc" stroke="#6ed0ff" strokeWidth="2" />
           <path d="M -18 -36 Q -2 -52 14 -36" fill="none" stroke="#0e7490" strokeWidth="6" strokeLinecap="round" />
           <rect x="-20" y="-14" width="10" height="28" rx="5" fill="#fff" opacity="0.3" />
         </g>
@@ -177,13 +177,13 @@ function Display({ params, lumina }) {
     <Panel title="Flower Garden" caption="Hold a watering can to pour. Let go to stop. Drag a pot to move it.">
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="gfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="0.7" stopColor="#bae6fd" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="gfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.7" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <radialGradient id="gfGlow"><stop offset="0" stopColor="#fef9c3" stopOpacity="0.95" /><stop offset="0.45" stopColor="#fde047" stopOpacity="0.45" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
           <linearGradient id="gfBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef08a" stopOpacity="0.55" /><stop offset="1" stopColor="#fef08a" stopOpacity="0" /></linearGradient>
           <linearGradient id="gfShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <linearGradient id="gfClay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c2410c" /><stop offset="0.35" stopColor="#ea7a45" /><stop offset="1" stopColor="#9a3412" /></linearGradient>
           <linearGradient id="gfMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#64748b" /></linearGradient>
-          <linearGradient id="gfWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#92400e" /><stop offset="1" stopColor="#78350f" /></linearGradient>
+          <linearGradient id="gfWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#351d0f" /><stop offset="1" stopColor="#2c180d" /></linearGradient>
           <filter id="gfSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
         </defs>
         <style>{`.gfRays{transform-origin:600px 70px;animation:gfSpin 24s linear infinite}@keyframes gfSpin{to{transform:rotate(360deg)}}
@@ -203,12 +203,12 @@ function Display({ params, lumina }) {
           <g className="gfCloud" fill="#fff" opacity="0.95"><circle cx="300" cy="64" r="20" /><circle cx="326" cy="54" r="26" /><circle cx="354" cy="66" r="18" /><rect x="296" y="64" width="62" height="20" rx="10" /></g>
           <g className="gfCloud" fill="#fff" opacity="0.8" style={{ animationDuration: '40s' }}><circle cx="440" cy="34" r="13" /><circle cx="458" cy="28" r="17" /><circle cx="476" cy="36" r="12" /></g>
           {/* far hills in haze, then the fence and the grass */}
-          <path d="M 0 300 Q 140 230 300 280 T 680 250 V 340 H 0 Z" fill="#86efac" opacity="0.55" />
-          <path d="M 0 320 Q 200 270 420 310 T 680 300 V 360 H 0 Z" fill="#4ade80" opacity="0.6" />
+          <path d="M 0 300 Q 140 230 300 280 T 680 250 V 340 H 0 Z" fill="#143b45" />
+          <path d="M 0 320 Q 200 270 420 310 T 680 300 V 360 H 0 Z" fill="#153423" opacity="0.6" />
           {Array.from({ length: 12 }, (_, k) => <g key={k}><rect x={262 + k * 34} y="282" width="18" height="70" rx="3" fill="#f8fafc" /><path d={`M ${262 + k * 34} 284 l 9 -10 l 9 10`} fill="#f8fafc" /></g>)}
           <rect x="256" y="300" width="420" height="9" fill="#e2e8f0" /><rect x="256" y="330" width="420" height="9" fill="#e2e8f0" />
-          <path d={`M 0 352 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#22c55e" />
-          <path d={`M 0 352 H ${W} V 366 H 0 Z`} fill="#4ade80" />
+          <path d={`M 0 352 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
+          <path d={`M 0 352 H ${W} V 366 H 0 Z`} fill="#153423" />
           {Array.from({ length: 34 }, (_, k) => <path key={k} d={`M ${8 + k * 20} ${448 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
           <path className="gfBeamPulse" d="M 572 96 L 300 412 L 670 412 L 628 96 Z" fill="url(#gfBeam)" />
         </g>
@@ -222,7 +222,7 @@ function Display({ params, lumina }) {
           <rect x="40" y="172" width="196" height="254" rx="4" fill="#1c1917" />
           <path d="M 40 172 H 236 V 196 H 40 Z" fill="#000" opacity="0.4" />
           <rect x="52" y="238" width="172" height="8" rx="2" fill="#44403c" />
-          <path d="M 70 238 l 6 -22 h 20 l 6 22 Z M 180 238 v -40 M 172 198 h 16 M 188 238 l 10 -30" fill="#57534e" stroke="#57534e" strokeWidth="4" />
+          <path d="M 70 238 l 6 -22 h 20 l 6 22 Z M 180 238 v -40 M 172 198 h 16 M 188 238 l 10 -30" fill="#57534e" stroke="#cbd5e1" strokeWidth="4" />
         </g>
         <rect {...dnd.zone('shed')} x={ZONES.shed.x + 6} y={ZONES.shed.y} width={ZONES.shed.w - 12} height={ZONES.shed.h - 2} fill="transparent" />
         <rect {...dnd.zone('garden')} x={ZONES.garden.x} y={ZONES.garden.y} width={ZONES.garden.w - 6} height={ZONES.garden.h - 2} fill="transparent" />

@@ -44,11 +44,11 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="qlLid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#64748b" /><stop offset="0.3" stopColor="#f1f5f9" /><stop offset="0.6" stopColor="#cbd5e1" /><stop offset="1" stopColor="#475569" /></linearGradient>
-          <linearGradient id="qlWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d6a46c" /><stop offset="1" stopColor="#9a6534" /></linearGradient>
+          <linearGradient id="qlWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6a411f" /><stop offset="1" stopColor="#412a16" /></linearGradient>
         </defs>
         <Art.Scene w={W} h={H} place="kitchen" ground={116} window={false}>
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M 0 116 H ${W} V ${H} H 0 Z`} fill="url(#qlWood)" /><path d={`M 0 116 H ${W} V ${H} H 0 Z`} fill={Art.fill.woodLight} opacity="0.45" /><rect y="110" width={W} height="10" fill="#e8c08e" /><rect y="118" width={W} height="10" fill="#000" opacity="0.12" />
+          <path d={`M 0 116 H ${W} V ${H} H 0 Z`} fill="url(#qlWood)" /><path d={`M 0 116 H ${W} V ${H} H 0 Z`} fill={Art.fill.woodLight} opacity="0.45" /><rect y="110" width={W} height="10" fill="#633c1d" /><rect y="118" width={W} height="10" fill="#000" opacity="0.12" />
           {Array.from({ length: 5 }, (_, i) => <path key={i} d={`M 0 ${150 + i * 64} Q 340 ${140 + i * 64} ${W} ${156 + i * 64}`} fill="none" stroke="#7c4a1e" strokeOpacity="0.25" strokeWidth="2" />)}
           <Art.Shadow x={340} y={426} w={620} h={12} /><rect x="30" y="294" width="620" height="134" rx="26" fill="#fb7185" /><rect x="30" y="294" width="620" height="134" rx="26" fill={Art.fill.shade} /><rect x="42" y="306" width="596" height="110" rx="18" fill="none" stroke="#ffe4e6" strokeWidth="4" strokeDasharray="14 10" />
           <ellipse id="beside" cx={BESIDE.x} cy={BESIDE.y + 4} rx="94" ry="40" fill="#000" fillOpacity="0.08" stroke="#7c4a1e" strokeWidth="3" strokeDasharray="10 8" />
@@ -57,7 +57,7 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }} transform={`translate(${LID.x} ${LID.y + 6})`}>{open ? plate(n, under, spread) : <g><Art.Shadow x={0} y={26} w={188} h={15} /><ellipse cy="4" rx="92" ry="34" fill="#cbd5e1" /></g>}</g>
         <g id="lid" onClick={look} style={{ cursor: 'pointer', transform: `translate(${LID.x}px, ${open ? LID.y - 116 : LID.y}px) rotate(${open ? -10 : 0}deg)`, transition: 'transform .3s ease-out' }}><Art.Bounce play={looks} kind="wobble">
           <path d="M -90 6 Q -88 -86 0 -88 Q 88 -86 90 6 Q 0 44 -90 6 Z" fill="url(#qlLid)" stroke="#334155" strokeWidth="2.5" /><path d="M -90 6 Q 0 44 90 6" fill="none" stroke="#f8fafc" strokeWidth="5" /><path d="M -58 -14 Q -50 -60 -14 -70" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity="0.8" />
-          <circle cy="-98" r="13" fill="#fbbf24" stroke="#92400e" strokeWidth="2.5" /><circle cy="-98" r="13" fill={Art.fill.sheen} />
+          <circle cy="-98" r="13" fill="#fbbf24" stroke="#ffd76e" strokeWidth="2.5" /><circle cy="-98" r="13" fill={Art.fill.sheen} />
         </Art.Bounce></g>
         {order.map((c, i) => {
           const p = pick === i ? BESIDE : home(i);

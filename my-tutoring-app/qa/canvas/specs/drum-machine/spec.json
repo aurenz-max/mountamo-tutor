@@ -13,7 +13,8 @@
     "The song is never shown, only played, as often as the child likes. The plays below are the building taps; a child taps the friend first to hear it.",
     "Needs sound: a player who cannot hear cannot do it.",
     "The child can play their own song and compare by ear. Nothing on screen compares the two.",
-    "Each wrong attempt has the right sounds in another order, or changes the last one."
+    "Each wrong attempt has the right sounds in another order, or changes the last one.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

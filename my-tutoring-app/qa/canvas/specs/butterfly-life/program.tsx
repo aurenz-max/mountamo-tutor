@@ -137,12 +137,12 @@ function Display({ params, lumina }) {
     <Panel title="Butterfly Garden" caption="Tap the sun to let a day go by. Drag the caterpillar or butterfly.">
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="blSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.8" stopColor="#e0f2fe" /><stop offset="1" stopColor="#f0fdf4" /></linearGradient>
+          <linearGradient id="blSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.8" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="blLeaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#15803d" /><stop offset="1" stopColor="#4ade80" /></linearGradient>
           <linearGradient id="blWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fdba74" /><stop offset="1" stopColor="#ea580c" /></linearGradient>
           <radialGradient id="blJade" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#bbf7d0" /><stop offset="1" stopColor="#16a34a" /></radialGradient>
           <radialGradient id="blSun"><stop offset="0" stopColor="#fefce8" stopOpacity="0.95" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
-          <linearGradient id="blBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#57341a" /><stop offset="0.5" stopColor="#8b5a2b" /><stop offset="1" stopColor="#4a2c14" /></linearGradient>
+          <linearGradient id="blBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#25160b" /><stop offset="0.5" stopColor="#3b2512" /><stop offset="1" stopColor="#1f1309" /></linearGradient>
         </defs>
         <style>{`.blCrawl{animation:blCrawl 1.2s ease-in-out infinite alternate}@keyframes blCrawl{to{transform:scaleX(1.06) translateX(3px)}}
 .blWingL{transform-box:fill-box;transform-origin:100% 50%;animation:blFlapL .35s ease-in-out infinite alternate}@keyframes blFlapL{to{transform:scaleX(.35)}}
@@ -155,12 +155,12 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} rx="14" fill="url(#blSky)" />
         <g style={{ pointerEvents: 'none' }}>
           <g fill="#fff" opacity="0.9"><circle cx="300" cy="64" r="18" /><circle cx="324" cy="54" r="24" /><circle cx="350" cy="66" r="16" /></g>
-          <path d="M 0 360 Q 200 310 420 350 T 680 330 V 420 H 0 Z" fill="#86efac" opacity="0.7" />
+          <path d="M 0 360 Q 200 310 420 350 T 680 330 V 420 H 0 Z" fill="#153423" opacity="0.7" />
           {/* the tree whose twig reaches in from the right */}
           <path d="M 640 460 C 650 330 640 200 660 0 H 690 V 460 Z" fill="url(#blBark)" />
           <path d="M 664 120 C 620 126 560 130 500 120" stroke="#6b4423" strokeWidth="12" fill="none" strokeLinecap="round" />
           <path d="M 560 128 q -10 -24 -30 -30" stroke="#6b4423" strokeWidth="6" fill="none" strokeLinecap="round" />
-          <path d={`M 0 410 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#22c55e" />
+          <path d={`M 0 410 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
           {Array.from({ length: 34 }, (_, k) => <path key={k} d={`M ${8 + k * 20} ${452 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
           {/* the milkweed */}
           <g className="blSway">
