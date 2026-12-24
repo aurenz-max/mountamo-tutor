@@ -122,8 +122,9 @@ export class CanvasStage {
       // A drawn scene or a thing to turn that the page asked for, sent the way the host sends it (`CanvasFrame`).
       for (const name of await page.evaluate(() => (window as unknown as { __lumina?: { drawn?: string[] } }).__lumina?.drawn ?? [])) {
         const read = (path: string) => { const file = join(process.cwd(), 'public', path); return existsSync(file) ? readFileSync(file) : null; };
-        const live = name.startsWith('live/'), text = read(live ? `live-canvas/${name.slice(5)}.json` : name.startsWith('spin/') ? `drawn-spins/${name.slice(5)}.json` : `drawn-scenes/${name}.json`);
+        const live = name.startsWith('live/'), text = read(live ? `live-canvas/${name.slice(5)}.json` : name.startsWith('view/') ? `views/${name.slice(5)}.json` : name.startsWith('spin/') ? `drawn-spins/${name.slice(5)}.json` : `drawn-scenes/${name}.json`);
         const art = text ? JSON.parse(text.toString('utf8')) : null, bytes = live && art?.file ? read(art.file)?.toString('base64') : undefined;
+        if (art && name.startsWith('view/')) for (const v of Object.values(art.views as Record<string, { file: string; src?: string }>)) v.src = `data:image/webp;base64,${read(`views/${v.file}`)?.toString('base64') ?? ''}`;
         await page.evaluate(({ data, bytes }) => new Promise<void>(done => {
           if (bytes && data.art) data.art.bytes = Uint8Array.from(atob(bytes), c => c.charCodeAt(0)).buffer;
           window.postMessage({ source: 'lumina-host', kind: 'drawn', data }, '*'); setTimeout(done, 400);

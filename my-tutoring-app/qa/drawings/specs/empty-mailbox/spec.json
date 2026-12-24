@@ -1,0 +1,25 @@
+{
+ "id": "empty-mailbox",
+ "words": [
+  "mailbox",
+  "letter box",
+  "open mailbox"
+ ],
+ "emoji": [
+  "📭"
+ ],
+ "kind": "object",
+ "subject": "a blue mailbox on a wooden post, open and empty",
+ "about": "The mail carrier puts your letters in it.",
+ "shows": [
+  "mail",
+  "home",
+  "community",
+  "empty and full"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "letters come to it at your house",
+  "stand_in": "📭"
+ }
+}

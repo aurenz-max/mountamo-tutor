@@ -1,0 +1,26 @@
+{
+ "id": "checkered-flag",
+ "words": [
+  "checkered flag",
+  "racing flag",
+  "finish flag",
+  "flag"
+ ],
+ "emoji": [
+  "🏁"
+ ],
+ "kind": "object",
+ "subject": "a black and white checkered flag",
+ "about": "It is waved at the end of a race.",
+ "shows": [
+  "racing",
+  "finish",
+  "patterns",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "someone waves it when a race is over",
+  "stand_in": "🏁"
+ }
+}

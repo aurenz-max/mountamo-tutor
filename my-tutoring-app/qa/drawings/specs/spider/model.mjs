@@ -37,3 +37,4 @@ export function paint(name, u, up, side, p) {
   return spot ? ['pale', 1.35] : top && z < leaf ? ['dark', 1.5 * h] : top && z < leaf + 0.018 ? ['pale', 1.1] : ['brown', h * (0.95 + 0.2 * Math.sin(x * 40 + z * 20))];
 }
 export const creature = { view: { from: [-4.2, 3.1, 5.8], to: [-0.05, 0.24, 0], fov: 16.5, size: 1000 }, motion: { seconds: 0.9, frames: 18 }, still: 0.15, step: 0.055, fill: 0.3, build, mats, paint, base: 'brown', cell: 0.0074 };
+export { views } from './views.mjs';

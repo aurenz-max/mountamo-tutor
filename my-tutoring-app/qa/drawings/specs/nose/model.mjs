@@ -17,3 +17,4 @@ export function build() {
 export const mats = people('tan');
 export const paint = (name, u, up, side, p) => { const d = Math.min(...[-1, 1].map((s) => Math.hypot((p[0] - s * 0.225) / 0.125, (p[2] - 0.29) / 0.21))), low = Math.max(0, Math.min(1, (-0.3 - p[1]) / 0.14)); return ['skin', (1 + 1.4 * low) * (p[1] < -0.12 ? 0.07 + 0.93 * Math.min(1, d) ** 6 : 1)]; };
 export const creature = { view: { from: [-2.6, -2.6, 8.4], to: [0, 0.32, 0], fov: 17, size: 800 }, floating: true, fill: 0.42, build, mats, paint, base: 'skin', cell: 0.014 };
+export { views } from './views.mjs';

@@ -12,3 +12,4 @@ export function build() {
   m.part('vine', () => { const p = smooth([[0.05, 1.6, 0.12], [-0.3, 1.74, 0.35], [-0.62, 1.66, 0.62], [-0.8, 1.42, 0.86]], 16), curl = Array.from({ length: 44 }, (_, i) => { const a = i * 0.36, r = 0.11 - i * 0.0012; return [-0.8 - 0.02 + r * Math.cos(a) - 0.11, 1.42 - i * 0.012, 0.88 + r * Math.sin(a) + 0.02 + i * 0.006]; }); tube(m, [...p, ...curl.slice(3)], 0.022, paint('#5f9a30', 0.3), { n: 10, up: [0, 1, 0], over: ['pumpkin', 'stalk'] }); });
   return m;
 }
+export { views } from './views.mjs';

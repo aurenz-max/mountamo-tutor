@@ -77,13 +77,14 @@ var lumina = {
   // tutor to say it once (agent-kit/canvas/CanvasFrame.tsx 'say'), so every word is in the tutor's voice. Letters,
   // spaces, hyphens and apostrophes only, 40 characters at most.
   // A letter's sound or name, for a canvas about sounds: lumina.say({ sound: 't' }) or lumina.say({ name: 't' }). A word said slowly, for joining its sounds: lumina.say({ slow: 'sun' }).
-  say: function (word) { if (word && typeof word === 'object') { if (word.slow) { var s = String(word.slow).toLowerCase(); if (!/^[a-z]{1,12}$/.test(s)) return; window.__lumina.says.push({ slow: s }); __post('say', { slow: s }); return; } var k = word.name ? 'name' : 'sound', l = String(word[k] || '').toLowerCase(); if (!/^[a-z]$/.test(l)) return; var o = {}; o[k] = l; window.__lumina.says.push(o); __post('say', o); return; } var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); },
+  // A part of a thing shown with the kit's Views, its name and one short sentence from our own list: lumina.say({ part: 'Bucket', of: 'excavator' }).
+  say: function (word) { if (word && typeof word === 'object') { if (word.part) { var q = { part: String(word.part).slice(0, 40), of: String(word.of || '').slice(0, 60) }; window.__lumina.says.push(q); __post('say', q); return; } if (word.slow) { var s = String(word.slow).toLowerCase(); if (!/^[a-z]{1,12}$/.test(s)) return; window.__lumina.says.push({ slow: s }); __post('say', { slow: s }); return; } var k = word.name ? 'name' : 'sound', l = String(word[k] || '').toLowerCase(); if (!/^[a-z]$/.test(l)) return; var o = {}; o[k] = l; window.__lumina.says.push(o); __post('say', o); return; } var w = String(word == null ? '' : word).replace(/[^A-Za-z' -]/g, '').replace(/\\s+/g, ' ').trim().slice(0, 40); if (!w) return; window.__lumina.says.push(w); __post('say', w); },
   // Ask the host for the child's voice (12-12). While listening, the host posts how loud the child is (0-1) and the
   // words it heard; the kit's useVoice and useHeard read them. The host shows the child it is listening.
   listen: function (on) { on = !!on; if (window.__lumina.listening === on) return; window.__lumina.listening = on; __post('listen', on); },
-  // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes) or, as spin/<id>, a thing to turn (Spin) or, as live/<id>, live 3D (Live3D). The page has no network, so the host
+  // Ask the host for a drawn scene (the kit's DrawnScene, qa/drawings/scenes) or, as spin/<id>, a thing to turn (Spin) or, as live/<id>, live 3D (Live3D), or, as view/<id>, the pictures of a thing's three views and the shapes of its parts (Views). The page has no network, so the host
   // fetches the file and posts it back.
-  drawn: function (name) { name = String(name); if (!/^(spin\\/|live\\/)?[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); },
+  drawn: function (name) { name = String(name); if (!/^(spin\\/|live\\/|view\\/)?[a-z0-9-]{1,60}$/.test(name) || window.__lumina.drawn.indexOf(name) >= 0) return; window.__lumina.drawn.push(name); __post('drawn', name); },
   // Ask the host for the drawings of these emoji (the kit's Drawn, components/lumina/things). Answered in one message.
   pics: function (list) { list = list.filter(function (e) { return window.__lumina.pics.indexOf(e) < 0; }).slice(0, 60); if (!list.length) return; window.__lumina.pics = window.__lumina.pics.concat(list); __post('pics', list); }
 };
@@ -153,7 +154,8 @@ window.addEventListener('message', function (e) {
     window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = []; window.__lumina.heard = []; window.__lumina.voiceHeard = []; window.__lumina.voice = 0;
     show(m.data && typeof m.data === 'object' ? m.data : {});
   });
-  new ResizeObserver(function () { __post('height', document.documentElement.scrollHeight); }).observe(document.body);
+  // The page's own content, not its window: the window starts at 520 and would never get smaller, which left a black space under a wide picture on a phone.
+  new ResizeObserver(function () { __post('height', document.body.scrollHeight); }).observe(document.body);
 })();`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:">

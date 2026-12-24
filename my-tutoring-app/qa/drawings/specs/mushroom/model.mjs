@@ -18,3 +18,4 @@ export function build() {
   m.part('grass', () => { const rnd = dice(5); green.forEach((g, k) => { const faces = []; for (let i = 0; i < 26; i++) { const a = rnd() * 2 * Math.PI, r = 0.42 + rnd() * 0.45, x = r * Math.cos(a) * 1.3, z = r * Math.sin(a) * 0.8 + 0.2, h = 0.2 + rnd() * 0.32, b = (rnd() - 0.5) * 0.3, w = 0.035; if (z < 0.25 && Math.abs(x) < 0.5) continue; faces.push({ kind: 'cap', holes: [], n: m.dir([0, 0.5, 0.86]), p: [[x - w, 0, z], [x + w, 0, z], [x + w * 0.6 + b * 0.5, h * 0.6, z], [x + b, h, z], [x - w * 0.6 + b * 0.5, h * 0.6, z]] }); } m.keep({ faces, mat: g, over: ['stalk', ...(k ? [`g${k - 1}`] : [])], tag: `g${k}`, noShadow: true }); }); });
   return m;
 }
+export { views } from './views.mjs';

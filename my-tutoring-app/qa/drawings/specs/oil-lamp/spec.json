@@ -1,0 +1,26 @@
+{
+ "id": "oil-lamp",
+ "words": [
+  "oil lamp",
+  "clay lamp",
+  "diya",
+  "lamp"
+ ],
+ "emoji": [
+  "🪔"
+ ],
+ "kind": "object",
+ "subject": "a small clay oil lamp with a flame",
+ "about": "A clay bowl of oil with a wick that burns.",
+ "shows": [
+  "light",
+  "festivals",
+  "Diwali",
+  "flame"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it is a little clay bowl with a flame",
+  "stand_in": "🪔"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "mirror",
+ "words": [
+  "mirror",
+  "hand mirror"
+ ],
+ "emoji": [
+  "🪞"
+ ],
+ "kind": "object",
+ "subject": "an oval mirror in a gold frame on a stand",
+ "about": "You look in it and see yourself.",
+ "shows": [
+  "home",
+  "reflection",
+  "bedroom",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you look in it and see yourself",
+  "stand_in": "🪞"
+ }
+}

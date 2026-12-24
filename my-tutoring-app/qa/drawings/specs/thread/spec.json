@@ -1,0 +1,25 @@
+{
+ "id": "thread",
+ "words": [
+  "thread",
+  "spool of thread",
+  "sewing thread"
+ ],
+ "emoji": [
+  "🧵"
+ ],
+ "kind": "object",
+ "subject": "a spool of red thread with a needle",
+ "about": "You sew cloth with it.",
+ "shows": [
+  "sewing",
+  "clothes",
+  "tools",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you sew clothes with it and a needle",
+  "stand_in": "🧵"
+ }
+}

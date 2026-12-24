@@ -34,6 +34,8 @@ export const PEOPLE = [
   ['bearded-man', 'bearded-man', ['man', 'father', 'bearded man'], ['🧔'], 'a man with a full dark beard and an orange checked shirt, smiling', 'A grown-up man with a beard.', ['people', 'family'], BUST],
   ['baby', 'baby', ['baby'], ['👶'], 'a baby in a light blue sleepsuit, smiling', 'A very young child who cannot walk or talk yet.', ['people', 'family', 'growing up', 'letter B'], ['head', 'face', 'arms', 'hands']],
   ['queen', 'queen', ['queen'], ['👸'], 'a queen with a gold crown and a purple cloak', 'A woman who rules a country, or a king\'s wife.', ['people', 'story', 'letter Q'], ['crown', 'head', 'cloak', 'necklace']],
+  ['king', 'king', ['king'], ['🤴'], 'a king with a gold crown and a blue cloak', 'A man who rules a country.', ['people', 'story', 'castle', 'letter K'], ['crown', 'head', 'cloak', 'chain']],
+  ['king-standing', 'king-standing', ['king', 'standing king'], [], 'a king standing in a gold crown and a long blue cloak', 'A man who rules a country.', ['people', 'story', 'castle', 'letter K'], ['crown', 'head', 'cloak', 'boots']],
 
   helps('builder', 'builder', ['👷'], ['builder', 'construction worker'], 'a builder in a yellow hard hat and an orange vest', 'Builders make houses, roads and bridges.'),
   helps('mechanic', 'mechanic', ['🧑‍🔧'], ['mechanic', 'repair worker', 'plumber'], 'a mechanic in dark blue overalls holding a wrench', 'Mechanics fix machines.'),

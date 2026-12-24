@@ -83,3 +83,4 @@ export function paint(name, u, up, side, p, body, upper) {
   return ['brown', name === 'arm' || name === 'thigh' ? plumage(p) : 1];
 }
 export const creature = { view: { from: [-4.6, 1.75, 4.3], to: [-0.02, 0.09, 0], fov: 19, size: 1000 }, motion: { seconds: 1.1, frames: 22 }, still: 0.09, floating: true, fill: 0.42, build, mats, paint, base: 'brown', cell: 0.0055 };
+export { views } from './views.mjs';

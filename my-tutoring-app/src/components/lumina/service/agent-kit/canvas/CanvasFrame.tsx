@@ -14,6 +14,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { heardLetter } from './canvasLiteracy';
 import { drawnPics } from '../../../things/things';
+import { partLine } from '../../../things/views';
 import { heardText, voiceHeard, type CanvasVoiceSource } from './canvasVoice';
 
 /** A tap on a named element or button, or a drag that ended somewhere else. */
@@ -48,6 +49,8 @@ export interface CanvasFrameProps {
   onSay?: (word: string) => void;
   /** The same for a letter's sound or name (`lumina.say({ sound: 't' })`): the request in the tutor's words. */
   onSayLetter?: (request: string) => void;
+  /** A tapped part of a thing (`lumina.say({ part, of })`): its name and its sentence, both from our own list of views. */
+  onSayPart?: (line: string) => void;
   onError?: (message: string) => void;
   /**
    * The child's voice (`canvasVoice.ts`). Passed into the page only while the page listens (`lumina.listen`, which the
@@ -61,14 +64,26 @@ export interface CanvasFrameProps {
 /**
  * A drawing the page may ask for, a file of ours: a scene in public/drawn-scenes (`scripts/drawing-scene.mjs`), or, as
  * `spin/<id>`, a thing to turn in public/drawn-spins (`scripts/drawing-spin.mjs`), or, as `live/<id>`, live 3D in
- * public/live-canvas (`scripts/live-canvas.mjs`): its script, and the binary file of ours that it names.
+ * public/live-canvas (`scripts/live-canvas.mjs`): its script, and the binary file of ours that it names, or, as
+ * `view/<id>`, a thing with views in public/views (`scripts/drawing-views.mjs`): its pictures and the shapes of its parts.
  */
-const DRAWN_NAME = /^(spin\/|live\/)?[a-z0-9-]{1,60}$/;
-const drawnFile = (name: string): string => name.startsWith('spin/') ? `/drawn-spins/${name.slice(5)}.json` : name.startsWith('live/') ? `/live-canvas/${name.slice(5)}.json` : `/drawn-scenes/${name}.json`;
+const DRAWN_NAME = /^(spin\/|live\/|view\/)?[a-z0-9-]{1,60}$/;
+const drawnFile = (name: string): string => name.startsWith('spin/') ? `/drawn-spins/${name.slice(5)}.json` : name.startsWith('live/') ? `/live-canvas/${name.slice(5)}.json` : name.startsWith('view/') ? `/views/${name.slice(5)}.json` : `/drawn-scenes/${name}.json`;
+/** A picture of ours as data, since the page may load nothing itself. */
+async function pictureData(path: string): Promise<string> {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${path} did not load`);
+  const blob = await r.blob();
+  return new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result)); f.onerror = no; f.readAsDataURL(blob); });
+}
 async function fetchDrawn(name: string): Promise<{ file?: string; bytes?: ArrayBuffer } | null> {
   const r = await fetch(drawnFile(name));
   if (!r.ok) return null;
   const art = await r.json();
+  if (name.startsWith('view/')) {
+    await Promise.all(Object.values(art.views as Record<string, { file: string; src?: string }>).map(async v => { v.src = await pictureData(`/views/${v.file}`); }));
+    return art;
+  }
   if (!name.startsWith('live/') || !art.file) return art;
   const b = await fetch(art.file);
   return b.ok ? { ...art, bytes: await b.arrayBuffer() } : null;
@@ -77,12 +92,12 @@ async function fetchDrawn(name: string): Promise<{ file?: string; bytes?: ArrayB
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onError, voice, onHearing }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError, voice, onHearing }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
   const [listening, setListening] = useState(false);
-  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onError });
-  handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onError };
+  const handlers = useRef({ onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError });
+  handlers.current = { onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError };
   // With `swap` the page loads once; what it shows is tracked as `<problem id>#<run>`.
   const firstRun = useRef(run);
   const [loaded, setLoaded] = useState(false);
@@ -101,6 +116,7 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
       else if (msg.kind === 'act' && msg.data && typeof msg.data === 'object') h.onAct?.(msg.data as CanvasAct);
       else if (msg.kind === 'event' && (msg.data as { type?: unknown } | null)?.type === 'wrong-try') h.onWrongTry?.(String((msg.data as { payload?: unknown }).payload ?? '').slice(0, 120));
       else if (msg.kind === 'say' && typeof msg.data === 'string') { const w = canvasWord(msg.data); if (w) h.onSay?.(w); }
+      else if (msg.kind === 'say' && (msg.data as { part?: unknown } | null)?.part) { const { part, of } = msg.data as { part: unknown; of?: unknown }, line = partLine(String(of), String(part)); if (line) h.onSayPart?.(line); }
       else if (msg.kind === 'say') { const letter = heardLetter(msg.data); if (letter) h.onSayLetter?.(letter); }
       else if (msg.kind === 'drawn' && typeof msg.data === 'string' && DRAWN_NAME.test(msg.data)) {
         const name = msg.data;

@@ -1,0 +1,27 @@
+{
+ "id": "earth",
+ "words": [
+  "earth",
+  "planet earth",
+  "planet"
+ ],
+ "emoji": [
+  "🌎",
+  "🌍",
+  "🌏"
+ ],
+ "kind": "nature",
+ "subject": "the planet Earth from space, with blue sea, green land and white clouds",
+ "about": "The round world we live on.",
+ "shows": [
+  "space",
+  "planets",
+  "land and water",
+  "letter E"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it is the world we live on",
+  "stand_in": "🌎"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "post-box",
+ "words": [
+  "mailbox",
+  "post box",
+  "postbox",
+  "letter box"
+ ],
+ "emoji": [
+  "📮"
+ ],
+ "kind": "object",
+ "subject": "a red post box with a slot for letters",
+ "about": "You drop your letters in its slot.",
+ "shows": [
+  "mail",
+  "community",
+  "post office",
+  "red"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "you drop letters in its slot",
+  "stand_in": "📮"
+ }
+}

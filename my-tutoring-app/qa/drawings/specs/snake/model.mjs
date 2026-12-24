@@ -33,3 +33,4 @@ export function paint(name, u, up, side, p) {
   return m < 0.78 ? ['mark', scale] : m < 1 ? ['mark', scale * 0.16] : ['skin', scale * (1.1 - 0.12 * clamp(up))];
 }
 export const creature = { view: { from: [-3.4, 3.6, 5.6], to: [0.0, 0.03, 0.02], fov: 16.5, size: 1000 }, motion: { seconds: 1.8, frames: 20 }, still: 0.08, step: 0.05, fill: 0.26, build, mats, paint, base: 'skin', cell: 0.0062 };
+export { views } from './views.mjs';

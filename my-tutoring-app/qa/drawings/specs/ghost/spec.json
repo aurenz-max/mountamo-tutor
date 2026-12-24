@@ -1,0 +1,23 @@
+{
+ "id": "ghost",
+ "words": [
+  "ghost"
+ ],
+ "emoji": [
+  "👻"
+ ],
+ "kind": "object",
+ "subject": "a friendly white ghost",
+ "about": "A pretend spooky thing in stories.",
+ "shows": [
+  "pretend",
+  "Halloween",
+  "stories",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "it is pretend and says boo",
+  "stand_in": "👻"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "tram",
+ "words": [
+  "tram",
+  "streetcar",
+  "trolley",
+  "train car"
+ ],
+ "emoji": [
+  "🚃"
+ ],
+ "kind": "vehicle",
+ "subject": "a green and cream tram on rails",
+ "about": "It carries people along rails in the street.",
+ "shows": [
+  "vehicles",
+  "town",
+  "rails",
+  "going to school",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it carries people along rails in the street",
+  "stand_in": "🚃"
+ }
+}

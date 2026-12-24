@@ -1,0 +1,23 @@
+{
+ "id": "whole-pizza",
+ "words": [
+  "whole pizza",
+  "cheese pizza",
+  "pizza"
+ ],
+ "emoji": [],
+ "kind": "food",
+ "subject": "a whole round cheese pizza",
+ "about": "Flat bread baked with sauce and cheese on top.",
+ "shows": [
+  "food",
+  "dinner",
+  "circle",
+  "sharing",
+  "fractions"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is round and flat, with sauce and cheese on top"
+ }
+}
