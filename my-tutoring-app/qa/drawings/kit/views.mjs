@@ -1,0 +1,54 @@
+/**
+ * The other two ways Lumina shows a thing (service/pictures/look.ts): `parts`, one colour for each part, and `inside`, a
+ * faint shell with the working parts lit. Both start from the same model and camera as the whole drawing, so the three lie
+ * exactly over each other and a lesson can fade from one to the next.
+ *
+ * A spec asks for them in its model.mjs:
+ *   export const views = {
+ *     parts:  { shows: [{ name: 'Boom', hue: 'orange', of: ['boom'], at: [x, y, z] }] },
+ *     inside: { build: () => model, shows: [{ name: 'Engine', hue: 'amber', of: ['engine'], at: [x, y, z] }] },
+ *   };
+ * `says`: one or two short sentences a child reads under that view (`whole: { says }` for the first one).
+ * `of`: names of model parts, or a test of a piece. `at`: a place on that part the child can see, where its name points.
+ * `put`: where the name is written, in percent of the picture (past 0 or 100 is beside it), when the app's own choice covers something.
+ * `plain`: pieces of no named part, which stay pale.
+ */
+export const HUES = { blue: '#3b82f6', amber: '#f59208', purple: '#a855f7', cyan: '#12b8d4', orange: '#f97316', pink: '#ec4899', slate: '#94a3b8' };
+/** The same hues as the app writes a part's name and line in. */
+export const LABEL_HUES = { blue: '#60a5fa', amber: '#fbbf24', purple: '#c084fc', cyan: '#22d3ee', orange: '#fb923c', pink: '#f472b6', slate: '#cbd5e1' };
+
+const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), lum = (h) => { const c = rgb(h); return (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255; };
+/** A material in another hue: as light or dark, and as shiny, as it was. */
+const dyed = (mat, hue, bright) => {
+  if (mat.clear) return mat;
+  const k = bright ? 1 : Math.min(1, 0.34 + lum(mat.color) * 0.95), c = rgb(hue).map(v => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+  return { color: `#${c}`, gloss: mat.gloss, glow: mat.glow };
+};
+
+/** Colours or fades the pieces of a model for a view. */
+export function dress(model, view, { shows, plain = () => false }) {
+  const of = (s) => shows.find(p => p.of.some(o => (typeof o === 'string' ? o === s.part : o(s))));
+  for (const s of model.solids) {
+    const p = plain(s) ? undefined : of(s);
+    if (!p && view === 'inside') { s.ghost = true; continue; }
+    const hue = HUES[p?.hue ?? 'slate'];
+    s.mat = dyed(s.mat, hue, !!s.hose);
+    if (s.hose && view === 'inside') s.hose = { ...s.hose, r: s.hose.r * 1.4 };
+    s.paints = s.paints?.map(q => ({ ...q, mat: dyed(q.mat, hue) }));
+  }
+  return model;
+}
+
+const FRAME = /viewBox="([^"]+)"/;
+/** Every view in one frame, so they lie over each other. */
+export function together(drawings) {
+  const boxes = drawings.map(d => FRAME.exec(d.svg)[1].split(' ').map(Number)), x = Math.min(...boxes.map(b => b[0])), y = Math.min(...boxes.map(b => b[1]));
+  const width = Math.ceil(Math.max(...boxes.map(b => b[0] + b[2])) - x), height = Math.ceil(Math.max(...boxes.map(b => b[1] + b[3])) - y);
+  return drawings.map(d => ({ ...d, width, height, svg: d.svg.replace(FRAME, `viewBox="${x} ${y} ${width} ${height}"`) }));
+}
+
+/** Where each name points, in percent from the top left of the drawing. */
+export function labelsOf({ shows }, cam, svg) {
+  const [x, y, w, h] = FRAME.exec(svg)[1].split(' ').map(Number);
+  return shows.filter(p => p.at).map(({ name, hue, at, put }) => { const [u, v] = cam.project(at); return { name, color: LABEL_HUES[hue], x: +((u - x) / w * 100).toFixed(1), y: +((v - y) / h * 100).toFixed(1), ...(put ? { put: { x: put[0], y: put[1] } } : {}) }; });
+}

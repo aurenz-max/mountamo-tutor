@@ -160,4 +160,5 @@ export {
   type PerformanceTier,
   type TierStyle,
 } from './tokens';
-export { LuminaLabeledPicture, placeNames, type PictureLabel } from './LuminaLabeledPicture';
+export { LuminaLabeledPicture, PictureNames, placeNames, type PictureLabel } from './LuminaLabeledPicture';
+export { LuminaThreeViews } from './LuminaThreeViews';

@@ -3837,6 +3837,11 @@
    ],
    "emoji": [],
    "subject": "a 22-ton yellow crawler excavator lifting a bucket full of earth, seen from its front left",
+   "says": {
+    "whole": "An excavator digs with one long, strong arm.",
+    "parts": "The boom lifts. The arm reaches. The bucket scoops.",
+    "inside": "The engine turns the pump. The pump pushes oil through the hoses, and the oil moves the rams."
+   },
    "lesson": {
     "category": "vehicle",
     "clue": "it digs deep holes and scoops up dirt",
@@ -3875,13 +3880,95 @@
      "file": "173edea42e8de4e0.svg",
      "width": 1363,
      "height": 952
+    },
+    "parts": {
+     "file": "bdd320c0377eb09b.svg",
+     "width": 1020,
+     "height": 744,
+     "labels": [
+      {
+       "name": "Tracks",
+       "color": "#22d3ee",
+       "x": 77.8,
+       "y": 87.4
+      },
+      {
+       "name": "Cab",
+       "color": "#60a5fa",
+       "x": 77.3,
+       "y": 60.6,
+       "put": {
+        "x": 82,
+        "y": 33
+       }
+      },
+      {
+       "name": "Engine cover",
+       "color": "#fbbf24",
+       "x": 91,
+       "y": 65.6,
+       "put": {
+        "x": 101,
+        "y": 46
+       }
+      },
+      {
+       "name": "Boom",
+       "color": "#fb923c",
+       "x": 53.3,
+       "y": 32.7
+      },
+      {
+       "name": "Arm",
+       "color": "#f472b6",
+       "x": 13.8,
+       "y": 37.4
+      },
+      {
+       "name": "Bucket",
+       "color": "#c084fc",
+       "x": 6.8,
+       "y": 75.7
+      }
+     ]
+    },
+    "inside": {
+     "file": "907e3850745095b4.svg",
+     "width": 1020,
+     "height": 744,
+     "labels": [
+      {
+       "name": "Engine",
+       "color": "#fbbf24",
+       "x": 77.4,
+       "y": 58.2
+      },
+      {
+       "name": "Pump",
+       "color": "#c084fc",
+       "x": 84.7,
+       "y": 68.7
+      },
+      {
+       "name": "Hoses",
+       "color": "#22d3ee",
+       "x": 58,
+       "y": 33
+      },
+      {
+       "name": "Ram",
+       "color": "#60a5fa",
+       "x": 61,
+       "y": 59.1
+      }
+     ]
     }
    },
+   "named": "Hydraulic excavator",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/excavator"
-   },
-   "named": "Hydraulic excavator"
+   }
   },
   {
    "id": "fan-drawing",

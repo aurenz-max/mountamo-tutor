@@ -11,6 +11,7 @@ export function placeNames(labels: readonly PartSpot[]): { x: number; y: number 
   const halfWidth = (name: string) => Math.min(24, name.length * 0.95 + 1.5), HEIGHT = 9;
   const out: { x: number; y: number }[] = [];
   labels.forEach((l) => {
+    if (l.put) { out.push(l.put); return; }
     const w = halfWidth(l.name), dx = l.x - mid.x, dy = l.y - mid.y, d = Math.hypot(dx, dy) || 1;
     // The way out from the middle first, then the turns nearest to it.
     const start = Math.atan2(d > 1 ? dy / d : -1, d > 1 ? dx / d : 0);
@@ -28,12 +29,11 @@ export function placeNames(labels: readonly PartSpot[]): { x: number; y: number 
   return out;
 }
 
-/** A 16:9 lesson picture with names the app writes over it, each with a line to its part. `labels` come from `findParts`. */
-export const LuminaLabeledPicture: React.FC<{ src: string; alt: string; labels: readonly PictureLabel[]; className?: string }> = ({ src, alt, labels, className = '' }) => {
+/** The names over a picture, each with a line to its part. Fills the picture's own box. */
+export const PictureNames: React.FC<{ labels: readonly PictureLabel[] }> = ({ labels }) => {
   const at = placeNames(labels);
   return (
-    <div className={`relative aspect-video w-full ${className}`}>
-      <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+    <>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
         {labels.map((l, i) => <line key={l.name} x1={at[i].x} y1={at[i].y} x2={l.x} y2={l.y} stroke={l.color} strokeWidth={l.active ? 3 : 1.75} vectorEffect="non-scaling-stroke" />)}
       </svg>
@@ -44,6 +44,14 @@ export const LuminaLabeledPicture: React.FC<{ src: string; alt: string; labels: 
             style={{ left: `${at[i].x}%`, top: `${at[i].y}%`, ...(l.active ? { boxShadow: `0 0 0 1.5px ${l.color}` } : {}) }}>{l.name}</span>
         </React.Fragment>
       ))}
-    </div>
+    </>
   );
 };
+
+/** A 16:9 lesson picture with names the app writes over it, each with a line to its part. `labels` come from `findParts`. */
+export const LuminaLabeledPicture: React.FC<{ src: string; alt: string; labels: readonly PictureLabel[]; className?: string }> = ({ src, alt, labels, className = '' }) => (
+  <div className={`relative aspect-video w-full ${className}`}>
+    <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" />
+    <PictureNames labels={labels} />
+  </div>
+);

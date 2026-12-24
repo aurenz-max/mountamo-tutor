@@ -87,6 +87,20 @@ file: nothing may jump there. (A tractor shipped with holes that jumped back; st
 `node scripts/drawing-moments.mjs <ids>` shows several drawings at four moments each. An activity shows the still until the question is answered, then the moving form
 (`moves` on `LuminaPicture`). It holds still when the device asks for less motion, and for `file.svg#still`.
 
+## Parts and inside
+
+Lumina shows a thing in up to three views (`service/pictures/look.ts`): `whole`, `parts` (one colour for each part) and `inside`
+(a faint shell, the working parts lit). Add the other two where seeing them teaches something: a machine, a plant, a body part.
+A spoon has no inside. Export `views` from model.mjs; the fields are at the top of `kit/views.mjs`, and `specs/excavator` is the example.
+
+- All views use the drawing's own model and camera, so a lesson can fade between them. Never move the camera for one.
+- For `inside`, build the real working parts at their real size and place, and join them: a hose ends at what it feeds.
+  When a part is moved so that it shows, say so in a comment.
+- Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
+- `at` must lie on its part where the child sees it. Check each name in the lesson, and use `put` when a name covers something.
+- After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
+  shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).
+
 ## Scenes a child works
 
 `qa/drawings/scenes/<id>/scene.mjs` holds layers that share one camera, each with its own `motion`. `node
