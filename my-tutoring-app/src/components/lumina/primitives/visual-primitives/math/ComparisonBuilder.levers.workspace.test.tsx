@@ -143,7 +143,7 @@ it('a simplify pull opens an ungraded easier pair, then returns to the full item
   expect(receipt.state.task!.workspace!.practice).toEqual({ returnsTo: 'c1' });
   expect(h.offered('pull_lever')).toBeUndefined();
   // 6 v 2: no count shared with 4 v 5, and the left now has more (the item's left had fewer).
-  expect(h.view.container.querySelectorAll('svg text').length).toBeGreaterThanOrEqual(8);
+  expect(h.view.container.querySelectorAll('svg [data-drawn-size]')).toHaveLength(8);
   h.choose(/^more$/i); h.check();
   expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true });
   h.dispatch('advance');
