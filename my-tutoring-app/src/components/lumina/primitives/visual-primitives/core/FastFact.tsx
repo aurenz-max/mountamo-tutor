@@ -17,7 +17,9 @@ import {
   LuminaBadge,
   LuminaAnswerChoice,
   type AnswerChoiceState,
+  LuminaDrawnText, emojiIn,
 } from '../../../ui';
+import { drawnSet, namesColour, type DrawnThing } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -114,12 +116,14 @@ export interface FastFactData {
 const COUNT_WORD = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b\s*/gi;
 const uncountedAlt = (alt?: string) => alt?.replace(COUNT_WORD, '').trim() || undefined;
 
-function VisualRenderer({ visual }: { visual: FastFactVisual }) {
+type Drawings = ReadonlyMap<string, DrawnThing> | null;
+
+function VisualRenderer({ visual, drawn }: { visual: FastFactVisual; drawn: Drawings }) {
   switch (visual.type) {
     case 'emoji':
       return (
         <div className="text-5xl text-center select-none" role="img" aria-label={uncountedAlt(visual.alt)}>
-          {visual.emoji}
+          <LuminaDrawnText set={drawn} text={visual.emoji ?? ''} grow={1.2} lift />
         </div>
       );
     case 'text-large':
@@ -424,6 +428,9 @@ const FastFactSurface = ({ data, className, runtimePlanItemId }: FastFactProps) 
   const currentLevers = leversFor(currentChallenge?.id);
   const run = currentChallenge && currentLevers.pulled.includes(SPREAD_LEVER) ? pictureRun(currentChallenge) : null;
   const model = currentChallenge && currentLevers.pulled.includes(MODEL_LEVER) ? countModel(currentChallenge) : null;
+  // Drawings when every picture on the page has one. A question about a colour keeps its emoji.
+  const drawn = currentChallenge && !namesColour([currentChallenge.prompt.text, currentChallenge.prompt.subtext, ...currentChallenge.options])
+    ? drawnSet(emojiIn([currentChallenge.prompt.visual?.emoji ?? '', ...currentChallenge.options].join(' '))) : null;
   const renderChoiceButtons = (options: string[]) => {
     // Picture buttons (the pre-reader answer surface the generator emits below
     // Grade 1 — reader-fit PRE 2026-09-05): when no option carries a letter or
@@ -446,7 +453,7 @@ const FastFactSurface = ({ data, className, runtimePlanItemId }: FastFactProps) 
               data-dropped={dropped || undefined}
               data-lever={dropped ? 'drop-far-choice' : undefined}
             >
-              {opt}
+              {glyphOnly ? <LuminaDrawnText set={drawn} text={opt} grow={1.2} lift /> : opt}
             </LuminaAnswerChoice>
           );
         })}
@@ -523,7 +530,7 @@ const FastFactSurface = ({ data, className, runtimePlanItemId }: FastFactProps) 
               {/* Visual (if present) */}
               {currentChallenge.prompt.visual && (
                 <div className="mb-4 p-4 bg-slate-800/20 rounded-xl border border-white/5">
-                  <VisualRenderer visual={currentChallenge.prompt.visual} />
+                  <VisualRenderer visual={currentChallenge.prompt.visual} drawn={drawn} />
                 </div>
               )}
 
@@ -546,7 +553,7 @@ const FastFactSurface = ({ data, className, runtimePlanItemId }: FastFactProps) 
                         className={`flex h-14 w-14 items-center justify-center rounded-xl border-2 text-3xl transition-all duration-150 ${
                           on ? 'border-amber-300/70 bg-amber-400/20 ring-2 ring-amber-300/40' : 'border-white/15 bg-slate-800/50 hover:border-white/30'}`}
                       >
-                        <span aria-hidden>{run.picture}</span>
+                        <span aria-hidden><LuminaDrawnText set={drawn} text={run.picture} grow={1.2} lift /></span>
                       </button>
                     );
                   })}

@@ -47,7 +47,9 @@ import {
   LuminaAnswerChoice,
   LuminaFeedbackCard,
   answerStateClass,
+  LuminaDrawn, LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import {
   usePrimitiveEvaluation,
   type MeasureLabMetrics,
@@ -252,11 +254,14 @@ const ContainerView: React.FC<ContainerViewProps> = ({
 };
 
 /** cup_lines / poured_shelf levers: a shelf with one cup picture per cup, in a row. No number. */
+/** One cup, drawn: the page's cups are all the same picture. */
+const Cup: React.FC<{ emoji: string }> = ({ emoji }) => <LuminaDrawn set={drawnSet([emoji])} emoji={emoji} grow={1.2} lift />;
+
 const CupShelf: React.FC<{ id: string; cups: number; emoji: string }> = ({ id, cups, emoji }) => (
   <div data-lever="cup-shelf" data-container={id} className="flex flex-col items-center gap-1">
     <div className="flex min-h-8 flex-wrap justify-center gap-1">
       {Array.from({ length: cups }).map((_, i) => (
-        <span key={i} data-lever="shelf-cup" aria-hidden className="text-2xl leading-none">{emoji}</span>
+        <span key={i} data-lever="shelf-cup" aria-hidden className="text-2xl leading-none"><Cup emoji={emoji} /></span>
       ))}
     </div>
     <div className="h-1.5 w-40 rounded-full bg-white/25" />
@@ -621,6 +626,7 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
   const ch = currentChallenge;
   const unitEmoji = ch?.unitEmoji || '🥤';
   const unitName = ch?.unitName || 'cups';
+  const objects = ch?.left && ch.right ? drawnSet([ch.left.emoji, ch.right.emoji]) : null;
 
   return (
     <div className={`w-full max-w-4xl mx-auto my-12 animate-fade-in ${className || ''}`}>
@@ -682,7 +688,7 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                             onClick={() => handlePredict(obj.id)}
                             className={`flex flex-col items-center gap-1 rounded-2xl border px-6 py-4 transition ${answerStateClass('idle')}`}
                           >
-                            <span className="text-4xl leading-none">{obj.emoji}</span>
+                            <span className="text-4xl leading-none"><LuminaDrawn set={objects} emoji={obj.emoji} grow={1.5} lift /></span>
                             <span className="text-sm text-slate-200">{obj.name}</span>
                           </button>
                         ))}
@@ -725,9 +731,8 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                                   <line x1={px} y1={beamY} x2={px} y2={py - 12} stroke="rgba(148,163,184,0.6)" strokeWidth={2} />
                                   <rect x={px - 52} y={py - 12} width={104} height={12} rx={6} fill="rgba(148,163,184,0.7)" />
                                   {on ? (
-                                    <text x={px} y={py - 30} textAnchor="middle" fontSize={34} className="select-none">
-                                      {obj.emoji}
-                                    </text>
+                                    // It stands on the pan, whatever its height.
+                                    <LuminaDrawnSvg set={objects} emoji={obj.emoji} x={px} y={py - 12 - (objects?.get(obj.emoji)?.h ?? 0.9) * 34 * 0.7} size={34} grow={1.4} lift />
                                   ) : null}
                                 </g>
                               );
@@ -753,7 +758,7 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                             onClick={() => handlePlace(side)}
                             className={`flex flex-col items-center gap-1 rounded-2xl border px-6 py-3 transition ${answerStateClass('idle')}`}
                           >
-                            <span className="text-4xl leading-none">{obj.emoji}</span>
+                            <span className="text-4xl leading-none"><LuminaDrawn set={objects} emoji={obj.emoji} grow={1.5} lift /></span>
                             <span className="text-xs text-slate-300">Put {obj.name} on</span>
                           </button>
                         );
@@ -823,7 +828,7 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                         const used = i < (poured[ch.container!.id] ?? 0);
                         // A poured cup is spent: drawn faded, no longer a control, so every "Pour one in" is a live one.
                         return used ? (
-                          <span key={i} aria-hidden className="text-3xl leading-none opacity-20">{unitEmoji}</span>
+                          <span key={i} aria-hidden className="text-3xl leading-none opacity-20"><Cup emoji={unitEmoji} /></span>
                         ) : (
                           <button
                             key={i}
@@ -833,7 +838,7 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                             className="text-3xl leading-none transition hover:scale-110"
                             aria-label="Pour one in"
                           >
-                            {unitEmoji}
+                            <Cup emoji={unitEmoji} />
                           </button>
                         );
                       })}

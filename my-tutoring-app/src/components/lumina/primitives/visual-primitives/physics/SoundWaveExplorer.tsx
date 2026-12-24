@@ -33,6 +33,7 @@ import {
   LuminaSectionLabel,
   type AnswerChoiceState,
 } from '../../../ui';
+import Art from '../../../things/placeArt';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
@@ -182,11 +183,43 @@ function observeState(event: ObserveEvent, after: boolean): { shaking: boolean; 
 
 const MakerShape = ({ maker }: { maker: Maker }) => {
   switch (maker) {
-    case 'drum': return (<g><ellipse cx={120} cy={130} rx={60} ry={16} fill="#78350F" /><rect x={60} y={96} width={120} height={34} fill="#92400E" /><ellipse cx={120} cy={96} rx={60} ry={16} fill="#F5F5DC" stroke="#D4A574" strokeWidth={2} /></g>);
-    case 'guitar_string': return (<g><rect x={30} y={60} width={8} height={90} fill="#92400E" rx={2} /><rect x={202} y={60} width={8} height={90} fill="#92400E" rx={2} /><line x1={38} y1={105} x2={202} y2={105} stroke="#EAB308" strokeWidth={3} /></g>);
-    case 'rubber_band': return (<g><rect x={40} y={80} width={18} height={60} fill="#64748B" rx={3} /><rect x={182} y={80} width={18} height={60} fill="#64748B" rx={3} /><line x1={58} y1={110} x2={182} y2={110} stroke="#EF4444" strokeWidth={4} /></g>);
-    case 'bell': return (<g><path d="M 85 135 Q 80 85 120 65 Q 160 85 155 135 Z" fill="#FFD700" stroke="#DAA520" strokeWidth={2} /><circle cx={120} cy={140} r={5} fill="#B8860B" /></g>);
-    case 'tuning_fork': return (<g><rect x={117} y={110} width={6} height={50} fill="#94A3B8" rx={2} /><rect x={100} y={50} width={6} height={64} fill="#CBD5E1" rx={3} /><rect x={134} y={50} width={6} height={64} fill="#CBD5E1" rx={3} /><path d="M 103 114 Q 120 124 137 114" fill="none" stroke="#CBD5E1" strokeWidth={5} /></g>);
+    case 'drum': return (
+      <g>
+        <path d="M 60 96 V 130 A 60 16 0 0 0 180 130 V 96 Z" fill="#8e3b2c" /><path d="M 60 96 V 130 A 60 16 0 0 0 180 130 V 96 Z" fill={Art.fill.cylinder} />
+        <path d="M 62 104 L 82 141 L 102 110 L 120 146 L 138 110 L 158 141 L 178 104" fill="none" stroke="#e8d7b5" strokeWidth={2} strokeLinejoin="round" />
+        <path d="M 60 126 V 131 A 60 16 0 0 0 180 131 V 126 A 60 16 0 0 1 60 126 Z" fill={Art.fill.gold} stroke="#4a3208" />
+        <ellipse cx={120} cy={96} rx={60} ry={16} fill="#f1e6cd" stroke="#b98a3a" strokeWidth={5} /><ellipse cx={108} cy={92} rx={34} ry={7} fill="#fff" opacity={0.45} />
+      </g>
+    );
+    case 'guitar_string': return (
+      <g>
+        <rect x={24} y={146} width={192} height={10} rx={3} fill={Art.fill.wood} stroke="#3b2312" />
+        <rect x={30} y={60} width={10} height={90} fill={Art.fill.woodLight} stroke="#3b2312" rx={2} /><rect x={200} y={60} width={10} height={90} fill={Art.fill.woodLight} stroke="#3b2312" rx={2} />
+        <line x1={40} y1={105} x2={200} y2={105} stroke="#8a6a24" strokeWidth={4} /><line x1={40} y1={104} x2={200} y2={104} stroke="#fbe3a1" strokeWidth={1.8} />
+      </g>
+    );
+    case 'rubber_band': return (
+      <g>
+        <rect x={40} y={80} width={18} height={60} fill={Art.fill.metal} stroke="#1e293b" rx={3} /><rect x={182} y={80} width={18} height={60} fill={Art.fill.metal} stroke="#1e293b" rx={3} />
+        <line x1={58} y1={110} x2={182} y2={110} stroke="#8f3b30" strokeWidth={5} /><line x1={58} y1={109} x2={182} y2={109} stroke="#e48b78" strokeWidth={1.8} />
+      </g>
+    );
+    case 'bell': return (
+      <g>
+        <circle cx={120} cy={140} r={7} fill={Art.fill.metal} stroke="#1e293b" /><path d="M 112 66 a 8 8 0 1 1 16 0" fill="none" stroke="#d9a441" strokeWidth={4} />
+        <path d="M 78 135 Q 90 122 92 96 Q 96 66 120 65 Q 144 66 148 96 Q 150 122 162 135 Z" fill="#d9a441" stroke="#5a3c0c" strokeWidth={2} />
+        <path d="M 78 135 Q 90 122 92 96 Q 96 66 120 65 Q 144 66 148 96 Q 150 122 162 135 Z" fill={Art.fill.cylinder} />
+        <path d="M 102 116 Q 101 84 112 74" fill="none" stroke="#fff6d8" strokeOpacity={0.8} strokeWidth={5} strokeLinecap="round" />
+      </g>
+    );
+    case 'tuning_fork': return (
+      <g>
+        <rect x={116} y={114} width={8} height={50} fill={Art.fill.metal} stroke="#1e293b" strokeWidth={0.8} rx={3} />
+        <path d="M 103 52 V 100 Q 103 118 120 118 Q 137 118 137 100 V 52" fill="none" stroke="#1e293b" strokeWidth={9} strokeLinecap="round" />
+        <path d="M 103 52 V 100 Q 103 118 120 118 Q 137 118 137 100 V 52" fill="none" stroke="#aeb9c7" strokeWidth={7} strokeLinecap="round" />
+        <path d="M 101.5 52 V 100 M 135.5 52 V 100" fill="none" stroke="#fff" strokeOpacity={0.75} strokeWidth={1.8} strokeLinecap="round" />
+      </g>
+    );
   }
 };
 
@@ -203,18 +236,19 @@ const ObservePicture = ({ item, after }: { item: ObserveItem; after: boolean }) 
   const label = `${after ? 'After' : 'Before'}: ${item.event.startsWith('speaker') ? 'the drum with rice and the speaker' : item.event === 'fork_water' ? 'the tuning fork and the bowl of water' : `the ${MAKER_NAME[item.maker]}`}`;
   return (
     <svg viewBox="0 0 260 180" className="w-full max-w-[320px]" role="img" aria-label={label}>
+      <Art.Scene w={260} h={180} place="table" life={false} decor={false} />
       {item.event === 'speaker_on' || item.event === 'speaker_off' ? (
         <g>
           <MakerShape maker="drum" />
           <g style={shake}>{[96, 108, 120, 132, 144].map((x, i) => <circle key={x} cx={x} cy={shaking ? 80 - (i % 2) * 6 : 92} r={3} fill="#FEF3C7" />)}</g>
-          <rect x={196} y={70} width={44} height={66} rx={6} fill="#334155" stroke="#94A3B8" />
-          <circle cx={218} cy={103} r={14} fill="#1E293B" stroke="#64748B" />
+          <rect x={196} y={70} width={44} height={66} rx={6} fill="#1f2937" stroke="#94A3B8" />
+          <circle cx={218} cy={106} r={15} fill="#0b1018" stroke="#94A3B8" strokeWidth={2} /><circle cx={218} cy={106} r={6} fill={Art.fill.metal} /><circle cx={218} cy={81} r={5} fill="#0b1018" stroke="#64748B" />
           {sounding && <SoundMarks x={186} y={103} />}
         </g>
       ) : item.event === 'fork_water' ? (
         <g>
           <g style={{ animation: 'swe-vibrate 120ms linear infinite' }} transform="translate(0,-30)"><MakerShape maker="tuning_fork" /></g>
-          <path d="M 60 140 Q 120 175 180 140 Z" fill="#1E3A8A" stroke="#60A5FA" />
+          <path d="M 60 140 Q 120 175 180 140 Z" fill={Art.fill.water} stroke="#e0f2fe" />
           {shaking
             ? <g stroke="#93C5FD" fill="none">{[10, 22, 34].map(r => <ellipse key={r} cx={120} cy={142} rx={r * 1.4} ry={r / 4} />)}</g>
             : <line x1={64} y1={141} x2={176} y2={141} stroke="#93C5FD" />}

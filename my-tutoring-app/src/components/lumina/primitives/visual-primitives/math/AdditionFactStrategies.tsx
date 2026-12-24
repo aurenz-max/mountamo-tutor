@@ -13,7 +13,9 @@ import {
   LuminaPrompt,
   answerStateClass,
   type AnswerChoiceState,
+  LuminaDrawn,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { AdditionFactStrategiesMetrics } from '../../../evaluation/types';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
@@ -185,7 +187,7 @@ const CountGroup: React.FC<GroupProps> = ({ count, emoji, offset, counted, onCou
             disabled={!onCount}
             className={`relative select-none leading-none transition-transform ${order >= 0 ? 'scale-110' : ''} ${dots ? '' : 'text-3xl'}`}
           >
-            {dots ? <span className="block h-5 w-5 rounded-full bg-fuchsia-400" /> : emoji}
+            {dots ? <span className="block h-5 w-5 rounded-full bg-fuchsia-400" /> : <LuminaDrawn set={drawnSet([emoji])} emoji={emoji} grow={1.3} lift />}
             {order >= 0 && (
               <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[11px] font-bold text-white">
                 {order + 1}
@@ -220,7 +222,7 @@ const HopStrip: React.FC<{ a: number; b: number }> = ({ a, b }) => (
       <React.Fragment key={i}>
         {i > 0 && <span className="pb-3 text-2xl text-slate-500">›</span>}
         <div className="flex flex-col items-center gap-1">
-          <span className={`text-2xl ${i === b ? '' : 'opacity-40'}`}>🐰</span>
+          <span className={`text-2xl ${i === b ? '' : 'opacity-40'}`}><LuminaDrawn set={drawnSet(['🐰'])} emoji="🐰" grow={1.4} lift /></span>
           <span className={`flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-bold ${i === 0 ? 'bg-white/10 text-slate-100' : 'bg-amber-300 text-slate-900'}`}>
             {a + i}
           </span>

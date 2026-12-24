@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import LeverLab, { type LeverLabData } from './LeverLab';
 import { LEVER_MISS_WORDS, type LeverBuildChallenge } from './leverLabBuild';
+import { shownIn } from '../../../ui/shownIn';
 
 const submitResult = vi.fn();
 vi.mock('../../../evaluation', () => ({
@@ -93,7 +94,7 @@ describe('lever-lab open builds', () => {
     expect(svg.querySelectorAll('[data-seat]').length).toBe(4);
     svg.querySelectorAll('[data-seat]').forEach(n => expect(n.hasAttribute('data-aid')).toBe(true));
     // No total or target on screen.
-    expect(container.textContent).not.toMatch(/torque|total|6/i);
+    expect(shownIn(container)).not.toMatch(/torque|total|6/i);
   });
 
   it('an older payload with no challenges keeps the sandbox', () => {

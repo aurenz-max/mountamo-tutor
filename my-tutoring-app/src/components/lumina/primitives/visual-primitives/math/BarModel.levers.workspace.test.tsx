@@ -17,6 +17,7 @@ import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { observerLever } from '../../../components/live-activity/runtime/observerLever';
 import type { BarModelChallenge } from './BarModel';
+import { shownIn } from '../../../ui/shownIn';
 
 beforeEach(() => { installRuntimeTimers(); vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, json: async () => ({}) }))); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -103,7 +104,7 @@ it('build_one_to_one: sort_pile sorts the pile in place; the two-kind practice c
   expect(last(h)).toMatchObject({ correct: false, miss: 'several_rows_off' });
   const receipt = h.dispatch('pull_lever', { lever: 'sort_pile' });
   expect(q(h, '[data-pile-line]')).toHaveLength(3);
-  expect(Array.from(q(h, '[data-pile-line]')).map(l => l.textContent)).toEqual(['🧱🧱🧱🧱', '🧸🧸🧸', '⚽⚽']);
+  expect(Array.from(q(h, '[data-pile-line]')).map(shownIn)).toEqual(['🧱🧱🧱🧱', '🧸🧸🧸', '⚽⚽']);
   expect(String(receipt.state.task!.demand.onScreen)).toMatch(/pile is sorted/);
   h.dispatch('retry');
   h.dispatch('pull_lever', { lever: 'simpler_graph' });
@@ -153,7 +154,7 @@ it('match_to_bar: pile_row draws the group as a row in the graph\'s columns, unm
   expect(last(h)).toMatchObject({ correct: false, miss: 'one_over' });
   const receipt = h.dispatch('pull_lever', { lever: 'pile_row' });
   const row = q(h, '[data-lever="pile-row"]')[0];
-  expect(row.textContent!.match(/🧱/g)).toHaveLength(6);
+  expect(shownIn(row).match(/🧱/g)).toHaveLength(6);
   expect(row.querySelector('button')!.hasAttribute('disabled')).toBe(true);
   expect(q(h, '.border-amber-400')).toHaveLength(0);
   expect(String(receipt.state.task!.demand.onScreen)).not.toMatch(/\d|Emma/);

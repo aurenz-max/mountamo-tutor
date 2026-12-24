@@ -14,6 +14,7 @@ import {
   LuminaPanel,
   LuminaProgress,
 } from '../../../ui';
+import Art from '../../../things/placeArt';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
 
 /* -------------------------------------------------------------------------- */
@@ -194,9 +195,9 @@ const ShapeStrengthTester: React.FC<ShapeStrengthTesterProps> = ({ data, classNa
 
   const getMaterialColor = (material: BeamMaterial): string => {
     const colors: Record<BeamMaterial, string> = {
-      straw: '#F59E0B',
-      wood: '#92400E',
-      steel: '#6B7280',
+      straw: '#e8c66a',
+      wood: '#b57d48',
+      steel: '#a8b3c2',
     };
     return colors[material];
   };
@@ -774,33 +775,18 @@ const ShapeStrengthTester: React.FC<ShapeStrengthTesterProps> = ({ data, classNa
               }}
             >
               <defs>
-                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#1E293B" />
-                  <stop offset="100%" stopColor="#0F172A" />
-                </linearGradient>
                 <pattern id="gridPattern" patternUnits="userSpaceOnUse" width="30" height="30">
-                  <circle cx="0" cy="0" r="1" fill="#475569" opacity="0.3" />
+                  <circle cx="0" cy="0" r="1.2" fill="#cbd5e1" opacity="0.35" />
                 </pattern>
               </defs>
 
               {/* Background */}
-              <rect x={0} y={0} width={canvasWidth} height={canvasHeight + canvasOffsetY + 50} fill="url(#skyGradient)" />
+              <Art.Scene w={canvasWidth} h={canvasHeight + canvasOffsetY + 50} place="meadow" ground={canvasHeight + canvasOffsetY} time="night" moon={{ x: canvasWidth - 60, y: 46 }} clouds={0} life={false} decor={false} />
 
               {/* Grid pattern */}
               {isBuilding && (
                 <rect x={0} y={canvasOffsetY} width={canvasWidth} height={canvasHeight} fill="url(#gridPattern)" />
               )}
-
-              {/* Ground */}
-              <rect
-                x={0}
-                y={canvasHeight + canvasOffsetY}
-                width={canvasWidth}
-                height={50}
-                fill="#334155"
-                stroke="#475569"
-                strokeWidth={2}
-              />
 
               {/* Beams */}
               {beams.map(beam => {
@@ -831,12 +817,16 @@ const ShapeStrengthTester: React.FC<ShapeStrengthTesterProps> = ({ data, classNa
                       opacity={isFailed ? 0.3 : 0.9}
                       className={isFailed ? 'animate-pulse' : ''}
                     />
+                    {!isFailed && (
+                      <line x1={beam.start.x} y1={beam.start.y + canvasOffsetY - strokeWidth * 0.22} x2={beam.end.x} y2={beam.end.y + canvasOffsetY - strokeWidth * 0.22}
+                        stroke="#fff" strokeOpacity={0.45} strokeWidth={1.2} strokeLinecap="round" pointerEvents="none" />
+                    )}
                     {/* Joints */}
                     <circle
                       cx={beam.start.x}
                       cy={beam.start.y + canvasOffsetY}
                       r={4}
-                      fill={isFailed ? '#DC2626' : '#3B82F6'}
+                      fill={isFailed ? '#DC2626' : '#7d8ca1'}
                       stroke="white"
                       strokeWidth={1}
                     />
@@ -844,7 +834,7 @@ const ShapeStrengthTester: React.FC<ShapeStrengthTesterProps> = ({ data, classNa
                       cx={beam.end.x}
                       cy={beam.end.y + canvasOffsetY}
                       r={4}
-                      fill={isFailed ? '#DC2626' : '#3B82F6'}
+                      fill={isFailed ? '#DC2626' : '#7d8ca1'}
                       stroke="white"
                       strokeWidth={1}
                     />

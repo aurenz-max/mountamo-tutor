@@ -113,6 +113,24 @@ interface SceneProps {
   marks: { lift: number; thrust: number } | null;
 }
 
+/** A plane from the side, its nose to the right and its middle at 0, 0: the tail and far wing, the body lit from above, the near wing. */
+function paintPlane(ctx: CanvasRenderingContext2D) {
+  const part = (pts: Array<[number, number]>, fill: string) => {
+    ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = '#0b1224'; ctx.lineWidth = 1; ctx.stroke();
+  };
+  part([[-8, -4], [16, -4], [2, -27], [-5, -27]], '#8394aa');
+  part([[-42, -3], [-26, -5], [-38, -24], [-46, -24]], '#3f6ea8');
+  const body = ctx.createLinearGradient(0, -10, 0, 10);
+  body.addColorStop(0, '#ffffff'); body.addColorStop(0.45, '#d5deea'); body.addColorStop(1, '#6d7f97');
+  ctx.beginPath(); ctx.moveTo(-46, -4); ctx.quadraticCurveTo(-20, -10, 24, -9); ctx.quadraticCurveTo(46, -7, 46, 1); ctx.quadraticCurveTo(42, 8, 22, 9); ctx.lineTo(-16, 8); ctx.closePath();
+  ctx.fillStyle = body; ctx.fill(); ctx.strokeStyle = '#0b1224'; ctx.stroke();
+  ctx.fillStyle = '#16263f';
+  for (let x = -22; x <= 22; x += 6) { ctx.beginPath(); ctx.arc(x, -3, 1.4, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.moveTo(33, -6.5); ctx.lineTo(41, -3.5); ctx.lineTo(33, -2.5); ctx.closePath(); ctx.fill();
+  part([[-6, 3], [16, 3], [-8, 18], [-17, 18]], '#aab8ca');
+}
+
 const FlightScene = ({ aircraft, forces, pitch, motion, stalled, marks }: SceneProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const live = useRef({ forces, pitch, motion, stalled, marks });
@@ -157,7 +175,8 @@ const FlightScene = ({ aircraft, forces, pitch, motion, stalled, marks }: SceneP
       const bg = ctx.createLinearGradient(0, 0, 0, CH);
       bg.addColorStop(0, '#0a1628'); bg.addColorStop(1, '#1e3a5f');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
-      ctx.fillStyle = 'rgba(148,163,184,0.10)';
+      for (let i = 0; i < 30; i++) { ctx.fillStyle = `rgba(226,240,255,${0.2 + (i % 4) * 0.12})`; ctx.fillRect((i * 211) % CW, (i * 67) % 190, 1.6, 1.6); }
+      ctx.fillStyle = 'rgba(178,203,240,0.13)';
       for (const c of clouds) { ctx.beginPath(); ctx.ellipse(((c.x - s.scroll) % CW + CW) % CW, c.y, c.w, 12, 0, 0, Math.PI * 2); ctx.fill(); }
       // Air streaming past the wing: faster over the top; swirling above it when the wing is stalled.
       while (particles.current.length < 50) particles.current.push({ x: CW + Math.random() * 60, y: py + (Math.random() - 0.5) * 160, v: 2.5 + Math.random(), swirl: 0 });
@@ -170,10 +189,7 @@ const FlightScene = ({ aircraft, forces, pitch, motion, stalled, marks }: SceneP
       }
       particles.current = particles.current.filter(q => q.x > -20);
       ctx.save(); ctx.translate(px, py); ctx.rotate((-p * Math.PI) / 180);
-      ctx.fillStyle = '#64748b';
-      ctx.beginPath(); ctx.ellipse(0, 0, 44, 9, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-6, -2); ctx.lineTo(18, -2); ctx.lineTo(4, -26); ctx.closePath(); ctx.fillStyle = '#475569'; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-40, -2); ctx.lineTo(-30, -2); ctx.lineTo(-44, -20); ctx.closePath(); ctx.fill();
+      paintPlane(ctx);
       ctx.restore();
       arrow(px, py, 0, -1, f.lift, COLORS.lift, 'LIFT');
       arrow(px, py, 0, 1, f.weight, COLORS.weight, 'WEIGHT');

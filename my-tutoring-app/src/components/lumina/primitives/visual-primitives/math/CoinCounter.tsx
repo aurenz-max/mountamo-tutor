@@ -34,7 +34,7 @@ import {
   CHANGE_BAR_LEVER, COIN_LEVERS, COIN_VALUES_LEVER, PRACTICE_NOTE, RUNNING_TOTAL_LEVER, SIZE_ROW_LEVER, SKIP_STRIP_LEVER, SORT_LEVER,
   VALUE_TAGS_LEVER, changeBar, runningValues, sizeOrder, skipStrip, sortedRows, tierPulled, type CoinLeverView,
 } from './coinCounterLevers';
-import { CoinBuildTray, MAX_TRAY } from './CoinBuildTray';
+import { CoinBuildTray, MAX_TRAY, metalOf } from './CoinBuildTray';
 import { useBuildWatcher } from '../../build-layer/buildLayer';
 
 // ============================================================================
@@ -122,13 +122,13 @@ export interface CoinCounterData {
 
 const COIN_VALUES = COIN_CENTS;
 
-const COIN_DISPLAY: Record<CoinType, { emoji: string; label: string; color: string; size: string }> = {
-  penny: { emoji: '🟤', label: '1¢', color: 'bg-amber-700/60 border-amber-600/80', size: 'w-10 h-10' },
-  nickel: { emoji: '⚪', label: '5¢', color: 'bg-slate-400/40 border-slate-300/60', size: 'w-11 h-11' },
-  dime: { emoji: '⚪', label: '10¢', color: 'bg-slate-300/40 border-slate-200/60', size: 'w-9 h-9' },
-  quarter: { emoji: '⚪', label: '25¢', color: 'bg-slate-400/50 border-slate-300/70', size: 'w-12 h-12' },
-  'half-dollar': { emoji: '⚪', label: '50¢', color: 'bg-slate-500/40 border-slate-400/60', size: 'w-14 h-14' },
-  dollar: { emoji: '🟡', label: '$1', color: 'bg-yellow-500/40 border-yellow-400/60', size: 'w-14 h-14' },
+const COIN_DISPLAY: Record<CoinType, { emoji: string; label: string; size: string }> = {
+  penny: { emoji: '🟤', label: '1¢', size: 'w-10 h-10' },
+  nickel: { emoji: '⚪', label: '5¢', size: 'w-11 h-11' },
+  dime: { emoji: '⚪', label: '10¢', size: 'w-9 h-9' },
+  quarter: { emoji: '⚪', label: '25¢', size: 'w-12 h-12' },
+  'half-dollar': { emoji: '⚪', label: '50¢', size: 'w-14 h-14' },
+  dollar: { emoji: '🟡', label: '$1', size: 'w-14 h-14' },
 };
 
 const CHALLENGE_TYPE_CONFIG: Record<string, PhaseConfig> = {
@@ -157,7 +157,7 @@ interface CoinVisualProps {
 }
 
 const CoinVisual: React.FC<CoinVisualProps> = ({ type, onClick, selected, disabled, showValue = true, showName = true, ariaLabel, className = '' }) => {
-  const display = COIN_DISPLAY[type];
+  const display = COIN_DISPLAY[type], [lit, metal, dark] = metalOf(type);
   return (
     <button
       type="button"
@@ -165,16 +165,17 @@ const CoinVisual: React.FC<CoinVisualProps> = ({ type, onClick, selected, disabl
       disabled={disabled}
       aria-label={ariaLabel}
       className={`
-        ${display.size} rounded-full ${display.color} border-2
+        ${display.size} rounded-full border-2
         flex flex-col items-center justify-center
         transition-all duration-200 cursor-pointer select-none
         ${selected ? 'ring-2 ring-emerald-400 scale-110 shadow-lg shadow-emerald-500/30' : 'hover:scale-105'}
         ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
         ${className}
       `}
+      style={{ background: `radial-gradient(circle at 36% 30%, ${lit}, ${metal} 55%, ${dark})`, borderColor: dark, ...(selected ? {} : { boxShadow: `inset 0 0 0 1px ${lit}, 0 3px 5px rgba(0,0,0,0.45)` }) }}
     >
-      <span className="text-xs font-bold text-white leading-none">{showValue ? display.label : ''}</span>
-      {showName && <span className="text-[10px] text-white/70 leading-none mt-0.5 capitalize">{type === 'half-dollar' ? 'half' : type}</span>}
+      <span className="text-xs font-bold text-slate-900 leading-none">{showValue ? display.label : ''}</span>
+      {showName && <span className="text-[10px] text-slate-900/85 leading-none mt-0.5 capitalize">{type === 'half-dollar' ? 'half' : type}</span>}
     </button>
   );
 };

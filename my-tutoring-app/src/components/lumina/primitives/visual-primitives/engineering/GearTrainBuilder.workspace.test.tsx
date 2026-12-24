@@ -30,6 +30,7 @@ vi.mock('../../../utils/SoundManager', () => ({ SoundManager: new Proxy({}, { ge
 vi.mock('../../../components/PhaseSummaryPanel', () => ({ default: () => <div>summary</div> }));
 vi.mock('../../build-layer/buildLayer', () => ({ useBuildWatcher: (o: unknown) => { seam.watch(o); return ''; } }));
 import GearTrainBuilder, { type GearTrainBuilderData } from './GearTrainBuilder';
+import { shownIn } from '../../../ui/shownIn';
 
 beforeEach(() => { vi.clearAllMocks(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); seam.evaluationContext = null; });
@@ -143,7 +144,7 @@ it('build_speed: a bigger last gear is not faster; the arrows and the trial cran
   const picture = h.view.container.querySelector('svg[data-build-scene="gears"]')!.cloneNode(true) as SVGSVGElement;
   picture.querySelectorAll('[data-aid]').forEach(n => n.remove());
   expect(picture.querySelectorAll('[data-placed]')).toHaveLength(2);
-  expect(picture.textContent).toBe('');
+  expect(shownIn(picture)).toBe('');
   h.press("I'm done!");
   expect(h.ws().attempts.at(-1)).toMatchObject({ correct: true, levers: ['direction_arrows', 'try_spin'] });
 });

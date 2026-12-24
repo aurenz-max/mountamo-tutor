@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { NIGHT_CSS, NIGHT_EXPOSURE } from '../../../things/nightSky3d';
 import { buildAirliner, makeSkyEnvironment, PART_VIEWS, type Airliner } from './airliner3d';
 import type { AirplanePart } from './airplaneModel';
 
@@ -57,6 +58,7 @@ const Jet: React.FC<Omit<AirplaneSceneProps, 'className'>> = props => {
   useEffect(() => {
     const env = makeSkyEnvironment(gl);
     scene.environment = env;
+    gl.toneMappingExposure = NIGHT_EXPOSURE;
     return () => { scene.environment = null; env.dispose(); };
   }, [gl, scene]);
 
@@ -146,7 +148,7 @@ export const AirplaneScene: React.FC<AirplaneSceneProps> = ({ className, ...prop
     <div className={className} style={{ touchAction: 'none' }} data-airplane-scene="3d">
       <Canvas shadows dpr={[1, 2]} gl={{ antialias: true, powerPreference: 'high-performance' }}
         camera={{ fov: 40, near: 0.1, far: 600, position: [initial.pos.x, initial.pos.y, initial.pos.z] }}
-        style={{ background: 'radial-gradient(130% 90% at 70% -10%, #ffffff 0%, #dcedfa 38%, #a9cbe8 78%, #8fb6d8 100%)', cursor: 'grab' }}
+        style={{ background: NIGHT_CSS, cursor: 'grab' }}
         fallback={<div className="flex h-full items-center justify-center p-6 text-center text-sm text-slate-300">{NO_WEBGL}</div>}>
         <Jet {...props} />
       </Canvas>

@@ -22,6 +22,17 @@ export async function svgPicture(svg: SVGSVGElement, scale = 1): Promise<string>
   const w = Math.round((vb?.width || svg.clientWidth || 480) * scale), h = Math.round((vb?.height || svg.clientHeight || 320) * scale);
   const clone = svg.cloneNode(true) as SVGSVGElement;
   clone.querySelectorAll('[data-aid]').forEach(n => n.remove());
+  // An svg shown as a picture loads no files, so each drawing in it travels as data.
+  await Promise.all(Array.from(clone.querySelectorAll('image[href^="/"]')).map(async n => {
+    try {
+      const blob = await (await fetch(n.getAttribute('href')!)).blob();
+      n.setAttribute('href', await new Promise<string>((done, fail) => {
+        const reader = new FileReader();
+        reader.onload = () => done(String(reader.result)); reader.onerror = () => fail(reader.error);
+        reader.readAsDataURL(blob);
+      }));
+    } catch { /* the rest of the build still shows */ }
+  }));
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.setAttribute('width', String(w));
   clone.setAttribute('height', String(h));

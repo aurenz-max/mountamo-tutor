@@ -34,6 +34,7 @@ import {
   LuminaPrompt,
   LuminaSectionLabel,
   type AnswerChoiceState,
+  LuminaDrawn, drawnSetAs,
 } from '../../../ui';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
@@ -120,6 +121,10 @@ const TripBlocks = ({ item, v }: { item: TransportItem; v: TransportVehicle }) =
   );
 };
 
+/** The emoji for a freight train is a steam engine and for a cargo plane a small propeller plane: ours are the real ones. */
+const REAL_VEHICLE = { '🚂': ':freight-train', '🛩️': ':jet' };
+const vehicleSet = (item: TransportItem) => drawnSetAs(item.vehicles.map(v => v.emoji), REAL_VEHICLE);
+
 /** A checked vehicle's run: its trips play out along the route, its totals fill bars against the limits. */
 const RunPanel = ({ item, v }: { item: TransportItem; v: TransportVehicle }) => {
   const trips = tripsFor(item, v);
@@ -130,7 +135,7 @@ const RunPanel = ({ item, v }: { item: TransportItem; v: TransportVehicle }) => 
       </div>
       <div className="flex flex-wrap gap-1" aria-label={`${trips} trips of the ${v.name.toLowerCase()}`}>
         {Array.from({ length: Math.min(trips, MAX_ICONS) }, (_, i) => (
-          <span key={i} className="animate-in fade-in zoom-in text-lg" style={{ animationDelay: `${i * 60}ms`, animationFillMode: 'both' }}>{v.emoji}</span>
+          <span key={i} className="animate-in fade-in zoom-in text-lg" style={{ animationDelay: `${i * 60}ms`, animationFillMode: 'both' }}><LuminaDrawn set={vehicleSet(item)} emoji={v.emoji} grow={1.3} /></span>
         ))}
         {trips > MAX_ICONS && <span className="text-xs text-slate-400">+{trips - MAX_ICONS} more</span>}
       </div>
@@ -169,7 +174,7 @@ const CompareTable = ({ item }: { item: TransportItem }) => (
       <tbody>
         {item.vehicles.map(v => (
           <tr key={v.id} className="border-b border-white/5">
-            <td className="py-1.5 pr-2 text-slate-200">{v.emoji} {v.name}</td>
+            <td className="py-1.5 pr-2 text-slate-200"><LuminaDrawn set={vehicleSet(item)} emoji={v.emoji} grow={1.6} /> {v.name}</td>
             <td className="px-2 py-1.5 text-right tabular-nums text-slate-300">{tripsFor(item, v)}</td>
             {item.limits.map(l => {
               const t = totalFor(item, v, l.type);
@@ -408,7 +413,7 @@ const TransportChallengeSurface = ({ data, className, runtimePlanItemId }: Trans
                   <LuminaAnswerChoice key={v.id} aria-label={v.name} state={cardState(v)} disabled={closed}
                     className="p-3 text-sm" onClick={() => pick(v.id)}>
                     <div className="mb-1 flex items-center gap-2">
-                      <span className="text-2xl" aria-hidden="true">{v.emoji}</span>
+                      <span className="text-2xl" aria-hidden="true"><LuminaDrawn set={vehicleSet(item)} emoji={v.emoji} grow={1.8} /></span>
                       <span className="font-medium text-slate-100">{v.name}</span>
                     </div>
                     <div className="space-y-0.5 text-xs text-slate-400">

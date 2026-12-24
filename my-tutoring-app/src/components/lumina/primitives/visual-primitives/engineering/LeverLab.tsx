@@ -7,7 +7,10 @@ import {
   LuminaButton,
   LuminaPanel,
   LuminaCallout,
+  LuminaDrawnSvg,
 } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+import Art from '../../../things/placeArt';
 import LeverBuild, { type LeverBuildData } from './LeverBuild';
 import { torquesAbout, isBalanced as torquesBalanced, type LeverBuildChallenge } from './leverLabBuild';
 
@@ -333,31 +336,19 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
     switch (theme) {
       case 'seesaw':
         return {
-          beamColor: '#8B5A2B',
-          fulcrumColor: '#4A4A4A',
-          groundColor: '#90EE90',
-          beamGradient: 'from-amber-700 to-amber-800',
+          beamFill: Art.fill.woodLight,
         };
       case 'excavator':
         return {
-          beamColor: '#FFD700',
-          fulcrumColor: '#333333',
-          groundColor: '#D2B48C',
-          beamGradient: 'from-yellow-400 to-yellow-600',
+          beamFill: Art.fill.gold,
         };
       case 'crowbar':
         return {
-          beamColor: '#4A4A4A',
-          fulcrumColor: '#8B4513',
-          groundColor: '#A0522D',
-          beamGradient: 'from-gray-600 to-gray-800',
+          beamFill: Art.fill.metal,
         };
       default:
         return {
-          beamColor: '#6366F1',
-          fulcrumColor: '#1F2937',
-          groundColor: '#E5E7EB',
-          beamGradient: 'from-indigo-500 to-indigo-600',
+          beamFill: Art.fill.woodLight,
         };
     }
   };
@@ -372,6 +363,9 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
     return beamY + distanceInPixels * Math.sin(tiltRadians);
   }, [fulcrumPosition, unitToPixel, tiltAngle, beamY]);
 
+  // The loads as drawings, all of them or none.
+  const loadSet = drawnSet(loads.map(l => l.icon || '📦'));
+
   // Render a load on the beam
   const renderLoad = (load: LeverLoad, index: number) => {
     const x = unitToPixelPos(load.position);
@@ -385,6 +379,7 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
 
     // Get theme-appropriate colors
     const baseColor = load.color || '#3B82F6';
+    const thing = loadSet?.get(load.icon || '📦'), thingSize = loadSize * 1.25;
     const glowColor = load.color ? load.color + '60' : 'rgba(59, 130, 246, 0.4)';
 
     return (
@@ -432,15 +427,19 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
           width={loadSize}
           height={loadSize}
           rx={8}
-          fill={`url(#loadGrad-${index})`}
-          stroke={isDragging ? '#A855F7' : isHovered ? '#60A5FA' : 'rgba(255,255,255,0.3)'}
+          fill={thing ? 'transparent' : `url(#loadGrad-${index})`}
+          stroke={isDragging ? '#A855F7' : isHovered ? '#60A5FA' : thing ? 'transparent' : 'rgba(255,255,255,0.3)'}
           strokeWidth={isDragging || isHovered ? 3 : 2}
-          filter={`url(#loadShadow-${index})`}
+          filter={thing ? undefined : `url(#loadShadow-${index})`}
+          pointerEvents="all"
           className="transition-all duration-200"
         />
 
+        {/* A drawn load stands on the bar. The box behind it, now clear, is still what a finger drags. */}
+        {thing && <LuminaDrawnSvg set={loadSet} emoji={load.icon || '📦'} x={0} y={loadSize / 2 + 1 - (thing.h * thingSize) / 2} size={thingSize} />}
+
         {/* Glass effect overlay */}
-        <rect
+        {!thing && <rect
           x={-loadSize / 2 + 2}
           y={-loadSize / 2 + 2}
           width={loadSize - 4}
@@ -448,10 +447,10 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
           rx={6}
           fill="url(#glassOverlay)"
           opacity={0.3}
-        />
+        />}
 
         {/* Load icon/label */}
-        <text
+        {!thing && <text
           x={0}
           y={4}
           textAnchor="middle"
@@ -460,7 +459,7 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
           style={{ pointerEvents: 'none' }}
         >
           {load.icon || '📦'}
-        </text>
+        </text>}
 
         {/* Weight label below */}
         <text
@@ -573,19 +572,6 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
             >
               {/* Definitions */}
               <defs>
-                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#0F172A" />
-                  <stop offset="100%" stopColor="#1E293B" />
-                </linearGradient>
-                <linearGradient id="beamGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor={themeStyles.beamColor} />
-                  <stop offset="50%" stopColor={themeStyles.beamColor} />
-                  <stop offset="100%" stopColor={`${themeStyles.beamColor}99`} />
-                </linearGradient>
-                <linearGradient id="fulcrumGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#475569" />
-                  <stop offset="100%" stopColor="#1E293B" />
-                </linearGradient>
                 <linearGradient id="glassOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stopColor="white" stopOpacity="0.3" />
                   <stop offset="100%" stopColor="white" stopOpacity="0" />
@@ -609,29 +595,7 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
                 </marker>
               </defs>
 
-              {/* Background */}
-              <rect x={0} y={0} width={svgWidth} height={svgHeight} fill="url(#skyGradient)" />
-
-              {/* Grid pattern for visual reference */}
-              <g opacity="0.1">
-                {Array.from({ length: Math.floor(svgWidth / 40) }).map((_, i) => (
-                  <line key={`v${i}`} x1={i * 40} y1={0} x2={i * 40} y2={svgHeight} stroke="#94A3B8" strokeWidth="0.5" />
-                ))}
-                {Array.from({ length: Math.floor(svgHeight / 40) }).map((_, i) => (
-                  <line key={`h${i}`} x1={0} y1={i * 40} x2={svgWidth} y2={i * 40} stroke="#94A3B8" strokeWidth="0.5" />
-                ))}
-              </g>
-
-              {/* Ground */}
-              <rect
-                x={0}
-                y={beamY + 100}
-                width={svgWidth}
-                height={svgHeight - beamY - 100}
-                fill={themeStyles.groundColor}
-                opacity={0.2}
-              />
-              <line x1={0} y1={beamY + 100} x2={svgWidth} y2={beamY + 100} stroke={themeStyles.groundColor} strokeWidth="2" opacity="0.4" />
+              <Art.Scene w={svgWidth} h={svgHeight} place="meadow" ground={beamY + 100} time="night" moon={{ x: svgWidth / 2, y: 44 }} clouds={0} life={false} decor={false} />
 
               {/* Fulcrum */}
               <g transform={`translate(${unitToPixelPos(fulcrumPosition)}, ${beamY})`}>
@@ -645,8 +609,8 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
                 {/* Triangle fulcrum */}
                 <polygon
                   points={`0,-8 -28,100 28,100`}
-                  fill="url(#fulcrumGradient)"
-                  stroke={isDraggingFulcrum ? '#A855F7' : '#475569'}
+                  fill={Art.fill.metal}
+                  stroke={isDraggingFulcrum ? '#A855F7' : '#1e293b'}
                   strokeWidth={isDraggingFulcrum ? 3 : 2}
                   style={{ cursor: fixedFulcrum ? 'default' : (isDraggingFulcrum ? 'grabbing' : 'ew-resize') }}
                   onMouseDown={handleFulcrumMouseDown}
@@ -697,9 +661,9 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
                   width={beamVisualLength}
                   height={30}
                   rx={6}
-                  fill="url(#beamGradient)"
-                  stroke="rgba(255,255,255,0.2)"
-                  strokeWidth={1}
+                  fill={themeStyles.beamFill}
+                  stroke="#1c1008"
+                  strokeWidth={1.5}
                 />
                 {/* Beam highlight */}
                 <rect
@@ -731,7 +695,7 @@ const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
                       y1={-15}
                       x2={0}
                       y2={-6}
-                      stroke="rgba(255,255,255,0.4)"
+                      stroke="rgba(15,23,42,0.75)"
                       strokeWidth={i === Math.round(fulcrumPosition) ? 2 : 1}
                     />
                     <text
