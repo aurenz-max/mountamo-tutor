@@ -10,7 +10,8 @@
   "program": "program.tsx",
   "polish": [
     "Check judges the build, not the test run: a right build is right without tapping the test control (user ruling 11-18).",
-    "Eval read 11-22: serves grades raised from 1-5 to 3-5: problems 3 and 5 need weight / squares against what each soil square holds (15 / 4, 12 / 3), the request is grade 3, and a grade 1 child cannot do that division without a test build."
+    "Eval read 11-22: serves grades raised from 1-5 to 3-5: problems 3 and 5 need weight / squares against what each soil square holds (15 / 4, 12 / 3), the request is grade 3, and a grade 1 child cannot do that division without a test build.",
+    "12-24: a brick house with a tiled roof, cut open, on sand, clay or rock at night. Only the drawing changed."
   ],
   "problems": [
     {

@@ -75,17 +75,31 @@ function Display({ params, lumina }) {
     return 'M 0 ' + -r + ' A ' + r + ' ' + r + ' 0 0 0 0 ' + r + ' A ' + rx + ' ' + r + ' 0 0 ' + (cosA > 0 ? 0 : 1) + ' 0 ' + -r + ' Z';
   };
 
+  // The worlds in Lumina's look, one drawing each for every canvas about space: ball3(name, r) is a lit ball round 0,0.
+  const LOOK3 = {
+    Earth: ['#1d5fd0', '#9cc9ff'], 
+  };
+  const FACE3 = {
+    Earth: <g><path d="M -62 -52 Q -34 -78 -8 -66 Q 10 -46 -12 -34 Q -20 -14 -38 -18 Q -46 -4 -32 6 Q -8 8 -6 30 Q -14 60 -30 76 Q -46 52 -52 24 Q -70 0 -76 -20 Z M 20 -46 Q 46 -60 66 -42 Q 80 -14 70 12 Q 52 40 36 22 Q 30 0 18 -6 Q 6 -26 20 -46 Z M 52 50 q 14 -8 22 0 q -8 14 -20 12 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="2.4" strokeLinejoin="round" /><path d="M -40 -94 Q 0 -78 40 -94 L 0 -110 Z M -34 96 Q 0 84 34 96 L 0 110 Z" fill="#f1f7ff" /><path d="M -84 10 Q -62 2 -44 14 M 4 44 Q 30 34 56 40 M -14 -52 Q 10 -62 30 -58" stroke="#fff" strokeOpacity="0.6" strokeWidth="7" fill="none" strokeLinecap="round" /></g>,
+  };
+  const space3Defs = <defs key="d3"><clipPath id="ball3"><circle r="100" /></clipPath><radialGradient id="sun3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.55" stopColor="#fdd94a" /><stop offset="0.86" stopColor="#fbb42a" /><stop offset="1" stopColor="#f08c1c" /></radialGradient></defs>;
+  const ball3 = (n, r, flat) => <g style={{ pointerEvents: 'none' }}><g transform={`scale(${r / 100})`}><circle r="100" fill={LOOK3[n][0]} /><g clipPath="url(#ball3)">{FACE3[n]}</g>{!flat && <circle r="100" fill={Art.fill.sheen} />}</g><circle r={r} fill="none" stroke={LOOK3[n][1]} strokeWidth={Math.min(2, 0.9 + r / 40)} /></g>;
+  // The half turned away from the Sun, when the Sun is on the left.
+  const night3 = r => <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#040a1f" opacity="0.76" style={{ pointerEvents: 'none' }} />;
+  const sunBall = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r * 1.45} fill={Art.fill.glow} opacity="0.7" /><circle cx={x} cy={y} r={r} fill="url(#sun3)" stroke="#fff0b0" strokeWidth="2" /></g>;
+  const space3 = (w, h) => <g style={{ pointerEvents: 'none' }}><Art.Defs />{space3Defs}<Art.Sky w={w} h={h} time="night" /><rect width={w} height={h} fill="#040a1f" opacity="0.35" /></g>;
   const earth = (
     <Handle id="earth" x={e.x} y={e.y} r={ER} onDrag={drag} onDrop={drop}>
-      <circle cx="0" cy="0" r={ER} fill="#1e3a5f" stroke="#94a3b8" strokeWidth="2" />
-      <path d={litPath()} fill="#60a5fa" />
+      <defs><clipPath id="tsLit"><path d={litPath()} /></clipPath></defs>
+      <g transform={'rotate(' + TILT + ')'}>{ball3('Earth', ER, true)}</g><circle r={ER} fill="#040a1f" opacity="0.76" />
+      <g clipPath="url(#tsLit)"><g transform={'rotate(' + TILT + ')'}>{ball3('Earth', ER, true)}</g></g><circle r={ER} fill="none" stroke="#9cc9ff" strokeWidth="1.8" />
       <g transform={'rotate(' + TILT + ')'}>
         <line x1="0" y1={-ER - 14} x2="0" y2={ER + 14} stroke="#e2e8f0" strokeWidth="4" />
         <line x1={-ER} y1="0" x2={ER} y2="0" stroke="#e2e8f0" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="5 4" />
         <text x="0" y={-ER - 22} fill="#e2e8f0" stroke="#0f172a" strokeWidth="4" paintOrder="stroke" fontSize="18" fontWeight="700" textAnchor="middle" transform={'rotate(' + -TILT + ' 0 ' + (-ER - 28) + ')'}>N</text>
         {hasSouth && <text x="0" y={ER + 34} fill="#e2e8f0" stroke="#0f172a" strokeWidth="4" paintOrder="stroke" fontSize="18" fontWeight="700" textAnchor="middle" transform={'rotate(' + -TILT + ' 0 ' + (ER + 28) + ')'}>S</text>}
         {houses.map((h, i) => (
-          <text key={h.name} x={i === 0 ? -12 : 12} y={-Math.sin(rad(h.lat)) * ER * 0.95 + 8} fontSize="20" textAnchor="middle" transform={'rotate(' + -TILT + ' ' + (i === 0 ? -12 : 12) + ' ' + (-Math.sin(rad(h.lat)) * ER * 0.95) + ')'}>{i === 0 ? '🏠' : '👵'}</text>
+          <Drawn key={h.name} x={i === 0 ? -12 : 12} y={-Math.sin(rad(h.lat)) * ER * 0.95 + 8} fontSize="28" textAnchor="middle" transform={'rotate(' + -TILT + ' ' + (i === 0 ? -12 : 12) + ' ' + (-Math.sin(rad(h.lat)) * ER * 0.95) + ')'}>{i === 0 ? '🏠' : '👵'}</Drawn>
         ))}
       </g>
     </Handle>
@@ -94,7 +108,7 @@ function Display({ params, lumina }) {
   // The Sun is drawn again over Earth when Earth is behind it, so Earth's handle never remounts mid-drag.
   const sun = (key, named) => (
     <g key={key} pointerEvents="none">
-      <circle cx={SX} cy={OY} r={SR} fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+      {sunBall(SX, OY, SR)}
       {named && (inFront ? <text x={SX} y={OY - SR - 12} fill="#fde68a" fontSize="17" fontWeight="700" textAnchor="middle">Sun</text> : <text x={SX} y={OY + 6} fill="#78350f" fontSize="17" fontWeight="700" textAnchor="middle">Sun</text>)}
     </g>
   );
@@ -112,11 +126,11 @@ function Display({ params, lumina }) {
     const sx = gx + L * Math.cos(rad(el)) * 0.9, sy = gy - L * Math.sin(rad(el));
     return (
       <g id="noon-sky">
-        <rect x="470" y="10" width="196" height="130" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <line x1="482" y1={gy} x2="654" y2={gy} stroke="#a16207" strokeWidth="3" />
-        <text x={gx} y={gy - 4} fontSize="24" textAnchor="middle">🏠</text>
+        <rect x="470" y="10" width="196" height="130" rx="14" fill="#123a68" /><path d="M 470 122 H 666 V 126 A 14 14 0 0 1 652 140 H 484 A 14 14 0 0 1 470 126 Z" fill="#1c5c3c" /><rect x="470" y="10" width="196" height="130" rx="14" fill="none" stroke="#8fb4e8" strokeWidth="2" />
+        <line x1="482" y1={gy} x2="654" y2={gy} stroke="#7be38f" strokeWidth="2.4" />
+        <Drawn x={gx} y={gy - 6} fontSize="32" textAnchor="middle">🏠</Drawn>
         <line x1={gx} y1={gy - 14} x2={sx} y2={sy} stroke="#fbbf24" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx={sx} cy={sy} r="12" fill="#fbbf24" />
+        {sunBall(sx, sy, 12)}
         <text x="568" y="32" fill="#cbd5e1" fontSize="14" fontWeight="600" textAnchor="middle">noon at the house</text>
       </g>
     );
@@ -125,9 +139,10 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Earth's Year" caption="Drag Earth along its path around the Sun.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
-        <ellipse cx={OX} cy={OY} rx={RX} ry={RY} fill="none" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 8" />
-        {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r="4" fill="#475569" />)}
+        {space3(W, H)}
+        {[[40, 130], [90, 380], [640, 180], [600, 400], [220, 40], [420, 30], [300, 400]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={1.2 + (k % 3) * 0.4} fill="#fff" opacity="0.5" />)}
+        <ellipse cx={OX} cy={OY} rx={RX} ry={RY} fill="none" stroke="#8fb4e8" strokeOpacity="0.6" strokeWidth="2.5" strokeDasharray="6 8" />
+        {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r="4" fill="#8fb4e8" />)}
         {sun('sun', !behind)}
         {showWay && <path id="way-arrow" d={wayPath} fill="none" stroke="#22d3ee" strokeWidth="3.5" markerEnd="url(#way-head)" />}
         <defs><marker id="way-head" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#22d3ee" /></marker></defs>
@@ -135,9 +150,9 @@ function Display({ params, lumina }) {
         {behind && sun('sun-front', true)}
         {houses.length > 1 && (
           <g>
-            <text x="24" y="40" fontSize="20">🏠</text>
+            <Drawn x="20" y="40" fontSize="28">🏠</Drawn>
             <text x="52" y="38" fill="#e2e8f0" fontSize="15" fontWeight="600">{houses[0].name}</text>
-            <text x="24" y="70" fontSize="20">👵</text>
+            <Drawn x="20" y="72" fontSize="28">👵</Drawn>
             <text x="52" y="68" fill="#e2e8f0" fontSize="15" fontWeight="600">{houses[1].name}</text>
           </g>
         )}

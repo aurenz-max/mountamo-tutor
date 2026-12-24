@@ -13,7 +13,8 @@
   "Plastic wrap's crinkle lines were also white on white: they are now grey.",
   "An emptied tray card showed the bare pattern at full strength and looked like a clear sheet still sitting there: an emptied card is now dimmed.",
   "On the three-beam screen the lit patch ran past the top of each wall: the beam spread is now held inside the wall on short lanes.",
-  "canvas-eval 11-15: the Panel has its title and one how-to caption, and the picture sits on a #0f172a stage rect (it had neither)."
+  "canvas-eval 11-15: the Panel has its title and one how-to caption, and the picture sits on a #0f172a stage rect (it had neither).",
+   "2026-12-24, new look: the flashlight, stand, shelf, wall and cardboard are drawn as real ones; the wall is dark where no light falls. Only the drawing changed."
  ],
  "problems": [
   {

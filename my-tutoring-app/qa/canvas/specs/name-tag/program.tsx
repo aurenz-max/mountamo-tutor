@@ -58,7 +58,7 @@ function Display({ params, lumina }) {
             <rect x={CX - gw / 2} y="148" width={gw} height="118" rx="8" fill="url(#ntWood)" stroke="#6b3f1a" strokeWidth="3" /><path d={`M ${CX - gw / 2 + 8} 156 H ${CX + gw / 2 - 8}`} stroke="#f3cf9d" strokeWidth="4" strokeLinecap="round" />
             {name.map((l, k) => <g key={k} transform={`translate(${gx(k)} 0)`}><rect x="-41" y={GY - 43} width="82" height="90" rx="9" fill="#5b3413" fillOpacity="0.55" stroke="#fde9c8" strokeWidth="2.5" strokeDasharray="7 6" />
               {plates && <g transform="translate(0 86)"><path d="M -14 34 V 62 M 14 34 V 62" stroke="#64748b" strokeWidth="3" /><rect x="-37" y="-38" width="74" height="74" rx="10" fill="#fffdf5" stroke="#64748b" strokeWidth="3" />{letter(l, 50, 2)}</g>}</g>)}
-            <ellipse cx="96" cy="300" rx="62" ry="9" fill="#000" opacity="0.22" /><text x="96" y="234" textAnchor="middle" dominantBaseline="central" fontSize="128">{pet}</text>
+            <ellipse cx="96" cy="300" rx="62" ry="9" fill="#000" opacity="0.22" /><Drawn x="96" y="234" textAnchor="middle" dominantBaseline="central" fontSize="128">{pet}</Drawn>
             {!plates && <g transform="translate(124 62)"><path d="M -18 38 L -26 92 L 12 38 Z" fill="#fef3c7" stroke="#ffe26e" strokeWidth="4" strokeLinejoin="round" /><rect x={-name.length * 19 - 14} y="-38" width={name.length * 38 + 28} height="78" rx="18" fill="#fef3c7" stroke="#ffe26e" strokeWidth="4" />{name.map((l, k) => <g key={k} transform={`translate(${(k - (name.length - 1) / 2) * 38} 0)`}>{letter(l, 48, 1)}</g>)}</g>}
           </g>
           {name.map((_, k) => <rect key={k} id={'place-' + k} x={gx(k) - 8} y={GY - 8} width="16" height="16" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />)}

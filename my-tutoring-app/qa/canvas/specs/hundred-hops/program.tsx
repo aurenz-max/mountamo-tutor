@@ -121,7 +121,7 @@ function Display({ params, lumina }) {
         {pad(100, 'hop-f100', 516)}
         <g style={{ pointerEvents: 'none', transform: 'translateX(' + X(pos) + 'px)', transition: 'transform 0.25s ease-out' }}>
           <circle cx={0} cy={Y} r="5" fill={AMBER} />
-          <text x={0} y={Y - 20} textAnchor="middle" dominantBaseline="middle" fontSize="30">🐸</text>
+          <Drawn x={0} y={Y - 24} textAnchor="middle" dominantBaseline="middle" fontSize="50" lift>🐸</Drawn>
         </g>
       </svg>
     </Panel>

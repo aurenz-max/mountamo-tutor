@@ -74,12 +74,12 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Station Clocks" caption={mode === 'set' ? 'Drag the tip of a hand to turn it.' : 'Tap the keys to put the time on the board. Erase takes back a digit.'}>
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" />
+        <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
 
         <g id="board">
           <rect x="24" y="24" width="240" height="132" rx="12" fill="#111827" stroke="#475569" strokeWidth="2" />
-          <text x="44" y="52" fontSize="15" fill="#cbd5e1">🚆 next train</text>
-          <rect x="44" y="64" width="200" height="76" rx="8" fill={mode === 'type' ? 'none' : '#000'} stroke={mode === 'type' ? '#475569' : 'none'} strokeWidth="2" strokeDasharray={mode === 'type' ? '6 5' : undefined} />
+          <text x="44" y="52" fontSize="15" fill="#cbd5e1">next train</text>
+          <rect x="44" y="64" width="200" height="76" rx="8" fill={mode === 'type' ? 'none' : '#000'} stroke={mode === 'type' ? '#64748b' : '#fbbf24'} strokeOpacity={mode === 'type' ? 1 : 0.5} strokeWidth="2" strokeDasharray={mode === 'type' ? '6 5' : undefined} />
           <text x="144" y="104" textAnchor="middle" dominantBaseline="middle" fontSize="50" fontWeight="800" fill="#fbbf24" fontFamily="monospace">{boardText}</text>
         </g>
 
@@ -100,7 +100,7 @@ function Display({ params, lumina }) {
 
         <g id="wall-clock">
           <circle cx={C.x} cy={C.y + 6} r={R + 8} fill="#020617" opacity="0.6" />
-          <circle cx={C.x} cy={C.y} r={R + 8} fill="#78350f" />
+          <circle cx={C.x} cy={C.y} r={R + 8} fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.5" />
           <circle cx={C.x} cy={C.y} r={R} fill="#f8fafc" stroke="#d6d3d1" strokeWidth="2" />
           {Array.from({ length: 60 }, (_, k) => {
             const a = (k * Math.PI) / 30, big = k % 5 === 0;

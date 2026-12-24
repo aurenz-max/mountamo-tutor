@@ -122,50 +122,46 @@ function Display({ params, lumina }) {
     const { w, h } = dims(o);
     const x = -w / 2, y = -h / 2;
     let body;
+    const face = (c, line, rx) => <g><rect x={x} y={y} width={w} height={h} rx={rx} fill={c} /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.shade} stroke={line} strokeWidth="2" /></g>;
     if (o.material === 'steel') {
       body = (
         <g>
-          <rect x={x} y={y} width={w} height={h} rx="3" fill="url(#steel)" stroke="#475569" strokeWidth="2" />
-          <line x1={x + w * 0.2} y1={y + h * 0.25} x2={x + w * 0.45} y2={y + h * 0.12} stroke="#f8fafc" strokeWidth="2.5" opacity="0.8" />
+          <rect x={x} y={y} width={w} height={h} rx="3" fill="url(#steel)" stroke="#f1f5f9" strokeWidth="1.8" />
+          <path d={`M ${x + 4} ${y + 4} H ${x + w - 4} V ${y + h - 4} H ${x + 4} Z`} fill="none" stroke="#475569" strokeOpacity="0.5" strokeWidth="1.4" />
+          <path d={`M ${x + w * 0.18} ${y + h * 0.42} L ${x + w * 0.42} ${y + h * 0.14} M ${x + w * 0.26} ${y + h * 0.52} L ${x + w * 0.58} ${y + h * 0.15}`} stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
         </g>
       );
     } else if (o.material === 'wood') {
-      const lines = [0.25, 0.5, 0.75].map(f => y + h * f);
+      const lines = [0.2, 0.4, 0.6, 0.8].map(f => y + h * f);
       body = (
         <g>
-          <rect x={x} y={y} width={w} height={h} rx="3" fill="#c08a4e" stroke="#7c4a1e" strokeWidth="2" />
+          {face('#a96f38', '#f2c28a', 3)}
           {lines.map((ly, k) => (
-            <path key={k} d={`M ${x + 4} ${ly} q ${w / 4} ${k % 2 ? 5 : -5} ${w / 2} 0 t ${w / 2 - 8} 0`} fill="none" stroke="#8b5a2b" strokeWidth="1.5" />
+            <path key={k} d={`M ${x + 4} ${ly} q ${w / 4} ${k % 2 ? 5 : -5} ${w / 2} 0 t ${w / 2 - 8} 0`} fill="none" stroke="#6b4220" strokeWidth="1.5" />
           ))}
-          {o.size === 'half' && <rect x={x + w - 8} y={y + 1} width="7" height={h - 2} fill="#e8c08a" />}
+          <ellipse cx={x + w * 0.36} cy={y + h * 0.5} rx={Math.min(7, w * 0.1)} ry={Math.min(4, h * 0.07)} fill="#7a4a22" stroke="#6b4220" strokeWidth="1.2" />
+          {o.size === 'half' && <rect x={x + w - 8} y={y + 1.5} width="6.5" height={h - 3} fill="#f0cf9f" />}
         </g>
       );
     } else if (o.material === 'wax') {
       body = (
         <g>
-          <rect x={x} y={y} width={w} height={h} rx="5" fill="#fef3c7" stroke="#d4b86a" strokeWidth="2" />
-          <path d={`M ${x + w * 0.2} ${y} q 4 14 0 22`} fill="none" stroke="#fde68a" strokeWidth="5" strokeLinecap="round" />
-          <line x1="0" y1={y} x2="0" y2={y - 12} stroke="#334155" strokeWidth="3" strokeLinecap="round" />
+          <rect x={x} y={y} width={w} height={h} rx="5" fill="#f3e3b3" /><rect x={x} y={y} width={w} height={h} rx="5" fill={Art.fill.cylinder} stroke="#fff7d6" strokeWidth="1.8" />
+          <path d={`M ${x + w * 0.2} ${y + 2} q 4 14 0 22 M ${x + w * 0.72} ${y + 2} q -3 8 0 14`} fill="none" stroke="#fffbe6" strokeWidth="5" strokeLinecap="round" />
+          <path d={`M 0 ${y} q 3 -6 0 -12`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />
         </g>
       );
     } else if (o.material === 'stone') {
-      body = (
-        <g>
-          <ellipse cx="0" cy="0" rx={w / 2} ry={h / 2} fill="#78716c" stroke="#44403c" strokeWidth="2" />
-          <circle cx="-8" cy="-4" r="2.5" fill="#a8a29e" />
-          <circle cx="7" cy="4" r="2" fill="#57534e" />
-          <circle cx="4" cy="-7" r="1.8" fill="#d6d3d1" />
-        </g>
-      );
+      const a = w / 2, b = h / 2, d = `M ${-a} ${b * 0.15} C ${-a} ${-b * 0.6} ${-a * 0.55} ${-b} ${-a * 0.05} ${-b} C ${a * 0.5} ${-b} ${a} ${-b * 0.55} ${a} ${b * 0.1} C ${a} ${b * 0.8} ${a * 0.5} ${b} 0 ${b} C ${-a * 0.6} ${b} ${-a} ${b * 0.75} ${-a} ${b * 0.15} Z`;
+      body = <g><path d={d} fill="#7c8596" /><path d={d} fill={Art.fill.sheen} stroke="#dbe3f0" strokeWidth="1.8" />{[[-0.4, 0.2, 1.8], [0.3, 0.35, 2.2], [0.15, -0.3, 1.6], [0.6, -0.1, 1.5]].map(([p, q, r], k) => <circle key={k} cx={a * p} cy={b * q} r={r} fill="#3f4858" />)}</g>;
     } else {
       body = (
         <g>
-          <rect x={x} y={y} width={w - 14} height={h} rx="10" fill="#92582c" stroke="#5c3317" strokeWidth="2" />
-          <line x1={x + 10} y1={y + h * 0.35} x2={x + w - 30} y2={y + h * 0.35} stroke="#6b3e1d" strokeWidth="2" />
-          <line x1={x + 20} y1={y + h * 0.7} x2={x + w - 40} y2={y + h * 0.7} stroke="#6b3e1d" strokeWidth="2" />
-          <ellipse cx={x + w - 16} cy="0" rx="16" ry={h / 2} fill="#d6a66b" stroke="#5c3317" strokeWidth="2" />
-          <ellipse cx={x + w - 16} cy="0" rx="9" ry={h / 3.4} fill="none" stroke="#a87440" strokeWidth="1.5" />
-          <ellipse cx={x + w - 16} cy="0" rx="3.5" ry={h / 9} fill="#a87440" />
+          <rect x={x} y={y} width={w - 14} height={h} rx="10" fill="#7a4a26" /><rect x={x} y={y} width={w - 14} height={h} rx="10" fill={Art.fill.shade} stroke="#e0a26a" strokeWidth="1.8" />
+          {[0.22, 0.42, 0.6, 0.8].map((f, k) => <path key={f} d={`M ${x + 10 + k * 6} ${y + h * f} q ${w * 0.16} ${k % 2 ? 4 : -4} ${w * 0.32} 0 t ${w * 0.3} 0`} fill="none" stroke="#4a2a12" strokeWidth="2" strokeLinecap="round" />)}
+          <ellipse cx={x + w - 16} cy="0" rx="16" ry={h / 2} fill="#d9ac72" stroke="#ffe0b0" strokeWidth="1.8" />
+          <ellipse cx={x + w - 16} cy="0" rx="11" ry={h / 2.9} fill="none" stroke="#a87440" strokeWidth="1.5" /><ellipse cx={x + w - 16} cy="0" rx="7" ry={h / 4.6} fill="none" stroke="#a87440" strokeWidth="1.5" />
+          <ellipse cx={x + w - 16} cy="0" rx="3" ry={h / 10} fill="#a87440" />
         </g>
       );
     }
@@ -233,16 +229,18 @@ function Display({ params, lumina }) {
             <stop offset="0.5" stopColor="#94a3b8" />
             <stop offset="1" stopColor="#64748b" />
           </linearGradient>
+          <clipPath id="tank-in"><rect x={WX0} y="30" width={WX1 - WX0 + 4} height="400" /></clipPath>
         </defs>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {/* the dock */}
         <rect x="16" y="36" width="252" height="372" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <rect x="28" y={170 + 50} width="228" height="10" rx="4" fill="#7c4a1e" opacity="0.7" />
+        <rect x="28" y={170 + 50} width="228" height="10" rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.4" />
         {/* the tank: the post on the left, water on the right */}
         <rect x="280" y="36" width="100" height="372" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <rect x={WX0 - 4} y="36" width={WX1 - WX0 + 12} height={FY - 36 + 12} rx="10" fill="#0b1224" />
-        <rect x={WX0} y={SY} width={WX1 - WX0 + 4} height={FY - SY} fill="#0c4a6e" opacity="0.55" />
-        <rect x={WX0} y={FY} width={WX1 - WX0 + 4} height="10" fill="#a8a29e" />
+        <rect x={WX0} y={SY} width={WX1 - WX0 + 4} height={FY - SY} fill={Art.fill.water} opacity="0.42" />
+        <rect x={WX0} y={FY} width={WX1 - WX0 + 4} height="10" fill="#b98f55" /><path d={`M ${WX0} ${FY} ${Array.from({ length: 14 }, () => "q 10 -4 20 0").join(" ")}`} fill="none" stroke="#f3cf8e" strokeWidth="1.8" clipPath="url(#tank-in)" />
         <line x1="280" y1={SY} x2="380" y2={SY} stroke="#7dd3fc" strokeWidth="2" strokeDasharray="4 4" />
         <line x1="280" y1={FY} x2="380" y2={FY} stroke="#a8a29e" strokeWidth="2" strokeDasharray="4 4" />
         {slotView('top')}
@@ -251,7 +249,7 @@ function Display({ params, lumina }) {
         {/* water over the things, so what is under the waterline looks under water */}
         <rect id="tank" x={WX0} y={SY} width={WX1 - WX0 + 4} height={FY - SY} fill="#38bdf8" opacity="0.2" style={{ pointerEvents: 'none' }} />
         <path d={wave(WX0, WX1, SY)} fill="none" stroke="#7dd3fc" strokeWidth="2.5" style={{ pointerEvents: 'none' }} />
-        <rect x={WX0 - 4} y="36" width={WX1 - WX0 + 12} height={FY - 36 + 12} rx="10" fill="none" stroke="#64748b" strokeWidth="3" style={{ pointerEvents: 'none' }} />
+        <rect x={WX0 - 4} y="36" width={WX1 - WX0 + 12} height={FY - 36 + 12} rx="10" fill="none" stroke="#dbeafe" strokeOpacity="0.85" strokeWidth="3" style={{ pointerEvents: 'none' }} /><rect x={WX0 + 6} y="46" width="5" height={FY - 60} rx="2.5" fill="#fff" opacity="0.16" style={{ pointerEvents: 'none' }} />
         {objects.map((_, i) => tagView(i))}
       </svg>
     </Panel>

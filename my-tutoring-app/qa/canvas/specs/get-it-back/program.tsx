@@ -100,13 +100,28 @@ function Display({ params, lumina }) {
   };
 
   const rnd = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
+  // The bench in Lumina's look: lit glass, water with a surface, real flames, brushed steel, a wooden board.
+  const still = { pointerEvents: 'none' };
+  const water3 = (x, y, w, h) => h > 0 && <g style={still}>
+    <rect x={x} y={y} width={w} height={h} fill={Art.fill.water} opacity="0.5" />
+    <rect x={x + w * 0.07} y={y + 2} width={w * 0.09} height={Math.max(0, h - 4)} rx="3" fill="#fff" opacity="0.13" />
+    <ellipse cx={x + w / 2} cy={y} rx={w / 2} ry={Math.min(4, h / 2)} fill="#bae6fd" opacity="0.5" />
+  </g>;
+  const glass3 = d => <g style={still} strokeLinejoin="round" strokeLinecap="round"><path d={d} fill="#bae6fd" fillOpacity="0.06" stroke="#bae6fd" strokeOpacity="0.16" strokeWidth="9" /><path d={d} fill="none" stroke="#dbeafe" strokeWidth="2.6" /></g>;
+  const flame3 = (x, y, s, key) => <g key={key} transform={`translate(${x} ${y}) scale(${s || 1})`} style={still}>
+    <circle cy="-9" r="19" fill={Art.fill.glow} />
+    <path d="M -9 0 Q -13 -10 -4 -17 Q -4 -12 0 -11 Q 3 -17 0 -24 Q 13 -14 9 0 Z" fill="#f97316" stroke="#fdba74" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M -5 0 Q -7 -7 0 -14 Q 7 -7 5 0 Z" fill="#fde047" /><path d="M -5 0 Q 0 -6 5 0 Z" fill="#60a5fa" />
+  </g>;
+  const steel = (x, y, w, h, rx) => <g style={still}><rect x={x} y={y} width={w} height={h} rx={rx} fill="#475569" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.metal} opacity="0.45" stroke="#e2e8f0" strokeWidth="1.6" /></g>;
+  const board = (x, y, w, h) => <g style={still}><rect x={x} y={y} width={w} height={h} rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 14} ${y + h * 0.55} H ${x + w * 0.4} M ${x + w * 0.52} ${y + h * 0.45} H ${x + w - 18}`} stroke="#e0a26a" strokeOpacity="0.35" strokeWidth="1.2" /></g>;
   const bits = (c, w, baseY, key) => {
     const out = [];
     const kinds = SOLIDS.filter(s => c[s] && !(s === 'salt' && c.water));
     kinds.forEach((s, si) => {
       for (let k = 0; k < 14; k++) {
         const x = (rnd(si + 1, k) - 0.5) * w, y = baseY - 3 - rnd(k, si + 7) * (8 + kinds.length * 5);
-        out.push(s === 'sand' ? <circle key={key + s + k} cx={x} cy={y} r="3.2" fill="#d6a85c" />
+        out.push(s === 'sand' ? <circle key={key + s + k} cx={x} cy={y} r="3.2" fill={k % 3 ? '#d6a85c' : '#f3cf8e'} />
           : s === 'salt' ? <rect key={key + s + k} x={x - 3} y={y - 3} width="6" height="6" fill="#f8fafc" />
           : <rect key={key + s + k} x={x - 4} y={y - 1.5} width="10" height="4" fill="#9ca3af" stroke="#f1f5f9" strokeWidth="1" transform={`rotate(${rnd(k, 3) * 180} ${x} ${y})`} />);
       }
@@ -120,11 +135,11 @@ function Display({ params, lumina }) {
     return (
       <g>
         <rect x={-w / 2 - 8} y={-h / 2 - 8} width={w + 16} height={h + 16} fill="transparent" />
-        {level > 0 && <rect x={-w / 2} y={h / 2 - level} width={w} height={level} fill="#38bdf8" fillOpacity="0.4" />}
+        {water3(-w / 2, h / 2 - level, w, level)}
         {boiling && [0, 1, 2, 3].map(k => <circle key={k} cx={(rnd(k, 5) - 0.5) * (w - 16)} cy={h / 2 - 6 - ((clock * 60 + k * 17) % Math.max(8, level))} r="3" fill="none" stroke="#e0f2fe" strokeWidth="1.5" />)}
         {boiling && [-18, 0, 18].map(k => <path key={k} d={`M ${k} ${-h / 2 - 6} q 8 -10 0 -20 q -8 -10 0 -20`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" opacity={0.4 + 0.4 * Math.abs(Math.sin(clock * 4 + k))} />)}
         {bits(c, w - 18, h / 2, who)}
-        <path d={`M ${-w / 2 - 2} ${-h / 2} L ${-w / 2 - 2} ${h / 2 - 8} Q ${-w / 2 - 2} ${h / 2 + 2} ${-w / 2 + 8} ${h / 2 + 2} L ${w / 2 - 8} ${h / 2 + 2} Q ${w / 2 + 2} ${h / 2 + 2} ${w / 2 + 2} ${h / 2 - 8} L ${w / 2 + 2} ${-h / 2}`} fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
+        {glass3(`M ${-w / 2 - 2} ${-h / 2} L ${-w / 2 - 2} ${h / 2 - 8} Q ${-w / 2 - 2} ${h / 2 + 2} ${-w / 2 + 8} ${h / 2 + 2} L ${w / 2 - 8} ${h / 2 + 2} Q ${w / 2 + 2} ${h / 2 + 2} ${w / 2 + 2} ${h / 2 - 8} L ${w / 2 + 2} ${-h / 2}`)}
       </g>
     );
   };
@@ -134,23 +149,26 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Separation Bench" caption={'Drag the jar to the filter or the burner. The beaker can go on the burner too.' + (usesMagnet ? ' Drag the magnet to the jar or the filter.' : '') + (hasJug ? ' Drag the water jug to the jar to pour water in.' : '')}>
       <svg viewBox="0 0 680 430" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <rect width="680" height="430" fill="#0f172a" />
         {(usesMagnet || hasJug) && <rect x="20" y="24" width={hasJug ? 250 : 130} height="110" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />}
-        <rect x="24" y="380" width="632" height="10" rx="5" fill="#334155" />
+        {board(24, 380, 632, 11)}
         {mix.every(x => C.jar[x]) && !held && onBurner !== 'jar' && <text x="110" y="414" textAnchor="middle" fontSize="15" fill="#e2e8f0">{label}</text>}
 
         <text x={FUNNEL.x} y="96" textAnchor="middle" fontSize="15" fill="#cbd5e1">paper filter</text>
-        <line x1={FUNNEL.x + 74} y1="150" x2={FUNNEL.x + 74} y2="380" stroke="#64748b" strokeWidth="5" />
-        <line x1={FUNNEL.x + 74} y1="150" x2={FUNNEL.x + 30} y2="150" stroke="#64748b" strokeWidth="5" strokeLinecap="round" />
-        <path d={`M ${FUNNEL.x - 54} 118 L ${FUNNEL.x + 54} 118 L ${FUNNEL.x + 7} 196 L ${FUNNEL.x + 7} 230 L ${FUNNEL.x - 7} 230 L ${FUNNEL.x - 7} 196 Z`} fill="#0b1220" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
-        <path d={`M ${FUNNEL.x - 44} 124 L ${FUNNEL.x + 44} 124 L ${FUNNEL.x} 192 Z`} fill="#f1f5f9" fillOpacity="0.16" stroke="#e2e8f0" strokeWidth="1.5" strokeDasharray="4 3" />
+        {steel(FUNNEL.x + 48, 374, 48, 6, 3)}
+        <rect x={FUNNEL.x + 70} y="106" width="8" height="270" rx="4" fill="#94a3b8" /><rect x={FUNNEL.x + 70} y="106" width="8" height="270" rx="4" fill={Art.fill.cylinder} stroke="#e2e8f0" strokeWidth="1.2" />
+        {steel(FUNNEL.x + 28, 146, 46, 8, 4)}{steel(FUNNEL.x + 66, 141, 16, 18, 4)}
+        {glass3(`M ${FUNNEL.x - 54} 118 L ${FUNNEL.x + 54} 118 L ${FUNNEL.x + 7} 196 L ${FUNNEL.x + 7} 230 L ${FUNNEL.x - 7} 230 L ${FUNNEL.x - 7} 196 Z`)}
+        <path d={`M ${FUNNEL.x - 44} 124 L ${FUNNEL.x + 44} 124 L ${FUNNEL.x} 192 Z`} fill="#f8fafc" fillOpacity="0.3" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d={`M ${FUNNEL.x} 192 L ${FUNNEL.x - 22} 124 M ${FUNNEL.x} 192 L ${FUNNEL.x} 124 M ${FUNNEL.x} 192 L ${FUNNEL.x + 22} 124`} stroke="#ffffff" strokeOpacity="0.4" strokeWidth="1.2" fill="none" />
         <g transform={`translate(${FUNNEL.x} 0)`}>{bits(C.paper, 34, 176, 'paper')}</g>
         <rect id="funnel" x={FUNNEL.x - 54} y="118" width="108" height="80" fill="transparent" pointerEvents="none" />
         {pour > 0 && <line x1={FUNNEL.x} y1="230" x2={FUNNEL.x} y2={HOME.beaker.y + 40} stroke="#38bdf8" strokeWidth="5" strokeOpacity="0.7" strokeDasharray="10 6" strokeDashoffset={-clock * 120} />}
 
         <text x={BURN.x} y="414" textAnchor="middle" fontSize="15" fill="#cbd5e1">burner</text>
-        <rect x={BURN.x - 76} y="352" width="152" height="26" rx="8" fill="#334155" stroke="#64748b" strokeWidth="2" />
-        {[0, 1, 2, 3].map(i => { const fx = BURN.x + (i - 1.5) * 32; return <path key={i} d={`M ${fx - 9} 352 Q ${fx - 12} 341 ${fx} 334 Q ${fx + 12} 341 ${fx + 9} 352 Z`} fill="#fb923c" stroke="#fde68a" strokeWidth="1.5" />; })}
+        {steel(BURN.x - 76, 352, 152, 27, 8)}<circle cx={BURN.x} cy="366" r="6" fill="#1e293b" stroke="#e2e8f0" strokeWidth="1.5" /><line x1={BURN.x} y1="366" x2={BURN.x + 3} y2="362" stroke="#fdba74" strokeWidth="2" strokeLinecap="round" />
+        {[0, 1, 2, 3].map(i => { const fx = BURN.x + (i - 1.5) * 32; return flame3(fx, 352, 0.85, i); })}
         <rect id="burner" x={BURN.x - 76} y="210" width="152" height="140" rx="10" fill="none" stroke={onBurner ? 'none' : '#475569'} strokeWidth="2" strokeDasharray="6 5" pointerEvents="none" />
 
         <Handle id="beaker" x={b.x} y={b.y} r={30} onDrag={drag('beaker')} onDrop={dropVessel('beaker')}>{vessel('beaker', 100, 90)}</Handle>
@@ -159,9 +177,9 @@ function Display({ params, lumina }) {
         {usesMagnet && (
           <Handle id="magnet" x={m.x} y={m.y} r={26} onDrag={drag('magnet')} onDrop={dropMagnet}>
             <g>
-              <path d="M -24 -22 L -24 6 A 24 24 0 0 0 24 6 L 24 -22 L 10 -22 L 10 6 A 10 10 0 0 1 -10 6 L -10 -22 Z" fill="#ef4444" stroke="#fecaca" strokeWidth="1.5" />
-              <rect x="-24" y="-22" width="14" height="10" fill="#e5e7eb" />
-              <rect x="10" y="-22" width="14" height="10" fill="#e5e7eb" />
+              <path d="M -24 -22 L -24 6 A 24 24 0 0 0 24 6 L 24 -22 L 10 -22 L 10 6 A 10 10 0 0 1 -10 6 L -10 -22 Z" fill="#dc2626" /><path d="M -24 -22 L -24 6 A 24 24 0 0 0 24 6 L 24 -22 L 10 -22 L 10 6 A 10 10 0 0 1 -10 6 L -10 -22 Z" fill={Art.fill.shade} stroke="#fca5a5" strokeWidth="1.8" strokeLinejoin="round" /><path d="M -19 -10 V 6 A 19 19 0 0 0 -8 23" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="3" strokeLinecap="round" />
+              <rect x="-24" y="-22" width="14" height="11" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" />
+              <rect x="10" y="-22" width="14" height="11" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" />
               {C.magnet.iron && Array.from({ length: 12 }).map((_, k) => <rect key={k} x={(k < 6 ? -24 : 10) + rnd(k, 2) * 10} y={-34 + rnd(k, 9) * 10} width="10" height="4" fill="#9ca3af" stroke="#f1f5f9" strokeWidth="1" transform={`rotate(${rnd(k, 4) * 180} ${(k < 6 ? -20 : 14) + rnd(k, 2) * 10} ${-32 + rnd(k, 9) * 10})`} />)}
               <text y="46" textAnchor="middle" fontSize="14" fill="#cbd5e1">magnet</text>
             </g>
@@ -170,9 +188,9 @@ function Display({ params, lumina }) {
         {hasJug && (
           <Handle id="jug" x={g.x} y={g.y} r={26} onDrag={drag('jug')} onDrop={dropJug}>
             <g>
-              <path d="M -22 -30 L 22 -30 L 18 26 L -18 26 Z" fill="#0b1220" stroke="#cbd5e1" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M -19.5 -8 L 19.5 -8 L 17 24 L -17 24 Z" fill="#38bdf8" fillOpacity="0.55" />
-              <path d="M 22 -20 q 18 0 16 18 q -2 14 -19 12" fill="none" stroke="#cbd5e1" strokeWidth="2.5" />
+              <path d="M 21 -20 q 18 0 16 18 q -2 14 -18 12" fill="none" stroke="#bae6fd" strokeOpacity="0.25" strokeWidth="8" /><path d="M 21 -20 q 18 0 16 18 q -2 14 -18 12" fill="none" stroke="#dbeafe" strokeWidth="3.4" />
+              <path d="M -20 -8 L 20 -8 L 18 24 L -18 24 Z" fill={Art.fill.water} opacity="0.75" /><ellipse cy="-8" rx="20" ry="3.4" fill="#bae6fd" opacity="0.7" />
+              {glass3('M -28 -34 L -21 -28 L -18 26 L 18 26 L 22 -30 L -23 -30')}
               <text y="42" textAnchor="middle" fontSize="14" fill="#cbd5e1">water</text>
             </g>
           </Handle>

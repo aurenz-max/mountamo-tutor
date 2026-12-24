@@ -17,7 +17,7 @@ function Display({ params, lumina }) {
   }, [open]);
 
   const PAINT = ['#7c93b8', '#b58a7a', '#8aa58a', '#a68fb5', '#b3a06e'], BRICK = ['#6b4a2a', '#2f4468', '#6b3a34', '#2c5a3c', '#4a3a72'];
-  const digit = (d, x, y, s) => <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} fontWeight="700" fontFamily="'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill="#1e293b">{d}</text>;
+  const digit = (d, x, y, s) => <Drawn x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={s} fontWeight="700" fontFamily="'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill="#1e293b">{d}</Drawn>;
 
   return (
     <Panel>
@@ -47,7 +47,7 @@ function Display({ params, lumina }) {
           </g>;
         })}
         <g id="path" style={{ pointerEvents: 'none' }}>
-          {Array.from({ length: friends }, (_, i) => <g key={i} transform={`translate(${340 + (i - (friends - 1) / 2) * 106} ${384 + (i % 2) * 12})`}><ellipse cy="34" rx="34" ry="6" fill="#000" opacity="0.22" /><text textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[who]}</text></g>)}
+          {Array.from({ length: friends }, (_, i) => <g key={i} transform={`translate(${340 + (i - (friends - 1) / 2) * 106} ${384 + (i % 2) * 12})`}><ellipse cy="34" rx="34" ry="6" fill="#000" opacity="0.22" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[who]}</Drawn></g>)}
           {!friends && <g transform="translate(340 388)"><ellipse cy="30" rx="46" ry="7" fill="#000" opacity="0.22" /><rect x="-38" y="-30" width="76" height="60" rx="5" fill="#d29a5b" stroke="#ffbb6e" strokeWidth="3" /><rect x="-38" y="-30" width="76" height="60" rx="5" fill="url(#ndShade)" /><rect x="-8" y="-30" width="16" height="60" fill="#e11d48" /><rect x="-38" y="-8" width="76" height="14" fill="#e11d48" /><path d="M 0 -30 C -12 -54 -38 -48 -30 -34 C -26 -28 -10 -28 0 -30 C 12 -54 38 -48 30 -34 C 26 -28 10 -28 0 -30 Z" fill="#f43f5e" stroke="#ff6e87" strokeWidth="2.5" /></g>}
         </g>
       </svg>

@@ -14,7 +14,8 @@
     "A pile shaped like stairs lets the animal climb over it one step at a time, the same rule as a real fence.",
     "The dashed mark beside each animal is part of the world: how high it can jump. Nothing changes when the wall is tall enough.",
     "Problem 1 is a sheep (jumps 1), problem 2 a goat (jumps 2), problem 3 both from opposite sides, so each side needs its own wall at its own height.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
   ],
   "serves": {
     "grades": [

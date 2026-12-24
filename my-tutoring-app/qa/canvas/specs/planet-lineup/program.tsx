@@ -61,16 +61,34 @@ function Display({ params, lumina }) {
     setWhere((w) => ({ ...w, [name]: { path: best, ang } }));
   };
 
+  // The worlds in Lumina's look, one drawing each for every canvas about space: ball3(name, r) is a lit ball round 0,0.
+  const LOOK3 = {
+    Earth: ['#1d5fd0', '#9cc9ff'], Mercury: ['#958a80', '#ddd3c8'], Venus: ['#d9a94e', '#ffe9b0'], Mars: ['#c04a28', '#ffb596'],
+    Jupiter: ['#dcb88c', '#ffe8c8'], Saturn: ['#dfbd6c', '#fff0c0'], Uranus: ['#7fd6dd', '#dcfbfd'], Neptune: ['#3557cf', '#a9bfff'],
+  };
+  const FACE3 = {
+    Earth: <g><path d="M -62 -52 Q -34 -78 -8 -66 Q 10 -46 -12 -34 Q -20 -14 -38 -18 Q -46 -4 -32 6 Q -8 8 -6 30 Q -14 60 -30 76 Q -46 52 -52 24 Q -70 0 -76 -20 Z M 20 -46 Q 46 -60 66 -42 Q 80 -14 70 12 Q 52 40 36 22 Q 30 0 18 -6 Q 6 -26 20 -46 Z M 52 50 q 14 -8 22 0 q -8 14 -20 12 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="2.4" strokeLinejoin="round" /><path d="M -40 -94 Q 0 -78 40 -94 L 0 -110 Z M -34 96 Q 0 84 34 96 L 0 110 Z" fill="#f1f7ff" /><path d="M -84 10 Q -62 2 -44 14 M 4 44 Q 30 34 56 40 M -14 -52 Q 10 -62 30 -58" stroke="#fff" strokeOpacity="0.6" strokeWidth="7" fill="none" strokeLinecap="round" /></g>,
+    Mercury: <g fill="#786e66" stroke="#c4b9ad" strokeWidth="3"><circle cx="-34" cy="-28" r="22" /><circle cx="28" cy="-46" r="13" /><circle cx="36" cy="20" r="24" /><circle cx="-22" cy="40" r="15" /><circle cx="-66" cy="12" r="10" /><circle cx="12" cy="70" r="11" /></g>,
+    Venus: <g fill="none" strokeLinecap="round"><path d="M -100 -48 Q -40 -70 10 -46 T 100 -54 M -100 34 Q -44 12 6 36 T 100 24" stroke="#fbe3a6" strokeOpacity="0.8" strokeWidth="15" /><path d="M -100 -8 Q -40 -30 14 -6 T 100 -16 M -80 68 Q -20 52 30 70 T 90 60" stroke="#b9822d" strokeOpacity="0.6" strokeWidth="11" /></g>,
+    Mars: <g><path d="M -92 -10 Q -52 -34 -16 -12 Q 20 -2 46 -22 Q 72 -26 96 -8 Q 70 18 34 14 Q 6 30 -26 18 Q -62 26 -92 -10 Z M -30 52 Q 6 38 40 54 Q 14 70 -30 52 Z" fill="#7f2d18" fillOpacity="0.75" /><path d="M -38 -92 Q 0 -72 38 -92 L 0 -112 Z M -24 97 Q 0 86 24 97 L 0 110 Z" fill="#fff4ec" /><circle cx="-34" cy="-46" r="9" fill="#a13a1e" stroke="#ef9270" strokeWidth="3" /></g>,
+    Jupiter: <g><g fill="none"><path d="M -100 -58 Q 0 -48 100 -58" stroke="#b5794a" strokeWidth="13" /><path d="M -100 -26 Q 0 -14 100 -26" stroke="#96502b" strokeWidth="18" /><path d="M -100 6 Q 0 18 100 6" stroke="#f6dfbd" strokeWidth="13" /><path d="M -100 34 Q 0 48 100 34" stroke="#a65d31" strokeWidth="16" /><path d="M -100 66 Q 0 80 100 66" stroke="#c08a5a" strokeWidth="10" /></g><ellipse cx="36" cy="38" rx="20" ry="12" fill="#c43d22" stroke="#ffd9bd" strokeWidth="4" /></g>,
+    Saturn: <g fill="none"><path d="M -100 -52 Q 0 -42 100 -52" stroke="#b98f3c" strokeOpacity="0.8" strokeWidth="13" /><path d="M -100 -20 Q 0 -8 100 -20" stroke="#fae4a4" strokeWidth="14" /><path d="M -100 22 Q 0 34 100 22" stroke="#b98f3c" strokeOpacity="0.8" strokeWidth="13" /><path d="M -100 56 Q 0 68 100 56" stroke="#cda550" strokeWidth="11" /></g>,
+    Uranus: <g fill="none"><path d="M -100 -30 Q 0 -18 100 -30" stroke="#b9f1f3" strokeOpacity="0.8" strokeWidth="18" /><path d="M -100 40 Q 0 52 100 40" stroke="#59b7c4" strokeOpacity="0.7" strokeWidth="14" /></g>,
+    Neptune: <g fill="none" strokeLinecap="round"><path d="M -100 -34 Q 0 -22 100 -34 M -100 40 Q 0 52 100 40" stroke="#2440a0" strokeWidth="15" /><ellipse cx="-30" cy="6" rx="22" ry="12" fill="#1c3486" /><path d="M 10 -56 Q 30 -50 50 -56 M 20 20 Q 44 28 66 20" stroke="#e6eeff" strokeWidth="6" /></g>,
+  };
+  const space3Defs = <defs key="d3"><clipPath id="ball3"><circle r="100" /></clipPath><radialGradient id="sun3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.55" stopColor="#fdd94a" /><stop offset="0.86" stopColor="#fbb42a" /><stop offset="1" stopColor="#f08c1c" /></radialGradient></defs>;
+  const ball3 = (n, r, flat) => <g style={{ pointerEvents: 'none' }}><g transform={`scale(${r / 100})`}><circle r="100" fill={LOOK3[n][0]} /><g clipPath="url(#ball3)">{FACE3[n]}</g>{!flat && <circle r="100" fill={Art.fill.sheen} />}</g><circle r={r} fill="none" stroke={LOOK3[n][1]} strokeWidth={Math.min(2, 0.9 + r / 40)} /></g>;
+  // The half turned away from the Sun, when the Sun is on the left.
+  const night3 = r => <path d={`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} Z`} fill="#040a1f" opacity="0.76" style={{ pointerEvents: 'none' }} />;
+  const sunBall = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r * 1.45} fill={Art.fill.glow} opacity="0.7" /><circle cx={x} cy={y} r={r} fill="url(#sun3)" stroke="#fff0b0" strokeWidth="2" /></g>;
+  const space3 = (w, h) => <g style={{ pointerEvents: 'none' }}><Art.Defs />{space3Defs}<Art.Sky w={w} h={h} time="night" /><rect width={w} height={h} fill="#040a1f" opacity="0.35" /></g>;
   const drawPlanet = (n) => {
     const L = LOOK[n];
     return (
       <g>
-        {n === 'Saturn' && <ellipse cx="0" cy="0" rx={L.r + 16} ry="7" fill="none" stroke="#fde68a" strokeWidth="3" />}
-        <circle cx="0" cy="0" r={L.r} fill={L.fill} stroke="#0f172a" strokeWidth="1.5" />
-        {n === 'Earth' && <path d="M -5 -8 q 7 2 6 9 q -5 3 -8 -2 Z" fill="#4ade80" />}
-        {n === 'Jupiter' && <line x1={-L.r + 3} y1="-7" x2={L.r - 3} y2="-7" stroke="#92400e" strokeWidth="3" />}
-        {n === 'Jupiter' && <line x1={-L.r + 2} y1="6" x2={L.r - 2} y2="6" stroke="#b45309" strokeWidth="3" />}
-        {n === 'Saturn' && <path d={'M ' + -(L.r + 16) + ' 0 A ' + (L.r + 16) + ' 7 0 0 0 ' + (L.r + 16) + ' 0'} fill="none" stroke="#fde68a" strokeWidth="3" />}
+        {n === 'Saturn' && <path d={'M ' + -(L.r + 16) + ' 0 A ' + (L.r + 16) + ' 7 0 0 1 ' + (L.r + 16) + ' 0'} fill="none" stroke="#c9a65a" strokeWidth="3.4" />}
+        {ball3(n, L.r)}
+        {n === 'Saturn' && <path d={'M ' + -(L.r + 16) + ' 0 A ' + (L.r + 16) + ' 7 0 0 0 ' + (L.r + 16) + ' 0'} fill="none" stroke="#fdeeb5" strokeWidth="3.4" />}
         <text x="0" y={L.r + (n === 'Saturn' ? 22 : 18)} fill="#e2e8f0" fontSize="14" fontWeight="600" textAnchor="middle">{n}</text>
       </g>
     );
@@ -88,17 +106,16 @@ function Display({ params, lumina }) {
         <defs>
           <clipPath id="sky-clip"><rect x="0" y="0" width={W} height={SKY} /></clipPath>
         </defs>
-        <rect width={W} height={H} fill="#0f172a" />
-        <rect x="0" y="0" width={W} height={SKY} fill="#020617" />
+        {space3(W, H)}
         {[[120, 30], [300, 410], [470, 60], [640, 300], [560, 430], [230, 70], [610, 120], [400, 20]].map(([x, y], k) => (
           <circle key={k} cx={x} cy={y} r="1.6" fill="#e2e8f0" opacity="0.6" />
         ))}
         <g clipPath="url(#sky-clip)">
           {RADII.map((r, i) => (
-            <circle key={i} cx={SX} cy={SY} r={r} fill="none" stroke="#64748b" strokeOpacity="0.8" strokeWidth="2.5" strokeDasharray="6 5" />
+            <circle key={i} cx={SX} cy={SY} r={r} fill="none" stroke="#8fb4e8" strokeOpacity="0.6" strokeWidth="2.5" strokeDasharray="6 5" />
           ))}
-          {rocks.map((s) => <circle key={s.k} cx={s.x} cy={s.y} r={s.k % 3 === 0 ? 2.6 : 1.8} fill="#78716c" />)}
-          <circle cx={SX} cy={SY} r="118" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+          {rocks.map((s) => <circle key={s.k} cx={s.x} cy={s.y} r={s.k % 3 === 0 ? 2.6 : 1.8} fill="#a89c90" stroke="#ded3c6" strokeWidth="0.6" />)}
+          {sunBall(SX, SY, 118)}
         </g>
         <text x="6" y={SY + 6} fill="#78350f" fontSize="16" fontWeight="700">Sun</text>
         {RADII.map((r, i) => {
@@ -106,7 +123,7 @@ function Display({ params, lumina }) {
           return <circle key={'spot' + i} id={'path-' + (i + 1)} cx={p.x} cy={p.y} r="1" fill="transparent" pointerEvents="none" />;
         })}
 
-        <rect x="16" y={SKY + 14} width={W - 32} height={H - SKY - 26} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect x="16" y={SKY + 14} width={W - 32} height={H - SKY - 26} rx="14" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" />
 
         {placed.map((n) => {
           const p = onPath(where[n] ? where[n].path : ORDER.indexOf(n) + 1, where[n] ? where[n].ang : 0);

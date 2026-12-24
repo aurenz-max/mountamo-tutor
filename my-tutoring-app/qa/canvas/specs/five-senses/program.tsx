@@ -23,7 +23,7 @@ function Display({ params, lumina }) {
             <path d="M 340 178 Q 318 218 330 224 Q 340 232 350 224 Q 362 218 340 178" fill="#b87849" stroke={Art.line('#b87849')} strokeWidth="3.5" strokeLinejoin="round" />
             <path d="M 292 262 Q 340 284 388 262 Q 380 314 340 316 Q 300 314 292 262 Z" fill="#7f1d1d" stroke={Art.line('#7f1d1d')} strokeWidth="3.5" strokeLinejoin="round" /><path d="M 312 304 Q 340 280 368 304 Q 340 322 312 304 Z" fill="#fb7185" /><path d="M 298 266 Q 340 284 382 266 L 378 277 Q 340 294 302 277 Z" fill="#fff" />
             {palm(-1)}{palm(1)}
-            <circle cx="88" cy="104" r="72" fill="#fffdf5" stroke="#64748b" strokeWidth="5" /><text x="88" y="107" textAnchor="middle" dominantBaseline="central" fontSize="88">{thing}</text>
+            <circle cx="88" cy="104" r="72" fill="#fffdf5" stroke="#64748b" strokeWidth="5" /><Drawn x="88" y="107" textAnchor="middle" dominantBaseline="central" fontSize="98">{thing}</Drawn>
           </g>
           <g id="part-eyes" onClick={() => tap('eyes')} style={{ cursor: 'pointer' }}><rect x="240" y="112" width="200" height="68" rx="34" {...ring('eyes')} /></g>
           <g id="part-ear-1" onClick={() => tap('ears')} style={{ cursor: 'pointer' }}><circle cx="178" cy="188" r="38" {...ring('ears')} /></g><g id="part-ear-2" onClick={() => tap('ears')} style={{ cursor: 'pointer' }}><circle cx="502" cy="188" r="38" {...ring('ears')} /></g>

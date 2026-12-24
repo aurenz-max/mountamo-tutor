@@ -209,11 +209,14 @@ function Display({ params, lumina }) {
           {Array.from({ length: N }).map((_, i) => (
             <text key={`n-${i}`} x={midX(i)} y={22} fill="#94a3b8" fontSize="13" textAnchor="middle">{`stretch ${i + 1}`}</text>
           ))}
-          <rect x={LAKE_X} y={34} width={680 - LAKE_X - 6} height={132} rx={30} fill="#075985" />
-          <text x={LAKE_X + 60} y={50} fill="#e0f2fe" fontSize="14" textAnchor="middle" fontWeight="600">lake</text>
-          <polygon points={channel} fill="#0369a1" />
+          <Art.Defs />
+          <rect x="0" y="30" width="680" height="152" fill="#1c5c3c" opacity="0.45" />{[[70, 40], [210, 172], [350, 42], [500, 176], [560, 60], [130, 176]].map(([x, y]) => <path key={x} d={`M ${x} ${y} l 3 -8 l 3 8 l 4 -6 l 2 6`} fill="none" stroke="#5fd6a4" strokeOpacity="0.5" strokeWidth="1.6" />)}
+          <path d={`M ${LAKE_X + 26} 34 H 652 Q 676 38 674 72 V 130 Q 674 164 644 166 H ${LAKE_X + 28} Q ${LAKE_X} 162 ${LAKE_X} 134 V 66 Q ${LAKE_X} 38 ${LAKE_X + 26} 34 Z`} fill="#0b4a78" /><path d={`M ${LAKE_X + 26} 34 H 652 Q 676 38 674 72 V 130 Q 674 164 644 166 H ${LAKE_X + 28} Q ${LAKE_X} 162 ${LAKE_X} 134 V 66 Q ${LAKE_X} 38 ${LAKE_X + 26} 34 Z`} fill={Art.fill.shade} opacity="0.5" stroke="#c9a06a" strokeWidth="3" />
+          <text x={LAKE_X + 60} y={54} fill="#e0f2fe" fontSize="14" textAnchor="middle" fontWeight="600">lake</text>
+          <polygon points={channel} fill="none" stroke="#c9a06a" strokeWidth="6" strokeLinejoin="round" /><polygon points={channel} fill="#0f6a9f" stroke="#7dd3fc" strokeOpacity="0.6" strokeWidth="1.2" strokeLinejoin="round" />
+          <rect x={LAKE_X - 3} y={CY - 12} width="8" height="24" fill="#0c5788" />
           {chevrons}
-          <rect x={4} y={CY - 22} width={44} height={44} rx={8} fill="#57534e" stroke="#a8a29e" />
+          <rect x={4} y={CY - 22} width={44} height={44} rx={8} fill="#5b6478" /><rect x={4} y={CY - 22} width={44} height={44} rx={8} fill={Art.fill.shade} stroke="#dbe3f0" strokeWidth="1.6" /><path d={`M 11 ${CY + 14} Q 26 ${CY - 18} 41 ${CY + 14} Z`} fill="#d6a85c" stroke="#ffe0a3" strokeWidth="1.2" strokeLinejoin="round" />
           <text x={26} y={CY + 40} fill="#e7e5e4" fontSize="12" textAnchor="middle">grains</text>
           <text x={26} y={CY + 54} fill="#e7e5e4" fontSize="12" textAnchor="middle">pour in</text>
           {marks.map((m, k) => {
@@ -241,13 +244,13 @@ function Display({ params, lumina }) {
             <Handle key={`bank-${i}`} id={`bank-${i + 1}`} x={midX(i) - 18} y={CY - halfOf(i)} r={13}
               onDrag={p => changeWidth(i, snapWidth(i, p.y))} onDrop={p => changeWidth(i, snapWidth(i, p.y))}>
               <g>
-                <circle r="13" fill="#a16207" stroke="#fef3c7" strokeWidth="2" />
+                <circle r="13" fill={Art.fill.wood} stroke="#fde2b8" strokeWidth="2" />
                 <path d="M -5 -3 L 0 -8 L 5 -3 M -5 3 L 0 8 L 5 3" fill="none" stroke="#fef3c7" strokeWidth="2" />
               </g>
             </Handle>
           ))}
           <text x={8} y={196} fill="#94a3b8" fontSize="12">side view</text>
-          <polygon points={`${X0},255 ${ground.join(' ')} 676,${groundEnd} 676,255`} fill="#3f3a2e" />
+          <polygon points={`${X0},255 ${ground.join(' ')} 676,${groundEnd} 676,255`} fill="#5a3a20" /><polygon points={`${X0},255 ${ground.join(' ')} 676,${groundEnd} 676,255`} fill={Art.fill.shade} opacity="0.6" />
           <polyline points={ground.join(' ')} fill="none" stroke="#7dd3fc" strokeWidth="3" />
           <line x1={LAKE_X} y1={groundEnd} x2={676} y2={groundEnd} stroke="#7dd3fc" strokeWidth="3" />
           {terrain.slice(0, N).map((t, i) => (

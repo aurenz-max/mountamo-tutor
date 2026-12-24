@@ -7,7 +7,9 @@
     "objective": "A big gear driven by the engine's small gear turns slowly but pulls hard; a small gear turns fast but pulls weakly. A heavy load needs the big gear, and a little fuel goes furthest on the small one."
   },
   "from": "Digger Works series (engine, gears, oil, arm, bucket edge), written by Claude Code",
-  "polish": [],
+  "polish": [
+    "12-24: a real truck climbs an earth hill at night, with steel gears, an engine block and fuel cans. Only the drawing changed."
+  ],
   "problems": [
     {
       "params": { "lanes": [{ "load": "boulders", "cans": 8 }], "tray": ["small", "mid", "big"], "testRun": true },

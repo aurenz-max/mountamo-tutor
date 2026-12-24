@@ -136,19 +136,28 @@ function Display({ params, lumina }) {
   // ---------- pictures ----------
   const glow = (x, y, r) => (
     <g pointerEvents="none">
-      <circle cx={x} cy={y} r={r * 1.7} fill="#fde68a" opacity="0.12" />
-      <circle cx={x} cy={y} r={r * 1.2} fill="#fde68a" opacity="0.18" />
+      <circle cx={x} cy={y} r={r * 1.9} fill={Art.fill.glow} opacity="0.8" />
     </g>
   );
-  const emoji = (ch, size) => <text x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize={size || 34}>{ch}</text>;
+  const emoji = (ch, size) => <Drawn x="0" y="2" textAnchor="middle" dominantBaseline="middle" fontSize={size || 34}>{ch}</Drawn>;
+  // A flashlight pointing right, its glass at 0.
+  const torch3 = (k, on) => <g transform={`scale(${k})`} strokeLinejoin="round" style={{ pointerEvents: 'none' }}>
+    <rect x="-66" y="-10" width="46" height="20" rx="5" fill="#334155" /><rect x="-66" y="-10" width="46" height="20" rx="5" fill={Art.fill.shade} stroke="#cbd5e1" strokeWidth="1.6" />
+    {[-58, -52, -46].map(x => <line key={x} x1={x} y1="-7" x2={x} y2="7" stroke="#0f172a" strokeOpacity="0.6" strokeWidth="2" />)}
+    <path d="M -24 -11 L -16 -11 L -5 -18 L -5 18 L -16 11 L -24 11 Z" fill="#eab308" /><path d="M -24 -11 L -16 -11 L -5 -18 L -5 18 L -16 11 L -24 11 Z" fill={Art.fill.shade} stroke="#fde68a" strokeWidth="1.6" />
+    <rect x="-40" y="-14" width="13" height="6" rx="3" fill="#f97316" stroke="#fed7aa" strokeWidth="1.2" />
+    <rect x="-6" y="-19" width="7" height="38" rx="3" fill={on ? '#fef9c3' : '#64748b'} stroke="#f1f5f9" strokeWidth="1.4" />
+  </g>;
+  const inSky = !!earth || points.some(p => p.kind === 'sun');
   const thing = p => {
     const on = p.id === source && lit;
     if (p.kind === 'lamp') return (
       <g>
         {on && glow(0, -4, 30)}
-        <rect x="-4" y="6" width="8" height="22" fill="#94a3b8" />
-        <ellipse cx="0" cy="29" rx="18" ry="5" fill="#64748b" />
-        <path d="M -24 6 L -13 -22 L 13 -22 L 24 6 Z" fill={on ? '#fde68a' : '#475569'} stroke={on ? '#fbbf24' : '#64748b'} strokeWidth="2" />
+        <ellipse cx="0" cy="30" rx="19" ry="5" fill="#8a4b1f" stroke="#e0a26a" strokeWidth="1.6" />
+        <path d="M -3 4 Q -9 16 -5 28 H 5 Q 9 16 3 4 Z" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" />
+        <path d="M -26 6 L -14 -24 L 14 -24 L 26 6 Z" fill={on ? '#fde68a' : '#3f5478'} /><path d="M -26 6 L -14 -24 L 14 -24 L 26 6 Z" fill={on ? 'none' : Art.fill.shade} stroke={on ? '#fffbe0' : '#9db4d8'} strokeWidth="2" strokeLinejoin="round" />
+        <path d="M -9 -22 L -15 4 M 0 -22 V 4 M 9 -22 L 15 4" stroke={on ? '#f59e0b' : '#9db4d8'} strokeOpacity="0.45" strokeWidth="1.5" />
       </g>
     );
     if (p.kind === 'flashlight') {
@@ -157,52 +166,47 @@ function Display({ params, lumina }) {
       return (
         <g>
           {on && glow(0, 0, 28)}
-          <g transform={`rotate(${ang})`}>
-            <rect x="-26" y="-8" width="34" height="16" rx="4" fill="#475569" stroke="#94a3b8" strokeWidth="2" />
-            <path d="M 8 -8 L 22 -14 L 22 14 L 8 8 Z" fill="#64748b" stroke="#94a3b8" strokeWidth="2" />
-            <rect x="21" y="-13" width="4" height="26" rx="2" fill={on ? '#fef08a' : '#57534e'} />
-          </g>
+          <g transform={`rotate(${ang}) translate(24 0)`}>{torch3(0.86, on)}</g>
         </g>
       );
     }
     if (p.kind === 'candle') return (
       <g>
         {on && glow(0, -18, 22)}
-        <rect x="-9" y="-6" width="18" height="34" rx="3" fill="#f1f5f9" />
-        <line x1="0" y1="-6" x2="0" y2="-12" stroke="#1e293b" strokeWidth="2" />
-        <path d="M 0 -30 C 7 -20 6 -13 0 -12 C -6 -13 -7 -20 0 -30 Z" fill={on ? '#fbbf24' : '#57534e'} />
+        <ellipse cx="0" cy="28" rx="18" ry="5" fill="#64748b" stroke="#e2e8f0" strokeWidth="1.4" />
+        <rect x="-9" y="-6" width="18" height="34" rx="3" fill="#dfe6ef" /><rect x="-9" y="-6" width="18" height="34" rx="3" fill={Art.fill.cylinder} opacity="0.6" stroke="#fff" strokeWidth="1.4" /><path d="M -9 -2 q 3 12 6 2 q 2 8 5 0" fill="#fff" />
+        <line x1="0" y1="-6" x2="0" y2="-13" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" />
+        {on && <path d="M 0 -34 C 9 -22 7 -13 0 -12 C -7 -13 -9 -22 0 -34 Z" fill="#f97316" stroke="#fdba74" strokeWidth="1.2" />}{on && <path d="M 0 -26 C 5 -19 4 -14 0 -13 C -4 -14 -5 -19 0 -26 Z" fill="#fde047" />}
       </g>
     );
     if (p.kind === 'sun') return (
       <g>
-        {glow(0, 0, 36)}
-        <circle r="34" fill="#fbbf24" />
-        <circle r="24" fill="#fde047" />
+        <Art.Sun x={0} y={0} r={27} />
       </g>
     );
     if (p.kind === 'moon') return (
       <g>
-        <circle r="26" fill="#e2e8f0" />
-        <circle cx="-8" cy="-6" r="5" fill="#cbd5e1" />
-        <circle cx="9" cy="8" r="4" fill="#cbd5e1" />
+        <g transform="scale(0.9)"><g><circle r="30" fill="#d9dfe8" /><g fill="#a9b4c6"><ellipse cx="-10" cy="-10" rx="10" ry="8" /><ellipse cx="6" cy="-13" rx="7" ry="5" /><ellipse cx="-13" cy="5" rx="7" ry="9" /><ellipse cx="8" cy="4" rx="5" ry="4" /></g><g fill="#c3ccd9" stroke="#f8fafc" strokeWidth="1"><circle cx="12" cy="15" r="4" /><circle cx="-2" cy="20" r="3" /><circle cx="20" cy="-2" r="2.6" /></g><circle r="30" fill={Art.fill.sheen} stroke="#fffbea" strokeWidth="1.8" /></g></g>
       </g>
     );
     if (p.kind === 'mirror') return (
       <g>
-        <rect x="-44" y="-9" width="88" height="18" rx="3" fill="#78350f" />
-        <rect x="-40" y="-3" width="80" height="9" fill="#bae6fd" />
-        <line x1="-30" y1="0" x2="-18" y2="5" stroke="#f0f9ff" strokeWidth="2" />
+        <rect x="-46" y="-11" width="92" height="22" rx="4" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.8" />
+        <rect x="-40" y="-5" width="80" height="12" fill="#7cb8dc" /><rect x="-40" y="-5" width="80" height="12" fill={Art.fill.glass} stroke="#f0f9ff" strokeWidth="1.2" />
+        <path d="M -30 5 l 9 -8 M -22 5 l 6 -5 M 18 5 l 9 -8" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
       </g>
     );
     if (p.kind === 'eye') return (
       <g>
-        <path d="M -30 0 Q 0 -24 30 0 Q 0 24 -30 0 Z" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
-        <circle cx="0" cy="0" r="10" fill="#0ea5e9" />
-        <circle cx="0" cy="0" r="5" fill="#0f172a" />
+        <path d="M -34 0 Q 0 -34 34 0 Q 0 30 -34 0 Z" fill="#b97a50" stroke="#f2c49e" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M -28 0 Q 0 -23 28 0 Q 0 21 -28 0 Z" fill="#eef3fa" stroke="#3f2414" strokeWidth="1.6" strokeLinejoin="round" />
+        <circle r="11" cy="-0.5" fill="#2563eb" /><path d={Array.from({ length: 14 }, (_, k) => { const t = k * Math.PI / 7; return `M ${Math.cos(t) * 5} ${Math.sin(t) * 5} L ${Math.cos(t) * 10} ${Math.sin(t) * 10}`; }).join(' ')} stroke="#7dd3fc" strokeWidth="1.3" /><circle r="11" cy="-0.5" fill="none" stroke="#172554" strokeWidth="1.6" />
+        <circle r="5" fill="#0b1220" /><circle cx="-3.5" cy="-4" r="2.4" fill="#fff" />
+        <path d="M -28 0 Q 0 -23 28 0" fill="none" stroke="#3f2414" strokeWidth="3" strokeLinecap="round" /><path d="M -22 -7 l -5 -7 M -12 -12 l -3 -8 M 0 -14 v -8 M 12 -12 l 3 -8 M 22 -7 l 5 -7" stroke="#f2c49e" strokeWidth="2" strokeLinecap="round" />
       </g>
     );
-    const ch = { apple: '🍎', teddy: '🧸', cup: '☕', book: '📕', star: '⭐' }[p.kind] || '❓';
-    return emoji(ch, 36);
+    const ch = { apple: '🍎', teddy: '🧸', cup: '☕', book: '📕', star: '⭐' }[p.kind] || '🍎';
+    return emoji(ch, 52);
   };
   const LABEL_DY = { lamp: 50, flashlight: 42, candle: 48, sun: 56, moon: -36, mirror: -20, eye: 40 };
 
@@ -228,19 +232,24 @@ function Display({ params, lumina }) {
     <Panel title="Light Paths" caption={caption}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
+        {inSky ? <g pointerEvents="none"><Art.Sky w={W} h={H} time="night" />{[[40, 40], [150, 300], [220, 60], [330, 30], [420, 330], [500, 60], [650, 200], [560, 230], [90, 330]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={1.2 + (k % 3) * 0.4} fill="#fff" opacity="0.5" />)}</g>
+          : <g pointerEvents="none"><rect width={W} height={H} fill="#162444" /><rect width={W} height={H} fill={Art.fill.shade} opacity="0.5" />{Array.from({ length: 9 }, (_, k) => <line key={k} x1={k * 85} y1="0" x2={k * 85} y2={H} stroke="#6f97d6" strokeOpacity="0.12" strokeWidth="2" />)}</g>}
         {earth && (
           <g pointerEvents="none">
-            <circle cx={earth.x} cy={earth.y} r={earth.r} fill="#1d4ed8" />
-            <path d={`M ${earth.x} ${earth.y - earth.r} A ${earth.r} ${earth.r} 0 0 1 ${earth.x} ${earth.y + earth.r} Z`} fill="#0b1e4a" opacity="0.85" />
-            <path d={`M ${earth.x - 40} ${earth.y - 20} q 20 -24 40 -6 q -8 26 -34 22 Z`} fill="#16a34a" opacity="0.9" />
+            <g transform={`translate(${earth.x} ${earth.y})`}>
+              <circle r={earth.r + 5} fill="#60a5fa" opacity="0.22" /><circle r={earth.r} fill="#1d4ed8" />
+              <g transform={`scale(${earth.r / 66})`}><path d="M -42 -34 Q -22 -52 -4 -44 Q 8 -30 -8 -22 Q -14 -10 -26 -12 Q -30 -2 -22 4 Q -6 6 -4 20 Q -10 40 -20 50 Q -30 34 -34 16 Q -46 0 -50 -14 Z M 14 -30 Q 30 -40 44 -28 Q 52 -10 46 8 Q 34 26 24 14 Q 20 0 12 -4 Q 4 -18 14 -30 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="1.4" strokeLinejoin="round" /><path d="M -34 -50 Q 0 -62 34 -50 M -56 8 Q -40 2 -28 10 M 4 34 Q 20 28 38 36" stroke="#fff" strokeOpacity="0.6" strokeWidth="5" fill="none" strokeLinecap="round" /></g>
+              <circle r={earth.r} fill={Art.fill.sheen} stroke="#93c5fd" strokeWidth="1.8" />
+              <path d={`M 0 ${-earth.r} A ${earth.r} ${earth.r} 0 0 1 0 ${earth.r} Z`} fill="#050d24" opacity="0.78" /></g>
             <text x={earth.x} y={earth.y + earth.r + 22} textAnchor="middle" fontSize="16" fill="#cbd5e1">Earth</text>
           </g>
         )}
         {walls.map((w, i) => (
           <g key={'w' + i} pointerEvents="none">
-            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#78716c" strokeWidth="16" strokeLinecap="round" />
-            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#a8a29e" strokeWidth="4" strokeDasharray="10 8" />
+            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#f0c9a0" strokeWidth="19" /><line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#8a4b36" strokeWidth="16" />
+            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#4a2519" strokeWidth="16" strokeDasharray="2 12" /><line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#4a2519" strokeWidth="1.6" />
             <text x={Math.max(w.x1, w.x2) + 16} y={Math.max(w.y1, w.y2) - 6} fontSize="16" fill="#cbd5e1">wall</text>
           </g>
         ))}
@@ -259,7 +268,7 @@ function Display({ params, lumina }) {
         ))}
         {sw && (
           <g id="switch" onClick={() => setLit(v => !v)} style={{ cursor: 'pointer' }}>
-            <rect x={sw.x} y={sw.y} width="52" height="56" rx="8" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+            <rect x={sw.x} y={sw.y} width="52" height="56" rx="8" fill="#dbe4f0" /><rect x={sw.x} y={sw.y} width="52" height="56" rx="8" fill={Art.fill.shade} stroke="#fff" strokeWidth="1.6" />
             <rect x={sw.x + 16} y={sw.y + 8} width="20" height="40" rx="5" fill="#0f172a" stroke="#475569" strokeWidth="1.5" />
             <rect x={sw.x + 18} y={lit ? sw.y + 10 : sw.y + 28} width="16" height="18" rx="4" fill={lit ? '#fde047' : '#94a3b8'} />
           </g>
