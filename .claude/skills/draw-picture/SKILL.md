@@ -191,5 +191,5 @@ feel. They need WebGL 2; the drawing in the library stays the still picture, and
 - **Grow the skin again** after a change to the tubes, to `REST`, to `paint` or to `look.cell` and `look.detail`. `REST` holds the ears, mouth and
   trunk away from the body, because parts that touch there stay joined. A test fails when the skin and the bones no longer match.
 - Slow devices get thinner fur first, then a less sharp picture. It stops off the screen and calms down for reduced motion.
-- A canvas runs in a frame with no network, so it uses the kit's `Live3D` in place of `LivingAnimal` (`/canvas-primitive`); `qa/drawings/living/canvas/dog-dinner.mjs`
-  is the model. After a change to any file in `public/live-animals/`, run `node scripts/live-canvas.mjs dog-dinner` again; a test fails until you do.
+- A canvas runs in a frame with no network, so it uses the kit's `Live3D` in place of `LivingAnimal` (`/canvas-primitive`); `qa/drawings/living/canvas/dog-kitchen.mjs`
+  is the model. After a change to any file in `public/live-animals/`, run `node scripts/live-canvas.mjs dog-kitchen` again; a test fails until you do.

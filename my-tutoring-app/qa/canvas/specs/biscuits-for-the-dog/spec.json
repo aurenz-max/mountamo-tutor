@@ -4,18 +4,19 @@
   "request": {
     "topic": "Feeding a dog: count out biscuits",
     "grade": "preschool (age 4)",
-    "objective": "Count out a set of 2 to 5: put exactly that many biscuits in the bowl, then say that is all by ringing the bell."
+    "objective": "Count out a set of 2 to 5, decide it is finished, and put it right when it is not: add the ones that are missing, or put back the ones too many."
   },
-  "from": "written by Claude Code (no model call), chosen by Chris 2026-12-23: the first lesson with a living 3D animal",
+  "from": "written by Claude Code (no model call), chosen by Chris 2026-12-23: the first lesson with a living animal; redone the same day as one directed picture, with the dog showing how the count stands",
   "program": "program.tsx",
   "polish": [
-    "The one new idea: the child decides when the set is finished. Ringing the bell says that is all, so stopping at the number is the child's own act; Digger Scoops taught making a set of up to three.",
-    "The dog is live 3D (the kit's Live3D): it watches the biscuit in the child's hand, looks at the bowl, can be stroked at any time, and eats what is in the bowl when the bell rings. A device that cannot draw it shows a flat dog, bowl, mat and bell with the same task.",
-    "The dog eats any number just as gladly, so its joy never says the number was right. After a number that was not asked for, the bowl and the mat start again.",
-    "Too many is fixed before the bell: a tap or a drag takes a biscuit back out.",
-    "A tap sends a biscuit across, so a child who cannot hold a drag can play; a drop near the bowl or on the dog lands in the bowl.",
-    "The mat always holds more biscuits than were asked for, so emptying it is never right.",
-    "The ring of light on the bell shows once anything is in the bowl, the same for every number.",
+    "What it teaches that Digger Scoops and Load the Ship do not: nothing says the number is right while the child counts. The child decides the set is finished, gives it, and then sees from the dog whether it was too few or too many, and mends it.",
+    "Too few: the dog eats them all, tilts its head and looks up. The note shows a paw print for each one eaten, so the ones without a paw are how many are missing. The child adds just those.",
+    "Too many: the dog eats what it wanted and turns away. What is left in the bowl is how many were too many. The child puts them back.",
+    "The first give is the evidence: any other number is recorded as a wrong try, and mending it is practice.",
+    "The room, the dog and the biscuits are rendered ahead of time from 3D models with real fur and window light, and laid over each other, so any tablet can show them. If they do not load, the same task is drawn flat.",
+    "A tap sends a biscuit across, so a child who cannot hold a drag can play; a drop near the bowl or on the dog lands in the bowl. The bowl goes with a tap or a push.",
+    "The tray always holds more biscuits than were asked for, so emptying it is never right.",
+    "The white arrow on the bowl shows once anything is in it, the same for every number.",
     "Problems run easiest first: two, three and four with a picture to match, then dots, then some in the bowl already, then too many to take back, then the number said with no picture."
   ],
   "serves": {
@@ -26,8 +27,8 @@
     "action": [
       "count"
     ],
-    "mechanism": "put in that many, then say that is all",
-    "summary": "Count out a set to 5: the child puts exactly two to five biscuits in a dog's bowl to match a picture card, dots or a said number, stops, and rings a bell to feed the dog (dogs, pets and feeding animals)."
+    "mechanism": "count out a set, then mend it",
+    "summary": "Count out a set to 5 and mend it: the child puts two to five biscuits in a dog's bowl to match a picture, dots or a said number, pushes the bowl to the dog, and adds what is missing or puts back what is left over (dogs, pets and feeding animals)."
   },
   "problems": [
     {
@@ -37,8 +38,8 @@
         "place": "row",
         "start": 0
       },
-      "ask": "Give the dog two biscuits. Then ring the bell.",
-      "goal": "The dog has been given exactly two biscuits, and the bell was rung.",
+      "ask": "The dog wants two biscuits. Put them in, then push the bowl.",
+      "goal": "The dog has eaten exactly two biscuits, and none are left in the bowl.",
       "demand": {
         "support": "shown",
         "case": "familiar"
@@ -56,16 +57,14 @@
           "shot": "bowl-full"
         },
         {
-          "do": "click",
-          "target": "#bell"
+          "do": "drag",
+          "target": "#push",
+          "dx": 0,
+          "dy": -40
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 2050
+          "ms": 3850
         }
       ],
       "miss": [
@@ -83,23 +82,15 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 300
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 4450
         }
       ]
     },
@@ -110,8 +101,8 @@
         "place": "row",
         "start": 0
       },
-      "ask": "Give the dog three biscuits. Then ring the bell.",
-      "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+      "ask": "Now it wants three biscuits. Then push the bowl.",
+      "goal": "The dog has eaten exactly three biscuits, and none are left in the bowl.",
       "demand": {
         "support": "shown",
         "case": "familiar"
@@ -132,19 +123,11 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 300
+          "ms": 4800
         }
       ],
       "miss": [
@@ -158,43 +141,15 @@
         },
         {
           "do": "click",
-          "target": "#biscuit-2"
-        },
-        {
-          "do": "click",
-          "target": "#biscuit-3"
-        },
-        {
-          "do": "click",
-          "target": "#biscuit-4"
-        },
-        {
-          "do": "click",
-          "target": "#biscuit-5"
-        },
-        {
-          "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 1050
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 4450
         }
       ]
     },
@@ -205,8 +160,8 @@
         "place": "row",
         "start": 0
       },
-      "ask": "Give the dog four biscuits. Then ring the bell.",
-      "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+      "ask": "Can you give it four biscuits? Then push the bowl.",
+      "goal": "The dog has eaten exactly four biscuits, and none are left in the bowl.",
       "demand": {
         "support": "shown",
         "case": "familiar"
@@ -231,19 +186,15 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 1550
+          "ms": 750
         }
       ],
       "miss": [
@@ -261,23 +212,19 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 300
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 400
         }
       ]
     },
@@ -288,8 +235,8 @@
         "place": "row",
         "start": 0
       },
-      "ask": "Look at the dots. Give the dog that many biscuits, then ring the bell.",
-      "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+      "ask": "One biscuit for each dot. Then push the bowl.",
+      "goal": "The dog has eaten exactly three biscuits, and none are left in the bowl.",
       "demand": {
         "support": "shown",
         "case": "varied"
@@ -310,19 +257,11 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 300
+          "ms": 4800
         }
       ],
       "miss": [
@@ -344,23 +283,19 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 1550
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 400
         }
       ]
     },
@@ -371,8 +306,8 @@
         "place": "scatter",
         "start": 0
       },
-      "ask": "One biscuit for every dot. Then ring the bell.",
-      "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+      "ask": "One biscuit for each dot. How many is that?",
+      "goal": "The dog has eaten exactly four biscuits, and none are left in the bowl.",
       "demand": {
         "support": "partial",
         "case": "varied"
@@ -397,19 +332,15 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 1550
+          "ms": 750
         }
       ],
       "miss": [
@@ -435,23 +366,19 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 2800
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 1350
         }
       ]
     },
@@ -462,8 +389,8 @@
         "place": "scatter",
         "start": 2
       },
-      "ask": "Two biscuits are in the bowl already. Make it four, then ring the bell.",
-      "goal": "The dog has been given exactly four biscuits, and the bell was rung.",
+      "ask": "Two are in the bowl already. Make it four, then push.",
+      "goal": "The dog has eaten exactly four biscuits, and none are left in the bowl.",
       "demand": {
         "support": "partial",
         "case": "reversed"
@@ -480,19 +407,15 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 1550
+          "ms": 750
         }
       ],
       "miss": [
@@ -502,39 +425,19 @@
         },
         {
           "do": "click",
-          "target": "#biscuit-3"
-        },
-        {
-          "do": "click",
-          "target": "#biscuit-4"
-        },
-        {
-          "do": "click",
-          "target": "#biscuit-5"
-        },
-        {
-          "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 1050
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 400
         }
       ]
     },
@@ -545,8 +448,8 @@
         "place": "row",
         "start": 5
       },
-      "ask": "Oh no, too many! The dog wants only three. Then ring the bell.",
-      "goal": "The dog has been given exactly three biscuits, and the bell was rung.",
+      "ask": "Too many! The dog only wants three. Then push the bowl.",
+      "goal": "The dog has eaten exactly three biscuits, and none are left in the bowl.",
       "demand": {
         "support": "partial",
         "case": "reversed"
@@ -563,41 +466,29 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 300
+          "ms": 4800
         }
       ],
       "miss": [
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 2800
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 400
         }
       ]
     },
@@ -608,8 +499,8 @@
         "place": "row",
         "start": 0
       },
-      "ask": "The dog is very hungry. Give it five biscuits, then ring the bell.",
-      "goal": "The dog has been given exactly five biscuits, and the bell was rung.",
+      "ask": "No picture now. The dog wants five biscuits!",
+      "goal": "The dog has eaten exactly five biscuits, and none are left in the bowl.",
       "demand": {
         "support": "none",
         "case": "varied"
@@ -638,19 +529,15 @@
         },
         {
           "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 2800
+          "ms": 1700
         }
       ],
       "miss": [
@@ -672,41 +559,25 @@
         },
         {
           "do": "click",
-          "target": "#biscuit-4"
-        },
-        {
-          "do": "click",
-          "target": "#biscuit-5"
-        },
-        {
-          "do": "click",
-          "target": "#bell"
+          "target": "#push"
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
+          "ms": 5000
         },
         {
           "do": "wait",
-          "ms": 3000
-        },
-        {
-          "do": "wait",
-          "ms": 1050
-        },
-        {
-          "do": "wait",
-          "ms": 4000
+          "ms": 1350
         }
       ],
       "levers": [
         {
           "kind": "help",
-          "when": "The child loses count, or rings the bell with too few or too many.",
+          "when": "The child loses count, or gives the dog too few or too many.",
           "says": "Look, here is a picture of the biscuits the dog wants.",
           "params": {
             "card": "biscuits"

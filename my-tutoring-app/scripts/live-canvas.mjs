@@ -1,5 +1,5 @@
 // Puts live 3D where a canvas can use it (the kit's Live3D). No model call.
-//   node scripts/live-canvas.mjs dog-dinner     reads qa/drawings/living/canvas/dog-dinner.mjs, writes public/live-canvas/dog-dinner.json
+//   node scripts/live-canvas.mjs dog-kitchen     reads qa/drawings/living/canvas/dog-kitchen.mjs, writes public/live-canvas/dog-kitchen.json
 // The entry file exports `mount(canvas, bytes, options)`, which returns a handle (or a promise of one), and `file`, the
 // address of its binary under public/ (or null). A canvas page has no network, so everything it imports is packed into
 // one script; the host sends the script and the binary (`CanvasFrame.tsx`).

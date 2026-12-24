@@ -222,7 +222,7 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
   "digger-scoops": { title: "Digger Scoops", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Count out a set to 3: the child makes exactly one, two or three digger scoops into a dump truck to match a picture card, counting one at a time and stopping (excavators, diggers and dump trucks)." },
   "biscuits-for-the-dog": { title: "Biscuits for the Dog", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
-    skill: "Count out a set to 5: the child puts exactly two to five biscuits in a dog's bowl to match a picture card, dots or a said number, decides that is all, and rings a bell so the dog eats." },
+    skill: "Count out a set to 5 and mend it: the child puts two to five biscuits in a dog's bowl to match a picture, dots or a said number and pushes the bowl to the dog, whose look says too few or too many; the child adds what is missing or puts back what is left." },
   "load-the-ship": { title: "Load the Ship", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
     skill: "Count out a set to 5: the child has a crane load exactly two, three, four or five containers onto a cargo ship to match a picture card, one at a time and stopping, and takes one back when there are too many (ships, cranes and containers)." },
   "hard-hats": { title: "Hard Hats On!", subject: "MATHEMATICS", strand: "Number", tier: "age-4",
