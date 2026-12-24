@@ -1,0 +1,25 @@
+{
+ "id": "race-car",
+ "words": [
+  "race car",
+  "racing car",
+  "formula one car"
+ ],
+ "emoji": [
+  "🏎️"
+ ],
+ "kind": "vehicle",
+ "subject": "a red race car with number 7",
+ "about": "A very fast car that goes round a track.",
+ "shows": [
+  "vehicles",
+  "racing",
+  "fast",
+  "letter R"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it goes very fast round a track",
+  "stand_in": "🏎️"
+ }
+}

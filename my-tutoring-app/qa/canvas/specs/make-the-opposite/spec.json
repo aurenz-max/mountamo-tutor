@@ -22,7 +22,8 @@
     "11-29 judge: bear sizes redrawn so the smallest is clearly tiny next to the next size (scale 0.28 vs 0.62); the size buttons' smallest dot shrinks to match.",
     "11-29 judge: colour swatches get a light outline so the grey one stands out on the dark button.",
     "11-29 judge r2: scene words name only the far end with the opposite word (size: tiny, smaller, middle-sized, big, huge; heat: icy cold, cool, warm, very warm, hot), so the tutor never calls a refused middle setting hot or small.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
   ],
   "problems": [
     {

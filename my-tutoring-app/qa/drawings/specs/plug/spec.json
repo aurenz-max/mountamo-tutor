@@ -1,0 +1,25 @@
+{
+ "id": "plug",
+ "words": [
+  "plug",
+  "electric plug",
+  "power cord"
+ ],
+ "emoji": [
+  "🔌"
+ ],
+ "kind": "object",
+ "subject": "an electric plug with two prongs and a cord",
+ "about": "It connects a machine to electricity.",
+ "shows": [
+  "electricity",
+  "home",
+  "safety",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "a grown-up puts it in the wall to turn on a machine",
+  "stand_in": "🔌"
+ }
+}

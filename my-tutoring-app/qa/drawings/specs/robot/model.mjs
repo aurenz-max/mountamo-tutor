@@ -1,6 +1,8 @@
 /** A toy robot that waves. Decimetres. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
+import { vertsOf } from '../../kit/solids.mjs';
+import { battery, hoses, motor } from '../../kit/workings.mjs';
 
 export const view = { from: [-2.2, 2.6, 9.5], to: [0, 1.5, 0], fov: 23, size: 850 };
 const blue = paint('#1763b8', 0.55), steel = { color: '#9aa5b4', metal: 1, gloss: 0.6 }, dark = paint('#1d2738', 0.4), white = paint('#d5dbe3', 0.5);
@@ -35,3 +37,37 @@ export function build(t = 0) {
   return m;
 }
 export const motion = { seconds: 2.4, frames: 24, build };
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** A small computer in its head sends signals down wires to the motors in its shoulders and hips. */
+function inside(m) {
+  m.part('brain', () => { m.box({ x: [-0.34, 0.34], y: [2.0, 2.5], z: [-0.06, 0.0], bevel: 0.012, r: 0.03, mat: dark }); m.box({ x: [-0.15, 0.15], y: [2.12, 2.4], z: [0.0, 0.07], bevel: 0.015, r: 0.02, mat: steel }); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) m.box({ x: s > 0 ? [0.15, 0.23] : [-0.23, -0.15], y: [2.14 + i * 0.053, 2.16 + i * 0.053], z: [0.01, 0.03], mat: steel }); });
+  battery(m, { x: [-0.4, 0.4], y: [0.66, 0.94], z: [-0.18, 0.18], cells: 4 });
+  for (const s of [-1, 1]) { motor(m, { from: [s * 0.62, 1.38, 0], to: [s * 0.24, 1.38, 0], r: 0.15, ribs: 3, part: 'motors' }); motor(m, { from: [s * 0.36, 0.34, 0], to: [s * 0.36, 0.55, 0], r: 0.11, ribs: 2, part: 'motors' }); }
+  hoses(m, 'wires', [[[0, 2.0, 0.02], [0, 1.8, 0.05], [0, 1.6, 0.05], [0, 1.38, 0.08], [0, 1.1, 0.05], [0, 0.96, 0.05]], ...[-1, 1].flatMap(s => [[[0, 1.42, 0.08], [s * 0.1, 1.46, 0.1], [s * 0.24, 1.4, 0.06]], [[s * 0.24, 0.98, 0], [s * 0.5, 0.92, 0.1], [s * 0.5, 0.66, 0.1], [s * 0.4, 0.52, 0.08]]])], 0.022);
+}
+const antenna = (s) => s.part === 'head' && Math.min(...vertsOf(s).map(p => p[1])) > 2.65, lamps = (s) => s.tag === 'light';
+export const views = {
+  whole: { says: 'A robot is a machine that can move and do jobs.' },
+  parts: {
+    says: 'It has a head, a body, arms and legs, just like you.',
+    shows: [
+      { name: 'Antenna', hue: 'pink', of: [antenna], at: [0, 2.95, 0.05], tells: 'It listens for messages.' },
+      { name: 'Buttons', hue: 'amber', of: [lamps], at: [0.24, 1.2, 0.54], put: [96, 62], tells: 'They tell the robot what to do.' },
+      { name: 'Head', hue: 'blue', of: ['head', 'neck'], at: [-0.52, 2.45, 0.41], tells: 'It holds the robot’s eyes.' },
+      { name: 'Body', hue: 'purple', of: ['body'], at: [-0.5, 0.66, 0.42], tells: 'It holds the motors and battery.' },
+      { name: 'Arms', hue: 'orange', of: ['arms'], at: [-0.88, 0.6, 0.15], tells: 'They wave and pick things up.' },
+      { name: 'Legs', hue: 'cyan', of: ['legs'], at: [0.45, 0.1, 0.4], tells: 'They walk along.' },
+    ],
+  },
+  inside: {
+    says: 'The computer in its head is like a brain. It tells the motors to move, and the battery gives them power.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Computer', hue: 'amber', of: ['brain'], at: [0.05, 2.3, 0.07], put: [92, 20], tells: 'It is the robot’s brain.' },
+      { name: 'Wires', hue: 'cyan', of: ['wires'], at: [0.0, 1.62, 0.06], put: [92, 42], tells: 'They carry messages and electricity.' },
+      { name: 'Motors', hue: 'purple', of: ['motors'], at: [-0.42, 1.42, 0.15], put: [-6, 34], tells: 'They move the arms and legs.' },
+      { name: 'Battery', hue: 'orange', of: ['battery'], at: [0.2, 0.76, 0.19], put: [96, 80], tells: 'It holds the electricity.' },
+    ],
+  },
+};

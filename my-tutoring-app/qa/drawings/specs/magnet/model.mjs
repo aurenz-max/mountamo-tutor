@@ -13,3 +13,32 @@ export function build() {
   m.part('clips', () => { wire(-0.82, -1.16, -8, 0.1, 'c1', ['pole']); wire(-0.64, -1.14, 14, 0.2, 'c2', ['pole', 'c1']); wire(-0.7, -1.74, -14, 0.14, 'c3', ['pole', 'c1', 'c2']); wire(0.7, -1.16, 8, 0.12, 'c4', ['pole']); wire(0.88, -1.13, -16, 0.2, 'c5', ['pole', 'c4']); wire(0.78, -1.72, 20, 0.16, 'c6', ['pole', 'c4', 'c5']); });
   return m;
 }
+
+/** A magnet is made of tiny magnets that all point the same way round the bend. */
+function inside(m) {
+  const bar = (x, y, deg) => m.move(at(x, y, 0, deg), () => { m.part('north', () => m.box({ x: [0.004, 0.062], y: [-0.032, 0.032], z: [0.02, 0.07], mat: steel })); m.part('south', () => m.box({ x: [-0.062, -0.004], y: [-0.032, 0.032], z: [0.02, 0.07], mat: steel })); });
+  for (const r of [0.62, 0.77, 0.92]) { for (let i = 0; i < 8; i++) { bar(-r, -0.72 + i * 0.16, 90); bar(r, -0.72 + i * 0.16, -90); } const n = Math.round((Math.PI * r) / 0.17); for (let i = 1; i < n; i++) { const a = Math.PI - (i / n) * Math.PI; bar(r * Math.cos(a), 0.5 + r * Math.sin(a), rad2(a) - 90); } }
+}
+const rad2 = (a) => (a * 180) / Math.PI;
+
+export const views = {
+  topics: ['magnet', 'magnets', 'magnetism'],
+  whole: { says: 'A magnet pulls steel and iron without touching.' },
+  parts: {
+    says: 'The two ends pull the hardest.',
+    shows: [
+      { name: 'Ends', hue: 'cyan', of: [(s) => s.tag === 'pole'], tells: 'They pull the hardest.', at: [0.78, -0.51, 0.15] },
+      { name: 'Magnet', hue: 'purple', of: ['magnet'], tells: 'It is bent so both ends can pull.', at: [0.64, 0.86, 0.14] },
+      { name: 'Paper clips', hue: 'amber', of: ['clips'], tells: 'They are steel, so they stick.', at: [0.78, -0.94, 0.25] },
+    ],
+  },
+  inside: {
+    says: 'A magnet is full of tiny magnets, too small to see. They all point the same way and pull together.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'North ends', hue: 'pink', of: ['north'], tells: 'They all point the same way.', at: [-0.35, 0.98, -0.14] },
+      { name: 'South ends', hue: 'blue', of: ['south'], tells: 'They follow behind the north ends.', at: [0.5, 0.86, 0.06] },
+      { name: 'Paper clips', hue: 'amber', of: ['clips'], tells: 'They turn into little magnets too.', at: [-0.73, -1.07, -0.04] },
+    ],
+  },
+};

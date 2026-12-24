@@ -17,3 +17,17 @@ export function build() {
   m.part('edge', () => tube(m, Array.from({ length: 120 }, (_, i) => { const a = (i / 120) * 2 * Math.PI, r = 1.4 + 0.03 * Math.sin(a * 24); return [r * Math.cos(a), 0.58, r * Math.sin(a)]; }), (u) => 0.13 + 0.03 * Math.sin(u * 2 * Math.PI * 24), crust, { n: 16, loop: true, up: [0, 1, 0], over: ['tin', 'fill', 'fruit', 'low', 'high'] }));
   return m;
 }
+
+export const views = {
+  topics: ['cherry pie', 'fruit pie', 'bake a pie', 'baking a pie', 'a pie', 'pies'],
+  whole: { says: 'A pie is fruit baked in a crust.' },
+  parts: {
+    says: 'Strips of dough go over and under each other. The fruit filling shows through.',
+    shows: [
+      { name: 'Woven top', hue: 'amber', of: ['lattice'], tells: 'It lets the steam out.', at: [-0.42, 0.21, 0.22] },
+      { name: 'Filling', hue: 'pink', of: ['filling'], tells: 'It is sweet cooked cherries.', at: [-0.08, 0.04, 0.33] },
+      { name: 'Crust', hue: 'orange', of: ['edge'], tells: 'It is dough that turns crisp.', at: [0.09, -0.14, 0.47] },
+      { name: 'Pie tin', hue: 'blue', of: ['tin'], tells: 'It holds the pie in the oven.', at: [-0.15, -0.4, 0.42] },
+    ],
+  },
+};

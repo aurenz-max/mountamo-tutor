@@ -1,0 +1,26 @@
+{
+ "id": "office-building",
+ "words": [
+  "office building",
+  "offices",
+  "tall building",
+  "skyscraper"
+ ],
+ "emoji": [
+  "🏢"
+ ],
+ "kind": "place",
+ "subject": "a tall building with many windows",
+ "about": "Many people work inside it.",
+ "shows": [
+  "town",
+  "work",
+  "windows",
+  "letter O"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "many people go there to work and ride up in the elevator",
+  "stand_in": "🏢"
+ }
+}

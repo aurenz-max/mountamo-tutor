@@ -1,0 +1,25 @@
+{
+ "id": "splash",
+ "words": [
+  "splash",
+  "water splash",
+  "water"
+ ],
+ "emoji": [
+  "💦"
+ ],
+ "kind": "nature",
+ "subject": "a splash of water with flying drops",
+ "about": "Water that jumps up when something falls in it.",
+ "shows": [
+  "water",
+  "swimming",
+  "puddles",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "science",
+  "clue": "it happens when you jump in a puddle",
+  "stand_in": "💦"
+ }
+}

@@ -28,3 +28,15 @@ export function build() {
   }));
   return m;
 }
+
+export const views = {
+  topics: ['bird nest', 'birds nest', 'bird s nest', 'birds build', 'bird builds', 'birds make nests'],
+  whole: { says: 'A bird builds a nest for its eggs.' },
+  parts: {
+    says: 'The bird bends twigs round and round to make a bowl. The eggs cannot roll out.',
+    shows: [
+      { name: 'Eggs', hue: 'cyan', of: ['eggs'], tells: 'They have baby birds growing inside.', at: [0.24, 0.51, 0.06] },
+      { name: 'Twigs', hue: 'amber', of: ['nest'], tells: 'They are pushed together to make a bowl.', at: [0.81, 0.35, 0.43] },
+    ],
+  },
+};

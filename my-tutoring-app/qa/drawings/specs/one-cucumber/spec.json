@@ -1,0 +1,24 @@
+{
+ "id": "one-cucumber",
+ "words": [
+  "cucumber",
+  "pickle"
+ ],
+ "emoji": [
+  "🥒"
+ ],
+ "kind": "food",
+ "subject": "one green cucumber",
+ "about": "A long green vegetable that is cool and crisp.",
+ "shows": [
+  "vegetables",
+  "food",
+  "green",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is long, green and crisp in a salad",
+  "stand_in": "🥒"
+ }
+}

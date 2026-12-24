@@ -1,0 +1,25 @@
+{
+ "id": "notepad",
+ "words": [
+  "notepad",
+  "notebook",
+  "list"
+ ],
+ "emoji": [
+  "🗒️"
+ ],
+ "kind": "object",
+ "subject": "a spiral notepad with lines",
+ "about": "Paper that you write on, held by a wire.",
+ "shows": [
+  "writing",
+  "school",
+  "paper",
+  "letter N"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "you write notes on its pages",
+  "stand_in": "🗒️"
+ }
+}

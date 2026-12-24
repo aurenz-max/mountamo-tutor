@@ -21,3 +21,24 @@ export function build() {
   });
   return m;
 }
+
+/** The soft middle of the front slice, as a piece of its own. */
+function withCrumb() {
+  const m = build();
+  m.move(at(0.35, 0, -0.35).multiply(turnY(-52)), () => m.move(at(-0.02, 0, 0.68), () => m.part('crumb', () => m.ext({ pts: inner(0.93), from: 0.82, to: 0.824, mat: paint('#ecd9b0', 0.04), over: ['one', 'two', 'three', 'loaf'], noShadow: true }))));
+  return m;
+}
+
+export const views = {
+  topics: ['loaf of bread', 'loaves of bread', 'slice of bread', 'bake bread', 'baking bread', 'bread rises', 'bread is made'],
+  whole: { says: 'Bread is baked from flour, water and yeast.' },
+  parts: {
+    says: 'Yeast makes bubbles in the dough, so the bread puffs up. The outside gets hottest and turns into crust.',
+    build: withCrumb,
+    shows: [
+      { name: 'Loaf', hue: 'orange', of: ['loaf'], tells: 'It is the whole bread.', at: [1.12, 0.79, -0.63] },
+      { name: 'Soft middle', hue: 'amber', of: ['crumb'], tells: 'It is full of tiny bubbles.', at: [-0.78, 0.72, 0.55] },
+      { name: 'Crust', hue: 'purple', of: ['slices'], tells: 'It is the brown outside.', at: [-0.01, 0.85, 0.3] },
+    ],
+  },
+};

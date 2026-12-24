@@ -1,0 +1,26 @@
+{
+ "id": "lettuce",
+ "words": [
+  "lettuce",
+  "cabbage",
+  "head of lettuce"
+ ],
+ "emoji": [
+  "🥬"
+ ],
+ "kind": "food",
+ "subject": "a green head of lettuce with ruffled leaves",
+ "about": "Crisp green leaves for a salad or a sandwich.",
+ "shows": [
+  "vegetables",
+  "food",
+  "salad",
+  "green",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it has crisp green leaves for a salad",
+  "stand_in": "🥬"
+ }
+}

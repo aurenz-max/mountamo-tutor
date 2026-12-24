@@ -28,3 +28,17 @@ export function build(t = 0) {
   }));
   return m;
 }
+
+export const views = {
+  topics: ['wagon wheel', 'wagon wheels', 'a wheel', 'wheels work', 'parts of a wheel', 'wooden wheel'],
+  whole: { says: 'A wheel rolls, so heavy things are easy to move.' },
+  parts: {
+    says: 'The hub turns on the axle. The spokes join the hub to the rim.',
+    shows: [
+      { name: 'Hub', hue: 'pink', of: ['hub'], tells: 'It is the middle, where the axle goes.', at: [-0.02, 0.51, 0.08] },
+      { name: 'Spokes', hue: 'cyan', of: [(s) => s.tag === 'spoke'], tells: 'They join the hub to the rim.', at: [-0.05, 0.35, 0] },
+      { name: 'Rim', hue: 'amber', of: [(s) => s.tag === 'rim' || s.on === 'rim'], tells: 'It is the big round edge.', at: [0.06, 0.13, 0.14] },
+      { name: 'Iron band', hue: 'purple', of: [(s) => s.tag === 'band'], tells: 'It keeps the wood from wearing out.', at: [-0.41, 0.44, -0.22] },
+    ],
+  },
+};

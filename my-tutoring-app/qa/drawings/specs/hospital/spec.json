@@ -1,0 +1,24 @@
+{
+ "id": "hospital",
+ "words": [
+  "hospital",
+  "doctor's building"
+ ],
+ "emoji": [
+  "🏥"
+ ],
+ "kind": "place",
+ "subject": "a white hospital with a red cross",
+ "about": "Doctors and nurses help sick people here.",
+ "shows": [
+  "town",
+  "doctors",
+  "helpers",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "doctors and nurses work there",
+  "stand_in": "🏥"
+ }
+}

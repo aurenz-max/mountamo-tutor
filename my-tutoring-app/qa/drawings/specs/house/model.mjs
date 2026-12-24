@@ -1,6 +1,7 @@
 /** A small house with a tiled roof. Metres. */
 import { Model, at, circle, rect } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
+import { smooth } from '../../kit/shapes.mjs';
 
 export const view = { from: [-7.5, 6.2, 15], to: [0, 1.95, 0], fov: 25, size: 1000 };
 const wall = paint('#d8c9a3', 0.08), trim = paint('#e9ebee', 0.3), roof = paint('#a3301f', 0.2), brick = paint('#94452f', 0.08), door = paint('#1c5fa8', 0.45), glass = { color: '#3f8fc4', gloss: 1 };
@@ -46,3 +47,39 @@ export function build() {
   });
   return m;
 }
+
+/** What the walls hide: the beams under the roof, the water pipes, the wires and the way out for the smoke. */
+function inside(m) {
+  const W = 1.9, D = 1.35, H = 1.95, P = 3.35, steel = paint('#c3ccd8', 0.5), beam = paint('#b57a3c', 0.2);
+  m.part('beams', () => { for (const z of [-1.1, -0.37, 0.37, 1.1]) { m.box({ x: [-W + 0.05, W - 0.05], y: [H - 0.05, H + 0.05], z: [z - 0.04, z + 0.04], bevel: 0.01, mat: beam }); for (const s of [-1, 1]) m.rod([s * (W - 0.08), H + 0.05, z], [0, P - 0.1, z], 0.05, beam, { n: 10 }); } m.rod([0, P - 0.1, -1.2], [0, P - 0.1, 1.2], 0.05, beam, { n: 10 }); });
+  m.part('pipes', () => { const p = (pts) => m.hose({ pts, r: 0.035, mat: steel }); p([[-1.6, 0.2, 1.0], [-1.6, 0.2, 0.2], [-1.6, 0.9, 0.2]]); p([[-1.6, 0.2, 0.2], [-0.6, 0.2, 0.2], [-0.6, 0.75, 0.2]]);
+    m.box({ x: [-1.75, -1.3], y: [0.72, 0.86], z: [0.1, 0.5], bevel: 0.03, mat: steel }); m.hose({ pts: smooth([[-1.6, 0.9, 0.2], [-1.6, 1.08, 0.2], [-1.52, 1.12, 0.28], [-1.5, 1.02, 0.32]], 8), r: 0.03, mat: steel }); m.box({ x: [-1.1, -0.1], y: [0.32, 0.72], z: [-0.1, 0.5], r: 0.08, bevel: 0.05, mat: steel }); });
+  m.part('wires', () => { const w = (pts) => m.hose({ pts, r: 0.02, mat: steel }); w([[0.1, 0.3, -0.9], [0.1, 1.84, -0.9], [-1.0, 1.84, -0.3], [-1.0, 1.66, -0.3]]); w([[0.1, 1.84, -0.9], [0.45, 1.84, 0.5], [0.45, 1.62, 0.5]]); for (const [x, y, z] of [[-1.0, 1.57, -0.3], [0.45, 1.53, 0.5]]) m.ball({ at: [x, y, z], r: 0.11, mat: { color: '#fff6d8', glow: 1, gloss: 0 } }); m.box({ x: [0, 0.2], y: [0.9, 1.2], z: [-0.95, -0.85], bevel: 0.015, mat: steel }); });
+  m.part('fire', () => { m.box({ x: [0.62, 1.58], y: [0.18, 1.0], z: [-0.7, -0.05], bevel: 0.04, mat: brick, tag: 'hearth' }); m.box({ x: [0.8, 1.4], y: [0.22, 0.76], z: [-0.05, -0.02], r: 0.12, mat: { color: '#ffd27a', glow: 1, gloss: 0 }, over: 'hearth' }); m.box({ x: [0.92, 1.28], y: [1.0, 3.88], z: [-0.48, -0.12], bevel: 0.02, mat: brick, over: 'hearth' }); });
+}
+
+export const views = {
+  topics: ['a house', 'the house', 'houses', 'inside a home', 'parts of a home'],
+  whole: { says: 'A house keeps people warm, dry and safe.' },
+  parts: {
+    says: 'The roof keeps the rain out. The walls hold up the roof.',
+    shows: [
+      { name: 'Roof', hue: 'orange', of: ['roof'], tells: 'It keeps the rain and sun out.', at: [-1.36, 2.08, -0.52] },
+      { name: 'Chimney', hue: 'purple', of: ['chimney'], tells: 'It lets the smoke out.', at: [1.03, 2.82, -0.16] },
+      { name: 'Windows', hue: 'cyan', of: ['windows'], tells: 'They let the light in.', at: [-0.84, 1.05, 0.93] },
+      { name: 'Door', hue: 'pink', of: ['door'], tells: 'It lets people in and out.', at: [-0.02, 0.84, 1.41] },
+      { name: 'Walls', hue: 'amber', of: ['walls'], tells: 'They hold up the roof.', at: [0.09, 1.81, -0.04] },
+      { name: 'Base', hue: 'blue', of: ['base'], tells: 'It keeps the house off the ground.', at: [-1.23, -0.73, -0.38] },
+    ],
+  },
+  inside: {
+    says: 'Beams hold up the roof. Pipes bring water. Wires bring electricity to the lights. Smoke goes up the chimney.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Beams', hue: 'purple', of: ['beams'], tells: 'They hold up the roof.', at: [0.53, 2.88, 0.14] },
+      { name: 'Water pipes', hue: 'blue', of: ['pipes'], tells: 'They bring water to the sink and tub.', at: [-0.89, 0.57, 0.47] },
+      { name: 'Wires', hue: 'amber', of: ['wires'], tells: 'They bring electricity to the lights.', at: [0.65, 1.39, 0.15] },
+      { name: 'Fireplace', hue: 'orange', of: ['fire'], tells: 'It keeps the room warm.', at: [1.02, 0.7, -0.14] },
+    ],
+  },
+};

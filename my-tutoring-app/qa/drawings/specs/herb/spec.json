@@ -1,0 +1,27 @@
+{
+ "id": "herb",
+ "words": [
+  "herb",
+  "basil",
+  "mint",
+  "leafy sprig",
+  "sprig"
+ ],
+ "emoji": [
+  "🌿"
+ ],
+ "kind": "plant",
+ "subject": "a sprig of green leaves",
+ "about": "A small plant with leaves that smell good.",
+ "shows": [
+  "plants",
+  "leaves",
+  "garden",
+  "green"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it is little and green and smells good, and cooks use it",
+  "stand_in": "🌿"
+ }
+}

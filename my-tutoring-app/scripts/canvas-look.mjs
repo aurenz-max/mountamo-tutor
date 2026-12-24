@@ -1,5 +1,5 @@
 // A quick look at many canvases on one sheet. Free: no model call, no checks and nothing recorded (canvas-eval does those).
-//   node scripts/canvas-look.mjs feed-the-hippo lost-hat          each canvas's first and last problem, before the child does anything
+//   node scripts/canvas-look.mjs feed-the-hippo lost-hat          each canvas's first and last problem, before the child does anything; names every emoji still showing
 //   node scripts/canvas-look.mjs --end feed-the-hippo             ...and after the right answer
 //   node scripts/canvas-look.mjs --all feed-the-hippo             every problem
 //   node scripts/canvas-look.mjs --file=/tmp/ids --out=/tmp/look  ids from a file; where sheet-1.jpg, sheet-2.jpg... go (default qa/canvas/look)
@@ -33,6 +33,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       const r = await stage.play(j.html, j.steps);
       const bad = [...r.after.errors, ...r.stepErrors];
       if (bad.length) console.log(`${j.id} ${j.i + 1}: ${bad.slice(0, 2).join('; ')}`);
+      const left = [...new Set((r.rest.text + r.after.text).match(/\p{Extended_Pictographic}/gu) ?? [])].filter(e => !/[\u2190-\u21ff\u2700-\u27bf©®™]/.test(e));
+      if (left.length) console.log(`${j.id} ${j.i + 1}: still an emoji on screen: ${left.join(' ')}`);
       shots[k] = { name: `${j.id} ${j.i + 1}${j.end ? ' end' : ''}`, png: r.png };
     } catch (e) { console.log(`${j.id} ${j.i + 1}: ${e.message}`); }
   }

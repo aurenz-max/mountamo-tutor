@@ -79,7 +79,7 @@ function Display({ params, lumina }) {
       <rect x={cx - 80} y={ground - 130} width="160" height="96" rx="14" fill="#64748b" stroke={glow} strokeWidth="5" />
       <rect x={cx - 92} y={ground - 140} width="184" height="16" rx="8" fill="#94a3b8" />
       {heat === 4 && [0, 1, 2].map(i => <path key={'s' + i} d={`M${cx - 40 + i * 40} ${ground - 150} q12 -16 0 -32 q-12 -16 0 -30`} fill="none" stroke="#e2e8f0" strokeWidth="4" opacity="0.6" />)}
-      {heat <= 1 && [0, 1, 2].map(i => <text key={'i' + i} x={cx - 50 + i * 50} y={ground - 168} textAnchor="middle" fontSize={heat ? 18 : 28}>❄️</text>)}
+      {heat <= 1 && [0, 1, 2].map(i => <Drawn key={'i' + i} x={cx - 50 + i * 50} y={ground - 168} textAnchor="middle" fontSize={heat ? 18 : 28}>❄️</Drawn>)}
     </g>;
   };
 

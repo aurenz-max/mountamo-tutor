@@ -1,0 +1,24 @@
+{
+ "id": "maracas",
+ "words": [
+  "maracas",
+  "shakers"
+ ],
+ "emoji": [
+  "🪇"
+ ],
+ "kind": "instrument",
+ "subject": "a pair of red and yellow maracas",
+ "about": "Shakers with small beads inside that rattle.",
+ "shows": [
+  "music",
+  "rhythm",
+  "instruments",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "music",
+  "clue": "you shake them to make a rattling sound",
+  "stand_in": "🪇"
+ }
+}

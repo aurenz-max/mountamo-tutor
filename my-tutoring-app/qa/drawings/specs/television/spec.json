@@ -1,0 +1,24 @@
+{
+ "id": "television",
+ "words": [
+  "television",
+  "TV"
+ ],
+ "emoji": [
+  "📺"
+ ],
+ "kind": "machine",
+ "subject": "an old television with two antennas",
+ "about": "You watch shows on it.",
+ "shows": [
+  "home",
+  "technology",
+  "then and now",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you watch shows on it at home",
+  "stand_in": "📺"
+ }
+}

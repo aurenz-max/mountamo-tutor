@@ -1,0 +1,24 @@
+{
+ "id": "olive",
+ "words": [
+  "olive",
+  "green olive"
+ ],
+ "emoji": [
+  "🫒"
+ ],
+ "kind": "food",
+ "subject": "a green olive stuffed with red pepper",
+ "about": "A small salty fruit that oil is made from.",
+ "shows": [
+  "food",
+  "fruit",
+  "green",
+  "letter O"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is small and salty and we press oil from it",
+  "stand_in": "🫒"
+ }
+}

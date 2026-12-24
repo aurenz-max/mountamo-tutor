@@ -1,0 +1,25 @@
+{
+ "id": "filing-cabinet",
+ "words": [
+  "filing cabinet",
+  "file cabinet",
+  "cabinet"
+ ],
+ "emoji": [
+  "🗄️"
+ ],
+ "kind": "furniture",
+ "subject": "a gray filing cabinet with three drawers",
+ "about": "Papers are kept in its drawers.",
+ "shows": [
+  "office",
+  "furniture",
+  "sorting",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "furniture",
+  "clue": "papers are kept in its drawers at an office",
+  "stand_in": "🗄️"
+ }
+}

@@ -19,3 +19,17 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['a glove', 'gloves'],
+  whole: { says: 'A glove keeps your hand warm.' },
+  parts: {
+    says: 'Each finger has its own place. The thumb has one too.',
+    shows: [
+      { name: 'Fingers', hue: 'cyan', of: ['fingers'], tells: 'They keep four fingers warm.', at: [0.26, 0.59, 0.07] },
+      { name: 'Thumb', hue: 'pink', of: ['thumb'], tells: 'It lets you pick things up.', at: [0.88, -0.19, 0.13] },
+      { name: 'Palm', hue: 'blue', of: ['palm', 'knit'], tells: 'It covers the flat of your hand.', at: [-0.01, -0.16, 0.21] },
+      { name: 'Cuff', hue: 'amber', of: ['cuff'], tells: 'It hugs your wrist so snow stays out.', at: [-0.4, -1.2, 0.11] },
+    ],
+  },
+};

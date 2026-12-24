@@ -19,3 +19,16 @@ export function build() {
   m.part('handle', () => { for (const s of [0, 1]) tube(m, Array.from({ length: 90 }, (_, i) => { const u = i / 89, a = u * Math.PI, q = u * 34 + s * Math.PI, w = R(H) - 0.02; return [(w + 0.045 * Math.cos(q)) * Math.cos(a), H + 0.02 + (1.12 + 0.045 * Math.cos(q)) * Math.sin(a), 0.045 * Math.sin(q)]; }), 0.055, cane[s], { n: 8, over: ['inside', 'inside2', 'rim'] }); });
   return m;
 }
+
+export const views = {
+  topics: ['woven basket', 'woven baskets', 'picnic basket', 'a basket', 'baskets'],
+  whole: { says: 'A basket carries things.' },
+  parts: {
+    says: 'Thin sticks go over and under each other. That makes the basket strong.',
+    shows: [
+      { name: 'Handle', hue: 'pink', of: ['handle'], tells: 'It goes over the top for carrying.', at: [-1.04, 1.59, -0.17] },
+      { name: 'Rim', hue: 'cyan', of: ['rim'], tells: 'It holds the edge together.', at: [0.08, 0.8, 0.1] },
+      { name: 'Weave', hue: 'amber', of: ['weave', 'back', 'inside'], tells: 'It goes over, under, over, under.', at: [-0.08, 0.35, 0.45] },
+    ],
+  },
+};

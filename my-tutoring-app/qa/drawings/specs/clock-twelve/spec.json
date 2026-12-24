@@ -1,0 +1,25 @@
+{
+ "id": "clock-twelve",
+ "words": [
+  "clock",
+  "wall clock",
+  "twelve o'clock"
+ ],
+ "emoji": [
+  "🕛"
+ ],
+ "kind": "object",
+ "subject": "a round clock that shows twelve o'clock",
+ "about": "Both hands point straight up at noon.",
+ "shows": [
+  "time",
+  "telling time",
+  "noon",
+  "numbers"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "it tells you when it is noon",
+  "stand_in": "🕛"
+ }
+}

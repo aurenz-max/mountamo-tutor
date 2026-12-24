@@ -1,0 +1,23 @@
+{
+ "id": "parachute",
+ "words": [
+  "parachute"
+ ],
+ "emoji": [
+  "🪂"
+ ],
+ "kind": "object",
+ "subject": "a striped parachute carrying a wooden box",
+ "about": "It catches the air so that you come down slowly.",
+ "shows": [
+  "air",
+  "flying",
+  "falling slowly",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it catches the air and brings you down slowly",
+  "stand_in": "🪂"
+ }
+}

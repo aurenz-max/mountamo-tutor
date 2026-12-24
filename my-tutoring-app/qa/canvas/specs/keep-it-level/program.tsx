@@ -112,15 +112,15 @@ function Display({ params, lumina }) {
   const sack = (cx, by, w, h) => (
     <g pointerEvents="none">
       <path d={`M ${cx - w * 0.42} ${by} L ${cx - w * 0.5} ${by - h * 0.62} Q ${cx - w * 0.36} ${by - h * 0.78} ${cx - w * 0.18} ${by - h * 0.8} L ${cx + w * 0.18} ${by - h * 0.8} Q ${cx + w * 0.36} ${by - h * 0.78} ${cx + w * 0.5} ${by - h * 0.62} L ${cx + w * 0.42} ${by} Z`}
-        fill="#b08955" stroke="#7c5a2e" strokeWidth="2" strokeLinejoin="round" />
-      <path d={`M ${cx - w * 0.18} ${by - h * 0.8} L ${cx - w * 0.26} ${by - h} L ${cx + w * 0.26} ${by - h} L ${cx + w * 0.18} ${by - h * 0.8} Z`} fill="#c49a64" stroke="#7c5a2e" strokeWidth="2" strokeLinejoin="round" />
-      <line x1={cx - w * 0.22} y1={by - h * 0.82} x2={cx + w * 0.22} y2={by - h * 0.82} stroke="#5c3d24" strokeWidth="3" strokeLinecap="round" />
+        fill={Art.fill.clay} stroke="#fcd9a8" strokeWidth="2" strokeLinejoin="round" />
+      <path d={`M ${cx - w * 0.18} ${by - h * 0.8} L ${cx - w * 0.26} ${by - h} L ${cx + w * 0.26} ${by - h} L ${cx + w * 0.18} ${by - h * 0.8} Z`} fill={Art.fill.clay} stroke="#fcd9a8" strokeWidth="2" strokeLinejoin="round" />
+      <line x1={cx - w * 0.22} y1={by - h * 0.82} x2={cx + w * 0.22} y2={by - h * 0.82} stroke="#fde68a" strokeWidth="3" strokeLinecap="round" />
     </g>
   );
   const block = (cx, by, s, mark) => (
     <g pointerEvents="none">
-      <path d={`M ${cx - s * 0.5} ${by} L ${cx - s * 0.38} ${by - s * 0.78} L ${cx + s * 0.38} ${by - s * 0.78} L ${cx + s * 0.5} ${by} Z`} fill="#9ca3af" stroke="#4b5563" strokeWidth="2" strokeLinejoin="round" />
-      <rect x={cx - s * 0.14} y={by - s} width={s * 0.28} height={s * 0.24} rx="3" fill="#9ca3af" stroke="#4b5563" strokeWidth="2" />
+      <path d={`M ${cx - s * 0.5} ${by} L ${cx - s * 0.38} ${by - s * 0.78} L ${cx + s * 0.38} ${by - s * 0.78} L ${cx + s * 0.5} ${by} Z`} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="2" strokeLinejoin="round" />
+      <rect x={cx - s * 0.14} y={by - s} width={s * 0.28} height={s * 0.24} rx="3" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="2" />
       {mark && <text x={cx} y={by - s * 0.22} textAnchor="middle" fontSize="16" fontWeight="600" fill="#0f172a">1</text>}
     </g>
   );
@@ -204,7 +204,7 @@ function Display({ params, lumina }) {
     <Panel title="Keep It Level" caption="Drag a bag or a weight off the balance onto the table. Tap plus or minus to share each pan into groups.">
       <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={move} onPointerUp={release}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height={H} fill="#0f172a" />
+        <rect width="680" height={H} fill="#0f172a" /><Art.Defs />
         <text x="22" y="46" fontSize="15" fill="#cbd5e1">start</text>
         {eqSide('L')}
         <text x={CX} y="48" textAnchor="middle" fontSize="34" fill="#e2e8f0">=</text>
@@ -217,15 +217,15 @@ function Display({ params, lumina }) {
         {['L', 'R'].map(s => (
           <g key={'pan' + s} pointerEvents="none" style={{ transform: `translateY(${dropY(s)}px)`, transition: 'transform 0.35s ease' }}>
             <line x1={panX(s)} y1={TOP + 10} x2={panX(s)} y2={PIVOT} stroke="#64748b" strokeWidth="4" />
-            <rect x={panX(s) - PAN_W / 2} y={TOP} width={PAN_W} height="12" rx="6" fill="#334155" stroke="#64748b" strokeWidth="2" />
+            <rect x={panX(s) - PAN_W / 2} y={TOP} width={PAN_W} height="12" rx="6" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.5" />
           </g>
         ))}
         <g pointerEvents="none" style={{ transform: `rotate(${angle}deg)`, transformOrigin: `${CX}px ${PIVOT}px`, transition: 'transform 0.35s ease' }}>
-          <rect x={CX - ARM - 12} y={PIVOT - 6} width={2 * ARM + 24} height="12" rx="6" fill="#94a3b8" />
+          <rect x={CX - ARM - 12} y={PIVOT - 6} width={2 * ARM + 24} height="12" rx="6" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.5" />
         </g>
-        <polygon points={`${CX},${PIVOT} ${CX - 30},${BASE_Y} ${CX + 30},${BASE_Y}`} fill="#64748b" pointerEvents="none" />
-        <rect x={CX - 80} y={BASE_Y} width="160" height="10" rx="5" fill="#475569" pointerEvents="none" />
-        <circle cx={CX} cy={PIVOT} r="7" fill="#e2e8f0" pointerEvents="none" />
+        <polygon points={`${CX},${PIVOT} ${CX - 30},${BASE_Y} ${CX + 30},${BASE_Y}`} fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.5" pointerEvents="none" />
+        <rect x={CX - 80} y={BASE_Y} width="160" height="10" rx="5" fill={Art.fill.metal} pointerEvents="none" />
+        <circle cx={CX} cy={PIVOT} r="7" fill={Art.fill.gold} pointerEvents="none" />
 
         {k === 1 ? loose('L') : grouped('L')}
         {k === 1 ? loose('R') : grouped('R')}

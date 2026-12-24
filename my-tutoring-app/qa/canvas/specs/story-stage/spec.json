@@ -19,7 +19,8 @@
     "canvas-eval 12-06: each part is judged by its net change (part 1 leaves a on stage; part 2 adds b or removes b), so a duck tapped on by mistake and tapped back no longer blocks a right story. The five misses still fail.",
     "canvas-eval 12-06: problem 2 is 4 + 2 (was 3 + 2 again), so the card without dots has to be read; goal, proof and miss (2 then 4) match.",
     "canvas-eval 12-06: the button reads Clap and the caption says Tap Clap, one word for one control.",
-    "canvas-eval 12-06: the minus on the card and tile is drawn as a true minus sign; the scene names how many ducks stood on stage when the first part ended; proofs of problems 2-4 take a shot at the clap."
+    "canvas-eval 12-06: the minus on the card and tile is drawn as a true minus sign; the scene names how many ducks stood on stage when the first part ended; proofs of problems 2-4 take a shot at the clap.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

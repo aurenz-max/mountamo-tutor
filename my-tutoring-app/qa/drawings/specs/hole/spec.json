@@ -1,0 +1,29 @@
+{
+ "id": "hole",
+ "words": [
+  "hole",
+  "hole in the ground",
+  "dug hole",
+  "pit",
+  "excavation",
+  "tunnel",
+  "burrow"
+ ],
+ "emoji": [
+  "🕳️"
+ ],
+ "kind": "place",
+ "subject": "a hole dug in the grass with a shovel and a pile of dirt beside it",
+ "about": "An opening in the ground.",
+ "shows": [
+  "digging",
+  "animals",
+  "ground",
+  "letter H"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "a rabbit may dig it in the ground",
+  "stand_in": "🕳️"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "taco",
+ "words": [
+  "taco"
+ ],
+ "emoji": [
+  "🌮"
+ ],
+ "kind": "food",
+ "subject": "a taco with meat, lettuce, cheese and tomato",
+ "about": "A folded corn shell with a filling.",
+ "shows": [
+  "food",
+  "Mexico",
+  "dinner",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a folded shell with meat and lettuce in it",
+  "stand_in": "🌮"
+ }
+}

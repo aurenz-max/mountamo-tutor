@@ -99,7 +99,7 @@ function Display({ params, lumina }) {
           {strokes.map((s, i) => { const d = 'M ' + s.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L '); return <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke="#0c4a6e" strokeOpacity="0.35" strokeWidth="18" transform="translate(3 6)" /><path d={d} stroke="#fff7ed" strokeWidth="17" /><path d={d} stroke="#f97316" strokeWidth="17" strokeDasharray="22 26" strokeLinecap="butt" /></g>; })}
           {animals.map((a, i) => <g key={i} id={'animal-' + i} transform={`translate(${a.x} ${a.y})`}>
             <ellipse cy="30" rx="46" ry="13" fill="#0c4a6e" opacity="0.28" /><ellipse cy="28" rx="56" ry="17" fill="none" stroke="#e0f2fe" strokeOpacity="0.5" strokeWidth="3" />
-            <Art.Float amp={3} s={3 + i * 0.4}><g key={dive && dive.i === i ? 'd' + dive.n : 's'} className={dive && dive.i === i ? 'raDive' : ''}><text textAnchor="middle" dominantBaseline="central" fontSize="80">{PIC[a.who] || PIC.duck}</text></g></Art.Float>
+            <Art.Float amp={3} s={3 + i * 0.4}><g key={dive && dive.i === i ? 'd' + dive.n : 's'} className={dive && dive.i === i ? 'raDive' : ''}><Drawn textAnchor="middle" dominantBaseline="central" fontSize="80">{PIC[a.who] || PIC.duck}</Drawn></g></Art.Float>
             <Art.Burst x={0} y={20} kind="splash" play={dive && dive.i === i ? dive.n : null} />
           </g>)}
           {touch && <Art.Burst x={touch.x} y={touch.y} kind="splash" play={touch.n} size={0.7} />}

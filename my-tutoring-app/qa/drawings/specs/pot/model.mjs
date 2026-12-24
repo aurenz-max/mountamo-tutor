@@ -18,3 +18,16 @@ export function build() {
   });
   return m;
 }
+
+export const views = {
+  topics: ['cooking pot', 'cooking pots', 'soup pot', 'pot of soup'],
+  whole: { says: 'A pot cooks soup on the stove.' },
+  parts: {
+    says: 'The metal gets hot and cooks the soup. The handles stay cooler.',
+    shows: [
+      { name: 'Handles', hue: 'pink', of: ['handles'], tells: 'They are for lifting the pot.', at: [1.44, 1.17, 0.27] },
+      { name: 'Soup', hue: 'amber', of: ['soup', 'vegetables'], tells: 'It bubbles when it is hot.', at: [0.18, 1.21, 0.05] },
+      { name: 'Pot', hue: 'blue', of: ['pot'], tells: 'It is metal and lets heat through.', at: [0.01, 0.27, 0.32] },
+    ],
+  },
+};

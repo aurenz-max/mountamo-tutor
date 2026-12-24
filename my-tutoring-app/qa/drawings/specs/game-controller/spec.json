@@ -1,0 +1,25 @@
+{
+ "id": "game-controller",
+ "words": [
+  "game controller",
+  "controller",
+  "video game controller"
+ ],
+ "emoji": [
+  "🎮"
+ ],
+ "kind": "toy",
+ "subject": "a black game controller with colored buttons",
+ "about": "You hold it to play a game on a screen.",
+ "shows": [
+  "games",
+  "toys",
+  "technology",
+  "letter G"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you hold it and press its buttons to play on a screen",
+  "stand_in": "🎮"
+ }
+}

@@ -2,6 +2,7 @@
 import { Model, at, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { ROCK, dice, glassDark, heap, line, lump, pin, ram, through, vents, wheel } from '../../kit/parts.mjs';
+import { axle, engine, gearbox, hoses, pump, shaft, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-11.5, 4.6, 14.5], to: [-1.0, 2.0, 0], fov: 32, size: 1000 };
 const D = Math.PI / 180, yellow = M.digger, PIVOT = [-0.55, 2.0], L = 3.0, W = 1.42;
@@ -77,3 +78,44 @@ function front(m, a, tilt, t) {
     }
   });
 }
+
+// ── Views ────────────────────────────────────────────────────────────────────
+/** The engine sits at the back. Oil lifts the arms and bends the loader at its hinge, which is how it steers. */
+function inside(m) {
+  engine(m, { x: [1.35, 2.8], y: [1.2, 2.12], w: 0.8, n: 6, fan: false });
+  gearbox(m, { x: [1.33, 0.55], y: 1.15, r: 0.32, part: 'shafts' });
+  shaft(m, [0.5, 1.1, 0], [-1.45, 0.85, 0], 0.06, 'shafts'); shaft(m, [1.0, 0.8, 0], [1.4, 0.8, 0], 0.06, 'shafts');
+  for (const x of [-1.6, 1.6]) axle(m, { x, y: 0.8, w: 0.72, r: 0.09, part: 'shafts' });
+  pump(m, { x: [0.75, 1.3], y: 1.78, z: 0.3, r: 0.17 });
+  hoses(m, 'hoses', [-0.57, 0.57].map(z => [[0.8, 1.7, 0.32], [0.2, 1.5, 0.3], [-0.5, 1.3, z * 0.7], [-1.05, 1.08, z]]), 0.035);
+  hoses(m, 'hoses', [[[0.8, 1.86, 0.3], [0.2, 2.0, 0.2], [-0.4, 2.2, 0.05], [-0.68, 2.2, 0.05]]], 0.035);
+  m.part('hinge', () => { for (const y of [0.72, 1.32]) { m.ext({ pts: round(rect(-0.62, -0.26, -0.02, 0.26), 0.12), axis: 'y', from: y, to: y + 0.09, bevel: 0.02, mat: M.steel }); } m.rod([-0.32, 0.56, 0], [-0.32, 0.72, 0], 0.13, M.worn, { n: 24, bevel: 0.02 }); m.rod([-0.32, 0.81, 0], [-0.32, 1.32, 0], 0.1, M.worn, { n: 24 }); m.rod([-0.32, 1.41, 0], [-0.32, 1.56, 0], 0.13, M.worn, { n: 24, bevel: 0.02 }); });
+}
+const armAt = (x, y, z) => { const c = Math.cos((180 - armOf(0.4)) * D), s = Math.sin((180 - armOf(0.4)) * D); return [PIVOT[0] + x * c + y * s, PIVOT[1] + x * s - y * c, z]; };
+export const views = {
+  whole: { says: 'A wheel loader scoops up a big load and lifts it high.' },
+  parts: {
+    says: 'The arms lift. The bucket scoops and tips.',
+    build: () => without(build(), 'gravel', 'pile'),
+    plain: (s) => !!s.ram,
+    shows: [
+      { name: 'Bucket', hue: 'purple', of: ['bucket'], at: (([x, y]) => [x - 0.4, y + 0.1, 1.43])(armAt(L, 0, 0)), tells: 'It scoops up stones and dirt.' },
+      { name: 'Arms', hue: 'orange', of: ['arm'], at: armAt(1.3, -0.1, 0.79), tells: 'They lift the bucket up high.' },
+      { name: 'Cab', hue: 'blue', of: ['cab'], at: [0.6, 2.45, 0.8], tells: 'It is where the driver sits.' },
+      { name: 'Engine cover', hue: 'amber', of: ['body'], at: [2.3, 2.02, 0.86], tells: 'It keeps the engine clean and dry.' },
+      { name: 'Wheels', hue: 'cyan', of: ['wheels'], at: [1.6, 0.35, 1.3], tells: 'They are big, to roll over bumps.' },
+    ],
+  },
+  inside: {
+    says: 'The engine turns all four wheels. The hinge in the middle bends, and that is how the loader steers.',
+    build: () => { const m = build(); inside(m); return without(m, 'gravel', 'pile'); },
+    shows: [
+      { name: 'Engine', hue: 'amber', of: ['engine'], at: [2.2, 1.9, 0.36], tells: 'It makes the power.' },
+      { name: 'Oil pump', hue: 'purple', of: ['pump'], at: [1.05, 1.82, 0.46], tells: 'It pushes oil to the rams.' },
+      { name: 'Hoses', hue: 'cyan', of: ['hoses'], at: [0.2, 1.5, 0.3], tells: 'They carry the oil.' },
+      { name: 'Ram', hue: 'blue', of: [(s) => !!s.ram], at: [-1.32, 1.45, 0.6], tells: 'It gets longer and lifts the arms.' },
+      { name: 'Hinge', hue: 'pink', of: ['hinge'], at: [-0.32, 0.77, 0.26], tells: 'It bends to steer the loader.' },
+      { name: 'Axles', hue: 'orange', of: ['shafts'], at: [1.6, 0.8, 0.78], tells: 'They turn the wheels.' },
+    ],
+  },
+};
