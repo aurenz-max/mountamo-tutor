@@ -535,7 +535,7 @@ function WordWorkoutSurface({ data, className, runtimePlanItemId }: WordWorkoutP
                 ${revealed && isTarget ? 'ring-2 ring-emerald-400/40 scale-105' : ''}
               `}
             >
-              <span className="text-4xl"><LuminaDrawn set={drawnSet((item.options ?? []).map(o => o.emoji ?? ''))} emoji={option.emoji} grow={1.4} /></span>
+              <span className="text-4xl"><LuminaDrawn set={drawnSet((item.options ?? []).map(o => o.emoji ?? ''))} emoji={option.emoji} word={option.word} grow={1.4} /></span>
             </button>
           );
         })}

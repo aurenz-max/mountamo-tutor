@@ -75,7 +75,7 @@ it('sequence_two: story one in order with the asked event lit; story two stays m
   h.dispatch('pull_lever', { lever: 'anchor_timeline' });
   const lit = q(h, '[data-lever="anchor-timeline"] [data-lit]');
   expect(lit).toHaveLength(1);
-  expect(lit[0].textContent).toContain(item.anchor.eventEmoji);
+  expect(shownText(lit[0])).toContain(item.anchor.eventEmoji);
   expect(q(h, '[data-pip-object^="choice-"]').map(e => e.getAttribute('data-pip-object'))).toEqual(before);
   h.close();
 });
@@ -92,8 +92,8 @@ it('say_alike: friend_events puts each named friend\'s event picture on its card
   const receipt = h.dispatch('pull_lever', { lever: 'friend_events' });
   expect(receipt.status).toBe('committed');
   const marks = q(h, '[data-lever="friend-event"]');
-  expect(marks.map(m => m.textContent).sort()).toEqual([item.anchor.eventEmoji, item.target.eventEmoji].sort());
-  expect(marks.map(m => m.closest('button')!.textContent)).toEqual(expect.arrayContaining(
+  expect(marks.map(shownText).sort()).toEqual([item.anchor.eventEmoji, item.target.eventEmoji].sort());
+  expect(marks.map(m => shownText(m.closest('button')))).toEqual(expect.arrayContaining(
     [expect.stringContaining(item.anchor.name), expect.stringContaining(item.target.name)]));
   const fact = String(receipt.state.task!.demand.onScreen);
   expect(fact).toContain(`the sentence about ${item.anchor.name}`);
