@@ -9189,8 +9189,8 @@
     "labels": []
    },
    "parts": {
-    "file": "fox-parts-3959e957.webp",
-    "from": "d3ae5c45b52780be",
+    "file": "fox-parts-b6dbabaf.webp",
+    "from": "1f2f258915b5c9b1",
     "says": "Big ears hear a mouse under the snow.",
     "labels": [
      {
@@ -13317,8 +13317,8 @@
     "labels": []
    },
    "parts": {
-    "file": "lion-parts-afcf4794.webp",
-    "from": "7a333b481e639962",
+    "file": "lion-parts-d69d3e30.webp",
+    "from": "56893ee31ff8050d",
     "says": "A big mane grows round his face.",
     "labels": [
      {
@@ -17314,8 +17314,8 @@
     "labels": []
    },
    "parts": {
-    "file": "pig-parts-96124d69.webp",
-    "from": "b9557cdc69449158",
+    "file": "pig-parts-5c6e0a30.webp",
+    "from": "42d47c5e2514543a",
     "says": "The snout sniffs and digs. The tail is short.",
     "labels": [
      {
@@ -17323,7 +17323,7 @@
       "color": "#c084fc",
       "x": 15.1,
       "y": 11.1,
-      "tells": "It hears every little sound.",
+      "tells": "It hears.",
       "put": {
        "x": 10.6,
        "y": -1.1
@@ -17343,8 +17343,8 @@
      {
       "name": "Head",
       "color": "#fbbf24",
-      "x": 10,
-      "y": 34.5,
+      "x": 12.2,
+      "y": 33.3,
       "tells": "It holds the eyes, nose and mouth.",
       "put": {
        "x": 1.1,
