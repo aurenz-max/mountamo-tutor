@@ -1,0 +1,25 @@
+{
+ "id": "megaphone",
+ "words": [
+  "megaphone",
+  "bullhorn",
+  "loudspeaker"
+ ],
+ "emoji": [
+  "📣"
+ ],
+ "kind": "object",
+ "subject": "a red and white megaphone",
+ "about": "It makes your voice much louder.",
+ "shows": [
+  "sounds",
+  "loud and quiet",
+  "cheering",
+  "letter M"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you talk into it to make your voice very loud",
+  "stand_in": "📣"
+ }
+}

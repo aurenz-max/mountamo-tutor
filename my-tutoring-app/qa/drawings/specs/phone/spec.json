@@ -1,0 +1,26 @@
+{
+ "id": "phone",
+ "words": [
+  "phone",
+  "cell phone",
+  "smartphone",
+  "mobile phone"
+ ],
+ "emoji": [
+  "📱"
+ ],
+ "kind": "machine",
+ "subject": "a smartphone with colorful buttons on its screen",
+ "about": "You call people and send messages with it.",
+ "shows": [
+  "technology",
+  "then and now",
+  "talking",
+  "letter P"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you call people with it",
+  "stand_in": "📱"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "jupiter",
+ "words": [
+  "Jupiter",
+  "planet Jupiter"
+ ],
+ "emoji": [],
+ "kind": "nature",
+ "subject": "a giant striped planet with a big red spot",
+ "about": "The biggest planet, with a storm that never stops.",
+ "shows": [
+  "space",
+  "planets",
+  "sphere",
+  "stripes",
+  "letter J"
+ ],
+ "lesson": {
+  "category": "space",
+  "clue": "it is the biggest planet and it has stripes and a red spot"
+ }
+}

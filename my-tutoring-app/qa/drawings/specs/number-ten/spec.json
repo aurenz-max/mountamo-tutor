@@ -1,0 +1,26 @@
+{
+ "id": "number-ten",
+ "words": [
+  "ten",
+  "number ten",
+  "10"
+ ],
+ "emoji": [
+  "🔟"
+ ],
+ "kind": "object",
+ "subject": "a blue tile with the number ten on it",
+ "about": "The number after nine: as many as all your fingers.",
+ "shows": [
+  "numbers",
+  "counting",
+  "letter T",
+  "short e",
+  "rhymes with pen"
+ ],
+ "lesson": {
+  "category": "school things",
+  "clue": "it is how many fingers you have",
+  "stand_in": "🔟"
+ }
+}

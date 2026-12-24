@@ -1,0 +1,24 @@
+{
+ "id": "kitchen-knife",
+ "words": [
+  "knife",
+  "kitchen knife"
+ ],
+ "emoji": [
+  "🔪"
+ ],
+ "kind": "kitchen",
+ "subject": "a sharp kitchen knife with a black handle",
+ "about": "A sharp blade for cutting food. Only grown-ups use it.",
+ "shows": [
+  "kitchen",
+  "cutting",
+  "safety",
+  "letter K"
+ ],
+ "lesson": {
+  "category": "kitchen thing",
+  "clue": "a grown-up cuts food with it, and it is sharp",
+  "stand_in": "🔪"
+ }
+}

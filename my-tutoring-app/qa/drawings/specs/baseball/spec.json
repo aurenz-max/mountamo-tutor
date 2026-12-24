@@ -1,0 +1,24 @@
+{
+ "id": "baseball",
+ "words": [
+  "baseball",
+  "ball"
+ ],
+ "emoji": [
+  "⚾"
+ ],
+ "kind": "toy",
+ "subject": "a white baseball with red stitches",
+ "about": "A small hard ball that you hit with a bat.",
+ "shows": [
+  "sports",
+  "balls",
+  "sphere",
+  "letter B"
+ ],
+ "lesson": {
+  "category": "toys",
+  "clue": "you throw it and hit it with a bat",
+  "stand_in": "⚾"
+ }
+}

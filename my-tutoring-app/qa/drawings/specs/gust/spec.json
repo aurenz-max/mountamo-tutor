@@ -1,0 +1,28 @@
+{
+ "id": "gust",
+ "words": [
+  "gust",
+  "puff of air",
+  "gust of wind",
+  "windy cloud",
+  "blowing cloud",
+  "fast cloud"
+ ],
+ "emoji": [
+  "💨"
+ ],
+ "kind": "nature",
+ "subject": "a puff of air rushing by",
+ "about": "Air that rushes by all at once.",
+ "shows": [
+  "weather",
+  "air",
+  "fast",
+  "windy"
+ ],
+ "lesson": {
+  "category": "weather",
+  "clue": "air rushes by all at once",
+  "stand_in": "💨"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "scooter",
+ "words": [
+  "scooter",
+  "motor scooter",
+  "moped"
+ ],
+ "emoji": [
+  "🛵"
+ ],
+ "kind": "vehicle",
+ "subject": "a red motor scooter",
+ "about": "A small motorbike that you sit on with your feet in front.",
+ "shows": [
+  "vehicles",
+  "wheels",
+  "town",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "it is a small motorbike and you sit with your feet in front",
+  "stand_in": "🛵"
+ }
+}

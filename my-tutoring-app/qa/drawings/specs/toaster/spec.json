@@ -1,0 +1,22 @@
+{
+ "id": "toaster",
+ "words": [
+  "toaster"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a shiny red toaster with two slices of toast popping up",
+ "about": "A rounded metal box with two long slots, a lever and a dial on its end, and two slices of golden toast.",
+ "shows": [
+  "kitchen",
+  "breakfast",
+  "heat",
+  "electricity",
+  "bread"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "it makes bread hot and crunchy, then pops it up",
+  "stand_in": "🍞"
+ }
+}
