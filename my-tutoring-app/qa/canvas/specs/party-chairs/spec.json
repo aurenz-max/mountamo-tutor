@@ -37,7 +37,8 @@
     "Judge 11-23, not done: the cart's chairs do not move to the table after Check, so the finished party is never seen (the program is not told when Check is pressed).",
     "Judge round 2, 11-23: a tap on the other source used to send a chair back silently. Now, while the cart holds one kind of chair, the other source is dimmed and does nothing; the child empties the cart by tapping it. The two-tables ask is reworded and the three simplifies have different answers.",
     "Judge round 3, 11-23: the dimming faded the seat outlines with the chairs, which hid the support on problem 1 and on every help. Only the chairs and their tray border dim now. Every built ask says \"none left over\", so that wording no longer singles out the take-away problem.",
-    "Judge round 4, 11-23: the take-away problem and its simplify report no said answer, because \"three\" is also what the miss (three more from the stack) says; Check judges the cart. The curtain ask states the aim, and the scene no longer says table chairs can be tapped behind the curtain."
+    "Judge round 4, 11-23: the take-away problem and its simplify report no said answer, because \"three\" is also what the miss (three more from the stack) says; Check judges the cart. The curtain ask states the aim, and the scene no longer says table chairs can be tapped behind the curtain.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

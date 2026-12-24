@@ -12,7 +12,8 @@
     "Problems 3 and 4 remove the tick marks and the numbers: the goal checks only which side of the start each copy ends on and their size order, so the child reasons from the factor, not by computing.",
     "The scene says only whether each copy ends short of, level with or past the start ribbon, and gives the end value only when numbers are on the screen.",
     "Eval heal 11-15: a card placed near the far end of the line stays inside the stage (its x is capped at 640); before, a copy dropped past about 17 of 20 pushed its card off the right edge.",
-    "Eval heal 11-22: the ribbon end, not the card centre, follows the finger (a placed card keeps its 44px offset when picked up, so a pick-up and release in place no longer moves the copy), and while a card is held over the rows its copy is drawn live in its lane with a thin guide down to the line; the caption says slide along the row."
+    "Eval heal 11-22: the ribbon end, not the card centre, follows the finger (a placed card keeps its 44px offset when picked up, so a pick-up and release in place no longer moves the copy), and while a card is held over the rows its copy is drawn live in its lane with a thin guide down to the line; the caption says slide along the row.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

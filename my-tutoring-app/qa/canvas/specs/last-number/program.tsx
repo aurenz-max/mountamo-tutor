@@ -93,7 +93,7 @@ function Display({ params, lumina }) {
     return (
       <g key={i} id={'thing-' + i} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(i, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
         <circle r="30" fill={held ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-        <text y="3" textAnchor="middle" dominantBaseline="middle" fontSize="38">{thing}</text>
+        <Drawn y="3" textAnchor="middle" dominantBaseline="middle" fontSize="46" lift>{thing}</Drawn>
       </g>
     );
   };
@@ -101,7 +101,7 @@ function Display({ params, lumina }) {
     if (layout !== 'row' || !start) return null;
     const first = home[path[0]];
     const x = start === 'left' ? first.x - 62 : first.x + 62;
-    return <text x={x} y={first.y + 3} textAnchor="middle" dominantBaseline="middle" fontSize="40">{start === 'left' ? '👉' : '👈'}</text>;
+    return <path d={start === 'left' ? 'M-16 -7 H2 V-16 L18 0 L2 16 V7 H-16 Z' : 'M16 -7 H-2 V-16 L-18 0 L-2 16 V7 H16 Z'} transform={`translate(${x} ${first.y})`} fill="#b45309" stroke="#fcd34d" strokeWidth="2" strokeLinejoin="round" />;
   };
 
   return (

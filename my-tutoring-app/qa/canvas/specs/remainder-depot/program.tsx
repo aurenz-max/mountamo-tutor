@@ -65,7 +65,7 @@ function Display({ params, lumina }) {
   const curbItems = [];
   for (let k = placed; k < N; k++) {
     const idx = k - placed;
-    curbItems.push(<text key={'w' + k} x={34 + (idx % perLine) * IT + IT / 2} y={CURB_Y + 40 + Math.floor(idx / perLine) * IT} textAnchor="middle" fontSize="26">{LOOK.item}</text>);
+    curbItems.push(<Drawn key={'w' + k} x={34 + (idx % perLine) * IT + IT / 2} y={CURB_Y + 40 + Math.floor(idx / perLine) * IT} textAnchor="middle" fontSize="32">{LOOK.item}</Drawn>);
   }
 
   return (
@@ -77,7 +77,7 @@ function Display({ params, lumina }) {
 
         {tool && (
           <g>
-            <text x="28" y={CTRL_Y + 29} fontSize="18" fill="#cbd5e1">{LOOK.icon} {LOOK.name}</text>
+            <text x="28" y={CTRL_Y + 29} fontSize="18" fill="#cbd5e1">{LOOK.name}</text>
             {btn('box-minus', 150, CTRL_Y, '−', () => setBoxes(b => b - 1), boxes <= 0)}
             <text x="224" y={CTRL_Y + 30} textAnchor="middle" fontSize="22" fontWeight="700" fill="#e2e8f0">{boxes}</text>
             {btn('box-plus', 250, CTRL_Y, '+', () => setBoxes(b => b + 1), boxes >= maxBoxes)}
@@ -100,14 +100,14 @@ function Display({ params, lumina }) {
           return (
             <g key={'box' + b}>
               <rect x={x} y={y} width={BW} height={BH} rx="12" fill={here ? '#334155' : 'none'} stroke="#475569" strokeWidth="2" strokeDasharray={here ? undefined : '6 5'} opacity={here ? 1 : 0.5} />
-              {here && <text x={x + 8} y={y + 20} fontSize="16">{LOOK.icon}</text>}
+              {here && <Drawn x={x + 8} y={y + 22} fontSize="22">{LOOK.icon}</Drawn>}
               {here && Array.from({ length: d }, (_, s) => {
                 const sx = x + 9 + (s % cols) * SEAT, sy = y + 26 + Math.floor(s / cols) * SEAT;
                 const k = b * d + s;
                 return (
                   <g key={s}>
                     <rect x={sx} y={sy} width={SEAT - 3} height={SEAT - 3} rx="5" fill="#0f172a" stroke="#475569" strokeWidth="1" />
-                    {k < N && <text x={sx + (SEAT - 3) / 2} y={sy + SEAT - 8} textAnchor="middle" fontSize="16">{LOOK.item}</text>}
+                    {k < N && <Drawn x={sx + (SEAT - 3) / 2} y={sy + SEAT - 8} textAnchor="middle" fontSize="21">{LOOK.item}</Drawn>}
                   </g>
                 );
               })}

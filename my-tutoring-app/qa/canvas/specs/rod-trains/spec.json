@@ -26,7 +26,8 @@
     "Written by Claude Code from hopper entry rod-trains (12-07). Rods in the usual classroom colours; a train that is too long runs past the whole rod's end, which is the length the child compares, not a verdict. Rods numbered on problems 1, 2 and 5, colour only on 3 and 4.",
     "Read 12-07: unnumbered rods still showed unit lines, so the child could count squares; the lines show only on numbered rods.",
     "Eval 12-07: the 1 rod gets a 44px grab area; the 10 rod's numeral is dark on orange (contrast).",
-    "Judge 12-07 (must): problems 2-3 failed a turned-around pair, a rule the ask never stated. A turned-around train now counts as a different train; the misses are now a last train that stops short (4+5) and two equal rods that look like they fill 7 (3+3). The header names the whole rod's colour when rods carry no numbers."
+    "Judge 12-07 (must): problems 2-3 failed a turned-around pair, a rule the ask never stated. A turned-around train now counts as a different train; the misses are now a last train that stops short (4+5) and two equal rods that look like they fill 7 (3+3). The header names the whole rod's colour when rods carry no numbers.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

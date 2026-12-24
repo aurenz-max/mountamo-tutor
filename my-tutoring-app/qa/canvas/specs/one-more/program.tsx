@@ -97,7 +97,7 @@ function Display({ params, lumina }) {
 
   const towerBlock = (k, i) => {
     const y = GROUND - (i + 1) * S, isTop = k === topKey;
-    const block = <rect x={TX - BW / 2} y={y} width={BW} height={S} rx="5" fill={fillOf(k)} stroke="#0f172a" strokeWidth="2.5" />;
+    const block = <rect x={TX - BW / 2} y={y} width={BW} height={S} rx="5" fill={fillOf(k)} stroke="#f8fafc" strokeOpacity="0.55" strokeWidth="1.5" />;
     if (!isTop) return <g key={k}>{block}</g>;
     return (
       <g key={k} id="tower-top" onPointerDown={e => grab(k, 'tower', e)} style={{ cursor: 'grab', touchAction: 'none' }}>
@@ -111,7 +111,7 @@ function Display({ params, lumina }) {
     const c = pileAt(i);
     return (
       <g key={k} id={'cube-' + k} onPointerDown={e => grab(k, 'pile', e)} style={{ cursor: 'grab', touchAction: 'none' }}>
-        <rect x={c.x - CUBE / 2} y={c.y - CUBE / 2} width={CUBE} height={CUBE} rx="7" fill={fillOf(k)} stroke="#0f172a" strokeWidth="2.5" />
+        <rect x={c.x - CUBE / 2} y={c.y - CUBE / 2} width={CUBE} height={CUBE} rx="7" fill={fillOf(k)} stroke="#f8fafc" strokeOpacity="0.55" strokeWidth="1.5" />
       </g>
     );
   };
@@ -120,10 +120,10 @@ function Display({ params, lumina }) {
     <Panel title="Block Tower" caption="Drag a block onto the tower, or drag the top block off.">
       <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={VW} height={VH} fill="#0f172a" />
+        <rect width={VW} height={VH} fill="#0f172a" /><Art.Defs />
         <rect id="pile" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <line x1="20" y1={GROUND + 14} x2={VW - 20} y2={GROUND + 14} stroke="#334155" strokeWidth="3" />
-        <rect x={TX - 62} y={GROUND} width="124" height="14" rx="5" fill="#64748b" />
+        <line x1="20" y1={GROUND + 14} x2={VW - 20} y2={GROUND + 14} stroke="#64748b" strokeWidth="3" />
+        <rect x={TX - 62} y={GROUND} width="124" height="14" rx="5" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1" />
         {shown.map((k, i) => towerBlock(k, i))}
         {pile.map((k, i) => (drag && drag.key === k ? null : pileBlock(k, i)))}
         {drag && drag.x !== undefined && (
