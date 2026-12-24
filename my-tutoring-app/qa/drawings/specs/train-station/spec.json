@@ -1,0 +1,25 @@
+{
+ "id": "train-station",
+ "words": [
+  "train station",
+  "station",
+  "bus station"
+ ],
+ "emoji": [
+  "🚉"
+ ],
+ "kind": "place",
+ "subject": "a train station with a clock and a platform beside the tracks",
+ "about": "People wait here to get on a train.",
+ "shows": [
+  "town",
+  "trains",
+  "trips",
+  "waiting"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "people wait there for a train to stop",
+  "stand_in": "🚉"
+ }
+}

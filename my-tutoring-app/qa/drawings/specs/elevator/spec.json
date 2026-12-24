@@ -1,0 +1,25 @@
+{
+ "id": "elevator",
+ "words": [
+  "elevator",
+  "lift"
+ ],
+ "emoji": [
+  "🛗"
+ ],
+ "kind": "machine",
+ "subject": "an elevator with its doors half open, a button beside it and a floor number above",
+ "about": "Two sliding metal doors in a wall, the lit car behind them, up and down buttons and the number of the floor.",
+ "shows": [
+  "up and down",
+  "buildings",
+  "floors",
+  "buttons",
+  "pulleys"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "you ride in it to go up and down in a tall building",
+  "stand_in": "🛗"
+ }
+}

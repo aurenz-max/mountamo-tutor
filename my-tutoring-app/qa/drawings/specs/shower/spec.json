@@ -1,0 +1,23 @@
+{
+ "id": "shower",
+ "words": [
+  "shower"
+ ],
+ "emoji": [
+  "🚿"
+ ],
+ "kind": "object",
+ "subject": "a shower head with water spraying down",
+ "about": "Water sprays down on you and washes you clean.",
+ "shows": [
+  "bathroom",
+  "washing",
+  "water",
+  "morning"
+ ],
+ "lesson": {
+  "category": "bath time",
+  "clue": "water sprays down on you to wash you",
+  "stand_in": "🚿"
+ }
+}

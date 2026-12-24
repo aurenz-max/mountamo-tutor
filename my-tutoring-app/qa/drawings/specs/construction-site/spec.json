@@ -1,0 +1,26 @@
+{
+ "id": "construction-site",
+ "words": [
+  "construction site",
+  "crane",
+  "tower crane",
+  "building site"
+ ],
+ "emoji": [
+  "🏗️"
+ ],
+ "kind": "place",
+ "subject": "a tower crane beside a building that is half built",
+ "about": "Builders lift heavy beams here to make a tall building.",
+ "shows": [
+  "building",
+  "cranes",
+  "construction",
+  "engineering"
+ ],
+ "lesson": {
+  "category": "things that go",
+  "clue": "builders lift heavy beams there to make something tall",
+  "stand_in": "🏗️"
+ }
+}

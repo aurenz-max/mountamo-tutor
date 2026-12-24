@@ -1,0 +1,25 @@
+{
+ "id": "admission-ticket",
+ "words": [
+  "tickets",
+  "ticket",
+  "admission ticket"
+ ],
+ "emoji": [
+  "🎟️"
+ ],
+ "kind": "object",
+ "subject": "a red ticket that says admit one",
+ "about": "It lets one person in to a show.",
+ "shows": [
+  "shows",
+  "fair",
+  "theater",
+  "letter T"
+ ],
+ "lesson": {
+  "category": "things",
+  "clue": "you give it at the door to get into a show",
+  "stand_in": "🎟️"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "maple-leaf",
+ "words": [
+  "maple leaf",
+  "leaf",
+  "fall leaf"
+ ],
+ "emoji": [
+  "🍁"
+ ],
+ "kind": "plant",
+ "subject": "a red maple leaf",
+ "about": "A leaf with points that turns red in the fall.",
+ "shows": [
+  "fall",
+  "trees",
+  "leaves",
+  "letter L"
+ ],
+ "lesson": {
+  "category": "plants",
+  "clue": "it has points and falls from a tree when it turns red",
+  "stand_in": "🍁"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "dress-shoe",
+ "words": [
+  "shoe",
+  "dress shoe",
+  "leather shoe",
+  "man's shoe"
+ ],
+ "emoji": [
+  "👞"
+ ],
+ "kind": "clothes",
+ "subject": "a brown leather shoe with laces",
+ "about": "A smart shoe made of leather.",
+ "shows": [
+  "clothes",
+  "shoes",
+  "shoe shop",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear it on your foot and tie its laces",
+  "stand_in": "👞"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "refrigerator",
+ "words": [
+  "refrigerator",
+  "fridge"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a tall silver refrigerator with a freezer door on top",
+ "about": "A tall metal box with a small freezer door above a big door, each with a long handle.",
+ "shows": [
+  "kitchen",
+  "cold",
+  "keeping food fresh",
+  "electricity"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "it keeps your food and milk cold",
+  "stand_in": "🧊"
+ }
+}
